@@ -18,7 +18,15 @@
   "role": "frozen-research-panel",
   "source": "scripts/research/pit-panel-2014-issuer-cohort.json",
   "discountRate": 10,
-  "note": "冻结点时面板；ROE 仅用入口前三年 income/openingEquity。v3 与 v4 使用相同折现率、显式期、有限终值期和终值口径。非金融企业 v4 以 earnings 与最近三个连续完整年度正 OCF-capex 的中位数为证据：现金高于 earnings 至少 10% 时才采用现金，否则完全保留官方 earnings 基数；被采用的现金模型再以 2/3 权重与官方 earnings 基数集成。现金基数已扣除资本开支，不再扣除再投资，也不套用 ROE 增长上限。缺少同期现金证据时保留 earnings 代理，但标记 scenario 且不允许发布点估值；金融企业保留 residual-income。区间同时覆盖现金与盈利两种基数，并与官方 v3 区间取并集，避免把模型选择误当确定性。至少 15 个有效可比较点估值配对才允许晋级；scenario 与非可比较行只进入全策略对照，不进入晋级和稳健性门禁。结果只证明该面板上的相对表现，不外推为全市场准确性。",
+  "note": "冻结点时面板；ROE 仅用入口前三年 income/openingEquity。v3 与 v4 使用相同折现率、显式期、有限终值期和终值口径。非金融企业 v4 以 earnings 与最近三个连续完整年度正 OCF-capex 的中位数为证据：现金高于 earnings 至少 10% 时才采用现金，否则完全保留官方 earnings 基数；被采用的现金模型再以 2/3 权重与官方 earnings 基数集成。现金基数已扣除资本开支，不再扣除再投资，也不套用 ROE 增长上限。缺少同期现金证据时保留 earnings 代理，但标记 scenario 且不允许发布点估值；金融企业保留 residual-income。区间同时覆盖现金与盈利两种基数，并与官方 v3 区间取并集，避免把模型选择误当确定性。晋级门禁评估混合策略在 comparable 行上的边际效应：comparable 只由入口日信息决定，不按事后结果筛选；这些行的混合输出就是 v4。全样本混合策略仍只作诊断，不改变当前 v4 的 promoted 状态或官方 v3。区间覆盖率保留为诊断，不再进门禁；晋级要求相对 Winkler interval score 的中位数和 p90 均不退化，边界缺失、无效或 realisedCash 非正时失败关闭并分别计数。p90 可能由严重未命中的越界距离主导；alpha 敏感性留到新的独立面板与验收规则一起预声明。结果只证明该面板上的相对表现，不外推为全市场准确性。",
+  "intervalScorePolicy": {
+    "method": "relative-winkler",
+    "alpha": 0.2,
+    "scale": "realisedCash",
+    "coverageRole": "diagnostic-only",
+    "p90Role": "guardrail-can-be-dominated-by-miss-distance",
+    "alphaSensitivity": "deferred-to-independent-acceptance"
+  },
   "horizon": {
     "years": 10,
     "yearsOfTerminalGrowth": 10,
@@ -35,6 +43,22 @@
     "v4MedianBiasPct": -10.794,
     "v3BandCoveragePct": 50,
     "v4BandCoveragePct": 58.3333,
+    "v3IntervalScored": 24,
+    "v4IntervalScored": 24,
+    "v3MissingBounds": 0,
+    "v4MissingBounds": 0,
+    "v3NonPositiveRealisedCash": 0,
+    "v4NonPositiveRealisedCash": 0,
+    "v3MedianWidthPct": 86.02,
+    "v4MedianWidthPct": 99.145,
+    "v3P90WidthPct": 174.22,
+    "v4P90WidthPct": 225.02,
+    "v3MedianIntervalScorePct": 159.895,
+    "v4MedianIntervalScorePct": 133.75,
+    "v3P90IntervalScorePct": 868.07,
+    "v4P90IntervalScorePct": 868.07,
+    "medianWidthRatio": 1.1206,
+    "p90WidthRatio": 1.4242,
     "v4Wins": 10,
     "v4Losses": 3,
     "ties": 11,
@@ -61,6 +85,22 @@
       "v4MedianBiasPct": -10.794,
       "v3BandCoveragePct": 50,
       "v4BandCoveragePct": 59.0909,
+      "v3IntervalScored": 22,
+      "v4IntervalScored": 22,
+      "v3MissingBounds": 0,
+      "v4MissingBounds": 0,
+      "v3NonPositiveRealisedCash": 0,
+      "v4NonPositiveRealisedCash": 0,
+      "v3MedianWidthPct": 71.285,
+      "v4MedianWidthPct": 97.78,
+      "v3P90WidthPct": 160.61,
+      "v4P90WidthPct": 181.79,
+      "v3MedianIntervalScorePct": 159.895,
+      "v4MedianIntervalScorePct": 133.75,
+      "v3P90IntervalScorePct": 798.32,
+      "v4P90IntervalScorePct": 798.32,
+      "medianWidthRatio": 1.1313,
+      "p90WidthRatio": 1.4242,
       "v4Wins": 9,
       "v4Losses": 3,
       "ties": 10,
@@ -76,6 +116,39 @@
       "bootstrapReplicates": 2000,
       "bootstrapSeed": "76f329",
       "bootstrapMedianBetterPct": 71.05
+    },
+    "hybrid": {
+      "paired": 24,
+      "v4Adopted": 22,
+      "v3Fallback": 2,
+      "medianSmapePct": 45.7322,
+      "p90SmapePct": 112.3983,
+      "medianBiasPct": -10.794,
+      "bandCoveragePct": 58.3333,
+      "intervalScored": 24,
+      "missingBounds": 0,
+      "nonPositiveRealisedCash": 0,
+      "medianWidthPct": 99.145,
+      "p90WidthPct": 225.02,
+      "medianIntervalScorePct": 133.75,
+      "p90IntervalScorePct": 868.07,
+      "medianWidthRatio": 1.1206,
+      "p90WidthRatio": 1.4242,
+      "wins": 9,
+      "losses": 3,
+      "ties": 12,
+      "medianDeltaPp": 0
+    },
+    "hybridRobustness": {
+      "active": 12,
+      "activeWins": 9,
+      "activeLosses": 3,
+      "leaveOneOutBetter": 24,
+      "leaveOneOutTied": 0,
+      "leaveOneOutWorse": 0,
+      "bootstrapReplicates": 2000,
+      "bootstrapSeed": "76f329",
+      "bootstrapMedianBetterPct": 77.75
     },
     "passesPredeclaredGates": false
   },
@@ -103,7 +176,13 @@
       "v3Score": 21.4438,
       "v4Score": 21.4438,
       "v3BiasPct": 24.0191,
-      "v4BiasPct": 24.0191
+      "v4BiasPct": 24.0191,
+      "hybridSource": "v4",
+      "hybrid": 142.87,
+      "hybridLow": 98.03,
+      "hybridHigh": 235.83,
+      "hybridScore": 21.4438,
+      "hybridBiasPct": 24.0191
     },
     {
       "ticker": "AXP",
@@ -128,7 +207,13 @@
       "v3Score": 156.205,
       "v4Score": 156.205,
       "v3BiasPct": -87.7051,
-      "v4BiasPct": -87.7051
+      "v4BiasPct": -87.7051,
+      "hybridSource": "v4",
+      "hybrid": 28.77,
+      "hybridLow": 26.12,
+      "hybridHigh": 31.4,
+      "hybridScore": 156.205,
+      "hybridBiasPct": -87.7051
     },
     {
       "ticker": "AAPL",
@@ -155,7 +240,13 @@
       "v3Score": null,
       "v4Score": null,
       "v3BiasPct": null,
-      "v4BiasPct": null
+      "v4BiasPct": null,
+      "hybridSource": "v3-fallback",
+      "hybrid": null,
+      "hybridLow": null,
+      "hybridHigh": null,
+      "hybridScore": null,
+      "hybridBiasPct": null
     },
     {
       "ticker": "BA",
@@ -180,7 +271,13 @@
       "v3Score": 55.6637,
       "v4Score": 77.4179,
       "v3BiasPct": 77.1305,
-      "v4BiasPct": 126.312
+      "v4BiasPct": 126.312,
+      "hybridSource": "v4",
+      "hybrid": 188.02,
+      "hybridLow": 100.42,
+      "hybridHigh": 287.37,
+      "hybridScore": 77.4179,
+      "hybridBiasPct": 126.312
     },
     {
       "ticker": "CAT",
@@ -205,7 +302,13 @@
       "v3Score": 14.8156,
       "v4Score": 14.8156,
       "v3BiasPct": -13.7937,
-      "v4BiasPct": -13.7937
+      "v4BiasPct": -13.7937,
+      "hybridSource": "v4",
+      "hybrid": 185.99,
+      "hybridLow": 126.91,
+      "hybridHigh": 284.26,
+      "hybridScore": 14.8156,
+      "hybridBiasPct": -13.7937
     },
     {
       "ticker": "CVX",
@@ -232,7 +335,13 @@
       "v3Score": 112.3983,
       "v4Score": 112.3983,
       "v3BiasPct": 256.6123,
-      "v4BiasPct": 256.6123
+      "v4BiasPct": 256.6123,
+      "hybridSource": "v3-fallback",
+      "hybrid": 330.33,
+      "hybridLow": 225.4,
+      "hybridHigh": 504.86,
+      "hybridScore": 112.3983,
+      "hybridBiasPct": 256.6123
     },
     {
       "ticker": "CSCO",
@@ -257,7 +366,13 @@
       "v3Score": 29.7486,
       "v4Score": 8.1105,
       "v3BiasPct": -25.8966,
-      "v4BiasPct": -7.7944
+      "v4BiasPct": -7.7944,
+      "hybridSource": "v4",
+      "hybrid": 32.65,
+      "hybridLow": 18.2,
+      "hybridHigh": 53.32,
+      "hybridScore": 8.1105,
+      "hybridBiasPct": -7.7944
     },
     {
       "ticker": "KO",
@@ -282,7 +397,13 @@
       "v3Score": 8.253,
       "v4Score": 8.253,
       "v3BiasPct": 8.6083,
-      "v4BiasPct": 8.6083
+      "v4BiasPct": 8.6083,
+      "hybridSource": "v4",
+      "hybrid": 28.64,
+      "hybridLow": 16.29,
+      "hybridHigh": 46.56,
+      "hybridScore": 8.253,
+      "hybridBiasPct": 8.6083
     },
     {
       "ticker": "XOM",
@@ -307,7 +428,13 @@
       "v3Score": 19.8569,
       "v4Score": 42.3815,
       "v3BiasPct": 22.0457,
-      "v4BiasPct": 53.7773
+      "v4BiasPct": 53.7773,
+      "hybridSource": "v4",
+      "hybrid": 121.93,
+      "hybridLow": 54.09,
+      "hybridHigh": 198.23,
+      "hybridScore": 42.3815,
+      "hybridBiasPct": 53.7773
     },
     {
       "ticker": "GS",
@@ -332,7 +459,13 @@
       "v3Score": null,
       "v4Score": null,
       "v3BiasPct": null,
-      "v4BiasPct": null
+      "v4BiasPct": null,
+      "hybridSource": "v4",
+      "hybrid": 155.1,
+      "hybridLow": 144.32,
+      "hybridHigh": 167.38,
+      "hybridScore": null,
+      "hybridBiasPct": null
     },
     {
       "ticker": "HD",
@@ -357,7 +490,13 @@
       "v3Score": 72.8431,
       "v4Score": 55.5171,
       "v3BiasPct": -53.3956,
-      "v4BiasPct": -43.4547
+      "v4BiasPct": -43.4547,
+      "hybridSource": "v4",
+      "hybrid": 102.33,
+      "hybridLow": 57.55,
+      "hybridHigh": 156.39,
+      "hybridScore": 55.5171,
+      "hybridBiasPct": -43.4547
     },
     {
       "ticker": "INTC",
@@ -382,7 +521,13 @@
       "v3Score": null,
       "v4Score": null,
       "v3BiasPct": null,
-      "v4BiasPct": null
+      "v4BiasPct": null,
+      "hybridSource": "v4",
+      "hybrid": 56.1,
+      "hybridLow": 38.28,
+      "hybridHigh": 85.75,
+      "hybridScore": null,
+      "hybridBiasPct": null
     },
     {
       "ticker": "IBM",
@@ -407,7 +552,13 @@
       "v3Score": 57.4253,
       "v4Score": 57.4253,
       "v3BiasPct": 80.5546,
-      "v4BiasPct": 80.5546
+      "v4BiasPct": 80.5546,
+      "hybridSource": "v4",
+      "hybrid": 319.69,
+      "hybridLow": 219.32,
+      "hybridHigh": 527.79,
+      "hybridScore": 57.4253,
+      "hybridBiasPct": 80.5546
     },
     {
       "ticker": "JPM",
@@ -432,7 +583,13 @@
       "v3Score": 51.3123,
       "v4Score": 51.3123,
       "v3BiasPct": -40.8355,
-      "v4BiasPct": -40.8355
+      "v4BiasPct": -40.8355,
+      "hybridSource": "v4",
+      "hybrid": 46.03,
+      "hybridLow": 42.18,
+      "hybridHigh": 50.4,
+      "hybridScore": 51.3123,
+      "hybridBiasPct": -40.8355
     },
     {
       "ticker": "MCD",
@@ -457,7 +614,13 @@
       "v3Score": 3.5479,
       "v4Score": 3.5479,
       "v3BiasPct": 3.6119,
-      "v4BiasPct": 3.6119
+      "v4BiasPct": 3.6119,
+      "hybridSource": "v4",
+      "hybrid": 108.72,
+      "hybridLow": 74.85,
+      "hybridHigh": 178.85,
+      "hybridScore": 3.5479,
+      "hybridBiasPct": 3.6119
     },
     {
       "ticker": "MRK",
@@ -484,7 +647,13 @@
       "v3Score": null,
       "v4Score": null,
       "v3BiasPct": null,
-      "v4BiasPct": null
+      "v4BiasPct": null,
+      "hybridSource": "v3-fallback",
+      "hybrid": null,
+      "hybridLow": null,
+      "hybridHigh": null,
+      "hybridScore": null,
+      "hybridBiasPct": null
     },
     {
       "ticker": "MSFT",
@@ -509,7 +678,13 @@
       "v3Score": 73.916,
       "v4Score": 56.6086,
       "v3BiasPct": -53.9698,
-      "v4BiasPct": -44.1206
+      "v4BiasPct": -44.1206,
+      "hybridSource": "v4",
+      "hybrid": 55.6,
+      "hybridLow": 31.62,
+      "hybridHigh": 91.21,
+      "hybridScore": 56.6086,
+      "hybridBiasPct": -44.1206
     },
     {
       "ticker": "PFE",
@@ -534,7 +709,13 @@
       "v3Score": 93.7842,
       "v4Score": 99.1336,
       "v3BiasPct": 176.5918,
-      "v4BiasPct": 196.5644
+      "v4BiasPct": 196.5644,
+      "hybridSource": "v4",
+      "hybrid": 64.74,
+      "hybridLow": 41.2,
+      "hybridHigh": 98.95,
+      "hybridScore": 99.1336,
+      "hybridBiasPct": 196.5644
     },
     {
       "ticker": "PG",
@@ -559,7 +740,13 @@
       "v3Score": 30.7417,
       "v4Score": 30.7417,
       "v3BiasPct": -26.646,
-      "v4BiasPct": -26.646
+      "v4BiasPct": -26.646,
+      "hybridSource": "v4",
+      "hybrid": 56.82,
+      "hybridLow": 32.32,
+      "hybridHigh": 92.37,
+      "hybridScore": 30.7417,
+      "hybridBiasPct": -26.646
     },
     {
       "ticker": "TRV",
@@ -584,7 +771,13 @@
       "v3Score": 136.946,
       "v4Score": 136.946,
       "v3BiasPct": -81.2866,
-      "v4BiasPct": -81.2866
+      "v4BiasPct": -81.2866,
+      "hybridSource": "v4",
+      "hybrid": 63.88,
+      "hybridLow": 58.56,
+      "hybridHigh": 69.99,
+      "hybridScore": 136.946,
+      "hybridBiasPct": -81.2866
     },
     {
       "ticker": "UNH",
@@ -609,7 +802,13 @@
       "v3Score": 68.212,
       "v4Score": 61.5743,
       "v3BiasPct": -50.8642,
-      "v4BiasPct": -47.0798
+      "v4BiasPct": -47.0798,
+      "hybridSource": "v4",
+      "hybrid": 145.43,
+      "hybridLow": 92.23,
+      "hybridHigh": 230.23,
+      "hybridScore": 61.5743,
+      "hybridBiasPct": -47.0798
     },
     {
       "ticker": "VZ",
@@ -636,7 +835,13 @@
       "v3Score": 54.2477,
       "v4Score": 40.5268,
       "v3BiasPct": -42.6731,
-      "v4BiasPct": -33.6983
+      "v4BiasPct": -33.6983,
+      "hybridSource": "v3-fallback",
+      "hybrid": 53.4,
+      "hybridLow": 21.39,
+      "hybridHigh": 116.78,
+      "hybridScore": 54.2477,
+      "hybridBiasPct": -42.6731
     },
     {
       "ticker": "WMT",
@@ -661,7 +866,13 @@
       "v3Score": 26.1236,
       "v4Score": 26.1236,
       "v3BiasPct": 30.0485,
-      "v4BiasPct": 30.0485
+      "v4BiasPct": 30.0485,
+      "hybridSource": "v4",
+      "hybrid": 96.47,
+      "hybridLow": 66.44,
+      "hybridHigh": 158.64,
+      "hybridScore": 26.1236,
+      "hybridBiasPct": 30.0485
     },
     {
       "ticker": "LMT",
@@ -686,7 +897,13 @@
       "v3Score": 58.9045,
       "v4Score": 48.2598,
       "v3BiasPct": -45.5029,
-      "v4BiasPct": -38.8784
+      "v4BiasPct": -38.8784,
+      "hybridSource": "v4",
+      "hybrid": 168.94,
+      "hybridLow": 104.18,
+      "hybridHigh": 276.62,
+      "hybridScore": 48.2598,
+      "hybridBiasPct": -38.8784
     },
     {
       "ticker": "GD",
@@ -711,7 +928,13 @@
       "v3Score": 43.438,
       "v4Score": 34.6869,
       "v3BiasPct": -35.6871,
-      "v4BiasPct": -29.5602
+      "v4BiasPct": -29.5602,
+      "hybridSource": "v4",
+      "hybrid": 105.54,
+      "hybridLow": 47.87,
+      "hybridHigh": 202.09,
+      "hybridScore": 34.6869,
+      "hybridBiasPct": -29.5602
     },
     {
       "ticker": "FDX",
@@ -736,7 +959,13 @@
       "v3Score": 19.5105,
       "v4Score": 13.3322,
       "v3BiasPct": -17.7764,
-      "v4BiasPct": 14.2844
+      "v4BiasPct": 14.2844,
+      "hybridSource": "v4",
+      "hybrid": 126.33,
+      "hybridLow": 38.12,
+      "hybridHigh": 208.12,
+      "hybridScore": 13.3322,
+      "hybridBiasPct": 14.2844
     },
     {
       "ticker": "T",
@@ -761,7 +990,13 @@
       "v3Score": 21.3222,
       "v4Score": 3.2267,
       "v3BiasPct": -19.268,
-      "v4BiasPct": -3.1755
+      "v4BiasPct": -3.1755,
+      "hybridSource": "v4",
+      "hybrid": 35.98,
+      "hybridLow": 22.66,
+      "hybridHigh": 58.5,
+      "hybridScore": 3.2267,
+      "hybridBiasPct": -3.1755
     },
     {
       "ticker": "ADP",
@@ -786,7 +1021,13 @@
       "v3Score": 59.4944,
       "v4Score": 43.2046,
       "v3BiasPct": -45.8541,
-      "v4BiasPct": -35.5294
+      "v4BiasPct": -35.5294,
+      "hybridSource": "v4",
+      "hybrid": 68.5,
+      "hybridLow": 39.66,
+      "hybridHigh": 112.53,
+      "hybridScore": 43.2046,
+      "hybridBiasPct": -35.5294
     }
   ]
 }

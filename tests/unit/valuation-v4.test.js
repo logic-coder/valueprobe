@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { presentValue, residualIncomeValue } from '../../src/lib/dcf.js'
 import { evaluateV4, payoutCoverage, routeEvidence, v4Summary, V4_POLICY } from '../../src/lib/valuationV4.js'
 import { buildV4Report } from '../../scripts/research/v4-shadow-lib.mjs'
-import { summarizeV4Rows } from '../../scripts/research/v4-validation-lib.mjs'
+import { buildV4Validation, relativeIntervalScore, summarizeV4Rows } from '../../scripts/research/v4-validation-lib.mjs'
 
 const v3 = {
   status: 'ok', value: 30, price: 20,
@@ -133,5 +133,83 @@ describe('v4 shadow valuation', () => {
     expect(refused).toMatchObject({ status: 'refused', comparability: 'refused', pointEstimateAllowed: false, reasons: ['UNIT_UNRECONCILED'] })
     expect(v4Summary([refused, evaluateV4({ financial_institution: false, classification_basis: 'industry' }, cashAnnual, { v3 })]))
       .toMatchObject({ universe: 2, valued: 1, refused: 1, missingPayout: 2 })
+  })
+
+  it('scores relative Winkler intervals and rejects incomplete bounds', () => {
+    expect(relativeIntervalScore(10, 8, 12)).toBe(0.4)
+    expect(relativeIntervalScore(7, 8, 12)).toBe(2)
+    expect(relativeIntervalScore(13, 8, 12)).toBe(1.0769)
+    expect(relativeIntervalScore(10, 12, 8)).toBeNull()
+    expect(relativeIntervalScore(0, 8, 12)).toBeNull()
+    expect(relativeIntervalScore(10, null, 12)).toBeNull()
+  })
+
+  it('adopts v4 only for comparable rows and otherwise falls back to v3', () => {
+    const fact = (fy, value) => ({ fy, val: value, periodEnd: fy + '-12-31', availableAt: (fy + 1) + '-02-01', source: 'synthetic-test' })
+    const company = (ticker, withCash) => ({
+      ticker, cik: ticker === 'CASH' ? 1 : 2, industry: 'Technology', tangibleBook: 100,
+      epsSeries: Array.from({ length: 10 }, (_, index) => fact(2010 + index, 2)),
+      baseYears: [2017, 2018, 2019].map((fy) => ({
+        ...fact(fy, 2), ocf: withCash ? 35 : 0, capex: withCash ? 10 : 0, shares: 10,
+        depreciation: 0, sbc: 0, income: 20, operatingIncome: 20, nonoperatingGain: 0,
+      })),
+      revenueChecks: [2017, 2018, 2019].map((fy) => ({ ...fact(fy, 2), revenue: 100, shares: 10 })),
+      observations: Array.from({ length: 10 }, (_, index) => ({ ...fact(2020 + index, 2), ocf: 30, capex: 10, shares: 10 })),
+      epsObservations: Array.from({ length: 10 }, (_, index) => ({ ...fact(2020 + index, 2), eps: 2 })),
+    })
+    const report = buildV4Validation({ asOf: '2020-03-15', yieldPct: 4.73, companies: [company('CASH', true), company('FALLBACK', false)] })
+    const cash = report.rows.find((row) => row.ticker === 'CASH')
+    const fallback = report.rows.find((row) => row.ticker === 'FALLBACK')
+    expect(cash.v4Comparability).toBe('comparable')
+    expect(cash).toMatchObject({ hybridSource: 'v4', hybrid: cash.v4, hybridLow: cash.v4Low, hybridHigh: cash.v4High, hybridScore: cash.v4Score })
+    expect(fallback.v4Comparability).toBe('scenario')
+    expect(fallback).toMatchObject({ hybridSource: 'v3-fallback', hybrid: fallback.v3, hybridLow: fallback.v3Low, hybridHigh: fallback.v3High, hybridScore: fallback.v3Score })
+    expect(report.summary.hybrid).toMatchObject({ paired: 2, v4Adopted: 1, v3Fallback: 1 })
+  })
+
+  it('scores the final hybrid output across both v4 adoptions and v3 fallbacks', () => {
+    const rows = [
+      { v3Score: 10, v4Score: 5, hybridScore: 5, hybridSource: 'v4', hybridBiasPct: 0, realisedCash: 10, v3Low: 1, v3High: 20, hybridLow: 1, hybridHigh: 20, v4Comparability: 'comparable' },
+      { v3Score: 10, v4Score: 50, hybridScore: 10, hybridSource: 'v3-fallback', hybridBiasPct: 0, realisedCash: 10, v3Low: 1, v3High: 20, hybridLow: 1, hybridHigh: 20, v4Comparability: 'scenario' },
+    ]
+    const summary = summarizeV4Rows(rows)
+    expect(summary.hybrid).toMatchObject({ paired: 2, v4Adopted: 1, v3Fallback: 1, medianSmapePct: 7.5, wins: 1, losses: 0, ties: 1 })
+    expect(summary.hybridRobustness).toMatchObject({ active: 1, activeWins: 1, activeLosses: 0 })
+    expect(summary.hybridRobustness.bootstrapMedianBetterPct).toBeGreaterThan(50)
+  })
+
+  it('reports no bootstrap evidence when the hybrid never differs from v3', () => {
+    const row = {
+      v3Score: 10, v4Score: 5, hybridScore: 10, hybridSource: 'v3-fallback', hybridBiasPct: 0,
+      realisedCash: 10, v3Low: 1, v3High: 20, hybridLow: 1, hybridHigh: 20, v4Comparability: 'scenario',
+    }
+    const summary = summarizeV4Rows([row, row])
+    expect(summary.hybridRobustness).toMatchObject({ active: 0, activeWins: 0, activeLosses: 0, bootstrapReplicates: 0, bootstrapMedianBetterPct: null })
+  })
+
+  it('gates on interval score instead of coverage and fails closed on missing bounds', () => {
+    const rows = Array.from({ length: 15 }, (_, index) => ({
+      v3Score: 10, v4Score: 5, v3BiasPct: 0, v4BiasPct: 0,
+      realisedCash: [8, 10, 12][index % 3], v3Low: 9, v3High: 11, v4Low: 1, v4High: 19,
+      v4Comparability: 'comparable',
+    }))
+    const wider = summarizeV4Rows(rows)
+    expect(wider.pointEstimate.v3BandCoveragePct).toBe(33.3333)
+    expect(wider.pointEstimate.v4BandCoveragePct).toBe(100)
+    expect(wider.pointEstimate.medianWidthRatio).toBe(9)
+    expect(wider.pointEstimate.v4MedianIntervalScorePct).toBeGreaterThan(wider.pointEstimate.v3MedianIntervalScorePct)
+    expect(wider.passesPredeclaredGates).toBe(false)
+    const equal = rows.map((row) => ({ ...row, v4Low: row.v3Low, v4High: row.v3High }))
+    expect(summarizeV4Rows(equal).passesPredeclaredGates).toBe(true)
+    const missing = equal.map((row, index) => index === 0 ? { ...row, v4High: null } : row)
+    expect(summarizeV4Rows(missing).passesPredeclaredGates).toBe(false)
+    expect(summarizeV4Rows(missing).pointEstimate).toMatchObject({ v4MissingBounds: 1, v4NonPositiveRealisedCash: 0 })
+    const nonPositive = equal.map((row, index) => index === 0 ? { ...row, realisedCash: 0 } : row)
+    expect(summarizeV4Rows(nonPositive).passesPredeclaredGates).toBe(false)
+    expect(summarizeV4Rows(nonPositive).pointEstimate).toMatchObject({
+      v3IntervalScored: 14, v4IntervalScored: 14,
+      v3MissingBounds: 0, v4MissingBounds: 0,
+      v3NonPositiveRealisedCash: 1, v4NonPositiveRealisedCash: 1,
+    })
   })
 })
