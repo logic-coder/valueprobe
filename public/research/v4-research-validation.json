@@ -1,0 +1,1415 @@
+{
+  "schemaVersion": 1,
+  "kind": "v4-research-purged-walk-forward-validation",
+  "policyVersion": "v4",
+  "protocolVersion": "v4",
+  "protocolHash": "0cbfc1cd7b5b5a42b6f69d4f1a50cb290dceff448fb080a88ac137bbd128e431",
+  "officialBaseline": "v3",
+  "release": {
+    "stage": "research",
+    "promoted": false,
+    "preview": {
+      "enabled": false
+    },
+    "canary": {
+      "enabled": false
+    },
+    "rollback": {
+      "target": "v3",
+      "automatic": true,
+      "drillRequired": true
+    }
+  },
+  "promoted": false,
+  "dataContract": {
+    "valid": true,
+    "reasons": [],
+    "companies": 30,
+    "asOf": "2015-10-31",
+    "universeHash": "31a029f9687bb19ac1179b18d185054dd0d8d27fb965bc515633eff8d7af9eda",
+    "issueCounts": {},
+    "issues": []
+  },
+  "status": "blocked",
+  "riskBudget": {
+    "minimumPaired": 20,
+    "economicMargin": 0.02,
+    "maximumP90Regression": 0.05,
+    "intervalNonInferiorityMargin": 0.05,
+    "coverageTolerance": 0.15,
+    "maximumRefusalRate": 0.25,
+    "minimumSubgroupSize": 5,
+    "maximumSubgroupRegression": 0.05,
+    "protocolHash": "0cbfc1cd7b5b5a42b6f69d4f1a50cb290dceff448fb080a88ac137bbd128e431",
+    "finalHoldout": {
+      "sealed": true,
+      "source": "scripts/research/v4-research-holdout-2018.json",
+      "universeHash": "6363a23c71bab7eae832a9a0030095156f9e765a8f613ace9c38beb2a23ada70",
+      "panelSha256": "4ee3edeb98a5d21ab36788b723371b08de966e9ca7398e194325fbb439e93563"
+    },
+    "engineering": {
+      "deterministicReplay": true,
+      "registeredReasonCodesOnly": true,
+      "zeroCriticalFindings": false,
+      "independentApproval": false,
+      "rollbackDrill": false
+    },
+    "registeredAt": "2026-11-28",
+    "status": "preregistered-before-holdout-scoring"
+  },
+  "finalHoldout": {
+    "sealed": true,
+    "scored": true,
+    "rows": 23,
+    "source": "scripts/research/v4-research-holdout-2018.json",
+    "expectedUniverseHash": "6363a23c71bab7eae832a9a0030095156f9e765a8f613ace9c38beb2a23ada70",
+    "actualUniverseHash": "6363a23c71bab7eae832a9a0030095156f9e765a8f613ace9c38beb2a23ada70",
+    "expectedPanelSha256": "4ee3edeb98a5d21ab36788b723371b08de966e9ca7398e194325fbb439e93563",
+    "actualPanelSha256": "4ee3edeb98a5d21ab36788b723371b08de966e9ca7398e194325fbb439e93563"
+  },
+  "development": {
+    "rows": 26,
+    "skipped": [
+      {
+        "cik": 66740,
+        "fy": 2012,
+        "reason": "V4_RESEARCH_INPUT_MISSING"
+      },
+      {
+        "cik": 66740,
+        "fy": 2013,
+        "reason": "V4_RESEARCH_INPUT_MISSING"
+      },
+      {
+        "cik": 4962,
+        "fy": 2012,
+        "reason": "V4_RESEARCH_INPUT_MISSING"
+      },
+      {
+        "cik": 4962,
+        "fy": 2013,
+        "reason": "V4_RESEARCH_INPUT_MISSING"
+      },
+      {
+        "cik": 320193,
+        "fy": 2012,
+        "reason": "V4_RESEARCH_INPUT_MISSING"
+      },
+      {
+        "cik": 320193,
+        "fy": 2013,
+        "reason": "V4_RESEARCH_INPUT_MISSING"
+      },
+      {
+        "cik": 12927,
+        "fy": 2012,
+        "reason": "V4_RESEARCH_INPUT_MISSING"
+      },
+      {
+        "cik": 12927,
+        "fy": 2013,
+        "reason": "V4_RESEARCH_INPUT_MISSING"
+      },
+      {
+        "cik": 18230,
+        "fy": 2012,
+        "reason": "V4_RESEARCH_INPUT_MISSING"
+      },
+      {
+        "cik": 18230,
+        "fy": 2013,
+        "reason": "V4_RESEARCH_INPUT_MISSING"
+      },
+      {
+        "cik": 93410,
+        "fy": 2012,
+        "reason": "V4_RESEARCH_INPUT_MISSING"
+      },
+      {
+        "cik": 93410,
+        "fy": 2013,
+        "reason": "V4_RESEARCH_INPUT_MISSING"
+      },
+      {
+        "cik": 858877,
+        "fy": 2012,
+        "reason": "V4_RESEARCH_INPUT_MISSING"
+      },
+      {
+        "cik": 858877,
+        "fy": 2013,
+        "reason": "V4_RESEARCH_INPUT_MISSING"
+      },
+      {
+        "cik": 21344,
+        "fy": 2012,
+        "reason": "V4_RESEARCH_INPUT_MISSING"
+      },
+      {
+        "cik": 21344,
+        "fy": 2013,
+        "reason": "V4_RESEARCH_INPUT_MISSING"
+      },
+      {
+        "cik": 30554,
+        "fy": 2012,
+        "reason": "V4_RESEARCH_INPUT_MISSING"
+      },
+      {
+        "cik": 30554,
+        "fy": 2013,
+        "reason": "V4_RESEARCH_INPUT_MISSING"
+      },
+      {
+        "cik": 34088,
+        "fy": 2013,
+        "reason": "V4_RESEARCH_INPUT_MISSING"
+      },
+      {
+        "cik": 40545,
+        "fy": 2013,
+        "reason": "V4_RESEARCH_INPUT_MISSING"
+      },
+      {
+        "cik": 886982,
+        "fy": 2012,
+        "reason": "V4_RESEARCH_INPUT_MISSING"
+      },
+      {
+        "cik": 886982,
+        "fy": 2013,
+        "reason": "V4_RESEARCH_INPUT_MISSING"
+      },
+      {
+        "cik": 354950,
+        "fy": 2012,
+        "reason": "V4_RESEARCH_INPUT_MISSING"
+      },
+      {
+        "cik": 354950,
+        "fy": 2013,
+        "reason": "V4_RESEARCH_INPUT_MISSING"
+      },
+      {
+        "cik": 50863,
+        "fy": 2012,
+        "reason": "V4_RESEARCH_INPUT_MISSING"
+      },
+      {
+        "cik": 50863,
+        "fy": 2013,
+        "reason": "V4_RESEARCH_INPUT_MISSING"
+      },
+      {
+        "cik": 51143,
+        "fy": 2012,
+        "reason": "V4_RESEARCH_INPUT_MISSING"
+      },
+      {
+        "cik": 51143,
+        "fy": 2013,
+        "reason": "V4_RESEARCH_INPUT_MISSING"
+      },
+      {
+        "cik": 200406,
+        "fy": 2013,
+        "reason": "V4_RESEARCH_INPUT_MISSING"
+      },
+      {
+        "cik": 200406,
+        "fy": 2014,
+        "reason": "V4_RESEARCH_INPUT_MISSING"
+      },
+      {
+        "cik": 63908,
+        "fy": 2012,
+        "reason": "V4_RESEARCH_INPUT_MISSING"
+      },
+      {
+        "cik": 63908,
+        "fy": 2013,
+        "reason": "V4_RESEARCH_INPUT_MISSING"
+      },
+      {
+        "cik": 310158,
+        "fy": 2012,
+        "reason": "V4_RESEARCH_INPUT_MISSING"
+      },
+      {
+        "cik": 310158,
+        "fy": 2013,
+        "reason": "V4_RESEARCH_INPUT_MISSING"
+      },
+      {
+        "cik": 789019,
+        "fy": 2012,
+        "reason": "V4_RESEARCH_INPUT_MISSING"
+      },
+      {
+        "cik": 789019,
+        "fy": 2013,
+        "reason": "V4_RESEARCH_INPUT_MISSING"
+      },
+      {
+        "cik": 78003,
+        "fy": 2012,
+        "reason": "V4_RESEARCH_INPUT_MISSING"
+      },
+      {
+        "cik": 78003,
+        "fy": 2013,
+        "reason": "V4_RESEARCH_INPUT_MISSING"
+      },
+      {
+        "cik": 80424,
+        "fy": 2012,
+        "reason": "V4_RESEARCH_INPUT_MISSING"
+      },
+      {
+        "cik": 80424,
+        "fy": 2013,
+        "reason": "V4_RESEARCH_INPUT_MISSING"
+      },
+      {
+        "cik": 101829,
+        "fy": 2012,
+        "reason": "V4_RESEARCH_INPUT_MISSING"
+      },
+      {
+        "cik": 101829,
+        "fy": 2013,
+        "reason": "V4_RESEARCH_INPUT_MISSING"
+      },
+      {
+        "cik": 731766,
+        "fy": 2012,
+        "reason": "V4_RESEARCH_INPUT_MISSING"
+      },
+      {
+        "cik": 731766,
+        "fy": 2013,
+        "reason": "V4_RESEARCH_INPUT_MISSING"
+      },
+      {
+        "cik": 732712,
+        "fy": 2012,
+        "reason": "V4_RESEARCH_INPUT_MISSING"
+      },
+      {
+        "cik": 732712,
+        "fy": 2013,
+        "reason": "V4_RESEARCH_INPUT_MISSING"
+      },
+      {
+        "cik": 104169,
+        "fy": 2012,
+        "reason": "V4_RESEARCH_INPUT_MISSING"
+      },
+      {
+        "cik": 104169,
+        "fy": 2013,
+        "reason": "V4_RESEARCH_INPUT_MISSING"
+      },
+      {
+        "cik": 1001039,
+        "fy": 2012,
+        "reason": "V4_RESEARCH_INPUT_MISSING"
+      },
+      {
+        "cik": 1001039,
+        "fy": 2013,
+        "reason": "V4_RESEARCH_INPUT_MISSING"
+      }
+    ],
+    "folds": [
+      {
+        "year": 2014,
+        "status": "skipped",
+        "training": 0,
+        "test": 1,
+        "reason": "V4_RESEARCH_SAMPLE_INSUFFICIENT"
+      },
+      {
+        "year": 2015,
+        "status": "skipped",
+        "training": 0,
+        "test": 25,
+        "reason": "V4_RESEARCH_SAMPLE_INSUFFICIENT"
+      }
+    ]
+  },
+  "summary": {
+    "v3": {
+      "paired": 23,
+      "mae": 2.7271,
+      "medianAe": 1.0403,
+      "p90Ae": 6.6766,
+      "smape": 0.4307,
+      "medianSmape": 0.3397,
+      "p90Smape": 1.1497,
+      "bias": -2.2183,
+      "intervalScored": 23,
+      "coverage": 0.6957,
+      "medianIntervalScore": 0.9732,
+      "p90IntervalScore": 4.2392,
+      "meanWidth": 5.4586
+    },
+    "zeroGrowthEarnings": {
+      "paired": 23,
+      "mae": 3.0347,
+      "medianAe": 1.6427,
+      "p90Ae": 6.8631,
+      "smape": 0.4924,
+      "medianSmape": 0.3984,
+      "p90Smape": 1.1151,
+      "bias": -2.6099,
+      "intervalScored": 23,
+      "coverage": 0.6522,
+      "medianIntervalScore": 1.4683,
+      "p90IntervalScore": 4.2973,
+      "meanWidth": 8.0829
+    },
+    "zeroGrowthCash": {
+      "paired": 23,
+      "mae": 2.3592,
+      "medianAe": 1.0721,
+      "p90Ae": 5.3841,
+      "smape": 0.3729,
+      "medianSmape": 0.2274,
+      "p90Smape": 0.887,
+      "bias": -1.8163,
+      "intervalScored": 23,
+      "coverage": 0.6957,
+      "medianIntervalScore": 0.7531,
+      "p90IntervalScore": 3.4754,
+      "meanWidth": 4.2381
+    },
+    "symmetricBlend": {
+      "paired": 23,
+      "mae": 2.7347,
+      "medianAe": 1.1715,
+      "p90Ae": 6.2886,
+      "smape": 0.436,
+      "medianSmape": 0.3414,
+      "p90Smape": 0.8649,
+      "bias": -2.3252,
+      "intervalScored": 23,
+      "coverage": 0.6957,
+      "medianIntervalScore": 1.1133,
+      "p90IntervalScore": 3.0525,
+      "meanWidth": 7.0046
+    },
+    "accrualQuality": {
+      "paired": 23,
+      "mae": 2.7891,
+      "medianAe": 1.4237,
+      "p90Ae": 6.6519,
+      "smape": 0.4392,
+      "medianSmape": 0.3762,
+      "p90Smape": 1.0525,
+      "bias": -2.391,
+      "intervalScored": 23,
+      "coverage": 0.6957,
+      "medianIntervalScore": 1.0822,
+      "p90IntervalScore": 3.9577,
+      "meanWidth": 7.4821
+    }
+  },
+  "promotion": {
+    "promoted": false,
+    "eligibleForIndependentReview": false,
+    "blockers": [
+      "V4_RESEARCH_CONFIDENCE_INCLUDES_ZERO",
+      "V4_RESEARCH_ENGINEERING_GATE_FAILED",
+      "V4_RESEARCH_INTERVAL_REGRESSION",
+      "V4_RESEARCH_PRIMARY_MARGIN_NOT_MET"
+    ],
+    "checks": {
+      "paired": 23,
+      "minimumPaired": 20,
+      "primaryImprovement": -0.0053,
+      "economicMargin": 0.02,
+      "bootstrap": {
+        "mean": -0.0052,
+        "lower95": -0.1362,
+        "upper95": 0.146,
+        "clusters": 23,
+        "replicates": 2000,
+        "seed": 7795497
+      },
+      "tailRegression": -0.2848,
+      "maximumP90Regression": 0.05,
+      "intervalRegression": 0.1401,
+      "intervalNonInferiorityMargin": 0.05,
+      "coverageDeviation": 0.1043,
+      "coverageTolerance": 0.15,
+      "refusalRate": 0.2,
+      "maximumRefusalRate": 0.25,
+      "subgroups": [
+        {
+          "industry": "Technology",
+          "paired": 5,
+          "regression": -0.0477
+        }
+      ],
+      "candidate": {
+        "paired": 23,
+        "mae": 2.7347,
+        "medianAe": 1.1715,
+        "p90Ae": 6.2886,
+        "smape": 0.436,
+        "medianSmape": 0.3414,
+        "p90Smape": 0.8649,
+        "bias": -2.3252,
+        "intervalScored": 23,
+        "coverage": 0.6957,
+        "medianIntervalScore": 1.1133,
+        "p90IntervalScore": 3.0525,
+        "meanWidth": 7.0046
+      },
+      "v3": {
+        "paired": 23,
+        "mae": 2.7271,
+        "medianAe": 1.0403,
+        "p90Ae": 6.6766,
+        "smape": 0.4307,
+        "medianSmape": 0.3397,
+        "p90Smape": 1.1497,
+        "bias": -2.2183,
+        "intervalScored": 23,
+        "coverage": 0.6957,
+        "medianIntervalScore": 0.9732,
+        "p90IntervalScore": 4.2392,
+        "meanWidth": 5.4586
+      }
+    }
+  },
+  "predictions": [
+    {
+      "issuer": "320193",
+      "ticker": "AAPL",
+      "industry": "Technology",
+      "entryYear": 2017,
+      "decisionAt": "2017-11-03",
+      "decisionYear": 2017,
+      "targetFy": 2018,
+      "split": "holdout",
+      "actual": 13.5122,
+      "predictions": {
+        "v3": 9.22,
+        "zeroGrowthEarnings": 9.2067,
+        "zeroGrowthCash": 9.9618,
+        "symmetricBlend": 9.4776,
+        "accrualQuality": 9.5654
+      },
+      "intervals": {
+        "v3": {
+          "low": 6.994,
+          "high": 12.4526
+        },
+        "zeroGrowthEarnings": {
+          "low": 4.3014,
+          "high": 12.3843
+        },
+        "zeroGrowthCash": {
+          "low": 8.1597,
+          "high": 12.3979
+        },
+        "symmetricBlend": {
+          "low": 5.7843,
+          "high": 12.7889
+        },
+        "accrualQuality": {
+          "low": 5.403,
+          "high": 12.8851
+        }
+      }
+    },
+    {
+      "issuer": "1001039",
+      "ticker": "DIS",
+      "industry": "CommunicationServices",
+      "entryYear": 2017,
+      "decisionAt": "2017-11-22",
+      "decisionYear": 2017,
+      "targetFy": 2018,
+      "split": "holdout",
+      "actual": 6.6032,
+      "predictions": {
+        "v3": 6.1679,
+        "zeroGrowthEarnings": 5.6907,
+        "zeroGrowthCash": 5.2549,
+        "symmetricBlend": 5.5344,
+        "accrualQuality": 5.5875
+      },
+      "intervals": {
+        "v3": {
+          "low": 3.9419,
+          "high": 9.4005
+        },
+        "zeroGrowthEarnings": {
+          "low": 0.7854,
+          "high": 8.8683
+        },
+        "zeroGrowthCash": {
+          "low": 3.4528,
+          "high": 7.6909
+        },
+        "symmetricBlend": {
+          "low": 1.8411,
+          "high": 8.8458
+        },
+        "accrualQuality": {
+          "low": 1.425,
+          "high": 8.9072
+        }
+      }
+    },
+    {
+      "issuer": "66740",
+      "ticker": "MMM",
+      "industry": "Industrials",
+      "entryYear": 2017,
+      "decisionAt": "2018-02-08",
+      "decisionYear": 2018,
+      "targetFy": 2018,
+      "split": "holdout",
+      "actual": 8.4439,
+      "predictions": {
+        "v3": 8.1431,
+        "zeroGrowthEarnings": 7.9288,
+        "zeroGrowthCash": 8.1962,
+        "symmetricBlend": 8.0247,
+        "accrualQuality": 8.0617
+      },
+      "intervals": {
+        "v3": {
+          "low": 5.9171,
+          "high": 11.3757
+        },
+        "zeroGrowthEarnings": {
+          "low": 3.0235,
+          "high": 11.1064
+        },
+        "zeroGrowthCash": {
+          "low": 6.3941,
+          "high": 10.6322
+        },
+        "symmetricBlend": {
+          "low": 4.3315,
+          "high": 11.3361
+        },
+        "accrualQuality": {
+          "low": 3.8993,
+          "high": 11.3814
+        }
+      }
+    },
+    {
+      "issuer": "101829",
+      "ticker": "UTX",
+      "industry": "Industrials",
+      "entryYear": 2017,
+      "decisionAt": "2018-02-09",
+      "decisionYear": 2018,
+      "targetFy": 2018,
+      "split": "holdout",
+      "actual": 1.396,
+      "predictions": {
+        "v3": 6.5892,
+        "zeroGrowthEarnings": 6.1191,
+        "zeroGrowthCash": 5.8484,
+        "symmetricBlend": 6.022,
+        "accrualQuality": 5.8639
+      },
+      "intervals": {
+        "v3": {
+          "low": 4.3632,
+          "high": 9.8218
+        },
+        "zeroGrowthEarnings": {
+          "low": 1.2138,
+          "high": 9.2967
+        },
+        "zeroGrowthCash": {
+          "low": 4.0463,
+          "high": 8.2845
+        },
+        "symmetricBlend": {
+          "low": 2.3288,
+          "high": 9.3334
+        },
+        "accrualQuality": {
+          "low": 1.7014,
+          "high": 9.1836
+        }
+      }
+    },
+    {
+      "issuer": "12927",
+      "ticker": "BA",
+      "industry": "Industrials",
+      "entryYear": 2017,
+      "decisionAt": "2018-02-12",
+      "decisionYear": 2018,
+      "targetFy": 2018,
+      "split": "holdout",
+      "actual": 24.0714,
+      "predictions": {
+        "v3": 10.7816,
+        "zeroGrowthEarnings": 7.6151,
+        "zeroGrowthCash": 12.8756,
+        "symmetricBlend": 9.502,
+        "accrualQuality": 8.7587
+      },
+      "intervals": {
+        "v3": {
+          "low": 8.5556,
+          "high": 14.0142
+        },
+        "zeroGrowthEarnings": {
+          "low": 2.7098,
+          "high": 10.7927
+        },
+        "zeroGrowthCash": {
+          "low": 11.0735,
+          "high": 15.3117
+        },
+        "symmetricBlend": {
+          "low": 5.8088,
+          "high": 12.8134
+        },
+        "accrualQuality": {
+          "low": 4.5963,
+          "high": 12.0784
+        }
+      }
+    },
+    {
+      "issuer": "731766",
+      "ticker": "UNH",
+      "industry": "Healthcare",
+      "entryYear": 2017,
+      "decisionAt": "2018-02-13",
+      "decisionYear": 2018,
+      "targetFy": 2018,
+      "split": "holdout",
+      "actual": 14.2256,
+      "predictions": {
+        "v3": 10.095,
+        "zeroGrowthEarnings": 7.249,
+        "zeroGrowthCash": 8.6086,
+        "symmetricBlend": 7.7367,
+        "accrualQuality": 7.5221
+      },
+      "intervals": {
+        "v3": {
+          "low": 7.869,
+          "high": 13.3276
+        },
+        "zeroGrowthEarnings": {
+          "low": 2.3437,
+          "high": 10.4266
+        },
+        "zeroGrowthCash": {
+          "low": 6.8065,
+          "high": 11.0446
+        },
+        "symmetricBlend": {
+          "low": 4.0435,
+          "high": 11.0481
+        },
+        "accrualQuality": {
+          "low": 3.3597,
+          "high": 10.8418
+        }
+      }
+    },
+    {
+      "issuer": "18230",
+      "ticker": "CAT",
+      "industry": "Industrials",
+      "entryYear": 2017,
+      "decisionAt": "2018-02-15",
+      "decisionYear": 2018,
+      "targetFy": 2018,
+      "split": "holdout",
+      "actual": 9.1774,
+      "predictions": {
+        "v3": 2.13,
+        "zeroGrowthEarnings": 1.2581,
+        "zeroGrowthCash": 8.0385,
+        "symmetricBlend": 3.6902,
+        "accrualQuality": 2.7321
+      },
+      "intervals": {
+        "v3": {
+          "low": -0.096,
+          "high": 5.3626
+        },
+        "zeroGrowthEarnings": {
+          "low": -3.6472,
+          "high": 4.4357
+        },
+        "zeroGrowthCash": {
+          "low": 6.2364,
+          "high": 10.4746
+        },
+        "symmetricBlend": {
+          "low": -0.003,
+          "high": 7.0016
+        },
+        "accrualQuality": {
+          "low": -1.4303,
+          "high": 6.0518
+        }
+      }
+    },
+    {
+      "issuer": "4962",
+      "ticker": "AXP",
+      "industry": "Financials",
+      "entryYear": 2017,
+      "decisionAt": "2018-02-16",
+      "decisionYear": 2018,
+      "targetFy": 2018,
+      "split": "holdout",
+      "actual": 9.0352,
+      "predictions": {
+        "v3": 0.4533,
+        "zeroGrowthEarnings": 5.1476,
+        "zeroGrowthCash": 9.7143,
+        "symmetricBlend": 6.7857,
+        "accrualQuality": 6.1404
+      },
+      "intervals": {
+        "v3": {
+          "low": -1.7727,
+          "high": 3.6859
+        },
+        "zeroGrowthEarnings": {
+          "low": 0.2423,
+          "high": 8.3252
+        },
+        "zeroGrowthCash": {
+          "low": 7.9122,
+          "high": 12.1504
+        },
+        "symmetricBlend": {
+          "low": 3.0924,
+          "high": 10.0971
+        },
+        "accrualQuality": {
+          "low": 1.9779,
+          "high": 9.4601
+        }
+      }
+    },
+    {
+      "issuer": "50863",
+      "ticker": "INTC",
+      "industry": "Technology",
+      "entryYear": 2017,
+      "decisionAt": "2018-02-16",
+      "decisionYear": 2018,
+      "targetFy": 2018,
+      "split": "holdout",
+      "actual": 3.169,
+      "predictions": {
+        "v3": 2.1287,
+        "zeroGrowthEarnings": 2.1161,
+        "zeroGrowthCash": 2.475,
+        "symmetricBlend": 2.2448,
+        "accrualQuality": 2.1656
+      },
+      "intervals": {
+        "v3": {
+          "low": -0.0973,
+          "high": 5.3613
+        },
+        "zeroGrowthEarnings": {
+          "low": -2.7892,
+          "high": 5.2937
+        },
+        "zeroGrowthCash": {
+          "low": 0.6729,
+          "high": 4.911
+        },
+        "symmetricBlend": {
+          "low": -1.4484,
+          "high": 5.5562
+        },
+        "accrualQuality": {
+          "low": -1.9969,
+          "high": 5.4853
+        }
+      }
+    },
+    {
+      "issuer": "78003",
+      "ticker": "PFE",
+      "industry": "Healthcare",
+      "entryYear": 2017,
+      "decisionAt": "2018-02-22",
+      "decisionYear": 2018,
+      "targetFy": 2018,
+      "split": "holdout",
+      "actual": 2.4934,
+      "predictions": {
+        "v3": 2.3761,
+        "zeroGrowthEarnings": 1.1715,
+        "zeroGrowthCash": 2.3653,
+        "symmetricBlend": 1.5997,
+        "accrualQuality": 1.3969
+      },
+      "intervals": {
+        "v3": {
+          "low": 0.1501,
+          "high": 5.6087
+        },
+        "zeroGrowthEarnings": {
+          "low": -3.7338,
+          "high": 4.3491
+        },
+        "zeroGrowthCash": {
+          "low": 0.5632,
+          "high": 4.8013
+        },
+        "symmetricBlend": {
+          "low": -2.0935,
+          "high": 4.9111
+        },
+        "accrualQuality": {
+          "low": -2.7655,
+          "high": 4.7166
+        }
+      }
+    },
+    {
+      "issuer": "93410",
+      "ticker": "CVX",
+      "industry": "Energy",
+      "entryYear": 2017,
+      "decisionAt": "2018-02-22",
+      "decisionYear": 2018,
+      "targetFy": 2018,
+      "split": "holdout",
+      "actual": 8.8555,
+      "predictions": {
+        "v3": 4.126,
+        "zeroGrowthEarnings": 2.4464,
+        "zeroGrowthCash": -2.7801,
+        "symmetricBlend": 0.5717,
+        "accrualQuality": 1.8997
+      },
+      "intervals": {
+        "v3": {
+          "low": 1.9,
+          "high": 7.3586
+        },
+        "zeroGrowthEarnings": {
+          "low": -2.4589,
+          "high": 5.624
+        },
+        "zeroGrowthCash": {
+          "low": -4.5822,
+          "high": -0.3441
+        },
+        "symmetricBlend": {
+          "low": -3.1216,
+          "high": 3.883
+        },
+        "accrualQuality": {
+          "low": -2.2628,
+          "high": 5.2194
+        }
+      }
+    },
+    {
+      "issuer": "21344",
+      "ticker": "KO",
+      "industry": "ConsumerStaples",
+      "entryYear": 2017,
+      "decisionAt": "2018-02-23",
+      "decisionYear": 2018,
+      "targetFy": 2018,
+      "split": "holdout",
+      "actual": 1.4219,
+      "predictions": {
+        "v3": 1.168,
+        "zeroGrowthEarnings": 1.4946,
+        "zeroGrowthCash": 1.5218,
+        "symmetricBlend": 1.5044,
+        "accrualQuality": 1.5323
+      },
+      "intervals": {
+        "v3": {
+          "low": -1.058,
+          "high": 4.4006
+        },
+        "zeroGrowthEarnings": {
+          "low": -3.4107,
+          "high": 4.6722
+        },
+        "zeroGrowthCash": {
+          "low": -0.2803,
+          "high": 3.9579
+        },
+        "symmetricBlend": {
+          "low": -2.1889,
+          "high": 4.8157
+        },
+        "accrualQuality": {
+          "low": -2.6302,
+          "high": 4.8519
+        }
+      }
+    },
+    {
+      "issuer": "63908",
+      "ticker": "MCD",
+      "industry": "ConsumerDiscretionary",
+      "entryYear": 2017,
+      "decisionAt": "2018-02-23",
+      "decisionYear": 2018,
+      "targetFy": 2018,
+      "split": "holdout",
+      "actual": 5.5206,
+      "predictions": {
+        "v3": 5.7414,
+        "zeroGrowthEarnings": 5.4418,
+        "zeroGrowthCash": 5.1753,
+        "symmetricBlend": 5.3462,
+        "accrualQuality": 5.3838
+      },
+      "intervals": {
+        "v3": {
+          "low": 3.5154,
+          "high": 8.974
+        },
+        "zeroGrowthEarnings": {
+          "low": 0.5365,
+          "high": 8.6194
+        },
+        "zeroGrowthCash": {
+          "low": 3.3732,
+          "high": 7.6114
+        },
+        "symmetricBlend": {
+          "low": 1.653,
+          "high": 8.6576
+        },
+        "accrualQuality": {
+          "low": 1.2214,
+          "high": 8.7035
+        }
+      }
+    },
+    {
+      "issuer": "732712",
+      "ticker": "VZ",
+      "industry": "CommunicationServices",
+      "entryYear": 2017,
+      "decisionAt": "2018-02-23",
+      "decisionYear": 2018,
+      "targetFy": 2018,
+      "split": "holdout",
+      "actual": 4.279,
+      "predictions": {
+        "v3": 3.8775,
+        "zeroGrowthEarnings": 4.3682,
+        "zeroGrowthCash": 1.9752,
+        "symmetricBlend": 3.5098,
+        "accrualQuality": 3.9764
+      },
+      "intervals": {
+        "v3": {
+          "low": 1.6515,
+          "high": 7.1101
+        },
+        "zeroGrowthEarnings": {
+          "low": -0.5371,
+          "high": 7.5458
+        },
+        "zeroGrowthCash": {
+          "low": 0.1731,
+          "high": 4.4112
+        },
+        "symmetricBlend": {
+          "low": -0.1834,
+          "high": 6.8212
+        },
+        "accrualQuality": {
+          "low": -0.186,
+          "high": 7.2961
+        }
+      }
+    },
+    {
+      "issuer": "310158",
+      "ticker": "MRK",
+      "industry": "Healthcare",
+      "entryYear": 2017,
+      "decisionAt": "2018-02-27",
+      "decisionYear": 2018,
+      "targetFy": 2018,
+      "split": "holdout",
+      "actual": 3.2182,
+      "predictions": {
+        "v3": 2.2256,
+        "zeroGrowthEarnings": 1.4065,
+        "zeroGrowthCash": 3.1913,
+        "symmetricBlend": 2.0467,
+        "accrualQuality": 1.7945
+      },
+      "intervals": {
+        "v3": {
+          "low": -0.0004,
+          "high": 5.4582
+        },
+        "zeroGrowthEarnings": {
+          "low": -3.4988,
+          "high": 4.5841
+        },
+        "zeroGrowthCash": {
+          "low": 1.3892,
+          "high": 5.6274
+        },
+        "symmetricBlend": {
+          "low": -1.6465,
+          "high": 5.3581
+        },
+        "accrualQuality": {
+          "low": -2.3679,
+          "high": 5.1142
+        }
+      }
+    },
+    {
+      "issuer": "51143",
+      "ticker": "IBM",
+      "industry": "Technology",
+      "entryYear": 2017,
+      "decisionAt": "2018-02-27",
+      "decisionYear": 2018,
+      "targetFy": 2018,
+      "split": "holdout",
+      "actual": 13.3189,
+      "predictions": {
+        "v3": 10.6147,
+        "zeroGrowthEarnings": 12.3833,
+        "zeroGrowthCash": 14.3308,
+        "symmetricBlend": 13.0819,
+        "accrualQuality": 12.8067
+      },
+      "intervals": {
+        "v3": {
+          "low": 8.3887,
+          "high": 13.8473
+        },
+        "zeroGrowthEarnings": {
+          "low": 7.478,
+          "high": 15.5609
+        },
+        "zeroGrowthCash": {
+          "low": 12.5287,
+          "high": 16.7668
+        },
+        "symmetricBlend": {
+          "low": 9.3886,
+          "high": 16.3933
+        },
+        "accrualQuality": {
+          "low": 8.6443,
+          "high": 16.1264
+        }
+      }
+    },
+    {
+      "issuer": "34088",
+      "ticker": "XOM",
+      "industry": "Energy",
+      "entryYear": 2017,
+      "decisionAt": "2018-02-28",
+      "decisionYear": 2018,
+      "targetFy": 2018,
+      "split": "holdout",
+      "actual": 3.8821,
+      "predictions": {
+        "v3": 4.3193,
+        "zeroGrowthEarnings": 3.8489,
+        "zeroGrowthCash": 1.4275,
+        "symmetricBlend": 2.9803,
+        "accrualQuality": 3.5944
+      },
+      "intervals": {
+        "v3": {
+          "low": 2.0933,
+          "high": 7.5519
+        },
+        "zeroGrowthEarnings": {
+          "low": -1.0564,
+          "high": 7.0265
+        },
+        "zeroGrowthCash": {
+          "low": -0.3746,
+          "high": 3.8635
+        },
+        "symmetricBlend": {
+          "low": -0.7129,
+          "high": 6.2917
+        },
+        "accrualQuality": {
+          "low": -0.568,
+          "high": 6.9141
+        }
+      }
+    },
+    {
+      "issuer": "354950",
+      "ticker": "HD",
+      "industry": "ConsumerDiscretionary",
+      "entryYear": 2017,
+      "decisionAt": "2018-03-22",
+      "decisionYear": 2018,
+      "targetFy": 2018,
+      "split": "holdout",
+      "actual": 9.1802,
+      "predictions": {
+        "v3": 7.7107,
+        "zeroGrowthEarnings": 5.463,
+        "zeroGrowthCash": 6.5424,
+        "symmetricBlend": 5.8502,
+        "accrualQuality": 5.618
+      },
+      "intervals": {
+        "v3": {
+          "low": 5.4847,
+          "high": 10.9433
+        },
+        "zeroGrowthEarnings": {
+          "low": 0.5577,
+          "high": 8.6406
+        },
+        "zeroGrowthCash": {
+          "low": 4.7403,
+          "high": 8.9784
+        },
+        "symmetricBlend": {
+          "low": 2.1569,
+          "high": 9.1616
+        },
+        "accrualQuality": {
+          "low": 1.4556,
+          "high": 8.9377
+        }
+      }
+    },
+    {
+      "issuer": "104169",
+      "ticker": "WMT",
+      "industry": "ConsumerStaples",
+      "entryYear": 2017,
+      "decisionAt": "2018-03-30",
+      "decisionYear": 2018,
+      "targetFy": 2018,
+      "split": "holdout",
+      "actual": 6.3721,
+      "predictions": {
+        "v3": 4.174,
+        "zeroGrowthEarnings": 4.5676,
+        "zeroGrowthCash": 5.3,
+        "symmetricBlend": 4.8303,
+        "accrualQuality": 4.7268
+      },
+      "intervals": {
+        "v3": {
+          "low": 1.948,
+          "high": 7.4066
+        },
+        "zeroGrowthEarnings": {
+          "low": -0.3377,
+          "high": 7.7452
+        },
+        "zeroGrowthCash": {
+          "low": 3.4979,
+          "high": 7.736
+        },
+        "symmetricBlend": {
+          "low": 1.1371,
+          "high": 8.1417
+        },
+        "accrualQuality": {
+          "low": 0.5644,
+          "high": 8.0465
+        }
+      }
+    },
+    {
+      "issuer": "789019",
+      "ticker": "MSFT",
+      "industry": "Technology",
+      "entryYear": 2017,
+      "decisionAt": "2018-08-03",
+      "decisionYear": 2018,
+      "targetFy": 2018,
+      "split": "holdout",
+      "actual": 4.2059,
+      "predictions": {
+        "v3": 3.2339,
+        "zeroGrowthEarnings": 2.5632,
+        "zeroGrowthCash": 3.2059,
+        "symmetricBlend": 2.7937,
+        "accrualQuality": 2.7413
+      },
+      "intervals": {
+        "v3": {
+          "low": 1.0079,
+          "high": 6.4665
+        },
+        "zeroGrowthEarnings": {
+          "low": -2.3421,
+          "high": 5.7408
+        },
+        "zeroGrowthCash": {
+          "low": 1.4038,
+          "high": 5.6419
+        },
+        "symmetricBlend": {
+          "low": -0.8995,
+          "high": 6.1051
+        },
+        "accrualQuality": {
+          "low": -1.4211,
+          "high": 6.061
+        }
+      }
+    },
+    {
+      "issuer": "80424",
+      "ticker": "PG",
+      "industry": "ConsumerStaples",
+      "entryYear": 2017,
+      "decisionAt": "2018-08-07",
+      "decisionYear": 2018,
+      "targetFy": 2018,
+      "split": "holdout",
+      "actual": 4.4815,
+      "predictions": {
+        "v3": 4.0447,
+        "zeroGrowthEarnings": 3.6943,
+        "zeroGrowthCash": 4.008,
+        "symmetricBlend": 3.8068,
+        "accrualQuality": 3.8785
+      },
+      "intervals": {
+        "v3": {
+          "low": 1.8187,
+          "high": 7.2773
+        },
+        "zeroGrowthEarnings": {
+          "low": -1.211,
+          "high": 6.8719
+        },
+        "zeroGrowthCash": {
+          "low": 2.2059,
+          "high": 6.444
+        },
+        "symmetricBlend": {
+          "low": 0.1136,
+          "high": 7.1182
+        },
+        "accrualQuality": {
+          "low": -0.2839,
+          "high": 7.1982
+        }
+      }
+    },
+    {
+      "issuer": "858877",
+      "ticker": "CSCO",
+      "industry": "Technology",
+      "entryYear": 2017,
+      "decisionAt": "2018-09-06",
+      "decisionYear": 2018,
+      "targetFy": 2018,
+      "split": "holdout",
+      "actual": 2.8071,
+      "predictions": {
+        "v3": 1.9127,
+        "zeroGrowthEarnings": 1.9031,
+        "zeroGrowthCash": 2.4777,
+        "symmetricBlend": 2.1092,
+        "accrualQuality": 2.0101
+      },
+      "intervals": {
+        "v3": {
+          "low": -0.3133,
+          "high": 5.1453
+        },
+        "zeroGrowthEarnings": {
+          "low": -3.0022,
+          "high": 5.0807
+        },
+        "zeroGrowthCash": {
+          "low": 0.6756,
+          "high": 4.9137
+        },
+        "symmetricBlend": {
+          "low": -1.584,
+          "high": 5.4206
+        },
+        "accrualQuality": {
+          "low": -2.1523,
+          "high": 5.3298
+        }
+      }
+    },
+    {
+      "issuer": "1618921",
+      "ticker": "WBA",
+      "industry": "ConsumerStaples",
+      "entryYear": 2017,
+      "decisionAt": "2018-10-11",
+      "decisionYear": 2018,
+      "targetFy": 2018,
+      "split": "holdout",
+      "actual": 7.2653,
+      "predictions": {
+        "v3": 4.6822,
+        "zeroGrowthEarnings": 3.8246,
+        "zeroGrowthCash": 5.4464,
+        "symmetricBlend": 4.4063,
+        "accrualQuality": 4.1866
+      },
+      "intervals": {
+        "v3": {
+          "low": 2.4562,
+          "high": 7.9148
+        },
+        "zeroGrowthEarnings": {
+          "low": -1.0807,
+          "high": 7.0022
+        },
+        "zeroGrowthCash": {
+          "low": 3.6443,
+          "high": 7.8824
+        },
+        "symmetricBlend": {
+          "low": 0.7131,
+          "high": 7.7177
+        },
+        "accrualQuality": {
+          "low": 0.0242,
+          "high": 7.5063
+        }
+      }
+    }
+  ],
+  "note": "开发面板只用于方法研究；未封存独立 holdout、未提供风险预算或 PIT 数据契约失败时，晋级门禁失败关闭。即使方法门禁通过，也不自动改变官方 v3 或 v4 shadow 状态。",
+  "input": {
+    "panel": "scripts/research/v4-research-panel-2015.json",
+    "riskBudget": "scripts/research/v4-research-risk-budget.json",
+    "holdout": "scripts/research/v4-research-holdout-2018.json"
+  }
+}

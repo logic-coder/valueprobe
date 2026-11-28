@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest'
+import { readFileSync } from 'node:fs'
 import { presentValue, residualIncomeValue } from '../../src/lib/dcf.js'
+import { POLICY_VERSION } from '../../src/lib/policy.js'
 import { evaluateV4, payoutCoverage, routeEvidence, v4Summary, V4_POLICY } from '../../src/lib/valuationV4.js'
 import { buildV4Report } from '../../scripts/research/v4-shadow-lib.mjs'
 import { buildV4Validation, relativeIntervalScore, summarizeV4Rows } from '../../scripts/research/v4-validation-lib.mjs'
@@ -14,6 +16,17 @@ const cashAnnual = [2, 4, 6].map((fcf, index) => ({
 }))
 
 describe('v4 shadow valuation', () => {
+  it('keeps the published policy on v3 and local research on v4 without auto-promotion', () => {
+    const scripts = JSON.parse(readFileSync('package.json', 'utf8')).scripts
+    expect(POLICY_VERSION).toBe('v3')
+    expect(V4_POLICY.version).toBe('v4-shadow-9')
+    expect(V4_POLICY.promoted).toBe(false)
+    expect(scripts['research:check']).toContain('research:v4:research:check')
+    expect(scripts['research:v4:research:check']).toContain('build-v4-research-panel.mjs --check')
+    expect(scripts['research:v4:research:check']).toContain('v4-research-data-audit.mjs --check')
+    expect(Object.keys(scripts).filter((name) => name.includes('v5'))).toEqual([])
+  })
+
   it('does not turn missing dividends into zero dividends or full retention', () => {
     expect(payoutCoverage([{ dividends_per_share: null }, {}])).toEqual({ years: 2, reportedYears: 0, zeroYears: 0, status: 'missing' })
     expect(payoutCoverage([{ dividends_per_share: 0 }, { dividends_per_share: 0.2 }])).toEqual({ years: 2, reportedYears: 2, zeroYears: 1, status: 'complete' })

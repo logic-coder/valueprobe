@@ -1,0 +1,26 @@
+{
+  "minimumPaired": 20,
+  "economicMargin": 0.02,
+  "maximumP90Regression": 0.05,
+  "intervalNonInferiorityMargin": 0.05,
+  "coverageTolerance": 0.15,
+  "maximumRefusalRate": 0.25,
+  "minimumSubgroupSize": 5,
+  "maximumSubgroupRegression": 0.05,
+  "protocolHash": "0cbfc1cd7b5b5a42b6f69d4f1a50cb290dceff448fb080a88ac137bbd128e431",
+  "finalHoldout": {
+    "sealed": true,
+    "source": "scripts/research/v4-research-holdout-2018.json",
+    "universeHash": "6363a23c71bab7eae832a9a0030095156f9e765a8f613ace9c38beb2a23ada70",
+    "panelSha256": "4ee3edeb98a5d21ab36788b723371b08de966e9ca7398e194325fbb439e93563"
+  },
+  "engineering": {
+    "deterministicReplay": true,
+    "registeredReasonCodesOnly": true,
+    "zeroCriticalFindings": false,
+    "independentApproval": false,
+    "rollbackDrill": false
+  },
+  "registeredAt": "2026-11-28",
+  "status": "preregistered-before-holdout-scoring"
+}

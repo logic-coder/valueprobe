@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "kind": "v4-research-pit-data-audit",
+  "policyVersion": "v4",
+  "protocolHash": "0cbfc1cd7b5b5a42b6f69d4f1a50cb290dceff448fb080a88ac137bbd128e431",
+  "promoted": false,
+  "input": {
+    "panel": "scripts/research/v4-research-panel-2015.json",
+    "holdout": "scripts/research/v4-research-holdout-2018.json",
+    "factsDir": "tmp-historical-facts"
+  },
+  "valid": true,
+  "panels": [
+    {
+      "path": "scripts/research/v4-research-panel-2015.json",
+      "asOf": "2015-10-31",
+      "valid": true,
+      "companies": 30,
+      "eligible": 27,
+      "refused": 3,
+      "sourceAccessions": 9668,
+      "universeHash": "31a029f9687bb19ac1179b18d185054dd0d8d27fb965bc515633eff8d7af9eda"
+    },
+    {
+      "path": "scripts/research/v4-research-holdout-2018.json",
+      "asOf": "2018-10-31",
+      "valid": true,
+      "companies": 30,
+      "eligible": 24,
+      "refused": 6,
+      "sourceAccessions": 9629,
+      "universeHash": "6363a23c71bab7eae832a9a0030095156f9e765a8f613ace9c38beb2a23ada70"
+    }
+  ],
+  "evidenceFiles": 6,
+  "issueCounts": {},
+  "issues": [],
+  "methodology": "Audit frozen membership evidence, source-fact hashes, row-level accession lineage, input/outcome dates, genuine v3 replay lineage, and protocol-bound holdout identity. Future outcome facts are not misclassified as entry inputs."
+}
