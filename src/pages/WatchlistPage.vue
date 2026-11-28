@@ -2,7 +2,7 @@
   <div class="watchlist">
     <section class="panel">
       <div class="panel__head">
-        <span class="panel__title">{{ t('watchlist') }}</span>
+        <h1 class="panel__title">{{ t('watchlist') }}</h1>
         <span class="faint">{{ t('watchlist_hint') }}</span>
         <div class="wl__tools">
           <a v-if="store.symbols.length > 1" class="wl__tool" :href="'#/compare?s=' + store.symbols.slice(0, 5).join(',')">{{ t('compare_open') }}</a>
@@ -50,19 +50,19 @@
                 <span class="faint">{{ row.symbol }}</span>
                 <span v-if="row.priceDate" class="faint wl__asof">{{ row.priceDate }}</span>
               </th>
-              <td>{{ row.price === null ? 'n/a' : moneyIn(row.currency, row.price) }}
+              <td :data-label="t('stock_price')">{{ row.price === null ? 'n/a' : moneyIn(row.currency, row.price) }}
                   <span v-if="row.quoteNote" class="faint wl__asof">{{ row.quoteNote }}</span>
                 </td>
-              <td>{{ row.pe === null ? 'n/a' : row.pe.toFixed(1) + '×' }}</td>
-              <td :title="row.policyNote || null">
+              <td :data-label="'P/E'">{{ row.pe === null ? 'n/a' : row.pe.toFixed(1) + '×' }}</td>
+              <td :data-label="t('fair_value')" :title="row.policyNote || null">
                 {{ row.fairValue === null ? 'n/a' : moneyIn(row.currency, row.fairValue) }}
                 <span v-if="row.trialOnly" class="faint wl__asof">{{ t('valuation_trial_only') }}</span>
                 <span v-if="row.comparisonLabel" class="faint wl__asof">{{ row.comparisonLabel }}</span>
                 <span v-if="row.policyNote" class="sr-only">{{ row.policyNote }}</span>
               </td>
-              <td :title="row.policyNote || null">{{ row.mos === null ? 'n/a' : row.mos + '%' }}</td>
+              <td :data-label="t('margin_of_safety')" :title="row.policyNote || null">{{ row.mos === null ? 'n/a' : row.mos + '%' }}</td>
               <td>
-                <button type="button" class="wl__remove" :aria-label="t('watch_remove')" @click="remove(row.symbol)">×</button>
+                <button type="button" class="wl__remove" :aria-label="t('watch_remove') + ' ' + row.name + ' ' + row.symbol" @click="remove(row.symbol)">×</button>
               </td>
             </tr>
           </tbody>

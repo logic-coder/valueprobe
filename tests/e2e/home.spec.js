@@ -64,6 +64,13 @@ test('opens an example from the hero', async ({ page }) => {
   await expect(page.locator('.stock-head h1')).toBeVisible()
 })
 
+test('uses readable prose and a roomier hero on desktop', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await expect(page.locator('.home__lead')).toHaveCSS('font-size', '16px')
+  const hero = await page.locator('.home__hero').boundingBox()
+  expect(hero.height).toBeGreaterThanOrEqual(280)
+})
+
 test('focuses stock search and opens valuation methodology', async ({ page }) => {
   await page.locator('.home__chip--primary').click()
   await expect(page.locator('.symbol-search input')).toBeFocused()

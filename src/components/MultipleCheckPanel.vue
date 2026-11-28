@@ -1,13 +1,15 @@
 <template>
   <section class="mcheck">
     <div class="mcheck__head">
-      <a-popover placement="top">
-        <h4 class="mcheck__title">
-          {{ t('multiple_check') }}
-          <q-icon class="faint" name="help" size="14px" />
-        </h4>
-        <template #content>{{ t('multiple_check_hint') }}</template>
-      </a-popover>
+      <h3 class="mcheck__title">
+        <a-popover placement="top">
+          <span>
+            {{ t('multiple_check') }}
+            <q-icon class="faint" name="help" size="14px" />
+          </span>
+          <template #content>{{ t('multiple_check_hint') }}</template>
+        </a-popover>
+      </h3>
       <span class="faint">{{ t('multiple_check_note') }}</span>
     </div>
 

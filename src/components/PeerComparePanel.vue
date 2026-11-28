@@ -1,13 +1,15 @@
 <template>
   <section ref="root" class="peers" data-testid="peers">
     <div class="peers__head">
-      <a-popover placement="top">
-        <h4 class="peers__title">
-          {{ t('peer_compare') }}
-          <q-icon class="faint" name="help" size="14px" />
-        </h4>
-        <template #content>{{ t('peer_compare_hint') }}</template>
-      </a-popover>
+      <h3 class="peers__title">
+        <a-popover placement="top">
+          <span>
+            {{ t('peer_compare') }}
+            <q-icon class="faint" name="help" size="14px" />
+          </span>
+          <template #content>{{ t('peer_compare_hint') }}</template>
+        </a-popover>
+      </h3>
       <span class="faint">{{ t('peer_compare_note') }}</span>
     </div>
 

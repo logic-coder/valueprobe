@@ -1,13 +1,15 @@
 <template>
   <section class="sens">
     <div class="sens__head">
-      <a-popover placement="top">
-        <h4 class="sens__title">
-          {{ t('sensitivity') }}
-          <q-icon class="faint" name="help" size="14px" />
-        </h4>
-        <template #content>{{ t('sensitivity_hint') }}</template>
-      </a-popover>
+      <h3 class="sens__title">
+        <a-popover placement="top">
+          <span>
+            {{ t('sensitivity') }}
+            <q-icon class="faint" name="help" size="14px" />
+          </span>
+          <template #content>{{ t('sensitivity_hint') }}</template>
+        </a-popover>
+      </h3>
       <span class="faint">{{ t('sensitivity_note') }}</span>
     </div>
 

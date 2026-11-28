@@ -24,7 +24,7 @@
         @reload="reload"
       />
       <section v-if="tabReady && (isManual || stockStore.stock)" class="panel chart-panel">
-        <div class="panel__head"><span class="panel__title">{{ t('chart_title') }}</span></div>
+        <div class="panel__head"><h2 class="panel__title">{{ t('chart_title') }}</h2></div>
         <div class="panel__body">
           <lazy-financial-chart :symbol="symbol" indicator="revenue_per_share" />
         </div>

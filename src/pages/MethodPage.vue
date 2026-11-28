@@ -279,11 +279,12 @@ const rateRows = computed(() => ['CNY', 'USD', 'HKD']
 .method__title { font-size: 24px; }
 .method__version { margin-top: -8px; }
 .method__block { overflow: hidden; }
+.method > p, .method__block > .panel__body > p { margin: 0 0 8px; font-size: 16px; line-height: 1.7; }
 .method__line { margin: 0 0 4px; }
 .method__line:last-child { margin-bottom: 0; }
 .method .panel__body > p:last-child { margin-bottom: 0; }
 
-.method__table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 13px; }
+.method__table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 14px; }
 .method__table th, .method__table td { padding: 6px 8px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--border, #e5e7eb); }
 .method__table thead th { font-weight: 600; color: var(--text-muted, #555); }
 .method__subtitle { margin: 14px 0 4px; font-size: 13.5px; }

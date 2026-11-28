@@ -1,5 +1,11 @@
 <template>
   <div class="dcf" data-testid="dcf">
+    <nav class="dcf__nav" :aria-label="t('dcf_sections')">
+      <button type="button" @click="goToSection('dcf-assumptions')">{{ t('dcf_section_assumptions') }}</button>
+      <button v-if="stressRows" type="button" @click="goToSection('dcf-stress')">{{ t('dcf_section_stress') }}</button>
+      <button v-if="sensitivityGrid" type="button" @click="goToSection('dcf-sensitivity')">{{ t('dcf_section_sensitivity') }}</button>
+      <button v-if="comparisonEnabled || hasPeers" type="button" @click="goToSection('dcf-checks')">{{ t('dcf_section_checks') }}</button>
+    </nav>
     <q-card flat class="dcf__card panel">
       <div>
           <div class="dcf__band-col">
@@ -35,11 +41,12 @@
           </button>
           </div>
 
-        <q-card-section ref="assumptionsHead" class="dcf__work">
+        <q-card-section id="dcf-assumptions" ref="assumptionsHead" class="dcf__work" tabindex="-1">
           <div class="dcf__work-head">
           <dcf-header
             :providers="providers"
             :pinned-source="pinnedSource || ''"
+            :edited="assumptionsEdited"
             @reset="resetToDefaults"
             @pin="pinSource"
           />
@@ -70,7 +77,7 @@
                 <div class="dcf__field-head">
                   <div class="dcf__field-label">
                     <a-popover placement="top">
-                      <font>{{ t('work_discount') }} <q-icon class="text-grey-7" name="help" /></font>
+                      <span>{{ t('work_discount') }} <q-icon class="text-grey-7" name="help" /></span>
                       <template #content>{{ t('discount_rate_desc') }}</template>
                     </a-popover>
                   </div>
@@ -204,7 +211,7 @@
                     {{ t('eps') }}
                     <span v-if="stock.eps_period === 'FY'" class="faint">{{ t('eps_period_fy') }}</span>
                   </label>
-                  <a-popover placement="top">
+                  <a-popover placement="top" :label="t('eps') + ' ' + t('help')">
                     <q-icon class="text-grey-7" name="help" />
                     <template #content>{{ t('eps_desc') }}</template>
                   </a-popover>
@@ -214,7 +221,7 @@
                     <q-radio v-model="dcfBasedOn" dense val="freecashflow" :disable="firmClaim" :aria-label="t('total_freecashflow')" />
                     {{ t('total_freecashflow') }}
                   </label>
-                  <a-popover placement="top">
+                  <a-popover placement="top" :label="t('total_freecashflow') + ' ' + t('help')">
                     <q-icon class="text-grey-7" name="help" />
                     <template #content>{{ t('total_freecashflow_desc') }}</template>
                   </a-popover>
@@ -246,10 +253,10 @@
               <div class="dcf__row dcf__book">
                 <div class="dcf__book-label">
                   <a-popover placement="top">
-                    <font>
+                    <span>
                       {{ t('book') }}
                       <q-icon class="text-grey-7" name="help" />
-                    </font>
+                    </span>
                     <template #content>{{ t('book_desc') }}</template>
                   </a-popover>
                   <label class="dcf__toggle">
@@ -268,15 +275,15 @@
 
               <div class="stage-grid">
                 <section class="stage-panel">
-                  <h5 class="stage-panel__title">
+                  <h3 class="stage-panel__title">
                     <a-popover placement="top">
-                      <font>
+                      <span>
                         {{ t('dcf_growth_in_the_next') }}
                         <q-icon class="text-grey-7" name="help" />
-                      </font>
+                      </span>
                       <template #content>{{ t('dcf_growth_in_the_next_desc') }}</template>
                     </a-popover>
-                  </h5>
+                  </h3>
                   <div class="stage-row">
                     <span>{{ t('dcf_years') }}</span>
                     <div class="stepper">
@@ -295,15 +302,15 @@
                 </section>
 
                 <section class="stage-panel">
-                  <h5 class="stage-panel__title">
+                  <h3 class="stage-panel__title">
                     <a-popover placement="top">
-                      <font>
+                      <span>
                         {{ t('dcf_terminal') }}
                         <q-icon class="text-grey-7" name="help" />
-                      </font>
+                      </span>
                       <template #content>{{ t('dcf_terminal_desc') }}</template>
                     </a-popover>
-                  </h5>
+                  </h3>
                   <div class="stage-row">
                     <span>{{ t('dcf_years') }}</span>
                     <div class="stepper">
@@ -331,7 +338,7 @@
               <div class="dcf__row">
                 <div class="text-left text-subtitle2">
                   <a-popover placement="top">
-                    <font>{{ t('business_predictability') }} <q-icon class="text-grey-7" name="help" /></font>
+                    <span>{{ t('business_predictability') }} <q-icon class="text-grey-7" name="help" /></span>
                     <template #content>{{ t('business_predictability_desc') }}</template>
                   </a-popover>
                 </div>
@@ -362,28 +369,34 @@
           </div>
         </q-card-section>
 
-          <margin-stress v-if="!resultLoading && stressRows" :rows="stressRows" :bank="policyInputs?.model === 'residual'"
-            :quote="moneyIn(stock.currency, stressQuote)" :custom="assumptionsEdited" :currency="stock.currency || '¥'"
-            :expectation="priceExpectation" />
-          <policy-provenance
-            v-if="!resultLoading && policyEntry && !isManual"
-            :entry="policyEntry"
-            :currency="stock.currency || '¥'"
-            :earnings-label="earningsDateLabel"
-            :quote-label="quoteDateLabel"
-            :share-basis-label="shareBasisLabel"
-            :show-explanation="showPublished"
-          />
+          <div v-if="stressRows || showProvenance || showSensitivity" class="dcf__diagnostics" :class="{ 'dcf__diagnostics--single': diagnosticsSingleColumn }">
+            <div v-if="stressRows || showProvenance" class="dcf__diagnostics-main">
+              <margin-stress v-if="!resultLoading && stressRows" id="dcf-stress" tabindex="-1" :rows="stressRows" :bank="policyInputs?.model === 'residual'"
+                :quote="moneyIn(stock.currency, stressQuote)" :custom="assumptionsEdited" :currency="stock.currency || '¥'"
+                :expectation="priceExpectation" />
+              <policy-provenance
+                v-if="showProvenance"
+                :entry="policyEntry"
+                :currency="stock.currency || '¥'"
+                :earnings-label="earningsDateLabel"
+                :quote-label="quoteDateLabel"
+                :share-basis-label="shareBasisLabel"
+                :show-explanation="showPublished"
+              />
+            </div>
 
-          <sensitivity-panel
-            v-if="!loading && sensitivityGrid"
-            class="dcf__sens"
-            :grid="sensitivityGrid"
-            :currency="stock.currency || '¥'"
-            :price="comparisonEnabled ? result.stockPrice : null"
-          />
+            <sensitivity-panel
+              v-if="showSensitivity"
+              id="dcf-sensitivity"
+              class="dcf__sens"
+              tabindex="-1"
+              :grid="sensitivityGrid"
+              :currency="stock.currency || '¥'"
+              :price="comparisonEnabled ? result.stockPrice : null"
+            />
+          </div>
 
-          <div class="dcf__evidence">
+          <div id="dcf-checks" class="dcf__evidence" tabindex="-1">
           <multiple-check-panel
             v-if="!loading && comparisonEnabled"
             class="dcf__mcheck"
@@ -547,6 +560,7 @@ const firmClaim = computed(() => firmFreeCashFlow(stock.value))
 const model = ref('owner')
 const policyEntry = computed(() => policyStore.entryOf(props.symbol))
 const comparisonEnabled = computed(() => isManual.value || !policyEntry.value?.comparisonStatus)
+const showProvenance = computed(() => !resultLoading.value && policyEntry.value && !isManual.value)
 const policyInputs = computed(() => {
   const entry = policyEntry.value
   if (!entry?.inputs || entry.reasons.includes(REASON.UNIT_UNRECONCILED)) return null
@@ -623,10 +637,21 @@ const reverseState = computed(() => {
   return headline.value.reverseGrowthRate == null ? 'reverse_no_solution' : ''
 })
 const assumptionsHead = ref(null)
+const scrollToSection = (section) => {
+  if (!section) return
+  const headerHeight = document.querySelector('.site-header')?.getBoundingClientRect().height || 0
+  const top = section.getBoundingClientRect().top + window.scrollY - headerHeight - 12
+  window.scrollTo({ top, behavior: 'auto' })
+}
 const focusAssumptions = () => {
   const section = assumptionsHead.value?.$el
-  section?.scrollIntoView({ block: 'start' })
-  section?.querySelector('h3')?.focus({ preventScroll: true })
+  scrollToSection(section)
+  section?.querySelector('h2')?.focus({ preventScroll: true })
+}
+const goToSection = (id) => {
+  const section = document.getElementById(id)
+  scrollToSection(section)
+  section?.focus({ preventScroll: true })
 }
 
 const dcfBasedOn = ref('eps')
@@ -867,6 +892,8 @@ const sensitivityGrid = computed(() => {
   residualIncome: residualIncome.value,
   })
 })
+const showSensitivity = computed(() => !loading.value && Boolean(sensitivityGrid.value))
+const diagnosticsSingleColumn = computed(() => !(stressRows.value || showProvenance.value) || !showSensitivity.value)
 
 // Pin one provider for this code (empty = automatic order).
 const providers = registry.providers.map((provider) => ({ id: provider.id, label: t(providerLabel(provider.id)) }))
@@ -998,7 +1025,10 @@ const decTerminalYears = () => {
   else form.yearsOfTerminalGrowth = 0
 }
 
-const resetToDefaults = () => initData()
+const resetToDefaults = async () => {
+  await initData()
+  focusAssumptions()
+}
 
 const markNonScenarioEdited = () => {
   if (!seeding) nonScenarioEdited.value = true

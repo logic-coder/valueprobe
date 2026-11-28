@@ -1,8 +1,11 @@
 <template>
   <div class="row items-center">
-    <h3 class="text-body1 text-bold" tabindex="-1">{{ t('assumptions') }}</h3>
+    <h2 class="text-body1 text-bold" tabindex="-1">{{ t('assumptions') }}</h2>
     <q-space />
     <span class="faint dcf__head-hint">{{ t('assumptions_hint') }}</span>
+    <button v-if="edited" type="button" class="dcf__restore dcf__restore--head" @click="emit('reset')">
+      {{ t('restore_default_assumptions') }}
+    </button>
     <div>
       <q-btn flat class="text-primary" icon-right="more_vert" :aria-label="t('actions')">
         <q-menu fit auto-close>
@@ -33,6 +36,7 @@ import { useI18n } from 'vue-i18n'
 defineProps({
   providers: { type: Array, default: () => [] },
   pinnedSource: { type: String, default: '' },
+  edited: { type: Boolean, default: false },
 })
 const emit = defineEmits(['reset', 'pin'])
 const { t } = useI18n()

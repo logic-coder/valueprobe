@@ -2,7 +2,7 @@
   <div class="compare">
     <section class="panel">
       <div class="panel__head">
-        <span class="panel__title">{{ t('compare_title') }}</span>
+        <h1 class="panel__title">{{ t('compare_title') }}</h1>
         <span class="faint">{{ t('compare_lead') }}</span>
         <div class="cmp__tools">
           <a v-if="store.symbols.length" class="wl__tool" href="#/watchlist">{{ t('watchlist') }}</a>
@@ -55,21 +55,21 @@
                   <span class="faint">{{ row.symbol }}</span>
                   <span v-if="row.priceDate" class="faint">{{ row.priceDate }}</span>
                 </th>
-                <td>{{ row.price === null ? 'n/a' : moneyIn(row.currency, row.price) }}
+                <td :data-label="t('stock_price')">{{ row.price === null ? 'n/a' : moneyIn(row.currency, row.price) }}
                   <span v-if="row.quoteNote" class="faint wl__asof">{{ row.quoteNote }}</span>
                 </td>
-                <td :title="row.policyNote || null">
+                <td :data-label="t('fair_value')" :title="row.policyNote || null">
                   {{ row.fairValue === null ? 'n/a' : moneyIn(row.currency, row.fairValue) }}
                   <span v-if="row.trialOnly" class="faint wl__asof">{{ t('valuation_trial_only') }}</span>
                   <span v-if="row.comparisonLabel" class="faint wl__asof">{{ row.comparisonLabel }}</span>
                   <span v-if="row.policyNote" class="sr-only">{{ row.policyNote }}</span>
                 </td>
-                <td :title="row.policyNote || null">
+                <td :data-label="t('margin_of_safety')" :title="row.policyNote || null">
                   <span :class="{ 'cmp__best': row.symbol === best }">{{ row.mos === null ? 'n/a' : row.mos + '%' }}</span>
                 </td>
-                <td>{{ row.pe === null ? 'n/a' : row.pe.toFixed(1) + '×' }}</td>
-                <td>{{ row.pb === null ? 'n/a' : row.pb.toFixed(2) + '×' }}</td>
-                <td><button type="button" class="wl__remove" :aria-label="t('compare_remove_row')" @click="remove(row.symbol)">×</button></td>
+                <td :data-label="'P/E'">{{ row.pe === null ? 'n/a' : row.pe.toFixed(1) + '×' }}</td>
+                <td :data-label="'P/BV'">{{ row.pb === null ? 'n/a' : row.pb.toFixed(2) + '×' }}</td>
+                <td><button type="button" class="wl__remove" :aria-label="t('compare_remove_row') + ' ' + row.name + ' ' + row.symbol" @click="remove(row.symbol)">×</button></td>
               </tr>
             </tbody>
           </table>

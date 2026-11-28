@@ -185,7 +185,7 @@ test('shows the reverse DCF expectation', async ({ page }) => {
   await page.getByRole('button', { name: '每股折现' }).click()
   await expect(page.locator(STOCK.result)).toContainText('价格隐含增速')
   await expect(page.getByTestId('reverse-growth')).toBeVisible()
-  await page.locator(STOCK.result + ' .a-popover', { hasText: '价格隐含增速' }).dispatchEvent('mouseenter')
+  await page.locator(STOCK.result + ' .a-popover', { hasText: '价格隐含增速' }).dispatchEvent('pointerenter', { pointerType: 'mouse' })
   await expect(page.locator('.a-popover__card', { hasText: '不是用来计算内在价值的采用增速' })).toBeVisible()
 })
 
@@ -213,7 +213,8 @@ test('mobile trials preserve the published stress comparison and let readers rea
   await expect(comparison).toContainText('按公开估值假设测算')
   expect(await comparison.locator('strong').allTextContents()).toEqual(original)
   await expect(page.locator('.dcf__band-col')).toHaveCSS('position', 'static')
-  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true)
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true)
+  expect(await page.evaluate(() => window.visualViewport.width)).toBe(390)
 })
 
 test('shows field help in a popover', async ({ page }) => {
@@ -221,17 +222,131 @@ test('shows field help in a popover', async ({ page }) => {
   // dispatch rather than hover: the popover opens on mouseenter, and a real
   // pointer move races the layout under parallel workers.
   const growthHelp = page.locator('.dcf .a-popover', { hasText: '快速成长阶段' }).first()
-  await growthHelp.dispatchEvent('mouseenter')
+  await growthHelp.dispatchEvent('pointerenter', { pointerType: 'mouse' })
   await expect(page.locator('.a-popover__card').first()).toBeVisible()
   await expect(page.locator('.a-popover__card').first()).toContainText('快速成长阶段')
 })
 
 test('the result labels open their help', async ({ page }) => {
   for (const [label, text] of [['默认价', '不是目标价'], ['安全边际', '负值表示']]) {
-    await page.locator(STOCK.result + ' .a-popover', { hasText: label }).dispatchEvent('mouseenter')
+    await page.locator(STOCK.result + ' .a-popover', { hasText: label }).dispatchEvent('pointerenter', { pointerType: 'mouse' })
     await expect(page.locator('.a-popover__card', { hasText: text })).toBeVisible()
     await page.keyboard.press('Escape')
   }
+})
+
+test('help buttons open from the keyboard and close on Escape or focus loss', async ({ page }) => {
+  const help = page.locator('.dcf__field-label .a-popover').first()
+  await help.focus()
+  await expect(help).toHaveAttribute('aria-expanded', 'false')
+  await page.keyboard.press('Enter')
+  await expect(help).toHaveAttribute('aria-expanded', 'true')
+  await expect(page.locator('.a-popover__card').first()).toBeVisible()
+  await page.keyboard.press('Escape')
+  await expect(help).toHaveAttribute('aria-expanded', 'false')
+  await expect(help).toBeFocused()
+  await page.keyboard.press('Enter')
+  await expect(help).toHaveAttribute('aria-expanded', 'true')
+  await page.keyboard.press('Tab')
+  await expect(help).toHaveAttribute('aria-expanded', 'false')
+  await expect(help).not.toBeFocused()
+})
+
+test('shows a primary reset beside edited assumptions and preserves focus after reset', async ({ page }) => {
+  const reset = page.locator('.dcf__restore--head')
+  const heading = page.locator('#dcf-assumptions h2')
+  await expect(reset).toHaveCount(0)
+  await page.getByTestId('field-discount').fill('13')
+  await expect(reset).toBeVisible()
+  await reset.focus()
+  await page.keyboard.press('Enter')
+  await expect(page.getByTestId('field-discount')).toHaveValue('10')
+  await expect(reset).toHaveCount(0)
+  await expect(heading).toBeFocused()
+  await expect(heading).toBeInViewport()
+
+  await page.getByTestId('field-discount').fill('13')
+  await page.getByTestId('restore-default-assumptions').click()
+  await expect(page.getByTestId('restore-default-assumptions')).toHaveCount(0)
+  await expect(heading).toBeFocused()
+  await expect(heading).toBeInViewport()
+})
+
+test('wide screens place diagnostics side by side and section links move focus', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 })
+  const stress = page.getByTestId('margin-stress')
+  const sensitivity = page.locator('#dcf-sensitivity')
+  await stress.evaluate((element) => Promise.all(element.getAnimations().map((animation) => animation.finished)))
+  const [stressBox, sensitivityBox] = await Promise.all([stress.boundingBox(), sensitivity.boundingBox()])
+  expect(sensitivityBox.x).toBeGreaterThan(stressBox.x + stressBox.width)
+  expect(Math.abs(sensitivityBox.y - stressBox.y)).toBeLessThan(2)
+  await page.getByRole('navigation', { name: '估值页章节' }).getByRole('button', { name: '敏感性' }).click()
+  await expect(sensitivity).toBeFocused()
+  await expect(sensitivity).toBeInViewport()
+  await expect(page).toHaveURL(/#\/stock\/SHSE:601398\/dcf$/)
+})
+
+test('wide manual mode gives sensitivity the full diagnostics width', async ({ page }) => {
+  await page.addInitScript(() => {
+    localStorage.setItem('fv-source-state', JSON.stringify({
+      'SHSE:601398': { state: 'manual', source: 'manual', dataAt: Date.now() },
+    }))
+  })
+  await page.setViewportSize({ width: 1280, height: 900 })
+  await page.reload()
+  await expect(page.locator('.data-banner--manual')).toBeVisible({ timeout: 20000 })
+  await page.getByRole('button', { name: /每股收益.*点击修改/ }).click()
+  await page.getByRole('spinbutton', { name: /每股收益/ }).fill('0.98')
+  await page.keyboard.press('Enter')
+  await page.getByTestId('field-growth').fill('3')
+  await page.getByTestId('field-growth').press('Tab')
+  await expect(page.getByTestId('margin-stress')).toHaveCount(0)
+  await expect(page.locator('.dcf__provenance')).toHaveCount(0)
+  const diagnostics = page.locator('.dcf__diagnostics')
+  const sensitivity = page.locator('#dcf-sensitivity')
+  await expect(diagnostics).toHaveClass(/dcf__diagnostics--single/)
+  await expect(sensitivity).toBeVisible()
+  const [diagnosticsBox, sensitivityBox] = await Promise.all([diagnostics.boundingBox(), sensitivity.boundingBox()])
+  expect(Math.abs(diagnosticsBox.x - sensitivityBox.x)).toBeLessThan(1)
+  expect(Math.abs(diagnosticsBox.width - sensitivityBox.width)).toBeLessThan(1)
+})
+
+test('wide comparison refusals keep provenance beside sensitivity without an empty stress cell', async ({ page }) => {
+  await page.route('**/data/valuation/**/SHSE-601398.json', async (route) => {
+    const release = decodeURIComponent(new URL(route.request().url()).pathname.split('/').at(-2))
+    await route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({ release, entry: { ...ICBC, comparisonStatus: 'unit_unverified' } }),
+    })
+  })
+  await page.setViewportSize({ width: 1280, height: 900 })
+  await page.reload()
+  await expect(page.getByTestId('comparison-note')).toBeVisible({ timeout: 20000 })
+  await expect(page.getByTestId('margin-stress')).toHaveCount(0)
+  const diagnostics = page.locator('.dcf__diagnostics')
+  const provenance = page.getByTestId('valuation-provenance')
+  const sensitivity = page.locator('#dcf-sensitivity')
+  await expect(diagnostics).not.toHaveClass(/dcf__diagnostics--single/)
+  await expect(provenance).toBeVisible()
+  await expect(sensitivity).toBeVisible()
+  await Promise.all([provenance, sensitivity].map((locator) => locator.evaluate((element) => Promise.all(element.getAnimations().map((animation) => animation.finished)))))
+  const [provenanceBox, sensitivityBox] = await Promise.all([provenance.boundingBox(), sensitivity.boundingBox()])
+  expect(sensitivityBox.x).toBeGreaterThan(provenanceBox.x + provenanceBox.width)
+  expect(Math.abs(sensitivityBox.y - provenanceBox.y)).toBeLessThan(2)
+})
+
+test('wide layouts use the full diagnostics width when sensitivity is unavailable', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 })
+  await page.getByTestId('field-growth').fill('')
+  await expect(page.locator('#dcf-sensitivity')).toHaveCount(0)
+  const diagnostics = page.locator('.dcf__diagnostics')
+  const stress = page.getByTestId('margin-stress')
+  await expect(diagnostics).toHaveClass(/dcf__diagnostics--single/)
+  await expect(stress).toBeVisible()
+  const [diagnosticsBox, stressBox] = await Promise.all([diagnostics.boundingBox(), stress.boundingBox()])
+  expect(Math.abs(diagnosticsBox.x - stressBox.x)).toBeLessThan(1)
+  expect(Math.abs(diagnosticsBox.width - stressBox.width)).toBeLessThan(1)
 })
 
 test('the header price is the working price', async ({ page }) => {
@@ -249,8 +364,8 @@ test('the header price is the working price', async ({ page }) => {
   await expect(stress.locator('strong').first()).not.toHaveText(stressBefore[0])
   await expect(page.getByTestId('value-title')).toContainText('ValueProbe 公允价')
   await expect(page.getByText('查看估值依据')).toBeVisible()
-  await expect(page.getByRole('heading', { name: '按自填报价的安全边际' })).toBeVisible()
   await expect(page.getByTestId('valuation-provenance')).toContainText('参考报价由你输入')
+  await expect(page.locator('.dcf__label-text', { hasText: '按自填报价的安全边际' })).toBeVisible()
   await expect(page.locator(STOCK.margin)).not.toHaveText(marginBefore)
   await page.getByRole('button', { name: /^参考报价 ¥ ?7\.00/ }).click()
   await page.getByRole('spinbutton', { name: /参考报价/ }).fill('')
@@ -296,7 +411,7 @@ test('editing earnings starts a trial and restores the original value on reset',
 test('switches the interface language', async ({ page }) => {
   await page.locator('.header-actions a', { hasText: 'EN' }).click()
   await page.waitForTimeout(500)
-  await expect(page.locator('h3:has-text("Default price")')).toBeVisible()
+  await expect(page.locator('.dcf__label-text', { hasText: 'Default price' })).toBeVisible()
   // Banner copy, panel titles and the About page are translated too.
   await expect(page.locator('.dcf__head-hint')).toHaveText('Results update as inputs change')
   await expect(page.locator('.dcf__form')).toContainText('Edit the reference price beside the company name')
@@ -314,12 +429,12 @@ test('switches the interface language', async ({ page }) => {
   await page.goto('/#/stock/SHSE:601398/dcf')
   await page.locator('.header-actions a', { hasText: '中文' }).click()
   await page.waitForTimeout(500)
-  await expect(page.locator('h3:has-text("默认价")')).toBeVisible()
+  await expect(page.locator('.dcf__label-text', { hasText: '默认价' })).toBeVisible()
 })
 
 test('keeps the card rows in a fixed order', async ({ page }) => {
   const order = await page.evaluate(() => {
-    const labels = [...document.querySelectorAll('.dcf__field-label, .dcf__scenario-label, [data-testid="dcf-result"] h3')]
+    const labels = [...document.querySelectorAll('.dcf__field-label, .dcf__scenario-label, [data-testid="dcf-result"] .dcf__label-text')]
     return labels.map((row) => row.innerText.replace(/\s+/g, ' ').trim())
   })
   const expected = ['默认价', '安全边际', '正常化每股盈利', '要求回报率', '起始增速', '情景']

@@ -1,5 +1,6 @@
 <template>
   <div class="dcf__strip" data-testid="dcf-result" :data-mode="bandMode">
+    <h2 class="sr-only">{{ t('valuation_result') }}</h2>
     <div v-if="officialPresent" class="dcf__band-official">
       <div class="dcf__strip-head">
         <div v-if="!comparisonStatus" class="dcf__strip-title" data-testid="value-title">{{ t('official_title') }}</div>
@@ -9,10 +10,10 @@
         <div class="dcf__band-hero">
           <div class="dcf__label">
             <a-popover placement="top">
-              <h3 class="dcf__label-text">
+              <span class="dcf__label-text">
                 {{ t(comparisonStatus === 'cash_scenario' ? 'comparison_short_cash_scenario' : comparisonStatus === 'historical' ? 'comparison_short_historical' : 'default_price') }}
                 <q-icon class="faint" name="help" size="14px" />
-              </h3>
+              </span>
               <template #content>{{ t('fair_value_desc') }}</template>
             </a-popover>
           </div>
@@ -48,10 +49,10 @@
         <div class="dcf__block dcf__mos">
           <div class="dcf__label">
             <a-popover placement="top">
-              <h3 class="dcf__label-text">
+              <span class="dcf__label-text">
                 {{ t(marginLabel) }}
                 <q-icon class="faint" name="help" size="14px" />
-              </h3>
+              </span>
               <template #content>{{ t('margin_of_safety_desc') }}</template>
             </a-popover>
           </div>
@@ -63,10 +64,10 @@
         <div v-if="showImplied" class="dcf__block dcf__implied">
           <div class="dcf__label">
             <a-popover placement="top">
-              <h3 class="dcf__label-text">
+              <span class="dcf__label-text">
                 {{ t('rdcf_implied') }}
                 <q-icon class="faint" name="help" size="14px" />
-              </h3>
+              </span>
               <template #content>{{ t('rdcf_implied_desc') }}</template>
             </a-popover>
           </div>
@@ -121,10 +122,10 @@
         <div class="dcf__block dcf__mos">
           <div class="dcf__label">
             <a-popover placement="top">
-              <h3 class="dcf__label-text">
+              <span class="dcf__label-text">
                 {{ t(officialPresent ? 'trial_margin_of_safety' : marginLabel) }}
                 <q-icon class="faint" name="help" size="14px" />
-              </h3>
+              </span>
               <template #content>{{ t('margin_of_safety_desc') }}</template>
             </a-popover>
           </div>
@@ -136,10 +137,10 @@
         <div v-if="!officialPresent && showImplied" class="dcf__block dcf__implied">
           <div class="dcf__label">
             <a-popover placement="top">
-              <h3 class="dcf__label-text">
+              <span class="dcf__label-text">
                 {{ t('rdcf_implied') }}
                 <q-icon class="faint" name="help" size="14px" />
-              </h3>
+              </span>
               <template #content>{{ t('rdcf_implied_desc') }}</template>
             </a-popover>
           </div>
@@ -170,10 +171,10 @@
         <div class="dcf__block dcf__mos">
           <div class="dcf__label">
             <a-popover placement="top">
-              <h3 class="dcf__label-text">
+              <span class="dcf__label-text">
                 {{ t(marginLabel) }}
                 <q-icon class="faint" name="help" size="14px" />
-              </h3>
+              </span>
               <template #content>{{ t('margin_of_safety_desc') }}</template>
             </a-popover>
           </div>
@@ -182,10 +183,10 @@
         <div v-if="showImplied" class="dcf__block dcf__implied">
           <div class="dcf__label">
             <a-popover placement="top">
-              <h3 class="dcf__label-text">
+              <span class="dcf__label-text">
                 {{ t('rdcf_implied') }}
                 <q-icon class="faint" name="help" size="14px" />
-              </h3>
+              </span>
               <template #content>{{ t('rdcf_implied_desc') }}</template>
             </a-popover>
           </div>

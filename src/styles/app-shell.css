@@ -199,18 +199,22 @@ main:focus { outline: none; }
 .faint { color: var(--text-faint); }
 
 @media (max-width: 520px) {
-  /* Search gets the second row so the field stays readable; taps stay 40px. */
+  /* Search gets the second row so the field stays readable; taps stay 44px. */
   .site-header__inner { flex-wrap: wrap; height: auto; padding: 8px 0 10px; row-gap: 8px; }
+  .site-header__inner { gap: 8px; }
   .header-actions { margin-left: auto; gap: 4px; }
   .header-actions .locale-link, .header-actions .theme-button { display: none; }
-  .mobile-display { display: inline-flex; width: 40px; height: 40px; }
+  .mobile-display { display: inline-flex; width: 44px; height: 44px; }
   .symbol-search { order: 3; flex: 1 1 100%; min-width: 0; margin: 0; }
-  .symbol-search .q-field__control { height: 40px; }
-  .header-link, .icon-button { min-width: 40px; height: 40px; }
+  .symbol-search .q-field__control { height: 44px; }
+  .header-link, .icon-button { min-width: 44px; height: 44px; }
   .currency-select { width: 64px; }
-  .currency-select .q-field__control { height: 40px; }
+  .currency-select .q-field__control { height: 44px; }
 }
 
+@media (max-width: 430px) {
+  .brand__name { display: none; }
+}
 @media (max-width: 900px) {
   .brand__tag { display: none; }
   .header-actions .header-link { padding: 0 6px; font-size: 12px; }
@@ -219,6 +223,9 @@ main:focus { outline: none; }
   .header-link__label { display: none; }
   .ticker__name, .ticker__quote { font-size: 22px; }
   .app-shell .page-width-1440 { padding-inline: 16px; }
+}
+@media (max-width: 360px) {
+  .app-shell .page-width-1440 { padding-inline: 12px; }
 }
 
 .workspace { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; }

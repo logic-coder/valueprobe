@@ -11,6 +11,7 @@ test.beforeEach(async ({ page }) => {
 })
 
 test('stars a stock, lists it, keeps it across a reload and removes it', async ({ page }) => {
+  await expect(page.getByRole('heading', { level: 1, name: '自选股' })).toHaveCount(0)
   const star = page.locator('.star-button')
   await expect(star).toHaveAttribute('aria-pressed', 'false')
   await star.click()
@@ -18,6 +19,7 @@ test('stars a stock, lists it, keeps it across a reload and removes it', async (
   await expect(page.locator('.watch-link__count')).toHaveText('1')
 
   await page.locator('.watch-link').click()
+  await expect(page.getByRole('heading', { level: 1, name: '自选股' })).toBeVisible()
   await expect(page.locator('.wl__table tbody tr')).toHaveCount(1)
   await expect(page.locator('.wl__table tbody tr')).toContainText('SHSE:601398')
   await expect(page.locator('.wl__table tbody tr')).toContainText('¥ 10.68')
