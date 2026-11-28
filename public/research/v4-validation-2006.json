@@ -1,7 +1,7 @@
 {
   "kind": "v4-frozen-panel-validation",
   "policy": {
-    "version": "v4-shadow-8",
+    "version": "v4-shadow-9",
     "promoted": false,
     "ownerModel": "cash-upside-only",
     "ownerModelWeight": 0.6666666666666666,
@@ -18,7 +18,7 @@
   "role": "frozen-research-panel",
   "source": "scripts/research/cash-path-inputs.json",
   "discountRate": 11,
-  "note": "冻结点时面板；ROE 仅用入口前三年 income/openingEquity。v3 与 v4 使用相同折现率、显式期、有限终值期和终值口径。非金融企业 v4 以 earnings 与最近三个连续完整年度正 OCF-capex 的中位数为证据：现金高于 earnings 至少 10% 时才采用现金，否则完全保留官方 earnings 基数；被采用的现金模型再以 2/3 权重与官方 earnings 基数集成。现金基数已扣除资本开支，不再扣除再投资，也不套用 ROE 增长上限。缺少同期现金证据时保留 earnings 代理，但标记 scenario 且不允许发布点估值；金融企业保留 residual-income。区间同时覆盖现金与盈利两种基数，并与官方 v3 区间取并集，避免把模型选择误当确定性。至少 15 个有效配对才允许晋级。结果只证明该面板上的相对表现，不外推为全市场准确性。",
+  "note": "冻结点时面板；ROE 仅用入口前三年 income/openingEquity。v3 与 v4 使用相同折现率、显式期、有限终值期和终值口径。非金融企业 v4 以 earnings 与最近三个连续完整年度正 OCF-capex 的中位数为证据：现金高于 earnings 至少 10% 时才采用现金，否则完全保留官方 earnings 基数；被采用的现金模型再以 2/3 权重与官方 earnings 基数集成。现金基数已扣除资本开支，不再扣除再投资，也不套用 ROE 增长上限。缺少同期现金证据时保留 earnings 代理，但标记 scenario 且不允许发布点估值；金融企业保留 residual-income。区间同时覆盖现金与盈利两种基数，并与官方 v3 区间取并集，避免把模型选择误当确定性。至少 15 个有效可比较点估值配对才允许晋级；scenario 与非可比较行只进入全策略对照，不进入晋级和稳健性门禁。结果只证明该面板上的相对表现，不外推为全市场准确性。",
   "horizon": {
     "years": 10,
     "yearsOfTerminalGrowth": 10,
@@ -50,6 +50,32 @@
       "bootstrapReplicates": 2000,
       "bootstrapSeed": "76f329",
       "bootstrapMedianBetterPct": 43.65
+    },
+    "pointEstimate": {
+      "paired": 3,
+      "v3MedianSmapePct": 64.8125,
+      "v4MedianSmapePct": 51.4054,
+      "v3P90SmapePct": 69.0108,
+      "v4P90SmapePct": 64.8125,
+      "v3MedianBiasPct": -48.9498,
+      "v4MedianBiasPct": -40.8944,
+      "v3BandCoveragePct": 33.3333,
+      "v4BandCoveragePct": 33.3333,
+      "v4Wins": 1,
+      "v4Losses": 0,
+      "ties": 2,
+      "medianDeltaPp": 0
+    },
+    "pointEstimateRobustness": {
+      "active": 1,
+      "activeWins": 1,
+      "activeLosses": 0,
+      "leaveOneOutBetter": 2,
+      "leaveOneOutTied": 1,
+      "leaveOneOutWorse": 0,
+      "bootstrapReplicates": 2000,
+      "bootstrapSeed": "76f329",
+      "bootstrapMedianBetterPct": 48.3
     },
     "passesPredeclaredGates": false
   },

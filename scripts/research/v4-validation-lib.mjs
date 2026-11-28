@@ -56,6 +56,47 @@ function robustness (paired) {
   }
 }
 
+function pairedSummary (paired) {
+  const deltas = paired.map((row) => row.v4Score - row.v3Score)
+  return {
+    paired: paired.length,
+    v3MedianSmapePct: round4(med(paired.map((row) => row.v3Score))),
+    v4MedianSmapePct: round4(med(paired.map((row) => row.v4Score))),
+    v3P90SmapePct: round4(p90(paired.map((row) => row.v3Score))),
+    v4P90SmapePct: round4(p90(paired.map((row) => row.v4Score))),
+    v3MedianBiasPct: round4(med(paired.map((row) => row.v3BiasPct))),
+    v4MedianBiasPct: round4(med(paired.map((row) => row.v4BiasPct))),
+    v3BandCoveragePct: coverage(paired, 'v3Low', 'v3High'),
+    v4BandCoveragePct: coverage(paired, 'v4Low', 'v4High'),
+    v4Wins: deltas.filter((delta) => delta < 0).length,
+    v4Losses: deltas.filter((delta) => delta > 0).length,
+    ties: deltas.filter((delta) => delta === 0).length,
+    medianDeltaPp: round4(med(deltas)),
+  }
+}
+
+export function summarizeV4Rows (rows) {
+  const paired = rows.filter((row) => Number.isFinite(row.v3Score) && Number.isFinite(row.v4Score))
+  const comparablePaired = paired.filter((row) => row.v4Comparability === 'comparable')
+  const summary = {
+    eligible: rows.length,
+    ...pairedSummary(paired),
+    minimumPaired: 15,
+    robustness: robustness(paired),
+    pointEstimate: pairedSummary(comparablePaired),
+    pointEstimateRobustness: robustness(comparablePaired),
+  }
+  const gate = summary.pointEstimate
+  const gateValues = [gate.v3MedianSmapePct, gate.v4MedianSmapePct, gate.v3P90SmapePct, gate.v4P90SmapePct, gate.v3BandCoveragePct, gate.v4BandCoveragePct]
+  summary.passesPredeclaredGates = gate.paired >= summary.minimumPaired
+    && gateValues.every(Number.isFinite)
+    && gate.v4MedianSmapePct < gate.v3MedianSmapePct
+    && gate.v4P90SmapePct <= gate.v3P90SmapePct
+    && gate.v4Wins > gate.v4Losses
+    && gate.v4BandCoveragePct >= gate.v3BandCoveragePct
+  return summary
+}
+
 export function buildV4Validation (study) {
   const horizon = officialHorizon()
   const discountRate = officialDiscountRate(study)
@@ -97,31 +138,6 @@ export function buildV4Validation (study) {
       v4BiasPct: v4.value > 0 && official.realisedCash > 0 ? round4((v4.value / official.realisedCash - 1) * 100) : null,
     })
   }
-  const paired = rows.filter((row) => Number.isFinite(row.v3Score) && Number.isFinite(row.v4Score))
-  const deltas = paired.map((row) => row.v4Score - row.v3Score)
-  const summary = {
-    eligible: rows.length,
-    paired: paired.length,
-    v3MedianSmapePct: round4(med(paired.map((row) => row.v3Score))),
-    v4MedianSmapePct: round4(med(paired.map((row) => row.v4Score))),
-    v3P90SmapePct: round4(p90(paired.map((row) => row.v3Score))),
-    v4P90SmapePct: round4(p90(paired.map((row) => row.v4Score))),
-    v3MedianBiasPct: round4(med(paired.map((row) => row.v3BiasPct))),
-    v4MedianBiasPct: round4(med(paired.map((row) => row.v4BiasPct))),
-    v3BandCoveragePct: coverage(paired, 'v3Low', 'v3High'),
-    v4BandCoveragePct: coverage(paired, 'v4Low', 'v4High'),
-    v4Wins: deltas.filter((delta) => delta < 0).length,
-    v4Losses: deltas.filter((delta) => delta > 0).length,
-    ties: deltas.filter((delta) => delta === 0).length,
-    medianDeltaPp: round4(med(deltas)),
-    minimumPaired: 15,
-    robustness: robustness(paired),
-  }
-  summary.passesPredeclaredGates = summary.paired >= summary.minimumPaired
-    && summary.v4MedianSmapePct < summary.v3MedianSmapePct
-    && summary.v4P90SmapePct <= summary.v3P90SmapePct
-    && summary.v4Wins > summary.v4Losses
-    && summary.v4BandCoveragePct >= summary.v3BandCoveragePct
   return {
     kind: 'v4-frozen-panel-validation',
     policy: V4_POLICY,
@@ -129,9 +145,9 @@ export function buildV4Validation (study) {
     role: 'frozen-research-panel',
     source: study.source || 'scripts/research/cash-path-inputs.json',
     discountRate,
-    note: '冻结点时面板；ROE 仅用入口前三年 income/openingEquity。v3 与 v4 使用相同折现率、显式期、有限终值期和终值口径。非金融企业 v4 以 earnings 与最近三个连续完整年度正 OCF-capex 的中位数为证据：现金高于 earnings 至少 10% 时才采用现金，否则完全保留官方 earnings 基数；被采用的现金模型再以 2/3 权重与官方 earnings 基数集成。现金基数已扣除资本开支，不再扣除再投资，也不套用 ROE 增长上限。缺少同期现金证据时保留 earnings 代理，但标记 scenario 且不允许发布点估值；金融企业保留 residual-income。区间同时覆盖现金与盈利两种基数，并与官方 v3 区间取并集，避免把模型选择误当确定性。至少 15 个有效配对才允许晋级。结果只证明该面板上的相对表现，不外推为全市场准确性。',
+    note: '冻结点时面板；ROE 仅用入口前三年 income/openingEquity。v3 与 v4 使用相同折现率、显式期、有限终值期和终值口径。非金融企业 v4 以 earnings 与最近三个连续完整年度正 OCF-capex 的中位数为证据：现金高于 earnings 至少 10% 时才采用现金，否则完全保留官方 earnings 基数；被采用的现金模型再以 2/3 权重与官方 earnings 基数集成。现金基数已扣除资本开支，不再扣除再投资，也不套用 ROE 增长上限。缺少同期现金证据时保留 earnings 代理，但标记 scenario 且不允许发布点估值；金融企业保留 residual-income。区间同时覆盖现金与盈利两种基数，并与官方 v3 区间取并集，避免把模型选择误当确定性。至少 15 个有效可比较点估值配对才允许晋级；scenario 与非可比较行只进入全策略对照，不进入晋级和稳健性门禁。结果只证明该面板上的相对表现，不外推为全市场准确性。',
     horizon,
-    summary,
+    summary: summarizeV4Rows(rows),
     rows,
   }
 }

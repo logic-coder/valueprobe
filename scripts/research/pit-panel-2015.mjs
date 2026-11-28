@@ -4,7 +4,7 @@ import { resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 
 const root = process.cwd()
-const cache = process.env.VALUEPROBE_FACTS_DIR || 'tmp-historical-facts'
+const cache = process.env.VALUEPROBE_FACTS_DIR || 'scripts/research/pit-facts'
 const lines = readFileSync(resolve(root, 'scripts/research/dia-october.csv'), 'utf8').trim().split(/\r?\n/)
 const header = lines.shift().split(',')
 const entry = Object.fromEntries(lines[0].split(',').map((value, index) => [header[index], value]))
@@ -18,6 +18,31 @@ const splits = {
   WMT: [{ date: '2024-02-26', factor: 3 }],
 }
 const changedClaim = new Set(['DD', 'DIS', 'UTX', 'PFE', 'MRK', 'IBM', 'MMM', 'GE', 'JNJ'])
+export const PIT_FACT_UNITS = Object.freeze({
+  NetIncomeLoss: 'USD',
+  NetIncomeLossAvailableToCommonStockholdersBasic: 'USD',
+  WeightedAverageNumberOfDilutedSharesOutstanding: 'shares',
+  WeightedAverageNumberOfSharesOutstandingBasic: 'shares',
+  StockholdersEquity: 'USD',
+  StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 'USD',
+  Goodwill: 'USD',
+  IntangibleAssetsNetExcludingGoodwill: 'USD',
+  NetCashProvidedByUsedInOperatingActivities: 'USD',
+  NetCashProvidedByUsedInOperatingActivitiesContinuingOperations: 'USD',
+  PaymentsToAcquirePropertyPlantAndEquipment: 'USD',
+  PaymentsToAcquireProductiveAssets: 'USD',
+  DepreciationDepletionAndAmortization: 'USD',
+  DepreciationAmortizationAndAccretionNet: 'USD',
+  DepreciationAndAmortization: 'USD',
+  ShareBasedCompensation: 'USD',
+  EquitySecuritiesFvNiGainLoss: 'USD',
+  RevenueFromContractWithCustomerExcludingAssessedTax: 'USD',
+  Revenues: 'USD',
+  SalesRevenueNet: 'USD',
+  OperatingIncomeLoss: 'USD',
+  CommonStockDividendsPerShareDeclared: 'USD/shares',
+  CommonStockDividendsPerShareCashPaid: 'USD/shares',
+})
 
 const days = (left, right) => (Date.parse(left) - Date.parse(right)) / 86400000
 const latest = (rows) => [...rows].sort((a, b) => a.filed.localeCompare(b.filed) || a.accn.localeCompare(b.accn)).at(-1)
@@ -64,15 +89,15 @@ export function yearRow (raw, cik, ticker, year, { visibleOnly }, splitOverride 
   const sharesFact = coverShares(raw, year, visibleOnly, context)
   const equityRows = (visible) => units(raw, 'us-gaap', 'StockholdersEquity', 'USD')
     .concat(units(raw, 'us-gaap', 'StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest', 'USD'))
-    .filter((fact) => !fact.start && (!visible || (fact.filed <= context.cutoff && fact.end <= context.asOf)))
-  const equity = latest(equityRows(visibleOnly))
+    .filter((fact) => fact.form === '10-K' && !fact.start && (!visible || (fact.filed <= context.cutoff && fact.end <= context.asOf)))
+  const equity = latest(equityRows(visibleOnly).filter((fact) => income && fact.end === income.end))
   const nearEquityEnd = (concept) => latest(units(raw, 'us-gaap', concept, 'USD').filter((fact) =>
-    !fact.start && equity && Math.abs(days(equity.end, fact.end)) <= 3 &&
+    fact.form === '10-K' && !fact.start && equity && Math.abs(days(equity.end, fact.end)) <= 3 &&
     (!visibleOnly || (fact.filed <= context.cutoff && fact.end <= context.asOf))))
   const goodwill = nearEquityEnd('Goodwill')
   const intangibles = nearEquityEnd('IntangibleAssetsNetExcludingGoodwill')
   const tangibleEquity = equity ? Number(equity.val) - Number(goodwill?.val || 0) - Number(intangibles?.val || 0) : null
-  const openingRows = equityRows(visibleOnly).filter((fact) => income && days(income.start, fact.end) === 1)
+  const openingRows = equityRows(visibleOnly).filter((fact) => income && days(income.start, fact.end) >= 1 && days(income.start, fact.end) <= 45)
   const opening = latest(openingRows)
   const ocf = fact('NetCashProvidedByUsedInOperatingActivities')
     || fact('NetCashProvidedByUsedInOperatingActivitiesContinuingOperations')
@@ -92,7 +117,7 @@ export function yearRow (raw, cik, ticker, year, { visibleOnly }, splitOverride 
   const eps = ratio(income.val, diluted.val)
   const adjustedEps = eps === null ? null : eps * factor
   const fcf = ocf && capex ? (Number(ocf.val) - Number(capex.val)) / shares : null
-  const yearSources = [income, diluted, sharesFact, ocf, capex, revenue, operating, dividends].filter(Boolean).map((fact) => source(fact, cik))
+  const yearSources = [income, diluted, sharesFact, equity, goodwill, intangibles, ocf, capex, revenue, operating, dividends].filter(Boolean).map((fact) => source(fact, cik))
   return {
     fy: year,
     periodEnd: income.end,
@@ -150,7 +175,7 @@ function panelCompany (ticker, cik, { context, financialSet, nasdaqSet, changedS
     ticker, cik, exchange_: (nasdaqSet.has(ticker)) ? 'NASDAQ' : 'NYSE', entryYear: entryFy, industry: (financialSet.has(ticker)) ? 'Financial' : null,
     financialInstitution: financialSet.has(ticker), classificationSource,
     tangibleBook: latest.bookPerShare,
-    factsSha256: createHash('sha256').update(bytes).digest('hex'),
+    factsSha256: raw.sourceFactsSha256 || createHash('sha256').update(bytes).digest('hex'),
     status: reasons.length ? 'excluded' : 'eligible', reasons: [...new Set(reasons)],
     breakFrom: changed ? 'issuerOrClaimChanged' : null,
     epsSeries: history.map((row) => ({ fy: row.fy, val: row.eps, periodEnd: row.periodEnd, availableAt: row.availableAt, source: row.source })),

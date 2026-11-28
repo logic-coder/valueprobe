@@ -1,7 +1,7 @@
 import { presentValue, residualIncomeValue } from './dcf.js'
 
 export const V4_POLICY = Object.freeze({
-  version: 'v4-shadow-8',
+  version: 'v4-shadow-9',
   promoted: false,
   ownerModel: 'cash-upside-only',
   ownerModelWeight: 2 / 3,
@@ -79,55 +79,6 @@ export function routeEvidence (stock, annual = []) {
   }
 }
 
-export function reinvestmentOwnerValue ({
-  base, roe, discountRate, growthRate, terminalGrowthRate = 2, years = 10, yearsOfTerminalGrowth = 0,
-}) {
-  const earnings = positive(base)
-  const returnOnEquity = positive(roe)
-  const r = positive(discountRate) / 100
-  const g0 = finite(growthRate)
-  const stable = finite(terminalGrowthRate)
-  const n = Math.round(finite(years))
-  if (!earnings || returnOnEquity === null || r === null || g0 === null || stable === null || !(n >= 2) || !(r > 0) || !(r > stable / 100)) return null
-  const roe0 = returnOnEquity / 100
-  const gStable = Math.min(stable / 100, roe0)
-  const start = Math.max(-1, Math.min(g0 / 100, roe0))
-  let eps = earnings
-  let value = 0
-  let distributable = null
-  const growthAt = (year) => start + (gStable - start) * (year - 1) / (n - 1)
-  const roeAt = (year) => roe0 + (r - roe0) * (year - 1) / (n - 1)
-  for (let year = 1; year <= n; year++) {
-    const growthNow = growthAt(year)
-    const growthNext = year < n ? growthAt(year + 1) : gStable
-    const returnNow = roeAt(year)
-    if (!(returnNow > 0) || growthNext < -1 || growthNext > returnNow + 1e-12) return null
-    eps *= 1 + growthNow
-    const retention = Math.min(1, Math.max(0, growthNext / returnNow))
-    distributable = eps * (1 - retention)
-    value += distributable / Math.pow(1 + r, year)
-  }
-  const terminalYears = Math.max(0, Math.round(finite(yearsOfTerminalGrowth) || 0))
-  let terminal = 0
-  let terminalFlow = distributable
-  for (let year = 1; year <= terminalYears; year++) {
-    terminalFlow *= 1 + gStable
-    terminal += terminalFlow / Math.pow(1 + r, n + year)
-  }
-  terminal += terminalFlow * (1 + gStable) / (r - gStable) / Math.pow(1 + r, n + terminalYears)
-  const fairValue = value + terminal
-  if (!Number.isFinite(fairValue) || !(fairValue > 0)) return null
-  return {
-    fairValue: round2(fairValue),
-    explicitValue: round2(value),
-    terminalValue: round2(terminal),
-    terminalShare: Math.round(terminal / fairValue * 10000) / 10000,
-    stableGrowth: round4(gStable * 100),
-    startGrowth: round4(start * 100),
-    startRoe: round4(roe0 * 100),
-  }
-}
-
 function bandOf (valueAt, r, g, terminal, roe, alternativeAt = null) {
   const lowDiscount = r + V4_POLICY.discountSpread
   const highDiscount = Math.max(r - V4_POLICY.discountSpread, terminal + 2)
@@ -163,7 +114,11 @@ export function evaluateV4 (stock, annual = [], { v3, roe: roeOverride = null } 
   }
   const r = positive(inputs.discountRate)
   const g = finite(inputs.growth)
-  const base = positive(inputs.eps ?? inputs.base)
+  const selectedBase = positive(inputs.eps ?? inputs.base)
+  const cashMedian = positive(inputs.cashMedian)
+  const base = positive(stock?.earnings_base) ?? (inputs.baseKind === 'midpoint' && cashMedian
+    ? positive(2 * selectedBase - cashMedian)
+    : selectedBase)
   const book = positive(inputs.tangibleBook)
   const terminal = finite(inputs.terminalGrowthRate)
   const years = finite(inputs.years)

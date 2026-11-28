@@ -8,7 +8,10 @@ const raw = {
     'us-gaap': {
       NetIncomeLoss: { units: { USD: [fact(1200, '2014-12-31', '2015-02-01', { start: '2014-01-01' }), fact(9999, '2014-12-31', '2017-02-01', { start: '2014-01-01' })] } },
       WeightedAverageNumberOfDilutedSharesOutstanding: { units: { shares: [fact(100, '2014-12-31', '2015-02-01', { start: '2014-01-01' })] } },
-      StockholdersEquity: { units: { USD: [fact(5000, '2014-12-31', '2015-02-01'), fact(4500, '2013-12-31', '2014-02-01')] } },
+      StockholdersEquity: { units: { USD: [
+        fact(5000, '2014-12-31', '2015-02-01'), fact(4500, '2013-12-31', '2014-02-01'),
+        fact(9000, '2015-09-30', '2015-10-28', { start: null, form: '10-Q' }),
+      ] } },
       Goodwill: { units: { USD: [fact(500, '2014-12-31', '2015-02-01')] } },
       IntangibleAssetsNetExcludingGoodwill: { units: { USD: [fact(200, '2014-12-31', '2015-02-01')] } },
       NetCashProvidedByUsedInOperatingActivities: { units: { USD: [fact(800, '2014-12-31', '2015-02-01', { start: '2014-01-01' })] } },
@@ -22,7 +25,7 @@ const raw = {
 }
 
 describe('frozen PIT panel extraction', () => {
-  it('excludes later restatements from entry assumptions and rebuilds per-share flows', () => {
+  it('excludes later restatements and quarterly book values from annual entry assumptions', () => {
     const row = yearRow(raw, 1, 'TEST', 2014, { visibleOnly: true })
     expect(row.availableAt).toBe('2015-02-01')
     expect(row.income).toBe(1200)
@@ -30,6 +33,16 @@ describe('frozen PIT panel extraction', () => {
     expect(row.fcf).toBe(5)
     expect(row.bookPerShare).toBe(43)
     expect(row.dividendsPerShare).toBe(2)
+  })
+
+  it('uses the prior annual close for opening equity in a 52/53-week fiscal year', () => {
+    const fiscalRaw = structuredClone(raw)
+    fiscalRaw.facts['us-gaap'].NetIncomeLoss.units.USD[0].start = '2013-12-28'
+    fiscalRaw.facts['us-gaap'].StockholdersEquity.units.USD.push(fact(4500, '2013-11-29', '2014-02-01'))
+    const row = yearRow(fiscalRaw, 1, 'TEST', 2014, { visibleOnly: true })
+    expect(row.openingEquity).toBe(4500)
+    expect(row.equity).toBe(5000)
+    expect(row.bookPerShare).toBe(43)
   })
 
   it('normalizes pre-entry and post-entry splits to the entry share basis', () => {
