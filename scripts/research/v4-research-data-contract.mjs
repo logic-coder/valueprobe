@@ -8,6 +8,7 @@ const validDate = (value) => {
   return date !== null && !Number.isNaN(Date.parse(`${date}T00:00:00Z`))
 }
 const text = (value) => typeof value === 'string' && value.trim().length > 0
+const calendarDays = (left, right) => (Date.parse(`${left}T00:00:00Z`) - Date.parse(`${right}T00:00:00Z`)) / 86400000
 
 function issue (issues, code, path, message) {
   issues.push({ code, path, message })
@@ -49,14 +50,16 @@ export function validateV4ResearchUniverse (universe, { asOf } = {}) {
   if (!text(universe.selectionSource)) issue(issues, 'V4_RESEARCH_DATA_LINEAGE_MISSING', 'universe.selectionSource', 'Membership selection source is required')
   if (!validDate(universe.universeFrozenAt)) issue(issues, 'V4_RESEARCH_DATA_LINEAGE_MISSING', 'universe.universeFrozenAt', 'Universe freeze timestamp is required')
   if (!HASH.test(universe.universeHash ?? '')) issue(issues, 'V4_RESEARCH_DATA_LINEAGE_MISSING', 'universe.universeHash', 'A SHA-256 universe hash is required')
+  if (universe.selectionUniverseHash != null && !HASH.test(universe.selectionUniverseHash)) issue(issues, 'V4_RESEARCH_DATA_LINEAGE_MISSING', 'universe.selectionUniverseHash', 'Selection universe hash must be SHA-256 when provided')
   if (universe.includesDelistings !== true) issue(issues, 'V4_RESEARCH_PIT_UNIVERSE_MISSING', 'universe.includesDelistings', 'Survivor-only universes are not accepted')
   const delistings = universe.delistingCoverage
   if (!delistings || delistings.reviewed !== true || !text(delistings.source)) issue(issues, 'V4_RESEARCH_PIT_UNIVERSE_MISSING', 'universe.delistingCoverage', 'Reviewed delisting coverage is required')
   const evidence = universe.pointInTimeMembershipEvidence
-  if (!evidence || !text(evidence.source) || !validDate(evidence.snapshotAt) || !HASH.test(evidence.hash ?? '')) {
-    issue(issues, 'V4_RESEARCH_DATA_LINEAGE_MISSING', 'universe.pointInTimeMembershipEvidence', 'Point-in-time membership evidence and hash are required')
-  } else if (datePart(evidence.snapshotAt) !== datePart(effectiveAsOf)) {
-    issue(issues, 'V4_RESEARCH_PIT_UNIVERSE_MISSING', 'universe.pointInTimeMembershipEvidence.snapshotAt', 'Membership evidence must match the entry date')
+  if (!evidence || !text(evidence.source) || !validDate(evidence.snapshotAt) || !validDate(evidence.availableAt) || !HASH.test(evidence.hash ?? '')) {
+    issue(issues, 'V4_RESEARCH_DATA_LINEAGE_MISSING', 'universe.pointInTimeMembershipEvidence', 'Point-in-time membership observation, filing availability and hash are required')
+  } else {
+    if (datePart(evidence.snapshotAt) > datePart(effectiveAsOf)) issue(issues, 'V4_RESEARCH_PIT_UNIVERSE_MISSING', 'universe.pointInTimeMembershipEvidence.snapshotAt', 'Membership observation follows the entry date')
+    if (datePart(evidence.availableAt) > datePart(effectiveAsOf)) issue(issues, 'V4_RESEARCH_PIT_UNIVERSE_MISSING', 'universe.pointInTimeMembershipEvidence.availableAt', 'Membership filing was unavailable at the entry date')
   }
   if (!Array.isArray(universe.securities) || !universe.securities.length) {
     issue(issues, 'V4_RESEARCH_PIT_UNIVERSE_MISSING', 'universe.securities', 'At least one security is required')
@@ -74,6 +77,8 @@ export function validateV4ResearchUniverse (universe, { asOf } = {}) {
       const membershipEvidence = security?.membershipEvidence
       if (!membershipEvidence || !text(membershipEvidence.source) || datePart(membershipEvidence.observedAt) !== datePart(security?.startDate) || !validDate(membershipEvidence.availableAt)) {
         issue(issues, 'V4_RESEARCH_DATA_LINEAGE_MISSING', `${path}.membershipEvidence`, 'Membership observation and filing availability lineage are required')
+      } else if (validDate(effectiveAsOf) && datePart(membershipEvidence.availableAt) > datePart(effectiveAsOf)) {
+        issue(issues, 'V4_RESEARCH_PIT_UNIVERSE_MISSING', `${path}.membershipEvidence.availableAt`, 'Membership filing was unavailable at the entry date')
       }
       if (security?.endDate != null) {
         if (!validDate(security.endDate)) issue(issues, 'V4_RESEARCH_INPUT_MISSING', `${path}.endDate`, 'Invalid security end date')
@@ -105,7 +110,7 @@ function validateDecisionLineage (issues, row, rowPath, decisionAt) {
   }
 }
 
-function validateRowSet (issues, rows, path, { asOf, entryDate, entryYear, outcome }) {
+function validateRowSet (issues, rows, path, { asOf, entryDate, entryYear, outcome, postDecisionOnly = false }) {
   if (!Array.isArray(rows)) {
     issue(issues, 'V4_RESEARCH_INPUT_MISSING', path, 'Row array is required')
     return
@@ -117,11 +122,17 @@ function validateRowSet (issues, rows, path, { asOf, entryDate, entryYear, outco
     if (!validDate(row?.availableAt)) issue(issues, 'V4_RESEARCH_DATA_LINEAGE_MISSING', `${rowPath}.availableAt`, 'Fact availability timestamp is required')
     else if (!outcome && validDate(asOf) && datePart(row.availableAt) > datePart(asOf)) issue(issues, 'V4_RESEARCH_FACT_NOT_PIT', `${rowPath}.availableAt`, 'Input fact was not available at entry')
     if (!outcome) validateDecisionLineage(issues, row, rowPath, row?.decisionAt)
+    if (!validDate(row?.periodEnd) && !outcome) issue(issues, 'V4_RESEARCH_DATA_LINEAGE_MISSING', `${rowPath}.periodEnd`, 'Fact period end is required')
+    if (outcome && path.endsWith('.observations') && !validDate(row?.periodStart)) issue(issues, 'V4_RESEARCH_DATA_LINEAGE_MISSING', `${rowPath}.periodStart`, 'Outcome period start is required for first-stub cash proration')
+    if (validDate(row?.periodStart) && validDate(row?.periodEnd) && datePart(row.periodStart) > datePart(row.periodEnd)) issue(issues, 'V4_RESEARCH_INPUT_MISSING', `${rowPath}.periodStart`, 'Fact period start follows period end')
     if (validDate(row?.periodEnd) && validDate(row?.availableAt) && datePart(row.availableAt) < datePart(row.periodEnd)) {
       issue(issues, 'V4_RESEARCH_DATA_LINEAGE_MISSING', `${rowPath}.availableAt`, 'Fact availability precedes period end')
     }
     if (outcome && Number(row?.fy) > Number(entryYear) && validDate(entryDate) && validDate(row?.availableAt) && datePart(row.availableAt) <= datePart(entryDate)) {
       issue(issues, 'V4_RESEARCH_FACT_NOT_PIT', `${rowPath}.availableAt`, 'Post-entry outcome must become available after entry')
+    }
+    if (outcome && postDecisionOnly && validDate(row?.periodEnd) && validDate(entryDate) && datePart(row.periodEnd) <= datePart(entryDate)) {
+      issue(issues, 'V4_RESEARCH_FACT_NOT_PIT', `${rowPath}.periodEnd`, 'Fixed-decision outcome must end after the decision date')
     }
     if (!outcome && validDate(row?.periodEnd) && validDate(asOf) && datePart(row.periodEnd) > datePart(asOf)) {
       issue(issues, 'V4_RESEARCH_FACT_NOT_PIT', `${rowPath}.periodEnd`, 'Input period ends after entry')
@@ -148,14 +159,19 @@ function validateV3Forecasts (issues, forecasts, path, asOf) {
     }
     const quote = row?.quote
     if (quote != null) {
-      if (!text(quote.source) || !text(quote.sourceUrl) || quote.currency !== 'USD' || quote.adjustment !== 'none' || !(Number(quote.price) > 0) || !validDate(quote.asOf) || quote.decisionAt !== row?.decisionAt) {
-        issue(issues, 'V4_RESEARCH_DATA_LINEAGE_MISSING', `${rowPath}.quote`, 'Original-currency unadjusted quote lineage is required')
-      } else if (validDate(row?.decisionAt) && datePart(quote.asOf) > datePart(row.decisionAt)) {
+      const priorDays = validDate(quote.asOf) && validDate(row?.decisionAt) ? calendarDays(row.decisionAt, quote.asOf) : null
+      if (!text(quote.source) || !text(quote.sourceUrl) || quote.currency !== 'USD' || quote.adjustment !== 'none' || quote.interval !== 'daily'
+        || !HASH.test(quote.seriesSha256 ?? '') || !(Number(quote.price) > 0) || !validDate(quote.asOf) || quote.decisionAt !== row?.decisionAt
+        || !validDate(quote.nextTradingDay) || datePart(quote.nextTradingDay) <= datePart(quote.asOf)
+        || !Number.isInteger(Number(quote.priorCalendarDays)) || Number(quote.priorCalendarDays) !== priorDays || !(priorDays >= 0 && priorDays <= 7)) {
+        issue(issues, 'V4_RESEARCH_DATA_LINEAGE_MISSING', `${rowPath}.quote`, 'Verified unadjusted daily quote lineage and actual prior trading day are required')
+      }
+      if (validDate(row?.decisionAt) && validDate(quote.asOf) && datePart(quote.asOf) > datePart(row.decisionAt)) {
         issue(issues, 'V4_RESEARCH_FACT_NOT_PIT', `${rowPath}.quote.asOf`, 'Quote follows the decision date')
       }
     }
     if (row?.price !== (row?.quote?.price ?? null)) issue(issues, 'V4_RESEARCH_DATA_LINEAGE_MISSING', `${rowPath}.price`, 'Replay price must match the frozen decision-date quote')
-    if (row?.marginAssessable !== (row?.status === 'ok' && Boolean(row?.quote)) || row?.marginAssessable && !Number.isFinite(row.marginOfSafety) || !row?.marginAssessable && row?.marginOfSafety !== null) issue(issues, 'V4_RESEARCH_INPUT_MISSING', rowPath, 'Margin assessability must follow successful valuation and quote availability')
+    if (row?.marginAssessable !== (row?.status === 'ok' && Boolean(row?.quote) && Number.isFinite(row.marginOfSafety)) || row?.marginAssessable && !Number.isFinite(row.marginOfSafety) || !row?.marginAssessable && row?.marginOfSafety !== null) issue(issues, 'V4_RESEARCH_INPUT_MISSING', rowPath, 'Margin assessability must follow successful valuation, quote availability and a finite margin')
     const rate = row?.rate
     if (rate != null && (!text(rate.source) || !text(rate.sourceUrl) || !validDate(rate.asOf) || !Number.isFinite(Number(rate.yieldPct)) || rate.decisionAt !== row?.decisionAt || validDate(row?.decisionAt) && datePart(rate.asOf) > datePart(row.decisionAt))) {
       issue(issues, rate && validDate(rate.asOf) && validDate(row?.decisionAt) && datePart(rate.asOf) > datePart(row.decisionAt) ? 'V4_RESEARCH_FACT_NOT_PIT' : 'V4_RESEARCH_DATA_LINEAGE_MISSING', `${rowPath}.rate`, 'Historical rate lineage is required')
@@ -194,12 +210,20 @@ export function validateV4ResearchPanel (panel, { asOf } = {}) {
     if (!lineage || lineage.sourceFactsSha256 !== company.factsSha256 || !Array.isArray(lineage.transformations) || !lineage.transformations.length) {
       issue(issues, 'V4_RESEARCH_DATA_LINEAGE_MISSING', `${path}.lineage`, 'Complete source-to-panel lineage is required')
     }
+    if (company?.status === 'eligible' && (!(Number(company?.entryShares) > 0) || !text(company?.entrySharesSource) || !validDate(company?.entrySharesAvailableAt)
+      || validDate(company?.decisionAt) && datePart(company.entrySharesAvailableAt) > datePart(company.decisionAt))) {
+      issue(issues, 'V4_RESEARCH_DATA_LINEAGE_MISSING', `${path}.entryShares`, 'Eligible companies require fixed entry shares and their PIT source')
+    }
+    if (!['resolved', 'unresolved', 'insufficient-evidence'].includes(company?.corporateActionAttribution?.status)) {
+      issue(issues, 'V4_RESEARCH_DATA_LINEAGE_MISSING', `${path}.corporateActionAttribution`, 'Entry-claim corporate-action attribution status is required')
+    }
     validateRowSet(issues, company.epsSeries, `${path}.epsSeries`, { asOf: effectiveAsOf, outcome: false })
     validateRowSet(issues, company.baseYears, `${path}.baseYears`, { asOf: effectiveAsOf, outcome: false })
     validateRowSet(issues, company.revenueChecks, `${path}.revenueChecks`, { asOf: effectiveAsOf, outcome: false })
-    validateRowSet(issues, company.observations, `${path}.observations`, { asOf: effectiveAsOf, entryDate: company.entryDate, entryYear: company.entryYear, outcome: true })
-    validateRowSet(issues, company.epsObservations, `${path}.epsObservations`, { asOf: effectiveAsOf, entryDate: company.entryDate, entryYear: company.entryYear, outcome: true })
-    validateRowSet(issues, company.outcomeAudit, `${path}.outcomeAudit`, { asOf: effectiveAsOf, entryDate: company.entryDate, entryYear: company.entryYear, outcome: true })
+    const postDecisionOnly = company.split === 'final-holdout' && validDate(company.decisionAt)
+    validateRowSet(issues, company.observations, `${path}.observations`, { asOf: effectiveAsOf, entryDate: company.decisionAt ?? company.entryDate, entryYear: company.entryYear, outcome: true, postDecisionOnly })
+    validateRowSet(issues, company.epsObservations, `${path}.epsObservations`, { asOf: effectiveAsOf, entryDate: company.decisionAt ?? company.entryDate, entryYear: company.entryYear, outcome: true, postDecisionOnly })
+    validateRowSet(issues, company.outcomeAudit, `${path}.outcomeAudit`, { asOf: effectiveAsOf, entryDate: company.decisionAt ?? company.entryDate, entryYear: company.entryYear, outcome: true, postDecisionOnly })
     validateV3Forecasts(issues, company.v3Forecasts, `${path}.v3Forecasts`, effectiveAsOf)
   }
   const reasons = [...new Set(issues.map((row) => row.code))].sort()
@@ -210,6 +234,7 @@ export function validateV4ResearchPanel (panel, { asOf } = {}) {
     companies: panel.companies?.length ?? 0,
     asOf: datePart(effectiveAsOf),
     universeHash: panel.universe?.universeHash ?? null,
+    selectionUniverseHash: panel.universe?.selectionUniverseHash ?? null,
   }
 }
 

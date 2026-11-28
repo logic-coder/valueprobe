@@ -35,6 +35,26 @@ describe('frozen PIT panel extraction', () => {
     expect(row.dividendsPerShare).toBe(2)
   })
 
+  it('binds first-as-filed outcomes to one original annual accession', () => {
+    const outcomeRaw = structuredClone(raw)
+    const restated = fact(9999, '2014-12-31', '2017-02-01', { start: '2014-01-01', accn: '0000000000-17-000002' })
+    outcomeRaw.facts['us-gaap'].NetIncomeLoss.units.USD.push(restated)
+    outcomeRaw.facts['us-gaap'].NetCashProvidedByUsedInOperatingActivities.units.USD.push({ ...restated, val: 7000 })
+    outcomeRaw.facts['us-gaap'].PaymentsToAcquirePropertyPlantAndEquipment.units.USD.push({ ...restated, val: 1000 })
+    const row = yearRow(outcomeRaw, 1, 'TEST', 2014, { visibleOnly: false, outcomeVersion: 'first-as-filed' })
+    expect(row).toMatchObject({ income: 1200, ocf: 800, capex: 300, availableAt: '2015-02-01', outcomeVersion: 'first-as-filed' })
+    expect(row.sources.every((url) => url.includes('000000000015000001'))).toBe(true)
+  })
+
+  it('retains cash outcomes when diluted shares are unavailable', () => {
+    const outcomeRaw = structuredClone(raw)
+    outcomeRaw.facts['us-gaap'].WeightedAverageNumberOfDilutedSharesOutstanding.units.shares = []
+    expect(yearRow(outcomeRaw, 1, 'TEST', 2014, { visibleOnly: true })).toBeNull()
+    expect(yearRow(outcomeRaw, 1, 'TEST', 2014, { visibleOnly: false, outcomeVersion: 'first-as-filed', requireDiluted: false })).toMatchObject({
+      fy: 2014, ocf: 800, capex: 300, shares: 100, eps: null, fcf: 5,
+    })
+  })
+
   it('uses the prior annual close for opening equity in a 52/53-week fiscal year', () => {
     const fiscalRaw = structuredClone(raw)
     fiscalRaw.facts['us-gaap'].NetIncomeLoss.units.USD[0].start = '2013-12-28'

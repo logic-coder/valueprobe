@@ -13,7 +13,7 @@ const option = (name, fallback = null) => {
 const root = process.cwd()
 const panelPath = option('panel', 'scripts/research/v4-research-panel-2015.json')
 const riskBudgetPath = option('risk-budget', 'scripts/research/v4-research-risk-budget.json')
-const holdoutPath = option('holdout', 'scripts/research/v4-research-holdout-2018.json')
+const holdoutPath = option('holdout', 'scripts/research/v4-final-holdout-panel-2016.json')
 const out = option('out', 'public/research/v4-research-validation.json')
 const check = args.includes('--check')
 const readJson = (path) => JSON.parse(readFileSync(resolve(root, path), 'utf8'))

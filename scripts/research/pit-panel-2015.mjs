@@ -47,22 +47,24 @@ export const PIT_FACT_UNITS = Object.freeze({
 const days = (left, right) => (Date.parse(left) - Date.parse(right)) / 86400000
 const latest = (rows) => [...rows].sort((a, b) => a.filed.localeCompare(b.filed) || a.accn.localeCompare(b.accn)).at(-1)
 const source = (fact, cik) => fact ? `https://www.sec.gov/Archives/edgar/data/${cik}/${fact.accn.replaceAll('-', '')}/${fact.accn}-index.htm` : null
+const sameFiling = (fact, filing) => !filing || fact.accn === filing.accn && fact.filed === filing.filed
 
 function units (raw, namespace, concept, unit) {
   return raw.facts?.[namespace]?.[concept]?.units?.[unit] || []
 }
 
-function annual (raw, concept, year, unit = 'USD', visibleOnly = false, context = { asOf, cutoff }) {
+function annual (raw, concept, year, unit = 'USD', visibleOnly = false, context = { asOf, cutoff }, filing = null, outcomeVersion = 'latest-as-filed') {
   const rows = units(raw, 'us-gaap', concept, unit).filter((fact) =>
-    fact.form === '10-K' && fact.end?.startsWith(String(year)) && fact.start &&
+    fact.form === '10-K' && sameFiling(fact, filing) && fact.end?.startsWith(String(year)) && fact.start &&
     days(fact.end, fact.start) >= 350 && days(fact.end, fact.start) <= 380 &&
     (!visibleOnly || (fact.filed <= context.cutoff && fact.end <= context.asOf)))
+  if (outcomeVersion === 'first-as-filed') return [...rows].sort((a, b) => a.filed.localeCompare(b.filed) || a.accn.localeCompare(b.accn))[0] || null
   return latest(rows) || null
 }
 
-function coverShares (raw, year, visibleOnly = false, context = { asOf, cutoff }) {
+function coverShares (raw, year, visibleOnly = false, context = { asOf, cutoff }, filing = null) {
   const rows = units(raw, 'dei', 'EntityCommonStockSharesOutstanding', 'shares').filter((fact) =>
-    fact.form === '10-K' && fact.end >= `${year}-01-01` && fact.end <= `${year + 1}-03-31` &&
+    fact.form === '10-K' && sameFiling(fact, filing) && fact.end >= `${year}-01-01` && fact.end <= `${year + 1}-03-31` &&
     (!visibleOnly || (fact.filed <= context.cutoff && fact.end <= context.asOf)))
   return latest(rows) || null
 }
@@ -81,18 +83,21 @@ export function shareAdjustment (ticker, end, splitOverride = null, context = { 
   }, 1)
 }
 
-export function yearRow (raw, cik, ticker, year, { visibleOnly }, splitOverride = null, context = { asOf, cutoff }) {
-  const fact = (concept, unit = 'USD') => annual(raw, concept, year, unit, visibleOnly, context)
+export function yearRow (raw, cik, ticker, year, { visibleOnly, outcomeVersion = 'latest-as-filed', requireDiluted = true }, splitOverride = null, context = { asOf, cutoff }) {
+  const findFact = (concept, unit = 'USD') => annual(raw, concept, year, unit, visibleOnly, context, null, outcomeVersion)
+  const firstIncome = findFact('NetIncomeLoss') || findFact('NetIncomeLossAvailableToCommonStockholdersBasic')
+  const filing = outcomeVersion === 'first-as-filed' && firstIncome ? { accn: firstIncome.accn, filed: firstIncome.filed } : null
+  const fact = (concept, unit = 'USD') => annual(raw, concept, year, unit, visibleOnly, context, filing, outcomeVersion)
   const income = fact('NetIncomeLoss') || fact('NetIncomeLossAvailableToCommonStockholdersBasic')
   const diluted = fact('WeightedAverageNumberOfDilutedSharesOutstanding', 'shares')
     || fact('WeightedAverageNumberOfSharesOutstandingBasic', 'shares')
-  const sharesFact = coverShares(raw, year, visibleOnly, context)
+  const sharesFact = coverShares(raw, year, visibleOnly, context, filing)
   const equityRows = (visible) => units(raw, 'us-gaap', 'StockholdersEquity', 'USD')
     .concat(units(raw, 'us-gaap', 'StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest', 'USD'))
-    .filter((fact) => fact.form === '10-K' && !fact.start && (!visible || (fact.filed <= context.cutoff && fact.end <= context.asOf)))
+    .filter((fact) => fact.form === '10-K' && sameFiling(fact, filing) && !fact.start && (!visible || (fact.filed <= context.cutoff && fact.end <= context.asOf)))
   const equity = latest(equityRows(visibleOnly).filter((fact) => income && fact.end === income.end))
   const nearEquityEnd = (concept) => latest(units(raw, 'us-gaap', concept, 'USD').filter((fact) =>
-    fact.form === '10-K' && !fact.start && equity && Math.abs(days(equity.end, fact.end)) <= 3 &&
+    fact.form === '10-K' && sameFiling(fact, filing) && !fact.start && equity && Math.abs(days(equity.end, fact.end)) <= 3 &&
     (!visibleOnly || (fact.filed <= context.cutoff && fact.end <= context.asOf))))
   const goodwill = nearEquityEnd('Goodwill')
   const intangibles = nearEquityEnd('IntangibleAssetsNetExcludingGoodwill')
@@ -111,22 +116,24 @@ export function yearRow (raw, cik, ticker, year, { visibleOnly }, splitOverride 
   const operating = fact('OperatingIncomeLoss')
   const dividends = fact('CommonStockDividendsPerShareDeclared', 'USD/shares')
     || fact('CommonStockDividendsPerShareCashPaid', 'USD/shares')
-  if (!income || !diluted || !sharesFact) return null
+  if (!income || requireDiluted && !diluted || !sharesFact) return null
   const factor = shareAdjustment(ticker, sharesFact.end, splitOverride, context)
   const shares = Number(sharesFact.val) / factor
-  const eps = ratio(income.val, diluted.val)
+  const eps = diluted ? ratio(income.val, diluted.val) : null
   const adjustedEps = eps === null ? null : eps * factor
   const fcf = ocf && capex ? (Number(ocf.val) - Number(capex.val)) / shares : null
   const yearSources = [income, diluted, sharesFact, equity, goodwill, intangibles, ocf, capex, revenue, operating, dividends].filter(Boolean).map((fact) => source(fact, cik))
   return {
     fy: year,
+    periodStart: income.start,
     periodEnd: income.end,
     availableAt: income.filed,
+    outcomeVersion,
     source: source(income, cik),
     sources: [...new Set(yearSources)],
     income: income.val,
     nonoperatingGain: nonoperatingGain?.val ?? 0,
-    dilutedShares: diluted.val,
+    dilutedShares: diluted?.val ?? null,
     shares,
     openingEquity: opening?.val ?? null,
     equity: equity?.val ?? null,
@@ -178,18 +185,18 @@ function panelCompany (ticker, cik, { context, financialSet, nasdaqSet, changedS
     factsSha256: raw.sourceFactsSha256 || createHash('sha256').update(bytes).digest('hex'),
     status: reasons.length ? 'excluded' : 'eligible', reasons: [...new Set(reasons)],
     breakFrom: changed ? 'issuerOrClaimChanged' : null,
-    epsSeries: history.map((row) => ({ fy: row.fy, val: row.eps, periodEnd: row.periodEnd, availableAt: row.availableAt, source: row.source })),
+    epsSeries: history.map((row) => ({ fy: row.fy, val: row.eps, periodStart: row.periodStart, periodEnd: row.periodEnd, availableAt: row.availableAt, source: row.source })),
     baseYears: history.slice(-3).map((row) => ({
-      fy: row.fy, periodEnd: row.periodEnd, availableAt: row.availableAt,
+      fy: row.fy, periodStart: row.periodStart, periodEnd: row.periodEnd, availableAt: row.availableAt,
       income: row.income, openingEquity: row.openingEquity, ocf: row.ocf, capex: row.capex, shares: row.shares,
       depreciation: row.depreciation, sbc: row.sbc, nonoperatingGain: row.nonoperatingGain, operatingIncome: row.operatingIncome,
       dividendsPerShare: row.dividendsPerShare,
       source: row.source,
     })),
-    revenueChecks: history.map((row) => ({ fy: row.fy, periodEnd: row.periodEnd, availableAt: row.availableAt, revenue: row.revenue, shares: row.shares, source: row.source })),
-    observations: outcomes.map((row) => ({ fy: row.fy, ocf: row.ocf, capex: row.capex, shares: row.shares, source: row.source })),
-    epsObservations: outcomes.map((row) => ({ fy: row.fy, eps: row.eps, periodEnd: row.periodEnd, source: row.source })),
-    outcomeAudit: outcomes.map((row) => ({ fy: row.fy, shares: row.shares, eps: row.eps, fcf: row.fcf, sources: row.sources })),
+    revenueChecks: history.map((row) => ({ fy: row.fy, periodStart: row.periodStart, periodEnd: row.periodEnd, availableAt: row.availableAt, revenue: row.revenue, shares: row.shares, source: row.source })),
+    observations: outcomes.map((row) => ({ fy: row.fy, periodStart: row.periodStart, periodEnd: row.periodEnd, ocf: row.ocf, capex: row.capex, shares: row.shares, source: row.source })),
+    epsObservations: outcomes.map((row) => ({ fy: row.fy, periodStart: row.periodStart, periodEnd: row.periodEnd, eps: row.eps, source: row.source })),
+    outcomeAudit: outcomes.map((row) => ({ fy: row.fy, periodStart: row.periodStart, periodEnd: row.periodEnd, shares: row.shares, eps: row.eps, fcf: row.fcf, sources: row.sources })),
   }
   if (company.status === 'eligible' && (!(latest.eps > 0) || company.baseYears.some((row) => !(row.openingEquity > 0)))) {
     company.status = 'refused'

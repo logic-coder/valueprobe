@@ -9,6 +9,7 @@ const SHA256 = /^[a-f0-9]{64}$/
 const round4 = (value) => finite(value) ? Math.round(Number(value) * 10000) / 10000 : null
 const mean = (values) => values.length ? values.reduce((sum, value) => sum + value, 0) / values.length : null
 const datePart = (value) => typeof value === 'string' ? value.slice(0, 10) : null
+const validDate = (value) => typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(datePart(value)) && Number.isFinite(Date.parse(value))
 const candidateKeys = Object.freeze(['v3', 'zeroGrowthEarnings', 'zeroGrowthCash', 'symmetricBlend', 'accrualQuality'])
 
 function holdoutIndependence (development, holdout, developmentCompanies = development, holdoutCompanies = holdout) {
@@ -24,6 +25,41 @@ function holdoutIndependence (development, holdout, developmentCompanies = devel
     disjointDecisionPeriods,
     developmentDecisionRange: developmentDates.length ? [developmentDates[0], developmentDates.at(-1)] : null,
     holdoutDecisionRange: holdoutDates.length ? [holdoutDates[0], holdoutDates.at(-1)] : null,
+  }
+}
+
+export function summarizeV4SafetyMarginFeasibility (panel, protocol = V4_RESEARCH_PROTOCOL) {
+  const companies = (panel?.companies ?? []).filter((company) => company.split === 'final-holdout')
+  const signals = []
+  const unresolved = []
+  let completeOutcomeHistories = 0
+  for (const company of companies) {
+    const forecast = (company.v3Forecasts ?? []).find((row) => row.decisionAt === company.decisionAt)
+    const outcomes = [...(company.observations ?? [])].sort((left, right) => Number(left.fy) - Number(right.fy))
+    const complete = outcomes.length === 10
+      && outcomes.every((row, index) => Number(row.fy) === Number(outcomes[0].fy) + index)
+      && outcomes.every((row) => validDate(row.periodStart) && validDate(row.periodEnd) && datePart(row.periodEnd) > datePart(company.decisionAt) && datePart(row.availableAt) > datePart(company.decisionAt) && finite(row.ocf) && finite(row.capex) && row.capex >= 0)
+    if (complete) completeOutcomeHistories += 1
+    if (forecast?.status !== 'ok' || forecast.marginAssessable !== true || !(Number(forecast.marginOfSafety) > 0)) continue
+    const row = { cik: company.cik, ticker: company.ticker, industry: company.industry, marginOfSafety: forecast.marginOfSafety, outcomeYears: outcomes.length }
+    signals.push(row)
+    const resolved = company.status === 'eligible' && finite(company.entryShares) && Number(company.entryShares) > 0
+      && complete && (company.corporateActionAttribution?.status === 'resolved' || company.corporateActionAttribution?.issuer?.attributionStatus === 'resolved')
+    if (!resolved) unresolved.push({ ...row, companyStatus: company.status, entryShares: company.entryShares, attributionStatus: company.corporateActionAttribution?.status ?? company.corporateActionAttribution?.issuer?.attributionStatus ?? null })
+  }
+  const minimumRequired = protocol.gates.risk.safetyMargin.minimumResolvedSignals
+  const resolvedSignals = signals.length - unresolved.length
+  return {
+    universe: companies.length,
+    positiveSignals: signals.length,
+    resolvedSignals,
+    unresolvedSignals: unresolved.length,
+    completeOutcomeHistories,
+    minimumRequired,
+    shortfall: Math.max(0, minimumRequired - resolvedSignals),
+    meetsMinimum: resolvedSignals >= minimumRequired,
+    signals,
+    unresolved,
   }
 }
 
@@ -116,7 +152,7 @@ export function buildV4ResearchTrainingRows (panel) {
         decisionAt,
         decisionYear: Number(datePart(decisionAt).slice(0, 4)),
         targetFy,
-        split: company.split === 'holdout' ? 'holdout' : 'development',
+        split: ['holdout', 'final-holdout'].includes(company.split) ? 'holdout' : 'development',
         earnings: evidence.earningsBase,
         cash: evidence.cashBase,
         accrual: evidence.features.accrualMedian,
@@ -163,7 +199,7 @@ export function buildV4ResearchTrainingRows (panel) {
   return { rows, skipped, coverage }
 }
 
-function fittedWeights (training) {
+export function fittedWeights (training) {
   return {
     cash: fitCashWeight(training.map((row) => ({ earnings: row.earnings, cash: row.cash, actual: row.actual })), {
       prior: V4_RESEARCH_PROTOCOL.estimation.weightPrior,
@@ -515,15 +551,18 @@ export function buildV4ResearchValidation (panel, { riskBudget = null, holdoutPa
   const holdoutRows = holdoutTraining.rows
   const holdoutEvidence = riskBudget?.finalHoldout
   const independence = holdoutIndependence(development, holdoutRows, panel.companies, holdoutPanel?.companies ?? [])
-  const holdoutSealed = Boolean(
+  const fixedHoldout = (holdoutPanel?.companies ?? []).some((company) => company.split === 'final-holdout')
+  const safetyMarginFeasibility = summarizeV4SafetyMarginFeasibility(holdoutPanel)
+  let holdoutSealed = Boolean(
     holdoutRows.length
     && holdoutEvidence?.sealed === true
     && holdoutEvidence.source === holdoutPanel?.source
-    && holdoutEvidence.universeHash === holdoutPanel?.universeHash
+    && holdoutEvidence.universeHash === (holdoutPanel?.universe?.selectionUniverseHash ?? holdoutPanel?.universeHash)
     && holdoutEvidence.panelSha256 === holdoutPanelHash
     && holdoutPanel?.universeHash !== panel.universeHash
     && datePart(holdoutPanel?.asOf) > datePart(panel.asOf)
     && independence.independent
+    && (!fixedHoldout || safetyMarginFeasibility.meetsMinimum)
   )
   const walk = walkForward(development)
   const holdout = holdoutSealed ? scoreHoldout(development, holdoutRows) : []
@@ -539,6 +578,7 @@ export function buildV4ResearchValidation (panel, { riskBudget = null, holdoutPa
     universeCount,
     refusedCount,
   })
+  if (fixedHoldout && !safetyMarginFeasibility.meetsMinimum) promotion.blockers.push('V4_RESEARCH_SAMPLE_INSUFFICIENT')
   return {
     ...base,
     status: promotion.blockers.length ? 'blocked' : 'eligible-for-independent-review',
@@ -549,9 +589,11 @@ export function buildV4ResearchValidation (panel, { riskBudget = null, holdoutPa
       rows: holdoutRows.length,
       source: holdoutEvidence?.source ?? null,
       expectedUniverseHash: holdoutEvidence?.universeHash ?? null,
-      actualUniverseHash: holdoutPanel?.universeHash ?? null,
+      actualUniverseHash: holdoutPanel?.universe?.selectionUniverseHash ?? holdoutPanel?.universeHash ?? null,
+      canonicalPanelUniverseHash: holdoutPanel?.universeHash ?? null,
       expectedPanelSha256: holdoutEvidence?.panelSha256 ?? null,
       actualPanelSha256: holdoutPanelHash,
+      safetyMarginFeasibility,
       independence,
     },
     development: { rows: development.length, skipped: training.skipped, coverage: training.coverage, folds: walk.folds },

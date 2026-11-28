@@ -1,0 +1,259 @@
+{
+  "schemaVersion": 1,
+  "universeHash": "2337d3f314ee68fa1c96270ff41ceb90e114f7fc0574583353ba6278a8305d43",
+  "decisionAt": "2016-03-31",
+  "outcomeHorizonEnd": "2025-12-31",
+  "scope": "Issuer continuity and mechanical share-basis inventory for the fixed-entry-share cash-outcome metric. It is not a complete multi-year shareholder-return reconstruction.",
+  "attributionPolicy": "Keep the original entry share count fixed. Divide total annual cash by contemporaneous shares on the same split-adjusted basis and attribute entryShares/contemporaneousShares to the entry holder. Never treat an unexplained share-count change as a split.",
+  "limitations": [
+    "Cash distributed by mergers and the market value of distributed spin-off securities are not added to the cash-flow metric.",
+    "Unknown merger consideration is insufficient evidence, not zero consideration.",
+    "Ordinary buybacks, compensation issuance and acquisitions require no security exchange mapping when contemporaneous total shares are available; their dilution or accretion is captured by the fixed-entry-share ratio.",
+    "A missing cover-share observation remains a missing input and cannot be replaced by weighted-average diluted shares."
+  ],
+  "sources": {
+    "sec-company-facts": {
+      "method": "SEC Company Facts, first original 10-K accession per fiscal year; cache hashes are recorded in the panel"
+    },
+    "split-cl": {
+      "source": "https://www.sec.gov/Archives/edgar/data/21665/000162828015000846/0001628280-15-000846-index.htm",
+      "accession": "0001628280-15-000846",
+      "filed": "2015-02-19"
+    },
+    "split-mnst-2011": {
+      "source": "https://www.sec.gov/Archives/edgar/data/865752/000110465912014573/0001104659-12-014573-index.htm",
+      "accession": "0001104659-12-014573",
+      "filed": "2012-02-29"
+    },
+    "split-mnst-2016": {
+      "source": "https://www.sec.gov/Archives/edgar/data/865752/000110465917013048/0001104659-17-013048-index.htm",
+      "accession": "0001104659-17-013048",
+      "filed": "2017-03-01"
+    },
+    "split-mnst-2023": {
+      "source": "https://www.sec.gov/Archives/edgar/data/865752/000110465924029425/0001104659-24-029425-index.htm",
+      "accession": "0001104659-24-029425",
+      "filed": "2024-02-29"
+    },
+    "split-kr": {
+      "source": "https://www.sec.gov/Archives/edgar/data/56873/000110465916108277/0001104659-16-108277-index.htm",
+      "accession": "0001104659-16-108277",
+      "filed": "2016-03-29"
+    },
+    "split-goog-2014": {
+      "source": "https://www.sec.gov/Archives/edgar/data/1652044/000165204416000012/0001652044-16-000012-index.htm",
+      "accession": "0001652044-16-000012",
+      "filed": "2016-02-11"
+    },
+    "split-goog-2022": {
+      "source": "https://www.sec.gov/Archives/edgar/data/1652044/000165204423000016/0001652044-23-000016-index.htm",
+      "accession": "0001652044-23-000016",
+      "filed": "2023-02-03"
+    },
+    "split-lrcx-2024": {
+      "source": "https://investor.lamresearch.com/2024-05-21-Lam-Research-Corporation-Announces-10-Billion-Share-Repurchase-Authorization-and-a-10-for-1-Stock-Split",
+      "accession": "0000707549-25-000075",
+      "filed": "2025-08-11"
+    },
+    "split-avgo-2024": {
+      "source": "https://www.sec.gov/Archives/edgar/data/1730168/000173016824000139/0001730168-24-000139-index.htm",
+      "accession": "0001730168-24-000139",
+      "filed": "2024-12-20"
+    },
+    "sjm-big-heart": {
+      "source": "https://www.sec.gov/Archives/edgar/data/91419/000009141916000007/sjm43016-10xk.htm",
+      "accession": "0000091419-16-000007",
+      "filed": "2016-06-21"
+    },
+    "jbht-2020": {
+      "source": "https://www.sec.gov/Archives/edgar/data/728535/000143774921003667/jbht20201231_10k.htm",
+      "accession": "0001437749-21-003667",
+      "filed": "2021-02-23"
+    },
+    "flr-2023": {
+      "source": "https://www.sec.gov/Archives/edgar/data/1124198/000162828024005451/flr-20231231.htm",
+      "accession": "0001628280-24-005451",
+      "filed": "2024-02-20"
+    },
+    "pbi-2025": {
+      "source": "https://www.sec.gov/Archives/edgar/data/78814/000162828026009650/pbi-20251231.htm",
+      "accession": "0001628280-26-009650",
+      "filed": "2026-02-19"
+    },
+    "adi-lltc": {
+      "source": "https://www.sec.gov/Archives/edgar/data/6281/000000628117000144/adi-10282017x10k.htm",
+      "accession": "0000006281-17-000144"
+    },
+    "verizon-yahoo": {
+      "source": "https://www.sec.gov/Archives/edgar/data/732712/000073271218000009/a201710-k.htm",
+      "accession": "0000732712-18-000009"
+    },
+    "yahoo-2016": {
+      "source": "https://www.sec.gov/Archives/edgar/data/1011006/000119312517065791/d293630d10k.htm",
+      "accession": "0001193125-17-065791"
+    },
+    "jci-tyco-adient": {
+      "source": "https://www.sec.gov/Archives/edgar/data/833444/000083344418000053/jciplc201810-k.htm",
+      "accession": "0000833444-18-000053"
+    },
+    "hpe-separations": {
+      "source": "https://www.sec.gov/Archives/edgar/data/1645590/000162828017012383/hpe-10312017x10k.htm",
+      "accession": "0001628280-17-012383"
+    },
+    "wdc-sandisk": {
+      "source": "https://www.sec.gov/Archives/edgar/data/106040/000010604016000033/wdc-7116x10k.htm",
+      "accession": "0000106040-16-000033"
+    },
+    "kellanova-wk": {
+      "source": "https://www.sec.gov/Archives/edgar/data/55067/000162828024005583/k-20231230.htm",
+      "accession": "0001628280-24-005583",
+      "filed": "2024-02-20"
+    }
+  },
+  "delistings": [
+    {
+      "ticker": "LLTC",
+      "cik": 791907,
+      "kind": "cash-and-stock-merger-delisting",
+      "effectiveAt": "2017-03-10",
+      "successor": "ADI",
+      "source": "adi-lltc",
+      "attributionStatus": "insufficient-evidence",
+      "reason": "Exact per-LLTC-share cash and stock terms were not established."
+    },
+    {
+      "ticker": "YHOO",
+      "cik": 1011006,
+      "kind": "operating-business-sale-and-remaining-issuer-rename",
+      "effectiveAt": null,
+      "successor": "Verizon operating businesses; Altaba remaining issuer",
+      "source": "verizon-yahoo",
+      "attributionStatus": "insufficient-evidence",
+      "reason": "Completion day and exact per-share operating-business consideration were not established; remaining Altaba securities and investments were excluded from the headline price."
+    }
+  ],
+  "mergers": [
+    {
+      "from": "SJM",
+      "kind": "continuing-issuer-acquisition",
+      "effectiveAt": "2015-03-23",
+      "into": "SJM",
+      "consideration": "Cash and stock; 17.9 million SJM shares issued",
+      "source": "sjm-big-heart",
+      "attributionStatus": "resolved"
+    },
+    {
+      "from": "TYC",
+      "kind": "continuing-issuer-merger",
+      "effectiveAt": "2016-09-02",
+      "into": "JCI",
+      "entryShareMapping": { "JCI": 0.955 },
+      "source": "jci-tyco-adient",
+      "attributionStatus": "resolved"
+    },
+    {
+      "from": "LLTC",
+      "kind": "cash-and-stock-merger-delisting",
+      "effectiveAt": "2017-03-10",
+      "into": "ADI",
+      "consideration": "Aggregate transaction amounts known; exact per-share mapping unresolved",
+      "source": "adi-lltc",
+      "attributionStatus": "insufficient-evidence"
+    },
+    {
+      "from": "YHOO",
+      "kind": "operating-business-sale",
+      "effectiveAt": null,
+      "into": "Verizon",
+      "headlinePriceUsd": 4475800000,
+      "source": "yahoo-2016",
+      "attributionStatus": "insufficient-evidence"
+    },
+    {
+      "from": "WDC",
+      "kind": "continuing-issuer-acquisition",
+      "effectiveAt": "2016-05-12",
+      "into": "WDC",
+      "target": "SanDisk",
+      "targetShareConsideration": { "cashUsd": 67.5, "WDC": 0.2387 },
+      "source": "wdc-sandisk",
+      "attributionStatus": "resolved"
+    }
+  ],
+  "spinOffs": [
+    {
+      "from": "TYC",
+      "distributed": { "ADNT": 0.0955 },
+      "recordAt": "2016-10-19",
+      "effectiveAt": "2016-10-31",
+      "basis": "1 Adient share per 10 JCI shares; 1 old Tyco share maps to 0.955 JCI shares",
+      "source": "jci-tyco-adient",
+      "attributionStatus": "resolved"
+    },
+    {
+      "from": "HPE",
+      "distributed": { "DXC": 0.085904 },
+      "effectiveAt": "2017-04-01",
+      "source": "hpe-separations",
+      "attributionStatus": "resolved"
+    },
+    {
+      "from": "HPE",
+      "distributed": { "MFGP": 0.13732611 },
+      "effectiveAt": "2017-09-01",
+      "source": "hpe-separations",
+      "attributionStatus": "resolved"
+    },
+    {
+      "from": "K",
+      "distributed": { "KLG": 0.25 },
+      "recordAt": "2023-09-21",
+      "effectiveAt": "2023-10-02",
+      "source": "kellanova-wk",
+      "attributionStatus": "resolved"
+    }
+  ],
+  "nameAndSymbolChanges": [
+    { "from": "TYC", "into": "JCI", "effectiveAt": "2016-09-02", "continuingIssuer": true, "source": "jci-tyco-adient" },
+    { "from": "K", "into": "Kellanova", "effectiveAt": "2023-10-02", "continuingIssuer": true, "source": "kellanova-wk" },
+    { "from": "KLAC", "into": "KLA Corp", "continuingIssuer": true, "source": "sec-company-facts" }
+  ],
+  "issuers": [
+    { "ticker": "CL", "cik": 21665, "status": "continuing", "attributionStatus": "resolved", "splitAdjustments": [{ "factor": 2, "date": "2013-12-31", "source": "split-cl" }] },
+    { "ticker": "MNST", "cik": 865752, "status": "continuing", "attributionStatus": "resolved", "splitAdjustments": [{ "factor": 2, "date": "2011-12-31", "source": "split-mnst-2011" }, { "factor": 3, "date": "2016-10-14", "source": "split-mnst-2016" }, { "factor": 2, "date": "2023-02-28", "source": "split-mnst-2023" }], "excludedEvents": [{ "factor": 2, "date": "2026-07-08", "reason": "After the FY2025 outcome horizon" }] },
+    { "ticker": "SJM", "cik": 91419, "status": "continuing", "attributionStatus": "resolved", "splitAdjustments": [], "capitalEvents": [{ "kind": "acquisition-share-issuance", "effectiveAt": "2015-03-23", "sharesIssued": 17900000, "source": "sjm-big-heart" }], "shareBasisReview": "The proposed 2015 two-for-one split is unsupported; no split adjustment applied." },
+    { "ticker": "HORMEL", "cik": 48465, "status": "continuing", "attributionStatus": "resolved", "splitAdjustments": [], "inputGaps": ["No EntityCommonStockSharesOutstanding 10-K facts in the cached SEC data"] },
+    { "ticker": "KMB", "cik": 55785, "status": "continuing", "attributionStatus": "resolved", "splitAdjustments": [] },
+    { "ticker": "KR", "cik": 56873, "status": "continuing", "attributionStatus": "resolved", "splitAdjustments": [{ "factor": 2, "date": "2015-06-25", "source": "split-kr" }] },
+    { "ticker": "ADM", "cik": 7084, "status": "continuing", "attributionStatus": "resolved", "splitAdjustments": [] },
+    { "ticker": "EL", "cik": 1001250, "status": "continuing", "attributionStatus": "resolved", "splitAdjustments": [], "inputGaps": ["No EntityCommonStockSharesOutstanding 10-K facts in the cached SEC data"] },
+    { "ticker": "PM", "cik": 1413329, "status": "continuing", "attributionStatus": "resolved", "splitAdjustments": [] },
+    { "ticker": "K", "cik": 55067, "status": "continuing", "attributionStatus": "resolved", "splitAdjustments": [], "nameChange": { "to": "Kellanova", "source": "kellanova-wk" } },
+    { "ticker": "KHC", "cik": 1637459, "status": "continuing", "attributionStatus": "resolved", "splitAdjustments": [], "inputGaps": ["No usable PIT FY2015 cover-share row in the cached SEC data"] },
+    { "ticker": "SYY", "cik": 96021, "status": "continuing", "attributionStatus": "resolved", "splitAdjustments": [] },
+    { "ticker": "J", "cik": 52988, "status": "continuing", "attributionStatus": "resolved", "splitAdjustments": [], "capitalEvents": [{ "kind": "observed-share-issuance", "fiscalYear": 2018, "source": "sec-company-facts" }], "shareBasisReview": "Share count increased around FY2018. It is not classified as a split; contemporaneous shares are used for fixed-entry-share attribution." },
+    { "ticker": "JBHT", "cik": 728535, "status": "continuing", "attributionStatus": "resolved", "splitAdjustments": [], "capitalEvents": [{ "kind": "treasury-share-buyback", "fiscalYear": 2020, "source": "jbht-2020" }], "shareBasisReview": "The 2019/2020 change was treasury stock, not a split. Later discontinuities are not normalized without exact split terms." },
+    { "ticker": "URI", "cik": 1067701, "status": "continuing", "attributionStatus": "resolved", "splitAdjustments": [] },
+    { "ticker": "EMR", "cik": 32604, "status": "continuing", "attributionStatus": "resolved", "splitAdjustments": [] },
+    { "ticker": "FLR", "cik": 1124198, "status": "continuing", "attributionStatus": "resolved", "splitAdjustments": [], "capitalEvents": [{ "kind": "preferred-to-common-conversion", "effectiveAt": "2023-09", "commonPerCPS": 44.9585, "cashPerCPS": 45.23, "source": "flr-2023" }], "shareBasisReview": "The 2023/2024 share-count increase was not a stock split." },
+    { "ticker": "TXT", "cik": 217346, "status": "continuing", "attributionStatus": "resolved", "splitAdjustments": [] },
+    { "ticker": "RHI", "cik": 315213, "status": "continuing", "attributionStatus": "resolved", "splitAdjustments": [] },
+    { "ticker": "VRSK", "cik": 1442145, "status": "continuing", "attributionStatus": "resolved", "splitAdjustments": [] },
+    { "ticker": "PBI", "cik": 78814, "status": "continuing", "attributionStatus": "resolved", "splitAdjustments": [], "capitalEvents": [{ "kind": "unexplained-outstanding-share-decrease", "observedAt": "2026-01-31", "shares": 149942698, "source": "pbi-2025" }], "shareBasisReview": "The FY2025 cover-page count is 149,942,698. No reverse split or preferred exchange is evidenced; no mechanical split adjustment applied." },
+    { "ticker": "SNA", "cik": 91440, "status": "continuing", "attributionStatus": "resolved", "splitAdjustments": [] },
+    { "ticker": "TYC", "cik": 833444, "status": "continuing-as-JCI", "attributionStatus": "resolved", "splitAdjustments": [], "nameChange": { "to": "JCI", "effectiveAt": "2016-09-02", "source": "jci-tyco-adient" } },
+    { "ticker": "WM", "cik": 823768, "status": "continuing", "attributionStatus": "resolved", "splitAdjustments": [] },
+    { "ticker": "TDC", "cik": 816761, "status": "continuing", "attributionStatus": "resolved", "splitAdjustments": [] },
+    { "ticker": "LLTC", "cik": 791907, "status": "merger-delisted", "attributionStatus": "insufficient-evidence", "splitAdjustments": [], "merger": { "into": "ADI", "effectiveAt": "2017-03-10", "source": "adi-lltc" } },
+    { "ticker": "YHOO", "cik": 1011006, "status": "operating-business-sold-remaining-issuer-renamed", "attributionStatus": "insufficient-evidence", "splitAdjustments": [], "merger": { "into": "Verizon and Altaba", "source": "verizon-yahoo" } },
+    { "ticker": "HPE", "cik": 1645590, "status": "continuing", "attributionStatus": "resolved", "splitAdjustments": [], "spinOffs": [{ "ticker": "DXC", "ratio": 0.085904, "effectiveAt": "2017-04-01", "source": "hpe-separations" }, { "ticker": "MFGP", "ratio": 0.13732611, "effectiveAt": "2017-09-01", "source": "hpe-separations" }] },
+    { "ticker": "LRCX", "cik": 707549, "status": "continuing", "attributionStatus": "resolved", "splitAdjustments": [{ "factor": 10, "date": "2024-10-02", "source": "split-lrcx-2024" }], "excludedEvents": [{ "factor": 1.5, "date": "2012", "reason": "Proposed adjustment lacks exact official evidence" }] },
+    { "ticker": "KLAC", "cik": 319201, "status": "continuing", "attributionStatus": "resolved", "splitAdjustments": [], "nameChange": { "to": "KLA Corp", "source": "sec-company-facts" }, "excludedEvents": [{ "factor": 10000, "date": "2026-06-11", "reason": "Raw-concept multiplicity and post-horizon date are not evidence of an in-horizon split" }] },
+    { "ticker": "WDC", "cik": 106040, "status": "continuing", "attributionStatus": "resolved", "splitAdjustments": [], "merger": { "target": "SanDisk", "effectiveAt": "2016-05-12", "source": "wdc-sandisk" } },
+    { "ticker": "PYPL", "cik": 1633917, "status": "continuing", "attributionStatus": "resolved", "splitAdjustments": [] },
+    { "ticker": "AMAT", "cik": 6951, "status": "continuing", "attributionStatus": "resolved", "splitAdjustments": [] },
+    { "ticker": "AVGO", "cik": 1730168, "status": "continuing", "attributionStatus": "resolved", "splitAdjustments": [{ "factor": 10, "date": "2024-07-12", "source": "split-avgo-2024" }], "inputGaps": ["No usable PIT FY2015 cover-share row in the cached SEC data"] },
+    { "ticker": "GOOG", "cik": 1652044, "status": "continuing", "attributionStatus": "resolved", "splitAdjustments": [{ "factor": 2, "date": "2014-04-02", "source": "split-goog-2014" }, { "factor": 20, "date": "2022-02-01", "source": "split-goog-2022" }], "inputGaps": ["No EntityCommonStockSharesOutstanding 10-K facts in the cached SEC data"], "shareBasisReview": "Two 2022 fact-end dates with factor 20 are confirmations of one split, not two events." },
+    { "ticker": "TXN", "cik": 97476, "status": "continuing", "attributionStatus": "resolved", "splitAdjustments": [] }
+  ]
+}

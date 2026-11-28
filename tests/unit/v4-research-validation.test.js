@@ -5,7 +5,7 @@ import { canonicalV4ResearchPanelHash, canonicalV4ResearchUniverseHash, validate
 import { v4ResearchProtocolHash, V4_RESEARCH_PROTOCOL } from '../../scripts/research/v4-research-protocol.mjs'
 import {
   buildV4ResearchTrainingRows, buildV4ResearchValidation, clusterBootstrapMeanLowerBound,
-  evaluateV4ResearchPromotion, fitPredictions, summarizePredictions, validateV4ResearchArtifact, validateV4ResearchRiskBudget, walkForward,
+  evaluateV4ResearchPromotion, fitPredictions, summarizePredictions, summarizeV4SafetyMarginFeasibility, validateV4ResearchArtifact, validateV4ResearchRiskBudget, walkForward,
 } from '../../scripts/research/v4-research-validation-lib.mjs'
 
 const asOf = '2015-10-30'
@@ -15,17 +15,18 @@ const universeHash = canonicalV4ResearchUniverseHash(securities)
 const universe = {
   asOf, universeHash, universeFrozenAt: `${asOf}T23:59:59Z`, selectionSource: 'synthetic',
   includesDelistings: true, delistingCoverage: { reviewed: true, source: 'synthetic' },
-  pointInTimeMembershipEvidence: { source: 'synthetic', snapshotAt: asOf, hash: 'a'.repeat(64) }, securities,
+  pointInTimeMembershipEvidence: { source: 'synthetic', snapshotAt: asOf, availableAt: asOf, hash: 'a'.repeat(64) }, securities,
 }
-const fact = (fy, availableAt) => ({ fy, val: 2, periodEnd: `${fy}-12-31`, availableAt, decisionAt: '2015-02-01', membershipEvidence, source: 'synthetic' })
+const fact = (fy, availableAt) => ({ fy, val: 2, periodStart: `${fy}-01-01`, periodEnd: `${fy}-12-31`, availableAt, decisionAt: '2015-02-01', membershipEvidence, source: 'synthetic' })
 const base = (fy) => ({
   ...fact(fy, `${fy + 1}-02-01`), ocf: 100 + (fy - 2011) * 20, capex: 20, shares: 10,
   depreciation: 10, sbc: 1, operatingIncome: 50, income: 20, openingEquity: 100,
 })
-const observation = (fy) => ({ fy, ocf: 100 + (fy - 2011) * 20, capex: 20, shares: 10, availableAt: `${fy + 1}-02-01`, source: 'synthetic' })
+const observation = (fy) => ({ fy, periodStart: `${fy}-01-01`, periodEnd: `${fy}-12-31`, ocf: 100 + (fy - 2011) * 20, capex: 20, shares: 10, availableAt: `${fy + 1}-02-01`, source: 'synthetic' })
 const forecast = (fy, value) => ({ fy, decisionAt: `${fy + 1}-02-01`, membershipEvidence, policyVersion: 'v3', status: 'ok', value, band: { low: value - 1, high: value + 1 }, cashProxy: value, cashProxyMethod: 'v3-eps-base-times-one-plus-growth', marketInputsSha256: 'a'.repeat(64), reasons: [], warnings: [], price: null, quote: null, marginOfSafety: null, marginAssessable: false, rate: null })
 const company = {
   cik: 1, ticker: 'TEST', industry: 'Technology', entryDate: asOf, entryYear: 2015, status: 'eligible',
+  entryShares: 10, entrySharesSource: 'synthetic-10-k', entrySharesAvailableAt: '2015-02-01', corporateActionAttribution: { status: 'resolved' },
   factsSha256: 'b'.repeat(64), lineage: { sourceFactsSha256: 'b'.repeat(64), transformations: ['synthetic'] },
   epsSeries: [2011, 2012, 2013, 2014].map((fy) => fact(fy, `${fy + 1}-02-01`)),
   baseYears: [2011, 2012, 2013, 2014].map(base),
@@ -159,6 +160,39 @@ describe('v4 research panel adapter and walk-forward validation', () => {
     expect(validateV4ResearchArtifact({ ...report, promoted: true }).issues).toContain('V4_RESEARCH_ENGINEERING_GATE_FAILED')
     expect(validateV4ResearchArtifact({ ...report, release: { ...report.release, preview: { enabled: true } } }).issues).toContain('V4_RESEARCH_ENGINEERING_GATE_FAILED')
     expect(validateV4ResearchArtifact({ ...report, protocolHash: '0'.repeat(64) }).issues).toContain('V4_RESEARCH_DATA_LINEAGE_MISSING')
+  })
+
+  it('counts only complete positive safety-margin signals as feasible before scoring', () => {
+    const fixed = structuredClone(company)
+    fixed.split = 'final-holdout'
+    fixed.decisionAt = asOf
+    fixed.entryShares = 10
+    fixed.corporateActionAttribution = { status: 'resolved' }
+    fixed.v3Forecasts = [{ ...forecast(2014, 3), decisionAt: asOf, marginOfSafety: 25, marginAssessable: true }]
+    fixed.observations = Array.from({ length: 10 }, (_, index) => ({ ...observation(2016 + index), periodEnd: `${2016 + index}-12-31` }))
+    const incomplete = structuredClone(fixed)
+    incomplete.cik = 2
+    incomplete.ticker = 'INCOMPLETE'
+    incomplete.observations = incomplete.observations.slice(0, 9)
+    const result = summarizeV4SafetyMarginFeasibility({ companies: [fixed, incomplete] })
+    expect(result).toMatchObject({ positiveSignals: 2, resolvedSignals: 1, unresolvedSignals: 1, minimumRequired: 20, shortfall: 19, meetsMinimum: false })
+    expect(result.unresolved[0]).toMatchObject({ ticker: 'INCOMPLETE', outcomeYears: 9 })
+  })
+
+  it('keeps the fixed holdout unscored when its locked signal minimum is infeasible', () => {
+    const frozen = JSON.parse(readFileSync(resolve(process.cwd(), 'scripts/research/v4-final-holdout-panel-2016.json'), 'utf8'))
+    const development = JSON.parse(readFileSync(resolve(process.cwd(), 'scripts/research/v4-research-panel-2015.json'), 'utf8'))
+    const report = buildV4ResearchValidation(development, { holdoutPanel: frozen })
+    expect(report.finalHoldout).toMatchObject({
+      sealed: false,
+      scored: false,
+      safetyMarginFeasibility: { positiveSignals: 10, resolvedSignals: 7, unresolvedSignals: 3, minimumRequired: 20, shortfall: 13, meetsMinimum: false },
+    })
+    expect(report.promotion.blockers).toContain('V4_RESEARCH_SAMPLE_INSUFFICIENT')
+    const kroger = frozen.companies.find((row) => row.ticker === 'KR')
+    expect(kroger.observations).toHaveLength(10)
+    expect(kroger.observations[0]).toMatchObject({ fy: 2017, periodEnd: '2017-01-28' })
+    expect(kroger.observations.at(-1)).toMatchObject({ fy: 2026, periodEnd: '2026-01-31' })
   })
 
   it('requires issuer-disjoint and decision-period-disjoint hash-sealed holdouts', () => {

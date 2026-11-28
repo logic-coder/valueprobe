@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
@@ -15,13 +16,14 @@ const universe = {
   asOf, universeHash, universeFrozenAt: `${asOf}T23:59:59Z`, selectionSource: 'synthetic-historical-index',
   includesDelistings: true,
   delistingCoverage: { reviewed: true, source: 'synthetic-delisting-feed' },
-  pointInTimeMembershipEvidence: { source: 'synthetic-index-snapshot', snapshotAt: asOf, hash: 'a'.repeat(64) },
+  pointInTimeMembershipEvidence: { source: 'synthetic-index-snapshot', snapshotAt: asOf, availableAt: asOf, hash: 'a'.repeat(64) },
   securities,
 }
-const fact = (fy, availableAt) => ({ fy, val: 2, periodEnd: `${fy}-12-31`, availableAt, decisionAt: '2015-02-01', membershipEvidence, source: 'synthetic-10-k' })
+const fact = (fy, availableAt) => ({ fy, val: 2, periodStart: `${fy}-01-01`, periodEnd: `${fy}-12-31`, availableAt, decisionAt: '2015-02-01', membershipEvidence, source: 'synthetic-10-k' })
 const v3Forecast = { fy: 2014, decisionAt: '2015-02-01', membershipEvidence, policyVersion: 'v3', status: 'ok', value: 4, band: { low: 3, high: 5 }, cashProxy: 3, cashProxyMethod: 'v3-eps-base-times-one-plus-growth', marketInputsSha256: 'a'.repeat(64), reasons: [], warnings: [], price: null, quote: null, marginOfSafety: null, marginAssessable: false, rate: null }
 const company = (cik, ticker) => ({
-  cik, ticker, industry: 'Technology', entryDate: asOf, entryYear: 2015, status: 'eligible',
+  cik, ticker, industry: 'Technology', entryDate: asOf, decisionAt: '2015-02-01', entryYear: 2015, status: 'eligible',
+  entryShares: 10, entrySharesSource: 'synthetic-10-k', entrySharesAvailableAt: '2015-02-01', corporateActionAttribution: { status: 'resolved' },
   factsSha256: 'b'.repeat(64),
   lineage: { sourceFactsSha256: 'b'.repeat(64), transformations: ['synthetic-fixture'] },
   epsSeries: Array.from({ length: 10 }, (_, index) => fact(2005 + index, `${2006 + index}-02-01`)),
@@ -38,6 +40,15 @@ describe('v4 research point-in-time data contract', () => {
   it('accepts a frozen universe with post-entry delistings and complete lineage', () => {
     expect(validateV4ResearchUniverse(universe).valid).toBe(true)
     expect(validateV4ResearchPanel(panel).valid).toBe(true)
+  })
+
+  it('allows an earlier membership observation but rejects future filing availability', () => {
+    const delayedDecision = structuredClone(universe)
+    delayedDecision.asOf = '2015-10-31'
+    delayedDecision.pointInTimeMembershipEvidence.snapshotAt = '2015-10-30'
+    expect(validateV4ResearchUniverse(delayedDecision, { asOf: delayedDecision.asOf }).valid).toBe(true)
+    delayedDecision.pointInTimeMembershipEvidence.availableAt = '2015-11-01'
+    expect(validateV4ResearchUniverse(delayedDecision, { asOf: delayedDecision.asOf }).reasons).toContain('V4_RESEARCH_PIT_UNIVERSE_MISSING')
   })
 
   it('hashes panel contents independently of object key order', () => {
@@ -79,7 +90,7 @@ describe('v4 research point-in-time data contract', () => {
     expect(validateV4ResearchPanel(futureMembership).reasons).toContain('V4_RESEARCH_FACT_NOT_PIT')
     const futureQuote = structuredClone(panel)
     futureQuote.companies[0].v3Forecasts[0].price = 10
-    futureQuote.companies[0].v3Forecasts[0].quote = { price: 10, decisionAt: '2015-02-01', asOf: '2015-02-02', currency: 'USD', adjustment: 'none', source: 'synthetic', sourceUrl: 'https://example.test/fqt=0' }
+    futureQuote.companies[0].v3Forecasts[0].quote = { price: 10, decisionAt: '2015-02-01', asOf: '2015-02-02', nextTradingDay: '2015-02-03', priorCalendarDays: -1, interval: 'daily', seriesSha256: 'c'.repeat(64), currency: 'USD', adjustment: 'none', source: 'synthetic', sourceUrl: 'https://example.test/fqt=0' }
     futureQuote.companies[0].v3Forecasts[0].marginAssessable = true
     expect(validateV4ResearchPanel(futureQuote).reasons).toContain('V4_RESEARCH_FACT_NOT_PIT')
   })
@@ -105,8 +116,32 @@ describe('v4 research point-in-time data contract', () => {
     const training = structuredClone(panel)
     training.companies[0].observations.unshift(fact(2014, '2015-02-01'))
     expect(validateV4ResearchPanel(training).valid).toBe(true)
-    training.companies[0].observations.find((row) => row.fy === 2016).availableAt = '2015-06-01'
+    training.companies[0].observations.find((row) => row.fy === 2016).availableAt = '2015-01-31'
     expect(validateV4ResearchPanel(training).reasons).toContain('V4_RESEARCH_FACT_NOT_PIT')
+  })
+
+  it('allows historical comparison mode without a margin and rejects false assessability', () => {
+    const historical = structuredClone(panel)
+    Object.assign(historical.companies[0].v3Forecasts[0], {
+      status: 'ok', comparisonStatus: 'historical', quote: { price: 10, decisionAt: '2015-02-01', asOf: '2015-01-30', nextTradingDay: '2015-02-02', priorCalendarDays: 2, interval: 'daily', seriesSha256: 'c'.repeat(64), currency: 'USD', adjustment: 'none', source: 'synthetic', sourceUrl: 'https://example.test/fqt=0' },
+      price: 10, marginOfSafety: null, marginAssessable: false,
+    })
+    expect(validateV4ResearchPanel(historical).valid).toBe(true)
+    historical.companies[0].v3Forecasts[0].marginAssessable = true
+    expect(validateV4ResearchPanel(historical).reasons).toContain('V4_RESEARCH_INPUT_MISSING')
+  })
+
+  it('rejects fixed-decision outcomes whose fiscal period ends before the decision', () => {
+    const fixed = structuredClone(panel)
+    fixed.asOf = '2016-03-31'
+    fixed.universe.asOf = fixed.asOf
+    fixed.companies[0].decisionAt = fixed.asOf
+    fixed.companies[0].split = 'final-holdout'
+    fixed.companies[0].entryYear = 2016
+    fixed.companies[0].observations = [{ fy: 2016, periodStart: '2015-02-01', periodEnd: '2016-01-30', availableAt: '2016-03-15', ocf: 10, capex: 3, shares: 10, source: 'synthetic-10-k' }]
+    fixed.companies[0].epsObservations = []
+    fixed.companies[0].outcomeAudit = []
+    expect(validateV4ResearchPanel(fixed).reasons).toContain('V4_RESEARCH_FACT_NOT_PIT')
   })
 
   it('rejects raw SEC facts filed after the decision date', () => {
@@ -131,10 +166,23 @@ describe('v4 research point-in-time data contract', () => {
     expect(utx.lifecycle).toMatchObject({ kind: 'issuer-name-and-symbol-change', endTicker: 'RTX' })
   })
 
+  it('keeps the preregistered selection hash separate from canonical final membership', () => {
+    const selection = JSON.parse(readFileSync(resolve(process.cwd(), 'scripts/research/v4-final-holdout-universe-2016.json'), 'utf8'))
+    const frozen = JSON.parse(readFileSync(resolve(process.cwd(), 'scripts/research/v4-final-holdout-panel-2016.json'), 'utf8'))
+    const projection = selection.securities.map(({ industry, ticker, cik, name }) => ({ industry, ticker, cik, name }))
+    const selectionHash = createHash('sha256').update(JSON.stringify(projection)).digest('hex')
+    expect(frozen.universe.selectionUniverseHash).toBe(selectionHash)
+    expect(frozen.universeHash).toBe(canonicalV4ResearchUniverseHash(frozen.universe.securities))
+    expect(frozen.universeHash).not.toBe(selectionHash)
+    expect(frozen.companies.find((row) => row.ticker === 'SJM')).toMatchObject({ entryYear: 2013, status: 'refused' })
+    expect(frozen.companies.find((row) => row.ticker === 'MNST').v3Forecasts[0]).toMatchObject({ comparisonStatus: 'historical', marginOfSafety: null, marginAssessable: false })
+    expect(frozen.companies.find((row) => row.ticker === 'KR').observations.every((row) => row.periodEnd > frozen.asOf)).toBe(true)
+  })
+
   it('audits accessions across both levels of Company Facts taxonomies', () => {
     const audit = JSON.parse(readFileSync(resolve(process.cwd(), 'public/research/v4-research-data-audit.json'), 'utf8'))
     expect(audit.valid).toBe(true)
-    expect(audit.panels).toHaveLength(2)
+    expect(audit.panels).toHaveLength(3)
     expect(audit.panels.every((row) => row.valid && row.sourceAccessions > 0)).toBe(true)
     expect(audit.issues).toEqual([])
   })

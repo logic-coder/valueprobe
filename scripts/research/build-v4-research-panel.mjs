@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto'
-import { mkdirSync, existsSync, readFileSync, writeFileSync } from 'node:fs'
+import { mkdirSync, existsSync, readFileSync, renameSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { availableFacts } from './as-of-valuation.mjs'
 import { fundamentalsFromFacts } from '../../src/data/providers/edgar-xbrl.js'
@@ -7,6 +7,7 @@ import { toStock } from '../../src/lib/stockRecord.js'
 import { policyValue } from '../../src/lib/policy.js'
 import { canonicalV4ResearchPanelHash, canonicalV4ResearchUniverseHash, validateV4ResearchPanel } from './v4-research-data-contract.mjs'
 import { buildV4ResearchTrainingRows } from './v4-research-validation-lib.mjs'
+import { V4_RESEARCH_PROTOCOL } from './v4-research-protocol.mjs'
 import { yearRow } from './pit-panel-2015.mjs'
 
 const root = process.cwd()
@@ -30,7 +31,11 @@ const membershipSources = Object.fromEntries(Object.entries(membershipFilings).m
 ]))
 const hash = (value) => createHash('sha256').update(value).digest('hex')
 const readJson = (path) => JSON.parse(readFileSync(resolve(root, path), 'utf8'))
-const writeJson = (path, value) => writeFileSync(resolve(root, path), `${JSON.stringify(value, null, 2)}\n`)
+const writeJson = (path, value) => {
+  const temporary = `${path}.tmp`
+  writeFileSync(temporary, `${JSON.stringify(value, null, 2)}\n`)
+  renameSync(temporary, path)
+}
 const round = (value) => value !== null && value !== undefined && value !== '' && Number.isFinite(Number(value)) ? Math.round(Number(value) * 10000) / 10000 : null
 const nextDay = (date) => new Date(Date.parse(`${date}T00:00:00Z`) + 86400000).toISOString().slice(0, 10)
 const plain = (html) => html.replace(/<[^>]*>/g, '').replace(/&#147;|&#148;|&#146;/g, "'").replace(/&#151;/g, '-').replace(/&#160;|&nbsp;/gi, ' ').replace(/&#0*38;|&amp;/gi, '&').replace(/\s+/g, ' ').trim()
@@ -193,118 +198,179 @@ function projectRows (rows, fields) {
 }
 
 const marketInputPath = `${evidenceDir}/decision-market-inputs.json`
-const loadMarketInputs = () => {
-  const path = resolve(root, marketInputPath)
-  if (!existsSync(path)) return { bundle: null, sha256: null }
-  const bytes = readFileSync(path)
+const loadMarketInputs = (path = marketInputPath) => {
+  const resolved = resolve(root, path)
+  if (!existsSync(resolved)) return { bundle: null, sha256: null }
+  const bytes = readFileSync(resolved)
   return { bundle: JSON.parse(bytes), sha256: hash(bytes) }
 }
 const marketInputs = loadMarketInputs()
-const marketAt = (ticker, decisionAt) => ({
-  quote: marketInputs.bundle?.quotes?.find((row) => row.ticker === ticker && row.decisionAt === decisionAt && Number(row.price) > 0) ?? null,
-  rate: marketInputs.bundle?.rates?.find((row) => row.decisionAt === decisionAt && Number.isFinite(Number(row.yieldPct))) ?? null,
+const marketAt = (ticker, decisionAt, market = marketInputs) => ({
+  quote: market.bundle?.quotes?.find((row) => row.ticker === ticker && row.decisionAt === decisionAt && Number(row.price) > 0) ?? null,
+  rate: market.bundle?.rates?.find((row) => row.decisionAt === decisionAt && Number.isFinite(Number(row.yieldPct))) ?? null,
 })
 
-function v3Forecast (raw, symbol, ticker, decisionAt) {
+function v3Forecast (raw, symbol, ticker, decisionAt, market = marketInputs) {
   const facts = availableFacts(raw, nextDay(decisionAt))
-  const { fields, financials } = fundamentalsFromFacts(symbol, facts, { replayV1: true })
-  const market = marketAt(ticker, decisionAt)
-  const stock = toStock({ ...fields, financials, price: market.quote?.price ?? null, as_of: decisionAt, quote_as_of: market.quote?.asOf ?? null })
-  const result = policyValue(stock, { rate: market.rate?.yieldPct ?? null, generatedAt: decisionAt })
-  const inputs = result.inputs
-  const cashProxy = result.status === 'ok' && inputs.eps > 0 ? round(inputs.eps * (1 + inputs.growth / 100)) : null
+  const inputs = marketAt(ticker, decisionAt, market)
+  let fields
+  let financials
+  try {
+    ;({ fields, financials } = fundamentalsFromFacts(symbol, facts, { replayV1: true }))
+  } catch (error) {
+    return {
+      value: null,
+      band: null,
+      cashProxy: null,
+      cashProxyMethod: 'v3-eps-base-times-one-plus-growth',
+      decisionAt,
+      epsBase: null,
+      growth: null,
+      discountRate: null,
+      model: null,
+      baseKind: null,
+      baseMethod: null,
+      status: 'refused',
+      reasons: ['V4_RESEARCH_INPUT_MISSING'],
+      warnings: [error.message],
+      price: inputs.quote?.price ?? null,
+      marginOfSafety: null,
+      marginAssessable: false,
+      comparisonStatus: null,
+      quote: inputs.quote,
+      rate: inputs.rate,
+      marketInputsSha256: market.sha256,
+      policyVersion: 'v3',
+    }
+  }
+  const stock = toStock({ ...fields, financials, price: inputs.quote?.price ?? null, as_of: decisionAt, quote_as_of: inputs.quote?.asOf ?? null })
+  const result = policyValue(stock, { rate: inputs.rate?.yieldPct ?? null, generatedAt: decisionAt })
+  const modelInputs = result.inputs
+  const cashProxy = result.status === 'ok' && modelInputs.eps > 0 ? round(modelInputs.eps * (1 + modelInputs.growth / 100)) : null
+  const marginOfSafety = result.status === 'ok' && inputs.quote && Number.isFinite(result.marginOfSafety) ? round(result.marginOfSafety) : null
   return {
     value: result.status === 'ok' ? round(result.value) : null,
     band: result.status === 'ok' ? result.band : null,
     cashProxy,
     cashProxyMethod: 'v3-eps-base-times-one-plus-growth',
     decisionAt,
-    epsBase: round(inputs.eps),
-    growth: round(inputs.growth),
-    discountRate: round(inputs.discountRate),
-    model: inputs.model,
-    baseKind: inputs.baseKind,
-    baseMethod: inputs.baseMethod,
+    epsBase: round(modelInputs.eps),
+    growth: round(modelInputs.growth),
+    discountRate: round(modelInputs.discountRate),
+    model: modelInputs.model,
+    baseKind: modelInputs.baseKind,
+    baseMethod: modelInputs.baseMethod,
     status: result.status,
     reasons: result.reasons,
     warnings: result.warnings,
-    price: market.quote?.price ?? null,
-    marginOfSafety: result.status === 'ok' && market.quote ? round(result.marginOfSafety) : null,
-    marginAssessable: result.status === 'ok' && Boolean(market.quote),
-    quote: market.quote,
-    rate: market.rate,
-    marketInputsSha256: marketInputs.sha256,
+    price: inputs.quote?.price ?? null,
+    marginOfSafety,
+    marginAssessable: marginOfSafety !== null,
+    comparisonStatus: result.comparisonStatus ?? null,
+    quote: inputs.quote,
+    rate: inputs.rate,
+    marketInputsSha256: market.sha256,
     policyVersion: 'v3',
   }
 }
 
-function company (member, { asOf, cutoff, latestFy, split }) {
+function company (member, { asOf, cutoff, latestFy, split, factsDirectory = factsDir, fixedDecision = null, fixedMembership = null, market = marketInputs, historyStart = latestFy - 4, outcomePolicy = 'latest-as-filed', splitOverride = null, corporateActionAttribution = null }) {
   const { ticker, cik, exchange } = member
-  const bytes = readFileSync(resolve(root, factsDir, `${cik}.json`))
+  const bytes = readFileSync(resolve(root, factsDirectory, `${cik}.json`))
   const raw = JSON.parse(bytes)
   if (Number(raw.cik) !== cik) throw Error(`Wrong filing entity for ${ticker}`)
   const factsHash = hash(bytes)
   const context = { asOf, cutoff }
   const history = []
-  for (let fy = latestFy - 4; fy <= latestFy; fy += 1) {
-    const row = yearRow(raw, cik, ticker, fy, { visibleOnly: true }, null, context)
+  const historyEnd = fixedDecision ? Number(fixedDecision.slice(0, 4)) : latestFy
+  for (let fy = historyStart; fy <= historyEnd; fy += 1) {
+    const row = yearRow(raw, cik, ticker, fy, { visibleOnly: true }, splitOverride, context)
     if (row) history.push(row)
   }
+  const entry = history.at(-1)
+  const entryFy = entry?.fy ?? latestFy
+  const decisionAtForFy = (fy) => fixedDecision ?? history.filter((candidate) => candidate.fy <= fy).map((candidate) => candidate.availableAt).sort().at(-1)
+  const entryDecisionAt = decisionAtForFy(entryFy)
+  const outcomeStartFy = entryFy
+  const outcomeEndFy = fixedDecision ? outcomeStartFy + 10 : 2025
   const outcomes = []
-  for (let fy = latestFy + 1; fy <= 2025; fy += 1) {
-    const row = yearRow(raw, cik, ticker, fy, { visibleOnly: false }, null, context)
-    if (row) outcomes.push(row)
+  for (let fy = outcomeStartFy; fy <= outcomeEndFy; fy += 1) {
+    const row = yearRow(raw, cik, ticker, fy, { visibleOnly: false, outcomeVersion: outcomePolicy, requireDiluted: !fixedDecision }, splitOverride, context)
+    if (row && row.periodEnd > entryDecisionAt) outcomes.push(row)
   }
   const symbol = `${exchange}:${ticker}`
-  const decisionAtForFy = (fy) => history.filter((candidate) => candidate.fy <= fy).map((candidate) => candidate.availableAt).sort().at(-1)
-  const membershipForFy = (fy, decisionAt = null) => (decisionAt ? membershipAtDecision(cik, decisionAt) : membershipAt(fy, cik))?.membershipEvidence ?? null
-  const v3Forecasts = history.map((row) => {
+  const actionEvents = [
+    ...corporateActions.mergers.map((event) => ({ ...event, kind: 'merger' })),
+    ...corporateActions.spinOffs.map((event) => ({ ...event, kind: 'spin-off' })),
+  ].filter((event) => event.from === ticker && event.effectiveAt > entryDecisionAt && event.effectiveAt <= (outcomes.at(-1)?.periodEnd ?? entryDecisionAt))
+  const attribution = corporateActionAttribution ?? {
+    status: actionEvents.length ? 'unresolved' : 'resolved',
+    policy: 'cash remains attributed to the frozen entry claim only when no merger or spin-off changes that claim during the outcome horizon',
+    events: actionEvents,
+  }
+  const membershipForFy = (fy, decisionAt = null) => fixedMembership ?? (decisionAt ? membershipAtDecision(cik, decisionAt) : membershipAt(fy, cik))?.membershipEvidence ?? null
+  const forecastRow = (row) => {
     const decisionAt = decisionAtForFy(row.fy)
-    return { fy: row.fy, decisionAt, membershipEvidence: membershipForFy(row.fy, decisionAt), ...v3Forecast(raw, symbol, ticker, decisionAt) }
-  })
+    return { fy: row.fy, decisionAt, membershipEvidence: membershipForFy(row.fy, decisionAt), ...v3Forecast(raw, symbol, ticker, decisionAt, market) }
+  }
+  const v3Forecasts = fixedDecision
+    ? [forecastRow({ fy: entryFy })]
+    : history.map(forecastRow)
+  const usableOutcomes = fixedDecision
+    ? outcomes
+    : outcomes.filter((row) => row.availableAt > decisionAtForFy(row.fy - 1))
   const usable = (row) => row && membershipForFy(row.fy, decisionAtForFy(row.fy)) && Number.isFinite(row.eps) && row.eps > 0 && Number.isFinite(row.ocf) && row.ocf > 0 && Number.isFinite(row.capex) && row.capex >= 0 && Number.isFinite(row.shares) && row.shares > 0
+  const requiredHistory = fixedDecision ? history.slice(-3) : history
+  const recentEntry = !fixedDecision || entryFy >= Number(fixedDecision.slice(0, 4)) - 1
   let hasWindow = false
-  for (let index = 2; index < history.length; index += 1) {
-    const window = history.slice(index - 2, index + 1)
-    if (window.every((row, position) => position === 0 || row.fy === window[position - 1].fy + 1) && window.every(usable)) hasWindow = true
+  if (fixedDecision) {
+    hasWindow = recentEntry && requiredHistory.length === 3 && requiredHistory.every(usable)
+      && requiredHistory.every((row, position) => position === 0 || row.fy === requiredHistory[position - 1].fy + 1)
+  } else {
+    for (let index = 2; index < history.length; index += 1) {
+      const window = history.slice(index - 2, index + 1)
+      if (window.every((row, position) => position === 0 || row.fy === window[position - 1].fy + 1) && window.every(usable)) hasWindow = true
+    }
   }
   const reasons = hasWindow ? [] : ['V4_RESEARCH_NON_CONSECUTIVE_HISTORY', 'V4_RESEARCH_INPUT_MISSING'].filter((reason) =>
-    reason === 'V4_RESEARCH_INPUT_MISSING' ? history.some((row) => !usable(row)) : history.length < 3 || history.some((row, index) => index > 0 && row.fy !== history[index - 1].fy + 1))
+    reason === 'V4_RESEARCH_INPUT_MISSING' ? !recentEntry || requiredHistory.some((row) => !usable(row)) : requiredHistory.length < 3 || requiredHistory.some((row, index) => index > 0 && row.fy !== requiredHistory[index - 1].fy + 1))
   const status = hasWindow ? 'eligible' : 'refused'
-  const common = { fy: 'fy', periodEnd: 'periodEnd', availableAt: 'availableAt', source: 'source',
+  const common = { fy: 'fy', periodStart: 'periodStart', periodEnd: 'periodEnd', availableAt: 'availableAt', source: 'source',
     decisionAt: (row) => decisionAtForFy(row.fy), membershipEvidence: (row) => membershipForFy(row.fy, decisionAtForFy(row.fy)) }
-  const outcomeCommon = { fy: 'fy', periodEnd: 'periodEnd', availableAt: 'availableAt', source: 'source' }
+  const outcomeCommon = { fy: 'fy', periodStart: 'periodStart', periodEnd: 'periodEnd', availableAt: 'availableAt', source: 'source' }
   return {
-    ticker, cik, exchange, industry: industries[ticker], entryDate: asOf, entryYear: latestFy, status, reasons,
-    split, financialInstitution: industries[ticker] === 'Financials', classificationSource: 'manual-gics-style-sector-map-v1',
+    ticker, cik, exchange, industry: member.industry ?? industries[ticker], entryDate: asOf, decisionAt: entryDecisionAt, entryYear: entryFy, status, reasons,
+    entryShares: entry?.fy === entryFy ? entry.shares : null, entrySharesSource: entry?.fy === entryFy ? entry.source : null, entrySharesAvailableAt: entry?.fy === entryFy ? entry.availableAt : null, corporateActionAttribution: attribution,
+    split, financialInstitution: (member.industry ?? industries[ticker]) === 'Financials', classificationSource: fixedDecision ? 'frozen-select-sector-spdr-industry-v1' : 'manual-gics-style-sector-map-v1',
     factsSha256: factsHash,
     lineage: { sourceFactsSha256: factsHash, sourceEntityName: raw.entityName,
       membershipEvidence: member.membershipEvidence, lifecycle: member.lifecycle,
-      transformations: ['SEC Company Facts filtered by filed<=cutoff and periodEnd<=asOf', 'yearRow absolute-to-per-share reconstruction', 'known split restatement from pit-panel-2015.mjs', 'v3 fundamentalsFromFacts+toStock+policyValue replay', 'manual broad-sector classification v1'] },
+      transformations: ['SEC Company Facts filtered by filed<=cutoff and periodEnd<=asOf', 'yearRow absolute-to-per-share reconstruction', 'known split restatement from pit-panel-2015.mjs', ...(outcomePolicy === 'first-as-filed' ? ['outcomes bound to the first original 10-K accession; later amendments and comparative restatements excluded'] : []), 'v3 fundamentalsFromFacts+toStock+policyValue replay', fixedDecision ? 'frozen Select Sector SPDR industry classification v1' : 'manual broad-sector classification v1'] },
     epsSeries: projectRows(history, { ...common, val: (row) => row.eps }),
     baseYears: projectRows(history, { ...common, income: 'income', openingEquity: 'openingEquity', ocf: 'ocf', capex: 'capex', shares: 'shares', depreciation: 'depreciation', sbc: 'sbc', nonoperatingGain: 'nonoperatingGain', operatingIncome: 'operatingIncome', dividendsPerShare: 'dividendsPerShare' }),
     revenueChecks: projectRows(history, { ...common, revenue: 'revenue', shares: 'shares' }),
-    observations: projectRows(outcomes, { ...outcomeCommon, ocf: 'ocf', capex: 'capex', shares: 'shares' }),
-    epsObservations: projectRows(outcomes, { ...outcomeCommon, eps: 'eps' }),
-    outcomeAudit: projectRows(outcomes, { ...outcomeCommon, shares: 'shares', eps: 'eps', fcf: 'fcf', sources: 'sources' }),
+    observations: projectRows(usableOutcomes, { ...outcomeCommon, ocf: 'ocf', capex: 'capex', shares: 'shares' }),
+    epsObservations: projectRows(usableOutcomes, { ...outcomeCommon, eps: 'eps' }),
+    outcomeAudit: projectRows(usableOutcomes, { ...outcomeCommon, shares: 'shares', eps: 'eps', fcf: 'fcf', sources: 'sources' }),
     v3Forecasts,
   }
 }
 
-export function buildPanel ({ file, asOf, source, latestFy, split, out, delistingFiles, check = false }) {
+export function buildPanel ({ file, asOf, decisionAt = asOf, source, latestFy, split, out, delistingFiles, check = false }) {
   const membershipBytes = readFileSync(resolve(root, `${evidenceDir}/${file}`))
   const securities = parseMembership(file, asOf, source)
   const universeHash = canonicalV4ResearchUniverseHash(securities)
+  const filing = membershipFilings[Number(asOf.slice(0, 4))]
   const delistingEvidence = delistingFiles.map((name) => {
     const bytes = readFileSync(resolve(root, `${evidenceDir}/${name}`))
     return { file: `${evidenceDir}/${name}`, sha256: hash(bytes), bytes: bytes.length }
   })
-  const universe = { asOf, universeFrozenAt: `${freezeDate}T00:00:00Z`, selectionSource: source, universeHash,
+  const universe = { asOf: decisionAt, universeFrozenAt: `${freezeDate}T00:00:00Z`, selectionSource: source, universeHash,
     includesDelistings: true,
     startDateSemantics: 'First verified frozen membership observation, not IPO or original listing date',
     delistingCoverage: { reviewed: true, source: `${evidenceDir}/${delistingFiles[0]}`, evidence: delistingEvidence,
       note: 'All snapshot members retained. DD has a verified 2017-09-01 trading suspension. UTX changed name/symbol but the issuer continued; its notes-only Form 25 is not used as common-stock delisting evidence.' },
-    pointInTimeMembershipEvidence: { source, snapshotAt: asOf, hash: hash(membershipBytes), file: `${evidenceDir}/${file}` },
+    pointInTimeMembershipEvidence: { source, snapshotAt: asOf, availableAt: filing[2], hash: hash(membershipBytes), file: `${evidenceDir}/${file}` },
     corporateActionInventory: {
       ...corporateActions,
       sourceSha256: hash(readFileSync(resolve(root, corporateActionSource))),
@@ -312,8 +378,8 @@ export function buildPanel ({ file, asOf, source, latestFy, split, out, delistin
     },
     securities,
   }
-  const companies = securities.map((member) => company(member, { asOf, cutoff: `${asOf}T23:59:59Z`, latestFy, split }))
-  const panel = { kind: 'frozen-v4-research-panel', schemaVersion: 1, source: out, split, asOf, universeHash, universe, companies,
+  const companies = securities.map((member) => company(member, { asOf: decisionAt, cutoff: `${decisionAt}T23:59:59Z`, latestFy, split, outcomePolicy: 'first-as-filed' }))
+  const panel = { kind: 'frozen-v4-research-panel', schemaVersion: 1, source: out, split, asOf: decisionAt, universeHash, universe, companies,
     methodology: 'Frozen DIA N-30D membership including subsequently delisted issuers. Five PIT fiscal years yield three rolling next-year cash forecasts. Inputs use only filings available at each decision; outcomes are separately dated. startDate is a verified membership observation, not an IPO date.' }
   const panelSha256 = canonicalV4ResearchPanelHash(panel)
   if (check) {
@@ -322,20 +388,143 @@ export function buildPanel ({ file, asOf, source, latestFy, split, out, delistin
   return { panel, panelSha256 }
 }
 
+export function buildFinalHoldoutPanel ({ check = false } = {}) {
+  const config = V4_RESEARCH_PROTOCOL.split.finalHoldout
+  const selection = readJson(config.universePath)
+  const selectionProjection = selection.securities.map(({ industry, ticker, cik, name }) => ({ industry, ticker, cik, name }))
+  const selectionUniverseHash = hash(JSON.stringify(selectionProjection))
+  if (selectionUniverseHash !== config.universeHash || selection.securities.length !== config.issuerCount) {
+    throw Error('Frozen final-holdout selection differs from the preregistered universe')
+  }
+  for (const [industry, target] of Object.entries(config.sectorTarget)) {
+    if (selection.securities.filter((row) => row.industry === industry).length !== target) {
+      throw Error(`Frozen final-holdout sector target differs: ${industry}`)
+    }
+  }
+  const lifecyclePath = 'scripts/research/v4-final-holdout-lifecycle-2016.json'
+  const lifecycleBytes = readFileSync(resolve(root, lifecyclePath))
+  const lifecycle = JSON.parse(lifecycleBytes)
+  const lifecycleSha256 = hash(lifecycleBytes)
+  const lifecycleByCik = new Map(lifecycle.issuers.map((row) => [Number(row.cik), row]))
+  if (lifecycleByCik.size !== config.issuerCount || lifecycle.universeHash !== config.universeHash) {
+    throw Error('Final-holdout lifecycle must cover every selected issuer')
+  }
+  const membershipFile = `${evidenceDir}/select-sector-spdr-nq-2015-12-31.md`
+  const membershipBytes = readFileSync(resolve(root, membershipFile))
+  const membershipEvidence = {
+    source: selection.source,
+    accession: selection.accession,
+    observedAt: selection.observedAt,
+    snapshotAt: selection.observedAt,
+    availableAt: selection.availableAt,
+    evidenceFile: membershipFile,
+    hash: hash(membershipBytes),
+    sha256: hash(membershipBytes),
+  }
+  const endDates = { LLTC: '2017-03-10' }
+  const securities = selection.securities.map((row) => {
+    const lifecycleRow = lifecycleByCik.get(Number(row.cik))
+    if (!lifecycleRow) throw Error(`Missing lifecycle row for ${row.ticker}`)
+    return {
+      cik: Number(row.cik),
+      ticker: row.ticker,
+      exchange: row.exchange,
+      industry: row.industry,
+      name: row.name,
+      startDate: selection.observedAt,
+      endDate: endDates[row.ticker] ?? null,
+      selectionReason: `Frozen ${row.industry} SHA256-ranked selection rank ${row.rank}`,
+      selectionHash: row.selectionHash,
+      membershipEvidence,
+      lifecycle: lifecycleRow,
+    }
+  })
+  const universeHash = canonicalV4ResearchUniverseHash(securities)
+  const universe = {
+    asOf: selection.decisionAt,
+    universeFrozenAt: `${freezeDate}T00:00:00Z`,
+    selectionSource: selection.source,
+    selectionUniverseHash,
+    universeHash,
+    includesDelistings: true,
+    startDateSemantics: 'Frozen index membership observation date, not IPO or original listing date',
+    delistingCoverage: {
+      reviewed: true,
+      source: lifecyclePath,
+      evidence: [{ file: lifecyclePath, sha256: lifecycleSha256, bytes: lifecycleBytes.length }],
+      note: 'All 36 selected issuers are retained. LLTC and Yahoo attribution is unresolved and must be insufficient evidence, never treated as zero merger consideration.',
+    },
+    pointInTimeMembershipEvidence: membershipEvidence,
+    corporateActionInventory: {
+      file: lifecyclePath,
+      sha256: lifecycleSha256,
+      delistings: lifecycle.delistings,
+      mergers: lifecycle.mergers,
+      spinOffs: lifecycle.spinOffs,
+      nameAndSymbolChanges: lifecycle.nameAndSymbolChanges,
+      sources: lifecycle.sources,
+      outcomeReturnAdjustmentApplied: false,
+      limitation: lifecycle.scope,
+    },
+    securities,
+  }
+  const marketPath = `${evidenceDir}/final-holdout-decision-market-inputs.json`
+  const market = loadMarketInputs(marketPath)
+  if (!market.bundle || market.bundle.quotes === undefined || market.bundle.rates === undefined) {
+    throw Error('Frozen final-holdout market inputs are required')
+  }
+  const companies = securities.map((member) => {
+    const lifecycleRow = lifecycleByCik.get(member.cik)
+    return company(member, {
+      asOf: selection.decisionAt,
+      cutoff: `${selection.decisionAt}T23:59:59Z`,
+      latestFy: 2015,
+      historyStart: 2011,
+      split: 'final-holdout',
+      factsDirectory: 'tmp-final-holdout-facts',
+      fixedDecision: selection.decisionAt,
+      fixedMembership: membershipEvidence,
+      market,
+      outcomePolicy: 'first-as-filed',
+      splitOverride: lifecycleRow.splitAdjustments.map(({ factor, date }) => ({ factor, date })),
+      corporateActionAttribution: { status: lifecycleRow.attributionStatus, file: lifecyclePath, sha256: lifecycleSha256, issuer: lifecycleRow },
+    })
+  })
+  const panel = {
+    kind: 'frozen-v4-final-holdout-panel',
+    schemaVersion: 1,
+    source: config.source,
+    split: 'final-holdout',
+    asOf: selection.decisionAt,
+    universeHash,
+    selectionUniverseHash,
+    universe,
+    companies,
+    methodology: 'Fixed 2016-03-31 decision using membership observed 2015-12-31 and filed 2016-02-29. Latest PIT annual inputs require three consecutive usable fiscal years and a recent share basis. Outcomes are the first ten fiscal years actually ending after the decision date, bound to the first original 10-K accession. Missing quotes, shares, outcomes and merger attribution remain missing.',
+  }
+  const panelSha256 = canonicalV4ResearchPanelHash(panel)
+  if (check) {
+    if (canonicalV4ResearchPanelHash(readJson(config.source)) !== panelSha256) throw Error(`Frozen panel differs: ${config.source}`)
+  } else writeJson(config.source, panel)
+  return { panel, panelSha256, selectionUniverseHash, universeHash }
+}
+
 export function buildV4ResearchPanels ({ check = false } = {}) {
   mkdirSync(resolve(root, evidenceDir), { recursive: true })
-  const development = buildPanel({ file: 'dia-2015-10-31.htm', asOf: '2015-10-31',
+  const development = buildPanel({ file: 'dia-2015-10-31.htm', asOf: '2015-10-31', decisionAt: membershipFilings[2015][2],
     source: 'https://www.sec.gov/Archives/edgar/data/1041130/000119312515412510/d84289dn30d.htm', latestFy: 2014,
     split: 'development', out: 'scripts/research/v4-research-panel-2015.json', delistingFiles: ['dow-dupont-merger-2017-08-31.htm'], check })
-  const holdout = buildPanel({ file: 'dia-2018-10-31.htm', asOf: '2018-10-31',
+  const holdout = buildPanel({ file: 'dia-2018-10-31.htm', asOf: '2018-10-31', decisionAt: membershipFilings[2018][2],
     source: 'https://www.sec.gov/Archives/edgar/data/1041130/000119312518351994/d597585dn30d.htm', latestFy: 2017,
     split: 'holdout', out: 'scripts/research/v4-research-holdout-2018.json', delistingFiles: ['dow-dupont-merger-2017-08-31.htm', 'utx-raytheon-merger-2020-04-03.htm'], check })
-  const manifestFiles = ['dia-2010-10-31.htm', 'dia-2011-10-31.htm', 'dia-2012-10-31.htm', 'dia-2013-10-31.htm', 'dia-2014-10-31.htm', 'dia-2015-10-31.htm', 'dia-2016-10-31.htm', 'dia-2017-10-31.htm', 'dia-2018-10-31.htm', 'dow-dupont-merger-2017-08-31.htm', 'dd-delisting-2017-09-01.xml', 'utx-raytheon-merger-2020-04-03.htm', 'utx-delisting-2020-04-03.xml', 'decision-market-inputs.json', 'dd-chemours-spin-off-2015-07-01.md']
+  const finalHoldout = buildFinalHoldoutPanel({ check })
+  const manifestFiles = ['dia-2010-10-31.htm', 'dia-2011-10-31.htm', 'dia-2012-10-31.htm', 'dia-2013-10-31.htm', 'dia-2014-10-31.htm', 'dia-2015-10-31.htm', 'dia-2016-10-31.htm', 'dia-2017-10-31.htm', 'dia-2018-10-31.htm', 'dow-dupont-merger-2017-08-31.htm', 'dd-delisting-2017-09-01.xml', 'utx-raytheon-merger-2020-04-03.htm', 'utx-delisting-2020-04-03.xml', 'decision-market-inputs.json', 'final-holdout-decision-market-inputs.json', 'dd-chemours-spin-off-2015-07-01.md']
   const manifestPaths = manifestFiles.map((name) => `${evidenceDir}/${name}`).concat(corporateActionSource, [
     `${evidenceDir}/select-sector-spdr-nq-2015-12-31.md`,
     `${evidenceDir}/select-sector-spdr-filing-metadata-2016-02-29.json`,
     'scripts/research/v4-final-holdout-universe-2016.json',
     'scripts/research/v4-final-holdout-identities-2016.json',
+    'scripts/research/v4-final-holdout-lifecycle-2016.json',
   ])
   const manifest = { frozenAt: `${freezeDate}T00:00:00Z`, files: manifestPaths.map((file) => {
     const bytes = readFileSync(resolve(root, file))
@@ -345,23 +534,22 @@ export function buildV4ResearchPanels ({ check = false } = {}) {
   const manifestBody = `${JSON.stringify(manifest, null, 2)}\n`
   if (check) {
     if (readFileSync(manifestPath, 'utf8') !== manifestBody) throw Error('Evidence manifest differs')
-  } else if (readFileSync(manifestPath, 'utf8') !== manifestBody) {
-    writeFileSync(manifestPath, manifestBody)
+  } else {
+    const temporary = `${manifestPath}.tmp`
+    writeFileSync(temporary, manifestBody)
+    renameSync(temporary, manifestPath)
   }
-  return { development, holdout, manifest }
+  return { development, holdout, finalHoldout, manifest }
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === resolve(root, 'scripts/research/build-v4-research-panel.mjs')) {
   const result = buildV4ResearchPanels({ check: process.argv.includes('--check') })
-  for (const item of [result.development, result.holdout]) {
+  const summaries = []
+  for (const item of [result.development, result.holdout, result.finalHoldout]) {
     const contract = validateV4ResearchPanel(item.panel)
     const training = buildV4ResearchTrainingRows(item.panel)
     if (!contract.valid || !training.rows.length) throw Error(JSON.stringify({ contract, skipped: training.skipped.slice(0, 20) }))
-    item.panel.trainingRows = training.rows.length
-    item.panel.v3PairedRows = training.rows.filter((row) => Number.isFinite(row.v3)).length
+    summaries.push({ asOf: item.panel.asOf, companies: item.panel.companies.length, panelSha256: item.panelSha256, rows: training.rows.length, v3Paired: training.rows.filter((row) => Number.isFinite(row.v3)).length, coverage: training.coverage })
   }
-  console.log(JSON.stringify({
-    development: { asOf: result.development.panel.asOf, companies: result.development.panel.companies.length, panelSha256: result.development.panelSha256, rows: result.development.panel.trainingRows, v3Paired: result.development.panel.v3PairedRows },
-    holdout: { asOf: result.holdout.panel.asOf, companies: result.holdout.panel.companies.length, panelSha256: result.holdout.panelSha256, rows: result.holdout.panel.trainingRows, v3Paired: result.holdout.panel.v3PairedRows },
-  }, null, 2))
+  console.log(JSON.stringify({ development: summaries[0], diagnosticHoldout: summaries[1], finalHoldout: summaries[2] }, null, 2))
 }
