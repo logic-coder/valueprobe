@@ -63,6 +63,22 @@ test('recalculates when the discount rate changes', async ({ page }) => {
   await expect(page.locator('.input-section').first()).toHaveValue('13')
 })
 
+test('clamps trial rate controls at the shared boundaries', async ({ page }) => {
+  const discount = page.getByTestId('field-discount')
+  await discount.fill('0')
+  await discount.press('Tab')
+  await discount.locator('..').locator('.q-btn').first().click()
+  await expect(discount).toHaveValue('0')
+
+  await openAdvanced(page)
+  const terminal = page.getByTestId('field-terminal-growth')
+  await terminal.fill('-101')
+  await terminal.press('Tab')
+  await expect(terminal).toHaveValue('-100')
+  await terminal.locator('..').locator('.q-btn').first().click()
+  await expect(terminal).toHaveValue('-100')
+})
+
 test('marks a manual dial change as custom and always rebases presets', async ({ page }) => {
   const discount = page.getByTestId('field-discount')
   const preset = (name) => page.locator('.dcf__scenario-btns').getByRole('button', { name })

@@ -76,7 +76,7 @@ export function rateForCurrency (rates, currency) {
 
 function pick (row) {
   const value = Number(row?.value)
-  if (!row || row.value == null || !Number.isFinite(value)) return null
+  if (!row || row.source === 'fallback' || row.value == null || !Number.isFinite(value)) return null
   return { value, asOf: row.asOf || row.as_of || null, source: row.source || 'snapshot' }
 }
 

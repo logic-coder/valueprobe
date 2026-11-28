@@ -16,6 +16,23 @@ export const REGIME_GAP_PP = 8
 // Optimistic and pessimistic growth move this many points around the already
 // constrained official start, then the same hard envelope clips them again.
 export const BAND_GROWTH_SPREAD = 2
+export const DISCOUNT_RATE_MIN = 0
+export const DISCOUNT_RATE_MAX = 50
+export const TERMINAL_GROWTH_MIN = -100
+
+export function clampDiscountRate (value) {
+  if (value === null || value === undefined || value === '') return value
+  const parsed = Number(value)
+  if (!Number.isFinite(parsed)) return value
+  return Math.min(DISCOUNT_RATE_MAX, Math.max(DISCOUNT_RATE_MIN, parsed))
+}
+
+export function clampTerminalGrowth (value) {
+  if (value === null || value === undefined || value === '') return value
+  const parsed = Number(value)
+  if (!Number.isFinite(parsed)) return value
+  return Math.max(TERMINAL_GROWTH_MIN, parsed)
+}
 
 // A year-to-year drop below this share of the prior positive value is a split
 // candidate (a split cuts per-share figures to 1/2, 1/4, 1/5, 1/10 or 1/20).

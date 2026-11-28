@@ -28,14 +28,14 @@ export const POLICY_V1 = deepFreeze({
     classification: 'industry+ocf+columns',
     terminalBoundary: 'shared-effective-growth',
     band: 'official-path-plus-minus-2pp-missing-limits-unknown',
-    cashCrossCheck: 'midpoint-when-gap-50-to-200',
+    cashCrossCheck: 'midpoint-when-gap-50-to-200-extreme-cash-bounded-refused',
     earningsBase: 'weighted-step-or-cash-bounded-fallback',
     publicationGate: 'cash-unreconciled-over-3x-and-cross-listing-gap-review',
     officialGrowth: 'slower-window-15-and-retention',
     insuranceEvidence: 'underwriting-insurers',
     requiredReturn: 'floor-10-or-reporting-10y-ceil-plus-6',
     baseDisclosure: 'component-list',
-    quoteUnits: 'verified-reporting-currency-explicit-per-share-fx-hk-quote-fallback',
+    quoteUnits: 'convert-per-share-to-quote-before-valuation-gate',
   },
   trialOnlyIndustries: ['reit', 'refining'],
   // Repeatable earning power: five-year normalised EPS. With M≈D, owner
@@ -104,7 +104,7 @@ export const POLICY_V1 = deepFreeze({
 
 // sha256(JSON.stringify(POLICY_V1)); pinned by tests/unit/policy.test.js so an
 // unversioned policy edit cannot ship.
-export const POLICY_V1_HASH = 'cc7d56ebb03fc87f58a104d7d0c299fa61b6a5c0e59c749206815adf56261d78'
+export const POLICY_V1_HASH = '5c2a3859dd7605cbdce1076d1ed58e1f362f61bfed41c859fcfca83458c9a91b'
 
 const num = (value) => {
   if (value === null || value === undefined || value === '') return null
@@ -336,11 +336,12 @@ export function policyValue (stock, { rates = null, rate, generatedAt = null } =
   const cashSide = num(stock.cash_base)
   const epsNormalized = num(stock.eps_normalized)
   const upshift = stock.base_upshift === true
-  // A cash-bounded fallback is already the lower of two reported measures; blending
-  // it with the higher cash side would undo the bound.
+  // A cash-bounded fallback keeps the lower same-period measure, but it must
+  // still fail the same extreme-gap publication gate as every other owner base.
+  const cashBlend = blendOfficialBase(earningsSide, cashSide, { financial: stock.financial_institution === true })
   const blended = stock.cash_bounded_fallback === true
-    ? { base: earningsSide, action: 'earnings', gap: null }
-    : blendOfficialBase(earningsSide, cashSide, { financial: stock.financial_institution === true })
+    ? { base: earningsSide, action: cashBlend.action === 'refuse' ? 'refuse' : 'earnings', gap: cashBlend.gap }
+    : cashBlend
   // Midpoint of the two bases is the official mid because DCF is linear in the
   // base when tangible book is not added. A gap above 3× keeps the earnings
   // side only long enough to disclose the cash check, then refuses.

@@ -104,9 +104,36 @@ function latestPerShare (annual, field) {
 
 const CURRENCY_CODE = { '¥': 'CNY', '￥': 'CNY', '$': 'USD', 'HK$': 'HKD', '€': 'EUR', '£': 'GBP' }
 const currencyCode = value => CURRENCY_CODE[value] || (/^[A-Z]{3}$/.test(value || '') ? value : null)
+const isPerShareField = key => key === 'tangible_book' || key.endsWith('_per_share') || /(^|_)eps($|_)/.test(key)
+
+function convertPerShareToQuote (raw) {
+  const quote = currencyCode(raw.currency) || currencyCode(String(raw.price || '').trim().match(/^[^\d.-]+/)?.[0])
+  const perShare = currencyCode(raw.per_share_currency)
+  const fx = Number(raw.per_share_fx_to_quote)
+  if (!quote || !perShare || perShare === quote || raw.unit_unreconciled === true || !(fx > 0) || !Number.isFinite(fx)) return raw
+  const scale = (row) => {
+    const converted = { ...row }
+    for (const key of Object.keys(row)) {
+      if (!isPerShareField(key) || row[key] === null || row[key] === undefined || row[key] === '') continue
+      const value = Number(row[key])
+      if (Number.isFinite(value)) converted[key] = value * fx
+    }
+    return converted
+  }
+  return {
+    ...scale(raw),
+    financials: raw.financials ? {
+      ...raw.financials,
+      annual: Array.isArray(raw.financials.annual) ? raw.financials.annual.map(scale) : raw.financials.annual,
+    } : raw.financials,
+    per_share_currency: quote,
+    per_share_fx_to_quote: 1,
+  }
+}
 
 export function toStock (raw) {
   if (!raw || typeof raw !== 'object') return null
+  raw = convertPerShareToQuote(raw)
   const stock = { ...raw }
   const domestic = ['SHSE', 'SZSE', 'HKSE'].includes(raw.exchange_)
   const quoteCurrency = currencyCode(raw.currency) || currencyCode(String(raw.price || '').trim().match(/^[^\d.-]+/)?.[0])

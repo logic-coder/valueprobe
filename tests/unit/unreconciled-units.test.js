@@ -67,4 +67,22 @@ describe('quote units are reconciled from metadata, not symbol names', () => {
     expect(aapl.value).toBe(150.47)
     expect(aapl.reasons).not.toContain(REASON.UNIT_UNRECONCILED)
   })
+
+  it('converts per-share figures once before the valuation currency gate', () => {
+    const original = load('NASDAQ:AAPL')
+    const raw = { ...original, per_share_currency: 'CNY', per_share_fx_to_quote: 0.14 }
+    expect(quoteUnitReconciliation(raw).ok).toBe(false)
+    const stock = toStock(raw)
+    const originalStock = toStock(original)
+    expect(stock.per_share_currency).toBe('USD')
+    expect(stock.per_share_fx_to_quote).toBe(1)
+    expect(stock.earnings_base).toBeCloseTo(originalStock.earnings_base * 0.14, 10)
+    expect(stock.cash_base).toBeCloseTo(originalStock.cash_base * 0.14, 3)
+    expect(stock.tangible_book).toBeCloseTo(originalStock.tangible_book * 0.14, 10)
+    const converted = policyValue(stock, { rates: rateRows, generatedAt: '2026-11-26' })
+    const baseline = valueOf(original)
+    expect(converted.status).toBe('ok')
+    expect(converted.value).toBeCloseTo(baseline.value * 0.14, 2)
+    expect(converted.inputs).toMatchObject({ currency: 'USD', perShareCurrency: 'USD', perShareFxToQuote: 1 })
+  })
 })

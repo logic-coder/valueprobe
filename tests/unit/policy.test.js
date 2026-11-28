@@ -119,6 +119,15 @@ describe('policyValue semantics', () => {
     expect(value.warnings).toContain(WARNING.RATE_FALLBACK)
   })
 
+  it('uses the same fallback when a provider labels its row fallback', () => {
+    const stock = stockOf(snapshots.find((row) => row.symbol === 'NASDAQ:AAPL').raw)
+    const missing = policyValue(stock, { rates: {}, generatedAt: artifact.generatedAt })
+    const labelled = policyValue(stock, { rates: { USD: { value: 4.85, source: 'fallback' } }, generatedAt: artifact.generatedAt })
+    expect(labelled.inputs.discountRate).toBe(10)
+    expect(labelled.value).toBe(missing.value)
+    expect(labelled.warnings).toContain(WARNING.RATE_FALLBACK)
+  })
+
   it('publishes a negative history at a 0% start and the default terminal, and does not reuse the old warning', () => {
     const stock = stockOf(snapshots.find((row) => row.symbol === 'NYSE:GPC').raw)
     const value = policyValue(stock, { rates: rateRows, generatedAt: artifact.generatedAt })
@@ -243,6 +252,18 @@ describe('cash is a cross-check after the official base is chosen', () => {
     expect(value.reasons).toContain(REASON.CASH_UNRECONCILED)
     expect(value.warnings).not.toContain(WARNING.CASH_DIVERGENCE)
     expect(value.warnings).not.toContain(WARNING.CASH_MIDPOINT)
+  })
+
+  it('keeps the lower cash-bounded base but still refuses an extreme gap', () => {
+    const stock = {
+      ...usdUnits, exchange_: 'NYSE', symbol: 'X', price: '$100', ttm_eps: 10,
+      earnings_base: 10, cash_base: 50, cash_bounded_fallback: true,
+      earning_growth_10y: 5, tangible_book: 100, _as_of: '2026-11-18',
+    }
+    const value = policyValue(stock, { rates: rateRows })
+    expect(value.status).toBe('refused')
+    expect(value.inputs.eps).toBe(10)
+    expect(value.reasons).toContain(REASON.CASH_UNRECONCILED)
   })
 
   it('publishes the midpoint of a Tencent-class 50–200% cash and earnings gap', () => {

@@ -77,10 +77,10 @@
                 </div>
                 <div class="dcf__field-control">
                   <div class="stepper">
-                    <q-btn class="stepper__btn" unelevated dense icon="remove" :aria-label="t('decrease')" @click="form.discountRate--" />
+                    <q-btn class="stepper__btn" unelevated dense icon="remove" :aria-label="t('decrease')" @click="stepDiscount(-1)" />
                     <q-skeleton v-if="loading" type="rect" height="28px" width="80px" />
-                    <input v-else v-model.number="form.discountRate" class="input-section" data-testid="field-discount" :aria-label="t('discount_rate')" type="number" @change="clampDiscount" />
-                    <q-btn class="stepper__btn" unelevated dense icon="add" :aria-label="t('increase')" @click="form.discountRate++" />
+                    <input v-else v-model.number="form.discountRate" class="input-section" data-testid="field-discount" :aria-label="t('discount_rate')" type="number" :min="DISCOUNT_RATE_MIN" :max="DISCOUNT_RATE_MAX" @change="clampDiscount" />
+                    <q-btn class="stepper__btn" unelevated dense icon="add" :aria-label="t('increase')" @click="stepDiscount(1)" />
                     <span class="stepper__unit">%</span>
                   </div>
                 </div>
@@ -159,10 +159,10 @@
               <div class="dcf__terminal-row">
                 <span class="dcf__field-label">{{ t('terminal_growth_short') }}</span>
                 <div class="stepper stepper--sm">
-                  <q-btn class="stepper__btn" unelevated dense icon="remove" :aria-label="t('decrease')" @click="form.terminalGrowthRate--" />
+                  <q-btn class="stepper__btn" unelevated dense icon="remove" :aria-label="t('decrease')" @click="stepTerminalGrowth(-1)" />
                   <q-skeleton v-if="loading" type="rect" height="15px" width="50px" />
-                  <input v-else v-model="form.terminalGrowthRate" class="input-section" data-testid="field-terminal-growth" type="number" :aria-label="t('terminal_growth_short')" outlined />
-                  <q-btn class="stepper__btn" unelevated dense icon="add" :aria-label="t('increase')" @click="form.terminalGrowthRate++" />
+                  <input v-else v-model="form.terminalGrowthRate" class="input-section" data-testid="field-terminal-growth" type="number" :min="TERMINAL_GROWTH_MIN" :aria-label="t('terminal_growth_short')" outlined @change="clampTerminal" />
+                  <q-btn class="stepper__btn" unelevated dense icon="add" :aria-label="t('increase')" @click="stepTerminalGrowth(1)" />
                   <span class="stepper__unit">%</span>
                 </div>
               </div>
@@ -415,14 +415,14 @@ import { useDcfStore } from '../store/dcf'
 import { usePolicyStore } from '../store/policy'
 import { useDataStateStore } from '../store/dataState'
 import { readManual, writeManual } from '../lib/manual'
-import { adoptGrowth, officialGrowth, growthInputCeiling, clampGrowthInput } from '../lib/assumptions'
+import { adoptGrowth, officialGrowth, growthInputCeiling, clampGrowthInput, clampDiscountRate, clampTerminalGrowth, DISCOUNT_RATE_MIN, DISCOUNT_RATE_MAX, TERMINAL_GROWTH_MIN } from '../lib/assumptions'
 import { buildDefaults, impliedGrowth, marginOfSafety, presentValue, residualIncomeValue, valueBand } from '../lib/dcf'
 import { REASON } from '../lib/reasons'
 import { marginStress as calculateMarginStress } from '../lib/marginStress'
 import MarginStress from './dcf/MarginStress.vue'
 import AssumptionTrack from './dcf/AssumptionTrack.vue'
 import { firmFreeCashFlow, suggestedModel, VALUATION_MODELS } from '../lib/valuationModel'
-import { clamp, money, percent } from '../lib/format'
+import { money, percent } from '../lib/format'
 import { useMoney } from '../composables/useMoney'
 import { codeOf } from '../store/display'
 import { rateForCurrency, reportingCurrency } from '../lib/riskFree'
@@ -770,6 +770,8 @@ const initData = async () => {
 }
 
 const calculate = () => {
+  form.discountRate = clampDiscountRate(form.discountRate)
+  form.terminalGrowthRate = clampTerminalGrowth(form.terminalGrowthRate)
   if (form.years < 0) form.years = 0
   if (form.yearsOfTerminalGrowth < 0) form.yearsOfTerminalGrowth = 0
   const base = dcfBasedOn.value === 'eps' ? Number(form.eps) : Number(form.freecashflow)
@@ -891,9 +893,9 @@ const setScenario = async (key) => {
   const next = applyScenario(baseAssumptions.value, key)
   activeScenario.value = key
   applyingScenario.value = true
-  form.discountRate = clamp(next.discountRate, 0, 50)
+  form.discountRate = clampDiscountRate(next.discountRate)
   form[baseAssumptions.value.field] = next.growthRate
-  form.terminalGrowthRate = next.terminalGrowthRate
+  form.terminalGrowthRate = clampTerminalGrowth(next.terminalGrowthRate)
   await nextTick()
   applyingScenario.value = false
 }
@@ -932,7 +934,7 @@ const openWacc = () => {
 }
 const applyWacc = () => {
   if (waccRate.value === null) return
-  form.discountRate = clamp(waccRate.value, 0, 50)
+  form.discountRate = clampDiscountRate(waccRate.value)
   waccVisible.value = false
 }
 
@@ -954,11 +956,19 @@ const clampGrowth = () => {
 }
 const incGrowthRate = () => stepGrowth(1)
 const decGrowthRate = () => stepGrowth(-1)
-// D2: the frozen kernel accepts any discount rate, so 0 or 80 produce -Infinity or
-// nonsense. Bound the input to 0-50; the kernel still sees the bounded number.
+const stepDiscount = (delta) => {
+  const current = finiteOrNull(form.discountRate)
+  if (current !== null) form.discountRate = clampDiscountRate(current + delta)
+}
 const clampDiscount = () => {
-  const next = clamp(form.discountRate, 0, 50)
-  if (next !== Number(form.discountRate)) form.discountRate = next
+  form.discountRate = clampDiscountRate(form.discountRate)
+}
+const stepTerminalGrowth = (delta) => {
+  const current = finiteOrNull(form.terminalGrowthRate)
+  if (current !== null) form.terminalGrowthRate = clampTerminalGrowth(current + delta)
+}
+const clampTerminal = () => {
+  form.terminalGrowthRate = clampTerminalGrowth(form.terminalGrowthRate)
 }
 const decTerminalYears = () => {
   if (form.yearsOfTerminalGrowth > 0) form.yearsOfTerminalGrowth--

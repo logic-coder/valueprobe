@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { applyScenario } from '../../src/lib/scenarios'
+import { clampDiscountRate, clampTerminalGrowth } from '../../src/lib/assumptions'
 
 const base = { discountRate: 12, growthRate: 5, terminalGrowthRate: 4 }
 
@@ -23,5 +24,14 @@ describe('scenario presets', () => {
 
   it('does not invent a growth rate when none was supplied', () => {
     expect(applyScenario({}, 'bull')).toEqual({ discountRate: 0, growthRate: null, terminalGrowthRate: 1 })
+  })
+
+  it('shares the trial boundaries across direct inputs and presets', () => {
+    expect(clampDiscountRate(-1)).toBe(0)
+    expect(clampDiscountRate(51)).toBe(50)
+    expect(clampTerminalGrowth(-101)).toBe(-100)
+    expect(clampTerminalGrowth(-100)).toBe(-100)
+    expect(clampDiscountRate('')).toBe('')
+    expect(clampTerminalGrowth(null)).toBeNull()
   })
 })

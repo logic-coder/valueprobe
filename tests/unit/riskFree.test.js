@@ -61,6 +61,11 @@ describe('rateForCurrency', () => {
     expect(cny.source).toBe('fallback')
     expect(rateForCurrency({ USD: rates.USD }, 'EUR').source).toBe('fallback')
   })
+
+  it('never treats a row labelled fallback as an observed yield', () => {
+    expect(rateForCurrency({ USD: { value: 4.85, source: 'fallback' } }, 'USD'))
+      .toMatchObject({ value: null, source: 'fallback', currency: 'USD' })
+  })
 })
 
 describe('yieldForStock', () => {
