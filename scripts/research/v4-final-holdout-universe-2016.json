@@ -1,0 +1,1751 @@
+{
+  "seed": "v4-final-holdout-2016-sector-nq-v1",
+  "observedAt": "2015-12-31",
+  "availableAt": "2016-02-29",
+  "decisionAt": "2016-03-31",
+  "source": "https://www.sec.gov/Archives/edgar/data/1064641/000119312516485700/d219563dnq.htm",
+  "accession": "0001193125-16-485700",
+  "selectionRule": "Deduplicate by CIK within each sector; exclude every issuer in the prior development, diagnostic and cached research universes; rank by SHA256(seed|sector|CIK); select first 12 per sector.",
+  "excludedIssuerCount": 48,
+  "excludedCiks": [
+    "1001039",
+    "100885",
+    "101829",
+    "104169",
+    "1047122",
+    "1048911",
+    "1054374",
+    "1058290",
+    "1065088",
+    "1090727",
+    "12927",
+    "1403161",
+    "1467373",
+    "1618921",
+    "1751788",
+    "18230",
+    "19617",
+    "200406",
+    "21344",
+    "30554",
+    "310158",
+    "313616",
+    "320187",
+    "320193",
+    "34088",
+    "354950",
+    "40533",
+    "40545",
+    "47217",
+    "4962",
+    "50863",
+    "51143",
+    "63908",
+    "66740",
+    "731766",
+    "732712",
+    "732717",
+    "773840",
+    "78003",
+    "789019",
+    "790070",
+    "80424",
+    "858877",
+    "86312",
+    "8670",
+    "886982",
+    "93410",
+    "936468"
+  ],
+  "exclusionSources": {
+    "panels": [
+      "scripts/research/v4-research-panel-2015.json",
+      "scripts/research/v4-research-holdout-2018.json",
+      "scripts/research/pit-panel-2015-expanded.json",
+      "scripts/research/pit-panel-2010-issuer-cohort.json",
+      "scripts/research/pit-panel-2011-issuer-cohort.json",
+      "scripts/research/pit-panel-2012-issuer-cohort.json",
+      "scripts/research/pit-panel-2013-issuer-cohort.json",
+      "scripts/research/pit-panel-2014-issuer-cohort.json"
+    ],
+    "cachedFacts": "tmp-historical-facts/*.json"
+  },
+  "identityMapping": "SEC Company Facts entity-name verification for every selected issuer; historical CIK overrides for inactive or reused ticker symbols",
+  "sectors": {
+    "ConsumerStaples": {
+      "rosterRows": 38,
+      "uniqueIssuers": 38,
+      "excludedRosterIssuers": 4,
+      "eligibleIssuers": 34,
+      "selectedIssuers": 12,
+      "excludedRoster": [
+        {
+          "ticker": "KO",
+          "cik": "21344",
+          "name": "Coca-Cola Co."
+        },
+        {
+          "ticker": "WMT",
+          "cik": "104169",
+          "name": "Wal-Mart Stores, Inc."
+        },
+        {
+          "ticker": "WBA",
+          "cik": "1618921",
+          "name": "Walgreens Boots Alliance, Inc."
+        },
+        {
+          "ticker": "PG",
+          "cik": "80424",
+          "name": "Procter & Gamble Co."
+        }
+      ],
+      "candidates": [
+        {
+          "ticker": "CL",
+          "cik": "21665",
+          "name": "Colgate-Palmolive Co.",
+          "selectionHash": "036bdb100a1942c86aad29333d0bb6044b16524af2b3404138db76cd0c672002",
+          "rank": 1,
+          "selected": true
+        },
+        {
+          "ticker": "MNST",
+          "cik": "865752",
+          "name": "Monster Beverage Corp.",
+          "selectionHash": "19e433de05575d8313c98f2c119eaee8b05c60f5076a4da97fa8e8919e83100f",
+          "rank": 2,
+          "selected": true
+        },
+        {
+          "ticker": "SJM",
+          "cik": "91419",
+          "name": "J.M. Smucker Co.",
+          "selectionHash": "2d8b834a041dbfa3bbfe37321c9d306406bf934320c1e617923bb4c8360048a2",
+          "rank": 3,
+          "selected": true
+        },
+        {
+          "ticker": "HORMEL",
+          "cik": "48465",
+          "name": "Hormel Foods Corp.",
+          "selectionHash": "2ff2bf87e3b4751c5020612a0dd484065e2a5f421d2c73f8c92f20b3ea4202d9",
+          "rank": 4,
+          "selected": true
+        },
+        {
+          "ticker": "KMB",
+          "cik": "55785",
+          "name": "Kimberly-Clark Corp.",
+          "selectionHash": "3014242af5de66f78146363408483e5d6af929f0e5b02e2993fa974b4c70b3f6",
+          "rank": 5,
+          "selected": true
+        },
+        {
+          "ticker": "KR",
+          "cik": "56873",
+          "name": "Kroger Co.",
+          "selectionHash": "38d5a606073a1583f920b282a7213f8a5f771955f72adb8a7c371d87ec3feb2b",
+          "rank": 6,
+          "selected": true
+        },
+        {
+          "ticker": "ADM",
+          "cik": "7084",
+          "name": "Archer-Daniels-Midland Co.",
+          "selectionHash": "3d70eb9e481eada46954d50a22222203846520ca1fb9b4301a29268dba3c0805",
+          "rank": 7,
+          "selected": true
+        },
+        {
+          "ticker": "EL",
+          "cik": "1001250",
+          "name": "Estee Lauder Cos., Inc. Class A",
+          "selectionHash": "40b9d56d1c04ef179c02acdb58f8a166b5bf080d47f659028f21477d165ee89d",
+          "rank": 8,
+          "selected": true
+        },
+        {
+          "ticker": "PM",
+          "cik": "1413329",
+          "name": "Philip Morris International, Inc.",
+          "selectionHash": "45686b47e77facd936d496b3d2dc71ec9a3219da1f87ecb96c1ac237b12b0ea3",
+          "rank": 9,
+          "selected": true
+        },
+        {
+          "ticker": "K",
+          "cik": "55067",
+          "name": "Kellogg Co.",
+          "selectionHash": "4750fe16beca148e773c355d38fa35677339ea2246464273f188f56d241bceb2",
+          "rank": 10,
+          "selected": true
+        },
+        {
+          "ticker": "KHC",
+          "cik": "1637459",
+          "name": "Kraft Heinz Co.",
+          "selectionHash": "6e60a0d00c3b9efb5d33c2855d6676e35fca1a1c24b2acf9de18a0a15d457cce",
+          "rank": 11,
+          "selected": true
+        },
+        {
+          "ticker": "SYY",
+          "cik": "96021",
+          "name": "Sysco Corp.",
+          "selectionHash": "70c04b904312b91a6fe6af0fcfcfb24bb53293499b840d8c711b0724337b9f93",
+          "rank": 12,
+          "selected": true
+        },
+        {
+          "ticker": "GMCR",
+          "cik": "909954",
+          "name": "Keurig Green Mountain, Inc.",
+          "selectionHash": "747f1756cf99a493ebe55cb32429e7688cdae02bac3f878f492e3bd2e7f8fd6d",
+          "rank": 13,
+          "selected": false
+        },
+        {
+          "ticker": "RAI",
+          "cik": "1275283",
+          "name": "Reynolds American, Inc.",
+          "selectionHash": "7b2a393af30a8554f911f841cfe024cd1cee7e8bc5921990417891d775cbc9aa",
+          "rank": 14,
+          "selected": false
+        },
+        {
+          "ticker": "MO",
+          "cik": "764180",
+          "name": "Altria Group, Inc.",
+          "selectionHash": "82b2e349aec1c6d48f1f285d58fb0df29c797716b8b3ffb0f33f79b53b8435a9",
+          "rank": 15,
+          "selected": false
+        },
+        {
+          "ticker": "TAP",
+          "cik": "24545",
+          "name": "Molson Coors Brewing Co. Class B",
+          "selectionHash": "90b45e72f5b1cd5482fc60e02dda122f10b523058b32c0c61186f4d0e8b1d12e",
+          "rank": 16,
+          "selected": false
+        },
+        {
+          "ticker": "TSN",
+          "cik": "100493",
+          "name": "Tyson Foods, Inc. Class A",
+          "selectionHash": "932942460573cbc6e11fa376ce6e2272ce7efbde43307c2990d40685b65096af",
+          "rank": 17,
+          "selected": false
+        },
+        {
+          "ticker": "GIS",
+          "cik": "40704",
+          "name": "General Mills, Inc.",
+          "selectionHash": "95630f1857544399292883b1b1ed699578ccb00279dae8445e0e2edebea7ac26",
+          "rank": 18,
+          "selected": false
+        },
+        {
+          "ticker": "WFM",
+          "cik": "865436",
+          "name": "Whole Foods Market, Inc.",
+          "selectionHash": "9a326b37121a4ae7cdce736b0162dbacc1818502b4aa4e8e4ecc5f7bddbbd294",
+          "rank": 19,
+          "selected": false
+        },
+        {
+          "ticker": "COST",
+          "cik": "909832",
+          "name": "Costco Wholesale Corp.",
+          "selectionHash": "9f47bb8ddd2baa82cd876adf707ee866c75a71adca37f99759a6de45f09cedf0",
+          "rank": 20,
+          "selected": false
+        },
+        {
+          "ticker": "PEP",
+          "cik": "77476",
+          "name": "PepsiCo, Inc.",
+          "selectionHash": "a08adfc34d08ab3f0a93e02aebec4d0f63a39d34f592ea5b33aab78abd240c82",
+          "rank": 21,
+          "selected": false
+        },
+        {
+          "ticker": "CPB",
+          "cik": "16732",
+          "name": "Campbell Soup Co.",
+          "selectionHash": "b0fcab4f9af058950bbc11db7d659f5c1a0582165c6a199ad6acaa12493d96a5",
+          "rank": 22,
+          "selected": false
+        },
+        {
+          "ticker": "MDLZ",
+          "cik": "1103982",
+          "name": "Mondelez International, Inc. Class A",
+          "selectionHash": "b6e90462ba87771cb6d22b39d49da501ee219bad829108334cc01cf51a60a662",
+          "rank": 23,
+          "selected": false
+        },
+        {
+          "ticker": "STZ",
+          "cik": "16918",
+          "name": "Constellation Brands, Inc. Class A",
+          "selectionHash": "c07f2965f20e5cf106d549f589f64f909a215267975108553aff5d179924ce4b",
+          "rank": 24,
+          "selected": false
+        },
+        {
+          "ticker": "CLX",
+          "cik": "21076",
+          "name": "Clorox Co.",
+          "selectionHash": "c21b404205cb3da67b1b8d693d38b289ed9b537039a9029e8959d86682c78665",
+          "rank": 25,
+          "selected": false
+        },
+        {
+          "ticker": "CHD",
+          "cik": "313927",
+          "name": "Church & Dwight Co., Inc.",
+          "selectionHash": "c380a0484ed5d6234767f5c879bcc497b4ffdbeac0a55d0a2c14a9dc9e1ca341",
+          "rank": 26,
+          "selected": false
+        },
+        {
+          "ticker": "CAG",
+          "cik": "23217",
+          "name": "ConAgra Foods, Inc.",
+          "selectionHash": "c661276173c8b0f3b952da44252d01e2ae3aef079f62dee4cb483a99e8a1b58e",
+          "rank": 27,
+          "selected": false
+        },
+        {
+          "ticker": "CVS",
+          "cik": "64803",
+          "name": "CVS Health Corp.",
+          "selectionHash": "cedb2678f732fff33a883afc4b3e50e49cc23e7cffd8b88829b0d997b5f59781",
+          "rank": 28,
+          "selected": false
+        },
+        {
+          "ticker": "DPS",
+          "cik": "1418135",
+          "name": "Dr. Pepper Snapple Group, Inc.",
+          "selectionHash": "df99dc2c98c1e6f2a71aab70bbd960dca6880d32fb58be317b7e072c2919a4a0",
+          "rank": 29,
+          "selected": false
+        },
+        {
+          "ticker": "CCE",
+          "cik": "804055",
+          "name": "Coca-Cola Enterprises, Inc.",
+          "selectionHash": "ea88efc6b24e271cc6359fb63bf067e7341425ad1369e7d3733a3cb82fba1227",
+          "rank": 30,
+          "selected": false
+        },
+        {
+          "ticker": "MKC",
+          "cik": "63754",
+          "name": "McCormick & Co., Inc.",
+          "selectionHash": "edbbb4d3d1c9b5a9cedc2cb9cf617bcd7ae1e2b913ed110dfd6e11ab0263a5d1",
+          "rank": 31,
+          "selected": false
+        },
+        {
+          "ticker": "BF-B",
+          "cik": "14693",
+          "name": "Brown-Forman Corp. Class B",
+          "selectionHash": "f8e2d6f0bc839534838139a289281a0287f99097b129c84c7f634989571eb947",
+          "rank": 32,
+          "selected": false
+        },
+        {
+          "ticker": "HSY",
+          "cik": "47111",
+          "name": "Hershey Co.",
+          "selectionHash": "f9c57aecd39f574e257bf080bdcca47793cb809d98113e235781c2bdebabed66",
+          "rank": 33,
+          "selected": false
+        },
+        {
+          "ticker": "MJN",
+          "cik": "1452575",
+          "name": "Mead Johnson Nutrition Co.",
+          "selectionHash": "fa2d64946d639aca33424fd33d3e13905c8fcb2cf2384024cdd867aa4734df4b",
+          "rank": 34,
+          "selected": false
+        }
+      ]
+    },
+    "Industrials": {
+      "rosterRows": 65,
+      "uniqueIssuers": 65,
+      "excludedRosterIssuers": 12,
+      "eligibleIssuers": 53,
+      "selectedIssuers": 12,
+      "excludedRoster": [
+        {
+          "ticker": "BA",
+          "cik": "12927",
+          "name": "Boeing Co."
+        },
+        {
+          "ticker": "GD",
+          "cik": "40533",
+          "name": "General Dynamics Corp."
+        },
+        {
+          "ticker": "HON",
+          "cik": "773840",
+          "name": "Honeywell International, Inc."
+        },
+        {
+          "ticker": "LMT",
+          "cik": "936468",
+          "name": "Lockheed Martin Corp."
+        },
+        {
+          "ticker": "RTN",
+          "cik": "1047122",
+          "name": "Raytheon Co."
+        },
+        {
+          "ticker": "UTX",
+          "cik": "101829",
+          "name": "United Technologies Corp."
+        },
+        {
+          "ticker": "FDX",
+          "cik": "1048911",
+          "name": "FedEx Corp."
+        },
+        {
+          "ticker": "UPS",
+          "cik": "1090727",
+          "name": "United Parcel Service, Inc. Class B"
+        },
+        {
+          "ticker": "DHR",
+          "cik": "313616",
+          "name": "Danaher Corp."
+        },
+        {
+          "ticker": "GE",
+          "cik": "40545",
+          "name": "General Electric Co."
+        },
+        {
+          "ticker": "CAT",
+          "cik": "18230",
+          "name": "Caterpillar, Inc."
+        },
+        {
+          "ticker": "UNP",
+          "cik": "100885",
+          "name": "Union Pacific Corp."
+        }
+      ],
+      "candidates": [
+        {
+          "ticker": "J",
+          "cik": "52988",
+          "name": "Jacobs Engineering Group, Inc.",
+          "selectionHash": "009584bd4906fc33a23cdaf81a07540c522e383970c1dd6da923d8f3b500e355",
+          "rank": 1,
+          "selected": true
+        },
+        {
+          "ticker": "JBHT",
+          "cik": "728535",
+          "name": "JB Hunt Transport Services, Inc.",
+          "selectionHash": "089343aed69faea933f0cc5dda23e74e8f42c8b389a96ed0c214e9a34948c6d7",
+          "rank": 2,
+          "selected": true
+        },
+        {
+          "ticker": "URI",
+          "cik": "1067701",
+          "name": "United Rentals, Inc.",
+          "selectionHash": "0cfc3d7afd06e5c9f7ef58cc39ecfb5f48109dd212a687461401dd82b6014886",
+          "rank": 3,
+          "selected": true
+        },
+        {
+          "ticker": "EMR",
+          "cik": "32604",
+          "name": "Emerson Electric Co.",
+          "selectionHash": "18dcf40487c80d65cbe90f0c5d3483c061978f3c8685c0cdc280564a3c842b29",
+          "rank": 4,
+          "selected": true
+        },
+        {
+          "ticker": "FLR",
+          "cik": "1124198",
+          "name": "Fluor Corp.",
+          "selectionHash": "1ec61a21efb3cb21eeca348b346a690607f5c631c91ff9d88e22cd930922bc5c",
+          "rank": 5,
+          "selected": true
+        },
+        {
+          "ticker": "TXT",
+          "cik": "217346",
+          "name": "Textron, Inc.",
+          "selectionHash": "23dc9a16bc96aebbe5aaa28ad200e3fe72014efb4378476d1f556a1e5eaf458c",
+          "rank": 6,
+          "selected": true
+        },
+        {
+          "ticker": "RHI",
+          "cik": "315213",
+          "name": "Robert Half International, Inc.",
+          "selectionHash": "2ac1b17827904a6301ef4efc31767a7c2276a087b3834bcec5714fe7e19a8556",
+          "rank": 7,
+          "selected": true
+        },
+        {
+          "ticker": "VRSK",
+          "cik": "1442145",
+          "name": "Verisk Analytics, Inc.",
+          "selectionHash": "325accb7b7cbf29a0746ee4df2e1c291f97d73eee55a46410f851cdf75c7e96b",
+          "rank": 8,
+          "selected": true
+        },
+        {
+          "ticker": "PBI",
+          "cik": "78814",
+          "name": "Pitney Bowes, Inc.",
+          "selectionHash": "38f5fbc9cc23d05602db0beb79b8f2bba3ab8b0393c3186d2ad2316cf00aa640",
+          "rank": 9,
+          "selected": true
+        },
+        {
+          "ticker": "SNA",
+          "cik": "91440",
+          "name": "Snap-on, Inc.",
+          "selectionHash": "3facf489da8ad5172e08916d285cde6090c3faa9900a81cc04ab1e990f1ae5ca",
+          "rank": 10,
+          "selected": true
+        },
+        {
+          "ticker": "TYC",
+          "cik": "833444",
+          "name": "Tyco International PLC",
+          "selectionHash": "4933933a94ece00f2889de8ec2cbc9b9a8ee3ed60ef1bf14fdbd61c444119758",
+          "rank": 11,
+          "selected": true
+        },
+        {
+          "ticker": "WM",
+          "cik": "823768",
+          "name": "Waste Management, Inc.",
+          "selectionHash": "584544e57e658e76eed305a3a4bb4c0d9b2d81a9ca7bd1b321f0e70f5c74340e",
+          "rank": 12,
+          "selected": true
+        },
+        {
+          "ticker": "NOC",
+          "cik": "1133421",
+          "name": "Northrop Grumman Corp.",
+          "selectionHash": "58c5a9d9d78e998b4c00fe37cdff4a2afb08f8760cc957244be259031d4e56c2",
+          "rank": 13,
+          "selected": false
+        },
+        {
+          "ticker": "DNB",
+          "cik": "1115222",
+          "name": "Dun & Bradstreet Corp.",
+          "selectionHash": "5b3911ac2036be9d1377d59dc18f6caa07a7141a45521d5ea06f5cbde91faff1",
+          "rank": 14,
+          "selected": false
+        },
+        {
+          "ticker": "COL",
+          "cik": "1137411",
+          "name": "Rockwell Collins, Inc.",
+          "selectionHash": "5b4b312d65c4d056db57b13db0b59913a4ec7f05045ad67aef684839b5636809",
+          "rank": 15,
+          "selected": false
+        },
+        {
+          "ticker": "ALLE",
+          "cik": "1579241",
+          "name": "Allegion PLC",
+          "selectionHash": "5cd502c7868bb04b3af70629690f1b8d03df8d779293ac11db51ab07bc9d53d4",
+          "rank": 16,
+          "selected": false
+        },
+        {
+          "ticker": "PWR",
+          "cik": "1050915",
+          "name": "Quanta Services, Inc.",
+          "selectionHash": "5e2192bbdda492feccd48dbc147448c2e01633be1257eadc06a7d459cbd08235",
+          "rank": 17,
+          "selected": false
+        },
+        {
+          "ticker": "SWK",
+          "cik": "93556",
+          "name": "Stanley Black & Decker, Inc.",
+          "selectionHash": "5fa3da85ccf47956eb88378b09591551959d0cea2f66212f3d9f1399fbe871c7",
+          "rank": 18,
+          "selected": false
+        },
+        {
+          "ticker": "DE",
+          "cik": "315189",
+          "name": "Deere & Co.",
+          "selectionHash": "621b036dd5328786c8e9aa744dae338f6e1ac8165aaf91ee2c83e63ef6f43b5b",
+          "rank": 19,
+          "selected": false
+        },
+        {
+          "ticker": "CHRW",
+          "cik": "1043277",
+          "name": "C.H. Robinson Worldwide, Inc.",
+          "selectionHash": "6d94c8c6bd950fbf0de0662d513dcf6d06f1fb100e5a8564c33c7f1f614a866d",
+          "rank": 20,
+          "selected": false
+        },
+        {
+          "ticker": "NSC",
+          "cik": "702165",
+          "name": "Norfolk Southern Corp.",
+          "selectionHash": "6db83c7a90a178112f6b9c77fdcf9a798a9163c7b7df23179fb213ef65792be0",
+          "rank": 21,
+          "selected": false
+        },
+        {
+          "ticker": "FAST",
+          "cik": "815556",
+          "name": "Fastenal Co.",
+          "selectionHash": "6e67592d9c7f1278e9968c980af9ab4176cad74bfa05553f095f314e79994437",
+          "rank": 22,
+          "selected": false
+        },
+        {
+          "ticker": "EXPD",
+          "cik": "746515",
+          "name": "Expeditors International of Washington, Inc.",
+          "selectionHash": "7744b1c3022f096a832ad4d7715af3659e7158c3d831e8f974ed79a8a771fa2d",
+          "rank": 23,
+          "selected": false
+        },
+        {
+          "ticker": "GWW",
+          "cik": "277135",
+          "name": "W.W. Grainger, Inc.",
+          "selectionHash": "7a550cda467c0bdae0580b9dd8920012f13ff4aa455eb1d3b10291c0ef39ad4a",
+          "rank": 24,
+          "selected": false
+        },
+        {
+          "ticker": "UAL",
+          "cik": "100517",
+          "name": "United Continental Holdings, Inc.",
+          "selectionHash": "8796cd2079dc656e1f48e84e71421d748c58db86f905dced709632c2271f2375",
+          "rank": 25,
+          "selected": false
+        },
+        {
+          "ticker": "ROK",
+          "cik": "1024478",
+          "name": "Rockwell Automation, Inc.",
+          "selectionHash": "8f1e5dc2c762dce6b0273ea8bfa21ee573f0868dda2b73a1ab04672ee88cdff3",
+          "rank": 26,
+          "selected": false
+        },
+        {
+          "ticker": "ETN",
+          "cik": "1551182",
+          "name": "Eaton Corp. PLC",
+          "selectionHash": "92d70c2094656a6fa8ef5964cb80368ba9a0766f5a4277f6a0df415d963c6df3",
+          "rank": 27,
+          "selected": false
+        },
+        {
+          "ticker": "EFX",
+          "cik": "33185",
+          "name": "Equifax, Inc.",
+          "selectionHash": "93a5573874b6720b777965b42b1fc907afc3ad5328662d504381c76dfcae9387",
+          "rank": 28,
+          "selected": false
+        },
+        {
+          "ticker": "PCAR",
+          "cik": "75362",
+          "name": "PACCAR, Inc.",
+          "selectionHash": "963e911b085595e73d357677682a4a506c44bc7eebd3da61e194c9fd1bd138ac",
+          "rank": 29,
+          "selected": false
+        },
+        {
+          "ticker": "KSU",
+          "cik": "54480",
+          "name": "Kansas City Southern",
+          "selectionHash": "a22698d55e7ab8cef6805b54e52dc4a4429809c3d382dd0ff98babc98a340a20",
+          "rank": 30,
+          "selected": false
+        },
+        {
+          "ticker": "ITW",
+          "cik": "49826",
+          "name": "Illinois Tool Works, Inc.",
+          "selectionHash": "a68ffd394dfb79aa1b4a4a02170553d5180669ac1f99bfa1e99aea12fa9f1357",
+          "rank": 31,
+          "selected": false
+        },
+        {
+          "ticker": "CSX",
+          "cik": "277948",
+          "name": "CSX Corp.",
+          "selectionHash": "a815b90fe0f1a27f44d1b6465f202d9a6c43cb86b8f30a36bf50e6e93eeebbc5",
+          "rank": 32,
+          "selected": false
+        },
+        {
+          "ticker": "RSG",
+          "cik": "1060391",
+          "name": "Republic Services, Inc.",
+          "selectionHash": "ab40a95f1ebaa5fa96878f651485ab95b525e7e697ae465eb967b2b73dc02dfd",
+          "rank": 33,
+          "selected": false
+        },
+        {
+          "ticker": "CMI",
+          "cik": "26172",
+          "name": "Cummins, Inc.",
+          "selectionHash": "ac638a117366a3266d7db0e3cfbacd3c9d64e49350cffaee912a69ec9c9cb7b9",
+          "rank": 34,
+          "selected": false
+        },
+        {
+          "ticker": "DAL",
+          "cik": "27904",
+          "name": "Delta Air Lines, Inc.",
+          "selectionHash": "adcf890162de80fa818b8bf6d0d8be4c19244d51349a4cb70bc33a0b5d4ce87b",
+          "rank": 35,
+          "selected": false
+        },
+        {
+          "ticker": "AAL",
+          "cik": "6201",
+          "name": "American Airlines Group, Inc.",
+          "selectionHash": "af94d6961f216f9ba7aee5e89cdd0c483b9253b75f9f68701d7862fd9392fce9",
+          "rank": 36,
+          "selected": false
+        },
+        {
+          "ticker": "XYL",
+          "cik": "1524472",
+          "name": "Xylem, Inc.",
+          "selectionHash": "c02079fcea41108b2c65182e1524ad25365759434749c75720e304dd64a31fb9",
+          "rank": 37,
+          "selected": false
+        },
+        {
+          "ticker": "CTAS",
+          "cik": "723254",
+          "name": "Cintas Corp.",
+          "selectionHash": "c559fa3d487c029e6e8003e2ea3e9cebeafccb9edf74d3db530ae87a45845d07",
+          "rank": 38,
+          "selected": false
+        },
+        {
+          "ticker": "FLS",
+          "cik": "30625",
+          "name": "Flowserve Corp.",
+          "selectionHash": "c73ad3f6007d96a61eecb340e0a4ab3fba540f983d4366584bd481f7bafe9cc5",
+          "rank": 39,
+          "selected": false
+        },
+        {
+          "ticker": "PH",
+          "cik": "76334",
+          "name": "Parker-Hannifin Corp.",
+          "selectionHash": "cb71f34f1f350f1c928b1e5beaf4167f7d015e7e6cb035d1e785333a1e43f815",
+          "rank": 40,
+          "selected": false
+        },
+        {
+          "ticker": "SRCL",
+          "cik": "861878",
+          "name": "Stericycle, Inc.",
+          "selectionHash": "dbd0a66cc3616c8878f1cb9dcba5237198277b1031cbf0a9dfcff8959b867b2d",
+          "rank": 41,
+          "selected": false
+        },
+        {
+          "ticker": "PCP",
+          "cik": "79958",
+          "name": "Precision Castparts Corp.",
+          "selectionHash": "dc62cb566939f8b79acd53bd71a2a23c80d1e304deaaebcc40417ad5a2d5fac4",
+          "rank": 42,
+          "selected": false
+        },
+        {
+          "ticker": "LLL",
+          "cik": "1056239",
+          "name": "L-3 Communications Holdings, Inc.",
+          "selectionHash": "df382a62f8a8d0fbd0ab14ebc1316462fb811a14a4aa358de4896162fec8ce3b",
+          "rank": 43,
+          "selected": false
+        },
+        {
+          "ticker": "MAS",
+          "cik": "62996",
+          "name": "Masco Corp.",
+          "selectionHash": "e1cbb56b228caa87b91e389f785ab3ebb1f85ebec0ddcaefd4561274e0802a8d",
+          "rank": 44,
+          "selected": false
+        },
+        {
+          "ticker": "ADT",
+          "cik": "1703056",
+          "name": "ADT Corp.",
+          "selectionHash": "e540ce78a295525427e361290a562659f3415a9c72357bf679dbdd67910bd4ba",
+          "rank": 45,
+          "selected": false
+        },
+        {
+          "ticker": "PNR",
+          "cik": "77360",
+          "name": "Pentair PLC",
+          "selectionHash": "e5489564963b60f55e93112675fe38e58aff2f2c1d360ceeca5d36f283aaee1c",
+          "rank": 46,
+          "selected": false
+        },
+        {
+          "ticker": "IR",
+          "cik": "1699150",
+          "name": "Ingersoll-Rand PLC",
+          "selectionHash": "e8a38f7f4f8d06af2507b69e675a54cf92b259a8d98fea258e0029fc63d73b61",
+          "rank": 47,
+          "selected": false
+        },
+        {
+          "ticker": "RY",
+          "cik": "85961",
+          "name": "Ryder System, Inc.",
+          "selectionHash": "ea7d348054240bd7e45c3bcd2f6a81a8a1f831322d8649069cc58a3120540a7e",
+          "rank": 48,
+          "selected": false
+        },
+        {
+          "ticker": "NLSN",
+          "cik": "1492633",
+          "name": "Nielsen Holdings PLC",
+          "selectionHash": "ecebd5c34611cf446ae82dbfab89f7959d0b426f8d4d9e62749369a420f1a6a9",
+          "rank": 49,
+          "selected": false
+        },
+        {
+          "ticker": "DOV",
+          "cik": "29905",
+          "name": "Dover Corp.",
+          "selectionHash": "f17d4eaa8df0f8fa20de22e966510fb3a1e0fd321026fed6dc8ce25c6c3a0482",
+          "rank": 50,
+          "selected": false
+        },
+        {
+          "ticker": "ROP",
+          "cik": "882835",
+          "name": "Roper Technologies, Inc.",
+          "selectionHash": "fbcdee98b335f6bad8338b9cba354ddfc7165a5e3126c77a20c275bc4dad4ccf",
+          "rank": 51,
+          "selected": false
+        },
+        {
+          "ticker": "AME",
+          "cik": "1037868",
+          "name": "AMETEK, Inc.",
+          "selectionHash": "fd6dfc33561abb9f535849f3867c64bc1cf6fd3f574274ef0f113228fbba7be2",
+          "rank": 52,
+          "selected": false
+        },
+        {
+          "ticker": "LUV",
+          "cik": "92380",
+          "name": "Southwest Airlines Co.",
+          "selectionHash": "fe266818ba5a5818a5a24700c27ebfaf76a7a8ddfff61387e0d05d11286ca26d",
+          "rank": 53,
+          "selected": false
+        }
+      ]
+    },
+    "Technology": {
+      "rosterRows": 74,
+      "uniqueIssuers": 73,
+      "excludedRosterIssuers": 15,
+      "eligibleIssuers": 58,
+      "selectedIssuers": 12,
+      "excludedRoster": [
+        {
+          "ticker": "CSCO",
+          "cik": "858877",
+          "name": "Cisco Systems, Inc."
+        },
+        {
+          "ticker": "AAPL",
+          "cik": "320193",
+          "name": "Apple, Inc."
+        },
+        {
+          "ticker": "EMC",
+          "cik": "790070",
+          "name": "EMC Corp."
+        },
+        {
+          "ticker": "HPQ",
+          "cik": "47217",
+          "name": "HP, Inc."
+        },
+        {
+          "ticker": "T",
+          "cik": "732717",
+          "name": "AT&T, Inc."
+        },
+        {
+          "ticker": "VZ",
+          "cik": "732712",
+          "name": "Verizon Communications, Inc."
+        },
+        {
+          "ticker": "EBAY",
+          "cik": "1065088",
+          "name": "eBay, Inc."
+        },
+        {
+          "ticker": "ACN",
+          "cik": "1467373",
+          "name": "Accenture PLC Class A"
+        },
+        {
+          "ticker": "ADP",
+          "cik": "8670",
+          "name": "Automatic Data Processing, Inc."
+        },
+        {
+          "ticker": "CTSH",
+          "cik": "1058290",
+          "name": "Cognizant Technology Solutions Corp. Class A"
+        },
+        {
+          "ticker": "IBM",
+          "cik": "51143",
+          "name": "International Business Machines Corp."
+        },
+        {
+          "ticker": "V",
+          "cik": "1403161",
+          "name": "Visa, Inc. Class A"
+        },
+        {
+          "ticker": "BRCM",
+          "cik": "1054374",
+          "name": "Broadcom Corp. Class A"
+        },
+        {
+          "ticker": "INTC",
+          "cik": "50863",
+          "name": "Intel Corp."
+        },
+        {
+          "ticker": "MSFT",
+          "cik": "789019",
+          "name": "Microsoft Corp."
+        }
+      ],
+      "candidates": [
+        {
+          "ticker": "TDC",
+          "cik": "816761",
+          "name": "Teradata Corp. (a)",
+          "selectionHash": "01cb96c198fbcfe21b0f44dfcc639a8de1be9328b0cf2164587d11602562d956",
+          "rank": 1,
+          "selected": true
+        },
+        {
+          "ticker": "LLTC",
+          "cik": "791907",
+          "name": "Linear Technology Corp.",
+          "selectionHash": "051be9cba568884a1b75433a67cb69015170ca35d5668fe5da5f2cf598437f2d",
+          "rank": 2,
+          "selected": true
+        },
+        {
+          "ticker": "YHOO",
+          "cik": "1011006",
+          "name": "Yahoo!, Inc.",
+          "selectionHash": "07f6018e90ed9e290777775cf29601ff94942a9ae2347c15c5810252e7566e81",
+          "rank": 3,
+          "selected": true
+        },
+        {
+          "ticker": "HPE",
+          "cik": "1645590",
+          "name": "Hewlett Packard Enterprise Co.",
+          "selectionHash": "0faadd9698db2f3b7d5752f4a603b297aeaa6c0f7499429b3bef95ff650e4efc",
+          "rank": 4,
+          "selected": true
+        },
+        {
+          "ticker": "LRCX",
+          "cik": "707549",
+          "name": "Lam Research Corp.",
+          "selectionHash": "1074187c844c50ba023cb0108bc5731179e33e99c2f779a4dbec505be5b9af47",
+          "rank": 5,
+          "selected": true
+        },
+        {
+          "ticker": "KLAC",
+          "cik": "319201",
+          "name": "KLA-Tencor Corp.",
+          "selectionHash": "11912d742b3016be77eab6c11c80a735ca5ee439753eaa4283711374eec8d948",
+          "rank": 6,
+          "selected": true
+        },
+        {
+          "ticker": "WDC",
+          "cik": "106040",
+          "name": "Western Digital Corp.",
+          "selectionHash": "127588147f67e99afaff27f243c463336c76733d035fb2bfe469b4552723693d",
+          "rank": 7,
+          "selected": true
+        },
+        {
+          "ticker": "PYPL",
+          "cik": "1633917",
+          "name": "PayPal Holdings, Inc.",
+          "selectionHash": "1293c2590066a9ff4eaafad843695d8701034d87e6b208322bd164c3ab654f5f",
+          "rank": 8,
+          "selected": true
+        },
+        {
+          "ticker": "AMAT",
+          "cik": "6951",
+          "name": "Applied Materials, Inc.",
+          "selectionHash": "1d27afbd778d30e3587739f0f5713fe5a55aedc3d6d3d3a58f0e6225a3a4eda3",
+          "rank": 9,
+          "selected": true
+        },
+        {
+          "ticker": "AVGO",
+          "cik": "1730168",
+          "name": "Avago Technologies, Ltd.",
+          "selectionHash": "1ecd8e020a6c4e3ee530f86f267be6beecd686ff491443f173af86b508495262",
+          "rank": 10,
+          "selected": true
+        },
+        {
+          "ticker": "GOOG",
+          "cik": "1652044",
+          "name": "Alphabet, Inc. Class C",
+          "selectionHash": "22c00a35a3a3a792b4082a46e8321dbde19159c05bbad0cd8410f052bd2ee89e",
+          "rank": 11,
+          "selected": true
+        },
+        {
+          "ticker": "TXN",
+          "cik": "97476",
+          "name": "Texas Instruments, Inc.",
+          "selectionHash": "273dd4698f37f47756d55a69a00873c2008c93953912ff86766decf8768eb506",
+          "rank": 12,
+          "selected": true
+        },
+        {
+          "ticker": "EA",
+          "cik": "712515",
+          "name": "Electronic Arts, Inc.",
+          "selectionHash": "29f114155c1488abedec632987c931c2756894938d1c6102c80bbd35ddb50899",
+          "rank": 13,
+          "selected": false
+        },
+        {
+          "ticker": "GPN",
+          "cik": "1157408",
+          "name": "Total System Services, Inc.",
+          "selectionHash": "2da4d1a849edc39f355368b7f8dbecef8aff8da4553b853ee507122ee6e2a9a3",
+          "rank": 14,
+          "selected": false
+        },
+        {
+          "ticker": "MA",
+          "cik": "1141391",
+          "name": "MasterCard, Inc. Class A",
+          "selectionHash": "328db9d3a7ee5ed695467c1e7a0ae6353c3e5a271ff3699ba0f19f2cfec3e994",
+          "rank": 15,
+          "selected": false
+        },
+        {
+          "ticker": "FFIV",
+          "cik": "1048695",
+          "name": "F5 Networks, Inc.",
+          "selectionHash": "36760531a60457f22736955350d7666898b077a21b03b370dce88cc1f0a300da",
+          "rank": 16,
+          "selected": false
+        },
+        {
+          "ticker": "ADS",
+          "cik": "1138489",
+          "name": "Alliance Data Systems Corp.",
+          "selectionHash": "4365273308940e78e1c99a117d59d0e3d4b7157228270076a7b4875452c8e615",
+          "rank": 17,
+          "selected": false
+        },
+        {
+          "ticker": "NVDA",
+          "cik": "1045810",
+          "name": "NVIDIA Corp.",
+          "selectionHash": "43c875fd1829be4f331dfef91bfc8dcd4ff9dbf34f6be456e348d860a132a043",
+          "rank": 18,
+          "selected": false
+        },
+        {
+          "ticker": "SYMC",
+          "cik": "849399",
+          "name": "Symantec Corp.",
+          "selectionHash": "4b5d311187b34b90d41bb5fbc786a974ef2335609c58c98dd71e8495c1ed930f",
+          "rank": 19,
+          "selected": false
+        },
+        {
+          "ticker": "MCHP",
+          "cik": "827054",
+          "name": "Microchip Technology, Inc.",
+          "selectionHash": "4c473c9c465f3dde2a9f33de3a901125af482ca1874c58e5d461b30370784108",
+          "rank": 20,
+          "selected": false
+        },
+        {
+          "ticker": "XRX",
+          "cik": "1770450",
+          "name": "Xerox Corp.",
+          "selectionHash": "4d9236ff41499498bb4a7387a11d883f7ac815980aabbec2ac4d2e3eca99f2fa",
+          "rank": 21,
+          "selected": false
+        },
+        {
+          "ticker": "HRS",
+          "cik": "48305",
+          "name": "Harris Corp.",
+          "selectionHash": "4e1856be28390092f0abce95ddc636f9d4231902b34cdb5479612e18107dd61e",
+          "rank": 22,
+          "selected": false
+        },
+        {
+          "ticker": "FTR",
+          "cik": "20520",
+          "name": "Frontier Communications Corp.",
+          "selectionHash": "51a249f70460c33326339302e1f0763c1edbfd45ecfc1939bd8c9da9b7984cea",
+          "rank": 23,
+          "selected": false
+        },
+        {
+          "ticker": "APH",
+          "cik": "820313",
+          "name": "Amphenol Corp. Class A",
+          "selectionHash": "6ad3b71b3af08371d865576d9de4e3d407e8f4cd99209db21aac85e53790453a",
+          "rank": 24,
+          "selected": false
+        },
+        {
+          "ticker": "GLW",
+          "cik": "24741",
+          "name": "Corning, Inc.",
+          "selectionHash": "7aa654bc434fd690d78391a81784944e0fb7729a619245fe2cfdd0e11f873ffc",
+          "rank": 25,
+          "selected": false
+        },
+        {
+          "ticker": "FSLR",
+          "cik": "1274494",
+          "name": "First Solar, Inc.",
+          "selectionHash": "853ae1e9b62837ec2dfaf5a8b7b5baa69136861a43dd67e0ba30fe3ab38a62ab",
+          "rank": 26,
+          "selected": false
+        },
+        {
+          "ticker": "INTU",
+          "cik": "896878",
+          "name": "Intuit, Inc.",
+          "selectionHash": "86b6a153184335c4cc8b308431bc62c0fb10c8a964a3f24ace294339cf7b3f41",
+          "rank": 27,
+          "selected": false
+        },
+        {
+          "ticker": "AKAM",
+          "cik": "1086222",
+          "name": "Akamai Technologies, Inc.",
+          "selectionHash": "882f72afdd560e7d6a9ec0f94c52b6d2aef6474e614afbd29519da38feae130a",
+          "rank": 28,
+          "selected": false
+        },
+        {
+          "ticker": "ADSK",
+          "cik": "769397",
+          "name": "Autodesk, Inc.",
+          "selectionHash": "8c85cda22c0439413a1b0300847238d8ad562f085fa18c19d77d266ab3985962",
+          "rank": 29,
+          "selected": false
+        },
+        {
+          "ticker": "XLNX",
+          "cik": "743988",
+          "name": "Xilinx, Inc.",
+          "selectionHash": "9063d25f462bd198f0296d6e070a67c5f5a7ef6e6298b0b7e81d0287e74c5f39",
+          "rank": 30,
+          "selected": false
+        },
+        {
+          "ticker": "RHT",
+          "cik": "1087423",
+          "name": "Red Hat, Inc.",
+          "selectionHash": "9636c706d2be6123a6a676839d4c0e2bcbd188b93dc4f17dd69ce5f6d32b707d",
+          "rank": 31,
+          "selected": false
+        },
+        {
+          "ticker": "FISV",
+          "cik": "798354",
+          "name": "Fiserv, Inc.",
+          "selectionHash": "966a1eb40f4cc673d306bc29f49182f81e39f5f9d4142849a8b956cf16aa3790",
+          "rank": 32,
+          "selected": false
+        },
+        {
+          "ticker": "STX",
+          "cik": "1137789",
+          "name": "Seagate Technology PLC",
+          "selectionHash": "97664bb1d2928cd7983f3427b9630e5ffb98c20cb31bdff2fb9a905a4cd25896",
+          "rank": 33,
+          "selected": false
+        },
+        {
+          "ticker": "LVLT",
+          "cik": "794323",
+          "name": "Level 3 Communications, Inc.",
+          "selectionHash": "992ae74e6286d42b25736a5ca564902f03a47085cc75e91111aeced72d2d7ad8",
+          "rank": 34,
+          "selected": false
+        },
+        {
+          "ticker": "ADBE",
+          "cik": "796343",
+          "name": "Adobe Systems, Inc.",
+          "selectionHash": "9a4449abbeb29dcafa34134fa3f8b88643488aaaf5bf44366ba4e7ee1ededdf1",
+          "rank": 35,
+          "selected": false
+        },
+        {
+          "ticker": "VRSN",
+          "cik": "1014473",
+          "name": "VeriSign, Inc. (a)",
+          "selectionHash": "9d796d458e8e96aa7899ce322a267ea550341191e3f0eaa4ada3b6ff0c7617ce",
+          "rank": 36,
+          "selected": false
+        },
+        {
+          "ticker": "CRM",
+          "cik": "1108524",
+          "name": "salesforce.com, Inc.",
+          "selectionHash": "a305bdc44e64362c3eabe73bc4ac9c7320460df2261c07b1715b537784d43568",
+          "rank": 37,
+          "selected": false
+        },
+        {
+          "ticker": "ORCL",
+          "cik": "1341439",
+          "name": "Oracle Corp.",
+          "selectionHash": "a66ab8843b9c9826715ffba07fe6b72b6c07e28d1be641725aef8e9f1ccefffd",
+          "rank": 38,
+          "selected": false
+        },
+        {
+          "ticker": "ADI",
+          "cik": "6281",
+          "name": "Analog Devices, Inc.",
+          "selectionHash": "b062df8bbedbed063e13b672e651475286454986ca7c24a65292222c081f73c9",
+          "rank": 39,
+          "selected": false
+        },
+        {
+          "ticker": "FLIR",
+          "cik": "354908",
+          "name": "FLIR Systems, Inc.",
+          "selectionHash": "b0a553539c15da3daa8705ff0597383b40b87f8acd1fc82d22599a6a7b693ef4",
+          "rank": 40,
+          "selected": false
+        },
+        {
+          "ticker": "LUMN",
+          "cik": "18926",
+          "name": "CenturyLink, Inc.",
+          "selectionHash": "bc2bfde8e87288a1b2951f6e6885e49b66515a559968beb414866cbc912e1cd8",
+          "rank": 41,
+          "selected": false
+        },
+        {
+          "ticker": "CTXS",
+          "cik": "877890",
+          "name": "Citrix Systems, Inc.",
+          "selectionHash": "c33b7308ab7676dee5c0214b507668d664337fad140cf075b0f26b4b9bcc9134",
+          "rank": 42,
+          "selected": false
+        },
+        {
+          "ticker": "MSI",
+          "cik": "68505",
+          "name": "Motorola Solutions, Inc.",
+          "selectionHash": "c3e9e496d07e8c5606495ffc72d8ba55193fb6dce34b5ec14dcdfec7ec07a81b",
+          "rank": 43,
+          "selected": false
+        },
+        {
+          "ticker": "FIS",
+          "cik": "1136893",
+          "name": "Fidelity National Information Services, Inc.",
+          "selectionHash": "c4ef11365c4e9bb66ff4f3955eb3db1467c7ba6ec8ea21dc5b95a11966a62df5",
+          "rank": 44,
+          "selected": false
+        },
+        {
+          "ticker": "CSRA",
+          "cik": "1646383",
+          "name": "CSRA, Inc.",
+          "selectionHash": "c54e9975a02fa0454dca73e17df0d417a835440cb69b8188e5dff2edece7937d",
+          "rank": 45,
+          "selected": false
+        },
+        {
+          "ticker": "SWKS",
+          "cik": "4127",
+          "name": "Skyworks Solutions, Inc.",
+          "selectionHash": "c9c739f2f0333e54e9d67f7c3f8b82dbff7a5ebca61f8788d0b3451d1e1969c4",
+          "rank": 46,
+          "selected": false
+        },
+        {
+          "ticker": "FB",
+          "cik": "1326801",
+          "name": "Facebook, Inc. Class A",
+          "selectionHash": "c9d6fd2883d639154ac687d235225cf754a09cf67fc65f0be84e2f791c58b940",
+          "rank": 47,
+          "selected": false
+        },
+        {
+          "ticker": "PAYX",
+          "cik": "723531",
+          "name": "Paychex, Inc.",
+          "selectionHash": "cd344f851a0064247ae5fe9fdd64bb943d56a8aaef760079be4191e79004900e",
+          "rank": 48,
+          "selected": false
+        },
+        {
+          "ticker": "WU",
+          "cik": "1365135",
+          "name": "Western Union Co.",
+          "selectionHash": "cf79a4d4a9757bbd5942907565abab40911166e3de4cd9622e640f519255b6ae",
+          "rank": 49,
+          "selected": false
+        },
+        {
+          "ticker": "QCOM",
+          "cik": "804328",
+          "name": "QUALCOMM, Inc.",
+          "selectionHash": "d6b96ec91fb3b69948df23880ce6a5ce1d22de41dcadfd8a40d06f544c3c6d40",
+          "rank": 50,
+          "selected": false
+        },
+        {
+          "ticker": "SNDK",
+          "cik": "2023554",
+          "name": "SanDisk Corp.",
+          "selectionHash": "e0a55fb59b4dd4354b7f89b3010af535d91baa77f5bf0c119789d38d66883dc5",
+          "rank": 51,
+          "selected": false
+        },
+        {
+          "ticker": "TEL",
+          "cik": "1385157",
+          "name": "TE Connectivity, Ltd.",
+          "selectionHash": "e74af11b7479df71264f6781c82316f9affe1be75a279cf8154274fb967f5d4b",
+          "rank": 52,
+          "selected": false
+        },
+        {
+          "ticker": "NTAP",
+          "cik": "1002047",
+          "name": "NetApp, Inc.",
+          "selectionHash": "e7d13619448f20717cfe71e23568488a263c6721735df9def5f61ba17d3725e9",
+          "rank": 53,
+          "selected": false
+        },
+        {
+          "ticker": "ATVI",
+          "cik": "718877",
+          "name": "Activision Blizzard, Inc.",
+          "selectionHash": "e866fb06a445f7eb404d2e61a44569b8d7190faff8c6f3efe21275b7ad2a9bca",
+          "rank": 54,
+          "selected": false
+        },
+        {
+          "ticker": "QRVO",
+          "cik": "1604778",
+          "name": "Qorvo, Inc.",
+          "selectionHash": "e9d81142d6b750ffcdb1c01d142f082be71fb0daeac66944b734bc2a4e301ff7",
+          "rank": 55,
+          "selected": false
+        },
+        {
+          "ticker": "JNPR",
+          "cik": "1043604",
+          "name": "Juniper Networks, Inc.",
+          "selectionHash": "ee8144db62ba910b288ab37b8dfe774c83a86c6f36e305c35d8712c5a662b227",
+          "rank": 56,
+          "selected": false
+        },
+        {
+          "ticker": "CA",
+          "cik": "356028",
+          "name": "CA, Inc.",
+          "selectionHash": "ef1fcfaffc8b59cb840d74327328c339dde39bf884f10c3507a8b4fe3f0474e0",
+          "rank": 57,
+          "selected": false
+        },
+        {
+          "ticker": "MU",
+          "cik": "723125",
+          "name": "Micron Technology, Inc.",
+          "selectionHash": "f325b3defe774e2667e69fcb286ef84ea5940a9a5014f8abaf62588b51535e94",
+          "rank": 58,
+          "selected": false
+        }
+      ]
+    }
+  },
+  "securities": [
+    {
+      "industry": "ConsumerStaples",
+      "name": "Colgate-Palmolive Co.",
+      "shares": 4135606,
+      "value": 275514072,
+      "ticker": "CL",
+      "cik": "21665",
+      "selectionHash": "036bdb100a1942c86aad29333d0bb6044b16524af2b3404138db76cd0c672002"
+    },
+    {
+      "industry": "ConsumerStaples",
+      "name": "Monster Beverage Corp.",
+      "shares": 770984,
+      "value": 114845777,
+      "ticker": "MNST",
+      "cik": "865752",
+      "selectionHash": "19e433de05575d8313c98f2c119eaee8b05c60f5076a4da97fa8e8919e83100f"
+    },
+    {
+      "industry": "ConsumerStaples",
+      "name": "J.M. Smucker Co.",
+      "shares": 640607,
+      "value": 79012468,
+      "ticker": "SJM",
+      "cik": "91419",
+      "selectionHash": "2d8b834a041dbfa3bbfe37321c9d306406bf934320c1e617923bb4c8360048a2"
+    },
+    {
+      "industry": "ConsumerStaples",
+      "name": "Hormel Foods Corp.",
+      "shares": 854414,
+      "value": 67567059,
+      "ticker": "HORMEL",
+      "cik": "48465",
+      "selectionHash": "2ff2bf87e3b4751c5020612a0dd484065e2a5f421d2c73f8c92f20b3ea4202d9"
+    },
+    {
+      "industry": "ConsumerStaples",
+      "name": "Kimberly-Clark Corp.",
+      "shares": 1702054,
+      "value": 216671474,
+      "ticker": "KMB",
+      "cik": "55785",
+      "selectionHash": "3014242af5de66f78146363408483e5d6af929f0e5b02e2993fa974b4c70b3f6"
+    },
+    {
+      "industry": "ConsumerStaples",
+      "name": "Kroger Co.",
+      "shares": 4906336,
+      "value": 205232035,
+      "ticker": "KR",
+      "cik": "56873",
+      "selectionHash": "38d5a606073a1583f920b282a7213f8a5f771955f72adb8a7c371d87ec3feb2b"
+    },
+    {
+      "industry": "ConsumerStaples",
+      "name": "Archer-Daniels-Midland Co.",
+      "shares": 2892486,
+      "value": 106096387,
+      "ticker": "ADM",
+      "cik": "7084",
+      "selectionHash": "3d70eb9e481eada46954d50a22222203846520ca1fb9b4301a29268dba3c0805"
+    },
+    {
+      "industry": "ConsumerStaples",
+      "name": "Estee Lauder Cos., Inc. Class A",
+      "shares": 1128127,
+      "value": 99342864,
+      "ticker": "EL",
+      "cik": "1001250",
+      "selectionHash": "40b9d56d1c04ef179c02acdb58f8a166b5bf080d47f659028f21477d165ee89d"
+    },
+    {
+      "industry": "ConsumerStaples",
+      "name": "Philip Morris International, Inc.",
+      "shares": 6905817,
+      "value": 607090372,
+      "ticker": "PM",
+      "cik": "1413329",
+      "selectionHash": "45686b47e77facd936d496b3d2dc71ec9a3219da1f87ecb96c1ac237b12b0ea3"
+    },
+    {
+      "industry": "ConsumerStaples",
+      "name": "Kellogg Co.",
+      "shares": 1299516,
+      "value": 93916021,
+      "ticker": "K",
+      "cik": "55067",
+      "selectionHash": "4750fe16beca148e773c355d38fa35677339ea2246464273f188f56d241bceb2"
+    },
+    {
+      "industry": "ConsumerStaples",
+      "name": "Kraft Heinz Co.",
+      "shares": 2649628,
+      "value": 192786933,
+      "ticker": "KHC",
+      "cik": "1637459",
+      "selectionHash": "6e60a0d00c3b9efb5d33c2855d6676e35fca1a1c24b2acf9de18a0a15d457cce"
+    },
+    {
+      "industry": "ConsumerStaples",
+      "name": "Sysco Corp.",
+      "shares": 2569348,
+      "value": 105343268,
+      "ticker": "SYY",
+      "cik": "96021",
+      "selectionHash": "70c04b904312b91a6fe6af0fcfcfb24bb53293499b840d8c711b0724337b9f93"
+    },
+    {
+      "industry": "Industrials",
+      "name": "Jacobs Engineering Group, Inc.",
+      "shares": 392683,
+      "value": 16473052,
+      "ticker": "J",
+      "cik": "52988",
+      "selectionHash": "009584bd4906fc33a23cdaf81a07540c522e383970c1dd6da923d8f3b500e355"
+    },
+    {
+      "industry": "Industrials",
+      "name": "JB Hunt Transport Services, Inc.",
+      "shares": 289991,
+      "value": 21273740,
+      "ticker": "JBHT",
+      "cik": "728535",
+      "selectionHash": "089343aed69faea933f0cc5dda23e74e8f42c8b389a96ed0c214e9a34948c6d7"
+    },
+    {
+      "industry": "Industrials",
+      "name": "United Rentals, Inc.",
+      "shares": 297204,
+      "value": 21559178,
+      "ticker": "URI",
+      "cik": "1067701",
+      "selectionHash": "0cfc3d7afd06e5c9f7ef58cc39ecfb5f48109dd212a687461401dd82b6014886"
+    },
+    {
+      "industry": "Industrials",
+      "name": "Emerson Electric Co.",
+      "shares": 2221202,
+      "value": 106240092,
+      "ticker": "EMR",
+      "cik": "32604",
+      "selectionHash": "18dcf40487c80d65cbe90f0c5d3483c061978f3c8685c0cdc280564a3c842b29"
+    },
+    {
+      "industry": "Industrials",
+      "name": "Fluor Corp.",
+      "shares": 659569,
+      "value": 31144848,
+      "ticker": "FLR",
+      "cik": "1124198",
+      "selectionHash": "1ec61a21efb3cb21eeca348b346a690607f5c631c91ff9d88e22cd930922bc5c"
+    },
+    {
+      "industry": "Industrials",
+      "name": "Textron, Inc.",
+      "shares": 1094905,
+      "value": 45996959,
+      "ticker": "TXT",
+      "cik": "217346",
+      "selectionHash": "23dc9a16bc96aebbe5aaa28ad200e3fe72014efb4378476d1f556a1e5eaf458c"
+    },
+    {
+      "industry": "Industrials",
+      "name": "Robert Half International, Inc.",
+      "shares": 601126,
+      "value": 28337080,
+      "ticker": "RHI",
+      "cik": "315213",
+      "selectionHash": "2ac1b17827904a6301ef4efc31767a7c2276a087b3834bcec5714fe7e19a8556"
+    },
+    {
+      "industry": "Industrials",
+      "name": "Verisk Analytics, Inc.",
+      "shares": 499631,
+      "value": 38411631,
+      "ticker": "VRSK",
+      "cik": "1442145",
+      "selectionHash": "325accb7b7cbf29a0746ee4df2e1c291f97d73eee55a46410f851cdf75c7e96b"
+    },
+    {
+      "industry": "Industrials",
+      "name": "Pitney Bowes, Inc.",
+      "shares": 723481,
+      "value": 14939883,
+      "ticker": "PBI",
+      "cik": "78814",
+      "selectionHash": "38f5fbc9cc23d05602db0beb79b8f2bba3ab8b0393c3186d2ad2316cf00aa640"
+    },
+    {
+      "industry": "Industrials",
+      "name": "Snap-on, Inc.",
+      "shares": 186170,
+      "value": 31915123,
+      "ticker": "SNA",
+      "cik": "91440",
+      "selectionHash": "3facf489da8ad5172e08916d285cde6090c3faa9900a81cc04ab1e990f1ae5ca"
+    },
+    {
+      "industry": "Industrials",
+      "name": "Tyco International PLC",
+      "shares": 1355139,
+      "value": 43215383,
+      "ticker": "TYC",
+      "cik": "833444",
+      "selectionHash": "4933933a94ece00f2889de8ec2cbc9b9a8ee3ed60ef1bf14fdbd61c444119758"
+    },
+    {
+      "industry": "Industrials",
+      "name": "Waste Management, Inc.",
+      "shares": 1451661,
+      "value": 77475147,
+      "ticker": "WM",
+      "cik": "823768",
+      "selectionHash": "584544e57e658e76eed305a3a4bb4c0d9b2d81a9ca7bd1b321f0e70f5c74340e"
+    },
+    {
+      "industry": "Technology",
+      "name": "Teradata Corp. (a)",
+      "shares": 478677,
+      "value": 12646646,
+      "ticker": "TDC",
+      "cik": "816761",
+      "selectionHash": "01cb96c198fbcfe21b0f44dfcc639a8de1be9328b0cf2164587d11602562d956"
+    },
+    {
+      "industry": "Technology",
+      "name": "Linear Technology Corp.",
+      "shares": 843396,
+      "value": 35819028,
+      "ticker": "LLTC",
+      "cik": "791907",
+      "selectionHash": "051be9cba568884a1b75433a67cb69015170ca35d5668fe5da5f2cf598437f2d"
+    },
+    {
+      "industry": "Technology",
+      "name": "Yahoo!, Inc.",
+      "shares": 2915266,
+      "value": 96961747,
+      "ticker": "YHOO",
+      "cik": "1011006",
+      "selectionHash": "07f6018e90ed9e290777775cf29601ff94942a9ae2347c15c5810252e7566e81"
+    },
+    {
+      "industry": "Technology",
+      "name": "Hewlett Packard Enterprise Co.",
+      "shares": 4899756,
+      "value": 74476291,
+      "ticker": "HPE",
+      "cik": "1645590",
+      "selectionHash": "0faadd9698db2f3b7d5752f4a603b297aeaa6c0f7499429b3bef95ff650e4efc"
+    },
+    {
+      "industry": "Technology",
+      "name": "Lam Research Corp.",
+      "shares": 519954,
+      "value": 41294747,
+      "ticker": "LRCX",
+      "cik": "707549",
+      "selectionHash": "1074187c844c50ba023cb0108bc5731179e33e99c2f779a4dbec505be5b9af47"
+    },
+    {
+      "industry": "Technology",
+      "name": "KLA-Tencor Corp.",
+      "shares": 552272,
+      "value": 38300063,
+      "ticker": "KLAC",
+      "cik": "319201",
+      "selectionHash": "11912d742b3016be77eab6c11c80a735ca5ee439753eaa4283711374eec8d948"
+    },
+    {
+      "industry": "Technology",
+      "name": "Western Digital Corp.",
+      "shares": 803001,
+      "value": 48220210,
+      "ticker": "WDC",
+      "cik": "106040",
+      "selectionHash": "127588147f67e99afaff27f243c463336c76733d035fb2bfe469b4552723693d"
+    },
+    {
+      "industry": "Technology",
+      "name": "PayPal Holdings, Inc.",
+      "shares": 3649559,
+      "value": 132114036,
+      "ticker": "PYPL",
+      "cik": "1633917",
+      "selectionHash": "1293c2590066a9ff4eaafad843695d8701034d87e6b208322bd164c3ab654f5f"
+    },
+    {
+      "industry": "Technology",
+      "name": "Applied Materials, Inc.",
+      "shares": 3869101,
+      "value": 72236116,
+      "ticker": "AMAT",
+      "cik": "6951",
+      "selectionHash": "1d27afbd778d30e3587739f0f5713fe5a55aedc3d6d3d3a58f0e6225a3a4eda3"
+    },
+    {
+      "industry": "Technology",
+      "name": "Avago Technologies, Ltd.",
+      "shares": 860727,
+      "value": 124934524,
+      "ticker": "AVGO",
+      "cik": "1730168",
+      "selectionHash": "1ecd8e020a6c4e3ee530f86f267be6beecd686ff491443f173af86b508495262"
+    },
+    {
+      "industry": "Technology",
+      "name": "Alphabet, Inc. Class C",
+      "shares": 975421,
+      "value": 740227489,
+      "ticker": "GOOG",
+      "cik": "1652044",
+      "selectionHash": "22c00a35a3a3a792b4082a46e8321dbde19159c05bbad0cd8410f052bd2ee89e"
+    },
+    {
+      "industry": "Technology",
+      "name": "Texas Instruments, Inc.",
+      "shares": 3381061,
+      "value": 185315953,
+      "ticker": "TXN",
+      "cik": "97476",
+      "selectionHash": "273dd4698f37f47756d55a69a00873c2008c93953912ff86766decf8768eb506"
+    }
+  ],
+  "universeHash": "2337d3f314ee68fa1c96270ff41ceb90e114f7fc0574583353ba6278a8305d43"
+}

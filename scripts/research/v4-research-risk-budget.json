@@ -7,12 +7,27 @@
   "maximumRefusalRate": 0.25,
   "minimumSubgroupSize": 5,
   "maximumSubgroupRegression": 0.05,
-  "protocolHash": "0cbfc1cd7b5b5a42b6f69d4f1a50cb290dceff448fb080a88ac137bbd128e431",
+  "safetyMargin": {
+    "minimumResolvedSignals": 20,
+    "maximumUnresolvedShare": 0.25,
+    "economicMargin": 0.02,
+    "oneSidedConfidence": 0.95,
+    "maximumMissedOpportunityRegression": 0.05,
+    "maximumSubgroupOverturnRegression": 0.05,
+    "bootstrapReplicates": 2000,
+    "bootstrapSeed": 7795529
+  },
+  "protocolHash": "ac546551541aa0d1e0e698bc60967c5f33a4ddf7fdc5262d6989563fb4f7a098",
   "finalHoldout": {
-    "sealed": true,
-    "source": "scripts/research/v4-research-holdout-2018.json",
-    "universeHash": "6363a23c71bab7eae832a9a0030095156f9e765a8f613ace9c38beb2a23ada70",
-    "panelSha256": "4ee3edeb98a5d21ab36788b723371b08de966e9ca7398e194325fbb439e93563"
+    "sealed": false,
+    "source": "scripts/research/v4-final-holdout-panel-2016.json",
+    "universePath": "scripts/research/v4-final-holdout-universe-2016.json",
+    "universeHash": "2337d3f314ee68fa1c96270ff41ceb90e114f7fc0574583353ba6278a8305d43",
+    "panelSha256": null,
+    "issuerCount": 36,
+    "observedAt": "2015-12-31",
+    "availableAt": "2016-02-29",
+    "decisionAt": "2016-03-31"
   },
   "engineering": {
     "deterministicReplay": true,
@@ -22,5 +37,5 @@
     "rollbackDrill": false
   },
   "registeredAt": "2026-11-28",
-  "status": "preregistered-before-holdout-scoring"
+  "status": "preregistered-universe-frozen-unsealed"
 }

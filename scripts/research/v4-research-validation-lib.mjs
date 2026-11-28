@@ -1,8 +1,8 @@
 import { annualEvidence, fitAccrualPersistence, fitCashWeight, median, V4_RESEARCH_POLICY, winklerScore } from '../../src/lib/valuationV4Research.js'
 import { canonicalV4ResearchPanelHash, validateV4ResearchPanel } from './v4-research-data-contract.mjs'
-import { V4_RESEARCH_PROTOCOL, V4_RESEARCH_REASON_CODES, v4ResearchProtocolHash } from './v4-research-protocol.mjs'
+import { V4_RESEARCH_PROTOCOL, V4_RESEARCH_REASON_CODES, v4ResearchPromotionBlockers, v4ResearchProtocolHash } from './v4-research-protocol.mjs'
 
-export const V4_RESEARCH_ARTIFACT_SCHEMA_VERSION = 1
+export const V4_RESEARCH_ARTIFACT_SCHEMA_VERSION = 2
 
 const finite = (value) => Number.isFinite(Number(value)) && value !== null && value !== undefined && value !== ''
 const SHA256 = /^[a-f0-9]{64}$/
@@ -10,6 +10,22 @@ const round4 = (value) => finite(value) ? Math.round(Number(value) * 10000) / 10
 const mean = (values) => values.length ? values.reduce((sum, value) => sum + value, 0) / values.length : null
 const datePart = (value) => typeof value === 'string' ? value.slice(0, 10) : null
 const candidateKeys = Object.freeze(['v3', 'zeroGrowthEarnings', 'zeroGrowthCash', 'symmetricBlend', 'accrualQuality'])
+
+function holdoutIndependence (development, holdout, developmentCompanies = development, holdoutCompanies = holdout) {
+  const developmentIssuers = new Set(developmentCompanies.map((row) => String(row.cik ?? row.issuer)))
+  const holdoutIssuers = new Set(holdoutCompanies.map((row) => String(row.cik ?? row.issuer)))
+  const overlappingIssuers = [...holdoutIssuers].filter((issuer) => developmentIssuers.has(issuer)).sort()
+  const developmentDates = development.map((row) => datePart(row.decisionAt)).filter(Boolean).sort()
+  const holdoutDates = holdout.map((row) => datePart(row.decisionAt)).filter(Boolean).sort()
+  const disjointDecisionPeriods = Boolean(developmentDates.length && holdoutDates.length && holdoutDates[0] > developmentDates.at(-1))
+  return {
+    independent: overlappingIssuers.length === 0 && disjointDecisionPeriods,
+    overlappingIssuers,
+    disjointDecisionPeriods,
+    developmentDecisionRange: developmentDates.length ? [developmentDates[0], developmentDates.at(-1)] : null,
+    holdoutDecisionRange: holdoutDates.length ? [holdoutDates[0], holdoutDates.at(-1)] : null,
+  }
+}
 
 function quantile (values, probability) {
   const rows = values.filter(finite).sort((left, right) => left - right)
@@ -78,17 +94,20 @@ export function buildV4ResearchTrainingRows (panel) {
         skipped.push({ cik: company.cik, fy: bases[index].fy, reason: 'V4_RESEARCH_INPUT_MISSING' })
         continue
       }
-      const availability = [
-        ...history.map((row) => row.availableAt),
-        ...history.map((row) => eps.get(Number(row.fy))?.availableAt),
-        ...history.map((row) => revenue.get(Number(row.fy))?.availableAt),
-      ].filter((value) => typeof value === 'string' && !Number.isNaN(Date.parse(value)))
-      const decisionAt = availability.sort().at(-1)
-      if (typeof decisionAt !== 'string' || Number.isNaN(Date.parse(decisionAt)) || datePart(actualRow.availableAt) <= datePart(decisionAt)) {
+      const v3Forecast = (company.v3Forecasts ?? []).find((row) => Number(row.fy) === Number(bases[index].fy))
+      const decisionAt = v3Forecast?.decisionAt ?? null
+      const inputRows = [...history, ...history.map((base) => eps.get(Number(base.fy))), ...history.map((base) => revenue.get(Number(base.fy)))].filter(Boolean)
+      const membership = v3Forecast?.membershipEvidence
+      const membershipDates = (value) => typeof datePart(value?.observedAt) === 'string' && typeof datePart(value?.availableAt) === 'string'
+      const decisionValid = typeof decisionAt === 'string' && !Number.isNaN(Date.parse(decisionAt))
+        && inputRows.every((row) => datePart(row.availableAt) <= datePart(decisionAt) && datePart(row.periodEnd) <= datePart(decisionAt))
+        && inputRows.every((row) => membershipDates(row.membershipEvidence) && datePart(row.membershipEvidence.observedAt) <= datePart(decisionAt) && datePart(row.membershipEvidence.availableAt) <= datePart(decisionAt))
+        && membershipDates(membership) && datePart(membership.observedAt) <= datePart(decisionAt) && datePart(membership.availableAt) <= datePart(decisionAt)
+      if (!decisionValid || datePart(actualRow.availableAt) <= datePart(decisionAt)) {
         skipped.push({ cik: company.cik, fy: bases[index].fy, reason: 'V4_RESEARCH_FACT_NOT_PIT' })
         continue
       }
-      const v3Forecast = (company.v3Forecasts ?? []).find((row) => Number(row.fy) === Number(bases[index].fy))
+      const v3 = v3Forecast.status === 'ok' && finite(v3Forecast.cashProxy) ? round4(v3Forecast.cashProxy) : null
       rows.push({
         issuer: String(company.cik),
         ticker: company.ticker,
@@ -102,13 +121,46 @@ export function buildV4ResearchTrainingRows (panel) {
         cash: evidence.cashBase,
         accrual: evidence.features.accrualMedian,
         actual: round4(actual),
-        v3: finite(v3Forecast?.value) ? round4(v3Forecast.value) : null,
+        v3,
+        v3CashProxyMethod: v3Forecast.cashProxyMethod ?? null,
+        v3Status: v3Forecast.status,
+        v3Reasons: v3Forecast.reasons,
+        v3Warnings: v3Forecast.warnings,
+        v3FairValue: v3Forecast.value,
+        v3Band: v3Forecast.band,
+        quote: v3Forecast.quote ?? null,
+        marginAssessable: v3Forecast.marginAssessable === true,
+        rate: v3Forecast.rate ?? null,
         features: evidence.features,
       })
     }
   }
   rows.sort((left, right) => left.decisionAt.localeCompare(right.decisionAt) || left.issuer.localeCompare(right.issuer))
-  return { rows, skipped }
+  const forecasts = panel.companies.flatMap((company) => (company.v3Forecasts ?? []).map((row) => ({ cik: company.cik, ticker: company.ticker, ...row })))
+  const published = forecasts.filter((row) => row.status === 'ok')
+  const refused = forecasts.filter((row) => row.status !== 'ok')
+  const quoteMissing = published.filter((row) => !row.quote)
+  const fallbacks = forecasts.filter((row) => !row.rate)
+  const warningRows = forecasts.filter((row) => row.warnings?.length)
+  const cashRowsWithoutQuote = rows.filter((row) => !row.quote)
+  const coverage = {
+    forecasts: forecasts.length,
+    published: published.length,
+    publicationRate: round4(published.length / forecasts.length),
+    pairedCashRows: rows.filter((row) => finite(row.v3)).length,
+    cashRows: rows.length,
+    refused: refused.length,
+    refusals: refused.map((row) => ({ cik: row.cik, ticker: row.ticker, fy: row.fy, decisionAt: row.decisionAt, reasons: row.reasons })),
+    quoteMissing: quoteMissing.length,
+    quoteMissingRows: quoteMissing.map((row) => ({ cik: row.cik, ticker: row.ticker, fy: row.fy, decisionAt: row.decisionAt })),
+    cashRowsWithoutQuote: cashRowsWithoutQuote.length,
+    marginAssessable: published.filter((row) => row.marginAssessable).length,
+    fallbacks: fallbacks.length,
+    fallbackRows: fallbacks.map((row) => ({ cik: row.cik, ticker: row.ticker, fy: row.fy, decisionAt: row.decisionAt, reason: 'DGS10_MISSING' })),
+    warnings: warningRows.length,
+    warningRows: warningRows.map((row) => ({ cik: row.cik, ticker: row.ticker, fy: row.fy, decisionAt: row.decisionAt, warnings: row.warnings })),
+  }
+  return { rows, skipped, coverage }
 }
 
 function fittedWeights (training) {
@@ -161,6 +213,15 @@ export function fitPredictions (training, test) {
       targetFy: row.targetFy,
       split: row.split,
       actual: row.actual,
+      v3Status: row.v3Status ?? null,
+      v3CashProxyMethod: row.v3CashProxyMethod ?? null,
+      v3Reasons: row.v3Reasons ?? [],
+      v3Warnings: row.v3Warnings ?? [],
+      v3FairValue: row.v3FairValue ?? null,
+      v3Band: row.v3Band ?? null,
+      quote: row.quote ?? null,
+      marginAssessable: row.marginAssessable === true,
+      rate: row.rate ?? null,
       predictions: Object.fromEntries(candidateKeys.map((key) => [key, round4(predictionFor(row, key, weights))])),
       intervals: Object.fromEntries(candidateKeys.map((key) => [key, intervalFor(row, key, weights, residuals)])),
     })),
@@ -248,7 +309,7 @@ function metrics (rows) {
 }
 
 export function summarizePredictions (predictions) {
-  const scored = scoredCandidates(predictions)
+  const scored = scoredCandidates(predictions.filter((row) => finite(row.predictions?.v3)))
   return Object.fromEntries(candidateKeys.map((candidate) => [candidate, metrics(scored.filter((row) => row.candidate === candidate))]))
 }
 
@@ -293,6 +354,14 @@ export function validateV4ResearchRiskBudget (budget) {
   for (const key of ['economicMargin', 'maximumP90Regression', 'intervalNonInferiorityMargin', 'coverageTolerance', 'maximumRefusalRate', 'minimumSubgroupSize', 'maximumSubgroupRegression']) {
     if (!finite(budget[key])) issues.push('V4_RESEARCH_RISK_BUDGET_MISSING')
   }
+  const safety = V4_RESEARCH_PROTOCOL.gates.risk.safetyMargin
+  for (const key of ['minimumResolvedSignals', 'maximumUnresolvedShare', 'economicMargin', 'oneSidedConfidence', 'maximumMissedOpportunityRegression', 'maximumSubgroupOverturnRegression', 'bootstrapReplicates', 'bootstrapSeed']) {
+    if (!finite(budget.safetyMargin?.[key])) issues.push('V4_RESEARCH_RISK_BUDGET_MISSING')
+  }
+  if (finite(budget.safetyMargin?.maximumUnresolvedShare) && !(Number(budget.safetyMargin.maximumUnresolvedShare) >= 0 && Number(budget.safetyMargin.maximumUnresolvedShare) <= 1)) issues.push('V4_RESEARCH_RISK_BUDGET_MISSING')
+  if (finite(budget.safetyMargin?.economicMargin) && !(Number(budget.safetyMargin.economicMargin) > 0)) issues.push('V4_RESEARCH_RISK_BUDGET_MISSING')
+  if (finite(budget.safetyMargin?.oneSidedConfidence) && !(Number(budget.safetyMargin.oneSidedConfidence) > 0.5 && Number(budget.safetyMargin.oneSidedConfidence) < 1)) issues.push('V4_RESEARCH_RISK_BUDGET_MISSING')
+  if (Number.isInteger(Number(budget.safetyMargin?.minimumResolvedSignals)) && Number(budget.safetyMargin.minimumResolvedSignals) < 2) issues.push('V4_RESEARCH_RISK_BUDGET_MISSING')
   if (finite(budget.economicMargin) && !(Number(budget.economicMargin) > 0)) issues.push('V4_RESEARCH_RISK_BUDGET_MISSING')
   if (finite(budget.coverageTolerance) && !(Number(budget.coverageTolerance) > 0)) issues.push('V4_RESEARCH_RISK_BUDGET_MISSING')
   if (finite(budget.maximumRefusalRate) && !(Number(budget.maximumRefusalRate) >= 0 && Number(budget.maximumRefusalRate) <= 1)) issues.push('V4_RESEARCH_RISK_BUDGET_MISSING')
@@ -310,6 +379,9 @@ export function validateV4ResearchRiskBudget (budget) {
   for (const [key, expected] of Object.entries(predeclared)) {
     if (!finite(budget[key]) || Number(budget[key]) !== expected) issues.push('V4_RESEARCH_RISK_BUDGET_MISSING')
   }
+  for (const [key, expected] of Object.entries(safety)) {
+    if (!finite(budget.safetyMargin?.[key]) || Number(budget.safetyMargin[key]) !== expected) issues.push('V4_RESEARCH_RISK_BUDGET_MISSING')
+  }
   const engineering = budget.engineering ?? {}
   if (!['deterministicReplay', 'registeredReasonCodesOnly', 'zeroCriticalFindings', 'independentApproval', 'rollbackDrill'].every((key) => engineering[key] === true)) {
     issues.push('V4_RESEARCH_ENGINEERING_GATE_FAILED')
@@ -322,8 +394,8 @@ export function validateV4ResearchRiskBudget (budget) {
   return [...new Set(issues)]
 }
 
-export function evaluateV4ResearchPromotion ({ predictions, dataContract, riskBudget, holdoutSealed, holdoutScored, universeCount, refusedCount }) {
-  const blockers = []
+export function evaluateV4ResearchPromotion ({ predictions, dataContract, riskBudget, holdoutSealed, holdoutScored, universeCount, refusedCount, protocol = V4_RESEARCH_PROTOCOL }) {
+  const blockers = [...v4ResearchPromotionBlockers(protocol)]
   const checks = {}
   if (!dataContract.valid) blockers.push(...(dataContract.reasons.length ? dataContract.reasons : ['V4_RESEARCH_PIT_UNIVERSE_MISSING']))
   if (!holdoutSealed || !holdoutScored) blockers.push('V4_RESEARCH_HOLDOUT_NOT_SCORED')
@@ -439,8 +511,10 @@ export function buildV4ResearchValidation (panel, { riskBudget = null, holdoutPa
   const development = training.rows.filter((row) => row.split !== 'holdout')
   const holdoutContract = holdoutPanel ? validateV4ResearchPanel(holdoutPanel) : null
   const holdoutPanelHash = holdoutPanel ? canonicalV4ResearchPanelHash(holdoutPanel) : null
-  const holdoutRows = holdoutContract?.valid ? buildV4ResearchTrainingRows(holdoutPanel).rows : []
+  const holdoutTraining = holdoutContract?.valid ? buildV4ResearchTrainingRows(holdoutPanel) : { rows: [], skipped: [], coverage: null }
+  const holdoutRows = holdoutTraining.rows
   const holdoutEvidence = riskBudget?.finalHoldout
+  const independence = holdoutIndependence(development, holdoutRows, panel.companies, holdoutPanel?.companies ?? [])
   const holdoutSealed = Boolean(
     holdoutRows.length
     && holdoutEvidence?.sealed === true
@@ -449,6 +523,7 @@ export function buildV4ResearchValidation (panel, { riskBudget = null, holdoutPa
     && holdoutEvidence.panelSha256 === holdoutPanelHash
     && holdoutPanel?.universeHash !== panel.universeHash
     && datePart(holdoutPanel?.asOf) > datePart(panel.asOf)
+    && independence.independent
   )
   const walk = walkForward(development)
   const holdout = holdoutSealed ? scoreHoldout(development, holdoutRows) : []
@@ -477,8 +552,10 @@ export function buildV4ResearchValidation (panel, { riskBudget = null, holdoutPa
       actualUniverseHash: holdoutPanel?.universeHash ?? null,
       expectedPanelSha256: holdoutEvidence?.panelSha256 ?? null,
       actualPanelSha256: holdoutPanelHash,
+      independence,
     },
-    development: { rows: development.length, skipped: training.skipped, folds: walk.folds },
+    development: { rows: development.length, skipped: training.skipped, coverage: training.coverage, folds: walk.folds },
+    holdoutDiagnostics: { rows: holdoutRows.length, skipped: holdoutTraining.skipped, coverage: holdoutTraining.coverage },
     summary: summarizePredictions(predictions),
     promotion,
     predictions,

@@ -1,27 +1,29 @@
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { canonicalV4ResearchPanelHash, canonicalV4ResearchUniverseHash } from '../../scripts/research/v4-research-data-contract.mjs'
-import { v4ResearchProtocolHash } from '../../scripts/research/v4-research-protocol.mjs'
+import { canonicalV4ResearchPanelHash, canonicalV4ResearchUniverseHash, validateV4ResearchPanel } from '../../scripts/research/v4-research-data-contract.mjs'
+import { v4ResearchProtocolHash, V4_RESEARCH_PROTOCOL } from '../../scripts/research/v4-research-protocol.mjs'
 import {
   buildV4ResearchTrainingRows, buildV4ResearchValidation, clusterBootstrapMeanLowerBound,
-  evaluateV4ResearchPromotion, fitPredictions, validateV4ResearchArtifact, validateV4ResearchRiskBudget, walkForward,
+  evaluateV4ResearchPromotion, fitPredictions, summarizePredictions, validateV4ResearchArtifact, validateV4ResearchRiskBudget, walkForward,
 } from '../../scripts/research/v4-research-validation-lib.mjs'
 
 const asOf = '2015-10-30'
-const securities = [{ cik: 1, ticker: 'TEST', exchange: 'NYSE', startDate: '2010-01-01', endDate: null, selectionReason: 'active', membershipEvidence: { source: 'synthetic', observedAt: '2010-01-01' } }]
+const membershipEvidence = { source: 'synthetic-index', observedAt: '2010-01-01', availableAt: '2010-02-01' }
+const securities = [{ cik: 1, ticker: 'TEST', exchange: 'NYSE', startDate: '2010-01-01', endDate: null, selectionReason: 'active', membershipEvidence }]
 const universeHash = canonicalV4ResearchUniverseHash(securities)
 const universe = {
   asOf, universeHash, universeFrozenAt: `${asOf}T23:59:59Z`, selectionSource: 'synthetic',
   includesDelistings: true, delistingCoverage: { reviewed: true, source: 'synthetic' },
   pointInTimeMembershipEvidence: { source: 'synthetic', snapshotAt: asOf, hash: 'a'.repeat(64) }, securities,
 }
-const fact = (fy, availableAt) => ({ fy, val: 2, periodEnd: `${fy}-12-31`, availableAt, source: 'synthetic' })
+const fact = (fy, availableAt) => ({ fy, val: 2, periodEnd: `${fy}-12-31`, availableAt, decisionAt: '2015-02-01', membershipEvidence, source: 'synthetic' })
 const base = (fy) => ({
   ...fact(fy, `${fy + 1}-02-01`), ocf: 100 + (fy - 2011) * 20, capex: 20, shares: 10,
   depreciation: 10, sbc: 1, operatingIncome: 50, income: 20, openingEquity: 100,
 })
 const observation = (fy) => ({ fy, ocf: 100 + (fy - 2011) * 20, capex: 20, shares: 10, availableAt: `${fy + 1}-02-01`, source: 'synthetic' })
+const forecast = (fy, value) => ({ fy, decisionAt: `${fy + 1}-02-01`, membershipEvidence, policyVersion: 'v3', status: 'ok', value, band: { low: value - 1, high: value + 1 }, cashProxy: value, cashProxyMethod: 'v3-eps-base-times-one-plus-growth', marketInputsSha256: 'a'.repeat(64), reasons: [], warnings: [], price: null, quote: null, marginOfSafety: null, marginAssessable: false, rate: null })
 const company = {
   cik: 1, ticker: 'TEST', industry: 'Technology', entryDate: asOf, entryYear: 2015, status: 'eligible',
   factsSha256: 'b'.repeat(64), lineage: { sourceFactsSha256: 'b'.repeat(64), transformations: ['synthetic'] },
@@ -31,7 +33,7 @@ const company = {
   observations: [2012, 2013, 2014, 2015].map(observation),
   epsObservations: [2012, 2013, 2014, 2015].map((fy) => fact(fy, `${fy + 1}-02-01`)),
   outcomeAudit: [2012, 2013, 2014, 2015].map((fy) => fact(fy, `${fy + 1}-02-01`)),
-  v3Forecasts: [{ fy: 2013, value: 3 }, { fy: 2014, value: 4 }],
+  v3Forecasts: [forecast(2013, 3), forecast(2014, 4)],
 }
 const panel = { asOf, universeHash, universe, companies: [company] }
 
@@ -39,18 +41,46 @@ const riskBudget = {
   minimumPaired: 20, economicMargin: 0.02, maximumP90Regression: 0.05,
   intervalNonInferiorityMargin: 0.05, coverageTolerance: 0.15, maximumRefusalRate: 0.25,
   minimumSubgroupSize: 5, maximumSubgroupRegression: 0.05,
+  safetyMargin: structuredClone(V4_RESEARCH_PROTOCOL.gates.risk.safetyMargin),
   engineering: { deterministicReplay: true, registeredReasonCodesOnly: true, zeroCriticalFindings: true, independentApproval: true, rollbackDrill: true },
   protocolHash: v4ResearchProtocolHash(),
   finalHoldout: { sealed: true, source: 'synthetic-holdout', universeHash: 'c'.repeat(64), panelSha256: 'd'.repeat(64) },
 }
+
+const reviewProtocol = structuredClone(V4_RESEARCH_PROTOCOL)
+reviewProtocol.split.finalHoldout.sealed = true
 
 describe('v4 research panel adapter and walk-forward validation', () => {
   it('builds per-share next-year cash targets from point-in-time annual rows', () => {
     const result = buildV4ResearchTrainingRows(panel)
     expect(result.skipped).toEqual([])
     expect(result.rows).toHaveLength(2)
-    expect(result.rows[0]).toMatchObject({ earnings: 2, cash: 10, actual: 14, targetFy: 2014, v3: 3 })
-    expect(result.rows[1]).toMatchObject({ earnings: 2, cash: 12, actual: 16, targetFy: 2015, v3: 4 })
+    expect(result.rows[0]).toMatchObject({ earnings: 2, cash: 10, actual: 14, targetFy: 2014, v3: 3, v3FairValue: 3, decisionAt: '2014-02-01', marginAssessable: false })
+    expect(result.rows[1]).toMatchObject({ earnings: 2, cash: 12, actual: 16, targetFy: 2015, v3: 4, v3FairValue: 4, decisionAt: '2015-02-01', marginAssessable: false })
+    expect(result.coverage).toMatchObject({ forecasts: 2, published: 2, publicationRate: 1, pairedCashRows: 2, refused: 0, quoteMissing: 2, cashRowsWithoutQuote: 2, fallbacks: 2 })
+  })
+
+  it('keeps v3 fair value separate from paired cash and retains refused forecasts', () => {
+    const separated = structuredClone(panel)
+    separated.companies[0].v3Forecasts[0].value = 99
+    const result = buildV4ResearchTrainingRows(separated)
+    expect(result.rows[0]).toMatchObject({ v3: 3, v3FairValue: 99 })
+    const refused = structuredClone(panel)
+    Object.assign(refused.companies[0].v3Forecasts[0], { status: 'refused', value: null, band: null, cashProxy: null, reasons: ['NO_BASE'] })
+    const refusedResult = buildV4ResearchTrainingRows(refused)
+    expect(refusedResult.rows).toHaveLength(2)
+    expect(refusedResult.rows[0].v3).toBeNull()
+    expect(refusedResult.coverage).toMatchObject({ published: 1, refused: 1, pairedCashRows: 1 })
+    expect(refusedResult.coverage.refusals[0].reasons).toEqual(['NO_BASE'])
+  })
+
+  it('summarizes only rows with a published v3 comparator', () => {
+    const summary = summarizePredictions([
+      { issuer: 'paired', industry: 'Technology', decisionYear: 2015, entryYear: 2015, actual: 1, predictions: { v3: 2, symmetricBlend: 1 }, intervals: { v3: { low: 0, high: 3 }, symmetricBlend: { low: 0, high: 2 } } },
+      { issuer: 'refused', industry: 'Technology', decisionYear: 2015, entryYear: 2015, actual: 100, predictions: { v3: null, symmetricBlend: 100 }, intervals: { symmetricBlend: { low: 99, high: 101 } } },
+    ])
+    expect(summary.v3.paired).toBe(1)
+    expect(summary.symmetricBlend.paired).toBe(1)
   })
 
   it('purges old training outcomes and embargos recent decision years', () => {
@@ -79,6 +109,7 @@ describe('v4 research panel adapter and walk-forward validation', () => {
   it('fails promotion closed without a scored holdout or risk budget', () => {
     expect(validateV4ResearchRiskBudget(null)).toContain('V4_RESEARCH_RISK_BUDGET_MISSING')
     expect(validateV4ResearchRiskBudget({ ...riskBudget, protocolHash: '0'.repeat(64) })).toContain('V4_RESEARCH_RISK_BUDGET_MISSING')
+    expect(validateV4ResearchRiskBudget({ ...riskBudget, safetyMargin: { ...riskBudget.safetyMargin, economicMargin: 0.9 } })).toContain('V4_RESEARCH_RISK_BUDGET_MISSING')
     const predictions = [{ issuer: '1', industry: 'Technology', decisionYear: 2015, actual: 1, predictions: { v3: 2, symmetricBlend: 1 }, intervals: { v3: { low: 0, high: 3 }, symmetricBlend: { low: 0, high: 2 } } }]
     const result = evaluateV4ResearchPromotion({ predictions, dataContract: { valid: true, reasons: [] }, riskBudget, holdoutSealed: false, holdoutScored: false, universeCount: 1, refusedCount: 0 })
     expect(result.promoted).toBe(false)
@@ -102,7 +133,7 @@ describe('v4 research panel adapter and walk-forward validation', () => {
       issuer: `unpaired-${index}`, industry: 'Technology', decisionYear: 2015, actual: 0,
       predictions: { symmetricBlend: 1000 }, intervals: { symmetricBlend: { low: 999, high: 1001 } },
     })))
-    const result = evaluateV4ResearchPromotion({ predictions, dataContract: { valid: true, reasons: [] }, riskBudget, holdoutSealed: true, holdoutScored: true, universeCount: 40, refusedCount: 0 })
+    const result = evaluateV4ResearchPromotion({ predictions, dataContract: { valid: true, reasons: [] }, riskBudget, holdoutSealed: true, holdoutScored: true, universeCount: 40, refusedCount: 0, protocol: reviewProtocol })
     expect(result.promoted).toBe(false)
     expect(result.blockers).toEqual([])
     expect(result.eligibleForIndependentReview).toBe(true)
@@ -117,7 +148,7 @@ describe('v4 research panel adapter and walk-forward validation', () => {
       predictions: { v3: index % 5, symmetricBlend: index % 5 - 2 },
       intervals: { v3: { low: -10, high: 10 }, symmetricBlend: { low: null, high: null } },
     }))
-    const result = evaluateV4ResearchPromotion({ predictions, dataContract: { valid: true, reasons: [] }, riskBudget, holdoutSealed: true, holdoutScored: true, universeCount: 30, refusedCount: 0 })
+    const result = evaluateV4ResearchPromotion({ predictions, dataContract: { valid: true, reasons: [] }, riskBudget, holdoutSealed: true, holdoutScored: true, universeCount: 30, refusedCount: 0, protocol: reviewProtocol })
     expect(result.blockers).toContain('V4_RESEARCH_INTERVAL_REGRESSION')
   })
 
@@ -130,30 +161,74 @@ describe('v4 research panel adapter and walk-forward validation', () => {
     expect(validateV4ResearchArtifact({ ...report, protocolHash: '0'.repeat(64) }).issues).toContain('V4_RESEARCH_DATA_LINEAGE_MISSING')
   })
 
-  it('requires an independent hash-sealed holdout instead of trusting embedded holdout labels', () => {
-    const holdout = structuredClone(panel)
-    holdout.asOf = '2016-10-30'
-    holdout.universe.asOf = holdout.asOf
-    holdout.universe.universeFrozenAt = `${holdout.asOf}T23:59:59Z`
-    holdout.universe.pointInTimeMembershipEvidence.snapshotAt = holdout.asOf
-    holdout.universe.securities.push({ cik: 2, ticker: 'HOLDOUT', exchange: 'NYSE', startDate: '2010-01-01', endDate: null, selectionReason: 'holdout', membershipEvidence: { source: 'synthetic', observedAt: '2010-01-01' } })
-    holdout.universe.universeHash = canonicalV4ResearchUniverseHash(holdout.universe.securities)
-    holdout.universeHash = holdout.universe.universeHash
-    holdout.companies[0].entryDate = holdout.asOf
-    holdout.companies[0].entryYear = 2016
-    holdout.source = 'synthetic-independent-holdout'
-    const sealedBudget = {
-      ...riskBudget,
-      finalHoldout: {
-        sealed: true,
-        source: 'synthetic-independent-holdout',
-        universeHash: holdout.universeHash,
-        panelSha256: canonicalV4ResearchPanelHash(holdout),
-      },
+  it('requires issuer-disjoint and decision-period-disjoint hash-sealed holdouts', () => {
+    const independentHoldout = () => {
+      const holdout = structuredClone(panel)
+      holdout.asOf = '2016-10-30'
+      holdout.universe.asOf = holdout.asOf
+      holdout.universe.universeFrozenAt = `${holdout.asOf}T23:59:59Z`
+      holdout.universe.pointInTimeMembershipEvidence.snapshotAt = holdout.asOf
+      holdout.universe.securities = [{ cik: 2, ticker: 'HOLDOUT', exchange: 'NYSE', startDate: '2010-01-01', endDate: null, selectionReason: 'holdout', membershipEvidence }]
+      holdout.universe.universeHash = canonicalV4ResearchUniverseHash(holdout.universe.securities)
+      holdout.universeHash = holdout.universe.universeHash
+      const shifted = structuredClone(company)
+      shifted.cik = 2
+      shifted.ticker = 'HOLDOUT'
+      shifted.entryDate = holdout.asOf
+      shifted.entryYear = 2016
+      shifted.baseYears = [2013, 2014, 2015].map((fy) => ({ ...base(fy), decisionAt: '2016-02-01' }))
+      shifted.epsSeries = [2013, 2014, 2015].map((fy) => ({ ...fact(fy, `${fy + 1}-02-01`), decisionAt: '2016-02-01' }))
+      shifted.revenueChecks = [2013, 2014, 2015].map((fy) => ({ ...fact(fy, `${fy + 1}-02-01`), revenue: 1000, shares: 10, decisionAt: '2016-02-01' }))
+      shifted.observations = [observation(2016)]
+      shifted.epsObservations = [fact(2016, '2017-02-01')]
+      shifted.outcomeAudit = [fact(2016, '2017-02-01')]
+      shifted.v3Forecasts = [forecast(2015, 4)]
+      holdout.companies = [shifted]
+      holdout.source = 'synthetic-independent-holdout'
+      return holdout
     }
+    const seal = (holdout) => ({
+      ...riskBudget,
+      finalHoldout: { sealed: true, source: holdout.source, universeHash: holdout.universeHash, panelSha256: canonicalV4ResearchPanelHash(holdout) },
+    })
+    const holdout = independentHoldout()
+    const sealedBudget = seal(holdout)
     const sealed = buildV4ResearchValidation(panel, { riskBudget: sealedBudget, holdoutPanel: holdout })
-    expect(sealed.finalHoldout.sealed).toBe(true)
-    expect(sealed.finalHoldout.rows).toBe(2)
+    expect(validateV4ResearchPanel(holdout).issues).toEqual([])
+    expect(sealed.holdoutDiagnostics.skipped).toEqual([])
+    expect(sealed.dataContract.issues).toEqual([])
+    expect(buildV4ResearchTrainingRows(holdout).rows).toHaveLength(1)
+    expect(sealed.holdoutDiagnostics.rows).toBe(1)
+    expect(sealed.finalHoldout.independence.developmentDecisionRange).toEqual(['2014-02-01', '2015-02-01'])
+    expect(sealed.finalHoldout.independence.holdoutDecisionRange).toEqual(['2016-02-01', '2016-02-01'])
+    expect(sealed.finalHoldout).toMatchObject({ sealed: true, independence: { independent: true, overlappingIssuers: [], disjointDecisionPeriods: true } })
+    expect(sealed.finalHoldout.rows).toBe(1)
+
+    const overlappingIssuer = independentHoldout()
+    overlappingIssuer.companies[0].cik = 1
+    overlappingIssuer.universe.securities[0].cik = 1
+    overlappingIssuer.universe.universeHash = canonicalV4ResearchUniverseHash(overlappingIssuer.universe.securities)
+    overlappingIssuer.universeHash = overlappingIssuer.universe.universeHash
+    const issuerOverlap = buildV4ResearchValidation(panel, { riskBudget: seal(overlappingIssuer), holdoutPanel: overlappingIssuer })
+    expect(issuerOverlap.finalHoldout.independence.overlappingIssuers).toEqual(['1'])
+    expect(issuerOverlap.finalHoldout.sealed).toBe(false)
+
+    const refusedOverlap = independentHoldout()
+    const refused = { ...structuredClone(refusedOverlap.companies[0]), cik: 1, ticker: 'REFUSED', status: 'refused', reasons: ['V4_RESEARCH_INPUT_MISSING'] }
+    refusedOverlap.companies.push(refused)
+    refusedOverlap.universe.securities.push({ cik: 1, ticker: 'REFUSED', exchange: 'NYSE', startDate: '2010-01-01', endDate: null, selectionReason: 'refused-overlap', membershipEvidence })
+    refusedOverlap.universe.universeHash = canonicalV4ResearchUniverseHash(refusedOverlap.universe.securities)
+    refusedOverlap.universeHash = refusedOverlap.universe.universeHash
+    const refusedIssuerOverlap = buildV4ResearchValidation(panel, { riskBudget: seal(refusedOverlap), holdoutPanel: refusedOverlap })
+    expect(refusedIssuerOverlap.holdoutDiagnostics.rows).toBe(1)
+    expect(refusedIssuerOverlap.finalHoldout.independence.overlappingIssuers).toEqual(['1'])
+    expect(refusedIssuerOverlap.finalHoldout.sealed).toBe(false)
+
+    const overlappingTime = independentHoldout()
+    overlappingTime.companies[0].v3Forecasts[0].decisionAt = '2015-02-01'
+    const timeOverlap = buildV4ResearchValidation(panel, { riskBudget: seal(overlappingTime), holdoutPanel: overlappingTime })
+    expect(timeOverlap.finalHoldout.independence.disjointDecisionPeriods).toBe(false)
+    expect(timeOverlap.finalHoldout.sealed).toBe(false)
 
     const embeddedOnly = buildV4ResearchValidation(panel, { riskBudget: sealedBudget })
     expect(embeddedOnly.finalHoldout.sealed).toBe(false)

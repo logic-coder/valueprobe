@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto'
 import { readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { buildV4ResearchValidation, validateV4ResearchArtifact } from './v4-research-validation-lib.mjs'
@@ -21,6 +22,19 @@ const riskBudget = riskBudgetPath ? readJson(riskBudgetPath) : null
 const holdoutPanel = holdoutPath ? readJson(holdoutPath) : null
 const report = buildV4ResearchValidation(panel, { riskBudget, holdoutPanel })
 report.input = { panel: panelPath, riskBudget: riskBudgetPath, holdout: holdoutPath }
+const historicalPanelPaths = [2010, 2011, 2012, 2013, 2014].map((year) => `scripts/research/pit-panel-${year}-issuer-cohort.json`).concat('scripts/research/pit-panel-2015-expanded.json')
+report.historicalPanelInventory = {
+  role: 'development-and-diagnostics-only',
+  finalAcceptanceEligible: false,
+  reason: 'Existing panels are reused issuer cohorts or survivor-only snapshots, not a new-company, new-period final holdout; histories shorter than ten years remain immature and missing data remains missing.',
+  panels: historicalPanelPaths.map((path) => {
+    const bytes = readFileSync(resolve(root, path))
+    const historical = JSON.parse(bytes)
+    const statuses = {}
+    for (const company of historical.companies ?? []) statuses[company.status] = (statuses[company.status] ?? 0) + 1
+    return { path, asOf: historical.asOf, companies: historical.companies?.length ?? 0, statuses, sha256: createHash('sha256').update(bytes).digest('hex'), membershipSemantics: path.includes('issuer-cohort') ? 'frozen-2015-issuer-cohort-not-historical-index-membership' : '2015-index-snapshot' }
+  }),
+}
 const artifactContract = validateV4ResearchArtifact(report)
 if (!artifactContract.valid) throw Error(`Invalid v4 research artifact: ${artifactContract.issues.join(',')}`)
 const body = JSON.stringify(report, null, 2) + '\n'
@@ -37,4 +51,3 @@ console.log(JSON.stringify({
   blockers: report.promotion.blockers,
   out,
 }, null, 2))
-if (!check && report.status === 'blocked') process.exitCode = 1

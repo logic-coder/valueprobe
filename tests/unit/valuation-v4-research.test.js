@@ -1,3 +1,6 @@
+import { createHash } from 'node:crypto'
+import { readFileSync } from 'node:fs'
+import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import {
   annualEvidence, crpsSamples, evaluateV4Research, fitAccrualPersistence, fitCashWeight, intervalCoverage,
@@ -12,17 +15,32 @@ const annual = [
 ]
 
 describe('v4 research protocol', () => {
-  it('seals the independent holdout while keeping promotion closed', () => {
+  it('keeps the overlapping diagnostic holdout unsealed and promotion closed', () => {
     expect(V4_RESEARCH_PROTOCOL.version).toBe('v4')
     expect(V4_RESEARCH_PROTOCOL.promoted).toBe(false)
     expect(V4_RESEARCH_PROTOCOL.officialBaseline).toBe('v3')
-    expect(v4ResearchPromotionBlockers()).not.toContain('V4_RESEARCH_FINAL_HOLDOUT_UNSEALED')
+    expect(v4ResearchPromotionBlockers()).toContain('V4_RESEARCH_FINAL_HOLDOUT_UNSEALED')
     expect(v4ResearchPromotionBlockers()).not.toContain('V4_RESEARCH_RISK_BUDGET_MISSING')
-    const unsealed = structuredClone(V4_RESEARCH_PROTOCOL)
-    unsealed.split.finalHoldout.sealed = false
-    expect(v4ResearchPromotionBlockers(unsealed)).toContain('V4_RESEARCH_FINAL_HOLDOUT_UNSEALED')
+    const sealed = structuredClone(V4_RESEARCH_PROTOCOL)
+    sealed.split.finalHoldout.sealed = true
+    expect(v4ResearchPromotionBlockers(sealed)).not.toContain('V4_RESEARCH_FINAL_HOLDOUT_UNSEALED')
     expect(v4ResearchProtocolHash()).toMatch(/^[a-f0-9]{64}$/)
     expect(new Set(V4_RESEARCH_REASON_CODES).size).toBe(V4_RESEARCH_REASON_CODES.length)
+  })
+
+  it('binds the unsealed final holdout to the auditable company-disjoint roster', () => {
+    const universe = JSON.parse(readFileSync(resolve('scripts/research/v4-final-holdout-universe-2016.json'), 'utf8'))
+    const hash = createHash('sha256').update(JSON.stringify(universe.securities.map(({ industry, ticker, cik, name }) => ({ industry, ticker, cik, name })))).digest('hex')
+    expect(hash).toBe(V4_RESEARCH_PROTOCOL.split.finalHoldout.universeHash)
+    expect(universe.securities).toHaveLength(36)
+    expect(new Set(universe.securities.map((row) => row.cik)).size).toBe(36)
+    expect(universe.excludedCiks).toHaveLength(universe.excludedIssuerCount)
+    expect(universe.securities.every((row) => !universe.excludedCiks.includes(row.cik))).toBe(true)
+    for (const [industry, target] of Object.entries(V4_RESEARCH_PROTOCOL.split.finalHoldout.sectorTarget)) {
+      expect(universe.securities.filter((row) => row.industry === industry)).toHaveLength(target)
+    }
+    expect(V4_RESEARCH_PROTOCOL.metrics.safetyMargin.continuation.growth).toBe(0)
+    expect(V4_RESEARCH_PROTOCOL.metrics.safetyMargin.classifications.insufficientEvidence).toContain('never-counted-as-supported')
   })
 })
 
