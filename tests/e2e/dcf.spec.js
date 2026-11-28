@@ -63,6 +63,46 @@ test('recalculates when the discount rate changes', async ({ page }) => {
   await expect(page.locator('.input-section').first()).toHaveValue('13')
 })
 
+test('drags assumption sliders and restores each default', async ({ page }) => {
+  const discount = page.getByTestId('field-discount')
+  const discountSlider = page.getByRole('slider', { name: '折现率' })
+  const sliderBox = await discountSlider.boundingBox()
+  await page.mouse.move(sliderBox.x + sliderBox.width / 2, sliderBox.y + sliderBox.height / 2)
+  await page.mouse.down()
+  await page.mouse.move(sliderBox.x + sliderBox.width * 0.65, sliderBox.y + sliderBox.height / 2, { steps: 5 })
+  await page.mouse.up()
+  await expect(discount).not.toHaveValue('10')
+  await page.getByTestId('track-discount').getByRole('button', { name: '恢复默认假设' }).click()
+  await expect(discount).toHaveValue('10')
+  await expect(page.locator('.dcf__pill')).toHaveText('默认假设')
+
+  const growth = page.getByTestId('field-growth')
+  const defaultGrowth = await growth.inputValue()
+  const growthSlider = page.getByRole('slider', { name: '增长率' })
+  await growthSlider.focus()
+  await page.keyboard.press('ArrowRight')
+  await expect(growth).not.toHaveValue(defaultGrowth)
+  await page.getByTestId('track-growth').getByRole('button', { name: '恢复默认假设' }).click()
+  await expect(growth).toHaveValue(defaultGrowth)
+
+  await discount.fill('20')
+  await discount.press('Tab')
+  await expect(discountSlider).toHaveValue('20')
+  await discountSlider.focus()
+  await page.keyboard.press('ArrowLeft')
+  await expect(discount).toHaveValue('19.99')
+  await page.getByTestId('track-discount').getByRole('button', { name: '恢复默认假设' }).click()
+
+  await growth.fill('-5')
+  await growth.press('Tab')
+  await expect(growthSlider).toHaveValue('-5')
+  await growthSlider.focus()
+  await page.keyboard.press('ArrowRight')
+  await expect(growth).toHaveValue('-4.99')
+  await page.getByTestId('track-growth').getByRole('button', { name: '恢复默认假设' }).click()
+  await expect(growth).toHaveValue(defaultGrowth)
+})
+
 test('clamps trial rate controls at the shared boundaries', async ({ page }) => {
   const discount = page.getByTestId('field-discount')
   await discount.fill('0')
@@ -98,6 +138,16 @@ test('marks a manual dial change as custom and always rebases presets', async ({
   await preset('默认').click()
   await expect(discount).toHaveValue('10')
   await expect(page.locator('.dcf__scenario-custom')).toHaveCount(0)
+})
+
+test('keeps the trial active when only scenario dials return to default', async ({ page }) => {
+  await page.getByRole('button', { name: /每股收益.*点击修改/ }).click()
+  await page.getByRole('spinbutton', { name: /每股收益/ }).fill('0.8')
+  await page.keyboard.press('Enter')
+  await page.locator('.dcf__scenario-btns').getByRole('button', { name: '更乐观' }).click()
+  await page.locator('.dcf__scenario-btns').getByRole('button', { name: '默认' }).click()
+  await expect(page.getByTestId('dcf-trial-value')).toBeVisible()
+  await expect(page.locator('.dcf__pill').first()).toHaveText('自定义')
 })
 
 test('keeps the current preset when only the quote changes', async ({ page }) => {
@@ -334,7 +384,8 @@ test('scenario presets move the assumptions and restore the base', async ({ page
   await page.locator('.dcf__scenario-btns button', { hasText: '默认' }).click()
   await page.waitForTimeout(400)
   await expect(page.locator(FAIR)).toContainText(ICBC_VALUE)
-  await expect(page.getByTestId('dcf-trial-value')).toContainText(ICBC_VALUE)
+  await expect(page.getByTestId('dcf-trial-value')).toHaveCount(0)
+  await expect(page.locator('.dcf__pill')).toHaveText('默认假设')
   await expect(page.locator('.input-section').first()).toHaveValue('10')
 })
 

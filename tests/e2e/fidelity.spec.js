@@ -29,7 +29,9 @@ test('D1: a zero discount rate stays a finite sum', async ({ page }) => {
   await expect(page.getByTestId('dcf-trial-value')).toContainText('¥')
   await expect(page.getByTestId('dcf-trial-value')).not.toContainText(ICBC_VALUE)
   await expect(page.getByTestId('dcf-trial-value')).not.toContainText('Infinity')
-  await expect(page.locator('.dcf__mos')).not.toContainText('Infinity')
+  for (const margin of await page.locator('.dcf__mos').all()) {
+    await expect(margin).not.toContainText('Infinity')
+  }
 })
 
 test('D2: the discount rate is clamped into 0-50', async ({ page }) => {

@@ -5,7 +5,7 @@
           <div class="dcf__band-col">
           <div v-if="!resultLoading && publicationNotice" class="dcf__official-note" data-testid="official-unavailable">
             {{ publicationNotice }}
-            <button v-if="industryTrialOnly && !trialActive && basisReady" type="button" class="wl__tool" @click="markAssumptionsEdited">
+            <button v-if="industryTrialOnly && !trialActive && basisReady" type="button" class="wl__tool" @click="markNonScenarioEdited">
               {{ t('valuation_start_trial') }}
             </button>
           </div>
@@ -90,7 +90,11 @@
                   :min="6"
                   :max="16"
                   :label="t('track_default')"
+                  :input-label="t('discount_rate')"
+                  :reset-label="t('restore_default_assumptions')"
                   testid="track-discount"
+                  @update:current="setDiscount"
+                  @reset="resetDiscount"
                 />
                 <div v-if="!loading && rateNote" class="dcf__field-note dcf__rate-note" data-testid="discount-currency-note">
                   <q-icon name="info" size="14px" />
@@ -138,7 +142,11 @@
                   :min="0"
                   :max="growthCeiling"
                   :label="t('track_default')"
+                  :input-label="t('growth_rate')"
+                  :reset-label="t('restore_default_assumptions')"
                   testid="track-growth"
+                  @update:current="applyGrowth"
+                  @reset="resetGrowth"
                 />
                 <p class="dcf__field-note">{{ t('growth_cap_note') }} {{ growthCapDetail }}</p>
               </div>
@@ -544,7 +552,9 @@ const policyInputs = computed(() => {
   if (!entry?.inputs || entry.reasons.includes(REASON.UNIT_UNRECONCILED)) return null
   return entry.inputs
 })
-const assumptionsEdited = ref(false)
+const nonScenarioEdited = ref(false)
+const activeScenario = ref('base')
+const assumptionsEdited = computed(() => nonScenarioEdited.value || activeScenario.value !== 'base')
 const trialActive = computed(() => isManual.value || assumptionsEdited.value)
 const showPublished = computed(() => !trialActive.value && policyEntry.value?.status === 'ok')
 const defaultPrice = ref('')
@@ -756,7 +766,7 @@ const initData = async () => {
     if (manual?.tangibleBook === '' || manual?.tangibleBook == null) result.tbv = null
   }
   defaultPrice.value = result.stockPrice
-  assumptionsEdited.value = false
+  nonScenarioEdited.value = false
   // The calculator always seeds from the public policy. The pasted-link preset
   // was removed together with the share surface (DEVIATIONS D37).
   if (!isManual.value) {
@@ -869,7 +879,6 @@ const pinSource = (id) => {
 
 // Scenarios: a fixed preset over the three dials, restored from a base snapshot.
 const scenarioKeys = ['bear', 'base', 'bull']
-const activeScenario = ref('base')
 const baseAssumptions = ref(null)
 // Assignments made by a preset must not look like a manual edit: the watcher
 // below only clears the highlight once this flag is down.
@@ -907,8 +916,15 @@ const resetScenario = async () => {
   await nextTick()
   applyingScenario.value = false
 }
+const scenarioAtBase = () => {
+  const base = baseAssumptions.value
+  return Boolean(base)
+    && finiteOrNull(form.discountRate) === finiteOrNull(base.discountRate)
+    && finiteOrNull(form[base.field]) === finiteOrNull(base.growthRate)
+    && finiteOrNull(form.terminalGrowthRate) === finiteOrNull(base.terminalGrowthRate)
+}
 const markScenarioEdited = () => {
-  if (!seeding) { activeScenario.value = 'custom' }
+  if (!seeding) activeScenario.value = scenarioAtBase() ? 'base' : 'custom'
 }
 const rebase = async () => {
   applyingScenario.value = true
@@ -938,12 +954,19 @@ const applyWacc = () => {
   waccVisible.value = false
 }
 
+const setDiscount = (value) => {
+  form.discountRate = clampDiscountRate(value)
+}
+const resetDiscount = () => {
+  if (defaultDiscount.value != null) setDiscount(defaultDiscount.value)
+}
 const applyGrowth = (value) => {
   const field = dcfBasedOn.value === 'eps' ? 'growthRate' : 'freecashflowGrowthRate'
   const next = clampGrowthInput(value, growthCeiling.value)
   if (next === null) return
   if (finiteOrNull(form[field]) !== next) form[field] = next
 }
+const resetGrowth = () => applyGrowth(defaultGrowth.value)
 const stepGrowth = (delta) => {
   const field = dcfBasedOn.value === 'eps' ? 'growthRate' : 'freecashflowGrowthRate'
   const current = finiteOrNull(form[field])
@@ -977,9 +1000,8 @@ const decTerminalYears = () => {
 
 const resetToDefaults = () => initData()
 
-const markAssumptionsEdited = () => {
-  if (seeding) return
-  assumptionsEdited.value = true
+const markNonScenarioEdited = () => {
+  if (!seeding) nonScenarioEdited.value = true
 }
 
 const persistManual = () => {
@@ -1000,17 +1022,18 @@ const persistManual = () => {
   })
 }
 
-watch(() => ({ ...form }), () => {
+watch(() => ({ ...form }), (next, previous) => {
   if (form.years < 0) form.years = 0
   calculate()
   persistManual()
-  markAssumptionsEdited()
+  const scenarioField = key => key === 'discountRate' || key === 'terminalGrowthRate' || key === growthField()
+  if (Object.keys(next).some(key => !scenarioField(key) && !Object.is(next[key], previous?.[key]))) markNonScenarioEdited()
   if (!applyingScenario.value) markScenarioEdited()
 }, { deep: true })
 watch(model, () => {
   if (!seeding) rebase()
   calculate()
-  markAssumptionsEdited()
+  markNonScenarioEdited()
 })
 watch(firmClaim, (blocked) => {
   if (blocked && dcfBasedOn.value === 'freecashflow') dcfBasedOn.value = 'eps'
@@ -1018,12 +1041,12 @@ watch(firmClaim, (blocked) => {
 watch(dcfBasedOn, () => {
   if (!seeding) rebase()
   calculate()
-  markAssumptionsEdited()
+  markNonScenarioEdited()
 })
 watch(() => [result.tbv, result.addToFairValue], () => {
   calculate()
   persistManual()
-  markAssumptionsEdited()
+  markNonScenarioEdited()
 })
 watch(() => result.stockPrice, () => {
   calculate()

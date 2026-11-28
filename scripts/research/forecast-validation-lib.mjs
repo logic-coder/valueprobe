@@ -235,25 +235,39 @@ export function entryAnnualRows (company, study = null) {
   const series = epsSeries(company, study)
   const datedRows = (rows) => (Array.isArray(rows) ? rows : []).filter((row) => visibleAt(row, study))
   const cashByFy = new Map(datedRows(company.baseYears).map((row) => [Number(row.fy), cashPerShare(row)]))
+  const daByFy = new Map(datedRows(company.baseYears).map((row) => [Number(row.fy), row.depreciation / row.shares]))
+  const sbcByFy = new Map(datedRows(company.baseYears).map((row) => [Number(row.fy), row.sbc / row.shares]))
   const revByFy = new Map(datedRows(company.revenueChecks).map((row) => [Number(row.fy), Number(row.revenue) / Number(row.shares)]))
   const years = new Set(series.map((row) => row.fy))
   for (const year of cashByFy.keys()) years.add(year)
   for (const year of revByFy.keys()) years.add(year)
-  return [...years].sort((a, b) => a - b).map((fy) => ({
-    date: fy + '-12',
-    eps_without_nri: series.find((row) => row.fy === fy)?.val ?? null,
-    free_cash_flow_per_share: cashByFy.has(fy) ? cashByFy.get(fy) : null,
-    revenue_per_share: revByFy.has(fy) ? revByFy.get(fy) : null,
-  }))
+  return [...years].sort((a, b) => a - b).map((fy) => {
+    const base = datedRows(company.baseYears).find((row) => Number(row.fy) === fy)
+    return {
+      date: series.find((row) => row.fy === fy)?.periodEnd?.slice(0, 7) || fy + '-12',
+      eps_without_nri: series.find((row) => row.fy === fy)?.val ?? null,
+      free_cash_flow_per_share: cashByFy.has(fy) ? cashByFy.get(fy) : null,
+      depreciation_amortization_per_share: daByFy.has(fy) ? daByFy.get(fy) : null,
+      share_based_comp_per_share: sbcByFy.has(fy) ? sbcByFy.get(fy) : null,
+      revenue_per_share: revByFy.has(fy) ? revByFy.get(fy) : null,
+      ...(base && Object.hasOwn(base, 'nonoperatingGain') ? {
+        quality_facts_searched: true,
+        equity_securities_fv_ni_gain_loss: base.nonoperatingGain,
+        net_income: base.income ?? null,
+        operating_income: base.operatingIncome ?? null,
+      } : {}),
+      dividends_per_share: base?.dividendsPerShare ?? null,
+    }
+  })
 }
 
 export function entryStockFromCompany (company, study) {
   const series = epsSeries(company, study)
   if (!series.length) return null
   const latest = series.at(-1).val
-  return toStock({
+  const stock = toStock({
     symbol: company.ticker,
-    exchange_: 'NYSE',
+    exchange_: company.exchange_ || 'NYSE',
     currency: '$',
     reporting_currency: 'USD',
     reporting_currency_source: 'research-panel',
@@ -262,8 +276,15 @@ export function entryStockFromCompany (company, study) {
     as_of: study.asOf,
     ttm_eps: latest,
     ttm_eps_nri: latest,
+    tangible_book: company.tangibleBook,
     financials: { annual: entryAnnualRows(company, study) },
   })
+  if (company.financialInstitution === true) {
+    stock.financial_institution = true
+    stock.classification_basis = 'industry'
+    stock.industry = company.industry || 'Financial'
+  }
+  return stock
 }
 
 /**
