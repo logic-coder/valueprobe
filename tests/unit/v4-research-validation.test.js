@@ -28,6 +28,7 @@ const company = {
   cik: 1, ticker: 'TEST', industry: 'Technology', entryDate: asOf, entryYear: 2015, status: 'eligible',
   entryShares: 10, entrySharesSource: 'synthetic-10-k', entrySharesAvailableAt: '2015-02-01', corporateActionAttribution: { status: 'resolved' },
   factsSha256: 'b'.repeat(64), lineage: { sourceFactsSha256: 'b'.repeat(64), transformations: ['synthetic'] },
+  quoteSecurity: { securityPath: 'ordinary-common', quoteCurrency: 'USD', financialCurrency: 'USD', adrRatio: 1, spinOffs: [] },
   epsSeries: [2011, 2012, 2013, 2014].map((fy) => fact(fy, `${fy + 1}-02-01`)),
   baseYears: [2011, 2012, 2013, 2014].map(base),
   revenueChecks: [2011, 2012, 2013, 2014].map((fy) => ({ ...fact(fy, `${fy + 1}-02-01`), revenue: 1000, shares: 10 })),

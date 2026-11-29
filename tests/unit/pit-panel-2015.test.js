@@ -65,12 +65,12 @@ describe('frozen PIT panel extraction', () => {
     expect(row.bookPerShare).toBe(43)
   })
 
-  it('normalizes pre-entry and post-entry splits to the entry share basis', () => {
+  it('returns target shares per raw share for pre-entry and post-entry splits', () => {
     expect(shareAdjustment('AAPL', '2013-12-31')).toBe(7)
     expect(shareAdjustment('AAPL', '2014-12-31')).toBe(1)
-    expect(shareAdjustment('AAPL', '2020-12-31')).toBe(4)
+    expect(shareAdjustment('AAPL', '2020-12-31', null, { asOf: '2015-10-30', filed: '2021-02-01' })).toBe(0.25)
     expect(shareAdjustment('AAPL', '2013-12-31', null, { asOf: '2005-12-31' })).toBe(1)
-    expect(shareAdjustment('AAPL', '2020-12-31', null, { asOf: '2005-12-31' })).toBe(28)
+    expect(shareAdjustment('AAPL', '2020-12-31', null, { asOf: '2005-12-31', filed: '2021-02-01' })).toBe(1 / 28)
     expect(shareAdjustment('AAPL', '2004-12-31', null, { asOf: '2005-12-31' })).toBe(1)
   })
 
@@ -79,7 +79,7 @@ describe('frozen PIT panel extraction', () => {
       asOf: '2015-01-31', cutoff: '2015-01-31T23:59:59Z',
     })).toBeNull()
     expect(yearRow(raw, 1, 'TEST', 2014, { visibleOnly: true }, null, {
-      asOf: '2015-02-01', cutoff: '2015-02-01T23:59:59Z',
+      asOf: '2015-02-02', cutoff: '2015-02-02T23:59:59Z',
     }).income).toBe(1200)
   })
 

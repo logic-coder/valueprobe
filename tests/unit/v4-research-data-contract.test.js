@@ -20,11 +20,12 @@ const universe = {
   securities,
 }
 const fact = (fy, availableAt) => ({ fy, val: 2, periodStart: `${fy}-01-01`, periodEnd: `${fy}-12-31`, availableAt, decisionAt: '2015-02-01', membershipEvidence, source: 'synthetic-10-k' })
-const v3Forecast = { fy: 2014, decisionAt: '2015-02-01', membershipEvidence, policyVersion: 'v3', status: 'ok', value: 4, band: { low: 3, high: 5 }, cashProxy: 3, cashProxyMethod: 'v3-eps-base-times-one-plus-growth', marketInputsSha256: 'a'.repeat(64), reasons: [], warnings: [], price: null, quote: null, marginOfSafety: null, marginAssessable: false, rate: null }
+const v3Forecast = { fy: 2014, decisionAt: '2015-02-01', effectiveAt: '2015-02-01', quoteSelectionMode: 'prior-close', membershipEvidence, policyVersion: 'v3', status: 'ok', value: 4, band: { low: 3, high: 5 }, cashProxy: 3, cashProxyMethod: 'v3-eps-base-times-one-plus-growth', marketInputsSha256: 'a'.repeat(64), reasons: [], warnings: [], price: null, quote: null, marginOfSafety: null, marginAssessable: false, rate: null }
 const company = (cik, ticker) => ({
   cik, ticker, industry: 'Technology', entryDate: asOf, decisionAt: '2015-02-01', entryYear: 2015, status: 'eligible',
   entryShares: 10, entrySharesSource: 'synthetic-10-k', entrySharesAvailableAt: '2015-02-01', corporateActionAttribution: { status: 'resolved' },
   factsSha256: 'b'.repeat(64),
+  quoteSecurity: { securityPath: 'ordinary-common', quoteCurrency: 'USD', financialCurrency: 'USD', adrRatio: 1, spinOffs: [] },
   lineage: { sourceFactsSha256: 'b'.repeat(64), transformations: ['synthetic-fixture'] },
   epsSeries: Array.from({ length: 10 }, (_, index) => fact(2005 + index, `${2006 + index}-02-01`)),
   baseYears: [2013, 2014].map((fy) => ({ ...fact(fy, `${fy + 1}-02-01`), ocf: 10, capex: 3 })),
@@ -73,7 +74,7 @@ describe('v4 research point-in-time data contract', () => {
 
   it('uses the latest roster filed by the decision date and drops removed members', () => {
     expect(membershipAtDecision(1403161, '2013-12-26')).toBeNull()
-    expect(membershipAtDecision(1403161, '2013-12-27')?.membershipEvidence).toMatchObject({ observedAt: '2013-10-31', availableAt: '2013-12-27' })
+    expect(membershipAtDecision(1403161, '2013-12-28')?.membershipEvidence).toMatchObject({ observedAt: '2013-10-31', availableAt: '2013-12-28', acceptedLocalAt: '2013-12-27T16:38:53' })
     expect(membershipAtDecision(30554, '2018-09-06')).toBeNull()
   })
 
@@ -90,7 +91,7 @@ describe('v4 research point-in-time data contract', () => {
     expect(validateV4ResearchPanel(futureMembership).reasons).toContain('V4_RESEARCH_FACT_NOT_PIT')
     const futureQuote = structuredClone(panel)
     futureQuote.companies[0].v3Forecasts[0].price = 10
-    futureQuote.companies[0].v3Forecasts[0].quote = { price: 10, decisionAt: '2015-02-01', asOf: '2015-02-02', nextTradingDay: '2015-02-03', priorCalendarDays: -1, interval: 'daily', seriesSha256: 'c'.repeat(64), currency: 'USD', adjustment: 'none', source: 'synthetic', sourceUrl: 'https://example.test/fqt=0' }
+    futureQuote.companies[0].v3Forecasts[0].quote = { price: 10, decisionAt: '2015-02-01', effectiveDate: '2015-02-01', selectionMode: 'prior-close', asOf: '2015-02-02', nextTradingDay: '2015-02-03', quoteLagCalendarDays: 1, interval: 'daily', seriesSha256: 'c'.repeat(64), currency: 'USD', adjustment: 'none', source: 'synthetic', sourceUrl: 'https://example.test/fqt=0', unitAudit: { reconciled: true, price: 10, targetUnit: 'USD/ordinary-share' } }
     futureQuote.companies[0].v3Forecasts[0].marginAssessable = true
     expect(validateV4ResearchPanel(futureQuote).reasons).toContain('V4_RESEARCH_FACT_NOT_PIT')
   })
@@ -123,12 +124,30 @@ describe('v4 research point-in-time data contract', () => {
   it('allows historical comparison mode without a margin and rejects false assessability', () => {
     const historical = structuredClone(panel)
     Object.assign(historical.companies[0].v3Forecasts[0], {
-      status: 'ok', comparisonStatus: 'historical', quote: { price: 10, decisionAt: '2015-02-01', asOf: '2015-01-30', nextTradingDay: '2015-02-02', priorCalendarDays: 2, interval: 'daily', seriesSha256: 'c'.repeat(64), currency: 'USD', adjustment: 'none', source: 'synthetic', sourceUrl: 'https://example.test/fqt=0' },
+      status: 'ok', comparisonStatus: 'historical', quote: { price: 10, decisionAt: '2015-02-01', effectiveDate: '2015-02-01', selectionMode: 'prior-close', asOf: '2015-01-30', nextTradingDay: '2015-02-02', quoteLagCalendarDays: 2, interval: 'daily', seriesSha256: 'c'.repeat(64), currency: 'USD', adjustment: 'none', source: 'synthetic', sourceUrl: 'https://example.test/fqt=0', unitAudit: { reconciled: true, price: 10, targetUnit: 'USD/ordinary-share' } },
       price: 10, marginOfSafety: null, marginAssessable: false,
     })
     expect(validateV4ResearchPanel(historical).valid).toBe(true)
     historical.companies[0].v3Forecasts[0].marginAssessable = true
     expect(validateV4ResearchPanel(historical).reasons).toContain('V4_RESEARCH_INPUT_MISSING')
+  })
+
+  it('retains explicitly unreconciled rows as refused audit evidence', () => {
+    const audited = structuredClone(panel)
+    Object.assign(audited.companies[0].baseYears[0], {
+      unitReconciled: false,
+      unitReasons: ['V4_RESEARCH_UNIT_UNRECONCILED'],
+      unitAudit: {
+        targetBasis: 'decision-date-common-share',
+        eps: { rawUnit: 'USD/shares' },
+        weightedShares: { rawUnit: 'shares' },
+        endingShares: { rawUnit: 'shares' },
+      },
+      shares: null,
+    })
+    expect(validateV4ResearchPanel(audited).valid).toBe(true)
+    delete audited.companies[0].baseYears[0].unitReasons
+    expect(validateV4ResearchPanel(audited).reasons).toContain('V4_RESEARCH_UNIT_UNRECONCILED')
   })
 
   it('rejects fixed-decision outcomes whose fiscal period ends before the decision', () => {
@@ -162,6 +181,7 @@ describe('v4 research point-in-time data contract', () => {
     expect(validateV4ResearchPanel(frozen).valid).toBe(true)
     expect(dd).toMatchObject({ endDate: '2017-09-01', lifecycle: { kind: 'merger-delisting' } })
     expect(frozen.companies.find((row) => row.ticker === 'DD').status).toBe('eligible')
+    expect(frozen.companies.find((row) => row.ticker === 'DD').quoteSecurity.spinOffs).toContainEqual(expect.objectContaining({ effectiveAt: '2015-07-01', distributed: { CC: 0.2 }, sourceFile: 'scripts/research/v4-evidence/dd-chemours-spin-off-2015-07-01.md' }))
     expect(utx.endDate).toBeNull()
     expect(utx.lifecycle).toMatchObject({ kind: 'issuer-name-and-symbol-change', endTicker: 'RTX' })
   })

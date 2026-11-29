@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto'
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
+import { filingAvailability, loadFilingTimes } from './filing-availability.mjs'
 
 const root = process.cwd()
 const cache = process.env.VALUEPROBE_FACTS_DIR || 'scripts/research/pit-facts'
@@ -21,6 +22,7 @@ const changedClaim = new Set(['DD', 'DIS', 'UTX', 'PFE', 'MRK', 'IBM', 'MMM', 'G
 export const PIT_FACT_UNITS = Object.freeze({
   NetIncomeLoss: 'USD',
   NetIncomeLossAvailableToCommonStockholdersBasic: 'USD',
+  EarningsPerShareDiluted: 'USD/shares',
   WeightedAverageNumberOfDilutedSharesOutstanding: 'shares',
   WeightedAverageNumberOfSharesOutstandingBasic: 'shares',
   StockholdersEquity: 'USD',
@@ -57,7 +59,7 @@ function annual (raw, concept, year, unit = 'USD', visibleOnly = false, context 
   const rows = units(raw, 'us-gaap', concept, unit).filter((fact) =>
     fact.form === '10-K' && sameFiling(fact, filing) && fact.end?.startsWith(String(year)) && fact.start &&
     days(fact.end, fact.start) >= 350 && days(fact.end, fact.start) <= 380 &&
-    (!visibleOnly || (fact.filed <= context.cutoff && fact.end <= context.asOf)))
+    (!visibleOnly || visibleFact(fact, context)))
   if (outcomeVersion === 'first-as-filed') return [...rows].sort((a, b) => a.filed.localeCompare(b.filed) || a.accn.localeCompare(b.accn))[0] || null
   return latest(rows) || null
 }
@@ -65,20 +67,60 @@ function annual (raw, concept, year, unit = 'USD', visibleOnly = false, context 
 function coverShares (raw, year, visibleOnly = false, context = { asOf, cutoff }, filing = null) {
   const rows = units(raw, 'dei', 'EntityCommonStockSharesOutstanding', 'shares').filter((fact) =>
     fact.form === '10-K' && sameFiling(fact, filing) && fact.end >= `${year}-01-01` && fact.end <= `${year + 1}-03-31` &&
-    (!visibleOnly || (fact.filed <= context.cutoff && fact.end <= context.asOf)))
+    (!visibleOnly || visibleFact(fact, context)))
   return latest(rows) || null
 }
 
-function ratio (numerator, denominator) {
-  const value = Number(numerator) / Number(denominator)
-  return Number.isFinite(value) ? value : null
+function visibleFact (fact, context) {
+  if (!fact || fact.end > context.asOf) return false
+  const availability = filingAvailability(fact, context.exchange, context.filingTimes)
+  return availability.effectiveDate !== null && availability.effectiveDate <= context.asOf
+}
+
+function reconcileShareScale ({ income, diluted, eps, cover, dilutedFactor = 1, coverFactor = 1 }) {
+  const issues = []
+  let weightedScale = 1
+  let coverScale = 1
+  const reportedEps = eps ? Number(eps.val) : null
+  const rawWeighted = diluted ? Number(diluted.val) : reportedEps ? Number(income.val) / reportedEps : null
+  const rawCover = cover ? Number(cover.val) : null
+  if (diluted && reportedEps) {
+    const options = [1, 1000].map((scale) => {
+      const reconstructed = Number(income.val) / (Number(diluted.val) * scale)
+      return { scale, error: Math.abs(reconstructed - reportedEps) / Math.max(Math.abs(reportedEps), 1e-9) }
+    }).sort((left, right) => left.error - right.error)
+    weightedScale = options[0].scale
+    if (options[0].error > 0.02) issues.push('V4_RESEARCH_UNIT_UNRECONCILED')
+  } else if (rawWeighted !== null && rawCover !== null) {
+    const options = [1, 1000].flatMap((weighted) => [1, 1000].map((coverScale) => ({ weighted, coverScale, ratio: rawCover * coverScale * coverFactor / (rawWeighted * weighted * dilutedFactor) })))
+      .filter((option) => option.ratio >= 0.2 && option.ratio <= 5)
+      .sort((left, right) => Math.abs(Math.log(left.ratio)) - Math.abs(Math.log(right.ratio)))
+    if (!options.length) issues.push('V4_RESEARCH_UNIT_UNRECONCILED')
+    else {
+      weightedScale = options[0].weighted
+      coverScale = options[0].coverScale
+    }
+  } else if (rawCover !== null) {
+    coverScale = 1
+  } else {
+    issues.push('V4_RESEARCH_UNIT_UNRECONCILED')
+  }
+  if (rawWeighted !== null && rawCover !== null) {
+    const options = [1, 1000].map((scale) => ({ scale, ratio: rawCover * scale * coverFactor / (rawWeighted * weightedScale * dilutedFactor) }))
+      .filter((option) => option.ratio >= 0.2 && option.ratio <= 5)
+      .sort((left, right) => Math.abs(Math.log(left.ratio)) - Math.abs(Math.log(right.ratio)))
+    if (!options.length) issues.push('V4_RESEARCH_UNIT_UNRECONCILED')
+    else coverScale = options[0].scale
+  }
+  return { weightedScale, coverScale, issues: [...new Set(issues)] }
 }
 
 export function shareAdjustment (ticker, end, splitOverride = null, context = { asOf }) {
   const entries = splitOverride || splits[ticker] || []
+  const filedAt = context.filed ?? end
   return entries.reduce((factor, split) => {
-    if (split.date <= context.asOf && end < split.date) return factor * split.factor
-    if (split.date > context.asOf && end >= split.date) return factor * split.factor
+    if (split.date <= context.asOf && split.date > filedAt) return factor * split.factor
+    if (split.date > context.asOf && split.date <= filedAt) return factor / split.factor
     return factor
   }, 1)
 }
@@ -91,18 +133,22 @@ export function yearRow (raw, cik, ticker, year, { visibleOnly, outcomeVersion =
   const income = fact('NetIncomeLoss') || fact('NetIncomeLossAvailableToCommonStockholdersBasic')
   const diluted = fact('WeightedAverageNumberOfDilutedSharesOutstanding', 'shares')
     || fact('WeightedAverageNumberOfSharesOutstandingBasic', 'shares')
-  const sharesFact = coverShares(raw, year, visibleOnly, context, filing)
+  const epsFact = fact('EarningsPerShareDiluted', 'USD/shares')
+  const sharesFact = coverShares(raw, year, visibleOnly, context, outcomeVersion === 'first-as-filed' ? filing : null)
   const equityRows = (visible) => units(raw, 'us-gaap', 'StockholdersEquity', 'USD')
     .concat(units(raw, 'us-gaap', 'StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest', 'USD'))
-    .filter((fact) => fact.form === '10-K' && sameFiling(fact, filing) && !fact.start && (!visible || (fact.filed <= context.cutoff && fact.end <= context.asOf)))
+    .filter((fact) => fact.form === '10-K' && sameFiling(fact, filing) && !fact.start && (!visible || visibleFact(fact, context)))
   const equity = latest(equityRows(visibleOnly).filter((fact) => income && fact.end === income.end))
   const nearEquityEnd = (concept) => latest(units(raw, 'us-gaap', concept, 'USD').filter((fact) =>
     fact.form === '10-K' && sameFiling(fact, filing) && !fact.start && equity && Math.abs(days(equity.end, fact.end)) <= 3 &&
-    (!visibleOnly || (fact.filed <= context.cutoff && fact.end <= context.asOf))))
+    (!visibleOnly || visibleFact(fact, context))))
   const goodwill = nearEquityEnd('Goodwill')
   const intangibles = nearEquityEnd('IntangibleAssetsNetExcludingGoodwill')
   const tangibleEquity = equity ? Number(equity.val) - Number(goodwill?.val || 0) - Number(intangibles?.val || 0) : null
-  const openingRows = equityRows(visibleOnly).filter((fact) => income && days(income.start, fact.end) >= 1 && days(income.start, fact.end) <= 45)
+  const openingRows = units(raw, 'us-gaap', 'StockholdersEquity', 'USD')
+    .concat(units(raw, 'us-gaap', 'StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest', 'USD'))
+    .filter((fact) => fact.form === '10-K' && !fact.start && income && days(income.start, fact.end) >= 1 && days(income.start, fact.end) <= 45
+      && (!visibleOnly || visibleFact(fact, context)))
   const opening = latest(openingRows)
   const ocf = fact('NetCashProvidedByUsedInOperatingActivities')
     || fact('NetCashProvidedByUsedInOperatingActivitiesContinuingOperations')
@@ -117,23 +163,47 @@ export function yearRow (raw, cik, ticker, year, { visibleOnly, outcomeVersion =
   const dividends = fact('CommonStockDividendsPerShareDeclared', 'USD/shares')
     || fact('CommonStockDividendsPerShareCashPaid', 'USD/shares')
   if (!income || requireDiluted && !diluted || !sharesFact) return null
-  const factor = shareAdjustment(ticker, sharesFact.end, splitOverride, context)
-  const shares = Number(sharesFact.val) / factor
-  const eps = diluted ? ratio(income.val, diluted.val) : null
-  const adjustedEps = eps === null ? null : eps * factor
-  const fcf = ocf && capex ? (Number(ocf.val) - Number(capex.val)) / shares : null
-  const yearSources = [income, diluted, sharesFact, equity, goodwill, intangibles, ocf, capex, revenue, operating, dividends].filter(Boolean).map((fact) => source(fact, cik))
+  const epsFactor = shareAdjustment(ticker, epsFact?.end ?? income.end, splitOverride, { ...context, filed: epsFact?.filed ?? income.filed })
+  const dilutedFactor = shareAdjustment(ticker, diluted?.end ?? income.end, splitOverride, { ...context, filed: diluted?.filed ?? income.filed })
+  const coverFactor = shareAdjustment(ticker, sharesFact.end, splitOverride, { ...context, filed: sharesFact.filed })
+  const scale = reconcileShareScale({ income, diluted, eps: epsFact, cover: sharesFact, dilutedFactor, coverFactor })
+  const unitReasons = [...scale.issues]
+  const weightedShares = diluted && unitReasons.length === 0 ? Number(diluted.val) * scale.weightedScale * dilutedFactor : null
+  const derivedWeightedShares = !diluted && epsFact && unitReasons.length === 0 ? Number(income.val) / Number(epsFact.val) * epsFactor : null
+  const shares = unitReasons.length === 0 ? Number(sharesFact.val) * scale.coverScale * coverFactor : null
+  const eps = unitReasons.length === 0
+    ? epsFact ? Number(epsFact.val) / epsFactor : weightedShares ? Number(income.val) / weightedShares : null
+    : null
+  const fcf = ocf && capex && shares > 0 ? (Number(ocf.val) - Number(capex.val)) / shares : null
+  const availability = [income, diluted, epsFact, sharesFact].filter(Boolean).map((fact) => filingAvailability(fact, context.exchange, context.filingTimes))
+  const effectiveDates = availability.map((row) => row.effectiveDate).filter(Boolean).sort()
+  const availabilityReasons = [...new Set(availability.flatMap((row) => row.reason ? [row.reason] : []))]
+  const yearSources = [income, diluted, epsFact, sharesFact, equity, goodwill, intangibles, ocf, capex, revenue, operating, dividends].filter(Boolean).map((fact) => source(fact, cik))
+  const unitAudit = {
+    currency: 'USD',
+    targetBasis: 'decision-date-common-share',
+    eps: { rawUnit: 'USD/shares', rawValue: epsFact?.val ?? null, filed: epsFact?.filed ?? income.filed, targetSharesPerRawShare: epsFactor, value: eps },
+    weightedShares: { rawUnit: 'shares', rawValue: diluted?.val ?? null, filed: diluted?.filed ?? income.filed, scaleFactor: scale.weightedScale, targetSharesPerRawShare: dilutedFactor, value: weightedShares ?? derivedWeightedShares },
+    endingShares: { rawUnit: 'shares', rawValue: sharesFact.val, filed: sharesFact.filed, scaleFactor: scale.coverScale, targetSharesPerRawShare: coverFactor, value: shares },
+  }
   return {
     fy: year,
     periodStart: income.start,
     periodEnd: income.end,
-    availableAt: income.filed,
+    availableAt: availability.map((row) => row.acceptedAt).filter(Boolean).sort().at(-1) ?? income.filed,
+    effectiveAt: effectiveDates.at(-1) ?? null,
+    availabilityReasons,
+    availability: availability.find((row) => row.acceptedAt) ?? availability[0] ?? null,
+    unitReconciled: unitReasons.length === 0,
+    unitReasons,
+    unitAudit,
     outcomeVersion,
     source: source(income, cik),
+    sharesSource: source(sharesFact, cik),
     sources: [...new Set(yearSources)],
     income: income.val,
     nonoperatingGain: nonoperatingGain?.val ?? 0,
-    dilutedShares: diluted?.val ?? null,
+    dilutedShares: weightedShares ?? derivedWeightedShares,
     shares,
     openingEquity: opening?.val ?? null,
     equity: equity?.val ?? null,
@@ -143,12 +213,12 @@ export function yearRow (raw, cik, ticker, year, { visibleOnly, outcomeVersion =
     sbc: sbc?.val ?? null,
     revenue: revenue?.val ?? null,
     operatingIncome: operating?.val ?? null,
-    eps: adjustedEps,
+    eps,
     fcf,
-    revenuePerShare: revenue ? Number(revenue.val) / shares : null,
-    operatingPerShare: operating ? Number(operating.val) / shares : null,
-    bookPerShare: tangibleEquity ? tangibleEquity / shares : null,
-    dividendsPerShare: dividends ? Number(dividends.val) * factor : null,
+    revenuePerShare: revenue && shares > 0 ? Number(revenue.val) / shares : null,
+    operatingPerShare: operating && shares > 0 ? Number(operating.val) / shares : null,
+    bookPerShare: tangibleEquity && shares > 0 ? tangibleEquity / shares : null,
+    dividendsPerShare: dividends && unitReasons.length === 0 ? Number(dividends.val) / epsFactor : null,
   }
 }
 
@@ -173,6 +243,10 @@ function panelCompany (ticker, cik, { context, financialSet, nasdaqSet, changedS
   const changed = changedSet.has(ticker)
   if (changed) reasons.push('ISSUER_OR_CLAIM_CHANGED')
   if (outcomes.length !== 10) reasons.push('INCOMPLETE_TEN_YEAR_OUTCOME')
+  for (const row of [latest, ...outcomes]) {
+    if (!row.unitReconciled) reasons.push(...row.unitReasons)
+    if (!row.effectiveAt) reasons.push('V4_RESEARCH_FILING_TIME_MISSING')
+  }
   const shareRows = [latest, ...outcomes]
   for (let index = 1; index < shareRows.length; index++) {
     const change = shareRows[index].shares / shareRows[index - 1].shares
@@ -185,18 +259,19 @@ function panelCompany (ticker, cik, { context, financialSet, nasdaqSet, changedS
     factsSha256: raw.sourceFactsSha256 || createHash('sha256').update(bytes).digest('hex'),
     status: reasons.length ? 'excluded' : 'eligible', reasons: [...new Set(reasons)],
     breakFrom: changed ? 'issuerOrClaimChanged' : null,
-    epsSeries: history.map((row) => ({ fy: row.fy, val: row.eps, periodStart: row.periodStart, periodEnd: row.periodEnd, availableAt: row.availableAt, source: row.source })),
+    epsSeries: history.map((row) => ({ fy: row.fy, val: row.eps, periodStart: row.periodStart, periodEnd: row.periodEnd, availableAt: row.availableAt, effectiveAt: row.effectiveAt, availability: row.availability, availabilityReasons: row.availabilityReasons, unitReconciled: row.unitReconciled, unitReasons: row.unitReasons, unitAudit: row.unitAudit, source: row.source })),
     baseYears: history.slice(-3).map((row) => ({
-      fy: row.fy, periodStart: row.periodStart, periodEnd: row.periodEnd, availableAt: row.availableAt,
+      fy: row.fy, periodStart: row.periodStart, periodEnd: row.periodEnd, availableAt: row.availableAt, effectiveAt: row.effectiveAt,
+      availabilityReasons: row.availabilityReasons, availability: row.availability, unitReconciled: row.unitReconciled, unitReasons: row.unitReasons, unitAudit: row.unitAudit,
       income: row.income, openingEquity: row.openingEquity, ocf: row.ocf, capex: row.capex, shares: row.shares,
       depreciation: row.depreciation, sbc: row.sbc, nonoperatingGain: row.nonoperatingGain, operatingIncome: row.operatingIncome,
       dividendsPerShare: row.dividendsPerShare,
       source: row.source,
     })),
-    revenueChecks: history.map((row) => ({ fy: row.fy, periodStart: row.periodStart, periodEnd: row.periodEnd, availableAt: row.availableAt, revenue: row.revenue, shares: row.shares, source: row.source })),
-    observations: outcomes.map((row) => ({ fy: row.fy, periodStart: row.periodStart, periodEnd: row.periodEnd, ocf: row.ocf, capex: row.capex, shares: row.shares, source: row.source })),
-    epsObservations: outcomes.map((row) => ({ fy: row.fy, periodStart: row.periodStart, periodEnd: row.periodEnd, eps: row.eps, source: row.source })),
-    outcomeAudit: outcomes.map((row) => ({ fy: row.fy, periodStart: row.periodStart, periodEnd: row.periodEnd, shares: row.shares, eps: row.eps, fcf: row.fcf, sources: row.sources })),
+    revenueChecks: history.map((row) => ({ fy: row.fy, periodStart: row.periodStart, periodEnd: row.periodEnd, availableAt: row.availableAt, effectiveAt: row.effectiveAt, revenue: row.revenue, shares: row.shares, source: row.source })),
+    observations: outcomes.map((row) => ({ fy: row.fy, periodStart: row.periodStart, periodEnd: row.periodEnd, availableAt: row.availableAt, effectiveAt: row.effectiveAt, ocf: row.ocf, capex: row.capex, shares: row.shares, unitReconciled: row.unitReconciled, unitReasons: row.unitReasons, unitAudit: row.unitAudit, source: row.source })),
+    epsObservations: outcomes.map((row) => ({ fy: row.fy, periodStart: row.periodStart, periodEnd: row.periodEnd, availableAt: row.availableAt, effectiveAt: row.effectiveAt, eps: row.eps, unitReconciled: row.unitReconciled, unitReasons: row.unitReasons, source: row.source })),
+    outcomeAudit: outcomes.map((row) => ({ fy: row.fy, periodStart: row.periodStart, periodEnd: row.periodEnd, availableAt: row.availableAt, effectiveAt: row.effectiveAt, shares: row.shares, eps: row.eps, fcf: row.fcf, unitAudit: row.unitAudit, sources: row.sources })),
   }
   if (company.status === 'eligible' && (!(latest.eps > 0) || company.baseYears.some((row) => !(row.openingEquity > 0)))) {
     company.status = 'refused'
@@ -212,7 +287,7 @@ export function buildFrozenPanel ({
   financial: financialRoster = [], nasdaq: nasdaqRoster = [],
   changedClaims = [], splitOverrides = {}, source, classificationSource = 'frozen-sector-review',
 }) {
-  const context = { asOf: panelAsOf, cutoff: panelCutoff }
+  const context = { asOf: panelAsOf, cutoff: panelCutoff, filingTimes: loadFilingTimes() }
   const financialSet = new Set(financialRoster)
   const nasdaqSet = new Set(nasdaqRoster)
   const changedSet = new Set(changedClaims)

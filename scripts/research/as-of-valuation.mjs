@@ -2,18 +2,23 @@ import { fundamentalsFromFacts } from '../../src/data/providers/edgar-xbrl.js'
 import { toStock } from '../../src/lib/stockRecord.js'
 import { classifyV1, policyValueV1 as policyValue, presentValueV1 as presentValue } from './kernel-v1.mjs'
 import { median, shareholderValue } from './owner-earnings.mjs'
+import { filingAvailability } from './filing-availability.mjs'
 
 export const round = x => Number.isFinite(x) ? Math.round(x * 10000) / 10000 : null
 export const days = (a, b) => (Date.parse(a) - Date.parse(b)) / 86400000
 
-export function availableFacts (raw, date) {
+export function availableFacts (raw, date, filingTimes = null, exchange = 'NYSE') {
   const facts = {}
   for (const [ns, concepts] of Object.entries(raw.facts)) {
     facts[ns] = {}
     for (const [name, concept] of Object.entries(concepts)) {
       const units = {}
       for (const [unit, values] of Object.entries(concept.units)) {
-        units[unit] = values.filter(v => v.filed && v.filed < date && v.end <= date)
+        units[unit] = values.filter(v => {
+          if (!v.filed || v.end > date) return false
+          const effectiveDate = filingTimes ? filingAvailability(v, exchange, filingTimes).effectiveDate : v.filed
+          return effectiveDate !== null && effectiveDate < date
+        })
       }
       facts[ns][name] = { units }
     }

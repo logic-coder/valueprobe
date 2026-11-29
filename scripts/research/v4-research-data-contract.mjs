@@ -99,6 +99,7 @@ function validateDecisionLineage (issues, row, rowPath, decisionAt) {
     return
   }
   if (validDate(row?.availableAt) && datePart(row.availableAt) > datePart(decisionAt)) issue(issues, 'V4_RESEARCH_FACT_NOT_PIT', `${rowPath}.availableAt`, 'Input fact was not available at the row decision date')
+  if (validDate(row?.effectiveAt) && datePart(row.effectiveAt) > datePart(decisionAt)) issue(issues, 'V4_RESEARCH_FACT_NOT_PIT', `${rowPath}.effectiveAt`, 'Input fact became effective after the row decision date')
   if (validDate(row?.periodEnd) && datePart(row.periodEnd) > datePart(decisionAt)) issue(issues, 'V4_RESEARCH_FACT_NOT_PIT', `${rowPath}.periodEnd`, 'Input period ends after the row decision date')
   const membership = row?.membershipEvidence
   if (membership == null) return
@@ -122,6 +123,16 @@ function validateRowSet (issues, rows, path, { asOf, entryDate, entryYear, outco
     if (!validDate(row?.availableAt)) issue(issues, 'V4_RESEARCH_DATA_LINEAGE_MISSING', `${rowPath}.availableAt`, 'Fact availability timestamp is required')
     else if (!outcome && validDate(asOf) && datePart(row.availableAt) > datePart(asOf)) issue(issues, 'V4_RESEARCH_FACT_NOT_PIT', `${rowPath}.availableAt`, 'Input fact was not available at entry')
     if (!outcome) validateDecisionLineage(issues, row, rowPath, row?.decisionAt)
+    if (row?.unitReconciled !== undefined && (
+      ![true, false].includes(row.unitReconciled)
+      || !Array.isArray(row.unitReasons)
+      || row.unitReconciled && row.unitReasons.length
+      || !row.unitReconciled && !row.unitReasons.includes('V4_RESEARCH_UNIT_UNRECONCILED')
+      || row.unitAudit?.targetBasis !== 'decision-date-common-share'
+      || !['eps', 'weightedShares', 'endingShares'].every((field) => row.unitAudit?.[field]?.rawUnit)
+    )) {
+      issue(issues, 'V4_RESEARCH_UNIT_UNRECONCILED', `${rowPath}.unitAudit`, 'Unit reconciliation must be explicit and retain registered refusal reasons')
+    }
     if (!validDate(row?.periodEnd) && !outcome) issue(issues, 'V4_RESEARCH_DATA_LINEAGE_MISSING', `${rowPath}.periodEnd`, 'Fact period end is required')
     if (outcome && path.endsWith('.observations') && !validDate(row?.periodStart)) issue(issues, 'V4_RESEARCH_DATA_LINEAGE_MISSING', `${rowPath}.periodStart`, 'Outcome period start is required for first-stub cash proration')
     if (validDate(row?.periodStart) && validDate(row?.periodEnd) && datePart(row.periodStart) > datePart(row.periodEnd)) issue(issues, 'V4_RESEARCH_INPUT_MISSING', `${rowPath}.periodStart`, 'Fact period start follows period end')
@@ -159,16 +170,21 @@ function validateV3Forecasts (issues, forecasts, path, asOf) {
     }
     const quote = row?.quote
     if (quote != null) {
-      const priorDays = validDate(quote.asOf) && validDate(row?.decisionAt) ? calendarDays(row.decisionAt, quote.asOf) : null
+      const mode = row.quoteSelectionMode ?? quote.selectionMode
+      const effectiveDate = quote.effectiveDate ?? row.effectiveAt ?? row.decisionAt
+      const lag = validDate(quote.asOf) && validDate(effectiveDate) ? Math.abs(calendarDays(quote.asOf, effectiveDate)) : null
+      const timingValid = mode === 'prior-close'
+        ? validDate(quote.asOf) && validDate(row?.decisionAt) && datePart(quote.asOf) <= datePart(row.decisionAt)
+        : mode === 'on-or-after-effective' && validDate(quote.asOf) && datePart(quote.asOf) >= datePart(effectiveDate)
       if (!text(quote.source) || !text(quote.sourceUrl) || quote.currency !== 'USD' || quote.adjustment !== 'none' || quote.interval !== 'daily'
         || !HASH.test(quote.seriesSha256 ?? '') || !(Number(quote.price) > 0) || !validDate(quote.asOf) || quote.decisionAt !== row?.decisionAt
+        || !validDate(quote.effectiveDate) || !['prior-close', 'on-or-after-effective'].includes(quote.selectionMode) || mode !== quote.selectionMode
         || !validDate(quote.nextTradingDay) || datePart(quote.nextTradingDay) <= datePart(quote.asOf)
-        || !Number.isInteger(Number(quote.priorCalendarDays)) || Number(quote.priorCalendarDays) !== priorDays || !(priorDays >= 0 && priorDays <= 7)) {
-        issue(issues, 'V4_RESEARCH_DATA_LINEAGE_MISSING', `${rowPath}.quote`, 'Verified unadjusted daily quote lineage and actual prior trading day are required')
+        || !Number.isInteger(Number(lag)) || Number(quote.quoteLagCalendarDays) !== lag || !(lag >= 0 && lag <= 7) || !timingValid
+        || quote.unitAudit?.reconciled !== true || quote.unitAudit?.price !== quote.price || quote.unitAudit?.targetUnit !== 'USD/ordinary-share') {
+        issue(issues, 'V4_RESEARCH_DATA_LINEAGE_MISSING', `${rowPath}.quote`, 'Verified quote timing, units and actual trading-session close are required')
       }
-      if (validDate(row?.decisionAt) && validDate(quote.asOf) && datePart(quote.asOf) > datePart(row.decisionAt)) {
-        issue(issues, 'V4_RESEARCH_FACT_NOT_PIT', `${rowPath}.quote.asOf`, 'Quote follows the decision date')
-      }
+      if (!timingValid) issue(issues, 'V4_RESEARCH_FACT_NOT_PIT', `${rowPath}.quote.asOf`, 'Quote is outside the registered decision-close window')
     }
     if (row?.price !== (row?.quote?.price ?? null)) issue(issues, 'V4_RESEARCH_DATA_LINEAGE_MISSING', `${rowPath}.price`, 'Replay price must match the frozen decision-date quote')
     if (row?.marginAssessable !== (row?.status === 'ok' && Boolean(row?.quote) && Number.isFinite(row.marginOfSafety)) || row?.marginAssessable && !Number.isFinite(row.marginOfSafety) || !row?.marginAssessable && row?.marginOfSafety !== null) issue(issues, 'V4_RESEARCH_INPUT_MISSING', rowPath, 'Margin assessability must follow successful valuation, quote availability and a finite margin')
@@ -206,6 +222,11 @@ export function validateV4ResearchPanel (panel, { asOf } = {}) {
     if (!['eligible', 'excluded', 'refused'].includes(company?.status)) issue(issues, 'V4_RESEARCH_INPUT_MISSING', `${path}.status`, 'Known company status is required')
     if (company?.status !== 'eligible' && (!Array.isArray(company.reasons) || !company.reasons.length)) issue(issues, 'V4_RESEARCH_INPUT_MISSING', `${path}.reasons`, 'Excluded and refused companies require reasons')
     if (!HASH.test(company?.factsSha256 ?? '')) issue(issues, 'V4_RESEARCH_DATA_LINEAGE_MISSING', `${path}.factsSha256`, 'Source facts hash is required')
+    const security = company?.quoteSecurity
+    if (!['ordinary-common', 'adr'].includes(security?.securityPath) || security.quoteCurrency !== 'USD' || security.financialCurrency !== 'USD'
+      || !(Number(security.adrRatio) > 0) || security.securityPath === 'ordinary-common' && security.adrRatio !== 1 || !Array.isArray(security.spinOffs)) {
+      issue(issues, 'V4_RESEARCH_QUOTE_UNIT_UNRECONCILED', `${path}.quoteSecurity`, 'Quote currency, security path, ADR ratio and spin-off inventory are required')
+    }
     const lineage = company.lineage
     if (!lineage || lineage.sourceFactsSha256 !== company.factsSha256 || !Array.isArray(lineage.transformations) || !lineage.transformations.length) {
       issue(issues, 'V4_RESEARCH_DATA_LINEAGE_MISSING', `${path}.lineage`, 'Complete source-to-panel lineage is required')

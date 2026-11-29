@@ -1,0 +1,91 @@
+import { readFileSync } from 'node:fs'
+import { describe, expect, it } from 'vitest'
+import { filingAvailability, loadFilingTimes } from '../../scripts/research/filing-availability.mjs'
+import { yearRow } from '../../scripts/research/pit-panel-2015.mjs'
+import { selectDecisionDailyClose } from '../../scripts/research/fetch-v4-decision-market-inputs.mjs'
+
+const annualFact = (val, end, filed, extra = {}) => ({
+  val, end, filed, accn: '0000000000-15-000001', form: '10-K', acceptanceDateTime: `${filed}T15:00:00Z`, ...extra,
+})
+
+function annualRaw ({ income = 1200, eps = 12, diluted = 100, cover = 100, filed = '2015-02-02', end = '2014-12-31' } = {}) {
+  const start = `${end.slice(0, 4)}-01-01`
+  return {
+    facts: {
+      'us-gaap': {
+        NetIncomeLoss: { units: { USD: [annualFact(income, end, filed, { start })] } },
+        EarningsPerShareDiluted: { units: { 'USD/shares': [annualFact(eps, end, filed, { start })] } },
+        WeightedAverageNumberOfDilutedSharesOutstanding: { units: { shares: [annualFact(diluted, end, filed, { start })] } },
+        NetCashProvidedByUsedInOperatingActivities: { units: { USD: [annualFact(800, end, filed, { start })] } },
+        PaymentsToAcquirePropertyPlantAndEquipment: { units: { USD: [annualFact(300, end, filed, { start })] } },
+      },
+      dei: { EntityCommonStockSharesOutstanding: { units: { shares: [annualFact(cover, end, filed)] } } },
+    },
+  }
+}
+
+describe('decision-date unit and filing-time reconciliation', () => {
+  it('keeps AAPL FY2013 diluted EPS at the reported 5.68 after the 2015 restatement', () => {
+    const raw = JSON.parse(readFileSync('tmp-historical-facts/320193.json', 'utf8'))
+    const row = yearRow(raw, 320193, 'AAPL', 2013, { visibleOnly: true }, null, {
+      asOf: '2015-10-30', cutoff: '2015-10-30T23:59:59Z', exchange: 'NASDAQ', filingTimes: loadFilingTimes(),
+    })
+    expect(row.eps).toBe(5.68)
+    expect(row.unitAudit.eps).toMatchObject({ rawUnit: 'USD/shares', rawValue: 5.68, targetSharesPerRawShare: 1, value: 5.68 })
+    expect(row.shares).toBe(899738000 * 7)
+    expect(row.unitAudit.endingShares).toMatchObject({ rawValue: 899738000, targetSharesPerRawShare: 7 })
+  })
+
+  it('moves AAPL after-close acceptance off the same-day close', () => {
+    const availability = filingAvailability({ accn: '0001193125-15-356351', filed: '2015-10-28' }, 'NASDAQ', loadFilingTimes())
+    expect(availability).toMatchObject({
+      acceptedAt: '2015-10-28T20:31:09.000Z', acceptedLocalAt: '2015-10-28T16:31:09',
+      exchangeTimeZone: 'America/New_York', effectiveDate: '2015-10-29', sameDayCloseEligible: false,
+    })
+    const selected = selectDecisionDailyClose([
+      { asOf: '2015-10-28', price: 119 },
+      { asOf: '2015-10-29', price: 120 },
+    ], { decisionAt: availability.effectiveDate, effectiveDate: availability.effectiveDate, selectionMode: 'on-or-after-effective' })
+    expect(selected.selected.asOf).toBe('2015-10-29')
+  })
+
+  it('uses the conservative next-day rule for date-only filings and the following actual session', () => {
+    const availability = filingAvailability({ accn: 'missing', filed: '2015-10-30' }, 'NYSE', new Map())
+    expect(availability).toMatchObject({ precision: 'date-only', effectiveDate: '2015-10-31', sameDayCloseEligible: false, reason: 'V4_RESEARCH_FILING_TIME_MISSING' })
+    const selected = selectDecisionDailyClose([
+      { asOf: '2015-10-30', price: 100 },
+      { asOf: '2015-11-02', price: 101 },
+    ], { decisionAt: availability.effectiveDate, effectiveDate: availability.effectiveDate, selectionMode: 'on-or-after-effective' })
+    expect(selected).toMatchObject({ selected: { asOf: '2015-11-02' }, quoteLagCalendarDays: 2 })
+  })
+
+  it('converts a forward split once for EPS, weighted shares and ending shares', () => {
+    const raw = annualRaw({ income: 400000000, eps: 40, diluted: 10000000, cover: 9000000, filed: '2011-02-01', end: '2010-12-31' })
+    const row = yearRow(raw, 1, 'FORWARD', 2010, { visibleOnly: true }, [{ date: '2014-06-09', factor: 7 }], { asOf: '2015-10-30', exchange: 'NYSE', filingTimes: new Map() })
+    expect(row).toMatchObject({ eps: 40 / 7, dilutedShares: 70000000, shares: 63000000, unitReconciled: true })
+    expect(row.unitAudit.eps.targetSharesPerRawShare).toBe(7)
+    expect(row.unitAudit.weightedShares.targetSharesPerRawShare).toBe(7)
+    expect(row.unitAudit.endingShares.targetSharesPerRawShare).toBe(7)
+  })
+
+  it('converts a reverse split in the opposite per-share direction', () => {
+    const raw = annualRaw({ income: 40000000, eps: 4, diluted: 10000000, cover: 9000000, filed: '2015-02-02', end: '2014-12-31' })
+    const row = yearRow(raw, 1, 'REVERSE', 2014, { visibleOnly: true }, [{ date: '2020-01-01', factor: 0.1 }], { asOf: '2020-06-30', exchange: 'NYSE', filingTimes: new Map() })
+    expect(row).toMatchObject({ eps: 40, dilutedShares: 1000000, shares: 900000, unitReconciled: true })
+    expect(row.unitAudit.eps.targetSharesPerRawShare).toBe(0.1)
+    expect(row.unitAudit.endingShares.targetSharesPerRawShare).toBe(0.1)
+  })
+
+  it('reconciles thousand-scaled SEC share facts and cash per share', () => {
+    const row = yearRow(annualRaw({ income: 1200000000, diluted: 100000, cover: 100000 }), 1, 'SCALED', 2014, { visibleOnly: true })
+    expect(row).toMatchObject({ eps: 12, dilutedShares: 100000000, shares: 100000000, fcf: 0.000005, unitReconciled: true })
+    expect(row.unitAudit.weightedShares.scaleFactor).toBe(1000)
+    expect(row.unitAudit.endingShares.scaleFactor).toBe(1000)
+    expect(row.fcf * row.shares).toBeCloseTo(row.ocf - row.capex, 8)
+  })
+
+  it('preserves a reason code and withholds per-share outputs when units conflict', () => {
+    const row = yearRow(annualRaw({ eps: 99 }), 1, 'BROKEN', 2014, { visibleOnly: true })
+    expect(row).toMatchObject({ eps: null, dilutedShares: null, shares: null, fcf: null, unitReconciled: false, unitReasons: ['V4_RESEARCH_UNIT_UNRECONCILED'] })
+  })
+})

@@ -3,7 +3,7 @@
   "kind": "v4-research-purged-walk-forward-validation",
   "policyVersion": "v4",
   "protocolVersion": "v4",
-  "protocolHash": "f8438becb5d9b485e4a1f007fd709c5fdc98ac92ab57ba8502a864d86e9c3ba8",
+  "protocolHash": "55c0448ff74c09ddacd3aff0bbc0fe911fe308142ed00d95910cc49d278e8207",
   "officialBaseline": "v3",
   "release": {
     "stage": "research",
@@ -50,7 +50,7 @@
       "bootstrapReplicates": 2000,
       "bootstrapSeed": 7795529
     },
-    "protocolHash": "f8438becb5d9b485e4a1f007fd709c5fdc98ac92ab57ba8502a864d86e9c3ba8",
+    "protocolHash": "55c0448ff74c09ddacd3aff0bbc0fe911fe308142ed00d95910cc49d278e8207",
     "finalHoldout": {
       "sealed": false,
       "source": "scripts/research/v4-final-holdout-panel-2016.json",
@@ -81,7 +81,7 @@
     "actualUniverseHash": "2337d3f314ee68fa1c96270ff41ceb90e114f7fc0574583353ba6278a8305d43",
     "canonicalPanelUniverseHash": "f87fbcdb952c56afeef050392c67b1052f79b0e00315c9e491a6b001974ef9b8",
     "expectedPanelSha256": null,
-    "actualPanelSha256": "ae2afb314f19da725fd8e6d9d3c1e1501594f1d13012cc8f96569f90eac4637d",
+    "actualPanelSha256": "5b6da9f8de96c37f58b48c7aedf3aca28340f02716e013e2e3754853f667972c",
     "safetyMarginFeasibility": {
       "universe": 36,
       "positiveSignals": 10,
@@ -202,7 +202,7 @@
       "disjointDecisionPeriods": true,
       "developmentDecisionRange": [
         "2015-02-05",
-        "2015-02-27"
+        "2015-02-28"
       ],
       "holdoutDecisionRange": [
         "2016-03-31",
@@ -211,7 +211,7 @@
     }
   },
   "development": {
-    "rows": 17,
+    "rows": 16,
     "skipped": [
       {
         "cik": 66740,
@@ -305,16 +305,6 @@
       },
       {
         "cik": 40545,
-        "fy": 2013,
-        "reason": "V4_RESEARCH_INPUT_MISSING"
-      },
-      {
-        "cik": 886982,
-        "fy": 2012,
-        "reason": "V4_RESEARCH_INPUT_MISSING"
-      },
-      {
-        "cik": 886982,
         "fy": 2013,
         "reason": "V4_RESEARCH_INPUT_MISSING"
       },
@@ -498,15 +488,15 @@
       "forecasts": 140,
       "published": 138,
       "publicationRate": 0.9857,
-      "pairedCashRows": 17,
-      "cashRows": 17,
+      "pairedCashRows": 16,
+      "cashRows": 16,
       "refused": 2,
       "refusals": [
         {
           "cik": 320193,
           "ticker": "AAPL",
           "fy": 2012,
-          "decisionAt": "2014-10-27",
+          "decisionAt": "2014-10-28",
           "reasons": [
             "CASH_UNRECONCILED"
           ]
@@ -564,7 +554,7 @@
           "cik": 66740,
           "ticker": "MMM",
           "fy": 2010,
-          "decisionAt": "2013-02-14",
+          "decisionAt": "2013-02-15",
           "warnings": [
             "SHORT_HISTORY",
             "PERSISTENT_STEP_BASE"
@@ -574,7 +564,7 @@
           "cik": 66740,
           "ticker": "MMM",
           "fy": 2011,
-          "decisionAt": "2014-02-13",
+          "decisionAt": "2014-02-14",
           "warnings": [
             "SHORT_HISTORY",
             "CASH_PERIOD_LAG"
@@ -584,7 +574,7 @@
           "cik": 66740,
           "ticker": "MMM",
           "fy": 2012,
-          "decisionAt": "2015-02-12",
+          "decisionAt": "2015-02-13",
           "warnings": [
             "CASH_PERIOD_LAG"
           ]
@@ -593,7 +583,7 @@
           "cik": 66740,
           "ticker": "MMM",
           "fy": 2013,
-          "decisionAt": "2015-02-12",
+          "decisionAt": "2015-02-13",
           "warnings": [
             "CASH_PERIOD_LAG"
           ]
@@ -602,7 +592,7 @@
           "cik": 66740,
           "ticker": "MMM",
           "fy": 2014,
-          "decisionAt": "2015-02-12",
+          "decisionAt": "2015-02-13",
           "warnings": [
             "CASH_PERIOD_LAG"
           ]
@@ -667,7 +657,7 @@
           "cik": 320193,
           "ticker": "AAPL",
           "fy": 2010,
-          "decisionAt": "2012-10-31",
+          "decisionAt": "2012-11-01",
           "warnings": [
             "CAPPED_GROWTH",
             "SHORT_HISTORY",
@@ -689,7 +679,7 @@
           "cik": 320193,
           "ticker": "AAPL",
           "fy": 2012,
-          "decisionAt": "2014-10-27",
+          "decisionAt": "2014-10-28",
           "warnings": [
             "NORMALIZED_EPS",
             "REGIME_UNCERTAIN",
@@ -700,7 +690,7 @@
           "cik": 320193,
           "ticker": "AAPL",
           "fy": 2013,
-          "decisionAt": "2015-10-28",
+          "decisionAt": "2015-10-29",
           "warnings": [
             "REGIME_UNCERTAIN"
           ]
@@ -709,7 +699,7 @@
           "cik": 320193,
           "ticker": "AAPL",
           "fy": 2014,
-          "decisionAt": "2015-10-28",
+          "decisionAt": "2015-10-29",
           "warnings": [
             "REGIME_UNCERTAIN"
           ]
@@ -766,11 +756,10 @@
           "cik": 18230,
           "ticker": "CAT",
           "fy": 2010,
-          "decisionAt": "2011-02-22",
+          "decisionAt": "2013-02-19",
           "warnings": [
             "SHORT_HISTORY",
-            "NO_WINDOW_ZERO_START",
-            "CASH_DIVERGENCE"
+            "PERSISTENT_STEP_BASE"
           ]
         },
         {
@@ -787,7 +776,7 @@
           "cik": 18230,
           "ticker": "CAT",
           "fy": 2012,
-          "decisionAt": "2015-02-17",
+          "decisionAt": "2015-02-18",
           "warnings": [
             "CASH_PERIOD_LAG"
           ]
@@ -796,7 +785,7 @@
           "cik": 18230,
           "ticker": "CAT",
           "fy": 2013,
-          "decisionAt": "2015-02-17",
+          "decisionAt": "2015-02-18",
           "warnings": [
             "CASH_PERIOD_LAG"
           ]
@@ -805,7 +794,7 @@
           "cik": 18230,
           "ticker": "CAT",
           "fy": 2014,
-          "decisionAt": "2015-02-17",
+          "decisionAt": "2015-02-18",
           "warnings": [
             "CASH_PERIOD_LAG"
           ]
@@ -845,7 +834,7 @@
           "cik": 858877,
           "ticker": "CSCO",
           "fy": 2011,
-          "decisionAt": "2013-09-10",
+          "decisionAt": "2013-09-11",
           "warnings": [
             "SHORT_HISTORY",
             "OWNER_BASE_GAP",
@@ -856,7 +845,7 @@
           "cik": 858877,
           "ticker": "CSCO",
           "fy": 2012,
-          "decisionAt": "2014-09-09",
+          "decisionAt": "2014-09-10",
           "warnings": [
             "SHORT_HISTORY",
             "CASH_PERIOD_LAG"
@@ -866,7 +855,7 @@
           "cik": 858877,
           "ticker": "CSCO",
           "fy": 2013,
-          "decisionAt": "2015-09-08",
+          "decisionAt": "2015-09-09",
           "warnings": [
             "CASH_PERIOD_LAG"
           ]
@@ -875,7 +864,7 @@
           "cik": 858877,
           "ticker": "CSCO",
           "fy": 2014,
-          "decisionAt": "2015-09-08",
+          "decisionAt": "2015-09-09",
           "warnings": [
             "CASH_PERIOD_LAG"
           ]
@@ -912,7 +901,7 @@
           "cik": 30554,
           "ticker": "DD",
           "fy": 2011,
-          "decisionAt": "2014-02-05",
+          "decisionAt": "2014-02-06",
           "warnings": [
             "CAPPED_GROWTH",
             "SHORT_HISTORY",
@@ -923,7 +912,7 @@
           "cik": 30554,
           "ticker": "DD",
           "fy": 2012,
-          "decisionAt": "2015-02-05",
+          "decisionAt": "2015-02-06",
           "warnings": [
             "CAPPED_GROWTH",
             "SHORT_HISTORY",
@@ -934,7 +923,7 @@
           "cik": 30554,
           "ticker": "DD",
           "fy": 2013,
-          "decisionAt": "2015-02-05",
+          "decisionAt": "2015-02-06",
           "warnings": [
             "CAPPED_GROWTH",
             "SHORT_HISTORY",
@@ -945,7 +934,7 @@
           "cik": 30554,
           "ticker": "DD",
           "fy": 2014,
-          "decisionAt": "2015-02-05",
+          "decisionAt": "2015-02-06",
           "warnings": [
             "CAPPED_GROWTH",
             "SHORT_HISTORY",
@@ -956,7 +945,7 @@
           "cik": 34088,
           "ticker": "XOM",
           "fy": 2011,
-          "decisionAt": "2014-02-26",
+          "decisionAt": "2014-02-27",
           "warnings": [
             "SHORT_HISTORY",
             "CASH_MIDPOINT",
@@ -968,7 +957,7 @@
           "cik": 34088,
           "ticker": "XOM",
           "fy": 2012,
-          "decisionAt": "2015-02-25",
+          "decisionAt": "2015-02-26",
           "warnings": [
             "CASH_PERIOD_LAG"
           ]
@@ -977,7 +966,7 @@
           "cik": 34088,
           "ticker": "XOM",
           "fy": 2013,
-          "decisionAt": "2015-02-25",
+          "decisionAt": "2015-02-26",
           "warnings": [
             "CASH_PERIOD_LAG"
           ]
@@ -986,7 +975,7 @@
           "cik": 34088,
           "ticker": "XOM",
           "fy": 2014,
-          "decisionAt": "2015-02-25",
+          "decisionAt": "2015-02-26",
           "warnings": [
             "CASH_PERIOD_LAG"
           ]
@@ -995,7 +984,7 @@
           "cik": 40545,
           "ticker": "GE",
           "fy": 2011,
-          "decisionAt": "2014-02-27",
+          "decisionAt": "2014-02-28",
           "warnings": [
             "SHORT_HISTORY",
             "CASH_DIVERGENCE",
@@ -1006,10 +995,11 @@
           "cik": 40545,
           "ticker": "GE",
           "fy": 2012,
-          "decisionAt": "2015-02-27",
+          "decisionAt": "2015-02-28",
           "warnings": [
             "SHORT_HISTORY",
             "STALE_DATA",
+            "QUOTE_DATE_UNKNOWN",
             "CASH_DIVERGENCE",
             "REGIME_UNCERTAIN",
             "CASH_PERIOD_LAG"
@@ -1019,10 +1009,11 @@
           "cik": 40545,
           "ticker": "GE",
           "fy": 2013,
-          "decisionAt": "2015-02-27",
+          "decisionAt": "2015-02-28",
           "warnings": [
             "SHORT_HISTORY",
             "STALE_DATA",
+            "QUOTE_DATE_UNKNOWN",
             "CASH_DIVERGENCE",
             "REGIME_UNCERTAIN",
             "CASH_PERIOD_LAG"
@@ -1032,10 +1023,11 @@
           "cik": 40545,
           "ticker": "GE",
           "fy": 2014,
-          "decisionAt": "2015-02-27",
+          "decisionAt": "2015-02-28",
           "warnings": [
             "SHORT_HISTORY",
             "STALE_DATA",
+            "QUOTE_DATE_UNKNOWN",
             "CASH_DIVERGENCE",
             "REGIME_UNCERTAIN",
             "CASH_PERIOD_LAG"
@@ -1065,8 +1057,9 @@
           "cik": 886982,
           "ticker": "GS",
           "fy": 2012,
-          "decisionAt": "2015-02-23",
+          "decisionAt": "2015-02-21",
           "warnings": [
+            "QUOTE_DATE_UNKNOWN",
             "REGIME_UNCERTAIN"
           ]
         },
@@ -1074,8 +1067,9 @@
           "cik": 886982,
           "ticker": "GS",
           "fy": 2013,
-          "decisionAt": "2015-02-23",
+          "decisionAt": "2015-02-21",
           "warnings": [
+            "QUOTE_DATE_UNKNOWN",
             "REGIME_UNCERTAIN"
           ]
         },
@@ -1083,8 +1077,9 @@
           "cik": 886982,
           "ticker": "GS",
           "fy": 2014,
-          "decisionAt": "2015-02-23",
+          "decisionAt": "2015-02-21",
           "warnings": [
+            "QUOTE_DATE_UNKNOWN",
             "REGIME_UNCERTAIN"
           ]
         },
@@ -1092,7 +1087,7 @@
           "cik": 354950,
           "ticker": "HD",
           "fy": 2010,
-          "decisionAt": "2012-03-22",
+          "decisionAt": "2012-03-23",
           "warnings": [
             "SHORT_HISTORY",
             "PERSISTENT_STEP_BASE"
@@ -1102,9 +1097,10 @@
           "cik": 354950,
           "ticker": "HD",
           "fy": 2011,
-          "decisionAt": "2013-03-28",
+          "decisionAt": "2013-03-29",
           "warnings": [
             "SHORT_HISTORY",
+            "QUOTE_DATE_UNKNOWN",
             "CASH_DIVERGENCE",
             "PERSISTENT_STEP_BASE"
           ]
@@ -1113,7 +1109,7 @@
           "cik": 354950,
           "ticker": "HD",
           "fy": 2012,
-          "decisionAt": "2014-03-27",
+          "decisionAt": "2014-03-28",
           "warnings": [
             "CAPPED_GROWTH",
             "SHORT_HISTORY",
@@ -1124,7 +1120,7 @@
           "cik": 354950,
           "ticker": "HD",
           "fy": 2013,
-          "decisionAt": "2015-03-26",
+          "decisionAt": "2015-03-27",
           "warnings": [
             "PERSISTENT_STEP_BASE"
           ]
@@ -1133,7 +1129,7 @@
           "cik": 354950,
           "ticker": "HD",
           "fy": 2014,
-          "decisionAt": "2015-03-26",
+          "decisionAt": "2015-03-27",
           "warnings": [
             "PERSISTENT_STEP_BASE"
           ]
@@ -1142,7 +1138,7 @@
           "cik": 50863,
           "ticker": "INTC",
           "fy": 2010,
-          "decisionAt": "2013-02-19",
+          "decisionAt": "2013-02-20",
           "warnings": [
             "SHORT_HISTORY",
             "PERSISTENT_STEP_BASE"
@@ -1246,7 +1242,7 @@
           "cik": 19617,
           "ticker": "JPM",
           "fy": 2010,
-          "decisionAt": "2013-02-28",
+          "decisionAt": "2013-03-01",
           "warnings": [
             "SHORT_HISTORY"
           ]
@@ -1287,7 +1283,7 @@
           "cik": 310158,
           "ticker": "MRK",
           "fy": 2010,
-          "decisionAt": "2013-02-28",
+          "decisionAt": "2013-03-01",
           "warnings": [
             "SHORT_HISTORY",
             "NO_WINDOW_ZERO_START",
@@ -1298,7 +1294,7 @@
           "cik": 310158,
           "ticker": "MRK",
           "fy": 2011,
-          "decisionAt": "2014-02-27",
+          "decisionAt": "2014-02-28",
           "warnings": [
             "CAPPED_GROWTH",
             "CASH_MIDPOINT",
@@ -1339,7 +1335,7 @@
           "cik": 789019,
           "ticker": "MSFT",
           "fy": 2010,
-          "decisionAt": "2012-07-26",
+          "decisionAt": "2012-07-27",
           "warnings": [
             "CAPPED_GROWTH",
             "SHORT_HISTORY",
@@ -1350,7 +1346,7 @@
           "cik": 789019,
           "ticker": "MSFT",
           "fy": 2011,
-          "decisionAt": "2013-07-30",
+          "decisionAt": "2013-07-31",
           "warnings": [
             "SHORT_HISTORY",
             "CASH_DIVERGENCE"
@@ -1360,7 +1356,7 @@
           "cik": 789019,
           "ticker": "MSFT",
           "fy": 2012,
-          "decisionAt": "2014-07-31",
+          "decisionAt": "2014-08-01",
           "warnings": [
             "PERSISTENT_STEP_BASE"
           ]
@@ -1391,9 +1387,10 @@
           "cik": 320187,
           "ticker": "NKE",
           "fy": 2012,
-          "decisionAt": "2014-07-25",
+          "decisionAt": "2014-07-26",
           "warnings": [
             "SHORT_HISTORY",
+            "QUOTE_DATE_UNKNOWN",
             "PERSISTENT_STEP_BASE"
           ]
         },
@@ -1401,7 +1398,7 @@
           "cik": 320187,
           "ticker": "NKE",
           "fy": 2013,
-          "decisionAt": "2015-07-23",
+          "decisionAt": "2015-07-24",
           "warnings": [
             "PERSISTENT_STEP_BASE"
           ]
@@ -1410,7 +1407,7 @@
           "cik": 320187,
           "ticker": "NKE",
           "fy": 2014,
-          "decisionAt": "2015-07-23",
+          "decisionAt": "2015-07-24",
           "warnings": [
             "PERSISTENT_STEP_BASE"
           ]
@@ -1419,7 +1416,7 @@
           "cik": 78003,
           "ticker": "PFE",
           "fy": 2010,
-          "decisionAt": "2013-02-28",
+          "decisionAt": "2013-03-01",
           "warnings": [
             "SHORT_HISTORY",
             "CASH_DIVERGENCE",
@@ -1430,10 +1427,11 @@
           "cik": 78003,
           "ticker": "PFE",
           "fy": 2011,
-          "decisionAt": "2014-02-28",
+          "decisionAt": "2014-03-01",
           "warnings": [
             "CAPPED_GROWTH",
             "SHORT_HISTORY",
+            "QUOTE_DATE_UNKNOWN",
             "PERSISTENT_STEP_BASE"
           ]
         },
@@ -1441,8 +1439,9 @@
           "cik": 78003,
           "ticker": "PFE",
           "fy": 2012,
-          "decisionAt": "2015-02-27",
+          "decisionAt": "2015-02-28",
           "warnings": [
+            "QUOTE_DATE_UNKNOWN",
             "NORMALIZED_EPS"
           ]
         },
@@ -1450,8 +1449,9 @@
           "cik": 78003,
           "ticker": "PFE",
           "fy": 2013,
-          "decisionAt": "2015-02-27",
+          "decisionAt": "2015-02-28",
           "warnings": [
+            "QUOTE_DATE_UNKNOWN",
             "NORMALIZED_EPS"
           ]
         },
@@ -1459,8 +1459,9 @@
           "cik": 78003,
           "ticker": "PFE",
           "fy": 2014,
-          "decisionAt": "2015-02-27",
+          "decisionAt": "2015-02-28",
           "warnings": [
+            "QUOTE_DATE_UNKNOWN",
             "NORMALIZED_EPS"
           ]
         },
@@ -1468,7 +1469,7 @@
           "cik": 80424,
           "ticker": "PG",
           "fy": 2010,
-          "decisionAt": "2012-08-08",
+          "decisionAt": "2012-08-09",
           "warnings": [
             "SHORT_HISTORY"
           ]
@@ -1486,9 +1487,10 @@
           "cik": 80424,
           "ticker": "PG",
           "fy": 2012,
-          "decisionAt": "2014-08-08",
+          "decisionAt": "2014-08-09",
           "warnings": [
             "SHORT_HISTORY",
+            "QUOTE_DATE_UNKNOWN",
             "REGIME_UNCERTAIN"
           ]
         },
@@ -1496,8 +1498,9 @@
           "cik": 80424,
           "ticker": "PG",
           "fy": 2013,
-          "decisionAt": "2015-08-07",
+          "decisionAt": "2015-08-08",
           "warnings": [
+            "QUOTE_DATE_UNKNOWN",
             "NORMALIZED_EPS",
             "REGIME_UNCERTAIN"
           ]
@@ -1506,8 +1509,9 @@
           "cik": 80424,
           "ticker": "PG",
           "fy": 2014,
-          "decisionAt": "2015-08-07",
+          "decisionAt": "2015-08-08",
           "warnings": [
+            "QUOTE_DATE_UNKNOWN",
             "NORMALIZED_EPS",
             "REGIME_UNCERTAIN"
           ]
@@ -1595,7 +1599,7 @@
           "cik": 731766,
           "ticker": "UNH",
           "fy": 2011,
-          "decisionAt": "2014-02-12",
+          "decisionAt": "2014-02-13",
           "warnings": [
             "CAPPED_GROWTH",
             "SHORT_HISTORY",
@@ -1617,7 +1621,7 @@
           "cik": 732712,
           "ticker": "VZ",
           "fy": 2011,
-          "decisionAt": "2014-02-27",
+          "decisionAt": "2014-02-28",
           "warnings": [
             "CAPPED_GROWTH",
             "SHORT_HISTORY",
@@ -1655,7 +1659,7 @@
           "cik": 104169,
           "ticker": "WMT",
           "fy": 2010,
-          "decisionAt": "2012-03-27",
+          "decisionAt": "2012-03-28",
           "warnings": [
             "SHORT_HISTORY",
             "CASH_DIVERGENCE",
@@ -1666,7 +1670,7 @@
           "cik": 104169,
           "ticker": "WMT",
           "fy": 2011,
-          "decisionAt": "2013-03-26",
+          "decisionAt": "2013-03-27",
           "warnings": [
             "SHORT_HISTORY",
             "CASH_MIDPOINT",
@@ -1677,9 +1681,10 @@
           "cik": 104169,
           "ticker": "WMT",
           "fy": 2012,
-          "decisionAt": "2014-03-21",
+          "decisionAt": "2014-03-22",
           "warnings": [
             "SHORT_HISTORY",
+            "QUOTE_DATE_UNKNOWN",
             "CASH_MIDPOINT"
           ]
         },
@@ -1687,16 +1692,17 @@
           "cik": 1001039,
           "ticker": "DIS",
           "fy": 2010,
-          "decisionAt": "2012-11-21",
+          "decisionAt": "2012-11-22",
           "warnings": [
-            "SHORT_HISTORY"
+            "SHORT_HISTORY",
+            "QUOTE_DATE_UNKNOWN"
           ]
         },
         {
           "cik": 1001039,
           "ticker": "DIS",
           "fy": 2011,
-          "decisionAt": "2013-11-20",
+          "decisionAt": "2013-11-21",
           "warnings": [
             "SHORT_HISTORY",
             "CASH_DIVERGENCE",
@@ -1707,7 +1713,7 @@
           "cik": 1001039,
           "ticker": "DIS",
           "fy": 2012,
-          "decisionAt": "2014-11-19",
+          "decisionAt": "2014-11-20",
           "warnings": [
             "PERSISTENT_STEP_BASE"
           ]
@@ -1716,8 +1722,9 @@
           "cik": 1001039,
           "ticker": "DIS",
           "fy": 2013,
-          "decisionAt": "2015-11-25",
+          "decisionAt": "2015-11-26",
           "warnings": [
+            "QUOTE_DATE_UNKNOWN",
             "PERSISTENT_STEP_BASE"
           ]
         },
@@ -1725,8 +1732,9 @@
           "cik": 1001039,
           "ticker": "DIS",
           "fy": 2014,
-          "decisionAt": "2015-11-25",
+          "decisionAt": "2015-11-26",
           "warnings": [
+            "QUOTE_DATE_UNKNOWN",
             "PERSISTENT_STEP_BASE"
           ]
         }
@@ -1737,7 +1745,7 @@
         "year": 2015,
         "status": "skipped",
         "training": 0,
-        "test": 17,
+        "test": 16,
         "reason": "V4_RESEARCH_SAMPLE_INSUFFICIENT"
       }
     ]

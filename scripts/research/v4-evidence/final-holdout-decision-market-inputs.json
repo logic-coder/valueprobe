@@ -1,8 +1,8 @@
 {
-  "schemaVersion": 3,
-  "retrievedAt": "2026-11-28T22:34:01.268Z",
+  "schemaVersion": 4,
+  "retrievedAt": "2026-11-29T00:32:59.080Z",
   "quoteInterval": "daily",
-  "quoteMethod": "Sina raw c-field unadjusted-original-currency daily close on or before decision date; maximum seven calendar days",
+  "quoteMethod": "Fixed decisions use the prior actual close; disclosure-based decisions use the first actual close on or after the timestamp-adjusted effective date; maximum seven calendar days",
   "rateMethod": "DGS10 percent; last published daily observation on or before decision date",
   "splitControl": null,
   "series": [
@@ -10,6 +10,13 @@
       "ticker": "ADM",
       "quoteSymbol": "ADM",
       "exchange": "NYSE",
+      "security": {
+        "securityPath": "ordinary-common",
+        "quoteCurrency": "USD",
+        "financialCurrency": "USD",
+        "adrRatio": 1,
+        "spinOffs": []
+      },
       "source": "sina-usstock-daily",
       "sourceUrl": "https://stock.finance.sina.com.cn/usstock/api/jsonp.php/var/US_MinKService.getDailyK/US_MinKService.getDailyK?symbol=ADM",
       "rawCloseField": "c",
@@ -589,6 +596,13 @@
       "ticker": "AMAT",
       "quoteSymbol": "AMAT",
       "exchange": "NASDAQ",
+      "security": {
+        "securityPath": "ordinary-common",
+        "quoteCurrency": "USD",
+        "financialCurrency": "USD",
+        "adrRatio": 1,
+        "spinOffs": []
+      },
       "source": "sina-usstock-daily",
       "sourceUrl": "https://stock.finance.sina.com.cn/usstock/api/jsonp.php/var/US_MinKService.getDailyK/US_MinKService.getDailyK?symbol=AMAT",
       "rawCloseField": "c",
@@ -1168,6 +1182,13 @@
       "ticker": "AVGO",
       "quoteSymbol": "AVGO",
       "exchange": "NASDAQ",
+      "security": {
+        "securityPath": "ordinary-common",
+        "quoteCurrency": "USD",
+        "financialCurrency": "USD",
+        "adrRatio": 1,
+        "spinOffs": []
+      },
       "source": "sina-usstock-daily",
       "sourceUrl": "https://stock.finance.sina.com.cn/usstock/api/jsonp.php/var/US_MinKService.getDailyK/US_MinKService.getDailyK?symbol=AVGO",
       "rawCloseField": "c",
@@ -1747,6 +1768,13 @@
       "ticker": "CL",
       "quoteSymbol": "CL",
       "exchange": "NYSE",
+      "security": {
+        "securityPath": "ordinary-common",
+        "quoteCurrency": "USD",
+        "financialCurrency": "USD",
+        "adrRatio": 1,
+        "spinOffs": []
+      },
       "source": "sina-usstock-daily",
       "sourceUrl": "https://stock.finance.sina.com.cn/usstock/api/jsonp.php/var/US_MinKService.getDailyK/US_MinKService.getDailyK?symbol=CL",
       "rawCloseField": "c",
@@ -2326,6 +2354,13 @@
       "ticker": "EL",
       "quoteSymbol": "EL",
       "exchange": "NYSE",
+      "security": {
+        "securityPath": "ordinary-common",
+        "quoteCurrency": "USD",
+        "financialCurrency": "USD",
+        "adrRatio": 1,
+        "spinOffs": []
+      },
       "source": "sina-usstock-daily",
       "sourceUrl": "https://stock.finance.sina.com.cn/usstock/api/jsonp.php/var/US_MinKService.getDailyK/US_MinKService.getDailyK?symbol=EL",
       "rawCloseField": "c",
@@ -2905,6 +2940,13 @@
       "ticker": "EMR",
       "quoteSymbol": "EMR",
       "exchange": "NYSE",
+      "security": {
+        "securityPath": "ordinary-common",
+        "quoteCurrency": "USD",
+        "financialCurrency": "USD",
+        "adrRatio": 1,
+        "spinOffs": []
+      },
       "source": "sina-usstock-daily",
       "sourceUrl": "https://stock.finance.sina.com.cn/usstock/api/jsonp.php/var/US_MinKService.getDailyK/US_MinKService.getDailyK?symbol=EMR",
       "rawCloseField": "c",
@@ -3484,6 +3526,13 @@
       "ticker": "FLR",
       "quoteSymbol": "FLR",
       "exchange": "NYSE",
+      "security": {
+        "securityPath": "ordinary-common",
+        "quoteCurrency": "USD",
+        "financialCurrency": "USD",
+        "adrRatio": 1,
+        "spinOffs": []
+      },
       "source": "sina-usstock-daily",
       "sourceUrl": "https://stock.finance.sina.com.cn/usstock/api/jsonp.php/var/US_MinKService.getDailyK/US_MinKService.getDailyK?symbol=FLR",
       "rawCloseField": "c",
@@ -4063,6 +4112,13 @@
       "ticker": "GOOG",
       "quoteSymbol": "GOOG",
       "exchange": "NASDAQ",
+      "security": {
+        "securityPath": "ordinary-common",
+        "quoteCurrency": "USD",
+        "financialCurrency": "USD",
+        "adrRatio": 1,
+        "spinOffs": []
+      },
       "source": "sina-usstock-daily",
       "sourceUrl": "https://stock.finance.sina.com.cn/usstock/api/jsonp.php/var/US_MinKService.getDailyK/US_MinKService.getDailyK?symbol=GOOG",
       "rawCloseField": "c",
@@ -4642,6 +4698,13 @@
       "ticker": "HORMEL",
       "quoteSymbol": "HRL",
       "exchange": "NYSE",
+      "security": {
+        "securityPath": "ordinary-common",
+        "quoteCurrency": "USD",
+        "financialCurrency": "USD",
+        "adrRatio": 1,
+        "spinOffs": []
+      },
       "source": "sina-usstock-daily",
       "sourceUrl": "https://stock.finance.sina.com.cn/usstock/api/jsonp.php/var/US_MinKService.getDailyK/US_MinKService.getDailyK?symbol=HRL",
       "rawCloseField": "c",
@@ -5221,6 +5284,26 @@
       "ticker": "HPE",
       "quoteSymbol": "HPE",
       "exchange": "NYSE",
+      "security": {
+        "securityPath": "ordinary-common",
+        "quoteCurrency": "USD",
+        "financialCurrency": "USD",
+        "adrRatio": 1,
+        "spinOffs": [
+          {
+            "ticker": "DXC",
+            "ratio": 0.085904,
+            "effectiveAt": "2017-04-01",
+            "source": "hpe-separations"
+          },
+          {
+            "ticker": "MFGP",
+            "ratio": 0.13732611,
+            "effectiveAt": "2017-09-01",
+            "source": "hpe-separations"
+          }
+        ]
+      },
       "source": "sina-usstock-daily",
       "sourceUrl": "https://stock.finance.sina.com.cn/usstock/api/jsonp.php/var/US_MinKService.getDailyK/US_MinKService.getDailyK?symbol=HPE",
       "rawCloseField": "c",
@@ -5800,6 +5883,13 @@
       "ticker": "J",
       "quoteSymbol": "J",
       "exchange": "NYSE",
+      "security": {
+        "securityPath": "ordinary-common",
+        "quoteCurrency": "USD",
+        "financialCurrency": "USD",
+        "adrRatio": 1,
+        "spinOffs": []
+      },
       "source": "sina-usstock-daily",
       "sourceUrl": "https://stock.finance.sina.com.cn/usstock/api/jsonp.php/var/US_MinKService.getDailyK/US_MinKService.getDailyK?symbol=J",
       "rawCloseField": "c",
@@ -5818,6 +5908,13 @@
       "ticker": "JBHT",
       "quoteSymbol": "JBHT",
       "exchange": "NYSE",
+      "security": {
+        "securityPath": "ordinary-common",
+        "quoteCurrency": "USD",
+        "financialCurrency": "USD",
+        "adrRatio": 1,
+        "spinOffs": []
+      },
       "source": "sina-usstock-daily",
       "sourceUrl": "https://stock.finance.sina.com.cn/usstock/api/jsonp.php/var/US_MinKService.getDailyK/US_MinKService.getDailyK?symbol=JBHT",
       "rawCloseField": "c",
@@ -6397,6 +6494,13 @@
       "ticker": "K",
       "quoteSymbol": "K",
       "exchange": "NYSE",
+      "security": {
+        "securityPath": "ordinary-common",
+        "quoteCurrency": "USD",
+        "financialCurrency": "USD",
+        "adrRatio": 1,
+        "spinOffs": []
+      },
       "source": "sina-usstock-daily",
       "sourceUrl": "https://stock.finance.sina.com.cn/usstock/api/jsonp.php/var/US_MinKService.getDailyK/US_MinKService.getDailyK?symbol=K",
       "rawCloseField": "c",
@@ -6976,6 +7080,13 @@
       "ticker": "KHC",
       "quoteSymbol": "KHC",
       "exchange": "NASDAQ",
+      "security": {
+        "securityPath": "ordinary-common",
+        "quoteCurrency": "USD",
+        "financialCurrency": "USD",
+        "adrRatio": 1,
+        "spinOffs": []
+      },
       "source": "sina-usstock-daily",
       "sourceUrl": "https://stock.finance.sina.com.cn/usstock/api/jsonp.php/var/US_MinKService.getDailyK/US_MinKService.getDailyK?symbol=KHC",
       "rawCloseField": "c",
@@ -7555,6 +7666,13 @@
       "ticker": "KLAC",
       "quoteSymbol": "KLAC",
       "exchange": "NASDAQ",
+      "security": {
+        "securityPath": "ordinary-common",
+        "quoteCurrency": "USD",
+        "financialCurrency": "USD",
+        "adrRatio": 1,
+        "spinOffs": []
+      },
       "source": "sina-usstock-daily",
       "sourceUrl": "https://stock.finance.sina.com.cn/usstock/api/jsonp.php/var/US_MinKService.getDailyK/US_MinKService.getDailyK?symbol=KLAC",
       "rawCloseField": "c",
@@ -8134,6 +8252,13 @@
       "ticker": "KMB",
       "quoteSymbol": "KMB",
       "exchange": "NYSE",
+      "security": {
+        "securityPath": "ordinary-common",
+        "quoteCurrency": "USD",
+        "financialCurrency": "USD",
+        "adrRatio": 1,
+        "spinOffs": []
+      },
       "source": "sina-usstock-daily",
       "sourceUrl": "https://stock.finance.sina.com.cn/usstock/api/jsonp.php/var/US_MinKService.getDailyK/US_MinKService.getDailyK?symbol=KMB",
       "rawCloseField": "c",
@@ -8713,6 +8838,13 @@
       "ticker": "KR",
       "quoteSymbol": "KR",
       "exchange": "NYSE",
+      "security": {
+        "securityPath": "ordinary-common",
+        "quoteCurrency": "USD",
+        "financialCurrency": "USD",
+        "adrRatio": 1,
+        "spinOffs": []
+      },
       "source": "sina-usstock-daily",
       "sourceUrl": "https://stock.finance.sina.com.cn/usstock/api/jsonp.php/var/US_MinKService.getDailyK/US_MinKService.getDailyK?symbol=KR",
       "rawCloseField": "c",
@@ -9292,6 +9424,13 @@
       "ticker": "LLTC",
       "quoteSymbol": "LLTC",
       "exchange": "NASDAQ",
+      "security": {
+        "securityPath": "ordinary-common",
+        "quoteCurrency": "USD",
+        "financialCurrency": "USD",
+        "adrRatio": 1,
+        "spinOffs": []
+      },
       "source": "sina-usstock-daily",
       "sourceUrl": "https://stock.finance.sina.com.cn/usstock/api/jsonp.php/var/US_MinKService.getDailyK/US_MinKService.getDailyK?symbol=LLTC",
       "rawCloseField": "c",
@@ -9871,6 +10010,13 @@
       "ticker": "LRCX",
       "quoteSymbol": "LRCX",
       "exchange": "NASDAQ",
+      "security": {
+        "securityPath": "ordinary-common",
+        "quoteCurrency": "USD",
+        "financialCurrency": "USD",
+        "adrRatio": 1,
+        "spinOffs": []
+      },
       "source": "sina-usstock-daily",
       "sourceUrl": "https://stock.finance.sina.com.cn/usstock/api/jsonp.php/var/US_MinKService.getDailyK/US_MinKService.getDailyK?symbol=LRCX",
       "rawCloseField": "c",
@@ -10450,6 +10596,13 @@
       "ticker": "MNST",
       "quoteSymbol": "MNST",
       "exchange": "NASDAQ",
+      "security": {
+        "securityPath": "ordinary-common",
+        "quoteCurrency": "USD",
+        "financialCurrency": "USD",
+        "adrRatio": 1,
+        "spinOffs": []
+      },
       "source": "sina-usstock-daily",
       "sourceUrl": "https://stock.finance.sina.com.cn/usstock/api/jsonp.php/var/US_MinKService.getDailyK/US_MinKService.getDailyK?symbol=MNST",
       "rawCloseField": "c",
@@ -11029,6 +11182,13 @@
       "ticker": "PBI",
       "quoteSymbol": "PBI",
       "exchange": "NYSE",
+      "security": {
+        "securityPath": "ordinary-common",
+        "quoteCurrency": "USD",
+        "financialCurrency": "USD",
+        "adrRatio": 1,
+        "spinOffs": []
+      },
       "source": "sina-usstock-daily",
       "sourceUrl": "https://stock.finance.sina.com.cn/usstock/api/jsonp.php/var/US_MinKService.getDailyK/US_MinKService.getDailyK?symbol=PBI",
       "rawCloseField": "c",
@@ -11608,6 +11768,13 @@
       "ticker": "PM",
       "quoteSymbol": "PM",
       "exchange": "NYSE",
+      "security": {
+        "securityPath": "ordinary-common",
+        "quoteCurrency": "USD",
+        "financialCurrency": "USD",
+        "adrRatio": 1,
+        "spinOffs": []
+      },
       "source": "sina-usstock-daily",
       "sourceUrl": "https://stock.finance.sina.com.cn/usstock/api/jsonp.php/var/US_MinKService.getDailyK/US_MinKService.getDailyK?symbol=PM",
       "rawCloseField": "c",
@@ -12187,6 +12354,13 @@
       "ticker": "PYPL",
       "quoteSymbol": "PYPL",
       "exchange": "NASDAQ",
+      "security": {
+        "securityPath": "ordinary-common",
+        "quoteCurrency": "USD",
+        "financialCurrency": "USD",
+        "adrRatio": 1,
+        "spinOffs": []
+      },
       "source": "sina-usstock-daily",
       "sourceUrl": "https://stock.finance.sina.com.cn/usstock/api/jsonp.php/var/US_MinKService.getDailyK/US_MinKService.getDailyK?symbol=PYPL",
       "rawCloseField": "c",
@@ -12766,6 +12940,13 @@
       "ticker": "RHI",
       "quoteSymbol": "RHI",
       "exchange": "NYSE",
+      "security": {
+        "securityPath": "ordinary-common",
+        "quoteCurrency": "USD",
+        "financialCurrency": "USD",
+        "adrRatio": 1,
+        "spinOffs": []
+      },
       "source": "sina-usstock-daily",
       "sourceUrl": "https://stock.finance.sina.com.cn/usstock/api/jsonp.php/var/US_MinKService.getDailyK/US_MinKService.getDailyK?symbol=RHI",
       "rawCloseField": "c",
@@ -13345,6 +13526,13 @@
       "ticker": "SJM",
       "quoteSymbol": "SJM",
       "exchange": "NYSE",
+      "security": {
+        "securityPath": "ordinary-common",
+        "quoteCurrency": "USD",
+        "financialCurrency": "USD",
+        "adrRatio": 1,
+        "spinOffs": []
+      },
       "source": "sina-usstock-daily",
       "sourceUrl": "https://stock.finance.sina.com.cn/usstock/api/jsonp.php/var/US_MinKService.getDailyK/US_MinKService.getDailyK?symbol=SJM",
       "rawCloseField": "c",
@@ -13924,6 +14112,13 @@
       "ticker": "SNA",
       "quoteSymbol": "SNA",
       "exchange": "NYSE",
+      "security": {
+        "securityPath": "ordinary-common",
+        "quoteCurrency": "USD",
+        "financialCurrency": "USD",
+        "adrRatio": 1,
+        "spinOffs": []
+      },
       "source": "sina-usstock-daily",
       "sourceUrl": "https://stock.finance.sina.com.cn/usstock/api/jsonp.php/var/US_MinKService.getDailyK/US_MinKService.getDailyK?symbol=SNA",
       "rawCloseField": "c",
@@ -14503,6 +14698,13 @@
       "ticker": "SYY",
       "quoteSymbol": "SYY",
       "exchange": "NYSE",
+      "security": {
+        "securityPath": "ordinary-common",
+        "quoteCurrency": "USD",
+        "financialCurrency": "USD",
+        "adrRatio": 1,
+        "spinOffs": []
+      },
       "source": "sina-usstock-daily",
       "sourceUrl": "https://stock.finance.sina.com.cn/usstock/api/jsonp.php/var/US_MinKService.getDailyK/US_MinKService.getDailyK?symbol=SYY",
       "rawCloseField": "c",
@@ -15082,6 +15284,13 @@
       "ticker": "TDC",
       "quoteSymbol": "TDC",
       "exchange": "NASDAQ",
+      "security": {
+        "securityPath": "ordinary-common",
+        "quoteCurrency": "USD",
+        "financialCurrency": "USD",
+        "adrRatio": 1,
+        "spinOffs": []
+      },
       "source": "sina-usstock-daily",
       "sourceUrl": "https://stock.finance.sina.com.cn/usstock/api/jsonp.php/var/US_MinKService.getDailyK/US_MinKService.getDailyK?symbol=TDC",
       "rawCloseField": "c",
@@ -15661,6 +15870,13 @@
       "ticker": "TXN",
       "quoteSymbol": "TXN",
       "exchange": "NASDAQ",
+      "security": {
+        "securityPath": "ordinary-common",
+        "quoteCurrency": "USD",
+        "financialCurrency": "USD",
+        "adrRatio": 1,
+        "spinOffs": []
+      },
       "source": "sina-usstock-daily",
       "sourceUrl": "https://stock.finance.sina.com.cn/usstock/api/jsonp.php/var/US_MinKService.getDailyK/US_MinKService.getDailyK?symbol=TXN",
       "rawCloseField": "c",
@@ -16240,6 +16456,13 @@
       "ticker": "TXT",
       "quoteSymbol": "TXT",
       "exchange": "NYSE",
+      "security": {
+        "securityPath": "ordinary-common",
+        "quoteCurrency": "USD",
+        "financialCurrency": "USD",
+        "adrRatio": 1,
+        "spinOffs": []
+      },
       "source": "sina-usstock-daily",
       "sourceUrl": "https://stock.finance.sina.com.cn/usstock/api/jsonp.php/var/US_MinKService.getDailyK/US_MinKService.getDailyK?symbol=TXT",
       "rawCloseField": "c",
@@ -16819,6 +17042,13 @@
       "ticker": "TYC",
       "quoteSymbol": "TYC",
       "exchange": "NYSE",
+      "security": {
+        "securityPath": "ordinary-common",
+        "quoteCurrency": "USD",
+        "financialCurrency": "USD",
+        "adrRatio": 1,
+        "spinOffs": []
+      },
       "source": "sina-usstock-daily",
       "sourceUrl": "https://stock.finance.sina.com.cn/usstock/api/jsonp.php/var/US_MinKService.getDailyK/US_MinKService.getDailyK?symbol=TYC",
       "rawCloseField": "c",
@@ -17398,6 +17628,13 @@
       "ticker": "URI",
       "quoteSymbol": "URI",
       "exchange": "NYSE",
+      "security": {
+        "securityPath": "ordinary-common",
+        "quoteCurrency": "USD",
+        "financialCurrency": "USD",
+        "adrRatio": 1,
+        "spinOffs": []
+      },
       "source": "sina-usstock-daily",
       "sourceUrl": "https://stock.finance.sina.com.cn/usstock/api/jsonp.php/var/US_MinKService.getDailyK/US_MinKService.getDailyK?symbol=URI",
       "rawCloseField": "c",
@@ -17977,6 +18214,13 @@
       "ticker": "VRSK",
       "quoteSymbol": "VRSK",
       "exchange": "NYSE",
+      "security": {
+        "securityPath": "ordinary-common",
+        "quoteCurrency": "USD",
+        "financialCurrency": "USD",
+        "adrRatio": 1,
+        "spinOffs": []
+      },
       "source": "sina-usstock-daily",
       "sourceUrl": "https://stock.finance.sina.com.cn/usstock/api/jsonp.php/var/US_MinKService.getDailyK/US_MinKService.getDailyK?symbol=VRSK",
       "rawCloseField": "c",
@@ -18556,6 +18800,13 @@
       "ticker": "WDC",
       "quoteSymbol": "WDC",
       "exchange": "NASDAQ",
+      "security": {
+        "securityPath": "ordinary-common",
+        "quoteCurrency": "USD",
+        "financialCurrency": "USD",
+        "adrRatio": 1,
+        "spinOffs": []
+      },
       "source": "sina-usstock-daily",
       "sourceUrl": "https://stock.finance.sina.com.cn/usstock/api/jsonp.php/var/US_MinKService.getDailyK/US_MinKService.getDailyK?symbol=WDC",
       "rawCloseField": "c",
@@ -19135,6 +19386,13 @@
       "ticker": "WM",
       "quoteSymbol": "WM",
       "exchange": "NYSE",
+      "security": {
+        "securityPath": "ordinary-common",
+        "quoteCurrency": "USD",
+        "financialCurrency": "USD",
+        "adrRatio": 1,
+        "spinOffs": []
+      },
       "source": "sina-usstock-daily",
       "sourceUrl": "https://stock.finance.sina.com.cn/usstock/api/jsonp.php/var/US_MinKService.getDailyK/US_MinKService.getDailyK?symbol=WM",
       "rawCloseField": "c",
@@ -19714,6 +19972,13 @@
       "ticker": "YHOO",
       "quoteSymbol": "YHOO",
       "exchange": "NASDAQ",
+      "security": {
+        "securityPath": "ordinary-common",
+        "quoteCurrency": "USD",
+        "financialCurrency": "USD",
+        "adrRatio": 1,
+        "spinOffs": []
+      },
       "source": "sina-usstock-daily",
       "sourceUrl": "https://stock.finance.sina.com.cn/usstock/api/jsonp.php/var/US_MinKService.getDailyK/US_MinKService.getDailyK?symbol=YHOO",
       "rawCloseField": "c",
@@ -20637,6 +20902,8 @@
       "ticker": "ADM",
       "quoteSymbol": "ADM",
       "decisionAt": "2016-03-31",
+      "effectiveDate": "2016-03-31",
+      "selectionMode": "prior-close",
       "asOf": "2016-03-31",
       "price": 36.31,
       "nextTradingDay": "2016-04-01",
@@ -20647,12 +20914,28 @@
       "sourceUrl": "https://stock.finance.sina.com.cn/usstock/api/jsonp.php/var/US_MinKService.getDailyK/US_MinKService.getDailyK?symbol=ADM",
       "seriesSha256": "2d6f21d636e60f6b6666c0cfc912ec0deab00ad1a88c33df70b83ebcb8271587",
       "method": "unadjusted-daily-close-on-or-before-decision",
-      "priorCalendarDays": 0
+      "quoteLagCalendarDays": 0,
+      "unitAudit": {
+        "reconciled": true,
+        "reasons": [],
+        "rawUnit": "USD/ordinary-share",
+        "rawValue": 36.31,
+        "quoteCurrency": "USD",
+        "financialCurrency": "USD",
+        "targetUnit": "USD/ordinary-share",
+        "adrRatio": 1,
+        "conversion": "identity",
+        "spinOffPolicy": "unadjusted-parent-quote; distributed-securities-excluded",
+        "spinOffs": [],
+        "price": 36.31
+      }
     },
     {
       "ticker": "AMAT",
       "quoteSymbol": "AMAT",
       "decisionAt": "2016-03-31",
+      "effectiveDate": "2016-03-31",
+      "selectionMode": "prior-close",
       "asOf": "2016-03-31",
       "price": 21.18,
       "nextTradingDay": "2016-04-01",
@@ -20663,12 +20946,28 @@
       "sourceUrl": "https://stock.finance.sina.com.cn/usstock/api/jsonp.php/var/US_MinKService.getDailyK/US_MinKService.getDailyK?symbol=AMAT",
       "seriesSha256": "e002f7029897463ce188d85b4f70471d2064ca3705db1f143af30edf90b57f79",
       "method": "unadjusted-daily-close-on-or-before-decision",
-      "priorCalendarDays": 0
+      "quoteLagCalendarDays": 0,
+      "unitAudit": {
+        "reconciled": true,
+        "reasons": [],
+        "rawUnit": "USD/ordinary-share",
+        "rawValue": 21.18,
+        "quoteCurrency": "USD",
+        "financialCurrency": "USD",
+        "targetUnit": "USD/ordinary-share",
+        "adrRatio": 1,
+        "conversion": "identity",
+        "spinOffPolicy": "unadjusted-parent-quote; distributed-securities-excluded",
+        "spinOffs": [],
+        "price": 21.18
+      }
     },
     {
       "ticker": "AVGO",
       "quoteSymbol": "AVGO",
       "decisionAt": "2016-03-31",
+      "effectiveDate": "2016-03-31",
+      "selectionMode": "prior-close",
       "asOf": "2016-03-31",
       "price": 154.5,
       "nextTradingDay": "2016-04-01",
@@ -20679,12 +20978,28 @@
       "sourceUrl": "https://stock.finance.sina.com.cn/usstock/api/jsonp.php/var/US_MinKService.getDailyK/US_MinKService.getDailyK?symbol=AVGO",
       "seriesSha256": "f846fd65fc832ab4bbfdd2af1e76b285265c67e03cfe948d9b7c1d41880ba8b3",
       "method": "unadjusted-daily-close-on-or-before-decision",
-      "priorCalendarDays": 0
+      "quoteLagCalendarDays": 0,
+      "unitAudit": {
+        "reconciled": true,
+        "reasons": [],
+        "rawUnit": "USD/ordinary-share",
+        "rawValue": 154.5,
+        "quoteCurrency": "USD",
+        "financialCurrency": "USD",
+        "targetUnit": "USD/ordinary-share",
+        "adrRatio": 1,
+        "conversion": "identity",
+        "spinOffPolicy": "unadjusted-parent-quote; distributed-securities-excluded",
+        "spinOffs": [],
+        "price": 154.5
+      }
     },
     {
       "ticker": "CL",
       "quoteSymbol": "CL",
       "decisionAt": "2016-03-31",
+      "effectiveDate": "2016-03-31",
+      "selectionMode": "prior-close",
       "asOf": "2016-03-31",
       "price": 70.65,
       "nextTradingDay": "2016-04-01",
@@ -20695,12 +21010,28 @@
       "sourceUrl": "https://stock.finance.sina.com.cn/usstock/api/jsonp.php/var/US_MinKService.getDailyK/US_MinKService.getDailyK?symbol=CL",
       "seriesSha256": "a5c05aef7882edf5ed67b7e7712f7cdddecf448b30e4001c9cb8943f26efb2d1",
       "method": "unadjusted-daily-close-on-or-before-decision",
-      "priorCalendarDays": 0
+      "quoteLagCalendarDays": 0,
+      "unitAudit": {
+        "reconciled": true,
+        "reasons": [],
+        "rawUnit": "USD/ordinary-share",
+        "rawValue": 70.65,
+        "quoteCurrency": "USD",
+        "financialCurrency": "USD",
+        "targetUnit": "USD/ordinary-share",
+        "adrRatio": 1,
+        "conversion": "identity",
+        "spinOffPolicy": "unadjusted-parent-quote; distributed-securities-excluded",
+        "spinOffs": [],
+        "price": 70.65
+      }
     },
     {
       "ticker": "EL",
       "quoteSymbol": "EL",
       "decisionAt": "2016-03-31",
+      "effectiveDate": "2016-03-31",
+      "selectionMode": "prior-close",
       "asOf": "2016-03-31",
       "price": 94.31,
       "nextTradingDay": "2016-04-01",
@@ -20711,12 +21042,28 @@
       "sourceUrl": "https://stock.finance.sina.com.cn/usstock/api/jsonp.php/var/US_MinKService.getDailyK/US_MinKService.getDailyK?symbol=EL",
       "seriesSha256": "b32078f1484509d264a2cc18eb405bf8741190ad3e8d8c22ea53414334442201",
       "method": "unadjusted-daily-close-on-or-before-decision",
-      "priorCalendarDays": 0
+      "quoteLagCalendarDays": 0,
+      "unitAudit": {
+        "reconciled": true,
+        "reasons": [],
+        "rawUnit": "USD/ordinary-share",
+        "rawValue": 94.31,
+        "quoteCurrency": "USD",
+        "financialCurrency": "USD",
+        "targetUnit": "USD/ordinary-share",
+        "adrRatio": 1,
+        "conversion": "identity",
+        "spinOffPolicy": "unadjusted-parent-quote; distributed-securities-excluded",
+        "spinOffs": [],
+        "price": 94.31
+      }
     },
     {
       "ticker": "EMR",
       "quoteSymbol": "EMR",
       "decisionAt": "2016-03-31",
+      "effectiveDate": "2016-03-31",
+      "selectionMode": "prior-close",
       "asOf": "2016-03-31",
       "price": 54.38,
       "nextTradingDay": "2016-04-01",
@@ -20727,12 +21074,28 @@
       "sourceUrl": "https://stock.finance.sina.com.cn/usstock/api/jsonp.php/var/US_MinKService.getDailyK/US_MinKService.getDailyK?symbol=EMR",
       "seriesSha256": "d1faf9250856579c49ecfbd93f69fb818c65a0947ddb17d469251c8a906ced13",
       "method": "unadjusted-daily-close-on-or-before-decision",
-      "priorCalendarDays": 0
+      "quoteLagCalendarDays": 0,
+      "unitAudit": {
+        "reconciled": true,
+        "reasons": [],
+        "rawUnit": "USD/ordinary-share",
+        "rawValue": 54.38,
+        "quoteCurrency": "USD",
+        "financialCurrency": "USD",
+        "targetUnit": "USD/ordinary-share",
+        "adrRatio": 1,
+        "conversion": "identity",
+        "spinOffPolicy": "unadjusted-parent-quote; distributed-securities-excluded",
+        "spinOffs": [],
+        "price": 54.38
+      }
     },
     {
       "ticker": "FLR",
       "quoteSymbol": "FLR",
       "decisionAt": "2016-03-31",
+      "effectiveDate": "2016-03-31",
+      "selectionMode": "prior-close",
       "asOf": "2016-03-31",
       "price": 53.7,
       "nextTradingDay": "2016-04-01",
@@ -20743,12 +21106,28 @@
       "sourceUrl": "https://stock.finance.sina.com.cn/usstock/api/jsonp.php/var/US_MinKService.getDailyK/US_MinKService.getDailyK?symbol=FLR",
       "seriesSha256": "bf25a4abb409d0467b03620b26a75e797aa7bf97aa40ec2d51734b7c89fb04fd",
       "method": "unadjusted-daily-close-on-or-before-decision",
-      "priorCalendarDays": 0
+      "quoteLagCalendarDays": 0,
+      "unitAudit": {
+        "reconciled": true,
+        "reasons": [],
+        "rawUnit": "USD/ordinary-share",
+        "rawValue": 53.7,
+        "quoteCurrency": "USD",
+        "financialCurrency": "USD",
+        "targetUnit": "USD/ordinary-share",
+        "adrRatio": 1,
+        "conversion": "identity",
+        "spinOffPolicy": "unadjusted-parent-quote; distributed-securities-excluded",
+        "spinOffs": [],
+        "price": 53.7
+      }
     },
     {
       "ticker": "GOOG",
       "quoteSymbol": "GOOG",
       "decisionAt": "2016-03-31",
+      "effectiveDate": "2016-03-31",
+      "selectionMode": "prior-close",
       "asOf": "2016-03-31",
       "price": 744.95,
       "nextTradingDay": "2016-04-01",
@@ -20759,12 +21138,28 @@
       "sourceUrl": "https://stock.finance.sina.com.cn/usstock/api/jsonp.php/var/US_MinKService.getDailyK/US_MinKService.getDailyK?symbol=GOOG",
       "seriesSha256": "42cae259c0b3f45494cf4265520f1d77a9502c36644f4e945a7159df4671f947",
       "method": "unadjusted-daily-close-on-or-before-decision",
-      "priorCalendarDays": 0
+      "quoteLagCalendarDays": 0,
+      "unitAudit": {
+        "reconciled": true,
+        "reasons": [],
+        "rawUnit": "USD/ordinary-share",
+        "rawValue": 744.95,
+        "quoteCurrency": "USD",
+        "financialCurrency": "USD",
+        "targetUnit": "USD/ordinary-share",
+        "adrRatio": 1,
+        "conversion": "identity",
+        "spinOffPolicy": "unadjusted-parent-quote; distributed-securities-excluded",
+        "spinOffs": [],
+        "price": 744.95
+      }
     },
     {
       "ticker": "HORMEL",
       "quoteSymbol": "HRL",
       "decisionAt": "2016-03-31",
+      "effectiveDate": "2016-03-31",
+      "selectionMode": "prior-close",
       "asOf": "2016-03-31",
       "price": 43.24,
       "nextTradingDay": "2016-04-01",
@@ -20775,12 +21170,28 @@
       "sourceUrl": "https://stock.finance.sina.com.cn/usstock/api/jsonp.php/var/US_MinKService.getDailyK/US_MinKService.getDailyK?symbol=HRL",
       "seriesSha256": "24c89564c9f55370bfaf01c6d58f2b58d9219d0dc54a7f2ae3bc30c4ea74720f",
       "method": "unadjusted-daily-close-on-or-before-decision",
-      "priorCalendarDays": 0
+      "quoteLagCalendarDays": 0,
+      "unitAudit": {
+        "reconciled": true,
+        "reasons": [],
+        "rawUnit": "USD/ordinary-share",
+        "rawValue": 43.24,
+        "quoteCurrency": "USD",
+        "financialCurrency": "USD",
+        "targetUnit": "USD/ordinary-share",
+        "adrRatio": 1,
+        "conversion": "identity",
+        "spinOffPolicy": "unadjusted-parent-quote; distributed-securities-excluded",
+        "spinOffs": [],
+        "price": 43.24
+      }
     },
     {
       "ticker": "HPE",
       "quoteSymbol": "HPE",
       "decisionAt": "2016-03-31",
+      "effectiveDate": "2016-03-31",
+      "selectionMode": "prior-close",
       "asOf": "2016-03-31",
       "price": 17.73,
       "nextTradingDay": "2016-04-01",
@@ -20791,12 +21202,41 @@
       "sourceUrl": "https://stock.finance.sina.com.cn/usstock/api/jsonp.php/var/US_MinKService.getDailyK/US_MinKService.getDailyK?symbol=HPE",
       "seriesSha256": "87103b440b5c5eb433531f83d0ef68784835579e78ae5f4beab078ab6b5ef603",
       "method": "unadjusted-daily-close-on-or-before-decision",
-      "priorCalendarDays": 0
+      "quoteLagCalendarDays": 0,
+      "unitAudit": {
+        "reconciled": true,
+        "reasons": [],
+        "rawUnit": "USD/ordinary-share",
+        "rawValue": 17.73,
+        "quoteCurrency": "USD",
+        "financialCurrency": "USD",
+        "targetUnit": "USD/ordinary-share",
+        "adrRatio": 1,
+        "conversion": "identity",
+        "spinOffPolicy": "unadjusted-parent-quote; distributed-securities-excluded",
+        "spinOffs": [
+          {
+            "ticker": "DXC",
+            "ratio": 0.085904,
+            "effectiveAt": "2017-04-01",
+            "source": "hpe-separations"
+          },
+          {
+            "ticker": "MFGP",
+            "ratio": 0.13732611,
+            "effectiveAt": "2017-09-01",
+            "source": "hpe-separations"
+          }
+        ],
+        "price": 17.73
+      }
     },
     {
       "ticker": "JBHT",
       "quoteSymbol": "JBHT",
       "decisionAt": "2016-03-31",
+      "effectiveDate": "2016-03-31",
+      "selectionMode": "prior-close",
       "asOf": "2016-03-31",
       "price": 84.24,
       "nextTradingDay": "2016-04-01",
@@ -20807,12 +21247,28 @@
       "sourceUrl": "https://stock.finance.sina.com.cn/usstock/api/jsonp.php/var/US_MinKService.getDailyK/US_MinKService.getDailyK?symbol=JBHT",
       "seriesSha256": "bc47f3549a6d22aa9424ce1839fa525250b1de6c45d792fd0039a416ff7fe075",
       "method": "unadjusted-daily-close-on-or-before-decision",
-      "priorCalendarDays": 0
+      "quoteLagCalendarDays": 0,
+      "unitAudit": {
+        "reconciled": true,
+        "reasons": [],
+        "rawUnit": "USD/ordinary-share",
+        "rawValue": 84.24,
+        "quoteCurrency": "USD",
+        "financialCurrency": "USD",
+        "targetUnit": "USD/ordinary-share",
+        "adrRatio": 1,
+        "conversion": "identity",
+        "spinOffPolicy": "unadjusted-parent-quote; distributed-securities-excluded",
+        "spinOffs": [],
+        "price": 84.24
+      }
     },
     {
       "ticker": "K",
       "quoteSymbol": "K",
       "decisionAt": "2016-03-31",
+      "effectiveDate": "2016-03-31",
+      "selectionMode": "prior-close",
       "asOf": "2016-03-31",
       "price": 76.55,
       "nextTradingDay": "2016-04-01",
@@ -20823,12 +21279,28 @@
       "sourceUrl": "https://stock.finance.sina.com.cn/usstock/api/jsonp.php/var/US_MinKService.getDailyK/US_MinKService.getDailyK?symbol=K",
       "seriesSha256": "2b6ca8fc1af6696541e19d42c9be5fc0b8867795af70b9482265ed772313f35e",
       "method": "unadjusted-daily-close-on-or-before-decision",
-      "priorCalendarDays": 0
+      "quoteLagCalendarDays": 0,
+      "unitAudit": {
+        "reconciled": true,
+        "reasons": [],
+        "rawUnit": "USD/ordinary-share",
+        "rawValue": 76.55,
+        "quoteCurrency": "USD",
+        "financialCurrency": "USD",
+        "targetUnit": "USD/ordinary-share",
+        "adrRatio": 1,
+        "conversion": "identity",
+        "spinOffPolicy": "unadjusted-parent-quote; distributed-securities-excluded",
+        "spinOffs": [],
+        "price": 76.55
+      }
     },
     {
       "ticker": "KHC",
       "quoteSymbol": "KHC",
       "decisionAt": "2016-03-31",
+      "effectiveDate": "2016-03-31",
+      "selectionMode": "prior-close",
       "asOf": "2016-03-31",
       "price": 78.56,
       "nextTradingDay": "2016-04-01",
@@ -20839,12 +21311,28 @@
       "sourceUrl": "https://stock.finance.sina.com.cn/usstock/api/jsonp.php/var/US_MinKService.getDailyK/US_MinKService.getDailyK?symbol=KHC",
       "seriesSha256": "c032719f01e894a1b146a062eebf40292d5ba926666a2757a1324df22ab4bb09",
       "method": "unadjusted-daily-close-on-or-before-decision",
-      "priorCalendarDays": 0
+      "quoteLagCalendarDays": 0,
+      "unitAudit": {
+        "reconciled": true,
+        "reasons": [],
+        "rawUnit": "USD/ordinary-share",
+        "rawValue": 78.56,
+        "quoteCurrency": "USD",
+        "financialCurrency": "USD",
+        "targetUnit": "USD/ordinary-share",
+        "adrRatio": 1,
+        "conversion": "identity",
+        "spinOffPolicy": "unadjusted-parent-quote; distributed-securities-excluded",
+        "spinOffs": [],
+        "price": 78.56
+      }
     },
     {
       "ticker": "KLAC",
       "quoteSymbol": "KLAC",
       "decisionAt": "2016-03-31",
+      "effectiveDate": "2016-03-31",
+      "selectionMode": "prior-close",
       "asOf": "2016-03-31",
       "price": 72.81,
       "nextTradingDay": "2016-04-01",
@@ -20855,12 +21343,28 @@
       "sourceUrl": "https://stock.finance.sina.com.cn/usstock/api/jsonp.php/var/US_MinKService.getDailyK/US_MinKService.getDailyK?symbol=KLAC",
       "seriesSha256": "3368948175e68d0b2d14516667ace205192420d9763cc08335f7e6f1ca920b70",
       "method": "unadjusted-daily-close-on-or-before-decision",
-      "priorCalendarDays": 0
+      "quoteLagCalendarDays": 0,
+      "unitAudit": {
+        "reconciled": true,
+        "reasons": [],
+        "rawUnit": "USD/ordinary-share",
+        "rawValue": 72.81,
+        "quoteCurrency": "USD",
+        "financialCurrency": "USD",
+        "targetUnit": "USD/ordinary-share",
+        "adrRatio": 1,
+        "conversion": "identity",
+        "spinOffPolicy": "unadjusted-parent-quote; distributed-securities-excluded",
+        "spinOffs": [],
+        "price": 72.81
+      }
     },
     {
       "ticker": "KMB",
       "quoteSymbol": "KMB",
       "decisionAt": "2016-03-31",
+      "effectiveDate": "2016-03-31",
+      "selectionMode": "prior-close",
       "asOf": "2016-03-31",
       "price": 134.51,
       "nextTradingDay": "2016-04-01",
@@ -20871,12 +21375,28 @@
       "sourceUrl": "https://stock.finance.sina.com.cn/usstock/api/jsonp.php/var/US_MinKService.getDailyK/US_MinKService.getDailyK?symbol=KMB",
       "seriesSha256": "1b14e94b2069353fc8654eed785ad1c33a82ce1c9da18e3c18531b6255aaf7a1",
       "method": "unadjusted-daily-close-on-or-before-decision",
-      "priorCalendarDays": 0
+      "quoteLagCalendarDays": 0,
+      "unitAudit": {
+        "reconciled": true,
+        "reasons": [],
+        "rawUnit": "USD/ordinary-share",
+        "rawValue": 134.51,
+        "quoteCurrency": "USD",
+        "financialCurrency": "USD",
+        "targetUnit": "USD/ordinary-share",
+        "adrRatio": 1,
+        "conversion": "identity",
+        "spinOffPolicy": "unadjusted-parent-quote; distributed-securities-excluded",
+        "spinOffs": [],
+        "price": 134.51
+      }
     },
     {
       "ticker": "KR",
       "quoteSymbol": "KR",
       "decisionAt": "2016-03-31",
+      "effectiveDate": "2016-03-31",
+      "selectionMode": "prior-close",
       "asOf": "2016-03-31",
       "price": 38.25,
       "nextTradingDay": "2016-04-01",
@@ -20887,12 +21407,28 @@
       "sourceUrl": "https://stock.finance.sina.com.cn/usstock/api/jsonp.php/var/US_MinKService.getDailyK/US_MinKService.getDailyK?symbol=KR",
       "seriesSha256": "03a54e2bf04f6789a6f9ce3c81d77f9491358a3d8ea969a8280928683497404e",
       "method": "unadjusted-daily-close-on-or-before-decision",
-      "priorCalendarDays": 0
+      "quoteLagCalendarDays": 0,
+      "unitAudit": {
+        "reconciled": true,
+        "reasons": [],
+        "rawUnit": "USD/ordinary-share",
+        "rawValue": 38.25,
+        "quoteCurrency": "USD",
+        "financialCurrency": "USD",
+        "targetUnit": "USD/ordinary-share",
+        "adrRatio": 1,
+        "conversion": "identity",
+        "spinOffPolicy": "unadjusted-parent-quote; distributed-securities-excluded",
+        "spinOffs": [],
+        "price": 38.25
+      }
     },
     {
       "ticker": "LLTC",
       "quoteSymbol": "LLTC",
       "decisionAt": "2016-03-31",
+      "effectiveDate": "2016-03-31",
+      "selectionMode": "prior-close",
       "asOf": "2016-03-31",
       "price": 44.56,
       "nextTradingDay": "2016-04-01",
@@ -20903,12 +21439,28 @@
       "sourceUrl": "https://stock.finance.sina.com.cn/usstock/api/jsonp.php/var/US_MinKService.getDailyK/US_MinKService.getDailyK?symbol=LLTC",
       "seriesSha256": "96a76aca39de2464ad61525430c9b90dcc94b3ed37647403af4b317b4d75cedd",
       "method": "unadjusted-daily-close-on-or-before-decision",
-      "priorCalendarDays": 0
+      "quoteLagCalendarDays": 0,
+      "unitAudit": {
+        "reconciled": true,
+        "reasons": [],
+        "rawUnit": "USD/ordinary-share",
+        "rawValue": 44.56,
+        "quoteCurrency": "USD",
+        "financialCurrency": "USD",
+        "targetUnit": "USD/ordinary-share",
+        "adrRatio": 1,
+        "conversion": "identity",
+        "spinOffPolicy": "unadjusted-parent-quote; distributed-securities-excluded",
+        "spinOffs": [],
+        "price": 44.56
+      }
     },
     {
       "ticker": "LRCX",
       "quoteSymbol": "LRCX",
       "decisionAt": "2016-03-31",
+      "effectiveDate": "2016-03-31",
+      "selectionMode": "prior-close",
       "asOf": "2016-03-31",
       "price": 82.6,
       "nextTradingDay": "2016-04-01",
@@ -20919,12 +21471,28 @@
       "sourceUrl": "https://stock.finance.sina.com.cn/usstock/api/jsonp.php/var/US_MinKService.getDailyK/US_MinKService.getDailyK?symbol=LRCX",
       "seriesSha256": "388cf2c454e28e8887729ea87ab0aebb3f97930d6239ad316fb6c1e4324b3e9f",
       "method": "unadjusted-daily-close-on-or-before-decision",
-      "priorCalendarDays": 0
+      "quoteLagCalendarDays": 0,
+      "unitAudit": {
+        "reconciled": true,
+        "reasons": [],
+        "rawUnit": "USD/ordinary-share",
+        "rawValue": 82.6,
+        "quoteCurrency": "USD",
+        "financialCurrency": "USD",
+        "targetUnit": "USD/ordinary-share",
+        "adrRatio": 1,
+        "conversion": "identity",
+        "spinOffPolicy": "unadjusted-parent-quote; distributed-securities-excluded",
+        "spinOffs": [],
+        "price": 82.6
+      }
     },
     {
       "ticker": "MNST",
       "quoteSymbol": "MNST",
       "decisionAt": "2016-03-31",
+      "effectiveDate": "2016-03-31",
+      "selectionMode": "prior-close",
       "asOf": "2016-03-31",
       "price": 133.38,
       "nextTradingDay": "2016-04-01",
@@ -20935,12 +21503,28 @@
       "sourceUrl": "https://stock.finance.sina.com.cn/usstock/api/jsonp.php/var/US_MinKService.getDailyK/US_MinKService.getDailyK?symbol=MNST",
       "seriesSha256": "e86496827e2ca884910ba9e182549716e9f5041ccc73d8c03b63bdc444c4ebf8",
       "method": "unadjusted-daily-close-on-or-before-decision",
-      "priorCalendarDays": 0
+      "quoteLagCalendarDays": 0,
+      "unitAudit": {
+        "reconciled": true,
+        "reasons": [],
+        "rawUnit": "USD/ordinary-share",
+        "rawValue": 133.38,
+        "quoteCurrency": "USD",
+        "financialCurrency": "USD",
+        "targetUnit": "USD/ordinary-share",
+        "adrRatio": 1,
+        "conversion": "identity",
+        "spinOffPolicy": "unadjusted-parent-quote; distributed-securities-excluded",
+        "spinOffs": [],
+        "price": 133.38
+      }
     },
     {
       "ticker": "PBI",
       "quoteSymbol": "PBI",
       "decisionAt": "2016-03-31",
+      "effectiveDate": "2016-03-31",
+      "selectionMode": "prior-close",
       "asOf": "2016-03-31",
       "price": 21.54,
       "nextTradingDay": "2016-04-01",
@@ -20951,12 +21535,28 @@
       "sourceUrl": "https://stock.finance.sina.com.cn/usstock/api/jsonp.php/var/US_MinKService.getDailyK/US_MinKService.getDailyK?symbol=PBI",
       "seriesSha256": "9b4698213e54e397975d9aa033dc2f92f17e2b9646b418563cb530e598958b16",
       "method": "unadjusted-daily-close-on-or-before-decision",
-      "priorCalendarDays": 0
+      "quoteLagCalendarDays": 0,
+      "unitAudit": {
+        "reconciled": true,
+        "reasons": [],
+        "rawUnit": "USD/ordinary-share",
+        "rawValue": 21.54,
+        "quoteCurrency": "USD",
+        "financialCurrency": "USD",
+        "targetUnit": "USD/ordinary-share",
+        "adrRatio": 1,
+        "conversion": "identity",
+        "spinOffPolicy": "unadjusted-parent-quote; distributed-securities-excluded",
+        "spinOffs": [],
+        "price": 21.54
+      }
     },
     {
       "ticker": "PM",
       "quoteSymbol": "PM",
       "decisionAt": "2016-03-31",
+      "effectiveDate": "2016-03-31",
+      "selectionMode": "prior-close",
       "asOf": "2016-03-31",
       "price": 98.11,
       "nextTradingDay": "2016-04-01",
@@ -20967,12 +21567,28 @@
       "sourceUrl": "https://stock.finance.sina.com.cn/usstock/api/jsonp.php/var/US_MinKService.getDailyK/US_MinKService.getDailyK?symbol=PM",
       "seriesSha256": "8efb9987ee7ad8d9bea6b16376357aed95540cc276d82d4503a1c0cbfbf63a7c",
       "method": "unadjusted-daily-close-on-or-before-decision",
-      "priorCalendarDays": 0
+      "quoteLagCalendarDays": 0,
+      "unitAudit": {
+        "reconciled": true,
+        "reasons": [],
+        "rawUnit": "USD/ordinary-share",
+        "rawValue": 98.11,
+        "quoteCurrency": "USD",
+        "financialCurrency": "USD",
+        "targetUnit": "USD/ordinary-share",
+        "adrRatio": 1,
+        "conversion": "identity",
+        "spinOffPolicy": "unadjusted-parent-quote; distributed-securities-excluded",
+        "spinOffs": [],
+        "price": 98.11
+      }
     },
     {
       "ticker": "PYPL",
       "quoteSymbol": "PYPL",
       "decisionAt": "2016-03-31",
+      "effectiveDate": "2016-03-31",
+      "selectionMode": "prior-close",
       "asOf": "2016-03-31",
       "price": 38.6,
       "nextTradingDay": "2016-04-01",
@@ -20983,12 +21599,28 @@
       "sourceUrl": "https://stock.finance.sina.com.cn/usstock/api/jsonp.php/var/US_MinKService.getDailyK/US_MinKService.getDailyK?symbol=PYPL",
       "seriesSha256": "a57466827b7fe10c2d9c49fdde5ea285a7cb3c253cf687ccdecdfcaa9c0ff3b6",
       "method": "unadjusted-daily-close-on-or-before-decision",
-      "priorCalendarDays": 0
+      "quoteLagCalendarDays": 0,
+      "unitAudit": {
+        "reconciled": true,
+        "reasons": [],
+        "rawUnit": "USD/ordinary-share",
+        "rawValue": 38.6,
+        "quoteCurrency": "USD",
+        "financialCurrency": "USD",
+        "targetUnit": "USD/ordinary-share",
+        "adrRatio": 1,
+        "conversion": "identity",
+        "spinOffPolicy": "unadjusted-parent-quote; distributed-securities-excluded",
+        "spinOffs": [],
+        "price": 38.6
+      }
     },
     {
       "ticker": "RHI",
       "quoteSymbol": "RHI",
       "decisionAt": "2016-03-31",
+      "effectiveDate": "2016-03-31",
+      "selectionMode": "prior-close",
       "asOf": "2016-03-31",
       "price": 46.58,
       "nextTradingDay": "2016-04-01",
@@ -20999,12 +21631,28 @@
       "sourceUrl": "https://stock.finance.sina.com.cn/usstock/api/jsonp.php/var/US_MinKService.getDailyK/US_MinKService.getDailyK?symbol=RHI",
       "seriesSha256": "22c46ad6d411a37007da70a06dfa35101e936622f3fd2e62349eb7a5a4a4d798",
       "method": "unadjusted-daily-close-on-or-before-decision",
-      "priorCalendarDays": 0
+      "quoteLagCalendarDays": 0,
+      "unitAudit": {
+        "reconciled": true,
+        "reasons": [],
+        "rawUnit": "USD/ordinary-share",
+        "rawValue": 46.58,
+        "quoteCurrency": "USD",
+        "financialCurrency": "USD",
+        "targetUnit": "USD/ordinary-share",
+        "adrRatio": 1,
+        "conversion": "identity",
+        "spinOffPolicy": "unadjusted-parent-quote; distributed-securities-excluded",
+        "spinOffs": [],
+        "price": 46.58
+      }
     },
     {
       "ticker": "SJM",
       "quoteSymbol": "SJM",
       "decisionAt": "2016-03-31",
+      "effectiveDate": "2016-03-31",
+      "selectionMode": "prior-close",
       "asOf": "2016-03-31",
       "price": 129.84,
       "nextTradingDay": "2016-04-01",
@@ -21015,12 +21663,28 @@
       "sourceUrl": "https://stock.finance.sina.com.cn/usstock/api/jsonp.php/var/US_MinKService.getDailyK/US_MinKService.getDailyK?symbol=SJM",
       "seriesSha256": "385e952213caa6270419e67eba97e525ba3fddc744af6eedb0a8a699f3d3e52a",
       "method": "unadjusted-daily-close-on-or-before-decision",
-      "priorCalendarDays": 0
+      "quoteLagCalendarDays": 0,
+      "unitAudit": {
+        "reconciled": true,
+        "reasons": [],
+        "rawUnit": "USD/ordinary-share",
+        "rawValue": 129.84,
+        "quoteCurrency": "USD",
+        "financialCurrency": "USD",
+        "targetUnit": "USD/ordinary-share",
+        "adrRatio": 1,
+        "conversion": "identity",
+        "spinOffPolicy": "unadjusted-parent-quote; distributed-securities-excluded",
+        "spinOffs": [],
+        "price": 129.84
+      }
     },
     {
       "ticker": "SNA",
       "quoteSymbol": "SNA",
       "decisionAt": "2016-03-31",
+      "effectiveDate": "2016-03-31",
+      "selectionMode": "prior-close",
       "asOf": "2016-03-31",
       "price": 156.99,
       "nextTradingDay": "2016-04-01",
@@ -21031,12 +21695,28 @@
       "sourceUrl": "https://stock.finance.sina.com.cn/usstock/api/jsonp.php/var/US_MinKService.getDailyK/US_MinKService.getDailyK?symbol=SNA",
       "seriesSha256": "57500216a90ac0834fde0c09b4a7ef9dfc925b8918999074561c9123cbe162b2",
       "method": "unadjusted-daily-close-on-or-before-decision",
-      "priorCalendarDays": 0
+      "quoteLagCalendarDays": 0,
+      "unitAudit": {
+        "reconciled": true,
+        "reasons": [],
+        "rawUnit": "USD/ordinary-share",
+        "rawValue": 156.99,
+        "quoteCurrency": "USD",
+        "financialCurrency": "USD",
+        "targetUnit": "USD/ordinary-share",
+        "adrRatio": 1,
+        "conversion": "identity",
+        "spinOffPolicy": "unadjusted-parent-quote; distributed-securities-excluded",
+        "spinOffs": [],
+        "price": 156.99
+      }
     },
     {
       "ticker": "SYY",
       "quoteSymbol": "SYY",
       "decisionAt": "2016-03-31",
+      "effectiveDate": "2016-03-31",
+      "selectionMode": "prior-close",
       "asOf": "2016-03-31",
       "price": 46.73,
       "nextTradingDay": "2016-04-01",
@@ -21047,12 +21727,28 @@
       "sourceUrl": "https://stock.finance.sina.com.cn/usstock/api/jsonp.php/var/US_MinKService.getDailyK/US_MinKService.getDailyK?symbol=SYY",
       "seriesSha256": "509cceb605f8c5c95545270c191a49d84dee47b08c03c6b881ba04c53a3b3299",
       "method": "unadjusted-daily-close-on-or-before-decision",
-      "priorCalendarDays": 0
+      "quoteLagCalendarDays": 0,
+      "unitAudit": {
+        "reconciled": true,
+        "reasons": [],
+        "rawUnit": "USD/ordinary-share",
+        "rawValue": 46.73,
+        "quoteCurrency": "USD",
+        "financialCurrency": "USD",
+        "targetUnit": "USD/ordinary-share",
+        "adrRatio": 1,
+        "conversion": "identity",
+        "spinOffPolicy": "unadjusted-parent-quote; distributed-securities-excluded",
+        "spinOffs": [],
+        "price": 46.73
+      }
     },
     {
       "ticker": "TDC",
       "quoteSymbol": "TDC",
       "decisionAt": "2016-03-31",
+      "effectiveDate": "2016-03-31",
+      "selectionMode": "prior-close",
       "asOf": "2016-03-31",
       "price": 26.24,
       "nextTradingDay": "2016-04-01",
@@ -21063,12 +21759,28 @@
       "sourceUrl": "https://stock.finance.sina.com.cn/usstock/api/jsonp.php/var/US_MinKService.getDailyK/US_MinKService.getDailyK?symbol=TDC",
       "seriesSha256": "cd4442051e8a573a33550748cca48f4fc078c87c920bdc12b37c13bc18aad03c",
       "method": "unadjusted-daily-close-on-or-before-decision",
-      "priorCalendarDays": 0
+      "quoteLagCalendarDays": 0,
+      "unitAudit": {
+        "reconciled": true,
+        "reasons": [],
+        "rawUnit": "USD/ordinary-share",
+        "rawValue": 26.24,
+        "quoteCurrency": "USD",
+        "financialCurrency": "USD",
+        "targetUnit": "USD/ordinary-share",
+        "adrRatio": 1,
+        "conversion": "identity",
+        "spinOffPolicy": "unadjusted-parent-quote; distributed-securities-excluded",
+        "spinOffs": [],
+        "price": 26.24
+      }
     },
     {
       "ticker": "TXN",
       "quoteSymbol": "TXN",
       "decisionAt": "2016-03-31",
+      "effectiveDate": "2016-03-31",
+      "selectionMode": "prior-close",
       "asOf": "2016-03-31",
       "price": 57.42,
       "nextTradingDay": "2016-04-01",
@@ -21079,12 +21791,28 @@
       "sourceUrl": "https://stock.finance.sina.com.cn/usstock/api/jsonp.php/var/US_MinKService.getDailyK/US_MinKService.getDailyK?symbol=TXN",
       "seriesSha256": "c6a020728bfb5caeab4840c27f813065a13ec95ddc8000eaca108fcedacd4d1b",
       "method": "unadjusted-daily-close-on-or-before-decision",
-      "priorCalendarDays": 0
+      "quoteLagCalendarDays": 0,
+      "unitAudit": {
+        "reconciled": true,
+        "reasons": [],
+        "rawUnit": "USD/ordinary-share",
+        "rawValue": 57.42,
+        "quoteCurrency": "USD",
+        "financialCurrency": "USD",
+        "targetUnit": "USD/ordinary-share",
+        "adrRatio": 1,
+        "conversion": "identity",
+        "spinOffPolicy": "unadjusted-parent-quote; distributed-securities-excluded",
+        "spinOffs": [],
+        "price": 57.42
+      }
     },
     {
       "ticker": "TXT",
       "quoteSymbol": "TXT",
       "decisionAt": "2016-03-31",
+      "effectiveDate": "2016-03-31",
+      "selectionMode": "prior-close",
       "asOf": "2016-03-31",
       "price": 36.46,
       "nextTradingDay": "2016-04-01",
@@ -21095,12 +21823,28 @@
       "sourceUrl": "https://stock.finance.sina.com.cn/usstock/api/jsonp.php/var/US_MinKService.getDailyK/US_MinKService.getDailyK?symbol=TXT",
       "seriesSha256": "306f70ba07140bf71fee69c95dccacd4d979e4bd6e7e5d27d63c66b71ef6332e",
       "method": "unadjusted-daily-close-on-or-before-decision",
-      "priorCalendarDays": 0
+      "quoteLagCalendarDays": 0,
+      "unitAudit": {
+        "reconciled": true,
+        "reasons": [],
+        "rawUnit": "USD/ordinary-share",
+        "rawValue": 36.46,
+        "quoteCurrency": "USD",
+        "financialCurrency": "USD",
+        "targetUnit": "USD/ordinary-share",
+        "adrRatio": 1,
+        "conversion": "identity",
+        "spinOffPolicy": "unadjusted-parent-quote; distributed-securities-excluded",
+        "spinOffs": [],
+        "price": 36.46
+      }
     },
     {
       "ticker": "TYC",
       "quoteSymbol": "TYC",
       "decisionAt": "2016-03-31",
+      "effectiveDate": "2016-03-31",
+      "selectionMode": "prior-close",
       "asOf": "2016-03-31",
       "price": 36.71,
       "nextTradingDay": "2016-04-01",
@@ -21111,12 +21855,28 @@
       "sourceUrl": "https://stock.finance.sina.com.cn/usstock/api/jsonp.php/var/US_MinKService.getDailyK/US_MinKService.getDailyK?symbol=TYC",
       "seriesSha256": "834ae7b63e7c2f0e63b764fe07d03e8ee29a1af2e3a703ad2c0b4bd3b55b0225",
       "method": "unadjusted-daily-close-on-or-before-decision",
-      "priorCalendarDays": 0
+      "quoteLagCalendarDays": 0,
+      "unitAudit": {
+        "reconciled": true,
+        "reasons": [],
+        "rawUnit": "USD/ordinary-share",
+        "rawValue": 36.71,
+        "quoteCurrency": "USD",
+        "financialCurrency": "USD",
+        "targetUnit": "USD/ordinary-share",
+        "adrRatio": 1,
+        "conversion": "identity",
+        "spinOffPolicy": "unadjusted-parent-quote; distributed-securities-excluded",
+        "spinOffs": [],
+        "price": 36.71
+      }
     },
     {
       "ticker": "URI",
       "quoteSymbol": "URI",
       "decisionAt": "2016-03-31",
+      "effectiveDate": "2016-03-31",
+      "selectionMode": "prior-close",
       "asOf": "2016-03-31",
       "price": 62.19,
       "nextTradingDay": "2016-04-01",
@@ -21127,12 +21887,28 @@
       "sourceUrl": "https://stock.finance.sina.com.cn/usstock/api/jsonp.php/var/US_MinKService.getDailyK/US_MinKService.getDailyK?symbol=URI",
       "seriesSha256": "7e9d60eb3ac998abc1f388594fd0e7f4bca11da402cd21d2f8db98d59447970a",
       "method": "unadjusted-daily-close-on-or-before-decision",
-      "priorCalendarDays": 0
+      "quoteLagCalendarDays": 0,
+      "unitAudit": {
+        "reconciled": true,
+        "reasons": [],
+        "rawUnit": "USD/ordinary-share",
+        "rawValue": 62.19,
+        "quoteCurrency": "USD",
+        "financialCurrency": "USD",
+        "targetUnit": "USD/ordinary-share",
+        "adrRatio": 1,
+        "conversion": "identity",
+        "spinOffPolicy": "unadjusted-parent-quote; distributed-securities-excluded",
+        "spinOffs": [],
+        "price": 62.19
+      }
     },
     {
       "ticker": "VRSK",
       "quoteSymbol": "VRSK",
       "decisionAt": "2016-03-31",
+      "effectiveDate": "2016-03-31",
+      "selectionMode": "prior-close",
       "asOf": "2016-03-31",
       "price": 79.92,
       "nextTradingDay": "2016-04-01",
@@ -21143,12 +21919,28 @@
       "sourceUrl": "https://stock.finance.sina.com.cn/usstock/api/jsonp.php/var/US_MinKService.getDailyK/US_MinKService.getDailyK?symbol=VRSK",
       "seriesSha256": "70b377c1045c0efd1c7951d86fdfc9b083052da9f1fc2296b1c43698f7385e83",
       "method": "unadjusted-daily-close-on-or-before-decision",
-      "priorCalendarDays": 0
+      "quoteLagCalendarDays": 0,
+      "unitAudit": {
+        "reconciled": true,
+        "reasons": [],
+        "rawUnit": "USD/ordinary-share",
+        "rawValue": 79.92,
+        "quoteCurrency": "USD",
+        "financialCurrency": "USD",
+        "targetUnit": "USD/ordinary-share",
+        "adrRatio": 1,
+        "conversion": "identity",
+        "spinOffPolicy": "unadjusted-parent-quote; distributed-securities-excluded",
+        "spinOffs": [],
+        "price": 79.92
+      }
     },
     {
       "ticker": "WDC",
       "quoteSymbol": "WDC",
       "decisionAt": "2016-03-31",
+      "effectiveDate": "2016-03-31",
+      "selectionMode": "prior-close",
       "asOf": "2016-03-31",
       "price": 47.24,
       "nextTradingDay": "2016-04-01",
@@ -21159,12 +21951,28 @@
       "sourceUrl": "https://stock.finance.sina.com.cn/usstock/api/jsonp.php/var/US_MinKService.getDailyK/US_MinKService.getDailyK?symbol=WDC",
       "seriesSha256": "21030d51cf2c57a6c754e3a00b3ee9da73e8449897199d361b9174fd4a4addc3",
       "method": "unadjusted-daily-close-on-or-before-decision",
-      "priorCalendarDays": 0
+      "quoteLagCalendarDays": 0,
+      "unitAudit": {
+        "reconciled": true,
+        "reasons": [],
+        "rawUnit": "USD/ordinary-share",
+        "rawValue": 47.24,
+        "quoteCurrency": "USD",
+        "financialCurrency": "USD",
+        "targetUnit": "USD/ordinary-share",
+        "adrRatio": 1,
+        "conversion": "identity",
+        "spinOffPolicy": "unadjusted-parent-quote; distributed-securities-excluded",
+        "spinOffs": [],
+        "price": 47.24
+      }
     },
     {
       "ticker": "WM",
       "quoteSymbol": "WM",
       "decisionAt": "2016-03-31",
+      "effectiveDate": "2016-03-31",
+      "selectionMode": "prior-close",
       "asOf": "2016-03-31",
       "price": 59,
       "nextTradingDay": "2016-04-01",
@@ -21175,12 +21983,28 @@
       "sourceUrl": "https://stock.finance.sina.com.cn/usstock/api/jsonp.php/var/US_MinKService.getDailyK/US_MinKService.getDailyK?symbol=WM",
       "seriesSha256": "2c3301ba1b19b48e6f7c3adfb7a0431eb1b4ac379d528bbc3a7d7f6b7858c5d3",
       "method": "unadjusted-daily-close-on-or-before-decision",
-      "priorCalendarDays": 0
+      "quoteLagCalendarDays": 0,
+      "unitAudit": {
+        "reconciled": true,
+        "reasons": [],
+        "rawUnit": "USD/ordinary-share",
+        "rawValue": 59,
+        "quoteCurrency": "USD",
+        "financialCurrency": "USD",
+        "targetUnit": "USD/ordinary-share",
+        "adrRatio": 1,
+        "conversion": "identity",
+        "spinOffPolicy": "unadjusted-parent-quote; distributed-securities-excluded",
+        "spinOffs": [],
+        "price": 59
+      }
     },
     {
       "ticker": "YHOO",
       "quoteSymbol": "YHOO",
       "decisionAt": "2016-03-31",
+      "effectiveDate": "2016-03-31",
+      "selectionMode": "prior-close",
       "asOf": "2016-03-31",
       "price": 36.81,
       "nextTradingDay": "2016-04-01",
@@ -21191,7 +22015,21 @@
       "sourceUrl": "https://stock.finance.sina.com.cn/usstock/api/jsonp.php/var/US_MinKService.getDailyK/US_MinKService.getDailyK?symbol=YHOO",
       "seriesSha256": "f022ab8a0819f7b6d87ba6f183244848a250ea3eba57a462e14724ea2de5a4ef",
       "method": "unadjusted-daily-close-on-or-before-decision",
-      "priorCalendarDays": 0
+      "quoteLagCalendarDays": 0,
+      "unitAudit": {
+        "reconciled": true,
+        "reasons": [],
+        "rawUnit": "USD/ordinary-share",
+        "rawValue": 36.81,
+        "quoteCurrency": "USD",
+        "financialCurrency": "USD",
+        "targetUnit": "USD/ordinary-share",
+        "adrRatio": 1,
+        "conversion": "identity",
+        "spinOffPolicy": "unadjusted-parent-quote; distributed-securities-excluded",
+        "spinOffs": [],
+        "price": 36.81
+      }
     }
   ],
   "rates": [
@@ -21209,9 +22047,19 @@
       "ticker": "J",
       "exchange": "NYSE",
       "decisionAt": "2016-03-31",
+      "effectiveDate": "2016-03-31",
+      "selectionMode": "prior-close",
+      "quoteSecurity": {
+        "securityPath": "ordinary-common",
+        "quoteCurrency": "USD",
+        "financialCurrency": "USD",
+        "adrRatio": 1,
+        "spinOffs": []
+      },
       "quoteSymbol": "J",
       "reason": "NO_SOURCE_DAILY_DATA",
-      "priorAsOf": null
+      "selectedAsOf": null,
+      "quoteLagCalendarDays": null
     }
   ]
 }
