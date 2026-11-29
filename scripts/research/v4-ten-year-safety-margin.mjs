@@ -15,6 +15,7 @@ const days = (later, earlier) => (Date.parse(`${date(later)}T00:00:00Z`) - Date.
 const round4 = (value) => finite(value) ? Math.round(Number(value) * 10000) / 10000 : null
 const ratio = (numerator, denominator) => finite(numerator) && finite(denominator) && denominator !== 0 ? numerator / denominator : null
 const mean = (values) => values.length ? values.reduce((sum, value) => sum + value, 0) / values.length : null
+const supersededArtifactPath = 'scripts/research/v4-ten-year-safety-margin-development-raw-cash-invalid.json'
 
 function quantile (values, probability) {
   const rows = values.filter(finite).sort((left, right) => left - right)
@@ -177,7 +178,6 @@ export function scoreV4TenYearSafetyMargin (panel, training) {
       zeroGrowthCash: finite(cashBase) ? Number(cashBase) : null,
       symmetricBlend: finite(earningsBase) && finite(cashBase) ? (1 - cashWeight) * Number(earningsBase) + cashWeight * Number(cashBase) : null,
     }
-    const timing = outcome.annualRows.length ? outcome.annualRows.map((annual) => annual.years) : Array.from({ length: 10 }, (_, index) => index + 1)
     evidence.push({ issuer: String(company.cik), cik: company.cik, ticker: company.ticker, industry: company.industry, decisionAt: effectiveDecision,
       entryYear: company.entryYear, companyStatus: company.status, price, discountRatePct: discountPct, treasuryYieldPct: forecast?.rate?.yieldPct ?? null,
       quote: forecast?.quote ?? null, v3Status: forecast?.status ?? null, v3Reasons: forecast?.reasons ?? [], v3Warnings: forecast?.warnings ?? [],
@@ -189,12 +189,14 @@ export function scoreV4TenYearSafetyMargin (panel, training) {
       if (!finite(base)) refusalReasons.push('V4_RESEARCH_INPUT_MISSING')
       if (!finite(price) || !(price > 0)) refusalReasons.push('V4_RESEARCH_INPUT_MISSING')
       if (!finite(discountPct) || !(discountPct > 0)) refusalReasons.push('V4_RESEARCH_INPUT_MISSING')
-      const values = finite(base) && finite(discountPct) ? valueTenYearCash(Array.from({ length: 10 }, () => base), timing, discountPct) : null
+      const values = finite(base) && finite(discountPct) ? valueTenYearCash(Array.from({ length: 10 }, () => base), Array.from({ length: 10 }, (_, index) => index + 1), discountPct) : null
+      const fairValue = values?.totalOperatingValue ?? null
       const outputStatus = refusalReasons.length ? 'refused' : 'ok'
-      const signal = outputStatus === 'ok' && (model === 'v3' ? forecast.marginOfSafety > 0 : base > price)
+      const signalMargin = ratio(fairValue - price, fairValue)
+      const signal = outputStatus === 'ok' && signalMargin > 0
       evidence.at(-1)[model] = {
-        model, base: round4(base), signal, signalMargin: round4(model === 'v3' ? forecast?.marginOfSafety : ratio(base - price, price)),
-        outputStatus, refusalReasons: [...new Set(refusalReasons)], modelValue: values?.totalOperatingValue ?? null,
+        model, base: round4(base), signal, signalMargin: round4(signalMargin),
+        outputStatus, refusalReasons: [...new Set(refusalReasons)], fairValue, modelValue: fairValue,
         classification: outputStatus === 'ok' ? outcome.classification : 'insufficient-evidence',
       }
     }
@@ -218,8 +220,9 @@ export function scoreV4TenYearSafetyMargin (panel, training) {
     return [model, bootstrap(pairs, (sample) => mean(sample.map((row) => row.difference)))]
   }))
   return {
-    schemaVersion: 1, kind: 'v4-ten-year-safety-margin-development-score', protocolVersion: V4_RESEARCH_PROTOCOL.version,
+    schemaVersion: 2, kind: 'v4-ten-year-safety-margin-development-score', protocolVersion: V4_RESEARCH_PROTOCOL.version,
     protocolHash: v4ResearchProtocolHash(), officialBaseline: 'v3', promoted: false, role: 'development-feasibility-not-final-holdout',
+    supersededArtifact: { file: supersededArtifactPath, sha256: createHash('sha256').update(readFileSync(resolve(supersededArtifactPath))).digest('hex'), status: 'invalid', reason: 'raw annual cash and inconsistent model-specific margins were compared with price instead of discounted fair value' },
     panelSha256: createHash('sha256').update(JSON.stringify(panel)).digest('hex'), universe: evidence.length,
     methodology: V4_RESEARCH_PROTOCOL.metrics.safetyMargin, metrics, sectorMetrics, leaveOneSectorOut, pairedSignalOverturnIntervals: pairedIntervals,
     securities: evidence, rows: scored.map((row) => {
