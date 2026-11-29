@@ -41,29 +41,33 @@ function yearOf (date) {
   return Number(date.slice(0, 4))
 }
 
-function pairedHistory (annual, minimumYears = V4_RESEARCH_POLICY.minimumAnnualHistory) {
+function pairedHistory (annual, minimumYears = V4_RESEARCH_POLICY.minimumAnnualHistory, required = ['earnings', 'cash']) {
   if (!Array.isArray(annual)) return { rows: [], reasons: ['V4_RESEARCH_INPUT_MISSING'] }
   const ordered = annual
     .map((row) => ({ row, year: yearOf(row?.date) }))
     .filter(({ row, year }) => row && year !== null)
     .sort((left, right) => left.year - right.year)
   if (!ordered.length) return { rows: [], reasons: ['V4_RESEARCH_INPUT_MISSING'] }
+  const hasRequired = (row) => required.every((field) => num(field === 'earnings' ? row.eps_without_nri ?? row.eps : row.free_cash_flow_per_share) !== null)
   const latest = ordered.at(-1)
-  const earnings = num(latest.row.eps_without_nri) ?? num(latest.row.eps)
-  const cash = num(latest.row.free_cash_flow_per_share)
-  if (earnings === null || cash === null) return { rows: [], reasons: ['V4_RESEARCH_INPUT_MISSING'] }
+  if (!hasRequired(latest.row)) return { rows: [], reasons: ['V4_RESEARCH_INPUT_MISSING'] }
   const rows = [latest]
   for (let index = ordered.length - 2; index >= 0 && rows.length < minimumYears; index -= 1) {
     const candidate = ordered[index]
-    if (latest.year - candidate.year !== rows.length) break
-    const candidateEarnings = num(candidate.row.eps_without_nri) ?? num(candidate.row.eps)
-    const candidateCash = num(candidate.row.free_cash_flow_per_share)
-    if (candidateEarnings === null || candidateCash === null) break
+    if (latest.year - candidate.year !== rows.length || !hasRequired(candidate.row)) break
     rows.unshift(candidate)
   }
   return rows.length === minimumYears
     ? { rows: rows.map(({ row }) => row), reasons: [] }
     : { rows: [], reasons: ['V4_RESEARCH_NON_CONSECUTIVE_HISTORY'] }
+}
+
+export function annualBaseEvidence (annual, basis) {
+  if (!['earnings', 'cash'].includes(basis)) return { status: 'refused', reasons: ['V4_RESEARCH_INPUT_MISSING'], years: 0, base: null }
+  const history = pairedHistory(annual, V4_RESEARCH_POLICY.minimumAnnualHistory, [basis])
+  if (history.reasons.length) return { status: 'refused', reasons: history.reasons, years: 0, base: null }
+  const values = history.rows.map((row) => num(basis === 'earnings' ? row.eps_without_nri ?? row.eps : row.free_cash_flow_per_share))
+  return { status: 'ok', reasons: [], years: values.length, base: round4(median(values)) }
 }
 
 export function annualEvidence (annual) {

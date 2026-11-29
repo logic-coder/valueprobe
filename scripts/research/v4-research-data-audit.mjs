@@ -16,11 +16,13 @@ const option = (name, fallback = null) => {
 const root = process.cwd()
 const hash = (bytes) => createHash('sha256').update(bytes).digest('hex')
 const finalHoldoutPath = 'scripts/research/v4-final-holdout-panel-2016.json'
-const panelPaths = ['scripts/research/v4-research-panel-2015.json', 'scripts/research/v4-research-holdout-2018.json', finalHoldoutPath]
+const diagnosticPath = 'scripts/research/v4-diagnostic-panel-2016.json'
+const panelPaths = ['scripts/research/v4-research-panel-2015.json', 'scripts/research/v4-research-holdout-2018.json', finalHoldoutPath, diagnosticPath]
 const panelPath = option('panel', panelPaths[0])
 const holdoutPath = option('holdout', finalHoldoutPath)
 const factsDir = option('facts-dir', 'tmp-historical-facts')
 const finalFactsDir = 'tmp-final-holdout-facts'
+const diagnosticFactsDir = 'tmp-diagnostic-2016-facts'
 const out = option('out', 'public/research/v4-research-data-audit.json')
 const check = args.includes('--check')
 const issues = []
@@ -37,10 +39,11 @@ const date = (value) => typeof value === 'string' ? value.slice(0, 10) : null
 const panels = []
 for (const path of [...new Set([...panelPaths, panelPath, holdoutPath])]) {
   const panel = readJson(path)
-  const panelFactsDir = path === finalHoldoutPath ? finalFactsDir : factsDir
+  const panelFactsDir = path === finalHoldoutPath ? finalFactsDir : path === diagnosticPath ? diagnosticFactsDir : factsDir
   const marketPath = path === finalHoldoutPath
     ? 'scripts/research/v4-evidence/final-holdout-decision-market-inputs.json'
-    : 'scripts/research/v4-evidence/decision-market-inputs.json'
+    : path === diagnosticPath ? 'scripts/research/v4-evidence/diagnostic-decision-market-inputs.json'
+      : 'scripts/research/v4-evidence/decision-market-inputs.json'
   const marketInputsSha256 = hash(readFileSync(resolve(root, marketPath)))
   const contract = validateV4ResearchPanel(panel)
   if (!contract.valid) for (const row of contract.issues) issue(row.code, `${path}:${row.path}`, row.message)
@@ -70,7 +73,7 @@ for (const path of [...new Set([...panelPaths, panelPath, holdoutPath])]) {
     }
   }
   const coverage = contract.valid ? buildV4ResearchTrainingRows(panel).coverage : null
-  const role = path === finalHoldoutPath ? 'final-holdout-unsealed' : path === panelPaths[1] ? 'diagnostic-not-final-holdout' : 'development'
+  const role = path === finalHoldoutPath ? 'final-holdout-unsealed' : path === diagnosticPath ? 'independent-diagnostic' : path === panelPaths[1] ? 'diagnostic-not-final-holdout' : 'development'
   panels.push({ path, asOf: panel.asOf, role, valid: contract.valid, companies: panel.companies?.length ?? 0,
     eligible: (panel.companies ?? []).filter((company) => company.status === 'eligible').length,
     refused: (panel.companies ?? []).filter((company) => company.status === 'refused').length,
@@ -110,7 +113,7 @@ const report = {
   policyVersion: V4_RESEARCH_PROTOCOL.version,
   protocolHash: v4ResearchProtocolHash(),
   promoted: false,
-  input: { panel: panelPath, holdout: holdoutPath, factsDir, finalHoldoutFactsDir: finalFactsDir },
+  input: { panel: panelPath, holdout: holdoutPath, factsDir, finalHoldoutFactsDir: finalFactsDir, diagnosticFactsDir },
   valid: issues.length === 0,
   panels,
   evidenceFiles: manifest.files.length,

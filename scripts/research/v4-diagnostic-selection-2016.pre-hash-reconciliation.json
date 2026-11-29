@@ -1,0 +1,385 @@
+{
+  "schemaVersion": 1,
+  "kind": "frozen-v4-independent-diagnostic-selection",
+  "observedAt": "2015-12-31",
+  "availableAt": "2016-02-29",
+  "decisionAt": "2016-03-31",
+  "source": "https://www.sec.gov/Archives/edgar/data/1064641/000119312516485700/d219563dnq.htm",
+  "accession": "0001193125-16-485700",
+  "membershipEvidenceFile": "scripts/research/v4-evidence/select-sector-spdr-nq-2015-12-31.md",
+  "selectionRule": "Within each of ConsumerStaples, Industrials and Technology, sort source-universe candidates by ascending rank; exclude final-holdout selections, CIKs used in any prior frozen panel, and identity-incoherent candidates; take the first 12. No financial facts, valuation outputs or outcomes were used.",
+  "sectorTarget": {
+    "ConsumerStaples": 12,
+    "Industrials": 12,
+    "Technology": 12
+  },
+  "identityFile": "scripts/research/v4-diagnostic-identities-2016.json",
+  "identitySha256": "2e55275b2e03b2977f923ed11410a00d0595a9470027caa3a2314bd071e92d35",
+  "excludedIdentityIncoherent": [
+    {
+      "ticker": "GPN",
+      "sourceCik": "1157408",
+      "reason": "Source candidate CIK resolves to Stride/LRN, not Global Payments/GPN"
+    },
+    {
+      "ticker": "ADS",
+      "sourceCik": "1138489",
+      "reason": "Source candidate CIK resolves to Robbins Marlin Ray with no issuer 10-K history, not Alliance Data Systems/ADS"
+    },
+    {
+      "ticker": "HRS",
+      "sourceCik": "48305",
+      "reason": "Source candidate CIK resolves to Honeywell with no Harris 2016 10-K history, not Harris/HRS"
+    },
+    {
+      "ticker": "XRX",
+      "sourceCik": "1770450",
+      "reason": "No 10-K cover filing available on or before the 2016-03-31 decision in SEC submissions"
+    }
+  ],
+  "overlapAudit": {
+    "priorPanelFiles": [
+      "pit-panel-2006-issuer-cohort.json",
+      "pit-panel-2010-issuer-cohort.json",
+      "pit-panel-2011-issuer-cohort.json",
+      "pit-panel-2012-issuer-cohort.json",
+      "pit-panel-2013-issuer-cohort.json",
+      "pit-panel-2014-issuer-cohort.json",
+      "pit-panel-2015-expanded.json",
+      "pit-panel-2015.json",
+      "v4-final-holdout-panel-2016.json",
+      "v4-research-holdout-2018.json",
+      "v4-research-panel-2015.json"
+    ],
+    "priorUsedCikCount": 84,
+    "selectedCikCount": 36,
+    "overlapCiks": []
+  },
+  "securities": [
+    {
+      "industry": "ConsumerStaples",
+      "ticker": "GMCR",
+      "cik": "909954",
+      "name": "Keurig Green Mountain, Inc.",
+      "exchange": "NASDAQ",
+      "rank": 13,
+      "selectionHash": "747f1756cf99a493ebe55cb32429e7688cdae02bac3f878f492e3bd2e7f8fd6d"
+    },
+    {
+      "industry": "ConsumerStaples",
+      "ticker": "RAI",
+      "cik": "1275283",
+      "name": "Reynolds American, Inc.",
+      "exchange": "NYSE",
+      "rank": 14,
+      "selectionHash": "7b2a393af30a8554f911f841cfe024cd1cee7e8bc5921990417891d775cbc9aa"
+    },
+    {
+      "industry": "ConsumerStaples",
+      "ticker": "MO",
+      "cik": "764180",
+      "name": "Altria Group, Inc.",
+      "exchange": "NYSE",
+      "rank": 15,
+      "selectionHash": "82b2e349aec1c6d48f1f285d58fb0df29c797716b8b3ffb0f33f79b53b8435a9"
+    },
+    {
+      "industry": "ConsumerStaples",
+      "ticker": "TAP",
+      "cik": "24545",
+      "name": "Molson Coors Brewing Co. Class B",
+      "exchange": "NYSE",
+      "rank": 16,
+      "selectionHash": "90b45e72f5b1cd5482fc60e02dda122f10b523058b32c0c61186f4d0e8b1d12e"
+    },
+    {
+      "industry": "ConsumerStaples",
+      "ticker": "TSN",
+      "cik": "100493",
+      "name": "Tyson Foods, Inc. Class A",
+      "exchange": "NYSE",
+      "rank": 17,
+      "selectionHash": "932942460573cbc6e11fa376ce6e2272ce7efbde43307c2990d40685b65096af"
+    },
+    {
+      "industry": "ConsumerStaples",
+      "ticker": "GIS",
+      "cik": "40704",
+      "name": "General Mills, Inc.",
+      "exchange": "NYSE",
+      "rank": 18,
+      "selectionHash": "95630f1857544399292883b1b1ed699578ccb00279dae8445e0e2edebea7ac26"
+    },
+    {
+      "industry": "ConsumerStaples",
+      "ticker": "WFM",
+      "cik": "865436",
+      "name": "Whole Foods Market, Inc.",
+      "exchange": "NASDAQ",
+      "rank": 19,
+      "selectionHash": "9a326b37121a4ae7cdce736b0162dbacc1818502b4aa4e8e4ecc5f7bddbbd294"
+    },
+    {
+      "industry": "ConsumerStaples",
+      "ticker": "COST",
+      "cik": "909832",
+      "name": "Costco Wholesale Corp.",
+      "exchange": "NASDAQ",
+      "rank": 20,
+      "selectionHash": "9f47bb8ddd2baa82cd876adf707ee866c75a71adca37f99759a6de45f09cedf0"
+    },
+    {
+      "industry": "ConsumerStaples",
+      "ticker": "PEP",
+      "cik": "77476",
+      "name": "PepsiCo, Inc.",
+      "exchange": "NYSE",
+      "rank": 21,
+      "selectionHash": "a08adfc34d08ab3f0a93e02aebec4d0f63a39d34f592ea5b33aab78abd240c82"
+    },
+    {
+      "industry": "ConsumerStaples",
+      "ticker": "CPB",
+      "cik": "16732",
+      "name": "Campbell Soup Co.",
+      "exchange": "NYSE",
+      "rank": 22,
+      "selectionHash": "b0fcab4f9af058950bbc11db7d659f5c1a0582165c6a199ad6acaa12493d96a5"
+    },
+    {
+      "industry": "ConsumerStaples",
+      "ticker": "MDLZ",
+      "cik": "1103982",
+      "name": "Mondelez International, Inc. Class A",
+      "exchange": "NASDAQ",
+      "rank": 23,
+      "selectionHash": "b6e90462ba87771cb6d22b39d49da501ee219bad829108334cc01cf51a60a662"
+    },
+    {
+      "industry": "ConsumerStaples",
+      "ticker": "STZ",
+      "cik": "16918",
+      "name": "Constellation Brands, Inc. Class A",
+      "exchange": "NYSE",
+      "rank": 24,
+      "selectionHash": "c07f2965f20e5cf106d549f589f64f909a215267975108553aff5d179924ce4b"
+    },
+    {
+      "industry": "Industrials",
+      "ticker": "NOC",
+      "cik": "1133421",
+      "name": "Northrop Grumman Corp.",
+      "exchange": "NYSE",
+      "rank": 13,
+      "selectionHash": "58c5a9d9d78e998b4c00fe37cdff4a2afb08f8760cc957244be259031d4e56c2"
+    },
+    {
+      "industry": "Industrials",
+      "ticker": "DNB",
+      "cik": "1115222",
+      "name": "Dun & Bradstreet Corp.",
+      "exchange": "NYSE",
+      "rank": 14,
+      "selectionHash": "5b3911ac2036be9d1377d59dc18f6caa07a7141a45521d5ea06f5cbde91faff1"
+    },
+    {
+      "industry": "Industrials",
+      "ticker": "COL",
+      "cik": "1137411",
+      "name": "Rockwell Collins, Inc.",
+      "exchange": "NYSE",
+      "rank": 15,
+      "selectionHash": "5b4b312d65c4d056db57b13db0b59913a4ec7f05045ad67aef684839b5636809"
+    },
+    {
+      "industry": "Industrials",
+      "ticker": "ALLE",
+      "cik": "1579241",
+      "name": "Allegion PLC",
+      "exchange": "NYSE",
+      "rank": 16,
+      "selectionHash": "5cd502c7868bb04b3af70629690f1b8d03df8d779293ac11db51ab07bc9d53d4"
+    },
+    {
+      "industry": "Industrials",
+      "ticker": "PWR",
+      "cik": "1050915",
+      "name": "Quanta Services, Inc.",
+      "exchange": "NYSE",
+      "rank": 17,
+      "selectionHash": "5e2192bbdda492feccd48dbc147448c2e01633be1257eadc06a7d459cbd08235"
+    },
+    {
+      "industry": "Industrials",
+      "ticker": "SWK",
+      "cik": "93556",
+      "name": "Stanley Black & Decker, Inc.",
+      "exchange": "NYSE",
+      "rank": 18,
+      "selectionHash": "5fa3da85ccf47956eb88378b09591551959d0cea2f66212f3d9f1399fbe871c7"
+    },
+    {
+      "industry": "Industrials",
+      "ticker": "DE",
+      "cik": "315189",
+      "name": "Deere & Co.",
+      "exchange": "NYSE",
+      "rank": 19,
+      "selectionHash": "621b036dd5328786c8e9aa744dae338f6e1ac8165aaf91ee2c83e63ef6f43b5b"
+    },
+    {
+      "industry": "Industrials",
+      "ticker": "CHRW",
+      "cik": "1043277",
+      "name": "C.H. Robinson Worldwide, Inc.",
+      "exchange": "NASDAQ",
+      "rank": 20,
+      "selectionHash": "6d94c8c6bd950fbf0de0662d513dcf6d06f1fb100e5a8564c33c7f1f614a866d"
+    },
+    {
+      "industry": "Industrials",
+      "ticker": "NSC",
+      "cik": "702165",
+      "name": "Norfolk Southern Corp.",
+      "exchange": "NYSE",
+      "rank": 21,
+      "selectionHash": "6db83c7a90a178112f6b9c77fdcf9a798a9163c7b7df23179fb213ef65792be0"
+    },
+    {
+      "industry": "Industrials",
+      "ticker": "FAST",
+      "cik": "815556",
+      "name": "Fastenal Co.",
+      "exchange": "NASDAQ",
+      "rank": 22,
+      "selectionHash": "6e67592d9c7f1278e9968c980af9ab4176cad74bfa05553f095f314e79994437"
+    },
+    {
+      "industry": "Industrials",
+      "ticker": "EXPD",
+      "cik": "746515",
+      "name": "Expeditors International of Washington, Inc.",
+      "exchange": "NASDAQ",
+      "rank": 23,
+      "selectionHash": "7744b1c3022f096a832ad4d7715af3659e7158c3d831e8f974ed79a8a771fa2d"
+    },
+    {
+      "industry": "Industrials",
+      "ticker": "GWW",
+      "cik": "277135",
+      "name": "W.W. Grainger, Inc.",
+      "exchange": "NYSE",
+      "rank": 24,
+      "selectionHash": "7a550cda467c0bdae0580b9dd8920012f13ff4aa455eb1d3b10291c0ef39ad4a"
+    },
+    {
+      "industry": "Technology",
+      "ticker": "EA",
+      "cik": "712515",
+      "name": "Electronic Arts, Inc.",
+      "exchange": "NASDAQ",
+      "rank": 13,
+      "selectionHash": "29f114155c1488abedec632987c931c2756894938d1c6102c80bbd35ddb50899"
+    },
+    {
+      "industry": "Technology",
+      "ticker": "MA",
+      "cik": "1141391",
+      "name": "MasterCard, Inc. Class A",
+      "exchange": "NYSE",
+      "rank": 15,
+      "selectionHash": "328db9d3a7ee5ed695467c1e7a0ae6353c3e5a271ff3699ba0f19f2cfec3e994"
+    },
+    {
+      "industry": "Technology",
+      "ticker": "FFIV",
+      "cik": "1048695",
+      "name": "F5 Networks, Inc.",
+      "exchange": "NASDAQ",
+      "rank": 16,
+      "selectionHash": "36760531a60457f22736955350d7666898b077a21b03b370dce88cc1f0a300da"
+    },
+    {
+      "industry": "Technology",
+      "ticker": "NVDA",
+      "cik": "1045810",
+      "name": "NVIDIA Corp.",
+      "exchange": "NASDAQ",
+      "rank": 18,
+      "selectionHash": "43c875fd1829be4f331dfef91bfc8dcd4ff9dbf34f6be456e348d860a132a043"
+    },
+    {
+      "industry": "Technology",
+      "ticker": "SYMC",
+      "cik": "849399",
+      "name": "Symantec Corp.",
+      "exchange": "NASDAQ",
+      "rank": 19,
+      "selectionHash": "4b5d311187b34b90d41bb5fbc786a974ef2335609c58c98dd71e8495c1ed930f"
+    },
+    {
+      "industry": "Technology",
+      "ticker": "MCHP",
+      "cik": "827054",
+      "name": "Microchip Technology, Inc.",
+      "exchange": "NASDAQ",
+      "rank": 20,
+      "selectionHash": "4c473c9c465f3dde2a9f33de3a901125af482ca1874c58e5d461b30370784108"
+    },
+    {
+      "industry": "Technology",
+      "ticker": "FTR",
+      "cik": "20520",
+      "name": "Frontier Communications Corp.",
+      "exchange": "NASDAQ",
+      "rank": 23,
+      "selectionHash": "51a249f70460c33326339302e1f0763c1edbfd45ecfc1939bd8c9da9b7984cea"
+    },
+    {
+      "industry": "Technology",
+      "ticker": "APH",
+      "cik": "820313",
+      "name": "Amphenol Corp. Class A",
+      "exchange": "NYSE",
+      "rank": 24,
+      "selectionHash": "6ad3b71b3af08371d865576d9de4e3d407e8f4cd99209db21aac85e53790453a"
+    },
+    {
+      "industry": "Technology",
+      "ticker": "GLW",
+      "cik": "24741",
+      "name": "Corning, Inc.",
+      "exchange": "NYSE",
+      "rank": 25,
+      "selectionHash": "7aa654bc434fd690d78391a81784944e0fb7729a619245fe2cfdd0e11f873ffc"
+    },
+    {
+      "industry": "Technology",
+      "ticker": "FSLR",
+      "cik": "1274494",
+      "name": "First Solar, Inc.",
+      "exchange": "NASDAQ",
+      "rank": 26,
+      "selectionHash": "853ae1e9b62837ec2dfaf5a8b7b5baa69136861a43dd67e0ba30fe3ab38a62ab"
+    },
+    {
+      "industry": "Technology",
+      "ticker": "INTU",
+      "cik": "896878",
+      "name": "Intuit, Inc.",
+      "exchange": "NASDAQ",
+      "rank": 27,
+      "selectionHash": "86b6a153184335c4cc8b308431bc62c0fb10c8a964a3f24ace294339cf7b3f41"
+    },
+    {
+      "industry": "Technology",
+      "ticker": "AKAM",
+      "cik": "1086222",
+      "name": "Akamai Technologies, Inc.",
+      "exchange": "NASDAQ",
+      "rank": 28,
+      "selectionHash": "882f72afdd560e7d6a9ec0f94c52b6d2aef6474e614afbd29519da38feae130a"
+    }
+  ],
+  "universeHash": "aedb6dba2e0c1b67920a9eed5e133e4d45b359ed23e02dc9f8da5308f2df10ea"
+}

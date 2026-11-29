@@ -10,6 +10,7 @@ const sources = [
   { panel: 'scripts/research/v4-research-panel-2015.json', factsDir: 'tmp-historical-facts' },
   { panel: 'scripts/research/v4-research-holdout-2018.json', factsDir: 'tmp-historical-facts' },
   { panel: 'scripts/research/v4-final-holdout-panel-2016.json', factsDir: 'tmp-final-holdout-facts' },
+  { panel: 'scripts/research/v4-diagnostic-panel-2016.json', factsDir: 'tmp-diagnostic-2016-facts' },
 ]
 const hash = (bytes) => createHash('sha256').update(bytes).digest('hex')
 const readJson = (path) => JSON.parse(readFileSync(resolve(root, path), 'utf8'))

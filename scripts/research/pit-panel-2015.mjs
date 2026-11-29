@@ -55,20 +55,21 @@ function units (raw, namespace, concept, unit) {
   return raw.facts?.[namespace]?.[concept]?.units?.[unit] || []
 }
 
-function annual (raw, concept, year, unit = 'USD', visibleOnly = false, context = { asOf, cutoff }, filing = null, outcomeVersion = 'latest-as-filed') {
+function annual (raw, concept, year, unit = 'USD', visibleOnly = false, context = { asOf, cutoff }, filing = null, outcomeVersion = 'latest-as-filed', income = null) {
   const rows = units(raw, 'us-gaap', concept, unit).filter((fact) =>
     fact.form === '10-K' && sameFiling(fact, filing) && fact.end?.startsWith(String(year)) && fact.start &&
     days(fact.end, fact.start) >= 350 && days(fact.end, fact.start) <= 380 &&
+    (!income || fact.start === income.start && fact.end === income.end) &&
     (!visibleOnly || visibleFact(fact, context)))
   if (outcomeVersion === 'first-as-filed') return [...rows].sort((a, b) => a.filed.localeCompare(b.filed) || a.accn.localeCompare(b.accn))[0] || null
   return latest(rows) || null
 }
 
-function coverShares (raw, year, visibleOnly = false, context = { asOf, cutoff }, filing = null) {
+function coverShares (raw, periodEnd, visibleOnly = false, context = { asOf, cutoff }, filing = null) {
   const rows = units(raw, 'dei', 'EntityCommonStockSharesOutstanding', 'shares').filter((fact) =>
-    fact.form === '10-K' && sameFiling(fact, filing) && fact.end >= `${year}-01-01` && fact.end <= `${year + 1}-03-31` &&
+    fact.form === '10-K' && sameFiling(fact, filing) && days(fact.end, periodEnd) >= 0 && days(fact.end, periodEnd) <= 100 &&
     (!visibleOnly || visibleFact(fact, context)))
-  return latest(rows) || null
+  return [...rows].sort((a, b) => a.end.localeCompare(b.end) || a.filed.localeCompare(b.filed) || a.accn.localeCompare(b.accn))[0] || null
 }
 
 function visibleFact (fact, context) {
@@ -128,13 +129,14 @@ export function shareAdjustment (ticker, end, splitOverride = null, context = { 
 export function yearRow (raw, cik, ticker, year, { visibleOnly, outcomeVersion = 'latest-as-filed', requireDiluted = true }, splitOverride = null, context = { asOf, cutoff }) {
   const findFact = (concept, unit = 'USD') => annual(raw, concept, year, unit, visibleOnly, context, null, outcomeVersion)
   const firstIncome = findFact('NetIncomeLoss') || findFact('NetIncomeLossAvailableToCommonStockholdersBasic')
+  if (!firstIncome) return null
   const filing = outcomeVersion === 'first-as-filed' && firstIncome ? { accn: firstIncome.accn, filed: firstIncome.filed } : null
-  const fact = (concept, unit = 'USD') => annual(raw, concept, year, unit, visibleOnly, context, filing, outcomeVersion)
+  const fact = (concept, unit = 'USD') => annual(raw, concept, year, unit, visibleOnly, context, filing, outcomeVersion, firstIncome)
   const income = fact('NetIncomeLoss') || fact('NetIncomeLossAvailableToCommonStockholdersBasic')
   const diluted = fact('WeightedAverageNumberOfDilutedSharesOutstanding', 'shares')
     || fact('WeightedAverageNumberOfSharesOutstandingBasic', 'shares')
   const epsFact = fact('EarningsPerShareDiluted', 'USD/shares')
-  const sharesFact = coverShares(raw, year, visibleOnly, context, outcomeVersion === 'first-as-filed' ? filing : null)
+  const sharesFact = coverShares(raw, income.end, visibleOnly, context, outcomeVersion === 'first-as-filed' ? filing : null)
   const equityRows = (visible) => units(raw, 'us-gaap', 'StockholdersEquity', 'USD')
     .concat(units(raw, 'us-gaap', 'StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest', 'USD'))
     .filter((fact) => fact.form === '10-K' && sameFiling(fact, filing) && !fact.start && (!visible || visibleFact(fact, context)))
@@ -147,7 +149,7 @@ export function yearRow (raw, cik, ticker, year, { visibleOnly, outcomeVersion =
   const tangibleEquity = equity ? Number(equity.val) - Number(goodwill?.val || 0) - Number(intangibles?.val || 0) : null
   const openingRows = units(raw, 'us-gaap', 'StockholdersEquity', 'USD')
     .concat(units(raw, 'us-gaap', 'StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest', 'USD'))
-    .filter((fact) => fact.form === '10-K' && !fact.start && income && days(income.start, fact.end) >= 1 && days(income.start, fact.end) <= 45
+    .filter((fact) => fact.form === '10-K' && !fact.start && income && fact.filed <= income.filed && days(income.start, fact.end) >= 1 && days(income.start, fact.end) <= 45
       && (!visibleOnly || visibleFact(fact, context)))
   const opening = latest(openingRows)
   const ocf = fact('NetCashProvidedByUsedInOperatingActivities')
@@ -175,25 +177,65 @@ export function yearRow (raw, cik, ticker, year, { visibleOnly, outcomeVersion =
     ? epsFact ? Number(epsFact.val) / epsFactor : weightedShares ? Number(income.val) / weightedShares : null
     : null
   const fcf = ocf && capex && shares > 0 ? (Number(ocf.val) - Number(capex.val)) / shares : null
-  const availability = [income, diluted, epsFact, sharesFact].filter(Boolean).map((fact) => filingAvailability(fact, context.exchange, context.filingTimes))
-  const effectiveDates = availability.map((row) => row.effectiveDate).filter(Boolean).sort()
-  const availabilityReasons = [...new Set(availability.flatMap((row) => row.reason ? [row.reason] : []))]
-  const yearSources = [income, diluted, epsFact, sharesFact, equity, goodwill, intangibles, ocf, capex, revenue, operating, dividends].filter(Boolean).map((fact) => source(fact, cik))
+  const dividendsPerShare = dividends && unitReasons.length === 0 ? Number(dividends.val) / epsFactor : null
+  const inputFacts = [
+    ['net-income', income, 'USD', income?.val ?? null],
+    ['earnings-per-share', epsFact, 'USD/share', eps],
+    ['weighted-shares', diluted, 'shares', weightedShares ?? derivedWeightedShares],
+    ['ending-shares', sharesFact, 'shares', shares],
+    ['book-value', equity, 'USD', equity?.val ?? null],
+    ['goodwill', goodwill, 'USD', goodwill?.val ?? null],
+    ['intangibles', intangibles, 'USD', intangibles?.val ?? null],
+    ['opening-book-value', opening, 'USD', opening?.val ?? null],
+    ['operating-cash-flow', ocf, 'USD', ocf?.val ?? null],
+    ['capital-expenditure', capex, 'USD', capex?.val ?? null],
+    ['depreciation', depreciation, 'USD', depreciation?.val ?? null],
+    ['share-based-compensation', sbc, 'USD', sbc?.val ?? null],
+    ['nonoperating-gain', nonoperatingGain, 'USD', nonoperatingGain?.val ?? null],
+    ['revenue', revenue, 'USD', revenue?.val ?? null],
+    ['operating-income', operating, 'USD', operating?.val ?? null],
+    ['dividends-per-share', dividends, 'USD/share', dividendsPerShare],
+  ]
+  const inputEvidence = inputFacts.map(([inputRole, fact, targetUnit, targetValue]) => {
+    const derived = !fact && targetValue !== null ? income : null
+    const availabilityRow = filingAvailability(fact ?? derived, context.exchange, context.filingTimes)
+    return {
+      inputRole,
+      status: fact ? 'reported' : derived ? 'derived' : 'missing',
+      rawUnit: targetUnit,
+      targetUnit,
+      shareBasis: 'decision-date-common-share',
+      rawValue: fact?.val ?? null,
+      value: fact?.val ?? targetValue,
+      targetValue,
+      source: source(fact ?? derived, cik),
+      periodStart: (fact ?? derived)?.start ?? null,
+      periodEnd: (fact ?? derived)?.end ?? null,
+      acceptedAt: fact || derived ? availabilityRow.acceptedAt : null,
+      effectiveAt: fact || derived ? availabilityRow.effectiveDate : null,
+      availabilityReasons: fact || derived ? availabilityRow.reason ? [availabilityRow.reason] : [] : [],
+    }
+  })
+  const availability = filingAvailability(income, context.exchange, context.filingTimes)
+  const effectiveDates = inputEvidence.map((input) => input.effectiveAt).filter(Boolean).sort()
+  const availabilityReasons = [...new Set(inputEvidence.flatMap((input) => input.availabilityReasons))]
+  const yearSources = inputEvidence.map((input) => input.source).filter(Boolean)
   const unitAudit = {
     currency: 'USD',
     targetBasis: 'decision-date-common-share',
-    eps: { rawUnit: 'USD/shares', rawValue: epsFact?.val ?? null, filed: epsFact?.filed ?? income.filed, targetSharesPerRawShare: epsFactor, value: eps },
-    weightedShares: { rawUnit: 'shares', rawValue: diluted?.val ?? null, filed: diluted?.filed ?? income.filed, scaleFactor: scale.weightedScale, targetSharesPerRawShare: dilutedFactor, value: weightedShares ?? derivedWeightedShares },
-    endingShares: { rawUnit: 'shares', rawValue: sharesFact.val, filed: sharesFact.filed, scaleFactor: scale.coverScale, targetSharesPerRawShare: coverFactor, value: shares },
+    eps: { rawUnit: 'USD/shares', targetUnit: 'USD/share', rawValue: epsFact?.val ?? null, filed: epsFact?.filed ?? income.filed, targetSharesPerRawShare: epsFactor, value: eps },
+    weightedShares: { rawUnit: 'shares', targetUnit: 'shares', rawValue: diluted?.val ?? null, filed: diluted?.filed ?? income.filed, scaleFactor: scale.weightedScale, targetSharesPerRawShare: dilutedFactor, value: weightedShares ?? derivedWeightedShares },
+    endingShares: { rawUnit: 'shares', targetUnit: 'shares', rawValue: sharesFact.val, filed: sharesFact.filed, scaleFactor: scale.coverScale, targetSharesPerRawShare: coverFactor, value: shares },
   }
   return {
     fy: year,
     periodStart: income.start,
     periodEnd: income.end,
-    availableAt: availability.map((row) => row.acceptedAt).filter(Boolean).sort().at(-1) ?? income.filed,
+    availableAt: inputEvidence.map((input) => input.acceptedAt).filter(Boolean).sort().at(-1) ?? income.filed,
     effectiveAt: effectiveDates.at(-1) ?? null,
     availabilityReasons,
-    availability: availability.find((row) => row.acceptedAt) ?? availability[0] ?? null,
+    availability,
+    inputEvidence,
     unitReconciled: unitReasons.length === 0,
     unitReasons,
     unitAudit,
@@ -202,7 +244,7 @@ export function yearRow (raw, cik, ticker, year, { visibleOnly, outcomeVersion =
     sharesSource: source(sharesFact, cik),
     sources: [...new Set(yearSources)],
     income: income.val,
-    nonoperatingGain: nonoperatingGain?.val ?? 0,
+    nonoperatingGain: nonoperatingGain?.val ?? null,
     dilutedShares: weightedShares ?? derivedWeightedShares,
     shares,
     openingEquity: opening?.val ?? null,
@@ -218,7 +260,7 @@ export function yearRow (raw, cik, ticker, year, { visibleOnly, outcomeVersion =
     revenuePerShare: revenue && shares > 0 ? Number(revenue.val) / shares : null,
     operatingPerShare: operating && shares > 0 ? Number(operating.val) / shares : null,
     bookPerShare: tangibleEquity && shares > 0 ? tangibleEquity / shares : null,
-    dividendsPerShare: dividends && unitReasons.length === 0 ? Number(dividends.val) / epsFactor : null,
+    dividendsPerShare,
   }
 }
 

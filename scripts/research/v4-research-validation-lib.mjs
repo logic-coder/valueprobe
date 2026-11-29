@@ -35,13 +35,20 @@ export function summarizeV4SafetyMarginFeasibility (panel, protocol = V4_RESEARC
   let completeOutcomeHistories = 0
   for (const company of companies) {
     const forecast = (company.v3Forecasts ?? []).find((row) => row.decisionAt === company.decisionAt)
+    const entryAt = forecast?.entryAt ?? company.entryAt ?? null
     const outcomes = [...(company.observations ?? [])].sort((left, right) => Number(left.fy) - Number(right.fy))
-    const complete = outcomes.length === 10
-      && outcomes.every((row, index) => Number(row.fy) === Number(outcomes[0].fy) + index)
-      && outcomes.every((row) => validDate(row.periodStart) && validDate(row.periodEnd) && datePart(row.periodEnd) > datePart(company.decisionAt) && datePart(row.availableAt) > datePart(company.decisionAt) && finite(row.ocf) && finite(row.capex) && row.capex >= 0)
+    const complete = validDate(entryAt) && outcomes.length === 10
+      && outcomes.every((row, index) => Number(row.fy) === Number(outcomes[0].fy) + index
+        && validDate(row.periodStart) && validDate(row.periodEnd) && datePart(row.periodEnd) > datePart(entryAt)
+        && validDate(row.availableAt) && datePart(row.availableAt) > datePart(entryAt) && datePart(row.availableAt) >= datePart(row.periodEnd)
+        && finite(row.ocf) && finite(row.capex) && row.capex >= 0
+        && (index === 0 || (() => {
+          const gap = (Date.parse(`${datePart(row.periodStart)}T00:00:00Z`) - Date.parse(`${datePart(outcomes[index - 1].periodEnd)}T00:00:00Z`)) / 86400000 - 1
+          return gap >= 0 && gap <= 7
+        })()))
     if (complete) completeOutcomeHistories += 1
     if (forecast?.status !== 'ok' || forecast.marginAssessable !== true || !(Number(forecast.marginOfSafety) > 0)) continue
-    const row = { cik: company.cik, ticker: company.ticker, industry: company.industry, marginOfSafety: forecast.marginOfSafety, outcomeYears: outcomes.length }
+    const row = { cik: company.cik, ticker: company.ticker, industry: company.industry, decisionAt: company.decisionAt, entryAt: forecast?.entryAt ?? null, marginOfSafety: forecast.marginOfSafety, outcomeYears: outcomes.length }
     signals.push(row)
     const resolved = company.status === 'eligible' && finite(company.entryShares) && Number(company.entryShares) > 0
       && complete && (company.corporateActionAttribution?.status === 'resolved' || company.corporateActionAttribution?.issuer?.attributionStatus === 'resolved')
@@ -49,11 +56,13 @@ export function summarizeV4SafetyMarginFeasibility (panel, protocol = V4_RESEARC
   }
   const minimumRequired = protocol.gates.risk.safetyMargin.minimumResolvedSignals
   const resolvedSignals = signals.length - unresolved.length
+  if (signals.length !== resolvedSignals + unresolved.length) throw Error('Final-holdout signal count does not reconcile')
   return {
     universe: companies.length,
     positiveSignals: signals.length,
     resolvedSignals,
     unresolvedSignals: unresolved.length,
+    signalCountReconciles: true,
     completeOutcomeHistories,
     minimumRequired,
     shortfall: Math.max(0, minimumRequired - resolvedSignals),
@@ -132,6 +141,11 @@ export function buildV4ResearchTrainingRows (panel) {
       }
       const v3Forecast = (company.v3Forecasts ?? []).find((row) => Number(row.fy) === Number(bases[index].fy))
       const decisionAt = v3Forecast?.decisionAt ?? null
+      const entryAt = v3Forecast?.entryAt ?? null
+      if (!v3Forecast || !validDate(entryAt)) {
+        skipped.push({ cik: company.cik, fy: bases[index].fy, reason: 'V4_RESEARCH_FACT_NOT_PIT' })
+        continue
+      }
       const inputRows = [...history, ...history.map((base) => eps.get(Number(base.fy))), ...history.map((base) => revenue.get(Number(base.fy)))].filter(Boolean)
       const membership = v3Forecast?.membershipEvidence
       const membershipDates = (value) => typeof datePart(value?.observedAt) === 'string' && typeof datePart(value?.availableAt) === 'string'
@@ -139,7 +153,7 @@ export function buildV4ResearchTrainingRows (panel) {
         && inputRows.every((row) => datePart(row.availableAt) <= datePart(decisionAt) && datePart(row.periodEnd) <= datePart(decisionAt))
         && inputRows.every((row) => membershipDates(row.membershipEvidence) && datePart(row.membershipEvidence.observedAt) <= datePart(decisionAt) && datePart(row.membershipEvidence.availableAt) <= datePart(decisionAt))
         && membershipDates(membership) && datePart(membership.observedAt) <= datePart(decisionAt) && datePart(membership.availableAt) <= datePart(decisionAt)
-      if (!decisionValid || datePart(actualRow.availableAt) <= datePart(decisionAt)) {
+      if (!decisionValid || datePart(actualRow.periodEnd) <= datePart(entryAt) || datePart(actualRow.availableAt) <= datePart(entryAt)) {
         skipped.push({ cik: company.cik, fy: bases[index].fy, reason: 'V4_RESEARCH_FACT_NOT_PIT' })
         continue
       }
@@ -150,6 +164,7 @@ export function buildV4ResearchTrainingRows (panel) {
         industry: company.industry,
         entryYear: company.entryYear,
         decisionAt,
+        entryAt,
         decisionYear: Number(datePart(decisionAt).slice(0, 4)),
         targetFy,
         split: ['holdout', 'final-holdout'].includes(company.split) ? 'holdout' : 'development',
@@ -175,7 +190,9 @@ export function buildV4ResearchTrainingRows (panel) {
   const forecasts = panel.companies.flatMap((company) => (company.v3Forecasts ?? []).map((row) => ({ cik: company.cik, ticker: company.ticker, ...row })))
   const published = forecasts.filter((row) => row.status === 'ok')
   const refused = forecasts.filter((row) => row.status !== 'ok')
-  const quoteMissing = published.filter((row) => !row.quote)
+  const quoteMissing = forecasts.filter((row) => !row.quote)
+  const refusalReasonCounts = {}
+  for (const row of refused) for (const reason of row.reasons ?? []) refusalReasonCounts[reason] = (refusalReasonCounts[reason] ?? 0) + 1
   const fallbacks = forecasts.filter((row) => !row.rate)
   const warningRows = forecasts.filter((row) => row.warnings?.length)
   const cashRowsWithoutQuote = rows.filter((row) => !row.quote)
@@ -186,6 +203,14 @@ export function buildV4ResearchTrainingRows (panel) {
     pairedCashRows: rows.filter((row) => finite(row.v3)).length,
     cashRows: rows.length,
     refused: refused.length,
+    v3RefusalRate: round4(refused.length / forecasts.length),
+    refusalReasonCounts: Object.fromEntries(Object.entries(refusalReasonCounts).sort(([left], [right]) => left.localeCompare(right))),
+    publicationQuoteCounts: {
+      publishedWithQuote: published.filter((row) => row.quote).length,
+      publishedWithoutQuote: published.filter((row) => !row.quote).length,
+      refusedWithQuote: refused.filter((row) => row.quote).length,
+      refusedWithoutQuote: refused.filter((row) => !row.quote).length,
+    },
     refusals: refused.map((row) => ({ cik: row.cik, ticker: row.ticker, fy: row.fy, decisionAt: row.decisionAt, reasons: row.reasons })),
     quoteMissing: quoteMissing.length,
     quoteMissingRows: quoteMissing.map((row) => ({ cik: row.cik, ticker: row.ticker, fy: row.fy, decisionAt: row.decisionAt })),
@@ -245,6 +270,7 @@ export function fitPredictions (training, test) {
       industry: row.industry,
       entryYear: row.entryYear,
       decisionAt: row.decisionAt,
+      entryAt: row.entryAt ?? null,
       decisionYear: row.decisionYear,
       targetFy: row.targetFy,
       split: row.split,
@@ -547,28 +573,34 @@ export function buildV4ResearchValidation (panel, { riskBudget = null, holdoutPa
   const development = training.rows.filter((row) => row.split !== 'holdout')
   const holdoutContract = holdoutPanel ? validateV4ResearchPanel(holdoutPanel) : null
   const holdoutPanelHash = holdoutPanel ? canonicalV4ResearchPanelHash(holdoutPanel) : null
-  const holdoutTraining = holdoutContract?.valid ? buildV4ResearchTrainingRows(holdoutPanel) : { rows: [], skipped: [], coverage: null }
-  const holdoutRows = holdoutTraining.rows
   const holdoutEvidence = riskBudget?.finalHoldout
-  const independence = holdoutIndependence(development, holdoutRows, panel.companies, holdoutPanel?.companies ?? [])
-  const fixedHoldout = (holdoutPanel?.companies ?? []).some((company) => company.split === 'final-holdout')
-  const safetyMarginFeasibility = summarizeV4SafetyMarginFeasibility(holdoutPanel)
-  let holdoutSealed = Boolean(
-    holdoutRows.length
+  const holdoutSealCandidate = Boolean(
+    holdoutContract?.valid
     && holdoutEvidence?.sealed === true
     && holdoutEvidence.source === holdoutPanel?.source
     && holdoutEvidence.universeHash === (holdoutPanel?.universe?.selectionUniverseHash ?? holdoutPanel?.universeHash)
     && holdoutEvidence.panelSha256 === holdoutPanelHash
     && holdoutPanel?.universeHash !== panel.universeHash
     && datePart(holdoutPanel?.asOf) > datePart(panel.asOf)
+  )
+  const holdoutTraining = holdoutSealCandidate ? buildV4ResearchTrainingRows(holdoutPanel) : { rows: [], skipped: [], coverage: null }
+  const holdoutRows = holdoutTraining.rows
+  const independence = holdoutIndependence(development, holdoutRows, panel.companies, holdoutPanel?.companies ?? [])
+  const fixedHoldout = (holdoutPanel?.companies ?? []).some((company) => company.split === 'final-holdout')
+  const safetyMarginFeasibility = holdoutSealCandidate ? summarizeV4SafetyMarginFeasibility(holdoutPanel) : null
+  let holdoutSealed = Boolean(
+    holdoutSealCandidate
+    && holdoutRows.length
     && independence.independent
-    && (!fixedHoldout || safetyMarginFeasibility.meetsMinimum)
+    && (!fixedHoldout || safetyMarginFeasibility?.meetsMinimum)
   )
   const walk = walkForward(development)
   const holdout = holdoutSealed ? scoreHoldout(development, holdoutRows) : []
   const predictions = holdoutSealed ? holdout : walk.predictions
   const universeCount = holdoutSealed ? holdoutPanel.companies.length : panel.companies.length
-  const refusedCount = holdoutSealed ? holdoutPanel.companies.filter((company) => company.status !== 'eligible').length : panel.companies.filter((company) => company.status !== 'eligible').length
+  const promotionPanel = holdoutSealed ? holdoutPanel : panel
+  const latestV3Forecasts = promotionPanel.companies.map((company) => company.v3Forecasts?.find((row) => row.decisionAt === company.decisionAt) ?? company.v3Forecasts?.at(-1) ?? null)
+  const refusedCount = latestV3Forecasts.filter((row) => row?.status !== 'ok').length
   const promotion = evaluateV4ResearchPromotion({
     predictions,
     dataContract: contract,
@@ -578,7 +610,7 @@ export function buildV4ResearchValidation (panel, { riskBudget = null, holdoutPa
     universeCount,
     refusedCount,
   })
-  if (fixedHoldout && !safetyMarginFeasibility.meetsMinimum) promotion.blockers.push('V4_RESEARCH_SAMPLE_INSUFFICIENT')
+  if (fixedHoldout && holdoutSealCandidate && !safetyMarginFeasibility?.meetsMinimum) promotion.blockers.push('V4_RESEARCH_SAMPLE_INSUFFICIENT')
   return {
     ...base,
     status: promotion.blockers.length ? 'blocked' : 'eligible-for-independent-review',
@@ -599,6 +631,14 @@ export function buildV4ResearchValidation (panel, { riskBudget = null, holdoutPa
     development: { rows: development.length, skipped: training.skipped, coverage: training.coverage, folds: walk.folds },
     holdoutDiagnostics: { rows: holdoutRows.length, skipped: holdoutTraining.skipped, coverage: holdoutTraining.coverage },
     summary: summarizePredictions(predictions),
+    promotionCoverage: {
+      basis: 'latest-v3-forecast-per-company',
+      universeCount,
+      refusedCount,
+      refusalRate: round4(refusedCount / universeCount),
+      quoteMissingCount: latestV3Forecasts.filter((row) => !row?.quote).length,
+      publishedCount: latestV3Forecasts.filter((row) => row?.status === 'ok').length,
+    },
     promotion,
     predictions,
     note: '开发面板只用于方法研究；未封存独立 holdout、未提供风险预算或 PIT 数据契约失败时，晋级门禁失败关闭。即使方法门禁通过，也不自动改变官方 v3 或 v4 shadow 状态。',

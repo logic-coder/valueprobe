@@ -2,10 +2,12 @@ import { createHash } from 'node:crypto'
 import { readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
+import { v4ResearchSecurityIdentityHash } from './v4-research-data-contract.mjs'
 
 const root = process.cwd()
 const out = 'scripts/research/v4-evidence/decision-market-inputs.json'
 const finalOut = 'scripts/research/v4-evidence/final-holdout-decision-market-inputs.json'
+const diagnosticOut = 'scripts/research/v4-evidence/diagnostic-decision-market-inputs.json'
 const quoteAliases = { HORMEL: 'HRL' }
 const readJson = (path) => JSON.parse(readFileSync(resolve(root, path), 'utf8'))
 const hash = (value) => createHash('sha256').update(typeof value === 'string' ? value : JSON.stringify(value)).digest('hex')
@@ -13,20 +15,36 @@ const calendarDays = (left, right) => (Date.parse(`${left}T00:00:00Z`) - Date.pa
 const validDate = (value) => typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value) && !Number.isNaN(Date.parse(`${value}T00:00:00Z`))
 const consistentClose = (row) => row && row.c > 0 && row.v > 0 && row.l <= row.c && row.c <= row.h
 const addDays = (date, days) => new Date(Date.parse(`${date}T00:00:00Z`) + days * 86400000).toISOString().slice(0, 10)
-const ordinarySecurity = (spinOffs = []) => ({
+const ordinarySecurity = (cik, ticker, exchange, spinOffs = []) => ({
+  cik, ticker, exchange, securityClass: 'common-stock',
   securityPath: 'ordinary-common', quoteCurrency: 'USD', financialCurrency: 'USD', adrRatio: 1, spinOffs,
 })
+const requestKey = (row) => `${row.cik}:${row.ticker}:${row.decisionAt}`
+const panelSecurity = (company) => {
+  const security = {
+    cik: company.cik, ticker: company.ticker, exchange: company.exchange,
+    securityClass: company.quoteSecurity?.securityClass ?? 'common-stock',
+    securityPath: company.quoteSecurity?.securityPath ?? 'ordinary-common',
+    quoteCurrency: company.quoteSecurity?.quoteCurrency ?? 'USD',
+    financialCurrency: company.quoteSecurity?.financialCurrency ?? 'USD',
+    adrRatio: Number(company.quoteSecurity?.adrRatio ?? 1),
+    spinOffs: company.quoteSecurity?.spinOffs ?? [],
+  }
+  security.identitySha256 = v4ResearchSecurityIdentityHash(security)
+  return security
+}
 
 function requestsFromPanels () {
   const panels = ['scripts/research/v4-research-panel-2015.json', 'scripts/research/v4-research-holdout-2018.json'].map(readJson)
   return [...new Map(panels.flatMap((panel) => panel.companies.flatMap((company) =>
-    (company.v3Forecasts ?? []).map((row) => [`${company.ticker}:${row.decisionAt}`, {
+    (company.v3Forecasts ?? []).map((row) => [requestKey({ cik: company.cik, ticker: company.ticker, decisionAt: row.decisionAt }), {
+      cik: company.cik,
       ticker: company.ticker,
       exchange: company.exchange,
       decisionAt: row.decisionAt,
       effectiveDate: row.effectiveAt ?? row.decisionAt,
       selectionMode: row.quoteSelectionMode ?? 'on-or-after-effective',
-      quoteSecurity: company.quoteSecurity,
+      quoteSecurity: panelSecurity(company),
     }])
   ))).values()].sort((left, right) => left.decisionAt.localeCompare(right.decisionAt) || left.ticker.localeCompare(right.ticker))
 }
@@ -35,14 +53,34 @@ function finalHoldoutRequests () {
   const universe = readJson('scripts/research/v4-final-holdout-universe-2016.json')
   const lifecycle = readJson('scripts/research/v4-final-holdout-lifecycle-2016.json')
   const issuers = new Map(lifecycle.issuers.map((row) => [Number(row.cik), row]))
-  return universe.securities.map((row) => ({
-    ticker: row.ticker,
-    exchange: row.exchange,
-    decisionAt: universe.decisionAt,
-    effectiveDate: universe.decisionAt,
-    selectionMode: 'prior-close',
-    quoteSecurity: ordinarySecurity(issuers.get(Number(row.cik))?.spinOffs ?? []),
-  })).sort((left, right) => left.decisionAt.localeCompare(right.decisionAt) || left.ticker.localeCompare(right.ticker))
+  return universe.securities.map((row) => {
+    const quoteSecurity = ordinarySecurity(Number(row.cik), row.ticker, row.exchange, issuers.get(Number(row.cik))?.spinOffs ?? [])
+    quoteSecurity.identitySha256 = v4ResearchSecurityIdentityHash(quoteSecurity)
+    return {
+      cik: Number(row.cik),
+      ticker: row.ticker,
+      exchange: row.exchange,
+      decisionAt: universe.decisionAt,
+      effectiveDate: universe.decisionAt,
+      selectionMode: 'prior-close',
+      quoteSecurity,
+    }
+  }).sort((left, right) => left.decisionAt.localeCompare(right.decisionAt) || left.ticker.localeCompare(right.ticker))
+}
+
+export function diagnosticRequests () {
+  const universe = readJson('scripts/research/v4-diagnostic-selection-2016.json')
+  const lifecycle = readJson('scripts/research/v4-diagnostic-lifecycle-2016.json')
+  const issuers = new Map(lifecycle.issuers.map((row) => [Number(row.cik), row]))
+  return universe.securities.map((row) => {
+    const quoteSecurity = ordinarySecurity(Number(row.cik), row.ticker, row.exchange, issuers.get(Number(row.cik))?.spinOffs ?? [])
+    quoteSecurity.identitySha256 = v4ResearchSecurityIdentityHash(quoteSecurity)
+    return {
+      cik: Number(row.cik), ticker: row.ticker, exchange: row.exchange,
+      decisionAt: universe.decisionAt, effectiveDate: universe.decisionAt,
+      selectionMode: 'prior-close', quoteSecurity,
+    }
+  }).sort((left, right) => left.ticker.localeCompare(right.ticker))
 }
 
 export function selectDecisionDailyClose (rows, { decisionAt, selectionMode, effectiveDate = decisionAt }) {
@@ -103,11 +141,18 @@ export function parseDailySource (body) {
     c: Number(row.c),
     v: Number(row.v),
     a: Number(row.a),
-  })).filter((row) => validDate(row.d) && ['o', 'h', 'l', 'c', 'v', 'a'].every((key) => Number.isFinite(row[key])))
+  })).filter((row) => validDate(row.d) && row.v > 0 && ['o', 'h', 'l', 'c', 'v', 'a'].every((key) => Number.isFinite(row[key])))
     .sort((left, right) => left.d.localeCompare(right.d))
 }
 
 async function fetchInputs (inputRequests, output) {
+  const identities = new Map()
+  for (const request of inputRequests) {
+    const identity = request.quoteSecurity?.identitySha256
+    if (!request.cik || !identity || identity !== v4ResearchSecurityIdentityHash(request.quoteSecurity)) throw Error(`Invalid security identity for ${request.ticker}`)
+    if (identities.has(request.ticker) && identities.get(request.ticker) !== identity) throw Error(`Ticker maps to multiple securities: ${request.ticker}`)
+    identities.set(request.ticker, identity)
+  }
   const retrievedAt = new Date().toISOString()
   const decisions = inputRequests.map((row) => row.decisionAt).sort()
   const windowStart = addDays(decisions[0], -30)
@@ -123,7 +168,8 @@ async function fetchInputs (inputRequests, output) {
     const rawRows = parseDailySource(body).filter((row) => row.d >= windowStart && row.d <= windowEnd)
     const rows = rawRows.map((row) => ({ asOf: row.d, price: row.c }))
     series.push({
-      ticker, quoteSymbol, exchange: request.exchange, security: request.quoteSecurity,
+      cik: request.cik, ticker, quoteSymbol, exchange: request.exchange, security: request.quoteSecurity,
+      securityIdentitySha256: request.quoteSecurity.identitySha256,
       source: 'sina-usstock-daily', sourceUrl, rawCloseField: 'c',
       interval: 'daily', adjustment: 'none', windowStart, windowEnd,
       sourcePayloadSha256: hash(body), sourcePayloadBytes: Buffer.byteLength(body),
@@ -146,13 +192,18 @@ async function fetchInputs (inputRequests, output) {
             : !unitAudit.reconciled ? 'V4_RESEARCH_QUOTE_UNIT_UNRECONCILED' : null
     if (reason) {
       missingQuotes.push({
-        ...request, quoteSymbol: source.quoteSymbol, reason,
+        ...request, securityIdentitySha256: request.quoteSecurity.identitySha256,
+        quoteSymbol: source.quoteSymbol, reason,
         selectedAsOf: selected.selected?.asOf ?? null, quoteLagCalendarDays: selected.quoteLagCalendarDays,
       })
       continue
     }
     quotes.push({
+      cik: request.cik,
       ticker: request.ticker,
+      exchange: request.exchange,
+      securityIdentitySha256: request.quoteSecurity.identitySha256,
+      security: request.quoteSecurity,
       quoteSymbol: source.quoteSymbol,
       decisionAt: request.decisionAt,
       effectiveDate: request.effectiveDate,
@@ -191,7 +242,7 @@ async function fetchInputs (inputRequests, output) {
     rule: 'raw close falls by the 7-for-1 split without a retrospective adjustment transform',
   } : null
   const bundle = {
-    schemaVersion: 4,
+    schemaVersion: 5,
     retrievedAt,
     quoteInterval: 'daily',
     quoteMethod: 'Fixed decisions use the prior actual close; disclosure-based decisions use the first actual close on or after the timestamp-adjusted effective date; maximum seven calendar days',
@@ -209,10 +260,18 @@ async function fetchInputs (inputRequests, output) {
 
 export function validateMarketInputsBundle (bundle, inputRequests) {
   const errors = []
-  const expectedQuotes = new Map(inputRequests.map((row) => [`${row.ticker}:${row.decisionAt}`, row]))
+  const expectedQuotes = new Map(inputRequests.map((row) => [requestKey(row), row]))
   const expectedRates = new Set(inputRequests.map((row) => row.decisionAt))
   const expectedTickers = new Set(inputRequests.map((row) => row.ticker))
-  if (bundle?.schemaVersion !== 4 || bundle.quoteInterval !== 'daily') errors.push('daily market-input schema required')
+  const identitiesByTicker = new Map()
+  for (const request of inputRequests) {
+    const identity = request.quoteSecurity?.identitySha256
+    if (!request.cik || !identity || identity !== v4ResearchSecurityIdentityHash(request.quoteSecurity)
+      || request.quoteSecurity.cik !== request.cik || request.quoteSecurity.ticker !== request.ticker || request.quoteSecurity.exchange !== request.exchange) errors.push(`invalid request identity ${request.ticker}`)
+    if (identitiesByTicker.has(request.ticker) && identitiesByTicker.get(request.ticker) !== identity) errors.push(`ticker maps to multiple securities ${request.ticker}`)
+    identitiesByTicker.set(request.ticker, identity)
+  }
+  if (bundle?.schemaVersion !== 5 || bundle.quoteInterval !== 'daily') errors.push('daily market-input schema required')
   const seriesByTicker = new Map()
   for (const source of bundle?.series ?? []) {
     const key = source.ticker
@@ -221,7 +280,7 @@ export function validateMarketInputsBundle (bundle, inputRequests) {
     seriesByTicker.set(key, source)
     const request = inputRequests.find((row) => row.ticker === key)
     const quoteSymbol = quoteAliases[key] || key
-    if (source.exchange !== request?.exchange || source.interval !== 'daily' || source.adjustment !== 'none'
+    if (source.exchange !== request?.exchange || source.cik !== request?.cik || source.securityIdentitySha256 !== request?.quoteSecurity?.identitySha256 || source.interval !== 'daily' || source.adjustment !== 'none'
       || source.quoteSymbol !== quoteSymbol || source.rawCloseField !== 'c' || source.source !== 'sina-usstock-daily'
       || source.sourceUrl !== sourceUrlFor(quoteSymbol) || !validDate(source.windowStart) || !validDate(source.windowEnd)
       || JSON.stringify(source.security) !== JSON.stringify(request?.quoteSecurity)) {
@@ -241,7 +300,7 @@ export function validateMarketInputsBundle (bundle, inputRequests) {
   for (const ticker of expectedTickers) errors.push(`missing daily series ${ticker}`)
   const seenQuotes = new Set()
   for (const quote of bundle?.quotes ?? []) {
-    const key = `${quote.ticker}:${quote.decisionAt}`
+    const key = requestKey(quote)
     const request = expectedQuotes.get(key)
     if (!request) { errors.push(`unexpected quote ${key}`); continue }
     if (seenQuotes.has(key)) errors.push(`unexpected quote ${key}`)
@@ -253,6 +312,8 @@ export function validateMarketInputsBundle (bundle, inputRequests) {
     const lag = selected.quoteLagCalendarDays
     if (!validDate(quote.asOf) || !(Number(quote.price) > 0) || quote.currency !== 'USD' || quote.adjustment !== 'none' || quote.interval !== 'daily'
       || quote.source !== 'sina-usstock-daily' || quote.quoteSymbol !== source?.quoteSymbol || quote.decisionAt !== request?.decisionAt
+      || quote.cik !== request?.cik || quote.ticker !== request?.ticker || quote.exchange !== request?.exchange
+      || quote.securityIdentitySha256 !== request?.quoteSecurity?.identitySha256 || JSON.stringify(quote.security) !== JSON.stringify(request?.quoteSecurity)
       || quote.effectiveDate !== request.effectiveDate || quote.selectionMode !== request.selectionMode
       || quote.asOf !== selected.selected?.asOf || quote.price !== unitAudit.price || quote.nextTradingDay !== selected.nextTradingDay
       || quote.quoteLagCalendarDays !== lag || !(lag >= 0 && lag <= 7)
@@ -264,7 +325,7 @@ export function validateMarketInputsBundle (bundle, inputRequests) {
   }
   const seenMissing = new Set()
   for (const missing of bundle?.missingQuotes ?? []) {
-    const key = `${missing.ticker}:${missing.decisionAt}`
+    const key = requestKey(missing)
     if (!expectedQuotes.has(key)) { errors.push(`unexpected missing quote ${key}`); continue }
     if (seenMissing.has(key) || seenQuotes.has(key)) errors.push(`unexpected missing quote ${key}`)
     seenMissing.add(key)
@@ -279,7 +340,8 @@ export function validateMarketInputsBundle (bundle, inputRequests) {
         : lag < 0 || lag > 7 ? 'SELECTED_CLOSE_STALE'
           : !consistentClose(selectedRaw) ? 'INVALID_SELECTED_RAW_CLOSE'
             : !unitAudit.reconciled ? 'V4_RESEARCH_QUOTE_UNIT_UNRECONCILED' : null
-    if (missing.reason !== expectedReason || missing.selectedAsOf !== (selected.selected?.asOf ?? null) || missing.quoteLagCalendarDays !== lag || missing.quoteSymbol !== source?.quoteSymbol) errors.push(`invalid missing quote reason ${key}`)
+    if (missing.reason !== expectedReason || missing.selectedAsOf !== (selected.selected?.asOf ?? null) || missing.quoteLagCalendarDays !== lag || missing.quoteSymbol !== source?.quoteSymbol
+      || missing.cik !== request?.cik || missing.securityIdentitySha256 !== request?.quoteSecurity?.identitySha256 || JSON.stringify(missing.quoteSecurity) !== JSON.stringify(request?.quoteSecurity)) errors.push(`invalid missing quote reason ${key}`)
   }
   for (const key of expectedQuotes.keys()) if (!seenQuotes.has(key) && !seenMissing.has(key)) errors.push(`missing quote record ${key}`)
   const apple = seriesByTicker.get('AAPL')?.rawRows ?? []
@@ -314,8 +376,10 @@ function checkInputs (inputRequests, output) {
 function main () {
   const args = process.argv.slice(2)
   if (args.includes('--final-holdout') && args.includes('--fetch')) return fetchInputs(finalHoldoutRequests(), finalOut)
-  if (!args.includes('--final-holdout') && args.includes('--fetch')) return fetchInputs(requestsFromPanels(), out)
-  if (!args.includes('--final-holdout')) checkInputs(requestsFromPanels(), out)
+  if (args.includes('--diagnostic') && args.includes('--fetch')) return fetchInputs(diagnosticRequests(), diagnosticOut)
+  if (!args.includes('--final-holdout') && !args.includes('--diagnostic') && args.includes('--fetch')) return fetchInputs(requestsFromPanels(), out)
+  if (!args.includes('--final-holdout') && !args.includes('--diagnostic')) checkInputs(requestsFromPanels(), out)
+  if (args.includes('--diagnostic')) checkInputs(diagnosticRequests(), diagnosticOut)
   checkInputs(finalHoldoutRequests(), finalOut)
 }
 

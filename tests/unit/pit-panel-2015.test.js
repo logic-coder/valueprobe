@@ -35,14 +35,28 @@ describe('frozen PIT panel extraction', () => {
     expect(row.dividendsPerShare).toBe(2)
   })
 
+  it('does not attach a different fiscal-year duration to a calendar-year row', () => {
+    const transitionRaw = structuredClone(raw)
+    transitionRaw.facts['us-gaap'].CommonStockDividendsPerShareDeclared.units['USD/shares'] = [
+      fact(0.565, '2014-12-31', '2017-02-27', { start: '2013-12-31' }),
+    ]
+    const row = yearRow(transitionRaw, 1, 'TEST', 2014, { visibleOnly: false, outcomeVersion: 'first-as-filed' })
+    expect(row.periodStart).toBe('2014-01-01')
+    expect(row.dividendsPerShare).toBeNull()
+    expect(row.inputEvidence.find((input) => input.inputRole === 'dividends-per-share')).toMatchObject({
+      status: 'missing', periodStart: null, periodEnd: null,
+    })
+  })
+
   it('binds first-as-filed outcomes to one original annual accession', () => {
     const outcomeRaw = structuredClone(raw)
     const restated = fact(9999, '2014-12-31', '2017-02-01', { start: '2014-01-01', accn: '0000000000-17-000002' })
     outcomeRaw.facts['us-gaap'].NetIncomeLoss.units.USD.push(restated)
     outcomeRaw.facts['us-gaap'].NetCashProvidedByUsedInOperatingActivities.units.USD.push({ ...restated, val: 7000 })
     outcomeRaw.facts['us-gaap'].PaymentsToAcquirePropertyPlantAndEquipment.units.USD.push({ ...restated, val: 1000 })
+    outcomeRaw.facts['us-gaap'].StockholdersEquity.units.USD.push(fact(7777, '2013-12-31', '2017-02-01', { accn: '0000000000-17-000002' }))
     const row = yearRow(outcomeRaw, 1, 'TEST', 2014, { visibleOnly: false, outcomeVersion: 'first-as-filed' })
-    expect(row).toMatchObject({ income: 1200, ocf: 800, capex: 300, availableAt: '2015-02-01', outcomeVersion: 'first-as-filed' })
+    expect(row).toMatchObject({ income: 1200, ocf: 800, capex: 300, openingEquity: 4500, availableAt: '2015-02-01', outcomeVersion: 'first-as-filed' })
     expect(row.sources.every((url) => url.includes('000000000015000001'))).toBe(true)
   })
 
@@ -58,6 +72,9 @@ describe('frozen PIT panel extraction', () => {
   it('uses the prior annual close for opening equity in a 52/53-week fiscal year', () => {
     const fiscalRaw = structuredClone(raw)
     fiscalRaw.facts['us-gaap'].NetIncomeLoss.units.USD[0].start = '2013-12-28'
+    for (const concept of ['WeightedAverageNumberOfDilutedSharesOutstanding', 'NetCashProvidedByUsedInOperatingActivities', 'PaymentsToAcquirePropertyPlantAndEquipment', 'Revenues', 'OperatingIncomeLoss', 'CommonStockDividendsPerShareDeclared']) {
+      fiscalRaw.facts['us-gaap'][concept].units[Object.keys(fiscalRaw.facts['us-gaap'][concept].units)[0]][0].start = '2013-12-28'
+    }
     fiscalRaw.facts['us-gaap'].StockholdersEquity.units.USD.push(fact(4500, '2013-11-29', '2014-02-01'))
     const row = yearRow(fiscalRaw, 1, 'TEST', 2014, { visibleOnly: true })
     expect(row.openingEquity).toBe(4500)

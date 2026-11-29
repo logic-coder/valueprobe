@@ -19,7 +19,7 @@ const readJson = (path) => JSON.parse(readFileSync(path, 'utf8'))
 
 function neededFilings () {
   const needed = new Map([[1041130, new Set(membershipAccessions)]])
-  for (const directory of ['tmp-historical-facts', 'tmp-final-holdout-facts']) {
+  for (const directory of ['tmp-historical-facts', 'tmp-final-holdout-facts', 'tmp-diagnostic-2016-facts']) {
     for (const file of readdirSync(resolve(root, directory)).filter((name) => name.endsWith('.json'))) {
       const cik = Number(file.slice(0, -5))
       const raw = readJson(resolve(root, directory, file))

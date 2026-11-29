@@ -4,11 +4,11 @@
   "decisionAt": "2016-03-31",
   "outcomeHorizonEnd": "2025-12-31",
   "scope": "Issuer continuity and mechanical share-basis inventory for the fixed-entry-share cash-outcome metric. It is not a complete multi-year shareholder-return reconstruction.",
-  "attributionPolicy": "Keep the original entry share count fixed. Divide total annual cash by contemporaneous shares on the same split-adjusted basis and attribute entryShares/contemporaneousShares to the entry holder. Never treat an unexplained share-count change as a split.",
+  "attributionPolicy": "Keep the original entry share count fixed and divide total annual cash by that fixed count, as frozen in V4_RESEARCH_PROTOCOL.metrics.safetyMargin.annualCash. Ordinary buybacks and issuance do not change the entry claim. Never treat an unexplained share-count change as a split.",
   "limitations": [
     "Cash distributed by mergers and the market value of distributed spin-off securities are not added to the cash-flow metric.",
     "Unknown merger consideration is insufficient evidence, not zero consideration.",
-    "Ordinary buybacks, compensation issuance and acquisitions require no security exchange mapping when contemporaneous total shares are available; their dilution or accretion is captured by the fixed-entry-share ratio.",
+    "Ordinary buybacks, compensation issuance and acquisitions require no security exchange mapping; the frozen fixed-entry-share metric does not infer additional dilution or accretion.",
     "A missing cover-share observation remains a missing input and cannot be replaced by weighted-average diluted shares."
   ],
   "sources": {
@@ -231,7 +231,7 @@
     { "ticker": "K", "cik": 55067, "status": "continuing", "attributionStatus": "resolved", "splitAdjustments": [], "nameChange": { "to": "Kellanova", "source": "kellanova-wk" } },
     { "ticker": "KHC", "cik": 1637459, "status": "continuing", "attributionStatus": "resolved", "splitAdjustments": [], "inputGaps": ["No usable PIT FY2015 cover-share row in the cached SEC data"] },
     { "ticker": "SYY", "cik": 96021, "status": "continuing", "attributionStatus": "resolved", "splitAdjustments": [] },
-    { "ticker": "J", "cik": 52988, "status": "continuing", "attributionStatus": "resolved", "splitAdjustments": [], "capitalEvents": [{ "kind": "observed-share-issuance", "fiscalYear": 2018, "source": "sec-company-facts" }], "shareBasisReview": "Share count increased around FY2018. It is not classified as a split; contemporaneous shares are used for fixed-entry-share attribution." },
+    { "ticker": "J", "cik": 52988, "status": "continuing", "attributionStatus": "resolved", "splitAdjustments": [], "capitalEvents": [{ "kind": "observed-share-issuance", "fiscalYear": 2018, "source": "sec-company-facts" }], "shareBasisReview": "Share count increased around FY2018. It is not classified as a split; the frozen metric retains the fixed entry-share denominator." },
     { "ticker": "JBHT", "cik": 728535, "status": "continuing", "attributionStatus": "resolved", "splitAdjustments": [], "capitalEvents": [{ "kind": "treasury-share-buyback", "fiscalYear": 2020, "source": "jbht-2020" }], "shareBasisReview": "The 2019/2020 change was treasury stock, not a split. Later discontinuities are not normalized without exact split terms." },
     { "ticker": "URI", "cik": 1067701, "status": "continuing", "attributionStatus": "resolved", "splitAdjustments": [] },
     { "ticker": "EMR", "cik": 32604, "status": "continuing", "attributionStatus": "resolved", "splitAdjustments": [] },

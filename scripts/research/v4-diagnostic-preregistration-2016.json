@@ -1,0 +1,116 @@
+{
+  "schemaVersion": 1,
+  "kind": "v4-independent-effectiveness-preregistration",
+  "frozenAt": "2026-11-29",
+  "status": "frozen-before-financial-scoring",
+  "protocolHash": "48eb0e46dc22319278fa849eefdd3510c11856b27ae11beae05b490e372c5391",
+  "selectionFile": "scripts/research/v4-diagnostic-selection-2016.json",
+  "selectionSha256": "c131273c7346e444bae917e0f5750c0db9d88413111130c603e093678da3740e",
+  "selectionUniverseHash": "aedb6dba2e0c1b67920a9eed5e133e4d45b359ed23e02dc9f8da5308f2df10ea",
+  "freezeIntegrity": {
+    "reconciledAt": "2026-11-29",
+    "beforeFinancialScoring": true,
+    "reason": "The identity evidence added the XRX exclusion after its first hash was recorded; the selection and preregistration hashes were stale. Only hash references were repaired. Selection membership, universe hash, models, metric, gates, seed, denominator and stop rules are unchanged.",
+    "originals": {
+      "preregistration": "scripts/research/v4-diagnostic-preregistration-2016.pre-hash-reconciliation.json",
+      "selection": "scripts/research/v4-diagnostic-selection-2016.pre-hash-reconciliation.json",
+      "identities": "scripts/research/v4-diagnostic-identities-2016.pre-hash-reconciliation.json"
+    },
+    "originalPreregistrationSha256": "0a74916115b4d8fd98d7d55407d58ce530fe00c05941effa186b75774e5a1b3c",
+    "originalSelectionSha256": "fb71b11ecb737d4ecd9e7d6fa9db0d925ae176c3a04d0a289fa3e743b71d31ce",
+    "originalIdentitySha256": "0b87639cd2436bd8190d500d2cd0f4d876bb55281d45d9a1fbb6bf8126087f39",
+    "reportedPreregistrationSha256": "6d06f784ed7fd8a190bb0ec63d52543687826895ddd29160c34fcbec0529f661",
+    "reportedSelectionSha256": "febf23e10bfa9e1ee6f895e1f9aecbfd216636ffbdf4349a3b0e57b3e98f1a38",
+    "reportedIdentitySha256": "2e55275b2e03b2977f923ed11410a00d0595a9470027caa3a2314bd071e92d35"
+  },
+  "decisionAt": "2016-03-31",
+  "issuerCount": 36,
+  "independence": {
+    "unit": "issuer",
+    "priorPanelFiles": [
+      "pit-panel-2006-issuer-cohort.json",
+      "pit-panel-2010-issuer-cohort.json",
+      "pit-panel-2011-issuer-cohort.json",
+      "pit-panel-2012-issuer-cohort.json",
+      "pit-panel-2013-issuer-cohort.json",
+      "pit-panel-2014-issuer-cohort.json",
+      "pit-panel-2015-expanded.json",
+      "pit-panel-2015.json",
+      "v4-final-holdout-panel-2016.json",
+      "v4-research-holdout-2018.json",
+      "v4-research-panel-2015.json"
+    ],
+    "priorUsedCikCount": 84,
+    "overlapCiks": [],
+    "finalHoldoutExcluded": true,
+    "finalHoldoutScored": false
+  },
+  "models": {
+    "baseline": "v3",
+    "evaluationCandidate": "symmetricBlend",
+    "controlledChallenger": "v3NormalizedEarnings",
+    "additionalComparator": "zeroGrowthCash",
+    "comparison": [
+      "v3",
+      "v3NormalizedEarnings",
+      "zeroGrowthCash",
+      "symmetricBlend"
+    ]
+  },
+  "primaryMetric": {
+    "name": "overturned-resolved-positive-signal-rate",
+    "definition": "Among rows with a strictly positive model margin and a resolved ten-year operating outcome, count classification=overturned divided by all resolved positive signals. continuation-dependent remains in the denominator and is not counted as overturned.",
+    "denominator": "resolvedSignals",
+    "missingPolicy": "Missing quotes, refusals, negative fair values and unresolved outcomes remain in the full-universe coverage accounting and never enter the resolved-signal denominator."
+  },
+  "statisticalPlan": {
+    "unit": "issuer",
+    "bootstrapReplicates": 2000,
+    "bootstrapSeed": 7795529,
+    "confidence": "one-sided-95-percent-lower-bound-using-the-5th-percentile",
+    "pairedDifference": "v3-primary-rate-minus-candidate-primary-rate-on-issuers-where-both-models-have-ok-output-and-resolved-outcomes; positive-is-improvement",
+    "minimumPaired": 20,
+    "pairedNull": "lower95 <= 0"
+  },
+  "gates": {
+    "minimumResolvedSignals": 20,
+    "maximumUnresolvedShare": 0.25,
+    "economicMargin": 0.02,
+    "maximumRefusalRate": 0.25,
+    "maximumMissedOpportunityRegression": 0.05,
+    "maximumSubgroupOverturnRegression": 0.05,
+    "minimumSubgroupSize": 5,
+    "coverageNonInferiorityMargin": 0.05,
+    "coverageDefinition": "candidate outputRate must be at least v3 outputRate minus 0.05; comparison and outcome-resolution rates are reported separately",
+    "subgroupDefinition": "Each sector and each leave-one-sector-out aggregate must have at least five resolved candidate signals; a smaller subgroup is not evidence of safety and blocks an overall pass."
+  },
+  "reporting": {
+    "required": [
+      "full-universe output coverage",
+      "quote-comparable coverage",
+      "ten-year outcome resolution",
+      "refusal reasons",
+      "signal count reconciliation",
+      "resolved and unresolved signals",
+      "primary rate and issuer interval",
+      "paired issuer interval",
+      "missed opportunities",
+      "sector metrics",
+      "leave-one-sector-out metrics",
+      "corporate-action and delisting ledger"
+    ],
+    "candidateHierarchy": "symmetricBlend is the only formal evaluation candidate for this batch. v3NormalizedEarnings and zeroGrowthCash are controlled comparators and cannot be promoted by substituting them after results are seen."
+  },
+  "stopRules": [
+    "Do not score the sealed final-holdout panel.",
+    "Do not change the selection, candidate, thresholds, denominator or bootstrap after seeing financial outcomes.",
+    "Do not remove negative values, refusals, missing quotes, delistings or unresolved outcomes to manufacture an improvement.",
+    "Do not treat a comparator win as a symmetricBlend pass.",
+    "Do not promote v4 from this diagnostic batch alone."
+  ],
+  "limitations": [
+    "A single fixed 2016 decision cohort cannot establish cross-regime stability.",
+    "This batch validates operating-cash support for safety-margin signals, not total shareholder return.",
+    "Corporate-action attribution gaps remain insufficient evidence, never zero consideration."
+  ]
+}

@@ -1,0 +1,942 @@
+{
+  "verifiedAt": "2026-11-29",
+  "scope": "entity-name-cik-and-historical-exchange-verification-only; financial facts and outcomes were not used for selection",
+  "excludedIdentityIncoherent": [
+    {
+      "ticker": "GPN",
+      "sourceCik": "1157408",
+      "reason": "Source candidate CIK resolves to Stride/LRN, not Global Payments/GPN"
+    },
+    {
+      "ticker": "ADS",
+      "sourceCik": "1138489",
+      "reason": "Source candidate CIK resolves to Robbins Marlin Ray with no issuer 10-K history, not Alliance Data Systems/ADS"
+    },
+    {
+      "ticker": "HRS",
+      "sourceCik": "48305",
+      "reason": "Source candidate CIK resolves to Honeywell with no Harris 2016 10-K history, not Harris/HRS"
+    },
+    {
+      "ticker": "XRX",
+      "sourceCik": "1770450",
+      "reason": "No 10-K cover filing available on or before the 2016-03-31 decision in SEC submissions"
+    }
+  ],
+  "identities": [
+    {
+      "ticker": "GMCR",
+      "cik": "909954",
+      "rosterName": "Keurig Green Mountain, Inc.",
+      "industry": "ConsumerStaples",
+      "rank": 13,
+      "selectionHash": "747f1756cf99a493ebe55cb32429e7688cdae02bac3f878f492e3bd2e7f8fd6d",
+      "entityName": "KEURIG GREEN MOUNTAIN, INC.",
+      "currentTickers": [],
+      "currentExchanges": [],
+      "exchange": "NASDAQ",
+      "exchangeText": "The Nasdaq Global Select Market Securities registered pursuant to Section 12(g) of the Act: NONE Indicate by c",
+      "coverNameEvidence": "NGE ACT OF 1934. For the fiscal year ended September 26, 2015 OR o TRANSITION REPORT PURSUANT TO SECTION 13 OR 15(d) OF THE SECURITIES EXCHANGE ACT OF 1934. For the transition period from to Commission file number 1-12340 KEURIG GREEN MOUNTAIN, INC.",
+      "source": "https://data.sec.gov/submissions/CIK0000909954.json",
+      "coverFiling": {
+        "form": "10-K/A",
+        "accessionNumber": "0001104659-16-091020",
+        "filingDate": "2016-01-22",
+        "primaryDocument": "a16-2683_110ka.htm",
+        "url": "https://www.sec.gov/Archives/edgar/data/909954/000110465916091020/a16-2683_110ka.htm"
+      }
+    },
+    {
+      "ticker": "RAI",
+      "cik": "1275283",
+      "rosterName": "Reynolds American, Inc.",
+      "industry": "ConsumerStaples",
+      "rank": 14,
+      "selectionHash": "7b2a393af30a8554f911f841cfe024cd1cee7e8bc5921990417891d775cbc9aa",
+      "entityName": "REYNOLDS AMERICAN INC",
+      "currentTickers": [],
+      "currentExchanges": [],
+      "exchange": "NYSE",
+      "exchangeText": "New York",
+      "coverNameEvidence": "13 OR 15(d) OF THE SECURITIES EXCHANGE ACT OF 1934 For the fiscal year ended December 31, 2015 OR &#111; TRANSITION REPORT PURSUANT TO SECTION 13 OR 15(d) OF THE SECURITIES EXCHANGE ACT OF 1934 Commission file number: 1-32258 Reynolds American Inc.",
+      "source": "https://data.sec.gov/submissions/CIK0001275283.json",
+      "coverFiling": {
+        "form": "10-K",
+        "accessionNumber": "0001564590-16-012630",
+        "filingDate": "2016-02-11",
+        "primaryDocument": "rai-10k_20151231.htm",
+        "url": "https://www.sec.gov/Archives/edgar/data/1275283/000156459016012630/rai-10k_20151231.htm"
+      }
+    },
+    {
+      "ticker": "MO",
+      "cik": "764180",
+      "rosterName": "Altria Group, Inc.",
+      "industry": "ConsumerStaples",
+      "rank": 15,
+      "selectionHash": "82b2e349aec1c6d48f1f285d58fb0df29c797716b8b3ffb0f33f79b53b8435a9",
+      "entityName": "ALTRIA GROUP, INC.",
+      "currentTickers": [
+        "MO"
+      ],
+      "currentExchanges": [
+        "NYSE"
+      ],
+      "exchange": "NYSE",
+      "exchangeText": "New York Stock Exchange",
+      "coverNameEvidence": "ANGE ACT OF 1934 For the fiscal year ended December 31, 2015 OR &#168; TRANSITION REPORT PURSUANT TO SECTION 13 OR 15(d) OF THE SECURITIES EXCHANGE ACT OF 1934 For the transition period from to &#32; Commission File Number 1-08940 ALTRIA GROUP, INC.",
+      "source": "https://data.sec.gov/submissions/CIK0000764180.json",
+      "coverFiling": {
+        "form": "10-K",
+        "accessionNumber": "0000764180-16-000128",
+        "filingDate": "2016-02-25",
+        "primaryDocument": "a2015form10-k.htm",
+        "url": "https://www.sec.gov/Archives/edgar/data/764180/000076418016000128/a2015form10-k.htm"
+      }
+    },
+    {
+      "ticker": "TAP",
+      "cik": "24545",
+      "rosterName": "Molson Coors Brewing Co. Class B",
+      "industry": "ConsumerStaples",
+      "rank": 16,
+      "selectionHash": "90b45e72f5b1cd5482fc60e02dda122f10b523058b32c0c61186f4d0e8b1d12e",
+      "entityName": "MOLSON COORS BEVERAGE CO",
+      "currentTickers": [
+        "TAP",
+        "TAP-A"
+      ],
+      "currentExchanges": [
+        "NYSE",
+        "NYSE"
+      ],
+      "exchange": "NYSE",
+      "exchangeText": "New York Stock Exchange",
+      "coverNameEvidence": "For the fiscal year ended December 31, 2015 OR o TRANSITION REPORT PURSUANT TO SECTION 13 OR 15(d) OF THE SECURITIES EXCHANGE ACT OF 1934 For the transition period from ______ to ______ . Commission File Number: 1-14829 Molson Coors Brewing Company",
+      "source": "https://data.sec.gov/submissions/CIK0000024545.json",
+      "coverFiling": {
+        "form": "10-K",
+        "accessionNumber": "0000024545-16-000054",
+        "filingDate": "2016-02-11",
+        "primaryDocument": "tap2015123110-k.htm",
+        "url": "https://www.sec.gov/Archives/edgar/data/24545/000002454516000054/tap2015123110-k.htm"
+      }
+    },
+    {
+      "ticker": "TSN",
+      "cik": "100493",
+      "rosterName": "Tyson Foods, Inc. Class A",
+      "industry": "ConsumerStaples",
+      "rank": 17,
+      "selectionHash": "932942460573cbc6e11fa376ce6e2272ce7efbde43307c2990d40685b65096af",
+      "entityName": "TYSON FOODS, INC.",
+      "currentTickers": [
+        "TSN"
+      ],
+      "currentExchanges": [
+        "NYSE"
+      ],
+      "exchange": "NYSE",
+      "exchangeText": "New York Stock Exchange",
+      "coverNameEvidence": "ended October 3, 2015 [ ] Transition Report Pursuant to Section 13 or 15(d) of the Securities Exchange Act of 1934 For the transition period from to 001-14704 (Commission File Number) ______________________________________________ TYSON FOODS, INC.",
+      "source": "https://data.sec.gov/submissions/CIK0000100493.json",
+      "coverFiling": {
+        "form": "10-K",
+        "accessionNumber": "0000100493-15-000109",
+        "filingDate": "2015-11-23",
+        "primaryDocument": "tsn201510kq4.htm",
+        "url": "https://www.sec.gov/Archives/edgar/data/100493/000010049315000109/tsn201510kq4.htm"
+      }
+    },
+    {
+      "ticker": "GIS",
+      "cik": "40704",
+      "rosterName": "General Mills, Inc.",
+      "industry": "ConsumerStaples",
+      "rank": 18,
+      "selectionHash": "95630f1857544399292883b1b1ed699578ccb00279dae8445e0e2edebea7ac26",
+      "entityName": "GENERAL MILLS INC",
+      "currentTickers": [
+        "GIS"
+      ],
+      "currentExchanges": [
+        "NYSE"
+      ],
+      "exchange": "NYSE",
+      "exchangeText": "New York Stock Exchange",
+      "coverNameEvidence": "ITIES EXCHANGE ACT OF 1934 FOR THE FISCAL YEAR ENDED May 31, 2015 &#168; TRANSITION REPORT PURSUANT TO SECTION 13 OR 15(d) OF THE SECURITIES EXCHANGE ACT OF 1934 FOR THE TRANSITION PERIOD FROM TO Commission file number: 001-01185 GENERAL MILLS, INC.",
+      "source": "https://data.sec.gov/submissions/CIK0000040704.json",
+      "coverFiling": {
+        "form": "10-K",
+        "accessionNumber": "0001193125-15-245476",
+        "filingDate": "2015-07-06",
+        "primaryDocument": "d947722d10k.htm",
+        "url": "https://www.sec.gov/Archives/edgar/data/40704/000119312515245476/d947722d10k.htm"
+      }
+    },
+    {
+      "ticker": "WFM",
+      "cik": "865436",
+      "rosterName": "Whole Foods Market, Inc.",
+      "industry": "ConsumerStaples",
+      "rank": 19,
+      "selectionHash": "9a326b37121a4ae7cdce736b0162dbacc1818502b4aa4e8e4ecc5f7bddbbd294",
+      "entityName": "WHOLE FOODS MARKET INC",
+      "currentTickers": [],
+      "currentExchanges": [],
+      "exchange": "NASDAQ",
+      "exchangeText": "NASDAQ Global Select Market Indicate by check mark if the registrant is a well-known seasoned issuer, as d",
+      "coverNameEvidence": "the fiscal year ended September 27, 2015; or &#168; Transition report pursuant to Section 13 or 15(d) of the Securities Exchange Act of 1934 for the transition period from ________ to ________ Commission File Number: 0-19797 WHOLE FOODS MARKET, INC.",
+      "source": "https://data.sec.gov/submissions/CIK0000865436.json",
+      "coverFiling": {
+        "form": "10-K",
+        "accessionNumber": "0000865436-15-000177",
+        "filingDate": "2015-11-13",
+        "primaryDocument": "wfm10k2015.htm",
+        "url": "https://www.sec.gov/Archives/edgar/data/865436/000086543615000177/wfm10k2015.htm"
+      }
+    },
+    {
+      "ticker": "COST",
+      "cik": "909832",
+      "rosterName": "Costco Wholesale Corp.",
+      "industry": "ConsumerStaples",
+      "rank": 20,
+      "selectionHash": "9f47bb8ddd2baa82cd876adf707ee866c75a71adca37f99759a6de45f09cedf0",
+      "entityName": "COSTCO WHOLESALE CORP /NEW",
+      "currentTickers": [
+        "COST"
+      ],
+      "currentExchanges": [
+        "Nasdaq"
+      ],
+      "exchange": "NASDAQ",
+      "exchangeText": "The NASDAQ Global Select Market Securities registered pursuant to Section 12(g) of the Act: None Indicate by c",
+      "coverNameEvidence": "(d) OF THE SECURITIES EXCHANGE ACT OF 1934 For the fiscal year ended August 30, 2015 &#32; or &#168; TRANSITION REPORT PURSUANT TO SECTION 13 OR 15(d) OF THE SECURITIES EXCHANGE ACT OF 1934 Commission file number 0-20355 Costco Wholesale Corporation",
+      "source": "https://data.sec.gov/submissions/CIK0000909832.json",
+      "coverFiling": {
+        "form": "10-K",
+        "accessionNumber": "0000909832-15-000014",
+        "filingDate": "2015-10-14",
+        "primaryDocument": "cost10k83015.htm",
+        "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983215000014/cost10k83015.htm"
+      }
+    },
+    {
+      "ticker": "PEP",
+      "cik": "77476",
+      "rosterName": "PepsiCo, Inc.",
+      "industry": "ConsumerStaples",
+      "rank": 21,
+      "selectionHash": "a08adfc34d08ab3f0a93e02aebec4d0f63a39d34f592ea5b33aab78abd240c82",
+      "entityName": "PEPSICO INC",
+      "currentTickers": [
+        "PEP"
+      ],
+      "currentExchanges": [
+        "Nasdaq"
+      ],
+      "exchange": "NYSE",
+      "exchangeText": "New York",
+      "coverNameEvidence": null,
+      "source": "https://data.sec.gov/submissions/CIK0000077476.json",
+      "coverFiling": {
+        "form": "10-K",
+        "accessionNumber": "0000077476-16-000066",
+        "filingDate": "2016-02-11",
+        "primaryDocument": "pepsico201510-k.htm",
+        "url": "https://www.sec.gov/Archives/edgar/data/77476/000007747616000066/pepsico201510-k.htm"
+      }
+    },
+    {
+      "ticker": "CPB",
+      "cik": "16732",
+      "rosterName": "Campbell Soup Co.",
+      "industry": "ConsumerStaples",
+      "rank": 22,
+      "selectionHash": "b0fcab4f9af058950bbc11db7d659f5c1a0582165c6a199ad6acaa12493d96a5",
+      "entityName": "CAMPBELL'S Co",
+      "currentTickers": [
+        "CPB"
+      ],
+      "currentExchanges": [
+        "Nasdaq"
+      ],
+      "exchange": "NYSE",
+      "exchangeText": "New York Stock Exchange",
+      "coverNameEvidence": null,
+      "source": "https://data.sec.gov/submissions/CIK0000016732.json",
+      "coverFiling": {
+        "form": "10-K",
+        "accessionNumber": "0000016732-15-000034",
+        "filingDate": "2015-09-29",
+        "primaryDocument": "cpb-822015x10k.htm",
+        "url": "https://www.sec.gov/Archives/edgar/data/16732/000001673215000034/cpb-822015x10k.htm"
+      }
+    },
+    {
+      "ticker": "MDLZ",
+      "cik": "1103982",
+      "rosterName": "Mondelez International, Inc. Class A",
+      "industry": "ConsumerStaples",
+      "rank": 23,
+      "selectionHash": "b6e90462ba87771cb6d22b39d49da501ee219bad829108334cc01cf51a60a662",
+      "entityName": "Mondelez International, Inc.",
+      "currentTickers": [
+        "MDLZ"
+      ],
+      "currentExchanges": [
+        "Nasdaq"
+      ],
+      "exchange": "NASDAQ",
+      "exchangeText": "The NASDAQ Global Select Market 1",
+      "coverNameEvidence": "d) OF THE SECURITIES EXCHANGE ACT OF 1934 For the fiscal year ended December 31, 2015 OR &#168; TRANSITION REPORT PURSUANT TO SECTION 13 OR 15(d) OF THE SECURITIES EXCHANGE ACT OF 1934 COMMISSION FILE NUMBER 1-16483 Mondel&#275;z International, Inc.",
+      "source": "https://data.sec.gov/submissions/CIK0001103982.json",
+      "coverFiling": {
+        "form": "10-K",
+        "accessionNumber": "0001193125-16-469394",
+        "filingDate": "2016-02-19",
+        "primaryDocument": "d51394d10k.htm",
+        "url": "https://www.sec.gov/Archives/edgar/data/1103982/000119312516469394/d51394d10k.htm"
+      }
+    },
+    {
+      "ticker": "STZ",
+      "cik": "16918",
+      "rosterName": "Constellation Brands, Inc. Class A",
+      "industry": "ConsumerStaples",
+      "rank": 24,
+      "selectionHash": "c07f2965f20e5cf106d549f589f64f909a215267975108553aff5d179924ce4b",
+      "entityName": "CONSTELLATION BRANDS, INC.",
+      "currentTickers": [
+        "STZ"
+      ],
+      "currentExchanges": [
+        "NYSE"
+      ],
+      "exchange": "NYSE",
+      "exchangeText": "New York Stock Exchange",
+      "coverNameEvidence": "OF 1934 For the fiscal year ended February 28, 2015 OR &#168; TRANSITION REPORT PURSUANT TO SECTION 13 OR 15(d) OF THE SECURITIES EXCHANGE ACT OF 1934 For the transition period from &#32;to Commission File Number 001-08495 CONSTELLATION BRANDS, INC.",
+      "source": "https://data.sec.gov/submissions/CIK0000016918.json",
+      "coverFiling": {
+        "form": "10-K",
+        "accessionNumber": "0000016918-15-000016",
+        "filingDate": "2015-04-28",
+        "primaryDocument": "stz228201510k.htm",
+        "url": "https://www.sec.gov/Archives/edgar/data/16918/000001691815000016/stz228201510k.htm"
+      }
+    },
+    {
+      "ticker": "NOC",
+      "cik": "1133421",
+      "rosterName": "Northrop Grumman Corp.",
+      "industry": "Industrials",
+      "rank": 13,
+      "selectionHash": "58c5a9d9d78e998b4c00fe37cdff4a2afb08f8760cc957244be259031d4e56c2",
+      "entityName": "NORTHROP GRUMMAN CORP /DE/",
+      "currentTickers": [
+        "NOC"
+      ],
+      "currentExchanges": [
+        "NYSE"
+      ],
+      "exchange": "NYSE",
+      "exchangeText": "New York Stock Exchange",
+      "coverNameEvidence": "ACT OF 1934 For the fiscal year ended December 31, 2015 &#32; or o TRANSITION REPORT PURSUANT TO SECTION 13 OR 15(d) OF THE SECURITIES EXCHANGE ACT OF 1934 For the transition period from to Commission file number 1-16411 NORTHROP GRUMMAN CORPORATION",
+      "source": "https://data.sec.gov/submissions/CIK0001133421.json",
+      "coverFiling": {
+        "form": "10-K",
+        "accessionNumber": "0001133421-16-000065",
+        "filingDate": "2016-02-01",
+        "primaryDocument": "noc-12312015x10k.htm",
+        "url": "https://www.sec.gov/Archives/edgar/data/1133421/000113342116000065/noc-12312015x10k.htm"
+      }
+    },
+    {
+      "ticker": "DNB",
+      "cik": "1115222",
+      "rosterName": "Dun & Bradstreet Corp.",
+      "industry": "Industrials",
+      "rank": 14,
+      "selectionHash": "5b3911ac2036be9d1377d59dc18f6caa07a7141a45521d5ea06f5cbde91faff1",
+      "entityName": "DUN & BRADSTREET CORP/NW",
+      "currentTickers": [],
+      "currentExchanges": [],
+      "exchange": "NYSE",
+      "exchangeText": "New York Stock Exchange",
+      "coverNameEvidence": "_____________________ Annual Report Pursuant to Section 13 or 15(d) of the Securities Exchange Act of 1934 For the Fiscal Year Ended December 31, 2015 Commission file number 1-15967 __________________________________ The Dun & Bradstreet Corporation",
+      "source": "https://data.sec.gov/submissions/CIK0001115222.json",
+      "coverFiling": {
+        "form": "10-K",
+        "accessionNumber": "0001115222-16-000045",
+        "filingDate": "2016-02-26",
+        "primaryDocument": "a201510-k.htm",
+        "url": "https://www.sec.gov/Archives/edgar/data/1115222/000111522216000045/a201510-k.htm"
+      }
+    },
+    {
+      "ticker": "COL",
+      "cik": "1137411",
+      "rosterName": "Rockwell Collins, Inc.",
+      "industry": "Industrials",
+      "rank": 15,
+      "selectionHash": "5b4b312d65c4d056db57b13db0b59913a4ec7f05045ad67aef684839b5636809",
+      "entityName": "ROCKWELL COLLINS INC",
+      "currentTickers": [],
+      "currentExchanges": [],
+      "exchange": "NYSE",
+      "exchangeText": "New York Stock Exchange",
+      "coverNameEvidence": "HE SECURITIES EXCHANGE ACT OF 1934 FOR THE FISCAL YEAR ENDED SEPTEMBER 30, 2015 &#32; &#163; &#32;&#32; TRANSITION REPORT PURSUANT TO SECTION 13 OR 15(d) OF THE SECURITIES EXCHANGE ACT OF 1934 Commission file number 001-16445 Rockwell Collins, Inc .",
+      "source": "https://data.sec.gov/submissions/CIK0001137411.json",
+      "coverFiling": {
+        "form": "10-K",
+        "accessionNumber": "0001137411-15-000135",
+        "filingDate": "2015-11-17",
+        "primaryDocument": "col_9302015x10k.htm",
+        "url": "https://www.sec.gov/Archives/edgar/data/1137411/000113741115000135/col_9302015x10k.htm"
+      }
+    },
+    {
+      "ticker": "ALLE",
+      "cik": "1579241",
+      "rosterName": "Allegion PLC",
+      "industry": "Industrials",
+      "rank": 16,
+      "selectionHash": "5cd502c7868bb04b3af70629690f1b8d03df8d779293ac11db51ab07bc9d53d4",
+      "entityName": "Allegion plc",
+      "currentTickers": [
+        "ALLE"
+      ],
+      "currentExchanges": [
+        "NYSE"
+      ],
+      "exchange": "NYSE",
+      "exchangeText": "New York Stock Exchange",
+      "coverNameEvidence": "934 For the fiscal year ended December 31, 2015 &#32; or &#8212; TRANSITION REPORT PURSUANT TO SECTION 13 OR 15(d) OF THE SECURITIES EXCHANGE ACT OF 1934 For the transition period from to Commission File No. 001-35971 ALLEGION PUBLIC LIMITED COMPANY",
+      "source": "https://data.sec.gov/submissions/CIK0001579241.json",
+      "coverFiling": {
+        "form": "10-K",
+        "accessionNumber": "0001579241-16-000056",
+        "filingDate": "2016-02-26",
+        "primaryDocument": "alle-10kx12312015doc.htm",
+        "url": "https://www.sec.gov/Archives/edgar/data/1579241/000157924116000056/alle-10kx12312015doc.htm"
+      }
+    },
+    {
+      "ticker": "PWR",
+      "cik": "1050915",
+      "rosterName": "Quanta Services, Inc.",
+      "industry": "Industrials",
+      "rank": 17,
+      "selectionHash": "5e2192bbdda492feccd48dbc147448c2e01633be1257eadc06a7d459cbd08235",
+      "entityName": "QUANTA SERVICES, INC.",
+      "currentTickers": [
+        "PWR"
+      ],
+      "currentExchanges": [
+        "NYSE"
+      ],
+      "exchange": "NYSE",
+      "exchangeText": "New York Stock Exchange",
+      "coverNameEvidence": "ION 13 OR 15(d) OF THE SECURITIES EXCHANGE ACT OF 1934 For the fiscal year ended December 31, 2015 &#168; TRANSITION REPORT PURSUANT TO SECTION 13 OR 15(d) OF THE SECURITIES EXCHANGE ACT OF 1934 Commission file number 001-13831 Quanta Services, Inc.",
+      "source": "https://data.sec.gov/submissions/CIK0001050915.json",
+      "coverFiling": {
+        "form": "10-K",
+        "accessionNumber": "0001193125-16-485494",
+        "filingDate": "2016-02-29",
+        "primaryDocument": "d69866d10k.htm",
+        "url": "https://www.sec.gov/Archives/edgar/data/1050915/000119312516485494/d69866d10k.htm"
+      }
+    },
+    {
+      "ticker": "SWK",
+      "cik": "93556",
+      "rosterName": "Stanley Black & Decker, Inc.",
+      "industry": "Industrials",
+      "rank": 18,
+      "selectionHash": "5fa3da85ccf47956eb88378b09591551959d0cea2f66212f3d9f1399fbe871c7",
+      "entityName": "STANLEY BLACK & DECKER, INC.",
+      "currentTickers": [
+        "SWK"
+      ],
+      "currentExchanges": [
+        "NYSE"
+      ],
+      "exchange": "NYSE",
+      "exchangeText": "New York Stock Exchange",
+      "coverNameEvidence": null,
+      "source": "https://data.sec.gov/submissions/CIK0000093556.json",
+      "coverFiling": {
+        "form": "10-K",
+        "accessionNumber": "0000093556-16-000051",
+        "filingDate": "2016-02-19",
+        "primaryDocument": "swk_10k2015.htm",
+        "url": "https://www.sec.gov/Archives/edgar/data/93556/000009355616000051/swk_10k2015.htm"
+      }
+    },
+    {
+      "ticker": "DE",
+      "cik": "315189",
+      "rosterName": "Deere & Co.",
+      "industry": "Industrials",
+      "rank": 19,
+      "selectionHash": "621b036dd5328786c8e9aa744dae338f6e1ac8165aaf91ee2c83e63ef6f43b5b",
+      "entityName": "DEERE & CO",
+      "currentTickers": [
+        "DE"
+      ],
+      "currentExchanges": [
+        "NYSE"
+      ],
+      "exchange": "NYSE",
+      "exchangeText": "New York Stock Exchange",
+      "coverNameEvidence": "ND EXCHANGE COMMISSION WASHINGTON, D.C. 20549 FORM 10-K/A (Amendment No. 1) ANNUAL REPORT PURSUANT TO SECTION 13 OR 15(d) OF THE SECURITIES EXCHANGE ACT OF 1934 FOR THE FISCAL YEAR ENDED OCTOBER 31, 2015 Commission file number 1-4121 DEERE & COMPANY",
+      "source": "https://data.sec.gov/submissions/CIK0000315189.json",
+      "coverFiling": {
+        "form": "10-K/A",
+        "accessionNumber": "0001047469-16-009947",
+        "filingDate": "2016-02-01",
+        "primaryDocument": "a2227218z10-ka.htm",
+        "url": "https://www.sec.gov/Archives/edgar/data/315189/000104746916009947/a2227218z10-ka.htm"
+      }
+    },
+    {
+      "ticker": "CHRW",
+      "cik": "1043277",
+      "rosterName": "C.H. Robinson Worldwide, Inc.",
+      "industry": "Industrials",
+      "rank": 20,
+      "selectionHash": "6d94c8c6bd950fbf0de0662d513dcf6d06f1fb100e5a8564c33c7f1f614a866d",
+      "entityName": "C. H. ROBINSON WORLDWIDE, INC.",
+      "currentTickers": [
+        "CHRW"
+      ],
+      "currentExchanges": [
+        "Nasdaq"
+      ],
+      "exchange": "NASDAQ",
+      "exchangeText": "The NASDAQ National Market Securities registered pursuant to Section 12(g) of the Act: None Indicate by check ",
+      "coverNameEvidence": "CHANGE COMMISSION Washington, D.C. 20549 FORM 10-K ANNUAL REPORT PURSUANT TO SECTION 13 OR 15(d) OF THE SECURITIES EXCHANGE ACT OF 1934 For the fiscal year ended December 31, 2015 &#32; Commission File Number: 000-23189 C.H. ROBINSON WORLDWIDE, INC.",
+      "source": "https://data.sec.gov/submissions/CIK0001043277.json",
+      "coverFiling": {
+        "form": "10-K",
+        "accessionNumber": "0001043277-16-000020",
+        "filingDate": "2016-02-29",
+        "primaryDocument": "chrw-10k2015.htm",
+        "url": "https://www.sec.gov/Archives/edgar/data/1043277/000104327716000020/chrw-10k2015.htm"
+      }
+    },
+    {
+      "ticker": "NSC",
+      "cik": "702165",
+      "rosterName": "Norfolk Southern Corp.",
+      "industry": "Industrials",
+      "rank": 21,
+      "selectionHash": "6db83c7a90a178112f6b9c77fdcf9a798a9163c7b7df23179fb213ef65792be0",
+      "entityName": "NORFOLK SOUTHERN CORP",
+      "currentTickers": [
+        "NSC"
+      ],
+      "currentExchanges": [
+        "NYSE"
+      ],
+      "exchange": "NYSE",
+      "exchangeText": "New York Stock Exchange",
+      "coverNameEvidence": "iscal year ended DECEMBER 31, 2015 &#32; ( ) TRANSITION REPORT PURSUANT TO SECTION 13 OR 15(d) OF THE SECURITIES EXCHANGE ACT OF 1934 for the transition period from ___________ to___________ Commission file number 1-8339 NORFOLK SOUTHERN CORPORATION",
+      "source": "https://data.sec.gov/submissions/CIK0000702165.json",
+      "coverFiling": {
+        "form": "10-K",
+        "accessionNumber": "0000702165-16-000162",
+        "filingDate": "2016-02-08",
+        "primaryDocument": "nsc1231201510-k.htm",
+        "url": "https://www.sec.gov/Archives/edgar/data/702165/000070216516000162/nsc1231201510-k.htm"
+      }
+    },
+    {
+      "ticker": "FAST",
+      "cik": "815556",
+      "rosterName": "Fastenal Co.",
+      "industry": "Industrials",
+      "rank": 22,
+      "selectionHash": "6e67592d9c7f1278e9968c980af9ab4176cad74bfa05553f095f314e79994437",
+      "entityName": "FASTENAL CO",
+      "currentTickers": [
+        "FAST"
+      ],
+      "currentExchanges": [
+        "Nasdaq"
+      ],
+      "exchange": "NASDAQ",
+      "exchangeText": "The NASDAQ Stock Market Securities registered pursuant to Section 12(g) of the Act: None _____________________",
+      "coverNameEvidence": "er 31, 2015, or o Transition report pursuant to Section 13 or 15(d) of the Securities Exchange Act of 1934 For the transition period from to Commission file number 0-16125 ____________________________________________________________ FASTENAL COMPANY",
+      "source": "https://data.sec.gov/submissions/CIK0000815556.json",
+      "coverFiling": {
+        "form": "10-K",
+        "accessionNumber": "0000815556-16-000087",
+        "filingDate": "2016-02-05",
+        "primaryDocument": "fast1231201510-k.htm",
+        "url": "https://www.sec.gov/Archives/edgar/data/815556/000081555616000087/fast1231201510-k.htm"
+      }
+    },
+    {
+      "ticker": "EXPD",
+      "cik": "746515",
+      "rosterName": "Expeditors International of Washington, Inc.",
+      "industry": "Industrials",
+      "rank": 23,
+      "selectionHash": "7744b1c3022f096a832ad4d7715af3659e7158c3d831e8f974ed79a8a771fa2d",
+      "entityName": "EXPEDITORS INTERNATIONAL OF WASHINGTON INC",
+      "currentTickers": [
+        "EXPD"
+      ],
+      "currentExchanges": [
+        "NYSE"
+      ],
+      "exchange": "NASDAQ",
+      "exchangeText": "NASDAQ Global Select Market Securities registered pursuant to Section 12(g) of the Act: None Indicate by c",
+      "coverNameEvidence": "year ended December 31, 2015 &#32; OR &#168; TRANSITION REPORT PURSUANT TO SECTION 13 OR 15(d) OF THE SECURITIES EXCHANGE ACT OF 1934 For the transition period from &#32;to Commission File Number: 0-13468 EXPEDITORS INTERNATIONAL OF WASHINGTON, INC.",
+      "source": "https://data.sec.gov/submissions/CIK0000746515.json",
+      "coverFiling": {
+        "form": "10-K",
+        "accessionNumber": "0000746515-16-000053",
+        "filingDate": "2016-02-25",
+        "primaryDocument": "a201510-k.htm",
+        "url": "https://www.sec.gov/Archives/edgar/data/746515/000074651516000053/a201510-k.htm"
+      }
+    },
+    {
+      "ticker": "GWW",
+      "cik": "277135",
+      "rosterName": "W.W. Grainger, Inc.",
+      "industry": "Industrials",
+      "rank": 24,
+      "selectionHash": "7a550cda467c0bdae0580b9dd8920012f13ff4aa455eb1d3b10291c0ef39ad4a",
+      "entityName": "W.W. GRAINGER, INC.",
+      "currentTickers": [
+        "GWW"
+      ],
+      "currentExchanges": [
+        "NYSE"
+      ],
+      "exchange": "NYSE",
+      "exchangeText": "New York Stock Exchange",
+      "coverNameEvidence": "1934 For the fiscal year ended December 31, 2015 &#32; OR [ ] TRANSITION REPORT PURSUANT TO SECTION 13 OR 15(d) OF THE SECURITIES EXCHANGE ACT OF 1934 For the transition period from ______ to _______ Commission file number 1-5684 W.W. Grainger, Inc.",
+      "source": "https://data.sec.gov/submissions/CIK0000277135.json",
+      "coverFiling": {
+        "form": "10-K",
+        "accessionNumber": "0000277135-16-000037",
+        "filingDate": "2016-02-29",
+        "primaryDocument": "gww20151231-10k.htm",
+        "url": "https://www.sec.gov/Archives/edgar/data/277135/000027713516000037/gww20151231-10k.htm"
+      }
+    },
+    {
+      "ticker": "EA",
+      "cik": "712515",
+      "rosterName": "Electronic Arts, Inc.",
+      "industry": "Technology",
+      "rank": 13,
+      "selectionHash": "29f114155c1488abedec632987c931c2756894938d1c6102c80bbd35ddb50899",
+      "entityName": "ELECTRONIC ARTS INC.",
+      "currentTickers": [],
+      "currentExchanges": [],
+      "exchange": "NASDAQ",
+      "exchangeText": "NASDAQ Global Select Market Securities registered pursuant to Section 12(g) of the Act: None Indicate by c",
+      "coverNameEvidence": "CHANGE ACT OF 1934 For the fiscal year ended March 31, 2015 OR &#168; TRANSITION REPORT PURSUANT TO SECTION 13 OR 15(d) OF THE SECURITIES EXCHANGE ACT OF 1934 For the transition period from &#32; to Commission File No. 000-17948 ELECTRONIC ARTS INC.",
+      "source": "https://data.sec.gov/submissions/CIK0000712515.json",
+      "coverFiling": {
+        "form": "10-K",
+        "accessionNumber": "0000712515-15-000033",
+        "filingDate": "2015-05-21",
+        "primaryDocument": "ea3312015-q410kdoc.htm",
+        "url": "https://www.sec.gov/Archives/edgar/data/712515/000071251515000033/ea3312015-q410kdoc.htm"
+      }
+    },
+    {
+      "ticker": "MA",
+      "cik": "1141391",
+      "rosterName": "MasterCard, Inc. Class A",
+      "industry": "Technology",
+      "rank": 15,
+      "selectionHash": "328db9d3a7ee5ed695467c1e7a0ae6353c3e5a271ff3699ba0f19f2cfec3e994",
+      "entityName": "Mastercard Inc",
+      "currentTickers": [
+        "MA"
+      ],
+      "currentExchanges": [
+        "NYSE"
+      ],
+      "exchange": "NYSE",
+      "exchangeText": "New York Stock Exchange",
+      "coverNameEvidence": "OF 1934 For the fiscal year ended December 31, 2015 &#32; Or &#168; TRANSITION REPORT PURSUANT TO SECTION 13 OR 15(d) OF THE SECURITIES EXCHANGE ACT OF 1934 For the transition period from to Commission file number: 001-32877 MasterCard Incorporated",
+      "source": "https://data.sec.gov/submissions/CIK0001141391.json",
+      "coverFiling": {
+        "form": "10-K",
+        "accessionNumber": "0001141391-16-000085",
+        "filingDate": "2016-02-12",
+        "primaryDocument": "ma12312015-10xk.htm",
+        "url": "https://www.sec.gov/Archives/edgar/data/1141391/000114139116000085/ma12312015-10xk.htm"
+      }
+    },
+    {
+      "ticker": "FFIV",
+      "cik": "1048695",
+      "rosterName": "F5 Networks, Inc.",
+      "industry": "Technology",
+      "rank": 16,
+      "selectionHash": "36760531a60457f22736955350d7666898b077a21b03b370dce88cc1f0a300da",
+      "entityName": "F5, INC.",
+      "currentTickers": [
+        "FFIV"
+      ],
+      "currentExchanges": [
+        "Nasdaq"
+      ],
+      "exchange": "NASDAQ",
+      "exchangeText": "NASDAQ Global Select Market Securities registered pursuant to Section 12(g) of the Act: None Indicate by c",
+      "coverNameEvidence": null,
+      "source": "https://data.sec.gov/submissions/CIK0001048695.json",
+      "coverFiling": {
+        "form": "10-K",
+        "accessionNumber": "0001048695-15-000020",
+        "filingDate": "2015-11-06",
+        "primaryDocument": "ffiv10k9-30x2015.htm",
+        "url": "https://www.sec.gov/Archives/edgar/data/1048695/000104869515000020/ffiv10k9-30x2015.htm"
+      }
+    },
+    {
+      "ticker": "NVDA",
+      "cik": "1045810",
+      "rosterName": "NVIDIA Corp.",
+      "industry": "Technology",
+      "rank": 18,
+      "selectionHash": "43c875fd1829be4f331dfef91bfc8dcd4ff9dbf34f6be456e348d860a132a043",
+      "entityName": "NVIDIA CORP",
+      "currentTickers": [
+        "NVDA"
+      ],
+      "currentExchanges": [
+        "Nasdaq"
+      ],
+      "exchange": "NASDAQ",
+      "exchangeText": "The NASDAQ Global Select Market Securities registered pursuant to Section 12(g) of the Act: None Indicate by c",
+      "coverNameEvidence": "SECTION 13 OR 15(d) OF THE SECURITIES EXCHANGE ACT OF 1934 For the fiscal year ended January 31, 2016 OR [_] TRANSITION REPORT PURSUANT TO SECTION 13 OR 15(d) OF THE SECURITIES EXCHANGE ACT OF 1934 Commission file number: 0-23985 NVIDIA CORPORATION",
+      "source": "https://data.sec.gov/submissions/CIK0001045810.json",
+      "coverFiling": {
+        "form": "10-K",
+        "accessionNumber": "0001045810-16-000205",
+        "filingDate": "2016-03-17",
+        "primaryDocument": "nvda-2016x10k.htm",
+        "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581016000205/nvda-2016x10k.htm"
+      }
+    },
+    {
+      "ticker": "SYMC",
+      "cik": "849399",
+      "rosterName": "Symantec Corp.",
+      "industry": "Technology",
+      "rank": 19,
+      "selectionHash": "4b5d311187b34b90d41bb5fbc786a974ef2335609c58c98dd71e8495c1ed930f",
+      "entityName": "Gen Digital Inc.",
+      "currentTickers": [
+        "GEN",
+        "GENVR"
+      ],
+      "currentExchanges": [
+        "Nasdaq",
+        "Nasdaq"
+      ],
+      "exchange": "NASDAQ",
+      "exchangeText": "The Nasdaq Stock Market LLC (Title of each class) (Name of each exchange on which registered) Securities regis",
+      "coverNameEvidence": null,
+      "source": "https://data.sec.gov/submissions/CIK0000849399.json",
+      "coverFiling": {
+        "form": "10-K/A",
+        "accessionNumber": "0001193125-15-274654",
+        "filingDate": "2015-08-03",
+        "primaryDocument": "d57638d10ka.htm",
+        "url": "https://www.sec.gov/Archives/edgar/data/849399/000119312515274654/d57638d10ka.htm"
+      }
+    },
+    {
+      "ticker": "MCHP",
+      "cik": "827054",
+      "rosterName": "Microchip Technology, Inc.",
+      "industry": "Technology",
+      "rank": 20,
+      "selectionHash": "4c473c9c465f3dde2a9f33de3a901125af482ca1874c58e5d461b30370784108",
+      "entityName": "MICROCHIP TECHNOLOGY INC",
+      "currentTickers": [
+        "MCHP",
+        "MCHPP"
+      ],
+      "currentExchanges": [
+        "Nasdaq",
+        "Nasdaq"
+      ],
+      "exchange": "NASDAQ",
+      "exchangeText": "Nasdaq Global Market Securities registered pursuant to Section 12(g) of the Act: None (Title of Class) Ind",
+      "coverNameEvidence": null,
+      "source": "https://data.sec.gov/submissions/CIK0000827054.json",
+      "coverFiling": {
+        "form": "10-K/A",
+        "accessionNumber": "0000827054-15-000108",
+        "filingDate": "2015-06-08",
+        "primaryDocument": "form10-ka6x8x15.htm",
+        "url": "https://www.sec.gov/Archives/edgar/data/827054/000082705415000108/form10-ka6x8x15.htm"
+      }
+    },
+    {
+      "ticker": "FTR",
+      "cik": "20520",
+      "rosterName": "Frontier Communications Corp.",
+      "industry": "Technology",
+      "rank": 23,
+      "selectionHash": "51a249f70460c33326339302e1f0763c1edbfd45ecfc1939bd8c9da9b7984cea",
+      "entityName": "Frontier Communications Parent, Inc.",
+      "currentTickers": [],
+      "currentExchanges": [],
+      "exchange": "NASDAQ",
+      "exchangeText": "The NASDAQ Stock Market LLC Series A Participating Preferred Stock Purchase Rights The NASDAQ Stock Market LLC",
+      "coverNameEvidence": "nded December 31, 201 5 OR &#x2610; TRANSITION REPORT PURSUANT TO SECTION 13 OR 15(d) OF THE SECURITIES EXCHANGE ACT OF 1934 For the transition period from _________ to ___________ Commission file number 001-11001 FRONTIER COMMUNICATIONS CORPORATION",
+      "source": "https://data.sec.gov/submissions/CIK0000020520.json",
+      "coverFiling": {
+        "form": "10-K",
+        "accessionNumber": "0000020520-16-000076",
+        "filingDate": "2016-02-25",
+        "primaryDocument": "ftr-20151231x10k.htm",
+        "url": "https://www.sec.gov/Archives/edgar/data/20520/000002052016000076/ftr-20151231x10k.htm"
+      }
+    },
+    {
+      "ticker": "APH",
+      "cik": "820313",
+      "rosterName": "Amphenol Corp. Class A",
+      "industry": "Technology",
+      "rank": 24,
+      "selectionHash": "6ad3b71b3af08371d865576d9de4e3d407e8f4cd99209db21aac85e53790453a",
+      "entityName": "AMPHENOL CORP /DE/",
+      "currentTickers": [
+        "APH"
+      ],
+      "currentExchanges": [
+        "NYSE"
+      ],
+      "exchange": "NYSE",
+      "exchangeText": "New York Stock Exchange",
+      "coverNameEvidence": null,
+      "source": "https://data.sec.gov/submissions/CIK0000820313.json",
+      "coverFiling": {
+        "form": "10-K",
+        "accessionNumber": "0001104659-16-098503",
+        "filingDate": "2016-02-19",
+        "primaryDocument": "a15-23486_110k.htm",
+        "url": "https://www.sec.gov/Archives/edgar/data/820313/000110465916098503/a15-23486_110k.htm"
+      }
+    },
+    {
+      "ticker": "GLW",
+      "cik": "24741",
+      "rosterName": "Corning, Inc.",
+      "industry": "Technology",
+      "rank": 25,
+      "selectionHash": "7aa654bc434fd690d78391a81784944e0fb7729a619245fe2cfdd0e11f873ffc",
+      "entityName": "CORNING INC /NY",
+      "currentTickers": [
+        "GLW"
+      ],
+      "currentExchanges": [
+        "NYSE"
+      ],
+      "exchange": "NYSE",
+      "exchangeText": "New York Stock Exchange",
+      "coverNameEvidence": "HANGE ACT OF 1934 For the fiscal year ended December 31, 2015 OR o TRANSITION REPORT PURSUANT TO SECTION 13 OR 15(d) OF THE SECURITIES EXCHANGE ACT OF 1934 For the transition period from ___ to ___ Commission file number: 1-3247 CORNING INCORPORATED",
+      "source": "https://data.sec.gov/submissions/CIK0000024741.json",
+      "coverFiling": {
+        "form": "10-K",
+        "accessionNumber": "0000024741-16-000077",
+        "filingDate": "2016-02-12",
+        "primaryDocument": "form10k2015.htm",
+        "url": "https://www.sec.gov/Archives/edgar/data/24741/000002474116000077/form10k2015.htm"
+      }
+    },
+    {
+      "ticker": "FSLR",
+      "cik": "1274494",
+      "rosterName": "First Solar, Inc.",
+      "industry": "Technology",
+      "rank": 26,
+      "selectionHash": "853ae1e9b62837ec2dfaf5a8b7b5baa69136861a43dd67e0ba30fe3ab38a62ab",
+      "entityName": "FIRST SOLAR, INC.",
+      "currentTickers": [
+        "FSLR"
+      ],
+      "currentExchanges": [
+        "Nasdaq"
+      ],
+      "exchange": "NASDAQ",
+      "exchangeText": "The NASDAQ Stock Market LLC Securities registered pursuant to Section 12(g) of the Act: None Indicate by check",
+      "coverNameEvidence": "ES EXCHANGE ACT OF 1934 For the fiscal year ended December 31, 2015 or [ ] TRANSITION REPORT PURSUANT TO SECTION 13 OR 15(d) OF THE SECURITIES EXCHANGE ACT OF 1934 For the transition period from to Commission file number: 001-33156 First Solar, Inc.",
+      "source": "https://data.sec.gov/submissions/CIK0001274494.json",
+      "coverFiling": {
+        "form": "10-K",
+        "accessionNumber": "0001274494-16-000067",
+        "filingDate": "2016-02-24",
+        "primaryDocument": "fslr10-k12x31x2015.htm",
+        "url": "https://www.sec.gov/Archives/edgar/data/1274494/000127449416000067/fslr10-k12x31x2015.htm"
+      }
+    },
+    {
+      "ticker": "INTU",
+      "cik": "896878",
+      "rosterName": "Intuit, Inc.",
+      "industry": "Technology",
+      "rank": 27,
+      "selectionHash": "86b6a153184335c4cc8b308431bc62c0fb10c8a964a3f24ace294339cf7b3f41",
+      "entityName": "INTUIT INC.",
+      "currentTickers": [
+        "INTU"
+      ],
+      "currentExchanges": [
+        "Nasdaq"
+      ],
+      "exchange": "NASDAQ",
+      "exchangeText": "NASDAQ Global Select Market Securities registered pursuant to Section 12(g) of the Act: None",
+      "coverNameEvidence": "rities Exchange Act of 1934 For the fiscal year ended July 31, 2015 &#32; OR o Transition report pursuant to Section 13 or 15(d) of the Securities Exchange Act of 1934 For the transition period from &#32;to Commission File Number 0-21180 INTUIT INC.",
+      "source": "https://data.sec.gov/submissions/CIK0000896878.json",
+      "coverFiling": {
+        "form": "10-K",
+        "accessionNumber": "0000896878-15-000116",
+        "filingDate": "2015-09-01",
+        "primaryDocument": "fy15q410-kdocument.htm",
+        "url": "https://www.sec.gov/Archives/edgar/data/896878/000089687815000116/fy15q410-kdocument.htm"
+      }
+    },
+    {
+      "ticker": "AKAM",
+      "cik": "1086222",
+      "rosterName": "Akamai Technologies, Inc.",
+      "industry": "Technology",
+      "rank": 28,
+      "selectionHash": "882f72afdd560e7d6a9ec0f94c52b6d2aef6474e614afbd29519da38feae130a",
+      "entityName": "AKAMAI TECHNOLOGIES INC",
+      "currentTickers": [
+        "AKAM"
+      ],
+      "currentExchanges": [
+        "Nasdaq"
+      ],
+      "exchange": "NASDAQ",
+      "exchangeText": "NASDAQ Global Select Market Securities registered pursuant to Section 12(g) of the Act: None Indicate by c",
+      "coverNameEvidence": "THE SECURITIES EXCHANGE ACT OF 1934 For the fiscal year ended December 31, 2015 &#32; or &#168; TRANSITION REPORT PURSUANT TO SECTION 13 OR 15(d) OF THE SECURITIES EXCHANGE ACT OF 1934 &#32; Commission file number: 0-27275 Akamai Technologies, Inc.",
+      "source": "https://data.sec.gov/submissions/CIK0001086222.json",
+      "coverFiling": {
+        "form": "10-K",
+        "accessionNumber": "0001086222-16-000245",
+        "filingDate": "2016-02-29",
+        "primaryDocument": "akam10k123115.htm",
+        "url": "https://www.sec.gov/Archives/edgar/data/1086222/000108622216000245/akam10k123115.htm"
+      }
+    }
+  ]
+}

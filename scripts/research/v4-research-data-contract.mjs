@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto'
 
 const HASH = /^[a-f0-9]{64}$/
+export const V4_RESEARCH_V3_POLICY_SHA256 = '5c2a3859dd7605cbdce1076d1ed58e1f362f61bfed41c859fcfca83458c9a91b'
 const DATE = /^\d{4}-\d{2}-\d{2}/
 const datePart = (value) => typeof value === 'string' && DATE.test(value) ? value.slice(0, 10) : null
 const validDate = (value) => {
@@ -37,6 +38,103 @@ function canonicalValue (value) {
 export function canonicalV4ResearchPanelHash (panel) {
   return createHash('sha256').update(JSON.stringify(canonicalValue(panel))).digest('hex')
 }
+
+export function canonicalV4ResearchSecurityIdentity (security) {
+  return {
+    cik: Number(security?.cik),
+    ticker: String(security?.ticker),
+    exchange: String(security?.exchange),
+    securityClass: String(security?.securityClass),
+    securityPath: String(security?.securityPath),
+    adrRatio: Number(security?.adrRatio),
+  }
+}
+
+export function v4ResearchSecurityIdentityHash (security) {
+  return createHash('sha256').update(JSON.stringify(canonicalV4ResearchSecurityIdentity(security))).digest('hex')
+}
+
+const INPUT_ROLES = Object.freeze({
+  'net-income': 'USD',
+  'earnings-per-share': 'USD/share',
+  'weighted-shares': 'shares',
+  'ending-shares': 'shares',
+  'book-value': 'USD',
+  goodwill: 'USD',
+  intangibles: 'USD',
+  'opening-book-value': 'USD',
+  'operating-cash-flow': 'USD',
+  'capital-expenditure': 'USD',
+  depreciation: 'USD',
+  'share-based-compensation': 'USD',
+  'nonoperating-gain': 'USD',
+  revenue: 'USD',
+  'operating-income': 'USD',
+  'dividends-per-share': 'USD/share',
+})
+const DURATION_ROLES = new Set(['net-income', 'earnings-per-share', 'weighted-shares', 'operating-cash-flow', 'capital-expenditure', 'depreciation', 'share-based-compensation', 'nonoperating-gain', 'revenue', 'operating-income', 'dividends-per-share'])
+const ROW_ROLES = Object.freeze({
+  epsSeries: ['net-income', 'earnings-per-share', 'weighted-shares', 'ending-shares'],
+  baseYears: ['net-income', 'opening-book-value', 'operating-cash-flow', 'capital-expenditure', 'ending-shares', 'depreciation', 'share-based-compensation', 'nonoperating-gain', 'operating-income', 'dividends-per-share', 'book-value', 'goodwill', 'intangibles'],
+  revenueChecks: ['revenue', 'ending-shares'],
+  observations: ['operating-cash-flow', 'capital-expenditure', 'ending-shares'],
+  epsObservations: ['earnings-per-share', 'ending-shares'],
+  outcomeAudit: ['earnings-per-share', 'ending-shares', 'operating-cash-flow', 'capital-expenditure'],
+})
+
+function validateInputEvidence (issues, row, rowPath, requiredRoles) {
+  if (!Array.isArray(row?.inputEvidence)) {
+    issue(issues, 'V4_RESEARCH_DATA_LINEAGE_MISSING', `${rowPath}.inputEvidence`, 'Per-input role, units, period and first-availability evidence are required')
+    return
+  }
+  const byRole = new Map()
+  for (const [index, input] of row.inputEvidence.entries()) {
+    const path = `${rowPath}.inputEvidence[${index}]`
+    const role = input?.inputRole
+    if (!Object.hasOwn(INPUT_ROLES, role) || byRole.has(role)) {
+      issue(issues, 'V4_RESEARCH_INPUT_MISSING', `${path}.inputRole`, 'Every input requires one registered, unique role')
+      continue
+    }
+    byRole.set(role, input)
+    if (input.rawUnit !== INPUT_ROLES[role] || input.targetUnit !== INPUT_ROLES[role] || input.shareBasis !== 'decision-date-common-share' || !['reported', 'derived', 'missing'].includes(input.status)) {
+      issue(issues, 'V4_RESEARCH_UNIT_UNRECONCILED', path, 'Input raw and target units and share basis must be explicit')
+    }
+    if (input.status === 'missing') {
+      if (input.value !== null || input.rawValue !== null || input.targetValue !== null || input.source !== null || input.acceptedAt !== null || input.effectiveAt !== null) issue(issues, 'V4_RESEARCH_DATA_LINEAGE_MISSING', path, 'Missing inputs must not invent values or availability')
+      continue
+    }
+    if (!text(input.source) || !validDate(input.acceptedAt) || !validDate(input.effectiveAt) || !Number.isFinite(Number(input.value)) || !Number.isFinite(Number(input.targetValue)) || !validDate(input.periodEnd)) {
+      issue(issues, 'V4_RESEARCH_DATA_LINEAGE_MISSING', path, 'Reported input value, source, period and first availability are required')
+      continue
+    }
+    if (validDate(row?.availableAt) && datePart(input.acceptedAt) > datePart(row.availableAt)) issue(issues, 'V4_RESEARCH_FACT_NOT_PIT', `${path}.acceptedAt`, 'Input first availability follows row availability')
+    if (validDate(row?.effectiveAt) && datePart(input.effectiveAt) > datePart(row.effectiveAt)) issue(issues, 'V4_RESEARCH_FACT_NOT_PIT', `${path}.effectiveAt`, 'Input became effective after the row decision')
+    // 52/53-week filers can restate the same year-end with a shifted start date.
+    if (DURATION_ROLES.has(role) && (!validDate(input.periodStart) || !validDate(row?.periodStart) || Math.abs(calendarDays(input.periodStart, row.periodStart)) > 7 || datePart(input.periodEnd) !== datePart(row?.periodEnd))) {
+      issue(issues, 'V4_RESEARCH_INPUT_MISSING', path, 'Duration input must match the row reporting period')
+    }
+    if (role === 'opening-book-value' && validDate(row?.periodStart) && (!validDate(input.periodEnd) || !(calendarDays(row.periodStart, input.periodEnd) >= 1 && calendarDays(row.periodStart, input.periodEnd) <= 45))) {
+      issue(issues, 'V4_RESEARCH_INPUT_MISSING', path, 'Opening book value must precede the income period by one to forty-five days')
+    }
+    if (role === 'ending-shares' && validDate(row?.periodEnd) && (datePart(input.periodEnd) < datePart(row.periodEnd) || calendarDays(input.periodEnd, row.periodEnd) > 100)) {
+      issue(issues, 'V4_RESEARCH_INPUT_MISSING', path, 'Ending shares must be the near-period cover share count')
+    }
+  }
+  for (const role of requiredRoles) {
+    if (!byRole.has(role)) issue(issues, 'V4_RESEARCH_INPUT_MISSING', `${rowPath}.inputEvidence`, `Required input role ${role} is missing`)
+  }
+  const accepted = row.inputEvidence.map((input) => datePart(input?.acceptedAt)).filter(Boolean).sort()
+  if (accepted.length && datePart(row?.availableAt) !== accepted.at(-1)) issue(issues, 'V4_RESEARCH_DATA_LINEAGE_MISSING', `${rowPath}.availableAt`, 'Row availability must be the latest first availability of every used input')
+  const values = { income: 'net-income', ocf: 'operating-cash-flow', capex: 'capital-expenditure', depreciation: 'depreciation', sbc: 'share-based-compensation', nonoperatingGain: 'nonoperating-gain', revenue: 'revenue', operatingIncome: 'operating-income', openingEquity: 'opening-book-value', equity: 'book-value', dividendsPerShare: 'dividends-per-share', shares: 'ending-shares', eps: 'earnings-per-share', val: 'earnings-per-share' }
+  for (const [field, role] of Object.entries(values)) {
+    if (!Object.hasOwn(row, field) || row[field] == null) continue
+    const input = byRole.get(role)
+    const expected = input?.targetValue ?? input?.value
+    if (!finiteNumber(expected) || Number(row[field]) !== Number(expected)) issue(issues, 'V4_RESEARCH_UNIT_UNRECONCILED', `${rowPath}.${field}`, `${field} does not match its reconciled ${role} input`)
+  }
+}
+
+const finiteNumber = (value) => value !== null && value !== undefined && value !== '' && Number.isFinite(Number(value))
 
 export function validateV4ResearchUniverse (universe, { asOf } = {}) {
   const issues = []
@@ -83,7 +181,7 @@ export function validateV4ResearchUniverse (universe, { asOf } = {}) {
       if (security?.endDate != null) {
         if (!validDate(security.endDate)) issue(issues, 'V4_RESEARCH_INPUT_MISSING', `${path}.endDate`, 'Invalid security end date')
         else if (validDate(security.startDate) && datePart(security.endDate) < datePart(security.startDate)) issue(issues, 'V4_RESEARCH_INPUT_MISSING', `${path}.endDate`, 'Security end date precedes membership observation')
-        else if (validDate(effectiveAsOf) && datePart(security.endDate) < datePart(effectiveAsOf)) issue(issues, 'V4_RESEARCH_PIT_UNIVERSE_MISSING', `${path}.endDate`, 'Security was already delisted at the entry date')
+        else if (validDate(effectiveAsOf) && datePart(security.endDate) < datePart(effectiveAsOf) && security.lifecycle?.status !== 'merger-delisted') issue(issues, 'V4_RESEARCH_PIT_UNIVERSE_MISSING', `${path}.endDate`, 'Security was already delisted at the entry date')
       }
     }
     const expected = canonicalV4ResearchUniverseHash(universe.securities)
@@ -111,7 +209,7 @@ function validateDecisionLineage (issues, row, rowPath, decisionAt) {
   }
 }
 
-function validateRowSet (issues, rows, path, { asOf, entryDate, entryYear, outcome, postDecisionOnly = false }) {
+function validateRowSet (issues, rows, path, { asOf, entryDate, entryYear, outcome, postDecisionOnly = false, requiredRoles = [] }) {
   if (!Array.isArray(rows)) {
     issue(issues, 'V4_RESEARCH_INPUT_MISSING', path, 'Row array is required')
     return
@@ -123,16 +221,18 @@ function validateRowSet (issues, rows, path, { asOf, entryDate, entryYear, outco
     if (!validDate(row?.availableAt)) issue(issues, 'V4_RESEARCH_DATA_LINEAGE_MISSING', `${rowPath}.availableAt`, 'Fact availability timestamp is required')
     else if (!outcome && validDate(asOf) && datePart(row.availableAt) > datePart(asOf)) issue(issues, 'V4_RESEARCH_FACT_NOT_PIT', `${rowPath}.availableAt`, 'Input fact was not available at entry')
     if (!outcome) validateDecisionLineage(issues, row, rowPath, row?.decisionAt)
-    if (row?.unitReconciled !== undefined && (
-      ![true, false].includes(row.unitReconciled)
+    if (row?.unitReconciled !== true && row?.unitReconciled !== false
       || !Array.isArray(row.unitReasons)
       || row.unitReconciled && row.unitReasons.length
       || !row.unitReconciled && !row.unitReasons.includes('V4_RESEARCH_UNIT_UNRECONCILED')
+      || row.unitAudit?.currency !== 'USD'
       || row.unitAudit?.targetBasis !== 'decision-date-common-share'
-      || !['eps', 'weightedShares', 'endingShares'].every((field) => row.unitAudit?.[field]?.rawUnit)
-    )) {
+      || row.unitAudit?.eps?.rawUnit !== 'USD/shares' || row.unitAudit?.eps?.targetUnit !== 'USD/share'
+      || row.unitAudit?.weightedShares?.rawUnit !== 'shares' || row.unitAudit?.weightedShares?.targetUnit !== 'shares'
+      || row.unitAudit?.endingShares?.rawUnit !== 'shares' || row.unitAudit?.endingShares?.targetUnit !== 'shares') {
       issue(issues, 'V4_RESEARCH_UNIT_UNRECONCILED', `${rowPath}.unitAudit`, 'Unit reconciliation must be explicit and retain registered refusal reasons')
     }
+    validateInputEvidence(issues, row, rowPath, requiredRoles)
     if (!validDate(row?.periodEnd) && !outcome) issue(issues, 'V4_RESEARCH_DATA_LINEAGE_MISSING', `${rowPath}.periodEnd`, 'Fact period end is required')
     if (outcome && path.endsWith('.observations') && !validDate(row?.periodStart)) issue(issues, 'V4_RESEARCH_DATA_LINEAGE_MISSING', `${rowPath}.periodStart`, 'Outcome period start is required for first-stub cash proration')
     if (validDate(row?.periodStart) && validDate(row?.periodEnd) && datePart(row.periodStart) > datePart(row.periodEnd)) issue(issues, 'V4_RESEARCH_INPUT_MISSING', `${rowPath}.periodStart`, 'Fact period start follows period end')
@@ -143,7 +243,7 @@ function validateRowSet (issues, rows, path, { asOf, entryDate, entryYear, outco
       issue(issues, 'V4_RESEARCH_FACT_NOT_PIT', `${rowPath}.availableAt`, 'Post-entry outcome must become available after entry')
     }
     if (outcome && postDecisionOnly && validDate(row?.periodEnd) && validDate(entryDate) && datePart(row.periodEnd) <= datePart(entryDate)) {
-      issue(issues, 'V4_RESEARCH_FACT_NOT_PIT', `${rowPath}.periodEnd`, 'Fixed-decision outcome must end after the decision date')
+      issue(issues, 'V4_RESEARCH_FACT_NOT_PIT', `${rowPath}.periodEnd`, 'Fixed-decision outcome must end after the actual entry date')
     }
     if (!outcome && validDate(row?.periodEnd) && validDate(asOf) && datePart(row.periodEnd) > datePart(asOf)) {
       issue(issues, 'V4_RESEARCH_FACT_NOT_PIT', `${rowPath}.periodEnd`, 'Input period ends after entry')
@@ -160,7 +260,11 @@ function validateV3Forecasts (issues, forecasts, path, asOf) {
     const rowPath = `${path}[${index}]`
     validateDecisionLineage(issues, row, rowPath, row?.decisionAt)
     if (validDate(row?.decisionAt) && validDate(asOf) && datePart(row.decisionAt) > datePart(asOf)) issue(issues, 'V4_RESEARCH_FACT_NOT_PIT', `${rowPath}.decisionAt`, 'v3 replay decision follows panel entry')
-    if (row?.policyVersion !== 'v3' || !HASH.test(row?.marketInputsSha256 ?? '')) issue(issues, 'V4_RESEARCH_DATA_LINEAGE_MISSING', `${rowPath}.policyVersion`, 'The official baseline must replay policy v3 with frozen market-input lineage')
+    if (row?.policyVersion !== 'v3' || row?.policySha256 !== V4_RESEARCH_V3_POLICY_SHA256 || !HASH.test(row?.marketInputsSha256 ?? '')) issue(issues, 'V4_RESEARCH_DATA_LINEAGE_MISSING', `${rowPath}.policyVersion`, 'The official baseline must replay the pinned policy v3 implementation and frozen market-input lineage')
+    if (row?.valueUnit !== 'USD/ordinary-share' || row?.financialCurrency !== 'USD' || row?.shareBasis !== 'decision-date-common-share') issue(issues, 'V4_RESEARCH_QUOTE_UNIT_UNRECONCILED', rowPath, 'Fair value currency, per-share unit and share basis are required')
+    if (row?.status === 'ok' && (row?.kernel?.baseUnit !== 'USD/ordinary-share' || row?.kernel?.growthUnit !== 'percent-per-year' || row?.kernel?.discountRateUnit !== 'percent-per-year' || row?.kernel?.terminalGrowthRateUnit !== 'percent-per-year')) {
+      issue(issues, 'V4_RESEARCH_QUOTE_UNIT_UNRECONCILED', `${rowPath}.kernel`, 'Frozen kernel base and rate units must be explicit')
+    }
     if (!['ok', 'refused'].includes(row?.status)) {
       issue(issues, 'V4_RESEARCH_INPUT_MISSING', `${rowPath}.status`, 'Known v3 publication status is required')
     } else if (row.status === 'ok') {
@@ -168,6 +272,10 @@ function validateV3Forecasts (issues, forecasts, path, asOf) {
     } else if (row.value !== null || row.band !== null || row.cashProxy !== null || !Array.isArray(row.reasons) || !row.reasons.length) {
       issue(issues, 'V4_RESEARCH_INPUT_MISSING', rowPath, 'Refused v3 replay must not publish numeric fair value, band or paired cash forecast')
     }
+    if (!Number.isInteger(Number(row?.cik)) || !text(row?.ticker) || !text(row?.exchange) || !HASH.test(row?.securityIdentitySha256 ?? '') || row?.securityIdentitySha256 !== v4ResearchSecurityIdentityHash(row)) {
+      issue(issues, 'V4_RESEARCH_DATA_LINEAGE_MISSING', rowPath, 'Replay must retain the immutable issuer and security identity')
+    }
+    if (row?.entryAt !== (row?.quote?.asOf ?? null)) issue(issues, 'V4_RESEARCH_DATA_LINEAGE_MISSING', `${rowPath}.entryAt`, 'Actual entry date must equal the selected quote session, or be null when no quote exists')
     const quote = row?.quote
     if (quote != null) {
       const mode = row.quoteSelectionMode ?? quote.selectionMode
@@ -177,6 +285,8 @@ function validateV3Forecasts (issues, forecasts, path, asOf) {
         ? validDate(quote.asOf) && validDate(row?.decisionAt) && datePart(quote.asOf) <= datePart(row.decisionAt)
         : mode === 'on-or-after-effective' && validDate(quote.asOf) && datePart(quote.asOf) >= datePart(effectiveDate)
       if (!text(quote.source) || !text(quote.sourceUrl) || quote.currency !== 'USD' || quote.adjustment !== 'none' || quote.interval !== 'daily'
+        || quote.cik !== row?.cik || quote.ticker !== row?.ticker || quote.exchange !== row?.exchange
+        || quote.securityIdentitySha256 !== row?.securityIdentitySha256 || quote.security?.identitySha256 !== row?.securityIdentitySha256
         || !HASH.test(quote.seriesSha256 ?? '') || !(Number(quote.price) > 0) || !validDate(quote.asOf) || quote.decisionAt !== row?.decisionAt
         || !validDate(quote.effectiveDate) || !['prior-close', 'on-or-after-effective'].includes(quote.selectionMode) || mode !== quote.selectionMode
         || !validDate(quote.nextTradingDay) || datePart(quote.nextTradingDay) <= datePart(quote.asOf)
@@ -207,44 +317,62 @@ export function validateV4ResearchPanel (panel, { asOf } = {}) {
   else issues.push(...universe.issues.map((row) => ({ ...row, path: row.path.replace(/^universe/, 'panel.universe') })))
   if (panel.universeHash !== panel.universe?.universeHash) issue(issues, 'V4_RESEARCH_DATA_LINEAGE_MISSING', 'panel.universeHash', 'Panel must reference the frozen universe hash')
   if (!Array.isArray(panel.companies) || !panel.companies.length) issue(issues, 'V4_RESEARCH_INPUT_MISSING', 'panel.companies', 'At least one company is required')
-  const universeCiks = new Set((panel.universe?.securities ?? []).map((row) => Number(row.cik)))
+  const universeSecurities = new Map((panel.universe?.securities ?? []).map((row) => [Number(row.cik), row]))
   const companyCiks = new Set()
   for (const [companyIndex, company] of (panel.companies ?? []).entries()) {
     const path = `panel.companies[${companyIndex}]`
     const cik = Number(company?.cik)
-    if (!universeCiks.has(cik)) issue(issues, 'V4_RESEARCH_PIT_UNIVERSE_MISSING', `${path}.cik`, 'Company is absent from the frozen universe')
+    const frozenSecurity = universeSecurities.get(cik)
+    if (!frozenSecurity) issue(issues, 'V4_RESEARCH_PIT_UNIVERSE_MISSING', `${path}.cik`, 'Company is absent from the frozen universe')
+    else if (frozenSecurity.ticker !== company?.ticker || frozenSecurity.exchange !== company?.exchange) {
+      issue(issues, 'V4_RESEARCH_DATA_LINEAGE_MISSING', path, 'Company ticker and exchange must match the frozen security identity')
+    }
     if (companyCiks.has(cik)) issue(issues, 'V4_RESEARCH_INPUT_MISSING', `${path}.cik`, 'Duplicate company CIK')
     companyCiks.add(cik)
-    if (!text(company?.ticker) || !text(company?.industry)) issue(issues, 'V4_RESEARCH_INPUT_MISSING', path, 'Ticker and industry are required')
-    if (!validDate(company?.entryDate)) issue(issues, 'V4_RESEARCH_INPUT_MISSING', `${path}.entryDate`, 'Explicit entry date is required')
-    else if (validDate(effectiveAsOf) && datePart(company.entryDate) > datePart(effectiveAsOf)) issue(issues, 'V4_RESEARCH_FACT_NOT_PIT', `${path}.entryDate`, 'Entry date follows panel asOf')
+    if (!text(company?.ticker) || !text(company?.exchange) || !text(company?.industry)) issue(issues, 'V4_RESEARCH_INPUT_MISSING', path, 'Ticker, exchange and industry are required')
+    const hasEntryAt = validDate(company?.entryAt)
+    if (hasEntryAt ? datePart(company.entryDate) !== datePart(company.entryAt) : company.entryDate !== null) issue(issues, 'V4_RESEARCH_INPUT_MISSING', `${path}.entryDate`, 'Entry date must equal the actual quote session, or be null when no quote exists')
+    const latestForecast = company?.v3Forecasts?.at(-1) ?? null
+    if (company?.entryAt !== (latestForecast?.entryAt ?? null)) issue(issues, 'V4_RESEARCH_DATA_LINEAGE_MISSING', `${path}.entryAt`, 'Company actual entry date must match the latest replay quote session')
     if (!Number.isInteger(Number(company?.entryYear))) issue(issues, 'V4_RESEARCH_INPUT_MISSING', `${path}.entryYear`, 'Entry year is required')
     if (!['eligible', 'excluded', 'refused'].includes(company?.status)) issue(issues, 'V4_RESEARCH_INPUT_MISSING', `${path}.status`, 'Known company status is required')
     if (company?.status !== 'eligible' && (!Array.isArray(company.reasons) || !company.reasons.length)) issue(issues, 'V4_RESEARCH_INPUT_MISSING', `${path}.reasons`, 'Excluded and refused companies require reasons')
     if (!HASH.test(company?.factsSha256 ?? '')) issue(issues, 'V4_RESEARCH_DATA_LINEAGE_MISSING', `${path}.factsSha256`, 'Source facts hash is required')
     const security = company?.quoteSecurity
-    if (!['ordinary-common', 'adr'].includes(security?.securityPath) || security.quoteCurrency !== 'USD' || security.financialCurrency !== 'USD'
+    if (!['ordinary-common', 'adr'].includes(security?.securityPath) || security.securityClass !== 'common-stock' || security.quoteCurrency !== 'USD' || security.financialCurrency !== 'USD'
+      || security.cik !== cik || security.ticker !== company?.ticker || security.exchange !== company?.exchange
+      || security.identitySha256 !== v4ResearchSecurityIdentityHash(security)
       || !(Number(security.adrRatio) > 0) || security.securityPath === 'ordinary-common' && security.adrRatio !== 1 || !Array.isArray(security.spinOffs)) {
-      issue(issues, 'V4_RESEARCH_QUOTE_UNIT_UNRECONCILED', `${path}.quoteSecurity`, 'Quote currency, security path, ADR ratio and spin-off inventory are required')
+      issue(issues, 'V4_RESEARCH_QUOTE_UNIT_UNRECONCILED', `${path}.quoteSecurity`, 'Immutable issuer/security identity, quote currency, security path, ADR ratio and spin-off inventory are required')
+    }
+    for (const forecast of company?.v3Forecasts ?? []) {
+      if (forecast.cik !== cik || forecast.ticker !== company.ticker || forecast.exchange !== company.exchange || forecast.securityIdentitySha256 !== security?.identitySha256) {
+        issue(issues, 'V4_RESEARCH_DATA_LINEAGE_MISSING', `${path}.v3Forecasts`, 'Every replay row must use the company security identity')
+      }
     }
     const lineage = company.lineage
     if (!lineage || lineage.sourceFactsSha256 !== company.factsSha256 || !Array.isArray(lineage.transformations) || !lineage.transformations.length) {
       issue(issues, 'V4_RESEARCH_DATA_LINEAGE_MISSING', `${path}.lineage`, 'Complete source-to-panel lineage is required')
     }
     if (company?.status === 'eligible' && (!(Number(company?.entryShares) > 0) || !text(company?.entrySharesSource) || !validDate(company?.entrySharesAvailableAt)
+      || company.entrySharesUnit !== 'shares' || company.entrySharesBasis !== 'decision-date-common-share'
       || validDate(company?.decisionAt) && datePart(company.entrySharesAvailableAt) > datePart(company.decisionAt))) {
-      issue(issues, 'V4_RESEARCH_DATA_LINEAGE_MISSING', `${path}.entryShares`, 'Eligible companies require fixed entry shares and their PIT source')
+      issue(issues, 'V4_RESEARCH_DATA_LINEAGE_MISSING', `${path}.entryShares`, 'Eligible companies require fixed entry shares, explicit units/share basis and their PIT source')
     }
     if (!['resolved', 'unresolved', 'insufficient-evidence'].includes(company?.corporateActionAttribution?.status)) {
       issue(issues, 'V4_RESEARCH_DATA_LINEAGE_MISSING', `${path}.corporateActionAttribution`, 'Entry-claim corporate-action attribution status is required')
     }
-    validateRowSet(issues, company.epsSeries, `${path}.epsSeries`, { asOf: effectiveAsOf, outcome: false })
-    validateRowSet(issues, company.baseYears, `${path}.baseYears`, { asOf: effectiveAsOf, outcome: false })
-    validateRowSet(issues, company.revenueChecks, `${path}.revenueChecks`, { asOf: effectiveAsOf, outcome: false })
-    const postDecisionOnly = company.split === 'final-holdout' && validDate(company.decisionAt)
-    validateRowSet(issues, company.observations, `${path}.observations`, { asOf: effectiveAsOf, entryDate: company.decisionAt ?? company.entryDate, entryYear: company.entryYear, outcome: true, postDecisionOnly })
-    validateRowSet(issues, company.epsObservations, `${path}.epsObservations`, { asOf: effectiveAsOf, entryDate: company.decisionAt ?? company.entryDate, entryYear: company.entryYear, outcome: true, postDecisionOnly })
-    validateRowSet(issues, company.outcomeAudit, `${path}.outcomeAudit`, { asOf: effectiveAsOf, entryDate: company.decisionAt ?? company.entryDate, entryYear: company.entryYear, outcome: true, postDecisionOnly })
+    validateRowSet(issues, company.epsSeries, `${path}.epsSeries`, { asOf: effectiveAsOf, outcome: false, requiredRoles: ROW_ROLES.epsSeries })
+    validateRowSet(issues, company.baseYears, `${path}.baseYears`, { asOf: effectiveAsOf, outcome: false, requiredRoles: ROW_ROLES.baseYears })
+    validateRowSet(issues, company.revenueChecks, `${path}.revenueChecks`, { asOf: effectiveAsOf, outcome: false, requiredRoles: ROW_ROLES.revenueChecks })
+    const postDecisionOnly = ['final-holdout', 'diagnostic'].includes(company.split) && validDate(company.decisionAt)
+    const outcomeEntryAt = company.entryAt
+    for (const field of ['observations', 'epsObservations', 'outcomeAudit']) {
+      if (!hasEntryAt && company[field]?.length) issue(issues, 'V4_RESEARCH_FACT_NOT_PIT', `${path}.${field}`, 'Outcomes require an actual quote entry date; decision dates must not substitute for missing quotes')
+    }
+    validateRowSet(issues, company.observations, `${path}.observations`, { asOf: effectiveAsOf, entryDate: outcomeEntryAt, entryYear: company.entryYear, outcome: true, postDecisionOnly, requiredRoles: ROW_ROLES.observations })
+    validateRowSet(issues, company.epsObservations, `${path}.epsObservations`, { asOf: effectiveAsOf, entryDate: outcomeEntryAt, entryYear: company.entryYear, outcome: true, postDecisionOnly, requiredRoles: ROW_ROLES.epsObservations })
+    validateRowSet(issues, company.outcomeAudit, `${path}.outcomeAudit`, { asOf: effectiveAsOf, entryDate: outcomeEntryAt, entryYear: company.entryYear, outcome: true, postDecisionOnly, requiredRoles: ROW_ROLES.outcomeAudit })
     validateV3Forecasts(issues, company.v3Forecasts, `${path}.v3Forecasts`, effectiveAsOf)
   }
   const reasons = [...new Set(issues.map((row) => row.code))].sort()

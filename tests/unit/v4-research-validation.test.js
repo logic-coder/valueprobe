@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { canonicalV4ResearchPanelHash, canonicalV4ResearchUniverseHash, validateV4ResearchPanel } from '../../scripts/research/v4-research-data-contract.mjs'
+import { canonicalV4ResearchPanelHash, canonicalV4ResearchUniverseHash, validateV4ResearchPanel, V4_RESEARCH_V3_POLICY_SHA256, v4ResearchSecurityIdentityHash } from '../../scripts/research/v4-research-data-contract.mjs'
 import { v4ResearchProtocolHash, V4_RESEARCH_PROTOCOL } from '../../scripts/research/v4-research-protocol.mjs'
 import {
   buildV4ResearchTrainingRows, buildV4ResearchValidation, clusterBootstrapMeanLowerBound,
@@ -17,26 +17,105 @@ const universe = {
   includesDelistings: true, delistingCoverage: { reviewed: true, source: 'synthetic' },
   pointInTimeMembershipEvidence: { source: 'synthetic', snapshotAt: asOf, availableAt: asOf, hash: 'a'.repeat(64) }, securities,
 }
-const fact = (fy, availableAt) => ({ fy, val: 2, periodStart: `${fy}-01-01`, periodEnd: `${fy}-12-31`, availableAt, decisionAt: '2015-02-01', membershipEvidence, source: 'synthetic' })
-const base = (fy) => ({
+const roleValues = {
+  'net-income': 'income', 'earnings-per-share': 'eps', 'weighted-shares': 'weightedShares', 'ending-shares': 'shares',
+  'book-value': 'equity', goodwill: 'goodwill', intangibles: 'intangibles', 'opening-book-value': 'openingEquity',
+  'operating-cash-flow': 'ocf', 'capital-expenditure': 'capex', depreciation: 'depreciation',
+  'share-based-compensation': 'sbc', 'nonoperating-gain': 'nonoperatingGain', revenue: 'revenue',
+  'operating-income': 'operatingIncome', 'dividends-per-share': 'dividendsPerShare',
+}
+const roleUnits = { 'earnings-per-share': 'USD/share', 'dividends-per-share': 'USD/share', 'weighted-shares': 'shares', 'ending-shares': 'shares' }
+const requiredRoles = {
+  epsSeries: ['net-income', 'earnings-per-share', 'weighted-shares', 'ending-shares'],
+  baseYears: ['net-income', 'earnings-per-share', 'opening-book-value', 'operating-cash-flow', 'capital-expenditure', 'ending-shares', 'depreciation', 'share-based-compensation', 'nonoperating-gain', 'operating-income', 'dividends-per-share', 'book-value', 'goodwill', 'intangibles'],
+  revenueChecks: ['revenue', 'ending-shares', 'earnings-per-share'], observations: ['operating-cash-flow', 'capital-expenditure', 'ending-shares'],
+  epsObservations: ['earnings-per-share', 'ending-shares'], outcomeAudit: ['earnings-per-share', 'ending-shares', 'operating-cash-flow', 'capital-expenditure'],
+}
+function attachInputEvidence (row, roleSet, values = {}) {
+  row.unitReconciled = true
+  row.unitReasons = []
+  row.unitAudit = {
+    currency: 'USD', targetBasis: 'decision-date-common-share',
+    eps: { rawUnit: 'USD/shares', targetUnit: 'USD/share', reconciled: true, value: row.eps ?? row.val ?? null },
+    weightedShares: { rawUnit: 'shares', targetUnit: 'shares', reconciled: true, value: row.weightedShares ?? null },
+    endingShares: { rawUnit: 'shares', targetUnit: 'shares', reconciled: true, value: row.shares ?? null },
+  }
+  const sourceValues = { ...Object.fromEntries(Object.entries(roleValues).map(([role, field]) => [role, row[field]])), 'earnings-per-share': row.eps ?? row.val, ...values }
+  row.inputEvidence = requiredRoles[roleSet].map((role) => {
+    const value = sourceValues[role] ?? null
+    const targetUnit = roleUnits[role] ?? 'USD'
+    return {
+      inputRole: role, status: value === null ? 'missing' : 'reported', rawUnit: targetUnit, targetUnit,
+      shareBasis: 'decision-date-common-share', rawValue: value, value, targetValue: value,
+      source: value === null ? null : 'synthetic', periodStart: row.periodStart,
+      periodEnd: role === 'opening-book-value' ? `${Number(row.fy) - 1}-12-31` : row.periodEnd,
+      acceptedAt: value === null ? null : row.availableAt, effectiveAt: value === null ? null : row.availableAt,
+      availabilityReasons: value === null ? ['V4_RESEARCH_FACT_MISSING'] : [],
+    }
+  })
+  return row
+}
+const fact = (fy, availableAt, roleSet = 'epsSeries', values = {}) => attachInputEvidence({ fy, val: 2, periodStart: `${fy}-01-01`, periodEnd: `${fy}-12-31`, availableAt, decisionAt: '2015-02-01', membershipEvidence, source: 'synthetic' }, roleSet, { 'net-income': 20, 'weighted-shares': 10, 'ending-shares': 10, ...values })
+const base = (fy) => attachInputEvidence({
   ...fact(fy, `${fy + 1}-02-01`), ocf: 100 + (fy - 2011) * 20, capex: 20, shares: 10,
   depreciation: 10, sbc: 1, operatingIncome: 50, income: 20, openingEquity: 100,
-})
-const observation = (fy) => ({ fy, periodStart: `${fy}-01-01`, periodEnd: `${fy}-12-31`, ocf: 100 + (fy - 2011) * 20, capex: 20, shares: 10, availableAt: `${fy + 1}-02-01`, source: 'synthetic' })
-const forecast = (fy, value) => ({ fy, decisionAt: `${fy + 1}-02-01`, membershipEvidence, policyVersion: 'v3', status: 'ok', value, band: { low: value - 1, high: value + 1 }, cashProxy: value, cashProxyMethod: 'v3-eps-base-times-one-plus-growth', marketInputsSha256: 'a'.repeat(64), reasons: [], warnings: [], price: null, quote: null, marginOfSafety: null, marginAssessable: false, rate: null })
+}, 'baseYears')
+const observation = (fy) => attachInputEvidence({ fy, periodStart: `${fy}-01-01`, periodEnd: `${fy}-12-31`, ocf: 100 + (fy - 2011) * 20, capex: 20, shares: 10, availableAt: `${fy + 1}-02-01`, source: 'synthetic' }, 'observations')
+const shiftWeekday = (value, direction) => {
+  const shifted = new Date(`${value}T00:00:00Z`)
+  do shifted.setUTCDate(shifted.getUTCDate() + direction)
+  while ([0, 6].includes(shifted.getUTCDay()))
+  return shifted.toISOString().slice(0, 10)
+}
+const calendarDays = (left, right) => (Date.parse(left) - Date.parse(right)) / 86400000
+const forecast = (fy, value) => {
+  const decisionAt = `${fy + 1}-02-01`
+  const entryAt = shiftWeekday(decisionAt, -1)
+  return {
+    fy, decisionAt, entryAt, membershipEvidence, policyVersion: 'v3', policySha256: V4_RESEARCH_V3_POLICY_SHA256,
+    status: 'ok', value, band: { low: value - 1, high: value + 1 }, cashProxy: value, cashProxyMethod: 'v3-eps-base-times-one-plus-growth',
+    marketInputsSha256: 'a'.repeat(64), reasons: [], warnings: [], price: 10,
+    quote: {
+      price: 10, decisionAt, effectiveDate: decisionAt, selectionMode: 'prior-close', asOf: entryAt,
+      nextTradingDay: shiftWeekday(entryAt, 1), quoteLagCalendarDays: calendarDays(decisionAt, entryAt), interval: 'daily',
+      seriesSha256: 'c'.repeat(64), currency: 'USD', adjustment: 'none', source: 'synthetic',
+      sourceUrl: 'https://example.test/fqt=0', unitAudit: { reconciled: true, price: 10, targetUnit: 'USD/ordinary-share' },
+    },
+    marginOfSafety: Math.round((value - 10) / 10 * 10000) / 100, marginAssessable: true, rate: null,
+    valueUnit: 'USD/ordinary-share', financialCurrency: 'USD', shareBasis: 'decision-date-common-share',
+    kernel: { base: value, growthPct: 5, discountRatePct: 10, terminalGrowthRatePct: 3, years: 10, yearsOfTerminalGrowth: 5, tangibleBook: null, baseUnit: 'USD/ordinary-share', growthUnit: 'percent-per-year', discountRateUnit: 'percent-per-year', terminalGrowthRateUnit: 'percent-per-year' },
+  }
+}
 const company = {
-  cik: 1, ticker: 'TEST', industry: 'Technology', entryDate: asOf, entryYear: 2015, status: 'eligible',
-  entryShares: 10, entrySharesSource: 'synthetic-10-k', entrySharesAvailableAt: '2015-02-01', corporateActionAttribution: { status: 'resolved' },
+  cik: 1, ticker: 'TEST', exchange: 'NYSE', industry: 'Technology', entryDate: '2015-01-30', decisionAt: '2015-02-01', entryAt: '2015-01-30', entryYear: 2015, status: 'eligible',
+  entryShares: 10, entrySharesUnit: 'shares', entrySharesBasis: 'decision-date-common-share', entrySharesSource: 'synthetic-10-k', entrySharesAvailableAt: '2015-02-01', corporateActionAttribution: { status: 'resolved' },
   factsSha256: 'b'.repeat(64), lineage: { sourceFactsSha256: 'b'.repeat(64), transformations: ['synthetic'] },
-  quoteSecurity: { securityPath: 'ordinary-common', quoteCurrency: 'USD', financialCurrency: 'USD', adrRatio: 1, spinOffs: [] },
+  quoteSecurity: { cik: 1, ticker: 'TEST', exchange: 'NYSE', securityClass: 'common-stock', securityPath: 'ordinary-common', quoteCurrency: 'USD', financialCurrency: 'USD', adrRatio: 1, spinOffs: [] },
   epsSeries: [2011, 2012, 2013, 2014].map((fy) => fact(fy, `${fy + 1}-02-01`)),
   baseYears: [2011, 2012, 2013, 2014].map(base),
-  revenueChecks: [2011, 2012, 2013, 2014].map((fy) => ({ ...fact(fy, `${fy + 1}-02-01`), revenue: 1000, shares: 10 })),
+  revenueChecks: [2011, 2012, 2013, 2014].map((fy) => attachInputEvidence({ ...fact(fy, `${fy + 1}-02-01`), revenue: 1000, shares: 10 }, 'revenueChecks')),
   observations: [2012, 2013, 2014, 2015].map(observation),
-  epsObservations: [2012, 2013, 2014, 2015].map((fy) => fact(fy, `${fy + 1}-02-01`)),
-  outcomeAudit: [2012, 2013, 2014, 2015].map((fy) => fact(fy, `${fy + 1}-02-01`)),
+  epsObservations: [2012, 2013, 2014, 2015].map((fy) => fact(fy, `${fy + 1}-02-01`, 'epsObservations')),
+  outcomeAudit: [2012, 2013, 2014, 2015].map((fy) => attachInputEvidence({ ...fact(fy, `${fy + 1}-02-01`), ocf: 100 + (fy - 2011) * 20, capex: 20, shares: 10 }, 'outcomeAudit')),
   v3Forecasts: [forecast(2013, 3), forecast(2014, 4)],
 }
+function bindCompanyIdentity (company) {
+  Object.assign(company.quoteSecurity, { cik: company.cik, ticker: company.ticker, exchange: company.exchange })
+  company.quoteSecurity.identitySha256 = v4ResearchSecurityIdentityHash(company.quoteSecurity)
+  for (const row of company.v3Forecasts ?? []) {
+    Object.assign(row, {
+      cik: company.cik, ticker: company.ticker, exchange: company.exchange, securityClass: company.quoteSecurity.securityClass,
+      securityPath: company.quoteSecurity.securityPath, adrRatio: company.quoteSecurity.adrRatio,
+      securityIdentitySha256: company.quoteSecurity.identitySha256,
+    })
+    if (row.quote) Object.assign(row.quote, {
+      cik: company.cik, ticker: company.ticker, exchange: company.exchange,
+      securityIdentitySha256: company.quoteSecurity.identitySha256, security: structuredClone(company.quoteSecurity),
+    })
+  }
+}
+company.quoteSecurity.identitySha256 = v4ResearchSecurityIdentityHash(company.quoteSecurity)
+bindCompanyIdentity(company)
 const panel = { asOf, universeHash, universe, companies: [company] }
 
 const riskBudget = {
@@ -55,11 +134,21 @@ reviewProtocol.split.finalHoldout.sealed = true
 describe('v4 research panel adapter and walk-forward validation', () => {
   it('builds per-share next-year cash targets from point-in-time annual rows', () => {
     const result = buildV4ResearchTrainingRows(panel)
+    expect(validateV4ResearchPanel(panel)).toMatchObject({ valid: true, issues: [] })
     expect(result.skipped).toEqual([])
     expect(result.rows).toHaveLength(2)
-    expect(result.rows[0]).toMatchObject({ earnings: 2, cash: 10, actual: 14, targetFy: 2014, v3: 3, v3FairValue: 3, decisionAt: '2014-02-01', marginAssessable: false })
-    expect(result.rows[1]).toMatchObject({ earnings: 2, cash: 12, actual: 16, targetFy: 2015, v3: 4, v3FairValue: 4, decisionAt: '2015-02-01', marginAssessable: false })
-    expect(result.coverage).toMatchObject({ forecasts: 2, published: 2, publicationRate: 1, pairedCashRows: 2, refused: 0, quoteMissing: 2, cashRowsWithoutQuote: 2, fallbacks: 2 })
+    expect(result.rows[0]).toMatchObject({ earnings: 2, cash: 10, actual: 14, targetFy: 2014, v3: 3, v3FairValue: 3, decisionAt: '2014-02-01', entryAt: '2014-01-31', marginAssessable: true })
+    expect(result.rows[1]).toMatchObject({ earnings: 2, cash: 12, actual: 16, targetFy: 2015, v3: 4, v3FairValue: 4, decisionAt: '2015-02-01', entryAt: '2015-01-30', marginAssessable: true })
+    expect(result.coverage).toMatchObject({ forecasts: 2, published: 2, publicationRate: 1, pairedCashRows: 2, refused: 0, quoteMissing: 0, cashRowsWithoutQuote: 0, fallbacks: 2 })
+  })
+
+  it('skips a historical training row when its own decision has no actual quote', () => {
+    const missing = structuredClone(panel)
+    Object.assign(missing.companies[0].v3Forecasts[0], { entryAt: null, quote: null, price: null, marginOfSafety: null, marginAssessable: false })
+    const result = buildV4ResearchTrainingRows(missing)
+    expect(result.rows).toHaveLength(1)
+    expect(result.rows[0].targetFy).toBe(2015)
+    expect(result.skipped).toContainEqual({ cik: 1, fy: 2013, reason: 'V4_RESEARCH_FACT_NOT_PIT' })
   })
 
   it('keeps v3 fair value separate from paired cash and retains refused forecasts', () => {
@@ -68,12 +157,25 @@ describe('v4 research panel adapter and walk-forward validation', () => {
     const result = buildV4ResearchTrainingRows(separated)
     expect(result.rows[0]).toMatchObject({ v3: 3, v3FairValue: 99 })
     const refused = structuredClone(panel)
-    Object.assign(refused.companies[0].v3Forecasts[0], { status: 'refused', value: null, band: null, cashProxy: null, reasons: ['NO_BASE'] })
+    Object.assign(refused.companies[0].v3Forecasts[0], { status: 'refused', value: null, band: null, cashProxy: null, marginOfSafety: null, marginAssessable: false, reasons: ['NO_BASE'] })
     const refusedResult = buildV4ResearchTrainingRows(refused)
     expect(refusedResult.rows).toHaveLength(2)
     expect(refusedResult.rows[0].v3).toBeNull()
     expect(refusedResult.coverage).toMatchObject({ published: 1, refused: 1, pairedCashRows: 1 })
     expect(refusedResult.coverage.refusals[0].reasons).toEqual(['NO_BASE'])
+  })
+
+  it('counts missing quotes for refused forecasts and bases refusal coverage on v3 status', () => {
+    const refused = structuredClone(panel)
+    Object.assign(refused.companies[0].v3Forecasts.at(-1), { status: 'refused', value: null, band: null, cashProxy: null, marginOfSafety: null, marginAssessable: false, entryAt: null, quote: null, price: null, reasons: ['NO_BASE'] })
+    Object.assign(refused.companies[0], { status: 'refused', reasons: ['NO_BASE'], entryAt: null, entryDate: null, observations: [], epsObservations: [], outcomeAudit: [] })
+    const training = buildV4ResearchTrainingRows(refused)
+    expect(training.coverage).toMatchObject({
+      forecasts: 2, published: 1, refused: 1, quoteMissing: 1, v3RefusalRate: 0.5,
+      publicationQuoteCounts: { publishedWithQuote: 1, publishedWithoutQuote: 0, refusedWithQuote: 0, refusedWithoutQuote: 1 },
+    })
+    const report = buildV4ResearchValidation(refused)
+    expect(report.promotionCoverage).toMatchObject({ basis: 'latest-v3-forecast-per-company', universeCount: 1, publishedCount: 0, refusedCount: 1, refusalRate: 1, quoteMissingCount: 1 })
   })
 
   it('summarizes only rows with a published v3 comparator', () => {
@@ -169,7 +271,9 @@ describe('v4 research panel adapter and walk-forward validation', () => {
     fixed.decisionAt = asOf
     fixed.entryShares = 10
     fixed.corporateActionAttribution = { status: 'resolved' }
-    fixed.v3Forecasts = [{ ...forecast(2014, 3), decisionAt: asOf, marginOfSafety: 25, marginAssessable: true }]
+    fixed.v3Forecasts = [{ ...forecast(2014, 3), decisionAt: asOf, entryAt: asOf, marginOfSafety: 25, marginAssessable: true }]
+    Object.assign(fixed, { entryAt: asOf, entryDate: asOf })
+    Object.assign(fixed.v3Forecasts[0].quote, { decisionAt: asOf, effectiveDate: asOf, asOf, nextTradingDay: shiftWeekday(asOf, 1), quoteLagCalendarDays: 0 })
     fixed.observations = Array.from({ length: 10 }, (_, index) => ({ ...observation(2016 + index), periodEnd: `${2016 + index}-12-31` }))
     const incomplete = structuredClone(fixed)
     incomplete.cik = 2
@@ -178,6 +282,11 @@ describe('v4 research panel adapter and walk-forward validation', () => {
     const result = summarizeV4SafetyMarginFeasibility({ companies: [fixed, incomplete] })
     expect(result).toMatchObject({ positiveSignals: 2, resolvedSignals: 1, unresolvedSignals: 1, minimumRequired: 20, shortfall: 19, meetsMinimum: false })
     expect(result.unresolved[0]).toMatchObject({ ticker: 'INCOMPLETE', outcomeYears: 9 })
+    const gap = structuredClone(fixed)
+    gap.observations[1].periodStart = '2017-01-31'
+    const gapResult = summarizeV4SafetyMarginFeasibility({ companies: [gap] })
+    expect(gapResult).toMatchObject({ positiveSignals: 1, resolvedSignals: 0, unresolvedSignals: 1 })
+    expect(gapResult.unresolved[0]).toMatchObject({ ticker: 'TEST', outcomeYears: 10 })
   })
 
   it('keeps the fixed holdout unscored when its locked signal minimum is infeasible', () => {
@@ -187,9 +296,10 @@ describe('v4 research panel adapter and walk-forward validation', () => {
     expect(report.finalHoldout).toMatchObject({
       sealed: false,
       scored: false,
-      safetyMarginFeasibility: { positiveSignals: 10, resolvedSignals: 7, unresolvedSignals: 3, minimumRequired: 20, shortfall: 13, meetsMinimum: false },
+      rows: 0,
+      safetyMarginFeasibility: null,
     })
-    expect(report.promotion.blockers).toContain('V4_RESEARCH_SAMPLE_INSUFFICIENT')
+    expect(report.promotion.blockers).toContain('V4_RESEARCH_FINAL_HOLDOUT_UNSEALED')
     const kroger = frozen.companies.find((row) => row.ticker === 'KR')
     expect(kroger.observations).toHaveLength(10)
     expect(kroger.observations[0]).toMatchObject({ fy: 2017, periodEnd: '2017-01-28' })
@@ -213,11 +323,14 @@ describe('v4 research panel adapter and walk-forward validation', () => {
       shifted.entryYear = 2016
       shifted.baseYears = [2013, 2014, 2015].map((fy) => ({ ...base(fy), decisionAt: '2016-02-01' }))
       shifted.epsSeries = [2013, 2014, 2015].map((fy) => ({ ...fact(fy, `${fy + 1}-02-01`), decisionAt: '2016-02-01' }))
-      shifted.revenueChecks = [2013, 2014, 2015].map((fy) => ({ ...fact(fy, `${fy + 1}-02-01`), revenue: 1000, shares: 10, decisionAt: '2016-02-01' }))
+      shifted.revenueChecks = [2013, 2014, 2015].map((fy) => attachInputEvidence({ ...fact(fy, `${fy + 1}-02-01`), revenue: 1000, shares: 10, decisionAt: '2016-02-01' }, 'revenueChecks'))
       shifted.observations = [observation(2016)]
       shifted.epsObservations = [fact(2016, '2017-02-01')]
-      shifted.outcomeAudit = [fact(2016, '2017-02-01')]
+      shifted.outcomeAudit = [attachInputEvidence({ ...fact(2016, '2017-02-01'), ocf: 120, capex: 20, shares: 10 }, 'outcomeAudit')]
       shifted.v3Forecasts = [forecast(2015, 4)]
+      shifted.entryAt = shifted.v3Forecasts[0].entryAt
+      shifted.entryDate = shifted.entryAt
+      bindCompanyIdentity(shifted)
       holdout.companies = [shifted]
       holdout.source = 'synthetic-independent-holdout'
       return holdout
@@ -241,6 +354,7 @@ describe('v4 research panel adapter and walk-forward validation', () => {
 
     const overlappingIssuer = independentHoldout()
     overlappingIssuer.companies[0].cik = 1
+    bindCompanyIdentity(overlappingIssuer.companies[0])
     overlappingIssuer.universe.securities[0].cik = 1
     overlappingIssuer.universe.universeHash = canonicalV4ResearchUniverseHash(overlappingIssuer.universe.securities)
     overlappingIssuer.universeHash = overlappingIssuer.universe.universeHash
@@ -250,6 +364,7 @@ describe('v4 research panel adapter and walk-forward validation', () => {
 
     const refusedOverlap = independentHoldout()
     const refused = { ...structuredClone(refusedOverlap.companies[0]), cik: 1, ticker: 'REFUSED', status: 'refused', reasons: ['V4_RESEARCH_INPUT_MISSING'] }
+    bindCompanyIdentity(refused)
     refusedOverlap.companies.push(refused)
     refusedOverlap.universe.securities.push({ cik: 1, ticker: 'REFUSED', exchange: 'NYSE', startDate: '2010-01-01', endDate: null, selectionReason: 'refused-overlap', membershipEvidence })
     refusedOverlap.universe.universeHash = canonicalV4ResearchUniverseHash(refusedOverlap.universe.securities)
