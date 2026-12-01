@@ -13,7 +13,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from urllib.parse import urlparse
 
-from v4_sec_archive import EVIDENCE, file_hash, read_json
+from v4_sec_archive import EVIDENCE, entry_filing_digest, file_hash, read_json
 
 
 MAX_BYTES = 64 * 1024
@@ -105,7 +105,7 @@ def main():
     rows = collect_covers(targets, cache, args.fetch)
     counts = dict(Counter(row["status"] for row in rows))
     report = {"schemaVersion": 1, "role": "entry-exchanges-and-common-share-covers", "decisionAt": decision,
-              "inputSha256": {path.name: file_hash(path) for path in (settlement_file, timing_file)},
+              "inputSha256": {settlement_file.name: file_hash(settlement_file), "entryFilingIndex": entry_filing_digest(timing)},
               "counts": counts, "securities": rows, "scoredIssuers": 0}
     output = EVIDENCE / "select-sector-exchange-cover-evidence-2015.json"
     body = (json.dumps(report, indent=2, ensure_ascii=False) + "\n").encode("utf-8")

@@ -11,7 +11,7 @@ from pathlib import Path
 
 import duckdb
 
-from v4_sec_archive import EVIDENCE, REVISION, archived_shards, file_hash, read_json
+from v4_sec_archive import EVIDENCE, REVISION, archived_shards, entry_filing_digest, file_hash, read_json
 
 
 CONTROLS = (320193, 66740)
@@ -121,7 +121,8 @@ def main():
     data = {
         "schemaVersion": 1, "role": "entry-company-facts-before-valuation-and-share-unit-audit", "revision": REVISION,
         "decisionAt": decision_at, "filingCutoff": "strictly before the decision calendar day; filing-date precision only",
-        "inputSha256": {path.name: file_hash(path) for path in (registration, inventory, identities, timing)},
+        "inputSha256": {**{path.name: file_hash(path) for path in (registration, inventory, identities)},
+                        "entryFilingIndex": entry_filing_digest(precise)},
         "companyFactsShardSha256": facts_hashes, "controls": cross_checks,
         "counts": {"eligibleIssuerLeads": len(ciks), "issuersWithFacts": sum(bool(packs[cik]["facts"]) for cik in ciks), **total},
         "issuers": [{**pack, "counts": {**counts[cik], "matchedFilings": len(filing_sets[cik])}} for cik, pack in packs.items()],

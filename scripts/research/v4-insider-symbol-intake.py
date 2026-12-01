@@ -14,7 +14,7 @@ from pathlib import Path
 
 import duckdb
 
-from v4_sec_archive import EVIDENCE, REVISION, archived_shards, file_hash, read_json
+from v4_sec_archive import EVIDENCE, REVISION, archived_shards, entry_filing_digest, file_hash, read_json
 
 
 ACCESSION = re.compile(r"[0-9]{10}-[0-9]{2}-[0-9]{6}")
@@ -140,7 +140,8 @@ def main():
     counts["newRepeatedHistoricalSymbolLeads"] = sum(row["status"] == "repeated-symbol" and not row["knownHistoricalTicker"] for row in rows)
     report = {"schemaVersion": 1, "role": "historical-symbol-and-share-class-leads-awaiting-exchange-verification",
               "decisionAt": decision, "indexRevision": REVISION, "inputSha256": {
-                  path.name: file_hash(path) for path in (annual_file, lineage_file, timing_file, registration_file)},
+                  **{path.name: file_hash(path) for path in (annual_file, lineage_file, registration_file)},
+                  "entryFilingIndex": entry_filing_digest(timing)},
               "counts": counts, "issuers": rows, "scoredIssuers": 0}
     output = EVIDENCE / "select-sector-insider-symbols-2015.json"
     body = (json.dumps(report, indent=2, ensure_ascii=False) + "\n").encode("utf-8")

@@ -320,7 +320,8 @@ def scoped_cash_facts(rows):
         return " ".join(re.sub(r"[^a-z0-9 ]", " ", (row["label"] or "").lower()).split())
 
     def candidates(tags, label_matches):
-        return [row for row in rows if row["tag"] in tags and row["valueUSD"] and label_matches(label(row))]
+        return [row for row in rows if row["tag"] in tags and row["taxonomy"].startswith("us-gaap/")
+                and row["valueUSD"] is not None and label_matches(label(row))]
 
     def single(rows):
         values = {Decimal(row["valueUSD"]) for row in rows}
@@ -334,22 +335,63 @@ def scoped_cash_facts(rows):
     def general_cfo_label(value):
         return value.startswith(("net cash ", "total cash ", "cash ")) and value.endswith(" operating activities") and set(value.split()) <= cash_label_words
 
+    def continuing_cfo_label(value):
+        return general_cfo_label(value.removesuffix(" from continuing operations").removesuffix(" continuing operations")
+                                 .replace(" continuing operating activities", " operating activities"))
+
     current_discontinued_cash = [row for row in rows if row["valueUSD"] and Decimal(row["valueUSD"]) != 0
                                  and ("discontinued" in label(row) or "DiscontinuedOperations" in row["tag"])
                                  and ("cash" in label(row) or "Cash" in row["tag"])]
     cfo_rows = candidates({CFO_TAG}, general_cfo_label)
     reported_consolidated_cfo = bool(cfo_rows)
     if not reported_consolidated_cfo:
-        cfo_rows = candidates({CFO_CONTINUING_TAG}, general_cfo_label)
+        cfo_rows = candidates({CFO_CONTINUING_TAG, CFO_TAG}, continuing_cfo_label)
     capex_labels = {"capital expenditures", "capital expenditure", "capital spending",
                     "purchases of property plant and equipment", "purchase of property plant and equipment",
                     "additions to property plant and equipment", "purchases of property and equipment",
-                    "purchase of property and equipment", "acquisition of property and equipment"}
+                    "purchase of property and equipment", "acquisition of property and equipment",
+                    "additions to properties and equipment", "expenditures for property plant and equipment",
+                    "capital expenditures including rig construction", "acquisition of property equipment and leasehold improvements"}
     capex_rows = candidates({CAPEX_TAG, CAPEX_ALT_TAG}, lambda value: value in capex_labels)
+    capex_rows += candidates({CAPEX_TAG}, lambda value: value == "additions to property and investments")
+    broad_capital = candidates({CAPEX_TAG, CAPEX_ALT_TAG}, lambda value: value in {
+        "capital expenditures and investments", "capital investments", "capital expenditures including acquisitions",
+    })
+    oil_rows = candidates({"PaymentsToAcquireOilAndGasPropertyAndEquipment"}, lambda value: value in {
+        "additions to oil and gas properties", "additions to natural gas and oil properties",
+    })
+    other_ppe_rows = candidates({CAPEX_TAG, "PaymentsToAcquireOtherPropertyPlantAndEquipment"}, lambda value: value in {
+        "additions to other property plant and equipment", "additions to field service assets",
+    })
     cfo = single(cfo_rows)
     capex = single(capex_rows)
-    additional = [row for row in rows if row["valueUSD"] and row not in capex_rows
-                  and (row["tag"] == "PaymentsForCapitalImprovements" or re.search(r"turnaround|catalyst|capital expenditures", label(row)))]
+    capex_basis = "reported-line" if capex is not None else None
+    if not capex_rows and cfo is not None:
+        # Combine complementary components only within one presentation of the cash-flow statement.
+        pairs = []
+        for report in sorted({row["report"] for row in cfo_rows}):
+            oil = [row for row in oil_rows if row["report"] == report]
+            other = [row for row in other_ppe_rows if row["report"] == report]
+            first, second = single(oil), single(other)
+            if first is not None and second is not None and min(first, second) >= 0:
+                pairs.append((first, second, oil + other))
+        if pairs and len({(first, second) for first, second, _ in pairs}) == 1:
+            first, second, _ = pairs[0]
+            capex = first + second
+            capex_rows = [row for _, _, pair in pairs for row in pair]
+            capex_basis = "complementary-reported-lines"
+    represented = {(row["tag"], row["valueUSD"]) for row in capex_rows}
+    additional = [row for row in rows if row["valueUSD"] and Decimal(row["valueUSD"]) != 0
+                  and (row["tag"], row["valueUSD"]) not in represented and row not in broad_capital
+                  and (row["tag"] == "PaymentsForCapitalImprovements" or row in oil_rows or row in other_ppe_rows
+                       or re.search(r"turnaround|catalyst|capital expenditures|acreage purchases|acquisitions of oil and (?:natural )?gas properties", label(row)))]
+    if capex is not None:
+        additional.extend(row for row in broad_capital if Decimal(row["valueUSD"]) != capex)
+    investment_working_capital = [row for row in rows if row["valueUSD"] and label(row) in {
+        "changes in components of working capital associated with investing activities",
+        "changes in components of working capital associated with investing and financing activities",
+        "working capital changes associated with investing activities",
+    }]
     discontinued_investing_or_unspecified = any(
         "investing" in label(row) or "InvestingActivities" in row["tag"]
         or row["tag"] == "NetCashProvidedByUsedInDiscontinuedOperations"
@@ -357,6 +399,8 @@ def scoped_cash_facts(rows):
     )
     if discontinued_investing_or_unspecified or (current_discontinued_cash and not reported_consolidated_cfo):
         status = "discontinued-scope-review"
+    elif broad_capital and not capex_rows and capex is None:
+        status = "capital-investment-scope-review"
     elif cfo is None or capex is None or capex < 0:
         status = "cash-flow-line-unresolved"
     elif additional:
@@ -364,6 +408,8 @@ def scoped_cash_facts(rows):
     else:
         status = "matched-reported-cash-lines"
     return {"status": status, "cfoEvidence": cfo_rows, "capexEvidence": capex_rows,
+            "capexBasis": capex_basis, "aggregateCapitalEvidence": broad_capital,
+            "investmentWorkingCapitalEvidence": investment_working_capital,
             "additionalInvestmentEvidence": additional, "currentDiscontinuedCashEvidence": current_discontinued_cash,
             "cfoUSD": str(cfo) if cfo is not None else None,
             "capexUSD": str(capex) if capex is not None and capex >= 0 else None}
@@ -389,24 +435,24 @@ def archive_cash_scope(cache, check):
             sources[quarter] = {"numSha256": file_hash(numeric), "preSha256": file_hash(presentation)}
             lines = connection.execute(
                 """
-                select distinct p.adsh, p.tag, p.version, p.plabel, n.ddate, n.value
+                select distinct p.adsh, p.report, p.tag, p.version, p.plabel, n.ddate, n.value
                 from read_parquet(?) p
                 left join read_parquet(?) n on p.adsh = n.adsh and p.tag = n.tag and p.version = n.version
                    and n.qtrs = '4' and n.uom = 'USD'
                    and coalesce(n.segments, '') = '' and coalesce(n.coreg, '') = ''
                 where p.stmt = 'CF' and p.adsh in (select unnest(?)) and coalesce(p.inpth, '0') = '0'
-                order by p.adsh, p.tag, p.version, p.plabel, n.ddate, n.value
+                order by p.adsh, p.report, p.tag, p.version, p.plabel, n.ddate, n.value
                 """,
                 [str(presentation), str(numeric), sorted(targets)],
             ).fetchall()
             by_accession = {adsh: [] for adsh in targets}
-            for adsh, tag, taxonomy, label, period, value in lines:
+            for adsh, report, tag, taxonomy, label, period, value in lines:
                 if period != targets[adsh]["periodEnd"].replace("-", ""):
                     # Preserve scope markers even if no numeric value is tagged for the target year.
                     if value is not None and "discontinued" not in (label or "").lower() and "DiscontinuedOperations" not in tag:
                         continue
                     value = None
-                fact = {"tag": tag, "taxonomy": taxonomy, "label": label, "valueUSD": value}
+                fact = {"report": report, "tag": tag, "taxonomy": taxonomy, "label": label, "valueUSD": value}
                 if fact not in by_accession[adsh]:
                     by_accession[adsh].append(fact)
             for adsh, target in targets.items():
@@ -427,13 +473,31 @@ def archive_cash_scope(cache, check):
                                     "https://www.sec.gov/Archives/edgar/data/794323/000079432316000025/lvlt-123115_10k.htm"),
             "0001564590-16-012009": (8_805_000_000, 2_410_000_000, "discontinued-scope-review",
                                     "https://www.sec.gov/Archives/edgar/data/87347/000156459016012009/slb-10k_20151231.htm"),
+            "0000079879-16-000065": (1_837_000_000, 476_000_000, "matched-reported-cash-lines",
+                                    "https://www.sec.gov/Archives/edgar/data/79879/000007987916000065/ppg-20151231x10k.htm"),
+            "0000821189-16-000054": (3_595_165_000, 5_013_163_000, "matched-reported-cash-lines",
+                                    "https://www.sec.gov/Archives/edgar/data/821189/000082118916000054/a2015123110-k.htm"),
+            "0001564590-16-013402": (683_700_000, 1_035_085_000, "additional-investment-review",
+                                    "https://www.sec.gov/Archives/edgar/data/315852/000156459016013402/rrc-10k_20151231.htm"),
+            "0000068505-16-000017": (1_005_000_000, 175_000_000, "matched-reported-cash-lines",
+                                    "https://www.sec.gov/Archives/edgar/data/68505/000006850516000017/R7.htm"),
+            "0001193125-16-472901": (7_572_000_000, None, "capital-investment-scope-review",
+                                    "https://www.sec.gov/Archives/edgar/data/1163165/000119312516472901/d145414d10k.htm"),
         }
         by_accession = {row["accession"]: row for issuer in issuers for row in issuer["filings"]}
         for accession, (cfo, capex, status, source) in reference.items():
             row = by_accession[accession]
-            if (Decimal(row["cfoUSD"]), Decimal(row["capexUSD"]), row["status"]) != (cfo, capex, status):
+            amounts = tuple(Decimal(row[key]) if row[key] is not None else None for key in ("cfoUSD", "capexUSD"))
+            if (*amounts, row["status"]) != (cfo, capex, status):
                 raise ValueError(f"Statement figures or scope disagree with the verified original: {accession}")
             cross_checks.append({"accession": accession, "cfoUSD": cfo, "capexUSD": capex, "status": status, "source": source})
+        aggregate = by_accession["0001193125-16-472901"]["aggregateCapitalEvidence"]
+        if {Decimal(row["valueUSD"]) for row in aggregate} != {10_050_000_000}:
+            raise ValueError("Aggregate capital and investments differ from the verified original")
+        next(row for row in cross_checks if row["accession"] == "0001193125-16-472901")["aggregateCapitalUSD"] = 10_050_000_000
+        eog_cash = by_accession["0000821189-16-000054"]["investmentWorkingCapitalEvidence"]
+        if {Decimal(row["valueUSD"]) for row in eog_cash} != {499_767_000, -499_900_000}:
+            raise ValueError("Investing working capital differs from the verified original")
     result = {
         "schemaVersion": 1, "role": "reported-statement-scope-awaiting-claim-reconciliation",
         "revision": RELEASE, "decisionAt": inventory["decisionAt"],

@@ -22,6 +22,13 @@ def read_json(path):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+def entry_filing_digest(bundle):
+    # Future cash-line findings cannot change the fingerprint of the entry evidence.
+    entry = {"decisionAt": bundle["decisionAt"], "submissions": bundle["submissionsShardSha256"],
+             "filings": [row for row in bundle["filings"] if row["use"] == "entry"]}
+    return hashlib.sha256(json.dumps(entry, sort_keys=True, separators=(",", ":")).encode("utf-8")).hexdigest()
+
+
 def archived_shards(cache, source, folder, count):
     listing = read_json(cache / f"{source}-file-list.json")
     by_path = {item["path"]: item for item in listing}
