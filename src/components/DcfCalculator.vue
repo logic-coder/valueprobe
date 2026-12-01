@@ -373,7 +373,7 @@
             <div v-if="stressRows || showProvenance" class="dcf__diagnostics-main">
               <margin-stress v-if="!resultLoading && stressRows" id="dcf-stress" tabindex="-1" :rows="stressRows" :bank="policyInputs?.model === 'residual'"
                 :quote="moneyIn(stock.currency, stressQuote)" :custom="assumptionsEdited" :currency="stock.currency || '¥'"
-                :expectation="priceExpectation" />
+                :expectation="priceExpectation" :continuation="continuationStress(policyEntry, stressQuote)" :years="policyInputs?.years" />
               <policy-provenance
                 v-if="showProvenance"
                 :entry="policyEntry"
@@ -439,7 +439,7 @@ import { readManual, writeManual } from '../lib/manual'
 import { adoptGrowth, officialGrowth, growthInputCeiling, clampGrowthInput, clampDiscountRate, clampTerminalGrowth, DISCOUNT_RATE_MIN, DISCOUNT_RATE_MAX, TERMINAL_GROWTH_MIN } from '../lib/assumptions'
 import { buildDefaults, impliedGrowth, marginOfSafety, presentValue, residualIncomeValue, valueBand } from '../lib/dcf'
 import { REASON } from '../lib/reasons'
-import { marginStress as calculateMarginStress } from '../lib/marginStress'
+import { marginStress as calculateMarginStress, continuationStress } from '../lib/marginStress'
 import MarginStress from './dcf/MarginStress.vue'
 import AssumptionTrack from './dcf/AssumptionTrack.vue'
 import { firmFreeCashFlow, suggestedModel, VALUATION_MODELS } from '../lib/valuationModel'

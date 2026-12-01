@@ -1,4 +1,19 @@
-import { marginOfSafety, presentValue, residualIncomeValue } from './dcf'
+import { marginOfSafety, presentValue, residualIncomeValue, stressPostHorizonValue } from './dcf'
+
+export function continuationStress (entry, price) {
+  const p = entry?.inputs
+  if (entry?.status !== 'ok' || entry.comparisonStatus || p?.model !== 'owner' || !(price > 0)) return []
+  const kernel = { model: p.model, base: p.eps, years: p.years, yearsOfTerminalGrowth: p.yearsOfTerminalGrowth,
+    growthPct: p.growth, discountRatePct: p.discountRate, terminalGrowthRatePct: p.terminalGrowthRate }
+  const rows = []
+  for (const growth of [2, 0]) {
+    const result = stressPostHorizonValue(kernel, growth)
+    if (!result || result.baseline !== entry.value || result.stressedValue >= entry.value) continue
+    const margin = Number(marginOfSafety(price, result.stressedValue))
+    if (Number.isFinite(margin)) rows.push({ growth, value: result.stressedValue, margin })
+  }
+  return rows
+}
 
 // Fixed public-input sensitivity. The quote is used only after both valuations.
 export function marginStress (entry, price) {

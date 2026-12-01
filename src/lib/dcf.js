@@ -109,6 +109,21 @@ function unroundedPresentValue (tbv, years, discountRate, growthRate, base, term
   }
 }
 
+// Both post-horizon stages use the same growth in v3. Together they equal
+// a growing perpetuity, so only its capitalisation factor needs to change.
+export function stressPostHorizonValue (kernel, stressGrowthPct) {
+  if (kernel?.model !== 'owner' || !Number.isFinite(stressGrowthPct) ||
+    !(kernel.base > 0) || !(kernel.discountRatePct > 0)) return null
+  const replay = unroundedPresentValue(0, kernel.years, kernel.discountRatePct, kernel.growthPct,
+    kernel.base, kernel.terminalGrowthRatePct, kernel.yearsOfTerminalGrowth, false)
+  const growth = replay.effectiveTerminalGrowth / 100
+  const stress = stressGrowthPct / 100
+  const rate = kernel.discountRatePct / 100
+  if (!Number.isFinite(replay.fairValue) || growth <= -1 || stress <= -1 || stress > growth) return null
+  const terminalPV = replay.terminalValue * (rate - growth) / (1 + growth) * (1 + stress) / (rate - stress)
+  return { baseline: round2(replay.fairValue), stressedValue: round2(replay.growthValue + terminalPV) }
+}
+
 const IMPLIED_LOW = -99
 const IMPLIED_HIGH = 200
 const IMPLIED_ITERATIONS = 60

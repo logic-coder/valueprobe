@@ -19,6 +19,14 @@
       </div>
     </div>
     <div class="stress__axis" aria-hidden="true"><span>−{{ axisLimit }}%</span><span>0</span><span>+{{ axisLimit }}%</span></div>
+    <div v-if="continuation.length" class="stress__continuation" data-testid="continuation-stress">
+      <h4>{{ t('stress_after_horizon', { years }) }}</h4>
+      <small>{{ t('stress_continuation_basis', { years }) }}</small>
+      <div v-for="row in continuation" :key="row.growth" class="stress__row">
+        <span>{{ t('stress_long_growth', { growth: row.growth }) }}</span>
+        <span class="stress__figures"><span>{{ moneyOf(row.value) }}</span><strong>{{ percent(row.margin) }}</strong></span>
+      </div>
+    </div>
     <div class="stress__notes">
       <small>{{ t(bank ? 'stress_bank_note' : 'stress_owner_note') }}</small>
       <small v-if="expectation">{{ expectation }}</small>
@@ -30,7 +38,7 @@
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { money, percent } from '../../lib/format'
-const props = defineProps({ rows: { type: Array, required: true }, bank: Boolean, custom: Boolean,
+const props = defineProps({ rows: { type: Array, required: true }, continuation: { type: Array, default: () => [] }, years: Number, bank: Boolean, custom: Boolean,
   quote: { type: String, required: true }, expectation: { type: String, default: '' }, currency: { type: String, default: '¥' } })
 const { t } = useI18n()
 const labels = ['stress_earnings', 'stress_joint']
@@ -52,6 +60,8 @@ const axisLimit = computed(() => Math.max(100, Math.ceil(Math.max(...props.rows.
 .stress__track .negative { left: auto; right: 50%; background: var(--danger); }
 .stress__axis { display: flex; justify-content: space-between; font-size: 11px; line-height: 1.4; color: var(--text-muted); }
 .stress__notes { margin-top: 8px; }
+.stress__continuation { border-top: 1px solid var(--border); margin-top: 12px; padding-top: 12px; }
+.stress__continuation h4 { margin: 0; font-size: 14px; }
 .stress small { display: block; margin-top: 6px; color: var(--text-muted); line-height: 1.45; }
 .stress__notes small:first-child { margin-top: 0; }
 @media (min-width: 1024px) {

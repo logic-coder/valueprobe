@@ -13,6 +13,23 @@ test.beforeEach(async ({ page }) => {
   await expect(page.locator(FAIR)).toContainText(ICBC_VALUE, { timeout: 20000 })
 })
 
+test('continuation stress uses published owner assumptions and the working quote', async ({ page }) => {
+  const panel = page.getByTestId('continuation-stress')
+  await expect(panel).toHaveCount(0) // ICBC uses residual income.
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto('/#/stock/HKSE:00700/dcf')
+  const values = panel.locator('.stress__figures > span')
+  const margins = panel.locator('strong')
+  await expect(values).toHaveCount(2)
+  const initialValues = await values.allTextContents()
+  const initialMargin = await margins.first().textContent()
+  await page.getByRole('button', { name: /^参考报价/ }).click()
+  await page.getByRole('spinbutton', { name: /参考报价/ }).fill('600')
+  await page.keyboard.press('Enter')
+  await expect(margins.first()).not.toHaveText(initialMargin)
+  await expect(values).toHaveText(initialValues)
+})
+
 test('shows the published value by default and only edits this page', async ({ page }) => {
   await expect(page.getByTestId('value-title')).toContainText('ValueProbe 公允价')
   await expect(page.getByTestId('value-context')).toContainText('v3')
