@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto'
 import { readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { buildV4ResearchValidation, validateV4ResearchArtifact } from './v4-research-validation-lib.mjs'
+import { scoreV4FinalHoldout } from './v4-ten-year-safety-margin.mjs'
 
 const args = process.argv.slice(2)
 const option = (name, fallback = null) => {
@@ -20,7 +21,7 @@ const readJson = (path) => JSON.parse(readFileSync(resolve(root, path), 'utf8'))
 const panel = readJson(panelPath)
 const riskBudget = riskBudgetPath ? readJson(riskBudgetPath) : null
 const holdoutPanel = holdoutPath ? readJson(holdoutPath) : null
-const report = buildV4ResearchValidation(panel, { riskBudget, holdoutPanel })
+const report = buildV4ResearchValidation(panel, { riskBudget, holdoutPanel, scoreTenYearHoldout: scoreV4FinalHoldout })
 report.input = { panel: panelPath, riskBudget: riskBudgetPath, holdout: holdoutPath }
 const historicalPanelPaths = [2010, 2011, 2012, 2013, 2014].map((year) => `scripts/research/pit-panel-${year}-issuer-cohort.json`).concat('scripts/research/pit-panel-2015-expanded.json')
 report.historicalPanelInventory = {

@@ -105,6 +105,18 @@ describe('growth and model selection', () => {
 })
 
 describe('policyValue semantics', () => {
+  it('values a company with two complete fiscal years and discloses the zero starting growth', () => {
+    const annual = [2023, 2024].map((year) => ({ date: `${year}-12`, eps_without_nri: 2,
+      free_cash_flow_per_share: 2, operating_income_per_share: 3, quality_facts_searched: true }))
+    const stock = stockOf({ ...usdUnits, exchange_: 'NASDAQ', symbol: 'SHORT', ttm_eps: 2,
+      eps_as_of: '2024-12-31', financials: { annual } })
+    const result = policyValue(stock, { rate: 4, generatedAt: '2025-02-01' })
+    expect(result.status).toBe('ok')
+    expect(result.value).toBeGreaterThan(0)
+    expect(result.inputs).toMatchObject({ baseMethod: 'short-history', growth: 0, growthWindow: 'none', growth5: null, growth10: null })
+    expect(result.warnings).toEqual(expect.arrayContaining([WARNING.BASE_HISTORY_SHORT, WARNING.NO_WINDOW_ZERO_START]))
+  })
+
   it('refuses a null record', () => {
     expect(policyValue(null).status).toBe('refused')
     expect(policyValue(null).reasons).toEqual([REASON.NO_SNAPSHOT])

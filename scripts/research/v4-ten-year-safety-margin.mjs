@@ -2,14 +2,15 @@ import { createHash } from 'node:crypto'
 import { readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { POLICY_V1, POLICY_V1_HASH, policyDiscountRate } from '../../src/lib/policy.js'
-import { presentValue, residualIncomeValue } from '../../src/lib/dcf.js'
+import { presentValue, residualIncomeValue, stressPostHorizonValue } from '../../src/lib/dcf.js'
 import { annualBaseEvidence, annualEvidence } from '../../src/lib/valuationV4Research.js'
 import { V4_RESEARCH_PROTOCOL, v4ResearchProtocolHash } from './v4-research-protocol.mjs'
-import { buildV4ResearchTrainingRows, fittedWeights } from './v4-research-validation-lib.mjs'
-import { validateV4ResearchPanel } from './v4-research-data-contract.mjs'
+import { buildV4ResearchTrainingRows, fittedWeights, fullTenYearPeriods, summarizeV4SafetyMarginFeasibility } from './v4-research-validation-lib.mjs'
+import { canonicalV4ResearchPanelHash, validateV4ResearchPanel } from './v4-research-data-contract.mjs'
+import { classifyContinuationOutcome, CONTINUATION_CANDIDATE as continuationCandidate } from './v4-continuation-policy.mjs'
 
 const DAY = 86400000
-const models = Object.freeze(['v3', 'v3NormalizedEarnings', 'zeroGrowthCash', 'symmetricBlend'])
+const referenceModels = Object.freeze(['v3', 'v3NormalizedEarnings', 'zeroGrowthCash', 'symmetricBlend'])
 const finite = (value) => value !== null && value !== undefined && value !== '' && Number.isFinite(Number(value))
 const date = (value) => typeof value === 'string' ? value.slice(0, 10) : null
 const validDate = (value) => typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(date(value)) && Number.isFinite(Date.parse(value))
@@ -47,6 +48,17 @@ export function classifyTenYearCash (price, values) {
   return 'continuation-dependent'
 }
 
+// Solve P = explicit PV + C * (1 + g) / (r - g) / (1 + r)^t for g.
+// C is annual cash per entry share at the horizon; rates enter and leave in percent.
+export function requiredContinuationGrowth (price, explicitPV, cash, years, discountPct) {
+  if (![price, explicitPV, cash, years, discountPct].every(Number.isFinite) || price <= 0 ||
+    price <= explicitPV || cash <= 0 || years <= 0 || discountPct <= 0) return null
+  const rate = discountPct / 100
+  const terminalAmount = (price - explicitPV) * (1 + rate) ** years
+  const growth = (rate * terminalAmount - cash) / (terminalAmount + cash)
+  return Number.isFinite(growth) && growth > -1 && growth < rate ? growth * 100 : null
+}
+
 export function valueWithV3Kernel (base, kernel) {
   if (!finite(base) || !(Number(base) > 0) || !finite(kernel?.growthPct)
     || !finite(kernel?.discountRatePct) || !(Number(kernel.discountRatePct) >= 0)
@@ -70,20 +82,20 @@ export function valueWithV3Kernel (base, kernel) {
   return null
 }
 
-export function buildTenYearOutcome (company, outcomes, discountPct) {
+export function buildTenYearOutcome (company, outcomes, discountPct, { requireFullDecade = false } = {}) {
   const reasons = []
   const decisionAt = date(company.decisionAt ?? company.entryAt)
   const entryAt = date(company.entryAt) ?? null
   if (!validDate(entryAt)) reasons.push('V4_RESEARCH_INPUT_MISSING')
-  const ordered = [...(outcomes ?? [])]
+  const eligible = (outcomes ?? [])
     .filter((row) => validDate(row.periodStart) && validDate(row.periodEnd) && validDate(entryAt) && date(row.periodEnd) > entryAt)
     .sort((left, right) => date(left.periodEnd).localeCompare(date(right.periodEnd)))
-    .slice(0, 10)
+  const ordered = requireFullDecade ? fullTenYearPeriods(eligible, entryAt) : eligible.slice(0, 10)
   if (company.status !== 'eligible') reasons.push('V4_RESEARCH_INPUT_MISSING')
   if (!finite(company.entryShares) || !(company.entryShares > 0)) reasons.push('V4_RESEARCH_DATA_LINEAGE_MISSING')
   if (!resolvedAttribution(company)) reasons.push('V4_RESEARCH_DATA_LINEAGE_MISSING')
   if (!finite(discountPct) || !(discountPct > 0)) reasons.push('V4_RESEARCH_INPUT_MISSING')
-  if (ordered.length !== 10) reasons.push('V4_RESEARCH_INPUT_MISSING')
+  if (ordered.length < 10) reasons.push('V4_RESEARCH_INPUT_MISSING')
   for (const [index, row] of ordered.entries()) {
     if (!finite(row.ocf) || !finite(row.capex) || !(row.capex >= 0) || !validDate(row.availableAt) || !validDate(entryAt) || date(row.availableAt) <= entryAt || date(row.availableAt) < date(row.periodEnd)) {
       reasons.push('V4_RESEARCH_DATA_LINEAGE_MISSING')
@@ -94,8 +106,15 @@ export function buildTenYearOutcome (company, outcomes, discountPct) {
     }
   }
   const uniqueReasons = [...new Set(reasons)]
-  if (uniqueReasons.length) return { status: 'unresolved', reasons: uniqueReasons, decisionAt, entryAt, classification: 'insufficient-evidence', outcomeYears: ordered.length, annualRows: [], values: null }
-  const annualRows = ordered.map((row) => {
+  if (uniqueReasons.length) return { status: 'unresolved', reasons: uniqueReasons, decisionAt, entryAt, classification: 'insufficient-evidence', outcomeYears: requireFullDecade ? eligible.length : ordered.length, annualRows: [], values: null }
+  const annualRows = cashRowsForEntry(ordered, entryAt, company.entryShares)
+  const values = valueTenYearCash(annualRows.map((row) => row.cashPerEntryShare), annualRows.map((row) => row.years), discountPct)
+  return { status: 'resolved', reasons: [], decisionAt, entryAt, classification: 'insufficient-evidence', outcomeYears: ordered.length, annualRows, values, discountRatePct: discountPct }
+}
+
+// The caller checks filing dates, coverage and the ownership basis before prorating.
+export function cashRowsForEntry (outcomes, entryAt, entryShares) {
+  return outcomes.map((row) => {
     const postStart = date(row.periodStart) > entryAt ? date(row.periodStart) : new Date(Date.parse(`${entryAt}T00:00:00Z`) + DAY).toISOString().slice(0, 10)
     const totalDays = days(row.periodEnd, row.periodStart) + 1
     const postDays = Math.max(0, days(row.periodEnd, postStart) + 1)
@@ -104,12 +123,10 @@ export function buildTenYearOutcome (company, outcomes, discountPct) {
     return {
       fy: row.fy, periodStart: row.periodStart, periodEnd: row.periodEnd, availableAt: row.availableAt, source: row.source,
       postStart, totalDays, postDays, fraction: round4(fraction), ocf: row.ocf, capex: row.capex,
-      attributableCash: round4(attributableCash), cashPerEntryShare: round4(attributableCash / Number(company.entryShares)),
+      attributableCash: round4(attributableCash), cashPerEntryShare: round4(attributableCash / Number(entryShares)),
       years: round4(days(row.periodEnd, entryAt) / 365.25),
     }
   })
-  const values = valueTenYearCash(annualRows.map((row) => row.cashPerEntryShare), annualRows.map((row) => row.years), discountPct)
-  return { status: 'resolved', reasons: [], decisionAt, entryAt, classification: 'insufficient-evidence', outcomeYears: 10, annualRows, values, discountRatePct: discountPct }
 }
 
 function bootstrap (rows, statistic, options = {}) {
@@ -182,11 +199,13 @@ function modelMetrics (rows, model, bootstrapOptions = {}) {
   }
 }
 
-function scoreSafetyMargin (panel, training, { validateContract = true, diagnostic = false } = {}) {
-  if (!['development', ...(diagnostic ? ['diagnostic'] : [])].includes(panel?.split)) throw Error('Ten-year safety-margin scoring is development-only, or diagnostic-only when explicitly selected; final holdout remains sealed')
+function scoreSafetyMargin (panel, training, { validateContract = true, diagnostic = false, finalHoldout = false, includeContinuation = false } = {}) {
+  const expectedSplit = finalHoldout ? 'final-holdout' : diagnostic ? 'diagnostic' : 'development'
+  if (panel?.split !== expectedSplit) throw Error('Ten-year safety-margin scoring is development-only, or requires its dedicated diagnostic or final-holdout entry point')
   const contract = validateContract ? validateV4ResearchPanel(panel) : null
   if (contract && !contract.valid) throw Error(`Ten-year safety-margin panel contract failed: ${JSON.stringify(contract.issues)}`)
   const rows = training ?? buildV4ResearchTrainingRows(panel).rows
+  const models = includeContinuation ? [...referenceModels, continuationCandidate.id] : referenceModels
   const evidence = []
   const replayMismatches = []
   let replayComparableCount = 0
@@ -197,8 +216,10 @@ function scoreSafetyMargin (panel, training, { validateContract = true, diagnost
     const outcomeCompany = { ...company, decisionAt: effectiveDecision, entryAt: effectiveEntryAt }
     const price = forecast?.quote?.price ?? null
     const discountPct = finite(forecast?.rate?.yieldPct) ? policyDiscountRate(forecast.rate.yieldPct) : null
-    const outcome = buildTenYearOutcome(outcomeCompany, company.observations, discountPct)
-    if (finite(price) && outcome.values) outcome.classification = classifyTenYearCash(price, outcome.values)
+    const outcome = buildTenYearOutcome(outcomeCompany, company.observations, discountPct, { requireFullDecade: finalHoldout })
+    if (finite(price) && outcome.values) {
+      outcome.classification = includeContinuation ? classifyContinuationOutcome(Number(price), outcome) : classifyTenYearCash(price, outcome.values)
+    }
     const epsByFy = new Map((company.epsSeries ?? []).map((row) => [Number(row.fy), row]))
     const revenueByFy = new Map((company.revenueChecks ?? []).map((row) => [Number(row.fy), row]))
     const bases = [...(company.baseYears ?? [])].sort((left, right) => Number(left.fy) - Number(right.fy)).slice(-3)
@@ -239,12 +260,25 @@ function scoreSafetyMargin (panel, training, { validateContract = true, diagnost
       zeroGrowthCash: finite(cashBase) ? Number(cashBase) : null,
       symmetricBlend: finite(earningsBase) && finite(cashBase) ? (1 - cashWeight) * Number(earningsBase) + cashWeight * Number(cashBase) : null,
     }
+    if (includeContinuation) modelBases[continuationCandidate.id] = forecast?.kernel?.base ?? null
     evidence.push({ issuer: String(company.cik), cik: company.cik, ticker: company.ticker, industry: company.industry, decisionAt: effectiveDecision, entryAt: effectiveEntryAt,
       entryYear: company.entryYear, companyStatus: company.status, price, discountRatePct: discountPct, treasuryYieldPct: forecast?.rate?.yieldPct ?? null,
       quote: forecast?.quote ?? null, v3Status: forecast?.status ?? null, v3Reasons: forecast?.reasons ?? [], v3Warnings: forecast?.warnings ?? [],
       cashWeight, weightStatus: weights.cash.status, weightObservations: weights.cash.observations,
       entryEvidence: { status: entryEvidence.status, reasons: entryEvidence.reasons, earningsBase, cashBase, earningsStatus: earningsEvidence.status, cashStatus: cashEvidence.status }, outcome })
     for (const model of models) {
+      if (model === continuationCandidate.id) {
+        const baseline = evidence.at(-1).v3
+        const fairValue = continuationFairValue(baseline.fairValue, forecast?.kernel)
+        const margin = baseline.quoteComparable ? ratio(fairValue - price, fairValue) : null
+        const signal = finite(margin) && margin > 0
+        evidence.at(-1)[model] = { ...baseline, model, fairValue, modelValue: fairValue,
+          signal, signalMargin: round4(margin), marginOfSafetyPct: finite(margin) ? round4(margin * 100) : null,
+          signalResolved: signal && baseline.classification !== 'insufficient-evidence',
+          continuationCapApplied: fairValue !== baseline.fairValue,
+        }
+        continue
+      }
       const base = modelBases[model]
       const refusalReasons = []
       if (!finite(base)) refusalReasons.push('V4_RESEARCH_INPUT_MISSING')
@@ -276,7 +310,7 @@ function scoreSafetyMargin (panel, training, { validateContract = true, diagnost
   }
   evidence.sort((left, right) => left.issuer.localeCompare(right.issuer))
   const scored = evidence.flatMap((row) => models.map((model) => ({ ...row, ...row[model], issuer: row.issuer })))
-  const bootstrapOptions = diagnostic ? { replicates: 2000, seed: 7795529 } : {}
+  const bootstrapOptions = diagnostic || finalHoldout ? { replicates: 2000, seed: 7795529 } : {}
   const metrics = Object.fromEntries(models.map((model) => [model, modelMetrics(scored, model, bootstrapOptions)]))
   const sectors = [...new Set(evidence.map((row) => row.industry))].sort()
   const sectorMetrics = sectors.map((industry) => ({ industry, companies: evidence.filter((row) => row.industry === industry).length,
@@ -285,7 +319,11 @@ function scoreSafetyMargin (panel, training, { validateContract = true, diagnost
     const remaining = scored.filter((row) => row.industry !== industry)
     const summary = Object.fromEntries(models.map((model) => [model, modelMetrics(remaining, model, bootstrapOptions)]))
     return { excludedSector: industry, companies: evidence.filter((row) => row.industry !== industry).length, models: summary,
-      primaryRateRegression: Object.fromEntries(models.map((model) => [model, round4(summary[model].primaryRate - metrics[model].primaryRate)])) }
+      primaryRateRegression: Object.fromEntries(models.map((model) => {
+        const reduced = summary[model].primaryRate
+        const full = metrics[model].primaryRate
+        return [model, finite(reduced) && finite(full) ? round4(reduced - full) : null]
+      })) }
   })
   const pairedIntervals = Object.fromEntries(models.filter((model) => model !== 'v3').map((model) => {
     const byIssuer = new Map(scored.filter((row) => row.model === model && row.outputStatus === 'ok' && row.classification !== 'insufficient-evidence').map((row) => [row.issuer, row]))
@@ -341,6 +379,7 @@ function scoreSafetyMargin (panel, training, { validateContract = true, diagnost
       delete flat.v3NormalizedEarnings
       delete flat.zeroGrowthCash
       delete flat.symmetricBlend
+      delete flat[continuationCandidate.id]
       return { ...flat,
         outcome: { status: row.outcome.status, decisionAt: row.outcome.decisionAt, entryAt: row.outcome.entryAt, classification: row.outcome.classification, outcomeYears: row.outcome.outcomeYears, values: row.outcome.values, annualRows: row.outcome.annualRows, reasons: row.outcome.reasons },
         modelBase: row.base, modelClassification: row.classification }
@@ -348,23 +387,77 @@ function scoreSafetyMargin (panel, training, { validateContract = true, diagnost
   }
 }
 
-export function scoreV4TenYearSafetyMargin (panel, training, options = {}) {
-  return scoreSafetyMargin(panel, training, { ...options, diagnostic: false })
+export function continuationFairValue (baselineValue, kernel) {
+  if (!Number.isFinite(baselineValue) || baselineValue <= 0) return baselineValue
+  const stress = stressPostHorizonValue(kernel, continuationCandidate.maxGrowthPct)
+  return stress && Math.abs(stress.baseline - baselineValue) <= 0.011 && stress.stressedValue > 0
+    ? Math.min(stress.stressedValue, baselineValue)
+    : baselineValue
 }
 
-export function diagnosticEffectivenessGates (report) {
-  const candidate = report.metrics.symmetricBlend
+export function scoreV4TenYearSafetyMargin (panel, training, options = {}) {
+  return scoreSafetyMargin(panel, training, { ...options, diagnostic: false, finalHoldout: false })
+}
+
+export function scoreV4FinalHoldout (panel, development, riskBudget) {
+  const seal = riskBudget?.finalHoldout
+  const registered = V4_RESEARCH_PROTOCOL.split.finalHoldout
+  if (panel?.split !== 'final-holdout' || !registered.sealed || !seal?.sealed
+    || riskBudget.protocolHash !== v4ResearchProtocolHash()
+    || seal.source !== panel.source || seal.source !== registered.source
+    || seal.universeHash !== panel.universe?.selectionUniverseHash || seal.universeHash !== registered.universeHash
+    || seal.panelSha256 !== canonicalV4ResearchPanelHash(panel) || seal.panelSha256 !== registered.panelSha256) {
+    throw Error('Ten-year scoring requires the registered final-holdout seal')
+  }
+  if (!summarizeV4SafetyMarginFeasibility(panel).meetsMinimum) throw Error('Final holdout has too few resolved baseline signals')
+  const diagnosticFold = JSON.parse(readFileSync(resolve('scripts/research/v4-diagnostic-preregistration-2016.json'), 'utf8'))
+  const previousFiles = [...diagnosticFold.independence.priorPanelFiles, 'v4-diagnostic-panel-2016.json']
+  const previousIssuers = new Set(previousFiles.map((file) => resolve('scripts/research', file))
+    .filter((file) => file !== resolve(panel.source))
+    .flatMap((file) => JSON.parse(readFileSync(file, 'utf8')).companies.map((company) => Number(company.cik))))
+  const earlierCases = JSON.parse(readFileSync(resolve('scripts/research/v4-evidence/select-sector-spdr-holdings-2013-2014.json'), 'utf8')).identityChecks
+  for (const { cik, priorCaseResearch } of earlierCases) {
+    if (priorCaseResearch) previousIssuers.add(cik)
+  }
+  if (panel.companies.some((company) => previousIssuers.has(Number(company.cik)))) throw Error('Final holdout overlaps an earlier panel or case study')
+  const report = scoreSafetyMargin(panel, development, { finalHoldout: true })
+  return { ...effectivenessWithCommonOpportunities(report, 'symmetricBlend'), panelSha256: seal.panelSha256 }
+}
+
+function effectivenessWithCommonOpportunities (report, challenger) {
+  const supported = report.securities.filter((row) => row.outcome.classification === 'supported')
+  const { bootstrapReplicates: replicates, bootstrapSeed: seed } = V4_RESEARCH_PROTOCOL.gates.risk.safetyMargin
+  // Use the same eligible opportunities for both models, including model refusals.
+  for (const model of ['v3', challenger]) {
+    const missed = supported.filter((row) => !row[model].signal).length
+    report.metrics[model].missedOpportunityCount = missed
+    report.metrics[model].missedOpportunityRate = round4(ratio(missed, supported.length))
+    report.metrics[model].missedOpportunityInterval = bootstrap(supported,
+      (sample) => ratio(sample.filter((row) => !row[model].signal).length, sample.length), { replicates, seed })
+  }
+  const { passed, checks } = diagnosticEffectivenessGates(report, { candidateId: challenger, compareLeaveOneOutWithBaseline: true })
+  return { passed, candidate: challenger,
+    supportedOpportunities: supported.length, checks, baseline: report.metrics.v3, challenger: report.metrics[challenger] }
+}
+
+export function diagnosticEffectivenessGates (report, { candidateId = 'symmetricBlend', compareLeaveOneOutWithBaseline = false } = {}) {
+  const candidate = report.metrics[candidateId]
   const baseline = report.metrics.v3
-  const paired = report.pairedSignalOverturnIntervals.symmetricBlend
+  const paired = report.pairedSignalOverturnIntervals[candidateId]
   const subgroup = report.sectorMetrics.map((row) => ({
-    industry: row.industry, candidateResolvedSignals: row.models.symmetricBlend.resolvedSignals,
-    primaryRateRegression: Number.isFinite(row.models.symmetricBlend.primaryRate) && Number.isFinite(row.models.v3.primaryRate)
-      ? row.models.symmetricBlend.primaryRate - row.models.v3.primaryRate : null,
+    industry: row.industry, candidateResolvedSignals: row.models[candidateId].resolvedSignals,
+    primaryRateRegression: Number.isFinite(row.models[candidateId].primaryRate) && Number.isFinite(row.models.v3.primaryRate)
+      ? row.models[candidateId].primaryRate - row.models.v3.primaryRate : null,
   }))
-  const leaveOneSectorOut = report.leaveOneSectorOut.map((row) => ({
-    excludedSector: row.excludedSector, candidateResolvedSignals: row.models.symmetricBlend.resolvedSignals,
-    primaryRateRegression: Number.isFinite(row.primaryRateRegression.symmetricBlend) ? row.primaryRateRegression.symmetricBlend : null,
-  }))
+  const leaveOneSectorOut = report.leaveOneSectorOut.map((row) => {
+    const reducedCandidate = row.models[candidateId].primaryRate
+    const reducedBaseline = row.models.v3?.primaryRate
+    const regression = compareLeaveOneOutWithBaseline
+      ? (finite(reducedCandidate) && finite(reducedBaseline) ? round4(reducedCandidate - reducedBaseline) : null)
+      : row.primaryRateRegression[candidateId]
+    return { excludedSector: row.excludedSector, candidateResolvedSignals: row.models[candidateId].resolvedSignals,
+      primaryRateRegression: Number.isFinite(regression) ? regression : null }
+  })
   const economicMargin = Number.isFinite(baseline.primaryRate) && Number.isFinite(candidate.primaryRate)
     ? baseline.primaryRate - candidate.primaryRate : null
   const checks = [
@@ -379,10 +472,10 @@ export function diagnosticEffectivenessGates (report) {
     { gate: 'maximumSubgroupOverturnRegression', passed: subgroup.every((row) => row.candidateResolvedSignals >= 5 && row.primaryRateRegression !== null && row.primaryRateRegression <= 0.05)
       && leaveOneSectorOut.every((row) => row.candidateResolvedSignals >= 5 && row.primaryRateRegression !== null && row.primaryRateRegression <= 0.05), subgroup, leaveOneSectorOut, maximum: 0.05, minimumSize: 5 },
   ]
-  return { passed: checks.every((row) => row.passed), checks, subgroups: subgroup, leaveOneSectorOut, candidate: 'symmetricBlend', promotionAllowed: false }
+  return { passed: checks.every((row) => row.passed), checks, subgroups: subgroup, leaveOneSectorOut, candidate: candidateId, promotionAllowed: false }
 }
 
-export function scoreV4DiagnosticEffectiveness (panel, developmentTraining, { validateContract = true } = {}) {
+export function scoreV4DiagnosticEffectiveness (panel, developmentTraining, { validateContract = true, includeContinuation = false } = {}) {
   const path = 'scripts/research/v4-diagnostic-preregistration-2016.json'
   const bytes = readFileSync(resolve(path))
   const preregistration = JSON.parse(bytes)
@@ -414,23 +507,34 @@ export function scoreV4DiagnosticEffectiveness (panel, developmentTraining, { va
   if (JSON.stringify(selected) !== JSON.stringify(actual) || panel.companies.some((row) => priorCiks.has(Number(row.cik)))) {
     throw Error('Diagnostic panel membership is changed or overlaps a prior panel')
   }
-  const report = scoreSafetyMargin(panel, developmentTraining, { validateContract, diagnostic: true })
-  return { ...report, preregistration: { file: path, sha256: createHash('sha256').update(bytes).digest('hex'), protocolHash: preregistration.protocolHash }, gates: diagnosticEffectivenessGates(report) }
+  const report = scoreSafetyMargin(panel, developmentTraining, { validateContract, diagnostic: true, includeContinuation })
+  const gates = diagnosticEffectivenessGates(report)
+  const exploratoryContinuation = includeContinuation
+    ? { ...effectivenessWithCommonOpportunities(report, continuationCandidate.id), outcomeBasis: '2015-registered-continuation-envelope' }
+    : null
+  return { ...report, preregistration: { file: path, sha256: createHash('sha256').update(bytes).digest('hex'), protocolHash: preregistration.protocolHash },
+    gates, ...(includeContinuation ? { exploratoryContinuation } : {}) }
 }
 
 const args = process.argv.slice(2)
 if (process.argv[1] && resolve(process.argv[1]) === resolve('scripts/research/v4-ten-year-safety-margin.mjs')) {
   const option = (name, fallback) => args.find((arg) => arg.startsWith(`--${name}=`))?.slice(name.length + 3) ?? fallback
-  const panelPath = option('panel', 'scripts/research/v4-research-panel-2015.json')
+  const includeContinuation = args.includes('--continuation-study')
+  const panelPath = option('panel', includeContinuation ? 'scripts/research/v4-diagnostic-panel-2016.json' : 'scripts/research/v4-research-panel-2015.json')
   const panel = JSON.parse(readFileSync(resolve(panelPath), 'utf8'))
   const diagnostic = panel.split === 'diagnostic'
+  if (includeContinuation && (!diagnostic || args.includes('--check'))) throw Error('Continuation study runs only on the prior diagnostic sample and writes to stdout')
   const out = option('out', diagnostic ? 'scripts/research/v4-diagnostic-effectiveness-2016.json' : 'scripts/research/v4-ten-year-safety-margin-development.json')
   const trainingPath = option('training', 'scripts/research/v4-research-panel-2015.json')
   const development = diagnostic ? buildV4ResearchTrainingRows(JSON.parse(readFileSync(resolve(trainingPath), 'utf8'))).rows : null
-  const report = diagnostic ? scoreV4DiagnosticEffectiveness(panel, development) : scoreV4TenYearSafetyMargin(panel)
+  const report = diagnostic ? scoreV4DiagnosticEffectiveness(panel, development, { includeContinuation }) : scoreV4TenYearSafetyMargin(panel)
   const body = `${JSON.stringify(report, null, 2)}\n`
-  if (args.includes('--check')) {
+  if (includeContinuation) {
+    console.log(JSON.stringify({ status: 'exploratory', candidate: continuationCandidate, evaluation: report.exploratoryContinuation,
+      signals: report.securities.filter((row) => row.v3.signal).map((row) => ({ ticker: row.ticker, baseline: row.v3.fairValue,
+        challenger: row[continuationCandidate.id].fairValue, retained: row[continuationCandidate.id].signal, outcome: row.outcome.classification })) }, null, 2))
+  } else if (args.includes('--check')) {
     if (readFileSync(resolve(out), 'utf8') !== body) throw Error(diagnostic ? 'Diagnostic effectiveness score differs from committed artifact' : 'Ten-year development score differs from committed artifact')
   } else writeFileSync(resolve(out), body)
-  console.log(JSON.stringify({ universe: report.universe, models: report.metrics, pairedSignalOverturnIntervals: report.pairedSignalOverturnIntervals, gates: report.gates, out }, null, 2))
+  if (!includeContinuation) console.log(JSON.stringify({ universe: report.universe, models: report.metrics, pairedSignalOverturnIntervals: report.pairedSignalOverturnIntervals, gates: report.gates, out }, null, 2))
 }

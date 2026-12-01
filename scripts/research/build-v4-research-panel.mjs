@@ -217,7 +217,7 @@ const marketAt = (cik, ticker, decisionAt, market = marketInputs) => ({
   rate: market.bundle?.rates?.find((row) => row.decisionAt === decisionAt && Number.isFinite(Number(row.yieldPct))) ?? null,
 })
 
-function v3Forecast (raw, symbol, ticker, decisionAt, market = marketInputs, filingTimes = loadFilingTimes(), identity = {}) {
+export function v3Forecast (raw, symbol, ticker, decisionAt, market = marketInputs, filingTimes = loadFilingTimes(), identity = {}) {
   const facts = availableFacts(raw, nextDay(decisionAt), filingTimes, symbol.split(':')[0])
   const inputs = marketAt(identity.cik, ticker, decisionAt, market)
   const replayIdentity = {
@@ -358,7 +358,11 @@ function company (member, { asOf, cutoff, latestFy, split, factsDirectory = fact
     return priorForecast ? priorForecast.entryAt : entryAt
   }
   const outcomeStartFy = entryFy
-  const outcomeEndFy = fixedDecision ? outcomeStartFy + 10 : 2025
+  // Final acceptance may need an additional fiscal filing when the first year
+  // is a stub or the fiscal year ends before the tenth entry anniversary.
+  const outcomeEndFy = split === 'final-holdout' && entryAt
+    ? Math.max(outcomeStartFy + 10, Number(entryAt.slice(0, 4)) + 11)
+    : fixedDecision ? outcomeStartFy + 10 : 2025
   const outcomes = []
   if (entryAt) {
     for (let fy = outcomeStartFy; fy <= outcomeEndFy; fy += 1) {

@@ -1,8 +1,10 @@
+import { stressPostHorizonValue } from '../../src/lib/dcf.js'
 import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import { buildTenYearOutcome, classifyTenYearCash, diagnosticEffectivenessGates, scoreV4DiagnosticEffectiveness, scoreV4TenYearSafetyMargin, valueTenYearCash, valueWithV3Kernel } from '../../scripts/research/v4-ten-year-safety-margin.mjs'
+import { buildTenYearOutcome, classifyTenYearCash, diagnosticEffectivenessGates, requiredContinuationGrowth, scoreV4DiagnosticEffectiveness, scoreV4FinalHoldout, scoreV4TenYearSafetyMargin, valueTenYearCash, valueWithV3Kernel } from '../../scripts/research/v4-ten-year-safety-margin.mjs'
 import { buildV4ResearchTrainingRows } from '../../scripts/research/v4-research-validation-lib.mjs'
+import { classifyContinuationOutcome } from '../../scripts/research/v4-continuation-policy.mjs'
 
 const annual = (fy) => ({ fy, periodStart: `${fy}-01-01`, periodEnd: `${fy}-12-31`, availableAt: `${fy + 1}-02-01`, source: 'synthetic-10-k', ocf: 100, capex: 20, shares: 999 })
 const company = () => {
@@ -28,6 +30,59 @@ const setV3 = (fixture, base, price) => {
 }
 
 describe('ten-year cash safety-margin scoring', () => {
+  it('keeps a valid short-history v3 estimate while its long-term outcome is immature', () => {
+    const fixture = company()
+    for (const key of ['baseYears', 'epsSeries', 'revenueChecks']) fixture[key] = fixture[key].slice(-1)
+    fixture.observations = fixture.observations.slice(0, 2)
+    const report = scoreV4TenYearSafetyMargin({ split: 'development', asOf: fixture.decisionAt, companies: [fixture] }, [],
+      { validateContract: false, includeContinuation: true })
+    const issuer = report.securities[0]
+    expect(issuer.outcome).toMatchObject({ status: 'unresolved', outcomeYears: 2 })
+    expect(issuer.v3ContinuationCap2).toMatchObject({ outputStatus: 'ok', quoteComparable: true, classification: 'insufficient-evidence' })
+    expect(issuer.v3ContinuationCap2.fairValue).toBeGreaterThan(0)
+    expect(issuer.symmetricBlend.outputStatus).toBe('refused')
+  })
+  it('requires every registered continuation assumption to fail before marking an outcome overturned', () => {
+    const outcome = {
+      status: 'resolved', discountRatePct: 10, values: { explicitOperatingValue: 30 },
+      annualRows: [5, 5, 2].map((cashPerEntryShare, index) => ({ cashPerEntryShare, years: index + 8 })),
+    }
+    expect(classifyContinuationOutcome(30, outcome)).toBe('supported')
+    expect(classifyContinuationOutcome(50, outcome)).toBe('continuation-dependent')
+    expect(classifyContinuationOutcome(60, outcome)).toBe('overturned')
+    expect(classifyContinuationOutcome(60, { ...outcome, status: 'unresolved' })).toBe('insufficient-evidence')
+  })
+  it('requires a full elapsed decade for final outcomes after a partial first fiscal year', () => {
+    const input = company()
+    expect(buildTenYearOutcome(input, input.observations, 10, { requireFullDecade: true }))
+      .toMatchObject({ status: 'unresolved', outcomeYears: 10 })
+    const result = buildTenYearOutcome(input, [...input.observations, annual(2026)], 10, { requireFullDecade: true })
+    expect(result).toMatchObject({ status: 'resolved', outcomeYears: 11 })
+    expect(result.annualRows.at(-1).years).toBeGreaterThanOrEqual(10)
+  })
+  it('requires the registered seal before opening an independent final holdout', () => {
+    const panel = JSON.parse(readFileSync('scripts/research/v4-final-holdout-panel-2016.json', 'utf8'))
+    const budget = JSON.parse(readFileSync('scripts/research/v4-research-risk-budget.json', 'utf8'))
+    expect(() => scoreV4FinalHoldout(panel, [], budget)).toThrow('registered final-holdout seal')
+    expect(() => scoreV4FinalHoldout(panel, [], { ...budget, finalHoldout: { ...budget.finalHoldout, sealed: true } }))
+      .toThrow('registered final-holdout seal')
+  })
+  it('changes only the continuation after the explicit forecast', () => {
+    const kernel = { model: 'owner', years: 1, yearsOfTerminalGrowth: 10, base: 10,
+      discountRatePct: 10, growthPct: 10, terminalGrowthRatePct: 4, tangibleBook: 0 }
+    // First year pays 11, worth 10 today. Flat continuation is worth another 100 today.
+    expect(stressPostHorizonValue(kernel, 0).stressedValue).toBe(110)
+    expect(stressPostHorizonValue(kernel, 4).stressedValue).toBe(valueWithV3Kernel(10, kernel))
+    expect(stressPostHorizonValue({ ...kernel, model: 'residual' }, 0)).toBeNull()
+  })
+  it('recovers the continuation growth needed after a fractional cash horizon', () => {
+    for (const growth of [-0.03, 0, 0.04]) {
+      const price = 30 + 5 * (1 + growth) / (0.1 - growth) / 1.1 ** 9.75
+      expect(requiredContinuationGrowth(price, 30, 5, 9.75, 10)).toBeCloseTo(growth * 100, 9)
+    }
+    expect(requiredContinuationGrowth(30, 30, 5, 10, 10)).toBeNull()
+    expect(requiredContinuationGrowth(50, 30, -1, 10, 10)).toBeNull()
+  })
   it('uses the common equity discount and separates explicit cash from continuation', () => {
     const value = valueTenYearCash(Array(10).fill(10), Array.from({ length: 10 }, (_, index) => index + 1), 10)
     expect(value.explicitOperatingValue).toBeCloseTo(61.4456, 3)
@@ -213,6 +268,20 @@ describe('ten-year cash safety-margin scoring', () => {
     const development = JSON.parse(readFileSync('scripts/research/v4-research-panel-2015.json', 'utf8'))
     const report = scoreV4DiagnosticEffectiveness(panel, buildV4ResearchTrainingRows(development).rows, { validateContract: false })
     expect(report).toMatchObject({ role: 'independent-diagnostic-not-final-holdout', promoted: false, statisticalPlan: { bootstrapSeed: 7795529 } })
+    for (const row of report.leaveOneSectorOut) {
+      expect(row.primaryRateRegression.symmetricBlend).toBeNull()
+    }
+    const exploratory = scoreV4DiagnosticEffectiveness(panel, buildV4ResearchTrainingRows(development).rows, { includeContinuation: true })
+    const { baseline, challenger, passed } = exploratory.exploratoryContinuation
+    expect(challenger.outputCount).toBe(baseline.outputCount)
+    expect(challenger.comparisonCount).toBe(baseline.comparisonCount)
+    expect(challenger.missedOpportunityRate).toBeNull()
+    expect(passed).toBe(false)
+    for (const row of exploratory.securities) {
+      const cap = row.v3ContinuationCap2
+      expect(cap.outputStatus).toBe(row.v3.outputStatus)
+      expect(!cap.signal || row.v3.signal).toBe(true)
+    }
   })
 
   it('computes the preregistered paired difference between primary rates', () => {
@@ -269,6 +338,18 @@ describe('ten-year cash safety-margin scoring', () => {
     expect(gates.checks.find((row) => row.gate === 'maximumUnresolvedShare')).toMatchObject({ passed: false })
     expect(gates.checks.find((row) => row.gate === 'maximumMissedOpportunityRegression')).toMatchObject({ passed: false, observed: null })
     expect(gates.subgroups[0].primaryRateRegression).toBeNull()
+  })
+
+  it('compares both models on the same excluded-sector sample for final acceptance', () => {
+    const report = {
+      metrics: { v3: { primaryRate: 0.4, outputRate: 1, missedOpportunityRate: 0 }, symmetricBlend: { resolvedSignals: 20, unresolvedShare: 0, primaryRate: 0.3, refusalRate: 0, outputRate: 1, missedOpportunityRate: 0 } },
+      pairedSignalOverturnIntervals: { symmetricBlend: { clusters: 30, lower95: 0.05 } },
+      sectorMetrics: [],
+      leaveOneSectorOut: [{ excludedSector: 'Technology', models: { v3: { primaryRate: 0.2 }, symmetricBlend: { resolvedSignals: 10, primaryRate: 0.33 } }, primaryRateRegression: { symmetricBlend: 0.03 } }],
+    }
+    const gate = diagnosticEffectivenessGates(report, { compareLeaveOneOutWithBaseline: true })
+    expect(gate.leaveOneSectorOut[0].primaryRateRegression).toBe(0.13)
+    expect(gate.checks.find((row) => row.gate === 'maximumSubgroupOverturnRegression').passed).toBe(false)
   })
 
   it('keeps the frozen diagnostic selection company-disjoint and the final holdout unscored', () => {

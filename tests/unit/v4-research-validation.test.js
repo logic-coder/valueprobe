@@ -351,6 +351,11 @@ describe('v4 research panel adapter and walk-forward validation', () => {
     expect(sealed.finalHoldout.independence.holdoutDecisionRange).toEqual(['2016-02-01', '2016-02-01'])
     expect(sealed.finalHoldout).toMatchObject({ sealed: true, independence: { independent: true, overlappingIssuers: [], disjointDecisionPeriods: true } })
     expect(sealed.finalHoldout.rows).toBe(1)
+    expect(sealed.finalHoldout).toMatchObject({ oneYearScored: true, scored: false, tenYearSafetyMargin: null })
+    expect(sealed.promotion.blockers).toContain('V4_RESEARCH_HOLDOUT_NOT_SCORED')
+    const relabeled = { ...sealed, status: 'eligible-for-independent-review',
+      finalHoldout: { ...sealed.finalHoldout, scored: true }, promotion: { ...sealed.promotion, blockers: [] } }
+    expect(validateV4ResearchArtifact(relabeled).issues).toContain('V4_RESEARCH_HOLDOUT_NOT_SCORED')
 
     const overlappingIssuer = independentHoldout()
     overlappingIssuer.companies[0].cik = 1

@@ -28,6 +28,19 @@ function holdoutIndependence (development, holdout, developmentCompanies = devel
   }
 }
 
+// The first annual statement may contribute only a partial year after entry.
+export function fullTenYearPeriods (observations, entryAt) {
+  if (!validDate(entryAt)) return []
+  const entry = datePart(entryAt)
+  const anniversary = new Date(`${entry}T00:00:00Z`)
+  anniversary.setUTCFullYear(anniversary.getUTCFullYear() + 10)
+  const end = anniversary.toISOString().slice(0, 10)
+  const periods = (observations ?? []).filter((row) => validDate(row.periodEnd) && datePart(row.periodEnd) > entry)
+    .sort((left, right) => datePart(left.periodEnd).localeCompare(datePart(right.periodEnd)))
+  const boundary = periods.findIndex((row, index) => index >= 9 && datePart(row.periodEnd) >= end)
+  return boundary === -1 ? [] : periods.slice(0, boundary + 1)
+}
+
 export function summarizeV4SafetyMarginFeasibility (panel, protocol = V4_RESEARCH_PROTOCOL) {
   const companies = (panel?.companies ?? []).filter((company) => company.split === 'final-holdout')
   const signals = []
@@ -36,8 +49,8 @@ export function summarizeV4SafetyMarginFeasibility (panel, protocol = V4_RESEARC
   for (const company of companies) {
     const forecast = (company.v3Forecasts ?? []).find((row) => row.decisionAt === company.decisionAt)
     const entryAt = forecast?.entryAt ?? company.entryAt ?? null
-    const outcomes = [...(company.observations ?? [])].sort((left, right) => Number(left.fy) - Number(right.fy))
-    const complete = validDate(entryAt) && outcomes.length === 10
+    const outcomes = fullTenYearPeriods(company.observations, entryAt)
+    const complete = outcomes.length >= 10
       && outcomes.every((row, index) => Number(row.fy) === Number(outcomes[0].fy) + index
         && validDate(row.periodStart) && validDate(row.periodEnd) && datePart(row.periodEnd) > datePart(entryAt)
         && validDate(row.availableAt) && datePart(row.availableAt) > datePart(entryAt) && datePart(row.availableAt) >= datePart(row.periodEnd)
@@ -48,7 +61,7 @@ export function summarizeV4SafetyMarginFeasibility (panel, protocol = V4_RESEARC
         })()))
     if (complete) completeOutcomeHistories += 1
     if (forecast?.status !== 'ok' || forecast.marginAssessable !== true || !(Number(forecast.marginOfSafety) > 0)) continue
-    const row = { cik: company.cik, ticker: company.ticker, industry: company.industry, decisionAt: company.decisionAt, entryAt: forecast?.entryAt ?? null, marginOfSafety: forecast.marginOfSafety, outcomeYears: outcomes.length }
+    const row = { cik: company.cik, ticker: company.ticker, industry: company.industry, decisionAt: company.decisionAt, entryAt: forecast?.entryAt ?? null, marginOfSafety: forecast.marginOfSafety, outcomeYears: outcomes.length || (company.observations?.length ?? 0) }
     signals.push(row)
     const resolved = company.status === 'eligible' && finite(company.entryShares) && Number(company.entryShares) > 0
       && complete && (company.corporateActionAttribution?.status === 'resolved' || company.corporateActionAttribution?.issuer?.attributionStatus === 'resolved')
@@ -539,7 +552,10 @@ export function validateV4ResearchArtifact (report) {
     issues.push('V4_RESEARCH_ENGINEERING_GATE_FAILED')
   }
   if (!['blocked', 'eligible-for-independent-review'].includes(report?.status)) issues.push('V4_RESEARCH_INPUT_MISSING')
-  if (report?.status === 'eligible-for-independent-review' && (!report.finalHoldout?.sealed || !report.finalHoldout?.scored || report.promotion?.blockers?.length)) {
+  if (report?.status === 'eligible-for-independent-review' && (!report.finalHoldout?.sealed || !report.finalHoldout?.scored
+    || report.finalHoldout?.tenYearSafetyMargin?.passed !== true
+    || report.finalHoldout?.tenYearSafetyMargin?.panelSha256 !== report.finalHoldout?.actualPanelSha256
+    || !SHA256.test(report.finalHoldout?.actualPanelSha256 ?? '') || report.promotion?.blockers?.length)) {
     issues.push('V4_RESEARCH_HOLDOUT_NOT_SCORED')
   }
   const codes = [...(report?.dataContract?.reasons ?? []), ...(report?.promotion?.blockers ?? [])]
@@ -547,7 +563,7 @@ export function validateV4ResearchArtifact (report) {
   return { valid: issues.length === 0, issues: [...new Set(issues)] }
 }
 
-export function buildV4ResearchValidation (panel, { riskBudget = null, holdoutPanel = null } = {}) {
+export function buildV4ResearchValidation (panel, { riskBudget = null, holdoutPanel = null, scoreTenYearHoldout = null } = {}) {
   const contract = validateV4ResearchPanel(panel)
   const base = {
     schemaVersion: V4_RESEARCH_ARTIFACT_SCHEMA_VERSION,
@@ -588,7 +604,7 @@ export function buildV4ResearchValidation (panel, { riskBudget = null, holdoutPa
   const independence = holdoutIndependence(development, holdoutRows, panel.companies, holdoutPanel?.companies ?? [])
   const fixedHoldout = (holdoutPanel?.companies ?? []).some((company) => company.split === 'final-holdout')
   const safetyMarginFeasibility = holdoutSealCandidate ? summarizeV4SafetyMarginFeasibility(holdoutPanel) : null
-  let holdoutSealed = Boolean(
+  const holdoutSealed = Boolean(
     holdoutSealCandidate
     && holdoutRows.length
     && independence.independent
@@ -596,6 +612,11 @@ export function buildV4ResearchValidation (panel, { riskBudget = null, holdoutPa
   )
   const walk = walkForward(development)
   const holdout = holdoutSealed ? scoreHoldout(development, holdoutRows) : []
+  const oneYearScored = holdout.length > 0
+  const tenYearSafetyMargin = fixedHoldout && holdoutSealed && scoreTenYearHoldout
+    ? scoreTenYearHoldout(holdoutPanel, development, riskBudget)
+    : null
+  const holdoutScored = oneYearScored && Boolean(tenYearSafetyMargin)
   const predictions = holdoutSealed ? holdout : walk.predictions
   const universeCount = holdoutSealed ? holdoutPanel.companies.length : panel.companies.length
   const promotionPanel = holdoutSealed ? holdoutPanel : panel
@@ -606,18 +627,23 @@ export function buildV4ResearchValidation (panel, { riskBudget = null, holdoutPa
     dataContract: contract,
     riskBudget,
     holdoutSealed,
-    holdoutScored: holdoutSealed,
+    holdoutScored,
     universeCount,
     refusedCount,
   })
+  if (tenYearSafetyMargin && !tenYearSafetyMargin.passed) promotion.blockers.push('V4_RESEARCH_PRIMARY_MARGIN_NOT_MET')
   if (fixedHoldout && holdoutSealCandidate && !safetyMarginFeasibility?.meetsMinimum) promotion.blockers.push('V4_RESEARCH_SAMPLE_INSUFFICIENT')
+  promotion.blockers = [...new Set(promotion.blockers)].sort()
+  promotion.eligibleForIndependentReview = promotion.blockers.length === 0
   return {
     ...base,
     status: promotion.blockers.length ? 'blocked' : 'eligible-for-independent-review',
     riskBudget: riskBudget ?? null,
     finalHoldout: {
       sealed: holdoutSealed,
-      scored: holdoutSealed,
+      scored: holdoutScored,
+      oneYearScored,
+      tenYearSafetyMargin,
       rows: holdoutRows.length,
       source: holdoutEvidence?.source ?? null,
       expectedUniverseHash: holdoutEvidence?.universeHash ?? null,
