@@ -6,6 +6,7 @@ import hashlib
 import json
 import re
 import unicodedata
+from collections import Counter
 from datetime import date, datetime
 from decimal import Decimal
 from pathlib import Path
@@ -100,6 +101,60 @@ def write_or_check(output, result, check):
             raise ValueError(f"FSDS intake differs from {output.name}")
     else:
         output.write_text(content, encoding="utf-8", newline="\n")
+
+
+def supplemental_identity_leads(cache, check):
+    roster_file = EVIDENCE / "select-sector-spdr-supplement-2014.json"
+    base_file = ROOT / "v4-continuation-preregistration-2015.json"
+    identity_file = EVIDENCE / "select-sector-fsds-intake-2015.json"
+    actions_file = EVIDENCE / "select-sector-historical-company-actions.json"
+    roster, base, identities, actions = map(read_json, (roster_file, base_file, identity_file, actions_file))
+    decision = base["universe"]["decisionAt"]
+    if roster["decisionAt"] != decision or identities["decisionAt"] != decision or identities["revision"] != RELEASE or roster["scored"]:
+        raise ValueError("Supplemental identity intake must use the frozen entry sources")
+    quarter_paths = [cache / f"sub-{quarter}.parquet" for quarter in ("2014q4", "2015q1")]
+    hashes = {path.name: file_hash(path) for path in quarter_paths}
+    if any(identities["sourceSha256"].get(name) != digest for name, digest in hashes.items()):
+        raise ValueError("Supplemental and original historical identity sources must match")
+
+    holdings = [{"sector": sector, "securityName": name, "shares": shares, "valueUSD": usd, "sourceLine": line}
+                for sector, table in roster["sectors"].items() for name, shares, usd, line in table["holdings"]]
+    if len(holdings) != roster["size"] or len({row["sourceLine"] for row in holdings}) != len(holdings):
+        raise ValueError("Supplemental holding lines must be complete and unique")
+    names = [re.sub(r"(?:\s+\([a-z]\))+$", "", row["securityName"]) for row in holdings]
+    with duckdb.connect() as connection:
+        mapped = history_leads(connection, quarter_paths, names, decision)
+    previously_researched = set(base["independence"]["priorIssuerCiks"])
+    registered = {entry["cik"] for row in identities["rows"] for entry in row["matches"]}
+    successors = {row["successorCik"] for row in actions["events"]
+                  if row.get("successorCik") and row["cik"] in registered | previously_researched}
+    preferred = {}
+    for row, lookup in sorted(zip(holdings, mapped, strict=True), key=lambda item: (-item[0]["valueUSD"], item[0]["sourceLine"])):
+        if len(lookup["matches"]) == 1:
+            preferred.setdefault(lookup["matches"][0]["cik"], row["sourceLine"])
+
+    rows = []
+    for row, lookup in zip(holdings, mapped, strict=True):
+        matches = lookup["matches"]
+        cik = matches[0]["cik"] if len(matches) == 1 else None
+        if not matches:
+            status = "historical-issuer-unmatched"
+        elif cik is None:
+            status = "historical-issuer-ambiguous"
+        elif cik in previously_researched or cik in registered or cik in successors:
+            status = "previous-roster-or-research-cik-match"
+        elif preferred[cik] != row["sourceLine"]:
+            status = "duplicate-filing-cik-lead"
+        else:
+            status = "pending-security-and-succession-verification"
+        rows.append({**row, "status": status, "matches": matches})
+    counts = dict(sorted(Counter(row["status"] for row in rows).items()))
+    result = {"schemaVersion": 1, "role": "supplemental-as-of-issuer-leads-only", "decisionAt": decision,
+              "revision": RELEASE, "sourceSha256": hashes, "inputSha256": {
+                  path.name: file_hash(path) for path in (roster_file, base_file, identity_file, actions_file)},
+              "counts": counts, "scoredIssuers": 0, "rows": rows}
+    write_or_check(EVIDENCE / "select-sector-fsds-supplemental-identities-2015.json", result, check)
+    print(json.dumps(counts, indent=2))
 
 
 def annual_filing_map(cache, check):
@@ -643,11 +698,15 @@ def main():
     mode.add_argument("--cash-scope", action="store_true")
     mode.add_argument("--entry-quarter")
     mode.add_argument("--entry-inventory", action="store_true")
+    mode.add_argument("--supplemental-identities", action="store_true")
     args = parser.parse_args()
     cache = args.data_dir
     release = (cache / "revision.txt").read_text(encoding="utf-8").strip()
     if release != RELEASE:
         raise ValueError("Unexpected FSDS mirror revision")
+    if args.supplemental_identities:
+        supplemental_identity_leads(cache, args.check)
+        return
     if args.annual_map:
         annual_filing_map(cache, args.check)
         return
