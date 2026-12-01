@@ -74,6 +74,8 @@
 
 ## 怎么跑
 
+`npx vite-node --script scripts/research/v4-currency-replay.mjs /path/to/filing-evidence.json` 复核报告币种及其估值影响。输入包含 `symbol`、`presentationCurrency`、`filedAt`、`source` 和 `annualDilutedEps`。每条每股收益证据记录 `periodEnd`、`value` 和报告小数位数 `decimals`。命令核对申报时间，并用快照的汇率将同一财年的每股收益对齐到报价口径。通过后单独复算报告币种对折现率的影响，同时展示 v3 和 2% 续营情景。结果输出到标准输出，适用于独立复核。
+
 在仓库根目录：
 
 ```bash
