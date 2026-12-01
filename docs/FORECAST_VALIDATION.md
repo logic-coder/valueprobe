@@ -76,6 +76,10 @@
 
 `npx vite-node --script scripts/research/v4-currency-replay.mjs /path/to/filing-evidence.json` 复核报告币种及其估值影响。输入包含 `symbol`、`presentationCurrency`、`filedAt`、`source` 和 `annualDilutedEps`。每条每股收益证据记录 `periodEnd`、`value` 和报告小数位数 `decimals`。命令核对申报时间，并用快照的汇率将同一财年的每股收益对齐到报价口径。通过后单独复算报告币种对折现率的影响，同时展示 v3 和 2% 续营情景。结果输出到标准输出，适用于独立复核。
 
+`node scripts/research/trailing-eps-evidence.mjs /path/to/eps-evidence.json` 复核较新中报能否与年报接续。输入包含 `asOf`、`annual`、`priorYtd` 和 `currentYtd`；每条稀释每股收益记录包括 `issuer`、`accountingBasis`、`consolidationBasis`、`currency`、`shareUnit`、`start`、`end`、`filedAt`、`source` 和 `value`。会计准则、合并范围和每股单位由复核者按原报填明。中报当期和同期比较必须来自同一份披露，累计期间长度差最多七天，以容纳周制财年。
+
+复算按全年减上年同期、加本年同期，沿用原披露币种和证券单位。各期稀释加权股数可能不同，因此结果为滚动每股收益近似值。换算到报价证券前还要独立核对存托凭证比例与汇率。该工具输出到标准输出，公开估值、盈利正常化和增速规则均沿用原有发布路径。
+
 在仓库根目录：
 
 ```bash
