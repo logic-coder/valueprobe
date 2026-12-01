@@ -44,6 +44,9 @@ TAGS = {
     "PaymentsForRepurchaseOfCommonStock": "USD",
     "ProceedsFromStockPlans": "USD",
     "ShareBasedCompensation": "USD",
+    "FinanceLeasePrincipalPayments": "USD",
+    "FinanceLeaseInterestPaymentOnLiability": "USD",
+    "OperatingLeasePayments": "USD",
     **SCALE_ANCHORS,
 }
 
@@ -206,7 +209,11 @@ def main():
         references = {
             "0000037996-26-000015": {"NetCashProvidedByUsedInOperatingActivities": 21_282_000_000,
                                     "WeightedAverageNumberOfSharesOutstandingBasic": 3_979_000_000},
-            "0000950170-22-004076": {BASIC_SHARES: 146_000_000, DILUTED_SHARES: 148_000_000},
+            "0000950170-22-004076": {BASIC_SHARES: 146_000_000, DILUTED_SHARES: 148_000_000,
+                                    "FinanceLeasePrincipalPayments": 93_000_000,
+                                    "FinanceLeaseInterestPaymentOnLiability": 105_000_000, "OperatingLeasePayments": 311_000_000},
+            "0001193125-26-115982": {"FinanceLeasePrincipalPayments": 75_000_000,
+                                    "FinanceLeaseInterestPaymentOnLiability": 117_000_000, "OperatingLeasePayments": 278_000_000},
             "0001564590-19-003670": {BASIC_SHARES: 351_000_000, DILUTED_SHARES: 351_800_000},
         }
     by_accession = {row["accession"]: row for row in all_filings}

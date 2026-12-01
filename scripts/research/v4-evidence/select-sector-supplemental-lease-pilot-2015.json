@@ -1,0 +1,369 @@
+{
+  "schemaVersion": 1,
+  "role": "conditional-property-financing-cash-attribution",
+  "decisionAt": "2015-03-03",
+  "ticker": "KSS",
+  "price": 74.5,
+  "discountRatePct": 10,
+  "scoredIssuers": 0,
+  "inputSha256": {
+    "select-sector-supplemental-ownership-cash-2015": "40446b87ed2ac9de5391158a6b782250b0eadb755d92ef2f5e2d540276e72b83",
+    "select-sector-supplemental-entry-replay-2015": "570f713bcf5b02135b1a5638129fe373dc9f8f4622d74ac3588f02d7676fe625"
+  },
+  "caseEvidence": {
+    "cik": 885639,
+    "sources": [
+      "https://www.sec.gov/Archives/edgar/data/885639/000088563916000033/kohls_10kx2015.htm",
+      "https://www.sec.gov/Archives/edgar/data/885639/000156459019009005/kss-10k_20190202.htm",
+      "https://www.sec.gov/Archives/edgar/data/885639/000095017022004076/kss-20220129.htm",
+      "https://www.sec.gov/Archives/edgar/data/885639/000095017023008444/kss-20230128.htm",
+      "https://www.sec.gov/Archives/edgar/data/885639/000119312526115982/kss-20260131.htm"
+    ],
+    "columns": [
+      "periodEnd",
+      "financeLeasePrincipalMillion",
+      "otherOrCombinedRepaymentsMillion",
+      "financingProceedsMillion",
+      "sourceIndex"
+    ],
+    "rows": [
+      [
+        "2016-01-30",
+        null,
+        114,
+        1,
+        0
+      ],
+      [
+        "2017-01-28",
+        null,
+        127,
+        11,
+        1
+      ],
+      [
+        "2018-02-03",
+        null,
+        138,
+        0,
+        1
+      ],
+      [
+        "2019-02-02",
+        null,
+        126,
+        0,
+        1
+      ],
+      [
+        "2020-02-01",
+        76,
+        37,
+        11,
+        2
+      ],
+      [
+        "2021-01-30",
+        69,
+        36,
+        9,
+        2
+      ],
+      [
+        "2022-01-29",
+        93,
+        32,
+        15,
+        2
+      ],
+      [
+        "2023-01-28",
+        86,
+        20,
+        11,
+        3
+      ],
+      [
+        "2024-02-03",
+        78,
+        15,
+        21,
+        4
+      ],
+      [
+        "2025-02-01",
+        74,
+        5,
+        1,
+        4
+      ],
+      [
+        "2026-01-31",
+        75,
+        8,
+        10,
+        4
+      ]
+    ]
+  },
+  "annual": [
+    {
+      "fy": 2016,
+      "periodStart": "2015-02-01",
+      "periodEnd": "2016-01-30",
+      "availableAt": "2016-03-18",
+      "source": "https://www.sec.gov/Archives/edgar/data/885639/000088563916000033/kohls_10kx2015.htm",
+      "postStart": "2015-03-04",
+      "totalDays": 364,
+      "postDays": 333,
+      "fraction": 0.9148,
+      "ocf": 1474000000,
+      "capex": 690000000,
+      "attributableCash": 717230769.2308,
+      "cashPerEntryShare": 3.7162,
+      "years": 0.9117,
+      "basicWeightedShares": 193000000,
+      "propertyFinancingOutflowUSD": 114000000,
+      "propertyFinancingProceedsUSD": 1000000,
+      "sourceOfPropertyFinancing": "https://www.sec.gov/Archives/edgar/data/885639/000088563916000033/kohls_10kx2015.htm"
+    },
+    {
+      "fy": 2017,
+      "periodStart": "2016-01-31",
+      "periodEnd": "2017-01-28",
+      "availableAt": "2017-03-17",
+      "source": "https://www.sec.gov/Archives/edgar/data/885639/000088563917000007/kohls_10kx2016.htm",
+      "postStart": "2016-01-31",
+      "totalDays": 364,
+      "postDays": 364,
+      "fraction": 1,
+      "ocf": 2148000000,
+      "capex": 768000000,
+      "attributableCash": 1380000000,
+      "cashPerEntryShare": 7.7528,
+      "years": 1.9083,
+      "basicWeightedShares": 178000000,
+      "propertyFinancingOutflowUSD": 127000000,
+      "propertyFinancingProceedsUSD": 11000000,
+      "sourceOfPropertyFinancing": "https://www.sec.gov/Archives/edgar/data/885639/000156459019009005/kss-10k_20190202.htm"
+    },
+    {
+      "fy": 2018,
+      "periodStart": "2017-01-29",
+      "periodEnd": "2018-02-03",
+      "availableAt": "2018-03-23",
+      "source": "https://www.sec.gov/Archives/edgar/data/885639/000156459018006671/kss-10k_20180203.htm",
+      "postStart": "2017-01-29",
+      "totalDays": 371,
+      "postDays": 371,
+      "fraction": 1,
+      "ocf": 1691000000,
+      "capex": 672000000,
+      "attributableCash": 1019000000,
+      "cashPerEntryShare": 6.1018,
+      "years": 2.924,
+      "basicWeightedShares": 167000000,
+      "propertyFinancingOutflowUSD": 138000000,
+      "propertyFinancingProceedsUSD": 0,
+      "sourceOfPropertyFinancing": "https://www.sec.gov/Archives/edgar/data/885639/000156459019009005/kss-10k_20190202.htm"
+    },
+    {
+      "fy": 2019,
+      "periodStart": "2018-02-04",
+      "periodEnd": "2019-02-02",
+      "availableAt": "2019-03-22",
+      "source": "https://www.sec.gov/Archives/edgar/data/885639/000156459019009005/kss-10k_20190202.htm",
+      "postStart": "2018-02-04",
+      "totalDays": 364,
+      "postDays": 364,
+      "fraction": 1,
+      "ocf": 2107000000,
+      "capex": 578000000,
+      "attributableCash": 1529000000,
+      "cashPerEntryShare": 9.3232,
+      "years": 3.9206,
+      "basicWeightedShares": 164000000,
+      "propertyFinancingOutflowUSD": 126000000,
+      "propertyFinancingProceedsUSD": 0,
+      "sourceOfPropertyFinancing": "https://www.sec.gov/Archives/edgar/data/885639/000156459019009005/kss-10k_20190202.htm"
+    },
+    {
+      "fy": 2020,
+      "periodStart": "2019-02-03",
+      "periodEnd": "2020-02-01",
+      "availableAt": "2020-03-18",
+      "source": "https://www.sec.gov/Archives/edgar/data/885639/000156459020011512/kss-10k_20200201.htm",
+      "postStart": "2019-02-03",
+      "totalDays": 364,
+      "postDays": 364,
+      "fraction": 1,
+      "ocf": 1657000000,
+      "capex": 855000000,
+      "attributableCash": 802000000,
+      "cashPerEntryShare": 5.1083,
+      "years": 4.9172,
+      "basicWeightedShares": 157000000,
+      "propertyFinancingOutflowUSD": 113000000,
+      "propertyFinancingProceedsUSD": 11000000,
+      "sourceOfPropertyFinancing": "https://www.sec.gov/Archives/edgar/data/885639/000095017022004076/kss-20220129.htm"
+    },
+    {
+      "fy": 2021,
+      "periodStart": "2020-02-02",
+      "periodEnd": "2021-01-30",
+      "availableAt": "2021-03-18",
+      "source": "https://www.sec.gov/Archives/edgar/data/885639/000156459021014145/kss-10k_20210130.htm",
+      "postStart": "2020-02-02",
+      "totalDays": 364,
+      "postDays": 364,
+      "fraction": 1,
+      "ocf": 1338000000,
+      "capex": 334000000,
+      "attributableCash": 1004000000,
+      "cashPerEntryShare": 6.5195,
+      "years": 5.9138,
+      "basicWeightedShares": 154000000,
+      "propertyFinancingOutflowUSD": 105000000,
+      "propertyFinancingProceedsUSD": 9000000,
+      "sourceOfPropertyFinancing": "https://www.sec.gov/Archives/edgar/data/885639/000095017022004076/kss-20220129.htm"
+    },
+    {
+      "fy": 2022,
+      "periodStart": "2021-01-31",
+      "periodEnd": "2022-01-29",
+      "availableAt": "2022-03-17",
+      "source": "https://www.sec.gov/Archives/edgar/data/885639/000095017022004076/kss-20220129.htm",
+      "postStart": "2021-01-31",
+      "totalDays": 364,
+      "postDays": 364,
+      "fraction": 1,
+      "ocf": 2271000000,
+      "capex": 605000000,
+      "attributableCash": 1666000000,
+      "cashPerEntryShare": 11.411,
+      "years": 6.9103,
+      "basicWeightedShares": 146000000,
+      "propertyFinancingOutflowUSD": 125000000,
+      "propertyFinancingProceedsUSD": 15000000,
+      "sourceOfPropertyFinancing": "https://www.sec.gov/Archives/edgar/data/885639/000095017022004076/kss-20220129.htm"
+    },
+    {
+      "fy": 2023,
+      "periodStart": "2022-01-30",
+      "periodEnd": "2023-01-28",
+      "availableAt": "2023-03-16",
+      "source": "https://www.sec.gov/Archives/edgar/data/885639/000095017023008444/kss-20230128.htm",
+      "postStart": "2022-01-30",
+      "totalDays": 364,
+      "postDays": 364,
+      "fraction": 1,
+      "ocf": 282000000,
+      "capex": 826000000,
+      "attributableCash": -544000000,
+      "cashPerEntryShare": -4.5333,
+      "years": 7.9069,
+      "basicWeightedShares": 120000000,
+      "propertyFinancingOutflowUSD": 106000000,
+      "propertyFinancingProceedsUSD": 11000000,
+      "sourceOfPropertyFinancing": "https://www.sec.gov/Archives/edgar/data/885639/000095017023008444/kss-20230128.htm"
+    },
+    {
+      "fy": 2024,
+      "periodStart": "2023-01-29",
+      "periodEnd": "2024-02-03",
+      "availableAt": "2024-03-21",
+      "source": "https://www.sec.gov/Archives/edgar/data/885639/000095017024034691/kss-20240203.htm",
+      "postStart": "2023-01-29",
+      "totalDays": 371,
+      "postDays": 371,
+      "fraction": 1,
+      "ocf": 1168000000,
+      "capex": 577000000,
+      "attributableCash": 591000000,
+      "cashPerEntryShare": 5.3727,
+      "years": 8.9227,
+      "basicWeightedShares": 110000000,
+      "propertyFinancingOutflowUSD": 93000000,
+      "propertyFinancingProceedsUSD": 21000000,
+      "sourceOfPropertyFinancing": "https://www.sec.gov/Archives/edgar/data/885639/000119312526115982/kss-20260131.htm"
+    },
+    {
+      "fy": 2025,
+      "periodStart": "2024-02-04",
+      "periodEnd": "2025-02-01",
+      "availableAt": "2025-03-20",
+      "source": "https://www.sec.gov/Archives/edgar/data/885639/000095017025042662/kss-20250201.htm",
+      "postStart": "2024-02-04",
+      "totalDays": 364,
+      "postDays": 364,
+      "fraction": 1,
+      "ocf": 648000000,
+      "capex": 466000000,
+      "attributableCash": 182000000,
+      "cashPerEntryShare": 1.6396,
+      "years": 9.9192,
+      "basicWeightedShares": 111000000,
+      "propertyFinancingOutflowUSD": 79000000,
+      "propertyFinancingProceedsUSD": 1000000,
+      "sourceOfPropertyFinancing": "https://www.sec.gov/Archives/edgar/data/885639/000119312526115982/kss-20260131.htm"
+    },
+    {
+      "fy": 2026,
+      "periodStart": "2025-02-02",
+      "periodEnd": "2026-01-31",
+      "availableAt": "2026-03-19",
+      "source": "https://www.sec.gov/Archives/edgar/data/885639/000119312526115982/kss-20260131.htm",
+      "postStart": "2025-02-02",
+      "totalDays": 364,
+      "postDays": 364,
+      "fraction": 1,
+      "ocf": 1380000000,
+      "capex": 372000000,
+      "attributableCash": 1008000000,
+      "cashPerEntryShare": 9,
+      "years": 10.9158,
+      "basicWeightedShares": 112000000,
+      "propertyFinancingOutflowUSD": 83000000,
+      "propertyFinancingProceedsUSD": 10000000,
+      "sourceOfPropertyFinancing": "https://www.sec.gov/Archives/edgar/data/885639/000119312526115982/kss-20260131.htm"
+    }
+  ],
+  "scenarios": {
+    "reportedOperatingCashLessCapex": {
+      "explicitOperatingValue": 37.6963,
+      "continuationValue": 31.7986,
+      "totalOperatingValue": 69.4949,
+      "classification": "continuation-dependent",
+      "requiredGrowthAtLastYearCashPct": 1.2518,
+      "lastYearValuesAtGrowthPct": {
+        "0": 69.4949,
+        "2": 78.2395,
+        "4": 92.8139
+      }
+    },
+    "lessPropertyFinancingPayments": {
+      "explicitOperatingValue": 32.8551,
+      "continuationValue": 29.1803,
+      "totalOperatingValue": 62.0353,
+      "classification": "overturned",
+      "requiredGrowthAtLastYearCashPct": 2.7971,
+      "lastYearValuesAtGrowthPct": {
+        "0": 62.0354,
+        "2": 70.06,
+        "4": 83.4342
+      }
+    },
+    "lessPaymentsPlusProceeds": {
+      "explicitOperatingValue": 33.201,
+      "continuationValue": 29.4957,
+      "totalOperatingValue": 62.6967,
+      "classification": "overturned",
+      "requiredGrowthAtLastYearCashPct": 2.6675,
+      "lastYearValuesAtGrowthPct": {
+        "0": 62.6967,
+        "2": 70.8081,
+        "4": 84.327
+      }
+    }
+  }
+}
