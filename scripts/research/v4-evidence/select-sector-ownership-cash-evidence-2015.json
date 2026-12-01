@@ -14,7 +14,7 @@
       "1": 41,
       "3": 29,
       "5": 22,
-      "10": 13
+      "10": 15
     },
     "alignedFactsByTag": {
       "CommonStockDividendsPerShareCashPaid": 213,
@@ -76,8 +76,8 @@
   "scoredIssuers": 0,
   "inputSha256": {
     "select-sector-security-lineage-2015.json": "ee0e2ec0dca5254454042ff1cb9f16e9a08c15706555e40cb9d497f5f2582acf",
-    "select-sector-fsds-cash-scope-2015.json": "640354947ce2837cd09422b6708d51a895cb661061941204262bdd19ddc97f64",
-    "select-sector-precise-filing-dates-2015.json.gz": "da034240c61503fb589f92b1af8f21c40b7c9f4f348e026d936cfdf1dfc58d13",
+    "select-sector-fsds-cash-scope-2015.json": "c47f8e448ad3b0c3f23fbbbb0c6b35d4fb99429bdc1e26a0f820f1d3091fbab9",
+    "select-sector-precise-filing-dates-2015.json.gz": "724fbc21bcc9a43ab646f871ddd5d9c6a365a00d72c133679255e687baf2a242",
     "select-sector-companyfacts-asof-2015.json.gz": "af80582504d2d305cc887b2fdfd14d1e48241396f18c9ca52db0b0a28cccfc3a"
   },
   "issuers": [
@@ -5731,9 +5731,18 @@
           "periodEnd": "2021-12-31",
           "filed": "2022-02-17",
           "source": "https://www.sec.gov/Archives/edgar/data/79879/000007987922000009/ppg-20211231.htm",
-          "cashScope": "additional-investment-review",
+          "cashScope": "matched-reported-cash-lines",
           "cfoUSD": "1562000000.0000",
           "capexUSD": "371000000.0000",
+          "unpaidCapitalEvidence": [
+            {
+              "report": "7",
+              "tag": "CapitalExpendituresIncurredButNotYetPaid",
+              "taxonomy": "us-gaap/2021",
+              "label": "Capital expenditures accrued within Accounts payable and accrued liabilities at year-end",
+              "valueUSD": "163000000.0000"
+            }
+          ],
           "investmentWorkingCapitalEvidence": [],
           "alignedFacts": {
             "CommonStockDividendsPerShareCashPaid": 2.26,
@@ -5757,9 +5766,18 @@
           "periodEnd": "2022-12-31",
           "filed": "2023-02-16",
           "source": "https://www.sec.gov/Archives/edgar/data/79879/000007987923000007/ppg-20221231.htm",
-          "cashScope": "additional-investment-review",
+          "cashScope": "matched-reported-cash-lines",
           "cfoUSD": "963000000.0000",
           "capexUSD": "518000000.0000",
+          "unpaidCapitalEvidence": [
+            {
+              "report": "7",
+              "tag": "CapitalExpendituresIncurredButNotYetPaid",
+              "taxonomy": "us-gaap/2021",
+              "label": "Capital expenditures accrued within Accounts payable and accrued liabilities at year-end",
+              "valueUSD": "76000000.0000"
+            }
+          ],
           "investmentWorkingCapitalEvidence": [],
           "alignedFacts": {
             "CommonStockDividendsPerShareCashPaid": 2.42,
@@ -5782,9 +5800,18 @@
           "periodEnd": "2023-12-31",
           "filed": "2024-02-15",
           "source": "https://www.sec.gov/Archives/edgar/data/79879/000007987924000040/ppg-20231231.htm",
-          "cashScope": "additional-investment-review",
+          "cashScope": "matched-reported-cash-lines",
           "cfoUSD": "2411000000.0000",
           "capexUSD": "549000000.0000",
+          "unpaidCapitalEvidence": [
+            {
+              "report": "7",
+              "tag": "CapitalExpendituresIncurredButNotYetPaid",
+              "taxonomy": "us-gaap/2023",
+              "label": "Capital expenditures accrued within Accounts payable and accrued liabilities at year-end",
+              "valueUSD": "174000000.0000"
+            }
+          ],
           "investmentWorkingCapitalEvidence": [],
           "alignedFacts": {
             "CommonStockDividendsPerShareCashPaid": 2.54,
@@ -5810,6 +5837,15 @@
           "cashScope": "discontinued-scope-review",
           "cfoUSD": "1420000000.0000",
           "capexUSD": "721000000.0000",
+          "unpaidCapitalEvidence": [
+            {
+              "report": "7",
+              "tag": "CapitalExpendituresIncurredButNotYetPaid",
+              "taxonomy": "us-gaap/2024",
+              "label": "Capital expenditures accrued within Accounts payable and accrued liabilities at year-end",
+              "valueUSD": "160000000.0000"
+            }
+          ],
           "investmentWorkingCapitalEvidence": [],
           "alignedFacts": {
             "CommonStockDividendsPerShareCashPaid": 2.66,
@@ -5833,9 +5869,18 @@
           "periodEnd": "2025-12-31",
           "filed": "2026-02-19",
           "source": "https://www.sec.gov/Archives/edgar/data/79879/000007987926000046/ppg-20251231.htm",
-          "cashScope": "additional-investment-review",
+          "cashScope": "matched-reported-cash-lines",
           "cfoUSD": "1941000000.0000",
           "capexUSD": "778000000.0000",
+          "unpaidCapitalEvidence": [
+            {
+              "report": "7",
+              "tag": "CapitalExpendituresIncurredButNotYetPaid",
+              "taxonomy": "us-gaap/2025",
+              "label": "Capital expenditures accrued within Accounts payable and accrued liabilities at year-end",
+              "valueUSD": "147000000.0000"
+            }
+          ],
           "investmentWorkingCapitalEvidence": [],
           "alignedFacts": {
             "CommonStockDividendsPerShareCashPaid": 2.78,
@@ -7974,6 +8019,15 @@
           "cashScope": "cash-flow-line-unresolved",
           "cfoUSD": "1091215000.0000",
           "capexUSD": null,
+          "unpaidCapitalEvidence": [
+            {
+              "report": "6",
+              "tag": "CapitalExpendituresIncurredButNotYetPaid",
+              "taxonomy": "us-gaap/2018",
+              "label": "Capital Expenditures Incurred but Not yet Paid",
+              "valueUSD": "66237000.0000"
+            }
+          ],
           "investmentWorkingCapitalEvidence": [],
           "alignedFacts": {
             "NetCashProvidedByUsedInOperatingActivities": 1091215000,
@@ -7996,6 +8050,15 @@
           "cashScope": "cash-flow-line-unresolved",
           "cfoUSD": "1190836000.0000",
           "capexUSD": null,
+          "unpaidCapitalEvidence": [
+            {
+              "report": "6",
+              "tag": "CapitalExpendituresIncurredButNotYetPaid",
+              "taxonomy": "us-gaap/2019",
+              "label": "Capital Expenditures Incurred but Not yet Paid",
+              "valueUSD": "51980000.0000"
+            }
+          ],
           "investmentWorkingCapitalEvidence": [],
           "alignedFacts": {
             "NetCashProvidedByUsedInOperatingActivities": 1190836000,
@@ -9615,6 +9678,15 @@
           "cashScope": "cash-flow-line-unresolved",
           "cfoUSD": "1796000000.0000",
           "capexUSD": null,
+          "unpaidCapitalEvidence": [
+            {
+              "report": "9",
+              "tag": "CapitalExpendituresIncurredButNotYetPaid",
+              "taxonomy": "us-gaap/2015",
+              "label": "Capital expenditures included in accounts payable",
+              "valueUSD": "44000000.0000"
+            }
+          ],
           "investmentWorkingCapitalEvidence": [],
           "alignedFacts": {
             "CommonStockDividendsPerShareCashPaid": 0.68,
@@ -9640,6 +9712,15 @@
           "cashScope": "cash-flow-line-unresolved",
           "cfoUSD": "4229000000.0000",
           "capexUSD": null,
+          "unpaidCapitalEvidence": [
+            {
+              "report": "8",
+              "tag": "CapitalExpendituresIncurredButNotYetPaid",
+              "taxonomy": "us-gaap/2016",
+              "label": "Capital expenditures included in accounts payable",
+              "valueUSD": "33000000.0000"
+            }
+          ],
           "investmentWorkingCapitalEvidence": [],
           "alignedFacts": {
             "CommonStockDividendsPerShareCashPaid": 0.68,
@@ -12450,7 +12531,8 @@
       "continuousSourceHorizons": [
         1,
         3,
-        5
+        5,
+        10
       ],
       "filings": [
         {
@@ -12671,9 +12753,18 @@
           "periodEnd": "2024-12-31",
           "filed": "2025-02-26",
           "source": "https://www.sec.gov/Archives/edgar/data/1012100/000162828025008091/see-20241231.htm",
-          "cashScope": "additional-investment-review",
+          "cashScope": "matched-reported-cash-lines",
           "cfoUSD": "728000000.0000",
           "capexUSD": "220200000.0000",
+          "unpaidCapitalEvidence": [
+            {
+              "report": "9",
+              "tag": "CapitalExpendituresIncurredButNotYetPaid",
+              "taxonomy": "us-gaap/2024",
+              "label": "Accrued capital expenditures",
+              "valueUSD": "33000000.0000"
+            }
+          ],
           "investmentWorkingCapitalEvidence": [],
           "alignedFacts": {
             "CommonStockDividendsPerShareCashPaid": 0.8,
@@ -12694,9 +12785,18 @@
           "periodEnd": "2025-12-31",
           "filed": "2026-03-02",
           "source": "https://www.sec.gov/Archives/edgar/data/1012100/000101210026000016/see-20251231.htm",
-          "cashScope": "additional-investment-review",
+          "cashScope": "matched-reported-cash-lines",
           "cfoUSD": "628000000.0000",
           "capexUSD": "169500000.0000",
+          "unpaidCapitalEvidence": [
+            {
+              "report": "9",
+              "tag": "CapitalExpendituresIncurredButNotYetPaid",
+              "taxonomy": "us-gaap/2025",
+              "label": "Accrued capital expenditures",
+              "valueUSD": "32400000.0000"
+            }
+          ],
           "investmentWorkingCapitalEvidence": [],
           "alignedFacts": {
             "CommonStockDividendsPerShareCashPaid": 0.8,
@@ -14434,6 +14534,15 @@
           "cashScope": "matched-reported-cash-lines",
           "cfoUSD": "1012782000.0000",
           "capexUSD": "61266000.0000",
+          "unpaidCapitalEvidence": [
+            {
+              "report": "8",
+              "tag": "CapitalExpendituresIncurredButNotYetPaid",
+              "taxonomy": "us-gaap/2018",
+              "label": "Accrued fixed and intangible asset purchases",
+              "valueUSD": "11917000.0000"
+            }
+          ],
           "investmentWorkingCapitalEvidence": [],
           "alignedFacts": {
             "NetCashProvidedByUsedInOperatingActivities": 1012782000,
@@ -17354,6 +17463,15 @@
           "cashScope": "matched-reported-cash-lines",
           "cfoUSD": "16108000000.0000",
           "capexUSD": "4491000000.0000",
+          "unpaidCapitalEvidence": [
+            {
+              "report": "7",
+              "tag": "CapitalExpendituresIncurredButNotYetPaid",
+              "taxonomy": "us-gaap/2016",
+              "label": "Net change in accounts payable, accrued expenses and other current liabilities, and other liabilities related to property and equipment additions",
+              "valueUSD": "272000000.0000"
+            }
+          ],
           "investmentWorkingCapitalEvidence": [],
           "alignedFacts": {
             "NetCashProvidedByUsedInOperatingActivities": 16108000000,
@@ -17372,6 +17490,15 @@
           "cashScope": "matched-reported-cash-lines",
           "cfoUSD": "24216000000.0000",
           "capexUSD": "6733000000.0000",
+          "unpaidCapitalEvidence": [
+            {
+              "report": "7",
+              "tag": "CapitalExpendituresIncurredButNotYetPaid",
+              "taxonomy": "us-gaap/2017",
+              "label": "Net change in accounts payable, accrued expenses and other current liabilities, and other liabilities related to property and equipment additions",
+              "valueUSD": "363000000.0000"
+            }
+          ],
           "investmentWorkingCapitalEvidence": [],
           "alignedFacts": {
             "NetCashProvidedByUsedInOperatingActivities": 24216000000,
@@ -17410,6 +17537,15 @@
           "cashScope": "cash-flow-line-unresolved",
           "cfoUSD": "36314000000.0000",
           "capexUSD": null,
+          "unpaidCapitalEvidence": [
+            {
+              "report": "7",
+              "tag": "CapitalExpendituresIncurredButNotYetPaid",
+              "taxonomy": "us-gaap/2019",
+              "label": "Property and equipment in accounts payable and accrued liabilities",
+              "valueUSD": "1887000000.0000"
+            }
+          ],
           "investmentWorkingCapitalEvidence": [],
           "alignedFacts": {
             "NetCashProvidedByUsedInOperatingActivities": 36314000000,
@@ -17429,6 +17565,15 @@
           "cashScope": "matched-reported-cash-lines",
           "cfoUSD": "38747000000.0000",
           "capexUSD": "15115000000.0000",
+          "unpaidCapitalEvidence": [
+            {
+              "report": "7",
+              "tag": "CapitalExpendituresIncurredButNotYetPaid",
+              "taxonomy": "us-gaap/2020",
+              "label": "Property and equipment in accounts payable and accrued expenses and other current liabilities",
+              "valueUSD": "2201000000.0000"
+            }
+          ],
           "investmentWorkingCapitalEvidence": [],
           "alignedFacts": {
             "NetCashProvidedByUsedInOperatingActivities": 38747000000,
@@ -17448,6 +17593,15 @@
           "cashScope": "matched-reported-cash-lines",
           "cfoUSD": "57683000000.0000",
           "capexUSD": "18567000000.0000",
+          "unpaidCapitalEvidence": [
+            {
+              "report": "8",
+              "tag": "CapitalExpendituresIncurredButNotYetPaid",
+              "taxonomy": "us-gaap/2021",
+              "label": "Property and equipment in accounts payable and accrued expenses and other current liabilities",
+              "valueUSD": "3404000000.0000"
+            }
+          ],
           "investmentWorkingCapitalEvidence": [],
           "alignedFacts": {
             "NetCashProvidedByUsedInOperatingActivities": 57683000000,
@@ -17467,6 +17621,15 @@
           "cashScope": "matched-reported-cash-lines",
           "cfoUSD": "50475000000.0000",
           "capexUSD": "31431000000.0000",
+          "unpaidCapitalEvidence": [
+            {
+              "report": "8",
+              "tag": "CapitalExpendituresIncurredButNotYetPaid",
+              "taxonomy": "us-gaap/2022",
+              "label": "Property and equipment in accounts payable and accrued expenses and other current liabilities",
+              "valueUSD": "3319000000.0000"
+            }
+          ],
           "investmentWorkingCapitalEvidence": [],
           "alignedFacts": {
             "NetCashProvidedByUsedInOperatingActivities": 50475000000,
@@ -17486,6 +17649,15 @@
           "cashScope": "matched-reported-cash-lines",
           "cfoUSD": "71113000000.0000",
           "capexUSD": "27266000000.0000",
+          "unpaidCapitalEvidence": [
+            {
+              "report": "8",
+              "tag": "CapitalExpendituresIncurredButNotYetPaid",
+              "taxonomy": "us-gaap/2023",
+              "label": "Property and equipment in accounts payable and accrued expenses and other current liabilities",
+              "valueUSD": "4105000000.0000"
+            }
+          ],
           "investmentWorkingCapitalEvidence": [],
           "alignedFacts": {
             "NetCashProvidedByUsedInOperatingActivities": 71113000000,
@@ -17505,6 +17677,15 @@
           "cashScope": "matched-reported-cash-lines",
           "cfoUSD": "91328000000.0000",
           "capexUSD": "37256000000.0000",
+          "unpaidCapitalEvidence": [
+            {
+              "report": "9",
+              "tag": "CapitalExpendituresIncurredButNotYetPaid",
+              "taxonomy": "us-gaap/2024",
+              "label": "Property and equipment in accounts payable and accrued expenses and other current liabilities",
+              "valueUSD": "7127000000.0000"
+            }
+          ],
           "investmentWorkingCapitalEvidence": [],
           "alignedFacts": {
             "CommonStockDividendsPerShareDeclared": 2,
@@ -17526,6 +17707,15 @@
           "cashScope": "matched-reported-cash-lines",
           "cfoUSD": "115800000000.0000",
           "capexUSD": "69691000000.0000",
+          "unpaidCapitalEvidence": [
+            {
+              "report": "9",
+              "tag": "CapitalExpendituresIncurredButNotYetPaid",
+              "taxonomy": "us-gaap/2025",
+              "label": "Property and equipment in accounts payable and accrued expenses and other current liabilities",
+              "valueUSD": "9331000000.0000"
+            }
+          ],
           "investmentWorkingCapitalEvidence": [],
           "alignedFacts": {
             "CommonStockDividendsPerShareDeclared": 2.1,
@@ -17546,7 +17736,8 @@
       "continuousSourceHorizons": [
         1,
         3,
-        5
+        5,
+        10
       ],
       "filings": [
         {
@@ -17771,9 +17962,18 @@
           "periodEnd": "2024-05-31",
           "filed": "2024-06-20",
           "source": "https://www.sec.gov/Archives/edgar/data/1341439/000095017024075605/orcl-20240531.htm",
-          "cashScope": "additional-investment-review",
+          "cashScope": "matched-reported-cash-lines",
           "cfoUSD": "18673000000.0000",
           "capexUSD": "6866000000.0000",
+          "unpaidCapitalEvidence": [
+            {
+              "report": "8",
+              "tag": "CapitalExpendituresIncurredButNotYetPaid",
+              "taxonomy": "us-gaap/2023",
+              "label": "Unpaid capital expenditures",
+              "valueUSD": "1637000000.0000"
+            }
+          ],
           "investmentWorkingCapitalEvidence": [],
           "alignedFacts": {
             "CommonStockDividendsPerShareCashPaid": 1.6,
@@ -17794,9 +17994,18 @@
           "periodEnd": "2025-05-31",
           "filed": "2025-06-18",
           "source": "https://www.sec.gov/Archives/edgar/data/1341439/000095017025087926/orcl-20250531.htm",
-          "cashScope": "additional-investment-review",
+          "cashScope": "matched-reported-cash-lines",
           "cfoUSD": "20821000000.0000",
           "capexUSD": "21215000000.0000",
+          "unpaidCapitalEvidence": [
+            {
+              "report": "8",
+              "tag": "CapitalExpendituresIncurredButNotYetPaid",
+              "taxonomy": "us-gaap/2024",
+              "label": "Unpaid capital expenditures",
+              "valueUSD": "2970000000.0000"
+            }
+          ],
           "investmentWorkingCapitalEvidence": [],
           "alignedFacts": {
             "CommonStockDividendsPerShareCashPaid": 1.7,
@@ -17829,6 +18038,15 @@
           "cashScope": "matched-reported-cash-lines",
           "cfoUSD": "2247000000.0000",
           "capexUSD": "2848000000.0000",
+          "unpaidCapitalEvidence": [
+            {
+              "report": "7",
+              "tag": "CapitalExpendituresIncurredButNotYetPaid",
+              "taxonomy": "us-gaap/2015",
+              "label": "Property, plant and equipment non-cash accruals",
+              "valueUSD": "192000000.0000"
+            }
+          ],
           "investmentWorkingCapitalEvidence": [],
           "alignedFacts": {
             "CommonStockDividendsPerShareDeclared": 1.48,
@@ -17855,6 +18073,15 @@
           "cashScope": "matched-reported-cash-lines",
           "cfoUSD": "2026000000.0000",
           "capexUSD": "3623000000.0000",
+          "unpaidCapitalEvidence": [
+            {
+              "report": "7",
+              "tag": "CapitalExpendituresIncurredButNotYetPaid",
+              "taxonomy": "us-gaap/2016",
+              "label": "Property, plant and equipment non-cash accruals",
+              "valueUSD": "392000000.0000"
+            }
+          ],
           "investmentWorkingCapitalEvidence": [],
           "alignedFacts": {
             "CommonStockDividendsPerShareDeclared": 1.62,
@@ -19110,6 +19337,15 @@
           "cashScope": "matched-reported-cash-lines",
           "cfoUSD": "4601000000.0000",
           "capexUSD": "3188000000.0000",
+          "unpaidCapitalEvidence": [
+            {
+              "report": "7",
+              "tag": "CapitalExpendituresIncurredButNotYetPaid",
+              "taxonomy": "us-gaap/2017",
+              "label": "Increase in property, plant and equipment from both accruals and contractor retainage",
+              "valueUSD": "14000000.0000"
+            }
+          ],
           "investmentWorkingCapitalEvidence": [],
           "alignedFacts": {
             "CommonStockDividendsPerShareDeclared": 0.5,
@@ -19135,6 +19371,15 @@
           "cashScope": "matched-reported-cash-lines",
           "cfoUSD": "5043000000.0000",
           "capexUSD": "2904000000.0000",
+          "unpaidCapitalEvidence": [
+            {
+              "report": "7",
+              "tag": "CapitalExpendituresIncurredButNotYetPaid",
+              "taxonomy": "us-gaap/2018",
+              "label": "Increase in property, plant and equipment from both accruals and contractor retainage",
+              "valueUSD": "30000000.0000"
+            }
+          ],
           "investmentWorkingCapitalEvidence": [],
           "alignedFacts": {
             "CommonStockDividendsPerShareDeclared": 0.8,
@@ -19209,6 +19454,15 @@
           "cashScope": "matched-reported-cash-lines",
           "cfoUSD": "5708000000.0000",
           "capexUSD": "1281000000.0000",
+          "unpaidCapitalEvidence": [
+            {
+              "report": "8",
+              "tag": "CapitalExpendituresIncurredButNotYetPaid",
+              "taxonomy": "us-gaap/2021",
+              "label": "Increase in property, plant and equipment from both accruals and contractor retainage",
+              "valueUSD": "74000000.0000"
+            }
+          ],
           "investmentWorkingCapitalEvidence": [],
           "alignedFacts": {
             "CommonStockDividendsPerShareCashPaid": 1.0725,
@@ -19234,6 +19488,15 @@
           "cashScope": "matched-reported-cash-lines",
           "cfoUSD": "4967000000.0000",
           "capexUSD": "1621000000.0000",
+          "unpaidCapitalEvidence": [
+            {
+              "report": "8",
+              "tag": "CapitalExpendituresIncurredButNotYetPaid",
+              "taxonomy": "us-gaap/2022",
+              "label": "Increase in property, plant and equipment from both accruals and contractor retainage",
+              "valueUSD": "72000000.0000"
+            }
+          ],
           "investmentWorkingCapitalEvidence": [],
           "alignedFacts": {
             "CommonStockDividendsPerShareCashPaid": 1.1025,
@@ -19259,6 +19522,15 @@
           "cashScope": "matched-reported-cash-lines",
           "cfoUSD": "6491000000.0000",
           "capexUSD": "2317000000.0000",
+          "unpaidCapitalEvidence": [
+            {
+              "report": "8",
+              "tag": "CapitalExpendituresIncurredButNotYetPaid",
+              "taxonomy": "us-gaap/2023",
+              "label": "Net increase in property, plant and equipment from both accruals and contractor retainage",
+              "valueUSD": "120000000.0000"
+            }
+          ],
           "investmentWorkingCapitalEvidence": [],
           "alignedFacts": {
             "CommonStockDividendsPerShareCashPaid": 1.125,
@@ -19285,6 +19557,15 @@
           "cashScope": "matched-reported-cash-lines",
           "cfoUSD": "5635000000.0000",
           "capexUSD": "2629000000.0000",
+          "unpaidCapitalEvidence": [
+            {
+              "report": "8",
+              "tag": "CapitalExpendituresIncurredButNotYetPaid",
+              "taxonomy": "us-gaap/2024",
+              "label": "Net increase in property, plant and equipment from both accruals and contractor retainage",
+              "valueUSD": "50000000.0000"
+            }
+          ],
           "investmentWorkingCapitalEvidence": [],
           "alignedFacts": {
             "CommonStockDividendsPerShareCashPaid": 1.145,
@@ -19311,6 +19592,15 @@
           "cashScope": "matched-reported-cash-lines",
           "cfoUSD": "5917000000.0000",
           "capexUSD": "3026000000.0000",
+          "unpaidCapitalEvidence": [
+            {
+              "report": "8",
+              "tag": "CapitalExpendituresIncurredButNotYetPaid",
+              "taxonomy": "us-gaap/2025",
+              "label": "Net increase in property, plant, and equipment from both accruals and contractor retainage",
+              "valueUSD": ""
+            }
+          ],
           "investmentWorkingCapitalEvidence": [],
           "alignedFacts": {
             "CommonStockDividendsPerShareCashPaid": 1.165,

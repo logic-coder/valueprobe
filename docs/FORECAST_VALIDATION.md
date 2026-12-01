@@ -62,9 +62,11 @@
 
 同期年报封面为其中 80 家核对了普通股及上市地。结合此前已核实的证券，`npx vite-node --script scripts/research/v4-expanded-entry-replay.mjs --check` 复算了 82 家，74 家出值，63 家可比较入场价。v3 与续营候选分别有 22、18 个正信号。Google 的持仓列为 Class A，持股申报的发行人代码指向 Class C，年末每股核验未通过。2015 年的换股公告又证实 Google 与候选登记时已排除的 Alphabet 是同一经济继承链，因此该记录保留在核验台账并排除出独立复算。 [Google 和 Alphabet 换股申报](https://www.sec.gov/Archives/edgar/data/1652044/000119312515336577/d82837d8k12b.htm)
 
-合并入场数据与结果方的字段覆盖后，`npm run research:v4:continuation-intake` 显示，报价可比且现金与加权股数资料连续的 1、3、5、10 年样本分别为 29、21、16、12 家。十年组从 8 家增至 12 家，新增 Motorola Solutions、EOG Resources、Eastman Chemical 和 Seagate。其中 v3 正信号由 3 增至 7 个，候选由 2 增至 5 个。EOG 是四只新增中唯一入场判断由正变为非正的案例，其投资营运资金和股东归属仍需核对。登记的长期验收要求至少 20 个可判定正信号和至少 20 个配对发行人。个股仍沿用已披露的短历史出值规则。
+合并入场数据与结果方的字段覆盖后，`npm run research:v4:continuation-intake` 显示，报价可比且现金与加权股数资料连续的 1、3、5、10 年样本分别为 29、21、16、14 家。十年组中 v3 与候选分别有 8 个和 6 个正信号，股东归属仍待核对。EOG 的入场判断由正变为非正，其投资营运资金和股东归属仍需核对。登记的长期验收要求至少 20 个可判定正信号和至少 20 个配对发行人。现有 63 家可比较入场价的公司共支持 18 个候选正信号，即便全部补全结果，也需要新增可比较样本。个股仍沿用已披露的短历史出值规则。
 
-`python scripts/research/v4-ownership-cash-evidence.py --check` 将 85 家的 731 份首次年报与同申报编号的 Company Facts 对齐。686 份对上了经营现金的确切期间，649 份对上了同期基本加权股数。已核对历史证券身份的 13 家中，143 份年报有 142 份对上经营现金期间。完整覆盖入场日期、连续现金和加权股数的 1、3、5、10 年路径分别有 41、29、22、13 家。Ball、NetApp 和 CF Industries 的四份原始年报用于抽查。现金分配、收购付款、投资营运资金和少数股东融资分别保留，缺报项目留空。
+`python scripts/research/v4-ownership-cash-evidence.py --check` 将 85 家的 731 份首次年报与同申报编号的 Company Facts 对齐。686 份对上了经营现金的确切期间，649 份对上了同期基本加权股数。已核对历史证券身份的 13 家中，143 份年报有 142 份对上经营现金期间。完整覆盖入场日期、连续现金和加权股数的 1、3、5、10 年路径分别有 41、29、22、15 家。Ball、NetApp 和 CF Industries 的四份原始年报用于抽查。现金分配、收购付款、投资营运资金和少数股东融资分别保留，缺报项目留空。
+
+现金流归档单列尚未支付的资本开支。731 份年报中，32 份保留了这类披露，8 份因此解除额外现金投资待核。Oracle 和 Sealed Air 的十年现金字段因此接续。Oracle 2024、2025 两年资本开支的现金付款分别为 68.66 亿和 212.15 亿美元，另行披露的未付资本开支分别为 16.37 亿和 29.70 亿美元。未付款用于追踪后续投入义务，当年实际现金复算采用现金流量表的已付款行。 [Oracle 2024 年报](https://www.sec.gov/Archives/edgar/data/1341439/000095017024075605/orcl-20240531.htm) · [Oracle 2025 年报](https://www.sec.gov/Archives/edgar/data/1341439/000095017025087926/orcl-20250531.htm)
 
 `npx vite-node --script scripts/research/v4-ownership-cash-pilot.mjs --check` 比较三种不同经济情形。CF Industries 按入场前固定股数计算的显式经营现金现值为 118.76 美元，按每年基本加权股数并换算回入场份额为 146.00 美元，扣除少数股东现金分配后为 112.55 美元。CHS 2016 年入股支付的 28 亿美元单列为融资。NetApp 的固定股数、逐年股数、逐年股数且扣除已报告现金收购三种口径分别为 21.13、27.22、21.40 美元。NetApp 的入场报价 38.03 美元高于三种显式现金现值，后续价值仍依赖续营假设。以上均为每一股入场股份的现值，首个不完整财年按天数分摊。条件比较保留为敏感性结果，股东归属待核的样本仍计为未评分。 [CF Industries 2016 年报](https://www.sec.gov/Archives/edgar/data/1324404/000132440417000007/cf-12312016x10k.htm) · [CF Industries 2025 年报](https://www.sec.gov/Archives/edgar/data/1324404/000132440426000007/cf-20251231.htm) · [NetApp 2025 年报](https://www.sec.gov/Archives/edgar/data/1002047/000095017025083705/ntap-20250425.htm)
 

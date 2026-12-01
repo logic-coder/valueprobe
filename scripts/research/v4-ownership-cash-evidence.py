@@ -68,6 +68,7 @@ def filing_evidence(metadata, scope, facts):
     return {"accession": metadata["accession"], "periodStart": period_start, "periodEnd": metadata["periodEnd"],
             "filed": metadata["filingDate"], "source": metadata.get("primaryDocument", metadata["filingIndex"]),
             "cashScope": scope["status"], "cfoUSD": scope.get("cfoUSD"), "capexUSD": scope.get("capexUSD"),
+            **({"unpaidCapitalEvidence": scope["unpaidCapitalEvidence"]} if "unpaidCapitalEvidence" in scope else {}),
             "investmentWorkingCapitalEvidence": scope.get("investmentWorkingCapitalEvidence", []),
             "alignedFacts": aligned, "otherFacts": {tag: rows for tag, rows in groups.items() if tag not in aligned}}
 

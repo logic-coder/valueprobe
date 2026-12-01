@@ -381,8 +381,9 @@ def scoped_cash_facts(rows):
             capex_rows = [row for _, _, pair in pairs for row in pair]
             capex_basis = "complementary-reported-lines"
     represented = {(row["tag"], row["valueUSD"]) for row in capex_rows}
+    unpaid_capex = candidates({"CapitalExpendituresIncurredButNotYetPaid"}, lambda _: True)
     additional = [row for row in rows if row["valueUSD"] and Decimal(row["valueUSD"]) != 0
-                  and (row["tag"], row["valueUSD"]) not in represented and row not in broad_capital
+                  and (row["tag"], row["valueUSD"]) not in represented and row not in broad_capital and row not in unpaid_capex
                   and (row["tag"] == "PaymentsForCapitalImprovements" or row in oil_rows or row in other_ppe_rows
                        or re.search(r"turnaround|catalyst|capital expenditures|acreage purchases|acquisitions of oil and (?:natural )?gas properties", label(row)))]
     if capex is not None:
@@ -409,6 +410,7 @@ def scoped_cash_facts(rows):
         status = "matched-reported-cash-lines"
     return {"status": status, "cfoEvidence": cfo_rows, "capexEvidence": capex_rows,
             "capexBasis": capex_basis, "aggregateCapitalEvidence": broad_capital,
+            **({"unpaidCapitalEvidence": unpaid_capex} if unpaid_capex else {}),
             "investmentWorkingCapitalEvidence": investment_working_capital,
             "additionalInvestmentEvidence": additional, "currentDiscontinuedCashEvidence": current_discontinued_cash,
             "cfoUSD": str(cfo) if cfo is not None else None,
@@ -465,6 +467,7 @@ def archive_cash_scope(cache, check):
         for row in issuer["filings"]:
             counts[row["status"]] = counts.get(row["status"], 0) + 1
     cross_checks = []
+    by_accession = {row["accession"]: row for issuer in issuers for row in issuer["filings"]}
     if "2016q1" in sources:
         reference = {
             "0000045012-16-000272": (2_906_000_000, 2_184_000_000, "matched-reported-cash-lines",
@@ -484,7 +487,6 @@ def archive_cash_scope(cache, check):
             "0001193125-16-472901": (7_572_000_000, None, "capital-investment-scope-review",
                                     "https://www.sec.gov/Archives/edgar/data/1163165/000119312516472901/d145414d10k.htm"),
         }
-        by_accession = {row["accession"]: row for issuer in issuers for row in issuer["filings"]}
         for accession, (cfo, capex, status, source) in reference.items():
             row = by_accession[accession]
             amounts = tuple(Decimal(row[key]) if row[key] is not None else None for key in ("cfoUSD", "capexUSD"))
@@ -498,6 +500,22 @@ def archive_cash_scope(cache, check):
         eog_cash = by_accession["0000821189-16-000054"]["investmentWorkingCapitalEvidence"]
         if {Decimal(row["valueUSD"]) for row in eog_cash} != {499_767_000, -499_900_000}:
             raise ValueError("Investing working capital differs from the verified original")
+    for accession, quarter, cfo, capex, unpaid, source in [
+        ("0000950170-24-075605", "2024q2", 18_673_000_000, 6_866_000_000, 1_637_000_000,
+         "https://www.sec.gov/Archives/edgar/data/1341439/000095017024075605/orcl-20240531.htm"),
+        ("0000950170-25-087926", "2025q2", 20_821_000_000, 21_215_000_000, 2_970_000_000,
+         "https://www.sec.gov/Archives/edgar/data/1341439/000095017025087926/orcl-20250531.htm"),
+    ]:
+        if quarter not in sources:
+            continue
+        row = by_accession[accession]
+        status = "matched-reported-cash-lines"
+        amounts = tuple(Decimal(row[key]) if row[key] is not None else None for key in ("cfoUSD", "capexUSD"))
+        unpaid_values = {Decimal(fact["valueUSD"]) for fact in row.get("unpaidCapitalEvidence", [])}
+        if (*amounts, row["status"]) != (cfo, capex, status) or unpaid_values != {unpaid}:
+            raise ValueError(f"Cash or unpaid capital expenditures disagree with the verified original: {accession}")
+        cross_checks.append({"accession": accession, "cfoUSD": cfo, "capexUSD": capex, "unpaidCapitalUSD": unpaid,
+                             "status": status, "source": source})
     result = {
         "schemaVersion": 1, "role": "reported-statement-scope-awaiting-claim-reconciliation",
         "revision": RELEASE, "decisionAt": inventory["decisionAt"],
