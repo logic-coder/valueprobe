@@ -419,7 +419,8 @@ def scoped_cash_facts(rows):
                     "additions to property plant and equipment", "purchases of property and equipment",
                     "purchase of property and equipment", "acquisition of property and equipment",
                     "additions to properties and equipment", "expenditures for property plant and equipment",
-                    "capital expenditures including rig construction", "acquisition of property equipment and leasehold improvements"}
+                    "capital expenditures including rig construction", "acquisition of property equipment and leasehold improvements",
+                    "property and equipment purchases"}
     capex_rows = candidates({CAPEX_TAG, CAPEX_ALT_TAG}, lambda value: value in capex_labels)
     capex_rows += candidates({CAPEX_TAG}, lambda value: value == "additions to property and investments")
     broad_capital = candidates({CAPEX_TAG, CAPEX_ALT_TAG}, lambda value: value in {
@@ -434,6 +435,16 @@ def scoped_cash_facts(rows):
     cfo = single(cfo_rows)
     capex = single(capex_rows)
     capex_basis = "reported-line" if capex is not None else None
+    if not capex_rows and cfo is not None:
+        cfo_reports = {row["report"] for row in cfo_rows}
+        net_property_rows = [row for row in rows if row["report"] in cfo_reports and row["valueUSD"] is not None
+                             and label(row) in {"property and equipment purchases net", "purchases of property and equipment net"}
+                             and ((row["tag"] in {CAPEX_TAG, CAPEX_ALT_TAG} and row["taxonomy"].startswith("us-gaap/"))
+                                  or row["tag"] == "PaymentsForProceedsFromPropertyPlantAndEquipment")]
+        net_property = single(net_property_rows)
+        if net_property is not None:
+            capex, capex_rows = net_property, net_property_rows
+            capex_basis = "reported-net-property-purchases"
     if not capex_rows and cfo is not None:
         # Combine complementary components only within one presentation of the cash-flow statement.
         pairs = []

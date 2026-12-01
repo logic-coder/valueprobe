@@ -262,13 +262,13 @@
     "issuers": 85,
     "filings": 731,
     "byStatus": {
-      "cash-flow-line-unresolved": 214,
+      "cash-flow-line-unresolved": 212,
       "discontinued-scope-review": 62,
       "capital-investment-scope-review": 13,
-      "matched-reported-cash-lines": 432,
+      "matched-reported-cash-lines": 434,
       "additional-investment-review": 10
     },
-    "maturePathsWithAllCashLinesMatched": 20
+    "maturePathsWithAllCashLinesMatched": 21
   },
   "scoredIssuers": 0,
   "issuers": [
@@ -24436,7 +24436,7 @@
           "acceptedAsIndexed": "2019-01-31 16:58:00.0",
           "numericQuarter": "2019q1",
           "filingIndex": "https://www.sec.gov/Archives/edgar/data/1326801/000132680119000009/0001326801-19-000009-index.htm",
-          "status": "cash-flow-line-unresolved",
+          "status": "matched-reported-cash-lines",
           "cfoEvidence": [
             {
               "report": "7",
@@ -24446,14 +24446,22 @@
               "valueUSD": "29274000000.0000"
             }
           ],
-          "capexEvidence": [],
-          "capexBasis": null,
+          "capexEvidence": [
+            {
+              "report": "7",
+              "tag": "PaymentsToAcquirePropertyPlantAndEquipment",
+              "taxonomy": "us-gaap/2018",
+              "label": "Purchases of property and equipment, net",
+              "valueUSD": "13915000000.0000"
+            }
+          ],
+          "capexBasis": "reported-net-property-purchases",
           "aggregateCapitalEvidence": [],
           "investmentWorkingCapitalEvidence": [],
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "29274000000.0000",
-          "capexUSD": null
+          "capexUSD": "13915000000.0000"
         },
         {
           "cik": 1326801,
@@ -24463,7 +24471,7 @@
           "acceptedAsIndexed": "2020-01-29 21:12:00.0",
           "numericQuarter": "2020q1",
           "filingIndex": "https://www.sec.gov/Archives/edgar/data/1326801/000132680120000013/0001326801-20-000013-index.htm",
-          "status": "cash-flow-line-unresolved",
+          "status": "matched-reported-cash-lines",
           "cfoEvidence": [
             {
               "report": "7",
@@ -24473,8 +24481,16 @@
               "valueUSD": "36314000000.0000"
             }
           ],
-          "capexEvidence": [],
-          "capexBasis": null,
+          "capexEvidence": [
+            {
+              "report": "7",
+              "tag": "PaymentsToAcquirePropertyPlantAndEquipment",
+              "taxonomy": "us-gaap/2019",
+              "label": "Purchases of property and equipment, net",
+              "valueUSD": "15102000000.0000"
+            }
+          ],
+          "capexBasis": "reported-net-property-purchases",
           "aggregateCapitalEvidence": [],
           "unpaidCapitalEvidence": [
             {
@@ -24489,7 +24505,7 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "36314000000.0000",
-          "capexUSD": null
+          "capexUSD": "15102000000.0000"
         },
         {
           "cik": 1326801,

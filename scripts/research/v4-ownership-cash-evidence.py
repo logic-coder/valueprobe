@@ -13,6 +13,7 @@ from v4_sec_archive import EVIDENCE, REVISION, archived_shards, file_hash, read_
 
 
 BASIC_SHARES = "WeightedAverageNumberOfSharesOutstandingBasic"
+BASIC_SHARES_ALTERNATE = "WeightedAverageNumberOfSharesIssuedBasic"
 DILUTED_SHARES = "WeightedAverageNumberOfDilutedSharesOutstanding"
 COMMON_INCOME = "NetIncomeLossAvailableToCommonStockholdersBasic"
 PARENT_INCOME = "NetIncomeLoss"
@@ -22,6 +23,7 @@ TAGS = {
     "NetCashProvidedByUsedInOperatingActivities": "USD",
     "NetCashProvidedByUsedInOperatingActivitiesContinuingOperations": "USD",
     BASIC_SHARES: "shares",
+    BASIC_SHARES_ALTERNATE: "shares",
     DILUTED_SHARES: "shares",
     "PaymentsToAcquireBusinessesNetOfCashAcquired": "USD",
     "PaymentsToAcquireBusinessesGross": "USD",
@@ -99,6 +101,15 @@ def filing_evidence(metadata, scope, facts):
     aligned = {tag: facts[0]["value"] for tag, facts in groups.items() if len(facts) == 1 and (
         (tag == "MinorityInterest" and facts[0]["start"] is None) or (period_start and facts[0]["start"] == period_start)
     )}
+    alternate = aligned.pop(BASIC_SHARES_ALTERNATE, None)
+    alternate_evidence = None
+    if BASIC_SHARES not in groups and alternate is not None and alternate > 0:
+        income_tag = COMMON_INCOME if COMMON_INCOME in groups else PARENT_INCOME
+        income, eps = aligned.get(income_tag), aligned.get("EarningsPerShareBasic")
+        if income and eps and abs(income / (eps * alternate) - 1) <= 0.01:
+            aligned[BASIC_SHARES] = alternate
+            alternate_evidence = {"sourceTag": BASIC_SHARES_ALTERNATE, "sourceShares": alternate,
+                                  "netIncomeTag": income_tag, "netIncomeUSD": income, "epsUSD": eps}
     scale = reconcile_share_scale(aligned, groups)
     for tag in SCALE_ANCHORS:
         aligned.pop(tag, None)
@@ -107,8 +118,10 @@ def filing_evidence(metadata, scope, facts):
             "cashScope": scope["status"], "cfoUSD": scope.get("cfoUSD"), "capexUSD": scope.get("capexUSD"),
             **({"unpaidCapitalEvidence": scope["unpaidCapitalEvidence"]} if "unpaidCapitalEvidence" in scope else {}),
             **({"shareScaleEvidence": scale} if scale else {}),
+            **({"basicShareTagEvidence": alternate_evidence} if alternate_evidence else {}),
             "investmentWorkingCapitalEvidence": scope.get("investmentWorkingCapitalEvidence", []),
-            "alignedFacts": aligned, "otherFacts": {tag: rows for tag, rows in groups.items() if tag not in aligned and tag not in SCALE_ANCHORS}}
+            "alignedFacts": aligned, "otherFacts": {tag: rows for tag, rows in groups.items()
+                                                   if tag not in aligned and tag not in SCALE_ANCHORS and tag != BASIC_SHARES_ALTERNATE}}
 
 
 def usable_horizons(filings, entry):
@@ -204,7 +217,8 @@ def main():
         "0001324404-26-000007": {"ProceedsFromMinorityShareholders": 291_000_000, "PaymentsOfDividendsMinorityInterest": 304_000_000},
         "0001562762-22-000031": {BASIC_SHARES: 1_324_194_000, DILUTED_SHARES: 1_328_151_000},
     }
-    reference_capex = {"0000037996-26-000015": 8_815_000_000} if args.supplemental else {}
+    reference_capex = {"0000037996-26-000015": 8_815_000_000, "0000049071-23-000011": 1_120_000_000,
+                       "0001047469-17-000899": 461_000_000} if args.supplemental else {}
     if args.supplemental:
         references = {
             "0000037996-26-000015": {"NetCashProvidedByUsedInOperatingActivities": 21_282_000_000,
@@ -215,6 +229,9 @@ def main():
             "0001193125-26-115982": {"FinanceLeasePrincipalPayments": 75_000_000,
                                     "FinanceLeaseInterestPaymentOnLiability": 117_000_000, "OperatingLeasePayments": 278_000_000},
             "0001564590-19-003670": {BASIC_SHARES: 351_000_000, DILUTED_SHARES: 351_800_000},
+            "0000049071-23-000011": {"NetCashProvidedByUsedInOperatingActivities": 4_587_000_000},
+            "0001047469-17-000899": {BASIC_SHARES: 255_360_000,
+                                    "NetCashProvidedByUsedInOperatingActivitiesContinuingOperations": 4_026_000_000},
         }
     by_accession = {row["accession"]: row for row in all_filings}
     controls = []

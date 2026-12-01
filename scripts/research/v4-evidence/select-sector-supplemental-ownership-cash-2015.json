@@ -11,10 +11,10 @@
     "historicalSecurityFilings": 1371,
     "historicalSecurityFilingsWithCfoMatch": 1290,
     "continuousCashAndWeightedSharesByHorizon": {
-      "1": 60,
+      "1": 61,
       "3": 57,
       "5": 49,
-      "10": 36
+      "10": 37
     },
     "alignedFactsByTag": {
       "CommonStockDividendsPerShareCashPaid": 325,
@@ -41,7 +41,7 @@
       "ProceedsFromStockPlans": 61,
       "ShareBasedCompensation": 950,
       "WeightedAverageNumberOfDilutedSharesOutstanding": 1274,
-      "WeightedAverageNumberOfSharesOutstandingBasic": 1266
+      "WeightedAverageNumberOfSharesOutstandingBasic": 1274
     }
   },
   "controls": [
@@ -81,13 +81,30 @@
         "WeightedAverageNumberOfSharesOutstandingBasic": 351000000,
         "WeightedAverageNumberOfDilutedSharesOutstanding": 351800000
       }
+    },
+    {
+      "accession": "0000049071-23-000011",
+      "source": "https://www.sec.gov/Archives/edgar/data/49071/000004907123000011/hum-20221231.htm",
+      "facts": {
+        "NetCashProvidedByUsedInOperatingActivities": 4587000000
+      },
+      "capexUSD": 1120000000
+    },
+    {
+      "accession": "0001047469-17-000899",
+      "source": "https://www.sec.gov/Archives/edgar/data/701221/000104746917000899/a2230937z10-k.htm",
+      "facts": {
+        "WeightedAverageNumberOfSharesOutstandingBasic": 255360000,
+        "NetCashProvidedByUsedInOperatingActivitiesContinuingOperations": 4026000000
+      },
+      "capexUSD": 461000000
     }
   ],
   "scoredIssuers": 0,
   "inputSha256": {
     "select-sector-supplemental-covers-2015.json": "78f789a51f5b743191c080e6713f8aee9abb59845113878b85f33d9e654dd096",
-    "select-sector-fsds-supplemental-cash-scope-2015.json": "76965ce14c4d8b61257f772f5186cfd13ba48d7cbf209576a272220718ab7e6e",
-    "select-sector-supplemental-filing-dates-2015.json.gz": "61fd998d0be2aabdf8adfcd2dbdd2acaf255983b61f756dfa29566ad78d5ba40",
+    "select-sector-fsds-supplemental-cash-scope-2015.json": "347acd2af17d346e7326c74141ef08780b8bda9e000a38c5fe1b0dd99413eb8f",
+    "select-sector-supplemental-filing-dates-2015.json.gz": "f0f0a0a8dc454cdd3b38199566dbbe4b7d753304ba25c892e7428c4540209f18",
     "select-sector-companyfacts-asof-2015.json.gz": "af80582504d2d305cc887b2fdfd14d1e48241396f18c9ca52db0b0a28cccfc3a"
   },
   "issuers": [
@@ -4767,7 +4784,8 @@
       "continuousSourceHorizons": [
         1,
         3,
-        5
+        5,
+        10
       ],
       "filings": [
         {
@@ -4915,9 +4933,9 @@
           "periodEnd": "2021-12-31",
           "filed": "2022-02-17",
           "source": "https://www.sec.gov/Archives/edgar/data/49071/000004907122000017/hum-20211231.htm",
-          "cashScope": "cash-flow-line-unresolved",
+          "cashScope": "matched-reported-cash-lines",
           "cfoUSD": "2262000000.0000",
-          "capexUSD": null,
+          "capexUSD": "1316000000.0000",
           "investmentWorkingCapitalEvidence": [],
           "alignedFacts": {
             "CommonStockDividendsPerShareCashPaid": 2.73,
@@ -4941,9 +4959,9 @@
           "periodEnd": "2022-12-31",
           "filed": "2023-02-16",
           "source": "https://www.sec.gov/Archives/edgar/data/49071/000004907123000011/hum-20221231.htm",
-          "cashScope": "cash-flow-line-unresolved",
+          "cashScope": "matched-reported-cash-lines",
           "cfoUSD": "4587000000.0000",
-          "capexUSD": null,
+          "capexUSD": "1120000000.0000",
           "investmentWorkingCapitalEvidence": [],
           "alignedFacts": {
             "CommonStockDividendsPerShareCashPaid": 3.06,
@@ -13191,7 +13209,9 @@
     {
       "cik": 701221,
       "ticker": "CI",
-      "continuousSourceHorizons": [],
+      "continuousSourceHorizons": [
+        1
+      ],
       "filings": [
         {
           "accession": "0001047469-16-010432",
@@ -13199,9 +13219,16 @@
           "periodEnd": "2015-12-31",
           "filed": "2016-02-25",
           "source": "https://www.sec.gov/Archives/edgar/data/701221/000104746916010432/a2227373z10-k.htm",
-          "cashScope": "cash-flow-line-unresolved",
+          "cashScope": "matched-reported-cash-lines",
           "cfoUSD": "2717000000.0000",
-          "capexUSD": null,
+          "capexUSD": "510000000.0000",
+          "basicShareTagEvidence": {
+            "sourceTag": "WeightedAverageNumberOfSharesIssuedBasic",
+            "sourceShares": 256149000,
+            "netIncomeTag": "NetIncomeLossAvailableToCommonStockholdersBasic",
+            "netIncomeUSD": 2094000000,
+            "epsUSD": 8.17
+          },
           "investmentWorkingCapitalEvidence": [],
           "alignedFacts": {
             "CommonStockDividendsPerShareDeclared": 0.04,
@@ -13210,7 +13237,8 @@
             "NetIncomeLossAttributableToNoncontrollingInterest": -17000000,
             "PaymentsForRepurchaseOfCommonStock": 671000000,
             "PaymentsToAcquireBusinessesNetOfCashAcquired": 99000000,
-            "WeightedAverageNumberOfDilutedSharesOutstanding": 260592000
+            "WeightedAverageNumberOfDilutedSharesOutstanding": 260592000,
+            "WeightedAverageNumberOfSharesOutstandingBasic": 256149000
           },
           "otherFacts": {}
         },
@@ -13220,9 +13248,16 @@
           "periodEnd": "2016-12-31",
           "filed": "2017-02-23",
           "source": "https://www.sec.gov/Archives/edgar/data/701221/000104746917000899/a2230937z10-k.htm",
-          "cashScope": "cash-flow-line-unresolved",
+          "cashScope": "matched-reported-cash-lines",
           "cfoUSD": "4026000000.0000",
-          "capexUSD": null,
+          "capexUSD": "461000000.0000",
+          "basicShareTagEvidence": {
+            "sourceTag": "WeightedAverageNumberOfSharesIssuedBasic",
+            "sourceShares": 255360000,
+            "netIncomeTag": "NetIncomeLossAvailableToCommonStockholdersBasic",
+            "netIncomeUSD": 1867000000,
+            "epsUSD": 7.31
+          },
           "investmentWorkingCapitalEvidence": [],
           "alignedFacts": {
             "CommonStockDividendsPerShareDeclared": 0.04,
@@ -13231,7 +13266,8 @@
             "NetIncomeLossAttributableToNoncontrollingInterest": -24000000,
             "PaymentsForRepurchaseOfCommonStock": 139000000,
             "PaymentsToAcquireBusinessesNetOfCashAcquired": 4000000,
-            "WeightedAverageNumberOfDilutedSharesOutstanding": 259647000
+            "WeightedAverageNumberOfDilutedSharesOutstanding": 259647000,
+            "WeightedAverageNumberOfSharesOutstandingBasic": 255360000
           },
           "otherFacts": {}
         }
@@ -17795,13 +17831,21 @@
               "valueUSD": "201000000.0000"
             }
           ],
+          "basicShareTagEvidence": {
+            "sourceTag": "WeightedAverageNumberOfSharesIssuedBasic",
+            "sourceShares": 275600000,
+            "netIncomeTag": "NetIncomeLoss",
+            "netIncomeUSD": 523000000,
+            "epsUSD": 1.9
+          },
           "investmentWorkingCapitalEvidence": [],
           "alignedFacts": {
             "CommonStockDividendsPerShareDeclared": 1.16,
             "MinorityInterest": 37000000,
             "NetCashProvidedByUsedInOperatingActivitiesContinuingOperations": 1640000000,
             "NetIncomeLossAttributableToNoncontrollingInterest": 2000000,
-            "WeightedAverageNumberOfDilutedSharesOutstanding": 276500000
+            "WeightedAverageNumberOfDilutedSharesOutstanding": 276500000,
+            "WeightedAverageNumberOfSharesOutstandingBasic": 275600000
           },
           "otherFacts": {}
         },
@@ -17823,13 +17867,21 @@
               "valueUSD": "138000000.0000"
             }
           ],
+          "basicShareTagEvidence": {
+            "sourceTag": "WeightedAverageNumberOfSharesIssuedBasic",
+            "sourceShares": 277900000,
+            "netIncomeTag": "NetIncomeLoss",
+            "netIncomeUSD": 551000000,
+            "epsUSD": 1.99
+          },
           "investmentWorkingCapitalEvidence": [],
           "alignedFacts": {
             "CommonStockDividendsPerShareDeclared": 1.24,
             "MinorityInterest": 37000000,
             "NetCashProvidedByUsedInOperatingActivitiesContinuingOperations": 1629000000,
             "NetIncomeLossAttributableToNoncontrollingInterest": 2000000,
-            "WeightedAverageNumberOfDilutedSharesOutstanding": 278900000
+            "WeightedAverageNumberOfDilutedSharesOutstanding": 278900000,
+            "WeightedAverageNumberOfSharesOutstandingBasic": 277900000
           },
           "otherFacts": {}
         },
@@ -17851,13 +17903,21 @@
               "valueUSD": "172000000.0000"
             }
           ],
+          "basicShareTagEvidence": {
+            "sourceTag": "WeightedAverageNumberOfSharesIssuedBasic",
+            "sourceShares": 280000000,
+            "netIncomeTag": "NetIncomeLoss",
+            "netIncomeUSD": 460000000,
+            "epsUSD": 1.64
+          },
           "investmentWorkingCapitalEvidence": [],
           "alignedFacts": {
             "CommonStockDividendsPerShareDeclared": 1.33,
             "MinorityInterest": 37000000,
             "NetCashProvidedByUsedInOperatingActivities": 1705000000,
             "NetIncomeLossAttributableToNoncontrollingInterest": 2000000,
-            "WeightedAverageNumberOfDilutedSharesOutstanding": 280800000
+            "WeightedAverageNumberOfDilutedSharesOutstanding": 280800000,
+            "WeightedAverageNumberOfSharesOutstandingBasic": 280000000
           },
           "otherFacts": {}
         },
@@ -17879,13 +17939,21 @@
               "valueUSD": "158000000.0000"
             }
           ],
+          "basicShareTagEvidence": {
+            "sourceTag": "WeightedAverageNumberOfSharesIssuedBasic",
+            "sourceShares": 282200000,
+            "netIncomeTag": "NetIncomeLoss",
+            "netIncomeUSD": 657000000,
+            "epsUSD": 2.33
+          },
           "investmentWorkingCapitalEvidence": [],
           "alignedFacts": {
             "CommonStockDividendsPerShareDeclared": 1.43,
             "MinorityInterest": 37000000,
             "NetCashProvidedByUsedInOperatingActivities": 1703000000,
             "NetIncomeLossAttributableToNoncontrollingInterest": 2000000,
-            "WeightedAverageNumberOfDilutedSharesOutstanding": 282900000
+            "WeightedAverageNumberOfDilutedSharesOutstanding": 282900000,
+            "WeightedAverageNumberOfSharesOutstandingBasic": 282200000
           },
           "otherFacts": {}
         },
@@ -17907,6 +17975,13 @@
               "valueUSD": "170000000.0000"
             }
           ],
+          "basicShareTagEvidence": {
+            "sourceTag": "WeightedAverageNumberOfSharesIssuedBasic",
+            "sourceShares": 283000000,
+            "netIncomeTag": "NetIncomeLoss",
+            "netIncomeUSD": 680000000,
+            "epsUSD": 2.4
+          },
           "investmentWorkingCapitalEvidence": [],
           "alignedFacts": {
             "CommonStockDividendsPerShareDeclared": 1.53,
@@ -17916,7 +17991,8 @@
             "NetCashProvidedByUsedInOperatingActivities": 1790000000,
             "NetIncomeLossAttributableToNoncontrollingInterest": 2000000,
             "OperatingLeasePayments": 11000000,
-            "WeightedAverageNumberOfDilutedSharesOutstanding": 284300000
+            "WeightedAverageNumberOfDilutedSharesOutstanding": 284300000,
+            "WeightedAverageNumberOfSharesOutstandingBasic": 283000000
           },
           "otherFacts": {}
         },
@@ -17938,6 +18014,13 @@
               "valueUSD": "141000000.0000"
             }
           ],
+          "basicShareTagEvidence": {
+            "sourceTag": "WeightedAverageNumberOfSharesIssuedBasic",
+            "sourceShares": 285000000,
+            "netIncomeTag": "NetIncomeLoss",
+            "netIncomeUSD": 755000000,
+            "epsUSD": 2.65
+          },
           "investmentWorkingCapitalEvidence": [],
           "alignedFacts": {
             "CommonStockDividendsPerShareDeclared": 1.63,
@@ -17948,7 +18031,8 @@
             "NetIncomeLossAttributableToNoncontrollingInterest": -3000000,
             "OperatingLeasePayments": 11000000,
             "ProceedsFromMinorityShareholders": 31000000,
-            "WeightedAverageNumberOfDilutedSharesOutstanding": 286300000
+            "WeightedAverageNumberOfDilutedSharesOutstanding": 286300000,
+            "WeightedAverageNumberOfSharesOutstandingBasic": 285000000
           },
           "otherFacts": {}
         },
