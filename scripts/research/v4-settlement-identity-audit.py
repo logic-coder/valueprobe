@@ -1,16 +1,12 @@
 """Reconcile historical symbols, fund holdings and closing prices before valuation scoring."""
 
 import argparse
-import csv
-import io
 import json
-import re
 from collections import Counter, defaultdict
-from decimal import Decimal
 from pathlib import Path
-from zipfile import ZipFile
 
 from v4_sec_archive import EVIDENCE, file_hash, read_json
+from v4_sec_settlement import read_settlement, same_price
 from v4_wiki_archive import ARCHIVE_MD5, wiki_bars
 
 
@@ -20,42 +16,6 @@ ECONOMIC_SUCCESSORS = {
     1288776: {"successorCik": 1652044, "effectiveAt": "2015-10-02", "sharesPerShare": 1,
               "source": "https://www.sec.gov/Archives/edgar/data/1652044/000119312515336577/d82837d8k12b.htm"},
 }
-
-
-def read_settlement(path, tickers):
-    expected = ("SETTLEMENT DATE", "CUSIP", "SYMBOL", "QUANTITY (FAILS)", "DESCRIPTION", "PRICE")
-    with ZipFile(path) as archive:
-        member = path.stem + ".txt"
-        with io.TextIOWrapper(archive.open(member), encoding="utf-8-sig", errors="replace", newline="") as stream:
-            reader = csv.DictReader(stream, delimiter="|")
-            if tuple(reader.fieldnames) != expected:
-                raise ValueError("Unexpected SEC settlement data schema")
-            actual_count = 0
-            declared_count = None
-            for row in reader:
-                if row["SYMBOL"] is None:
-                    trailer = row["SETTLEMENT DATE"]
-                    if match := re.fullmatch(r"Trailer record count ([0-9]+)", trailer):
-                        declared_count = int(match[1])
-                    elif not re.fullmatch(r"Trailer total quantity of shares [0-9]+", trailer):
-                        raise ValueError("Malformed SEC settlement record")
-                    continue
-                actual_count += 1
-                ticker = row["SYMBOL"].strip()
-                if ticker not in tickers:
-                    continue
-                session, cusip = row["SETTLEMENT DATE"], row["CUSIP"]
-                if not re.fullmatch(r"[0-9]{8}", session) or not re.fullmatch(r"[A-Z0-9]{9}", cusip):
-                    raise ValueError(f"Malformed historical record for {ticker}")
-                price = row["PRICE"].strip()
-                yield {"ticker": ticker, "settlementDate": session, "cusip": cusip, "description": row["DESCRIPTION"].strip(),
-                       "previousCloseUSD": float(Decimal(price)) if price and price != "." else None, "archive": path.name}
-            if actual_count != declared_count:
-                raise ValueError("SEC settlement record count differs from the trailer")
-
-
-def same_price(first, second):
-    return second is not None and abs(first - second) < 0.005
 
 
 def main():

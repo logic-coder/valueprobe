@@ -32,6 +32,8 @@
 
 `python scripts/research/v4-fsds-intake.py --supplemental-identities --check` 用同一批入场前 SEC 申报初筛补充名单。62 条与旧名单或既有研究的发行人 CIK 重叠，1 条为重复发行人线索，1 条有多个名称匹配，49 条暂无匹配，余下 246 条具有唯一发行人线索。名称匹配只用于寻找同期原报，上市证券、股份类别与经济继承仍须核实。目前补充名单无已评分样本。
 
+`python scripts/research/v4-supplemental-quote-evidence.py --check` 从同一批 246 个发行人线索核对历史交易代码及入场报价。命令读取 `tmp-sec-fsds/2015q1_form345-complete.zip`，按归档指纹校验 SEC 一季度持股申报，且与 176 份先前查明的原始 XML 对账。代码须有两个入场前的不同申报日支持，且该窗口内对应唯一发行人。基金持仓市值除以股数须与 WIKI 年末原始收盘价吻合，入场日原始收盘价再与次日的 SEC 结算记录对账。179 条完成报价核验，41 条待核入场收盘价，5 条待核年末持仓价格，21 条待核代码。后续估值仍须核实交易所、股份类别与股权承继。 [SEC 持股申报归档](https://www.sec.gov/data-research/sec-markets-data/insider-transactions-data-sets) · [SEC 结算字段说明](https://www.sec.gov/data/foiadocsfailsdatahtm)
+
 2014 年末持仓的 SEC 提交头显示，EDGAR 于 2015-03-02 美东 17:14:42 接收，盘后披露规则给出的首个可用报价日历日为 2015-03-03。行情源试点中，VLO 和 STX 的首个实际报价交易日均为 2015-03-03。试点保留来源行情窗和响应指纹，正式样本名单与结果另行冻结。2013 年末持仓仍缺提交时间证据。[SEC 原始提交](https://www.sec.gov/Archives/edgar/data/1064641/000095012315003723/0000950123-15-003723.txt)
 
 入库命令列出 14 个附同期 SEC 申报的发行人身份，以及 73 个现行 SEC 目录名称匹配线索。Baker Hughes、Noble 和 SanDisk 的历史 CIK 与当前目录 CIK 冲突，按历史申报追踪。其余待核、未匹配的名称也保留在原名单，避免因公司已经退市或改名漏选。已核实的公司行动附申报和已知的换股、现金条款。完成十年现金对账前，这些事件保留为待重建。已进入旧面板或个案研究的标的继续用于诊断。
