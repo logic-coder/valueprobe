@@ -53,13 +53,14 @@ def verify_control(pack, source, decision_at):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data-dir", type=Path, default=Path("tmp-sec-fsds"))
+    parser.add_argument("--supplemental", action="store_true")
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args()
     if (args.data_dir / "revision.txt").read_text(encoding="utf-8").strip() != REVISION:
         raise ValueError("Unexpected mirror revision")
     registration = EVIDENCE.parent / "v4-continuation-preregistration-2015.json"
-    inventory = EVIDENCE / "select-sector-fsds-annual-map-2015.json"
-    identities = EVIDENCE / "select-sector-fsds-intake-2015.json"
+    inventory = EVIDENCE / ("select-sector-supplemental-covers-2015.json" if args.supplemental else "select-sector-fsds-annual-map-2015.json")
+    identities = EVIDENCE / ("select-sector-fsds-supplemental-identities-2015.json" if args.supplemental else "select-sector-fsds-intake-2015.json")
     timing = EVIDENCE / "select-sector-precise-filing-dates-2015.json.gz"
     originals = {cik: EVIDENCE.parent / "v4-source-facts" / f"{cik}.json.gz" for cik in CONTROLS}
     decision_at = read_json(registration)["universe"]["decisionAt"]
@@ -68,16 +69,29 @@ def main():
     precise = read_json(timing)
     if any(bundle["decisionAt"] != decision_at for bundle in (annual, intake, precise)):
         raise ValueError("Source inventories disagree on the cutoff")
-    ciks = sorted(issuer["cik"] for issuer in annual["issuers"] if not (issuer["priorResearch"] or issuer["relatedToPriorIssuer"]))
+    if args.supplemental:
+        if annual["inputSha256"]["entryFilingIndex"] != entry_filing_digest(precise):
+            raise ValueError("Supplemental covers require the pinned entry filing index")
+        ciks = sorted(row["cik"] for row in annual["securities"] if row["status"] == "ordinary-listing-verified")
+        previous_ciks = set(read_json(registration)["independence"]["priorIssuerCiks"])
+        if previous_ciks.intersection(ciks) or len(set(ciks)) != len(ciks):
+            raise ValueError("Supplemental covers include duplicate or previously researched issuers")
+    else:
+        ciks = sorted(issuer["cik"] for issuer in annual["issuers"] if not (issuer["priorResearch"] or issuer["relatedToPriorIssuer"]))
     if set(CONTROLS).intersection(ciks):
         raise ValueError("An archive control entered the independent group")
-    names = {entry["cik"]: entry["filedName"] for row in intake["rows"] for entry in row["matches"]}
+    names = {entry["cik"]: entry["filedName"] for row in intake["rows"] for entry in row["matches"]
+             if not args.supplemental or row["status"] == "pending-security-and-succession-verification"}
     names.update({cik: read_json(source)["entityName"] for cik, source in originals.items()})
     packs = {cik: {"cik": cik, "entityName": names[cik], "facts": {}} for cik in [*ciks, *CONTROLS]}
     facts_paths, facts_hashes = archived_shards(args.data_dir, "companyfacts", "sec/companyfacts/facts", 420)
     submissions_paths, submissions_hashes = archived_shards(args.data_dir, "submissions", "sec/submissions/filings", 92)
     if precise["submissionsShardSha256"] != submissions_hashes:
         raise ValueError("Submissions changed after filing-date reconciliation")
+    if args.supplemental:
+        pinned_facts = read_json(EVIDENCE / "select-sector-companyfacts-asof-2015.json.gz")
+        if facts_hashes != pinned_facts["companyFactsShardSha256"]:
+            raise ValueError("Supplemental facts must use the same pinned archive as the original cohort")
     counts = {cik: Counter() for cik in packs}
     filing_sets = {cik: set() for cik in packs}
     with duckdb.connect() as connection:
@@ -128,7 +142,8 @@ def main():
         "issuers": [{**pack, "counts": {**counts[cik], "matchedFilings": len(filing_sets[cik])}} for cik, pack in packs.items()],
     }
     content = (json.dumps(data, ensure_ascii=False, separators=(",", ":")) + "\n").encode("utf-8")
-    output = EVIDENCE / "select-sector-companyfacts-asof-2015.json.gz"
+    output = (args.data_dir / "select-sector-supplemental-companyfacts-asof-2015.json.gz" if args.supplemental else
+              EVIDENCE / "select-sector-companyfacts-asof-2015.json.gz")
     if args.check:
         if gzip.decompress(output.read_bytes()) != content:
             raise ValueError("Company Facts intake differs from the archived output")
