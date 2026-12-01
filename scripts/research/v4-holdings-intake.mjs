@@ -14,6 +14,25 @@ const expected = {
   '2014-12-31': { accession: '0000950123-15-003723', Energy: [43, 11820977708], Materials: [29, 2873899307], Technology: [71, 13362229749] },
 }
 const securityLabels = new Set()
+function verifyCommonStockTable ({ holdings, totalCommonStockUSD }, control, table) {
+  assert.deepEqual([holdings.length, totalCommonStockUSD], control, `${table} does not match the source table`)
+  let previousLine = 0
+  let sum = 0
+  const names = new Set()
+  for (const row of holdings) {
+    assert.equal(row.length, source.columns.length)
+    const [name, shares, usd, line] = row
+    assert.ok(typeof name === 'string' && name.trim() && !names.has(name))
+    assert.ok([shares, usd, line].every((number) => Number.isSafeInteger(number) && number > 0))
+    assert.ok(line > previousLine)
+    previousLine = line
+    names.add(name)
+    sum += usd
+  }
+  assert.equal(sum, totalCommonStockUSD, `${table} total does not reconcile`)
+  return names
+}
+
 assert.deepEqual(source.batches.map((row) => row.observedAt), Object.keys(expected))
 const batches = source.batches.map(({ observedAt, signedOn, accession, source: url, filing, sectors }) => {
   const batch = expected[observedAt]
@@ -31,28 +50,37 @@ const batches = source.batches.map(({ observedAt, signedOn, accession, source: u
       earliestQuoteCalendarDate: timing.effectiveDate, source: filing.source }
   }
   assert.deepEqual(Object.keys(sectors), ['Energy', 'Materials', 'Technology'])
-  const counts = Object.fromEntries(Object.entries(sectors).map(([sector, { totalCommonStockUSD, holdings }]) => {
-    assert.deepEqual([holdings.length, totalCommonStockUSD], batch[sector], `${observedAt} ${sector} does not match the source table`)
-    let previousLine = 0
-    let sum = 0
-    const names = new Set()
-    for (const row of holdings) {
-      assert.equal(row.length, source.columns.length)
-      const [name, shares, usd, line] = row
-      assert.ok(typeof name === 'string' && name.trim() && !names.has(name))
-      assert.ok([shares, usd, line].every((number) => Number.isSafeInteger(number) && number > 0))
-      assert.ok(line > previousLine)
-      previousLine = line
-      names.add(name)
-      securityLabels.add(name)
-      sum += usd
-    }
-    assert.equal(sum, totalCommonStockUSD, `${observedAt} ${sector} total does not reconcile`)
-    return [sector, holdings.length]
+  const counts = Object.fromEntries(Object.entries(sectors).map(([sector, table]) => {
+    const names = verifyCommonStockTable(table, batch[sector], `${observedAt} ${sector}`)
+    for (const name of names) securityLabels.add(name)
+    return [sector, names.size]
   }))
   return { observedAt, signedOn, accession, source: url, availability, holdingsBySector: counts }
 })
 const readPanel = (file) => JSON.parse(readFileSync(new URL(file, import.meta.url), 'utf8'))
+const supplementBytes = readFileSync(new URL('./v4-evidence/select-sector-spdr-supplement-2014.json', import.meta.url))
+const supplement = JSON.parse(supplementBytes)
+const baseRegistration = readPanel('v4-continuation-preregistration-2015.json')
+const original = batches.find(({ observedAt }) => observedAt === baseRegistration.universe.observedAt)
+assert.equal(supplement.schemaVersion, 1)
+assert.equal(supplement.role, 'supplemental-roster-frozen-before-financial-scoring')
+assert.equal(supplement.panelSealed, false)
+assert.equal(supplement.scored, false)
+assert.equal(supplement.protocol.baseRegistration, 'v4-continuation-preregistration-2015.json')
+assert.equal(supplement.protocol.baseRegistrationSha256, createHash('sha256').update(JSON.stringify(baseRegistration)).digest('hex'))
+assert.deepEqual([supplement.observedAt, supplement.decisionAt, supplement.accession, supplement.source],
+  [original.observedAt, original.availability.earliestQuoteCalendarDate, original.accession, original.source])
+assert.deepEqual(supplement.columns, source.columns)
+const controls = {
+  'Consumer Discretionary': [85, 9720214998], 'Consumer Staples': [40, 9872039646], Financial: [85, 21174877633],
+  'Health Care': [55, 11858902508], Industrial: [64, 9258061310], Utilities: [30, 7319786329],
+}
+assert.deepEqual(Object.keys(supplement.sectors), Object.keys(controls))
+const supplementalHoldings = Object.fromEntries(Object.entries(supplement.sectors).map(([sector, table]) => {
+  assert.ok(!(sector in original.holdingsBySector))
+  return [sector, verifyCommonStockTable(table, controls[sector], `${supplement.observedAt} ${sector}`).size]
+}))
+assert.equal(Object.values(supplementalHoldings).reduce((a, b) => a + b, 0), supplement.size)
 const earlierFiles = readPanel('v4-diagnostic-preregistration-2016.json').independence.priorPanelFiles
 const earlierCiks = new Set([...earlierFiles, 'v4-diagnostic-panel-2016.json'].flatMap((file) =>
   readPanel(file).companies.map((company) => Number(company.cik))))
@@ -162,5 +190,7 @@ console.log(JSON.stringify({
   pilotQuotes: { role: pilot.role, effectiveDate, rows: pilotQuotes },
   pilotFinancials: { role: cashPilot.role, unit: cashPilot.unit, companies: pilotFinancials },
   scoredIssuers: 0,
+  supplementalRoster: { source: supplement.source, decisionAt: supplement.decisionAt, holdings: supplement.size,
+    sourceSha256: createHash('sha256').update(supplementBytes).digest('hex'), holdingsBySector: supplementalHoldings, scoredIssuers: 0 },
   batches,
 }, null, 2))
