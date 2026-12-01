@@ -1,0 +1,185 @@
+"""Extract original annual evidence for cash paid to, or available to, common shares."""
+
+import argparse
+import json
+from collections import Counter, defaultdict
+from datetime import date
+from decimal import Decimal
+from pathlib import Path
+
+import duckdb
+
+from v4_sec_archive import EVIDENCE, REVISION, archived_shards, file_hash, read_json
+
+
+TAGS = {
+    "NetCashProvidedByUsedInOperatingActivities": "USD",
+    "NetCashProvidedByUsedInOperatingActivitiesContinuingOperations": "USD",
+    "WeightedAverageNumberOfSharesOutstandingBasic": "shares",
+    "WeightedAverageNumberOfDilutedSharesOutstanding": "shares",
+    "PaymentsToAcquireBusinessesNetOfCashAcquired": "USD",
+    "PaymentsToAcquireBusinessesGross": "USD",
+    "PaymentsToAcquireInterestInSubsidiariesAndAffiliates": "USD",
+    "ProceedsFromDivestitureOfBusinessesNetOfCashDivested": "USD",
+    "ProceedsFromDivestitureOfBusinesses": "USD",
+    "ProceedsFromDivestitureOfBusinessesAndInterestsInAffiliates": "USD",
+    "PaymentsOfDividendsCommonStock": "USD",
+    "PaymentsOfDividends": "USD",
+    "CommonStockDividendsPerShareCashPaid": "USD/shares",
+    "CommonStockDividendsPerShareDeclared": "USD/shares",
+    "NetIncomeLossAttributableToNoncontrollingInterest": "USD",
+    "MinorityInterest": "USD",
+    "PaymentsOfDividendsMinorityInterest": "USD",
+    "ProceedsFromMinorityShareholders": "USD",
+    "ProceedsFromSaleOfMinorityInterest": "USD",
+    "ProceedsFromSaleOfNoncontrollingInterests": "USD",
+    "MinorityInterestIncreaseFromContributions": "USD",
+    "MinorityInterestDecreaseFromDistributionsToNoncontrollingInterestHolders": "USD",
+    "PaymentsForRepurchaseOfCommonStock": "USD",
+    "ProceedsFromStockPlans": "USD",
+    "ShareBasedCompensation": "USD",
+}
+
+
+def number(raw):
+    value = Decimal(raw)
+    if not value.is_finite():
+        raise ValueError(f"Invalid reported number: {raw}")
+    return int(value) if value == value.to_integral_value() else float(value)
+
+
+def filing_evidence(metadata, scope, facts):
+    period_end = date.fromisoformat(metadata["periodEnd"])
+    groups = defaultdict(list)
+    for tag, unit, start, raw in facts:
+        duration = (period_end - date.fromisoformat(start)).days + 1 if start else None
+        if TAGS[tag] != unit or (duration is None) != (tag == "MinorityInterest"):
+            continue
+        if duration is not None and not 350 <= duration <= 380:
+            continue
+        groups[tag].append({"start": start, "unit": unit, "value": number(raw)})
+    expected = {fact["tag"]: number(fact["valueUSD"]) for fact in scope.get("cfoEvidence", []) if fact["valueUSD"] is not None}
+    cfo = [(tag, group[0]) for tag, group in groups.items() if tag in expected and len(group) == 1 and group[0]["value"] == expected[tag]]
+    dates = sorted({fact["start"] for _, fact in cfo})
+    period_start = dates[0] if len(dates) == 1 else None
+    aligned = {tag: facts[0]["value"] for tag, facts in groups.items() if len(facts) == 1 and (
+        (tag == "MinorityInterest" and facts[0]["start"] is None) or (period_start and facts[0]["start"] == period_start)
+    )}
+    return {"accession": metadata["accession"], "periodStart": period_start, "periodEnd": metadata["periodEnd"],
+            "filed": metadata["filingDate"], "source": metadata.get("primaryDocument", metadata["filingIndex"]),
+            "cashScope": scope["status"], "cfoUSD": scope.get("cfoUSD"), "capexUSD": scope.get("capexUSD"),
+            "alignedFacts": aligned, "otherFacts": {tag: rows for tag, rows in groups.items() if tag not in aligned}}
+
+
+def usable_horizons(filings, entry):
+    decision = date.fromisoformat(entry)
+    pending = {years: decision.replace(year=decision.year + years) for years in (1, 3, 5, 10)}
+    reached = []
+    previous_end = None
+    for length, row in enumerate(filings, 1):
+        if not row.get("periodStart") or row["cashScope"] != "matched-reported-cash-lines":
+            break
+        shares = row["alignedFacts"].get("WeightedAverageNumberOfSharesOutstandingBasic")
+        if shares is None or shares <= 0:
+            break
+        start, end = (date.fromisoformat(row[key]) for key in ("periodStart", "periodEnd"))
+        if (previous_end is None and not start <= decision < end) or (
+            previous_end is not None and (start - previous_end).days != 1
+        ):
+            break
+        for years, anniversary in tuple(pending.items()):
+            if length >= years and end >= anniversary:
+                reached.append(years)
+                del pending[years]
+        previous_end = end
+    return reached
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--data-dir", type=Path, default=Path("tmp-sec-fsds"))
+    parser.add_argument("--check", action="store_true")
+    args = parser.parse_args()
+    if (args.data_dir / "revision.txt").read_text(encoding="utf-8").strip() != REVISION:
+        raise ValueError("Unexpected mirror revision")
+    lineage_file = EVIDENCE / "select-sector-security-lineage-2015.json"
+    scope_file = EVIDENCE / "select-sector-fsds-cash-scope-2015.json"
+    timing_file = EVIDENCE / "select-sector-precise-filing-dates-2015.json.gz"
+    entry_file = EVIDENCE / "select-sector-companyfacts-asof-2015.json.gz"
+    lineage, cash, timing, entry = (read_json(path) for path in (lineage_file, scope_file, timing_file, entry_file))
+    day = lineage["decisionAt"]
+    if any(report["decisionAt"] != day for report in (cash, timing, entry)):
+        raise ValueError("Source inventories disagree on the decision date")
+    identities = {row["cik"]: row["ticker"] for row in lineage["securities"]}
+    by_issuer = {issuer["cik"]: issuer["filings"] for issuer in cash["issuers"]}
+    ciks = set(by_issuer)
+    if not identities.keys() <= ciks:
+        raise ValueError("Cash scope is missing a verified historical security")
+    targets = {row["accession"]: row for row in timing["filings"]
+               if row["cik"] in ciks and row["use"] == "outcome" and row["status"] == "period-reconciled"}
+    source_paths, hashes = archived_shards(args.data_dir, "companyfacts", "sec/companyfacts/facts", 420)
+    if hashes != entry["companyFactsShardSha256"]:
+        raise ValueError("The outcome and entry extracts must use the same pinned Company Facts archive")
+    with duckdb.connect() as connection:
+        rows = connection.execute(
+            """
+            select distinct try_cast(cik as bigint), accn, form, filed, "end", tag, unit, start, val
+            from read_parquet(?)
+            where taxonomy = 'us-gaap' and accn in (select unnest(?)) and tag in (select unnest(?))
+            order by accn, tag, unit, start, val
+            """,
+            [source_paths, sorted(targets), sorted(TAGS)],
+        ).fetchall()
+    selected = defaultdict(list)
+    for cik, accn, form, filed, end, *fact in rows:
+        metadata = targets[accn]
+        if (cik, form, filed, end) == (metadata["cik"], metadata["form"], metadata["filingDate"], metadata["periodEnd"]):
+            selected[accn].append(fact)
+    issuers = []
+    for cik in sorted(ciks):
+        filings = []
+        for scope in by_issuer[cik]:
+            accn = scope["accession"]
+            if accn not in targets:
+                filings.append({"accession": accn, "roundedPeriodEnd": scope["periodEnd"], "status": "exact-filing-period-unavailable"})
+                continue
+            filings.append(filing_evidence(targets[accn], scope, selected[accn]))
+        issuers.append({"cik": cik, "ticker": identities.get(cik), "continuousSourceHorizons": usable_horizons(filings, day), "filings": filings})
+    all_filings = [row for issuer in issuers for row in issuer["filings"]]
+    known_security_filings = [row for issuer in issuers if issuer["cik"] in identities for row in issuer["filings"]]
+    references = {
+        "0001104659-26-017410": {"WeightedAverageNumberOfSharesOutstandingBasic": 274_263_000},
+        "0000950170-25-083705": {"NetCashProvidedByUsedInOperatingActivities": 1_506_000_000},
+        "0001324404-17-000007": {"ProceedsFromMinorityShareholders": 2_800_000_000, "PaymentsOfDividendsMinorityInterest": 119_000_000},
+        "0001324404-26-000007": {"ProceedsFromMinorityShareholders": 291_000_000, "PaymentsOfDividendsMinorityInterest": 304_000_000},
+    }
+    by_accession = {row["accession"]: row for row in all_filings}
+    controls = []
+    for accession, facts in references.items():
+        row = by_accession[accession]
+        if any(row["alignedFacts"].get(tag) != value for tag, value in facts.items()):
+            raise ValueError(f"Cash or ownership evidence differs from the reviewed original filing: {accession}")
+        controls.append({"accession": accession, "source": row["source"], "facts": facts})
+    counts = {"issuers": len(issuers), "annualFilings": len(all_filings),
+              "exactPeriodsWithCfoMatch": sum(bool(row.get("periodStart")) for row in all_filings),
+              "historicalSecurities": len(identities), "historicalSecurityFilings": len(known_security_filings),
+              "historicalSecurityFilingsWithCfoMatch": sum(bool(row.get("periodStart")) for row in known_security_filings),
+              "continuousCashAndWeightedSharesByHorizon": {years: sum(years in row["continuousSourceHorizons"] for row in issuers) for years in (1, 3, 5, 10)},
+              "alignedFactsByTag": dict(sorted(Counter(tag for row in all_filings for tag in row.get("alignedFacts", {})).items()))}
+    result = {"schemaVersion": 1, "role": "first-annual-filing-cash-and-share-claim-inputs",
+              "decisionAt": day, "revision": REVISION, "counts": counts, "controls": controls, "scoredIssuers": 0,
+              "inputSha256": {path.name: file_hash(path) for path in (lineage_file, scope_file, timing_file, entry_file)}, "issuers": issuers}
+    path = EVIDENCE / "select-sector-ownership-cash-evidence-2015.json"
+    content = (json.dumps(result, indent=2, ensure_ascii=False, allow_nan=False) + "\n").encode("utf-8")
+    if args.check:
+        if path.read_bytes() != content:
+            raise ValueError("Ownership cash evidence differs from the archived output")
+    else:
+        temporary = path.with_suffix(".tmp")
+        temporary.write_bytes(content)
+        temporary.replace(path)
+    print(json.dumps(counts, indent=2))
+
+
+if __name__ == "__main__":
+    main()
