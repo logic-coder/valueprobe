@@ -12,11 +12,17 @@ import duckdb
 from v4_sec_archive import EVIDENCE, REVISION, archived_shards, file_hash, read_json
 
 
+BASIC_SHARES = "WeightedAverageNumberOfSharesOutstandingBasic"
+DILUTED_SHARES = "WeightedAverageNumberOfDilutedSharesOutstanding"
+COMMON_INCOME = "NetIncomeLossAvailableToCommonStockholdersBasic"
+PARENT_INCOME = "NetIncomeLoss"
+SCALE_ANCHORS = {COMMON_INCOME: "USD", PARENT_INCOME: "USD", "EarningsPerShareBasic": "USD/shares",
+                 "EarningsPerShareDiluted": "USD/shares"}
 TAGS = {
     "NetCashProvidedByUsedInOperatingActivities": "USD",
     "NetCashProvidedByUsedInOperatingActivitiesContinuingOperations": "USD",
-    "WeightedAverageNumberOfSharesOutstandingBasic": "shares",
-    "WeightedAverageNumberOfDilutedSharesOutstanding": "shares",
+    BASIC_SHARES: "shares",
+    DILUTED_SHARES: "shares",
     "PaymentsToAcquireBusinessesNetOfCashAcquired": "USD",
     "PaymentsToAcquireBusinessesGross": "USD",
     "PaymentsToAcquireInterestInSubsidiariesAndAffiliates": "USD",
@@ -38,6 +44,7 @@ TAGS = {
     "PaymentsForRepurchaseOfCommonStock": "USD",
     "ProceedsFromStockPlans": "USD",
     "ShareBasedCompensation": "USD",
+    **SCALE_ANCHORS,
 }
 
 
@@ -46,6 +53,30 @@ def number(raw):
     if not value.is_finite():
         raise ValueError(f"Invalid reported number: {raw}")
     return int(value) if value == value.to_integral_value() else float(value)
+
+
+def reconcile_share_scale(aligned, groups):
+    evidence = {}
+    income_tag = COMMON_INCOME if COMMON_INCOME in groups else PARENT_INCOME
+    income = aligned.get(income_tag)
+    for share_tag, eps_tag in ((BASIC_SHARES, "EarningsPerShareBasic"), (DILUTED_SHARES, "EarningsPerShareDiluted")):
+        shares, eps = aligned.get(share_tag), aligned.get(eps_tag)
+        if shares is None or shares <= 0 or not income or not eps or income * eps <= 0:
+            continue
+        ratio = income / eps / shares
+        if 0.02 < ratio < 50:
+            continue
+        # Only large conventional scale errors can be repaired from rounded EPS.
+        scales = [factor for factor in (0.000001, 0.001, 1000, 1_000_000) if abs(ratio / factor - 1) <= 0.01]
+        corrected = round(shares * scales[0]) if len(scales) == 1 else None
+        evidence[share_tag] = {"sourceShares": shares, "netIncomeTag": income_tag, "netIncomeUSD": income,
+                               "epsTag": eps_tag, "epsUSD": eps, "reconciledShares": corrected if corrected else None}
+        if corrected:
+            aligned[share_tag] = corrected
+        else:
+            # A known severe inconsistency cannot become a cash denominator.
+            del aligned[share_tag]
+    return evidence
 
 
 def filing_evidence(metadata, scope, facts):
@@ -65,12 +96,16 @@ def filing_evidence(metadata, scope, facts):
     aligned = {tag: facts[0]["value"] for tag, facts in groups.items() if len(facts) == 1 and (
         (tag == "MinorityInterest" and facts[0]["start"] is None) or (period_start and facts[0]["start"] == period_start)
     )}
+    scale = reconcile_share_scale(aligned, groups)
+    for tag in SCALE_ANCHORS:
+        aligned.pop(tag, None)
     return {"accession": metadata["accession"], "periodStart": period_start, "periodEnd": metadata["periodEnd"],
             "filed": metadata["filingDate"], "source": metadata.get("primaryDocument", metadata["filingIndex"]),
             "cashScope": scope["status"], "cfoUSD": scope.get("cfoUSD"), "capexUSD": scope.get("capexUSD"),
             **({"unpaidCapitalEvidence": scope["unpaidCapitalEvidence"]} if "unpaidCapitalEvidence" in scope else {}),
+            **({"shareScaleEvidence": scale} if scale else {}),
             "investmentWorkingCapitalEvidence": scope.get("investmentWorkingCapitalEvidence", []),
-            "alignedFacts": aligned, "otherFacts": {tag: rows for tag, rows in groups.items() if tag not in aligned}}
+            "alignedFacts": aligned, "otherFacts": {tag: rows for tag, rows in groups.items() if tag not in aligned and tag not in SCALE_ANCHORS}}
 
 
 def usable_horizons(filings, entry):
@@ -81,7 +116,7 @@ def usable_horizons(filings, entry):
     for length, row in enumerate(filings, 1):
         if not row.get("periodStart") or row["cashScope"] != "matched-reported-cash-lines":
             break
-        shares = row["alignedFacts"].get("WeightedAverageNumberOfSharesOutstandingBasic")
+        shares = row["alignedFacts"].get(BASIC_SHARES)
         if shares is None or shares <= 0:
             break
         start, end = (date.fromisoformat(row[key]) for key in ("periodStart", "periodEnd"))
@@ -164,12 +199,15 @@ def main():
         "0000950170-25-083705": {"NetCashProvidedByUsedInOperatingActivities": 1_506_000_000},
         "0001324404-17-000007": {"ProceedsFromMinorityShareholders": 2_800_000_000, "PaymentsOfDividendsMinorityInterest": 119_000_000},
         "0001324404-26-000007": {"ProceedsFromMinorityShareholders": 291_000_000, "PaymentsOfDividendsMinorityInterest": 304_000_000},
+        "0001562762-22-000031": {BASIC_SHARES: 1_324_194_000, DILUTED_SHARES: 1_328_151_000},
     }
     reference_capex = {"0000037996-26-000015": 8_815_000_000} if args.supplemental else {}
     if args.supplemental:
         references = {
             "0000037996-26-000015": {"NetCashProvidedByUsedInOperatingActivities": 21_282_000_000,
                                     "WeightedAverageNumberOfSharesOutstandingBasic": 3_979_000_000},
+            "0000950170-22-004076": {BASIC_SHARES: 146_000_000, DILUTED_SHARES: 148_000_000},
+            "0001564590-19-003670": {BASIC_SHARES: 351_000_000, DILUTED_SHARES: 351_800_000},
         }
     by_accession = {row["accession"]: row for row in all_filings}
     controls = []

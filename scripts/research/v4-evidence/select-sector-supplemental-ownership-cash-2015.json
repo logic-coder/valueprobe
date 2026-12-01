@@ -50,6 +50,22 @@
         "WeightedAverageNumberOfSharesOutstandingBasic": 3979000000
       },
       "capexUSD": 8815000000
+    },
+    {
+      "accession": "0000950170-22-004076",
+      "source": "https://www.sec.gov/Archives/edgar/data/885639/000095017022004076/kss-20220129.htm",
+      "facts": {
+        "WeightedAverageNumberOfSharesOutstandingBasic": 146000000,
+        "WeightedAverageNumberOfDilutedSharesOutstanding": 148000000
+      }
+    },
+    {
+      "accession": "0001564590-19-003670",
+      "source": "https://www.sec.gov/Archives/edgar/data/75362/000156459019003670/pcar-10k_20181231.htm",
+      "facts": {
+        "WeightedAverageNumberOfSharesOutstandingBasic": 351000000,
+        "WeightedAverageNumberOfDilutedSharesOutstanding": 351800000
+      }
     }
   ],
   "scoredIssuers": 0,
@@ -8453,13 +8469,31 @@
           "cashScope": "cash-flow-line-unresolved",
           "cfoUSD": "2992300000.0000",
           "capexUSD": null,
+          "shareScaleEvidence": {
+            "WeightedAverageNumberOfSharesOutstandingBasic": {
+              "sourceShares": 351,
+              "netIncomeTag": "NetIncomeLoss",
+              "netIncomeUSD": 2195100000,
+              "epsTag": "EarningsPerShareBasic",
+              "epsUSD": 6.25,
+              "reconciledShares": 351000000
+            },
+            "WeightedAverageNumberOfDilutedSharesOutstanding": {
+              "sourceShares": 351.8,
+              "netIncomeTag": "NetIncomeLoss",
+              "netIncomeUSD": 2195100000,
+              "epsTag": "EarningsPerShareDiluted",
+              "epsUSD": 6.24,
+              "reconciledShares": 351800000
+            }
+          },
           "investmentWorkingCapitalEvidence": [],
           "alignedFacts": {
             "NetCashProvidedByUsedInOperatingActivities": 2992300000,
             "PaymentsForRepurchaseOfCommonStock": 354400000,
             "PaymentsOfDividends": 804300000,
-            "WeightedAverageNumberOfDilutedSharesOutstanding": 351.8,
-            "WeightedAverageNumberOfSharesOutstandingBasic": 351
+            "WeightedAverageNumberOfDilutedSharesOutstanding": 351800000,
+            "WeightedAverageNumberOfSharesOutstandingBasic": 351000000
           },
           "otherFacts": {}
         },
@@ -21650,6 +21684,24 @@
           "cashScope": "matched-reported-cash-lines",
           "cfoUSD": "2271000000.0000",
           "capexUSD": "605000000.0000",
+          "shareScaleEvidence": {
+            "WeightedAverageNumberOfSharesOutstandingBasic": {
+              "sourceShares": 146,
+              "netIncomeTag": "NetIncomeLoss",
+              "netIncomeUSD": 938000000,
+              "epsTag": "EarningsPerShareBasic",
+              "epsUSD": 6.41,
+              "reconciledShares": 146000000
+            },
+            "WeightedAverageNumberOfDilutedSharesOutstanding": {
+              "sourceShares": 148,
+              "netIncomeTag": "NetIncomeLoss",
+              "netIncomeUSD": 938000000,
+              "epsTag": "EarningsPerShareDiluted",
+              "epsUSD": 6.32,
+              "reconciledShares": 148000000
+            }
+          },
           "investmentWorkingCapitalEvidence": [],
           "alignedFacts": {
             "CommonStockDividendsPerShareCashPaid": 1,
@@ -21657,8 +21709,8 @@
             "PaymentsForRepurchaseOfCommonStock": 1355000000,
             "PaymentsOfDividends": 147000000,
             "ShareBasedCompensation": 48000000,
-            "WeightedAverageNumberOfDilutedSharesOutstanding": 148,
-            "WeightedAverageNumberOfSharesOutstandingBasic": 146
+            "WeightedAverageNumberOfDilutedSharesOutstanding": 148000000,
+            "WeightedAverageNumberOfSharesOutstandingBasic": 146000000
           },
           "otherFacts": {}
         },
