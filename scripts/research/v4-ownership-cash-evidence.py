@@ -101,19 +101,29 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data-dir", type=Path, default=Path("tmp-sec-fsds"))
     parser.add_argument("--check", action="store_true")
+    parser.add_argument("--supplemental", action="store_true")
     args = parser.parse_args()
     if (args.data_dir / "revision.txt").read_text(encoding="utf-8").strip() != REVISION:
         raise ValueError("Unexpected mirror revision")
-    lineage_file = EVIDENCE / "select-sector-security-lineage-2015.json"
-    scope_file = EVIDENCE / "select-sector-fsds-cash-scope-2015.json"
-    timing_file = EVIDENCE / "select-sector-precise-filing-dates-2015.json.gz"
+    lineage_file = EVIDENCE / ("select-sector-supplemental-covers-2015.json" if args.supplemental else
+                               "select-sector-security-lineage-2015.json")
+    scope_file = EVIDENCE / ("select-sector-fsds-supplemental-cash-scope-2015.json" if args.supplemental else
+                             "select-sector-fsds-cash-scope-2015.json")
+    timing_file = EVIDENCE / ("select-sector-supplemental-filing-dates-2015.json.gz" if args.supplemental else
+                              "select-sector-precise-filing-dates-2015.json.gz")
     entry_file = EVIDENCE / "select-sector-companyfacts-asof-2015.json.gz"
     lineage, cash, timing, entry = (read_json(path) for path in (lineage_file, scope_file, timing_file, entry_file))
     day = lineage["decisionAt"]
     if any(report["decisionAt"] != day for report in (cash, timing, entry)):
         raise ValueError("Source inventories disagree on the decision date")
-    identities = {row["cik"]: row["ticker"] for row in lineage["securities"]}
+    identities = {row["cik"]: row["ticker"] for row in lineage["securities"]
+                  if not args.supplemental or row["status"] == "ordinary-listing-verified"}
     by_issuer = {issuer["cik"]: issuer["filings"] for issuer in cash["issuers"]}
+    if args.supplemental:
+        if not by_issuer.keys() <= identities.keys() or timing["inputSha256"].get(scope_file.name) != file_hash(scope_file):
+            raise ValueError("Supplemental cash evidence disagrees with the verified securities or filing index")
+        for cik in identities:
+            by_issuer.setdefault(cik, [])
     ciks = set(by_issuer)
     if not identities.keys() <= ciks:
         raise ValueError("Cash scope is missing a verified historical security")
@@ -155,13 +165,23 @@ def main():
         "0001324404-17-000007": {"ProceedsFromMinorityShareholders": 2_800_000_000, "PaymentsOfDividendsMinorityInterest": 119_000_000},
         "0001324404-26-000007": {"ProceedsFromMinorityShareholders": 291_000_000, "PaymentsOfDividendsMinorityInterest": 304_000_000},
     }
+    reference_capex = {"0000037996-26-000015": 8_815_000_000} if args.supplemental else {}
+    if args.supplemental:
+        references = {
+            "0000037996-26-000015": {"NetCashProvidedByUsedInOperatingActivities": 21_282_000_000,
+                                    "WeightedAverageNumberOfSharesOutstandingBasic": 3_979_000_000},
+        }
     by_accession = {row["accession"]: row for row in all_filings}
     controls = []
     for accession, facts in references.items():
         row = by_accession[accession]
         if any(row["alignedFacts"].get(tag) != value for tag, value in facts.items()):
             raise ValueError(f"Cash or ownership evidence differs from the reviewed original filing: {accession}")
-        controls.append({"accession": accession, "source": row["source"], "facts": facts})
+        capex = reference_capex.get(accession)
+        if capex is not None and (row["capexUSD"] is None or Decimal(row["capexUSD"]) != capex):
+            raise ValueError(f"Reported capital spending differs from the reviewed original filing: {accession}")
+        controls.append({"accession": accession, "source": row["source"], "facts": facts,
+                         **({"capexUSD": capex} if capex is not None else {})})
     counts = {"issuers": len(issuers), "annualFilings": len(all_filings),
               "exactPeriodsWithCfoMatch": sum(bool(row.get("periodStart")) for row in all_filings),
               "historicalSecurities": len(identities), "historicalSecurityFilings": len(known_security_filings),
@@ -171,7 +191,8 @@ def main():
     result = {"schemaVersion": 1, "role": "first-annual-filing-cash-and-share-claim-inputs",
               "decisionAt": day, "revision": REVISION, "counts": counts, "controls": controls, "scoredIssuers": 0,
               "inputSha256": {path.name: file_hash(path) for path in (lineage_file, scope_file, timing_file, entry_file)}, "issuers": issuers}
-    path = EVIDENCE / "select-sector-ownership-cash-evidence-2015.json"
+    path = EVIDENCE / ("select-sector-supplemental-ownership-cash-2015.json" if args.supplemental else
+                       "select-sector-ownership-cash-evidence-2015.json")
     content = (json.dumps(result, indent=2, ensure_ascii=False, allow_nan=False) + "\n").encode("utf-8")
     if args.check:
         if path.read_bytes() != content:

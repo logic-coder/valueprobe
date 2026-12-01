@@ -157,7 +157,11 @@ def supplemental_identity_leads(cache, check):
     print(json.dumps(counts, indent=2))
 
 
-def annual_filing_map(cache, check):
+def annual_map_path(supplemental):
+    return EVIDENCE / ("select-sector-fsds-supplemental-annual-map-2015.json" if supplemental else "select-sector-fsds-annual-map-2015.json")
+
+
+def annual_filing_map(cache, check, supplemental=False):
     registration = read_json(ROOT / "v4-continuation-preregistration-2015.json")
     intake = read_json(EVIDENCE / "select-sector-fsds-intake-2015.json")
     if intake["revision"] != RELEASE or intake["decisionAt"] != registration["universe"]["decisionAt"]:
@@ -169,7 +173,14 @@ def annual_filing_map(cache, check):
         raise ValueError(f"Missing filing quarters: {', '.join(missing)}")
     if any(file_hash(cache / file) != digest for file, digest in intake["sourceSha256"].items() if file in {p.name for p in quarter_paths}):
         raise ValueError("Staged filing source disagrees with the verified intake")
-    ciks = sorted({row["matches"][0]["cik"] for row in intake["rows"] if len(row["matches"]) == 1})
+    if supplemental:
+        covers_path = EVIDENCE / "select-sector-supplemental-covers-2015.json"
+        covers = read_json(covers_path)
+        if covers["decisionAt"] != intake["decisionAt"]:
+            raise ValueError("Supplemental filing inventory must use the same entry date")
+        ciks = sorted({row["cik"] for row in covers["securities"] if row["status"] == "ordinary-listing-verified"})
+    else:
+        ciks = sorted({row["matches"][0]["cik"] for row in intake["rows"] if len(row["matches"]) == 1})
     with duckdb.connect() as connection:
         rows = connection.execute(
             """
@@ -242,12 +253,14 @@ def annual_filing_map(cache, check):
                                                       for years in horizons},
         "outcomeNumericQuarters": sorted(outcome_quarters), "issuers": profiles,
     }
-    write_or_check(EVIDENCE / "select-sector-fsds-annual-map-2015.json", result, check)
+    if supplemental:
+        result["sourceListingSha256"] = file_hash(covers_path)
+    write_or_check(annual_map_path(supplemental), result, check)
     print(json.dumps({key: value for key, value in result.items() if key not in ("issuers", "sourceSha256")}, indent=2))
 
 
-def cash_inventory():
-    inventory = read_json(EVIDENCE / "select-sector-fsds-annual-map-2015.json")
+def cash_inventory(supplemental=False):
+    inventory = read_json(annual_map_path(supplemental))
     if inventory["revision"] != RELEASE:
         raise ValueError("Filing inventory revision does not match the numeric source")
     return inventory
@@ -472,8 +485,8 @@ def scoped_cash_facts(rows):
             "capexUSD": str(capex) if capex is not None and capex >= 0 else None}
 
 
-def archive_cash_scope(cache, check):
-    inventory = cash_inventory()
+def archive_cash_scope(cache, check, supplemental=False):
+    inventory = cash_inventory(supplemental)
     sources = {}
     missing = []
     results_by_cik = {}
@@ -523,7 +536,7 @@ def archive_cash_scope(cache, check):
             counts[row["status"]] = counts.get(row["status"], 0) + 1
     cross_checks = []
     by_accession = {row["accession"]: row for issuer in issuers for row in issuer["filings"]}
-    if "2016q1" in sources:
+    if not supplemental and "2016q1" in sources:
         reference = {
             "0000045012-16-000272": (2_906_000_000, 2_184_000_000, "matched-reported-cash-lines",
                                     "https://www.sec.gov/Archives/edgar/data/45012/000004501216000272/hal_12312015-10k.htm"),
@@ -561,7 +574,7 @@ def archive_cash_scope(cache, check):
         ("0000950170-25-087926", "2025q2", 20_821_000_000, 21_215_000_000, 2_970_000_000,
          "https://www.sec.gov/Archives/edgar/data/1341439/000095017025087926/orcl-20250531.htm"),
     ]:
-        if quarter not in sources:
+        if supplemental or quarter not in sources:
             continue
         row = by_accession[accession]
         status = "matched-reported-cash-lines"
@@ -574,7 +587,7 @@ def archive_cash_scope(cache, check):
     result = {
         "schemaVersion": 1, "role": "reported-statement-scope-awaiting-claim-reconciliation",
         "revision": RELEASE, "decisionAt": inventory["decisionAt"],
-        "filingInventorySha256": file_hash(EVIDENCE / "select-sector-fsds-annual-map-2015.json"),
+        "filingInventorySha256": file_hash(annual_map_path(supplemental)),
         "sourceSha256": sources, "missingQuarters": missing,
         "originalFilingCrossChecks": cross_checks,
         "counts": {"issuers": len(issuers), "filings": sum(counts.values()), "byStatus": counts,
@@ -582,7 +595,8 @@ def archive_cash_scope(cache, check):
                                                                                              for row in issuer["filings"]) for issuer in issuers)},
         "scoredIssuers": 0, "issuers": issuers,
     }
-    write_or_check(EVIDENCE / "select-sector-fsds-cash-scope-2015.json", result, check)
+    output = "select-sector-fsds-supplemental-cash-scope-2015.json" if supplemental else "select-sector-fsds-cash-scope-2015.json"
+    write_or_check(EVIDENCE / output, result, check)
     print(json.dumps({key: value for key, value in result.items() if key not in ("issuers", "sourceSha256")}, indent=2))
 
 
@@ -691,6 +705,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--data-dir", type=Path, default=Path("tmp-sec-fsds"))
     parser.add_argument("--check", action="store_true")
+    parser.add_argument("--supplemental", action="store_true")
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--annual-map", action="store_true")
     mode.add_argument("--cash-quarter")
@@ -701,6 +716,8 @@ def main():
     mode.add_argument("--supplemental-identities", action="store_true")
     args = parser.parse_args()
     cache = args.data_dir
+    if args.supplemental and not (args.annual_map or args.cash_scope):
+        parser.error("--supplemental requires --annual-map or --cash-scope")
     release = (cache / "revision.txt").read_text(encoding="utf-8").strip()
     if release != RELEASE:
         raise ValueError("Unexpected FSDS mirror revision")
@@ -708,7 +725,7 @@ def main():
         supplemental_identity_leads(cache, args.check)
         return
     if args.annual_map:
-        annual_filing_map(cache, args.check)
+        annual_filing_map(cache, args.check, args.supplemental)
         return
     if args.cash_quarter:
         archive_cash_quarter(cache, args.cash_quarter, args.check)
@@ -717,7 +734,7 @@ def main():
         archive_cash_inventory(cache, args.check)
         return
     if args.cash_scope:
-        archive_cash_scope(cache, args.check)
+        archive_cash_scope(cache, args.check, args.supplemental)
         return
     if args.entry_quarter:
         archive_entry_quarter(cache, args.entry_quarter, args.check)
