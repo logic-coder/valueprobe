@@ -13,7 +13,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from urllib.parse import urlparse
 
-from v4_sec_archive import EVIDENCE, entry_filing_digest, file_hash, read_json
+from v4_sec_archive import EVIDENCE, archived_shards, entry_filing_digest, file_hash, read_json
 
 
 MAX_BYTES = 64 * 1024
@@ -77,28 +77,68 @@ def collect_covers(targets, directory, fetch):
         return list(pool.map(collect, targets))
 
 
+def supplemental_covers(cache, quotes, timing):
+    import duckdb
+
+    securities = [row for row in quotes["securities"] if row["status"] == "entry-quote-evidence-ready"]
+    ciks = sorted({row["cik"] for row in securities})
+    if len(ciks) != len(securities):
+        raise ValueError("Quote evidence must identify distinct issuers")
+    paths, hashes = archived_shards(cache, "submissions", "sec/submissions/filings", 92)
+    if hashes != timing["submissionsShardSha256"]:
+        raise ValueError("Supplemental covers must use the same pinned filing index")
+    with duckdb.connect() as database:
+        records = database.execute(
+            """
+            with filings as (
+                select distinct try_cast(cik as bigint) as issuer, accessionNumber, reportDate, filingDate, primaryDocument
+                from read_parquet(?)
+                where issuer in (select unnest(?)) and form in ('10-K', '20-F', '40-F')
+                  and try_cast(reportDate as date) <= try_cast(filingDate as date) and filingDate < ?
+                  and regexp_full_match(accessionNumber, '[0-9]{10}-[0-9]{2}-[0-9]{6}')
+                  and regexp_full_match(primaryDocument, '[a-zA-Z0-9_.-]+\\.(htm|html|txt)')
+            )
+            select * from filings
+            qualify count(*) over (partition by issuer, accessionNumber) = 1
+            order by issuer, reportDate desc, filingDate desc, accessionNumber desc
+            """,
+            [paths, ciks, quotes["decisionAt"]],
+        ).fetchall()
+    by_cik = {}
+    for cik, accession, report_end, filed, document in records:
+        if cik not in by_cik:
+            by_cik[cik] = {"accession": accession, "filed": filed, "periodEnd": report_end,
+                           "source": f"https://www.sec.gov/Archives/edgar/data/{cik}/{accession.replace('-', '')}/{document}"}
+    return [{"cik": row["cik"], "ticker": row["ticker"], "filing": by_cik.get(row["cik"])} for row in securities]
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data-dir", type=Path, default=Path("tmp-sec-fsds"))
+    parser.add_argument("--supplemental", action="store_true")
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--check", action="store_true")
     mode.add_argument("--fetch", action="store_true")
     args = parser.parse_args()
-    settlement_file = EVIDENCE / "select-sector-settlement-identity-audit-2015.json"
+    settlement_file = EVIDENCE / ("select-sector-supplemental-quote-evidence-2015.json" if args.supplemental else
+                                  "select-sector-settlement-identity-audit-2015.json")
     timing_file = EVIDENCE / "select-sector-precise-filing-dates-2015.json.gz"
     settlement, timing = read_json(settlement_file), read_json(timing_file)
     decision = settlement["decisionAt"]
     if timing["decisionAt"] != decision:
         raise ValueError("Exchange and identity evidence disagree on the cut-off date")
-    by_cik = {}
-    for row in timing["filings"]:
-        if row["use"] != "entry" or row["status"] != "period-reconciled" or row["filingDate"] >= decision or not row.get("primaryDocument"):
-            continue
-        previous = by_cik.get(row["cik"])
-        if not previous or (row["filingDate"], row["accession"]) > (previous["filed"], previous["accession"]):
-            by_cik[row["cik"]] = {"filed": row["filingDate"], "accession": row["accession"], "source": row["primaryDocument"]}
-    targets = [{"cik": row["cik"], "ticker": row["ticker"], "filing": by_cik.get(row["cik"])}
-               for row in settlement["securities"] if row["status"] == "fund-share-price-match"]
+    if args.supplemental:
+        targets = supplemental_covers(args.data_dir, settlement, timing)
+    else:
+        by_cik = {}
+        for row in timing["filings"]:
+            if row["use"] != "entry" or row["status"] != "period-reconciled" or row["filingDate"] >= decision or not row.get("primaryDocument"):
+                continue
+            previous = by_cik.get(row["cik"])
+            if not previous or (row["filingDate"], row["accession"]) > (previous["filed"], previous["accession"]):
+                by_cik[row["cik"]] = {"filed": row["filingDate"], "accession": row["accession"], "source": row["primaryDocument"]}
+        targets = [{"cik": row["cik"], "ticker": row["ticker"], "filing": by_cik.get(row["cik"])}
+                   for row in settlement["securities"] if row["status"] == "fund-share-price-match"]
     cache = args.data_dir / "entry-annual-covers-2015"
     if args.fetch:
         cache.mkdir(exist_ok=True)
@@ -107,7 +147,8 @@ def main():
     report = {"schemaVersion": 1, "role": "entry-exchanges-and-common-share-covers", "decisionAt": decision,
               "inputSha256": {settlement_file.name: file_hash(settlement_file), "entryFilingIndex": entry_filing_digest(timing)},
               "counts": counts, "securities": rows, "scoredIssuers": 0}
-    output = EVIDENCE / "select-sector-exchange-cover-evidence-2015.json"
+    output = EVIDENCE / ("select-sector-supplemental-covers-2015.json" if args.supplemental else
+                         "select-sector-exchange-cover-evidence-2015.json")
     body = (json.dumps(report, indent=2, ensure_ascii=False) + "\n").encode("utf-8")
     if args.check:
         if output.read_bytes() != body:
