@@ -1,0 +1,3302 @@
+{
+  "schemaVersion": 1,
+  "role": "expanded-entry-value-replay-before-cash-outcome-scoring",
+  "decisionAt": "2015-03-03",
+  "baseline": "v3",
+  "candidate": {
+    "id": "v3ContinuationCap2",
+    "maxGrowthPct": 2
+  },
+  "inputSha256": {
+    "select-sector-entry-replay-2015.json": "9971bfbecedc48812cabd7fd4d4b79a0bc3ae2c2befaf20e9e53b10efb40546c",
+    "select-sector-settlement-identity-audit-2015.json": "ff0e09cd33fcac1a2cdee7192fcda7c78d8f68581741d72686e6dbd01bc5850a",
+    "select-sector-exchange-cover-evidence-2015.json": "3537aa1dcd29d7a8df2622a06372537d1fe57ebd1f140452492a475864284cae",
+    "select-sector-historical-quote-audit-2015.json": "16a0bf49b917031e5163046307631b1375fc136a4f2a7fcedf0908fa213f3ce9",
+    "select-sector-companyfacts-asof-2015.json.gz": "d41bf9f39fecedd3ef78dc84f070f995b4fef110390076d2877a8587008a2bfa"
+  },
+  "counts": {
+    "registeredIssuerLeads": 93,
+    "priorEconomicSuccessorExclusions": 1,
+    "ordinaryListingReplayed": 82,
+    "estimates": 74,
+    "priceComparableEstimates": 63,
+    "v3Positive": 22,
+    "candidatePositive": 18,
+    "scoredIssuers": 0
+  },
+  "issuers": [
+    {
+      "cik": 2969,
+      "ticker": "APD",
+      "exchange": null,
+      "compilationStatus": "fund-share-price-match",
+      "listingSource": "https://www.sec.gov/Archives/edgar/data/2969/000119312514423115/d805038d10k.htm",
+      "quoteProof": null,
+      "price": null,
+      "modelStatus": "historical-listing-or-share-class-pending"
+    },
+    {
+      "cik": 4281,
+      "ticker": "AA",
+      "exchange": null,
+      "compilationStatus": "quote-archive-missing-fund-date",
+      "listingSource": null,
+      "quoteProof": null,
+      "price": null,
+      "modelStatus": "historical-listing-or-share-class-pending"
+    },
+    {
+      "cik": 4447,
+      "ticker": "HES",
+      "exchange": "NYSE",
+      "compilationStatus": "fund-share-price-match",
+      "listingSource": "https://www.sec.gov/Archives/edgar/data/4447/000156459015001040/hes-10k_20141231.htm",
+      "quoteProof": "fund-and-ownership-identity-plus-two-market-closes",
+      "price": 74.49,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "PRICE_MISSING"
+      ],
+      "forecast": {
+        "v3": 151.37,
+        "v3ContinuationCap2": 128.54,
+        "basis": "normalized",
+        "kernel": {
+          "model": "owner",
+          "base": 8.7513,
+          "growthPct": 3.95,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": 66.4998,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": {
+        "v3": true,
+        "v3ContinuationCap2": true
+      }
+    },
+    {
+      "cik": 6281,
+      "ticker": "ADI",
+      "exchange": "NASDAQ",
+      "compilationStatus": "fund-share-price-match",
+      "listingSource": "https://www.sec.gov/Archives/edgar/data/6281/000000628114000039/adi-1112014x10k.htm",
+      "quoteProof": "fund-and-ownership-identity-plus-two-market-closes",
+      "price": 58.74,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "PRICE_MISSING",
+        "STALE_DATA",
+        "CASH_DIVERGENCE",
+        "NORMALIZED_EPS",
+        "REGIME_UNCERTAIN"
+      ],
+      "forecast": {
+        "v3": 24.03,
+        "v3ContinuationCap2": 20.5,
+        "basis": "normalized",
+        "kernel": {
+          "model": "owner",
+          "base": 1.64,
+          "growthPct": 0,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": 7.6851,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": {
+        "v3": false,
+        "v3ContinuationCap2": false
+      }
+    },
+    {
+      "cik": 6769,
+      "ticker": "APA",
+      "exchange": null,
+      "compilationStatus": "fund-share-price-match",
+      "listingSource": "https://www.sec.gov/Archives/edgar/data/6769/000119312515070388/d836834d10k.htm",
+      "quoteProof": null,
+      "price": null,
+      "modelStatus": "historical-listing-or-share-class-pending"
+    },
+    {
+      "cik": 7332,
+      "ticker": "SWN",
+      "exchange": "NYSE",
+      "compilationStatus": "fund-share-price-match",
+      "listingSource": "https://www.sec.gov/Archives/edgar/data/7332/000000733215000004/swn20141231x10k.htm",
+      "quoteProof": "fund-and-ownership-identity-plus-two-market-closes",
+      "price": 24.89,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "PRICE_MISSING",
+        "NORMALIZED_EPS",
+        "PERSISTENT_STEP_BASE"
+      ],
+      "forecast": {
+        "v3": 37.77,
+        "v3ContinuationCap2": 31.83,
+        "basis": "persistent-step",
+        "kernel": {
+          "model": "owner",
+          "base": 1.6383,
+          "growthPct": 10.93,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": 13.2289,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": {
+        "v3": true,
+        "v3ContinuationCap2": true
+      }
+    },
+    {
+      "cik": 8818,
+      "ticker": "AVY",
+      "exchange": "NYSE",
+      "compilationStatus": "fund-share-price-match",
+      "listingSource": "https://www.sec.gov/Archives/edgar/data/8818/000104746915001200/a2223154z10-k.htm",
+      "quoteProof": "fund-and-ownership-identity-plus-two-market-closes",
+      "price": 53.26,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "PRICE_MISSING",
+        "CASH_DIVERGENCE",
+        "NORMALIZED_EPS",
+        "REGIME_UNCERTAIN"
+      ],
+      "forecast": {
+        "v3": 27.48,
+        "v3ContinuationCap2": 23.45,
+        "basis": "normalized",
+        "kernel": {
+          "model": "owner",
+          "base": 1.876,
+          "growthPct": 0,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": 2.8997,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": {
+        "v3": false,
+        "v3ContinuationCap2": false
+      }
+    },
+    {
+      "cik": 9389,
+      "ticker": "BLL",
+      "exchange": "NYSE",
+      "compilationStatus": "fund-share-price-match",
+      "listingSource": "https://www.sec.gov/Archives/edgar/data/9389/000110465915012578/a14-26052_110k.htm",
+      "quoteProof": "original-security-quote-audit",
+      "price": 72.3,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "SHORT_HISTORY",
+        "PRICE_MISSING"
+      ],
+      "forecast": {
+        "v3": 63.49,
+        "v3ContinuationCap2": 53.56,
+        "basis": "normalized",
+        "kernel": {
+          "model": "owner",
+          "base": 2.8487,
+          "growthPct": 10.1,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": -9.538,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": {
+        "v3": false,
+        "v3ContinuationCap2": false
+      }
+    },
+    {
+      "cik": 18926,
+      "ticker": "CTL",
+      "exchange": "NYSE",
+      "compilationStatus": "fund-share-price-match",
+      "listingSource": "https://www.sec.gov/Archives/edgar/data/18926/000001892615000008/ctl-2014123110k.htm",
+      "quoteProof": "fund-and-ownership-identity-plus-two-market-closes",
+      "price": 37.68,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "PRICE_MISSING",
+        "NORMALIZED_EPS"
+      ],
+      "forecast": {
+        "v3": 19.65,
+        "v3ContinuationCap2": 16.6,
+        "basis": "normalized",
+        "kernel": {
+          "model": "owner",
+          "base": 0.948,
+          "growthPct": 8.32,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": -10.0607,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": {
+        "v3": false,
+        "v3ContinuationCap2": false
+      }
+    },
+    {
+      "cik": 23082,
+      "ticker": "CSC",
+      "exchange": "NYSE",
+      "compilationStatus": "fund-share-price-match",
+      "listingSource": "https://www.sec.gov/Archives/edgar/data/23082/000002308214000039/csc328201410-k.htm",
+      "quoteProof": "fund-and-ownership-identity-plus-two-market-closes",
+      "price": 70.59,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "SHORT_HISTORY",
+        "PRICE_MISSING",
+        "STALE_DATA",
+        "REGIME_UNCERTAIN"
+      ],
+      "forecast": {
+        "v3": 69.3,
+        "v3ContinuationCap2": 59.12,
+        "basis": "median-fallback",
+        "kernel": {
+          "model": "owner",
+          "base": 4.73,
+          "growthPct": 0,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": 6.1488,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": {
+        "v3": false,
+        "v3ContinuationCap2": false
+      }
+    },
+    {
+      "cik": 31462,
+      "ticker": "ECL",
+      "exchange": "NYSE",
+      "compilationStatus": "fund-share-price-match",
+      "listingSource": "https://www.sec.gov/Archives/edgar/data/31462/000110465915014788/a14-25700_110k.htm",
+      "quoteProof": "fund-and-ownership-identity-plus-two-market-closes",
+      "price": 116.19,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "PRICE_MISSING",
+        "PERSISTENT_STEP_BASE"
+      ],
+      "forecast": {
+        "v3": 84.5,
+        "v3ContinuationCap2": 71.1,
+        "basis": "persistent-step",
+        "kernel": {
+          "model": "owner",
+          "base": 3.41,
+          "growthPct": 12.72,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": -12.3952,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": {
+        "v3": false,
+        "v3ContinuationCap2": false
+      }
+    },
+    {
+      "cik": 33213,
+      "ticker": "EQT",
+      "exchange": "NYSE",
+      "compilationStatus": "fund-share-price-match",
+      "listingSource": "https://www.sec.gov/Archives/edgar/data/33213/000003321315000004/eqt-12312014x10k.htm",
+      "quoteProof": "fund-and-ownership-identity-plus-two-market-closes",
+      "price": 82.23,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "PRICE_MISSING",
+        "PERSISTENT_STEP_BASE"
+      ],
+      "forecast": {
+        "v3": 38.33,
+        "v3ContinuationCap2": 32.59,
+        "basis": "persistent-step",
+        "kernel": {
+          "model": "owner",
+          "base": 2.33,
+          "growthPct": 2.75,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": 41.787,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": {
+        "v3": false,
+        "v3ContinuationCap2": false
+      }
+    },
+    {
+      "cik": 37785,
+      "ticker": "FMC",
+      "exchange": "NYSE",
+      "compilationStatus": "fund-share-price-match",
+      "listingSource": "https://www.sec.gov/Archives/edgar/data/37785/000003778515000008/fmc201410k.htm",
+      "quoteProof": "fund-and-ownership-identity-plus-two-market-closes",
+      "price": 64,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "PRICE_MISSING"
+      ],
+      "forecast": {
+        "v3": 48.19,
+        "v3ContinuationCap2": 40.74,
+        "basis": "normalized",
+        "kernel": {
+          "model": "owner",
+          "base": 2.358,
+          "growthPct": 7.98,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": 7.1834,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": {
+        "v3": false,
+        "v3ContinuationCap2": false
+      }
+    },
+    {
+      "cik": 45012,
+      "ticker": "HAL",
+      "exchange": "NYSE",
+      "compilationStatus": "fund-share-price-match",
+      "listingSource": "https://www.sec.gov/Archives/edgar/data/45012/000004501215000040/hal_12312014-10k.htm",
+      "quoteProof": "original-security-quote-audit",
+      "price": 43.11,
+      "modelStatus": "refused",
+      "reasons": [
+        "CASH_UNRECONCILED"
+      ],
+      "warnings": [
+        "PRICE_MISSING"
+      ],
+      "forecast": {
+        "v3": null,
+        "v3ContinuationCap2": null,
+        "basis": "normalized",
+        "kernel": {
+          "model": "owner",
+          "base": 3.112,
+          "growthPct": 1.71,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": 16.3944,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": null
+    },
+    {
+      "cik": 46765,
+      "ticker": null,
+      "exchange": null,
+      "compilationStatus": "single-symbol-unavailable",
+      "listingSource": null,
+      "quoteProof": null,
+      "price": null,
+      "modelStatus": "historical-listing-or-share-class-pending"
+    },
+    {
+      "cik": 50104,
+      "ticker": "TSO",
+      "exchange": "NYSE",
+      "compilationStatus": "fund-share-price-match",
+      "listingSource": "https://www.sec.gov/Archives/edgar/data/50104/000005010415000007/a20141231-tsox10k.htm",
+      "quoteProof": "fund-and-ownership-identity-plus-two-market-closes",
+      "price": 91.04,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "SHORT_HISTORY",
+        "NO_WINDOW_ZERO_START",
+        "PRICE_MISSING",
+        "NORMALIZED_EPS"
+      ],
+      "forecast": {
+        "v3": 65.79,
+        "v3ContinuationCap2": 56.13,
+        "basis": "normalized",
+        "kernel": {
+          "model": "owner",
+          "base": 4.4907,
+          "growthPct": 0,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": 42.4924,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": {
+        "v3": false,
+        "v3ContinuationCap2": false
+      }
+    },
+    {
+      "cik": 51434,
+      "ticker": "IP",
+      "exchange": "NYSE",
+      "compilationStatus": "fund-share-price-match",
+      "listingSource": "https://www.sec.gov/Archives/edgar/data/51434/000005143415000009/ip10-k123114.htm",
+      "quoteProof": null,
+      "price": null,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "PRICE_MISSING",
+        "CASH_MIDPOINT",
+        "NORMALIZED_EPS",
+        "REGIME_UNCERTAIN"
+      ],
+      "forecast": {
+        "v3": 44.61,
+        "v3ContinuationCap2": 38.06,
+        "basis": "midpoint",
+        "kernel": {
+          "model": "owner",
+          "base": 3.04495,
+          "growthPct": 0,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": 3.4491,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": null
+    },
+    {
+      "cik": 68505,
+      "ticker": "MSI",
+      "exchange": "NYSE",
+      "compilationStatus": "fund-share-price-match",
+      "listingSource": "https://www.sec.gov/Archives/edgar/data/68505/000006850515000003/msi201410-k.htm",
+      "quoteProof": "fund-and-ownership-identity-plus-two-market-closes",
+      "price": 68.14,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "CAPPED_GROWTH",
+        "SHORT_HISTORY",
+        "PRICE_MISSING"
+      ],
+      "forecast": {
+        "v3": 109.08,
+        "v3ContinuationCap2": 91.58,
+        "basis": "normalized",
+        "kernel": {
+          "model": "owner",
+          "base": 4.0173,
+          "growthPct": 15,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": 9.4829,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": {
+        "v3": true,
+        "v3ContinuationCap2": true
+      }
+    },
+    {
+      "cik": 72207,
+      "ticker": "NBL",
+      "exchange": "NYSE",
+      "compilationStatus": "fund-share-price-match",
+      "listingSource": "https://www.sec.gov/Archives/edgar/data/72207/000007220715000007/nbl-20141231x10k.htm",
+      "quoteProof": "fund-and-ownership-identity-plus-two-market-closes",
+      "price": 46.98,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "PRICE_MISSING",
+        "CASH_PERIOD_LAG"
+      ],
+      "forecast": {
+        "v3": 43.97,
+        "v3ContinuationCap2": 37.39,
+        "basis": "normalized",
+        "kernel": {
+          "model": "owner",
+          "base": 2.6853,
+          "growthPct": 2.64,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": 26.4441,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": {
+        "v3": false,
+        "v3ContinuationCap2": false
+      }
+    },
+    {
+      "cik": 73309,
+      "ticker": "NUE",
+      "exchange": "NYSE",
+      "compilationStatus": "fund-share-price-match",
+      "listingSource": "https://www.sec.gov/Archives/edgar/data/73309/000119312515068895/d823860d10k.htm",
+      "quoteProof": "original-security-quote-audit",
+      "price": 47.15,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "PRICE_MISSING",
+        "REGIME_UNCERTAIN"
+      ],
+      "forecast": {
+        "v3": 26.61,
+        "v3ContinuationCap2": 22.7,
+        "basis": "normalized",
+        "kernel": {
+          "model": "owner",
+          "base": 1.816,
+          "growthPct": 0,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": 16.0698,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": {
+        "v3": false,
+        "v3ContinuationCap2": false
+      }
+    },
+    {
+      "cik": 79879,
+      "ticker": "PPG",
+      "exchange": "NYSE",
+      "compilationStatus": "fund-share-price-match",
+      "listingSource": "https://www.sec.gov/Archives/edgar/data/79879/000007987915000009/ppg-20141231x10k.htm",
+      "quoteProof": "fund-and-ownership-identity-plus-two-market-closes",
+      "price": 234.54,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "CAPPED_GROWTH",
+        "PRICE_MISSING",
+        "PERSISTENT_STEP_BASE"
+      ],
+      "forecast": {
+        "v3": 433.05,
+        "v3ContinuationCap2": 363.57,
+        "basis": "persistent-step",
+        "kernel": {
+          "model": "owner",
+          "base": 15.9483,
+          "growthPct": 15,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": -6.774,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": {
+        "v3": true,
+        "v3ContinuationCap2": true
+      }
+    },
+    {
+      "cik": 87347,
+      "ticker": "SLB",
+      "exchange": "NYSE",
+      "compilationStatus": "fund-share-price-match",
+      "listingSource": "https://www.sec.gov/Archives/edgar/data/87347/000156459015000337/slb-10k_20141231.htm",
+      "quoteProof": "fund-and-ownership-identity-plus-two-market-closes",
+      "price": 84.91,
+      "modelStatus": "refused",
+      "reasons": [
+        "CASH_UNRECONCILED"
+      ],
+      "warnings": [
+        "PRICE_MISSING",
+        "REGIME_UNCERTAIN",
+        "CASH_PERIOD_LAG"
+      ],
+      "forecast": {
+        "v3": null,
+        "v3ContinuationCap2": null,
+        "basis": "normalized",
+        "kernel": {
+          "model": "owner",
+          "base": 4.268,
+          "growthPct": 0,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": 13.6911,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": null
+    },
+    {
+      "cik": 90185,
+      "ticker": "SIAL",
+      "exchange": "NASDAQ",
+      "compilationStatus": "fund-share-price-match",
+      "listingSource": "https://www.sec.gov/Archives/edgar/data/90185/000009018515000027/sial-20141231x10k.htm",
+      "quoteProof": null,
+      "price": null,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "PRICE_MISSING"
+      ],
+      "forecast": {
+        "v3": 81.36,
+        "v3ContinuationCap2": 68.76,
+        "basis": "normalized",
+        "kernel": {
+          "model": "owner",
+          "base": 3.9307,
+          "growthPct": 8.29,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": 17.35,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": null
+    },
+    {
+      "cik": 101778,
+      "ticker": "MRO",
+      "exchange": "NYSE",
+      "compilationStatus": "fund-share-price-match",
+      "listingSource": "https://www.sec.gov/Archives/edgar/data/101778/000010177815000007/mro-20141231x10k.htm",
+      "quoteProof": "fund-and-ownership-identity-plus-two-market-closes",
+      "price": 27.74,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "PRICE_MISSING",
+        "REGIME_UNCERTAIN"
+      ],
+      "forecast": {
+        "v3": 49.56,
+        "v3ContinuationCap2": 42.28,
+        "basis": "normalized",
+        "kernel": {
+          "model": "owner",
+          "base": 3.3827,
+          "growthPct": 0,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": 30.104,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": {
+        "v3": true,
+        "v3ContinuationCap2": true
+      }
+    },
+    {
+      "cik": 108772,
+      "ticker": "XRX",
+      "exchange": "NYSE",
+      "compilationStatus": "fund-share-price-match",
+      "listingSource": "https://www.sec.gov/Archives/edgar/data/108772/000010877215000005/xrx-123114x10xk.htm",
+      "quoteProof": "fund-and-ownership-identity-plus-two-market-closes",
+      "price": 13.43,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "PRICE_MISSING",
+        "REGIME_UNCERTAIN"
+      ],
+      "forecast": {
+        "v3": 12.27,
+        "v3ContinuationCap2": 10.46,
+        "basis": "normalized",
+        "kernel": {
+          "model": "owner",
+          "base": 0.8373,
+          "growthPct": 0,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": -0.1685,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": {
+        "v3": false,
+        "v3ContinuationCap2": false
+      }
+    },
+    {
+      "cik": 202058,
+      "ticker": "HRS",
+      "exchange": "NYSE",
+      "compilationStatus": "fund-share-price-match",
+      "listingSource": "https://www.sec.gov/Archives/edgar/data/202058/000119312514320240/d769277d10k.htm",
+      "quoteProof": "fund-and-ownership-identity-plus-two-market-closes",
+      "price": 77.44,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "SHORT_HISTORY",
+        "PRICE_MISSING",
+        "CASH_MIDPOINT",
+        "CASH_PERIOD_LAG"
+      ],
+      "forecast": {
+        "v3": 75.61,
+        "v3ContinuationCap2": 64.22,
+        "basis": "midpoint",
+        "kernel": {
+          "model": "owner",
+          "base": 4.41685,
+          "growthPct": 3.7,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": -1.3355,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": {
+        "v3": false,
+        "v3ContinuationCap2": false
+      }
+    },
+    {
+      "cik": 314808,
+      "ticker": "ESV",
+      "exchange": null,
+      "compilationStatus": "fund-share-price-match",
+      "listingSource": "https://www.sec.gov/Archives/edgar/data/314808/000031480815000018/esv-20141231x10k.htm",
+      "quoteProof": null,
+      "price": null,
+      "modelStatus": "historical-listing-or-share-class-pending"
+    },
+    {
+      "cik": 315852,
+      "ticker": "RRC",
+      "exchange": "NYSE",
+      "compilationStatus": "fund-share-price-match",
+      "listingSource": "https://www.sec.gov/Archives/edgar/data/315852/000156459015000899/rrc-10k_20141231.htm",
+      "quoteProof": "fund-and-ownership-identity-plus-two-market-closes",
+      "price": 50.27,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "GROWTH_ABOVE_RETENTION",
+        "PRICE_MISSING",
+        "CASH_MIDPOINT",
+        "NORMALIZED_EPS",
+        "CASH_PERIOD_LAG"
+      ],
+      "forecast": {
+        "v3": 67.6,
+        "v3ContinuationCap2": 56.87,
+        "basis": "midpoint",
+        "kernel": {
+          "model": "owner",
+          "base": 2.7098,
+          "growthPct": 12.8853,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": 21.0302,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": {
+        "v3": true,
+        "v3ContinuationCap2": true
+      }
+    },
+    {
+      "cik": 354908,
+      "ticker": "FLIR",
+      "exchange": "NASDAQ",
+      "compilationStatus": "fund-share-price-match",
+      "listingSource": "https://www.sec.gov/Archives/edgar/data/354908/000035490815000012/flir-12312014x10k.htm",
+      "quoteProof": "fund-and-ownership-identity-plus-two-market-closes",
+      "price": 32.73,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "PRICE_MISSING",
+        "REGIME_UNCERTAIN"
+      ],
+      "forecast": {
+        "v3": 20,
+        "v3ContinuationCap2": 17.06,
+        "basis": "normalized",
+        "kernel": {
+          "model": "owner",
+          "base": 1.3653,
+          "growthPct": 0,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": 6.4305,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": {
+        "v3": false,
+        "v3ContinuationCap2": false
+      }
+    },
+    {
+      "cik": 356028,
+      "ticker": "CA",
+      "exchange": null,
+      "compilationStatus": "fund-share-price-match",
+      "listingSource": "https://www.sec.gov/Archives/edgar/data/356028/000035602814000075/ca-20140331x10k.htm",
+      "quoteProof": null,
+      "price": null,
+      "modelStatus": "historical-listing-or-share-class-pending"
+    },
+    {
+      "cik": 717423,
+      "ticker": "MUR",
+      "exchange": "NYSE",
+      "compilationStatus": "fund-share-price-match",
+      "listingSource": "https://www.sec.gov/Archives/edgar/data/717423/000071742315000016/mur-20141231x10k.htm",
+      "quoteProof": "fund-and-ownership-identity-plus-two-market-closes",
+      "price": 49.94,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "PRICE_MISSING"
+      ],
+      "forecast": {
+        "v3": 85.15,
+        "v3ContinuationCap2": 72.38,
+        "basis": "normalized",
+        "kernel": {
+          "model": "owner",
+          "base": 5.1327,
+          "growthPct": 2.95,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": 47.6114,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": {
+        "v3": true,
+        "v3ContinuationCap2": true
+      }
+    },
+    {
+      "cik": 721683,
+      "ticker": "TSS",
+      "exchange": "NYSE",
+      "compilationStatus": "fund-share-price-match",
+      "listingSource": "https://www.sec.gov/Archives/edgar/data/721683/000119312515063177/d835889d10k.htm",
+      "quoteProof": "fund-and-ownership-identity-plus-two-market-closes",
+      "price": 38.17,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "SHORT_HISTORY",
+        "PRICE_MISSING",
+        "CASH_MIDPOINT"
+      ],
+      "forecast": {
+        "v3": 40.19,
+        "v3ContinuationCap2": 33.92,
+        "basis": "midpoint",
+        "kernel": {
+          "model": "owner",
+          "base": 1.84395,
+          "growthPct": 9.55,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": -1.361,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": {
+        "v3": true,
+        "v3ContinuationCap2": false
+      }
+    },
+    {
+      "cik": 723531,
+      "ticker": "PAYX",
+      "exchange": "NASDAQ",
+      "compilationStatus": "fund-share-price-match",
+      "listingSource": "https://www.sec.gov/Archives/edgar/data/723531/000072353114000014/payx-053114x10k.htm",
+      "quoteProof": "fund-and-ownership-identity-plus-two-market-closes",
+      "price": 49.33,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "SHORT_HISTORY",
+        "PRICE_MISSING",
+        "CASH_PERIOD_LAG"
+      ],
+      "forecast": {
+        "v3": 25.95,
+        "v3ContinuationCap2": 22.06,
+        "basis": "normalized",
+        "kernel": {
+          "model": "owner",
+          "base": 1.5653,
+          "growthPct": 2.93,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": 3.2671,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": {
+        "v3": false,
+        "v3ContinuationCap2": false
+      }
+    },
+    {
+      "cik": 743988,
+      "ticker": "XLNX",
+      "exchange": "NASDAQ",
+      "compilationStatus": "fund-share-price-match",
+      "listingSource": "https://www.sec.gov/Archives/edgar/data/743988/000074398814000026/xlnx0329201410k.htm",
+      "quoteProof": null,
+      "price": null,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "SHORT_HISTORY",
+        "PRICE_MISSING",
+        "CASH_DIVERGENCE",
+        "CASH_PERIOD_LAG"
+      ],
+      "forecast": {
+        "v3": 45.94,
+        "v3ContinuationCap2": 38.73,
+        "basis": "normalized",
+        "kernel": {
+          "model": "owner",
+          "base": 2.002,
+          "growthPct": 10.82,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": 8.9233,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": null
+    },
+    {
+      "cik": 768251,
+      "ticker": "ALTR",
+      "exchange": "NASDAQ",
+      "compilationStatus": "fund-share-price-match",
+      "listingSource": "https://www.sec.gov/Archives/edgar/data/768251/000076825115000008/altera10k12312014.htm",
+      "quoteProof": "fund-and-ownership-identity-plus-two-market-closes",
+      "price": 36.55,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "PRICE_MISSING"
+      ],
+      "forecast": {
+        "v3": 36.4,
+        "v3ContinuationCap2": 30.73,
+        "basis": "normalized",
+        "kernel": {
+          "model": "owner",
+          "base": 1.6927,
+          "growthPct": 9.22,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": 10.0648,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": {
+        "v3": false,
+        "v3ContinuationCap2": false
+      }
+    },
+    {
+      "cik": 769397,
+      "ticker": "ADSK",
+      "exchange": "NASDAQ",
+      "compilationStatus": "fund-share-price-match",
+      "listingSource": "https://www.sec.gov/Archives/edgar/data/769397/000076939714000018/adsk-0131201410xk.htm",
+      "quoteProof": null,
+      "price": null,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "SHORT_HISTORY",
+        "PRICE_MISSING",
+        "STALE_DATA",
+        "NORMALIZED_EPS",
+        "CASH_PERIOD_LAG"
+      ],
+      "forecast": {
+        "v3": 17.73,
+        "v3ContinuationCap2": 15.05,
+        "basis": "normalized",
+        "kernel": {
+          "model": "owner",
+          "base": 0.9993,
+          "growthPct": 4.56,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": 5.1764,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": null
+    },
+    {
+      "cik": 773910,
+      "ticker": "APC",
+      "exchange": "NYSE",
+      "compilationStatus": "fund-share-price-match",
+      "listingSource": "https://www.sec.gov/Archives/edgar/data/773910/000077391015000012/apc201410k-10k.htm",
+      "quoteProof": "fund-and-ownership-identity-plus-two-market-closes",
+      "price": 82.78,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "SHORT_HISTORY",
+        "NO_WINDOW_ZERO_START",
+        "PRICE_MISSING",
+        "NORMALIZED_EPS"
+      ],
+      "forecast": {
+        "v3": 22.27,
+        "v3ContinuationCap2": 19,
+        "basis": "median-fallback",
+        "kernel": {
+          "model": "owner",
+          "base": 1.52,
+          "growthPct": 0,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": 31.1245,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": {
+        "v3": false,
+        "v3ContinuationCap2": false
+      }
+    },
+    {
+      "cik": 794323,
+      "ticker": "LVLT",
+      "exchange": "NYSE",
+      "compilationStatus": "fund-share-price-match",
+      "listingSource": "https://www.sec.gov/Archives/edgar/data/794323/000079432315000003/lvlt-123114_10k.htm",
+      "quoteProof": "fund-and-ownership-identity-plus-two-market-closes",
+      "price": 54.9,
+      "modelStatus": "refused",
+      "reasons": [
+        "NO_EPS",
+        "NO_GROWTH"
+      ],
+      "warnings": [
+        "PRICE_MISSING"
+      ],
+      "forecast": {
+        "v3": null,
+        "v3ContinuationCap2": null,
+        "basis": null,
+        "kernel": {
+          "model": "owner",
+          "base": null,
+          "growthPct": null,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": -10.6003,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": null
+    },
+    {
+      "cik": 796343,
+      "ticker": "ADBE",
+      "exchange": "NASDAQ",
+      "compilationStatus": "fund-share-price-match",
+      "listingSource": "https://www.sec.gov/Archives/edgar/data/796343/000079634315000022/adbe10kfy14.htm",
+      "quoteProof": "original-security-quote-audit",
+      "price": 78.99,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "SHORT_HISTORY",
+        "NO_WINDOW_ZERO_START",
+        "PRICE_MISSING",
+        "CASH_MIDPOINT",
+        "NORMALIZED_EPS"
+      ],
+      "forecast": {
+        "v3": 23.56,
+        "v3ContinuationCap2": 20.1,
+        "basis": "midpoint",
+        "kernel": {
+          "model": "owner",
+          "base": 1.60815,
+          "growthPct": 0,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": 3.1157,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": {
+        "v3": false,
+        "v3ContinuationCap2": false
+      }
+    },
+    {
+      "cik": 797468,
+      "ticker": "OXY",
+      "exchange": "NYSE",
+      "compilationStatus": "fund-share-price-match",
+      "listingSource": "https://www.sec.gov/Archives/edgar/data/797468/000079746815000003/oxy10k12-31x2014.htm",
+      "quoteProof": "fund-and-ownership-identity-plus-two-market-closes",
+      "price": 78.01,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "PRICE_MISSING",
+        "NORMALIZED_EPS",
+        "REGIME_UNCERTAIN"
+      ],
+      "forecast": {
+        "v3": 70.75,
+        "v3ContinuationCap2": 60.36,
+        "basis": "normalized",
+        "kernel": {
+          "model": "owner",
+          "base": 4.8293,
+          "growthPct": 0,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": 44.7561,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": {
+        "v3": false,
+        "v3ContinuationCap2": false
+      }
+    },
+    {
+      "cik": 798354,
+      "ticker": "FISV",
+      "exchange": "NASDAQ",
+      "compilationStatus": "fund-share-price-match",
+      "listingSource": "https://www.sec.gov/Archives/edgar/data/798354/000119312515056319/d825180d10k.htm",
+      "quoteProof": "fund-and-ownership-identity-plus-two-market-closes",
+      "price": 78.5,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "PRICE_MISSING",
+        "PERSISTENT_STEP_BASE"
+      ],
+      "forecast": {
+        "v3": 65.88,
+        "v3ContinuationCap2": 55.43,
+        "basis": "persistent-step",
+        "kernel": {
+          "model": "owner",
+          "base": 2.6733,
+          "growthPct": 12.58,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": -15.5006,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": {
+        "v3": false,
+        "v3ContinuationCap2": false
+      }
+    },
+    {
+      "cik": 804212,
+      "ticker": "ARG",
+      "exchange": "NYSE",
+      "compilationStatus": "fund-share-price-match",
+      "listingSource": "https://www.sec.gov/Archives/edgar/data/804212/000080421214000014/arg-3311410xk.htm",
+      "quoteProof": "fund-and-ownership-identity-plus-two-market-closes",
+      "price": 116.72,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "SHORT_HISTORY",
+        "PRICE_MISSING",
+        "PERSISTENT_STEP_BASE"
+      ],
+      "forecast": {
+        "v3": 92.85,
+        "v3ContinuationCap2": 78.46,
+        "basis": "persistent-step",
+        "kernel": {
+          "model": "owner",
+          "base": 4.4567,
+          "growthPct": 8.45,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": 3.8969,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": {
+        "v3": false,
+        "v3ContinuationCap2": false
+      }
+    },
+    {
+      "cik": 804328,
+      "ticker": "QCOM",
+      "exchange": "NASDAQ",
+      "compilationStatus": "fund-share-price-match",
+      "listingSource": "https://www.sec.gov/Archives/edgar/data/804328/000123445214000320/qcom10-k2014.htm",
+      "quoteProof": null,
+      "price": null,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "PRICE_MISSING",
+        "PERSISTENT_STEP_BASE"
+      ],
+      "forecast": {
+        "v3": 106.53,
+        "v3ContinuationCap2": 89.59,
+        "basis": "persistent-step",
+        "kernel": {
+          "model": "owner",
+          "base": 4.2133,
+          "growthPct": 13.22,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": 18.7287,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": null
+    },
+    {
+      "cik": 808362,
+      "ticker": "BHI",
+      "exchange": "NYSE",
+      "compilationStatus": "fund-share-price-match",
+      "listingSource": "https://www.sec.gov/Archives/edgar/data/808362/000080836215000006/fiscalyear2014form10-k.htm",
+      "quoteProof": null,
+      "price": null,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "PRICE_MISSING",
+        "REGIME_UNCERTAIN"
+      ],
+      "forecast": {
+        "v3": 47.26,
+        "v3ContinuationCap2": 40.32,
+        "basis": "normalized",
+        "kernel": {
+          "model": "owner",
+          "base": 3.226,
+          "growthPct": 0,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": 27.087,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": null
+    },
+    {
+      "cik": 812074,
+      "ticker": "OI",
+      "exchange": "NYSE",
+      "compilationStatus": "fund-share-price-match",
+      "listingSource": "https://www.sec.gov/Archives/edgar/data/812074/000104746915000716/a2222968z10-k.htm",
+      "quoteProof": "fund-and-ownership-identity-plus-two-market-closes",
+      "price": 25.82,
+      "modelStatus": "refused",
+      "reasons": [
+        "NO_BOOK"
+      ],
+      "warnings": [
+        "PRICE_MISSING",
+        "NORMALIZED_EPS",
+        "REGIME_UNCERTAIN"
+      ],
+      "forecast": {
+        "v3": null,
+        "v3ContinuationCap2": null,
+        "basis": "normalized",
+        "kernel": {
+          "model": "residual",
+          "base": 0.2433,
+          "growthPct": 0,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": -3.8302,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": null
+    },
+    {
+      "cik": 821189,
+      "ticker": "EOG",
+      "exchange": "NYSE",
+      "compilationStatus": "fund-share-price-match",
+      "listingSource": "https://www.sec.gov/Archives/edgar/data/821189/000082118915000010/a2014123110-k.htm",
+      "quoteProof": "fund-and-ownership-identity-plus-two-market-closes",
+      "price": 90.37,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "GROWTH_ABOVE_RETENTION",
+        "PRICE_MISSING",
+        "PERSISTENT_STEP_BASE"
+      ],
+      "forecast": {
+        "v3": 104.34,
+        "v3ContinuationCap2": 87.77,
+        "basis": "persistent-step",
+        "kernel": {
+          "model": "owner",
+          "base": 4.175,
+          "growthPct": 12.9295,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": 32.2905,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": {
+        "v3": true,
+        "v3ContinuationCap2": false
+      }
+    },
+    {
+      "cik": 831259,
+      "ticker": "FCX",
+      "exchange": "NYSE",
+      "compilationStatus": "fund-share-price-match",
+      "listingSource": "https://www.sec.gov/Archives/edgar/data/831259/000083125915000016/a2014form10-k.htm",
+      "quoteProof": "fund-and-ownership-identity-plus-two-market-closes",
+      "price": 20.99,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "SHORT_HISTORY",
+        "NO_WINDOW_ZERO_START",
+        "PRICE_MISSING",
+        "NORMALIZED_EPS",
+        "OWNER_BASE_GAP"
+      ],
+      "forecast": {
+        "v3": 27.31,
+        "v3ContinuationCap2": 23.3,
+        "basis": "normalized",
+        "kernel": {
+          "model": "owner",
+          "base": 1.864,
+          "growthPct": 0,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": 21.309,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": {
+        "v3": true,
+        "v3ContinuationCap2": true
+      }
+    },
+    {
+      "cik": 858470,
+      "ticker": "COG",
+      "exchange": "NYSE",
+      "compilationStatus": "fund-share-price-match",
+      "listingSource": "https://www.sec.gov/Archives/edgar/data/858470/000162828015001120/cog-12312014x10k.htm",
+      "quoteProof": "fund-and-ownership-identity-plus-two-market-closes",
+      "price": 29.19,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "PRICE_MISSING",
+        "NORMALIZED_EPS",
+        "REGIME_UNCERTAIN"
+      ],
+      "forecast": {
+        "v3": 5.51,
+        "v3ContinuationCap2": 4.7,
+        "basis": "normalized",
+        "kernel": {
+          "model": "owner",
+          "base": 0.3763,
+          "growthPct": 0,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": 5.1311,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": {
+        "v3": false,
+        "v3ContinuationCap2": false
+      }
+    },
+    {
+      "cik": 877890,
+      "ticker": "CTXS",
+      "exchange": "NASDAQ",
+      "compilationStatus": "fund-share-price-match",
+      "listingSource": "https://www.sec.gov/Archives/edgar/data/877890/000087789015000016/ctxs12-31x201410xk.htm",
+      "quoteProof": "fund-and-ownership-identity-plus-two-market-closes",
+      "price": 62.42,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "PRICE_MISSING",
+        "CASH_PERIOD_LAG"
+      ],
+      "forecast": {
+        "v3": 28.91,
+        "v3ContinuationCap2": 24.55,
+        "basis": "normalized",
+        "kernel": {
+          "model": "owner",
+          "base": 1.6887,
+          "growthPct": 3.7,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": -0.0813,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": {
+        "v3": false,
+        "v3ContinuationCap2": false
+      }
+    },
+    {
+      "cik": 884905,
+      "ticker": "PX",
+      "exchange": "NYSE",
+      "compilationStatus": "fund-share-price-match",
+      "listingSource": "https://www.sec.gov/Archives/edgar/data/884905/000088490515000016/px201410k.htm",
+      "quoteProof": "fund-and-ownership-identity-plus-two-market-closes",
+      "price": 129.05,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "PRICE_MISSING",
+        "CASH_MIDPOINT",
+        "NORMALIZED_EPS",
+        "CASH_PERIOD_LAG"
+      ],
+      "forecast": {
+        "v3": 75.14,
+        "v3ContinuationCap2": 63.6,
+        "basis": "midpoint",
+        "kernel": {
+          "model": "owner",
+          "base": 3.8626500000000004,
+          "growthPct": 6.78,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": 7.7332,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": {
+        "v3": false,
+        "v3ContinuationCap2": false
+      }
+    },
+    {
+      "cik": 895126,
+      "ticker": "CHK",
+      "exchange": null,
+      "compilationStatus": "fund-share-price-match",
+      "listingSource": "https://www.sec.gov/Archives/edgar/data/895126/000089512615000076/chk-20141231_10k.htm",
+      "quoteProof": null,
+      "price": null,
+      "modelStatus": "historical-listing-or-share-class-pending"
+    },
+    {
+      "cik": 912750,
+      "ticker": "NFX",
+      "exchange": "NYSE",
+      "compilationStatus": "fund-share-price-match",
+      "listingSource": "https://www.sec.gov/Archives/edgar/data/912750/000091275015000009/nfx201410-kv2.htm",
+      "quoteProof": "fund-and-ownership-identity-plus-two-market-closes",
+      "price": 32.94,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "GROWTH_ABOVE_RETENTION",
+        "PRICE_MISSING",
+        "NORMALIZED_EPS"
+      ],
+      "forecast": {
+        "v3": 26.5,
+        "v3ContinuationCap2": 22.47,
+        "basis": "normalized",
+        "kernel": {
+          "model": "owner",
+          "base": 1.4567,
+          "growthPct": 5.1638,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": 28.2101,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": {
+        "v3": false,
+        "v3ContinuationCap2": false
+      }
+    },
+    {
+      "cik": 915389,
+      "ticker": "EMN",
+      "exchange": "NYSE",
+      "compilationStatus": "fund-share-price-match",
+      "listingSource": "https://www.sec.gov/Archives/edgar/data/915389/000091538915000021/emn2014123110k.htm",
+      "quoteProof": "fund-and-ownership-identity-plus-two-market-closes",
+      "price": 74.32,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "CAPPED_GROWTH",
+        "SHORT_HISTORY",
+        "PRICE_MISSING",
+        "PERSISTENT_STEP_BASE"
+      ],
+      "forecast": {
+        "v3": 148.08,
+        "v3ContinuationCap2": 124.32,
+        "basis": "persistent-step",
+        "kernel": {
+          "model": "owner",
+          "base": 5.4533,
+          "growthPct": 15,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": -25.685,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": {
+        "v3": true,
+        "v3ContinuationCap2": true
+      }
+    },
+    {
+      "cik": 916076,
+      "ticker": "MLM",
+      "exchange": "NYSE",
+      "compilationStatus": "fund-share-price-match",
+      "listingSource": "https://www.sec.gov/Archives/edgar/data/916076/000119312515060008/d877241d10k.htm",
+      "quoteProof": "original-security-quote-audit",
+      "price": 143,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "SHORT_HISTORY",
+        "PRICE_MISSING",
+        "PERSISTENT_STEP_BASE"
+      ],
+      "forecast": {
+        "v3": 50.18,
+        "v3ContinuationCap2": 42.45,
+        "basis": "persistent-step",
+        "kernel": {
+          "model": "owner",
+          "base": 2.53,
+          "growthPct": 7.25,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": 30.5091,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": {
+        "v3": false,
+        "v3ContinuationCap2": false
+      }
+    },
+    {
+      "cik": 941548,
+      "ticker": "CAM",
+      "exchange": "NYSE",
+      "compilationStatus": "fund-share-price-match",
+      "listingSource": "https://www.sec.gov/Archives/edgar/data/941548/000114036115008196/form10k.htm",
+      "quoteProof": "fund-and-ownership-identity-plus-two-market-closes",
+      "price": 46.23,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "PRICE_MISSING",
+        "CLASSIFICATION_UNVERIFIED"
+      ],
+      "forecast": {
+        "v3": 19.87,
+        "v3ContinuationCap2": 19.87,
+        "basis": "normalized",
+        "kernel": {
+          "model": "residual",
+          "base": 3.1213,
+          "growthPct": 9.41,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": 11,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": {
+        "v3": false,
+        "v3ContinuationCap2": false
+      }
+    },
+    {
+      "cik": 945764,
+      "ticker": "DNR",
+      "exchange": "NYSE",
+      "compilationStatus": "fund-share-price-match",
+      "listingSource": "https://www.sec.gov/Archives/edgar/data/945764/000094576415000013/dnr-20141231x10k.htm",
+      "quoteProof": "fund-and-ownership-identity-plus-two-market-closes",
+      "price": 8.58,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "PRICE_MISSING",
+        "CLASSIFICATION_UNVERIFIED"
+      ],
+      "forecast": {
+        "v3": 13.09,
+        "v3ContinuationCap2": 13.09,
+        "basis": "normalized",
+        "kernel": {
+          "model": "residual",
+          "base": 1.408,
+          "growthPct": 8.85,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": 12.3426,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": {
+        "v3": true,
+        "v3ContinuationCap2": true
+      }
+    },
+    {
+      "cik": 949039,
+      "ticker": "DO",
+      "exchange": "NYSE",
+      "compilationStatus": "fund-share-price-match",
+      "listingSource": "https://www.sec.gov/Archives/edgar/data/949039/000119312515058154/d845162d10k.htm",
+      "quoteProof": "fund-and-ownership-identity-plus-two-market-closes",
+      "price": 30.33,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "PRICE_MISSING",
+        "NORMALIZED_EPS",
+        "OWNER_BASE_GAP",
+        "REGIME_UNCERTAIN",
+        "CASH_PERIOD_LAG"
+      ],
+      "forecast": {
+        "v3": 64.56,
+        "v3ContinuationCap2": 55.08,
+        "basis": "normalized",
+        "kernel": {
+          "model": "owner",
+          "base": 4.4067,
+          "growthPct": 0,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": 32.3696,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": {
+        "v3": true,
+        "v3ContinuationCap2": true
+      }
+    },
+    {
+      "cik": 1002047,
+      "ticker": "NTAP",
+      "exchange": "NASDAQ",
+      "compilationStatus": "fund-share-price-match",
+      "listingSource": "https://www.sec.gov/Archives/edgar/data/1002047/000119312514239169/d691214d10k.htm",
+      "quoteProof": "original-security-quote-audit",
+      "price": 38.03,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "SHORT_HISTORY",
+        "PRICE_MISSING",
+        "CASH_PERIOD_LAG"
+      ],
+      "forecast": {
+        "v3": 39.66,
+        "v3ContinuationCap2": 33.37,
+        "basis": "normalized",
+        "kernel": {
+          "model": "owner",
+          "base": 1.5947,
+          "growthPct": 12.81,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": 7.6945,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": {
+        "v3": true,
+        "v3ContinuationCap2": false
+      }
+    },
+    {
+      "cik": 1012100,
+      "ticker": "SEE",
+      "exchange": "NYSE",
+      "compilationStatus": "fund-share-price-match",
+      "listingSource": "https://www.sec.gov/Archives/edgar/data/1012100/000156459015001072/see-10k_20141231.htm",
+      "quoteProof": "fund-and-ownership-identity-plus-two-market-closes",
+      "price": 46.83,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "SHORT_HISTORY",
+        "PRICE_MISSING",
+        "NORMALIZED_EPS",
+        "REGIME_UNCERTAIN",
+        "CASH_PERIOD_LAG"
+      ],
+      "forecast": {
+        "v3": 11.72,
+        "v3ContinuationCap2": 10,
+        "basis": "median-fallback",
+        "kernel": {
+          "model": "owner",
+          "base": 0.8,
+          "growthPct": 0,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": -12.6924,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": {
+        "v3": false,
+        "v3ContinuationCap2": false
+      }
+    },
+    {
+      "cik": 1014473,
+      "ticker": "VRSN",
+      "exchange": "NASDAQ",
+      "compilationStatus": "fund-share-price-match",
+      "listingSource": "https://www.sec.gov/Archives/edgar/data/1014473/000101447315000011/vrsn-20141231x10k.htm",
+      "quoteProof": null,
+      "price": null,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "SHORT_HISTORY",
+        "PRICE_MISSING",
+        "CASH_DIVERGENCE"
+      ],
+      "forecast": {
+        "v3": 68.82,
+        "v3ContinuationCap2": 57.81,
+        "basis": "normalized",
+        "kernel": {
+          "model": "owner",
+          "base": 2.5847,
+          "growthPct": 14.51,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": -6.6432,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": null
+    },
+    {
+      "cik": 1018963,
+      "ticker": "ATI",
+      "exchange": "NYSE",
+      "compilationStatus": "fund-share-price-match",
+      "listingSource": "https://www.sec.gov/Archives/edgar/data/1018963/000101896315000005/atify201410-k.htm",
+      "quoteProof": "original-security-quote-audit",
+      "price": 33.25,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "SHORT_HISTORY",
+        "NO_WINDOW_ZERO_START",
+        "PRICE_MISSING",
+        "NORMALIZED_EPS"
+      ],
+      "forecast": {
+        "v3": 14.22,
+        "v3ContinuationCap2": 12.13,
+        "basis": "normalized",
+        "kernel": {
+          "model": "owner",
+          "base": 0.9707,
+          "growthPct": 0,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": 18.0103,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": {
+        "v3": false,
+        "v3ContinuationCap2": false
+      }
+    },
+    {
+      "cik": 1021860,
+      "ticker": "NOV",
+      "exchange": "NYSE",
+      "compilationStatus": "fund-share-price-match",
+      "listingSource": "https://www.sec.gov/Archives/edgar/data/1021860/000095012315003051/d859582d10k.htm",
+      "quoteProof": "original-security-quote-audit",
+      "price": 54.44,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "PRICE_MISSING"
+      ],
+      "forecast": {
+        "v3": 104.51,
+        "v3ContinuationCap2": 88.5,
+        "basis": "normalized",
+        "kernel": {
+          "model": "owner",
+          "base": 5.4487,
+          "growthPct": 6.44,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": 18.114,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": {
+        "v3": true,
+        "v3ContinuationCap2": true
+      }
+    },
+    {
+      "cik": 1038357,
+      "ticker": "PXD",
+      "exchange": "NYSE",
+      "compilationStatus": "fund-share-price-match",
+      "listingSource": "https://www.sec.gov/Archives/edgar/data/1038357/000103835715000010/pxd-20141231x10k.htm",
+      "quoteProof": "fund-and-ownership-identity-plus-two-market-closes",
+      "price": 159.5,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "PRICE_MISSING",
+        "NORMALIZED_EPS"
+      ],
+      "forecast": {
+        "v3": 43,
+        "v3ContinuationCap2": 43,
+        "basis": "normalized",
+        "kernel": {
+          "model": "residual",
+          "base": 2.04,
+          "growthPct": 5.86,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": 57.7569,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": {
+        "v3": false,
+        "v3ContinuationCap2": false
+      }
+    },
+    {
+      "cik": 1039684,
+      "ticker": "OKE",
+      "exchange": "NYSE",
+      "compilationStatus": "fund-share-price-match",
+      "listingSource": "https://www.sec.gov/Archives/edgar/data/1039684/000103968415000017/oke10-k2014.htm",
+      "quoteProof": "fund-and-ownership-identity-plus-two-market-closes",
+      "price": 45.23,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "PRICE_MISSING"
+      ],
+      "forecast": {
+        "v3": 22.77,
+        "v3ContinuationCap2": 19.4,
+        "basis": "normalized",
+        "kernel": {
+          "model": "owner",
+          "base": 1.5047,
+          "growthPct": 0.76,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": 14.2146,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": {
+        "v3": false,
+        "v3ContinuationCap2": false
+      }
+    },
+    {
+      "cik": 1043604,
+      "ticker": "JNPR",
+      "exchange": "NYSE",
+      "compilationStatus": "fund-share-price-match",
+      "listingSource": "https://www.sec.gov/Archives/edgar/data/1043604/000104360415000022/jnpr-10k20141231.htm",
+      "quoteProof": "fund-and-ownership-identity-plus-two-market-closes",
+      "price": 23.88,
+      "modelStatus": "refused",
+      "reasons": [
+        "CASH_UNRECONCILED"
+      ],
+      "warnings": [
+        "SHORT_HISTORY",
+        "NO_WINDOW_ZERO_START",
+        "PRICE_MISSING",
+        "NORMALIZED_EPS"
+      ],
+      "forecast": {
+        "v3": null,
+        "v3ContinuationCap2": null,
+        "basis": "normalized",
+        "kernel": {
+          "model": "owner",
+          "base": 0.238,
+          "growthPct": 0,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": 4.0997,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": null
+    },
+    {
+      "cik": 1070412,
+      "ticker": "CNX",
+      "exchange": "NYSE",
+      "compilationStatus": "fund-share-price-match",
+      "listingSource": "https://www.sec.gov/Archives/edgar/data/1070412/000107041215000009/cnx-123114x10k.htm",
+      "quoteProof": "fund-and-ownership-identity-plus-two-market-closes",
+      "price": 31.78,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "PRICE_MISSING",
+        "NORMALIZED_EPS",
+        "REGIME_UNCERTAIN"
+      ],
+      "forecast": {
+        "v3": 26.57,
+        "v3ContinuationCap2": 22.66,
+        "basis": "normalized",
+        "kernel": {
+          "model": "owner",
+          "base": 1.8133,
+          "growthPct": 0,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": 23.0134,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": {
+        "v3": false,
+        "v3ContinuationCap2": false
+      }
+    },
+    {
+      "cik": 1087423,
+      "ticker": "RHT",
+      "exchange": "NYSE",
+      "compilationStatus": "fund-share-price-match",
+      "listingSource": "https://www.sec.gov/Archives/edgar/data/1087423/000119312514157171/d671918d10k.htm",
+      "quoteProof": "fund-and-ownership-identity-plus-two-market-closes",
+      "price": 68.5,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "CAPPED_GROWTH",
+        "SHORT_HISTORY",
+        "PRICE_MISSING",
+        "PERSISTENT_STEP_BASE"
+      ],
+      "forecast": {
+        "v3": 22.99,
+        "v3ContinuationCap2": 19.3,
+        "basis": "persistent-step",
+        "kernel": {
+          "model": "owner",
+          "base": 0.8467,
+          "growthPct": 15,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": 3.8031,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": {
+        "v3": false,
+        "v3ContinuationCap2": false
+      }
+    },
+    {
+      "cik": 1090012,
+      "ticker": "DVN",
+      "exchange": "NYSE",
+      "compilationStatus": "fund-share-price-match",
+      "listingSource": "https://www.sec.gov/Archives/edgar/data/1090012/000119312515056497/d859923d10k.htm",
+      "quoteProof": "fund-and-ownership-identity-plus-two-market-closes",
+      "price": 61.25,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "PRICE_MISSING",
+        "REGIME_UNCERTAIN"
+      ],
+      "forecast": {
+        "v3": 49.38,
+        "v3ContinuationCap2": 42.13,
+        "basis": "normalized",
+        "kernel": {
+          "model": "owner",
+          "base": 3.3707,
+          "growthPct": 0,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": 49.2334,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": {
+        "v3": false,
+        "v3ContinuationCap2": false
+      }
+    },
+    {
+      "cik": 1101215,
+      "ticker": "ADS",
+      "exchange": "NYSE",
+      "compilationStatus": "fund-share-price-match",
+      "listingSource": "https://www.sec.gov/Archives/edgar/data/1101215/000110121515000063/form_10k.htm",
+      "quoteProof": null,
+      "price": null,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "CAPPED_GROWTH",
+        "SHORT_HISTORY",
+        "PRICE_MISSING",
+        "PERSISTENT_STEP_BASE"
+      ],
+      "forecast": {
+        "v3": 203.79,
+        "v3ContinuationCap2": 171.09,
+        "basis": "persistent-step",
+        "kernel": {
+          "model": "owner",
+          "base": 7.505,
+          "growthPct": 15,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": -47.8036,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": null
+    },
+    {
+      "cik": 1108524,
+      "ticker": "CRM",
+      "exchange": "NYSE",
+      "compilationStatus": "fund-share-price-match",
+      "listingSource": "https://www.sec.gov/Archives/edgar/data/1108524/000119312514084762/d648028d10k.htm",
+      "quoteProof": "original-security-quote-audit",
+      "price": 66.95,
+      "modelStatus": "refused",
+      "reasons": [
+        "NO_EPS",
+        "NO_GROWTH"
+      ],
+      "warnings": [
+        "PRICE_MISSING",
+        "STALE_DATA",
+        "CASH_PERIOD_LAG"
+      ],
+      "forecast": {
+        "v3": null,
+        "v3ContinuationCap2": null,
+        "basis": null,
+        "kernel": {
+          "model": "owner",
+          "base": null,
+          "growthPct": null,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": -2.0635,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": null
+    },
+    {
+      "cik": 1108827,
+      "ticker": "QEP",
+      "exchange": "NYSE",
+      "compilationStatus": "fund-share-price-match",
+      "listingSource": "https://www.sec.gov/Archives/edgar/data/1108827/000110882715000006/qep-20141231x10k.htm",
+      "quoteProof": null,
+      "price": null,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "SHORT_HISTORY",
+        "GROWTH_ABOVE_RETENTION",
+        "PRICE_MISSING",
+        "NORMALIZED_EPS"
+      ],
+      "forecast": {
+        "v3": 46.95,
+        "v3ContinuationCap2": 39.63,
+        "basis": "normalized",
+        "kernel": {
+          "model": "owner",
+          "base": 2.1573,
+          "growthPct": 9.5179,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": 22.6657,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": null
+    },
+    {
+      "cik": 1110783,
+      "ticker": "MON",
+      "exchange": "NYSE",
+      "compilationStatus": "fund-share-price-match",
+      "listingSource": "https://www.sec.gov/Archives/edgar/data/1110783/000111078314000215/mon-20140831x10k.htm",
+      "quoteProof": "fund-and-ownership-identity-plus-two-market-closes",
+      "price": 120.2,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "SHORT_HISTORY",
+        "PRICE_MISSING",
+        "PERSISTENT_STEP_BASE"
+      ],
+      "forecast": {
+        "v3": 92.65,
+        "v3ContinuationCap2": 78.44,
+        "basis": "persistent-step",
+        "kernel": {
+          "model": "owner",
+          "base": 4.775,
+          "growthPct": 6.72,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": 4.0846,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": {
+        "v3": false,
+        "v3ContinuationCap2": false
+      }
+    },
+    {
+      "cik": 1135152,
+      "ticker": "FTI",
+      "exchange": "NYSE",
+      "compilationStatus": "fund-share-price-match",
+      "listingSource": "https://www.sec.gov/Archives/edgar/data/1135152/000113515215000004/fmc20141231-10k.htm",
+      "quoteProof": "fund-and-ownership-identity-plus-two-market-closes",
+      "price": 39.62,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "PRICE_MISSING",
+        "PERSISTENT_STEP_BASE"
+      ],
+      "forecast": {
+        "v3": 66.29,
+        "v3ContinuationCap2": 55.67,
+        "basis": "persistent-step",
+        "kernel": {
+          "model": "owner",
+          "base": 2.4717,
+          "growthPct": 14.69,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": 6.9341,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": {
+        "v3": true,
+        "v3ContinuationCap2": true
+      }
+    },
+    {
+      "cik": 1136893,
+      "ticker": "FIS",
+      "exchange": "NYSE",
+      "compilationStatus": "fund-share-price-match",
+      "listingSource": "https://www.sec.gov/Archives/edgar/data/1136893/000113689315000006/a10-k2014.htm",
+      "quoteProof": "fund-and-ownership-identity-plus-two-market-closes",
+      "price": 67.61,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "PRICE_MISSING",
+        "CASH_MIDPOINT"
+      ],
+      "forecast": {
+        "v3": 63.19,
+        "v3ContinuationCap2": 53.14,
+        "basis": "midpoint",
+        "kernel": {
+          "model": "owner",
+          "base": 2.4892000000000003,
+          "growthPct": 13.32,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": -11.9643,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": {
+        "v3": false,
+        "v3ContinuationCap2": false
+      }
+    },
+    {
+      "cik": 1137789,
+      "ticker": "STX",
+      "exchange": "NASDAQ",
+      "compilationStatus": "fund-share-price-match",
+      "listingSource": "https://www.sec.gov/Archives/edgar/data/1137789/000104746914006770/a2221037z10-k.htm",
+      "quoteProof": "fund-and-ownership-identity-plus-two-market-closes",
+      "price": 58.82,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "SHORT_HISTORY",
+        "PRICE_MISSING",
+        "CASH_DIVERGENCE",
+        "NORMALIZED_EPS",
+        "CASH_PERIOD_LAG"
+      ],
+      "forecast": {
+        "v3": 96.73,
+        "v3ContinuationCap2": 81.64,
+        "basis": "normalized",
+        "kernel": {
+          "model": "owner",
+          "base": 4.442,
+          "growthPct": 9.53,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": 5.5793,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": {
+        "v3": true,
+        "v3ContinuationCap2": true
+      }
+    },
+    {
+      "cik": 1159297,
+      "ticker": "MWV",
+      "exchange": "NYSE",
+      "compilationStatus": "fund-share-price-match",
+      "listingSource": "https://www.sec.gov/Archives/edgar/data/1159297/000119312515057478/d837970d10k.htm",
+      "quoteProof": "fund-and-ownership-identity-plus-two-market-closes",
+      "price": 51.87,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "SHORT_HISTORY",
+        "PRICE_MISSING",
+        "NORMALIZED_EPS"
+      ],
+      "forecast": {
+        "v3": 37.31,
+        "v3ContinuationCap2": 31.7,
+        "basis": "normalized",
+        "kernel": {
+          "model": "owner",
+          "base": 2.2153,
+          "growthPct": 3.31,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": 14.4289,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": {
+        "v3": false,
+        "v3ContinuationCap2": false
+      }
+    },
+    {
+      "cik": 1163165,
+      "ticker": "COP",
+      "exchange": "NYSE",
+      "compilationStatus": "fund-share-price-match",
+      "listingSource": "https://www.sec.gov/Archives/edgar/data/1163165/000119312515059281/d869001d10k.htm",
+      "quoteProof": "fund-and-ownership-identity-plus-two-market-closes",
+      "price": 64.78,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "PRICE_MISSING",
+        "REGIME_UNCERTAIN"
+      ],
+      "forecast": {
+        "v3": 100.4,
+        "v3ContinuationCap2": 85.65,
+        "basis": "normalized",
+        "kernel": {
+          "model": "owner",
+          "base": 6.8527,
+          "growthPct": 0,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": 41.9573,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": {
+        "v3": true,
+        "v3ContinuationCap2": true
+      }
+    },
+    {
+      "cik": 1163739,
+      "ticker": "NBR",
+      "exchange": "NYSE",
+      "compilationStatus": "fund-share-price-match",
+      "listingSource": "https://www.sec.gov/Archives/edgar/data/1163739/000104746915001506/a2223297z10-k.htm",
+      "quoteProof": "original-security-quote-audit",
+      "price": 12.61,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "SHORT_HISTORY",
+        "NO_WINDOW_ZERO_START",
+        "PRICE_MISSING",
+        "NORMALIZED_EPS"
+      ],
+      "forecast": {
+        "v3": 6.89,
+        "v3ContinuationCap2": 5.87,
+        "basis": "median-fallback",
+        "kernel": {
+          "model": "owner",
+          "base": 0.47,
+          "growthPct": 0,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": 16.3225,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": {
+        "v3": false,
+        "v3ContinuationCap2": false
+      }
+    },
+    {
+      "cik": 1164727,
+      "ticker": "NEM",
+      "exchange": "NYSE",
+      "compilationStatus": "fund-share-price-match",
+      "listingSource": "https://www.sec.gov/Archives/edgar/data/1164727/000156459015000777/nem-10k_20141231.htm",
+      "quoteProof": null,
+      "price": null,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "SHORT_HISTORY",
+        "PRICE_MISSING",
+        "NORMALIZED_EPS",
+        "REGIME_UNCERTAIN"
+      ],
+      "forecast": {
+        "v3": 1.54,
+        "v3ContinuationCap2": 1.32,
+        "basis": "normalized",
+        "kernel": {
+          "model": "owner",
+          "base": 0.1053,
+          "growthPct": 0,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": 25.8016,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": null
+    },
+    {
+      "cik": 1168054,
+      "ticker": "XEC",
+      "exchange": "NYSE",
+      "compilationStatus": "fund-share-price-match",
+      "listingSource": "https://www.sec.gov/Archives/edgar/data/1168054/000155837015000150/xec-20141231x10k.htm",
+      "quoteProof": "fund-and-ownership-identity-plus-two-market-closes",
+      "price": 110.69,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "SHORT_HISTORY",
+        "PRICE_MISSING",
+        "OWNER_BASE_GAP",
+        "REGIME_UNCERTAIN"
+      ],
+      "forecast": {
+        "v3": 83.99,
+        "v3ContinuationCap2": 71.65,
+        "basis": "normalized",
+        "kernel": {
+          "model": "owner",
+          "base": 5.7327,
+          "growthPct": 0,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": 45.29,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": {
+        "v3": false,
+        "v3ContinuationCap2": false
+      }
+    },
+    {
+      "cik": 1282266,
+      "ticker": "WIN",
+      "exchange": "NASDAQ",
+      "compilationStatus": "fund-share-price-match",
+      "listingSource": "https://www.sec.gov/Archives/edgar/data/1282266/000128226615000010/a201410k.htm",
+      "quoteProof": "fund-and-ownership-identity-plus-two-market-closes",
+      "price": 7.77,
+      "modelStatus": "refused",
+      "reasons": [
+        "CASH_UNRECONCILED"
+      ],
+      "warnings": [
+        "SHORT_HISTORY",
+        "NO_WINDOW_ZERO_START",
+        "PRICE_MISSING",
+        "NORMALIZED_EPS"
+      ],
+      "forecast": {
+        "v3": null,
+        "v3ContinuationCap2": null,
+        "basis": "normalized",
+        "kernel": {
+          "model": "owner",
+          "base": 0.226,
+          "growthPct": 0,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": -9.871,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": null
+    },
+    {
+      "cik": 1288776,
+      "ticker": "GOOG",
+      "exchange": null,
+      "compilationStatus": "fund-price-mismatch",
+      "listingSource": null,
+      "quoteProof": null,
+      "price": null,
+      "modelStatus": "related-to-prior-issuer",
+      "independenceExclusion": {
+        "successorCik": 1652044,
+        "effectiveAt": "2015-10-02",
+        "sharesPerShare": 1,
+        "source": "https://www.sec.gov/Archives/edgar/data/1652044/000119312515336577/d82837d8k12b.htm"
+      }
+    },
+    {
+      "cik": 1324404,
+      "ticker": "CF",
+      "exchange": "NYSE",
+      "compilationStatus": "single-symbol-unavailable",
+      "listingSource": "https://www.sec.gov/Archives/edgar/data/1324404/000162828015001077/cf-12312014x10k.htm",
+      "quoteProof": "original-security-quote-audit",
+      "price": 311.23,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "CAPPED_GROWTH",
+        "PRICE_MISSING",
+        "CASH_PERIOD_LAG"
+      ],
+      "forecast": {
+        "v3": 668.76,
+        "v3ContinuationCap2": 561.45,
+        "basis": "normalized",
+        "kernel": {
+          "model": "owner",
+          "base": 24.6287,
+          "growthPct": 15,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": 47.5224,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": {
+        "v3": true,
+        "v3ContinuationCap2": true
+      }
+    },
+    {
+      "cik": 1326801,
+      "ticker": "FB",
+      "exchange": null,
+      "compilationStatus": "fund-share-price-match",
+      "listingSource": "https://www.sec.gov/Archives/edgar/data/1326801/000132680115000006/fb-12312014x10k.htm",
+      "quoteProof": null,
+      "price": null,
+      "modelStatus": "historical-listing-or-share-class-pending"
+    },
+    {
+      "cik": 1341439,
+      "ticker": "ORCL",
+      "exchange": "NYSE",
+      "compilationStatus": "fund-share-price-match",
+      "listingSource": "https://www.sec.gov/Archives/edgar/data/1341439/000119312514251351/d725622d10k.htm",
+      "quoteProof": "fund-and-ownership-identity-plus-two-market-closes",
+      "price": 43.38,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "CAPPED_GROWTH",
+        "SHORT_HISTORY",
+        "PRICE_MISSING",
+        "PERSISTENT_STEP_BASE"
+      ],
+      "forecast": {
+        "v3": 61.64,
+        "v3ContinuationCap2": 51.75,
+        "basis": "persistent-step",
+        "kernel": {
+          "model": "owner",
+          "base": 2.27,
+          "growthPct": 15,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": 2.5321,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": {
+        "v3": true,
+        "v3ContinuationCap2": true
+      }
+    },
+    {
+      "cik": 1373835,
+      "ticker": "SE",
+      "exchange": "NYSE",
+      "compilationStatus": "fund-share-price-match",
+      "listingSource": "https://www.sec.gov/Archives/edgar/data/1373835/000137383515000003/se-2014123110k.htm",
+      "quoteProof": "fund-and-ownership-identity-plus-two-market-closes",
+      "price": 35.32,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "PRICE_MISSING"
+      ],
+      "forecast": {
+        "v3": 24.14,
+        "v3ContinuationCap2": 20.57,
+        "basis": "normalized",
+        "kernel": {
+          "model": "owner",
+          "base": 1.5847,
+          "growthPct": 0.92,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": 8.4583,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": {
+        "v3": false,
+        "v3ContinuationCap2": false
+      }
+    },
+    {
+      "cik": 1385157,
+      "ticker": "TEL",
+      "exchange": "NYSE",
+      "compilationStatus": "fund-share-price-match",
+      "listingSource": "https://www.sec.gov/Archives/edgar/data/1385157/000104746914009088/a2222107z10-k.htm",
+      "quoteProof": "fund-and-ownership-identity-plus-two-market-closes",
+      "price": 73.04,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "CAPPED_GROWTH",
+        "SHORT_HISTORY",
+        "PRICE_MISSING",
+        "PERSISTENT_STEP_BASE"
+      ],
+      "forecast": {
+        "v3": 97.03,
+        "v3ContinuationCap2": 81.46,
+        "basis": "persistent-step",
+        "kernel": {
+          "model": "owner",
+          "base": 3.5733,
+          "growthPct": 15,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": 7.3933,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": {
+        "v3": true,
+        "v3ContinuationCap2": true
+      }
+    },
+    {
+      "cik": 1396009,
+      "ticker": "VMC",
+      "exchange": "NYSE",
+      "compilationStatus": "fund-share-price-match",
+      "listingSource": "https://www.sec.gov/Archives/edgar/data/1396009/000139600915000005/vmc-20141231x10k.htm",
+      "quoteProof": "fund-and-ownership-identity-plus-two-market-closes",
+      "price": 84.77,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "PRICE_MISSING",
+        "NORMALIZED_EPS",
+        "REGIME_UNCERTAIN",
+        "PERSISTENT_STEP_BASE"
+      ],
+      "forecast": {
+        "v3": 11.21,
+        "v3ContinuationCap2": 9.56,
+        "basis": "persistent-step",
+        "kernel": {
+          "model": "owner",
+          "base": 0.765,
+          "growthPct": 0,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": 2.4335,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": {
+        "v3": false,
+        "v3ContinuationCap2": false
+      }
+    },
+    {
+      "cik": 1441634,
+      "ticker": "AVGO",
+      "exchange": "NASDAQ",
+      "compilationStatus": "fund-share-price-match",
+      "listingSource": "https://www.sec.gov/Archives/edgar/data/1441634/000144163414000049/avgo-110214x10k.htm",
+      "quoteProof": null,
+      "price": null,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "SHORT_HISTORY",
+        "PRICE_MISSING",
+        "STALE_DATA",
+        "NORMALIZED_EPS",
+        "REGIME_UNCERTAIN"
+      ],
+      "forecast": {
+        "v3": 25.91,
+        "v3ContinuationCap2": 22.11,
+        "basis": "normalized",
+        "kernel": {
+          "model": "owner",
+          "base": 1.7687,
+          "growthPct": 0,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": -6.8015,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": null
+    },
+    {
+      "cik": 1451505,
+      "ticker": "RIG",
+      "exchange": "NYSE",
+      "compilationStatus": "fund-share-price-match",
+      "listingSource": "https://www.sec.gov/Archives/edgar/data/1451505/000145150515000029/form10_k2014.htm",
+      "quoteProof": "original-security-quote-audit",
+      "price": 16.51,
+      "modelStatus": "refused",
+      "reasons": [
+        "NO_EPS",
+        "NO_GROWTH"
+      ],
+      "warnings": [
+        "PRICE_MISSING"
+      ],
+      "forecast": {
+        "v3": null,
+        "v3ContinuationCap2": null,
+        "basis": null,
+        "kernel": {
+          "model": "owner",
+          "base": null,
+          "growthPct": null,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": 38.6243,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": null
+    },
+    {
+      "cik": 1458891,
+      "ticker": "NE",
+      "exchange": null,
+      "compilationStatus": "fund-share-price-match",
+      "listingSource": "https://www.sec.gov/Archives/edgar/data/1458891/000119312515068812/d837461d10k.htm",
+      "quoteProof": null,
+      "price": null,
+      "modelStatus": "historical-listing-or-share-class-pending"
+    },
+    {
+      "cik": 1489393,
+      "ticker": "LYB",
+      "exchange": "NYSE",
+      "compilationStatus": "fund-share-price-match",
+      "listingSource": "https://www.sec.gov/Archives/edgar/data/1489393/000095012315003039/d860940d10k.htm",
+      "quoteProof": "fund-and-ownership-identity-plus-two-market-closes",
+      "price": 86.49,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "SHORT_HISTORY",
+        "NO_WINDOW_ZERO_START",
+        "PRICE_MISSING"
+      ],
+      "forecast": {
+        "v3": 96.39,
+        "v3ContinuationCap2": 82.23,
+        "basis": "normalized",
+        "kernel": {
+          "model": "owner",
+          "base": 6.579,
+          "growthPct": 0,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": 14.6267,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": {
+        "v3": true,
+        "v3ContinuationCap2": false
+      }
+    },
+    {
+      "cik": 1506307,
+      "ticker": "KMI",
+      "exchange": "NYSE",
+      "compilationStatus": "fund-share-price-match",
+      "listingSource": "https://www.sec.gov/Archives/edgar/data/1506307/000150630715000014/kmi-2014x10k.htm",
+      "quoteProof": null,
+      "price": null,
+      "modelStatus": "historical-listing-or-share-class-pending"
+    }
+  ]
+}

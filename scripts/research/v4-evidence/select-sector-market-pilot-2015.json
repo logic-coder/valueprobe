@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2014-12-31",
+  "role": "source-probe-only",
+  "source": "sina-usstock-daily",
+  "currency": "USD",
+  "priceField": "c",
+  "columns": ["date", "open", "high", "low", "close", "volume"],
+  "series": [
+    {
+      "ticker": "VLO",
+      "cik": 1035002,
+      "sourceUrl": "https://stock.finance.sina.com.cn/usstock/api/jsonp.php/var/US_MinKService.getDailyK/US_MinKService.getDailyK?symbol=VLO",
+      "payloadSha256": "871375ee87c3c6d775143d94311b85f6bba116a49a3f854d19e695b173ec9e23",
+      "payloadBytes": 572534,
+      "rows": [
+        ["2015-03-02", 61.13, 61.22, 58.2, 58.67, 12996089],
+        ["2015-03-03", 59.1, 60.19, 59.07, 60.08, 6341037],
+        ["2015-03-04", 59.61, 59.61, 58.39, 59.08, 6805231],
+        ["2015-03-05", 59.24, 60.44, 59.27, 59.96, 6556082],
+        ["2015-03-06", 59.16, 60.29, 58.48, 58.74, 5674426]
+      ]
+    },
+    {
+      "ticker": "STX",
+      "cik": 1137789,
+      "sourceUrl": "https://stock.finance.sina.com.cn/usstock/api/jsonp.php/var/US_MinKService.getDailyK/US_MinKService.getDailyK?symbol=STX",
+      "payloadSha256": "564a7006a9f987846e74c78182aae79738d91809e45769d419e1ea585539bbd7",
+      "payloadBytes": 419456,
+      "rows": [
+        ["2015-03-02", 61.21, 63.39, 61.02, 61.56, 4080686],
+        ["2015-03-03", 60.3, 60.49, 57.81, 58.82, 6541932],
+        ["2015-03-04", 58.48, 58.48, 57.23, 58.08, 4110097],
+        ["2015-03-05", 58.12, 58.75, 57.4, 58.43, 3472242],
+        ["2015-03-06", 58.49, 58.49, 56.75, 56.9, 3745969]
+      ]
+    }
+  ]
+}

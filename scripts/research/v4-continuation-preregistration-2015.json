@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "status": "source-roster-and-candidate-frozen",
+  "registeredAt": "2026-11-29",
+  "candidate": { "id": "v3ContinuationCap2", "maxGrowthPct": 2 },
+  "baseline": "v3",
+  "candidateRule": "Keep v3's explicit forecast, discount rate, valuation eligibility and per-share basis. Cap growth only after the explicit period for a reconcilable owner-earnings replay. Otherwise carry v3 forward, including its refusal state. No fitted parameters or outcome data are used by this rule.",
+  "universe": {
+    "source": "v4-evidence/select-sector-spdr-holdings-2013-2014.json",
+    "observedAt": "2014-12-31",
+    "decisionAt": "2015-03-03",
+    "accession": "0000950123-15-003723",
+    "snapshotSha256": "f9c1f4802762b35bef68f76011f9cf6b96f6a8eb4d0ec048db6bf09937bea7bf",
+    "rosterSha256": "265b261395fecda00d3a79299974adc4e7d7856b5cd50aac317d8844a5608265",
+    "size": 143,
+    "selectionRule": "Keep every common-stock line in the three archived funds. Resolve identities using historical filings. Resolve duplicate issuer lines using greatest market value in the archived filing, then earliest source line if tied. Keep pending identities and missing forecasts and outcomes in the intake ledger. Do not replace unavailable or delisted companies with another security."
+  },
+  "independence": {
+    "priorIssuerCiks": [4962,6951,7084,8670,12927,16732,16918,18230,19617,20520,21344,21665,24545,24741,30554,32604,34088,40533,40545,40704,47217,48465,50863,51143,52988,55067,55785,56873,63908,66740,77476,78003,78814,80424,86312,91419,91440,93410,93556,96021,97476,100493,100885,101829,104169,106040,200406,217346,277135,310158,313616,315189,315213,319201,320187,320193,354950,702165,707549,712515,723125,728535,731766,732712,732717,746515,764180,773840,789019,790070,791907,815556,816761,820313,823768,827054,833444,849399,858877,865436,865752,886982,896878,909832,909954,936468,1001039,1001250,1011006,1035002,1043277,1045810,1047122,1048695,1048911,1050915,1054374,1058290,1065088,1067701,1086222,1090727,1103982,1115222,1124198,1133421,1137411,1141391,1274494,1275283,1403161,1413329,1442145,1467373,1510295,1534701,1579241,1618921,1633917,1637459,1645590,1652044,1730168,1751788],
+    "priorIssuerSha256": "44db32fcfc2805542add715e4cca6e09b7bb1a10f75cd95228bc9145f7d3bcc9",
+    "priorIssuerBasis": "The twelve prior panels listed by the 2016 diagnostic intake (including the diagnostic itself), plus the documented Valero, Marathon Petroleum, Phillips 66 and Micron case studies.",
+    "rule": "Exclude prior issuer CIKs and separately audit economic succession. Hold ambiguous entities and related successors for review. This batch predates the prior 2016 diagnostic and the candidate has no fitted weights. Compare both rules on the same as-of v3 inputs."
+  },
+  "outcome": {
+    "minimumElapsedYears": 10,
+    "monitoringHorizonsYears": [1, 3, 5],
+    "shortHistory": "Use v3 valuation eligibility on publicly available inputs. Report shorter monitoring horizons and preserve immature and missing outcomes in coverage; the issuer need not have a ten-year listing history to receive an estimate.",
+    "source": "First annual filings, actual entry-session reference price, v3 entry-day discount rate and attributable cash per entry share with a documented shareholder claim path.",
+    "support": "Only when the explicit realized cash covers the entry quote. Evidence without an attributable shareholder path remains unresolved.",
+    "continuationGrowthPct": [0, 2],
+    "continuationCashAnchors": ["last-fiscal-year", "last-three-fiscal-years-median"],
+    "overturned": "Only when the entry quote exceeds the outcome value across all registered continuation scenarios. Other observations not covered by explicit cash remain continuation-dependent or unresolved.",
+    "accounting": "Reconcile consolidated cash and break out disclosed investment outside the headline capex line before evaluating. Apply the same treatment to both models and retain scope ambiguities as unresolved."
+  },
+  "gates": {
+    "minimumResolvedSignals": 20,
+    "minimumPairedIssuers": 20,
+    "economicMargin": 0.02,
+    "oneSidedConfidence": 0.95,
+    "maximumCoverageLoss": 0.05,
+    "maximumUnresolvedSignalShare": 0.25,
+    "maximumRefusalRate": 0.25,
+    "maximumMissedOpportunityRegression": 0.05,
+    "minimumSectorSignals": 5,
+    "maximumSectorOverturnRegression": 0.05
+  },
+  "panelSealed": false,
+  "scored": false
+}

@@ -1,0 +1,4420 @@
+{
+  "schemaVersion": 1,
+  "role": "security-identity-and-price-evidence-before-valuation-and-cash-scoring",
+  "decisionAt": "2015-03-03",
+  "portfolioAsOf": "2014-12-31",
+  "securitySettlementSession": "20150304",
+  "sources": [
+    {
+      "source": "https://www.sec.gov/files/data/frequently-requested-foia-document-fails-deliver-data/cnsfails201502b.zip",
+      "sha256": "044093ca8d8b71b569b73a68039137f18d13932c97f009f0fa867e92088ad02b"
+    },
+    {
+      "source": "https://www.sec.gov/files/data/frequently-requested-foia-document-fails-deliver-data/cnsfails201503a.zip",
+      "sha256": "e94bd97c52d4c1dfc1613274ac5d013cfcb244668becd8703b688544f1c240ea"
+    },
+    {
+      "source": "https://www.sec.gov/files/data/frequently-requested-foia-document-fails-deliver-data/cnsfails201604a.zip",
+      "sha256": "cc8654819781e1059c2f8240cde29ed293cc29b98552dedc0405bf04079f77e8"
+    }
+  ],
+  "wikiArchive": {
+    "sha256": "adfd226694c6f3ec2c56b585d973764180a39a3ec516601721e90096dc1de94f",
+    "md5": "351e06d74790417d90fadbe8ed2b642d",
+    "field": "close"
+  },
+  "inputSha256": {
+    "v4-continuation-preregistration-2015.json": "71f0d22d2e3e41c811757ffc99d92d41c5988172d25f15816968105d986c0917",
+    "select-sector-spdr-holdings-2013-2014.json": "604d36d931b6bbbb80f804fc23265e4d492b21260a2fba986e226e930d60f239",
+    "select-sector-insider-symbols-2015.json": "0fc58029d36c80f797658743b096986caf199efd3906058d5d5999f0863d7f9b",
+    "select-sector-fsds-intake-2015.json": "46358c9a3145accd8a8331d360c0da386411f0dda3077b44cc824436c7458dd7"
+  },
+  "counts": {
+    "fund-share-price-match": 89,
+    "quote-archive-missing-fund-date": 1,
+    "single-symbol-unavailable": 2,
+    "fund-price-mismatch": 1,
+    "fundMatchesWithEntryBar": 89,
+    "fundMatchesWithTwoSourceEntryClose": 77,
+    "knownPriorEconomicSuccessors": 1
+  },
+  "rockwellCollinsControl": {
+    "ticker": "COL",
+    "settlementDate": "20160401",
+    "cusip": "774341101",
+    "description": "ROCKWELL COLLINS, INC.",
+    "previousCloseUSD": 92.21,
+    "archive": "cnsfails201604a.zip"
+  },
+  "securities": [
+    {
+      "cik": 2969,
+      "holding": {
+        "name": "Air Products & Chemicals, Inc.",
+        "sector": "Materials",
+        "shares": 902024,
+        "valueUSD": 130098922,
+        "sourceLine": 889
+      },
+      "symbolStatus": "repeated-symbol",
+      "status": "fund-share-price-match",
+      "ticker": "APD",
+      "fundImpliedSharePrice": 144.230001,
+      "wikiFundDateBar": {
+        "open": 145.68,
+        "high": 146.85,
+        "low": 144.115,
+        "close": 144.23,
+        "adj_close": 134.01519132971,
+        "volume": 1037281.0,
+        "split_ratio": 1.0
+      },
+      "wikiEntryBar": {
+        "open": 157.84,
+        "high": 158.2,
+        "low": 155.86,
+        "close": 156.06,
+        "adj_close": 145.00735463437,
+        "volume": 686408.0,
+        "split_ratio": 1.0
+      },
+      "observedCusips": [
+        "009158106"
+      ],
+      "settlementEntryRows": [
+        {
+          "ticker": "APD",
+          "settlementDate": "20150304",
+          "cusip": "009158106",
+          "description": "AIR PROD&CHEM INC",
+          "previousCloseUSD": 156.06,
+          "archive": "cnsfails201503a.zip"
+        }
+      ],
+      "withTwoSourceEntryClose": true,
+      "securityTitles": [
+        "Common Stock"
+      ]
+    },
+    {
+      "cik": 4281,
+      "holding": {
+        "name": "Alcoa, Inc.",
+        "sector": "Materials",
+        "shares": 5900143,
+        "valueUSD": 93163258,
+        "sourceLine": 925
+      },
+      "symbolStatus": "repeated-symbol",
+      "status": "quote-archive-missing-fund-date",
+      "ticker": "AA",
+      "fundImpliedSharePrice": 15.79,
+      "wikiFundDateBar": null,
+      "wikiEntryBar": null,
+      "observedCusips": [
+        "013817101"
+      ],
+      "settlementEntryRows": [
+        {
+          "ticker": "AA",
+          "settlementDate": "20150304",
+          "cusip": "013817101",
+          "description": "ALCOA INC",
+          "previousCloseUSD": 15.18,
+          "archive": "cnsfails201503a.zip"
+        }
+      ],
+      "withTwoSourceEntryClose": false,
+      "securityTitles": [
+        "Common Stock"
+      ]
+    },
+    {
+      "cik": 4447,
+      "holding": {
+        "name": "Hess Corp.",
+        "sector": "Energy",
+        "shares": 2353321,
+        "valueUSD": 173722156,
+        "sourceLine": 381
+      },
+      "symbolStatus": "repeated-symbol",
+      "status": "fund-share-price-match",
+      "ticker": "HES",
+      "fundImpliedSharePrice": 73.82,
+      "wikiFundDateBar": {
+        "open": 73.89,
+        "high": 74.76,
+        "low": 73.01,
+        "close": 73.82,
+        "adj_close": 70.082070424302,
+        "volume": 1990754.0,
+        "split_ratio": 1.0
+      },
+      "wikiEntryBar": {
+        "open": 74.22,
+        "high": 75.14,
+        "low": 73.98,
+        "close": 74.49,
+        "adj_close": 70.718144485319,
+        "volume": 2188286.0,
+        "split_ratio": 1.0
+      },
+      "observedCusips": [
+        "42809H107"
+      ],
+      "settlementEntryRows": [
+        {
+          "ticker": "HES",
+          "settlementDate": "20150304",
+          "cusip": "42809H107",
+          "description": "HESS CORPORATION",
+          "previousCloseUSD": 74.49,
+          "archive": "cnsfails201503a.zip"
+        }
+      ],
+      "withTwoSourceEntryClose": true,
+      "securityTitles": [
+        "Common Stock, $1.00 par value"
+      ]
+    },
+    {
+      "cik": 6281,
+      "holding": {
+        "name": "Analog Devices, Inc.",
+        "sector": "Technology",
+        "shares": 1093895,
+        "valueUSD": 60733050,
+        "sourceLine": 1038
+      },
+      "symbolStatus": "repeated-symbol",
+      "status": "fund-share-price-match",
+      "ticker": "ADI",
+      "fundImpliedSharePrice": 55.52,
+      "wikiFundDateBar": {
+        "open": 55.94,
+        "high": 56.41,
+        "low": 55.485,
+        "close": 55.52,
+        "adj_close": 51.733432445023,
+        "volume": 1746772.0,
+        "split_ratio": 1.0
+      },
+      "wikiEntryBar": {
+        "open": 59.54,
+        "high": 59.6,
+        "low": 58.44,
+        "close": 58.74,
+        "adj_close": 55.10496210646,
+        "volume": 1499786.0,
+        "split_ratio": 1.0
+      },
+      "observedCusips": [
+        "032654105"
+      ],
+      "settlementEntryRows": [
+        {
+          "ticker": "ADI",
+          "settlementDate": "20150304",
+          "cusip": "032654105",
+          "description": "ANALOG DEVICES INC",
+          "previousCloseUSD": 58.74,
+          "archive": "cnsfails201503a.zip"
+        }
+      ],
+      "withTwoSourceEntryClose": true,
+      "securityTitles": [
+        "Comm Stock-$.16-2/3 value"
+      ]
+    },
+    {
+      "cik": 6769,
+      "holding": {
+        "name": "Apache Corp.",
+        "sector": "Energy",
+        "shares": 3233756,
+        "valueUSD": 202659489,
+        "sourceLine": 369
+      },
+      "symbolStatus": "repeated-symbol",
+      "status": "fund-share-price-match",
+      "ticker": "APA",
+      "fundImpliedSharePrice": 62.67,
+      "wikiFundDateBar": {
+        "open": 62.33,
+        "high": 63.46,
+        "low": 61.35,
+        "close": 62.67,
+        "adj_close": 59.76404431529894,
+        "volume": 3154580.0,
+        "split_ratio": 1.0
+      },
+      "wikiEntryBar": {
+        "open": 66.1,
+        "high": 67.3,
+        "low": 65.89,
+        "close": 66.72,
+        "adj_close": 63.890653483179634,
+        "volume": 3388231.0,
+        "split_ratio": 1.0
+      },
+      "observedCusips": [
+        "037411105"
+      ],
+      "settlementEntryRows": [
+        {
+          "ticker": "APA",
+          "settlementDate": "20150304",
+          "cusip": "037411105",
+          "description": "APACHE CORP",
+          "previousCloseUSD": 66.72,
+          "archive": "cnsfails201503a.zip"
+        }
+      ],
+      "withTwoSourceEntryClose": true,
+      "securityTitles": []
+    },
+    {
+      "cik": 7332,
+      "holding": {
+        "name": "Southwestern Energy Co.",
+        "sector": "Energy",
+        "shares": 3359405,
+        "valueUSD": 91678162,
+        "sourceLine": 394
+      },
+      "symbolStatus": "repeated-symbol",
+      "status": "fund-share-price-match",
+      "ticker": "SWN",
+      "fundImpliedSharePrice": 27.29,
+      "wikiFundDateBar": {
+        "open": 27.01,
+        "high": 27.5,
+        "low": 26.75,
+        "close": 27.29,
+        "adj_close": 27.29,
+        "volume": 9657000.0,
+        "split_ratio": 1.0
+      },
+      "wikiEntryBar": {
+        "open": 24.86,
+        "high": 25.06,
+        "low": 24.29,
+        "close": 24.89,
+        "adj_close": 24.89,
+        "volume": 10373540.0,
+        "split_ratio": 1.0
+      },
+      "observedCusips": [
+        "845467109"
+      ],
+      "settlementEntryRows": [
+        {
+          "ticker": "SWN",
+          "settlementDate": "20150304",
+          "cusip": "845467109",
+          "description": "SOUTHWESTERN ENERGY CO (DELAWA",
+          "previousCloseUSD": 24.89,
+          "archive": "cnsfails201503a.zip"
+        }
+      ],
+      "withTwoSourceEntryClose": true,
+      "securityTitles": [
+        "Common Stock"
+      ]
+    },
+    {
+      "cik": 8818,
+      "holding": {
+        "name": "Avery Dennison Corp.",
+        "sector": "Materials",
+        "shares": 467432,
+        "valueUSD": 24250372,
+        "sourceLine": 916
+      },
+      "symbolStatus": "repeated-symbol",
+      "status": "fund-share-price-match",
+      "ticker": "AVY",
+      "fundImpliedSharePrice": 51.88,
+      "wikiFundDateBar": {
+        "open": 52.67,
+        "high": 52.92,
+        "low": 51.85,
+        "close": 51.88,
+        "adj_close": 48.362799170367,
+        "volume": 391625.0,
+        "split_ratio": 1.0
+      },
+      "wikiEntryBar": {
+        "open": 53.74,
+        "high": 53.86,
+        "low": 53.1329,
+        "close": 53.26,
+        "adj_close": 49.97146050479,
+        "volume": 805986.0,
+        "split_ratio": 1.0
+      },
+      "observedCusips": [
+        "053611109"
+      ],
+      "settlementEntryRows": [
+        {
+          "ticker": "AVY",
+          "settlementDate": "20150304",
+          "cusip": "053611109",
+          "description": "AVERY DENNISON CORP",
+          "previousCloseUSD": 53.26,
+          "archive": "cnsfails201503a.zip"
+        }
+      ],
+      "withTwoSourceEntryClose": true,
+      "securityTitles": [
+        "Common Stock",
+        "Common Stock (savings Plan)"
+      ]
+    },
+    {
+      "cik": 9389,
+      "holding": {
+        "name": "Ball Corp.",
+        "sector": "Materials",
+        "shares": 690857,
+        "valueUSD": 47095722,
+        "sourceLine": 917
+      },
+      "symbolStatus": "repeated-symbol",
+      "status": "fund-share-price-match",
+      "ticker": "BLL",
+      "fundImpliedSharePrice": 68.17,
+      "wikiFundDateBar": {
+        "open": 69.56,
+        "high": 69.6,
+        "low": 68.14,
+        "close": 68.17,
+        "adj_close": 33.36857446235,
+        "volume": 480281.0,
+        "split_ratio": 1.0
+      },
+      "wikiEntryBar": {
+        "open": 72.26,
+        "high": 72.57,
+        "low": 71.91,
+        "close": 72.3,
+        "adj_close": 35.453698993396,
+        "volume": 899810.0,
+        "split_ratio": 1.0
+      },
+      "observedCusips": [
+        "058498106"
+      ],
+      "settlementEntryRows": [
+        {
+          "ticker": "BLL",
+          "settlementDate": "20150304",
+          "cusip": "058498106",
+          "description": "BALL CORP",
+          "previousCloseUSD": 72.3,
+          "archive": "cnsfails201503a.zip"
+        }
+      ],
+      "withTwoSourceEntryClose": true,
+      "securityTitles": [
+        "Common Stock"
+      ]
+    },
+    {
+      "cik": 18926,
+      "holding": {
+        "name": "CenturyLink, Inc.",
+        "sector": "Technology",
+        "shares": 1987607,
+        "valueUSD": 78669485,
+        "sourceLine": 989
+      },
+      "symbolStatus": "repeated-symbol",
+      "status": "fund-share-price-match",
+      "ticker": "CTL",
+      "fundImpliedSharePrice": 39.58,
+      "wikiFundDateBar": {
+        "open": 40.08,
+        "high": 40.34,
+        "low": 39.53,
+        "close": 39.58,
+        "adj_close": 31.802229282463,
+        "volume": 1695636.0,
+        "split_ratio": 1.0
+      },
+      "wikiEntryBar": {
+        "open": 37.64,
+        "high": 37.96,
+        "low": 37.51,
+        "close": 37.68,
+        "adj_close": 30.275593718121,
+        "volume": 3594861.0,
+        "split_ratio": 1.0
+      },
+      "observedCusips": [
+        "156700106"
+      ],
+      "settlementEntryRows": [
+        {
+          "ticker": "CTL",
+          "settlementDate": "20150304",
+          "cusip": "156700106",
+          "description": "CENTURYLINK,INC COMMON STOCK",
+          "previousCloseUSD": 37.68,
+          "archive": "cnsfails201503a.zip"
+        }
+      ],
+      "withTwoSourceEntryClose": true,
+      "securityTitles": [
+        "Common Stock"
+      ]
+    },
+    {
+      "cik": 23082,
+      "holding": {
+        "name": "Computer Sciences Corp.",
+        "sector": "Technology",
+        "shares": 494145,
+        "valueUSD": 31155842,
+        "sourceLine": 1022
+      },
+      "symbolStatus": "repeated-symbol",
+      "status": "fund-share-price-match",
+      "ticker": "CSC",
+      "fundImpliedSharePrice": 63.049999,
+      "wikiFundDateBar": {
+        "open": 64.28,
+        "high": 64.5,
+        "low": 63.01,
+        "close": 63.05,
+        "adj_close": 27.007493479728527,
+        "volume": 575646.0,
+        "split_ratio": 1.0
+      },
+      "wikiEntryBar": {
+        "open": 70.63,
+        "high": 70.65,
+        "low": 69.98,
+        "close": 70.59,
+        "adj_close": 30.237255586582666,
+        "volume": 1022236.0,
+        "split_ratio": 1.0
+      },
+      "observedCusips": [
+        "205363104"
+      ],
+      "settlementEntryRows": [
+        {
+          "ticker": "CSC",
+          "settlementDate": "20150304",
+          "cusip": "205363104",
+          "description": "COMPUTER SCIENCES CORP",
+          "previousCloseUSD": 70.59,
+          "archive": "cnsfails201503a.zip"
+        }
+      ],
+      "withTwoSourceEntryClose": true,
+      "securityTitles": [
+        "Common Stock"
+      ]
+    },
+    {
+      "cik": 31462,
+      "holding": {
+        "name": "Ecolab, Inc.",
+        "sector": "Materials",
+        "shares": 1253571,
+        "valueUSD": 131023241,
+        "sourceLine": 894
+      },
+      "symbolStatus": "repeated-symbol",
+      "status": "fund-share-price-match",
+      "ticker": "ECL",
+      "fundImpliedSharePrice": 104.52,
+      "wikiFundDateBar": {
+        "open": 105.52,
+        "high": 105.85,
+        "low": 104.5,
+        "close": 104.52,
+        "adj_close": 101.16022089181,
+        "volume": 1036539.0,
+        "split_ratio": 1.0
+      },
+      "wikiEntryBar": {
+        "open": 115.29,
+        "high": 116.37,
+        "low": 114.73,
+        "close": 116.19,
+        "adj_close": 112.45509056084,
+        "volume": 1179075.0,
+        "split_ratio": 1.0
+      },
+      "observedCusips": [
+        "278865100"
+      ],
+      "settlementEntryRows": [
+        {
+          "ticker": "ECL",
+          "settlementDate": "20150304",
+          "cusip": "278865100",
+          "description": "ECOLAB INC",
+          "previousCloseUSD": 116.19,
+          "archive": "cnsfails201503a.zip"
+        }
+      ],
+      "withTwoSourceEntryClose": true,
+      "securityTitles": [
+        "Common Stock"
+      ]
+    },
+    {
+      "cik": 33213,
+      "holding": {
+        "name": "EQT Corp.",
+        "sector": "Energy",
+        "shares": 1126987,
+        "valueUSD": 85312916,
+        "sourceLine": 379
+      },
+      "symbolStatus": "single-filing-symbol",
+      "status": "fund-share-price-match",
+      "ticker": "EQT",
+      "fundImpliedSharePrice": 75.7,
+      "wikiFundDateBar": {
+        "open": 75.11,
+        "high": 77.042,
+        "low": 74.37,
+        "close": 75.7,
+        "adj_close": 75.299768846085,
+        "volume": 1011448.0,
+        "split_ratio": 1.0
+      },
+      "wikiEntryBar": {
+        "open": 80.61,
+        "high": 83.26,
+        "low": 80.41,
+        "close": 82.23,
+        "adj_close": 81.825246206441,
+        "volume": 1780655.0,
+        "split_ratio": 1.0
+      },
+      "observedCusips": [
+        "26884L109"
+      ],
+      "settlementEntryRows": [
+        {
+          "ticker": "EQT",
+          "settlementDate": "20150304",
+          "cusip": "26884L109",
+          "description": "EQT CORPORATION COM STK",
+          "previousCloseUSD": 82.23,
+          "archive": "cnsfails201503a.zip"
+        }
+      ],
+      "withTwoSourceEntryClose": true,
+      "securityTitles": [
+        "Common Stock"
+      ]
+    },
+    {
+      "cik": 37785,
+      "holding": {
+        "name": "FMC Corp.",
+        "sector": "Materials",
+        "shares": 675297,
+        "valueUSD": 38512188,
+        "sourceLine": 895
+      },
+      "symbolStatus": "repeated-symbol",
+      "status": "fund-share-price-match",
+      "ticker": "FMC",
+      "fundImpliedSharePrice": 57.03,
+      "wikiFundDateBar": {
+        "open": 57.61,
+        "high": 57.94,
+        "low": 56.93,
+        "close": 57.03,
+        "adj_close": 55.020757758758,
+        "volume": 944749.0,
+        "split_ratio": 1.0
+      },
+      "wikiEntryBar": {
+        "open": 64.26,
+        "high": 64.72,
+        "low": 63.77,
+        "close": 64.0,
+        "adj_close": 61.745195450825,
+        "volume": 464796.0,
+        "split_ratio": 1.0
+      },
+      "observedCusips": [
+        "302491303"
+      ],
+      "settlementEntryRows": [
+        {
+          "ticker": "FMC",
+          "settlementDate": "20150304",
+          "cusip": "302491303",
+          "description": "FMC CORP NEW",
+          "previousCloseUSD": 64.0,
+          "archive": "cnsfails201503a.zip"
+        }
+      ],
+      "withTwoSourceEntryClose": true,
+      "securityTitles": [
+        "Common Stock"
+      ]
+    },
+    {
+      "cik": 45012,
+      "holding": {
+        "name": "Halliburton Co.",
+        "sector": "Energy",
+        "shares": 7568909,
+        "valueUSD": 297685191,
+        "sourceLine": 357
+      },
+      "symbolStatus": "repeated-symbol",
+      "status": "fund-share-price-match",
+      "ticker": "HAL",
+      "fundImpliedSharePrice": 39.33,
+      "wikiFundDateBar": {
+        "open": 39.23,
+        "high": 39.85,
+        "low": 38.61,
+        "close": 39.33,
+        "adj_close": 37.37874081021,
+        "volume": 12110377.0,
+        "split_ratio": 1.0
+      },
+      "wikiEntryBar": {
+        "open": 43.05,
+        "high": 43.32,
+        "low": 42.6,
+        "close": 43.11,
+        "adj_close": 41.142752869039,
+        "volume": 10721294.0,
+        "split_ratio": 1.0
+      },
+      "observedCusips": [
+        "406216101"
+      ],
+      "settlementEntryRows": [
+        {
+          "ticker": "HAL",
+          "settlementDate": "20150304",
+          "cusip": "406216101",
+          "description": "HALLIBURTON CO COM",
+          "previousCloseUSD": 43.11,
+          "archive": "cnsfails201503a.zip"
+        }
+      ],
+      "withTwoSourceEntryClose": true,
+      "securityTitles": [
+        "Common Stock"
+      ]
+    },
+    {
+      "cik": 46765,
+      "holding": {
+        "name": "Helmerich & Payne, Inc.",
+        "sector": "Energy",
+        "shares": 801600,
+        "valueUSD": 54043872,
+        "sourceLine": 358
+      },
+      "symbolStatus": "symbol-pending",
+      "status": "single-symbol-unavailable"
+    },
+    {
+      "cik": 50104,
+      "holding": {
+        "name": "Tesoro Corp.",
+        "sector": "Energy",
+        "shares": 2957964,
+        "valueUSD": 219924623,
+        "sourceLine": 396
+      },
+      "symbolStatus": "repeated-symbol",
+      "status": "fund-share-price-match",
+      "ticker": "TSO",
+      "fundImpliedSharePrice": 74.35,
+      "wikiFundDateBar": {
+        "open": 75.17,
+        "high": 76.05,
+        "low": 74.24,
+        "close": 74.35,
+        "adj_close": 70.099787579358,
+        "volume": 1531114.0,
+        "split_ratio": 1.0
+      },
+      "wikiEntryBar": {
+        "open": 91.57,
+        "high": 92.24,
+        "low": 89.9,
+        "close": 91.04,
+        "adj_close": 86.237071133117,
+        "volume": 2537133.0,
+        "split_ratio": 1.0
+      },
+      "observedCusips": [
+        "881609101"
+      ],
+      "settlementEntryRows": [
+        {
+          "ticker": "TSO",
+          "settlementDate": "20150304",
+          "cusip": "881609101",
+          "description": "TESORO CORPORATION",
+          "previousCloseUSD": 91.04,
+          "archive": "cnsfails201503a.zip"
+        }
+      ],
+      "withTwoSourceEntryClose": true,
+      "securityTitles": [
+        "Common Stock"
+      ]
+    },
+    {
+      "cik": 51434,
+      "holding": {
+        "name": "International Paper Co.",
+        "sector": "Materials",
+        "shares": 2116779,
+        "valueUSD": 113417019,
+        "sourceLine": 934
+      },
+      "symbolStatus": "repeated-symbol",
+      "status": "fund-share-price-match",
+      "ticker": "IP",
+      "fundImpliedSharePrice": 53.58,
+      "wikiFundDateBar": {
+        "open": 54.49,
+        "high": 54.545,
+        "low": 53.55,
+        "close": 53.58,
+        "adj_close": 48.320309088373,
+        "volume": 1483646.0,
+        "split_ratio": 1.0
+      },
+      "wikiEntryBar": {
+        "open": 56.77,
+        "high": 56.815,
+        "low": 56.34,
+        "close": 56.63,
+        "adj_close": 51.438917545011,
+        "volume": 2134033.0,
+        "split_ratio": 1.0
+      },
+      "observedCusips": [
+        "460146103"
+      ],
+      "settlementEntryRows": [],
+      "withTwoSourceEntryClose": false,
+      "securityTitles": [
+        "Common Stock"
+      ]
+    },
+    {
+      "cik": 68505,
+      "holding": {
+        "name": "Motorola Solutions, Inc.",
+        "sector": "Technology",
+        "shares": 721564,
+        "valueUSD": 48402513,
+        "sourceLine": 981
+      },
+      "symbolStatus": "repeated-symbol",
+      "status": "fund-share-price-match",
+      "ticker": "MSI",
+      "fundImpliedSharePrice": 67.08,
+      "wikiFundDateBar": {
+        "open": 67.54,
+        "high": 67.745,
+        "low": 67.03,
+        "close": 67.08,
+        "adj_close": 63.073275022914,
+        "volume": 972767.0,
+        "split_ratio": 1.0
+      },
+      "wikiEntryBar": {
+        "open": 68.66,
+        "high": 69.0,
+        "low": 68.1,
+        "close": 68.14,
+        "adj_close": 64.069960644922,
+        "volume": 1197556.0,
+        "split_ratio": 1.0
+      },
+      "observedCusips": [
+        "620076307"
+      ],
+      "settlementEntryRows": [
+        {
+          "ticker": "MSI",
+          "settlementDate": "20150304",
+          "cusip": "620076307",
+          "description": "MOTOROLA SOLUTIONS INC COM NEW",
+          "previousCloseUSD": 68.14,
+          "archive": "cnsfails201503a.zip"
+        }
+      ],
+      "withTwoSourceEntryClose": true,
+      "securityTitles": [
+        "Motorola Solutions, Inc. - Common Stock",
+        "Motorola Solutons, Inc. - Common Stock"
+      ]
+    },
+    {
+      "cik": 72207,
+      "holding": {
+        "name": "Noble Energy, Inc.",
+        "sector": "Energy",
+        "shares": 3644649,
+        "valueUSD": 172865702,
+        "sourceLine": 387
+      },
+      "symbolStatus": "repeated-symbol",
+      "status": "fund-share-price-match",
+      "ticker": "NBL",
+      "fundImpliedSharePrice": 47.43,
+      "wikiFundDateBar": {
+        "open": 46.9,
+        "high": 48.0,
+        "low": 46.29,
+        "close": 47.43,
+        "adj_close": 45.46177191451,
+        "volume": 2447812.0,
+        "split_ratio": 1.0
+      },
+      "wikiEntryBar": {
+        "open": 46.78,
+        "high": 47.58,
+        "low": 46.43,
+        "close": 46.98,
+        "adj_close": 45.197603574803,
+        "volume": 4292301.0,
+        "split_ratio": 1.0
+      },
+      "observedCusips": [
+        "655044105"
+      ],
+      "settlementEntryRows": [
+        {
+          "ticker": "NBL",
+          "settlementDate": "20150304",
+          "cusip": "655044105",
+          "description": "NOBLE ENERGY INC",
+          "previousCloseUSD": 46.98,
+          "archive": "cnsfails201503a.zip"
+        }
+      ],
+      "withTwoSourceEntryClose": true,
+      "securityTitles": [
+        "Noble Energy, Inc. Common Stock"
+      ]
+    },
+    {
+      "cik": 73309,
+      "holding": {
+        "name": "Nucor Corp.",
+        "sector": "Materials",
+        "shares": 1599216,
+        "valueUSD": 78441545,
+        "sourceLine": 929
+      },
+      "symbolStatus": "single-filing-symbol",
+      "status": "fund-share-price-match",
+      "ticker": "NUE",
+      "fundImpliedSharePrice": 49.05,
+      "wikiFundDateBar": {
+        "open": 49.4,
+        "high": 49.81,
+        "low": 49.02,
+        "close": 49.05,
+        "adj_close": 45.085785155617,
+        "volume": 1141345.0,
+        "split_ratio": 1.0
+      },
+      "wikiEntryBar": {
+        "open": 47.03,
+        "high": 47.53,
+        "low": 46.822,
+        "close": 47.15,
+        "adj_close": 43.339342917173,
+        "volume": 1881579.0,
+        "split_ratio": 1.0
+      },
+      "observedCusips": [
+        "670346105"
+      ],
+      "settlementEntryRows": [
+        {
+          "ticker": "NUE",
+          "settlementDate": "20150304",
+          "cusip": "670346105",
+          "description": "NUCOR CORP",
+          "previousCloseUSD": 47.15,
+          "archive": "cnsfails201503a.zip"
+        }
+      ],
+      "withTwoSourceEntryClose": true,
+      "securityTitles": [
+        "Common Stock"
+      ]
+    },
+    {
+      "cik": 79879,
+      "holding": {
+        "name": "PPG Industries, Inc.",
+        "sector": "Materials",
+        "shares": 680954,
+        "valueUSD": 157402517,
+        "sourceLine": 900
+      },
+      "symbolStatus": "repeated-symbol",
+      "status": "fund-share-price-match",
+      "ticker": "PPG",
+      "fundImpliedSharePrice": 231.15,
+      "wikiFundDateBar": {
+        "open": 232.25,
+        "high": 233.67,
+        "low": 231.02,
+        "close": 231.15,
+        "adj_close": 111.89381682722549,
+        "volume": 635776.0,
+        "split_ratio": 1.0
+      },
+      "wikiEntryBar": {
+        "open": 236.89,
+        "high": 236.98,
+        "low": 233.83,
+        "close": 234.54,
+        "adj_close": 113.85682532836964,
+        "volume": 618772.0,
+        "split_ratio": 1.0
+      },
+      "observedCusips": [
+        "693506107"
+      ],
+      "settlementEntryRows": [
+        {
+          "ticker": "PPG",
+          "settlementDate": "20150304",
+          "cusip": "693506107",
+          "description": "PPG INDUSTRIES INC",
+          "previousCloseUSD": 234.54,
+          "archive": "cnsfails201503a.zip"
+        }
+      ],
+      "withTwoSourceEntryClose": true,
+      "securityTitles": [
+        "Common Stock"
+      ]
+    },
+    {
+      "cik": 87347,
+      "holding": {
+        "name": "Schlumberger, Ltd.",
+        "sector": "Energy",
+        "shares": 10003467,
+        "valueUSD": 854396117,
+        "sourceLine": 362
+      },
+      "symbolStatus": "repeated-symbol",
+      "status": "fund-share-price-match",
+      "ticker": "SLB",
+      "fundImpliedSharePrice": 85.41,
+      "wikiFundDateBar": {
+        "open": 85.72,
+        "high": 86.43,
+        "low": 84.8,
+        "close": 85.41,
+        "adj_close": 78.91778448741,
+        "volume": 5346823.0,
+        "split_ratio": 1.0
+      },
+      "wikiEntryBar": {
+        "open": 84.86,
+        "high": 85.5,
+        "low": 83.97,
+        "close": 84.91,
+        "adj_close": 78.912885694855,
+        "volume": 6774354.0,
+        "split_ratio": 1.0
+      },
+      "observedCusips": [
+        "806857108"
+      ],
+      "settlementEntryRows": [
+        {
+          "ticker": "SLB",
+          "settlementDate": "20150304",
+          "cusip": "806857108",
+          "description": "SCHLUMBERGER LTD",
+          "previousCloseUSD": 84.91,
+          "archive": "cnsfails201503a.zip"
+        }
+      ],
+      "withTwoSourceEntryClose": true,
+      "securityTitles": [
+        "Common Stock, $0.01 Par Value Per Share"
+      ]
+    },
+    {
+      "cik": 90185,
+      "holding": {
+        "name": "Sigma-Aldrich Corp.",
+        "sector": "Materials",
+        "shares": 596801,
+        "valueUSD": 81922873,
+        "sourceLine": 902
+      },
+      "symbolStatus": "repeated-symbol",
+      "status": "fund-share-price-match",
+      "ticker": "SIAL",
+      "fundImpliedSharePrice": 137.27,
+      "wikiFundDateBar": {
+        "open": 137.58,
+        "high": 137.59,
+        "low": 137.23,
+        "close": 137.27,
+        "adj_close": 136.59001110203914,
+        "volume": 286805.0,
+        "split_ratio": 1.0
+      },
+      "wikiEntryBar": {
+        "open": 138.03,
+        "high": 138.22,
+        "low": 137.97,
+        "close": 138.2,
+        "adj_close": 137.7444803405958,
+        "volume": 724121.0,
+        "split_ratio": 1.0
+      },
+      "observedCusips": [
+        "826552101"
+      ],
+      "settlementEntryRows": [],
+      "withTwoSourceEntryClose": false,
+      "securityTitles": [
+        "Common Stock"
+      ]
+    },
+    {
+      "cik": 101778,
+      "holding": {
+        "name": "Marathon Oil Corp.",
+        "sector": "Energy",
+        "shares": 5891932,
+        "valueUSD": 166682756,
+        "sourceLine": 383
+      },
+      "symbolStatus": "repeated-symbol",
+      "status": "fund-share-price-match",
+      "ticker": "MRO",
+      "fundImpliedSharePrice": 28.29,
+      "wikiFundDateBar": {
+        "open": 28.15,
+        "high": 28.8,
+        "low": 27.9382,
+        "close": 28.29,
+        "adj_close": 26.707953752831,
+        "volume": 6082724.0,
+        "split_ratio": 1.0
+      },
+      "wikiEntryBar": {
+        "open": 27.64,
+        "high": 28.035,
+        "low": 27.5,
+        "close": 27.74,
+        "adj_close": 26.375202433324,
+        "volume": 4665407.0,
+        "split_ratio": 1.0
+      },
+      "observedCusips": [
+        "565849106"
+      ],
+      "settlementEntryRows": [
+        {
+          "ticker": "MRO",
+          "settlementDate": "20150304",
+          "cusip": "565849106",
+          "description": "MARATHON OIL CORP",
+          "previousCloseUSD": 27.74,
+          "archive": "cnsfails201503a.zip"
+        }
+      ],
+      "withTwoSourceEntryClose": true,
+      "securityTitles": [
+        "Marathon Oil Corporation Common Stock"
+      ]
+    },
+    {
+      "cik": 108772,
+      "holding": {
+        "name": "Xerox Corp.",
+        "sector": "Technology",
+        "shares": 3816855,
+        "valueUSD": 52901610,
+        "sourceLine": 1032
+      },
+      "symbolStatus": "repeated-symbol",
+      "status": "fund-share-price-match",
+      "ticker": "XRX",
+      "fundImpliedSharePrice": 13.86,
+      "wikiFundDateBar": {
+        "open": 14.02,
+        "high": 14.1,
+        "low": 13.83,
+        "close": 13.86,
+        "adj_close": 51.414273628692,
+        "volume": 3650122.0,
+        "split_ratio": 1.0
+      },
+      "wikiEntryBar": {
+        "open": 13.43,
+        "high": 13.63,
+        "low": 13.39,
+        "close": 13.43,
+        "adj_close": 49.819169901395,
+        "volume": 5615649.0,
+        "split_ratio": 1.0
+      },
+      "observedCusips": [
+        "984121103"
+      ],
+      "settlementEntryRows": [
+        {
+          "ticker": "XRX",
+          "settlementDate": "20150304",
+          "cusip": "984121103",
+          "description": "XEROX CORP;COM USD1",
+          "previousCloseUSD": 13.43,
+          "archive": "cnsfails201503a.zip"
+        }
+      ],
+      "withTwoSourceEntryClose": true,
+      "securityTitles": [
+        "Common Stock"
+      ]
+    },
+    {
+      "cik": 202058,
+      "holding": {
+        "name": "Harris Corp.",
+        "sector": "Technology",
+        "shares": 380302,
+        "valueUSD": 27313290,
+        "sourceLine": 979
+      },
+      "symbolStatus": "repeated-symbol",
+      "status": "fund-share-price-match",
+      "ticker": "HRS",
+      "fundImpliedSharePrice": 71.820001,
+      "wikiFundDateBar": {
+        "open": 72.8,
+        "high": 72.97,
+        "low": 71.73,
+        "close": 71.82,
+        "adj_close": 67.474968438639,
+        "volume": 371055.0,
+        "split_ratio": 1.0
+      },
+      "wikiEntryBar": {
+        "open": 78.49,
+        "high": 78.51,
+        "low": 77.28,
+        "close": 77.44,
+        "adj_close": 72.754964576555,
+        "volume": 879037.0,
+        "split_ratio": 1.0
+      },
+      "observedCusips": [
+        "413875105"
+      ],
+      "settlementEntryRows": [
+        {
+          "ticker": "HRS",
+          "settlementDate": "20150304",
+          "cusip": "413875105",
+          "description": "HARRIS CORP",
+          "previousCloseUSD": 77.44,
+          "archive": "cnsfails201503a.zip"
+        }
+      ],
+      "withTwoSourceEntryClose": true,
+      "securityTitles": [
+        "Common Stock, Par Value $1.00"
+      ]
+    },
+    {
+      "cik": 314808,
+      "holding": {
+        "name": "Ensco PLC (Class A)",
+        "sector": "Energy",
+        "shares": 1734672,
+        "valueUSD": 51953426,
+        "sourceLine": 355
+      },
+      "symbolStatus": "single-filing-symbol",
+      "status": "fund-share-price-match",
+      "ticker": "ESV",
+      "fundImpliedSharePrice": 29.95,
+      "wikiFundDateBar": {
+        "open": 30.08,
+        "high": 30.4,
+        "low": 29.59,
+        "close": 29.95,
+        "adj_close": 28.888016607091036,
+        "volume": 3880507.0,
+        "split_ratio": 1.0
+      },
+      "wikiEntryBar": {
+        "open": 23.84,
+        "high": 24.48,
+        "low": 23.64,
+        "close": 24.14,
+        "adj_close": 23.284030747752173,
+        "volume": 6312576.0,
+        "split_ratio": 1.0
+      },
+      "observedCusips": [
+        "G3157S106"
+      ],
+      "settlementEntryRows": [
+        {
+          "ticker": "ESV",
+          "settlementDate": "20150304",
+          "cusip": "G3157S106",
+          "description": "ENSCO INTERNATIONAL PLC,LONDON",
+          "previousCloseUSD": 24.14,
+          "archive": "cnsfails201503a.zip"
+        }
+      ],
+      "withTwoSourceEntryClose": true,
+      "securityTitles": [
+        "Class A Ordinary Shares"
+      ]
+    },
+    {
+      "cik": 315852,
+      "holding": {
+        "name": "Range Resources Corp.",
+        "sector": "Energy",
+        "shares": 1970314,
+        "valueUSD": 105313283,
+        "sourceLine": 393
+      },
+      "symbolStatus": "repeated-symbol",
+      "status": "fund-share-price-match",
+      "ticker": "RRC",
+      "fundImpliedSharePrice": 53.45,
+      "wikiFundDateBar": {
+        "open": 53.15,
+        "high": 54.55,
+        "low": 53.11,
+        "close": 53.45,
+        "adj_close": 52.955961461678,
+        "volume": 3089403.0,
+        "split_ratio": 1.0
+      },
+      "wikiEntryBar": {
+        "open": 49.43,
+        "high": 51.75,
+        "low": 49.43,
+        "close": 50.27,
+        "adj_close": 49.805354212882,
+        "volume": 2379131.0,
+        "split_ratio": 1.0
+      },
+      "observedCusips": [
+        "75281A109"
+      ],
+      "settlementEntryRows": [
+        {
+          "ticker": "RRC",
+          "settlementDate": "20150304",
+          "cusip": "75281A109",
+          "description": "RANGE RESOURCES CORP",
+          "previousCloseUSD": 50.27,
+          "archive": "cnsfails201503a.zip"
+        }
+      ],
+      "withTwoSourceEntryClose": true,
+      "securityTitles": [
+        "Children's Holdings",
+        "Common Stock",
+        "Family Trust",
+        "IRA",
+        "Spouse Holdings"
+      ]
+    },
+    {
+      "cik": 354908,
+      "holding": {
+        "name": "FLIR Systems, Inc.",
+        "sector": "Technology",
+        "shares": 520798,
+        "valueUSD": 16826983,
+        "sourceLine": 1001
+      },
+      "symbolStatus": "repeated-symbol",
+      "status": "fund-share-price-match",
+      "ticker": "FLIR",
+      "fundImpliedSharePrice": 32.309999,
+      "wikiFundDateBar": {
+        "open": 33.03,
+        "high": 33.24,
+        "low": 32.29,
+        "close": 32.31,
+        "adj_close": 30.993551002124,
+        "volume": 425880.0,
+        "split_ratio": 1.0
+      },
+      "wikiEntryBar": {
+        "open": 32.61,
+        "high": 32.89,
+        "low": 32.43,
+        "close": 32.73,
+        "adj_close": 31.50375996059,
+        "volume": 769823.0,
+        "split_ratio": 1.0
+      },
+      "observedCusips": [
+        "302445101"
+      ],
+      "settlementEntryRows": [
+        {
+          "ticker": "FLIR",
+          "settlementDate": "20150304",
+          "cusip": "302445101",
+          "description": "FLIR SYSTEMS INC",
+          "previousCloseUSD": 32.73,
+          "archive": "cnsfails201503a.zip"
+        }
+      ],
+      "withTwoSourceEntryClose": true,
+      "securityTitles": [
+        "Common Stock"
+      ]
+    },
+    {
+      "cik": 356028,
+      "holding": {
+        "name": "CA, Inc.",
+        "sector": "Technology",
+        "shares": 1121775,
+        "valueUSD": 34158049,
+        "sourceLine": 1058
+      },
+      "symbolStatus": "repeated-symbol",
+      "status": "fund-share-price-match",
+      "ticker": "CA",
+      "fundImpliedSharePrice": 30.45,
+      "wikiFundDateBar": {
+        "open": 30.83,
+        "high": 31.01,
+        "low": 30.42,
+        "close": 30.45,
+        "adj_close": 27.802726301895,
+        "volume": 1823883.0,
+        "split_ratio": 1.0
+      },
+      "wikiEntryBar": {
+        "open": 32.66,
+        "high": 32.7,
+        "low": 32.17,
+        "close": 32.2,
+        "adj_close": 29.626187144356,
+        "volume": 2913544.0,
+        "split_ratio": 1.0
+      },
+      "observedCusips": [
+        "12673P105"
+      ],
+      "settlementEntryRows": [
+        {
+          "ticker": "CA",
+          "settlementDate": "20150304",
+          "cusip": "12673P105",
+          "description": "CA, INC.",
+          "previousCloseUSD": 32.2,
+          "archive": "cnsfails201503a.zip"
+        }
+      ],
+      "withTwoSourceEntryClose": true,
+      "securityTitles": [
+        "Common Stock, $.10 par value"
+      ]
+    },
+    {
+      "cik": 717423,
+      "holding": {
+        "name": "Murphy Oil Corp.",
+        "sector": "Energy",
+        "shares": 1685521,
+        "valueUSD": 85152521,
+        "sourceLine": 385
+      },
+      "symbolStatus": "repeated-symbol",
+      "status": "fund-share-price-match",
+      "ticker": "MUR",
+      "fundImpliedSharePrice": 50.52,
+      "wikiFundDateBar": {
+        "open": 50.02,
+        "high": 51.11,
+        "low": 49.81,
+        "close": 50.52,
+        "adj_close": 45.431588666127,
+        "volume": 1282782.0,
+        "split_ratio": 1.0
+      },
+      "wikiEntryBar": {
+        "open": 49.33,
+        "high": 50.37,
+        "low": 49.21,
+        "close": 49.94,
+        "adj_close": 45.218878813191,
+        "volume": 1209946.0,
+        "split_ratio": 1.0
+      },
+      "observedCusips": [
+        "626717102"
+      ],
+      "settlementEntryRows": [
+        {
+          "ticker": "MUR",
+          "settlementDate": "20150304",
+          "cusip": "626717102",
+          "description": "MURPHY OIL CORPORATION",
+          "previousCloseUSD": 49.94,
+          "archive": "cnsfails201503a.zip"
+        }
+      ],
+      "withTwoSourceEntryClose": true,
+      "securityTitles": [
+        "Common Stock"
+      ]
+    },
+    {
+      "cik": 721683,
+      "holding": {
+        "name": "Total System Services, Inc.",
+        "sector": "Technology",
+        "shares": 629613,
+        "valueUSD": 21381657,
+        "sourceLine": 1030
+      },
+      "symbolStatus": "repeated-symbol",
+      "status": "fund-share-price-match",
+      "ticker": "TSS",
+      "fundImpliedSharePrice": 33.959999,
+      "wikiFundDateBar": {
+        "open": 34.17,
+        "high": 34.29,
+        "low": 33.92,
+        "close": 33.96,
+        "adj_close": 33.198898660542,
+        "volume": 639864.0,
+        "split_ratio": 1.0
+      },
+      "wikiEntryBar": {
+        "open": 38.58,
+        "high": 38.64,
+        "low": 38.09,
+        "close": 38.17,
+        "adj_close": 37.314545402618,
+        "volume": 713142.0,
+        "split_ratio": 1.0
+      },
+      "observedCusips": [
+        "891906109"
+      ],
+      "settlementEntryRows": [
+        {
+          "ticker": "TSS",
+          "settlementDate": "20150304",
+          "cusip": "891906109",
+          "description": "TOTAL SYSTEM SERVICES INC",
+          "previousCloseUSD": 38.17,
+          "archive": "cnsfails201503a.zip"
+        }
+      ],
+      "withTwoSourceEntryClose": true,
+      "securityTitles": [
+        "Common Stock"
+      ]
+    },
+    {
+      "cik": 723531,
+      "holding": {
+        "name": "Paychex, Inc.",
+        "sector": "Technology",
+        "shares": 1140386,
+        "valueUSD": 52651622,
+        "sourceLine": 1027
+      },
+      "symbolStatus": "repeated-symbol",
+      "status": "fund-share-price-match",
+      "ticker": "PAYX",
+      "fundImpliedSharePrice": 46.17,
+      "wikiFundDateBar": {
+        "open": 46.63,
+        "high": 46.88,
+        "low": 46.16,
+        "close": 46.17,
+        "adj_close": 42.182361271296,
+        "volume": 1902196.0,
+        "split_ratio": 1.0
+      },
+      "wikiEntryBar": {
+        "open": 50.01,
+        "high": 50.4,
+        "low": 48.86,
+        "close": 49.33,
+        "adj_close": 45.438698771591,
+        "volume": 4771386.0,
+        "split_ratio": 1.0
+      },
+      "observedCusips": [
+        "704326107"
+      ],
+      "settlementEntryRows": [
+        {
+          "ticker": "PAYX",
+          "settlementDate": "20150304",
+          "cusip": "704326107",
+          "description": "PAYCHEX INC",
+          "previousCloseUSD": 49.33,
+          "archive": "cnsfails201503a.zip"
+        }
+      ],
+      "withTwoSourceEntryClose": true,
+      "securityTitles": [
+        "Common Stock"
+      ]
+    },
+    {
+      "cik": 743988,
+      "holding": {
+        "name": "Xilinx, Inc.",
+        "sector": "Technology",
+        "shares": 942229,
+        "valueUSD": 40789093,
+        "sourceLine": 1051
+      },
+      "symbolStatus": "repeated-symbol",
+      "status": "fund-share-price-match",
+      "ticker": "XLNX",
+      "fundImpliedSharePrice": 43.29,
+      "wikiFundDateBar": {
+        "open": 43.81,
+        "high": 44.0,
+        "low": 43.27,
+        "close": 43.29,
+        "adj_close": 40.280281519475,
+        "volume": 2827604.0,
+        "split_ratio": 1.0
+      },
+      "wikiEntryBar": {
+        "open": 41.79,
+        "high": 42.11,
+        "low": 41.5,
+        "close": 41.61,
+        "adj_close": 39.006239474287,
+        "volume": 3436695.0,
+        "split_ratio": 1.0
+      },
+      "observedCusips": [
+        "983919101"
+      ],
+      "settlementEntryRows": [],
+      "withTwoSourceEntryClose": false,
+      "securityTitles": [
+        "XLNX COMMON STOCK"
+      ]
+    },
+    {
+      "cik": 768251,
+      "holding": {
+        "name": "Altera Corp.",
+        "sector": "Technology",
+        "shares": 1091206,
+        "valueUSD": 40309150,
+        "sourceLine": 1037
+      },
+      "symbolStatus": "repeated-symbol",
+      "status": "fund-share-price-match",
+      "ticker": "ALTR",
+      "fundImpliedSharePrice": 36.94,
+      "wikiFundDateBar": {
+        "open": 37.57,
+        "high": 37.72,
+        "low": 36.94,
+        "close": 36.94,
+        "adj_close": 36.341802145222076,
+        "volume": 1589737.0,
+        "split_ratio": 1.0
+      },
+      "wikiEntryBar": {
+        "open": 37.35,
+        "high": 37.45,
+        "low": 36.5,
+        "close": 36.55,
+        "adj_close": 36.14778690777193,
+        "volume": 2078501.0,
+        "split_ratio": 1.0
+      },
+      "observedCusips": [
+        "021441100"
+      ],
+      "settlementEntryRows": [
+        {
+          "ticker": "ALTR",
+          "settlementDate": "20150304",
+          "cusip": "021441100",
+          "description": "ALTERA CORP",
+          "previousCloseUSD": 36.55,
+          "archive": "cnsfails201503a.zip"
+        }
+      ],
+      "withTwoSourceEntryClose": true,
+      "securityTitles": [
+        "Common Stock"
+      ]
+    },
+    {
+      "cik": 769397,
+      "holding": {
+        "name": "Autodesk, Inc.",
+        "sector": "Technology",
+        "shares": 820629,
+        "valueUSD": 49286978,
+        "sourceLine": 1057
+      },
+      "symbolStatus": "repeated-symbol",
+      "status": "fund-share-price-match",
+      "ticker": "ADSK",
+      "fundImpliedSharePrice": 60.06,
+      "wikiFundDateBar": {
+        "open": 60.83,
+        "high": 61.23,
+        "low": 60.01,
+        "close": 60.06,
+        "adj_close": 60.06,
+        "volume": 1899167.0,
+        "split_ratio": 1.0
+      },
+      "wikiEntryBar": {
+        "open": 63.47,
+        "high": 63.96,
+        "low": 62.67,
+        "close": 62.7,
+        "adj_close": 62.7,
+        "volume": 3196901.0,
+        "split_ratio": 1.0
+      },
+      "observedCusips": [
+        "052769106"
+      ],
+      "settlementEntryRows": [],
+      "withTwoSourceEntryClose": false,
+      "securityTitles": [
+        "Common Stock"
+      ]
+    },
+    {
+      "cik": 773910,
+      "holding": {
+        "name": "Anadarko Petroleum Corp.",
+        "sector": "Energy",
+        "shares": 4392665,
+        "valueUSD": 362394863,
+        "sourceLine": 368
+      },
+      "symbolStatus": "repeated-symbol",
+      "status": "fund-share-price-match",
+      "ticker": "APC",
+      "fundImpliedSharePrice": 82.5,
+      "wikiFundDateBar": {
+        "open": 82.3,
+        "high": 83.64,
+        "low": 81.29,
+        "close": 82.5,
+        "adj_close": 80.689875506677,
+        "volume": 3911171.0,
+        "split_ratio": 1.0
+      },
+      "wikiEntryBar": {
+        "open": 81.88,
+        "high": 83.69,
+        "low": 81.51,
+        "close": 82.78,
+        "adj_close": 80.963732053851,
+        "volume": 5502768.0,
+        "split_ratio": 1.0
+      },
+      "observedCusips": [
+        "032511107"
+      ],
+      "settlementEntryRows": [
+        {
+          "ticker": "APC",
+          "settlementDate": "20150304",
+          "cusip": "032511107",
+          "description": "ANADARKO PETROLEUM CORP",
+          "previousCloseUSD": 82.78,
+          "archive": "cnsfails201503a.zip"
+        }
+      ],
+      "withTwoSourceEntryClose": true,
+      "securityTitles": [
+        "Common Stock"
+      ]
+    },
+    {
+      "cik": 794323,
+      "holding": {
+        "name": "Level 3 Communications, Inc.",
+        "sector": "Technology",
+        "shares": 928268,
+        "valueUSD": 45837874,
+        "sourceLine": 991
+      },
+      "symbolStatus": "repeated-symbol",
+      "status": "fund-share-price-match",
+      "ticker": "LVLT",
+      "fundImpliedSharePrice": 49.38,
+      "wikiFundDateBar": {
+        "open": 49.74,
+        "high": 50.1,
+        "low": 49.305,
+        "close": 49.38,
+        "adj_close": 49.38,
+        "volume": 1388952.0,
+        "split_ratio": 1.0
+      },
+      "wikiEntryBar": {
+        "open": 53.96,
+        "high": 54.93,
+        "low": 53.88,
+        "close": 54.9,
+        "adj_close": 54.9,
+        "volume": 1928139.0,
+        "split_ratio": 1.0
+      },
+      "observedCusips": [
+        "52729N308"
+      ],
+      "settlementEntryRows": [
+        {
+          "ticker": "LVLT",
+          "settlementDate": "20150304",
+          "cusip": "52729N308",
+          "description": "LEVEL 3 COMMUNICATIONS INC NEW",
+          "previousCloseUSD": 54.9,
+          "archive": "cnsfails201503a.zip"
+        }
+      ],
+      "withTwoSourceEntryClose": true,
+      "securityTitles": [
+        "Common Stock"
+      ]
+    },
+    {
+      "cik": 796343,
+      "holding": {
+        "name": "Adobe Systems, Inc.",
+        "sector": "Technology",
+        "shares": 1619311,
+        "valueUSD": 117723910,
+        "sourceLine": 1056
+      },
+      "symbolStatus": "repeated-symbol",
+      "status": "fund-share-price-match",
+      "ticker": "ADBE",
+      "fundImpliedSharePrice": 72.7,
+      "wikiFundDateBar": {
+        "open": 73.4,
+        "high": 74.21,
+        "low": 72.65,
+        "close": 72.7,
+        "adj_close": 72.7,
+        "volume": 1359290.0,
+        "split_ratio": 1.0
+      },
+      "wikiEntryBar": {
+        "open": 79.63,
+        "high": 79.99,
+        "low": 78.97,
+        "close": 78.99,
+        "adj_close": 78.99,
+        "volume": 1617017.0,
+        "split_ratio": 1.0
+      },
+      "observedCusips": [
+        "00724F101"
+      ],
+      "settlementEntryRows": [
+        {
+          "ticker": "ADBE",
+          "settlementDate": "20150304",
+          "cusip": "00724F101",
+          "description": "ADOBE SYS INC (DE)",
+          "previousCloseUSD": 78.99,
+          "archive": "cnsfails201503a.zip"
+        }
+      ],
+      "withTwoSourceEntryClose": true,
+      "securityTitles": [
+        "Common Stock"
+      ]
+    },
+    {
+      "cik": 797468,
+      "holding": {
+        "name": "Occidental Petroleum Corp.",
+        "sector": "Energy",
+        "shares": 5042186,
+        "valueUSD": 406450613,
+        "sourceLine": 388
+      },
+      "symbolStatus": "repeated-symbol",
+      "status": "fund-share-price-match",
+      "ticker": "OXY",
+      "fundImpliedSharePrice": 80.61,
+      "wikiFundDateBar": {
+        "open": 80.63,
+        "high": 81.3199,
+        "low": 79.81,
+        "close": 80.61,
+        "adj_close": 71.463338131805,
+        "volume": 3555803.0,
+        "split_ratio": 1.0
+      },
+      "wikiEntryBar": {
+        "open": 77.8,
+        "high": 78.8,
+        "low": 77.47,
+        "close": 78.01,
+        "adj_close": 69.15835513785,
+        "volume": 4275251.0,
+        "split_ratio": 1.0
+      },
+      "observedCusips": [
+        "674599105"
+      ],
+      "settlementEntryRows": [
+        {
+          "ticker": "OXY",
+          "settlementDate": "20150304",
+          "cusip": "674599105",
+          "description": "OCCIDENTAL PETROLEUM CORP",
+          "previousCloseUSD": 78.01,
+          "archive": "cnsfails201503a.zip"
+        }
+      ],
+      "withTwoSourceEntryClose": true,
+      "securityTitles": [
+        "Common Stock"
+      ]
+    },
+    {
+      "cik": 798354,
+      "holding": {
+        "name": "Fiserv, Inc.",
+        "sector": "Technology",
+        "shares": 861143,
+        "valueUSD": 61115319,
+        "sourceLine": 1024
+      },
+      "symbolStatus": "repeated-symbol",
+      "status": "fund-share-price-match",
+      "ticker": "FISV",
+      "fundImpliedSharePrice": 70.97,
+      "wikiFundDateBar": {
+        "open": 72.15,
+        "high": 72.42,
+        "low": 70.94,
+        "close": 70.97,
+        "adj_close": 70.97,
+        "volume": 813034.0,
+        "split_ratio": 1.0
+      },
+      "wikiEntryBar": {
+        "open": 78.42,
+        "high": 78.69,
+        "low": 78.2,
+        "close": 78.5,
+        "adj_close": 78.5,
+        "volume": 1451751.0,
+        "split_ratio": 1.0
+      },
+      "observedCusips": [
+        "337738108"
+      ],
+      "settlementEntryRows": [
+        {
+          "ticker": "FISV",
+          "settlementDate": "20150304",
+          "cusip": "337738108",
+          "description": "FISERV INC",
+          "previousCloseUSD": 78.5,
+          "archive": "cnsfails201503a.zip"
+        }
+      ],
+      "withTwoSourceEntryClose": true,
+      "securityTitles": [
+        "Common Stock"
+      ]
+    },
+    {
+      "cik": 804212,
+      "holding": {
+        "name": "Airgas, Inc.",
+        "sector": "Materials",
+        "shares": 340465,
+        "valueUSD": 39214759,
+        "sourceLine": 890
+      },
+      "symbolStatus": "repeated-symbol",
+      "status": "fund-share-price-match",
+      "ticker": "ARG",
+      "fundImpliedSharePrice": 115.180001,
+      "wikiFundDateBar": {
+        "open": 116.96,
+        "high": 117.18,
+        "low": 115.14,
+        "close": 115.18,
+        "adj_close": 112.76447307176821,
+        "volume": 195963.0,
+        "split_ratio": 1.0
+      },
+      "wikiEntryBar": {
+        "open": 118.54,
+        "high": 118.54,
+        "low": 116.21,
+        "close": 116.72,
+        "adj_close": 114.2721765665635,
+        "volume": 626392.0,
+        "split_ratio": 1.0
+      },
+      "observedCusips": [
+        "009363102"
+      ],
+      "settlementEntryRows": [
+        {
+          "ticker": "ARG",
+          "settlementDate": "20150304",
+          "cusip": "009363102",
+          "description": "AIRGAS INC",
+          "previousCloseUSD": 116.72,
+          "archive": "cnsfails201503a.zip"
+        }
+      ],
+      "withTwoSourceEntryClose": true,
+      "securityTitles": [
+        "Common Stock"
+      ]
+    },
+    {
+      "cik": 804328,
+      "holding": {
+        "name": "QUALCOMM, Inc.",
+        "sector": "Technology",
+        "shares": 5567928,
+        "valueUSD": 413864088,
+        "sourceLine": 982
+      },
+      "symbolStatus": "repeated-symbol",
+      "status": "fund-share-price-match",
+      "ticker": "QCOM",
+      "fundImpliedSharePrice": 74.33,
+      "wikiFundDateBar": {
+        "open": 75.21,
+        "high": 75.41,
+        "low": 74.31,
+        "close": 74.33,
+        "adj_close": 66.95166438066,
+        "volume": 7763541.0,
+        "split_ratio": 1.0
+      },
+      "wikiEntryBar": {
+        "open": 72.01,
+        "high": 72.49,
+        "low": 71.35,
+        "close": 71.405,
+        "adj_close": 64.688813481088,
+        "volume": 9236352.0,
+        "split_ratio": 1.0
+      },
+      "observedCusips": [
+        "747525103"
+      ],
+      "settlementEntryRows": [],
+      "withTwoSourceEntryClose": false,
+      "securityTitles": [
+        "Common Stock"
+      ]
+    },
+    {
+      "cik": 808362,
+      "holding": {
+        "name": "Baker Hughes, Inc.",
+        "sector": "Energy",
+        "shares": 4271586,
+        "valueUSD": 239507827,
+        "sourceLine": 352
+      },
+      "symbolStatus": "repeated-symbol",
+      "status": "fund-share-price-match",
+      "ticker": "BHI",
+      "fundImpliedSharePrice": 56.07,
+      "wikiFundDateBar": {
+        "open": 55.76,
+        "high": 56.63,
+        "low": 55.15,
+        "close": 56.07,
+        "adj_close": 54.332218338205,
+        "volume": 3202224.0,
+        "split_ratio": 1.0
+      },
+      "wikiEntryBar": {
+        "open": 62.47,
+        "high": 63.13,
+        "low": 62.12,
+        "close": 62.65,
+        "adj_close": 60.873278447587,
+        "volume": 3229114.0,
+        "split_ratio": 1.0
+      },
+      "observedCusips": [
+        "057224107"
+      ],
+      "settlementEntryRows": [],
+      "withTwoSourceEntryClose": false,
+      "securityTitles": [
+        "Common Stock, $1.00 Par Value"
+      ]
+    },
+    {
+      "cik": 812074,
+      "holding": {
+        "name": "Owens-Illinois, Inc.",
+        "sector": "Materials",
+        "shares": 847874,
+        "valueUSD": 22884119,
+        "sourceLine": 919
+      },
+      "symbolStatus": "repeated-symbol",
+      "status": "fund-share-price-match",
+      "ticker": "OI",
+      "fundImpliedSharePrice": 26.99,
+      "wikiFundDateBar": {
+        "open": 27.29,
+        "high": 27.33,
+        "low": 26.96,
+        "close": 26.99,
+        "adj_close": 26.99,
+        "volume": 1248110.0,
+        "split_ratio": 1.0
+      },
+      "wikiEntryBar": {
+        "open": 25.87,
+        "high": 25.89,
+        "low": 25.58,
+        "close": 25.82,
+        "adj_close": 25.82,
+        "volume": 873174.0,
+        "split_ratio": 1.0
+      },
+      "observedCusips": [
+        "690768403"
+      ],
+      "settlementEntryRows": [
+        {
+          "ticker": "OI",
+          "settlementDate": "20150304",
+          "cusip": "690768403",
+          "description": "OWENS-ILLINOIS INC",
+          "previousCloseUSD": 25.82,
+          "archive": "cnsfails201503a.zip"
+        }
+      ],
+      "withTwoSourceEntryClose": true,
+      "securityTitles": [
+        "Common Stock (Direct)",
+        "Common Stock (Indirect)"
+      ]
+    },
+    {
+      "cik": 821189,
+      "holding": {
+        "name": "EOG Resources, Inc.",
+        "sector": "Energy",
+        "shares": 4978009,
+        "valueUSD": 458325289,
+        "sourceLine": 378
+      },
+      "symbolStatus": "repeated-symbol",
+      "status": "fund-share-price-match",
+      "ticker": "EOG",
+      "fundImpliedSharePrice": 92.07,
+      "wikiFundDateBar": {
+        "open": 91.97,
+        "high": 93.547,
+        "low": 90.75,
+        "close": 92.07,
+        "adj_close": 89.977541879685,
+        "volume": 3329161.0,
+        "split_ratio": 1.0
+      },
+      "wikiEntryBar": {
+        "open": 88.98,
+        "high": 91.1099,
+        "low": 88.6,
+        "close": 90.37,
+        "adj_close": 88.485280704773,
+        "volume": 4380705.0,
+        "split_ratio": 1.0
+      },
+      "observedCusips": [
+        "26875P101"
+      ],
+      "settlementEntryRows": [
+        {
+          "ticker": "EOG",
+          "settlementDate": "20150304",
+          "cusip": "26875P101",
+          "description": "EOG RESOURCES,INC",
+          "previousCloseUSD": 90.37,
+          "archive": "cnsfails201503a.zip"
+        }
+      ],
+      "withTwoSourceEntryClose": true,
+      "securityTitles": [
+        "Common Stock"
+      ]
+    },
+    {
+      "cik": 831259,
+      "holding": {
+        "name": "Freeport-McMoRan, Inc.",
+        "sector": "Materials",
+        "shares": 5190533,
+        "valueUSD": 121250851,
+        "sourceLine": 927
+      },
+      "symbolStatus": "repeated-symbol",
+      "status": "fund-share-price-match",
+      "ticker": "FCX",
+      "fundImpliedSharePrice": 23.36,
+      "wikiFundDateBar": {
+        "open": 23.55,
+        "high": 23.67,
+        "low": 23.19,
+        "close": 23.36,
+        "adj_close": 22.7975495848523,
+        "volume": 12414512.0,
+        "split_ratio": 1.0
+      },
+      "wikiEntryBar": {
+        "open": 20.99,
+        "high": 21.63,
+        "low": 20.97,
+        "close": 20.99,
+        "adj_close": 20.789351091751037,
+        "volume": 11164002.0,
+        "split_ratio": 1.0
+      },
+      "observedCusips": [
+        "35671D857"
+      ],
+      "settlementEntryRows": [
+        {
+          "ticker": "FCX",
+          "settlementDate": "20150304",
+          "cusip": "35671D857",
+          "description": "FREEPORT-MCMORAN INC COM STK C",
+          "previousCloseUSD": 20.99,
+          "archive": "cnsfails201503a.zip"
+        }
+      ],
+      "withTwoSourceEntryClose": true,
+      "securityTitles": [
+        "Common Stock"
+      ]
+    },
+    {
+      "cik": 858470,
+      "holding": {
+        "name": "Cabot Oil & Gas Corp.",
+        "sector": "Energy",
+        "shares": 6672405,
+        "valueUSD": 197569912,
+        "sourceLine": 370
+      },
+      "symbolStatus": "repeated-symbol",
+      "status": "fund-share-price-match",
+      "ticker": "COG",
+      "fundImpliedSharePrice": 29.61,
+      "wikiFundDateBar": {
+        "open": 29.43,
+        "high": 30.0399,
+        "low": 29.4,
+        "close": 29.61,
+        "adj_close": 29.216282490982,
+        "volume": 3881144.0,
+        "split_ratio": 1.0
+      },
+      "wikiEntryBar": {
+        "open": 29.16,
+        "high": 29.56,
+        "low": 28.86,
+        "close": 29.19,
+        "adj_close": 28.823146683701,
+        "volume": 5587074.0,
+        "split_ratio": 1.0
+      },
+      "observedCusips": [
+        "127097103"
+      ],
+      "settlementEntryRows": [
+        {
+          "ticker": "COG",
+          "settlementDate": "20150304",
+          "cusip": "127097103",
+          "description": "CABOT OIL & GAS CORP",
+          "previousCloseUSD": 29.19,
+          "archive": "cnsfails201503a.zip"
+        }
+      ],
+      "withTwoSourceEntryClose": true,
+      "securityTitles": [
+        "Common Stock"
+      ]
+    },
+    {
+      "cik": 877890,
+      "holding": {
+        "name": "Citrix Systems, Inc.",
+        "sector": "Technology",
+        "shares": 570462,
+        "valueUSD": 36395476,
+        "sourceLine": 1059
+      },
+      "symbolStatus": "repeated-symbol",
+      "status": "fund-share-price-match",
+      "ticker": "CTXS",
+      "fundImpliedSharePrice": 63.800001,
+      "wikiFundDateBar": {
+        "open": 65.695,
+        "high": 65.695,
+        "low": 63.79,
+        "close": 63.8,
+        "adj_close": 51.028314399201534,
+        "volume": 848855.0,
+        "split_ratio": 1.0
+      },
+      "wikiEntryBar": {
+        "open": 63.33,
+        "high": 63.47,
+        "low": 62.32,
+        "close": 62.42,
+        "adj_close": 49.92456715984577,
+        "volume": 1120841.0,
+        "split_ratio": 1.0
+      },
+      "observedCusips": [
+        "177376100"
+      ],
+      "settlementEntryRows": [
+        {
+          "ticker": "CTXS",
+          "settlementDate": "20150304",
+          "cusip": "177376100",
+          "description": "CITRIX SYSTEMS INC",
+          "previousCloseUSD": 62.42,
+          "archive": "cnsfails201503a.zip"
+        }
+      ],
+      "withTwoSourceEntryClose": true,
+      "securityTitles": [
+        "Common Stock"
+      ]
+    },
+    {
+      "cik": 884905,
+      "holding": {
+        "name": "Praxair, Inc.",
+        "sector": "Materials",
+        "shares": 1445720,
+        "valueUSD": 187307483,
+        "sourceLine": 901
+      },
+      "symbolStatus": "repeated-symbol",
+      "status": "fund-share-price-match",
+      "ticker": "PX",
+      "fundImpliedSharePrice": 129.56,
+      "wikiFundDateBar": {
+        "open": 131.53,
+        "high": 131.7,
+        "low": 129.56,
+        "close": 129.56,
+        "adj_close": 120.85502175052,
+        "volume": 768510.0,
+        "split_ratio": 1.0
+      },
+      "wikiEntryBar": {
+        "open": 129.82,
+        "high": 129.87,
+        "low": 128.92,
+        "close": 129.05,
+        "adj_close": 120.37928802797,
+        "volume": 1223777.0,
+        "split_ratio": 1.0
+      },
+      "observedCusips": [
+        "74005P104"
+      ],
+      "settlementEntryRows": [
+        {
+          "ticker": "PX",
+          "settlementDate": "20150304",
+          "cusip": "74005P104",
+          "description": "PRAXAIR INC",
+          "previousCloseUSD": 129.05,
+          "archive": "cnsfails201503a.zip"
+        }
+      ],
+      "withTwoSourceEntryClose": true,
+      "securityTitles": [
+        "Common Stock"
+      ]
+    },
+    {
+      "cik": 895126,
+      "holding": {
+        "name": "Chesapeake Energy Corp.",
+        "sector": "Energy",
+        "shares": 5142666,
+        "valueUSD": 100641974,
+        "sourceLine": 371
+      },
+      "symbolStatus": "repeated-symbol",
+      "status": "fund-share-price-match",
+      "ticker": "CHK",
+      "fundImpliedSharePrice": 19.57,
+      "wikiFundDateBar": {
+        "open": 19.46,
+        "high": 19.99,
+        "low": 19.23,
+        "close": 19.57,
+        "adj_close": 19.36103677717989,
+        "volume": 10680488.0,
+        "split_ratio": 1.0
+      },
+      "wikiEntryBar": {
+        "open": 16.6,
+        "high": 16.739,
+        "low": 16.18,
+        "close": 16.2,
+        "adj_close": 16.105135626304097,
+        "volume": 25198278.0,
+        "split_ratio": 1.0
+      },
+      "observedCusips": [
+        "165167107"
+      ],
+      "settlementEntryRows": [
+        {
+          "ticker": "CHK",
+          "settlementDate": "20150304",
+          "cusip": "165167107",
+          "description": "CHESAPEAKE ENERGY CORP",
+          "previousCloseUSD": 16.2,
+          "archive": "cnsfails201503a.zip"
+        }
+      ],
+      "withTwoSourceEntryClose": true,
+      "securityTitles": [
+        "Common Stock"
+      ]
+    },
+    {
+      "cik": 912750,
+      "holding": {
+        "name": "Newfield Exploration Co.",
+        "sector": "Energy",
+        "shares": 1012693,
+        "valueUSD": 27464234,
+        "sourceLine": 386
+      },
+      "symbolStatus": "repeated-symbol",
+      "status": "fund-share-price-match",
+      "ticker": "NFX",
+      "fundImpliedSharePrice": 27.12,
+      "wikiFundDateBar": {
+        "open": 26.95,
+        "high": 27.65,
+        "low": 26.26,
+        "close": 27.12,
+        "adj_close": 27.12,
+        "volume": 3459778.0,
+        "split_ratio": 1.0
+      },
+      "wikiEntryBar": {
+        "open": 32.64,
+        "high": 33.55,
+        "low": 32.48,
+        "close": 32.94,
+        "adj_close": 32.94,
+        "volume": 3588325.0,
+        "split_ratio": 1.0
+      },
+      "observedCusips": [
+        "651290108"
+      ],
+      "settlementEntryRows": [
+        {
+          "ticker": "NFX",
+          "settlementDate": "20150304",
+          "cusip": "651290108",
+          "description": "NEWFIELD EXPLORATION COMPANY",
+          "previousCloseUSD": 32.94,
+          "archive": "cnsfails201503a.zip"
+        }
+      ],
+      "withTwoSourceEntryClose": true,
+      "securityTitles": [
+        "common stock"
+      ]
+    },
+    {
+      "cik": 915389,
+      "holding": {
+        "name": "Eastman Chemical Co.",
+        "sector": "Materials",
+        "shares": 747521,
+        "valueUSD": 56706943,
+        "sourceLine": 893
+      },
+      "symbolStatus": "repeated-symbol",
+      "status": "fund-share-price-match",
+      "ticker": "EMN",
+      "fundImpliedSharePrice": 75.86,
+      "wikiFundDateBar": {
+        "open": 76.6,
+        "high": 76.9,
+        "low": 75.8,
+        "close": 75.86,
+        "adj_close": 70.864586448211,
+        "volume": 1022043.0,
+        "split_ratio": 1.0
+      },
+      "wikiEntryBar": {
+        "open": 75.0,
+        "high": 75.34,
+        "low": 73.92,
+        "close": 74.32,
+        "adj_close": 69.42599610903,
+        "volume": 1393313.0,
+        "split_ratio": 1.0
+      },
+      "observedCusips": [
+        "277432100"
+      ],
+      "settlementEntryRows": [
+        {
+          "ticker": "EMN",
+          "settlementDate": "20150304",
+          "cusip": "277432100",
+          "description": "EASTMAN CHEMICAL CO",
+          "previousCloseUSD": 74.32,
+          "archive": "cnsfails201503a.zip"
+        }
+      ],
+      "withTwoSourceEntryClose": true,
+      "securityTitles": [
+        "Common Stock"
+      ]
+    },
+    {
+      "cik": 916076,
+      "holding": {
+        "name": "Martin Marietta Materials, Inc.",
+        "sector": "Materials",
+        "shares": 314300,
+        "valueUSD": 34673576,
+        "sourceLine": 910
+      },
+      "symbolStatus": "repeated-symbol",
+      "status": "fund-share-price-match",
+      "ticker": "MLM",
+      "fundImpliedSharePrice": 110.32,
+      "wikiFundDateBar": {
+        "open": 111.55,
+        "high": 112.63,
+        "low": 110.32,
+        "close": 110.32,
+        "adj_close": 107.57100808431,
+        "volume": 389418.0,
+        "split_ratio": 1.0
+      },
+      "wikiEntryBar": {
+        "open": 142.0,
+        "high": 143.85,
+        "low": 142.0,
+        "close": 143.0,
+        "adj_close": 139.8304820249,
+        "volume": 569639.0,
+        "split_ratio": 1.0
+      },
+      "observedCusips": [
+        "573284106"
+      ],
+      "settlementEntryRows": [
+        {
+          "ticker": "MLM",
+          "settlementDate": "20150304",
+          "cusip": "573284106",
+          "description": "MARTIN MARIETTA MATERIALS INC",
+          "previousCloseUSD": 143.0,
+          "archive": "cnsfails201503a.zip"
+        }
+      ],
+      "withTwoSourceEntryClose": true,
+      "securityTitles": [
+        "Common Stock"
+      ]
+    },
+    {
+      "cik": 941548,
+      "holding": {
+        "name": "Cameron International Corp.",
+        "sector": "Energy",
+        "shares": 2358502,
+        "valueUSD": 117807175,
+        "sourceLine": 353
+      },
+      "symbolStatus": "repeated-symbol",
+      "status": "fund-share-price-match",
+      "ticker": "CAM",
+      "fundImpliedSharePrice": 49.95,
+      "wikiFundDateBar": {
+        "open": 49.5,
+        "high": 50.56,
+        "low": 49.07,
+        "close": 49.95,
+        "adj_close": 49.95,
+        "volume": 1507734.0,
+        "split_ratio": 1.0
+      },
+      "wikiEntryBar": {
+        "open": 46.81,
+        "high": 47.0,
+        "low": 46.15,
+        "close": 46.23,
+        "adj_close": 46.23,
+        "volume": 2704591.0,
+        "split_ratio": 1.0
+      },
+      "observedCusips": [
+        "13342B105"
+      ],
+      "settlementEntryRows": [
+        {
+          "ticker": "CAM",
+          "settlementDate": "20150304",
+          "cusip": "13342B105",
+          "description": "CAMERON INTERNATIONAL CORPORAT",
+          "previousCloseUSD": 46.23,
+          "archive": "cnsfails201503a.zip"
+        }
+      ],
+      "withTwoSourceEntryClose": true,
+      "securityTitles": [
+        "Common Stock"
+      ]
+    },
+    {
+      "cik": 945764,
+      "holding": {
+        "name": "Denbury Resources, Inc.",
+        "sector": "Energy",
+        "shares": 5262019,
+        "valueUSD": 42780215,
+        "sourceLine": 376
+      },
+      "symbolStatus": "repeated-symbol",
+      "status": "fund-share-price-match",
+      "ticker": "DNR",
+      "fundImpliedSharePrice": 8.13,
+      "wikiFundDateBar": {
+        "open": 8.04,
+        "high": 8.29,
+        "low": 7.78,
+        "close": 8.13,
+        "adj_close": 7.86706405958261,
+        "volume": 7180860.0,
+        "split_ratio": 1.0
+      },
+      "wikiEntryBar": {
+        "open": 8.32,
+        "high": 8.69,
+        "low": 8.31,
+        "close": 8.58,
+        "adj_close": 8.361215028802805,
+        "volume": 9412308.0,
+        "split_ratio": 1.0
+      },
+      "observedCusips": [
+        "247916208"
+      ],
+      "settlementEntryRows": [
+        {
+          "ticker": "DNR",
+          "settlementDate": "20150304",
+          "cusip": "247916208",
+          "description": "DENBURY RESOURCES INC(HOLDING",
+          "previousCloseUSD": 8.58,
+          "archive": "cnsfails201503a.zip"
+        }
+      ],
+      "withTwoSourceEntryClose": true,
+      "securityTitles": [
+        "Common Stock"
+      ]
+    },
+    {
+      "cik": 949039,
+      "holding": {
+        "name": "Diamond Offshore Drilling, Inc.",
+        "sector": "Energy",
+        "shares": 817185,
+        "valueUSD": 29998861,
+        "sourceLine": 354
+      },
+      "symbolStatus": "repeated-symbol",
+      "status": "fund-share-price-match",
+      "ticker": "DO",
+      "fundImpliedSharePrice": 36.71,
+      "wikiFundDateBar": {
+        "open": 37.71,
+        "high": 37.95,
+        "low": 36.373,
+        "close": 36.71,
+        "adj_close": 36.0544297108496,
+        "volume": 1396898.0,
+        "split_ratio": 1.0
+      },
+      "wikiEntryBar": {
+        "open": 30.36,
+        "high": 30.89,
+        "low": 30.27,
+        "close": 30.33,
+        "adj_close": 29.89768741323488,
+        "volume": 1631689.0,
+        "split_ratio": 1.0
+      },
+      "observedCusips": [
+        "25271C102"
+      ],
+      "settlementEntryRows": [
+        {
+          "ticker": "DO",
+          "settlementDate": "20150304",
+          "cusip": "25271C102",
+          "description": "DIAMOND OFFSHORE DRILLING INC",
+          "previousCloseUSD": 30.33,
+          "archive": "cnsfails201503a.zip"
+        }
+      ],
+      "withTwoSourceEntryClose": true,
+      "securityTitles": []
+    },
+    {
+      "cik": 1002047,
+      "holding": {
+        "name": "NetApp, Inc.",
+        "sector": "Technology",
+        "shares": 1090971,
+        "valueUSD": 45220748,
+        "sourceLine": 1074
+      },
+      "symbolStatus": "repeated-symbol",
+      "status": "fund-share-price-match",
+      "ticker": "NTAP",
+      "fundImpliedSharePrice": 41.45,
+      "wikiFundDateBar": {
+        "open": 41.56,
+        "high": 41.81,
+        "low": 41.12,
+        "close": 41.45,
+        "adj_close": 38.776102780727,
+        "volume": 2385366.0,
+        "split_ratio": 1.0
+      },
+      "wikiEntryBar": {
+        "open": 38.36,
+        "high": 38.56,
+        "low": 37.91,
+        "close": 38.03,
+        "adj_close": 35.724474797904,
+        "volume": 2883837.0,
+        "split_ratio": 1.0
+      },
+      "observedCusips": [
+        "64110D104"
+      ],
+      "settlementEntryRows": [
+        {
+          "ticker": "NTAP",
+          "settlementDate": "20150304",
+          "cusip": "64110D104",
+          "description": "NETAPP INC COM STK (DE)",
+          "previousCloseUSD": 38.03,
+          "archive": "cnsfails201503a.zip"
+        }
+      ],
+      "withTwoSourceEntryClose": true,
+      "securityTitles": [
+        "Common Stock"
+      ]
+    },
+    {
+      "cik": 1012100,
+      "holding": {
+        "name": "Sealed Air Corp.",
+        "sector": "Materials",
+        "shares": 1066507,
+        "valueUSD": 45251892,
+        "sourceLine": 920
+      },
+      "symbolStatus": "single-filing-symbol",
+      "status": "fund-share-price-match",
+      "ticker": "SEE",
+      "fundImpliedSharePrice": 42.43,
+      "wikiFundDateBar": {
+        "open": 43.03,
+        "high": 43.07,
+        "low": 42.36,
+        "close": 42.43,
+        "adj_close": 40.987195568826,
+        "volume": 1212560.0,
+        "split_ratio": 1.0
+      },
+      "wikiEntryBar": {
+        "open": 47.26,
+        "high": 47.56,
+        "low": 46.7,
+        "close": 46.83,
+        "adj_close": 45.237576443274,
+        "volume": 2057610.0,
+        "split_ratio": 1.0
+      },
+      "observedCusips": [
+        "81211K100"
+      ],
+      "settlementEntryRows": [
+        {
+          "ticker": "SEE",
+          "settlementDate": "20150304",
+          "cusip": "81211K100",
+          "description": "SEALED AIR CORP(NEW)",
+          "previousCloseUSD": 46.83,
+          "archive": "cnsfails201503a.zip"
+        }
+      ],
+      "withTwoSourceEntryClose": true,
+      "securityTitles": [
+        "Common Stock"
+      ]
+    },
+    {
+      "cik": 1014473,
+      "holding": {
+        "name": "VeriSign, Inc.",
+        "sector": "Technology",
+        "shares": 399987,
+        "valueUSD": 22799259,
+        "sourceLine": 1012
+      },
+      "symbolStatus": "repeated-symbol",
+      "status": "fund-share-price-match",
+      "ticker": "VRSN",
+      "fundImpliedSharePrice": 57.0,
+      "wikiFundDateBar": {
+        "open": 57.72,
+        "high": 57.9,
+        "low": 56.95,
+        "close": 57.0,
+        "adj_close": 57.0,
+        "volume": 539199.0,
+        "split_ratio": 1.0
+      },
+      "wikiEntryBar": {
+        "open": 64.21,
+        "high": 64.47,
+        "low": 63.91,
+        "close": 63.96,
+        "adj_close": 63.96,
+        "volume": 883152.0,
+        "split_ratio": 1.0
+      },
+      "observedCusips": [
+        "92343E102"
+      ],
+      "settlementEntryRows": [],
+      "withTwoSourceEntryClose": false,
+      "securityTitles": [
+        "Common Stock"
+      ]
+    },
+    {
+      "cik": 1018963,
+      "holding": {
+        "name": "Allegheny Technologies, Inc.",
+        "sector": "Materials",
+        "shares": 562380,
+        "valueUSD": 19553953,
+        "sourceLine": 926
+      },
+      "symbolStatus": "repeated-symbol",
+      "status": "fund-share-price-match",
+      "ticker": "ATI",
+      "fundImpliedSharePrice": 34.770001,
+      "wikiFundDateBar": {
+        "open": 35.08,
+        "high": 35.41,
+        "low": 34.59,
+        "close": 34.77,
+        "adj_close": 33.28824034251954,
+        "volume": 515354.0,
+        "split_ratio": 1.0
+      },
+      "wikiEntryBar": {
+        "open": 33.6,
+        "high": 33.66,
+        "low": 33.09,
+        "close": 33.25,
+        "adj_close": 31.83301672098863,
+        "volume": 574407.0,
+        "split_ratio": 1.0
+      },
+      "observedCusips": [
+        "01741R102"
+      ],
+      "settlementEntryRows": [
+        {
+          "ticker": "ATI",
+          "settlementDate": "20150304",
+          "cusip": "01741R102",
+          "description": "ALLEGHENY TECHNOLOGIES INC(NEW",
+          "previousCloseUSD": 33.25,
+          "archive": "cnsfails201503a.zip"
+        }
+      ],
+      "withTwoSourceEntryClose": true,
+      "securityTitles": [
+        "Common Stock, $0.10 par value"
+      ]
+    },
+    {
+      "cik": 1021860,
+      "holding": {
+        "name": "National Oilwell Varco, Inc.",
+        "sector": "Energy",
+        "shares": 4058015,
+        "valueUSD": 265921723,
+        "sourceLine": 360
+      },
+      "symbolStatus": "repeated-symbol",
+      "status": "fund-share-price-match",
+      "ticker": "NOV",
+      "fundImpliedSharePrice": 65.53,
+      "wikiFundDateBar": {
+        "open": 65.85,
+        "high": 66.36,
+        "low": 64.9,
+        "close": 65.53,
+        "adj_close": 61.368520310343,
+        "volume": 2868121.0,
+        "split_ratio": 1.0
+      },
+      "wikiEntryBar": {
+        "open": 55.84,
+        "high": 56.165,
+        "low": 54.23,
+        "close": 54.44,
+        "adj_close": 50.982790259348,
+        "volume": 6267487.0,
+        "split_ratio": 1.0
+      },
+      "observedCusips": [
+        "637071101"
+      ],
+      "settlementEntryRows": [
+        {
+          "ticker": "NOV",
+          "settlementDate": "20150304",
+          "cusip": "637071101",
+          "description": "NATIONAL OILWELL VARCO, INC.",
+          "previousCloseUSD": 54.44,
+          "archive": "cnsfails201503a.zip"
+        }
+      ],
+      "withTwoSourceEntryClose": true,
+      "securityTitles": [
+        "Common Stock"
+      ]
+    },
+    {
+      "cik": 1038357,
+      "holding": {
+        "name": "Pioneer Natural Resources Co.",
+        "sector": "Energy",
+        "shares": 2513083,
+        "valueUSD": 374072405,
+        "sourceLine": 391
+      },
+      "symbolStatus": "repeated-symbol",
+      "status": "fund-share-price-match",
+      "ticker": "PXD",
+      "fundImpliedSharePrice": 148.85,
+      "wikiFundDateBar": {
+        "open": 148.59,
+        "high": 150.9,
+        "low": 147.02,
+        "close": 148.85,
+        "adj_close": 148.61595191921,
+        "volume": 1731113.0,
+        "split_ratio": 1.0
+      },
+      "wikiEntryBar": {
+        "open": 155.24,
+        "high": 161.5,
+        "low": 155.01,
+        "close": 159.5,
+        "adj_close": 159.24920612102,
+        "volume": 2598910.0,
+        "split_ratio": 1.0
+      },
+      "observedCusips": [
+        "723787107"
+      ],
+      "settlementEntryRows": [
+        {
+          "ticker": "PXD",
+          "settlementDate": "20150304",
+          "cusip": "723787107",
+          "description": "PIONEER NAT RES CO",
+          "previousCloseUSD": 159.5,
+          "archive": "cnsfails201503a.zip"
+        }
+      ],
+      "withTwoSourceEntryClose": true,
+      "securityTitles": [
+        "Common Stock"
+      ]
+    },
+    {
+      "cik": 1039684,
+      "holding": {
+        "name": "ONEOK, Inc.",
+        "sector": "Energy",
+        "shares": 1547579,
+        "valueUSD": 77053958,
+        "sourceLine": 389
+      },
+      "symbolStatus": "repeated-symbol",
+      "status": "fund-share-price-match",
+      "ticker": "OKE",
+      "fundImpliedSharePrice": 49.79,
+      "wikiFundDateBar": {
+        "open": 49.87,
+        "high": 50.55,
+        "low": 48.95,
+        "close": 49.79,
+        "adj_close": 41.58699337376,
+        "volume": 1944557.0,
+        "split_ratio": 1.0
+      },
+      "wikiEntryBar": {
+        "open": 44.09,
+        "high": 45.28,
+        "low": 44.05,
+        "close": 45.23,
+        "adj_close": 38.320256010923,
+        "volume": 1564732.0,
+        "split_ratio": 1.0
+      },
+      "observedCusips": [
+        "682680103"
+      ],
+      "settlementEntryRows": [
+        {
+          "ticker": "OKE",
+          "settlementDate": "20150304",
+          "cusip": "682680103",
+          "description": "ONEOK INC (NEW)",
+          "previousCloseUSD": 45.23,
+          "archive": "cnsfails201503a.zip"
+        }
+      ],
+      "withTwoSourceEntryClose": true,
+      "securityTitles": [
+        "Common Stock, par value $.0.01"
+      ]
+    },
+    {
+      "cik": 1043604,
+      "holding": {
+        "name": "Juniper Networks, Inc.",
+        "sector": "Technology",
+        "shares": 1322042,
+        "valueUSD": 29507977,
+        "sourceLine": 980
+      },
+      "symbolStatus": "repeated-symbol",
+      "status": "fund-share-price-match",
+      "ticker": "JNPR",
+      "fundImpliedSharePrice": 22.32,
+      "wikiFundDateBar": {
+        "open": 22.69,
+        "high": 22.73,
+        "low": 22.28,
+        "close": 22.32,
+        "adj_close": 21.40499904328,
+        "volume": 1884734.0,
+        "split_ratio": 1.0
+      },
+      "wikiEntryBar": {
+        "open": 23.8,
+        "high": 23.94,
+        "low": 23.636,
+        "close": 23.88,
+        "adj_close": 22.996827569964,
+        "volume": 3777133.0,
+        "split_ratio": 1.0
+      },
+      "observedCusips": [
+        "48203R104"
+      ],
+      "settlementEntryRows": [
+        {
+          "ticker": "JNPR",
+          "settlementDate": "20150304",
+          "cusip": "48203R104",
+          "description": "JUNIPER NETWORKS INC",
+          "previousCloseUSD": 23.88,
+          "archive": "cnsfails201503a.zip"
+        }
+      ],
+      "withTwoSourceEntryClose": true,
+      "securityTitles": [
+        "Common Stock"
+      ]
+    },
+    {
+      "cik": 1070412,
+      "holding": {
+        "name": "CONSOL Energy, Inc.",
+        "sector": "Energy",
+        "shares": 2740963,
+        "valueUSD": 92671959,
+        "sourceLine": 375
+      },
+      "symbolStatus": "repeated-symbol",
+      "status": "fund-share-price-match",
+      "ticker": "CNX",
+      "fundImpliedSharePrice": 33.81,
+      "wikiFundDateBar": {
+        "open": 33.96,
+        "high": 34.17,
+        "low": 33.66,
+        "close": 33.81,
+        "adj_close": 33.56978351907923,
+        "volume": 1810518.0,
+        "split_ratio": 1.0
+      },
+      "wikiEntryBar": {
+        "open": 31.57,
+        "high": 31.83,
+        "low": 31.22,
+        "close": 31.78,
+        "adj_close": 31.614943240813314,
+        "volume": 3076843.0,
+        "split_ratio": 1.0
+      },
+      "observedCusips": [
+        "20854P109"
+      ],
+      "settlementEntryRows": [
+        {
+          "ticker": "CNX",
+          "settlementDate": "20150304",
+          "cusip": "20854P109",
+          "description": "CONSOL ENERGY INC",
+          "previousCloseUSD": 31.78,
+          "archive": "cnsfails201503a.zip"
+        }
+      ],
+      "withTwoSourceEntryClose": true,
+      "securityTitles": [
+        "Common shares, $0.01 par value per share"
+      ]
+    },
+    {
+      "cik": 1087423,
+      "holding": {
+        "name": "Red Hat, Inc.",
+        "sector": "Technology",
+        "shares": 682551,
+        "valueUSD": 47191576,
+        "sourceLine": 1064
+      },
+      "symbolStatus": "repeated-symbol",
+      "status": "fund-share-price-match",
+      "ticker": "RHT",
+      "fundImpliedSharePrice": 69.14,
+      "wikiFundDateBar": {
+        "open": 69.53,
+        "high": 69.9822,
+        "low": 69.06,
+        "close": 69.14,
+        "adj_close": 69.14,
+        "volume": 1177884.0,
+        "split_ratio": 1.0
+      },
+      "wikiEntryBar": {
+        "open": 69.25,
+        "high": 69.37,
+        "low": 68.29,
+        "close": 68.5,
+        "adj_close": 68.5,
+        "volume": 787803.0,
+        "split_ratio": 1.0
+      },
+      "observedCusips": [
+        "756577102"
+      ],
+      "settlementEntryRows": [
+        {
+          "ticker": "RHT",
+          "settlementDate": "20150304",
+          "cusip": "756577102",
+          "description": "RED HAT INC",
+          "previousCloseUSD": 68.5,
+          "archive": "cnsfails201503a.zip"
+        }
+      ],
+      "withTwoSourceEntryClose": true,
+      "securityTitles": [
+        "Common Stock"
+      ]
+    },
+    {
+      "cik": 1090012,
+      "holding": {
+        "name": "Devon Energy Corp.",
+        "sector": "Energy",
+        "shares": 3299094,
+        "valueUSD": 201937544,
+        "sourceLine": 377
+      },
+      "symbolStatus": "repeated-symbol",
+      "status": "fund-share-price-match",
+      "ticker": "DVN",
+      "fundImpliedSharePrice": 61.21,
+      "wikiFundDateBar": {
+        "open": 60.38,
+        "high": 62.04,
+        "low": 59.9,
+        "close": 61.21,
+        "adj_close": 58.79387916722,
+        "volume": 3720317.0,
+        "split_ratio": 1.0
+      },
+      "wikiEntryBar": {
+        "open": 60.76,
+        "high": 61.96,
+        "low": 60.65,
+        "close": 61.25,
+        "adj_close": 58.832300261268,
+        "volume": 3615455.0,
+        "split_ratio": 1.0
+      },
+      "observedCusips": [
+        "25179M103"
+      ],
+      "settlementEntryRows": [
+        {
+          "ticker": "DVN",
+          "settlementDate": "20150304",
+          "cusip": "25179M103",
+          "description": "DEVON ENERGY CORP (NEW)",
+          "previousCloseUSD": 61.25,
+          "archive": "cnsfails201503a.zip"
+        }
+      ],
+      "withTwoSourceEntryClose": true,
+      "securityTitles": [
+        "Common Stock"
+      ]
+    },
+    {
+      "cik": 1101215,
+      "holding": {
+        "name": "Alliance Data Systems Corp.",
+        "sector": "Technology",
+        "shares": 212742,
+        "valueUSD": 60854849,
+        "sourceLine": 1019
+      },
+      "symbolStatus": "repeated-symbol",
+      "status": "fund-share-price-match",
+      "ticker": "ADS",
+      "fundImpliedSharePrice": 286.05,
+      "wikiFundDateBar": {
+        "open": 287.41,
+        "high": 290.57,
+        "low": 286.0,
+        "close": 286.05,
+        "adj_close": 283.41328900545,
+        "volume": 257315.0,
+        "split_ratio": 1.0
+      },
+      "wikiEntryBar": {
+        "open": 280.66,
+        "high": 280.94,
+        "low": 275.91,
+        "close": 279.2,
+        "adj_close": 276.62642996092,
+        "volume": 403382.0,
+        "split_ratio": 1.0
+      },
+      "observedCusips": [
+        "018581108"
+      ],
+      "settlementEntryRows": [],
+      "withTwoSourceEntryClose": false,
+      "securityTitles": [
+        "Common Stock"
+      ]
+    },
+    {
+      "cik": 1108524,
+      "holding": {
+        "name": "Salesforce.com, Inc.",
+        "sector": "Technology",
+        "shares": 2097339,
+        "valueUSD": 124393176,
+        "sourceLine": 1065
+      },
+      "symbolStatus": "repeated-symbol",
+      "status": "fund-share-price-match",
+      "ticker": "CRM",
+      "fundImpliedSharePrice": 59.31,
+      "wikiFundDateBar": {
+        "open": 59.39,
+        "high": 60.23,
+        "low": 59.22,
+        "close": 59.31,
+        "adj_close": 59.31,
+        "volume": 3240252.0,
+        "split_ratio": 1.0
+      },
+      "wikiEntryBar": {
+        "open": 68.06,
+        "high": 68.379,
+        "low": 66.71,
+        "close": 66.95,
+        "adj_close": 66.95,
+        "volume": 4944592.0,
+        "split_ratio": 1.0
+      },
+      "observedCusips": [
+        "79466L302"
+      ],
+      "settlementEntryRows": [],
+      "withTwoSourceEntryClose": false,
+      "securityTitles": [
+        "Common Stock"
+      ]
+    },
+    {
+      "cik": 1108827,
+      "holding": {
+        "name": "QEP Resources, Inc.",
+        "sector": "Energy",
+        "shares": 1209201,
+        "valueUSD": 24450044,
+        "sourceLine": 392
+      },
+      "symbolStatus": "repeated-symbol",
+      "status": "fund-share-price-match",
+      "ticker": "QEP",
+      "fundImpliedSharePrice": 20.22,
+      "wikiFundDateBar": {
+        "open": 19.5,
+        "high": 20.49,
+        "low": 19.17,
+        "close": 20.22,
+        "adj_close": 20.12543912398175,
+        "volume": 3584550.0,
+        "split_ratio": 1.0
+      },
+      "wikiEntryBar": {
+        "open": 21.69,
+        "high": 21.9,
+        "low": 21.38,
+        "close": 21.43,
+        "adj_close": 21.34844166177328,
+        "volume": 2426826.0,
+        "split_ratio": 1.0
+      },
+      "observedCusips": [
+        "74733V100"
+      ],
+      "settlementEntryRows": [],
+      "withTwoSourceEntryClose": false,
+      "securityTitles": [
+        "Common Stock"
+      ]
+    },
+    {
+      "cik": 1110783,
+      "holding": {
+        "name": "Monsanto Co.",
+        "sector": "Materials",
+        "shares": 2401829,
+        "valueUSD": 286946511,
+        "sourceLine": 899
+      },
+      "symbolStatus": "repeated-symbol",
+      "status": "fund-share-price-match",
+      "ticker": "MON",
+      "fundImpliedSharePrice": 119.47,
+      "wikiFundDateBar": {
+        "open": 121.2,
+        "high": 121.42,
+        "low": 119.4,
+        "close": 119.47,
+        "adj_close": 112.44990578275,
+        "volume": 2217112.0,
+        "split_ratio": 1.0
+      },
+      "wikiEntryBar": {
+        "open": 121.09,
+        "high": 121.64,
+        "low": 119.81,
+        "close": 120.2,
+        "adj_close": 113.60998350011,
+        "volume": 2329305.0,
+        "split_ratio": 1.0
+      },
+      "observedCusips": [
+        "61166W101"
+      ],
+      "settlementEntryRows": [
+        {
+          "ticker": "MON",
+          "settlementDate": "20150304",
+          "cusip": "61166W101",
+          "description": "MONSANTO;COM STK USD0.01",
+          "previousCloseUSD": 120.2,
+          "archive": "cnsfails201503a.zip"
+        }
+      ],
+      "withTwoSourceEntryClose": true,
+      "securityTitles": [
+        "Common Stock"
+      ]
+    },
+    {
+      "cik": 1135152,
+      "holding": {
+        "name": "FMC Technologies, Inc.",
+        "sector": "Energy",
+        "shares": 3131143,
+        "valueUSD": 146662738,
+        "sourceLine": 356
+      },
+      "symbolStatus": "repeated-symbol",
+      "status": "fund-share-price-match",
+      "ticker": "FTI",
+      "fundImpliedSharePrice": 46.84,
+      "wikiFundDateBar": {
+        "open": 47.15,
+        "high": 47.62,
+        "low": 46.5,
+        "close": 46.84,
+        "adj_close": 46.611340593316,
+        "volume": 1620150.0,
+        "split_ratio": 1.0
+      },
+      "wikiEntryBar": {
+        "open": 39.78,
+        "high": 40.06,
+        "low": 39.42,
+        "close": 39.62,
+        "adj_close": 39.426586556515,
+        "volume": 3796129.0,
+        "split_ratio": 1.0
+      },
+      "observedCusips": [
+        "30249U101"
+      ],
+      "settlementEntryRows": [
+        {
+          "ticker": "FTI",
+          "settlementDate": "20150304",
+          "cusip": "30249U101",
+          "description": "FMC TECHNOLOGIES INC",
+          "previousCloseUSD": 39.62,
+          "archive": "cnsfails201503a.zip"
+        }
+      ],
+      "withTwoSourceEntryClose": true,
+      "securityTitles": [
+        "Common Stock"
+      ]
+    },
+    {
+      "cik": 1136893,
+      "holding": {
+        "name": "Fidelity National Information Services, Inc.",
+        "sector": "Technology",
+        "shares": 1036426,
+        "valueUSD": 64465697,
+        "sourceLine": 1023
+      },
+      "symbolStatus": "repeated-symbol",
+      "status": "fund-share-price-match",
+      "ticker": "FIS",
+      "fundImpliedSharePrice": 62.2,
+      "wikiFundDateBar": {
+        "open": 63.41,
+        "high": 63.46,
+        "low": 62.18,
+        "close": 62.2,
+        "adj_close": 59.723386279986,
+        "volume": 661893.0,
+        "split_ratio": 1.0
+      },
+      "wikiEntryBar": {
+        "open": 67.9,
+        "high": 67.99,
+        "low": 67.28,
+        "close": 67.61,
+        "adj_close": 64.917976630062,
+        "volume": 948414.0,
+        "split_ratio": 1.0
+      },
+      "observedCusips": [
+        "31620M106"
+      ],
+      "settlementEntryRows": [
+        {
+          "ticker": "FIS",
+          "settlementDate": "20150304",
+          "cusip": "31620M106",
+          "description": "FIDELITY NATIONAL INFORMATION",
+          "previousCloseUSD": 67.61,
+          "archive": "cnsfails201503a.zip"
+        }
+      ],
+      "withTwoSourceEntryClose": true,
+      "securityTitles": [
+        "Common Stock"
+      ]
+    },
+    {
+      "cik": 1137789,
+      "holding": {
+        "name": "Seagate Technology PLC",
+        "sector": "Technology",
+        "shares": 1089368,
+        "valueUSD": 72442972,
+        "sourceLine": 1076
+      },
+      "symbolStatus": "repeated-symbol",
+      "status": "fund-share-price-match",
+      "ticker": "STX",
+      "fundImpliedSharePrice": 66.5,
+      "wikiFundDateBar": {
+        "open": 67.57,
+        "high": 67.75,
+        "low": 66.38,
+        "close": 66.5,
+        "adj_close": 55.609645367629,
+        "volume": 1756742.0,
+        "split_ratio": 1.0
+      },
+      "wikiEntryBar": {
+        "open": 60.3,
+        "high": 60.4934,
+        "low": 57.81,
+        "close": 58.82,
+        "adj_close": 49.630487860013,
+        "volume": 6556271.0,
+        "split_ratio": 1.0
+      },
+      "observedCusips": [
+        "G7945M107"
+      ],
+      "settlementEntryRows": [
+        {
+          "ticker": "STX",
+          "settlementDate": "20150304",
+          "cusip": "G7945M107",
+          "description": "SEAGATE TECH PLC (IRL)",
+          "previousCloseUSD": 58.82,
+          "archive": "cnsfails201503a.zip"
+        }
+      ],
+      "withTwoSourceEntryClose": true,
+      "securityTitles": [
+        "Ordinary Shares"
+      ]
+    },
+    {
+      "cik": 1159297,
+      "holding": {
+        "name": "MeadWestvaco Corp.",
+        "sector": "Materials",
+        "shares": 845122,
+        "valueUSD": 37514966,
+        "sourceLine": 918
+      },
+      "symbolStatus": "repeated-symbol",
+      "status": "fund-share-price-match",
+      "ticker": "MWV",
+      "fundImpliedSharePrice": 44.39,
+      "wikiFundDateBar": {
+        "open": 45.14,
+        "high": 45.19,
+        "low": 44.38,
+        "close": 44.39,
+        "adj_close": 43.94322699623529,
+        "volume": 705649.0,
+        "split_ratio": 1.0
+      },
+      "wikiEntryBar": {
+        "open": 52.66,
+        "high": 52.95,
+        "low": 51.8,
+        "close": 51.87,
+        "adj_close": 51.60118781094527,
+        "volume": 1205645.0,
+        "split_ratio": 1.0
+      },
+      "observedCusips": [
+        "583334107"
+      ],
+      "settlementEntryRows": [
+        {
+          "ticker": "MWV",
+          "settlementDate": "20150304",
+          "cusip": "583334107",
+          "description": "MEADWESTVACO CORP",
+          "previousCloseUSD": 51.87,
+          "archive": "cnsfails201503a.zip"
+        }
+      ],
+      "withTwoSourceEntryClose": true,
+      "securityTitles": [
+        "Common Stock"
+      ]
+    },
+    {
+      "cik": 1163165,
+      "holding": {
+        "name": "ConocoPhillips",
+        "sector": "Energy",
+        "shares": 6776570,
+        "valueUSD": 467989924,
+        "sourceLine": 374
+      },
+      "symbolStatus": "repeated-symbol",
+      "status": "fund-share-price-match",
+      "ticker": "COP",
+      "fundImpliedSharePrice": 69.06,
+      "wikiFundDateBar": {
+        "open": 69.34,
+        "high": 69.75,
+        "low": 68.7,
+        "close": 69.06,
+        "adj_close": 62.698181832264,
+        "volume": 5923617.0,
+        "split_ratio": 1.0
+      },
+      "wikiEntryBar": {
+        "open": 64.36,
+        "high": 65.27,
+        "low": 64.27,
+        "close": 64.78,
+        "adj_close": 59.443453950935,
+        "volume": 5424574.0,
+        "split_ratio": 1.0
+      },
+      "observedCusips": [
+        "20825C104"
+      ],
+      "settlementEntryRows": [
+        {
+          "ticker": "COP",
+          "settlementDate": "20150304",
+          "cusip": "20825C104",
+          "description": "CONOCOPHILLIPS;COM USD0.01",
+          "previousCloseUSD": 64.78,
+          "archive": "cnsfails201503a.zip"
+        }
+      ],
+      "withTwoSourceEntryClose": true,
+      "securityTitles": [
+        "Common Stock"
+      ]
+    },
+    {
+      "cik": 1163739,
+      "holding": {
+        "name": "Nabors Industries, Ltd.",
+        "sector": "Energy",
+        "shares": 3963526,
+        "valueUSD": 51446568,
+        "sourceLine": 359
+      },
+      "symbolStatus": "repeated-symbol",
+      "status": "fund-share-price-match",
+      "ticker": "NBR",
+      "fundImpliedSharePrice": 12.98,
+      "wikiFundDateBar": {
+        "open": 12.69,
+        "high": 13.235,
+        "low": 12.35,
+        "close": 12.98,
+        "adj_close": 12.369008731163182,
+        "volume": 10042292.0,
+        "split_ratio": 1.0
+      },
+      "wikiEntryBar": {
+        "open": 12.25,
+        "high": 13.09,
+        "low": 12.25,
+        "close": 12.61,
+        "adj_close": 12.016425277347283,
+        "volume": 11576453.0,
+        "split_ratio": 1.0
+      },
+      "observedCusips": [
+        "G6359F103"
+      ],
+      "settlementEntryRows": [
+        {
+          "ticker": "NBR",
+          "settlementDate": "20150304",
+          "cusip": "G6359F103",
+          "description": "NABORS INDS LTD (NEW) BERMUDA",
+          "previousCloseUSD": 12.61,
+          "archive": "cnsfails201503a.zip"
+        }
+      ],
+      "withTwoSourceEntryClose": true,
+      "securityTitles": [
+        "Common Stock"
+      ]
+    },
+    {
+      "cik": 1164727,
+      "holding": {
+        "name": "Newmont Mining Corp.",
+        "sector": "Materials",
+        "shares": 2518417,
+        "valueUSD": 47598081,
+        "sourceLine": 928
+      },
+      "symbolStatus": "repeated-symbol",
+      "status": "fund-share-price-match",
+      "ticker": "NEM",
+      "fundImpliedSharePrice": 18.9,
+      "wikiFundDateBar": {
+        "open": 19.16,
+        "high": 19.23,
+        "low": 18.8,
+        "close": 18.9,
+        "adj_close": 18.641915240825,
+        "volume": 6613304.0,
+        "split_ratio": 1.0
+      },
+      "wikiEntryBar": {
+        "open": 25.93,
+        "high": 26.335,
+        "low": 25.52,
+        "close": 25.62,
+        "adj_close": 25.270151770897,
+        "volume": 7914920.0,
+        "split_ratio": 1.0
+      },
+      "observedCusips": [
+        "651639106"
+      ],
+      "settlementEntryRows": [],
+      "withTwoSourceEntryClose": false,
+      "securityTitles": [
+        "Common Stock, $1.60 par value"
+      ]
+    },
+    {
+      "cik": 1168054,
+      "holding": {
+        "name": "Cimarex Energy Co.",
+        "sector": "Energy",
+        "shares": 647355,
+        "valueUSD": 68619630,
+        "sourceLine": 373
+      },
+      "symbolStatus": "repeated-symbol",
+      "status": "fund-share-price-match",
+      "ticker": "XEC",
+      "fundImpliedSharePrice": 106.0,
+      "wikiFundDateBar": {
+        "open": 106.12,
+        "high": 107.24,
+        "low": 104.13,
+        "close": 106.0,
+        "adj_close": 104.62696614685,
+        "volume": 1031294.0,
+        "split_ratio": 1.0
+      },
+      "wikiEntryBar": {
+        "open": 110.0,
+        "high": 111.81,
+        "low": 109.68,
+        "close": 110.69,
+        "adj_close": 109.41997226456,
+        "volume": 841102.0,
+        "split_ratio": 1.0
+      },
+      "observedCusips": [
+        "171798101"
+      ],
+      "settlementEntryRows": [
+        {
+          "ticker": "XEC",
+          "settlementDate": "20150304",
+          "cusip": "171798101",
+          "description": "CIMAREX ENERGY CO",
+          "previousCloseUSD": 110.69,
+          "archive": "cnsfails201503a.zip"
+        }
+      ],
+      "withTwoSourceEntryClose": true,
+      "securityTitles": [
+        "Common Stock"
+      ]
+    },
+    {
+      "cik": 1282266,
+      "holding": {
+        "name": "Windstream Holdings, Inc.",
+        "sector": "Technology",
+        "shares": 2224592,
+        "valueUSD": 18330638,
+        "sourceLine": 993
+      },
+      "symbolStatus": "single-filing-symbol",
+      "status": "fund-share-price-match",
+      "ticker": "WIN",
+      "fundImpliedSharePrice": 8.24,
+      "wikiFundDateBar": {
+        "open": 8.27,
+        "high": 8.35,
+        "low": 8.22,
+        "close": 8.24,
+        "adj_close": 10.110475124020525,
+        "volume": 7108324.0,
+        "split_ratio": 1.0
+      },
+      "wikiEntryBar": {
+        "open": 7.82,
+        "high": 7.865,
+        "low": 7.75,
+        "close": 7.77,
+        "adj_close": 9.533785402140714,
+        "volume": 6864231.0,
+        "split_ratio": 1.0
+      },
+      "observedCusips": [
+        "97382A101"
+      ],
+      "settlementEntryRows": [
+        {
+          "ticker": "WIN",
+          "settlementDate": "20150304",
+          "cusip": "97382A101",
+          "description": "WINDSTREAM HOLDINGS ,INC",
+          "previousCloseUSD": 7.77,
+          "archive": "cnsfails201503a.zip"
+        }
+      ],
+      "withTwoSourceEntryClose": true,
+      "securityTitles": [
+        "Common Stock"
+      ]
+    },
+    {
+      "cik": 1288776,
+      "holding": {
+        "name": "Google, Inc. (Class A)",
+        "sector": "Technology",
+        "shares": 948812,
+        "valueUSD": 503496576,
+        "sourceLine": 1010
+      },
+      "symbolStatus": "repeated-symbol",
+      "status": "fund-price-mismatch",
+      "independenceExclusion": {
+        "successorCik": 1652044,
+        "effectiveAt": "2015-10-02",
+        "sharesPerShare": 1,
+        "source": "https://www.sec.gov/Archives/edgar/data/1652044/000119312515336577/d82837d8k12b.htm"
+      },
+      "ticker": "GOOG",
+      "fundImpliedSharePrice": 530.66,
+      "wikiFundDateBar": {
+        "open": 531.25,
+        "high": 532.6,
+        "low": 525.8,
+        "close": 526.4,
+        "adj_close": 526.4,
+        "volume": 1371819.0,
+        "split_ratio": 1.0
+      },
+      "wikiEntryBar": {
+        "open": 570.45,
+        "high": 575.39,
+        "low": 566.52,
+        "close": 573.64,
+        "adj_close": 573.64,
+        "volume": 1700084.0,
+        "split_ratio": 1.0
+      },
+      "observedCusips": [
+        "38259P706"
+      ],
+      "settlementEntryRows": [
+        {
+          "ticker": "GOOG",
+          "settlementDate": "20150304",
+          "cusip": "38259P706",
+          "description": "GOOGLE INC CLASS C",
+          "previousCloseUSD": 573.64,
+          "archive": "cnsfails201503a.zip"
+        }
+      ],
+      "withTwoSourceEntryClose": true,
+      "securityTitles": [
+        "Class A Common Stock",
+        "Class C Capital Stock"
+      ]
+    },
+    {
+      "cik": 1324404,
+      "holding": {
+        "name": "CF Industries Holdings, Inc.",
+        "sector": "Materials",
+        "shares": 249716,
+        "valueUSD": 68057599,
+        "sourceLine": 891
+      },
+      "symbolStatus": "symbol-pending",
+      "status": "single-symbol-unavailable"
+    },
+    {
+      "cik": 1326801,
+      "holding": {
+        "name": "Facebook, Inc. (Class A)",
+        "sector": "Technology",
+        "shares": 6960143,
+        "valueUSD": 543030357,
+        "sourceLine": 1009
+      },
+      "symbolStatus": "repeated-symbol",
+      "status": "fund-share-price-match",
+      "ticker": "FB",
+      "fundImpliedSharePrice": 78.02,
+      "wikiFundDateBar": {
+        "open": 79.54,
+        "high": 79.8,
+        "low": 77.86,
+        "close": 78.02,
+        "adj_close": 78.02,
+        "volume": 20040439.0,
+        "split_ratio": 1.0
+      },
+      "wikiEntryBar": {
+        "open": 79.61,
+        "high": 79.7,
+        "low": 78.52,
+        "close": 79.6,
+        "adj_close": 79.6,
+        "volume": 18634973.0,
+        "split_ratio": 1.0
+      },
+      "observedCusips": [
+        "30303M102"
+      ],
+      "settlementEntryRows": [
+        {
+          "ticker": "FB",
+          "settlementDate": "20150304",
+          "cusip": "30303M102",
+          "description": "FACEBOOK INC CL A COM STK (DE)",
+          "previousCloseUSD": 79.6,
+          "archive": "cnsfails201503a.zip"
+        }
+      ],
+      "withTwoSourceEntryClose": true,
+      "securityTitles": [
+        "Class A Common Stock"
+      ]
+    },
+    {
+      "cik": 1341439,
+      "holding": {
+        "name": "Oracle Corp.",
+        "sector": "Technology",
+        "shares": 10828393,
+        "valueUSD": 486952833,
+        "sourceLine": 1063
+      },
+      "symbolStatus": "repeated-symbol",
+      "status": "fund-share-price-match",
+      "ticker": "ORCL",
+      "fundImpliedSharePrice": 44.97,
+      "wikiFundDateBar": {
+        "open": 45.45,
+        "high": 45.5599,
+        "low": 44.97,
+        "close": 44.97,
+        "adj_close": 42.981351237782,
+        "volume": 13273705.0,
+        "split_ratio": 1.0
+      },
+      "wikiEntryBar": {
+        "open": 43.83,
+        "high": 43.88,
+        "low": 43.17,
+        "close": 43.38,
+        "adj_close": 41.575804552191,
+        "volume": 10058739.0,
+        "split_ratio": 1.0
+      },
+      "observedCusips": [
+        "68389X105"
+      ],
+      "settlementEntryRows": [
+        {
+          "ticker": "ORCL",
+          "settlementDate": "20150304",
+          "cusip": "68389X105",
+          "description": "ORACLE CORPORATION",
+          "previousCloseUSD": 43.38,
+          "archive": "cnsfails201503a.zip"
+        }
+      ],
+      "withTwoSourceEntryClose": true,
+      "securityTitles": [
+        "Common Stock"
+      ]
+    },
+    {
+      "cik": 1373835,
+      "holding": {
+        "name": "Spectra Energy Corp.",
+        "sector": "Energy",
+        "shares": 6692675,
+        "valueUSD": 242944103,
+        "sourceLine": 395
+      },
+      "symbolStatus": "repeated-symbol",
+      "status": "fund-share-price-match",
+      "ticker": "SE",
+      "fundImpliedSharePrice": 36.3,
+      "wikiFundDateBar": {
+        "open": 36.65,
+        "high": 36.83,
+        "low": 36.25,
+        "close": 36.3,
+        "adj_close": 32.67772226536547,
+        "volume": 2732711.0,
+        "split_ratio": 1.0
+      },
+      "wikiEntryBar": {
+        "open": 35.25,
+        "high": 35.5,
+        "low": 35.055,
+        "close": 35.32,
+        "adj_close": 32.12403487178027,
+        "volume": 3522759.0,
+        "split_ratio": 1.0
+      },
+      "observedCusips": [
+        "847560109"
+      ],
+      "settlementEntryRows": [
+        {
+          "ticker": "SE",
+          "settlementDate": "20150304",
+          "cusip": "847560109",
+          "description": "SPECTRA ENERGY CORP COM",
+          "previousCloseUSD": 35.32,
+          "archive": "cnsfails201503a.zip"
+        }
+      ],
+      "withTwoSourceEntryClose": true,
+      "securityTitles": [
+        "Common Stock"
+      ]
+    },
+    {
+      "cik": 1385157,
+      "holding": {
+        "name": "TE Connectivity, Ltd.",
+        "sector": "Technology",
+        "shares": 1352939,
+        "valueUSD": 85573392,
+        "sourceLine": 1002
+      },
+      "symbolStatus": "repeated-symbol",
+      "status": "fund-share-price-match",
+      "ticker": "TEL",
+      "fundImpliedSharePrice": 63.25,
+      "wikiFundDateBar": {
+        "open": 64.43,
+        "high": 64.55,
+        "low": 63.25,
+        "close": 63.25,
+        "adj_close": 59.689615102499,
+        "volume": 1320256.0,
+        "split_ratio": 1.0
+      },
+      "wikiEntryBar": {
+        "open": 72.62,
+        "high": 73.09,
+        "low": 72.25,
+        "close": 73.04,
+        "adj_close": 69.205542654316,
+        "volume": 1675565.0,
+        "split_ratio": 1.0
+      },
+      "observedCusips": [
+        "H84989104"
+      ],
+      "settlementEntryRows": [
+        {
+          "ticker": "TEL",
+          "settlementDate": "20150304",
+          "cusip": "H84989104",
+          "description": "TE CONNECTIVITY LTD",
+          "previousCloseUSD": 73.04,
+          "archive": "cnsfails201503a.zip"
+        }
+      ],
+      "withTwoSourceEntryClose": true,
+      "securityTitles": [
+        "Common Shares"
+      ]
+    },
+    {
+      "cik": 1396009,
+      "holding": {
+        "name": "Vulcan Materials Co.",
+        "sector": "Materials",
+        "shares": 665580,
+        "valueUSD": 43748573,
+        "sourceLine": 911
+      },
+      "symbolStatus": "repeated-symbol",
+      "status": "fund-share-price-match",
+      "ticker": "VMC",
+      "fundImpliedSharePrice": 65.729999,
+      "wikiFundDateBar": {
+        "open": 66.52,
+        "high": 67.42,
+        "low": 65.64,
+        "close": 65.73,
+        "adj_close": 64.451967186208,
+        "volume": 680703.0,
+        "split_ratio": 1.0
+      },
+      "wikiEntryBar": {
+        "open": 84.1,
+        "high": 84.8,
+        "low": 83.45,
+        "close": 84.77,
+        "adj_close": 83.222660010208,
+        "volume": 1344692.0,
+        "split_ratio": 1.0
+      },
+      "observedCusips": [
+        "929160109"
+      ],
+      "settlementEntryRows": [
+        {
+          "ticker": "VMC",
+          "settlementDate": "20150304",
+          "cusip": "929160109",
+          "description": "VULCAN MATERIALS COMPANY (HOLD",
+          "previousCloseUSD": 84.77,
+          "archive": "cnsfails201503a.zip"
+        }
+      ],
+      "withTwoSourceEntryClose": true,
+      "securityTitles": [
+        "Common Stock",
+        "Common Stock (Restricted Stock Units)"
+      ]
+    },
+    {
+      "cik": 1441634,
+      "holding": {
+        "name": "Avago Technologies, Ltd.",
+        "sector": "Technology",
+        "shares": 841396,
+        "valueUSD": 84636024,
+        "sourceLine": 1040
+      },
+      "symbolStatus": "repeated-symbol",
+      "status": "fund-share-price-match",
+      "ticker": "AVGO",
+      "fundImpliedSharePrice": 100.59,
+      "wikiFundDateBar": {
+        "open": 101.1,
+        "high": 103.03,
+        "low": 100.43,
+        "close": 100.59,
+        "adj_close": 96.642307320684,
+        "volume": 1522579.0,
+        "split_ratio": 1.0
+      },
+      "wikiEntryBar": {
+        "open": 128.24,
+        "high": 128.94,
+        "low": 127.57,
+        "close": 128.22,
+        "adj_close": 123.18795749735,
+        "volume": 1869031.0,
+        "split_ratio": 1.0
+      },
+      "observedCusips": [
+        "Y0486S104"
+      ],
+      "settlementEntryRows": [],
+      "withTwoSourceEntryClose": false,
+      "securityTitles": [
+        "Ordinary Shares"
+      ]
+    },
+    {
+      "cik": 1451505,
+      "holding": {
+        "name": "Transocean, Ltd.",
+        "sector": "Energy",
+        "shares": 2526594,
+        "valueUSD": 46312468,
+        "sourceLine": 363
+      },
+      "symbolStatus": "single-filing-symbol",
+      "status": "fund-share-price-match",
+      "ticker": "RIG",
+      "fundImpliedSharePrice": 18.33,
+      "wikiFundDateBar": {
+        "open": 18.42,
+        "high": 18.65,
+        "low": 18.2,
+        "close": 18.33,
+        "adj_close": 17.249203264444212,
+        "volume": 10590096.0,
+        "split_ratio": 1.0
+      },
+      "wikiEntryBar": {
+        "open": 16.15,
+        "high": 16.98,
+        "low": 16.06,
+        "close": 16.51,
+        "adj_close": 16.192619304660056,
+        "volume": 10366005.0,
+        "split_ratio": 1.0
+      },
+      "observedCusips": [
+        "H8817H100"
+      ],
+      "settlementEntryRows": [
+        {
+          "ticker": "RIG",
+          "settlementDate": "20150304",
+          "cusip": "H8817H100",
+          "description": "TRANSOCEAN LTD (SWITZERLAND)",
+          "previousCloseUSD": 16.51,
+          "archive": "cnsfails201503a.zip"
+        }
+      ],
+      "withTwoSourceEntryClose": true,
+      "securityTitles": []
+    },
+    {
+      "cik": 1458891,
+      "holding": {
+        "name": "Noble Corp.",
+        "sector": "Energy",
+        "shares": 1884233,
+        "valueUSD": 31221741,
+        "sourceLine": 361
+      },
+      "symbolStatus": "repeated-symbol",
+      "status": "fund-share-price-match",
+      "ticker": "NE",
+      "fundImpliedSharePrice": 16.57,
+      "wikiFundDateBar": {
+        "open": 16.91,
+        "high": 16.91,
+        "low": 16.52,
+        "close": 16.57,
+        "adj_close": 14.904862251831092,
+        "volume": 7784867.0,
+        "split_ratio": 1.0
+      },
+      "wikiEntryBar": {
+        "open": 15.62,
+        "high": 16.46,
+        "low": 15.57,
+        "close": 16.27,
+        "adj_close": 14.936720888457032,
+        "volume": 8237748.0,
+        "split_ratio": 1.0
+      },
+      "observedCusips": [
+        "G65431101"
+      ],
+      "settlementEntryRows": [
+        {
+          "ticker": "NE",
+          "settlementDate": "20150304",
+          "cusip": "G65431101",
+          "description": "NOBLE CORP PLC ORD SHS (UK)",
+          "previousCloseUSD": 16.27,
+          "archive": "cnsfails201503a.zip"
+        }
+      ],
+      "withTwoSourceEntryClose": true,
+      "securityTitles": [
+        "Shares"
+      ]
+    },
+    {
+      "cik": 1489393,
+      "holding": {
+        "name": "LyondellBasell Industries NV (Class A)",
+        "sector": "Materials",
+        "shares": 2061880,
+        "valueUSD": 163692653,
+        "sourceLine": 898
+      },
+      "symbolStatus": "repeated-symbol",
+      "status": "fund-share-price-match",
+      "ticker": "LYB",
+      "fundImpliedSharePrice": 79.39,
+      "wikiFundDateBar": {
+        "open": 80.13,
+        "high": 80.58,
+        "low": 78.95,
+        "close": 79.39,
+        "adj_close": 71.453157271704,
+        "volume": 3304905.0,
+        "split_ratio": 1.0
+      },
+      "wikiEntryBar": {
+        "open": 85.64,
+        "high": 86.83,
+        "low": 85.4,
+        "close": 86.49,
+        "adj_close": 78.471480980368,
+        "volume": 3095069.0,
+        "split_ratio": 1.0
+      },
+      "observedCusips": [
+        "N53745100"
+      ],
+      "settlementEntryRows": [
+        {
+          "ticker": "LYB",
+          "settlementDate": "20150304",
+          "cusip": "N53745100",
+          "description": "LYONDELLBASELL IND NV ORD SHS",
+          "previousCloseUSD": 86.49,
+          "archive": "cnsfails201503a.zip"
+        }
+      ],
+      "withTwoSourceEntryClose": true,
+      "securityTitles": [
+        "Class A ordinary shares"
+      ]
+    },
+    {
+      "cik": 1506307,
+      "holding": {
+        "name": "Kinder Morgan, Inc.",
+        "sector": "Energy",
+        "shares": 12631550,
+        "valueUSD": 534440881,
+        "sourceLine": 382
+      },
+      "symbolStatus": "repeated-symbol",
+      "status": "fund-share-price-match",
+      "ticker": "KMI",
+      "fundImpliedSharePrice": 42.31,
+      "wikiFundDateBar": {
+        "open": 42.64,
+        "high": 42.88,
+        "low": 42.21,
+        "close": 42.31,
+        "adj_close": 38.032926493487,
+        "volume": 8255656.0,
+        "split_ratio": 1.0
+      },
+      "wikiEntryBar": {
+        "open": 40.95,
+        "high": 41.2,
+        "low": 40.525,
+        "close": 41.09,
+        "adj_close": 37.344540809432,
+        "volume": 7825867.0,
+        "split_ratio": 1.0
+      },
+      "observedCusips": [
+        "49456B101"
+      ],
+      "settlementEntryRows": [
+        {
+          "ticker": "KMI",
+          "settlementDate": "20150304",
+          "cusip": "49456B101",
+          "description": "KINDER MORGAN INC (DE)",
+          "previousCloseUSD": 41.09,
+          "archive": "cnsfails201503a.zip"
+        }
+      ],
+      "withTwoSourceEntryClose": true,
+      "securityTitles": [
+        "Class P Common Stock"
+      ]
+    }
+  ],
+  "scoredIssuers": 0
+}

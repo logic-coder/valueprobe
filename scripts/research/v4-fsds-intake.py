@@ -1,0 +1,650 @@
+"""Read staged SEC statement Parquet files and verify extracts against original filings."""
+
+import argparse
+import gzip
+import hashlib
+import json
+import re
+import unicodedata
+from datetime import date, datetime
+from decimal import Decimal
+from pathlib import Path
+
+import duckdb
+
+
+ROOT = Path(__file__).resolve().parent
+EVIDENCE = ROOT / "v4-evidence"
+CAPEX_TAG = "PaymentsToAcquirePropertyPlantAndEquipment"
+CFO_TAG = "NetCashProvidedByUsedInOperatingActivities"
+CFO_CONTINUING_TAG = "NetCashProvidedByUsedInOperatingActivitiesContinuingOperations"
+CAPEX_ALT_TAG = "PaymentsToAcquireProductiveAssets"
+RELEASE = "10990903244941e14a354db9882057f32968a2a7"
+
+
+def read_json(path):
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def file_hash(path):
+    with path.open("rb") as stream:
+        return hashlib.file_digest(stream, "sha256").hexdigest()
+
+
+def normalized_issuer(name):
+    value = unicodedata.normalize("NFKD", name).casefold()
+    value = re.sub(r"\s*\(class\s+[^)]+\)\s*$", "", value)
+    value = re.sub(r"\s*/[a-z]{2,5}/?\s*$", "", value)
+    value = re.sub(r"\b(corporation|corp|company|co|incorporated|inc|limited|ltd|plc)\b", "", value)
+    return re.sub(r"[^a-z0-9]", "", value)
+
+
+def official_index(cik, accession):
+    if not re.fullmatch(r"[0-9]{10}-[0-9]{2}-[0-9]{6}", accession):
+        raise ValueError(f"Invalid SEC accession: {accession}")
+    return f"https://www.sec.gov/Archives/edgar/data/{cik}/{accession.replace('-', '')}/{accession}-index.htm"
+
+
+def history_leads(connection, submission_paths, names, decision_at):
+    rows = connection.execute(
+        """
+        select cik, name, adsh, form, period, filed, accepted
+        from read_parquet(?)
+        where form in ('10-K', '10-Q', '20-F', '40-F')
+          and try_cast(cik as bigint) > 0
+          and filed < ?
+          and try_cast(accepted as timestamp) < try_cast(? as timestamp)
+        """,
+        [[str(path) for path in submission_paths], decision_at.replace("-", ""), decision_at],
+    ).fetchall()
+    states = {}
+    for cik_raw, name, accession, form, period, filed, accepted in rows:
+        if not name:
+            continue
+        cik = int(cik_raw)
+        by_issuer = states.setdefault(normalized_issuer(name), {})
+        previous = by_issuer.get(cik)
+        if not previous or (accepted, accession) > (previous["acceptedAsIndexed"], previous["accession"]):
+            by_issuer[cik] = {
+                "cik": cik, "filedName": name, "accession": accession, "form": form,
+                "period": period, "filed": filed, "acceptedAsIndexed": accepted,
+                "filingIndex": official_index(cik, accession),
+            }
+    return [{"securityName": name, "matches": sorted(states.get(normalized_issuer(name), {}).values(), key=lambda item: item["cik"])}
+            for name in names]
+
+
+def verify_facts(connection, path, accession, period, expected):
+    rows = connection.execute(
+        """
+        select tag, value from read_parquet(?)
+        where adsh = ? and ddate = ? and qtrs = '4' and uom = 'USD'
+          and coalesce(coreg, '') = '' and coalesce(segments, '') = ''
+          and tag in (select unnest(?))
+        """,
+        [str(path), accession, period, list(expected)],
+    ).fetchall()
+    facts = dict(rows)
+    if len(facts) != len(rows) or set(facts) != set(expected):
+        raise ValueError(f"Incomplete or duplicate consolidated facts for {accession}")
+    for tag, amount in expected.items():
+        if Decimal(facts[tag]) != amount:
+            raise ValueError(f"{accession} {tag} disagrees with the source filing")
+    return expected
+
+
+def write_or_check(output, result, check):
+    content = json.dumps(result, ensure_ascii=False, indent=2) + "\n"
+    if check:
+        if output.read_text(encoding="utf-8") != content:
+            raise ValueError(f"FSDS intake differs from {output.name}")
+    else:
+        output.write_text(content, encoding="utf-8", newline="\n")
+
+
+def annual_filing_map(cache, check):
+    registration = read_json(ROOT / "v4-continuation-preregistration-2015.json")
+    intake = read_json(EVIDENCE / "select-sector-fsds-intake-2015.json")
+    if intake["revision"] != RELEASE or intake["decisionAt"] != registration["universe"]["decisionAt"]:
+        raise ValueError("Annual index must use the registered intake source")
+    quarter_paths = [cache / f"sub-{year}q{quarter}.parquet"
+                     for year in range(2012, 2027) for quarter in range(1, 4 if year == 2026 else 5)]
+    missing = [path.name for path in quarter_paths if not path.is_file()]
+    if missing:
+        raise ValueError(f"Missing filing quarters: {', '.join(missing)}")
+    if any(file_hash(cache / file) != digest for file, digest in intake["sourceSha256"].items() if file in {p.name for p in quarter_paths}):
+        raise ValueError("Staged filing source disagrees with the verified intake")
+    ciks = sorted({row["matches"][0]["cik"] for row in intake["rows"] if len(row["matches"]) == 1})
+    with duckdb.connect() as connection:
+        rows = connection.execute(
+            """
+            select try_cast(cik as bigint), period, adsh, form, accepted, filename
+            from read_parquet(?, filename = true)
+            where try_cast(cik as bigint) in (select unnest(?))
+              and form in ('10-K', '20-F', '40-F')
+              and regexp_full_match(period, '[0-9]{8}')
+              and try_cast(accepted as timestamp) is not null
+            qualify row_number() over (partition by cik, period order by try_cast(accepted as timestamp), adsh, filename) = 1
+            order by try_cast(cik as bigint), period
+            """,
+            [[str(path) for path in quarter_paths], ciks],
+        ).fetchall()
+    grouped = {cik: [] for cik in ciks}
+    for cik, period, accession, form, accepted, filename in rows:
+        try:
+            period_end = date.fromisoformat(f"{period[:4]}-{period[4:6]}-{period[6:]}")
+        except ValueError:
+            continue
+        if datetime.fromisoformat(accepted).date() < period_end:
+            continue
+        grouped[cik].append({
+            "periodEnd": period_end.isoformat(), "accession": accession, "form": form, "acceptedAsIndexed": accepted,
+            "numericQuarter": Path(filename).stem.removeprefix("sub-"), "filingIndex": official_index(cik, accession),
+        })
+    prior = set(registration["independence"]["priorIssuerCiks"])
+    action_data = read_json(EVIDENCE / "select-sector-historical-company-actions.json")
+    prior_related = {event["cik"] for event in action_data["events"] if event.get("successorCik") in prior}
+    entry = date.fromisoformat(intake["decisionAt"])
+    primary_horizon = registration["outcome"]["minimumElapsedYears"]
+    horizons = [*registration["outcome"]["monitoringHorizonsYears"], primary_horizon]
+    anniversaries = {years: entry.replace(year=entry.year + years) for years in horizons}
+    profiles = []
+    outcome_quarters = set()
+    for cik, filings in grouped.items():
+        earlier = [row for row in filings if datetime.fromisoformat(row["acceptedAsIndexed"]).date() < entry]
+        later = [row for row in filings if date.fromisoformat(row["periodEnd"]) > entry]
+        periods = [date.fromisoformat(row["periodEnd"]) for row in later]
+        windows = {}
+        for years in horizons:
+            boundary = next((index for index, period in enumerate(periods) if index + 1 >= years and period >= anniversaries[years]), None)
+            if boundary is None:
+                windows[years] = []
+                continue
+            regular = all(350 <= (right - left).days <= 380 for left, right in zip(periods[:boundary], periods[1:boundary + 1]))
+            windows[years] = later[:boundary + 1] if regular else []
+        window = windows[primary_horizon]
+        decade = bool(window)
+        eligible_lead = cik not in prior and cik not in prior_related
+        covered_filings = max(windows.values(), key=len)
+        if eligible_lead:
+            outcome_quarters.update(row["numericQuarter"] for row in covered_filings)
+        profiles.append({"cik": cik, "priorResearch": cik in prior, "relatedToPriorIssuer": cik in prior_related,
+                         "entryAnnualFiling": earlier[-1] if earlier else None,
+                         "entryAnnualFilings": earlier,
+                         "entryAnnualFilingsInArchive": len(earlier),
+                         "filingCoverageByHorizon": {str(years): bool(windows[years]) for years in horizons},
+                         "matureAnnualFilingPath": decade, "yearsOfPostEntryFilings": len(later), "outcomeFilings": covered_filings})
+    result = {
+        "schemaVersion": 1, "role": "filing-inventory-only", "decisionAt": entry.isoformat(),
+        "minimumOutcomeEnd": anniversaries[primary_horizon].isoformat(), "revision": RELEASE,
+        "periodPrecision": "FSDS reports month-rounded periods; exact filing periods and shareholder claims require reconciliation before scoring.",
+        "sourceSha256": {path.name: file_hash(path) for path in quarter_paths},
+        "counts": {"issuers": len(profiles), "matureFilingPaths": sum(row["matureAnnualFilingPath"] for row in profiles),
+                   "matureOutsidePriorResearch": sum(row["matureAnnualFilingPath"] and not row["priorResearch"] and not row["relatedToPriorIssuer"]
+                                                     for row in profiles)},
+        "filingCoverageOutsidePriorResearchByHorizon": {str(years): sum(row["filingCoverageByHorizon"][str(years)] and not row["priorResearch"]
+                                                                       and not row["relatedToPriorIssuer"] for row in profiles)
+                                                      for years in horizons},
+        "outcomeNumericQuarters": sorted(outcome_quarters), "issuers": profiles,
+    }
+    write_or_check(EVIDENCE / "select-sector-fsds-annual-map-2015.json", result, check)
+    print(json.dumps({key: value for key, value in result.items() if key not in ("issuers", "sourceSha256")}, indent=2))
+
+
+def cash_inventory():
+    inventory = read_json(EVIDENCE / "select-sector-fsds-annual-map-2015.json")
+    if inventory["revision"] != RELEASE:
+        raise ValueError("Filing inventory revision does not match the numeric source")
+    return inventory
+
+
+def cash_targets(inventory, quarter):
+    targets = {}
+    for row in inventory["issuers"]:
+        if row["priorResearch"] or row["relatedToPriorIssuer"]:
+            continue
+        for filing in row["outcomeFilings"]:
+            if filing["numericQuarter"] != quarter:
+                continue
+            accession = filing["accession"]
+            if accession in targets:
+                raise ValueError(f"Duplicate outcome filing in {quarter}: {accession}")
+            targets[accession] = {"cik": row["cik"], **filing}
+    return targets
+
+
+def extract_cash_facts(connection, source, targets):
+    tags = [CFO_TAG, CAPEX_TAG, "NetCashProvidedByUsedInOperatingActivitiesContinuingOperations",
+            "PaymentsForCapitalImprovements", "PaymentsToAcquireProductiveAssets"]
+    numbers = connection.execute(
+        """
+        select adsh, ddate, tag, version, value
+        from read_parquet(?)
+        where adsh in (select unnest(?)) and tag in (select unnest(?))
+          and qtrs = '4' and uom = 'USD'
+          and coalesce(segments, '') = '' and coalesce(coreg, '') = ''
+        order by adsh, ddate, tag, version, value
+        """,
+        [str(source), sorted(targets), tags],
+    ).fetchall()
+    points = {adsh: [] for adsh in targets}
+    for adsh, period, tag, version, value in numbers:
+        if period != targets[adsh]["periodEnd"].replace("-", ""):
+            continue
+        points[adsh].append({"tag": tag, "taxonomy": version, "valueUSD": value})
+    return [{**target, "cashFacts": points[adsh]} for adsh, target in sorted(targets.items())]
+
+
+def archive_cash_quarter(cache, quarter, check):
+    if not re.fullmatch(r"20\d{2}q[1-4]", quarter):
+        raise ValueError("Supply a quarter like 2015q4")
+    targets = cash_targets(cash_inventory(), quarter)
+    if not targets:
+        raise ValueError(f"No outcome filings in {quarter}")
+    source = cache / f"num-{quarter}.parquet"
+    with duckdb.connect() as connection:
+        rows = extract_cash_facts(connection, source, targets)
+    result = {
+        "schemaVersion": 1, "role": "reported-cash-facts-awaiting-reconciliation", "quarter": quarter,
+        "revision": RELEASE, "numericSourceSha256": file_hash(source), "rows": rows,
+    }
+    write_or_check(EVIDENCE / f"select-sector-fsds-cash-{quarter}.json", result, check)
+    counts = {"filings": len(rows), "withCashFacts": sum(bool(row["cashFacts"]) for row in rows),
+              "withHeadlineCfoAndCapex": sum({CFO_TAG, CAPEX_TAG}.issubset({item["tag"] for item in row["cashFacts"]}) for row in rows)}
+    print(json.dumps({"quarter": quarter, **counts}, indent=2))
+
+
+def numeric_fact_values(rows, tag):
+    values = {Decimal(row["valueUSD"]) for row in rows if row["tag"] == tag and row["valueUSD"]}
+    return {value for value in values if value.is_finite()}
+
+
+def cash_filing_status(rows):
+    cfo = numeric_fact_values(rows, CFO_TAG)
+    capex = numeric_fact_values(rows, CAPEX_TAG)
+    if len(cfo) > 1 or len(capex) > 1:
+        return "conflicting-headline-facts"
+    if not cfo or not capex or next(iter(capex)) < 0:
+        return "headline-cash-or-capex-unresolved"
+    if numeric_fact_values(rows, "PaymentsForCapitalImprovements") or numeric_fact_values(rows, "PaymentsToAcquireProductiveAssets"):
+        return "additional-investment-facts-need-review"
+    return "headline-pair-found"
+
+
+def archive_cash_inventory(cache, check):
+    inventory = cash_inventory()
+    grouped = {row["cik"]: [] for row in inventory["issuers"]
+               if not row["priorResearch"] and not row["relatedToPriorIssuer"] and row["outcomeFilings"]}
+    sources = {}
+    missing = []
+    with duckdb.connect() as connection:
+        for quarter in inventory["outcomeNumericQuarters"]:
+            if not re.fullmatch(r"20\d{2}q[1-4]", quarter):
+                raise ValueError(f"Unexpected quarter in filing inventory: {quarter}")
+            source = cache / f"num-{quarter}.parquet"
+            targets = cash_targets(inventory, quarter)
+            if source.is_file():
+                sources[quarter] = file_hash(source)
+                rows = extract_cash_facts(connection, source, targets)
+            else:
+                missing.append(quarter)
+                rows = [{**filing, "cashFacts": []} for filing in targets.values()]
+            for row in rows:
+                status = "source-quarter-missing" if quarter in missing else cash_filing_status(row["cashFacts"])
+                grouped[row["cik"]].append({**row, "status": status})
+    profiles = {row["cik"]: row for row in inventory["issuers"]}
+    issuers = [{"cik": cik, "matureFilingPath": profiles[cik]["matureAnnualFilingPath"],
+                "filingCoverageByHorizon": profiles[cik]["filingCoverageByHorizon"],
+                "filings": sorted(rows, key=lambda row: row["periodEnd"])} for cik, rows in sorted(grouped.items())]
+    counts = {}
+    headline_statuses = {"headline-pair-found", "additional-investment-facts-need-review"}
+    for issuer in issuers:
+        for row in issuer["filings"]:
+            counts[row["status"]] = counts.get(row["status"], 0) + 1
+    result = {
+        "schemaVersion": 1, "role": "reported-cash-facts-awaiting-reconciliation",
+        "revision": RELEASE, "decisionAt": inventory["decisionAt"],
+        "filingInventorySha256": file_hash(EVIDENCE / "select-sector-fsds-annual-map-2015.json"),
+        "numericSourceSha256": sources, "missingNumericQuarters": missing,
+        "counts": {"issuers": len(issuers), "filings": sum(counts.values()), "byStatus": counts,
+                   "maturePathsWithEveryHeadlinePair": sum(issuer["matureFilingPath"] and all(row["status"] in headline_statuses for row in issuer["filings"])
+                                                          for issuer in issuers)},
+        "scoredIssuers": 0, "issuers": issuers,
+    }
+    write_or_check(EVIDENCE / "select-sector-fsds-cash-inventory-2015.json", result, check)
+    print(json.dumps({key: value for key, value in result.items() if key not in ("issuers", "numericSourceSha256")}, indent=2))
+
+
+def scoped_cash_facts(rows):
+    def label(row):
+        return " ".join(re.sub(r"[^a-z0-9 ]", " ", (row["label"] or "").lower()).split())
+
+    def candidates(tags, label_matches):
+        return [row for row in rows if row["tag"] in tags and row["valueUSD"] and label_matches(label(row))]
+
+    def single(rows):
+        values = {Decimal(row["valueUSD"]) for row in rows}
+        if len(values) != 1 or any(not value.is_finite() for value in values):
+            return None
+        return next(iter(values))
+
+    cash_label_words = {"total", "net", "cash", "flows", "flow", "provided", "used", "generated", "consumed",
+                        "by", "from", "in", "for", "and", "or", "operating", "activities"}
+
+    def general_cfo_label(value):
+        return value.startswith(("net cash ", "total cash ", "cash ")) and value.endswith(" operating activities") and set(value.split()) <= cash_label_words
+
+    current_discontinued_cash = [row for row in rows if row["valueUSD"] and Decimal(row["valueUSD"]) != 0
+                                 and ("discontinued" in label(row) or "DiscontinuedOperations" in row["tag"])
+                                 and ("cash" in label(row) or "Cash" in row["tag"])]
+    cfo_rows = candidates({CFO_TAG}, general_cfo_label)
+    reported_consolidated_cfo = bool(cfo_rows)
+    if not reported_consolidated_cfo:
+        cfo_rows = candidates({CFO_CONTINUING_TAG}, general_cfo_label)
+    capex_labels = {"capital expenditures", "capital expenditure", "capital spending",
+                    "purchases of property plant and equipment", "purchase of property plant and equipment",
+                    "additions to property plant and equipment", "purchases of property and equipment",
+                    "purchase of property and equipment", "acquisition of property and equipment"}
+    capex_rows = candidates({CAPEX_TAG, CAPEX_ALT_TAG}, lambda value: value in capex_labels)
+    cfo = single(cfo_rows)
+    capex = single(capex_rows)
+    additional = [row for row in rows if row["valueUSD"] and row not in capex_rows
+                  and (row["tag"] == "PaymentsForCapitalImprovements" or re.search(r"turnaround|catalyst|capital expenditures", label(row)))]
+    discontinued_investing_or_unspecified = any(
+        "investing" in label(row) or "InvestingActivities" in row["tag"]
+        or row["tag"] == "NetCashProvidedByUsedInDiscontinuedOperations"
+        for row in current_discontinued_cash
+    )
+    if discontinued_investing_or_unspecified or (current_discontinued_cash and not reported_consolidated_cfo):
+        status = "discontinued-scope-review"
+    elif cfo is None or capex is None or capex < 0:
+        status = "cash-flow-line-unresolved"
+    elif additional:
+        status = "additional-investment-review"
+    else:
+        status = "matched-reported-cash-lines"
+    return {"status": status, "cfoEvidence": cfo_rows, "capexEvidence": capex_rows,
+            "additionalInvestmentEvidence": additional, "currentDiscontinuedCashEvidence": current_discontinued_cash,
+            "cfoUSD": str(cfo) if cfo is not None else None,
+            "capexUSD": str(capex) if capex is not None and capex >= 0 else None}
+
+
+def archive_cash_scope(cache, check):
+    inventory = cash_inventory()
+    sources = {}
+    missing = []
+    results_by_cik = {}
+    with duckdb.connect() as connection:
+        for quarter in inventory["outcomeNumericQuarters"]:
+            if not re.fullmatch(r"20\d{2}q[1-4]", quarter):
+                raise ValueError(f"Unexpected quarter: {quarter}")
+            numeric = cache / f"num-{quarter}.parquet"
+            presentation = cache / f"pre-{quarter}.parquet"
+            targets = cash_targets(inventory, quarter)
+            if not numeric.is_file() or not presentation.is_file():
+                missing.append(quarter)
+                for target in targets.values():
+                    results_by_cik.setdefault(target["cik"], []).append({**target, "status": "statement-source-missing"})
+                continue
+            sources[quarter] = {"numSha256": file_hash(numeric), "preSha256": file_hash(presentation)}
+            lines = connection.execute(
+                """
+                select distinct p.adsh, p.tag, p.version, p.plabel, n.ddate, n.value
+                from read_parquet(?) p
+                left join read_parquet(?) n on p.adsh = n.adsh and p.tag = n.tag and p.version = n.version
+                   and n.qtrs = '4' and n.uom = 'USD'
+                   and coalesce(n.segments, '') = '' and coalesce(n.coreg, '') = ''
+                where p.stmt = 'CF' and p.adsh in (select unnest(?)) and coalesce(p.inpth, '0') = '0'
+                order by p.adsh, p.tag, p.version, p.plabel, n.ddate, n.value
+                """,
+                [str(presentation), str(numeric), sorted(targets)],
+            ).fetchall()
+            by_accession = {adsh: [] for adsh in targets}
+            for adsh, tag, taxonomy, label, period, value in lines:
+                if period != targets[adsh]["periodEnd"].replace("-", ""):
+                    # Preserve scope markers even if no numeric value is tagged for the target year.
+                    if value is not None and "discontinued" not in (label or "").lower() and "DiscontinuedOperations" not in tag:
+                        continue
+                    value = None
+                fact = {"tag": tag, "taxonomy": taxonomy, "label": label, "valueUSD": value}
+                if fact not in by_accession[adsh]:
+                    by_accession[adsh].append(fact)
+            for adsh, target in targets.items():
+                results_by_cik.setdefault(target["cik"], []).append({**target, **scoped_cash_facts(by_accession[adsh])})
+    profiles = {row["cik"]: row for row in inventory["issuers"]}
+    issuers = [{"cik": cik, "matureFilingPath": profiles[cik]["matureAnnualFilingPath"],
+                "filings": sorted(rows, key=lambda row: row["periodEnd"])} for cik, rows in sorted(results_by_cik.items())]
+    counts = {}
+    for issuer in issuers:
+        for row in issuer["filings"]:
+            counts[row["status"]] = counts.get(row["status"], 0) + 1
+    cross_checks = []
+    if "2016q1" in sources:
+        reference = {
+            "0000045012-16-000272": (2_906_000_000, 2_184_000_000, "matched-reported-cash-lines",
+                                    "https://www.sec.gov/Archives/edgar/data/45012/000004501216000272/hal_12312015-10k.htm"),
+            "0000794323-16-000025": (1_855_000_000, 1_229_000_000, "matched-reported-cash-lines",
+                                    "https://www.sec.gov/Archives/edgar/data/794323/000079432316000025/lvlt-123115_10k.htm"),
+            "0001564590-16-012009": (8_805_000_000, 2_410_000_000, "discontinued-scope-review",
+                                    "https://www.sec.gov/Archives/edgar/data/87347/000156459016012009/slb-10k_20151231.htm"),
+        }
+        by_accession = {row["accession"]: row for issuer in issuers for row in issuer["filings"]}
+        for accession, (cfo, capex, status, source) in reference.items():
+            row = by_accession[accession]
+            if (Decimal(row["cfoUSD"]), Decimal(row["capexUSD"]), row["status"]) != (cfo, capex, status):
+                raise ValueError(f"Statement figures or scope disagree with the verified original: {accession}")
+            cross_checks.append({"accession": accession, "cfoUSD": cfo, "capexUSD": capex, "status": status, "source": source})
+    result = {
+        "schemaVersion": 1, "role": "reported-statement-scope-awaiting-claim-reconciliation",
+        "revision": RELEASE, "decisionAt": inventory["decisionAt"],
+        "filingInventorySha256": file_hash(EVIDENCE / "select-sector-fsds-annual-map-2015.json"),
+        "sourceSha256": sources, "missingQuarters": missing,
+        "originalFilingCrossChecks": cross_checks,
+        "counts": {"issuers": len(issuers), "filings": sum(counts.values()), "byStatus": counts,
+                   "maturePathsWithAllCashLinesMatched": sum(issuer["matureFilingPath"] and all(row["status"] == "matched-reported-cash-lines"
+                                                                                             for row in issuer["filings"]) for issuer in issuers)},
+        "scoredIssuers": 0, "issuers": issuers,
+    }
+    write_or_check(EVIDENCE / "select-sector-fsds-cash-scope-2015.json", result, check)
+    print(json.dumps({key: value for key, value in result.items() if key not in ("issuers", "sourceSha256")}, indent=2))
+
+
+def entry_targets(inventory, quarter):
+    return {
+        filing["accession"]: {"cik": row["cik"], **filing}
+        for row in inventory["issuers"] if not row["priorResearch"] and not row["relatedToPriorIssuer"]
+        for filing in row["entryAnnualFilings"] if filing["numericQuarter"] == quarter
+    }
+
+
+def extract_entry_facts(connection, source, targets, *, include_quality_inputs=False):
+    tags = [CFO_TAG, CAPEX_TAG, "PaymentsForCapitalImprovements", "PaymentsToAcquireProductiveAssets",
+            "EarningsPerShareDiluted", "EarningsPerShareBasic", "WeightedAverageNumberOfDilutedSharesOutstanding",
+            "EntityCommonStockSharesOutstanding", "CommonStockSharesOutstanding", "NetIncomeLoss",
+            "ProfitLoss", "NetIncomeLossAvailableToCommonStockholdersBasic", "OperatingIncomeLoss",
+            "Revenues", "SalesRevenueNet", "StockholdersEquity", "Goodwill", "IntangibleAssetsNetExcludingGoodwill"]
+    if include_quality_inputs:
+        tags.extend(["RevenueFromContractWithCustomerExcludingAssessedTax", "DepreciationDepletionAndAmortization",
+                     "Depreciation", "ShareBasedCompensation", "PaymentsOfDividendsCommonStock", "PaymentsOfDividends",
+                     "CommonStockDividendsPerShareDeclared", "CommonStockDividendsPerShareCashPaid",
+                     "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest", "MinorityInterest",
+                     "NetIncomeLossAttributableToNoncontrollingInterest", "NonoperatingIncomeExpense",
+                     "OtherOperatingIncomeExpenseNet", "IncomeTaxExpenseBenefit", "Assets", "Liabilities"])
+    facts = connection.execute(
+        """
+        select adsh, ddate, tag, version, qtrs, uom, value
+        from read_parquet(?)
+        where adsh in (select unnest(?)) and tag in (select unnest(?))
+          and qtrs in ('0', '4') and coalesce(segments, '') = '' and coalesce(coreg, '') = ''
+        order by adsh, ddate, tag, version, qtrs, uom, value
+        """,
+        [str(source), sorted(targets), tags],
+    ).fetchall()
+    rows = {adsh: {**filing, "facts": []} for adsh, filing in sorted(targets.items())}
+    for adsh, period, tag, taxonomy, quarters, unit, value in facts:
+        rows[adsh]["facts"].append({"tag": tag, "periodRounded": period, "taxonomy": taxonomy,
+                                    "quarters": int(quarters), "unit": unit, "value": value})
+    return list(rows.values())
+
+
+def archive_entry_quarter(cache, quarter, check):
+    if not re.fullmatch(r"20\d{2}q[1-4]", quarter):
+        raise ValueError("Supply a quarter like 2015q1")
+    inventory = cash_inventory()
+    targets = entry_targets(inventory, quarter)
+    if not targets:
+        raise ValueError(f"No entry annual filings in {quarter}")
+    source = cache / f"num-{quarter}.parquet"
+    with duckdb.connect() as connection:
+        rows = extract_entry_facts(connection, source, targets)
+    result = {
+        "schemaVersion": 1, "role": "entry-annual-facts-awaiting-v3-replay", "quarter": quarter,
+        "revision": RELEASE, "decisionAt": inventory["decisionAt"], "numericSourceSha256": file_hash(source),
+        "filings": rows,
+    }
+    write_or_check(EVIDENCE / f"select-sector-fsds-entry-{quarter}.json", result, check)
+    print(json.dumps({"quarter": quarter, "filings": len(rows), "facts": sum(len(row["facts"]) for row in rows),
+                      "filingsWithFacts": sum(bool(row["facts"]) for row in rows)}, indent=2))
+
+
+def archive_entry_inventory(cache, check):
+    inventory = cash_inventory()
+    quarters = sorted({filing["numericQuarter"] for row in inventory["issuers"]
+                       if not row["priorResearch"] and not row["relatedToPriorIssuer"]
+                       for filing in row["entryAnnualFilings"]})
+    sources = {}
+    missing = []
+    filings = []
+    with duckdb.connect() as connection:
+        for quarter in quarters:
+            if not re.fullmatch(r"20\d{2}q[1-4]", quarter):
+                raise ValueError(f"Unexpected entry quarter: {quarter}")
+            source = cache / f"num-{quarter}.parquet"
+            targets = entry_targets(inventory, quarter)
+            if any(row["acceptedAsIndexed"][:10] >= inventory["decisionAt"] for row in targets.values()):
+                raise ValueError(f"Entry archive would include a post-cutoff filing in {quarter}")
+            if source.is_file():
+                sources[quarter] = file_hash(source)
+                filings.extend(extract_entry_facts(connection, source, targets, include_quality_inputs=True))
+            else:
+                missing.append(quarter)
+                filings.extend({**filing, "facts": []} for filing in targets.values())
+    filings.sort(key=lambda row: (row["cik"], row["acceptedAsIndexed"], row["accession"]))
+    counts = {"issuers": len({row["cik"] for row in filings}), "filings": len(filings),
+              "filingsWithFacts": sum(bool(row["facts"]) for row in filings),
+              "facts": sum(len(row["facts"]) for row in filings)}
+    result = {
+        "schemaVersion": 1, "role": "pre-entry-annual-facts-awaiting-v3-replay",
+        "revision": RELEASE, "decisionAt": inventory["decisionAt"],
+        "filingInventorySha256": file_hash(EVIDENCE / "select-sector-fsds-annual-map-2015.json"),
+        "numericSourceSha256": sources, "missingQuarters": missing,
+        "counts": counts, "filings": filings,
+    }
+    content = (json.dumps(result, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
+    output = EVIDENCE / "select-sector-fsds-entry-inventory-2015.json.gz"
+    if check:
+        if gzip.decompress(output.read_bytes()) != content:
+            raise ValueError("FSDS entry inventory differs from the archived output")
+    else:
+        output.write_bytes(gzip.compress(content, mtime=0))
+    print(json.dumps({"role": result["role"], "counts": counts, "missingQuarters": missing}, indent=2))
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--data-dir", type=Path, default=Path("tmp-sec-fsds"))
+    parser.add_argument("--check", action="store_true")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--annual-map", action="store_true")
+    mode.add_argument("--cash-quarter")
+    mode.add_argument("--cash-inventory", action="store_true")
+    mode.add_argument("--cash-scope", action="store_true")
+    mode.add_argument("--entry-quarter")
+    mode.add_argument("--entry-inventory", action="store_true")
+    args = parser.parse_args()
+    cache = args.data_dir
+    release = (cache / "revision.txt").read_text(encoding="utf-8").strip()
+    if release != RELEASE:
+        raise ValueError("Unexpected FSDS mirror revision")
+    if args.annual_map:
+        annual_filing_map(cache, args.check)
+        return
+    if args.cash_quarter:
+        archive_cash_quarter(cache, args.cash_quarter, args.check)
+        return
+    if args.cash_inventory:
+        archive_cash_inventory(cache, args.check)
+        return
+    if args.cash_scope:
+        archive_cash_scope(cache, args.check)
+        return
+    if args.entry_quarter:
+        archive_entry_quarter(cache, args.entry_quarter, args.check)
+        return
+    if args.entry_inventory:
+        archive_entry_inventory(cache, args.check)
+        return
+    conf = read_json(ROOT / "v4-continuation-preregistration-2015.json")
+    source = read_json(ROOT / conf["universe"]["source"])
+    snapshot = next(batch for batch in source["batches"] if batch["observedAt"] == conf["universe"]["observedAt"])
+    names = [row[0] for sector in snapshot["sectors"].values() for row in sector["holdings"]]
+    if len(names) != conf["universe"]["size"] or len(set(names)) != len(names):
+        raise ValueError("Unexpected source roster")
+    sub = [cache / "sub-2014q4.parquet", cache / "sub-2015q1.parquet"]
+    numeric = [cache / "num-2015q1.parquet", cache / "num-2015q4.parquet"]
+    hp_submission = cache / "sub-2015q4.parquet"
+    candidate = read_json(EVIDENCE / "select-sector-financial-pilot-2015.json")["companies"][0]
+    if candidate["ticker"] != "VLO":
+        raise ValueError("Missing original Valero cross-check")
+    _, cash, capex, turnaround = candidate["rows"][-1]
+    with duckdb.connect() as connection:
+        leads = history_leads(connection, sub, names, conf["universe"]["decisionAt"])
+        accepted = connection.execute(
+            "select accepted from read_parquet(?) where adsh = ? and cik = '1035002' and form = '10-K' and period = '20141231'",
+            [str(sub[1]), "0001035002-15-000009"],
+        ).fetchone()[0]
+        exact = datetime.fromisoformat(candidate["acceptedAt"]).replace(tzinfo=None)
+        rounded = datetime.fromisoformat(accepted)
+        if exact.date() != rounded.date() or abs((rounded - exact).total_seconds()) >= 60:
+            raise ValueError("Valero filing time does not reconcile")
+        checked = verify_facts(connection, numeric[0], "0001035002-15-000009", "20141231", {
+            CFO_TAG: cash * 1_000_000, CAPEX_TAG: capex * 1_000_000,
+            "PaymentsForCapitalImprovements": turnaround * 1_000_000,
+        })
+        hp_accession = "0001047469-15-008958"
+        hp_period = connection.execute(
+            "select period from read_parquet(?) where adsh = ? and cik = '46765' and form = '10-K'",
+            [str(hp_submission), hp_accession],
+        ).fetchone()
+        if hp_period != ("20150930",):
+            raise ValueError("Helmerich & Payne reporting period does not reconcile")
+        hp_checked = verify_facts(connection, numeric[1], hp_accession, hp_period[0], {
+            CFO_TAG: 1_418_744_000, CAPEX_TAG: 1_133_482_000,
+        })
+    by_name = {row["securityName"]: row["matches"] for row in leads}
+    originals = [row for row in source["identityChecks"] if row["securityName"] in by_name]
+    for row in originals:
+        if [match["cik"] for match in by_name[row["securityName"]]] != [row["cik"]]:
+            raise ValueError(f"Historical CIK cross-check failed for {row['securityName']}")
+    result = {
+        "schemaVersion": 1, "role": "as-of-issuer-leads-only", "decisionAt": conf["universe"]["decisionAt"],
+        "source": "SEC Financial Statement Data Sets", "mirror": "syncster-data/economic-data", "revision": release,
+        "sourceSha256": {path.name: file_hash(path) for path in [*sub, hp_submission, *numeric]},
+        "manualCiksReconciled": len(originals),
+        "crossCheck": {"accession": "0001035002-15-000009", "reportedValuesUSD": checked,
+                       "originalAcceptedEastern": candidate["acceptedAt"], "indexedAcceptedEastern": accepted,
+                       "source": candidate["sourceUrl"]},
+        "firstFilingCrossCheck": {"accession": hp_accession, "reportedValuesUSD": hp_checked,
+                                  "source": "https://www.sec.gov/Archives/edgar/data/46765/000104746915008958/a2225827z10-k.htm"},
+        "uniqueIssuerLeads": sum(len(row["matches"]) == 1 for row in leads),
+        "unmatched": sum(not row["matches"] for row in leads),
+        "ambiguous": sum(len(row["matches"]) > 1 for row in leads),
+        "rows": leads,
+    }
+    output = EVIDENCE / "select-sector-fsds-intake-2015.json"
+    write_or_check(output, result, args.check)
+    print(json.dumps({key: value for key, value in result.items() if key not in ("rows", "sourceSha256")}, indent=2))
+
+
+if __name__ == "__main__":
+    main()

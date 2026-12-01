@@ -1,0 +1,2664 @@
+{
+  "schemaVersion": 1,
+  "role": "retrospective-price-unit-audit-before-cash-outcomes",
+  "decisionAt": "2015-03-03",
+  "source": {
+    "dataset": "Quandl WIKI/PRICES",
+    "field": "close",
+    "archiveObjectMd5": "351e06d74790417d90fadbe8ed2b642d",
+    "inputSha256": "0c67952f5e0379d0944c6c9d7f7b1b2b740cf3b04684a70e8ac31060c7eff5c7",
+    "bytesRead": 95000000,
+    "coverage": "prefix-only",
+    "archiveEnd": "2018-03-27",
+    "documentation": "https://data.nasdaq.com/databases/WIKIP",
+    "mirror": "https://www.kaggle.com/datasets/marketneutral/quandl-wiki-prices-us-equites"
+  },
+  "inputSha256": {
+    "select-sector-security-quotes-2015.json": "094d51cd8de276e97ae61d0c90609f231cef3bceb25c3c8598f6884d8e87a5ed",
+    "select-sector-entry-replay-2015.json": "9971bfbecedc48812cabd7fd4d4b79a0bc3ae2c2befaf20e9e53b10efb40546c",
+    "decision-market-inputs.json": "2f2461ae7b7fa920e41b74f7aeeb341fc236562516a8bfb4b32ee9cd254f1ba9",
+    "diagnostic-decision-market-inputs.json": "2ade378dbfce45dbdd859451c0500e2202b5efc44c5aa10ae1ba02155dfa97fd",
+    "final-holdout-decision-market-inputs.json": "bc5366ad0d90ad404ab4b04ca02f2107e8953f6b0423d758eb911fe595544d53"
+  },
+  "splitControls": [
+    {
+      "ticker": "BLL",
+      "session": "2017-05-17",
+      "ratio": 2,
+      "source": "https://www.sec.gov/Archives/edgar/data/9389/000000938917000018/f-8k.htm",
+      "priorSession": "2017-05-16",
+      "before": {
+        "open": 80.77,
+        "high": 81.04,
+        "low": 80.42,
+        "close": 80.81,
+        "adj_close": 40.204524832053,
+        "volume": 865920.0,
+        "split_ratio": 1.0
+      },
+      "after": {
+        "open": 40.08,
+        "high": 40.38,
+        "low": 39.96,
+        "close": 39.98,
+        "adj_close": 39.781633530144,
+        "volume": 1974767.0,
+        "split_ratio": 2.0
+      }
+    },
+    {
+      "ticker": "CF",
+      "session": "2015-06-18",
+      "ratio": 5,
+      "source": "https://www.sec.gov/Archives/edgar/data/1324404/000162828015004271/exhibit99-01.htm",
+      "priorSession": "2015-06-17",
+      "before": {
+        "open": 318.46,
+        "high": 318.5,
+        "low": 311.41,
+        "close": 316.68,
+        "adj_close": 58.125143176305,
+        "volume": 860754.0,
+        "split_ratio": 1.0
+      },
+      "after": {
+        "open": 63.37,
+        "high": 65.03,
+        "low": 63.37,
+        "close": 64.25,
+        "adj_close": 58.96394545089,
+        "volume": 2588745.0,
+        "split_ratio": 5.0
+      }
+    }
+  ],
+  "counts": {
+    "split-basis-reconciled": 1,
+    "entry-session-unverified-in-prefix": 9,
+    "entry-close-agrees-nearby-differences": 1,
+    "raw-close-agrees": 2
+  },
+  "securities": [
+    {
+      "cik": 9389,
+      "ticker": "BLL",
+      "status": "split-basis-reconciled",
+      "reconciledQuote": 72.3,
+      "unit": "USD per traded share on the entry date",
+      "comparedSessions": [
+        {
+          "session": "2015-03-03",
+          "sinaClose": 36.15,
+          "wiki": {
+            "open": 72.26,
+            "high": 72.57,
+            "low": 71.91,
+            "close": 72.3,
+            "adj_close": 35.453698993396,
+            "volume": 899810.0,
+            "split_ratio": 1.0
+          }
+        },
+        {
+          "session": "2015-03-04",
+          "sinaClose": 35.65,
+          "wiki": {
+            "open": 71.9,
+            "high": 72.18,
+            "low": 71.1,
+            "close": 71.3,
+            "adj_close": 34.963329712713,
+            "volume": 1039155.0,
+            "split_ratio": 1.0
+          }
+        },
+        {
+          "session": "2015-03-05",
+          "sinaClose": 35.49,
+          "wiki": {
+            "open": 71.57,
+            "high": 71.715,
+            "low": 70.5,
+            "close": 70.99,
+            "adj_close": 34.811315235701,
+            "volume": 957761.0,
+            "split_ratio": 1.0
+          }
+        },
+        {
+          "session": "2015-03-06",
+          "sinaClose": 35.41,
+          "wiki": {
+            "open": 70.6,
+            "high": 70.88,
+            "low": 70.33,
+            "close": 70.82,
+            "adj_close": 34.727952457985,
+            "volume": 1053875.0,
+            "split_ratio": 1.0
+          }
+        },
+        {
+          "session": "2015-03-09",
+          "sinaClose": 35.17,
+          "wiki": {
+            "open": 70.71,
+            "high": 70.77,
+            "low": 70.06,
+            "close": 70.34,
+            "adj_close": 34.492575203257,
+            "volume": 1307533.0,
+            "split_ratio": 1.0
+          }
+        },
+        {
+          "session": "2015-03-10",
+          "sinaClose": 35.01,
+          "wiki": {
+            "open": 69.89,
+            "high": 70.34,
+            "low": 69.51,
+            "close": 70.02,
+            "adj_close": 34.335657033438,
+            "volume": 902019.0,
+            "split_ratio": 1.0
+          }
+        }
+      ],
+      "shareAuditStatus": "cover-matched",
+      "reviewedPreEntryShareCount": {
+        "cik": 9389,
+        "ticker": "BLL",
+        "shareClass": "ordinary-common",
+        "accession": "0001104659-15-012578",
+        "asOf": "2015-02-16",
+        "shares": 137343010,
+        "source": "https://www.sec.gov/Archives/edgar/data/9389/000110465915012578/a14-26052_110k.htm"
+      },
+      "entrySignalSignsBeforeOutcomeAudit": {
+        "v3Sina": true,
+        "v3Reconciled": false,
+        "candidateSina": true,
+        "candidateReconciled": false
+      }
+    },
+    {
+      "cik": 45012,
+      "ticker": "HAL",
+      "status": "entry-session-unverified-in-prefix",
+      "reconciledQuote": null,
+      "unit": "USD per traded share on the entry date",
+      "comparedSessions": [],
+      "shareAuditStatus": "cover-matched",
+      "reviewedPreEntryShareCount": {
+        "cik": 45012,
+        "ticker": "HAL",
+        "shareClass": "ordinary-common",
+        "accession": "0000045012-15-000040",
+        "asOf": "2015-02-17",
+        "shares": 849671830,
+        "source": "https://www.sec.gov/Archives/edgar/data/45012/000004501215000040/hal_12312014-10k.htm"
+      },
+      "entrySignalSignsBeforeOutcomeAudit": null
+    },
+    {
+      "cik": 73309,
+      "ticker": "NUE",
+      "status": "entry-session-unverified-in-prefix",
+      "reconciledQuote": null,
+      "unit": "USD per traded share on the entry date",
+      "comparedSessions": [],
+      "shareAuditStatus": "cover-matched",
+      "reviewedPreEntryShareCount": {
+        "cik": 73309,
+        "ticker": "NUE",
+        "shareClass": "ordinary-common",
+        "accession": "0001193125-15-068895",
+        "asOf": "2015-02-20",
+        "shares": 319046902,
+        "source": "https://www.sec.gov/Archives/edgar/data/73309/000119312515068895/d823860d10k.htm"
+      },
+      "entrySignalSignsBeforeOutcomeAudit": null
+    },
+    {
+      "cik": 796343,
+      "ticker": "ADBE",
+      "status": "entry-close-agrees-nearby-differences",
+      "reconciledQuote": 78.99,
+      "unit": "USD per traded share on the entry date",
+      "comparedSessions": [
+        {
+          "session": "2015-03-03",
+          "sinaClose": 78.99,
+          "wiki": {
+            "open": 79.63,
+            "high": 79.99,
+            "low": 78.97,
+            "close": 78.99,
+            "adj_close": 78.99,
+            "volume": 1617017.0,
+            "split_ratio": 1.0
+          }
+        },
+        {
+          "session": "2015-03-04",
+          "sinaClose": 77.63,
+          "wiki": {
+            "open": 78.71,
+            "high": 78.74,
+            "low": 77.13,
+            "close": 77.63,
+            "adj_close": 77.63,
+            "volume": 2393581.0,
+            "split_ratio": 1.0
+          }
+        },
+        {
+          "session": "2015-03-05",
+          "sinaClose": 78.6,
+          "wiki": {
+            "open": 77.6,
+            "high": 78.71,
+            "low": 77.3,
+            "close": 78.62,
+            "adj_close": 78.62,
+            "volume": 1850110.0,
+            "split_ratio": 1.0
+          }
+        },
+        {
+          "session": "2015-03-06",
+          "sinaClose": 77.55,
+          "wiki": {
+            "open": 78.19,
+            "high": 78.5,
+            "low": 77.05,
+            "close": 77.55,
+            "adj_close": 77.55,
+            "volume": 2537112.0,
+            "split_ratio": 1.0
+          }
+        },
+        {
+          "session": "2015-03-09",
+          "sinaClose": 77.93,
+          "wiki": {
+            "open": 77.76,
+            "high": 78.24,
+            "low": 77.43,
+            "close": 77.93,
+            "adj_close": 77.93,
+            "volume": 2010928.0,
+            "split_ratio": 1.0
+          }
+        },
+        {
+          "session": "2015-03-10",
+          "sinaClose": 75.99,
+          "wiki": {
+            "open": 77.25,
+            "high": 77.29,
+            "low": 75.99,
+            "close": 76.005,
+            "adj_close": 76.005,
+            "volume": 2622028.0,
+            "split_ratio": 1.0
+          }
+        }
+      ],
+      "shareAuditStatus": "cover-matched",
+      "reviewedPreEntryShareCount": {
+        "cik": 796343,
+        "ticker": "ADBE",
+        "shareClass": "ordinary-common",
+        "accession": "0000796343-15-000022",
+        "asOf": "2015-01-16",
+        "shares": 498314061,
+        "source": "https://www.sec.gov/Archives/edgar/data/796343/000079634315000022/adbe10kfy14.htm"
+      },
+      "entrySignalSignsBeforeOutcomeAudit": {
+        "v3Sina": false,
+        "v3Reconciled": false,
+        "candidateSina": false,
+        "candidateReconciled": false
+      }
+    },
+    {
+      "cik": 916076,
+      "ticker": "MLM",
+      "status": "entry-session-unverified-in-prefix",
+      "reconciledQuote": null,
+      "unit": "USD per traded share on the entry date",
+      "comparedSessions": [],
+      "shareAuditStatus": "cover-conflict",
+      "reviewedPreEntryShareCount": null,
+      "entrySignalSignsBeforeOutcomeAudit": null
+    },
+    {
+      "cik": 1002047,
+      "ticker": "NTAP",
+      "status": "entry-session-unverified-in-prefix",
+      "reconciledQuote": null,
+      "unit": "USD per traded share on the entry date",
+      "comparedSessions": [],
+      "shareAuditStatus": "cover-matched",
+      "reviewedPreEntryShareCount": {
+        "cik": 1002047,
+        "ticker": "NTAP",
+        "shareClass": "ordinary-common",
+        "accession": "0001564590-15-000944",
+        "asOf": "2015-02-11",
+        "shares": 311757916,
+        "source": "https://www.sec.gov/Archives/edgar/data/1002047/000156459015000944/ntap-10q_20150123.htm"
+      },
+      "entrySignalSignsBeforeOutcomeAudit": null
+    },
+    {
+      "cik": 1018963,
+      "ticker": "ATI",
+      "status": "raw-close-agrees",
+      "reconciledQuote": 33.25,
+      "unit": "USD per traded share on the entry date",
+      "comparedSessions": [
+        {
+          "session": "2015-03-03",
+          "sinaClose": 33.25,
+          "wiki": {
+            "open": 33.6,
+            "high": 33.66,
+            "low": 33.09,
+            "close": 33.25,
+            "adj_close": 31.83301672098863,
+            "volume": 574407.0,
+            "split_ratio": 1.0
+          }
+        },
+        {
+          "session": "2015-03-04",
+          "sinaClose": 32.93,
+          "wiki": {
+            "open": 32.84,
+            "high": 32.99,
+            "low": 32.31,
+            "close": 32.93,
+            "adj_close": 31.526653853297915,
+            "volume": 653439.0,
+            "split_ratio": 1.0
+          }
+        },
+        {
+          "session": "2015-03-05",
+          "sinaClose": 32.38,
+          "wiki": {
+            "open": 32.77,
+            "high": 32.77,
+            "low": 32.0375,
+            "close": 32.38,
+            "adj_close": 31.000092674454496,
+            "volume": 826596.0,
+            "split_ratio": 1.0
+          }
+        },
+        {
+          "session": "2015-03-06",
+          "sinaClose": 31.64,
+          "wiki": {
+            "open": 31.96,
+            "high": 32.61,
+            "low": 31.33,
+            "close": 31.64,
+            "adj_close": 30.29162854291971,
+            "volume": 982447.0,
+            "split_ratio": 1.0
+          }
+        },
+        {
+          "session": "2015-03-09",
+          "sinaClose": 32.95,
+          "wiki": {
+            "open": 31.97,
+            "high": 33.075,
+            "low": 31.95,
+            "close": 32.95,
+            "adj_close": 31.718130645604614,
+            "volume": 2019413.0,
+            "split_ratio": 1.0
+          }
+        },
+        {
+          "session": "2015-03-10",
+          "sinaClose": 31.53,
+          "wiki": {
+            "open": 32.33,
+            "high": 32.5199,
+            "low": 31.4201,
+            "close": 31.53,
+            "adj_close": 30.351218793806176,
+            "volume": 1172039.0,
+            "split_ratio": 1.0
+          }
+        }
+      ],
+      "shareAuditStatus": "cover-matched",
+      "reviewedPreEntryShareCount": {
+        "cik": 1018963,
+        "ticker": "ATI",
+        "shareClass": "ordinary-common",
+        "accession": "0001018963-15-000005",
+        "asOf": "2015-02-13",
+        "shares": 108629452,
+        "source": "https://www.sec.gov/Archives/edgar/data/1018963/000101896315000005/atify201410-k.htm"
+      },
+      "entrySignalSignsBeforeOutcomeAudit": {
+        "v3Sina": false,
+        "v3Reconciled": false,
+        "candidateSina": false,
+        "candidateReconciled": false
+      }
+    },
+    {
+      "cik": 1021860,
+      "ticker": "NOV",
+      "status": "entry-session-unverified-in-prefix",
+      "reconciledQuote": null,
+      "unit": "USD per traded share on the entry date",
+      "comparedSessions": [],
+      "shareAuditStatus": "cover-matched",
+      "reviewedPreEntryShareCount": {
+        "cik": 1021860,
+        "ticker": "NOV",
+        "shareClass": "ordinary-common",
+        "accession": "0000950123-15-003051",
+        "asOf": "2015-02-12",
+        "shares": 409935076,
+        "source": "https://www.sec.gov/Archives/edgar/data/1021860/000095012315003051/d859582d10k.htm"
+      },
+      "entrySignalSignsBeforeOutcomeAudit": null
+    },
+    {
+      "cik": 1108524,
+      "ticker": "CRM",
+      "status": "entry-session-unverified-in-prefix",
+      "reconciledQuote": null,
+      "unit": "USD per traded share on the entry date",
+      "comparedSessions": [],
+      "shareAuditStatus": "cover-matched",
+      "reviewedPreEntryShareCount": {
+        "cik": 1108524,
+        "ticker": "CRM",
+        "shareClass": "ordinary-common",
+        "accession": "0001108524-14-000023",
+        "asOf": "2014-10-31",
+        "shares": 631000000,
+        "precision": "rounded-to-100000",
+        "source": "https://www.sec.gov/Archives/edgar/data/1108524/000110852414000023/crm-20141031x10q.htm"
+      },
+      "entrySignalSignsBeforeOutcomeAudit": null
+    },
+    {
+      "cik": 1163739,
+      "ticker": "NBR",
+      "status": "entry-session-unverified-in-prefix",
+      "reconciledQuote": null,
+      "unit": "USD per traded share on the entry date",
+      "comparedSessions": [],
+      "shareAuditStatus": "cover-matched",
+      "reviewedPreEntryShareCount": {
+        "cik": 1163739,
+        "ticker": "NBR",
+        "shareClass": "ordinary-common",
+        "accession": "0001047469-15-001506",
+        "asOf": "2015-02-26",
+        "shares": 329376998,
+        "source": "https://www.sec.gov/Archives/edgar/data/1163739/000104746915001506/a2223297z10-k.htm"
+      },
+      "entrySignalSignsBeforeOutcomeAudit": null
+    },
+    {
+      "cik": 1324404,
+      "ticker": "CF",
+      "status": "raw-close-agrees",
+      "reconciledQuote": 311.23,
+      "unit": "USD per traded share on the entry date",
+      "comparedSessions": [
+        {
+          "session": "2015-03-03",
+          "sinaClose": 311.23,
+          "wiki": {
+            "open": 310.5,
+            "high": 312.69,
+            "low": 308.8,
+            "close": 311.23,
+            "adj_close": 56.845563944555,
+            "volume": 631773.0,
+            "split_ratio": 1.0
+          }
+        },
+        {
+          "session": "2015-03-04",
+          "sinaClose": 304.94,
+          "wiki": {
+            "open": 310.52,
+            "high": 313.62,
+            "low": 304.18,
+            "close": 304.94,
+            "adj_close": 55.69670748081,
+            "volume": 648731.0,
+            "split_ratio": 1.0
+          }
+        },
+        {
+          "session": "2015-03-05",
+          "sinaClose": 303.29,
+          "wiki": {
+            "open": 304.99,
+            "high": 306.46,
+            "low": 302.42,
+            "close": 303.29,
+            "adj_close": 55.395338138175,
+            "volume": 446301.0,
+            "split_ratio": 1.0
+          }
+        },
+        {
+          "session": "2015-03-06",
+          "sinaClose": 298.04,
+          "wiki": {
+            "open": 301.37,
+            "high": 302.0,
+            "low": 297.0,
+            "close": 298.04,
+            "adj_close": 54.436435684334,
+            "volume": 667225.0,
+            "split_ratio": 1.0
+          }
+        },
+        {
+          "session": "2015-03-09",
+          "sinaClose": 304.27,
+          "wiki": {
+            "open": 299.39,
+            "high": 305.255,
+            "low": 298.57,
+            "close": 304.27,
+            "adj_close": 55.574333262892,
+            "volume": 482207.0,
+            "split_ratio": 1.0
+          }
+        },
+        {
+          "session": "2015-03-10",
+          "sinaClose": 292.92,
+          "wiki": {
+            "open": 299.45,
+            "high": 301.16,
+            "low": 291.98,
+            "close": 292.92,
+            "adj_close": 53.501277481731,
+            "volume": 1074499.0,
+            "split_ratio": 1.0
+          }
+        }
+      ],
+      "shareAuditStatus": "cover-matched",
+      "reviewedPreEntryShareCount": {
+        "cik": 1324404,
+        "ticker": "CF",
+        "shareClass": "ordinary-common",
+        "accession": "0001628280-15-001077",
+        "asOf": "2015-01-31",
+        "shares": 47907912,
+        "source": "https://www.sec.gov/Archives/edgar/data/1324404/000162828015001077/cf-12312014x10k.htm"
+      },
+      "entrySignalSignsBeforeOutcomeAudit": {
+        "v3Sina": true,
+        "v3Reconciled": true,
+        "candidateSina": true,
+        "candidateReconciled": true
+      }
+    },
+    {
+      "cik": 1451505,
+      "ticker": "RIG",
+      "status": "entry-session-unverified-in-prefix",
+      "reconciledQuote": null,
+      "unit": "USD per traded share on the entry date",
+      "comparedSessions": [],
+      "shareAuditStatus": "cover-conflict",
+      "reviewedPreEntryShareCount": null,
+      "entrySignalSignsBeforeOutcomeAudit": null
+    },
+    {
+      "cik": 1506307,
+      "ticker": "KMI",
+      "status": "entry-session-unverified-in-prefix",
+      "reconciledQuote": null,
+      "unit": "USD per traded share on the entry date",
+      "comparedSessions": [],
+      "shareAuditStatus": "cover-matched",
+      "reviewedPreEntryShareCount": null,
+      "entrySignalSignsBeforeOutcomeAudit": null
+    }
+  ],
+  "legacyInputs": {
+    "decision-market-inputs.json": {
+      "counts": {
+        "wiki-session-unverified-in-prefix": 107,
+        "sub-cent-difference": 1,
+        "close-agrees": 15,
+        "beyond-wiki-coverage": 8
+      },
+      "rows": [
+        {
+          "cik": 789019,
+          "ticker": "MSFT",
+          "quoteSymbol": "MSFT",
+          "session": "2012-07-27",
+          "status": "wiki-session-unverified-in-prefix",
+          "sinaRawClose": 29.75,
+          "wiki": null
+        },
+        {
+          "cik": 731766,
+          "ticker": "UNH",
+          "quoteSymbol": "UNH",
+          "session": "2013-02-07",
+          "status": "wiki-session-unverified-in-prefix",
+          "sinaRawClose": 57.05,
+          "wiki": null
+        },
+        {
+          "cik": 86312,
+          "ticker": "TRV",
+          "quoteSymbol": "TRV",
+          "session": "2013-02-19",
+          "status": "wiki-session-unverified-in-prefix",
+          "sinaRawClose": 80.6,
+          "wiki": null
+        },
+        {
+          "cik": 93410,
+          "ticker": "CVX",
+          "quoteSymbol": "CVX",
+          "session": "2013-02-22",
+          "status": "wiki-session-unverified-in-prefix",
+          "sinaRawClose": 115.96,
+          "wiki": null
+        },
+        {
+          "cik": 732712,
+          "ticker": "VZ",
+          "quoteSymbol": "VZ",
+          "session": "2013-02-26",
+          "status": "wiki-session-unverified-in-prefix",
+          "sinaRawClose": 46.12,
+          "wiki": null
+        },
+        {
+          "cik": 21344,
+          "ticker": "KO",
+          "quoteSymbol": "KO",
+          "session": "2013-02-27",
+          "status": "wiki-session-unverified-in-prefix",
+          "sinaRawClose": 38.45,
+          "wiki": null
+        },
+        {
+          "cik": 886982,
+          "ticker": "GS",
+          "quoteSymbol": "GS",
+          "session": "2013-03-01",
+          "status": "wiki-session-unverified-in-prefix",
+          "sinaRawClose": 150.53,
+          "wiki": null
+        },
+        {
+          "cik": 104169,
+          "ticker": "WMT",
+          "quoteSymbol": "WMT",
+          "session": "2013-03-27",
+          "status": "wiki-session-unverified-in-prefix",
+          "sinaRawClose": 74.78,
+          "wiki": null
+        },
+        {
+          "cik": 354950,
+          "ticker": "HD",
+          "quoteSymbol": "HD",
+          "session": "2013-04-01",
+          "status": "wiki-session-unverified-in-prefix",
+          "sinaRawClose": 69.67,
+          "wiki": null
+        },
+        {
+          "cik": 789019,
+          "ticker": "MSFT",
+          "quoteSymbol": "MSFT",
+          "session": "2013-07-31",
+          "status": "wiki-session-unverified-in-prefix",
+          "sinaRawClose": 31.84,
+          "wiki": null
+        },
+        {
+          "cik": 80424,
+          "ticker": "PG",
+          "quoteSymbol": "PG",
+          "session": "2013-08-08",
+          "status": "wiki-session-unverified-in-prefix",
+          "sinaRawClose": 82.17,
+          "wiki": null
+        },
+        {
+          "cik": 858877,
+          "ticker": "CSCO",
+          "quoteSymbol": "CSCO",
+          "session": "2013-09-11",
+          "status": "wiki-session-unverified-in-prefix",
+          "sinaRawClose": 24.38,
+          "wiki": null
+        },
+        {
+          "cik": 320193,
+          "ticker": "AAPL",
+          "quoteSymbol": "AAPL",
+          "session": "2013-10-30",
+          "status": "sub-cent-difference",
+          "sinaRawClose": 524.89,
+          "wiki": {
+            "open": 519.61,
+            "high": 527.52,
+            "low": 517.02,
+            "close": 524.896,
+            "adj_close": 69.36435926542,
+            "volume": 12648700.0,
+            "split_ratio": 1.0
+          }
+        },
+        {
+          "cik": 1001039,
+          "ticker": "DIS",
+          "quoteSymbol": "DIS",
+          "session": "2013-11-21",
+          "status": "wiki-session-unverified-in-prefix",
+          "sinaRawClose": 69.94,
+          "wiki": null
+        },
+        {
+          "cik": 30554,
+          "ticker": "DD",
+          "quoteSymbol": "DD",
+          "session": "2014-02-06",
+          "status": "wiki-session-unverified-in-prefix",
+          "sinaRawClose": 64.89,
+          "wiki": null
+        },
+        {
+          "cik": 86312,
+          "ticker": "TRV",
+          "quoteSymbol": "TRV",
+          "session": "2014-02-13",
+          "status": "wiki-session-unverified-in-prefix",
+          "sinaRawClose": 82.88,
+          "wiki": null
+        },
+        {
+          "cik": 12927,
+          "ticker": "BA",
+          "quoteSymbol": "BA",
+          "session": "2014-02-14",
+          "status": "close-agrees",
+          "sinaRawClose": 130.16,
+          "wiki": {
+            "open": 129.09,
+            "high": 130.41,
+            "low": 128.02,
+            "close": 130.16,
+            "adj_close": 117.34416805531,
+            "volume": 4807700.0,
+            "split_ratio": 1.0
+          }
+        },
+        {
+          "cik": 50863,
+          "ticker": "INTC",
+          "quoteSymbol": "INTC",
+          "session": "2014-02-14",
+          "status": "wiki-session-unverified-in-prefix",
+          "sinaRawClose": 24.75,
+          "wiki": null
+        },
+        {
+          "cik": 66740,
+          "ticker": "MMM",
+          "quoteSymbol": "MMM",
+          "session": "2014-02-14",
+          "status": "wiki-session-unverified-in-prefix",
+          "sinaRawClose": 132.12,
+          "wiki": null
+        },
+        {
+          "cik": 18230,
+          "ticker": "CAT",
+          "quoteSymbol": "CAT",
+          "session": "2014-02-18",
+          "status": "close-agrees",
+          "sinaRawClose": 96.56,
+          "wiki": {
+            "open": 95.85,
+            "high": 96.9351,
+            "low": 95.85,
+            "close": 96.56,
+            "adj_close": 85.079276236407,
+            "volume": 4871700.0,
+            "split_ratio": 1.0
+          }
+        },
+        {
+          "cik": 19617,
+          "ticker": "JPM",
+          "quoteSymbol": "JPM",
+          "session": "2014-02-20",
+          "status": "wiki-session-unverified-in-prefix",
+          "sinaRawClose": 57.58,
+          "wiki": null
+        },
+        {
+          "cik": 93410,
+          "ticker": "CVX",
+          "quoteSymbol": "CVX",
+          "session": "2014-02-21",
+          "status": "wiki-session-unverified-in-prefix",
+          "sinaRawClose": 112.68,
+          "wiki": null
+        },
+        {
+          "cik": 200406,
+          "ticker": "JNJ",
+          "quoteSymbol": "JNJ",
+          "session": "2014-02-21",
+          "status": "wiki-session-unverified-in-prefix",
+          "sinaRawClose": 91.52,
+          "wiki": null
+        },
+        {
+          "cik": 63908,
+          "ticker": "MCD",
+          "quoteSymbol": "MCD",
+          "session": "2014-02-24",
+          "status": "wiki-session-unverified-in-prefix",
+          "sinaRawClose": 96.5,
+          "wiki": null
+        },
+        {
+          "cik": 51143,
+          "ticker": "IBM",
+          "quoteSymbol": "IBM",
+          "session": "2014-02-25",
+          "status": "wiki-session-unverified-in-prefix",
+          "sinaRawClose": 183.23,
+          "wiki": null
+        },
+        {
+          "cik": 21344,
+          "ticker": "KO",
+          "quoteSymbol": "KO",
+          "session": "2014-02-27",
+          "status": "wiki-session-unverified-in-prefix",
+          "sinaRawClose": 38.07,
+          "wiki": null
+        },
+        {
+          "cik": 886982,
+          "ticker": "GS",
+          "quoteSymbol": "GS",
+          "session": "2014-02-28",
+          "status": "wiki-session-unverified-in-prefix",
+          "sinaRawClose": 166.45,
+          "wiki": null
+        },
+        {
+          "cik": 310158,
+          "ticker": "MRK",
+          "quoteSymbol": "MRK",
+          "session": "2014-02-28",
+          "status": "wiki-session-unverified-in-prefix",
+          "sinaRawClose": 56.99,
+          "wiki": null
+        },
+        {
+          "cik": 732712,
+          "ticker": "VZ",
+          "quoteSymbol": "VZ",
+          "session": "2014-02-28",
+          "status": "wiki-session-unverified-in-prefix",
+          "sinaRawClose": 47.58,
+          "wiki": null
+        },
+        {
+          "cik": 78003,
+          "ticker": "PFE",
+          "quoteSymbol": "PFE",
+          "session": "2014-03-03",
+          "status": "wiki-session-unverified-in-prefix",
+          "sinaRawClose": 31.98,
+          "wiki": null
+        },
+        {
+          "cik": 104169,
+          "ticker": "WMT",
+          "quoteSymbol": "WMT",
+          "session": "2014-03-24",
+          "status": "wiki-session-unverified-in-prefix",
+          "sinaRawClose": 76.76,
+          "wiki": null
+        },
+        {
+          "cik": 354950,
+          "ticker": "HD",
+          "quoteSymbol": "HD",
+          "session": "2014-03-28",
+          "status": "wiki-session-unverified-in-prefix",
+          "sinaRawClose": 78.72,
+          "wiki": null
+        },
+        {
+          "cik": 789019,
+          "ticker": "MSFT",
+          "quoteSymbol": "MSFT",
+          "session": "2014-08-01",
+          "status": "wiki-session-unverified-in-prefix",
+          "sinaRawClose": 42.86,
+          "wiki": null
+        },
+        {
+          "cik": 80424,
+          "ticker": "PG",
+          "quoteSymbol": "PG",
+          "session": "2014-08-11",
+          "status": "wiki-session-unverified-in-prefix",
+          "sinaRawClose": 81.48,
+          "wiki": null
+        },
+        {
+          "cik": 858877,
+          "ticker": "CSCO",
+          "quoteSymbol": "CSCO",
+          "session": "2014-09-10",
+          "status": "wiki-session-unverified-in-prefix",
+          "sinaRawClose": 24.93,
+          "wiki": null
+        },
+        {
+          "cik": 320193,
+          "ticker": "AAPL",
+          "quoteSymbol": "AAPL",
+          "session": "2014-10-28",
+          "status": "close-agrees",
+          "sinaRawClose": 106.74,
+          "wiki": {
+            "open": 105.4,
+            "high": 106.74,
+            "low": 105.35,
+            "close": 106.74,
+            "adj_close": 100.96688306863,
+            "volume": 48060949.0,
+            "split_ratio": 1.0
+          }
+        },
+        {
+          "cik": 1001039,
+          "ticker": "DIS",
+          "quoteSymbol": "DIS",
+          "session": "2014-11-20",
+          "status": "wiki-session-unverified-in-prefix",
+          "sinaRawClose": 88.9,
+          "wiki": null
+        },
+        {
+          "cik": 30554,
+          "ticker": "DD",
+          "quoteSymbol": "DD",
+          "session": "2015-02-06",
+          "status": "wiki-session-unverified-in-prefix",
+          "sinaRawClose": 68.89,
+          "wiki": null
+        },
+        {
+          "cik": 731766,
+          "ticker": "UNH",
+          "quoteSymbol": "UNH",
+          "session": "2015-02-11",
+          "status": "wiki-session-unverified-in-prefix",
+          "sinaRawClose": 109.85,
+          "wiki": null
+        },
+        {
+          "cik": 12927,
+          "ticker": "BA",
+          "quoteSymbol": "BA",
+          "session": "2015-02-12",
+          "status": "close-agrees",
+          "sinaRawClose": 148.09,
+          "wiki": {
+            "open": 148.26,
+            "high": 148.57,
+            "low": 147.68,
+            "close": 148.09,
+            "adj_close": 136.7143835342,
+            "volume": 2998941.0,
+            "split_ratio": 1.0
+          }
+        },
+        {
+          "cik": 86312,
+          "ticker": "TRV",
+          "quoteSymbol": "TRV",
+          "session": "2015-02-12",
+          "status": "wiki-session-unverified-in-prefix",
+          "sinaRawClose": 108.04,
+          "wiki": null
+        },
+        {
+          "cik": 50863,
+          "ticker": "INTC",
+          "quoteSymbol": "INTC",
+          "session": "2015-02-13",
+          "status": "wiki-session-unverified-in-prefix",
+          "sinaRawClose": 34.36,
+          "wiki": null
+        },
+        {
+          "cik": 66740,
+          "ticker": "MMM",
+          "quoteSymbol": "MMM",
+          "session": "2015-02-13",
+          "status": "wiki-session-unverified-in-prefix",
+          "sinaRawClose": 165.94,
+          "wiki": null
+        },
+        {
+          "cik": 18230,
+          "ticker": "CAT",
+          "quoteSymbol": "CAT",
+          "session": "2015-02-18",
+          "status": "close-agrees",
+          "sinaRawClose": 84.8,
+          "wiki": {
+            "open": 84.92,
+            "high": 85.8099,
+            "low": 84.58,
+            "close": 84.8,
+            "adj_close": 76.830934397258,
+            "volume": 3568585.0,
+            "split_ratio": 1.0
+          }
+        },
+        {
+          "cik": 93410,
+          "ticker": "CVX",
+          "quoteSymbol": "CVX",
+          "session": "2015-02-20",
+          "status": "wiki-session-unverified-in-prefix",
+          "sinaRawClose": 108.6,
+          "wiki": null
+        },
+        {
+          "cik": 886982,
+          "ticker": "GS",
+          "quoteSymbol": "GS",
+          "session": "2015-02-23",
+          "status": "wiki-session-unverified-in-prefix",
+          "sinaRawClose": 190.31,
+          "wiki": null
+        },
+        {
+          "cik": 732712,
+          "ticker": "VZ",
+          "quoteSymbol": "VZ",
+          "session": "2015-02-23",
+          "status": "wiki-session-unverified-in-prefix",
+          "sinaRawClose": 48.77,
+          "wiki": null
+        },
+        {
+          "cik": 4962,
+          "ticker": "AXP",
+          "quoteSymbol": "AXP",
+          "session": "2015-02-24",
+          "status": "close-agrees",
+          "sinaRawClose": 80.86,
+          "wiki": {
+            "open": 80.3,
+            "high": 81.7,
+            "low": 80.26,
+            "close": 80.86,
+            "adj_close": 77.238563854978,
+            "volume": 10950979.0,
+            "split_ratio": 1.0
+          }
+        },
+        {
+          "cik": 51143,
+          "ticker": "IBM",
+          "quoteSymbol": "IBM",
+          "session": "2015-02-24",
+          "status": "wiki-session-unverified-in-prefix",
+          "sinaRawClose": 164.83,
+          "wiki": null
+        },
+        {
+          "cik": 200406,
+          "ticker": "JNJ",
+          "quoteSymbol": "JNJ",
+          "session": "2015-02-24",
+          "status": "wiki-session-unverified-in-prefix",
+          "sinaRawClose": 100.7,
+          "wiki": null
+        },
+        {
+          "cik": 63908,
+          "ticker": "MCD",
+          "quoteSymbol": "MCD",
+          "session": "2015-02-24",
+          "status": "wiki-session-unverified-in-prefix",
+          "sinaRawClose": 94.98,
+          "wiki": null
+        },
+        {
+          "cik": 19617,
+          "ticker": "JPM",
+          "quoteSymbol": "JPM",
+          "session": "2015-02-25",
+          "status": "wiki-session-unverified-in-prefix",
+          "sinaRawClose": 61.14,
+          "wiki": null
+        },
+        {
+          "cik": 21344,
+          "ticker": "KO",
+          "quoteSymbol": "KO",
+          "session": "2015-02-25",
+          "status": "wiki-session-unverified-in-prefix",
+          "sinaRawClose": 42.05,
+          "wiki": null
+        },
+        {
+          "cik": 34088,
+          "ticker": "XOM",
+          "quoteSymbol": "XOM",
+          "session": "2015-02-26",
+          "status": "wiki-session-unverified-in-prefix",
+          "sinaRawClose": 88.65,
+          "wiki": null
+        },
+        {
+          "cik": 310158,
+          "ticker": "MRK",
+          "quoteSymbol": "MRK",
+          "session": "2015-02-27",
+          "status": "wiki-session-unverified-in-prefix",
+          "sinaRawClose": 58.54,
+          "wiki": null
+        },
+        {
+          "cik": 40545,
+          "ticker": "GE",
+          "quoteSymbol": "GE",
+          "session": "2015-03-02",
+          "status": "wiki-session-unverified-in-prefix",
+          "sinaRawClose": 26.11,
+          "wiki": null
+        },
+        {
+          "cik": 78003,
+          "ticker": "PFE",
+          "quoteSymbol": "PFE",
+          "session": "2015-03-02",
+          "status": "wiki-session-unverified-in-prefix",
+          "sinaRawClose": 34.77,
+          "wiki": null
+        },
+        {
+          "cik": 354950,
+          "ticker": "HD",
+          "quoteSymbol": "HD",
+          "session": "2015-03-27",
+          "status": "wiki-session-unverified-in-prefix",
+          "sinaRawClose": 113.86,
+          "wiki": null
+        },
+        {
+          "cik": 104169,
+          "ticker": "WMT",
+          "quoteSymbol": "WMT",
+          "session": "2015-04-02",
+          "status": "wiki-session-unverified-in-prefix",
+          "sinaRawClose": 80.73,
+          "wiki": null
+        },
+        {
+          "cik": 320187,
+          "ticker": "NKE",
+          "quoteSymbol": "NKE",
+          "session": "2015-07-24",
+          "status": "wiki-session-unverified-in-prefix",
+          "sinaRawClose": 112.99,
+          "wiki": null
+        },
+        {
+          "cik": 789019,
+          "ticker": "MSFT",
+          "quoteSymbol": "MSFT",
+          "session": "2015-07-31",
+          "status": "wiki-session-unverified-in-prefix",
+          "sinaRawClose": 46.7,
+          "wiki": null
+        },
+        {
+          "cik": 80424,
+          "ticker": "PG",
+          "quoteSymbol": "PG",
+          "session": "2015-08-10",
+          "status": "wiki-session-unverified-in-prefix",
+          "sinaRawClose": 76.38,
+          "wiki": null
+        },
+        {
+          "cik": 858877,
+          "ticker": "CSCO",
+          "quoteSymbol": "CSCO",
+          "session": "2015-09-09",
+          "status": "wiki-session-unverified-in-prefix",
+          "sinaRawClose": 25.94,
+          "wiki": null
+        },
+        {
+          "cik": 320193,
+          "ticker": "AAPL",
+          "quoteSymbol": "AAPL",
+          "session": "2015-10-29",
+          "status": "close-agrees",
+          "sinaRawClose": 120.53,
+          "wiki": {
+            "open": 118.7,
+            "high": 120.69,
+            "low": 118.27,
+            "close": 120.53,
+            "adj_close": 115.95126768775,
+            "volume": 51227334.0,
+            "split_ratio": 1.0
+          }
+        },
+        {
+          "cik": 1001039,
+          "ticker": "DIS",
+          "quoteSymbol": "DIS",
+          "session": "2015-11-27",
+          "status": "wiki-session-unverified-in-prefix",
+          "sinaRawClose": 115.13,
+          "wiki": null
+        },
+        {
+          "cik": 86312,
+          "ticker": "TRV",
+          "quoteSymbol": "TRV",
+          "session": "2016-02-11",
+          "status": "wiki-session-unverified-in-prefix",
+          "sinaRawClose": 103.77,
+          "wiki": null
+        },
+        {
+          "cik": 886982,
+          "ticker": "GS",
+          "quoteSymbol": "GS",
+          "session": "2016-02-22",
+          "status": "wiki-session-unverified-in-prefix",
+          "sinaRawClose": 148.79,
+          "wiki": null
+        },
+        {
+          "cik": 732712,
+          "ticker": "VZ",
+          "quoteSymbol": "VZ",
+          "session": "2016-02-23",
+          "status": "wiki-session-unverified-in-prefix",
+          "sinaRawClose": 50.63,
+          "wiki": null
+        },
+        {
+          "cik": 93410,
+          "ticker": "CVX",
+          "quoteSymbol": "CVX",
+          "session": "2016-02-25",
+          "status": "wiki-session-unverified-in-prefix",
+          "sinaRawClose": 85.3,
+          "wiki": null
+        },
+        {
+          "cik": 21344,
+          "ticker": "KO",
+          "quoteSymbol": "KO",
+          "session": "2016-02-25",
+          "status": "wiki-session-unverified-in-prefix",
+          "sinaRawClose": 44.16,
+          "wiki": null
+        },
+        {
+          "cik": 354950,
+          "ticker": "HD",
+          "quoteSymbol": "HD",
+          "session": "2016-03-28",
+          "status": "wiki-session-unverified-in-prefix",
+          "sinaRawClose": 131.08,
+          "wiki": null
+        },
+        {
+          "cik": 104169,
+          "ticker": "WMT",
+          "quoteSymbol": "WMT",
+          "session": "2016-03-31",
+          "status": "wiki-session-unverified-in-prefix",
+          "sinaRawClose": 68.49,
+          "wiki": null
+        },
+        {
+          "cik": 320187,
+          "ticker": "NKE",
+          "quoteSymbol": "NKE",
+          "session": "2016-07-22",
+          "status": "wiki-session-unverified-in-prefix",
+          "sinaRawClose": 56.73,
+          "wiki": null
+        },
+        {
+          "cik": 789019,
+          "ticker": "MSFT",
+          "quoteSymbol": "MSFT",
+          "session": "2016-07-29",
+          "status": "wiki-session-unverified-in-prefix",
+          "sinaRawClose": 56.68,
+          "wiki": null
+        },
+        {
+          "cik": 80424,
+          "ticker": "PG",
+          "quoteSymbol": "PG",
+          "session": "2016-08-10",
+          "status": "wiki-session-unverified-in-prefix",
+          "sinaRawClose": 86.31,
+          "wiki": null
+        },
+        {
+          "cik": 858877,
+          "ticker": "CSCO",
+          "quoteSymbol": "CSCO",
+          "session": "2016-09-09",
+          "status": "wiki-session-unverified-in-prefix",
+          "sinaRawClose": 30.85,
+          "wiki": null
+        },
+        {
+          "cik": 320193,
+          "ticker": "AAPL",
+          "quoteSymbol": "AAPL",
+          "session": "2016-10-27",
+          "status": "close-agrees",
+          "sinaRawClose": 114.48,
+          "wiki": {
+            "open": 115.39,
+            "high": 115.86,
+            "low": 114.1,
+            "close": 114.48,
+            "adj_close": 112.48224004304,
+            "volume": 34562045.0,
+            "split_ratio": 1.0
+          }
+        },
+        {
+          "cik": 1001039,
+          "ticker": "DIS",
+          "quoteSymbol": "DIS",
+          "session": "2016-11-25",
+          "status": "wiki-session-unverified-in-prefix",
+          "sinaRawClose": 98.82,
+          "wiki": null
+        },
+        {
+          "cik": 12927,
+          "ticker": "BA",
+          "quoteSymbol": "BA",
+          "session": "2017-02-08",
+          "status": "close-agrees",
+          "sinaRawClose": 163.81,
+          "wiki": {
+            "open": 165.0,
+            "high": 165.24,
+            "low": 163.69,
+            "close": 163.81,
+            "adj_close": 160.70208827596,
+            "volume": 3039106.0,
+            "split_ratio": 1.0
+          }
+        },
+        {
+          "cik": 731766,
+          "ticker": "UNH",
+          "quoteSymbol": "UNH",
+          "session": "2017-02-09",
+          "status": "wiki-session-unverified-in-prefix",
+          "sinaRawClose": 160.44,
+          "wiki": null
+        },
+        {
+          "cik": 66740,
+          "ticker": "MMM",
+          "quoteSymbol": "MMM",
+          "session": "2017-02-10",
+          "status": "wiki-session-unverified-in-prefix",
+          "sinaRawClose": 179,
+          "wiki": null
+        },
+        {
+          "cik": 18230,
+          "ticker": "CAT",
+          "quoteSymbol": "CAT",
+          "session": "2017-02-15",
+          "status": "close-agrees",
+          "sinaRawClose": 99.02,
+          "wiki": {
+            "open": 98.11,
+            "high": 99.02,
+            "low": 98.0,
+            "close": 99.02,
+            "adj_close": 96.935083521989,
+            "volume": 4325979.0,
+            "split_ratio": 1.0
+          }
+        },
+        {
+          "cik": 86312,
+          "ticker": "TRV",
+          "quoteSymbol": "TRV",
+          "session": "2017-02-16",
+          "status": "wiki-session-unverified-in-prefix",
+          "sinaRawClose": 121.79,
+          "wiki": null
+        },
+        {
+          "cik": 4962,
+          "ticker": "AXP",
+          "quoteSymbol": "AXP",
+          "session": "2017-02-17",
+          "status": "close-agrees",
+          "sinaRawClose": 79.71,
+          "wiki": {
+            "open": 79.22,
+            "high": 79.78,
+            "low": 78.9,
+            "close": 79.71,
+            "adj_close": 78.782722707847,
+            "volume": 2690250.0,
+            "split_ratio": 1.0
+          }
+        },
+        {
+          "cik": 50863,
+          "ticker": "INTC",
+          "quoteSymbol": "INTC",
+          "session": "2017-02-17",
+          "status": "wiki-session-unverified-in-prefix",
+          "sinaRawClose": 36.48,
+          "wiki": null
+        },
+        {
+          "cik": 732712,
+          "ticker": "VZ",
+          "quoteSymbol": "VZ",
+          "session": "2017-02-21",
+          "status": "wiki-session-unverified-in-prefix",
+          "sinaRawClose": 49.43,
+          "wiki": null
+        },
+        {
+          "cik": 93410,
+          "ticker": "CVX",
+          "quoteSymbol": "CVX",
+          "session": "2017-02-23",
+          "status": "wiki-session-unverified-in-prefix",
+          "sinaRawClose": 111.02,
+          "wiki": null
+        },
+        {
+          "cik": 34088,
+          "ticker": "XOM",
+          "quoteSymbol": "XOM",
+          "session": "2017-02-23",
+          "status": "wiki-session-unverified-in-prefix",
+          "sinaRawClose": 81.78,
+          "wiki": null
+        },
+        {
+          "cik": 21344,
+          "ticker": "KO",
+          "quoteSymbol": "KO",
+          "session": "2017-02-24",
+          "status": "wiki-session-unverified-in-prefix",
+          "sinaRawClose": 41.78,
+          "wiki": null
+        },
+        {
+          "cik": 78003,
+          "ticker": "PFE",
+          "quoteSymbol": "PFE",
+          "session": "2017-02-24",
+          "status": "wiki-session-unverified-in-prefix",
+          "sinaRawClose": 34.26,
+          "wiki": null
+        },
+        {
+          "cik": 886982,
+          "ticker": "GS",
+          "quoteSymbol": "GS",
+          "session": "2017-02-27",
+          "status": "wiki-session-unverified-in-prefix",
+          "sinaRawClose": 249.33,
+          "wiki": null
+        },
+        {
+          "cik": 200406,
+          "ticker": "JNJ",
+          "quoteSymbol": "JNJ",
+          "session": "2017-02-28",
+          "status": "wiki-session-unverified-in-prefix",
+          "sinaRawClose": 122.21,
+          "wiki": null
+        },
+        {
+          "cik": 51143,
+          "ticker": "IBM",
+          "quoteSymbol": "IBM",
+          "session": "2017-03-01",
+          "status": "wiki-session-unverified-in-prefix",
+          "sinaRawClose": 181.95,
+          "wiki": null
+        },
+        {
+          "cik": 19617,
+          "ticker": "JPM",
+          "quoteSymbol": "JPM",
+          "session": "2017-03-01",
+          "status": "wiki-session-unverified-in-prefix",
+          "sinaRawClose": 93.6,
+          "wiki": null
+        },
+        {
+          "cik": 63908,
+          "ticker": "MCD",
+          "quoteSymbol": "MCD",
+          "session": "2017-03-01",
+          "status": "wiki-session-unverified-in-prefix",
+          "sinaRawClose": 129.05,
+          "wiki": null
+        },
+        {
+          "cik": 310158,
+          "ticker": "MRK",
+          "quoteSymbol": "MRK",
+          "session": "2017-03-01",
+          "status": "wiki-session-unverified-in-prefix",
+          "sinaRawClose": 66.21,
+          "wiki": null
+        },
+        {
+          "cik": 354950,
+          "ticker": "HD",
+          "quoteSymbol": "HD",
+          "session": "2017-03-24",
+          "status": "wiki-session-unverified-in-prefix",
+          "sinaRawClose": 147.71,
+          "wiki": null
+        },
+        {
+          "cik": 104169,
+          "ticker": "WMT",
+          "quoteSymbol": "WMT",
+          "session": "2017-04-03",
+          "status": "wiki-session-unverified-in-prefix",
+          "sinaRawClose": 71.83,
+          "wiki": null
+        },
+        {
+          "cik": 320187,
+          "ticker": "NKE",
+          "quoteSymbol": "NKE",
+          "session": "2017-07-21",
+          "status": "wiki-session-unverified-in-prefix",
+          "sinaRawClose": 59.93,
+          "wiki": null
+        },
+        {
+          "cik": 789019,
+          "ticker": "MSFT",
+          "quoteSymbol": "MSFT",
+          "session": "2017-08-03",
+          "status": "wiki-session-unverified-in-prefix",
+          "sinaRawClose": 72.15,
+          "wiki": null
+        },
+        {
+          "cik": 80424,
+          "ticker": "PG",
+          "quoteSymbol": "PG",
+          "session": "2017-08-08",
+          "status": "wiki-session-unverified-in-prefix",
+          "sinaRawClose": 91.55,
+          "wiki": null
+        },
+        {
+          "cik": 858877,
+          "ticker": "CSCO",
+          "quoteSymbol": "CSCO",
+          "session": "2017-09-08",
+          "status": "wiki-session-unverified-in-prefix",
+          "sinaRawClose": 31.48,
+          "wiki": null
+        },
+        {
+          "cik": 320193,
+          "ticker": "AAPL",
+          "quoteSymbol": "AAPL",
+          "session": "2017-11-03",
+          "status": "close-agrees",
+          "sinaRawClose": 172.5,
+          "wiki": {
+            "open": 174.0,
+            "high": 174.26,
+            "low": 171.12,
+            "close": 172.5,
+            "adj_close": 172.5,
+            "volume": 58683826.0,
+            "split_ratio": 1.0
+          }
+        },
+        {
+          "cik": 1001039,
+          "ticker": "DIS",
+          "quoteSymbol": "DIS",
+          "session": "2017-11-24",
+          "status": "wiki-session-unverified-in-prefix",
+          "sinaRawClose": 102.64,
+          "wiki": null
+        },
+        {
+          "cik": 66740,
+          "ticker": "MMM",
+          "quoteSymbol": "MMM",
+          "session": "2018-02-09",
+          "status": "wiki-session-unverified-in-prefix",
+          "sinaRawClose": 225.21,
+          "wiki": null
+        },
+        {
+          "cik": 12927,
+          "ticker": "BA",
+          "quoteSymbol": "BA",
+          "session": "2018-02-12",
+          "status": "close-agrees",
+          "sinaRawClose": 343.8,
+          "wiki": {
+            "open": 336.57,
+            "high": 347.75,
+            "low": 335.13,
+            "close": 343.8,
+            "adj_close": 343.8,
+            "volume": 6804880.0,
+            "split_ratio": 1.0
+          }
+        },
+        {
+          "cik": 731766,
+          "ticker": "UNH",
+          "quoteSymbol": "UNH",
+          "session": "2018-02-14",
+          "status": "wiki-session-unverified-in-prefix",
+          "sinaRawClose": 228.78,
+          "wiki": null
+        },
+        {
+          "cik": 18230,
+          "ticker": "CAT",
+          "quoteSymbol": "CAT",
+          "session": "2018-02-15",
+          "status": "close-agrees",
+          "sinaRawClose": 159.98,
+          "wiki": {
+            "open": 159.8,
+            "high": 160.3431,
+            "low": 157.48,
+            "close": 159.98,
+            "adj_close": 159.98,
+            "volume": 4910548.0,
+            "split_ratio": 1.0
+          }
+        },
+        {
+          "cik": 86312,
+          "ticker": "TRV",
+          "quoteSymbol": "TRV",
+          "session": "2018-02-15",
+          "status": "wiki-session-unverified-in-prefix",
+          "sinaRawClose": 140.88,
+          "wiki": null
+        },
+        {
+          "cik": 50863,
+          "ticker": "INTC",
+          "quoteSymbol": "INTC",
+          "session": "2018-02-16",
+          "status": "wiki-session-unverified-in-prefix",
+          "sinaRawClose": 45.56,
+          "wiki": null
+        },
+        {
+          "cik": 4962,
+          "ticker": "AXP",
+          "quoteSymbol": "AXP",
+          "session": "2018-02-20",
+          "status": "close-agrees",
+          "sinaRawClose": 97.19,
+          "wiki": {
+            "open": 96.58,
+            "high": 97.71,
+            "low": 96.5,
+            "close": 97.19,
+            "adj_close": 97.19,
+            "volume": 3502764.0,
+            "split_ratio": 1.0
+          }
+        },
+        {
+          "cik": 93410,
+          "ticker": "CVX",
+          "quoteSymbol": "CVX",
+          "session": "2018-02-22",
+          "status": "wiki-session-unverified-in-prefix",
+          "sinaRawClose": 109.89,
+          "wiki": null
+        },
+        {
+          "cik": 200406,
+          "ticker": "JNJ",
+          "quoteSymbol": "JNJ",
+          "session": "2018-02-22",
+          "status": "wiki-session-unverified-in-prefix",
+          "sinaRawClose": 129.91,
+          "wiki": null
+        },
+        {
+          "cik": 78003,
+          "ticker": "PFE",
+          "quoteSymbol": "PFE",
+          "session": "2018-02-22",
+          "status": "wiki-session-unverified-in-prefix",
+          "sinaRawClose": 35.74,
+          "wiki": null
+        },
+        {
+          "cik": 21344,
+          "ticker": "KO",
+          "quoteSymbol": "KO",
+          "session": "2018-02-23",
+          "status": "wiki-session-unverified-in-prefix",
+          "sinaRawClose": 44.04,
+          "wiki": null
+        },
+        {
+          "cik": 63908,
+          "ticker": "MCD",
+          "quoteSymbol": "MCD",
+          "session": "2018-02-23",
+          "status": "wiki-session-unverified-in-prefix",
+          "sinaRawClose": 163.06,
+          "wiki": null
+        },
+        {
+          "cik": 732712,
+          "ticker": "VZ",
+          "quoteSymbol": "VZ",
+          "session": "2018-02-23",
+          "status": "wiki-session-unverified-in-prefix",
+          "sinaRawClose": 48.29,
+          "wiki": null
+        },
+        {
+          "cik": 886982,
+          "ticker": "GS",
+          "quoteSymbol": "GS",
+          "session": "2018-02-26",
+          "status": "wiki-session-unverified-in-prefix",
+          "sinaRawClose": 271.26,
+          "wiki": null
+        },
+        {
+          "cik": 51143,
+          "ticker": "IBM",
+          "quoteSymbol": "IBM",
+          "session": "2018-02-28",
+          "status": "wiki-session-unverified-in-prefix",
+          "sinaRawClose": 155.83,
+          "wiki": null
+        },
+        {
+          "cik": 19617,
+          "ticker": "JPM",
+          "quoteSymbol": "JPM",
+          "session": "2018-02-28",
+          "status": "wiki-session-unverified-in-prefix",
+          "sinaRawClose": 115.5,
+          "wiki": null
+        },
+        {
+          "cik": 310158,
+          "ticker": "MRK",
+          "quoteSymbol": "MRK",
+          "session": "2018-02-28",
+          "status": "wiki-session-unverified-in-prefix",
+          "sinaRawClose": 54.22,
+          "wiki": null
+        },
+        {
+          "cik": 34088,
+          "ticker": "XOM",
+          "quoteSymbol": "XOM",
+          "session": "2018-03-01",
+          "status": "wiki-session-unverified-in-prefix",
+          "sinaRawClose": 75.2,
+          "wiki": null
+        },
+        {
+          "cik": 354950,
+          "ticker": "HD",
+          "quoteSymbol": "HD",
+          "session": "2018-03-23",
+          "status": "wiki-session-unverified-in-prefix",
+          "sinaRawClose": 171.8,
+          "wiki": null
+        },
+        {
+          "cik": 104169,
+          "ticker": "WMT",
+          "quoteSymbol": "WMT",
+          "session": "2018-04-02",
+          "status": "beyond-wiki-coverage",
+          "sinaRawClose": 85.55,
+          "wiki": null
+        },
+        {
+          "cik": 320187,
+          "ticker": "NKE",
+          "quoteSymbol": "NKE",
+          "session": "2018-07-25",
+          "status": "beyond-wiki-coverage",
+          "sinaRawClose": 77.16,
+          "wiki": null
+        },
+        {
+          "cik": 789019,
+          "ticker": "MSFT",
+          "quoteSymbol": "MSFT",
+          "session": "2018-08-03",
+          "status": "beyond-wiki-coverage",
+          "sinaRawClose": 108.04,
+          "wiki": null
+        },
+        {
+          "cik": 80424,
+          "ticker": "PG",
+          "quoteSymbol": "PG",
+          "session": "2018-08-08",
+          "status": "beyond-wiki-coverage",
+          "sinaRawClose": 82.35,
+          "wiki": null
+        },
+        {
+          "cik": 858877,
+          "ticker": "CSCO",
+          "quoteSymbol": "CSCO",
+          "session": "2018-09-07",
+          "status": "beyond-wiki-coverage",
+          "sinaRawClose": 47.05,
+          "wiki": null
+        },
+        {
+          "cik": 1618921,
+          "ticker": "WBA",
+          "quoteSymbol": "WBA",
+          "session": "2018-10-12",
+          "status": "beyond-wiki-coverage",
+          "sinaRawClose": 73.5,
+          "wiki": null
+        },
+        {
+          "cik": 320193,
+          "ticker": "AAPL",
+          "quoteSymbol": "AAPL",
+          "session": "2018-11-05",
+          "status": "beyond-wiki-coverage",
+          "sinaRawClose": 201.59,
+          "wiki": null
+        },
+        {
+          "cik": 1001039,
+          "ticker": "DIS",
+          "quoteSymbol": "DIS",
+          "session": "2018-11-23",
+          "status": "beyond-wiki-coverage",
+          "sinaRawClose": 112.08,
+          "wiki": null
+        }
+      ]
+    },
+    "diagnostic-decision-market-inputs.json": {
+      "counts": {
+        "close-agrees": 4,
+        "wiki-session-unverified-in-prefix": 30
+      },
+      "rows": [
+        {
+          "cik": 1086222,
+          "ticker": "AKAM",
+          "quoteSymbol": "AKAM",
+          "session": "2016-03-31",
+          "status": "close-agrees",
+          "sinaRawClose": 55.57,
+          "wiki": {
+            "open": 55.06,
+            "high": 55.73,
+            "low": 54.7,
+            "close": 55.57,
+            "adj_close": 55.57,
+            "volume": 1643033.0,
+            "split_ratio": 1.0
+          }
+        },
+        {
+          "cik": 1579241,
+          "ticker": "ALLE",
+          "quoteSymbol": "ALLE",
+          "session": "2016-03-31",
+          "status": "close-agrees",
+          "sinaRawClose": 63.71,
+          "wiki": {
+            "open": 63.8,
+            "high": 64.29,
+            "low": 63.46,
+            "close": 63.71,
+            "adj_close": 62.982248709528,
+            "volume": 521098.0,
+            "split_ratio": 1.0
+          }
+        },
+        {
+          "cik": 820313,
+          "ticker": "APH",
+          "quoteSymbol": "APH",
+          "session": "2016-03-31",
+          "status": "close-agrees",
+          "sinaRawClose": 57.82,
+          "wiki": {
+            "open": 57.71,
+            "high": 57.97,
+            "low": 57.5401,
+            "close": 57.82,
+            "adj_close": 57.038772931402,
+            "volume": 1429566.0,
+            "split_ratio": 1.0
+          }
+        },
+        {
+          "cik": 1043277,
+          "ticker": "CHRW",
+          "quoteSymbol": "CHRW",
+          "session": "2016-03-31",
+          "status": "close-agrees",
+          "sinaRawClose": 74.23,
+          "wiki": {
+            "open": 74.38,
+            "high": 74.5,
+            "low": 73.8,
+            "close": 74.23,
+            "adj_close": 71.578744887138,
+            "volume": 1168791.0,
+            "split_ratio": 1.0
+          }
+        },
+        {
+          "cik": 1137411,
+          "ticker": "COL",
+          "quoteSymbol": "COL",
+          "session": "2016-03-31",
+          "status": "wiki-session-unverified-in-prefix",
+          "sinaRawClose": 59,
+          "wiki": null
+        },
+        {
+          "cik": 909832,
+          "ticker": "COST",
+          "quoteSymbol": "COST",
+          "session": "2016-03-31",
+          "status": "wiki-session-unverified-in-prefix",
+          "sinaRawClose": 157.58,
+          "wiki": null
+        },
+        {
+          "cik": 16732,
+          "ticker": "CPB",
+          "quoteSymbol": "CPB",
+          "session": "2016-03-31",
+          "status": "wiki-session-unverified-in-prefix",
+          "sinaRawClose": 63.79,
+          "wiki": null
+        },
+        {
+          "cik": 315189,
+          "ticker": "DE",
+          "quoteSymbol": "DE",
+          "session": "2016-03-31",
+          "status": "wiki-session-unverified-in-prefix",
+          "sinaRawClose": 76.99,
+          "wiki": null
+        },
+        {
+          "cik": 712515,
+          "ticker": "EA",
+          "quoteSymbol": "EA",
+          "session": "2016-03-31",
+          "status": "wiki-session-unverified-in-prefix",
+          "sinaRawClose": 66.11,
+          "wiki": null
+        },
+        {
+          "cik": 746515,
+          "ticker": "EXPD",
+          "quoteSymbol": "EXPD",
+          "session": "2016-03-31",
+          "status": "wiki-session-unverified-in-prefix",
+          "sinaRawClose": 48.81,
+          "wiki": null
+        },
+        {
+          "cik": 815556,
+          "ticker": "FAST",
+          "quoteSymbol": "FAST",
+          "session": "2016-03-31",
+          "status": "wiki-session-unverified-in-prefix",
+          "sinaRawClose": 49,
+          "wiki": null
+        },
+        {
+          "cik": 1048695,
+          "ticker": "FFIV",
+          "quoteSymbol": "FFIV",
+          "session": "2016-03-31",
+          "status": "wiki-session-unverified-in-prefix",
+          "sinaRawClose": 105.85,
+          "wiki": null
+        },
+        {
+          "cik": 1274494,
+          "ticker": "FSLR",
+          "quoteSymbol": "FSLR",
+          "session": "2016-03-31",
+          "status": "wiki-session-unverified-in-prefix",
+          "sinaRawClose": 68.47,
+          "wiki": null
+        },
+        {
+          "cik": 20520,
+          "ticker": "FTR",
+          "quoteSymbol": "FTR",
+          "session": "2016-03-31",
+          "status": "wiki-session-unverified-in-prefix",
+          "sinaRawClose": 5.59,
+          "wiki": null
+        },
+        {
+          "cik": 40704,
+          "ticker": "GIS",
+          "quoteSymbol": "GIS",
+          "session": "2016-03-31",
+          "status": "wiki-session-unverified-in-prefix",
+          "sinaRawClose": 63.35,
+          "wiki": null
+        },
+        {
+          "cik": 24741,
+          "ticker": "GLW",
+          "quoteSymbol": "GLW",
+          "session": "2016-03-31",
+          "status": "wiki-session-unverified-in-prefix",
+          "sinaRawClose": 20.89,
+          "wiki": null
+        },
+        {
+          "cik": 277135,
+          "ticker": "GWW",
+          "quoteSymbol": "GWW",
+          "session": "2016-03-31",
+          "status": "wiki-session-unverified-in-prefix",
+          "sinaRawClose": 233.43,
+          "wiki": null
+        },
+        {
+          "cik": 896878,
+          "ticker": "INTU",
+          "quoteSymbol": "INTU",
+          "session": "2016-03-31",
+          "status": "wiki-session-unverified-in-prefix",
+          "sinaRawClose": 104.01,
+          "wiki": null
+        },
+        {
+          "cik": 1141391,
+          "ticker": "MA",
+          "quoteSymbol": "MA",
+          "session": "2016-03-31",
+          "status": "wiki-session-unverified-in-prefix",
+          "sinaRawClose": 94.5,
+          "wiki": null
+        },
+        {
+          "cik": 827054,
+          "ticker": "MCHP",
+          "quoteSymbol": "MCHP",
+          "session": "2016-03-31",
+          "status": "wiki-session-unverified-in-prefix",
+          "sinaRawClose": 48.2,
+          "wiki": null
+        },
+        {
+          "cik": 1103982,
+          "ticker": "MDLZ",
+          "quoteSymbol": "MDLZ",
+          "session": "2016-03-31",
+          "status": "wiki-session-unverified-in-prefix",
+          "sinaRawClose": 40.12,
+          "wiki": null
+        },
+        {
+          "cik": 764180,
+          "ticker": "MO",
+          "quoteSymbol": "MO",
+          "session": "2016-03-31",
+          "status": "wiki-session-unverified-in-prefix",
+          "sinaRawClose": 62.66,
+          "wiki": null
+        },
+        {
+          "cik": 1133421,
+          "ticker": "NOC",
+          "quoteSymbol": "NOC",
+          "session": "2016-03-31",
+          "status": "wiki-session-unverified-in-prefix",
+          "sinaRawClose": 197.9,
+          "wiki": null
+        },
+        {
+          "cik": 702165,
+          "ticker": "NSC",
+          "quoteSymbol": "NSC",
+          "session": "2016-03-31",
+          "status": "wiki-session-unverified-in-prefix",
+          "sinaRawClose": 83.25,
+          "wiki": null
+        },
+        {
+          "cik": 1045810,
+          "ticker": "NVDA",
+          "quoteSymbol": "NVDA",
+          "session": "2016-03-31",
+          "status": "wiki-session-unverified-in-prefix",
+          "sinaRawClose": 35.63,
+          "wiki": null
+        },
+        {
+          "cik": 77476,
+          "ticker": "PEP",
+          "quoteSymbol": "PEP",
+          "session": "2016-03-31",
+          "status": "wiki-session-unverified-in-prefix",
+          "sinaRawClose": 102.48,
+          "wiki": null
+        },
+        {
+          "cik": 1050915,
+          "ticker": "PWR",
+          "quoteSymbol": "PWR",
+          "session": "2016-03-31",
+          "status": "wiki-session-unverified-in-prefix",
+          "sinaRawClose": 22.56,
+          "wiki": null
+        },
+        {
+          "cik": 1275283,
+          "ticker": "RAI",
+          "quoteSymbol": "RAI",
+          "session": "2016-03-31",
+          "status": "wiki-session-unverified-in-prefix",
+          "sinaRawClose": 50.31,
+          "wiki": null
+        },
+        {
+          "cik": 16918,
+          "ticker": "STZ",
+          "quoteSymbol": "STZ",
+          "session": "2016-03-31",
+          "status": "wiki-session-unverified-in-prefix",
+          "sinaRawClose": 151.09,
+          "wiki": null
+        },
+        {
+          "cik": 93556,
+          "ticker": "SWK",
+          "quoteSymbol": "SWK",
+          "session": "2016-03-31",
+          "status": "wiki-session-unverified-in-prefix",
+          "sinaRawClose": 105.21,
+          "wiki": null
+        },
+        {
+          "cik": 849399,
+          "ticker": "SYMC",
+          "quoteSymbol": "SYMC",
+          "session": "2016-03-31",
+          "status": "wiki-session-unverified-in-prefix",
+          "sinaRawClose": 18.38,
+          "wiki": null
+        },
+        {
+          "cik": 24545,
+          "ticker": "TAP",
+          "quoteSymbol": "TAP",
+          "session": "2016-03-31",
+          "status": "wiki-session-unverified-in-prefix",
+          "sinaRawClose": 96.18,
+          "wiki": null
+        },
+        {
+          "cik": 100493,
+          "ticker": "TSN",
+          "quoteSymbol": "TSN",
+          "session": "2016-03-31",
+          "status": "wiki-session-unverified-in-prefix",
+          "sinaRawClose": 66.66,
+          "wiki": null
+        },
+        {
+          "cik": 865436,
+          "ticker": "WFM",
+          "quoteSymbol": "WFM",
+          "session": "2016-03-31",
+          "status": "wiki-session-unverified-in-prefix",
+          "sinaRawClose": 31.11,
+          "wiki": null
+        }
+      ]
+    },
+    "final-holdout-decision-market-inputs.json": {
+      "counts": {
+        "close-agrees": 4,
+        "wiki-session-unverified-in-prefix": 31
+      },
+      "rows": [
+        {
+          "cik": 7084,
+          "ticker": "ADM",
+          "quoteSymbol": "ADM",
+          "session": "2016-03-31",
+          "status": "close-agrees",
+          "sinaRawClose": 36.31,
+          "wiki": {
+            "open": 36.69,
+            "high": 36.75,
+            "low": 35.975,
+            "close": 36.31,
+            "adj_close": 34.458464300836,
+            "volume": 3770980.0,
+            "split_ratio": 1.0
+          }
+        },
+        {
+          "cik": 6951,
+          "ticker": "AMAT",
+          "quoteSymbol": "AMAT",
+          "session": "2016-03-31",
+          "status": "close-agrees",
+          "sinaRawClose": 21.18,
+          "wiki": {
+            "open": 20.91,
+            "high": 21.41,
+            "low": 20.89,
+            "close": 21.18,
+            "adj_close": 20.802067383626,
+            "volume": 14526487.0,
+            "split_ratio": 1.0
+          }
+        },
+        {
+          "cik": 1730168,
+          "ticker": "AVGO",
+          "quoteSymbol": "AVGO",
+          "session": "2016-03-31",
+          "status": "close-agrees",
+          "sinaRawClose": 154.5,
+          "wiki": {
+            "open": 157.02,
+            "high": 157.37,
+            "low": 154.45,
+            "close": 154.5,
+            "adj_close": 150.72242439874,
+            "volume": 2496805.0,
+            "split_ratio": 1.0
+          }
+        },
+        {
+          "cik": 21665,
+          "ticker": "CL",
+          "quoteSymbol": "CL",
+          "session": "2016-03-31",
+          "status": "close-agrees",
+          "sinaRawClose": 70.65,
+          "wiki": {
+            "open": 70.72,
+            "high": 71.0,
+            "low": 70.51,
+            "close": 70.65,
+            "adj_close": 67.980430126852,
+            "volume": 2944606.0,
+            "split_ratio": 1.0
+          }
+        },
+        {
+          "cik": 1001250,
+          "ticker": "EL",
+          "quoteSymbol": "EL",
+          "session": "2016-03-31",
+          "status": "wiki-session-unverified-in-prefix",
+          "sinaRawClose": 94.31,
+          "wiki": null
+        },
+        {
+          "cik": 32604,
+          "ticker": "EMR",
+          "quoteSymbol": "EMR",
+          "session": "2016-03-31",
+          "status": "wiki-session-unverified-in-prefix",
+          "sinaRawClose": 54.38,
+          "wiki": null
+        },
+        {
+          "cik": 1124198,
+          "ticker": "FLR",
+          "quoteSymbol": "FLR",
+          "session": "2016-03-31",
+          "status": "wiki-session-unverified-in-prefix",
+          "sinaRawClose": 53.7,
+          "wiki": null
+        },
+        {
+          "cik": 1652044,
+          "ticker": "GOOG",
+          "quoteSymbol": "GOOG",
+          "session": "2016-03-31",
+          "status": "wiki-session-unverified-in-prefix",
+          "sinaRawClose": 744.95,
+          "wiki": null
+        },
+        {
+          "cik": 48465,
+          "ticker": "HORMEL",
+          "quoteSymbol": "HRL",
+          "session": "2016-03-31",
+          "status": "wiki-session-unverified-in-prefix",
+          "sinaRawClose": 43.24,
+          "wiki": null
+        },
+        {
+          "cik": 1645590,
+          "ticker": "HPE",
+          "quoteSymbol": "HPE",
+          "session": "2016-03-31",
+          "status": "wiki-session-unverified-in-prefix",
+          "sinaRawClose": 17.73,
+          "wiki": null
+        },
+        {
+          "cik": 728535,
+          "ticker": "JBHT",
+          "quoteSymbol": "JBHT",
+          "session": "2016-03-31",
+          "status": "wiki-session-unverified-in-prefix",
+          "sinaRawClose": 84.24,
+          "wiki": null
+        },
+        {
+          "cik": 55067,
+          "ticker": "K",
+          "quoteSymbol": "K",
+          "session": "2016-03-31",
+          "status": "wiki-session-unverified-in-prefix",
+          "sinaRawClose": 76.55,
+          "wiki": null
+        },
+        {
+          "cik": 1637459,
+          "ticker": "KHC",
+          "quoteSymbol": "KHC",
+          "session": "2016-03-31",
+          "status": "wiki-session-unverified-in-prefix",
+          "sinaRawClose": 78.56,
+          "wiki": null
+        },
+        {
+          "cik": 319201,
+          "ticker": "KLAC",
+          "quoteSymbol": "KLAC",
+          "session": "2016-03-31",
+          "status": "wiki-session-unverified-in-prefix",
+          "sinaRawClose": 72.81,
+          "wiki": null
+        },
+        {
+          "cik": 55785,
+          "ticker": "KMB",
+          "quoteSymbol": "KMB",
+          "session": "2016-03-31",
+          "status": "wiki-session-unverified-in-prefix",
+          "sinaRawClose": 134.51,
+          "wiki": null
+        },
+        {
+          "cik": 56873,
+          "ticker": "KR",
+          "quoteSymbol": "KR",
+          "session": "2016-03-31",
+          "status": "wiki-session-unverified-in-prefix",
+          "sinaRawClose": 38.25,
+          "wiki": null
+        },
+        {
+          "cik": 791907,
+          "ticker": "LLTC",
+          "quoteSymbol": "LLTC",
+          "session": "2016-03-31",
+          "status": "wiki-session-unverified-in-prefix",
+          "sinaRawClose": 44.56,
+          "wiki": null
+        },
+        {
+          "cik": 707549,
+          "ticker": "LRCX",
+          "quoteSymbol": "LRCX",
+          "session": "2016-03-31",
+          "status": "wiki-session-unverified-in-prefix",
+          "sinaRawClose": 82.6,
+          "wiki": null
+        },
+        {
+          "cik": 865752,
+          "ticker": "MNST",
+          "quoteSymbol": "MNST",
+          "session": "2016-03-31",
+          "status": "wiki-session-unverified-in-prefix",
+          "sinaRawClose": 133.38,
+          "wiki": null
+        },
+        {
+          "cik": 78814,
+          "ticker": "PBI",
+          "quoteSymbol": "PBI",
+          "session": "2016-03-31",
+          "status": "wiki-session-unverified-in-prefix",
+          "sinaRawClose": 21.54,
+          "wiki": null
+        },
+        {
+          "cik": 1413329,
+          "ticker": "PM",
+          "quoteSymbol": "PM",
+          "session": "2016-03-31",
+          "status": "wiki-session-unverified-in-prefix",
+          "sinaRawClose": 98.11,
+          "wiki": null
+        },
+        {
+          "cik": 1633917,
+          "ticker": "PYPL",
+          "quoteSymbol": "PYPL",
+          "session": "2016-03-31",
+          "status": "wiki-session-unverified-in-prefix",
+          "sinaRawClose": 38.6,
+          "wiki": null
+        },
+        {
+          "cik": 315213,
+          "ticker": "RHI",
+          "quoteSymbol": "RHI",
+          "session": "2016-03-31",
+          "status": "wiki-session-unverified-in-prefix",
+          "sinaRawClose": 46.58,
+          "wiki": null
+        },
+        {
+          "cik": 91419,
+          "ticker": "SJM",
+          "quoteSymbol": "SJM",
+          "session": "2016-03-31",
+          "status": "wiki-session-unverified-in-prefix",
+          "sinaRawClose": 129.84,
+          "wiki": null
+        },
+        {
+          "cik": 91440,
+          "ticker": "SNA",
+          "quoteSymbol": "SNA",
+          "session": "2016-03-31",
+          "status": "wiki-session-unverified-in-prefix",
+          "sinaRawClose": 156.99,
+          "wiki": null
+        },
+        {
+          "cik": 96021,
+          "ticker": "SYY",
+          "quoteSymbol": "SYY",
+          "session": "2016-03-31",
+          "status": "wiki-session-unverified-in-prefix",
+          "sinaRawClose": 46.73,
+          "wiki": null
+        },
+        {
+          "cik": 816761,
+          "ticker": "TDC",
+          "quoteSymbol": "TDC",
+          "session": "2016-03-31",
+          "status": "wiki-session-unverified-in-prefix",
+          "sinaRawClose": 26.24,
+          "wiki": null
+        },
+        {
+          "cik": 97476,
+          "ticker": "TXN",
+          "quoteSymbol": "TXN",
+          "session": "2016-03-31",
+          "status": "wiki-session-unverified-in-prefix",
+          "sinaRawClose": 57.42,
+          "wiki": null
+        },
+        {
+          "cik": 217346,
+          "ticker": "TXT",
+          "quoteSymbol": "TXT",
+          "session": "2016-03-31",
+          "status": "wiki-session-unverified-in-prefix",
+          "sinaRawClose": 36.46,
+          "wiki": null
+        },
+        {
+          "cik": 833444,
+          "ticker": "TYC",
+          "quoteSymbol": "TYC",
+          "session": "2016-03-31",
+          "status": "wiki-session-unverified-in-prefix",
+          "sinaRawClose": 36.71,
+          "wiki": null
+        },
+        {
+          "cik": 1067701,
+          "ticker": "URI",
+          "quoteSymbol": "URI",
+          "session": "2016-03-31",
+          "status": "wiki-session-unverified-in-prefix",
+          "sinaRawClose": 62.19,
+          "wiki": null
+        },
+        {
+          "cik": 1442145,
+          "ticker": "VRSK",
+          "quoteSymbol": "VRSK",
+          "session": "2016-03-31",
+          "status": "wiki-session-unverified-in-prefix",
+          "sinaRawClose": 79.92,
+          "wiki": null
+        },
+        {
+          "cik": 106040,
+          "ticker": "WDC",
+          "quoteSymbol": "WDC",
+          "session": "2016-03-31",
+          "status": "wiki-session-unverified-in-prefix",
+          "sinaRawClose": 47.24,
+          "wiki": null
+        },
+        {
+          "cik": 823768,
+          "ticker": "WM",
+          "quoteSymbol": "WM",
+          "session": "2016-03-31",
+          "status": "wiki-session-unverified-in-prefix",
+          "sinaRawClose": 59,
+          "wiki": null
+        },
+        {
+          "cik": 1011006,
+          "ticker": "YHOO",
+          "quoteSymbol": "YHOO",
+          "session": "2016-03-31",
+          "status": "wiki-session-unverified-in-prefix",
+          "sinaRawClose": 36.81,
+          "wiki": null
+        }
+      ]
+    }
+  },
+  "scoredIssuers": 0
+}

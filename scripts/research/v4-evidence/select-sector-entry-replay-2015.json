@@ -1,0 +1,812 @@
+{
+  "schemaVersion": 1,
+  "role": "entry-value-replay-before-quote-share-and-outcome-reconciliation",
+  "decisionAt": "2015-03-03",
+  "candidate": {
+    "id": "v3ContinuationCap2",
+    "maxGrowthPct": 2
+  },
+  "rate": {
+    "asOf": "2015-02-27",
+    "yieldPct": 2,
+    "publishedAt": "2015-03-02",
+    "source": "Federal Reserve H.15",
+    "sourceUrl": "https://www.federalreserve.gov/releases/h15/20150302/",
+    "decisionAt": "2015-03-03",
+    "discountRatePct": 10,
+    "sameDayObservationForComparison": {
+      "asOf": "2015-03-03",
+      "yieldPct": 2.12,
+      "discountRatePct": 10
+    }
+  },
+  "sourceSha256": {
+    "facts": "d41bf9f39fecedd3ef78dc84f070f995b4fef110390076d2877a8587008a2bfa",
+    "historicalSecurity": "ee0e2ec0dca5254454042ff1cb9f16e9a08c15706555e40cb9d497f5f2582acf",
+    "shareCovers": "3c803a1a4d443bad84a63e2f47ee630379027a39dc7e313e6c44643ffd702aeb",
+    "market": "2f2461ae7b7fa920e41b74f7aeeb341fc236562516a8bfb4b32ee9cd254f1ba9"
+  },
+  "controls": [
+    {
+      "cik": 320193,
+      "sourceSha256": "b442b24803489b11c9eedb3b9526220339e3902250c7f851986587741ceb7126",
+      "matchedKeys": 367,
+      "originalOnlyKeys": 0,
+      "mirrorOnlyKeys": 0,
+      "concepts": [
+        "EarningsPerShareDiluted",
+        "EntityCommonStockSharesOutstanding",
+        "NetCashProvidedByUsedInOperatingActivities",
+        "PaymentsToAcquirePropertyPlantAndEquipment",
+        "StockholdersEquity",
+        "WeightedAverageNumberOfDilutedSharesOutstanding"
+      ],
+      "ticker": "AAPL",
+      "replayStatus": "refused",
+      "replayValue": null,
+      "replayReasons": [
+        "CASH_UNRECONCILED"
+      ]
+    },
+    {
+      "cik": 66740,
+      "sourceSha256": "27c93bdeb785a5cd5f87da99b26e7eaf581caac1c7b291b90574195b185239e6",
+      "matchedKeys": 411,
+      "originalOnlyKeys": 0,
+      "mirrorOnlyKeys": 0,
+      "concepts": [
+        "EarningsPerShareDiluted",
+        "EntityCommonStockSharesOutstanding",
+        "NetCashProvidedByUsedInOperatingActivities",
+        "PaymentsToAcquirePropertyPlantAndEquipment",
+        "StockholdersEquity",
+        "WeightedAverageNumberOfDilutedSharesOutstanding"
+      ],
+      "ticker": "MMM",
+      "replayStatus": "ok",
+      "replayValue": 117.7,
+      "replayReasons": []
+    }
+  ],
+  "counts": {
+    "historicalSecurities": 13,
+    "v3Values": 9,
+    "candidateValues": 9,
+    "continuationChanged": 9,
+    "shortHistoryValues": 6,
+    "shareCoversMatched": 11,
+    "shareCoverConflicts": 2,
+    "scoredIssuers": 0
+  },
+  "securities": [
+    {
+      "cik": 9389,
+      "ticker": "BLL",
+      "exchange": "NYSE",
+      "shareClass": "ordinary-common",
+      "securitySource": "https://www.sec.gov/Archives/edgar/data/9389/000110465915012578/a14-26052_110k.htm",
+      "entryShareAudit": {
+        "status": "cover-matched",
+        "cover": {
+          "cik": 9389,
+          "ticker": "BLL",
+          "shareClass": "ordinary-common",
+          "accession": "0001104659-15-012578",
+          "asOf": "2015-02-16",
+          "shares": 137343010,
+          "source": "https://www.sec.gov/Archives/edgar/data/9389/000110465915012578/a14-26052_110k.htm"
+        },
+        "latestStructuredFacts": [
+          {
+            "shares": 137343010,
+            "asOf": "2015-02-16",
+            "accession": "0001104659-15-012578",
+            "filed": "2015-02-20"
+          }
+        ]
+      },
+      "status": "ok",
+      "filingCount": 19,
+      "v3": {
+        "status": "ok",
+        "value": 63.49,
+        "growth": 10.1,
+        "baseKind": "normalized",
+        "baseMethod": "weighted",
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "PRICE_MISSING"
+        ],
+        "kernel": {
+          "model": "owner",
+          "base": 2.8487,
+          "growthPct": 10.1,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": -9.538,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        },
+        "discountRate": 10
+      },
+      "v3ContinuationCap2": 53.56
+    },
+    {
+      "cik": 45012,
+      "ticker": "HAL",
+      "exchange": "NYSE",
+      "shareClass": "ordinary-common",
+      "securitySource": "https://www.sec.gov/Archives/edgar/data/45012/000004501215000040/hal_12312014-10k.htm",
+      "entryShareAudit": {
+        "status": "cover-matched",
+        "cover": {
+          "cik": 45012,
+          "ticker": "HAL",
+          "shareClass": "ordinary-common",
+          "accession": "0000045012-15-000040",
+          "asOf": "2015-02-17",
+          "shares": 849671830,
+          "source": "https://www.sec.gov/Archives/edgar/data/45012/000004501215000040/hal_12312014-10k.htm"
+        },
+        "latestStructuredFacts": [
+          {
+            "shares": 849671830,
+            "asOf": "2015-02-17",
+            "accession": "0000045012-15-000040",
+            "filed": "2015-02-24"
+          }
+        ]
+      },
+      "status": "refused",
+      "filingCount": 23,
+      "v3": {
+        "status": "refused",
+        "value": null,
+        "growth": 1.71,
+        "baseKind": "normalized",
+        "baseMethod": "weighted",
+        "reasons": [
+          "CASH_UNRECONCILED"
+        ],
+        "warnings": [
+          "PRICE_MISSING"
+        ],
+        "kernel": {
+          "model": "owner",
+          "base": 3.112,
+          "growthPct": 1.71,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": 16.3944,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        },
+        "discountRate": 10
+      },
+      "v3ContinuationCap2": null
+    },
+    {
+      "cik": 73309,
+      "ticker": "NUE",
+      "exchange": "NYSE",
+      "shareClass": "ordinary-common",
+      "securitySource": "https://www.sec.gov/Archives/edgar/data/73309/000119312515068895/d823860d10k.htm",
+      "entryShareAudit": {
+        "status": "cover-matched",
+        "cover": {
+          "cik": 73309,
+          "ticker": "NUE",
+          "shareClass": "ordinary-common",
+          "accession": "0001193125-15-068895",
+          "asOf": "2015-02-20",
+          "shares": 319046902,
+          "source": "https://www.sec.gov/Archives/edgar/data/73309/000119312515068895/d823860d10k.htm"
+        },
+        "latestStructuredFacts": [
+          {
+            "shares": 319046902,
+            "asOf": "2015-02-20",
+            "accession": "0001193125-15-068895",
+            "filed": "2015-02-27"
+          }
+        ]
+      },
+      "status": "ok",
+      "filingCount": 23,
+      "v3": {
+        "status": "ok",
+        "value": 26.61,
+        "growth": 0,
+        "baseKind": "normalized",
+        "baseMethod": "weighted",
+        "reasons": [],
+        "warnings": [
+          "PRICE_MISSING",
+          "REGIME_UNCERTAIN"
+        ],
+        "kernel": {
+          "model": "owner",
+          "base": 1.816,
+          "growthPct": 0,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": 16.0698,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        },
+        "discountRate": 10
+      },
+      "v3ContinuationCap2": 22.7
+    },
+    {
+      "cik": 796343,
+      "ticker": "ADBE",
+      "exchange": "NASDAQ",
+      "shareClass": "ordinary-common",
+      "securitySource": "https://www.sec.gov/Archives/edgar/data/796343/000079634315000022/adbe10kfy14.htm",
+      "entryShareAudit": {
+        "status": "cover-matched",
+        "cover": {
+          "cik": 796343,
+          "ticker": "ADBE",
+          "shareClass": "ordinary-common",
+          "accession": "0000796343-15-000022",
+          "asOf": "2015-01-16",
+          "shares": 498314061,
+          "source": "https://www.sec.gov/Archives/edgar/data/796343/000079634315000022/adbe10kfy14.htm"
+        },
+        "latestStructuredFacts": [
+          {
+            "shares": 498314061,
+            "asOf": "2015-01-16",
+            "accession": "0000796343-15-000022",
+            "filed": "2015-01-20"
+          }
+        ]
+      },
+      "status": "ok",
+      "filingCount": 23,
+      "v3": {
+        "status": "ok",
+        "value": 23.56,
+        "growth": 0,
+        "baseKind": "midpoint",
+        "baseMethod": "weighted",
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "PRICE_MISSING",
+          "CASH_MIDPOINT",
+          "NORMALIZED_EPS"
+        ],
+        "kernel": {
+          "model": "owner",
+          "base": 1.60815,
+          "growthPct": 0,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": 3.1157,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        },
+        "discountRate": 10
+      },
+      "v3ContinuationCap2": 20.1
+    },
+    {
+      "cik": 916076,
+      "ticker": "MLM",
+      "exchange": "NYSE",
+      "shareClass": "ordinary-common",
+      "securitySource": "https://www.sec.gov/Archives/edgar/data/916076/000119312515060008/d877241d10k.htm",
+      "entryShareAudit": {
+        "status": "cover-conflict",
+        "cover": {
+          "cik": 916076,
+          "ticker": "MLM",
+          "shareClass": "ordinary-common",
+          "accession": "0001193125-15-060008",
+          "asOf": "2015-02-13",
+          "shares": 67201902,
+          "source": "https://www.sec.gov/Archives/edgar/data/916076/000119312515060008/d877241d10k.htm"
+        },
+        "latestStructuredFacts": [
+          {
+            "shares": 46158811,
+            "asOf": "2015-02-14",
+            "accession": "0001193125-15-060008",
+            "filed": "2015-02-24"
+          }
+        ]
+      },
+      "status": "ok",
+      "filingCount": 19,
+      "v3": {
+        "status": "ok",
+        "value": 50.18,
+        "growth": 7.25,
+        "baseKind": "persistent-step",
+        "baseMethod": "persistent-step",
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "PRICE_MISSING",
+          "PERSISTENT_STEP_BASE"
+        ],
+        "kernel": {
+          "model": "owner",
+          "base": 2.53,
+          "growthPct": 7.25,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": 30.5091,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        },
+        "discountRate": 10
+      },
+      "v3ContinuationCap2": 42.45
+    },
+    {
+      "cik": 1002047,
+      "ticker": "NTAP",
+      "exchange": "NASDAQ",
+      "shareClass": "ordinary-common",
+      "securitySource": "https://www.sec.gov/Archives/edgar/data/1002047/000119312514239169/d691214d10k.htm",
+      "entryShareAudit": {
+        "status": "cover-matched",
+        "cover": {
+          "cik": 1002047,
+          "ticker": "NTAP",
+          "shareClass": "ordinary-common",
+          "accession": "0001564590-15-000944",
+          "asOf": "2015-02-11",
+          "shares": 311757916,
+          "source": "https://www.sec.gov/Archives/edgar/data/1002047/000156459015000944/ntap-10q_20150123.htm"
+        },
+        "latestStructuredFacts": [
+          {
+            "shares": 311757916,
+            "asOf": "2015-02-11",
+            "accession": "0001564590-15-000944",
+            "filed": "2015-02-25"
+          }
+        ]
+      },
+      "status": "ok",
+      "filingCount": 19,
+      "v3": {
+        "status": "ok",
+        "value": 39.66,
+        "growth": 12.81,
+        "baseKind": "normalized",
+        "baseMethod": "weighted",
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "PRICE_MISSING",
+          "CASH_PERIOD_LAG"
+        ],
+        "kernel": {
+          "model": "owner",
+          "base": 1.5947,
+          "growthPct": 12.81,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": 7.6945,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        },
+        "discountRate": 10
+      },
+      "v3ContinuationCap2": 33.37
+    },
+    {
+      "cik": 1018963,
+      "ticker": "ATI",
+      "exchange": "NYSE",
+      "shareClass": "ordinary-common",
+      "securitySource": "https://www.sec.gov/Archives/edgar/data/1018963/000101896315000005/atify201410-k.htm",
+      "entryShareAudit": {
+        "status": "cover-matched",
+        "cover": {
+          "cik": 1018963,
+          "ticker": "ATI",
+          "shareClass": "ordinary-common",
+          "accession": "0001018963-15-000005",
+          "asOf": "2015-02-13",
+          "shares": 108629452,
+          "source": "https://www.sec.gov/Archives/edgar/data/1018963/000101896315000005/atify201410-k.htm"
+        },
+        "latestStructuredFacts": [
+          {
+            "shares": 108629452,
+            "asOf": "2015-02-13",
+            "accession": "0001018963-15-000005",
+            "filed": "2015-02-26"
+          }
+        ]
+      },
+      "status": "ok",
+      "filingCount": 23,
+      "v3": {
+        "status": "ok",
+        "value": 14.22,
+        "growth": 0,
+        "baseKind": "normalized",
+        "baseMethod": "weighted",
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "PRICE_MISSING",
+          "NORMALIZED_EPS"
+        ],
+        "kernel": {
+          "model": "owner",
+          "base": 0.9707,
+          "growthPct": 0,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": 18.0103,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        },
+        "discountRate": 10
+      },
+      "v3ContinuationCap2": 12.13
+    },
+    {
+      "cik": 1021860,
+      "ticker": "NOV",
+      "exchange": "NYSE",
+      "shareClass": "ordinary-common",
+      "securitySource": "https://www.sec.gov/Archives/edgar/data/1021860/000095012315003051/d859582d10k.htm",
+      "entryShareAudit": {
+        "status": "cover-matched",
+        "cover": {
+          "cik": 1021860,
+          "ticker": "NOV",
+          "shareClass": "ordinary-common",
+          "accession": "0000950123-15-003051",
+          "asOf": "2015-02-12",
+          "shares": 409935076,
+          "source": "https://www.sec.gov/Archives/edgar/data/1021860/000095012315003051/d859582d10k.htm"
+        },
+        "latestStructuredFacts": [
+          {
+            "shares": 409935076,
+            "asOf": "2015-02-12",
+            "accession": "0000950123-15-003051",
+            "filed": "2015-02-17"
+          }
+        ]
+      },
+      "status": "ok",
+      "filingCount": 25,
+      "v3": {
+        "status": "ok",
+        "value": 104.51,
+        "growth": 6.44,
+        "baseKind": "normalized",
+        "baseMethod": "weighted",
+        "reasons": [],
+        "warnings": [
+          "PRICE_MISSING"
+        ],
+        "kernel": {
+          "model": "owner",
+          "base": 5.4487,
+          "growthPct": 6.44,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": 18.114,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        },
+        "discountRate": 10
+      },
+      "v3ContinuationCap2": 88.5
+    },
+    {
+      "cik": 1108524,
+      "ticker": "CRM",
+      "exchange": "NYSE",
+      "shareClass": "ordinary-common",
+      "securitySource": "https://www.sec.gov/Archives/edgar/data/1108524/000119312514084762/d648028d10k.htm",
+      "entryShareAudit": {
+        "status": "cover-matched",
+        "cover": {
+          "cik": 1108524,
+          "ticker": "CRM",
+          "shareClass": "ordinary-common",
+          "accession": "0001108524-14-000023",
+          "asOf": "2014-10-31",
+          "shares": 631000000,
+          "precision": "rounded-to-100000",
+          "source": "https://www.sec.gov/Archives/edgar/data/1108524/000110852414000023/crm-20141031x10q.htm"
+        },
+        "latestStructuredFacts": [
+          {
+            "shares": 631000000,
+            "asOf": "2014-10-31",
+            "accession": "0001108524-14-000023",
+            "filed": "2014-11-26"
+          }
+        ]
+      },
+      "status": "refused",
+      "filingCount": 22,
+      "v3": {
+        "status": "refused",
+        "value": null,
+        "growth": null,
+        "baseKind": null,
+        "baseMethod": "weighted",
+        "reasons": [
+          "NO_EPS",
+          "NO_GROWTH"
+        ],
+        "warnings": [
+          "PRICE_MISSING",
+          "STALE_DATA",
+          "CASH_PERIOD_LAG"
+        ],
+        "kernel": {
+          "model": "owner",
+          "base": null,
+          "growthPct": null,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": -2.0635,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        },
+        "discountRate": 10
+      },
+      "v3ContinuationCap2": null
+    },
+    {
+      "cik": 1163739,
+      "ticker": "NBR",
+      "exchange": "NYSE",
+      "shareClass": "ordinary-common",
+      "securitySource": "https://www.sec.gov/Archives/edgar/data/1163739/000104746915001506/a2223297z10-k.htm",
+      "entryShareAudit": {
+        "status": "cover-matched",
+        "cover": {
+          "cik": 1163739,
+          "ticker": "NBR",
+          "shareClass": "ordinary-common",
+          "accession": "0001047469-15-001506",
+          "asOf": "2015-02-26",
+          "shares": 329376998,
+          "source": "https://www.sec.gov/Archives/edgar/data/1163739/000104746915001506/a2223297z10-k.htm"
+        },
+        "latestStructuredFacts": [
+          {
+            "shares": 329376998,
+            "asOf": "2015-02-26",
+            "accession": "0001047469-15-001506",
+            "filed": "2015-03-02"
+          }
+        ]
+      },
+      "status": "ok",
+      "filingCount": 22,
+      "v3": {
+        "status": "ok",
+        "value": 6.89,
+        "growth": 0,
+        "baseKind": "median-fallback",
+        "baseMethod": "median-fallback",
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "PRICE_MISSING",
+          "NORMALIZED_EPS"
+        ],
+        "kernel": {
+          "model": "owner",
+          "base": 0.47,
+          "growthPct": 0,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": 16.3225,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        },
+        "discountRate": 10
+      },
+      "v3ContinuationCap2": 5.87
+    },
+    {
+      "cik": 1324404,
+      "ticker": "CF",
+      "exchange": "NYSE",
+      "shareClass": "ordinary-common",
+      "securitySource": "https://www.sec.gov/Archives/edgar/data/1324404/000162828015001077/cf-12312014x10k.htm",
+      "entryShareAudit": {
+        "status": "cover-matched",
+        "cover": {
+          "cik": 1324404,
+          "ticker": "CF",
+          "shareClass": "ordinary-common",
+          "accession": "0001628280-15-001077",
+          "asOf": "2015-01-31",
+          "shares": 47907912,
+          "source": "https://www.sec.gov/Archives/edgar/data/1324404/000162828015001077/cf-12312014x10k.htm"
+        },
+        "latestStructuredFacts": [
+          {
+            "shares": 47907912,
+            "asOf": "2015-01-31",
+            "accession": "0001628280-15-001077",
+            "filed": "2015-02-26"
+          }
+        ]
+      },
+      "status": "ok",
+      "filingCount": 26,
+      "v3": {
+        "status": "ok",
+        "value": 668.76,
+        "growth": 15,
+        "baseKind": "normalized",
+        "baseMethod": "weighted",
+        "reasons": [],
+        "warnings": [
+          "CAPPED_GROWTH",
+          "PRICE_MISSING",
+          "CASH_PERIOD_LAG"
+        ],
+        "kernel": {
+          "model": "owner",
+          "base": 24.6287,
+          "growthPct": 15,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": 47.5224,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        },
+        "discountRate": 10
+      },
+      "v3ContinuationCap2": 561.45
+    },
+    {
+      "cik": 1451505,
+      "ticker": "RIG",
+      "exchange": "NYSE",
+      "shareClass": "ordinary-common",
+      "securitySource": "https://www.sec.gov/Archives/edgar/data/1451505/000145150515000029/form10_k2014.htm",
+      "entryShareAudit": {
+        "status": "cover-conflict",
+        "cover": {
+          "cik": 1451505,
+          "ticker": "RIG",
+          "shareClass": "ordinary-common",
+          "accession": "0001451505-15-000029",
+          "asOf": "2015-02-17",
+          "shares": 362297133,
+          "source": "https://www.sec.gov/Archives/edgar/data/1451505/000145150515000029/form10_k2014.htm"
+        },
+        "latestStructuredFacts": [
+          {
+            "shares": 362242494,
+            "asOf": "2015-02-18",
+            "accession": "0001451505-15-000029",
+            "filed": "2015-02-26"
+          }
+        ]
+      },
+      "status": "refused",
+      "filingCount": 25,
+      "v3": {
+        "status": "refused",
+        "value": null,
+        "growth": null,
+        "baseKind": null,
+        "baseMethod": "weighted",
+        "reasons": [
+          "NO_EPS",
+          "NO_GROWTH"
+        ],
+        "warnings": [
+          "PRICE_MISSING"
+        ],
+        "kernel": {
+          "model": "owner",
+          "base": null,
+          "growthPct": null,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": 38.6243,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        },
+        "discountRate": 10
+      },
+      "v3ContinuationCap2": null
+    },
+    {
+      "cik": 1506307,
+      "ticker": "KMI",
+      "exchange": "NYSE",
+      "shareClass": "class-p-common",
+      "securitySource": "https://www.sec.gov/Archives/edgar/data/1506307/000150630715000014/kmi-2014x10k.htm",
+      "entryShareAudit": {
+        "status": "cover-matched",
+        "cover": {
+          "cik": 1506307,
+          "ticker": "KMI",
+          "shareClass": "class-p-common",
+          "accession": "0001506307-15-000014",
+          "asOf": "2015-02-02",
+          "shares": 2130052022,
+          "source": "https://www.sec.gov/Archives/edgar/data/1506307/000150630715000014/kmi-2014x10k.htm"
+        },
+        "latestStructuredFacts": [
+          {
+            "shares": 2130052022,
+            "asOf": "2015-02-02",
+            "accession": "0001506307-15-000014",
+            "filed": "2015-02-23"
+          }
+        ]
+      },
+      "status": "share-class-bridge-required"
+    }
+  ]
+}
