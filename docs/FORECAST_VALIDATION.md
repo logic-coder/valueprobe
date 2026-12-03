@@ -34,6 +34,8 @@
 
 `python scripts/research/v4-fsds-intake.py --midcap-identities --check` 用入场前的 SEC 文件初筛中盘批次的 400 条持仓。368 条得到唯一发行人线索，16 条与旧批次或已知继承主体重叠，另有 15 条暂未匹配、1 条匹配歧义。全部原始证券行保留。ACI Worldwide 的 CIK 及历史交易代码可由其同期申报复核。WIKI 原始收盘价显示，其基金期末对应交易日为 2012-09-28，42.26 美元与持仓隐含单价一致，2013-01-30 记录为 47.01 美元。单项报价用于核对入场时间，后续仍需逐条复核全批次报价和证券权利。 [ACI Worldwide 同期身份与代码](https://www.sec.gov/Archives/edgar/data/935036/000119312512461815/R1.htm)
 
+`python scripts/research/v4-supplemental-quote-evidence.py --midcap --check` 使用 `midcap-400-market-sources-2013.json` 中锁定指纹的两季度持股申报及 2013 年 1 月两份 SEC 结算归档。交易代码由入场前至少两个不同申报日印证，基金隐含单价与 2012-09-28 的 WIKI 原始收盘价对账，2013-01-30 入场收盘价再与 SEC 1 月 31 日记录的前一交易日收盘价核对。368 条发行人线索中，128 条完成报价核验，142 条缺少可用的 SEC 结算佐证，69 条未通过期末价格核验，29 条未核实代码。128 条仍须核对入场上市股类并复算估值。 [SEC 持股申报归档](https://www.sec.gov/data-research/sec-markets-data/insider-transactions-data-sets) · [SEC 结算价格字段](https://www.sec.gov/data/foiadocsfailsdatahtm)
+
 `python scripts/research/v4-fsds-intake.py --supplemental-identities --check` 用同一批入场前 SEC 申报初筛补充名单。62 条与旧名单或既有研究的发行人 CIK 重叠，1 条为重复发行人线索，1 条有多个名称匹配，49 条暂无匹配，余下 246 条具有唯一发行人线索。名称匹配只用于寻找同期原报，上市证券、股份类别与经济继承仍须核实。目前补充名单无已评分样本。
 
 `python scripts/research/v4-supplemental-quote-evidence.py --check` 从同一批 246 个发行人线索核对历史交易代码及入场报价。命令读取 `tmp-sec-fsds/2015q1_form345-complete.zip`，按归档指纹校验 SEC 一季度持股申报，且与 176 份先前查明的原始 XML 对账。代码须有两个入场前的不同申报日支持，且该窗口内对应唯一发行人。基金持仓市值除以股数须与 WIKI 年末原始收盘价吻合，入场日原始收盘价再与次日的 SEC 结算记录对账。179 条完成报价核验，41 条待核入场收盘价，5 条待核年末持仓价格，21 条待核代码。后续估值仍须核实交易所、股份类别与股权承继。 [SEC 持股申报归档](https://www.sec.gov/data-research/sec-markets-data/insider-transactions-data-sets) · [SEC 结算字段说明](https://www.sec.gov/data/foiadocsfailsdatahtm)

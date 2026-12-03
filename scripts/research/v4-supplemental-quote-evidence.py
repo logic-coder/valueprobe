@@ -48,15 +48,11 @@ def ownership_filings(path, observed, decision):
     return by_accession
 
 
-def read_verified_settlements(cache, reference, tickers):
-    session = reference["securitySettlementSession"]
-    if session != "20150304":
-        raise ValueError("Unverified settlement session for this cohort")
+def read_verified_settlements(cache, session, sources, tickers):
     series = defaultdict(list)
-    approved = {row["source"]: row["sha256"] for row in reference["sources"]}
-    for name in ("cnsfails201502b.zip", "cnsfails201503a.zip"):
+    for name, expected in sources.items():
         path = cache / name
-        if file_hash(path) != approved.get(SETTLEMENT_ROOT + name):
+        if file_hash(path) != expected:
             raise ValueError(f"Settlement archive hash differs from the original quote audit: {name}")
         for row in read_settlement(path, tickers):
             if row["settlementDate"] <= session:
@@ -69,11 +65,113 @@ def read_verified_settlements(cache, reference, tickers):
     return result
 
 
+def reconcile_quotes(cache, leads, reports, holding_quote_day, decision, settlement_session, settlement_sources):
+    targets = [row for row in leads["rows"] if row["status"] == "pending-security-and-succession-verification"]
+    if len({row["matches"][0]["cik"] for row in targets}) != len(targets):
+        raise ValueError("Historical securities must carry distinct issuer leads")
+    by_cik, by_ticker = defaultdict(list), defaultdict(set)
+    for row in reports.values():
+        by_cik[row["cik"]].append(row)
+        by_ticker[row["ticker"]].add(row["cik"])
+    securities = []
+    for holding in targets:
+        cik = holding["matches"][0]["cik"]
+        dates = defaultdict(set)
+        for filing in by_cik[cik]:
+            dates[filing["ticker"]].add(filing["filed"])
+        ticker = next(iter(dates)) if len(dates) == 1 else None
+        selected = sorted(by_cik[cik], key=lambda row: (row["filed"], row["accession"]))
+        witnesses = {row["filed"]: row for row in selected if row["ticker"] == ticker}
+        row = {"cik": cik, "sourceLine": holding["sourceLine"],
+               **({"sector": holding["sector"]} if "sector" in holding else {}),
+               "fundPriceUSD": round(holding["valueUSD"] / holding["shares"], 6),
+               "filedSymbolsByDayCount": {symbol: len(days) for symbol, days in sorted(dates.items())}}
+        if not ticker or len(witnesses) < 2 or len(by_ticker[ticker]) != 1:
+            securities.append({**row, "status": "issuer-symbol-unresolved"})
+            continue
+        securities.append({**row, "ticker": ticker, "ownershipWitnesses": list(witnesses.values())[-2:]})
+
+    tickers = {row["ticker"] for row in securities if "ticker" in row}
+    requests = {ticker.encode("ascii"): {day.encode("ascii") for day in (holding_quote_day, decision)} for ticker in tickers}
+    bars, wiki_digest = wiki_bars(cache / "quandl-wiki-prices.zip", requests, False)
+    settlements = read_verified_settlements(cache, settlement_session, settlement_sources, tickers)
+    for row in securities:
+        if "ticker" not in row:
+            continue
+        ticker = row["ticker"]
+        fund_bar, entry_bar = bars.get((ticker, holding_quote_day)), bars.get((ticker, decision))
+        settled = settlements[ticker]
+        status = "entry-quote-evidence-ready"
+        if not fund_bar or not same_price(fund_bar["close"], row["fundPriceUSD"]):
+            status = "fund-quote-unreconciled"
+        elif not entry_bar or not settled or not same_price(entry_bar["close"], settled["previousCloseUSD"]):
+            status = "entry-close-unreconciled"
+        row.update({"status": status, "wikiFundCloseUSD": fund_bar["close"] if fund_bar else None,
+                    "wikiEntryCloseUSD": entry_bar["close"] if entry_bar else None, "settlement": settled})
+    return securities, wiki_digest
+
+
+def write_report(output, report, check):
+    body = (json.dumps(report, indent=2, ensure_ascii=False, allow_nan=False) + "\n").encode("utf-8")
+    if check:
+        if output.read_bytes() != body:
+            raise ValueError(f"Quote evidence differs from the archived output: {output.name}")
+    else:
+        temporary = output.with_suffix(".tmp")
+        temporary.write_bytes(body)
+        temporary.replace(output)
+
+
+def midcap_quotes(cache, check):
+    registration_path = EVIDENCE.parent / "v4-continuation-preregistration-2013-midcap.json"
+    leads_path = EVIDENCE / "midcap-400-asof-issuer-leads-2013.json"
+    archives_path = EVIDENCE / "midcap-400-market-sources-2013.json"
+    registration, leads, archives = map(read_json, (registration_path, leads_path, archives_path))
+    universe = registration["universe"]
+    observed, decision = universe["observedAt"], universe["decisionAt"]
+    if leads["registrationSha256"] != file_hash(registration_path) or leads["decisionAt"] != decision:
+        raise ValueError("Midcap quote intake must use the frozen issuer leads")
+    if decision != "2013-01-30" or archives["settlementSession"] != "20130131":
+        raise ValueError("Unverified settlement session for the midcap cohort")
+    reports = {}
+    for item in archives["ownership"]:
+        name = item["file"]
+        path = cache / name
+        if file_hash(path) != item["sha256"]:
+            raise ValueError(f"Wrong original SEC ownership ZIP: {name}")
+        for accession, fields in ownership_filings(path, observed, decision).items():
+            if accession in reports and reports[accession] != fields:
+                raise ValueError(f"Conflicting midcap ownership filing: {accession}")
+            reports[accession] = fields
+    for control in archives["ownershipControls"]:
+        row = reports.get(control["accession"])
+        if row is None or any(row[key] != control[key] for key in ("cik", "ticker", "form")):
+            raise ValueError(f"Midcap ownership archive differs from original XML: {control['accession']}")
+    settlement_sources = {item["file"]: item["sha256"] for item in archives["settlements"]}
+    securities, wiki_digest = reconcile_quotes(cache, leads, reports, universe["holdingQuoteDate"], decision,
+                                               archives["settlementSession"], settlement_sources)
+    control = next(row for row in securities if row["cik"] == 935036)
+    if (control.get("ticker"), control.get("wikiFundCloseUSD"), control.get("wikiEntryCloseUSD")) != ("ACIW", 42.26, 47.01):
+        raise ValueError("Midcap quote control disagrees with the archived trading-day probe")
+    counts = dict(sorted(Counter(row["status"] for row in securities).items()))
+    report = {"schemaVersion": 1, "role": "midcap-market-evidence-before-exchange-class-and-claim-verification",
+              "decisionAt": decision, "observedAt": observed, "holdingQuoteDate": universe["holdingQuoteDate"],
+              "wikiArchive": {"sha256": wiki_digest, "md5": ARCHIVE_MD5, "field": "close"},
+              "inputSha256": {path.name: file_hash(path) for path in (registration_path, leads_path, archives_path)},
+              "counts": counts, "scoredIssuers": 0, "securities": securities}
+    write_report(EVIDENCE / "midcap-400-quote-evidence-2013.json", report, check)
+    print(json.dumps(counts, indent=2))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data-dir", type=Path, default=Path("tmp-sec-fsds"))
     parser.add_argument("--check", action="store_true")
+    parser.add_argument("--midcap", action="store_true")
     args = parser.parse_args()
+    if args.midcap:
+        midcap_quotes(args.data_dir, args.check)
+        return
     roster_path = EVIDENCE / "select-sector-spdr-supplement-2014.json"
     leads_path = EVIDENCE / "select-sector-fsds-supplemental-identities-2015.json"
     xml_controls_path = EVIDENCE / "select-sector-insider-symbols-2015.json"
@@ -103,48 +201,12 @@ def main():
     if not checked_controls:
         raise ValueError("Ownership archive has no overlap with reviewed original XML")
 
-    targets = [row for row in leads["rows"] if row["status"] == "pending-security-and-succession-verification"]
-    if len({row["matches"][0]["cik"] for row in targets}) != len(targets):
-        raise ValueError("Supplemental securities must carry distinct issuer leads")
-    by_cik, by_ticker = defaultdict(list), defaultdict(set)
-    for row in reports.values():
-        by_cik[row["cik"]].append(row)
-        by_ticker[row["ticker"]].add(row["cik"])
-    securities = []
-    for holding in targets:
-        cik = holding["matches"][0]["cik"]
-        dates = defaultdict(set)
-        for filing in by_cik[cik]:
-            dates[filing["ticker"]].add(filing["filed"])
-        ticker = next(iter(dates)) if len(dates) == 1 else None
-        selected = sorted(by_cik[cik], key=lambda row: (row["filed"], row["accession"]))
-        witnesses = {row["filed"]: row for row in selected if row["ticker"] == ticker}
-        row = {"cik": cik, "sourceLine": holding["sourceLine"], "sector": holding["sector"],
-               "fundPriceUSD": round(holding["valueUSD"] / holding["shares"], 6),
-               "filedSymbolsByDayCount": {symbol: len(days) for symbol, days in sorted(dates.items())}}
-        if not ticker or len(witnesses) < 2 or len(by_ticker[ticker]) != 1:
-            securities.append({**row, "status": "issuer-symbol-unresolved"})
-            continue
-        securities.append({**row, "ticker": ticker, "ownershipWitnesses": list(witnesses.values())[-2:]})
-
-    tickers = {row["ticker"] for row in securities if "ticker" in row}
-    requests = {ticker.encode("ascii"): {date.encode("ascii") for date in (observed, decision)} for ticker in tickers}
-    bars, wiki_digest = wiki_bars(args.data_dir / "quandl-wiki-prices.zip", requests, False)
-    # The earlier audit checks the same next-session close semantics and source hashes.
-    settlements = read_verified_settlements(args.data_dir, settlement_control, tickers)
-    for row in securities:
-        if "ticker" not in row:
-            continue
-        ticker = row["ticker"]
-        fund_bar, entry_bar = bars.get((ticker, observed)), bars.get((ticker, decision))
-        settled = settlements[ticker]
-        status = "entry-quote-evidence-ready"
-        if not fund_bar or not same_price(fund_bar["close"], row["fundPriceUSD"]):
-            status = "fund-quote-unreconciled"
-        elif not entry_bar or not settled or not same_price(entry_bar["close"], settled["previousCloseUSD"]):
-            status = "entry-close-unreconciled"
-        row.update({"status": status, "wikiFundCloseUSD": fund_bar["close"] if fund_bar else None,
-                    "wikiEntryCloseUSD": entry_bar["close"] if entry_bar else None, "settlement": settled})
+    session = settlement_control["securitySettlementSession"]
+    if session != "20150304":
+        raise ValueError("Unverified settlement session for this cohort")
+    approved = {row["source"]: row["sha256"] for row in settlement_control["sources"]}
+    settlements = {name: approved[SETTLEMENT_ROOT + name] for name in ("cnsfails201502b.zip", "cnsfails201503a.zip")}
+    securities, wiki_digest = reconcile_quotes(args.data_dir, leads, reports, observed, decision, session, settlements)
 
     counts = dict(sorted(Counter(row["status"] for row in securities).items()))
     report = {"schemaVersion": 1, "role": "supplemental-market-evidence-before-exchange-class-and-claim-verification",
@@ -153,15 +215,7 @@ def main():
               "wikiArchive": {"sha256": wiki_digest, "md5": ARCHIVE_MD5, "field": "close"},
               "inputSha256": {path.name: file_hash(path) for path in (roster_path, leads_path, xml_controls_path, settlement_control_path)},
               "counts": counts, "scoredIssuers": 0, "securities": securities}
-    output = EVIDENCE / "select-sector-supplemental-quote-evidence-2015.json"
-    body = (json.dumps(report, indent=2, ensure_ascii=False, allow_nan=False) + "\n").encode("utf-8")
-    if args.check:
-        if output.read_bytes() != body:
-            raise ValueError("Supplemental quote evidence differs from the archived output")
-    else:
-        temporary = output.with_suffix(".tmp")
-        temporary.write_bytes(body)
-        temporary.replace(output)
+    write_report(EVIDENCE / "select-sector-supplemental-quote-evidence-2015.json", report, args.check)
     print(json.dumps({"counts": counts, "originalXmlControlsMatched": checked_controls}, indent=2))
 
 
