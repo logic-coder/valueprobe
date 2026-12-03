@@ -109,6 +109,54 @@ const horizonCoverage = Object.fromEntries([...registration.outcome.monitoringHo
   return [years, { comparableWithContinuousSourceFields: matches.length, v3Positive: matches.filter((row) => row.signals.v3).length,
     candidatePositive: matches.filter((row) => row.signals[CONTINUATION_CANDIDATE.id]).length }]
 }))
+
+const supplementalReplay = read('v4-evidence/select-sector-supplemental-entry-replay-2015.json')
+const supplementalCash = read('v4-evidence/select-sector-supplemental-ownership-cash-2015.json')
+const claimPilot = read('v4-evidence/select-sector-claim-event-pilot-2015.json')
+assert.equal(supplementalReplay.role, 'supplemental-entry-replay-before-successor-and-cash-outcome-verification')
+assert.equal(supplementalCash.role, ownershipCash.role)
+assert.equal(claimPilot.role, 'selected-shareholder-transaction-paths-separate-from-operating-cash-scoring')
+assert.ok([supplementalReplay, supplementalCash, claimPilot].every((report) => report.decisionAt === effectiveDate))
+assert.deepEqual(supplementalReplay.candidate, CONTINUATION_CANDIDATE)
+assert.ok([supplementalReplay.counts.scoredIssuers, supplementalCash.scoredIssuers, claimPilot.scoredIssuers].every((count) => count === 0))
+const sectorsByCik = new Map(settledSecurities.securities.map(({ cik, holding }) => [cik, holding.sector]))
+const cashSources = new Map([...ownershipCash.issuers, ...supplementalCash.issuers].map((row) => [row.cik, row]))
+assert.equal(cashSources.size, ownershipCash.issuers.length + supplementalCash.issuers.length)
+const allEntries = [...expandedReplay.issuers, ...supplementalReplay.issuers]
+assert.equal(new Set(allEntries.map(({ cik }) => cik)).size, allEntries.length)
+const horizon = registration.outcome.minimumElapsedYears
+const candidateId = CONTINUATION_CANDIDATE.id
+const comparable = allEntries.filter(({ signals }) => signals).map((row) => {
+  const sector = row.sector ?? sectorsByCik.get(row.cik)
+  assert.ok(sector)
+  return { ...row, sector, hasContinuousCashFields: cashSources.get(row.cik)?.continuousSourceHorizons.includes(horizon) ?? false }
+})
+const entryPositive = comparable.filter(({ signals }) => signals[candidateId])
+const positiveWithFields = entryPositive.filter(({ hasContinuousCashFields }) => hasContinuousCashFields).length
+const { minimumResolvedSignals, maximumUnresolvedSignalShare, minimumSectorSignals } = registration.gates
+const requiredByPendingShareLimit = Math.ceil(entryPositive.length * (1 - maximumUnresolvedSignalShare))
+const sectorSignalCeilings = [...new Set(comparable.map(({ sector }) => sector))].sort().map((sector) => {
+  const signals = entryPositive.filter((row) => row.sector === sector)
+  return { sector, knownComparableIssuers: comparable.filter((row) => row.sector === sector).length,
+    candidateSignals: signals.length, candidateSignalsWithContinuousFields: signals.filter(({ hasContinuousCashFields }) => hasContinuousCashFields).length,
+    shortfallEvenIfEveryKnownSignalResolves: Math.max(0, minimumSectorSignals - signals.length) }
+})
+const knownCoverage = {
+  // These are upper bounds from currently matched source fields. Cash attribution can reduce them further.
+  comparableIssuers: comparable.length, comparableWithContinuousFields: comparable.filter(({ hasContinuousCashFields }) => hasContinuousCashFields).length,
+  candidateSignals: entryPositive.length, candidateSignalsWithContinuousFields: positiveWithFields,
+  minimumResolvedSignals, requiredByPendingShareLimit,
+  leastAdditionalResolvedSignalsWithCurrentEntries: Math.max(0, Math.max(minimumResolvedSignals, requiredByPendingShareLimit) - positiveWithFields),
+  leastPendingShareWithCurrentFields: entryPositive.length ? (entryPositive.length - positiveWithFields) / entryPositive.length : null,
+  minimumSectorSignals, sectorSignalCeilings,
+  pendingCandidateSignals: entryPositive.filter(({ hasContinuousCashFields }) => !hasContinuousCashFields).map(({ cik, ticker, sector }) => ({
+    cik, ticker, sector, annualSourceRows: cashSources.get(cik)?.filings.length ?? 0,
+  })),
+  knownSharedSuccessorPaths: claimPilot.cases.flatMap(({ cik, ticker, overlappingSuccessors }) => overlappingSuccessors.map((successor) => ({
+    sourceCik: cik, sourceTicker: ticker, successorCik: successor.cik, successorTicker: successor.ticker,
+  }))),
+  scoredIssuers: 0,
+}
 const replayByCik = new Map(entryReplay.securities.map((row) => [row.cik, row]))
 assert.equal(replayByCik.size, entryReplay.securities.length)
 const rejectedPriceImpacts = securityQuotes.securities.flatMap((row) => {
@@ -188,6 +236,7 @@ console.log(JSON.stringify({
   settledSecurityIntake: settledSecurities.counts,
   expandedEntryReplay: expandedReplay.counts,
   horizonCoverageBeforeClaimAttribution: horizonCoverage,
+  knownCoverageBeforeClaimAttribution: knownCoverage,
   rejectedPriceImpacts,
   counts,
   marketIntake: [...quoteIntake.values()],
