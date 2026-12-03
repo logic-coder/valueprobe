@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "decisionAt": "2015-03-03",
+  "role": "reviewed-transition-cash-evidence",
+  "cigna": {
+    "fromCik": 701221,
+    "toCik": 1739940,
+    "effectiveAt": "2018-12-20",
+    "transitionPeriodEnd": "2018-12-31",
+    "accountingPredecessorCik": 701221,
+    "acquireeIncludedFrom": "2018-12-20",
+    "financialSource": "https://www.sec.gov/Archives/edgar/data/1739940/000104746919000792/a2237767z10-k.htm",
+    "accountingSource": "https://www.sec.gov/Archives/edgar/data/1739940/000114036119013495/nt10002634x5_424b3.htm",
+    "2015Reclassification": {
+      "initialCfoMillionUSD": 2717,
+      "employeeTaxCashMovedToFinancingMillionUSD": 79,
+      "partnershipEarningsMovedToOperatingMillionUSD": 137,
+      "comparableCfoMillionUSD": 2933,
+      "source": "https://www.sec.gov/Archives/edgar/data/701221/000104746917000899/a2230937z10-k.htm"
+    },
+    "closingYear": {
+      "expressScriptsAcquisitionNetCashMillionUSD": 24062,
+      "newCommonSharesIssuedMillion": 137.6,
+      "parentOnlyOperatingCashMillionUSD": 145,
+      "consolidatedOperatingCashMillionUSD": 3770
+    },
+    "columns": ["fiscalYear", "cik", "accession", "filedAt", "primaryDocument", "cfoMillionUSD", "propertyPurchasesMillionUSD", "netPropertyPurchases", "basicWeightedShares", "netAcquisitionCashMillionUSD"],
+    "annual": [
+      [2017, 701221, "0001047469-18-001158", "2018-02-28", "a2234149z10-k.htm", 4086, 471, true, 250892000, 209],
+      [2018, 1739940, "0001047469-19-000792", "2019-02-28", "a2237767z10-k.htm", 3770, 528, false, 246652000, 24455],
+      [2019, 1739940, "0001739940-20-000006", "2020-02-27", "ci-20191231.htm", 9485, 1050, false, 375919000, 153],
+      [2020, 1739940, "0001739940-21-000007", "2021-02-25", "ci-20201231.htm", 10350, 1094, true, 364979000, 139],
+      [2021, 1739940, "0001739940-22-000007", "2022-02-24", "ci-20211231.htm", 7191, 1154, true, 337962000, 1833],
+      [2022, 1739940, "0001739940-23-000008", "2023-02-23", "ci-20221231.htm", 8656, 1295, true, 309546000, 0],
+      [2023, 1739940, "0001739940-24-000005", "2024-02-29", "ci-20231231.htm", 11813, 1573, true, 293892000, 447],
+      [2024, 1739940, "0001739940-25-000009", "2025-02-27", "ci-20241231.htm", 10363, 1406, true, 280294000, 131],
+      [2025, 1739940, "0001739940-26-000006", "2026-02-26", "ci-20251231.htm", 9601, 1212, true, 266744000, 597]
+    ]
+  },
+  "tsys": {
+    "fromCik": 721683,
+    "toCik": 1123360,
+    "effectiveAt": "2019-09-17",
+    "predecessorFirstHalf": {
+      "start": "2019-01-01", "end": "2019-06-30", "cfoThousandUSD": 395430,
+      "propertyPurchasesThousandUSD": 30844, "purchasedSoftwareThousandUSD": 61209, "developedSoftwareThousandUSD": 24817,
+      "source": "https://www.sec.gov/Archives/edgar/data/721683/000155837019006687/tss-20190630x10q.htm"
+    },
+    "successorNineMonths": {
+      "start": "2019-01-01", "end": "2019-09-30", "cfoThousandUSD": 1349389, "capexThousandUSD": 201017,
+      "source": "https://www.sec.gov/Archives/edgar/data/1123360/000112336019000034/gpn20190930-10q.htm"
+    },
+    "successorYear": {
+      "start": "2019-01-01", "end": "2019-12-31", "cfoThousandUSD": 1391278, "capexThousandUSD": 307868,
+      "source": "https://www.sec.gov/Archives/edgar/data/1123360/000112336020000009/gpn20191231-10k.htm"
+    }
+  }
+}
