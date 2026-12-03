@@ -77,7 +77,7 @@ def collect_covers(targets, directory, fetch):
         return list(pool.map(collect, targets))
 
 
-def supplemental_covers(cache, quotes, timing):
+def indexed_covers(cache, quotes, timing):
     import duckdb
 
     securities = [row for row in quotes["securities"] if row["status"] == "entry-quote-evidence-ready"]
@@ -115,20 +115,27 @@ def supplemental_covers(cache, quotes, timing):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data-dir", type=Path, default=Path("tmp-sec-fsds"))
-    parser.add_argument("--supplemental", action="store_true")
+    cohort = parser.add_mutually_exclusive_group()
+    cohort.add_argument("--supplemental", action="store_true")
+    cohort.add_argument("--midcap", action="store_true")
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--check", action="store_true")
     mode.add_argument("--fetch", action="store_true")
     args = parser.parse_args()
-    settlement_file = EVIDENCE / ("select-sector-supplemental-quote-evidence-2015.json" if args.supplemental else
+    settlement_file = EVIDENCE / ("midcap-400-quote-evidence-2013.json" if args.midcap else
+                                  "select-sector-supplemental-quote-evidence-2015.json" if args.supplemental else
                                   "select-sector-settlement-identity-audit-2015.json")
     timing_file = EVIDENCE / "select-sector-precise-filing-dates-2015.json.gz"
     settlement, timing = read_json(settlement_file), read_json(timing_file)
     decision = settlement["decisionAt"]
-    if timing["decisionAt"] != decision:
+    if args.midcap:
+        registry = EVIDENCE.parent / "v4-continuation-preregistration-2013-midcap.json"
+        if read_json(registry)["universe"]["decisionAt"] != decision or settlement["inputSha256"].get(registry.name) != file_hash(registry):
+            raise ValueError("Midcap exchange evidence must match the frozen entry cohort")
+    elif timing["decisionAt"] != decision:
         raise ValueError("Exchange and identity evidence disagree on the cut-off date")
-    if args.supplemental:
-        targets = supplemental_covers(args.data_dir, settlement, timing)
+    if args.supplemental or args.midcap:
+        targets = indexed_covers(args.data_dir, settlement, timing)
     else:
         by_cik = {}
         for row in timing["filings"]:
@@ -139,15 +146,17 @@ def main():
                 by_cik[row["cik"]] = {"filed": row["filingDate"], "accession": row["accession"], "source": row["primaryDocument"]}
         targets = [{"cik": row["cik"], "ticker": row["ticker"], "filing": by_cik.get(row["cik"])}
                    for row in settlement["securities"] if row["status"] == "fund-share-price-match"]
-    cache = args.data_dir / "entry-annual-covers-2015"
+    cache = args.data_dir / ("entry-annual-covers-2013-midcap" if args.midcap else "entry-annual-covers-2015")
     if args.fetch:
         cache.mkdir(exist_ok=True)
     rows = collect_covers(targets, cache, args.fetch)
     counts = dict(Counter(row["status"] for row in rows))
     report = {"schemaVersion": 1, "role": "entry-exchanges-and-common-share-covers", "decisionAt": decision,
-              "inputSha256": {settlement_file.name: file_hash(settlement_file), "entryFilingIndex": entry_filing_digest(timing)},
+              "inputSha256": {settlement_file.name: file_hash(settlement_file), "entryFilingIndex": entry_filing_digest(timing),
+                              **({registry.name: file_hash(registry)} if args.midcap else {})},
               "counts": counts, "securities": rows, "scoredIssuers": 0}
-    output = EVIDENCE / ("select-sector-supplemental-covers-2015.json" if args.supplemental else
+    output = EVIDENCE / ("midcap-400-covers-2013.json" if args.midcap else
+                         "select-sector-supplemental-covers-2015.json" if args.supplemental else
                          "select-sector-exchange-cover-evidence-2015.json")
     body = (json.dumps(report, indent=2, ensure_ascii=False) + "\n").encode("utf-8")
     if args.check:

@@ -36,6 +36,8 @@
 
 `python scripts/research/v4-supplemental-quote-evidence.py --midcap --check` 使用 `midcap-400-market-sources-2013.json` 中锁定指纹的两季度持股申报及 2013 年 1 月两份 SEC 结算归档。交易代码由入场前至少两个不同申报日印证，基金隐含单价与 2012-09-28 的 WIKI 原始收盘价对账，2013-01-30 入场收盘价再与 SEC 1 月 31 日记录的前一交易日收盘价核对。368 条发行人线索中，128 条完成报价核验，142 条缺少可用的 SEC 结算佐证，69 条未通过期末价格核验，29 条未核实代码。128 条仍须核对入场上市股类并复算估值。 [SEC 持股申报归档](https://www.sec.gov/data-research/sec-markets-data/insider-transactions-data-sets) · [SEC 结算价格字段](https://www.sec.gov/data/foiadocsfailsdatahtm)
 
+`python scripts/research/v4-exchange-cover-intake.py --midcap --check` 从已核报价的 128 家核对入场前最近一份可用年报。116 家通过普通股和上市地检查，其中 NYSE 100 家、Nasdaq 16 家。9 家仍需核对交易所或股份类别，2 家未核实证券登记表，1 家的原报封面尚不可用。报告保留来源与封面文本指纹，并继续保留所有待核记录。 [Acuity Brands 同期年报](https://www.sec.gov/Archives/edgar/data/1144215/000114421512000139/ayi-2012831x10k.htm)
+
 `python scripts/research/v4-fsds-intake.py --supplemental-identities --check` 用同一批入场前 SEC 申报初筛补充名单。62 条与旧名单或既有研究的发行人 CIK 重叠，1 条为重复发行人线索，1 条有多个名称匹配，49 条暂无匹配，余下 246 条具有唯一发行人线索。名称匹配只用于寻找同期原报，上市证券、股份类别与经济继承仍须核实。目前补充名单无已评分样本。
 
 `python scripts/research/v4-supplemental-quote-evidence.py --check` 从同一批 246 个发行人线索核对历史交易代码及入场报价。命令读取 `tmp-sec-fsds/2015q1_form345-complete.zip`，按归档指纹校验 SEC 一季度持股申报，且与 176 份先前查明的原始 XML 对账。代码须有两个入场前的不同申报日支持，且该窗口内对应唯一发行人。基金持仓市值除以股数须与 WIKI 年末原始收盘价吻合，入场日原始收盘价再与次日的 SEC 结算记录对账。179 条完成报价核验，41 条待核入场收盘价，5 条待核年末持仓价格，21 条待核代码。后续估值仍须核实交易所、股份类别与股权承继。 [SEC 持股申报归档](https://www.sec.gov/data-research/sec-markets-data/insider-transactions-data-sets) · [SEC 结算字段说明](https://www.sec.gov/data/foiadocsfailsdatahtm)
