@@ -40,6 +40,10 @@
 
 `python scripts/research/v4-companyfacts-intake.py --midcap` 提取并匹配 116 家在入场日前的 377,391 条财报事实。Apple 和 3M 只作档案对照，共核对 462 条同期事实。随后运行 `npx vite-node --script scripts/research/v4-supplemental-entry-replay.mjs --midcap --check`。115 家进入估值复算，101 家有可比公允价，v3 有 18 个正安全边际信号，候选有 13 个，5 个由正转非正。三批共录得 309 家可比、77 个 v3 正信号和 49 个候选正信号，结果期仍须核验。不同批次的发行人和已知继承路径按冻结规则排除重叠，行业门槛需等同期行业与现金归属证据完成后独立核对。
 
+中盘批次结果期可顺序运行 `v4-fsds-intake.py --annual-map --midcap`、`v4-fsds-intake.py --cash-scope --midcap`、`v4-filing-date-evidence.py --midcap` 和 `v4-ownership-cash-evidence.py --midcap` 重建。早期财报列示补齐了 2013 年一季度至 2015 年一季度的 9 个固定版本分片，下载时核验提交和 SHA-256，研究工件保存输入指纹。954 份首次年报中有 953 份核实了准确财年期间，895 份经营现金与其期间匹配。Acuity Brands 2023 年原报用于抽查 5.781 亿美元经营现金、6,670 万美元资本开支和 3,180.6 万基本加权股。 [SEC 财报档案说明](https://www.sec.gov/data-research/sec-markets-data/financial-statement-data-sets) · [Acuity Brands 2023 年报](https://www.sec.gov/Archives/edgar/data/1144215/000114421523000090/ayi-20230831.htm)
+
+`npm run research:v4:continuation-intake` 的 `midcapOutcomeCoverageBeforeClaimAttribution` 显示，中盘批次同时具备可比入场价与连续结果字段的 1、3、5、10 年样本分别为 40、29、26、17 家。十年组有 5 个 v3 正信号、4 个候选正信号。三批合并盘点有 67 家达到十年字段覆盖，其中候选正信号 18 个。若维持已知 49 个候选正信号，25% 未判定上限要求至少 37 个可判定信号。即使现有 18 个全部通过现金归属核验，仍至少差 19 个。各批都保留股权承继和现金归属待核项，合并盘点用于衡量资料缺口，正式评分仍为 0。
+
 `python scripts/research/v4-fsds-intake.py --supplemental-identities --check` 用同一批入场前 SEC 申报初筛补充名单。62 条与旧名单或既有研究的发行人 CIK 重叠，1 条为重复发行人线索，1 条有多个名称匹配，49 条暂无匹配，余下 246 条具有唯一发行人线索。名称匹配只用于寻找同期原报，上市证券、股份类别与经济继承仍须核实。目前补充名单无已评分样本。
 
 `python scripts/research/v4-supplemental-quote-evidence.py --check` 从同一批 246 个发行人线索核对历史交易代码及入场报价。命令读取 `tmp-sec-fsds/2015q1_form345-complete.zip`，按归档指纹校验 SEC 一季度持股申报，且与 176 份先前查明的原始 XML 对账。代码须有两个入场前的不同申报日支持，且该窗口内对应唯一发行人。基金持仓市值除以股数须与 WIKI 年末原始收盘价吻合，入场日原始收盘价再与次日的 SEC 结算记录对账。179 条完成报价核验，41 条待核入场收盘价，5 条待核年末持仓价格，21 条待核代码。后续估值仍须核实交易所、股份类别与股权承继。 [SEC 持股申报归档](https://www.sec.gov/data-research/sec-markets-data/insider-transactions-data-sets) · [SEC 结算字段说明](https://www.sec.gov/data/foiadocsfailsdatahtm)

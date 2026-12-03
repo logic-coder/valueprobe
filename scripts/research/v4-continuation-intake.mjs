@@ -104,11 +104,33 @@ assert.equal(ownershipCash.scoredIssuers, 0)
 assert.deepEqual(expandedReplay.candidate, CONTINUATION_CANDIDATE)
 const expandedByCik = new Map(expandedReplay.issuers.map((row) => [row.cik, row]))
 const cashByCik = new Map(ownershipCash.issuers.map((row) => [row.cik, row]))
-const horizonCoverage = Object.fromEntries([...registration.outcome.monitoringHorizonsYears, registration.outcome.minimumElapsedYears].map((years) => {
-  const matches = expandedReplay.issuers.filter((row) => row.signals && cashByCik.get(row.cik)?.continuousSourceHorizons.includes(years))
-  return [years, { comparableWithContinuousSourceFields: matches.length, v3Positive: matches.filter((row) => row.signals.v3).length,
-    candidatePositive: matches.filter((row) => row.signals[CONTINUATION_CANDIDATE.id]).length }]
-}))
+function coverageByHorizon (replay, cashByCik) {
+  return Object.fromEntries([...registration.outcome.monitoringHorizonsYears, registration.outcome.minimumElapsedYears].map((years) => {
+    const matches = replay.issuers.filter((row) => row.signals && cashByCik.get(row.cik)?.continuousSourceHorizons.includes(years))
+    return [years, { comparableWithContinuousSourceFields: matches.length, v3Positive: matches.filter((row) => row.signals.v3).length,
+      candidatePositive: matches.filter((row) => row.signals[CONTINUATION_CANDIDATE.id]).length }]
+  }))
+}
+const horizonCoverage = coverageByHorizon(expandedReplay, cashByCik)
+
+const midcapRegistration = 'v4-continuation-preregistration-2013-midcap.json'
+const midcapReg = read(midcapRegistration)
+const midcapReplay = read('v4-evidence/midcap-400-entry-replay-2013.json')
+const midcapCash = read('v4-evidence/midcap-400-ownership-cash-2013.json')
+assert.equal(midcapReplay.role, 'midcap-entry-replay-before-successor-and-cash-outcome-verification')
+assert.equal(midcapCash.role, ownershipCash.role)
+assert.equal(midcapReplay.decisionAt, midcapReg.universe.decisionAt)
+assert.equal(midcapCash.decisionAt, midcapReplay.decisionAt)
+for (const [name, directory, expectedHash] of [
+  [midcapRegistration, './', midcapReplay.inputSha256[midcapRegistration]],
+  ['midcap-400-covers-2013.json', './v4-evidence/', midcapCash.inputSha256['midcap-400-covers-2013.json']],
+]) {
+  assert.equal(createHash('sha256').update(readFileSync(new URL(`${directory}${name}`, import.meta.url))).digest('hex'), expectedHash)
+}
+assert.deepEqual(midcapReplay.candidate, CONTINUATION_CANDIDATE)
+assert.equal(midcapReplay.counts.scoredIssuers, 0)
+assert.equal(midcapCash.scoredIssuers, 0)
+const midcapCoverage = coverageByHorizon(midcapReplay, new Map(midcapCash.issuers.map((row) => [row.cik, row])))
 
 const supplementalReplay = read('v4-evidence/select-sector-supplemental-entry-replay-2015.json')
 const supplementalCash = read('v4-evidence/select-sector-supplemental-ownership-cash-2015.json')
@@ -236,6 +258,7 @@ console.log(JSON.stringify({
   settledSecurityIntake: settledSecurities.counts,
   expandedEntryReplay: expandedReplay.counts,
   horizonCoverageBeforeClaimAttribution: horizonCoverage,
+  midcapOutcomeCoverageBeforeClaimAttribution: midcapCoverage,
   knownCoverageBeforeClaimAttribution: knownCoverage,
   rejectedPriceImpacts,
   counts,

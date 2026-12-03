@@ -103,16 +103,20 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--data-dir", default="tmp-sec-fsds", type=Path)
     parser.add_argument("--check", action="store_true")
-    parser.add_argument("--supplemental", action="store_true")
+    cohort = parser.add_mutually_exclusive_group()
+    cohort.add_argument("--supplemental", action="store_true")
+    cohort.add_argument("--midcap", action="store_true")
     args = parser.parse_args()
     cache = args.data_dir
     if (cache / "revision.txt").read_text(encoding="utf-8").strip() != REVISION:
         raise ValueError("Unexpected submissions mirror revision")
     entry = EVIDENCE / "select-sector-fsds-entry-inventory-2015.json.gz"
-    cash = EVIDENCE / ("select-sector-fsds-supplemental-cash-scope-2015.json" if args.supplemental else
+    cash = EVIDENCE / ("midcap-400-cash-scope-2013.json" if args.midcap else
+                       "select-sector-fsds-supplemental-cash-scope-2015.json" if args.supplemental else
                        "select-sector-fsds-cash-scope-2015.json")
     cash_facts = read_json(cash)
-    entry_facts = {"decisionAt": cash_facts["decisionAt"], "filings": []} if args.supplemental else read_json(entry)
+    outcome_only = args.supplemental or args.midcap
+    entry_facts = {"decisionAt": cash_facts["decisionAt"], "filings": []} if outcome_only else read_json(entry)
     decision_at = date.fromisoformat(entry_facts["decisionAt"])
     if cash_facts["decisionAt"] != decision_at.isoformat():
         raise ValueError("Entry and cash inventories disagree on the decision date")
@@ -160,7 +164,7 @@ def main():
     data = {
         "schemaVersion": 1, "role": "filing-dates-before-claim-and-valuation-verification", "revision": REVISION,
         "decisionAt": decision_at.isoformat(), "inputSha256": {path.name: file_hash(path)
-                                                                for path in ((cash,) if args.supplemental else (entry, cash))},
+                                                                for path in ((cash,) if outcome_only else (entry, cash))},
         "submissionsShardSha256": hashes, "originalFilingCrossChecks": benchmarks, "counts": counts,
         "exactPeriodsChanged": sum(row.get("periodEnd", row["periodRounded"]) != row["periodRounded"] for row in rows),
         "timestampsReducedToFilingDate": sum(row.get("timingPrecision") == "filing-date-only" for row in rows),
@@ -168,7 +172,8 @@ def main():
         "scoredIssuers": 0, "filings": rows,
     }
     content = (json.dumps(data, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
-    output = EVIDENCE / ("select-sector-supplemental-filing-dates-2015.json.gz" if args.supplemental else
+    output = EVIDENCE / ("midcap-400-filing-dates-2013.json.gz" if args.midcap else
+                         "select-sector-supplemental-filing-dates-2015.json.gz" if args.supplemental else
                          "select-sector-precise-filing-dates-2015.json.gz")
     if args.check:
         if gzip.decompress(output.read_bytes()) != content:

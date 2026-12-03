@@ -152,25 +152,31 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data-dir", type=Path, default=Path("tmp-sec-fsds"))
     parser.add_argument("--check", action="store_true")
-    parser.add_argument("--supplemental", action="store_true")
+    cohort = parser.add_mutually_exclusive_group()
+    cohort.add_argument("--supplemental", action="store_true")
+    cohort.add_argument("--midcap", action="store_true")
     args = parser.parse_args()
     if (args.data_dir / "revision.txt").read_text(encoding="utf-8").strip() != REVISION:
         raise ValueError("Unexpected mirror revision")
-    lineage_file = EVIDENCE / ("select-sector-supplemental-covers-2015.json" if args.supplemental else
+    lineage_file = EVIDENCE / ("midcap-400-covers-2013.json" if args.midcap else
+                               "select-sector-supplemental-covers-2015.json" if args.supplemental else
                                "select-sector-security-lineage-2015.json")
-    scope_file = EVIDENCE / ("select-sector-fsds-supplemental-cash-scope-2015.json" if args.supplemental else
+    scope_file = EVIDENCE / ("midcap-400-cash-scope-2013.json" if args.midcap else
+                             "select-sector-fsds-supplemental-cash-scope-2015.json" if args.supplemental else
                              "select-sector-fsds-cash-scope-2015.json")
-    timing_file = EVIDENCE / ("select-sector-supplemental-filing-dates-2015.json.gz" if args.supplemental else
+    timing_file = EVIDENCE / ("midcap-400-filing-dates-2013.json.gz" if args.midcap else
+                              "select-sector-supplemental-filing-dates-2015.json.gz" if args.supplemental else
                               "select-sector-precise-filing-dates-2015.json.gz")
     entry_file = EVIDENCE / "select-sector-companyfacts-asof-2015.json.gz"
     lineage, cash, timing, entry = (read_json(path) for path in (lineage_file, scope_file, timing_file, entry_file))
     day = lineage["decisionAt"]
-    if any(report["decisionAt"] != day for report in (cash, timing, entry)):
+    if any(report["decisionAt"] != day for report in (cash, timing)) or (not args.midcap and entry["decisionAt"] != day):
         raise ValueError("Source inventories disagree on the decision date")
+    from_listings = args.supplemental or args.midcap
     identities = {row["cik"]: row["ticker"] for row in lineage["securities"]
-                  if not args.supplemental or row["status"] == "ordinary-listing-verified"}
+                  if not from_listings or row["status"] == "ordinary-listing-verified"}
     by_issuer = {issuer["cik"]: issuer["filings"] for issuer in cash["issuers"]}
-    if args.supplemental:
+    if from_listings:
         if not by_issuer.keys() <= identities.keys() or timing["inputSha256"].get(scope_file.name) != file_hash(scope_file):
             raise ValueError("Supplemental cash evidence disagrees with the verified securities or filing index")
         for cik in identities:
@@ -233,6 +239,10 @@ def main():
             "0001047469-17-000899": {BASIC_SHARES: 255_360_000,
                                     "NetCashProvidedByUsedInOperatingActivitiesContinuingOperations": 4_026_000_000},
         }
+    if args.midcap:
+        reference_capex = {"0001144215-23-000090": 66_700_000}
+        references = {"0001144215-23-000090": {BASIC_SHARES: 31_806_000,
+                                               "NetCashProvidedByUsedInOperatingActivities": 578_100_000}}
     by_accession = {row["accession"]: row for row in all_filings}
     controls = []
     for accession, facts in references.items():
@@ -253,7 +263,8 @@ def main():
     result = {"schemaVersion": 1, "role": "first-annual-filing-cash-and-share-claim-inputs",
               "decisionAt": day, "revision": REVISION, "counts": counts, "controls": controls, "scoredIssuers": 0,
               "inputSha256": {path.name: file_hash(path) for path in (lineage_file, scope_file, timing_file, entry_file)}, "issuers": issuers}
-    path = EVIDENCE / ("select-sector-supplemental-ownership-cash-2015.json" if args.supplemental else
+    path = EVIDENCE / ("midcap-400-ownership-cash-2013.json" if args.midcap else
+                       "select-sector-supplemental-ownership-cash-2015.json" if args.supplemental else
                        "select-sector-ownership-cash-evidence-2015.json")
     content = (json.dumps(result, indent=2, ensure_ascii=False, allow_nan=False) + "\n").encode("utf-8")
     if args.check:
