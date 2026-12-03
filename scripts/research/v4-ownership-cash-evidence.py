@@ -4,7 +4,7 @@ import argparse
 import json
 from collections import Counter, defaultdict
 from datetime import date
-from decimal import Decimal
+from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
 import duckdb
@@ -114,11 +114,28 @@ def filing_evidence(metadata, scope, facts):
     scale = reconcile_share_scale(aligned, groups)
     for tag in SCALE_ANCHORS:
         aligned.pop(tag, None)
+    financing_cash, disputed_cash = {}, []
+    if period_start:
+        for kind, evidence in scope.get("financingCashEvidence", {}).items():
+            by_report = defaultdict(list)
+            try:
+                for fact in evidence:
+                    by_report[fact["report"]].append(number(fact["valueUSD"]))
+            except (InvalidOperation, ValueError):
+                disputed_cash.append(kind)
+                continue
+            values = {value for values in by_report.values() for value in values}
+            if len(values) == 1 and all(len(values) == 1 for values in by_report.values()) and min(values) >= 0:
+                financing_cash[kind] = next(iter(values))
+            else:
+                disputed_cash.append(kind)
     return {"accession": metadata["accession"], "periodStart": period_start, "periodEnd": metadata["periodEnd"],
             "filed": metadata["filingDate"], "source": metadata.get("primaryDocument", metadata["filingIndex"]),
             "cashScope": scope["status"], "cfoUSD": scope.get("cfoUSD"), "capexUSD": scope.get("capexUSD"),
             **({"cashDurationQuarters": quarters} if quarters else {}),
             **({"unpaidCapitalEvidence": scope["unpaidCapitalEvidence"]} if "unpaidCapitalEvidence" in scope else {}),
+            **({"financingCashUSD": financing_cash} if financing_cash else {}),
+            **({"disputedFinancingCash": disputed_cash} if disputed_cash else {}),
             **({"shareScaleEvidence": scale} if scale else {}),
             **({"basicShareTagEvidence": alternate_evidence} if alternate_evidence else {}),
             "investmentWorkingCapitalEvidence": scope.get("investmentWorkingCapitalEvidence", []),

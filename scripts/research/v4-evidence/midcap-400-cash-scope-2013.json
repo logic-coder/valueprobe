@@ -187,7 +187,38 @@
     }
   },
   "missingQuarters": [],
-  "originalFilingCrossChecks": [],
+  "originalFilingCrossChecks": [
+    {
+      "accession": "0001445305-14-000820",
+      "financingCashTaggedUSD": {
+        "awardTaxWithholding": 6736000,
+        "deferredAcquisitionCash": -22628000
+      },
+      "source": "https://www.sec.gov/Archives/edgar/data/910521/000144530514000820/deck-20131231x10k.htm"
+    },
+    {
+      "accession": "0000910521-14-000013",
+      "financingCashTaggedUSD": {
+        "awardTaxWithholding": 3752000,
+        "deferredAcquisitionCash": 15852000
+      },
+      "source": "https://www.sec.gov/Archives/edgar/data/910521/000091052114000013/deck331201410-q.htm"
+    },
+    {
+      "accession": "0000910521-23-000016",
+      "financingCashTaggedUSD": {
+        "awardTaxWithholding": 16688000
+      },
+      "source": "https://www.sec.gov/Archives/edgar/data/910521/000091052123000016/deck-20230331.htm"
+    },
+    {
+      "accession": "0000814547-23-000022",
+      "financingCashTaggedUSD": {
+        "awardTaxWithholding": 76673000
+      },
+      "source": "https://www.sec.gov/Archives/edgar/data/814547/000081454723000022/fico-20230930.htm"
+    }
+  ],
   "counts": {
     "issuers": 114,
     "filings": 971,
@@ -196,6 +227,10 @@
       "cash-flow-line-unresolved": 409,
       "additional-investment-review": 2,
       "discontinued-scope-review": 47
+    },
+    "filingsWithFinancingCashEvidence": {
+      "awardTaxWithholding": 205,
+      "deferredAcquisitionCash": 38
     },
     "maturePathsWithAllCashLinesMatched": 27
   },
@@ -1447,7 +1482,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "319312000.0000",
-          "capexUSD": null
+          "capexUSD": null,
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "7",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2016",
+                "label": "Employee taxes paid for shares withheld",
+                "valueUSD": "5589000.0000",
+                "line": 33
+              }
+            ]
+          }
         },
         {
           "cik": 27996,
@@ -1474,7 +1521,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "338431000.0000",
-          "capexUSD": null
+          "capexUSD": null,
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "7",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2017",
+                "label": "Employee taxes paid for shares withheld",
+                "valueUSD": "9377000.0000",
+                "line": 33
+              }
+            ]
+          }
         },
         {
           "cik": 27996,
@@ -1501,7 +1560,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "339315000.0000",
-          "capexUSD": null
+          "capexUSD": null,
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "8",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2018",
+                "label": "Employee taxes paid for shares withheld",
+                "valueUSD": "7977000.0000",
+                "line": 35
+              }
+            ]
+          }
         },
         {
           "cik": 27996,
@@ -1528,7 +1599,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "286653000.0000",
-          "capexUSD": null
+          "capexUSD": null,
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "8",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2019",
+                "label": "Employee taxes paid for shares withheld",
+                "valueUSD": "3935000.0000",
+                "line": 34
+              }
+            ]
+          }
         },
         {
           "cik": 27996,
@@ -1555,7 +1638,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "217553000.0000",
-          "capexUSD": null
+          "capexUSD": null,
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "8",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2020",
+                "label": "Employee taxes paid for shares withheld",
+                "valueUSD": "2956000.0000",
+                "line": 37
+              }
+            ]
+          }
         },
         {
           "cik": 27996,
@@ -1582,7 +1677,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "210821000.0000",
-          "capexUSD": null
+          "capexUSD": null,
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "8",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2021",
+                "label": "Employee taxes paid for shares withheld",
+                "valueUSD": "5969000.0000",
+                "line": 37
+              }
+            ]
+          }
         },
         {
           "cik": 27996,
@@ -1893,7 +2000,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "206607000.0000",
-          "capexUSD": "13219000.0000"
+          "capexUSD": "13219000.0000",
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "8",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2017",
+                "label": "Shares withheld to pay taxes, long-term incentive plan",
+                "valueUSD": "1724000.0000",
+                "line": 46
+              }
+            ]
+          }
         },
         {
           "cik": 36146,
@@ -1928,7 +2047,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "239198000.0000",
-          "capexUSD": "14644000.0000"
+          "capexUSD": "14644000.0000",
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "8",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2018",
+                "label": "Shares withheld to pay taxes, long-term incentive plan",
+                "valueUSD": "1426000.0000",
+                "line": 45
+              }
+            ]
+          }
         },
         {
           "cik": 36146,
@@ -1963,7 +2094,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "116447000.0000",
-          "capexUSD": "17327000.0000"
+          "capexUSD": "17327000.0000",
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "8",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2019",
+                "label": "Shares withheld to pay taxes, long-term incentive plan",
+                "valueUSD": "1658000.0000",
+                "line": 46
+              }
+            ]
+          }
         },
         {
           "cik": 36146,
@@ -1998,7 +2141,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "65346000.0000",
-          "capexUSD": "22577000.0000"
+          "capexUSD": "22577000.0000",
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "8",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2020",
+                "label": "Shares withheld to pay taxes, long-term incentive plan",
+                "valueUSD": "1100000.0000",
+                "line": 43
+              }
+            ]
+          }
         },
         {
           "cik": 36146,
@@ -2033,7 +2188,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "348771000.0000",
-          "capexUSD": "27360000.0000"
+          "capexUSD": "27360000.0000",
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "8",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2021",
+                "label": "Shares withheld to pay taxes, long-term incentive plan",
+                "valueUSD": "1379000.0000",
+                "line": 43
+              }
+            ]
+          }
         },
         {
           "cik": 36146,
@@ -2068,7 +2235,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "296516000.0000",
-          "capexUSD": "26624000.0000"
+          "capexUSD": "26624000.0000",
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "8",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2022",
+                "label": "Shares withheld to pay taxes, long-term incentive plan",
+                "valueUSD": "1687000.0000",
+                "line": 44
+              }
+            ]
+          }
         },
         {
           "cik": 36146,
@@ -2103,7 +2282,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "196887000.0000",
-          "capexUSD": "40082000.0000"
+          "capexUSD": "40082000.0000",
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "8",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2023",
+                "label": "Shares withheld to pay taxes, long-term incentive plan",
+                "valueUSD": "1092000.0000",
+                "line": 43
+              }
+            ]
+          }
         }
       ]
     },
@@ -2675,7 +2866,19 @@
           ],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "951390000.0000",
-          "capexUSD": null
+          "capexUSD": null,
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "6",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2017",
+                "label": "Shares withheld for tax withholding obligations",
+                "valueUSD": "15926000.0000",
+                "line": 52
+              }
+            ]
+          }
         },
         {
           "cik": 48039,
@@ -3859,7 +4062,19 @@
             }
           ],
           "cfoUSD": "495777000.0000",
-          "capexUSD": "659425000.0000"
+          "capexUSD": "659425000.0000",
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "7",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2021",
+                "label": "Tax withholding on stock-based compensation",
+                "valueUSD": "4127000.0000",
+                "line": 42
+              }
+            ]
+          }
         },
         {
           "cik": 67716,
@@ -3902,7 +4117,19 @@
             }
           ],
           "cfoUSD": "510064000.0000",
-          "capexUSD": "656588000.0000"
+          "capexUSD": "656588000.0000",
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "7",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2022",
+                "label": "Tax withholding on stock-based compensation",
+                "valueUSD": "4904000.0000",
+                "line": 42
+              }
+            ]
+          }
         },
         {
           "cik": 67716,
@@ -5095,7 +5322,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "608201000.0000",
-          "capexUSD": "234422000.0000"
+          "capexUSD": "234422000.0000",
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "6",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2013",
+                "label": "Shares withheld to cover employee restricted stock taxes",
+                "valueUSD": "10955000.0000",
+                "line": 41
+              }
+            ]
+          }
         },
         {
           "cik": 75677,
@@ -5130,7 +5369,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "736100000.0000",
-          "capexUSD": "420200000.0000"
+          "capexUSD": "420200000.0000",
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "6",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2014",
+                "label": "Shares withheld to cover employee restricted stock taxes",
+                "valueUSD": "13200000.0000",
+                "line": 38
+              }
+            ]
+          }
         },
         {
           "cik": 75677,
@@ -5165,7 +5416,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "762600000.0000",
-          "capexUSD": "314500000.0000"
+          "capexUSD": "314500000.0000",
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "6",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2015",
+                "label": "Shares withheld to cover employee restricted stock taxes",
+                "valueUSD": "8700000.0000",
+                "line": 36
+              }
+            ]
+          }
         },
         {
           "cik": 75677,
@@ -5200,7 +5463,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "801200000.0000",
-          "capexUSD": "274300000.0000"
+          "capexUSD": "274300000.0000",
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "6",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2016",
+                "label": "Shares withheld to cover employee restricted stock taxes",
+                "valueUSD": "11200000.0000",
+                "line": 36
+              }
+            ]
+          }
         },
         {
           "cik": 75677,
@@ -5235,7 +5510,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "856100000.0000",
-          "capexUSD": "343000000.0000"
+          "capexUSD": "343000000.0000",
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "6",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2017",
+                "label": "Shares withheld to cover employee restricted stock taxes",
+                "valueUSD": "10800000.0000",
+                "line": 35
+              }
+            ]
+          }
         },
         {
           "cik": 75677,
@@ -5270,7 +5557,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "1180100000.0000",
-          "capexUSD": "551400000.0000"
+          "capexUSD": "551400000.0000",
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "6",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2018",
+                "label": "Shares withheld to cover employee restricted stock taxes",
+                "valueUSD": "7900000.0000",
+                "line": 34
+              }
+            ]
+          }
         },
         {
           "cik": 75677,
@@ -5305,7 +5604,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "1207400000.0000",
-          "capexUSD": "399500000.0000"
+          "capexUSD": "399500000.0000",
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "6",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2019",
+                "label": "Shares withheld to cover employee restricted stock taxes",
+                "valueUSD": "8200000.0000",
+                "line": 35
+              }
+            ]
+          }
         },
         {
           "cik": 75677,
@@ -5340,7 +5651,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "1032800000.0000",
-          "capexUSD": "421200000.0000"
+          "capexUSD": "421200000.0000",
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "6",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2020",
+                "label": "Shares withheld to cover employee restricted stock taxes",
+                "valueUSD": "10500000.0000",
+                "line": 39
+              }
+            ]
+          }
         },
         {
           "cik": 75677,
@@ -5375,7 +5698,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "1094100000.0000",
-          "capexUSD": "605100000.0000"
+          "capexUSD": "605100000.0000",
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "6",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2021",
+                "label": "Shares withheld to cover employee restricted stock taxes",
+                "valueUSD": "12900000.0000",
+                "line": 39
+              }
+            ]
+          }
         },
         {
           "cik": 75677,
@@ -5410,7 +5745,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "1495000000.0000",
-          "capexUSD": "824200000.0000"
+          "capexUSD": "824200000.0000",
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "6",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2022",
+                "label": "Shares withheld to cover employee restricted stock taxes",
+                "valueUSD": "15400000.0000",
+                "line": 39
+              }
+            ]
+          }
         },
         {
           "cik": 75677,
@@ -5445,7 +5792,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "1315100000.0000",
-          "capexUSD": "469700000.0000"
+          "capexUSD": "469700000.0000",
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "6",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2023",
+                "label": "Shares withheld to cover employee restricted stock taxes",
+                "valueUSD": "15700000.0000",
+                "line": 39
+              }
+            ]
+          }
         }
       ]
     },
@@ -6856,7 +7215,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "425850000.0000",
-          "capexUSD": "195934000.0000"
+          "capexUSD": "195934000.0000",
+          "financingCashEvidence": {
+            "deferredAcquisitionCash": [
+              {
+                "report": "7",
+                "tag": "PaymentForContingentConsiderationLiabilityFinancingActivities",
+                "taxonomy": "us-gaap/2019",
+                "label": "Payment of contingent consideration",
+                "valueUSD": "5500000.0000",
+                "line": 35
+              }
+            ]
+          }
         },
         {
           "cik": 91767,
@@ -6891,7 +7262,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "705621000.0000",
-          "capexUSD": "194127000.0000"
+          "capexUSD": "194127000.0000",
+          "financingCashEvidence": {
+            "deferredAcquisitionCash": [
+              {
+                "report": "7",
+                "tag": "PaymentForContingentConsiderationLiabilityFinancingActivities",
+                "taxonomy": "us-gaap/2020",
+                "label": "Payment of contingent consideration",
+                "valueUSD": "3000000.0000",
+                "line": 38
+              }
+            ]
+          }
         },
         {
           "cik": 91767,
@@ -6926,7 +7309,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "298672000.0000",
-          "capexUSD": "256019000.0000"
+          "capexUSD": "256019000.0000",
+          "financingCashEvidence": {
+            "deferredAcquisitionCash": [
+              {
+                "report": "8",
+                "tag": "PaymentForContingentConsiderationLiabilityFinancingActivities",
+                "taxonomy": "us-gaap/2021",
+                "label": "Payment of contingent consideration",
+                "valueUSD": "0.0000",
+                "line": 37
+              }
+            ]
+          }
         },
         {
           "cik": 91767,
@@ -6961,7 +7356,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "509049000.0000",
-          "capexUSD": "328769000.0000"
+          "capexUSD": "328769000.0000",
+          "financingCashEvidence": {
+            "deferredAcquisitionCash": [
+              {
+                "report": "8",
+                "tag": "PaymentForContingentConsiderationLiabilityFinancingActivities",
+                "taxonomy": "us-gaap/2022",
+                "label": "Payment of contingent consideration",
+                "valueUSD": "0.0000",
+                "line": 36
+              }
+            ]
+          }
         },
         {
           "cik": 91767,
@@ -8077,7 +8484,19 @@
           ],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "761600000.0000",
-          "capexUSD": null
+          "capexUSD": null,
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "7",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2017",
+                "label": "Purchase of shares to satisfy employee tax on vested stock",
+                "valueUSD": "14400000.0000",
+                "line": 41
+              }
+            ]
+          }
         },
         {
           "cik": 99780,
@@ -9438,7 +9857,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "77637000.0000",
-          "capexUSD": "1818000.0000"
+          "capexUSD": "1818000.0000",
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "7",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2016",
+                "label": "Taxes paid by withholding shares for tax purposes",
+                "valueUSD": "356000.0000",
+                "line": 40
+              }
+            ]
+          }
         },
         {
           "cik": 311094,
@@ -9473,7 +9904,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "80754000.0000",
-          "capexUSD": "2720000.0000"
+          "capexUSD": "2720000.0000",
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "7",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2017",
+                "label": "Taxes paid by withholding shares for tax purposes",
+                "valueUSD": "",
+                "line": 40
+              }
+            ]
+          }
         },
         {
           "cik": 311094,
@@ -9508,7 +9951,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "96629000.0000",
-          "capexUSD": "3123000.0000"
+          "capexUSD": "3123000.0000",
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "8",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2018",
+                "label": "Taxes paid by withholding shares for tax purposes",
+                "valueUSD": "",
+                "line": 41
+              }
+            ]
+          }
         },
         {
           "cik": 311094,
@@ -10041,7 +10496,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "990300000.0000",
-          "capexUSD": "98900000.0000"
+          "capexUSD": "98900000.0000",
+          "financingCashEvidence": {
+            "deferredAcquisitionCash": [
+              {
+                "report": "6",
+                "tag": "PaymentForContingentConsiderationLiabilityFinancingActivities",
+                "taxonomy": "us-gaap/2020",
+                "label": "Payment of business acquisition liabilities",
+                "valueUSD": "14500000.0000",
+                "line": 35
+              }
+            ]
+          }
         },
         {
           "cik": 313927,
@@ -10085,7 +10552,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "993800000.0000",
-          "capexUSD": "118800000.0000"
+          "capexUSD": "118800000.0000",
+          "financingCashEvidence": {
+            "deferredAcquisitionCash": [
+              {
+                "report": "6",
+                "tag": "PaymentForContingentConsiderationLiabilityFinancingActivities",
+                "taxonomy": "us-gaap/2021",
+                "label": "Payment of business acquisition liabilities",
+                "valueUSD": "0.0000",
+                "line": 35
+              }
+            ]
+          }
         },
         {
           "cik": 313927,
@@ -10137,7 +10616,19 @@
             }
           ],
           "cfoUSD": "885200000.0000",
-          "capexUSD": "178800000.0000"
+          "capexUSD": "178800000.0000",
+          "financingCashEvidence": {
+            "deferredAcquisitionCash": [
+              {
+                "report": "6",
+                "tag": "PaymentForContingentConsiderationLiabilityFinancingActivities",
+                "taxonomy": "us-gaap/2022",
+                "label": "Payment of business acquisition liabilities",
+                "valueUSD": "0.0000",
+                "line": 36
+              }
+            ]
+          }
         },
         {
           "cik": 313927,
@@ -10222,7 +10713,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "139396000.0000",
-          "capexUSD": "72605000.0000"
+          "capexUSD": "72605000.0000",
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "9",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2012",
+                "label": "Net settlement of restricted stock units for tax withholdings",
+                "valueUSD": "5464000.0000",
+                "line": 37
+              }
+            ]
+          }
         },
         {
           "cik": 316793,
@@ -10257,7 +10760,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "180086000.0000",
-          "capexUSD": "44111000.0000"
+          "capexUSD": "44111000.0000",
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "9",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2013",
+                "label": "Net settlement of restricted stock units for tax withholdings",
+                "valueUSD": "9433000.0000",
+                "line": 34
+              }
+            ]
+          }
         }
       ]
     },
@@ -10763,7 +11278,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "454476000.0000",
-          "capexUSD": "344037000.0000"
+          "capexUSD": "344037000.0000",
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "10",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2022",
+                "label": "Withheld shares for employee taxes on vested share-based compensation",
+                "valueUSD": "3165000.0000",
+                "line": 53
+              }
+            ]
+          }
         },
         {
           "cik": 354707,
@@ -10798,7 +11325,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "551471000.0000",
-          "capexUSD": "448296000.0000"
+          "capexUSD": "448296000.0000",
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "10",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2023",
+                "label": "Withheld shares for employee taxes on vested share-based compensation",
+                "valueUSD": "2371000.0000",
+                "line": 54
+              }
+            ]
+          }
         }
       ]
     },
@@ -11109,7 +11648,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "159135000.0000",
-          "capexUSD": null
+          "capexUSD": null,
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "8",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2017",
+                "label": "Shares Withheld for Tax Payments",
+                "valueUSD": "6177000.0000",
+                "line": 36
+              }
+            ]
+          }
         },
         {
           "cik": 706688,
@@ -11136,7 +11687,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "356498000.0000",
-          "capexUSD": null
+          "capexUSD": null,
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "8",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2018",
+                "label": "Shares Withheld for Tax Payments",
+                "valueUSD": "17347000.0000",
+                "line": 37
+              }
+            ]
+          }
         }
       ]
     },
@@ -11478,7 +12041,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "60055000.0000",
-          "capexUSD": "33843000.0000"
+          "capexUSD": "33843000.0000",
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "7",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2016",
+                "label": "Settlement of equity awards",
+                "valueUSD": "3698000.0000",
+                "line": 34
+              }
+            ]
+          }
         },
         {
           "cik": 716643,
@@ -11529,7 +12104,19 @@
             }
           ],
           "cfoUSD": "2328000.0000",
-          "capexUSD": "29571000.0000"
+          "capexUSD": "29571000.0000",
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "7",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2018",
+                "label": "Employee taxes paid for shares withheld",
+                "valueUSD": "2413000.0000",
+                "line": 40
+              }
+            ]
+          }
         },
         {
           "cik": 716643,
@@ -11579,7 +12166,19 @@
             }
           ],
           "cfoUSD": "-17524000.0000",
-          "capexUSD": "31616000.0000"
+          "capexUSD": "31616000.0000",
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "7",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2018",
+                "label": "Employee taxes paid for shares withheld",
+                "valueUSD": "2477000.0000",
+                "line": 41
+              }
+            ]
+          }
         },
         {
           "cik": 716643,
@@ -11629,7 +12228,19 @@
             }
           ],
           "cfoUSD": "-86409000.0000",
-          "capexUSD": "37494000.0000"
+          "capexUSD": "37494000.0000",
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "7",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2019",
+                "label": "Taxes paid for shares withheld",
+                "valueUSD": "2320000.0000",
+                "line": 44
+              }
+            ]
+          }
         },
         {
           "cik": 716643,
@@ -11672,7 +12283,19 @@
             }
           ],
           "cfoUSD": "-99883000.0000",
-          "capexUSD": "11475000.0000"
+          "capexUSD": "11475000.0000",
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "7",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2021",
+                "label": "Taxes paid for shares withheld",
+                "valueUSD": "348000.0000",
+                "line": 43
+              }
+            ]
+          }
         },
         {
           "cik": 716643,
@@ -11715,7 +12338,19 @@
             }
           ],
           "cfoUSD": "-38638000.0000",
-          "capexUSD": "5316000.0000"
+          "capexUSD": "5316000.0000",
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "8",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2021",
+                "label": "Taxes paid for shares withheld",
+                "valueUSD": "845000.0000",
+                "line": 37
+              }
+            ]
+          }
         },
         {
           "cik": 716643,
@@ -11758,7 +12393,19 @@
             }
           ],
           "cfoUSD": "-7889000.0000",
-          "capexUSD": "481000.0000"
+          "capexUSD": "481000.0000",
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "8",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2023",
+                "label": "Taxes paid for shares withheld",
+                "valueUSD": "36000.0000",
+                "line": 39
+              }
+            ]
+          }
         }
       ]
     },
@@ -12015,7 +12662,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "364127000.0000",
-          "capexUSD": "205404000.0000"
+          "capexUSD": "205404000.0000",
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "7",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2012",
+                "label": "Tax withholdings related to stock-based awards",
+                "valueUSD": "18637000.0000",
+                "line": 37
+              }
+            ]
+          }
         },
         {
           "cik": 719955,
@@ -12050,7 +12709,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "453769000.0000",
-          "capexUSD": "193953000.0000"
+          "capexUSD": "193953000.0000",
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "7",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2013",
+                "label": "Tax withholdings related to stock-based awards",
+                "valueUSD": "18096000.0000",
+                "line": 34
+              }
+            ]
+          }
         },
         {
           "cik": 719955,
@@ -12085,7 +12756,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "461697000.0000",
-          "capexUSD": "204800000.0000"
+          "capexUSD": "204800000.0000",
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "7",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2014",
+                "label": "Tax withholdings related to stock-based awards",
+                "valueUSD": "56977000.0000",
+                "line": 36
+              }
+            ]
+          }
         },
         {
           "cik": 719955,
@@ -12129,7 +12812,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "544026000.0000",
-          "capexUSD": "202935000.0000"
+          "capexUSD": "202935000.0000",
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "7",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2015",
+                "label": "Tax withholdings related to stock-based awards",
+                "valueUSD": "31790000.0000",
+                "line": 36
+              }
+            ]
+          }
         },
         {
           "cik": 719955,
@@ -12173,7 +12868,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "524709000.0000",
-          "capexUSD": "197414000.0000"
+          "capexUSD": "197414000.0000",
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "7",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2016",
+                "label": "Tax withholdings related to stock-based awards",
+                "valueUSD": "27062000.0000",
+                "line": 35
+              }
+            ]
+          }
         },
         {
           "cik": 719955,
@@ -12217,7 +12924,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "499704000.0000",
-          "capexUSD": "189712000.0000"
+          "capexUSD": "189712000.0000",
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "8",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2017",
+                "label": "Tax withholdings related to stock-based awards",
+                "valueUSD": "18130000.0000",
+                "line": 36
+              }
+            ]
+          }
         },
         {
           "cik": 719955,
@@ -12261,7 +12980,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "585986000.0000",
-          "capexUSD": "190102000.0000"
+          "capexUSD": "190102000.0000",
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "8",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2018",
+                "label": "Tax withholdings related to stock-based awards",
+                "valueUSD": "14437000.0000",
+                "line": 35
+              }
+            ]
+          }
         },
         {
           "cik": 719955,
@@ -12305,7 +13036,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "607294000.0000",
-          "capexUSD": "186276000.0000"
+          "capexUSD": "186276000.0000",
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "8",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2019",
+                "label": "Tax withholdings related to stock-based awards",
+                "valueUSD": "27752000.0000",
+                "line": 35
+              }
+            ]
+          }
         },
         {
           "cik": 719955,
@@ -12349,7 +13092,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "1274848000.0000",
-          "capexUSD": "169513000.0000"
+          "capexUSD": "169513000.0000",
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "8",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2020",
+                "label": "Tax withholdings related to stock-based awards",
+                "valueUSD": "31729000.0000",
+                "line": 33
+              }
+            ]
+          }
         },
         {
           "cik": 719955,
@@ -12393,7 +13148,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "1371147000.0000",
-          "capexUSD": "226517000.0000"
+          "capexUSD": "226517000.0000",
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "9",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2021",
+                "label": "Tax withholdings related to stock-based awards",
+                "valueUSD": "104235000.0000",
+                "line": 29
+              }
+            ]
+          }
         },
         {
           "cik": 719955,
@@ -12437,7 +13204,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "1052822000.0000",
-          "capexUSD": "354117000.0000"
+          "capexUSD": "354117000.0000",
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "9",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2022",
+                "label": "Tax withholdings related to stock-based awards",
+                "valueUSD": "81290000.0000",
+                "line": 28
+              }
+            ]
+          }
         }
       ]
     },
@@ -14491,7 +15270,19 @@
             }
           ],
           "cfoUSD": "601300000.0000",
-          "capexUSD": "269500000.0000"
+          "capexUSD": "269500000.0000",
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "8",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2022",
+                "label": "Acquisition of Common Stock for taxes on stock-based compensation",
+                "valueUSD": "8300000.0000",
+                "line": 39
+              }
+            ]
+          }
         },
         {
           "cik": 775158,
@@ -14702,7 +15493,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "221512000.0000",
-          "capexUSD": null
+          "capexUSD": null,
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "7",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2017",
+                "label": "Tax payments associated with stock-based compensation awards",
+                "valueUSD": "8476000.0000",
+                "line": 34
+              }
+            ]
+          }
         },
         {
           "cik": 795266,
@@ -14729,7 +15532,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "251042000.0000",
-          "capexUSD": null
+          "capexUSD": null,
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "7",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2019",
+                "label": "Tax payments associated with stock-based compensation awards",
+                "valueUSD": "7288000.0000",
+                "line": 35
+              }
+            ]
+          }
         },
         {
           "cik": 795266,
@@ -14764,7 +15579,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "310678000.0000",
-          "capexUSD": "28841000.0000"
+          "capexUSD": "28841000.0000",
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "7",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2020",
+                "label": "Tax payments associated with stock-based compensation awards",
+                "valueUSD": "9503000.0000",
+                "line": 33
+              }
+            ]
+          }
         },
         {
           "cik": 795266,
@@ -14799,7 +15626,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "-37296000.0000",
-          "capexUSD": "39399000.0000"
+          "capexUSD": "39399000.0000",
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "7",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2020",
+                "label": "Tax payments associated with stock-based compensation awards",
+                "valueUSD": "12337000.0000",
+                "line": 33
+              }
+            ]
+          }
         },
         {
           "cik": 795266,
@@ -14834,7 +15673,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "183418000.0000",
-          "capexUSD": "45234000.0000"
+          "capexUSD": "45234000.0000",
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "8",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2021",
+                "label": "Tax payments associated with stock-based compensation awards",
+                "valueUSD": "15902000.0000",
+                "line": 33
+              }
+            ]
+          }
         },
         {
           "cik": 795266,
@@ -14869,7 +15720,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "1082699000.0000",
-          "capexUSD": "35468000.0000"
+          "capexUSD": "35468000.0000",
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "8",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2023",
+                "label": "Tax payments associated with stock-based compensation awards",
+                "valueUSD": "14238000.0000",
+                "line": 33
+              }
+            ]
+          }
         }
       ]
     },
@@ -15612,7 +16475,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "272815000.0000",
-          "capexUSD": "30039000.0000"
+          "capexUSD": "30039000.0000",
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "8",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2014",
+                "label": "Shares acquired related to employee share-based compensation plans",
+                "valueUSD": "2326000.0000",
+                "line": 53
+              }
+            ]
+          }
         },
         {
           "cik": 801337,
@@ -15647,7 +16522,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "307185000.0000",
-          "capexUSD": "36115000.0000"
+          "capexUSD": "36115000.0000",
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "8",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2015",
+                "label": "Shares acquired related to employee share-based compensation plans",
+                "valueUSD": "5251000.0000",
+                "line": 52
+              }
+            ]
+          }
         },
         {
           "cik": 801337,
@@ -15674,7 +16561,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "398145000.0000",
-          "capexUSD": null
+          "capexUSD": null,
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "8",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2016",
+                "label": "Shares acquired related to employee share-based compensation plans",
+                "valueUSD": "11664000.0000",
+                "line": 56
+              }
+            ]
+          }
         },
         {
           "cik": 801337,
@@ -16044,7 +16943,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "239452000.0000",
-          "capexUSD": "48428000.0000"
+          "capexUSD": "48428000.0000",
+          "financingCashEvidence": {
+            "deferredAcquisitionCash": [
+              {
+                "report": "7",
+                "tag": "PaymentForContingentConsiderationLiabilityFinancingActivities",
+                "taxonomy": "us-gaap/2017",
+                "label": "Payment on liabilities related to acquisition and portfolio purchase",
+                "valueUSD": "3000000.0000",
+                "line": 34
+              }
+            ]
+          }
         },
         {
           "cik": 814184,
@@ -16079,7 +16990,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "556765000.0000",
-          "capexUSD": "56091000.0000"
+          "capexUSD": "56091000.0000",
+          "financingCashEvidence": {
+            "deferredAcquisitionCash": [
+              {
+                "report": "8",
+                "tag": "PaymentForContingentConsiderationLiabilityFinancingActivities",
+                "taxonomy": "us-gaap/2018",
+                "label": "Payment on liabilities related to acquisition and portfolio purchase",
+                "valueUSD": "2000000.0000",
+                "line": 39
+              }
+            ]
+          }
         }
       ]
     },
@@ -16217,7 +17140,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "132977000.0000",
-          "capexUSD": "24999000.0000"
+          "capexUSD": "24999000.0000",
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "6",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2015",
+                "label": "Taxes paid related to net share settlement of equity awards",
+                "valueUSD": "19461000.0000",
+                "line": 31
+              }
+            ]
+          }
         },
         {
           "cik": 814547,
@@ -16261,7 +17196,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "185231000.0000",
-          "capexUSD": "21969000.0000"
+          "capexUSD": "21969000.0000",
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "6",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2015",
+                "label": "Taxes paid related to net share settlement of equity awards",
+                "valueUSD": "29955000.0000",
+                "line": 29
+              }
+            ]
+          }
         },
         {
           "cik": 814547,
@@ -16305,7 +17252,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "225644000.0000",
-          "capexUSD": "19828000.0000"
+          "capexUSD": "19828000.0000",
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "6",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2017",
+                "label": "Taxes paid related to net share settlement of equity awards",
+                "valueUSD": "40232000.0000",
+                "line": 28
+              }
+            ]
+          }
         },
         {
           "cik": 814547,
@@ -16349,7 +17308,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "223052000.0000",
-          "capexUSD": "31299000.0000"
+          "capexUSD": "31299000.0000",
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "6",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2018",
+                "label": "Taxes paid related to net share settlement of equity awards",
+                "valueUSD": "44205000.0000",
+                "line": 35
+              }
+            ]
+          }
         },
         {
           "cik": 814547,
@@ -16393,7 +17364,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "260350000.0000",
-          "capexUSD": "23981000.0000"
+          "capexUSD": "23981000.0000",
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "6",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2019",
+                "label": "Taxes paid related to net share settlement of equity awards",
+                "valueUSD": "52996000.0000",
+                "line": 35
+              }
+            ]
+          }
         },
         {
           "cik": 814547,
@@ -16437,7 +17420,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "364916000.0000",
-          "capexUSD": "21989000.0000"
+          "capexUSD": "21989000.0000",
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "6",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2020",
+                "label": "Taxes paid related to net share settlement of equity awards",
+                "valueUSD": "102903000.0000",
+                "line": 37
+              }
+            ]
+          }
         },
         {
           "cik": 814547,
@@ -16481,7 +17476,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "423817000.0000",
-          "capexUSD": "7569000.0000"
+          "capexUSD": "7569000.0000",
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "7",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2020",
+                "label": "Taxes paid related to net share settlement of equity awards",
+                "valueUSD": "91609000.0000",
+                "line": 37
+              }
+            ]
+          }
         },
         {
           "cik": 814547,
@@ -16525,7 +17532,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "509450000.0000",
-          "capexUSD": "6029000.0000"
+          "capexUSD": "6029000.0000",
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "8",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2021",
+                "label": "Taxes paid related to net share settlement of equity awards",
+                "valueUSD": "50942000.0000",
+                "line": 36
+              }
+            ]
+          }
         },
         {
           "cik": 814547,
@@ -16569,7 +17588,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "468915000.0000",
-          "capexUSD": "4237000.0000"
+          "capexUSD": "4237000.0000",
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "8",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2023",
+                "label": "Taxes paid related to net share settlement of equity awards",
+                "valueUSD": "76673000.0000",
+                "line": 35
+              }
+            ]
+          }
         }
       ]
     },
@@ -16705,7 +17736,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "297366000.0000",
-          "capexUSD": "257613000.0000"
+          "capexUSD": "257613000.0000",
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "8",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2014",
+                "label": "Remittance of shares, net",
+                "valueUSD": "2793000.0000",
+                "line": 37
+              }
+            ]
+          }
         },
         {
           "cik": 822818,
@@ -16740,7 +17783,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "396383000.0000",
-          "capexUSD": "257196000.0000"
+          "capexUSD": "257196000.0000",
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "8",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2015",
+                "label": "Remittance of shares, net",
+                "valueUSD": "2159000.0000",
+                "line": 35
+              }
+            ]
+          }
         },
         {
           "cik": 822818,
@@ -16810,7 +17865,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "285698000.0000",
-          "capexUSD": "167007000.0000"
+          "capexUSD": "167007000.0000",
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "8",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2017",
+                "label": "Tax payments related to withholdings on vested restricted stock",
+                "valueUSD": "3149000.0000",
+                "line": 37
+              }
+            ]
+          }
         },
         {
           "cik": 822818,
@@ -16845,7 +17912,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "373210000.0000",
-          "capexUSD": "193344000.0000"
+          "capexUSD": "193344000.0000",
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "8",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2018",
+                "label": "Tax payments related to withholdings on vested restricted stock",
+                "valueUSD": "3266000.0000",
+                "line": 37
+              }
+            ]
+          }
         },
         {
           "cik": 822818,
@@ -16880,7 +17959,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "413192000.0000",
-          "capexUSD": "216324000.0000"
+          "capexUSD": "216324000.0000",
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "7",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2019",
+                "label": "Tax payments related to withholdings on vested restricted stock",
+                "valueUSD": "7429000.0000",
+                "line": 34
+              }
+            ]
+          }
         },
         {
           "cik": 822818,
@@ -16915,7 +18006,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "430597000.0000",
-          "capexUSD": "196256000.0000"
+          "capexUSD": "196256000.0000",
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "7",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2020",
+                "label": "Tax payments related to withholdings on vested restricted stock",
+                "valueUSD": "5331000.0000",
+                "line": 33
+              }
+            ]
+          }
         },
         {
           "cik": 822818,
@@ -16950,7 +18053,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "545997000.0000",
-          "capexUSD": "241856000.0000"
+          "capexUSD": "241856000.0000",
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "8",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2021",
+                "label": "Tax payments related to withholdings on vested restricted stock",
+                "valueUSD": "10805000.0000",
+                "line": 33
+              }
+            ]
+          }
         },
         {
           "cik": 822818,
@@ -16985,7 +18100,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "626214000.0000",
-          "capexUSD": "345056000.0000"
+          "capexUSD": "345056000.0000",
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "8",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2022",
+                "label": "Tax payments related to withholdings on vested restricted stock",
+                "valueUSD": "8801000.0000",
+                "line": 33
+              }
+            ]
+          }
         },
         {
           "cik": 822818,
@@ -17029,7 +18156,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "734552000.0000",
-          "capexUSD": "422300000.0000"
+          "capexUSD": "422300000.0000",
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "8",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2023",
+                "label": "Tax payments related to withholdings on vested restricted stock",
+                "valueUSD": "13838000.0000",
+                "line": 33
+              }
+            ]
+          }
         }
       ]
     },
@@ -17070,7 +18209,19 @@
           ],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "237427000.0000",
-          "capexUSD": null
+          "capexUSD": null,
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "7",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2013",
+                "label": "Funding of employee tax obligations upon the vesting of share-based payments",
+                "valueUSD": "11399000.0000",
+                "line": 43
+              }
+            ]
+          }
         },
         {
           "cik": 823094,
@@ -17105,7 +18256,19 @@
           ],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "44265000.0000",
-          "capexUSD": null
+          "capexUSD": null,
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "7",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2014",
+                "label": "Funding of employee tax obligations upon the vesting of share-based payments",
+                "valueUSD": "11848000.0000",
+                "line": 46
+              }
+            ]
+          }
         },
         {
           "cik": 823094,
@@ -17140,7 +18303,19 @@
           ],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "155058000.0000",
-          "capexUSD": null
+          "capexUSD": null,
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "7",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2015",
+                "label": "Funding of employee tax obligations upon the vesting of share-based payments",
+                "valueUSD": "8978000.0000",
+                "line": 46
+              }
+            ]
+          }
         },
         {
           "cik": 823094,
@@ -17175,7 +18350,19 @@
           ],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "158370000.0000",
-          "capexUSD": null
+          "capexUSD": null,
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "6",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2016",
+                "label": "Funding of employee tax obligations upon the vesting of share-based payments",
+                "valueUSD": "5890000.0000",
+                "line": 43
+              }
+            ]
+          }
         },
         {
           "cik": 823094,
@@ -17210,7 +18397,19 @@
           ],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "366185000.0000",
-          "capexUSD": null
+          "capexUSD": null,
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "6",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2017",
+                "label": "Funding of employee tax obligations upon the vesting of share-based payments",
+                "valueUSD": "16857000.0000",
+                "line": 43
+              }
+            ]
+          }
         },
         {
           "cik": 823094,
@@ -17245,7 +18444,19 @@
           ],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "-77812000.0000",
-          "capexUSD": null
+          "capexUSD": null,
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "6",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2018",
+                "label": "Funding of employee tax obligations upon the vesting of share-based payments",
+                "valueUSD": "10222000.0000",
+                "line": 42
+              }
+            ]
+          }
         }
       ]
     },
@@ -17930,7 +19141,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "190242000.0000",
-          "capexUSD": null
+          "capexUSD": null,
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "7",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2016",
+                "label": "Taxes paid in lieu of shares issued related to stock-based compensation plans",
+                "valueUSD": "3043000.0000",
+                "line": 30
+              }
+            ]
+          }
         },
         {
           "cik": 853816,
@@ -17957,7 +19180,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "138963000.0000",
-          "capexUSD": null
+          "capexUSD": null,
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "7",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2017",
+                "label": "Taxes paid in lieu of shares issued related to stock-based compensation plans",
+                "valueUSD": "881000.0000",
+                "line": 31
+              }
+            ]
+          }
         },
         {
           "cik": 853816,
@@ -17984,7 +19219,29 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "297901000.0000",
-          "capexUSD": null
+          "capexUSD": null,
+          "financingCashEvidence": {
+            "deferredAcquisitionCash": [
+              {
+                "report": "7",
+                "tag": "PaymentForContingentConsiderationLiabilityFinancingActivities",
+                "taxonomy": "us-gaap/2018",
+                "label": "Payment of contingent consideration",
+                "valueUSD": "985000.0000",
+                "line": 35
+              }
+            ],
+            "awardTaxWithholding": [
+              {
+                "report": "7",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2018",
+                "label": "Taxes paid in lieu of shares issued related to stock-based compensation plans",
+                "valueUSD": "3938000.0000",
+                "line": 31
+              }
+            ]
+          }
         },
         {
           "cik": 853816,
@@ -18011,7 +19268,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "307840000.0000",
-          "capexUSD": null
+          "capexUSD": null,
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "7",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2019",
+                "label": "Taxes paid in lieu of shares issued related to stock-based compensation plans",
+                "valueUSD": "8456000.0000",
+                "line": 31
+              }
+            ]
+          }
         },
         {
           "cik": 853816,
@@ -18038,7 +19307,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "210717000.0000",
-          "capexUSD": null
+          "capexUSD": null,
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "7",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2020",
+                "label": "Taxes paid in lieu of shares issued related to stock-based compensation plans",
+                "valueUSD": "3326000.0000",
+                "line": 33
+              }
+            ]
+          }
         },
         {
           "cik": 853816,
@@ -18065,7 +19346,29 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "276740000.0000",
-          "capexUSD": null
+          "capexUSD": null,
+          "financingCashEvidence": {
+            "deferredAcquisitionCash": [
+              {
+                "report": "7",
+                "tag": "PaymentForContingentConsiderationLiabilityFinancingActivities",
+                "taxonomy": "us-gaap/2021",
+                "label": "Payment of deferred consideration",
+                "valueUSD": "168000.0000",
+                "line": 37
+              }
+            ],
+            "awardTaxWithholding": [
+              {
+                "report": "7",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2021",
+                "label": "Taxes paid in lieu of shares issued related to stock-based compensation plans",
+                "valueUSD": "2342000.0000",
+                "line": 33
+              }
+            ]
+          }
         },
         {
           "cik": 853816,
@@ -18100,7 +19403,29 @@
             }
           ],
           "cfoUSD": "622659000.0000",
-          "capexUSD": null
+          "capexUSD": null,
+          "financingCashEvidence": {
+            "deferredAcquisitionCash": [
+              {
+                "report": "7",
+                "tag": "PaymentForContingentConsiderationLiabilityFinancingActivities",
+                "taxonomy": "us-gaap/2022",
+                "label": "Payment of deferred consideration",
+                "valueUSD": "0.0000",
+                "line": 37
+              }
+            ],
+            "awardTaxWithholding": [
+              {
+                "report": "7",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2022",
+                "label": "Taxes paid in lieu of shares issued related to stock-based compensation plans",
+                "valueUSD": "10428000.0000",
+                "line": 34
+              }
+            ]
+          }
         },
         {
           "cik": 853816,
@@ -18135,7 +19460,29 @@
             }
           ],
           "cfoUSD": "393648000.0000",
-          "capexUSD": null
+          "capexUSD": null,
+          "financingCashEvidence": {
+            "deferredAcquisitionCash": [
+              {
+                "report": "7",
+                "tag": "PaymentForContingentConsiderationLiabilityFinancingActivities",
+                "taxonomy": "us-gaap/2023",
+                "label": "Payment of deferred consideration",
+                "valueUSD": "0.0000",
+                "line": 34
+              }
+            ],
+            "awardTaxWithholding": [
+              {
+                "report": "7",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2023",
+                "label": "Taxes paid in lieu of shares issued related to stock-based compensation plans",
+                "valueUSD": "9185000.0000",
+                "line": 31
+              }
+            ]
+          }
         }
       ]
     },
@@ -18195,7 +19542,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "150071000.0000",
-          "capexUSD": null
+          "capexUSD": null,
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "7",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2014",
+                "label": "Taxes paid related to net share settlement of RSUs",
+                "valueUSD": "850000.0000",
+                "line": 58
+              }
+            ]
+          }
         },
         {
           "cik": 861842,
@@ -18222,7 +19581,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "176697000.0000",
-          "capexUSD": null
+          "capexUSD": null,
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "7",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2015",
+                "label": "Taxes paid related to net share settlement of RSUs",
+                "valueUSD": "227000.0000",
+                "line": 59
+              }
+            ]
+          }
         },
         {
           "cik": 861842,
@@ -18249,7 +19620,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "234402000.0000",
-          "capexUSD": null
+          "capexUSD": null,
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "7",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2016",
+                "label": "Taxes paid related to net share settlement of RSUs",
+                "valueUSD": "103000.0000",
+                "line": 56
+              }
+            ]
+          }
         },
         {
           "cik": 861842,
@@ -18276,7 +19659,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "248874000.0000",
-          "capexUSD": null
+          "capexUSD": null,
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "7",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2017",
+                "label": "Taxes paid related to net share settlement of RSUs",
+                "valueUSD": "5128000.0000",
+                "line": 57
+              }
+            ]
+          }
         },
         {
           "cik": 861842,
@@ -18303,7 +19698,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "336538000.0000",
-          "capexUSD": null
+          "capexUSD": null,
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "7",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2018",
+                "label": "Taxes paid related to net share settlement of RSUs",
+                "valueUSD": "3550000.0000",
+                "line": 59
+              }
+            ]
+          }
         },
         {
           "cik": 861842,
@@ -18330,7 +19737,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "434979000.0000",
-          "capexUSD": null
+          "capexUSD": null,
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "7",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2019",
+                "label": "Taxes paid related to net share settlement of RSUs",
+                "valueUSD": "2311000.0000",
+                "line": 59
+              }
+            ]
+          }
         },
         {
           "cik": 861842,
@@ -18357,7 +19776,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "319955000.0000",
-          "capexUSD": null
+          "capexUSD": null,
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "7",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2020",
+                "label": "Taxes paid related to net share settlement of RSUs",
+                "valueUSD": "1911000.0000",
+                "line": 54
+              }
+            ]
+          }
         },
         {
           "cik": 861842,
@@ -18384,7 +19815,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "334317000.0000",
-          "capexUSD": null
+          "capexUSD": null,
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "7",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2021",
+                "label": "Taxes paid related to net share settlement of RSUs",
+                "valueUSD": "2632000.0000",
+                "line": 50
+              }
+            ]
+          }
         },
         {
           "cik": 861842,
@@ -18411,7 +19854,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "467390000.0000",
-          "capexUSD": null
+          "capexUSD": null,
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "7",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2022",
+                "label": "Taxes paid related to net share settlement of RSUs",
+                "valueUSD": "2905000.0000",
+                "line": 50
+              }
+            ]
+          }
         },
         {
           "cik": 861842,
@@ -18438,7 +19893,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "384742000.0000",
-          "capexUSD": null
+          "capexUSD": null,
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "7",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2023",
+                "label": "Taxes paid related to net share settlement of RSUs",
+                "valueUSD": "4490000.0000",
+                "line": 49
+              }
+            ]
+          }
         }
       ]
     },
@@ -18802,7 +20269,19 @@
             }
           ],
           "cfoUSD": "2118600000.0000",
-          "capexUSD": "341800000.0000"
+          "capexUSD": "341800000.0000",
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "8",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2022",
+                "label": "Payments for taxes related to net share settlements",
+                "valueUSD": "39700000.0000",
+                "line": 31
+              }
+            ]
+          }
         },
         {
           "cik": 861884,
@@ -19882,7 +21361,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "483100000.0000",
-          "capexUSD": "64700000.0000"
+          "capexUSD": "64700000.0000",
+          "financingCashEvidence": {
+            "deferredAcquisitionCash": [
+              {
+                "report": "7",
+                "tag": "PaymentForContingentConsiderationLiabilityFinancingActivities",
+                "taxonomy": "us-gaap/2017",
+                "label": "Payments of contingent consideration for acquisitions",
+                "valueUSD": "18600000.0000",
+                "line": 24
+              }
+            ]
+          }
         },
         {
           "cik": 871763,
@@ -19917,7 +21408,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "814400000.0000",
-          "capexUSD": "52900000.0000"
+          "capexUSD": "52900000.0000",
+          "financingCashEvidence": {
+            "deferredAcquisitionCash": [
+              {
+                "report": "7",
+                "tag": "PaymentForContingentConsiderationLiabilityFinancingActivities",
+                "taxonomy": "us-gaap/2019",
+                "label": "Payments of contingent consideration for acquisitions",
+                "valueUSD": "22800000.0000",
+                "line": 27
+              }
+            ]
+          }
         },
         {
           "cik": 871763,
@@ -19952,7 +21455,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "936400000.0000",
-          "capexUSD": "50700000.0000"
+          "capexUSD": "50700000.0000",
+          "financingCashEvidence": {
+            "deferredAcquisitionCash": [
+              {
+                "report": "7",
+                "tag": "PaymentForContingentConsiderationLiabilityFinancingActivities",
+                "taxonomy": "us-gaap/2020",
+                "label": "Payments of contingent consideration for acquisitions",
+                "valueUSD": "1900000.0000",
+                "line": 28
+              }
+            ]
+          }
         },
         {
           "cik": 871763,
@@ -19987,7 +21502,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "644800000.0000",
-          "capexUSD": "64200000.0000"
+          "capexUSD": "64200000.0000",
+          "financingCashEvidence": {
+            "deferredAcquisitionCash": [
+              {
+                "report": "7",
+                "tag": "PaymentForContingentConsiderationLiabilityFinancingActivities",
+                "taxonomy": "us-gaap/2021",
+                "label": "Payments of contingent consideration for acquisitions",
+                "valueUSD": "6300000.0000",
+                "line": 28
+              }
+            ]
+          }
         },
         {
           "cik": 871763,
@@ -20022,7 +21549,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "423300000.0000",
-          "capexUSD": "75600000.0000"
+          "capexUSD": "75600000.0000",
+          "financingCashEvidence": {
+            "deferredAcquisitionCash": [
+              {
+                "report": "7",
+                "tag": "PaymentForContingentConsiderationLiabilityFinancingActivities",
+                "taxonomy": "us-gaap/2022",
+                "label": "Payments of contingent consideration for acquisitions",
+                "valueUSD": "3800000.0000",
+                "line": 28
+              }
+            ]
+          }
         },
         {
           "cik": 871763,
@@ -20057,7 +21596,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "348200000.0000",
-          "capexUSD": "78200000.0000"
+          "capexUSD": "78200000.0000",
+          "financingCashEvidence": {
+            "deferredAcquisitionCash": [
+              {
+                "report": "7",
+                "tag": "PaymentForContingentConsiderationLiabilityFinancingActivities",
+                "taxonomy": "us-gaap/2023",
+                "label": "Payments of contingent consideration for acquisitions",
+                "valueUSD": "0.0000",
+                "line": 27
+              }
+            ]
+          }
         }
       ]
     },
@@ -21306,7 +22857,19 @@
           ],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "1338514000.0000",
-          "capexUSD": null
+          "capexUSD": null,
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "7",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2012",
+                "label": "Net share settlement from issuance of stock awards",
+                "valueUSD": "16220000.0000",
+                "line": 42
+              }
+            ]
+          }
         },
         {
           "cik": 893538,
@@ -21341,7 +22904,19 @@
           ],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "1456575000.0000",
-          "capexUSD": null
+          "capexUSD": null,
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "7",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2014",
+                "label": "Net share settlement from issuance of stock awards",
+                "valueUSD": "10624000.0000",
+                "line": 36
+              }
+            ]
+          }
         },
         {
           "cik": 893538,
@@ -21376,7 +22951,19 @@
           ],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "978352000.0000",
-          "capexUSD": null
+          "capexUSD": null,
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "7",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2015",
+                "label": "Net share settlement from issuance of stock awards",
+                "valueUSD": "8678000.0000",
+                "line": 39
+              }
+            ]
+          }
         },
         {
           "cik": 893538,
@@ -21420,7 +23007,19 @@
           ],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "552804000.0000",
-          "capexUSD": null
+          "capexUSD": null,
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "7",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2016",
+                "label": "Net share settlement from issuance of stock awards",
+                "valueUSD": "2354000.0000",
+                "line": 41
+              }
+            ]
+          }
         },
         {
           "cik": 893538,
@@ -21455,7 +23054,19 @@
           ],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "515390000.0000",
-          "capexUSD": null
+          "capexUSD": null,
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "7",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2017",
+                "label": "Net share settlement from issuance of stock awards",
+                "valueUSD": "1240000.0000",
+                "line": 41
+              }
+            ]
+          }
         },
         {
           "cik": 893538,
@@ -21639,7 +23250,19 @@
           ],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "1686406000.0000",
-          "capexUSD": null
+          "capexUSD": null,
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "8",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2022",
+                "label": "Net share settlement from issuance of stock awards",
+                "valueUSD": "25129000.0000",
+                "line": 30
+              }
+            ]
+          }
         },
         {
           "cik": 893538,
@@ -21674,7 +23297,19 @@
           ],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "1574394000.0000",
-          "capexUSD": null
+          "capexUSD": null,
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "8",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2023",
+                "label": "Net share settlement from issuance of stock awards",
+                "valueUSD": "7882000.0000",
+                "line": 31
+              }
+            ]
+          }
         }
       ]
     },
@@ -22261,7 +23896,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "166873000.0000",
-          "capexUSD": "48530000.0000"
+          "capexUSD": "48530000.0000",
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "8",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2017",
+                "label": "Payments of tax withholdings related to stock-based awards",
+                "valueUSD": "6740000.0000",
+                "line": 30
+              }
+            ]
+          }
         },
         {
           "cik": 897429,
@@ -22296,7 +23943,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "158074000.0000",
-          "capexUSD": "54187000.0000"
+          "capexUSD": "54187000.0000",
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "8",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2018",
+                "label": "Payments of tax withholdings related to share-based awards",
+                "valueUSD": "3715000.0000",
+                "line": 28
+              }
+            ]
+          }
         },
         {
           "cik": 897429,
@@ -22331,7 +23990,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "33344000.0000",
-          "capexUSD": "33939000.0000"
+          "capexUSD": "33939000.0000",
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "8",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2019",
+                "label": "Payments of tax withholdings related to share-based awards",
+                "valueUSD": "2550000.0000",
+                "line": 28
+              }
+            ]
+          }
         },
         {
           "cik": 897429,
@@ -22366,7 +24037,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "-97832000.0000",
-          "capexUSD": "11360000.0000"
+          "capexUSD": "11360000.0000",
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "8",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2020",
+                "label": "Payments of tax withholdings related to share-based awards",
+                "valueUSD": "1140000.0000",
+                "line": 34
+              }
+            ]
+          }
         },
         {
           "cik": 897429,
@@ -22401,7 +24084,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "62611000.0000",
-          "capexUSD": "13245000.0000"
+          "capexUSD": "13245000.0000",
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "9",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2021",
+                "label": "Payments of tax withholdings related to share-based awards",
+                "valueUSD": "1904000.0000",
+                "line": 33
+              }
+            ]
+          }
         },
         {
           "cik": 897429,
@@ -22436,7 +24131,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "161592000.0000",
-          "capexUSD": "41989000.0000"
+          "capexUSD": "41989000.0000",
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "9",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2022",
+                "label": "Payments of tax withholdings related to share-based awards",
+                "valueUSD": "8836000.0000",
+                "line": 33
+              }
+            ]
+          }
         }
       ]
     },
@@ -22617,7 +24324,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "492058000.0000",
-          "capexUSD": "172178000.0000"
+          "capexUSD": "172178000.0000",
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "7",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2017",
+                "label": "Payments for employee stock-based tax withholdings",
+                "valueUSD": "135433000.0000",
+                "line": 39
+              }
+            ]
+          }
         },
         {
           "cik": 900075,
@@ -22652,7 +24371,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "535069000.0000",
-          "capexUSD": "287910000.0000"
+          "capexUSD": "287910000.0000",
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "7",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2018",
+                "label": "Payments for employee stock-based tax withholdings",
+                "valueUSD": "1115000.0000",
+                "line": 42
+              }
+            ]
+          }
         },
         {
           "cik": 900075,
@@ -22687,7 +24418,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "646646000.0000",
-          "capexUSD": "373883000.0000"
+          "capexUSD": "373883000.0000",
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "7",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2019",
+                "label": "Payments for employee stock-based tax withholdings",
+                "valueUSD": "46888000.0000",
+                "line": 40
+              }
+            ]
+          }
         },
         {
           "cik": 900075,
@@ -22722,7 +24465,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "917885000.0000",
-          "capexUSD": "591972000.0000"
+          "capexUSD": "591972000.0000",
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "7",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2020",
+                "label": "Payments for employee stock-based tax withholdings",
+                "valueUSD": "103451000.0000",
+                "line": 33
+              }
+            ]
+          }
         },
         {
           "cik": 900075,
@@ -22757,7 +24512,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "990891000.0000",
-          "capexUSD": "462996000.0000"
+          "capexUSD": "462996000.0000",
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "7",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2021",
+                "label": "Payments for employee stock-based tax withholdings",
+                "valueUSD": "6145000.0000",
+                "line": 31
+              }
+            ]
+          }
         },
         {
           "cik": 900075,
@@ -22792,7 +24559,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "1176683000.0000",
-          "capexUSD": "337448000.0000"
+          "capexUSD": "337448000.0000",
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "8",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2022",
+                "label": "Payments for employee stock-based tax withholdings",
+                "valueUSD": "1925000.0000",
+                "line": 34
+              }
+            ]
+          }
         },
         {
           "cik": 900075,
@@ -22827,7 +24606,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "1364210000.0000",
-          "capexUSD": "516636000.0000"
+          "capexUSD": "516636000.0000",
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "8",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2023",
+                "label": "Payments for employee stock-based tax withholdings",
+                "valueUSD": "4709000.0000",
+                "line": 33
+              }
+            ]
+          }
         }
       ]
     },
@@ -22877,7 +24668,29 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "262125000.0000",
-          "capexUSD": "79829000.0000"
+          "capexUSD": "79829000.0000",
+          "financingCashEvidence": {
+            "deferredAcquisitionCash": [
+              {
+                "report": "6",
+                "tag": "PaymentOfContingentConsideration",
+                "taxonomy": "0001445305-14-000820",
+                "label": "Contingent consideration paid",
+                "valueUSD": "-22628000.0000",
+                "line": 33
+              }
+            ],
+            "awardTaxWithholding": [
+              {
+                "report": "6",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2013",
+                "label": "Cash paid for shares withheld for taxes",
+                "valueUSD": "6736000.0000",
+                "line": 29
+              }
+            ]
+          }
         },
         {
           "cik": 910521,
@@ -22922,7 +24735,29 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "47909000.0000",
-          "capexUSD": "17603000.0000"
+          "capexUSD": "17603000.0000",
+          "financingCashEvidence": {
+            "deferredAcquisitionCash": [
+              {
+                "report": "5",
+                "tag": "PaymentOfContingentConsiderationAndDeferredPayments",
+                "taxonomy": "0000910521-14-000013",
+                "label": "Contingent consideration and deferred payments paid",
+                "valueUSD": "15852000.0000",
+                "line": 29
+              }
+            ],
+            "awardTaxWithholding": [
+              {
+                "report": "5",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2013",
+                "label": "Cash paid for shares withheld for taxes",
+                "valueUSD": "3752000.0000",
+                "line": 27
+              }
+            ]
+          }
         },
         {
           "cik": 910521,
@@ -22966,7 +24801,29 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "169654000.0000",
-          "capexUSD": "91147000.0000"
+          "capexUSD": "91147000.0000",
+          "financingCashEvidence": {
+            "deferredAcquisitionCash": [
+              {
+                "report": "6",
+                "tag": "PaymentofContingentConsideration",
+                "taxonomy": "0000910521-15-000018",
+                "label": "Contingent consideration paid",
+                "valueUSD": "115000.0000",
+                "line": 34
+              }
+            ],
+            "awardTaxWithholding": [
+              {
+                "report": "6",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2013",
+                "label": "Cash paid for shares withheld for taxes",
+                "valueUSD": "5674000.0000",
+                "line": 30
+              }
+            ]
+          }
         },
         {
           "cik": 910521,
@@ -23010,7 +24867,29 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "125581000.0000",
-          "capexUSD": "65356000.0000"
+          "capexUSD": "65356000.0000",
+          "financingCashEvidence": {
+            "deferredAcquisitionCash": [
+              {
+                "report": "6",
+                "tag": "PaymentofContingentConsideration",
+                "taxonomy": "0000910521-16-000058",
+                "label": "Contingent consideration paid",
+                "valueUSD": "445000.0000",
+                "line": 37
+              }
+            ],
+            "awardTaxWithholding": [
+              {
+                "report": "6",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2015",
+                "label": "Cash paid for shares withheld for taxes",
+                "valueUSD": "3691000.0000",
+                "line": 33
+              }
+            ]
+          }
         },
         {
           "cik": 910521,
@@ -23054,7 +24933,29 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "198677000.0000",
-          "capexUSD": "44499000.0000"
+          "capexUSD": "44499000.0000",
+          "financingCashEvidence": {
+            "deferredAcquisitionCash": [
+              {
+                "report": "6",
+                "tag": "PaymentofContingentConsideration",
+                "taxonomy": "0000910521-17-000008",
+                "label": "Contingent consideration paid",
+                "valueUSD": "20058000.0000",
+                "line": 38
+              }
+            ],
+            "awardTaxWithholding": [
+              {
+                "report": "6",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2016",
+                "label": "Cash paid for shares withheld for taxes",
+                "valueUSD": "7865000.0000",
+                "line": 35
+              }
+            ]
+          }
         },
         {
           "cik": 910521,
@@ -23098,7 +24999,29 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "327351000.0000",
-          "capexUSD": "34813000.0000"
+          "capexUSD": "34813000.0000",
+          "financingCashEvidence": {
+            "deferredAcquisitionCash": [
+              {
+                "report": "6",
+                "tag": "PaymentofContingentConsideration",
+                "taxonomy": "0000910521-18-000015",
+                "label": "Contingent consideration paid",
+                "valueUSD": "0.0000",
+                "line": 38
+              }
+            ],
+            "awardTaxWithholding": [
+              {
+                "report": "6",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2017",
+                "label": "Cash paid for shares withheld for taxes",
+                "valueUSD": "8105000.0000",
+                "line": 36
+              }
+            ]
+          }
         },
         {
           "cik": 910521,
@@ -23142,7 +25065,29 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "359505000.0000",
-          "capexUSD": "29086000.0000"
+          "capexUSD": "29086000.0000",
+          "financingCashEvidence": {
+            "deferredAcquisitionCash": [
+              {
+                "report": "6",
+                "tag": "PaymentForContingentConsiderationLiabilityFinancingActivities",
+                "taxonomy": "us-gaap/2018",
+                "label": "Contingent consideration paid",
+                "valueUSD": "0.0000",
+                "line": 37
+              }
+            ],
+            "awardTaxWithholding": [
+              {
+                "report": "6",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2018",
+                "label": "Cash paid for shares withheld for taxes",
+                "valueUSD": "5328000.0000",
+                "line": 36
+              }
+            ]
+          }
         },
         {
           "cik": 910521,
@@ -23186,7 +25131,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "286334000.0000",
-          "capexUSD": "32455000.0000"
+          "capexUSD": "32455000.0000",
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "6",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2019",
+                "label": "Cash paid for shares withheld for taxes",
+                "valueUSD": "6148000.0000",
+                "line": 37
+              }
+            ]
+          }
         },
         {
           "cik": 910521,
@@ -23230,7 +25187,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "596217000.0000",
-          "capexUSD": "32218000.0000"
+          "capexUSD": "32218000.0000",
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "6",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2020",
+                "label": "Cash paid for shares withheld for taxes",
+                "valueUSD": "7432000.0000",
+                "line": 39
+              }
+            ]
+          }
         },
         {
           "cik": 910521,
@@ -23265,7 +25234,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "172353000.0000",
-          "capexUSD": "51017000.0000"
+          "capexUSD": "51017000.0000",
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "7",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2021",
+                "label": "Cash paid for shares withheld for taxes",
+                "valueUSD": "14024000.0000",
+                "line": 35
+              }
+            ]
+          }
         },
         {
           "cik": 910521,
@@ -23300,7 +25281,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "537422000.0000",
-          "capexUSD": "81025000.0000"
+          "capexUSD": "81025000.0000",
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "7",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2022",
+                "label": "Cash paid for shares withheld for taxes",
+                "valueUSD": "16688000.0000",
+                "line": 37
+              }
+            ]
+          }
         }
       ]
     },
@@ -23660,7 +25653,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "400706000.0000",
-          "capexUSD": null
+          "capexUSD": null,
+          "financingCashEvidence": {
+            "deferredAcquisitionCash": [
+              {
+                "report": "7",
+                "tag": "PaymentsofContingentConsideration",
+                "taxonomy": "0000912242-15-000005",
+                "label": "Payment of contingent consideration",
+                "valueUSD": "18667000.0000",
+                "line": 52
+              }
+            ]
+          }
         },
         {
           "cik": 912242,
@@ -23687,7 +25692,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "540377000.0000",
-          "capexUSD": null
+          "capexUSD": null,
+          "financingCashEvidence": {
+            "deferredAcquisitionCash": [
+              {
+                "report": "7",
+                "tag": "PaymentsofContingentConsideration",
+                "taxonomy": "0000912242-16-000020",
+                "label": "Payment of contingent consideration",
+                "valueUSD": "0.0000",
+                "line": 53
+              }
+            ]
+          }
         },
         {
           "cik": 912242,
@@ -24097,7 +26114,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "198693000.0000",
-          "capexUSD": null
+          "capexUSD": null,
+          "financingCashEvidence": {
+            "deferredAcquisitionCash": [
+              {
+                "report": "6",
+                "tag": "BusinessAcquisitionContingentConsiderationCashPaid",
+                "taxonomy": "0000924901-14-000004",
+                "label": "Payment of contingent consideration",
+                "valueUSD": "2755000.0000",
+                "line": 42
+              }
+            ]
+          }
         },
         {
           "cik": 924901,
@@ -24124,7 +26153,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "159253000.0000",
-          "capexUSD": null
+          "capexUSD": null,
+          "financingCashEvidence": {
+            "deferredAcquisitionCash": [
+              {
+                "report": "6",
+                "tag": "BusinessAcquisitionContingentConsiderationCashPaid",
+                "taxonomy": "0000924901-15-000006",
+                "label": "Payment of contingent consideration",
+                "valueUSD": "5228000.0000",
+                "line": 40
+              }
+            ]
+          }
         },
         {
           "cik": 924901,
@@ -24151,7 +26192,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "169455000.0000",
-          "capexUSD": null
+          "capexUSD": null,
+          "financingCashEvidence": {
+            "deferredAcquisitionCash": [
+              {
+                "report": "6",
+                "tag": "BusinessAcquisitionContingentConsiderationCashPaid",
+                "taxonomy": "0000924901-16-000027",
+                "label": "Payment of contingent consideration",
+                "valueUSD": "1167000.0000",
+                "line": 43
+              }
+            ]
+          }
         },
         {
           "cik": 924901,
@@ -25212,7 +27265,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "351147000.0000",
-          "capexUSD": "134835000.0000"
+          "capexUSD": "134835000.0000",
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "8",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2022",
+                "label": "Taxes paid related to net share settlement of equity awards",
+                "valueUSD": "52406000.0000",
+                "line": 27
+              }
+            ]
+          }
         },
         {
           "cik": 943819,
@@ -25247,7 +27312,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "693299000.0000",
-          "capexUSD": "119672000.0000"
+          "capexUSD": "119672000.0000",
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "9",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2023",
+                "label": "Taxes paid related to net share settlement of equity awards",
+                "valueUSD": "30631000.0000",
+                "line": 27
+              }
+            ]
+          }
         }
       ]
     },
@@ -26135,7 +28212,29 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "332983000.0000",
-          "capexUSD": "28848000.0000"
+          "capexUSD": "28848000.0000",
+          "financingCashEvidence": {
+            "deferredAcquisitionCash": [
+              {
+                "report": "6",
+                "tag": "PaymentsOfMergerRelatedCostsFinancingActivities",
+                "taxonomy": "us-gaap/2013",
+                "label": "Contingent consideration payments",
+                "valueUSD": "3174000.0000",
+                "line": 30
+              }
+            ],
+            "awardTaxWithholding": [
+              {
+                "report": "6",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2013",
+                "label": "Restricted stock withholding taxes paid in lieu of issued shares",
+                "valueUSD": "4269000.0000",
+                "line": 29
+              }
+            ]
+          }
         },
         {
           "cik": 1013462,
@@ -26170,7 +28269,29 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "385307000.0000",
-          "capexUSD": "26023000.0000"
+          "capexUSD": "26023000.0000",
+          "financingCashEvidence": {
+            "deferredAcquisitionCash": [
+              {
+                "report": "6",
+                "tag": "PaymentsOfMergerRelatedCostsFinancingActivities",
+                "taxonomy": "us-gaap/2014",
+                "label": "Contingent consideration payments",
+                "valueUSD": "4504000.0000",
+                "line": 30
+              }
+            ],
+            "awardTaxWithholding": [
+              {
+                "report": "6",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2014",
+                "label": "Restricted stock withholding taxes paid in lieu of issued shares",
+                "valueUSD": "5108000.0000",
+                "line": 29
+              }
+            ]
+          }
         },
         {
           "cik": 1013462,
@@ -26205,7 +28326,29 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "367523000.0000",
-          "capexUSD": "16145000.0000"
+          "capexUSD": "16145000.0000",
+          "financingCashEvidence": {
+            "deferredAcquisitionCash": [
+              {
+                "report": "6",
+                "tag": "PaymentsOfMergerRelatedCostsFinancingActivities",
+                "taxonomy": "us-gaap/2015",
+                "label": "Contingent consideration payments",
+                "valueUSD": "1173000.0000",
+                "line": 28
+              }
+            ],
+            "awardTaxWithholding": [
+              {
+                "report": "6",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2015",
+                "label": "Restricted stock withholding taxes paid in lieu of issued shares",
+                "valueUSD": "4446000.0000",
+                "line": 27
+              }
+            ]
+          }
         },
         {
           "cik": 1013462,
@@ -26240,7 +28383,29 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "356827000.0000",
-          "capexUSD": "12443000.0000"
+          "capexUSD": "12443000.0000",
+          "financingCashEvidence": {
+            "deferredAcquisitionCash": [
+              {
+                "report": "6",
+                "tag": "PaymentsOfMergerRelatedCostsFinancingActivities",
+                "taxonomy": "us-gaap/2016",
+                "label": "Contingent consideration payments",
+                "valueUSD": "1048000.0000",
+                "line": 27
+              }
+            ],
+            "awardTaxWithholding": [
+              {
+                "report": "6",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2016",
+                "label": "Restricted stock withholding taxes paid in lieu of issued shares",
+                "valueUSD": "5057000.0000",
+                "line": 26
+              }
+            ]
+          }
         },
         {
           "cik": 1013462,
@@ -26275,7 +28440,29 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "430438000.0000",
-          "capexUSD": "19149000.0000"
+          "capexUSD": "19149000.0000",
+          "financingCashEvidence": {
+            "deferredAcquisitionCash": [
+              {
+                "report": "6",
+                "tag": "PaymentsOfMergerRelatedCostsFinancingActivities",
+                "taxonomy": "us-gaap/2017",
+                "label": "Contingent consideration payments",
+                "valueUSD": "0.0000",
+                "line": 26
+              }
+            ],
+            "awardTaxWithholding": [
+              {
+                "report": "6",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2017",
+                "label": "Restricted stock withholding taxes paid in lieu of issued shares",
+                "valueUSD": "11112000.0000",
+                "line": 25
+              }
+            ]
+          }
         },
         {
           "cik": 1013462,
@@ -26310,7 +28497,29 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "486437000.0000",
-          "capexUSD": "21762000.0000"
+          "capexUSD": "21762000.0000",
+          "financingCashEvidence": {
+            "deferredAcquisitionCash": [
+              {
+                "report": "6",
+                "tag": "PaymentsOfMergerRelatedCostsFinancingActivities",
+                "taxonomy": "us-gaap/2018",
+                "label": "Contingent consideration payments",
+                "valueUSD": "0.0000",
+                "line": 26
+              }
+            ],
+            "awardTaxWithholding": [
+              {
+                "report": "6",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2018",
+                "label": "Restricted stock withholding taxes paid in lieu of issued shares",
+                "valueUSD": "28879000.0000",
+                "line": 25
+              }
+            ]
+          }
         },
         {
           "cik": 1013462,
@@ -26345,7 +28554,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "499936000.0000",
-          "capexUSD": "44940000.0000"
+          "capexUSD": "44940000.0000",
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "6",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2019",
+                "label": "Restricted stock withholding taxes paid in lieu of issued shares",
+                "valueUSD": "42431000.0000",
+                "line": 29
+              }
+            ]
+          }
         },
         {
           "cik": 1013462,
@@ -26380,7 +28601,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "547310000.0000",
-          "capexUSD": "35370000.0000"
+          "capexUSD": "35370000.0000",
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "6",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2020",
+                "label": "Restricted stock withholding taxes paid in lieu of issued shares",
+                "valueUSD": "71019000.0000",
+                "line": 30
+              }
+            ]
+          }
         },
         {
           "cik": 1013462,
@@ -26415,7 +28648,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "549482000.0000",
-          "capexUSD": "23018000.0000"
+          "capexUSD": "23018000.0000",
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "7",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2021",
+                "label": "Restricted stock withholding taxes paid in lieu of issued shares",
+                "valueUSD": "97037000.0000",
+                "line": 29
+              }
+            ]
+          }
         },
         {
           "cik": 1013462,
@@ -26450,7 +28695,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "631003000.0000",
-          "capexUSD": "24370000.0000"
+          "capexUSD": "24370000.0000",
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "7",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2022",
+                "label": "Restricted stock withholding taxes paid in lieu of issued shares",
+                "valueUSD": "64242000.0000",
+                "line": 29
+              }
+            ]
+          }
         },
         {
           "cik": 1013462,
@@ -26485,7 +28742,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "717122000.0000",
-          "capexUSD": "25318000.0000"
+          "capexUSD": "25318000.0000",
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "7",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2023",
+                "label": "Restricted stock withholding taxes paid in lieu of issued shares",
+                "valueUSD": "63645000.0000",
+                "line": 28
+              }
+            ]
+          }
         }
       ]
     },
@@ -26631,7 +28900,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "44510000.0000",
-          "capexUSD": "13161000.0000"
+          "capexUSD": "13161000.0000",
+          "financingCashEvidence": {
+            "deferredAcquisitionCash": [
+              {
+                "report": "7",
+                "tag": "PaymentOfContingentConsideration",
+                "taxonomy": "0001558370-17-000669",
+                "label": "Payments of contingent consideration",
+                "valueUSD": "1358000.0000",
+                "line": 25
+              }
+            ]
+          }
         },
         {
           "cik": 1013934,
@@ -26701,7 +28982,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "46867000.0000",
-          "capexUSD": "27547000.0000"
+          "capexUSD": "27547000.0000",
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "7",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2018",
+                "label": "Taxes paid for restricted stock units",
+                "valueUSD": "859000.0000",
+                "line": 31
+              }
+            ]
+          }
         },
         {
           "cik": 1013934,
@@ -27513,7 +29806,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "683857000.0000",
-          "capexUSD": null
+          "capexUSD": null,
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "7",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2019",
+                "label": "Taxes paid related to net settlement of equity awards",
+                "valueUSD": "25477000.0000",
+                "line": 46
+              }
+            ]
+          }
         },
         {
           "cik": 1035443,
@@ -27549,7 +29854,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "882510000.0000",
-          "capexUSD": null
+          "capexUSD": null,
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "9",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2020",
+                "label": "Taxes paid related to net settlement of equity awards",
+                "valueUSD": "21322000.0000",
+                "line": 46
+              }
+            ]
+          }
         },
         {
           "cik": 1035443,
@@ -27585,7 +29902,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "1010197000.0000",
-          "capexUSD": null
+          "capexUSD": null,
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "10",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2021",
+                "label": "Taxes paid related to net settlement of equity awards",
+                "valueUSD": "34338000.0000",
+                "line": 47
+              }
+            ]
+          }
         },
         {
           "cik": 1035443,
@@ -27621,7 +29950,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "1294321000.0000",
-          "capexUSD": null
+          "capexUSD": null,
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "10",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2022",
+                "label": "Taxes paid related to net settlement of equity awards",
+                "valueUSD": "47289000.0000",
+                "line": 46
+              }
+            ]
+          }
         },
         {
           "cik": 1035443,
@@ -27657,7 +29998,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "1630550000.0000",
-          "capexUSD": null
+          "capexUSD": null,
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "9",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2023",
+                "label": "Taxes paid related to net settlement of equity awards",
+                "valueUSD": "24592000.0000",
+                "line": 46
+              }
+            ]
+          }
         }
       ]
     },
@@ -27698,7 +30051,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "176100000.0000",
-          "capexUSD": "75200000.0000"
+          "capexUSD": "75200000.0000",
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "7",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2013",
+                "label": "Shares withheld for employee taxes",
+                "valueUSD": "9300000.0000",
+                "line": 39
+              }
+            ]
+          }
         },
         {
           "cik": 1036960,
@@ -27733,7 +30098,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "193700000.0000",
-          "capexUSD": "54500000.0000"
+          "capexUSD": "54500000.0000",
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "7",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2014",
+                "label": "Shares withheld for employee taxes",
+                "valueUSD": "9100000.0000",
+                "line": 42
+              }
+            ]
+          }
         }
       ]
     },
@@ -27968,7 +30345,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "419714000.0000",
-          "capexUSD": "266356000.0000"
+          "capexUSD": "266356000.0000",
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "6",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2019",
+                "label": "Payments for taxes related to net share settlement of equity awards",
+                "valueUSD": "8961000.0000",
+                "line": 40
+              }
+            ]
+          }
         },
         {
           "cik": 1037676,
@@ -28003,7 +30392,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "61106000.0000",
-          "capexUSD": "285821000.0000"
+          "capexUSD": "285821000.0000",
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "6",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2020",
+                "label": "Payments for taxes related to net share settlement of equity awards",
+                "valueUSD": "2195000.0000",
+                "line": 42
+              }
+            ]
+          }
         },
         {
           "cik": 1037676,
@@ -28038,7 +30439,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "238284000.0000",
-          "capexUSD": "245440000.0000"
+          "capexUSD": "245440000.0000",
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "6",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2021",
+                "label": "Payments for taxes related to net share settlement of equity awards",
+                "valueUSD": "4840000.0000",
+                "line": 44
+              }
+            ]
+          }
         },
         {
           "cik": 1037676,
@@ -28073,7 +30486,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "1209540000.0000",
-          "capexUSD": "172728000.0000"
+          "capexUSD": "172728000.0000",
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "6",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2022",
+                "label": "Payments for taxes related to net share settlement of equity awards",
+                "valueUSD": "7052000.0000",
+                "line": 44
+              }
+            ]
+          }
         },
         {
           "cik": 1037676,
@@ -28108,7 +30533,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "635374000.0000",
-          "capexUSD": "176037000.0000"
+          "capexUSD": "176037000.0000",
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "6",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2023",
+                "label": "Payments for taxes related to net share settlement of equity awards",
+                "valueUSD": "30240000.0000",
+                "line": 39
+              }
+            ]
+          }
         }
       ]
     },
@@ -28330,7 +30767,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "441537000.0000",
-          "capexUSD": null
+          "capexUSD": null,
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "11",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2018",
+                "label": "Payment of tax witholdings for restricted share awards",
+                "valueUSD": "3842000.0000",
+                "line": 60
+              }
+            ]
+          }
         },
         {
           "cik": 1040971,
@@ -28366,7 +30815,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "376473000.0000",
-          "capexUSD": null
+          "capexUSD": null,
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "11",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2019",
+                "label": "Tax withholdings related to restricted share awards",
+                "valueUSD": "3495000.0000",
+                "line": 62
+              }
+            ]
+          }
         },
         {
           "cik": 1040971,
@@ -28402,7 +30863,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "554236000.0000",
-          "capexUSD": null
+          "capexUSD": null,
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "11",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2020",
+                "label": "Tax withholdings related to restricted share awards",
+                "valueUSD": "4752000.0000",
+                "line": 60
+              }
+            ]
+          }
         },
         {
           "cik": 1040971,
@@ -28438,7 +30911,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "255979000.0000",
-          "capexUSD": null
+          "capexUSD": null,
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "17",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2021",
+                "label": "Tax withholdings related to restricted share awards",
+                "valueUSD": "2990000.0000",
+                "line": 59
+              }
+            ]
+          }
         },
         {
           "cik": 1040971,
@@ -28474,7 +30959,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "276088000.0000",
-          "capexUSD": null
+          "capexUSD": null,
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "10",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2022",
+                "label": "Tax withholdings related to restricted share awards",
+                "valueUSD": "3915000.0000",
+                "line": 54
+              }
+            ]
+          }
         },
         {
           "cik": 1040971,
@@ -28510,7 +31007,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "229503000.0000",
-          "capexUSD": null
+          "capexUSD": null,
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "10",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2023",
+                "label": "Tax withholdings related to restricted share awards",
+                "valueUSD": "0.0000",
+                "line": 54
+              }
+            ]
+          }
         }
       ]
     },
@@ -30203,7 +32712,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "883172000.0000",
-          "capexUSD": null
+          "capexUSD": null,
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "7",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2018",
+                "label": "Stocks tendered for payment of withholding taxes",
+                "valueUSD": "15634000.0000",
+                "line": 58
+              }
+            ]
+          }
         },
         {
           "cik": 1069157,
@@ -30230,7 +32751,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "735829000.0000",
-          "capexUSD": null
+          "capexUSD": null,
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "8",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2019",
+                "label": "Stocks tendered for payment of withholding taxes",
+                "valueUSD": "14635000.0000",
+                "line": 60
+              }
+            ]
+          }
         },
         {
           "cik": 1069157,
@@ -30257,7 +32790,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "693325000.0000",
-          "capexUSD": null
+          "capexUSD": null,
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "8",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2020",
+                "label": "Stocks tendered for payment of withholding taxes",
+                "valueUSD": "8253000.0000",
+                "line": 58
+              }
+            ]
+          }
         },
         {
           "cik": 1069157,
@@ -30284,7 +32829,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "1168422000.0000",
-          "capexUSD": null
+          "capexUSD": null,
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "9",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2021",
+                "label": "Stocks tendered for payment of withholding taxes",
+                "valueUSD": "15702000.0000",
+                "line": 60
+              }
+            ]
+          }
         },
         {
           "cik": 1069157,
@@ -30311,7 +32868,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "2066022000.0000",
-          "capexUSD": null
+          "capexUSD": null,
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "9",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2022",
+                "label": "Stocks tendered for payment of withholding taxes",
+                "valueUSD": "19087000.0000",
+                "line": 60
+              }
+            ]
+          }
         },
         {
           "cik": 1069157,
@@ -30338,7 +32907,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "1424909000.0000",
-          "capexUSD": null
+          "capexUSD": null,
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "9",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2023",
+                "label": "Stocks tendered for payment of withholding taxes",
+                "valueUSD": "23751000.0000",
+                "line": 58
+              }
+            ]
+          }
         }
       ]
     },
@@ -30970,7 +33551,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "1162693000.0000",
-          "capexUSD": null
+          "capexUSD": null,
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "7",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2016",
+                "label": "Cost of shares withheld for taxes on settlements of share-based compensation awards",
+                "valueUSD": "12906000.0000",
+                "line": 42
+              }
+            ]
+          }
         },
         {
           "cik": 1095073,
@@ -30997,7 +33590,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "610069000.0000",
-          "capexUSD": null
+          "capexUSD": null,
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "7",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2018",
+                "label": "Cost of shares withheld for taxes on settlements of share-based compensation awards",
+                "valueUSD": "16912000.0000",
+                "line": 41
+              }
+            ]
+          }
         },
         {
           "cik": 1095073,
@@ -31024,7 +33629,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "1852002000.0000",
-          "capexUSD": null
+          "capexUSD": null,
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "7",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2019",
+                "label": "Cost of shares withheld on settlements of share-based compensation awards",
+                "valueUSD": "13627000.0000",
+                "line": 40
+              }
+            ]
+          }
         },
         {
           "cik": 1095073,
@@ -31051,7 +33668,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "2873579000.0000",
-          "capexUSD": null
+          "capexUSD": null,
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "7",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2020",
+                "label": "Cost of shares withheld on settlements of share-based compensation awards",
+                "valueUSD": "15908000.0000",
+                "line": 41
+              }
+            ]
+          }
         },
         {
           "cik": 1095073,
@@ -31078,7 +33707,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "3833342000.0000",
-          "capexUSD": null
+          "capexUSD": null,
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "7",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2021",
+                "label": "Cost of shares withheld on settlements of share-based compensation awards",
+                "valueUSD": "17054000.0000",
+                "line": 41
+              }
+            ]
+          }
         },
         {
           "cik": 1095073,
@@ -31105,7 +33746,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "3695000000.0000",
-          "capexUSD": null
+          "capexUSD": null,
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "7",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2022",
+                "label": "Cost of shares withheld on settlements of share-based compensation awards",
+                "valueUSD": "20000000.0000",
+                "line": 41
+              }
+            ]
+          }
         },
         {
           "cik": 1095073,
@@ -31132,7 +33785,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "4553000000.0000",
-          "capexUSD": null
+          "capexUSD": null,
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "8",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2023",
+                "label": "Cost of shares withheld on settlements of share-based compensation awards",
+                "valueUSD": "24000000.0000",
+                "line": 41
+              }
+            ]
+          }
         }
       ]
     },
@@ -32073,7 +34738,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "353200000.0000",
-          "capexUSD": "43600000.0000"
+          "capexUSD": "43600000.0000",
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "5",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2017",
+                "label": "Payments for employee taxes on net settlement of equity awards",
+                "valueUSD": "8200000.0000",
+                "line": 34
+              }
+            ]
+          }
         },
         {
           "cik": 1144215,
@@ -32108,7 +34785,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "494700000.0000",
-          "capexUSD": "53000000.0000"
+          "capexUSD": "53000000.0000",
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "5",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2019",
+                "label": "Payments of taxes withheld on net settlement of equity awards",
+                "valueUSD": "6000000.0000",
+                "line": 33
+              }
+            ]
+          }
         },
         {
           "cik": 1144215,
@@ -32143,7 +34832,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "504800000.0000",
-          "capexUSD": "54900000.0000"
+          "capexUSD": "54900000.0000",
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "5",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2020",
+                "label": "Payments of taxes withheld on net settlement of equity awards",
+                "valueUSD": "5400000.0000",
+                "line": 29
+              }
+            ]
+          }
         },
         {
           "cik": 1144215,
@@ -32178,7 +34879,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "408700000.0000",
-          "capexUSD": "43800000.0000"
+          "capexUSD": "43800000.0000",
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "5",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2021",
+                "label": "Payments of taxes withheld on net settlement of equity awards",
+                "valueUSD": "4500000.0000",
+                "line": 27
+              }
+            ]
+          }
         },
         {
           "cik": 1144215,
@@ -32213,7 +34926,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "316300000.0000",
-          "capexUSD": "56500000.0000"
+          "capexUSD": "56500000.0000",
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "6",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2022",
+                "label": "Payments of taxes withheld on net settlement of equity awards",
+                "valueUSD": "8600000.0000",
+                "line": 28
+              }
+            ]
+          }
         },
         {
           "cik": 1144215,
@@ -32248,7 +34973,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "578100000.0000",
-          "capexUSD": "66700000.0000"
+          "capexUSD": "66700000.0000",
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "6",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2023",
+                "label": "Payments of taxes withheld on net settlement of equity awards",
+                "valueUSD": "14200000.0000",
+                "line": 29
+              }
+            ]
+          }
         }
       ]
     },
@@ -32766,7 +35503,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "92751000.0000",
-          "capexUSD": "2242000.0000"
+          "capexUSD": "2242000.0000",
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "8",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2015",
+                "label": "Net tax benefit (cost) from the delivery of restricted stock units and payment of dividend equivalents",
+                "valueUSD": "5944000.0000",
+                "line": 34
+              }
+            ]
+          }
         },
         {
           "cik": 1282977,
@@ -32801,7 +35550,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "124234000.0000",
-          "capexUSD": "1737000.0000"
+          "capexUSD": "1737000.0000",
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "8",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2016",
+                "label": "Net tax benefit (cost) from the delivery of restricted stock units and payment of dividend equivalents",
+                "valueUSD": "4883000.0000",
+                "line": 31
+              }
+            ]
+          }
         },
         {
           "cik": 1282977,
@@ -32836,7 +35597,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "15172000.0000",
-          "capexUSD": "2555000.0000"
+          "capexUSD": "2555000.0000",
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "8",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2017",
+                "label": "Net tax benefit (cost) from the delivery of restricted stock units and payment of dividend equivalents",
+                "valueUSD": "0.0000",
+                "line": 33
+              }
+            ]
+          }
         },
         {
           "cik": 1282977,
@@ -32871,7 +35644,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "116294000.0000",
-          "capexUSD": "2124000.0000"
+          "capexUSD": "2124000.0000",
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "8",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2018",
+                "label": "Net tax cost from the delivery of restricted stock units and payment of dividend equivalents",
+                "valueUSD": "0.0000",
+                "line": 33
+              }
+            ]
+          }
         }
       ]
     },
@@ -33062,7 +35847,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "90252000.0000",
-          "capexUSD": "10280000.0000"
+          "capexUSD": "10280000.0000",
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "7",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2013",
+                "label": "Employee tax withholdings on vested performance share awards",
+                "valueUSD": "1738000.0000",
+                "line": 35
+              }
+            ]
+          }
         },
         {
           "cik": 1338749,
@@ -33089,7 +35886,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "131372000.0000",
-          "capexUSD": null
+          "capexUSD": null,
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "7",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2014",
+                "label": "Employee tax withholdings on vested performance share awards",
+                "valueUSD": "1104000.0000",
+                "line": 35
+              }
+            ]
+          }
         },
         {
           "cik": 1338749,
@@ -33116,7 +35925,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "74014000.0000",
-          "capexUSD": null
+          "capexUSD": null,
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "7",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2015",
+                "label": "Employee tax withholdings on vested performance share awards",
+                "valueUSD": "1453000.0000",
+                "line": 36
+              }
+            ]
+          }
         },
         {
           "cik": 1338749,
@@ -34217,7 +37038,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "454634000.0000",
-          "capexUSD": null
+          "capexUSD": null,
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "9",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2014",
+                "label": "Payroll taxes paid as a result of restricted stock withholdings",
+                "valueUSD": "9861000.0000",
+                "line": 45
+              }
+            ]
+          }
         },
         {
           "cik": 1385280,
@@ -34244,7 +37077,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "455871000.0000",
-          "capexUSD": null
+          "capexUSD": null,
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "9",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2015",
+                "label": "Payroll taxes paid as a result of restricted stock withholdings",
+                "valueUSD": "4770000.0000",
+                "line": 44
+              }
+            ]
+          }
         },
         {
           "cik": 1385280,
@@ -34271,7 +37116,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "451834000.0000",
-          "capexUSD": null
+          "capexUSD": null,
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "9",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2016",
+                "label": "Payroll taxes paid as a result of restricted stock withholdings",
+                "valueUSD": "6834000.0000",
+                "line": 46
+              }
+            ]
+          }
         },
         {
           "cik": 1385280,
@@ -34298,7 +37155,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "528477000.0000",
-          "capexUSD": null
+          "capexUSD": null,
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "9",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2017",
+                "label": "Payroll taxes paid as a result of restricted stock withholdings",
+                "valueUSD": "2943000.0000",
+                "line": 39
+              }
+            ]
+          }
         },
         {
           "cik": 1385280,
@@ -34325,7 +37194,19 @@
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "556915000.0000",
-          "capexUSD": null
+          "capexUSD": null,
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "9",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2018",
+                "label": "Payroll taxes paid as a result of restricted stock withholdings",
+                "valueUSD": "2905000.0000",
+                "line": 45
+              }
+            ]
+          }
         },
         {
           "cik": 1385280,
@@ -34360,7 +37241,19 @@
             }
           ],
           "cfoUSD": "561995000.0000",
-          "capexUSD": null
+          "capexUSD": null,
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "9",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2019",
+                "label": "Payroll taxes paid as a result of restricted stock withholdings",
+                "valueUSD": "2308000.0000",
+                "line": 44
+              }
+            ]
+          }
         },
         {
           "cik": 1385280,
@@ -34395,7 +37288,19 @@
             }
           ],
           "cfoUSD": "-330098000.0000",
-          "capexUSD": null
+          "capexUSD": null,
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "9",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2020",
+                "label": "Payroll taxes paid as a result of restricted stock withholdings",
+                "valueUSD": "5437000.0000",
+                "line": 51
+              }
+            ]
+          }
         },
         {
           "cik": 1385280,
@@ -34430,7 +37335,19 @@
             }
           ],
           "cfoUSD": "166219000.0000",
-          "capexUSD": null
+          "capexUSD": null,
+          "financingCashEvidence": {
+            "awardTaxWithholding": [
+              {
+                "report": "9",
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "taxonomy": "us-gaap/2021",
+                "label": "Payroll taxes paid as a result of restricted stock withholdings",
+                "valueUSD": "4102000.0000",
+                "line": 47
+              }
+            ]
+          }
         },
         {
           "cik": 1385280,

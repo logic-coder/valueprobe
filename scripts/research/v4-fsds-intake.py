@@ -461,9 +461,46 @@ def archive_cash_inventory(cache, check):
     print(json.dumps({key: value for key, value in result.items() if key not in ("issuers", "numericSourceSha256")}, indent=2))
 
 
+def cash_label(row):
+    return " ".join(re.sub(r"[^a-z0-9 ]", " ", (row["label"] or "").lower()).split())
+
+
+def financing_cash_facts(rows, cfo_evidence):
+    financing = {}
+    for report in sorted({row["report"] for row in cfo_evidence}):
+        statement = [row for row in rows if row["report"] == report and row["valueUSD"] is not None]
+        cfo_tags = {row["tag"] for row in cfo_evidence if row["report"] == report}
+        cfo_lines = {row["line"] for row in statement if row["tag"] in cfo_tags}
+        totals = {section: {row["line"] for row in statement if row["taxonomy"].startswith("us-gaap/") and row["tag"] in {
+            f"NetCashProvidedByUsedIn{section}Activities", f"NetCashProvidedByUsedIn{section}ActivitiesContinuingOperations",
+        }} for section in ("Investing", "Financing")}
+        if len(cfo_lines) != 1 or any(len(lines) != 1 for lines in totals.values()):
+            continue
+        start, end = (next(iter(lines)) for lines in totals.values())
+        if not next(iter(cfo_lines)) < start < end:
+            continue
+        for row in statement:
+            if not start < row["line"] < end:
+                continue
+            label = cash_label(row)
+            if (row["tag"] == "PaymentsRelatedToTaxWithholdingForShareBasedCompensation"
+                and row["taxonomy"].startswith("us-gaap/") and not re.search(r"repurchase|accrual|proceeds|net of", label)):
+                kind = "awardTaxWithholding"
+            elif row["tag"] == "PaymentForContingentConsiderationLiabilityFinancingActivities" and row["taxonomy"].startswith("us-gaap/"):
+                kind = "deferredAcquisitionCash"
+            elif label in {"contingent consideration paid", "payment of contingent consideration", "payments of contingent consideration",
+                           "payment for contingent consideration", "payments for contingent consideration",
+                           "cash paid for contingent consideration", "contingent consideration payments",
+                           "contingent consideration and deferred payments paid", "payment of contingent consideration related to acquisitions"}:
+                kind = "deferredAcquisitionCash"
+            else:
+                continue
+            financing.setdefault(kind, []).append(row)
+    return financing
+
+
 def scoped_cash_facts(rows):
-    def label(row):
-        return " ".join(re.sub(r"[^a-z0-9 ]", " ", (row["label"] or "").lower()).split())
+    label = cash_label
 
     def candidates(tags, label_matches):
         return [row for row in rows if row["tag"] in tags and row["taxonomy"].startswith("us-gaap/")
@@ -605,18 +642,19 @@ def archive_cash_scope(cache, check, supplemental=False, midcap=False):
             for duration, accessions in by_duration.items():
                 lines.extend(connection.execute(
                     """
-                    select distinct p.adsh, p.report, p.tag, p.version, p.plabel, n.ddate, n.value
+                    select distinct p.adsh, p.report, try_cast(p.line as integer) as line, p.tag, p.version, p.plabel, n.ddate, n.value
                     from read_parquet(?) p
                     left join read_parquet(?) n on p.adsh = n.adsh and p.tag = n.tag and p.version = n.version
                        and n.qtrs = ? and n.uom = 'USD'
                        and coalesce(n.segments, '') = '' and coalesce(n.coreg, '') = ''
                     where p.stmt = 'CF' and p.adsh in (select unnest(?)) and coalesce(p.inpth, '0') = '0'
-                    order by p.adsh, p.report, p.tag, p.version, p.plabel, n.ddate, n.value
+                    order by p.adsh, p.report, p.tag, p.version, p.plabel, n.ddate, n.value, line
                     """,
                     [str(presentation), str(numeric), str(duration), sorted(accessions)],
                 ).fetchall())
             by_accession = {adsh: [] for adsh in targets}
-            for adsh, report, tag, taxonomy, label, period, value in lines:
+            current_statement_rows = {adsh: [] for adsh in targets}
+            for adsh, report, line, tag, taxonomy, label, period, value in lines:
                 if period != targets[adsh]["periodEnd"].replace("-", ""):
                     # Preserve scope markers even if no numeric value is tagged for the target year.
                     if value is not None and "discontinued" not in (label or "").lower() and "DiscontinuedOperations" not in tag:
@@ -625,8 +663,13 @@ def archive_cash_scope(cache, check, supplemental=False, midcap=False):
                 fact = {"report": report, "tag": tag, "taxonomy": taxonomy, "label": label, "valueUSD": value}
                 if fact not in by_accession[adsh]:
                     by_accession[adsh].append(fact)
+                if line is not None and value is not None:
+                    current_statement_rows[adsh].append({**fact, "line": line})
             for adsh, target in targets.items():
-                results_by_cik.setdefault(target["cik"], []).append({**target, **scoped_cash_facts(by_accession[adsh])})
+                scope = scoped_cash_facts(by_accession[adsh])
+                financing = financing_cash_facts(current_statement_rows[adsh], scope["cfoEvidence"])
+                results_by_cik.setdefault(target["cik"], []).append({**target, **scope,
+                                                                    **({"financingCashEvidence": financing} if financing else {})})
     profiles = {row["cik"]: row for row in inventory["issuers"]}
     issuers = [{"cik": cik, "matureFilingPath": profiles[cik]["matureAnnualFilingPath"],
                 "filings": sorted(rows, key=lambda row: row["periodEnd"])} for cik, rows in sorted(results_by_cik.items())]
@@ -707,6 +750,28 @@ def archive_cash_scope(cache, check, supplemental=False, midcap=False):
                 raise ValueError(f"Property cash expenditure disagrees with the verified original: {accession}")
             cross_checks.append({"accession": accession, "cfoUSD": cfo, "capexUSD": capex, "capexBasis": basis,
                                  "status": status, "source": source})
+    if midcap:
+        for accession, quarter, withholding, deferred, source in [
+            ("0001445305-14-000820", "2014q1", 6_736_000, -22_628_000,
+             "https://www.sec.gov/Archives/edgar/data/910521/000144530514000820/deck-20131231x10k.htm"),
+            ("0000910521-14-000013", "2014q2", 3_752_000, 15_852_000,
+             "https://www.sec.gov/Archives/edgar/data/910521/000091052114000013/deck331201410-q.htm"),
+            ("0000910521-23-000016", "2023q2", 16_688_000, None,
+             "https://www.sec.gov/Archives/edgar/data/910521/000091052123000016/deck-20230331.htm"),
+            ("0000814547-23-000022", "2023q4", 76_673_000, None,
+             "https://www.sec.gov/Archives/edgar/data/814547/000081454723000022/fico-20230930.htm"),
+        ]:
+            if quarter not in sources:
+                continue
+            expected = {"awardTaxWithholding": withholding}
+            if deferred is not None:
+                expected["deferredAcquisitionCash"] = deferred
+            evidence = by_accession[accession]["financingCashEvidence"]
+            if {kind: [Decimal(row["valueUSD"]) for row in rows] for kind, rows in evidence.items()} != {
+                kind: [value] for kind, value in expected.items()
+            }:
+                raise ValueError(f"Payments outside operating and investing cash disagree with the verified original: {accession}")
+            cross_checks.append({"accession": accession, "financingCashTaggedUSD": expected, "source": source})
     result = {
         "schemaVersion": 1, "role": "reported-statement-scope-awaiting-claim-reconciliation",
         "revision": RELEASE, "decisionAt": inventory["decisionAt"],
@@ -714,6 +779,9 @@ def archive_cash_scope(cache, check, supplemental=False, midcap=False):
         "sourceSha256": sources, "missingQuarters": missing,
         "originalFilingCrossChecks": cross_checks,
         "counts": {"issuers": len(issuers), "filings": sum(counts.values()), "byStatus": counts,
+                   "filingsWithFinancingCashEvidence": {kind: sum(kind in row.get("financingCashEvidence", {})
+                                                                 for row in by_accession.values())
+                                                       for kind in ("awardTaxWithholding", "deferredAcquisitionCash")},
                    "maturePathsWithAllCashLinesMatched": sum(issuer["matureFilingPath"] and all(row["status"] == "matched-reported-cash-lines"
                                                                                              for row in issuer["filings"]) for issuer in issuers)},
         "scoredIssuers": 0, "issuers": issuers,

@@ -58,14 +58,17 @@ const annual = periods.map((row) => {
   const acquisitionCheck = caseEvidence.noSeparateCashAcquisitionLine[row.periodEnd] ?? null
   const acquisitions = reportedAcquisitions ?? (acquisitionCheck ? 0 : null)
   const stockCompensation = row.alignedFacts.ShareBasedCompensation
-  const awardSettlementTaxPaid = caseEvidence.awardSettlementTaxThousandUSD[row.periodEnd] * 1_000
+  const reviewedAwardTax = caseEvidence.awardSettlementTaxThousandUSD[row.periodEnd] * 1_000
+  const earlyComparative = row.periodEnd < '2015-09-30'
+  const awardSettlementTaxPaid = earlyComparative ? reviewedAwardTax : row.financingCashUSD?.awardTaxWithholding
+  assert.equal(awardSettlementTaxPaid, reviewedAwardTax)
   assert.equal(row.cashScope, 'matched-reported-cash-lines')
   assert.ok(row.cfoUSD != null && row.capexUSD != null && Number(row.capexUSD) >= 0)
   assert.ok([Number(row.cfoUSD), weightedShares, acquisitions, stockCompensation, awardSettlementTaxPaid].every(Number.isFinite) && weightedShares > 0)
   const [cashRow] = cashRowsForEntry([{ ...row, fy: Number(row.periodEnd.slice(0, 4)), availableAt: row.filed,
     ocf: Number(row.cfoUSD), capex: Number(row.capexUSD) }], decisionAt, weightedShares)
   return { ...cashRow, weightedShares, acquisitions, acquisitionCheck, stockCompensation, awardSettlementTaxPaid,
-    awardSettlementTaxSource: row.periodEnd < '2015-09-30' ? caseEvidence.earlyAwardSettlementTaxSource : row.source,
+    awardSettlementTaxSource: earlyComparative ? caseEvidence.earlyAwardSettlementTaxSource : row.source,
     repurchases: row.alignedFacts.PaymentsForRepurchaseOfCommonStock ?? null }
 })
 const discountRatePct = forecast.forecast.kernel.discountRatePct

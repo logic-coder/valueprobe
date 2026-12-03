@@ -130,7 +130,8 @@ for (const [name, directory, expectedHash] of [
 assert.deepEqual(midcapReplay.candidate, CONTINUATION_CANDIDATE)
 assert.equal(midcapReplay.counts.scoredIssuers, 0)
 assert.equal(midcapCash.scoredIssuers, 0)
-const midcapCoverage = coverageByHorizon(midcapReplay, new Map(midcapCash.issuers.map((row) => [row.cik, row])))
+const midcapCashByCik = new Map(midcapCash.issuers.map((row) => [row.cik, row]))
+const midcapCoverage = coverageByHorizon(midcapReplay, midcapCashByCik)
 
 const supplementalReplay = read('v4-evidence/select-sector-supplemental-entry-replay-2015.json')
 const supplementalCash = read('v4-evidence/select-sector-supplemental-ownership-cash-2015.json')
@@ -179,6 +180,31 @@ const knownCoverage = {
   }))),
   scoredIssuers: 0,
 }
+const jointComparable = [
+  ...comparable.map((row) => ({ ...row, issuerCash: cashSources.get(row.cik), decisionAt: effectiveDate })),
+  ...midcapReplay.issuers.filter(({ signals }) => signals).map((row) => ({ ...row, issuerCash: midcapCashByCik.get(row.cik), decisionAt: midcapReplay.decisionAt })),
+]
+assert.equal(new Set(jointComparable.map(({ cik }) => cik)).size, jointComparable.length)
+const pairedCashReadiness = Object.fromEntries([
+  ['retainedPositive', jointComparable.filter(({ signals }) => signals.v3 && signals[candidateId])],
+  ['removedPositive', jointComparable.filter(({ signals }) => signals.v3 && !signals[candidateId])],
+  ['addedPositive', jointComparable.filter(({ signals }) => !signals.v3 && signals[candidateId])],
+  ['neitherPositive', jointComparable.filter(({ signals }) => !signals.v3 && !signals[candidateId])],
+].map(([key, group]) => {
+  const withFields = group.filter(({ issuerCash }) => issuerCash?.continuousSourceHorizons.includes(horizon))
+  const paths = withFields.map(({ issuerCash, decisionAt }) => {
+    const target = new Date(`${decisionAt}T00:00:00Z`)
+    target.setUTCFullYear(target.getUTCFullYear() + horizon)
+    const anniversary = target.toISOString().slice(0, 10)
+    const end = issuerCash.filings.findIndex((row) => row.periodEnd >= anniversary)
+    assert.ok(end >= 0)
+    return issuerCash.filings.slice(0, end + 1)
+  })
+  return [key, { comparable: group.length, withContinuousSourceFields: withFields.length,
+    withAnyAwardTaxCash: paths.filter((path) => path.some((filing) => filing.financingCashUSD?.awardTaxWithholding > 0)).length,
+    withAnyDeferredAcquisitionCash: paths.filter((path) => path.some((filing) => filing.financingCashUSD?.deferredAcquisitionCash > 0)).length,
+    withDisputedFinancingCash: paths.filter((path) => path.some((filing) => filing.disputedFinancingCash?.length)).length }]
+}))
 const replayByCik = new Map(entryReplay.securities.map((row) => [row.cik, row]))
 assert.equal(replayByCik.size, entryReplay.securities.length)
 const rejectedPriceImpacts = securityQuotes.securities.flatMap((row) => {
@@ -260,6 +286,7 @@ console.log(JSON.stringify({
   horizonCoverageBeforeClaimAttribution: horizonCoverage,
   midcapOutcomeCoverageBeforeClaimAttribution: midcapCoverage,
   knownCoverageBeforeClaimAttribution: knownCoverage,
+  pairedCashReadinessBeforeClaimAttribution: pairedCashReadiness,
   rejectedPriceImpacts,
   counts,
   marketIntake: [...quoteIntake.values()],

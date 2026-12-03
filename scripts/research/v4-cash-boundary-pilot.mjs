@@ -41,11 +41,14 @@ assert.ok(entry.signals.v3 && entry.signals[CONTINUATION_CANDIDATE.id])
 assert.ok(history.continuousSourceHorizons.includes(10))
 const periods = fullTenYearPeriods(history.filings, decisionAt)
 assert.deepEqual(periods.map(({ periodEnd }) => periodEnd), Object.keys(financingCashThousandUSD))
-const annual = periods.map(({ periodStart, periodEnd, filed, source, cashScope, cfoUSD, capexUSD, alignedFacts }) => {
+const annual = periods.map(({ periodStart, periodEnd, filed, source, cashScope, cfoUSD, capexUSD, alignedFacts, financingCashUSD, disputedFinancingCash }) => {
   const [withheldTax, deferredAcquisitionCash] = financingCashThousandUSD[periodEnd].map((cash) => cash * 1_000)
   const shares = alignedFacts.WeightedAverageNumberOfSharesOutstandingBasic
   assert.equal(cashScope, 'matched-reported-cash-lines')
   assert.ok(cfoUSD != null && capexUSD != null && shares > 0)
+  assert.equal(financingCashUSD?.awardTaxWithholding, withheldTax)
+  if (periodEnd === '2013-12-31') assert.ok(disputedFinancingCash?.includes('deferredAcquisitionCash'))
+  else assert.equal(financingCashUSD?.deferredAcquisitionCash ?? 0, deferredAcquisitionCash)
   return { periodStart, periodEnd, availableAt: filed, source, shares, ocf: Number(cfoUSD), capex: Number(capexUSD), withheldTax, deferredAcquisitionCash }
 })
 
