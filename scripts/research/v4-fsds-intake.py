@@ -103,6 +103,30 @@ def write_or_check(output, result, check):
         output.write_text(content, encoding="utf-8", newline="\n")
 
 
+def classify_issuer_leads(holdings, mapped, excluded):
+    preferred = {}
+    for row, lookup in sorted(zip(holdings, mapped, strict=True), key=lambda item: (-item[0]["valueUSD"], item[0]["sourceLine"])):
+        if len(lookup["matches"]) == 1:
+            preferred.setdefault(lookup["matches"][0]["cik"], row["sourceLine"])
+
+    rows = []
+    for row, lookup in zip(holdings, mapped, strict=True):
+        matches = lookup["matches"]
+        cik = matches[0]["cik"] if len(matches) == 1 else None
+        if not matches:
+            status = "historical-issuer-unmatched"
+        elif cik is None:
+            status = "historical-issuer-ambiguous"
+        elif cik in excluded:
+            status = "previous-roster-or-research-cik-match"
+        elif preferred[cik] != row["sourceLine"]:
+            status = "duplicate-filing-cik-lead"
+        else:
+            status = "pending-security-and-succession-verification"
+        rows.append({**row, "status": status, "matches": matches})
+    return rows, dict(sorted(Counter(row["status"] for row in rows).items()))
+
+
 def supplemental_identity_leads(cache, check):
     roster_file = EVIDENCE / "select-sector-spdr-supplement-2014.json"
     base_file = ROOT / "v4-continuation-preregistration-2015.json"
@@ -128,32 +152,64 @@ def supplemental_identity_leads(cache, check):
     registered = {entry["cik"] for row in identities["rows"] for entry in row["matches"]}
     successors = {row["successorCik"] for row in actions["events"]
                   if row.get("successorCik") and row["cik"] in registered | previously_researched}
-    preferred = {}
-    for row, lookup in sorted(zip(holdings, mapped, strict=True), key=lambda item: (-item[0]["valueUSD"], item[0]["sourceLine"])):
-        if len(lookup["matches"]) == 1:
-            preferred.setdefault(lookup["matches"][0]["cik"], row["sourceLine"])
-
-    rows = []
-    for row, lookup in zip(holdings, mapped, strict=True):
-        matches = lookup["matches"]
-        cik = matches[0]["cik"] if len(matches) == 1 else None
-        if not matches:
-            status = "historical-issuer-unmatched"
-        elif cik is None:
-            status = "historical-issuer-ambiguous"
-        elif cik in previously_researched or cik in registered or cik in successors:
-            status = "previous-roster-or-research-cik-match"
-        elif preferred[cik] != row["sourceLine"]:
-            status = "duplicate-filing-cik-lead"
-        else:
-            status = "pending-security-and-succession-verification"
-        rows.append({**row, "status": status, "matches": matches})
-    counts = dict(sorted(Counter(row["status"] for row in rows).items()))
+    rows, counts = classify_issuer_leads(holdings, mapped, previously_researched | registered | successors)
     result = {"schemaVersion": 1, "role": "supplemental-as-of-issuer-leads-only", "decisionAt": decision,
               "revision": RELEASE, "sourceSha256": hashes, "inputSha256": {
                   path.name: file_hash(path) for path in (roster_file, base_file, identity_file, actions_file)},
               "counts": counts, "scoredIssuers": 0, "rows": rows}
     write_or_check(EVIDENCE / "select-sector-fsds-supplemental-identities-2015.json", result, check)
+    print(json.dumps(counts, indent=2))
+
+
+def midcap_identity_leads(cache, check):
+    registry_path = ROOT / "v4-continuation-preregistration-2013-midcap.json"
+    registry = read_json(registry_path)
+    universe = registry["universe"]
+    if registry["panelSealed"] or registry["scored"]:
+        raise ValueError("Midcap intake requires the frozen, unscored source roster")
+    decision = universe["decisionAt"]
+    pinned = {universe["file"]: universe["sha256"], registry["baseProtocol"]["file"]: registry["baseProtocol"]["sha256"],
+              **registry["independence"]["additionalFrozenSources"]}
+    for relative, expected in pinned.items():
+        if file_hash(ROOT / relative) != expected:
+            raise ValueError(f"Wrong frozen midcap source: {relative}")
+    roster = read_json(ROOT / universe["file"])
+    base = read_json(ROOT / registry["baseProtocol"]["file"])
+    prior_paths = (EVIDENCE / "select-sector-fsds-intake-2015.json", EVIDENCE / "select-sector-fsds-supplemental-identities-2015.json")
+    excluded = set(base["independence"]["priorIssuerCiks"])
+    for path in prior_paths:
+        excluded.update(match["cik"] for row in read_json(path)["rows"] for match in row["matches"])
+    older_actions = read_json(EVIDENCE / "select-sector-historical-company-actions.json")["events"]
+    reviewed_cases = read_json(EVIDENCE / "select-sector-reviewed-action-terms-2015.json")["cases"]
+    links = {(row["cik"], row["successorCik"]) for row in older_actions if row.get("successorCik")}
+    links.update((event["cik"], successor["cik"]) for case in reviewed_cases for event in case["events"]
+                 for term in event["terms"] for successor in term["successors"])
+    while related := {cik for pair in links if excluded.intersection(pair) for cik in pair}.difference(excluded):
+        excluded.update(related)
+
+    quarters = [f"2012q{quarter}" for quarter in range(1, 5)] + ["2013q1"]
+    paths = [cache / f"sub-{quarter}.parquet" for quarter in quarters]
+    pinned_quarters = read_json(EVIDENCE / "select-sector-fsds-annual-map-2015.json")["sourceSha256"]
+    source_hashes = {path.name: file_hash(path) for path in paths}
+    if any(pinned_quarters.get(name) != digest for name, digest in source_hashes.items()):
+        raise ValueError("Midcap identity source differs from the pinned SEC archive")
+    holdings = [{"securityName": name, "shares": shares, "valueUSD": usd, "sourceLine": line}
+                for name, shares, usd, line in roster["holdings"]]
+    if len(holdings) != universe["size"] or len({row["sourceLine"] for row in holdings}) != len(holdings):
+        raise ValueError("Midcap holding lines must be complete and unique")
+    names = [re.sub(r",?\s+class\s+[a-z0-9]+$", "", row["securityName"], flags=re.IGNORECASE) for row in holdings]
+    with duckdb.connect() as connection:
+        mapped = history_leads(connection, paths, names, decision)
+    rows, counts = classify_issuer_leads(holdings, mapped, excluded)
+    control = next(row for row in rows if row["securityName"] == "ACI Worldwide, Inc.")
+    if [match["cik"] for match in control["matches"]] != [935036]:
+        raise ValueError("ACI Worldwide CIK differs from the original 2012 quarterly filing")
+    result = {"schemaVersion": 1, "role": "midcap-as-of-issuer-leads-only", "decisionAt": decision, "revision": RELEASE,
+              "registrationSha256": file_hash(registry_path), "sourceSha256": source_hashes,
+              "excludedPastAndLinkedCiks": len(excluded), "scoredIssuers": 0, "counts": counts,
+              "originalFilingControl": {"cik": 935036, "source": "https://www.sec.gov/Archives/edgar/data/935036/000119312512461815/R1.htm"},
+              "rows": rows}
+    write_or_check(EVIDENCE / "midcap-400-asof-issuer-leads-2013.json", result, check)
     print(json.dumps(counts, indent=2))
 
 
@@ -725,6 +781,7 @@ def main():
     mode.add_argument("--entry-quarter")
     mode.add_argument("--entry-inventory", action="store_true")
     mode.add_argument("--supplemental-identities", action="store_true")
+    mode.add_argument("--midcap-identities", action="store_true")
     args = parser.parse_args()
     cache = args.data_dir
     if args.supplemental and not (args.annual_map or args.cash_scope):
@@ -734,6 +791,9 @@ def main():
         raise ValueError("Unexpected FSDS mirror revision")
     if args.supplemental_identities:
         supplemental_identity_leads(cache, args.check)
+        return
+    if args.midcap_identities:
+        midcap_identity_leads(cache, args.check)
         return
     if args.annual_map:
         annual_filing_map(cache, args.check, args.supplemental)
