@@ -231,6 +231,56 @@
       "capexBasis": "reported-line",
       "status": "matched-reported-cash-lines",
       "source": "https://www.sec.gov/Archives/edgar/data/883569/000088356924000007/R7.htm"
+    },
+    {
+      "accession": "0001628280-16-011701",
+      "cfoUSD": 734557000,
+      "capexUSD": 254181000,
+      "capexBasis": "complementary-reported-lines",
+      "status": "matched-reported-cash-lines",
+      "source": "https://www.sec.gov/Archives/edgar/data/63276/000162828016011701/mat1231201510-k.htm"
+    },
+    {
+      "accession": "0000049826-16-000151",
+      "cfoUSD": 2299000000,
+      "capexUSD": 284000000,
+      "capexBasis": "reported-line",
+      "status": "matched-reported-cash-lines",
+      "source": "https://www.sec.gov/Archives/edgar/data/49826/000004982616000151/itw-20151231x10k.htm"
+    },
+    {
+      "accession": "0001551182-16-000041",
+      "cfoUSD": 2371000000,
+      "capexUSD": 506000000,
+      "capexBasis": "reported-line",
+      "status": "matched-reported-cash-lines",
+      "source": "https://www.sec.gov/Archives/edgar/data/1551182/000155118216000041/etn12312015form10-k.htm"
+    },
+    {
+      "accession": "0001104659-16-095725",
+      "cfoUSD": 1640000000,
+      "capexUSD": 1564000000,
+      "capexBasis": "reported-line",
+      "status": "matched-reported-cash-lines",
+      "source": "https://www.sec.gov/Archives/edgar/data/811156/000110465916095725/R5.htm"
+    },
+    {
+      "accession": "0000107815-19-000128",
+      "cfoUSD": 2445500000,
+      "capexUSD": 2115700000,
+      "capexBasis": "reported-line",
+      "status": "matched-reported-cash-lines",
+      "source": "https://www.sec.gov/Archives/edgar/data/783325/000010781519000128/R7.htm"
+    },
+    {
+      "accession": "0000072903-16-000123",
+      "cfoUSD": 3025839000,
+      "capexUSD": 3627423000,
+      "capexBasis": "reported-construction-less-noncash-equity-allowance",
+      "status": "matched-reported-cash-lines",
+      "source": "https://www.sec.gov/Archives/edgar/data/72903/000007290316000123/xcel1231201510-k.htm",
+      "reportedConstructionUSD": 3683359000,
+      "noncashEquityAllowanceUSD": 55936000
     }
   ],
   "counts": {
@@ -238,8 +288,8 @@
     "filings": 1371,
     "byStatus": {
       "discontinued-scope-review": 80,
-      "cash-flow-line-unresolved": 540,
-      "matched-reported-cash-lines": 736,
+      "cash-flow-line-unresolved": 487,
+      "matched-reported-cash-lines": 789,
       "additional-investment-review": 12,
       "capital-investment-scope-review": 3
     },
@@ -247,7 +297,7 @@
       "awardTaxWithholding": 216,
       "deferredAcquisitionCash": 105
     },
-    "maturePathsWithAllCashLinesMatched": 42
+    "maturePathsWithAllCashLinesMatched": 45
   },
   "scoredIssuers": 0,
   "issuers": [
@@ -7155,7 +7205,7 @@
           "acceptedAsIndexed": "2016-02-11 18:15:00.0",
           "numericQuarter": "2016q1",
           "filingIndex": "https://www.sec.gov/Archives/edgar/data/49826/000004982616000151/0000049826-16-000151-index.htm",
-          "status": "cash-flow-line-unresolved",
+          "status": "matched-reported-cash-lines",
           "cfoEvidence": [
             {
               "report": "7",
@@ -7165,14 +7215,22 @@
               "valueUSD": "2299000000.0000"
             }
           ],
-          "capexEvidence": [],
-          "capexBasis": null,
+          "capexEvidence": [
+            {
+              "report": "7",
+              "tag": "PaymentstoAcquirePropertyPlantandEquipmentIncludingDiscontinuedOperations",
+              "taxonomy": "0000049826-16-000151",
+              "label": "Additions to plant and equipment",
+              "valueUSD": "284000000.0000"
+            }
+          ],
+          "capexBasis": "reported-line",
           "aggregateCapitalEvidence": [],
           "investmentWorkingCapitalEvidence": [],
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "2299000000.0000",
-          "capexUSD": null
+          "capexUSD": "284000000.0000"
         },
         {
           "cik": 49826,
@@ -7182,7 +7240,7 @@
           "acceptedAsIndexed": "2017-02-10 13:53:00.0",
           "numericQuarter": "2017q1",
           "filingIndex": "https://www.sec.gov/Archives/edgar/data/49826/000004982617000022/0000049826-17-000022-index.htm",
-          "status": "cash-flow-line-unresolved",
+          "status": "matched-reported-cash-lines",
           "cfoEvidence": [
             {
               "report": "8",
@@ -7192,14 +7250,22 @@
               "valueUSD": "2302000000.0000"
             }
           ],
-          "capexEvidence": [],
-          "capexBasis": null,
+          "capexEvidence": [
+            {
+              "report": "8",
+              "tag": "PaymentsToAcquirePropertyPlantAndEquipment",
+              "taxonomy": "us-gaap/2016",
+              "label": "Additions to plant and equipment",
+              "valueUSD": "273000000.0000"
+            }
+          ],
+          "capexBasis": "reported-line",
           "aggregateCapitalEvidence": [],
           "investmentWorkingCapitalEvidence": [],
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "2302000000.0000",
-          "capexUSD": null
+          "capexUSD": "273000000.0000"
         },
         {
           "cik": 49826,
@@ -7209,7 +7275,7 @@
           "acceptedAsIndexed": "2018-02-15 11:13:00.0",
           "numericQuarter": "2018q1",
           "filingIndex": "https://www.sec.gov/Archives/edgar/data/49826/000004982618000017/0000049826-18-000017-index.htm",
-          "status": "cash-flow-line-unresolved",
+          "status": "matched-reported-cash-lines",
           "cfoEvidence": [
             {
               "report": "8",
@@ -7219,14 +7285,22 @@
               "valueUSD": "2402000000.0000"
             }
           ],
-          "capexEvidence": [],
-          "capexBasis": null,
+          "capexEvidence": [
+            {
+              "report": "8",
+              "tag": "PaymentsToAcquirePropertyPlantAndEquipment",
+              "taxonomy": "us-gaap/2017",
+              "label": "Additions to plant and equipment",
+              "valueUSD": "297000000.0000"
+            }
+          ],
+          "capexBasis": "reported-line",
           "aggregateCapitalEvidence": [],
           "investmentWorkingCapitalEvidence": [],
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "2402000000.0000",
-          "capexUSD": null
+          "capexUSD": "297000000.0000"
         },
         {
           "cik": 49826,
@@ -7236,7 +7310,7 @@
           "acceptedAsIndexed": "2019-02-15 15:57:00.0",
           "numericQuarter": "2019q1",
           "filingIndex": "https://www.sec.gov/Archives/edgar/data/49826/000004982619000021/0000049826-19-000021-index.htm",
-          "status": "cash-flow-line-unresolved",
+          "status": "matched-reported-cash-lines",
           "cfoEvidence": [
             {
               "report": "8",
@@ -7246,14 +7320,22 @@
               "valueUSD": "2811000000.0000"
             }
           ],
-          "capexEvidence": [],
-          "capexBasis": null,
+          "capexEvidence": [
+            {
+              "report": "8",
+              "tag": "PaymentsToAcquirePropertyPlantAndEquipment",
+              "taxonomy": "us-gaap/2018",
+              "label": "Additions to plant and equipment",
+              "valueUSD": "364000000.0000"
+            }
+          ],
+          "capexBasis": "reported-line",
           "aggregateCapitalEvidence": [],
           "investmentWorkingCapitalEvidence": [],
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "2811000000.0000",
-          "capexUSD": null
+          "capexUSD": "364000000.0000"
         },
         {
           "cik": 49826,
@@ -7263,7 +7345,7 @@
           "acceptedAsIndexed": "2020-02-14 15:16:00.0",
           "numericQuarter": "2020q1",
           "filingIndex": "https://www.sec.gov/Archives/edgar/data/49826/000004982620000020/0000049826-20-000020-index.htm",
-          "status": "cash-flow-line-unresolved",
+          "status": "matched-reported-cash-lines",
           "cfoEvidence": [
             {
               "report": "8",
@@ -7273,14 +7355,22 @@
               "valueUSD": "2995000000.0000"
             }
           ],
-          "capexEvidence": [],
-          "capexBasis": null,
+          "capexEvidence": [
+            {
+              "report": "8",
+              "tag": "PaymentsToAcquirePropertyPlantAndEquipment",
+              "taxonomy": "us-gaap/2019",
+              "label": "Additions to plant and equipment",
+              "valueUSD": "326000000.0000"
+            }
+          ],
+          "capexBasis": "reported-line",
           "aggregateCapitalEvidence": [],
           "investmentWorkingCapitalEvidence": [],
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "2995000000.0000",
-          "capexUSD": null
+          "capexUSD": "326000000.0000"
         },
         {
           "cik": 49826,
@@ -7290,7 +7380,7 @@
           "acceptedAsIndexed": "2021-02-12 14:36:00.0",
           "numericQuarter": "2021q1",
           "filingIndex": "https://www.sec.gov/Archives/edgar/data/49826/000004982621000007/0000049826-21-000007-index.htm",
-          "status": "cash-flow-line-unresolved",
+          "status": "matched-reported-cash-lines",
           "cfoEvidence": [
             {
               "report": "8",
@@ -7300,14 +7390,22 @@
               "valueUSD": "2807000000.0000"
             }
           ],
-          "capexEvidence": [],
-          "capexBasis": null,
+          "capexEvidence": [
+            {
+              "report": "8",
+              "tag": "PaymentsToAcquirePropertyPlantAndEquipment",
+              "taxonomy": "us-gaap/2020",
+              "label": "Additions to plant and equipment",
+              "valueUSD": "236000000.0000"
+            }
+          ],
+          "capexBasis": "reported-line",
           "aggregateCapitalEvidence": [],
           "investmentWorkingCapitalEvidence": [],
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "2807000000.0000",
-          "capexUSD": null
+          "capexUSD": "236000000.0000"
         },
         {
           "cik": 49826,
@@ -7317,7 +7415,7 @@
           "acceptedAsIndexed": "2022-02-11 14:42:00.0",
           "numericQuarter": "2022q1",
           "filingIndex": "https://www.sec.gov/Archives/edgar/data/49826/000004982622000006/0000049826-22-000006-index.htm",
-          "status": "cash-flow-line-unresolved",
+          "status": "matched-reported-cash-lines",
           "cfoEvidence": [
             {
               "report": "9",
@@ -7327,14 +7425,22 @@
               "valueUSD": "2557000000.0000"
             }
           ],
-          "capexEvidence": [],
-          "capexBasis": null,
+          "capexEvidence": [
+            {
+              "report": "9",
+              "tag": "PaymentsToAcquirePropertyPlantAndEquipment",
+              "taxonomy": "us-gaap/2021",
+              "label": "Additions to plant and equipment",
+              "valueUSD": "296000000.0000"
+            }
+          ],
+          "capexBasis": "reported-line",
           "aggregateCapitalEvidence": [],
           "investmentWorkingCapitalEvidence": [],
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "2557000000.0000",
-          "capexUSD": null
+          "capexUSD": "296000000.0000"
         },
         {
           "cik": 49826,
@@ -7344,7 +7450,7 @@
           "acceptedAsIndexed": "2023-02-10 15:32:00.0",
           "numericQuarter": "2023q1",
           "filingIndex": "https://www.sec.gov/Archives/edgar/data/49826/000004982623000008/0000049826-23-000008-index.htm",
-          "status": "cash-flow-line-unresolved",
+          "status": "matched-reported-cash-lines",
           "cfoEvidence": [
             {
               "report": "9",
@@ -7354,14 +7460,22 @@
               "valueUSD": "2348000000.0000"
             }
           ],
-          "capexEvidence": [],
-          "capexBasis": null,
+          "capexEvidence": [
+            {
+              "report": "9",
+              "tag": "PaymentsToAcquirePropertyPlantAndEquipment",
+              "taxonomy": "us-gaap/2022",
+              "label": "Additions to plant and equipment",
+              "valueUSD": "412000000.0000"
+            }
+          ],
+          "capexBasis": "reported-line",
           "aggregateCapitalEvidence": [],
           "investmentWorkingCapitalEvidence": [],
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "2348000000.0000",
-          "capexUSD": null
+          "capexUSD": "412000000.0000"
         },
         {
           "cik": 49826,
@@ -7371,7 +7485,7 @@
           "acceptedAsIndexed": "2024-02-09 14:56:00.0",
           "numericQuarter": "2024q1",
           "filingIndex": "https://www.sec.gov/Archives/edgar/data/49826/000004982624000008/0000049826-24-000008-index.htm",
-          "status": "cash-flow-line-unresolved",
+          "status": "matched-reported-cash-lines",
           "cfoEvidence": [
             {
               "report": "9",
@@ -7381,14 +7495,22 @@
               "valueUSD": "3539000000.0000"
             }
           ],
-          "capexEvidence": [],
-          "capexBasis": null,
+          "capexEvidence": [
+            {
+              "report": "9",
+              "tag": "PaymentsToAcquirePropertyPlantAndEquipment",
+              "taxonomy": "us-gaap/2023",
+              "label": "Additions to plant and equipment",
+              "valueUSD": "455000000.0000"
+            }
+          ],
+          "capexBasis": "reported-line",
           "aggregateCapitalEvidence": [],
           "investmentWorkingCapitalEvidence": [],
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "3539000000.0000",
-          "capexUSD": null
+          "capexUSD": "455000000.0000"
         },
         {
           "cik": 49826,
@@ -7398,7 +7520,7 @@
           "acceptedAsIndexed": "2025-02-14 14:59:00.0",
           "numericQuarter": "2025q1",
           "filingIndex": "https://www.sec.gov/Archives/edgar/data/49826/000004982625000007/0000049826-25-000007-index.htm",
-          "status": "cash-flow-line-unresolved",
+          "status": "matched-reported-cash-lines",
           "cfoEvidence": [
             {
               "report": "9",
@@ -7408,14 +7530,22 @@
               "valueUSD": "3281000000.0000"
             }
           ],
-          "capexEvidence": [],
-          "capexBasis": null,
+          "capexEvidence": [
+            {
+              "report": "9",
+              "tag": "PaymentsToAcquirePropertyPlantAndEquipment",
+              "taxonomy": "us-gaap/2024",
+              "label": "Additions to plant and equipment",
+              "valueUSD": "437000000.0000"
+            }
+          ],
+          "capexBasis": "reported-line",
           "aggregateCapitalEvidence": [],
           "investmentWorkingCapitalEvidence": [],
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "3281000000.0000",
-          "capexUSD": null
+          "capexUSD": "437000000.0000"
         },
         {
           "cik": 49826,
@@ -7425,7 +7555,7 @@
           "acceptedAsIndexed": "2026-02-13 13:33:00.0",
           "numericQuarter": "2026q1",
           "filingIndex": "https://www.sec.gov/Archives/edgar/data/49826/000004982626000008/0000049826-26-000008-index.htm",
-          "status": "cash-flow-line-unresolved",
+          "status": "matched-reported-cash-lines",
           "cfoEvidence": [
             {
               "report": "9",
@@ -7435,14 +7565,22 @@
               "valueUSD": "3126000000.0000"
             }
           ],
-          "capexEvidence": [],
-          "capexBasis": null,
+          "capexEvidence": [
+            {
+              "report": "9",
+              "tag": "PaymentsToAcquirePropertyPlantAndEquipment",
+              "taxonomy": "us-gaap/2025",
+              "label": "Additions to plant and equipment",
+              "valueUSD": "419000000.0000"
+            }
+          ],
+          "capexBasis": "reported-line",
           "aggregateCapitalEvidence": [],
           "investmentWorkingCapitalEvidence": [],
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "3126000000.0000",
-          "capexUSD": null
+          "capexUSD": "419000000.0000"
         }
       ]
     },
@@ -9051,7 +9189,7 @@
           "acceptedAsIndexed": "2016-02-25 14:31:00.0",
           "numericQuarter": "2016q1",
           "filingIndex": "https://www.sec.gov/Archives/edgar/data/63276/000162828016011701/0001628280-16-011701-index.htm",
-          "status": "cash-flow-line-unresolved",
+          "status": "matched-reported-cash-lines",
           "cfoEvidence": [
             {
               "report": "6",
@@ -9061,14 +9199,29 @@
               "valueUSD": "734557000.0000"
             }
           ],
-          "capexEvidence": [],
-          "capexBasis": null,
+          "capexEvidence": [
+            {
+              "report": "6",
+              "tag": "PaymentsToAcquireOtherPropertyPlantAndEquipment",
+              "taxonomy": "us-gaap/2014",
+              "label": "Purchases of tools, dies, and molds",
+              "valueUSD": "142363000.0000"
+            },
+            {
+              "report": "6",
+              "tag": "PaymentsToAcquirePropertyPlantAndEquipment",
+              "taxonomy": "us-gaap/2014",
+              "label": "Purchases of other property, plant, and equipment",
+              "valueUSD": "111818000.0000"
+            }
+          ],
+          "capexBasis": "complementary-reported-lines",
           "aggregateCapitalEvidence": [],
           "investmentWorkingCapitalEvidence": [],
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "734557000.0000",
-          "capexUSD": null
+          "capexUSD": "254181000.0000"
         },
         {
           "cik": 63276,
@@ -9078,7 +9231,7 @@
           "acceptedAsIndexed": "2017-02-23 15:29:00.0",
           "numericQuarter": "2017q1",
           "filingIndex": "https://www.sec.gov/Archives/edgar/data/63276/000162828017001638/0001628280-17-001638-index.htm",
-          "status": "cash-flow-line-unresolved",
+          "status": "matched-reported-cash-lines",
           "cfoEvidence": [
             {
               "report": "6",
@@ -9088,14 +9241,29 @@
               "valueUSD": "594509000.0000"
             }
           ],
-          "capexEvidence": [],
-          "capexBasis": null,
+          "capexEvidence": [
+            {
+              "report": "6",
+              "tag": "PaymentsToAcquireOtherPropertyPlantAndEquipment",
+              "taxonomy": "us-gaap/2016",
+              "label": "Purchases of tools, dies, and molds",
+              "valueUSD": "140124000.0000"
+            },
+            {
+              "report": "6",
+              "tag": "PaymentsToAcquirePropertyPlantAndEquipment",
+              "taxonomy": "us-gaap/2016",
+              "label": "Purchases of other property, plant, and equipment",
+              "valueUSD": "122069000.0000"
+            }
+          ],
+          "capexBasis": "complementary-reported-lines",
           "aggregateCapitalEvidence": [],
           "investmentWorkingCapitalEvidence": [],
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "594509000.0000",
-          "capexUSD": null
+          "capexUSD": "262193000.0000"
         },
         {
           "cik": 63276,
@@ -9105,7 +9273,7 @@
           "acceptedAsIndexed": "2018-02-27 13:03:00.0",
           "numericQuarter": "2018q1",
           "filingIndex": "https://www.sec.gov/Archives/edgar/data/63276/000162828018002322/0001628280-18-002322-index.htm",
-          "status": "cash-flow-line-unresolved",
+          "status": "matched-reported-cash-lines",
           "cfoEvidence": [
             {
               "report": "6",
@@ -9115,14 +9283,29 @@
               "valueUSD": "-27614000.0000"
             }
           ],
-          "capexEvidence": [],
-          "capexBasis": null,
+          "capexEvidence": [
+            {
+              "report": "6",
+              "tag": "PaymentsToAcquireOtherPropertyPlantAndEquipment",
+              "taxonomy": "us-gaap/2016",
+              "label": "Purchases of tools, dies, and molds",
+              "valueUSD": "128940000.0000"
+            },
+            {
+              "report": "6",
+              "tag": "PaymentsToAcquirePropertyPlantAndEquipment",
+              "taxonomy": "us-gaap/2016",
+              "label": "Purchases of other property, plant, and equipment",
+              "valueUSD": "168219000.0000"
+            }
+          ],
+          "capexBasis": "complementary-reported-lines",
           "aggregateCapitalEvidence": [],
           "investmentWorkingCapitalEvidence": [],
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "-27614000.0000",
-          "capexUSD": null
+          "capexUSD": "297159000.0000"
         },
         {
           "cik": 63276,
@@ -9132,7 +9315,7 @@
           "acceptedAsIndexed": "2019-02-22 14:00:00.0",
           "numericQuarter": "2019q1",
           "filingIndex": "https://www.sec.gov/Archives/edgar/data/63276/000162828019001744/0001628280-19-001744-index.htm",
-          "status": "cash-flow-line-unresolved",
+          "status": "matched-reported-cash-lines",
           "cfoEvidence": [
             {
               "report": "6",
@@ -9142,14 +9325,29 @@
               "valueUSD": "-27317000.0000"
             }
           ],
-          "capexEvidence": [],
-          "capexBasis": null,
+          "capexEvidence": [
+            {
+              "report": "6",
+              "tag": "PaymentsToAcquireOtherPropertyPlantAndEquipment",
+              "taxonomy": "us-gaap/2018",
+              "label": "Purchases of tools, dies, and molds",
+              "valueUSD": "74662000.0000"
+            },
+            {
+              "report": "6",
+              "tag": "PaymentsToAcquirePropertyPlantAndEquipment",
+              "taxonomy": "us-gaap/2018",
+              "label": "Purchases of other property, plant, and equipment",
+              "valueUSD": "77752000.0000"
+            }
+          ],
+          "capexBasis": "complementary-reported-lines",
           "aggregateCapitalEvidence": [],
           "investmentWorkingCapitalEvidence": [],
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "-27317000.0000",
-          "capexUSD": null
+          "capexUSD": "152414000.0000"
         },
         {
           "cik": 63276,
@@ -10988,7 +11186,7 @@
           "acceptedAsIndexed": "2016-02-19 15:18:00.0",
           "numericQuarter": "2016q1",
           "filingIndex": "https://www.sec.gov/Archives/edgar/data/72903/000007290316000123/0000072903-16-000123-index.htm",
-          "status": "cash-flow-line-unresolved",
+          "status": "matched-reported-cash-lines",
           "cfoEvidence": [
             {
               "report": "6",
@@ -10998,8 +11196,16 @@
               "valueUSD": "3025839000.0000"
             }
           ],
-          "capexEvidence": [],
-          "capexBasis": null,
+          "capexEvidence": [
+            {
+              "report": "6",
+              "tag": "PaymentsToAcquireProductiveAssets",
+              "taxonomy": "us-gaap/2015",
+              "label": "Utility capital/construction expenditures",
+              "valueUSD": "3683359000.0000"
+            }
+          ],
+          "capexBasis": "reported-construction-less-noncash-equity-allowance",
           "aggregateCapitalEvidence": [],
           "unpaidCapitalEvidence": [
             {
@@ -11010,11 +11216,20 @@
               "valueUSD": "321969000.0000"
             }
           ],
+          "noncashEquityConstructionAllowanceEvidence": [
+            {
+              "report": "6",
+              "tag": "AllowanceForFundsUsedDuringConstructionInvestingActivities",
+              "taxonomy": "us-gaap/2015",
+              "label": "Allowance for equity funds used during construction",
+              "valueUSD": "55936000.0000"
+            }
+          ],
           "investmentWorkingCapitalEvidence": [],
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "3025839000.0000",
-          "capexUSD": null
+          "capexUSD": "3627423000.0000"
         },
         {
           "cik": 72903,
@@ -11024,7 +11239,7 @@
           "acceptedAsIndexed": "2017-02-24 14:47:00.0",
           "numericQuarter": "2017q1",
           "filingIndex": "https://www.sec.gov/Archives/edgar/data/72903/000007290317000008/0000072903-17-000008-index.htm",
-          "status": "cash-flow-line-unresolved",
+          "status": "matched-reported-cash-lines",
           "cfoEvidence": [
             {
               "report": "6",
@@ -11034,8 +11249,16 @@
               "valueUSD": "3052299000.0000"
             }
           ],
-          "capexEvidence": [],
-          "capexBasis": null,
+          "capexEvidence": [
+            {
+              "report": "6",
+              "tag": "PaymentsToAcquireProductiveAssets",
+              "taxonomy": "us-gaap/2016",
+              "label": "Utility capital/construction expenditures",
+              "valueUSD": "3255550000.0000"
+            }
+          ],
+          "capexBasis": "reported-construction-less-noncash-equity-allowance",
           "aggregateCapitalEvidence": [],
           "unpaidCapitalEvidence": [
             {
@@ -11046,11 +11269,20 @@
               "valueUSD": "253955000.0000"
             }
           ],
+          "noncashEquityConstructionAllowanceEvidence": [
+            {
+              "report": "6",
+              "tag": "AllowanceForFundsUsedDuringConstructionInvestingActivities",
+              "taxonomy": "us-gaap/2016",
+              "label": "Allowance for equity funds used during construction",
+              "valueUSD": "60547000.0000"
+            }
+          ],
           "investmentWorkingCapitalEvidence": [],
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "3052299000.0000",
-          "capexUSD": null
+          "capexUSD": "3195003000.0000"
         },
         {
           "cik": 72903,
@@ -11060,7 +11292,7 @@
           "acceptedAsIndexed": "2018-02-23 16:44:00.0",
           "numericQuarter": "2018q1",
           "filingIndex": "https://www.sec.gov/Archives/edgar/data/72903/000007290318000009/0000072903-18-000009-index.htm",
-          "status": "cash-flow-line-unresolved",
+          "status": "matched-reported-cash-lines",
           "cfoEvidence": [
             {
               "report": "6",
@@ -11070,8 +11302,16 @@
               "valueUSD": "3126000000.0000"
             }
           ],
-          "capexEvidence": [],
-          "capexBasis": null,
+          "capexEvidence": [
+            {
+              "report": "6",
+              "tag": "PaymentsToAcquireProductiveAssets",
+              "taxonomy": "us-gaap/2017",
+              "label": "Utility capital/construction expenditures",
+              "valueUSD": "3319000000.0000"
+            }
+          ],
+          "capexBasis": "reported-construction-less-noncash-equity-allowance",
           "aggregateCapitalEvidence": [],
           "unpaidCapitalEvidence": [
             {
@@ -11082,11 +11322,20 @@
               "valueUSD": "415000000.0000"
             }
           ],
+          "noncashEquityConstructionAllowanceEvidence": [
+            {
+              "report": "6",
+              "tag": "AllowanceForFundsUsedDuringConstructionInvestingActivities",
+              "taxonomy": "us-gaap/2017",
+              "label": "Allowance for equity funds used during construction",
+              "valueUSD": "75000000.0000"
+            }
+          ],
           "investmentWorkingCapitalEvidence": [],
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "3126000000.0000",
-          "capexUSD": null
+          "capexUSD": "3244000000.0000"
         },
         {
           "cik": 72903,
@@ -11119,7 +11368,15 @@
             }
           ],
           "investmentWorkingCapitalEvidence": [],
-          "additionalInvestmentEvidence": [],
+          "additionalInvestmentEvidence": [
+            {
+              "report": "6",
+              "tag": "PaymentsToAcquireProductiveAssets",
+              "taxonomy": "us-gaap/2018",
+              "label": "Utility capital/construction expenditures",
+              "valueUSD": "3957000000.0000"
+            }
+          ],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "3122000000.0000",
           "capexUSD": null
@@ -11155,7 +11412,15 @@
             }
           ],
           "investmentWorkingCapitalEvidence": [],
-          "additionalInvestmentEvidence": [],
+          "additionalInvestmentEvidence": [
+            {
+              "report": "6",
+              "tag": "PaymentsToAcquireProductiveAssets",
+              "taxonomy": "us-gaap/2019",
+              "label": "Utility capital/construction expenditures",
+              "valueUSD": "4225000000.0000"
+            }
+          ],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "3263000000.0000",
           "capexUSD": null
@@ -19389,7 +19654,7 @@
           "acceptedAsIndexed": "2016-02-26 13:09:00.0",
           "numericQuarter": "2016q1",
           "filingIndex": "https://www.sec.gov/Archives/edgar/data/754737/000075473716000089/0000754737-16-000089-index.htm",
-          "status": "cash-flow-line-unresolved",
+          "status": "matched-reported-cash-lines",
           "cfoEvidence": [
             {
               "report": "8",
@@ -19399,14 +19664,22 @@
               "valueUSD": "1059000000.0000"
             }
           ],
-          "capexEvidence": [],
-          "capexBasis": null,
+          "capexEvidence": [
+            {
+              "report": "8",
+              "tag": "PaymentsToAcquirePropertyPlantAndEquipment",
+              "taxonomy": "us-gaap/2015",
+              "label": "Property additions and construction expenditures",
+              "valueUSD": "1153000000.0000"
+            }
+          ],
+          "capexBasis": "reported-line",
           "aggregateCapitalEvidence": [],
           "investmentWorkingCapitalEvidence": [],
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "1059000000.0000",
-          "capexUSD": null
+          "capexUSD": "1153000000.0000"
         },
         {
           "cik": 754737,
@@ -19416,7 +19689,7 @@
           "acceptedAsIndexed": "2017-02-24 17:13:00.0",
           "numericQuarter": "2017q1",
           "filingIndex": "https://www.sec.gov/Archives/edgar/data/754737/000075473717000014/0000754737-17-000014-index.htm",
-          "status": "cash-flow-line-unresolved",
+          "status": "matched-reported-cash-lines",
           "cfoEvidence": [
             {
               "report": "8",
@@ -19426,14 +19699,22 @@
               "valueUSD": "1092000000.0000"
             }
           ],
-          "capexEvidence": [],
-          "capexBasis": null,
+          "capexEvidence": [
+            {
+              "report": "8",
+              "tag": "PaymentsToAcquirePropertyPlantAndEquipment",
+              "taxonomy": "us-gaap/2016",
+              "label": "Property additions and construction expenditures",
+              "valueUSD": "1579000000.0000"
+            }
+          ],
+          "capexBasis": "reported-line",
           "aggregateCapitalEvidence": [],
           "investmentWorkingCapitalEvidence": [],
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "1092000000.0000",
-          "capexUSD": null
+          "capexUSD": "1579000000.0000"
         },
         {
           "cik": 754737,
@@ -19443,7 +19724,7 @@
           "acceptedAsIndexed": "2018-02-22 18:02:00.0",
           "numericQuarter": "2018q1",
           "filingIndex": "https://www.sec.gov/Archives/edgar/data/754737/000075473718000115/0000754737-18-000115-index.htm",
-          "status": "cash-flow-line-unresolved",
+          "status": "matched-reported-cash-lines",
           "cfoEvidence": [
             {
               "report": "8",
@@ -19453,14 +19734,22 @@
               "valueUSD": "1169000000.0000"
             }
           ],
-          "capexEvidence": [],
-          "capexBasis": null,
+          "capexEvidence": [
+            {
+              "report": "8",
+              "tag": "PaymentsToAcquirePropertyPlantAndEquipment",
+              "taxonomy": "us-gaap/2017",
+              "label": "Property additions and construction expenditures",
+              "valueUSD": "1225000000.0000"
+            }
+          ],
+          "capexBasis": "reported-line",
           "aggregateCapitalEvidence": [],
           "investmentWorkingCapitalEvidence": [],
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "1169000000.0000",
-          "capexUSD": null
+          "capexUSD": "1225000000.0000"
         },
         {
           "cik": 754737,
@@ -19470,7 +19759,7 @@
           "acceptedAsIndexed": "2019-02-28 16:43:00.0",
           "numericQuarter": "2019q1",
           "filingIndex": "https://www.sec.gov/Archives/edgar/data/754737/000075473719000008/0000754737-19-000008-index.htm",
-          "status": "cash-flow-line-unresolved",
+          "status": "matched-reported-cash-lines",
           "cfoEvidence": [
             {
               "report": "8",
@@ -19480,14 +19769,22 @@
               "valueUSD": "964000000.0000"
             }
           ],
-          "capexEvidence": [],
-          "capexBasis": null,
+          "capexEvidence": [
+            {
+              "report": "8",
+              "tag": "PaymentsToAcquirePropertyPlantAndEquipment",
+              "taxonomy": "us-gaap/2018",
+              "label": "Property additions and construction expenditures",
+              "valueUSD": "890000000.0000"
+            }
+          ],
+          "capexBasis": "reported-line",
           "aggregateCapitalEvidence": [],
           "investmentWorkingCapitalEvidence": [],
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "964000000.0000",
-          "capexUSD": null
+          "capexUSD": "890000000.0000"
         }
       ]
     },
@@ -21216,7 +21513,7 @@
           "acceptedAsIndexed": "2019-02-26 14:41:00.0",
           "numericQuarter": "2019q1",
           "filingIndex": "https://www.sec.gov/Archives/edgar/data/783325/000010781519000128/0000107815-19-000128-index.htm",
-          "status": "cash-flow-line-unresolved",
+          "status": "matched-reported-cash-lines",
           "cfoEvidence": [
             {
               "report": "7",
@@ -21226,11 +21523,7 @@
               "valueUSD": "2445500000.0000"
             }
           ],
-          "capexEvidence": [],
-          "capexBasis": null,
-          "aggregateCapitalEvidence": [],
-          "investmentWorkingCapitalEvidence": [],
-          "additionalInvestmentEvidence": [
+          "capexEvidence": [
             {
               "report": "7",
               "tag": "PaymentsToAcquireOtherPropertyPlantAndEquipment",
@@ -21239,9 +21532,13 @@
               "valueUSD": "2115700000.0000"
             }
           ],
+          "capexBasis": "reported-line",
+          "aggregateCapitalEvidence": [],
+          "investmentWorkingCapitalEvidence": [],
+          "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "2445500000.0000",
-          "capexUSD": null
+          "capexUSD": "2115700000.0000"
         },
         {
           "cik": 783325,
@@ -21251,7 +21548,7 @@
           "acceptedAsIndexed": "2020-02-27 11:34:00.0",
           "numericQuarter": "2020q1",
           "filingIndex": "https://www.sec.gov/Archives/edgar/data/783325/000010781520000089/0000107815-20-000089-index.htm",
-          "status": "cash-flow-line-unresolved",
+          "status": "matched-reported-cash-lines",
           "cfoEvidence": [
             {
               "report": "7",
@@ -21261,11 +21558,7 @@
               "valueUSD": "2345500000.0000"
             }
           ],
-          "capexEvidence": [],
-          "capexBasis": null,
-          "aggregateCapitalEvidence": [],
-          "investmentWorkingCapitalEvidence": [],
-          "additionalInvestmentEvidence": [
+          "capexEvidence": [
             {
               "report": "7",
               "tag": "PaymentsToAcquireOtherPropertyPlantAndEquipment",
@@ -21274,9 +21567,13 @@
               "valueUSD": "2260800000.0000"
             }
           ],
+          "capexBasis": "reported-line",
+          "aggregateCapitalEvidence": [],
+          "investmentWorkingCapitalEvidence": [],
+          "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "2345500000.0000",
-          "capexUSD": null
+          "capexUSD": "2260800000.0000"
         },
         {
           "cik": 783325,
@@ -21286,7 +21583,7 @@
           "acceptedAsIndexed": "2021-02-25 12:21:00.0",
           "numericQuarter": "2021q1",
           "filingIndex": "https://www.sec.gov/Archives/edgar/data/783325/000010781521000079/0000107815-21-000079-index.htm",
-          "status": "cash-flow-line-unresolved",
+          "status": "matched-reported-cash-lines",
           "cfoEvidence": [
             {
               "report": "7",
@@ -21296,11 +21593,7 @@
               "valueUSD": "2196000000.0000"
             }
           ],
-          "capexEvidence": [],
-          "capexBasis": null,
-          "aggregateCapitalEvidence": [],
-          "investmentWorkingCapitalEvidence": [],
-          "additionalInvestmentEvidence": [
+          "capexEvidence": [
             {
               "report": "7",
               "tag": "PaymentsToAcquireOtherPropertyPlantAndEquipment",
@@ -21309,9 +21602,13 @@
               "valueUSD": "2238800000.0000"
             }
           ],
+          "capexBasis": "reported-line",
+          "aggregateCapitalEvidence": [],
+          "investmentWorkingCapitalEvidence": [],
+          "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "2196000000.0000",
-          "capexUSD": null
+          "capexUSD": "2238800000.0000"
         },
         {
           "cik": 783325,
@@ -21321,7 +21618,7 @@
           "acceptedAsIndexed": "2022-02-24 08:50:00.0",
           "numericQuarter": "2022q1",
           "filingIndex": "https://www.sec.gov/Archives/edgar/data/783325/000010781522000116/0000107815-22-000116-index.htm",
-          "status": "cash-flow-line-unresolved",
+          "status": "matched-reported-cash-lines",
           "cfoEvidence": [
             {
               "report": "8",
@@ -21331,11 +21628,7 @@
               "valueUSD": "2032700000.0000"
             }
           ],
-          "capexEvidence": [],
-          "capexBasis": null,
-          "aggregateCapitalEvidence": [],
-          "investmentWorkingCapitalEvidence": [],
-          "additionalInvestmentEvidence": [
+          "capexEvidence": [
             {
               "report": "8",
               "tag": "PaymentsToAcquireOtherPropertyPlantAndEquipment",
@@ -21344,9 +21637,13 @@
               "valueUSD": "2252800000.0000"
             }
           ],
+          "capexBasis": "reported-line",
+          "aggregateCapitalEvidence": [],
+          "investmentWorkingCapitalEvidence": [],
+          "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "2032700000.0000",
-          "capexUSD": null
+          "capexUSD": "2252800000.0000"
         },
         {
           "cik": 783325,
@@ -21356,7 +21653,7 @@
           "acceptedAsIndexed": "2023-02-23 07:42:00.0",
           "numericQuarter": "2023q1",
           "filingIndex": "https://www.sec.gov/Archives/edgar/data/783325/000010781523000100/0000107815-23-000100-index.htm",
-          "status": "cash-flow-line-unresolved",
+          "status": "matched-reported-cash-lines",
           "cfoEvidence": [
             {
               "report": "8",
@@ -21366,11 +21663,7 @@
               "valueUSD": "2060700000.0000"
             }
           ],
-          "capexEvidence": [],
-          "capexBasis": null,
-          "aggregateCapitalEvidence": [],
-          "investmentWorkingCapitalEvidence": [],
-          "additionalInvestmentEvidence": [
+          "capexEvidence": [
             {
               "report": "8",
               "tag": "PaymentsToAcquireOtherPropertyPlantAndEquipment",
@@ -21379,9 +21672,13 @@
               "valueUSD": "2314900000.0000"
             }
           ],
+          "capexBasis": "reported-line",
+          "aggregateCapitalEvidence": [],
+          "investmentWorkingCapitalEvidence": [],
+          "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "2060700000.0000",
-          "capexUSD": null
+          "capexUSD": "2314900000.0000"
         },
         {
           "cik": 783325,
@@ -21391,7 +21688,7 @@
           "acceptedAsIndexed": "2024-02-22 12:19:00.0",
           "numericQuarter": "2024q1",
           "filingIndex": "https://www.sec.gov/Archives/edgar/data/783325/000010781524000095/0000107815-24-000095-index.htm",
-          "status": "cash-flow-line-unresolved",
+          "status": "matched-reported-cash-lines",
           "cfoEvidence": [
             {
               "report": "8",
@@ -21401,11 +21698,7 @@
               "valueUSD": "3018400000.0000"
             }
           ],
-          "capexEvidence": [],
-          "capexBasis": null,
-          "aggregateCapitalEvidence": [],
-          "investmentWorkingCapitalEvidence": [],
-          "additionalInvestmentEvidence": [
+          "capexEvidence": [
             {
               "report": "8",
               "tag": "PaymentsToAcquireOtherPropertyPlantAndEquipment",
@@ -21414,9 +21707,13 @@
               "valueUSD": "2492900000.0000"
             }
           ],
+          "capexBasis": "reported-line",
+          "aggregateCapitalEvidence": [],
+          "investmentWorkingCapitalEvidence": [],
+          "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "3018400000.0000",
-          "capexUSD": null
+          "capexUSD": "2492900000.0000"
         },
         {
           "cik": 783325,
@@ -21426,7 +21723,7 @@
           "acceptedAsIndexed": "2025-02-21 11:23:00.0",
           "numericQuarter": "2025q1",
           "filingIndex": "https://www.sec.gov/Archives/edgar/data/783325/000010781525000103/0000107815-25-000103-index.htm",
-          "status": "cash-flow-line-unresolved",
+          "status": "matched-reported-cash-lines",
           "cfoEvidence": [
             {
               "report": "8",
@@ -21436,11 +21733,7 @@
               "valueUSD": "3211800000.0000"
             }
           ],
-          "capexEvidence": [],
-          "capexBasis": null,
-          "aggregateCapitalEvidence": [],
-          "investmentWorkingCapitalEvidence": [],
-          "additionalInvestmentEvidence": [
+          "capexEvidence": [
             {
               "report": "8",
               "tag": "PaymentsToAcquireOtherPropertyPlantAndEquipment",
@@ -21449,9 +21742,13 @@
               "valueUSD": "2781100000.0000"
             }
           ],
+          "capexBasis": "reported-line",
+          "aggregateCapitalEvidence": [],
+          "investmentWorkingCapitalEvidence": [],
+          "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "3211800000.0000",
-          "capexUSD": null
+          "capexUSD": "2781100000.0000"
         },
         {
           "cik": 783325,
@@ -21461,7 +21758,7 @@
           "acceptedAsIndexed": "2026-02-20 10:58:00.0",
           "numericQuarter": "2026q1",
           "filingIndex": "https://www.sec.gov/Archives/edgar/data/783325/000078332526000018/0000783325-26-000018-index.htm",
-          "status": "cash-flow-line-unresolved",
+          "status": "matched-reported-cash-lines",
           "cfoEvidence": [
             {
               "report": "7",
@@ -21471,11 +21768,7 @@
               "valueUSD": "3379400000.0000"
             }
           ],
-          "capexEvidence": [],
-          "capexBasis": null,
-          "aggregateCapitalEvidence": [],
-          "investmentWorkingCapitalEvidence": [],
-          "additionalInvestmentEvidence": [
+          "capexEvidence": [
             {
               "report": "7",
               "tag": "PaymentsToAcquireOtherPropertyPlantAndEquipment",
@@ -21484,9 +21777,13 @@
               "valueUSD": "4398100000.0000"
             }
           ],
+          "capexBasis": "reported-line",
+          "aggregateCapitalEvidence": [],
+          "investmentWorkingCapitalEvidence": [],
+          "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "3379400000.0000",
-          "capexUSD": null
+          "capexUSD": "4398100000.0000"
         }
       ]
     },
@@ -22918,7 +23215,7 @@
           "acceptedAsIndexed": "2016-02-11 09:31:00.0",
           "numericQuarter": "2016q1",
           "filingIndex": "https://www.sec.gov/Archives/edgar/data/811156/000110465916095725/0001104659-16-095725-index.htm",
-          "status": "cash-flow-line-unresolved",
+          "status": "matched-reported-cash-lines",
           "cfoEvidence": [
             {
               "report": "5",
@@ -22928,8 +23225,16 @@
               "valueUSD": "1640000000.0000"
             }
           ],
-          "capexEvidence": [],
-          "capexBasis": null,
+          "capexEvidence": [
+            {
+              "report": "5",
+              "tag": "PaymentsToAcquirePropertyPlantAndEquipment",
+              "taxonomy": "us-gaap/2015",
+              "label": "Capital expenditures (excludes assets placed under capital lease)",
+              "valueUSD": "1564000000.0000"
+            }
+          ],
+          "capexBasis": "reported-line",
           "aggregateCapitalEvidence": [],
           "unpaidCapitalEvidence": [
             {
@@ -22941,18 +23246,10 @@
             }
           ],
           "investmentWorkingCapitalEvidence": [],
-          "additionalInvestmentEvidence": [
-            {
-              "report": "5",
-              "tag": "PaymentsToAcquirePropertyPlantAndEquipment",
-              "taxonomy": "us-gaap/2015",
-              "label": "Capital expenditures (excludes assets placed under capital lease)",
-              "valueUSD": "1564000000.0000"
-            }
-          ],
+          "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "1640000000.0000",
-          "capexUSD": null
+          "capexUSD": "1564000000.0000"
         },
         {
           "cik": 811156,
@@ -22962,7 +23259,7 @@
           "acceptedAsIndexed": "2017-02-07 10:08:00.0",
           "numericQuarter": "2017q1",
           "filingIndex": "https://www.sec.gov/Archives/edgar/data/811156/000110465917006823/0001104659-17-006823-index.htm",
-          "status": "cash-flow-line-unresolved",
+          "status": "matched-reported-cash-lines",
           "cfoEvidence": [
             {
               "report": "5",
@@ -22972,8 +23269,16 @@
               "valueUSD": "1629000000.0000"
             }
           ],
-          "capexEvidence": [],
-          "capexBasis": null,
+          "capexEvidence": [
+            {
+              "report": "5",
+              "tag": "PaymentsToAcquirePropertyPlantAndEquipment",
+              "taxonomy": "us-gaap/2016",
+              "label": "Capital expenditures (excludes assets placed under capital lease)",
+              "valueUSD": "1672000000.0000"
+            }
+          ],
+          "capexBasis": "reported-line",
           "aggregateCapitalEvidence": [],
           "unpaidCapitalEvidence": [
             {
@@ -22985,18 +23290,10 @@
             }
           ],
           "investmentWorkingCapitalEvidence": [],
-          "additionalInvestmentEvidence": [
-            {
-              "report": "5",
-              "tag": "PaymentsToAcquirePropertyPlantAndEquipment",
-              "taxonomy": "us-gaap/2016",
-              "label": "Capital expenditures (excludes assets placed under capital lease)",
-              "valueUSD": "1672000000.0000"
-            }
-          ],
+          "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "1629000000.0000",
-          "capexUSD": null
+          "capexUSD": "1672000000.0000"
         },
         {
           "cik": 811156,
@@ -23006,7 +23303,7 @@
           "acceptedAsIndexed": "2018-02-14 10:22:00.0",
           "numericQuarter": "2018q1",
           "filingIndex": "https://www.sec.gov/Archives/edgar/data/811156/000110465918009493/0001104659-18-009493-index.htm",
-          "status": "cash-flow-line-unresolved",
+          "status": "matched-reported-cash-lines",
           "cfoEvidence": [
             {
               "report": "5",
@@ -23016,8 +23313,16 @@
               "valueUSD": "1705000000.0000"
             }
           ],
-          "capexEvidence": [],
-          "capexBasis": null,
+          "capexEvidence": [
+            {
+              "report": "5",
+              "tag": "PaymentsToAcquirePropertyPlantAndEquipment",
+              "taxonomy": "us-gaap/2017",
+              "label": "Capital expenditures (excludes assets placed under capital lease)",
+              "valueUSD": "1665000000.0000"
+            }
+          ],
+          "capexBasis": "reported-line",
           "aggregateCapitalEvidence": [],
           "unpaidCapitalEvidence": [
             {
@@ -23029,18 +23334,10 @@
             }
           ],
           "investmentWorkingCapitalEvidence": [],
-          "additionalInvestmentEvidence": [
-            {
-              "report": "5",
-              "tag": "PaymentsToAcquirePropertyPlantAndEquipment",
-              "taxonomy": "us-gaap/2017",
-              "label": "Capital expenditures (excludes assets placed under capital lease)",
-              "valueUSD": "1665000000.0000"
-            }
-          ],
+          "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "1705000000.0000",
-          "capexUSD": null
+          "capexUSD": "1665000000.0000"
         },
         {
           "cik": 811156,
@@ -23050,7 +23347,7 @@
           "acceptedAsIndexed": "2019-02-05 07:05:00.0",
           "numericQuarter": "2019q1",
           "filingIndex": "https://www.sec.gov/Archives/edgar/data/811156/000081115619000003/0000811156-19-000003-index.htm",
-          "status": "cash-flow-line-unresolved",
+          "status": "matched-reported-cash-lines",
           "cfoEvidence": [
             {
               "report": "5",
@@ -23060,8 +23357,16 @@
               "valueUSD": "1703000000.0000"
             }
           ],
-          "capexEvidence": [],
-          "capexBasis": null,
+          "capexEvidence": [
+            {
+              "report": "5",
+              "tag": "PaymentsToAcquirePropertyPlantAndEquipment",
+              "taxonomy": "us-gaap/2018",
+              "label": "Capital expenditures (excludes assets placed under capital lease)",
+              "valueUSD": "2074000000.0000"
+            }
+          ],
+          "capexBasis": "reported-line",
           "aggregateCapitalEvidence": [],
           "unpaidCapitalEvidence": [
             {
@@ -23073,18 +23378,10 @@
             }
           ],
           "investmentWorkingCapitalEvidence": [],
-          "additionalInvestmentEvidence": [
-            {
-              "report": "5",
-              "tag": "PaymentsToAcquirePropertyPlantAndEquipment",
-              "taxonomy": "us-gaap/2018",
-              "label": "Capital expenditures (excludes assets placed under capital lease)",
-              "valueUSD": "2074000000.0000"
-            }
-          ],
+          "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "1703000000.0000",
-          "capexUSD": null
+          "capexUSD": "2074000000.0000"
         },
         {
           "cik": 811156,
@@ -33660,7 +33957,7 @@
           "acceptedAsIndexed": "2019-02-20 15:53:00.0",
           "numericQuarter": "2019q1",
           "filingIndex": "https://www.sec.gov/Archives/edgar/data/927628/000092762819000093/0000927628-19-000093-index.htm",
-          "status": "cash-flow-line-unresolved",
+          "status": "matched-reported-cash-lines",
           "cfoEvidence": [
             {
               "report": "8",
@@ -33670,8 +33967,16 @@
               "valueUSD": "12978000000.0000"
             }
           ],
-          "capexEvidence": [],
-          "capexBasis": null,
+          "capexEvidence": [
+            {
+              "report": "8",
+              "tag": "PaymentsToAcquirePropertyPlantAndEquipment",
+              "taxonomy": "us-gaap/2018",
+              "label": "Net purchases of premises and equipment",
+              "valueUSD": "874000000.0000"
+            }
+          ],
+          "capexBasis": "reported-net-property-purchases",
           "aggregateCapitalEvidence": [],
           "investmentWorkingCapitalEvidence": [],
           "additionalInvestmentEvidence": [],
@@ -33685,7 +33990,7 @@
             }
           ],
           "cfoUSD": "12978000000.0000",
-          "capexUSD": null
+          "capexUSD": "874000000.0000"
         },
         {
           "cik": 927628,
@@ -33695,7 +34000,7 @@
           "acceptedAsIndexed": "2020-02-20 16:18:00.0",
           "numericQuarter": "2020q1",
           "filingIndex": "https://www.sec.gov/Archives/edgar/data/927628/000092762820000102/0000927628-20-000102-index.htm",
-          "status": "cash-flow-line-unresolved",
+          "status": "matched-reported-cash-lines",
           "cfoEvidence": [
             {
               "report": "8",
@@ -33705,8 +34010,16 @@
               "valueUSD": "16639000000.0000"
             }
           ],
-          "capexEvidence": [],
-          "capexBasis": null,
+          "capexEvidence": [
+            {
+              "report": "8",
+              "tag": "PaymentsToAcquirePropertyPlantAndEquipment",
+              "taxonomy": "us-gaap/2019",
+              "label": "Net purchases of premises and equipment",
+              "valueUSD": "887000000.0000"
+            }
+          ],
+          "capexBasis": "reported-net-property-purchases",
           "aggregateCapitalEvidence": [],
           "investmentWorkingCapitalEvidence": [],
           "additionalInvestmentEvidence": [],
@@ -33720,7 +34033,7 @@
             }
           ],
           "cfoUSD": "16639000000.0000",
-          "capexUSD": null
+          "capexUSD": "887000000.0000"
         },
         {
           "cik": 927628,
@@ -33730,7 +34043,7 @@
           "acceptedAsIndexed": "2021-02-25 16:41:00.0",
           "numericQuarter": "2021q1",
           "filingIndex": "https://www.sec.gov/Archives/edgar/data/927628/000092762821000094/0000927628-21-000094-index.htm",
-          "status": "cash-flow-line-unresolved",
+          "status": "matched-reported-cash-lines",
           "cfoEvidence": [
             {
               "report": "8",
@@ -33740,8 +34053,16 @@
               "valueUSD": "16699000000.0000"
             }
           ],
-          "capexEvidence": [],
-          "capexBasis": null,
+          "capexEvidence": [
+            {
+              "report": "8",
+              "tag": "PaymentsToAcquirePropertyPlantAndEquipment",
+              "taxonomy": "us-gaap/2020",
+              "label": "Net purchases of premises and equipment",
+              "valueUSD": "710000000.0000"
+            }
+          ],
+          "capexBasis": "reported-net-property-purchases",
           "aggregateCapitalEvidence": [],
           "investmentWorkingCapitalEvidence": [],
           "additionalInvestmentEvidence": [],
@@ -33755,7 +34076,7 @@
             }
           ],
           "cfoUSD": "16699000000.0000",
-          "capexUSD": null
+          "capexUSD": "710000000.0000"
         },
         {
           "cik": 927628,
@@ -33765,7 +34086,7 @@
           "acceptedAsIndexed": "2022-02-25 16:21:00.0",
           "numericQuarter": "2022q1",
           "filingIndex": "https://www.sec.gov/Archives/edgar/data/927628/000092762822000106/0000927628-22-000106-index.htm",
-          "status": "cash-flow-line-unresolved",
+          "status": "matched-reported-cash-lines",
           "cfoEvidence": [
             {
               "report": "9",
@@ -33775,8 +34096,16 @@
               "valueUSD": "12310000000.0000"
             }
           ],
-          "capexEvidence": [],
-          "capexBasis": null,
+          "capexEvidence": [
+            {
+              "report": "9",
+              "tag": "PaymentsToAcquirePropertyPlantAndEquipment",
+              "taxonomy": "us-gaap/2021",
+              "label": "Net purchases of premises and equipment",
+              "valueUSD": "698000000.0000"
+            }
+          ],
+          "capexBasis": "reported-net-property-purchases",
           "aggregateCapitalEvidence": [],
           "investmentWorkingCapitalEvidence": [],
           "additionalInvestmentEvidence": [],
@@ -33790,7 +34119,7 @@
             }
           ],
           "cfoUSD": "12310000000.0000",
-          "capexUSD": null
+          "capexUSD": "698000000.0000"
         },
         {
           "cik": 927628,
@@ -33800,7 +34129,7 @@
           "acceptedAsIndexed": "2023-02-24 15:12:00.0",
           "numericQuarter": "2023q1",
           "filingIndex": "https://www.sec.gov/Archives/edgar/data/927628/000092762823000117/0000927628-23-000117-index.htm",
-          "status": "cash-flow-line-unresolved",
+          "status": "matched-reported-cash-lines",
           "cfoEvidence": [
             {
               "report": "9",
@@ -33810,8 +34139,16 @@
               "valueUSD": "13809000000.0000"
             }
           ],
-          "capexEvidence": [],
-          "capexBasis": null,
+          "capexEvidence": [
+            {
+              "report": "9",
+              "tag": "PaymentsToAcquirePropertyPlantAndEquipment",
+              "taxonomy": "us-gaap/2022",
+              "label": "Net purchases of premises and equipment",
+              "valueUSD": "934000000.0000"
+            }
+          ],
+          "capexBasis": "reported-net-property-purchases",
           "aggregateCapitalEvidence": [],
           "investmentWorkingCapitalEvidence": [],
           "additionalInvestmentEvidence": [],
@@ -33825,7 +34162,7 @@
             }
           ],
           "cfoUSD": "13809000000.0000",
-          "capexUSD": null
+          "capexUSD": "934000000.0000"
         },
         {
           "cik": 927628,
@@ -45607,7 +45944,7 @@
           "acceptedAsIndexed": "2016-02-19 15:24:00.0",
           "numericQuarter": "2016q1",
           "filingIndex": "https://www.sec.gov/Archives/edgar/data/1122304/000112230416000201/0001122304-16-000201-index.htm",
-          "status": "cash-flow-line-unresolved",
+          "status": "matched-reported-cash-lines",
           "cfoEvidence": [
             {
               "report": "8",
@@ -45617,14 +45954,22 @@
               "valueUSD": "3866100000.0000"
             }
           ],
-          "capexEvidence": [],
-          "capexBasis": null,
+          "capexEvidence": [
+            {
+              "report": "8",
+              "tag": "PaymentsToAcquirePropertyPlantAndEquipment",
+              "taxonomy": "us-gaap/2015",
+              "label": "Additions to property, equipment and software",
+              "valueUSD": "362900000.0000"
+            }
+          ],
+          "capexBasis": "reported-line",
           "aggregateCapitalEvidence": [],
           "investmentWorkingCapitalEvidence": [],
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "3866100000.0000",
-          "capexUSD": null
+          "capexUSD": "362900000.0000"
         },
         {
           "cik": 1122304,
@@ -45634,7 +45979,7 @@
           "acceptedAsIndexed": "2017-02-17 16:28:00.0",
           "numericQuarter": "2017q1",
           "filingIndex": "https://www.sec.gov/Archives/edgar/data/1122304/000112230417000014/0001122304-17-000014-index.htm",
-          "status": "cash-flow-line-unresolved",
+          "status": "matched-reported-cash-lines",
           "cfoEvidence": [
             {
               "report": "7",
@@ -45644,14 +45989,22 @@
               "valueUSD": "3719000000.0000"
             }
           ],
-          "capexEvidence": [],
-          "capexBasis": null,
+          "capexEvidence": [
+            {
+              "report": "7",
+              "tag": "PaymentsToAcquirePropertyPlantAndEquipment",
+              "taxonomy": "us-gaap/2016",
+              "label": "Additions to property, equipment and software",
+              "valueUSD": "270000000.0000"
+            }
+          ],
+          "capexBasis": "reported-line",
           "aggregateCapitalEvidence": [],
           "investmentWorkingCapitalEvidence": [],
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "3719000000.0000",
-          "capexUSD": null
+          "capexUSD": "270000000.0000"
         }
       ]
     },
@@ -49334,7 +49687,7 @@
           "acceptedAsIndexed": "2018-02-21 16:25:00.0",
           "numericQuarter": "2018q1",
           "filingIndex": "https://www.sec.gov/Archives/edgar/data/1393612/000139361218000012/0001393612-18-000012-index.htm",
-          "status": "cash-flow-line-unresolved",
+          "status": "matched-reported-cash-lines",
           "cfoEvidence": [
             {
               "report": "8",
@@ -49344,14 +49697,22 @@
               "valueUSD": "5208000000.0000"
             }
           ],
-          "capexEvidence": [],
-          "capexBasis": null,
+          "capexEvidence": [
+            {
+              "report": "8",
+              "tag": "PaymentsToAcquirePropertyPlantAndEquipment",
+              "taxonomy": "us-gaap/2017",
+              "label": "Net purchases of premises and equipment",
+              "valueUSD": "218000000.0000"
+            }
+          ],
+          "capexBasis": "reported-net-property-purchases",
           "aggregateCapitalEvidence": [],
           "investmentWorkingCapitalEvidence": [],
           "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "5208000000.0000",
-          "capexUSD": null
+          "capexUSD": "218000000.0000"
         },
         {
           "cik": 1393612,
@@ -52409,7 +52770,7 @@
           "acceptedAsIndexed": "2016-02-24 15:56:00.0",
           "numericQuarter": "2016q1",
           "filingIndex": "https://www.sec.gov/Archives/edgar/data/1551182/000155118216000041/0001551182-16-000041-index.htm",
-          "status": "cash-flow-line-unresolved",
+          "status": "matched-reported-cash-lines",
           "cfoEvidence": [
             {
               "report": "6",
@@ -52419,11 +52780,7 @@
               "valueUSD": "2371000000.0000"
             }
           ],
-          "capexEvidence": [],
-          "capexBasis": null,
-          "aggregateCapitalEvidence": [],
-          "investmentWorkingCapitalEvidence": [],
-          "additionalInvestmentEvidence": [
+          "capexEvidence": [
             {
               "report": "6",
               "tag": "PaymentsToAcquirePropertyPlantAndEquipment",
@@ -52432,9 +52789,13 @@
               "valueUSD": "506000000.0000"
             }
           ],
+          "capexBasis": "reported-line",
+          "aggregateCapitalEvidence": [],
+          "investmentWorkingCapitalEvidence": [],
+          "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "2371000000.0000",
-          "capexUSD": null
+          "capexUSD": "506000000.0000"
         },
         {
           "cik": 1551182,
@@ -52444,7 +52805,7 @@
           "acceptedAsIndexed": "2017-02-22 16:04:00.0",
           "numericQuarter": "2017q1",
           "filingIndex": "https://www.sec.gov/Archives/edgar/data/1551182/000155118217000014/0001551182-17-000014-index.htm",
-          "status": "cash-flow-line-unresolved",
+          "status": "matched-reported-cash-lines",
           "cfoEvidence": [
             {
               "report": "6",
@@ -52454,11 +52815,7 @@
               "valueUSD": "2552000000.0000"
             }
           ],
-          "capexEvidence": [],
-          "capexBasis": null,
-          "aggregateCapitalEvidence": [],
-          "investmentWorkingCapitalEvidence": [],
-          "additionalInvestmentEvidence": [
+          "capexEvidence": [
             {
               "report": "6",
               "tag": "PaymentsToAcquirePropertyPlantAndEquipment",
@@ -52467,9 +52824,13 @@
               "valueUSD": "497000000.0000"
             }
           ],
+          "capexBasis": "reported-line",
+          "aggregateCapitalEvidence": [],
+          "investmentWorkingCapitalEvidence": [],
+          "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "2552000000.0000",
-          "capexUSD": null
+          "capexUSD": "497000000.0000"
         },
         {
           "cik": 1551182,
@@ -52479,7 +52840,7 @@
           "acceptedAsIndexed": "2018-02-28 12:46:00.0",
           "numericQuarter": "2018q1",
           "filingIndex": "https://www.sec.gov/Archives/edgar/data/1551182/000155118218000074/0001551182-18-000074-index.htm",
-          "status": "cash-flow-line-unresolved",
+          "status": "matched-reported-cash-lines",
           "cfoEvidence": [
             {
               "report": "6",
@@ -52489,11 +52850,7 @@
               "valueUSD": "2666000000.0000"
             }
           ],
-          "capexEvidence": [],
-          "capexBasis": null,
-          "aggregateCapitalEvidence": [],
-          "investmentWorkingCapitalEvidence": [],
-          "additionalInvestmentEvidence": [
+          "capexEvidence": [
             {
               "report": "6",
               "tag": "PaymentsToAcquirePropertyPlantAndEquipment",
@@ -52502,9 +52859,13 @@
               "valueUSD": "520000000.0000"
             }
           ],
+          "capexBasis": "reported-line",
+          "aggregateCapitalEvidence": [],
+          "investmentWorkingCapitalEvidence": [],
+          "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "2666000000.0000",
-          "capexUSD": null,
+          "capexUSD": "520000000.0000",
           "financingCashEvidence": {
             "awardTaxWithholding": [
               {
@@ -52526,7 +52887,7 @@
           "acceptedAsIndexed": "2019-02-27 15:06:00.0",
           "numericQuarter": "2019q1",
           "filingIndex": "https://www.sec.gov/Archives/edgar/data/1551182/000155118219000045/0001551182-19-000045-index.htm",
-          "status": "cash-flow-line-unresolved",
+          "status": "matched-reported-cash-lines",
           "cfoEvidence": [
             {
               "report": "6",
@@ -52536,11 +52897,7 @@
               "valueUSD": "2658000000.0000"
             }
           ],
-          "capexEvidence": [],
-          "capexBasis": null,
-          "aggregateCapitalEvidence": [],
-          "investmentWorkingCapitalEvidence": [],
-          "additionalInvestmentEvidence": [
+          "capexEvidence": [
             {
               "report": "6",
               "tag": "PaymentsToAcquirePropertyPlantAndEquipment",
@@ -52549,9 +52906,13 @@
               "valueUSD": "565000000.0000"
             }
           ],
+          "capexBasis": "reported-line",
+          "aggregateCapitalEvidence": [],
+          "investmentWorkingCapitalEvidence": [],
+          "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "2658000000.0000",
-          "capexUSD": null,
+          "capexUSD": "565000000.0000",
           "financingCashEvidence": {
             "awardTaxWithholding": [
               {
@@ -52573,7 +52934,7 @@
           "acceptedAsIndexed": "2020-02-26 13:07:00.0",
           "numericQuarter": "2020q1",
           "filingIndex": "https://www.sec.gov/Archives/edgar/data/1551182/000155118220000050/0001551182-20-000050-index.htm",
-          "status": "cash-flow-line-unresolved",
+          "status": "matched-reported-cash-lines",
           "cfoEvidence": [
             {
               "report": "6",
@@ -52583,11 +52944,7 @@
               "valueUSD": "3451000000.0000"
             }
           ],
-          "capexEvidence": [],
-          "capexBasis": null,
-          "aggregateCapitalEvidence": [],
-          "investmentWorkingCapitalEvidence": [],
-          "additionalInvestmentEvidence": [
+          "capexEvidence": [
             {
               "report": "6",
               "tag": "PaymentsToAcquirePropertyPlantAndEquipment",
@@ -52596,9 +52953,13 @@
               "valueUSD": "587000000.0000"
             }
           ],
+          "capexBasis": "reported-line",
+          "aggregateCapitalEvidence": [],
+          "investmentWorkingCapitalEvidence": [],
+          "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "3451000000.0000",
-          "capexUSD": null,
+          "capexUSD": "587000000.0000",
           "financingCashEvidence": {
             "awardTaxWithholding": [
               {
@@ -52620,7 +52981,7 @@
           "acceptedAsIndexed": "2021-02-24 16:01:00.0",
           "numericQuarter": "2021q1",
           "filingIndex": "https://www.sec.gov/Archives/edgar/data/1551182/000155118221000022/0001551182-21-000022-index.htm",
-          "status": "cash-flow-line-unresolved",
+          "status": "matched-reported-cash-lines",
           "cfoEvidence": [
             {
               "report": "6",
@@ -52630,11 +52991,7 @@
               "valueUSD": "2944000000.0000"
             }
           ],
-          "capexEvidence": [],
-          "capexBasis": null,
-          "aggregateCapitalEvidence": [],
-          "investmentWorkingCapitalEvidence": [],
-          "additionalInvestmentEvidence": [
+          "capexEvidence": [
             {
               "report": "6",
               "tag": "PaymentsToAcquirePropertyPlantAndEquipment",
@@ -52643,9 +53000,13 @@
               "valueUSD": "389000000.0000"
             }
           ],
+          "capexBasis": "reported-line",
+          "aggregateCapitalEvidence": [],
+          "investmentWorkingCapitalEvidence": [],
+          "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "2944000000.0000",
-          "capexUSD": null,
+          "capexUSD": "389000000.0000",
           "financingCashEvidence": {
             "awardTaxWithholding": [
               {
@@ -52667,7 +53028,7 @@
           "acceptedAsIndexed": "2022-02-23 16:32:00.0",
           "numericQuarter": "2022q1",
           "filingIndex": "https://www.sec.gov/Archives/edgar/data/1551182/000155118222000004/0001551182-22-000004-index.htm",
-          "status": "cash-flow-line-unresolved",
+          "status": "matched-reported-cash-lines",
           "cfoEvidence": [
             {
               "report": "7",
@@ -52677,11 +53038,7 @@
               "valueUSD": "2163000000.0000"
             }
           ],
-          "capexEvidence": [],
-          "capexBasis": null,
-          "aggregateCapitalEvidence": [],
-          "investmentWorkingCapitalEvidence": [],
-          "additionalInvestmentEvidence": [
+          "capexEvidence": [
             {
               "report": "7",
               "tag": "PaymentsToAcquirePropertyPlantAndEquipment",
@@ -52690,9 +53047,13 @@
               "valueUSD": "575000000.0000"
             }
           ],
+          "capexBasis": "reported-line",
+          "aggregateCapitalEvidence": [],
+          "investmentWorkingCapitalEvidence": [],
+          "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "2163000000.0000",
-          "capexUSD": null,
+          "capexUSD": "575000000.0000",
           "financingCashEvidence": {
             "awardTaxWithholding": [
               {
@@ -52714,7 +53075,7 @@
           "acceptedAsIndexed": "2023-02-23 16:22:00.0",
           "numericQuarter": "2023q1",
           "filingIndex": "https://www.sec.gov/Archives/edgar/data/1551182/000155118223000004/0001551182-23-000004-index.htm",
-          "status": "cash-flow-line-unresolved",
+          "status": "matched-reported-cash-lines",
           "cfoEvidence": [
             {
               "report": "7",
@@ -52724,11 +53085,7 @@
               "valueUSD": "2533000000.0000"
             }
           ],
-          "capexEvidence": [],
-          "capexBasis": null,
-          "aggregateCapitalEvidence": [],
-          "investmentWorkingCapitalEvidence": [],
-          "additionalInvestmentEvidence": [
+          "capexEvidence": [
             {
               "report": "7",
               "tag": "PaymentsToAcquirePropertyPlantAndEquipment",
@@ -52737,9 +53094,13 @@
               "valueUSD": "598000000.0000"
             }
           ],
+          "capexBasis": "reported-line",
+          "aggregateCapitalEvidence": [],
+          "investmentWorkingCapitalEvidence": [],
+          "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "2533000000.0000",
-          "capexUSD": null,
+          "capexUSD": "598000000.0000",
           "financingCashEvidence": {
             "awardTaxWithholding": [
               {
@@ -52761,7 +53122,7 @@
           "acceptedAsIndexed": "2024-02-29 14:36:00.0",
           "numericQuarter": "2024q1",
           "filingIndex": "https://www.sec.gov/Archives/edgar/data/1551182/000155118224000006/0001551182-24-000006-index.htm",
-          "status": "cash-flow-line-unresolved",
+          "status": "matched-reported-cash-lines",
           "cfoEvidence": [
             {
               "report": "7",
@@ -52771,11 +53132,7 @@
               "valueUSD": "3624000000.0000"
             }
           ],
-          "capexEvidence": [],
-          "capexBasis": null,
-          "aggregateCapitalEvidence": [],
-          "investmentWorkingCapitalEvidence": [],
-          "additionalInvestmentEvidence": [
+          "capexEvidence": [
             {
               "report": "7",
               "tag": "PaymentsToAcquirePropertyPlantAndEquipment",
@@ -52784,9 +53141,13 @@
               "valueUSD": "757000000.0000"
             }
           ],
+          "capexBasis": "reported-line",
+          "aggregateCapitalEvidence": [],
+          "investmentWorkingCapitalEvidence": [],
+          "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "3624000000.0000",
-          "capexUSD": null,
+          "capexUSD": "757000000.0000",
           "financingCashEvidence": {
             "awardTaxWithholding": [
               {
@@ -52808,7 +53169,7 @@
           "acceptedAsIndexed": "2025-02-27 14:22:00.0",
           "numericQuarter": "2025q1",
           "filingIndex": "https://www.sec.gov/Archives/edgar/data/1551182/000155118225000006/0001551182-25-000006-index.htm",
-          "status": "cash-flow-line-unresolved",
+          "status": "matched-reported-cash-lines",
           "cfoEvidence": [
             {
               "report": "7",
@@ -52818,11 +53179,7 @@
               "valueUSD": "4327000000.0000"
             }
           ],
-          "capexEvidence": [],
-          "capexBasis": null,
-          "aggregateCapitalEvidence": [],
-          "investmentWorkingCapitalEvidence": [],
-          "additionalInvestmentEvidence": [
+          "capexEvidence": [
             {
               "report": "7",
               "tag": "PaymentsToAcquirePropertyPlantAndEquipment",
@@ -52831,9 +53188,13 @@
               "valueUSD": "808000000.0000"
             }
           ],
+          "capexBasis": "reported-line",
+          "aggregateCapitalEvidence": [],
+          "investmentWorkingCapitalEvidence": [],
+          "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "4327000000.0000",
-          "capexUSD": null,
+          "capexUSD": "808000000.0000",
           "financingCashEvidence": {
             "awardTaxWithholding": [
               {
@@ -52855,7 +53216,7 @@
           "acceptedAsIndexed": "2026-02-26 15:24:00.0",
           "numericQuarter": "2026q1",
           "filingIndex": "https://www.sec.gov/Archives/edgar/data/1551182/000155118226000007/0001551182-26-000007-index.htm",
-          "status": "cash-flow-line-unresolved",
+          "status": "matched-reported-cash-lines",
           "cfoEvidence": [
             {
               "report": "7",
@@ -52865,11 +53226,7 @@
               "valueUSD": "4472000000.0000"
             }
           ],
-          "capexEvidence": [],
-          "capexBasis": null,
-          "aggregateCapitalEvidence": [],
-          "investmentWorkingCapitalEvidence": [],
-          "additionalInvestmentEvidence": [
+          "capexEvidence": [
             {
               "report": "7",
               "tag": "PaymentsToAcquirePropertyPlantAndEquipment",
@@ -52878,9 +53235,13 @@
               "valueUSD": "919000000.0000"
             }
           ],
+          "capexBasis": "reported-line",
+          "aggregateCapitalEvidence": [],
+          "investmentWorkingCapitalEvidence": [],
+          "additionalInvestmentEvidence": [],
           "currentDiscontinuedCashEvidence": [],
           "cfoUSD": "4472000000.0000",
-          "capexUSD": null,
+          "capexUSD": "919000000.0000",
           "financingCashEvidence": {
             "awardTaxWithholding": [
               {

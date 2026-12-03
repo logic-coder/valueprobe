@@ -465,8 +465,8 @@ def cash_label(row):
     return " ".join(re.sub(r"[^a-z0-9 ]", " ", (row["label"] or "").lower()).split())
 
 
-def financing_cash_facts(rows, cfo_evidence):
-    financing = {}
+def cash_statement_sections(rows, cfo_evidence):
+    investing, financing = [], []
     for report in sorted({row["report"] for row in cfo_evidence}):
         statement = [row for row in rows if row["report"] == report and row["valueUSD"] is not None]
         cfo_tags = {row["tag"] for row in cfo_evidence if row["report"] == report}
@@ -474,32 +474,38 @@ def financing_cash_facts(rows, cfo_evidence):
         totals = {section: {row["line"] for row in statement if row["taxonomy"].startswith("us-gaap/") and row["tag"] in {
             f"NetCashProvidedByUsedIn{section}Activities", f"NetCashProvidedByUsedIn{section}ActivitiesContinuingOperations",
         }} for section in ("Investing", "Financing")}
-        if len(cfo_lines) != 1 or any(len(lines) != 1 for lines in totals.values()):
+        if len(cfo_lines) != 1 or len(totals["Investing"]) != 1:
             continue
-        start, end = (next(iter(lines)) for lines in totals.values())
-        if not next(iter(cfo_lines)) < start < end:
+        start, boundary = next(iter(cfo_lines)), next(iter(totals["Investing"]))
+        if start < boundary:
+            investing.extend(row for row in statement if start < row["line"] < boundary)
+            if len(totals["Financing"]) == 1:
+                end = next(iter(totals["Financing"]))
+                financing.extend(row for row in statement if boundary < row["line"] < end)
+    return investing, financing
+
+
+def financing_cash_facts(rows):
+    financing = {}
+    for row in rows:
+        label = cash_label(row)
+        if (row["tag"] == "PaymentsRelatedToTaxWithholdingForShareBasedCompensation"
+            and row["taxonomy"].startswith("us-gaap/") and not re.search(r"repurchase|accrual|proceeds|net of", label)):
+            kind = "awardTaxWithholding"
+        elif row["tag"] == "PaymentForContingentConsiderationLiabilityFinancingActivities" and row["taxonomy"].startswith("us-gaap/"):
+            kind = "deferredAcquisitionCash"
+        elif label in {"contingent consideration paid", "payment of contingent consideration", "payments of contingent consideration",
+                       "payment for contingent consideration", "payments for contingent consideration",
+                       "cash paid for contingent consideration", "contingent consideration payments",
+                       "contingent consideration and deferred payments paid", "payment of contingent consideration related to acquisitions"}:
+            kind = "deferredAcquisitionCash"
+        else:
             continue
-        for row in statement:
-            if not start < row["line"] < end:
-                continue
-            label = cash_label(row)
-            if (row["tag"] == "PaymentsRelatedToTaxWithholdingForShareBasedCompensation"
-                and row["taxonomy"].startswith("us-gaap/") and not re.search(r"repurchase|accrual|proceeds|net of", label)):
-                kind = "awardTaxWithholding"
-            elif row["tag"] == "PaymentForContingentConsiderationLiabilityFinancingActivities" and row["taxonomy"].startswith("us-gaap/"):
-                kind = "deferredAcquisitionCash"
-            elif label in {"contingent consideration paid", "payment of contingent consideration", "payments of contingent consideration",
-                           "payment for contingent consideration", "payments for contingent consideration",
-                           "cash paid for contingent consideration", "contingent consideration payments",
-                           "contingent consideration and deferred payments paid", "payment of contingent consideration related to acquisitions"}:
-                kind = "deferredAcquisitionCash"
-            else:
-                continue
-            financing.setdefault(kind, []).append(row)
+        financing.setdefault(kind, []).append(row)
     return financing
 
 
-def scoped_cash_facts(rows):
+def scoped_cash_facts(rows, statement_rows):
     label = cash_label
 
     def candidates(tags, label_matches):
@@ -507,6 +513,8 @@ def scoped_cash_facts(rows):
                 and row["valueUSD"] is not None and label_matches(label(row))]
 
     def single(rows):
+        if any(not row["valueUSD"].strip() for row in rows):
+            return None
         values = {Decimal(row["valueUSD"]) for row in rows}
         if len(values) != 1 or any(not value.is_finite() for value in values):
             return None
@@ -529,6 +537,8 @@ def scoped_cash_facts(rows):
     reported_consolidated_cfo = bool(cfo_rows)
     if not reported_consolidated_cfo:
         cfo_rows = candidates({CFO_CONTINUING_TAG, CFO_TAG}, continuing_cfo_label)
+    investing, financing = cash_statement_sections(statement_rows, cfo_rows)
+    investing = [{key: value for key, value in row.items() if key != "line"} for row in investing]
     cfo_reports = {row["report"] for row in cfo_rows}
     capex_labels = {"capital expenditures", "capital expenditure", "capital spending",
                     "purchases of property plant and equipment", "purchase of property plant and equipment",
@@ -544,6 +554,15 @@ def scoped_cash_facts(rows):
                   if row["report"] in cfo_reports]
     capex_rows += [row for row in candidates({CAPEX_TAG}, lambda value: value == "additions to property and investments")
                    if row["report"] in cfo_reports]
+    if not capex_rows:
+        extra_labels = {"capital expenditures", "purchases of capital assets", "capital expenditures for property plant and equipment",
+                        "additions to property equipment and software", "property additions and construction expenditures",
+                        "capital expenditures excludes assets placed under capital lease", "additions to plant and equipment"}
+        capex_rows = [row for row in candidates({CAPEX_TAG, CAPEX_ALT_TAG, "PaymentsToAcquireOtherPropertyPlantAndEquipment"},
+                                               lambda value: value in extra_labels) if row in investing]
+        if reported_consolidated_cfo and not capex_rows:
+            capex_rows = [row for row in investing if row["tag"].lower() == "paymentstoacquirepropertyplantandequipmentincludingdiscontinuedoperations"
+                          and label(row) == "additions to plant and equipment"]
     broad_capital = candidates({CAPEX_TAG, CAPEX_ALT_TAG}, lambda value: value in {
         "capital expenditures and investments", "capital investments", "capital expenditures including acquisitions",
     })
@@ -556,10 +575,13 @@ def scoped_cash_facts(rows):
     cfo = single(cfo_rows)
     capex = single(capex_rows)
     capex_basis = "reported-line" if capex is not None else None
+    construction_allowance = []
+    utility_ppe = [row for row in investing if row["tag"] in {CAPEX_TAG, CAPEX_ALT_TAG, "PaymentsToAcquireOtherPropertyPlantAndEquipment"}
+                   and row["taxonomy"].startswith("us-gaap/") and label(row) in {"utility capital construction expenditures", "capital construction expenditures"}]
     if not capex_rows and cfo is not None:
         net_property_rows = [row for row in rows if row["report"] in cfo_reports and row["valueUSD"] is not None
                              and label(row) in {"property and equipment purchases net", "purchases of property and equipment net",
-                                                "additions of property and equipment net"}
+                                                "additions of property and equipment net", "net purchases of premises and equipment"}
                              and ((row["tag"] in {CAPEX_TAG, CAPEX_ALT_TAG} and row["taxonomy"].startswith("us-gaap/"))
                                   or row["tag"] == "PaymentsForProceedsFromPropertyPlantAndEquipment")]
         net_property = single(net_property_rows)
@@ -568,24 +590,43 @@ def scoped_cash_facts(rows):
             capex_basis = "reported-net-property-purchases"
     if not capex_rows and cfo is not None:
         # Combine complementary components only within one presentation of the cash-flow statement.
+        property_tags = {CAPEX_TAG, "PaymentsToAcquireOtherPropertyPlantAndEquipment"}
+        tools = [row for row in candidates(property_tags, lambda value: value == "purchases of tools dies and molds") if row in investing]
+        remaining_ppe = [row for row in candidates(property_tags, lambda value: value == "purchases of other property plant and equipment") if row in investing]
         pairs = []
-        for report in sorted(cfo_reports):
-            oil = [row for row in oil_rows if row["report"] == report]
-            other = [row for row in other_ppe_rows if row["report"] == report]
-            first, second = single(oil), single(other)
-            if first is not None and second is not None and min(first, second) >= 0:
-                pairs.append((first, second, oil + other))
+        for first_rows, second_rows in ((oil_rows, other_ppe_rows), (tools, remaining_ppe)):
+            for report in sorted(cfo_reports):
+                left = [row for row in first_rows if row["report"] == report]
+                right = [row for row in second_rows if row["report"] == report]
+                first, second = single(left), single(right)
+                if first is not None and second is not None and min(first, second) >= 0:
+                    pairs.append((first, second, left + right))
         if pairs and len({(first, second) for first, second, _ in pairs}) == 1:
             first, second, _ = pairs[0]
             capex = first + second
             capex_rows = [row for _, _, pair in pairs for row in pair]
             capex_basis = "complementary-reported-lines"
+    if not capex_rows and cfo is not None and utility_ppe:
+        allowance_tag = "AllowanceForFundsUsedDuringConstructionInvestingActivities"
+        cfo_allowance_tag = "PublicUtilitiesAllowanceForFundsUsedDuringConstructionCapitalizedCostOfEquity"
+        for report in sorted({row["report"] for row in utility_ppe}):
+            spending = [row for row in utility_ppe if row["report"] == report]
+            allowance = [row for row in investing if row["report"] == report and row["tag"] == allowance_tag
+                         and label(row) == "allowance for equity funds used during construction"]
+            reversed_income = [row for row in candidates({cfo_allowance_tag}, lambda _: True) if row["report"] == report]
+            gross, offset = single(spending), single(allowance)
+            if gross is not None and offset is not None and 0 <= offset <= gross and offset == single(reversed_income):
+                capex_rows.extend(spending)
+                construction_allowance.extend(allowance)
+        gross, offset = single(capex_rows), single(construction_allowance)
+        if gross is not None and offset is not None:
+            capex, capex_basis = gross - offset, "reported-construction-less-noncash-equity-allowance"
     represented = {(row["tag"], row["valueUSD"]) for row in capex_rows}
     unpaid_capex = candidates({"CapitalExpendituresIncurredButNotYetPaid"}, lambda _: True)
     additional = [row for row in rows if row["valueUSD"] and Decimal(row["valueUSD"]) != 0
                   and (row["tag"], row["valueUSD"]) not in represented and row not in broad_capital and row not in unpaid_capex
                   and (row["tag"] == "PaymentsForCapitalImprovements" or row in oil_rows or row in other_ppe_rows
-                       or re.search(r"turnaround|catalyst|capital expenditures|acreage purchases|acquisitions of oil and (?:natural )?gas properties", label(row)))]
+                       or row in utility_ppe or re.search(r"turnaround|catalyst|capital expenditures|acreage purchases|acquisitions of oil and (?:natural )?gas properties", label(row)))]
     if capex is not None:
         additional.extend(row for row in broad_capital if Decimal(row["valueUSD"]) != capex)
     investment_working_capital = [row for row in rows if row["valueUSD"] and label(row) in {
@@ -608,13 +649,16 @@ def scoped_cash_facts(rows):
         status = "additional-investment-review"
     else:
         status = "matched-reported-cash-lines"
+    financing_cash = financing_cash_facts(financing)
     return {"status": status, "cfoEvidence": cfo_rows, "capexEvidence": capex_rows,
             "capexBasis": capex_basis, "aggregateCapitalEvidence": broad_capital,
             **({"unpaidCapitalEvidence": unpaid_capex} if unpaid_capex else {}),
+            **({"noncashEquityConstructionAllowanceEvidence": construction_allowance} if construction_allowance else {}),
             "investmentWorkingCapitalEvidence": investment_working_capital,
             "additionalInvestmentEvidence": additional, "currentDiscontinuedCashEvidence": current_discontinued_cash,
             "cfoUSD": str(cfo) if cfo is not None else None,
-            "capexUSD": str(capex) if capex is not None and capex >= 0 else None}
+            "capexUSD": str(capex) if capex is not None and capex >= 0 else None,
+            **({"financingCashEvidence": financing_cash} if financing_cash else {})}
 
 
 def archive_cash_scope(cache, check, supplemental=False, midcap=False):
@@ -666,10 +710,8 @@ def archive_cash_scope(cache, check, supplemental=False, midcap=False):
                 if line is not None and value is not None:
                     current_statement_rows[adsh].append({**fact, "line": line})
             for adsh, target in targets.items():
-                scope = scoped_cash_facts(by_accession[adsh])
-                financing = financing_cash_facts(current_statement_rows[adsh], scope["cfoEvidence"])
-                results_by_cik.setdefault(target["cik"], []).append({**target, **scope,
-                                                                    **({"financingCashEvidence": financing} if financing else {})})
+                scope = scoped_cash_facts(by_accession[adsh], current_statement_rows[adsh])
+                results_by_cik.setdefault(target["cik"], []).append({**target, **scope})
     profiles = {row["cik"]: row for row in inventory["issuers"]}
     issuers = [{"cik": cik, "matureFilingPath": profiles[cik]["matureAnnualFilingPath"],
                 "filings": sorted(rows, key=lambda row: row["periodEnd"])} for cik, rows in sorted(results_by_cik.items())]
@@ -741,6 +783,18 @@ def archive_cash_scope(cache, check, supplemental=False, midcap=False):
              "https://www.sec.gov/Archives/edgar/data/927628/000092762816000140/R7.htm"),
             ("0000883569-24-000007", "2024q1", -59_459_000, 8_528_000, "reported-line",
              "https://www.sec.gov/Archives/edgar/data/883569/000088356924000007/R7.htm"),
+            ("0001628280-16-011701", "2016q1", 734_557_000, 254_181_000, "complementary-reported-lines",
+             "https://www.sec.gov/Archives/edgar/data/63276/000162828016011701/mat1231201510-k.htm"),
+            ("0000049826-16-000151", "2016q1", 2_299_000_000, 284_000_000, "reported-line",
+             "https://www.sec.gov/Archives/edgar/data/49826/000004982616000151/itw-20151231x10k.htm"),
+            ("0001551182-16-000041", "2016q1", 2_371_000_000, 506_000_000, "reported-line",
+             "https://www.sec.gov/Archives/edgar/data/1551182/000155118216000041/etn12312015form10-k.htm"),
+            ("0001104659-16-095725", "2016q1", 1_640_000_000, 1_564_000_000, "reported-line",
+             "https://www.sec.gov/Archives/edgar/data/811156/000110465916095725/R5.htm"),
+            ("0000107815-19-000128", "2019q1", 2_445_500_000, 2_115_700_000, "reported-line",
+             "https://www.sec.gov/Archives/edgar/data/783325/000010781519000128/R7.htm"),
+            ("0000072903-16-000123", "2016q1", 3_025_839_000, 3_627_423_000, "reported-construction-less-noncash-equity-allowance",
+             "https://www.sec.gov/Archives/edgar/data/72903/000007290316000123/xcel1231201510-k.htm"),
         ]:
             if quarter not in sources:
                 continue
@@ -750,6 +804,14 @@ def archive_cash_scope(cache, check, supplemental=False, midcap=False):
                 raise ValueError(f"Property cash expenditure disagrees with the verified original: {accession}")
             cross_checks.append({"accession": accession, "cfoUSD": cfo, "capexUSD": capex, "capexBasis": basis,
                                  "status": status, "source": source})
+        if "2016q1" in sources:
+            construction = by_accession["0000072903-16-000123"]
+            gross = {Decimal(row["valueUSD"]) for row in construction["capexEvidence"]}
+            offset = {Decimal(row["valueUSD"]) for row in construction["noncashEquityConstructionAllowanceEvidence"]}
+            if gross != {3_683_359_000} or offset != {55_936_000}:
+                raise ValueError("Utility construction amounts differ from the verified original")
+            next(row for row in cross_checks if row["accession"] == construction["accession"]).update(
+                {"reportedConstructionUSD": 3_683_359_000, "noncashEquityAllowanceUSD": 55_936_000})
     if midcap:
         for accession, quarter, withholding, deferred, source in [
             ("0001445305-14-000820", "2014q1", 6_736_000, -22_628_000,
