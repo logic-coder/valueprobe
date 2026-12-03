@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "status": "source-roster-and-candidate-frozen",
+  "registeredAt": "2026-12-03",
+  "candidate": { "id": "v3ContinuationCap2", "maxGrowthPct": 2 },
+  "baseline": "v3",
+  "baseProtocol": {
+    "file": "v4-continuation-preregistration-2015.json",
+    "sha256": "71f0d22d2e3e41c811757ffc99d92d41c5988172d25f15816968105d986c0917"
+  },
+  "universe": {
+    "file": "v4-evidence/midcap-400-holdings-2012-09-30.json",
+    "sha256": "8cabf4c5310be716fbcce1ec85470786fbfa134d6ea6c9c46661d6799665bae0",
+    "size": 400,
+    "observedAt": "2012-09-30",
+    "holdingQuoteDate": "2012-09-28",
+    "decisionAt": "2013-01-30",
+    "filingDate": "2013-01-29",
+    "acceptanceDateTime": "2013-01-29T16:54:00-05:00",
+    "submission": "https://www.sec.gov/Archives/edgar/data/936958/000119312513028262/0001193125-13-028262.txt",
+    "selectionRule": "Retain all positions in the Form 497 long common-stock table before short positions. Keep unresolved and delisted securities in the ledger. Apply the original rule for multiple share classes of an issuer. Do not drop or replace rows for entry signal, outcome, or archive availability.",
+    "entryRule": "Use January 30 closing prices in the original quote security basis and facts filed before January 30. Verify holdings on the last trading day of the fund's reporting period. If an entry quote is missing on the fixed session, retain the row without comparison."
+  },
+  "independence": {
+    "additionalFrozenSources": {
+      "v4-evidence/select-sector-fsds-intake-2015.json": "46358c9a3145accd8a8331d360c0da386411f0dda3077b44cc824436c7458dd7",
+      "v4-evidence/select-sector-fsds-supplemental-identities-2015.json": "4dd4d22c58cf0a8a23bce66aa6c6f80d4d6696f3f6fa9fe88757c21d4b320623",
+      "v4-evidence/select-sector-reviewed-action-terms-2015.json": "4f80a71911053c86a5daac31961aa08de7bac3498055c7f9ccd45762ae136093",
+      "v4-evidence/select-sector-historical-company-actions.json": "cdfee795da433ea77ee3d6f4382677ed7ebeb925261ace3b6a4840900a0540f5"
+    },
+    "rule": "Exclude issuers and known economic successors of every prior roster, including both 2015 rosters, before declaring an independent sample. Preserve unresolved identities and successor conflicts. The two entry dates differ while parts of the ten-year windows overlap."
+  },
+  "rate": {
+    "asOf": "2013-01-25",
+    "publishedAt": "2013-01-28",
+    "yieldPct": 1.98,
+    "source": "https://www.federalreserve.gov/releases/h15/20130128/"
+  },
+  "panelSealed": false,
+  "scored": false
+}

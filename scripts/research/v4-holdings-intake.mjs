@@ -81,6 +81,28 @@ const supplementalHoldings = Object.fromEntries(Object.entries(supplement.sector
   return [sector, verifyCommonStockTable(table, controls[sector], `${supplement.observedAt} ${sector}`).size]
 }))
 assert.equal(Object.values(supplementalHoldings).reduce((a, b) => a + b, 0), supplement.size)
+const midcap = readPanel('v4-continuation-preregistration-2013-midcap.json')
+const midcapSources = { [midcap.baseProtocol.file]: midcap.baseProtocol.sha256,
+  [midcap.universe.file]: midcap.universe.sha256, ...midcap.independence.additionalFrozenSources }
+for (const [name, sha256] of Object.entries(midcapSources)) {
+  assert.equal(createHash('sha256').update(readFileSync(new URL(name, import.meta.url))).digest('hex'), sha256, name)
+}
+assert.deepEqual(midcap.candidate, baseRegistration.candidate)
+assert.equal(midcap.baseline, baseRegistration.baseline)
+assert.equal(midcap.status, 'source-roster-and-candidate-frozen')
+assert.equal(midcap.panelSealed, false)
+assert.equal(midcap.scored, false)
+const midcapHoldings = readPanel(midcap.universe.file)
+assert.equal(midcapHoldings.role, 'audited-fund-long-common-holdings')
+assert.equal(midcapHoldings.observedAt, midcap.universe.observedAt)
+assert.deepEqual(midcapHoldings.columns, source.columns)
+assert.equal(midcap.universe.size, 400)
+assert.equal(verifyCommonStockTable(midcapHoldings, [400, 10002211249], midcapHoldings.fundTicker).size, midcap.universe.size)
+assert.equal(midcapHoldings.shortPositionsUSD, 361101)
+assert.equal(midcap.universe.submission, new URL(`${midcapHoldings.accession}.txt`, midcapHoldings.source).href)
+const midcapAvailability = filingAvailability({ filed: midcap.universe.filingDate, acceptanceDateTime: midcap.universe.acceptanceDateTime })
+assert.equal(midcapAvailability.effectiveDate, midcap.universe.decisionAt)
+assert.ok(midcap.rate.asOf <= midcap.rate.publishedAt && midcap.rate.publishedAt < midcap.universe.decisionAt)
 const earlierFiles = readPanel('v4-diagnostic-preregistration-2016.json').independence.priorPanelFiles
 const earlierCiks = new Set([...earlierFiles, 'v4-diagnostic-panel-2016.json'].flatMap((file) =>
   readPanel(file).companies.map((company) => Number(company.cik))))
@@ -192,5 +214,8 @@ console.log(JSON.stringify({
   scoredIssuers: 0,
   supplementalRoster: { source: supplement.source, decisionAt: supplement.decisionAt, holdings: supplement.size,
     sourceSha256: createHash('sha256').update(supplementBytes).digest('hex'), holdingsBySector: supplementalHoldings, scoredIssuers: 0 },
+  midcapRoster: { source: midcapHoldings.source, observedAt: midcapHoldings.observedAt, holdings: midcap.universe.size,
+    acceptedEastern: midcapAvailability.acceptedLocalAt, effectiveDate: midcapAvailability.effectiveDate,
+    totalCommonStockUSD: midcapHoldings.totalCommonStockUSD, rate: midcap.rate, scoredIssuers: 0 },
   batches,
 }, null, 2))
