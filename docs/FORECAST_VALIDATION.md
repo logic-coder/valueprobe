@@ -44,6 +44,10 @@
 
 `npm run research:v4:continuation-intake` 的 `midcapOutcomeCoverageBeforeClaimAttribution` 显示，中盘批次同时具备可比入场价与连续结果字段的 1、3、5、10 年样本分别为 40、29、26、17 家。十年组有 5 个 v3 正信号、4 个候选正信号。三批合并盘点有 67 家达到十年字段覆盖，其中候选正信号 18 个。若维持已知 49 个候选正信号，25% 未判定上限要求至少 37 个可判定信号。即使现有 18 个全部通过现金归属核验，仍至少差 19 个。各批都保留股权承继和现金归属待核项，合并盘点用于衡量资料缺口，正式评分仍为 0。
 
+`npx vite-node --script scripts/research/v4-entry-share-cash-pilot.mjs --check` 复算 FICO。入场价 44.44 美元，v3 和候选分别为 48.09 和 40.54 美元。入场日季报盘后才披露 3,549.36 万流通股，固定股数情景采用此前已披露的 3,491.57 万股。用逐年基本加权股数、按合并经营现金减设备购置计算，显式现值为 51.25 美元，固定入场股数则为 42.74 美元。固定股数情景用于隔离分母敏感性。 [入场前年报](https://www.sec.gov/Archives/edgar/data/814547/000119312512473516/d411764d10k.htm) · [入场日季报](https://www.sec.gov/Archives/edgar/data/814547/000119312513029957/d453682d10q.htm)
+
+沿用逐年股数，扣除现金收购后显式现值为 48.66 美元，再纳入融资活动中实际支付的股权激励结算代扣税款后为 39.35 美元。首个不完整财年全部省略时，两组分别为 47.26 和 38.13 美元，仍在入场价两侧。用报表股权激励费用模拟现金替代则是另一项敏感性，不与实际代扣税款叠加。FICO 的股数、回购及融资结构共同影响长期每股现金。该例仍待确定一致的股东现金归属，保留为条件复算，正式评分为 0。 [早期代扣税款对照](https://www.sec.gov/Archives/edgar/data/814547/000081454715000019/fico10-k2015.htm) · [融资列示说明](https://www.sec.gov/Archives/edgar/data/814547/000081454717000014/fico10-k2017.htm) · [FICO 2023 年报](https://www.sec.gov/Archives/edgar/data/814547/000081454723000022/fico-20230930.htm)
+
 `python scripts/research/v4-fsds-intake.py --supplemental-identities --check` 用同一批入场前 SEC 申报初筛补充名单。62 条与旧名单或既有研究的发行人 CIK 重叠，1 条为重复发行人线索，1 条有多个名称匹配，49 条暂无匹配，余下 246 条具有唯一发行人线索。名称匹配只用于寻找同期原报，上市证券、股份类别与经济继承仍须核实。目前补充名单无已评分样本。
 
 `python scripts/research/v4-supplemental-quote-evidence.py --check` 从同一批 246 个发行人线索核对历史交易代码及入场报价。命令读取 `tmp-sec-fsds/2015q1_form345-complete.zip`，按归档指纹校验 SEC 一季度持股申报，且与 176 份先前查明的原始 XML 对账。代码须有两个入场前的不同申报日支持，且该窗口内对应唯一发行人。基金持仓市值除以股数须与 WIKI 年末原始收盘价吻合，入场日原始收盘价再与次日的 SEC 结算记录对账。179 条完成报价核验，41 条待核入场收盘价，5 条待核年末持仓价格，21 条待核代码。后续估值仍须核实交易所、股份类别与股权承继。 [SEC 持股申报归档](https://www.sec.gov/data-research/sec-markets-data/insider-transactions-data-sets) · [SEC 结算字段说明](https://www.sec.gov/data/foiadocsfailsdatahtm)
