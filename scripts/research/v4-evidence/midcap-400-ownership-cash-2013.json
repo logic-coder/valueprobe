@@ -11,10 +11,10 @@
     "historicalSecurityFilings": 971,
     "historicalSecurityFilingsWithCfoMatch": 912,
     "continuousCashAndWeightedSharesByHorizon": {
-      "1": 46,
-      "3": 31,
-      "5": 28,
-      "10": 20
+      "1": 55,
+      "3": 38,
+      "5": 33,
+      "10": 23
     },
     "alignedFactsByTag": {
       "CommonStockDividendsPerShareCashPaid": 366,
@@ -58,15 +58,17 @@
   "scoredIssuers": 0,
   "inputSha256": {
     "midcap-400-covers-2013.json": "a3e3f95c6951da0e7cd785e0959a3216aab14e6b59b22928f396a72a2c7be391",
-    "midcap-400-cash-scope-2013.json": "2f4fed07a45fdcb6057725c2f86ecd6414e51979b3893c44f51fba55ae62a126",
-    "midcap-400-filing-dates-2013.json.gz": "d6f815d53eac2a82de2ec5f51b1ba5a5c0f51e744ee8a395a08b3ac4926b0fcf",
+    "midcap-400-cash-scope-2013.json": "cd7c0e97e715724a454eaf3a434f157863a585c63b0dbbf81de8b30211430f2c",
+    "midcap-400-filing-dates-2013.json.gz": "c83c3f11830fc9de02e6a44f669a739d0ff022b2f88db888f432dc2cec4735e2",
     "select-sector-companyfacts-asof-2015.json.gz": "af80582504d2d305cc887b2fdfd14d1e48241396f18c9ca52db0b0a28cccfc3a"
   },
   "issuers": [
     {
       "cik": 18349,
       "ticker": "SNV",
-      "continuousSourceHorizons": [],
+      "continuousSourceHorizons": [
+        1
+      ],
       "filings": [
         {
           "accession": "0001445305-14-000721",
@@ -74,9 +76,9 @@
           "periodEnd": "2013-12-31",
           "filed": "2014-02-28",
           "source": "https://www.sec.gov/Archives/edgar/data/18349/000144530514000721/snv-12312013x10k.htm",
-          "cashScope": "cash-flow-line-unresolved",
+          "cashScope": "matched-reported-cash-lines",
           "cfoUSD": "604526000.0000",
-          "capexUSD": null,
+          "capexUSD": "31569000.0000",
           "investmentWorkingCapitalEvidence": [],
           "alignedFacts": {
             "CommonStockDividendsPerShareCashPaid": 0.04,
@@ -95,9 +97,9 @@
           "periodEnd": "2014-12-31",
           "filed": "2015-03-02",
           "source": "https://www.sec.gov/Archives/edgar/data/18349/000162828015001358/snv-12312014x10k.htm",
-          "cashScope": "cash-flow-line-unresolved",
+          "cashScope": "matched-reported-cash-lines",
           "cfoUSD": "386945000.0000",
-          "capexUSD": null,
+          "capexUSD": "43518000.0000",
           "investmentWorkingCapitalEvidence": [],
           "alignedFacts": {
             "CommonStockDividendsPerShareCashPaid": 0.31,
@@ -1282,7 +1284,12 @@
     {
       "cik": 36146,
       "ticker": "TRMK",
-      "continuousSourceHorizons": [],
+      "continuousSourceHorizons": [
+        1,
+        3,
+        5,
+        10
+      ],
       "filings": [
         {
           "accession": "0001140361-14-009297",
@@ -1290,9 +1297,9 @@
           "periodEnd": "2013-12-31",
           "filed": "2014-02-24",
           "source": "https://www.sec.gov/Archives/edgar/data/36146/000114036114009297/form10k.htm",
-          "cashScope": "cash-flow-line-unresolved",
+          "cashScope": "matched-reported-cash-lines",
           "cfoUSD": "155417000.0000",
-          "capexUSD": null,
+          "capexUSD": "15989000.0000",
           "investmentWorkingCapitalEvidence": [],
           "alignedFacts": {
             "CommonStockDividendsPerShareCashPaid": 0.92,
@@ -1309,9 +1316,9 @@
           "periodEnd": "2014-12-31",
           "filed": "2015-03-02",
           "source": "https://www.sec.gov/Archives/edgar/data/36146/000114036115009568/form10k.htm",
-          "cashScope": "cash-flow-line-unresolved",
+          "cashScope": "matched-reported-cash-lines",
           "cfoUSD": "211267000.0000",
-          "capexUSD": null,
+          "capexUSD": "12389000.0000",
           "investmentWorkingCapitalEvidence": [],
           "alignedFacts": {
             "CommonStockDividendsPerShareCashPaid": 0.92,
@@ -1328,9 +1335,9 @@
           "periodEnd": "2015-12-31",
           "filed": "2016-02-23",
           "source": "https://www.sec.gov/Archives/edgar/data/36146/000156459016013066/trmk-10k_20151231.htm",
-          "cashScope": "cash-flow-line-unresolved",
+          "cashScope": "matched-reported-cash-lines",
           "cfoUSD": "171887000.0000",
-          "capexUSD": null,
+          "capexUSD": "12757000.0000",
           "investmentWorkingCapitalEvidence": [],
           "alignedFacts": {
             "CommonStockDividendsPerShareCashPaid": 0.92,
@@ -1347,9 +1354,9 @@
           "periodEnd": "2016-12-31",
           "filed": "2017-02-21",
           "source": "https://www.sec.gov/Archives/edgar/data/36146/000156459017001916/trmk-10k_20161231.htm",
-          "cashScope": "cash-flow-line-unresolved",
+          "cashScope": "matched-reported-cash-lines",
           "cfoUSD": "147427000.0000",
-          "capexUSD": null,
+          "capexUSD": "10208000.0000",
           "investmentWorkingCapitalEvidence": [],
           "alignedFacts": {
             "CommonStockDividendsPerShareCashPaid": 0.92,
@@ -1367,9 +1374,9 @@
           "periodEnd": "2017-12-31",
           "filed": "2018-02-20",
           "source": "https://www.sec.gov/Archives/edgar/data/36146/000156459018002465/trmk-10k_20171231.htm",
-          "cashScope": "cash-flow-line-unresolved",
+          "cashScope": "matched-reported-cash-lines",
           "cfoUSD": "206607000.0000",
-          "capexUSD": null,
+          "capexUSD": "13219000.0000",
           "investmentWorkingCapitalEvidence": [],
           "alignedFacts": {
             "CommonStockDividendsPerShareCashPaid": 0.92,
@@ -1388,9 +1395,9 @@
           "periodEnd": "2018-12-31",
           "filed": "2019-02-19",
           "source": "https://www.sec.gov/Archives/edgar/data/36146/000156459019003267/trmk-10k_20181231.htm",
-          "cashScope": "cash-flow-line-unresolved",
+          "cashScope": "matched-reported-cash-lines",
           "cfoUSD": "239198000.0000",
-          "capexUSD": null,
+          "capexUSD": "14644000.0000",
           "investmentWorkingCapitalEvidence": [],
           "alignedFacts": {
             "CommonStockDividendsPerShareCashPaid": 0.92,
@@ -1409,9 +1416,9 @@
           "periodEnd": "2019-12-31",
           "filed": "2020-02-20",
           "source": "https://www.sec.gov/Archives/edgar/data/36146/000156459020005569/trmk-10k_20191231.htm",
-          "cashScope": "cash-flow-line-unresolved",
+          "cashScope": "matched-reported-cash-lines",
           "cfoUSD": "116447000.0000",
-          "capexUSD": null,
+          "capexUSD": "17327000.0000",
           "investmentWorkingCapitalEvidence": [],
           "alignedFacts": {
             "CommonStockDividendsPerShareCashPaid": 0.92,
@@ -1433,9 +1440,9 @@
           "periodEnd": "2020-12-31",
           "filed": "2021-02-18",
           "source": "https://www.sec.gov/Archives/edgar/data/36146/000156459021006673/trmk-10k_20201231.htm",
-          "cashScope": "cash-flow-line-unresolved",
+          "cashScope": "matched-reported-cash-lines",
           "cfoUSD": "65346000.0000",
-          "capexUSD": null,
+          "capexUSD": "22577000.0000",
           "investmentWorkingCapitalEvidence": [],
           "alignedFacts": {
             "CommonStockDividendsPerShareCashPaid": 0.92,
@@ -1458,9 +1465,9 @@
           "periodEnd": "2021-12-31",
           "filed": "2022-02-17",
           "source": "https://www.sec.gov/Archives/edgar/data/36146/000095017022001425/trmk-20211231.htm",
-          "cashScope": "cash-flow-line-unresolved",
+          "cashScope": "matched-reported-cash-lines",
           "cfoUSD": "348771000.0000",
-          "capexUSD": null,
+          "capexUSD": "27360000.0000",
           "investmentWorkingCapitalEvidence": [],
           "alignedFacts": {
             "CommonStockDividendsPerShareCashPaid": 0.92,
@@ -1482,9 +1489,9 @@
           "periodEnd": "2022-12-31",
           "filed": "2023-02-16",
           "source": "https://www.sec.gov/Archives/edgar/data/36146/000095017023003087/trmk-20221231.htm",
-          "cashScope": "cash-flow-line-unresolved",
+          "cashScope": "matched-reported-cash-lines",
           "cfoUSD": "296516000.0000",
-          "capexUSD": null,
+          "capexUSD": "26624000.0000",
           "investmentWorkingCapitalEvidence": [],
           "alignedFacts": {
             "CommonStockDividendsPerShareCashPaid": 0.92,
@@ -1507,9 +1514,9 @@
           "periodEnd": "2023-12-31",
           "filed": "2024-02-15",
           "source": "https://www.sec.gov/Archives/edgar/data/36146/000095017024015988/trmk-20231231.htm",
-          "cashScope": "cash-flow-line-unresolved",
+          "cashScope": "matched-reported-cash-lines",
           "cfoUSD": "196887000.0000",
-          "capexUSD": null,
+          "capexUSD": "40082000.0000",
           "investmentWorkingCapitalEvidence": [],
           "alignedFacts": {
             "CommonStockDividendsPerShareCashPaid": 0.92,
@@ -1530,7 +1537,12 @@
     {
       "cik": 39263,
       "ticker": "CFR",
-      "continuousSourceHorizons": [],
+      "continuousSourceHorizons": [
+        1,
+        3,
+        5,
+        10
+      ],
       "filings": [
         {
           "accession": "0000039263-14-000013",
@@ -1538,9 +1550,9 @@
           "periodEnd": "2013-12-31",
           "filed": "2014-02-06",
           "source": "https://www.sec.gov/Archives/edgar/data/39263/000003926314000013/a20131231-10k.htm",
-          "cashScope": "cash-flow-line-unresolved",
+          "cashScope": "matched-reported-cash-lines",
           "cfoUSD": "173606000.0000",
-          "capexUSD": null,
+          "capexUSD": "39599000.0000",
           "investmentWorkingCapitalEvidence": [],
           "alignedFacts": {
             "CommonStockDividendsPerShareCashPaid": 1.98,
@@ -1561,9 +1573,9 @@
           "periodEnd": "2014-12-31",
           "filed": "2015-02-05",
           "source": "https://www.sec.gov/Archives/edgar/data/39263/000003926315000011/a20141231-10k.htm",
-          "cashScope": "cash-flow-line-unresolved",
+          "cashScope": "matched-reported-cash-lines",
           "cfoUSD": "286670000.0000",
-          "capexUSD": null,
+          "capexUSD": "131970000.0000",
           "investmentWorkingCapitalEvidence": [],
           "alignedFacts": {
             "CommonStockDividendsPerShareCashPaid": 2.03,
@@ -1583,9 +1595,9 @@
           "periodEnd": "2015-12-31",
           "filed": "2016-02-04",
           "source": "https://www.sec.gov/Archives/edgar/data/39263/000003926316000073/a20151231-10k.htm",
-          "cashScope": "cash-flow-line-unresolved",
+          "cashScope": "matched-reported-cash-lines",
           "cfoUSD": "393471000.0000",
-          "capexUSD": null,
+          "capexUSD": "147129000.0000",
           "investmentWorkingCapitalEvidence": [],
           "alignedFacts": {
             "CommonStockDividendsPerShareCashPaid": 2.1,
@@ -1605,9 +1617,9 @@
           "periodEnd": "2016-12-31",
           "filed": "2017-02-03",
           "source": "https://www.sec.gov/Archives/edgar/data/39263/000003926317000017/a20161231-10k.htm",
-          "cashScope": "cash-flow-line-unresolved",
+          "cashScope": "matched-reported-cash-lines",
           "cfoUSD": "437842000.0000",
-          "capexUSD": null,
+          "capexUSD": "53648000.0000",
           "investmentWorkingCapitalEvidence": [],
           "alignedFacts": {
             "CommonStockDividendsPerShareCashPaid": 2.15,
@@ -1627,9 +1639,9 @@
           "periodEnd": "2017-12-31",
           "filed": "2018-02-07",
           "source": "https://www.sec.gov/Archives/edgar/data/39263/000003926318000016/a20171231-10k.htm",
-          "cashScope": "cash-flow-line-unresolved",
+          "cashScope": "matched-reported-cash-lines",
           "cfoUSD": "538079000.0000",
-          "capexUSD": null,
+          "capexUSD": "34089000.0000",
           "investmentWorkingCapitalEvidence": [],
           "alignedFacts": {
             "CommonStockDividendsPerShareCashPaid": 2.25,
@@ -1649,9 +1661,9 @@
           "periodEnd": "2018-12-31",
           "filed": "2019-02-06",
           "source": "https://www.sec.gov/Archives/edgar/data/39263/000003926319000009/a20181231-10k.htm",
-          "cashScope": "cash-flow-line-unresolved",
+          "cashScope": "matched-reported-cash-lines",
           "cfoUSD": "562388000.0000",
-          "capexUSD": null,
+          "capexUSD": "79270000.0000",
           "investmentWorkingCapitalEvidence": [],
           "alignedFacts": {
             "CommonStockDividendsPerShareCashPaid": 2.58,
@@ -1671,9 +1683,9 @@
           "periodEnd": "2019-12-31",
           "filed": "2020-02-04",
           "source": "https://www.sec.gov/Archives/edgar/data/39263/000003926320000010/a20191231-10k.htm",
-          "cashScope": "cash-flow-line-unresolved",
+          "cashScope": "matched-reported-cash-lines",
           "cfoUSD": "634090000.0000",
-          "capexUSD": null,
+          "capexUSD": "206716000.0000",
           "investmentWorkingCapitalEvidence": [],
           "alignedFacts": {
             "CommonStockDividendsPerShareCashPaid": 2.8,
@@ -1693,9 +1705,9 @@
           "periodEnd": "2020-12-31",
           "filed": "2021-02-05",
           "source": "https://www.sec.gov/Archives/edgar/data/39263/000003926321000007/cfr-20201231.htm",
-          "cashScope": "cash-flow-line-unresolved",
+          "cashScope": "matched-reported-cash-lines",
           "cfoUSD": "524243000.0000",
-          "capexUSD": null,
+          "capexUSD": "95422000.0000",
           "investmentWorkingCapitalEvidence": [],
           "alignedFacts": {
             "CommonStockDividendsPerShareCashPaid": 2.85,
@@ -1715,9 +1727,9 @@
           "periodEnd": "2021-12-31",
           "filed": "2022-02-04",
           "source": "https://www.sec.gov/Archives/edgar/data/39263/000003926322000008/cfr-20211231.htm",
-          "cashScope": "cash-flow-line-unresolved",
+          "cashScope": "matched-reported-cash-lines",
           "cfoUSD": "648293000.0000",
-          "capexUSD": null,
+          "capexUSD": "65850000.0000",
           "investmentWorkingCapitalEvidence": [],
           "alignedFacts": {
             "CommonStockDividendsPerShareCashPaid": 2.94,
@@ -1737,9 +1749,9 @@
           "periodEnd": "2022-12-31",
           "filed": "2023-02-03",
           "source": "https://www.sec.gov/Archives/edgar/data/39263/000003926323000008/cfr-20221231.htm",
-          "cashScope": "cash-flow-line-unresolved",
+          "cashScope": "matched-reported-cash-lines",
           "cfoUSD": "722582000.0000",
-          "capexUSD": null,
+          "capexUSD": "102501000.0000",
           "investmentWorkingCapitalEvidence": [],
           "alignedFacts": {
             "CommonStockDividendsPerShareCashPaid": 3.24,
@@ -1759,9 +1771,9 @@
           "periodEnd": "2023-12-31",
           "filed": "2024-02-06",
           "source": "https://www.sec.gov/Archives/edgar/data/39263/000003926324000013/cfr-20231231.htm",
-          "cashScope": "cash-flow-line-unresolved",
+          "cashScope": "matched-reported-cash-lines",
           "cfoUSD": "478845000.0000",
-          "capexUSD": null,
+          "capexUSD": "158630000.0000",
           "investmentWorkingCapitalEvidence": [],
           "alignedFacts": {
             "CommonStockDividendsPerShareCashPaid": 3.58,
@@ -6881,7 +6893,12 @@
     {
       "cik": 311094,
       "ticker": "WABC",
-      "continuousSourceHorizons": [],
+      "continuousSourceHorizons": [
+        1,
+        3,
+        5,
+        10
+      ],
       "filings": [
         {
           "accession": "0001171843-14-001022",
@@ -6889,9 +6906,9 @@
           "periodEnd": "2013-12-31",
           "filed": "2014-02-27",
           "source": "https://www.sec.gov/Archives/edgar/data/311094/000117184314001022/f10k_022714.htm",
-          "cashScope": "cash-flow-line-unresolved",
+          "cashScope": "matched-reported-cash-lines",
           "cfoUSD": "85315000.0000",
-          "capexUSD": null,
+          "capexUSD": "1693000.0000",
           "investmentWorkingCapitalEvidence": [],
           "alignedFacts": {
             "CommonStockDividendsPerShareCashPaid": 1.49,
@@ -6909,9 +6926,9 @@
           "periodEnd": "2014-12-31",
           "filed": "2015-03-02",
           "source": "https://www.sec.gov/Archives/edgar/data/311094/000117184315001148/f10k_022715.htm",
-          "cashScope": "cash-flow-line-unresolved",
+          "cashScope": "matched-reported-cash-lines",
           "cfoUSD": "82311000.0000",
-          "capexUSD": null,
+          "capexUSD": "3791000.0000",
           "investmentWorkingCapitalEvidence": [],
           "alignedFacts": {
             "CommonStockDividendsPerShareCashPaid": 1.52,
@@ -6929,9 +6946,9 @@
           "periodEnd": "2015-12-31",
           "filed": "2016-02-26",
           "source": "https://www.sec.gov/Archives/edgar/data/311094/000117184316008199/f10k_022616p.htm",
-          "cashScope": "cash-flow-line-unresolved",
+          "cashScope": "matched-reported-cash-lines",
           "cfoUSD": "70404000.0000",
-          "capexUSD": null,
+          "capexUSD": "4474000.0000",
           "investmentWorkingCapitalEvidence": [],
           "alignedFacts": {
             "CommonStockDividendsPerShareCashPaid": 1.53,
@@ -6949,9 +6966,9 @@
           "periodEnd": "2016-12-31",
           "filed": "2017-02-28",
           "source": "https://www.sec.gov/Archives/edgar/data/311094/000117184317001171/f10k_022717p.htm",
-          "cashScope": "cash-flow-line-unresolved",
+          "cashScope": "matched-reported-cash-lines",
           "cfoUSD": "77637000.0000",
-          "capexUSD": null,
+          "capexUSD": "1818000.0000",
           "investmentWorkingCapitalEvidence": [],
           "alignedFacts": {
             "CommonStockDividendsPerShareCashPaid": 1.56,
@@ -6969,9 +6986,9 @@
           "periodEnd": "2017-12-31",
           "filed": "2018-02-27",
           "source": "https://www.sec.gov/Archives/edgar/data/311094/000117184318001495/f10k_022718p.htm",
-          "cashScope": "cash-flow-line-unresolved",
+          "cashScope": "matched-reported-cash-lines",
           "cfoUSD": "80754000.0000",
-          "capexUSD": null,
+          "capexUSD": "2720000.0000",
           "investmentWorkingCapitalEvidence": [],
           "alignedFacts": {
             "CommonStockDividendsPerShareCashPaid": 1.57,
@@ -6989,9 +7006,9 @@
           "periodEnd": "2018-12-31",
           "filed": "2019-02-28",
           "source": "https://www.sec.gov/Archives/edgar/data/311094/000117184319001381/f10k_022819p.htm",
-          "cashScope": "cash-flow-line-unresolved",
+          "cashScope": "matched-reported-cash-lines",
           "cfoUSD": "96629000.0000",
-          "capexUSD": null,
+          "capexUSD": "3123000.0000",
           "investmentWorkingCapitalEvidence": [],
           "alignedFacts": {
             "CommonStockDividendsPerShareCashPaid": 1.6,
@@ -7009,9 +7026,9 @@
           "periodEnd": "2019-12-31",
           "filed": "2020-02-28",
           "source": "https://www.sec.gov/Archives/edgar/data/311094/000117184320001355/wabc20191231_10k.htm",
-          "cashScope": "cash-flow-line-unresolved",
+          "cashScope": "matched-reported-cash-lines",
           "cfoUSD": "80702000.0000",
-          "capexUSD": null,
+          "capexUSD": "3994000.0000",
           "investmentWorkingCapitalEvidence": [],
           "alignedFacts": {
             "CommonStockDividendsPerShareCashPaid": 1.63,
@@ -7030,9 +7047,9 @@
           "periodEnd": "2020-12-31",
           "filed": "2021-02-25",
           "source": "https://www.sec.gov/Archives/edgar/data/311094/000117184321001344/wabc20201231_10k.htm",
-          "cashScope": "cash-flow-line-unresolved",
+          "cashScope": "matched-reported-cash-lines",
           "cfoUSD": "107744000.0000",
-          "capexUSD": null,
+          "capexUSD": "2200000.0000",
           "investmentWorkingCapitalEvidence": [],
           "alignedFacts": {
             "CommonStockDividendsPerShareCashPaid": 1.64,
@@ -7052,9 +7069,9 @@
           "periodEnd": "2021-12-31",
           "filed": "2022-02-28",
           "source": "https://www.sec.gov/Archives/edgar/data/311094/000117184322001403/wabc20211231_10k.htm",
-          "cashScope": "cash-flow-line-unresolved",
+          "cashScope": "matched-reported-cash-lines",
           "cfoUSD": "88735000.0000",
-          "capexUSD": null,
+          "capexUSD": "1324000.0000",
           "investmentWorkingCapitalEvidence": [],
           "alignedFacts": {
             "CommonStockDividendsPerShareCashPaid": 1.65,
@@ -7074,9 +7091,9 @@
           "periodEnd": "2022-12-31",
           "filed": "2023-03-01",
           "source": "https://www.sec.gov/Archives/edgar/data/311094/000117184323001285/wabc20221231_10k.htm",
-          "cashScope": "cash-flow-line-unresolved",
+          "cashScope": "matched-reported-cash-lines",
           "cfoUSD": "113702000.0000",
-          "capexUSD": null,
+          "capexUSD": "811000.0000",
           "investmentWorkingCapitalEvidence": [],
           "alignedFacts": {
             "CommonStockDividendsPerShareCashPaid": 1.68,
@@ -7096,9 +7113,9 @@
           "periodEnd": "2023-12-31",
           "filed": "2024-02-29",
           "source": "https://www.sec.gov/Archives/edgar/data/311094/000117184324001054/wabc20231231_10k.htm",
-          "cashScope": "cash-flow-line-unresolved",
+          "cashScope": "matched-reported-cash-lines",
           "cfoUSD": "158208000.0000",
-          "capexUSD": null,
+          "capexUSD": "1161000.0000",
           "investmentWorkingCapitalEvidence": [],
           "alignedFacts": {
             "CommonStockDividendsPerShareCashPaid": 1.72,
@@ -7919,7 +7936,10 @@
     {
       "cik": 701853,
       "ticker": "BXS",
-      "continuousSourceHorizons": [],
+      "continuousSourceHorizons": [
+        1,
+        3
+      ],
       "filings": [
         {
           "accession": "0000701853-14-000003",
@@ -7927,9 +7947,9 @@
           "periodEnd": "2013-12-31",
           "filed": "2014-02-25",
           "source": "https://www.sec.gov/Archives/edgar/data/701853/000070185314000003/bxs-20131231x10k.htm",
-          "cashScope": "cash-flow-line-unresolved",
+          "cashScope": "matched-reported-cash-lines",
           "cfoUSD": "203732000.0000",
-          "capexUSD": null,
+          "capexUSD": "25459000.0000",
           "investmentWorkingCapitalEvidence": [],
           "alignedFacts": {
             "CommonStockDividendsPerShareDeclared": 0.12,
@@ -7947,9 +7967,9 @@
           "periodEnd": "2014-12-31",
           "filed": "2015-02-24",
           "source": "https://www.sec.gov/Archives/edgar/data/701853/000070185315000003/c853-20141231x10k.htm",
-          "cashScope": "cash-flow-line-unresolved",
+          "cashScope": "matched-reported-cash-lines",
           "cfoUSD": "142129000.0000",
-          "capexUSD": null,
+          "capexUSD": "17211000.0000",
           "investmentWorkingCapitalEvidence": [],
           "alignedFacts": {
             "CommonStockDividendsPerShareDeclared": 0.25,
@@ -7968,9 +7988,9 @@
           "periodEnd": "2015-12-31",
           "filed": "2016-02-23",
           "source": "https://www.sec.gov/Archives/edgar/data/701853/000070185316000020/c853-20151231x10k.htm",
-          "cashScope": "cash-flow-line-unresolved",
+          "cashScope": "matched-reported-cash-lines",
           "cfoUSD": "133306000.0000",
-          "capexUSD": null,
+          "capexUSD": "30401000.0000",
           "investmentWorkingCapitalEvidence": [],
           "alignedFacts": {
             "NetCashProvidedByUsedInOperatingActivitiesContinuingOperations": 133306000,
@@ -7988,9 +8008,9 @@
           "periodEnd": "2016-12-31",
           "filed": "2017-02-27",
           "source": "https://www.sec.gov/Archives/edgar/data/701853/000070185317000005/c853-20161231x10k.htm",
-          "cashScope": "cash-flow-line-unresolved",
+          "cashScope": "matched-reported-cash-lines",
           "cfoUSD": "143496000.0000",
-          "capexUSD": null,
+          "capexUSD": "25091000.0000",
           "investmentWorkingCapitalEvidence": [],
           "alignedFacts": {
             "CommonStockDividendsPerShareDeclared": 0.45,
@@ -8485,7 +8505,11 @@
     {
       "cik": 719739,
       "ticker": "SIVB",
-      "continuousSourceHorizons": [],
+      "continuousSourceHorizons": [
+        1,
+        3,
+        5
+      ],
       "filings": [
         {
           "accession": "0000719739-14-000012",
@@ -8493,9 +8517,9 @@
           "periodEnd": "2013-12-31",
           "filed": "2014-02-27",
           "source": "https://www.sec.gov/Archives/edgar/data/719739/000071973914000012/sivb-12312013x10xk.htm",
-          "cashScope": "cash-flow-line-unresolved",
+          "cashScope": "matched-reported-cash-lines",
           "cfoUSD": "173086000.0000",
-          "capexUSD": null,
+          "capexUSD": "31312000.0000",
           "investmentWorkingCapitalEvidence": [],
           "alignedFacts": {
             "MinorityInterest": 1113058000,
@@ -8513,9 +8537,9 @@
           "periodEnd": "2014-12-31",
           "filed": "2015-02-26",
           "source": "https://www.sec.gov/Archives/edgar/data/719739/000071973915000022/sivb-12312014x10xk.htm",
-          "cashScope": "cash-flow-line-unresolved",
+          "cashScope": "matched-reported-cash-lines",
           "cfoUSD": "255517000.0000",
-          "capexUSD": null,
+          "capexUSD": "42431000.0000",
           "investmentWorkingCapitalEvidence": [],
           "alignedFacts": {
             "MinorityInterest": 1238662000,
@@ -8533,9 +8557,9 @@
           "periodEnd": "2015-12-31",
           "filed": "2016-02-26",
           "source": "https://www.sec.gov/Archives/edgar/data/719739/000071973916000073/sivb-12312015x10xk.htm",
-          "cashScope": "cash-flow-line-unresolved",
+          "cashScope": "matched-reported-cash-lines",
           "cfoUSD": "339813000.0000",
-          "capexUSD": null,
+          "capexUSD": "53918000.0000",
           "investmentWorkingCapitalEvidence": [],
           "alignedFacts": {
             "MinorityInterest": 135097000,
@@ -8553,9 +8577,9 @@
           "periodEnd": "2016-12-31",
           "filed": "2017-02-28",
           "source": "https://www.sec.gov/Archives/edgar/data/719739/000071973917000012/sivb-12312016x10xk.htm",
-          "cashScope": "cash-flow-line-unresolved",
+          "cashScope": "matched-reported-cash-lines",
           "cfoUSD": "437977000.0000",
-          "capexUSD": null,
+          "capexUSD": "53311000.0000",
           "investmentWorkingCapitalEvidence": [],
           "alignedFacts": {
             "MinorityInterest": 134483000,
@@ -8573,9 +8597,9 @@
           "periodEnd": "2017-12-31",
           "filed": "2018-02-28",
           "source": "https://www.sec.gov/Archives/edgar/data/719739/000071973918000011/sivb-12312017x10xk_final.htm",
-          "cashScope": "cash-flow-line-unresolved",
+          "cashScope": "matched-reported-cash-lines",
           "cfoUSD": "580099000.0000",
-          "capexUSD": null,
+          "capexUSD": "50884000.0000",
           "investmentWorkingCapitalEvidence": [],
           "alignedFacts": {
             "MinorityInterest": 139620000,
@@ -8594,9 +8618,9 @@
           "periodEnd": "2018-12-31",
           "filed": "2019-02-28",
           "source": "https://www.sec.gov/Archives/edgar/data/719739/000071973919000018/sivb-12312018x10k.htm",
-          "cashScope": "cash-flow-line-unresolved",
+          "cashScope": "matched-reported-cash-lines",
           "cfoUSD": "933562000.0000",
-          "capexUSD": null,
+          "capexUSD": "45865000.0000",
           "investmentWorkingCapitalEvidence": [],
           "alignedFacts": {
             "MinorityInterest": 148634000,
@@ -8937,7 +8961,10 @@
     {
       "cik": 720005,
       "ticker": "RJF",
-      "continuousSourceHorizons": [],
+      "continuousSourceHorizons": [
+        1,
+        3
+      ],
       "filings": [
         {
           "accession": "0000720005-13-000089",
@@ -8945,9 +8972,9 @@
           "periodEnd": "2013-09-30",
           "filed": "2013-11-26",
           "source": "https://www.sec.gov/Archives/edgar/data/720005/000072000513000089/rjf-2013930x10k.htm",
-          "cashScope": "cash-flow-line-unresolved",
+          "cashScope": "matched-reported-cash-lines",
           "cfoUSD": "659805000.0000",
-          "capexUSD": null,
+          "capexUSD": "72879000.0000",
           "investmentWorkingCapitalEvidence": [],
           "alignedFacts": {
             "CommonStockDividendsPerShareCashPaid": 0.55,
@@ -8971,9 +8998,9 @@
           "periodEnd": "2014-09-30",
           "filed": "2014-11-25",
           "source": "https://www.sec.gov/Archives/edgar/data/720005/000072000514000077/rjf-2014930x10k.htm",
-          "cashScope": "cash-flow-line-unresolved",
+          "cashScope": "matched-reported-cash-lines",
           "cfoUSD": "507587000.0000",
-          "capexUSD": null,
+          "capexUSD": "60149000.0000",
           "investmentWorkingCapitalEvidence": [],
           "alignedFacts": {
             "CommonStockDividendsPerShareCashPaid": 0.62,
@@ -8996,9 +9023,9 @@
           "periodEnd": "2015-09-30",
           "filed": "2015-11-25",
           "source": "https://www.sec.gov/Archives/edgar/data/720005/000072000515000075/rjf-2015930x10k.htm",
-          "cashScope": "cash-flow-line-unresolved",
+          "cashScope": "matched-reported-cash-lines",
           "cfoUSD": "899177000.0000",
-          "capexUSD": null,
+          "capexUSD": "74111000.0000",
           "investmentWorkingCapitalEvidence": [],
           "alignedFacts": {
             "CommonStockDividendsPerShareCashPaid": 0.7,
@@ -9020,9 +9047,9 @@
           "periodEnd": "2016-09-30",
           "filed": "2016-11-22",
           "source": "https://www.sec.gov/Archives/edgar/data/720005/000072000516000169/rjf-2016930x10k.htm",
-          "cashScope": "cash-flow-line-unresolved",
+          "cashScope": "matched-reported-cash-lines",
           "cfoUSD": "-518324000.0000",
-          "capexUSD": null,
+          "capexUSD": "121733000.0000",
           "investmentWorkingCapitalEvidence": [],
           "alignedFacts": {
             "CommonStockDividendsPerShareCashPaid": 0.78,
@@ -9070,9 +9097,9 @@
           "periodEnd": "2018-09-30",
           "filed": "2018-11-21",
           "source": "https://www.sec.gov/Archives/edgar/data/720005/000072000518000083/rjf-20180930x10k.htm",
-          "cashScope": "cash-flow-line-unresolved",
+          "cashScope": "matched-reported-cash-lines",
           "cfoUSD": "1903327000.0000",
-          "capexUSD": null,
+          "capexUSD": "133586000.0000",
           "investmentWorkingCapitalEvidence": [],
           "alignedFacts": {
             "CommonStockDividendsPerShareCashPaid": 1.02,
@@ -9095,9 +9122,9 @@
           "periodEnd": "2019-09-30",
           "filed": "2019-11-26",
           "source": "https://www.sec.gov/Archives/edgar/data/720005/000072000519000086/rjf-20190930x10k.htm",
-          "cashScope": "cash-flow-line-unresolved",
+          "cashScope": "matched-reported-cash-lines",
           "cfoUSD": "577000000.0000",
-          "capexUSD": null,
+          "capexUSD": "138000000.0000",
           "investmentWorkingCapitalEvidence": [],
           "alignedFacts": {
             "CommonStockDividendsPerShareCashPaid": 1.32,
@@ -9119,9 +9146,9 @@
           "periodEnd": "2020-09-30",
           "filed": "2020-11-24",
           "source": "https://www.sec.gov/Archives/edgar/data/720005/000072000520000063/rjf-20200930.htm",
-          "cashScope": "cash-flow-line-unresolved",
+          "cashScope": "matched-reported-cash-lines",
           "cfoUSD": "4054000000.0000",
-          "capexUSD": null,
+          "capexUSD": "124000000.0000",
           "investmentWorkingCapitalEvidence": [],
           "alignedFacts": {
             "CommonStockDividendsPerShareCashPaid": 1.45,
@@ -9144,9 +9171,9 @@
           "periodEnd": "2021-09-30",
           "filed": "2021-11-23",
           "source": "https://www.sec.gov/Archives/edgar/data/720005/000072000521000106/rjf-20210930.htm",
-          "cashScope": "cash-flow-line-unresolved",
+          "cashScope": "matched-reported-cash-lines",
           "cfoUSD": "6625000000.0000",
-          "capexUSD": null,
+          "capexUSD": "74000000.0000",
           "investmentWorkingCapitalEvidence": [],
           "alignedFacts": {
             "CommonStockDividendsPerShareCashPaid": 1.03,
@@ -9169,9 +9196,9 @@
           "periodEnd": "2022-09-30",
           "filed": "2022-11-22",
           "source": "https://www.sec.gov/Archives/edgar/data/720005/000072000522000066/rjf-20220930.htm",
-          "cashScope": "cash-flow-line-unresolved",
+          "cashScope": "matched-reported-cash-lines",
           "cfoUSD": "72000000.0000",
-          "capexUSD": null,
+          "capexUSD": "91000000.0000",
           "investmentWorkingCapitalEvidence": [],
           "alignedFacts": {
             "CommonStockDividendsPerShareCashPaid": 1.28,
@@ -9192,9 +9219,9 @@
           "periodEnd": "2023-09-30",
           "filed": "2023-11-21",
           "source": "https://www.sec.gov/Archives/edgar/data/720005/000072000523000079/rjf-20230930.htm",
-          "cashScope": "cash-flow-line-unresolved",
+          "cashScope": "matched-reported-cash-lines",
           "cfoUSD": "-3514000000.0000",
-          "capexUSD": null,
+          "capexUSD": "173000000.0000",
           "investmentWorkingCapitalEvidence": [],
           "alignedFacts": {
             "CommonStockDividendsPerShareCashPaid": 1.6,
@@ -10734,7 +10761,7 @@
           "source": "https://www.sec.gov/Archives/edgar/data/800240/000119312517063841/d323665d10k.htm",
           "cashScope": "discontinued-scope-review",
           "cfoUSD": null,
-          "capexUSD": "111000000.0000",
+          "capexUSD": null,
           "investmentWorkingCapitalEvidence": [],
           "alignedFacts": {},
           "otherFacts": {
@@ -10797,7 +10824,7 @@
           "source": "https://www.sec.gov/Archives/edgar/data/800240/000119312518062066/d532920d10k.htm",
           "cashScope": "discontinued-scope-review",
           "cfoUSD": null,
-          "capexUSD": "141000000.0000",
+          "capexUSD": null,
           "investmentWorkingCapitalEvidence": [],
           "alignedFacts": {},
           "otherFacts": {
@@ -10867,7 +10894,7 @@
           "source": "https://www.sec.gov/Archives/edgar/data/800240/000156459019004964/odp-10k_20181229.htm",
           "cashScope": "discontinued-scope-review",
           "cfoUSD": null,
-          "capexUSD": "187000000.0000",
+          "capexUSD": null,
           "investmentWorkingCapitalEvidence": [],
           "alignedFacts": {},
           "otherFacts": {
@@ -10937,7 +10964,7 @@
           "source": "https://www.sec.gov/Archives/edgar/data/800240/000156459020006770/odp-10k_20191228.htm",
           "cashScope": "discontinued-scope-review",
           "cfoUSD": null,
-          "capexUSD": "150000000.0000",
+          "capexUSD": null,
           "investmentWorkingCapitalEvidence": [],
           "alignedFacts": {},
           "otherFacts": {
@@ -11028,7 +11055,7 @@
           "source": "https://www.sec.gov/Archives/edgar/data/800240/000156459021008074/odp-10k_20201226.htm",
           "cashScope": "discontinued-scope-review",
           "cfoUSD": null,
-          "capexUSD": "68000000.0000",
+          "capexUSD": null,
           "investmentWorkingCapitalEvidence": [],
           "alignedFacts": {},
           "otherFacts": {
@@ -11194,7 +11221,9 @@
     {
       "cik": 801337,
       "ticker": "WBS",
-      "continuousSourceHorizons": [],
+      "continuousSourceHorizons": [
+        1
+      ],
       "filings": [
         {
           "accession": "0000801337-14-000048",
@@ -11202,9 +11231,9 @@
           "periodEnd": "2013-12-31",
           "filed": "2014-02-28",
           "source": "https://www.sec.gov/Archives/edgar/data/801337/000080133714000048/wbs-12312013x10k.htm",
-          "cashScope": "cash-flow-line-unresolved",
+          "cashScope": "matched-reported-cash-lines",
           "cfoUSD": "476724000.0000",
-          "capexUSD": null,
+          "capexUSD": "21886000.0000",
           "investmentWorkingCapitalEvidence": [],
           "alignedFacts": {
             "CommonStockDividendsPerShareCashPaid": 0.55,
@@ -11224,9 +11253,9 @@
           "periodEnd": "2014-12-31",
           "filed": "2015-02-27",
           "source": "https://www.sec.gov/Archives/edgar/data/801337/000080133715000033/wbs-12312014x10k.htm",
-          "cashScope": "cash-flow-line-unresolved",
+          "cashScope": "matched-reported-cash-lines",
           "cfoUSD": "272815000.0000",
-          "capexUSD": null,
+          "capexUSD": "30039000.0000",
           "investmentWorkingCapitalEvidence": [],
           "alignedFacts": {
             "CommonStockDividendsPerShareDeclared": 0.75,
@@ -11245,9 +11274,9 @@
           "periodEnd": "2015-12-31",
           "filed": "2016-02-29",
           "source": "https://www.sec.gov/Archives/edgar/data/801337/000080133716000172/wbs-12312015x10k.htm",
-          "cashScope": "cash-flow-line-unresolved",
+          "cashScope": "matched-reported-cash-lines",
           "cfoUSD": "307185000.0000",
-          "capexUSD": null,
+          "capexUSD": "36115000.0000",
           "investmentWorkingCapitalEvidence": [],
           "alignedFacts": {
             "CommonStockDividendsPerShareDeclared": 0.89,
@@ -11434,7 +11463,11 @@
     {
       "cik": 814184,
       "ticker": "TCB",
-      "continuousSourceHorizons": [],
+      "continuousSourceHorizons": [
+        1,
+        3,
+        5
+      ],
       "filings": [
         {
           "accession": "0001047469-14-001296",
@@ -11442,9 +11475,9 @@
           "periodEnd": "2013-12-31",
           "filed": "2014-02-25",
           "source": "https://www.sec.gov/Archives/edgar/data/814184/000104746914001296/a2218361z10-k.htm",
-          "cashScope": "cash-flow-line-unresolved",
+          "cashScope": "matched-reported-cash-lines",
           "cfoUSD": "411034000.0000",
-          "capexUSD": null,
+          "capexUSD": "37859000.0000",
           "investmentWorkingCapitalEvidence": [],
           "alignedFacts": {
             "MinorityInterest": 11791000,
@@ -11462,9 +11495,9 @@
           "periodEnd": "2014-12-31",
           "filed": "2015-02-23",
           "source": "https://www.sec.gov/Archives/edgar/data/814184/000104746915001055/a2223007z10-k.htm",
-          "cashScope": "cash-flow-line-unresolved",
+          "cashScope": "matched-reported-cash-lines",
           "cfoUSD": "311750000.0000",
-          "capexUSD": null,
+          "capexUSD": "45469000.0000",
           "investmentWorkingCapitalEvidence": [],
           "alignedFacts": {
             "MinorityInterest": 13715000,
@@ -11482,9 +11515,9 @@
           "periodEnd": "2015-12-31",
           "filed": "2016-02-29",
           "source": "https://www.sec.gov/Archives/edgar/data/814184/000081418416000081/tcffinancial12311510k.htm",
-          "cashScope": "cash-flow-line-unresolved",
+          "cashScope": "matched-reported-cash-lines",
           "cfoUSD": "363660000.0000",
-          "capexUSD": null,
+          "capexUSD": "53594000.0000",
           "investmentWorkingCapitalEvidence": [],
           "alignedFacts": {
             "MinorityInterest": 16001000,
@@ -11502,9 +11535,9 @@
           "periodEnd": "2016-12-31",
           "filed": "2017-02-21",
           "source": "https://www.sec.gov/Archives/edgar/data/814184/000081418417000015/tcffinancial12311610k.htm",
-          "cashScope": "cash-flow-line-unresolved",
+          "cashScope": "matched-reported-cash-lines",
           "cfoUSD": "289283000.0000",
-          "capexUSD": null,
+          "capexUSD": "34513000.0000",
           "investmentWorkingCapitalEvidence": [],
           "alignedFacts": {
             "MinorityInterest": 17162000,
@@ -11523,9 +11556,9 @@
           "periodEnd": "2017-12-31",
           "filed": "2018-02-23",
           "source": "https://www.sec.gov/Archives/edgar/data/814184/000081418418000010/tcffinancial12311710k.htm",
-          "cashScope": "cash-flow-line-unresolved",
+          "cashScope": "matched-reported-cash-lines",
           "cfoUSD": "239452000.0000",
-          "capexUSD": null,
+          "capexUSD": "48428000.0000",
           "investmentWorkingCapitalEvidence": [],
           "alignedFacts": {
             "MinorityInterest": 17827000,
@@ -11546,9 +11579,9 @@
           "periodEnd": "2018-12-31",
           "filed": "2019-02-26",
           "source": "https://www.sec.gov/Archives/edgar/data/814184/000081418419000021/tcffinancial12311810-k.htm",
-          "cashScope": "cash-flow-line-unresolved",
+          "cashScope": "matched-reported-cash-lines",
           "cfoUSD": "556765000.0000",
-          "capexUSD": null,
+          "capexUSD": "56091000.0000",
           "investmentWorkingCapitalEvidence": [],
           "alignedFacts": {
             "CommonStockDividendsPerShareCashPaid": 0.6,
@@ -14879,7 +14912,7 @@
           "source": "https://www.sec.gov/Archives/edgar/data/886035/000088603514000021/bgc-201310k.htm",
           "cashScope": "cash-flow-line-unresolved",
           "cfoUSD": null,
-          "capexUSD": "89100000.0000",
+          "capexUSD": null,
           "unpaidCapitalEvidence": [
             {
               "report": "6",
@@ -14974,7 +15007,7 @@
           "source": "https://www.sec.gov/Archives/edgar/data/886035/000088603515000003/bgc-201410ksegments.htm",
           "cashScope": "cash-flow-line-unresolved",
           "cfoUSD": null,
-          "capexUSD": "89600000.0000",
+          "capexUSD": null,
           "unpaidCapitalEvidence": [
             {
               "report": "6",
@@ -15069,7 +15102,7 @@
           "source": "https://www.sec.gov/Archives/edgar/data/886035/000088603516000144/bgc-20151231.htm",
           "cashScope": "discontinued-scope-review",
           "cfoUSD": null,
-          "capexUSD": "56500000.0000",
+          "capexUSD": null,
           "unpaidCapitalEvidence": [
             {
               "report": "6",
@@ -15171,7 +15204,7 @@
           "source": "https://www.sec.gov/Archives/edgar/data/886035/000088603517000009/bgc-20161231.htm",
           "cashScope": "cash-flow-line-unresolved",
           "cfoUSD": null,
-          "capexUSD": "84100000.0000",
+          "capexUSD": null,
           "unpaidCapitalEvidence": [
             {
               "report": "6",
@@ -15987,7 +16020,7 @@
           "source": "https://www.sec.gov/Archives/edgar/data/896622/000104746914001554/a2218401z10-k.htm",
           "cashScope": "cash-flow-line-unresolved",
           "cfoUSD": null,
-          "capexUSD": "151510000.0000",
+          "capexUSD": null,
           "investmentWorkingCapitalEvidence": [],
           "alignedFacts": {
             "MinorityInterest": 551000
@@ -16066,7 +16099,7 @@
           "source": "https://www.sec.gov/Archives/edgar/data/896622/000104746915001367/a2223201z10-k.htm",
           "cashScope": "cash-flow-line-unresolved",
           "cfoUSD": null,
-          "capexUSD": "161940000.0000",
+          "capexUSD": null,
           "investmentWorkingCapitalEvidence": [],
           "alignedFacts": {
             "MinorityInterest": 509000
@@ -16138,7 +16171,7 @@
           "source": "https://www.sec.gov/Archives/edgar/data/896622/000155837016003527/atr-20151231x10k.htm",
           "cashScope": "cash-flow-line-unresolved",
           "cfoUSD": null,
-          "capexUSD": "149323000.0000",
+          "capexUSD": null,
           "investmentWorkingCapitalEvidence": [],
           "alignedFacts": {
             "MinorityInterest": 295000
@@ -16203,7 +16236,7 @@
           "source": "https://www.sec.gov/Archives/edgar/data/896622/000155837017001060/atr-20161231x10k.htm",
           "cashScope": "cash-flow-line-unresolved",
           "cfoUSD": null,
-          "capexUSD": "128986000.0000",
+          "capexUSD": null,
           "investmentWorkingCapitalEvidence": [],
           "alignedFacts": {
             "MinorityInterest": 292000
@@ -16282,7 +16315,7 @@
           "source": "https://www.sec.gov/Archives/edgar/data/896622/000155837018001077/atr-20171231x10k.htm",
           "cashScope": "cash-flow-line-unresolved",
           "cfoUSD": null,
-          "capexUSD": "156624000.0000",
+          "capexUSD": null,
           "investmentWorkingCapitalEvidence": [],
           "alignedFacts": {
             "MinorityInterest": 310000
@@ -16361,7 +16394,7 @@
           "source": "https://www.sec.gov/Archives/edgar/data/896622/000155837019000824/atr-20181231x10k.htm",
           "cashScope": "cash-flow-line-unresolved",
           "cfoUSD": null,
-          "capexUSD": "211252000.0000",
+          "capexUSD": null,
           "investmentWorkingCapitalEvidence": [],
           "alignedFacts": {
             "MinorityInterest": 315000
@@ -16433,7 +16466,7 @@
           "source": "https://www.sec.gov/Archives/edgar/data/896622/000155837020001217/atr-20191231x10k2d4ba9.htm",
           "cashScope": "cash-flow-line-unresolved",
           "cfoUSD": null,
-          "capexUSD": "242276000.0000",
+          "capexUSD": null,
           "investmentWorkingCapitalEvidence": [],
           "alignedFacts": {
             "MinorityInterest": 336000
@@ -16533,7 +16566,7 @@
           "source": "https://www.sec.gov/Archives/edgar/data/896622/000089662221000005/atr-20201231.htm",
           "cashScope": "cash-flow-line-unresolved",
           "cfoUSD": null,
-          "capexUSD": "245954000.0000",
+          "capexUSD": null,
           "investmentWorkingCapitalEvidence": [],
           "alignedFacts": {
             "MinorityInterest": 396000
@@ -16633,7 +16666,7 @@
           "source": "https://www.sec.gov/Archives/edgar/data/896622/000089662222000006/atr-20211231.htm",
           "cashScope": "cash-flow-line-unresolved",
           "cfoUSD": null,
-          "capexUSD": "307935000.0000",
+          "capexUSD": null,
           "investmentWorkingCapitalEvidence": [],
           "alignedFacts": {
             "MinorityInterest": 15193000
@@ -16740,7 +16773,7 @@
           "source": "https://www.sec.gov/Archives/edgar/data/896622/000089662223000008/atr-20221231.htm",
           "cashScope": "cash-flow-line-unresolved",
           "cfoUSD": null,
-          "capexUSD": "310427000.0000",
+          "capexUSD": null,
           "investmentWorkingCapitalEvidence": [],
           "alignedFacts": {
             "MinorityInterest": 14269000
@@ -16840,7 +16873,7 @@
           "source": "https://www.sec.gov/Archives/edgar/data/896622/000089662224000010/atr-20231231.htm",
           "cashScope": "cash-flow-line-unresolved",
           "cfoUSD": null,
-          "capexUSD": "312342000.0000",
+          "capexUSD": null,
           "investmentWorkingCapitalEvidence": [],
           "alignedFacts": {
             "MinorityInterest": 14474000
@@ -22410,7 +22443,7 @@
           "source": "https://www.sec.gov/Archives/edgar/data/1065865/000104746914001324/a2218357z10-k.htm",
           "cashScope": "cash-flow-line-unresolved",
           "cfoUSD": null,
-          "capexUSD": "7600000.0000",
+          "capexUSD": null,
           "investmentWorkingCapitalEvidence": [],
           "alignedFacts": {
             "MinorityInterest": 13700000
@@ -22496,7 +22529,7 @@
           "source": "https://www.sec.gov/Archives/edgar/data/1065865/000104746915001127/a2223079z10-k.htm",
           "cashScope": "cash-flow-line-unresolved",
           "cfoUSD": null,
-          "capexUSD": "11400000.0000",
+          "capexUSD": null,
           "investmentWorkingCapitalEvidence": [],
           "alignedFacts": {
             "MinorityInterest": 47300000
@@ -22589,7 +22622,7 @@
           "source": "https://www.sec.gov/Archives/edgar/data/1065865/000104746916010380/a2227369z10-k.htm",
           "cashScope": "cash-flow-line-unresolved",
           "cfoUSD": null,
-          "capexUSD": "13700000.0000",
+          "capexUSD": null,
           "investmentWorkingCapitalEvidence": [],
           "alignedFacts": {
             "MinorityInterest": 89400000

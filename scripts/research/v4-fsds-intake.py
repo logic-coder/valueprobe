@@ -492,15 +492,21 @@ def scoped_cash_facts(rows):
     reported_consolidated_cfo = bool(cfo_rows)
     if not reported_consolidated_cfo:
         cfo_rows = candidates({CFO_CONTINUING_TAG, CFO_TAG}, continuing_cfo_label)
+    cfo_reports = {row["report"] for row in cfo_rows}
     capex_labels = {"capital expenditures", "capital expenditure", "capital spending",
                     "purchases of property plant and equipment", "purchase of property plant and equipment",
                     "additions to property plant and equipment", "purchases of property and equipment",
+                    "additions to property and equipment", "property and equipment additions",
+                    "additions to property plant and equipment and other", "purchases of premises and equipment",
                     "purchase of property and equipment", "acquisition of property and equipment",
                     "additions to properties and equipment", "expenditures for property plant and equipment",
                     "capital expenditures including rig construction", "acquisition of property equipment and leasehold improvements",
-                    "property and equipment purchases"}
-    capex_rows = candidates({CAPEX_TAG, CAPEX_ALT_TAG}, lambda value: value in capex_labels)
-    capex_rows += candidates({CAPEX_TAG}, lambda value: value == "additions to property and investments")
+                    "property and equipment purchases", "capital expenditures net of construction payables and retention",
+                    "purchase of land buildings equipment and software"}
+    capex_rows = [row for row in candidates({CAPEX_TAG, CAPEX_ALT_TAG}, lambda value: value in capex_labels)
+                  if row["report"] in cfo_reports]
+    capex_rows += [row for row in candidates({CAPEX_TAG}, lambda value: value == "additions to property and investments")
+                   if row["report"] in cfo_reports]
     broad_capital = candidates({CAPEX_TAG, CAPEX_ALT_TAG}, lambda value: value in {
         "capital expenditures and investments", "capital investments", "capital expenditures including acquisitions",
     })
@@ -514,9 +520,9 @@ def scoped_cash_facts(rows):
     capex = single(capex_rows)
     capex_basis = "reported-line" if capex is not None else None
     if not capex_rows and cfo is not None:
-        cfo_reports = {row["report"] for row in cfo_rows}
         net_property_rows = [row for row in rows if row["report"] in cfo_reports and row["valueUSD"] is not None
-                             and label(row) in {"property and equipment purchases net", "purchases of property and equipment net"}
+                             and label(row) in {"property and equipment purchases net", "purchases of property and equipment net",
+                                                "additions of property and equipment net"}
                              and ((row["tag"] in {CAPEX_TAG, CAPEX_ALT_TAG} and row["taxonomy"].startswith("us-gaap/"))
                                   or row["tag"] == "PaymentsForProceedsFromPropertyPlantAndEquipment")]
         net_property = single(net_property_rows)
@@ -526,7 +532,7 @@ def scoped_cash_facts(rows):
     if not capex_rows and cfo is not None:
         # Combine complementary components only within one presentation of the cash-flow statement.
         pairs = []
-        for report in sorted({row["report"] for row in cfo_rows}):
+        for report in sorted(cfo_reports):
             oil = [row for row in oil_rows if row["report"] == report]
             other = [row for row in other_ppe_rows if row["report"] == report]
             first, second = single(oil), single(other)
@@ -678,6 +684,29 @@ def archive_cash_scope(cache, check, supplemental=False, midcap=False):
             raise ValueError(f"Cash or unpaid capital expenditures disagree with the verified original: {accession}")
         cross_checks.append({"accession": accession, "cfoUSD": cfo, "capexUSD": capex, "unpaidCapitalUSD": unpaid,
                              "status": status, "source": source})
+    if supplemental:
+        for accession, quarter, cfo, capex, basis, source in [
+            ("0000038777-15-000278", "2015q4", 2_252_000_000, 68_800_000, "reported-net-property-purchases",
+             "https://www.sec.gov/Archives/edgar/data/38777/000003877715000278/R7.htm"),
+            ("0001361658-16-000028", "2016q1", 991_000_000, 222_000_000, "reported-line",
+             "https://www.sec.gov/Archives/edgar/data/1361658/000136165816000028/R6.htm"),
+            ("0001174922-16-000144", "2016q1", 572_813_000, 1_921_240_000, "reported-line",
+             "https://www.sec.gov/Archives/edgar/data/1174922/000117492216000144/R7.htm"),
+            ("0000820027-16-000168", "2016q1", 2_572_000_000, 133_000_000, "reported-line",
+             "https://www.sec.gov/Archives/edgar/data/820027/000082002716000168/R7.htm"),
+            ("0000927628-16-000140", "2016q1", 10_127_000_000, 532_000_000, "reported-line",
+             "https://www.sec.gov/Archives/edgar/data/927628/000092762816000140/R7.htm"),
+            ("0000883569-24-000007", "2024q1", -59_459_000, 8_528_000, "reported-line",
+             "https://www.sec.gov/Archives/edgar/data/883569/000088356924000007/R7.htm"),
+        ]:
+            if quarter not in sources:
+                continue
+            row = by_accession[accession]
+            status = "matched-reported-cash-lines"
+            if (Decimal(row["cfoUSD"]), Decimal(row["capexUSD"]), row["capexBasis"], row["status"]) != (cfo, capex, basis, status):
+                raise ValueError(f"Property cash expenditure disagrees with the verified original: {accession}")
+            cross_checks.append({"accession": accession, "cfoUSD": cfo, "capexUSD": capex, "capexBasis": basis,
+                                 "status": status, "source": source})
     result = {
         "schemaVersion": 1, "role": "reported-statement-scope-awaiting-claim-reconciliation",
         "revision": RELEASE, "decisionAt": inventory["decisionAt"],

@@ -42,7 +42,9 @@
 
 中盘批次结果期可顺序运行 `v4-fsds-intake.py --annual-map --midcap`、`v4-fsds-intake.py --cash-scope --midcap`、`v4-filing-date-evidence.py --midcap` 和 `v4-ownership-cash-evidence.py --midcap` 重建。早期财报列示补齐了 2013 年一季度至 2015 年一季度的 9 个固定版本分片，下载时核验提交和 SHA-256，研究工件保存输入指纹。971 份首次年报和过渡申报中有 970 份核实了准确财年期间，912 份经营现金与其期间匹配。Acuity Brands 2023 年原报用于抽查 5.781 亿美元经营现金、6,670 万美元资本开支和 3,180.6 万基本加权股。 [SEC 财报档案说明](https://www.sec.gov/data-research/sec-markets-data/financial-statement-data-sets) · [Acuity Brands 2023 年报](https://www.sec.gov/Archives/edgar/data/1144215/000114421523000090/ayi-20230831.htm)
 
-`npm run research:v4:continuation-intake` 的 `midcapOutcomeCoverageBeforeClaimAttribution` 显示，中盘批次同时具备可比入场价与连续结果字段的 1、3、5、10 年样本分别为 41、30、27、19 家。十年组有 7 个 v3 正信号、6 个候选正信号。三批合并盘点有 69 家达到十年字段覆盖，其中候选正信号 20 个。若维持已知 49 个候选正信号，25% 未判定上限要求至少 37 个可判定信号。即使现有 20 个全部通过现金归属核验，仍至少差 17 个。各批都保留股权承继和现金归属待核项，合并盘点用于衡量资料缺口，正式评分仍为 0。
+`npm run research:v4:continuation-intake` 的 `midcapOutcomeCoverageBeforeClaimAttribution` 显示，中盘批次同时具备可比入场价与连续结果字段的 1、3、5、10 年样本分别为 47、36、31、22 家。十年组有 7 个 v3 正信号、6 个候选正信号。三批合并盘点有 76 家达到十年字段覆盖，其中候选正信号 24 个。若维持已知 49 个候选正信号，25% 未判定上限要求至少 37 个可判定信号。即使现有 24 个全部通过现金归属核验，仍至少差 13 个。各批都保留股权承继和现金归属待核项，合并盘点用于衡量资料缺口，正式评分仍为 0。
+
+资本开支提取按标准 XBRL 标签和原报科目文字识别，并与经营现金取自同一张现金流量表。净物业购置单独保留口径，扣除施工应付款及保留款的列示保留现金支付额。补充批次抽核了六份原报，包括单列的软件与设备合计，以及附有少数股东和无形资产待核项的现金流。三批分别恢复 16、73、64 份经营现金与资本开支配对。并购、投资证券、租赁本金及普通股股东归属继续按各自来源核对。 [净物业购置原报](https://www.sec.gov/Archives/edgar/data/38777/000003877715000278/R7.htm) · [施工资本开支原报](https://www.sec.gov/Archives/edgar/data/1174922/000117492216000144/R7.htm) · [含软件的资本开支原报](https://www.sec.gov/Archives/edgar/data/820027/000082002716000168/R7.htm)
 
 `npx vite-node --script scripts/research/v4-entry-share-cash-pilot.mjs --check` 复算 FICO。入场价 44.44 美元，v3 和候选分别为 48.09 和 40.54 美元。入场日季报盘后才披露 3,549.36 万流通股，固定股数情景采用此前已披露的 3,491.57 万股。用逐年基本加权股数、按合并经营现金减设备购置计算，显式现值为 51.25 美元，固定入场股数则为 42.74 美元。固定股数情景用于隔离分母敏感性。 [入场前年报](https://www.sec.gov/Archives/edgar/data/814547/000119312512473516/d411764d10k.htm) · [入场日季报](https://www.sec.gov/Archives/edgar/data/814547/000119312513029957/d453682d10q.htm)
 
@@ -74,7 +76,7 @@ Total System Services 每股换入 0.8101 股 Global Payments。已核实的旧�
 
 补充批次的结果期可用 `v4-fsds-intake.py --annual-map --supplemental`、`v4-fsds-intake.py --cash-scope --supplemental`、`v4-filing-date-evidence.py --supplemental` 和 `v4-ownership-cash-evidence.py --supplemental` 依序重建。150 家中，115 家具有经过确切财年日期核对的十年年报路径，37 家有连续的已匹配现金科目与同期基本加权股数。叠加入场报价和估值后，1、3、5、10 年分别有 59、55、47、36 家。十年组有 12 个 v3 正信号、8 个候选正信号，另 4 个由正转非正。两批合计有 50 家达到十年字段覆盖，其中候选正信号 14 个，距 20 个可判定正信号的门槛至少还差 6 个。字段连续的样本仍需核对股权承继和现金归属，当前已评分家数为 0。
 
-`npm run research:v4:continuation-intake` 的 `knownCoverageBeforeClaimAttribution` 同时检查两条样本门槛。维持已知的 36 个候选正信号时，25% 的未判定上限意味着至少需要 27 个可判定信号。就算目前有连续字段的 14 个全部可判定，也还差至少 13 个，未判定占比下限为 61.1%。按原基金行业，必需消费、医疗、公用事业、工业、材料和科技的已知候选正信号数分别为 0、0、1、3、4、4。即使补齐所有已知信号的现金，每组 5 个的数量条件仍需扩大可比入场范围。报告保留两组已核实的共用继承路径，正式配对与误判、漏判分析仍以能够归属的现金证据为准。
+`npm run research:v4:continuation-intake` 的 `knownCoverageBeforeClaimAttribution` 同时检查两条样本门槛。维持已知的 36 个候选正信号时，25% 的未判定上限意味着至少需要 27 个可判定信号。就算目前有连续字段的 18 个全部可判定，也还差至少 9 个，未判定占比下限为 50%。按原基金行业，必需消费、医疗、公用事业、工业、材料和科技的已知候选正信号数分别为 0、0、1、3、4、4。即使补齐所有已知信号的现金，每组 5 个的数量条件仍需扩大可比入场范围。报告保留两组已核实的共用继承路径，正式配对与误判、漏判分析仍以能够归属的现金证据为准。
 
 原始现金流量表只披露物业设备净购置时，归档保留净额标签及原始科目，且只从经营现金所在的同一张报表取值。两批各有 2 份和 4 份年报补齐了现金科目。若基本股数采用其他 XBRL 标签，仅在同一申报和期间的净利润除以基本 EPS 与该股数在 1% 内吻合时采纳，补充批次有 8 份年报满足该条件。Humana 的十年字段因此接续，Cigna 的旧发行人现金得到修补。净购置可能包括资产处置回款，现金归属复算仍须区分总投入和收回款。 [Humana 2022 年报](https://www.sec.gov/Archives/edgar/data/49071/000004907123000011/hum-20221231.htm) · [Cigna 2016 年报](https://www.sec.gov/Archives/edgar/data/701221/000104746917000899/a2230937z10-k.htm)
 
