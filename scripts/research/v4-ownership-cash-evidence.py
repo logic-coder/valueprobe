@@ -86,12 +86,13 @@ def reconcile_share_scale(aligned, groups):
 
 def filing_evidence(metadata, scope, facts):
     period_end = date.fromisoformat(metadata["periodEnd"])
+    quarters = metadata.get("cashDurationQuarters")
     groups = defaultdict(list)
     for tag, unit, start, raw in facts:
         duration = (period_end - date.fromisoformat(start)).days + 1 if start else None
         if TAGS[tag] != unit or (duration is None) != (tag == "MinorityInterest"):
             continue
-        if duration is not None and not 350 <= duration <= 380:
+        if duration is not None and not (abs(duration - quarters * 91.3125) <= 15 if quarters else 350 <= duration <= 380):
             continue
         groups[tag].append({"start": start, "unit": unit, "value": number(raw)})
     expected = {fact["tag"]: number(fact["valueUSD"]) for fact in scope.get("cfoEvidence", []) if fact["valueUSD"] is not None}
@@ -116,6 +117,7 @@ def filing_evidence(metadata, scope, facts):
     return {"accession": metadata["accession"], "periodStart": period_start, "periodEnd": metadata["periodEnd"],
             "filed": metadata["filingDate"], "source": metadata.get("primaryDocument", metadata["filingIndex"]),
             "cashScope": scope["status"], "cfoUSD": scope.get("cfoUSD"), "capexUSD": scope.get("capexUSD"),
+            **({"cashDurationQuarters": quarters} if quarters else {}),
             **({"unpaidCapitalEvidence": scope["unpaidCapitalEvidence"]} if "unpaidCapitalEvidence" in scope else {}),
             **({"shareScaleEvidence": scale} if scale else {}),
             **({"basicShareTagEvidence": alternate_evidence} if alternate_evidence else {}),
@@ -129,7 +131,8 @@ def usable_horizons(filings, entry):
     pending = {years: decision.replace(year=decision.year + years) for years in (1, 3, 5, 10)}
     reached = []
     previous_end = None
-    for length, row in enumerate(filings, 1):
+    full_years = 0
+    for row in filings:
         if not row.get("periodStart") or row["cashScope"] != "matched-reported-cash-lines":
             break
         shares = row["alignedFacts"].get(BASIC_SHARES)
@@ -140,8 +143,9 @@ def usable_horizons(filings, entry):
             previous_end is not None and (start - previous_end).days != 1
         ):
             break
+        full_years += int("cashDurationQuarters" not in row)
         for years, anniversary in tuple(pending.items()):
-            if length >= years and end >= anniversary:
+            if full_years >= years and end >= anniversary:
                 reached.append(years)
                 del pending[years]
         previous_end = end

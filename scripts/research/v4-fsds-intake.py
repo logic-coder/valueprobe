@@ -21,6 +21,7 @@ CFO_TAG = "NetCashProvidedByUsedInOperatingActivities"
 CFO_CONTINUING_TAG = "NetCashProvidedByUsedInOperatingActivitiesContinuingOperations"
 CAPEX_ALT_TAG = "PaymentsToAcquireProductiveAssets"
 RELEASE = "10990903244941e14a354db9882057f32968a2a7"
+TRANSITION_FORMS = {"10-QT", "10-KT"}
 
 
 def read_json(path):
@@ -242,19 +243,20 @@ def annual_filing_map(cache, check, supplemental=False, midcap=False):
         ciks = sorted({row["cik"] for row in covers["securities"] if row["status"] == "ordinary-listing-verified"})
     else:
         ciks = sorted({row["matches"][0]["cik"] for row in intake["rows"] if len(row["matches"]) == 1})
+    forms = ["10-K", "20-F", "40-F", *sorted(TRANSITION_FORMS)] if midcap else ["10-K", "20-F", "40-F"]
     with duckdb.connect() as connection:
         rows = connection.execute(
             """
             select try_cast(cik as bigint), period, adsh, form, accepted, filename
             from read_parquet(?, filename = true)
             where try_cast(cik as bigint) in (select unnest(?))
-              and form in ('10-K', '20-F', '40-F')
+              and form in (select unnest(?))
               and regexp_full_match(period, '[0-9]{8}')
               and try_cast(accepted as timestamp) is not null
             qualify row_number() over (partition by cik, period order by try_cast(accepted as timestamp), adsh, filename) = 1
             order by try_cast(cik as bigint), period
             """,
-            [[str(path) for path in quarter_paths], ciks],
+            [[str(path) for path in quarter_paths], ciks, forms],
         ).fetchall()
     grouped = {cik: [] for cik in ciks}
     for cik, period, accession, form, accepted, filename in rows:
@@ -264,10 +266,16 @@ def annual_filing_map(cache, check, supplemental=False, midcap=False):
             continue
         if datetime.fromisoformat(accepted).date() < period_end:
             continue
-        grouped[cik].append({
+        filing = {
             "periodEnd": period_end.isoformat(), "accession": accession, "form": form, "acceptedAsIndexed": accepted,
             "numericQuarter": Path(filename).stem.removeprefix("sub-"), "filingIndex": official_index(cik, accession),
-        })
+        }
+        if form in TRANSITION_FORMS and grouped[cik]:
+            previous = date.fromisoformat(grouped[cik][-1]["periodEnd"])
+            months = (period_end.year - previous.year) * 12 + period_end.month - previous.month
+            if months in (3, 6, 9, 12):
+                filing["cashDurationQuarters"] = months // 3
+        grouped[cik].append(filing)
     prior = set(registration["independence"]["priorIssuerCiks"])
     action_data = read_json(EVIDENCE / "select-sector-historical-company-actions.json")
     prior_related = {event["cik"] for event in action_data["events"] if event.get("successorCik") in prior}
@@ -278,16 +286,24 @@ def annual_filing_map(cache, check, supplemental=False, midcap=False):
     profiles = []
     outcome_quarters = set()
     for cik, filings in grouped.items():
-        earlier = [row for row in filings if datetime.fromisoformat(row["acceptedAsIndexed"]).date() < entry]
+        earlier = [row for row in filings if row["form"] not in TRANSITION_FORMS and datetime.fromisoformat(row["acceptedAsIndexed"]).date() < entry]
         later = [row for row in filings if date.fromisoformat(row["periodEnd"]) > entry]
         periods = [date.fromisoformat(row["periodEnd"]) for row in later]
         windows = {}
+        full_year_counts = []
+        for filing in later:
+            full_year_counts.append((full_year_counts[-1] if full_year_counts else 0) + int(filing["form"] not in TRANSITION_FORMS))
         for years in horizons:
-            boundary = next((index for index, period in enumerate(periods) if index + 1 >= years and period >= anniversaries[years]), None)
+            boundary = next((index for index, period in enumerate(periods) if full_year_counts[index] >= years and period >= anniversaries[years]), None)
             if boundary is None:
                 windows[years] = []
                 continue
-            regular = all(350 <= (right - left).days <= 380 for left, right in zip(periods[:boundary], periods[1:boundary + 1]))
+            prefix = later[:boundary + 1]
+            regular = all(row["form"] not in TRANSITION_FORMS or row.get("cashDurationQuarters") for row in prefix)
+            for index, (left, right) in enumerate(zip(periods[:boundary], periods[1:boundary + 1]), 1):
+                quarters = later[index].get("cashDurationQuarters")
+                elapsed = (right - left).days
+                regular = regular and (abs(elapsed - quarters * 91.3125) <= 15 if quarters else 350 <= elapsed <= 380)
             windows[years] = later[:boundary + 1] if regular else []
         window = windows[primary_horizon]
         decade = bool(window)
@@ -300,7 +316,8 @@ def annual_filing_map(cache, check, supplemental=False, midcap=False):
                          "entryAnnualFilings": earlier,
                          "entryAnnualFilingsInArchive": len(earlier),
                          "filingCoverageByHorizon": {str(years): bool(windows[years]) for years in horizons},
-                         "matureAnnualFilingPath": decade, "yearsOfPostEntryFilings": len(later), "outcomeFilings": covered_filings})
+                         "matureAnnualFilingPath": decade, "yearsOfPostEntryFilings": full_year_counts[-1] if full_year_counts else 0,
+                         "outcomeFilings": covered_filings})
     result = {
         "schemaVersion": 1, "role": "filing-inventory-only", "decisionAt": entry.isoformat(),
         "minimumOutcomeEnd": anniversaries[primary_horizon].isoformat(), "revision": RELEASE,
@@ -575,18 +592,23 @@ def archive_cash_scope(cache, check, supplemental=False, midcap=False):
                     results_by_cik.setdefault(target["cik"], []).append({**target, "status": "statement-source-missing"})
                 continue
             sources[quarter] = {"numSha256": file_hash(numeric), "preSha256": file_hash(presentation)}
-            lines = connection.execute(
-                """
-                select distinct p.adsh, p.report, p.tag, p.version, p.plabel, n.ddate, n.value
-                from read_parquet(?) p
-                left join read_parquet(?) n on p.adsh = n.adsh and p.tag = n.tag and p.version = n.version
-                   and n.qtrs = '4' and n.uom = 'USD'
-                   and coalesce(n.segments, '') = '' and coalesce(n.coreg, '') = ''
-                where p.stmt = 'CF' and p.adsh in (select unnest(?)) and coalesce(p.inpth, '0') = '0'
-                order by p.adsh, p.report, p.tag, p.version, p.plabel, n.ddate, n.value
-                """,
-                [str(presentation), str(numeric), sorted(targets)],
-            ).fetchall()
+            by_duration = {}
+            for adsh, target in targets.items():
+                by_duration.setdefault(target.get("cashDurationQuarters", 4), []).append(adsh)
+            lines = []
+            for duration, accessions in by_duration.items():
+                lines.extend(connection.execute(
+                    """
+                    select distinct p.adsh, p.report, p.tag, p.version, p.plabel, n.ddate, n.value
+                    from read_parquet(?) p
+                    left join read_parquet(?) n on p.adsh = n.adsh and p.tag = n.tag and p.version = n.version
+                       and n.qtrs = ? and n.uom = 'USD'
+                       and coalesce(n.segments, '') = '' and coalesce(n.coreg, '') = ''
+                    where p.stmt = 'CF' and p.adsh in (select unnest(?)) and coalesce(p.inpth, '0') = '0'
+                    order by p.adsh, p.report, p.tag, p.version, p.plabel, n.ddate, n.value
+                    """,
+                    [str(presentation), str(numeric), str(duration), sorted(accessions)],
+                ).fetchall())
             by_accession = {adsh: [] for adsh in targets}
             for adsh, report, tag, taxonomy, label, period, value in lines:
                 if period != targets[adsh]["periodEnd"].replace("-", ""):

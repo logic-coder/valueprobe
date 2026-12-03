@@ -84,14 +84,22 @@ def horizon_coverage(rows, decision_at):
         anniversary = decision_at.replace(year=decision_at.year + horizon)
         for filings in issuers.values():
             prefix = []
+            full_years = 0
             for filing in sorted(filings, key=lambda row: row["periodRounded"]):
                 if filing["status"] != "period-reconciled":
                     break
                 period = date.fromisoformat(filing["periodEnd"])
-                if period <= decision_at or (prefix and not 350 <= (period - prefix[-1][0]).days <= 380):
+                quarters = filing.get("cashDurationQuarters")
+                if period <= decision_at:
                     break
+                if prefix:
+                    elapsed = (period - prefix[-1][0]).days
+                    regular = abs(elapsed - quarters * 91.3125) <= 15 if quarters else 350 <= elapsed <= 380
+                    if not regular:
+                        break
                 prefix.append((period, filing["cashScopeStatus"]))
-                if len(prefix) >= horizon and period >= anniversary:
+                full_years += int(quarters is None)
+                if full_years >= horizon and period >= anniversary:
                     timing_paths += 1
                     cash_line_paths += int(all(status == "matched-reported-cash-lines" for _, status in prefix))
                     break
@@ -131,6 +139,7 @@ def main():
                 "accession": accession, "cik": row["cik"], "form": row["form"], "use": use,
                 "periodRounded": row["periodEnd"], "acceptedAsIndexed": row["acceptedAsIndexed"],
                 "filingIndex": row["filingIndex"],
+                **({"cashDurationQuarters": row["cashDurationQuarters"]} if "cashDurationQuarters" in row else {}),
                 **({"cashScopeStatus": row["status"]} if use == "outcome" else {}),
             }
     paths, hashes = archived_shards(cache, "submissions", "sec/submissions/filings", 92)
