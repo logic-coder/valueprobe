@@ -1,0 +1,6899 @@
+{
+  "schemaVersion": 1,
+  "role": "midcap-entry-replay-before-successor-and-cash-outcome-verification",
+  "decisionAt": "2013-01-30",
+  "baseline": "v3",
+  "candidate": {
+    "id": "v3ContinuationCap2",
+    "maxGrowthPct": 2
+  },
+  "rate": {
+    "asOf": "2013-01-25",
+    "publishedAt": "2013-01-28",
+    "yieldPct": 1.98,
+    "source": "https://www.federalreserve.gov/releases/h15/20130128/",
+    "decisionAt": "2013-01-30"
+  },
+  "inputSha256": {
+    "v4-continuation-preregistration-2013-midcap.json": "c459243e36f0848252add4ad20401eed2c020437a18749b5eac37e3d4458b917",
+    "midcap-400-quote-evidence-2013.json": "e50e43d451a00004035f9012ab088c84009da4bb99918cda3d07d86d95ca6656",
+    "midcap-400-covers-2013.json": "a3e3f95c6951da0e7cd785e0959a3216aab14e6b59b22928f396a72a2c7be391",
+    "select-sector-expanded-entry-replay-2015.json": "c3e246ae56fbfa0f2f4ae487d0cdabc0b556ea9baaaffc2470211199082245eb",
+    "select-sector-supplemental-entry-replay-2015.json": "570f713bcf5b02135b1a5638129fe373dc9f8f4622d74ac3588f02d7676fe625"
+  },
+  "factsPayloadSha256": "481bee3686455a7e010bcf5fe5b235df54af72fed720ccebf2262b130761eb19",
+  "counts": {
+    "issuerLeads": 368,
+    "listingVerified": 116,
+    "forecastsReplayed": 115,
+    "priceComparableEstimates": 101,
+    "v3Positive": 18,
+    "candidatePositive": 13,
+    "signalRemoved": 5,
+    "scoredIssuers": 0
+  },
+  "issuers": [
+    {
+      "cik": 706688,
+      "ticker": "AAN",
+      "sourceLine": 1078,
+      "entryEvidence": "entry-quote-evidence-ready",
+      "exchange": "NYSE",
+      "price": 29.63,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "SHORT_HISTORY",
+        "NO_WINDOW_ZERO_START",
+        "PRICE_MISSING",
+        "STALE_DATA",
+        "CLASSIFICATION_UNVERIFIED",
+        "BASE_HISTORY_SHORT"
+      ],
+      "forecast": {
+        "v3": 7.74,
+        "v3ContinuationCap2": 7.74,
+        "basis": "short-history",
+        "kernel": {
+          "model": "residual",
+          "base": 0.39,
+          "growthPct": 0,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": 9.9353,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": {
+        "v3": false,
+        "v3ContinuationCap2": false
+      }
+    },
+    {
+      "cik": 935036,
+      "ticker": "ACIW",
+      "sourceLine": 1079,
+      "entryEvidence": "entry-close-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "entry-close-unreconciled"
+    },
+    {
+      "cik": 1144215,
+      "ticker": "AYI",
+      "sourceLine": 1080,
+      "entryEvidence": "entry-quote-evidence-ready",
+      "exchange": "NYSE",
+      "price": 68.98,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "SHORT_HISTORY",
+        "NO_WINDOW_ZERO_START",
+        "PRICE_MISSING",
+        "STALE_DATA",
+        "CASH_DIVERGENCE"
+      ],
+      "forecast": {
+        "v3": 34.78,
+        "v3ContinuationCap2": 29.67,
+        "basis": "normalized",
+        "kernel": {
+          "model": "owner",
+          "base": 2.374,
+          "growthPct": 0,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": 1.1527,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": {
+        "v3": false,
+        "v3ContinuationCap2": false
+      }
+    },
+    {
+      "cik": 733269,
+      "ticker": "ACXM",
+      "sourceLine": 1081,
+      "entryEvidence": "entry-close-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "entry-close-unreconciled"
+    },
+    {
+      "cik": 926282,
+      "ticker": "ADTN",
+      "sourceLine": 1082,
+      "entryEvidence": "entry-close-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "entry-close-unreconciled"
+    },
+    {
+      "cik": 1158449,
+      "ticker": "AAP",
+      "sourceLine": 1083,
+      "entryEvidence": "entry-close-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "entry-close-unreconciled"
+    },
+    {
+      "cik": 1002225,
+      "ticker": "ADVS",
+      "sourceLine": 1084,
+      "entryEvidence": "entry-close-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "entry-close-unreconciled"
+    },
+    {
+      "cik": 868857,
+      "ticker": "ACM",
+      "sourceLine": 1085,
+      "entryEvidence": "entry-close-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "entry-close-unreconciled"
+    },
+    {
+      "cik": 1168213,
+      "ticker": null,
+      "sourceLine": 1086,
+      "entryEvidence": "issuer-symbol-unresolved",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "issuer-symbol-unresolved"
+    },
+    {
+      "cik": 880266,
+      "ticker": "AGCO",
+      "sourceLine": 1088,
+      "entryEvidence": "entry-close-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "entry-close-unreconciled"
+    },
+    {
+      "cik": 766421,
+      "ticker": "ALK",
+      "sourceLine": 1089,
+      "entryEvidence": "entry-close-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "entry-close-unreconciled"
+    },
+    {
+      "cik": 915913,
+      "ticker": "ALB",
+      "sourceLine": 1090,
+      "entryEvidence": "entry-close-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "entry-close-unreconciled"
+    },
+    {
+      "cik": 1035443,
+      "ticker": "ARE",
+      "sourceLine": 1092,
+      "entryEvidence": "entry-quote-evidence-ready",
+      "exchange": "NYSE",
+      "price": 73.21,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "SHORT_HISTORY",
+        "NO_WINDOW_ZERO_START",
+        "PRICE_MISSING",
+        "STALE_DATA",
+        "CLASSIFICATION_UNVERIFIED",
+        "NORMALIZED_EPS",
+        "CASH_PERIOD_LAG"
+      ],
+      "forecast": {
+        "v3": 44.93,
+        "v3ContinuationCap2": 44.93,
+        "basis": "normalized",
+        "kernel": {
+          "model": "residual",
+          "base": 2.179,
+          "growthPct": 0,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": 58.1401,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": {
+        "v3": false,
+        "v3ContinuationCap2": false
+      }
+    },
+    {
+      "cik": 775368,
+      "ticker": "Y",
+      "sourceLine": 1093,
+      "entryEvidence": "entry-close-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "entry-close-unreconciled"
+    },
+    {
+      "cik": 352541,
+      "ticker": "LNT",
+      "sourceLine": 1095,
+      "entryEvidence": "entry-close-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "entry-close-unreconciled"
+    },
+    {
+      "cik": 866121,
+      "ticker": "ATK",
+      "sourceLine": 1096,
+      "entryEvidence": "entry-close-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "entry-close-unreconciled"
+    },
+    {
+      "cik": 1124804,
+      "ticker": "MDRX",
+      "sourceLine": 1097,
+      "entryEvidence": "fund-quote-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "fund-quote-unreconciled"
+    },
+    {
+      "cik": 1514991,
+      "ticker": "AMCX",
+      "sourceLine": 1098,
+      "entryEvidence": "entry-close-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "entry-close-unreconciled"
+    },
+    {
+      "cik": 1283630,
+      "ticker": "ACC",
+      "sourceLine": 1099,
+      "entryEvidence": "entry-close-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "entry-close-unreconciled"
+    },
+    {
+      "cik": 919012,
+      "ticker": "AEO",
+      "sourceLine": 1100,
+      "entryEvidence": "entry-close-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "entry-close-unreconciled"
+    },
+    {
+      "cik": 1042046,
+      "ticker": "AFG",
+      "sourceLine": 1101,
+      "entryEvidence": "entry-quote-evidence-ready",
+      "exchange": null,
+      "price": 42.56,
+      "modelStatus": "exchange-or-share-class-review"
+    },
+    {
+      "cik": 1064863,
+      "ticker": "AGP",
+      "sourceLine": 1102,
+      "entryEvidence": "fund-quote-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "fund-quote-unreconciled"
+    },
+    {
+      "cik": 874214,
+      "ticker": "ANN",
+      "sourceLine": 1104,
+      "entryEvidence": "entry-close-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "entry-close-unreconciled"
+    },
+    {
+      "cik": 1013462,
+      "ticker": "ANSS",
+      "sourceLine": 1105,
+      "entryEvidence": "entry-quote-evidence-ready",
+      "exchange": "NASDAQ",
+      "price": 73.73,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "SHORT_HISTORY",
+        "NO_WINDOW_ZERO_START",
+        "PRICE_MISSING",
+        "STALE_DATA",
+        "CASH_PERIOD_LAG"
+      ],
+      "forecast": {
+        "v3": 24.01,
+        "v3ContinuationCap2": 20.48,
+        "basis": "normalized",
+        "kernel": {
+          "model": "owner",
+          "base": 1.639,
+          "growthPct": 0,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": 1.5435,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": {
+        "v3": false,
+        "v3ContinuationCap2": false
+      }
+    },
+    {
+      "cik": 1468516,
+      "ticker": "AOL",
+      "sourceLine": 1106,
+      "entryEvidence": "entry-close-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "entry-close-unreconciled"
+    },
+    {
+      "cik": 896622,
+      "ticker": "ATR",
+      "sourceLine": 1108,
+      "entryEvidence": "entry-quote-evidence-ready",
+      "exchange": "NYSE",
+      "price": 51.86,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "SHORT_HISTORY",
+        "NO_WINDOW_ZERO_START",
+        "PRICE_MISSING",
+        "STALE_DATA",
+        "CASH_PERIOD_LAG"
+      ],
+      "forecast": {
+        "v3": 34.87,
+        "v3ContinuationCap2": 29.75,
+        "basis": "normalized",
+        "kernel": {
+          "model": "owner",
+          "base": 2.38,
+          "growthPct": 0,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": 15.1934,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": {
+        "v3": false,
+        "v3ContinuationCap2": false
+      }
+    },
+    {
+      "cik": 78128,
+      "ticker": "WTR",
+      "sourceLine": 1109,
+      "entryEvidence": "entry-quote-evidence-ready",
+      "exchange": "NYSE",
+      "price": 27.27,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "SHORT_HISTORY",
+        "PRICE_MISSING",
+        "STALE_DATA",
+        "CASH_PERIOD_LAG"
+      ],
+      "forecast": {
+        "v3": 19.38,
+        "v3ContinuationCap2": 16.35,
+        "basis": "normalized",
+        "kernel": {
+          "model": "owner",
+          "base": 0.882,
+          "growthPct": 9.75,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": 8.8282,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": {
+        "v3": false,
+        "v3ContinuationCap2": false
+      }
+    },
+    {
+      "cik": 1037676,
+      "ticker": "ACI",
+      "sourceLine": 1110,
+      "entryEvidence": "entry-quote-evidence-ready",
+      "exchange": "NYSE",
+      "price": 7.03,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "SHORT_HISTORY",
+        "NO_WINDOW_ZERO_START",
+        "PRICE_MISSING",
+        "STALE_DATA",
+        "CASH_MIDPOINT"
+      ],
+      "forecast": {
+        "v3": 10.98,
+        "v3ContinuationCap2": 9.37,
+        "basis": "midpoint",
+        "kernel": {
+          "model": "owner",
+          "base": 0.7497,
+          "growthPct": 0,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": 15.4412,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": {
+        "v3": true,
+        "v3ContinuationCap2": true
+      }
+    },
+    {
+      "cik": 7536,
+      "ticker": "ARW",
+      "sourceLine": 1111,
+      "entryEvidence": "entry-close-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "entry-close-unreconciled"
+    },
+    {
+      "cik": 1498301,
+      "ticker": "ASNA",
+      "sourceLine": 1113,
+      "entryEvidence": "entry-quote-evidence-ready",
+      "exchange": "NASDAQ",
+      "price": 16.72,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "SHORT_HISTORY",
+        "NO_WINDOW_ZERO_START",
+        "PRICE_MISSING",
+        "STALE_DATA"
+      ],
+      "forecast": {
+        "v3": 13.92,
+        "v3ContinuationCap2": 11.87,
+        "basis": "normalized",
+        "kernel": {
+          "model": "owner",
+          "base": 0.95,
+          "growthPct": 0,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": 1.8444,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": {
+        "v3": false,
+        "v3ContinuationCap2": false
+      }
+    },
+    {
+      "cik": 1305014,
+      "ticker": "ASH",
+      "sourceLine": 1114,
+      "entryEvidence": "entry-quote-evidence-ready",
+      "exchange": "NYSE",
+      "price": 78.69,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "SHORT_HISTORY",
+        "PRICE_MISSING",
+        "STALE_DATA",
+        "NORMALIZED_EPS",
+        "REGIME_UNCERTAIN"
+      ],
+      "forecast": {
+        "v3": 22.56,
+        "v3ContinuationCap2": 19.25,
+        "basis": "normalized",
+        "kernel": {
+          "model": "owner",
+          "base": 1.54,
+          "growthPct": 0,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": -15.6125,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": {
+        "v3": false,
+        "v3ContinuationCap2": false
+      }
+    },
+    {
+      "cik": 1267395,
+      "ticker": "AHL",
+      "sourceLine": 1115,
+      "entryEvidence": "entry-quote-evidence-ready",
+      "exchange": null,
+      "price": 33.91,
+      "modelStatus": "historical-annual-cover-unavailable"
+    },
+    {
+      "cik": 7789,
+      "ticker": "ASBC",
+      "sourceLine": 1116,
+      "entryEvidence": "fund-quote-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "fund-quote-unreconciled"
+    },
+    {
+      "cik": 910322,
+      "ticker": "AF",
+      "sourceLine": 1117,
+      "entryEvidence": "entry-close-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "entry-close-unreconciled"
+    },
+    {
+      "cik": 872448,
+      "ticker": null,
+      "sourceLine": 1118,
+      "entryEvidence": "issuer-symbol-unresolved",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "issuer-symbol-unresolved"
+    },
+    {
+      "cik": 731802,
+      "ticker": "ATO",
+      "sourceLine": 1119,
+      "entryEvidence": "entry-quote-evidence-ready",
+      "exchange": "NYSE",
+      "price": 37.25,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "SHORT_HISTORY",
+        "NO_WINDOW_ZERO_START",
+        "PRICE_MISSING",
+        "STALE_DATA"
+      ],
+      "forecast": {
+        "v3": 33.34,
+        "v3ContinuationCap2": 28.45,
+        "basis": "normalized",
+        "kernel": {
+          "model": "owner",
+          "base": 2.276,
+          "growthPct": 0,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": 17.751,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": {
+        "v3": false,
+        "v3ContinuationCap2": false
+      }
+    },
+    {
+      "cik": 8411,
+      "ticker": "ATW",
+      "sourceLine": 1120,
+      "entryEvidence": "entry-close-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "entry-close-unreconciled"
+    },
+    {
+      "cik": 8858,
+      "ticker": "AVT",
+      "sourceLine": 1121,
+      "entryEvidence": "entry-close-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "entry-close-unreconciled"
+    },
+    {
+      "cik": 2491,
+      "ticker": "BYI",
+      "sourceLine": 1122,
+      "entryEvidence": "entry-close-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "entry-close-unreconciled"
+    },
+    {
+      "cik": 701853,
+      "ticker": "BXS",
+      "sourceLine": 1123,
+      "entryEvidence": "entry-quote-evidence-ready",
+      "exchange": "NYSE",
+      "price": 14.53,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "SHORT_HISTORY",
+        "NO_WINDOW_ZERO_START",
+        "PRICE_MISSING",
+        "STALE_DATA",
+        "NORMALIZED_EPS",
+        "CASH_PERIOD_LAG"
+      ],
+      "forecast": {
+        "v3": 9.75,
+        "v3ContinuationCap2": 9.75,
+        "basis": "normalized",
+        "kernel": {
+          "model": "residual",
+          "base": 0.604,
+          "growthPct": 0,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": 11.8743,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": {
+        "v3": false,
+        "v3ContinuationCap2": false
+      }
+    },
+    {
+      "cik": 46195,
+      "ticker": "BOH",
+      "sourceLine": 1124,
+      "entryEvidence": "entry-close-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "entry-close-unreconciled"
+    },
+    {
+      "cik": 890491,
+      "ticker": "BKS",
+      "sourceLine": 1125,
+      "entryEvidence": "entry-quote-evidence-ready",
+      "exchange": "NYSE",
+      "price": 13.37,
+      "modelStatus": "refused",
+      "reasons": [
+        "NO_EPS",
+        "NO_GROWTH"
+      ],
+      "warnings": [
+        "PRICE_MISSING",
+        "STALE_DATA"
+      ],
+      "forecast": {
+        "v3": null,
+        "v3ContinuationCap2": null,
+        "basis": null,
+        "kernel": {
+          "model": "owner",
+          "base": null,
+          "growthPct": null,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": -5.8615,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": null
+    },
+    {
+      "cik": 861361,
+      "ticker": "BEAV",
+      "sourceLine": 1126,
+      "entryEvidence": "fund-quote-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "fund-quote-unreconciled"
+    },
+    {
+      "cik": 1172139,
+      "ticker": "BBG",
+      "sourceLine": 1127,
+      "entryEvidence": "entry-close-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "entry-close-unreconciled"
+    },
+    {
+      "cik": 1289236,
+      "ticker": "BMR",
+      "sourceLine": 1128,
+      "entryEvidence": "entry-quote-evidence-ready",
+      "exchange": "NYSE",
+      "price": 20.26,
+      "modelStatus": "refused",
+      "reasons": [
+        "V4_RESEARCH_INPUT_MISSING"
+      ],
+      "warnings": [
+        "EDGAR: no fundamentals for BMR"
+      ],
+      "forecast": {
+        "v3": null,
+        "v3ContinuationCap2": null,
+        "basis": null,
+        "kernel": null
+      },
+      "signals": null
+    },
+    {
+      "cik": 12208,
+      "ticker": null,
+      "sourceLine": 1129,
+      "entryEvidence": "issuer-symbol-unresolved",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "issuer-symbol-unresolved"
+    },
+    {
+      "cik": 1130464,
+      "ticker": "BKH",
+      "sourceLine": 1130,
+      "entryEvidence": "entry-quote-evidence-ready",
+      "exchange": "NYSE",
+      "price": 40.57,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "SHORT_HISTORY",
+        "NO_WINDOW_ZERO_START",
+        "PRICE_MISSING",
+        "STALE_DATA",
+        "NORMALIZED_EPS"
+      ],
+      "forecast": {
+        "v3": 25.21,
+        "v3ContinuationCap2": 21.51,
+        "basis": "normalized",
+        "kernel": {
+          "model": "owner",
+          "base": 1.721,
+          "growthPct": 0,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": 21.2594,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": {
+        "v3": false,
+        "v3ContinuationCap2": false
+      }
+    },
+    {
+      "cik": 33769,
+      "ticker": null,
+      "sourceLine": 1131,
+      "entryEvidence": "issuer-symbol-unresolved",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "issuer-symbol-unresolved"
+    },
+    {
+      "cik": 1011174,
+      "ticker": "BRE",
+      "sourceLine": 1132,
+      "entryEvidence": "fund-quote-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "fund-quote-unreconciled"
+    },
+    {
+      "cik": 703351,
+      "ticker": "EAT",
+      "sourceLine": 1133,
+      "entryEvidence": "entry-quote-evidence-ready",
+      "exchange": null,
+      "price": 32.42,
+      "modelStatus": "exchange-or-share-class-review"
+    },
+    {
+      "cik": 78890,
+      "ticker": "BCO",
+      "sourceLine": 1134,
+      "entryEvidence": "entry-close-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "entry-close-unreconciled"
+    },
+    {
+      "cik": 1383312,
+      "ticker": "BR",
+      "sourceLine": 1135,
+      "entryEvidence": "entry-close-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "entry-close-unreconciled"
+    },
+    {
+      "cik": 79282,
+      "ticker": "BRO",
+      "sourceLine": 1136,
+      "entryEvidence": "entry-quote-evidence-ready",
+      "exchange": "NYSE",
+      "price": 27.35,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "SHORT_HISTORY",
+        "NO_WINDOW_ZERO_START",
+        "PRICE_MISSING",
+        "STALE_DATA",
+        "CASH_DIVERGENCE",
+        "CASH_PERIOD_LAG"
+      ],
+      "forecast": {
+        "v3": 16.42,
+        "v3ContinuationCap2": 14.01,
+        "basis": "normalized",
+        "kernel": {
+          "model": "owner",
+          "base": 1.121,
+          "growthPct": 0,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": -1.2526,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": {
+        "v3": false,
+        "v3ContinuationCap2": false
+      }
+    },
+    {
+      "cik": 16040,
+      "ticker": "CBT",
+      "sourceLine": 1137,
+      "entryEvidence": "entry-close-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "entry-close-unreconciled"
+    },
+    {
+      "cik": 813672,
+      "ticker": "CDNS",
+      "sourceLine": 1138,
+      "entryEvidence": "entry-close-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "entry-close-unreconciled"
+    },
+    {
+      "cik": 906345,
+      "ticker": "CPT",
+      "sourceLine": 1139,
+      "entryEvidence": "entry-close-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "entry-close-unreconciled"
+    },
+    {
+      "cik": 1009672,
+      "ticker": "CRR",
+      "sourceLine": 1143,
+      "entryEvidence": "entry-quote-evidence-ready",
+      "exchange": "NYSE",
+      "price": 75.03,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "SHORT_HISTORY",
+        "NO_WINDOW_ZERO_START",
+        "PRICE_MISSING",
+        "STALE_DATA",
+        "CASH_PERIOD_LAG"
+      ],
+      "forecast": {
+        "v3": 61.14,
+        "v3ContinuationCap2": 52.16,
+        "basis": "normalized",
+        "kernel": {
+          "model": "owner",
+          "base": 4.173,
+          "growthPct": 0,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": 26.8548,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": {
+        "v3": false,
+        "v3ContinuationCap2": false
+      }
+    },
+    {
+      "cik": 17843,
+      "ticker": "CRS",
+      "sourceLine": 1145,
+      "entryEvidence": "entry-close-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "entry-close-unreconciled"
+    },
+    {
+      "cik": 1060822,
+      "ticker": "CRI",
+      "sourceLine": 1146,
+      "entryEvidence": "entry-close-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "entry-close-unreconciled"
+    },
+    {
+      "cik": 861842,
+      "ticker": "CATY",
+      "sourceLine": 1147,
+      "entryEvidence": "entry-quote-evidence-ready",
+      "exchange": "NASDAQ",
+      "price": 19.46,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "SHORT_HISTORY",
+        "NO_WINDOW_ZERO_START",
+        "PRICE_MISSING",
+        "STALE_DATA",
+        "CLASSIFICATION_UNVERIFIED",
+        "NORMALIZED_EPS",
+        "CASH_PERIOD_LAG"
+      ],
+      "forecast": {
+        "v3": 10.51,
+        "v3ContinuationCap2": 10.51,
+        "basis": "normalized",
+        "kernel": {
+          "model": "residual",
+          "base": 0.245,
+          "growthPct": 0,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": 15.1028,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": {
+        "v3": false,
+        "v3ContinuationCap2": false
+      }
+    },
+    {
+      "cik": 1374310,
+      "ticker": null,
+      "sourceLine": 1148,
+      "entryEvidence": "issuer-symbol-unresolved",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "issuer-symbol-unresolved"
+    },
+    {
+      "cik": 1100682,
+      "ticker": "CRL",
+      "sourceLine": 1149,
+      "entryEvidence": "entry-close-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "entry-close-unreconciled"
+    },
+    {
+      "cik": 887596,
+      "ticker": "CAKE",
+      "sourceLine": 1150,
+      "entryEvidence": "entry-close-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "entry-close-unreconciled"
+    },
+    {
+      "cik": 897429,
+      "ticker": "CHS",
+      "sourceLine": 1151,
+      "entryEvidence": "entry-quote-evidence-ready",
+      "exchange": "NYSE",
+      "price": 17.65,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "SHORT_HISTORY",
+        "NO_WINDOW_ZERO_START",
+        "PRICE_MISSING",
+        "CASH_DIVERGENCE",
+        "NORMALIZED_EPS",
+        "CASH_PERIOD_LAG"
+      ],
+      "forecast": {
+        "v3": 8.6,
+        "v3ContinuationCap2": 7.34,
+        "basis": "normalized",
+        "kernel": {
+          "model": "owner",
+          "base": 0.587,
+          "growthPct": 0,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": 3.7499,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": {
+        "v3": false,
+        "v3ContinuationCap2": false
+      }
+    },
+    {
+      "cik": 313927,
+      "ticker": "CHD",
+      "sourceLine": 1152,
+      "entryEvidence": "entry-quote-evidence-ready",
+      "exchange": "NYSE",
+      "price": 57.72,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "SHORT_HISTORY",
+        "NO_WINDOW_ZERO_START",
+        "PRICE_MISSING",
+        "STALE_DATA",
+        "CASH_DIVERGENCE",
+        "CASH_PERIOD_LAG"
+      ],
+      "forecast": {
+        "v3": 27.66,
+        "v3ContinuationCap2": 23.6,
+        "basis": "normalized",
+        "kernel": {
+          "model": "owner",
+          "base": 1.888,
+          "growthPct": 0,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": 1.8402,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": {
+        "v3": false,
+        "v3ContinuationCap2": false
+      }
+    },
+    {
+      "cik": 936395,
+      "ticker": "CIEN",
+      "sourceLine": 1153,
+      "entryEvidence": "fund-quote-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "fund-quote-unreconciled"
+    },
+    {
+      "cik": 1385280,
+      "ticker": "CNK",
+      "sourceLine": 1155,
+      "entryEvidence": "entry-quote-evidence-ready",
+      "exchange": "NYSE",
+      "price": 28.1,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "SHORT_HISTORY",
+        "NO_WINDOW_ZERO_START",
+        "PRICE_MISSING",
+        "STALE_DATA",
+        "CASH_PERIOD_LAG"
+      ],
+      "forecast": {
+        "v3": 16.77,
+        "v3ContinuationCap2": 14.31,
+        "basis": "normalized",
+        "kernel": {
+          "model": "owner",
+          "base": 1.145,
+          "growthPct": 0,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": -4.0972,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": {
+        "v3": false,
+        "v3ContinuationCap2": false
+      }
+    },
+    {
+      "cik": 201461,
+      "ticker": "CYN",
+      "sourceLine": 1156,
+      "entryEvidence": "entry-quote-evidence-ready",
+      "exchange": "NYSE",
+      "price": 54.1,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "SHORT_HISTORY",
+        "NO_WINDOW_ZERO_START",
+        "PRICE_MISSING",
+        "STALE_DATA",
+        "NORMALIZED_EPS",
+        "CASH_PERIOD_LAG"
+      ],
+      "forecast": {
+        "v3": 27.9,
+        "v3ContinuationCap2": 27.9,
+        "basis": "normalized",
+        "kernel": {
+          "model": "residual",
+          "base": 2.303,
+          "growthPct": 0,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": 30.693,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": {
+        "v3": false,
+        "v3ContinuationCap2": false
+      }
+    },
+    {
+      "cik": 20740,
+      "ticker": "CLC",
+      "sourceLine": 1157,
+      "entryEvidence": "entry-quote-evidence-ready",
+      "exchange": "NYSE",
+      "price": 50.24,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "SHORT_HISTORY",
+        "PRICE_MISSING",
+        "PERSISTENT_STEP_BASE"
+      ],
+      "forecast": {
+        "v3": 45.36,
+        "v3ContinuationCap2": 38.4,
+        "basis": "persistent-step",
+        "kernel": {
+          "model": "owner",
+          "base": 2.33,
+          "growthPct": 6.8,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": 11.0889,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": {
+        "v3": false,
+        "v3ContinuationCap2": false
+      }
+    },
+    {
+      "cik": 822818,
+      "ticker": "CLH",
+      "sourceLine": 1158,
+      "entryEvidence": "entry-quote-evidence-ready",
+      "exchange": "NYSE",
+      "price": 56.49,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "SHORT_HISTORY",
+        "NO_WINDOW_ZERO_START",
+        "PRICE_MISSING",
+        "STALE_DATA",
+        "CASH_MIDPOINT",
+        "CASH_PERIOD_LAG"
+      ],
+      "forecast": {
+        "v3": 23.55,
+        "v3ContinuationCap2": 20.09,
+        "basis": "midpoint",
+        "kernel": {
+          "model": "owner",
+          "base": 1.60745,
+          "growthPct": 0,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": 11.9824,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": {
+        "v3": false,
+        "v3ContinuationCap2": false
+      }
+    },
+    {
+      "cik": 1089819,
+      "ticker": "CNL",
+      "sourceLine": 1159,
+      "entryEvidence": "entry-quote-evidence-ready",
+      "exchange": "NYSE",
+      "price": 42.55,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "SHORT_HISTORY",
+        "NO_WINDOW_ZERO_START",
+        "PRICE_MISSING",
+        "STALE_DATA"
+      ],
+      "forecast": {
+        "v3": 48.4,
+        "v3ContinuationCap2": 41.29,
+        "basis": "normalized",
+        "kernel": {
+          "model": "owner",
+          "base": 3.3033,
+          "growthPct": 0,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": 21.144,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": {
+        "v3": true,
+        "v3ContinuationCap2": false
+      }
+    },
+    {
+      "cik": 1060232,
+      "ticker": null,
+      "sourceLine": 1160,
+      "entryEvidence": "issuer-symbol-unresolved",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "issuer-symbol-unresolved"
+    },
+    {
+      "cik": 22356,
+      "ticker": "CBSH",
+      "sourceLine": 1161,
+      "entryEvidence": "entry-quote-evidence-ready",
+      "exchange": "NASDAQ",
+      "price": 37.45,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "SHORT_HISTORY",
+        "NO_WINDOW_ZERO_START",
+        "PRICE_MISSING",
+        "STALE_DATA",
+        "CLASSIFICATION_UNVERIFIED"
+      ],
+      "forecast": {
+        "v3": 23.75,
+        "v3ContinuationCap2": 23.75,
+        "basis": "normalized",
+        "kernel": {
+          "model": "residual",
+          "base": 2.446,
+          "growthPct": 0,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": 23.3337,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": {
+        "v3": false,
+        "v3ContinuationCap2": false
+      }
+    },
+    {
+      "cik": 22444,
+      "ticker": "CMC",
+      "sourceLine": 1162,
+      "entryEvidence": "entry-quote-evidence-ready",
+      "exchange": "NYSE",
+      "price": 16.61,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "SHORT_HISTORY",
+        "GROWTH_ABOVE_RETENTION",
+        "PRICE_MISSING",
+        "NORMALIZED_EPS"
+      ],
+      "forecast": {
+        "v3": 2.85,
+        "v3ContinuationCap2": 2.43,
+        "basis": "median-fallback",
+        "kernel": {
+          "model": "owner",
+          "base": 0.18,
+          "growthPct": 1.8368,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": 9.7995,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": {
+        "v3": false,
+        "v3ContinuationCap2": false
+      }
+    },
+    {
+      "cik": 1108109,
+      "ticker": "CYH",
+      "sourceLine": 1163,
+      "entryEvidence": "entry-close-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "entry-close-unreconciled"
+    },
+    {
+      "cik": 1227654,
+      "ticker": "CMP",
+      "sourceLine": 1164,
+      "entryEvidence": "entry-close-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "entry-close-unreconciled"
+    },
+    {
+      "cik": 859014,
+      "ticker": null,
+      "sourceLine": 1165,
+      "entryEvidence": "issuer-symbol-unresolved",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "issuer-symbol-unresolved"
+    },
+    {
+      "cik": 1066026,
+      "ticker": "CNQR",
+      "sourceLine": 1166,
+      "entryEvidence": "entry-close-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "entry-close-unreconciled"
+    },
+    {
+      "cik": 1062047,
+      "ticker": "CVG",
+      "sourceLine": 1167,
+      "entryEvidence": "entry-quote-evidence-ready",
+      "exchange": "NYSE",
+      "price": 16.84,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "SHORT_HISTORY",
+        "NO_WINDOW_ZERO_START",
+        "PRICE_MISSING",
+        "STALE_DATA",
+        "CASH_DIVERGENCE",
+        "NORMALIZED_EPS",
+        "CASH_PERIOD_LAG"
+      ],
+      "forecast": {
+        "v3": 11.15,
+        "v3ContinuationCap2": 9.51,
+        "basis": "normalized",
+        "kernel": {
+          "model": "owner",
+          "base": 0.761,
+          "growthPct": 0,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": 4.5801,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": {
+        "v3": false,
+        "v3ContinuationCap2": false
+      }
+    },
+    {
+      "cik": 23675,
+      "ticker": "CNW",
+      "sourceLine": 1168,
+      "entryEvidence": "entry-close-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "entry-close-unreconciled"
+    },
+    {
+      "cik": 900075,
+      "ticker": "CPRT",
+      "sourceLine": 1170,
+      "entryEvidence": "entry-quote-evidence-ready",
+      "exchange": "NASDAQ",
+      "price": 33.83,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "SHORT_HISTORY",
+        "NO_WINDOW_ZERO_START",
+        "PRICE_MISSING",
+        "STALE_DATA"
+      ],
+      "forecast": {
+        "v3": 17.63,
+        "v3ContinuationCap2": 15.04,
+        "basis": "normalized",
+        "kernel": {
+          "model": "owner",
+          "base": 1.2033,
+          "growthPct": 0,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": 2.714,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": {
+        "v3": false,
+        "v3ContinuationCap2": false
+      }
+    },
+    {
+      "cik": 36047,
+      "ticker": "CLGX",
+      "sourceLine": 1171,
+      "entryEvidence": "entry-close-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "entry-close-unreconciled"
+    },
+    {
+      "cik": 1066104,
+      "ticker": "EXBD",
+      "sourceLine": 1172,
+      "entryEvidence": "fund-quote-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "fund-quote-unreconciled"
+    },
+    {
+      "cik": 1070985,
+      "ticker": "CXW",
+      "sourceLine": 1174,
+      "entryEvidence": "entry-close-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "entry-close-unreconciled"
+    },
+    {
+      "cik": 1023131,
+      "ticker": "CVD",
+      "sourceLine": 1175,
+      "entryEvidence": "entry-close-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "entry-close-unreconciled"
+    },
+    {
+      "cik": 25445,
+      "ticker": "CR",
+      "sourceLine": 1176,
+      "entryEvidence": "entry-close-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "entry-close-unreconciled"
+    },
+    {
+      "cik": 895419,
+      "ticker": "CREE",
+      "sourceLine": 1177,
+      "entryEvidence": "fund-quote-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "fund-quote-unreconciled"
+    },
+    {
+      "cik": 39263,
+      "ticker": "CFR",
+      "sourceLine": 1178,
+      "entryEvidence": "entry-quote-evidence-ready",
+      "exchange": "NYSE",
+      "price": 59.24,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "SHORT_HISTORY",
+        "NO_WINDOW_ZERO_START",
+        "PRICE_MISSING",
+        "STALE_DATA",
+        "CLASSIFICATION_UNVERIFIED",
+        "CASH_PERIOD_LAG"
+      ],
+      "forecast": {
+        "v3": 30.49,
+        "v3ContinuationCap2": 30.49,
+        "basis": "normalized",
+        "kernel": {
+          "model": "residual",
+          "base": 3.398,
+          "growthPct": 0,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": 28.4746,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": {
+        "v3": false,
+        "v3ContinuationCap2": false
+      }
+    },
+    {
+      "cik": 791915,
+      "ticker": "CY",
+      "sourceLine": 1179,
+      "entryEvidence": "fund-quote-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "fund-quote-unreconciled"
+    },
+    {
+      "cik": 912513,
+      "ticker": "CYT",
+      "sourceLine": 1180,
+      "entryEvidence": "entry-close-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "entry-close-unreconciled"
+    },
+    {
+      "cik": 910521,
+      "ticker": "DECK",
+      "sourceLine": 1181,
+      "entryEvidence": "entry-quote-evidence-ready",
+      "exchange": "NASDAQ",
+      "price": 39.42,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "SHORT_HISTORY",
+        "NO_WINDOW_ZERO_START",
+        "PRICE_MISSING",
+        "STALE_DATA",
+        "CASH_DIVERGENCE",
+        "CASH_PERIOD_LAG"
+      ],
+      "forecast": {
+        "v3": 58.84,
+        "v3ContinuationCap2": 50.19,
+        "basis": "normalized",
+        "kernel": {
+          "model": "owner",
+          "base": 4.016,
+          "growthPct": 0,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": 15.9668,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": {
+        "v3": true,
+        "v3ContinuationCap2": true
+      }
+    },
+    {
+      "cik": 27996,
+      "ticker": "DLX",
+      "sourceLine": 1182,
+      "entryEvidence": "entry-quote-evidence-ready",
+      "exchange": "NYSE",
+      "price": 36.68,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "SHORT_HISTORY",
+        "NO_WINDOW_ZERO_START",
+        "PRICE_MISSING",
+        "STALE_DATA",
+        "CASH_PERIOD_LAG"
+      ],
+      "forecast": {
+        "v3": 37.99,
+        "v3ContinuationCap2": 32.41,
+        "basis": "normalized",
+        "kernel": {
+          "model": "owner",
+          "base": 2.593,
+          "growthPct": 0,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": -12.2853,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": {
+        "v3": true,
+        "v3ContinuationCap2": false
+      }
+    },
+    {
+      "cik": 730464,
+      "ticker": "DV",
+      "sourceLine": 1183,
+      "entryEvidence": "entry-close-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "entry-close-unreconciled"
+    },
+    {
+      "cik": 1089063,
+      "ticker": "DKS",
+      "sourceLine": 1184,
+      "entryEvidence": "entry-close-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "entry-close-unreconciled"
+    },
+    {
+      "cik": 28823,
+      "ticker": "DBD",
+      "sourceLine": 1185,
+      "entryEvidence": "entry-close-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "entry-close-unreconciled"
+    },
+    {
+      "cik": 1381531,
+      "ticker": "UFS",
+      "sourceLine": 1186,
+      "entryEvidence": "entry-quote-evidence-ready",
+      "exchange": "NYSE",
+      "price": 82.66,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "SHORT_HISTORY",
+        "NO_WINDOW_ZERO_START",
+        "PRICE_MISSING",
+        "STALE_DATA",
+        "CASH_MIDPOINT",
+        "NORMALIZED_EPS",
+        "CASH_PERIOD_LAG"
+      ],
+      "forecast": {
+        "v3": 192.79,
+        "v3ContinuationCap2": 164.46,
+        "basis": "midpoint",
+        "kernel": {
+          "model": "owner",
+          "base": 13.159049999999999,
+          "growthPct": 0,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": 68.8557,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": {
+        "v3": true,
+        "v3ContinuationCap2": true
+      }
+    },
+    {
+      "cik": 29644,
+      "ticker": "DCI",
+      "sourceLine": 1187,
+      "entryEvidence": "entry-quote-evidence-ready",
+      "exchange": "NYSE",
+      "price": 37.85,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "SHORT_HISTORY",
+        "NO_WINDOW_ZERO_START",
+        "PRICE_MISSING",
+        "STALE_DATA"
+      ],
+      "forecast": {
+        "v3": 20.72,
+        "v3ContinuationCap2": 17.68,
+        "basis": "normalized",
+        "kernel": {
+          "model": "owner",
+          "base": 1.4145,
+          "growthPct": 0,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": 4.5826,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": {
+        "v3": false,
+        "v3ContinuationCap2": false
+      }
+    },
+    {
+      "cik": 1297401,
+      "ticker": "DWA",
+      "sourceLine": 1188,
+      "entryEvidence": "entry-quote-evidence-ready",
+      "exchange": null,
+      "price": 17.44,
+      "modelStatus": "exchange-or-share-class-review"
+    },
+    {
+      "cik": 1316656,
+      "ticker": null,
+      "sourceLine": 1189,
+      "entryEvidence": "issuer-symbol-unresolved",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "issuer-symbol-unresolved"
+    },
+    {
+      "cik": 1042893,
+      "ticker": "DRQ",
+      "sourceLine": 1190,
+      "entryEvidence": "entry-close-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "entry-close-unreconciled"
+    },
+    {
+      "cik": 714603,
+      "ticker": "DST",
+      "sourceLine": 1191,
+      "entryEvidence": "entry-quote-evidence-ready",
+      "exchange": "NYSE",
+      "price": 64.53,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "SHORT_HISTORY",
+        "NO_WINDOW_ZERO_START",
+        "PRICE_MISSING",
+        "STALE_DATA",
+        "NORMALIZED_EPS",
+        "CASH_PERIOD_LAG"
+      ],
+      "forecast": {
+        "v3": 73.08,
+        "v3ContinuationCap2": 62.34,
+        "basis": "normalized",
+        "kernel": {
+          "model": "owner",
+          "base": 4.988,
+          "growthPct": 0,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": 3.8812,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": {
+        "v3": true,
+        "v3ContinuationCap2": false
+      }
+    },
+    {
+      "cik": 783280,
+      "ticker": "DRE",
+      "sourceLine": 1192,
+      "entryEvidence": "entry-quote-evidence-ready",
+      "exchange": null,
+      "price": 15.13,
+      "modelStatus": "registration-table-unverified"
+    },
+    {
+      "cik": 1069157,
+      "ticker": "EWBC",
+      "sourceLine": 1193,
+      "entryEvidence": "entry-quote-evidence-ready",
+      "exchange": "NASDAQ",
+      "price": 23.39,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "SHORT_HISTORY",
+        "NO_WINDOW_ZERO_START",
+        "PRICE_MISSING",
+        "STALE_DATA",
+        "CLASSIFICATION_UNVERIFIED",
+        "NORMALIZED_EPS"
+      ],
+      "forecast": {
+        "v3": 12.3,
+        "v3ContinuationCap2": 12.3,
+        "basis": "normalized",
+        "kernel": {
+          "model": "residual",
+          "base": 1.1317,
+          "growthPct": 0,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": 12.8647,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": {
+        "v3": false,
+        "v3ContinuationCap2": false
+      }
+    },
+    {
+      "cik": 350797,
+      "ticker": "EV",
+      "sourceLine": 1194,
+      "entryEvidence": "entry-quote-evidence-ready",
+      "exchange": "NYSE",
+      "price": 36.11,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "SHORT_HISTORY",
+        "PRICE_MISSING",
+        "PERSISTENT_STEP_BASE"
+      ],
+      "forecast": {
+        "v3": 27.08,
+        "v3ContinuationCap2": 23.04,
+        "basis": "persistent-step",
+        "kernel": {
+          "model": "owner",
+          "base": 1.6767,
+          "growthPct": 2.31,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": 3.4589,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": {
+        "v3": false,
+        "v3ContinuationCap2": false
+      }
+    },
+    {
+      "cik": 1100962,
+      "ticker": "ENDP",
+      "sourceLine": 1195,
+      "entryEvidence": "entry-quote-evidence-ready",
+      "exchange": "NASDAQ",
+      "price": 31.66,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "SHORT_HISTORY",
+        "NO_WINDOW_ZERO_START",
+        "PRICE_MISSING",
+        "STALE_DATA",
+        "CASH_MIDPOINT",
+        "NORMALIZED_EPS",
+        "CASH_PERIOD_LAG"
+      ],
+      "forecast": {
+        "v3": 41.15,
+        "v3ContinuationCap2": 35.1,
+        "basis": "midpoint",
+        "kernel": {
+          "model": "owner",
+          "base": 2.8087,
+          "growthPct": 0,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": -24.9433,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": {
+        "v3": true,
+        "v3ContinuationCap2": true
+      }
+    },
+    {
+      "cik": 277595,
+      "ticker": "EGN",
+      "sourceLine": 1196,
+      "entryEvidence": "entry-close-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "entry-close-unreconciled"
+    },
+    {
+      "cik": 1096752,
+      "ticker": "ENR",
+      "sourceLine": 1197,
+      "entryEvidence": "entry-close-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "entry-close-unreconciled"
+    },
+    {
+      "cik": 1101239,
+      "ticker": "EQIX",
+      "sourceLine": 1198,
+      "entryEvidence": "entry-close-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "entry-close-unreconciled"
+    },
+    {
+      "cik": 1042810,
+      "ticker": "EQY",
+      "sourceLine": 1199,
+      "entryEvidence": "entry-quote-evidence-ready",
+      "exchange": "NYSE",
+      "price": 22.45,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "SHORT_HISTORY",
+        "NO_WINDOW_ZERO_START",
+        "PRICE_MISSING",
+        "STALE_DATA",
+        "NORMALIZED_EPS"
+      ],
+      "forecast": {
+        "v3": 5.84,
+        "v3ContinuationCap2": 4.98,
+        "basis": "normalized",
+        "kernel": {
+          "model": "owner",
+          "base": 0.3983,
+          "growthPct": 0,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": 13.8264,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": {
+        "v3": false,
+        "v3ContinuationCap2": false
+      }
+    },
+    {
+      "cik": 33619,
+      "ticker": "ESL",
+      "sourceLine": 1201,
+      "entryEvidence": "entry-close-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "entry-close-unreconciled"
+    },
+    {
+      "cik": 1095073,
+      "ticker": "RE",
+      "sourceLine": 1228,
+      "entryEvidence": "entry-quote-evidence-ready",
+      "exchange": "NYSE",
+      "price": 115.45,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "SHORT_HISTORY",
+        "NO_WINDOW_ZERO_START",
+        "PRICE_MISSING",
+        "STALE_DATA",
+        "NORMALIZED_EPS",
+        "CASH_PERIOD_LAG"
+      ],
+      "forecast": {
+        "v3": 90.66,
+        "v3ContinuationCap2": 90.66,
+        "basis": "normalized",
+        "kernel": {
+          "model": "residual",
+          "base": 5.228,
+          "growthPct": 0,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": 112.608,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": {
+        "v3": false,
+        "v3ContinuationCap2": false
+      }
+    },
+    {
+      "cik": 1524471,
+      "ticker": "XLS",
+      "sourceLine": 1229,
+      "entryEvidence": "entry-quote-evidence-ready",
+      "exchange": "NYSE",
+      "price": 11.17,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "SHORT_HISTORY",
+        "NO_WINDOW_ZERO_START",
+        "PRICE_MISSING",
+        "STALE_DATA",
+        "NORMALIZED_EPS"
+      ],
+      "forecast": {
+        "v3": 34.28,
+        "v3ContinuationCap2": 29.25,
+        "basis": "normalized",
+        "kernel": {
+          "model": "owner",
+          "base": 2.34,
+          "growthPct": 0,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": -7.8843,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": {
+        "v3": true,
+        "v3ContinuationCap2": true
+      }
+    },
+    {
+      "cik": 1013237,
+      "ticker": "FDS",
+      "sourceLine": 1230,
+      "entryEvidence": "entry-close-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "entry-close-unreconciled"
+    },
+    {
+      "cik": 814547,
+      "ticker": "FICO",
+      "sourceLine": 1231,
+      "entryEvidence": "entry-quote-evidence-ready",
+      "exchange": "NYSE",
+      "price": 44.44,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "SHORT_HISTORY",
+        "PRICE_MISSING",
+        "STALE_DATA",
+        "PERSISTENT_STEP_BASE"
+      ],
+      "forecast": {
+        "v3": 48.09,
+        "v3ContinuationCap2": 40.54,
+        "basis": "persistent-step",
+        "kernel": {
+          "model": "owner",
+          "base": 2.1083,
+          "growthPct": 10.67,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": -9.3003,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": {
+        "v3": true,
+        "v3ContinuationCap2": false
+      }
+    },
+    {
+      "cik": 1036960,
+      "ticker": "FCS",
+      "sourceLine": 1232,
+      "entryEvidence": "entry-quote-evidence-ready",
+      "exchange": "NYSE",
+      "price": 14.88,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "SHORT_HISTORY",
+        "NO_WINDOW_ZERO_START",
+        "PRICE_MISSING",
+        "STALE_DATA",
+        "CASH_MIDPOINT",
+        "NORMALIZED_EPS"
+      ],
+      "forecast": {
+        "v3": 11.82,
+        "v3ContinuationCap2": 10.08,
+        "basis": "midpoint",
+        "kernel": {
+          "model": "owner",
+          "base": 0.8069,
+          "growthPct": 0,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": 8.3461,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": {
+        "v3": false,
+        "v3ContinuationCap2": false
+      }
+    },
+    {
+      "cik": 34903,
+      "ticker": null,
+      "sourceLine": 1233,
+      "entryEvidence": "issuer-symbol-unresolved",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "issuer-symbol-unresolved"
+    },
+    {
+      "cik": 1331875,
+      "ticker": "FNF",
+      "sourceLine": 1235,
+      "entryEvidence": "entry-close-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "entry-close-unreconciled"
+    },
+    {
+      "cik": 1472787,
+      "ticker": "FAF",
+      "sourceLine": 1236,
+      "entryEvidence": "entry-quote-evidence-ready",
+      "exchange": null,
+      "price": 23.49,
+      "modelStatus": "exchange-or-share-class-review"
+    },
+    {
+      "cik": 1051741,
+      "ticker": "FNFG",
+      "sourceLine": 1237,
+      "entryEvidence": "fund-quote-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "fund-quote-unreconciled"
+    },
+    {
+      "cik": 354869,
+      "ticker": "FMER",
+      "sourceLine": 1238,
+      "entryEvidence": "fund-quote-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "fund-quote-unreconciled"
+    },
+    {
+      "cik": 1128928,
+      "ticker": "FLO",
+      "sourceLine": 1239,
+      "entryEvidence": "entry-close-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "entry-close-unreconciled"
+    },
+    {
+      "cik": 850209,
+      "ticker": "FL",
+      "sourceLine": 1240,
+      "entryEvidence": "entry-quote-evidence-ready",
+      "exchange": "NYSE",
+      "price": 34.41,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "SHORT_HISTORY",
+        "NO_WINDOW_ZERO_START",
+        "PRICE_MISSING",
+        "NORMALIZED_EPS",
+        "CASH_PERIOD_LAG"
+      ],
+      "forecast": {
+        "v3": 15.37,
+        "v3ContinuationCap2": 13.11,
+        "basis": "normalized",
+        "kernel": {
+          "model": "owner",
+          "base": 1.049,
+          "growthPct": 0,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": 12.3834,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": {
+        "v3": false,
+        "v3ContinuationCap2": false
+      }
+    },
+    {
+      "cik": 38079,
+      "ticker": "FST",
+      "sourceLine": 1241,
+      "entryEvidence": "entry-close-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "entry-close-unreconciled"
+    },
+    {
+      "cik": 1519751,
+      "ticker": "FBHS",
+      "sourceLine": 1242,
+      "entryEvidence": "entry-close-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "entry-close-unreconciled"
+    },
+    {
+      "cik": 887936,
+      "ticker": "FCN",
+      "sourceLine": 1243,
+      "entryEvidence": "entry-close-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "entry-close-unreconciled"
+    },
+    {
+      "cik": 700564,
+      "ticker": "FULT",
+      "sourceLine": 1244,
+      "entryEvidence": "fund-quote-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "fund-quote-unreconciled"
+    },
+    {
+      "cik": 916459,
+      "ticker": "GDI",
+      "sourceLine": 1245,
+      "entryEvidence": "fund-quote-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "fund-quote-unreconciled"
+    },
+    {
+      "cik": 749251,
+      "ticker": "IT",
+      "sourceLine": 1246,
+      "entryEvidence": "entry-quote-evidence-ready",
+      "exchange": "NYSE",
+      "price": 51.71,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "SHORT_HISTORY",
+        "NO_WINDOW_ZERO_START",
+        "PRICE_MISSING",
+        "STALE_DATA",
+        "NORMALIZED_EPS",
+        "CASH_PERIOD_LAG"
+      ],
+      "forecast": {
+        "v3": 16.39,
+        "v3ContinuationCap2": 13.99,
+        "basis": "normalized",
+        "kernel": {
+          "model": "owner",
+          "base": 1.119,
+          "growthPct": 0,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": -3.3772,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": {
+        "v3": false,
+        "v3ContinuationCap2": false
+      }
+    },
+    {
+      "cik": 40211,
+      "ticker": "GMT",
+      "sourceLine": 1247,
+      "entryEvidence": "entry-close-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "entry-close-unreconciled"
+    },
+    {
+      "cik": 886035,
+      "ticker": "BGC",
+      "sourceLine": 1248,
+      "entryEvidence": "entry-quote-evidence-ready",
+      "exchange": "NYSE",
+      "price": 33.42,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "SHORT_HISTORY",
+        "NO_WINDOW_ZERO_START",
+        "PRICE_MISSING",
+        "STALE_DATA",
+        "NORMALIZED_EPS",
+        "CASH_PERIOD_LAG"
+      ],
+      "forecast": {
+        "v3": 22.9,
+        "v3ContinuationCap2": 19.53,
+        "basis": "normalized",
+        "kernel": {
+          "model": "owner",
+          "base": 1.563,
+          "growthPct": 0,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": 21.702,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": {
+        "v3": false,
+        "v3ContinuationCap2": false
+      }
+    },
+    {
+      "cik": 355811,
+      "ticker": "GNTX",
+      "sourceLine": 1249,
+      "entryEvidence": "fund-quote-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "fund-quote-unreconciled"
+    },
+    {
+      "cik": 42888,
+      "ticker": "GGG",
+      "sourceLine": 1251,
+      "entryEvidence": "entry-close-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "entry-close-unreconciled"
+    },
+    {
+      "cik": 861459,
+      "ticker": "GVA",
+      "sourceLine": 1252,
+      "entryEvidence": "entry-close-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "entry-close-unreconciled"
+    },
+    {
+      "cik": 1143068,
+      "ticker": "GXP",
+      "sourceLine": 1253,
+      "entryEvidence": "entry-quote-evidence-ready",
+      "exchange": "NYSE",
+      "price": 21.13,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "SHORT_HISTORY",
+        "NO_WINDOW_ZERO_START",
+        "PRICE_MISSING",
+        "STALE_DATA"
+      ],
+      "forecast": {
+        "v3": 19.41,
+        "v3ContinuationCap2": 16.56,
+        "basis": "normalized",
+        "kernel": {
+          "model": "owner",
+          "base": 1.325,
+          "growthPct": 0,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": null,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": {
+        "v3": false,
+        "v3ContinuationCap2": false
+      }
+    },
+    {
+      "cik": 1282977,
+      "ticker": "GHL",
+      "sourceLine": 1255,
+      "entryEvidence": "entry-quote-evidence-ready",
+      "exchange": "NYSE",
+      "price": 58.84,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "SHORT_HISTORY",
+        "NO_WINDOW_ZERO_START",
+        "PRICE_MISSING",
+        "STALE_DATA",
+        "CASH_PERIOD_LAG"
+      ],
+      "forecast": {
+        "v3": 22.91,
+        "v3ContinuationCap2": 19.55,
+        "basis": "normalized",
+        "kernel": {
+          "model": "owner",
+          "base": 1.564,
+          "growthPct": 0,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": 5.9897,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": {
+        "v3": false,
+        "v3ContinuationCap2": false
+      }
+    },
+    {
+      "cik": 43920,
+      "ticker": null,
+      "sourceLine": 1256,
+      "entryEvidence": "issuer-symbol-unresolved",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "issuer-symbol-unresolved"
+    },
+    {
+      "cik": 912463,
+      "ticker": "GES",
+      "sourceLine": 1257,
+      "entryEvidence": "entry-close-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "entry-close-unreconciled"
+    },
+    {
+      "cik": 750577,
+      "ticker": "HBHC",
+      "sourceLine": 1258,
+      "entryEvidence": "fund-quote-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "fund-quote-unreconciled"
+    },
+    {
+      "cik": 1359841,
+      "ticker": "HBI",
+      "sourceLine": 1259,
+      "entryEvidence": "entry-close-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "entry-close-unreconciled"
+    },
+    {
+      "cik": 944695,
+      "ticker": "THG",
+      "sourceLine": 1260,
+      "entryEvidence": "entry-quote-evidence-ready",
+      "exchange": "NYSE",
+      "price": 41.15,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "SHORT_HISTORY",
+        "NO_WINDOW_ZERO_START",
+        "PRICE_MISSING",
+        "STALE_DATA",
+        "CASH_DIVERGENCE",
+        "NORMALIZED_EPS"
+      ],
+      "forecast": {
+        "v3": 31.32,
+        "v3ContinuationCap2": 26.72,
+        "basis": "normalized",
+        "kernel": {
+          "model": "owner",
+          "base": 2.138,
+          "growthPct": 0,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": 50.7489,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": {
+        "v3": false,
+        "v3ContinuationCap2": false
+      }
+    },
+    {
+      "cik": 85704,
+      "ticker": "HTSI",
+      "sourceLine": 1262,
+      "entryEvidence": "fund-quote-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "fund-quote-unreconciled"
+    },
+    {
+      "cik": 45876,
+      "ticker": "HSC",
+      "sourceLine": 1263,
+      "entryEvidence": "entry-close-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "entry-close-unreconciled"
+    },
+    {
+      "cik": 354707,
+      "ticker": "HE",
+      "sourceLine": 1264,
+      "entryEvidence": "entry-quote-evidence-ready",
+      "exchange": "NYSE",
+      "price": 26.74,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "SHORT_HISTORY",
+        "NO_WINDOW_ZERO_START",
+        "PRICE_MISSING",
+        "STALE_DATA"
+      ],
+      "forecast": {
+        "v3": 17.99,
+        "v3ContinuationCap2": 15.35,
+        "basis": "normalized",
+        "kernel": {
+          "model": "owner",
+          "base": 1.228,
+          "growthPct": 0,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": 15.13,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": {
+        "v3": false,
+        "v3ContinuationCap2": false
+      }
+    },
+    {
+      "cik": 888919,
+      "ticker": "HCC",
+      "sourceLine": 1265,
+      "entryEvidence": "entry-close-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "entry-close-unreconciled"
+    },
+    {
+      "cik": 792985,
+      "ticker": "HMA",
+      "sourceLine": 1266,
+      "entryEvidence": "fund-quote-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "fund-quote-unreconciled"
+    },
+    {
+      "cik": 916085,
+      "ticker": "HNT",
+      "sourceLine": 1267,
+      "entryEvidence": "entry-close-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "entry-close-unreconciled"
+    },
+    {
+      "cik": 866829,
+      "ticker": "HLX",
+      "sourceLine": 1268,
+      "entryEvidence": "entry-close-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "entry-close-unreconciled"
+    },
+    {
+      "cik": 1000228,
+      "ticker": "HSIC",
+      "sourceLine": 1269,
+      "entryEvidence": "fund-quote-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "fund-quote-unreconciled"
+    },
+    {
+      "cik": 921082,
+      "ticker": "HIW",
+      "sourceLine": 1271,
+      "entryEvidence": "entry-close-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "entry-close-unreconciled"
+    },
+    {
+      "cik": 47518,
+      "ticker": "HRC",
+      "sourceLine": 1272,
+      "entryEvidence": "entry-close-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "entry-close-unreconciled"
+    },
+    {
+      "cik": 23666,
+      "ticker": "HSH",
+      "sourceLine": 1273,
+      "entryEvidence": "entry-close-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "entry-close-unreconciled"
+    },
+    {
+      "cik": 1196501,
+      "ticker": "HMSY",
+      "sourceLine": 1274,
+      "entryEvidence": "fund-quote-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "fund-quote-unreconciled"
+    },
+    {
+      "cik": 48287,
+      "ticker": "HNI",
+      "sourceLine": 1275,
+      "entryEvidence": "entry-close-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "entry-close-unreconciled"
+    },
+    {
+      "cik": 48039,
+      "ticker": "HFC",
+      "sourceLine": 1276,
+      "entryEvidence": "entry-quote-evidence-ready",
+      "exchange": "NYSE",
+      "price": 50.36,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "SHORT_HISTORY",
+        "NO_WINDOW_ZERO_START",
+        "PRICE_MISSING",
+        "STALE_DATA",
+        "NORMALIZED_EPS",
+        "CASH_PERIOD_LAG"
+      ],
+      "forecast": {
+        "v3": 43.05,
+        "v3ContinuationCap2": 36.73,
+        "basis": "normalized",
+        "kernel": {
+          "model": "owner",
+          "base": 2.9387,
+          "growthPct": 0,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": 21.9681,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": {
+        "v3": false,
+        "v3ContinuationCap2": false
+      }
+    },
+    {
+      "cik": 859737,
+      "ticker": "HOLX",
+      "sourceLine": 1277,
+      "entryEvidence": "fund-quote-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "fund-quote-unreconciled"
+    },
+    {
+      "cik": 923118,
+      "ticker": "HME",
+      "sourceLine": 1278,
+      "entryEvidence": "entry-quote-evidence-ready",
+      "exchange": "NYSE",
+      "price": 62.15,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "SHORT_HISTORY",
+        "NO_WINDOW_ZERO_START",
+        "PRICE_MISSING",
+        "STALE_DATA",
+        "NORMALIZED_EPS",
+        "CASH_PERIOD_LAG"
+      ],
+      "forecast": {
+        "v3": 13.63,
+        "v3ContinuationCap2": 11.62,
+        "basis": "normalized",
+        "kernel": {
+          "model": "owner",
+          "base": 0.93,
+          "growthPct": 0,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": 33.1329,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": {
+        "v3": false,
+        "v3ContinuationCap2": false
+      }
+    },
+    {
+      "cik": 945394,
+      "ticker": null,
+      "sourceLine": 1279,
+      "entryEvidence": "issuer-symbol-unresolved",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "issuer-symbol-unresolved"
+    },
+    {
+      "cik": 1434729,
+      "ticker": "HSNI",
+      "sourceLine": 1280,
+      "entryEvidence": "entry-close-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "entry-close-unreconciled"
+    },
+    {
+      "cik": 48898,
+      "ticker": null,
+      "sourceLine": 1281,
+      "entryEvidence": "issuer-symbol-unresolved",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "issuer-symbol-unresolved"
+    },
+    {
+      "cik": 1501585,
+      "ticker": "HII",
+      "sourceLine": 1282,
+      "entryEvidence": "entry-close-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "entry-close-unreconciled"
+    },
+    {
+      "cik": 1057877,
+      "ticker": "IDA",
+      "sourceLine": 1283,
+      "entryEvidence": "entry-quote-evidence-ready",
+      "exchange": "NYSE",
+      "price": 46.1,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "SHORT_HISTORY",
+        "NO_WINDOW_ZERO_START",
+        "PRICE_MISSING",
+        "STALE_DATA",
+        "CASH_PERIOD_LAG"
+      ],
+      "forecast": {
+        "v3": 43.57,
+        "v3ContinuationCap2": 37.17,
+        "basis": "normalized",
+        "kernel": {
+          "model": "owner",
+          "base": 2.974,
+          "growthPct": 0,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": 33.4488,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": {
+        "v3": false,
+        "v3ContinuationCap2": false
+      }
+    },
+    {
+      "cik": 832101,
+      "ticker": "IEX",
+      "sourceLine": 1284,
+      "entryEvidence": "entry-close-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "entry-close-unreconciled"
+    },
+    {
+      "cik": 874716,
+      "ticker": "IDXX",
+      "sourceLine": 1285,
+      "entryEvidence": "entry-close-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "entry-close-unreconciled"
+    },
+    {
+      "cik": 1080099,
+      "ticker": "INFA",
+      "sourceLine": 1286,
+      "entryEvidence": "fund-quote-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "fund-quote-unreconciled"
+    },
+    {
+      "cik": 1018003,
+      "ticker": "IM",
+      "sourceLine": 1290,
+      "entryEvidence": "entry-close-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "entry-close-unreconciled"
+    },
+    {
+      "cik": 1046257,
+      "ticker": "INGR",
+      "sourceLine": 1291,
+      "entryEvidence": "entry-quote-evidence-ready",
+      "exchange": "NYSE",
+      "price": 66.28,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "SHORT_HISTORY",
+        "NO_WINDOW_ZERO_START",
+        "PRICE_MISSING",
+        "STALE_DATA",
+        "NORMALIZED_EPS",
+        "CASH_PERIOD_LAG"
+      ],
+      "forecast": {
+        "v3": 47.59,
+        "v3ContinuationCap2": 40.59,
+        "basis": "normalized",
+        "kernel": {
+          "model": "owner",
+          "base": 3.248,
+          "growthPct": 0,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": 15.2813,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": {
+        "v3": false,
+        "v3ContinuationCap2": false
+      }
+    },
+    {
+      "cik": 703361,
+      "ticker": "IDTI",
+      "sourceLine": 1292,
+      "entryEvidence": "fund-quote-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "fund-quote-unreconciled"
+    },
+    {
+      "cik": 1405495,
+      "ticker": "IDCC",
+      "sourceLine": 1293,
+      "entryEvidence": "fund-quote-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "fund-quote-unreconciled"
+    },
+    {
+      "cik": 315709,
+      "ticker": "IBOC",
+      "sourceLine": 1294,
+      "entryEvidence": "fund-quote-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "fund-quote-unreconciled"
+    },
+    {
+      "cik": 316793,
+      "ticker": "IRF",
+      "sourceLine": 1295,
+      "entryEvidence": "entry-quote-evidence-ready",
+      "exchange": "NYSE",
+      "price": 19.59,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "SHORT_HISTORY",
+        "NO_WINDOW_ZERO_START",
+        "PRICE_MISSING",
+        "NORMALIZED_EPS"
+      ],
+      "forecast": {
+        "v3": 3.91,
+        "v3ContinuationCap2": 3.34,
+        "basis": "normalized",
+        "kernel": {
+          "model": "owner",
+          "base": 0.267,
+          "growthPct": 0,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": 17.26,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": {
+        "v3": false,
+        "v3ContinuationCap2": false
+      }
+    },
+    {
+      "cik": 51548,
+      "ticker": null,
+      "sourceLine": 1296,
+      "entryEvidence": "issuer-symbol-unresolved",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "issuer-symbol-unresolved"
+    },
+    {
+      "cik": 1096325,
+      "ticker": "ISIL",
+      "sourceLine": 1297,
+      "entryEvidence": "fund-quote-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "fund-quote-unreconciled"
+    },
+    {
+      "cik": 1421461,
+      "ticker": "IPI",
+      "sourceLine": 1298,
+      "entryEvidence": "entry-close-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "entry-close-unreconciled"
+    },
+    {
+      "cik": 780571,
+      "ticker": "ITRI",
+      "sourceLine": 1299,
+      "entryEvidence": "fund-quote-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "fund-quote-unreconciled"
+    },
+    {
+      "cik": 216228,
+      "ticker": "ITT",
+      "sourceLine": 1300,
+      "entryEvidence": "entry-close-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "entry-close-unreconciled"
+    },
+    {
+      "cik": 922475,
+      "ticker": "ESI",
+      "sourceLine": 1301,
+      "entryEvidence": "entry-quote-evidence-ready",
+      "exchange": "NYSE",
+      "price": 15.95,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "SHORT_HISTORY",
+        "NO_WINDOW_ZERO_START",
+        "PRICE_MISSING",
+        "STALE_DATA",
+        "CASH_PERIOD_LAG"
+      ],
+      "forecast": {
+        "v3": 145.01,
+        "v3ContinuationCap2": 123.71,
+        "basis": "normalized",
+        "kernel": {
+          "model": "owner",
+          "base": 9.898,
+          "growthPct": 0,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": 6.1037,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": {
+        "v3": true,
+        "v3ContinuationCap2": true
+      }
+    },
+    {
+      "cik": 1065865,
+      "ticker": "JNS",
+      "sourceLine": 1303,
+      "entryEvidence": "entry-quote-evidence-ready",
+      "exchange": "NYSE",
+      "price": 9.3,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "SHORT_HISTORY",
+        "NO_WINDOW_ZERO_START",
+        "PRICE_MISSING",
+        "STALE_DATA",
+        "NORMALIZED_EPS",
+        "CASH_PERIOD_LAG"
+      ],
+      "forecast": {
+        "v3": 11.94,
+        "v3ContinuationCap2": 10.19,
+        "basis": "median-fallback",
+        "kernel": {
+          "model": "owner",
+          "base": 0.815,
+          "growthPct": 0,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": -2.1764,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": {
+        "v3": true,
+        "v3ContinuationCap2": true
+      }
+    },
+    {
+      "cik": 895655,
+      "ticker": "JAH",
+      "sourceLine": 1304,
+      "entryEvidence": "entry-quote-evidence-ready",
+      "exchange": "NYSE",
+      "price": 58.5,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "SHORT_HISTORY",
+        "NO_WINDOW_ZERO_START",
+        "PRICE_MISSING",
+        "STALE_DATA",
+        "CASH_MIDPOINT",
+        "CASH_PERIOD_LAG"
+      ],
+      "forecast": {
+        "v3": 35.86,
+        "v3ContinuationCap2": 30.59,
+        "basis": "midpoint",
+        "kernel": {
+          "model": "owner",
+          "base": 2.44765,
+          "growthPct": 0,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": -10.8533,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": {
+        "v3": false,
+        "v3ContinuationCap2": false
+      }
+    },
+    {
+      "cik": 1084580,
+      "ticker": "JEF",
+      "sourceLine": 1306,
+      "entryEvidence": "fund-quote-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "fund-quote-unreconciled"
+    },
+    {
+      "cik": 1158463,
+      "ticker": "JBLU",
+      "sourceLine": 1307,
+      "entryEvidence": "entry-close-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "entry-close-unreconciled"
+    },
+    {
+      "cik": 1037976,
+      "ticker": "JLL",
+      "sourceLine": 1309,
+      "entryEvidence": "entry-close-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "entry-close-unreconciled"
+    },
+    {
+      "cik": 795266,
+      "ticker": "KBH",
+      "sourceLine": 1311,
+      "entryEvidence": "entry-quote-evidence-ready",
+      "exchange": "NYSE",
+      "price": 18.86,
+      "modelStatus": "refused",
+      "reasons": [
+        "NON_POSITIVE_EPS",
+        "NO_GROWTH"
+      ],
+      "warnings": [
+        "PRICE_MISSING"
+      ],
+      "forecast": {
+        "v3": null,
+        "v3ContinuationCap2": null,
+        "basis": null,
+        "kernel": {
+          "model": "owner",
+          "base": null,
+          "growthPct": null,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": 4.8869,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": null
+    },
+    {
+      "cik": 1357615,
+      "ticker": "KBR",
+      "sourceLine": 1312,
+      "entryEvidence": "entry-quote-evidence-ready",
+      "exchange": "NYSE",
+      "price": 31.21,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "CAPPED_GROWTH",
+        "SHORT_HISTORY",
+        "PRICE_MISSING",
+        "STALE_DATA",
+        "NORMALIZED_EPS",
+        "PERSISTENT_STEP_BASE"
+      ],
+      "forecast": {
+        "v3": 69.74,
+        "v3ContinuationCap2": 58.55,
+        "basis": "persistent-step",
+        "kernel": {
+          "model": "owner",
+          "base": 2.5683,
+          "growthPct": 15,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": 9.1258,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": {
+        "v3": true,
+        "v3ContinuationCap2": true
+      }
+    },
+    {
+      "cik": 860748,
+      "ticker": "KMPR",
+      "sourceLine": 1313,
+      "entryEvidence": "entry-close-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "entry-close-unreconciled"
+    },
+    {
+      "cik": 55242,
+      "ticker": "KMT",
+      "sourceLine": 1314,
+      "entryEvidence": "entry-quote-evidence-ready",
+      "exchange": null,
+      "price": 40.34,
+      "modelStatus": "exchange-or-share-class-review"
+    },
+    {
+      "cik": 56047,
+      "ticker": "KEX",
+      "sourceLine": 1315,
+      "entryEvidence": "entry-close-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "entry-close-unreconciled"
+    },
+    {
+      "cik": 56679,
+      "ticker": "KFY",
+      "sourceLine": 1316,
+      "entryEvidence": "entry-close-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "entry-close-unreconciled"
+    },
+    {
+      "cik": 1090425,
+      "ticker": "LAMR",
+      "sourceLine": 1317,
+      "entryEvidence": "fund-quote-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "fund-quote-unreconciled"
+    },
+    {
+      "cik": 57515,
+      "ticker": "LANC",
+      "sourceLine": 1318,
+      "entryEvidence": "entry-close-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "entry-close-unreconciled"
+    },
+    {
+      "cik": 853816,
+      "ticker": "LSTR",
+      "sourceLine": 1319,
+      "entryEvidence": "entry-quote-evidence-ready",
+      "exchange": "NASDAQ",
+      "price": 58.36,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "SHORT_HISTORY",
+        "NO_WINDOW_ZERO_START",
+        "PRICE_MISSING",
+        "STALE_DATA",
+        "NORMALIZED_EPS",
+        "CASH_PERIOD_LAG"
+      ],
+      "forecast": {
+        "v3": 28.82,
+        "v3ContinuationCap2": 24.58,
+        "basis": "normalized",
+        "kernel": {
+          "model": "owner",
+          "base": 1.967,
+          "growthPct": 0,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": 5.1155,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": {
+        "v3": false,
+        "v3ContinuationCap2": false
+      }
+    },
+    {
+      "cik": 1429775,
+      "ticker": "LPS",
+      "sourceLine": 1320,
+      "entryEvidence": "fund-quote-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "fund-quote-unreconciled"
+    },
+    {
+      "cik": 1069202,
+      "ticker": "LII",
+      "sourceLine": 1321,
+      "entryEvidence": "entry-close-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "entry-close-unreconciled"
+    },
+    {
+      "cik": 1001288,
+      "ticker": "LXK",
+      "sourceLine": 1322,
+      "entryEvidence": "entry-quote-evidence-ready",
+      "exchange": null,
+      "price": 24.15,
+      "modelStatus": "exchange-or-share-class-review"
+    },
+    {
+      "cik": 921112,
+      "ticker": "LRY",
+      "sourceLine": 1323,
+      "entryEvidence": "fund-quote-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "fund-quote-unreconciled"
+    },
+    {
+      "cik": 1076195,
+      "ticker": "LTM",
+      "sourceLine": 1324,
+      "entryEvidence": "entry-quote-evidence-ready",
+      "exchange": "NYSE",
+      "price": 50.73,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "SHORT_HISTORY",
+        "NO_WINDOW_ZERO_START",
+        "PRICE_MISSING",
+        "STALE_DATA",
+        "CASH_DIVERGENCE",
+        "CASH_PERIOD_LAG"
+      ],
+      "forecast": {
+        "v3": 30.05,
+        "v3ContinuationCap2": 25.63,
+        "basis": "normalized",
+        "kernel": {
+          "model": "owner",
+          "base": 2.051,
+          "growthPct": 0,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": 22.5387,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": {
+        "v3": false,
+        "v3ContinuationCap2": false
+      }
+    },
+    {
+      "cik": 1301611,
+      "ticker": "LPNT",
+      "sourceLine": 1325,
+      "entryEvidence": "entry-close-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "entry-close-unreconciled"
+    },
+    {
+      "cik": 59527,
+      "ticker": "LECO",
+      "sourceLine": 1326,
+      "entryEvidence": "entry-close-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "entry-close-unreconciled"
+    },
+    {
+      "cik": 1065696,
+      "ticker": "LKQ",
+      "sourceLine": 1327,
+      "entryEvidence": "fund-quote-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "fund-quote-unreconciled"
+    },
+    {
+      "cik": 60519,
+      "ticker": null,
+      "sourceLine": 1328,
+      "entryEvidence": "issuer-symbol-unresolved",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "issuer-symbol-unresolved"
+    },
+    {
+      "cik": 912242,
+      "ticker": "MAC",
+      "sourceLine": 1329,
+      "entryEvidence": "entry-quote-evidence-ready",
+      "exchange": "NYSE",
+      "price": 59.83,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "SHORT_HISTORY",
+        "NO_WINDOW_ZERO_START",
+        "PRICE_MISSING",
+        "STALE_DATA",
+        "NORMALIZED_EPS",
+        "CASH_PERIOD_LAG"
+      ],
+      "forecast": {
+        "v3": 19.07,
+        "v3ContinuationCap2": 19.07,
+        "basis": "normalized",
+        "kernel": {
+          "model": "residual",
+          "base": 1.036,
+          "growthPct": 0,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": 24.0424,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": {
+        "v3": false,
+        "v3ContinuationCap2": false
+      }
+    },
+    {
+      "cik": 924901,
+      "ticker": "CLI",
+      "sourceLine": 1330,
+      "entryEvidence": "entry-quote-evidence-ready",
+      "exchange": "NYSE",
+      "price": 27.27,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "SHORT_HISTORY",
+        "NO_WINDOW_ZERO_START",
+        "PRICE_MISSING",
+        "STALE_DATA"
+      ],
+      "forecast": {
+        "v3": 10.93,
+        "v3ContinuationCap2": 9.32,
+        "basis": "normalized",
+        "kernel": {
+          "model": "owner",
+          "base": 0.746,
+          "growthPct": 0,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": 21.7659,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": {
+        "v3": false,
+        "v3ContinuationCap2": false
+      }
+    },
+    {
+      "cik": 871763,
+      "ticker": "MAN",
+      "sourceLine": 1331,
+      "entryEvidence": "entry-quote-evidence-ready",
+      "exchange": "NYSE",
+      "price": 51.78,
+      "modelStatus": "refused",
+      "reasons": [
+        "CASH_UNRECONCILED"
+      ],
+      "warnings": [
+        "SHORT_HISTORY",
+        "NO_WINDOW_ZERO_START",
+        "PRICE_MISSING",
+        "STALE_DATA",
+        "NORMALIZED_EPS",
+        "CASH_PERIOD_LAG"
+      ],
+      "forecast": {
+        "v3": null,
+        "v3ContinuationCap2": null,
+        "basis": "normalized",
+        "kernel": {
+          "model": "owner",
+          "base": 0.472,
+          "growthPct": 0,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": 13.814,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": null
+    },
+    {
+      "cik": 892537,
+      "ticker": "MANT",
+      "sourceLine": 1332,
+      "entryEvidence": "entry-close-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "entry-close-unreconciled"
+    },
+    {
+      "cik": 937556,
+      "ticker": "MASI",
+      "sourceLine": 1334,
+      "entryEvidence": "entry-close-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "entry-close-unreconciled"
+    },
+    {
+      "cik": 3453,
+      "ticker": null,
+      "sourceLine": 1335,
+      "entryEvidence": "issuer-symbol-unresolved",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "issuer-symbol-unresolved"
+    },
+    {
+      "cik": 63296,
+      "ticker": "MATW",
+      "sourceLine": 1336,
+      "entryEvidence": "entry-quote-evidence-ready",
+      "exchange": null,
+      "price": 32.56,
+      "modelStatus": "exchange-or-share-class-review"
+    },
+    {
+      "cik": 773141,
+      "ticker": "MDC",
+      "sourceLine": 1337,
+      "entryEvidence": "entry-quote-evidence-ready",
+      "exchange": "NYSE",
+      "price": 41.76,
+      "modelStatus": "refused",
+      "reasons": [
+        "NO_EPS",
+        "NO_GROWTH"
+      ],
+      "warnings": [
+        "PRICE_MISSING",
+        "STALE_DATA",
+        "CASH_PERIOD_LAG"
+      ],
+      "forecast": {
+        "v3": null,
+        "v3ContinuationCap2": null,
+        "basis": null,
+        "kernel": {
+          "model": "owner",
+          "base": null,
+          "growthPct": null,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": 18.5622,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": null
+    },
+    {
+      "cik": 67716,
+      "ticker": "MDU",
+      "sourceLine": 1338,
+      "entryEvidence": "entry-quote-evidence-ready",
+      "exchange": "NYSE",
+      "price": 23.17,
+      "modelStatus": "refused",
+      "reasons": [
+        "NO_EPS",
+        "NO_GROWTH"
+      ],
+      "warnings": [
+        "PRICE_MISSING",
+        "EARNINGS_DATE_UNKNOWN"
+      ],
+      "forecast": {
+        "v3": null,
+        "v3ContinuationCap2": null,
+        "basis": null,
+        "kernel": {
+          "model": "owner",
+          "base": null,
+          "growthPct": null,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": 11.2215,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": null
+    },
+    {
+      "cik": 859368,
+      "ticker": "MRX",
+      "sourceLine": 1339,
+      "entryEvidence": "fund-quote-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "fund-quote-unreconciled"
+    },
+    {
+      "cik": 893949,
+      "ticker": "MD",
+      "sourceLine": 1340,
+      "entryEvidence": "entry-close-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "entry-close-unreconciled"
+    },
+    {
+      "cik": 945436,
+      "ticker": "WFR",
+      "sourceLine": 1341,
+      "entryEvidence": "fund-quote-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "fund-quote-unreconciled"
+    },
+    {
+      "cik": 701811,
+      "ticker": "MENT",
+      "sourceLine": 1342,
+      "entryEvidence": "fund-quote-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "fund-quote-unreconciled"
+    },
+    {
+      "cik": 64996,
+      "ticker": null,
+      "sourceLine": 1343,
+      "entryEvidence": "issuer-symbol-unresolved",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "issuer-symbol-unresolved"
+    },
+    {
+      "cik": 65011,
+      "ticker": "MDP",
+      "sourceLine": 1344,
+      "entryEvidence": "entry-quote-evidence-ready",
+      "exchange": "NYSE",
+      "price": 36.29,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "SHORT_HISTORY",
+        "NO_WINDOW_ZERO_START",
+        "PRICE_MISSING",
+        "CASH_MIDPOINT",
+        "CASH_PERIOD_LAG"
+      ],
+      "forecast": {
+        "v3": 41.32,
+        "v3ContinuationCap2": 35.25,
+        "basis": "midpoint",
+        "kernel": {
+          "model": "owner",
+          "base": 2.8205999999999998,
+          "growthPct": 0,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": -11.5731,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": {
+        "v3": true,
+        "v3ContinuationCap2": false
+      }
+    },
+    {
+      "cik": 1037646,
+      "ticker": "MTD",
+      "sourceLine": 1345,
+      "entryEvidence": "entry-close-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "entry-close-unreconciled"
+    },
+    {
+      "cik": 320345,
+      "ticker": "MCRS",
+      "sourceLine": 1346,
+      "entryEvidence": "fund-quote-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "fund-quote-unreconciled"
+    },
+    {
+      "cik": 66570,
+      "ticker": "MSA",
+      "sourceLine": 1347,
+      "entryEvidence": "entry-close-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "entry-close-unreconciled"
+    },
+    {
+      "cik": 891014,
+      "ticker": "MTX",
+      "sourceLine": 1348,
+      "entryEvidence": "entry-close-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "entry-close-unreconciled"
+    },
+    {
+      "cik": 1020416,
+      "ticker": "MWW",
+      "sourceLine": 1376,
+      "entryEvidence": "entry-close-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "entry-close-unreconciled"
+    },
+    {
+      "cik": 1003078,
+      "ticker": "MSM",
+      "sourceLine": 1377,
+      "entryEvidence": "entry-close-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "entry-close-unreconciled"
+    },
+    {
+      "cik": 1408198,
+      "ticker": "MSCI",
+      "sourceLine": 1378,
+      "entryEvidence": "entry-close-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "entry-close-unreconciled"
+    },
+    {
+      "cik": 70145,
+      "ticker": "NFG",
+      "sourceLine": 1379,
+      "entryEvidence": "entry-quote-evidence-ready",
+      "exchange": "NYSE",
+      "price": 54.63,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "SHORT_HISTORY",
+        "PRICE_MISSING",
+        "STALE_DATA",
+        "REGIME_UNCERTAIN"
+      ],
+      "forecast": {
+        "v3": 38.46,
+        "v3ContinuationCap2": 32.81,
+        "basis": "normalized",
+        "kernel": {
+          "model": "owner",
+          "base": 2.6253,
+          "growthPct": 0,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": 23.3416,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": {
+        "v3": false,
+        "v3ContinuationCap2": false
+      }
+    },
+    {
+      "cik": 935494,
+      "ticker": "NATI",
+      "sourceLine": 1380,
+      "entryEvidence": "fund-quote-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "fund-quote-unreconciled"
+    },
+    {
+      "cik": 751364,
+      "ticker": "NNN",
+      "sourceLine": 1381,
+      "entryEvidence": "fund-quote-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "fund-quote-unreconciled"
+    },
+    {
+      "cik": 70866,
+      "ticker": "NCR",
+      "sourceLine": 1382,
+      "entryEvidence": "entry-close-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "entry-close-unreconciled"
+    },
+    {
+      "cik": 1265888,
+      "ticker": "NSR",
+      "sourceLine": 1383,
+      "entryEvidence": "entry-close-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "entry-close-unreconciled"
+    },
+    {
+      "cik": 910073,
+      "ticker": null,
+      "sourceLine": 1384,
+      "entryEvidence": "issuer-symbol-unresolved",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "issuer-symbol-unresolved"
+    },
+    {
+      "cik": 71691,
+      "ticker": null,
+      "sourceLine": 1385,
+      "entryEvidence": "issuer-symbol-unresolved",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "issuer-symbol-unresolved"
+    },
+    {
+      "cik": 1282637,
+      "ticker": "NEU",
+      "sourceLine": 1386,
+      "entryEvidence": "entry-quote-evidence-ready",
+      "exchange": "NYSE",
+      "price": 256.41,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "SHORT_HISTORY",
+        "NO_WINDOW_ZERO_START",
+        "PRICE_MISSING",
+        "STALE_DATA",
+        "CASH_DIVERGENCE",
+        "NORMALIZED_EPS",
+        "CASH_PERIOD_LAG"
+      ],
+      "forecast": {
+        "v3": 179.73,
+        "v3ContinuationCap2": 153.33,
+        "basis": "normalized",
+        "kernel": {
+          "model": "owner",
+          "base": 12.268,
+          "growthPct": 0,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": 40.0812,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": {
+        "v3": false,
+        "v3ContinuationCap2": false
+      }
+    },
+    {
+      "cik": 72331,
+      "ticker": "NDSN",
+      "sourceLine": 1387,
+      "entryEvidence": "fund-quote-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "fund-quote-unreconciled"
+    },
+    {
+      "cik": 741508,
+      "ticker": "NVE",
+      "sourceLine": 1389,
+      "entryEvidence": "fund-quote-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "fund-quote-unreconciled"
+    },
+    {
+      "cik": 906163,
+      "ticker": "NVR",
+      "sourceLine": 1390,
+      "entryEvidence": "entry-close-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "entry-close-unreconciled"
+    },
+    {
+      "cik": 73756,
+      "ticker": "OII",
+      "sourceLine": 1391,
+      "entryEvidence": "entry-quote-evidence-ready",
+      "exchange": "NYSE",
+      "price": 62.13,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "SHORT_HISTORY",
+        "NO_WINDOW_ZERO_START",
+        "PRICE_MISSING",
+        "STALE_DATA",
+        "CASH_PERIOD_LAG"
+      ],
+      "forecast": {
+        "v3": 28.25,
+        "v3ContinuationCap2": 24.1,
+        "basis": "normalized",
+        "kernel": {
+          "model": "owner",
+          "base": 1.928,
+          "growthPct": 0,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": 10.586,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": {
+        "v3": false,
+        "v3ContinuationCap2": false
+      }
+    },
+    {
+      "cik": 800240,
+      "ticker": "ODP",
+      "sourceLine": 1392,
+      "entryEvidence": "entry-quote-evidence-ready",
+      "exchange": "NYSE",
+      "price": 4.29,
+      "modelStatus": "refused",
+      "reasons": [
+        "NO_EPS",
+        "NO_GROWTH"
+      ],
+      "warnings": [
+        "PRICE_MISSING",
+        "STALE_DATA",
+        "CASH_PERIOD_LAG"
+      ],
+      "forecast": {
+        "v3": null,
+        "v3ContinuationCap2": null,
+        "basis": null,
+        "kernel": {
+          "model": "owner",
+          "base": null,
+          "growthPct": null,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": 1.7998,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": null
+    },
+    {
+      "cik": 1021635,
+      "ticker": "OGE",
+      "sourceLine": 1393,
+      "entryEvidence": "entry-quote-evidence-ready",
+      "exchange": "NYSE",
+      "price": 58.67,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "SHORT_HISTORY",
+        "NO_WINDOW_ZERO_START",
+        "PRICE_MISSING",
+        "STALE_DATA",
+        "CASH_PERIOD_LAG"
+      ],
+      "forecast": {
+        "v3": 44.8,
+        "v3ContinuationCap2": 38.22,
+        "basis": "normalized",
+        "kernel": {
+          "model": "owner",
+          "base": 3.058,
+          "growthPct": 0,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": 26.6421,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": {
+        "v3": false,
+        "v3ContinuationCap2": false
+      }
+    },
+    {
+      "cik": 1121484,
+      "ticker": "OIS",
+      "sourceLine": 1394,
+      "entryEvidence": "entry-close-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "entry-close-unreconciled"
+    },
+    {
+      "cik": 74260,
+      "ticker": "ORI",
+      "sourceLine": 1395,
+      "entryEvidence": "entry-quote-evidence-ready",
+      "exchange": "NYSE",
+      "price": 11.3,
+      "modelStatus": "refused",
+      "reasons": [
+        "NO_EPS",
+        "NO_GROWTH"
+      ],
+      "warnings": [
+        "PRICE_MISSING",
+        "STALE_DATA",
+        "CASH_PERIOD_LAG"
+      ],
+      "forecast": {
+        "v3": null,
+        "v3ContinuationCap2": null,
+        "basis": null,
+        "kernel": {
+          "model": "residual",
+          "base": null,
+          "growthPct": null,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": 14.1563,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": null
+    },
+    {
+      "cik": 74303,
+      "ticker": "OLN",
+      "sourceLine": 1396,
+      "entryEvidence": "entry-close-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "entry-close-unreconciled"
+    },
+    {
+      "cik": 888491,
+      "ticker": "OHI",
+      "sourceLine": 1397,
+      "entryEvidence": "entry-quote-evidence-ready",
+      "exchange": "NYSE",
+      "price": 25.52,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "SHORT_HISTORY",
+        "NO_WINDOW_ZERO_START",
+        "PRICE_MISSING",
+        "STALE_DATA",
+        "NORMALIZED_EPS",
+        "CASH_PERIOD_LAG"
+      ],
+      "forecast": {
+        "v3": 8.91,
+        "v3ContinuationCap2": 7.6,
+        "basis": "normalized",
+        "kernel": {
+          "model": "owner",
+          "base": 0.608,
+          "growthPct": 0,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": 8.5977,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": {
+        "v3": false,
+        "v3ContinuationCap2": false
+      }
+    },
+    {
+      "cik": 353230,
+      "ticker": "OCR",
+      "sourceLine": 1398,
+      "entryEvidence": "entry-close-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "entry-close-unreconciled"
+    },
+    {
+      "cik": 775158,
+      "ticker": "OSK",
+      "sourceLine": 1399,
+      "entryEvidence": "entry-quote-evidence-ready",
+      "exchange": "NYSE",
+      "price": 39.68,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "CAPPED_GROWTH",
+        "SHORT_HISTORY",
+        "PRICE_MISSING",
+        "CASH_MIDPOINT"
+      ],
+      "forecast": {
+        "v3": 66.01,
+        "v3ContinuationCap2": 55.42,
+        "basis": "midpoint",
+        "kernel": {
+          "model": "owner",
+          "base": 2.43085,
+          "growthPct": 15,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": 0.4821,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": {
+        "v3": true,
+        "v3ContinuationCap2": true
+      }
+    },
+    {
+      "cik": 75252,
+      "ticker": "OMI",
+      "sourceLine": 1400,
+      "entryEvidence": "entry-close-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "entry-close-unreconciled"
+    },
+    {
+      "cik": 75677,
+      "ticker": "PKG",
+      "sourceLine": 1401,
+      "entryEvidence": "entry-quote-evidence-ready",
+      "exchange": "NYSE",
+      "price": 38.6,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "SHORT_HISTORY",
+        "NO_WINDOW_ZERO_START",
+        "PRICE_MISSING",
+        "STALE_DATA",
+        "CASH_MIDPOINT",
+        "CASH_PERIOD_LAG"
+      ],
+      "forecast": {
+        "v3": 18.53,
+        "v3ContinuationCap2": 15.81,
+        "basis": "midpoint",
+        "kernel": {
+          "model": "owner",
+          "base": 1.2648,
+          "growthPct": 0,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": 8.4249,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": {
+        "v3": false,
+        "v3ContinuationCap2": false
+      }
+    },
+    {
+      "cik": 724606,
+      "ticker": "PNRA",
+      "sourceLine": 1402,
+      "entryEvidence": "entry-close-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "entry-close-unreconciled"
+    },
+    {
+      "cik": 857005,
+      "ticker": "PMTC",
+      "sourceLine": 1403,
+      "entryEvidence": "fund-quote-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "fund-quote-unreconciled"
+    },
+    {
+      "cik": 889900,
+      "ticker": "PTEN",
+      "sourceLine": 1404,
+      "entryEvidence": "fund-quote-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "fund-quote-unreconciled"
+    },
+    {
+      "cik": 891456,
+      "ticker": "PXP",
+      "sourceLine": 1406,
+      "entryEvidence": "fund-quote-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "fund-quote-unreconciled"
+    },
+    {
+      "cik": 914025,
+      "ticker": "PLT",
+      "sourceLine": 1407,
+      "entryEvidence": "entry-close-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "entry-close-unreconciled"
+    },
+    {
+      "cik": 1108426,
+      "ticker": null,
+      "sourceLine": 1408,
+      "entryEvidence": "issuer-symbol-unresolved",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "issuer-symbol-unresolved"
+    },
+    {
+      "cik": 931015,
+      "ticker": "PII",
+      "sourceLine": 1409,
+      "entryEvidence": "entry-quote-evidence-ready",
+      "exchange": "NYSE",
+      "price": 86.45,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "SHORT_HISTORY",
+        "NO_WINDOW_ZERO_START",
+        "PRICE_MISSING",
+        "STALE_DATA",
+        "CASH_DIVERGENCE",
+        "NORMALIZED_EPS",
+        "CASH_PERIOD_LAG"
+      ],
+      "forecast": {
+        "v3": 35.21,
+        "v3ContinuationCap2": 30.03,
+        "basis": "normalized",
+        "kernel": {
+          "model": "owner",
+          "base": 2.403,
+          "growthPct": 0,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": 5.9437,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": {
+        "v3": false,
+        "v3ContinuationCap2": false
+      }
+    },
+    {
+      "cik": 1010552,
+      "ticker": "PLCM",
+      "sourceLine": 1410,
+      "entryEvidence": "fund-quote-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "fund-quote-unreconciled"
+    },
+    {
+      "cik": 1530950,
+      "ticker": "POST",
+      "sourceLine": 1411,
+      "entryEvidence": "entry-close-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "entry-close-unreconciled"
+    },
+    {
+      "cik": 1338749,
+      "ticker": "PCH",
+      "sourceLine": 1412,
+      "entryEvidence": "entry-quote-evidence-ready",
+      "exchange": "NASDAQ",
+      "price": 43.4,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "SHORT_HISTORY",
+        "NO_WINDOW_ZERO_START",
+        "PRICE_MISSING",
+        "STALE_DATA",
+        "NORMALIZED_EPS",
+        "CASH_PERIOD_LAG"
+      ],
+      "forecast": {
+        "v3": 17.84,
+        "v3ContinuationCap2": 15.22,
+        "basis": "normalized",
+        "kernel": {
+          "model": "owner",
+          "base": 1.218,
+          "growthPct": 0,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": 3.5197,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": {
+        "v3": false,
+        "v3ContinuationCap2": false
+      }
+    },
+    {
+      "cik": 1068851,
+      "ticker": "PB",
+      "sourceLine": 1413,
+      "entryEvidence": "entry-quote-evidence-ready",
+      "exchange": "NYSE",
+      "price": 45.15,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "SHORT_HISTORY",
+        "NO_WINDOW_ZERO_START",
+        "PRICE_MISSING",
+        "STALE_DATA",
+        "CLASSIFICATION_UNVERIFIED",
+        "CASH_PERIOD_LAG"
+      ],
+      "forecast": {
+        "v3": 18.31,
+        "v3ContinuationCap2": 18.31,
+        "basis": "normalized",
+        "kernel": {
+          "model": "residual",
+          "base": 2.691,
+          "growthPct": 0,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": 13.2718,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": {
+        "v3": false,
+        "v3ContinuationCap2": false
+      }
+    },
+    {
+      "cik": 355429,
+      "ticker": "PL",
+      "sourceLine": 1414,
+      "entryEvidence": "entry-close-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "entry-close-unreconciled"
+    },
+    {
+      "cik": 918386,
+      "ticker": "QLGC",
+      "sourceLine": 1416,
+      "entryEvidence": "entry-close-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "entry-close-unreconciled"
+    },
+    {
+      "cik": 751652,
+      "ticker": "STR",
+      "sourceLine": 1417,
+      "entryEvidence": "entry-quote-evidence-ready",
+      "exchange": "NYSE",
+      "price": 23.44,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "SHORT_HISTORY",
+        "PRICE_MISSING",
+        "STALE_DATA",
+        "NORMALIZED_EPS",
+        "REGIME_UNCERTAIN"
+      ],
+      "forecast": {
+        "v3": 30.05,
+        "v3ContinuationCap2": 25.64,
+        "basis": "normalized",
+        "kernel": {
+          "model": "owner",
+          "base": 2.0513,
+          "growthPct": 0,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": 5.7254,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": {
+        "v3": true,
+        "v3ContinuationCap2": true
+      }
+    },
+    {
+      "cik": 1060990,
+      "ticker": "KWK",
+      "sourceLine": 1418,
+      "entryEvidence": "entry-close-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "entry-close-unreconciled"
+    },
+    {
+      "cik": 1107694,
+      "ticker": "RAX",
+      "sourceLine": 1419,
+      "entryEvidence": "entry-close-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "entry-close-unreconciled"
+    },
+    {
+      "cik": 1029506,
+      "ticker": "RAH",
+      "sourceLine": 1420,
+      "entryEvidence": "fund-quote-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "fund-quote-unreconciled"
+    },
+    {
+      "cik": 720005,
+      "ticker": "RJF",
+      "sourceLine": 1421,
+      "entryEvidence": "entry-quote-evidence-ready",
+      "exchange": "NYSE",
+      "price": 45.04,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "SHORT_HISTORY",
+        "PRICE_MISSING",
+        "STALE_DATA"
+      ],
+      "forecast": {
+        "v3": 33.35,
+        "v3ContinuationCap2": 28.34,
+        "basis": "normalized",
+        "kernel": {
+          "model": "owner",
+          "base": 1.9787,
+          "growthPct": 3.33,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": 22.0629,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": {
+        "v3": false,
+        "v3ContinuationCap2": false
+      }
+    },
+    {
+      "cik": 52827,
+      "ticker": "RYN",
+      "sourceLine": 1422,
+      "entryEvidence": "entry-quote-evidence-ready",
+      "exchange": "NYSE",
+      "price": 53.73,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "SHORT_HISTORY",
+        "NO_WINDOW_ZERO_START",
+        "PRICE_MISSING",
+        "STALE_DATA",
+        "CASH_PERIOD_LAG"
+      ],
+      "forecast": {
+        "v3": 31.12,
+        "v3ContinuationCap2": 26.55,
+        "basis": "normalized",
+        "kernel": {
+          "model": "owner",
+          "base": 2.124,
+          "growthPct": 0,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": 10.5513,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": {
+        "v3": false,
+        "v3ContinuationCap2": false
+      }
+    },
+    {
+      "cik": 726728,
+      "ticker": "O",
+      "sourceLine": 1423,
+      "entryEvidence": "entry-quote-evidence-ready",
+      "exchange": null,
+      "price": 43.56,
+      "modelStatus": "exchange-or-share-class-review"
+    },
+    {
+      "cik": 82811,
+      "ticker": "RBC",
+      "sourceLine": 1424,
+      "entryEvidence": "entry-close-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "entry-close-unreconciled"
+    },
+    {
+      "cik": 910606,
+      "ticker": "REG",
+      "sourceLine": 1425,
+      "entryEvidence": "entry-quote-evidence-ready",
+      "exchange": "NYSE",
+      "price": 50,
+      "modelStatus": "statement-currency-unreconciled",
+      "reportingCurrency": null
+    },
+    {
+      "cik": 716643,
+      "ticker": "RGS",
+      "sourceLine": 1427,
+      "entryEvidence": "entry-quote-evidence-ready",
+      "exchange": "NYSE",
+      "price": 16.77,
+      "modelStatus": "refused",
+      "reasons": [
+        "NO_EPS",
+        "NO_GROWTH"
+      ],
+      "warnings": [
+        "PRICE_MISSING",
+        "STALE_DATA"
+      ],
+      "forecast": {
+        "v3": null,
+        "v3ContinuationCap2": null,
+        "basis": null,
+        "kernel": {
+          "model": "owner",
+          "base": null,
+          "growthPct": null,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": 4.3879,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": null
+    },
+    {
+      "cik": 898174,
+      "ticker": "RGA",
+      "sourceLine": 1428,
+      "entryEvidence": "entry-close-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "entry-close-unreconciled"
+    },
+    {
+      "cik": 861884,
+      "ticker": "RS",
+      "sourceLine": 1429,
+      "entryEvidence": "entry-quote-evidence-ready",
+      "exchange": "NYSE",
+      "price": 64.14,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "SHORT_HISTORY",
+        "NO_WINDOW_ZERO_START",
+        "PRICE_MISSING",
+        "STALE_DATA",
+        "CASH_MIDPOINT",
+        "CASH_PERIOD_LAG"
+      ],
+      "forecast": {
+        "v3": 77.94,
+        "v3ContinuationCap2": 66.49,
+        "basis": "midpoint",
+        "kernel": {
+          "model": "owner",
+          "base": 5.32025,
+          "growthPct": 0,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": 13.4832,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": {
+        "v3": true,
+        "v3ContinuationCap2": true
+      }
+    },
+    {
+      "cik": 943819,
+      "ticker": "RMD",
+      "sourceLine": 1431,
+      "entryEvidence": "entry-quote-evidence-ready",
+      "exchange": "NYSE",
+      "price": 46.84,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "SHORT_HISTORY",
+        "NO_WINDOW_ZERO_START",
+        "PRICE_MISSING",
+        "STALE_DATA"
+      ],
+      "forecast": {
+        "v3": 21.35,
+        "v3ContinuationCap2": 18.21,
+        "basis": "normalized",
+        "kernel": {
+          "model": "owner",
+          "base": 1.457,
+          "growthPct": 0,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": 8.6835,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": {
+        "v3": false,
+        "v3ContinuationCap2": false
+      }
+    },
+    {
+      "cik": 911160,
+      "ticker": "RFMD",
+      "sourceLine": 1432,
+      "entryEvidence": "fund-quote-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "fund-quote-unreconciled"
+    },
+    {
+      "cik": 1357326,
+      "ticker": "RVBD",
+      "sourceLine": 1433,
+      "entryEvidence": "fund-quote-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "fund-quote-unreconciled"
+    },
+    {
+      "cik": 230498,
+      "ticker": "RKT",
+      "sourceLine": 1434,
+      "entryEvidence": "entry-close-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "entry-close-unreconciled"
+    },
+    {
+      "cik": 84839,
+      "ticker": "ROL",
+      "sourceLine": 1435,
+      "entryEvidence": "entry-close-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "entry-close-unreconciled"
+    },
+    {
+      "cik": 1340282,
+      "ticker": "ROSE",
+      "sourceLine": 1439,
+      "entryEvidence": "fund-quote-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "fund-quote-unreconciled"
+    },
+    {
+      "cik": 1424454,
+      "ticker": "ROVI",
+      "sourceLine": 1440,
+      "entryEvidence": "entry-close-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "entry-close-unreconciled"
+    },
+    {
+      "cik": 85535,
+      "ticker": "RGLD",
+      "sourceLine": 1441,
+      "entryEvidence": "fund-quote-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "fund-quote-unreconciled"
+    },
+    {
+      "cik": 110621,
+      "ticker": "RPM",
+      "sourceLine": 1442,
+      "entryEvidence": "entry-close-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "entry-close-unreconciled"
+    },
+    {
+      "cik": 812900,
+      "ticker": null,
+      "sourceLine": 1443,
+      "entryEvidence": "issuer-symbol-unresolved",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "issuer-symbol-unresolved"
+    },
+    {
+      "cik": 866729,
+      "ticker": "SCHL",
+      "sourceLine": 1444,
+      "entryEvidence": "entry-quote-evidence-ready",
+      "exchange": "NASDAQ",
+      "price": 29.61,
+      "modelStatus": "refused",
+      "reasons": [
+        "CASH_UNRECONCILED"
+      ],
+      "warnings": [
+        "SHORT_HISTORY",
+        "NO_WINDOW_ZERO_START",
+        "PRICE_MISSING",
+        "CASH_PERIOD_LAG"
+      ],
+      "forecast": {
+        "v3": null,
+        "v3ContinuationCap2": null,
+        "basis": "normalized",
+        "kernel": {
+          "model": "owner",
+          "base": 1.898,
+          "growthPct": 0,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": 20.6909,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": null
+    },
+    {
+      "cik": 750004,
+      "ticker": "SGMS",
+      "sourceLine": 1445,
+      "entryEvidence": "fund-quote-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "fund-quote-unreconciled"
+    },
+    {
+      "cik": 825542,
+      "ticker": "SMG",
+      "sourceLine": 1446,
+      "entryEvidence": "entry-close-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "entry-close-unreconciled"
+    },
+    {
+      "cik": 350894,
+      "ticker": null,
+      "sourceLine": 1447,
+      "entryEvidence": "issuer-symbol-unresolved",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "issuer-symbol-unresolved"
+    },
+    {
+      "cik": 88941,
+      "ticker": "SMTC",
+      "sourceLine": 1448,
+      "entryEvidence": "fund-quote-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "fund-quote-unreconciled"
+    },
+    {
+      "cik": 1075415,
+      "ticker": null,
+      "sourceLine": 1449,
+      "entryEvidence": "issuer-symbol-unresolved",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "issuer-symbol-unresolved"
+    },
+    {
+      "cik": 310142,
+      "ticker": "SXT",
+      "sourceLine": 1450,
+      "entryEvidence": "entry-quote-evidence-ready",
+      "exchange": "NYSE",
+      "price": 38.22,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "SHORT_HISTORY",
+        "NO_WINDOW_ZERO_START",
+        "PRICE_MISSING",
+        "STALE_DATA",
+        "CASH_PERIOD_LAG"
+      ],
+      "forecast": {
+        "v3": 31.65,
+        "v3ContinuationCap2": 27,
+        "basis": "normalized",
+        "kernel": {
+          "model": "owner",
+          "base": 2.16,
+          "growthPct": 0,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": 11.8586,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": {
+        "v3": false,
+        "v3ContinuationCap2": false
+      }
+    },
+    {
+      "cik": 89089,
+      "ticker": "SCI",
+      "sourceLine": 1451,
+      "entryEvidence": "entry-quote-evidence-ready",
+      "exchange": "NYSE",
+      "price": 15.01,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "SHORT_HISTORY",
+        "NO_WINDOW_ZERO_START",
+        "PRICE_MISSING",
+        "STALE_DATA",
+        "CASH_MIDPOINT",
+        "CASH_PERIOD_LAG"
+      ],
+      "forecast": {
+        "v3": 12.22,
+        "v3ContinuationCap2": 10.43,
+        "basis": "midpoint",
+        "kernel": {
+          "model": "owner",
+          "base": 0.8343499999999999,
+          "growthPct": 0,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": -0.8558,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": {
+        "v3": false,
+        "v3ContinuationCap2": false
+      }
+    },
+    {
+      "cik": 914024,
+      "ticker": "SHAW",
+      "sourceLine": 1452,
+      "entryEvidence": "fund-quote-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "fund-quote-unreconciled"
+    },
+    {
+      "cik": 832988,
+      "ticker": "SIG",
+      "sourceLine": 1454,
+      "entryEvidence": "entry-quote-evidence-ready",
+      "exchange": null,
+      "price": 62.77,
+      "modelStatus": "registration-table-unverified"
+    },
+    {
+      "cik": 849869,
+      "ticker": null,
+      "sourceLine": 1455,
+      "entryEvidence": "issuer-symbol-unresolved",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "issuer-symbol-unresolved"
+    },
+    {
+      "cik": 1038074,
+      "ticker": "SLAB",
+      "sourceLine": 1456,
+      "entryEvidence": "entry-close-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "entry-close-unreconciled"
+    },
+    {
+      "cik": 4127,
+      "ticker": "SWKS",
+      "sourceLine": 1457,
+      "entryEvidence": "fund-quote-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "fund-quote-unreconciled"
+    },
+    {
+      "cik": 1040971,
+      "ticker": "SLG",
+      "sourceLine": 1458,
+      "entryEvidence": "entry-quote-evidence-ready",
+      "exchange": "NYSE",
+      "price": 80.32,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "SHORT_HISTORY",
+        "NO_WINDOW_ZERO_START",
+        "PRICE_MISSING",
+        "STALE_DATA",
+        "CASH_MIDPOINT",
+        "NORMALIZED_EPS",
+        "CASH_PERIOD_LAG"
+      ],
+      "forecast": {
+        "v3": 53.13,
+        "v3ContinuationCap2": 45.32,
+        "basis": "midpoint",
+        "kernel": {
+          "model": "owner",
+          "base": 3.62615,
+          "growthPct": 0,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": 69.26,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": {
+        "v3": false,
+        "v3ContinuationCap2": false
+      }
+    },
+    {
+      "cik": 893538,
+      "ticker": "SM",
+      "sourceLine": 1459,
+      "entryEvidence": "entry-quote-evidence-ready",
+      "exchange": "NYSE",
+      "price": 58.99,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "SHORT_HISTORY",
+        "NO_WINDOW_ZERO_START",
+        "PRICE_MISSING",
+        "STALE_DATA",
+        "NORMALIZED_EPS",
+        "OWNER_BASE_GAP",
+        "CASH_PERIOD_LAG"
+      ],
+      "forecast": {
+        "v3": 29.42,
+        "v3ContinuationCap2": 25.1,
+        "basis": "normalized",
+        "kernel": {
+          "model": "owner",
+          "base": 2.008,
+          "growthPct": 0,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": 21.5476,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": {
+        "v3": false,
+        "v3ContinuationCap2": false
+      }
+    },
+    {
+      "cik": 91388,
+      "ticker": "SFD",
+      "sourceLine": 1460,
+      "entryEvidence": "fund-quote-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "fund-quote-unreconciled"
+    },
+    {
+      "cik": 1428669,
+      "ticker": "SWI",
+      "sourceLine": 1461,
+      "entryEvidence": "entry-quote-evidence-ready",
+      "exchange": "NYSE",
+      "price": 54.12,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "SHORT_HISTORY",
+        "NO_WINDOW_ZERO_START",
+        "PRICE_MISSING",
+        "STALE_DATA",
+        "NORMALIZED_EPS",
+        "CASH_PERIOD_LAG"
+      ],
+      "forecast": {
+        "v3": 10.4,
+        "v3ContinuationCap2": 8.87,
+        "basis": "normalized",
+        "kernel": {
+          "model": "owner",
+          "base": 0.71,
+          "growthPct": 0,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": 1.2917,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": {
+        "v3": false,
+        "v3ContinuationCap2": false
+      }
+    },
+    {
+      "cik": 1324245,
+      "ticker": "SLH",
+      "sourceLine": 1462,
+      "entryEvidence": "entry-close-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "entry-close-unreconciled"
+    },
+    {
+      "cik": 91767,
+      "ticker": "SON",
+      "sourceLine": 1463,
+      "entryEvidence": "entry-quote-evidence-ready",
+      "exchange": "NYSE",
+      "price": 31.01,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "SHORT_HISTORY",
+        "NO_WINDOW_ZERO_START",
+        "PRICE_MISSING",
+        "STALE_DATA"
+      ],
+      "forecast": {
+        "v3": 27.88,
+        "v3ContinuationCap2": 23.78,
+        "basis": "normalized",
+        "kernel": {
+          "model": "owner",
+          "base": 1.903,
+          "growthPct": 0,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": 0.2156,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": {
+        "v3": false,
+        "v3ContinuationCap2": false
+      }
+    },
+    {
+      "cik": 823094,
+      "ticker": "BID",
+      "sourceLine": 1464,
+      "entryEvidence": "entry-quote-evidence-ready",
+      "exchange": "NYSE",
+      "price": 36.19,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "SHORT_HISTORY",
+        "NO_WINDOW_ZERO_START",
+        "PRICE_MISSING",
+        "STALE_DATA",
+        "CASH_PERIOD_LAG"
+      ],
+      "forecast": {
+        "v3": 24.96,
+        "v3ContinuationCap2": 21.3,
+        "basis": "normalized",
+        "kernel": {
+          "model": "owner",
+          "base": 1.704,
+          "growthPct": 0,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": 12.8889,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": {
+        "v3": false,
+        "v3ContinuationCap2": false
+      }
+    },
+    {
+      "cik": 88205,
+      "ticker": "SPW",
+      "sourceLine": 1465,
+      "entryEvidence": "entry-close-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "entry-close-unreconciled"
+    },
+    {
+      "cik": 1079577,
+      "ticker": "SFG",
+      "sourceLine": 1466,
+      "entryEvidence": "entry-close-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "entry-close-unreconciled"
+    },
+    {
+      "cik": 1022671,
+      "ticker": "STLD",
+      "sourceLine": 1467,
+      "entryEvidence": "fund-quote-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "fund-quote-unreconciled"
+    },
+    {
+      "cik": 815065,
+      "ticker": "STE",
+      "sourceLine": 1468,
+      "entryEvidence": "entry-quote-evidence-ready",
+      "exchange": "NYSE",
+      "price": 37.8,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "SHORT_HISTORY",
+        "NO_WINDOW_ZERO_START",
+        "PRICE_MISSING",
+        "STALE_DATA",
+        "CASH_DIVERGENCE",
+        "NORMALIZED_EPS",
+        "CASH_PERIOD_LAG"
+      ],
+      "forecast": {
+        "v3": 21.32,
+        "v3ContinuationCap2": 18.18,
+        "basis": "normalized",
+        "kernel": {
+          "model": "owner",
+          "base": 1.455,
+          "growthPct": 0,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": 13.4878,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": {
+        "v3": false,
+        "v3ContinuationCap2": false
+      }
+    },
+    {
+      "cik": 1013934,
+      "ticker": "STRA",
+      "sourceLine": 1469,
+      "entryEvidence": "entry-quote-evidence-ready",
+      "exchange": "NASDAQ",
+      "price": 56.02,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "SHORT_HISTORY",
+        "NO_WINDOW_ZERO_START",
+        "PRICE_MISSING",
+        "STALE_DATA",
+        "NORMALIZED_EPS",
+        "CASH_PERIOD_LAG"
+      ],
+      "forecast": {
+        "v3": 125.25,
+        "v3ContinuationCap2": 106.85,
+        "basis": "normalized",
+        "kernel": {
+          "model": "owner",
+          "base": 8.549,
+          "growthPct": 0,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": 3.5412,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": {
+        "v3": true,
+        "v3ContinuationCap2": true
+      }
+    },
+    {
+      "cik": 886835,
+      "ticker": "SPN",
+      "sourceLine": 1470,
+      "entryEvidence": "entry-close-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "entry-close-unreconciled"
+    },
+    {
+      "cik": 95521,
+      "ticker": "SVU",
+      "sourceLine": 1471,
+      "entryEvidence": "entry-quote-evidence-ready",
+      "exchange": "NYSE",
+      "price": 3.91,
+      "modelStatus": "refused",
+      "reasons": [
+        "NO_EPS",
+        "NO_GROWTH"
+      ],
+      "warnings": [
+        "PRICE_MISSING",
+        "CASH_PERIOD_LAG"
+      ],
+      "forecast": {
+        "v3": null,
+        "v3ContinuationCap2": null,
+        "basis": null,
+        "kernel": {
+          "model": "owner",
+          "base": null,
+          "growthPct": null,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": -7.7123,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": null
+    },
+    {
+      "cik": 719739,
+      "ticker": "SIVB",
+      "sourceLine": 1472,
+      "entryEvidence": "entry-quote-evidence-ready",
+      "exchange": "NASDAQ",
+      "price": 65.67,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "SHORT_HISTORY",
+        "NO_WINDOW_ZERO_START",
+        "PRICE_MISSING",
+        "STALE_DATA",
+        "CASH_PERIOD_LAG"
+      ],
+      "forecast": {
+        "v3": 43.99,
+        "v3ContinuationCap2": 43.99,
+        "basis": "normalized",
+        "kernel": {
+          "model": "residual",
+          "base": 3.0767,
+          "growthPct": 0,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": 51.5707,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": {
+        "v3": false,
+        "v3ContinuationCap2": false
+      }
+    },
+    {
+      "cik": 883241,
+      "ticker": "SNPS",
+      "sourceLine": 1473,
+      "entryEvidence": "fund-quote-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "fund-quote-unreconciled"
+    },
+    {
+      "cik": 18349,
+      "ticker": "SNV",
+      "sourceLine": 1474,
+      "entryEvidence": "entry-quote-evidence-ready",
+      "exchange": "NYSE",
+      "price": 2.52,
+      "modelStatus": "refused",
+      "reasons": [
+        "NON_POSITIVE_EPS",
+        "NO_GROWTH"
+      ],
+      "warnings": [
+        "PRICE_MISSING",
+        "STALE_DATA"
+      ],
+      "forecast": {
+        "v3": null,
+        "v3ContinuationCap2": null,
+        "basis": null,
+        "kernel": {
+          "model": "residual",
+          "base": null,
+          "growthPct": null,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": 4.0784,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": null
+    },
+    {
+      "cik": 890319,
+      "ticker": "TCO",
+      "sourceLine": 1475,
+      "entryEvidence": "entry-close-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "entry-close-unreconciled"
+    },
+    {
+      "cik": 814184,
+      "ticker": "TCB",
+      "sourceLine": 1476,
+      "entryEvidence": "entry-quote-evidence-ready",
+      "exchange": "NYSE",
+      "price": 13.5,
+      "modelStatus": "refused",
+      "reasons": [
+        "CASH_UNRECONCILED"
+      ],
+      "warnings": [
+        "SHORT_HISTORY",
+        "NO_WINDOW_ZERO_START",
+        "PRICE_MISSING",
+        "STALE_DATA",
+        "CASH_PERIOD_LAG"
+      ],
+      "forecast": {
+        "v3": null,
+        "v3ContinuationCap2": null,
+        "basis": "normalized",
+        "kernel": {
+          "model": "owner",
+          "base": 0.829,
+          "growthPct": 0,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": 10.6521,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": null
+    },
+    {
+      "cik": 790703,
+      "ticker": "TECD",
+      "sourceLine": 1477,
+      "entryEvidence": "fund-quote-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "fund-quote-unreconciled"
+    },
+    {
+      "cik": 842023,
+      "ticker": "TECH",
+      "sourceLine": 1478,
+      "entryEvidence": "entry-close-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "entry-close-unreconciled"
+    },
+    {
+      "cik": 96943,
+      "ticker": "TFX",
+      "sourceLine": 1479,
+      "entryEvidence": "entry-close-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "entry-close-unreconciled"
+    },
+    {
+      "cik": 1051512,
+      "ticker": "TDS",
+      "sourceLine": 1480,
+      "entryEvidence": "entry-close-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "entry-close-unreconciled"
+    },
+    {
+      "cik": 317771,
+      "ticker": null,
+      "sourceLine": 1481,
+      "entryEvidence": "issuer-symbol-unresolved",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "issuer-symbol-unresolved"
+    },
+    {
+      "cik": 1206264,
+      "ticker": "TPX",
+      "sourceLine": 1482,
+      "entryEvidence": "entry-close-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "entry-close-unreconciled"
+    },
+    {
+      "cik": 97216,
+      "ticker": "TEX",
+      "sourceLine": 1483,
+      "entryEvidence": "entry-quote-evidence-ready",
+      "exchange": "NYSE",
+      "price": 31.98,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "SHORT_HISTORY",
+        "PRICE_MISSING",
+        "STALE_DATA",
+        "NORMALIZED_EPS",
+        "REGIME_UNCERTAIN",
+        "CASH_PERIOD_LAG"
+      ],
+      "forecast": {
+        "v3": 10.67,
+        "v3ContinuationCap2": 9.1,
+        "basis": "normalized",
+        "kernel": {
+          "model": "owner",
+          "base": 0.728,
+          "growthPct": 0,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": 3.6694,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": {
+        "v3": false,
+        "v3ContinuationCap2": false
+      }
+    },
+    {
+      "cik": 730263,
+      "ticker": "THO",
+      "sourceLine": 1484,
+      "entryEvidence": "entry-quote-evidence-ready",
+      "exchange": "NYSE",
+      "price": 41.91,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "SHORT_HISTORY",
+        "NO_WINDOW_ZERO_START",
+        "PRICE_MISSING",
+        "CLASSIFICATION_UNVERIFIED"
+      ],
+      "forecast": {
+        "v3": 12.87,
+        "v3ContinuationCap2": 12.87,
+        "basis": "normalized",
+        "kernel": {
+          "model": "residual",
+          "base": 1.925,
+          "growthPct": 0,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": 9.1259,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": {
+        "v3": false,
+        "v3ContinuationCap2": false
+      }
+    },
+    {
+      "cik": 350907,
+      "ticker": "THOR",
+      "sourceLine": 1485,
+      "entryEvidence": "entry-close-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "entry-close-unreconciled"
+    },
+    {
+      "cik": 1085280,
+      "ticker": "TIBX",
+      "sourceLine": 1486,
+      "entryEvidence": "entry-close-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "entry-close-unreconciled"
+    },
+    {
+      "cik": 98222,
+      "ticker": null,
+      "sourceLine": 1487,
+      "entryEvidence": "issuer-symbol-unresolved",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "issuer-symbol-unresolved"
+    },
+    {
+      "cik": 98362,
+      "ticker": "TKR",
+      "sourceLine": 1488,
+      "entryEvidence": "entry-close-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "entry-close-unreconciled"
+    },
+    {
+      "cik": 794170,
+      "ticker": "TOL",
+      "sourceLine": 1489,
+      "entryEvidence": "entry-close-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "entry-close-unreconciled"
+    },
+    {
+      "cik": 98677,
+      "ticker": null,
+      "sourceLine": 1490,
+      "entryEvidence": "issuer-symbol-unresolved",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "issuer-symbol-unresolved"
+    },
+    {
+      "cik": 1470215,
+      "ticker": "TW",
+      "sourceLine": 1491,
+      "entryEvidence": "entry-close-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "entry-close-unreconciled"
+    },
+    {
+      "cik": 864749,
+      "ticker": "TRMB",
+      "sourceLine": 1493,
+      "entryEvidence": "entry-quote-evidence-ready",
+      "exchange": "NASDAQ",
+      "price": 63.26,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "SHORT_HISTORY",
+        "NO_WINDOW_ZERO_START",
+        "PRICE_MISSING",
+        "STALE_DATA"
+      ],
+      "forecast": {
+        "v3": 15.68,
+        "v3ContinuationCap2": 13.37,
+        "basis": "normalized",
+        "kernel": {
+          "model": "owner",
+          "base": 1.07,
+          "growthPct": 0,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": -1.4713,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": {
+        "v3": false,
+        "v3ContinuationCap2": false
+      }
+    },
+    {
+      "cik": 99780,
+      "ticker": "TRN",
+      "sourceLine": 1494,
+      "entryEvidence": "entry-quote-evidence-ready",
+      "exchange": "NYSE",
+      "price": 39.27,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "SHORT_HISTORY",
+        "NO_WINDOW_ZERO_START",
+        "PRICE_MISSING",
+        "STALE_DATA",
+        "NORMALIZED_EPS",
+        "CASH_PERIOD_LAG"
+      ],
+      "forecast": {
+        "v3": 13.86,
+        "v3ContinuationCap2": 11.82,
+        "basis": "normalized",
+        "kernel": {
+          "model": "owner",
+          "base": 0.946,
+          "growthPct": 0,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": 22.1388,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": {
+        "v3": false,
+        "v3ContinuationCap2": false
+      }
+    },
+    {
+      "cik": 1021162,
+      "ticker": "TGI",
+      "sourceLine": 1495,
+      "entryEvidence": "fund-quote-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "fund-quote-unreconciled"
+    },
+    {
+      "cik": 36146,
+      "ticker": "TRMK",
+      "sourceLine": 1496,
+      "entryEvidence": "entry-quote-evidence-ready",
+      "exchange": "NASDAQ",
+      "price": 23.05,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "SHORT_HISTORY",
+        "NO_WINDOW_ZERO_START",
+        "PRICE_MISSING",
+        "STALE_DATA",
+        "CLASSIFICATION_UNVERIFIED",
+        "CASH_PERIOD_LAG"
+      ],
+      "forecast": {
+        "v3": 14.64,
+        "v3ContinuationCap2": 14.64,
+        "basis": "normalized",
+        "kernel": {
+          "model": "residual",
+          "base": 1.546,
+          "growthPct": 0,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": 14.1588,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": {
+        "v3": false,
+        "v3ContinuationCap2": false
+      }
+    },
+    {
+      "cik": 1008654,
+      "ticker": "TUP",
+      "sourceLine": 1497,
+      "entryEvidence": "entry-quote-evidence-ready",
+      "exchange": "NYSE",
+      "price": 74.35,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "SHORT_HISTORY",
+        "NO_WINDOW_ZERO_START",
+        "PRICE_MISSING",
+        "STALE_DATA",
+        "CASH_PERIOD_LAG"
+      ],
+      "forecast": {
+        "v3": 48.11,
+        "v3ContinuationCap2": 41.04,
+        "basis": "normalized",
+        "kernel": {
+          "model": "owner",
+          "base": 3.284,
+          "growthPct": 0,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": 4.1075,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": {
+        "v3": false,
+        "v3ContinuationCap2": false
+      }
+    },
+    {
+      "cik": 1057758,
+      "ticker": "TWTC",
+      "sourceLine": 1498,
+      "entryEvidence": "fund-quote-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "fund-quote-unreconciled"
+    },
+    {
+      "cik": 74208,
+      "ticker": "UDR",
+      "sourceLine": 1499,
+      "entryEvidence": "entry-close-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "entry-close-unreconciled"
+    },
+    {
+      "cik": 884614,
+      "ticker": "UGI",
+      "sourceLine": 1500,
+      "entryEvidence": "entry-quote-evidence-ready",
+      "exchange": "NYSE",
+      "price": 35.07,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "SHORT_HISTORY",
+        "PRICE_MISSING",
+        "STALE_DATA",
+        "REGIME_UNCERTAIN"
+      ],
+      "forecast": {
+        "v3": 30.11,
+        "v3ContinuationCap2": 25.69,
+        "basis": "normalized",
+        "kernel": {
+          "model": "owner",
+          "base": 2.0553,
+          "growthPct": 0,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": -1.3903,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": {
+        "v3": false,
+        "v3ContinuationCap2": false
+      }
+    },
+    {
+      "cik": 1336917,
+      "ticker": "UA",
+      "sourceLine": 1501,
+      "entryEvidence": "fund-quote-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "fund-quote-unreconciled"
+    },
+    {
+      "cik": 798949,
+      "ticker": "UNT",
+      "sourceLine": 1528,
+      "entryEvidence": "entry-quote-evidence-ready",
+      "exchange": "NYSE",
+      "price": 47.88,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "SHORT_HISTORY",
+        "NO_WINDOW_ZERO_START",
+        "PRICE_MISSING",
+        "STALE_DATA",
+        "CASH_PERIOD_LAG"
+      ],
+      "forecast": {
+        "v3": 38.52,
+        "v3ContinuationCap2": 32.86,
+        "basis": "normalized",
+        "kernel": {
+          "model": "owner",
+          "base": 2.629,
+          "growthPct": 0,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": 39.2558,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": {
+        "v3": false,
+        "v3ContinuationCap2": false
+      }
+    },
+    {
+      "cik": 1082554,
+      "ticker": "UTHR",
+      "sourceLine": 1530,
+      "entryEvidence": "entry-close-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "entry-close-unreconciled"
+    },
+    {
+      "cik": 102037,
+      "ticker": "UVV",
+      "sourceLine": 1531,
+      "entryEvidence": "entry-quote-evidence-ready",
+      "exchange": "NYSE",
+      "price": 54.44,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "SHORT_HISTORY",
+        "NO_WINDOW_ZERO_START",
+        "PRICE_MISSING",
+        "STALE_DATA",
+        "CASH_PERIOD_LAG"
+      ],
+      "forecast": {
+        "v3": 65.84,
+        "v3ContinuationCap2": 56.17,
+        "basis": "normalized",
+        "kernel": {
+          "model": "owner",
+          "base": 4.494,
+          "growthPct": 0,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": 39.0879,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": {
+        "v3": true,
+        "v3ContinuationCap2": true
+      }
+    },
+    {
+      "cik": 102379,
+      "ticker": "URS",
+      "sourceLine": 1534,
+      "entryEvidence": "entry-quote-evidence-ready",
+      "exchange": "NYSE",
+      "price": 41.94,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "SHORT_HISTORY",
+        "NO_WINDOW_ZERO_START",
+        "PRICE_MISSING",
+        "STALE_DATA",
+        "NORMALIZED_EPS",
+        "CASH_PERIOD_LAG"
+      ],
+      "forecast": {
+        "v3": 37.95,
+        "v3ContinuationCap2": 32.37,
+        "basis": "median-fallback",
+        "kernel": {
+          "model": "owner",
+          "base": 2.59,
+          "growthPct": 0,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": 2.4502,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": {
+        "v3": false,
+        "v3ContinuationCap2": false
+      }
+    },
+    {
+      "cik": 1124827,
+      "ticker": "UTIW",
+      "sourceLine": 1535,
+      "entryEvidence": "entry-close-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "entry-close-unreconciled"
+    },
+    {
+      "cik": 883293,
+      "ticker": "VCI",
+      "sourceLine": 1536,
+      "entryEvidence": "fund-quote-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "fund-quote-unreconciled"
+    },
+    {
+      "cik": 714310,
+      "ticker": "VLY",
+      "sourceLine": 1537,
+      "entryEvidence": "entry-close-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "entry-close-unreconciled"
+    },
+    {
+      "cik": 102729,
+      "ticker": "VMI",
+      "sourceLine": 1538,
+      "entryEvidence": "entry-close-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "entry-close-unreconciled"
+    },
+    {
+      "cik": 102741,
+      "ticker": "VAL",
+      "sourceLine": 1539,
+      "entryEvidence": "entry-quote-evidence-ready",
+      "exchange": "NYSE",
+      "price": 66.32,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "CAPPED_GROWTH",
+        "SHORT_HISTORY",
+        "PRICE_MISSING",
+        "CASH_MIDPOINT",
+        "NORMALIZED_EPS"
+      ],
+      "forecast": {
+        "v3": 50.98,
+        "v3ContinuationCap2": 42.8,
+        "basis": "midpoint",
+        "kernel": {
+          "model": "owner",
+          "base": 1.8773,
+          "growthPct": 15,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": -4.0607,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": {
+        "v3": false,
+        "v3ContinuationCap2": false
+      }
+    },
+    {
+      "cik": 1080034,
+      "ticker": "VCLK",
+      "sourceLine": 1540,
+      "entryEvidence": "fund-quote-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "fund-quote-unreconciled"
+    },
+    {
+      "cik": 817366,
+      "ticker": "WOOF",
+      "sourceLine": 1541,
+      "entryEvidence": "fund-quote-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "fund-quote-unreconciled"
+    },
+    {
+      "cik": 1096385,
+      "ticker": "VVC",
+      "sourceLine": 1542,
+      "entryEvidence": "entry-close-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "entry-close-unreconciled"
+    },
+    {
+      "cik": 1312073,
+      "ticker": "PAY",
+      "sourceLine": 1543,
+      "entryEvidence": "entry-close-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "entry-close-unreconciled"
+    },
+    {
+      "cik": 103730,
+      "ticker": null,
+      "sourceLine": 1545,
+      "entryEvidence": "issuer-symbol-unresolved",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "issuer-symbol-unresolved"
+    },
+    {
+      "cik": 1052100,
+      "ticker": "WDR",
+      "sourceLine": 1547,
+      "entryEvidence": "entry-quote-evidence-ready",
+      "exchange": null,
+      "price": 39.49,
+      "modelStatus": "exchange-or-share-class-review"
+    },
+    {
+      "cik": 801351,
+      "ticker": "WRC",
+      "sourceLine": 1548,
+      "entryEvidence": "fund-quote-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "fund-quote-unreconciled"
+    },
+    {
+      "cik": 936528,
+      "ticker": "WAFD",
+      "sourceLine": 1549,
+      "entryEvidence": "fund-quote-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "fund-quote-unreconciled"
+    },
+    {
+      "cik": 1057058,
+      "ticker": "WCN",
+      "sourceLine": 1550,
+      "entryEvidence": "entry-close-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "entry-close-unreconciled"
+    },
+    {
+      "cik": 105016,
+      "ticker": null,
+      "sourceLine": 1551,
+      "entryEvidence": "issuer-symbol-unresolved",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "issuer-symbol-unresolved"
+    },
+    {
+      "cik": 801337,
+      "ticker": "WBS",
+      "sourceLine": 1552,
+      "entryEvidence": "entry-quote-evidence-ready",
+      "exchange": "NYSE",
+      "price": 22.17,
+      "modelStatus": "refused",
+      "reasons": [
+        "NO_EPS",
+        "NO_GROWTH"
+      ],
+      "warnings": [
+        "PRICE_MISSING",
+        "STALE_DATA"
+      ],
+      "forecast": {
+        "v3": null,
+        "v3ContinuationCap2": null,
+        "basis": null,
+        "kernel": {
+          "model": "residual",
+          "base": null,
+          "growthPct": null,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": 14180.667,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": null
+    },
+    {
+      "cik": 828916,
+      "ticker": "WRI",
+      "sourceLine": 1553,
+      "entryEvidence": "entry-quote-evidence-ready",
+      "exchange": "NYSE",
+      "price": 28.72,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "SHORT_HISTORY",
+        "NO_WINDOW_ZERO_START",
+        "PRICE_MISSING",
+        "STALE_DATA",
+        "NORMALIZED_EPS",
+        "CASH_PERIOD_LAG"
+      ],
+      "forecast": {
+        "v3": 4.88,
+        "v3ContinuationCap2": 4.16,
+        "basis": "normalized",
+        "kernel": {
+          "model": "owner",
+          "base": 0.333,
+          "growthPct": 0,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": 14.7788,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": {
+        "v3": false,
+        "v3ContinuationCap2": false
+      }
+    },
+    {
+      "cik": 1279363,
+      "ticker": "WCG",
+      "sourceLine": 1554,
+      "entryEvidence": "entry-close-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "entry-close-unreconciled"
+    },
+    {
+      "cik": 30697,
+      "ticker": "WEN",
+      "sourceLine": 1555,
+      "entryEvidence": "fund-quote-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "fund-quote-unreconciled"
+    },
+    {
+      "cik": 793074,
+      "ticker": "WERN",
+      "sourceLine": 1556,
+      "entryEvidence": "fund-quote-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "fund-quote-unreconciled"
+    },
+    {
+      "cik": 311094,
+      "ticker": "WABC",
+      "sourceLine": 1557,
+      "entryEvidence": "entry-quote-evidence-ready",
+      "exchange": "NASDAQ",
+      "price": 44.47,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "SHORT_HISTORY",
+        "NO_WINDOW_ZERO_START",
+        "PRICE_MISSING",
+        "STALE_DATA",
+        "CLASSIFICATION_UNVERIFIED",
+        "CASH_PERIOD_LAG"
+      ],
+      "forecast": {
+        "v3": 20.87,
+        "v3ContinuationCap2": 20.87,
+        "basis": "normalized",
+        "kernel": {
+          "model": "residual",
+          "base": 3.219,
+          "growthPct": 0,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": 14.207,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": {
+        "v3": false,
+        "v3ContinuationCap2": false
+      }
+    },
+    {
+      "cik": 54507,
+      "ticker": "WR",
+      "sourceLine": 1558,
+      "entryEvidence": "entry-close-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "entry-close-unreconciled"
+    },
+    {
+      "cik": 1103601,
+      "ticker": "WGL",
+      "sourceLine": 1559,
+      "entryEvidence": "entry-quote-evidence-ready",
+      "exchange": "NYSE",
+      "price": 41.73,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "SHORT_HISTORY",
+        "PRICE_MISSING",
+        "STALE_DATA",
+        "OWNER_BASE_GAP"
+      ],
+      "forecast": {
+        "v3": 41.64,
+        "v3ContinuationCap2": 35.36,
+        "basis": "normalized",
+        "kernel": {
+          "model": "owner",
+          "base": 2.4173,
+          "growthPct": 3.85,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": 22.7203,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": {
+        "v3": false,
+        "v3ContinuationCap2": false
+      }
+    },
+    {
+      "cik": 719955,
+      "ticker": "WSM",
+      "sourceLine": 1560,
+      "entryEvidence": "entry-quote-evidence-ready",
+      "exchange": "NYSE",
+      "price": 43.6,
+      "modelStatus": "ok",
+      "reasons": [],
+      "warnings": [
+        "SHORT_HISTORY",
+        "NO_WINDOW_ZERO_START",
+        "PRICE_MISSING",
+        "CASH_MIDPOINT",
+        "CASH_PERIOD_LAG"
+      ],
+      "forecast": {
+        "v3": 31.46,
+        "v3ContinuationCap2": 26.83,
+        "basis": "midpoint",
+        "kernel": {
+          "model": "owner",
+          "base": 2.1471,
+          "growthPct": 0,
+          "discountRatePct": 10,
+          "terminalGrowthRatePct": 4,
+          "years": 10,
+          "yearsOfTerminalGrowth": 10,
+          "tangibleBook": 11.7774,
+          "baseUnit": "USD/ordinary-share",
+          "growthUnit": "percent-per-year",
+          "discountRateUnit": "percent-per-year",
+          "terminalGrowthRateUnit": "percent-per-year"
+        }
+      },
+      "signals": {
+        "v3": false,
+        "v3ContinuationCap2": false
+      }
+    },
+    {
+      "cik": 350077,
+      "ticker": "WMS",
+      "sourceLine": 1561,
+      "entryEvidence": "fund-quote-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "fund-quote-unreconciled"
+    },
+    {
+      "cik": 108312,
+      "ticker": "WWD",
+      "sourceLine": 1562,
+      "entryEvidence": "entry-close-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "entry-close-unreconciled"
+    },
+    {
+      "cik": 789460,
+      "ticker": null,
+      "sourceLine": 1563,
+      "entryEvidence": "issuer-symbol-unresolved",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "issuer-symbol-unresolved"
+    },
+    {
+      "cik": 108516,
+      "ticker": "WOR",
+      "sourceLine": 1564,
+      "entryEvidence": "entry-close-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "entry-close-unreconciled"
+    },
+    {
+      "cik": 1309108,
+      "ticker": "WXS",
+      "sourceLine": 1569,
+      "entryEvidence": "fund-quote-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "fund-quote-unreconciled"
+    },
+    {
+      "cik": 877212,
+      "ticker": "ZBRA",
+      "sourceLine": 1571,
+      "entryEvidence": "fund-quote-unreconciled",
+      "exchange": null,
+      "price": null,
+      "modelStatus": "fund-quote-unreconciled"
+    }
+  ]
+}

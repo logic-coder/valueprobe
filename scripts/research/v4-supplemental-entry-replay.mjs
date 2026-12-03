@@ -8,30 +8,34 @@ import { CONTINUATION_CANDIDATE } from './v4-continuation-policy.mjs'
 import { continuationFairValue } from './v4-ten-year-safety-margin.mjs'
 
 const inputSha256 = {}
-function read (name) {
-  const file = new URL(`./v4-evidence/${name}`, import.meta.url)
+function read (name, directory = './v4-evidence/') {
+  const file = new URL(`${directory}${name}`, import.meta.url)
   const bytes = readFileSync(file)
   inputSha256[name] = createHash('sha256').update(bytes).digest('hex')
   return JSON.parse(bytes)
 }
 
-const originalName = 'select-sector-entry-replay-2015.json'
-const quotesName = 'select-sector-supplemental-quote-evidence-2015.json'
-const listingsName = 'select-sector-supplemental-covers-2015.json'
-const original = read(originalName)
+const midcap = process.argv.includes('--midcap')
+const registrationName = 'v4-continuation-preregistration-2013-midcap.json'
+const quotesName = midcap ? 'midcap-400-quote-evidence-2013.json' : 'select-sector-supplemental-quote-evidence-2015.json'
+const listingsName = midcap ? 'midcap-400-covers-2013.json' : 'select-sector-supplemental-covers-2015.json'
+const original = midcap ? read(registrationName, './') : read('select-sector-entry-replay-2015.json')
 const quotes = read(quotesName)
 const listings = read(listingsName)
-const factsFile = new URL('../../tmp-sec-fsds/select-sector-supplemental-companyfacts-asof-2015.json.gz', import.meta.url)
+const factsName = midcap ? 'midcap-400-companyfacts-asof-2013.json.gz' : 'select-sector-supplemental-companyfacts-asof-2015.json.gz'
+const factsFile = new URL(`../../tmp-sec-fsds/${factsName}`, import.meta.url)
 const factsBytes = gunzipSync(readFileSync(factsFile))
 const facts = JSON.parse(factsBytes)
 const factsPayloadSha256 = createHash('sha256').update(factsBytes).digest('hex')
-const { decisionAt, rate } = original
+const decisionAt = midcap ? original.universe.decisionAt : original.decisionAt
+const rate = midcap ? { ...original.rate, decisionAt } : original.rate
 assert.ok([quotes, listings, facts].every((bundle) => bundle.decisionAt === decisionAt))
 assert.equal(listings.role, 'entry-exchanges-and-common-share-covers')
-assert.equal(quotes.role, 'supplemental-market-evidence-before-exchange-class-and-claim-verification')
+assert.equal(quotes.role, `${midcap ? 'midcap' : 'supplemental'}-market-evidence-before-exchange-class-and-claim-verification`)
 assert.equal(facts.role, 'entry-company-facts-before-valuation-and-share-unit-audit')
 assert.equal(facts.inputSha256[listingsName], inputSha256[listingsName])
 assert.equal(listings.inputSha256[quotesName], inputSha256[quotesName])
+if (midcap) assert.equal(facts.inputSha256[registrationName], inputSha256[registrationName])
 assert.deepEqual(original.candidate, CONTINUATION_CANDIDATE)
 assert.ok(rate.publishedAt < decisionAt && rate.decisionAt === decisionAt)
 
@@ -43,7 +47,10 @@ const byCik = (rows) => {
 const listed = byCik(listings.securities)
 const packs = byCik(facts.issuers)
 const originalIssuers = new Set(read('select-sector-expanded-entry-replay-2015.json').issuers.map(({ cik }) => cik))
-const market = { bundle: { rates: [rate], quotes: [] }, sha256: original.sourceSha256.market }
+if (midcap) {
+  for (const { cik } of read('select-sector-supplemental-entry-replay-2015.json').issuers) originalIssuers.add(cik)
+}
+const market = { bundle: { rates: [rate], quotes: [] }, sha256: midcap ? inputSha256[registrationName] : original.sourceSha256.market }
 const filingTimes = new Map()
 const candidateId = CONTINUATION_CANDIDATE.id
 
@@ -78,9 +85,10 @@ const counts = { issuerLeads: issuers.length, listingVerified: listings.counts['
   candidatePositive: issuers.filter(({ signals }) => signals?.[candidateId]).length,
   signalRemoved: issuers.filter(({ signals }) => signals?.v3 && !signals[candidateId]).length,
   scoredIssuers: 0 }
-const report = { schemaVersion: 1, role: 'supplemental-entry-replay-before-successor-and-cash-outcome-verification',
+const report = { schemaVersion: 1, role: `${midcap ? 'midcap' : 'supplemental'}-entry-replay-before-successor-and-cash-outcome-verification`,
   decisionAt, baseline: 'v3', candidate: CONTINUATION_CANDIDATE, rate, inputSha256, factsPayloadSha256, counts, issuers }
-const output = new URL('./v4-evidence/select-sector-supplemental-entry-replay-2015.json', import.meta.url)
+const outputName = midcap ? 'midcap-400-entry-replay-2013.json' : 'select-sector-supplemental-entry-replay-2015.json'
+const output = new URL(`./v4-evidence/${outputName}`, import.meta.url)
 const body = `${JSON.stringify(report, null, 2)}\n`
 if (process.argv.includes('--check')) assert.equal(readFileSync(output, 'utf8'), body)
 else {

@@ -35,45 +35,54 @@ def control_points(pack, decision_at):
     return points
 
 
-def verify_control(pack, source, decision_at):
+def verify_control(pack, source, decision_at, expected_tags=CONTROL_TAGS):
     original = control_points(read_json(source), decision_at)
     archived = control_points(pack, decision_at)
     overlap = original.keys() & archived.keys()
-    # Each core concept must have independent corroboration. Retain source-only keys for audit.
-    if len(overlap) < 100 or set(key[1] for key in overlap) != CONTROL_TAGS:
-        raise ValueError("Company Facts control does not cover all six core concepts")
+    # Retain source-only keys and require corroboration of the registered concepts.
+    if len(overlap) < 100 or set(key[1] for key in overlap) != expected_tags:
+        raise ValueError(f"Company Facts control does not cover the expected tags: {pack['cik']}")
     conflicts = [key for key in overlap if original[key] != archived[key]]
     if conflicts:
         raise ValueError(f"Company Facts control values differ at {conflicts[0]}")
     return {"cik": pack["cik"], "sourceSha256": file_hash(source), "matchedKeys": len(overlap),
             "originalOnlyKeys": len(original) - len(overlap), "mirrorOnlyKeys": len(archived) - len(overlap),
-            "concepts": sorted(CONTROL_TAGS)}
+            "concepts": sorted(expected_tags)}
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data-dir", type=Path, default=Path("tmp-sec-fsds"))
-    parser.add_argument("--supplemental", action="store_true")
+    cohort = parser.add_mutually_exclusive_group()
+    cohort.add_argument("--supplemental", action="store_true")
+    cohort.add_argument("--midcap", action="store_true")
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args()
     if (args.data_dir / "revision.txt").read_text(encoding="utf-8").strip() != REVISION:
         raise ValueError("Unexpected mirror revision")
-    registration = EVIDENCE.parent / "v4-continuation-preregistration-2015.json"
-    inventory = EVIDENCE / ("select-sector-supplemental-covers-2015.json" if args.supplemental else "select-sector-fsds-annual-map-2015.json")
-    identities = EVIDENCE / ("select-sector-fsds-supplemental-identities-2015.json" if args.supplemental else "select-sector-fsds-intake-2015.json")
+    base_registration = EVIDENCE.parent / "v4-continuation-preregistration-2015.json"
+    registration = EVIDENCE.parent / "v4-continuation-preregistration-2013-midcap.json" if args.midcap else base_registration
+    inventory = EVIDENCE / ("midcap-400-covers-2013.json" if args.midcap else
+                            "select-sector-supplemental-covers-2015.json" if args.supplemental else "select-sector-fsds-annual-map-2015.json")
+    identities = EVIDENCE / ("midcap-400-asof-issuer-leads-2013.json" if args.midcap else
+                             "select-sector-fsds-supplemental-identities-2015.json" if args.supplemental else "select-sector-fsds-intake-2015.json")
     timing = EVIDENCE / "select-sector-precise-filing-dates-2015.json.gz"
     originals = {cik: EVIDENCE.parent / "v4-source-facts" / f"{cik}.json.gz" for cik in CONTROLS}
     decision_at = read_json(registration)["universe"]["decisionAt"]
     annual = read_json(inventory)
     intake = read_json(identities)
     precise = read_json(timing)
-    if any(bundle["decisionAt"] != decision_at for bundle in (annual, intake, precise)):
+    if any(bundle["decisionAt"] != decision_at for bundle in (annual, intake)) or (not args.midcap and precise["decisionAt"] != decision_at):
         raise ValueError("Source inventories disagree on the cutoff")
-    if args.supplemental:
+    from_listings = args.supplemental or args.midcap
+    if from_listings:
         if annual["inputSha256"]["entryFilingIndex"] != entry_filing_digest(precise):
-            raise ValueError("Supplemental covers require the pinned entry filing index")
+            raise ValueError("Historical covers require the pinned entry filing index")
+        if args.midcap and (annual["inputSha256"].get(registration.name) != file_hash(registration) or
+                            intake["registrationSha256"] != file_hash(registration)):
+            raise ValueError("Midcap filings do not refer to the registered entry cohort")
         ciks = sorted(row["cik"] for row in annual["securities"] if row["status"] == "ordinary-listing-verified")
-        previous_ciks = set(read_json(registration)["independence"]["priorIssuerCiks"])
+        previous_ciks = set(read_json(base_registration)["independence"]["priorIssuerCiks"])
         if previous_ciks.intersection(ciks) or len(set(ciks)) != len(ciks):
             raise ValueError("Supplemental covers include duplicate or previously researched issuers")
     else:
@@ -81,14 +90,14 @@ def main():
     if set(CONTROLS).intersection(ciks):
         raise ValueError("An archive control entered the independent group")
     names = {entry["cik"]: entry["filedName"] for row in intake["rows"] for entry in row["matches"]
-             if not args.supplemental or row["status"] == "pending-security-and-succession-verification"}
+             if not from_listings or row["status"] == "pending-security-and-succession-verification"}
     names.update({cik: read_json(source)["entityName"] for cik, source in originals.items()})
     packs = {cik: {"cik": cik, "entityName": names[cik], "facts": {}} for cik in [*ciks, *CONTROLS]}
     facts_paths, facts_hashes = archived_shards(args.data_dir, "companyfacts", "sec/companyfacts/facts", 420)
     submissions_paths, submissions_hashes = archived_shards(args.data_dir, "submissions", "sec/submissions/filings", 92)
     if precise["submissionsShardSha256"] != submissions_hashes:
         raise ValueError("Submissions changed after filing-date reconciliation")
-    if args.supplemental:
+    if from_listings:
         pinned_facts = read_json(EVIDENCE / "select-sector-companyfacts-asof-2015.json.gz")
         if facts_hashes != pinned_facts["companyFactsShardSha256"]:
             raise ValueError("Supplemental facts must use the same pinned archive as the original cohort")
@@ -130,7 +139,11 @@ def main():
                 bucket.setdefault(unit, []).append(item)
                 counts[cik]["reconciledFacts"] += 1
                 filing_sets[cik].add(accession)
-    cross_checks = [verify_control(packs[cik], source, decision_at) for cik, source in originals.items()]
+    # Apple's historical extract has no standard PP&E purchase tag before this cutoff.
+    # 3M independently corroborates that tag for the same cohort.
+    cross_checks = [verify_control(packs[cik], source, decision_at,
+                                   CONTROL_TAGS - {"PaymentsToAcquirePropertyPlantAndEquipment"} if args.midcap and cik == 320193 else CONTROL_TAGS)
+                    for cik, source in originals.items()]
     total = sum((counts[cik] for cik in ciks), Counter())
     data = {
         "schemaVersion": 1, "role": "entry-company-facts-before-valuation-and-share-unit-audit", "revision": REVISION,
@@ -142,7 +155,8 @@ def main():
         "issuers": [{**pack, "counts": {**counts[cik], "matchedFilings": len(filing_sets[cik])}} for cik, pack in packs.items()],
     }
     content = (json.dumps(data, ensure_ascii=False, separators=(",", ":")) + "\n").encode("utf-8")
-    output = (args.data_dir / "select-sector-supplemental-companyfacts-asof-2015.json.gz" if args.supplemental else
+    output = (args.data_dir / "midcap-400-companyfacts-asof-2013.json.gz" if args.midcap else
+              args.data_dir / "select-sector-supplemental-companyfacts-asof-2015.json.gz" if args.supplemental else
               EVIDENCE / "select-sector-companyfacts-asof-2015.json.gz")
     if args.check:
         if gzip.decompress(output.read_bytes()) != content:

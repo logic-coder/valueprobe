@@ -38,6 +38,8 @@
 
 `python scripts/research/v4-exchange-cover-intake.py --midcap --check` 从已核报价的 128 家核对入场前最近一份可用年报。116 家通过普通股和上市地检查，其中 NYSE 100 家、Nasdaq 16 家。9 家仍需核对交易所或股份类别，2 家未核实证券登记表，1 家的原报封面尚不可用。报告保留来源与封面文本指纹，并继续保留所有待核记录。 [Acuity Brands 同期年报](https://www.sec.gov/Archives/edgar/data/1144215/000114421512000139/ayi-2012831x10k.htm)
 
+`python scripts/research/v4-companyfacts-intake.py --midcap` 提取并匹配 116 家在入场日前的 377,391 条财报事实。Apple 和 3M 只作档案对照，共核对 462 条同期事实。随后运行 `npx vite-node --script scripts/research/v4-supplemental-entry-replay.mjs --midcap --check`。115 家进入估值复算，101 家有可比公允价，v3 有 18 个正安全边际信号，候选有 13 个，5 个由正转非正。三批共录得 309 家可比、77 个 v3 正信号和 49 个候选正信号，结果期仍须核验。不同批次的发行人和已知继承路径按冻结规则排除重叠，行业门槛需等同期行业与现金归属证据完成后独立核对。
+
 `python scripts/research/v4-fsds-intake.py --supplemental-identities --check` 用同一批入场前 SEC 申报初筛补充名单。62 条与旧名单或既有研究的发行人 CIK 重叠，1 条为重复发行人线索，1 条有多个名称匹配，49 条暂无匹配，余下 246 条具有唯一发行人线索。名称匹配只用于寻找同期原报，上市证券、股份类别与经济继承仍须核实。目前补充名单无已评分样本。
 
 `python scripts/research/v4-supplemental-quote-evidence.py --check` 从同一批 246 个发行人线索核对历史交易代码及入场报价。命令读取 `tmp-sec-fsds/2015q1_form345-complete.zip`，按归档指纹校验 SEC 一季度持股申报，且与 176 份先前查明的原始 XML 对账。代码须有两个入场前的不同申报日支持，且该窗口内对应唯一发行人。基金持仓市值除以股数须与 WIKI 年末原始收盘价吻合，入场日原始收盘价再与次日的 SEC 结算记录对账。179 条完成报价核验，41 条待核入场收盘价，5 条待核年末持仓价格，21 条待核代码。后续估值仍须核实交易所、股份类别与股权承继。 [SEC 持股申报归档](https://www.sec.gov/data-research/sec-markets-data/insider-transactions-data-sets) · [SEC 结算字段说明](https://www.sec.gov/data/foiadocsfailsdatahtm)
