@@ -1,0 +1,117 @@
+import assert from 'node:assert/strict'
+import { createHash } from 'node:crypto'
+import { readFileSync, renameSync, writeFileSync } from 'node:fs'
+import { classifyContinuationOutcome, CONTINUATION_CANDIDATE } from './v4-continuation-policy.mjs'
+import { fullTenYearPeriods } from './v4-research-validation-lib.mjs'
+import { cashRowsForEntry, valueTenYearCash } from './v4-ten-year-safety-margin.mjs'
+
+const cohorts = [
+  ['select-sector-expanded-entry-replay-2015', 'select-sector-ownership-cash-evidence-2015'],
+  ['select-sector-supplemental-entry-replay-2015', 'select-sector-supplemental-ownership-cash-2015'],
+  ['midcap-400-entry-replay-2013', 'midcap-400-ownership-cash-2013'],
+]
+const scenarios = {
+  fiscalWindowReported: { withinAnniversary: false, deduct: false },
+  fiscalWindowLessDisclosedCashCosts: { withinAnniversary: false, deduct: true },
+  fullPeriodsInsideAnniversaryReported: { withinAnniversary: true, deduct: false },
+  fullPeriodsInsideAnniversaryLessDisclosedCashCosts: { withinAnniversary: true, deduct: true },
+}
+const inputSha256 = {}
+function read (name) {
+  const bytes = readFileSync(new URL(`./v4-evidence/${name}.json`, import.meta.url))
+  inputSha256[name] = createHash('sha256').update(bytes).digest('hex')
+  return JSON.parse(bytes)
+}
+
+function sensitivity (rows, entry, decisionAt, { deduct }) {
+  const basicSharesTag = 'WeightedAverageNumberOfSharesOutstandingBasic'
+  const cash = rows.map((row) => {
+    const shares = row.alignedFacts[basicSharesTag]
+    assert.ok(shares > 0 && row.cfoUSD != null && row.capexUSD != null)
+    const cashCosts = (row.alignedFacts.PaymentsToAcquireBusinessesNetOfCashAcquired ?? 0) +
+      (row.financingCashUSD?.awardTaxWithholding ?? 0) + (row.financingCashUSD?.deferredAcquisitionCash ?? 0)
+    const reported = { ...row, availableAt: row.filed, ocf: Number(row.cfoUSD), capex: Number(row.capexUSD) }
+    const [unadjusted] = cashRowsForEntry([reported], decisionAt, shares)
+    return { ...unadjusted, transition: row.cashDurationQuarters != null,
+      explicitCashPerWeightedShare: unadjusted.cashPerEntryShare - (deduct ? cashCosts * unadjusted.postDays / unadjusted.totalDays / shares : 0) }
+  })
+  const end = cash.at(-1)
+  const rate = entry.forecast.kernel.discountRatePct
+  const values = valueTenYearCash(cash.map((row) => row.explicitCashPerWeightedShare), cash.map((row) => row.years), rate)
+  // A stub contributes to the explicit period. Continuation uses three annual cash bases with the actual horizon discount.
+  const anchors = cash.filter((row) => !row.transition && row.postDays === row.totalDays).slice(-3)
+  const tail = anchors.map((row) => ({ cashPerEntryShare: row.cashPerEntryShare, years: end.years }))
+  return { periodStart: cash[0].periodStart, periodEnd: end.periodEnd,
+    explicitCashPresentValue: values.explicitOperatingValue,
+    conditionalOutcome: classifyContinuationOutcome(entry.price, { status: 'resolved', discountRatePct: rate, annualRows: tail, values }) }
+}
+
+const settlement = read('select-sector-settlement-identity-audit-2015')
+const originalSectors = new Map(settlement.securities.map(({ cik, holding }) => [cik, holding.sector]))
+const sample = cohorts.flatMap(([entryFile, cashFile]) => {
+  const replay = read(entryFile)
+  const basis = read(cashFile)
+  assert.deepEqual(replay.candidate, CONTINUATION_CANDIDATE)
+  assert.equal(basis.role, 'first-annual-filing-cash-and-share-claim-inputs')
+  const { decisionAt } = replay
+  assert.equal(basis.decisionAt, decisionAt)
+  const date = new Date(`${decisionAt}T00:00:00Z`)
+  date.setUTCFullYear(date.getUTCFullYear() + 10)
+  const anniversary = date.toISOString().slice(0, 10)
+  const cashByCik = new Map(basis.issuers.map((row) => [row.cik, row]))
+  return replay.issuers.filter(({ signals }) => signals).map((entry) => {
+    const candidate = entry.signals[CONTINUATION_CANDIDATE.id]
+    const group = entry.signals.v3 ? (candidate ? 'retainedPositive' : 'removedPositive') : (candidate ? 'addedPositive' : 'neitherPositive')
+    const sector = entry.sector ?? (decisionAt === settlement.decisionAt ? originalSectors.get(entry.cik) : null) ?? null
+    const row = { cik: entry.cik, ticker: entry.ticker, decisionAt, anniversary, group, sector, price: entry.price,
+      model: entry.forecast.kernel.model, v3: entry.forecast.v3, candidate: entry.forecast[CONTINUATION_CANDIDATE.id] }
+    const cash = cashByCik.get(entry.cik)
+    if (!cash?.continuousSourceHorizons.includes(10)) return { ...row, status: 'continuous-source-fields-missing' }
+    if (row.model !== 'owner') return { ...row, status: 'other-valuation-model' }
+    const full = fullTenYearPeriods(cash.filings, decisionAt)
+    assert.ok(full.length >= 10 && full.at(-1).periodEnd >= anniversary)
+    const inside = full.filter(({ periodStart, periodEnd }) => periodStart > decisionAt && periodEnd <= anniversary)
+    return { ...row, status: 'conditional-cash-only', inputAccessions: full.map(({ accession }) => accession),
+      hasUnresolvedFinancingLines: full.some(({ disputedFinancingCash }) => disputedFinancingCash?.length > 0),
+      scenarios: Object.fromEntries(Object.entries(scenarios).map(([name, options]) => [name,
+        sensitivity(options.withinAnniversary ? inside : full, entry, decisionAt, options)])) }
+  })
+})
+assert.equal(sample.length, new Set(sample.map(({ cik }) => cik)).size)
+const outcomes = ['supported', 'continuation-dependent', 'overturned', 'insufficient-evidence']
+const summary = Object.fromEntries(['retainedPositive', 'removedPositive', 'addedPositive', 'neitherPositive'].map((group) => {
+  const entries = sample.filter((row) => row.group === group)
+  const conditional = entries.filter((row) => row.status === 'conditional-cash-only')
+  const tables = Object.fromEntries(Object.keys(scenarios).map((name) => [name, Object.fromEntries(outcomes.map((outcome) => [outcome,
+    conditional.filter((row) => row.scenarios[name].conditionalOutcome === outcome).length]))]))
+  const outcomeChanges = conditional.filter((row) => new Set(Object.values(row.scenarios).map(({ conditionalOutcome }) => conditionalOutcome)).size > 1)
+  return [group, { comparable: entries.length, conditional: conditional.length,
+    sourceFieldsMissing: entries.filter((row) => row.status === 'continuous-source-fields-missing').length,
+    otherValuationModel: entries.filter((row) => row.status === 'other-valuation-model').length,
+    classificationChanges: outcomeChanges.map(({ ticker }) => ticker), scenarios: tables }]
+}))
+const observedSignalRates = Object.fromEntries(Object.keys(scenarios).map((name) => {
+  const usable = sample.filter((row) => row.status === 'conditional-cash-only' && row.scenarios[name].conditionalOutcome !== 'insufficient-evidence')
+  const counts = (positiveGroups) => {
+    const signals = usable.filter((row) => positiveGroups.includes(row.group))
+    const overturned = signals.filter((row) => row.scenarios[name].conditionalOutcome === 'overturned').length
+    return { signals: signals.length, overturned, observedRate: signals.length ? overturned / signals.length : null }
+  }
+  const removedSupported = usable.filter((row) => row.group === 'removedPositive' && row.scenarios[name].conditionalOutcome === 'supported').length
+  return [name, { v3: counts(['retainedPositive', 'removedPositive']), candidate: counts(['retainedPositive', 'addedPositive']), removedSupported }]
+}))
+const report = { schemaVersion: 1, role: 'paired-cash-sensitivity-before-entry-share-attribution', scoredIssuers: 0,
+  interpretation: { denominator: 'Fiscal weighted basic share proxy before any entry-share or corporate action bridge.',
+    cashCosts: 'Deduct disclosed cash acquisitions, financing-section stock-award taxes and cash earn-outs in the explicit period only. Missing deductions remain unknown.',
+    chronology: 'Compare the registered fiscal window with complete reported periods inside the anniversary. The latter omits boundary cash without assigning it a value.',
+    renewal: 'Use only full fiscal years for continuation, without repeating separately disclosed acquisition or financing cash costs.' },
+  inputSha256, summary, observedSignalRates, sample }
+const file = new URL('./v4-evidence/paired-cash-sensitivity-2013-2015.json', import.meta.url)
+const body = `${JSON.stringify(report, null, 2)}\n`
+if (process.argv.includes('--check')) assert.equal(readFileSync(file, 'utf8'), body)
+else {
+  const temporary = new URL(`${file.href}.tmp`)
+  writeFileSync(temporary, body)
+  renameSync(temporary, file)
+}
+console.log(JSON.stringify({ summary, observedSignalRates }, null, 2))
