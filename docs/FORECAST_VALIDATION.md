@@ -52,6 +52,8 @@
 
 中盘批次识别 `10-QT` 和 `10-KT` 过渡申报。过渡期现金采用对应期间的原报值，并与前后期核对实际起止日。过渡申报和完整财年分开计数，十周年要求继续按日历日核验。Deckers 在 2014 年首个过渡季度报告经营现金 4,790.9 万美元、物业设备购置 1,760.3 万美元。Oshkosh 在 2021 年末过渡季度报告经营现金净流出 1.631 亿美元、物业设备购置 3,940 万美元，另有租赁设备投资和回款待归属。这两条记录都按原始期间接续，不做年化。 [Deckers 过渡申报](https://www.sec.gov/Archives/edgar/data/910521/000091052114000013/deck331201410-q.htm) · [Oshkosh 过渡申报](https://www.sec.gov/Archives/edgar/data/775158/000095012322000535/osk-10qt_20211231.htm)
 
+`npx vite-node --script scripts/research/v4-cash-boundary-pilot.mjs --check` 复算 Deckers 的十年现金窗口。2013 年入场价为 39.42 美元。首年按日比例、末年用完整财年，经营现金减物业设备购置的每股显式现值为 45.65 美元。两端改用十年窗口内已披露的完整季度，再扣除单列在融资现金流中的股权激励代扣税和递延收购对价，显式现值为 43.35 美元。季度现金期间与披露日期分别记录。该复算保留窗口边界内无法单独识别的现金和入场股份归属问题，正式评分仍为 0。 [期初季报](https://www.sec.gov/Archives/edgar/data/910521/000110465913040207/a13-8405_110q.htm) · [期末季度原报](https://www.sec.gov/Archives/edgar/data/910521/000091052123000005/deck-20221231.htm) · [递延收购对价原报](https://www.sec.gov/Archives/edgar/data/910521/000091052117000008/deckfy2017331201710-kdocum.htm)
+
 `python scripts/research/v4-fsds-intake.py --supplemental-identities --check` 用同一批入场前 SEC 申报初筛补充名单。62 条与旧名单或既有研究的发行人 CIK 重叠，1 条为重复发行人线索，1 条有多个名称匹配，49 条暂无匹配，余下 246 条具有唯一发行人线索。名称匹配只用于寻找同期原报，上市证券、股份类别与经济继承仍须核实。目前补充名单无已评分样本。
 
 `python scripts/research/v4-supplemental-quote-evidence.py --check` 从同一批 246 个发行人线索核对历史交易代码及入场报价。命令读取 `tmp-sec-fsds/2015q1_form345-complete.zip`，按归档指纹校验 SEC 一季度持股申报，且与 176 份先前查明的原始 XML 对账。代码须有两个入场前的不同申报日支持，且该窗口内对应唯一发行人。基金持仓市值除以股数须与 WIKI 年末原始收盘价吻合，入场日原始收盘价再与次日的 SEC 结算记录对账。179 条完成报价核验，41 条待核入场收盘价，5 条待核年末持仓价格，21 条待核代码。后续估值仍须核实交易所、股份类别与股权承继。 [SEC 持股申报归档](https://www.sec.gov/data-research/sec-markets-data/insider-transactions-data-sets) · [SEC 结算字段说明](https://www.sec.gov/data/foiadocsfailsdatahtm)
