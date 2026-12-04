@@ -1,4 +1,4 @@
-"""Recover the SIC attached to the same pre-entry filing for residual-model replays."""
+"""Recover the SIC attached to the same pre-entry filing for model-route replays."""
 
 import argparse
 import json
@@ -16,14 +16,19 @@ COHORTS = (
     ("select-sector-supplemental-entry-replay-2015.json", "select-sector-supplemental-covers-2015.json"),
     ("midcap-400-entry-replay-2013.json", "midcap-400-covers-2013.json"),
 )
+DEPOSITORY_SIC = (6021, 6022, 6029, 6035, 6036)
+INSURANCE_CARRIER_SIC = (6311, 6321, 6324, 6331, 6351, 6361, 6399)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data-dir", type=Path, default=Path("tmp-sec-fsds"))
-    parser.add_argument("--proved-reserves", action="store_true")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--proved-reserves", action="store_true")
+    mode.add_argument("--financial", action="store_true")
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args()
+    all_routes = args.proved_reserves or args.financial
     if (args.data_dir / "revision.txt").read_text(encoding="utf-8").strip() != REVISION:
         raise ValueError("Unexpected historical SEC archive revision")
     targets, input_hashes, quarters = {}, {}, defaultdict(list)
@@ -35,7 +40,7 @@ def main():
             raise ValueError("Cover does not belong to the frozen entry replay")
         listings = {row["cik"]: row for row in cover["securities"]}
         for row in entry["issuers"]:
-            if not row.get("signals") or (not args.proved_reserves and row["forecast"]["kernel"]["model"] != "residual"):
+            if not row.get("signals") or (not all_routes and row["forecast"]["kernel"]["model"] != "residual"):
                 continue
             cik = row["cik"]
             listing = listings.get(cik, {})
@@ -50,7 +55,7 @@ def main():
     with duckdb.connect() as database:
         for quarter, accessions in sorted(quarters.items()):
             source = args.data_dir / f"sub-{quarter}.parquet"
-            if args.proved_reserves and not source.is_file():
+            if all_routes and not source.is_file():
                 missing_quarters.append(quarter)
                 continue
             source_hashes[quarter] = file_hash(source)
@@ -71,7 +76,7 @@ def main():
         if filing and len(matches) == 1:
             cik, filed, period, observed, form = next(iter(matches))
             # The submission code belongs to the accession. FSDS may round the fiscal end of a 52-week issuer.
-            period_confirmed = args.proved_reserves or not filing.get("periodEnd") or period == filing["periodEnd"].replace("-", "")
+            period_confirmed = all_routes or not filing.get("periodEnd") or period == filing["periodEnd"].replace("-", "")
             if (cik == row["cik"] and form == "10-K" and filed == filing["filed"].replace("-", "")
                     and period_confirmed and observed):
                 sic = observed
@@ -93,6 +98,20 @@ def main():
                        "missingSubmissionQuarters": missing_quarters, "comparableCount": len(evidence),
                        "nonUpstreamCount": sum(row["sic"] not in (1311, None) for row in evidence)})
         output = EVIDENCE / "historical-proved-reserve-sic-2013-2015.json"
+    if args.financial:
+        controls = {93751: (6022, "0000093751-15-000042"), 927628: (6021, "0000927628-15-000026")}
+        for row in evidence:
+            if row["cik"] in controls and (row["sic"], row["filing"]["accession"]) != controls[row["cik"]]:
+                raise ValueError("Bank SIC or accession differs from the original SEC submission")
+        target_sic = DEPOSITORY_SIC + INSURANCE_CARRIER_SIC
+        report.update({"role": "pre-entry-depository-and-insurance-sic-population",
+                       "rows": [row for row in evidence if row["sic"] in (*target_sic, None)],
+                       "missingSubmissionQuarters": missing_quarters, "comparableCount": len(evidence),
+                       "otherKnownSicCount": sum(row["sic"] not in (*target_sic, None) for row in evidence),
+                       "depositorySic": DEPOSITORY_SIC, "insuranceCarrierSic": INSURANCE_CARRIER_SIC,
+                       "financialControls": {str(cik): f"https://www.sec.gov/Archives/edgar/data/{cik}/{acc.replace('-', '')}/{acc}-index.htm"
+                                             for cik, (_, acc) in controls.items()}})
+        output = EVIDENCE / "historical-financial-entry-sic-2013-2015.json"
     body = (json.dumps(report, indent=2, ensure_ascii=False) + "\n").encode()
     if args.check:
         if output.read_bytes() != body:
