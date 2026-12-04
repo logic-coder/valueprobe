@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 1,
+  "role": "after-entry-reserve-remeasurement-accounting-diagnostic",
+  "scoredIssuers": 0,
+  "sourceSha256": "b8cc283a23d0546f1a7c3398068125dab58130d8dd82b26c69f4af61ce8d6066",
+  "interpretation": "Exact midpoint decomposition of change in net cash times the disclosed timing factor. These are changes in reserve estimates, not realized cash or causal price-only effects. The fixed-cost sensitivity uses later inflows to diagnose assumptions and is not a historical forecast.",
+  "sample": [
+    {
+      "cik": 945764,
+      "ticker": "DNR",
+      "startingPeriodEnd": "2014-12-31",
+      "startingSource": "https://www.sec.gov/Archives/edgar/data/945764/000094576415000013/dnr-20141231x10k.htm",
+      "startingPresentValueUSD": 5908128000,
+      "subsequent": {
+        "cik": 945764,
+        "ticker": "DNR",
+        "periodEnd": "2015-12-31",
+        "source": "https://www.sec.gov/Archives/edgar/data/945764/000094576416000092/dnr-20151231x10k.htm",
+        "schedule": {
+          "inflows": 13413758000,
+          "production": 7649757000,
+          "development": 1712693000,
+          "taxes": 657560000,
+          "net": 3393748000,
+          "discount": 1503624000,
+          "present": 1890124000
+        }
+      },
+      "observedChangeUSD": -4018004000,
+      "subsequentInflowsOnlyAtStartingCostsAndTimingUSD": -4458972812,
+      "contributionUSD": {
+        "salesProceeds": -11128166959,
+        "productionCosts": 3604221242,
+        "developmentCosts": 316441557,
+        "incomeTaxes": 2634782023,
+        "timingFactor": 554718136
+      },
+      "roundingUSD": 1
+    },
+    {
+      "cik": 821189,
+      "ticker": "EOG",
+      "startingPeriodEnd": "2014-12-31",
+      "startingSource": "https://www.sec.gov/Archives/edgar/data/821189/000082118915000010/a2014123110-k.htm",
+      "startingPresentValueUSD": 27923418000,
+      "subsequent": {
+        "cik": 821189,
+        "ticker": "EOG",
+        "periodEnd": "2015-12-31",
+        "source": "https://www.sec.gov/Archives/edgar/data/821189/000082118916000054/a2015123110-k.htm",
+        "schedule": {
+          "inflows": 68720648000,
+          "production": 32060855000,
+          "development": 15785811000,
+          "taxes": 4616201000,
+          "net": 16257781000,
+          "discount": 6636385000,
+          "present": 9621396000
+        }
+      },
+      "observedChangeUSD": -18302022000,
+      "subsequentInflowsOnlyAtStartingCostsAndTimingUSD": -14380751035,
+      "contributionUSD": {
+        "salesProceeds": -44300314302,
+        "productionCosts": 11083598207,
+        "developmentCosts": 2666614865,
+        "incomeTaxes": 10515655791,
+        "timingFactor": 1732423439
+      },
+      "roundingUSD": 0
+    },
+    {
+      "cik": 315852,
+      "ticker": "RRC",
+      "startingPeriodEnd": "2014-12-31",
+      "startingSource": "https://www.sec.gov/Archives/edgar/data/315852/000156459015000899/rrc-10k_20141231.htm",
+      "startingPresentValueUSD": 7593027000,
+      "subsequent": {
+        "cik": 315852,
+        "ticker": "RRC",
+        "periodEnd": "2015-12-31",
+        "source": "https://www.sec.gov/Archives/edgar/data/315852/000156459016013402/rrc-10k_20151231.htm",
+        "schedule": {
+          "inflows": 21290873000,
+          "production": 10411360000,
+          "development": 2213582000,
+          "taxes": 2007794000,
+          "net": 6658137000,
+          "discount": 3932274000,
+          "present": 2725863000
+        }
+      },
+      "observedChangeUSD": -4867164000,
+      "subsequentInflowsOnlyAtStartingCostsAndTimingUSD": -2989983632,
+      "contributionUSD": {
+        "salesProceeds": -10453419865,
+        "productionCosts": 2001348194,
+        "developmentCosts": 854832301,
+        "incomeTaxes": 2857269912,
+        "timingFactor": -127194542
+      },
+      "roundingUSD": 0
+    }
+  ]
+}
