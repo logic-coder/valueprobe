@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "role": "point-in-time-signed-cash-benchmark-registration",
+  "purpose": "Separate the effect of admitting observed nonpositive cash years from the choice of a growth rate. Evaluate company operating cash forecasts before security-level valuation.",
+  "sample": [
+    "select-sector-expanded-entry-replay-2015.json",
+    "select-sector-supplemental-entry-replay-2015.json",
+    "midcap-400-entry-replay-2013.json"
+  ],
+  "selection": "Keep all price-comparable entry issuers and their reasons for missing inputs. Evaluate only the owner model route. Existing cohorts have been used in prior work; this is diagnostic reuse, not a new holdout.",
+  "inputs": "Use the latest three consecutive ordinary fiscal-year periods whose first original 10-K filing dates precede entry. Require operating cash and reported property purchases in USD from the same filing, start, and end. Missing or conflicting observations do not become zeros and are not replaced by older years. No growth or share denominator is fitted.",
+  "outcomes": "From the first complete reported period after entry, use the consecutive, originally filed consolidated operating cash less matched gross property purchases, ending on the first, third, fifth and tenth ordinary fiscal years. Carry an originally disclosed stub in the sum when it occurs. Its flat forecast is prorated by calendar days. Preserve financial, discontinued, additional investment and net-property purchase scope exceptions. This measures a consolidated USD operating cash proxy before allocation to shareholders.",
+  "comparison": {
+    "positiveCashMedian": "Median only where all three reported cash observations are strictly positive, reproducing the sign gate of the v3 cash anchor on these common inputs.",
+    "signedCashMedian": "Median of the same three observations, including reported zero and negative amounts.",
+    "signedCashMean": "Arithmetic mean of the same signed observations.",
+    "lastCash": "Latest of the same observations, including zero and negative amounts."
+  },
+  "scoring": "Flat cash for all comparisons. Use the archived entry discount rate and actual fiscal period ends. Report paired cumulative cash absolute error divided by the pre-entry median absolute annual cash times the same discount-weighted forecast duration. Zero error scale remains unscorable. Show paired median errors, head-to-head wins, and under/over-predictions at each horizon; show sign-gate exclusions separately. No fair value, outcome classification or release-gate score follows."
+}
