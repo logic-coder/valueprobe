@@ -21,6 +21,7 @@ COHORTS = (
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data-dir", type=Path, default=Path("tmp-sec-fsds"))
+    parser.add_argument("--proved-reserves", action="store_true")
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args()
     if (args.data_dir / "revision.txt").read_text(encoding="utf-8").strip() != REVISION:
@@ -34,7 +35,7 @@ def main():
             raise ValueError("Cover does not belong to the frozen entry replay")
         listings = {row["cik"]: row for row in cover["securities"]}
         for row in entry["issuers"]:
-            if not row.get("signals") or row["forecast"]["kernel"]["model"] != "residual":
+            if not row.get("signals") or (not args.proved_reserves and row["forecast"]["kernel"]["model"] != "residual"):
                 continue
             cik = row["cik"]
             listing = listings.get(cik, {})
@@ -45,10 +46,13 @@ def main():
             if filing:
                 filed = date.fromisoformat(filing["filed"])
                 quarters[f"{filed.year}q{(filed.month - 1) // 3 + 1}"].append(filing["accession"])
-    rows, source_hashes = defaultdict(set), {}
+    rows, source_hashes, missing_quarters = defaultdict(set), {}, []
     with duckdb.connect() as database:
         for quarter, accessions in sorted(quarters.items()):
             source = args.data_dir / f"sub-{quarter}.parquet"
+            if args.proved_reserves and not source.is_file():
+                missing_quarters.append(quarter)
+                continue
             source_hashes[quarter] = file_hash(source)
             matches = database.execute(
                 """
@@ -66,8 +70,10 @@ def main():
         sic = None
         if filing and len(matches) == 1:
             cik, filed, period, observed, form = next(iter(matches))
+            # The submission code belongs to the accession. FSDS may round the fiscal end of a 52-week issuer.
+            period_confirmed = args.proved_reserves or not filing.get("periodEnd") or period == filing["periodEnd"].replace("-", "")
             if (cik == row["cik"] and form == "10-K" and filed == filing["filed"].replace("-", "")
-                    and (not filing.get("periodEnd") or period == filing["periodEnd"].replace("-", "")) and observed):
+                    and period_confirmed and observed):
                 sic = observed
         evidence.append({**row, "sic": sic})
     control = next(row for row in evidence if row["cik"] == 945764)
@@ -78,6 +84,15 @@ def main():
               "control": "https://www.sec.gov/Archives/edgar/data/945764/000094576415000013/0000945764-15-000013-index.htm",
               "rows": evidence}
     output = EVIDENCE / "historical-residual-entry-sic-2013-2015.json"
+    if args.proved_reserves:
+        registration = EVIDENCE.parent / "v4-reserve-runoff-registration.json"
+        if read_json(registration)["sample"] != [name for name, _ in COHORTS]:
+            raise ValueError("Reserve study cohort disagrees with registration")
+        input_hashes[registration.name] = file_hash(registration)
+        report.update({"role": "pre-entry-upstream-sic-population", "rows": [row for row in evidence if row["sic"] in (1311, None)],
+                       "missingSubmissionQuarters": missing_quarters, "comparableCount": len(evidence),
+                       "nonUpstreamCount": sum(row["sic"] not in (1311, None) for row in evidence)})
+        output = EVIDENCE / "historical-proved-reserve-sic-2013-2015.json"
     body = (json.dumps(report, indent=2, ensure_ascii=False) + "\n").encode()
     if args.check:
         if output.read_bytes() != body:

@@ -1,0 +1,910 @@
+{
+  "schemaVersion": 1,
+  "role": "finite-reserve-cash-sensitivity-before-shareholder-scoring",
+  "scoredIssuers": 0,
+  "inputSha256": {
+    "v4-reserve-runoff-registration.json": "b525e603324dafb2eef191c0ac9485ef0e510875f4b062e62f7a7dfae2ac5ef6",
+    "historical-proved-reserve-sic-2013-2015.json": "00c8e4ca6bf22b8c2569278eb9fbede6ce647d91b4f585d345cbb4c94079b8d8",
+    "select-sector-expanded-entry-replay-2015.json": "c3e246ae56fbfa0f2f4ae487d0cdabc0b556ea9baaaffc2470211199082245eb",
+    "select-sector-companyfacts-asof-2015.json.gz": "d8558c5197bee1b5257d891712c838c0dc3901531fb09d1dd1b205d23b70f028",
+    "select-sector-supplemental-entry-replay-2015.json": "570f713bcf5b02135b1a5638129fe373dc9f8f4622d74ac3588f02d7676fe625",
+    "select-sector-supplemental-companyfacts-asof-2015.json.gz": "a901f5a6ea3ab20cff899111a0e3e116262f5f29897a71a6ef767fff7d0b8c05",
+    "midcap-400-entry-replay-2013.json": "4ccc5b7034d7191c6eee143d689ed64a20d3bb248a01d4c370bca1332f203622",
+    "midcap-400-companyfacts-asof-2013.json.gz": "481bee3686455a7e010bcf5fe5b235df54af72fed720ccebf2262b130761eb19"
+  },
+  "summary": {
+    "comparable": 309,
+    "confirmedUpstream": 17,
+    "sicUnavailable": 2,
+    "schedulesReconciled": 8,
+    "withShareCountAndSchedule": 8
+  },
+  "sample": [
+    {
+      "cik": 7332,
+      "ticker": "SWN",
+      "decisionAt": "2015-03-03",
+      "filing": {
+        "filed": "2015-02-26",
+        "accession": "0000007332-15-000004",
+        "source": "https://www.sec.gov/Archives/edgar/data/7332/000000733215000004/swn20141231x10k.htm"
+      },
+      "sic": 1311,
+      "priceUSD": 24.89,
+      "v3": 37.77,
+      "signals": {
+        "v3": true,
+        "v3ContinuationCap2": true
+      },
+      "reserve": {
+        "periodEnd": "2014-12-31",
+        "start": "2014-01-01",
+        "schedule": {
+          "inflows": 41812000000,
+          "production": 16477000000,
+          "development": 5750000000,
+          "taxes": 4743000000,
+          "net": 14842000000,
+          "discount": 7299000000,
+          "present": 7543000000
+        },
+        "tags": {
+          "inflows": [
+            "DiscountedFutureNetCashFlowsRelatingToProvedOilAndGasReservesFutureCashInflows"
+          ],
+          "production": [
+            "DiscountedFutureNetCashFlowsRelatingToProvedOilAndGasReservesFutureProductionCosts1"
+          ],
+          "development": [
+            "DiscountedFutureNetCashFlowsRelatingToProvedOilAndGasReservesFutureDevelopmentCosts1"
+          ],
+          "taxes": [
+            "DiscountedFutureNetCashFlowsRelatingToProvedOilAndGasReservesFutureIncomeTaxExpense1"
+          ],
+          "net": [
+            "DiscountedFutureNetCashFlowsRelatingToProvedOilAndGasReservesFutureNetCashFlows"
+          ],
+          "discount": [
+            "DiscountedFutureNetCashFlowsRelatingToProvedOilAndGasReserves10PercentAnnualDiscountForEstimatedTimingOfCashFlows"
+          ],
+          "present": [
+            "DiscountedFutureNetCashFlowsRelatingToProvedOilAndGasReservesStandardizedMeasure"
+          ]
+        },
+        "status": "reconciled-company-facts"
+      },
+      "shareCount": {
+        "date": "2015-02-24",
+        "shares": 384480028
+      },
+      "marketCapitalization": 9569707897,
+      "sensitivity": {
+        "timingFactor": 0.5082199164533082,
+        "scenarios": [
+          {
+            "revenueMultiplier": 0.7,
+            "presentValue": 1168092656,
+            "equityResidual": 8401615241
+          },
+          {
+            "revenueMultiplier": 1,
+            "presentValue": 7543000000,
+            "equityResidual": 2026707897
+          },
+          {
+            "revenueMultiplier": 1.3,
+            "presentValue": 13917907344,
+            "equityResidual": -4348199447
+          }
+        ]
+      }
+    },
+    {
+      "cik": 33213,
+      "ticker": "EQT",
+      "decisionAt": "2015-03-03",
+      "filing": {
+        "filed": "2015-02-12",
+        "accession": "0000033213-15-000004",
+        "source": "https://www.sec.gov/Archives/edgar/data/33213/000003321315000004/eqt-12312014x10k.htm"
+      },
+      "sic": 1311,
+      "priceUSD": 82.23,
+      "v3": 38.33,
+      "signals": {
+        "v3": false,
+        "v3ContinuationCap2": false
+      },
+      "reserve": {
+        "periodEnd": "2014-12-31",
+        "start": null,
+        "schedule": {
+          "inflows": 30428815000,
+          "production": 4868079000,
+          "development": 5052195000,
+          "taxes": 7718407000,
+          "net": 12790134000,
+          "discount": 7980106000,
+          "present": 4810028000
+        },
+        "tags": {
+          "inflows": [
+            "FutureNetCashFlowsRelatingToProvedOilAndGasReservesCashInflows"
+          ],
+          "production": [
+            "FutureNetCashFlowsRelatingToProvedOilAndGasReservesProductionCosts"
+          ],
+          "development": [
+            "FutureNetCashFlowsRelatingToProvedOilAndGasReservesDevelopmentCosts"
+          ],
+          "taxes": [
+            "FutureNetCashFlowsRelatingToProvedOilAndGasReservesIncomeTaxExpense"
+          ],
+          "net": [
+            "FutureNetCashFlowsRelatingToProvedOilAndGasReservesNetCashFlows"
+          ],
+          "discount": [
+            "FutureNetCashFlowsRelatingToProvedOilAndGasReservesTenPercentAnnualDiscountForEstimatedTimingOfCashFlows"
+          ],
+          "present": [
+            "StandardizedMeasureOfDiscountedFutureNetCashFlowsRelatingToProvedOilAndGasReserves"
+          ]
+        },
+        "status": "reconciled-company-facts"
+      },
+      "shareCount": {
+        "date": "2015-01-31",
+        "shares": 151602000
+      },
+      "marketCapitalization": 12466232460,
+      "sensitivity": {
+        "timingFactor": 0.37607330775424247,
+        "scenarios": [
+          {
+            "revenueMultiplier": 0.7,
+            "presentValue": 1376988468,
+            "equityResidual": 11089243992
+          },
+          {
+            "revenueMultiplier": 1,
+            "presentValue": 4810028000,
+            "equityResidual": 7656204460
+          },
+          {
+            "revenueMultiplier": 1.3,
+            "presentValue": 8243067532,
+            "equityResidual": 4223164928
+          }
+        ]
+      }
+    },
+    {
+      "cik": 72207,
+      "ticker": "NBL",
+      "decisionAt": "2015-03-03",
+      "filing": {
+        "filed": "2015-02-19",
+        "accession": "0000072207-15-000007",
+        "source": "https://www.sec.gov/Archives/edgar/data/72207/000007220715000007/nbl-20141231x10k.htm"
+      },
+      "sic": 1311,
+      "priceUSD": 46.98,
+      "v3": 43.97,
+      "signals": {
+        "v3": false,
+        "v3ContinuationCap2": false
+      },
+      "reserve": {
+        "periodEnd": "2014-12-31",
+        "status": "complete-entity-schedule-not-reconciled"
+      },
+      "shareCount": {
+        "date": "2014-12-31",
+        "shares": 362126299
+      },
+      "marketCapitalization": 17012693527,
+      "sensitivity": null
+    },
+    {
+      "cik": 101778,
+      "ticker": "MRO",
+      "decisionAt": "2015-03-03",
+      "filing": {
+        "filed": "2015-03-02",
+        "accession": "0000101778-15-000007",
+        "source": "https://www.sec.gov/Archives/edgar/data/101778/000010177815000007/mro-20141231x10k.htm"
+      },
+      "sic": 1311,
+      "priceUSD": 27.74,
+      "v3": 49.56,
+      "signals": {
+        "v3": true,
+        "v3ContinuationCap2": true
+      },
+      "reserve": {
+        "periodEnd": "2014-12-31",
+        "status": "complete-entity-schedule-not-reconciled"
+      },
+      "shareCount": {
+        "date": "2015-02-23",
+        "shares": 674944619
+      },
+      "marketCapitalization": 18722963731,
+      "sensitivity": null
+    },
+    {
+      "cik": 315852,
+      "ticker": "RRC",
+      "decisionAt": "2015-03-03",
+      "filing": {
+        "filed": "2015-02-24",
+        "accession": "0001564590-15-000899",
+        "source": "https://www.sec.gov/Archives/edgar/data/315852/000156459015000899/rrc-10k_20141231.htm"
+      },
+      "sic": 1311,
+      "priceUSD": 50.27,
+      "v3": 67.6,
+      "signals": {
+        "v3": true,
+        "v3ContinuationCap2": true
+      },
+      "reserve": {
+        "periodEnd": "2014-12-31",
+        "start": null,
+        "schedule": {
+          "inflows": 46507646000,
+          "production": 15239210000,
+          "development": 4275693000,
+          "taxes": 8900383000,
+          "net": 18092360000,
+          "discount": 10499333000,
+          "present": 7593027000
+        },
+        "tags": {
+          "inflows": [
+            "FutureNetCashFlowsRelatingToProvedOilAndGasReservesCashInflows"
+          ],
+          "production": [
+            "FutureNetCashFlowsRelatingToProvedOilAndGasReservesProductionCosts"
+          ],
+          "development": [
+            "FutureNetCashFlowsRelatingToProvedOilAndGasReservesDevelopmentCosts"
+          ],
+          "taxes": [
+            "FutureNetCashFlowsRelatingToProvedOilAndGasReservesIncomeTaxExpense"
+          ],
+          "net": [
+            "FutureNetCashFlowsRelatingToProvedOilAndGasReservesNetCashFlows"
+          ],
+          "discount": [
+            "FutureNetCashFlowsRelatingToProvedOilAndGasReservesTenPercentAnnualDiscountForEstimatedTimingOfCashFlows"
+          ],
+          "present": [
+            "StandardizedMeasureOfDiscountedFutureNetCashFlowsRelatingToProvedOilAndGasReserves"
+          ]
+        },
+        "status": "reconciled-company-facts"
+      },
+      "shareCount": {
+        "date": "2015-02-23",
+        "shares": 168909287
+      },
+      "marketCapitalization": 8491069857,
+      "sensitivity": {
+        "timingFactor": 0.4196814014313224,
+        "scenarios": [
+          {
+            "revenueMultiplier": 0.7,
+            "presentValue": 1737508785,
+            "equityResidual": 6753561072
+          },
+          {
+            "revenueMultiplier": 1,
+            "presentValue": 7593027000,
+            "equityResidual": 898042857
+          },
+          {
+            "revenueMultiplier": 1.3,
+            "presentValue": 13448545215,
+            "equityResidual": -4957475358
+          }
+        ]
+      }
+    },
+    {
+      "cik": 717423,
+      "ticker": "MUR",
+      "decisionAt": "2015-03-03",
+      "filing": {
+        "filed": "2015-02-27",
+        "accession": "0000717423-15-000016",
+        "source": "https://www.sec.gov/Archives/edgar/data/717423/000071742315000016/mur-20141231x10k.htm"
+      },
+      "sic": 1311,
+      "priceUSD": 49.94,
+      "v3": 85.15,
+      "signals": {
+        "v3": true,
+        "v3ContinuationCap2": true
+      },
+      "reserve": {
+        "periodEnd": "2014-12-31",
+        "start": null,
+        "schedule": {
+          "inflows": 48934100000,
+          "production": 18724300000,
+          "development": 6882700000,
+          "taxes": 5569600000,
+          "net": 17757500000,
+          "discount": 7852300000,
+          "present": 9905200000
+        },
+        "tags": {
+          "inflows": [
+            "FutureNetCashFlowsRelatingToProvedOilAndGasReservesCashInflows"
+          ],
+          "production": [
+            "FutureNetCashFlowsRelatingToProvedOilAndGasReservesProductionCosts"
+          ],
+          "development": [
+            "FutureNetCashFlowsRelatingToProvedOilAndGasReservesDevelopmentCosts"
+          ],
+          "taxes": [
+            "FutureNetCashFlowsRelatingToProvedOilAndGasReservesIncomeTaxExpense"
+          ],
+          "net": [
+            "FutureNetCashFlowsRelatingToProvedOilAndGasReservesNetCashFlows"
+          ],
+          "discount": [
+            "FutureNetCashFlowsRelatingToProvedOilAndGasReservesTenPercentAnnualDiscountForEstimatedTimingOfCashFlows"
+          ],
+          "present": [
+            "StandardizedMeasureOfDiscountedFutureNetCashFlowsRelatingToProvedOilAndGasReserves"
+          ]
+        },
+        "status": "reconciled-company-facts"
+      },
+      "shareCount": {
+        "date": "2015-01-31",
+        "shares": 177501534
+      },
+      "marketCapitalization": 8864426608,
+      "sensitivity": {
+        "timingFactor": 0.5578037448965226,
+        "scenarios": [
+          {
+            "revenueMultiplier": 0.7,
+            "presentValue": 1716512730,
+            "equityResidual": 7147913878
+          },
+          {
+            "revenueMultiplier": 1,
+            "presentValue": 9905200000,
+            "equityResidual": -1040773392
+          },
+          {
+            "revenueMultiplier": 1.3,
+            "presentValue": 18093887270,
+            "equityResidual": -9229460662
+          }
+        ]
+      }
+    },
+    {
+      "cik": 773910,
+      "ticker": "APC",
+      "decisionAt": "2015-03-03",
+      "filing": {
+        "filed": "2015-02-20",
+        "accession": "0000773910-15-000012",
+        "source": "https://www.sec.gov/Archives/edgar/data/773910/000077391015000012/apc201410k-10k.htm"
+      },
+      "sic": 1311,
+      "priceUSD": 82.78,
+      "v3": 22.27,
+      "signals": {
+        "v3": false,
+        "v3ContinuationCap2": false
+      },
+      "reserve": {
+        "periodEnd": "2014-12-31",
+        "status": "complete-entity-schedule-not-reconciled"
+      },
+      "shareCount": {
+        "date": "2015-01-30",
+        "shares": 506650285
+      },
+      "marketCapitalization": 41940510592,
+      "sensitivity": null
+    },
+    {
+      "cik": 797468,
+      "ticker": "OXY",
+      "decisionAt": "2015-03-03",
+      "filing": {
+        "filed": "2015-02-23",
+        "accession": "0000797468-15-000003",
+        "source": "https://www.sec.gov/Archives/edgar/data/797468/000079746815000003/oxy10k12-31x2014.htm"
+      },
+      "sic": 1311,
+      "priceUSD": 78.01,
+      "v3": 70.75,
+      "signals": {
+        "v3": false,
+        "v3ContinuationCap2": false
+      },
+      "reserve": {
+        "periodEnd": "2014-12-31",
+        "status": "complete-entity-schedule-not-reconciled"
+      },
+      "shareCount": {
+        "date": "2015-01-31",
+        "shares": 770550364
+      },
+      "marketCapitalization": 60110633896,
+      "sensitivity": null
+    },
+    {
+      "cik": 821189,
+      "ticker": "EOG",
+      "decisionAt": "2015-03-03",
+      "filing": {
+        "filed": "2015-02-18",
+        "accession": "0000821189-15-000010",
+        "source": "https://www.sec.gov/Archives/edgar/data/821189/000082118915000010/a2014123110-k.htm"
+      },
+      "sic": 1311,
+      "priceUSD": 90.37,
+      "v3": 104.34,
+      "signals": {
+        "v3": true,
+        "v3ContinuationCap2": false
+      },
+      "reserve": {
+        "periodEnd": "2014-12-31",
+        "start": "2014-01-01",
+        "schedule": {
+          "inflows": 146950221000,
+          "production": 51633293000,
+          "development": 20494765000,
+          "taxes": 23185714000,
+          "net": 51636449000,
+          "discount": 23713031000,
+          "present": 27923418000
+        },
+        "tags": {
+          "inflows": [
+            "DiscountedFutureNetCashFlowsRelatingToProvedOilAndGasReservesFutureCashInflows"
+          ],
+          "production": [
+            "DiscountedFutureNetCashFlowsRelatingToProvedOilAndGasReservesFutureProductionCosts1"
+          ],
+          "development": [
+            "DiscountedFutureNetCashFlowsRelatingToProvedOilAndGasReservesFutureDevelopmentCosts1"
+          ],
+          "taxes": [
+            "DiscountedFutureNetCashFlowsRelatingToProvedOilAndGasReservesFutureIncomeTaxExpense1"
+          ],
+          "net": [
+            "DiscountedFutureNetCashFlowsRelatingToProvedOilAndGasReservesFutureNetCashFlows"
+          ],
+          "discount": [
+            "DiscountedFutureNetCashFlowsRelatingToProvedOilAndGasReserves10PercentAnnualDiscountForEstimatedTimingOfCashFlows"
+          ],
+          "present": [
+            "DiscountedFutureNetCashFlowsRelatingToProvedOilAndGasReservesStandardizedMeasure"
+          ]
+        },
+        "status": "reconciled-company-facts"
+      },
+      "originalCheck": {
+        "accession": "0000821189-15-000010",
+        "periodEnd": "2014-12-31",
+        "source": "https://www.sec.gov/Archives/edgar/data/821189/000082118915000010/a2014123110-k.htm",
+        "schedule": {
+          "inflows": 146950221000,
+          "production": 51633293000,
+          "development": 20494765000,
+          "taxes": 23185714000,
+          "net": 51636449000,
+          "discount": 23713031000,
+          "present": 27923418000
+        }
+      },
+      "shareCount": {
+        "date": "2015-02-10",
+        "shares": 548445003
+      },
+      "marketCapitalization": 49562974921,
+      "sensitivity": {
+        "timingFactor": 0.540769525030662,
+        "scenarios": [
+          {
+            "revenueMultiplier": 0.7,
+            "presentValue": 4083557636,
+            "equityResidual": 45479417285
+          },
+          {
+            "revenueMultiplier": 1,
+            "presentValue": 27923418000,
+            "equityResidual": 21639556921
+          },
+          {
+            "revenueMultiplier": 1.3,
+            "presentValue": 51763278364,
+            "equityResidual": -2200303443
+          }
+        ]
+      }
+    },
+    {
+      "cik": 858470,
+      "ticker": "COG",
+      "decisionAt": "2015-03-03",
+      "filing": {
+        "filed": "2015-02-27",
+        "accession": "0001628280-15-001120",
+        "source": "https://www.sec.gov/Archives/edgar/data/858470/000162828015001120/cog-12312014x10k.htm"
+      },
+      "sic": 1311,
+      "priceUSD": 29.19,
+      "v3": 5.51,
+      "signals": {
+        "v3": false,
+        "v3ContinuationCap2": false
+      },
+      "reserve": {
+        "periodEnd": "2014-12-31",
+        "status": "complete-entity-schedule-not-reconciled"
+      },
+      "shareCount": {
+        "date": "2015-02-13",
+        "shares": 413170529
+      },
+      "marketCapitalization": 12060447742,
+      "sensitivity": null
+    },
+    {
+      "cik": 912750,
+      "ticker": "NFX",
+      "decisionAt": "2015-03-03",
+      "filing": {
+        "filed": "2015-02-24",
+        "accession": "0000912750-15-000009",
+        "source": "https://www.sec.gov/Archives/edgar/data/912750/000091275015000009/nfx201410-kv2.htm"
+      },
+      "sic": 1311,
+      "priceUSD": 32.94,
+      "v3": 26.5,
+      "signals": {
+        "v3": false,
+        "v3ContinuationCap2": false
+      },
+      "reserve": {
+        "periodEnd": "2014-12-31",
+        "start": null,
+        "schedule": {
+          "inflows": 33941000000,
+          "production": 12292000000,
+          "development": 4684000000,
+          "taxes": 4670000000,
+          "net": 12295000000,
+          "discount": 6083000000,
+          "present": 6212000000
+        },
+        "tags": {
+          "inflows": [
+            "FutureNetCashFlowsRelatingToProvedOilAndGasReservesCashInflows"
+          ],
+          "production": [
+            "FutureNetCashFlowsRelatingToProvedOilAndGasReservesProductionCosts"
+          ],
+          "development": [
+            "FutureNetCashFlowsRelatingToProvedOilAndGasReservesDevelopmentCosts"
+          ],
+          "taxes": [
+            "FutureNetCashFlowsRelatingToProvedOilAndGasReservesIncomeTaxExpense"
+          ],
+          "net": [
+            "FutureNetCashFlowsRelatingToProvedOilAndGasReservesNetCashFlows"
+          ],
+          "discount": [
+            "FutureNetCashFlowsRelatingToProvedOilAndGasReservesTenPercentAnnualDiscountForEstimatedTimingOfCashFlows"
+          ],
+          "present": [
+            "StandardizedMeasureOfDiscountedFutureNetCashFlowsRelatingToProvedOilAndGasReserves"
+          ]
+        },
+        "status": "reconciled-company-facts"
+      },
+      "shareCount": {
+        "date": "2015-02-20",
+        "shares": 137387180
+      },
+      "marketCapitalization": 4525533709,
+      "sensitivity": {
+        "timingFactor": 0.5052460349735665,
+        "scenarios": [
+          {
+            "revenueMultiplier": 0.7,
+            "presentValue": 1067433298,
+            "equityResidual": 3458100411
+          },
+          {
+            "revenueMultiplier": 1,
+            "presentValue": 6212000000,
+            "equityResidual": -1686466291
+          },
+          {
+            "revenueMultiplier": 1.3,
+            "presentValue": 11356566702,
+            "equityResidual": -6831032993
+          }
+        ]
+      }
+    },
+    {
+      "cik": 945764,
+      "ticker": "DNR",
+      "decisionAt": "2015-03-03",
+      "filing": {
+        "filed": "2015-02-27",
+        "accession": "0000945764-15-000013",
+        "source": "https://www.sec.gov/Archives/edgar/data/945764/000094576415000013/dnr-20141231x10k.htm"
+      },
+      "sic": 1311,
+      "priceUSD": 8.58,
+      "v3": 13.09,
+      "signals": {
+        "v3": true,
+        "v3ContinuationCap2": true
+      },
+      "reserve": {
+        "periodEnd": "2014-12-31",
+        "schedule": {
+          "inflows": 34761067000,
+          "production": 14563782000,
+          "development": 2319727000,
+          "taxes": 5711897000,
+          "net": 12165661000,
+          "discount": 6257533000,
+          "present": 5908128000
+        },
+        "status": "reconciled-original-consolidated-table"
+      },
+      "originalCheck": {
+        "accession": "0000945764-15-000013",
+        "periodEnd": "2014-12-31",
+        "source": "https://www.sec.gov/Archives/edgar/data/945764/000094576415000013/dnr-20141231x10k.htm",
+        "schedule": {
+          "inflows": 34761067000,
+          "production": 14563782000,
+          "development": 2319727000,
+          "taxes": 5711897000,
+          "net": 12165661000,
+          "discount": 6257533000,
+          "present": 5908128000
+        },
+        "common": {
+          "date": "2015-01-31",
+          "shares": 356635504
+        },
+        "statedOilUsdPerBarrel": 94.99
+      },
+      "shareCount": {
+        "date": "2015-01-31",
+        "shares": 356635504
+      },
+      "marketCapitalization": 3059932624,
+      "sensitivity": {
+        "timingFactor": 0.4856397034242529,
+        "scenarios": [
+          {
+            "revenueMultiplier": 0.7,
+            "presentValue": 843721719,
+            "equityResidual": 2216210905
+          },
+          {
+            "revenueMultiplier": 1,
+            "presentValue": 5908128000,
+            "equityResidual": -2848195376
+          },
+          {
+            "revenueMultiplier": 1.3,
+            "presentValue": 10972534281,
+            "equityResidual": -7912601657
+          }
+        ]
+      }
+    },
+    {
+      "cik": 1038357,
+      "ticker": "PXD",
+      "decisionAt": "2015-03-03",
+      "filing": {
+        "filed": "2015-02-19",
+        "accession": "0001038357-15-000010",
+        "source": "https://www.sec.gov/Archives/edgar/data/1038357/000103835715000010/pxd-20141231x10k.htm"
+      },
+      "sic": 1311,
+      "priceUSD": 159.5,
+      "v3": 43,
+      "signals": {
+        "v3": false,
+        "v3ContinuationCap2": false
+      },
+      "reserve": {
+        "periodEnd": "2014-12-31",
+        "status": "complete-entity-schedule-not-reconciled"
+      },
+      "shareCount": {
+        "date": "2015-02-13",
+        "shares": 148963753
+      },
+      "marketCapitalization": 23759718604,
+      "sensitivity": null
+    },
+    {
+      "cik": 1090012,
+      "ticker": "DVN",
+      "decisionAt": "2015-03-03",
+      "filing": {
+        "filed": "2015-02-20",
+        "accession": "0001193125-15-056497",
+        "source": "https://www.sec.gov/Archives/edgar/data/1090012/000119312515056497/d859923d10k.htm"
+      },
+      "sic": 1311,
+      "priceUSD": 61.25,
+      "v3": 49.38,
+      "signals": {
+        "v3": false,
+        "v3ContinuationCap2": false
+      },
+      "reserve": {
+        "periodEnd": "2014-12-31",
+        "start": null,
+        "schedule": {
+          "inflows": 107218000000,
+          "production": 43972000000,
+          "development": 10787000000,
+          "taxes": 14047000000,
+          "net": 38412000000,
+          "discount": 17938000000,
+          "present": 20474000000
+        },
+        "tags": {
+          "inflows": [
+            "FutureNetCashFlowsRelatingToProvedOilAndGasReservesCashInflows"
+          ],
+          "production": [
+            "FutureNetCashFlowsRelatingToProvedOilAndGasReservesProductionCosts"
+          ],
+          "development": [
+            "FutureNetCashFlowsRelatingToProvedOilAndGasReservesDevelopmentCosts"
+          ],
+          "taxes": [
+            "FutureNetCashFlowsRelatingToProvedOilAndGasReservesIncomeTaxExpense"
+          ],
+          "net": [
+            "FutureNetCashFlowsRelatingToProvedOilAndGasReservesNetCashFlows"
+          ],
+          "discount": [
+            "FutureNetCashFlowsRelatingToProvedOilAndGasReservesTenPercentAnnualDiscountForEstimatedTimingOfCashFlows"
+          ],
+          "present": [
+            "StandardizedMeasureOfDiscountedFutureNetCashFlowsRelatingToProvedOilAndGasReserves"
+          ]
+        },
+        "status": "reconciled-company-facts"
+      },
+      "shareCount": {
+        "date": "2015-02-11",
+        "shares": 411100000
+      },
+      "marketCapitalization": 25179875000,
+      "sensitivity": {
+        "timingFactor": 0.5330105175466,
+        "scenarios": [
+          {
+            "revenueMultiplier": 0.7,
+            "presentValue": 3329503499,
+            "equityResidual": 21850371501
+          },
+          {
+            "revenueMultiplier": 1,
+            "presentValue": 20474000000,
+            "equityResidual": 4705875000
+          },
+          {
+            "revenueMultiplier": 1.3,
+            "presentValue": 37618496501,
+            "equityResidual": -12438621501
+          }
+        ]
+      }
+    },
+    {
+      "cik": 1168054,
+      "ticker": "XEC",
+      "decisionAt": "2015-03-03",
+      "filing": {
+        "filed": "2015-02-25",
+        "accession": "0001558370-15-000150",
+        "source": "https://www.sec.gov/Archives/edgar/data/1168054/000155837015000150/xec-20141231x10k.htm"
+      },
+      "sic": 1311,
+      "priceUSD": 110.69,
+      "v3": 83.99,
+      "signals": {
+        "v3": false,
+        "v3ContinuationCap2": false
+      },
+      "reserve": {
+        "periodEnd": "2014-12-31",
+        "status": "complete-entity-schedule-not-reconciled"
+      },
+      "shareCount": {
+        "date": "2015-02-13",
+        "shares": 87597134
+      },
+      "marketCapitalization": 9696126762,
+      "sensitivity": null
+    },
+    {
+      "cik": 893538,
+      "ticker": "SM",
+      "decisionAt": "2013-01-30",
+      "filing": {
+        "accession": "0000893538-12-000012",
+        "filed": "2012-02-23",
+        "periodEnd": "2011-12-31",
+        "source": "https://www.sec.gov/Archives/edgar/data/893538/000089353812000012/sm-20111231x10k.htm"
+      },
+      "sic": 1311,
+      "priceUSD": 58.99,
+      "v3": 29.42,
+      "signals": {
+        "v3": false,
+        "v3ContinuationCap2": false
+      },
+      "reserve": {
+        "periodEnd": "2011-12-31",
+        "status": "complete-entity-schedule-not-reconciled"
+      },
+      "shareCount": {
+        "date": "2011-12-31",
+        "shares": 63435434
+      },
+      "marketCapitalization": 3742056252,
+      "sensitivity": null
+    },
+    {
+      "cik": 798949,
+      "ticker": "UNT",
+      "decisionAt": "2013-01-30",
+      "filing": {
+        "accession": "0001193125-12-074271",
+        "filed": "2012-02-23",
+        "periodEnd": "2011-12-31",
+        "source": "https://www.sec.gov/Archives/edgar/data/798949/000119312512074271/d264723d10k.htm"
+      },
+      "sic": 1311,
+      "priceUSD": 47.88,
+      "v3": 38.52,
+      "signals": {
+        "v3": false,
+        "v3ContinuationCap2": false
+      },
+      "reserve": {
+        "periodEnd": "2011-12-31",
+        "status": "complete-entity-schedule-not-reconciled"
+      },
+      "shareCount": {
+        "date": "2012-02-10",
+        "shares": 48247040
+      },
+      "marketCapitalization": 2310068275,
+      "sensitivity": null
+    }
+  ]
+}
