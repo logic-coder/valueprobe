@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "role": "point-in-time-cash-scale-diagnostic-registration",
+  "purpose": "Test whether normalizing an operating cash proxy by business scale improves its historical forecast. Test whether the latest revenue or its historical median is a better scale anchor. This reuses diagnostic cohorts and makes no valuation or promotion claim.",
+  "benchmark": "comparative-cash-benchmark-2013-2015.json",
+  "entryReplay": [
+    "select-sector-expanded-entry-replay-2015.json",
+    "select-sector-supplemental-entry-replay-2015.json",
+    "midcap-400-entry-replay-2013.json"
+  ],
+  "cashDefinition": "Consolidated USD operating cash less matched gross property purchases, retaining signed years and the benchmark's first-filed realized cash and missing-data decisions.",
+  "revenueTags": [
+    "Revenues",
+    "RevenueFromContractWithCustomerExcludingAssessedTax",
+    "SalesRevenueNet"
+  ],
+  "inputRule": "All three revenues must be positive aggregate USD observations with the same tag in the same accession and exact same duration as the comparative cash facts. Reject conflicting values for a tag and conflicting complete tag series. Keep every benchmark row and record missing revenue separately.",
+  "forecasts": {
+    "signedCashMedian": "Median of the three annual dollar cash figures.",
+    "marginAtLatestRevenue": "Median of the three annual cash-to-revenue ratios times latest reported annual revenue.",
+    "marginAtMedianRevenue": "Same median cash margin times median revenue over the same three years. This controls for applying a possibly cyclical latest revenue level."
+  },
+  "comparison": "Use the frozen cash benchmark's discount-weighting, pre-entry median absolute cash scale, realized cash and horizons of 1, 3, 5 and 10 ordinary fiscal years. Compare forecasts only on the common issuer set at each horizon. Report paired absolute error medians, wins, losses and ties. Energy and Materials are a diagnostic subgroup classified by the historical fund labels. No thresholds, weights or horizons are selected using outcomes."
+}
