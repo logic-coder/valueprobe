@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "role": "point-in-time-refinancing-diagnostic-registration",
+  "purpose": "Test whether readily observed funding dependence is visible at entry. Do not infer a probability of default or change the published model.",
+  "sample": [
+    "select-sector-expanded-entry-replay-2015.json",
+    "select-sector-supplemental-entry-replay-2015.json",
+    "midcap-400-entry-replay-2013.json"
+  ],
+  "exclusionsForValidation": "The entire three-cohort sample and the reviewed bankruptcy cases are diagnostic. Earlier inspections have used their outcomes. A future release comparison needs independent issuers and attributable outcomes.",
+  "filing": {
+    "form": "10-K",
+    "availability": "Require a filing date strictly before the entry calendar day and original issuer identity. Use the latest fiscal period with an eligible original filing; no look-back to an older period to fill selective gaps.",
+    "maximumFiscalEndAgeDays": 450,
+    "period": "Use the same accession and fiscal end for all fields. Require an instant for balances and 350 to 380 days for annual flows. All reported amounts use USD. Leave ambiguous or missing evidence unknown."
+  },
+  "metrics": {
+    "cashOnBalanceSheet": ["CashAndCashEquivalentsAtCarryingValue"],
+    "currentDebtLowerBound": ["DebtCurrent", "ShortTermBorrowings", "ShortTermDebtCurrent", "LongTermDebtCurrent", "LongTermDebtAndCapitalLeaseObligationsCurrent", "LongTermDebtAndFinanceLeaseObligationsCurrent"],
+    "operatingCash": ["NetCashProvidedByUsedInOperatingActivities"],
+    "propertyPurchases": ["PaymentsToAcquirePropertyPlantAndEquipment"],
+    "operatingIncome": ["OperatingIncomeLoss"],
+    "cashInterest": ["InterestPaidNet"]
+  },
+  "rules": {
+    "currentDebtAggregation": "Use the maximum nonnegative disclosed line because some lines overlap. If no usable current debt line exists, keep the lower bound unknown.",
+    "coverageFlag": "Operating income is less than positive cash interest. This is an accrual-to-cash indicator, not an interest-coverage covenant.",
+    "fundingFlag": "Annual operating cash less reported PP&E purchases is negative AND disclosed current debt lower bound exceeds balance-sheet cash. Equality at either threshold does not trigger. Applies diagnostically to the owner earnings route only.",
+    "interpretation": "PP&E purchases may include growth investment; no revolver capacity, unrestricted investments, flexible capex, creditor priorities or refinancing plans are inferred. Track unknowns separately from an observed absence of the conjunction."
+  }
+}
