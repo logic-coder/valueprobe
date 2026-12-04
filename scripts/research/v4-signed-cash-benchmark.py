@@ -70,16 +70,18 @@ def period_fact(tags, tag, document):
     return next(iter(matches)) if len(matches) == 1 else None
 
 
-def entry_cash(tags, filings):
+def entry_cash(tags, filings, use_comparatives=False):
     results = []
     for document in filings:
-        cfo = period_fact(tags, CFO, document)
-        ppe = period_fact(tags, PPE, document)
+        reporting_document = {**filings[-1], "periodEnd": document["periodEnd"],
+                              "originalAccession": document["accession"]} if use_comparatives else document
+        cfo = period_fact(tags, CFO, reporting_document)
+        ppe = period_fact(tags, PPE, reporting_document)
         if not cfo or not ppe or cfo[0] != ppe[0] or ppe[1] < 0:
             return results, "entry-cash-pair-unavailable"
         if results and date.fromisoformat(cfo[0]) - date.fromisoformat(results[-1]["periodEnd"]) != timedelta(days=1):
             return results, "entry-fiscal-periods-nonconsecutive"
-        results.append({**document, "periodStart": cfo[0], "operatingCashUSD": cfo[1], "propertyPurchasesUSD": ppe[1],
+        results.append({**reporting_document, "periodStart": cfo[0], "operatingCashUSD": cfo[1], "propertyPurchasesUSD": ppe[1],
                         "cashUSD": cfo[1] - ppe[1]})
     return results, "entry-cash-aligned" if len(results) == 3 else "entry-annual-history-unavailable"
 
@@ -122,9 +124,9 @@ def outcome_cash(filings, scoped, decision, discount_pct, predecessor_filing):
     return rows, reason
 
 
-def evaluate(history, outcomes):
+def evaluate(history, outcomes, reference_scale=None):
     values = [row["cashUSD"] for row in history]
-    scale = median(abs(value) for value in values)
+    scale = median(abs(value) for value in values) if reference_scale is None else reference_scale
     if scale == 0:
         return None, {}
     anchors = {"positiveCashMedian": median(values) if min(values) > 0 else None,
@@ -156,9 +158,56 @@ def score(rows, horizon):
             "medianLossesVersusLast": sum(abs(row["signedCashMedian"]) > abs(row["lastCash"]) for row in measured)}
 
 
+def compare_vintages(reference, sample):
+    older = {row["cik"]: row for row in reference}
+    compared = defaultdict(list)
+    new = defaultdict(int)
+    lost = defaultdict(int)
+    incompatible = defaultdict(int)
+    for row in sample:
+        first = older[row["cik"]]
+        original = first.get("horizons", {})
+        now = row.get("horizons", {})
+        for year in now.keys() - original.keys():
+            new[year] += 1
+        for year in original.keys() - now.keys():
+            lost[year] += 1
+        shared = now.keys() & original.keys()
+        if not shared:
+            continue
+        if first["outcomePeriods"] != row["outcomePeriods"]:
+            raise ValueError(f"Actual cash paths differ for {row['ticker']}")
+        old_spans = [(p["periodStart"], p["periodEnd"]) for p in first["entryReports"]]
+        new_spans = [(p["periodStart"], p["periodEnd"]) for p in row["entryReports"]]
+        if old_spans != new_spans:
+            for year in shared:
+                incompatible[year] += 1
+            continue
+        scale = median(abs(report["cashUSD"]) for report in first["entryReports"])
+        _, rescaled = evaluate(row["entryReports"], row["outcomePeriods"], reference_scale=scale)
+        for year in shared:
+            compared[year].append((original[year]["scaledSignedError"], rescaled[year]["scaledSignedError"]))
+    output = {}
+    for horizon in HORIZONS:
+        year = str(horizon)
+        pairs = compared[year]
+        methods = {}
+        for method in METHODS:
+            before = [abs(first[method]) for first, _ in pairs]
+            after = [abs(latest[method]) for _, latest in pairs]
+            methods[method] = {"firstFilingMedianError": median(before) if before else None,
+                               "comparativeFilingMedianError": median(after) if after else None,
+                               "comparativeWins": sum(y < x for x, y in zip(before, after)),
+                               "comparativeLosses": sum(y > x for x, y in zip(before, after))}
+        output[year] = {"pairedSameScale": len(pairs), "newlyCovered": new[year], "coverageLost": lost[year],
+                        "incompatibleFiscalSpans": incompatible[year], "methods": methods}
+    return output
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data-dir", type=Path, default=Path("tmp-sec-fsds"))
+    parser.add_argument("--comparative-as-filed", action="store_true")
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args()
     registration_path = EVIDENCE.parent / "v4-signed-cash-benchmark-registration.json"
@@ -172,6 +221,14 @@ def main():
     events_path = EVIDENCE / "paired-reviewed-share-events-2013-2015.json"
     predecessor = {row["cik"]: row["firstFiling"] for row in read_json(events_path)["accountingPredecessorChanges"]}
     inputs = {registration_path.name: file_hash(registration_path), events_path.name: file_hash(events_path)}
+    reference = None
+    if args.comparative_as_filed:
+        vintage_path = EVIDENCE.parent / "v4-cash-filing-vintage-registration.json"
+        reference_path = EVIDENCE / "signed-cash-benchmark-2013-2015.json"
+        inputs.update({path.name: file_hash(path) for path in (vintage_path, reference_path)})
+        if inputs[reference_path.name] != read_json(vintage_path)["referenceBenchmarkSha256"]:
+            raise ValueError("Cash vintage benchmark input differs from its registration")
+        reference = read_json(reference_path)["sample"]
     sample = []
     for index, (replay_name, facts_name, outcomes_name, scope_name) in enumerate(COHORTS):
         replay, outcome, scope = (read_json(EVIDENCE / name) for name in (replay_name, outcomes_name, scope_name))
@@ -201,7 +258,7 @@ def main():
             if cik not in ciks:
                 sample.append({**row, "status": "other-valuation-model"})
                 continue
-            history, status = entry_cash(facts.get(cik, {}), filings[cik])
+            history, status = entry_cash(facts.get(cik, {}), filings[cik], args.comparative_as_filed)
             row.update({"status": status, "entryReports": history})
             if status == "entry-cash-aligned":
                 interest = entry["forecast"]["kernel"]["discountRatePct"]
@@ -218,6 +275,10 @@ def main():
     result = {"schemaVersion": 1, "role": "consolidated-cash-forecast-diagnostic-not-shareholder-scoring", "scoredIssuers": 0,
               "inputSha256": inputs, "summary": summary, "sample": sample}
     output = EVIDENCE / "signed-cash-benchmark-2013-2015.json"
+    if reference is not None:
+        result["summary"]["comparedToFirstOriginalFilings"] = compare_vintages(reference, sample)
+        result["role"] = "point-in-time-comparative-cash-forecast-diagnostic"
+        output = EVIDENCE / "comparative-cash-benchmark-2013-2015.json"
     body = (json.dumps(result, ensure_ascii=False, allow_nan=False, indent=2) + "\n").encode()
     if args.check:
         if output.read_bytes() != body:
