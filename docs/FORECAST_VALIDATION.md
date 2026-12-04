@@ -124,6 +124,10 @@ Arch Coal 和 Endo 在 2013-01-30 入场前最近可用的是 2011 财年的原�
 
 `python scripts/research/v4-signed-cash-benchmark.py --comparative-as-filed --check` 固定上述财年与后续实际现金，改用入场前已经公开的最近一份原始年报内同表列示的三年可比数据。可匹配三年入场现金的发行人从 93 家增至 140 家，十年可配对从 33 家增至 50 家。共同覆盖的 93 家中有 21 家的较早财年现金被重列。以相同入场现金尺度检验共同的 33 家，三种基数的十年误差中位数均未变化。总体覆盖改善与在同一组公司的预测效果分别记录。
 
+`node scripts/research/v4-cash-scale-diagnostic.mjs --check` 在计算前登记三种平坦现金预测。第一种用三年带符号现金中位数，另两种用三年现金收入比的中位数，分别乘末年收入和三年收入中位数。现金与收入对齐到同一申报和期间。结果沿用原现金预测的实际现金、折现权重和误差尺度。309 家中 112 家有三年可比现金与收入，1、3、5、10 年分别有 77、62、50、40 家可共同比较。十年标准化绝对误差中位数依次为 0.739、0.659、0.700。末年收入法有 18 胜、12 负、10 平。五年中位误差略高于现金中位数基准。补充参照显示，十年同样本的三年现金均值为 0.697，末年现金为 0.720。 [Damodaran 对规模变化与盈利正常化的讨论](https://pages.stern.nyu.edu/~adamodar/New_Home_Page/valquestions/normearn.htm)
+
+周期用途仍缺少覆盖。历史基金归为能源或材料的 44 家中，5 家进入十年共同组。末年收入法为 2 胜、1 负、2 平。该分组只包含一家能源公司，且其末年收入法与现金中位数相同。收入同时反映售价、销量和业务组合，乘末年收入会保留一部分价格周期。产量或产能可以作为后续量纲，前提是同单位数据在入场前可得，并能处理收购、退出和经营成本变化。本实验检验合并现金预测，尚未验证股票公允价、续营估值或股东现金归属，正式评分为 0。
+
 Occidental Petroleum 在分拆 California Resources 后，将 2012–2014 年该业务现金列入终止经营。2012 年经营现金减物业购置按首份年报数据为 10.86 亿美元，按 2014 年报可比列示为 34.25 亿美元。现金标签相同的比较窗口仍可能涉及不同业务范围。基准按历史估值路由识别业主盈利样本，混合金融业务与受监管子公司的经济归属还需独立核对。 [Occidental 对分拆及列示口径的说明](https://www.sec.gov/Archives/edgar/data/797468/000079746815000003/R10.htm)
 
 `python scripts/research/v4-entry-sic-evidence.py --financial --check` 与 `npx vite-node --script scripts/research/v4-historical-route-diagnostic.mjs --financial --check` 在 309 个可比入场中核实了 307 个同期行业代码。36 家带有银行、储蓄机构或保险承保行业代码，其中 35 家在同份 10-K 的期末合并口径有可核对的正存款或保险赔付准备金。Aetna 的对应准备金未在该工件的标准标签中核实，保留原路由。已有明确行业依据的公司，包括归为控股公司的 Loews，保留原归类。 [SEC 行业代码](https://www.sec.gov/search-filings/standard-industrial-classification-sic-code-list)
