@@ -563,7 +563,7 @@ def statement_debt_cash(rows, totals):
     return evidence
 
 
-def scoped_cash_facts(rows, statement_rows):
+def scoped_cash_facts(rows, statement_rows, *, upstream_outflows=False):
     label = cash_label
 
     def candidates(tags, label_matches):
@@ -624,12 +624,18 @@ def scoped_cash_facts(rows, statement_rows):
     broad_capital = candidates({CAPEX_TAG, CAPEX_ALT_TAG}, lambda value: value in {
         "capital expenditures and investments", "capital investments", "capital expenditures including acquisitions",
     })
+    if upstream_outflows:
+        broad_capital += [row for row in investing if row["tag"] == "PaymentToAcquireProductiveAssetsAndInvestments"
+                          and label(row) == "capital expenditures and investments"]
     oil_rows = candidates({"PaymentsToAcquireOilAndGasPropertyAndEquipment"}, lambda value: value in {
         "additions to oil and gas properties", "additions to natural gas and oil properties",
-    })
+    } or upstream_outflows and value in {"additions to natural gas properties", "additions to natural gas ngls and oil properties"})
     other_ppe_rows = candidates({CAPEX_TAG, "PaymentsToAcquireOtherPropertyPlantAndEquipment"}, lambda value: value in {
         "additions to other property plant and equipment", "additions to field service assets",
     })
+    if upstream_outflows:
+        other_ppe_rows += [row for row in investing if row["tag"] == "PaymentsToAcquireFieldServiceAssets"
+                           and label(row) in {"additions to field service assets", "additions to field service assets and other"}]
     cfo = single(cfo_rows)
     capex = single(capex_rows)
     capex_basis = "reported-line" if capex is not None else None
@@ -664,6 +670,12 @@ def scoped_cash_facts(rows, statement_rows):
             capex = first + second
             capex_rows = [row for _, _, pair in pairs for row in pair]
             capex_basis = "complementary-reported-lines"
+    if upstream_outflows and not capex_rows and cfo is not None and not any(row in investing for row in other_ppe_rows):
+        reported_oil = [row for row in oil_rows if row in investing]
+        oil_spend = single(reported_oil)
+        if oil_spend is not None and oil_spend >= 0:
+            capex, capex_rows = oil_spend, reported_oil
+            capex_basis = "reported-oil-and-gas-development"
     if not capex_rows and cfo is not None and utility_ppe:
         allowance_tag = "AllowanceForFundsUsedDuringConstructionInvestingActivities"
         cfo_allowance_tag = "PublicUtilitiesAllowanceForFundsUsedDuringConstructionCapitalizedCostOfEquity"
@@ -687,6 +699,12 @@ def scoped_cash_facts(rows, statement_rows):
                        or row in utility_ppe or re.search(r"turnaround|catalyst|capital expenditures|acreage purchases|acquisitions of oil and (?:natural )?gas properties", label(row)))]
     if capex is not None:
         additional.extend(row for row in broad_capital if Decimal(row["valueUSD"]) != capex)
+    acreage = [row for row in additional if upstream_outflows and row in investing and label(row) == "acreage purchases"
+               and row["tag"] in {"PaymentsToAcquireOilAndGasProperty", "PaymentsToAcquireAcreageProperty"}
+               and any(oil["report"] == row["report"] for oil in oil_rows if oil in capex_rows)]
+    acreage_amount = single(acreage)
+    resolved_acreage = (acreage_amount is not None and acreage_amount > 0 and
+                        len({row["report"] for row in acreage}) == len(acreage))
     investment_working_capital = [row for row in rows if row["valueUSD"] and label(row) in {
         "changes in components of working capital associated with investing activities",
         "changes in components of working capital associated with investing and financing activities",
@@ -703,7 +721,7 @@ def scoped_cash_facts(rows, statement_rows):
         status = "capital-investment-scope-review"
     elif cfo is None or capex is None or capex < 0:
         status = "cash-flow-line-unresolved"
-    elif additional:
+    elif any(row not in acreage or not resolved_acreage for row in additional):
         status = "additional-investment-review"
     else:
         status = "matched-reported-cash-lines"
@@ -715,13 +733,14 @@ def scoped_cash_facts(rows, statement_rows):
             **({"noncashEquityConstructionAllowanceEvidence": construction_allowance} if construction_allowance else {}),
             "investmentWorkingCapitalEvidence": investment_working_capital,
             "additionalInvestmentEvidence": additional, "currentDiscontinuedCashEvidence": current_discontinued_cash,
+            **({"separateAcreageCashUSD": str(acreage_amount)} if resolved_acreage else {}),
             "cfoUSD": str(cfo) if cfo is not None else None,
             "capexUSD": str(capex) if capex is not None and capex >= 0 else None,
             **({"financingCashEvidence": financing_cash} if financing_cash else {}),
             **({"debtCashEvidence": debt_cash} if debt_cash else {})}
 
 
-def archive_cash_scope(cache, check, supplemental=False, midcap=False):
+def archive_cash_scope(cache, check, supplemental=False, midcap=False, *, upstream_outflows=False):
     inventory = cash_inventory(supplemental, midcap)
     sources = {}
     missing = []
@@ -770,7 +789,7 @@ def archive_cash_scope(cache, check, supplemental=False, midcap=False):
                 if line is not None and value is not None:
                     current_statement_rows[adsh].append({**fact, "line": line, "negating": negating})
             for adsh, target in targets.items():
-                scope = scoped_cash_facts(by_accession[adsh], current_statement_rows[adsh])
+                scope = scoped_cash_facts(by_accession[adsh], current_statement_rows[adsh], upstream_outflows=upstream_outflows)
                 results_by_cik.setdefault(target["cik"], []).append({**target, **scope})
     profiles = {row["cik"]: row for row in inventory["issuers"]}
     issuers = [{"cik": cik, "matureFilingPath": profiles[cik]["matureAnnualFilingPath"],
@@ -793,7 +812,7 @@ def archive_cash_scope(cache, check, supplemental=False, midcap=False):
                                     "https://www.sec.gov/Archives/edgar/data/79879/000007987916000065/ppg-20151231x10k.htm"),
             "0000821189-16-000054": (3_595_165_000, 5_013_163_000, "matched-reported-cash-lines",
                                     "https://www.sec.gov/Archives/edgar/data/821189/000082118916000054/a2015123110-k.htm"),
-            "0001564590-16-013402": (683_700_000, 1_035_085_000, "additional-investment-review",
+            "0001564590-16-013402": (683_700_000, 1_035_085_000, "matched-reported-cash-lines" if upstream_outflows else "additional-investment-review",
                                     "https://www.sec.gov/Archives/edgar/data/315852/000156459016013402/rrc-10k_20151231.htm"),
             "0000068505-16-000017": (1_005_000_000, 175_000_000, "matched-reported-cash-lines",
                                     "https://www.sec.gov/Archives/edgar/data/68505/000006850516000017/R7.htm"),
@@ -829,6 +848,22 @@ def archive_cash_scope(cache, check, supplemental=False, midcap=False):
             raise ValueError(f"Cash or unpaid capital expenditures disagree with the verified original: {accession}")
         cross_checks.append({"accession": accession, "cfoUSD": cfo, "capexUSD": capex, "unpaidCapitalUSD": unpaid,
                              "status": status, "source": source})
+    if upstream_outflows and "2026q1" in sources:
+        accession = "0001193125-26-067292"
+        row = by_accession[accession]
+        if row["status"] != "matched-reported-cash-lines" or tuple(Decimal(row[key]) for key in (
+                "cfoUSD", "capexUSD", "separateAcreageCashUSD")) != (1_171_324_000, 584_701_000, 56_814_000):
+            raise ValueError("Development or separately reported acreage cash differs from the original statement")
+        cross_checks.append({"accession": accession, "cfoUSD": 1_171_324_000, "capexUSD": 584_701_000,
+                             "separateAcreageCashUSD": 56_814_000, "status": row["status"],
+                             "source": "https://www.sec.gov/Archives/edgar/data/315852/000119312526067292/rrc-20251231.htm"})
+        accession = "0001163165-26-000009"
+        row = by_accession[accession]
+        if row["status"] != "capital-investment-scope-review" or row["capexUSD"] is not None or {
+                Decimal(fact["valueUSD"]) for fact in row["aggregateCapitalEvidence"]} != {12_553_000_000}:
+            raise ValueError("Issuer-defined aggregate investment differs from the original statement")
+        cross_checks.append({"accession": accession, "aggregateCapitalUSD": 12_553_000_000, "status": row["status"],
+                             "source": "https://www.sec.gov/Archives/edgar/data/1163165/000116316526000009/cop-20251231.htm"})
     if supplemental:
         for accession, quarter, cfo, capex, basis, source in [
             ("0000038777-15-000278", "2015q4", 2_252_000_000, 68_800_000, "reported-net-property-purchases",
@@ -927,6 +962,27 @@ def archive_cash_scope(cache, check, supplemental=False, midcap=False):
     }
     output = ("midcap-400-cash-scope-2013.json" if midcap else
               "select-sector-fsds-supplemental-cash-scope-2015.json" if supplemental else "select-sector-fsds-cash-scope-2015.json")
+    if upstream_outflows:
+        frozen = EVIDENCE / output
+        baseline = read_json(frozen)
+        if baseline["sourceSha256"] != sources or baseline["filingInventorySha256"] != result["filingInventorySha256"]:
+            raise ValueError("Capital scope repair must use the frozen statement sources")
+        old_rows = {row["accession"]: row for issuer in baseline["issuers"] for row in issuer["filings"]}
+        revised = []
+        for accession, row in by_accession.items():
+            previous = old_rows[accession]
+            fields = ("status", "capexUSD", "aggregateCapitalEvidence", "separateAcreageCashUSD")
+            if any(previous.get(key) != row.get(key) for key in fields):
+                revised.append({"accession": accession, "cik": row["cik"], "roundedPeriodEnd": row["periodEnd"],
+                                "priorStatus": previous["status"], "cfoUSD": row["cfoUSD"],
+                                **{key: row[key] for key in (*fields, "capexBasis", "capexEvidence", "additionalInvestmentEvidence") if key in row}})
+        result = {"schemaVersion": 1, "role": "upstream-investment-cash-scope-repairs", "decisionAt": inventory["decisionAt"],
+                  "frozenScopeSha256": file_hash(frozen), "originalFilingCrossChecks": cross_checks,
+                  "counts": {"revisedFilings": len(revised), "matchedBefore": baseline["counts"]["byStatus"]["matched-reported-cash-lines"],
+                             "matchedAfter": counts["matched-reported-cash-lines"]}, "scoredIssuers": 0, "filings": revised}
+        write_or_check(EVIDENCE / "upstream-investment-scope-repairs-2015.json", result, check)
+        print(json.dumps(result["counts"]))
+        return
     write_or_check(EVIDENCE / output, result, check)
     print(json.dumps({key: value for key, value in result.items() if key not in ("issuers", "sourceSha256")}, indent=2))
 
@@ -1044,6 +1100,7 @@ def main():
     mode.add_argument("--cash-quarter")
     mode.add_argument("--cash-inventory", action="store_true")
     mode.add_argument("--cash-scope", action="store_true")
+    mode.add_argument("--upstream-outflows", action="store_true")
     mode.add_argument("--entry-quarter")
     mode.add_argument("--entry-inventory", action="store_true")
     mode.add_argument("--supplemental-identities", action="store_true")
@@ -1070,8 +1127,8 @@ def main():
     if args.cash_inventory:
         archive_cash_inventory(cache, args.check)
         return
-    if args.cash_scope:
-        archive_cash_scope(cache, args.check, args.supplemental, args.midcap)
+    if args.cash_scope or args.upstream_outflows:
+        archive_cash_scope(cache, args.check, args.supplemental, args.midcap, upstream_outflows=args.upstream_outflows)
         return
     if args.entry_quarter:
         archive_entry_quarter(cache, args.entry_quarter, args.check)

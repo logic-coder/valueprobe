@@ -1,0 +1,324 @@
+{
+  "schemaVersion": 1,
+  "role": "paired-cash-sensitivity-with-repaired-upstream-scope",
+  "scoredIssuers": 0,
+  "interpretation": {
+    "denominator": "Fiscal weighted basic share proxy adjusted only for reviewed split reporting bases; other claim changes remain unverified.",
+    "cashCosts": "Deduct disclosed cash acquisitions, financing-section stock-award taxes, cash earn-outs and separate acreage purchases in the explicit period. Missing deductions remain unknown.",
+    "borrowing": "Add only reconciled, identified cash issuance and repayments in the explicit period. Periods without matching evidence and cash lines with undisclosed economic scope remain unknown.",
+    "chronology": "Compare the registered fiscal window with complete reported periods inside the anniversary. The latter omits boundary cash without assigning it a value.",
+    "renewal": "Use only full fiscal years for continuation. In the deducted scenarios keep separately paid acreage in the cash anchor and exclude discrete acquisition and financing costs."
+  },
+  "inputSha256": {
+    "upstream-investment-scope-repairs-2015": "57f6236eacc4d4eef9c0b1c7d8f0b46ac8b5cec10cff13f162061703ee8dcf53",
+    "select-sector-fsds-cash-scope-2015": "d4b98790d9e694f6666d119605f381186d7a3fbda147c50992af4da0736b235c",
+    "paired-reviewed-share-events-2013-2015": "8aeae7ae979411d7e6b8fca44e2ffdd1f6ae22573fd41f79f703fefeec04bb86",
+    "select-sector-settlement-identity-audit-2015": "73e96863e0111295218a2a67c83ca09b00e88053f9341f7f9e2000e76f6d577d",
+    "select-sector-expanded-entry-replay-2015": "c3e246ae56fbfa0f2f4ae487d0cdabc0b556ea9baaaffc2470211199082245eb",
+    "select-sector-ownership-cash-evidence-2015": "75146eee4c4e9925ccf115906762991de4d193f0a7b23b9ca0da6d30ac7545f6",
+    "select-sector-supplemental-entry-replay-2015": "570f713bcf5b02135b1a5638129fe373dc9f8f4622d74ac3588f02d7676fe625",
+    "select-sector-supplemental-ownership-cash-2015": "718931ab8a96e203a859f168f281cbdae4d868ede71c89a2d1dc64e211fded2c",
+    "midcap-400-entry-replay-2013": "4ccc5b7034d7191c6eee143d689ed64a20d3bb248a01d4c370bca1332f203622",
+    "midcap-400-ownership-cash-2013": "103658050d0d77a0ec9cef39e59d17aa23568e3f5d253bddeba776514062976e"
+  },
+  "summary": {
+    "retainedPositive": {
+      "comparable": 49,
+      "conditional": 25,
+      "sourceFieldsMissing": 24,
+      "otherValuationModel": 0,
+      "accountingPredecessorBridgeNeeded": 0,
+      "withSomeIdentifiedBorrowing": 17,
+      "withIdentifiedBorrowingEveryPeriod": 3,
+      "classificationChanges": [
+        "PHM",
+        "AN",
+        "AMP",
+        "CMI",
+        "PH",
+        "DECK"
+      ],
+      "scenarios": {
+        "fiscalWindowReported": {
+          "supported": 3,
+          "continuation-dependent": 8,
+          "overturned": 14,
+          "insufficient-evidence": 0
+        },
+        "fiscalWindowLessDisclosedCashCosts": {
+          "supported": 3,
+          "continuation-dependent": 7,
+          "overturned": 15,
+          "insufficient-evidence": 0
+        },
+        "fullPeriodsInsideAnniversaryReported": {
+          "supported": 1,
+          "continuation-dependent": 10,
+          "overturned": 14,
+          "insufficient-evidence": 0
+        },
+        "fullPeriodsInsideAnniversaryLessDisclosedCashCosts": {
+          "supported": 0,
+          "continuation-dependent": 10,
+          "overturned": 15,
+          "insufficient-evidence": 0
+        }
+      }
+    },
+    "removedPositive": {
+      "comparable": 28,
+      "conditional": 10,
+      "sourceFieldsMissing": 18,
+      "otherValuationModel": 0,
+      "accountingPredecessorBridgeNeeded": 0,
+      "withSomeIdentifiedBorrowing": 10,
+      "withIdentifiedBorrowingEveryPeriod": 3,
+      "classificationChanges": [
+        "KSS",
+        "L",
+        "ETN",
+        "FICO"
+      ],
+      "scenarios": {
+        "fiscalWindowReported": {
+          "supported": 2,
+          "continuation-dependent": 3,
+          "overturned": 5,
+          "insufficient-evidence": 0
+        },
+        "fiscalWindowLessDisclosedCashCosts": {
+          "supported": 0,
+          "continuation-dependent": 4,
+          "overturned": 6,
+          "insufficient-evidence": 0
+        },
+        "fullPeriodsInsideAnniversaryReported": {
+          "supported": 0,
+          "continuation-dependent": 4,
+          "overturned": 6,
+          "insufficient-evidence": 0
+        },
+        "fullPeriodsInsideAnniversaryLessDisclosedCashCosts": {
+          "supported": 0,
+          "continuation-dependent": 3,
+          "overturned": 7,
+          "insufficient-evidence": 0
+        }
+      }
+    },
+    "addedPositive": {
+      "comparable": 0,
+      "conditional": 0,
+      "sourceFieldsMissing": 0,
+      "otherValuationModel": 0,
+      "accountingPredecessorBridgeNeeded": 0,
+      "withSomeIdentifiedBorrowing": 0,
+      "withIdentifiedBorrowingEveryPeriod": 0,
+      "classificationChanges": [],
+      "scenarios": {
+        "fiscalWindowReported": {
+          "supported": 0,
+          "continuation-dependent": 0,
+          "overturned": 0,
+          "insufficient-evidence": 0
+        },
+        "fiscalWindowLessDisclosedCashCosts": {
+          "supported": 0,
+          "continuation-dependent": 0,
+          "overturned": 0,
+          "insufficient-evidence": 0
+        },
+        "fullPeriodsInsideAnniversaryReported": {
+          "supported": 0,
+          "continuation-dependent": 0,
+          "overturned": 0,
+          "insufficient-evidence": 0
+        },
+        "fullPeriodsInsideAnniversaryLessDisclosedCashCosts": {
+          "supported": 0,
+          "continuation-dependent": 0,
+          "overturned": 0,
+          "insufficient-evidence": 0
+        }
+      }
+    },
+    "neitherPositive": {
+      "comparable": 232,
+      "conditional": 39,
+      "sourceFieldsMissing": 187,
+      "otherValuationModel": 5,
+      "accountingPredecessorBridgeNeeded": 1,
+      "withSomeIdentifiedBorrowing": 33,
+      "withIdentifiedBorrowingEveryPeriod": 6,
+      "classificationChanges": [
+        "NUE",
+        "OMC",
+        "DGX",
+        "TMO",
+        "RSG",
+        "CHD",
+        "CMC",
+        "SON",
+        "UGI"
+      ],
+      "scenarios": {
+        "fiscalWindowReported": {
+          "supported": 1,
+          "continuation-dependent": 12,
+          "overturned": 26,
+          "insufficient-evidence": 0
+        },
+        "fiscalWindowLessDisclosedCashCosts": {
+          "supported": 0,
+          "continuation-dependent": 10,
+          "overturned": 29,
+          "insufficient-evidence": 0
+        },
+        "fullPeriodsInsideAnniversaryReported": {
+          "supported": 0,
+          "continuation-dependent": 12,
+          "overturned": 27,
+          "insufficient-evidence": 0
+        },
+        "fullPeriodsInsideAnniversaryLessDisclosedCashCosts": {
+          "supported": 0,
+          "continuation-dependent": 6,
+          "overturned": 33,
+          "insufficient-evidence": 0
+        }
+      }
+    }
+  },
+  "observedSignalRates": {
+    "fiscalWindowReported": {
+      "v3": {
+        "signals": 35,
+        "overturned": 19,
+        "observedRate": 0.5428571428571428
+      },
+      "candidate": {
+        "signals": 25,
+        "overturned": 14,
+        "observedRate": 0.56
+      },
+      "removedSupported": 2
+    },
+    "fiscalWindowLessDisclosedCashCosts": {
+      "v3": {
+        "signals": 35,
+        "overturned": 21,
+        "observedRate": 0.6
+      },
+      "candidate": {
+        "signals": 25,
+        "overturned": 15,
+        "observedRate": 0.6
+      },
+      "removedSupported": 0
+    },
+    "fullPeriodsInsideAnniversaryReported": {
+      "v3": {
+        "signals": 35,
+        "overturned": 20,
+        "observedRate": 0.5714285714285714
+      },
+      "candidate": {
+        "signals": 25,
+        "overturned": 14,
+        "observedRate": 0.56
+      },
+      "removedSupported": 0
+    },
+    "fullPeriodsInsideAnniversaryLessDisclosedCashCosts": {
+      "v3": {
+        "signals": 35,
+        "overturned": 22,
+        "observedRate": 0.6285714285714286
+      },
+      "candidate": {
+        "signals": 25,
+        "overturned": 15,
+        "observedRate": 0.6
+      },
+      "removedSupported": 0
+    }
+  },
+  "sample": [
+    {
+      "cik": 315852,
+      "ticker": "RRC",
+      "decisionAt": "2015-03-03",
+      "anniversary": "2025-03-03",
+      "group": "retainedPositive",
+      "sector": "Energy",
+      "price": 50.27,
+      "model": "owner",
+      "v3": 67.6,
+      "candidate": 56.87,
+      "status": "conditional-cash-only",
+      "inputAccessions": [
+        "0001564590-16-013402",
+        "0001564590-17-002025",
+        "0001564590-18-003566",
+        "0001564590-19-004113",
+        "0001564590-20-007459",
+        "0001564590-21-007606",
+        "0000950170-22-001634",
+        "0000950170-23-004687",
+        "0000950170-24-018046",
+        "0000950170-25-026789",
+        "0001193125-26-067292"
+      ],
+      "revisedUpstreamScopeAccessions": [
+        "0001564590-16-013402",
+        "0001564590-17-002025",
+        "0001564590-18-003566",
+        "0001564590-19-004113",
+        "0001564590-20-007459",
+        "0001564590-21-007606",
+        "0000950170-22-001634",
+        "0000950170-23-004687",
+        "0000950170-24-018046",
+        "0000950170-25-026789",
+        "0001193125-26-067292"
+      ],
+      "hasUnresolvedFinancingLines": true,
+      "scenarios": {
+        "fiscalWindowReported": {
+          "periodStart": "2015-01-01",
+          "periodEnd": "2025-12-31",
+          "explicitCashPresentValue": 2.5408,
+          "conditionalOutcome": "overturned"
+        },
+        "fiscalWindowLessDisclosedCashCosts": {
+          "periodStart": "2015-01-01",
+          "periodEnd": "2025-12-31",
+          "explicitCashPresentValue": 0.8356,
+          "conditionalOutcome": "overturned"
+        },
+        "fullPeriodsInsideAnniversaryReported": {
+          "periodStart": "2016-01-01",
+          "periodEnd": "2024-12-31",
+          "explicitCashPresentValue": 3.2825,
+          "conditionalOutcome": "overturned"
+        },
+        "fullPeriodsInsideAnniversaryLessDisclosedCashCosts": {
+          "periodStart": "2016-01-01",
+          "periodEnd": "2024-12-31",
+          "explicitCashPresentValue": 2.0399,
+          "conditionalOutcome": "overturned"
+        }
+      },
+      "borrowingSensitivity": {
+        "matchedStatementPeriods": 2,
+        "totalPeriods": 11,
+        "periodsWithoutUnclassifiedFinancingCash": 0,
+        "explicitCashDelta": -0.2744,
+        "periodStart": "2015-01-01",
+        "periodEnd": "2025-12-31",
+        "explicitCashPresentValue": 0.5612,
+        "conditionalOutcome": null
+      }
+    }
+  ]
+}

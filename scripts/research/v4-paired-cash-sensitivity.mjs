@@ -17,10 +17,41 @@ const scenarios = {
   fullPeriodsInsideAnniversaryLessDisclosedCashCosts: { withinAnniversary: true, deduct: true },
 }
 const inputSha256 = {}
+const upstreamOutflows = process.argv.includes('--upstream-outflows')
 function read (name) {
   const bytes = readFileSync(new URL(`./v4-evidence/${name}.json`, import.meta.url))
   inputSha256[name] = createHash('sha256').update(bytes).digest('hex')
   return JSON.parse(bytes)
+}
+
+const scopeRepairs = upstreamOutflows ? read('upstream-investment-scope-repairs-2015') : null
+if (scopeRepairs) {
+  assert.equal(scopeRepairs.role, 'upstream-investment-cash-scope-repairs')
+  read('select-sector-fsds-cash-scope-2015')
+  assert.equal(scopeRepairs.frozenScopeSha256, inputSha256['select-sector-fsds-cash-scope-2015'])
+}
+const matchedRepairs = new Map((scopeRepairs?.filings ?? []).filter(row => row.status === 'matched-reported-cash-lines')
+  .map(row => [row.accession, row]))
+
+function repairedWindow (filings, entry, decisionAt) {
+  const revised = []
+  const adjusted = filings.map(row => {
+    const repair = matchedRepairs.get(row.accession)
+    if (!repair) return row
+    assert.equal(repair.cik, entry.cik)
+    assert.equal(row.cashScope, repair.priorStatus)
+    assert.equal(row.cfoUSD, repair.cfoUSD)
+    assert.equal(row.periodEnd.slice(0, 7), repair.roundedPeriodEnd.slice(0, 7))
+    revised.push(row.accession)
+    return { ...row, cashScope: repair.status, capexUSD: repair.capexUSD, separateAcreageCashUSD: repair.separateAcreageCashUSD }
+  })
+  if (!revised.length) return null
+  const periods = fullTenYearPeriods(adjusted, decisionAt)
+  const complete = periods.filter(row => row.cashDurationQuarters == null).length >= 10 && periods.every((row, index) =>
+    row.cashScope === 'matched-reported-cash-lines' && row.alignedFacts?.WeightedAverageNumberOfSharesOutstandingBasic > 0 &&
+    row.periodStart && (index === 0 ? row.periodStart <= decisionAt :
+      Date.parse(row.periodStart) - Date.parse(periods[index - 1].periodEnd) === 86_400_000))
+  return complete ? { periods, revised } : null
 }
 
 function reviewedFiling (filings, event, entry) {
@@ -37,13 +68,15 @@ function sensitivity (rows, entry, decisionAt, { deduct, includeIdentifiedBorrow
   const cash = rows.map((row) => {
     const shares = row.alignedFacts[basicSharesTag] / (row.reportedSharesPerEntryShare ?? 1)
     assert.ok(shares > 0 && row.cfoUSD != null && row.capexUSD != null)
+    const acreageCash = Number(row.separateAcreageCashUSD ?? 0)
     const cashCosts = (row.alignedFacts.PaymentsToAcquireBusinessesNetOfCashAcquired ?? 0) +
-      (row.financingCashUSD?.awardTaxWithholding ?? 0) + (row.financingCashUSD?.deferredAcquisitionCash ?? 0)
+      (row.financingCashUSD?.awardTaxWithholding ?? 0) + (row.financingCashUSD?.deferredAcquisitionCash ?? 0) + acreageCash
     const reported = { ...row, availableAt: row.filed, ocf: Number(row.cfoUSD), capex: Number(row.capexUSD) }
     const [unadjusted] = cashRowsForEntry([reported], decisionAt, shares)
     const financing = includeIdentifiedBorrowing ? row.debtCashUSD?.identifiedNetBorrowing ?? 0 : 0
     const explicitAdjustment = financing - (deduct ? cashCosts : 0)
     return { ...unadjusted, transition: row.cashDurationQuarters != null,
+      continuationCashPerWeightedShare: unadjusted.cashPerEntryShare - (deduct ? acreageCash / shares : 0),
       explicitCashPerWeightedShare: unadjusted.cashPerEntryShare + explicitAdjustment * unadjusted.postDays / unadjusted.totalDays / shares }
   })
   const end = cash.at(-1)
@@ -51,7 +84,7 @@ function sensitivity (rows, entry, decisionAt, { deduct, includeIdentifiedBorrow
   const values = valueTenYearCash(cash.map((row) => row.explicitCashPerWeightedShare), cash.map((row) => row.years), rate)
   // A stub contributes to the explicit period. Continuation uses three annual cash bases with the actual horizon discount.
   const anchors = cash.filter((row) => !row.transition && row.postDays === row.totalDays).slice(-3)
-  const tail = anchors.map((row) => ({ cashPerEntryShare: row.cashPerEntryShare, years: end.years }))
+  const tail = anchors.map((row) => ({ cashPerEntryShare: row.continuationCashPerWeightedShare, years: end.years }))
   return { periodStart: cash[0].periodStart, periodEnd: end.periodEnd,
     explicitCashPresentValue: values.explicitOperatingValue,
     conditionalOutcome: classifyContinuationOutcome(entry.price, { status: 'resolved', discountRatePct: rate, annualRows: tail, values }) }
@@ -80,9 +113,10 @@ const sample = cohorts.flatMap(([entryFile, cashFile]) => {
     const row = { cik: entry.cik, ticker: entry.ticker, decisionAt, anniversary, group, sector, price: entry.price,
       model: entry.forecast.kernel.model, v3: entry.forecast.v3, candidate: entry.forecast[CONTINUATION_CANDIDATE.id] }
     const cash = cashByCik.get(entry.cik)
-    if (!cash?.continuousSourceHorizons.includes(10)) return { ...row, status: 'continuous-source-fields-missing' }
+    const repaired = scopeRepairs && cash && decisionAt === scopeRepairs.decisionAt ? repairedWindow(cash.filings, entry, decisionAt) : null
+    if (!cash?.continuousSourceHorizons.includes(10) && !repaired) return { ...row, status: 'continuous-source-fields-missing' }
     if (row.model !== 'owner') return { ...row, status: 'other-valuation-model' }
-    const full = fullTenYearPeriods(cash.filings, decisionAt)
+    const full = repaired?.periods ?? fullTenYearPeriods(cash.filings, decisionAt)
     assert.ok(full.length >= 10 && full.at(-1).periodEnd >= anniversary)
     const predecessorChange = shareEvents.accountingPredecessorChanges.find(({ cik }) => cik === row.cik)
     if (predecessorChange) {
@@ -112,6 +146,7 @@ const sample = cohorts.flatMap(([entryFile, cashFile]) => {
         ...adjustedCash, conditionalOutcome: fullyClassified === adjusted.length ? adjustedCash.conditionalOutcome : null }
     }
     return { ...row, status: 'conditional-cash-only', inputAccessions: full.map(({ accession }) => accession),
+      ...(repaired ? { revisedUpstreamScopeAccessions: repaired.revised } : {}),
       hasUnresolvedFinancingLines: full.some(({ disputedFinancingCash }) => disputedFinancingCash?.length > 0),
       ...(splits.length ? { shareBasisComparison: { lastFilingSharesPerEntryShare: adjusted.at(-1).reportedSharesPerEntryShare,
         priorUnadjustedScenarios: calculate(full) } } : {}),
@@ -146,14 +181,18 @@ const observedSignalRates = Object.fromEntries(Object.keys(scenarios).map((name)
   const removedSupported = usable.filter((row) => row.group === 'removedPositive' && row.scenarios[name].conditionalOutcome === 'supported').length
   return [name, { v3: counts(['retainedPositive', 'removedPositive']), candidate: counts(['retainedPositive', 'addedPositive']), removedSupported }]
 }))
-const report = { schemaVersion: 1, role: 'paired-cash-sensitivity-before-entry-share-attribution', scoredIssuers: 0,
+const report = { schemaVersion: 1, role: upstreamOutflows ? 'paired-cash-sensitivity-with-repaired-upstream-scope'
+  : 'paired-cash-sensitivity-before-entry-share-attribution', scoredIssuers: 0,
   interpretation: { denominator: 'Fiscal weighted basic share proxy adjusted only for reviewed split reporting bases; other claim changes remain unverified.',
-    cashCosts: 'Deduct disclosed cash acquisitions, financing-section stock-award taxes and cash earn-outs in the explicit period only. Missing deductions remain unknown.',
+    cashCosts: upstreamOutflows ? 'Deduct disclosed cash acquisitions, financing-section stock-award taxes, cash earn-outs and separate acreage purchases in the explicit period. Missing deductions remain unknown.'
+      : 'Deduct disclosed cash acquisitions, financing-section stock-award taxes and cash earn-outs in the explicit period only. Missing deductions remain unknown.',
     borrowing: 'Add only reconciled, identified cash issuance and repayments in the explicit period. Periods without matching evidence and cash lines with undisclosed economic scope remain unknown.',
     chronology: 'Compare the registered fiscal window with complete reported periods inside the anniversary. The latter omits boundary cash without assigning it a value.',
-    renewal: 'Use only full fiscal years for continuation, without repeating separately disclosed acquisition or financing cash costs.' },
-  inputSha256, summary, observedSignalRates, sample }
-const file = new URL('./v4-evidence/paired-cash-sensitivity-2013-2015.json', import.meta.url)
+    renewal: upstreamOutflows ? 'Use only full fiscal years for continuation. In the deducted scenarios keep separately paid acreage in the cash anchor and exclude discrete acquisition and financing costs.'
+      : 'Use only full fiscal years for continuation, without repeating separately disclosed acquisition or financing cash costs.' },
+  inputSha256, summary, observedSignalRates, sample: upstreamOutflows ? sample.filter(row => row.revisedUpstreamScopeAccessions) : sample }
+const file = new URL(upstreamOutflows ? './v4-evidence/paired-cash-upstream-scope-2013-2015.json'
+  : './v4-evidence/paired-cash-sensitivity-2013-2015.json', import.meta.url)
 const body = `${JSON.stringify(report, null, 2)}\n`
 if (process.argv.includes('--check')) assert.equal(readFileSync(file, 'utf8'), body)
 else {
