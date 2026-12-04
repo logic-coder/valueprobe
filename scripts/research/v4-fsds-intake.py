@@ -8,7 +8,7 @@ import re
 import unicodedata
 from collections import Counter
 from datetime import date, datetime
-from decimal import Decimal
+from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
 import duckdb
@@ -466,7 +466,7 @@ def cash_label(row):
 
 
 def cash_statement_sections(rows, cfo_evidence):
-    investing, financing = [], []
+    investing, financing, financing_totals = [], [], []
     for report in sorted({row["report"] for row in cfo_evidence}):
         statement = [row for row in rows if row["report"] == report and row["valueUSD"] is not None]
         cfo_tags = {row["tag"] for row in cfo_evidence if row["report"] == report}
@@ -481,8 +481,10 @@ def cash_statement_sections(rows, cfo_evidence):
             investing.extend(row for row in statement if start < row["line"] < boundary)
             if len(totals["Financing"]) == 1:
                 end = next(iter(totals["Financing"]))
-                financing.extend(row for row in statement if boundary < row["line"] < end)
-    return investing, financing
+                if boundary < end:
+                    financing.extend(row for row in statement if boundary < row["line"] < end)
+                    financing_totals.extend(row for row in statement if row["line"] == end)
+    return investing, financing, financing_totals
 
 
 def financing_cash_facts(rows):
@@ -501,8 +503,64 @@ def financing_cash_facts(rows):
             kind = "deferredAcquisitionCash"
         else:
             continue
-        financing.setdefault(kind, []).append(row)
+        financing.setdefault(kind, []).append({key: value for key, value in row.items() if key != "negating"})
     return financing
+
+
+def statement_debt_cash(rows, totals):
+    debt_tags = {
+        "ProceedsFromDebtNetOfIssuanceCosts", "ProceedsFromIssuanceOfDebt", "ProceedsFromIssuanceOfLongTermDebt",
+        "ProceedsFromIssuanceOfOtherLongTermDebt", "ProceedsFromIssuanceOfSeniorLongTermDebt", "ProceedsFromShortTermDebt",
+        "ProceedsFromOtherDebt", "ProceedsFromLinesOfCredit", "ProceedsFromLongTermLinesOfCredit", "ProceedsFromLineOfCredit",
+        "ProceedsFromCommercialPaper", "RepaymentsOfDebt", "RepaymentsOfLongTermDebt", "RepaymentsOfOtherLongTermDebt",
+        "RepaymentsOfSeniorDebt", "RepaymentsOfShortTermDebt", "RepaymentsOfOtherDebt", "RepaymentsOfLinesOfCredit",
+        "RepaymentsOfLongTermLinesOfCredit", "RepaymentsOfLineOfCredit", "RepaymentsOfCommercialPaper",
+        "ProceedsFromRepaymentsOfCommercialPaper", "ProceedsFromRepaymentsOfShortTermDebt", "ProceedsFromRepaymentsOfDebt",
+        "ProceedsFromRepaymentsOfShortTermDebtMaturingInThreeMonthsOrLess", "ProceedsFromShortTermDebtMaturingInMoreThanThreeMonths",
+        "RepaymentsOfShortTermDebtMaturingInMoreThanThreeMonths",
+    }
+    non_debt_tags = {"PaymentsForRepurchaseOfCommonStock", "PaymentsOfDividends", "PaymentsOfDividendsCommonStock",
+                     "PaymentsOfDividendsPreferredStock", "PaymentsOfDividendsMinorityInterest", "PaymentsForDebtIssuanceCosts",
+                     "PaymentsRelatedToTaxWithholdingForShareBasedCompensation", "PaymentForContingentConsiderationLiabilityFinancingActivities",
+                     "FinanceLeasePrincipalPayments", "RepaymentsOfLongTermCapitalLeaseObligations", "ProceedsFromIssuanceOfCommonStock",
+                     "ProceedsFromStockOptionsExercised", "ProceedsFromIssuanceOfSharesUnderIncentiveAndShareBasedCompensationPlansIncludingStockOptions"}
+
+    def displayed_amount(row):
+        value = Decimal(row["valueUSD"])
+        return -value if row["negating"] == "1" else value
+
+    evidence = []
+    for total in totals:
+        statement = [row for row in rows if row["report"] == total["report"]]
+        if len({row["line"] for row in statement}) != len(statement) or any(
+            row["negating"] not in {"0", "1"} or not row["valueUSD"].strip() for row in [*statement, total]
+        ):
+            continue
+        selected = [row for row in statement if row["taxonomy"].startswith("us-gaap/") and (
+            row["tag"] in debt_tags or (
+                row["tag"] == "RepaymentsOfLongTermDebtAndCapitalSecurities"
+                and cash_label(row) == "payments of credit facilities and notes payable"
+            ))]
+        if not selected:
+            continue
+        try:
+            amounts = {row["line"]: displayed_amount(row) for row in [*statement, total]}
+        except InvalidOperation:
+            continue
+        subtotal = amounts[total["line"]]
+        if any(not value.is_finite() for value in amounts.values()) or sum(amounts[row["line"]] for row in statement) != subtotal:
+            continue
+        other = [row for row in statement if row not in selected and not (
+            row["tag"] in non_debt_tags and row["taxonomy"].startswith("us-gaap/"))]
+        pending_debt = [row for row in other if amounts[row["line"]] != 0 and re.search(
+            r"\b(?:loan|loans|debt|borrowing|borrowings|notes payable|credit facilit\w+|commercial paper|debentures|financing arrangements)\b",
+            cash_label(row))]
+        evidence.append({"report": total["report"], "financingSubtotalUSD": str(subtotal),
+                         "identifiedNetBorrowingUSD": str(sum(amounts[row["line"]] for row in selected)),
+                         "unclassifiedGrossCashUSD": str(sum(abs(amounts[row["line"]]) for row in other)),
+                         **({"pendingDebtLines": pending_debt} if pending_debt else {}),
+                         "borrowingLines": [{**row, "displayedUSD": str(amounts[row["line"]])} for row in selected]})
+    return evidence
 
 
 def scoped_cash_facts(rows, statement_rows):
@@ -537,8 +595,8 @@ def scoped_cash_facts(rows, statement_rows):
     reported_consolidated_cfo = bool(cfo_rows)
     if not reported_consolidated_cfo:
         cfo_rows = candidates({CFO_CONTINUING_TAG, CFO_TAG}, continuing_cfo_label)
-    investing, financing = cash_statement_sections(statement_rows, cfo_rows)
-    investing = [{key: value for key, value in row.items() if key != "line"} for row in investing]
+    investing, financing, financing_totals = cash_statement_sections(statement_rows, cfo_rows)
+    investing = [{key: value for key, value in row.items() if key not in {"line", "negating"}} for row in investing]
     cfo_reports = {row["report"] for row in cfo_rows}
     capex_labels = {"capital expenditures", "capital expenditure", "capital spending",
                     "purchases of property plant and equipment", "purchase of property plant and equipment",
@@ -650,6 +708,7 @@ def scoped_cash_facts(rows, statement_rows):
     else:
         status = "matched-reported-cash-lines"
     financing_cash = financing_cash_facts(financing)
+    debt_cash = statement_debt_cash(financing, financing_totals)
     return {"status": status, "cfoEvidence": cfo_rows, "capexEvidence": capex_rows,
             "capexBasis": capex_basis, "aggregateCapitalEvidence": broad_capital,
             **({"unpaidCapitalEvidence": unpaid_capex} if unpaid_capex else {}),
@@ -658,7 +717,8 @@ def scoped_cash_facts(rows, statement_rows):
             "additionalInvestmentEvidence": additional, "currentDiscontinuedCashEvidence": current_discontinued_cash,
             "cfoUSD": str(cfo) if cfo is not None else None,
             "capexUSD": str(capex) if capex is not None and capex >= 0 else None,
-            **({"financingCashEvidence": financing_cash} if financing_cash else {})}
+            **({"financingCashEvidence": financing_cash} if financing_cash else {}),
+            **({"debtCashEvidence": debt_cash} if debt_cash else {})}
 
 
 def archive_cash_scope(cache, check, supplemental=False, midcap=False):
@@ -686,19 +746,19 @@ def archive_cash_scope(cache, check, supplemental=False, midcap=False):
             for duration, accessions in by_duration.items():
                 lines.extend(connection.execute(
                     """
-                    select distinct p.adsh, p.report, try_cast(p.line as integer) as line, p.tag, p.version, p.plabel, n.ddate, n.value
+                    select distinct p.adsh, p.report, try_cast(p.line as integer) as line, p.tag, p.version, p.plabel, n.ddate, n.value, p.negating
                     from read_parquet(?) p
                     left join read_parquet(?) n on p.adsh = n.adsh and p.tag = n.tag and p.version = n.version
                        and n.qtrs = ? and n.uom = 'USD'
                        and coalesce(n.segments, '') = '' and coalesce(n.coreg, '') = ''
                     where p.stmt = 'CF' and p.adsh in (select unnest(?)) and coalesce(p.inpth, '0') = '0'
-                    order by p.adsh, p.report, p.tag, p.version, p.plabel, n.ddate, n.value, line
+                    order by p.adsh, p.report, p.tag, p.version, p.plabel, n.ddate, n.value, line, p.negating
                     """,
                     [str(presentation), str(numeric), str(duration), sorted(accessions)],
                 ).fetchall())
             by_accession = {adsh: [] for adsh in targets}
             current_statement_rows = {adsh: [] for adsh in targets}
-            for adsh, report, line, tag, taxonomy, label, period, value in lines:
+            for adsh, report, line, tag, taxonomy, label, period, value, negating in lines:
                 if period != targets[adsh]["periodEnd"].replace("-", ""):
                     # Preserve scope markers even if no numeric value is tagged for the target year.
                     if value is not None and "discontinued" not in (label or "").lower() and "DiscontinuedOperations" not in tag:
@@ -708,7 +768,7 @@ def archive_cash_scope(cache, check, supplemental=False, midcap=False):
                 if fact not in by_accession[adsh]:
                     by_accession[adsh].append(fact)
                 if line is not None and value is not None:
-                    current_statement_rows[adsh].append({**fact, "line": line})
+                    current_statement_rows[adsh].append({**fact, "line": line, "negating": negating})
             for adsh, target in targets.items():
                 scope = scoped_cash_facts(by_accession[adsh], current_statement_rows[adsh])
                 results_by_cik.setdefault(target["cik"], []).append({**target, **scope})
@@ -812,6 +872,23 @@ def archive_cash_scope(cache, check, supplemental=False, midcap=False):
                 raise ValueError("Utility construction amounts differ from the verified original")
             next(row for row in cross_checks if row["accession"] == construction["accession"]).update(
                 {"reportedConstructionUSD": 3_683_359_000, "noncashEquityAllowanceUSD": 55_936_000})
+        for accession, quarter, total, debt, source in [
+            ("0000049826-16-000151", "2016q1", -2_526_000_000, 151_000_000,
+             "https://www.sec.gov/Archives/edgar/data/49826/000004982616000151/itw-20151231x10k.htm"),
+            ("0001060391-24-000142", "2024q1", 61_900_000, 982_600_000,
+             "https://www.sec.gov/Archives/edgar/data/1060391/000106039124000142/rsg-20231231.htm"),
+            ("0000030625-25-000039", "2025q1", 117_495_000, 270_607_000,
+             "https://www.sec.gov/Archives/edgar/data/30625/000003062525000039/fls-20241231.htm"),
+            ("0000030625-26-000003", "2026q1", -326_928_000, 71_921_000,
+             "https://www.sec.gov/Archives/edgar/data/30625/000003062526000003/fls-20251231.htm"),
+        ]:
+            if quarter not in sources:
+                continue
+            amounts = {(Decimal(row["financingSubtotalUSD"]), Decimal(row["identifiedNetBorrowingUSD"]))
+                       for row in by_accession[accession].get("debtCashEvidence", [])}
+            if amounts != {(total, debt)}:
+                raise ValueError(f"Financing subtotal or net borrowing disagrees with the verified original: {accession}")
+            cross_checks.append({"accession": accession, "financingSubtotalUSD": total, "identifiedNetBorrowingUSD": debt, "source": source})
     if midcap:
         for accession, quarter, withholding, deferred, source in [
             ("0001445305-14-000820", "2014q1", 6_736_000, -22_628_000,

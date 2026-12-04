@@ -5,6 +5,7 @@
   "interpretation": {
     "denominator": "Fiscal weighted basic share proxy adjusted only for reviewed split reporting bases; other claim changes remain unverified.",
     "cashCosts": "Deduct disclosed cash acquisitions, financing-section stock-award taxes and cash earn-outs in the explicit period only. Missing deductions remain unknown.",
+    "borrowing": "Add only reconciled, identified cash issuance and repayments in the explicit period. Periods without matching evidence and cash lines with undisclosed economic scope remain unknown.",
     "chronology": "Compare the registered fiscal window with complete reported periods inside the anniversary. The latter omits boundary cash without assigning it a value.",
     "renewal": "Use only full fiscal years for continuation, without repeating separately disclosed acquisition or financing cash costs."
   },
@@ -12,11 +13,11 @@
     "paired-reviewed-share-events-2013-2015": "8aeae7ae979411d7e6b8fca44e2ffdd1f6ae22573fd41f79f703fefeec04bb86",
     "select-sector-settlement-identity-audit-2015": "73e96863e0111295218a2a67c83ca09b00e88053f9341f7f9e2000e76f6d577d",
     "select-sector-expanded-entry-replay-2015": "c3e246ae56fbfa0f2f4ae487d0cdabc0b556ea9baaaffc2470211199082245eb",
-    "select-sector-ownership-cash-evidence-2015": "fa6b540bbf5c7660a876bb0f2627d4b9c5098e49578a554505521eae1b741d67",
+    "select-sector-ownership-cash-evidence-2015": "75146eee4c4e9925ccf115906762991de4d193f0a7b23b9ca0da6d30ac7545f6",
     "select-sector-supplemental-entry-replay-2015": "570f713bcf5b02135b1a5638129fe373dc9f8f4622d74ac3588f02d7676fe625",
-    "select-sector-supplemental-ownership-cash-2015": "04ba1b1e4d41efb81f288554ee6fc8df0271302582545316ac36ded244348a8a",
+    "select-sector-supplemental-ownership-cash-2015": "718931ab8a96e203a859f168f281cbdae4d868ede71c89a2d1dc64e211fded2c",
     "midcap-400-entry-replay-2013": "4ccc5b7034d7191c6eee143d689ed64a20d3bb248a01d4c370bca1332f203622",
-    "midcap-400-ownership-cash-2013": "d30f468074c2ae0bf2ea82870d85e387ba78d79e91e9e66e7723caf737f43934"
+    "midcap-400-ownership-cash-2013": "103658050d0d77a0ec9cef39e59d17aa23568e3f5d253bddeba776514062976e"
   },
   "summary": {
     "retainedPositive": {
@@ -25,6 +26,8 @@
       "sourceFieldsMissing": 25,
       "otherValuationModel": 0,
       "accountingPredecessorBridgeNeeded": 0,
+      "withSomeIdentifiedBorrowing": 16,
+      "withIdentifiedBorrowingEveryPeriod": 3,
       "classificationChanges": [
         "PHM",
         "AN",
@@ -66,6 +69,8 @@
       "sourceFieldsMissing": 18,
       "otherValuationModel": 0,
       "accountingPredecessorBridgeNeeded": 0,
+      "withSomeIdentifiedBorrowing": 10,
+      "withIdentifiedBorrowingEveryPeriod": 3,
       "classificationChanges": [
         "KSS",
         "L",
@@ -105,6 +110,8 @@
       "sourceFieldsMissing": 0,
       "otherValuationModel": 0,
       "accountingPredecessorBridgeNeeded": 0,
+      "withSomeIdentifiedBorrowing": 0,
+      "withIdentifiedBorrowingEveryPeriod": 0,
       "classificationChanges": [],
       "scenarios": {
         "fiscalWindowReported": {
@@ -139,6 +146,8 @@
       "sourceFieldsMissing": 187,
       "otherValuationModel": 5,
       "accountingPredecessorBridgeNeeded": 1,
+      "withSomeIdentifiedBorrowing": 33,
+      "withIdentifiedBorrowingEveryPeriod": 6,
       "classificationChanges": [
         "NUE",
         "OMC",
@@ -365,6 +374,16 @@
           "explicitCashPresentValue": -11.4086,
           "conditionalOutcome": "overturned"
         }
+      },
+      "borrowingSensitivity": {
+        "matchedStatementPeriods": 11,
+        "totalPeriods": 11,
+        "periodsWithoutUnclassifiedFinancingCash": 0,
+        "explicitCashDelta": 7.844,
+        "periodStart": "2015-01-01",
+        "periodEnd": "2025-12-31",
+        "explicitCashPresentValue": 0.5814,
+        "conditionalOutcome": null
       }
     },
     {
@@ -470,7 +489,7 @@
         "0000068505-25-000012",
         "0000068505-26-000010"
       ],
-      "hasUnresolvedFinancingLines": false,
+      "hasUnresolvedFinancingLines": true,
       "scenarios": {
         "fiscalWindowReported": {
           "periodStart": "2015-01-01",
@@ -496,6 +515,16 @@
           "explicitCashPresentValue": 43.0845,
           "conditionalOutcome": "continuation-dependent"
         }
+      },
+      "borrowingSensitivity": {
+        "matchedStatementPeriods": 8,
+        "totalPeriods": 11,
+        "periodsWithoutUnclassifiedFinancingCash": 4,
+        "explicitCashDelta": 2.059,
+        "periodStart": "2015-01-01",
+        "periodEnd": "2025-12-31",
+        "explicitCashPresentValue": 53.8319,
+        "conditionalOutcome": null
       }
     },
     {
@@ -536,7 +565,7 @@
         "0000950170-25-028427",
         "0001193125-26-071575"
       ],
-      "hasUnresolvedFinancingLines": false,
+      "hasUnresolvedFinancingLines": true,
       "scenarios": {
         "fiscalWindowReported": {
           "periodStart": "2015-01-01",
@@ -562,6 +591,16 @@
           "explicitCashPresentValue": 31.2522,
           "conditionalOutcome": "continuation-dependent"
         }
+      },
+      "borrowingSensitivity": {
+        "matchedStatementPeriods": 10,
+        "totalPeriods": 11,
+        "periodsWithoutUnclassifiedFinancingCash": 0,
+        "explicitCashDelta": 1.6192,
+        "periodStart": "2015-01-01",
+        "periodEnd": "2025-12-31",
+        "explicitCashPresentValue": 36.749,
+        "conditionalOutcome": null
       }
     },
     {
@@ -732,7 +771,7 @@
         "0000796343-25-000004",
         "0000796343-26-000003"
       ],
-      "hasUnresolvedFinancingLines": false,
+      "hasUnresolvedFinancingLines": true,
       "scenarios": {
         "fiscalWindowReported": {
           "periodStart": "2014-11-29",
@@ -758,6 +797,16 @@
           "explicitCashPresentValue": 37.8375,
           "conditionalOutcome": "continuation-dependent"
         }
+      },
+      "borrowingSensitivity": {
+        "matchedStatementPeriods": 7,
+        "totalPeriods": 11,
+        "periodsWithoutUnclassifiedFinancingCash": 0,
+        "explicitCashDelta": 1.7011,
+        "periodStart": "2014-11-29",
+        "periodEnd": "2025-11-28",
+        "explicitCashPresentValue": 48.062,
+        "conditionalOutcome": null
       }
     },
     {
@@ -824,7 +873,7 @@
         "0000821189-25-000011",
         "0000821189-26-000054"
       ],
-      "hasUnresolvedFinancingLines": false,
+      "hasUnresolvedFinancingLines": true,
       "scenarios": {
         "fiscalWindowReported": {
           "periodStart": "2015-01-01",
@@ -850,6 +899,16 @@
           "explicitCashPresentValue": 22.6074,
           "conditionalOutcome": "overturned"
         }
+      },
+      "borrowingSensitivity": {
+        "matchedStatementPeriods": 4,
+        "totalPeriods": 11,
+        "periodsWithoutUnclassifiedFinancingCash": 0,
+        "explicitCashDelta": -1.8918,
+        "periodStart": "2015-01-01",
+        "periodEnd": "2025-12-31",
+        "explicitCashPresentValue": 18.0658,
+        "conditionalOutcome": null
       }
     },
     {
@@ -968,6 +1027,16 @@
           "explicitCashPresentValue": 32.7978,
           "conditionalOutcome": "overturned"
         }
+      },
+      "borrowingSensitivity": {
+        "matchedStatementPeriods": 11,
+        "totalPeriods": 11,
+        "periodsWithoutUnclassifiedFinancingCash": 0,
+        "explicitCashDelta": -14.1141,
+        "periodStart": "2015-01-01",
+        "periodEnd": "2025-12-31",
+        "explicitCashPresentValue": 24.7233,
+        "conditionalOutcome": null
       }
     },
     {
@@ -995,7 +1064,7 @@
         "0000950170-25-024770",
         "0001193125-26-059193"
       ],
-      "hasUnresolvedFinancingLines": false,
+      "hasUnresolvedFinancingLines": true,
       "scenarios": {
         "fiscalWindowReported": {
           "periodStart": "2015-01-01",
@@ -1021,6 +1090,16 @@
           "explicitCashPresentValue": -29.2151,
           "conditionalOutcome": "overturned"
         }
+      },
+      "borrowingSensitivity": {
+        "matchedStatementPeriods": 4,
+        "totalPeriods": 11,
+        "periodsWithoutUnclassifiedFinancingCash": 1,
+        "explicitCashDelta": 2.5514,
+        "periodStart": "2015-01-01",
+        "periodEnd": "2025-12-31",
+        "explicitCashPresentValue": -22.6892,
+        "conditionalOutcome": null
       }
     },
     {
@@ -1113,6 +1192,16 @@
           "explicitCashPresentValue": 17.0789,
           "conditionalOutcome": "continuation-dependent"
         }
+      },
+      "borrowingSensitivity": {
+        "matchedStatementPeriods": 11,
+        "totalPeriods": 11,
+        "periodsWithoutUnclassifiedFinancingCash": 0,
+        "explicitCashDelta": 4.2882,
+        "periodStart": "2014-04-26",
+        "periodEnd": "2025-04-25",
+        "explicitCashPresentValue": 23.9402,
+        "conditionalOutcome": null
       }
     },
     {
@@ -1140,7 +1229,7 @@
         "0001628280-25-008091",
         "0001012100-26-000016"
       ],
-      "hasUnresolvedFinancingLines": false,
+      "hasUnresolvedFinancingLines": true,
       "scenarios": {
         "fiscalWindowReported": {
           "periodStart": "2015-01-01",
@@ -1166,6 +1255,16 @@
           "explicitCashPresentValue": 6.611,
           "conditionalOutcome": "overturned"
         }
+      },
+      "borrowingSensitivity": {
+        "matchedStatementPeriods": 1,
+        "totalPeriods": 11,
+        "periodsWithoutUnclassifiedFinancingCash": 0,
+        "explicitCashDelta": -0.3866,
+        "periodStart": "2015-01-01",
+        "periodEnd": "2025-12-31",
+        "explicitCashPresentValue": 10.1479,
+        "conditionalOutcome": null
       }
     },
     {
@@ -1206,7 +1305,7 @@
         "0000950170-25-021042",
         "0001193125-26-048350"
       ],
-      "hasUnresolvedFinancingLines": false,
+      "hasUnresolvedFinancingLines": true,
       "scenarios": {
         "fiscalWindowReported": {
           "periodStart": "2015-01-01",
@@ -1232,6 +1331,16 @@
           "explicitCashPresentValue": 3.6257,
           "conditionalOutcome": "overturned"
         }
+      },
+      "borrowingSensitivity": {
+        "matchedStatementPeriods": 6,
+        "totalPeriods": 11,
+        "periodsWithoutUnclassifiedFinancingCash": 0,
+        "explicitCashDelta": -1.0618,
+        "periodStart": "2015-01-01",
+        "periodEnd": "2025-12-31",
+        "explicitCashPresentValue": 4.9743,
+        "conditionalOutcome": null
       }
     },
     {
@@ -1363,7 +1472,7 @@
         "0001137789-24-000068",
         "0001137789-25-000157"
       ],
-      "hasUnresolvedFinancingLines": false,
+      "hasUnresolvedFinancingLines": true,
       "scenarios": {
         "fiscalWindowReported": {
           "periodStart": "2014-06-28",
@@ -1389,6 +1498,16 @@
           "explicitCashPresentValue": 22.3821,
           "conditionalOutcome": "overturned"
         }
+      },
+      "borrowingSensitivity": {
+        "matchedStatementPeriods": 6,
+        "totalPeriods": 11,
+        "periodsWithoutUnclassifiedFinancingCash": 1,
+        "explicitCashDelta": 1.2339,
+        "periodStart": "2014-06-28",
+        "periodEnd": "2025-06-27",
+        "explicitCashPresentValue": 26.2312,
+        "conditionalOutcome": null
       }
     },
     {
@@ -1442,7 +1561,7 @@
         "0001558370-25-000926",
         "0001104659-26-014997"
       ],
-      "hasUnresolvedFinancingLines": false,
+      "hasUnresolvedFinancingLines": true,
       "shareBasisComparison": {
         "lastFilingSharesPerEntryShare": 0.02,
         "priorUnadjustedScenarios": {
@@ -1497,7 +1616,8 @@
           "explicitCashPresentValue": -0.1282,
           "conditionalOutcome": "overturned"
         }
-      }
+      },
+      "borrowingSensitivity": null
     },
     {
       "cik": 1168054,
@@ -1592,6 +1712,16 @@
           "explicitCashPresentValue": 132.4204,
           "conditionalOutcome": "continuation-dependent"
         }
+      },
+      "borrowingSensitivity": {
+        "matchedStatementPeriods": 11,
+        "totalPeriods": 11,
+        "periodsWithoutUnclassifiedFinancingCash": 1,
+        "explicitCashDelta": -21.6593,
+        "periodStart": "2015-01-01",
+        "periodEnd": "2025-12-31",
+        "explicitCashPresentValue": 100.787,
+        "conditionalOutcome": null
       }
     },
     {
@@ -1619,7 +1749,7 @@
         "0000950170-24-075605",
         "0000950170-25-087926"
       ],
-      "hasUnresolvedFinancingLines": false,
+      "hasUnresolvedFinancingLines": true,
       "scenarios": {
         "fiscalWindowReported": {
           "periodStart": "2014-06-01",
@@ -1645,6 +1775,16 @@
           "explicitCashPresentValue": 11.2194,
           "conditionalOutcome": "overturned"
         }
+      },
+      "borrowingSensitivity": {
+        "matchedStatementPeriods": 10,
+        "totalPeriods": 11,
+        "periodsWithoutUnclassifiedFinancingCash": 2,
+        "explicitCashDelta": 7.5613,
+        "periodStart": "2014-06-01",
+        "periodEnd": "2025-05-31",
+        "explicitCashPresentValue": 19.0902,
+        "conditionalOutcome": null
       }
     },
     {
@@ -1828,7 +1968,7 @@
         "0000884887-25-000050",
         "0000884887-26-000007"
       ],
-      "hasUnresolvedFinancingLines": false,
+      "hasUnresolvedFinancingLines": true,
       "scenarios": {
         "fiscalWindowReported": {
           "periodStart": "2015-01-01",
@@ -1854,7 +1994,8 @@
           "explicitCashPresentValue": -17.1459,
           "conditionalOutcome": "overturned"
         }
-      }
+      },
+      "borrowingSensitivity": null
     },
     {
       "cik": 829224,
@@ -1933,6 +2074,16 @@
           "explicitCashPresentValue": -3.9412,
           "conditionalOutcome": "overturned"
         }
+      },
+      "borrowingSensitivity": {
+        "matchedStatementPeriods": 11,
+        "totalPeriods": 11,
+        "periodsWithoutUnclassifiedFinancingCash": 0,
+        "explicitCashDelta": 27.6317,
+        "periodStart": "2015-01-01",
+        "periodEnd": "2025-12-31",
+        "explicitCashPresentValue": 15.8443,
+        "conditionalOutcome": null
       }
     },
     {
@@ -1999,6 +2150,16 @@
           "explicitCashPresentValue": 6.2023,
           "conditionalOutcome": "overturned"
         }
+      },
+      "borrowingSensitivity": {
+        "matchedStatementPeriods": 11,
+        "totalPeriods": 11,
+        "periodsWithoutUnclassifiedFinancingCash": 0,
+        "explicitCashDelta": 3.6885,
+        "periodStart": "2015-01-01",
+        "periodEnd": "2025-12-31",
+        "explicitCashPresentValue": 11.9461,
+        "conditionalOutcome": null
       }
     },
     {
@@ -2026,7 +2187,7 @@
         "0000851968-25-000023",
         "0000851968-26-000011"
       ],
-      "hasUnresolvedFinancingLines": false,
+      "hasUnresolvedFinancingLines": true,
       "scenarios": {
         "fiscalWindowReported": {
           "periodStart": "2015-01-01",
@@ -2052,7 +2213,8 @@
           "explicitCashPresentValue": 32.064,
           "conditionalOutcome": "overturned"
         }
-      }
+      },
+      "borrowingSensitivity": null
     },
     {
       "cik": 814453,
@@ -2092,7 +2254,7 @@
         "0000822416-25-000007",
         "0000822416-26-000007"
       ],
-      "hasUnresolvedFinancingLines": false,
+      "hasUnresolvedFinancingLines": true,
       "scenarios": {
         "fiscalWindowReported": {
           "periodStart": "2015-01-01",
@@ -2118,7 +2280,8 @@
           "explicitCashPresentValue": 20.9776,
           "conditionalOutcome": "continuation-dependent"
         }
-      }
+      },
+      "borrowingSensitivity": null
     },
     {
       "cik": 106640,
@@ -2171,6 +2334,16 @@
           "explicitCashPresentValue": 35.9992,
           "conditionalOutcome": "overturned"
         }
+      },
+      "borrowingSensitivity": {
+        "matchedStatementPeriods": 10,
+        "totalPeriods": 11,
+        "periodsWithoutUnclassifiedFinancingCash": 2,
+        "explicitCashDelta": 25.1301,
+        "periodStart": "2015-01-01",
+        "periodEnd": "2025-12-31",
+        "explicitCashPresentValue": 66.8685,
+        "conditionalOutcome": null
       }
     },
     {
@@ -2198,7 +2371,7 @@
         "0001065280-25-000044",
         "0001065280-26-000034"
       ],
-      "hasUnresolvedFinancingLines": false,
+      "hasUnresolvedFinancingLines": true,
       "shareBasisComparison": {
         "lastFilingSharesPerEntryShare": 70,
         "priorUnadjustedScenarios": {
@@ -2253,6 +2426,16 @@
           "explicitCashPresentValue": -1.5934,
           "conditionalOutcome": "continuation-dependent"
         }
+      },
+      "borrowingSensitivity": {
+        "matchedStatementPeriods": 9,
+        "totalPeriods": 11,
+        "periodsWithoutUnclassifiedFinancingCash": 1,
+        "explicitCashDelta": 103.019,
+        "periodStart": "2015-01-01",
+        "periodEnd": "2025-12-31",
+        "explicitCashPresentValue": 145.9663,
+        "conditionalOutcome": null
       }
     },
     {
@@ -2332,6 +2515,16 @@
           "explicitCashPresentValue": 36.6913,
           "conditionalOutcome": "overturned"
         }
+      },
+      "borrowingSensitivity": {
+        "matchedStatementPeriods": 10,
+        "totalPeriods": 11,
+        "periodsWithoutUnclassifiedFinancingCash": 0,
+        "explicitCashDelta": 3.722,
+        "periodStart": "2015-01-01",
+        "periodEnd": "2025-12-31",
+        "explicitCashPresentValue": 53.2394,
+        "conditionalOutcome": null
       }
     },
     {
@@ -2411,7 +2604,7 @@
         "0000950170-25-042662",
         "0001193125-26-115982"
       ],
-      "hasUnresolvedFinancingLines": false,
+      "hasUnresolvedFinancingLines": true,
       "scenarios": {
         "fiscalWindowReported": {
           "periodStart": "2015-02-01",
@@ -2437,6 +2630,16 @@
           "explicitCashPresentValue": 31.1096,
           "conditionalOutcome": "overturned"
         }
+      },
+      "borrowingSensitivity": {
+        "matchedStatementPeriods": 5,
+        "totalPeriods": 11,
+        "periodsWithoutUnclassifiedFinancingCash": 0,
+        "explicitCashDelta": 1.486,
+        "periodStart": "2015-02-01",
+        "periodEnd": "2026-01-31",
+        "explicitCashPresentValue": 39.1823,
+        "conditionalOutcome": null
       }
     },
     {
@@ -2464,7 +2667,7 @@
         "0001628280-25-014315",
         "0001628280-26-021721"
       ],
-      "hasUnresolvedFinancingLines": false,
+      "hasUnresolvedFinancingLines": true,
       "scenarios": {
         "fiscalWindowReported": {
           "periodStart": "2015-02-01",
@@ -2490,6 +2693,16 @@
           "explicitCashPresentValue": 18.6105,
           "conditionalOutcome": "overturned"
         }
+      },
+      "borrowingSensitivity": {
+        "matchedStatementPeriods": 1,
+        "totalPeriods": 11,
+        "periodsWithoutUnclassifiedFinancingCash": 0,
+        "explicitCashDelta": -2.5699,
+        "periodStart": "2015-02-01",
+        "periodEnd": "2026-01-31",
+        "explicitCashPresentValue": 19.9619,
+        "conditionalOutcome": null
       }
     },
     {
@@ -2556,7 +2769,8 @@
           "explicitCashPresentValue": 27.617,
           "conditionalOutcome": "continuation-dependent"
         }
-      }
+      },
+      "borrowingSensitivity": null
     },
     {
       "cik": 866787,
@@ -2583,7 +2797,7 @@
         "0001558370-24-013758",
         "0001104659-25-102611"
       ],
-      "hasUnresolvedFinancingLines": false,
+      "hasUnresolvedFinancingLines": true,
       "scenarios": {
         "fiscalWindowReported": {
           "periodStart": "2014-08-31",
@@ -2609,6 +2823,16 @@
           "explicitCashPresentValue": 429.6446,
           "conditionalOutcome": "continuation-dependent"
         }
+      },
+      "borrowingSensitivity": {
+        "matchedStatementPeriods": 10,
+        "totalPeriods": 11,
+        "periodsWithoutUnclassifiedFinancingCash": 1,
+        "explicitCashDelta": 70.5636,
+        "periodStart": "2014-08-31",
+        "periodEnd": "2025-08-30",
+        "explicitCashPresentValue": 553.8309,
+        "conditionalOutcome": null
       }
     },
     {
@@ -2662,6 +2886,16 @@
           "explicitCashPresentValue": 17.7203,
           "conditionalOutcome": "overturned"
         }
+      },
+      "borrowingSensitivity": {
+        "matchedStatementPeriods": 8,
+        "totalPeriods": 11,
+        "periodsWithoutUnclassifiedFinancingCash": 0,
+        "explicitCashDelta": -2.2357,
+        "periodStart": "2015-02-01",
+        "periodEnd": "2026-01-31",
+        "explicitCashPresentValue": 20.2318,
+        "conditionalOutcome": null
       }
     },
     {
@@ -2715,7 +2949,7 @@
         "0001116132-24-000018",
         "0001116132-25-000019"
       ],
-      "hasUnresolvedFinancingLines": false,
+      "hasUnresolvedFinancingLines": true,
       "scenarios": {
         "fiscalWindowReported": {
           "periodStart": "2014-06-29",
@@ -2741,6 +2975,16 @@
           "explicitCashPresentValue": 6.8677,
           "conditionalOutcome": "overturned"
         }
+      },
+      "borrowingSensitivity": {
+        "matchedStatementPeriods": 6,
+        "totalPeriods": 11,
+        "periodsWithoutUnclassifiedFinancingCash": 1,
+        "explicitCashDelta": 0.0063,
+        "periodStart": "2014-06-29",
+        "periodEnd": "2025-06-28",
+        "explicitCashPresentValue": 8.9252,
+        "conditionalOutcome": null
       }
     },
     {
@@ -2794,7 +3038,8 @@
           "explicitCashPresentValue": 7.7913,
           "conditionalOutcome": "overturned"
         }
-      }
+      },
+      "borrowingSensitivity": null
     },
     {
       "cik": 78239,
@@ -2821,7 +3066,7 @@
         "0000078239-25-000018",
         "0000078239-26-000021"
       ],
-      "hasUnresolvedFinancingLines": false,
+      "hasUnresolvedFinancingLines": true,
       "scenarios": {
         "fiscalWindowReported": {
           "periodStart": "2015-02-02",
@@ -2847,6 +3092,16 @@
           "explicitCashPresentValue": 33.794,
           "conditionalOutcome": "overturned"
         }
+      },
+      "borrowingSensitivity": {
+        "matchedStatementPeriods": 2,
+        "totalPeriods": 11,
+        "periodsWithoutUnclassifiedFinancingCash": 0,
+        "explicitCashDelta": -0.1259,
+        "periodStart": "2015-02-02",
+        "periodEnd": "2026-02-01",
+        "explicitCashPresentValue": 44.1111,
+        "conditionalOutcome": null
       }
     },
     {
@@ -2946,6 +3201,16 @@
           "explicitCashPresentValue": 6.8189,
           "conditionalOutcome": "overturned"
         }
+      },
+      "borrowingSensitivity": {
+        "matchedStatementPeriods": 2,
+        "totalPeriods": 11,
+        "periodsWithoutUnclassifiedFinancingCash": 0,
+        "explicitCashDelta": 22.8616,
+        "periodStart": "2015-01-01",
+        "periodEnd": "2025-12-31",
+        "explicitCashPresentValue": 28.0273,
+        "conditionalOutcome": null
       }
     },
     {
@@ -3142,7 +3407,7 @@
         "0000820027-25-000013",
         "0000820027-26-000011"
       ],
-      "hasUnresolvedFinancingLines": false,
+      "hasUnresolvedFinancingLines": true,
       "scenarios": {
         "fiscalWindowReported": {
           "periodStart": "2015-01-01",
@@ -3168,7 +3433,8 @@
           "explicitCashPresentValue": 132.891,
           "conditionalOutcome": "continuation-dependent"
         }
-      }
+      },
+      "borrowingSensitivity": null
     },
     {
       "cik": 1364742,
@@ -3221,7 +3487,7 @@
         "0000038777-24-000206",
         "0000038777-25-000238"
       ],
-      "hasUnresolvedFinancingLines": false,
+      "hasUnresolvedFinancingLines": true,
       "scenarios": {
         "fiscalWindowReported": {
           "periodStart": "2014-10-01",
@@ -3247,7 +3513,8 @@
           "explicitCashPresentValue": 5.0527,
           "conditionalOutcome": "overturned"
         }
-      }
+      },
+      "borrowingSensitivity": null
     },
     {
       "cik": 73124,
@@ -3430,6 +3697,16 @@
           "explicitCashPresentValue": 31.5172,
           "conditionalOutcome": "continuation-dependent"
         }
+      },
+      "borrowingSensitivity": {
+        "matchedStatementPeriods": 11,
+        "totalPeriods": 11,
+        "periodsWithoutUnclassifiedFinancingCash": 0,
+        "explicitCashDelta": 4.0039,
+        "periodStart": "2015-01-01",
+        "periodEnd": "2025-12-31",
+        "explicitCashPresentValue": 44.0069,
+        "conditionalOutcome": null
       }
     },
     {
@@ -3652,7 +3929,7 @@
         "0000875045-25-000009",
         "0000875045-26-000013"
       ],
-      "hasUnresolvedFinancingLines": false,
+      "hasUnresolvedFinancingLines": true,
       "scenarios": {
         "fiscalWindowReported": {
           "periodStart": "2015-01-01",
@@ -3678,6 +3955,16 @@
           "explicitCashPresentValue": 82.3339,
           "conditionalOutcome": "overturned"
         }
+      },
+      "borrowingSensitivity": {
+        "matchedStatementPeriods": 6,
+        "totalPeriods": 11,
+        "periodsWithoutUnclassifiedFinancingCash": 0,
+        "explicitCashDelta": 3.1546,
+        "periodStart": "2015-01-01",
+        "periodEnd": "2025-12-31",
+        "explicitCashPresentValue": 99.326,
+        "conditionalOutcome": null
       }
     },
     {
@@ -3731,6 +4018,16 @@
           "explicitCashPresentValue": 20.575,
           "conditionalOutcome": "overturned"
         }
+      },
+      "borrowingSensitivity": {
+        "matchedStatementPeriods": 10,
+        "totalPeriods": 11,
+        "periodsWithoutUnclassifiedFinancingCash": 0,
+        "explicitCashDelta": 6.2372,
+        "periodStart": "2015-01-01",
+        "periodEnd": "2025-12-31",
+        "explicitCashPresentValue": 39.4712,
+        "conditionalOutcome": null
       }
     },
     {
@@ -3784,6 +4081,16 @@
           "explicitCashPresentValue": 106.6493,
           "conditionalOutcome": "overturned"
         }
+      },
+      "borrowingSensitivity": {
+        "matchedStatementPeriods": 3,
+        "totalPeriods": 11,
+        "periodsWithoutUnclassifiedFinancingCash": 3,
+        "explicitCashDelta": 10.5653,
+        "periodStart": "2015-01-01",
+        "periodEnd": "2025-12-31",
+        "explicitCashPresentValue": 132.9506,
+        "conditionalOutcome": null
       }
     },
     {
@@ -3902,6 +4209,16 @@
           "explicitCashPresentValue": -2.0107,
           "conditionalOutcome": "overturned"
         }
+      },
+      "borrowingSensitivity": {
+        "matchedStatementPeriods": 10,
+        "totalPeriods": 11,
+        "periodsWithoutUnclassifiedFinancingCash": 0,
+        "explicitCashDelta": 12.0583,
+        "periodStart": "2015-01-01",
+        "periodEnd": "2025-12-31",
+        "explicitCashPresentValue": 10.2473,
+        "conditionalOutcome": null
       }
     },
     {
@@ -3968,7 +4285,7 @@
         "0000049071-25-000007",
         "0000049071-26-000009"
       ],
-      "hasUnresolvedFinancingLines": false,
+      "hasUnresolvedFinancingLines": true,
       "scenarios": {
         "fiscalWindowReported": {
           "periodStart": "2015-01-01",
@@ -3994,6 +4311,16 @@
           "explicitCashPresentValue": 86.6916,
           "conditionalOutcome": "continuation-dependent"
         }
+      },
+      "borrowingSensitivity": {
+        "matchedStatementPeriods": 3,
+        "totalPeriods": 11,
+        "periodsWithoutUnclassifiedFinancingCash": 0,
+        "explicitCashDelta": 10.0839,
+        "periodStart": "2015-01-01",
+        "periodEnd": "2025-12-31",
+        "explicitCashPresentValue": 99.2205,
+        "conditionalOutcome": null
       }
     },
     {
@@ -4073,6 +4400,16 @@
           "explicitCashPresentValue": 23.5725,
           "conditionalOutcome": "overturned"
         }
+      },
+      "borrowingSensitivity": {
+        "matchedStatementPeriods": 11,
+        "totalPeriods": 11,
+        "periodsWithoutUnclassifiedFinancingCash": 0,
+        "explicitCashDelta": 8.0325,
+        "periodStart": "2015-01-01",
+        "periodEnd": "2025-12-31",
+        "explicitCashPresentValue": 38.0542,
+        "conditionalOutcome": null
       }
     },
     {
@@ -4152,7 +4489,7 @@
         "0000097745-25-000010",
         "0000097745-26-000018"
       ],
-      "hasUnresolvedFinancingLines": false,
+      "hasUnresolvedFinancingLines": true,
       "scenarios": {
         "fiscalWindowReported": {
           "periodStart": "2015-01-01",
@@ -4178,6 +4515,16 @@
           "explicitCashPresentValue": 5.9433,
           "conditionalOutcome": "overturned"
         }
+      },
+      "borrowingSensitivity": {
+        "matchedStatementPeriods": 2,
+        "totalPeriods": 11,
+        "periodsWithoutUnclassifiedFinancingCash": 0,
+        "explicitCashDelta": 5.1605,
+        "periodStart": "2015-01-01",
+        "periodEnd": "2025-12-31",
+        "explicitCashPresentValue": 16.5047,
+        "conditionalOutcome": null
       }
     },
     {
@@ -4244,7 +4591,7 @@
         "0001555280-25-000102",
         "0001555280-26-000011"
       ],
-      "hasUnresolvedFinancingLines": false,
+      "hasUnresolvedFinancingLines": true,
       "scenarios": {
         "fiscalWindowReported": {
           "periodStart": "2015-01-01",
@@ -4270,6 +4617,16 @@
           "explicitCashPresentValue": 12.2027,
           "conditionalOutcome": "overturned"
         }
+      },
+      "borrowingSensitivity": {
+        "matchedStatementPeriods": 6,
+        "totalPeriods": 11,
+        "periodsWithoutUnclassifiedFinancingCash": 0,
+        "explicitCashDelta": 0.9557,
+        "periodStart": "2015-01-01",
+        "periodEnd": "2025-12-31",
+        "explicitCashPresentValue": 15.316,
+        "conditionalOutcome": null
       }
     },
     {
@@ -4336,7 +4693,8 @@
           "explicitCashPresentValue": 12.43,
           "conditionalOutcome": "continuation-dependent"
         }
-      }
+      },
+      "borrowingSensitivity": null
     },
     {
       "cik": 1060391,
@@ -4363,7 +4721,7 @@
         "0001060391-25-000091",
         "0001060391-26-000094"
       ],
-      "hasUnresolvedFinancingLines": false,
+      "hasUnresolvedFinancingLines": true,
       "scenarios": {
         "fiscalWindowReported": {
           "periodStart": "2015-01-01",
@@ -4389,6 +4747,16 @@
           "explicitCashPresentValue": 7.1592,
           "conditionalOutcome": "overturned"
         }
+      },
+      "borrowingSensitivity": {
+        "matchedStatementPeriods": 4,
+        "totalPeriods": 11,
+        "periodsWithoutUnclassifiedFinancingCash": 1,
+        "explicitCashDelta": 5.1229,
+        "periodStart": "2015-01-01",
+        "periodEnd": "2025-12-31",
+        "explicitCashPresentValue": 13.7356,
+        "conditionalOutcome": null
       }
     },
     {
@@ -4455,6 +4823,16 @@
           "explicitCashPresentValue": 20.5499,
           "conditionalOutcome": "overturned"
         }
+      },
+      "borrowingSensitivity": {
+        "matchedStatementPeriods": 11,
+        "totalPeriods": 11,
+        "periodsWithoutUnclassifiedFinancingCash": 0,
+        "explicitCashDelta": 0.4376,
+        "periodStart": "2015-01-01",
+        "periodEnd": "2025-12-31",
+        "explicitCashPresentValue": 25.7791,
+        "conditionalOutcome": null
       }
     },
     {
@@ -4508,7 +4886,7 @@
         "0000026172-25-000007",
         "0000026172-26-000009"
       ],
-      "hasUnresolvedFinancingLines": false,
+      "hasUnresolvedFinancingLines": true,
       "scenarios": {
         "fiscalWindowReported": {
           "periodStart": "2015-01-01",
@@ -4534,7 +4912,8 @@
           "explicitCashPresentValue": 42.4538,
           "conditionalOutcome": "overturned"
         }
-      }
+      },
+      "borrowingSensitivity": null
     },
     {
       "cik": 30625,
@@ -4561,7 +4940,7 @@
         "0000030625-25-000039",
         "0000030625-26-000003"
       ],
-      "hasUnresolvedFinancingLines": false,
+      "hasUnresolvedFinancingLines": true,
       "scenarios": {
         "fiscalWindowReported": {
           "periodStart": "2015-01-01",
@@ -4587,6 +4966,16 @@
           "explicitCashPresentValue": 6.4699,
           "conditionalOutcome": "overturned"
         }
+      },
+      "borrowingSensitivity": {
+        "matchedStatementPeriods": 7,
+        "totalPeriods": 11,
+        "periodsWithoutUnclassifiedFinancingCash": 0,
+        "explicitCashDelta": -0.3699,
+        "periodStart": "2015-01-01",
+        "periodEnd": "2025-12-31",
+        "explicitCashPresentValue": 6.3553,
+        "conditionalOutcome": null
       }
     },
     {
@@ -4614,7 +5003,7 @@
         "0000049826-25-000007",
         "0000049826-26-000008"
       ],
-      "hasUnresolvedFinancingLines": false,
+      "hasUnresolvedFinancingLines": true,
       "scenarios": {
         "fiscalWindowReported": {
           "periodStart": "2015-01-01",
@@ -4640,6 +5029,16 @@
           "explicitCashPresentValue": 36.7982,
           "conditionalOutcome": "overturned"
         }
+      },
+      "borrowingSensitivity": {
+        "matchedStatementPeriods": 2,
+        "totalPeriods": 11,
+        "periodsWithoutUnclassifiedFinancingCash": 0,
+        "explicitCashDelta": 0.9355,
+        "periodStart": "2015-01-01",
+        "periodEnd": "2025-12-31",
+        "explicitCashPresentValue": 45.0846,
+        "conditionalOutcome": null
       }
     },
     {
@@ -4706,7 +5105,7 @@
         "0000076334-24-000044",
         "0000076334-25-000035"
       ],
-      "hasUnresolvedFinancingLines": false,
+      "hasUnresolvedFinancingLines": true,
       "scenarios": {
         "fiscalWindowReported": {
           "periodStart": "2014-07-01",
@@ -4732,6 +5131,16 @@
           "explicitCashPresentValue": 0.5206,
           "conditionalOutcome": "overturned"
         }
+      },
+      "borrowingSensitivity": {
+        "matchedStatementPeriods": 2,
+        "totalPeriods": 11,
+        "periodsWithoutUnclassifiedFinancingCash": 1,
+        "explicitCashDelta": -10.346,
+        "periodStart": "2014-07-01",
+        "periodEnd": "2025-06-30",
+        "explicitCashPresentValue": 2.2674,
+        "conditionalOutcome": null
       }
     },
     {
@@ -4785,6 +5194,16 @@
           "explicitCashPresentValue": 2.6136,
           "conditionalOutcome": "overturned"
         }
+      },
+      "borrowingSensitivity": {
+        "matchedStatementPeriods": 10,
+        "totalPeriods": 11,
+        "periodsWithoutUnclassifiedFinancingCash": 2,
+        "explicitCashDelta": -1.7067,
+        "periodStart": "2015-01-01",
+        "periodEnd": "2025-12-31",
+        "explicitCashPresentValue": 3.3952,
+        "conditionalOutcome": null
       }
     },
     {
@@ -4890,7 +5309,8 @@
           "explicitCashPresentValue": -34.4805,
           "conditionalOutcome": "overturned"
         }
-      }
+      },
+      "borrowingSensitivity": null
     },
     {
       "cik": 1031296,
@@ -4956,7 +5376,7 @@
         "0000764622-25-000023",
         "0000764622-26-000011"
       ],
-      "hasUnresolvedFinancingLines": false,
+      "hasUnresolvedFinancingLines": true,
       "scenarios": {
         "fiscalWindowReported": {
           "periodStart": "2015-01-01",
@@ -4982,6 +5402,16 @@
           "explicitCashPresentValue": -15.8362,
           "conditionalOutcome": "overturned"
         }
+      },
+      "borrowingSensitivity": {
+        "matchedStatementPeriods": 5,
+        "totalPeriods": 11,
+        "periodsWithoutUnclassifiedFinancingCash": 0,
+        "explicitCashDelta": 14.5673,
+        "periodStart": "2015-01-01",
+        "periodEnd": "2025-12-31",
+        "explicitCashPresentValue": -3.5817,
+        "conditionalOutcome": null
       }
     },
     {
@@ -5061,7 +5491,7 @@
         "0001130310-25-000040",
         "0001130310-26-000008"
       ],
-      "hasUnresolvedFinancingLines": false,
+      "hasUnresolvedFinancingLines": true,
       "scenarios": {
         "fiscalWindowReported": {
           "periodStart": "2015-01-01",
@@ -5087,6 +5517,16 @@
           "explicitCashPresentValue": -14.294,
           "conditionalOutcome": "overturned"
         }
+      },
+      "borrowingSensitivity": {
+        "matchedStatementPeriods": 1,
+        "totalPeriods": 11,
+        "periodsWithoutUnclassifiedFinancingCash": 0,
+        "explicitCashDelta": -0.0963,
+        "periodStart": "2015-01-01",
+        "periodEnd": "2025-12-31",
+        "explicitCashPresentValue": -15.1903,
+        "conditionalOutcome": null
       }
     },
     {
@@ -5192,7 +5632,7 @@
         "0000107815-25-000103",
         "0000783325-26-000018"
       ],
-      "hasUnresolvedFinancingLines": false,
+      "hasUnresolvedFinancingLines": true,
       "scenarios": {
         "fiscalWindowReported": {
           "periodStart": "2015-01-01",
@@ -5218,6 +5658,16 @@
           "explicitCashPresentValue": 2.7594,
           "conditionalOutcome": "overturned"
         }
+      },
+      "borrowingSensitivity": {
+        "matchedStatementPeriods": 5,
+        "totalPeriods": 11,
+        "periodsWithoutUnclassifiedFinancingCash": 0,
+        "explicitCashDelta": 10.3366,
+        "periodStart": "2015-01-01",
+        "periodEnd": "2025-12-31",
+        "explicitCashPresentValue": 8.2836,
+        "conditionalOutcome": null
       }
     },
     {
@@ -5258,7 +5708,7 @@
         "0001144215-22-000097",
         "0001144215-23-000090"
       ],
-      "hasUnresolvedFinancingLines": false,
+      "hasUnresolvedFinancingLines": true,
       "scenarios": {
         "fiscalWindowReported": {
           "periodStart": "2012-09-01",
@@ -5284,6 +5734,16 @@
           "explicitCashPresentValue": 21.5639,
           "conditionalOutcome": "continuation-dependent"
         }
+      },
+      "borrowingSensitivity": {
+        "matchedStatementPeriods": 7,
+        "totalPeriods": 11,
+        "periodsWithoutUnclassifiedFinancingCash": 4,
+        "explicitCashDelta": 1.9273,
+        "periodStart": "2012-09-01",
+        "periodEnd": "2023-08-31",
+        "explicitCashPresentValue": 29.6518,
+        "conditionalOutcome": null
       }
     },
     {
@@ -5350,6 +5810,16 @@
           "explicitCashPresentValue": 8.1625,
           "conditionalOutcome": "overturned"
         }
+      },
+      "borrowingSensitivity": {
+        "matchedStatementPeriods": 7,
+        "totalPeriods": 11,
+        "periodsWithoutUnclassifiedFinancingCash": 0,
+        "explicitCashDelta": 4.0098,
+        "periodStart": "2013-01-01",
+        "periodEnd": "2023-12-31",
+        "explicitCashPresentValue": 16.5318,
+        "conditionalOutcome": null
       }
     },
     {
@@ -5588,6 +6058,16 @@
           "explicitCashPresentValue": 10.1365,
           "conditionalOutcome": "overturned"
         }
+      },
+      "borrowingSensitivity": {
+        "matchedStatementPeriods": 11,
+        "totalPeriods": 11,
+        "periodsWithoutUnclassifiedFinancingCash": 0,
+        "explicitCashDelta": 7.599,
+        "periodStart": "2013-01-01",
+        "periodEnd": "2023-12-31",
+        "explicitCashPresentValue": 22.6886,
+        "conditionalOutcome": null
       }
     },
     {
@@ -5654,7 +6134,7 @@
         "0000822818-23-000015",
         "0000822818-24-000008"
       ],
-      "hasUnresolvedFinancingLines": false,
+      "hasUnresolvedFinancingLines": true,
       "scenarios": {
         "fiscalWindowReported": {
           "periodStart": "2013-01-01",
@@ -5680,6 +6160,16 @@
           "explicitCashPresentValue": -3.0112,
           "conditionalOutcome": "overturned"
         }
+      },
+      "borrowingSensitivity": {
+        "matchedStatementPeriods": 6,
+        "totalPeriods": 11,
+        "periodsWithoutUnclassifiedFinancingCash": 0,
+        "explicitCashDelta": 2.037,
+        "periodStart": "2013-01-01",
+        "periodEnd": "2023-12-31",
+        "explicitCashPresentValue": 1.199,
+        "conditionalOutcome": null
       }
     },
     {
@@ -5733,7 +6223,7 @@
         "0000022444-22-000140",
         "0000022444-23-000126"
       ],
-      "hasUnresolvedFinancingLines": false,
+      "hasUnresolvedFinancingLines": true,
       "scenarios": {
         "fiscalWindowReported": {
           "periodStart": "2012-09-01",
@@ -5759,6 +6249,16 @@
           "explicitCashPresentValue": 1.3137,
           "conditionalOutcome": "overturned"
         }
+      },
+      "borrowingSensitivity": {
+        "matchedStatementPeriods": 3,
+        "totalPeriods": 11,
+        "periodsWithoutUnclassifiedFinancingCash": 0,
+        "explicitCashDelta": 1.7287,
+        "periodStart": "2012-09-01",
+        "periodEnd": "2023-08-31",
+        "explicitCashPresentValue": 4.8863,
+        "conditionalOutcome": null
       }
     },
     {
@@ -5799,7 +6299,7 @@
         "0000900075-22-000050",
         "0000900075-23-000034"
       ],
-      "hasUnresolvedFinancingLines": false,
+      "hasUnresolvedFinancingLines": true,
       "shareBasisComparison": {
         "lastFilingSharesPerEntryShare": 8,
         "priorUnadjustedScenarios": {
@@ -5854,6 +6354,16 @@
           "explicitCashPresentValue": 11.0259,
           "conditionalOutcome": "continuation-dependent"
         }
+      },
+      "borrowingSensitivity": {
+        "matchedStatementPeriods": 2,
+        "totalPeriods": 11,
+        "periodsWithoutUnclassifiedFinancingCash": 0,
+        "explicitCashDelta": -0.3353,
+        "periodStart": "2012-08-01",
+        "periodEnd": "2023-07-31",
+        "explicitCashPresentValue": 13.2338,
+        "conditionalOutcome": null
       }
     },
     {
@@ -5920,6 +6430,16 @@
           "explicitCashPresentValue": 32.6415,
           "conditionalOutcome": "continuation-dependent"
         }
+      },
+      "borrowingSensitivity": {
+        "matchedStatementPeriods": 6,
+        "totalPeriods": 11,
+        "periodsWithoutUnclassifiedFinancingCash": 4,
+        "explicitCashDelta": -2.435,
+        "periodStart": "2013-01-01",
+        "periodEnd": "2023-03-31",
+        "explicitCashPresentValue": 40.7871,
+        "conditionalOutcome": null
       }
     },
     {
@@ -6077,7 +6597,7 @@
         "0000814547-22-000016",
         "0000814547-23-000022"
       ],
-      "hasUnresolvedFinancingLines": false,
+      "hasUnresolvedFinancingLines": true,
       "scenarios": {
         "fiscalWindowReported": {
           "periodStart": "2012-10-01",
@@ -6103,6 +6623,16 @@
           "explicitCashPresentValue": 32.816,
           "conditionalOutcome": "continuation-dependent"
         }
+      },
+      "borrowingSensitivity": {
+        "matchedStatementPeriods": 7,
+        "totalPeriods": 11,
+        "periodsWithoutUnclassifiedFinancingCash": 1,
+        "explicitCashDelta": 10.0064,
+        "periodStart": "2012-10-01",
+        "periodEnd": "2023-09-30",
+        "explicitCashPresentValue": 49.8412,
+        "conditionalOutcome": null
       }
     },
     {
@@ -6260,7 +6790,7 @@
         "0001057877-23-000007",
         "0001057877-24-000005"
       ],
-      "hasUnresolvedFinancingLines": false,
+      "hasUnresolvedFinancingLines": true,
       "scenarios": {
         "fiscalWindowReported": {
           "periodStart": "2013-01-01",
@@ -6286,6 +6816,16 @@
           "explicitCashPresentValue": 8.9236,
           "conditionalOutcome": "overturned"
         }
+      },
+      "borrowingSensitivity": {
+        "matchedStatementPeriods": 3,
+        "totalPeriods": 11,
+        "periodsWithoutUnclassifiedFinancingCash": 0,
+        "explicitCashDelta": 0.3836,
+        "periodStart": "2013-01-01",
+        "periodEnd": "2023-12-31",
+        "explicitCashPresentValue": 8.0901,
+        "conditionalOutcome": null
       }
     },
     {
@@ -6378,7 +6918,7 @@
         "0001357615-23-000030",
         "0001357615-24-000016"
       ],
-      "hasUnresolvedFinancingLines": false,
+      "hasUnresolvedFinancingLines": true,
       "scenarios": {
         "fiscalWindowReported": {
           "periodStart": "2013-01-01",
@@ -6404,7 +6944,8 @@
           "explicitCashPresentValue": -3.8421,
           "conditionalOutcome": "overturned"
         }
-      }
+      },
+      "borrowingSensitivity": null
     },
     {
       "cik": 853816,
@@ -6522,6 +7063,16 @@
           "explicitCashPresentValue": 0.2039,
           "conditionalOutcome": "overturned"
         }
+      },
+      "borrowingSensitivity": {
+        "matchedStatementPeriods": 11,
+        "totalPeriods": 11,
+        "periodsWithoutUnclassifiedFinancingCash": 0,
+        "explicitCashDelta": 7.9955,
+        "periodStart": "2012-10-01",
+        "periodEnd": "2023-09-30",
+        "explicitCashPresentValue": 9.3583,
+        "conditionalOutcome": null
       }
     },
     {
@@ -6562,7 +7113,7 @@
         "0000073756-23-000009",
         "0000073756-24-000008"
       ],
-      "hasUnresolvedFinancingLines": false,
+      "hasUnresolvedFinancingLines": true,
       "scenarios": {
         "fiscalWindowReported": {
           "periodStart": "2013-01-01",
@@ -6588,6 +7139,16 @@
           "explicitCashPresentValue": 5.447,
           "conditionalOutcome": "overturned"
         }
+      },
+      "borrowingSensitivity": {
+        "matchedStatementPeriods": 7,
+        "totalPeriods": 11,
+        "periodsWithoutUnclassifiedFinancingCash": 0,
+        "explicitCashDelta": -1.1817,
+        "periodStart": "2013-01-01",
+        "periodEnd": "2023-12-31",
+        "explicitCashPresentValue": 5.7004,
+        "conditionalOutcome": null
       }
     },
     {
@@ -6642,7 +7203,7 @@
         "0000950170-23-003473",
         "0000950170-24-022841"
       ],
-      "hasUnresolvedFinancingLines": false,
+      "hasUnresolvedFinancingLines": true,
       "scenarios": {
         "fiscalWindowReported": {
           "periodStart": "2012-10-01",
@@ -6668,6 +7229,16 @@
           "explicitCashPresentValue": 20.5794,
           "conditionalOutcome": "continuation-dependent"
         }
+      },
+      "borrowingSensitivity": {
+        "matchedStatementPeriods": 3,
+        "totalPeriods": 12,
+        "periodsWithoutUnclassifiedFinancingCash": 1,
+        "explicitCashDelta": 0.8079,
+        "periodStart": "2012-10-01",
+        "periodEnd": "2023-12-31",
+        "explicitCashPresentValue": 20.2805,
+        "conditionalOutcome": null
       }
     },
     {
@@ -6786,7 +7357,7 @@
         "0001558370-23-002368",
         "0001558370-24-002166"
       ],
-      "hasUnresolvedFinancingLines": false,
+      "hasUnresolvedFinancingLines": true,
       "scenarios": {
         "fiscalWindowReported": {
           "periodStart": "2013-01-01",
@@ -6812,6 +7383,16 @@
           "explicitCashPresentValue": 39.9631,
           "conditionalOutcome": "continuation-dependent"
         }
+      },
+      "borrowingSensitivity": {
+        "matchedStatementPeriods": 8,
+        "totalPeriods": 11,
+        "periodsWithoutUnclassifiedFinancingCash": 0,
+        "explicitCashDelta": -7.9912,
+        "periodStart": "2013-01-01",
+        "periodEnd": "2023-12-31",
+        "explicitCashPresentValue": 35.2168,
+        "conditionalOutcome": null
       }
     },
     {
@@ -6865,6 +7446,16 @@
           "explicitCashPresentValue": 6.5607,
           "conditionalOutcome": "overturned"
         }
+      },
+      "borrowingSensitivity": {
+        "matchedStatementPeriods": 11,
+        "totalPeriods": 11,
+        "periodsWithoutUnclassifiedFinancingCash": 1,
+        "explicitCashDelta": 3.9055,
+        "periodStart": "2012-07-01",
+        "periodEnd": "2023-06-30",
+        "explicitCashPresentValue": 10.2084,
+        "conditionalOutcome": null
       }
     },
     {
@@ -6957,7 +7548,7 @@
         "0000091767-23-000008",
         "0000091767-24-000012"
       ],
-      "hasUnresolvedFinancingLines": false,
+      "hasUnresolvedFinancingLines": true,
       "scenarios": {
         "fiscalWindowReported": {
           "periodStart": "2013-01-01",
@@ -6983,7 +7574,8 @@
           "explicitCashPresentValue": -1.9173,
           "conditionalOutcome": "overturned"
         }
-      }
+      },
+      "borrowingSensitivity": null
     },
     {
       "cik": 823094,
@@ -7062,6 +7654,16 @@
           "explicitCashPresentValue": 17.3413,
           "conditionalOutcome": "overturned"
         }
+      },
+      "borrowingSensitivity": {
+        "matchedStatementPeriods": 4,
+        "totalPeriods": 11,
+        "periodsWithoutUnclassifiedFinancingCash": 0,
+        "explicitCashDelta": 1.6858,
+        "periodStart": "2013-01-01",
+        "periodEnd": "2023-12-31",
+        "explicitCashPresentValue": 26.2181,
+        "conditionalOutcome": null
       }
     },
     {
@@ -7180,7 +7782,7 @@
         "0000884614-22-000061",
         "0000884614-23-000104"
       ],
-      "hasUnresolvedFinancingLines": false,
+      "hasUnresolvedFinancingLines": true,
       "shareBasisComparison": {
         "lastFilingSharesPerEntryShare": 1.5,
         "priorUnadjustedScenarios": {
@@ -7235,7 +7837,8 @@
           "explicitCashPresentValue": 7.6647,
           "conditionalOutcome": "overturned"
         }
-      }
+      },
+      "borrowingSensitivity": null
     },
     {
       "cik": 798949,
@@ -7275,7 +7878,7 @@
         "0000102037-22-000015",
         "0000102037-23-000025"
       ],
-      "hasUnresolvedFinancingLines": false,
+      "hasUnresolvedFinancingLines": true,
       "scenarios": {
         "fiscalWindowReported": {
           "periodStart": "2012-04-01",
@@ -7301,6 +7904,16 @@
           "explicitCashPresentValue": 14.3027,
           "conditionalOutcome": "overturned"
         }
+      },
+      "borrowingSensitivity": {
+        "matchedStatementPeriods": 3,
+        "totalPeriods": 11,
+        "periodsWithoutUnclassifiedFinancingCash": 0,
+        "explicitCashDelta": -0.52,
+        "periodStart": "2012-04-01",
+        "periodEnd": "2023-03-31",
+        "explicitCashPresentValue": 14.1945,
+        "conditionalOutcome": null
       }
     },
     {

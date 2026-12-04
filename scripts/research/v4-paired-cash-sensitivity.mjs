@@ -32,7 +32,7 @@ function reviewedFiling (filings, event, entry) {
   return index
 }
 
-function sensitivity (rows, entry, decisionAt, { deduct }) {
+function sensitivity (rows, entry, decisionAt, { deduct, includeIdentifiedBorrowing = false }) {
   const basicSharesTag = 'WeightedAverageNumberOfSharesOutstandingBasic'
   const cash = rows.map((row) => {
     const shares = row.alignedFacts[basicSharesTag] / (row.reportedSharesPerEntryShare ?? 1)
@@ -41,8 +41,10 @@ function sensitivity (rows, entry, decisionAt, { deduct }) {
       (row.financingCashUSD?.awardTaxWithholding ?? 0) + (row.financingCashUSD?.deferredAcquisitionCash ?? 0)
     const reported = { ...row, availableAt: row.filed, ocf: Number(row.cfoUSD), capex: Number(row.capexUSD) }
     const [unadjusted] = cashRowsForEntry([reported], decisionAt, shares)
+    const financing = includeIdentifiedBorrowing ? row.debtCashUSD?.identifiedNetBorrowing ?? 0 : 0
+    const explicitAdjustment = financing - (deduct ? cashCosts : 0)
     return { ...unadjusted, transition: row.cashDurationQuarters != null,
-      explicitCashPerWeightedShare: unadjusted.cashPerEntryShare - (deduct ? cashCosts * unadjusted.postDays / unadjusted.totalDays / shares : 0) }
+      explicitCashPerWeightedShare: unadjusted.cashPerEntryShare + explicitAdjustment * unadjusted.postDays / unadjusted.totalDays / shares }
   })
   const end = cash.at(-1)
   const rate = entry.forecast.kernel.discountRatePct
@@ -97,11 +99,23 @@ const sample = cohorts.flatMap(([entryFile, cashFile]) => {
       ? filings.filter(({ periodStart, periodEnd }) => periodStart > decisionAt && periodEnd <= anniversary) : filings
     const calculate = (filings) => Object.fromEntries(Object.entries(scenarios).map(([name, options]) => [name,
       sensitivity(sourcePeriods(filings, options), entry, decisionAt, options)]))
+    const cashScenarios = calculate(adjusted)
+    const withDebtRows = adjusted.filter(({ debtCashUSD }) => debtCashUSD)
+    let borrowingSensitivity = null
+    if (withDebtRows.length) {
+      const adjustedCash = sensitivity(adjusted, entry, decisionAt, { deduct: true, includeIdentifiedBorrowing: true })
+      const comparableCash = cashScenarios.fiscalWindowLessDisclosedCashCosts
+      const fullyClassified = withDebtRows.filter(({ debtCashUSD }) => debtCashUSD.unclassifiedGrossCash === 0).length
+      borrowingSensitivity = { matchedStatementPeriods: withDebtRows.length, totalPeriods: adjusted.length,
+        periodsWithoutUnclassifiedFinancingCash: fullyClassified,
+        explicitCashDelta: Number((adjustedCash.explicitCashPresentValue - comparableCash.explicitCashPresentValue).toFixed(4)),
+        ...adjustedCash, conditionalOutcome: fullyClassified === adjusted.length ? adjustedCash.conditionalOutcome : null }
+    }
     return { ...row, status: 'conditional-cash-only', inputAccessions: full.map(({ accession }) => accession),
       hasUnresolvedFinancingLines: full.some(({ disputedFinancingCash }) => disputedFinancingCash?.length > 0),
       ...(splits.length ? { shareBasisComparison: { lastFilingSharesPerEntryShare: adjusted.at(-1).reportedSharesPerEntryShare,
         priorUnadjustedScenarios: calculate(full) } } : {}),
-      scenarios: calculate(adjusted) }
+      scenarios: cashScenarios, borrowingSensitivity }
   })
 })
 assert.equal(sample.length, new Set(sample.map(({ cik }) => cik)).size)
@@ -118,6 +132,8 @@ const summary = Object.fromEntries(['retainedPositive', 'removedPositive', 'adde
     sourceFieldsMissing: entries.filter((row) => row.status === 'continuous-source-fields-missing').length,
     otherValuationModel: entries.filter((row) => row.status === 'other-valuation-model').length,
     accountingPredecessorBridgeNeeded: entries.filter((row) => row.status === 'accounting-predecessor-bridge-needed').length,
+    withSomeIdentifiedBorrowing: conditional.filter((row) => row.borrowingSensitivity).length,
+    withIdentifiedBorrowingEveryPeriod: conditional.filter(({ borrowingSensitivity: debt }) => debt && debt.matchedStatementPeriods === debt.totalPeriods).length,
     classificationChanges: outcomeChanges.map(({ ticker }) => ticker), scenarios: tables }]
 }))
 const observedSignalRates = Object.fromEntries(Object.keys(scenarios).map((name) => {
@@ -133,6 +149,7 @@ const observedSignalRates = Object.fromEntries(Object.keys(scenarios).map((name)
 const report = { schemaVersion: 1, role: 'paired-cash-sensitivity-before-entry-share-attribution', scoredIssuers: 0,
   interpretation: { denominator: 'Fiscal weighted basic share proxy adjusted only for reviewed split reporting bases; other claim changes remain unverified.',
     cashCosts: 'Deduct disclosed cash acquisitions, financing-section stock-award taxes and cash earn-outs in the explicit period only. Missing deductions remain unknown.',
+    borrowing: 'Add only reconciled, identified cash issuance and repayments in the explicit period. Periods without matching evidence and cash lines with undisclosed economic scope remain unknown.',
     chronology: 'Compare the registered fiscal window with complete reported periods inside the anniversary. The latter omits boundary cash without assigning it a value.',
     renewal: 'Use only full fiscal years for continuation, without repeating separately disclosed acquisition or financing cash costs.' },
   inputSha256, summary, observedSignalRates, sample }

@@ -115,6 +115,7 @@ def filing_evidence(metadata, scope, facts):
     for tag in SCALE_ANCHORS:
         aligned.pop(tag, None)
     financing_cash, disputed_cash = {}, []
+    debt_cash = None
     if period_start:
         for kind, evidence in scope.get("financingCashEvidence", {}).items():
             by_report = defaultdict(list)
@@ -129,12 +130,20 @@ def filing_evidence(metadata, scope, facts):
                 financing_cash[kind] = next(iter(values))
             else:
                 disputed_cash.append(kind)
+        debt_reports = scope.get("debtCashEvidence", [])
+        debt_amounts = {(number(report["identifiedNetBorrowingUSD"]), number(report["unclassifiedGrossCashUSD"])) for report in debt_reports}
+        if len(debt_amounts) == 1 and not any(report.get("pendingDebtLines") for report in debt_reports):
+            net, unclassified = next(iter(debt_amounts))
+            debt_cash = {"identifiedNetBorrowing": net, "unclassifiedGrossCash": unclassified}
+        elif debt_reports:
+            disputed_cash.append("netBorrowing")
     return {"accession": metadata["accession"], "periodStart": period_start, "periodEnd": metadata["periodEnd"],
             "filed": metadata["filingDate"], "source": metadata.get("primaryDocument", metadata["filingIndex"]),
             "cashScope": scope["status"], "cfoUSD": scope.get("cfoUSD"), "capexUSD": scope.get("capexUSD"),
             **({"cashDurationQuarters": quarters} if quarters else {}),
             **({"unpaidCapitalEvidence": scope["unpaidCapitalEvidence"]} if "unpaidCapitalEvidence" in scope else {}),
             **({"financingCashUSD": financing_cash} if financing_cash else {}),
+            **({"debtCashUSD": debt_cash} if debt_cash else {}),
             **({"disputedFinancingCash": disputed_cash} if disputed_cash else {}),
             **({"shareScaleEvidence": scale} if scale else {}),
             **({"basicShareTagEvidence": alternate_evidence} if alternate_evidence else {}),
