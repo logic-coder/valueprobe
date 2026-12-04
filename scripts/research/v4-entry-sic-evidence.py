@@ -1,0 +1,93 @@
+"""Recover the SIC attached to the same pre-entry filing for residual-model replays."""
+
+import argparse
+import json
+from collections import defaultdict
+from datetime import date
+from pathlib import Path
+
+import duckdb
+
+from v4_sec_archive import EVIDENCE, REVISION, file_hash, read_json
+
+
+COHORTS = (
+    ("select-sector-expanded-entry-replay-2015.json", "select-sector-exchange-cover-evidence-2015.json"),
+    ("select-sector-supplemental-entry-replay-2015.json", "select-sector-supplemental-covers-2015.json"),
+    ("midcap-400-entry-replay-2013.json", "midcap-400-covers-2013.json"),
+)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--data-dir", type=Path, default=Path("tmp-sec-fsds"))
+    parser.add_argument("--check", action="store_true")
+    args = parser.parse_args()
+    if (args.data_dir / "revision.txt").read_text(encoding="utf-8").strip() != REVISION:
+        raise ValueError("Unexpected historical SEC archive revision")
+    targets, input_hashes, quarters = {}, {}, defaultdict(list)
+    for entry_name, cover_name in COHORTS:
+        entry, cover = (read_json(EVIDENCE / name) for name in (entry_name, cover_name))
+        for name in (entry_name, cover_name):
+            input_hashes[name] = file_hash(EVIDENCE / name)
+        if entry["decisionAt"] != cover["decisionAt"] or input_hashes[cover_name] != entry["inputSha256"][cover_name]:
+            raise ValueError("Cover does not belong to the frozen entry replay")
+        listings = {row["cik"]: row for row in cover["securities"]}
+        for row in entry["issuers"]:
+            if not row.get("signals") or row["forecast"]["kernel"]["model"] != "residual":
+                continue
+            cik = row["cik"]
+            listing = listings.get(cik, {})
+            filing = listing.get("filing")
+            if cik in targets or (filing and (listing["ticker"] != row["ticker"] or filing["filed"] >= entry["decisionAt"])):
+                raise ValueError(f"Unverified entry issuer/date for {cik}")
+            targets[cik] = {"cik": cik, "ticker": row["ticker"], "decisionAt": entry["decisionAt"], "filing": filing}
+            if filing:
+                filed = date.fromisoformat(filing["filed"])
+                quarters[f"{filed.year}q{(filed.month - 1) // 3 + 1}"].append(filing["accession"])
+    rows, source_hashes = defaultdict(set), {}
+    with duckdb.connect() as database:
+        for quarter, accessions in sorted(quarters.items()):
+            source = args.data_dir / f"sub-{quarter}.parquet"
+            source_hashes[quarter] = file_hash(source)
+            matches = database.execute(
+                """
+                select distinct adsh, try_cast(cik as bigint), filed, period, try_cast(sic as integer), form
+                from read_parquet(?) where adsh in (select unnest(?))
+                """,
+                [str(source), sorted(accessions)],
+            ).fetchall()
+            for accession, cik, filed, period, sic, form in matches:
+                rows[accession].add((cik, filed, period, sic, form))
+    evidence = []
+    for row in targets.values():
+        filing = row["filing"]
+        matches = rows[filing["accession"]] if filing else set()
+        sic = None
+        if filing and len(matches) == 1:
+            cik, filed, period, observed, form = next(iter(matches))
+            if (cik == row["cik"] and form == "10-K" and filed == filing["filed"].replace("-", "")
+                    and (not filing.get("periodEnd") or period == filing["periodEnd"].replace("-", "")) and observed):
+                sic = observed
+        evidence.append({**row, "sic": sic})
+    control = next(row for row in evidence if row["cik"] == 945764)
+    if control["sic"] != 1311 or control["filing"]["accession"] != "0000945764-15-000013":
+        raise ValueError("Denbury SIC or accession differs from the original SEC submission")
+    report = {"schemaVersion": 1, "role": "pre-entry-sic-of-residual-model-issuers", "revision": REVISION,
+              "inputSha256": input_hashes, "statementSubmissionSha256": source_hashes,
+              "control": "https://www.sec.gov/Archives/edgar/data/945764/000094576415000013/0000945764-15-000013-index.htm",
+              "rows": evidence}
+    output = EVIDENCE / "historical-residual-entry-sic-2013-2015.json"
+    body = (json.dumps(report, indent=2, ensure_ascii=False) + "\n").encode()
+    if args.check:
+        if output.read_bytes() != body:
+            raise ValueError("Historical industry evidence differs from the staged output")
+    else:
+        temporary = output.with_suffix(".tmp")
+        temporary.write_bytes(body)
+        temporary.replace(output)
+    print(json.dumps({"issuers": len(evidence), "sicKnown": sum(row["sic"] is not None for row in evidence)}))
+
+
+if __name__ == "__main__":
+    main()

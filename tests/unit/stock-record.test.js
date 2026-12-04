@@ -8,6 +8,19 @@ import { REASON } from '../../src/lib/reasons'
 
 const read = (symbol) => JSON.parse(readFileSync('public/data/' + symbol.replace(':', '-') + '.json', 'utf8'))
 
+it('corroborates a column-only route while preserving an explicitly classified bank', () => {
+  const raw = { exchange_: 'NYSE', symbol: 'OLD-OPERATING-ISSUER', company: 'Operating Company',
+    financials: { annual: [{ date: '2014-12-31', book_value_per_share: 10, eps_without_nri: 1 }] } }
+  expect(toStock(raw).classification_basis).toBe('columns')
+  expect(toStock(raw, { corroboratedOperatingSic: 6798 }).classification_basis).toBe('columns')
+  const operating = toStock(raw, { corroboratedOperatingSic: 1311 })
+  expect(operating.classification_basis).toBe('historical-sic')
+  expect(operating.financial_institution).toBeUndefined()
+  const bank = toStock({ ...raw, symbol: 'WFC' }, { corroboratedOperatingSic: 1311 })
+  expect(bank.classification_basis).toBe('industry')
+  expect(bank.financial_institution).toBe(true)
+})
+
 describe('quote and reporting currency provenance', () => {
   it('does not turn a Hong Kong vendor report flag into verified reporting currency', () => {
     const stock = toStock({ exchange_: 'HKSE', symbol: '00700', currency: 'HK$', price: 'HK$373.6', report_currency: 'HKD', reporting_currency: null, reporting_currency_source: null })

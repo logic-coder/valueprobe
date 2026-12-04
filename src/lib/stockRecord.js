@@ -131,7 +131,7 @@ function convertPerShareToQuote (raw) {
   }
 }
 
-export function toStock (raw) {
+export function toStock (raw, options = null) {
   if (!raw || typeof raw !== 'object') return null
   raw = convertPerShareToQuote(raw)
   const stock = { ...raw }
@@ -144,7 +144,11 @@ export function toStock (raw) {
   if (raw.exchange_ === 'HKSE' && stock.per_share_currency === quoteCurrency) stock.per_share_fx_to_quote = 1
   stock.unit_unreconciled = raw.unit_unreconciled === true
   applyCleanGrowth(stock, raw.financials?.annual)
-  const classification = classify(stock, raw.financials?.annual)
+  const inferred = classify(stock, raw.financials?.annual)
+  const corroboratedOperatingSic = options?.corroboratedOperatingSic
+  const confirmedOperatingBusiness = inferred.basis === 'columns' && Number.isInteger(corroboratedOperatingSic) &&
+    corroboratedOperatingSic >= 100 && corroboratedOperatingSic < 6000
+  const classification = confirmedOperatingBusiness ? { financial: false, basis: 'historical-sic' } : inferred
   const annual = raw.financials?.annual
   const da = latestPerShare(annual, 'depreciation_amortization_per_share')
   const sbc = latestPerShare(annual, 'share_based_comp_per_share')
@@ -186,7 +190,8 @@ export function toStock (raw) {
   if (da == null) stock.owner_base_gap = true
   delete stock.history
   delete stock.financials
-  if (classification.financial) stock.financial_institution = true
+  if (confirmedOperatingBusiness) delete stock.financial_institution
+  else if (classification.financial) stock.financial_institution = true
   stock.classification_basis = classification.basis
   if (classification.industry) stock.industry = classification.industry
   if (classification.life) stock.life_insurer = true

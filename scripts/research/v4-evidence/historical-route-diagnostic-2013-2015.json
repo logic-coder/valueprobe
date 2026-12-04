@@ -1,0 +1,1458 @@
+{
+  "schemaVersion": 1,
+  "role": "historical-cash-model-route-diagnostic-not-a-published-policy",
+  "scoredIssuers": 0,
+  "inputSha256": {
+    "historical-residual-entry-sic-2013-2015.json": "8249e4c6422b793ad7aa7b57f7b99be7a11e807a0a8200c73be538a17672f02d",
+    "select-sector-entry-replay-2015.json": "4d3f819849ff29c8936dae8c88c981c7e74a6faf5c5b87edf9681052a341277b",
+    "select-sector-expanded-entry-replay-2015.json": "c3e246ae56fbfa0f2f4ae487d0cdabc0b556ea9baaaffc2470211199082245eb",
+    "select-sector-companyfacts-asof-2015.json.gz": "d8558c5197bee1b5257d891712c838c0dc3901531fb09d1dd1b205d23b70f028",
+    "select-sector-supplemental-entry-replay-2015.json": "570f713bcf5b02135b1a5638129fe373dc9f8f4622d74ac3588f02d7676fe625",
+    "select-sector-supplemental-companyfacts-asof-2015.json.gz": "a901f5a6ea3ab20cff899111a0e3e116262f5f29897a71a6ef767fff7d0b8c05",
+    "midcap-400-entry-replay-2013.json": "4ccc5b7034d7191c6eee143d689ed64a20d3bb248a01d4c370bca1332f203622",
+    "midcap-400-companyfacts-asof-2013.json.gz": "481bee3686455a7e010bcf5fe5b235df54af72fed720ccebf2262b130761eb19"
+  },
+  "summary": {
+    "audited": 41,
+    "sicKnown": 40,
+    "routeChanged": 7,
+    "valuationRetained": 7,
+    "valuationWithheld": 0,
+    "positiveBefore": 1,
+    "positiveAfter": 3
+  },
+  "sample": [
+    {
+      "cik": 941548,
+      "ticker": "CAM",
+      "decisionAt": "2015-03-03",
+      "filing": {
+        "filed": "2015-02-20",
+        "accession": "0001140361-15-008196",
+        "source": "https://www.sec.gov/Archives/edgar/data/941548/000114036115008196/form10k.htm"
+      },
+      "sic": 3533,
+      "priceUSD": 46.23,
+      "routeChanged": true,
+      "baseline": {
+        "model": "residual",
+        "classification": "columns",
+        "value": 19.87,
+        "positive": false
+      },
+      "alternative": {
+        "model": "owner",
+        "classification": "historical-sic",
+        "value": 67.64,
+        "positive": true,
+        "continuationCapped": 57.09,
+        "status": "ok",
+        "reasons": [],
+        "warnings": [
+          "PRICE_MISSING"
+        ]
+      }
+    },
+    {
+      "cik": 945764,
+      "ticker": "DNR",
+      "decisionAt": "2015-03-03",
+      "filing": {
+        "filed": "2015-02-27",
+        "accession": "0000945764-15-000013",
+        "source": "https://www.sec.gov/Archives/edgar/data/945764/000094576415000013/dnr-20141231x10k.htm"
+      },
+      "sic": 1311,
+      "priceUSD": 8.58,
+      "routeChanged": true,
+      "baseline": {
+        "model": "residual",
+        "classification": "columns",
+        "value": 13.09,
+        "positive": true
+      },
+      "alternative": {
+        "model": "owner",
+        "classification": "historical-sic",
+        "value": 29.82,
+        "positive": true,
+        "continuationCapped": 25.19,
+        "status": "ok",
+        "reasons": [],
+        "warnings": [
+          "PRICE_MISSING"
+        ]
+      }
+    },
+    {
+      "cik": 1038357,
+      "ticker": "PXD",
+      "decisionAt": "2015-03-03",
+      "filing": {
+        "filed": "2015-02-19",
+        "accession": "0001038357-15-000010",
+        "source": "https://www.sec.gov/Archives/edgar/data/1038357/000103835715000010/pxd-20141231x10k.htm"
+      },
+      "sic": 1311,
+      "priceUSD": 159.5,
+      "routeChanged": true,
+      "baseline": {
+        "model": "residual",
+        "classification": "columns",
+        "value": 43,
+        "positive": false
+      },
+      "alternative": {
+        "model": "owner",
+        "classification": "historical-sic",
+        "value": 34.68,
+        "positive": false,
+        "continuationCapped": 29.46,
+        "status": "ok",
+        "reasons": [],
+        "warnings": [
+          "GROWTH_ABOVE_RETENTION",
+          "PRICE_MISSING",
+          "NORMALIZED_EPS"
+        ]
+      }
+    },
+    {
+      "cik": 37996,
+      "ticker": "F",
+      "decisionAt": "2015-03-03",
+      "filing": {
+        "accession": "0000037996-15-000013",
+        "filed": "2015-02-13",
+        "periodEnd": "2014-12-31",
+        "source": "https://www.sec.gov/Archives/edgar/data/37996/000003799615000013/f1231201410-k.htm"
+      },
+      "sic": 3711,
+      "priceUSD": 16.17,
+      "routeChanged": true,
+      "baseline": {
+        "model": "residual",
+        "classification": "columns",
+        "value": 10.63,
+        "positive": false
+      },
+      "alternative": {
+        "model": "owner",
+        "classification": "historical-sic",
+        "value": 26.22,
+        "positive": true,
+        "continuationCapped": 22.37,
+        "status": "ok",
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "PRICE_MISSING",
+          "NORMALIZED_EPS",
+          "REGIME_UNCERTAIN"
+        ]
+      }
+    },
+    {
+      "cik": 940944,
+      "ticker": "DRI",
+      "decisionAt": "2015-03-03",
+      "filing": {
+        "accession": "0000940944-14-000064",
+        "filed": "2014-07-18",
+        "periodEnd": "2014-05-25",
+        "source": "https://www.sec.gov/Archives/edgar/data/940944/000094094414000064/dri-201410xk.htm"
+      },
+      "sic": null,
+      "priceUSD": 63.89,
+      "routeChanged": false,
+      "baseline": {
+        "model": "residual",
+        "classification": "columns",
+        "value": 16.86,
+        "positive": false
+      },
+      "alternative": {
+        "model": "residual",
+        "classification": "columns",
+        "value": 16.86,
+        "positive": false,
+        "continuationCapped": 16.86,
+        "status": "ok",
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "PRICE_MISSING",
+          "CLASSIFICATION_UNVERIFIED",
+          "NORMALIZED_EPS",
+          "REGIME_UNCERTAIN"
+        ]
+      }
+    },
+    {
+      "cik": 1452575,
+      "ticker": "MJN",
+      "decisionAt": "2015-03-03",
+      "filing": {
+        "accession": "0001452575-15-000007",
+        "filed": "2015-02-27",
+        "periodEnd": "2014-12-31",
+        "source": "https://www.sec.gov/Archives/edgar/data/1452575/000145257515000007/mjn201410-k.htm"
+      },
+      "sic": 2000,
+      "priceUSD": 104.12,
+      "routeChanged": true,
+      "baseline": {
+        "model": "residual",
+        "classification": "columns",
+        "value": 17.98,
+        "positive": false
+      },
+      "alternative": {
+        "model": "owner",
+        "classification": "historical-sic",
+        "value": 75.7,
+        "positive": false,
+        "continuationCapped": 63.72,
+        "status": "ok",
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "PRICE_MISSING"
+        ]
+      }
+    },
+    {
+      "cik": 92230,
+      "ticker": "BBT",
+      "decisionAt": "2015-03-03",
+      "filing": {
+        "accession": "0000092230-15-000021",
+        "filed": "2015-02-25",
+        "periodEnd": "2014-12-31",
+        "source": "https://www.sec.gov/Archives/edgar/data/92230/000009223015000021/form10k.htm"
+      },
+      "sic": 6021,
+      "priceUSD": 38.17,
+      "routeChanged": false,
+      "baseline": {
+        "model": "residual",
+        "classification": "columns",
+        "value": 23.49,
+        "positive": false
+      },
+      "alternative": {
+        "model": "residual",
+        "classification": "columns",
+        "value": 23.49,
+        "positive": false,
+        "continuationCapped": 23.49,
+        "status": "ok",
+        "reasons": [],
+        "warnings": [
+          "PRICE_MISSING",
+          "CLASSIFICATION_UNVERIFIED",
+          "REGIME_UNCERTAIN",
+          "CASH_PERIOD_LAG"
+        ]
+      }
+    },
+    {
+      "cik": 28412,
+      "ticker": "CMA",
+      "decisionAt": "2015-03-03",
+      "filing": {
+        "accession": "0000028412-15-000031",
+        "filed": "2015-02-17",
+        "periodEnd": "2014-12-31",
+        "source": "https://www.sec.gov/Archives/edgar/data/28412/000002841215000031/a201410k.htm"
+      },
+      "sic": 6021,
+      "priceUSD": 45.7,
+      "routeChanged": false,
+      "baseline": {
+        "model": "residual",
+        "classification": "columns",
+        "value": 32.47,
+        "positive": false
+      },
+      "alternative": {
+        "model": "residual",
+        "classification": "columns",
+        "value": 32.47,
+        "positive": false,
+        "continuationCapped": 32.47,
+        "status": "ok",
+        "reasons": [],
+        "warnings": [
+          "CAPPED_GROWTH",
+          "SHORT_HISTORY",
+          "PRICE_MISSING",
+          "CLASSIFICATION_UNVERIFIED"
+        ]
+      }
+    },
+    {
+      "cik": 49196,
+      "ticker": "HBAN",
+      "decisionAt": "2015-03-03",
+      "filing": {
+        "accession": "0001193125-15-049355",
+        "filed": "2015-02-13",
+        "periodEnd": "2014-12-31",
+        "source": "https://www.sec.gov/Archives/edgar/data/49196/000119312515049355/d859562d10k.htm"
+      },
+      "sic": 6021,
+      "priceUSD": 10.92,
+      "routeChanged": false,
+      "baseline": {
+        "model": "residual",
+        "classification": "columns",
+        "value": 6.76,
+        "positive": false
+      },
+      "alternative": {
+        "model": "residual",
+        "classification": "columns",
+        "value": 6.76,
+        "positive": false,
+        "continuationCapped": 6.76,
+        "status": "ok",
+        "reasons": [],
+        "warnings": [
+          "CAPPED_GROWTH",
+          "SHORT_HISTORY",
+          "PRICE_MISSING",
+          "CLASSIFICATION_UNVERIFIED"
+        ]
+      }
+    },
+    {
+      "cik": 91576,
+      "ticker": "KEY",
+      "decisionAt": "2015-03-03",
+      "filing": {
+        "accession": "0001193125-15-072950",
+        "filed": "2015-03-02",
+        "periodEnd": "2014-12-31",
+        "source": "https://www.sec.gov/Archives/edgar/data/91576/000119312515072950/d831862d10k.htm"
+      },
+      "sic": 6021,
+      "priceUSD": 14,
+      "routeChanged": false,
+      "baseline": {
+        "model": "residual",
+        "classification": "columns",
+        "value": 10.11,
+        "positive": false
+      },
+      "alternative": {
+        "model": "residual",
+        "classification": "columns",
+        "value": 10.11,
+        "positive": false,
+        "continuationCapped": 10.11,
+        "status": "ok",
+        "reasons": [],
+        "warnings": [
+          "PRICE_MISSING",
+          "CLASSIFICATION_UNVERIFIED",
+          "REGIME_UNCERTAIN"
+        ]
+      }
+    },
+    {
+      "cik": 36270,
+      "ticker": "MTB",
+      "decisionAt": "2015-03-03",
+      "filing": {
+        "accession": "0001193125-15-056342",
+        "filed": "2015-02-20",
+        "periodEnd": "2014-12-31",
+        "source": "https://www.sec.gov/Archives/edgar/data/36270/000119312515056342/d837418d10k.htm"
+      },
+      "sic": 6022,
+      "priceUSD": 122.73,
+      "routeChanged": false,
+      "baseline": {
+        "model": "residual",
+        "classification": "name",
+        "value": 69.43,
+        "positive": false
+      },
+      "alternative": {
+        "model": "residual",
+        "classification": "name",
+        "value": 69.43,
+        "positive": false,
+        "continuationCapped": 69.43,
+        "status": "ok",
+        "reasons": [],
+        "warnings": [
+          "PRICE_MISSING",
+          "CASH_PERIOD_LAG"
+        ]
+      }
+    },
+    {
+      "cik": 713676,
+      "ticker": "PNC",
+      "decisionAt": "2015-03-03",
+      "filing": {
+        "accession": "0001193125-15-070443",
+        "filed": "2015-03-02",
+        "periodEnd": "2014-12-31",
+        "source": "https://www.sec.gov/Archives/edgar/data/713676/000119312515070443/d836469d10k.htm"
+      },
+      "sic": 6021,
+      "priceUSD": 92.33,
+      "routeChanged": false,
+      "baseline": {
+        "model": "residual",
+        "classification": "industry",
+        "value": 65.61,
+        "positive": false
+      },
+      "alternative": {
+        "model": "residual",
+        "classification": "industry",
+        "value": 65.61,
+        "positive": false,
+        "continuationCapped": 65.61,
+        "status": "ok",
+        "reasons": [],
+        "warnings": [
+          "PRICE_MISSING"
+        ]
+      }
+    },
+    {
+      "cik": 1281761,
+      "ticker": "RF",
+      "decisionAt": "2015-03-03",
+      "filing": {
+        "accession": "0001281761-15-000022",
+        "filed": "2015-02-17",
+        "periodEnd": "2014-12-31",
+        "source": "https://www.sec.gov/Archives/edgar/data/1281761/000128176115000022/rf-20141231x10k.htm"
+      },
+      "sic": 6021,
+      "priceUSD": 9.62,
+      "routeChanged": false,
+      "baseline": {
+        "model": "residual",
+        "classification": "columns",
+        "value": 7.37,
+        "positive": false
+      },
+      "alternative": {
+        "model": "residual",
+        "classification": "columns",
+        "value": 7.37,
+        "positive": false,
+        "continuationCapped": 7.37,
+        "status": "ok",
+        "reasons": [],
+        "warnings": [
+          "PRICE_MISSING",
+          "NORMALIZED_EPS",
+          "REGIME_UNCERTAIN"
+        ]
+      }
+    },
+    {
+      "cik": 750556,
+      "ticker": "STI",
+      "decisionAt": "2015-03-03",
+      "filing": {
+        "accession": "0000750556-15-000065",
+        "filed": "2015-02-24",
+        "periodEnd": "2014-12-31",
+        "source": "https://www.sec.gov/Archives/edgar/data/750556/000075055615000065/sti-12311410k.htm"
+      },
+      "sic": 6021,
+      "priceUSD": 41.42,
+      "routeChanged": false,
+      "baseline": {
+        "model": "residual",
+        "classification": "columns",
+        "value": 27.7,
+        "positive": false
+      },
+      "alternative": {
+        "model": "residual",
+        "classification": "columns",
+        "value": 27.7,
+        "positive": false,
+        "continuationCapped": 27.7,
+        "status": "ok",
+        "reasons": [],
+        "warnings": [
+          "PRICE_MISSING",
+          "CLASSIFICATION_UNVERIFIED",
+          "REGIME_UNCERTAIN"
+        ]
+      }
+    },
+    {
+      "cik": 1393612,
+      "ticker": "DFS",
+      "decisionAt": "2015-03-03",
+      "filing": {
+        "accession": "0001393612-15-000007",
+        "filed": "2015-02-25",
+        "periodEnd": "2014-12-31",
+        "source": "https://www.sec.gov/Archives/edgar/data/1393612/000139361215000007/dfs1231201410k.htm"
+      },
+      "sic": 6141,
+      "priceUSD": 59.95,
+      "routeChanged": false,
+      "baseline": {
+        "model": "residual",
+        "classification": "columns",
+        "value": 33.52,
+        "positive": false
+      },
+      "alternative": {
+        "model": "residual",
+        "classification": "columns",
+        "value": 33.52,
+        "positive": false,
+        "continuationCapped": 33.52,
+        "status": "ok",
+        "reasons": [],
+        "warnings": [
+          "CAPPED_GROWTH",
+          "PRICE_MISSING",
+          "CLASSIFICATION_UNVERIFIED",
+          "CASH_PERIOD_LAG"
+        ]
+      }
+    },
+    {
+      "cik": 896159,
+      "ticker": "ACE",
+      "decisionAt": "2015-03-03",
+      "filing": {
+        "accession": "0000896159-15-000006",
+        "filed": "2015-02-27",
+        "periodEnd": "2014-12-31",
+        "source": "https://www.sec.gov/Archives/edgar/data/896159/000089615915000006/ace-12312014x10k.htm"
+      },
+      "sic": 6331,
+      "priceUSD": 113.83,
+      "routeChanged": false,
+      "baseline": {
+        "model": "residual",
+        "classification": "columns",
+        "value": 76.09,
+        "positive": false
+      },
+      "alternative": {
+        "model": "residual",
+        "classification": "columns",
+        "value": 76.09,
+        "positive": false,
+        "continuationCapped": 76.09,
+        "status": "ok",
+        "reasons": [],
+        "warnings": [
+          "PRICE_MISSING",
+          "CLASSIFICATION_UNVERIFIED"
+        ]
+      }
+    },
+    {
+      "cik": 4977,
+      "ticker": "AFL",
+      "decisionAt": "2015-03-03",
+      "filing": {
+        "accession": "0000004977-15-000071",
+        "filed": "2015-02-26",
+        "periodEnd": "2014-12-31",
+        "source": "https://www.sec.gov/Archives/edgar/data/4977/000000497715000071/afl12311410k.htm"
+      },
+      "sic": 6321,
+      "priceUSD": 62.28,
+      "routeChanged": false,
+      "baseline": {
+        "model": "residual",
+        "classification": "industry",
+        "value": 49.36,
+        "positive": false
+      },
+      "alternative": {
+        "model": "residual",
+        "classification": "industry",
+        "value": 49.36,
+        "positive": false,
+        "continuationCapped": 49.36,
+        "status": "ok",
+        "reasons": [],
+        "warnings": [
+          "PRICE_MISSING",
+          "LIFE_BOOK_QUALITY"
+        ]
+      }
+    },
+    {
+      "cik": 1267238,
+      "ticker": "AIZ",
+      "decisionAt": "2015-03-03",
+      "filing": {
+        "accession": "0001193125-15-054288",
+        "filed": "2015-02-19",
+        "periodEnd": "2014-12-31",
+        "source": "https://www.sec.gov/Archives/edgar/data/1267238/000119312515054288/d871105d10k.htm"
+      },
+      "sic": 6321,
+      "priceUSD": 61.37,
+      "routeChanged": false,
+      "baseline": {
+        "model": "residual",
+        "classification": "industry",
+        "value": 55.84,
+        "positive": false
+      },
+      "alternative": {
+        "model": "residual",
+        "classification": "industry",
+        "value": 55.84,
+        "positive": false,
+        "continuationCapped": 55.84,
+        "status": "ok",
+        "reasons": [],
+        "warnings": [
+          "PRICE_MISSING",
+          "CASH_PERIOD_LAG"
+        ]
+      }
+    },
+    {
+      "cik": 874766,
+      "ticker": "HIG",
+      "decisionAt": "2015-03-03",
+      "filing": {
+        "accession": "0000874766-15-000013",
+        "filed": "2015-02-27",
+        "periodEnd": "2014-12-31",
+        "source": "https://www.sec.gov/Archives/edgar/data/874766/000087476615000013/hig1231201410-kdocument.htm"
+      },
+      "sic": 6331,
+      "priceUSD": 41.25,
+      "routeChanged": false,
+      "baseline": {
+        "model": "residual",
+        "classification": "industry",
+        "value": 28.8,
+        "positive": false
+      },
+      "alternative": {
+        "model": "residual",
+        "classification": "industry",
+        "value": 28.8,
+        "positive": false,
+        "continuationCapped": 28.8,
+        "status": "ok",
+        "reasons": [],
+        "warnings": [
+          "PRICE_MISSING",
+          "NORMALIZED_EPS",
+          "REGIME_UNCERTAIN"
+        ]
+      }
+    },
+    {
+      "cik": 1099219,
+      "ticker": "MET",
+      "decisionAt": "2015-03-03",
+      "filing": {
+        "accession": "0000937834-15-000009",
+        "filed": "2015-02-27",
+        "periodEnd": "2014-12-31",
+        "source": "https://www.sec.gov/Archives/edgar/data/1099219/000093783415000009/met-12312014x10k.htm"
+      },
+      "sic": 6311,
+      "priceUSD": 51.86,
+      "routeChanged": false,
+      "baseline": {
+        "model": "residual",
+        "classification": "industry",
+        "value": 48.12,
+        "positive": false
+      },
+      "alternative": {
+        "model": "residual",
+        "classification": "industry",
+        "value": 48.12,
+        "positive": false,
+        "continuationCapped": 48.12,
+        "status": "ok",
+        "reasons": [],
+        "warnings": [
+          "PRICE_MISSING",
+          "NORMALIZED_EPS",
+          "LIFE_BOOK_QUALITY",
+          "REGIME_UNCERTAIN"
+        ]
+      }
+    },
+    {
+      "cik": 875159,
+      "ticker": "XL",
+      "decisionAt": "2015-03-03",
+      "filing": {
+        "accession": "0000875159-15-000011",
+        "filed": "2015-02-25",
+        "periodEnd": "2014-12-31",
+        "source": "https://www.sec.gov/Archives/edgar/data/875159/000087515915000011/xlgroup-10xk_12312014.htm"
+      },
+      "sic": 6331,
+      "priceUSD": 36.22,
+      "routeChanged": false,
+      "baseline": {
+        "model": "residual",
+        "classification": "columns",
+        "value": 30.81,
+        "positive": false
+      },
+      "alternative": {
+        "model": "residual",
+        "classification": "columns",
+        "value": 30.81,
+        "positive": false,
+        "continuationCapped": 30.81,
+        "status": "ok",
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "PRICE_MISSING",
+          "NORMALIZED_EPS"
+        ]
+      }
+    },
+    {
+      "cik": 765880,
+      "ticker": "HCP",
+      "decisionAt": "2015-03-03",
+      "filing": {
+        "accession": "0001558370-15-000067",
+        "filed": "2015-02-10",
+        "periodEnd": "2014-12-31",
+        "source": "https://www.sec.gov/Archives/edgar/data/765880/000155837015000067/hcp-20141231x10k.htm"
+      },
+      "sic": 6798,
+      "priceUSD": 42.22,
+      "routeChanged": false,
+      "baseline": {
+        "model": "residual",
+        "classification": "columns",
+        "value": 21.25,
+        "positive": false
+      },
+      "alternative": {
+        "model": "residual",
+        "classification": "columns",
+        "value": 21.25,
+        "positive": false,
+        "continuationCapped": 21.25,
+        "status": "ok",
+        "reasons": [],
+        "warnings": [
+          "PRICE_MISSING",
+          "CLASSIFICATION_UNVERIFIED",
+          "REGIME_UNCERTAIN"
+        ]
+      }
+    },
+    {
+      "cik": 766704,
+      "ticker": "HCN",
+      "decisionAt": "2015-03-03",
+      "filing": {
+        "accession": "0000766704-15-000012",
+        "filed": "2015-02-20",
+        "periodEnd": "2014-12-31",
+        "source": "https://www.sec.gov/Archives/edgar/data/766704/000076670415000012/10-K.htm"
+      },
+      "sic": 6798,
+      "priceUSD": 77.57,
+      "routeChanged": false,
+      "baseline": {
+        "model": "residual",
+        "classification": "columns",
+        "value": 29.42,
+        "positive": false
+      },
+      "alternative": {
+        "model": "residual",
+        "classification": "columns",
+        "value": 29.42,
+        "positive": false,
+        "continuationCapped": 29.42,
+        "status": "ok",
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "PRICE_MISSING",
+          "STALE_DATA",
+          "CLASSIFICATION_UNVERIFIED",
+          "REGIME_UNCERTAIN",
+          "CASH_PERIOD_LAG"
+        ]
+      }
+    },
+    {
+      "cik": 1378946,
+      "ticker": "PBCT",
+      "decisionAt": "2015-03-03",
+      "filing": {
+        "accession": "0001193125-15-073217",
+        "filed": "2015-03-02",
+        "periodEnd": "2014-12-31",
+        "source": "https://www.sec.gov/Archives/edgar/data/1378946/000119312515073217/d837282d10k.htm"
+      },
+      "sic": 6035,
+      "priceUSD": 15.2,
+      "routeChanged": false,
+      "baseline": {
+        "model": "residual",
+        "classification": "columns",
+        "value": 7.9,
+        "positive": false
+      },
+      "alternative": {
+        "model": "residual",
+        "classification": "columns",
+        "value": 7.9,
+        "positive": false,
+        "continuationCapped": 7.9,
+        "status": "ok",
+        "reasons": [],
+        "warnings": [
+          "PRICE_MISSING",
+          "CLASSIFICATION_UNVERIFIED"
+        ]
+      }
+    },
+    {
+      "cik": 1024478,
+      "ticker": "ROK",
+      "decisionAt": "2015-03-03",
+      "filing": {
+        "accession": "0001024478-14-000031",
+        "filed": "2014-11-18",
+        "periodEnd": "2014-09-30",
+        "source": "https://www.sec.gov/Archives/edgar/data/1024478/000102447814000031/fy2014form10k.htm"
+      },
+      "sic": 3829,
+      "priceUSD": 117.13,
+      "routeChanged": true,
+      "baseline": {
+        "model": "residual",
+        "classification": "columns",
+        "value": 26.24,
+        "positive": false
+      },
+      "alternative": {
+        "model": "owner",
+        "classification": "historical-sic",
+        "value": 77.36,
+        "positive": false,
+        "continuationCapped": 65.99,
+        "status": "ok",
+        "reasons": [],
+        "warnings": [
+          "PRICE_MISSING",
+          "REGIME_UNCERTAIN"
+        ]
+      }
+    },
+    {
+      "cik": 85961,
+      "ticker": "R",
+      "decisionAt": "2015-03-03",
+      "filing": {
+        "accession": "0000085961-15-000012",
+        "filed": "2015-02-13",
+        "periodEnd": "2014-12-31",
+        "source": "https://www.sec.gov/Archives/edgar/data/85961/000008596115000012/a201410-k.htm"
+      },
+      "sic": 7510,
+      "priceUSD": 93.68,
+      "routeChanged": false,
+      "baseline": {
+        "model": "residual",
+        "classification": "columns",
+        "value": 32.49,
+        "positive": false
+      },
+      "alternative": {
+        "model": "residual",
+        "classification": "columns",
+        "value": 32.49,
+        "positive": false,
+        "continuationCapped": 32.49,
+        "status": "ok",
+        "reasons": [],
+        "warnings": [
+          "CAPPED_GROWTH",
+          "SHORT_HISTORY",
+          "PRICE_MISSING",
+          "CLASSIFICATION_UNVERIFIED"
+        ]
+      }
+    },
+    {
+      "cik": 706688,
+      "ticker": "AAN",
+      "decisionAt": "2013-01-30",
+      "filing": {
+        "accession": "0001193125-12-088733",
+        "filed": "2012-02-29",
+        "periodEnd": "2011-12-31",
+        "source": "https://www.sec.gov/Archives/edgar/data/706688/000119312512088733/d277599d10k.htm"
+      },
+      "sic": 7359,
+      "priceUSD": 29.63,
+      "routeChanged": false,
+      "baseline": {
+        "model": "residual",
+        "classification": "columns",
+        "value": 7.74,
+        "positive": false
+      },
+      "alternative": {
+        "model": "residual",
+        "classification": "columns",
+        "value": 7.74,
+        "positive": false,
+        "continuationCapped": 7.74,
+        "status": "ok",
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "PRICE_MISSING",
+          "STALE_DATA",
+          "CLASSIFICATION_UNVERIFIED",
+          "BASE_HISTORY_SHORT"
+        ]
+      }
+    },
+    {
+      "cik": 1035443,
+      "ticker": "ARE",
+      "decisionAt": "2013-01-30",
+      "filing": {
+        "accession": "0001104659-12-011131",
+        "filed": "2012-02-21",
+        "periodEnd": "2011-12-31",
+        "source": "https://www.sec.gov/Archives/edgar/data/1035443/000110465912011131/a11-32209_110k.htm"
+      },
+      "sic": 6798,
+      "priceUSD": 73.21,
+      "routeChanged": false,
+      "baseline": {
+        "model": "residual",
+        "classification": "columns",
+        "value": 44.93,
+        "positive": false
+      },
+      "alternative": {
+        "model": "residual",
+        "classification": "columns",
+        "value": 44.93,
+        "positive": false,
+        "continuationCapped": 44.93,
+        "status": "ok",
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "PRICE_MISSING",
+          "STALE_DATA",
+          "CLASSIFICATION_UNVERIFIED",
+          "NORMALIZED_EPS",
+          "CASH_PERIOD_LAG"
+        ]
+      }
+    },
+    {
+      "cik": 701853,
+      "ticker": "BXS",
+      "decisionAt": "2013-01-30",
+      "filing": {
+        "accession": "0000701853-12-000003",
+        "filed": "2012-02-27",
+        "periodEnd": "2011-12-31",
+        "source": "https://www.sec.gov/Archives/edgar/data/701853/000070185312000003/bxs10k1211.htm"
+      },
+      "sic": 6022,
+      "priceUSD": 14.53,
+      "routeChanged": false,
+      "baseline": {
+        "model": "residual",
+        "classification": "columns",
+        "value": 9.75,
+        "positive": false
+      },
+      "alternative": {
+        "model": "residual",
+        "classification": "columns",
+        "value": 9.75,
+        "positive": false,
+        "continuationCapped": 9.75,
+        "status": "ok",
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "PRICE_MISSING",
+          "STALE_DATA",
+          "NORMALIZED_EPS",
+          "CASH_PERIOD_LAG"
+        ]
+      }
+    },
+    {
+      "cik": 861842,
+      "ticker": "CATY",
+      "decisionAt": "2013-01-30",
+      "filing": {
+        "accession": "0001193125-12-082651",
+        "filed": "2012-02-28",
+        "periodEnd": "2011-12-31",
+        "source": "https://www.sec.gov/Archives/edgar/data/861842/000119312512082651/d260725d10k.htm"
+      },
+      "sic": 6022,
+      "priceUSD": 19.46,
+      "routeChanged": false,
+      "baseline": {
+        "model": "residual",
+        "classification": "columns",
+        "value": 10.51,
+        "positive": false
+      },
+      "alternative": {
+        "model": "residual",
+        "classification": "columns",
+        "value": 10.51,
+        "positive": false,
+        "continuationCapped": 10.51,
+        "status": "ok",
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "PRICE_MISSING",
+          "STALE_DATA",
+          "CLASSIFICATION_UNVERIFIED",
+          "NORMALIZED_EPS",
+          "CASH_PERIOD_LAG"
+        ]
+      }
+    },
+    {
+      "cik": 201461,
+      "ticker": "CYN",
+      "decisionAt": "2013-01-30",
+      "filing": {
+        "accession": "0001047469-12-001757",
+        "filed": "2012-02-28",
+        "periodEnd": "2011-12-31",
+        "source": "https://www.sec.gov/Archives/edgar/data/201461/000104746912001757/a2207440z10-k.htm"
+      },
+      "sic": 6021,
+      "priceUSD": 54.1,
+      "routeChanged": false,
+      "baseline": {
+        "model": "residual",
+        "classification": "columns",
+        "value": 27.9,
+        "positive": false
+      },
+      "alternative": {
+        "model": "residual",
+        "classification": "columns",
+        "value": 27.9,
+        "positive": false,
+        "continuationCapped": 27.9,
+        "status": "ok",
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "PRICE_MISSING",
+          "STALE_DATA",
+          "NORMALIZED_EPS",
+          "CASH_PERIOD_LAG"
+        ]
+      }
+    },
+    {
+      "cik": 22356,
+      "ticker": "CBSH",
+      "decisionAt": "2013-01-30",
+      "filing": {
+        "accession": "0000022356-12-000015",
+        "filed": "2012-02-22",
+        "periodEnd": "2011-12-31",
+        "source": "https://www.sec.gov/Archives/edgar/data/22356/000002235612000015/cbsh1231201110k.htm"
+      },
+      "sic": 6022,
+      "priceUSD": 37.45,
+      "routeChanged": false,
+      "baseline": {
+        "model": "residual",
+        "classification": "columns",
+        "value": 23.75,
+        "positive": false
+      },
+      "alternative": {
+        "model": "residual",
+        "classification": "columns",
+        "value": 23.75,
+        "positive": false,
+        "continuationCapped": 23.75,
+        "status": "ok",
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "PRICE_MISSING",
+          "STALE_DATA",
+          "CLASSIFICATION_UNVERIFIED"
+        ]
+      }
+    },
+    {
+      "cik": 39263,
+      "ticker": "CFR",
+      "decisionAt": "2013-01-30",
+      "filing": {
+        "accession": "0001193125-12-038799",
+        "filed": "2012-02-03",
+        "periodEnd": "2011-12-31",
+        "source": "https://www.sec.gov/Archives/edgar/data/39263/000119312512038799/d265142d10k.htm"
+      },
+      "sic": 6021,
+      "priceUSD": 59.24,
+      "routeChanged": false,
+      "baseline": {
+        "model": "residual",
+        "classification": "columns",
+        "value": 30.49,
+        "positive": false
+      },
+      "alternative": {
+        "model": "residual",
+        "classification": "columns",
+        "value": 30.49,
+        "positive": false,
+        "continuationCapped": 30.49,
+        "status": "ok",
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "PRICE_MISSING",
+          "STALE_DATA",
+          "CLASSIFICATION_UNVERIFIED",
+          "CASH_PERIOD_LAG"
+        ]
+      }
+    },
+    {
+      "cik": 1069157,
+      "ticker": "EWBC",
+      "decisionAt": "2013-01-30",
+      "filing": {
+        "accession": "0001047469-12-001817",
+        "filed": "2012-02-29",
+        "periodEnd": "2011-12-31",
+        "source": "https://www.sec.gov/Archives/edgar/data/1069157/000104746912001817/a2207453z10-k.htm"
+      },
+      "sic": 6022,
+      "priceUSD": 23.39,
+      "routeChanged": false,
+      "baseline": {
+        "model": "residual",
+        "classification": "columns",
+        "value": 12.3,
+        "positive": false
+      },
+      "alternative": {
+        "model": "residual",
+        "classification": "columns",
+        "value": 12.3,
+        "positive": false,
+        "continuationCapped": 12.3,
+        "status": "ok",
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "PRICE_MISSING",
+          "STALE_DATA",
+          "CLASSIFICATION_UNVERIFIED",
+          "NORMALIZED_EPS"
+        ]
+      }
+    },
+    {
+      "cik": 1095073,
+      "ticker": "RE",
+      "decisionAt": "2013-01-30",
+      "filing": {
+        "accession": "0001095073-12-000013",
+        "filed": "2012-02-29",
+        "periodEnd": "2011-12-31",
+        "source": "https://www.sec.gov/Archives/edgar/data/1095073/000109507312000013/group10k.htm"
+      },
+      "sic": 6331,
+      "priceUSD": 115.45,
+      "routeChanged": false,
+      "baseline": {
+        "model": "residual",
+        "classification": "columns",
+        "value": 90.66,
+        "positive": false
+      },
+      "alternative": {
+        "model": "residual",
+        "classification": "columns",
+        "value": 90.66,
+        "positive": false,
+        "continuationCapped": 90.66,
+        "status": "ok",
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "PRICE_MISSING",
+          "STALE_DATA",
+          "NORMALIZED_EPS",
+          "CASH_PERIOD_LAG"
+        ]
+      }
+    },
+    {
+      "cik": 912242,
+      "ticker": "MAC",
+      "decisionAt": "2013-01-30",
+      "filing": {
+        "accession": "0001047469-12-001454",
+        "filed": "2012-02-24",
+        "periodEnd": "2011-12-31",
+        "source": "https://www.sec.gov/Archives/edgar/data/912242/000104746912001454/a2207040z10-k.htm"
+      },
+      "sic": 6798,
+      "priceUSD": 59.83,
+      "routeChanged": false,
+      "baseline": {
+        "model": "residual",
+        "classification": "columns",
+        "value": 19.07,
+        "positive": false
+      },
+      "alternative": {
+        "model": "residual",
+        "classification": "columns",
+        "value": 19.07,
+        "positive": false,
+        "continuationCapped": 19.07,
+        "status": "ok",
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "PRICE_MISSING",
+          "STALE_DATA",
+          "NORMALIZED_EPS",
+          "CASH_PERIOD_LAG"
+        ]
+      }
+    },
+    {
+      "cik": 1068851,
+      "ticker": "PB",
+      "decisionAt": "2013-01-30",
+      "filing": {
+        "accession": "0001193125-12-089546",
+        "filed": "2012-02-29",
+        "periodEnd": "2011-12-31",
+        "source": "https://www.sec.gov/Archives/edgar/data/1068851/000119312512089546/d267108d10k.htm"
+      },
+      "sic": 6022,
+      "priceUSD": 45.15,
+      "routeChanged": false,
+      "baseline": {
+        "model": "residual",
+        "classification": "columns",
+        "value": 18.31,
+        "positive": false
+      },
+      "alternative": {
+        "model": "residual",
+        "classification": "columns",
+        "value": 18.31,
+        "positive": false,
+        "continuationCapped": 18.31,
+        "status": "ok",
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "PRICE_MISSING",
+          "STALE_DATA",
+          "CLASSIFICATION_UNVERIFIED",
+          "CASH_PERIOD_LAG"
+        ]
+      }
+    },
+    {
+      "cik": 719739,
+      "ticker": "SIVB",
+      "decisionAt": "2013-01-30",
+      "filing": {
+        "accession": "0001193125-12-085818",
+        "filed": "2012-02-28",
+        "periodEnd": "2011-12-31",
+        "source": "https://www.sec.gov/Archives/edgar/data/719739/000119312512085818/d256682d10k.htm"
+      },
+      "sic": 6022,
+      "priceUSD": 65.67,
+      "routeChanged": false,
+      "baseline": {
+        "model": "residual",
+        "classification": "columns",
+        "value": 43.99,
+        "positive": false
+      },
+      "alternative": {
+        "model": "residual",
+        "classification": "columns",
+        "value": 43.99,
+        "positive": false,
+        "continuationCapped": 43.99,
+        "status": "ok",
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "PRICE_MISSING",
+          "STALE_DATA",
+          "CASH_PERIOD_LAG"
+        ]
+      }
+    },
+    {
+      "cik": 730263,
+      "ticker": "THO",
+      "decisionAt": "2013-01-30",
+      "filing": {
+        "accession": "0001193125-12-404883",
+        "filed": "2012-09-26",
+        "periodEnd": "2012-07-31",
+        "source": "https://www.sec.gov/Archives/edgar/data/730263/000119312512404883/d377139d10k.htm"
+      },
+      "sic": 3716,
+      "priceUSD": 41.91,
+      "routeChanged": true,
+      "baseline": {
+        "model": "residual",
+        "classification": "columns",
+        "value": 12.87,
+        "positive": false
+      },
+      "alternative": {
+        "model": "owner",
+        "classification": "historical-sic",
+        "value": 28.2,
+        "positive": false,
+        "continuationCapped": 24.06,
+        "status": "ok",
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "PRICE_MISSING"
+        ]
+      }
+    },
+    {
+      "cik": 36146,
+      "ticker": "TRMK",
+      "decisionAt": "2013-01-30",
+      "filing": {
+        "accession": "0001140361-12-011010",
+        "filed": "2012-02-27",
+        "periodEnd": "2011-12-31",
+        "source": "https://www.sec.gov/Archives/edgar/data/36146/000114036112011010/form10k.htm"
+      },
+      "sic": 6021,
+      "priceUSD": 23.05,
+      "routeChanged": false,
+      "baseline": {
+        "model": "residual",
+        "classification": "columns",
+        "value": 14.64,
+        "positive": false
+      },
+      "alternative": {
+        "model": "residual",
+        "classification": "columns",
+        "value": 14.64,
+        "positive": false,
+        "continuationCapped": 14.64,
+        "status": "ok",
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "PRICE_MISSING",
+          "STALE_DATA",
+          "CLASSIFICATION_UNVERIFIED",
+          "CASH_PERIOD_LAG"
+        ]
+      }
+    },
+    {
+      "cik": 311094,
+      "ticker": "WABC",
+      "decisionAt": "2013-01-30",
+      "filing": {
+        "accession": "0001171843-12-000663",
+        "filed": "2012-02-28",
+        "periodEnd": "2011-12-31",
+        "source": "https://www.sec.gov/Archives/edgar/data/311094/000117184312000663/f10k_022512.htm"
+      },
+      "sic": 6021,
+      "priceUSD": 44.47,
+      "routeChanged": false,
+      "baseline": {
+        "model": "residual",
+        "classification": "columns",
+        "value": 20.87,
+        "positive": false
+      },
+      "alternative": {
+        "model": "residual",
+        "classification": "columns",
+        "value": 20.87,
+        "positive": false,
+        "continuationCapped": 20.87,
+        "status": "ok",
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "PRICE_MISSING",
+          "STALE_DATA",
+          "CLASSIFICATION_UNVERIFIED",
+          "CASH_PERIOD_LAG"
+        ]
+      }
+    }
+  ]
+}

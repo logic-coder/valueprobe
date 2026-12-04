@@ -217,7 +217,7 @@ const marketAt = (cik, ticker, decisionAt, market = marketInputs) => ({
   rate: market.bundle?.rates?.find((row) => row.decisionAt === decisionAt && Number.isFinite(Number(row.yieldPct))) ?? null,
 })
 
-export function v3Forecast (raw, symbol, ticker, decisionAt, market = marketInputs, filingTimes = loadFilingTimes(), identity = {}) {
+export function v3Forecast (raw, symbol, ticker, decisionAt, market = marketInputs, filingTimes = loadFilingTimes(), identity = {}, routeEvidence = null) {
   const facts = availableFacts(raw, nextDay(decisionAt), filingTimes, symbol.split(':')[0])
   const inputs = marketAt(identity.cik, ticker, decisionAt, market)
   const replayIdentity = {
@@ -266,7 +266,8 @@ export function v3Forecast (raw, symbol, ticker, decisionAt, market = marketInpu
       ...replayIdentity,
     }
   }
-  const stock = toStock({ ...fields, financials, price: inputs.quote?.price ?? null, as_of: decisionAt, quote_as_of: inputs.quote?.asOf ?? null })
+  const stock = toStock({ ...fields, financials, price: inputs.quote?.price ?? null, as_of: decisionAt, quote_as_of: inputs.quote?.asOf ?? null },
+    routeEvidence ?? undefined)
   const result = policyValue(stock, { rate: inputs.rate?.yieldPct ?? null, generatedAt: decisionAt })
   const modelInputs = result.inputs
   const cashProxy = result.status === 'ok' && modelInputs.eps > 0 ? round(modelInputs.eps * (1 + modelInputs.growth / 100)) : null
@@ -282,6 +283,7 @@ export function v3Forecast (raw, symbol, ticker, decisionAt, market = marketInpu
     growth: round(modelInputs.growth),
     discountRate: round(modelInputs.discountRate),
     model: modelInputs.model,
+    ...(routeEvidence ? { classification: modelInputs.classification } : {}),
     kernel: {
       model: modelInputs.model,
       base: modelInputs.eps,
