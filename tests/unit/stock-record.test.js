@@ -21,6 +21,27 @@ it('corroborates a column-only route while preserving an explicitly classified b
   expect(bank.financial_institution).toBe(true)
 })
 
+it('routes corroborated deposit or insurance businesses with full operating columns through residual income', () => {
+  const annual = [2022, 2023, 2024].map(year => ({
+    date: `${year}-12-31`, book_value_per_share: 10, eps_without_nri: 1,
+    free_cash_flow_per_share: 8, revenue_per_share: 12, operating_income_per_share: 4,
+    quality_facts_searched: true, equity_securities_fv_ni_gain_loss: 0,
+  }))
+  const raw = { exchange_: 'NYSE', symbol: 'REPLAY-ISSUER', company: 'Full Columns Inc.',
+    currency: 'USD', reporting_currency: 'USD', per_share_currency: 'USD', as_of: '2025-02-01',
+    ttm_eps: 1, eps_as_of: '2024-12-31', tangible_book: 10, financials: { annual } }
+  expect(policyValue(toStock(raw), { rate: 4 }).inputs.model).toBe('owner')
+  const bank = toStock(raw, { corroboratedFinancialKind: 'depository-bank' })
+  expect(bank.classification_basis).toBe('historical-filing')
+  const result = policyValue(bank, { rate: 4 })
+  expect(result.reasons).toEqual([])
+  expect(result.status).toBe('ok')
+  expect(result.inputs.model).toBe('residual')
+  expect(result.inputs.eps).toBe(1)
+  expect(toStock(raw, { corroboratedFinancialKind: 'life-insurer' }).life_insurer).toBe(true)
+  expect(toStock({ ...raw, symbol: 'L' }, { corroboratedFinancialKind: 'insurance-carrier' }).financial_institution).toBeUndefined()
+})
+
 describe('quote and reporting currency provenance', () => {
   it('does not turn a Hong Kong vendor report flag into verified reporting currency', () => {
     const stock = toStock({ exchange_: 'HKSE', symbol: '00700', currency: 'HK$', price: 'HK$373.6', report_currency: 'HKD', reporting_currency: null, reporting_currency_source: null })

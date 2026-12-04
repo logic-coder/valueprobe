@@ -148,7 +148,14 @@ export function toStock (raw, options = null) {
   const corroboratedOperatingSic = options?.corroboratedOperatingSic
   const confirmedOperatingBusiness = inferred.basis === 'columns' && Number.isInteger(corroboratedOperatingSic) &&
     corroboratedOperatingSic >= 100 && corroboratedOperatingSic < 6000
-  const classification = confirmedOperatingBusiness ? { financial: false, basis: 'historical-sic' } : inferred
+  const financialKind = options?.corroboratedFinancialKind
+  const confirmedFinancialBusiness = inferred.basis === 'none' &&
+    ['depository-bank', 'insurance-carrier', 'life-insurer'].includes(financialKind)
+  let classification = inferred
+  if (confirmedOperatingBusiness) classification = { financial: false, basis: 'historical-sic' }
+  if (confirmedFinancialBusiness) classification = {
+    financial: true, basis: 'historical-filing', life: financialKind === 'life-insurer',
+  }
   const annual = raw.financials?.annual
   const da = latestPerShare(annual, 'depreciation_amortization_per_share')
   const sbc = latestPerShare(annual, 'share_based_comp_per_share')
