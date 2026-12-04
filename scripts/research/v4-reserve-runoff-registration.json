@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "role": "point-in-time-proved-reserve-runoff-diagnostic-registration",
+  "purpose": "Measure what the booked, finite reserve cash stream contributes at entry and how sensitive it is to reported future sales proceeds. This does not choose a normalized commodity price or an equity fair value.",
+  "sample": [
+    "select-sector-expanded-entry-replay-2015.json",
+    "select-sector-supplemental-entry-replay-2015.json",
+    "midcap-400-entry-replay-2013.json"
+  ],
+  "selection": "Use all price-comparable entry rows with SIC 1311 in the contemporaneous original 10-K filing. Retain missing SICs and missing reserve schedules in the source ledger. Use the same filing cover available strictly before entry, irrespective of the model route or entry signal.",
+  "disclosure": "Use the consolidated proved-reserve standardized measure (ASC 932) and its single-statement future cash inflows, production costs, development costs, income tax, undiscounted net cash and 10%-discounted net cash. Exclude aggregate tags with mixed reporting scopes or unverified dimensions. Reconcile both undiscounted components and the published 10% measure before applying a stress.",
+  "fundamentalInputs": "Use same-filing USD facts for the approved reserve table. Equity quote comparability requires a corroborated number of outstanding common shares known before entry. No implied non-reserve value is calculated with a missing common-share denominator.",
+  "scenarios": {
+    "revenueMultipliers": [0.7, 1, 1.3],
+    "timing": "Hold the filing-implied factor, discounted standardized measure divided by undiscounted future net cash. Apply that factor only where positive net cash, compatible reporting scope and reconciliation establish it between zero and one. Negative shocked cash is shown as a signed sensitivity.",
+    "costAndTax": "Keep reported production costs, development costs and income tax fixed. This is one mechanical sensitivity to sales proceeds, not a rerun of the reserve schedule or a probability interval.",
+    "referencePrice": "At entry, report market capitalization less the reserve cash present value. This residual includes debt, non-reserve assets and replenishment. Do not fill it with a new reserve value, machinery, hedges or net borrowing by default."
+  },
+  "validation": "Report coverage and input arithmetic before comparing signals. These previously inspected issuer periods are diagnostic. No shareholder outcome score or change to eligibility follows from this stress."
+}
