@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "role": "point-in-time-cash-filing-vintage-comparison-registration",
+  "referenceBenchmarkSha256": "bd51f0721e09211faaa4cf637c23a99b799cce6b100033ff47f471fd76fcf3a8",
+  "purpose": "Test the economic and coverage impact of using the comparable three-year cash statement already available at entry.",
+  "comparison": "Use the same three fiscal ends and the same operating cash and gross property-purchase tags. The alternative reads all three periods in the latest eligible original 10-K in that entry set. Keep original-first values and dates in the reference. A missing comparative does not fall back to another filing.",
+  "scope": "Tagged consolidated USD statement cash; a comparative may reflect a business disposal or changed presentation. Never use a filing published on or after entry, and keep unusable windows and non-owner routes visible.",
+  "metrics": "Replicate the reference horizon, path, discount rate and signed flat-cash methods. Compute improvement only on the common firms with identical actual paths, with the reference pre-entry cash scale for both sides. Report newly covered and lost firms by horizon separately. The result measures inputs and operating forecasts in previously inspected cohorts. No independent holdout or equity valuation score follows."
+}
