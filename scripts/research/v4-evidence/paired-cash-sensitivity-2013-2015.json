@@ -3,12 +3,13 @@
   "role": "paired-cash-sensitivity-before-entry-share-attribution",
   "scoredIssuers": 0,
   "interpretation": {
-    "denominator": "Fiscal weighted basic share proxy before any entry-share or corporate action bridge.",
+    "denominator": "Fiscal weighted basic share proxy adjusted only for reviewed split reporting bases; other claim changes remain unverified.",
     "cashCosts": "Deduct disclosed cash acquisitions, financing-section stock-award taxes and cash earn-outs in the explicit period only. Missing deductions remain unknown.",
     "chronology": "Compare the registered fiscal window with complete reported periods inside the anniversary. The latter omits boundary cash without assigning it a value.",
     "renewal": "Use only full fiscal years for continuation, without repeating separately disclosed acquisition or financing cash costs."
   },
   "inputSha256": {
+    "paired-reviewed-share-events-2013-2015": "8aeae7ae979411d7e6b8fca44e2ffdd1f6ae22573fd41f79f703fefeec04bb86",
     "select-sector-settlement-identity-audit-2015": "73e96863e0111295218a2a67c83ca09b00e88053f9341f7f9e2000e76f6d577d",
     "select-sector-expanded-entry-replay-2015": "c3e246ae56fbfa0f2f4ae487d0cdabc0b556ea9baaaffc2470211199082245eb",
     "select-sector-ownership-cash-evidence-2015": "fa6b540bbf5c7660a876bb0f2627d4b9c5098e49578a554505521eae1b741d67",
@@ -23,6 +24,7 @@
       "conditional": 24,
       "sourceFieldsMissing": 25,
       "otherValuationModel": 0,
+      "accountingPredecessorBridgeNeeded": 0,
       "classificationChanges": [
         "PHM",
         "AN",
@@ -34,26 +36,26 @@
       "scenarios": {
         "fiscalWindowReported": {
           "supported": 3,
-          "continuation-dependent": 7,
-          "overturned": 14,
+          "continuation-dependent": 8,
+          "overturned": 13,
           "insufficient-evidence": 0
         },
         "fiscalWindowLessDisclosedCashCosts": {
           "supported": 3,
-          "continuation-dependent": 6,
-          "overturned": 15,
+          "continuation-dependent": 7,
+          "overturned": 14,
           "insufficient-evidence": 0
         },
         "fullPeriodsInsideAnniversaryReported": {
           "supported": 1,
-          "continuation-dependent": 9,
-          "overturned": 14,
+          "continuation-dependent": 10,
+          "overturned": 13,
           "insufficient-evidence": 0
         },
         "fullPeriodsInsideAnniversaryLessDisclosedCashCosts": {
           "supported": 0,
-          "continuation-dependent": 9,
-          "overturned": 15,
+          "continuation-dependent": 10,
+          "overturned": 14,
           "insufficient-evidence": 0
         }
       }
@@ -63,6 +65,7 @@
       "conditional": 10,
       "sourceFieldsMissing": 18,
       "otherValuationModel": 0,
+      "accountingPredecessorBridgeNeeded": 0,
       "classificationChanges": [
         "KSS",
         "L",
@@ -101,6 +104,7 @@
       "conditional": 0,
       "sourceFieldsMissing": 0,
       "otherValuationModel": 0,
+      "accountingPredecessorBridgeNeeded": 0,
       "classificationChanges": [],
       "scenarios": {
         "fiscalWindowReported": {
@@ -131,41 +135,44 @@
     },
     "neitherPositive": {
       "comparable": 232,
-      "conditional": 40,
+      "conditional": 39,
       "sourceFieldsMissing": 187,
       "otherValuationModel": 5,
+      "accountingPredecessorBridgeNeeded": 1,
       "classificationChanges": [
         "NUE",
         "OMC",
         "DGX",
         "TMO",
         "RSG",
+        "CHD",
         "CMC",
-        "SON"
+        "SON",
+        "UGI"
       ],
       "scenarios": {
         "fiscalWindowReported": {
-          "supported": 2,
-          "continuation-dependent": 9,
-          "overturned": 29,
+          "supported": 1,
+          "continuation-dependent": 12,
+          "overturned": 26,
           "insufficient-evidence": 0
         },
         "fiscalWindowLessDisclosedCashCosts": {
-          "supported": 1,
-          "continuation-dependent": 8,
-          "overturned": 31,
+          "supported": 0,
+          "continuation-dependent": 10,
+          "overturned": 29,
           "insufficient-evidence": 0
         },
         "fullPeriodsInsideAnniversaryReported": {
-          "supported": 1,
-          "continuation-dependent": 8,
-          "overturned": 31,
+          "supported": 0,
+          "continuation-dependent": 12,
+          "overturned": 27,
           "insufficient-evidence": 0
         },
         "fullPeriodsInsideAnniversaryLessDisclosedCashCosts": {
-          "supported": 1,
-          "continuation-dependent": 4,
-          "overturned": 35,
+          "supported": 0,
+          "continuation-dependent": 6,
+          "overturned": 33,
           "insufficient-evidence": 0
         }
       }
@@ -175,30 +182,17 @@
     "fiscalWindowReported": {
       "v3": {
         "signals": 34,
-        "overturned": 19,
-        "observedRate": 0.5588235294117647
+        "overturned": 18,
+        "observedRate": 0.5294117647058824
       },
       "candidate": {
         "signals": 24,
-        "overturned": 14,
-        "observedRate": 0.5833333333333334
+        "overturned": 13,
+        "observedRate": 0.5416666666666666
       },
       "removedSupported": 2
     },
     "fiscalWindowLessDisclosedCashCosts": {
-      "v3": {
-        "signals": 34,
-        "overturned": 21,
-        "observedRate": 0.6176470588235294
-      },
-      "candidate": {
-        "signals": 24,
-        "overturned": 15,
-        "observedRate": 0.625
-      },
-      "removedSupported": 0
-    },
-    "fullPeriodsInsideAnniversaryReported": {
       "v3": {
         "signals": 34,
         "overturned": 20,
@@ -211,16 +205,29 @@
       },
       "removedSupported": 0
     },
-    "fullPeriodsInsideAnniversaryLessDisclosedCashCosts": {
+    "fullPeriodsInsideAnniversaryReported": {
       "v3": {
         "signals": 34,
-        "overturned": 22,
-        "observedRate": 0.6470588235294118
+        "overturned": 19,
+        "observedRate": 0.5588235294117647
       },
       "candidate": {
         "signals": 24,
-        "overturned": 15,
-        "observedRate": 0.625
+        "overturned": 13,
+        "observedRate": 0.5416666666666666
+      },
+      "removedSupported": 0
+    },
+    "fullPeriodsInsideAnniversaryLessDisclosedCashCosts": {
+      "v3": {
+        "signals": 34,
+        "overturned": 21,
+        "observedRate": 0.6176470588235294
+      },
+      "candidate": {
+        "signals": 24,
+        "overturned": 14,
+        "observedRate": 0.5833333333333334
       },
       "removedSupported": 0
     }
@@ -304,29 +311,58 @@
         "0001104659-26-017410"
       ],
       "hasUnresolvedFinancingLines": false,
+      "shareBasisComparison": {
+        "lastFilingSharesPerEntryShare": 2,
+        "priorUnadjustedScenarios": {
+          "fiscalWindowReported": {
+            "periodStart": "2015-01-01",
+            "periodEnd": "2025-12-31",
+            "explicitCashPresentValue": 6.0819,
+            "conditionalOutcome": "overturned"
+          },
+          "fiscalWindowLessDisclosedCashCosts": {
+            "periodStart": "2015-01-01",
+            "periodEnd": "2025-12-31",
+            "explicitCashPresentValue": -12.433,
+            "conditionalOutcome": "overturned"
+          },
+          "fullPeriodsInsideAnniversaryReported": {
+            "periodStart": "2016-01-01",
+            "periodEnd": "2024-12-31",
+            "explicitCashPresentValue": 2.3837,
+            "conditionalOutcome": "overturned"
+          },
+          "fullPeriodsInsideAnniversaryLessDisclosedCashCosts": {
+            "periodStart": "2016-01-01",
+            "periodEnd": "2024-12-31",
+            "explicitCashPresentValue": -15.7622,
+            "conditionalOutcome": "overturned"
+          }
+        }
+      },
       "scenarios": {
         "fiscalWindowReported": {
           "periodStart": "2015-01-01",
           "periodEnd": "2025-12-31",
-          "explicitCashPresentValue": 6.0819,
+          "explicitCashPresentValue": 11.6751,
           "conditionalOutcome": "overturned"
         },
         "fiscalWindowLessDisclosedCashCosts": {
           "periodStart": "2015-01-01",
           "periodEnd": "2025-12-31",
-          "explicitCashPresentValue": -12.433,
+          "explicitCashPresentValue": -7.2626,
           "conditionalOutcome": "overturned"
         },
         "fullPeriodsInsideAnniversaryReported": {
           "periodStart": "2016-01-01",
           "periodEnd": "2024-12-31",
-          "explicitCashPresentValue": 2.3837,
+          "explicitCashPresentValue": 6.9535,
           "conditionalOutcome": "overturned"
         },
         "fullPeriodsInsideAnniversaryLessDisclosedCashCosts": {
           "periodStart": "2016-01-01",
           "periodEnd": "2024-12-31",
-          "explicitCashPresentValue": -15.7622,
+          "explicitCashPresentValue": -11.4086,
           "conditionalOutcome": "overturned"
         }
       }
@@ -1407,30 +1443,59 @@
         "0001104659-26-014997"
       ],
       "hasUnresolvedFinancingLines": false,
+      "shareBasisComparison": {
+        "lastFilingSharesPerEntryShare": 0.02,
+        "priorUnadjustedScenarios": {
+          "fiscalWindowReported": {
+            "periodStart": "2015-01-01",
+            "periodEnd": "2025-12-31",
+            "explicitCashPresentValue": 36.3949,
+            "conditionalOutcome": "supported"
+          },
+          "fiscalWindowLessDisclosedCashCosts": {
+            "periodStart": "2015-01-01",
+            "periodEnd": "2025-12-31",
+            "explicitCashPresentValue": 36.0859,
+            "conditionalOutcome": "supported"
+          },
+          "fullPeriodsInsideAnniversaryReported": {
+            "periodStart": "2016-01-01",
+            "periodEnd": "2024-12-31",
+            "explicitCashPresentValue": 37.0358,
+            "conditionalOutcome": "supported"
+          },
+          "fullPeriodsInsideAnniversaryLessDisclosedCashCosts": {
+            "periodStart": "2016-01-01",
+            "periodEnd": "2024-12-31",
+            "explicitCashPresentValue": 36.9441,
+            "conditionalOutcome": "supported"
+          }
+        }
+      },
       "scenarios": {
         "fiscalWindowReported": {
           "periodStart": "2015-01-01",
           "periodEnd": "2025-12-31",
-          "explicitCashPresentValue": 36.3949,
-          "conditionalOutcome": "supported"
+          "explicitCashPresentValue": -0.0774,
+          "conditionalOutcome": "overturned"
         },
         "fiscalWindowLessDisclosedCashCosts": {
           "periodStart": "2015-01-01",
           "periodEnd": "2025-12-31",
-          "explicitCashPresentValue": 36.0859,
-          "conditionalOutcome": "supported"
+          "explicitCashPresentValue": -0.3864,
+          "conditionalOutcome": "overturned"
         },
         "fullPeriodsInsideAnniversaryReported": {
           "periodStart": "2016-01-01",
           "periodEnd": "2024-12-31",
-          "explicitCashPresentValue": 37.0358,
-          "conditionalOutcome": "supported"
+          "explicitCashPresentValue": -0.0366,
+          "conditionalOutcome": "overturned"
         },
         "fullPeriodsInsideAnniversaryLessDisclosedCashCosts": {
           "periodStart": "2016-01-01",
           "periodEnd": "2024-12-31",
-          "explicitCashPresentValue": 36.9441,
-          "conditionalOutcome": "supported"
+          "explicitCashPresentValue": -0.1282,
+          "conditionalOutcome": "overturned"
         }
       }
     },
@@ -1473,30 +1538,59 @@
         "0001324404-26-000007"
       ],
       "hasUnresolvedFinancingLines": false,
+      "shareBasisComparison": {
+        "lastFilingSharesPerEntryShare": 5,
+        "priorUnadjustedScenarios": {
+          "fiscalWindowReported": {
+            "periodStart": "2015-01-01",
+            "periodEnd": "2025-12-31",
+            "explicitCashPresentValue": 29.2001,
+            "conditionalOutcome": "overturned"
+          },
+          "fiscalWindowLessDisclosedCashCosts": {
+            "periodStart": "2015-01-01",
+            "periodEnd": "2025-12-31",
+            "explicitCashPresentValue": 24.4893,
+            "conditionalOutcome": "overturned"
+          },
+          "fullPeriodsInsideAnniversaryReported": {
+            "periodStart": "2016-01-01",
+            "periodEnd": "2024-12-31",
+            "explicitCashPresentValue": 29.3661,
+            "conditionalOutcome": "overturned"
+          },
+          "fullPeriodsInsideAnniversaryLessDisclosedCashCosts": {
+            "periodStart": "2016-01-01",
+            "periodEnd": "2024-12-31",
+            "explicitCashPresentValue": 26.4841,
+            "conditionalOutcome": "overturned"
+          }
+        }
+      },
       "scenarios": {
         "fiscalWindowReported": {
           "periodStart": "2015-01-01",
           "periodEnd": "2025-12-31",
-          "explicitCashPresentValue": 29.2001,
-          "conditionalOutcome": "overturned"
+          "explicitCashPresentValue": 146.0005,
+          "conditionalOutcome": "continuation-dependent"
         },
         "fiscalWindowLessDisclosedCashCosts": {
           "periodStart": "2015-01-01",
           "periodEnd": "2025-12-31",
-          "explicitCashPresentValue": 24.4893,
-          "conditionalOutcome": "overturned"
+          "explicitCashPresentValue": 122.4463,
+          "conditionalOutcome": "continuation-dependent"
         },
         "fullPeriodsInsideAnniversaryReported": {
           "periodStart": "2016-01-01",
           "periodEnd": "2024-12-31",
-          "explicitCashPresentValue": 29.3661,
-          "conditionalOutcome": "overturned"
+          "explicitCashPresentValue": 146.8304,
+          "conditionalOutcome": "continuation-dependent"
         },
         "fullPeriodsInsideAnniversaryLessDisclosedCashCosts": {
           "periodStart": "2016-01-01",
           "periodEnd": "2024-12-31",
-          "explicitCashPresentValue": 26.4841,
-          "conditionalOutcome": "overturned"
+          "explicitCashPresentValue": 132.4204,
+          "conditionalOutcome": "continuation-dependent"
         }
       }
     },
@@ -2105,30 +2199,59 @@
         "0001065280-26-000034"
       ],
       "hasUnresolvedFinancingLines": false,
+      "shareBasisComparison": {
+        "lastFilingSharesPerEntryShare": 70,
+        "priorUnadjustedScenarios": {
+          "fiscalWindowReported": {
+            "periodStart": "2015-01-01",
+            "periodEnd": "2025-12-31",
+            "explicitCashPresentValue": 0.794,
+            "conditionalOutcome": "overturned"
+          },
+          "fiscalWindowLessDisclosedCashCosts": {
+            "periodStart": "2015-01-01",
+            "periodEnd": "2025-12-31",
+            "explicitCashPresentValue": -0.9541,
+            "conditionalOutcome": "overturned"
+          },
+          "fullPeriodsInsideAnniversaryReported": {
+            "periodStart": "2016-01-01",
+            "periodEnd": "2024-12-31",
+            "explicitCashPresentValue": 1.5151,
+            "conditionalOutcome": "overturned"
+          },
+          "fullPeriodsInsideAnniversaryLessDisclosedCashCosts": {
+            "periodStart": "2016-01-01",
+            "periodEnd": "2024-12-31",
+            "explicitCashPresentValue": -0.2276,
+            "conditionalOutcome": "overturned"
+          }
+        }
+      },
       "scenarios": {
         "fiscalWindowReported": {
           "periodStart": "2015-01-01",
           "periodEnd": "2025-12-31",
-          "explicitCashPresentValue": 0.794,
-          "conditionalOutcome": "overturned"
+          "explicitCashPresentValue": 55.5183,
+          "conditionalOutcome": "continuation-dependent"
         },
         "fiscalWindowLessDisclosedCashCosts": {
           "periodStart": "2015-01-01",
           "periodEnd": "2025-12-31",
-          "explicitCashPresentValue": -0.9541,
-          "conditionalOutcome": "overturned"
+          "explicitCashPresentValue": 42.9473,
+          "conditionalOutcome": "continuation-dependent"
         },
         "fullPeriodsInsideAnniversaryReported": {
           "periodStart": "2016-01-01",
           "periodEnd": "2024-12-31",
-          "explicitCashPresentValue": 1.5151,
-          "conditionalOutcome": "overturned"
+          "explicitCashPresentValue": 10.6059,
+          "conditionalOutcome": "continuation-dependent"
         },
         "fullPeriodsInsideAnniversaryLessDisclosedCashCosts": {
           "periodStart": "2016-01-01",
           "periodEnd": "2024-12-31",
-          "explicitCashPresentValue": -0.2276,
-          "conditionalOutcome": "overturned"
+          "explicitCashPresentValue": -1.5934,
+          "conditionalOutcome": "continuation-dependent"
         }
       }
     },
@@ -2763,46 +2886,13 @@
       "model": "owner",
       "v3": 70.01,
       "candidate": 59.04,
-      "status": "conditional-cash-only",
-      "inputAccessions": [
-        "0001418135-16-000050",
-        "0001418135-17-000010",
-        "0001418135-18-000006",
-        "0001418135-19-000007",
-        "0001418135-20-000007",
-        "0001418135-21-000005",
-        "0001418135-22-000005",
-        "0001418135-23-000003",
-        "0001418135-24-000007",
-        "0001418135-25-000013",
-        "0001418135-26-000016"
-      ],
-      "hasUnresolvedFinancingLines": false,
-      "scenarios": {
-        "fiscalWindowReported": {
-          "periodStart": "2015-01-01",
-          "periodEnd": "2025-12-31",
-          "explicitCashPresentValue": 15.7822,
-          "conditionalOutcome": "overturned"
-        },
-        "fiscalWindowLessDisclosedCashCosts": {
-          "periodStart": "2015-01-01",
-          "periodEnd": "2025-12-31",
-          "explicitCashPresentValue": 14.9849,
-          "conditionalOutcome": "overturned"
-        },
-        "fullPeriodsInsideAnniversaryReported": {
-          "periodStart": "2016-01-01",
-          "periodEnd": "2024-12-31",
-          "explicitCashPresentValue": 12.1249,
-          "conditionalOutcome": "overturned"
-        },
-        "fullPeriodsInsideAnniversaryLessDisclosedCashCosts": {
-          "periodStart": "2016-01-01",
-          "periodEnd": "2024-12-31",
-          "explicitCashPresentValue": 11.4833,
-          "conditionalOutcome": "overturned"
-        }
+      "status": "accounting-predecessor-bridge-needed",
+      "predecessorChange": {
+        "cik": 1418135,
+        "ticker": "DPS",
+        "effectiveAt": "2018-07-09",
+        "firstFiling": "0001418135-19-000007",
+        "source": "https://www.sec.gov/Archives/edgar/data/1418135/000141813519000007/kdp-10kx12312018.htm"
       }
     },
     {
@@ -5444,29 +5534,58 @@
         "0000950170-24-015810"
       ],
       "hasUnresolvedFinancingLines": false,
+      "shareBasisComparison": {
+        "lastFilingSharesPerEntryShare": 2,
+        "priorUnadjustedScenarios": {
+          "fiscalWindowReported": {
+            "periodStart": "2013-01-01",
+            "periodEnd": "2023-12-31",
+            "explicitCashPresentValue": 20.6845,
+            "conditionalOutcome": "overturned"
+          },
+          "fiscalWindowLessDisclosedCashCosts": {
+            "periodStart": "2013-01-01",
+            "periodEnd": "2023-12-31",
+            "explicitCashPresentValue": 10.9961,
+            "conditionalOutcome": "overturned"
+          },
+          "fullPeriodsInsideAnniversaryReported": {
+            "periodStart": "2014-01-01",
+            "periodEnd": "2022-12-31",
+            "explicitCashPresentValue": 16.8959,
+            "conditionalOutcome": "overturned"
+          },
+          "fullPeriodsInsideAnniversaryLessDisclosedCashCosts": {
+            "periodStart": "2014-01-01",
+            "periodEnd": "2022-12-31",
+            "explicitCashPresentValue": 7.2075,
+            "conditionalOutcome": "overturned"
+          }
+        }
+      },
       "scenarios": {
         "fiscalWindowReported": {
           "periodStart": "2013-01-01",
           "periodEnd": "2023-12-31",
-          "explicitCashPresentValue": 20.6845,
-          "conditionalOutcome": "overturned"
+          "explicitCashPresentValue": 32.7036,
+          "conditionalOutcome": "continuation-dependent"
         },
         "fiscalWindowLessDisclosedCashCosts": {
           "periodStart": "2013-01-01",
           "periodEnd": "2023-12-31",
-          "explicitCashPresentValue": 10.9961,
+          "explicitCashPresentValue": 15.0896,
           "conditionalOutcome": "overturned"
         },
         "fullPeriodsInsideAnniversaryReported": {
           "periodStart": "2014-01-01",
           "periodEnd": "2022-12-31",
-          "explicitCashPresentValue": 16.8959,
-          "conditionalOutcome": "overturned"
+          "explicitCashPresentValue": 27.7505,
+          "conditionalOutcome": "continuation-dependent"
         },
         "fullPeriodsInsideAnniversaryLessDisclosedCashCosts": {
           "periodStart": "2014-01-01",
           "periodEnd": "2022-12-31",
-          "explicitCashPresentValue": 7.2075,
+          "explicitCashPresentValue": 10.1365,
           "conditionalOutcome": "overturned"
         }
       }
@@ -5681,30 +5800,59 @@
         "0000900075-23-000034"
       ],
       "hasUnresolvedFinancingLines": false,
+      "shareBasisComparison": {
+        "lastFilingSharesPerEntryShare": 8,
+        "priorUnadjustedScenarios": {
+          "fiscalWindowReported": {
+            "periodStart": "2012-08-01",
+            "periodEnd": "2023-07-31",
+            "explicitCashPresentValue": 9.2828,
+            "conditionalOutcome": "overturned"
+          },
+          "fiscalWindowLessDisclosedCashCosts": {
+            "periodStart": "2012-08-01",
+            "periodEnd": "2023-07-31",
+            "explicitCashPresentValue": 7.4347,
+            "conditionalOutcome": "overturned"
+          },
+          "fullPeriodsInsideAnniversaryReported": {
+            "periodStart": "2013-08-01",
+            "periodEnd": "2022-07-31",
+            "explicitCashPresentValue": 8.693,
+            "conditionalOutcome": "overturned"
+          },
+          "fullPeriodsInsideAnniversaryLessDisclosedCashCosts": {
+            "periodStart": "2013-08-01",
+            "periodEnd": "2022-07-31",
+            "explicitCashPresentValue": 7.1666,
+            "conditionalOutcome": "overturned"
+          }
+        }
+      },
       "scenarios": {
         "fiscalWindowReported": {
           "periodStart": "2012-08-01",
           "periodEnd": "2023-07-31",
-          "explicitCashPresentValue": 9.2828,
-          "conditionalOutcome": "overturned"
+          "explicitCashPresentValue": 16.8577,
+          "conditionalOutcome": "continuation-dependent"
         },
         "fiscalWindowLessDisclosedCashCosts": {
           "periodStart": "2012-08-01",
           "periodEnd": "2023-07-31",
-          "explicitCashPresentValue": 7.4347,
-          "conditionalOutcome": "overturned"
+          "explicitCashPresentValue": 13.5691,
+          "conditionalOutcome": "continuation-dependent"
         },
         "fullPeriodsInsideAnniversaryReported": {
           "periodStart": "2013-08-01",
           "periodEnd": "2022-07-31",
-          "explicitCashPresentValue": 8.693,
-          "conditionalOutcome": "overturned"
+          "explicitCashPresentValue": 13.9801,
+          "conditionalOutcome": "continuation-dependent"
         },
         "fullPeriodsInsideAnniversaryLessDisclosedCashCosts": {
           "periodStart": "2013-08-01",
           "periodEnd": "2022-07-31",
-          "explicitCashPresentValue": 7.1666,
-          "conditionalOutcome": "overturned"
+          "explicitCashPresentValue": 11.0259,
+          "conditionalOutcome": "continuation-dependent"
         }
       }
     },
@@ -7033,29 +7181,58 @@
         "0000884614-23-000104"
       ],
       "hasUnresolvedFinancingLines": false,
+      "shareBasisComparison": {
+        "lastFilingSharesPerEntryShare": 1.5,
+        "priorUnadjustedScenarios": {
+          "fiscalWindowReported": {
+            "periodStart": "2012-09-30",
+            "periodEnd": "2023-09-30",
+            "explicitCashPresentValue": 15.8778,
+            "conditionalOutcome": "overturned"
+          },
+          "fiscalWindowLessDisclosedCashCosts": {
+            "periodStart": "2012-09-30",
+            "periodEnd": "2023-09-30",
+            "explicitCashPresentValue": 6.6179,
+            "conditionalOutcome": "overturned"
+          },
+          "fullPeriodsInsideAnniversaryReported": {
+            "periodStart": "2013-10-01",
+            "periodEnd": "2022-09-30",
+            "explicitCashPresentValue": 13.9227,
+            "conditionalOutcome": "overturned"
+          },
+          "fullPeriodsInsideAnniversaryLessDisclosedCashCosts": {
+            "periodStart": "2013-10-01",
+            "periodEnd": "2022-09-30",
+            "explicitCashPresentValue": 5.1098,
+            "conditionalOutcome": "overturned"
+          }
+        }
+      },
       "scenarios": {
         "fiscalWindowReported": {
           "periodStart": "2012-09-30",
           "periodEnd": "2023-09-30",
-          "explicitCashPresentValue": 15.8778,
+          "explicitCashPresentValue": 22.9539,
           "conditionalOutcome": "overturned"
         },
         "fiscalWindowLessDisclosedCashCosts": {
           "periodStart": "2012-09-30",
           "periodEnd": "2023-09-30",
-          "explicitCashPresentValue": 6.6179,
+          "explicitCashPresentValue": 9.2797,
           "conditionalOutcome": "overturned"
         },
         "fullPeriodsInsideAnniversaryReported": {
           "periodStart": "2013-10-01",
           "periodEnd": "2022-09-30",
-          "explicitCashPresentValue": 13.9227,
-          "conditionalOutcome": "overturned"
+          "explicitCashPresentValue": 20.884,
+          "conditionalOutcome": "continuation-dependent"
         },
         "fullPeriodsInsideAnniversaryLessDisclosedCashCosts": {
           "periodStart": "2013-10-01",
           "periodEnd": "2022-09-30",
-          "explicitCashPresentValue": 5.1098,
+          "explicitCashPresentValue": 7.6647,
           "conditionalOutcome": "overturned"
         }
       }
