@@ -25,7 +25,7 @@ export function traceEntryClaim ({ cik, entryAt, through, discountRatePct, event
     assert.ok(day > origin && day >= previousDay && !eventIds.has(event.id) && typeof event.id === 'string' && event.id.length > 0)
     assert.ok(Number.isSafeInteger(event.cik) && event.cik > 0)
     assert.match(event.source, /^https:\/\/www\.sec\.gov\/Archives\/edgar\/data\//i)
-    assert.ok(['exchange', 'spin-off', 'distribution'].includes(event.kind))
+    assert.ok(['exchange', 'spin-off', 'distribution', 'extinguishment'].includes(event.kind))
     assert.ok(Array.isArray(event.terms) && event.terms.length && new Set(event.terms.map(({ id }) => id)).size === event.terms.length)
     const cashAt = event.cashAt ?? event.effectiveAt
     assert.ok(isoDay(cashAt) >= day)
@@ -38,8 +38,13 @@ export function traceEntryClaim ({ cik, entryAt, through, discountRatePct, event
     eventIds.add(event.id)
     for (const { id, cashUSD, successors } of event.terms) {
       assert.ok(typeof id === 'string' && id.length && nonnegative(cashUSD) && Array.isArray(successors))
-      assert.ok(event.kind === 'exchange' ? (positive(cashUSD) || successors.length) : event.kind === 'spin-off' ?
-        cashUSD === 0 && successors.length : positive(cashUSD) && !successors.length)
+      const valid = {
+        exchange: positive(cashUSD) || successors.length > 0,
+        'spin-off': cashUSD === 0 && successors.length > 0,
+        distribution: positive(cashUSD) && successors.length === 0,
+        extinguishment: cashUSD === 0 && successors.length === 0,
+      }
+      assert.ok(valid[event.kind])
       assert.equal(new Set(successors.map(({ cik }) => cik)).size, successors.length)
       for (const item of successors) {
         assert.ok(Number.isSafeInteger(item.cik) && item.cik > 0 && item.cik !== event.cik && positive(item.shares))
@@ -52,7 +57,7 @@ export function traceEntryClaim ({ cik, entryAt, through, discountRatePct, event
       if (quantity == null) return [path]
       return event.terms.map((term) => {
         const shares = new Map(path.shares)
-        if (event.kind === 'exchange') shares.delete(event.cik)
+        if (event.kind === 'exchange' || event.kind === 'extinguishment') shares.delete(event.cik)
         for (const successor of term.successors) {
           const updated = (shares.get(successor.cik) ?? 0) + quantity * successor.shares
           assert.ok(positive(updated))

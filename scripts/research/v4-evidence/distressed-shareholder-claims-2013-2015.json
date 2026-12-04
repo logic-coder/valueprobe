@@ -1,0 +1,215 @@
+{
+  "schemaVersion": 1,
+  "role": "reviewed-distressed-shareholder-claims-separate-from-operating-cash-validation",
+  "inputSha256": {
+    "select-sector-expanded-entry-replay-2015": "c3e246ae56fbfa0f2f4ae487d0cdabc0b556ea9baaaffc2470211199082245eb",
+    "select-sector-supplemental-entry-replay-2015": "570f713bcf5b02135b1a5638129fe373dc9f8f4622d74ac3588f02d7676fe625",
+    "midcap-400-entry-replay-2013": "4ccc5b7034d7191c6eee143d689ed64a20d3bb248a01d4c370bca1332f203622"
+  },
+  "scoredIssuers": 0,
+  "cases": [
+    {
+      "cik": 1037676,
+      "ticker": "ACI",
+      "decisionAt": "2013-01-30",
+      "anniversary": "2023-01-30",
+      "priceUSD": 7.03,
+      "v3": 10.98,
+      "candidate": 9.37,
+      "signals": {
+        "v3": true,
+        "v3ContinuationCap2": true
+      },
+      "discountRatePct": 10,
+      "status": "common-stock-extinguished-before-anniversary",
+      "archPlan": {
+        "id": "arch-plan-class-1g",
+        "cik": 1037676,
+        "effectiveAt": "2016-10-05",
+        "source": "https://www.sec.gov/Archives/edgar/data/1037676/000110465916144709/a16-18078_2ex2d1.htm",
+        "kind": "extinguishment",
+        "terms": [
+          {
+            "id": "none",
+            "cashUSD": 0,
+            "successors": []
+          }
+        ]
+      },
+      "closingSource": "https://www.sec.gov/Archives/edgar/data/1037676/000110465916149399/a16-19353_38k.htm",
+      "reverseSplitSource": "https://www.sec.gov/Archives/edgar/data/1037676/000110465915055585/a15-16252_18k.htm",
+      "archAnnual": [
+        {
+          "fiscalYear": 2013,
+          "amountUSD": 0.12,
+          "sharesPerEntryShare": 1,
+          "source": "https://www.sec.gov/Archives/edgar/data/1037676/000104746914001604/a2218540z10-k.htm"
+        },
+        {
+          "fiscalYear": 2014,
+          "amountUSD": 0.1,
+          "sharesPerEntryShare": 0.1,
+          "source": "https://www.sec.gov/Archives/edgar/data/1037676/000110465916105176/a15-23239_210k.htm"
+        },
+        {
+          "fiscalYear": 2015,
+          "amountUSD": 0,
+          "sharesPerEntryShare": 0.1,
+          "source": "https://www.sec.gov/Archives/edgar/data/1037676/000110465916105176/a15-23239_210k.htm"
+        }
+      ],
+      "roundLotGrossCashPerEntryShareUpperUSD": 0.13,
+      "coveredByThisCashUpper": false,
+      "basis": "Continuous holder in multiples of ten original shares. Annual dividends include all of the entry fiscal year as an upper limit. No fractional cash or stock sales.",
+      "archEvents": {
+        "choices": {},
+        "sharesAfterReviewedEvents": [],
+        "cashEvents": [],
+        "outstandingCashEntitlements": [],
+        "cashEntitlementsPresentValueUSD": 0
+      }
+    },
+    {
+      "cik": 945764,
+      "ticker": "DNR",
+      "decisionAt": "2015-03-03",
+      "anniversary": "2025-03-03",
+      "priceUSD": 8.58,
+      "v3": 13.09,
+      "candidate": 13.09,
+      "signals": {
+        "v3": true,
+        "v3ContinuationCap2": true
+      },
+      "discountRatePct": 10,
+      "status": "exercise-dependent-successor-claim",
+      "seriesB": {
+        "source": "https://www.sec.gov/Archives/edgar/data/945764/000094576420000137/den-20200918x8kemergen.htm",
+        "effectiveAt": "2020-09-18",
+        "warrantsPerCancelledCommon": 0.00259485,
+        "strikeUSD": 35.41,
+        "expiresAt": "2023-09-18",
+        "expirySource": "https://www.sec.gov/Archives/edgar/data/945764/000094576423000167/den-20230930.htm",
+        "strikeSource": "https://www.sec.gov/Archives/edgar/data/945764/000119312523247519/d537588ddefm14a.htm"
+      },
+      "exxon": {
+        "effectiveAt": "2023-11-02",
+        "sharesPerNewDenburyCommon": 0.84,
+        "source": "https://www.sec.gov/Archives/edgar/data/945764/000094576423000140/den-20231102.htm"
+      },
+      "cashlessExample": {
+        "warrants": 1041,
+        "newShares": 628,
+        "source": "https://www.sec.gov/Archives/edgar/data/945764/000094576423000116/xslF345X05/wf-form4_169291181035931.xml"
+      },
+      "grossExxonSharesPerCancelledCommonIfExercisedBeforeExpiry": 0.002179674,
+      "exerciseCashPerCancelledCommonUSD": 0.09188363849999999,
+      "exxonSharesPerCancelledCommonAtObservedCashlessFraction": 0.0013149234121037463,
+      "warrantsRemainingIfUnexercisedAtAnniversary": 0
+    },
+    {
+      "cik": 949039,
+      "ticker": "DO",
+      "decisionAt": "2015-03-03",
+      "anniversary": "2025-03-03",
+      "priceUSD": 30.33,
+      "v3": 64.56,
+      "candidate": 55.08,
+      "signals": {
+        "v3": true,
+        "v3ContinuationCap2": true
+      },
+      "discountRatePct": 10,
+      "status": "exercise-dependent-successor-claim",
+      "emergenceWarrants": {
+        "effectiveAt": "2021-04-23",
+        "aggregate": 7526894,
+        "initialStrikeUSD": 29.22,
+        "source": "https://www.sec.gov/Archives/edgar/data/949039/000119312521196262/d180977ds1.htm",
+        "strikeSource": "https://www.sec.gov/Archives/edgar/data/949039/000095017024022282/do-20231231.htm"
+      },
+      "noble": {
+        "effectiveAt": "2024-09-04",
+        "cashPerNewDiamondCommonUSD": 5.65,
+        "nobleSharesPerNewDiamondCommon": 0.2316,
+        "lastExerciseAt": "2024-12-03",
+        "source": "https://www.sec.gov/Archives/edgar/data/949039/000119312524212705/d886651dex101.htm",
+        "expirySource": "https://www.sec.gov/Archives/edgar/data/1895262/000162828025006184/ne-20241231.htm"
+      },
+      "nobleSharePriceToCoverInitialStrikeUSD": 101.77029360967185,
+      "warrantsRemainingIfUnexercisedAtAnniversary": 0
+    },
+    {
+      "cik": 1100962,
+      "ticker": "ENDP",
+      "decisionAt": "2013-01-30",
+      "anniversary": "2023-01-30",
+      "priceUSD": 31.66,
+      "v3": 41.15,
+      "candidate": 35.1,
+      "signals": {
+        "v3": true,
+        "v3ContinuationCap2": true
+      },
+      "discountRatePct": 10,
+      "status": "common-stock-extinguished-after-anniversary",
+      "endoExchange": {
+        "id": "endo-holding-reorganization",
+        "kind": "exchange",
+        "cik": 1100962,
+        "effectiveAt": "2014-02-28",
+        "source": "https://www.sec.gov/Archives/edgar/data/1593034/000159303414000034/R11.htm",
+        "terms": [
+          {
+            "id": "ordinary",
+            "cashUSD": 0,
+            "successors": [
+              {
+                "cik": 1593034,
+                "ticker": "ENDP",
+                "shares": 1
+              }
+            ]
+          }
+        ]
+      },
+      "endoCancellation": {
+        "id": "endo-plan",
+        "cik": 1593034,
+        "effectiveAt": "2024-04-23",
+        "source": "https://www.sec.gov/Archives/edgar/data/2008861/000200886125000007/ndoi-20241231.htm",
+        "kind": "extinguishment",
+        "terms": [
+          {
+            "id": "none",
+            "cashUSD": 0,
+            "successors": []
+          }
+        ]
+      },
+      "endoStates": [
+        {
+          "through": "2023-01-30",
+          "choices": {},
+          "sharesAfterReviewedEvents": [
+            {
+              "cik": 1593034,
+              "shares": 1
+            }
+          ],
+          "cashEvents": [],
+          "outstandingCashEntitlements": [],
+          "cashEntitlementsPresentValueUSD": 0
+        },
+        {
+          "through": "2024-04-23",
+          "choices": {},
+          "sharesAfterReviewedEvents": [],
+          "cashEvents": [],
+          "outstandingCashEntitlements": [],
+          "cashEntitlementsPresentValueUSD": 0
+        }
+      ]
+    }
+  ]
+}
