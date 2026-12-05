@@ -11,6 +11,7 @@ from pathlib import Path
 
 import duckdb
 
+from v4_russell_identity import russell_identity_sources
 from v4_sec_archive import EVIDENCE, REVISION, archived_shards, entry_filing_digest, file_hash, read_json
 
 
@@ -56,6 +57,7 @@ def main():
     cohort = parser.add_mutually_exclusive_group()
     cohort.add_argument("--supplemental", action="store_true")
     cohort.add_argument("--midcap", action="store_true")
+    cohort.add_argument("--russell", action="store_true")
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args()
     if (args.data_dir / "revision.txt").read_text(encoding="utf-8").strip() != REVISION:
@@ -66,16 +68,30 @@ def main():
                             "select-sector-supplemental-covers-2015.json" if args.supplemental else "select-sector-fsds-annual-map-2015.json")
     identities = EVIDENCE / ("midcap-400-asof-issuer-leads-2013.json" if args.midcap else
                              "select-sector-fsds-supplemental-identities-2015.json" if args.supplemental else "select-sector-fsds-intake-2015.json")
+    if args.russell:
+        registration = EVIDENCE.parent / "v4-release-roster-registration-2015.json"
+        inventory = EVIDENCE.parent / read_json(registration)["rosterFile"]
+        identities = EVIDENCE / "spdr-russell-1000-identity-leads-2015.json"
     timing = EVIDENCE / "select-sector-precise-filing-dates-2015.json.gz"
     originals = {cik: EVIDENCE.parent / "v4-source-facts" / f"{cik}.json.gz" for cik in CONTROLS}
-    decision_at = read_json(registration)["universe"]["decisionAt"]
+    specification = read_json(registration)
+    decision_at = specification["decisionAt"] if args.russell else specification["universe"]["decisionAt"]
     annual = read_json(inventory)
     intake = read_json(identities)
     precise = read_json(timing)
-    if any(bundle["decisionAt"] != decision_at for bundle in (annual, intake)) or (not args.midcap and precise["decisionAt"] != decision_at):
+    if (any(bundle["decisionAt"] != decision_at for bundle in (annual, intake))
+            or (not (args.midcap or args.russell) and precise["decisionAt"] != decision_at)):
         raise ValueError("Source inventories disagree on the cutoff")
     from_listings = args.supplemental or args.midcap
-    if from_listings:
+    if args.russell:
+        prior, prior_hashes = russell_identity_sources(EVIDENCE.parent)
+        selected = [(line, ciks[0]) for line, status, ciks, _, _, _ in intake["rows"] if status == "primary-symbol-and-class-lead"]
+        ciks = sorted(cik for _, cik in selected)
+        if (intake["registrationSha256"] != file_hash(registration) or specification["rosterSha256"] != file_hash(inventory)
+                or intake["priorSourceSha256"] != prior_hashes or prior.intersection(ciks) or len(ciks) != len(set(ciks))):
+            raise ValueError("Russell facts require the independent, frozen identity leads")
+        names = {cik: annual["rows"][line - 1][0] for line, cik in selected}
+    elif from_listings:
         if annual["inputSha256"]["entryFilingIndex"] != entry_filing_digest(precise):
             raise ValueError("Historical covers require the pinned entry filing index")
         if args.midcap and (annual["inputSha256"].get(registration.name) != file_hash(registration) or
@@ -89,15 +105,16 @@ def main():
         ciks = sorted(issuer["cik"] for issuer in annual["issuers"] if not (issuer["priorResearch"] or issuer["relatedToPriorIssuer"]))
     if set(CONTROLS).intersection(ciks):
         raise ValueError("An archive control entered the independent group")
-    names = {entry["cik"]: entry["filedName"] for row in intake["rows"] for entry in row["matches"]
-             if not from_listings or row["status"] == "pending-security-and-succession-verification"}
+    if not args.russell:
+        names = {entry["cik"]: entry["filedName"] for row in intake["rows"] for entry in row["matches"]
+                 if not from_listings or row["status"] == "pending-security-and-succession-verification"}
     names.update({cik: read_json(source)["entityName"] for cik, source in originals.items()})
     packs = {cik: {"cik": cik, "entityName": names[cik], "facts": {}} for cik in [*ciks, *CONTROLS]}
     facts_paths, facts_hashes = archived_shards(args.data_dir, "companyfacts", "sec/companyfacts/facts", 420)
     submissions_paths, submissions_hashes = archived_shards(args.data_dir, "submissions", "sec/submissions/filings", 92)
     if precise["submissionsShardSha256"] != submissions_hashes:
         raise ValueError("Submissions changed after filing-date reconciliation")
-    if from_listings:
+    if from_listings or args.russell:
         pinned_facts = read_json(EVIDENCE / "select-sector-companyfacts-asof-2015.json.gz")
         if facts_hashes != pinned_facts["companyFactsShardSha256"]:
             raise ValueError("Supplemental facts must use the same pinned archive as the original cohort")
@@ -158,6 +175,8 @@ def main():
     output = (args.data_dir / "midcap-400-companyfacts-asof-2013.json.gz" if args.midcap else
               args.data_dir / "select-sector-supplemental-companyfacts-asof-2015.json.gz" if args.supplemental else
               EVIDENCE / "select-sector-companyfacts-asof-2015.json.gz")
+    if args.russell:
+        output = args.data_dir / "spdr-russell-1000-companyfacts-asof-2015.json.gz"
     if args.check:
         if gzip.decompress(output.read_bytes()) != content:
             raise ValueError("Company Facts intake differs from the archived output")
