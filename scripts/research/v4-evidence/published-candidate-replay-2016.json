@@ -3,6 +3,7 @@
   "candidate": "cash-upside-only",
   "policySha256": "3ce2641df87eae71f569085a6f937a1d9e1f410df41ff64553574b480125c97a",
   "diagnosticPanelSha256": "9428df5091b269fe2bd57ba0edc99c4e70435552ab0d40add9027718d2d822c3",
+  "claimEvidenceSha256": "10feaf9c9c731f0f6f84d8c99830e13d81ac698a8c249a046923ab623e048591",
   "assessment": {
     "passed": false,
     "supportedOpportunities": 2,
@@ -22,7 +23,7 @@
       {
         "gate": "economicMargin",
         "passed": true,
-        "observed": 0.04760000000000009,
+        "observed": 0.1904,
         "minimum": 0.02
       },
       {
@@ -46,7 +47,7 @@
       {
         "gate": "minimumPaired",
         "passed": false,
-        "observed": 5,
+        "observed": 6,
         "minimum": 20
       },
       {
@@ -72,19 +73,19 @@
           {
             "industry": "Technology",
             "candidateResolvedSignals": 1,
-            "primaryRateRegression": 0
+            "primaryRateRegression": -0.5
           }
         ],
         "leaveOneSectorOut": [
           {
             "excludedSector": "ConsumerStaples",
             "candidateResolvedSignals": 3,
-            "primaryRateRegression": 0.0667
+            "primaryRateRegression": -0.1333
           },
           {
             "excludedSector": "Industrials",
             "candidateResolvedSignals": 1,
-            "primaryRateRegression": -0.5
+            "primaryRateRegression": -0.75
           },
           {
             "excludedSector": "Technology",
@@ -103,14 +104,14 @@
       "outputRate": 0.9722,
       "comparisonCount": 33,
       "comparisonRate": 0.9167,
-      "outcomeResolvedCount": 17,
-      "outcomeResolutionRate": 0.4722,
+      "outcomeResolvedCount": 18,
+      "outcomeResolutionRate": 0.5,
       "refusalCount": 1,
       "refusalRate": 0.0278,
       "quotePresentCount": 35,
       "quoteMissingCount": 1,
-      "resolvedCount": 16,
-      "unresolvedCount": 18,
+      "resolvedCount": 17,
+      "unresolvedCount": 17,
       "unresolvedShare": 0.3,
       "unresolvedShareDefinition": "unresolvedSignals / signalCount; missing quotes and refusals remain in separate coverage accounting",
       "signalCount": 10,
@@ -119,16 +120,16 @@
       "signalCountReconciles": true,
       "classificationCounts": {
         "supported": 2,
-        "overturned": 12,
+        "overturned": 13,
         "continuation-dependent": 2,
-        "insufficient-evidence": 20
+        "insufficient-evidence": 19
       },
-      "primaryRate": 0.7143,
+      "primaryRate": 0.8571,
       "missedOpportunityCount": 2,
       "missedOpportunityRate": 1,
       "signalInterval": {
-        "estimate": 0.7143,
-        "lower95": 0.4286,
+        "estimate": 0.8571,
+        "lower95": 0.5714,
         "upper95": 1,
         "clusters": 7,
         "replicates": 2000,
@@ -150,14 +151,14 @@
       "outputRate": 0.9722,
       "comparisonCount": 9,
       "comparisonRate": 0.25,
-      "outcomeResolvedCount": 17,
-      "outcomeResolutionRate": 0.4722,
+      "outcomeResolvedCount": 18,
+      "outcomeResolutionRate": 0.5,
       "refusalCount": 1,
       "refusalRate": 0.0278,
       "quotePresentCount": 35,
       "quoteMissingCount": 1,
-      "resolvedCount": 5,
-      "unresolvedCount": 18,
+      "resolvedCount": 6,
+      "unresolvedCount": 17,
       "unresolvedShare": 0.25,
       "unresolvedShareDefinition": "unresolvedSignals / signalCount; missing quotes and refusals remain in separate coverage accounting",
       "signalCount": 4,
@@ -167,8 +168,8 @@
       "classificationCounts": {
         "supported": 1,
         "overturned": 3,
-        "continuation-dependent": 1,
-        "insufficient-evidence": 31
+        "continuation-dependent": 2,
+        "insufficient-evidence": 30
       },
       "primaryRate": 0.6667,
       "missedOpportunityCount": 2,
@@ -198,12 +199,22 @@
     "MODEL_DISAGREEMENT": 3,
     "TINY_PRICED_BASE": 1
   },
+  "outcomeCapacity": {
+    "maximumPairedWithCurrentComparisons": 9,
+    "maximumResolvedSignalsWithCurrentComparisons": 4
+  },
   "issuers": [
     {
       "cik": 1001250,
       "ticker": "EL",
       "price": 94.31,
       "outcome": "insufficient-evidence",
+      "ownershipEvidence": {
+        "shareEvidence": false,
+        "cashEvidence": false,
+        "claimEvidence": true,
+        "distributions": []
+      },
       "v3": {
         "model": "v3",
         "base": 77.66,
@@ -246,6 +257,12 @@
       "ticker": "YHOO",
       "price": 36.81,
       "outcome": "insufficient-evidence",
+      "ownershipEvidence": {
+        "shareEvidence": true,
+        "cashEvidence": false,
+        "claimEvidence": false,
+        "distributions": []
+      },
       "v3": {
         "model": "v3",
         "base": 17.35,
@@ -287,7 +304,21 @@
       "cik": 106040,
       "ticker": "WDC",
       "price": 47.24,
-      "outcome": "continuation-dependent",
+      "outcome": "insufficient-evidence",
+      "ownershipEvidence": {
+        "shareEvidence": true,
+        "cashEvidence": true,
+        "claimEvidence": false,
+        "distributions": [
+          {
+            "cik": 106040,
+            "ticker": "SNDK",
+            "effectiveAt": "2025-02-21",
+            "sharesPerParentShare": 0.3333333333333333,
+            "source": "https://www.sec.gov/Archives/edgar/data/106040/000119312525033383/d847507d8k.htm"
+          }
+        ]
+      },
       "v3": {
         "model": "v3",
         "base": 90.74,
@@ -302,8 +333,8 @@
         "refusalReasons": [],
         "fairValue": 90.74,
         "modelValue": 90.74,
-        "classification": "continuation-dependent",
-        "signalResolved": true
+        "classification": "insufficient-evidence",
+        "signalResolved": false
       },
       "v4": {
         "model": "cash-upside-only",
@@ -328,6 +359,12 @@
       "ticker": "URI",
       "price": 62.19,
       "outcome": "insufficient-evidence",
+      "ownershipEvidence": {
+        "shareEvidence": true,
+        "cashEvidence": false,
+        "claimEvidence": true,
+        "distributions": []
+      },
       "v3": {
         "model": "v3",
         "base": 290.2,
@@ -373,6 +410,12 @@
       "ticker": "FLR",
       "price": 53.7,
       "outcome": "insufficient-evidence",
+      "ownershipEvidence": {
+        "shareEvidence": true,
+        "cashEvidence": false,
+        "claimEvidence": true,
+        "distributions": []
+      },
       "v3": {
         "model": "v3",
         "base": 46.74,
@@ -412,6 +455,12 @@
       "ticker": "PM",
       "price": 98.11,
       "outcome": "insufficient-evidence",
+      "ownershipEvidence": {
+        "shareEvidence": false,
+        "cashEvidence": true,
+        "claimEvidence": true,
+        "distributions": []
+      },
       "v3": {
         "model": "v3",
         "base": 78.03,
@@ -449,6 +498,12 @@
       "ticker": "VRSK",
       "price": 79.92,
       "outcome": "overturned",
+      "ownershipEvidence": {
+        "shareEvidence": true,
+        "cashEvidence": true,
+        "claimEvidence": true,
+        "distributions": []
+      },
       "v3": {
         "model": "v3",
         "base": 71.46,
@@ -490,7 +545,13 @@
       "cik": 1633917,
       "ticker": "PYPL",
       "price": 38.6,
-      "outcome": "insufficient-evidence",
+      "outcome": "continuation-dependent",
+      "ownershipEvidence": {
+        "shareEvidence": true,
+        "cashEvidence": true,
+        "claimEvidence": true,
+        "distributions": []
+      },
       "v3": {
         "model": "v3",
         "base": 15.79,
@@ -505,7 +566,7 @@
         "refusalReasons": [],
         "fairValue": 15.79,
         "modelValue": 15.79,
-        "classification": "insufficient-evidence",
+        "classification": "continuation-dependent",
         "signalResolved": false
       },
       "v4": {
@@ -514,7 +575,7 @@
         "quoteComparable": true,
         "fairValue": 17.42,
         "modelValue": 17.42,
-        "classification": "insufficient-evidence",
+        "classification": "continuation-dependent",
         "signal": false,
         "signalMargin": -1.2158,
         "signalResolved": false,
@@ -532,6 +593,12 @@
       "ticker": "KHC",
       "price": 78.56,
       "outcome": "insufficient-evidence",
+      "ownershipEvidence": {
+        "shareEvidence": false,
+        "cashEvidence": false,
+        "claimEvidence": true,
+        "distributions": []
+      },
       "v3": {
         "model": "v3",
         "base": 0.27,
@@ -577,6 +644,25 @@
       "ticker": "HPE",
       "price": 17.73,
       "outcome": "insufficient-evidence",
+      "ownershipEvidence": {
+        "shareEvidence": true,
+        "cashEvidence": true,
+        "claimEvidence": false,
+        "distributions": [
+          {
+            "ticker": "DXC",
+            "ratio": 0.085904,
+            "effectiveAt": "2017-04-01",
+            "source": "hpe-separations"
+          },
+          {
+            "ticker": "MFGP",
+            "ratio": 0.13732611,
+            "effectiveAt": "2017-09-01",
+            "source": "hpe-separations"
+          }
+        ]
+      },
       "v3": {
         "model": "v3",
         "base": 16.95,
@@ -619,6 +705,12 @@
       "ticker": "GOOG",
       "price": 744.95,
       "outcome": "insufficient-evidence",
+      "ownershipEvidence": {
+        "shareEvidence": false,
+        "cashEvidence": false,
+        "claimEvidence": true,
+        "distributions": []
+      },
       "v3": {
         "model": "v3",
         "base": 288.32,
@@ -664,6 +756,12 @@
       "ticker": "AVGO",
       "price": 154.5,
       "outcome": "insufficient-evidence",
+      "ownershipEvidence": {
+        "shareEvidence": false,
+        "cashEvidence": false,
+        "claimEvidence": true,
+        "distributions": []
+      },
       "v3": {
         "model": "v3",
         "base": null,
@@ -705,6 +803,12 @@
       "ticker": "CL",
       "price": 70.65,
       "outcome": "overturned",
+      "ownershipEvidence": {
+        "shareEvidence": true,
+        "cashEvidence": true,
+        "claimEvidence": true,
+        "distributions": []
+      },
       "v3": {
         "model": "v3",
         "base": 31.05,
@@ -746,6 +850,12 @@
       "ticker": "TXT",
       "price": 36.46,
       "outcome": "insufficient-evidence",
+      "ownershipEvidence": {
+        "shareEvidence": true,
+        "cashEvidence": false,
+        "claimEvidence": true,
+        "distributions": []
+      },
       "v3": {
         "model": "v3",
         "base": 32.2,
@@ -785,6 +895,12 @@
       "ticker": "RHI",
       "price": 46.58,
       "outcome": "overturned",
+      "ownershipEvidence": {
+        "shareEvidence": true,
+        "cashEvidence": true,
+        "claimEvidence": true,
+        "distributions": []
+      },
       "v3": {
         "model": "v3",
         "base": 65.26,
@@ -826,6 +942,12 @@
       "ticker": "KLAC",
       "price": 72.81,
       "outcome": "continuation-dependent",
+      "ownershipEvidence": {
+        "shareEvidence": true,
+        "cashEvidence": true,
+        "claimEvidence": true,
+        "distributions": []
+      },
       "v3": {
         "model": "v3",
         "base": 79.78,
@@ -867,6 +989,12 @@
       "ticker": "EMR",
       "price": 54.38,
       "outcome": "overturned",
+      "ownershipEvidence": {
+        "shareEvidence": true,
+        "cashEvidence": true,
+        "claimEvidence": true,
+        "distributions": []
+      },
       "v3": {
         "model": "v3",
         "base": 59.47,
@@ -906,6 +1034,12 @@
       "ticker": "HORMEL",
       "price": 43.24,
       "outcome": "insufficient-evidence",
+      "ownershipEvidence": {
+        "shareEvidence": false,
+        "cashEvidence": false,
+        "claimEvidence": true,
+        "distributions": []
+      },
       "v3": {
         "model": "v3",
         "base": 52.23,
@@ -947,6 +1081,12 @@
       "ticker": "J",
       "price": null,
       "outcome": "insufficient-evidence",
+      "ownershipEvidence": {
+        "shareEvidence": false,
+        "cashEvidence": false,
+        "claimEvidence": true,
+        "distributions": []
+      },
       "v3": {
         "model": "v3",
         "base": 39.59,
@@ -989,6 +1129,12 @@
       "ticker": "K",
       "price": 76.55,
       "outcome": "insufficient-evidence",
+      "ownershipEvidence": {
+        "shareEvidence": true,
+        "cashEvidence": false,
+        "claimEvidence": true,
+        "distributions": []
+      },
       "v3": {
         "model": "v3",
         "base": 38.14,
@@ -1032,6 +1178,12 @@
       "ticker": "KMB",
       "price": 134.51,
       "outcome": "overturned",
+      "ownershipEvidence": {
+        "shareEvidence": true,
+        "cashEvidence": true,
+        "claimEvidence": true,
+        "distributions": []
+      },
       "v3": {
         "model": "v3",
         "base": 58.05,
@@ -1074,6 +1226,12 @@
       "ticker": "KR",
       "price": 38.25,
       "outcome": "overturned",
+      "ownershipEvidence": {
+        "shareEvidence": true,
+        "cashEvidence": true,
+        "claimEvidence": true,
+        "distributions": []
+      },
       "v3": {
         "model": "v3",
         "base": 50.1,
@@ -1116,6 +1274,12 @@
       "ticker": "AMAT",
       "price": 21.18,
       "outcome": "supported",
+      "ownershipEvidence": {
+        "shareEvidence": true,
+        "cashEvidence": true,
+        "claimEvidence": true,
+        "distributions": []
+      },
       "v3": {
         "model": "v3",
         "base": 12.97,
@@ -1157,6 +1321,12 @@
       "ticker": "LRCX",
       "price": 82.6,
       "outcome": "supported",
+      "ownershipEvidence": {
+        "shareEvidence": true,
+        "cashEvidence": true,
+        "claimEvidence": true,
+        "distributions": []
+      },
       "v3": {
         "model": "v3",
         "base": 60.72,
@@ -1199,6 +1369,12 @@
       "ticker": "ADM",
       "price": 36.31,
       "outcome": "overturned",
+      "ownershipEvidence": {
+        "shareEvidence": true,
+        "cashEvidence": true,
+        "claimEvidence": true,
+        "distributions": []
+      },
       "v3": {
         "model": "v3",
         "base": 65.69,
@@ -1241,6 +1417,12 @@
       "ticker": "JBHT",
       "price": 84.24,
       "outcome": "overturned",
+      "ownershipEvidence": {
+        "shareEvidence": true,
+        "cashEvidence": true,
+        "claimEvidence": true,
+        "distributions": []
+      },
       "v3": {
         "model": "v3",
         "base": 84.12,
@@ -1281,6 +1463,12 @@
       "ticker": "PBI",
       "price": 21.54,
       "outcome": "overturned",
+      "ownershipEvidence": {
+        "shareEvidence": true,
+        "cashEvidence": true,
+        "claimEvidence": true,
+        "distributions": []
+      },
       "v3": {
         "model": "v3",
         "base": 28.58,
@@ -1320,6 +1508,12 @@
       "ticker": "LLTC",
       "price": 44.56,
       "outcome": "insufficient-evidence",
+      "ownershipEvidence": {
+        "shareEvidence": true,
+        "cashEvidence": false,
+        "claimEvidence": false,
+        "distributions": []
+      },
       "v3": {
         "model": "v3",
         "base": 36.8,
@@ -1360,7 +1554,13 @@
       "cik": 816761,
       "ticker": "TDC",
       "price": 26.24,
-      "outcome": "insufficient-evidence",
+      "outcome": "overturned",
+      "ownershipEvidence": {
+        "shareEvidence": true,
+        "cashEvidence": true,
+        "claimEvidence": true,
+        "distributions": []
+      },
       "v3": {
         "model": "v3",
         "base": 27.34,
@@ -1375,8 +1575,8 @@
         "refusalReasons": [],
         "fairValue": 27.34,
         "modelValue": 27.34,
-        "classification": "insufficient-evidence",
-        "signalResolved": false
+        "classification": "overturned",
+        "signalResolved": true
       },
       "v4": {
         "model": "cash-upside-only",
@@ -1405,6 +1605,12 @@
       "ticker": "WM",
       "price": 59,
       "outcome": "overturned",
+      "ownershipEvidence": {
+        "shareEvidence": true,
+        "cashEvidence": true,
+        "claimEvidence": true,
+        "distributions": []
+      },
       "v3": {
         "model": "v3",
         "base": 25,
@@ -1446,6 +1652,12 @@
       "ticker": "TYC",
       "price": 36.71,
       "outcome": "overturned",
+      "ownershipEvidence": {
+        "shareEvidence": true,
+        "cashEvidence": true,
+        "claimEvidence": true,
+        "distributions": []
+      },
       "v3": {
         "model": "v3",
         "base": 30.65,
@@ -1487,6 +1699,12 @@
       "ticker": "MNST",
       "price": 133.38,
       "outcome": "overturned",
+      "ownershipEvidence": {
+        "shareEvidence": true,
+        "cashEvidence": true,
+        "claimEvidence": true,
+        "distributions": []
+      },
       "v3": {
         "model": "v3",
         "base": 15.1,
@@ -1531,6 +1749,12 @@
       "ticker": "SJM",
       "price": 129.84,
       "outcome": "insufficient-evidence",
+      "ownershipEvidence": {
+        "shareEvidence": false,
+        "cashEvidence": true,
+        "claimEvidence": true,
+        "distributions": []
+      },
       "v3": {
         "model": "v3",
         "base": 63.97,
@@ -1575,6 +1799,12 @@
       "ticker": "SNA",
       "price": 156.99,
       "outcome": "insufficient-evidence",
+      "ownershipEvidence": {
+        "shareEvidence": true,
+        "cashEvidence": false,
+        "claimEvidence": true,
+        "distributions": []
+      },
       "v3": {
         "model": "v3",
         "base": 137.08,
@@ -1614,6 +1844,12 @@
       "ticker": "SYY",
       "price": 46.73,
       "outcome": "insufficient-evidence",
+      "ownershipEvidence": {
+        "shareEvidence": true,
+        "cashEvidence": false,
+        "claimEvidence": true,
+        "distributions": []
+      },
       "v3": {
         "model": "v3",
         "base": 22.31,
@@ -1655,6 +1891,12 @@
       "ticker": "TXN",
       "price": 57.42,
       "outcome": "overturned",
+      "ownershipEvidence": {
+        "shareEvidence": true,
+        "cashEvidence": true,
+        "claimEvidence": true,
+        "distributions": []
+      },
       "v3": {
         "model": "v3",
         "base": 40.32,

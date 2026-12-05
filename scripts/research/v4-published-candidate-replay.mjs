@@ -1,9 +1,11 @@
 import assert from 'node:assert/strict'
+import { createHash } from 'node:crypto'
 import { readFileSync, renameSync, writeFileSync } from 'node:fs'
 import { fundamentalsFromFacts } from '../../src/data/providers/edgar-xbrl.js'
-import { POLICY_V4, POLICY_V4_HASH, POLICY_VERSION, publishedValue } from '../../src/lib/policy.js'
+import { POLICY_V4, POLICY_V4_HASH, POLICY_VERSION, policyDiscountRate, publishedValue } from '../../src/lib/policy.js'
 import { toStock } from '../../src/lib/stockRecord.js'
 import { buildFinalHoldoutPanel } from './build-v4-research-panel.mjs'
+import { reconcilePublishedOutcome } from './v4-published-outcome.mjs'
 import { PUBLISHED_V4_CANDIDATE, scoreV4FinalHoldout } from './v4-ten-year-safety-margin.mjs'
 import { V4_RESEARCH_PROTOCOL } from './v4-research-protocol.mjs'
 import { validateV4ResearchArtifact } from './v4-research-validation-lib.mjs'
@@ -42,20 +44,37 @@ function replayPublishedCandidate () {
       }
       publishedValues.set(cik, publishedValue(stock, annual, options))
     } })
-  const { securities, ...assessment } = scoreV4FinalHoldout(panel, [], riskBudget, { publishedValues })
+  const claimBytes = readFileSync(new URL('./v4-evidence/published-outcome-claim-corrections-2016.json', import.meta.url))
+  const { distributions } = JSON.parse(claimBytes)
+  const claimEvidenceSha256 = createHash('sha256').update(claimBytes).digest('hex')
+  assert.ok(distributions.every(event => panel.companies.some(company => company.cik === event.cik)))
+  const publishedOutcomes = new Map(panel.companies.map(company => {
+    const forecast = company.v3Forecasts.find(row => row.decisionAt === company.decisionAt)
+    const discountRatePct = Number.isFinite(forecast?.rate?.yieldPct) ? policyDiscountRate(forecast.rate.yieldPct) : null
+    return [company.cik, reconcilePublishedOutcome(company, {
+      decisionAt: company.decisionAt, entryAt: forecast?.entryAt ?? null, discountRatePct,
+      claimEvents: distributions.filter(event => event.cik === company.cik),
+    })]
+  }))
+  const { securities, ...assessment } = scoreV4FinalHoldout(panel, [], riskBudget, { publishedValues, publishedOutcomes })
   assert.equal(assessment.panelSha256, panelSha256)
   const { baseline, challenger, checks } = assessment
   const pointComparisonChange = Number((challenger.comparisonRate - baseline.comparisonRate).toFixed(4))
   const comparisonLosses = securities.filter(row => row.v3.quoteComparable && !row[PUBLISHED_V4_CANDIDATE].quoteComparable)
   const comparisonLossWarnings = Object.fromEntries(comparisonWarnings.map(code =>
     [code, comparisonLosses.filter(row => row[PUBLISHED_V4_CANDIDATE].warnings.includes(code)).length]))
+  const outcomeCapacity = {
+    maximumPairedWithCurrentComparisons: securities.filter(row => row.v3.quoteComparable && row[PUBLISHED_V4_CANDIDATE].quoteComparable).length,
+    maximumResolvedSignalsWithCurrentComparisons: challenger.signalCount,
+  }
   const report = {
     role: 'retrospective-published-candidate-diagnostic', candidate: PUBLISHED_V4_CANDIDATE,
     ...(currentInputs ? { candidateInputPreparation: 'current-edgar' } : {}),
-    policySha256: POLICY_V4_HASH, diagnosticPanelSha256: panelSha256,
+    policySha256: POLICY_V4_HASH, diagnosticPanelSha256: panelSha256, claimEvidenceSha256,
     assessment: { passed: assessment.passed, supportedOpportunities: assessment.supportedOpportunities, checks, baseline, challenger },
-    pointComparisonChange, comparisonLossWarnings,
+    pointComparisonChange, comparisonLossWarnings, outcomeCapacity,
     issuers: securities.map(row => ({ cik: row.cik, ticker: row.ticker, price: row.price, outcome: row.outcome.classification,
+      ownershipEvidence: row.outcome.ownershipEvidence,
       v3: row.v3, v4: row[PUBLISHED_V4_CANDIDATE] })),
   }
   const target = new URL(currentInputs ? './v4-evidence/published-candidate-current-edgar-2016.json'
@@ -71,7 +90,7 @@ function replayPublishedCandidate () {
     resolved: baseline.outcomeResolvedCount, paired: checks.find(row => row.gate === 'minimumPaired').observed,
     v3: { values: baseline.outputCount, comparisons: baseline.comparisonCount, positive: baseline.signalCount },
     v4: { values: challenger.outputCount, comparisons: challenger.comparisonCount, positive: challenger.signalCount },
-    comparisonLossWarnings, failed: checks.filter(row => !row.passed).map(row => row.gate) }, null, 2))
+    comparisonLossWarnings, outcomeCapacity, failed: checks.filter(row => !row.passed).map(row => row.gate) }, null, 2))
 }
 
 if (process.argv.includes('--require-ready')) requireReleaseEvidence()
