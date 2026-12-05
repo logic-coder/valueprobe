@@ -1,17 +1,20 @@
-# 公开口径 v3（public policy v3）
+# 公开口径 v4（public policy v4）
 
-这份文档说明 `src/lib/policy.js` 里冻结的口径。**代码是唯一事实源**：参数、拒绝码和警告码都从该模块读取；本文的数字若与 `public/data/intrinsic/v3.json` 或 `src/lib/policy.js` 不一致，以代码与发布值文件为准。`public/data/intrinsic/v2.json` 是已冻结的上一版发布值，保留复现。线上 GitHub Pages 交付本文件描述的官方 v3。
+这份文档说明 `src/lib/policy.js` 里冻结的口径。**代码是唯一事实源**：参数、拒绝码和警告码都从该模块读取；本文的数字若与 `public/data/intrinsic/v4.json` 或 `src/lib/policy.js` 不一致，以代码与发布值文件为准。`public/data/intrinsic/v1.json`、`v2.json`、`v3.json` 是已冻结的发布值，保留复现。v3 的盈利基线与增速、折现、区间、现金核对仍是 v4 的内层基线；v4 只在其上增加现金上调层和可比性分级，**没有替换 v3 的公式**。
 
-修改 `POLICY_V1` 会改变每一个发布数字。必须同时更新 `revision` 修订字段、重算并更新 `POLICY_V1_HASH`，再运行 `npm run intrinsic`；需要破坏性读取旧工件时再升 `POLICY_VERSION`。否则 `npm run verify:data` 会以 `policy hash pinned` 失败。拒绝码与警告码只增不改：新增用新代码，不复用、不重编号。
+v4 是本地实验发布，尚未推送 GitHub Pages。`POLICY_VERSION` 为 v4 后应用程序读取 v4 工件；替换结论、未满足条件和回滚办法见 `RELEASE_V4.md`。v3 仍是研究冻结基线：`policyValue()` 与 `POLICY_V1` 保持 v3 语义，研究脚本按 `POLICY_V3_VERSION` 取版本标签。
 
-当前修订为 `official-path-plus-minus-2pp-missing-limits-unknown`、`cash-unreconciled-over-3x-and-cross-listing-gap-review`、`verified-reporting-currency-explicit-per-share-fx-hk-quote-fallback`，政策哈希 `3b33fdcb0bcdb4c10fff4c5bb0949a589c386729792df3035daa539ee332682d`。政策版本仍为 v3，`calGr2fv` 与 v1 / v2 工件冻结。
+修改 `POLICY_V4`（含其共享的 `POLICY_V1` 块）会改变发布数字。必须同时更新 `revision` 修订字段、重算并更新对应的 `POLICY_V4_HASH` / `POLICY_V1_HASH`，再运行 `npm run intrinsic`；否则 `npm run verify:data` 会以 `policy hash pinned` 失败。拒绝码与警告码只增不改：新增用新代码，不复用、不重编号。
+
+当前发布修订为 `official-path-plus-minus-2pp-missing-limits-unknown`、`cash-unreconciled-over-3x-and-cross-listing-gap-review`、`verified-reporting-currency-explicit-per-share-fx-hk-quote-fallback`，并叠加 `ownerModel: cash-upside-only`、`ownerModelWeight: 2/3`、`cashLeadThresholdPct: 10`、`comparability: point-estimate-only-when-comparable`、`terminalShareDisclosed`。v4 政策哈希 `8fd97b88622111b25b4deaba3586bc5a6ba74aaa95743ee27ca5c3e88273eefc`，内层 v3 基线哈希 `5c2a3859dd7605cbdce1076d1ed58e1f362f61bfed41c859fcfca83458c9a91b`。`calGr2fv` 与 v1 / v2 / v3 工件冻结。
 
 ## 1. 口径参数
 
-| 参数 | 现行值（官方 v3） | 代码常量 |
+| 参数 | 现行值（官方 v4） | 代码常量 |
 | --- | --- | --- |
-| 估值基数 | `repeatable-earnings`：官方观察使用原始年度每股收益，不构造调整后每股收益。含重大非经营项目或质量未知的年份只按 0.25 降权，且不得用于确认台阶。默认用最多五年完整财年近因加权。最近两年都必须是干净年份并确认持续盈利台阶时，改用最近三年加权（`PERSISTENT_STEP_BASE`）。跨周期均值只作为研究诊断，不再作为正式基数，新工件也不再发出 `THROUGH_CYCLE_BASE`。美股年份只有明确的正面搜索证据（`quality_facts_searched === true`，或白名单字段存在）才能把 N 记为 0 并判为干净；标记缺失、null 或显式未搜索均为未知。非美股未搜白名单质量口径（C）是按上市地给出的显式例外（NYSE、NASDAQ、AMEX、NYSEARCA、BATS 视为美股；缺上市地不享受例外），缺标记或未搜仍可 N=0 并判干净、可确认台阶。没有干净正年份、但最新年度只是质量未知且同一财年、日期明确的现金为正时，非金融企业取该年每股收益与现金中位数的较低者（`BASE_CASH_CONFIRMED`），不再向上取中点；上一年度或日期缺失的现金不得用来清除质量拒绝。已确认非经营或金融机构仍拒绝。近十二个月盈利只展示，不作为正式基数。维护性资本开支按折旧摊销计（M≈D）。两边都能形成正估值且对称差距 50%–200% 时，公开值取两套估值的中点；金融机构仍只用盈利侧剩余收益，不用现金流中点 | `POLICY_V1.basis` / `revision.earningsBase` / `revision.cashCrossCheck` |
-| 一般公司模型 | `owner`：两期折现（`presentValue`） | `POLICY_V1.model.nonFinancial` |
+| 内层盈利基线 | `repeatable-earnings`：官方观察使用原始年度每股收益，不构造调整后每股收益。含重大非经营项目或质量未知的年份只按 0.25 降权，且不得用于确认台阶。默认用最多五年完整财年近因加权。最近两年都必须是干净年份并确认持续盈利台阶时，改用最近三年加权（`PERSISTENT_STEP_BASE`）。跨周期均值只作为研究诊断，不再作为正式基数，新工件也不再发出 `THROUGH_CYCLE_BASE`。美股年份只有明确的正面搜索证据（`quality_facts_searched === true`，或白名单字段存在）才能把 N 记为 0 并判为干净；标记缺失、null 或显式未搜索均为未知。非美股未搜白名单质量口径（C）是按上市地给出的显式例外（NYSE、NASDAQ、AMEX、NYSEARCA、BATS 视为美股；缺上市地不享受例外），缺标记或未搜仍可 N=0 并判干净、可确认台阶。没有干净正年份、但最新年度只是质量未知且同一财年、日期明确的现金为正时，非金融企业取该年每股收益与现金中位数的较低者（`BASE_CASH_CONFIRMED`），不再向上取中点；上一年度或日期缺失的现金不得用来清除质量拒绝。已确认非经营或金融机构仍拒绝。近十二个月盈利只展示，不作为正式基数。维护性资本开支按折旧摊销计（M≈D） | `POLICY_V1.basis` / `revision.earningsBase` |
+| 一般公司公开值 | v4 现金上调层：先用上面的内层基线算出盈利值，再单独算一个现金值。最近三年连续且都为正的每股自由现金流中位数高于内层基数 10% 时，公开基数改为 `盈利基数 + (现金中位数 − 盈利基数) × 2/3`；现金不高于 10% 时保留盈利基数，现金永不压低估值。现金不齐或金融机构不走上调。`baseKind` 为 `normalized-cash`（上调）或 `earnings-cash-agreement`（有现金但未达 10%）时披露来源 | `POLICY_V4.revision.ownerModel` / `ownerModelWeight` / `cashLeadThresholdPct` |
+| 一般公司折现模型 | `owner`：两期折现（`presentValue`），参数与内层基线相同 | `POLICY_V1.model.nonFinancial` |
 | 金融机构模型 | `residual`：剩余收益（`residualIncomeValue`） | `POLICY_V1.model.financialInstitution` |
 | 第一阶段年数 | `DCF_DEFAULTS.years` = 10 | `POLICY_V1.horizon.years` |
 | 第二阶段年数 | `DCF_DEFAULTS.yearsOfTerminalGrowth` = 10 | `horizon.yearsOfTerminalGrowth` |
@@ -34,15 +37,18 @@
 | 价格过期提示 | 超过 7 天标 `STALE_PRICE`（不改数字） | `price.marginWarningDays` |
 | 基本面过期 | 盈利所属期间距发布日超过 120 天标 `STALE_DATA`（照常出值） | `staleness.fundamentalsDays` |
 | 利率过期 | 超过 10 天在校验提示 | `staleness.ratesDays` |
-| 区间 | 折现率 ±2 个百分点；起始增速围绕已经约束过的发布起点 ±2 个百分点，再裁剪到 [0, min(15%, g*)]。g* 缺失时只保留 15% 总上限，显式 0 仍是有效硬上限。发布起点已在上限上时，乐观增速不再抬高，宽度主要来自折现。若公开值是两套估值的中点，区间取两套折现/增速包络的并集，须覆盖两边且默认值落在区间内。头条 `mid` 是居中点估计，不是不对称包络的算术中点 | `band.discountSpread` / `band.growthSpread` / `band.growthEnvelope` |
+| 区间（v4 层） | v4 在外层用同一组假设各摆四个情景：折现率 ±2 个百分点，并叠加起始增速向下 / 向上 2 个百分点（下不穿 0，上不穿 min(15%, 现金可用时 15%，否则 ROE)）；有现金时每个情景同时算“上调后基数”和“只用盈利基数”两条路径。区间取所有有效情景的最小 / 最大值，再与内层 v3 区间取并集。头条 `mid` 是公开值，不是包络的算术中点。真实无效的一端留空，允许单侧 | `V4_POLICY.discountSpread` / `growthSpread` / `bandOf` |
 | 跨市场复核 | 绝对估值差 >25% 必须有未过期且覆盖当前差距的复核；缺失、超限或过期均阻断发布 | `POLICY_V1.crossListing` |
-| 终值占比 | 披露 | `terminalShareDisclosed` |
+| 可比性分级 | 公开值按证据强弱分 `comparable` / `scenario` / `non-comparable`。只有 `comparable` 允许当点估计排序；没有现金、路由未核验、双模型差距 >50% 或极小价基（值/价 <0.1）分别降为 scenario / non-comparable，仍显示数字但改按情景读取。拒绝记录不进入分级 | `POLICY_V4.revision.comparability` |
+| 双模型诊断 | 同参数下另算一个“只用盈利基数、不加现金”的值；对称差距 >50% 标 `MODEL_DISAGREEMENT`，只披露，不改公开值 | `POLICY_V4.revision.diagnosticModel` |
+| 终值占比 | 披露；只对非金融有值记录计算 | `POLICY_V4.revision.terminalShareDisclosed` |
 
 实现细节都以代码为准：
 
 - 折现率：`yieldForStock()` 按 `reportingCurrency()` 取该企业报告币种的十年期（`src/lib/riskFree.js`）→ `policyDiscountRate()`（ceil+6，再套 10% 下限）→ 夹到 0–50。取不到该币种利率时 `policyValue()` 用 10% 兜底并加 `RATE_FALLBACK`。港币报告币种代理美元十年期；人民币报告币种只用人民币利率，不用美债。公式全市场同一条，不为单只股票或某一对 A/H 上市写例外参数。
 - 增速：官方值在 `toStock()` 时用同一套 `windowGrowth()`（低谷年向前移，十年窗至少 7 年、五年窗至少 4 年）从年度序列重算，必要时先经过 `cleanGrowth` 后缀；重算失败时为空，不再回退到快照缓存。然后 `officialGrowth()`（`policyValue()`、`buildDefaults()` 与页面播种共用）：两扇窗口都存在时，先各自经过 0% 下限与 15% 上限，取较慢的一扇；再与可持续增速 g* = max(0, RR × ROE) 取更慢者作为发布起点（金融机构不走这条留存硬约束）。RR 为 1 减去最多八年、至少三年完整财年的平均派息率；现有快照的每股分红字段普遍为空，派息不可用时不编造派息率，RR 回退为 1（只保留 15% 帽，这是最松的上限）。ROE 用官方混合后基数除以最近一期每股有形账面；有形账面缺失、近零或为负时 g* 不可用，不强套。g* 绑定后标 `GROWTH_ABOVE_RETENTION`。只有一扇窗口（包括仅有五年历史）时就用那一扇，仍受同一套上限约束。五年单独窗口不再另设 10% 硬上限，只标 `SHORT_HISTORY`，也不再因此把区间向 15% 加宽。十年与五年窗口符号相反，或任一窗为负时，点估计用较慢的已裁剪窗口（负窗口为 0%），标 `REGIME_UNCERTAIN`，区间可含终值 0，但不再把未采用的更快窗口重新纳入。无窗但有报告盈利且基数为正时起点取 0%、终值仍 4%，标 `SHORT_HISTORY` 与 `NO_WINDOW_ZERO_START`。长窗口为负时起点 0%、淡出到默认终值 4%，标 `REGIME_UNCERTAIN`；旧码 `NEGATIVE_HISTORY_ZEROED` 与 `NEGATIVE_HISTORY_GROWTH` 保留定义以读取历史工件，新发布不再发出。一年增速只供对照。不设 5% 楼板。发布起点仍为 15% 时标 `CAPPED_GROWTH`；若窗口曾触到 15%、但起点已被 g* 收紧到 15% 以下，只保留留存警告。没有报告盈利、也无法形成窗口时仍为 `NO_GROWTH`（维萨因缺未加维度的摊薄每股收益走这条，不编造，也不再用现金冒充官方基数）。
-- 模型：`policyModel()` 只读归一化记录上的 `financial_institution` 标记；判定启发式在同一入口 `stockRecord.js` 的 `toStock()` 里执行一次（快照 provider、浏览器与发布值文件构建共用），所以页面与 artifact 不会对同一代码给出不同模型。区间由 `valueBand()` / `residualIncomeBand()` 在同一模型上组合折现率 ±2 个百分点，以及围绕已经约束过的发布起点 ±2 个百分点、再裁剪到 [0, min(15%, g*)] 的增速情景（g* 不可用时回退 15% 总上限，不把 null / undefined / 空串当成 0；显式 0 仍有效。发布起点已在上限上时乐观增速不再抬高；负历史或无窗口不凭空发明 15%；体制不确定时低端再纳入终值 0 的情景；中点规则下对两套基数分别取包络再取并集）。头条 `mid` 是官方点估计，必须等于默认值并落在区间内，不是不对称包络的算术中点。真实无效的一端返回缺项，允许单侧区间。
+- 公开值：`publishedValue()` 先调用内层 `policyValue()` 得到 v3 结果，再调 `evaluateV4()`。v3 拒绝时 v4 原样保留拒绝，不改原因、不出值。v3 有值时，v4 只在非金融、现金中位数可用且高于内层基数 10% 时把公开基数上调（权重 2/3）；金融机构、现金不足或现金不高时公开值等于内层值。随后按证据强弱分级：值/价 <0.1 为 `non-comparable`；缺现金、路由未核验、双模型差距 >50%、极小价基任一为 `scenario`；否则 `comparable`。只有 `comparable` 的 `pointEstimateAllowed` 为 true。警告 `CASH_UNAVAILABLE` / `ROUTE_UNVERIFIED` / `MODEL_DISAGREEMENT` / `TINY_PRICED_BASE` 与分级对应；现金差距绝对值 ≥25% 另加 `CASH_DIVERGENCE`。全部只披露，不改公开值。
+- 模型：`policyModel()` 只读归一化记录上的 `financial_institution` 标记；判定启发式在同一入口 `stockRecord.js` 的 `toStock()` 里执行一次（快照 provider、浏览器与发布值文件构建共用），所以页面与 artifact 不会对同一代码给出不同模型。内层区间仍由 `valueBand()` / `residualIncomeBand()` 生成（v3 语义），v4 外层的并集规则见上表。所有 `mid` 都等于公开点估计，必须落在区间内。
 - 价格只进入安全边际。价格缺失给 `PRICE_MISSING`，过期给 `STALE_PRICE`，交易日无法确认给 `QUOTE_DATE_UNKNOWN`。使用历史快照报价时，安全边际随报价状态标注。刷新时美股财报链失败但报价成功，会沿用上次每股数据只更新报价并标 `SPLIT_UNVERIFIED`：其间若发生拆股，价格与每股数据可能不同口径；若失败原因明确是股份比例需要核验，还会把该记录标记为 `unit_unreconciled=true`，下一次官方构建必须拒绝，不能继续发布未经核验的报价单位。
 - 快照：`toStock()`（`src/lib/stockRecord.js`）统一做拆股清洗与金融机构标记，浏览器和发布值文件构建走同一条路径。
 
@@ -59,6 +65,8 @@
 | `NO_GROWTH` | 没有可用的历史增速，且不符合「无窗但有报告盈利、基数为正则按 0% 起点」的条件。 |
 | `NO_BOOK` | 金融机构需要正的每股有形账面价值。 |
 | `NOT_FINITE` | 计算结果不是有限正数，不出值。 |
+| `V4_INPUT_MISSING` | v4 上调层拿不到折现率、增速、正基数、终值或年数，拒绝出值。v3 已拒绝时优先保留 v3 原因。 |
+| `V4_NO_POSITIVE_VALUE` | 上调后的基数在同一组假设下算不出正数，拒绝出值。 |
 | `INDUSTRY_MODEL_PENDING` | REIT 或炼化的行业口径仍待验证，仅供试算，不出公开值。 |
 | `CASH_UNRECONCILED` | 选定官方基数后，盈利估值与现金估值的对称差距大于 200%（更大边超过较小边约 3 倍），拒绝发布。50%–200% 改为取中点并发布。金融机构不走此现金核对。 |
 | `UNSTABLE_BASE_REGIME` | 增速体制不确定（`REGIME_UNCERTAIN`：历史为负或窗口符号相反），且最近一期每股收益不为正，拒绝发布。同向差距不触发此码（如 Fiserv）。最近一期为正（如佳品零件）仍可出值。 |
@@ -89,7 +97,11 @@
 | `QUOTE_DATE_UNKNOWN` | 快照报价的交易日无法确认。 |
 | `MODEL_CAVEAT` | REIT 或炼化企业，模型口径仍属试算。 |
 | `TERMINAL_CAPPED` | 终值输入高于折现率减 2 个百分点，按有效增速封顶。 |
-| `CASH_DIVERGENCE` | 现金核对与盈利估值相差 25–49%，只披露仍发布。 |
+| `CASH_DIVERGENCE` | v4 现金核对值与公开值的对称差距绝对值 ≥25%，只披露仍发布。v3 内层仍按自己的 25–49% / ≥50% 规则处理。 |
+| `CASH_UNAVAILABLE` | 非金融但有值记录拿不到“最近三年连续且都为正”的现金，无法现金上调；该记录降为 scenario。 |
+| `ROUTE_UNVERIFIED` | 金融机构 / 所有者模型的路由证据不足（缺行业列，且无营收加经营利润或现金流证据）；该记录降为 scenario。 |
+| `MODEL_DISAGREEMENT` | 只用盈利基数与上调后公开值的对称差距 >50%，两种读法分歧大；该记录降为 scenario。 |
+| `TINY_PRICED_BASE` | 公开值低于价格 10%，价基极小；该记录降为 non-comparable。 |
 | `CASH_MIDPOINT` | 两边都能形成正估值且对称差距 50%–200%，公开值取中点；区间覆盖这两套估值。 |
 | `LATEST_FY_BASE` | 历史工件用语：盈利与现金流同步抬升时两边曾改用最近完整财年。新政策不再发出此码，改为 `PERSISTENT_STEP_BASE`。定义保留以便读取旧工件。 |
 | `PERSISTENT_STEP_BASE` | 最近两年均为干净年份并确认新盈利平台，基数改用最近三年加权正常化盈利。 |
@@ -110,20 +122,20 @@ UI 翻译键约定为 `reason_<CODE>` / `warning_<CODE>`，文案在 `src/i18n/l
 
 两个文件都只能由 `npm run intrinsic`（即 `scripts/policy-values.mjs`）生成，不要手改。构建函数在 `scripts/lib/policy-artifact.mjs`，写入与校验共用这一个函数，所以同一份输入得到同一份字节。
 
-路径约定：`ARTIFACT_PATH` 由 `POLICY_VERSION` 派生为 `public/data/intrinsic/<version>.json`；`scripts/pages-smoke.mjs`、方法页下载链接与本文仍需同一次更新。`public/data/intrinsic/v1.json` 是已冻结的上一版发布值，保留复现，不再被应用读取。版本变化和前后差异见 `RELEASE_V3.md`；v2 归档见 `RELEASE_V2.md`。
+路径约定：`ARTIFACT_PATH` 由 `POLICY_VERSION` 派生为 `public/data/intrinsic/<version>.json`；`scripts/pages-smoke.mjs`、方法页下载链接与本文仍需同一次更新。`public/data/intrinsic/v1.json`、`v2.json`、`v3.json` 是已冻结的发布值，保留复现，不再被应用读取。v4 的变化与替换限制见 `RELEASE_V4.md`；v3 归档见 `RELEASE_V3.md`，v2 归档见 `RELEASE_V2.md`。
 
-`public/data/intrinsic/v3.json`（`ARTIFACT_PATH`）：
+`public/data/intrinsic/v4.json`（`ARTIFACT_PATH`）：
 
 | 字段 | 含义 |
 | --- | --- |
 | `schema` | 固定为 1。 |
-| `policyVersion` / `policyHash` | `POLICY_VERSION` / `POLICY_V1_HASH`。 |
+| `policyVersion` / `policyHash` | `POLICY_VERSION` / `POLICY_V4_HASH`。 |
 | `generatedAt` | 生成日期（`YYYY-MM-DD`）。 |
 | `rates` | `{ asOf, CNY, USD, HKD }`；每行 `{ value, asOf, source, proxy? }`，HKD 为 `usd_proxy`。 |
 | `universe` | `{ declared, snapshots, missing[] }`。 |
 | `coverage` | `{ valued, refused, reasons{}, warnings{}, models{}, currencies{} }`，按稳定顺序排列。 |
 | `crossListing` | 9 组 A/H 对照：`{ id, a, h, status: aligned|input-mismatch|not-valued, valueA, valueH, fxToA, valueHInA, epsFxDiffPct, growthDiffPp, valueDiffPct, bridge{eps{a,hInA,diffPct}, growth{a,h,diffPp}, book{a,hInA,diffPct}, discountRate{a,h,diffPp}}, reasons[] }`。H 的 EPS、账面值和估值先按 `fxToA` 折成 A 股币种；`valueDiffPct = (valueHInA / valueA − 1) × 100`，负值表示 H 更低。`aligned` 只表示 EPS 差不超过 5%、增长差不超过 2 个百分点且财报期间相同，不代表折现率或估值相同。只报告差异，不平均、不回写。`abs(valueDiffPct) > 25%` 另加 `VALUE_GAP` 并归为 `input-mismatch`；发布校验要求有未过期且覆盖当前差距的复核记录，否则阻断。当前 BYD 临时复核上限 55%、复核窗口 2026-11-27 至 2027-02-25（含首尾）；它是通用门禁下的限期披露，不是永久按 symbol 放行。 |
-| `entries` | 以 `EXCHANGE:CODE` 为键，值来自 `policyValue()`：`{ symbol, name, status, value, band, terminalShare, cash, price, priceDate, marginOfSafety, reasons[], warnings[], inputs{}, asOf, earningsDate, earningsPeriod, earningsSource, ratesAsOf }`。`cash` 为 `{ value, base, gapPct } | null`，是最近三年每股自由现金流中位数的同参核对，`gapPct` 为正表示现金值更高；不替代 `value`。`inputs` 含 `model, basis, eps, epsLatest, epsNormalized, cashMedian, baseKind, growth, growthWindow, growthCap, growth10, growth5, discountRate, terminalGrowthRate, years, yearsOfTerminalGrowth, tangibleBook, addToFairValue, currency, rate{value,asOf,source,proxy}`。`growthWindow` 为 `10y` / `5y` / `none`；`growthCap` 为当时适用的 15 或 10；`growth10` / `growth5` 是重算后的原始窗口，供对照。`eps` 是官方基数，`epsLatest` 是最近报告每股收益，`epsNormalized` 是五年正常化，`cashMedian` 是三年现金中位数，`baseKind` 是 `midpoint` / `normalized` / `persistent-step` / `short-history` / `median-fallback` / `cash` / `latest` / `repeatable`，只作披露，不改基数定义。`inputs` 另含 `baseMethod`、`baseAsOf`、`cashAsOf`、`ttmAsOf`、`ttmQuality` 及 capex 诊断。估值区间是已披露假设的情景包络。 |
+| `entries` | 以 `EXCHANGE:CODE` 为键，值来自 `publishedValue()`：`{ symbol, name, status, value, band, terminalShare, cash, price, priceDate, marginOfSafety, reasons[], warnings[], inputs{}, asOf, earningsDate, earningsPeriod, earningsSource, ratesAsOf }`。`cash` 为 `{ value, base, gapPct } | null`，是现金中位数按同一组假设算出的对照值，`gapPct` 为正表示现金值更高；不替代 `value`。`inputs` 含 v3 全部披露字段（`model, basis, eps, epsLatest, epsNormalized, cashMedian, baseKind, growth, growthWindow, growthCap, growth10, growth5, discountRate, terminalGrowthRate, years, yearsOfTerminalGrowth, tangibleBook, addToFairValue, currency, rate` 等），另加 v4 的 `ownerBase, cashModelBase, comparability, pointEstimateAllowed, crossModelGapPct`。`eps` 是实际用于折现的公开基数（v4 上调后）；`baseKind` 额外允许 `normalized-cash` / `earnings-cash-agreement`。`comparability` 为 `comparable` / `scenario` / `non-comparable`；`pointEstimateAllowed` 只有 comparable 为 true。估值区间是 v4 假设情景与内层区间的并集。 |
 
 `public/data/manifest.json`（`MANIFEST_PATH`）：
 
@@ -164,7 +176,7 @@ npm run verify       # lint → test → test:real → verify:data → smoke:pag
 
 `npm run verify:data`（`scripts/verify-data.mjs`）逐项检查：
 
-1. `POLICY_V1` 的 sha256 等于 `POLICY_V1_HASH`；
+1. `POLICY_V4` 的 sha256 等于 `POLICY_V4_HASH`；内层 `POLICY_V1` 仍须等于 `POLICY_V1_HASH`；
 2. committed artifact/manifest 可由已提交文件重算且字节一致（否则 `run npm run intrinsic`）；
 3. `publish.json` 存在且状态允许发布。`batch` 与重算的 artifact/manifest 字节一致，`generatedAt` 与 artifact 相同，`latestPeriod` 等于工件最大报告期。刷新批次的 `upstreamCheckedAt` 须不早于生成日，`rebuilt` 可沿用此前的核验时间或记录为未知。部分刷新及离线重算的未知核验时间会产生提示。
 4. `generatedAt` 距 120 天（`staleness.fundamentalsDays`）以内；超过只打 `warn`，不使校验失败（口径是“保留并标注”，过期由数值上的 `STALE_DATA` 披露）；
@@ -173,7 +185,7 @@ npm run verify       # lint → test → test:real → verify:data → smoke:pag
 6. `scripts/watchlist.json`、已提交快照、`catalog.json`、artifact entries 四者集合一致；
 7. manifest 里每个文件的 bytes/sha256 与磁盘一致；
 8. 每条 entry 的 reason/warning 都是已知代码，且带 `inputs.rate`；
-9. 快照 schema 的必需键存在；9 组 A/H 对照齐全；抽样重算 `SHSE:601398`、`NASDAQ:AAPL`、`NYSE:TSM` 一致。
+9. 快照 schema 的必需键存在；9 组 A/H 对照齐全；抽样重算 `SHSE:601398`、`NASDAQ:AAPL`、`NYSE:TSM` 一致（用 `publishedValue()` 带年度序列）。
 
 CI（`.github/workflows/pages.yml`）与本地 `npm run verify` 跑同一链；冒烟与浏览器套件另列。
 
@@ -188,21 +200,25 @@ CI（`.github/workflows/pages.yml`）与本地 `npm run verify` 跑同一链；�
 
 扩容先走[暂存流程](DATA_SOURCES.md)，通过核验后同步覆盖清单和生成数据。正式刷新用 `npm run refresh`；新增或替换后必须通过覆盖集合一致性检查。
 
-## 7. 当前发布（示例）
-
-以下数字随 `npm run refresh` 变化，**以 `public/data/intrinsic/v3.json` 为准**：
-
-- `generatedAt` 2026-11-26；`rates.asOf` 2026-11-26。政策哈希现为 `0617829e85bd3688712568b8c4b7ec193f9d7ff0a69034ae560eb2a781c2f51f`（2026-11-26 恢复质量门并将跨周期退出官方默认后，又收紧美股质量证据与清拒绝现金的同年要求；区间跟随已约束起点与留存硬上限仍保留）。本轮用同一份已扩容基本面离线重算官方值，没有新的网络刷新；`upstreamCheckedAt` 仍为 2026-11-26T04:09:35.563Z（真实上游核验时间，台北时间 12:09:35）。发布状态 `ok`，`scope=candidates`、`mode=all`，无 `partial` / `blocked`。
-- 利率：CNY 1.5914（asOf 2026-11-25，snapshot）、USD 4.85（asOf 2026-11-25，snapshot）、HKD 4.85（`usd_proxy` → USD）。要求回报仍是 `max(10%, ceil(报告币种十年期)+6)`，缺失回退 10%。因此人民币官方折现率仍是 10%，美元与港币仍为 11%（ceil(4.85)+6；上一批 USD 4.91 时同为 11%；此前美元十年期 5.07 时为 12%）。这是公式在现行收益率下的结果，不是改公式。当前已提交快照仍没有经核验的 `reporting_currency` 字段，因此读时派生：A 股人民币 10%，美国上市美元 11%，港股回退报价港币并代理美元，同为 11%。已对齐 A/H 组大约差 1 个百分点。这是数据缺口，不是给某对 A/H 写了不同公式，也不应把这 1 个百分点当成要保留的政策特征。
-- 声明、快照与估值条目各 1119 条，有值 909 条，拒绝 210 条（上一轮存托凭证换算后仍为 912 / 207；再上一轮恢复质量门、跨周期退出官方默认：911 / 208；路径约束重算：908 / 211；合入路径约束前：911 / 208；上一版 523 / 466 / 57；冻结 v2：407 / 93）。覆盖范围未改：仍含 `NYSE:BRK.B`、20 只热门代码与 596 只高市值候选；`GOOG` 与 `GOOGL` 同一发行人、同一经济口径。`CASH_UNRECONCILED` 46 条（仅对称差距大于 200% 时拒绝）；`CASH_MIDPOINT` 131 条。`THROUGH_CYCLE_BASE` 现为 0 条（检测仍保留作研究，官方不再采用、也不再发出）。留存绑定 53 条。`BASE_CASH_CONFIRMED` 7 条。`BASE_QUALITY_INSUFFICIENT` 13 条。新政策不再发出 `LATEST_FY_BASE`。`OWNER_BASE_GAP` 24 条。
-- 拒绝原因出现次数，`NO_GROWTH` 127、`NON_POSITIVE_EPS` 76、`NO_EPS` 56、`CASH_UNRECONCILED` 46、`UNSTABLE_BASE_REGIME` 13、`BASE_QUALITY_INSUFFICIENT` 13、`INDUSTRY_MODEL_PENDING` 3、`UNIT_UNRECONCILED` 3（`NYSE:PKX`、`NYSE:WF`、`NYSE:BCH` 已核单位错配、无法换算到报价单位，只针对这三只拒绝默认价）。同一证券可能有多个原因。
-- 过期基本面标记 `STALE_DATA` 201 条。`NORMALIZED_EPS` 497 条，`CASH_DIVERGENCE`（25–49%）118 条，`CASH_MIDPOINT` 131 条，`PERSISTENT_STEP_BASE` 290 条，`THROUGH_CYCLE_BASE` 0 条，`CASH_PERIOD_LAG` 753 条，`BASE_QUALITY_REDUCED` 75 条，`TTM_NONOPERATING` 14 条，`TTM_QUALITY_UNKNOWN` 18 条。`OWNER_BASE_GAP` 24 条，`REGIME_UNCERTAIN` 200 条，`SHORT_HISTORY` 219 条，`NO_WINDOW_ZERO_START` 151 条，`CAPPED_GROWTH` 153 条，`GROWTH_ABOVE_RETENTION` 53 条，`LIFE_BOOK_QUALITY` 3 条，`BASE_HISTORY_SHORT` 4 条，`BASE_CASH_CONFIRMED` 7 条。`SHARE_BASIS_UNVERIFIED` 596 条：报价源无市值，SEC 申报股数未能与报价单位交叉核对，故披露该缺口；已按核验表换算的存托凭证，每股数字已对齐报价单位，但股本总数仍未交叉核对。现行工件不再发出 `NEGATIVE_HISTORY_ZEROED`、`NEGATIVE_HISTORY_GROWTH`、`LATEST_FY_BASE` 或 `THROUGH_CYCLE_BASE`。模型为 `owner` 1032 条、`residual` 87 条（`NYSE:AIZ` 按 SEC SIC 6399 归入保险；因质量门恢复，与 `NYSE:PGR` 一同再次拒绝 `BASE_QUALITY_INSUFFICIENT`）。
-- REIT/炼化仅试算的三条记录带 `INDUSTRY_MODEL_PENDING` 和 `MODEL_CAVEAT`。`CLASSIFICATION_UNVERIFIED` 为 25 条。此前报价 213 条带日期更新、287 条失败后保留既有报价，`QUOTE_DATE_UNKNOWN` 由 140 条降至 75 条；随后对这 75 条用不复权日 K 回退补刷。日历推进又使 183 条 2026-11-18 报价跨过 7 天阈值，已用定向 `--mode=quotes` 刷回。当前 1119 条快照全部有交易日，`QUOTE_DATE_UNKNOWN` 0、`STALE_PRICE` 0，不编造缺失的报价日期，发布状态 `ok`。前后差异见 [RELEASE_V3.md](RELEASE_V3.md)。
-- 工件记录的币种覆盖仍是报价侧：CNY 50 条、USD 1018 条、HKD 51 条。已提交年报中折旧摊销每股字段覆盖 478 条，股份支付每股 383 条；经营现金流每股 397 条、资本开支每股 369 条（主要用于美国年报，工件中 342 条带 capex/OCF 诊断）。显式 `reporting_currency` 仍为 0，读时派生。
-
 本批扩容保留了原有 150 只的快照及默认估值，用同一份利率计算新增 350 只美国上市证券。新增名单以 2026 年 6 月底 Vanguard 500 Index Fund 权重排序，通过 2026 年 11 月 18 日 SPY 持仓的 CUSIP 与代码核对；收盘价使用 11 月 18 日的公开历史行情，财报按 SEC CIK 核验。存在未核实股本事件或无法对齐证券与财报的候选留在暂存报告中。[权重原表](https://www.sec.gov/Archives/edgar/data/36405/000003640526000473/0000036405-26-000473-index.htm) · [SPY 官方持仓](https://www.ssga.com/us/en/intermediary/etfs/state-street-spdr-sp-500-etf-trust-spy)
 
+## 7. 当前发布（示例）
+
+以下数字随 `npm run refresh` 变化，**以 `public/data/intrinsic/v4.json` 为准**：
+
+- v4 工件 `generatedAt` 2026-12-05，政策哈希 `8fd97b88622111b25b4deaba3586bc5a6ba74aaa95743ee27ca5c3e88273eefc`，文件 SHA-256 `20b664f825be496f6aa02b614a518213ca3d6f88e7f3d955994c91a21f63a270`。本批只用现有 1119 条快照离线重算，没有新的网络刷新；`publish.status` 为 `rebuilt`、`mode=intrinsic`、`scope=all`，沿用真实上游核验时间 `upstreamCheckedAt` 2026-11-28T00:31:09.502Z，无 `partial` / `blocked`。
+- 利率沿用 2026-11-25 快照：CNY 1.5914、USD 4.85、HKD 4.85（美元代理），`rates.asOf` 2026-11-26。官方折现率仍是人民币 10%、美元与港币 11%。当前已提交快照没有经核验的 `reporting_currency`，读时派生；这是数据缺口，不是为 A/H 写特例。
+- 声明、快照与估值条目仍各 1119 条，有值 907 条、拒绝 212 条，与 v3 工件的 907 / 212 相同：v4 只改变公开值和披露，不改变覆盖。拒绝原因：`NO_GROWTH` 127、`NON_POSITIVE_EPS` 76、`NO_EPS` 54、`CASH_UNRECONCILED` 46、`UNSTABLE_BASE_REGIME` 13、`BASE_QUALITY_INSUFFICIENT` 13、`UNIT_UNRECONCILED` 7、`INDUSTRY_MODEL_PENDING` 3。同一证券可能有多个原因。
+- 可比性：`comparable` 558、`scenario` 323、`non-comparable` 26；349 条有值的 `pointEstimateAllowed` 为 false，页面标“情景值”或“不可点估”，对比页最佳值只从 `comparable` 里选。`scenario` 的来源互有重叠：`CASH_UNAVAILABLE` 267、`ROUTE_UNVERIFIED` 48、`MODEL_DISAGREEMENT` 33、`TINY_PRICED_BASE` 26。现金核对值存在 567 条（含未触发上调的一致记录）；差距绝对值 ≥25% 的 `CASH_DIVERGENCE` 186 条只披露。
+- 公开基数构成：`normalized-cash` 279、`earnings-cash-agreement` 288、`normalized` 319、`persistent-step` 58、`median-fallback` 17、`midpoint` 6、`short-history` 2；拒绝记录无基数。模型仍为 `owner` 1032、`residual` 87。增长率中位数 5.96%。
+- 有值且有价的 907 条中，安全边际为负（高于价）335 条，中位 −43.85%，p10 −192.78%，p90 +38.35%；v3 同口径为 353 条、−48.47%、−209.16%、+35.08%——上调使高估程度略收窄，但不是全面转正。
+- 警告：`STALE_PRICE` 1119（报价日 2026-11-25 距工件日 10 天）、`STALE_DATA` 261、`SHARE_BASIS_UNVERIFIED` 595、`CASH_PERIOD_LAG` 753、`NORMALIZED_EPS` 497、`PERSISTENT_STEP_BASE` 292、`REGIME_UNCERTAIN` 200、`SHORT_HISTORY` 216、`CAPPED_GROWTH` 153、`NO_WINDOW_ZERO_START` 148、`BASE_QUALITY_REDUCED` 75、`GROWTH_ABOVE_RETENTION` 56、`CLASSIFICATION_UNVERIFIED` 25、`OWNER_BASE_GAP` 25、`TTM_QUALITY_UNKNOWN` 19、`EARNINGS_DATE_UNKNOWN` 16、`TTM_NONOPERATING` 14、`RATE_FALLBACK` 7、`BASE_CASH_CONFIRMED` 7、`BASE_HISTORY_SHORT` 4、`MODEL_CAVEAT` 3、`LIFE_BOOK_QUALITY` 3。`CASH_MIDPOINT` 仍 133 条（内层 v3 路径）。现行工件不发出 `NEGATIVE_HISTORY_ZEROED`、`NEGATIVE_HISTORY_GROWTH`、`LATEST_FY_BASE` 或 `THROUGH_CYCLE_BASE`。
+- 币种覆盖仍是报价侧：CNY 50、USD 1018、HKD 51。REIT/炼化的 O、WELL、PSX 仍为 `INDUSTRY_MODEL_PENDING` + `MODEL_CAVEAT`，仅试算。
+- 前后差异、未满足的替换条件与回滚见 [RELEASE_V4.md](RELEASE_V4.md)。本批没有改报价日期、财务数值或 `as_of`。
+
 ## 8. 默认估值的适用边界与升版验证
+
+v4 是实验发布层，不是已验证的新估值理论。独立复核（`eval/V4_REPLACEMENT_REVIEW_20261128.md`）给出的替换准备度为 2.1/5：完整替换 v3 为 NO-GO，只能作为本地预览或影子口径继续验证。已满足的是工件重建、数据校验、回滚退回 v3、可比性分级披露和冻结回放；未满足的是完整浏览器链路、独立价格/现金目标检验、达到预定样本量的安全边际检验，以及 349 条情景值在生产链路里被当作点值的历史习惯。满足条件和证据缺口以该复核为准。
 
 个股页、自选与对比共用每家公司在同一时点的一个默认公允价值。适用路径由系统按企业经济特征与数据质量确定。方法页提供[历史研究数据](../public/research)。
 

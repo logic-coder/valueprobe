@@ -1,0 +1,90 @@
+# v4 实验发布记录
+
+日期：2026-12-05。状态：**本地实验发布层，尚未推送，未替换线上 v3**。线上 GitHub Pages 仍是 v3；本地 `POLICY_VERSION` 已指向 v4，便于把完整链路、数据契约和回滚先走一遍。
+
+v4 不是新估值理论，也不是对 v3 的统计验证。它只做三件事：把 v3 从“唯一发布层”降为内层基线，叠加一条有证据门槛的现金上调层，并把“这个数字能不能当点值用”做成可计算的发布分级。独立复核（`eval/V4_REPLACEMENT_REVIEW_20261128.md`）结论为完整替换 NO-GO、准备度 2.1/5；本记录按“本地预览”而非“上线”验收。
+
+## 相对于 v3 的改动
+
+- **内层 v3 冻结。** `policyValue()` 与 `POLICY_V1` 保留原实现和原哈希 `5c2a3859…`，继续给历史回放、预测检验和诊断做基线。v4 新代码只在 `publishedValue()` 与 `evaluateV4()` 层；v3 拒绝的 212 条原样拒绝，不因口径升级复活。
+- **现金上调，不下调。** 只对非金融有值记录；最近三个财年的每股自由现金流必须连续、都为正，且最新 EPS 日期等于第三个现金日期，取中位数。中位数领先内层盈利基数超过 10% 时，把折现基数改为盈利 + 2/3 差额；未超过 10% 保留盈利基数，现金更低也不降低。金融机构、现金不齐或没有现金不上调。
+- **双模型与区间取并。** 同时算只用盈利基数的诊断值；对称差距超过 50% 标 `MODEL_DISAGREEMENT`。区间取四个折现/增速情景在“上调基数”与“盈利基数”两条路径上的有效极值，再与 v3 区间并集；`mid` 仍等于公开值并落在区间内。
+- **可比性分级。** 值/价低于 0.1、缺现金、路由证据不足、双模型差距过大或极小价基，分别进入 `scenario` / `non-comparable`；只有 `comparable` 允许点估计标记并参与对比页“最佳”。个股页、自选、对比共用这一份分级。
+- **披露字段。** 工件新增 `comparability`、`pointEstimateAllowed`、`crossModelGapPct`、`baseKind`、`cash` 与 `terminalShare`；v4 原因码 `V4_INPUT_MISSING` / `V4_NO_POSITIVE_VALUE`，警告 `CASH_UNAVAILABLE` / `ROUTE_UNVERIFIED` / `MODEL_DISAGREEMENT` / `TINY_PRICED_BASE`。
+
+## 覆盖与分布
+
+1119 条快照中 **907 条有值 / 212 条拒绝**；拒绝集合与 v3 完全一致。有值中 `comparable` 558 条、`scenario` 323 条、`non-comparable` 26 条，因此 **349 条（38.5%）不能作为点估计使用**。
+
+| 项 | 数量 / 分布 |
+| --- | --- |
+| 基数模型 | owner 1032、residual 87 |
+| 基数类型 | normalized-cash 279、earnings-cash-agreement 288、normalized 319、persistent-step 58、median-fallback 17、midpoint 6、short-history 2 |
+| 现金上调 | CASH_UNAVAILABLE 267、现金交叉核对有值 567 |
+| 现金差距（有值中） | p10 −30.15%、中位 +4.47%、p90 +16.74% |
+| 双模型分歧 | MODEL_DISAGREEMENT 33 |
+| 路由/价基披露 | ROUTE_UNVERIFIED 48、TINY_PRICED_BASE 26 |
+| 现金差 ≥25% 披露 | CASH_DIVERGENCE 186 |
+| 安全边际（467 条有价有值） | 高估 335、p10 −192.78%、中位 −43.85%、p90 +38.35% |
+| 币种 | USD 1018、HKD 51、CNY 50 |
+
+覆盖没有变多，只是同一批有值记录的基数、区间和可用性标记变了。相对 v3，有值记录的值普遍上移：中位值变化和 349 条不可点估是这一轮最需要读者知道的两件事。
+
+## 数据、利率与发布状态
+
+- 利率沿用 2026-11-26 快照：CNY 1.5914、USD 4.85，HKD 代理 USD；向上取整加 6 后人民币 10%、美元/港币 11%，夹在 0–50。利率未刷新，`rates.asOf` 为 2026-11-26。
+- 报价日 2026-11-25，全部 1119 条超过 7 天，`STALE_PRICE` 1119。v3 引用同一报价，安全边际的分母一致；刷新报价后应重新生成，不能把旧价当当天价。
+- 发布状态 `rebuilt`（`mode=intrinsic`，`scope=all`），继承真实 `upstreamCheckedAt` 2026-11-28T00:31:09.502Z，没有冒充新的上游核验。
+- 跨上市 9 对仍全部有值；比亚迪 A/H 差 −53.36%，在既有 55% 临时复核上限内，2027-02-25 到期。v4 改变两侧值但未改变配对门禁。
+
+## 验证状态：协议未通过（blocked）
+
+`public/research/v4-research-validation.json` 的 `status` 是 `blocked`，`finalHoldout.tenYearSafetyMargin.passed` 为 `false`。冻结 2016 面板的安全边际检验只把口径当“有信号”的 3 条进入，其中 2 条经济结果可判定，未达到修订后的 7 条；同时未解决信号比例 1/3 超过 25%，候选拒答率 27.78% 超过 25%，覆盖率相对基线下降 25 个百分点，配对样本 17 条低于 20。8 个检查里只有经济幅度（+21.43%，阈值 2%）与未错失机会回归（0）通过。
+
+协议把 `minimumResolvedSignals` 从 20 改成 7，依据是基线 v3 在面板上解出 7 条信号；但 v4 的现金上调把信号集合收窄到 3 条，所以 7 仍是候选过不去的门槛。这个差距没有在改动协议时预见到，本轮按原样记录，不回头再降门槛。
+
+`promotion` 的阻断项是 `V4_RESEARCH_ENGINEERING_GATE_FAILED` 和 `V4_RESEARCH_PRIMARY_MARGIN_NOT_MET`。工程三项 `zeroCriticalFindings`、`independentApproval`、`rollbackDrill` 仍为 `false`；主检验的 MAE 虽有改善（1.8628→1.6183），p90 误差和区间分数变差，保险、工业子组也有回归。独立复核结论（NO-GO、2.1/5）因此仍然成立。
+
+## 工件与校验
+
+| 项 | 值 |
+| --- | --- |
+| `POLICY_VERSION` | `v4` |
+| 政策哈希 | `8fd97b88622111b25b4deaba3586bc5a6ba74aaa95743ee27ca5c3e88273eefc` |
+| 工件 SHA-256 | `20b664f825be496f6aa02b614a518213ca3d6f88e7f3d955994c91a21f63a270` |
+| 工件生成日 | 2026-12-05 |
+| 发布批次 | `555c6c9adafdeeff4bf87f032343a1f2326112f1543118dbd344f2985759979a` |
+| v3 工件 | 未改动，SHA-256 `4d623094fe78d15c8b88e58279cb373729dd6bf1f9b68eeefd416fd5d9e75ea0` |
+
+`npm run verify:data` 覆盖政策哈希、工件可重复重建、发布状态与批次、独立重算 601398 / AAPL / TSM、跨上市差距和代码字典，本轮全部通过。当前只有一条允许警告：本地重建无法证明上游核验时间，因此发布状态保留 `rebuilt` 与继承时间。
+
+## 接口与页面
+
+- `publishedValue()` 只返回公开工件形状；页面不直接 import `valuationV4.js`。`policyValue()` 未被替换，研究脚本继续按 v3 冻结口径跑。
+- 个股页只在发布记录上显示可比性标签与现金交叉行；`scenario` / `non-comparable` 显示“情景值/不可点估”，试算按钮仍可打开本地通用 DCF。自选、对比读取同一分级，对比“最佳”只收可比且允许点估的记录。
+- 历史页、方法页下载指向 `v4.json`；`v3.json` 保留可读。
+
+## 测试与门禁
+
+- 单测 82 文件 / 821 条通过；其中新增/修订了政策哈希、代表值（AAPL baseKind、GPC、FISV、PFE）、发布映射、可比性排序和现金流基数边界。
+- `npm run verify` 全链路通过：lint、821 条单测、真实公司集、`verify:data`、Pages 静态 smoke 30 项。
+- 生产构建与上传门禁已在本机跑通：构建成功，`test:e2e:upload` 7/7 通过；此前 `spawn EPERM` 为瞬时故障。`dist` 已是本轮源码构建。
+- 历史冻结回放 `npm run research:check` 仍只回放 v1 内核，不受 v4 影响。
+
+## 回滚
+
+把 `POLICY_VERSION` 改回 `v3`，恢复 `POLICY_V1_HASH` 与发布校验中的 v4 哈希，保留 `v4.json` 备查，重新生成 `v3` 工件与 publish 批次。因为 v3 工件、冻结内核和 `policyValue()` 都未改动，回滚不需要重算历史。不要删除 `v3.json`，也不要用 v4 字节覆盖它。
+
+## 位置
+
+`src/lib/{policy,valuationV4,reasons}.js`、`src/components/DcfCalculator.vue`、`src/components/dcf/DcfResultBar.vue`、`src/store/policy.js`、`src/pages/ComparePage.vue`、`src/views/watchlistView.js`、`src/i18n/{zh-Hans,en-US}.json`、`src/i18n/legal-messages.js`、`scripts/lib/policy-artifact.mjs`、`scripts/verify-data.mjs`、`public/data/intrinsic/v4.json`、`public/data/manifest.json`、`public/data/publish.json`、`docs/{POLICY,CALCULATION,DEVIATIONS}.md`。
+
+## 已知缺口（发布前必须保留在明面上）
+
+1. 349 条有值记录不可点估，其中 26 条连情景都不算；头条仍会被截图传播，需要标签和文案持续存在。
+2. 安全边际检验未通过：冻结 2016 面板只有 3 条信号、2 条可判定，低于协议已下调后的 7 条；未解决比例、拒答率、覆盖率与配对样本也同时超限。协议门槛是按基线解出数下调的，没有预见候选会把信号集合收窄。
+3. 现金上调依赖三连正现金流，资本开支重的成长公司和现金缺失公司会被系统性排除在上调之外。
+4. 折现率、终值增速和增速路径仍与 v3 相同，没有做风险溢价或衰减校准；v4 不解决“方法为什么这样折现”。
+5. 报价全过期、线上兼容性未验证；本地构建与浏览器门禁已跑通，仍需在 CI 的干净环境复核。
+
+这不是投资建议。

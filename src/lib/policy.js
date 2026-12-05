@@ -8,10 +8,14 @@
 import { adoptGrowth, officialGrowth, retentionCap, MAX_UNDERWRITTEN_GROWTH, MIN_CLEAN_YEARS, REGIME_GAP_PP, BAND_GROWTH_SPREAD } from './assumptions'
 import { cashflowCurrency, reportingCurrency, reportingCurrencySource, rateForCurrency, EQUITY_PREMIUM, FALLBACK_DISCOUNT_RATE, REQUIRED_RETURN_FLOOR } from './riskFree'
 import { blendOfficialBase, DCF_DEFAULTS, marginOfSafety, preferredEps, presentValue, residualIncomeValue, round2, valueBand } from './dcf'
+import { evaluateV4, V4_POLICY } from './valuationV4'
 import { orderBy, REASON, REASON_ORDER, WARNING, WARNING_ORDER } from './reasons'
 import { quoteUnitUnreconciled } from './unreconciledUnits'
 
-export const POLICY_VERSION = 'v3'
+export const POLICY_VERSION = 'v4'
+
+/** Frozen v3 release label: research replays still reproduce v3, not the published v4. */
+export const POLICY_V3_VERSION = 'v3'
 
 const deepFreeze = (value) => {
   if (value && typeof value === 'object') {
@@ -22,7 +26,7 @@ const deepFreeze = (value) => {
 }
 
 export const POLICY_V1 = deepFreeze({
-  version: POLICY_VERSION,
+  version: 'v3',
   // Semantics added in v3; listed here so the pinned hash changes with them.
   revision: {
     classification: 'industry+ocf+columns',
@@ -105,6 +109,37 @@ export const POLICY_V1 = deepFreeze({
 // sha256(JSON.stringify(POLICY_V1)); pinned by tests/unit/policy.test.js so an
 // unversioned policy edit cannot ship.
 export const POLICY_V1_HASH = '5c2a3859dd7605cbdce1076d1ed58e1f362f61bfed41c859fcfca83458c9a91b'
+
+// v4 published policy: v3 stays the baseline implementation; v4 only lets an
+// after-capex cash lead raise the owner base, and labels how far the point
+// estimate can be trusted. Financials keep the residual-income model.
+export const POLICY_V4 = deepFreeze({
+  version: POLICY_VERSION,
+  revision: {
+    ownerModel: V4_POLICY.ownerModel,
+    ownerModelWeight: V4_POLICY.ownerModelWeight,
+    cashLeadThresholdPct: V4_POLICY.cashLeadThresholdPct,
+    comparability: 'comparable/scenario/non-comparable',
+    terminalShareDisclosed: true,
+    publicationGate: POLICY_V1.revision.publicationGate,
+    quoteUnits: POLICY_V1.revision.quoteUnits,
+  },
+  basis: POLICY_V1.basis,
+  model: POLICY_V1.model,
+  trialOnlyIndustries: POLICY_V1.trialOnlyIndustries,
+  horizon: POLICY_V1.horizon,
+  growth: POLICY_V1.growth,
+  discount: POLICY_V1.discount,
+  price: POLICY_V1.price,
+  staleness: POLICY_V1.staleness,
+  comparison: POLICY_V1.comparison,
+  band: POLICY_V1.band,
+  crossListing: POLICY_V1.crossListing,
+  terminalShareDisclosed: POLICY_V1.terminalShareDisclosed,
+})
+
+// sha256(JSON.stringify(POLICY_V4)); pinned by tests and verify-data.
+export const POLICY_V4_HASH = '8fd97b88622111b25b4deaba3586bc5a6ba74aaa95743ee27ca5c3e88273eefc'
 
 const num = (value) => {
   if (value === null || value === undefined || value === '') return null
@@ -541,12 +576,63 @@ export function policyValue (stock, { rates = null, rate, generatedAt = null } =
   }, reasons, warnings)
 }
 
+/**
+ * The v4 published value. policyValue() stays the v3 baseline (research replays
+ * pin it); evaluateV4() may raise the owner base when after-capex cash leads
+ * earnings, and marks how comparable the point estimate is. Cash never lowers
+ * the base here. Refusals keep the v3 reasons.
+ */
+export function publishedValue (stock, annual = [], { rates = null, rate, generatedAt = null } = {}) {
+  const v3 = policyValue(stock, { rates, rate, generatedAt })
+  const v4 = evaluateV4(stock, annual, { v3 })
+  const warnings = [...v3.warnings]
+  const inputs = { ...v3.inputs }
+  for (const code of v4.reasons) {
+    if (code === 'V4_CASH_UNAVAILABLE') warnings.push(WARNING.CASH_UNAVAILABLE)
+    else if (code === 'V4_ROUTE_UNVERIFIED') warnings.push(WARNING.ROUTE_UNVERIFIED)
+    else if (code === 'V4_MODEL_DISAGREEMENT') warnings.push(WARNING.MODEL_DISAGREEMENT)
+    else if (code === 'V4_TINY_PRICED_BASE') warnings.push(WARNING.TINY_PRICED_BASE)
+  }
+  if (v4.status !== 'ok') {
+    return {
+      ...v3, status: 'refused', value: null, band: null, terminalShare: null, cash: null,
+      reasons: orderBy(v4.reasons, REASON_ORDER), warnings: orderBy(warnings, WARNING_ORDER), inputs,
+    }
+  }
+  if (v4.cash) {
+    inputs.cashModelBase = v4.inputs.cashModelBase
+    inputs.cashMedian = v4.cash.base
+    if (Math.abs(v4.cash.gapPct) >= 25) warnings.push(WARNING.CASH_DIVERGENCE)
+  }
+  inputs.model = v4.model === 'residual-income' ? POLICY_V1.model.financialInstitution : POLICY_V1.model.nonFinancial
+  inputs.eps = v4.inputs.base
+  inputs.ownerBase = v4.inputs.ownerBase
+  inputs.growth = v4.growth.start
+  inputs.baseKind = v4.model === 'normalized-cash' ? 'normalized-cash'
+    : v4.model === 'earnings-cash-agreement' ? 'earnings-cash-agreement' : v3.inputs.baseKind
+  inputs.comparability = v4.comparability
+  inputs.pointEstimateAllowed = v4.pointEstimateAllowed
+  inputs.crossModelGapPct = v4.crossModelGapPct
+  const margin = v3.comparisonStatus ? null : Number(marginOfSafety(v3.price, v4.value))
+  return {
+    ...v3,
+    value: v4.value,
+    band: { ...v4.band, mid: v4.value },
+    terminalShare: v4.terminalShare ?? v3.terminalShare,
+    cash: v4.cash,
+    marginOfSafety: Number.isFinite(margin) ? margin : null,
+    reasons: [],
+    warnings: orderBy(warnings, WARNING_ORDER),
+    inputs,
+  }
+}
+
 /** Editorial summary of the policy, for the method page. Values stay code-owned. */
 export function policySummary () {
   return {
     version: POLICY_VERSION,
-    // Semantics added in v3; listed here so the pinned hash changes with them.
-    revision: { ...POLICY_V1.revision },
+    revision: POLICY_VERSION === 'v4' ? { ...POLICY_V4.revision } : { ...POLICY_V1.revision },
+    ...(POLICY_VERSION === 'v4' ? { ownerModel: POLICY_V4.revision.ownerModel } : {}),
     cashCrossCheck: POLICY_V1.revision.cashCrossCheck,
     basis: POLICY_V1.basis,
     models: { ...POLICY_V1.model },

@@ -108,7 +108,7 @@ export function evaluateV4 (stock, annual = [], { v3, roe: roeOverride = null } 
   if (v3.status !== 'ok') {
     return {
       status: 'refused', value: null, band: { low: null, mid: null, high: null },
-      model: null, comparability: 'refused', pointEstimateAllowed: false,
+      model: null, comparability: 'refused', pointEstimateAllowed: false, terminalShare: null, cash: null,
       reasons: v3.reasons, payout, route, crossModelGapPct: null,
     }
   }
@@ -126,7 +126,7 @@ export function evaluateV4 (stock, annual = [], { v3, roe: roeOverride = null } 
     return {
       status: 'refused', value: null, band: { low: null, mid: null, high: null },
       model: null, comparability: 'refused', pointEstimateAllowed: false,
-      reasons: ['V4_INPUT_MISSING'], payout, route, crossModelGapPct: null,
+      reasons: ['V4_INPUT_MISSING'], payout, route, crossModelGapPct: null, terminalShare: null, cash: null,
     }
   }
   const roe = positive(roeOverride) ?? (book ? round4(base / book * 100) : null)
@@ -145,8 +145,17 @@ export function evaluateV4 (stock, annual = [], { v3, roe: roeOverride = null } 
     return {
       status: 'refused', value: null, band: { low: null, mid: null, high: null },
       model, comparability: 'refused', pointEstimateAllowed: false,
-      reasons: ['V4_NO_POSITIVE_VALUE'], payout, route, crossModelGapPct: null, roe,
+      reasons: ['V4_NO_POSITIVE_VALUE'], payout, route, crossModelGapPct: null, roe, terminalShare: null, cash: null,
     }
+  }
+  // Terminal share and the after-capex cash cross-check reuse the published path.
+  let terminalShare = null
+  let cash = null
+  if (!financial) {
+    const parts = presentValue(0, years, r, g, ownerBase, terminal, inputs.yearsOfTerminalGrowth, false)
+    if (parts.growthValue + parts.terminalValue > 0) terminalShare = round4(parts.terminalValue / (parts.growthValue + parts.terminalValue))
+    const cashMid = cashBase === null ? null : valueAt(r, g, cashBase)
+    if (positive(cashMid)) cash = { value: round2(cashMid), base: cashBase, gapPct: round4((cashMid / mid - 1) * 100) }
   }
   const band = bandOf(valueAt, r, g, terminal, cashBase ? 15 : roe,
     cashBase && !financial ? (discount, growth) => valueAt(discount, growth, base) : null)
@@ -164,7 +173,7 @@ export function evaluateV4 (stock, annual = [], { v3, roe: roeOverride = null } 
   if (tiny) reasons.push('V4_TINY_PRICED_BASE')
   const comparability = tiny ? 'non-comparable' : reasons.length ? 'scenario' : 'comparable'
   return {
-    status: 'ok', value: round2(mid), band, model, comparability,
+    status: 'ok', value: round2(mid), band, terminalShare, cash, model, comparability,
     pointEstimateAllowed: comparability === 'comparable', reasons, payout, route,
     crossModelGapPct, diagnosticValue: round2(alternative), roe, cashBase,
     growth: { start: g, low: Math.max(0, g - V4_POLICY.growthSpread), high: Math.min(g + V4_POLICY.growthSpread, 15, cashBase ? 15 : roe ?? 15) },

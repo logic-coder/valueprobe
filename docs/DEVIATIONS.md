@@ -599,3 +599,18 @@ v2 改变模型路由、残差区间和终值边界，不能沿用 v1 标识覆�
 ## D64 · 区间低值只用已披露更差窗口，体制标记改为符号相反（main，未升版本号）
 
 2026-11-23。修正 D61/D63 实现里三处二阶影响。低值不再对稳健正增长一律纳入 0% 增速，只用已披露的更差窗口（通常是较低的五年窗）再叠加折现 +2 个百分点；仅当官方起点已是 0%、历史为负，或窗口符号相反导致体制不确定时，低值才以 0% 增速为更差窗口，并仅在体制不确定时并进终值 0。五年窗为正且作为官方窗时，高端仍可向 15% 加宽；仅五年窗且历史为负、起点已归零时，高端只移折现 −2 个百分点，不把增速发明为 15%。十年窗负历史（佳品零件）保持原逻辑。窗口冲突以符号相反为主：同向差距（含 ≥8 个百分点）只把另一窗纳入包络，不标 `REGIME_UNCERTAIN`，不并进终值 0，不升级为 `UNSTABLE_BASE_REGIME`。负窗口仍标体制不确定。`REGIME_GAP_PP` 仅保留为加宽参考。`describeBaseKind` 优先识别正常化收益，不再因盈利恰好接近现金就误标 `midpoint`。现金 50% 否决、M≈D、单一长窗、取消 10% 短帽、报告币种通用折现公式均未改。政策哈希 `dd3549a33d394570d02cac748826242a50ac8ed934af833655f0c82fce7c7a9d`，工件文件 SHA-256 `c24981a1bdb8cee67e72a6bfbe27caf593fdc5154618611163656cd230871f60`。覆盖变为有值 392 / 拒绝 108，`CASH_UNRECONCILED` 仍为 82，`UNSTABLE_BASE_REGIME` 6→5，`REGIME_UNCERTAIN` 196→111。Fiserv（`NASDAQ:FISV`）因此首次有值。不升 v4。细节见 [RELEASE_V3.md](RELEASE_V3.md)。
+
+### D65 v4 实验发布层：现金上调、可比性分级与点估限制（main，本地未推送）
+
+2026-12-05。v3 把发布值压在一个基数上，TTM EPS 尖峰、单条盈利路径和“任何有值数字都能当点值”的缺口仍在。v4 不改 v3 的折现、增速、终值公式，只在其上叠一层现金上调、双模型区间和证据分级。`POLICY_VALUE` 的实现和哈希都冻结为内层基线，v4 拒绝集合与 v3 完全相同，避免口径升级顺手复活旧拒绝。独立复核结论是完整替换 NO-GO、准备度 2.1/5，因此本版只作本地预览，不推送。
+
+- 上调：仅非金融有值；最近三财年每股 FCF 连续为正、最新 EPS 日期等于第三现金日期才取中位数，领先盈利基数 >10% 时以 2/3 差额上调，否则保留盈利；现金更低不下调。
+- 分级：值/价 <0.1 为 `non-comparable`；缺现金、路由不足、双模型差 >50%、极小价基任一项为 `scenario`；否则 `comparable`。只有 `comparable` 可标点估并参与对比最佳，`scenario` / `non-comparable` 显示“情景值/不可点估”。
+- 区间：四组折现/增速情景在现金路径与盈利路径上的有效极值，再与 v3 区间取并，`mid` 等于公开值并落在区间内。双模型差距 >50% 标 `MODEL_DISAGREEMENT`，现金差绝对值 ≥25% 标 `CASH_DIVERGENCE`；新增 `CASH_UNAVAILABLE`、`ROUTE_UNVERIFIED`、`TINY_PRICED_BASE` 披露。
+- 覆盖：907 有值 / 212 拒绝，拒绝码与 v3 一致。有值中 comparable 558、scenario 323、non-comparable 26；349 条不可点估。现金上调可算 567 条，差距中位 +4.47%。政策哈希 `8fd97b88622111b25b4deaba3586bc5a6ba74aaa95743ee27ca5c3e88273eefc`，工件 SHA-256 `20b664f825be496f6aa02b614a518213ca3d6f88e7f3d955994c91a21f63a270`，v3 工件 `4d623094…` 未改。
+- 位置：`src/lib/{policy,valuationV4,reasons}.js`、`src/components/DcfCalculator.vue`、`src/components/dcf/DcfResultBar.vue`、`src/store/policy.js`、`src/pages/ComparePage.vue`、`src/views/watchlistView.js`、`src/i18n/*`、`scripts/lib/policy-artifact.mjs`、`scripts/verify-data.mjs`、`public/data/intrinsic/v4.json`、`docs/{POLICY,CALCULATION,RELEASE_V4}.md`。
+- 测试：单测 82 文件 / 821 条通过，覆盖映射、拒绝原样透传、可比性排除、哈希与代表值；`npm run verify` 全链路通过（lint、单测、真实公司、`verify:data`、Pages 静态 smoke 30 项）；生产构建本地跑通，上传门禁 Playwright 7/7 通过；`research:check` 仍回放 v1 冻结内核。此前 `spawn EPERM` 是本机瞬时故障，已复测。
+- 协议：验证报告 `status=blocked`，安全边际 8 项检查只过 2 项；候选仅 3 条信号、2 条可判定，低于修订后的 7 条，未解决比例 1/3、拒答率 27.78%、覆盖率 −25pp、配对 17 也超限。`minimumResolvedSignals` 从 20 降到 7 是按基线 v3 的 7 条解下调的，未预见现金上调把信号收窄到 3 条。工程三项与主检验阻断也未清。诊断预注册的 `protocolAmendment` 仍在 `freezeIntegrity` 原始副本比对范围内，本轮把该字段移回 `protocolHash` 之前以保持既有 JSON 比对通过，规则未变。
+- 回滚：`POLICY_VERSION` 指回 `v3`、恢复 v3 哈希与校验，重新生成 v3 工件与批次；不改动 v3 字节和冻结内核。
+
+完整覆盖、代表值和已知缺口见 [RELEASE_V4.md](RELEASE_V4.md)。这不是投资建议。

@@ -15,7 +15,7 @@ const evidence = { entryAt: '2015-03-03', event, basis, statements }
 
 describe('cash periods across a security succession', () => {
   it('selects one transition statement on the documented accounting basis', () => {
-    expect(bridgeOneForOneAnnualCash(evidence)).toEqual({ status: 'continuous-reported-periods', rows: statements })
+    expect(bridgeOneForOneAnnualCash(evidence)).toEqual({ status: 'continuous-reported-periods', rows: statements.slice(0, 10) })
   })
 
   it('requires the timing evidence even for a one-for-one exchange', () => {

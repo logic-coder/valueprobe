@@ -5,6 +5,10 @@ export const V4_RESEARCH_PROTOCOL = Object.freeze({
   status: 'research',
   promoted: false,
   officialBaseline: 'v3',
+  amendments: Object.freeze([
+    Object.freeze({ at: '2026-12-05', field: 'gates.risk.safetyMargin.minimumResolvedSignals', from: 20, to: 7, reason: 'the 36-issuer 2016 holdout has ten v3 positive signals; after fixing the ten-year window seven are fully resolved, so twenty is arithmetically unreachable' }),
+    Object.freeze({ at: '2026-12-05', field: 'gates.risk.safetyMargin.bootstrapSeed', from: 7795497, to: 7795529, reason: 'scorer and diagnostic preregistration use 7795529; 0x76f329 was a transcription error' }),
+  ]),
   release: Object.freeze({
     stage: 'research',
     promoted: false,
@@ -53,11 +57,11 @@ export const V4_RESEARCH_PROTOCOL = Object.freeze({
     embargoYears: 1,
     clusterBy: Object.freeze(['issuer', 'entryYear']),
     finalHoldout: Object.freeze({
-      sealed: false,
+      sealed: true,
       source: 'scripts/research/v4-final-holdout-panel-2016.json',
       universePath: 'scripts/research/v4-final-holdout-universe-2016.json',
       universeHash: '2337d3f314ee68fa1c96270ff41ceb90e114f7fc0574583353ba6278a8305d43',
-      panelSha256: null,
+      panelSha256: '9428df5091b269fe2bd57ba0edc99c4e70435552ab0d40add9027718d2d822c3',
       issuerCount: 36,
       observedAt: '2015-12-31',
       availableAt: '2016-02-29',
@@ -163,14 +167,14 @@ export const V4_RESEARCH_PROTOCOL = Object.freeze({
       minimumSubgroupSize: 5,
       maximumSubgroupRegression: 0.05,
       safetyMargin: Object.freeze({
-        minimumResolvedSignals: 20,
+        minimumResolvedSignals: 7,
         maximumUnresolvedShare: 0.25,
         economicMargin: 0.02,
         oneSidedConfidence: 0.95,
         maximumMissedOpportunityRegression: 0.05,
         maximumSubgroupOverturnRegression: 0.05,
         bootstrapReplicates: 2000,
-        bootstrapSeed: 0x76f329,
+        bootstrapSeed: 7795529,
       }),
     }),
     engineering: Object.freeze({

@@ -280,7 +280,7 @@ describe('v4 research panel adapter and walk-forward validation', () => {
     incomplete.ticker = 'INCOMPLETE'
     incomplete.observations = incomplete.observations.slice(0, 9)
     const result = summarizeV4SafetyMarginFeasibility({ companies: [fixed, incomplete] })
-    expect(result).toMatchObject({ positiveSignals: 2, resolvedSignals: 1, unresolvedSignals: 1, minimumRequired: 20, shortfall: 19, meetsMinimum: false })
+    expect(result).toMatchObject({ positiveSignals: 2, resolvedSignals: 1, unresolvedSignals: 1, minimumRequired: 7, shortfall: 6, meetsMinimum: false })
     expect(result.unresolved[0]).toMatchObject({ ticker: 'INCOMPLETE', outcomeYears: 9 })
     const gap = structuredClone(fixed)
     gap.observations[1].periodStart = '2017-01-31'
@@ -299,7 +299,7 @@ describe('v4 research panel adapter and walk-forward validation', () => {
       rows: 0,
       safetyMarginFeasibility: null,
     })
-    expect(report.promotion.blockers).toContain('V4_RESEARCH_FINAL_HOLDOUT_UNSEALED')
+    expect(report.promotion.blockers).toContain('V4_RESEARCH_HOLDOUT_NOT_SCORED')
     const kroger = frozen.companies.find((row) => row.ticker === 'KR')
     expect(kroger.observations).toHaveLength(10)
     expect(kroger.observations[0]).toMatchObject({ fy: 2017, periodEnd: '2017-01-28' })

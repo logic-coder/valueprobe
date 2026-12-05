@@ -169,7 +169,7 @@
       <div class="panel__head"><span class="panel__title">{{ t('method_repro_title') }}</span></div>
       <div class="panel__body">
         <p>{{ t('method_repro_body') }}</p>
-        <p><a :href="dataBase + 'intrinsic/' + POLICY_V1.version + '.json'">{{ t('method_download') }}</a>
+        <p><a :href="dataBase + 'intrinsic/' + POLICY_VERSION + '.json'">{{ t('method_download') }}</a>
           · <a :href="REPO_URL + '/blob/main/docs/POLICY.md'" target="_blank" rel="noreferrer">{{ t('method_repro_link') }}</a></p>
       </div>
     </section>
@@ -197,7 +197,7 @@
 import { computed, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { getPolicyArtifact } from '../api/policy'
-import { POLICY_V1, policySummary } from '../lib/policy'
+import { POLICY_V1, POLICY_VERSION, policySummary } from '../lib/policy'
 import { REASON_CODES, WARNING_CODES } from '../lib/reasons'
 import { REPO_URL } from '../config/site'
 

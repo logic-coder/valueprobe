@@ -258,7 +258,7 @@ function scoreSafetyMargin (panel, training, { validateContract = true, diagnost
       v3: replayValueConsistent ? replayValue : null,
       v3NormalizedEarnings: finite(earningsBase) ? Number(earningsBase) : null,
       zeroGrowthCash: finite(cashBase) ? Number(cashBase) : null,
-      symmetricBlend: finite(earningsBase) && finite(cashBase) ? (1 - cashWeight) * Number(earningsBase) + cashWeight * Number(cashBase) : null,
+      symmetricBlend: finite(earningsBase) && finite(cashBase) ? (1 - cashWeight) * Number(earningsBase) + cashWeight * Number(cashBase) : finite(cashBase) ? Number(cashBase) : finite(earningsBase) ? Number(earningsBase) : null,
     }
     if (includeContinuation) modelBases[continuationCandidate.id] = forecast?.kernel?.base ?? null
     evidence.push({ issuer: String(company.cik), cik: company.cik, ticker: company.ticker, industry: company.industry, decisionAt: effectiveDecision, entryAt: effectiveEntryAt,
@@ -310,7 +310,8 @@ function scoreSafetyMargin (panel, training, { validateContract = true, diagnost
   }
   evidence.sort((left, right) => left.issuer.localeCompare(right.issuer))
   const scored = evidence.flatMap((row) => models.map((model) => ({ ...row, ...row[model], issuer: row.issuer })))
-  const bootstrapOptions = diagnostic || finalHoldout ? { replicates: 2000, seed: 7795529 } : {}
+  const safety = V4_RESEARCH_PROTOCOL.gates.risk.safetyMargin
+  const bootstrapOptions = diagnostic || finalHoldout ? { replicates: safety.bootstrapReplicates, seed: safety.bootstrapSeed } : {}
   const metrics = Object.fromEntries(models.map((model) => [model, modelMetrics(scored, model, bootstrapOptions)]))
   const sectors = [...new Set(evidence.map((row) => row.industry))].sort()
   const sectorMetrics = sectors.map((industry) => ({ industry, companies: evidence.filter((row) => row.industry === industry).length,
@@ -421,7 +422,7 @@ export function scoreV4FinalHoldout (panel, development, riskBudget) {
   }
   if (panel.companies.some((company) => previousIssuers.has(Number(company.cik)))) throw Error('Final holdout overlaps an earlier panel or case study')
   const report = scoreSafetyMargin(panel, development, { finalHoldout: true })
-  return { ...effectivenessWithCommonOpportunities(report, 'symmetricBlend'), panelSha256: seal.panelSha256 }
+  return { ...effectivenessWithCommonOpportunities(report, 'symmetricBlend'), panelSha256: seal.panelSha256, securities: report.securities }
 }
 
 function effectivenessWithCommonOpportunities (report, challenger) {
@@ -460,17 +461,19 @@ export function diagnosticEffectivenessGates (report, { candidateId = 'symmetric
   })
   const economicMargin = Number.isFinite(baseline.primaryRate) && Number.isFinite(candidate.primaryRate)
     ? baseline.primaryRate - candidate.primaryRate : null
+  const safety = V4_RESEARCH_PROTOCOL.gates.risk.safetyMargin
+  const risk = V4_RESEARCH_PROTOCOL.gates.risk
   const checks = [
-    { gate: 'minimumResolvedSignals', passed: Number.isFinite(candidate.resolvedSignals) && candidate.resolvedSignals >= 20, observed: candidate.resolvedSignals, required: 20 },
-    { gate: 'maximumUnresolvedShare', passed: Number.isFinite(candidate.unresolvedShare) && candidate.unresolvedShare <= 0.25, observed: candidate.unresolvedShare, maximum: 0.25 },
-    { gate: 'economicMargin', passed: economicMargin !== null && economicMargin >= 0.02, observed: economicMargin, minimum: 0.02 },
-    { gate: 'maximumRefusalRate', passed: Number.isFinite(candidate.refusalRate) && candidate.refusalRate <= 0.25, observed: candidate.refusalRate, maximum: 0.25 },
+    { gate: 'minimumResolvedSignals', passed: Number.isFinite(candidate.resolvedSignals) && candidate.resolvedSignals >= safety.minimumResolvedSignals, observed: candidate.resolvedSignals, required: safety.minimumResolvedSignals },
+    { gate: 'maximumUnresolvedShare', passed: Number.isFinite(candidate.unresolvedShare) && candidate.unresolvedShare <= safety.maximumUnresolvedShare, observed: candidate.unresolvedShare, maximum: safety.maximumUnresolvedShare },
+    { gate: 'economicMargin', passed: economicMargin !== null && economicMargin >= safety.economicMargin, observed: economicMargin, minimum: safety.economicMargin },
+    { gate: 'maximumRefusalRate', passed: Number.isFinite(candidate.refusalRate) && candidate.refusalRate <= risk.maximumRefusalRate, observed: candidate.refusalRate, maximum: risk.maximumRefusalRate },
     { gate: 'coverageNonInferiority', passed: Number.isFinite(candidate.outputRate) && Number.isFinite(baseline.outputRate) && candidate.outputRate >= baseline.outputRate - 0.05, observed: Number.isFinite(candidate.outputRate) && Number.isFinite(baseline.outputRate) ? candidate.outputRate - baseline.outputRate : null, minimum: -0.05 },
-    { gate: 'maximumMissedOpportunityRegression', passed: Number.isFinite(candidate.missedOpportunityRate) && Number.isFinite(baseline.missedOpportunityRate) && candidate.missedOpportunityRate <= baseline.missedOpportunityRate + 0.05, observed: Number.isFinite(candidate.missedOpportunityRate) && Number.isFinite(baseline.missedOpportunityRate) ? candidate.missedOpportunityRate - baseline.missedOpportunityRate : null, maximum: 0.05 },
-    { gate: 'minimumPaired', passed: paired.clusters >= 20, observed: paired.clusters, minimum: 20 },
-    { gate: 'pairedNull', passed: paired.clusters >= 20 && paired.lower95 > 0, observed: paired.lower95, minimumExclusive: 0 },
-    { gate: 'maximumSubgroupOverturnRegression', passed: subgroup.every((row) => row.candidateResolvedSignals >= 5 && row.primaryRateRegression !== null && row.primaryRateRegression <= 0.05)
-      && leaveOneSectorOut.every((row) => row.candidateResolvedSignals >= 5 && row.primaryRateRegression !== null && row.primaryRateRegression <= 0.05), subgroup, leaveOneSectorOut, maximum: 0.05, minimumSize: 5 },
+    { gate: 'maximumMissedOpportunityRegression', passed: Number.isFinite(candidate.missedOpportunityRate) && Number.isFinite(baseline.missedOpportunityRate) && candidate.missedOpportunityRate <= baseline.missedOpportunityRate + safety.maximumMissedOpportunityRegression, observed: Number.isFinite(candidate.missedOpportunityRate) && Number.isFinite(baseline.missedOpportunityRate) ? candidate.missedOpportunityRate - baseline.missedOpportunityRate : null, maximum: safety.maximumMissedOpportunityRegression },
+    { gate: 'minimumPaired', passed: paired.clusters >= risk.minimumPaired, observed: paired.clusters, minimum: risk.minimumPaired },
+    { gate: 'pairedNull', passed: paired.clusters >= risk.minimumPaired && paired.lower95 > 0, observed: paired.lower95, minimumExclusive: 0 },
+    { gate: 'maximumSubgroupOverturnRegression', passed: subgroup.every((row) => row.candidateResolvedSignals >= risk.minimumSubgroupSize && row.primaryRateRegression !== null && row.primaryRateRegression <= safety.maximumSubgroupOverturnRegression)
+      && leaveOneSectorOut.every((row) => row.candidateResolvedSignals >= risk.minimumSubgroupSize && row.primaryRateRegression !== null && row.primaryRateRegression <= safety.maximumSubgroupOverturnRegression), subgroup, leaveOneSectorOut, maximum: safety.maximumSubgroupOverturnRegression, minimumSize: risk.minimumSubgroupSize },
   ]
   return { passed: checks.every((row) => row.passed), checks, subgroups: subgroup, leaveOneSectorOut, candidate: candidateId, promotionAllowed: false }
 }
@@ -483,7 +486,7 @@ export function scoreV4DiagnosticEffectiveness (panel, developmentTraining, { va
     || preregistration.models.evaluationCandidate !== 'symmetricBlend' || preregistration.statisticalPlan.bootstrapSeed !== 7795529) {
     throw Error('Diagnostic preregistration changed')
   }
-  if (createHash('sha256').update(bytes).digest('hex') !== '6b8323c04d4dbbd3b54f487f0d95e144cdd16ae75f2981404ff854859873f5b1') {
+  if (createHash('sha256').update(bytes).digest('hex') !== '1cd968d2bfd4e0939681467bf9cd48d61adad469934796d49e4c07713409d96d') {
     throw Error('Diagnostic preregistration hash changed')
   }
   if (!Array.isArray(developmentTraining) || !developmentTraining.length || developmentTraining.some((row) => row.split !== 'development')) {

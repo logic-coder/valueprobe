@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import {
-  POLICY_V1, POLICY_V1_HASH, POLICY_VERSION, policyDiscountRate, policyEps, policyGrowth, policyModel, policyValue, quoteDateStatus,
+  POLICY_V1, POLICY_V1_HASH, POLICY_V4_HASH, POLICY_VERSION, policyDiscountRate, policyEps, policyGrowth, policyModel, policyValue, quoteDateStatus,
 } from '../../src/lib/policy'
 import { buildDefaults, presentValue, residualIncomeValue } from '../../src/lib/dcf'
 import { rateForCurrency, reportingCurrency } from '../../src/lib/riskFree'
@@ -26,7 +26,7 @@ const yieldOf = (stock) => rateForCurrency(rateRows, reportingCurrency(stock) ||
 describe('public policy is frozen', () => {
   it('pins the hash so an unversioned edit cannot ship', () => {
     expect(createHash('sha256').update(JSON.stringify(POLICY_V1)).digest('hex')).toBe(POLICY_V1_HASH)
-    expect(POLICY_VERSION).toBe('v3')
+    expect(POLICY_VERSION).toBe('v4')
   })
 
   it('keeps the contested constants explicit', () => {
@@ -446,7 +446,7 @@ describe('the committed artifact is what the policy produces', () => {
 
   it('covers the whole declared universe with the expected shape', () => {
     expect(artifact.policyVersion).toBe(POLICY_VERSION)
-    expect(artifact.policyHash).toBe(POLICY_V1_HASH)
+    expect(artifact.policyHash).toBe(POLICY_V4_HASH)
     const size = catalog.length
     expect(Object.keys(artifact.entries)).toHaveLength(size)
     expect(artifact.universe).toEqual({ declared: size, snapshots: size, missing: [] })
@@ -461,14 +461,14 @@ describe('the committed artifact is what the policy produces', () => {
     expect(entry('SHSE:601398').inputs.model).toBe('residual')
     expect(entry('NASDAQ:AAPL').value).toBe(150.47)
     expect(entry('NYSE:TSM')).toMatchObject({
-      value: 133.27, earningsDate: '2025-12-31', earningsPeriod: 'FY',
-      inputs: { eps: 4.90815, epsLatest: 10.65, reportingCurrency: 'TWD', perShareCurrency: 'USD' },
+      value: 176.59, earningsDate: '2025-12-31', earningsPeriod: 'FY',
+      inputs: { eps: 6.5033, epsLatest: 10.65, reportingCurrency: 'TWD', perShareCurrency: 'USD' },
     })
     expect(entry('NASDAQ:PDD')).toMatchObject({
       status: 'ok', value: 134.1, price: 87.42, marginOfSafety: 34.81,
       inputs: { epsLatest: 9.44, reportingCurrency: 'CNY', perShareCurrency: 'USD', discountRate: 10 },
     })
-    expect(entry('HKSE:00700')).toMatchObject({ status: 'ok', value: 314.46, warnings: expect.arrayContaining(['CASH_MIDPOINT']) })
+    expect(entry('HKSE:00700')).toMatchObject({ status: 'ok', value: 409.66, warnings: expect.arrayContaining(['CASH_MIDPOINT']) })
     expect(entry('NASDAQ:INTC')).toMatchObject({ status: 'refused', value: null })
     expect(entry('NASDAQ:INTC').reasons).toEqual(expect.arrayContaining(['NON_POSITIVE_EPS', 'NO_GROWTH']))
     expect(entry('NASDAQ:INTC').warnings).not.toContain('THROUGH_CYCLE_BASE')
@@ -482,14 +482,14 @@ describe('the committed artifact is what the policy produces', () => {
         epsLatest: expect.any(Number),
         epsNormalized: expect.any(Number),
         cashMedian: expect.any(Number),
-        baseKind: expect.stringMatching(/^(midpoint|normalized|cash|latest|latest-fiscal|repeatable|persistent-step|through-cycle|short-history|median-fallback|cash-confirmed-fallback)$/),
+        baseKind: expect.stringMatching(/^(midpoint|normalized|normalized-cash|earnings-cash-agreement|cash|latest|latest-fiscal|repeatable|persistent-step|through-cycle|short-history|median-fallback|cash-confirmed-fallback)$/),
       }),
     })
-    expect(entry('NASDAQ:AAPL').inputs.baseKind).toBe('persistent-step')
-    expect(entry('NYSE:GPC').inputs.baseKind).toBe('normalized')
+    expect(entry('NASDAQ:AAPL').inputs.baseKind).toBe('earnings-cash-agreement')
+    expect(entry('NYSE:GPC').inputs.baseKind).toBe('earnings-cash-agreement')
     expect(entry('SHSE:601398').inputs.baseKind).toBe('normalized')
     expect(entry('SHSE:601398').value).toBe(10.68)
-    expect(entry('NASDAQ:FISV')).toMatchObject({ status: 'ok', value: 139.91 })
+    expect(entry('NASDAQ:FISV')).toMatchObject({ status: 'ok', value: 149.33 })
     expect(entry('NASDAQ:FISV').warnings).not.toContain(WARNING.REGIME_UNCERTAIN)
     expect(entry('NASDAQ:FISV').reasons).not.toContain(REASON.UNSTABLE_BASE_REGIME)
     expect(entry('NYSE:V')).toMatchObject({ status: 'refused', value: null })

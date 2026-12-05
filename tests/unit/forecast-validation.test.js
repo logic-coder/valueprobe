@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import { POLICY_V1, POLICY_V1_HASH, POLICY_VERSION } from '../../src/lib/policy.js'
+import { POLICY_V1, POLICY_V1_HASH } from '../../src/lib/policy.js'
 import { officialGrowth, windowGrowth } from '../../src/lib/assumptions.js'
 import { presentValue } from '../../src/lib/dcf.js'
 import {
@@ -47,7 +47,7 @@ describe('forecast-validation harness', () => {
     const report = buildOfficialReport(study)
     expect(report.kind).toBe('official-policy-factor-run')
     expect(report.role).toBe('harness-debug')
-    expect(report.policyVersion).toBe(POLICY_VERSION)
+    expect(report.policyVersion).toBe('v3')
     expect(report.policyHash).toBe(POLICY_V1_HASH)
     expect(report.growthRule).toBe(POLICY_V1.revision.officialGrowth)
     expect(report.discountRule).toBe('max(floor, local-10y-ceil+6)')

@@ -1,6 +1,6 @@
 import { readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
-import { policyValue, POLICY_VERSION, POLICY_V1_HASH } from '../../src/lib/policy.js'
+import { policyValue, POLICY_V1, POLICY_V1_HASH } from '../../src/lib/policy.js'
 import { toStock } from '../../src/lib/stockRecord.js'
 import { evaluateV4, V4_POLICY, v4Summary } from '../../src/lib/valuationV4.js'
 import { readRates, snapshotFiles } from '../lib/policy-artifact.mjs'
@@ -56,7 +56,7 @@ export function buildV4Report (input) {
   return {
     kind: 'valuation-v4-shadow-comparison',
     policyVersion: V4_POLICY.version,
-    officialPolicyVersion: POLICY_VERSION,
+    officialPolicyVersion: POLICY_V1.version,
     officialPolicyHash: POLICY_V1_HASH,
     generatedAt: input.artifact.generatedAt,
     policy: V4_POLICY,

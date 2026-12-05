@@ -109,7 +109,7 @@ const rawRows = ref([])
 
 const symbols = computed(() => parseSymbolsQuery(route.query.s))
 const rows = computed(() => rankRows(rawRows.value))
-const best = computed(() => rows.value.find((row) => row.mos !== null)?.symbol || null)
+const best = computed(() => rows.value.find((row) => row.mos !== null && row.pointEstimateAllowed)?.symbol || null)
 const allFailed = computed(() => rows.value.length > 0 && rows.value.every((row) => row.price === null))
 const retry = async () => {
   retrying.value = true

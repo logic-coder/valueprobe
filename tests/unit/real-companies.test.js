@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { POLICY_V1, POLICY_V1_HASH, POLICY_VERSION, policyDiscountRate, policyValue } from '../../src/lib/policy'
+import { POLICY_V1, POLICY_V4_HASH, POLICY_VERSION, policyDiscountRate, publishedValue } from '../../src/lib/policy'
 import { REASON, WARNING } from '../../src/lib/reasons'
 import { toStock } from '../../src/lib/stockRecord'
 
@@ -20,13 +20,13 @@ const artifact = readJson('public/data/intrinsic/' + POLICY_VERSION + '.json')
 const rates = artifact.rates
 const snapshotOf = (symbol) => readJson('public/data/' + symbol.replace(':', '-') + '.json')
 const stockOf = (symbol) => toStock(snapshotOf(symbol))
-const valueOf = (symbol) => policyValue(stockOf(symbol), { rates, generatedAt: artifact.generatedAt })
+const valueOf = (symbol) => publishedValue(stockOf(symbol), snapshotOf(symbol).financials?.annual, { rates, generatedAt: artifact.generatedAt })
 const published = (symbol) => artifact.entries[symbol]
 
 describe('public policy v3 regression runs on the committed artifact', () => {
   it('is written for the version and hash that produced the artifact', () => {
     expect(artifact.policyVersion).toBe(POLICY_VERSION)
-    expect(artifact.policyHash).toBe(POLICY_V1_HASH)
+    expect(artifact.policyHash).toBe(POLICY_V4_HASH)
   })
 })
 
@@ -86,8 +86,8 @@ describe('an unknown latest year with no clean positive year uses cash confirmat
     expect(value.reasons).not.toContain(REASON.BASE_QUALITY_INSUFFICIENT)
     expect(value.warnings).toContain(WARNING.BASE_CASH_CONFIRMED)
     expect(value.warnings).not.toContain(WARNING.THROUGH_CYCLE_BASE)
-    expect(value.inputs.baseKind).toBe('cash-confirmed-fallback')
-    expect(value.value).toBe(17.14)
+    expect(value.inputs.baseKind).toBe('normalized-cash')
+    expect(value.value).toBe(19.06)
     expect(value.value).toBe(published('NYSE:PFE').value)
     expect(published('NYSE:PFE').status).toBe('ok')
   })

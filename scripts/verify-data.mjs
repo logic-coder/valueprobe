@@ -5,7 +5,7 @@ import { createHash } from 'node:crypto'
 import { execFileSync } from 'node:child_process'
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
-import { POLICY_V1, POLICY_V1_HASH, policyValue } from '../src/lib/policy.js'
+import { POLICY_V1, POLICY_V4_HASH, publishedValue } from '../src/lib/policy.js'
 import { isKnownReason, isKnownWarning } from '../src/lib/reasons.js'
 import { toStock } from '../src/lib/stockRecord.js'
 import { quoteUnitReconciliation } from '../src/lib/unreconciledUnits.js'
@@ -22,8 +22,8 @@ const warn = (name, detail = '') => { console.log('warn ' + name + (detail ? ' �
 const readJson = (path) => JSON.parse(readFileSync(resolve(root, path), 'utf8'))
 
 const hash = policyHash()
-if (hash === POLICY_V1_HASH) ok('policy hash pinned', hash.slice(0, 12) + '…')
-else fail('policy hash pinned', 'POLICY_V1 changed without a version bump and hash update')
+if (hash === POLICY_V4_HASH) ok('policy hash pinned', hash.slice(0, 12) + '…')
+else fail('policy hash pinned', 'POLICY_V4 changed without a version bump and hash update')
 
 const artifact = readJson(ARTIFACT_PATH)
 const manifest = readJson(MANIFEST_PATH)
@@ -165,11 +165,11 @@ for (const name of snapshotFiles(root)) {
   const symbol = raw.exchange_ + ':' + raw.symbol
   const stock = toStock(raw)
   const saved = artifact.entries[symbol]
-  const recomputed = policyValue(stock, { rates: readRates(root).rates, generatedAt: artifact.generatedAt })
+  const recomputed = publishedValue(stock, raw.financials?.annual, { rates: readRates(root).rates, generatedAt: artifact.generatedAt })
   if (!saved) continue
   if (saved.status !== recomputed.status) {
     growthOk = false
-    fail('official status ' + symbol, 'artifact ' + saved.status + ' vs policyValue(toStock) ' + recomputed.status)
+    fail('official status ' + symbol, 'artifact ' + saved.status + ' vs publishedValue(toStock) ' + recomputed.status)
   }
   if (saved.status === 'ok' && saved.inputs?.growth !== recomputed.inputs?.growth) {
     growthOk = false
@@ -203,7 +203,7 @@ for (const symbol of ['SHSE:601398', 'NASDAQ:AAPL', 'NYSE:TSM']) {
   const name = symbol.replace(':', '-') + '.json'
   const raw = readJson('public/data/' + name)
   const stock = toStock(raw)
-  const value = policyValue(stock, { rates: readRates(root).rates, generatedAt: artifact.generatedAt })
+  const value = publishedValue(stock, raw.financials?.annual, { rates: readRates(root).rates, generatedAt: artifact.generatedAt })
   const saved = artifact.entries[symbol]
   if (!saved || saved.value !== value.value || JSON.stringify(saved.reasons) !== JSON.stringify(value.reasons)) {
     sampleOk = false

@@ -38,7 +38,7 @@ import { windowGrowth, officialGrowth, MAX_UNDERWRITTEN_GROWTH } from '../../src
 import { blendOfficialBase, presentValue, round2, valueBand } from '../../src/lib/dcf.js'
 import { toStock } from '../../src/lib/stockRecord.js'
 import {
-  POLICY_VERSION, POLICY_V1, POLICY_V1_HASH,
+  POLICY_V3_VERSION as POLICY_VERSION, POLICY_V1, POLICY_V1_HASH,
   policyDiscountRate, policyFallbackDiscountRate, policyValue,
 } from '../../src/lib/policy.js'
 

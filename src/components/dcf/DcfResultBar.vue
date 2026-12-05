@@ -5,6 +5,10 @@
       <div class="dcf__strip-head">
         <div v-if="!comparisonStatus" class="dcf__strip-title" data-testid="value-title">{{ t('official_title') }}</div>
         <div v-if="!trialActive" class="dcf__strip-context" data-testid="value-context">{{ officialContext }}</div>
+        <a-popover v-if="!trialActive && comparability" placement="bottom">
+          <span class="dcf__pill dcf__pill--scenario" data-testid="dcf-comparability">{{ t(comparability === 'non-comparable' ? 'comparability_non_comparable' : 'comparability_scenario') }}</span>
+          <template #content>{{ t('comparability_desc') }}</template>
+        </a-popover>
       </div>
       <div class="dcf__band-main">
         <div class="dcf__band-hero">
@@ -228,6 +232,7 @@ const props = defineProps({
   cashUnchecked: { type: Boolean, default: false },
   comparisonEnabled: { type: Boolean, default: true },
   comparisonStatus: { type: String, default: '' },
+  comparability: { type: String, default: '' },
 })
 const emit = defineEmits(['reset'])
 const { t } = useI18n()

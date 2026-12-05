@@ -28,7 +28,10 @@ export function publishedRow (row, entry, translate, unavailable = false) {
     pb: sameQuote ? row.pb : null,
     fairValue: entry.comparisonStatus === 'cash_scenario' ? null : entry.value,
     mos: entry.marginOfSafety,
-    comparisonLabel: entry.comparisonStatus ? translate('comparison_short_' + entry.comparisonStatus) : '',
+    comparisonLabel: entry.inputs.comparability && entry.inputs.comparability !== 'comparable'
+      ? translate('comparability_' + entry.inputs.comparability.replace('-', '_'))
+      : entry.comparisonStatus ? translate('comparison_short_' + entry.comparisonStatus) : '',
+    pointEstimateAllowed: entry.inputs.pointEstimateAllowed !== false,
     trialOnly: entry.reasons.includes(REASON.INDUSTRY_MODEL_PENDING),
     policyNote: entry.reasons.map((reason) => translate('reason_' + reason)).join(' · '),
   }

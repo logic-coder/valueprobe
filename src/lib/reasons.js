@@ -19,6 +19,10 @@ export const REASON = Object.freeze({
   // Stored per-share figures cannot be reconciled to the quoted security unit,
   // or the reporting/per-share currency evidence is missing or conflicting.
   UNIT_UNRECONCILED: 'UNIT_UNRECONCILED',
+  // v4 refuses when the v3 baseline did not carry all valuation inputs or the
+  // cash-upside path cannot form a positive value.
+  V4_INPUT_MISSING: 'V4_INPUT_MISSING',
+  V4_NO_POSITIVE_VALUE: 'V4_NO_POSITIVE_VALUE',
 })
 
 export const WARNING = Object.freeze({
@@ -84,6 +88,14 @@ export const WARNING = Object.freeze({
   // No clean year, but the latest year is merely unknown and same-period cash is positive:
   // the base is the lower of that year's EPS and cash, and is never mid-pointed upward.
   BASE_CASH_CONFIRMED: 'BASE_CASH_CONFIRMED',
+  // v4: no three-year after-capex cash history; the value rests on earnings alone.
+  CASH_UNAVAILABLE: 'CASH_UNAVAILABLE',
+  // v4: the route lacks SEC column evidence; the other model would publish a materially different number.
+  ROUTE_UNVERIFIED: 'ROUTE_UNVERIFIED',
+  // v4: cash-led and earnings-only values differ by more than 50%.
+  MODEL_DISAGREEMENT: 'MODEL_DISAGREEMENT',
+  // v4: the value is below 10% of the price; it is a scenario, not a point estimate.
+  TINY_PRICED_BASE: 'TINY_PRICED_BASE',
 })
 
 /** Canonical order for the artifact, so diffs stay readable. */

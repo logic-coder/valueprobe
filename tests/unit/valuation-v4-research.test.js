@@ -15,15 +15,14 @@ const annual = [
 ]
 
 describe('v4 research protocol', () => {
-  it('keeps the overlapping diagnostic holdout unsealed and promotion closed', () => {
+  it('keeps the sealed holdout promotion closed', () => {
     expect(V4_RESEARCH_PROTOCOL.version).toBe('v4')
     expect(V4_RESEARCH_PROTOCOL.promoted).toBe(false)
     expect(V4_RESEARCH_PROTOCOL.officialBaseline).toBe('v3')
-    expect(v4ResearchPromotionBlockers()).toContain('V4_RESEARCH_FINAL_HOLDOUT_UNSEALED')
-    expect(v4ResearchPromotionBlockers()).not.toContain('V4_RESEARCH_RISK_BUDGET_MISSING')
-    const sealed = structuredClone(V4_RESEARCH_PROTOCOL)
-    sealed.split.finalHoldout.sealed = true
-    expect(v4ResearchPromotionBlockers(sealed)).not.toContain('V4_RESEARCH_FINAL_HOLDOUT_UNSEALED')
+    expect(v4ResearchPromotionBlockers()).not.toContain('V4_RESEARCH_FINAL_HOLDOUT_UNSEALED')
+    const unsealed = structuredClone(V4_RESEARCH_PROTOCOL)
+    unsealed.split.finalHoldout.sealed = false
+    expect(v4ResearchPromotionBlockers(unsealed)).toContain('V4_RESEARCH_FINAL_HOLDOUT_UNSEALED')
     expect(v4ResearchProtocolHash()).toMatch(/^[a-f0-9]{64}$/)
     expect(new Set(V4_RESEARCH_REASON_CODES).size).toBe(V4_RESEARCH_REASON_CODES.length)
   })

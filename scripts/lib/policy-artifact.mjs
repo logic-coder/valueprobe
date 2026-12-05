@@ -5,7 +5,7 @@
 import { createHash } from 'node:crypto'
 import { readFileSync, readdirSync, statSync } from 'node:fs'
 import { resolve } from 'node:path'
-import { POLICY_VERSION, POLICY_V1, POLICY_V1_HASH, policyValue } from '../../src/lib/policy.js'
+import { POLICY_VERSION, POLICY_V1, POLICY_V4, POLICY_V4_HASH, publishedValue } from '../../src/lib/policy.js'
 import { WARNING_ORDER, REASON_ORDER, REASON, isKnownReason, isKnownWarning } from '../../src/lib/reasons.js'
 import { toStock } from '../../src/lib/stockRecord.js'
 import { quoteUnitReconciliation } from '../../src/lib/unreconciledUnits.js'
@@ -47,7 +47,7 @@ const round4 = (value) => Math.round(value * 10_000) / 10_000
 const sortedObject = (rows, order) => Object.fromEntries(order.filter((key) => rows[key] != null).map((key) => [key, rows[key]]))
 
 export function policyHash () {
-  return sha256(JSON.stringify(POLICY_V1))
+  return sha256(JSON.stringify(POLICY_V4))
 }
 
 export function snapshotFiles (root, dataDir = DATA_DIR) {
@@ -171,7 +171,7 @@ export function buildArtifacts ({ root = process.cwd(), dataDir = DATA_DIR, gene
   declared = readJson(root, 'scripts/watchlist.json') } = {}) {
   const problems = []
   const hash = policyHash()
-  if (hash !== POLICY_V1_HASH) problems.push('POLICY_V1 changed without bumping POLICY_VERSION: update POLICY_V1_HASH and the version together')
+  if (hash !== POLICY_V4_HASH) problems.push('POLICY_V4 changed without bumping POLICY_VERSION: update POLICY_V4_HASH and the version together')
 
   const files = snapshotFiles(root, dataDir)
   const rates = readRates(root, dataDir)
@@ -191,7 +191,7 @@ export function buildArtifacts ({ root = process.cwd(), dataDir = DATA_DIR, gene
     if (!Array.isArray(raw.financials?.annual)) problems.push('snapshot annual data missing: ' + name)
     const unit = quoteUnitReconciliation(stock)
     if (!unit.metadataComplete) problems.push('snapshot unit metadata incomplete: ' + symbol + ' (' + unit.reason + ')')
-    const value = policyValue(stock, { rates: rates.rates, generatedAt })
+    const value = publishedValue(stock, raw.financials?.annual, { rates: rates.rates, generatedAt })
     if (value.status === 'ok' && !unit.ok) problems.push('published value has unreconciled quote units: ' + symbol + ' (' + unit.reason + ')')
     entries[symbol] = entryOf(symbol, stock, value)
     if (value.status === 'ok') counts.valued++

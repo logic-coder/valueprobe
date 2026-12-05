@@ -1,7 +1,7 @@
 import { readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { presentValue, residualIncomeValue, valueBand } from '../../src/lib/dcf.js'
-import { policyValue, POLICY_VERSION, POLICY_V1, POLICY_V1_HASH } from '../../src/lib/policy.js'
+import { policyValue, POLICY_V3_VERSION as POLICY_VERSION, POLICY_V1, POLICY_V1_HASH } from '../../src/lib/policy.js'
 import { toStock } from '../../src/lib/stockRecord.js'
 import { candidateGrowth, CANDIDATE_POLICY } from '../../src/lib/candidateValuation.js'
 import { readRates, snapshotFiles } from '../lib/policy-artifact.mjs'

@@ -28,17 +28,15 @@ function holdoutIndependence (development, holdout, developmentCompanies = devel
   }
 }
 
-// The first annual statement may contribute only a partial year after entry.
+// The first ten fiscal years after entry. Deciding by a tenth-row anniversary
+// alone dropped December year-ends whose tenth 10-K lands after the anniversary;
+// a partial first year still belongs to the first of the ten years.
 export function fullTenYearPeriods (observations, entryAt) {
   if (!validDate(entryAt)) return []
   const entry = datePart(entryAt)
-  const anniversary = new Date(`${entry}T00:00:00Z`)
-  anniversary.setUTCFullYear(anniversary.getUTCFullYear() + 10)
-  const end = anniversary.toISOString().slice(0, 10)
   const periods = (observations ?? []).filter((row) => validDate(row.periodEnd) && datePart(row.periodEnd) > entry)
     .sort((left, right) => datePart(left.periodEnd).localeCompare(datePart(right.periodEnd)))
-  const boundary = periods.findIndex((row, index) => index >= 9 && datePart(row.periodEnd) >= end)
-  return boundary === -1 ? [] : periods.slice(0, boundary + 1)
+  return periods.length < 10 ? [] : periods.slice(0, 10)
 }
 
 export function summarizeV4SafetyMarginFeasibility (panel, protocol = V4_RESEARCH_PROTOCOL) {

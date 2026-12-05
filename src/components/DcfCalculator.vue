@@ -27,6 +27,7 @@
             :show-implied="comparisonEnabled && !residualIncome"
             :comparison-enabled="comparisonEnabled"
             :comparison-status="policyEntry?.comparisonStatus || ''"
+            :comparability="publishedOfficial ? policyEntry?.inputs.comparability || '' : ''"
             :official-context="officialContext"
             :trial-context="trialContext"
             :unavailable="!trialActive && !publishedOfficial"

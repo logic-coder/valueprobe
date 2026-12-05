@@ -119,6 +119,11 @@
   font-variant-numeric: tabular-nums;
   color: var(--text);
 }
+.dcf__pill--scenario {
+  color: var(--warning);
+  border: 1px solid currentColor;
+}
+
 .dcf__cash { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; font-size: 13px; line-height: 1.4; color: var(--text-muted); font-variant-numeric: tabular-nums; }
 .dcf__cash-label { border-bottom: 1px dashed var(--border-strong); cursor: help; }
 .dcf__cash-value { color: var(--text); font-weight: 600; }
