@@ -492,9 +492,10 @@ export function diagnosticEffectivenessGates (report, { candidateId = 'symmetric
     { gate: 'maximumUnresolvedShare', passed: Number.isFinite(candidate.unresolvedShare) && candidate.unresolvedShare <= safety.maximumUnresolvedShare, observed: candidate.unresolvedShare, maximum: safety.maximumUnresolvedShare },
     { gate: 'economicMargin', passed: economicMargin !== null && economicMargin >= safety.economicMargin, observed: economicMargin, minimum: safety.economicMargin },
     { gate: 'maximumRefusalRate', passed: Number.isFinite(candidate.refusalRate) && candidate.refusalRate <= risk.maximumRefusalRate, observed: candidate.refusalRate, maximum: risk.maximumRefusalRate },
-    { gate: 'coverageNonInferiority', passed: Number.isFinite(candidate.outputRate) && Number.isFinite(baseline.outputRate) && candidate.outputRate >= baseline.outputRate - 0.05, observed: Number.isFinite(candidate.outputRate) && Number.isFinite(baseline.outputRate) ? candidate.outputRate - baseline.outputRate : null, minimum: -0.05 },
+    { gate: 'coverageNonInferiority', passed: Number.isFinite(candidate.outputRate) && Number.isFinite(baseline.outputRate) && candidate.outputRate >= baseline.outputRate - maximumCoverageLoss, observed: Number.isFinite(candidate.outputRate) && Number.isFinite(baseline.outputRate) ? candidate.outputRate - baseline.outputRate : null, minimum: -maximumCoverageLoss },
     { gate: 'maximumMissedOpportunityRegression', passed: Number.isFinite(candidate.missedOpportunityRate) && Number.isFinite(baseline.missedOpportunityRate) && candidate.missedOpportunityRate <= baseline.missedOpportunityRate + safety.maximumMissedOpportunityRegression, observed: Number.isFinite(candidate.missedOpportunityRate) && Number.isFinite(baseline.missedOpportunityRate) ? candidate.missedOpportunityRate - baseline.missedOpportunityRate : null, maximum: safety.maximumMissedOpportunityRegression },
     { gate: 'minimumPaired', passed: paired.clusters >= risk.minimumPaired, observed: paired.clusters, minimum: risk.minimumPaired },
+  const maximumCoverageLoss = 0.05
     { gate: 'pairedNull', passed: paired.clusters >= risk.minimumPaired && paired.lower95 > 0, observed: paired.lower95, minimumExclusive: 0 },
     { gate: 'maximumSubgroupOverturnRegression', passed: subgroup.every((row) => row.candidateResolvedSignals >= risk.minimumSubgroupSize && row.primaryRateRegression !== null && row.primaryRateRegression <= safety.maximumSubgroupOverturnRegression)
       && leaveOneSectorOut.every((row) => row.candidateResolvedSignals >= risk.minimumSubgroupSize && row.primaryRateRegression !== null && row.primaryRateRegression <= safety.maximumSubgroupOverturnRegression), subgroup, leaveOneSectorOut, maximum: safety.maximumSubgroupOverturnRegression, minimumSize: risk.minimumSubgroupSize },
@@ -507,6 +508,13 @@ export function scoreV4DiagnosticEffectiveness (panel, developmentTraining, { va
   const bytes = readFileSync(resolve(path))
   const preregistration = JSON.parse(bytes)
   if (preregistration.protocolHash !== v4ResearchProtocolHash() || preregistration.status !== 'frozen-before-financial-scoring'
+  if (candidateId === PUBLISHED_V4_CANDIDATE) {
+    const hasCoverage = finite(candidate.comparisonRate) && finite(baseline.comparisonRate)
+    checks.push({ gate: 'comparisonCoverageNonInferiority',
+      passed: hasCoverage && candidate.comparisonRate >= baseline.comparisonRate - maximumCoverageLoss,
+      observed: hasCoverage ? round4(candidate.comparisonRate - baseline.comparisonRate) : null,
+      minimum: -maximumCoverageLoss })
+  }
     || preregistration.models.evaluationCandidate !== 'symmetricBlend' || preregistration.statisticalPlan.bootstrapSeed !== 7795529) {
     throw Error('Diagnostic preregistration changed')
   }

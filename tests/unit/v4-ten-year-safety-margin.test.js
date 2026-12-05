@@ -342,6 +342,24 @@ describe('ten-year cash safety-margin scoring', () => {
     expect(gates.subgroups[0].primaryRateRegression).toBeNull()
   })
 
+  it('blocks the published variant when valuations still print but direct comparison coverage drops', () => {
+    const candidate = 'cash-upside-only'
+    const report = {
+      metrics: {
+        v3: { primaryRate: 0.5, outputRate: 1, comparisonRate: 0.9, missedOpportunityRate: 0 },
+        [candidate]: { resolvedSignals: 20, unresolvedShare: 0, primaryRate: 0.3, refusalRate: 0, outputRate: 1, comparisonRate: 0.25, missedOpportunityRate: 0 },
+      },
+      pairedSignalOverturnIntervals: { [candidate]: { clusters: 25, lower95: 0.04 } },
+      sectorMetrics: [],
+      leaveOneSectorOut: [],
+    }
+    const gates = diagnosticEffectivenessGates(report, { candidateId: candidate })
+    expect(gates.checks.filter((check) => !check.passed)).toEqual([
+      { gate: 'comparisonCoverageNonInferiority', passed: false, observed: -0.65, minimum: -0.05 },
+    ])
+    expect(gates.passed).toBe(false)
+  })
+
   it('compares both models on the same excluded-sector sample for final acceptance', () => {
     const report = {
       metrics: { v3: { primaryRate: 0.4, outputRate: 1, missedOpportunityRate: 0 }, symmetricBlend: { resolvedSignals: 20, unresolvedShare: 0, primaryRate: 0.3, refusalRate: 0, outputRate: 1, missedOpportunityRate: 0 } },

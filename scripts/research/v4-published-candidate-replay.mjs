@@ -25,6 +25,8 @@ function requireReleaseEvidence () {
     'The ten-year report must score the published candidate')
   assert.equal(report.finalHoldout?.tenYearSafetyMargin?.passed, true,
     'The published candidate must pass ten-year validation before deployment')
+  assert.ok(report.finalHoldout.tenYearSafetyMargin.checks?.some(check => check.gate === 'comparisonCoverageNonInferiority' && check.passed === true),
+    'The published candidate must preserve safe price-comparison coverage before deployment')
   assert.equal(report.status, 'eligible-for-independent-review', 'The release validation gates must pass')
   assert.equal(report.releaseCandidatePolicySha256, POLICY_V4_HASH, 'Release validation must match the selected policy hash')
   assert.equal(riskBudget.engineering.independentApproval, true, 'The release requires independent approval')
