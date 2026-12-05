@@ -6,7 +6,7 @@ import hashlib
 import json
 import re
 import unicodedata
-from collections import Counter
+from collections import Counter, defaultdict
 from datetime import date, datetime
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
@@ -599,7 +599,45 @@ def statement_debt_cash(rows, totals):
     return evidence
 
 
-def scoped_cash_facts(rows, statement_rows, *, upstream_outflows=False):
+def verified_investing_capex(investing, statement_rows):
+    property_assets = r"(?:property(?: plant)?(?: and)? equipment(?: and software)?|premises and equipment|fixed assets)"
+    full_property_payment = re.compile(
+        rf"(?:(?:cash paid for|outlays for|purchases? of|acquisition of|additions (?:to|of)|capital expenditures for) {property_assets}"
+        r"|capital additions(?: including (?:capitalized )?software)?)"
+    )
+    possible_other_capital = re.compile(
+        r"\b(?:capital expenditures?|capital additions|capitalized software|(?:revenue earning|rental) equipment)\b"
+    )
+    subtotal_tags = {"NetCashProvidedByUsedInInvestingActivities", "NetCashProvidedByUsedInInvestingActivitiesContinuingOperations"}
+    evidence = []
+    for report in sorted({row["report"] for row in investing}):
+        lines = [row for row in investing if row["report"] == report]
+        totals = [row for row in statement_rows if row["report"] == report and row["tag"] in subtotal_tags
+                  and row["taxonomy"].startswith("us-gaap/")]
+        if len(totals) != 1 or len({row["line"] for row in lines}) != len(lines):
+            continue
+        if any(row["negating"] not in {"0", "1"} or not row["valueUSD"].strip() for row in [*lines, *totals]):
+            continue
+        signed = {row["line"]: Decimal(row["valueUSD"]) * (-1 if row["negating"] == "1" else 1)
+                  for row in [*lines, *totals]}
+        if any(not value.is_finite() for value in signed.values()) or sum(signed[row["line"]] for row in lines) != signed[totals[0]["line"]]:
+            continue
+        outflows = [row for row in lines if signed[row["line"]] < 0]
+        candidates = [row for row in outflows if row["taxonomy"].startswith("us-gaap/") and row["tag"] in {CAPEX_TAG, CAPEX_ALT_TAG}
+                      and full_property_payment.fullmatch(cash_label(row)) and Decimal(row["valueUSD"]) > 0]
+        if len(candidates) != 1:
+            continue
+        separate_capital = [row for row in outflows if row != candidates[0] and (
+            row["tag"].startswith(("PaymentsToAcquireProperty", "PaymentsToAcquireProductiveAssets", "PaymentsToAcquireOtherProperty",
+                                   "PaymentsToAcquireOilAndGas", "PaymentsToAcquireIntangible", "PaymentsForCapitalImprovements"))
+            or possible_other_capital.search(cash_label(row))
+        )]
+        if not separate_capital:
+            evidence.append({key: value for key, value in candidates[0].items() if key not in {"line", "negating"}})
+    return evidence
+
+
+def scoped_cash_facts(rows, statement_rows, *, upstream_outflows=False, verify_investing_aliases=False):
     label = cash_label
 
     def candidates(tags, label_matches):
@@ -631,8 +669,8 @@ def scoped_cash_facts(rows, statement_rows, *, upstream_outflows=False):
     reported_consolidated_cfo = bool(cfo_rows)
     if not reported_consolidated_cfo:
         cfo_rows = candidates({CFO_CONTINUING_TAG, CFO_TAG}, continuing_cfo_label)
-    investing, financing, financing_totals = cash_statement_sections(statement_rows, cfo_rows)
-    investing = [{key: value for key, value in row.items() if key not in {"line", "negating"}} for row in investing]
+    investing_lines, financing, financing_totals = cash_statement_sections(statement_rows, cfo_rows)
+    investing = [{key: value for key, value in row.items() if key not in {"line", "negating"}} for row in investing_lines]
     cfo_reports = {row["report"] for row in cfo_rows}
     capex_labels = {"capital expenditures", "capital expenditure", "capital spending",
                     "purchases of property plant and equipment", "purchase of property plant and equipment",
@@ -727,6 +765,12 @@ def scoped_cash_facts(rows, statement_rows, *, upstream_outflows=False):
         gross, offset = single(capex_rows), single(construction_allowance)
         if gross is not None and offset is not None:
             capex, capex_basis = gross - offset, "reported-construction-less-noncash-equity-allowance"
+    if verify_investing_aliases and not capex_rows and cfo is not None:
+        verified = verified_investing_capex(investing_lines, statement_rows)
+        amount = single(verified)
+        if amount is not None:
+            capex, capex_rows = amount, verified
+            capex_basis = "verified-investing-cash-outflow"
     represented = {(row["tag"], row["valueUSD"]) for row in capex_rows}
     unpaid_capex = candidates({"CapitalExpendituresIncurredButNotYetPaid"}, lambda _: True)
     additional = [row for row in rows if row["valueUSD"] and Decimal(row["valueUSD"]) != 0
@@ -776,6 +820,129 @@ def scoped_cash_facts(rows, statement_rows, *, upstream_outflows=False):
             **({"debtCashEvidence": debt_cash} if debt_cash else {})}
 
 
+def extract_statement_cash_scopes(connection, numeric, presentation, targets, *, upstream_outflows=False, verify_investing_aliases=False):
+    scopes = []
+    by_duration = {}
+    for adsh, target in targets.items():
+        by_duration.setdefault(target.get("cashDurationQuarters", 4), []).append(adsh)
+    lines = []
+    for duration, accessions in by_duration.items():
+        lines.extend(connection.execute(
+            """
+            select distinct p.adsh, p.report, try_cast(p.line as integer) as line, p.tag, p.version, p.plabel, n.ddate, n.value, p.negating
+            from read_parquet(?) p
+            left join read_parquet(?) n on p.adsh = n.adsh and p.tag = n.tag and p.version = n.version
+               and n.qtrs = ? and n.uom = 'USD'
+               and coalesce(n.segments, '') = '' and coalesce(n.coreg, '') = ''
+            where p.stmt = 'CF' and p.adsh in (select unnest(?)) and coalesce(p.inpth, '0') = '0'
+            order by p.adsh, p.report, p.tag, p.version, p.plabel, n.ddate, n.value, line, p.negating
+            """,
+            [str(presentation), str(numeric), str(duration), sorted(accessions)],
+        ).fetchall())
+    by_accession = {adsh: [] for adsh in targets}
+    current_statement_rows = {adsh: [] for adsh in targets}
+    for adsh, report, line, tag, taxonomy, label, period, value, negating in lines:
+        if period != targets[adsh]["periodEnd"].replace("-", ""):
+            # Preserve scope markers even if no numeric value is tagged for the target year.
+            if value is not None and "discontinued" not in (label or "").lower() and "DiscontinuedOperations" not in tag:
+                continue
+            value = None
+        fact = {"report": report, "tag": tag, "taxonomy": taxonomy, "label": label, "valueUSD": value}
+        if fact not in by_accession[adsh]:
+            by_accession[adsh].append(fact)
+        if line is not None and value is not None:
+            current_statement_rows[adsh].append({**fact, "line": line, "negating": negating})
+    for adsh, target in targets.items():
+        scope = scoped_cash_facts(by_accession[adsh], current_statement_rows[adsh], upstream_outflows=upstream_outflows,
+                                  verify_investing_aliases=verify_investing_aliases)
+        scopes.append({**target, **scope})
+    return scopes
+
+
+def russell_outcome_scope(cache, lock_path, check, *, verify_investing_aliases=False):
+    lock = read_json(lock_path)
+    if lock["role"] != "locked-research-inputs-before-russell-financial-outcomes":
+        raise ValueError("Expected a locked Russell research cohort")
+    for name, expected in lock["inputSha256"].items():
+        if file_hash(Path(name)) != expected:
+            raise ValueError(f"Russell research input differs from its pre-outcome lock: {name}")
+    calendar_path = lock_path.with_name("russell-outcome-filing-availability.json")
+    if lock["inputSha256"].get(calendar_path.as_posix()) != file_hash(calendar_path):
+        raise ValueError("The annual calendar differs from its pre-outcome lock")
+    calendar = read_json(calendar_path)
+    if (calendar["decisionAt"] != lock["decisionAt"] or calendar["metadataThrough"] != lock["outcomeEvidenceCutoff"]
+            or sorted(row["cik"] for row in calendar["rows"]) != lock["issuers"]):
+        raise ValueError("Annual calendars must cover the entire locked cohort")
+    entry = date.fromisoformat(lock["decisionAt"])
+    horizon = entry.replace(year=entry.year + 10)
+    quarters = defaultdict(dict)
+    statuses = {}
+    for issuer in calendar["rows"]:
+        cik = issuer["cik"]
+        statuses[cik] = issuer["status"]
+        if issuer["status"] == "common-claim-ended-before-entry":
+            continue
+        for index, filing in enumerate(issuer["filings"]):
+            accession = filing["accession"]
+            filed = date.fromisoformat(filing["filed"])
+            quarter = f"{filed.year}q{(filed.month - 1) // 3 + 1}"
+            if accession in quarters[quarter] or not lock["decisionAt"] < filing["periodEnd"] <= filing["filed"] <= lock["outcomeEvidenceCutoff"]:
+                raise ValueError("Duplicate or misdated original annual filing")
+            quarters[quarter][accession] = {"cik": cik, **filing}
+            if index >= 9 and date.fromisoformat(filing["periodEnd"]) >= horizon:
+                break
+
+    grouped = defaultdict(list)
+    hashes = {}
+    with duckdb.connect() as connection:
+        for quarter, candidates in sorted(quarters.items()):
+            paths = {kind: cache / f"{kind}-{quarter}.parquet" for kind in ("sub", "num", "pre")}
+            if not all(path.is_file() for path in paths.values()):
+                for target in candidates.values():
+                    grouped[target["cik"]].append({**target, "status": "statement-source-missing"})
+                continue
+            hashes.update({path.name: file_hash(path) for path in paths.values()})
+            submissions = defaultdict(set)
+            for accession, cik, form, filed, period in connection.execute(
+                """
+                select distinct adsh, try_cast(cik as bigint), form, filed, period
+                from read_parquet(?) where adsh in (select unnest(?))
+                """, [str(paths["sub"]), sorted(candidates)],
+            ).fetchall():
+                submissions[accession].add((cik, form, filed, period))
+            targets = {}
+            for accession, filing in candidates.items():
+                matches = submissions[accession]
+                if filing["form"] in TRANSITION_FORMS or len(matches) != 1:
+                    grouped[filing["cik"]].append({**filing, "status": "transition-or-submission-review"})
+                    continue
+                cik, form, filed, period = next(iter(matches))
+                if ((cik, form, filed) != (filing["cik"], filing["form"], filing["filed"].replace("-", ""))
+                        or not re.fullmatch(r"[0-9]{8}", period or "")):
+                    grouped[filing["cik"]].append({**filing, "status": "submission-identity-unverified"})
+                    continue
+                rounded_end = datetime.strptime(period, "%Y%m%d").date()
+                if abs((rounded_end - date.fromisoformat(filing["periodEnd"])).days) > 15:
+                    grouped[filing["cik"]].append({**filing, "status": "submission-period-unverified"})
+                    continue
+                targets[accession] = {**filing, "exactPeriodEnd": filing["periodEnd"], "periodEnd": rounded_end.isoformat()}
+            for scoped in extract_statement_cash_scopes(connection, paths["num"], paths["pre"], targets,
+                                                         verify_investing_aliases=verify_investing_aliases):
+                rounded_end = scoped["periodEnd"]
+                scoped["periodEnd"] = scoped.pop("exactPeriodEnd")
+                grouped[scoped["cik"]].append({**scoped, "fsdsPeriodEnd": rounded_end, "numericQuarter": quarter})
+    issuers = [{"cik": cik, "calendarStatus": statuses[cik], "filings": sorted(grouped[cik], key=lambda row: row["periodEnd"])}
+               for cik in lock["issuers"]]
+    statement_counts = dict(sorted(Counter(row["status"] for issuer in issuers for row in issuer["filings"]).items()))
+    report = {"role": "russell-consolidated-statement-scope-before-owner-attribution",
+              "decisionAt": lock["decisionAt"], "metadataThrough": lock["outcomeEvidenceCutoff"], "scoredIssuers": 0,
+              "lockSha256": file_hash(lock_path), "sourceSha256": hashes,
+              "counts": {"issuers": len(issuers), "statementStatus": statement_counts}, "issuers": issuers}
+    name = "russell-outcome-cash-scope-verified-aliases.json" if verify_investing_aliases else "russell-outcome-cash-scope.json"
+    write_or_check(lock_path.with_name(name), report, check)
+    print(json.dumps(report["counts"], indent=2))
+
+
 def archive_cash_scope(cache, check, supplemental=False, midcap=False, *, upstream_outflows=False):
     inventory = cash_inventory(supplemental, midcap)
     sources = {}
@@ -794,39 +961,8 @@ def archive_cash_scope(cache, check, supplemental=False, midcap=False, *, upstre
                     results_by_cik.setdefault(target["cik"], []).append({**target, "status": "statement-source-missing"})
                 continue
             sources[quarter] = {"numSha256": file_hash(numeric), "preSha256": file_hash(presentation)}
-            by_duration = {}
-            for adsh, target in targets.items():
-                by_duration.setdefault(target.get("cashDurationQuarters", 4), []).append(adsh)
-            lines = []
-            for duration, accessions in by_duration.items():
-                lines.extend(connection.execute(
-                    """
-                    select distinct p.adsh, p.report, try_cast(p.line as integer) as line, p.tag, p.version, p.plabel, n.ddate, n.value, p.negating
-                    from read_parquet(?) p
-                    left join read_parquet(?) n on p.adsh = n.adsh and p.tag = n.tag and p.version = n.version
-                       and n.qtrs = ? and n.uom = 'USD'
-                       and coalesce(n.segments, '') = '' and coalesce(n.coreg, '') = ''
-                    where p.stmt = 'CF' and p.adsh in (select unnest(?)) and coalesce(p.inpth, '0') = '0'
-                    order by p.adsh, p.report, p.tag, p.version, p.plabel, n.ddate, n.value, line, p.negating
-                    """,
-                    [str(presentation), str(numeric), str(duration), sorted(accessions)],
-                ).fetchall())
-            by_accession = {adsh: [] for adsh in targets}
-            current_statement_rows = {adsh: [] for adsh in targets}
-            for adsh, report, line, tag, taxonomy, label, period, value, negating in lines:
-                if period != targets[adsh]["periodEnd"].replace("-", ""):
-                    # Preserve scope markers even if no numeric value is tagged for the target year.
-                    if value is not None and "discontinued" not in (label or "").lower() and "DiscontinuedOperations" not in tag:
-                        continue
-                    value = None
-                fact = {"report": report, "tag": tag, "taxonomy": taxonomy, "label": label, "valueUSD": value}
-                if fact not in by_accession[adsh]:
-                    by_accession[adsh].append(fact)
-                if line is not None and value is not None:
-                    current_statement_rows[adsh].append({**fact, "line": line, "negating": negating})
-            for adsh, target in targets.items():
-                scope = scoped_cash_facts(by_accession[adsh], current_statement_rows[adsh], upstream_outflows=upstream_outflows)
-                results_by_cik.setdefault(target["cik"], []).append({**target, **scope})
+            for scoped in extract_statement_cash_scopes(connection, numeric, presentation, targets, upstream_outflows=upstream_outflows):
+                results_by_cik.setdefault(scoped["cik"], []).append(scoped)
     profiles = {row["cik"]: row for row in inventory["issuers"]}
     issuers = [{"cik": cik, "matureFilingPath": profiles[cik]["matureAnnualFilingPath"],
                 "filings": sorted(rows, key=lambda row: row["periodEnd"])} for cik, rows in sorted(results_by_cik.items())]
@@ -1142,6 +1278,8 @@ def main():
     mode.add_argument("--supplemental-identities", action="store_true")
     mode.add_argument("--midcap-identities", action="store_true")
     mode.add_argument("--russell-identities", type=Path, metavar="SEC_FORM345_ZIP")
+    mode.add_argument("--russell-outcome-scope", type=Path, metavar="LOCK")
+    mode.add_argument("--russell-verified-capex", type=Path, metavar="LOCK")
     args = parser.parse_args()
     cache = args.data_dir
     if (args.supplemental or args.midcap) and not (args.annual_map or args.cash_scope):
@@ -1157,6 +1295,12 @@ def main():
         return
     if args.russell_identities:
         russell_identity_leads(cache, args.russell_identities, args.check)
+        return
+    if args.russell_outcome_scope:
+        russell_outcome_scope(cache, args.russell_outcome_scope, args.check)
+        return
+    if args.russell_verified_capex:
+        russell_outcome_scope(cache, args.russell_verified_capex, args.check, verify_investing_aliases=True)
         return
     if args.annual_map:
         annual_filing_map(cache, args.check, args.supplemental, args.midcap)

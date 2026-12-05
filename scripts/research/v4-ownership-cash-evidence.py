@@ -3,7 +3,7 @@
 import argparse
 import json
 from collections import Counter, defaultdict
-from datetime import date
+from datetime import date, timedelta
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
@@ -152,7 +152,7 @@ def filing_evidence(metadata, scope, facts):
                                                    if tag not in aligned and tag not in SCALE_ANCHORS and tag != BASIC_SHARES_ALTERNATE}}
 
 
-def usable_horizons(filings, entry):
+def usable_horizons(filings, entry, *, allow_next_day_start=False):
     decision = date.fromisoformat(entry)
     pending = {years: decision.replace(year=decision.year + years) for years in (1, 3, 5, 10)}
     reached = []
@@ -165,7 +165,8 @@ def usable_horizons(filings, entry):
         if shares is None or shares <= 0:
             break
         start, end = (date.fromisoformat(row[key]) for key in ("periodStart", "periodEnd"))
-        if (previous_end is None and not start <= decision < end) or (
+        latest_start = decision + timedelta(days=1) if allow_next_day_start else decision
+        if (previous_end is None and not (start <= latest_start and decision < end)) or (
             previous_end is not None and (start - previous_end).days != 1
         ):
             break
@@ -178,6 +179,92 @@ def usable_horizons(filings, entry):
     return reached
 
 
+def russell_exact_cash_evidence(data_dir, scope_path, check):
+    scope = read_json(scope_path)
+    lock_path = scope_path.with_name("russell-outcome-lock-2015.json")
+    lock = read_json(lock_path)
+    if (scope["role"] != "russell-consolidated-statement-scope-before-owner-attribution"
+            or scope["lockSha256"] != file_hash(lock_path) or scope["decisionAt"] != lock["decisionAt"]
+            or [row["cik"] for row in scope["issuers"]] != lock["issuers"]):
+        raise ValueError("Exact cash evidence requires the locked Russell statement scope")
+    for name, expected in lock["inputSha256"].items():
+        if file_hash(Path(name)) != expected:
+            raise ValueError(f"Russell research input differs from its pre-outcome lock: {name}")
+    entry_path = data_dir / "spdr-russell-1000-companyfacts-asof-2015.json.gz"
+    locked_replay = read_json(scope_path.with_name("russell-cash-evidence-replay.json"))
+    if (lock["inputSha256"].get(scope_path.with_name("russell-cash-evidence-replay.json").as_posix())
+            != file_hash(scope_path.with_name("russell-cash-evidence-replay.json"))
+            or locked_replay["hashes"].get(entry_path.as_posix()) != file_hash(entry_path)):
+        raise ValueError("Outcome and entry evidence must use the same archived facts")
+    entry = read_json(entry_path)
+    paths, hashes = archived_shards(data_dir, "companyfacts", "sec/companyfacts/facts", 420)
+    if hashes != entry["companyFactsShardSha256"]:
+        raise ValueError("The outcome and entry facts archives differ")
+    targets = {}
+    capex_tags = set()
+    for issuer in scope["issuers"]:
+        for row in issuer["filings"]:
+            if row["status"] != "matched-reported-cash-lines":
+                continue
+            if row["accession"] in targets:
+                raise ValueError("An original cash filing has multiple target identities")
+            targets[row["accession"]] = row
+            capex_tags.update(item["tag"] for item in row["capexEvidence"])
+    with duckdb.connect() as database:
+        records = database.execute("""
+            select distinct try_cast(cik as bigint), accn, form, filed, "end", tag, unit, start, val
+            from read_parquet(?) where taxonomy = 'us-gaap' and accn in (select unnest(?))
+              and tag in (select unnest(?))
+            order by accn, tag, unit, start, val
+            """, [paths, sorted(targets), sorted(TAGS.keys() | capex_tags)]).fetchall()
+    facts = defaultdict(list)
+    for cik, accession, form, filed, end, *fact in records:
+        target = targets[accession]
+        if (cik, form, filed, end) == (target["cik"], target["form"], target["filed"], target["periodEnd"]):
+            facts[accession].append(fact)
+    issuers = []
+    for issuer in scope["issuers"]:
+        filings = []
+        for row in issuer["filings"]:
+            accession = row["accession"]
+            if accession not in targets:
+                filings.append({"accession": accession, "periodEnd": row["periodEnd"], "cashScope": row["status"]})
+                continue
+            filed = row["filed"]
+            source = f"https://www.sec.gov/Archives/edgar/data/{issuer['cik']}/{accession.replace('-', '')}/{accession}-index.htm"
+            metadata = {"accession": accession, "periodEnd": row["periodEnd"], "filingDate": filed, "filingIndex": source}
+            original = facts[accession]
+            evidence = filing_evidence(metadata, row, [fact for fact in original if fact[0] in TAGS])
+            period = evidence["periodStart"]
+            expected_capex = {(fact["tag"], number(fact["valueUSD"])) for fact in row["capexEvidence"]}
+            actual_capex = {(tag, number(value)) for tag, unit, start, value in original
+                            if tag in {item[0] for item in expected_capex} and unit == "USD" and period and start == period}
+            evidence["cashScope"] = ("same-filing-cash-period-unverified" if not period else
+                                     "same-filing-capex-period-unverified" if not expected_capex or expected_capex != actual_capex else
+                                     evidence["cashScope"])
+            evidence["capexBasis"] = row.get("capexBasis")
+            filings.append(evidence)
+        issuers.append({"cik": issuer["cik"], "calendarStatus": issuer["calendarStatus"], "filings": filings,
+                        "continuousSourceHorizons": usable_horizons(filings, scope["decisionAt"], allow_next_day_start=True)})
+    all_filings = [row for issuer in issuers for row in issuer["filings"]]
+    counts = {"issuers": len(issuers), "statementStatus": dict(sorted(Counter(row["cashScope"] for row in all_filings).items())),
+              "continuousCashAndWeightedSharesByHorizon": {years: sum(years in row["continuousSourceHorizons"] for row in issuers)
+                                                          for years in (1, 3, 5, 10)}}
+    report = {"role": "russell-exact-period-cash-and-share-inputs-before-claim-scoring", "scoredIssuers": 0,
+              "decisionAt": scope["decisionAt"], "lockSha256": file_hash(lock_path), "scopeSha256": file_hash(scope_path),
+              "entryFactsSha256": file_hash(entry_path), "counts": counts, "issuers": issuers}
+    output = scope_path.with_name(scope_path.stem + "-claims-alignment.json")
+    body = (json.dumps(report, indent=2, ensure_ascii=False) + "\n").encode("utf-8")
+    if check:
+        if output.read_bytes() != body:
+            raise ValueError("Russell exact cash evidence differs from the verified extract")
+    else:
+        temporary = output.with_suffix(".tmp")
+        temporary.write_bytes(body)
+        temporary.replace(output)
+    print(json.dumps(counts, indent=2))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data-dir", type=Path, default=Path("tmp-sec-fsds"))
@@ -185,9 +272,13 @@ def main():
     cohort = parser.add_mutually_exclusive_group()
     cohort.add_argument("--supplemental", action="store_true")
     cohort.add_argument("--midcap", action="store_true")
+    cohort.add_argument("--russell-scope", type=Path, metavar="SCOPE")
     args = parser.parse_args()
     if (args.data_dir / "revision.txt").read_text(encoding="utf-8").strip() != REVISION:
         raise ValueError("Unexpected mirror revision")
+    if args.russell_scope:
+        russell_exact_cash_evidence(args.data_dir, args.russell_scope, args.check)
+        return
     lineage_file = EVIDENCE / ("midcap-400-covers-2013.json" if args.midcap else
                                "select-sector-supplemental-covers-2015.json" if args.supplemental else
                                "select-sector-security-lineage-2015.json")
