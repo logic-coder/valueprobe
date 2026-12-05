@@ -19,11 +19,15 @@ const covers = read(root + '/spdr-russell-1000-entry-covers-2015.json')
 const market = read(root + '/spdr-russell-1000-close-leads-2015.json')
 const archive = read('tmp-sec-fsds/spdr-russell-1000-companyfacts-asof-2015.json.gz')
 const routeArchive = read(root + '/spdr-russell-1000-entry-sic-2015.json')
+const actionReviewsPath = root + '/spdr-russell-1000-entry-action-reviews-2015.json'
+const actionReviews = read(actionReviewsPath)
+const actionIndex = read(root + '/spdr-russell-1000-entry-action-index-2015.json')
 const { decisionAt } = registration
 const pointInTime = { pointInTimeIndustry: true }
 assert.equal(POLICY_V4_HASH, registration.candidate.policySha256)
-assert.ok([covers, market, archive, routeArchive].every(input => input.decisionAt === decisionAt))
+assert.ok([covers, market, archive, routeArchive, actionReviews, actionIndex].every(input => input.decisionAt === decisionAt))
 assert.equal(routeArchive.role, 'russell-pre-entry-filing-sic')
+assert.equal(actionIndex.inputSha256['spdr-russell-1000-entry-action-reviews-2015.json'], hashes[actionReviewsPath])
 const identity = 'spdr-russell-1000-identity-leads-2015.json'
 assert.equal(covers.inputSha256[identity], market.inputSha256[identity])
 assert.equal(covers.inputSha256[identity], archive.inputSha256[identity])
@@ -36,6 +40,8 @@ const facts = new Map(archive.issuers.map(row => [row.cik, row]))
 const closing = new Map(market.rows.map(([line, cik, symbol, status, , price]) => [cik, { line, symbol, status, price }]))
 const routes = new Map(routeArchive.rows.map(row => [row.cik, row]))
 assert.equal(routes.size, covers.securities.length)
+const actionByCik = new Map(actionReviews.events.map(event => [event.cik, event]))
+assert.equal(actionByCik.size, actionReviews.events.length)
 const operatingTags = ['OperatingIncomeLoss', 'SalesRevenueNet', 'SalesRevenueGoodsNet', 'SalesRevenueServicesNet',
   'RevenueFromContractWithCustomerExcludingAssessedTax']
 const insuranceTags = ['LiabilityForClaimsAndClaimsAdjustmentExpense', 'LiabilityForFuturePolicyBenefits',
@@ -73,16 +79,24 @@ function contemporaneousRoute (entry, pack) {
   return statements.length ? { kind, sic, accession: entry.filing.accession, statements } : null
 }
 
-const rows = covers.securities.map(({ cik, ticker, exchange, status, rosterLine }) => {
+const rows = covers.securities.map(({ cik, ticker, exchange: coverExchange, status, rosterLine }) => {
   const close = closing.get(cik)
   const entryIndustry = routes.get(cik)
   assert.equal(close.line, rosterLine)
   assert.equal(close.symbol, ticker)
   assert.equal(entryIndustry.ticker, ticker)
   assert.ok(!entryIndustry.filing || entryIndustry.filing.filed < decisionAt)
-  const row = { cik, ticker, status, closeStatus: close.status, v3: null, v4: null }
+  const action = actionByCik.get(cik)
+  if (action) assert.equal(action.symbol, ticker)
+  const row = { cik, ticker, status, closeStatus: close.status, entryAction: action?.kind ?? null, v3: null, v4: null }
+  if (action?.kind === 'common-claim-terminated-before-entry') return { ...row, status: action.kind }
   if (status !== 'ordinary-listing-verified') return row
-  const quote = close.status === 'both-close-values-match' ? [{ cik, ticker, decisionAt, asOf: decisionAt, price: close.price }] : []
+  const exchange = action?.kind === 'listing-transferred' ? action.exchange : coverExchange
+  if (action?.kind === 'listing-transferred') assert.ok([action.exchange, action.fromExchange].includes(coverExchange))
+  // A split requires the financial per-share inputs and the raw entry quote to use the same shares.
+  const quote = close.status === 'both-close-values-match' && action?.kind !== 'stock-split'
+    ? [{ cik, ticker, decisionAt, asOf: decisionAt, price: close.price }]
+    : []
   const asOfMarket = { bundle: { quotes: quote, rates: [rate] }, sha256: hashes[root + '/spdr-russell-1000-close-leads-2015.json'] }
   const listing = { cik, exchange, security: { securityClass: 'common-stock', securityPath: 'ordinary-common', adrRatio: 1 } }
   let candidate = null
@@ -115,7 +129,7 @@ const rows = covers.securities.map(({ cik, ticker, exchange, status, rosterLine 
     return { value: result?.value ?? null, comparable, positive: comparable && result.marginOfSafety > 0,
       reasons: result?.reasons ?? [], warnings: result?.warnings ?? [] }
   }
-  return { ...row, provisionalEntryClose: quote[0]?.price ?? null,
+  return { ...row, exchange, provisionalEntryClose: quote[0]?.price ?? null,
     v3: { value: baseline.value, comparable: baseline.marginAssessable, positive: baseline.marginOfSafety > 0, reasons: baseline.reasons },
     v4: describe(candidate), historicRoute: describe(checked), routing, basis }
 })
