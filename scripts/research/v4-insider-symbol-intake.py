@@ -14,6 +14,7 @@ from pathlib import Path
 
 import duckdb
 
+from v4_russell_identity import COMMON_TITLE, OTHER_TITLE, share_class
 from v4_sec_archive import EVIDENCE, REVISION, archived_shards, entry_filing_digest, file_hash, read_json
 
 
@@ -94,15 +95,80 @@ def collect_filings(rows, saved, fetch):
         return list(pool.map(collect, rows))
 
 
+def russell_symbol_reconciliation(data_dir, *, fetch, check):
+    registry = EVIDENCE.parent / "v4-release-roster-registration-2015.json"
+    registration = read_json(registry)
+    identity_path = EVIDENCE / "spdr-russell-1000-identity-leads-2015.json"
+    listing_path = EVIDENCE / "spdr-russell-1000-entry-covers-2015.json"
+    identity, listings = read_json(identity_path), read_json(listing_path)
+    observed = registration["filings"][0]["observedAt"]
+    decision = registration["decisionAt"]
+    if (listings["inputSha256"][identity_path.name] != file_hash(identity_path)
+            or identity["registrationSha256"] != file_hash(registry)
+            or decision != listings["decisionAt"] or listings["scoredIssuers"] != 0):
+        raise ValueError("Russell ownership filings require the locked, unscored roster")
+    timing = read_json(EVIDENCE / "select-sector-precise-filing-dates-2015.json.gz")
+    paths, hashes = archived_shards(data_dir, "submissions", "sec/submissions/filings", 92)
+    if hashes != timing["submissionsShardSha256"]:
+        raise ValueError("Russell ownership filings require the locked SEC filing index")
+    expected = {row["cik"]: row for row in listings["securities"]}
+    if len(expected) != len(listings["securities"]):
+        raise ValueError("Russell ownership filings must preserve distinct issuers")
+    chosen = choose_filings(paths, expected, observed, decision)
+    saved = data_dir / "ownership-russell-2015"
+    if fetch:
+        saved.mkdir(exist_ok=True)
+    by_cik = defaultdict(list)
+    for row in collect_filings(chosen, saved, fetch):
+        # Owner identity and transaction amounts are outside this public evidence extract.
+        by_cik[row["cik"]].append({key: value for key, value in row.items() if key not in ("issuerName", "cik")})
+    if not any(row["status"] == "issuer-and-symbol-verified" for filings in by_cik.values() for row in filings):
+        raise ValueError("No original Russell ownership filings were available")
+    rows = []
+    for cik, listing in expected.items():
+        filings = by_cik[cik]
+        timely = [row for row in filings if row["status"] == "issuer-and-symbol-verified"
+                  and observed <= (row["reportPeriod"] or "") <= row["filed"] < decision]
+        ticker, expected_class = listing["ticker"], listing["expectedShareClass"]
+        common_match = any(share_class(title) == expected_class and COMMON_TITLE.match(title) and not OTHER_TITLE.search(title)
+                           for row in timely for title in row["securityTitles"])
+        last = max((row["reportPeriod"] for row in timely), default=None)
+        status = ("post-roster-symbol-conflict" if any(row["ticker"] != ticker for row in timely) else
+                  "two-filing-symbol-and-class-corroborated" if len({row["filed"] for row in timely}) >= 2 and common_match else
+                  "post-roster-symbol-only" if timely else "post-roster-ownership-unverified")
+        rows.append({"cik": cik, "rosterLine": listing["rosterLine"], "ticker": ticker, "status": status,
+                     "lastReportPeriod": last, "filings": filings})
+    counts = dict(sorted(Counter(row["status"] for row in rows).items()))
+    report = {"schemaVersion": 1, "role": "post-roster-primary-ownership-evidence-before-outcomes",
+              "observedAt": observed, "decisionAt": decision, "scoredIssuers": 0,
+              "inputSha256": {**{path.name: file_hash(path) for path in (registry, identity_path, listing_path)},
+                              "entryFilingIndex": entry_filing_digest(timing)},
+              "counts": counts, "rows": rows}
+    target = EVIDENCE / "spdr-russell-1000-post-roster-ownership-2015.json"
+    body = (json.dumps(report, indent=2, ensure_ascii=False) + "\n").encode("utf-8")
+    if check:
+        if target.read_bytes() != body:
+            raise ValueError("Russell ownership evidence differs from the archived extract")
+    else:
+        temporary = target.with_suffix(".tmp")
+        temporary.write_bytes(body)
+        temporary.replace(target)
+    print(json.dumps(counts))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data-dir", type=Path, default=Path("tmp-sec-fsds"))
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--check", action="store_true")
     mode.add_argument("--fetch", action="store_true")
+    parser.add_argument("--russell", action="store_true")
     args = parser.parse_args()
     if (args.data_dir / "revision.txt").read_text(encoding="utf-8").strip() != REVISION:
         raise ValueError("Unexpected SEC index revision")
+    if args.russell:
+        russell_symbol_reconciliation(args.data_dir, fetch=args.fetch, check=args.check)
+        return
     registration_file = EVIDENCE.parent / "v4-continuation-preregistration-2015.json"
     annual_file = EVIDENCE / "select-sector-fsds-annual-map-2015.json"
     lineage_file = EVIDENCE / "select-sector-security-lineage-2015.json"

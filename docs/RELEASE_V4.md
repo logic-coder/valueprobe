@@ -39,6 +39,8 @@ v4 不是新估值理论，也不是对 v3 的统计验证。它只做三件事�
 
 按入场时可得的证据重估后，排除由现行同代码发行人贡献的一条分类依据，v4 可比数从 25 降至 24。213 家中有 202 家的行业代码可与同期申报核对。试算进一步要求同一份年报提供经营收入、存款或保险准备金证据，清除 18 条路由警告，候选可比数达到 39，与 v3 共同可比的有 37 条，候选正信号为 12 条。当前仍有 60 条比价覆盖差距，十年结果尚未评分。可用 `python scripts/research/v4-entry-sic-evidence.py --russell --check` 核对行业代码，再用 `npx vite-node --script scripts/research/v4-russell-entry-routing.mjs` 重算试验。 [同期行业代码工件](../scripts/research/v4-evidence/spdr-russell-1000-entry-sic-2015.json) · [SEC 行业代码表](https://www.sec.gov/search-filings/standard-industrial-classification-sic-code-list)
 
+持仓日之后、入场日之前的原始 SEC 持股申报中，162 家有两个不同申报日支持同一证券代码，并有普通股类别证据。113 家同时具备上市登记和两日报价证据。51 家保留单一证据或缺项状态。后续仍需检查持仓日到入场日间的公司行动及每股基准。可用 `python scripts/research/v4-insider-symbol-intake.py --russell --check` 从原始文件缓存重算。 [证券代码与股类佐证](../scripts/research/v4-evidence/spdr-russell-1000-post-roster-ownership-2015.json)
+
 正式发布同时检验出值覆盖和直接比价覆盖。实际候选与 v3 在同一固定母集上比较，两项各允许最多 5 个百分点的退化。直接比价使用页面的点估计资格与原币报价。旧研究候选的封存指标沿用登记时的定义。
 
 新的长期样本已锁定公开母集。2015 年 9 月底的 Russell 1000 ETF 持仓在 11 月 25 日申报，作为 12 月 31 日入场日已知的名单，共 1,031 个证券。12 月底的持仓市值表提供同股报价线索，原名与股类匹配的有 989 条，其余 42 条仍留在母集。完成同期 CIK 核验并剔除已研究的发行人及已知权益承继主体后，再锁定入选名单。原始未复权报价另行核验，缺报价的入选证券仍保留。当前尚未评分。 [母集登记](../scripts/research/v4-release-roster-registration-2015.json) · [SEC 9 月持仓](https://www.sec.gov/Archives/edgar/data/1064642/000095012315012406/b30387a1nvq.htm) · [SEC 12 月持仓](https://www.sec.gov/Archives/edgar/data/1064642/000119312516496132/d138370dncsrs.htm)
