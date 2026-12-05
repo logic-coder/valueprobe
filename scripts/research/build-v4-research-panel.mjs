@@ -270,7 +270,7 @@ export function v3Forecast (raw, symbol, ticker, decisionAt, market = marketInpu
     routeEvidence ?? undefined)
   const policyOptions = { rate: inputs.rate?.yieldPct ?? null, generatedAt: decisionAt }
   const result = policyValue(stock, policyOptions)
-  onPreparedInputs?.(identity.cik, stock, financials.annual, policyOptions)
+  onPreparedInputs?.(identity.cik, stock, financials.annual, policyOptions, { symbol, facts })
   const modelInputs = result.inputs
   const cashProxy = result.status === 'ok' && modelInputs.eps > 0 ? round(modelInputs.eps * (1 + modelInputs.growth / 100)) : null
   const marginOfSafety = result.status === 'ok' && inputs.quote && Number.isFinite(result.marginOfSafety) ? round(result.marginOfSafety) : null

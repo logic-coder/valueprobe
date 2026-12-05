@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict'
 import { readFileSync, renameSync, writeFileSync } from 'node:fs'
+import { fundamentalsFromFacts } from '../../src/data/providers/edgar-xbrl.js'
 import { POLICY_V4, POLICY_V4_HASH, POLICY_VERSION, publishedValue } from '../../src/lib/policy.js'
+import { toStock } from '../../src/lib/stockRecord.js'
 import { buildFinalHoldoutPanel } from './build-v4-research-panel.mjs'
 import { PUBLISHED_V4_CANDIDATE, scoreV4FinalHoldout } from './v4-ten-year-safety-margin.mjs'
 import { V4_RESEARCH_PROTOCOL } from './v4-research-protocol.mjs'
@@ -27,10 +29,17 @@ function requireReleaseEvidence () {
 }
 
 function replayPublishedCandidate () {
+  const currentInputs = process.argv.includes('--current-inputs')
   const publishedValues = new Map()
   const { panel, panelSha256 } = buildFinalHoldoutPanel({ check: true,
-    onPreparedInputs (cik, stock, annual, options) {
+    onPreparedInputs (cik, stock, annual, options, { symbol, facts }) {
       assert.ok(!publishedValues.has(cik), `Duplicate replay for issuer ${cik}`)
+      if (currentInputs) {
+        const { fields, financials } = fundamentalsFromFacts(symbol, facts)
+        const currentStock = toStock({ ...fields, financials, price: stock.price, as_of: options.generatedAt, quote_as_of: stock.quote_as_of })
+        publishedValues.set(cik, publishedValue(currentStock, financials.annual, options))
+        return
+      }
       publishedValues.set(cik, publishedValue(stock, annual, options))
     } })
   const { securities, ...assessment } = scoreV4FinalHoldout(panel, [], riskBudget, { publishedValues })
@@ -42,13 +51,15 @@ function replayPublishedCandidate () {
     [code, comparisonLosses.filter(row => row[PUBLISHED_V4_CANDIDATE].warnings.includes(code)).length]))
   const report = {
     role: 'retrospective-published-candidate-diagnostic', candidate: PUBLISHED_V4_CANDIDATE,
+    ...(currentInputs ? { candidateInputPreparation: 'current-edgar' } : {}),
     policySha256: POLICY_V4_HASH, diagnosticPanelSha256: panelSha256,
     assessment: { passed: assessment.passed, supportedOpportunities: assessment.supportedOpportunities, checks, baseline, challenger },
     pointComparisonChange, comparisonLossWarnings,
     issuers: securities.map(row => ({ cik: row.cik, ticker: row.ticker, price: row.price, outcome: row.outcome.classification,
       v3: row.v3, v4: row[PUBLISHED_V4_CANDIDATE] })),
   }
-  const target = new URL('./v4-evidence/published-candidate-replay-2016.json', import.meta.url)
+  const target = new URL(currentInputs ? './v4-evidence/published-candidate-current-edgar-2016.json'
+    : './v4-evidence/published-candidate-replay-2016.json', import.meta.url)
   const body = JSON.stringify(report, null, 2) + '\n'
   if (process.argv.includes('--check')) assert.ok(readFileSync(target, 'utf8') === body, 'The published-candidate replay differs from the archived output')
   else {
