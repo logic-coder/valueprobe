@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "status": "source-roster-frozen-before-company-outcomes",
+  "registeredAt": "2026-12-05",
+  "decisionAt": "2015-12-31",
+  "fund": "SPDR Russell 1000 ETF",
+  "rosterFile": "v4-evidence/spdr-russell-1000-release-roster-2015.json",
+  "rosterSha256": "94fa7a050b4afe2e53fb088f7bcbb3056c9a893b3666c3d1c5ca687cddcecd2b",
+  "candidate": {
+    "id": "cash-upside-only",
+    "version": "v4",
+    "policySha256": "3ce2641df87eae71f569085a6f937a1d9e1f410df41ff64553574b480125c97a",
+    "codeCommit": "282f46f"
+  },
+  "baseline": "v3",
+  "filings": [
+    {
+      "purpose": "membership-known-at-decision",
+      "observedAt": "2015-09-30",
+      "acceptedEastern": "2015-11-25 16:17:41",
+      "accession": "0000950123-15-012406",
+      "source": "https://www.sec.gov/Archives/edgar/data/1064642/000095012315012406/b30387a1nvq.htm",
+      "commonStockRows": 1031,
+      "totalCommonStockUSD": 72065094
+    },
+    {
+      "purpose": "retrospectively-reported-market-value-at-decision-close",
+      "observedAt": "2015-12-31",
+      "acceptedEastern": "2016-03-08 09:36:08",
+      "accession": "0001193125-16-496132",
+      "source": "https://www.sec.gov/Archives/edgar/data/1064642/000119312516496132/d138370dncsrs.htm",
+      "commonStockRows": 1034,
+      "totalCommonStockUSD": 80937665
+    }
+  ],
+  "identityRule": "Map each original September security to the entry common share and contemporaneous CIK using primary evidence. Record ambiguous or unavailable identities and all delistings. Exclude prior evaluated issuers, their known successor claims and duplicates at issuer level before selecting a holdout.",
+  "quoteRule": "Join only the same named share class after removing fund footnote suffixes. Treat December fund value divided by shares as a quote lead. Require a verified original-security, unadjusted December 31 session close, since a fund may carry forward or fair-value a price. Missing December rows or quotes stay in the roster.",
+  "timingRule": "Use the last available Treasury yield and original issuer financial statements available before the decision close. Use at least ten fiscal years for the long-horizon economic evidence where observable. A listing younger than ten years can still have an entry estimate. An immature or unattributable outcome stays in scope but unresolved.",
+  "samplingRule": "Retain the entire common-stock roster during intake. Publish the issuer exclusions, actual sample membership and evidence gates before opening company outcomes. No company may be selected or replaced for its quote, estimated margin, surviving ticker or realized result.",
+  "decisionGate": {
+    "minimumPaired": 20,
+    "minimumResolvedPositiveSignals": 7,
+    "panelSealed": false,
+    "scored": false
+  }
+}
