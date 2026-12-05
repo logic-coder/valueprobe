@@ -65,12 +65,31 @@
     "engineering": {
       "deterministicReplay": true,
       "registeredReasonCodesOnly": true,
-      "zeroCriticalFindings": false,
+      "zeroCriticalFindings": true,
       "independentApproval": false,
-      "rollbackDrill": false
+      "rollbackDrill": true
     },
     "registeredAt": "2026-11-28",
-    "status": "preregistered-universe-frozen-sealed"
+    "status": "preregistered-universe-frozen-sealed",
+    "engineeringEvidence": {
+      "zeroCriticalFindings": {
+        "at": "2026-12-05",
+        "command": "node scripts/research/v4-research-data-audit.mjs",
+        "result": "valid true, issues 0, evidenceFiles 432, panels 4 valid"
+      },
+      "rollbackDrill": {
+        "at": "2026-12-05",
+        "command": "POLICY_VERSION v4 -> v3, npm run build, inspect dist/data/valuation/meta.json, restore v4, npm run build",
+        "result": "dist meta policyVersion v3 policyHash 5c2a3859…, release 6166878d… with 1120 symbol files; v3 and v4 artifacts byte-identical after drill"
+      },
+      "deterministicReplay": {
+        "at": "2026-12-05",
+        "commands": [
+          "npm run verify:data",
+          "npm run research:v4:research:check"
+        ]
+      }
+    }
   },
   "finalHoldout": {
     "sealed": true,
@@ -78,6 +97,11 @@
     "oneYearScored": true,
     "tenYearSafetyMargin": {
       "passed": false,
+      "power": {
+        "paired": 17,
+        "minimumPaired": 20,
+        "powered": false
+      },
       "candidate": "symmetricBlend",
       "supportedOpportunities": 2,
       "checks": [
@@ -8688,7 +8712,8 @@
             "signalResolved": false
           }
         }
-      ]
+      ],
+      "blocking": true
     },
     "rows": 20,
     "source": "scripts/research/v4-final-holdout-panel-2016.json",
@@ -11057,7 +11082,11 @@
     "eligibleForIndependentReview": false,
     "blockers": [
       "V4_RESEARCH_ENGINEERING_GATE_FAILED",
-      "V4_RESEARCH_PRIMARY_MARGIN_NOT_MET"
+      "V4_RESEARCH_PRIMARY_MARGIN_NOT_MET",
+      "V4_RESEARCH_SAMPLE_INSUFFICIENT"
+    ],
+    "underpowered": [
+      "V4_RESEARCH_SECONDARY_MARGIN_UNDERPOWERED"
     ],
     "checks": {
       "paired": 20,

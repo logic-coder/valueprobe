@@ -306,6 +306,22 @@ describe('v4 research panel adapter and walk-forward validation', () => {
     expect(kroger.observations.at(-1)).toMatchObject({ fy: 2026, periodEnd: '2026-01-31' })
   })
 
+  it('blocks replacement when the sealed ten-year comparison is underpowered', () => {
+    const read = (path) => JSON.parse(readFileSync(resolve(process.cwd(), path), 'utf8'))
+    const development = read('scripts/research/v4-research-panel-2015.json')
+    const holdout = read('scripts/research/v4-final-holdout-panel-2016.json')
+    const budget = read('scripts/research/v4-research-risk-budget.json')
+    const report = buildV4ResearchValidation(development, {
+      holdoutPanel: holdout,
+      riskBudget: { ...budget, engineering: Object.fromEntries(Object.keys(budget.engineering).map((key) => [key, true])) },
+      scoreTenYearHoldout: () => ({ candidate: 'symmetricBlend', passed: false, power: { paired: 17, minimumPaired: 20, powered: false } }),
+    })
+    expect(report.finalHoldout).toMatchObject({ sealed: true, scored: true, tenYearSafetyMargin: { blocking: true } })
+    expect(report.status).toBe('blocked')
+    expect(report.promotion.blockers).toContain('V4_RESEARCH_SAMPLE_INSUFFICIENT')
+    expect(report.promotion.blockers).toContain('V4_RESEARCH_PRIMARY_MARGIN_NOT_MET')
+  })
+
   it('requires issuer-disjoint and decision-period-disjoint hash-sealed holdouts', () => {
     const independentHoldout = () => {
       const holdout = structuredClone(panel)

@@ -65,7 +65,9 @@ describe('ten-year cash safety-margin scoring', () => {
     const budget = JSON.parse(readFileSync('scripts/research/v4-research-risk-budget.json', 'utf8'))
     expect(() => scoreV4FinalHoldout(panel, [], { ...budget, finalHoldout: { ...budget.finalHoldout, sealed: false } }))
       .toThrow('registered final-holdout seal')
-    expect(() => scoreV4FinalHoldout(panel, [], budget)).not.toThrow()
+    const report = scoreV4FinalHoldout(panel, [], budget)
+    expect(report.passed).toBe(false)
+    expect(report.power).toEqual({ paired: 17, minimumPaired: 20, powered: false })
   })
   it('changes only the continuation after the explicit forecast', () => {
     const kernel = { model: 'owner', years: 1, yearsOfTerminalGrowth: 10, base: 10,

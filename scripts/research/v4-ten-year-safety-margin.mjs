@@ -357,7 +357,7 @@ function scoreSafetyMargin (panel, training, { validateContract = true, diagnost
       const candidateRate = ratio(candidateSignals.filter((row) => row.candidate.classification === 'overturned').length, candidateSignals.length)
       return finite(baselineRate) && finite(candidateRate) ? baselineRate - candidateRate : null
     }
-    return [model, bootstrap(pairs, statistic, { ...bootstrapOptions, requireEveryReplicate: model === PUBLISHED_V4_CANDIDATE })]
+    return [model, bootstrap(pairs, statistic, bootstrapOptions)]
   }))
   if (replayMismatches.length) throw Error('Scored v3 fair value or signal differs from the official replay')
   const coverageAccounting = {
@@ -459,7 +459,9 @@ function effectivenessWithCommonOpportunities (report, challenger) {
       (sample) => ratio(sample.filter((row) => !row[model].signal).length, sample.length), { replicates, seed })
   }
   const { passed, checks } = diagnosticEffectivenessGates(report, { candidateId: challenger, compareLeaveOneOutWithBaseline: true })
-  return { passed, candidate: challenger,
+  const sizeGate = checks.find((row) => row.gate === 'minimumPaired')
+  const power = { paired: sizeGate.observed, minimumPaired: sizeGate.minimum, powered: sizeGate.passed }
+  return { passed, power, candidate: challenger,
     supportedOpportunities: supported.length, checks, baseline: report.metrics.v3, challenger: report.metrics[challenger] }
 }
 

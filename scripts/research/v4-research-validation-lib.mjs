@@ -469,12 +469,13 @@ export function validateV4ResearchRiskBudget (budget) {
 
 export function evaluateV4ResearchPromotion ({ predictions, dataContract, riskBudget, holdoutSealed, holdoutScored, universeCount, refusedCount, protocol = V4_RESEARCH_PROTOCOL }) {
   const blockers = [...v4ResearchPromotionBlockers(protocol)]
+  const underpowered = []
   const checks = {}
   if (!dataContract.valid) blockers.push(...(dataContract.reasons.length ? dataContract.reasons : ['V4_RESEARCH_PIT_UNIVERSE_MISSING']))
   if (!holdoutSealed || !holdoutScored) blockers.push('V4_RESEARCH_HOLDOUT_NOT_SCORED')
   const budgetIssues = validateV4ResearchRiskBudget(riskBudget)
   blockers.push(...budgetIssues)
-  if (budgetIssues.some((code) => code !== 'V4_RESEARCH_ENGINEERING_GATE_FAILED')) return { promoted: false, eligibleForIndependentReview: false, blockers: [...new Set(blockers)].sort(), checks }
+  if (budgetIssues.some((code) => code !== 'V4_RESEARCH_ENGINEERING_GATE_FAILED')) return { promoted: false, eligibleForIndependentReview: false, blockers: [...new Set(blockers)].sort(), underpowered, checks }
   const candidate = V4_RESEARCH_PROTOCOL.evaluationCandidate
   const scored = scoredCandidates(predictions)
   const candidateRows = scored.filter((row) => row.candidate === candidate)
@@ -523,7 +524,7 @@ export function evaluateV4ResearchPromotion ({ predictions, dataContract, riskBu
   checks.candidate = candidateMetrics
   checks.v3 = v3Metrics
   const uniqueBlockers = [...new Set(blockers)].sort()
-  return { promoted: false, eligibleForIndependentReview: uniqueBlockers.length === 0, blockers: uniqueBlockers, checks }
+  return { promoted: false, eligibleForIndependentReview: uniqueBlockers.length === 0, blockers: uniqueBlockers, underpowered, checks }
 }
 
 function contractSummary (contract) {
@@ -578,7 +579,7 @@ export function buildV4ResearchValidation (panel, { riskBudget = null, holdoutPa
     return {
       ...base,
       status: 'blocked',
-      promotion: { promoted: false, eligibleForIndependentReview: false, blockers: contract.reasons, checks: {} },
+      promotion: { promoted: false, eligibleForIndependentReview: false, blockers: contract.reasons, underpowered: [], checks: {} },
       summary: null,
       rows: [],
     }
@@ -629,7 +630,14 @@ export function buildV4ResearchValidation (panel, { riskBudget = null, holdoutPa
     universeCount,
     refusedCount,
   })
-  if (tenYearSafetyMargin && !tenYearSafetyMargin.passed) promotion.blockers.push('V4_RESEARCH_PRIMARY_MARGIN_NOT_MET')
+  if (tenYearSafetyMargin) tenYearSafetyMargin.blocking = !tenYearSafetyMargin.passed
+  if (tenYearSafetyMargin?.blocking) {
+    promotion.blockers.push('V4_RESEARCH_PRIMARY_MARGIN_NOT_MET')
+    if (tenYearSafetyMargin.power?.powered === false) {
+      promotion.blockers.push('V4_RESEARCH_SAMPLE_INSUFFICIENT')
+      promotion.underpowered.push('V4_RESEARCH_SECONDARY_MARGIN_UNDERPOWERED')
+    }
+  }
   if (fixedHoldout && holdoutSealCandidate && !safetyMarginFeasibility?.meetsMinimum) promotion.blockers.push('V4_RESEARCH_SAMPLE_INSUFFICIENT')
   promotion.blockers = [...new Set(promotion.blockers)].sort()
   promotion.eligibleForIndependentReview = promotion.blockers.length === 0
