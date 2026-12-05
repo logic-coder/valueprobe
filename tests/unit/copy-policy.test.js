@@ -38,6 +38,18 @@ describe('legal messages', () => {
     }
   })
 
+  it('translates every valuation basis shown in the release artifacts', () => {
+    const kinds = new Set(['v3', 'v4'].flatMap((version) => {
+      const { entries } = JSON.parse(read('public/data/intrinsic/' + version + '.json'))
+      return Object.values(entries).map((entry) => entry.inputs.baseKind).filter(Boolean)
+    }))
+    for (const locale of locales) {
+      for (const kind of kinds) {
+        expect(legalMessages[locale]['valuation_base_kind_' + kind], locale + ' ' + kind).toBeTruthy()
+      }
+    }
+  })
+
   it('never labels the product as official, 公允价 or fair value', () => {
     for (const locale of locales) {
       for (const [key, value] of Object.entries(legalMessages[locale])) {

@@ -607,7 +607,6 @@ export function publishedValue (stock, annual = [], { rates = null, rate, genera
   }
   inputs.model = v4.model === 'residual-income' ? POLICY_V1.model.financialInstitution : POLICY_V1.model.nonFinancial
   inputs.eps = v4.inputs.base
-  inputs.ownerBase = v4.inputs.ownerBase
   inputs.growth = v4.growth.start
   inputs.baseKind = v4.model === 'normalized-cash' ? 'normalized-cash'
     : v4.model === 'earnings-cash-agreement' ? 'earnings-cash-agreement' : v3.inputs.baseKind
