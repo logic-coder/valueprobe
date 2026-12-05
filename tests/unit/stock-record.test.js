@@ -21,6 +21,16 @@ it('corroborates a column-only route while preserving an explicitly classified b
   expect(bank.financial_institution).toBe(true)
 })
 
+it('does not apply the current ticker industry override at an earlier entry date', () => {
+  const record = { exchange_: 'NYSE', symbol: 'CB', company: 'The Chubb Corporation', as_of: '2015-12-31',
+    financials: { annual: [{ date: '2014-12-31', book_value_per_share: 10, eps_without_nri: 1,
+      revenue_per_share: 5, operating_income_per_share: 2 }] } }
+  expect(toStock(record)).toMatchObject({ classification_basis: 'industry', financial_institution: true })
+  expect(toStock(record, { pointInTimeIndustry: true }).classification_basis).toBe('none')
+  expect(toStock(record, { pointInTimeIndustry: true, corroboratedFinancialKind: 'insurance-carrier' }))
+    .toMatchObject({ classification_basis: 'historical-filing', financial_institution: true })
+})
+
 it('routes corroborated deposit or insurance businesses with full operating columns through residual income', () => {
   const annual = [2022, 2023, 2024].map(year => ({
     date: `${year}-12-31`, book_value_per_share: 10, eps_without_nri: 1,

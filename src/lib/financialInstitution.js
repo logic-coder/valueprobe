@@ -36,9 +36,9 @@ const symbolOf = (stock) => (stock.exchange_ && stock.symbol ? stock.exchange_ +
  * How the record was routed and on what evidence.
  * @returns {{financial: boolean, basis: 'industry'|'ocf'|'name'|'columns'|'none', industry?: string}}
  */
-export function classify (stock, annual = stock?.financials?.annual) {
+export function classify (stock, annual = stock?.financials?.annual, evidenceOptions) {
   if (!stock || typeof stock !== 'object') return { financial: false, basis: 'none' }
-  const evidence = industryEvidence(symbolOf(stock), stock)
+  const evidence = industryEvidence(symbolOf(stock), stock, evidenceOptions)
   if (evidence) {
     const row = { financial: evidence.financial, basis: 'industry', industry: evidence.industry }
     if (evidence.life) row.life = true

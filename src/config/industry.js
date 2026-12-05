@@ -83,8 +83,9 @@ export const FED_BANK_ROUTE_EVIDENCE = Object.freeze({
   }),
 })
 
-export function industryEvidence (symbol, stock) {
-  if (INDUSTRY_EVIDENCE[symbol]) return INDUSTRY_EVIDENCE[symbol]
+export function industryEvidence (symbol, stock, { pointInTimeIndustry = false } = {}) {
+  // These publication overrides lack accession acceptance dates for historical replay.
+  if (!pointInTimeIndustry && INDUSTRY_EVIDENCE[symbol]) return INDUSTRY_EVIDENCE[symbol]
   const { availableAt, issuers, source } = FED_BANK_ROUTE_EVIDENCE
   const cik = issuers[symbol]
   if (!cik || !/^\d{4}-\d{2}-\d{2}$/.test(stock?.as_of) || stock.as_of < availableAt) return null

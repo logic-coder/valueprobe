@@ -144,7 +144,7 @@ export function toStock (raw, options = null) {
   if (raw.exchange_ === 'HKSE' && stock.per_share_currency === quoteCurrency) stock.per_share_fx_to_quote = 1
   stock.unit_unreconciled = raw.unit_unreconciled === true
   applyCleanGrowth(stock, raw.financials?.annual)
-  const inferred = classify(stock, raw.financials?.annual)
+  const inferred = classify(stock, raw.financials?.annual, options ?? undefined)
   const corroboratedOperatingSic = options?.corroboratedOperatingSic
   const confirmedOperatingBusiness = inferred.basis === 'columns' && Number.isInteger(corroboratedOperatingSic) &&
     corroboratedOperatingSic >= 100 && corroboratedOperatingSic < 6000
