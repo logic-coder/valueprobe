@@ -25,6 +25,10 @@ v4 不是新估值理论，也不是对 v3 的统计验证。它只做三件事�
 
 这个面板已经用于此前研究，本次回放用于定位覆盖和输入问题。GitHub Pages 部署在上传前核对实际候选、政策哈希、十年结果与独立批准。当前发布判断为 **NO-GO**。
 
+新增的 Russell 1000 核验保留了 1,031 条原始证券记录。按既往研究名册、原 CIK 和有证据的公司行动，644 条对应已研究或关联发行人。213 条有唯一历史 CIK，并在两个申报日找到相同历史代码和匹配的普通股类别。其余 174 条保留原因。此阶段仅锁定同期身份线索，交易所、入场日的证券连续性和收盘价需要进一步核对，未开启这批公司的事后结果。 [SEC Form 3/4/5 公开数据](https://www.sec.gov/data-research/sec-markets-data/insider-transactions-data-sets) · [身份核验工件](../scripts/research/v4-evidence/spdr-russell-1000-identity-leads-2015.json)
+
+准备原始 2015 Q3 Form 3/4/5 ZIP 和已锁定的 2015 SEC FSDS Parquet 后，可用 `python scripts/research/v4-fsds-intake.py --russell-identities <ZIP 路径> --check` 离线重算。
+
 新的长期样本已锁定公开母集。2015 年 9 月底的 Russell 1000 ETF 持仓在 11 月 25 日申报，作为 12 月 31 日入场日已知的名单，共 1,031 个证券。12 月底的持仓市值表提供同股报价线索，原名与股类匹配的有 989 条，其余 42 条仍留在母集。完成同期 CIK 核验并剔除已研究的发行人及已知权益承继主体后，再锁定入选名单。原始未复权报价另行核验，缺报价的入选证券仍保留。当前尚未评分。 [母集登记](../scripts/research/v4-release-roster-registration-2015.json) · [SEC 9 月持仓](https://www.sec.gov/Archives/edgar/data/1064642/000095012315012406/b30387a1nvq.htm) · [SEC 12 月持仓](https://www.sec.gov/Archives/edgar/data/1064642/000119312516496132/d138370dncsrs.htm)
 
 ## 覆盖与分布

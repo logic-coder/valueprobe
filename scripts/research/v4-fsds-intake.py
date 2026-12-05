@@ -13,6 +13,8 @@ from pathlib import Path
 
 import duckdb
 
+from v4_russell_identity import russell_identity_sources, russell_symbol_leads
+
 
 ROOT = Path(__file__).resolve().parent
 EVIDENCE = ROOT / "v4-evidence"
@@ -102,6 +104,40 @@ def write_or_check(output, result, check):
             raise ValueError(f"FSDS intake differs from {output.name}")
     else:
         output.write_text(content, encoding="utf-8", newline="\n")
+
+
+def russell_identity_leads(cache, insider_archive, check):
+    registry = ROOT / "v4-release-roster-registration-2015.json"
+    registration = read_json(registry)
+    roster_path = ROOT / registration["rosterFile"]
+    decision = registration["decisionAt"]
+    if file_hash(roster_path) != registration["rosterSha256"] or registration["decisionGate"]["scored"]:
+        raise ValueError("Russell identity intake requires the registered, unscored source roster")
+    paths = [cache / f"sub-2015q{quarter}.parquet" for quarter in range(1, 5)]
+    source_index = EVIDENCE / "select-sector-fsds-annual-map-2015.json"
+    pinned = read_json(source_index)["sourceSha256"]
+    hashes = {path.name: file_hash(path) for path in paths}
+    if hashes != {name: pinned[name] for name in hashes}:
+        raise ValueError("Russell issuer names differ from the pinned FSDS source")
+    roster = read_json(roster_path)["rows"]
+    names = [re.sub(r"(?:\s*\([a-z]\))+$", "", row[0], flags=re.I) for row in roster]
+    with duckdb.connect() as connection:
+        filings = history_leads(connection, paths, names, decision)
+    prior_ciks, prior_hashes = russell_identity_sources(ROOT)
+    rows, counts = russell_symbol_leads(names, filings, prior_ciks, decision, insider_archive)
+    result = {
+        "role": "russell-1000-as-of-primary-symbol-leads-only", "decisionAt": decision,
+        "registrationSha256": file_hash(registry),
+        "fsdsRevision": RELEASE, "fsdsSourceSha256": hashes, "priorSourceSha256": prior_hashes,
+        "insiderSource": "https://www.sec.gov/files/structureddata/data/insider-transactions-data-sets/2015q3_form345.zip",
+        "insiderSourceSha256": file_hash(insider_archive),
+        "priorOrRelatedIssuers": len(prior_ciks), "sampleSealed": False, "scoredIssuers": 0, "counts": counts,
+        "columns": ["rosterLine", "status", "matchingHistoricalCiks", "periodicFilingAccession", "symbol", "symbolFilings"],
+        "symbolFilingColumns": ["accession", "filed", "securityTitle"],
+        "rows": rows,
+    }
+    write_or_check(EVIDENCE / "spdr-russell-1000-identity-leads-2015.json", result, check)
+    print(json.dumps(counts, indent=2))
 
 
 def classify_issuer_leads(holdings, mapped, excluded):
@@ -1105,6 +1141,7 @@ def main():
     mode.add_argument("--entry-inventory", action="store_true")
     mode.add_argument("--supplemental-identities", action="store_true")
     mode.add_argument("--midcap-identities", action="store_true")
+    mode.add_argument("--russell-identities", type=Path, metavar="SEC_FORM345_ZIP")
     args = parser.parse_args()
     cache = args.data_dir
     if (args.supplemental or args.midcap) and not (args.annual_map or args.cash_scope):
@@ -1117,6 +1154,9 @@ def main():
         return
     if args.midcap_identities:
         midcap_identity_leads(cache, args.check)
+        return
+    if args.russell_identities:
+        russell_identity_leads(cache, args.russell_identities, args.check)
         return
     if args.annual_map:
         annual_filing_map(cache, args.check, args.supplemental, args.midcap)
