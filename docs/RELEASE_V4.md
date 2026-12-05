@@ -29,7 +29,9 @@ v4 不是新估值理论，也不是对 v3 的统计验证。它只做三件事�
 
 准备原始 2015 Q3 Form 3/4/5 ZIP 和已锁定的 2015 SEC FSDS Parquet 后，可用 `python scripts/research/v4-fsds-intake.py --russell-identities <ZIP 路径> --check` 离线重算。
 
-用锁定身份的 213 条线索核对 9 月 30 日和 12 月 31 日两天的未复权收盘价。160 条在两天均与基金持仓隐含价相符，53 条保留价格差异或缺值原因。比对结果只用于核验价格，缺值证券仍留在母集。还需核对当时登记的交易所、证券连续性和入场前财务输入。可用 `python scripts/research/v4-russell-market-intake.py <WIKI ZIP 路径> --check` 离线复算。 [报价核验工件](../scripts/research/v4-evidence/spdr-russell-1000-close-leads-2015.json) · [历史报价存档](https://www.kaggle.com/datasets/marketneutral/quandl-wiki-prices-us-equites)
+用锁定身份的 213 条线索核对 9 月 30 日和 12 月 31 日两天的未复权收盘价。160 条在两天均与基金持仓隐含价相符，53 条保留价格差异或缺值原因。比对结果只用于核验价格，缺值证券仍留在母集。可用 `python scripts/research/v4-russell-market-intake.py <WIKI ZIP 路径> --check` 离线复算。 [报价核验工件](../scripts/research/v4-evidence/spdr-russell-1000-close-leads-2015.json) · [历史报价存档](https://www.kaggle.com/datasets/marketneutral/quandl-wiki-prices-us-equites)
+
+同期原始年报封面确认了 185 家的普通股类别和登记交易所，其中 141 家同时通过两日未复权报价核对。另有 12 家待核对交易所或类别，16 家缺少可用封面或登记表。后续仍需确认证券从持仓日到入场日的连续性和入场前财务数据。这些数字记录资料覆盖，尚无估值或十年结论。可用 `python scripts/research/v4-exchange-cover-intake.py --russell-covers <封面缓存路径> --check` 核对原始封面指纹。 [登记核验工件](../scripts/research/v4-evidence/spdr-russell-1000-entry-covers-2015.json)
 
 新的长期样本已锁定公开母集。2015 年 9 月底的 Russell 1000 ETF 持仓在 11 月 25 日申报，作为 12 月 31 日入场日已知的名单，共 1,031 个证券。12 月底的持仓市值表提供同股报价线索，原名与股类匹配的有 989 条，其余 42 条仍留在母集。完成同期 CIK 核验并剔除已研究的发行人及已知权益承继主体后，再锁定入选名单。原始未复权报价另行核验，缺报价的入选证券仍保留。当前尚未评分。 [母集登记](../scripts/research/v4-release-roster-registration-2015.json) · [SEC 9 月持仓](https://www.sec.gov/Archives/edgar/data/1064642/000095012315012406/b30387a1nvq.htm) · [SEC 12 月持仓](https://www.sec.gov/Archives/edgar/data/1064642/000119312516496132/d138370dncsrs.htm)
 

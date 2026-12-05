@@ -13,6 +13,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from urllib.parse import urlparse
 
+from v4_russell_identity import share_class
 from v4_sec_archive import EVIDENCE, archived_shards, entry_filing_digest, file_hash, read_json
 
 
@@ -77,13 +78,12 @@ def collect_covers(targets, directory, fetch):
         return list(pool.map(collect, targets))
 
 
-def indexed_covers(cache, quotes, timing):
+def indexed_covers(cache, securities, decision, timing):
     import duckdb
 
-    securities = [row for row in quotes["securities"] if row["status"] == "entry-quote-evidence-ready"]
     ciks = sorted({row["cik"] for row in securities})
     if len(ciks) != len(securities):
-        raise ValueError("Quote evidence must identify distinct issuers")
+        raise ValueError("Cover targets must identify distinct issuers")
     paths, hashes = archived_shards(cache, "submissions", "sec/submissions/filings", 92)
     if hashes != timing["submissionsShardSha256"]:
         raise ValueError("Supplemental covers must use the same pinned filing index")
@@ -102,7 +102,7 @@ def indexed_covers(cache, quotes, timing):
             qualify count(*) over (partition by issuer, accessionNumber) = 1
             order by issuer, reportDate desc, filingDate desc, accessionNumber desc
             """,
-            [paths, ciks, quotes["decisionAt"]],
+            [paths, ciks, decision],
         ).fetchall()
     by_cik = {}
     for cik, accession, report_end, filed, document in records:
@@ -112,21 +112,77 @@ def indexed_covers(cache, quotes, timing):
     return [{"cik": row["cik"], "ticker": row["ticker"], "filing": by_cik.get(row["cik"])} for row in securities]
 
 
+def russell_covers(data_dir, cover_dir, timing, *, fetch, check):
+    registry = EVIDENCE.parent / "v4-release-roster-registration-2015.json"
+    registration = read_json(registry)
+    roster_path = EVIDENCE.parent / registration["rosterFile"]
+    identity_path = EVIDENCE / "spdr-russell-1000-identity-leads-2015.json"
+    identity = read_json(identity_path)
+    decision = identity["decisionAt"]
+    if (identity["registrationSha256"] != file_hash(registry) or identity["scoredIssuers"] != 0
+            or file_hash(roster_path) != registration["rosterSha256"]):
+        raise ValueError("Russell covers require the frozen, unscored identity inventory")
+    roster = read_json(roster_path)["rows"]
+    leads = [row for row in identity["rows"] if row[1] == "primary-symbol-and-class-lead"]
+    securities = [{"cik": ciks[0], "ticker": symbol} for _, _, ciks, _, symbol, _ in leads]
+    targets = indexed_covers(data_dir, securities, decision, timing)
+    if fetch:
+        cover_dir.mkdir(exist_ok=True, parents=True)
+    rows = collect_covers(targets, cover_dir, fetch)
+    if not any(row.get("coverPrefixSha256") for row in rows):
+        raise ValueError("No original Russell annual covers were available")
+    for row, (line, *_) in zip(rows, leads, strict=True):
+        expected = share_class(roster[line - 1][0])
+        row["rosterLine"] = line
+        row["expectedShareClass"] = expected
+        if not expected or not row.get("securityExcerpt"):
+            continue
+        named = re.escape(expected)
+        title = rf"\b(?:class\s+{named}\s+common (?:stock|shares)|common (?:stock|shares),?\s+class\s+{named})\b"
+        registered_classes = {share_class(item) for item in row["namedShareClasses"]}
+        match = re.search(title, row["securityExcerpt"], flags=re.I)
+        verified = (row["ordinaryCommonDisclosed"] and len(row["exchanges"]) == 1
+                    and registered_classes == {expected} and bool(match))
+        row["status"] = "ordinary-listing-verified" if verified else "exchange-or-share-class-review"
+        row["exchange"] = row["exchanges"][0] if verified else None
+    counts = dict(sorted(Counter(row["status"] for row in rows).items()))
+    report = {"schemaVersion": 1, "role": "entry-exchanges-and-common-share-covers", "decisionAt": decision,
+              "inputSha256": {identity_path.name: file_hash(identity_path), registry.name: file_hash(registry),
+                              roster_path.name: file_hash(roster_path),
+                              "entryFilingIndex": entry_filing_digest(timing)},
+              "counts": counts, "securities": rows, "scoredIssuers": 0}
+    output = EVIDENCE / "spdr-russell-1000-entry-covers-2015.json"
+    body = (json.dumps(report, indent=2, ensure_ascii=False) + "\n").encode("utf-8")
+    if check:
+        if output.read_bytes() != body:
+            raise ValueError("Russell exchange covers differ from the archived evidence")
+    else:
+        temporary = output.with_suffix(".tmp")
+        temporary.write_bytes(body)
+        temporary.replace(output)
+    print(json.dumps(counts, indent=2))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data-dir", type=Path, default=Path("tmp-sec-fsds"))
     cohort = parser.add_mutually_exclusive_group()
     cohort.add_argument("--supplemental", action="store_true")
     cohort.add_argument("--midcap", action="store_true")
+    cohort.add_argument("--russell-covers", type=Path, metavar="COVER_CACHE")
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--check", action="store_true")
     mode.add_argument("--fetch", action="store_true")
     args = parser.parse_args()
+    timing_file = EVIDENCE / "select-sector-precise-filing-dates-2015.json.gz"
+    timing = read_json(timing_file)
+    if args.russell_covers:
+        russell_covers(args.data_dir, args.russell_covers, timing, fetch=args.fetch, check=args.check)
+        return
     settlement_file = EVIDENCE / ("midcap-400-quote-evidence-2013.json" if args.midcap else
                                   "select-sector-supplemental-quote-evidence-2015.json" if args.supplemental else
                                   "select-sector-settlement-identity-audit-2015.json")
-    timing_file = EVIDENCE / "select-sector-precise-filing-dates-2015.json.gz"
-    settlement, timing = read_json(settlement_file), read_json(timing_file)
+    settlement = read_json(settlement_file)
     decision = settlement["decisionAt"]
     if args.midcap:
         registry = EVIDENCE.parent / "v4-continuation-preregistration-2013-midcap.json"
@@ -135,7 +191,8 @@ def main():
     elif timing["decisionAt"] != decision:
         raise ValueError("Exchange and identity evidence disagree on the cut-off date")
     if args.supplemental or args.midcap:
-        targets = indexed_covers(args.data_dir, settlement, timing)
+        securities = [row for row in settlement["securities"] if row["status"] == "entry-quote-evidence-ready"]
+        targets = indexed_covers(args.data_dir, securities, decision, timing)
     else:
         by_cik = {}
         for row in timing["filings"]:
