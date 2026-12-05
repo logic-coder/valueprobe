@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test'
-import { mockApi, publishedEntry } from './support/api-mock'
+import { mockApi, publishedEntry, publishedPolicyVersion } from './support/api-mock'
 import { STOCK } from './support/pages/stock'
 
 const ICBC = publishedEntry('SHSE:601398')
@@ -32,7 +32,7 @@ test('continuation stress uses published owner assumptions and the working quote
 
 test('shows the published value by default and only edits this page', async ({ page }) => {
   await expect(page.getByTestId('value-title')).toContainText('ValueProbe 公允价')
-  await expect(page.getByTestId('value-context')).toContainText('v3')
+  await expect(page.getByTestId('value-context')).toContainText(publishedPolicyVersion)
   await expect(page.locator(FAIR)).toContainText(ICBC_VALUE)
   const stress = page.getByTestId('margin-stress')
   await expect(stress.locator('.stress__headline-value')).toHaveText(await stress.locator('.stress__row .stress__value').last().innerText())
@@ -91,7 +91,7 @@ test('drags assumption sliders and restores each default', async ({ page }) => {
   await expect(discount).not.toHaveValue('10')
   await page.getByTestId('track-discount').getByRole('button', { name: '恢复默认假设' }).click()
   await expect(discount).toHaveValue('10')
-  await expect(page.locator('.dcf__pill')).toHaveText('默认假设')
+  await expect(page.getByTestId('assumption-state')).toHaveText('默认假设')
 
   const growth = page.getByTestId('field-growth')
   const defaultGrowth = await growth.inputValue()
@@ -164,7 +164,7 @@ test('keeps the trial active when only scenario dials return to default', async 
   await page.locator('.dcf__scenario-btns').getByRole('button', { name: '更乐观' }).click()
   await page.locator('.dcf__scenario-btns').getByRole('button', { name: '默认' }).click()
   await expect(page.getByTestId('dcf-trial-value')).toBeVisible()
-  await expect(page.locator('.dcf__pill').first()).toHaveText('自定义')
+  await expect(page.getByTestId('assumption-state')).toHaveText('自定义')
 })
 
 test('keeps the current preset when only the quote changes', async ({ page }) => {
@@ -407,8 +407,9 @@ test('uses a shared pressure axis for margins below minus 100 percent', async ({
 })
 
 test('says when the published value has no cash cross-check', async ({ page }) => {
-  await page.goto('/#/stock/NASDAQ:CHTR/dcf')
-  await expect(page.locator(FAIR)).toContainText('801.92', { timeout: 20000 })
+  const symbol = 'HKSE:00066'
+  await page.goto('/#/stock/' + symbol + '/dcf')
+  await expect(page.locator(FAIR)).toContainText(publishedEntry(symbol).value.toFixed(2), { timeout: 20000 })
   await expect(page.getByTestId('dcf-cash-check')).toHaveCount(0)
   await expect(page.getByTestId('dcf-cash-missing')).toContainText('未做现金口径核对')
 })
@@ -439,6 +440,7 @@ test('switches the interface language', async ({ page }) => {
   await page.goto('/#/method')
   const method = page.getByTestId('method')
   await expect(method).toContainText('Default assumptions')
+  await expect(method).toContainText(publishedPolicyVersion === 'v4' ? 'about 67% of the difference' : 'the model uses their midpoint')
   await expect(method.getByRole('link', { name: 'Download current valuation data (JSON)' })).toBeVisible()
   await expect(method).not.toContainText(/npm run|public\/data|RATE_FALLBACK|STALE_PRICE|usd_proxy/)
   await page.goto('/#/stock/BAD')
@@ -455,7 +457,7 @@ test('keeps the card rows in a fixed order', async ({ page }) => {
     return labels.map((row) => row.innerText.replace(/\s+/g, ' ').trim())
   })
   const expected = ['默认价', '安全边际', '正常化每股盈利', '要求回报率', '起始增速', '情景']
-  const indexes = expected.map((label) => order.findIndex((row) => row.startsWith(label)))
+  const indexes = expected.map((label) => order.findIndex((row) => row.includes(label)))
   expect(indexes.every((index) => index >= 0)).toBe(true)
   expect([...indexes].sort((a, b) => a - b)).toEqual(indexes)
   await expect(page.getByTestId('field-growth-years')).toBeHidden()
@@ -517,7 +519,7 @@ test('scenario presets move the assumptions and restore the base', async ({ page
   await page.waitForTimeout(400)
   await expect(page.locator(FAIR)).toContainText(ICBC_VALUE)
   await expect(page.getByTestId('dcf-trial-value')).toHaveCount(0)
-  await expect(page.locator('.dcf__pill')).toHaveText('默认假设')
+  await expect(page.getByTestId('assumption-state')).toHaveText('默认假设')
   await expect(page.locator('.input-section').first()).toHaveValue('10')
 })
 

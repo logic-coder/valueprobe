@@ -8,6 +8,7 @@
       <div class="panel__head"><span class="panel__title">{{ t('method_what_title') }}</span></div>
       <div class="panel__body">
         <p>{{ t('method_what_body') }}</p>
+        <p>{{ cashModelNote }}</p>
         <p>{{ t('history_meaning') }}</p>
         <details><summary>{{ t('history_data_files') }}</summary>
           <p><a :href="researchBase + 'dia-2015.json'">{{ t('history_download') }}</a>
@@ -209,6 +210,9 @@ const { t } = useI18n()
 // policy bump changes the tables without touching the page.
 const summary = policySummary()
 const bandSpread = POLICY_V1.band.discountSpread
+const cashModelNote = computed(() => summary.ownerModel
+  ? t('method_cash_upside', { threshold: 100 + summary.revision.cashLeadThresholdPct, weight: Math.round(summary.revision.ownerModelWeight * 100) })
+  : t('method_cash_baseline'))
 
 const parameterRows = computed(() => [
   {

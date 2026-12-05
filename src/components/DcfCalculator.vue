@@ -51,7 +51,7 @@
             @reset="resetToDefaults"
             @pin="pinSource"
           />
-            <span v-if="!resultLoading" class="dcf__pill" :class="assumptionsEdited ? 'dcf__pill--custom' : 'dcf__pill--default'">
+            <span v-if="!resultLoading" data-testid="assumption-state" class="dcf__pill" :class="assumptionsEdited ? 'dcf__pill--custom' : 'dcf__pill--default'">
               {{ t(assumptionsEdited ? 'scenario_custom' : 'default_assumptions') }}
             </span>
           </div>
