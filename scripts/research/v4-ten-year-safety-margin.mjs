@@ -487,6 +487,7 @@ export function diagnosticEffectivenessGates (report, { candidateId = 'symmetric
     ? baseline.primaryRate - candidate.primaryRate : null
   const safety = V4_RESEARCH_PROTOCOL.gates.risk.safetyMargin
   const risk = V4_RESEARCH_PROTOCOL.gates.risk
+  const maximumCoverageLoss = 0.05
   const checks = [
     { gate: 'minimumResolvedSignals', passed: Number.isFinite(candidate.resolvedSignals) && candidate.resolvedSignals >= safety.minimumResolvedSignals, observed: candidate.resolvedSignals, required: safety.minimumResolvedSignals },
     { gate: 'maximumUnresolvedShare', passed: Number.isFinite(candidate.unresolvedShare) && candidate.unresolvedShare <= safety.maximumUnresolvedShare, observed: candidate.unresolvedShare, maximum: safety.maximumUnresolvedShare },
@@ -495,11 +496,17 @@ export function diagnosticEffectivenessGates (report, { candidateId = 'symmetric
     { gate: 'coverageNonInferiority', passed: Number.isFinite(candidate.outputRate) && Number.isFinite(baseline.outputRate) && candidate.outputRate >= baseline.outputRate - maximumCoverageLoss, observed: Number.isFinite(candidate.outputRate) && Number.isFinite(baseline.outputRate) ? candidate.outputRate - baseline.outputRate : null, minimum: -maximumCoverageLoss },
     { gate: 'maximumMissedOpportunityRegression', passed: Number.isFinite(candidate.missedOpportunityRate) && Number.isFinite(baseline.missedOpportunityRate) && candidate.missedOpportunityRate <= baseline.missedOpportunityRate + safety.maximumMissedOpportunityRegression, observed: Number.isFinite(candidate.missedOpportunityRate) && Number.isFinite(baseline.missedOpportunityRate) ? candidate.missedOpportunityRate - baseline.missedOpportunityRate : null, maximum: safety.maximumMissedOpportunityRegression },
     { gate: 'minimumPaired', passed: paired.clusters >= risk.minimumPaired, observed: paired.clusters, minimum: risk.minimumPaired },
-  const maximumCoverageLoss = 0.05
     { gate: 'pairedNull', passed: paired.clusters >= risk.minimumPaired && paired.lower95 > 0, observed: paired.lower95, minimumExclusive: 0 },
     { gate: 'maximumSubgroupOverturnRegression', passed: subgroup.every((row) => row.candidateResolvedSignals >= risk.minimumSubgroupSize && row.primaryRateRegression !== null && row.primaryRateRegression <= safety.maximumSubgroupOverturnRegression)
       && leaveOneSectorOut.every((row) => row.candidateResolvedSignals >= risk.minimumSubgroupSize && row.primaryRateRegression !== null && row.primaryRateRegression <= safety.maximumSubgroupOverturnRegression), subgroup, leaveOneSectorOut, maximum: safety.maximumSubgroupOverturnRegression, minimumSize: risk.minimumSubgroupSize },
   ]
+  if (candidateId === PUBLISHED_V4_CANDIDATE) {
+    const hasCoverage = finite(candidate.comparisonRate) && finite(baseline.comparisonRate)
+    checks.push({ gate: 'comparisonCoverageNonInferiority',
+      passed: hasCoverage && candidate.comparisonRate >= baseline.comparisonRate - maximumCoverageLoss,
+      observed: hasCoverage ? round4(candidate.comparisonRate - baseline.comparisonRate) : null,
+      minimum: -maximumCoverageLoss })
+  }
   return { passed: checks.every((row) => row.passed), checks, subgroups: subgroup, leaveOneSectorOut, candidate: candidateId, promotionAllowed: false }
 }
 
@@ -508,13 +515,6 @@ export function scoreV4DiagnosticEffectiveness (panel, developmentTraining, { va
   const bytes = readFileSync(resolve(path))
   const preregistration = JSON.parse(bytes)
   if (preregistration.protocolHash !== v4ResearchProtocolHash() || preregistration.status !== 'frozen-before-financial-scoring'
-  if (candidateId === PUBLISHED_V4_CANDIDATE) {
-    const hasCoverage = finite(candidate.comparisonRate) && finite(baseline.comparisonRate)
-    checks.push({ gate: 'comparisonCoverageNonInferiority',
-      passed: hasCoverage && candidate.comparisonRate >= baseline.comparisonRate - maximumCoverageLoss,
-      observed: hasCoverage ? round4(candidate.comparisonRate - baseline.comparisonRate) : null,
-      minimum: -maximumCoverageLoss })
-  }
     || preregistration.models.evaluationCandidate !== 'symmetricBlend' || preregistration.statisticalPlan.bootstrapSeed !== 7795529) {
     throw Error('Diagnostic preregistration changed')
   }
