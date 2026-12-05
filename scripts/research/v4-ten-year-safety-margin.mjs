@@ -11,6 +11,7 @@ import { classifyContinuationOutcome, CONTINUATION_CANDIDATE as continuationCand
 
 const DAY = 86400000
 const referenceModels = Object.freeze(['v3', 'v3NormalizedEarnings', 'zeroGrowthCash', 'symmetricBlend'])
+export const PUBLISHED_V4_CANDIDATE = 'cash-upside-only'
 const finite = (value) => value !== null && value !== undefined && value !== '' && Number.isFinite(Number(value))
 const date = (value) => typeof value === 'string' ? value.slice(0, 10) : null
 const validDate = (value) => typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(date(value)) && Number.isFinite(Date.parse(value))
@@ -199,13 +200,14 @@ function modelMetrics (rows, model, bootstrapOptions = {}) {
   }
 }
 
-function scoreSafetyMargin (panel, training, { validateContract = true, diagnostic = false, finalHoldout = false, includeContinuation = false } = {}) {
+function scoreSafetyMargin (panel, training, { validateContract = true, diagnostic = false, finalHoldout = false, includeContinuation = false, publishedValues = null } = {}) {
   const expectedSplit = finalHoldout ? 'final-holdout' : diagnostic ? 'diagnostic' : 'development'
   if (panel?.split !== expectedSplit) throw Error('Ten-year safety-margin scoring is development-only, or requires its dedicated diagnostic or final-holdout entry point')
   const contract = validateContract ? validateV4ResearchPanel(panel) : null
   if (contract && !contract.valid) throw Error(`Ten-year safety-margin panel contract failed: ${JSON.stringify(contract.issues)}`)
   const rows = training ?? buildV4ResearchTrainingRows(panel).rows
-  const models = includeContinuation ? [...referenceModels, continuationCandidate.id] : referenceModels
+  const models = publishedValues ? ['v3', PUBLISHED_V4_CANDIDATE]
+    : includeContinuation ? [...referenceModels, continuationCandidate.id] : referenceModels
   const evidence = []
   const replayMismatches = []
   let replayComparableCount = 0
@@ -268,6 +270,21 @@ function scoreSafetyMargin (panel, training, { validateContract = true, diagnost
       entryEvidence: { status: entryEvidence.status, reasons: entryEvidence.reasons, earningsBase, cashBase, earningsStatus: earningsEvidence.status, cashStatus: cashEvidence.status }, outcome })
     for (const model of models) {
       if (model === continuationCandidate.id) {
+      if (model === PUBLISHED_V4_CANDIDATE) {
+        const result = publishedValues.get(company.cik)
+        if (!result && forecast?.status === 'ok') throw Error(`Missing published value replay for ${company.ticker}`)
+        const outputStatus = result?.status === 'ok' ? 'ok' : 'refused'
+        const fairValue = outputStatus === 'ok' ? result.value : null
+        const quoteComparable = outputStatus === 'ok' && replayComparable && result.inputs.pointEstimateAllowed === true && finite(result.marginOfSafety)
+        const signalMargin = quoteComparable ? ratio(fairValue - price, fairValue) : null
+        const signal = finite(signalMargin) && signalMargin > 0
+        const classification = quoteComparable ? outcome.classification : 'insufficient-evidence'
+        evidence.at(-1)[model] = { model, outputStatus, quoteComparable, fairValue, modelValue: fairValue, classification,
+          signal, signalMargin: round4(signalMargin), signalResolved: signal && classification !== 'insufficient-evidence',
+          comparability: result?.inputs.comparability ?? null, warnings: result?.warnings ?? [],
+          refusalReasons: result?.reasons ?? forecast?.reasons ?? [] }
+        continue
+      }
         const baseline = evidence.at(-1).v3
         const fairValue = continuationFairValue(baseline.fairValue, forecast?.kernel)
         const margin = baseline.quoteComparable ? ratio(fairValue - price, fairValue) : null
@@ -288,7 +305,7 @@ function scoreSafetyMargin (panel, training, { validateContract = true, diagnost
       const fairValue = model === 'v3' ? base : model === 'v3NormalizedEarnings' ? kernelValue : values?.totalOperatingValue ?? null
       if (model !== 'v3' && (!finite(fairValue) || !(fairValue > 0))) refusalReasons.push('V4_RESEARCH_INPUT_MISSING')
       const outputStatus = refusalReasons.length ? 'refused' : 'ok'
-      const quoteComparable = outputStatus === 'ok' && finite(price) && Number(price) > 0
+      const quoteComparable = publishedValues ? replayComparable : outputStatus === 'ok' && finite(price) && Number(price) > 0
       const comparisonStatus = quoteComparable ? 'ok' : 'refused'
       const signalMargin = model === 'v3' && replayComparable ? ratio(fairValue - price, fairValue) : quoteComparable ? ratio(fairValue - price, fairValue) : null
       const signal = quoteComparable && finite(signalMargin) && signalMargin > 0
@@ -337,7 +354,7 @@ function scoreSafetyMargin (panel, training, { validateContract = true, diagnost
       const candidateRate = ratio(candidateSignals.filter((row) => row.candidate.classification === 'overturned').length, candidateSignals.length)
       return finite(baselineRate) && finite(candidateRate) ? baselineRate - candidateRate : null
     }
-    return [model, bootstrap(pairs, statistic, bootstrapOptions)]
+    return [model, bootstrap(pairs, statistic, { ...bootstrapOptions, requireEveryReplicate: model === PUBLISHED_V4_CANDIDATE })]
   }))
   if (replayMismatches.length) throw Error('Scored v3 fair value or signal differs from the official replay')
   const coverageAccounting = {
@@ -400,7 +417,7 @@ export function scoreV4TenYearSafetyMargin (panel, training, options = {}) {
   return scoreSafetyMargin(panel, training, { ...options, diagnostic: false, finalHoldout: false })
 }
 
-export function scoreV4FinalHoldout (panel, development, riskBudget) {
+export function scoreV4FinalHoldout (panel, development, riskBudget, { publishedValues = null } = {}) {
   const seal = riskBudget?.finalHoldout
   const registered = V4_RESEARCH_PROTOCOL.split.finalHoldout
   if (panel?.split !== 'final-holdout' || !registered.sealed || !seal?.sealed
@@ -421,8 +438,9 @@ export function scoreV4FinalHoldout (panel, development, riskBudget) {
     if (priorCaseResearch) previousIssuers.add(cik)
   }
   if (panel.companies.some((company) => previousIssuers.has(Number(company.cik)))) throw Error('Final holdout overlaps an earlier panel or case study')
-  const report = scoreSafetyMargin(panel, development, { finalHoldout: true })
-  return { ...effectivenessWithCommonOpportunities(report, 'symmetricBlend'), panelSha256: seal.panelSha256, securities: report.securities }
+  const report = scoreSafetyMargin(panel, development, { finalHoldout: true, publishedValues })
+  const candidate = publishedValues ? PUBLISHED_V4_CANDIDATE : 'symmetricBlend'
+  return { ...effectivenessWithCommonOpportunities(report, candidate), panelSha256: seal.panelSha256, securities: report.securities }
 }
 
 function effectivenessWithCommonOpportunities (report, challenger) {

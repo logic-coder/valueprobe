@@ -48,6 +48,10 @@ jobs:
         env:
           PUBLISH_HISTORY_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
 
+      - name: Confirm the selected valuation policy has release evidence
+        if: github.event_name != 'pull_request'
+        run: npx vite-node --script scripts/research/v4-published-candidate-replay.mjs --require-ready
+
       # Browser suites are slow and need a Chromium download. They gate PRs,
       # not every data snapshot pushed to main.
       - name: Full browser gates (pull requests only)

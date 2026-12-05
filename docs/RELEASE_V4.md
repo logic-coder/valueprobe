@@ -12,6 +12,14 @@ v4 不是新估值理论，也不是对 v3 的统计验证。它只做三件事�
 - **可比性分级。** 值/价低于 0.1、缺现金、路由证据不足、双模型差距过大或极小价基，分别进入 `scenario` / `non-comparable`；只有 `comparable` 允许点估计标记并参与对比页“最佳”。个股页、自选、对比共用这一份分级。
 - **披露字段。** 工件新增 `comparability`、`pointEstimateAllowed`、`crossModelGapPct`、`baseKind`、`cash` 与 `terminalShare`；v4 原因码 `V4_INPUT_MISSING` / `V4_NO_POSITIVE_VALUE`，警告 `CASH_UNAVAILABLE` / `ROUTE_UNVERIFIED` / `MODEL_DISAGREEMENT` / `TINY_PRICED_BASE`。
 
+## 实际发布候选的十年回放
+
+上线评估以 `publishedValue()` 的单向现金上调规则为准。本页后文的 `symmetricBlend` 留出结果对应此前的研究候选。`npx vite-node --script scripts/research/v4-published-candidate-replay.mjs --check` 使用同一封存的同期输入和十年结果，直接调用页面发布函数。
+
+36 家回放中，两版均给出 35 个估值。按各自页面的点估计使用条件，能与入场报价直接比较的记录从 v3 的 33 家降到 v4 的 8 家，正安全边际信号从 10 个降到 3 个。25 家失去直接比较资格，其中 19 家触发现金不足、8 家触发路由未核实、3 家触发模型分歧、1 家触发极小价基，原因可以重叠。候选只有 5 家有配对结果，低于门槛 20 家，3 个可判定正信号低于门槛 7 个。
+
+这个面板已经用于此前研究，本次回放用于定位覆盖和输入问题。GitHub Pages 部署在上传前核对实际候选、政策哈希、十年结果与独立批准。当前发布判断为 **NO-GO**。
+
 ## 覆盖与分布
 
 1119 条快照中 **907 条有值 / 212 条拒绝**；拒绝集合与 v3 完全一致。有值中 `comparable` 558 条、`scenario` 323 条、`non-comparable` 26 条，因此 **349 条（38.5%）不能作为点估计使用**。

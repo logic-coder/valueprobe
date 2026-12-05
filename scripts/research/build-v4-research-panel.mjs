@@ -217,7 +217,7 @@ const marketAt = (cik, ticker, decisionAt, market = marketInputs) => ({
   rate: market.bundle?.rates?.find((row) => row.decisionAt === decisionAt && Number.isFinite(Number(row.yieldPct))) ?? null,
 })
 
-export function v3Forecast (raw, symbol, ticker, decisionAt, market = marketInputs, filingTimes = loadFilingTimes(), identity = {}, routeEvidence = null) {
+export function v3Forecast (raw, symbol, ticker, decisionAt, market = marketInputs, filingTimes = loadFilingTimes(), identity = {}, routeEvidence = null, onPreparedInputs = null) {
   const facts = availableFacts(raw, nextDay(decisionAt), filingTimes, symbol.split(':')[0])
   const inputs = marketAt(identity.cik, ticker, decisionAt, market)
   const replayIdentity = {
@@ -268,7 +268,9 @@ export function v3Forecast (raw, symbol, ticker, decisionAt, market = marketInpu
   }
   const stock = toStock({ ...fields, financials, price: inputs.quote?.price ?? null, as_of: decisionAt, quote_as_of: inputs.quote?.asOf ?? null },
     routeEvidence ?? undefined)
-  const result = policyValue(stock, { rate: inputs.rate?.yieldPct ?? null, generatedAt: decisionAt })
+  const policyOptions = { rate: inputs.rate?.yieldPct ?? null, generatedAt: decisionAt }
+  const result = policyValue(stock, policyOptions)
+  onPreparedInputs?.(identity.cik, stock, financials.annual, policyOptions)
   const modelInputs = result.inputs
   const cashProxy = result.status === 'ok' && modelInputs.eps > 0 ? round(modelInputs.eps * (1 + modelInputs.growth / 100)) : null
   const marginOfSafety = result.status === 'ok' && inputs.quote && Number.isFinite(result.marginOfSafety) ? round(result.marginOfSafety) : null
@@ -319,7 +321,7 @@ export function v3Forecast (raw, symbol, ticker, decisionAt, market = marketInpu
   }
 }
 
-function company (member, { asOf, cutoff, latestFy, split, factsDirectory = factsDir, fixedDecision = null, fixedMembership = null, market = marketInputs, historyStart = latestFy - 4, outcomePolicy = 'latest-as-filed', splitOverride = null, corporateActionAttribution = null }) {
+function company (member, { asOf, cutoff, latestFy, split, factsDirectory = factsDir, fixedDecision = null, fixedMembership = null, market = marketInputs, historyStart = latestFy - 4, outcomePolicy = 'latest-as-filed', splitOverride = null, corporateActionAttribution = null, onPreparedInputs = null }) {
   const { ticker, cik, exchange } = member
   const bytes = readFileSync(resolve(root, factsDirectory, `${cik}.json`))
   const raw = JSON.parse(bytes)
@@ -349,7 +351,8 @@ function company (member, { asOf, cutoff, latestFy, split, factsDirectory = fact
   const membershipForFy = (fy, decisionAt = null) => fixedMembership ?? (decisionAt ? membershipAtDecision(cik, decisionAt) : membershipAt(fy, cik))?.membershipEvidence ?? null
   const forecastRow = (row) => {
     const decisionAt = decisionAtForFy(row.fy)
-    return { fy: row.fy, decisionAt, quoteSelectionMode: fixedDecision ? 'prior-close' : 'on-or-after-effective', membershipEvidence: membershipForFy(row.fy, decisionAt), availability: row.availability, effectiveAt: row.effectiveAt, inputEvidence: row.inputEvidence, unitReconciled: row.unitReconciled, unitReasons: row.unitReasons, unitAudit: row.unitAudit, ...v3Forecast(raw, symbol, ticker, decisionAt, market, loadFilingTimes(), { cik, exchange, security: quoteSecurity }) }
+    const forecast = v3Forecast(raw, symbol, ticker, decisionAt, market, loadFilingTimes(), { cik, exchange, security: quoteSecurity }, null, onPreparedInputs)
+    return { fy: row.fy, decisionAt, quoteSelectionMode: fixedDecision ? 'prior-close' : 'on-or-after-effective', membershipEvidence: membershipForFy(row.fy, decisionAt), availability: row.availability, effectiveAt: row.effectiveAt, inputEvidence: row.inputEvidence, unitReconciled: row.unitReconciled, unitReasons: row.unitReasons, unitAudit: row.unitAudit, ...forecast }
   }
   const v3Forecasts = fixedDecision
     ? [forecastRow({ fy: entryFy })]
@@ -457,7 +460,7 @@ export function buildPanel ({ file, asOf, decisionAt = asOf, source, latestFy, s
   return { panel, panelSha256 }
 }
 
-export function buildFinalHoldoutPanel ({ check = false } = {}) {
+export function buildFinalHoldoutPanel ({ check = false, onPreparedInputs = null } = {}) {
   const config = V4_RESEARCH_PROTOCOL.split.finalHoldout
   const selection = readJson(config.universePath)
   const selectionProjection = selection.securities.map(({ industry, ticker, cik, name }) => ({ industry, ticker, cik, name }))
@@ -555,6 +558,7 @@ export function buildFinalHoldoutPanel ({ check = false } = {}) {
       fixedMembership: membershipEvidence,
       market,
       outcomePolicy: 'first-as-filed',
+      onPreparedInputs,
       splitOverride: lifecycleRow.splitAdjustments.map(({ factor, date }) => ({ factor, date })),
       corporateActionAttribution: { status: lifecycleRow.attributionStatus, file: lifecyclePath, sha256: lifecycleSha256, issuer: lifecycleRow },
     })
