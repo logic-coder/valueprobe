@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "policyVersion": "v4",
-  "policyHash": "8fd97b88622111b25b4deaba3586bc5a6ba74aaa95743ee27ca5c3e88273eefc",
+  "policyHash": "2021475849d12f2d9c7113ee9f673b6eb44053329a9283c977f1a056a24fce41",
   "generatedAt": "2026-12-05",
   "rates": {
     "asOf": "2026-11-26",
@@ -51,7 +51,7 @@
       "EARNINGS_DATE_UNKNOWN": 16,
       "CLASSIFICATION_UNVERIFIED": 25,
       "MODEL_CAVEAT": 3,
-      "CASH_DIVERGENCE": 186,
+      "CASH_DIVERGENCE": 185,
       "CASH_MIDPOINT": 133,
       "NORMALIZED_EPS": 497,
       "LIFE_BOOK_QUALITY": 3,
@@ -65,10 +65,10 @@
       "BASE_HISTORY_SHORT": 4,
       "BASE_QUALITY_REDUCED": 75,
       "BASE_CASH_CONFIRMED": 7,
-      "CASH_UNAVAILABLE": 267,
+      "CASH_UNAVAILABLE": 259,
       "ROUTE_UNVERIFIED": 48,
       "MODEL_DISAGREEMENT": 33,
-      "TINY_PRICED_BASE": 26
+      "TINY_PRICED_BASE": 25
     },
     "models": {
       "owner": 1032,
@@ -14009,14 +14009,18 @@
       "symbol": "NASDAQ:EXEL",
       "name": "EXELIXIS, INC.",
       "status": "ok",
-      "value": 38.04,
+      "value": 47.56,
       "band": {
         "low": 26.97,
-        "mid": 38.04,
-        "high": 54.22
+        "mid": 47.56,
+        "high": 67.79
       },
-      "terminalShare": 0.5591,
-      "cash": null,
+      "terminalShare": 0.5592,
+      "cash": {
+        "value": 52.32,
+        "base": 2.2677,
+        "gapPct": 10.0084
+      },
       "price": 67.25,
       "priceDate": "2026-11-25",
       "comparisonStatus": "unit_unverified",
@@ -14028,13 +14032,12 @@
         "CASH_DIVERGENCE",
         "NORMALIZED_EPS",
         "SHARE_BASIS_UNVERIFIED",
-        "CASH_PERIOD_LAG",
-        "CASH_UNAVAILABLE"
+        "CASH_PERIOD_LAG"
       ],
       "inputs": {
         "model": "owner",
         "basis": "repeatable-earnings",
-        "eps": 1.6487,
+        "eps": 2.0614,
         "epsLatest": 3.34,
         "epsNormalized": 1.6487,
         "cashMedian": 2.2677,
@@ -14053,7 +14056,7 @@
         "maintenanceCapexProxy": 0.1031,
         "sbcPerShare": 0.4008,
         "ownerBaseGap": false,
-        "baseKind": "normalized",
+        "baseKind": "normalized-cash",
         "growth": 15,
         "growthWindow": "10y",
         "growthCap": 15,
@@ -14082,9 +14085,10 @@
         },
         "classification": "none",
         "industry": null,
-        "comparability": "scenario",
-        "pointEstimateAllowed": false,
-        "crossModelGapPct": 0
+        "cashModelBase": 2.2677,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "crossModelGapPct": 22.243
       },
       "asOf": "2026-11-26",
       "earningsDate": "2026-10-02",
@@ -20408,14 +20412,18 @@
       "symbol": "NASDAQ:LSCC",
       "name": "Lattice Semiconductor Corp",
       "status": "ok",
-      "value": 8.65,
+      "value": 10.94,
       "band": {
         "low": 5.28,
-        "mid": 8.65,
-        "high": 13.1
+        "mid": 10.94,
+        "high": 16.57
       },
-      "terminalShare": 0.5058,
-      "cash": null,
+      "terminalShare": 0.5055,
+      "cash": {
+        "value": 12.09,
+        "base": 0.9591,
+        "gapPct": 10.5119
+      },
       "price": 98.23,
       "priceDate": "2026-11-25",
       "comparisonStatus": "unit_unverified",
@@ -20427,14 +20435,12 @@
         "NORMALIZED_EPS",
         "REGIME_UNCERTAIN",
         "SHARE_BASIS_UNVERIFIED",
-        "CASH_PERIOD_LAG",
-        "CASH_UNAVAILABLE",
-        "TINY_PRICED_BASE"
+        "CASH_PERIOD_LAG"
       ],
       "inputs": {
         "model": "owner",
         "basis": "repeatable-earnings",
-        "eps": 0.686,
+        "eps": 0.8681,
         "epsLatest": 0.31,
         "epsNormalized": 0.686,
         "cashMedian": 0.9591,
@@ -20453,7 +20459,7 @@
         "maintenanceCapexProxy": 0.144,
         "sbcPerShare": 0.8363,
         "ownerBaseGap": false,
-        "baseKind": "normalized",
+        "baseKind": "normalized-cash",
         "growth": 0,
         "growthWindow": "10y",
         "growthCap": 15,
@@ -20482,9 +20488,10 @@
         },
         "classification": "none",
         "industry": null,
-        "comparability": "non-comparable",
-        "pointEstimateAllowed": false,
-        "crossModelGapPct": 0
+        "cashModelBase": 0.9591,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "crossModelGapPct": 23.3793
       },
       "asOf": "2026-11-26",
       "earningsDate": "2026-10-03",
@@ -21449,14 +21456,18 @@
       "symbol": "NASDAQ:MIDD",
       "name": "THE MIDDLEBY CORPORATION",
       "status": "ok",
-      "value": 93.4,
+      "value": 121.23,
       "band": {
         "low": 73.14,
-        "mid": 93.4,
-        "high": 141.48
+        "mid": 121.23,
+        "high": 183.63
       },
       "terminalShare": 0.5057,
-      "cash": null,
+      "cash": {
+        "value": 135.14,
+        "base": 10.7221,
+        "gapPct": 11.4741
+      },
       "price": 135.26,
       "priceDate": "2026-11-25",
       "comparisonStatus": "unit_unverified",
@@ -21469,13 +21480,12 @@
         "STALE_DATA",
         "CASH_DIVERGENCE",
         "NORMALIZED_EPS",
-        "SHARE_BASIS_UNVERIFIED",
-        "CASH_UNAVAILABLE"
+        "SHARE_BASIS_UNVERIFIED"
       ],
       "inputs": {
         "model": "owner",
         "basis": "repeatable-earnings",
-        "eps": 7.41,
+        "eps": 9.6181,
         "epsLatest": -5.32,
         "epsNormalized": 7.41,
         "cashMedian": 10.7221,
@@ -21494,7 +21504,7 @@
         "maintenanceCapexProxy": 2.0181,
         "sbcPerShare": 0.258,
         "ownerBaseGap": false,
-        "baseKind": "median-fallback",
+        "baseKind": "normalized-cash",
         "growth": 0,
         "growthWindow": "none",
         "growthCap": null,
@@ -21523,9 +21533,10 @@
         },
         "classification": "none",
         "industry": null,
-        "comparability": "scenario",
-        "pointEstimateAllowed": false,
-        "crossModelGapPct": 0
+        "cashModelBase": 10.7221,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "crossModelGapPct": 25.933
       },
       "asOf": "2026-11-26",
       "earningsDate": "2026-01-03",
@@ -48571,14 +48582,18 @@
       "symbol": "NYSE:DAR",
       "name": "DARLING INGREDIENTS INC.",
       "status": "ok",
-      "value": 26.55,
+      "value": 35.23,
       "band": {
         "low": 16.21,
-        "mid": 26.55,
-        "high": 40.22
+        "mid": 35.23,
+        "high": 53.37
       },
-      "terminalShare": 0.5056,
-      "cash": null,
+      "terminalShare": 0.5057,
+      "cash": {
+        "value": 39.57,
+        "base": 3.1398,
+        "gapPct": 12.319
+      },
       "price": 48.64,
       "priceDate": "2026-11-25",
       "comparisonStatus": "unit_unverified",
@@ -48590,13 +48605,12 @@
         "NORMALIZED_EPS",
         "REGIME_UNCERTAIN",
         "SHARE_BASIS_UNVERIFIED",
-        "CASH_PERIOD_LAG",
-        "CASH_UNAVAILABLE"
+        "CASH_PERIOD_LAG"
       ],
       "inputs": {
         "model": "owner",
         "basis": "repeatable-earnings",
-        "eps": 2.1067,
+        "eps": 2.7954,
         "epsLatest": 5.26,
         "epsNormalized": 2.1067,
         "cashMedian": 3.1398,
@@ -48615,7 +48629,7 @@
         "maintenanceCapexProxy": 3.175,
         "sbcPerShare": 0.1361,
         "ownerBaseGap": false,
-        "baseKind": "normalized",
+        "baseKind": "normalized-cash",
         "growth": 0,
         "growthWindow": "10y",
         "growthCap": 15,
@@ -48644,9 +48658,10 @@
         },
         "classification": "none",
         "industry": null,
-        "comparability": "scenario",
-        "pointEstimateAllowed": false,
-        "crossModelGapPct": 0
+        "cashModelBase": 3.1398,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "crossModelGapPct": 28.0997
       },
       "asOf": "2026-11-26",
       "earningsDate": "2026-10-03",
@@ -50230,18 +50245,14 @@
       "symbol": "NYSE:DT",
       "name": "Dynatrace, Inc.",
       "status": "ok",
-      "value": 25.29,
+      "value": 10.01,
       "band": {
         "low": 7.1,
-        "mid": 25.29,
+        "mid": 10.01,
         "high": 38.64
       },
-      "terminalShare": 0.5591,
-      "cash": {
-        "value": 32.93,
-        "base": 1.4272,
-        "gapPct": 30.2096
-      },
+      "terminalShare": 0.5594,
+      "cash": null,
       "price": 47.37,
       "priceDate": "2026-11-25",
       "comparisonStatus": "unit_unverified",
@@ -50251,20 +50262,19 @@
         "CAPPED_GROWTH",
         "SHORT_HISTORY",
         "STALE_PRICE",
-        "CASH_DIVERGENCE",
         "CASH_MIDPOINT",
         "NORMALIZED_EPS",
         "SHARE_BASIS_UNVERIFIED",
         "CASH_PERIOD_LAG",
-        "MODEL_DISAGREEMENT"
+        "CASH_UNAVAILABLE"
       ],
       "inputs": {
         "model": "owner",
         "basis": "repeatable-earnings",
-        "eps": 1.0961,
+        "eps": 0.434,
         "epsLatest": 0.54,
         "epsNormalized": 0.434,
-        "cashMedian": 1.4272,
+        "cashMedian": 1.175,
         "latestFyEps": 0.54,
         "latestFyFcf": 1.7439,
         "baseUpshift": false,
@@ -50280,7 +50290,7 @@
         "maintenanceCapexProxy": 0.0607,
         "sbcPerShare": 0.9865,
         "ownerBaseGap": false,
-        "baseKind": "normalized-cash",
+        "baseKind": "midpoint",
         "growth": 15,
         "growthWindow": "5y",
         "growthCap": 15,
@@ -50309,10 +50319,9 @@
         },
         "classification": "none",
         "industry": null,
-        "cashModelBase": 1.4272,
         "comparability": "scenario",
         "pointEstimateAllowed": false,
-        "crossModelGapPct": 86.5722
+        "crossModelGapPct": 0
       },
       "asOf": "2026-11-26",
       "earningsDate": "2026-09-30",
@@ -64785,30 +64794,33 @@
       "symbol": "NYSE:LDOS",
       "name": "Leidos Holdings, Inc.",
       "status": "ok",
-      "value": 172.4,
+      "value": 202.9,
       "band": {
         "low": 122.24,
-        "mid": 172.4,
-        "high": 245.74
+        "mid": 202.9,
+        "high": 289.21
       },
       "terminalShare": 0.5592,
-      "cash": null,
+      "cash": {
+        "value": 218.15,
+        "base": 9.4559,
+        "gapPct": 7.516
+      },
       "price": 130.62,
       "priceDate": "2026-11-25",
-      "marginOfSafety": 24.23,
+      "marginOfSafety": 35.62,
       "reasons": [],
       "warnings": [
         "CAPPED_GROWTH",
         "STALE_PRICE",
         "CASH_DIVERGENCE",
         "NORMALIZED_EPS",
-        "CASH_PERIOD_LAG",
-        "CASH_UNAVAILABLE"
+        "CASH_PERIOD_LAG"
       ],
       "inputs": {
         "model": "owner",
         "basis": "repeatable-earnings",
-        "eps": 7.4727,
+        "eps": 8.7948,
         "epsLatest": 11.19,
         "epsNormalized": 7.4727,
         "cashMedian": 9.4559,
@@ -64827,7 +64839,7 @@
         "maintenanceCapexProxy": 2.2308,
         "sbcPerShare": 0.7308,
         "ownerBaseGap": false,
-        "baseKind": "normalized",
+        "baseKind": "normalized-cash",
         "growth": 15,
         "growthWindow": "10y",
         "growthCap": 15,
@@ -64856,9 +64868,10 @@
         },
         "classification": "none",
         "industry": null,
-        "comparability": "scenario",
-        "pointEstimateAllowed": false,
-        "crossModelGapPct": 0
+        "cashModelBase": 9.4559,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "crossModelGapPct": 16.2537
       },
       "asOf": "2026-11-25",
       "earningsDate": "2026-10-02",
@@ -65138,30 +65151,33 @@
       "symbol": "NYSE:LHX",
       "name": "L3HARRIS TECHNOLOGIES, INC. /DE/",
       "status": "ok",
-      "value": 95.39,
+      "value": 126.58,
       "band": {
         "low": 58.22,
-        "mid": 95.39,
-        "high": 144.49
+        "mid": 126.58,
+        "high": 191.73
       },
       "terminalShare": 0.5056,
-      "cash": null,
+      "cash": {
+        "value": 142.17,
+        "base": 11.2795,
+        "gapPct": 12.3163
+      },
       "price": 258.08,
       "priceDate": "2026-11-24",
-      "marginOfSafety": -170.55,
+      "marginOfSafety": -103.89,
       "reasons": [],
       "warnings": [
         "STALE_PRICE",
         "CASH_DIVERGENCE",
         "NORMALIZED_EPS",
         "REGIME_UNCERTAIN",
-        "CASH_PERIOD_LAG",
-        "CASH_UNAVAILABLE"
+        "CASH_PERIOD_LAG"
       ],
       "inputs": {
         "model": "owner",
         "basis": "repeatable-earnings",
-        "eps": 7.568,
+        "eps": 10.0423,
         "epsLatest": 10.74,
         "epsNormalized": 7.568,
         "cashMedian": 11.2795,
@@ -65180,7 +65196,7 @@
         "maintenanceCapexProxy": 6.4968,
         "sbcPerShare": 0.5998,
         "ownerBaseGap": false,
-        "baseKind": "normalized",
+        "baseKind": "normalized-cash",
         "growth": 0,
         "growthWindow": "5y",
         "growthCap": 15,
@@ -65209,9 +65225,10 @@
         },
         "classification": "none",
         "industry": null,
-        "comparability": "scenario",
-        "pointEstimateAllowed": false,
-        "crossModelGapPct": 0
+        "cashModelBase": 11.2795,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "crossModelGapPct": 28.1029
       },
       "asOf": "2026-11-25",
       "earningsDate": "2026-10-02",
@@ -72220,14 +72237,18 @@
       "symbol": "NYSE:ONTO",
       "name": "ONTO INNOVATION INC.",
       "status": "ok",
-      "value": 48.11,
+      "value": 59.98,
       "band": {
         "low": 34.56,
-        "mid": 48.11,
-        "high": 73.4
+        "mid": 59.98,
+        "high": 91.51
       },
-      "terminalShare": 0.524,
-      "cash": null,
+      "terminalShare": 0.5242,
+      "cash": {
+        "value": 65.91,
+        "base": 4.3047,
+        "gapPct": 9.8866
+      },
       "price": 172.15,
       "priceDate": "2026-11-25",
       "comparisonStatus": "unit_unverified",
@@ -72237,13 +72258,12 @@
         "STALE_PRICE",
         "CASH_DIVERGENCE",
         "SHARE_BASIS_UNVERIFIED",
-        "CASH_PERIOD_LAG",
-        "CASH_UNAVAILABLE"
+        "CASH_PERIOD_LAG"
       ],
       "inputs": {
         "model": "owner",
         "basis": "repeatable-earnings",
-        "eps": 3.142,
+        "eps": 3.9171,
         "epsLatest": 3.04,
         "epsNormalized": 3.142,
         "cashMedian": 4.3047,
@@ -72262,7 +72282,7 @@
         "maintenanceCapexProxy": 0.4268,
         "sbcPerShare": 0.5605,
         "ownerBaseGap": false,
-        "baseKind": "normalized",
+        "baseKind": "normalized-cash",
         "growth": 4.74,
         "growthWindow": "10y",
         "growthCap": 15,
@@ -72291,9 +72311,10 @@
         },
         "classification": "none",
         "industry": null,
-        "comparability": "scenario",
-        "pointEstimateAllowed": false,
-        "crossModelGapPct": 0
+        "cashModelBase": 4.3047,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "crossModelGapPct": 21.9632
       },
       "asOf": "2026-11-26",
       "earningsDate": "2026-09-30",
@@ -82211,17 +82232,21 @@
       "symbol": "NYSE:SWK",
       "name": "STANLEY BLACK & DECKER, INC.",
       "status": "ok",
-      "value": 30.1,
+      "value": 51.85,
       "band": {
         "low": 18.37,
-        "mid": 30.1,
+        "mid": 51.85,
         "high": 87.16
       },
-      "terminalShare": 0.5056,
-      "cash": null,
+      "terminalShare": 0.5057,
+      "cash": {
+        "value": 62.73,
+        "base": 4.977,
+        "gapPct": 20.9836
+      },
       "price": 109.22,
       "priceDate": "2026-11-25",
-      "marginOfSafety": -262.86,
+      "marginOfSafety": -110.65,
       "reasons": [],
       "warnings": [
         "STALE_PRICE",
@@ -82229,12 +82254,12 @@
         "NORMALIZED_EPS",
         "REGIME_UNCERTAIN",
         "CASH_PERIOD_LAG",
-        "CASH_UNAVAILABLE"
+        "MODEL_DISAGREEMENT"
       ],
       "inputs": {
         "model": "owner",
         "basis": "repeatable-earnings",
-        "eps": 2.388,
+        "eps": 4.114,
         "epsLatest": 5.58,
         "epsNormalized": 2.388,
         "cashMedian": 4.977,
@@ -82253,7 +82278,7 @@
         "maintenanceCapexProxy": 3.3738,
         "sbcPerShare": 0.6196,
         "ownerBaseGap": false,
-        "baseKind": "midpoint",
+        "baseKind": "normalized-cash",
         "growth": 0,
         "growthWindow": "10y",
         "growthCap": 15,
@@ -82282,9 +82307,10 @@
         },
         "classification": "none",
         "industry": null,
+        "cashModelBase": 4.977,
         "comparability": "scenario",
         "pointEstimateAllowed": false,
-        "crossModelGapPct": 0
+        "crossModelGapPct": 53.0811
       },
       "asOf": "2026-11-25",
       "earningsDate": "2026-10-03",
@@ -85518,15 +85544,18 @@
         "high": 91.07
       },
       "terminalShare": 0.5085,
-      "cash": null,
+      "cash": {
+        "value": 55.58,
+        "base": 4.282,
+        "gapPct": -7.4438
+      },
       "price": 80.88,
       "priceDate": "2026-11-25",
       "marginOfSafety": -34.69,
       "reasons": [],
       "warnings": [
         "STALE_PRICE",
-        "STALE_DATA",
-        "CASH_UNAVAILABLE"
+        "STALE_DATA"
       ],
       "inputs": {
         "model": "owner",
@@ -85550,7 +85579,7 @@
         "maintenanceCapexProxy": 2.2246,
         "sbcPerShare": 0.4494,
         "ownerBaseGap": false,
-        "baseKind": "normalized",
+        "baseKind": "earnings-cash-agreement",
         "growth": 0.71,
         "growthWindow": "5y",
         "growthCap": 15,
@@ -85579,8 +85608,9 @@
         },
         "classification": "none",
         "industry": null,
-        "comparability": "scenario",
-        "pointEstimateAllowed": false,
+        "cashModelBase": 4.6267,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
         "crossModelGapPct": 0
       },
       "asOf": "2026-11-25",

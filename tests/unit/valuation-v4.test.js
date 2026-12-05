@@ -16,9 +16,9 @@ const cashAnnual = [2, 4, 6].map((fcf, index) => ({
 }))
 
 describe('v4 shadow valuation', () => {
-  it('keeps the published policy on v3 and local research on v4 without auto-promotion', () => {
+  it('keeps the v4 release selector and exploratory policy distinct', () => {
     const scripts = JSON.parse(readFileSync('package.json', 'utf8')).scripts
-    expect(POLICY_VERSION).toBe('v3')
+    expect(POLICY_VERSION).toBe('v4')
     expect(V4_POLICY.version).toBe('v4-shadow-9')
     expect(V4_POLICY.promoted).toBe(false)
     expect(scripts['research:check']).toContain('research:v4:research:check')
@@ -76,6 +76,20 @@ describe('v4 shadow valuation', () => {
     expect(row.value).toBe(presentValue(0, 10, 10, 8, 4.6667, 2, 5, false).fairValue)
     const recovered = evaluateV4({ financial_institution: false, classification_basis: 'industry' }, annual, { v3: midpointV3 })
     expect(recovered.inputs.earningsBase).toBe(2)
+  })
+
+  it.each([
+    [['2013-12', '2015-01', '2016-01'], 4],
+    [['2013-12-28', '2015-01-03', '2016-01-02'], 4],
+    [['2013-12-28', '2015-01', '2016-01-02'], 4],
+    [['2013-12', '2014-06', '2015-12'], null],
+    [['2013-01-01', '2014-02-01', '2015-02-01'], null],
+    [['2013-02-28', '2014-02-29', '2015-02-28'], null],
+    [['2013-12', '2015-01', '2015-01'], null],
+  ])('checks cash history against fiscal close distances for %j', (dates, expected) => {
+    const annual = cashAnnual.map((row, index) => ({ ...row, date: dates[index] }))
+    const row = evaluateV4({ financial_institution: false, classification_basis: 'industry' }, annual, { v3 })
+    expect(row.cashBase).toBe(expected)
   })
 
   it('labels an earnings fallback as a scenario when cash evidence is incomplete', () => {

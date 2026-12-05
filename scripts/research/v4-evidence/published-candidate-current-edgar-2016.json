@@ -2,7 +2,7 @@
   "role": "retrospective-published-candidate-diagnostic",
   "candidate": "cash-upside-only",
   "candidateInputPreparation": "current-edgar",
-  "policySha256": "8fd97b88622111b25b4deaba3586bc5a6ba74aaa95743ee27ca5c3e88273eefc",
+  "policySha256": "2021475849d12f2d9c7113ee9f673b6eb44053329a9283c977f1a056a24fce41",
   "diagnosticPanelSha256": "9428df5091b269fe2bd57ba0edc99c4e70435552ab0d40add9027718d2d822c3",
   "assessment": {
     "passed": false,
@@ -17,7 +17,7 @@
       {
         "gate": "maximumUnresolvedShare",
         "passed": true,
-        "observed": 0,
+        "observed": 0.25,
         "maximum": 0.25
       },
       {
@@ -149,8 +149,8 @@
       "coverageReconciles": true,
       "outputCount": 34,
       "outputRate": 0.9444,
-      "comparisonCount": 8,
-      "comparisonRate": 0.2222,
+      "comparisonCount": 9,
+      "comparisonRate": 0.25,
       "outcomeResolvedCount": 17,
       "outcomeResolutionRate": 0.4722,
       "refusalCount": 2,
@@ -159,11 +159,11 @@
       "quoteMissingCount": 1,
       "resolvedCount": 5,
       "unresolvedCount": 17,
-      "unresolvedShare": 0,
+      "unresolvedShare": 0.25,
       "unresolvedShareDefinition": "unresolvedSignals / signalCount; missing quotes and refusals remain in separate coverage accounting",
-      "signalCount": 3,
+      "signalCount": 4,
       "resolvedSignals": 3,
-      "unresolvedSignals": 0,
+      "unresolvedSignals": 1,
       "signalCountReconciles": true,
       "classificationCounts": {
         "supported": 1,
@@ -192,9 +192,9 @@
       }
     }
   },
-  "pointComparisonChange": -0.6945,
+  "pointComparisonChange": -0.6667,
   "comparisonLossWarnings": {
-    "CASH_UNAVAILABLE": 18,
+    "CASH_UNAVAILABLE": 16,
     "ROUTE_UNVERIFIED": 7,
     "MODEL_DISAGREEMENT": 3,
     "TINY_PRICED_BASE": 0
@@ -765,17 +765,15 @@
       "v4": {
         "model": "cash-upside-only",
         "outputStatus": "ok",
-        "quoteComparable": false,
-        "fairValue": 35.43,
-        "modelValue": 35.43,
+        "quoteComparable": true,
+        "fairValue": 39.23,
+        "modelValue": 39.23,
         "classification": "insufficient-evidence",
-        "signal": false,
-        "signalMargin": null,
+        "signal": true,
+        "signalMargin": 0.0706,
         "signalResolved": false,
-        "comparability": "scenario",
-        "warnings": [
-          "CASH_UNAVAILABLE"
-        ],
+        "comparability": "comparable",
+        "warnings": [],
         "refusalReasons": []
       }
     },
@@ -1009,8 +1007,8 @@
         "model": "cash-upside-only",
         "outputStatus": "ok",
         "quoteComparable": false,
-        "fairValue": 37.25,
-        "modelValue": 37.25,
+        "fairValue": 43.73,
+        "modelValue": 43.73,
         "classification": "insufficient-evidence",
         "signal": false,
         "signalMargin": null,
@@ -1021,7 +1019,6 @@
           "NO_WINDOW_ZERO_START",
           "CASH_DIVERGENCE",
           "NORMALIZED_EPS",
-          "CASH_UNAVAILABLE",
           "ROUTE_UNVERIFIED"
         ],
         "refusalReasons": []

@@ -119,6 +119,7 @@ export const POLICY_V4 = deepFreeze({
     ownerModel: V4_POLICY.ownerModel,
     ownerModelWeight: V4_POLICY.ownerModelWeight,
     cashLeadThresholdPct: V4_POLICY.cashLeadThresholdPct,
+    cashFiscalCadence: V4_POLICY.cashFiscalCadence,
     comparability: 'comparable/scenario/non-comparable',
     terminalShareDisclosed: true,
     publicationGate: POLICY_V1.revision.publicationGate,
@@ -139,7 +140,7 @@ export const POLICY_V4 = deepFreeze({
 })
 
 // sha256(JSON.stringify(POLICY_V4)); pinned by tests and verify-data.
-export const POLICY_V4_HASH = '8fd97b88622111b25b4deaba3586bc5a6ba74aaa95743ee27ca5c3e88273eefc'
+export const POLICY_V4_HASH = '2021475849d12f2d9c7113ee9f673b6eb44053329a9283c977f1a056a24fce41'
 
 const num = (value) => {
   if (value === null || value === undefined || value === '') return null

@@ -6,6 +6,7 @@ export const V4_POLICY = Object.freeze({
   ownerModel: 'cash-upside-only',
   ownerModelWeight: 2 / 3,
   cashLeadThresholdPct: 10,
+  cashFiscalCadence: Object.freeze({ minDays: 350, maxDays: 378, minMonths: 11, maxMonths: 13 }),
   financialModel: 'residual-income',
   missingPayout: 'not-used-as-zero-or-full-retention',
   diagnosticModel: 'earnings-versus-cash-envelope',
@@ -36,6 +37,26 @@ const gapPct = (left, right) => positive(left) && positive(right)
   ? round4(200 * Math.abs(left - right) / (left + right))
   : null
 
+function fiscalClose (date) {
+  const match = /^(\d{4})-(0[1-9]|1[0-2])(?:-(\d{2}))?$/.exec(date)
+  if (!match) return null
+  const month = Number(match[1]) * 12 + Number(match[2])
+  if (!match[3]) return { month, time: null }
+  const time = Date.parse(date)
+  if (!Number.isFinite(time) || new Date(time).toISOString().slice(0, 10) !== date) return null
+  return { month, time }
+}
+
+function consecutiveFiscalCloses (earlier, later) {
+  const { minDays, maxDays, minMonths, maxMonths } = V4_POLICY.cashFiscalCadence
+  if (earlier.time !== null && later.time !== null) {
+    const days = (later.time - earlier.time) / 86_400_000
+    return days >= minDays && days <= maxDays
+  }
+  const months = later.month - earlier.month
+  return months >= minMonths && months <= maxMonths
+}
+
 function normalizedCash (annual = []) {
   const rows = (Array.isArray(annual) ? annual : [])
     .filter((row) => row?.date)
@@ -43,8 +64,9 @@ function normalizedCash (annual = []) {
   const latestEpsDate = [...rows].reverse().find((row) => finite(row.eps_without_nri) !== null)?.date
   const cashRows = rows.filter((row) => finite(row.free_cash_flow_per_share) !== null).slice(-3)
   if (cashRows.length !== 3 || latestEpsDate !== cashRows.at(-1).date) return null
-  const cashYears = cashRows.map((row) => new Date(row.date).getUTCFullYear())
-  if (cashYears.some((year, index) => index > 0 && year !== cashYears[index - 1] + 1)) return null
+  const closes = cashRows.map((row) => fiscalClose(row.date))
+  if (closes.includes(null) || !consecutiveFiscalCloses(closes[0], closes[1])
+    || !consecutiveFiscalCloses(closes[1], closes[2])) return null
   const values = cashRows.map((row) => Number(row.free_cash_flow_per_share))
   if (!values.every((value) => value > 0)) return null
   return round4(median(values))
