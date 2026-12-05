@@ -6,7 +6,7 @@ v4 是本地实验发布，尚未推送 GitHub Pages。`POLICY_VERSION` 为 v4 �
 
 修改 `POLICY_V4`（含其共享的 `POLICY_V1` 块）会改变发布数字。必须同时更新 `revision` 修订字段、重算并更新对应的 `POLICY_V4_HASH` / `POLICY_V1_HASH`，再运行 `npm run intrinsic`；否则 `npm run verify:data` 会以 `policy hash pinned` 失败。拒绝码与警告码只增不改：新增用新代码，不复用、不重编号。
 
-本地 v4 发布候选修订以 `POLICY_V4.revision` 为准，包含现金上调权重、阈值、财年连续性、估值可比性和终值披露。v4 政策哈希 `2021475849d12f2d9c7113ee9f673b6eb44053329a9283c977f1a056a24fce41`，内层 v3 基线哈希 `5c2a3859dd7605cbdce1076d1ed58e1f362f61bfed41c859fcfca83458c9a91b`。`calGr2fv` 与 v1 / v2 / v3 工件冻结。
+本地 v4 发布候选修订以 `POLICY_V4.revision` 为准，包含现金上调权重、阈值、财年连续性、金融机构路由证据、估值可比性和终值披露。v4 政策哈希 `3ce2641df87eae71f569085a6f937a1d9e1f410df41ff64553574b480125c97a`，内层 v3 基线哈希 `5c2a3859dd7605cbdce1076d1ed58e1f362f61bfed41c859fcfca83458c9a91b`。`calGr2fv` 与 v1 / v2 / v3 工件冻结。
 
 ## 1. 口径参数
 
@@ -15,7 +15,7 @@ v4 是本地实验发布，尚未推送 GitHub Pages。`POLICY_VERSION` 为 v4 �
 | 内层盈利基线 | `repeatable-earnings`：官方观察使用原始年度每股收益，不构造调整后每股收益。含重大非经营项目或质量未知的年份只按 0.25 降权，且不得用于确认台阶。默认用最多五年完整财年近因加权。最近两年都必须是干净年份并确认持续盈利台阶时，改用最近三年加权（`PERSISTENT_STEP_BASE`）。跨周期均值只作为研究诊断，不再作为正式基数，新工件也不再发出 `THROUGH_CYCLE_BASE`。美股年份只有明确的正面搜索证据（`quality_facts_searched === true`，或白名单字段存在）才能把 N 记为 0 并判为干净；标记缺失、null 或显式未搜索均为未知。非美股未搜白名单质量口径（C）是按上市地给出的显式例外（NYSE、NASDAQ、AMEX、NYSEARCA、BATS 视为美股；缺上市地不享受例外），缺标记或未搜仍可 N=0 并判干净、可确认台阶。没有干净正年份、但最新年度只是质量未知且同一财年、日期明确的现金为正时，非金融企业取该年每股收益与现金中位数的较低者（`BASE_CASH_CONFIRMED`），不再向上取中点；上一年度或日期缺失的现金不得用来清除质量拒绝。已确认非经营或金融机构仍拒绝。近十二个月盈利只展示，不作为正式基数。维护性资本开支按折旧摊销计（M≈D） | `POLICY_V1.basis` / `revision.earningsBase` |
 | 一般公司公开值 | v4 现金上调层先计算内层盈利值和现金核对值。最近三个连续财年每股自由现金流须为正，且最新期末与 EPS 期末一致。相邻两个期末都有日精度时须相距 350–378 天，否则须相距 11–13 个日历月。现金中位数高于盈利基数 10% 时，公开基数为 `盈利基数 + (现金中位数 − 盈利基数) × 2/3`。现金不足、未达到阈值或属于金融机构时，现金上调层保持盈利基数。`baseKind` 为 `normalized-cash`（上调）或 `earnings-cash-agreement`（采用盈利基数，现金流另作核对）时披露来源 | `POLICY_V4.revision.ownerModel` / `ownerModelWeight` / `cashLeadThresholdPct` / `cashFiscalCadence` |
 | 一般公司折现模型 | `owner`：两期折现（`presentValue`），参数与内层基线相同 | `POLICY_V1.model.nonFinancial` |
-| 金融机构模型 | `residual`：剩余收益（`residualIncomeValue`） | `POLICY_V1.model.financialInstitution` |
+| 金融机构模型 | `residual`：剩余收益（`residualIncomeValue`）。美联储 2026 年压力测试名单中的已核实上市主体须同时满足证券代码、SEC 申报主体 CIK 和证据生效日期 | `POLICY_V1.model.financialInstitution` / `POLICY_V4.revision.financialRouteEvidence` |
 | 第一阶段年数 | `DCF_DEFAULTS.years` = 10 | `POLICY_V1.horizon.years` |
 | 第二阶段年数 | `DCF_DEFAULTS.yearsOfTerminalGrowth` = 10 | `horizon.yearsOfTerminalGrowth` |
 | 终值增速 | `DCF_DEFAULTS.terminalGrowthRate` = 4% | `horizon.terminalGrowthRate` |
@@ -206,13 +206,13 @@ CI（`.github/workflows/pages.yml`）与本地 `npm run verify` 跑同一链；�
 
 以下数字随 `npm run refresh` 变化，**以 `public/data/intrinsic/v4.json` 为准**：
 
-- v4 工件 `generatedAt` 2026-12-05，政策哈希 `2021475849d12f2d9c7113ee9f673b6eb44053329a9283c977f1a056a24fce41`，文件 SHA-256 `cb954a6963e1c4c1a062b7ffe7b379fdd78f6f77fe7e1aa09723ad29316377a5`。本批用现有 1119 条快照离线重算，`publish.status` 为 `rebuilt`、`mode=intrinsic`、`scope=all`，沿用上游核验时间 `upstreamCheckedAt` 2026-11-28T00:31:09.502Z。
+- v4 工件 `generatedAt` 2026-12-05，政策哈希 `3ce2641df87eae71f569085a6f937a1d9e1f410df41ff64553574b480125c97a`，文件 SHA-256 `003471a723ea4c32f6db7b1611f84db8e571e9fce98ba6c9b4dd0ae8a86fc1c0`。本批用现有 1119 条快照离线重算，`publish.status` 为 `rebuilt`、`mode=intrinsic`、`scope=all`，沿用上游核验时间 `upstreamCheckedAt` 2026-11-28T00:31:09.502Z。
 - 利率沿用 2026-11-25 快照：CNY 1.5914、USD 4.85、HKD 4.85（美元代理），`rates.asOf` 2026-11-26。官方折现率仍是人民币 10%、美元与港币 11%。当前已提交快照没有经核验的 `reporting_currency`，读时派生；这是数据缺口，不是为 A/H 写特例。
-- 声明、快照与估值条目仍各 1119 条，有值 907 条、拒绝 212 条，与 v3 工件的 907 / 212 相同：v4 只改变公开值和披露，不改变覆盖。拒绝原因：`NO_GROWTH` 127、`NON_POSITIVE_EPS` 76、`NO_EPS` 54、`CASH_UNRECONCILED` 46、`UNSTABLE_BASE_REGIME` 13、`BASE_QUALITY_INSUFFICIENT` 13、`UNIT_UNRECONCILED` 7、`INDUSTRY_MODEL_PENDING` 3。同一证券可能有多个原因。
-- 可比性为 `comparable` 566、`scenario` 316、`non-comparable` 25。341 条有值记录的 `pointEstimateAllowed` 为 false，页面标“情景值”或“不可点估”，对比页最佳值只从 `comparable` 里选。警告可以重叠，`CASH_UNAVAILABLE` 259、`ROUTE_UNVERIFIED` 48、`MODEL_DISAGREEMENT` 33、`TINY_PRICED_BASE` 25。现金核对有值 575 条，差距绝对值 ≥25% 的 `CASH_DIVERGENCE` 185 条。
-- 公开基数含 `normalized-cash` 286、`earnings-cash-agreement` 289、`normalized` 312、`persistent-step` 58、`median-fallback` 16、`midpoint` 6、`short-history` 2。模型仍为 `owner` 1032、`residual` 87。
-- 工件内 467 条同时有报价与安全边际，负值有 335 条，中位数 −43.85%。v3 同口径负值有 353 条，中位数 −48.47%。
-- 警告：`STALE_PRICE` 1119（报价日 2026-11-25 距工件日 10 天）、`STALE_DATA` 261、`SHARE_BASIS_UNVERIFIED` 595、`CASH_PERIOD_LAG` 753、`NORMALIZED_EPS` 497、`PERSISTENT_STEP_BASE` 292、`REGIME_UNCERTAIN` 200、`SHORT_HISTORY` 216、`CAPPED_GROWTH` 153、`NO_WINDOW_ZERO_START` 148、`BASE_QUALITY_REDUCED` 75、`GROWTH_ABOVE_RETENTION` 56、`CLASSIFICATION_UNVERIFIED` 25、`OWNER_BASE_GAP` 25、`TTM_QUALITY_UNKNOWN` 19、`EARNINGS_DATE_UNKNOWN` 16、`TTM_NONOPERATING` 14、`RATE_FALLBACK` 7、`BASE_CASH_CONFIRMED` 7、`BASE_HISTORY_SHORT` 4、`MODEL_CAVEAT` 3、`LIFE_BOOK_QUALITY` 3。`CASH_MIDPOINT` 仍 133 条（内层 v3 路径）。现行工件不发出 `NEGATIVE_HISTORY_ZEROED`、`NEGATIVE_HISTORY_GROWTH`、`LATEST_FY_BASE` 或 `THROUGH_CYCLE_BASE`。
+- 声明、快照与估值条目各 1119 条，907 条有值、212 条拒绝。与 v3 相比，Capital One 恢复出值，First Citizens 暂缓出值。拒绝原因含 `NO_GROWTH` 127、`NON_POSITIVE_EPS` 76、`NO_EPS` 54、`CASH_UNRECONCILED` 45、`UNSTABLE_BASE_REGIME` 13、`BASE_QUALITY_INSUFFICIENT` 14、`UNIT_UNRECONCILED` 7、`INDUSTRY_MODEL_PENDING` 3。同一证券可能有多个原因。
+- 可比性为 `comparable` 574、`scenario` 308、`non-comparable` 25。333 条有值记录标为情景值或不可点估，对比页最佳值只从 `comparable` 里选。警告可以重叠，`CASH_UNAVAILABLE` 254、`ROUTE_UNVERIFIED` 45、`MODEL_DISAGREEMENT` 33、`TINY_PRICED_BASE` 25。现金核对有值 569 条，差距绝对值 ≥25% 的 `CASH_DIVERGENCE` 184 条。
+- 公开基数含 `normalized-cash` 281、`earnings-cash-agreement` 288、`normalized` 317、`persistent-step` 58、`median-fallback` 16、`midpoint` 6、`short-history` 2。模型分布为 `owner` 1020、`residual` 99。
+- 工件内 468 条同时有报价与安全边际，负值有 343 条。v3 有 467 条同时具备两者，负值有 353 条。
+- 其他警告以工件的 `coverage.warnings` 为准。目前 `STALE_PRICE` 1119、`STALE_DATA` 261、`SHARE_BASIS_UNVERIFIED` 595、`CASH_PERIOD_LAG` 753，`CASH_MIDPOINT` 130 条来自内层 v3 路径。
 - 币种覆盖仍是报价侧：CNY 50、USD 1018、HKD 51。REIT/炼化的 O、WELL、PSX 仍为 `INDUSTRY_MODEL_PENDING` + `MODEL_CAVEAT`，仅试算。
 - 前后差异、未满足的替换条件与回滚见 [RELEASE_V4.md](RELEASE_V4.md)。本批没有改报价日期、财务数值或 `as_of`。
 

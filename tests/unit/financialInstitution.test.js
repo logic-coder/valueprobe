@@ -52,7 +52,7 @@ describe('financial institution detector', () => {
     for (const name of ['SHSE-600036', 'SHSE-601398', 'SHSE-601318', 'SHSE-600030', 'SZSE-000001', 'HKSE-01398', 'NYSE-BAC']) {
       expect(loadSnapshot(name).financial_institution, name).toBe(true)
     }
-    expect(loadSnapshot('NYSE-BAC').classification_basis).toBe('columns')
+    expect(loadSnapshot('NYSE-BAC').classification_basis).toBe('industry')
   })
 
   it('flags HK insurers and HSBC by name', () => {
@@ -68,6 +68,22 @@ describe('financial institution detector', () => {
       const stock = loadSnapshot(name)
       expect(stock.financial_institution, name).toBe(true)
       expect(stock.classification_basis, name).toBe('industry')
+    }
+  })
+
+  it('uses dated bank supervision evidence only for the matching listed issuer', () => {
+    const cases = [
+      ['NYSE-AXP', '0000004962'],
+      ['NYSE-FITB', '0000035527'],
+      ['NYSE-KEY', '0000091576'],
+      ['NASDAQ-FCNCA', '0000798941'],
+    ]
+    for (const [file, cik] of cases) {
+      const stock = loadSnapshot(file)
+      expect(classify(stock), file).toEqual({ financial: true, basis: 'industry', industry: 'bank' })
+      expect(classify({ ...stock, as_of: '2026-02-03' }).basis).toBe('none')
+      expect(classify({ ...stock, eps_source: 'https://data.sec.gov/api/xbrl/companyfacts/CIK0000000001.json' }).basis).toBe('none')
+      expect(classify({ ...stock, eps_source: 'https://data.sec.gov/api/xbrl/companyfacts/CIK' + cik + '.json' }).financial).toBe(true)
     }
   })
 

@@ -61,4 +61,38 @@ export const INDUSTRY_EVIDENCE = Object.freeze({
   'NYSE:WFC': Object.freeze({ industry: 'bank', financial: true, source: 'https://www.sec.gov/Archives/edgar/data/72971/000007297126000133/wfc-20251231_d2.htm' }), // SIC 6021
 })
 
-export const industryEvidence = (symbol) => INDUSTRY_EVIDENCE[symbol] || null
+export const FED_BANK_ROUTE_EVIDENCE = Object.freeze({
+  source: 'https://www.federalreserve.gov/publications/2026-stress-test-scenarios.htm',
+  availableAt: '2026-02-04',
+  issuers: Object.freeze({
+    'NASDAQ:FCNCA': 798941,
+    'NASDAQ:HBAN': 49196,
+    'NASDAQ:NTRS': 73124,
+    'NYSE:ALLY': 40729,
+    'NYSE:AXP': 4962,
+    'NYSE:BAC': 70858,
+    'NYSE:C': 831001,
+    'NYSE:CFG': 759944,
+    'NYSE:COF': 927628,
+    'NYSE:FITB': 35527,
+    'NYSE:KEY': 91576,
+    'NYSE:MTB': 36270,
+    'NYSE:RF': 1281761,
+    'NYSE:SCHW': 316709,
+    'NYSE:STT': 93751,
+  }),
+})
+
+export function industryEvidence (symbol, stock) {
+  if (INDUSTRY_EVIDENCE[symbol]) return INDUSTRY_EVIDENCE[symbol]
+  const { availableAt, issuers, source } = FED_BANK_ROUTE_EVIDENCE
+  const cik = issuers[symbol]
+  if (!cik || !/^\d{4}-\d{2}-\d{2}$/.test(stock?.as_of) || stock.as_of < availableAt) return null
+  const filing = stock.eps_source || ''
+  const factsURL = 'https://data.sec.gov/api/xbrl/companyfacts/CIK' + String(cik).padStart(10, '0') + '.json'
+  const archivesRoot = 'https://www.sec.gov/Archives/edgar/data/' + cik + '/'
+  // The regulator lists legal entities. Match the listed parent's SEC filing
+  // identity so evidence cannot transfer to a different issuer using the ticker.
+  if (filing !== factsURL && !(typeof filing === 'string' && filing.startsWith(archivesRoot))) return null
+  return { industry: 'bank', financial: true, source }
+}

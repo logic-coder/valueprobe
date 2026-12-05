@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "policyVersion": "v4",
-  "policyHash": "2021475849d12f2d9c7113ee9f673b6eb44053329a9283c977f1a056a24fce41",
+  "policyHash": "3ce2641df87eae71f569085a6f937a1d9e1f410df41ff64553574b480125c97a",
   "generatedAt": "2026-12-05",
   "rates": {
     "asOf": "2026-11-26",
@@ -35,25 +35,25 @@
       "NON_POSITIVE_EPS": 76,
       "NO_GROWTH": 127,
       "INDUSTRY_MODEL_PENDING": 3,
-      "CASH_UNRECONCILED": 46,
+      "CASH_UNRECONCILED": 45,
       "UNSTABLE_BASE_REGIME": 13,
-      "BASE_QUALITY_INSUFFICIENT": 13,
+      "BASE_QUALITY_INSUFFICIENT": 14,
       "UNIT_UNRECONCILED": 7
     },
     "warnings": {
-      "CAPPED_GROWTH": 153,
+      "CAPPED_GROWTH": 154,
       "SHORT_HISTORY": 216,
       "NO_WINDOW_ZERO_START": 148,
-      "GROWTH_ABOVE_RETENTION": 56,
+      "GROWTH_ABOVE_RETENTION": 55,
       "RATE_FALLBACK": 7,
       "STALE_PRICE": 1119,
       "STALE_DATA": 261,
       "EARNINGS_DATE_UNKNOWN": 16,
-      "CLASSIFICATION_UNVERIFIED": 25,
+      "CLASSIFICATION_UNVERIFIED": 24,
       "MODEL_CAVEAT": 3,
-      "CASH_DIVERGENCE": 185,
-      "CASH_MIDPOINT": 133,
-      "NORMALIZED_EPS": 497,
+      "CASH_DIVERGENCE": 184,
+      "CASH_MIDPOINT": 130,
+      "NORMALIZED_EPS": 498,
       "LIFE_BOOK_QUALITY": 3,
       "OWNER_BASE_GAP": 25,
       "REGIME_UNCERTAIN": 200,
@@ -64,15 +64,15 @@
       "CASH_PERIOD_LAG": 753,
       "BASE_HISTORY_SHORT": 4,
       "BASE_QUALITY_REDUCED": 75,
-      "BASE_CASH_CONFIRMED": 7,
-      "CASH_UNAVAILABLE": 259,
-      "ROUTE_UNVERIFIED": 48,
+      "BASE_CASH_CONFIRMED": 6,
+      "CASH_UNAVAILABLE": 254,
+      "ROUTE_UNVERIFIED": 45,
       "MODEL_DISAGREEMENT": 33,
       "TINY_PRICED_BASE": 25
     },
     "models": {
-      "owner": 1032,
-      "residual": 87
+      "owner": 1020,
+      "residual": 99
     },
     "currencies": {
       "CNY": 50,
@@ -14542,44 +14542,36 @@
     "NASDAQ:FCNCA": {
       "symbol": "NASDAQ:FCNCA",
       "name": "FIRST CITIZENS BANCSHARES INC /DE/",
-      "status": "ok",
-      "value": 3115.81,
-      "band": {
-        "low": 2222.71,
-        "mid": 3115.81,
-        "high": 4786.86
-      },
-      "terminalShare": 0.5425,
-      "cash": {
-        "value": 3209.31,
-        "base": 170.1986,
-        "gapPct": 3.0008
-      },
+      "status": "refused",
+      "value": null,
+      "band": null,
+      "terminalShare": null,
+      "cash": null,
       "price": 2153.88,
       "priceDate": "2026-11-25",
-      "comparisonStatus": "unit_unverified",
       "marginOfSafety": null,
-      "reasons": [],
+      "reasons": [
+        "BASE_QUALITY_INSUFFICIENT"
+      ],
       "warnings": [
-        "GROWTH_ABOVE_RETENTION",
+        "CAPPED_GROWTH",
         "STALE_PRICE",
         "SHARE_BASIS_UNVERIFIED",
         "TTM_QUALITY_UNKNOWN",
         "CASH_PERIOD_LAG",
-        "BASE_QUALITY_REDUCED",
-        "BASE_CASH_CONFIRMED"
+        "BASE_QUALITY_REDUCED"
       ],
       "inputs": {
-        "model": "owner",
+        "model": "residual",
         "basis": "repeatable-earnings",
-        "eps": 165.24,
+        "eps": null,
         "epsLatest": 194.68,
         "epsNormalized": null,
         "cashMedian": 170.1986,
         "latestFyEps": 165.24,
         "latestFyFcf": 170.1986,
         "baseUpshift": false,
-        "baseMethod": "cash-confirmed-fallback",
+        "baseMethod": "weighted",
         "baseAsOf": "2025-12-31",
         "cashAsOf": "2025-12-31",
         "ttmAsOf": "2026-09-30",
@@ -14591,15 +14583,15 @@
         "maintenanceCapexProxy": 31.148,
         "sbcPerShare": 0,
         "ownerBaseGap": false,
-        "baseKind": "earnings-cash-agreement",
-        "growth": 9.9024,
+        "baseKind": null,
+        "growth": 15,
         "growthWindow": "10y",
         "growthCap": 15,
         "growth10": 27.34,
         "growth5": 28.32,
-        "sustainableGrowth": 9.9024,
+        "sustainableGrowth": null,
         "payoutRatio": null,
-        "retentionBound": true,
+        "retentionBound": false,
         "regimeUncertain": false,
         "discountRate": 11,
         "reportingCurrency": "USD",
@@ -14618,12 +14610,8 @@
           "source": "snapshot",
           "proxy": null
         },
-        "classification": "none",
-        "industry": null,
-        "cashModelBase": 165.24,
-        "comparability": "comparable",
-        "pointEstimateAllowed": true,
-        "crossModelGapPct": 0
+        "classification": "industry",
+        "industry": "bank"
       },
       "asOf": "2026-11-26",
       "earningsDate": "2026-09-30",
@@ -17013,30 +17001,26 @@
       "symbol": "NASDAQ:HBAN",
       "name": "Huntington Bancshares Incorporated",
       "status": "ok",
-      "value": 24.58,
+      "value": 11.93,
       "band": {
-        "low": 16.07,
-        "mid": 24.58,
-        "high": 37.66
+        "low": 11,
+        "mid": 11.93,
+        "high": 13.01
       },
-      "terminalShare": 0.5358,
-      "cash": {
-        "value": 25.63,
-        "base": 1.4719,
-        "gapPct": 4.2718
-      },
+      "terminalShare": null,
+      "cash": null,
       "price": 14.88,
       "priceDate": "2026-11-25",
-      "marginOfSafety": 39.46,
+      "marginOfSafety": -24.73,
       "reasons": [],
       "warnings": [
         "STALE_PRICE",
         "CASH_PERIOD_LAG"
       ],
       "inputs": {
-        "model": "owner",
+        "model": "residual",
         "basis": "repeatable-earnings",
-        "eps": 1.4113,
+        "eps": 1.29,
         "epsLatest": 1.22,
         "epsNormalized": 1.29,
         "cashMedian": 1.4719,
@@ -17055,13 +17039,13 @@
         "maintenanceCapexProxy": 0.5064,
         "sbcPerShare": 0.0864,
         "ownerBaseGap": false,
-        "baseKind": "normalized-cash",
+        "baseKind": "normalized",
         "growth": 7.92,
         "growthWindow": "10y",
         "growthCap": 15,
         "growth10": 7.92,
         "growth5": 15.04,
-        "sustainableGrowth": 10.6662,
+        "sustainableGrowth": null,
         "payoutRatio": null,
         "retentionBound": false,
         "regimeUncertain": false,
@@ -17082,12 +17066,11 @@
           "source": "snapshot",
           "proxy": null
         },
-        "classification": "none",
-        "industry": null,
-        "cashModelBase": 1.4719,
+        "classification": "industry",
+        "industry": "bank",
         "comparability": "comparable",
         "pointEstimateAllowed": true,
-        "crossModelGapPct": 8.9692
+        "crossModelGapPct": null
       },
       "asOf": "2026-11-25",
       "earningsDate": "2026-09-30",
@@ -23428,25 +23411,24 @@
       "symbol": "NASDAQ:NTRS",
       "name": "NORTHERN TRUST CORP",
       "status": "ok",
-      "value": 137.56,
+      "value": 67.09,
       "band": {
-        "low": 98.35,
-        "mid": 137.56,
-        "high": 210.86
+        "low": 61.94,
+        "mid": 67.09,
+        "high": 73.27
       },
-      "terminalShare": 0.5364,
+      "terminalShare": null,
       "cash": null,
       "price": 168.01,
       "priceDate": "2026-11-25",
-      "marginOfSafety": -22.14,
+      "marginOfSafety": -150.42,
       "reasons": [],
       "warnings": [
         "STALE_PRICE",
-        "STALE_DATA",
-        "CASH_UNAVAILABLE"
+        "STALE_DATA"
       ],
       "inputs": {
-        "model": "owner",
+        "model": "residual",
         "basis": "repeatable-earnings",
         "eps": 7.8293,
         "epsLatest": 9.55,
@@ -23473,7 +23455,7 @@
         "growthCap": 15,
         "growth10": 8.14,
         "growth5": 9.87,
-        "sustainableGrowth": 12.292,
+        "sustainableGrowth": null,
         "payoutRatio": null,
         "retentionBound": false,
         "regimeUncertain": false,
@@ -23494,11 +23476,11 @@
           "source": "snapshot",
           "proxy": null
         },
-        "classification": "none",
-        "industry": null,
-        "comparability": "scenario",
-        "pointEstimateAllowed": false,
-        "crossModelGapPct": 0
+        "classification": "industry",
+        "industry": "bank",
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "crossModelGapPct": null
       },
       "asOf": "2026-11-25",
       "earningsDate": "2026-03-31",
@@ -36983,8 +36965,7 @@
         "NORMALIZED_EPS",
         "REGIME_UNCERTAIN",
         "SHARE_BASIS_UNVERIFIED",
-        "CASH_PERIOD_LAG",
-        "ROUTE_UNVERIFIED"
+        "CASH_PERIOD_LAG"
       ],
       "inputs": {
         "model": "residual",
@@ -37035,10 +37016,10 @@
           "source": "snapshot",
           "proxy": null
         },
-        "classification": "columns",
-        "industry": null,
-        "comparability": "scenario",
-        "pointEstimateAllowed": false,
+        "classification": "industry",
+        "industry": "bank",
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
         "crossModelGapPct": null
       },
       "asOf": "2026-11-26",
@@ -39861,32 +39842,28 @@
       "symbol": "NYSE:AXP",
       "name": "AMERICAN EXPRESS CO",
       "status": "ok",
-      "value": 454.27,
+      "value": 81.1,
       "band": {
-        "low": 214.07,
-        "mid": 454.27,
-        "high": 756.11
+        "low": 73.78,
+        "mid": 81.1,
+        "high": 88.25
       },
-      "terminalShare": 0.5592,
-      "cash": {
-        "value": 530.45,
-        "base": 22.9928,
-        "gapPct": 16.7698
-      },
+      "terminalShare": null,
+      "cash": null,
       "price": 308.63,
       "priceDate": "2026-11-24",
-      "marginOfSafety": 32.06,
+      "marginOfSafety": -280.55,
       "reasons": [],
       "warnings": [
         "CAPPED_GROWTH",
         "STALE_PRICE",
-        "CASH_MIDPOINT",
+        "NORMALIZED_EPS",
         "CASH_PERIOD_LAG"
       ],
       "inputs": {
-        "model": "owner",
+        "model": "residual",
         "basis": "repeatable-earnings",
-        "eps": 19.6905,
+        "eps": 13.086,
         "epsLatest": 17.75,
         "epsNormalized": 13.086,
         "cashMedian": 22.9928,
@@ -39905,13 +39882,13 @@
         "maintenanceCapexProxy": 2.5532,
         "sbcPerShare": 0.7917,
         "ownerBaseGap": false,
-        "baseKind": "normalized-cash",
+        "baseKind": "normalized",
         "growth": 15,
         "growthWindow": "10y",
         "growthCap": 15,
         "growth10": 31.02,
         "growth5": 32.47,
-        "sustainableGrowth": 44.0356,
+        "sustainableGrowth": null,
         "payoutRatio": null,
         "retentionBound": false,
         "regimeUncertain": false,
@@ -39932,12 +39909,11 @@
           "source": "snapshot",
           "proxy": null
         },
-        "classification": "none",
-        "industry": null,
-        "cashModelBase": 22.9928,
+        "classification": "industry",
+        "industry": "bank",
         "comparability": "comparable",
         "pointEstimateAllowed": true,
-        "crossModelGapPct": 40.3005
+        "crossModelGapPct": null
       },
       "asOf": "2026-11-25",
       "earningsDate": "2026-09-30",
@@ -40392,9 +40368,7 @@
       "reasons": [],
       "warnings": [
         "STALE_PRICE",
-        "STALE_DATA",
-        "CLASSIFICATION_UNVERIFIED",
-        "ROUTE_UNVERIFIED"
+        "STALE_DATA"
       ],
       "inputs": {
         "model": "residual",
@@ -40445,10 +40419,10 @@
           "source": "snapshot",
           "proxy": null
         },
-        "classification": "columns",
-        "industry": null,
-        "comparability": "scenario",
-        "pointEstimateAllowed": false,
+        "classification": "industry",
+        "industry": "bank",
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
         "crossModelGapPct": null
       },
       "asOf": "2026-11-25",
@@ -43397,25 +43371,24 @@
       "symbol": "NYSE:C",
       "name": "Citigroup Inc",
       "status": "ok",
-      "value": 95.85,
+      "value": 82.87,
       "band": {
-        "low": 68.87,
-        "mid": 95.85,
-        "high": 144.75
+        "low": 76.47,
+        "mid": 82.87,
+        "high": 90.08
       },
-      "terminalShare": 0.5231,
+      "terminalShare": null,
       "cash": null,
       "price": 113.33,
       "priceDate": "2026-11-25",
-      "marginOfSafety": -18.24,
+      "marginOfSafety": -36.76,
       "reasons": [],
       "warnings": [
         "STALE_PRICE",
-        "STALE_DATA",
-        "CASH_UNAVAILABLE"
+        "STALE_DATA"
       ],
       "inputs": {
-        "model": "owner",
+        "model": "residual",
         "basis": "repeatable-earnings",
         "eps": 6.3313,
         "epsLatest": 6.99,
@@ -43442,7 +43415,7 @@
         "growthCap": 15,
         "growth10": 4.46,
         "growth5": 8.17,
-        "sustainableGrowth": 6.2272,
+        "sustainableGrowth": null,
         "payoutRatio": null,
         "retentionBound": false,
         "regimeUncertain": false,
@@ -43463,11 +43436,11 @@
           "source": "snapshot",
           "proxy": null
         },
-        "classification": "none",
-        "industry": null,
-        "comparability": "scenario",
-        "pointEstimateAllowed": false,
-        "crossModelGapPct": 0
+        "classification": "industry",
+        "industry": "bank",
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "crossModelGapPct": null
       },
       "asOf": "2026-11-25",
       "earningsDate": "2025-12-31",
@@ -44610,26 +44583,25 @@
       "symbol": "NYSE:CFG",
       "name": "CITIZENS FINANCIAL GROUP INC/RI",
       "status": "ok",
-      "value": 62.49,
+      "value": 37.43,
       "band": {
-        "low": 44.7,
-        "mid": 62.49,
-        "high": 91.82
+        "low": 34.44,
+        "mid": 37.43,
+        "high": 40.8
       },
-      "terminalShare": 0.5351,
+      "terminalShare": null,
       "cash": null,
       "price": 61.76,
       "priceDate": "2026-11-25",
-      "marginOfSafety": 1.17,
+      "marginOfSafety": -65,
       "reasons": [],
       "warnings": [
         "STALE_PRICE",
         "NORMALIZED_EPS",
-        "CASH_PERIOD_LAG",
-        "CASH_UNAVAILABLE"
+        "CASH_PERIOD_LAG"
       ],
       "inputs": {
-        "model": "owner",
+        "model": "residual",
         "basis": "repeatable-earnings",
         "eps": 3.6113,
         "epsLatest": 4.95,
@@ -44656,7 +44628,7 @@
         "growthCap": 15,
         "growth10": 7.76,
         "growth5": 11.7,
-        "sustainableGrowth": 8.7579,
+        "sustainableGrowth": null,
         "payoutRatio": null,
         "retentionBound": false,
         "regimeUncertain": false,
@@ -44677,11 +44649,11 @@
           "source": "snapshot",
           "proxy": null
         },
-        "classification": "none",
-        "industry": null,
-        "comparability": "scenario",
-        "pointEstimateAllowed": false,
-        "crossModelGapPct": 0
+        "classification": "industry",
+        "industry": "bank",
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "crossModelGapPct": null
       },
       "asOf": "2026-11-25",
       "earningsDate": "2026-09-30",
@@ -46369,17 +46341,19 @@
     "NYSE:COF": {
       "symbol": "NYSE:COF",
       "name": "CAPITAL ONE FINANCIAL CORP",
-      "status": "refused",
-      "value": null,
-      "band": null,
+      "status": "ok",
+      "value": 121.88,
+      "band": {
+        "low": 113.58,
+        "mid": 121.88,
+        "high": 131.23
+      },
       "terminalShare": null,
       "cash": null,
       "price": 181.36,
       "priceDate": "2026-11-24",
-      "marginOfSafety": null,
-      "reasons": [
-        "CASH_UNRECONCILED"
-      ],
+      "marginOfSafety": -48.8,
+      "reasons": [],
       "warnings": [
         "STALE_PRICE",
         "NORMALIZED_EPS",
@@ -46387,7 +46361,7 @@
         "CASH_PERIOD_LAG"
       ],
       "inputs": {
-        "model": "owner",
+        "model": "residual",
         "basis": "repeatable-earnings",
         "eps": 11.008,
         "epsLatest": 17.45,
@@ -46414,7 +46388,7 @@
         "growthCap": 15,
         "growth10": -5.78,
         "growth5": -4.9,
-        "sustainableGrowth": 8.1062,
+        "sustainableGrowth": null,
         "payoutRatio": null,
         "retentionBound": false,
         "regimeUncertain": true,
@@ -46435,8 +46409,11 @@
           "source": "snapshot",
           "proxy": null
         },
-        "classification": "none",
-        "industry": null
+        "classification": "industry",
+        "industry": "bank",
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "crossModelGapPct": null
       },
       "asOf": "2026-11-25",
       "earningsDate": "2026-09-30",
@@ -55229,34 +55206,28 @@
       "symbol": "NYSE:FITB",
       "name": "Fifth Third Bancorp",
       "status": "ok",
-      "value": 84.68,
+      "value": 27.61,
       "band": {
-        "low": 41.15,
-        "mid": 84.68,
-        "high": 150.44
+        "low": 25.53,
+        "mid": 27.61,
+        "high": 30.12
       },
-      "terminalShare": 0.5326,
-      "cash": {
-        "value": 98.29,
-        "base": 5.8428,
-        "gapPct": 16.0723
-      },
+      "terminalShare": null,
+      "cash": null,
       "price": 51.71,
       "priceDate": "2026-11-25",
-      "marginOfSafety": 38.93,
+      "marginOfSafety": -87.29,
       "reasons": [],
       "warnings": [
         "STALE_PRICE",
-        "CASH_MIDPOINT",
-        "NORMALIZED_EPS",
         "TTM_QUALITY_UNKNOWN",
         "CASH_PERIOD_LAG",
         "BASE_QUALITY_REDUCED"
       ],
       "inputs": {
-        "model": "owner",
+        "model": "residual",
         "basis": "repeatable-earnings",
-        "eps": 5.0339,
+        "eps": 3.4161,
         "epsLatest": 2.98,
         "epsNormalized": 3.4161,
         "cashMedian": 5.8428,
@@ -55275,13 +55246,13 @@
         "maintenanceCapexProxy": 0.8238,
         "sbcPerShare": 0.2424,
         "ownerBaseGap": false,
-        "baseKind": "normalized-cash",
+        "baseKind": "normalized",
         "growth": 7.06,
         "growthWindow": "10y",
         "growthCap": 15,
         "growth10": 7.06,
         "growth5": 14.04,
-        "sustainableGrowth": 18.6337,
+        "sustainableGrowth": null,
         "payoutRatio": null,
         "retentionBound": false,
         "regimeUncertain": false,
@@ -55302,12 +55273,11 @@
           "source": "snapshot",
           "proxy": null
         },
-        "classification": "none",
-        "industry": null,
-        "cashModelBase": 5.8428,
+        "classification": "industry",
+        "industry": "bank",
         "comparability": "comparable",
         "pointEstimateAllowed": true,
-        "crossModelGapPct": 38.2835
+        "crossModelGapPct": null
       },
       "asOf": "2026-11-25",
       "earningsDate": "2026-09-30",
@@ -63311,31 +63281,27 @@
       "symbol": "NYSE:KEY",
       "name": "KeyCorp",
       "status": "ok",
-      "value": 23.55,
+      "value": 13.16,
       "band": {
-        "low": 10.86,
-        "mid": 23.55,
-        "high": 42.32
+        "low": 12.17,
+        "mid": 13.16,
+        "high": 14.28
       },
-      "terminalShare": 0.5202,
-      "cash": {
-        "value": 27.78,
-        "base": 1.8962,
-        "gapPct": 17.9618
-      },
+      "terminalShare": null,
+      "cash": null,
       "price": 19.97,
       "priceDate": "2026-11-24",
-      "marginOfSafety": 15.2,
+      "marginOfSafety": -51.75,
       "reasons": [],
       "warnings": [
         "STALE_PRICE",
-        "CASH_MIDPOINT",
+        "NORMALIZED_EPS",
         "CASH_PERIOD_LAG"
       ],
       "inputs": {
-        "model": "owner",
+        "model": "residual",
         "basis": "repeatable-earnings",
-        "eps": 1.6075,
+        "eps": 1.03,
         "epsLatest": 1.82,
         "epsNormalized": 1.03,
         "cashMedian": 1.8962,
@@ -63354,13 +63320,13 @@
         "maintenanceCapexProxy": 0.019,
         "sbcPerShare": 0.1191,
         "ownerBaseGap": false,
-        "baseKind": "normalized-cash",
+        "baseKind": "normalized",
         "growth": 3.66,
         "growthWindow": "5y",
         "growthCap": 15,
         "growth10": 7.39,
         "growth5": 3.66,
-        "sustainableGrowth": 9.1999,
+        "sustainableGrowth": null,
         "payoutRatio": null,
         "retentionBound": false,
         "regimeUncertain": false,
@@ -63381,12 +63347,11 @@
           "source": "snapshot",
           "proxy": null
         },
-        "classification": "none",
-        "industry": null,
-        "cashModelBase": 1.8962,
+        "classification": "industry",
+        "industry": "bank",
         "comparability": "comparable",
         "pointEstimateAllowed": true,
-        "crossModelGapPct": 43.7888
+        "crossModelGapPct": null
       },
       "asOf": "2026-11-25",
       "earningsDate": "2026-09-30",
@@ -69569,8 +69534,7 @@
       "reasons": [],
       "warnings": [
         "STALE_PRICE",
-        "CASH_PERIOD_LAG",
-        "ROUTE_UNVERIFIED"
+        "CASH_PERIOD_LAG"
       ],
       "inputs": {
         "model": "residual",
@@ -69621,10 +69585,10 @@
           "source": "snapshot",
           "proxy": null
         },
-        "classification": "name",
-        "industry": null,
-        "comparability": "scenario",
-        "pointEstimateAllowed": false,
+        "classification": "industry",
+        "industry": "bank",
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
         "crossModelGapPct": null
       },
       "asOf": "2026-11-25",
@@ -77471,25 +77435,24 @@
       "symbol": "NYSE:RF",
       "name": "Regions Financial Corporation",
       "status": "ok",
-      "value": 43.52,
+      "value": 17.13,
       "band": {
-        "low": 30.99,
-        "mid": 43.52,
-        "high": 66.98
+        "low": 15.74,
+        "mid": 17.13,
+        "high": 18.82
       },
-      "terminalShare": 0.5476,
+      "terminalShare": null,
       "cash": null,
       "price": 27.51,
       "priceDate": "2026-11-24",
-      "marginOfSafety": 36.79,
+      "marginOfSafety": -60.6,
       "reasons": [],
       "warnings": [
         "STALE_PRICE",
-        "CASH_PERIOD_LAG",
-        "CASH_UNAVAILABLE"
+        "CASH_PERIOD_LAG"
       ],
       "inputs": {
-        "model": "owner",
+        "model": "residual",
         "basis": "repeatable-earnings",
         "eps": 2.1733,
         "epsLatest": 2.55,
@@ -77516,7 +77479,7 @@
         "growthCap": 15,
         "growth10": 11.41,
         "growth5": 17.43,
-        "sustainableGrowth": 14.7857,
+        "sustainableGrowth": null,
         "payoutRatio": null,
         "retentionBound": false,
         "regimeUncertain": false,
@@ -77537,11 +77500,11 @@
           "source": "snapshot",
           "proxy": null
         },
-        "classification": "none",
-        "industry": null,
-        "comparability": "scenario",
-        "pointEstimateAllowed": false,
-        "crossModelGapPct": 0
+        "classification": "industry",
+        "industry": "bank",
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "crossModelGapPct": null
       },
       "asOf": "2026-11-25",
       "earningsDate": "2026-09-30",
@@ -79563,33 +79526,28 @@
       "symbol": "NYSE:SCHW",
       "name": "SCHWAB CHARLES CORP",
       "status": "ok",
-      "value": 101.5,
+      "value": 24.51,
       "band": {
-        "low": 57.43,
-        "mid": 101.5,
-        "high": 144.68
+        "low": 22.36,
+        "mid": 24.51,
+        "high": 26.73
       },
-      "terminalShare": 0.5592,
-      "cash": {
-        "value": 111.75,
-        "base": 4.8441,
-        "gapPct": 10.0985
-      },
+      "terminalShare": null,
+      "cash": null,
       "price": 93.45,
       "priceDate": "2026-11-25",
-      "marginOfSafety": 7.93,
+      "marginOfSafety": -281.27,
       "reasons": [],
       "warnings": [
         "CAPPED_GROWTH",
         "STALE_PRICE",
-        "CASH_DIVERGENCE",
         "NORMALIZED_EPS",
         "CASH_PERIOD_LAG"
       ],
       "inputs": {
-        "model": "owner",
+        "model": "residual",
         "basis": "repeatable-earnings",
-        "eps": 4.3996,
+        "eps": 3.5107,
         "epsLatest": 5.85,
         "epsNormalized": 3.5107,
         "cashMedian": 4.8441,
@@ -79608,13 +79566,13 @@
         "maintenanceCapexProxy": 0.4391,
         "sbcPerShare": 0.1752,
         "ownerBaseGap": false,
-        "baseKind": "normalized-cash",
+        "baseKind": "normalized",
         "growth": 15,
         "growthWindow": "10y",
         "growthCap": 15,
         "growth10": 15.11,
         "growth5": 17.01,
-        "sustainableGrowth": 21.0008,
+        "sustainableGrowth": null,
         "payoutRatio": null,
         "retentionBound": false,
         "regimeUncertain": false,
@@ -79635,12 +79593,11 @@
           "source": "snapshot",
           "proxy": null
         },
-        "classification": "none",
-        "industry": null,
-        "cashModelBase": 4.8441,
+        "classification": "industry",
+        "industry": "bank",
         "comparability": "comparable",
         "pointEstimateAllowed": true,
-        "crossModelGapPct": 22.4779
+        "crossModelGapPct": null
       },
       "asOf": "2026-11-25",
       "earningsDate": "2026-09-30",
@@ -81882,26 +81839,25 @@
       "symbol": "NYSE:STT",
       "name": "STATE STREET CORPORATION",
       "status": "ok",
-      "value": 134.01,
+      "value": 67.88,
       "band": {
-        "low": 95.91,
-        "mid": 134.01,
-        "high": 205.2
+        "low": 62.73,
+        "mid": 67.88,
+        "high": 74.03
       },
-      "terminalShare": 0.5336,
+      "terminalShare": null,
       "cash": null,
       "price": 162.03,
       "priceDate": "2026-11-25",
-      "marginOfSafety": -20.91,
+      "marginOfSafety": -138.7,
       "reasons": [],
       "warnings": [
         "STALE_PRICE",
         "NORMALIZED_EPS",
-        "CASH_PERIOD_LAG",
-        "CASH_UNAVAILABLE"
+        "CASH_PERIOD_LAG"
       ],
       "inputs": {
-        "model": "owner",
+        "model": "residual",
         "basis": "repeatable-earnings",
         "eps": 7.8767,
         "epsLatest": 12.24,
@@ -81928,7 +81884,7 @@
         "growthCap": 15,
         "growth10": 7.34,
         "growth5": 8.26,
-        "sustainableGrowth": 12.1434,
+        "sustainableGrowth": null,
         "payoutRatio": null,
         "retentionBound": false,
         "regimeUncertain": false,
@@ -81949,11 +81905,11 @@
           "source": "snapshot",
           "proxy": null
         },
-        "classification": "none",
-        "industry": null,
-        "comparability": "scenario",
-        "pointEstimateAllowed": false,
-        "crossModelGapPct": 0
+        "classification": "industry",
+        "industry": "bank",
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "crossModelGapPct": null
       },
       "asOf": "2026-11-25",
       "earningsDate": "2026-09-30",

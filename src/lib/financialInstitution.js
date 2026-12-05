@@ -38,7 +38,7 @@ const symbolOf = (stock) => (stock.exchange_ && stock.symbol ? stock.exchange_ +
  */
 export function classify (stock, annual = stock?.financials?.annual) {
   if (!stock || typeof stock !== 'object') return { financial: false, basis: 'none' }
-  const evidence = industryEvidence(symbolOf(stock))
+  const evidence = industryEvidence(symbolOf(stock), stock)
   if (evidence) {
     const row = { financial: evidence.financial, basis: 'industry', industry: evidence.industry }
     if (evidence.life) row.life = true

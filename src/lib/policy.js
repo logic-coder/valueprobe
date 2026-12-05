@@ -11,6 +11,7 @@ import { blendOfficialBase, DCF_DEFAULTS, marginOfSafety, preferredEps, presentV
 import { evaluateV4, V4_POLICY } from './valuationV4'
 import { orderBy, REASON, REASON_ORDER, WARNING, WARNING_ORDER } from './reasons'
 import { quoteUnitUnreconciled } from './unreconciledUnits'
+import { FED_BANK_ROUTE_EVIDENCE } from '../config/industry'
 
 export const POLICY_VERSION = 'v4'
 
@@ -120,6 +121,7 @@ export const POLICY_V4 = deepFreeze({
     ownerModelWeight: V4_POLICY.ownerModelWeight,
     cashLeadThresholdPct: V4_POLICY.cashLeadThresholdPct,
     cashFiscalCadence: V4_POLICY.cashFiscalCadence,
+    financialRouteEvidence: FED_BANK_ROUTE_EVIDENCE,
     comparability: 'comparable/scenario/non-comparable',
     terminalShareDisclosed: true,
     publicationGate: POLICY_V1.revision.publicationGate,
@@ -140,7 +142,7 @@ export const POLICY_V4 = deepFreeze({
 })
 
 // sha256(JSON.stringify(POLICY_V4)); pinned by tests and verify-data.
-export const POLICY_V4_HASH = '2021475849d12f2d9c7113ee9f673b6eb44053329a9283c977f1a056a24fce41'
+export const POLICY_V4_HASH = '3ce2641df87eae71f569085a6f937a1d9e1f410df41ff64553574b480125c97a'
 
 const num = (value) => {
   if (value === null || value === undefined || value === '') return null
