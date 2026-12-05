@@ -43,12 +43,12 @@ it('uses the released estimate and reference quote even if a separate stock fetc
   })
 })
 
-it('labels a non-point estimate and keeps it out of best', () => {
+it.each(['scenario', 'non-comparable'])('keeps %s estimates out of margin displays and rankings', (comparability) => {
   const released = {
-    name: 'X', price: 10, priceDate: null, inputs: { currency: 'USD', comparability: 'non-comparable', pointEstimateAllowed: false },
+    name: 'X', price: 10, priceDate: null, inputs: { currency: 'USD', comparability, pointEstimateAllowed: false },
     value: 12, marginOfSafety: 20, reasons: [],
   }
   expect(publishedRow({ name: 'X', currency: '$' }, released, String)).toMatchObject({
-    comparisonLabel: 'comparability_non_comparable', pointEstimateAllowed: false,
+    fairValue: 12, mos: null, comparisonLabel: 'comparability_' + comparability.replace('-', '_'), pointEstimateAllowed: false,
   })
 })

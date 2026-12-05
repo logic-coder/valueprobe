@@ -26,6 +26,7 @@
             :basis-line="publishedOfficial ? basisLine : ''"
             :show-implied="comparisonEnabled && !residualIncome"
             :comparison-enabled="comparisonEnabled"
+            :official-comparison-enabled="officialComparisonEnabled"
             :comparison-status="policyEntry?.comparisonStatus || ''"
             :comparability="publishedOfficial ? policyEntry?.inputs.comparability || '' : ''"
             :official-context="officialContext"
@@ -560,7 +561,9 @@ const classificationHint = computed(() => {
 const firmClaim = computed(() => firmFreeCashFlow(stock.value))
 const model = ref('owner')
 const policyEntry = computed(() => policyStore.entryOf(props.symbol))
-const comparisonEnabled = computed(() => isManual.value || !policyEntry.value?.comparisonStatus)
+const quoteComparisonBlocked = computed(() => !isManual.value && Boolean(policyEntry.value?.comparisonStatus))
+const officialComparisonEnabled = computed(() => !quoteComparisonBlocked.value &&
+  policyEntry.value?.inputs.pointEstimateAllowed !== false)
 const showProvenance = computed(() => !resultLoading.value && policyEntry.value && !isManual.value)
 const policyInputs = computed(() => {
   const entry = policyEntry.value
@@ -571,6 +574,8 @@ const nonScenarioEdited = ref(false)
 const activeScenario = ref('base')
 const assumptionsEdited = computed(() => nonScenarioEdited.value || activeScenario.value !== 'base')
 const trialActive = computed(() => isManual.value || assumptionsEdited.value)
+const comparisonEnabled = computed(() => !quoteComparisonBlocked.value &&
+  (trialActive.value || officialComparisonEnabled.value))
 const showPublished = computed(() => !trialActive.value && policyEntry.value?.status === 'ok')
 const defaultPrice = ref('')
 const quoteEdited = computed(() => finiteOrNull(result.stockPrice) !== finiteOrNull(defaultPrice.value))
@@ -670,7 +675,7 @@ const publishedOfficial = computed(() => {
   if (entry?.status !== 'ok') return null
   return {
     fairValue: entry.value,
-    marginOfSafety: !comparisonEnabled.value ? null : quoteEdited.value ? marginOfSafety(result.stockPrice, entry.value) : entry.marginOfSafety,
+    marginOfSafety: !officialComparisonEnabled.value ? null : quoteEdited.value ? marginOfSafety(result.stockPrice, entry.value) : entry.marginOfSafety,
     fairLow: entry.band?.low ?? null,
     fairHigh: entry.band?.high ?? null,
     reverseGrowthRate: showPublished.value ? result.reverseGrowthRate : null,
@@ -713,14 +718,14 @@ const defaultTerminalGrowth = computed(() => {
 })
 const stressQuote = computed(() => result.stockPrice)
 const stressRows = computed(() => {
-  if (isManual.value || !comparisonEnabled.value) return null
+  if (isManual.value || !officialComparisonEnabled.value) return null
   const rows = calculateMarginStress(policyEntry.value, stressQuote.value)
   // The default case is already the page's published intrinsic value; show only stricter cases.
   return rows ? rows.slice(1) : null
 })
 const priceExpectation = computed(() => {
   const inputs = policyInputs.value
-  if (assumptionsEdited.value || !inputs || !(stressQuote.value > 0)) return ''
+  if (assumptionsEdited.value || !officialComparisonEnabled.value || !inputs || !(stressQuote.value > 0)) return ''
   // Owner implied growth already sits on the left card; repeating it here confuses readers.
   if (inputs.model === 'residual' && inputs.tangibleBook > 0) {
     return t('stress_book', { multiple: (Number(stressQuote.value) / inputs.tangibleBook).toFixed(2) })
@@ -860,7 +865,7 @@ const calculate = () => {
     result.terminalValue = null
     result.finiteTerminalValue = null
     result.continuationValue = null
-    result.marginOfSafety = !comparisonEnabled.value || result.fairValue == null ? 'n/a' : marginOfSafety(result.stockPrice, result.fairValue)
+    result.marginOfSafety = quoteComparisonBlocked.value || result.fairValue == null ? 'n/a' : marginOfSafety(result.stockPrice, result.fairValue)
     result.reverseGrowthRate = null
     return
   }
@@ -870,7 +875,7 @@ const calculate = () => {
   result.terminalValue = computedValues.terminalValue
   result.finiteTerminalValue = computedValues.finiteTerminalValue
   result.continuationValue = computedValues.continuationValue
-  result.marginOfSafety = comparisonEnabled.value ? marginOfSafety(result.stockPrice, result.fairValue) : 'n/a'
+  result.marginOfSafety = quoteComparisonBlocked.value ? 'n/a' : marginOfSafety(result.stockPrice, result.fairValue)
   result.reverseGrowthRate = impliedGrowth(
     result.tbv, form.years, form.discountRate, base, result.stockPrice,
     form.terminalGrowthRate, result.stockPrice, form.yearsOfTerminalGrowth, result.addToFairValue,

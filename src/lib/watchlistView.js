@@ -17,6 +17,7 @@ export function publishedRow (row, entry, translate, unavailable = false) {
   if (!entry) return { ...row, fairValue: null, mos: null, policyNote: translate(unavailable ? 'official_load_failed' : 'official_outside') }
   const status = quoteDateStatus(entry.price, entry.priceDate)
   const sameQuote = row.price === entry.price && row.asOf === entry.asOf
+  const pointEstimateAllowed = entry.inputs.pointEstimateAllowed !== false
   return {
     ...row,
     name: entry.name || row.name,
@@ -27,11 +28,11 @@ export function publishedRow (row, entry, translate, unavailable = false) {
     pe: sameQuote ? row.pe : null,
     pb: sameQuote ? row.pb : null,
     fairValue: entry.comparisonStatus === 'cash_scenario' ? null : entry.value,
-    mos: entry.marginOfSafety,
+    mos: pointEstimateAllowed ? entry.marginOfSafety : null,
     comparisonLabel: entry.inputs.comparability && entry.inputs.comparability !== 'comparable'
       ? translate('comparability_' + entry.inputs.comparability.replace('-', '_'))
       : entry.comparisonStatus ? translate('comparison_short_' + entry.comparisonStatus) : '',
-    pointEstimateAllowed: entry.inputs.pointEstimateAllowed !== false,
+    pointEstimateAllowed,
     trialOnly: entry.reasons.includes(REASON.INDUSTRY_MODEL_PENDING),
     policyNote: entry.reasons.map((reason) => translate('reason_' + reason)).join(' · '),
   }

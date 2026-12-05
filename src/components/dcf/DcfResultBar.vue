@@ -5,7 +5,7 @@
       <div class="dcf__strip-head">
         <div v-if="!comparisonStatus" class="dcf__strip-title" data-testid="value-title">{{ t('official_title') }}</div>
         <div v-if="!trialActive" class="dcf__strip-context" data-testid="value-context">{{ officialContext }}</div>
-        <a-popover v-if="!trialActive && comparability" placement="bottom">
+        <a-popover v-if="comparability === 'scenario' || comparability === 'non-comparable'" placement="bottom">
           <span class="dcf__pill dcf__pill--scenario" data-testid="dcf-comparability">{{ t(comparability === 'non-comparable' ? 'comparability_non_comparable' : 'comparability_scenario') }}</span>
           <template #content>{{ t('comparability_desc') }}</template>
         </a-popover>
@@ -49,7 +49,7 @@
         <span>{{ t('cash_cross_missing') }}</span>
       </div>
       <p v-if="comparisonStatus" class="dcf__trial-note" data-testid="comparison-note">{{ t('comparison_note_' + comparisonStatus) }}</p>
-      <div v-else class="dcf__band-metrics">
+      <div v-else-if="officialComparisonEnabled" class="dcf__band-metrics">
         <div class="dcf__block dcf__mos">
           <div class="dcf__label">
             <a-popover placement="top">
@@ -231,6 +231,7 @@ const props = defineProps({
   cash: { type: Object, default: null },
   cashUnchecked: { type: Boolean, default: false },
   comparisonEnabled: { type: Boolean, default: true },
+  officialComparisonEnabled: { type: Boolean, default: true },
   comparisonStatus: { type: String, default: '' },
   comparability: { type: String, default: '' },
 })
