@@ -6,8 +6,17 @@
 //
 // The row is an unadjusted daily candle: [date, open, close, high, low, volume].
 // Only the date and the close are read. Nothing here writes today's date.
+import { POLICY_V1 } from '../../src/lib/policy.js'
 
 const TENCENT_SUFFIX = { NASDAQ: 'OQ', NYSE: 'N' }
+const INDICATIVE_MAX_AGE_MS = POLICY_V1.price.marginWarningDays * 86400000
+
+/** An indicative feed timestamp outside the fresh quote window must fall back to a dated close. */
+export function indicativeQuoteDate (seconds, zone, now = Date.now()) {
+  const time = Number(seconds) * 1000
+  if (!Number.isFinite(time) || time <= 0 || time < now - INDICATIVE_MAX_AGE_MS || time > now + 60000) return null
+  return new Intl.DateTimeFormat('sv-SE', { timeZone: zone }).format(new Date(time))
+}
 
 /** The feed's own symbol form, or null for a market whose suffix is unverified. */
 export function tencentKlineSymbol (market, code) {

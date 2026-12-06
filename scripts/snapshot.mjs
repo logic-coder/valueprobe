@@ -19,7 +19,7 @@ import { atomicWrite, classifyShareBasis, readOptionalJson, recoverRecord, trans
 import { applyVerifiedEarnings, verifiedQuoteFactor, verifiedReportingUnits } from './lib/verified-earnings.mjs'
 import { parseSymbol } from '../src/config/markets.js'
 import { recoverInstall, installSnapshots } from './lib/snapshot-install.mjs'
-import { tencentKlineQuote, tencentKlineSymbol } from './lib/snapshot-quotes.mjs'
+import { indicativeQuoteDate, tencentKlineQuote, tencentKlineSymbol } from './lib/snapshot-quotes.mjs'
 import { filingFactsFor } from './lib/sec-filing-fallback.mjs'
 import { PUBLISH_PATH, assessPublish, classifyOutcome, committedPublish, previousRelease, publishState, refreshVerification } from './lib/publish-gate.mjs'
 
@@ -153,11 +153,8 @@ async function refresh (existing, baseline) {
     const price = Math.round((Number(quote.f43) / scale) * 100) / 100
     if (!Number.isFinite(price) || price <= 0) throw new Error('empty quote')
     const currency = market === 'HKSE' ? 'HK$' : US.has(market) ? '$' : '¥'
-    const seconds = Number(quote.f124)
     const zone = US.has(market) ? 'America/New_York' : 'Asia/Shanghai'
-    const asOf = seconds > 0 && seconds < Date.now() / 1000 + 60
-      ? new Intl.DateTimeFormat('sv-SE', { timeZone: zone }).format(new Date(seconds * 1000))
-      : null
+    const asOf = indicativeQuoteDate(quote.f124, zone)
     return { price: currency + price, currency, company: quote.f58 || '', marketCap: Number(quote.f116), asOf }
   }
 
@@ -199,7 +196,7 @@ async function refresh (existing, baseline) {
       if (String(quote.f57).toUpperCase() !== code) throw new Error('quote symbol mismatch')
       const indicative = priceOf(quote, market)
       if (indicative.asOf) return indicative
-      // f124 missing: use the dated kline close. Never write an undated price.
+      // When f124 cannot date a fresh indicative price, use the dated daily close.
       const close = await quoteFromKline(market, code, secid)
       if (!close.asOf) throw new Error('quote date missing')
       // Market cap only verifies the share units against its accompanying price.

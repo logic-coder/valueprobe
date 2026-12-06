@@ -2,10 +2,19 @@ import { beforeAll, describe, expect, it, vi } from 'vitest'
 import { mkdir, mkdtemp, readFile, readdir, stat, unlink, rmdir } from 'node:fs/promises'
 import { basename, dirname, join, resolve } from 'node:path'
 import { atomicWrite, classifyShareBasis, recoverRecord, transport, useQuote } from '../../scripts/lib/snapshot-transport.mjs'
-import { tencentKlineQuote, tencentKlineSymbol } from '../../scripts/lib/snapshot-quotes.mjs'
+import { indicativeQuoteDate, tencentKlineQuote, tencentKlineSymbol } from '../../scripts/lib/snapshot-quotes.mjs'
 import { installSnapshots, recoverInstall } from '../../scripts/lib/snapshot-install.mjs'
 import { assessPublish, classifyOutcome, refreshVerification } from '../../scripts/lib/publish-gate.mjs'
 import { POLICY_VERSION } from '../../src/lib/policy'
+
+it('requires a dated close when the indicative feed returns an epoch placeholder', () => {
+  const now = Date.parse('2026-12-05T06:00:00Z')
+  expect(indicativeQuoteDate(1, 'Asia/Hong_Kong', now)).toBeNull()
+  expect(indicativeQuoteDate(0, 'Asia/Hong_Kong', now)).toBeNull()
+  expect(indicativeQuoteDate((now + 61_000) / 1000, 'Asia/Hong_Kong', now)).toBeNull()
+  const previousTrade = Date.parse('2026-12-04T21:00:00Z') / 1000
+  expect(indicativeQuoteDate(previousTrade, 'America/New_York', now)).toBe('2026-12-04')
+})
 
 // Remove a generated temp tree file-by-file. Recursive rm on 500+ files trips
 // the sandbox bulk-delete guard on some hosts; unlinking each file first keeps
