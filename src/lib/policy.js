@@ -610,8 +610,23 @@ export function publishedValue (stock, annual = [], { rates = null, rate, genera
   inputs.model = v4.model === 'residual-income' ? POLICY_V1.model.financialInstitution : POLICY_V1.model.nonFinancial
   inputs.eps = v4.inputs.base
   inputs.growth = v4.growth.start
+  // The label must describe the base actually discounted. v4 starts from the
+  // official earnings side, so v3's midpoint label cannot survive into a v4
+  // record, and a missing cash median needs its own explanation.
+  // A cash-lead uplift gets its own label; cash present but not leading keeps the
+  // earnings label it already had. Only the v3 midpoint cannot survive, because
+  // v4 no longer discounts that midpoint. Cash evidence gaps stay in cashRelation.
   inputs.baseKind = v4.model === 'normalized-cash' ? 'normalized-cash'
-    : v4.model === 'earnings-cash-agreement' ? 'earnings-cash-agreement' : v3.inputs.baseKind
+    : v4.model === 'earnings-cash-agreement' ? 'earnings-cash-agreement'
+    : v3.inputs.baseKind === 'midpoint' ? 'earnings-side' : v3.inputs.baseKind
+  // Evidence fields for the base step; the published value is unchanged by them.
+  inputs.v3Base = v4.inputs.v3Base
+  inputs.earningsSideBase = v4.inputs.earningsBase
+  inputs.v4CashMedian = v4.inputs.cashBase
+  inputs.cashLead = v4.inputs.cashLead
+  inputs.cashUplift = v4.inputs.cashUplift
+  inputs.cashRelation = v4.inputs.cashRelation
+  inputs.baseSource = v4.inputs.baseSource
   inputs.comparability = v4.comparability
   inputs.pointEstimateAllowed = v4.pointEstimateAllowed
   inputs.crossModelGapPct = v4.crossModelGapPct

@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import { readFileSync } from 'node:fs'
 import { presentValue, residualIncomeValue } from '../../src/lib/dcf.js'
-import { POLICY_VERSION } from '../../src/lib/policy.js'
+import { POLICY_VERSION, publishedValue } from '../../src/lib/policy.js'
+import { toStock } from '../../src/lib/stockRecord.js'
 import { evaluateV4, payoutCoverage, routeEvidence, v4Summary, V4_POLICY } from '../../src/lib/valuationV4.js'
 import { buildV4Report } from '../../scripts/research/v4-shadow-lib.mjs'
 import { buildV4Validation, relativeIntervalScore, summarizeV4Rows } from '../../scripts/research/v4-validation-lib.mjs'
@@ -238,5 +239,48 @@ describe('v4 shadow valuation', () => {
       v3MissingBounds: 0, v4MissingBounds: 0,
       v3NonPositiveRealisedCash: 1, v4NonPositiveRealisedCash: 1,
     })
+  })
+})
+
+describe('v4 base diagnostics and labels', () => {
+  const read = (path) => JSON.parse(readFileSync(path, 'utf8'))
+  const rates = read('public/data/rates.json')
+  const published = (symbol) => {
+    const raw = read(`public/data/${symbol.replace(':', '-')}.json`)
+    return { raw, value: publishedValue(toStock(raw), raw.financials?.annual, { rates: { USD: { value: Number(rates.USD.value), asOf: rates.USD.as_of, source: 'snapshot' } }, generatedAt: '2026-12-06' }) }
+  }
+
+  it('records the v3 base, the earnings-side start, the cash median and the uplift separately', () => {
+    const { value } = published('NASDAQ:MSFT')
+    const i = value.inputs
+    expect(i.v3Base).toBeGreaterThan(0)
+    expect(i.earningsSideBase).toBeGreaterThan(i.v3Base) // v3 used the midpoint; v4 starts from the earnings side
+    expect(i.v4CashMedian).toBeGreaterThan(0)
+    expect(i.cashLead).toBe(false) // cash is below earnings, so no uplift
+    expect(i.cashUplift).toBe(0)
+    expect(i.cashRelation).toBe('below-earnings')
+    expect(i.baseSource).toBe('earnings-side')
+    expect(i.eps).toBeCloseTo(i.earningsSideBase + i.cashUplift, 4)
+    expect(i.baseKind).toBe('earnings-cash-agreement')
+  })
+
+  it('never labels a v4 record as the v3 midpoint', () => {
+    const { value } = published('NYSE:TSM')
+    expect(value.inputs.baseKind).not.toBe('midpoint')
+    expect(['earnings-side', 'earnings-side-no-cash', 'earnings-cash-agreement', 'normalized-cash']).toContain(value.inputs.baseKind)
+    expect(value.inputs.v3Base).toBeGreaterThan(0)
+  })
+
+  it('adds the uplift only when the three-year cash median leads by more than ten percent', () => {
+    const { value } = published('SHSE:600900')
+    const i = value.inputs
+    if (i.cashLead) {
+      expect(i.cashUplift).toBeGreaterThan(0)
+      expect(i.cashRelation).toBe('leads')
+      expect(i.baseSource).toBe('earnings-side-cash-uplift')
+      expect(i.eps).toBeCloseTo(i.earningsSideBase + i.cashUplift, 4)
+    } else {
+      expect(i.cashUplift).toBe(0)
+    }
   })
 })

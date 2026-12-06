@@ -199,7 +199,27 @@ export function evaluateV4 (stock, annual = [], { v3, roe: roeOverride = null } 
     pointEstimateAllowed: comparability === 'comparable', reasons, payout, route,
     crossModelGapPct, diagnosticValue: round2(alternative), roe, cashBase,
     growth: { start: g, low: Math.max(0, g - V4_POLICY.growthSpread), high: Math.min(g + V4_POLICY.growthSpread, 15, cashBase ? 15 : roe ?? 15) },
-    inputs: { base: ownerBase, earningsBase: base, cashBase, cashModelBase, ownerModelWeight: V4_POLICY.ownerModelWeight, book, discountRate: r, terminalGrowthRate: terminal, years, yearsOfTerminalGrowth: inputs.yearsOfTerminalGrowth },
+    // Diagnostics only: they never move the published value. `v3Base` is the base
+    // v3 adopted (it can be a cash/earnings midpoint); `earningsBase` is the
+    // official selected earnings side this model starts from; `cashBase` is the
+    // three-year cash median; `cashUplift` is what the cash-lead rule added.
+    inputs: {
+      base: ownerBase,
+      earningsBase: base,
+      cashBase,
+      cashModelBase,
+      ownerModelWeight: V4_POLICY.ownerModelWeight,
+      v3Base: selectedBase,
+      cashLead: cashLeads,
+      cashUplift: financial || cashBase === null ? 0 : round4(ownerBase - base),
+      cashRelation: financial ? 'not-applicable' : cashBase === null ? 'missing' : cashLeads ? 'leads' : 'below-earnings',
+      baseSource: financial ? 'residual-income' : cashLeads ? 'earnings-side-cash-uplift' : cashBase === null ? 'earnings-side-no-cash' : 'earnings-side',
+      book,
+      discountRate: r,
+      terminalGrowthRate: terminal,
+      years,
+      yearsOfTerminalGrowth: inputs.yearsOfTerminalGrowth,
+    },
   }
 }
 
