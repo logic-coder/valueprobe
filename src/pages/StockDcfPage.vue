@@ -14,6 +14,9 @@
       @manual="toManual"
       @live="toLive"
     />
+    <p v-if="quoteReverseHint" class="quote-reverse-hint">
+      <router-link :to="{ name: 'quote-reverse', query: { symbol } }">{{ t('qr_entry') }}</router-link>
+    </p>
     <div class="workspace">
       <div v-if="!tabReady" class="panel q-pa-md">
         <q-skeleton type="rect" height="160px" />
@@ -61,6 +64,13 @@ const parsed = computed(() => parseSymbol(route.params.symbol || ''))
 const symbol = computed(() => (parsed.value.ok ? parsed.value.symbol : ''))
 
 const isManual = computed(() => sourceStore.stateOf(symbol.value) === 'manual')
+// A record without a publishable point estimate still answers "what does this
+// quote require", so the reverse entry stays reachable from its stock page.
+const quoteReverseHint = computed(() => {
+  const entry = policyStore.entryOf(symbol.value)
+  if (!entry) return false
+  return entry.status !== 'ok' || entry.inputs?.pointEstimateAllowed !== true
+})
 const settled = ref(false)
 const loading = ref(false)
 const tabReady = computed(() => settled.value && !stockStore.loading && !loading.value)

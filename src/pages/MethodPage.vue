@@ -190,6 +190,8 @@
       </div>
     </section>
 
+    <p><a href="#/quote-reverse">{{ t('qr_entry') }}</a></p>
+
     <p><a href="#/">{{ t('method_back') }}</a></p>
   </div>
 </template>

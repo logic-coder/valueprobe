@@ -242,3 +242,13 @@
 
 /* not-found page */
 .notfound { max-width: 620px; margin: 60px auto; text-align: center; }
+
+/* Quote reverse: a question about the price, not a valuation screen. */
+.quote-reverse { display: flex; flex-direction: column; gap: 16px; }
+.quote-reverse__grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+.quote-reverse__field { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--text-muted); }
+.quote-reverse__field input { width: 100%; }
+.quote-reverse__advanced { margin-top: 12px; }
+.quote-reverse__advanced summary { cursor: pointer; font-size: 13px; color: var(--text-muted); }
+.quote-reverse__presets { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; }
+.quote-reverse-hint { margin: 0 0 8px; font-size: 13px; }
