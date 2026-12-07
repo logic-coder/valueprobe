@@ -50,7 +50,15 @@ jobs:
 
       - name: Confirm the selected valuation policy has release evidence
         if: github.event_name != 'pull_request'
-        run: npx vite-node --script scripts/research/v4-published-candidate-replay.mjs --require-ready
+        env:
+          APPROVED_V4_SHA: ${{ vars.VALUEPROBE_V4_EXCEPTION_SHA }}
+          OWNER_RUN: ${{ github.actor == github.repository_owner && github.triggering_actor == github.repository_owner }}
+        run: |
+          if [[ "$GITHUB_REF" == refs/heads/main && "$OWNER_RUN" == true && "$APPROVED_V4_SHA" == "$GITHUB_SHA" ]]; then
+            printf 'Owner-approved v4 deployment exception for commit %s. Research validation remains blocked. See docs/RELEASE_V4.md.\n' "$GITHUB_SHA" >> "$GITHUB_STEP_SUMMARY"
+          else
+            npx vite-node --script scripts/research/v4-published-candidate-replay.mjs --require-ready
+          fi
 
       # Browser suites are slow and need a Chromium download. They gate PRs,
       # not every data snapshot pushed to main.

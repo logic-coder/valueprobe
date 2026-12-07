@@ -1,6 +1,6 @@
 # valueprobe
 
-Open-source, local-first stock valuation. This release deploys **public policy v3** to GitHub Pages: ordinary companies are discounted from per-share earnings in two stages; banks, insurers and brokers use residual income. Frozen **public policy v2** remains in the tree for reproduction. It is an estimate, not investment advice, and not a price target.
+Open-source, local-first stock valuation. This release deploys **public policy v4** to GitHub Pages under a [release exception](docs/RELEASE_V4.md). It reports whether a valuation has enough evidence for a direct price comparison. Long-horizon validation remains incomplete. Values are estimates for research.
 
 Default values are generated from financial data and shared, versioned rules. Coverage grows when the required data can be refreshed and the relevant valuation rule can be applied automatically.
 
@@ -39,7 +39,7 @@ Ports live in `scripts/lib/ports.mjs`. A host that reserves 5173/4173 (Windows w
 
 The method page provides company-level [historical research data](public/research), including annual valuation replays, cash forecasts and shareholder proceeds. The [reproduction scripts](scripts/research) run separately from stock valuations.
 
-- `public/data/intrinsic/v3.json` is the published value. `public/data/intrinsic/v2.json` and `v1.json` are frozen earlier artifacts retained for reproduction; the app reads the current `POLICY_VERSION`. The stock, watchlist, comparison and method pages read the release. The stock calculator starts with those assumptions and runs a local calculation when assumptions are edited.
+- `public/data/intrinsic/v4.json` contains the current published values. The earlier versions remain available for reproduction. The stock, watchlist, comparison and method pages read the release selected by `POLICY_VERSION`. The stock calculator starts with those assumptions and computes a local trial when assumptions are edited.
 - `public/data/manifest.json` pins the artifact's policy version and hash, the covered-symbol counts, the rate rows, and the sha256 of every snapshot it was built from. An artifact that no longer matches the committed inputs fails `npm run verify:data`.
 - `public/data/publish.json` records what the last refresh did: mode, scope, per-chain outcome, generated date, upstream check time, latest period and the sha256 of the exact release bytes. A blocked refresh is not installed, so the previous artifact and its date stay on disk. A partial refresh is installed and disclosed.
 - `POLICY_VERSION` and `POLICY_V1_HASH` in `src/lib/policy.js` identify the policy that produced the artifact. Any change to `POLICY_V1` must update its revision field and hash, then rerun `npm run intrinsic`; bump `POLICY_VERSION` when the change breaks reading older artifacts.
@@ -67,5 +67,6 @@ Start with [`docs/README.md`](docs/README.md): it lists every document and the r
 - `docs/DEVIATIONS.md` — every visible behaviour difference, with its reason.
 - `docs/RELEASE_V2.md` — the v2 release decision, full v1→v2 diff, evidence and rollback.
 - `docs/RELEASE_V3.md` — the official v3 release decision, full v2→v3 diff, evidence and rollback.
+- `docs/RELEASE_V4.md` — the v4 release decision, evidence limits and rollback.
 
 MIT. Market data stays under its sources' terms (`ATTRIBUTION.md`).

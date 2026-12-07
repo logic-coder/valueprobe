@@ -9,6 +9,7 @@
       <div class="panel__body">
         <p>{{ t('method_what_body') }}</p>
         <p>{{ cashModelNote }}</p>
+        <p v-if="summary.version === 'v4'">{{ t('method_v4_validation') }}</p>
         <p>{{ t('history_meaning') }}</p>
         <details><summary>{{ t('history_data_files') }}</summary>
           <p><a :href="researchBase + 'dia-2015.json'">{{ t('history_download') }}</a>
