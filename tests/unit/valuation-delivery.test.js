@@ -1,4 +1,6 @@
 import { afterEach, expect, it, vi } from 'vitest'
+import { readFileSync } from 'node:fs'
+import { policyDelivery } from '../../scripts/lib/policy-delivery.mjs'
 import { POLICY_VERSION } from '../../src/lib/policy'
 
 const previous = '1'.repeat(20)
@@ -8,6 +10,27 @@ const metadata = (release, policyVersion = POLICY_VERSION) => ({ schema: 1, rele
   universe: {}, coverage: {}, symbols: [symbol] })
 
 afterEach(() => vi.unstubAllGlobals())
+
+it('suppresses default margins for scenario and non-comparable values in both delivery views', () => {
+  const raw = JSON.parse(readFileSync(`public/data/intrinsic/${POLICY_VERSION}.json`, 'utf8'))
+  let handler
+  policyDelivery().configureServer({ config: { base: '/' }, middlewares: { use: (callback) => { handler = callback } } })
+  const request = (path) => {
+    let body
+    handler({ url: '/data/valuation/' + path }, { setHeader: () => {}, end: (value) => { body = JSON.parse(value) } })
+    return body
+  }
+  const { release } = request('meta.json')
+  const { entries } = request(release + '/summary.json')
+  const rows = Object.values(raw.entries).filter(entry => Number.isFinite(entry.marginOfSafety))
+  for (const allowed of [true, false]) {
+    const original = rows.find(entry => entry.inputs.pointEstimateAllowed === allowed)
+    const { entry } = request(release + '/' + original.symbol.replace(':', '-') + '.json')
+    const expected = { value: original.value, marginOfSafety: allowed ? original.marginOfSafety : null, inputs: { pointEstimateAllowed: allowed } }
+    expect(entries[original.symbol]).toMatchObject(expected)
+    expect(entry).toMatchObject(expected)
+  }
+})
 
 it('revalidates removed release metadata once and loads matching details and summary', async () => {
   vi.resetModules()

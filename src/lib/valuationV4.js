@@ -212,7 +212,8 @@ export function evaluateV4 (stock, annual = [], { v3, roe: roeOverride = null } 
       v3Base: selectedBase,
       cashLead: cashLeads,
       cashUplift: financial || cashBase === null ? 0 : round4(ownerBase - base),
-      cashRelation: financial ? 'not-applicable' : cashBase === null ? 'missing' : cashLeads ? 'leads' : 'below-earnings',
+      cashRelation: financial ? 'not-applicable' : cashBase === null ? 'missing'
+        : cashBase > base ? 'above-earnings' : cashBase < base ? 'below-earnings' : 'equal-to-earnings',
       baseSource: financial ? 'residual-income' : cashLeads ? 'earnings-side-cash-uplift' : cashBase === null ? 'earnings-side-no-cash' : 'earnings-side',
       book,
       discountRate: r,

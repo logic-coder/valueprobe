@@ -30,10 +30,12 @@ export function policyDelivery (root = process.cwd()) {
       const ratios = peerRow(stock, symbol)
       const { name, status, value, price, priceDate, marginOfSafety, comparisonStatus, reasons, asOf, inputs: { currency } } = entry
       const sameSnapshot = !comparisonStatus && ratios.price === price && stock.as_of === asOf
-      const row = { name, status, value, price, priceDate, marginOfSafety, comparisonStatus, reasons, asOf, inputs: { currency },
+      const pointEstimateAllowed = status === 'ok' && !comparisonStatus && entry.inputs.pointEstimateAllowed !== false
+      const margin = pointEstimateAllowed ? marginOfSafety : null
+      const row = { name, status, value, price, priceDate, marginOfSafety: margin, comparisonStatus, reasons, asOf, inputs: { currency, pointEstimateAllowed },
         pe: sameSnapshot ? ratios.pe : null, pb: sameSnapshot ? ratios.pb : null }
       summaries[symbol] = row
-      details[symbol] = { ...entry, pe: row.pe, pb: row.pb }
+      details[symbol] = { ...entry, marginOfSafety: margin, inputs: { ...entry.inputs, pointEstimateAllowed }, pe: row.pe, pb: row.pb }
     }
     // Include the derived representation so URLs also change when its schema changes.
     const id = createHash('sha256').update(raw).update(manifestBytes).update(publishBytes)

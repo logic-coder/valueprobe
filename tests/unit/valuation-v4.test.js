@@ -60,7 +60,20 @@ describe('v4 shadow valuation', () => {
     expect(midpoint.model).toBe('earnings-cash-agreement')
     const smallLead = evaluateV4({ financial_institution: false, classification_basis: 'industry' }, annual.map((row) => ({ ...row, free_cash_flow_per_share: 2.1 })), { v3 })
     expect(smallLead.model).toBe('earnings-cash-agreement')
-    expect(smallLead.inputs.cashModelBase).toBe(2)
+    expect(smallLead.inputs).toMatchObject({ cashModelBase: 2, cashRelation: 'above-earnings', cashLead: false })
+  })
+
+  it('reports cash direction independently of the strict uplift threshold', () => {
+    const stock = { financial_institution: false, classification_basis: 'industry' }
+    for (const [cash, cashRelation, cashLead] of [
+      [1.9, 'below-earnings', false],
+      [2, 'equal-to-earnings', false],
+      [2.2, 'above-earnings', false],
+      [2.2001, 'above-earnings', true],
+    ]) {
+      const annual = cashAnnual.map(row => ({ ...row, free_cash_flow_per_share: cash }))
+      expect(evaluateV4(stock, annual, { v3 }).inputs).toMatchObject({ cashRelation, cashLead })
+    }
   })
 
   it('does not blend cash into an official midpoint a second time', () => {
@@ -276,7 +289,7 @@ describe('v4 base diagnostics and labels', () => {
     const i = value.inputs
     if (i.cashLead) {
       expect(i.cashUplift).toBeGreaterThan(0)
-      expect(i.cashRelation).toBe('leads')
+      expect(i.cashRelation).toBe('above-earnings')
       expect(i.baseSource).toBe('earnings-side-cash-uplift')
       expect(i.eps).toBeCloseTo(i.earningsSideBase + i.cashUplift, 4)
     } else {

@@ -8,6 +8,7 @@
   </div>
   <details v-if="showExplanation" class="dcf__provenance dcf__explanation">
     <summary>{{ t('valuation_explanation') }}</summary>
+    <p v-if="entry.localComparisonReason">{{ entry.localComparisonReason }}</p>
     <p>
       {{ t('valuation_inputs', {
         model: t('model_' + entry.inputs.model),
