@@ -1,6 +1,7 @@
 <template>
   <div class="quote-reverse">
     <h1 class="quote-reverse__title">{{ t('qr_title') }}</h1>
+    <p v-if="stock">{{ stock.company || symbol }} · {{ currencyCode || symbol }}</p>
     <p class="muted">{{ t('qr_lead') }}</p>
 
     <section class="panel quote-reverse__block">
@@ -8,7 +9,7 @@
       <div class="panel__body">
         <div class="quote-reverse__grid">
           <label class="quote-reverse__field">
-            <span>{{ t('qr_price') }}</span>
+            <span>{{ currencyCode ? t('qr_price_currency', { currency: currencyCode }) : t('qr_price') }}</span>
             <input v-model="form.price" class="input-section" data-testid="qr-price" type="number" step="0.01" />
           </label>
           <label class="quote-reverse__field">
@@ -81,6 +82,7 @@
         <div v-if="evidence.cashBridge">
           <p>{{ t('qr_cash_bridge') }}（{{ evidence.cashBridge.periodEnd }}，{{ evidence.cashBridge.unit }}）</p>
           <p class="muted">{{ evidence.cashBridge.formula }}</p>
+          <p class="muted">{{ t('qr_cash_bridge_note') }}</p>
         </div>
         <ul v-if="evidence.disclosures?.length">
           <li v-for="item in evidence.disclosures" :key="item.url">
@@ -94,18 +96,20 @@
 </template>
 
 <script setup>
-import { computed, reactive, watch } from 'vue'
+import { computed, reactive, shallowRef, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRoute } from 'vue-router'
+import { api } from '../api'
 import { parseSymbol } from '../config/markets'
+import { parseAmount } from '../lib/format'
 import { priceFromMatureCash, requiredMatureCash } from '../lib/quoteReverse'
-import { useStockStore } from '../store/stock'
+import { cashflowCurrency } from '../lib/riskFree'
 
 const route = useRoute()
 const { t } = useI18n()
-const stockStore = useStockStore()
+const stock = shallowRef(null)
 
-const form = reactive({
+const defaults = {
   price: null,
   shares: null,
   years: 5,
@@ -113,74 +117,49 @@ const form = reactive({
   matureGrowth: 2,
   distributableCashPv: 0,
   transitionCashPv: 0,
-})
-
-const parsed = computed(() => parseSymbol(String(route.query.symbol || '')))
-const evidence = computed(() => stockStore.stock?.quote_reverse || null)
-const presets = computed(() => evidence.value?.sensitivities || [])
-const currencyCode = computed(() => evidence.value?.sharesCurrency || 'USD')
-
-const numeric = (value) => {
-  if (value === null || value === undefined || value === '') return null
-  const number = Number(String(value).replace(/[^0-9.eE+-]/g, ''))
-  return Number.isFinite(number) ? number : null
 }
+const form = reactive({ ...defaults })
 
-const result = computed(() => requiredMatureCash({
-  price: numeric(form.price),
-  shares: numeric(form.shares),
-  years: numeric(form.years),
-  requiredReturn: numeric(form.requiredReturn),
-  matureGrowth: numeric(form.matureGrowth),
-  distributableCashPv: numeric(form.distributableCashPv),
-  transitionCashPv: numeric(form.transitionCashPv),
-}))
-
-const invalid = computed(() => result.value.requiredCash === null && result.value.reason !== 'no-solution')
-const firstMatureYear = computed(() => (numeric(form.years) === null ? '—' : numeric(form.years) + 1))
-const roundTrip = computed(() => {
-  if (result.value.requiredCash === null) return null
-  const price = priceFromMatureCash({
-    shares: numeric(form.shares),
-    years: numeric(form.years),
-    requiredReturn: numeric(form.requiredReturn),
-    matureGrowth: numeric(form.matureGrowth),
-    distributableCashPv: numeric(form.distributableCashPv),
-    transitionCashPv: numeric(form.transitionCashPv),
-    requiredCash: result.value.requiredCash,
-  })
-  return price === null ? null : price
+const symbol = computed(() => parseSymbol(String(route.query.symbol || '')).symbol || '')
+const currencyCode = computed(() => cashflowCurrency(stock.value))
+const evidence = computed(() => {
+  const record = stock.value?.quote_reverse
+  return record?.sharesCurrency && record.sharesCurrency === currencyCode.value ? record : null
 })
+const presets = computed(() => evidence.value?.sensitivities || [])
+
+const result = computed(() => requiredMatureCash(form))
+const invalid = computed(() => result.value.requiredCash === null && result.value.reason !== 'no-solution')
+const firstMatureYear = computed(() => Number(form.years) + 1)
+const roundTrip = computed(() => result.value.covered || result.value.requiredCash === null
+  ? null : priceFromMatureCash({ ...form, requiredCash: result.value.requiredCash }))
 
 const formatAmount = (value) => {
   if (value === null || !Number.isFinite(value)) return '—'
   const absolute = Math.abs(value)
   const scaled = absolute >= 1e9 ? [value / 1e9, 'B'] : absolute >= 1e6 ? [value / 1e6, 'M'] : [value, '']
-  return `${currencyCode.value} ${new Intl.NumberFormat('en-US', { maximumFractionDigits: 2 }).format(scaled[0])}${scaled[1]}`
+  const amount = new Intl.NumberFormat('en-US', { maximumFractionDigits: 2 }).format(scaled[0]) + scaled[1]
+  return currencyCode.value ? `${currencyCode.value} ${amount}` : amount
 }
 
 const applyPreset = (preset) => {
-  for (const key of ['shares', 'transitionCashPv', 'distributableCashPv']) {
-    if (preset[key] !== undefined) form[key] = preset[key]
-  }
+  form.shares = preset.shares ?? evidence.value?.shares ?? defaults.shares
+  form.transitionCashPv = preset.transitionCashPv ?? defaults.transitionCashPv
+  form.distributableCashPv = preset.distributableCashPv ?? defaults.distributableCashPv
 }
 
-const seed = (stock) => {
-  if (!stock) return
-  const price = numeric(stock.price)
-  if (price !== null) form.price = price
-  form.shares = stock.quote_reverse?.shares ?? null
-}
-
-// The route keeps one component across symbols, so a query change has to
-// reload: without this the page keeps showing the previous security. The
-// assumptions reset with it, because a new security is a new question.
-watch(parsed, async (next) => {
-  if (!next.ok) return
-  await stockStore.loadStock(next.symbol)
-  Object.assign(form, { years: 5, requiredReturn: 11, matureGrowth: 2, distributableCashPv: 0, transitionCashPv: 0 })
-  seed(stockStore.stock)
+watch(symbol, async (next, _, onCleanup) => {
+  stock.value = null
+  Object.assign(form, defaults)
+  if (!next) return
+  // A quote request can finish after the reader has left this security.
+  let current = true
+  onCleanup(() => { current = false })
+  const loaded = await api.getStock(next).catch(() => null)
+  if (!current || !loaded) return
+  stock.value = loaded
+  const quote = parseAmount(loaded.price)
+  form.price = currencyCode.value && Number.isFinite(quote) && quote > 0 ? quote : null
+  form.shares = evidence.value?.shares ?? null
 }, { immediate: true })
-
-watch(() => stockStore.stock, seed)
 </script>

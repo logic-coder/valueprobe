@@ -57,4 +57,13 @@ describe('requiredMatureCash', () => {
     expect(requiredMatureCash({ ...SPCX, years: 5, requiredReturn: '' }).reason).toBe('rate')
     expect(requiredMatureCash()).toMatchObject({ requiredCash: null, reason: 'price' })
   })
+
+  it('rejects invalid cash assumptions and discount factors outside the usable range', () => {
+    const input = { ...SPCX, years: 5 }
+    expect(requiredMatureCash({ ...input, requiredReturn: -150, matureGrowth: -200 }).reason).toBe('rate')
+    expect(requiredMatureCash({ ...input, transitionCashPv: 'invalid' }).reason).toBe('cash')
+    expect(requiredMatureCash({ ...input, distributableCashPv: -1 }).reason).toBe('cash')
+    expect(requiredMatureCash({ ...input, years: 100000 }).reason).toBe('range')
+    expect(requiredMatureCash({ ...input, transitionCashPv: '' })).toEqual(requiredMatureCash(input))
+  })
 })

@@ -19,6 +19,8 @@ const rate = (value) => {
   return number === null ? null : number / 100
 }
 
+const optionalCash = (value) => value == null || value === '' ? 0 : finite(value)
+
 /**
  * @param {object} input
  * @param {number} input.price quoted price per share
@@ -38,22 +40,27 @@ export function requiredMatureCash (input = {}) {
   const years = finite(input.years)
   const r = rate(input.requiredReturn)
   const g = rate(input.matureGrowth)
-  const distributable = finite(input.distributableCashPv) ?? 0
-  const transition = finite(input.transitionCashPv) ?? 0
+  const distributable = optionalCash(input.distributableCashPv)
+  const transition = optionalCash(input.transitionCashPv)
   if (price === null || !(price > 0)) return { requiredCash: null, equityValue: null, covered: false, reason: 'price' }
   if (shares === null || !(shares > 0)) return { requiredCash: null, equityValue: null, covered: false, reason: 'shares' }
   if (years === null || years < 0 || !Number.isInteger(years)) return { requiredCash: null, equityValue: null, covered: false, reason: 'years' }
-  if (r === null || g === null) return { requiredCash: null, equityValue: null, covered: false, reason: 'rate' }
+  if (r === null || g === null || r <= -1 || g < -1) return { requiredCash: null, equityValue: null, covered: false, reason: 'rate' }
   if (!(r > g)) return { requiredCash: null, equityValue: null, covered: false, reason: 'no-solution' }
+  if (distributable === null || distributable < 0 || transition === null) {
+    return { requiredCash: null, equityValue: null, covered: false, reason: 'cash' }
+  }
   const equityValue = price * shares
   const residual = equityValue - distributable - transition
-  if (residual <= 0) return { requiredCash: 0, equityValue, covered: true, reason: null }
-  return {
-    requiredCash: residual * Math.pow(1 + r, years) * (r - g),
-    equityValue,
-    covered: false,
-    reason: null,
+  if (!Number.isFinite(equityValue) || !Number.isFinite(residual)) {
+    return { requiredCash: null, equityValue: null, covered: false, reason: 'range' }
   }
+  if (residual <= 0) return { requiredCash: 0, equityValue, covered: true, reason: null }
+  const requiredCash = residual * Math.pow(1 + r, years) * (r - g)
+  if (!Number.isFinite(requiredCash) || requiredCash <= 0) {
+    return { requiredCash: null, equityValue, covered: false, reason: 'range' }
+  }
+  return { requiredCash, equityValue, covered: false, reason: null }
 }
 
 /**
@@ -66,10 +73,12 @@ export function priceFromMatureCash (input = {}) {
   const r = rate(input.requiredReturn)
   const g = rate(input.matureGrowth)
   const cash = finite(input.requiredCash)
-  const distributable = finite(input.distributableCashPv) ?? 0
-  const transition = finite(input.transitionCashPv) ?? 0
+  const distributable = optionalCash(input.distributableCashPv)
+  const transition = optionalCash(input.transitionCashPv)
   if (shares === null || !(shares > 0) || years === null || years < 0 || !Number.isInteger(years)) return null
-  if (r === null || g === null || cash === null || !(r > g)) return null
-  const present = cash / (r - g) / Math.pow(1 + r, years)
-  return (present + distributable + transition) / shares
+  if (r === null || g === null || r <= -1 || g < -1 || !(r > g) || cash === null || cash < 0) return null
+  if (distributable === null || distributable < 0 || transition === null) return null
+  const factor = Math.pow(1 + r, years) * (r - g)
+  if (!Number.isFinite(factor) || factor <= 0) return null
+  return finite((cash / factor + distributable + transition) / shares)
 }
