@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest'
 import { filingAvailability, loadFilingTimes } from '../../scripts/research/filing-availability.mjs'
 import { yearRow } from '../../scripts/research/pit-panel-2015.mjs'
 import { selectDecisionDailyClose } from '../../scripts/research/fetch-v4-decision-market-inputs.mjs'
+import { decodeArchivedFact } from '../../scripts/research/v4-source-facts.mjs'
 
 const annualFact = (val, end, filed, extra = {}) => ({
   val, end, filed, accn: '0000000000-15-000001', form: '10-K', acceptanceDateTime: `${filed}T15:00:00Z`, ...extra,
@@ -26,7 +27,9 @@ function annualRaw ({ income = 1200, eps = 12, diluted = 100, cover = 100, filed
 
 describe('decision-date unit and filing-time reconciliation', () => {
   it('keeps AAPL FY2013 diluted EPS at the reported 5.68 after the 2015 restatement', () => {
-    const raw = JSON.parse(readFileSync('tmp-historical-facts/320193.json', 'utf8'))
+    const archive = JSON.parse(readFileSync('scripts/research/v4-source-facts/manifest.json', 'utf8'))
+    const apple = archive.files.find(entry => entry.cik === 320193)
+    const raw = JSON.parse(decodeArchivedFact(readFileSync(apple.file), apple))
     const row = yearRow(raw, 320193, 'AAPL', 2013, { visibleOnly: true }, null, {
       asOf: '2015-10-30', cutoff: '2015-10-30T23:59:59Z', exchange: 'NASDAQ', filingTimes: loadFilingTimes(),
     })

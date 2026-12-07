@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { LISTING_GROUPS } from '../../src/data/listingGroups'
-import { POLICY_V1_HASH, POLICY_VERSION } from '../../src/lib/policy'
+import { POLICY_V1_HASH, POLICY_V4_HASH, POLICY_VERSION } from '../../src/lib/policy'
 import { isKnownReason, isKnownWarning } from '../../src/lib/reasons'
 import { crossListingReview, readRates } from '../../scripts/lib/policy-artifact.mjs'
 
@@ -58,8 +58,9 @@ describe('policy pin', () => {
     expect(manifest.schema).toBe(1)
     expect(artifact.policyVersion).toBe(POLICY_VERSION)
     expect(manifest.policyVersion).toBe(POLICY_VERSION)
-    expect(artifact.policyHash).toBe(POLICY_V1_HASH)
-    expect(manifest.policyHash).toBe(POLICY_V1_HASH)
+    const expectedHash = POLICY_VERSION === 'v4' ? POLICY_V4_HASH : POLICY_V1_HASH
+    expect(artifact.policyHash).toBe(expectedHash)
+    expect(manifest.policyHash).toBe(expectedHash)
   })
 })
 
