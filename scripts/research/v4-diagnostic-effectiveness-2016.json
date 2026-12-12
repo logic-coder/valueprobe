@@ -2,7 +2,7 @@
   "schemaVersion": 2,
   "kind": "v4-independent-diagnostic-effectiveness-score",
   "protocolVersion": "v4",
-  "protocolHash": "26d05729a283975aa7eca7658d0203c1265faca0522b6e03c7616082d56809b1",
+  "protocolHash": "91ee32ef236127bd186e9bb26ed6ba2d11369cb75317a32733295c2c8b79b85d",
   "officialBaseline": "v3",
   "promoted": false,
   "role": "independent-diagnostic-not-final-holdout",
@@ -23,7 +23,7 @@
     "status": "invalid",
     "reason": "v3 cashProxy was substituted for the genuine policyValue replay baseline"
   },
-  "panelSha256": "173c6fadac9be5030d9e1dd31f9fcfa9bf116aa299b1a8c73e2e4380c90e4fec",
+  "panelSha256": "1d518b262ace8388fcd7fbaa4364c9f2ece2b5fbd0a72c75c693a95507bccaa1",
   "universe": 36,
   "v3Replay": {
     "comparable": 33,
@@ -33602,8 +33602,8 @@
   ],
   "preregistration": {
     "file": "scripts/research/v4-diagnostic-preregistration-2016.json",
-    "sha256": "1cd968d2bfd4e0939681467bf9cd48d61adad469934796d49e4c07713409d96d",
-    "protocolHash": "26d05729a283975aa7eca7658d0203c1265faca0522b6e03c7616082d56809b1"
+    "sha256": "7634bdf27c9e34a463dd6f4c2b8f945be058eac6d93d429e6802f790858c2a5e",
+    "protocolHash": "91ee32ef236127bd186e9bb26ed6ba2d11369cb75317a32733295c2c8b79b85d"
   },
   "gates": {
     "passed": false,
@@ -33695,6 +33695,12 @@
         ],
         "maximum": 0.05,
         "minimumSize": 5
+      },
+      {
+        "gate": "comparisonCoverageNonInferiority",
+        "passed": false,
+        "observed": -0.2778,
+        "minimum": -0.05
       }
     ],
     "subgroups": [

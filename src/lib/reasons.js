@@ -96,6 +96,8 @@ export const WARNING = Object.freeze({
   MODEL_DISAGREEMENT: 'MODEL_DISAGREEMENT',
   // v4: the value is below 10% of the price; it is a scenario, not a point estimate.
   TINY_PRICED_BASE: 'TINY_PRICED_BASE',
+  // v4: payout was unavailable upstream and derived from the growth/return gap.
+  PAYOUT_DERIVED: 'PAYOUT_DERIVED',
 })
 
 /** Canonical order for the artifact, so diffs stay readable. */

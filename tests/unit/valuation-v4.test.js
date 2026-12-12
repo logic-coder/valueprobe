@@ -20,7 +20,7 @@ describe('v4 shadow valuation', () => {
   it('keeps the v4 release selector and exploratory policy distinct', () => {
     const scripts = JSON.parse(readFileSync('package.json', 'utf8')).scripts
     expect(POLICY_VERSION).toBe('v4')
-    expect(V4_POLICY.version).toBe('v4-shadow-9')
+    expect(V4_POLICY.version).toBe('v4-shadow-10')
     expect(V4_POLICY.promoted).toBe(false)
     expect(scripts['research:check']).toContain('research:v4:research:check')
     expect(scripts['research:v4:research:check']).toContain('build-v4-research-panel.mjs --check')
@@ -47,29 +47,32 @@ describe('v4 shadow valuation', () => {
     }))
     const row = evaluateV4({ financial_institution: false, classification_basis: 'industry' }, annual, { v3 })
     expect(row.cashBase).toBe(4)
-    expect(row.value).toBe(presentValue(0, 10, 10, 8, 3.3333, 2, 5, false).fairValue)
+    // roe = base / book = 10%, so 8% growth retains 20% and only 0.4 of the 2 base is discounted; cash 4 then leads and two thirds of the gap returns.
+    expect(row.value).toBe(presentValue(0, 10, 10, 8, 2.8, 2, 5, false).fairValue)
     expect(row.model).toBe('normalized-cash')
     const faster = evaluateV4({ financial_institution: false, classification_basis: 'industry' }, annual, {
       v3: { ...v3, inputs: { ...v3.inputs, growth: 18 } },
     })
-    expect(faster.value).toBe(presentValue(0, 10, 10, 18, 3.3333, 2, 5, false).fairValue)
+    // 18% growth exceeds the 10% roe, so the 0.1 payout floor applies.
+    expect(faster.value).toBe(presentValue(0, 10, 10, 18, 2.7333, 2, 5, false).fairValue)
     const midpoint = evaluateV4({ financial_institution: false, classification_basis: 'industry' }, annual, {
       v3: { ...v3, inputs: { ...v3.inputs, eps: 5 } },
     })
-    expect(midpoint.value).toBe(presentValue(0, 10, 10, 8, 5, 2, 5, false).fairValue)
-    expect(midpoint.model).toBe('earnings-cash-agreement')
+    expect(midpoint.value).toBe(presentValue(0, 10, 10, 8, 3.8, 2, 5, false).fairValue)
+    expect(midpoint.model).toBe('normalized-cash')
     const smallLead = evaluateV4({ financial_institution: false, classification_basis: 'industry' }, annual.map((row) => ({ ...row, free_cash_flow_per_share: 2.1 })), { v3 })
-    expect(smallLead.model).toBe('earnings-cash-agreement')
-    expect(smallLead.inputs).toMatchObject({ cashModelBase: 2, cashRelation: 'above-earnings', cashLead: false })
+    expect(smallLead.model).toBe('normalized-cash')
+    expect(smallLead.inputs).toMatchObject({ cashModelBase: 2.1, cashRelation: 'above-earnings', cashLead: true })
   })
 
-  it('reports cash direction independently of the strict uplift threshold', () => {
+  it('reports cash direction against the retained base, not the strict blend threshold', () => {
     const stock = { financial_institution: false, classification_basis: 'industry' }
+    // 8% growth against a 10% roe retains 0.4, so the threshold sits at 0.44.
     for (const [cash, cashRelation, cashLead] of [
-      [1.9, 'below-earnings', false],
-      [2, 'equal-to-earnings', false],
-      [2.2, 'above-earnings', false],
-      [2.2001, 'above-earnings', true],
+      [0.3, 'below-earnings', false],
+      [0.4, 'equal-to-earnings', false],
+      [0.44, 'above-earnings', false],
+      [0.45, 'above-earnings', true],
     ]) {
       const annual = cashAnnual.map(row => ({ ...row, free_cash_flow_per_share: cash }))
       expect(evaluateV4(stock, annual, { v3 }).inputs).toMatchObject({ cashRelation, cashLead })
@@ -86,8 +89,8 @@ describe('v4 shadow valuation', () => {
     }
     const row = evaluateV4({ financial_institution: false, classification_basis: 'industry', earnings_base: 2 }, annual, { v3: midpointV3 })
     expect(row.inputs.earningsBase).toBe(2)
-    expect(row.inputs.base).toBe(4.6667)
-    expect(row.value).toBe(presentValue(0, 10, 10, 8, 4.6667, 2, 5, false).fairValue)
+    expect(row.inputs.base).toBe(4.1333)
+    expect(row.value).toBe(presentValue(0, 10, 10, 8, 4.1333, 2, 5, false).fairValue)
     const recovered = evaluateV4({ financial_institution: false, classification_basis: 'industry' }, annual, { v3: midpointV3 })
     expect(recovered.inputs.earningsBase).toBe(2)
   })
@@ -263,16 +266,18 @@ describe('v4 base diagnostics and labels', () => {
     return { raw, value: publishedValue(toStock(raw), raw.financials?.annual, { rates: { USD: { value: Number(rates.USD.value), asOf: rates.USD.as_of, source: 'snapshot' } }, generatedAt: '2026-12-06' }) }
   }
 
-  it('records the v3 base, the earnings-side start, the cash median and the uplift separately', () => {
+  it('records retention, the cash median and the signed cash blend separately', () => {
     const { value } = published('NASDAQ:MSFT')
     const i = value.inputs
     expect(i.v3Base).toBeGreaterThan(0)
     expect(i.earningsSideBase).toBeGreaterThan(i.v3Base) // v3 used the midpoint; v4 starts from the earnings side
-    expect(i.v4CashMedian).toBeGreaterThan(0)
-    expect(i.cashLead).toBe(false) // cash is below earnings, so no uplift
-    expect(i.cashUplift).toBe(0)
-    expect(i.cashRelation).toBe('below-earnings')
-    expect(i.baseSource).toBe('earnings-side')
+    expect(i.reinvestedBase).toBeLessThan(i.earningsSideBase) // retained cash funds growth
+    expect(i.v4CashMedian).toBeGreaterThan(i.reinvestedBase)
+    expect(i.cashLead).toBe(false) // cash only just exceeds the retained base
+    expect(i.cashImpact).toBeGreaterThan(0)
+    expect(i.cashUplift).toBeLessThan(0) // against the gross earnings base, v4 discounts less
+    expect(i.cashRelation).toBe('above-earnings')
+    expect(i.baseSource).toBe('reinvested-earnings')
     expect(i.eps).toBeCloseTo(i.earningsSideBase + i.cashUplift, 4)
     expect(i.baseKind).toBe('earnings-cash-agreement')
   })
@@ -280,20 +285,21 @@ describe('v4 base diagnostics and labels', () => {
   it('never labels a v4 record as the v3 midpoint', () => {
     const { value } = published('NYSE:TSM')
     expect(value.inputs.baseKind).not.toBe('midpoint')
-    expect(['earnings-side', 'earnings-side-no-cash', 'earnings-cash-agreement', 'normalized-cash']).toContain(value.inputs.baseKind)
+    expect(['earnings-side', 'earnings-cash-agreement', 'earnings-cash-divergence', 'normalized-cash']).toContain(value.inputs.baseKind)
     expect(value.inputs.v3Base).toBeGreaterThan(0)
   })
 
-  it('adds the uplift only when the three-year cash median leads by more than ten percent', () => {
+  it('applies the symmetric cash blend around the retained base', () => {
     const { value } = published('SHSE:600900')
     const i = value.inputs
     if (i.cashLead) {
       expect(i.cashUplift).toBeGreaterThan(0)
       expect(i.cashRelation).toBe('above-earnings')
-      expect(i.baseSource).toBe('earnings-side-cash-uplift')
+      expect(i.baseSource).toBe('reinvested-earnings-cash-uplift')
       expect(i.eps).toBeCloseTo(i.earningsSideBase + i.cashUplift, 4)
     } else {
-      expect(i.cashUplift).toBe(0)
+      expect(i.baseSource).toMatch(/^reinvested-earnings/)
+      expect(i.eps).toBeCloseTo(i.reinvestedBase + i.cashImpact, 4)
     }
   })
 })

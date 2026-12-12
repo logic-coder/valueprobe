@@ -111,9 +111,10 @@ export const POLICY_V1 = deepFreeze({
 // unversioned policy edit cannot ship.
 export const POLICY_V1_HASH = '5c2a3859dd7605cbdce1076d1ed58e1f362f61bfed41c859fcfca83458c9a91b'
 
-// v4 published policy: v3 stays the baseline implementation; v4 only lets an
-// after-capex cash lead raise the owner base, and labels how far the point
-// estimate can be trusted. Financials keep the residual-income model.
+// v4 published policy: v3 stays the baseline implementation. v4 deducts the
+// earnings growth must retain, blends cash symmetrically around that base, keeps
+// a zeroed growth at a 0% terminal, and labels how far the estimate is trusted.
+// Financials keep the residual-income model.
 export const POLICY_V4 = deepFreeze({
   version: POLICY_VERSION,
   revision: {
@@ -121,6 +122,8 @@ export const POLICY_V4 = deepFreeze({
     ownerModelWeight: V4_POLICY.ownerModelWeight,
     cashLeadThresholdPct: V4_POLICY.cashLeadThresholdPct,
     cashFiscalCadence: V4_POLICY.cashFiscalCadence,
+    payout: V4_POLICY.missingPayout,
+    regimeTerminal: 'zero-stays-zero',
     financialRouteEvidence: FED_BANK_ROUTE_EVIDENCE,
     comparability: 'comparable/scenario/non-comparable',
     terminalShareDisclosed: true,
@@ -142,7 +145,7 @@ export const POLICY_V4 = deepFreeze({
 })
 
 // sha256(JSON.stringify(POLICY_V4)); pinned by tests and verify-data.
-export const POLICY_V4_HASH = '3ce2641df87eae71f569085a6f937a1d9e1f410df41ff64553574b480125c97a'
+export const POLICY_V4_HASH = '71d875af62450a20d64026e3f748d4903417116e5aca96a4eead4e85ddf1053f'
 
 const num = (value) => {
   if (value === null || value === undefined || value === '') return null
@@ -581,9 +584,9 @@ export function policyValue (stock, { rates = null, rate, generatedAt = null } =
 
 /**
  * The v4 published value. policyValue() stays the v3 baseline (research replays
- * pin it); evaluateV4() may raise the owner base when after-capex cash leads
- * earnings, and marks how comparable the point estimate is. Cash never lowers
- * the base here. Refusals keep the v3 reasons.
+ * pin it). evaluateV4() first retains only the earnings the growth needs funded,
+ * then blends after-capex cash symmetrically around that retained base, and marks
+ * how comparable the point estimate is. Refusals keep the v3 reasons.
  */
 export function publishedValue (stock, annual = [], { rates = null, rate, generatedAt = null } = {}) {
   const v3 = policyValue(stock, { rates, rate, generatedAt })
@@ -596,6 +599,7 @@ export function publishedValue (stock, annual = [], { rates = null, rate, genera
     else if (code === 'V4_MODEL_DISAGREEMENT') warnings.push(WARNING.MODEL_DISAGREEMENT)
     else if (code === 'V4_TINY_PRICED_BASE') warnings.push(WARNING.TINY_PRICED_BASE)
   }
+  if (v4.payout?.source === 'derived' || v4.payout?.source === 'cash-conversion') warnings.push(WARNING.PAYOUT_DERIVED)
   if (v4.status !== 'ok') {
     return {
       ...v3, status: 'refused', value: null, band: null, terminalShare: null, cash: null,
@@ -618,6 +622,7 @@ export function publishedValue (stock, annual = [], { rates = null, rate, genera
   // v4 no longer discounts that midpoint. Cash evidence gaps stay in cashRelation.
   inputs.baseKind = v4.model === 'normalized-cash' ? 'normalized-cash'
     : v4.model === 'earnings-cash-agreement' ? 'earnings-cash-agreement'
+    : v4.model === 'earnings-cash-divergence' ? 'earnings-cash-divergence'
     : v3.inputs.baseKind === 'midpoint' ? 'earnings-side' : v3.inputs.baseKind
   // Evidence fields for the base step; the published value is unchanged by them.
   inputs.v3Base = v4.inputs.v3Base
@@ -625,7 +630,11 @@ export function publishedValue (stock, annual = [], { rates = null, rate, genera
   inputs.v4CashMedian = v4.inputs.cashBase
   inputs.cashLead = v4.inputs.cashLead
   inputs.cashUplift = v4.inputs.cashUplift
+  inputs.cashImpact = v4.inputs.cashImpact
   inputs.cashRelation = v4.inputs.cashRelation
+  inputs.reinvestedBase = v4.inputs.reinvestedBase
+  inputs.payoutRatio = v4.inputs.payoutRatio
+  inputs.payoutSource = v4.inputs.payoutSource
   inputs.baseSource = v4.inputs.baseSource
   inputs.comparability = v4.comparability
   inputs.pointEstimateAllowed = v4.pointEstimateAllowed

@@ -11,7 +11,7 @@ import { classifyContinuationOutcome, CONTINUATION_CANDIDATE as continuationCand
 
 const DAY = 86400000
 const referenceModels = Object.freeze(['v3', 'v3NormalizedEarnings', 'zeroGrowthCash', 'symmetricBlend'])
-export const PUBLISHED_V4_CANDIDATE = 'cash-upside-only'
+export const PUBLISHED_V4_CANDIDATE = 'symmetricBlend'
 const finite = (value) => value !== null && value !== undefined && value !== '' && Number.isFinite(Number(value))
 const date = (value) => typeof value === 'string' ? value.slice(0, 10) : null
 const validDate = (value) => typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(date(value)) && Number.isFinite(Date.parse(value))
@@ -206,7 +206,8 @@ function scoreSafetyMargin (panel, training, { validateContract = true, diagnost
   const contract = validateContract ? validateV4ResearchPanel(panel) : null
   if (contract && !contract.valid) throw Error(`Ten-year safety-margin panel contract failed: ${JSON.stringify(contract.issues)}`)
   const rows = training ?? buildV4ResearchTrainingRows(panel).rows
-  const models = publishedValues ? ['v3', PUBLISHED_V4_CANDIDATE]
+  const usePublished = publishedValues instanceof Map && publishedValues.size > 0
+  const models = usePublished ? ['v3', PUBLISHED_V4_CANDIDATE]
     : includeContinuation ? [...referenceModels, continuationCandidate.id] : referenceModels
   const evidence = []
   const replayMismatches = []
@@ -272,7 +273,7 @@ function scoreSafetyMargin (panel, training, { validateContract = true, diagnost
       cashWeight, weightStatus: weights.cash.status, weightObservations: weights.cash.observations,
       entryEvidence: { status: entryEvidence.status, reasons: entryEvidence.reasons, earningsBase, cashBase, earningsStatus: earningsEvidence.status, cashStatus: cashEvidence.status }, outcome })
     for (const model of models) {
-      if (model === PUBLISHED_V4_CANDIDATE) {
+      if (model === PUBLISHED_V4_CANDIDATE && usePublished) {
         const result = publishedValues.get(company.cik)
         if (!result && forecast?.status === 'ok') throw Error(`Missing published value replay for ${company.ticker}`)
         const outputStatus = result?.status === 'ok' ? 'ok' : 'refused'
@@ -308,7 +309,7 @@ function scoreSafetyMargin (panel, training, { validateContract = true, diagnost
       const fairValue = model === 'v3' ? base : model === 'v3NormalizedEarnings' ? kernelValue : values?.totalOperatingValue ?? null
       if (model !== 'v3' && (!finite(fairValue) || !(fairValue > 0))) refusalReasons.push('V4_RESEARCH_INPUT_MISSING')
       const outputStatus = refusalReasons.length ? 'refused' : 'ok'
-      const quoteComparable = publishedValues ? replayComparable : outputStatus === 'ok' && finite(price) && Number(price) > 0
+      const quoteComparable = usePublished ? replayComparable : outputStatus === 'ok' && finite(price) && Number(price) > 0
       const comparisonStatus = quoteComparable ? 'ok' : 'refused'
       const signalMargin = model === 'v3' && replayComparable ? ratio(fairValue - price, fairValue) : quoteComparable ? ratio(fairValue - price, fairValue) : null
       const signal = quoteComparable && finite(signalMargin) && signalMargin > 0
@@ -443,7 +444,7 @@ export function scoreV4FinalHoldout (panel, development, riskBudget, { published
   if (panel.companies.some((company) => previousIssuers.has(Number(company.cik)))) throw Error('Final holdout overlaps an earlier panel or case study')
   if (publishedOutcomes && !publishedValues) throw Error('Published outcomes require the exact published-value replay')
   const report = scoreSafetyMargin(panel, development, { finalHoldout: true, publishedValues, publishedOutcomes })
-  const candidate = publishedValues ? PUBLISHED_V4_CANDIDATE : 'symmetricBlend'
+  const candidate = report.securities.some((row) => row[PUBLISHED_V4_CANDIDATE]) ? PUBLISHED_V4_CANDIDATE : 'symmetricBlend'
   return { ...effectivenessWithCommonOpportunities(report, candidate), panelSha256: seal.panelSha256, securities: report.securities }
 }
 
@@ -518,7 +519,7 @@ export function scoreV4DiagnosticEffectiveness (panel, developmentTraining, { va
     || preregistration.models.evaluationCandidate !== 'symmetricBlend' || preregistration.statisticalPlan.bootstrapSeed !== 7795529) {
     throw Error('Diagnostic preregistration changed')
   }
-  if (createHash('sha256').update(bytes).digest('hex') !== '1cd968d2bfd4e0939681467bf9cd48d61adad469934796d49e4c07713409d96d') {
+  if (createHash('sha256').update(bytes).digest('hex') !== '7634bdf27c9e34a463dd6f4c2b8f945be058eac6d93d429e6802f790858c2a5e') {
     throw Error('Diagnostic preregistration hash changed')
   }
   if (!Array.isArray(developmentTraining) || !developmentTraining.length || developmentTraining.some((row) => row.split !== 'development')) {

@@ -61,7 +61,7 @@ export const V4_RESEARCH_PROTOCOL = Object.freeze({
       source: 'scripts/research/v4-final-holdout-panel-2016.json',
       universePath: 'scripts/research/v4-final-holdout-universe-2016.json',
       universeHash: '2337d3f314ee68fa1c96270ff41ceb90e114f7fc0574583353ba6278a8305d43',
-      panelSha256: '9428df5091b269fe2bd57ba0edc99c4e70435552ab0d40add9027718d2d822c3',
+      panelSha256: '76b033a9b84f5ad91fd83028b29f998f4bbb6b79637d526d0d21e1f5ba2f34ba',
       issuerCount: 36,
       observedAt: '2015-12-31',
       availableAt: '2016-02-29',

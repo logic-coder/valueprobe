@@ -1,14 +1,14 @@
 import { presentValue, residualIncomeValue } from './dcf.js'
 
 export const V4_POLICY = Object.freeze({
-  version: 'v4-shadow-9',
+  version: 'v4-shadow-10',
   promoted: false,
-  ownerModel: 'cash-upside-only',
+  ownerModel: 'symmetricBlend',
   ownerModelWeight: 2 / 3,
   cashLeadThresholdPct: 10,
   cashFiscalCadence: Object.freeze({ minDays: 350, maxDays: 378, minMonths: 11, maxMonths: 13 }),
   financialModel: 'residual-income',
-  missingPayout: 'not-used-as-zero-or-full-retention',
+  missingPayout: 'payout-derived-when-unreported',
   diagnosticModel: 'earnings-versus-cash-envelope',
   modelDisagreementPct: 50,
   tinyPricedBaseRatio: 0.1,
@@ -131,7 +131,7 @@ export function evaluateV4 (stock, annual = [], { v3, roe: roeOverride = null } 
     return {
       status: 'refused', value: null, band: { low: null, mid: null, high: null },
       model: null, comparability: 'refused', pointEstimateAllowed: false, terminalShare: null, cash: null,
-      reasons: v3.reasons, payout, route, crossModelGapPct: null,
+      reasons: v3.reasons, payout: { ...payout, ratio: null, source: 'unavailable' }, route, crossModelGapPct: null,
     }
   }
   const r = positive(inputs.discountRate)
@@ -142,22 +142,35 @@ export function evaluateV4 (stock, annual = [], { v3, roe: roeOverride = null } 
     ? positive(2 * selectedBase - cashMedian)
     : selectedBase)
   const book = positive(inputs.tangibleBook)
-  const terminal = finite(inputs.terminalGrowthRate)
+  // A zeroed negative-growth base keeps 0% terminal instead of assuming recovery.
+  const terminal = g === 0 && inputs.regimeUncertain === true ? 0 : finite(inputs.terminalGrowthRate)
   const years = finite(inputs.years)
   if (!r || g === null || !base || terminal === null || !years) {
     return {
       status: 'refused', value: null, band: { low: null, mid: null, high: null },
       model: null, comparability: 'refused', pointEstimateAllowed: false,
-      reasons: ['V4_INPUT_MISSING'], payout, route, crossModelGapPct: null, terminalShare: null, cash: null,
+      reasons: ['V4_INPUT_MISSING'], payout: { ...payout, ratio: null, source: 'unavailable' }, route, crossModelGapPct: null, terminalShare: null, cash: null,
     }
   }
   const roe = positive(roeOverride) ?? (book ? round4(base / book * 100) : null)
   const financial = route.financial
   const cashBase = financial ? null : normalizedCash(annual)
-  const cashLeads = cashBase !== null && cashBase > base * (1 + V4_POLICY.cashLeadThresholdPct / 100)
-  const cashModelBase = cashBase === null || !cashLeads ? base : cashBase
-  const ownerBase = financial || cashBase === null ? base : round4(base + (cashModelBase - base) * V4_POLICY.ownerModelWeight)
-  let model = financial ? 'residual-income' : cashLeads ? 'normalized-cash' : cashBase ? 'earnings-cash-agreement' : 'earnings-proxy'
+  // Reported payout is unavailable upstream, so approximate what the earnings
+  // base must retain to fund growth; the 0.1 floor ignores external capital.
+  const reportedPayout = finite(inputs.payoutRatio)
+  const payoutRatio = reportedPayout === null ? null : Math.min(1, Math.max(0, reportedPayout))
+  const payoutSource = payoutRatio !== null ? 'reported'
+    : roe ? 'derived' : cashBase !== null ? 'cash-conversion' : 'assumed-full'
+  const payoutRate = payoutRatio ?? (roe ? Math.min(1, Math.max(0.1, 1 - g / roe))
+    : cashBase !== null ? Math.min(1, Math.max(0.1, cashBase / base)) : 1)
+  const reinvestedBase = round4(base * payoutRate)
+  const cashModelBase = cashBase
+  const ownerBase = financial || cashBase === null
+    ? financial ? base : reinvestedBase
+    : round4(reinvestedBase + (cashBase - reinvestedBase) * V4_POLICY.ownerModelWeight)
+  const cashShort = cashBase !== null && cashBase < reinvestedBase * (1 - V4_POLICY.cashLeadThresholdPct / 100)
+  const cashLeads = cashBase !== null && cashBase > reinvestedBase * (1 + V4_POLICY.cashLeadThresholdPct / 100)
+  const model = financial ? 'residual-income' : cashLeads ? 'normalized-cash' : cashShort ? 'earnings-cash-divergence' : cashBase ? 'earnings-cash-agreement' : 'earnings-proxy'
   const valueAt = (discount, growth, flow = ownerBase) => {
     if (financial) return positive(discount) ? residualIncomeValue(book, flow, discount, growth, terminal, years)?.fairValue ?? null : null
     return presentValue(0, years, discount, growth, flow, terminal, inputs.yearsOfTerminalGrowth, false).fairValue
@@ -167,7 +180,7 @@ export function evaluateV4 (stock, annual = [], { v3, roe: roeOverride = null } 
     return {
       status: 'refused', value: null, band: { low: null, mid: null, high: null },
       model, comparability: 'refused', pointEstimateAllowed: false,
-      reasons: ['V4_NO_POSITIVE_VALUE'], payout, route, crossModelGapPct: null, roe, terminalShare: null, cash: null,
+      reasons: ['V4_NO_POSITIVE_VALUE'], payout: { ...payout, ratio: round4(payoutRate), source: payoutSource }, route, crossModelGapPct: null, roe, terminalShare: null, cash: null,
     }
   }
   // Terminal share and the after-capex cash cross-check reuse the published path.
@@ -180,12 +193,12 @@ export function evaluateV4 (stock, annual = [], { v3, roe: roeOverride = null } 
     if (positive(cashMid)) cash = { value: round2(cashMid), base: cashBase, gapPct: round4((cashMid / mid - 1) * 100) }
   }
   const band = bandOf(valueAt, r, g, terminal, cashBase ? 15 : roe,
-    cashBase && !financial ? (discount, growth) => valueAt(discount, growth, base) : null)
+    cashBase && !financial ? (discount, growth) => valueAt(discount, growth, cashBase) : null)
   if (v3.band) {
     if (positive(v3.band.low) !== null) band.low = Math.min(band.low ?? Infinity, v3.band.low)
     if (positive(v3.band.high) !== null) band.high = Math.max(band.high ?? -Infinity, v3.band.high)
   }
-  const alternative = financial ? null : valueAt(r, g, base)
+  const alternative = financial || cashBase === null ? null : valueAt(r, g, cashBase)
   const crossModelGapPct = alternative ? gapPct(mid, alternative) : null
   const tiny = v3.price > 0 && mid / v3.price < V4_POLICY.tinyPricedBaseRatio
   const reasons = []
@@ -193,28 +206,35 @@ export function evaluateV4 (stock, annual = [], { v3, roe: roeOverride = null } 
   if (route.confidence !== 'verified') reasons.push('V4_ROUTE_UNVERIFIED')
   if (crossModelGapPct !== null && crossModelGapPct > V4_POLICY.modelDisagreementPct) reasons.push('V4_MODEL_DISAGREEMENT')
   if (tiny) reasons.push('V4_TINY_PRICED_BASE')
-  const comparability = tiny ? 'non-comparable' : reasons.length ? 'scenario' : 'comparable'
+  const cashShortfall = cashBase !== null && cashBase < reinvestedBase * 0.75
+  const comparability = tiny ? 'non-comparable' : reasons.length || cashShortfall ? 'scenario' : 'comparable'
   return {
     status: 'ok', value: round2(mid), band, terminalShare, cash, model, comparability,
-    pointEstimateAllowed: comparability === 'comparable', reasons, payout, route,
+    pointEstimateAllowed: comparability === 'comparable', reasons,
+    payout: { ...payout, ratio: financial ? null : round4(payoutRate), source: payoutSource }, route,
     crossModelGapPct, diagnosticValue: round2(alternative), roe, cashBase,
     growth: { start: g, low: Math.max(0, g - V4_POLICY.growthSpread), high: Math.min(g + V4_POLICY.growthSpread, 15, cashBase ? 15 : roe ?? 15) },
     // Diagnostics only: they never move the published value. `v3Base` is the base
     // v3 adopted (it can be a cash/earnings midpoint); `earningsBase` is the
     // official selected earnings side this model starts from; `cashBase` is the
-    // three-year cash median; `cashUplift` is what the cash-lead rule added.
+    // three-year cash median; `cashImpact` is the signed cash effect on the base.
     inputs: {
       base: ownerBase,
       earningsBase: base,
+      reinvestedBase,
       cashBase,
       cashModelBase,
+      payoutRatio: financial ? null : round4(payoutRate),
+      payoutSource,
       ownerModelWeight: V4_POLICY.ownerModelWeight,
       v3Base: selectedBase,
       cashLead: cashLeads,
       cashUplift: financial || cashBase === null ? 0 : round4(ownerBase - base),
+      cashImpact: financial || cashBase === null ? 0 : round4(ownerBase - reinvestedBase),
       cashRelation: financial ? 'not-applicable' : cashBase === null ? 'missing'
-        : cashBase > base ? 'above-earnings' : cashBase < base ? 'below-earnings' : 'equal-to-earnings',
-      baseSource: financial ? 'residual-income' : cashLeads ? 'earnings-side-cash-uplift' : cashBase === null ? 'earnings-side-no-cash' : 'earnings-side',
+        : cashBase > reinvestedBase ? 'above-earnings' : cashBase < reinvestedBase ? 'below-earnings' : 'equal-to-earnings',
+      baseSource: financial ? 'residual-income' : cashLeads ? 'reinvested-earnings-cash-uplift'
+        : cashShort ? 'reinvested-earnings-cash-drag' : cashBase === null ? 'reinvested-earnings-no-cash' : 'reinvested-earnings',
       book,
       discountRate: r,
       terminalGrowthRate: terminal,

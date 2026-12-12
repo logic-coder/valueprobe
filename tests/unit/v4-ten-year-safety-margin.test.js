@@ -343,7 +343,7 @@ describe('ten-year cash safety-margin scoring', () => {
   })
 
   it('blocks the published variant when valuations still print but direct comparison coverage drops', () => {
-    const candidate = 'cash-upside-only'
+    const candidate = 'symmetricBlend'
     const report = {
       metrics: {
         v3: { primaryRate: 0.5, outputRate: 1, comparisonRate: 0.9, missedOpportunityRate: 0 },
@@ -383,7 +383,7 @@ describe('ten-year cash safety-margin scoring', () => {
     expect(identities.identities).toHaveLength(36)
     expect([...selected].filter((cik) => prior.has(cik) || finalHoldout.has(cik))).toEqual([])
     expect(selection.excludedIdentityIncoherent.map((row) => row.ticker)).toEqual(['GPN', 'ADS', 'HRS', 'XRX'])
-    expect(read('scripts/research/v4-research-risk-budget.json').finalHoldout).toMatchObject({ sealed: true, panelSha256: '9428df5091b269fe2bd57ba0edc99c4e70435552ab0d40add9027718d2d822c3' })
+    expect(read('scripts/research/v4-research-risk-budget.json').finalHoldout).toMatchObject({ sealed: true, panelSha256: '76b033a9b84f5ad91fd83028b29f998f4bbb6b79637d526d0d21e1f5ba2f34ba' })
   })
 
   it('preserves audited diagnostic delistings and split effective dates', () => {

@@ -92,7 +92,7 @@ test('preserves the published estimate when individual sources fail', async ({ p
   page.apiMock.fail = true
   await page.goto('/#/watchlist')
   await page.reload() // the init script only runs in a fresh document
-  await expect(page.locator('.wl__table tbody tr')).toContainText('150.47')
+  await expect(page.locator('.wl__table tbody tr')).toContainText('135.18')
   await expect(page.locator('.wl__failed')).toHaveCount(0)
 })
 
