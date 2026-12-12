@@ -474,7 +474,7 @@ describe('the committed artifact is what the policy produces', () => {
     expect(entry('NASDAQ:INTC').warnings).not.toContain('THROUGH_CYCLE_BASE')
     expect(entry('NYSE:GPC')).toMatchObject({ status: 'ok' })
     expect(entry('NYSE:GPC').value).not.toBe(1.13)
-    expect(entry('NYSE:GPC').value).toBe(44.51)
+    expect(entry('NYSE:GPC').value).toBe(45.65)
     expect(entry('NYSE:GPC').warnings).toContain(WARNING.REGIME_UNCERTAIN)
     expect(entry('NYSE:GPC').warnings).not.toContain(WARNING.THROUGH_CYCLE_BASE)
     expect(entry('NYSE:GPC')).toMatchObject({
@@ -487,6 +487,7 @@ describe('the committed artifact is what the policy produces', () => {
     })
     expect(entry('NASDAQ:AAPL').inputs.baseKind).toBe('earnings-cash-agreement')
     expect(entry('NYSE:GPC').inputs.baseKind).toBe('earnings-cash-agreement')
+    expect(entry('NYSE:GPC').inputs.payoutSource).toBe('assumed-full')
     expect(entry('SHSE:601398').inputs.baseKind).toBe('normalized')
     expect(entry('SHSE:601398').value).toBe(10.68)
     expect(entry('NASDAQ:FISV')).toMatchObject({ status: 'ok', value: 149.33 })

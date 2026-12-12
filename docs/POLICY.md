@@ -13,7 +13,7 @@ v4 已按所有者批准的例外在 2026-12-07 上线为默认口径，仍属�
 | 参数 | 现行值（官方 v4） | 代码常量 |
 | --- | --- | --- |
 | 内层盈利基线 | `repeatable-earnings`：官方观察使用原始年度每股收益，不构造调整后每股收益。含重大非经营项目或质量未知的年份只按 0.25 降权，且不得用于确认台阶。默认用最多五年完整财年近因加权。最近两年都必须是干净年份并确认持续盈利台阶时，改用最近三年加权（`PERSISTENT_STEP_BASE`）。跨周期均值只作为研究诊断，不再作为正式基数，新工件也不再发出 `THROUGH_CYCLE_BASE`。美股年份只有明确的正面搜索证据（`quality_facts_searched === true`，或白名单字段存在）才能把 N 记为 0 并判为干净；标记缺失、null 或显式未搜索均为未知。非美股未搜白名单质量口径（C）是按上市地给出的显式例外（NYSE、NASDAQ、AMEX、NYSEARCA、BATS 视为美股；缺上市地不享受例外），缺标记或未搜仍可 N=0 并判干净、可确认台阶。没有干净正年份、但最新年度只是质量未知且同一财年、日期明确的现金为正时，非金融企业取该年每股收益与现金中位数的较低者（`BASE_CASH_CONFIRMED`），不再向上取中点；上一年度或日期缺失的现金不得用来清除质量拒绝。已确认非经营或金融机构仍拒绝。近十二个月盈利只展示，不作为正式基数。维护性资本开支按折旧摊销计（M≈D） | `POLICY_V1.basis` / `revision.earningsBase` |
-| 一般公司公开值 | v4 先按留存率扣留维持增速所需的盈利，再与现金对称混合。留存率优先取报告派息；上游普遍没有每股股息，改用 `1 − 增速/ROE`（下限 0.1）；ROE 也不可用时改用现金/盈利比；都没有时按全额保留。现金只认最近三个连续财年、都为正、最新期末与 EPS 期末一致且间隔合规的每股自由现金流中位数。现金高于留存盈利 10% 时基数为 `留存盈利 + (现金 − 留存盈利) × 2/3`；低于 10% 时同式下调；相差在 10% 以内或没有现金时保持留存盈利。金融机构只用留存后的盈利基数。`baseKind` 按方向取 `normalized-cash` / `earnings-cash-agreement` / `earnings-cash-divergence` | `POLICY_V4.revision.ownerModel` / `ownerModelWeight` / `payout` / `cashLeadThresholdPct` / `cashFiscalCadence` |
+| 一般公司公开值 | v4 先按留存率扣留维持增速所需的盈利，再与现金对称混合。留存率优先取报告派息；上游普遍没有每股股息，改用 `1 − 增速/ROE`（下限 0.1）；ROE 也不可用时改用现金/盈利比；都没有时按全额保留。现金只认最近三个连续财年、都为正、最新期末与 EPS 期末一致且间隔合规的每股自由现金流中位数。现金高于留存盈利 10% 时基数为 `留存盈利 + (现金 − 留存盈利) × 2/3`；低于 10% 时同式下调；相差在 10% 以内或没有现金时保持留存盈利。金融机构跳过留存、直接用盈利基数。`baseKind` 按方向取 `normalized-cash` / `earnings-cash-agreement` / `earnings-cash-divergence` | `POLICY_V4.revision.ownerModel` / `ownerModelWeight` / `payout` / `cashLeadThresholdPct` / `cashFiscalCadence` |
 | 一般公司折现模型 | `owner`：两期折现（`presentValue`），参数与内层基线相同 | `POLICY_V1.model.nonFinancial` |
 | 金融机构模型 | `residual`：剩余收益（`residualIncomeValue`）。美联储 2026 年压力测试名单中的已核实上市主体须同时满足证券代码、SEC 申报主体 CIK 和证据生效日期 | `POLICY_V1.model.financialInstitution` / `POLICY_V4.revision.financialRouteEvidence` |
 | 第一阶段年数 | `DCF_DEFAULTS.years` = 10 | `POLICY_V1.horizon.years` |
@@ -207,11 +207,11 @@ CI（`.github/workflows/pages.yml`）与本地 `npm run verify` 跑同一链；�
 
 以下数字随 `npm run refresh` 变化，**以 `public/data/intrinsic/v4.json` 为准**：
 
-- v4 工件 `generatedAt` 2026-12-12，政策哈希 `71d875af62450a20d64026e3f748d4903417116e5aca96a4eead4e85ddf1053f`，文件 SHA-256 `31d008ad089c4a8934170988a9c854489b63580b117aac3e8c4914fdfce188e8`。本批用现有 1119 条快照离线重算，`publish.status` 为 `rebuilt`、`mode=intrinsic`、`scope=all`，沿用上游核验时间 `upstreamCheckedAt` 2026-11-28T00:31:09.502Z。
+- v4 工件 `generatedAt` 2026-12-12，政策哈希 `71d875af62450a20d64026e3f748d4903417116e5aca96a4eead4e85ddf1053f`，文件 SHA-256 `30619b3c64aa7aae38d7442791dc2f2397320f412655a7639872175902064878`。本批用现有 1119 条快照离线重算，`publish.status` 为 `rebuilt`、`mode=intrinsic`、`scope=all`，沿用上游核验时间 `upstreamCheckedAt` 2026-11-28T00:31:09.502Z。
 - 利率沿用 2026-11-25 快照：CNY 1.5914、USD 4.85、HKD 4.85（美元代理），`rates.asOf` 2026-11-26。官方折现率仍是人民币 10%、美元与港币 11%。当前已提交快照没有经核验的 `reporting_currency`，读时派生；这是数据缺口，不是为 A/H 写特例。
 - 声明、快照与估值条目各 1119 条，907 条有值、212 条拒绝。与 v3 相比，Capital One 恢复出值，First Citizens 暂缓出值。拒绝原因含 `NO_GROWTH` 127、`NON_POSITIVE_EPS` 76、`NO_EPS` 54、`CASH_UNRECONCILED` 45、`UNSTABLE_BASE_REGIME` 13、`BASE_QUALITY_INSUFFICIENT` 14、`UNIT_UNRECONCILED` 7、`INDUSTRY_MODEL_PENDING` 3。同一证券可能有多个原因。
-- 可比性为 `comparable` 582、`scenario` 269、`non-comparable` 56。325 条有值记录标为情景值或不可点估，对比页最佳值只从 `comparable` 里选。警告可以重叠，`CASH_UNAVAILABLE` 254、`ROUTE_UNVERIFIED` 45、`MODEL_DISAGREEMENT` 1、`TINY_PRICED_BASE` 56、`PAYOUT_DERIVED` 870。现金核对有值 569 条，差距绝对值 ≥25% 的 `CASH_DIVERGENCE` 184 条。
-- 公开基数含 `normalized-cash` 391、`earnings-cash-agreement` 128、`normalized` 272、`persistent-step` 51、`earnings-cash-divergence` 50、`median-fallback` 11、`earnings-side` 3、`short-history` 1。模型分布为 `owner` 1020、`residual` 99。
+- 可比性为 `comparable` 579、`scenario` 272、`non-comparable` 56。328 条有值记录标为情景值或不可点估，对比页最佳值只从 `comparable` 里选。警告可以重叠，`CASH_UNAVAILABLE` 254、`ROUTE_UNVERIFIED` 45、`MODEL_DISAGREEMENT` 1、`TINY_PRICED_BASE` 56、`PAYOUT_DERIVED` 534。现金核对有值 569 条，差距绝对值 ≥25% 的 `CASH_DIVERGENCE` 185 条。
+- 公开基数含 `normalized-cash` 391、`earnings-cash-agreement` 123、`normalized` 272、`persistent-step` 51、`earnings-cash-divergence` 55、`median-fallback` 11、`earnings-side` 3、`short-history` 1。模型分布为 `owner` 1020、`residual` 99。
 - 工件内 907 条同时有报价与安全边际，负值有 384 条。v3 有 467 条同时具备两者，负值有 353 条。
 - 其他警告以工件的 `coverage.warnings` 为准。目前 `STALE_PRICE` 1119、`STALE_DATA` 261、`SHARE_BASIS_UNVERIFIED` 595、`CASH_PERIOD_LAG` 753，`CASH_MIDPOINT` 130 条来自内层 v3 路径。
 - 币种覆盖仍是报价侧：CNY 50、USD 1018、HKD 51。REIT/炼化的 O、WELL、PSX 仍为 `INDUSTRY_MODEL_PENDING` + `MODEL_CAVEAT`，仅试算。
@@ -219,7 +219,7 @@ CI（`.github/workflows/pages.yml`）与本地 `npm run verify` 跑同一链；�
 
 ## 8. 默认估值的适用边界与升版验证
 
-v4 是实验发布层，不是已验证的新估值理论。独立复核（`eval/V4_REPLACEMENT_REVIEW_20261128.md`）给出的替换准备度为 2.1/5：完整替换 v3 为 NO-GO，只能作为本地预览或影子口径继续验证。已满足的是工件重建、数据校验、回滚退回 v3、可比性分级披露和冻结回放；未满足的是完整浏览器链路、独立价格/现金目标检验、达到预定样本量的安全边际检验，以及 325 条情景值在生产链路里被当作点值的历史习惯。满足条件和证据缺口以该复核为准。
+v4 是实验发布层，不是已验证的新估值理论。独立复核（`eval/V4_REPLACEMENT_REVIEW_20261128.md`）给出的替换准备度为 2.1/5：完整替换 v3 为 NO-GO，只能作为本地预览或影子口径继续验证。已满足的是工件重建、数据校验、回滚退回 v3、可比性分级披露和冻结回放；未满足的是完整浏览器链路、独立价格/现金目标检验、达到预定样本量的安全边际检验，以及 328 条情景值在生产链路里被当作点值的历史习惯。满足条件和证据缺口以该复核为准。
 
 个股页、自选与对比共用每家公司在同一时点的一个默认公允价值。适用路径由系统按企业经济特征与数据质量确定。方法页提供[历史研究数据](../public/research)。
 

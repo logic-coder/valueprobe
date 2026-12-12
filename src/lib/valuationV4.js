@@ -159,11 +159,13 @@ export function evaluateV4 (stock, annual = [], { v3, roe: roeOverride = null } 
   // base must retain to fund growth; the 0.1 floor ignores external capital.
   const reportedPayout = finite(inputs.payoutRatio)
   const payoutRatio = reportedPayout === null ? null : Math.min(1, Math.max(0, reportedPayout))
-  const payoutSource = payoutRatio !== null ? 'reported'
-    : roe ? 'derived' : cashBase !== null ? 'cash-conversion' : 'assumed-full'
-  const payoutRate = payoutRatio ?? (roe ? Math.min(1, Math.max(0.1, 1 - g / roe))
+  // With no growth there is nothing to fund, so every earning can be paid out;
+  // only financials skip retention entirely.
+  const payoutSource = financial ? 'not-applicable' : payoutRatio !== null ? 'reported'
+    : g === 0 ? 'assumed-full' : roe ? 'derived' : cashBase !== null ? 'cash-conversion' : 'assumed-full'
+  const payoutRate = financial ? 1 : payoutRatio ?? (g === 0 ? 1 : roe ? Math.min(1, Math.max(0.1, 1 - g / roe))
     : cashBase !== null ? Math.min(1, Math.max(0.1, cashBase / base)) : 1)
-  const reinvestedBase = round4(base * payoutRate)
+  const reinvestedBase = financial ? base : round4(base * payoutRate)
   const cashModelBase = cashBase
   const ownerBase = financial || cashBase === null
     ? financial ? base : reinvestedBase

@@ -39,6 +39,7 @@ describe('v4 shadow valuation', () => {
     expect(row.value).toBe(residualIncomeValue(20, 2, 10, 8, 2, 10).fairValue)
     expect(row.model).toBe('residual-income')
     expect(row.cashBase).toBeNull()
+    expect(row.inputs).toMatchObject({ payoutSource: 'not-applicable', reinvestedBase: 2 })
   })
 
   it('uses cash when it materially leads earnings and otherwise preserves earnings', () => {
@@ -107,6 +108,20 @@ describe('v4 shadow valuation', () => {
     const annual = cashAnnual.map((row, index) => ({ ...row, date: dates[index] }))
     const row = evaluateV4({ financial_institution: false, classification_basis: 'industry' }, annual, { v3 })
     expect(row.cashBase).toBe(expected)
+  })
+
+  it('pays out all earnings at zero growth instead of retaining against a cash ratio', () => {
+    const stock = { financial_institution: false, classification_basis: 'industry' }
+    const zero = { ...v3, inputs: { ...v3.inputs, tangibleBook: null, growth: 0 } }
+    const short = evaluateV4(stock, cashAnnual.map(row => ({ ...row, free_cash_flow_per_share: 0.2 })), { v3: zero })
+    // No roe is available, but a flat business does not need to retain the 90%
+    // that the cash-conversion fallback would otherwise imply.
+    expect(short.payout).toMatchObject({ ratio: 1, source: 'assumed-full' })
+    expect(short.inputs).toMatchObject({ reinvestedBase: 2, payoutSource: 'assumed-full' })
+    expect(short.model).toBe('earnings-cash-divergence')
+    expect(short.value).toBe(presentValue(0, 10, 10, 0, 0.8, 2, 5, false).fairValue)
+    const growing = evaluateV4(stock, cashAnnual.map(row => ({ ...row, free_cash_flow_per_share: 0.2 })), { v3: { ...zero, inputs: { ...zero.inputs, growth: 8 } } })
+    expect(growing.inputs).toMatchObject({ reinvestedBase: 0.2, payoutSource: 'cash-conversion' })
   })
 
   it('labels an earnings fallback as a scenario when cash evidence is incomplete', () => {

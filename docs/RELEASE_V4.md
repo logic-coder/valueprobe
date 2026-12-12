@@ -60,13 +60,13 @@ v4 沿用 v3 的冻结对照，对非金融路径先按留存率扣减，再与�
 
 ## 覆盖与分布
 
-1119 条快照中 **907 条有值 / 212 条拒绝**。补证后 Capital One 恢复出值，First Citizens 因可持续盈利的证据不足暂缓出值。有值中 `comparable` 582 条、`scenario` 269 条、`non-comparable` 56 条，325 条无法作为点估计使用。按期末间隔校验后，9 条恢复现金核对，1 条因期末只相隔三个月移除。金融机构补证后可比覆盖进一步增加。
+1119 条快照中 **907 条有值 / 212 条拒绝**。补证后 Capital One 恢复出值，First Citizens 因可持续盈利的证据不足暂缓出值。有值中 `comparable` 579 条、`scenario` 272 条、`non-comparable` 56 条，328 条无法作为点估计使用。按期末间隔校验后，9 条恢复现金核对，1 条因期末只相隔三个月移除。金融机构补证后可比覆盖进一步增加。
 
 | 项 | 数量 / 分布 |
 | --- | --- |
 | 基数模型 | owner 1020、residual 99 |
-| 基数类型 | normalized-cash 391、earnings-cash-agreement 128、normalized 272、persistent-step 51、earnings-cash-divergence 50、median-fallback 11、earnings-side 3、short-history 1 |
-| 留存率推断 | PAYOUT_DERIVED 870 |
+| 基数类型 | normalized-cash 391、earnings-cash-agreement 123、normalized 272、persistent-step 51、earnings-cash-divergence 55、median-fallback 11、earnings-side 3、short-history 1 |
+| 留存率推断 | PAYOUT_DERIVED 534 |
 | 现金不可用/交叉核对有值 | CASH_UNAVAILABLE 254、569 |
 | 双模型分歧 | MODEL_DISAGREEMENT 1 |
 | 路由/价基披露 | ROUTE_UNVERIFIED 45、TINY_PRICED_BASE 56 |
@@ -99,9 +99,9 @@ v4 沿用 v3 的冻结对照，对非金融路径先按留存率扣减，再与�
 | --- | --- |
 | `POLICY_VERSION` | `v4` |
 | 政策哈希 | `71d875af62450a20d64026e3f748d4903417116e5aca96a4eead4e85ddf1053f` |
-| 工件 SHA-256 | `31d008ad089c4a8934170988a9c854489b63580b117aac3e8c4914fdfce188e8` |
+| 工件 SHA-256 | `30619b3c64aa7aae38d7442791dc2f2397320f412655a7639872175902064878` |
 | 工件生成日 | 2026-12-12 |
-| 发布批次 | `8d80342b8c3279f5b7f2834a525521d4d8bee91cf908952510fef25c235d263c` |
+| 发布批次 | `fa061efb5b689e3540f73d4e1d90116b75b58855c641d220e8d41f2311cf9800` |
 | v3 工件 | 未改动，SHA-256 `4d623094fe78d15c8b88e58279cb373729dd6bf1f9b68eeefd416fd5d9e75ea0` |
 
 `npm run verify:data` 覆盖政策哈希、工件可重复重建、发布状态与批次、独立重算 601398 / AAPL / TSM、跨上市差距和代码字典，本轮全部通过。当前只有一条允许警告：本地重建无法证明上游核验时间，因此发布状态保留 `rebuilt` 与继承时间。
@@ -127,7 +127,7 @@ v4 沿用 v3 的冻结对照，对非金融路径先按留存率扣减，再与�
 
 ## 已知缺口（发布前必须保留在明面上）
 
-1. 325 条有值记录不可点估，其中 56 条连情景都不算；头条仍会被截图传播，需要标签和文案持续存在。
+1. 328 条有值记录不可点估，其中 56 条连情景都不算；头条仍会被截图传播，需要标签和文案持续存在。
 2. 十年安全边际证据不足。更大的同期样本需要对实际发布规则统一复核直接比价覆盖、正信号误判、漏机会和行业差异。
 3. 现金混合依赖三连正现金流，现金缺失公司只走留存盈利；留存率用增速与 ROE 的差额推算而非报告派息，增速接近或高于 ROE 时 0.1 下限会高估留存。
 4. 折现率、终值增速和增速路径基本沿用 v3，没有做风险溢价或衰减校准；只有起点增速已归零且制度不确定时把终值也留在 0%，v4 不解决“方法为什么这样折现”。
