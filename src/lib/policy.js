@@ -130,6 +130,7 @@ export const POLICY_V4 = deepFreeze({
     terminalGrowthByReportingCurrency: V4_POLICY.terminalGrowthByReportingCurrency,
     earningsTrend: 'half-move-when-trend-and-five-year-agree',
     excessRoeDuration: 'ten-years-plus-up-to-five-with-consecutive-evidence',
+    reinvestmentQuality: 'retention-sized-by-incremental-return-below-cost',
     financialRouteEvidence: FED_BANK_ROUTE_EVIDENCE,
     comparability: 'comparable/scenario/non-comparable',
     terminalShareDisclosed: true,
@@ -151,7 +152,7 @@ export const POLICY_V4 = deepFreeze({
 })
 
 // sha256(JSON.stringify(POLICY_V4)); pinned by tests and verify-data.
-export const POLICY_V4_HASH = 'e5400d243c7328b0975175d73ece765bb072c161b7df821486e26ccc3f761068'
+export const POLICY_V4_HASH = 'aa7cde546e990d6440dfde4a297822bbc997794c40d5e135cf88a2650e4a89be'
 
 const num = (value) => {
   if (value === null || value === undefined || value === '') return null
@@ -593,7 +594,8 @@ export function policyValue (stock, { rates = null, rate, generatedAt = null } =
  * pin it). evaluateV4() first retains only the earnings the growth needs funded,
  * then blends after-capex cash symmetrically around that retained base, and marks
  * how comparable the point estimate is. It also applies the earnings trend, the
- * reporting-currency discount and terminal, and the financial ROE-fade evidence.
+ * reporting-currency discount and terminal, the incremental-return retention and
+ * the financial ROE-fade evidence.
  * Refusals keep the v3 reasons.
  */
 export function publishedValue (stock, annual = [], { rates = null, rate, generatedAt = null } = {}) {
@@ -608,6 +610,7 @@ export function publishedValue (stock, annual = [], { rates = null, rate, genera
     else if (code === 'V4_TINY_PRICED_BASE') warnings.push(WARNING.TINY_PRICED_BASE)
     else if (code === 'V4_BASE_TREND_ADJUSTED') warnings.push(WARNING.BASE_TREND_ADJUSTED)
     else if (code === 'V4_EXCESS_ROE_EXTENDED') warnings.push(WARNING.EXCESS_ROE_EXTENDED)
+    else if (code === 'V4_REINVESTMENT_QUALITY') warnings.push(WARNING.REINVESTMENT_QUALITY)
   }
   if (v4.payout?.source === 'derived' || v4.payout?.source === 'cash-conversion') warnings.push(WARNING.PAYOUT_DERIVED)
   if (v4.status !== 'ok') {
@@ -659,6 +662,8 @@ export function publishedValue (stock, annual = [], { rates = null, rate, genera
   inputs.baseTrend = v4.inputs.baseTrend
   inputs.excessRoeYears = v4.inputs.excessRoeYears
   inputs.residualFadeYears = v4.inputs.residualFadeYears
+  inputs.marginalRoe = v4.inputs.marginalRoe
+  inputs.fundingRoe = v4.inputs.fundingRoe
   inputs.comparability = v4.comparability
   inputs.pointEstimateAllowed = v4.pointEstimateAllowed
   inputs.crossModelGapPct = v4.crossModelGapPct

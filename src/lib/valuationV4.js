@@ -2,7 +2,7 @@ import { presentValue, residualIncomeValue } from './dcf.js'
 import { rateForCurrency } from './riskFree.js'
 
 export const V4_POLICY = Object.freeze({
-  version: 'v4-shadow-11',
+  version: 'v4-shadow-12',
   promoted: false,
   ownerModel: 'symmetricBlend',
   ownerModelWeight: 2 / 3,
@@ -23,6 +23,8 @@ export const V4_POLICY = Object.freeze({
   terminalGrowthByReportingCurrency: Object.freeze({ CNY: 3, USD: 4, HKD: 4 }),
   excessRoeMaxYears: 10,
   excessRoeMaxExtension: 5,
+  // New capital only funds growth when it earns the required return. Retention is
+  // sized by the incremental return once it drops below the cost of equity.
 })
 
 const finite = (value) => {
@@ -199,6 +201,25 @@ function excessRoeYears (annual, r) {
   return count
 }
 
+// Earnings added per share over the capital added per share across the last up
+// to five fiscal intervals. A level ROE can be high on legacy assets while the
+// next retained dollar earns much less; only the incremental return funds growth.
+// Book must actually grow, and a non-positive or absurd increment is ignored.
+function incrementalReturnOnEquity (annual) {
+  const rows = (Array.isArray(annual) ? annual : [])
+    .filter((row) => row?.date && positive(row.book_value_per_share) !== null && finite(row.eps_without_nri) !== null)
+    .sort((left, right) => String(left.date).localeCompare(String(right.date)))
+    .slice(-6)
+  if (rows.length < 4) return null
+  const first = rows[0]
+  const last = rows.at(-1)
+  const addedBook = last.book_value_per_share - first.book_value_per_share
+  const addedEps = last.eps_without_nri - first.eps_without_nri
+  if (!(addedBook > 0) || addedBook < first.book_value_per_share * 0.05 || !(addedEps > 0)) return null
+  const value = round4(addedEps / addedBook * 100)
+  return value >= 2 && value <= 100 ? value : null
+}
+
 // Exact local yield plus the equity premium; the v3 ceil turned a 4.99% yield
 // into 11% and a 5.01% one into 12% for no economic reason.
 function v4DiscountRate (stock, inputs, rates) {
@@ -246,6 +267,12 @@ export function evaluateV4 (stock, annual = [], { v3, roe: roeOverride = null, r
   }
   const roe = positive(roeOverride) ?? (book ? round4(base / book * 100) : null)
   const financial = route.financial
+  // Retention is sized by what new capital earns, not by the stocked return on
+  // old capital. The increment only governs once it is below the cost of equity;
+  // above cost the level ROE keeps the estimate, because buybacks distort book.
+  const marginalRoe = financial ? null : incrementalReturnOnEquity(annual)
+  const qualityCut = marginalRoe !== null && marginalRoe < r
+  const fundingRoe = qualityCut ? marginalRoe : roe
   // Only financials fade ROE, and only consecutive earnings above the cost of
   // equity buy extra time; a bank below its cost of equity keeps the ten-year default.
   const excessYears = financial && r ? excessRoeYears(annual, r) : 0
@@ -258,8 +285,8 @@ export function evaluateV4 (stock, annual = [], { v3, roe: roeOverride = null, r
   // With no growth there is nothing to fund, so every earning can be paid out;
   // only financials skip retention entirely.
   const payoutSource = financial ? 'not-applicable' : payoutRatio !== null ? 'reported'
-    : g === 0 ? 'assumed-full' : roe ? 'derived' : cashBase !== null ? 'cash-conversion' : 'assumed-full'
-  const payoutRate = financial ? 1 : payoutRatio ?? (g === 0 ? 1 : roe ? Math.min(1, Math.max(0.1, 1 - g / roe))
+    : g === 0 ? 'assumed-full' : fundingRoe ? 'derived' : cashBase !== null ? 'cash-conversion' : 'assumed-full'
+  const payoutRate = financial ? 1 : payoutRatio ?? (g === 0 ? 1 : fundingRoe ? Math.min(1, Math.max(0.1, 1 - g / fundingRoe))
     : cashBase !== null ? Math.min(1, Math.max(0.1, cashBase / base)) : 1)
   const reinvestedBase = financial ? base : round4(base * payoutRate)
   const cashModelBase = cashBase
@@ -306,10 +333,11 @@ export function evaluateV4 (stock, annual = [], { v3, roe: roeOverride = null, r
   if (tiny) reasons.push('V4_TINY_PRICED_BASE')
   if (trend.trend) reasons.push('V4_BASE_TREND_ADJUSTED')
   if (excessYears) reasons.push('V4_EXCESS_ROE_EXTENDED')
+  if (qualityCut) reasons.push('V4_REINVESTMENT_QUALITY')
   const cashShortfall = cashBase !== null && cashBase < reinvestedBase * 0.75
   // Trend and excess-ROE reasons are estimated adjustments with their own
   // evidence, not missing or conflicting inputs, so they keep a point estimate.
-  const uncertain = reasons.some((reason) => reason !== 'V4_BASE_TREND_ADJUSTED' && reason !== 'V4_EXCESS_ROE_EXTENDED')
+  const uncertain = reasons.some((reason) => reason !== 'V4_BASE_TREND_ADJUSTED' && reason !== 'V4_EXCESS_ROE_EXTENDED' && reason !== 'V4_REINVESTMENT_QUALITY')
   const comparability = tiny ? 'non-comparable' : uncertain || cashShortfall ? 'scenario' : 'comparable'
   return {
     status: 'ok', value: round2(mid), band, terminalShare, cash, model, comparability,
@@ -328,6 +356,8 @@ export function evaluateV4 (stock, annual = [], { v3, roe: roeOverride = null, r
       baseTrend: trend.trend,
       excessRoeYears: financial ? excessYears : null,
       residualFadeYears: financial ? fadeYears : null,
+      marginalRoe,
+      fundingRoe,
       reinvestedBase,
       cashBase,
       cashModelBase,

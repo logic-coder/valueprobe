@@ -23,6 +23,9 @@ export const REASON = Object.freeze({
   // cash-upside path cannot form a positive value.
   V4_INPUT_MISSING: 'V4_INPUT_MISSING',
   V4_NO_POSITIVE_VALUE: 'V4_NO_POSITIVE_VALUE',
+  // v4: incremental return on new capital trails the stocked ROE, so retention
+  // was sized by the increment.
+  V4_REINVESTMENT_QUALITY: 'V4_REINVESTMENT_QUALITY',
 })
 
 export const WARNING = Object.freeze({
@@ -102,6 +105,8 @@ export const WARNING = Object.freeze({
   BASE_TREND_ADJUSTED: 'BASE_TREND_ADJUSTED',
   // v4: consecutive earnings above the cost of equity bought extra ROE-fade years.
   EXCESS_ROE_EXTENDED: 'EXCESS_ROE_EXTENDED',
+  // v4: the retained base uses the incremental return, not the level ROE.
+  REINVESTMENT_QUALITY: 'REINVESTMENT_QUALITY',
 })
 
 /** Canonical order for the artifact, so diffs stay readable. */

@@ -20,7 +20,7 @@ describe('v4 shadow valuation', () => {
   it('keeps the v4 release selector and exploratory policy distinct', () => {
     const scripts = JSON.parse(readFileSync('package.json', 'utf8')).scripts
     expect(POLICY_VERSION).toBe('v4')
-    expect(V4_POLICY.version).toBe('v4-shadow-11')
+    expect(V4_POLICY.version).toBe('v4-shadow-12')
     expect(V4_POLICY.promoted).toBe(false)
     expect(scripts['research:check']).toContain('research:v4:research:check')
     expect(scripts['research:v4:research:check']).toContain('build-v4-research-panel.mjs --check')
@@ -162,6 +162,27 @@ describe('v4 shadow valuation', () => {
     expect(short.value).toBe(presentValue(0, 10, 10, 0, 0.8, 2, 5, false).fairValue)
     const growing = evaluateV4(stock, cashAnnual.map(row => ({ ...row, free_cash_flow_per_share: 0.2 })), { v3: { ...zero, inputs: { ...zero.inputs, growth: 8 } } })
     expect(growing.inputs).toMatchObject({ reinvestedBase: 0.2, payoutSource: 'cash-conversion' })
+  })
+
+  it('sizes retention by the incremental return once it falls below the cost', () => {
+    const stock = { financial_institution: false, classification_basis: 'industry' }
+    // Level ROE is 10% (base 2 over book 20), but the added cents per added book
+    // dollar are about 4%: growth needs far more retention than the level claims.
+    const annual = [20, 21, 22, 23, 24, 25].map((book, index) => ({
+      date: `${2013 + index}-12-31`, book_value_per_share: book, eps_without_nri: 1.9 + index * 0.04,
+    }))
+    const cut = evaluateV4(stock, annual, { v3 })
+    expect(cut.reasons).toContain('V4_REINVESTMENT_QUALITY')
+    expect(cut.inputs).toMatchObject({ marginalRoe: 4, fundingRoe: 4 })
+    expect(cut.payout).toMatchObject({ ratio: 0.1, source: 'derived' })
+    expect(cut.inputs).toMatchObject({ reinvestedBase: 0.2 })
+    expect(cut.value).toBe(presentValue(0, 10, 10, 8, 0.2, 2, 5, false).fairValue)
+    // An increment above the cost of equity keeps the level ROE.
+    const strong = annual.map((row, index) => ({ ...row, eps_without_nri: 1.9 + index * 0.13 }))
+    const kept = evaluateV4(stock, strong, { v3 })
+    expect(kept.reasons).not.toContain('V4_REINVESTMENT_QUALITY')
+    expect(kept.inputs.fundingRoe).toBe(10)
+    expect(kept.inputs.reinvestedBase).toBe(0.4)
   })
 
   it('labels an earnings fallback as a scenario when cash evidence is incomplete', () => {

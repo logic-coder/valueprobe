@@ -602,18 +602,19 @@ v2 改变模型路由、残差区间和终值边界，不能沿用 v1 标识覆�
 
 ### D65 v4 实验发布层：留存与对称现金、可比性分级与点估限制（main，已按所有者例外上线）
 
-2026-12-05。v3 把发布值压在一个基数上，TTM EPS 尖峰、单条盈利路径和“任何有值数字都能当点值”的缺口仍在。v4 不改 v3 的折现公式，只在其上叠一层留存扣减、现金对称混合、双模型区间和证据分级；2026-12-12 按独立审计补上留存成本、下行现金和零增速不自动恢复。`POLICY_VALUE` 的实现和哈希都冻结为内层基线，v4 拒绝集合与 v3 完全相同，避免口径升级顺手复活旧拒绝。独立复核结论是完整替换 NO-GO、准备度 2.1/5；2026-12-07 按所有者批准的单提交例外上线，后续晋级仍需补齐验证。
+2026-12-05。v3 把发布值压在一个基数上，TTM EPS 尖峰、单条盈利路径和“任何有值数字都能当点值”的缺口仍在。v4 不改 v3 的折现公式，只在其上叠一层留存扣减、现金对称混合、双模型区间和证据分级；2026-12-12 按独立审计补上留存成本、下行现金和零增速不自动恢复，并加入增量回报、趋势、久期与币种终值。`POLICY_VALUE` 的实现和哈希都冻结为内层基线，v4 拒绝集合与 v3 完全相同，避免口径升级顺手复活旧拒绝。独立复核结论是完整替换 NO-GO、准备度 2.1/5；2026-12-07 按所有者批准的单提交例外上线，后续晋级仍需补齐验证。
 
 - 留存：仅非金融有值；留存率优先取报告派息，没有时用 `clamp(1 − 增速/ROE, 0.1, 1)`，缺 ROE 时用 `clamp(现金/盈利, 0.1, 1)`，都没有按 1。留存盈利 = 盈利侧基数 × 留存率。0.1 下限是外源融资简写（`shortcut:` 增速高于 ROE 时仍假设 10% 留存，接入增发数据后再细化）。
 - 现金：最近三财年每股 FCF 连续为正、最新 EPS 日期等于第三现金日期才取中位数；相对留存盈利上下 10% 以外都用 2/3 差额对称混合，以内或没有现金时保留留存盈利。现金低于留存盈利 25% 时降为 scenario。
 - 分级：值/价 <0.1 为 `non-comparable`；缺现金、路由不足、双模型差 >50%、现金低于留存盈利 25%、极小价基任一项为 `scenario`；否则 `comparable`。现金低于留存盈利 10% 以上时基数标签为 `earnings-cash-divergence`。只有 `comparable` 可标点估并参与对比最佳，`scenario` / `non-comparable` 显示“情景值/不可点估”。
-- 区间：四组折现/增速情景在留存基数与现金基数路径上的有效极值，再与 v3 区间取并，`mid` 等于公开值并落在区间内。诊断值和双模型差距都改按现金路径，现金低于盈利时差距能看到下行。差距 >50% 标 `MODEL_DISAGREEMENT`，现金差绝对值 ≥25% 标 `CASH_DIVERGENCE`；新增 `CASH_UNAVAILABLE`、`ROUTE_UNVERIFIED`、`TINY_PRICED_BASE`、`PAYOUT_DERIVED` 披露。
+- 区间：四组折现/增速情景在留存基数与现金基数路径上的有效极值，再与 v3 区间取并，`mid` 等于公开值并落在区间内。诊断值和双模型差距都改按现金路径，现金低于盈利时差距能看到下行。差距 >50% 标 `MODEL_DISAGREEMENT`，现金差绝对值 ≥25% 标 `CASH_DIVERGENCE`；新增 `CASH_UNAVAILABLE`、`ROUTE_UNVERIFIED`、`TINY_PRICED_BASE`、`PAYOUT_DERIVED`、`REINVESTMENT_QUALITY` 披露。
 - 终值：起点增速已是 0% 且体制不确定时，终值改为 0%，不自动恢复；其余按报告币种取人民币 3%、美元/港币及其他 4%。缺少 `reporting_currency` 时用 `fundamentals_currency` 的 ISO 代码，港股快照因此恢复人民币，A/H 折现差归零。
 - 趋势与久期：最近五个正当财年的每股盈利取对数线性拟合，至少四期，且斜率与五年窗口同向、绝对值 ≥1% 时，官方基数向拟合末值移动一半并标 `BASE_TREND_ADJUSTED`；数据不足或方向不一致不动（`shortcut:` 单条 OLS 斜率，接入多年份盈利质量证据后再细化）。金融机构连续 `ROE > 要求回报` 的财年（最多十年）延长剩余收益淡出，最多加五年并标 `EXCESS_ROE_EXTENDED`；低于回报的银行仍按十年。两者都不降低可比性。
+- 增量回报：非金融记录用最近最多五个财年的新增每股盈利 / 新增每股账面值衡量新资本回报（至少四期，新增账面 ≥ 首期 5%，新增盈利 > 0，结果 2–100，否则空）；低于要求回报时留存率改用 `clamp(1 − 增速/增量回报, 0.1, 1)` 并标 `REINVESTMENT_QUALITY`（`shortcut:` 只有短期账面对照，BYD 的 2025 年单位断点会让增量回报失真，接多年份投入资本后再细化）。留存照样不改变可比性，高于要求的回报仍用水平 ROE。
 - 折现：v4 发表值不用 `ceil`，按 `clamp(收益率 + 6, 10, 30)` 保留四位小数，消除 4.99% / 5.01% 跳档；v3 内层仍向上取整。缺失利率回退 10 个百分点。
-- 覆盖：907 有值 / 212 拒绝，拒绝码与 v3 大致一致（CASH_UNRECONCILED 46→45、BASE_QUALITY_INSUFFICIENT 13→14）。有值中 comparable 572、scenario 281、non-comparable 54；335 条不可点估。PAYOUT_DERIVED 534、BASE_TREND_ADJUSTED 598、EXCESS_ROE_EXTENDED 56，现金可核对 569 条。政策哈希 `e5400d243c7328b0975175d73ece765bb072c161b7df821486e26ccc3f761068`，工件 SHA-256 `2c0fb2150a088aff4e4765370ae07ecb6e586d775917f25b1994f4c124b7de08`，v3 工件 `4d623094…` 未改。A/H 9 组折现差归零，仅 BYD 因投入资本差异差 −41.04%（限期上限 55%）。
+- 覆盖：907 有值 / 212 拒绝，拒绝码与 v3 大致一致（CASH_UNRECONCILED 46→45、BASE_QUALITY_INSUFFICIENT 13→14）。有值中 comparable 573、scenario 283、non-comparable 51；334 条不可点估。PAYOUT_DERIVED 535、BASE_TREND_ADJUSTED 598、EXCESS_ROE_EXTENDED 56、REINVESTMENT_QUALITY 52，现金可核对 569 条。政策哈希 `aa7cde546e990d6440dfde4a297822bbc997794c40d5e135cf88a2650e4a89be`，工件 SHA-256 `7e9fa3a959d9f8e6b4bf3efe45cbc9278038db3d14be4a8e3c4e43741c6d7b9b`，v3 工件 `4d623094…` 未改。A/H 9 组折现差归零，仅 BYD 因投入资本差异差 −41.04%（限期上限 55%）。
 - 位置：`src/lib/{policy,valuationV4,reasons}.js`、`src/components/DcfCalculator.vue`、`src/components/dcf/DcfResultBar.vue`、`src/store/policy.js`、`src/pages/ComparePage.vue`、`src/views/watchlistView.js`、`src/i18n/*`、`scripts/lib/policy-artifact.mjs`、`scripts/verify-data.mjs`、`public/data/intrinsic/v4.json`、`docs/{POLICY,CALCULATION,RELEASE_V4}.md`。
-- 测试：单测 84 文件 / 854 条通过，覆盖留存与对称混合、映射、拒绝原样透传、可比性排除、哈希与代表值；`npm run verify` 全链路通过（lint、单测、真实公司、`verify:data`、Pages 静态 smoke 30 项）；生产构建本地跑通，上传门禁 Playwright 7/7 通过；`research:check` 仍回放 v1 冻结内核。此前 `spawn EPERM` 是本机瞬时故障，已复测。
+- 测试：单测 84 文件 / 855 条通过，覆盖留存、增量回报与对称混合、映射、拒绝原样透传、可比性排除、哈希与代表值；`npm run verify` 全链路通过（lint、单测、真实公司、`verify:data`、Pages 静态 smoke 30 项）；生产构建本地跑通，上传门禁 Playwright 7/7 通过；`research:check` 仍回放 v1 冻结内核。此前 `spawn EPERM` 是本机瞬时故障，已复测。
 - 协议：验证报告 `status=blocked`，安全边际 10 项检查只过 2 项；候选仅 2 条信号、2 条可判定，低于修订后的 7 条，未解决比例 1/3、拒答率 27.78%、覆盖率 −25pp、配对 17 也超限。`minimumResolvedSignals` 从 20 降到 7 是按基线 v3 的 7 条解下调的，现金代价仍未补足。阻断项为独立批准、主检验未过和样本不足，十年检验按样本量标 underpowered。诊断预注册的 `protocolAmendment` 仍在 `freezeIntegrity` 原始副本比对范围内，本轮把该字段移回 `protocolHash` 之前以保持既有 JSON 比对通过，规则未变。决策日市场输入证据重取后封存面板哈希变化（`76b033a9…`），协议、预算、预注册和原始副本的哈希引用一起重钉，成员与规则未动。
 - 回滚：`POLICY_VERSION` 指回 `v3`、恢复 v3 哈希与校验，重新生成 v3 工件与批次；不改动 v3 字节和冻结内核。
 

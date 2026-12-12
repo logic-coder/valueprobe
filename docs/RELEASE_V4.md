@@ -19,8 +19,9 @@ v4 沿用 v3 的冻结对照，对非金融路径先按留存率扣减，再与�
 - **可比性分级。** 值/价低于 0.1、缺现金、路由证据不足、双模型差距过大、现金低于留存盈利 25% 或极小价基，分别进入 `scenario` / `non-comparable`；只有 `comparable` 允许点估计标记并参与对比页“最佳”。个股页、自选、对比共用这一份分级。
 - **可比性在页面中的含义。** 个股页、自选和对比保留情景金额和标识。情景值与不可点估记录省略默认安全边际、反推增速及按该报价着色的敏感性，排到可比记录之后。用户主动调整假设时，试算可以按当前报价计算安全边际，公式和工件内的研究数据照常可复算。
 - **盈利趋势与超额 ROE 久期。** 最近五个正当财年的对数线性趋势与五年窗口同向且至少 1% 时，官方基数向拟合末值移动一半（`BASE_TREND_ADJUSTED`）；数据不足不动。金融机构连续 `ROE > 要求回报` 的财年（最多十年）延长剩余收益淡出期，最多加五年（`EXCESS_ROE_EXTENDED`）；低于回报的银行不变。两者都只作有证据的调整，不降低可比性。
+- **增量回报决定留存。** 非金融记录用最近最多五个财年的新增每股盈利除以新增每股账面值衡量新资本回报；低于要求回报时，留存率改用 `1 − 增速/增量回报`（下限 0.1）并标 `REINVESTMENT_QUALITY`，高于要求回报仍用水平 ROE。留存照样不降可比性。
 - **连续折现与币种终值。** v4 发表值不再把收益率向上取整：收益率 + 6 个百分点后夹 10–30，保留四位小数，消除 4.99% / 5.01% 跳档；v3 内层仍取整。终值按报告币种取人民币 3%、美元/港币及其他 4%。缺少 `reporting_currency` 时用 `fundamentals_currency` 的 ISO 代码，已提交港股快照恢复人民币，A/H 折现差降到 0。
-- **披露字段。** 工件新增 `comparability`、`pointEstimateAllowed`、`crossModelGapPct`、`baseKind`、`cash`、`terminalShare`、留存率与基数影响字段；v4 原因码 `V4_INPUT_MISSING` / `V4_NO_POSITIVE_VALUE`，警告 `CASH_UNAVAILABLE` / `ROUTE_UNVERIFIED` / `MODEL_DISAGREEMENT` / `TINY_PRICED_BASE` / `PAYOUT_DERIVED`。
+- **披露字段。** 工件新增 `comparability`、`pointEstimateAllowed`、`crossModelGapPct`、`baseKind`、`cash`、`terminalShare`、留存率与基数影响字段；v4 原因码 `V4_INPUT_MISSING` / `V4_NO_POSITIVE_VALUE`，警告 `CASH_UNAVAILABLE` / `ROUTE_UNVERIFIED` / `MODEL_DISAGREEMENT` / `TINY_PRICED_BASE` / `PAYOUT_DERIVED` / `REINVESTMENT_QUALITY`。
 
 ## 实际发布候选的十年回放
 
@@ -62,19 +63,19 @@ v4 沿用 v3 的冻结对照，对非金融路径先按留存率扣减，再与�
 
 ## 覆盖与分布
 
-1119 条快照中 **907 条有值 / 212 条拒绝**。补证后 Capital One 恢复出值，First Citizens 因可持续盈利的证据不足暂缓出值。有值中 `comparable` 572 条、`scenario` 281 条、`non-comparable` 54 条，335 条无法作为点估计使用。按期末间隔校验后，9 条恢复现金核对，1 条因期末只相隔三个月移除。金融机构补证后可比覆盖进一步增加。
+1119 条快照中 **907 条有值 / 212 条拒绝**。补证后 Capital One 恢复出值，First Citizens 因可持续盈利的证据不足暂缓出值。有值中 `comparable` 573 条、`scenario` 283 条、`non-comparable` 51 条，334 条无法作为点估计使用。按期末间隔校验后，9 条恢复现金核对，1 条因期末只相隔三个月移除。金融机构补证后可比覆盖进一步增加。
 
 | 项 | 数量 / 分布 |
 | --- | --- |
 | 基数模型 | owner 823、residual 84 |
-| 基数类型 | normalized-cash 380、earnings-cash-agreement 136、normalized 272、persistent-step 51、earnings-cash-divergence 53、median-fallback 11、earnings-side 3、short-history 1 |
-| 留存率推断 | PAYOUT_DERIVED 534 |
-| 趋势修正 / 超额 ROE 久期 | BASE_TREND_ADJUSTED 598、EXCESS_ROE_EXTENDED 56 |
+| 基数类型 | normalized-cash 384、earnings-cash-agreement 134、normalized 272、persistent-step 51、earnings-cash-divergence 51、median-fallback 11、earnings-side 3、short-history 1 |
+| 留存率推断 | PAYOUT_DERIVED 535 |
+| 趋势修正 / 超额 ROE 久期 | BASE_TREND_ADJUSTED 598、EXCESS_ROE_EXTENDED 56、REINVESTMENT_QUALITY 52 |
 | 现金不可用/交叉核对有值 | CASH_UNAVAILABLE 254、569 |
 | 双模型分歧 | MODEL_DISAGREEMENT 1 |
-| 路由/价基披露 | ROUTE_UNVERIFIED 45、TINY_PRICED_BASE 54 |
-| 现金差 ≥25% 披露 | CASH_DIVERGENCE 177 |
-| 安全边际（907 条有价有值） | 384 条为负 |
+| 路由/价基披露 | ROUTE_UNVERIFIED 45、TINY_PRICED_BASE 51 |
+| 现金差 ≥25% 披露 | CASH_DIVERGENCE 183 |
+| 安全边际（907 条有价有值） | 380 条为负 |
 | 币种 | USD 1018、HKD 51、CNY 50 |
 
 财年连续性修复改变了 10 条快照的数值或可比性标记。其中 Dynatrace 的 2025 年 12 月记录与 2026 年 3 月记录相隔三个月，修复后不再用于现金核对，估值明显下调，仍标为情景值。
@@ -101,10 +102,10 @@ v4 沿用 v3 的冻结对照，对非金融路径先按留存率扣减，再与�
 | 项 | 值 |
 | --- | --- |
 | `POLICY_VERSION` | `v4` |
-| 政策哈希 | `e5400d243c7328b0975175d73ece765bb072c161b7df821486e26ccc3f761068` |
-| 工件 SHA-256 | `2c0fb2150a088aff4e4765370ae07ecb6e586d775917f25b1994f4c124b7de08` |
+| 政策哈希 | `aa7cde546e990d6440dfde4a297822bbc997794c40d5e135cf88a2650e4a89be` |
+| 工件 SHA-256 | `7e9fa3a959d9f8e6b4bf3efe45cbc9278038db3d14be4a8e3c4e43741c6d7b9b` |
 | 工件生成日 | 2026-12-12 |
-| 发布批次 | `29e6c8cfb4bd17e4c6ee23d4c699b694e781bb5d7e0e1d7f04079b7e5b7cec89` |
+| 发布批次 | `e154dc7af508f1d20507f2c6a0e5f4f4704f85c18386cc6c9e70b11c519777ec` |
 | v3 工件 | 未改动，SHA-256 `4d623094fe78d15c8b88e58279cb373729dd6bf1f9b68eeefd416fd5d9e75ea0` |
 
 `npm run verify:data` 覆盖政策哈希、工件可重复重建、发布状态与批次、独立重算 601398 / AAPL / TSM、跨上市差距和代码字典，本轮全部通过。当前只有一条允许警告：本地重建无法证明上游核验时间，因此发布状态保留 `rebuilt` 与继承时间。
@@ -117,7 +118,7 @@ v4 沿用 v3 的冻结对照，对非金融路径先按留存率扣减，再与�
 
 ## 测试与门禁
 
-- 2026-12-12 本地 `npm run verify` 通过，覆盖 84 个测试文件、854 项单测、17 项真实公司用例、数据工件重算和 Pages 静态检查。
+- 2026-12-12 本地 `npm run verify` 通过，覆盖 84 个测试文件、855 项单测、17 项真实公司用例、数据工件重算和 Pages 静态检查。
 - 同日核对了 `verify:data -- --check-lineage`、冻结现金回放和 `npm run research:check`。本批上传以远端工作流对同一生产工件的浏览器结果为准。
 
 ## 回滚
@@ -130,10 +131,10 @@ v4 沿用 v3 的冻结对照，对非金融路径先按留存率扣减，再与�
 
 ## 已知缺口（发布前必须保留在明面上）
 
-1. 335 条有值记录不可点估，其中 54 条连情景都不算；头条仍会被截图传播，需要标签和文案持续存在。
+1. 334 条有值记录不可点估，其中 51 条连情景都不算；头条仍会被截图传播，需要标签和文案持续存在。
 2. 十年安全边际证据不足。更大的同期样本需要对实际发布规则统一复核直接比价覆盖、正信号误判、漏机会和行业差异。
 3. 现金混合依赖三连正现金流，现金缺失公司只走留存盈利；留存率用增速与 ROE 的差额推算而非报告派息，增速接近或高于 ROE 时 0.1 下限会高估留存。
-4. 折现率仍是无风险利率加固定 6 个百分点，没有做风险溢价或衰减校准；v4 只去掉取整阶梯并按报告币种给终值，不解决“方法为什么这样折现”。趋势修正与超额 ROE 久期只有短期趋势证据，未独立验证。
+4. 折现率仍是无风险利率加固定 6 个百分点，没有做风险溢价或衰减校准；v4 只去掉取整阶梯并按报告币种给终值，不解决“方法为什么这样折现”。趋势修正、超额 ROE 久期和增量回报阈值只有短期样本证据，未独立验证。
 5. 报价全过期；本地构建、浏览器门禁和 v3 回滚演练已跑通，线上 GitHub Pages 与 CI 干净环境仍需在推送后复核。
 
 这不是投资建议。
