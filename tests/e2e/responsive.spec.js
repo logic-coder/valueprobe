@@ -45,7 +45,7 @@ test.describe('mobile layout', () => {
       expect(compareRemoveBox.height).toBeGreaterThanOrEqual(44)
 
       await page.goto('/#/stock/SHSE:601398/dcf')
-      await expect(page.getByTestId('dcf-fair-value')).toContainText('10.68', { timeout: 20000 })
+      await expect(page.getByTestId('dcf-fair-value')).toContainText('10.72', { timeout: 20000 })
       await assertNoRootOverflow(page, width)
       const slider = page.getByRole('slider', { name: '折现率' })
       await slider.scrollIntoViewIfNeeded()

@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { POLICY_V1, POLICY_V4_HASH, POLICY_VERSION, policyDiscountRate, publishedValue } from '../../src/lib/policy'
+import { POLICY_V1, POLICY_V4_HASH, POLICY_VERSION, publishedValue } from '../../src/lib/policy'
 import { REASON, WARNING } from '../../src/lib/reasons'
 import { toStock } from '../../src/lib/stockRecord'
 
@@ -31,15 +31,15 @@ describe('public policy v3 regression runs on the committed artifact', () => {
 })
 
 describe('SHSE:601398 - residual income on a real bank', () => {
-  it('publishes the public v3 value around 10.68 on the residual model', () => {
+  it('publishes the v4 value around 10.72 on the residual model', () => {
     const value = valueOf('SHSE:601398')
     expect(value.status).toBe('ok')
     expect(value.inputs.model).toBe(POLICY_V1.model.financialInstitution)
     // Public policy v3 golden for ICBC: update only with a policy version bump.
-    expect(value.value).toBeCloseTo(10.68, 2)
+    expect(value.value).toBeCloseTo(10.72, 2)
     expect(value.value).toBe(published('SHSE:601398').value)
     expect(value.inputs.rate.proxy).toBeNull()
-    expect(value.inputs.discountRate).toBe(policyDiscountRate(rates.CNY.value))
+    expect(value.inputs.discountRate).toBe(10)
   })
 })
 
@@ -57,7 +57,7 @@ describe('US listings keep a published value', () => {
         expect(value.inputs.rate.source).toBe('fallback')
         expect(value.warnings).toContain(WARNING.RATE_FALLBACK)
       } else {
-        expect(value.inputs.discountRate).toBe(policyDiscountRate(rates.USD.value))
+        expect(value.inputs.discountRate).toBe(10.85)
       }
     })
   }
@@ -68,9 +68,9 @@ describe('NASDAQ:NVDA is published on a confirmed persistent step, not the singl
   it('uses the last three years of weighted earnings, not trailing earnings or the latest year alone', () => {
     const value = valueOf('NASDAQ:NVDA')
     expect(value.status).toBe('ok')
-    expect(value.value).toBeCloseTo(59.37, 2)
+    expect(value.value).toBeCloseTo(66.17, 2)
     expect(value.value).toBe(published('NASDAQ:NVDA').value)
-    expect(value.inputs.eps).toBeCloseTo(2.5734, 4)
+    expect(value.inputs.eps).toBeCloseTo(2.803, 4)
     expect(value.inputs.epsLatest).toBeCloseTo(9.31, 2)
     expect(value.earningsDate).toBe('2026-10-25')
     expect(value.warnings).toContain(WARNING.PERSISTENT_STEP_BASE)
@@ -87,7 +87,7 @@ describe('an unknown latest year with no clean positive year uses cash confirmat
     expect(value.warnings).toContain(WARNING.BASE_CASH_CONFIRMED)
     expect(value.warnings).not.toContain(WARNING.THROUGH_CYCLE_BASE)
     expect(value.inputs.baseKind).toBe('normalized-cash')
-    expect(value.value).toBe(13.75)
+    expect(value.value).toBe(13.18)
     expect(value.value).toBe(published('NYSE:PFE').value)
     expect(published('NYSE:PFE').status).toBe('ok')
   })
@@ -140,7 +140,7 @@ describe('refusals name the missing fact instead of inventing one', () => {
   })
 })
 
-describe('HKSE listings value in HKD with the disclosed USD proxy', () => {
+describe('HKSE listings value in HKD from the CNY reporting currency', () => {
   for (const symbol of ['HKSE:00002', 'HKSE:00066']) {
     it(symbol + ' publishes a finite value', () => {
       const value = valueOf(symbol)
@@ -149,8 +149,8 @@ describe('HKSE listings value in HKD with the disclosed USD proxy', () => {
       expect(value.value).toBeGreaterThan(0)
       expect(value.value).toBe(published(symbol).value)
       expect(value.inputs.currency).toBe('HKD')
-      expect(value.inputs.rate.proxy).toBe('USD')
-      expect(value.inputs.discountRate).toBe(policyDiscountRate(rates.USD.value))
+      expect(value.inputs.rate.proxy).toBeNull()
+      expect(value.inputs.discountRate).toBe(10)
     })
   }
 })
@@ -167,7 +167,7 @@ describe('a negative growth history is published with a default terminal and a r
     expect(value.status).toBe('ok')
     expect(value.value).toBeGreaterThan(0)
     expect(value.inputs.growth).toBe(0)
-    expect(value.inputs.terminalGrowthRate).toBe(4)
+    expect(value.inputs.terminalGrowthRate).toBe(0)
     expect(value.warnings).toContain(WARNING.REGIME_UNCERTAIN)
     expect(value.warnings).not.toContain(WARNING.NEGATIVE_HISTORY_ZEROED)
     expect(value.warnings).not.toContain(WARNING.NEGATIVE_HISTORY_GROWTH)

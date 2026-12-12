@@ -212,20 +212,19 @@ describe('cross-listing report', () => {
     const icbc = artifact.crossListing.find((row) => row.id === 'ICBC')
     expect(icbc.status).toBe('aligned')
     expect(icbc.bridge.eps.diffPct).toBe(icbc.epsFxDiffPct)
-    expect(icbc.reasons).toContain('RATE_CURRENCY')
+    expect(icbc.reasons).toEqual([])
     expect(icbc.valueHInA).toBeCloseTo(icbc.valueH / icbc.fxToA, 4)
   })
 
-  it('records about a one-point A/H required-return gap at current yields, not a fixed policy gap', () => {
-    // USD 10y 4.85 asOf 2026-11-25 -> ceil(4.85)+6 = 11. H listings still lack a
-    // verified reporting_currency and fall back to the HKD quote, which proxies USD.
-    // The 1pp gap is the current yield plus that data gap, not a feature to preserve.
+  it('records the same required return for both listings once the CNY reporting currency is known', () => {
+    // Both listings discount the mainland reporting currency at the same
+    // continuous CN 10y yield plus the premium, so no rate gap is left to explain.
     const valued = artifact.crossListing.filter((row) => row.valueA != null && row.valueH != null)
     expect(valued.length).toBeGreaterThan(0)
     for (const row of valued) {
       expect(row.bridge.discountRate.a, row.id).toBe(10)
-      expect(row.bridge.discountRate.h, row.id).toBe(11)
-      expect(row.bridge.discountRate.diffPp, row.id).toBe(-1)
+      expect(row.bridge.discountRate.h, row.id).toBe(10)
+      expect(row.bridge.discountRate.diffPp, row.id).toBe(0)
     }
   })
 })

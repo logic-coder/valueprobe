@@ -113,8 +113,10 @@ export const POLICY_V1_HASH = '5c2a3859dd7605cbdce1076d1ed58e1f362f61bfed41c859f
 
 // v4 published policy: v3 stays the baseline implementation. v4 deducts the
 // earnings growth must retain, blends cash symmetrically around that base, keeps
-// a zeroed growth at a 0% terminal, and labels how far the estimate is trusted.
-// Financials keep the residual-income model.
+// a zeroed growth at a 0% terminal, half-moves a persistent earnings trend,
+// discounts the reporting currency continuously and fades financial excess ROE
+// by evidence. It labels how far the estimate is trusted; financials keep the
+// residual-income model.
 export const POLICY_V4 = deepFreeze({
   version: POLICY_VERSION,
   revision: {
@@ -124,6 +126,10 @@ export const POLICY_V4 = deepFreeze({
     cashFiscalCadence: V4_POLICY.cashFiscalCadence,
     payout: V4_POLICY.missingPayout,
     regimeTerminal: 'zero-stays-zero',
+    discountRounding: 'continuous-yield-plus-premium',
+    terminalGrowthByReportingCurrency: V4_POLICY.terminalGrowthByReportingCurrency,
+    earningsTrend: 'half-move-when-trend-and-five-year-agree',
+    excessRoeDuration: 'ten-years-plus-up-to-five-with-consecutive-evidence',
     financialRouteEvidence: FED_BANK_ROUTE_EVIDENCE,
     comparability: 'comparable/scenario/non-comparable',
     terminalShareDisclosed: true,
@@ -145,7 +151,7 @@ export const POLICY_V4 = deepFreeze({
 })
 
 // sha256(JSON.stringify(POLICY_V4)); pinned by tests and verify-data.
-export const POLICY_V4_HASH = '71d875af62450a20d64026e3f748d4903417116e5aca96a4eead4e85ddf1053f'
+export const POLICY_V4_HASH = 'e5400d243c7328b0975175d73ece765bb072c161b7df821486e26ccc3f761068'
 
 const num = (value) => {
   if (value === null || value === undefined || value === '') return null
@@ -586,11 +592,13 @@ export function policyValue (stock, { rates = null, rate, generatedAt = null } =
  * The v4 published value. policyValue() stays the v3 baseline (research replays
  * pin it). evaluateV4() first retains only the earnings the growth needs funded,
  * then blends after-capex cash symmetrically around that retained base, and marks
- * how comparable the point estimate is. Refusals keep the v3 reasons.
+ * how comparable the point estimate is. It also applies the earnings trend, the
+ * reporting-currency discount and terminal, and the financial ROE-fade evidence.
+ * Refusals keep the v3 reasons.
  */
 export function publishedValue (stock, annual = [], { rates = null, rate, generatedAt = null } = {}) {
   const v3 = policyValue(stock, { rates, rate, generatedAt })
-  const v4 = evaluateV4(stock, annual, { v3 })
+  const v4 = evaluateV4(stock, annual, { v3, rates })
   const warnings = [...v3.warnings]
   const inputs = { ...v3.inputs }
   for (const code of v4.reasons) {
@@ -598,6 +606,8 @@ export function publishedValue (stock, annual = [], { rates = null, rate, genera
     else if (code === 'V4_ROUTE_UNVERIFIED') warnings.push(WARNING.ROUTE_UNVERIFIED)
     else if (code === 'V4_MODEL_DISAGREEMENT') warnings.push(WARNING.MODEL_DISAGREEMENT)
     else if (code === 'V4_TINY_PRICED_BASE') warnings.push(WARNING.TINY_PRICED_BASE)
+    else if (code === 'V4_BASE_TREND_ADJUSTED') warnings.push(WARNING.BASE_TREND_ADJUSTED)
+    else if (code === 'V4_EXCESS_ROE_EXTENDED') warnings.push(WARNING.EXCESS_ROE_EXTENDED)
   }
   if (v4.payout?.source === 'derived' || v4.payout?.source === 'cash-conversion') warnings.push(WARNING.PAYOUT_DERIVED)
   if (v4.status !== 'ok') {
@@ -611,6 +621,15 @@ export function publishedValue (stock, annual = [], { rates = null, rate, genera
     inputs.cashMedian = v4.cash.base
     if (Math.abs(v4.cash.gapPct) >= 25) warnings.push(WARNING.CASH_DIVERGENCE)
   }
+  inputs.reportingCurrency = v4.inputs.reportingCurrency
+  inputs.reportingCurrencySource = v4.inputs.reportingCurrencySource
+  inputs.rate = {
+    ...inputs.rate,
+    currency: v4.inputs.reportingCurrency,
+    proxy: inputs.rate.currency === v4.inputs.reportingCurrency ? inputs.rate.proxy : null,
+  }
+  inputs.discountRate = v4.inputs.discountRate
+  inputs.terminalGrowthRate = v4.inputs.terminalGrowthRate
   inputs.model = v4.model === 'residual-income' ? POLICY_V1.model.financialInstitution : POLICY_V1.model.nonFinancial
   inputs.eps = v4.inputs.base
   inputs.growth = v4.growth.start
@@ -636,6 +655,10 @@ export function publishedValue (stock, annual = [], { rates = null, rate, genera
   inputs.payoutRatio = v4.inputs.payoutRatio
   inputs.payoutSource = v4.inputs.payoutSource
   inputs.baseSource = v4.inputs.baseSource
+  inputs.officialEarningsBase = v4.inputs.officialEarningsBase
+  inputs.baseTrend = v4.inputs.baseTrend
+  inputs.excessRoeYears = v4.inputs.excessRoeYears
+  inputs.residualFadeYears = v4.inputs.residualFadeYears
   inputs.comparability = v4.comparability
   inputs.pointEstimateAllowed = v4.pointEstimateAllowed
   inputs.crossModelGapPct = v4.crossModelGapPct

@@ -457,24 +457,24 @@ describe('the committed artifact is what the policy produces', () => {
 
   it('publishes the pinned values and refusals', () => {
     const entry = (symbol) => artifact.entries[symbol]
-    expect(entry('SHSE:601398')).toMatchObject({ status: 'ok', value: 10.68 })
+    expect(entry('SHSE:601398')).toMatchObject({ status: 'ok', value: 10.72 })
     expect(entry('SHSE:601398').inputs.model).toBe('residual')
-    expect(entry('NASDAQ:AAPL').value).toBe(135.18)
+    expect(entry('NASDAQ:AAPL').value).toBe(139.33)
     expect(entry('NYSE:TSM')).toMatchObject({
-      value: 75.55, earningsDate: '2025-12-31', earningsPeriod: 'FY',
-      inputs: { eps: 2.7823, epsLatest: 10.65, reportingCurrency: 'TWD', perShareCurrency: 'USD' },
+      value: 114.7, earningsDate: '2025-12-31', earningsPeriod: 'FY',
+      inputs: { eps: 4.2242, epsLatest: 10.65, reportingCurrency: 'TWD', perShareCurrency: 'USD' },
     })
     expect(entry('NASDAQ:PDD')).toMatchObject({
-      status: 'ok', value: 134.1, price: 87.42, marginOfSafety: 34.81,
+      status: 'ok', value: 118.96, price: 87.42, marginOfSafety: 26.51,
       inputs: { epsLatest: 9.44, eps: 9.1533, reportingCurrency: 'CNY', perShareCurrency: 'USD', discountRate: 10 },
     })
-    expect(entry('HKSE:00700')).toMatchObject({ status: 'ok', value: 211, warnings: expect.arrayContaining(['CASH_MIDPOINT']) })
+    expect(entry('HKSE:00700')).toMatchObject({ status: 'ok', value: 217.09, warnings: expect.arrayContaining(['CASH_MIDPOINT']) })
     expect(entry('NASDAQ:INTC')).toMatchObject({ status: 'refused', value: null })
     expect(entry('NASDAQ:INTC').reasons).toEqual(expect.arrayContaining(['NON_POSITIVE_EPS', 'NO_GROWTH']))
     expect(entry('NASDAQ:INTC').warnings).not.toContain('THROUGH_CYCLE_BASE')
     expect(entry('NYSE:GPC')).toMatchObject({ status: 'ok' })
     expect(entry('NYSE:GPC').value).not.toBe(1.13)
-    expect(entry('NYSE:GPC').value).toBe(45.65)
+    expect(entry('NYSE:GPC').value).toBe(40.42)
     expect(entry('NYSE:GPC').warnings).toContain(WARNING.REGIME_UNCERTAIN)
     expect(entry('NYSE:GPC').warnings).not.toContain(WARNING.THROUGH_CYCLE_BASE)
     expect(entry('NYSE:GPC')).toMatchObject({
@@ -486,11 +486,11 @@ describe('the committed artifact is what the policy produces', () => {
       }),
     })
     expect(entry('NASDAQ:AAPL').inputs.baseKind).toBe('earnings-cash-agreement')
-    expect(entry('NYSE:GPC').inputs.baseKind).toBe('earnings-cash-agreement')
+    expect(entry('NYSE:GPC').inputs.baseKind).toBe('normalized-cash')
     expect(entry('NYSE:GPC').inputs.payoutSource).toBe('assumed-full')
     expect(entry('SHSE:601398').inputs.baseKind).toBe('normalized')
-    expect(entry('SHSE:601398').value).toBe(10.68)
-    expect(entry('NASDAQ:FISV')).toMatchObject({ status: 'ok', value: 149.33 })
+    expect(entry('SHSE:601398').value).toBe(10.72)
+    expect(entry('NASDAQ:FISV')).toMatchObject({ status: 'ok', value: 159.85 })
     expect(entry('NASDAQ:FISV').warnings).not.toContain(WARNING.REGIME_UNCERTAIN)
     expect(entry('NASDAQ:FISV').reasons).not.toContain(REASON.UNSTABLE_BASE_REGIME)
     expect(entry('NYSE:V')).toMatchObject({ status: 'refused', value: null })
@@ -518,7 +518,7 @@ describe('the committed artifact is what the policy produces', () => {
     expect(artifact.crossListing).toHaveLength(9)
     const byd = artifact.crossListing.find((row) => row.id === 'BYD')
     expect(byd.status).toBe('input-mismatch')
-    expect(byd.valueDiffPct).toBeCloseTo(-32.62, 2)
+    expect(byd.valueDiffPct).toBeCloseTo(-41.04, 2)
   })
 })
 

@@ -20,7 +20,7 @@ describe('v4 shadow valuation', () => {
   it('keeps the v4 release selector and exploratory policy distinct', () => {
     const scripts = JSON.parse(readFileSync('package.json', 'utf8')).scripts
     expect(POLICY_VERSION).toBe('v4')
-    expect(V4_POLICY.version).toBe('v4-shadow-10')
+    expect(V4_POLICY.version).toBe('v4-shadow-11')
     expect(V4_POLICY.promoted).toBe(false)
     expect(scripts['research:check']).toContain('research:v4:research:check')
     expect(scripts['research:v4:research:check']).toContain('build-v4-research-panel.mjs --check')
@@ -40,6 +40,46 @@ describe('v4 shadow valuation', () => {
     expect(row.model).toBe('residual-income')
     expect(row.cashBase).toBeNull()
     expect(row.inputs).toMatchObject({ payoutSource: 'not-applicable', reinvestedBase: 2 })
+  })
+
+  it('half-moves a persistent earnings trend and leaves short histories alone', () => {
+    const stock = { financial_institution: false, classification_basis: 'industry' }
+    const rising = [2.4, 2.7, 3, 3.3, 3.6].map((eps, index) => ({ date: `${2016 + index}-12`, eps_without_nri: eps, revenue_per_share: 10 }))
+    const up = evaluateV4(stock, rising, { v3: { ...v3, inputs: { ...v3.inputs, growth5: 20 } } })
+    expect(up.inputs.baseTrend).toMatchObject({ direction: 'growing' })
+    expect(up.inputs.earningsBase).toBeGreaterThan(up.inputs.officialEarningsBase)
+    expect(up.inputs.earningsBase).toBeCloseTo((up.inputs.officialEarningsBase + up.inputs.baseTrend.fittedBase) / 2, 3)
+    const fall = rising.map((row, index) => ({ ...row, eps_without_nri: 3.6 - index * 0.35 }))
+    const down = evaluateV4({ ...stock, earnings_base: 4 }, fall, { v3: { ...v3, inputs: { ...v3.inputs, base: 4, eps: 4, growth5: -15 } } })
+    expect(down.inputs.baseTrend).toMatchObject({ direction: 'declining' })
+    expect(down.inputs.earningsBase).toBeLessThan(down.inputs.officialEarningsBase)
+    const short = evaluateV4(stock, rising.slice(-3), { v3: { ...v3, inputs: { ...v3.inputs, growth5: 20 } } })
+    expect(short.inputs.baseTrend).toBeNull()
+  })
+
+  it('uses a continuous discount and the reporting currency terminal', () => {
+    const stock = { financial_institution: false, classification_basis: 'industry', exchange_: 'NASDAQ', currency: 'HK$', fundamentals_currency: 'CNY' }
+    const rates = { USD: { value: 5.01, asOf: null, source: 'snapshot' }, CNY: { value: 1.5914, asOf: null, source: 'snapshot' } }
+    const cny = evaluateV4(stock, cashAnnual, { v3, rates })
+    expect(cny.inputs.reportingCurrency).toBe('CNY')
+    expect(cny.inputs.discountRate).toBe(10)
+    expect(cny.inputs.terminalGrowthRate).toBe(3)
+    const usd = evaluateV4({ ...stock, fundamentals_currency: 'USD' }, cashAnnual, { v3, rates })
+    expect(usd.inputs.discountRate).toBe(11.01)
+    expect(usd.inputs.terminalGrowthRate).toBe(4)
+  })
+
+  it('extends the ROE fade only with consecutive excess-return evidence', () => {
+    const stock = { financial_institution: true, classification_basis: 'industry' }
+    const history = [2010, 2011, 2012, 2013].map((year) => ({ date: `${year}-12`, eps_without_nri: 1.5, book_value_per_share: 10 }))
+    const row = evaluateV4(stock, history, { v3 })
+    expect(row.inputs.excessRoeYears).toBe(4)
+    expect(row.inputs.residualFadeYears).toBe(14)
+    expect(row.value).toBe(residualIncomeValue(20, 2, 10, 8, 2, 10, 14).fairValue)
+    expect(row.reasons).toContain('V4_EXCESS_ROE_EXTENDED')
+    const below = evaluateV4(stock, history.map((entry) => ({ ...entry, eps_without_nri: 0.9 })), { v3 })
+    expect(below.inputs.excessRoeYears).toBe(0)
+    expect(below.inputs.residualFadeYears).toBe(10)
   })
 
   it('uses cash when it materially leads earnings and otherwise preserves earnings', () => {
@@ -287,11 +327,11 @@ describe('v4 base diagnostics and labels', () => {
     expect(i.v3Base).toBeGreaterThan(0)
     expect(i.earningsSideBase).toBeGreaterThan(i.v3Base) // v3 used the midpoint; v4 starts from the earnings side
     expect(i.reinvestedBase).toBeLessThan(i.earningsSideBase) // retained cash funds growth
-    expect(i.v4CashMedian).toBeGreaterThan(i.reinvestedBase)
-    expect(i.cashLead).toBe(false) // cash only just exceeds the retained base
-    expect(i.cashImpact).toBeGreaterThan(0)
+    expect(i.v4CashMedian).toBeLessThan(i.reinvestedBase)
+    expect(i.cashLead).toBe(false) // cash sits just under the retained base
+    expect(i.cashImpact).toBeLessThan(0)
     expect(i.cashUplift).toBeLessThan(0) // against the gross earnings base, v4 discounts less
-    expect(i.cashRelation).toBe('above-earnings')
+    expect(i.cashRelation).toBe('below-earnings')
     expect(i.baseSource).toBe('reinvested-earnings')
     expect(i.eps).toBeCloseTo(i.earningsSideBase + i.cashUplift, 4)
     expect(i.baseKind).toBe('earnings-cash-agreement')

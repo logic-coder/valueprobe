@@ -206,11 +206,11 @@ export function enduringBookValue (tbv, eps, discountRate, growthRate, terminalG
  * discount rate, every excess is zero and the value is the book.
  * @returns {{ fairValue: number, roe: number, growth: number }|null}
  */
-export function residualIncomeValue (tbv, eps, discountRate, growthRate, terminalGrowthRate, years = 10) {
+export function residualIncomeValue (tbv, eps, discountRate, growthRate, terminalGrowthRate, years = 10, fadeYears = years) {
   const book0 = Number(tbv)
   const earnings0 = Number(eps)
   const r = Number(discountRate) / 100
-  const n = Math.max(1, Math.round(Number(years) || 10))
+  const n = Math.max(1, Math.round(Number(fadeYears) || 10))
   if (!(book0 > 0) || !(earnings0 > 0) || !(r >= 0)) return null
   const roe0 = earnings0 / book0
   // At a zero cost of equity nothing is discounted and g/r is undefined; keep
@@ -301,7 +301,7 @@ const ownerAt = (input, scene) => presentValue(
 ).fairValue
 
 const residualAt = (input, scene) => (Number(scene.discount) > 0
-  ? residualIncomeValue(input.tbv, input.base, scene.discount, scene.growth, scene.terminal, input.years)?.fairValue
+  ? residualIncomeValue(input.tbv, input.base, scene.discount, scene.growth, scene.terminal, input.years, input.fadeYears)?.fairValue
   : null)
 
 function bandFromScenarios (input, valueAt) {

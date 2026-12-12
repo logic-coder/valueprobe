@@ -36,7 +36,7 @@ async function shotDir () {
 test.beforeEach(async ({ page }) => {
   await mockApi(page)
   await page.goto('/#/stock/SHSE:601398/dcf')
-  await expect(page.locator(FAIR)).toContainText('10.68', { timeout: 20000 })
+  await expect(page.locator(FAIR)).toContainText('10.72', { timeout: 20000 })
 })
 
 test('keeps the default price as the typographic anchor at each viewport', async ({ page }) => {
@@ -44,7 +44,7 @@ test('keeps the default price as the typographic anchor at each viewport', async
 
   for (const viewport of VIEWPORTS) {
     await page.setViewportSize({ width: viewport.width, height: viewport.height })
-    await expect(page.locator(FAIR)).toContainText('10.68')
+    await expect(page.locator(FAIR)).toContainText('10.72')
     await expect(page.locator(FAIR)).not.toHaveClass(/text-h6/)
 
     const fair = await typography(page.locator(FAIR))

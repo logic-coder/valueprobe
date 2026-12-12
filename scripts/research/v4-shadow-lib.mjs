@@ -26,7 +26,7 @@ export function loadV4Rows (root = process.cwd(), dataDir = 'public/data') {
     const v3 = policyValue(stock, { rates, generatedAt: artifact.generatedAt })
     const published = artifact.entries[symbol]
     if (published.value !== v3.value || published.status !== v3.status) throw Error('Published v3 drift: ' + symbol)
-    const v4 = evaluateV4(stock, raw.financials?.annual, { v3 })
+    const v4 = evaluateV4(stock, raw.financials?.annual, { v3, rates })
     rows.push({
       symbol, name: stock.company || symbol, industry: stock.industry || null,
       price: v3.price, v3: { status: v3.status, value: v3.value, band: v3.band, priceGapPct: priceGap({ price: v3.price, value: v3.value }) },

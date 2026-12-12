@@ -98,6 +98,10 @@ export const WARNING = Object.freeze({
   TINY_PRICED_BASE: 'TINY_PRICED_BASE',
   // v4: payout was unavailable upstream and derived from the growth/return gap.
   PAYOUT_DERIVED: 'PAYOUT_DERIVED',
+  // v4: a persistent earnings trend half-moved the normalized base.
+  BASE_TREND_ADJUSTED: 'BASE_TREND_ADJUSTED',
+  // v4: consecutive earnings above the cost of equity bought extra ROE-fade years.
+  EXCESS_ROE_EXTENDED: 'EXCESS_ROE_EXTENDED',
 })
 
 /** Canonical order for the artifact, so diffs stay readable. */
