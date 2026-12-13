@@ -200,7 +200,7 @@ function modelMetrics (rows, model, bootstrapOptions = {}) {
   }
 }
 
-function scoreSafetyMargin (panel, training, { validateContract = true, diagnostic = false, finalHoldout = false, includeContinuation = false, publishedValues = null, publishedOutcomes = null } = {}) {
+export function scoreSafetyMargin (panel, training, { validateContract = true, diagnostic = false, finalHoldout = false, includeContinuation = false, publishedValues = null, publishedOutcomes = null } = {}) {
   const expectedSplit = finalHoldout ? 'final-holdout' : diagnostic ? 'diagnostic' : 'development'
   if (panel?.split !== expectedSplit) throw Error('Ten-year safety-margin scoring is development-only, or requires its dedicated diagnostic or final-holdout entry point')
   const contract = validateContract ? validateV4ResearchPanel(panel) : null

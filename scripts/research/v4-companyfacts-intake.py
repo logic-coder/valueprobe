@@ -58,6 +58,7 @@ def main():
     cohort.add_argument("--supplemental", action="store_true")
     cohort.add_argument("--midcap", action="store_true")
     cohort.add_argument("--russell", action="store_true")
+    cohort.add_argument("--russell-outcomes", action="store_true")
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args()
     if (args.data_dir / "revision.txt").read_text(encoding="utf-8").strip() != REVISION:
@@ -68,22 +69,32 @@ def main():
                             "select-sector-supplemental-covers-2015.json" if args.supplemental else "select-sector-fsds-annual-map-2015.json")
     identities = EVIDENCE / ("midcap-400-asof-issuer-leads-2013.json" if args.midcap else
                              "select-sector-fsds-supplemental-identities-2015.json" if args.supplemental else "select-sector-fsds-intake-2015.json")
-    if args.russell:
+    if args.russell or args.russell_outcomes:
         registration = EVIDENCE.parent / "v4-release-roster-registration-2015.json"
         inventory = EVIDENCE.parent / read_json(registration)["rosterFile"]
         identities = EVIDENCE / "spdr-russell-1000-identity-leads-2015.json"
+    outcome_cutoff = "2026-12-13" if args.russell_outcomes else None
     timing = EVIDENCE / "select-sector-precise-filing-dates-2015.json.gz"
     originals = {cik: EVIDENCE.parent / "v4-source-facts" / f"{cik}.json.gz" for cik in CONTROLS}
     specification = read_json(registration)
-    decision_at = specification["decisionAt"] if args.russell else specification["universe"]["decisionAt"]
+    decision_at = specification["decisionAt"] if args.russell or args.russell_outcomes else specification["universe"]["decisionAt"]
     annual = read_json(inventory)
     intake = read_json(identities)
     precise = read_json(timing)
     if (any(bundle["decisionAt"] != decision_at for bundle in (annual, intake))
-            or (not (args.midcap or args.russell) and precise["decisionAt"] != decision_at)):
+            or (not (args.midcap or args.russell or args.russell_outcomes) and precise["decisionAt"] != decision_at)):
         raise ValueError("Source inventories disagree on the cutoff")
     from_listings = args.supplemental or args.midcap
-    if args.russell:
+    if args.russell_outcomes:
+        sample = read_json(EVIDENCE / "spdr-russell-1000-release-sample-2015.json")
+        if (sample["inputSha256"]["v4-release-roster-registration-2015.json"] != file_hash(registration)
+                or sample["rosterSha256"] != file_hash(inventory)
+                or sample["inputSha256"]["v4-evidence/spdr-russell-1000-identity-leads-2015.json"] != file_hash(identities)):
+            raise ValueError("Outcome facts require the sealed release sample")
+        members = [row for row in sample["rows"] if row["decision"] == "member"]
+        ciks = sorted(row["cik"] for row in members)
+        names = {row["cik"]: annual["rows"][row["rosterLine"] - 1][0] for row in members}
+    elif args.russell:
         prior, prior_hashes = russell_identity_sources(EVIDENCE.parent)
         selected = [(line, ciks[0]) for line, status, ciks, _, _, _ in intake["rows"] if status == "primary-symbol-and-class-lead"]
         ciks = sorted(cik for _, cik in selected)
@@ -105,7 +116,7 @@ def main():
         ciks = sorted(issuer["cik"] for issuer in annual["issuers"] if not (issuer["priorResearch"] or issuer["relatedToPriorIssuer"]))
     if set(CONTROLS).intersection(ciks):
         raise ValueError("An archive control entered the independent group")
-    if not args.russell:
+    if not (args.russell or args.russell_outcomes):
         names = {entry["cik"]: entry["filedName"] for row in intake["rows"] for entry in row["matches"]
                  if not from_listings or row["status"] == "pending-security-and-succession-verification"}
     names.update({cik: read_json(source)["entityName"] for cik, source in originals.items()})
@@ -114,7 +125,7 @@ def main():
     submissions_paths, submissions_hashes = archived_shards(args.data_dir, "submissions", "sec/submissions/filings", 92)
     if precise["submissionsShardSha256"] != submissions_hashes:
         raise ValueError("Submissions changed after filing-date reconciliation")
-    if from_listings or args.russell:
+    if from_listings or args.russell or args.russell_outcomes:
         pinned_facts = read_json(EVIDENCE / "select-sector-companyfacts-asof-2015.json.gz")
         if facts_hashes != pinned_facts["companyFactsShardSha256"]:
             raise ValueError("Supplemental facts must use the same pinned archive as the original cohort")
@@ -139,7 +150,7 @@ def main():
             from facts left join filings using (issuer, accn, form, filed)
             order by facts.issuer, taxonomy, tag, unit, facts.filed, "end", start, facts.accn, val, fy, fp, frame
             """,
-            [facts_paths, sorted(packs), decision_at, submissions_paths, sorted(packs), decision_at],
+            [facts_paths, sorted(packs), outcome_cutoff or decision_at, submissions_paths, sorted(packs), outcome_cutoff or decision_at],
         )
         while batch := rows.fetchmany(20000):
             for cik, taxonomy, tag, unit, start, end, val, accession, fy, fp, form, filed, frame, verified in batch:
@@ -163,8 +174,9 @@ def main():
                     for cik, source in originals.items()]
     total = sum((counts[cik] for cik in ciks), Counter())
     data = {
-        "schemaVersion": 1, "role": "entry-company-facts-before-valuation-and-share-unit-audit", "revision": REVISION,
+        "schemaVersion": 1, "role": "outcome-company-facts-for-sealed-release-sample" if args.russell_outcomes else "entry-company-facts-before-valuation-and-share-unit-audit", "revision": REVISION,
         "decisionAt": decision_at, "filingCutoff": "strictly before the decision calendar day; filing-date precision only",
+        **({"outcomeCutoff": outcome_cutoff} if args.russell_outcomes else {}),
         "inputSha256": {**{path.name: file_hash(path) for path in (registration, inventory, identities)},
                         "entryFilingIndex": entry_filing_digest(precise)},
         "companyFactsShardSha256": facts_hashes, "controls": cross_checks,
@@ -177,6 +189,8 @@ def main():
               EVIDENCE / "select-sector-companyfacts-asof-2015.json.gz")
     if args.russell:
         output = args.data_dir / "spdr-russell-1000-companyfacts-asof-2015.json.gz"
+    if args.russell_outcomes:
+        output = args.data_dir / "spdr-russell-1000-outcome-facts-2025.json.gz"
     if args.check:
         if gzip.decompress(output.read_bytes()) != content:
             raise ValueError("Company Facts intake differs from the archived output")
