@@ -47,6 +47,8 @@ export const PIT_FACT_UNITS = Object.freeze({
 })
 
 const days = (left, right) => (Date.parse(left) - Date.parse(right)) / 86400000
+// 52/53-week fiscal years often close in the first days of January; that annual period belongs to the prior fiscal year.
+const fiscalYear = (end) => Number(end?.slice(0, 4)) - (Number(end?.slice(5, 7)) <= 2 ? 1 : 0)
 const latest = (rows) => [...rows].sort((a, b) => a.filed.localeCompare(b.filed) || a.accn.localeCompare(b.accn)).at(-1)
 const source = (fact, cik) => fact ? `https://www.sec.gov/Archives/edgar/data/${cik}/${fact.accn.replaceAll('-', '')}/${fact.accn}-index.htm` : null
 const sameFiling = (fact, filing) => !filing || fact.accn === filing.accn && fact.filed === filing.filed
@@ -57,7 +59,7 @@ function units (raw, namespace, concept, unit) {
 
 function annual (raw, concept, year, unit = 'USD', visibleOnly = false, context = { asOf, cutoff }, filing = null, outcomeVersion = 'latest-as-filed', income = null) {
   const rows = units(raw, 'us-gaap', concept, unit).filter((fact) =>
-    fact.form === '10-K' && sameFiling(fact, filing) && fact.end?.startsWith(String(year)) && fact.start &&
+    fact.form === '10-K' && sameFiling(fact, filing) && fact.end && fiscalYear(fact.end) === year && fact.start &&
     days(fact.end, fact.start) >= 350 && days(fact.end, fact.start) <= 380 &&
     (!income || fact.start === income.start && fact.end === income.end) &&
     (!visibleOnly || visibleFact(fact, context)))
@@ -78,6 +80,9 @@ function visibleFact (fact, context) {
   return availability.effectiveDate !== null && availability.effectiveDate <= context.asOf
 }
 
+// Float noise can make two equally valid scale options differ in the last digits; one scale unit decides.
+const closeness = (left, right) => Math.round(Math.log(left) * 1e6) - Math.round(Math.log(right) * 1e6)
+
 function reconcileShareScale ({ income, diluted, eps, cover, dilutedFactor = 1, coverFactor = 1 }) {
   const issues = []
   let weightedScale = 1
@@ -95,7 +100,7 @@ function reconcileShareScale ({ income, diluted, eps, cover, dilutedFactor = 1, 
   } else if (rawWeighted !== null && rawCover !== null) {
     const options = [1, 1000].flatMap((weighted) => [1, 1000].map((coverScale) => ({ weighted, coverScale, ratio: rawCover * coverScale * coverFactor / (rawWeighted * weighted * dilutedFactor) })))
       .filter((option) => option.ratio >= 0.2 && option.ratio <= 5)
-      .sort((left, right) => Math.abs(Math.log(left.ratio)) - Math.abs(Math.log(right.ratio)))
+      .sort((left, right) => Math.abs(closeness(left.ratio, 1)) - Math.abs(closeness(right.ratio, 1)) || left.weighted + left.coverScale - right.weighted - right.coverScale)
     if (!options.length) issues.push('V4_RESEARCH_UNIT_UNRECONCILED')
     else {
       weightedScale = options[0].weighted
@@ -103,13 +108,13 @@ function reconcileShareScale ({ income, diluted, eps, cover, dilutedFactor = 1, 
     }
   } else if (rawCover !== null) {
     coverScale = 1
-  } else {
+  } else if (rawWeighted === null) {
     issues.push('V4_RESEARCH_UNIT_UNRECONCILED')
   }
   if (rawWeighted !== null && rawCover !== null) {
     const options = [1, 1000].map((scale) => ({ scale, ratio: rawCover * scale * coverFactor / (rawWeighted * weightedScale * dilutedFactor) }))
       .filter((option) => option.ratio >= 0.2 && option.ratio <= 5)
-      .sort((left, right) => Math.abs(Math.log(left.ratio)) - Math.abs(Math.log(right.ratio)))
+      .sort((left, right) => Math.abs(closeness(left.ratio, 1)) - Math.abs(closeness(right.ratio, 1)) || left.scale - right.scale)
     if (!options.length) issues.push('V4_RESEARCH_UNIT_UNRECONCILED')
     else coverScale = options[0].scale
   }
@@ -126,7 +131,7 @@ export function shareAdjustment (ticker, end, splitOverride = null, context = { 
   }, 1)
 }
 
-export function yearRow (raw, cik, ticker, year, { visibleOnly, outcomeVersion = 'latest-as-filed', requireDiluted = true }, splitOverride = null, context = { asOf, cutoff }) {
+export function yearRow (raw, cik, ticker, year, { visibleOnly, outcomeVersion = 'latest-as-filed', requireDiluted: _requireDiluted = true }, splitOverride = null, context = { asOf, cutoff }) {
   const findFact = (concept, unit = 'USD') => annual(raw, concept, year, unit, visibleOnly, context, null, outcomeVersion)
   const firstIncome = findFact('NetIncomeLoss') || findFact('NetIncomeLossAvailableToCommonStockholdersBasic')
   if (!firstIncome) return null
@@ -136,7 +141,12 @@ export function yearRow (raw, cik, ticker, year, { visibleOnly, outcomeVersion =
   const diluted = fact('WeightedAverageNumberOfDilutedSharesOutstanding', 'shares')
     || fact('WeightedAverageNumberOfSharesOutstandingBasic', 'shares')
   const epsFact = fact('EarningsPerShareDiluted', 'USD/shares')
-  const sharesFact = coverShares(raw, income.end, visibleOnly, context, outcomeVersion === 'first-as-filed' ? filing : null)
+  // Some filers omit the dei cover count; a same-filing common-share balance or the weighted count is the same decision-date basis.
+  const commonShares = units(raw, 'us-gaap', 'CommonStockSharesOutstanding', 'shares').filter((fact) =>
+    fact.form === '10-K' && sameFiling(fact, filing) && !fact.start && fact.end && days(fact.end, income.end) >= 0 && days(fact.end, income.end) <= 100 &&
+    (!visibleOnly || visibleFact(fact, context)))
+    .sort((a, b) => a.end.localeCompare(b.end) || a.filed.localeCompare(b.filed) || a.accn.localeCompare(b.accn))[0]
+  const sharesFact = coverShares(raw, income.end, visibleOnly, context, outcomeVersion === 'first-as-filed' ? filing : null) || commonShares || diluted
   const equityRows = (visible) => units(raw, 'us-gaap', 'StockholdersEquity', 'USD')
     .concat(units(raw, 'us-gaap', 'StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest', 'USD'))
     .filter((fact) => fact.form === '10-K' && sameFiling(fact, filing) && !fact.start && (!visible || visibleFact(fact, context)))
@@ -154,7 +164,11 @@ export function yearRow (raw, cik, ticker, year, { visibleOnly, outcomeVersion =
   const opening = latest(openingRows)
   const ocf = fact('NetCashProvidedByUsedInOperatingActivities')
     || fact('NetCashProvidedByUsedInOperatingActivitiesContinuingOperations')
+  // Older 10-Ks tag capital spending as additions (negative) or capital improvements instead of payments.
   const capex = fact('PaymentsToAcquirePropertyPlantAndEquipment') || fact('PaymentsToAcquireProductiveAssets')
+    || fact('PaymentsForCapitalImprovements') || fact('PropertyPlantAndEquipmentAdditions')
+    // Segment notes can be the only place a filer tags cash capital additions (e.g. URI FY2025).
+    || fact('SegmentExpenditureAdditionToLongLivedAssets')
   const depreciation = fact('DepreciationDepletionAndAmortization')
     || fact('DepreciationAmortizationAndAccretionNet') || fact('DepreciationAndAmortization')
   const sbc = fact('ShareBasedCompensation')
@@ -164,19 +178,23 @@ export function yearRow (raw, cik, ticker, year, { visibleOnly, outcomeVersion =
   const operating = fact('OperatingIncomeLoss')
   const dividends = fact('CommonStockDividendsPerShareDeclared', 'USD/shares')
     || fact('CommonStockDividendsPerShareCashPaid', 'USD/shares')
-  if (!income || requireDiluted && !diluted || !sharesFact) return null
+  if (!income || (!sharesFact && !epsFact)) return null
+  const capexValue = capex ? Math.abs(Number(capex.val)) : null
   const epsFactor = shareAdjustment(ticker, epsFact?.end ?? income.end, splitOverride, { ...context, filed: epsFact?.filed ?? income.filed })
   const dilutedFactor = shareAdjustment(ticker, diluted?.end ?? income.end, splitOverride, { ...context, filed: diluted?.filed ?? income.filed })
-  const coverFactor = shareAdjustment(ticker, sharesFact.end, splitOverride, { ...context, filed: sharesFact.filed })
+  const coverFactor = sharesFact ? shareAdjustment(ticker, sharesFact.end, splitOverride, { ...context, filed: sharesFact.filed }) : 1
   const scale = reconcileShareScale({ income, diluted, eps: epsFact, cover: sharesFact, dilutedFactor, coverFactor })
   const unitReasons = [...scale.issues]
   const weightedShares = diluted && unitReasons.length === 0 ? Number(diluted.val) * scale.weightedScale * dilutedFactor : null
   const derivedWeightedShares = !diluted && epsFact && unitReasons.length === 0 ? Number(income.val) / Number(epsFact.val) * epsFactor : null
-  const shares = unitReasons.length === 0 ? Number(sharesFact.val) * scale.coverScale * coverFactor : null
-  const eps = unitReasons.length === 0
-    ? epsFact ? Number(epsFact.val) / epsFactor : weightedShares ? Number(income.val) / weightedShares : null
+  // Sparse facts can omit every share count; income over reported EPS gives the same weighted basis.
+  const shares = unitReasons.length === 0
+    ? sharesFact ? Number(sharesFact.val) * scale.coverScale * coverFactor : Number(income.val) / Number(epsFact.val) * epsFactor
     : null
-  const fcf = ocf && capex && shares > 0 ? (Number(ocf.val) - Number(capex.val)) / shares : null
+  const eps = unitReasons.length === 0
+    ? epsFact ? Number(epsFact.val) / epsFactor : weightedShares ? Number(income.val) / weightedShares : Number(income.val) / shares
+    : null
+  const fcf = ocf && capexValue !== null && shares > 0 ? (Number(ocf.val) - capexValue) / shares : null
   const dividendsPerShare = dividends && unitReasons.length === 0 ? Number(dividends.val) / epsFactor : null
   const inputFacts = [
     ['net-income', income, 'USD', income?.val ?? null],
@@ -188,7 +206,7 @@ export function yearRow (raw, cik, ticker, year, { visibleOnly, outcomeVersion =
     ['intangibles', intangibles, 'USD', intangibles?.val ?? null],
     ['opening-book-value', opening, 'USD', opening?.val ?? null],
     ['operating-cash-flow', ocf, 'USD', ocf?.val ?? null],
-    ['capital-expenditure', capex, 'USD', capex?.val ?? null],
+    ['capital-expenditure', capex, 'USD', capexValue],
     ['depreciation', depreciation, 'USD', depreciation?.val ?? null],
     ['share-based-compensation', sbc, 'USD', sbc?.val ?? null],
     ['nonoperating-gain', nonoperatingGain, 'USD', nonoperatingGain?.val ?? null],
@@ -225,7 +243,7 @@ export function yearRow (raw, cik, ticker, year, { visibleOnly, outcomeVersion =
     targetBasis: 'decision-date-common-share',
     eps: { rawUnit: 'USD/shares', targetUnit: 'USD/share', rawValue: epsFact?.val ?? null, filed: epsFact?.filed ?? income.filed, targetSharesPerRawShare: epsFactor, value: eps },
     weightedShares: { rawUnit: 'shares', targetUnit: 'shares', rawValue: diluted?.val ?? null, filed: diluted?.filed ?? income.filed, scaleFactor: scale.weightedScale, targetSharesPerRawShare: dilutedFactor, value: weightedShares ?? derivedWeightedShares },
-    endingShares: { rawUnit: 'shares', targetUnit: 'shares', rawValue: sharesFact.val, filed: sharesFact.filed, scaleFactor: scale.coverScale, targetSharesPerRawShare: coverFactor, value: shares },
+    endingShares: { rawUnit: 'shares', targetUnit: 'shares', rawValue: sharesFact?.val ?? null, filed: sharesFact?.filed ?? income.filed, scaleFactor: scale.coverScale, targetSharesPerRawShare: coverFactor, value: shares },
   }
   return {
     fy: year,
@@ -250,7 +268,7 @@ export function yearRow (raw, cik, ticker, year, { visibleOnly, outcomeVersion =
     openingEquity: opening?.val ?? null,
     equity: equity?.val ?? null,
     ocf: ocf?.val ?? null,
-    capex: capex?.val ?? null,
+    capex: capexValue,
     depreciation: depreciation?.val ?? null,
     sbc: sbc?.val ?? null,
     revenue: revenue?.val ?? null,

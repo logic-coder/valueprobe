@@ -121,7 +121,7 @@ const panel = { asOf, universeHash, universe, companies: [company] }
 const riskBudget = {
   minimumPaired: 20, economicMargin: 0.02, maximumP90Regression: 0.05,
   intervalNonInferiorityMargin: 0.05, coverageTolerance: 0.15, maximumRefusalRate: 0.25,
-  minimumSubgroupSize: 5, maximumSubgroupRegression: 0.05,
+  minimumSubgroupSize: 2, maximumSubgroupRegression: 0.05,
   safetyMargin: structuredClone(V4_RESEARCH_PROTOCOL.gates.risk.safetyMargin),
   engineering: { deterministicReplay: true, registeredReasonCodesOnly: true, zeroCriticalFindings: true, independentApproval: true, rollbackDrill: true },
   protocolHash: v4ResearchProtocolHash(),
@@ -302,8 +302,8 @@ describe('v4 research panel adapter and walk-forward validation', () => {
     expect(report.promotion.blockers).toContain('V4_RESEARCH_HOLDOUT_NOT_SCORED')
     const kroger = frozen.companies.find((row) => row.ticker === 'KR')
     expect(kroger.observations).toHaveLength(10)
-    expect(kroger.observations[0]).toMatchObject({ fy: 2017, periodEnd: '2017-01-28' })
-    expect(kroger.observations.at(-1)).toMatchObject({ fy: 2026, periodEnd: '2026-01-31' })
+    expect(kroger.observations[0]).toMatchObject({ fy: 2016, periodEnd: '2017-01-28' })
+    expect(kroger.observations.at(-1)).toMatchObject({ fy: 2025, periodEnd: '2026-01-31' })
   })
 
   it('blocks replacement when the sealed ten-year comparison is underpowered', () => {

@@ -29,14 +29,20 @@ export const RESTATEMENT_SPLIT_TOLERANCE = 0.08
 // growth (or a real downturn) rather than a unit break. Protects NVDA FY2023.
 export const REVENUE_SPLIT_GUARD = 0.55
 const EPS_CONCEPTS = ['EarningsPerShareDiluted', 'EarningsPerShareBasicAndDiluted', 'EarningsPerShareBasic']
-const REVENUE_CONCEPTS = ['RevenueFromContractWithCustomerExcludingAssessedTax', 'Revenues', 'SalesRevenueNet', 'RevenueFromContractWithCustomerIncludingAssessedTax']
+// SalesRevenueGoodsNet is the pre-2018 tag for product revenue; the later
+// contract tag starts in 2018 and must not hide those years.
+const REVENUE_CONCEPTS = ['RevenueFromContractWithCustomerExcludingAssessedTax', 'Revenues', 'SalesRevenueNet', 'RevenueFromContractWithCustomerIncludingAssessedTax', 'SalesRevenueGoodsNet', 'SalesRevenueServicesNet']
 const OIL_AND_GAS_CAPEX = 'PaymentsToAcquireOilAndGasPropertyAndEquipment'
 const OTHER_CAPEX = 'PaymentsToAcquireOtherPropertyPlantAndEquipment'
 const CAPEX_CONCEPTS = [
   'PaymentsToAcquirePropertyPlantAndEquipment',
   'PaymentsToAcquireProductiveAssets',
   OTHER_CAPEX,
+  'PaymentsForCapitalImprovements',
+  'PropertyPlantAndEquipmentAdditions',
   'PurchaseOfPropertyAndEquipment',
+  // Segment notes can be the only place a filer tags cash capital additions (e.g. URI FY2025).
+  'SegmentExpenditureAdditionToLongLivedAssets',
 ]
 const IFRS_EQUITY_CONCEPTS = ['EquityAttributableToOwnersOfParent']
 const IFRS_OCF_CONCEPTS = ['CashFlowsFromUsedInOperatingActivities']
@@ -222,6 +228,22 @@ function annualSelection (facts, concepts, unit, taxonomyName, preferEarliest = 
     }
   }
   return { series: best.slice(-YEAR_LIMIT), points: taxonomy(facts)[taxonomyName]?.[chosen]?.units?.[unit] || [] }
+}
+
+/**
+ * Union one line item over every accepted concept by fiscal year. Revenue moved
+ * from SalesRevenueNet and SalesRevenueGoodsNet to RevenueFromContractWithCustomer
+ * in 2018, so a newest-concept-wins series loses the historical years.
+ */
+function annualByYearEveryConcept (facts, concepts, unit, taxonomyName = 'us-gaap') {
+  const byYear = new Map()
+  for (const concept of concepts) {
+    for (const point of annualConcept(facts, concept, unit, taxonomyName)) {
+      const prev = byYear.get(point.fy)
+      if (!prev || String(point.filed) > String(prev.filed)) byYear.set(point.fy, point)
+    }
+  }
+  return [...byYear.values()].sort((left, right) => left.fy - right.fy)
 }
 
 /** Prefer the most recent compatible series. Keep one taxonomy per history. */
@@ -774,13 +796,15 @@ function assemble (facts, units) {
   const currency = unitsConfirmed ? units.perShareCurrency : statement.currency
   const selectAnnual = (gaap, ifrs, unit = currency, preferEarliest = false) => annualPrefer(facts, gaap, ifrs, unit, preferEarliest, replayV1)
   const { series: reportedEps, points: epsFacts } = earningsPerShare(facts, currency, replayV1)
-  const revenue = selectAnnual(REVENUE_CONCEPTS, ['Revenue'])
+  const revenue = annualByYearEveryConcept(facts, REVENUE_CONCEPTS, currency).length
+    ? annualByYearEveryConcept(facts, REVENUE_CONCEPTS, currency)
+    : annualByYearEveryConcept(facts, ['Revenue'], currency, 'ifrs-full')
   const operating = selectAnnual(['OperatingIncomeLoss'], ['ProfitLossFromOperatingActivities'])
   const equity = selectAnnual(['StockholdersEquity', 'StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest'], IFRS_EQUITY_CONCEPTS)
   const goodwill = annual(facts, ['Goodwill'], currency)
   const intangibles = annual(facts, ['IntangibleAssetsNetExcludingGoodwill', 'FiniteLivedIntangibleAssetsNet'], currency)
   const ifrsIntangibles = annual(facts, ['IntangibleAssetsAndGoodwill'], currency, 'ifrs-full')
-  const ocf = selectAnnual(['NetCashProvidedByUsedInOperatingActivities'], IFRS_OCF_CONCEPTS)
+  const ocf = selectAnnual(['NetCashProvidedByUsedInOperatingActivities', 'NetCashProvidedByUsedInOperatingActivitiesContinuingOperations'], IFRS_OCF_CONCEPTS)
   const da = selectAnnual(DA_CONCEPTS, IFRS_DA_CONCEPTS)
   const sbc = selectAnnual(SBC_CONCEPTS, IFRS_SBC_CONCEPTS)
   const separatesOilAndGas = annualConcept(facts, OIL_AND_GAS_CAPEX, currency).length > 0
@@ -791,6 +815,11 @@ function assemble (facts, units) {
   // the same split is also detected from EPS and applied twice.
   const shares = normalizeShareUnits(selectAnnual(SHARE_CONCEPTS, IFRS_SHARE_CONCEPTS, 'shares', true))
   const { adjusted, splits: shareSplits } = splitAdjustedShares(shares, new Map(revenue.map((item) => [item.fy, item.val])))
+  // Alphabet and other dual-class filers stopped tagging weighted-average shares
+  // before 2022, so the year-end cover count is the only per-period count left.
+  const coverShares = annualConcept(facts, 'CommonStockSharesOutstanding', 'shares')
+  const coverFor = (fy) => coverShares.find((point) => point.fy === fy)?.val
+    ?? coverShares.find((point) => Math.abs(point.fy - fy) <= 1)?.val ?? null
   const splits = mergeSplits(shareSplits, restatementSplits(facts, currency))
   const restatedEps = rescaleFiledEps(reportedEps, splits)
   const cliffYears = new Set(restatedEps.map((point) => point.fy))
@@ -805,7 +834,7 @@ function assemble (facts, units) {
   const years = [...new Set([...keptEps, ...revenue, ...operating, ...equity, ...fcf, ...shares].map((item) => item.fy))].sort((a, b) => a - b)
   const shareFor = (fy) => {
     const match = [...adjusted.entries()].reverse().find(([year]) => year <= fy)
-    return match ? match[1] : deiValue(facts, 'EntityCommonStockSharesOutstanding')
+    return match ? match[1] : coverFor(fy) ?? deiValue(facts, 'EntityCommonStockSharesOutstanding')
   }
   const perShare = (series, fy) => {
     const total = findYear(series, fy)

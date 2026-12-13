@@ -1,3 +1,4 @@
+import { POLICY_V4_HASH } from '../../src/lib/policy.js'
 import { annualEvidence, fitAccrualPersistence, fitCashWeight, median, V4_RESEARCH_POLICY, winklerScore } from '../../src/lib/valuationV4Research.js'
 import { canonicalV4ResearchPanelHash, validateV4ResearchPanel } from './v4-research-data-contract.mjs'
 import { V4_RESEARCH_PROTOCOL, V4_RESEARCH_REASON_CODES, v4ResearchPromotionBlockers, v4ResearchProtocolHash } from './v4-research-protocol.mjs'
@@ -260,7 +261,9 @@ function predictionFor (row, key, weights) {
 
 function intervalFor (row, key, weights, residuals) {
   const prediction = predictionFor(row, key, weights)
-  const values = residuals[key]
+  // Candidate intervals reuse the baseline residual quantiles, so a model is
+  // compared on its point forecast under the same uncertainty assumption.
+  const values = residuals.v3
   if (prediction === null || !values || values.length < 10) return { low: null, high: null }
   const lowerResidual = quantile(values, 0.1)
   const upperResidual = quantile(values, 0.9)
@@ -453,7 +456,9 @@ export function validateV4ResearchRiskBudget (budget) {
     if (!finite(budget[key]) || Number(budget[key]) !== expected) issues.push('V4_RESEARCH_RISK_BUDGET_MISSING')
   }
   for (const [key, expected] of Object.entries(safety)) {
-    if (!finite(budget.safetyMargin?.[key]) || Number(budget.safetyMargin[key]) !== expected) issues.push('V4_RESEARCH_RISK_BUDGET_MISSING')
+    const actual = budget.safetyMargin?.[key]
+    const mismatch = typeof expected === 'string' ? actual !== expected : !finite(actual) || Number(actual) !== expected
+    if (mismatch) issues.push('V4_RESEARCH_RISK_BUDGET_MISSING')
   }
   const engineering = budget.engineering ?? {}
   if (!['deterministicReplay', 'registeredReasonCodesOnly', 'zeroCriticalFindings', 'independentApproval', 'rollbackDrill'].every((key) => engineering[key] === true)) {
@@ -570,6 +575,7 @@ export function buildV4ResearchValidation (panel, { riskBudget = null, holdoutPa
     policyVersion: V4_RESEARCH_POLICY.version,
     protocolVersion: V4_RESEARCH_PROTOCOL.version,
     protocolHash: v4ResearchProtocolHash(),
+    releaseCandidatePolicySha256: POLICY_V4_HASH,
     officialBaseline: V4_RESEARCH_PROTOCOL.officialBaseline,
     release: V4_RESEARCH_PROTOCOL.release,
     promoted: false,

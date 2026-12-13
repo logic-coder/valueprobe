@@ -518,7 +518,7 @@ describe('the committed artifact is what the policy produces', () => {
     expect(artifact.crossListing).toHaveLength(9)
     const byd = artifact.crossListing.find((row) => row.id === 'BYD')
     expect(byd.status).toBe('input-mismatch')
-    expect(byd.valueDiffPct).toBeCloseTo(-41.04, 2)
+    expect(byd.valueDiffPct).toBeCloseTo(-75.11, 2)
   })
 })
 

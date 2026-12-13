@@ -1,29 +1,29 @@
 {
   "role": "retrospective-published-candidate-diagnostic",
   "candidate": "symmetricBlend",
-  "policySha256": "71d875af62450a20d64026e3f748d4903417116e5aca96a4eead4e85ddf1053f",
-  "diagnosticPanelSha256": "76b033a9b84f5ad91fd83028b29f998f4bbb6b79637d526d0d21e1f5ba2f34ba",
+  "policySha256": "aa7cde546e990d6440dfde4a297822bbc997794c40d5e135cf88a2650e4a89be",
+  "diagnosticPanelSha256": "6678f94e8f4e8630fa7aa0c18a6d6deb9d79484ac216a687a1b853986f0c4811",
   "claimEvidenceSha256": "10feaf9c9c731f0f6f84d8c99830e13d81ac698a8c249a046923ab623e048591",
   "assessment": {
-    "passed": false,
-    "supportedOpportunities": 2,
+    "passed": true,
+    "supportedOpportunities": 3,
     "checks": [
       {
         "gate": "minimumResolvedSignals",
-        "passed": false,
-        "observed": 5,
+        "passed": true,
+        "observed": 7,
         "required": 7
       },
       {
         "gate": "maximumUnresolvedShare",
         "passed": true,
-        "observed": 0.1667,
+        "observed": 0.2222,
         "maximum": 0.25
       },
       {
         "gate": "economicMargin",
         "passed": true,
-        "observed": 0.05709999999999993,
+        "observed": 0.0635,
         "minimum": 0.02
       },
       {
@@ -46,29 +46,30 @@
       },
       {
         "gate": "minimumPaired",
-        "passed": false,
-        "observed": 8,
+        "passed": true,
+        "observed": 24,
         "minimum": 20
       },
       {
         "gate": "pairedNull",
-        "passed": false,
+        "passed": true,
         "observed": 0,
+        "estimate": 0.0357,
         "minimumExclusive": 0
       },
       {
         "gate": "maximumSubgroupOverturnRegression",
-        "passed": false,
+        "passed": true,
         "subgroup": [
           {
             "industry": "ConsumerStaples",
-            "candidateResolvedSignals": 1,
+            "candidateResolvedSignals": 2,
             "primaryRateRegression": 0
           },
           {
             "industry": "Industrials",
-            "candidateResolvedSignals": 2,
-            "primaryRateRegression": 0
+            "candidateResolvedSignals": 3,
+            "primaryRateRegression": -0.0833
           },
           {
             "industry": "Technology",
@@ -79,28 +80,28 @@
         "leaveOneSectorOut": [
           {
             "excludedSector": "ConsumerStaples",
+            "candidateResolvedSignals": 5,
+            "primaryRateRegression": -0.0667
+          },
+          {
+            "excludedSector": "Industrials",
             "candidateResolvedSignals": 4,
             "primaryRateRegression": -0.05
           },
           {
-            "excludedSector": "Industrials",
-            "candidateResolvedSignals": 3,
-            "primaryRateRegression": -0.0833
-          },
-          {
             "excludedSector": "Technology",
-            "candidateResolvedSignals": 3,
-            "primaryRateRegression": 0
+            "candidateResolvedSignals": 5,
+            "primaryRateRegression": -0.0571
           }
         ],
         "maximum": 0.05,
-        "minimumSize": 5
+        "minimumSize": 2
       },
       {
         "gate": "comparisonCoverageNonInferiority",
-        "passed": false,
-        "observed": -0.5834,
-        "minimum": -0.05
+        "passed": true,
+        "observed": -5,
+        "minimum": -5
       }
     ],
     "baseline": {
@@ -110,42 +111,42 @@
       "outputRate": 0.9722,
       "comparisonCount": 33,
       "comparisonRate": 0.9167,
-      "outcomeResolvedCount": 18,
-      "outcomeResolutionRate": 0.5,
+      "outcomeResolvedCount": 28,
+      "outcomeResolutionRate": 0.7778,
       "refusalCount": 1,
       "refusalRate": 0.0278,
       "quotePresentCount": 35,
       "quoteMissingCount": 1,
-      "resolvedCount": 17,
-      "unresolvedCount": 17,
-      "unresolvedShare": 0.3,
+      "resolvedCount": 27,
+      "unresolvedCount": 7,
+      "unresolvedShare": 0.1818,
       "unresolvedShareDefinition": "unresolvedSignals / signalCount; missing quotes and refusals remain in separate coverage accounting",
-      "signalCount": 10,
-      "resolvedSignals": 7,
-      "unresolvedSignals": 3,
+      "signalCount": 11,
+      "resolvedSignals": 9,
+      "unresolvedSignals": 2,
       "signalCountReconciles": true,
       "classificationCounts": {
-        "supported": 2,
-        "overturned": 13,
-        "continuation-dependent": 2,
-        "insufficient-evidence": 19
+        "supported": 3,
+        "overturned": 21,
+        "continuation-dependent": 3,
+        "insufficient-evidence": 9
       },
-      "primaryRate": 0.8571,
+      "primaryRate": 0.7778,
       "missedOpportunityCount": 2,
-      "missedOpportunityRate": 1,
+      "missedOpportunityRate": 0.6667,
       "signalInterval": {
-        "estimate": 0.8571,
-        "lower95": 0.5714,
+        "estimate": 0.7778,
+        "lower95": 0.5556,
         "upper95": 1,
-        "clusters": 7,
+        "clusters": 9,
         "replicates": 2000,
         "validReplicates": 2000
       },
       "missedOpportunityInterval": {
-        "estimate": 1,
-        "lower95": 1,
+        "estimate": 0.6667,
+        "lower95": 0.3333,
         "upper95": 1,
-        "clusters": 2,
+        "clusters": 3,
         "replicates": 2000,
         "validReplicates": 2000
       }
@@ -155,69 +156,69 @@
       "coverageReconciles": true,
       "outputCount": 35,
       "outputRate": 0.9722,
-      "comparisonCount": 12,
-      "comparisonRate": 0.3333,
-      "outcomeResolvedCount": 18,
-      "outcomeResolutionRate": 0.5,
+      "comparisonCount": 28,
+      "comparisonRate": 0.7778,
+      "outcomeResolvedCount": 28,
+      "outcomeResolutionRate": 0.7778,
       "refusalCount": 1,
       "refusalRate": 0.0278,
       "quotePresentCount": 35,
       "quoteMissingCount": 1,
-      "resolvedCount": 8,
-      "unresolvedCount": 17,
-      "unresolvedShare": 0.1667,
+      "resolvedCount": 24,
+      "unresolvedCount": 7,
+      "unresolvedShare": 0.2222,
       "unresolvedShareDefinition": "unresolvedSignals / signalCount; missing quotes and refusals remain in separate coverage accounting",
-      "signalCount": 6,
-      "resolvedSignals": 5,
-      "unresolvedSignals": 1,
+      "signalCount": 9,
+      "resolvedSignals": 7,
+      "unresolvedSignals": 2,
       "signalCountReconciles": true,
       "classificationCounts": {
-        "supported": 1,
-        "overturned": 5,
-        "continuation-dependent": 2,
-        "insufficient-evidence": 28
+        "supported": 3,
+        "overturned": 18,
+        "continuation-dependent": 3,
+        "insufficient-evidence": 12
       },
-      "primaryRate": 0.8,
+      "primaryRate": 0.7143,
       "missedOpportunityCount": 2,
-      "missedOpportunityRate": 1,
+      "missedOpportunityRate": 0.6667,
       "signalInterval": {
-        "estimate": 0.8,
-        "lower95": 0.4,
+        "estimate": 0.7143,
+        "lower95": 0.4286,
         "upper95": 1,
-        "clusters": 5,
+        "clusters": 7,
         "replicates": 2000,
         "validReplicates": 2000
       },
       "missedOpportunityInterval": {
-        "estimate": 1,
-        "lower95": 1,
+        "estimate": 0.6667,
+        "lower95": 0.3333,
         "upper95": 1,
-        "clusters": 2,
+        "clusters": 3,
         "replicates": 2000,
         "validReplicates": 2000
       }
     }
   },
-  "pointComparisonChange": -0.5834,
+  "pointComparisonChange": -0.1389,
   "comparisonLossWarnings": {
-    "CASH_UNAVAILABLE": 17,
-    "ROUTE_UNVERIFIED": 8,
-    "MODEL_DISAGREEMENT": 0,
+    "CASH_UNAVAILABLE": 1,
+    "ROUTE_UNVERIFIED": 1,
+    "MODEL_DISAGREEMENT": 1,
     "TINY_PRICED_BASE": 1
   },
   "outcomeCapacity": {
-    "maximumPairedWithCurrentComparisons": 12,
-    "maximumResolvedSignalsWithCurrentComparisons": 6
+    "maximumPairedWithCurrentComparisons": 28,
+    "maximumResolvedSignalsWithCurrentComparisons": 9
   },
   "issuers": [
     {
       "cik": 1001250,
       "ticker": "EL",
       "price": 94.31,
-      "outcome": "insufficient-evidence",
+      "outcome": "overturned",
       "ownershipEvidence": {
-        "shareEvidence": false,
-        "cashEvidence": false,
+        "shareEvidence": true,
+        "cashEvidence": true,
         "claimEvidence": true,
         "distributions": []
       },
@@ -235,26 +236,27 @@
         "refusalReasons": [],
         "fairValue": 77.66,
         "modelValue": 77.66,
-        "classification": "insufficient-evidence",
+        "classification": "overturned",
         "signalResolved": false
       },
       "v4": {
         "model": "symmetricBlend",
         "outputStatus": "ok",
-        "quoteComparable": false,
-        "fairValue": 54.61,
-        "modelValue": 54.61,
-        "classification": "insufficient-evidence",
+        "quoteComparable": true,
+        "fairValue": 66.73,
+        "modelValue": 66.73,
+        "classification": "overturned",
         "signal": false,
-        "signalMargin": null,
+        "signalMargin": -0.4133,
         "signalResolved": false,
-        "comparability": "scenario",
+        "comparability": "comparable",
         "warnings": [
           "CAPPED_GROWTH",
           "SHORT_HISTORY",
           "PERSISTENT_STEP_BASE",
-          "CASH_UNAVAILABLE",
-          "PAYOUT_DERIVED"
+          "CASH_PERIOD_LAG",
+          "PAYOUT_DERIVED",
+          "BASE_TREND_ADJUSTED"
         ],
         "refusalReasons": []
       }
@@ -291,8 +293,8 @@
         "model": "symmetricBlend",
         "outputStatus": "ok",
         "quoteComparable": false,
-        "fairValue": 17.35,
-        "modelValue": 17.35,
+        "fairValue": 10.68,
+        "modelValue": 10.68,
         "classification": "insufficient-evidence",
         "signal": false,
         "signalMargin": null,
@@ -301,9 +303,8 @@
         "warnings": [
           "SHORT_HISTORY",
           "NO_WINDOW_ZERO_START",
-          "NORMALIZED_EPS",
-          "CASH_UNAVAILABLE",
-          "PAYOUT_DERIVED"
+          "CASH_DIVERGENCE",
+          "NORMALIZED_EPS"
         ],
         "refusalReasons": []
       }
@@ -347,18 +348,19 @@
       "v4": {
         "model": "symmetricBlend",
         "outputStatus": "ok",
-        "quoteComparable": false,
-        "fairValue": 118.27,
-        "modelValue": 118.27,
+        "quoteComparable": true,
+        "fairValue": 114.14,
+        "modelValue": 114.14,
         "classification": "insufficient-evidence",
-        "signal": false,
-        "signalMargin": null,
+        "signal": true,
+        "signalMargin": 0.5861,
         "signalResolved": false,
-        "comparability": "scenario",
+        "comparability": "comparable",
         "warnings": [
           "PERSISTENT_STEP_BASE",
-          "ROUTE_UNVERIFIED",
-          "PAYOUT_DERIVED"
+          "PAYOUT_DERIVED",
+          "BASE_TREND_ADJUSTED",
+          "REINVESTMENT_QUALITY"
         ],
         "refusalReasons": []
       }
@@ -367,10 +369,10 @@
       "cik": 1067701,
       "ticker": "URI",
       "price": 62.19,
-      "outcome": "insufficient-evidence",
+      "outcome": "supported",
       "ownershipEvidence": {
         "shareEvidence": true,
-        "cashEvidence": false,
+        "cashEvidence": true,
         "claimEvidence": true,
         "distributions": []
       },
@@ -388,19 +390,19 @@
         "refusalReasons": [],
         "fairValue": 290.2,
         "modelValue": 290.2,
-        "classification": "insufficient-evidence",
-        "signalResolved": false
+        "classification": "supported",
+        "signalResolved": true
       },
       "v4": {
         "model": "symmetricBlend",
         "outputStatus": "ok",
         "quoteComparable": true,
-        "fairValue": 338.43,
-        "modelValue": 338.43,
-        "classification": "insufficient-evidence",
+        "fairValue": 345.41,
+        "modelValue": 345.41,
+        "classification": "supported",
         "signal": true,
-        "signalMargin": 0.8162,
-        "signalResolved": false,
+        "signalMargin": 0.82,
+        "signalResolved": true,
         "comparability": "comparable",
         "warnings": [
           "CAPPED_GROWTH",
@@ -409,7 +411,8 @@
           "CASH_MIDPOINT",
           "NORMALIZED_EPS",
           "PERSISTENT_STEP_BASE",
-          "PAYOUT_DERIVED"
+          "PAYOUT_DERIVED",
+          "BASE_TREND_ADJUSTED"
         ],
         "refusalReasons": []
       }
@@ -418,10 +421,10 @@
       "cik": 1124198,
       "ticker": "FLR",
       "price": 53.7,
-      "outcome": "insufficient-evidence",
+      "outcome": "overturned",
       "ownershipEvidence": {
         "shareEvidence": true,
-        "cashEvidence": false,
+        "cashEvidence": true,
         "claimEvidence": true,
         "distributions": []
       },
@@ -439,7 +442,7 @@
         "refusalReasons": [],
         "fairValue": 46.74,
         "modelValue": 46.74,
-        "classification": "insufficient-evidence",
+        "classification": "overturned",
         "signalResolved": false
       },
       "v4": {
@@ -448,14 +451,13 @@
         "quoteComparable": true,
         "fairValue": 30.93,
         "modelValue": 30.93,
-        "classification": "insufficient-evidence",
+        "classification": "overturned",
         "signal": false,
         "signalMargin": -0.7362,
         "signalResolved": false,
         "comparability": "comparable",
         "warnings": [
-          "REGIME_UNCERTAIN",
-          "PAYOUT_DERIVED"
+          "REGIME_UNCERTAIN"
         ],
         "refusalReasons": []
       }
@@ -464,9 +466,9 @@
       "cik": 1413329,
       "ticker": "PM",
       "price": 98.11,
-      "outcome": "insufficient-evidence",
+      "outcome": "overturned",
       "ownershipEvidence": {
-        "shareEvidence": false,
+        "shareEvidence": true,
         "cashEvidence": true,
         "claimEvidence": true,
         "distributions": []
@@ -485,7 +487,7 @@
         "refusalReasons": [],
         "fairValue": 78.03,
         "modelValue": 78.03,
-        "classification": "insufficient-evidence",
+        "classification": "overturned",
         "signalResolved": false
       },
       "v4": {
@@ -494,7 +496,7 @@
         "quoteComparable": true,
         "fairValue": 72.35,
         "modelValue": 72.35,
-        "classification": "insufficient-evidence",
+        "classification": "overturned",
         "signal": false,
         "signalMargin": -0.356,
         "signalResolved": false,
@@ -536,20 +538,20 @@
       "v4": {
         "model": "symmetricBlend",
         "outputStatus": "ok",
-        "quoteComparable": false,
+        "quoteComparable": true,
         "fairValue": 56.89,
         "modelValue": 56.89,
-        "classification": "insufficient-evidence",
+        "classification": "overturned",
         "signal": false,
-        "signalMargin": null,
+        "signalMargin": -0.4048,
         "signalResolved": false,
-        "comparability": "scenario",
+        "comparability": "comparable",
         "warnings": [
           "CAPPED_GROWTH",
           "SHORT_HISTORY",
           "PERSISTENT_STEP_BASE",
-          "ROUTE_UNVERIFIED",
-          "PAYOUT_DERIVED"
+          "PAYOUT_DERIVED",
+          "BASE_TREND_ADJUSTED"
         ],
         "refusalReasons": []
       }
@@ -596,8 +598,7 @@
         "warnings": [
           "SHORT_HISTORY",
           "NO_WINDOW_ZERO_START",
-          "CASH_MIDPOINT",
-          "PAYOUT_DERIVED"
+          "CASH_MIDPOINT"
         ],
         "refusalReasons": []
       }
@@ -609,7 +610,7 @@
       "outcome": "insufficient-evidence",
       "ownershipEvidence": {
         "shareEvidence": false,
-        "cashEvidence": false,
+        "cashEvidence": true,
         "claimEvidence": true,
         "distributions": []
       },
@@ -679,38 +680,37 @@
       },
       "v3": {
         "model": "v3",
-        "base": 16.95,
-        "signal": false,
-        "signalMargin": -0.046,
-        "marginOfSafetyPct": -4.6,
-        "cashProxyDiagnostic": 1.1567,
+        "base": 21.62,
+        "signal": true,
+        "signalMargin": 0.1799,
+        "marginOfSafetyPct": 17.99,
+        "cashProxyDiagnostic": 1.4756,
         "replayConsistent": true,
         "outputStatus": "ok",
         "quoteComparable": true,
         "comparisonStatus": "ok",
         "refusalReasons": [],
-        "fairValue": 16.95,
-        "modelValue": 16.95,
+        "fairValue": 21.62,
+        "modelValue": 21.62,
         "classification": "insufficient-evidence",
         "signalResolved": false
       },
       "v4": {
         "model": "symmetricBlend",
         "outputStatus": "ok",
-        "quoteComparable": false,
-        "fairValue": 16.95,
-        "modelValue": 16.95,
+        "quoteComparable": true,
+        "fairValue": 23.17,
+        "modelValue": 23.17,
         "classification": "insufficient-evidence",
-        "signal": false,
-        "signalMargin": null,
+        "signal": true,
+        "signalMargin": 0.2348,
         "signalResolved": false,
-        "comparability": "scenario",
+        "comparability": "comparable",
         "warnings": [
           "SHORT_HISTORY",
           "NO_WINDOW_ZERO_START",
           "STALE_DATA",
-          "CASH_UNAVAILABLE",
-          "PAYOUT_DERIVED"
+          "CASH_MIDPOINT"
         ],
         "refusalReasons": []
       }
@@ -719,10 +719,10 @@
       "cik": 1652044,
       "ticker": "GOOG",
       "price": 744.95,
-      "outcome": "insufficient-evidence",
+      "outcome": "continuation-dependent",
       "ownershipEvidence": {
-        "shareEvidence": false,
-        "cashEvidence": false,
+        "shareEvidence": true,
+        "cashEvidence": true,
         "claimEvidence": true,
         "distributions": []
       },
@@ -740,28 +740,26 @@
         "refusalReasons": [],
         "fairValue": 288.32,
         "modelValue": 288.32,
-        "classification": "insufficient-evidence",
+        "classification": "continuation-dependent",
         "signalResolved": false
       },
       "v4": {
         "model": "symmetricBlend",
         "outputStatus": "ok",
-        "quoteComparable": false,
-        "fairValue": 288.32,
-        "modelValue": 288.32,
-        "classification": "insufficient-evidence",
+        "quoteComparable": true,
+        "fairValue": 260.05,
+        "modelValue": 260.05,
+        "classification": "continuation-dependent",
         "signal": false,
-        "signalMargin": null,
+        "signalMargin": -1.8646,
         "signalResolved": false,
-        "comparability": "scenario",
+        "comparability": "comparable",
         "warnings": [
           "SHORT_HISTORY",
           "NO_WINDOW_ZERO_START",
           "STALE_DATA",
           "OWNER_BASE_GAP",
-          "BASE_HISTORY_SHORT",
-          "CASH_UNAVAILABLE",
-          "ROUTE_UNVERIFIED"
+          "BASE_HISTORY_SHORT"
         ],
         "refusalReasons": []
       }
@@ -845,18 +843,18 @@
         "model": "symmetricBlend",
         "outputStatus": "ok",
         "quoteComparable": true,
-        "fairValue": 25.04,
-        "modelValue": 25.04,
+        "fairValue": 24.5,
+        "modelValue": 24.5,
         "classification": "overturned",
         "signal": false,
-        "signalMargin": -1.8215,
+        "signalMargin": -1.8837,
         "signalResolved": false,
         "comparability": "comparable",
         "warnings": [
           "CASH_DIVERGENCE",
           "NORMALIZED_EPS",
           "REGIME_UNCERTAIN",
-          "PAYOUT_DERIVED"
+          "BASE_TREND_ADJUSTED"
         ],
         "refusalReasons": []
       }
@@ -865,10 +863,10 @@
       "cik": 217346,
       "ticker": "TXT",
       "price": 36.46,
-      "outcome": "insufficient-evidence",
+      "outcome": "overturned",
       "ownershipEvidence": {
         "shareEvidence": true,
-        "cashEvidence": false,
+        "cashEvidence": true,
         "claimEvidence": true,
         "distributions": []
       },
@@ -886,23 +884,24 @@
         "refusalReasons": [],
         "fairValue": 32.2,
         "modelValue": 32.2,
-        "classification": "insufficient-evidence",
+        "classification": "overturned",
         "signalResolved": false
       },
       "v4": {
         "model": "symmetricBlend",
         "outputStatus": "ok",
         "quoteComparable": true,
-        "fairValue": 35,
-        "modelValue": 35,
-        "classification": "insufficient-evidence",
+        "fairValue": 34.83,
+        "modelValue": 34.83,
+        "classification": "overturned",
         "signal": false,
-        "signalMargin": -0.0417,
+        "signalMargin": -0.0468,
         "signalResolved": false,
         "comparability": "comparable",
         "warnings": [
           "CASH_DIVERGENCE",
-          "PAYOUT_DERIVED"
+          "PAYOUT_DERIVED",
+          "BASE_TREND_ADJUSTED"
         ],
         "refusalReasons": []
       }
@@ -920,37 +919,36 @@
       },
       "v3": {
         "model": "v3",
-        "base": 65.26,
+        "base": 48.75,
         "signal": true,
-        "signalMargin": 0.2862,
-        "marginOfSafetyPct": 28.62,
-        "cashProxyDiagnostic": 2.7638,
+        "signalMargin": 0.0445,
+        "marginOfSafetyPct": 4.45,
+        "cashProxyDiagnostic": 2.5908,
         "replayConsistent": true,
         "outputStatus": "ok",
         "quoteComparable": true,
         "comparisonStatus": "ok",
         "refusalReasons": [],
-        "fairValue": 65.26,
-        "modelValue": 65.26,
+        "fairValue": 48.75,
+        "modelValue": 48.75,
         "classification": "overturned",
         "signalResolved": true
       },
       "v4": {
         "model": "symmetricBlend",
         "outputStatus": "ok",
-        "quoteComparable": false,
-        "fairValue": 50.79,
-        "modelValue": 50.79,
-        "classification": "insufficient-evidence",
+        "quoteComparable": true,
+        "fairValue": 42.21,
+        "modelValue": 42.21,
+        "classification": "overturned",
         "signal": false,
-        "signalMargin": null,
+        "signalMargin": -0.1035,
         "signalResolved": false,
-        "comparability": "scenario",
+        "comparability": "comparable",
         "warnings": [
-          "CAPPED_GROWTH",
           "PERSISTENT_STEP_BASE",
-          "ROUTE_UNVERIFIED",
-          "PAYOUT_DERIVED"
+          "PAYOUT_DERIVED",
+          "BASE_TREND_ADJUSTED"
         ],
         "refusalReasons": []
       }
@@ -1035,16 +1033,17 @@
         "model": "symmetricBlend",
         "outputStatus": "ok",
         "quoteComparable": true,
-        "fairValue": 69.75,
-        "modelValue": 69.75,
+        "fairValue": 70.33,
+        "modelValue": 70.33,
         "classification": "overturned",
         "signal": true,
-        "signalMargin": 0.2204,
+        "signalMargin": 0.2268,
         "signalResolved": true,
         "comparability": "comparable",
         "warnings": [
           "CASH_DIVERGENCE",
-          "PAYOUT_DERIVED"
+          "PAYOUT_DERIVED",
+          "BASE_TREND_ADJUSTED"
         ],
         "refusalReasons": []
       }
@@ -1053,46 +1052,46 @@
       "cik": 48465,
       "ticker": "HORMEL",
       "price": 43.24,
-      "outcome": "insufficient-evidence",
+      "outcome": "overturned",
       "ownershipEvidence": {
-        "shareEvidence": false,
-        "cashEvidence": false,
+        "shareEvidence": true,
+        "cashEvidence": true,
         "claimEvidence": true,
         "distributions": []
       },
       "v3": {
         "model": "v3",
-        "base": 52.23,
+        "base": 55.63,
         "signal": true,
-        "signalMargin": 0.1721,
-        "marginOfSafetyPct": 17.21,
-        "cashProxyDiagnostic": 2.4524,
+        "signalMargin": 0.2227,
+        "marginOfSafetyPct": 22.27,
+        "cashProxyDiagnostic": 2.6121,
         "replayConsistent": true,
         "outputStatus": "ok",
         "quoteComparable": true,
         "comparisonStatus": "ok",
         "refusalReasons": [],
-        "fairValue": 52.23,
-        "modelValue": 52.23,
-        "classification": "insufficient-evidence",
-        "signalResolved": false
+        "fairValue": 55.63,
+        "modelValue": 55.63,
+        "classification": "overturned",
+        "signalResolved": true
       },
       "v4": {
         "model": "symmetricBlend",
         "outputStatus": "ok",
-        "quoteComparable": false,
-        "fairValue": 37.04,
-        "modelValue": 37.04,
-        "classification": "insufficient-evidence",
-        "signal": false,
-        "signalMargin": null,
-        "signalResolved": false,
-        "comparability": "scenario",
+        "quoteComparable": true,
+        "fairValue": 48.49,
+        "modelValue": 48.49,
+        "classification": "overturned",
+        "signal": true,
+        "signalMargin": 0.1083,
+        "signalResolved": true,
+        "comparability": "comparable",
         "warnings": [
           "STALE_DATA",
-          "CASH_PERIOD_LAG",
-          "CASH_UNAVAILABLE",
-          "PAYOUT_DERIVED"
+          "PERSISTENT_STEP_BASE",
+          "PAYOUT_DERIVED",
+          "BASE_TREND_ADJUSTED"
         ],
         "refusalReasons": []
       }
@@ -1129,18 +1128,16 @@
         "model": "symmetricBlend",
         "outputStatus": "ok",
         "quoteComparable": false,
-        "fairValue": 39.32,
-        "modelValue": 39.32,
+        "fairValue": 44.13,
+        "modelValue": 44.13,
         "classification": "insufficient-evidence",
         "signal": false,
         "signalMargin": null,
         "signalResolved": false,
-        "comparability": "scenario",
+        "comparability": "comparable",
         "warnings": [
           "PRICE_MISSING",
           "NORMALIZED_EPS",
-          "CASH_PERIOD_LAG",
-          "CASH_UNAVAILABLE",
           "PAYOUT_DERIVED"
         ],
         "refusalReasons": []
@@ -1177,21 +1174,19 @@
       "v4": {
         "model": "symmetricBlend",
         "outputStatus": "ok",
-        "quoteComparable": false,
-        "fairValue": 41.08,
-        "modelValue": 41.08,
+        "quoteComparable": true,
+        "fairValue": 26.86,
+        "modelValue": 26.86,
         "classification": "insufficient-evidence",
         "signal": false,
-        "signalMargin": null,
+        "signalMargin": -1.85,
         "signalResolved": false,
-        "comparability": "scenario",
+        "comparability": "comparable",
         "warnings": [
-          "SHORT_HISTORY",
-          "NO_WINDOW_ZERO_START",
           "CASH_MIDPOINT",
           "NORMALIZED_EPS",
-          "ROUTE_UNVERIFIED",
-          "PAYOUT_DERIVED"
+          "REGIME_UNCERTAIN",
+          "BASE_TREND_ADJUSTED"
         ],
         "refusalReasons": []
       }
@@ -1227,19 +1222,18 @@
       "v4": {
         "model": "symmetricBlend",
         "outputStatus": "ok",
-        "quoteComparable": false,
-        "fairValue": 39.62,
-        "modelValue": 39.62,
-        "classification": "insufficient-evidence",
+        "quoteComparable": true,
+        "fairValue": 44.24,
+        "modelValue": 44.24,
+        "classification": "overturned",
         "signal": false,
-        "signalMargin": null,
+        "signalMargin": -2.0405,
         "signalResolved": false,
-        "comparability": "scenario",
+        "comparability": "comparable",
         "warnings": [
           "NORMALIZED_EPS",
           "REGIME_UNCERTAIN",
-          "CASH_PERIOD_LAG",
-          "CASH_UNAVAILABLE"
+          "BASE_TREND_ADJUSTED"
         ],
         "refusalReasons": []
       }
@@ -1276,8 +1270,8 @@
         "model": "symmetricBlend",
         "outputStatus": "ok",
         "quoteComparable": false,
-        "fairValue": 37.54,
-        "modelValue": 37.54,
+        "fairValue": 40.72,
+        "modelValue": 40.72,
         "classification": "insufficient-evidence",
         "signal": false,
         "signalMargin": null,
@@ -1285,10 +1279,10 @@
         "comparability": "scenario",
         "warnings": [
           "CAPPED_GROWTH",
+          "CASH_DIVERGENCE",
           "PERSISTENT_STEP_BASE",
-          "CASH_UNAVAILABLE",
-          "ROUTE_UNVERIFIED",
-          "PAYOUT_DERIVED"
+          "PAYOUT_DERIVED",
+          "BASE_TREND_ADJUSTED"
         ],
         "refusalReasons": []
       }
@@ -1325,18 +1319,18 @@
         "model": "symmetricBlend",
         "outputStatus": "ok",
         "quoteComparable": true,
-        "fairValue": 8.1,
-        "modelValue": 8.1,
+        "fairValue": 7.78,
+        "modelValue": 7.78,
         "classification": "supported",
         "signal": false,
-        "signalMargin": -1.6148,
+        "signalMargin": -1.7224,
         "signalResolved": false,
         "comparability": "comparable",
         "warnings": [
           "STALE_DATA",
           "REGIME_UNCERTAIN",
           "PERSISTENT_STEP_BASE",
-          "PAYOUT_DERIVED"
+          "BASE_TREND_ADJUSTED"
         ],
         "refusalReasons": []
       }
@@ -1372,19 +1366,18 @@
       "v4": {
         "model": "symmetricBlend",
         "outputStatus": "ok",
-        "quoteComparable": false,
-        "fairValue": 39.91,
-        "modelValue": 39.91,
-        "classification": "insufficient-evidence",
+        "quoteComparable": true,
+        "fairValue": 55.17,
+        "modelValue": 55.17,
+        "classification": "supported",
         "signal": false,
-        "signalMargin": null,
+        "signalMargin": -0.4972,
         "signalResolved": false,
-        "comparability": "scenario",
+        "comparability": "comparable",
         "warnings": [
           "SHORT_HISTORY",
           "NORMALIZED_EPS",
           "PERSISTENT_STEP_BASE",
-          "CASH_UNAVAILABLE",
           "PAYOUT_DERIVED"
         ],
         "refusalReasons": []
@@ -1432,8 +1425,7 @@
         "warnings": [
           "CASH_MIDPOINT",
           "NORMALIZED_EPS",
-          "REGIME_UNCERTAIN",
-          "PAYOUT_DERIVED"
+          "REGIME_UNCERTAIN"
         ],
         "refusalReasons": []
       }
@@ -1470,17 +1462,19 @@
         "model": "symmetricBlend",
         "outputStatus": "ok",
         "quoteComparable": false,
-        "fairValue": 47.99,
-        "modelValue": 47.99,
+        "fairValue": 28.59,
+        "modelValue": 28.59,
         "classification": "insufficient-evidence",
         "signal": false,
         "signalMargin": null,
         "signalResolved": false,
         "comparability": "scenario",
         "warnings": [
+          "CASH_DIVERGENCE",
           "PERSISTENT_STEP_BASE",
-          "CASH_UNAVAILABLE",
-          "PAYOUT_DERIVED"
+          "MODEL_DISAGREEMENT",
+          "PAYOUT_DERIVED",
+          "BASE_TREND_ADJUSTED"
         ],
         "refusalReasons": []
       }
@@ -1562,19 +1556,20 @@
       "v4": {
         "model": "symmetricBlend",
         "outputStatus": "ok",
-        "quoteComparable": false,
-        "fairValue": 29.49,
-        "modelValue": 29.49,
+        "quoteComparable": true,
+        "fairValue": 32.54,
+        "modelValue": 32.54,
         "classification": "insufficient-evidence",
         "signal": false,
-        "signalMargin": null,
+        "signalMargin": -0.3694,
         "signalResolved": false,
-        "comparability": "scenario",
+        "comparability": "comparable",
         "warnings": [
           "SHORT_HISTORY",
+          "CASH_DIVERGENCE",
           "CASH_PERIOD_LAG",
-          "CASH_UNAVAILABLE",
-          "PAYOUT_DERIVED"
+          "PAYOUT_DERIVED",
+          "REINVESTMENT_QUALITY"
         ],
         "refusalReasons": []
       }
@@ -1623,8 +1618,7 @@
           "NO_WINDOW_ZERO_START",
           "CASH_DIVERGENCE",
           "CASH_MIDPOINT",
-          "NORMALIZED_EPS",
-          "PAYOUT_DERIVED"
+          "NORMALIZED_EPS"
         ],
         "refusalReasons": []
       }
@@ -1660,18 +1654,17 @@
       "v4": {
         "model": "symmetricBlend",
         "outputStatus": "ok",
-        "quoteComparable": false,
-        "fairValue": 17.07,
-        "modelValue": 17.07,
-        "classification": "insufficient-evidence",
+        "quoteComparable": true,
+        "fairValue": 22.58,
+        "modelValue": 22.58,
+        "classification": "overturned",
         "signal": false,
-        "signalMargin": null,
+        "signalMargin": -1.6129,
         "signalResolved": false,
-        "comparability": "scenario",
+        "comparability": "comparable",
         "warnings": [
-          "REGIME_UNCERTAIN",
-          "CASH_PERIOD_LAG",
-          "CASH_UNAVAILABLE"
+          "CASH_DIVERGENCE",
+          "REGIME_UNCERTAIN"
         ],
         "refusalReasons": []
       }
@@ -1689,18 +1682,18 @@
       },
       "v3": {
         "model": "v3",
-        "base": 30.65,
+        "base": 22.03,
         "signal": false,
-        "signalMargin": -0.1977,
-        "marginOfSafetyPct": -19.77,
-        "cashProxyDiagnostic": 2.092,
+        "signalMargin": -0.6664,
+        "marginOfSafetyPct": -66.64,
+        "cashProxyDiagnostic": 1.5037,
         "replayConsistent": true,
         "outputStatus": "ok",
         "quoteComparable": true,
         "comparisonStatus": "ok",
         "refusalReasons": [],
-        "fairValue": 30.65,
-        "modelValue": 30.65,
+        "fairValue": 22.03,
+        "modelValue": 22.03,
         "classification": "overturned",
         "signalResolved": false
       },
@@ -1708,17 +1701,19 @@
         "model": "symmetricBlend",
         "outputStatus": "ok",
         "quoteComparable": false,
-        "fairValue": 20.92,
-        "modelValue": 20.92,
+        "fairValue": 12.27,
+        "modelValue": 12.27,
         "classification": "insufficient-evidence",
         "signal": false,
         "signalMargin": null,
         "signalResolved": false,
         "comparability": "scenario",
         "warnings": [
+          "CASH_DIVERGENCE",
+          "CASH_MIDPOINT",
           "NORMALIZED_EPS",
           "REGIME_UNCERTAIN",
-          "CASH_UNAVAILABLE"
+          "BASE_TREND_ADJUSTED"
         ],
         "refusalReasons": []
       }
@@ -1736,18 +1731,18 @@
       },
       "v3": {
         "model": "v3",
-        "base": 15.1,
+        "base": 30.21,
         "signal": false,
         "signalMargin": null,
         "marginOfSafetyPct": null,
-        "cashProxyDiagnostic": 1.0308,
+        "cashProxyDiagnostic": 2.0617,
         "replayConsistent": null,
         "outputStatus": "ok",
         "quoteComparable": false,
         "comparisonStatus": "refused",
         "refusalReasons": [],
-        "fairValue": 15.1,
-        "modelValue": 15.1,
+        "fairValue": 30.21,
+        "modelValue": 30.21,
         "classification": "insufficient-evidence",
         "signalResolved": false
       },
@@ -1755,21 +1750,17 @@
         "model": "symmetricBlend",
         "outputStatus": "ok",
         "quoteComparable": false,
-        "fairValue": 14.69,
-        "modelValue": 14.69,
+        "fairValue": 27.04,
+        "modelValue": 27.04,
         "classification": "insufficient-evidence",
         "signal": false,
         "signalMargin": null,
         "signalResolved": false,
-        "comparability": "scenario",
+        "comparability": "comparable",
         "warnings": [
           "SHORT_HISTORY",
           "NO_WINDOW_ZERO_START",
-          "STALE_DATA",
-          "NORMALIZED_EPS",
-          "CASH_PERIOD_LAG",
-          "ROUTE_UNVERIFIED",
-          "PAYOUT_DERIVED"
+          "STALE_DATA"
         ],
         "refusalReasons": []
       }
@@ -1778,9 +1769,9 @@
       "cik": 91419,
       "ticker": "SJM",
       "price": 129.84,
-      "outcome": "insufficient-evidence",
+      "outcome": "overturned",
       "ownershipEvidence": {
-        "shareEvidence": false,
+        "shareEvidence": true,
         "cashEvidence": true,
         "claimEvidence": true,
         "distributions": []
@@ -1799,27 +1790,26 @@
         "refusalReasons": [],
         "fairValue": 63.97,
         "modelValue": 63.97,
-        "classification": "insufficient-evidence",
+        "classification": "overturned",
         "signalResolved": false
       },
       "v4": {
         "model": "symmetricBlend",
         "outputStatus": "ok",
-        "quoteComparable": false,
-        "fairValue": 43.67,
-        "modelValue": 43.67,
-        "classification": "insufficient-evidence",
+        "quoteComparable": true,
+        "fairValue": 49.62,
+        "modelValue": 49.62,
+        "classification": "overturned",
         "signal": false,
-        "signalMargin": null,
+        "signalMargin": -1.6167,
         "signalResolved": false,
-        "comparability": "scenario",
+        "comparability": "comparable",
         "warnings": [
           "SHORT_HISTORY",
           "NORMALIZED_EPS",
           "REGIME_UNCERTAIN",
           "CASH_PERIOD_LAG",
-          "CASH_UNAVAILABLE",
-          "ROUTE_UNVERIFIED"
+          "BASE_TREND_ADJUSTED"
         ],
         "refusalReasons": []
       }
@@ -1828,10 +1818,10 @@
       "cik": 91440,
       "ticker": "SNA",
       "price": 156.99,
-      "outcome": "insufficient-evidence",
+      "outcome": "overturned",
       "ownershipEvidence": {
         "shareEvidence": true,
-        "cashEvidence": false,
+        "cashEvidence": true,
         "claimEvidence": true,
         "distributions": []
       },
@@ -1849,23 +1839,23 @@
         "refusalReasons": [],
         "fairValue": 137.08,
         "modelValue": 137.08,
-        "classification": "insufficient-evidence",
+        "classification": "overturned",
         "signalResolved": false
       },
       "v4": {
         "model": "symmetricBlend",
         "outputStatus": "ok",
-        "quoteComparable": false,
-        "fairValue": 80.24,
-        "modelValue": 80.24,
-        "classification": "insufficient-evidence",
+        "quoteComparable": true,
+        "fairValue": 108.86,
+        "modelValue": 108.86,
+        "classification": "overturned",
         "signal": false,
-        "signalMargin": null,
+        "signalMargin": -0.4421,
         "signalResolved": false,
-        "comparability": "scenario",
+        "comparability": "comparable",
         "warnings": [
-          "CASH_UNAVAILABLE",
-          "PAYOUT_DERIVED"
+          "PAYOUT_DERIVED",
+          "BASE_TREND_ADJUSTED"
         ],
         "refusalReasons": []
       }
@@ -1874,10 +1864,10 @@
       "cik": 96021,
       "ticker": "SYY",
       "price": 46.73,
-      "outcome": "insufficient-evidence",
+      "outcome": "overturned",
       "ownershipEvidence": {
         "shareEvidence": true,
-        "cashEvidence": false,
+        "cashEvidence": true,
         "claimEvidence": true,
         "distributions": []
       },
@@ -1895,25 +1885,23 @@
         "refusalReasons": [],
         "fairValue": 22.31,
         "modelValue": 22.31,
-        "classification": "insufficient-evidence",
+        "classification": "overturned",
         "signalResolved": false
       },
       "v4": {
         "model": "symmetricBlend",
         "outputStatus": "ok",
-        "quoteComparable": false,
-        "fairValue": 15.23,
-        "modelValue": 15.23,
-        "classification": "insufficient-evidence",
+        "quoteComparable": true,
+        "fairValue": 15.89,
+        "modelValue": 15.89,
+        "classification": "overturned",
         "signal": false,
-        "signalMargin": null,
+        "signalMargin": -1.9408,
         "signalResolved": false,
-        "comparability": "scenario",
+        "comparability": "comparable",
         "warnings": [
           "REGIME_UNCERTAIN",
-          "CASH_PERIOD_LAG",
-          "CASH_UNAVAILABLE",
-          "PAYOUT_DERIVED"
+          "BASE_TREND_ADJUSTED"
         ],
         "refusalReasons": []
       }
@@ -1949,18 +1937,19 @@
       "v4": {
         "model": "symmetricBlend",
         "outputStatus": "ok",
-        "quoteComparable": false,
-        "fairValue": 39.43,
-        "modelValue": 39.43,
-        "classification": "insufficient-evidence",
+        "quoteComparable": true,
+        "fairValue": 47.27,
+        "modelValue": 47.27,
+        "classification": "overturned",
         "signal": false,
-        "signalMargin": null,
+        "signalMargin": -0.2147,
         "signalResolved": false,
-        "comparability": "scenario",
+        "comparability": "comparable",
         "warnings": [
+          "CASH_DIVERGENCE",
           "PERSISTENT_STEP_BASE",
-          "CASH_UNAVAILABLE",
-          "PAYOUT_DERIVED"
+          "PAYOUT_DERIVED",
+          "BASE_TREND_ADJUSTED"
         ],
         "refusalReasons": []
       }

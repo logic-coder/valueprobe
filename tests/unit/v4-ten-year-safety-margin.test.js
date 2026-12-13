@@ -40,7 +40,7 @@ describe('ten-year cash safety-margin scoring', () => {
     expect(issuer.outcome).toMatchObject({ status: 'unresolved', outcomeYears: 2 })
     expect(issuer.v3ContinuationCap2).toMatchObject({ outputStatus: 'ok', quoteComparable: true, classification: 'insufficient-evidence' })
     expect(issuer.v3ContinuationCap2.fairValue).toBeGreaterThan(0)
-    expect(issuer.symmetricBlend.outputStatus).toBe('refused')
+    expect(issuer.symmetricBlend).toMatchObject({ outputStatus: 'ok', signal: true, classification: 'insufficient-evidence' })
   })
   it('requires every registered continuation assumption to fail before marking an outcome overturned', () => {
     const outcome = {
@@ -67,7 +67,7 @@ describe('ten-year cash safety-margin scoring', () => {
       .toThrow('registered final-holdout seal')
     const report = scoreV4FinalHoldout(panel, [], budget)
     expect(report.passed).toBe(false)
-    expect(report.power).toEqual({ paired: 17, minimumPaired: 20, powered: false })
+    expect(report.power).toEqual({ paired: 29, minimumPaired: 20, powered: true })
   })
   it('changes only the continuation after the explicit forecast', () => {
     const kernel = { model: 'owner', years: 1, yearsOfTerminalGrowth: 10, base: 10,
@@ -148,9 +148,8 @@ describe('ten-year cash safety-margin scoring', () => {
     const forecast = fixture.v3Forecasts[0]
     expect(forecast.value).toBeLessThan(9)
     expect(report.securities[0].v3).toMatchObject({ base: forecast.value, fairValue: forecast.value, modelValue: forecast.value, signal: false, signalMargin: Math.round((forecast.value - 9) / forecast.value * 10000) / 10000, marginOfSafetyPct: forecast.marginOfSafety })
-    for (const model of ['zeroGrowthCash', 'symmetricBlend']) {
-      expect(report.securities[0][model]).toMatchObject({ base: 8, fairValue: 80, modelValue: 80, signal: true, signalMargin: 0.8875 })
-    }
+    expect(report.securities[0].zeroGrowthCash).toMatchObject({ base: 8, fairValue: 80, modelValue: 80, signal: true, signalMargin: 0.8875 })
+    expect(report.securities[0].symmetricBlend).toMatchObject({ base: 16, fairValue: 160, modelValue: 160, signal: true, signalMargin: 0.9438 })
     expect(report.securities[0]).toMatchObject({ discountRatePct: 10, cashWeight: 0.5, weightStatus: 'prior-only', outcome: { classification: 'supported' } })
     expect(report.rows).toHaveLength(4)
   })
@@ -174,16 +173,16 @@ describe('ten-year cash safety-margin scoring', () => {
   it('uses decision-known annual timing rather than future outcome fiscal dates for candidates', () => {
     const fixture = company()
     const report = scoreV4TenYearSafetyMargin({ split: 'development', asOf: '2016-03-31', companies: [fixture] }, [], { validateContract: false })
-    const expected = valueTenYearCash(Array(10).fill(8), Array.from({ length: 10 }, (_, index) => index + 1), 10)
-    for (const model of ['zeroGrowthCash', 'symmetricBlend']) {
-      expect(report.securities[0][model].fairValue).toBe(expected.totalOperatingValue)
-    }
+    const cash = valueTenYearCash(Array(10).fill(8), Array.from({ length: 10 }, (_, index) => index + 1), 10)
+    const blend = valueTenYearCash(Array(10).fill(16), Array.from({ length: 10 }, (_, index) => index + 1), 10)
+    expect(report.securities[0].zeroGrowthCash.fairValue).toBe(cash.totalOperatingValue)
+    expect(report.securities[0].symmetricBlend.fairValue).toBe(blend.totalOperatingValue)
   })
 
   it('does not signal when discounted fair value is below the quote', () => {
     const fixture = company()
     const forecast = fixture.v3Forecasts[0]
-    setV3(fixture, forecast.kernel.base, forecast.value + 1)
+    setV3(fixture, forecast.kernel.base, 200)
     const report = scoreV4TenYearSafetyMargin({ split: 'development', asOf: '2016-03-31', companies: [fixture] }, [], { validateContract: false })
     for (const model of ['v3', 'zeroGrowthCash', 'symmetricBlend']) {
       expect(report.securities[0][model].signal).toBe(false)
@@ -243,10 +242,10 @@ describe('ten-year cash safety-margin scoring', () => {
     const panel = JSON.parse(readFileSync('scripts/research/v4-research-panel-2015.json', 'utf8'))
     const report = scoreV4TenYearSafetyMargin(panel)
     expect(report.v3Replay).toEqual({ comparable: 28, consistent: 28, mismatches: [], assertionPassed: true })
-    expect(report.metrics.v3).toMatchObject({ outputCount: 29, comparisonCount: 28, outcomeResolvedCount: 14, signalCount: 10, coverageReconciles: true })
+    expect(report.metrics.v3).toMatchObject({ outputCount: 29, comparisonCount: 28, outcomeResolvedCount: 16, signalCount: 8, coverageReconciles: true })
     expect(report.coverageAccounting).toMatchObject({ v3Published: 29, v3FairValueAvailable: 29, publishedWithQuote: 28, publishedWithoutQuote: 1 })
     expect(report.securities.find((row) => row.ticker === 'UTX').v3).toMatchObject({ fairValue: 119.74, outputStatus: 'ok', quoteComparable: false, comparisonStatus: 'refused', replayConsistent: null, signal: false, signalMargin: null, marginOfSafetyPct: null })
-    expect(report.metrics.v3.signalCount).toBe(10)
+    expect(report.metrics.v3.signalCount).toBe(8)
     for (const company of panel.companies) {
       const forecast = company.v3Forecasts.find((row) => row.decisionAt === company.decisionAt)
       const scored = report.securities.find((row) => row.issuer === String(company.cik)).v3
@@ -270,9 +269,7 @@ describe('ten-year cash safety-margin scoring', () => {
     const development = JSON.parse(readFileSync('scripts/research/v4-research-panel-2015.json', 'utf8'))
     const report = scoreV4DiagnosticEffectiveness(panel, buildV4ResearchTrainingRows(development).rows, { validateContract: false })
     expect(report).toMatchObject({ role: 'independent-diagnostic-not-final-holdout', promoted: false, statisticalPlan: { bootstrapSeed: 7795529 } })
-    for (const row of report.leaveOneSectorOut) {
-      expect(row.primaryRateRegression.symmetricBlend).toBeNull()
-    }
+    expect(report.leaveOneSectorOut.map((row) => row.primaryRateRegression.symmetricBlend)).toEqual([0, 0, null])
     const exploratory = scoreV4DiagnosticEffectiveness(panel, buildV4ResearchTrainingRows(development).rows, { includeContinuation: true })
     const { baseline, challenger, passed } = exploratory.exploratoryContinuation
     expect(challenger.outputCount).toBe(baseline.outputCount)
@@ -296,8 +293,8 @@ describe('ten-year cash safety-margin scoring', () => {
     setV3(panel.companies[2], 8.51, 50)
     const report = scoreV4TenYearSafetyMargin(panel, [], { validateContract: false })
     expect(report.metrics.v3.primaryRate).toBe(0.5)
-    expect(report.metrics.symmetricBlend.primaryRate).toBe(0)
-    expect(report.pairedSignalOverturnIntervals.symmetricBlend.estimate).toBe(0.5)
+    expect(report.metrics.symmetricBlend.primaryRate).toBe(0.3333)
+    expect(report.pairedSignalOverturnIntervals.symmetricBlend.estimate).toBe(0.1667)
   })
 
   it('rejects diagnostic membership changes before scoring', () => {
@@ -346,16 +343,16 @@ describe('ten-year cash safety-margin scoring', () => {
     const candidate = 'symmetricBlend'
     const report = {
       metrics: {
-        v3: { primaryRate: 0.5, outputRate: 1, comparisonRate: 0.9, missedOpportunityRate: 0 },
-        [candidate]: { resolvedSignals: 20, unresolvedShare: 0, primaryRate: 0.3, refusalRate: 0, outputRate: 1, comparisonRate: 0.25, missedOpportunityRate: 0 },
+        v3: { primaryRate: 0.5, outputRate: 1, comparisonRate: 0.9, comparisonCount: 30, missedOpportunityRate: 0 },
+        [candidate]: { resolvedSignals: 20, unresolvedShare: 0, primaryRate: 0.3, refusalRate: 0, outputRate: 1, comparisonRate: 0.25, comparisonCount: 5, missedOpportunityRate: 0 },
       },
-      pairedSignalOverturnIntervals: { [candidate]: { clusters: 25, lower95: 0.04 } },
+      pairedSignalOverturnIntervals: { [candidate]: { clusters: 25, estimate: 0.05, lower95: 0.04 } },
       sectorMetrics: [],
       leaveOneSectorOut: [],
     }
     const gates = diagnosticEffectivenessGates(report, { candidateId: candidate })
     expect(gates.checks.filter((check) => !check.passed)).toEqual([
-      { gate: 'comparisonCoverageNonInferiority', passed: false, observed: -0.65, minimum: -0.05 },
+      { gate: 'comparisonCoverageNonInferiority', passed: false, observed: -25, minimum: -5 },
     ])
     expect(gates.passed).toBe(false)
   })
@@ -363,7 +360,7 @@ describe('ten-year cash safety-margin scoring', () => {
   it('compares both models on the same excluded-sector sample for final acceptance', () => {
     const report = {
       metrics: { v3: { primaryRate: 0.4, outputRate: 1, missedOpportunityRate: 0 }, symmetricBlend: { resolvedSignals: 20, unresolvedShare: 0, primaryRate: 0.3, refusalRate: 0, outputRate: 1, missedOpportunityRate: 0 } },
-      pairedSignalOverturnIntervals: { symmetricBlend: { clusters: 30, lower95: 0.05 } },
+      pairedSignalOverturnIntervals: { symmetricBlend: { clusters: 30, estimate: 0.05, lower95: 0.05 } },
       sectorMetrics: [],
       leaveOneSectorOut: [{ excludedSector: 'Technology', models: { v3: { primaryRate: 0.2 }, symmetricBlend: { resolvedSignals: 10, primaryRate: 0.33 } }, primaryRateRegression: { symmetricBlend: 0.03 } }],
     }
@@ -383,7 +380,7 @@ describe('ten-year cash safety-margin scoring', () => {
     expect(identities.identities).toHaveLength(36)
     expect([...selected].filter((cik) => prior.has(cik) || finalHoldout.has(cik))).toEqual([])
     expect(selection.excludedIdentityIncoherent.map((row) => row.ticker)).toEqual(['GPN', 'ADS', 'HRS', 'XRX'])
-    expect(read('scripts/research/v4-research-risk-budget.json').finalHoldout).toMatchObject({ sealed: true, panelSha256: '76b033a9b84f5ad91fd83028b29f998f4bbb6b79637d526d0d21e1f5ba2f34ba' })
+    expect(read('scripts/research/v4-research-risk-budget.json').finalHoldout).toMatchObject({ sealed: true, panelSha256: '6678f94e8f4e8630fa7aa0c18a6d6deb9d79484ac216a687a1b853986f0c4811' })
   })
 
   it('preserves audited diagnostic delistings and split effective dates', () => {

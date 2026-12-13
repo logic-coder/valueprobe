@@ -15,14 +15,16 @@ function outcome (company) {
 describe('published candidate outcome evidence', () => {
   it('uses verified outcome cash for a company with a short model-entry history', () => {
     const company = evidence('PYPL')
-    expect(company.status).toBe('refused')
+    expect(company.status).toBe('eligible')
     expect(outcome(company)).toMatchObject({ status: 'resolved', outcomeYears: 10,
       ownershipEvidence: { shareEvidence: true, cashEvidence: true, claimEvidence: true } })
   })
 
   it('requires timely entry shares and matched cash and capex filings', () => {
-    const stale = evidence('PM')
+    const stale = evidence('KHC')
     expect(outcome(stale)).toMatchObject({ status: 'unresolved', ownershipEvidence: { shareEvidence: false } })
+    const timely = evidence('PM')
+    expect(outcome(timely)).toMatchObject({ status: 'resolved', ownershipEvidence: { shareEvidence: true } })
     const wrongFiling = evidence('PYPL')
     const capex = wrongFiling.observations[0].inputEvidence.find(row => row.inputRole === 'capital-expenditure')
     capex.source = 'https://www.sec.gov/Archives/edgar/another-filing'

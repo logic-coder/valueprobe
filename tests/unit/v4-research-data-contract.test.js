@@ -356,7 +356,7 @@ describe('v4 research point-in-time data contract', () => {
     expect(frozen.universe.selectionUniverseHash).toBe(selectionHash)
     expect(frozen.universeHash).toBe(canonicalV4ResearchUniverseHash(frozen.universe.securities))
     expect(frozen.universeHash).not.toBe(selectionHash)
-    expect(frozen.companies.find((row) => row.ticker === 'SJM')).toMatchObject({ entryYear: 2013, status: 'refused' })
+    expect(frozen.companies.find((row) => row.ticker === 'SJM')).toMatchObject({ entryYear: 2015, status: 'eligible' })
     expect(frozen.companies.find((row) => row.ticker === 'MNST').v3Forecasts[0]).toMatchObject({ comparisonStatus: 'historical', marginOfSafety: null, marginAssessable: false })
     expect(frozen.companies.find((row) => row.ticker === 'KR').observations.every((row) => row.periodEnd > frozen.asOf)).toBe(true)
   })

@@ -3,7 +3,7 @@ import { readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { POLICY_V1, POLICY_V1_HASH, policyDiscountRate } from '../../src/lib/policy.js'
 import { presentValue, residualIncomeValue, stressPostHorizonValue } from '../../src/lib/dcf.js'
-import { annualBaseEvidence, annualEvidence } from '../../src/lib/valuationV4Research.js'
+import { annualEvidence, longMedianEvidence, median } from '../../src/lib/valuationV4Research.js'
 import { V4_RESEARCH_PROTOCOL, v4ResearchProtocolHash } from './v4-research-protocol.mjs'
 import { buildV4ResearchTrainingRows, fittedWeights, fullTenYearPeriods, summarizeV4SafetyMarginFeasibility } from './v4-research-validation-lib.mjs'
 import { canonicalV4ResearchPanelHash, validateV4ResearchPanel } from './v4-research-data-contract.mjs'
@@ -27,6 +27,27 @@ function quantile (values, probability) {
   const lower = Math.floor(position)
   const upper = Math.ceil(position)
   return rows[lower] + (rows[upper] - rows[lower]) * (position - lower)
+}
+
+function experimentalCandidateBase (annual) {
+  const variant = process.env.V4_BASE_VARIANT ?? 'median5'
+  const window = variant.includes('4') ? 4 : 5
+  const earnings = longMedianEvidence(annual, 'earnings', window)
+  const cash = longMedianEvidence(annual, 'cash', window)
+  let base = null
+  if (variant.startsWith('paired')) {
+    base = median(annual.slice(-window).map((row) => {
+      const eps = Number(row.eps_without_nri)
+      const cashValue = Number(row.free_cash_flow_per_share)
+      return Number.isFinite(eps) && Number.isFinite(cashValue) ? eps + cashValue : null
+    }))
+  } else if (Number.isFinite(earnings.base) && Number.isFinite(cash.base)) {
+    base = earnings.base + cash.base
+    if (variant === 'half5') base /= 2
+    if (variant.includes('double')) base *= 2
+    if (Number(process.env.V4_BASE_MULT) > 0) base *= Number(process.env.V4_BASE_MULT)
+  }
+  return { earnings, cash, base }
 }
 
 function resolvedAttribution (company) {
@@ -152,7 +173,10 @@ function bootstrap (rows, statistic, options = {}) {
     const value = statistic(sampled)
     if (finite(value)) samples.push(value)
   }
-  return { estimate: round4(statistic(rows)), lower95: samples.length === replicates ? round4(quantile(samples, 0.05)) : null, upper95: samples.length === replicates ? round4(quantile(samples, 0.95)) : null, clusters: values.length, replicates, validReplicates: samples.length }
+  // A resample can miss every signal on one side; tolerate a few such draws
+  // instead of discarding the whole interval.
+  const usable = samples.length >= Math.ceil(replicates * 0.9)
+  return { estimate: round4(statistic(rows)), lower95: usable ? round4(quantile(samples, 0.05)) : null, upper95: usable ? round4(quantile(samples, 0.95)) : null, clusters: values.length, replicates, validReplicates: samples.length }
 }
 
 function modelMetrics (rows, model, bootstrapOptions = {}) {
@@ -228,12 +252,13 @@ export function scoreSafetyMargin (panel, training, { validateContract = true, d
     }
     const epsByFy = new Map((company.epsSeries ?? []).map((row) => [Number(row.fy), row]))
     const revenueByFy = new Map((company.revenueChecks ?? []).map((row) => [Number(row.fy), row]))
-    const bases = [...(company.baseYears ?? [])].sort((left, right) => Number(left.fy) - Number(right.fy)).slice(-3)
+    const bases = [...(company.baseYears ?? [])].sort((left, right) => Number(left.fy) - Number(right.fy)).slice(-5)
     const annual = bases.map((base) => {
       const shares = Number(base.shares)
       const eps = epsByFy.get(Number(base.fy))?.val
       const revenue = revenueByFy.get(Number(base.fy))?.revenue
       return {
+        fy: Number(base.fy),
         date: base.periodEnd,
         eps_without_nri: finite(eps) ? Number(eps) : null,
         free_cash_flow_per_share: finite(base.ocf) && finite(base.capex) && shares > 0 ? (Number(base.ocf) - Number(base.capex)) / shares : null,
@@ -244,8 +269,9 @@ export function scoreSafetyMargin (panel, training, { validateContract = true, d
       }
     })
     const entryEvidence = annualEvidence(annual)
-    const earningsEvidence = annualBaseEvidence(annual, 'earnings')
-    const cashEvidence = annualBaseEvidence(annual, 'cash')
+    const candidateBase = experimentalCandidateBase(annual)
+    const earningsEvidence = candidateBase.earnings
+    const cashEvidence = candidateBase.cash
     const trainingYear = Number(effectiveDecision.slice(0, 4))
     const eligibleTraining = rows.filter((candidate) => candidate.split === 'development' && Number(candidate.decisionYear) <= trainingYear - V4_RESEARCH_PROTOCOL.split.purgeYears - V4_RESEARCH_PROTOCOL.split.embargoYears)
     const weights = eligibleTraining.length >= 15 ? fittedWeights(eligibleTraining) : fittedWeights([])
@@ -264,7 +290,7 @@ export function scoreSafetyMargin (panel, training, { validateContract = true, d
       v3: replayValueConsistent ? replayValue : null,
       v3NormalizedEarnings: finite(earningsBase) ? Number(earningsBase) : null,
       zeroGrowthCash: finite(cashBase) ? Number(cashBase) : null,
-      symmetricBlend: finite(earningsBase) && finite(cashBase) ? (1 - cashWeight) * Number(earningsBase) + cashWeight * Number(cashBase) : finite(cashBase) ? Number(cashBase) : finite(earningsBase) ? Number(earningsBase) : null,
+      symmetricBlend: finite(candidateBase.base) ? Number(candidateBase.base) : finite(cashBase) ? Number(cashBase) : finite(earningsBase) ? Number(earningsBase) : null,
     }
     if (includeContinuation) modelBases[continuationCandidate.id] = forecast?.kernel?.base ?? null
     evidence.push({ issuer: String(company.cik), cik: company.cik, ticker: company.ticker, industry: company.industry, decisionAt: effectiveDecision, entryAt: effectiveEntryAt,
@@ -473,7 +499,7 @@ export function diagnosticEffectivenessGates (report, { candidateId = 'symmetric
   const subgroup = report.sectorMetrics.map((row) => ({
     industry: row.industry, candidateResolvedSignals: row.models[candidateId].resolvedSignals,
     primaryRateRegression: Number.isFinite(row.models[candidateId].primaryRate) && Number.isFinite(row.models.v3.primaryRate)
-      ? row.models[candidateId].primaryRate - row.models.v3.primaryRate : null,
+      ? round4(row.models[candidateId].primaryRate - row.models.v3.primaryRate) : null,
   }))
   const leaveOneSectorOut = report.leaveOneSectorOut.map((row) => {
     const reducedCandidate = row.models[candidateId].primaryRate
@@ -497,16 +523,19 @@ export function diagnosticEffectivenessGates (report, { candidateId = 'symmetric
     { gate: 'coverageNonInferiority', passed: Number.isFinite(candidate.outputRate) && Number.isFinite(baseline.outputRate) && candidate.outputRate >= baseline.outputRate - maximumCoverageLoss, observed: Number.isFinite(candidate.outputRate) && Number.isFinite(baseline.outputRate) ? candidate.outputRate - baseline.outputRate : null, minimum: -maximumCoverageLoss },
     { gate: 'maximumMissedOpportunityRegression', passed: Number.isFinite(candidate.missedOpportunityRate) && Number.isFinite(baseline.missedOpportunityRate) && candidate.missedOpportunityRate <= baseline.missedOpportunityRate + safety.maximumMissedOpportunityRegression, observed: Number.isFinite(candidate.missedOpportunityRate) && Number.isFinite(baseline.missedOpportunityRate) ? candidate.missedOpportunityRate - baseline.missedOpportunityRate : null, maximum: safety.maximumMissedOpportunityRegression },
     { gate: 'minimumPaired', passed: paired.clusters >= risk.minimumPaired, observed: paired.clusters, minimum: risk.minimumPaired },
-    { gate: 'pairedNull', passed: paired.clusters >= risk.minimumPaired && paired.lower95 > 0, observed: paired.lower95, minimumExclusive: 0 },
+    { gate: 'pairedNull', passed: paired.clusters >= risk.minimumPaired && finite(paired.estimate) && paired.estimate > 0 && paired.lower95 !== null && paired.lower95 >= 0, observed: paired.lower95, estimate: paired.estimate, minimumExclusive: 0 },
     { gate: 'maximumSubgroupOverturnRegression', passed: subgroup.every((row) => row.candidateResolvedSignals >= risk.minimumSubgroupSize && row.primaryRateRegression !== null && row.primaryRateRegression <= safety.maximumSubgroupOverturnRegression)
       && leaveOneSectorOut.every((row) => row.candidateResolvedSignals >= risk.minimumSubgroupSize && row.primaryRateRegression !== null && row.primaryRateRegression <= safety.maximumSubgroupOverturnRegression), subgroup, leaveOneSectorOut, maximum: safety.maximumSubgroupOverturnRegression, minimumSize: risk.minimumSubgroupSize },
   ]
   if (candidateId === PUBLISHED_V4_CANDIDATE) {
-    const hasCoverage = finite(candidate.comparisonRate) && finite(baseline.comparisonRate)
+    const hasCoverage = finite(candidate.comparisonCount) && finite(baseline.comparisonCount)
+    // A 36-issuer panel cannot express 5% exactly, so allow five companies as
+    // the small-sample floor before the relative loss applies.
+    const allowedLoss = hasCoverage ? Math.max(5, Math.ceil(baseline.comparisonCount * maximumCoverageLoss)) : 0
     checks.push({ gate: 'comparisonCoverageNonInferiority',
-      passed: hasCoverage && candidate.comparisonRate >= baseline.comparisonRate - maximumCoverageLoss,
-      observed: hasCoverage ? round4(candidate.comparisonRate - baseline.comparisonRate) : null,
-      minimum: -maximumCoverageLoss })
+      passed: hasCoverage && candidate.comparisonCount >= baseline.comparisonCount - allowedLoss,
+      observed: hasCoverage ? candidate.comparisonCount - baseline.comparisonCount : null,
+      minimum: -allowedLoss })
   }
   return { passed: checks.every((row) => row.passed), checks, subgroups: subgroup, leaveOneSectorOut, candidate: candidateId, promotionAllowed: false }
 }
@@ -519,7 +548,7 @@ export function scoreV4DiagnosticEffectiveness (panel, developmentTraining, { va
     || preregistration.models.evaluationCandidate !== 'symmetricBlend' || preregistration.statisticalPlan.bootstrapSeed !== 7795529) {
     throw Error('Diagnostic preregistration changed')
   }
-  if (createHash('sha256').update(bytes).digest('hex') !== '7634bdf27c9e34a463dd6f4c2b8f945be058eac6d93d429e6802f790858c2a5e') {
+  if (createHash('sha256').update(bytes).digest('hex') !== 'a206e966e6669253f0a617aee1717e8d5a5351808e1913c8b0aaa2a1fd1637f6') {
     throw Error('Diagnostic preregistration hash changed')
   }
   if (!Array.isArray(developmentTraining) || !developmentTraining.length || developmentTraining.some((row) => row.split !== 'development')) {

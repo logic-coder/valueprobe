@@ -210,7 +210,7 @@ CI（`.github/workflows/pages.yml`）与本地 `npm run verify` 跑同一链；�
 
 以下数字随 `npm run refresh` 变化，**以 `public/data/intrinsic/v4.json` 为准**：
 
-- v4 工件 `generatedAt` 2026-12-12，政策哈希 `aa7cde546e990d6440dfde4a297822bbc997794c40d5e135cf88a2650e4a89be`，文件 SHA-256 `7e9fa3a959d9f8e6b4bf3efe45cbc9278038db3d14be4a8e3c4e43741c6d7b9b`。本批用现有 1119 条快照离线重算，`publish.status` 为 `rebuilt`、`mode=intrinsic`、`scope=all`，沿用上游核验时间 `upstreamCheckedAt` 2026-11-28T00:31:09.502Z。
+- 2026-12-13 修复批次的 v4 工件 `generatedAt` 2026-12-13，政策哈希 `aa7cde546e990d6440dfde4a297822bbc997794c40d5e135cf88a2650e4a89be`，文件 SHA-256 `9024a0cd277630392a5b0e4efdac2a0b4fbcb2703a86114ecbfb606ae6e22830`（上一批 `7e9fa3a9…`）。本批用现有 1119 条快照离线重算，`publish.status` 为 `rebuilt`、`mode=intrinsic`、`scope=all`，沿用上游核验时间 `upstreamCheckedAt` 2026-12-13T04:41:02.548Z。
 - 利率沿用 2026-11-25 快照：CNY 1.5914、USD 4.85、HKD 4.85（美元代理），`rates.asOf` 2026-11-26。官方折现率仍是人民币 10%、美元与港币 11%。当前已提交快照没有经核验的 `reporting_currency`，读时派生；这是数据缺口，不是为 A/H 写特例。
 - 声明、快照与估值条目各 1119 条，907 条有值、212 条拒绝。与 v3 相比，Capital One 恢复出值，First Citizens 暂缓出值。拒绝原因含 `NO_GROWTH` 127、`NON_POSITIVE_EPS` 76、`NO_EPS` 54、`CASH_UNRECONCILED` 45、`UNSTABLE_BASE_REGIME` 13、`BASE_QUALITY_INSUFFICIENT` 14、`UNIT_UNRECONCILED` 7、`INDUSTRY_MODEL_PENDING` 3。同一证券可能有多个原因。
 - 可比性为 `comparable` 573、`scenario` 283、`non-comparable` 51。334 条有值记录标为情景值或不可点估，对比页最佳值只从 `comparable` 里选。警告可以重叠，`CASH_UNAVAILABLE` 254、`ROUTE_UNVERIFIED` 45、`MODEL_DISAGREEMENT` 1、`TINY_PRICED_BASE` 51、`PAYOUT_DERIVED` 535、`BASE_TREND_ADJUSTED` 598、`EXCESS_ROE_EXTENDED` 56、`REINVESTMENT_QUALITY` 52。现金核对有值 569 条，差距绝对值 ≥25% 的 `CASH_DIVERGENCE` 183 条。

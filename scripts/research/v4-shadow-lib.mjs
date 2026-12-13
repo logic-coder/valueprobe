@@ -3,7 +3,7 @@ import { resolve } from 'node:path'
 import { policyValue, POLICY_V1, POLICY_V1_HASH } from '../../src/lib/policy.js'
 import { toStock } from '../../src/lib/stockRecord.js'
 import { evaluateV4, V4_POLICY, v4Summary } from '../../src/lib/valuationV4.js'
-import { readRates, snapshotFiles } from '../lib/policy-artifact.mjs'
+import { snapshotFiles } from '../lib/policy-artifact.mjs'
 import { randomOrder } from './valuation-diagnostics-lib.mjs'
 
 export const V4_OUT = 'public/research/valuation-v4-shadow.json'
@@ -17,7 +17,8 @@ const priceGap = (row) => row.price > 0 && row.value > 0 ? round4((row.price / r
 
 export function loadV4Rows (root = process.cwd(), dataDir = 'public/data') {
   const artifact = readJson(root, 'public/data/intrinsic/v3.json')
-  const rates = readRates(root, dataDir).rates
+  // The frozen v3 artifact carries the rates it was built with; live rates can postdate it.
+  const rates = artifact.rates
   const rows = []
   for (const name of snapshotFiles(root, dataDir)) {
     const raw = readJson(root, dataDir + '/' + name)

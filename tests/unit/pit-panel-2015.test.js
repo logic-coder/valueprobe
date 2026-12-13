@@ -63,10 +63,48 @@ describe('frozen PIT panel extraction', () => {
   it('retains cash outcomes when diluted shares are unavailable', () => {
     const outcomeRaw = structuredClone(raw)
     outcomeRaw.facts['us-gaap'].WeightedAverageNumberOfDilutedSharesOutstanding.units.shares = []
-    expect(yearRow(outcomeRaw, 1, 'TEST', 2014, { visibleOnly: true })).toBeNull()
-    expect(yearRow(outcomeRaw, 1, 'TEST', 2014, { visibleOnly: false, outcomeVersion: 'first-as-filed', requireDiluted: false })).toMatchObject({
-      fy: 2014, ocf: 800, capex: 300, shares: 100, eps: null, fcf: 5,
+    expect(yearRow(outcomeRaw, 1, 'TEST', 2014, { visibleOnly: true })).toMatchObject({
+      fy: 2014, ocf: 800, capex: 300, shares: 100, eps: 12, fcf: 5,
     })
+  })
+
+  it('falls back to a same-filing common-share count when the cover count is absent', () => {
+    const outcomeRaw = structuredClone(raw)
+    outcomeRaw.facts['us-gaap'].WeightedAverageNumberOfDilutedSharesOutstanding.units.shares = []
+    outcomeRaw.facts.dei.EntityCommonStockSharesOutstanding.units.shares = []
+    outcomeRaw.facts['us-gaap'].CommonStockSharesOutstanding = { units: { shares: [fact(100, '2014-12-31', '2015-02-01')] } }
+    expect(yearRow(outcomeRaw, 1, 'TEST', 2014, { visibleOnly: true })).toMatchObject({ shares: 100, eps: 12 })
+  })
+
+  it('derives weighted shares from income and reported EPS when no share count exists', () => {
+    const outcomeRaw = structuredClone(raw)
+    outcomeRaw.facts['us-gaap'].WeightedAverageNumberOfDilutedSharesOutstanding.units.shares = []
+    outcomeRaw.facts.dei.EntityCommonStockSharesOutstanding.units.shares = []
+    outcomeRaw.facts['us-gaap'].EarningsPerShareDiluted = { units: { 'USD/shares': [fact(12, '2014-12-31', '2015-02-01', { start: '2014-01-01' })] } }
+    expect(yearRow(outcomeRaw, 1, 'TEST', 2014, { visibleOnly: true })).toMatchObject({ shares: 100, eps: 12, fcf: 5 })
+  })
+
+  it('takes absolute capital spending from either addition or improvement concept', () => {
+    for (const concept of ['PaymentsForCapitalImprovements', 'PropertyPlantAndEquipmentAdditions']) {
+      const outcomeRaw = structuredClone(raw)
+      delete outcomeRaw.facts['us-gaap'].PaymentsToAcquirePropertyPlantAndEquipment
+      outcomeRaw.facts['us-gaap'][concept] = { units: { USD: [fact(-300, '2014-12-31', '2015-02-01', { start: '2014-01-01' })] } }
+      expect(yearRow(outcomeRaw, 1, 'TEST', 2014, { visibleOnly: true })).toMatchObject({ capex: 300, fcf: 5 })
+    }
+  })
+
+  it('stamps an early-January 52/53-week close into the prior fiscal year', () => {
+    const janRaw = structuredClone(raw)
+    const shift = (rows, from, to) => rows.forEach((row) => { if (row.start === from) row.start = to; if (row.end === '2014-12-31') row.end = to })
+    const incomeEnd = '2015-01-02'
+    for (const [concept, unit] of [['NetIncomeLoss', 'USD'], ['NetCashProvidedByUsedInOperatingActivities', 'USD'], ['PaymentsToAcquirePropertyPlantAndEquipment', 'USD'], ['Revenues', 'USD'], ['OperatingIncomeLoss', 'USD'], ['CommonStockDividendsPerShareDeclared', 'USD/shares'], ['WeightedAverageNumberOfDilutedSharesOutstanding', 'shares']]) {
+      shift(janRaw.facts['us-gaap'][concept].units[unit], '2014-01-01', '2014-01-04')
+      janRaw.facts['us-gaap'][concept].units[unit][0].end = incomeEnd
+    }
+    janRaw.facts['us-gaap'].StockholdersEquity.units.USD = [fact(5000, incomeEnd, '2015-02-01')]
+    janRaw.facts.dei.EntityCommonStockSharesOutstanding.units.shares = [fact(100, incomeEnd, '2015-02-01')]
+    expect(yearRow(janRaw, 1, 'TEST', 2014, { visibleOnly: true })).toMatchObject({ fy: 2014, periodEnd: incomeEnd, income: 1200 })
+    expect(yearRow(janRaw, 1, 'TEST', 2015, { visibleOnly: true })).toBeNull()
   })
 
   it('uses the prior annual close for opening equity in a 52/53-week fiscal year', () => {

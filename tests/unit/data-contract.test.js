@@ -38,11 +38,11 @@ describe('cross-listing gap review', () => {
   })
 
   it('allows BYD only inside its dated cap and blocks expiry or a wider gap', () => {
-    expect(crossListingReview(row('BYD', -53.36), '2026-11-27')).toMatchObject({ required: true, allowed: true })
-    expect(crossListingReview(row('BYD', -53.36), '2027-02-25')).toMatchObject({ allowed: true })
-    expect(crossListingReview(row('BYD', -53.36), '2027-02-26')).toMatchObject({ allowed: false, reason: 'expired-or-undated' })
-    expect(crossListingReview(row('BYD', -55.01), '2026-11-27')).toMatchObject({ allowed: false, reason: 'gap-over-review-cap' })
-    expect(crossListingReview(row('BYD', -53.36), '2026-11-26')).toMatchObject({ allowed: false, reason: 'expired-or-undated' })
+    expect(crossListingReview(row('BYD', -75.11), '2026-12-13')).toMatchObject({ required: true, allowed: true })
+    expect(crossListingReview(row('BYD', -75.11), '2027-03-13')).toMatchObject({ allowed: true })
+    expect(crossListingReview(row('BYD', -75.11), '2027-03-14')).toMatchObject({ allowed: false, reason: 'expired-or-undated' })
+    expect(crossListingReview(row('BYD', -80.01), '2026-12-13')).toMatchObject({ allowed: false, reason: 'gap-over-review-cap' })
+    expect(crossListingReview(row('BYD', -75.11), '2026-12-12')).toMatchObject({ allowed: false, reason: 'expired-or-undated' })
   })
 
   it('publishes the material-gap reason for the reviewed pair', () => {

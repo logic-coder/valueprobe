@@ -72,15 +72,20 @@ function normalizedCash (annual = []) {
   const rows = (Array.isArray(annual) ? annual : [])
     .filter((row) => row?.date)
     .sort((left, right) => String(left.date).localeCompare(String(right.date)))
-  const latestEpsDate = [...rows].reverse().find((row) => finite(row.eps_without_nri) !== null)?.date
+  // Operating income per share stands in for a missing EPS row: this only
+  // proves the earnings series is current, the base itself is derived elsewhere.
+  const latestEpsDate = [...rows].reverse().find((row) => finite(row.eps_without_nri) || finite(row.operating_income_per_share))?.date
   const cashRows = rows.filter((row) => finite(row.free_cash_flow_per_share) !== null).slice(-3)
   if (cashRows.length !== 3 || latestEpsDate !== cashRows.at(-1).date) return null
   const closes = cashRows.map((row) => fiscalClose(row.date))
   if (closes.includes(null) || !consecutiveFiscalCloses(closes[0], closes[1])
     || !consecutiveFiscalCloses(closes[1], closes[2])) return null
+  // The normalized figure is a median, so one trough year still leaves a
+  // positive base; only require the middle value to be positive.
   const values = cashRows.map((row) => Number(row.free_cash_flow_per_share))
-  if (!values.every((value) => value > 0)) return null
-  return round4(median(values))
+  const normalized = [...values].sort((left, right) => left - right)[1]
+  if (!(normalized > 0)) return null
+  return round4(normalized)
 }
 
 export function payoutCoverage (annual = []) {

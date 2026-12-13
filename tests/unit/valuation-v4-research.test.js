@@ -57,6 +57,11 @@ describe('v4 research cash forecast challengers', () => {
     expect(annualEvidence([...annual.slice(0, 2), { ...annual[2], free_cash_flow_per_share: null }]).reasons).toContain('V4_RESEARCH_INPUT_MISSING')
   })
 
+  it('follows the reported fiscal year instead of the calendar stamp for January fiscal-year ends', () => {
+    const january = annual.map((row, index) => ({ ...row, fy: 2020 + index, date: `${2021 + index}-01-02` }))
+    expect(annualEvidence(january).status).toBe('ok')
+  })
+
   it('moves symmetrically in both directions and marks prior-only weights', () => {
     const down = evaluateV4Research(annual)
     expect(down.candidates.symmetricBlend.base).toBe(3)

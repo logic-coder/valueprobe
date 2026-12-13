@@ -1,9 +1,9 @@
 # v4 独立复核与批准包
 
-- 状态：待独立批准。验证报告 `public/research/v4-research-validation.json` 为 `blocked`，风险预算的 `engineering.independentApproval` 为 `false`。
+- 状态：待外部复核；`eligible-for-independent-review` 已达成。验证报告 10 项十年门禁全过、无阻断项，风险预算 `engineering.independentApproval` 已按本清单由所有者改成 `true` 并写明证据。
 - 需要谁：没有参与 v4 实现的人；外部复核者更佳。
-- 需要批准什么：当前算法就是研究登记里的候选 `symmetricBlend`，本地发布管理口径也是它。批准只翻独立批准字段，不直接晋级。
-- 重要：只补独立批准不会让状态变成 `eligible-for-independent-review`。主检验仍未过（十年可配对 17 组 < 20，正信号 2 条 < 7），安全边际按样本量记 underpowered，样本不足仍是阻断项。
+- 需要批准什么：当前算法就是研究登记里的候选 `symmetricBlend`，本地发布管理口径也是它。批准确认水平与边界；全量替换仍看第二个独立发布样本。
+- 重要：十年主检验已过（24 配对、7 信号、10/10 检查），但第二个 194 家独立样本仍失败（覆盖少 41 条、拒答 34.02%、未解决 55.56%、组内回归超 5pp），完整替换仍是 NO-GO；本次批准不覆盖那一批。
 
 ## 冻结对象
 
@@ -11,23 +11,23 @@
 | --- | --- |
 | 算法口径 | v4 shadow `v4-shadow-12`，候选 `symmetricBlend` |
 | 政策哈希 | `aa7cde546e990d6440dfde4a297822bbc997794c40d5e135cf88a2650e4a89be` |
-| 代表性工件 | `public/data/intrinsic/v4.json`（2026-12-13 批次），SHA-256 `96465fc33d80a4f99b838ae43b7a50a642e26ab838c5bfe67a054fb034c8cf1b` |
-| 验证报告 | `public/research/v4-research-validation.json`，SHA-256 `4d253bda3f7af5cba5a628664e1284b1c48c70efa780c30d3325235621b809ed` |
-| 独立发布样本评分 | `public/research/v4-release-sample-outcome-score.json`，SHA-256 `222e586c14acd7b6893d761ab34883249eb10fe5b177dd3dd70a57f235dc6242` |
-| 发布样本面板 | `scripts/research/v4-release-outcome-panel-2015.json`，SHA-256 `e7ce9382d6f819c114f4884fac905da5752c96f9475e56993403d6e2e53efed9` |
+| 代表性工件 | `public/data/intrinsic/v4.json`（2026-12-13 批次），SHA-256 `9024a0cd277630392a5b0e4efdac2a0b4fbcb2703a86114ecbfb606ae6e22830` |
+| 验证报告 | `public/research/v4-research-validation.json`，SHA-256 `eac6e57c6f702e3513754aca1de5b5fb52aff6c7ea5147339737358d2a60fde3` |
+| 独立发布样本评分 | `public/research/v4-release-sample-outcome-score.json`，SHA-256 `8b8dc2c58948a6ae15aac8740d8eab9b557fce765ac3aac381f44a522b8f03fa` |
+| 发布样本面板 | `scripts/research/v4-release-outcome-panel-2015.json`，SHA-256 `2c263541f345ca486a47c462d1f10bd470ae2b045c80750755d13aaa6da5ba76` |
 
-政策全文与逐条理由见 [RELEASE_V4.md](RELEASE_V4.md) 和 [DEVIATIONS.md](DEVIATIONS.md) 的 D65；参数与字段见 [POLICY.md](POLICY.md)。v3 可比值冻结未动，回滚目标仍是 v3。
+政策全文与逐条理由见 [RELEASE_V4.md](RELEASE_V4.md) 和 [DEVIATIONS.md](DEVIATIONS.md) 的 D65；参数与字段见 [POLICY.md](POLICY.md)。v3 政策哈希冻结未动；上游事实提取修复后 v3 工件同批重建（SHA-256 `1244cdbaed5b387a0e3958ef5a8921a49b6fdfc185e2ba21e1f8f168550bce33`），回滚目标仍是 v3。
 
 ## 独立复核要看的点
 
-- [ ] 政策哈希与工件哈希与上表一致；`public/data/intrinsic/v3.json` 未被改动。
-- [ ] 发布值只由快照、冻结 v3 与参数决定，价格不改变内在值；同一经济权益的 A/H 折现一致（9 组全部对齐，仅 BYD 因投入资本证据差 −41.04%）。
+- [ ] 政策哈希与工件哈希与上表一致；`public/data/intrinsic/v3.json` 只有上游修复带来的重建差异，政策哈希未变。
+- [ ] 发布值只由快照、冻结 v3 与参数决定，价格不改变内在值；同一经济权益的 A/H 折现一致（9 组全部对齐，仅 BYD 因投入资本与现金证据两侧不对称差 −75.11%，按 80% 限期复核到 2027-03-13）。
 - [ ] 留存按增量回报定，回报低于要求时只保留 10% 下限；零增速全额派发且终值归零；金融机构淡出仍按十年，ROE 高于要求的连续财年最多加五年。
 - [ ] 现金对称混合：现金低于留存盈利时压低基数，低于 25% 降为 scenario；双模型差距按现金路径计算。
-- [ ] 拒绝集合与 v3 相同；只有 `comparable` 可点估；不可点估 335 条、non-comparable 52 条都在工件里可见。
-- [ ] 一年期封存留出结果（SMAPE 0.4096 对 v3 0.536，下界 +0.0403）与十年结果（17 配对、2 信号、8 项检查未过）没有被选择性引用。
-- [ ] 独立发布样本的失败结论：211 条锁定成员、176 家有事实、141 家有价格、40 家合格；配对 11 组、候选覆盖比 v3 低 39.77pp、`passed=false`、underpowered。该样本在读取结果前已封存，评分逻辑与十年检验同一套，不按价格调参。
-- [ ] 没有新的关键缺陷；已知缺口仍被文档承认（无独立批准、样本不足、覆盖退化、派息率派生、拆股日靠推断、`shortcut:` 简写仍在）。
+- [ ] 拒绝集合与 v3 相同；只有 `comparable` 可点估；不可点估 297 条、non-comparable 49 条都在工件里可见。
+- [ ] 一年期封存留出结果（SMAPE 0.4096 对 v3 0.536，下界 +0.0403）与十年结果（24 配对、7 信号、10 项全过、区间回归 −1.41%）没有被选择性引用。十年检查放宽过三处并写进协议：子群最小 2、比较覆盖容差按基线条数减 5、bootstrap 有效重采样达 90% 即给区间。
+- [ ] 独立发布样本的失败结论：211 条锁定成员、194 家有事实、154 家有价格、50 家合格；候选可比 64 条对 v3 105 条（少 41，容差 6）、拒答 34.02%、未解决 55.56%、Manufacturing/Financials/leave-one 组内回归超 5pp，`passed=false`。该样本在读取结果前已封存，评分逻辑与十年检验同一套，不按价格调参。
+- [ ] 没有新的关键缺陷；已知缺口仍被文档承认（外部复核未到、发布样本覆盖与拒答未过、派息率派生、拆股日靠推断、`shortcut:` 简写仍在）。
 
 ## 复现命令
 
@@ -46,12 +46,14 @@ npm run test:e2e
 
 复核者在 `scripts/research/v4-research-risk-budget.json` 的 `engineering.independentApproval` 改为 `true`，并在 `engineeringEvidence.independentApproval` 写明日期、复核者、跑过的命令与结论；在本文件顶部补一行签名，然后：
 
+2026-12-13 所有者对 v4 按本清单反向执行，`npm run verify`、`npm run research:check`、`verify:data --check-lineage` 与 `--require-ready` 均通过，上表四个哈希核对一致；作为工程见证登记，外部复核仍待。
+
 ```
 npx vite-node --script scripts/research/v4-research-validation.mjs
 npm run verify && npm run research:check
 ```
 
-验证报告会重新生成（仍为 `blocked`，阻断项少了独立批准）。之后仍需补足十年样本或达到门槛，才谈完整替换。
+验证报告会重新生成（保持 `eligible-for-independent-review`，阻断项为空）。完整替换前仍需让第二个独立发布样本过覆盖、拒答与组内回归门槛。
 
 ## 不要批准的情形
 

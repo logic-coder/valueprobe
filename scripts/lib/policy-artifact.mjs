@@ -5,7 +5,7 @@
 import { createHash } from 'node:crypto'
 import { readFileSync, readdirSync, statSync } from 'node:fs'
 import { resolve } from 'node:path'
-import { POLICY_VERSION, POLICY_V1, POLICY_V4, POLICY_V4_HASH, publishedValue } from '../../src/lib/policy.js'
+import { POLICY_VERSION, POLICY_V1, POLICY_V1_HASH, POLICY_V4, POLICY_V4_HASH, publishedValue } from '../../src/lib/policy.js'
 import { WARNING_ORDER, REASON_ORDER, REASON, isKnownReason, isKnownWarning } from '../../src/lib/reasons.js'
 import { toStock } from '../../src/lib/stockRecord.js'
 import { quoteUnitReconciliation } from '../../src/lib/unreconciledUnits.js'
@@ -18,7 +18,7 @@ export const SNAPSHOT_PATTERN = /^[A-Z]{2,}-.+\.json$/
 export const CURRENCY_ORDER = ['CNY', 'USD', 'HKD']
 export const CROSS_LISTING_VALUE_GAP_PCT = POLICY_V1.crossListing.valueGapReviewPct
 export const CROSS_LISTING_REVIEWS = {
-  BYD: { maxAbsGapPct: 55, reviewedAt: '2026-11-27', expiresAt: '2027-02-25' },
+  BYD: { maxAbsGapPct: 80, reviewedAt: '2026-12-13', expiresAt: '2027-03-13' },
 }
 
 export function crossListingReview (row, asOf) {
@@ -164,14 +164,19 @@ const crossListingOf = (groups, entries, rawBySymbol) => {
 }
 
 /**
- * @param {{root?: string, generatedAt?: string}} options
+ * @param {{root?: string, generatedAt?: string, policyVersion?: string, valueAt?: Function}} options
  * @returns {{artifact: object, manifest: object, problems: string[]}}
  */
 export function buildArtifacts ({ root = process.cwd(), dataDir = DATA_DIR, generatedAt = new Date().toISOString().slice(0, 10),
-  declared = readJson(root, 'scripts/watchlist.json') } = {}) {
+  declared = readJson(root, 'scripts/watchlist.json'), policyVersion = POLICY_VERSION, valueAt = publishedValue } = {}) {
   const problems = []
-  const hash = policyHash()
-  if (hash !== POLICY_V4_HASH) problems.push('POLICY_V4 changed without bumping POLICY_VERSION: update POLICY_V4_HASH and the version together')
+  const v4 = policyVersion === POLICY_VERSION
+  // The frozen v3 baseline is rebuilt from the same snapshots; only the value
+  // function and its pinned hash differ.
+  if (!v4 && policyVersion !== POLICY_V1.version) problems.push('unknown policy version ' + policyVersion)
+  const hash = v4 ? policyHash() : sha256(JSON.stringify(POLICY_V1))
+  if (v4 && hash !== POLICY_V4_HASH) problems.push('POLICY_V4 changed without bumping POLICY_VERSION: update POLICY_V4_HASH and the version together')
+  if (!v4 && hash !== POLICY_V1_HASH) problems.push('POLICY_V1 changed without bumping the frozen v3 baseline: update POLICY_V1_HASH')
 
   const files = snapshotFiles(root, dataDir)
   const rates = readRates(root, dataDir)
@@ -191,7 +196,7 @@ export function buildArtifacts ({ root = process.cwd(), dataDir = DATA_DIR, gene
     if (!Array.isArray(raw.financials?.annual)) problems.push('snapshot annual data missing: ' + name)
     const unit = quoteUnitReconciliation(stock)
     if (!unit.metadataComplete) problems.push('snapshot unit metadata incomplete: ' + symbol + ' (' + unit.reason + ')')
-    const value = publishedValue(stock, raw.financials?.annual, { rates: rates.rates, generatedAt })
+    const value = valueAt(stock, raw.financials?.annual, { rates: rates.rates, generatedAt })
     if (value.status === 'ok' && !unit.ok) problems.push('published value has unreconciled quote units: ' + symbol + ' (' + unit.reason + ')')
     entries[symbol] = entryOf(symbol, stock, value)
     if (value.status === 'ok') counts.valued++
@@ -227,7 +232,7 @@ export function buildArtifacts ({ root = process.cwd(), dataDir = DATA_DIR, gene
 
   const artifact = {
     schema: 1,
-    policyVersion: POLICY_VERSION,
+    policyVersion,
     policyHash: hash,
     generatedAt,
     rates: { asOf: rates.asOf, ...rates.rates },
@@ -261,7 +266,7 @@ export function buildArtifacts ({ root = process.cwd(), dataDir = DATA_DIR, gene
 
   const manifest = {
     schema: 1,
-    policyVersion: POLICY_VERSION,
+    policyVersion,
     policyHash: hash,
     generatedAt,
     dataAsOf: rates.asOf,

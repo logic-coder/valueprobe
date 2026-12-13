@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "kind": "v4-research-pit-data-audit",
   "policyVersion": "v4",
-  "protocolHash": "91ee32ef236127bd186e9bb26ed6ba2d11369cb75317a32733295c2c8b79b85d",
+  "protocolHash": "a4e1eed1bf0108012709ceda455e7e626734a9022b1944f0139d309ecfa70052",
   "promoted": false,
   "input": {
     "panel": "scripts/research/v4-research-panel-2015.json",
@@ -24,18 +24,18 @@
       "sourceAccessions": 9668,
       "universeHash": "31a029f9687bb19ac1179b18d185054dd0d8d27fb965bc515633eff8d7af9eda",
       "coverage": {
-        "forecasts": 140,
-        "published": 138,
-        "publicationRate": 0.9857,
-        "pairedCashRows": 15,
-        "cashRows": 15,
+        "forecasts": 145,
+        "published": 143,
+        "publicationRate": 0.9862,
+        "pairedCashRows": 19,
+        "cashRows": 19,
         "refused": 2,
-        "v3RefusalRate": 0.0143,
+        "v3RefusalRate": 0.0138,
         "refusalReasonCounts": {
           "CASH_UNRECONCILED": 2
         },
         "publicationQuoteCounts": {
-          "publishedWithQuote": 133,
+          "publishedWithQuote": 138,
           "publishedWithoutQuote": 5,
           "refusedWithQuote": 2,
           "refusedWithoutQuote": 0
@@ -94,10 +94,10 @@
           }
         ],
         "cashRowsWithoutQuote": 0,
-        "marginAssessable": 133,
+        "marginAssessable": 138,
         "fallbacks": 0,
         "fallbackRows": [],
-        "warnings": 113,
+        "warnings": 104,
         "warningRows": [
           {
             "cik": 66740,
@@ -105,44 +105,7 @@
             "fy": 2010,
             "decisionAt": "2014-02-14",
             "warnings": [
-              "SHORT_HISTORY",
-              "CASH_PERIOD_LAG"
-            ]
-          },
-          {
-            "cik": 66740,
-            "ticker": "MMM",
-            "fy": 2011,
-            "decisionAt": "2015-02-13",
-            "warnings": [
-              "CASH_PERIOD_LAG"
-            ]
-          },
-          {
-            "cik": 66740,
-            "ticker": "MMM",
-            "fy": 2012,
-            "decisionAt": "2015-02-13",
-            "warnings": [
-              "CASH_PERIOD_LAG"
-            ]
-          },
-          {
-            "cik": 66740,
-            "ticker": "MMM",
-            "fy": 2013,
-            "decisionAt": "2015-02-13",
-            "warnings": [
-              "CASH_PERIOD_LAG"
-            ]
-          },
-          {
-            "cik": 66740,
-            "ticker": "MMM",
-            "fy": 2014,
-            "decisionAt": "2015-02-13",
-            "warnings": [
-              "CASH_PERIOD_LAG"
+              "SHORT_HISTORY"
             ]
           },
           {
@@ -151,9 +114,9 @@
             "fy": 2010,
             "decisionAt": "2015-02-24",
             "warnings": [
+              "CASH_MIDPOINT",
               "NORMALIZED_EPS",
-              "REGIME_UNCERTAIN",
-              "CASH_PERIOD_LAG"
+              "REGIME_UNCERTAIN"
             ]
           },
           {
@@ -162,9 +125,9 @@
             "fy": 2011,
             "decisionAt": "2015-02-24",
             "warnings": [
+              "CASH_MIDPOINT",
               "NORMALIZED_EPS",
-              "REGIME_UNCERTAIN",
-              "CASH_PERIOD_LAG"
+              "REGIME_UNCERTAIN"
             ]
           },
           {
@@ -173,9 +136,9 @@
             "fy": 2012,
             "decisionAt": "2015-02-24",
             "warnings": [
+              "CASH_MIDPOINT",
               "NORMALIZED_EPS",
-              "REGIME_UNCERTAIN",
-              "CASH_PERIOD_LAG"
+              "REGIME_UNCERTAIN"
             ]
           },
           {
@@ -184,9 +147,9 @@
             "fy": 2013,
             "decisionAt": "2015-02-24",
             "warnings": [
+              "CASH_MIDPOINT",
               "NORMALIZED_EPS",
-              "REGIME_UNCERTAIN",
-              "CASH_PERIOD_LAG"
+              "REGIME_UNCERTAIN"
             ]
           },
           {
@@ -195,9 +158,9 @@
             "fy": 2014,
             "decisionAt": "2015-02-24",
             "warnings": [
+              "CASH_MIDPOINT",
               "NORMALIZED_EPS",
-              "REGIME_UNCERTAIN",
-              "CASH_PERIOD_LAG"
+              "REGIME_UNCERTAIN"
             ]
           },
           {
@@ -218,8 +181,7 @@
             "decisionAt": "2014-10-28",
             "warnings": [
               "NORMALIZED_EPS",
-              "REGIME_UNCERTAIN",
-              "CASH_PERIOD_LAG"
+              "REGIME_UNCERTAIN"
             ]
           },
           {
@@ -228,6 +190,7 @@
             "fy": 2012,
             "decisionAt": "2015-10-29",
             "warnings": [
+              "CASH_DIVERGENCE",
               "REGIME_UNCERTAIN"
             ]
           },
@@ -237,6 +200,7 @@
             "fy": 2013,
             "decisionAt": "2015-10-29",
             "warnings": [
+              "CASH_DIVERGENCE",
               "REGIME_UNCERTAIN"
             ]
           },
@@ -246,6 +210,7 @@
             "fy": 2014,
             "decisionAt": "2015-10-29",
             "warnings": [
+              "CASH_DIVERGENCE",
               "REGIME_UNCERTAIN"
             ]
           },
@@ -301,8 +266,7 @@
             "fy": 2010,
             "decisionAt": "2014-02-18",
             "warnings": [
-              "SHORT_HISTORY",
-              "CASH_PERIOD_LAG"
+              "SHORT_HISTORY"
             ]
           },
           {
@@ -311,7 +275,8 @@
             "fy": 2011,
             "decisionAt": "2015-02-18",
             "warnings": [
-              "CASH_PERIOD_LAG"
+              "CASH_MIDPOINT",
+              "NORMALIZED_EPS"
             ]
           },
           {
@@ -320,7 +285,8 @@
             "fy": 2012,
             "decisionAt": "2015-02-18",
             "warnings": [
-              "CASH_PERIOD_LAG"
+              "CASH_MIDPOINT",
+              "NORMALIZED_EPS"
             ]
           },
           {
@@ -329,7 +295,8 @@
             "fy": 2013,
             "decisionAt": "2015-02-18",
             "warnings": [
-              "CASH_PERIOD_LAG"
+              "CASH_MIDPOINT",
+              "NORMALIZED_EPS"
             ]
           },
           {
@@ -338,7 +305,8 @@
             "fy": 2014,
             "decisionAt": "2015-02-18",
             "warnings": [
-              "CASH_PERIOD_LAG"
+              "CASH_MIDPOINT",
+              "NORMALIZED_EPS"
             ]
           },
           {
@@ -380,7 +348,7 @@
             "decisionAt": "2014-09-10",
             "warnings": [
               "SHORT_HISTORY",
-              "CASH_PERIOD_LAG"
+              "CASH_DIVERGENCE"
             ]
           },
           {
@@ -389,7 +357,7 @@
             "fy": 2012,
             "decisionAt": "2015-09-09",
             "warnings": [
-              "CASH_PERIOD_LAG"
+              "CASH_DIVERGENCE"
             ]
           },
           {
@@ -398,7 +366,7 @@
             "fy": 2013,
             "decisionAt": "2015-09-09",
             "warnings": [
-              "CASH_PERIOD_LAG"
+              "CASH_DIVERGENCE"
             ]
           },
           {
@@ -407,7 +375,7 @@
             "fy": 2014,
             "decisionAt": "2015-09-09",
             "warnings": [
-              "CASH_PERIOD_LAG"
+              "CASH_DIVERGENCE"
             ]
           },
           {
@@ -487,10 +455,22 @@
           {
             "cik": 34088,
             "ticker": "XOM",
+            "fy": 2010,
+            "decisionAt": "2014-02-27",
+            "warnings": [
+              "SHORT_HISTORY",
+              "CASH_MIDPOINT",
+              "REGIME_UNCERTAIN"
+            ]
+          },
+          {
+            "cik": 34088,
+            "ticker": "XOM",
             "fy": 2011,
             "decisionAt": "2015-02-26",
             "warnings": [
-              "CASH_PERIOD_LAG"
+              "CASH_MIDPOINT",
+              "NORMALIZED_EPS"
             ]
           },
           {
@@ -499,7 +479,8 @@
             "fy": 2012,
             "decisionAt": "2015-02-26",
             "warnings": [
-              "CASH_PERIOD_LAG"
+              "CASH_MIDPOINT",
+              "NORMALIZED_EPS"
             ]
           },
           {
@@ -508,7 +489,8 @@
             "fy": 2013,
             "decisionAt": "2015-02-26",
             "warnings": [
-              "CASH_PERIOD_LAG"
+              "CASH_MIDPOINT",
+              "NORMALIZED_EPS"
             ]
           },
           {
@@ -517,6 +499,21 @@
             "fy": 2014,
             "decisionAt": "2015-02-26",
             "warnings": [
+              "CASH_MIDPOINT",
+              "NORMALIZED_EPS"
+            ]
+          },
+          {
+            "cik": 40545,
+            "ticker": "GE",
+            "fy": 2010,
+            "decisionAt": "2015-02-28",
+            "warnings": [
+              "SHORT_HISTORY",
+              "STALE_DATA",
+              "QUOTE_DATE_UNKNOWN",
+              "CASH_DIVERGENCE",
+              "REGIME_UNCERTAIN",
               "CASH_PERIOD_LAG"
             ]
           },
@@ -630,11 +627,10 @@
             "cik": 354950,
             "ticker": "HD",
             "fy": 2010,
-            "decisionAt": "2013-03-29",
+            "decisionAt": "2014-03-28",
             "warnings": [
+              "CAPPED_GROWTH",
               "SHORT_HISTORY",
-              "QUOTE_DATE_UNKNOWN",
-              "CASH_DIVERGENCE",
               "PERSISTENT_STEP_BASE"
             ]
           },
@@ -642,10 +638,8 @@
             "cik": 354950,
             "ticker": "HD",
             "fy": 2011,
-            "decisionAt": "2014-03-28",
+            "decisionAt": "2015-03-27",
             "warnings": [
-              "CAPPED_GROWTH",
-              "SHORT_HISTORY",
               "PERSISTENT_STEP_BASE"
             ]
           },
@@ -683,44 +677,7 @@
             "decisionAt": "2014-02-14",
             "warnings": [
               "CAPPED_GROWTH",
-              "SHORT_HISTORY",
-              "CASH_PERIOD_LAG"
-            ]
-          },
-          {
-            "cik": 50863,
-            "ticker": "INTC",
-            "fy": 2011,
-            "decisionAt": "2015-02-13",
-            "warnings": [
-              "CASH_PERIOD_LAG"
-            ]
-          },
-          {
-            "cik": 50863,
-            "ticker": "INTC",
-            "fy": 2012,
-            "decisionAt": "2015-02-13",
-            "warnings": [
-              "CASH_PERIOD_LAG"
-            ]
-          },
-          {
-            "cik": 50863,
-            "ticker": "INTC",
-            "fy": 2013,
-            "decisionAt": "2015-02-13",
-            "warnings": [
-              "CASH_PERIOD_LAG"
-            ]
-          },
-          {
-            "cik": 50863,
-            "ticker": "INTC",
-            "fy": 2014,
-            "decisionAt": "2015-02-13",
-            "warnings": [
-              "CASH_PERIOD_LAG"
+              "SHORT_HISTORY"
             ]
           },
           {
@@ -729,50 +686,13 @@
             "fy": 2010,
             "decisionAt": "2014-02-25",
             "warnings": [
-              "SHORT_HISTORY",
-              "CASH_PERIOD_LAG"
-            ]
-          },
-          {
-            "cik": 51143,
-            "ticker": "IBM",
-            "fy": 2011,
-            "decisionAt": "2015-02-24",
-            "warnings": [
-              "CASH_PERIOD_LAG"
-            ]
-          },
-          {
-            "cik": 51143,
-            "ticker": "IBM",
-            "fy": 2012,
-            "decisionAt": "2015-02-24",
-            "warnings": [
-              "CASH_PERIOD_LAG"
-            ]
-          },
-          {
-            "cik": 51143,
-            "ticker": "IBM",
-            "fy": 2013,
-            "decisionAt": "2015-02-24",
-            "warnings": [
-              "CASH_PERIOD_LAG"
-            ]
-          },
-          {
-            "cik": 51143,
-            "ticker": "IBM",
-            "fy": 2014,
-            "decisionAt": "2015-02-24",
-            "warnings": [
-              "CASH_PERIOD_LAG"
+              "SHORT_HISTORY"
             ]
           },
           {
             "cik": 200406,
             "ticker": "JNJ",
-            "fy": 2011,
+            "fy": 2010,
             "decisionAt": "2014-02-21",
             "warnings": [
               "SHORT_HISTORY"
@@ -815,8 +735,8 @@
             "fy": 2011,
             "decisionAt": "2015-02-27",
             "warnings": [
-              "CAPPED_GROWTH",
-              "NORMALIZED_EPS"
+              "NORMALIZED_EPS",
+              "REGIME_UNCERTAIN"
             ]
           },
           {
@@ -825,8 +745,8 @@
             "fy": 2012,
             "decisionAt": "2015-02-27",
             "warnings": [
-              "CAPPED_GROWTH",
-              "NORMALIZED_EPS"
+              "NORMALIZED_EPS",
+              "REGIME_UNCERTAIN"
             ]
           },
           {
@@ -835,8 +755,8 @@
             "fy": 2013,
             "decisionAt": "2015-02-27",
             "warnings": [
-              "CAPPED_GROWTH",
-              "NORMALIZED_EPS"
+              "NORMALIZED_EPS",
+              "REGIME_UNCERTAIN"
             ]
           },
           {
@@ -845,8 +765,8 @@
             "fy": 2014,
             "decisionAt": "2015-02-27",
             "warnings": [
-              "CAPPED_GROWTH",
-              "NORMALIZED_EPS"
+              "NORMALIZED_EPS",
+              "REGIME_UNCERTAIN"
             ]
           },
           {
@@ -885,9 +805,9 @@
             "fy": 2013,
             "decisionAt": "2015-07-31",
             "warnings": [
+              "CASH_DIVERGENCE",
               "NORMALIZED_EPS",
-              "REGIME_UNCERTAIN",
-              "CASH_PERIOD_LAG"
+              "REGIME_UNCERTAIN"
             ]
           },
           {
@@ -896,9 +816,32 @@
             "fy": 2014,
             "decisionAt": "2015-07-31",
             "warnings": [
+              "CASH_DIVERGENCE",
               "NORMALIZED_EPS",
-              "REGIME_UNCERTAIN",
-              "CASH_PERIOD_LAG"
+              "REGIME_UNCERTAIN"
+            ]
+          },
+          {
+            "cik": 320187,
+            "ticker": "NKE",
+            "fy": 2010,
+            "decisionAt": "2013-07-24",
+            "warnings": [
+              "SHORT_HISTORY",
+              "CASH_MIDPOINT",
+              "NORMALIZED_EPS",
+              "PERSISTENT_STEP_BASE"
+            ]
+          },
+          {
+            "cik": 320187,
+            "ticker": "NKE",
+            "fy": 2011,
+            "decisionAt": "2014-07-26",
+            "warnings": [
+              "SHORT_HISTORY",
+              "QUOTE_DATE_UNKNOWN",
+              "PERSISTENT_STEP_BASE"
             ]
           },
           {
@@ -1163,17 +1106,6 @@
             "cik": 104169,
             "ticker": "WMT",
             "fy": 2010,
-            "decisionAt": "2013-03-27",
-            "warnings": [
-              "SHORT_HISTORY",
-              "CASH_MIDPOINT",
-              "PERSISTENT_STEP_BASE"
-            ]
-          },
-          {
-            "cik": 104169,
-            "ticker": "WMT",
-            "fy": 2011,
             "decisionAt": "2014-03-22",
             "warnings": [
               "SHORT_HISTORY",
@@ -1240,28 +1172,118 @@
       "role": "diagnostic-not-final-holdout",
       "valid": true,
       "companies": 30,
-      "eligible": 23,
-      "refused": 7,
+      "eligible": 24,
+      "refused": 6,
       "sourceAccessions": 9629,
       "universeHash": "6363a23c71bab7eae832a9a0030095156f9e765a8f613ace9c38beb2a23ada70",
       "coverage": {
-        "forecasts": 135,
-        "published": 131,
-        "publicationRate": 0.9704,
-        "pairedCashRows": 12,
-        "cashRows": 13,
-        "refused": 4,
-        "v3RefusalRate": 0.0296,
+        "forecasts": 140,
+        "published": 126,
+        "publicationRate": 0.9,
+        "pairedCashRows": 13,
+        "cashRows": 15,
+        "refused": 14,
+        "v3RefusalRate": 0.1,
         "refusalReasonCounts": {
-          "CASH_UNRECONCILED": 4
+          "CASH_UNRECONCILED": 14
         },
         "publicationQuoteCounts": {
-          "publishedWithQuote": 126,
+          "publishedWithQuote": 121,
           "publishedWithoutQuote": 5,
-          "refusedWithQuote": 4,
+          "refusedWithQuote": 14,
           "refusedWithoutQuote": 0
         },
         "refusals": [
+          {
+            "cik": 4962,
+            "ticker": "AXP",
+            "fy": 2013,
+            "decisionAt": "2017-02-17",
+            "reasons": [
+              "CASH_UNRECONCILED"
+            ]
+          },
+          {
+            "cik": 4962,
+            "ticker": "AXP",
+            "fy": 2014,
+            "decisionAt": "2018-02-17",
+            "reasons": [
+              "CASH_UNRECONCILED"
+            ]
+          },
+          {
+            "cik": 4962,
+            "ticker": "AXP",
+            "fy": 2015,
+            "decisionAt": "2018-02-17",
+            "reasons": [
+              "CASH_UNRECONCILED"
+            ]
+          },
+          {
+            "cik": 4962,
+            "ticker": "AXP",
+            "fy": 2016,
+            "decisionAt": "2018-02-17",
+            "reasons": [
+              "CASH_UNRECONCILED"
+            ]
+          },
+          {
+            "cik": 4962,
+            "ticker": "AXP",
+            "fy": 2017,
+            "decisionAt": "2018-02-17",
+            "reasons": [
+              "CASH_UNRECONCILED"
+            ]
+          },
+          {
+            "cik": 18230,
+            "ticker": "CAT",
+            "fy": 2014,
+            "decisionAt": "2018-02-15",
+            "reasons": [
+              "CASH_UNRECONCILED"
+            ]
+          },
+          {
+            "cik": 18230,
+            "ticker": "CAT",
+            "fy": 2015,
+            "decisionAt": "2018-02-15",
+            "reasons": [
+              "CASH_UNRECONCILED"
+            ]
+          },
+          {
+            "cik": 18230,
+            "ticker": "CAT",
+            "fy": 2016,
+            "decisionAt": "2018-02-15",
+            "reasons": [
+              "CASH_UNRECONCILED"
+            ]
+          },
+          {
+            "cik": 18230,
+            "ticker": "CAT",
+            "fy": 2017,
+            "decisionAt": "2018-02-15",
+            "reasons": [
+              "CASH_UNRECONCILED"
+            ]
+          },
+          {
+            "cik": 34088,
+            "ticker": "XOM",
+            "fy": 2013,
+            "decisionAt": "2017-02-23",
+            "reasons": [
+              "CASH_UNRECONCILED"
+            ]
+          },
           {
             "cik": 34088,
             "ticker": "XOM",
@@ -1333,20 +1355,11 @@
           }
         ],
         "cashRowsWithoutQuote": 0,
-        "marginAssessable": 126,
+        "marginAssessable": 121,
         "fallbacks": 0,
         "fallbackRows": [],
-        "warnings": 113,
+        "warnings": 118,
         "warningRows": [
-          {
-            "cik": 66740,
-            "ticker": "MMM",
-            "fy": 2013,
-            "decisionAt": "2017-02-10",
-            "warnings": [
-              "CASH_PERIOD_LAG"
-            ]
-          },
           {
             "cik": 4962,
             "ticker": "AXP",
@@ -1355,8 +1368,7 @@
             "warnings": [
               "SHORT_HISTORY",
               "NO_WINDOW_ZERO_START",
-              "NORMALIZED_EPS",
-              "CASH_PERIOD_LAG"
+              "NORMALIZED_EPS"
             ]
           },
           {
@@ -1368,8 +1380,7 @@
               "SHORT_HISTORY",
               "NO_WINDOW_ZERO_START",
               "QUOTE_DATE_UNKNOWN",
-              "NORMALIZED_EPS",
-              "CASH_PERIOD_LAG"
+              "NORMALIZED_EPS"
             ]
           },
           {
@@ -1381,8 +1392,7 @@
               "SHORT_HISTORY",
               "NO_WINDOW_ZERO_START",
               "QUOTE_DATE_UNKNOWN",
-              "NORMALIZED_EPS",
-              "CASH_PERIOD_LAG"
+              "NORMALIZED_EPS"
             ]
           },
           {
@@ -1394,8 +1404,7 @@
               "SHORT_HISTORY",
               "NO_WINDOW_ZERO_START",
               "QUOTE_DATE_UNKNOWN",
-              "NORMALIZED_EPS",
-              "CASH_PERIOD_LAG"
+              "NORMALIZED_EPS"
             ]
           },
           {
@@ -1407,8 +1416,7 @@
               "SHORT_HISTORY",
               "NO_WINDOW_ZERO_START",
               "QUOTE_DATE_UNKNOWN",
-              "NORMALIZED_EPS",
-              "CASH_PERIOD_LAG"
+              "NORMALIZED_EPS"
             ]
           },
           {
@@ -1417,6 +1425,7 @@
             "fy": 2013,
             "decisionAt": "2016-10-27",
             "warnings": [
+              "CASH_DIVERGENCE",
               "REGIME_UNCERTAIN"
             ]
           },
@@ -1491,8 +1500,8 @@
             "warnings": [
               "SHORT_HISTORY",
               "NO_WINDOW_ZERO_START",
-              "NORMALIZED_EPS",
-              "CASH_PERIOD_LAG"
+              "CASH_MIDPOINT",
+              "NORMALIZED_EPS"
             ]
           },
           {
@@ -1502,8 +1511,7 @@
             "decisionAt": "2018-02-15",
             "warnings": [
               "NORMALIZED_EPS",
-              "REGIME_UNCERTAIN",
-              "CASH_PERIOD_LAG"
+              "REGIME_UNCERTAIN"
             ]
           },
           {
@@ -1513,8 +1521,7 @@
             "decisionAt": "2018-02-15",
             "warnings": [
               "NORMALIZED_EPS",
-              "REGIME_UNCERTAIN",
-              "CASH_PERIOD_LAG"
+              "REGIME_UNCERTAIN"
             ]
           },
           {
@@ -1524,8 +1531,7 @@
             "decisionAt": "2018-02-15",
             "warnings": [
               "NORMALIZED_EPS",
-              "REGIME_UNCERTAIN",
-              "CASH_PERIOD_LAG"
+              "REGIME_UNCERTAIN"
             ]
           },
           {
@@ -1535,8 +1541,7 @@
             "decisionAt": "2018-02-15",
             "warnings": [
               "NORMALIZED_EPS",
-              "REGIME_UNCERTAIN",
-              "CASH_PERIOD_LAG"
+              "REGIME_UNCERTAIN"
             ]
           },
           {
@@ -1602,7 +1607,7 @@
             "fy": 2014,
             "decisionAt": "2017-09-08",
             "warnings": [
-              "CASH_PERIOD_LAG"
+              "CASH_DIVERGENCE"
             ]
           },
           {
@@ -1696,8 +1701,7 @@
             "decisionAt": "2017-02-23",
             "warnings": [
               "NORMALIZED_EPS",
-              "REGIME_UNCERTAIN",
-              "CASH_PERIOD_LAG"
+              "REGIME_UNCERTAIN"
             ]
           },
           {
@@ -1793,9 +1797,8 @@
             "cik": 354950,
             "ticker": "HD",
             "fy": 2013,
-            "decisionAt": "2016-03-25",
+            "decisionAt": "2017-03-24",
             "warnings": [
-              "QUOTE_DATE_UNKNOWN",
               "PERSISTENT_STEP_BASE"
             ]
           },
@@ -1803,8 +1806,9 @@
             "cik": 354950,
             "ticker": "HD",
             "fy": 2014,
-            "decisionAt": "2017-03-24",
+            "decisionAt": "2018-03-23",
             "warnings": [
+              "CAPPED_GROWTH",
               "PERSISTENT_STEP_BASE"
             ]
           },
@@ -1844,8 +1848,7 @@
             "fy": 2013,
             "decisionAt": "2017-02-17",
             "warnings": [
-              "REGIME_UNCERTAIN",
-              "CASH_PERIOD_LAG"
+              "REGIME_UNCERTAIN"
             ]
           },
           {
@@ -1854,8 +1857,7 @@
             "fy": 2014,
             "decisionAt": "2018-02-16",
             "warnings": [
-              "REGIME_UNCERTAIN",
-              "CASH_PERIOD_LAG"
+              "REGIME_UNCERTAIN"
             ]
           },
           {
@@ -1864,8 +1866,7 @@
             "fy": 2015,
             "decisionAt": "2018-02-16",
             "warnings": [
-              "REGIME_UNCERTAIN",
-              "CASH_PERIOD_LAG"
+              "REGIME_UNCERTAIN"
             ]
           },
           {
@@ -1874,8 +1875,7 @@
             "fy": 2016,
             "decisionAt": "2018-02-16",
             "warnings": [
-              "REGIME_UNCERTAIN",
-              "CASH_PERIOD_LAG"
+              "REGIME_UNCERTAIN"
             ]
           },
           {
@@ -1884,8 +1884,7 @@
             "fy": 2017,
             "decisionAt": "2018-02-16",
             "warnings": [
-              "REGIME_UNCERTAIN",
-              "CASH_PERIOD_LAG"
+              "REGIME_UNCERTAIN"
             ]
           },
           {
@@ -1945,6 +1944,17 @@
             "cik": 200406,
             "ticker": "JNJ",
             "fy": 2014,
+            "decisionAt": "2018-02-22",
+            "warnings": [
+              "CASH_MIDPOINT",
+              "NORMALIZED_EPS",
+              "REGIME_UNCERTAIN"
+            ]
+          },
+          {
+            "cik": 200406,
+            "ticker": "JNJ",
+            "fy": 2015,
             "decisionAt": "2018-02-22",
             "warnings": [
               "CASH_MIDPOINT",
@@ -2035,9 +2045,9 @@
             "fy": 2013,
             "decisionAt": "2015-07-31",
             "warnings": [
+              "CASH_DIVERGENCE",
               "NORMALIZED_EPS",
-              "REGIME_UNCERTAIN",
-              "CASH_PERIOD_LAG"
+              "REGIME_UNCERTAIN"
             ]
           },
           {
@@ -2046,8 +2056,8 @@
             "fy": 2014,
             "decisionAt": "2016-07-29",
             "warnings": [
-              "REGIME_UNCERTAIN",
-              "CASH_PERIOD_LAG"
+              "CASH_DIVERGENCE",
+              "REGIME_UNCERTAIN"
             ]
           },
           {
@@ -2056,7 +2066,7 @@
             "fy": 2015,
             "decisionAt": "2017-08-03",
             "warnings": [
-              "CASH_PERIOD_LAG"
+              "CASH_DIVERGENCE"
             ]
           },
           {
@@ -2104,6 +2114,26 @@
             "cik": 320187,
             "ticker": "NKE",
             "fy": 2015,
+            "decisionAt": "2018-07-25",
+            "warnings": [
+              "NORMALIZED_EPS",
+              "REGIME_UNCERTAIN"
+            ]
+          },
+          {
+            "cik": 320187,
+            "ticker": "NKE",
+            "fy": 2016,
+            "decisionAt": "2018-07-25",
+            "warnings": [
+              "NORMALIZED_EPS",
+              "REGIME_UNCERTAIN"
+            ]
+          },
+          {
+            "cik": 320187,
+            "ticker": "NKE",
+            "fy": 2017,
             "decisionAt": "2018-07-25",
             "warnings": [
               "NORMALIZED_EPS",
@@ -2235,8 +2265,7 @@
             "fy": 2013,
             "decisionAt": "2017-02-09",
             "warnings": [
-              "PRICE_MISSING",
-              "CASH_PERIOD_LAG"
+              "PRICE_MISSING"
             ]
           },
           {
@@ -2245,8 +2274,7 @@
             "fy": 2014,
             "decisionAt": "2018-02-09",
             "warnings": [
-              "PRICE_MISSING",
-              "CASH_PERIOD_LAG"
+              "PRICE_MISSING"
             ]
           },
           {
@@ -2255,8 +2283,7 @@
             "fy": 2015,
             "decisionAt": "2018-02-09",
             "warnings": [
-              "PRICE_MISSING",
-              "CASH_PERIOD_LAG"
+              "PRICE_MISSING"
             ]
           },
           {
@@ -2265,8 +2292,7 @@
             "fy": 2016,
             "decisionAt": "2018-02-09",
             "warnings": [
-              "PRICE_MISSING",
-              "CASH_PERIOD_LAG"
+              "PRICE_MISSING"
             ]
           },
           {
@@ -2275,8 +2301,7 @@
             "fy": 2017,
             "decisionAt": "2018-02-09",
             "warnings": [
-              "PRICE_MISSING",
-              "CASH_PERIOD_LAG"
+              "PRICE_MISSING"
             ]
           },
           {
@@ -2373,6 +2398,27 @@
           {
             "cik": 1618921,
             "ticker": "WBA",
+            "fy": 2013,
+            "decisionAt": "2016-10-21",
+            "warnings": [
+              "SHORT_HISTORY",
+              "NO_WINDOW_ZERO_START"
+            ]
+          },
+          {
+            "cik": 1618921,
+            "ticker": "WBA",
+            "fy": 2014,
+            "decisionAt": "2017-10-26",
+            "warnings": [
+              "SHORT_HISTORY",
+              "CASH_DIVERGENCE",
+              "PERSISTENT_STEP_BASE"
+            ]
+          },
+          {
+            "cik": 1618921,
+            "ticker": "WBA",
             "fy": 2015,
             "decisionAt": "2018-10-12",
             "warnings": [
@@ -2403,10 +2449,22 @@
           {
             "cik": 104169,
             "ticker": "WMT",
-            "fy": 2014,
+            "fy": 2013,
             "decisionAt": "2017-04-01",
             "warnings": [
               "QUOTE_DATE_UNKNOWN",
+              "REGIME_UNCERTAIN"
+            ]
+          },
+          {
+            "cik": 104169,
+            "ticker": "WMT",
+            "fy": 2014,
+            "decisionAt": "2018-03-31",
+            "warnings": [
+              "QUOTE_DATE_UNKNOWN",
+              "CASH_DIVERGENCE",
+              "NORMALIZED_EPS",
               "REGIME_UNCERTAIN"
             ]
           },
@@ -2506,16 +2564,16 @@
       "role": "final-holdout-unsealed",
       "valid": true,
       "companies": 36,
-      "eligible": 21,
-      "refused": 15,
+      "eligible": 32,
+      "refused": 4,
       "sourceAccessions": 2317,
       "universeHash": "f87fbcdb952c56afeef050392c67b1052f79b0e00315c9e491a6b001974ef9b8",
       "coverage": {
         "forecasts": 36,
         "published": 35,
         "publicationRate": 0.9722,
-        "pairedCashRows": 20,
-        "cashRows": 20,
+        "pairedCashRows": 28,
+        "cashRows": 28,
         "refused": 1,
         "v3RefusalRate": 0.0278,
         "refusalReasonCounts": {
@@ -2572,15 +2630,13 @@
             "warnings": [
               "SHORT_HISTORY",
               "NO_WINDOW_ZERO_START",
-              "STALE_DATA",
-              "NORMALIZED_EPS",
-              "CASH_PERIOD_LAG"
+              "STALE_DATA"
             ]
           },
           {
             "cik": 91419,
             "ticker": "SJM",
-            "fy": 2013,
+            "fy": 2015,
             "decisionAt": "2016-03-31",
             "warnings": [
               "SHORT_HISTORY",
@@ -2596,7 +2652,7 @@
             "decisionAt": "2016-03-31",
             "warnings": [
               "STALE_DATA",
-              "CASH_PERIOD_LAG"
+              "PERSISTENT_STEP_BASE"
             ]
           },
           {
@@ -2606,17 +2662,17 @@
             "decisionAt": "2016-03-31",
             "warnings": [
               "NORMALIZED_EPS",
-              "REGIME_UNCERTAIN",
-              "CASH_PERIOD_LAG"
+              "REGIME_UNCERTAIN"
             ]
           },
           {
             "cik": 56873,
             "ticker": "KR",
-            "fy": 2016,
+            "fy": 2015,
             "decisionAt": "2016-03-31",
             "warnings": [
               "CAPPED_GROWTH",
+              "CASH_DIVERGENCE",
               "PERSISTENT_STEP_BASE"
             ]
           },
@@ -2639,19 +2695,19 @@
             "warnings": [
               "CAPPED_GROWTH",
               "SHORT_HISTORY",
-              "PERSISTENT_STEP_BASE"
+              "PERSISTENT_STEP_BASE",
+              "CASH_PERIOD_LAG"
             ]
           },
           {
             "cik": 55067,
             "ticker": "K",
-            "fy": 2016,
+            "fy": 2015,
             "decisionAt": "2016-03-31",
             "warnings": [
-              "SHORT_HISTORY",
-              "NO_WINDOW_ZERO_START",
               "CASH_MIDPOINT",
-              "NORMALIZED_EPS"
+              "NORMALIZED_EPS",
+              "REGIME_UNCERTAIN"
             ]
           },
           {
@@ -2672,8 +2728,7 @@
             "fy": 2015,
             "decisionAt": "2016-03-31",
             "warnings": [
-              "REGIME_UNCERTAIN",
-              "CASH_PERIOD_LAG"
+              "REGIME_UNCERTAIN"
             ]
           },
           {
@@ -2683,8 +2738,7 @@
             "decisionAt": "2016-03-31",
             "warnings": [
               "PRICE_MISSING",
-              "NORMALIZED_EPS",
-              "CASH_PERIOD_LAG"
+              "NORMALIZED_EPS"
             ]
           },
           {
@@ -2730,7 +2784,7 @@
           {
             "cik": 217346,
             "ticker": "TXT",
-            "fy": 2016,
+            "fy": 2015,
             "decisionAt": "2016-03-31",
             "warnings": [
               "CASH_DIVERGENCE"
@@ -2742,7 +2796,6 @@
             "fy": 2015,
             "decisionAt": "2016-03-31",
             "warnings": [
-              "CAPPED_GROWTH",
               "PERSISTENT_STEP_BASE"
             ]
           },
@@ -2772,6 +2825,7 @@
             "fy": 2015,
             "decisionAt": "2016-03-31",
             "warnings": [
+              "CASH_MIDPOINT",
               "NORMALIZED_EPS",
               "REGIME_UNCERTAIN"
             ]
@@ -2782,8 +2836,8 @@
             "fy": 2015,
             "decisionAt": "2016-03-31",
             "warnings": [
-              "REGIME_UNCERTAIN",
-              "CASH_PERIOD_LAG"
+              "CASH_DIVERGENCE",
+              "REGIME_UNCERTAIN"
             ]
           },
           {
@@ -2827,7 +2881,8 @@
             "warnings": [
               "SHORT_HISTORY",
               "NO_WINDOW_ZERO_START",
-              "STALE_DATA"
+              "STALE_DATA",
+              "CASH_MIDPOINT"
             ]
           },
           {
@@ -2911,6 +2966,7 @@
             "fy": 2015,
             "decisionAt": "2016-03-31",
             "warnings": [
+              "CASH_DIVERGENCE",
               "PERSISTENT_STEP_BASE"
             ]
           }
@@ -2923,25 +2979,26 @@
       "role": "independent-diagnostic",
       "valid": true,
       "companies": 36,
-      "eligible": 21,
-      "refused": 15,
+      "eligible": 26,
+      "refused": 10,
       "sourceAccessions": 2436,
       "universeHash": "59ac5fe1c9b66af2fa9170a65a454c3844515a5cd1d07efcd04043f9cce60860",
       "coverage": {
         "forecasts": 36,
-        "published": 35,
-        "publicationRate": 0.9722,
-        "pairedCashRows": 18,
-        "cashRows": 18,
-        "refused": 1,
-        "v3RefusalRate": 0.0278,
+        "published": 34,
+        "publicationRate": 0.9444,
+        "pairedCashRows": 22,
+        "cashRows": 22,
+        "refused": 2,
+        "v3RefusalRate": 0.0556,
         "refusalReasonCounts": {
+          "CASH_UNRECONCILED": 1,
           "V4_RESEARCH_INPUT_MISSING": 1
         },
         "publicationQuoteCounts": {
-          "publishedWithQuote": 33,
+          "publishedWithQuote": 32,
           "publishedWithoutQuote": 2,
-          "refusedWithQuote": 1,
+          "refusedWithQuote": 2,
           "refusedWithoutQuote": 0
         },
         "refusals": [
@@ -2952,6 +3009,15 @@
             "decisionAt": "2016-03-31",
             "reasons": [
               "V4_RESEARCH_INPUT_MISSING"
+            ]
+          },
+          {
+            "cik": 20520,
+            "ticker": "FTR",
+            "fy": 2015,
+            "decisionAt": "2016-03-31",
+            "reasons": [
+              "CASH_UNRECONCILED"
             ]
           }
         ],
@@ -2971,10 +3037,10 @@
           }
         ],
         "cashRowsWithoutQuote": 0,
-        "marginAssessable": 33,
+        "marginAssessable": 32,
         "fallbacks": 0,
         "fallbackRows": [],
-        "warnings": 35,
+        "warnings": 34,
         "warningRows": [
           {
             "cik": 909954,
@@ -2999,7 +3065,7 @@
           {
             "cik": 764180,
             "ticker": "MO",
-            "fy": 2012,
+            "fy": 2015,
             "decisionAt": "2016-03-31",
             "warnings": [
               "SHORT_HISTORY",
@@ -3052,8 +3118,7 @@
             "fy": 2015,
             "decisionAt": "2016-03-31",
             "warnings": [
-              "SHORT_HISTORY",
-              "CASH_PERIOD_LAG"
+              "SHORT_HISTORY"
             ]
           },
           {
@@ -3116,16 +3181,6 @@
             ]
           },
           {
-            "cik": 1137411,
-            "ticker": "COL",
-            "fy": 2015,
-            "decisionAt": "2016-03-31",
-            "warnings": [
-              "CASH_DIVERGENCE",
-              "CASH_PERIOD_LAG"
-            ]
-          },
-          {
             "cik": 1579241,
             "ticker": "ALLE",
             "fy": 2015,
@@ -3144,13 +3199,14 @@
             "warnings": [
               "CAPPED_GROWTH",
               "SHORT_HISTORY",
-              "CASH_PERIOD_LAG"
+              "CASH_MIDPOINT",
+              "NORMALIZED_EPS"
             ]
           },
           {
             "cik": 93556,
             "ticker": "SWK",
-            "fy": 2016,
+            "fy": 2015,
             "decisionAt": "2016-03-31",
             "warnings": [
               "CASH_DIVERGENCE",
@@ -3163,8 +3219,7 @@
             "fy": 2015,
             "decisionAt": "2016-03-31",
             "warnings": [
-              "NORMALIZED_EPS",
-              "CASH_PERIOD_LAG"
+              "NORMALIZED_EPS"
             ]
           },
           {
@@ -3182,8 +3237,7 @@
             "fy": 2015,
             "decisionAt": "2016-03-31",
             "warnings": [
-              "CASH_MIDPOINT",
-              "CASH_PERIOD_LAG"
+              "CASH_MIDPOINT"
             ]
           },
           {
@@ -3214,6 +3268,7 @@
             "warnings": [
               "SHORT_HISTORY",
               "NO_WINDOW_ZERO_START",
+              "CASH_MIDPOINT",
               "NORMALIZED_EPS",
               "CASH_PERIOD_LAG"
             ]
@@ -3221,7 +3276,7 @@
           {
             "cik": 1141391,
             "ticker": "MA",
-            "fy": 2015,
+            "fy": 2013,
             "decisionAt": "2016-03-31",
             "warnings": [
               "CAPPED_GROWTH",
@@ -3244,7 +3299,7 @@
           {
             "cik": 1045810,
             "ticker": "NVDA",
-            "fy": 2016,
+            "fy": 2015,
             "decisionAt": "2016-03-31",
             "warnings": [
               "REGIME_UNCERTAIN",
@@ -3257,7 +3312,6 @@
             "fy": 2015,
             "decisionAt": "2016-03-31",
             "warnings": [
-              "CASH_DIVERGENCE",
               "NORMALIZED_EPS",
               "CASH_PERIOD_LAG"
             ]
@@ -3268,6 +3322,8 @@
             "fy": 2015,
             "decisionAt": "2016-03-31",
             "warnings": [
+              "CASH_MIDPOINT",
+              "NORMALIZED_EPS",
               "CASH_PERIOD_LAG"
             ]
           },
@@ -3279,8 +3335,7 @@
             "warnings": [
               "SHORT_HISTORY",
               "NO_WINDOW_ZERO_START",
-              "NORMALIZED_EPS",
-              "CASH_PERIOD_LAG"
+              "NORMALIZED_EPS"
             ]
           },
           {
@@ -3289,7 +3344,7 @@
             "fy": 2015,
             "decisionAt": "2016-03-31",
             "warnings": [
-              "PERSISTENT_STEP_BASE"
+              "CASH_DIVERGENCE"
             ]
           },
           {
