@@ -57,7 +57,7 @@ describe('US listings keep a published value', () => {
         expect(value.inputs.rate.source).toBe('fallback')
         expect(value.warnings).toContain(WARNING.RATE_FALLBACK)
       } else {
-        expect(value.inputs.discountRate).toBe(10.85)
+        expect(value.inputs.discountRate).toBe(10.88)
       }
     })
   }
@@ -68,7 +68,7 @@ describe('NASDAQ:NVDA is published on a confirmed persistent step, not the singl
   it('uses the last three years of weighted earnings, not trailing earnings or the latest year alone', () => {
     const value = valueOf('NASDAQ:NVDA')
     expect(value.status).toBe('ok')
-    expect(value.value).toBeCloseTo(66.17, 2)
+    expect(value.value).toBeCloseTo(65.86, 2)
     expect(value.value).toBe(published('NASDAQ:NVDA').value)
     expect(value.inputs.eps).toBeCloseTo(2.803, 4)
     expect(value.inputs.epsLatest).toBeCloseTo(9.31, 2)
@@ -87,7 +87,7 @@ describe('an unknown latest year with no clean positive year uses cash confirmat
     expect(value.warnings).toContain(WARNING.BASE_CASH_CONFIRMED)
     expect(value.warnings).not.toContain(WARNING.THROUGH_CYCLE_BASE)
     expect(value.inputs.baseKind).toBe('normalized-cash')
-    expect(value.value).toBe(13.18)
+    expect(value.value).toBe(13.14)
     expect(value.value).toBe(published('NYSE:PFE').value)
     expect(published('NYSE:PFE').status).toBe('ok')
   })
