@@ -41,7 +41,7 @@ v4 沿用 v3 的冻结对照，对非金融路径先按留存率扣减，再与�
 
 用锁定身份的 213 条线索核对 9 月 30 日和 12 月 31 日两天的未复权收盘价。160 条在两天均与基金持仓隐含价相符，53 条保留价格差异或缺值原因。比对结果只用于核验价格，缺值证券仍留在母集。可用 `python scripts/research/v4-russell-market-intake.py <WIKI ZIP 路径> --check` 离线复算。 [报价核验工件](../scripts/research/v4-evidence/spdr-russell-1000-close-leads-2015.json) · [历史报价存档](https://www.kaggle.com/datasets/marketneutral/quandl-wiki-prices-us-equites)
 
-同期原始年报封面确认了 185 家的普通股类别和登记交易所，其中 141 家同时通过两日未复权报价核对。另有 12 家待核对交易所或类别，16 家缺少可用封面或登记表。证券从持仓日到入场日的连续性还需核对。可用 `python scripts/research/v4-exchange-cover-intake.py --russell-covers <封面缓存路径> --check` 重算。 [登记核验工件](../scripts/research/v4-evidence/spdr-russell-1000-entry-covers-2015.json)
+同期原始年报封面确认了 186 家的普通股类别和登记交易所，其中 142 家同时通过两日未复权报价核对。另有 12 家待核对交易所或类别，15 家缺少可用封面或登记表。证券从持仓日到入场日的连续性还需核对。可用 `python scripts/research/v4-exchange-cover-intake.py --russell-covers <封面缓存路径> --check` 重算。 [登记核验工件](../scripts/research/v4-evidence/spdr-russell-1000-entry-covers-2015.json)
 
 213 家均找到入场日前的 EDGAR 财报。用同期申报索引对齐了 1,367,305 项 XBRL 事实，3,308 项因无法对齐而剔除。可用 `python scripts/research/v4-companyfacts-intake.py --russell` 提取，再加 `--check` 重算。该入口严格使用 2015-12-31 之前提交的申报，暂存的完整工件不进入页面。
 
@@ -49,7 +49,7 @@ v4 沿用 v3 的冻结对照，对非金融路径先按留存率扣减，再与�
 
 按入场时可得的证据重估后，排除由现行同代码发行人贡献的一条分类依据，v4 可比数从 25 降至 24。213 家中有 202 家的行业代码可与同期申报核对。试算进一步要求同一份年报提供经营收入、存款或保险准备金证据，清除 18 条路由警告，候选可比数达到 39，与 v3 共同可比的有 37 条，候选正信号为 12 条。当前仍有 60 条比价覆盖差距，十年结果尚未评分。可用 `python scripts/research/v4-entry-sic-evidence.py --russell --check` 核对行业代码，再用 `npx vite-node --script scripts/research/v4-russell-entry-routing.mjs` 重算试验。 [同期行业代码工件](../scripts/research/v4-evidence/spdr-russell-1000-entry-sic-2015.json) · [SEC 行业代码表](https://www.sec.gov/search-filings/standard-industrial-classification-sic-code-list)
 
-持仓日之后、入场日之前的原始 SEC 持股申报中，162 家有两个不同申报日支持同一证券代码，并有普通股类别证据。113 家同时具备上市登记和两日报价证据。51 家保留单一证据或缺项状态。后续仍需检查持仓日到入场日间的公司行动及每股基准。可用 `python scripts/research/v4-insider-symbol-intake.py --russell --check` 从原始文件缓存重算。 [证券代码与股类佐证](../scripts/research/v4-evidence/spdr-russell-1000-post-roster-ownership-2015.json)
+持仓日之后、入场日之前的原始 SEC 持股申报中，167 家有两个不同申报日支持同一证券代码，并有普通股类别证据。116 家同时具备上市登记和两日报价证据。46 家保留单一证据或缺项状态。后续仍需检查持仓日到入场日间的公司行动及每股基准。可用 `python scripts/research/v4-insider-symbol-intake.py --russell --check` 从原始文件缓存重算。 [证券代码与股类佐证](../scripts/research/v4-evidence/spdr-russell-1000-post-roster-ownership-2015.json)
 
 在该区间扫描的 768 份报告中，有 48 份列为公司行动线索。原始公告确认两家普通股在入场前终止，转板的一家按入场日交易所读取，另两家 Form 25 只涉及其他证券。拆股的一家在财报每股口径核对完成前暂停算安全边际。样本记录保留，剩余公告仍待核实。应用这些记录后，v3 有 98 家可直接比价，当前 v4 有 24 家，加上同期行业证据的试算有 39 家。 [公司行动线索与复算工件](../scripts/research/v4-evidence/spdr-russell-1000-entry-action-index-2015.json) · [已核对原始公告](../scripts/research/v4-evidence/spdr-russell-1000-entry-action-reviews-2015.json)
 
@@ -59,7 +59,7 @@ v4 沿用 v3 的冻结对照，对非金融路径先按留存率扣减，再与�
 
 正式发布同时检验出值覆盖和直接比价覆盖。实际候选与 v3 在同一固定母集上比较，两项各允许最多 5 个百分点的退化。直接比价使用页面的点估计资格与原币报价。旧研究候选的封存指标沿用登记时的定义。
 
-新的长期样本已锁定公开母集。2015 年 9 月底的 Russell 1000 ETF 持仓在 11 月 25 日申报，作为 12 月 31 日入场日已知的名单，共 1,031 个证券。12 月底的持仓市值表提供同股报价线索，原名与股类匹配的有 989 条，其余 42 条仍留在母集。完成同期 CIK 核验并剔除已研究的发行人及已知权益承继主体后，再锁定入选名单。原始未复权报价另行核验，缺报价的入选证券仍保留。当前尚未评分。 [母集登记](../scripts/research/v4-release-roster-registration-2015.json) · [SEC 9 月持仓](https://www.sec.gov/Archives/edgar/data/1064642/000095012315012406/b30387a1nvq.htm) · [SEC 12 月持仓](https://www.sec.gov/Archives/edgar/data/1064642/000119312516496132/d138370dncsrs.htm)
+新的长期样本已锁定公开母集。2015 年 9 月底的 Russell 1000 ETF 持仓在 11 月 25 日申报，作为 12 月 31 日入场日已知的名单，共 1,031 个证券。12 月底的持仓市值表提供同股报价线索，原名与股类匹配的有 989 条，其余 42 条仍留在母集。完成同期 CIK 核验后按登记规则逐条判定：644 条对应已研究或关联发行人，74 条股类证据不足，50 条无同名定期申报，36 条无同期代码证据，6 条同一发行人重复行，5 条名称冲突，3 条主代码冲突；213 条通过身份线索，其中 2 条普通股在入场前终止，实际样本锁定为 211 条。样本记录全部 1,031 条的判定与入场前证据状态：211 条中有 12 条交易所或类别待核、7 条缺封面、8 条登记表未核，缺报价的证券仍保留。候选政策冻结为当前阴影版本 `v4-shadow-12` 的政策哈希，登记文件中的旧候选仍指向 2026-12-07 已上线版本，正式评分使用样本内冻结值。身份证据已按最新研究面板哈希重算。当前尚未评分。 [样本工件](../scripts/research/v4-evidence/spdr-russell-1000-release-sample-2015.json) · [母集登记](../scripts/research/v4-release-roster-registration-2015.json) · [SEC 9 月持仓](https://www.sec.gov/Archives/edgar/data/1064642/000095012315012406/b30387a1nvq.htm) · [SEC 12 月持仓](https://www.sec.gov/Archives/edgar/data/1064642/000119312516496132/d138370dncsrs.htm)
 
 ## 覆盖与分布
 

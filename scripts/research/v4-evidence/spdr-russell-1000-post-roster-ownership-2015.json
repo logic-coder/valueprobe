@@ -6,14 +6,14 @@
   "scoredIssuers": 0,
   "inputSha256": {
     "v4-release-roster-registration-2015.json": "951d1774caa52b382c46e3a80401c93c145080077de8f2a1c09486a702415f0f",
-    "spdr-russell-1000-identity-leads-2015.json": "e1c64b9aacf51278306440f820e8b9f5bd6437e435da7fbd495cc4e1c9c17904",
-    "spdr-russell-1000-entry-covers-2015.json": "350dadc20eba2e857aa799ad69e7e063f95ed258c0389f9071fca78fbcd9c7e8",
+    "spdr-russell-1000-identity-leads-2015.json": "25e001933db5456f77e5bba4b3b6eaa33127d99a87bdfd8eba982d7980bcf111",
+    "spdr-russell-1000-entry-covers-2015.json": "8bf5ec2b4800b2b89dc069fc45b7f6824408981cdd9498c768a6708bc7c47589",
     "entryFilingIndex": "e0a96d734f62c8405058e5ef33c917b30780e8b40dda58b9d3654c8ea051b1f4"
   },
   "counts": {
     "post-roster-ownership-unverified": 13,
-    "post-roster-symbol-only": 38,
-    "two-filing-symbol-and-class-corroborated": 162
+    "post-roster-symbol-only": 33,
+    "two-filing-symbol-and-class-corroborated": 167
   },
   "rows": [
     {
@@ -1358,7 +1358,7 @@
       "cik": 1633978,
       "rosterLine": 199,
       "ticker": "LITE",
-      "status": "post-roster-symbol-only",
+      "status": "two-filing-symbol-and-class-corroborated",
       "lastReportPeriod": "2015-12-18",
       "filings": [
         {
@@ -1366,7 +1366,11 @@
           "filed": "2015-12-17",
           "form": "4",
           "source": "https://www.sec.gov/Archives/edgar/data/1633978/000143774915022473/rdgdoc.xml",
-          "status": "issuer-or-symbol-unverified"
+          "ticker": "LITE",
+          "reportPeriod": "2015-12-15",
+          "securityTitles": [],
+          "status": "issuer-and-symbol-verified",
+          "contentSha256": "5a93c9c30a6ec4dec3e3401edfa7050a3b57352b790f7b850533e0018efab16a"
         },
         {
           "accession": "0001437749-15-022666",
@@ -1944,7 +1948,7 @@
       "cik": 1308547,
       "rosterLine": 291,
       "ticker": "DLB",
-      "status": "post-roster-symbol-only",
+      "status": "two-filing-symbol-and-class-corroborated",
       "lastReportPeriod": "2015-12-23",
       "filings": [
         {
@@ -1952,7 +1956,13 @@
           "filed": "2015-12-23",
           "form": "4",
           "source": "https://www.sec.gov/Archives/edgar/data/1308547/000120919115086913/doc4.xml",
-          "status": "issuer-or-symbol-unverified"
+          "ticker": "DLB",
+          "reportPeriod": "2015-12-21",
+          "securityTitles": [
+            "Class A Common Stock"
+          ],
+          "status": "issuer-and-symbol-verified",
+          "contentSha256": "d260950722fd43a5081c8bd05218db4f3fccd27a9954e916ce32da824404d08a"
         },
         {
           "accession": "0001209191-15-087146",
@@ -2646,7 +2656,7 @@
       "cik": 1577916,
       "rosterLine": 401,
       "ticker": "PINC",
-      "status": "post-roster-symbol-only",
+      "status": "two-filing-symbol-and-class-corroborated",
       "lastReportPeriod": "2015-12-04",
       "filings": [
         {
@@ -2654,7 +2664,13 @@
           "filed": "2015-11-18",
           "form": "4",
           "source": "https://www.sec.gov/Archives/edgar/data/1577916/000117911015015083/edgar.xml",
-          "status": "issuer-or-symbol-unverified"
+          "ticker": "PINC",
+          "reportPeriod": "2015-11-17",
+          "securityTitles": [
+            "Class A Common Stock"
+          ],
+          "status": "issuer-and-symbol-verified",
+          "contentSha256": "0b6de5a4954e8b3a372efd72c7ae773619a413a8274875a9822e472e8a405db5"
         },
         {
           "accession": "0001179110-15-015877",
@@ -5557,8 +5573,8 @@
       "cik": 1308606,
       "rosterLine": 863,
       "ticker": "SRC",
-      "status": "post-roster-symbol-only",
-      "lastReportPeriod": "2015-11-16",
+      "status": "two-filing-symbol-and-class-corroborated",
+      "lastReportPeriod": "2015-12-17",
       "filings": [
         {
           "accession": "0001308606-15-000153",
@@ -5578,7 +5594,13 @@
           "filed": "2015-12-21",
           "form": "4",
           "source": "https://www.sec.gov/Archives/edgar/data/1308606/000130860615000157/wf-form4_145073850757662.xml",
-          "status": "issuer-or-symbol-unverified"
+          "ticker": "SRC",
+          "reportPeriod": "2015-12-17",
+          "securityTitles": [
+            "Common Stock, par value $0.01 per share"
+          ],
+          "status": "issuer-and-symbol-verified",
+          "contentSha256": "6bfd48f0627e45b0ac3716311d210ae99891ea1b30a79494babbf64f92782e79"
         }
       ]
     },
@@ -6436,8 +6458,8 @@
       "cik": 1319947,
       "rosterLine": 963,
       "ticker": "DSW",
-      "status": "post-roster-symbol-only",
-      "lastReportPeriod": "2015-12-01",
+      "status": "two-filing-symbol-and-class-corroborated",
+      "lastReportPeriod": "2015-12-15",
       "filings": [
         {
           "accession": "0001225208-15-021745",
@@ -6457,7 +6479,11 @@
           "filed": "2015-12-17",
           "form": "4",
           "source": "https://www.sec.gov/Archives/edgar/data/1319947/000122520815022622/doc4.xml",
-          "status": "issuer-or-symbol-unverified"
+          "ticker": "DSW",
+          "reportPeriod": "2015-12-15",
+          "securityTitles": [],
+          "status": "issuer-and-symbol-verified",
+          "contentSha256": "a65ada90fde4d14a16d6856a6f067a83e173336654f0da2843fef356da4ed028"
         }
       ]
     },
