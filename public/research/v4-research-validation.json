@@ -13458,5 +13458,172 @@
         "membershipSemantics": "2015-index-snapshot"
       }
     ]
+  },
+  "releaseSample": {
+    "role": "release-sample-outcome-score",
+    "sealedBeforeOutcomes": true,
+    "score": "public/research/v4-release-sample-outcome-score.json",
+    "scoreSha256": "222e586c14acd7b6893d761ab34883249eb10fe5b177dd3dd70a57f235dc6242",
+    "panel": "scripts/research/v4-release-outcome-panel-2015.json",
+    "panelSha256": "e7ce9382d6f819c114f4884fac905da5752c96f9475e56993403d6e2e53efed9",
+    "passed": false,
+    "powered": false,
+    "universe": 176,
+    "checks": [
+      {
+        "gate": "minimumResolvedSignals",
+        "passed": false,
+        "observed": 2,
+        "required": 7
+      },
+      {
+        "gate": "maximumUnresolvedShare",
+        "passed": false,
+        "observed": 0.75,
+        "maximum": 0.25
+      },
+      {
+        "gate": "economicMargin",
+        "passed": true,
+        "observed": 0.08330000000000004,
+        "minimum": 0.02
+      },
+      {
+        "gate": "maximumRefusalRate",
+        "passed": false,
+        "observed": 0.3125,
+        "maximum": 0.25
+      },
+      {
+        "gate": "coverageNonInferiority",
+        "passed": true,
+        "observed": 0,
+        "minimum": -0.05
+      },
+      {
+        "gate": "maximumMissedOpportunityRegression",
+        "passed": false,
+        "observed": 0.0585,
+        "maximum": 0.05
+      },
+      {
+        "gate": "minimumPaired",
+        "passed": false,
+        "observed": 11,
+        "minimum": 20
+      },
+      {
+        "gate": "pairedNull",
+        "passed": false,
+        "observed": null,
+        "minimumExclusive": 0
+      },
+      {
+        "gate": "maximumSubgroupOverturnRegression",
+        "passed": false,
+        "subgroup": [
+          {
+            "industry": "Construction",
+            "candidateResolvedSignals": 0,
+            "primaryRateRegression": null
+          },
+          {
+            "industry": "Financials",
+            "candidateResolvedSignals": 0,
+            "primaryRateRegression": null
+          },
+          {
+            "industry": "Manufacturing",
+            "candidateResolvedSignals": 1,
+            "primaryRateRegression": -0.75
+          },
+          {
+            "industry": "Mining",
+            "candidateResolvedSignals": 0,
+            "primaryRateRegression": null
+          },
+          {
+            "industry": "Retail",
+            "candidateResolvedSignals": 1,
+            "primaryRateRegression": 0
+          },
+          {
+            "industry": "Services",
+            "candidateResolvedSignals": 0,
+            "primaryRateRegression": null
+          },
+          {
+            "industry": "Unclassified",
+            "candidateResolvedSignals": 0,
+            "primaryRateRegression": null
+          },
+          {
+            "industry": "Utilities",
+            "candidateResolvedSignals": 0,
+            "primaryRateRegression": null
+          },
+          {
+            "industry": "Wholesale",
+            "candidateResolvedSignals": 0,
+            "primaryRateRegression": null
+          }
+        ],
+        "leaveOneSectorOut": [
+          {
+            "excludedSector": "Construction",
+            "candidateResolvedSignals": 2,
+            "primaryRateRegression": -0.0833
+          },
+          {
+            "excludedSector": "Financials",
+            "candidateResolvedSignals": 2,
+            "primaryRateRegression": -0.2
+          },
+          {
+            "excludedSector": "Manufacturing",
+            "candidateResolvedSignals": 1,
+            "primaryRateRegression": 0.5
+          },
+          {
+            "excludedSector": "Mining",
+            "candidateResolvedSignals": 2,
+            "primaryRateRegression": -0.1364
+          },
+          {
+            "excludedSector": "Retail",
+            "candidateResolvedSignals": 1,
+            "primaryRateRegression": -0.5
+          },
+          {
+            "excludedSector": "Services",
+            "candidateResolvedSignals": 2,
+            "primaryRateRegression": -0.0455
+          },
+          {
+            "excludedSector": "Unclassified",
+            "candidateResolvedSignals": 2,
+            "primaryRateRegression": -0.0833
+          },
+          {
+            "excludedSector": "Utilities",
+            "candidateResolvedSignals": 2,
+            "primaryRateRegression": -0.1364
+          },
+          {
+            "excludedSector": "Wholesale",
+            "candidateResolvedSignals": 2,
+            "primaryRateRegression": -0.0455
+          }
+        ],
+        "maximum": 0.05,
+        "minimumSize": 5
+      },
+      {
+        "gate": "comparisonCoverageNonInferiority",
+        "passed": false,
+        "observed": -0.3977,
+        "minimum": -0.05
+      }
+    ]
   }
 }

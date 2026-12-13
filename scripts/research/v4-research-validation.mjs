@@ -16,6 +16,7 @@ const panelPath = option('panel', 'scripts/research/v4-research-panel-2015.json'
 const riskBudgetPath = option('risk-budget', 'scripts/research/v4-research-risk-budget.json')
 const holdoutPath = option('holdout', 'scripts/research/v4-final-holdout-panel-2016.json')
 const out = option('out', 'public/research/v4-research-validation.json')
+const releaseScorePath = option('release-score', 'public/research/v4-release-sample-outcome-score.json')
 const check = args.includes('--check')
 const readJson = (path) => JSON.parse(readFileSync(resolve(root, path), 'utf8'))
 const panel = readJson(panelPath)
@@ -35,6 +36,22 @@ report.historicalPanelInventory = {
     for (const company of historical.companies ?? []) statuses[company.status] = (statuses[company.status] ?? 0) + 1
     return { path, asOf: historical.asOf, companies: historical.companies?.length ?? 0, statuses, sha256: createHash('sha256').update(bytes).digest('hex'), membershipSemantics: path.includes('issuer-cohort') ? 'frozen-2015-issuer-cohort-not-historical-index-membership' : '2015-index-snapshot' }
   }),
+}
+// The sealed Russell 1000 release sample is scored outside the registered
+// protocol; carry its outcome in the decision record without changing gates.
+const releaseScoreBytes = readFileSync(resolve(root, releaseScorePath))
+const releaseScore = JSON.parse(releaseScoreBytes)
+report.releaseSample = {
+  role: releaseScore.role,
+  sealedBeforeOutcomes: true,
+  score: releaseScorePath,
+  scoreSha256: createHash('sha256').update(releaseScoreBytes).digest('hex'),
+  panel: 'scripts/research/v4-release-outcome-panel-2015.json',
+  panelSha256: releaseScore.panelSha256,
+  passed: releaseScore.passed,
+  powered: releaseScore.power?.powered ?? null,
+  universe: releaseScore.universe,
+  checks: releaseScore.checks,
 }
 const artifactContract = validateV4ResearchArtifact(report)
 if (!artifactContract.valid) throw Error(`Invalid v4 research artifact: ${artifactContract.issues.join(',')}`)
