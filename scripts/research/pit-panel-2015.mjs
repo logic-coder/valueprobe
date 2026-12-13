@@ -178,7 +178,8 @@ export function yearRow (raw, cik, ticker, year, { visibleOnly, outcomeVersion =
   const operating = fact('OperatingIncomeLoss')
   const dividends = fact('CommonStockDividendsPerShareDeclared', 'USD/shares')
     || fact('CommonStockDividendsPerShareCashPaid', 'USD/shares')
-  if (!income || (!sharesFact && !epsFact)) return null
+  const epsValue = epsFact ? Number(epsFact.val) : null
+  if (!income || (!sharesFact && !epsValue)) return null
   const capexValue = capex ? Math.abs(Number(capex.val)) : null
   const epsFactor = shareAdjustment(ticker, epsFact?.end ?? income.end, splitOverride, { ...context, filed: epsFact?.filed ?? income.filed })
   const dilutedFactor = shareAdjustment(ticker, diluted?.end ?? income.end, splitOverride, { ...context, filed: diluted?.filed ?? income.filed })
@@ -186,10 +187,10 @@ export function yearRow (raw, cik, ticker, year, { visibleOnly, outcomeVersion =
   const scale = reconcileShareScale({ income, diluted, eps: epsFact, cover: sharesFact, dilutedFactor, coverFactor })
   const unitReasons = [...scale.issues]
   const weightedShares = diluted && unitReasons.length === 0 ? Number(diluted.val) * scale.weightedScale * dilutedFactor : null
-  const derivedWeightedShares = !diluted && epsFact && unitReasons.length === 0 ? Number(income.val) / Number(epsFact.val) * epsFactor : null
+  const derivedWeightedShares = !diluted && epsValue && unitReasons.length === 0 ? Number(income.val) / epsValue * epsFactor : null
   // Sparse facts can omit every share count; income over reported EPS gives the same weighted basis.
   const shares = unitReasons.length === 0
-    ? sharesFact ? Number(sharesFact.val) * scale.coverScale * coverFactor : Number(income.val) / Number(epsFact.val) * epsFactor
+    ? sharesFact ? Number(sharesFact.val) * scale.coverScale * coverFactor : Number(income.val) / epsValue * epsFactor
     : null
   const eps = unitReasons.length === 0
     ? epsFact ? Number(epsFact.val) / epsFactor : weightedShares ? Number(income.val) / weightedShares : Number(income.val) / shares

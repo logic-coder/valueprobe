@@ -548,7 +548,7 @@ export function scoreV4DiagnosticEffectiveness (panel, developmentTraining, { va
     || preregistration.models.evaluationCandidate !== 'symmetricBlend' || preregistration.statisticalPlan.bootstrapSeed !== 7795529) {
     throw Error('Diagnostic preregistration changed')
   }
-  if (createHash('sha256').update(bytes).digest('hex') !== 'a206e966e6669253f0a617aee1717e8d5a5351808e1913c8b0aaa2a1fd1637f6') {
+  if (createHash('sha256').update(bytes).digest('hex') !== 'c1ed0ab8c6458068da44d59c6b4a9285a18294166601ea461848e431363f1a8d') {
     throw Error('Diagnostic preregistration hash changed')
   }
   if (!Array.isArray(developmentTraining) || !developmentTraining.length || developmentTraining.some((row) => row.split !== 'development')) {

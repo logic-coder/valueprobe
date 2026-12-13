@@ -74,7 +74,7 @@ function normalizedCash (annual = []) {
     .sort((left, right) => String(left.date).localeCompare(String(right.date)))
   // Operating income per share stands in for a missing EPS row: this only
   // proves the earnings series is current, the base itself is derived elsewhere.
-  const latestEpsDate = [...rows].reverse().find((row) => finite(row.eps_without_nri) || finite(row.operating_income_per_share))?.date
+  const latestEpsDate = [...rows].reverse().find((row) => finite(row.eps_without_nri) !== null || finite(row.operating_income_per_share) !== null)?.date
   const cashRows = rows.filter((row) => finite(row.free_cash_flow_per_share) !== null).slice(-3)
   if (cashRows.length !== 3 || latestEpsDate !== cashRows.at(-1).date) return null
   const closes = cashRows.map((row) => fiscalClose(row.date))
