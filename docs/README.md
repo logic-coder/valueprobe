@@ -23,6 +23,8 @@
 | [DEVIATIONS.md](DEVIATIONS.md) | 每条用户可见的行为差异与理由（编号不复用） | 评审可见变更的人 |
 | [RELEASE_V2.md](RELEASE_V2.md) | v2 相对冻结 v1 的发布决定、全量差异、审计证据与回滚 | 发布与复核 v2 的人 |
 | [RELEASE_V3.md](RELEASE_V3.md) | 官方 v3：相对冻结 v2 的发布决定、全量差异、审计证据与回滚 | 发布与复核 v3 的人 |
+| [RELEASE_V4.md](RELEASE_V4.md) | v4 实验发布层：全量差异、七年检验结果、已知缺口与回滚 | 发布与复核 v4 的人 |
+| [APPROVAL_V4.md](APPROVAL_V4.md) | v4 独立复核与批准包：冻结哈希、要看的点、复现命令、签署方式 | 独立复核者 |
 | [FORECAST_VALIDATION.md](FORECAST_VALIDATION.md) | 维护者用的预测检验工具：怎么跑、历史研究跑数与官方口径跑数如何区分；n=4、不含终值的结果不能当作改官方口径的依据 | 复核或改官方口径的人 |
 
 ## 术语表
