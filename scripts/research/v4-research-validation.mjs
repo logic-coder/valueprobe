@@ -52,6 +52,17 @@ report.releaseSample = {
   powered: releaseScore.power?.powered ?? null,
   universe: releaseScore.universe,
   checks: releaseScore.checks,
+  blockingReasons: (() => {
+    const rows = (releaseScore.rows ?? []).filter((row) => row.model === 'symmetricBlend' && row.outputStatus === 'ok' && row.quoteComparable === false)
+    const counts = {}
+    const blocking = new Set(['CASH_UNAVAILABLE', 'ROUTE_UNVERIFIED', 'MODEL_DISAGREEMENT', 'TINY_PRICED_BASE'])
+    for (const row of rows) {
+      for (const reason of [...(row.warnings ?? []).filter((warning) => blocking.has(warning)), ...(row.entryEvidence?.reasons ?? [])]) {
+        counts[reason] = (counts[reason] ?? 0) + 1
+      }
+    }
+    return { outputs: (releaseScore.rows ?? []).filter((row) => row.model === 'symmetricBlend' && row.outputStatus === 'ok').length, blocked: rows.length, reasons: counts }
+  })(),
 }
 const artifactContract = validateV4ResearchArtifact(report)
 if (!artifactContract.valid) throw Error(`Invalid v4 research artifact: ${artifactContract.issues.join(',')}`)
