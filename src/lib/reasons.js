@@ -26,6 +26,9 @@ export const REASON = Object.freeze({
   // v4: incremental return on new capital trails the stocked ROE, so retention
   // was sized by the increment.
   V4_REINVESTMENT_QUALITY: 'V4_REINVESTMENT_QUALITY',
+  // v4: declining trend with incremental return below cost of equity — growth
+  // was capped at zero because the model does not assume cyclical recovery.
+  V4_PERSISTENT_DECLINE: 'V4_PERSISTENT_DECLINE',
 })
 
 export const WARNING = Object.freeze({
@@ -107,6 +110,8 @@ export const WARNING = Object.freeze({
   EXCESS_ROE_EXTENDED: 'EXCESS_ROE_EXTENDED',
   // v4: the retained base uses the incremental return, not the level ROE.
   REINVESTMENT_QUALITY: 'REINVESTMENT_QUALITY',
+  // v4: declining trend with incremental return below cost of equity; growth capped.
+  PERSISTENT_DECLINE: 'PERSISTENT_DECLINE',
 })
 
 /** Canonical order for the artifact, so diffs stay readable. */
