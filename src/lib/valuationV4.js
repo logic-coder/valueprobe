@@ -1,5 +1,6 @@
 import { presentValue, residualIncomeValue } from './dcf.js'
 import { rateForCurrency } from './riskFree.js'
+import { assessIncrementalReturn, EVIDENCE_TIER } from './incrementalReturn.js'
 
 export const V4_POLICY = Object.freeze({
   version: 'v4-shadow-12',
@@ -206,23 +207,15 @@ function excessRoeYears (annual, r) {
   return count
 }
 
-// Earnings added per share over the capital added per share across the last up
-// to five fiscal intervals. A level ROE can be high on legacy assets while the
-// next retained dollar earns much less; only the incremental return funds growth.
-// Book must actually grow, and a non-positive or absurd increment is ignored.
-function incrementalReturnOnEquity (annual) {
-  const rows = (Array.isArray(annual) ? annual : [])
-    .filter((row) => row?.date && positive(row.book_value_per_share) !== null && finite(row.eps_without_nri) !== null)
-    .sort((left, right) => String(left.date).localeCompare(String(right.date)))
-    .slice(-6)
-  if (rows.length < 4) return null
-  const first = rows[0]
-  const last = rows.at(-1)
-  const addedBook = last.book_value_per_share - first.book_value_per_share
-  const addedEps = last.eps_without_nri - first.eps_without_nri
-  if (!(addedBook > 0) || addedBook < first.book_value_per_share * 0.05 || !(addedEps > 0)) return null
-  const value = round4(addedEps / addedBook * 100)
-  return value >= 2 && value <= 100 ? value : null
+// F06: Incremental return on equity with evidence tiering.
+// Delegates to assessIncrementalReturn which classifies data quality into
+// tiers A–D and preserves negative/low increments instead of silently
+// discarding them and falling back to the level ROE.
+function incrementalReturnOnEquity (annual, { levelRoe = null, discountRate = null } = {}) {
+  const assessment = assessIncrementalReturn(annual, { levelRoe, discountRate })
+  // Tier D means the estimate is too distorted to use.
+  if (assessment.tier === EVIDENCE_TIER.D) return null
+  return assessment.incrementalRoe
 }
 
 // Exact local yield plus the equity premium; the v3 ceil turned a 4.99% yield
@@ -275,7 +268,7 @@ export function evaluateV4 (stock, annual = [], { v3, roe: roeOverride = null, r
   // Retention is sized by what new capital earns, not by the stocked return on
   // old capital. The increment only governs once it is below the cost of equity;
   // above cost the level ROE keeps the estimate, because buybacks distort book.
-  const marginalRoe = financial ? null : incrementalReturnOnEquity(annual)
+  const marginalRoe = financial ? null : incrementalReturnOnEquity(annual, { levelRoe: roe, discountRate: r })
   const qualityCut = marginalRoe !== null && marginalRoe < r
   const fundingRoe = qualityCut ? marginalRoe : roe
   // Only financials fade ROE, and only consecutive earnings above the cost of
