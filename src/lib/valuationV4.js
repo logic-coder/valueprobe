@@ -198,14 +198,34 @@ function trendAdjustedBase (annual, base, growth5) {
 // Consecutive latest fiscal years with earnings above the cost of equity and
 // positive book. Ten years is the default fade; reliable excess earns up to five
 // more years before the premium dies.
+// F10: Verify fiscal-year continuity — gaps or non-annual intervals break the
+// streak. Also check that the latest year still exceeds the cost of equity;
+// a bank that has fallen below r does not get extra fade years for old history.
 function excessRoeYears (annual, r) {
   const rows = (Array.isArray(annual) ? annual : [])
     .filter((row) => row?.date)
     .sort((left, right) => String(left.date).localeCompare(String(right.date)))
+  if (rows.length === 0) return 0
+  // F10: The latest year must still be above cost — no automatic recovery.
+  const latest = rows.at(-1)
+  const latestEps = positive(latest.eps_without_nri)
+  const latestBook = positive(latest.book_value_per_share)
+  if (latestEps === null || latestBook === null || latestEps / latestBook * 100 <= r) return 0
+
   let count = 0
+  let prevYear = null
   for (let index = rows.length - 1; index >= 0 && count < V4_POLICY.excessRoeMaxYears; index--) {
-    const eps = positive(rows[index].eps_without_nri)
-    const book = positive(rows[index].book_value_per_share)
+    const row = rows[index]
+    const yearStr = String(row.date).slice(0, 4)
+    const yearNum = Number(yearStr)
+    if (!Number.isFinite(yearNum)) break
+
+    // F10: Check fiscal-year continuity — a gap > 2 years breaks the streak.
+    if (prevYear !== null && prevYear - yearNum > 2) break
+    prevYear = yearNum
+
+    const eps = positive(row.eps_without_nri)
+    const book = positive(row.book_value_per_share)
     if (eps === null || book === null || eps / book * 100 <= r) break
     count++
   }
