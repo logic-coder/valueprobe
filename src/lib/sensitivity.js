@@ -30,7 +30,7 @@ const exact = (value) => {
  * @returns {{discounts:number[], growths:number[], rows:(number|null)[][], center:{discountRate:number, growthRate:number}}}
  */
 export function buildSensitivityGrid ({
-  discountRate, growthRate, tbv, years, base, terminalGrowthRate, yearsOfTerminalGrowth, addToFairValue, residualIncome = false,
+  discountRate, growthRate, tbv, years, base, terminalGrowthRate, yearsOfTerminalGrowth, addToFairValue, residualIncome = false, fadeYears = null,
 }) {
   const discountCenter = exact(discountRate)
   const growthCenter = exact(growthRate)
@@ -38,7 +38,7 @@ export function buildSensitivityGrid ({
   const growths = axis(growthCenter, GROWTH_RANGE, true)
   const rows = discounts.map((dr) => growths.map((gr) => {
     const fairValue = residualIncome
-      ? residualIncomeValue(tbv, base, dr, gr, terminalGrowthRate, years)?.fairValue
+      ? residualIncomeValue(tbv, base, dr, gr, terminalGrowthRate, years, fadeYears ?? years)?.fairValue
       : presentValue(tbv, years, dr, gr, base, terminalGrowthRate, yearsOfTerminalGrowth, addToFairValue).fairValue
     return Number.isFinite(fairValue) ? fairValue : null
   }))

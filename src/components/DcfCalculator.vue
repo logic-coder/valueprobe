@@ -669,6 +669,7 @@ const form = reactive({
 const result = reactive({
   tbv: null, stockPrice: null, growthValue: null, terminalValue: null, finiteTerminalValue: null, continuationValue: null, reverseGrowthRate: null,
   marginOfSafety: null, addToFairValue: false, fairValue: null, fairLow: null, fairHigh: null,
+  fadeYears: null,
 })
 const publishedOfficial = computed(() => {
   const entry = policyEntry.value
@@ -780,6 +781,9 @@ const initData = async () => {
     form.terminalGrowthRate = Number(input.terminalGrowthRate)
     form.years = Number(input.years)
     form.yearsOfTerminalGrowth = Number(input.yearsOfTerminalGrowth)
+    // F02: Inherit the official residual-income fade years so that bank
+    // trial valuations use the same excess-ROE duration as the published value.
+    result.fadeYears = finiteOrNull(input.residualFadeYears)
     result.tbv = finiteOrNull(input.tangibleBook)
     result.addToFairValue = Boolean(input.addToFairValue)
     // Value and margin are a published pair at the artifact's own price/date.
@@ -856,11 +860,12 @@ const calculate = () => {
     years: form.years,
     yearsOfTerminalGrowth: form.yearsOfTerminalGrowth,
     addToFairValue: result.addToFairValue,
+    fadeYears: result.fadeYears,
   })
   result.fairLow = band.low
   result.fairHigh = band.high
   if (residualIncome.value) {
-    result.fairValue = residualIncomeValue(result.tbv, base, form.discountRate, growth, form.terminalGrowthRate, form.years)?.fairValue ?? null
+    result.fairValue = residualIncomeValue(result.tbv, base, form.discountRate, growth, form.terminalGrowthRate, form.years, result.fadeYears ?? form.years)?.fairValue ?? null
     result.growthValue = null
     result.terminalValue = null
     result.finiteTerminalValue = null
@@ -896,6 +901,7 @@ const sensitivityGrid = computed(() => {
   yearsOfTerminalGrowth: form.yearsOfTerminalGrowth,
   addToFairValue: result.addToFairValue,
   residualIncome: residualIncome.value,
+  fadeYears: result.fadeYears,
   })
 })
 const showSensitivity = computed(() => !loading.value && Boolean(sensitivityGrid.value))

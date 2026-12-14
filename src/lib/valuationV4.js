@@ -313,14 +313,19 @@ export function evaluateV4 (stock, annual = [], { v3, roe: roeOverride = null, r
       reasons: ['V4_NO_POSITIVE_VALUE'], payout: { ...payout, ratio: round4(payoutRate), source: payoutSource }, route, crossModelGapPct: null, roe, terminalShare: null, cash: null,
     }
   }
+  // F01: Compute independent earnings-path and cash-path values for divergence
+  // measurement. The blended mid already incorporates a cash weight, so comparing
+  // it against the cash side understates the true earnings-versus-cash divergence.
+  const earningsValue = financial || cashBase === null ? null : valueAt(r, g, reinvestedBase)
+  const cashValue = financial || cashBase === null ? null : valueAt(r, g, cashBase)
   // Terminal share and the after-capex cash cross-check reuse the published path.
   let terminalShare = null
   let cash = null
   if (!financial) {
     const parts = presentValue(0, years, r, g, ownerBase, terminal, inputs.yearsOfTerminalGrowth, false)
     if (parts.growthValue + parts.terminalValue > 0) terminalShare = round4(parts.terminalValue / (parts.growthValue + parts.terminalValue))
-    const cashMid = cashBase === null ? null : valueAt(r, g, cashBase)
-    if (positive(cashMid)) cash = { value: round2(cashMid), base: cashBase, gapPct: round4((cashMid / mid - 1) * 100) }
+    const cashMid = cashValue
+    if (positive(cashMid)) cash = { value: round2(cashMid), base: cashBase, gapPct: earningsValue ? gapPct(earningsValue, cashMid) : round4((cashMid / mid - 1) * 100) }
   }
   const band = bandOf(valueAt, r, g, terminal, cashBase ? 15 : roe,
     cashBase && !financial ? (discount, growth) => valueAt(discount, growth, cashBase) : null)
@@ -328,8 +333,8 @@ export function evaluateV4 (stock, annual = [], { v3, roe: roeOverride = null, r
     if (positive(v3.band.low) !== null) band.low = Math.min(band.low ?? Infinity, v3.band.low)
     if (positive(v3.band.high) !== null) band.high = Math.max(band.high ?? -Infinity, v3.band.high)
   }
-  const alternative = financial || cashBase === null ? null : valueAt(r, g, cashBase)
-  const crossModelGapPct = alternative ? gapPct(mid, alternative) : null
+  const crossModelGapPct = earningsValue && cashValue ? gapPct(earningsValue, cashValue) : null
+  const alternative = cashValue
   const tiny = v3.price > 0 && mid / v3.price < V4_POLICY.tinyPricedBaseRatio
   const reasons = []
   if (!financial && cashBase === null) reasons.push('V4_CASH_UNAVAILABLE')

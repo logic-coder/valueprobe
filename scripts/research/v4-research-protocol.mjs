@@ -184,7 +184,12 @@ export const V4_RESEARCH_PROTOCOL = Object.freeze({
       deterministicReplay: true,
       registeredReasonCodesOnly: true,
       zeroCriticalFindings: true,
-      independentApproval: true,
+      // F03: Split the old independentApproval into two distinct gates.
+      // engineeringVerified is satisfied by the implementer running the
+      // commands in docs/APPROVAL_V4.md. independentReviewPassed requires an
+      // external reviewer and is NOT satisfied by self-acceptance.
+      engineeringVerified: true,
+      independentReviewPassed: false,
       rollbackDrill: true,
     }),
   }),

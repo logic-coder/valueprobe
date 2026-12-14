@@ -201,6 +201,32 @@ describe('v4 shadow valuation', () => {
     expect(gapped.cashBase).toBeNull()
   })
 
+  it('measures the gap between independent earnings and cash paths, not the blended mid (F01)', () => {
+    const stock = { financial_institution: false, classification_basis: 'industry' }
+    // Earnings base 2, growth 8%, discount 10%, book 20 => roe = 10%, payout = 0.2, reinvestedBase = 0.4.
+    // cashBase = 4 (median of [2,4,6]) leads, so the blended ownerBase pulls toward cash.
+    // The gap must compare the pure earnings path (reinvestedBase=0.4) against the
+    // pure cash path (cashBase=4), not the blended mid against the cash side.
+    const annual = [2, 4, 6].map((fcf, index) => ({
+      date: `${2013 + index}-12`, eps_without_nri: 2, revenue_per_share: 10, free_cash_flow_per_share: fcf,
+    }))
+    const row = evaluateV4(stock, annual, { v3 })
+    expect(row.crossModelGapPct).not.toBeNull()
+    // Earnings path value and cash path value are independent.
+    const earningsPathValue = presentValue(0, 10, 10, 8, 0.4, 2, 5, false).fairValue
+    const cashPathValue = presentValue(0, 10, 10, 8, 4, 2, 5, false).fairValue
+    const expectedGap = 200 * Math.abs(earningsPathValue - cashPathValue) / (earningsPathValue + cashPathValue)
+    expect(row.crossModelGapPct).toBeCloseTo(Math.round(expectedGap * 10000) / 10000, 4)
+    // The blended mid should NOT equal either path alone.
+    expect(row.value).not.toBe(earningsPathValue)
+    expect(row.value).not.toBe(cashPathValue)
+    // When either path is missing, the gap is null — never zero.
+    const noCash = evaluateV4(stock, annual.map((r) => ({ ...r, free_cash_flow_per_share: null })), { v3 })
+    expect(noCash.crossModelGapPct).toBeNull()
+    const financial = evaluateV4({ financial_institution: true, classification_basis: 'industry' }, cashAnnual, { v3 })
+    expect(financial.crossModelGapPct).toBeNull()
+  })
+
   it('requires accounting evidence for a verified owner route', () => {
     const annual = [{ revenue_per_share: 10, operating_income_per_share: 2 }]
     expect(routeEvidence({ financial_institution: false, classification_basis: 'none' }, annual).confidence).toBe('verified')

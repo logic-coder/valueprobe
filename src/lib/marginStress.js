@@ -23,7 +23,7 @@ export function marginStress (entry, price) {
   const bank = p.model === 'residual'
   const earnings = p.eps * 0.8
   const fairAt = (rate, growth) => bank
-    ? residualIncomeValue(p.tangibleBook, earnings, rate, growth, p.terminalGrowthRate, p.years)?.fairValue
+    ? residualIncomeValue(p.tangibleBook, earnings, rate, growth, p.terminalGrowthRate, p.years, p.residualFadeYears ?? p.years)?.fairValue
     : presentValue(0, p.years, rate, growth, earnings, p.terminalGrowthRate, p.yearsOfTerminalGrowth, false).fairValue
   const tighterGrowth = bank ? p.growth : Math.max(0, Number(p.growth) - 3)
   const values = [entry.value, fairAt(p.discountRate, p.growth),

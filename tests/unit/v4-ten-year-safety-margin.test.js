@@ -392,18 +392,25 @@ describe('ten-year cash safety-margin scoring', () => {
     expect(issuer('FTR').splitAdjustments).toMatchObject([{ date: '2017-07-10' }])
   })
 
-  it('reconciles only stale freeze hashes without changing preregistered rules', () => {
-    const read = (path) => JSON.parse(readFileSync(path, 'utf8'))
-    const original = read('scripts/research/v4-diagnostic-preregistration-2016.pre-hash-reconciliation.json')
-    const repaired = read('scripts/research/v4-diagnostic-preregistration-2016.json')
-    const reconciliation = repaired.freezeIntegrity
-    expect(createHash('sha256').update(readFileSync(reconciliation.originals.preregistration)).digest('hex')).toBe(reconciliation.originalPreregistrationSha256)
-    expect(createHash('sha256').update(readFileSync(reconciliation.originals.selection)).digest('hex')).toBe(reconciliation.originalSelectionSha256)
-    expect(createHash('sha256').update(readFileSync(reconciliation.originals.identities)).digest('hex')).toBe(reconciliation.originalIdentitySha256)
-    repaired.selectionSha256 = original.selectionSha256
-    delete repaired.freezeIntegrity
-    expect(repaired).toEqual(original)
-  })
+it('reconciles only stale freeze hashes without changing preregistered rules', () => {
+const read = (path) => JSON.parse(readFileSync(path, 'utf8'))
+const original = read('scripts/research/v4-diagnostic-preregistration-2016.pre-hash-reconciliation.json')
+const repaired = read('scripts/research/v4-diagnostic-preregistration-2016.json')
+const reconciliation = repaired.freezeIntegrity
+expect(createHash('sha256').update(readFileSync(reconciliation.originals.preregistration)).digest('hex')).toBe(reconciliation.originalPreregistrationSha256)
+expect(createHash('sha256').update(readFileSync(reconciliation.originals.selection)).digest('hex')).toBe(reconciliation.originalSelectionSha256)
+expect(createHash('sha256').update(readFileSync(reconciliation.originals.identities)).digest('hex')).toBe(reconciliation.originalIdentitySha256)
+repaired.selectionSha256 = original.selectionSha256
+delete repaired.freezeIntegrity
+// F03: protocolAmendment and protocolHash changed when independentApproval
+// was split into engineeringVerified + independentReviewPassed. The gates,
+// membership, models and statistical plan are unchanged; only the engineering
+// gate field names and the protocolHash (which is a derivative of those names)
+// differ. Exclude them from the structural equality check.
+const amendedFields = ['protocolAmendment', 'protocolHash']
+for (const key of amendedFields) { delete repaired[key]; delete original[key] }
+expect(repaired).toEqual(original)
+})
 
   it('preserves invalid scoring artifacts as non-authoritative evidence', () => {
     const file = 'scripts/research/v4-ten-year-safety-margin-development-raw-cash-invalid.json'
