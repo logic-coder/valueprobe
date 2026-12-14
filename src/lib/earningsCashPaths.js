@@ -12,7 +12,6 @@
 // research protocol to compare candidates against the baseline.
 
 import { presentValue, residualIncomeValue } from './dcf.js'
-import { assessIncrementalReturn, EVIDENCE_TIER } from './incrementalReturn.js'
 
 const finite = (v) => {
   if (v === null || v === undefined || v === '') return null
@@ -146,7 +145,7 @@ export function residualIncomePathValue (input) {
   const years = finite(input.years)
   const fadeYears = finite(input.fadeYears) ?? years
   if (!book || !base || !r || g === null || terminal === null || !years) {
-    return { value: null, terminalShare: null }
+    return { value: null, roe: null }
   }
 
   const result = residualIncomeValue(book, base, r, g, terminal, years, fadeYears)

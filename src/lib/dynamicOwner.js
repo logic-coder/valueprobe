@@ -42,8 +42,6 @@ const positive = (value) => {
 const round2 = (value) => Number.isFinite(value) ? Math.round(value * 100) / 100 : null
 const round4 = (value) => Number.isFinite(value) ? Math.round(value * 10000) / 10000 : null
 
-const clamp = (value, min, max) => Math.min(max, Math.max(min, value))
-
 /**
  * Linear fade from start to end over n steps.
  * Year 1 uses weight 0 (full start), year n uses weight 1 (full end).
@@ -131,42 +129,12 @@ export function dynamicOwnerValue (input) {
   }
 
   // Year-by-year computation.
+  // I_t funds growth in year t+1. For the last explicit year (t=N), next
+  // growth is gT. Earnings grow first (funded by the prior year's I), then
+  // the current year's reinvestment is subtracted to get distributable cash.
   let earnings = E0
   let explicitValue = 0
   const annualFlows = []
-
-  for (let t = 1; t <= N; t++) {
-    const gPct = growthPath[t - 1]
-    const qPct = returnPath[t - 1]
-    const g = gPct / 100
-    const q = qPct / 100
-
-    // Earnings grow: E_t = E_{t-1} × (1 + g_t)
-    earnings = earnings * (1 + g)
-
-    // Reinvestment needed: I_{t-1} = E_{t-1} × g_t / q_t
-    // But we compute from the *prior* year's earnings. We stored earnings
-    // before growth above, so we need the pre-growth value. Let's re-derive:
-    // Actually the formula is: I_t supports growth from E_t to E_{t+1}.
-    // So in year t, the reinvestment I_t = E_t × g_{t+1} / q_t,
-    // and C_t = E_t - I_t.
-    // But we don't know g_{t+1} in the last year (it's gT).
-    // Let's restructure: compute C_t = E_t - I_t where I_t funds next year's growth.
-    // For the last explicit year, next year's growth is gT.
-    // We already grew earnings above — that growth was funded by the *prior* year's I.
-    // So the cash available in year t is:
-    //   C_t = E_t (after growth) - I_t (to fund next year's growth)
-    // where I_t = E_t × g_{t+1} / q_t.
-
-    // This is slightly circular in indexing. Let's redo the loop cleanly.
-    // We'll restart the computation.
-    annualFlows.push({ year: t, growthRate: gPct, incrementalReturn: qPct })
-  }
-
-  // Restart with clean indexing:
-  earnings = E0
-  explicitValue = 0
-  annualFlows.length = 0
 
   for (let t = 1; t <= N; t++) {
     const gPct = growthPath[t - 1]
