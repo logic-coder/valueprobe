@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import { evaluateV4 } from '../../src/lib/valuationV4.js'
-import { presentValue, residualIncomeValue } from '../../src/lib/dcf.js'
-import { dynamicOwnerValue, growthFadePath, returnFadePath, impliedGrowthDynamic } from '../../src/lib/dynamicOwner.js'
-import { earningsPathValue, cashPathValue, gapPct, candidateA } from '../../src/lib/earningsCashPaths.js'
+import { presentValue } from '../../src/lib/dcf.js'
+import { dynamicOwnerValue, impliedGrowthDynamic } from '../../src/lib/dynamicOwner.js'
+import { earningsPathValue, cashPathValue, gapPct } from '../../src/lib/earningsCashPaths.js'
 import { assessIncrementalReturn, EVIDENCE_TIER } from '../../src/lib/incrementalReturn.js'
 
 // P3: Calculation consistency per section 16.2 of the design document.

@@ -8,27 +8,7 @@ import {
   DYNAMIC_OWNER_VERSION,
 } from '../../src/lib/dynamicOwner.js'
 
-// Helper: build a simple steady-state input (constant growth and return).
-const steadyInput = (earnings, r, g, q, n, gT = g, qT = q) => ({
-  earningsBase: earnings,
-  discountRate: r,
-  forecastYears: n,
-  growthPath: growthFadePath(g, gT, n),
-  incrementalReturnPath: returnFadePath(q, qT, n),
-  terminalGrowthRate: gT,
-  terminalIncrementalReturn: qT,
-})
-
-// Helper: build a zero-growth input (no explicit years, pure perpetuity).
-const perpetuityInput = (earnings, r, gT, qT) => ({
-  earningsBase: earnings,
-  discountRate: r,
-  forecastYears: 0,
-  growthPath: [],
-  incrementalReturnPath: [],
-  terminalGrowthRate: gT,
-  terminalIncrementalReturn: qT,
-})
+// T01 and T02 use forecastYears=0 (pure terminal perpetuity), so no fade path.
 
 describe('dynamicOwner — math benchmarks', () => {
   // T01: Zero-growth perpetuity.
@@ -91,10 +71,7 @@ describe('dynamicOwner — math benchmarks', () => {
   // but the earnings base has grown. The key check is that value does NOT
   // exceed the zero-reinvestment case by more than the growth in earnings.
   it('T03: q = r does not create unexplained excess value', () => {
-    const noGrowth = dynamicOwnerValue({
-      earningsBase: 10, discountRate: 10, forecastYears: 0,
-      terminalGrowthRate: 0, terminalIncrementalReturn: 100,
-    })
+    // Value with growth at q=r should equal the no-growth value grown at gT.
     const qEqualsR = dynamicOwnerValue({
       earningsBase: 10, discountRate: 10, forecastYears: 0,
       terminalGrowthRate: 4, terminalIncrementalReturn: 10, // qT = r = 10%
@@ -306,14 +283,7 @@ describe('dynamicOwner — implied growth solver', () => {
     // When q < r, growth decreases value in the pure perpetuity (N=0) case.
     // The solver detects monotonic decrease and searches in the correct direction.
     // Use gT=4%, q=8%, r=10% so the terminal reinvestment rate is 50% (q < r).
-    const input = {
-      earningsBase: 10, discountRate: 10, forecastYears: 0,
-      terminalGrowthRate: 4, terminalIncrementalReturn: 8,
-    }
-    // With N=0, the value is purely the terminal perpetuity:
-    // C = 10 × 1.04 × (1 - 0.5) = 5.2, TV = 5.2 / 0.06 ≈ 86.67
-    // Growth is only via gT — there is no g0 to solve for with N=0.
-    // Instead, use N=10 with a long fade so the high-growth years dominate.
+    // With N=0 there is no g0 to solve for, so use N=10 with a long fade.
     const input10 = {
       earningsBase: 10, discountRate: 10, forecastYears: 10,
       terminalGrowthRate: 4, terminalIncrementalReturn: 8,

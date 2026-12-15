@@ -45,7 +45,6 @@ export const EVIDENCE_TIER = Object.freeze({
  * }}
  */
 export function assessIncrementalReturn (annual, opts = {}) {
-  const reasons = []
   const observations = []
   const levelRoe = finite(opts.levelRoe)
   const r = finite(opts.discountRate)

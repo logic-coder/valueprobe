@@ -3,10 +3,10 @@ import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { POLICY_VERSION, publishedValue } from '../../src/lib/policy'
 import { toStock } from '../../src/lib/stockRecord'
-import { dynamicOwnerValue, growthFadePath, returnFadePath, supportedGrowth } from '../../src/lib/dynamicOwner.js'
+import { dynamicOwnerValue, growthFadePath, returnFadePath } from '../../src/lib/dynamicOwner.js'
 import { assessIncrementalReturn, EVIDENCE_TIER } from '../../src/lib/incrementalReturn.js'
 import { earningsPathValue, cashPathValue, gapPct } from '../../src/lib/earningsCashPaths.js'
-import { REASON, WARNING } from '../../src/lib/reasons'
+import { WARNING } from '../../src/lib/reasons'
 
 // Real-company regression for the dynamic-owner candidate and F06-F10 features.
 // These tests verify the economic behaviour described in §16.3 of the design
@@ -393,8 +393,6 @@ describe('F09 cross-listing — BYD A/H consistency', () => {
 
   // Same reporting currency produces same discount rate.
   it('same reporting currency produces same discount rate for A/H pair', () => {
-    const stockA = stockOf('SZSE:002594')
-    const stockH = stockOf('HKSE:01211')
     const valueA = valueOf('SZSE:002594')
     const valueH = valueOf('HKSE:01211')
     // If both report in CNY, discount rates should match.
