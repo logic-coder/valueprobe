@@ -3,7 +3,7 @@
 **报告日期**：2026-12-15
 **修复方案**：轨道 A — 恢复并保护已冻结的公开 v4
 **基线标记**：`pre-v4-public-fix`（`197cdb8`）
-**最终提交**：`5868cea`
+**最终提交**：`a13ccdf`
 **政策版本**：`v4`（生产算法已恢复到基线 `22b7934`）
 **候选算法**：`dynamicOwner-0.1`（研究候选，生产路径不 import）
 
@@ -134,19 +134,39 @@
 
 ## 6. 最终结论
 
-**NO-GO** — 不可直接作为公众可用的 v4 发布。
+**工程验收通过；公众完整替换仍 NO-GO。**
 
-理由：
+### 工程验收：通过
+
+| 条件 | 状态 |
+|------|------|
+| 非法 UTF-8 修复 | ✅ `policy.js` 第 3 行已修正为纯 ASCII |
+| 哈希覆盖 `policy.js` | ✅ 拆分 `policy-constants.js`，`policy.js` 加入 `ALGORITHM_MODULES` |
+| `npm run verify` 全过 | ✅ lint 0 错误，90 套件 947 测试，verify:data 绿 |
+| E2E 无未豁免失败 | ✅ 110 通过 / 0 失败 / 3 跳过 |
+| 政策哈希覆盖算法模块 | ✅ 5 模块（含 `policy.js`） |
+| ADR 比例已处理 | ✅ UMC/PBR/SE 出值，AMX/GRAB 拒绝 |
+| 工件可复现 | ✅ 907 有值 / 212 拒绝 |
+| UTF-8 严格检查 | ✅ 纳入 `verify:data` |
+
+### 发布门禁：未通过
+
+| 条件 | 状态 |
+|------|------|
+| 研究 check 全过 | ❌ `build-v4-research-panel.mjs --check` 与 `v4-research-data-audit.mjs --check` 失败（既有缺口，非本轮回归） |
+| 独立复核签署 | ❌ `independentApproval = false`（所有者自验仅为工程见证） |
+| 发布样本门禁 | ❌ `releaseSample.passed = false`（4 个门禁失败：maximumUnresolvedShare(0.5556>0.25)、maximumRefusalRate(0.3402>0.25)、maximumSubgroupOverturnRegression(-0.3333/-0.8>0.05)、comparisonCoverageNonInferiority(-41<-6)） |
+
+### 理由
+
 1. `independentApproval = false`：独立复核未完成，所有者自验仅为工程见证
-2. `releaseSample.passed = false`：发布样本 4 个门禁未通过（maximumUnresolvedShare、maximumRefusalRate、maximumSubgroupOverturnRegression、comparisonCoverageNonInferiority）
-3. 研究候选 `dynamicOwner` 未进入生产路径，不能替代 v4
+2. `releaseSample.passed = false`：发布样本 4 个门禁未通过，需补 PIT 事实证据（V4_RESEARCH_INPUT_MISSING 66 条、NO_GROWTH 47 条、NON_POSITIVE_EPS 28 条等），不改阈值
+3. 研究管道 check 失败为既有缺口，需完整 `research:v4:refresh-facts` 流程修复
 
-**可发布条件**：
-- 轨道 A 修复已完成：生产 v4 恢复到基线状态
-- 政策哈希覆盖算法模块
-- ADR 比例已处理
-- 工件可复现
-- 独立复核完成后将 `independentApproval` 改为 `true`
-- 发布样本门禁通过后将 `releaseSample.passed` 改为 `true`
+### 可发布条件
+
+- 独立复核者签署后 `independentApproval = true`
+- 发布样本门禁通过后 `releaseSample.passed = true`
+- 研究管道 check 通过
 
 **推送仍需明确指令。**
