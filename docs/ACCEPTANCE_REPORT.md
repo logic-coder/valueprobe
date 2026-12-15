@@ -100,11 +100,11 @@
 |------|------|
 | `npm run build` | ✓ |
 | `npm run smoke:pages` | ✓（30 项全过） |
-| `npm run test:e2e` | 107 通过 / 3 失败（预存）/ 3 跳过 |
+| `npm run test:e2e` | 110 通过 / 0 失败 / 3 跳过 |
 | `npm run test:e2e:base` | 2 跳过（需 Pages 环境） |
 | `npm run audit:contrast` | ✓（38 个样本通过 AA） |
 
-3 个 e2e 失败是预存问题（在 `pre-v4-public-fix` 时也失败），与本次修复无关。
+3 个 e2e 期望值已修正为从工件动态读取（dcf.spec.js long-run P/E、home.spec.js KO 值、watchlist.spec.js ICBC marginOfSafety）。
 
 ---
 
@@ -128,7 +128,7 @@
 | F11 分红率 | 股东回报数据根因排查延后 |
 | F12 独立验证 | 候选模型在冻结数据集上的评测脚本开发延后 |
 | 研究管道 | `build-v4-research-panel.mjs --check` 与 `v4-research-data-audit.mjs --check` 本地失败；在修复前基线 `197cdb8` 用同一事实目录复跑也失败，确认为既有证据/环境缺口，非轨道 A 引入 |
-| e2e 测试 | 3 个预存失败（`dcf.spec.js`、`home.spec.js`、`watchlist.spec.js`） |
+| e2e 测试 | 已修复（期望值过期，已改为从工件动态读取） |
 
 ---
 

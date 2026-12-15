@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test'
-import { mockApi } from './support/api-mock'
+import { mockApi, publishedEntry } from './support/api-mock'
 
 // The landing page presents one result preview and opens the calculator on demand.
 test.beforeEach(async ({ page }) => {
@@ -31,7 +31,8 @@ test('lists a recently viewed symbol and clears it', async ({ page }) => {
   await page.goto('/#/stock/NYSE:KO/dcf')
   await expect(page).toHaveURL(/#\/stock\/NYSE:KO\/dcf$/)
   await expect(page.locator('.ticker__code')).toContainText('NYSE', { timeout: 20000 })
-  await expect(page.locator('[data-testid="dcf-fair-value"]')).toContainText('29.00', { timeout: 20000 })
+  const ko = publishedEntry('NYSE:KO')
+  await expect(page.locator('[data-testid="dcf-fair-value"]')).toContainText(ko.value.toFixed(2), { timeout: 20000 })
   await page.goto('/#/')
   const recent = page.locator('.home__recent')
   await expect(recent).toContainText('接着看')

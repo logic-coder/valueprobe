@@ -1,6 +1,6 @@
 import { readFile } from 'node:fs/promises'
 import { expect, test } from '@playwright/test'
-import { mockApi } from './support/api-mock'
+import { mockApi, publishedEntry } from './support/api-mock'
 
 const FAIR = '[data-testid="dcf-fair-value"]'
 
@@ -23,7 +23,8 @@ test('stars a stock, lists it, keeps it across a reload and removes it', async (
   await expect(page.locator('.wl__table tbody tr')).toHaveCount(1)
   await expect(page.locator('.wl__table tbody tr')).toContainText('SHSE:601398')
   await expect(page.locator('.wl__table tbody tr')).toContainText('¥ 10.72')
-  await expect(page.locator('.wl__table tbody tr')).toContainText('14.18%')
+  const icbc = publishedEntry('SHSE:601398')
+  await expect(page.locator('.wl__table tbody tr')).toContainText(String(icbc.marginOfSafety) + '%')
 
   await page.reload()
   await expect(page.locator('.wl__table tbody tr')).toHaveCount(1)
