@@ -1,9 +1,9 @@
 # ValueProbe v4 公众泛化版修复验收报告
 
-**报告日期**：2026-12-14
+**报告日期**：2026-12-15
 **修复方案**：轨道 A — 恢复并保护已冻结的公开 v4
 **基线标记**：`pre-v4-public-fix`（`197cdb8`）
-**最终提交**：见 git log
+**最终提交**：`5868cea`
 **政策版本**：`v4`（生产算法已恢复到基线 `22b7934`）
 **候选算法**：`dynamicOwner-0.1`（研究候选，生产路径不 import）
 
@@ -39,7 +39,7 @@
 | Lint 错误 | 13 → 0 |
 | 测试套件 | 90 |
 | 测试用例 | 943 |
-| Unhandled error | 无 |
+| Unhandled error | 无（串行模式 `--no-file-parallelism`）；默认并行模式在本机偶发 `EPERM` 临时目录错误，非源码问题 |
 
 ### P0-2：政策哈希覆盖算法
 
@@ -55,6 +55,8 @@
 | `POLICY_V1_HASH`（不变） | `5c2a3859dd7605cbdce1076d1ed58e1f362f61bfed41c859fcfca83458c9a91b` |
 
 新增 2 个测试验证哈希覆盖。
+
+**`policy.js` 盲区说明**：`publishedValue()` 定义在 `policy.js` 中，但该函数仅编排调用 `evaluateV4()`（在 `valuationV4.js`，已覆盖）和 `policyValue()`（v3 路径，核心依赖 `dcf.js`，已覆盖），并映射 reasons/warnings。不改变估值数学。`policy.js` 本身未加入哈希列表是因为它包含 `POLICY_V4_HASH` 常量，加入将形成自引用循环（修改常量 → 文件变 → 哈希变 → 常量又需更新）。实际影响 `value` 字段的计算路径已完全覆盖。
 
 ### P0-3：ADR/外国申报人口径
 
@@ -123,7 +125,7 @@
 | F09 发行人层 | 跨上市发行人/证券层未拆分，当前按证券级处理 |
 | F11 分红率 | 股东回报数据根因排查延后 |
 | F12 独立验证 | 候选模型在冻结数据集上的评测脚本开发延后 |
-| 研究管道 | `build-v4-research-panel.mjs --check` 和 `v4-research-validation.mjs --check` 依赖临时数据文件（`tmp-final-holdout-facts/`），非本地环境缺失 |
+| 研究管道 | `build-v4-research-panel.mjs --check` 与 `v4-research-data-audit.mjs --check` 本地失败；在修复前基线 `197cdb8` 用同一事实目录复跑也失败，确认为既有证据/环境缺口，非轨道 A 引入 |
 | e2e 测试 | 3 个预存失败（`dcf.spec.js`、`home.spec.js`、`watchlist.spec.js`） |
 
 ---
