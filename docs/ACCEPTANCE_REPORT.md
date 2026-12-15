@@ -38,7 +38,7 @@
 |------|------|
 | Lint 错误 | 13 → 0 |
 | 测试套件 | 90 |
-| 测试用例 | 943 |
+| 测试用例 | 947 |
 | Unhandled error | 无（串行模式 `--no-file-parallelism`）；默认并行模式在本机偶发 `EPERM` 临时目录错误，非源码问题 |
 
 ### P0-2：政策哈希覆盖算法
@@ -48,15 +48,17 @@
 - `src/lib/dcf.js`
 - `src/lib/stockRecord.js`
 - `src/lib/riskFree.js`
+- `src/lib/policy.js`
+
+`POLICY_V4_HASH` 常量拆分到 `src/lib/policy-constants.js`，避免自引用循环（`policy.js` 加入哈希列表后，修改常量不会引发循环）。
 
 | 哈希 | 值 |
 |------|------|
-| `POLICY_V4_HASH`（新） | `d2ea9e6046eaae291c1823db9d0890dfa2a1367c09ea3e6d79116346d2f795ed` |
+| `POLICY_V4_HASH`（新） | `d4373998216b7f5f90b5c41732f0721cfe3b6385a6d537db6b3e895ce04dc152` |
 | `POLICY_V1_HASH`（不变） | `5c2a3859dd7605cbdce1076d1ed58e1f362f61bfed41c859fcfca83458c9a91b` |
 
-新增 2 个测试验证哈希覆盖。
+新增 4 个测试验证哈希覆盖：修改 `valuationV4.js` 源码哈希必须变、修改 `policy.js` 源码哈希必须变、修改 `policy-constants.js` 哈希不应变、`publishedValue()` 字段映射锁定（`value`、`band.mid`、`marginOfSafety`、`status`、reasons/warnings）。
 
-**`policy.js` 盲区说明**：`publishedValue()` 定义在 `policy.js` 中，但该函数仅编排调用 `evaluateV4()`（在 `valuationV4.js`，已覆盖）和 `policyValue()`（v3 路径，核心依赖 `dcf.js`，已覆盖），并映射 reasons/warnings。不改变估值数学。`policy.js` 本身未加入哈希列表是因为它包含 `POLICY_V4_HASH` 常量，加入将形成自引用循环（修改常量 → 文件变 → 哈希变 → 常量又需更新）。实际影响 `value` 字段的计算路径已完全覆盖。
 
 ### P0-3：ADR/外国申报人口径
 
@@ -110,8 +112,8 @@
 
 | 项目 | SHA-256 |
 |------|---------|
-| 政策哈希 | `d2ea9e6046eaae291c1823db9d0890dfa2a1367c09ea3e6d79116346d2f795ed` |
-| v4 工件 | `a60989f1a411b426227644214d6bb707bec0869b37e8921a981aa33dcd4f32ef` |
+| 政策哈希 | `d4373998216b7f5f90b5c41732f0721cfe3b6385a6d537db6b3e895ce04dc152` |
+| v4 工件 | `31a0d629cb63a6a6e9fdcc2e57a95a1b4eca5f865308ef4a82c68f3468f832f8` |
 | 验证报告 | `ca79b8aa199a4f819624ce5ee9c0599f693afc24c880828ea119f0b55489ccc7` |
 | 发布样本评分 | `cf3531295ce7f872c726ba248c9c40806ac14ef599e75a9c4eeb68df23750686` |
 | 发布样本面板 | `2c263541f345ca486a47c462d1f10bd470ae2b045c80750755d13aaa6da5ba76` |

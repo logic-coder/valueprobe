@@ -48,15 +48,16 @@ const sortedObject = (rows, order) => Object.fromEntries(order.filter((key) => r
 
 // Production algorithm modules whose source code affects publishedValue().
 // Any change to these files must change the policy hash.
-// Note: policy.js itself is excluded because it contains the POLICY_V4_HASH
-// constant — including it would create a self-referential cycle. The actual
-// valuation math lives in valuationV4.js and dcf.js (both listed). policy.js
-// only orchestrates calls to them and maps reasons/warnings.
+// policy.js is included because publishedValue() — which determines value,
+// band.mid, marginOfSafety, status and reasons/warnings mapping — lives there.
+// The POLICY_V4_HASH constant itself is in policy-constants.js (not hashed)
+// to avoid a self-referential cycle.
 const ALGORITHM_MODULES = [
   'src/lib/valuationV4.js',
   'src/lib/dcf.js',
   'src/lib/stockRecord.js',
   'src/lib/riskFree.js',
+  'src/lib/policy.js',
 ]
 
 function algorithmModuleHash (root) {
