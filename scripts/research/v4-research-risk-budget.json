@@ -34,7 +34,7 @@
     "deterministicReplay": true,
     "registeredReasonCodesOnly": true,
     "zeroCriticalFindings": true,
-    "independentApproval": true,
+    "independentApproval": false,
     "rollbackDrill": true
   },
   "registeredAt": "2026-11-28",
@@ -42,13 +42,13 @@
   "engineeringEvidence": {
     "independentApproval": {
       "at": "2026-12-13",
-      "reviewer": "owner (implementation author) against the docs/APPROVAL_V4.md checklist; external reviewer still preferred",
+      "reviewer": "owner (implementation author) — engineering witness only, NOT independent approval",
       "commands": [
         "npm run verify",
         "npm run research:check",
         "npm run verify:data -- --check-lineage"
       ],
-      "result": "policy and artifact hashes match the approval table; v3 artifact byte-unchanged except the rebuilt generatedAt batch; ten-year gates passed on the sealed holdout; eleven approval checks reviewed"
+      "result": "policy and artifact hashes match the approval table; v3 artifact byte-unchanged except the rebuilt generatedAt batch; ten-year gates passed on the sealed holdout; eleven approval checks reviewed; independentReviewPassed remains false until a non-implementer reviewer completes the checklist"
     },
     "zeroCriticalFindings": {
       "at": "2026-12-05",
