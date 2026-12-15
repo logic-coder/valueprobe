@@ -46,8 +46,27 @@ const round2 = (value) => Math.round(value * 100) / 100
 const round4 = (value) => Math.round(value * 10_000) / 10_000
 const sortedObject = (rows, order) => Object.fromEntries(order.filter((key) => rows[key] != null).map((key) => [key, rows[key]]))
 
-export function policyHash () {
-  return sha256(JSON.stringify(POLICY_V4))
+// Production algorithm modules whose source code affects publishedValue().
+// Any change to these files must change the policy hash.
+const ALGORITHM_MODULES = [
+  'src/lib/valuationV4.js',
+  'src/lib/dcf.js',
+  'src/lib/stockRecord.js',
+  'src/lib/riskFree.js',
+]
+
+function algorithmModuleHash (root) {
+  const parts = ALGORITHM_MODULES.map((rel) => {
+    const bytes = readFileSync(resolve(root, rel))
+    return rel + ':' + createHash('sha256').update(bytes).digest('hex')
+  })
+  return createHash('sha256').update(parts.join('\n')).digest('hex')
+}
+
+export function policyHash (root = process.cwd()) {
+  const policyJson = JSON.stringify(POLICY_V4)
+  const algoHash = algorithmModuleHash(root)
+  return sha256(policyJson + '\n' + algoHash)
 }
 
 export function snapshotFiles (root, dataDir = DATA_DIR) {

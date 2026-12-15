@@ -10,7 +10,7 @@
 | 对象 | 值 |
 | --- | --- |
 | 算法口径 | v4 shadow `v4-shadow-12`，候选 `symmetricBlend` |
-| 政策哈希 | `aa7cde546e990d6440dfde4a297822bbc997794c40d5e135cf88a2650e4a89be` |
+| 政策哈希 | `d2ea9e6046eaae291c1823db9d0890dfa2a1367c09ea3e6d79116346d2f795ed` |
 | 代表性工件 | `public/data/intrinsic/v4.json`（2026-12-13 批次），SHA-256 `9024a0cd277630392a5b0e4efdac2a0b4fbcb2703a86114ecbfb606ae6e22830` |
 | 验证报告 | `public/research/v4-research-validation.json`，SHA-256 `b9ea709109a282b777753e45683b2e21f8b432b4bd470b6fb58aced5cf40bae0` |
 | 独立发布样本评分 | `public/research/v4-release-sample-outcome-score.json`，SHA-256 `cf3531295ce7f872c726ba248c9c40806ac14ef599e75a9c4eeb68df23750686` |

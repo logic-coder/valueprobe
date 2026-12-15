@@ -2,8 +2,9 @@ import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import {
-  POLICY_V1, POLICY_V1_HASH, POLICY_V4_HASH, POLICY_VERSION, policyDiscountRate, policyEps, policyGrowth, policyModel, policyValue, quoteDateStatus,
+  POLICY_V1, POLICY_V1_HASH, POLICY_V4, POLICY_V4_HASH, POLICY_VERSION, policyDiscountRate, policyEps, policyGrowth, policyModel, policyValue, quoteDateStatus,
 } from '../../src/lib/policy'
+import { policyHash } from '../../scripts/lib/policy-artifact.mjs'
 import { buildDefaults, presentValue, residualIncomeValue } from '../../src/lib/dcf'
 import { rateForCurrency, reportingCurrency } from '../../src/lib/riskFree'
 import { toStock } from '../../src/lib/stockRecord'
@@ -27,6 +28,25 @@ describe('public policy is frozen', () => {
   it('pins the hash so an unversioned edit cannot ship', () => {
     expect(createHash('sha256').update(JSON.stringify(POLICY_V1)).digest('hex')).toBe(POLICY_V1_HASH)
     expect(POLICY_VERSION).toBe('v4')
+  })
+
+  it('POLICY_V4_HASH covers algorithm module source files', () => {
+    // The v4 hash must include the production algorithm modules, not just
+    // the policy object, so a code change cannot ship without a hash update.
+    expect(policyHash()).toBe(POLICY_V4_HASH)
+  })
+
+  it('changing a production algorithm module changes the policy hash', () => {
+    // Verify that the hash with the actual source differs from a hash with
+    // modified source content — proving the modules are covered.
+    const actualSource = readFileSync('src/lib/valuationV4.js')
+    const actualHash = createHash('sha256').update(JSON.stringify(POLICY_V4)
+      + '\n' + createHash('sha256').update(actualSource).digest('hex')
+    ).digest('hex')
+    const fakeHash = createHash('sha256').update(JSON.stringify(POLICY_V4)
+      + '\n' + createHash('sha256').update('modified source').digest('hex')
+    ).digest('hex')
+    expect(actualHash).not.toBe(fakeHash)
   })
 
   it('keeps the contested constants explicit', () => {

@@ -4,9 +4,9 @@
 
 v4 已按所有者批准的例外在 2026-12-07 上线为默认口径，仍属实验发布。`POLICY_VERSION` 为 v4 后应用程序读取 v4 工件；替换结论、未满足条件和回滚办法见 `RELEASE_V4.md`。v3 仍是研究冻结基线：`policyValue()` 与 `POLICY_V1` 保持 v3 语义，研究脚本按 `POLICY_V3_VERSION` 取版本标签。
 
-修改 `POLICY_V4`（含其共享的 `POLICY_V1` 块）会改变发布数字。必须同时更新 `revision` 修订字段（含增量回报、留存、对称现金、趋势修正、超额 ROE 久期、连续折现、按币种终值、零增速终值）、重算并更新对应的 `POLICY_V4_HASH` / `POLICY_V1_HASH`，再运行 `npm run intrinsic`；否则 `npm run verify:data` 会以 `policy hash pinned` 失败。拒绝码与警告码只增不改：新增用新代码，不复用、不重编号。
+修改 `POLICY_V4`（含其共享的 `POLICY_V1` 块）或生产算法模块源码（`valuationV4.js`、`dcf.js`、`stockRecord.js`、`riskFree.js`）会改变发布数字。必须同时更新 `revision` 修订字段（含增量回报、留存、对称现金、趋势修正、超额 ROE 久期、连续折现、按币种终值、零增速终值）、重算并更新对应的 `POLICY_V4_HASH` / `POLICY_V1_HASH`，再运行 `npm run intrinsic`；否则 `npm run verify:data` 会以 `policy hash pinned` 失败。拒绝码与警告码只增不改：新增用新代码，不复用、不重编号。
 
-本地 v4 发布候选修订以 `POLICY_V4.revision` 为准，包含增量回报与留存、对称现金权重、阈值、财年连续性、趋势与超额 ROE 久期、连续折现、按报告币种终值、金融机构路由证据、估值可比性、零增速终值和终值披露。v4 政策哈希 `aa7cde546e990d6440dfde4a297822bbc997794c40d5e135cf88a2650e4a89be`，内层 v3 基线哈希 `5c2a3859dd7605cbdce1076d1ed58e1f362f61bfed41c859fcfca83458c9a91b`。`calGr2fv` 与 v1 / v2 / v3 工件冻结。
+本地 v4 发布候选修订以 `POLICY_V4.revision` 为准，包含增量回报与留存、对称现金权重、阈值、财年连续性、趋势与超额 ROE 久期、连续折现、按报告币种终值、金融机构路由证据、估值可比性、零增速终值和终值披露。v4 政策哈希 `d2ea9e6046eaae291c1823db9d0890dfa2a1367c09ea3e6d79116346d2f795ed`，内层 v3 基线哈希 `5c2a3859dd7605cbdce1076d1ed58e1f362f61bfed41c859fcfca83458c9a91b`。`calGr2fv` 与 v1 / v2 / v3 工件冻结。
 
 ## 1. 口径参数
 
@@ -210,7 +210,7 @@ CI（`.github/workflows/pages.yml`）与本地 `npm run verify` 跑同一链；�
 
 以下数字随 `npm run refresh` 变化，**以 `public/data/intrinsic/v4.json` 为准**：
 
-- 2026-12-13 修复批次的 v4 工件 `generatedAt` 2026-12-13，政策哈希 `aa7cde546e990d6440dfde4a297822bbc997794c40d5e135cf88a2650e4a89be`，文件 SHA-256 `9024a0cd277630392a5b0e4efdac2a0b4fbcb2703a86114ecbfb606ae6e22830`（上一批 `7e9fa3a9…`）。本批用现有 1119 条快照离线重算，`publish.status` 为 `rebuilt`、`mode=intrinsic`、`scope=all`，沿用上游核验时间 `upstreamCheckedAt` 2026-12-13T04:41:02.548Z。
+- 2026-12-13 修复批次的 v4 工件 `generatedAt` 2026-12-13，政策哈希 `d2ea9e6046eaae291c1823db9d0890dfa2a1367c09ea3e6d79116346d2f795ed`，文件 SHA-256 `9024a0cd277630392a5b0e4efdac2a0b4fbcb2703a86114ecbfb606ae6e22830`（上一批 `7e9fa3a9…`）。本批用现有 1119 条快照离线重算，`publish.status` 为 `rebuilt`、`mode=intrinsic`、`scope=all`，沿用上游核验时间 `upstreamCheckedAt` 2026-12-13T04:41:02.548Z。
 - 利率沿用 2026-11-25 快照：CNY 1.5914、USD 4.85、HKD 4.85（美元代理），`rates.asOf` 2026-11-26。官方折现率仍是人民币 10%、美元与港币 11%。当前已提交快照没有经核验的 `reporting_currency`，读时派生；这是数据缺口，不是为 A/H 写特例。
 - 声明、快照与估值条目各 1119 条，907 条有值、212 条拒绝。与 v3 相比，Capital One 恢复出值，First Citizens 暂缓出值。拒绝原因含 `NO_GROWTH` 127、`NON_POSITIVE_EPS` 76、`NO_EPS` 54、`CASH_UNRECONCILED` 45、`UNSTABLE_BASE_REGIME` 13、`BASE_QUALITY_INSUFFICIENT` 14、`UNIT_UNRECONCILED` 7、`INDUSTRY_MODEL_PENDING` 3。同一证券可能有多个原因。
 - 可比性为 `comparable` 573、`scenario` 283、`non-comparable` 51。334 条有值记录标为情景值或不可点估，对比页最佳值只从 `comparable` 里选。警告可以重叠，`CASH_UNAVAILABLE` 254、`ROUTE_UNVERIFIED` 45、`MODEL_DISAGREEMENT` 1、`TINY_PRICED_BASE` 51、`PAYOUT_DERIVED` 535、`BASE_TREND_ADJUSTED` 598、`EXCESS_ROE_EXTENDED` 56、`REINVESTMENT_QUALITY` 52。现金核对有值 569 条，差距绝对值 ≥25% 的 `CASH_DIVERGENCE` 183 条。
