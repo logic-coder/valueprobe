@@ -117,5 +117,13 @@ export default defineConfig({
       },
     },
   },
-  test: { environment: 'jsdom', include: ['tests/unit/**/*.test.js'] },
+  test: {
+    environment: 'jsdom',
+    include: ['tests/unit/**/*.test.js'],
+    // Windows EPERM in parallel mode is a known Vitest/jsdom issue when
+    // concurrent test files create and tear down temp directories. Limiting
+    // concurrency reduces the race. Fall back to --no-file-parallelism if
+    // this is insufficient on a given machine.
+    poolOptions: { threads: { maxThreads: 4 } },
+  },
 })

@@ -39,7 +39,7 @@
 | Lint 错误 | 13 → 0 |
 | 测试套件 | 90 |
 | 测试用例 | 947 |
-| Unhandled error | 无（串行模式 `--no-file-parallelism`）；默认并行模式在本机偶发 `EPERM` 临时目录错误，非源码问题 |
+| Unhandled error | 无（默认并行模式，限制并发 4 线程；本机连续运行无 EPERM） |
 
 ### P0-2：政策哈希覆盖算法
 
