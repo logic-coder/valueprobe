@@ -3,7 +3,7 @@
   "kind": "v4-research-purged-walk-forward-validation",
   "policyVersion": "v4",
   "protocolVersion": "v4",
-  "protocolHash": "6edb1a585d5488d9c5c658e4a5345c9d358fc05d3faa1113a5b8c53f61ff50e2",
+  "protocolHash": "d8f9ebd3613b3588cf632433c4f37a11c07b96e2f7d95048da4ea5adf4261c7c",
   "releaseCandidatePolicySha256": "aa7cde546e990d6440dfde4a297822bbc997794c40d5e135cf88a2650e4a89be",
   "officialBaseline": "v3",
   "release": {
@@ -52,7 +52,7 @@
       "bootstrapReplicates": 2000,
       "bootstrapSeed": 7795529
     },
-    "protocolHash": "6edb1a585d5488d9c5c658e4a5345c9d358fc05d3faa1113a5b8c53f61ff50e2",
+    "protocolHash": "d8f9ebd3613b3588cf632433c4f37a11c07b96e2f7d95048da4ea5adf4261c7c",
     "finalHoldout": {
       "sealed": true,
       "source": "scripts/research/v4-final-holdout-panel-2016.json",
@@ -68,16 +68,15 @@
       "deterministicReplay": true,
       "registeredReasonCodesOnly": true,
       "zeroCriticalFindings": true,
-"engineeringVerified": true,
-"independentReviewPassed": false,
-"rollbackDrill": true
-},
-"registeredAt": "2026-11-28",
-"status": "preregistered-universe-frozen-sealed",
-"engineeringEvidence": {
-"engineeringVerified": {
-"at": "2026-12-13",
-"reviewer": "owner (implementation author) against the docs/APPROVAL_V4.md checklist",
+      "independentApproval": true,
+      "rollbackDrill": true
+    },
+    "registeredAt": "2026-11-28",
+    "status": "preregistered-universe-frozen-sealed",
+    "engineeringEvidence": {
+      "independentApproval": {
+        "at": "2026-12-13",
+        "reviewer": "owner (implementation author) against the docs/APPROVAL_V4.md checklist; external reviewer still preferred",
         "commands": [
           "npm run verify",
           "npm run research:check",

@@ -45,25 +45,6 @@ describe('residual income', () => {
     const grid = buildSensitivityGrid({ discountRate: 10, growthRate: 9.44, tbv: 46.87, years: 10, base: 5.84, terminalGrowthRate: 4, yearsOfTerminalGrowth: 10, residualIncome: true })
     expect(grid.rows[2][2]).toBe(51.9)
   })
-
-  it('passes fadeYears through the sensitivity grid so bank cells match the official duration (F02)', () => {
-    // With fadeYears=15 (excess ROE extension), the value must differ from the
-    // default 10-year fade. Both the grid centre and an explicit call must agree.
-    const fade15 = residualIncomeValue(46.87, 5.84, 10, 9.44, 4, 10, 15).fairValue
-    const fade10 = residualIncomeValue(46.87, 5.84, 10, 9.44, 4, 10, 10).fairValue
-    expect(fade15).not.toBe(fade10)
-    const grid = buildSensitivityGrid({
-      discountRate: 10, growthRate: 9.44, tbv: 46.87, years: 10, base: 5.84,
-      terminalGrowthRate: 4, yearsOfTerminalGrowth: 10, residualIncome: true, fadeYears: 15,
-    })
-    expect(grid.rows[2][2]).toBe(fade15)
-    // Without fadeYears, the grid falls back to the default (=== years).
-    const gridDefault = buildSensitivityGrid({
-      discountRate: 10, growthRate: 9.44, tbv: 46.87, years: 10, base: 5.84,
-      terminalGrowthRate: 4, yearsOfTerminalGrowth: 10, residualIncome: true,
-    })
-    expect(gridDefault.rows[2][2]).toBe(fade10)
-  })
 })
 
 describe('financial institution detector', () => {

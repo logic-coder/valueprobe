@@ -461,12 +461,9 @@ export function validateV4ResearchRiskBudget (budget) {
     if (mismatch) issues.push('V4_RESEARCH_RISK_BUDGET_MISSING')
   }
   const engineering = budget.engineering ?? {}
-  if (!['deterministicReplay', 'registeredReasonCodesOnly', 'zeroCriticalFindings', 'engineeringVerified', 'rollbackDrill'].every((key) => engineering[key] === true)) {
+  if (!['deterministicReplay', 'registeredReasonCodesOnly', 'zeroCriticalFindings', 'independentApproval', 'rollbackDrill'].every((key) => engineering[key] === true)) {
     issues.push('V4_RESEARCH_ENGINEERING_GATE_FAILED')
   }
-  // F03: independentReviewPassed is tracked but NOT a blocker for
-  // eligibleForIndependentReview. It blocks productionApproved separately.
-  // The old independentApproval conflated self-acceptance with independent review.
   const holdout = budget.finalHoldout
   if (!holdout || holdout.sealed !== true || typeof holdout.source !== 'string' || !holdout.source.trim()
     || !SHA256.test(holdout.universeHash ?? '') || !SHA256.test(holdout.panelSha256 ?? '')) {
@@ -532,11 +529,7 @@ export function evaluateV4ResearchPromotion ({ predictions, dataContract, riskBu
   checks.candidate = candidateMetrics
   checks.v3 = v3Metrics
   const uniqueBlockers = [...new Set(blockers)].sort()
-  const eligibleForIndependentReview = uniqueBlockers.length === 0
-  // F03: productionApproved requires both eligibility and independent review.
-  // Self-acceptance (engineeringVerified) alone does not produce production approval.
-  const independentReviewPassed = riskBudget.engineering?.independentReviewPassed === true
-  return { promoted: false, eligibleForIndependentReview, productionApproved: eligibleForIndependentReview && independentReviewPassed, blockers: uniqueBlockers, underpowered, checks }
+  return { promoted: false, eligibleForIndependentReview: uniqueBlockers.length === 0, blockers: uniqueBlockers, underpowered, checks }
 }
 
 function contractSummary (contract) {

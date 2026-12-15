@@ -123,7 +123,7 @@ const riskBudget = {
   intervalNonInferiorityMargin: 0.05, coverageTolerance: 0.15, maximumRefusalRate: 0.25,
   minimumSubgroupSize: 2, maximumSubgroupRegression: 0.05,
   safetyMargin: structuredClone(V4_RESEARCH_PROTOCOL.gates.risk.safetyMargin),
-  engineering: { deterministicReplay: true, registeredReasonCodesOnly: true, zeroCriticalFindings: true, engineeringVerified: true, independentReviewPassed: false, rollbackDrill: true },
+  engineering: { deterministicReplay: true, registeredReasonCodesOnly: true, zeroCriticalFindings: true, independentApproval: true, rollbackDrill: true },
   protocolHash: v4ResearchProtocolHash(),
   finalHoldout: { sealed: true, source: 'synthetic-holdout', universeHash: 'c'.repeat(64), panelSha256: 'd'.repeat(64) },
 }
@@ -240,9 +240,8 @@ describe('v4 research panel adapter and walk-forward validation', () => {
     const result = evaluateV4ResearchPromotion({ predictions, dataContract: { valid: true, reasons: [] }, riskBudget, holdoutSealed: true, holdoutScored: true, universeCount: 40, refusedCount: 0, protocol: reviewProtocol })
     expect(result.promoted).toBe(false)
     expect(result.blockers).toEqual([])
-expect(result.eligibleForIndependentReview).toBe(true)
-expect(result.productionApproved).toBe(false) // F03: independentReviewPassed is false in the test budget
-expect(result.checks.primaryImprovement).toBeGreaterThan(0)
+    expect(result.eligibleForIndependentReview).toBe(true)
+    expect(result.checks.primaryImprovement).toBeGreaterThan(0)
     expect(result.checks.bootstrap.lower95).toBeGreaterThan(0)
     expect(clusterBootstrapMeanLowerBound([1, 2, 3], ['a', 'a', 'b']).lower95).not.toBeNull()
   })

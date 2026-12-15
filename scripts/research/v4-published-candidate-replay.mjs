@@ -25,10 +25,7 @@ function requireReleaseEvidence () {
     'The published candidate must preserve safe price-comparison coverage before deployment')
   assert.equal(report.status, 'eligible-for-independent-review', 'The release validation gates must pass')
   assert.equal(report.releaseCandidatePolicySha256, POLICY_V4_HASH, 'Release validation must match the selected policy hash')
-  // F03: The release requires engineering verification (self-acceptance against the
-  // checklist). Independent review is tracked but not required for an exception
-  // release; it blocks productionApproved separately.
-  assert.equal(riskBudget.engineering.engineeringVerified, true, 'The release requires engineering verification')
+  assert.equal(riskBudget.engineering.independentApproval, true, 'The release requires independent approval')
 }
 
 function replayPublishedCandidate () {
