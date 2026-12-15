@@ -87,7 +87,7 @@
 | 项目 | 值 |
 |------|------|
 | `riskBudget.engineering.independentApproval` | `false`（所有者自验为工程见证，非独立批准） |
-| `releaseSample.passed` | `false`（3 个门禁失败：maximumUnresolvedShare、maximumRefusalRate、comparisonCoverageNonInferiority） |
+| `releaseSample.passed` | `false`（4 个门禁失败：maximumUnresolvedShare(0.5556>0.25)、maximumRefusalRate(0.3402>0.25)、maximumSubgroupOverturnRegression(-0.3333/-0.8>0.05)、comparisonCoverageNonInferiority(-41<-6)） |
 | 发布结论 | **NO-GO** |
 
 ---
@@ -136,7 +136,7 @@
 
 理由：
 1. `independentApproval = false`：独立复核未完成，所有者自验仅为工程见证
-2. `releaseSample.passed = false`：发布样本 3 个门禁未通过
+2. `releaseSample.passed = false`：发布样本 4 个门禁未通过（maximumUnresolvedShare、maximumRefusalRate、maximumSubgroupOverturnRegression、comparisonCoverageNonInferiority）
 3. 研究候选 `dynamicOwner` 未进入生产路径，不能替代 v4
 
 **可发布条件**：

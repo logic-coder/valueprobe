@@ -1,6 +1,6 @@
 // ValueProbe public policy v3: the single place that decides which inputs the
 // published intrinsic value uses, and which caveats travel with it. Pure
-// functions only â€?the browser, the tests and scripts/policy-values.mjs all call
+// functions only -- the browser, the tests and scripts/policy-values.mjs all call
 // this module, so the committed artifact and the screen cannot drift apart.
 //
 // Editing POLICY_V1 or the policy functions changes every published number. Bump POLICY_VERSION and
