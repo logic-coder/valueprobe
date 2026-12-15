@@ -3,8 +3,8 @@
   "kind": "v4-research-purged-walk-forward-validation",
   "policyVersion": "v4",
   "protocolVersion": "v4",
-  "protocolHash": "6edb1a585d5488d9c5c658e4a5345c9d358fc05d3faa1113a5b8c53f61ff50e2",
-  "releaseCandidatePolicySha256": "aa7cde546e990d6440dfde4a297822bbc997794c40d5e135cf88a2650e4a89be",
+  "protocolHash": "d8f9ebd3613b3588cf632433c4f37a11c07b96e2f7d95048da4ea5adf4261c7c",
+  "releaseCandidatePolicySha256": "d4373998216b7f5f90b5c41732f0721cfe3b6385a6d537db6b3e895ce04dc152",
   "officialBaseline": "v3",
   "release": {
     "stage": "research",
@@ -31,7 +31,7 @@
     "issueCounts": {},
     "issues": []
   },
-  "status": "eligible-for-independent-review",
+  "status": "blocked",
   "riskBudget": {
     "minimumPaired": 20,
     "economicMargin": 0.02,
@@ -52,7 +52,7 @@
       "bootstrapReplicates": 2000,
       "bootstrapSeed": 7795529
     },
-    "protocolHash": "6edb1a585d5488d9c5c658e4a5345c9d358fc05d3faa1113a5b8c53f61ff50e2",
+    "protocolHash": "d8f9ebd3613b3588cf632433c4f37a11c07b96e2f7d95048da4ea5adf4261c7c",
     "finalHoldout": {
       "sealed": true,
       "source": "scripts/research/v4-final-holdout-panel-2016.json",
@@ -68,22 +68,21 @@
       "deterministicReplay": true,
       "registeredReasonCodesOnly": true,
       "zeroCriticalFindings": true,
-"engineeringVerified": true,
-"independentReviewPassed": false,
-"rollbackDrill": true
-},
-"registeredAt": "2026-11-28",
-"status": "preregistered-universe-frozen-sealed",
-"engineeringEvidence": {
-"engineeringVerified": {
-"at": "2026-12-13",
-"reviewer": "owner (implementation author) against the docs/APPROVAL_V4.md checklist",
+      "independentApproval": false,
+      "rollbackDrill": true
+    },
+    "registeredAt": "2026-11-28",
+    "status": "preregistered-universe-frozen-sealed",
+    "engineeringEvidence": {
+      "independentApproval": {
+        "at": "2026-12-13",
+        "reviewer": "owner (implementation author) — engineering witness only, NOT independent approval",
         "commands": [
           "npm run verify",
           "npm run research:check",
           "npm run verify:data -- --check-lineage"
         ],
-        "result": "policy and artifact hashes match the approval table; v3 artifact byte-unchanged except the rebuilt generatedAt batch; ten-year gates passed on the sealed holdout; eleven approval checks reviewed"
+        "result": "policy and artifact hashes match the approval table; v3 artifact byte-unchanged except the rebuilt generatedAt batch; ten-year gates passed on the sealed holdout; eleven approval checks reviewed; independentReviewPassed remains false until a non-implementer reviewer completes the checklist"
       },
       "zeroCriticalFindings": {
         "at": "2026-12-05",
@@ -12028,8 +12027,10 @@
   },
   "promotion": {
     "promoted": false,
-    "eligibleForIndependentReview": true,
-    "blockers": [],
+    "eligibleForIndependentReview": false,
+    "blockers": [
+      "V4_RESEARCH_ENGINEERING_GATE_FAILED"
+    ],
     "underpowered": [],
     "checks": {
       "paired": 28,
@@ -15308,9 +15309,9 @@
     "role": "release-sample-outcome-score",
     "sealedBeforeOutcomes": true,
     "score": "public/research/v4-release-sample-outcome-score.json",
-    "scoreSha256": "cf3531295ce7f872c726ba248c9c40806ac14ef599e75a9c4eeb68df23750686",
+    "scoreSha256": "1e1a87a3b6673375d75233fac7ceb23f53d37a960d0ffe8f9e9cbb36e5e7009b",
     "panel": "scripts/research/v4-release-outcome-panel-2015.json",
-    "panelSha256": "abaa0861583cabe799cec791aa6c7112638b65e1d2926fcb7ff80de8cfad9f9c",
+    "panelSha256": "9058d30aba801ee5aeb443f3d4d5e58fbafbfb07635767abe6009cbee10e4f27",
     "passed": false,
     "powered": true,
     "universe": 194,

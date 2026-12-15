@@ -114,8 +114,8 @@
 |------|---------|
 | 政策哈希 | `d4373998216b7f5f90b5c41732f0721cfe3b6385a6d537db6b3e895ce04dc152` |
 | v4 工件 | `31a0d629cb63a6a6e9fdcc2e57a95a1b4eca5f865308ef4a82c68f3468f832f8` |
-| 验证报告 | `ca79b8aa199a4f819624ce5ee9c0599f693afc24c880828ea119f0b55489ccc7` |
-| 发布样本评分 | `cf3531295ce7f872c726ba248c9c40806ac14ef599e75a9c4eeb68df23750686` |
+| 验证报告 | `560797482f3ede53b5507d49e932607491ea56ad3fca755927facbb09f31de0f` |
+| 发布样本评分 | `1e1a87a3b6673375d75233fac7ceb23f53d37a960d0ffe8f9e9cbb36e5e7009b` |
 | 发布样本面板 | `2c263541f345ca486a47c462d1f10bd470ae2b045c80750755d13aaa6da5ba76` |
 
 ---
@@ -127,7 +127,7 @@
 | F09 发行人层 | 跨上市发行人/证券层未拆分，当前按证券级处理 |
 | F11 分红率 | 股东回报数据根因排查延后 |
 | F12 独立验证 | 候选模型在冻结数据集上的评测脚本开发延后 |
-| 研究管道 | `build-v4-research-panel.mjs --check` 与 `v4-research-data-audit.mjs --check` 本地失败；在修复前基线 `197cdb8` 用同一事实目录复跑也失败，确认为既有证据/环境缺口，非轨道 A 引入 |
+| 研究管道 | **已修复** — 事实文件通过 `v4-source-facts.mjs --restore` 恢复后 `research:v4:research:check` 全通过；验证报告和发布样本工件已重建以绑定新政策哈希 |
 | e2e 测试 | 已修复（期望值过期，已改为从工件动态读取） |
 
 ---
@@ -153,7 +153,7 @@
 
 | 条件 | 状态 |
 |------|------|
-| 研究 check 全过 | ❌ `build-v4-research-panel.mjs --check` 与 `v4-research-data-audit.mjs --check` 失败（既有缺口，非本轮回归） |
+| 研究 check 全过 | ✅ `research:v4:research:check` 全通过（事实文件恢复 + 验证报告/发布样本工件重建） |
 | 独立复核签署 | ❌ `independentApproval = false`（所有者自验仅为工程见证） |
 | 发布样本门禁 | ❌ `releaseSample.passed = false`（4 个门禁失败：maximumUnresolvedShare(0.5556>0.25)、maximumRefusalRate(0.3402>0.25)、maximumSubgroupOverturnRegression(-0.3333/-0.8>0.05)、comparisonCoverageNonInferiority(-41<-6)） |
 
@@ -161,12 +161,12 @@
 
 1. `independentApproval = false`：独立复核未完成，所有者自验仅为工程见证
 2. `releaseSample.passed = false`：发布样本 4 个门禁未通过，需补 PIT 事实证据（V4_RESEARCH_INPUT_MISSING 66 条、NO_GROWTH 47 条、NON_POSITIVE_EPS 28 条等），不改阈值
-3. 研究管道 check 失败为既有缺口，需完整 `research:v4:refresh-facts` 流程修复
+3. 研究管道 check 已修复：事实文件恢复 + 工件重建
 
 ### 可发布条件
 
 - 独立复核者签署后 `independentApproval = true`
 - 发布样本门禁通过后 `releaseSample.passed = true`
-- 研究管道 check 通过
+- 研究管道 check 通过 ✅
 
 **推送仍需明确指令。**
