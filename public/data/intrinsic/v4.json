@@ -2,7 +2,7 @@
   "schema": 1,
   "policyVersion": "v4",
   "policyHash": "d2ea9e6046eaae291c1823db9d0890dfa2a1367c09ea3e6d79116346d2f795ed",
-  "generatedAt": "2026-12-13",
+  "generatedAt": "2026-12-15",
   "rates": {
     "asOf": "2026-12-13",
     "CNY": {
@@ -31,14 +31,14 @@
     "valued": 907,
     "refused": 212,
     "reasons": {
-      "NO_EPS": 54,
+      "NO_EPS": 53,
       "NON_POSITIVE_EPS": 76,
       "NO_GROWTH": 127,
       "INDUSTRY_MODEL_PENDING": 3,
       "CASH_UNRECONCILED": 45,
       "UNSTABLE_BASE_REGIME": 13,
       "BASE_QUALITY_INSUFFICIENT": 14,
-      "UNIT_UNRECONCILED": 7
+      "UNIT_UNRECONCILED": 8
     },
     "warnings": {
       "CAPPED_GROWTH": 154,
@@ -47,7 +47,7 @@
       "GROWTH_ABOVE_RETENTION": 55,
       "RATE_FALLBACK": 7,
       "STALE_PRICE": 2,
-      "STALE_DATA": 261,
+      "STALE_DATA": 262,
       "EARNINGS_DATE_UNKNOWN": 16,
       "CLASSIFICATION_UNVERIFIED": 24,
       "MODEL_CAVEAT": 3,
@@ -19629,8 +19629,8 @@
       "priceDate": "2026-12-11",
       "marginOfSafety": null,
       "reasons": [
-        "NO_EPS",
-        "NO_GROWTH"
+        "NO_GROWTH",
+        "UNIT_UNRECONCILED"
       ],
       "warnings": [
         "STALE_DATA",
@@ -19638,55 +19638,16 @@
       ],
       "inputs": {
         "model": "owner",
-        "basis": "repeatable-earnings",
-        "eps": null,
-        "epsLatest": 0.06,
-        "epsNormalized": null,
-        "cashMedian": null,
-        "latestFyEps": 0.06,
-        "latestFyFcf": -0.0044,
-        "baseUpshift": false,
-        "baseMethod": "weighted",
-        "baseAsOf": "2025-12-31",
-        "cashAsOf": "2025-12-31",
-        "ttmAsOf": "2025-12-31",
-        "ttmQuality": "clean",
-        "capexToOcf": 1.2279792746113989,
-        "capexToRevenue": 0.02877959927140255,
-        "maintenanceCapexMethod": "da-proxy",
-        "daPerShare": 0.0433,
-        "maintenanceCapexProxy": 0.0433,
-        "sbcPerShare": null,
-        "ownerBaseGap": false,
-        "baseKind": null,
-        "growth": null,
-        "growthWindow": null,
-        "growthCap": null,
-        "growth10": null,
-        "growth5": null,
-        "sustainableGrowth": null,
-        "payoutRatio": null,
-        "retentionBound": false,
-        "regimeUncertain": false,
-        "discountRate": 11,
+        "currency": "USD",
         "reportingCurrency": "USD",
         "reportingCurrencySource": "snapshot",
         "perShareCurrency": "USD",
-        "perShareFxToQuote": null,
-        "terminalGrowthRate": 4,
-        "years": 10,
-        "yearsOfTerminalGrowth": 10,
-        "tangibleBook": 1.3858,
-        "addToFairValue": false,
-        "currency": "USD",
         "rate": {
           "value": 4.88,
           "asOf": "2026-12-11",
           "source": "snapshot",
           "proxy": null
-        },
-        "classification": "none",
-        "industry": null
+        }
       },
       "asOf": "2026-11-26",
       "earningsDate": "2025-12-31",
@@ -76152,6 +76113,7 @@
       "marginOfSafety": -109.85,
       "reasons": [],
       "warnings": [
+        "STALE_DATA",
         "CASH_MIDPOINT",
         "NORMALIZED_EPS",
         "REGIME_UNCERTAIN",

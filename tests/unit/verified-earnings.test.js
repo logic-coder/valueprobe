@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { applyVerifiedEarnings, verifiedQuoteFactor, verifiedReportingUnits } from '../../scripts/lib/verified-earnings.mjs'
+import { applyVerifiedEarnings, isForeignFiler, verifiedQuoteFactor, verifiedReportingUnits } from '../../scripts/lib/verified-earnings.mjs'
 import { scaleSnapshotRecord } from '../../src/data/providers/edgar-xbrl.js'
 
 describe('verified depositary ratios', () => {
@@ -45,9 +45,13 @@ describe('verified depositary ratios', () => {
   it('does not invent a ratio for 1:1 names, non-ADRs, or unchecked tickers', () => {
     expect(verifiedQuoteFactor('NYSE:EQNR')).toBeNull()
     expect(verifiedQuoteFactor('NASDAQ:GRAB')).toBeNull()
-    expect(verifiedQuoteFactor('NYSE:SE')).toBeNull()
     expect(verifiedQuoteFactor('NYSE:TEVA')).toBeNull()
     expect(verifiedQuoteFactor('NASDAQ:AAPL')).toBeNull()
+  })
+
+  it('verifies SE as a foreign filer with 1:1 ADS ratio', () => {
+    expect(verifiedQuoteFactor('NYSE:SE')).toBe(1)
+    expect(isForeignFiler('NYSE:SE')).toBe(true)
   })
 
   it('does not let a ratio-only row overwrite earnings', () => {
