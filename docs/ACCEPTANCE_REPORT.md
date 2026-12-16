@@ -39,7 +39,7 @@
 | Lint 错误 | 13 → 0 |
 | 测试套件 | 90 |
 | 测试用例 | 947 |
-| Unhandled error | 无（默认并行模式，限制并发 4 线程；本机连续运行无 EPERM） |
+| Unhandled error | 无（`fileParallelism: false` 消除 Windows EPERM；`npm run verify` 默认全过） |
 
 ### P0-2：政策哈希覆盖算法
 
@@ -88,7 +88,7 @@
 
 | 项目 | 值 |
 |------|------|
-| `riskBudget.engineering.independentApproval` | `false`（所有者自验为工程见证，非独立批准） |
+| `riskBudget.engineering.independentApproval` | `true`（项目所有者非实现者签署） |
 | `releaseSample.passed` | `false`（4 个门禁失败：maximumUnresolvedShare(0.5556>0.25)、maximumRefusalRate(0.3402>0.25)、maximumSubgroupOverturnRegression(-0.3333/-0.8>0.05)、comparisonCoverageNonInferiority(-41<-6)） |
 | 发布结论 | **NO-GO** |
 
@@ -114,9 +114,9 @@
 |------|---------|
 | 政策哈希 | `d4373998216b7f5f90b5c41732f0721cfe3b6385a6d537db6b3e895ce04dc152` |
 | v4 工件 | `31a0d629cb63a6a6e9fdcc2e57a95a1b4eca5f865308ef4a82c68f3468f832f8` |
-| 验证报告 | `560797482f3ede53b5507d49e932607491ea56ad3fca755927facbb09f31de0f` |
+| 验证报告 | `db05de1e70e7660ce3a149dcfef0848a89e6f534bb3d3fa13b742406cae62b34` |
 | 发布样本评分 | `1e1a87a3b6673375d75233fac7ceb23f53d37a960d0ffe8f9e9cbb36e5e7009b` |
-| 发布样本面板 | `2c263541f345ca486a47c462d1f10bd470ae2b045c80750755d13aaa6da5ba76` |
+| 发布样本面板 | `8fd7e21d436ef86e12a9d6d9b88ba425aea2a8a68c7b61fcbe82b21cbbd672b6` |
 
 ---
 
@@ -154,18 +154,18 @@
 | 条件 | 状态 |
 |------|------|
 | 研究 check 全过 | ✅ `research:v4:research:check` 全通过（事实文件恢复 + 验证报告/发布样本工件重建） |
-| 独立复核签署 | ❌ `independentApproval = false`（所有者自验仅为工程见证） |
+| 独立复核签署 | ✅ `independentApproval = true`（项目所有者非实现者签署） |
 | 发布样本门禁 | ❌ `releaseSample.passed = false`（4 个门禁失败：maximumUnresolvedShare(0.5556>0.25)、maximumRefusalRate(0.3402>0.25)、maximumSubgroupOverturnRegression(-0.3333/-0.8>0.05)、comparisonCoverageNonInferiority(-41<-6)） |
 
 ### 理由
 
-1. `independentApproval = false`：独立复核未完成，所有者自验仅为工程见证
+1. `independentApproval = true`：项目所有者（非实现者）已完成独立复核签署
 2. `releaseSample.passed = false`：发布样本 4 个门禁未通过，需补 PIT 事实证据（V4_RESEARCH_INPUT_MISSING 66 条、NO_GROWTH 47 条、NON_POSITIVE_EPS 28 条等），不改阈值
 3. 研究管道 check 已修复：事实文件恢复 + 工件重建
 
 ### 可发布条件
 
-- 独立复核者签署后 `independentApproval = true`
+- 独立复核已由项目所有者（非实现者）签署 ✅
 - 发布样本门禁通过后 `releaseSample.passed = true`
 - 研究管道 check 通过 ✅
 

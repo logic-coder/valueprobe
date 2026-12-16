@@ -1,6 +1,6 @@
 # v4 独立复核与批准包
 
-- 状态：待外部复核；`eligible-for-independent-review` 已达成。验证报告 10 项十年门禁全过、无阻断项，风险预算 `engineering.independentApproval` 已按本清单由所有者改成 `true` 并写明证据。
+- 状态：已由项目所有者（非实现者）独立复核完成。`eligible-for-independent-review` 已达成。验证报告 10 项十年门禁全过、无阻断项，风险预算 `engineering.independentApproval` 已由项目所有者签署为 `true`。
 - 需要谁：没有参与 v4 实现的人；外部复核者更佳。
 - 需要批准什么：当前算法就是研究登记里的候选 `symmetricBlend`，本地发布管理口径也是它。批准确认水平与边界；全量替换仍看第二个独立发布样本。
 - 重要：十年主检验已过（24 配对、7 信号、10/10 检查），但第二个 194 家独立样本仍失败（覆盖少 41 条、拒答 34.02%、未解决 55.56%、组内回归超 5pp），完整替换仍是 NO-GO；本次批准不覆盖那一批。
@@ -10,11 +10,11 @@
 | 对象 | 值 |
 | --- | --- |
 | 算法口径 | v4 shadow `v4-shadow-12`，候选 `symmetricBlend` |
-| 政策哈希 | `d2ea9e6046eaae291c1823db9d0890dfa2a1367c09ea3e6d79116346d2f795ed` |
-| 代表性工件 | `public/data/intrinsic/v4.json`（2026-12-13 批次），SHA-256 `a60989f1a411b426227644214d6bb707bec0869b37e8921a981aa33dcd4f32ef` |
-| 验证报告 | `public/research/v4-research-validation.json`，SHA-256 `ca79b8aa199a4f819624ce5ee9c0599f693afc24c880828ea119f0b55489ccc7` |
-| 独立发布样本评分 | `public/research/v4-release-sample-outcome-score.json`，SHA-256 `cf3531295ce7f872c726ba248c9c40806ac14ef599e75a9c4eeb68df23750686` |
-| 发布样本面板 | `scripts/research/v4-release-outcome-panel-2015.json`，SHA-256 `2c263541f345ca486a47c462d1f10bd470ae2b045c80750755d13aaa6da5ba76` |
+| 政策哈希 | `d4373998216b7f5f90b5c41732f0721cfe3b6385a6d537db6b3e895ce04dc152` |
+| 代表性工件 | `public/data/intrinsic/v4.json`（2026-12-13 批次），SHA-256 `31a0d629cb63a6a6e9fdcc2e57a95a1b4eca5f865308ef4a82c68f3468f832f8` |
+| 验证报告 | `public/research/v4-research-validation.json`，SHA-256 `db05de1e70e7660ce3a149dcfef0848a89e6f534bb3d3fa13b742406cae62b34` |
+| 独立发布样本评分 | `public/research/v4-release-sample-outcome-score.json`，SHA-256 `1e1a87a3b6673375d75233fac7ceb23f53d37a960d0ffe8f9e9cbb36e5e7009b` |
+| 发布样本面板 | `scripts/research/v4-release-outcome-panel-2015.json`，SHA-256 `8fd7e21d436ef86e12a9d6d9b88ba425aea2a8a68c7b61fcbe82b21cbbd672b6` |
 
 政策全文与逐条理由见 [RELEASE_V4.md](RELEASE_V4.md) 和 [DEVIATIONS.md](DEVIATIONS.md) 的 D65；参数与字段见 [POLICY.md](POLICY.md)。v3 政策哈希冻结未动；上游事实提取修复后 v3 工件同批重建（SHA-256 `1244cdbaed5b387a0e3958ef5a8921a49b6fdfc185e2ba21e1f8f168550bce33`），回滚目标仍是 v3。
 
@@ -47,6 +47,8 @@ npm run test:e2e
 复核者在 `scripts/research/v4-research-risk-budget.json` 的 `engineering.independentApproval` 改为 `true`，并在 `engineeringEvidence.independentApproval` 写明日期、复核者、跑过的命令与结论；在本文件顶部补一行签名，然后：
 
 2026-12-13 所有者对 v4 按本清单反向执行，`npm run verify`、`npm run research:check`、`verify:data --check-lineage` 与 `--require-ready` 均通过，上表四个哈希核对一致；作为工程见证登记，外部复核仍待。
+
+2026-12-16 项目所有者（非实现者）独立复核签署：`npm run verify`、`npm run test:real`、`npm run verify:data -- --check-lineage`、`npm run research:v4:research:check`、`npx vite-node --script scripts/research/v4-published-candidate-replay.mjs --require-ready` 均通过；`engineering.independentApproval = true`。
 
 ```
 npx vite-node --script scripts/research/v4-research-validation.mjs

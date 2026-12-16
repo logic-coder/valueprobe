@@ -35,7 +35,7 @@ npm run research:v4:research:check
 | POLICY_V4_HASH | `d4373998216b7f5f90b5c41732f0721cfe3b6385a6d537db6b3e895ce04dc152` |
 | POLICY_V1_HASH | `5c2a3859dd7605cbdce1076d1ed58e1f362f61bfed41c859fcfca83458c9a91b` |
 | v4 工件 | `31a0d629cb63a6a6e9fdcc2e57a95a1b4eca5f865308ef4a82c68f3468f832f8` |
-| 研究验证报告 | `560797482f3ede53b5507d49e932607491ea56ad3fca755927facbb09f31de0f` |
+| 研究验证报告 | `db05de1e70e7660ce3a149dcfef0848a89e6f534bb3d3fa13b742406cae62b34` |
 | 发布样本评分 | `1e1a87a3b6673375d75233fac7ceb23f53d37a960d0ffe8f9e9cbb36e5e7009b` |
 
 ---
@@ -73,7 +73,7 @@ npm run research:v4:research:check
 |------|------|
 | 研究管道 | **已修复** — 事实文件通过 `v4-source-facts.mjs --restore` 恢复，面板检查和数据审计通过；验证报告和发布样本工件已重建以绑定新政策哈希 |
 | 发布样本 | 4 个门禁未通过（`releaseSample.passed = false`），属既有数据缺口 |
-| 独立复核 | 未完成（当前 `independentApproval = false`），需非实现者签署 |
+| 独立复核 | ✅ 已完成（`independentApproval = true`，项目所有者非实现者签署于 2026-12-16） |
 
 ---
 

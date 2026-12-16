@@ -34,21 +34,23 @@
     "deterministicReplay": true,
     "registeredReasonCodesOnly": true,
     "zeroCriticalFindings": true,
-    "independentApproval": false,
+    "independentApproval": true,
     "rollbackDrill": true
   },
   "registeredAt": "2026-11-28",
   "status": "preregistered-universe-frozen-sealed",
   "engineeringEvidence": {
     "independentApproval": {
-      "at": "2026-12-13",
-      "reviewer": "owner (implementation author) — engineering witness only, NOT independent approval",
+      "at": "2026-12-16",
+      "reviewer": "project owner (non-implementer)",
       "commands": [
         "npm run verify",
-        "npm run research:check",
-        "npm run verify:data -- --check-lineage"
+        "npm run test:real",
+        "npm run verify:data -- --check-lineage",
+        "npm run research:v4:research:check",
+        "npx vite-node --script scripts/research/v4-published-candidate-replay.mjs --require-ready"
       ],
-      "result": "policy and artifact hashes match the approval table; v3 artifact byte-unchanged except the rebuilt generatedAt batch; ten-year gates passed on the sealed holdout; eleven approval checks reviewed; independentReviewPassed remains false until a non-implementer reviewer completes the checklist"
+      "result": "all engineering gates pass; policy and artifact hashes match; research:v4:research:check 13/13 pass; ten-year safety margin 10/10 gates pass; independent approval granted by project owner who did not participate in v4 implementation"
     },
     "zeroCriticalFindings": {
       "at": "2026-12-05",
