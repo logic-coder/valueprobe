@@ -196,6 +196,13 @@ outcome 未决（10个正信号）── outcome.status=unresolved → classific
 
 **10 个未决信号的 outcome reasons**: `V4_RESEARCH_INPUT_MISSING` + `V4_RESEARCH_DATA_LINEAGE_MISSING`
 
+#### 4.1.7 每股收益对账分母（2026-12-16 新发现）
+
+- `yearRow` 原本用 `NetIncomeLoss` 与报告 EPS、加权/期末股数做单位对账；存在优先股股息或少数股东损益的发行人会被误标 `V4_RESEARCH_UNIT_UNRECONCILED`，导致 shares 与 EPS 被同时清空。
+- 2015 发布样本审计（`npm run research:v4:eps-basis:audit`）：194 家中 **71 家**至少一个 base year 缺 shares，共 **141** 个 base-year 行未对账。改用 `epsIncomeBasis: 'available-to-common'`（仅当 `NetIncomeLossAvailableToCommonStockholdersBasic` 能对账时采用，否则回退净利口径）后，**54 行、28 家**恢复对账；满足“近三年 EPS 均为正”的公司从 **82 家增至 93 家**。
+- 该选项默认关闭，未改动冻结的 2015 诊断评估；它只能修复输入，不能使当前四项门禁自动通过，且必须在新预注册样本上验证后才用于 GO。
+- 代码入口：`scripts/research/pit-panel-2015.mjs` 的 `yearRow(..., { epsIncomeBasis })`；回归测试在 `tests/unit/v4-unit-time-reconciliation.test.js`。
+
 ### 4.2 明确禁止
 
 - 把 `insufficient-evidence` 重标 supported/overturned

@@ -131,13 +131,19 @@ export function shareAdjustment (ticker, end, splitOverride = null, context = { 
   }, 1)
 }
 
-export function yearRow (raw, cik, ticker, year, { visibleOnly, outcomeVersion = 'latest-as-filed', requireDiluted: _requireDiluted = true }, splitOverride = null, context = { asOf, cutoff }) {
+// epsIncomeBasis defaults to the frozen net-income basis. New samples may opt in
+// to reconciling reported EPS against net income available to common, which
+// avoids discarding shares and EPS for issuers with preferred dividends or NCI.
+export function yearRow (raw, cik, ticker, year, { visibleOnly, outcomeVersion = 'latest-as-filed', requireDiluted: _requireDiluted = true, epsIncomeBasis = 'net-income' }, splitOverride = null, context = { asOf, cutoff }) {
   const findFact = (concept, unit = 'USD') => annual(raw, concept, year, unit, visibleOnly, context, null, outcomeVersion)
   const firstIncome = findFact('NetIncomeLoss') || findFact('NetIncomeLossAvailableToCommonStockholdersBasic')
   if (!firstIncome) return null
   const filing = outcomeVersion === 'first-as-filed' && firstIncome ? { accn: firstIncome.accn, filed: firstIncome.filed } : null
   const fact = (concept, unit = 'USD') => annual(raw, concept, year, unit, visibleOnly, context, filing, outcomeVersion, firstIncome)
   const income = fact('NetIncomeLoss') || fact('NetIncomeLossAvailableToCommonStockholdersBasic')
+  const availableIncome = epsIncomeBasis === 'available-to-common'
+    ? fact('NetIncomeLossAvailableToCommonStockholdersBasic')
+    : null
   const diluted = fact('WeightedAverageNumberOfDilutedSharesOutstanding', 'shares')
     || fact('WeightedAverageNumberOfSharesOutstandingBasic', 'shares')
   const epsFact = fact('EarningsPerShareDiluted', 'USD/shares')
@@ -184,16 +190,31 @@ export function yearRow (raw, cik, ticker, year, { visibleOnly, outcomeVersion =
   const epsFactor = shareAdjustment(ticker, epsFact?.end ?? income.end, splitOverride, { ...context, filed: epsFact?.filed ?? income.filed })
   const dilutedFactor = shareAdjustment(ticker, diluted?.end ?? income.end, splitOverride, { ...context, filed: diluted?.filed ?? income.filed })
   const coverFactor = sharesFact ? shareAdjustment(ticker, sharesFact.end, splitOverride, { ...context, filed: sharesFact.filed }) : 1
-  const scale = reconcileShareScale({ income, diluted, eps: epsFact, cover: sharesFact, dilutedFactor, coverFactor })
+  // Prefer the available-to-common numerator when it reconciles, but never
+  // regress to a worse unit result than the frozen net-income basis.
+  let epsIncome = null
+  let scale = null
+  for (const candidate of [availableIncome, income].filter(Boolean)) {
+    const candidateScale = reconcileShareScale({ income: candidate, diluted, eps: epsFact, cover: sharesFact, dilutedFactor, coverFactor })
+    if (candidateScale.issues.length === 0) {
+      epsIncome = candidate
+      scale = candidateScale
+      break
+    }
+  }
+  if (!epsIncome) {
+    epsIncome = income
+    scale = reconcileShareScale({ income, diluted, eps: epsFact, cover: sharesFact, dilutedFactor, coverFactor })
+  }
   const unitReasons = [...scale.issues]
   const weightedShares = diluted && unitReasons.length === 0 ? Number(diluted.val) * scale.weightedScale * dilutedFactor : null
-  const derivedWeightedShares = !diluted && epsValue && unitReasons.length === 0 ? Number(income.val) / epsValue * epsFactor : null
+  const derivedWeightedShares = !diluted && epsValue && unitReasons.length === 0 ? Number(epsIncome.val) / epsValue * epsFactor : null
   // Sparse facts can omit every share count; income over reported EPS gives the same weighted basis.
   const shares = unitReasons.length === 0
-    ? sharesFact ? Number(sharesFact.val) * scale.coverScale * coverFactor : Number(income.val) / epsValue * epsFactor
+    ? sharesFact ? Number(sharesFact.val) * scale.coverScale * coverFactor : Number(epsIncome.val) / epsValue * epsFactor
     : null
   const eps = unitReasons.length === 0
-    ? epsFact ? Number(epsFact.val) / epsFactor : weightedShares ? Number(income.val) / weightedShares : Number(income.val) / shares
+    ? epsFact ? Number(epsFact.val) / epsFactor : weightedShares ? Number(epsIncome.val) / weightedShares : Number(epsIncome.val) / shares
     : null
   const fcf = ocf && capexValue !== null && shares > 0 ? (Number(ocf.val) - capexValue) / shares : null
   const dividendsPerShare = dividends && unitReasons.length === 0 ? Number(dividends.val) / epsFactor : null

@@ -91,4 +91,28 @@ describe('decision-date unit and filing-time reconciliation', () => {
     const row = yearRow(annualRaw({ eps: 99 }), 1, 'BROKEN', 2014, { visibleOnly: true })
     expect(row).toMatchObject({ eps: null, dilutedShares: null, shares: null, fcf: null, unitReconciled: false, unitReasons: ['V4_RESEARCH_UNIT_UNRECONCILED'] })
   })
+
+  it('reconciles reported EPS to net income available to common for preferred/NCI issuers', () => {
+    const raw = annualRaw({ income: 392098000, eps: 3.02, diluted: 122666292, cover: 123760391 })
+    raw.facts['us-gaap'].NetIncomeLossAvailableToCommonStockholdersBasic = {
+      units: { USD: [annualFact(370185000, '2014-12-31', '2015-02-02', { start: '2014-01-01' })] },
+    }
+
+    const frozenBasis = yearRow(raw, 1, 'CFX', 2014, { visibleOnly: true })
+    expect(frozenBasis).toMatchObject({ eps: null, shares: null, unitReconciled: false, unitReasons: ['V4_RESEARCH_UNIT_UNRECONCILED'] })
+
+    const availableToCommon = yearRow(raw, 1, 'CFX', 2014, { visibleOnly: true, epsIncomeBasis: 'available-to-common' })
+    expect(availableToCommon).toMatchObject({ eps: 3.02, shares: 123760391, unitReconciled: true })
+    expect(availableToCommon.unitReasons).toEqual([])
+  })
+
+  it('falls back to net income when available-to-common would still not reconcile', () => {
+    const raw = annualRaw({ income: 1200, eps: 12, diluted: 100, cover: 100 })
+    raw.facts['us-gaap'].NetIncomeLossAvailableToCommonStockholdersBasic = {
+      units: { USD: [annualFact(1100, '2014-12-31', '2015-02-02', { start: '2014-01-01' })] },
+    }
+    const row = yearRow(raw, 1, 'FALLBACK', 2014, { visibleOnly: true, epsIncomeBasis: 'available-to-common' })
+    expect(row).toMatchObject({ eps: 12, shares: 100, unitReconciled: true })
+    expect(row.unitReasons).toEqual([])
+  })
 })
