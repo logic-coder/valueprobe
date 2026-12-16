@@ -1,6 +1,6 @@
 # v4 独立复核包
 
-**冻结提交**：`9ef7030`
+**冻结提交**：`65eeaed`（tag: `v4-freeze-2026-12-16`）
 **准备日期**：2026-12-15
 **准备者**：实现者（所有者自验，非独立复核）
 
@@ -9,7 +9,7 @@
 ## 1. 复核者必须执行的操作
 
 ```bash
-git checkout 9ef7030
+git checkout 65eeaed
 npm ci
 npm run lint
 npm run test
@@ -31,7 +31,7 @@ npm run research:v4:research:check
 
 | 项目 | SHA-256 |
 |------|---------|
-| 提交 | `9ef7030c01ebfb4f919e0c49c595330bf40c8c6a` |
+| 提交 | `65eeaed65acdc4d0a501bc244d86d91e13b73af9` |
 | POLICY_V4_HASH | `d4373998216b7f5f90b5c41732f0721cfe3b6385a6d537db6b3e895ce04dc152` |
 | POLICY_V1_HASH | `5c2a3859dd7605cbdce1076d1ed58e1f362f61bfed41c859fcfca83458c9a91b` |
 | v4 工件 | `31a0d629cb63a6a6e9fdcc2e57a95a1b4eca5f865308ef4a82c68f3468f832f8` |
