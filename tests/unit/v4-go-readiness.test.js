@@ -1,10 +1,12 @@
 import { describe, it, expect } from 'vitest'
-import { evaluateGoReadiness } from '../../scripts/research/v4-go-readiness.mjs'
+import { evaluateGoReadiness, reviewArtifactHashes } from '../../scripts/research/v4-go-readiness.mjs'
 
 // Helper: build a fully-passing mock report
 function passingReport () {
   return {
     status: 'eligible-for-independent-review',
+    protocolHash: 'protocol-hash',
+    releaseCandidatePolicySha256: 'policy-hash',
     promotion: { blockers: [] },
     releaseSample: { passed: true, scoreSha256: 'abc123' },
     finalHoldout: { tenYearSafetyMargin: { passed: true } },
@@ -14,9 +16,12 @@ function passingReport () {
         independentApproval: {
           at: '2026-12-20',
           reviewer: 'Jane Doe (independent reviewer, not involved in v4 implementation)',
+          independence: 'not involved in v4 implementation or this correction work',
           commands: ['npm run verify', 'npm run research:v4:research:check'],
           result: 'all gates pass',
-          artifactHashes: { riskBudget: 'abc', validation: 'def', freeze: 'ghi', score: 'jkl' },
+          policyHash: 'policy-hash',
+          protocolHash: 'protocol-hash',
+          artifactHashes: reviewArtifactHashes(),
         },
       },
     },
@@ -49,11 +54,6 @@ function passingFreeze (scoreHash = 'abc123') {
   }
 }
 
-const validEvidence = {
-  valid: true,
-  issues: [],
-}
-
 const passingFreezeVerification = { pass: true, total: 10, passed: 10, mismatches: [] }
 
 describe('v4-go-readiness', () => {
@@ -73,7 +73,6 @@ describe('v4-go-readiness', () => {
       report,
       score: passingScore(),
       freeze: passingFreeze(scoreHash),
-      independentReviewEvidence: validEvidence,
       freezeVerification: passingFreezeVerification,
       scoreFileHash: scoreHash,
     })
@@ -90,7 +89,6 @@ describe('v4-go-readiness', () => {
       report,
       score,
       freeze: passingFreeze(scoreHash),
-      independentReviewEvidence: validEvidence,
       freezeVerification: passingFreezeVerification,
       scoreFileHash: scoreHash,
     })
@@ -105,7 +103,6 @@ describe('v4-go-readiness', () => {
       report,
       score: passingScore(),
       freeze: passingFreeze('yet_another_hash'),
-      independentReviewEvidence: validEvidence,
       freezeVerification: passingFreezeVerification,
       scoreFileHash: 'actual_file_hash',
     })
@@ -116,11 +113,11 @@ describe('v4-go-readiness', () => {
   it('independent review evidence missing: ready=false', () => {
     const report = passingReport()
     const scoreHash = report.releaseSample.scoreSha256
+    report.riskBudget.engineeringEvidence.independentApproval = null
     const result = evaluateGoReadiness({
-      report: { ...report, riskBudget: { ...report.riskBudget, engineeringEvidence: { independentApproval: null } } },
+      report,
       score: passingScore(),
       freeze: passingFreeze(scoreHash),
-      independentReviewEvidence: { valid: false, issues: ['independentReview evidence missing'] },
       freezeVerification: passingFreezeVerification,
       scoreFileHash: scoreHash,
     })
@@ -136,11 +133,25 @@ describe('v4-go-readiness', () => {
       report,
       score: passingScore(),
       freeze: passingFreeze(scoreHash),
-      independentReviewEvidence: { valid: false, issues: ['independentReview reviewer is the project owner/implementer, not independent'] },
       freezeVerification: passingFreezeVerification,
       scoreFileHash: scoreHash,
     })
     expect(result.ready).toBe(false)
     expect(result.blockers.some((b) => b.includes('not independent'))).toBe(true)
+  })
+
+  it('independent review artifact hash must match current immutable artifact', () => {
+    const report = passingReport()
+    const scoreHash = report.releaseSample.scoreSha256
+    report.riskBudget.engineeringEvidence.independentApproval.artifactHashes.score = 'stale-hash'
+    const result = evaluateGoReadiness({
+      report,
+      score: passingScore(),
+      freeze: passingFreeze(scoreHash),
+      freezeVerification: passingFreezeVerification,
+      scoreFileHash: scoreHash,
+    })
+    expect(result.ready).toBe(false)
+    expect(result.blockers).toContain('independentReview artifactHash mismatch: score')
   })
 })

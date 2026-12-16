@@ -268,11 +268,16 @@ outcome 未决（10个正信号）── outcome.status=unresolved → classific
 npm run research:v4:go-gate
 ```
 
-该命令收集全部未满足条件后统一输出并以非零退出。当前预期失败，列出：
+该命令收集全部未满足条件后统一输出并以非零退出。当前预期失败，至少列出：
 - `releaseSample.passed=false`
 - `failed release gates: maximumUnresolvedShare, maximumRefusalRate, maximumSubgroupOverturnRegression, comparisonCoverageNonInferiority`
+- `report.releaseSample.passed=false`
+- `report.status=blocked (expected eligible-for-independent-review)`
+- `report.promotion.blockers non-empty: V4_RESEARCH_ENGINEERING_GATE_FAILED`
 - `independentApproval=false`
 - `independentReview evidence missing`
+
+GO 门禁还会核对独立复核证据的 `policyHash`、`protocolHash` 和 `artifactHashes`（`freeze`/`panel`/`score` 当前 SHA-256）；风险预算和验证报告在签署时会被改写，因此不做自哈希。**新样本预注册检查尚未实现（代码中为 TODO），阶段 4 前必须补上，不能让 GO 门禁在缺少新样本时通过。**
 
 ### 6.3 新样本身份与预注册
 
@@ -306,7 +311,7 @@ npm run research:v4:go-gate
 ### 7.2 独立复核完成时的操作
 
 1. 把 `engineering.independentApproval` 改回 `true`
-2. 填写 `engineeringEvidence.independentApproval`：日期、复核人姓名、独立性声明、执行的命令、结论、所审产物 SHA-256
+2. 填写 `engineeringEvidence.independentApproval`：日期、复核人姓名、独立性声明、执行的命令、结论、`policyHash`、`protocolHash`、`artifactHashes`（`freeze`/`panel`/`score` 当前 SHA-256）
 3. 重新生成验证报告并确认 `status=eligible-for-independent-review`
 4. 只有独立复核人可以完成上述修改
 

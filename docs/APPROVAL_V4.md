@@ -44,7 +44,7 @@ npm run test:e2e
 
 ## 签署方式
 
-复核者在 `scripts/research/v4-research-risk-budget.json` 的 `engineering.independentApproval` 改为 `true`，并在 `engineeringEvidence.independentApproval` 写明日期、复核者、跑过的命令与结论；在本文件顶部补一行签名，然后：
+复核者在 `scripts/research/v4-research-risk-budget.json` 的 `engineering.independentApproval` 改为 `true`，并在 `engineeringEvidence.independentApproval` 写明日期、复核者、独立性声明、跑过的命令、结论、`policyHash`、`protocolHash` 以及 `artifactHashes`（`freeze`/`panel`/`score` 当前 SHA-256，字段要求见 [INDEPENDENT_REVIEW_PACKAGE.md](INDEPENDENT_REVIEW_PACKAGE.md) 第 6 节）；在本文件顶部补一行签名，然后：
 
 2026-12-13 所有者对 v4 按本清单反向执行，`npm run verify`、`npm run research:check`、`verify:data --check-lineage` 与 `--require-ready` 均通过，上表四个哈希核对一致；作为工程见证登记，外部复核仍待。
 

@@ -19,6 +19,32 @@ const root = resolve(__dirname, '..', '..')
 const readJson = (p) => JSON.parse(readFileSync(resolve(root, p), 'utf8'))
 const sha256 = (p) => createHash('sha256').update(readFileSync(resolve(root, p))).digest('hex')
 
+// Only the immutable inputs reviewed before sign-off belong here. The risk budget
+// and validation report are rewritten while approval is recorded, so hashing
+// them inside the approval record would be self-referential.
+const REVIEW_ARTIFACT_FILES = {
+  freeze: 'scripts/research/v4-diagnostic-sample-freeze.json',
+  panel: 'scripts/research/v4-release-outcome-panel-2015.json',
+  score: 'public/research/v4-release-sample-outcome-score.json',
+}
+
+export function reviewArtifactHashes () {
+  return Object.fromEntries(Object.entries(REVIEW_ARTIFACT_FILES).map(([key, path]) => [key, sha256(path)]))
+}
+
+const REQUIRED_RELEASE_GATES = [
+  'minimumResolvedSignals',
+  'maximumUnresolvedShare',
+  'economicMargin',
+  'maximumRefusalRate',
+  'coverageNonInferiority',
+  'maximumMissedOpportunityRegression',
+  'minimumPaired',
+  'pairedNull',
+  'maximumSubgroupOverturnRegression',
+  'comparisonCoverageNonInferiority',
+]
+
 /**
  * Run freeze hash verification and return the result.
  * Returns { pass: boolean, mismatches: [...] }
@@ -64,7 +90,7 @@ function verifyFreezeHashes () {
  * Validate independent review evidence structure.
  * Returns { valid: boolean, issues: [...] }
  */
-function validateIndependentReviewEvidence (report) {
+export function validateIndependentReviewEvidence (report, { expectedArtifacts = reviewArtifactHashes() } = {}) {
   const issues = []
   const evidence = report.riskBudget?.engineeringEvidence?.independentApproval
 
@@ -83,6 +109,10 @@ function validateIndependentReviewEvidence (report) {
     }
   }
 
+  if (!evidence.independence || typeof evidence.independence !== 'string') {
+    issues.push('independentReview evidence missing independence statement')
+  }
+
   if (!evidence.at || typeof evidence.at !== 'string') {
     issues.push('independentReview evidence missing date')
   }
@@ -95,9 +125,23 @@ function validateIndependentReviewEvidence (report) {
     issues.push('independentReview evidence missing result')
   }
 
-  // Must include artifact SHA-256 references
+  if (evidence.policyHash !== report.releaseCandidatePolicySha256) {
+    issues.push('independentReview policyHash does not match validation report')
+  }
+
+  if (evidence.protocolHash !== report.protocolHash) {
+    issues.push('independentReview protocolHash does not match validation report')
+  }
+
+  // Must include SHA-256 references to the immutable reviewed inputs and match them now.
   if (!evidence.artifactHashes || typeof evidence.artifactHashes !== 'object') {
     issues.push('independentReview evidence missing artifactHashes')
+  } else {
+    for (const [key, expected] of Object.entries(expectedArtifacts)) {
+      if (evidence.artifactHashes[key] !== expected) {
+        issues.push(`independentReview artifactHash mismatch: ${key}`)
+      }
+    }
   }
 
   return { valid: issues.length === 0, issues }
@@ -120,9 +164,11 @@ export function evaluateGoReadiness ({ report, score, freeze, independentReviewE
     blockers.push(`releaseSample scoreSha256 mismatch: report=${report.releaseSample?.scoreSha256}, file=${scoreFileHash}`)
   }
 
-  // 2. Score file hash matches freeze record
+  // 2. Score file hash matches freeze record (the frozen hash must exist)
   const freezeScoreHash = freeze.hashes?.score?.sha256
-  if (freezeScoreHash && freezeScoreHash !== scoreFileHash) {
+  if (!freezeScoreHash) {
+    blockers.push('freeze score hash missing')
+  } else if (freezeScoreHash !== scoreFileHash) {
     blockers.push(`freeze score hash mismatch: freeze=${freezeScoreHash}, file=${scoreFileHash}`)
   }
 
@@ -132,7 +178,13 @@ export function evaluateGoReadiness ({ report, score, freeze, independentReviewE
   }
 
   // 4. Every check in score.checks passes
-  const failedChecks = (score.checks ?? []).filter((c) => !c.passed).map((c) => c.gate)
+  const checks = Array.isArray(score.checks) ? score.checks : []
+  const presentGates = new Set(checks.map((c) => c.gate))
+  const missingGates = REQUIRED_RELEASE_GATES.filter((gate) => !presentGates.has(gate))
+  if (missingGates.length > 0) {
+    blockers.push(`missing release gates: ${missingGates.join(', ')}`)
+  }
+  const failedChecks = checks.filter((c) => !c.passed).map((c) => c.gate)
   if (failedChecks.length > 0) {
     blockers.push(`failed release gates: ${failedChecks.join(', ')}`)
   }

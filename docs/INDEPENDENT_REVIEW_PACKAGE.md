@@ -85,6 +85,19 @@ npm run research:v4:research:check
 复核者在完成上述全部操作后，如确认工程状态与报告一致，可签署：
 
 - `engineering.independentApproval = true`
-- `engineeringEvidence.independentApproval`：填写复核者姓名、日期、执行的命令、结论、所审产欹 SHA-256
+- `engineeringEvidence.independentApproval` 至少包含：
+  - `reviewer`：复核者姓名（不得是所有者或实现者）
+  - `independence`：独立性声明
+  - `at`：日期
+  - `commands`：执行过的命令
+  - `result`：结论
+  - `policyHash`：须等于验证报告的 `releaseCandidatePolicySha256`
+  - `protocolHash`：须等于验证报告的 `protocolHash`
+  - `artifactHashes`：至少包含 `freeze`、`panel`、`score` 三个键，值须等于对应文件的当前 SHA-256
+    - `freeze`: `scripts/research/v4-diagnostic-sample-freeze.json`
+    - `panel`: `scripts/research/v4-release-outcome-panel-2015.json`
+    - `score`: `public/research/v4-release-sample-outcome-score.json`
+
+说明：风险预算和验证报告会在签署时被写入，故不作为 `artifactHashes` 的自哈希对象；`npm run research:v4:go-gate` 会核对上述字段与冻结文件哈希。
 
 **禁止**：实现者自行将 `independentApproval` 改为 `true`。禁止所有者（参与了 v4 实现的人员）作为独立复核人签署。只有真正未参与 v4 实现的独立复核人可以完成上述修改。
