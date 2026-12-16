@@ -4,6 +4,12 @@
   "createdAt": "2026-12-16T00:00:00Z",
   "diagnosticSampleFreeze": "scripts/research/v4-diagnostic-sample-freeze.json",
   "description": "对每个 refused 标的逐条记录缺失原因，分层可补/不可补/规则性。此账本仅记录现状，不改变任何结论标签。",
+  "reasonSemantics": {
+    "panelReasons": "账本 reasons 字段来自面板资格判定（5 个 V4_RESEARCH_* 原因码：OUTCOME_INCOMPLETE、INPUT_MISSING、SHARE_BASIS_CHANGED、CASH_LINEAGE_MISSING、ENTRY_SHARES_MISSING），是资格层拒绝原因",
+    "outcomeReasons": "评分中 outcome reasons 对全部 144 家 refused 均为同一对 V4_RESEARCH_INPUT_MISSING + V4_RESEARCH_DATA_LINEAGE_MISSING，粒度较粗，是 outcome builder 的粗粒度标记",
+    "note": "两套原因码不应混用；面板原因码是资格判定，outcome 原因码是结果归属标记"
+  },
+  "verificationStatus": "triage-only",
   "summary": {
     "totalRefused": 144,
     "byClassification": {
@@ -5680,5 +5686,110 @@
       }
     }
   ],
-  "eligibleButOutcomeIncomplete": []
+  "eligibleButOutcomeIncomplete": [
+    {
+      "ticker": "ILMN",
+      "cik": 1110803,
+      "industry": "Manufacturing",
+      "price": null,
+      "outcomeYears": 0,
+      "outcomeReasons": ["V4_RESEARCH_INPUT_MISSING"],
+      "companyStatus": "eligible",
+      "quotePresent": false,
+      "signal": false,
+      "v3Signal": false,
+      "directCause": "missing entry quote / entry date (price=null → entryAt missing → outcomeYears=0)"
+    },
+    {
+      "ticker": "LULU",
+      "cik": 1397187,
+      "industry": "Manufacturing",
+      "price": null,
+      "outcomeYears": 0,
+      "outcomeReasons": ["V4_RESEARCH_INPUT_MISSING"],
+      "companyStatus": "eligible",
+      "quotePresent": false,
+      "signal": false,
+      "v3Signal": false,
+      "directCause": "missing entry quote / entry date (price=null → entryAt missing → outcomeYears=0)"
+    },
+    {
+      "ticker": "CDW",
+      "cik": 1402057,
+      "industry": "Retail",
+      "price": null,
+      "outcomeYears": 0,
+      "outcomeReasons": ["V4_RESEARCH_INPUT_MISSING"],
+      "companyStatus": "eligible",
+      "quotePresent": false,
+      "signal": false,
+      "v3Signal": false,
+      "directCause": "missing entry quote / entry date (price=null → entryAt missing → outcomeYears=0)"
+    },
+    {
+      "ticker": "COMM",
+      "cik": 1517228,
+      "industry": "Manufacturing",
+      "price": null,
+      "outcomeYears": 0,
+      "outcomeReasons": ["V4_RESEARCH_INPUT_MISSING"],
+      "companyStatus": "eligible",
+      "quotePresent": false,
+      "signal": false,
+      "v3Signal": false,
+      "directCause": "missing entry quote / entry date (price=null → entryAt missing → outcomeYears=0)"
+    },
+    {
+      "ticker": "FI",
+      "cik": 1575828,
+      "industry": "Mining",
+      "price": null,
+      "outcomeYears": 0,
+      "outcomeReasons": ["V4_RESEARCH_INPUT_MISSING"],
+      "companyStatus": "eligible",
+      "quotePresent": false,
+      "signal": false,
+      "v3Signal": false,
+      "directCause": "missing entry quote / entry date (price=null → entryAt missing → outcomeYears=0)"
+    },
+    {
+      "ticker": "ARMK",
+      "cik": 1584509,
+      "industry": "Retail",
+      "price": null,
+      "outcomeYears": 0,
+      "outcomeReasons": ["V4_RESEARCH_INPUT_MISSING"],
+      "companyStatus": "eligible",
+      "quotePresent": false,
+      "signal": false,
+      "v3Signal": false,
+      "directCause": "missing entry quote / entry date (price=null → entryAt missing → outcomeYears=0)"
+    },
+    {
+      "ticker": "HLT",
+      "cik": 1585689,
+      "industry": "Services",
+      "price": null,
+      "outcomeYears": 0,
+      "outcomeReasons": ["V4_RESEARCH_INPUT_MISSING"],
+      "companyStatus": "eligible",
+      "quotePresent": false,
+      "signal": false,
+      "v3Signal": false,
+      "directCause": "missing entry quote / entry date (price=null → entryAt missing → outcomeYears=0)"
+    },
+    {
+      "ticker": "IACI",
+      "cik": 891103,
+      "industry": "Retail",
+      "price": null,
+      "outcomeYears": 0,
+      "outcomeReasons": ["V4_RESEARCH_INPUT_MISSING"],
+      "companyStatus": "eligible",
+      "quotePresent": false,
+      "signal": false,
+      "v3Signal": false,
+      "directCause": "missing entry quote / entry date (price=null → entryAt missing → outcomeYears=0)"
+    }
+  ]
 }

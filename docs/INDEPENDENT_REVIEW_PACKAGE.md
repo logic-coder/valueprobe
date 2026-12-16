@@ -1,9 +1,11 @@
 # v4 独立复核包
 
-**冻结提交**：`65eeaed`（tag: `v4-freeze-2026-12-16`）
+**冻结提交**：`65eeaed`（tag: `v4-freeze-2026-12-16`）；修正 tag: `v4-diagnostic-freeze-2026-12-16-r2`
 **准备日期**：2026-12-15
 **准备者**：实现者（所有者自验，非独立复核）
-**独立复核状态**：尚未完成。`independentApproval=true` 由项目所有者签署，但所有者参与了 v4 实现，属于所有者工程验收而非独立复核。GO 前必须由非实现者完成独立复核。
+**独立复核状态**：未完成。`independentApproval=false`。所有者工程见证 ≠ 独立复核；所有者参与了 v4 实现，不能作为独立复核人。GO 前必须由未参与 v4 实现的非实现者完成独立复核。
+
+**验证报告状态**：`blocked`，阻断项 `V4_RESEARCH_ENGINEERING_GATE_FAILED`（因 `independentApproval=false`）。十年检验 10 项全过，但工程门禁因独立复核未完成而失败。
 
 ---
 
@@ -36,7 +38,7 @@ npm run research:v4:research:check
 | POLICY_V4_HASH | `d4373998216b7f5f90b5c41732f0721cfe3b6385a6d537db6b3e895ce04dc152` |
 | POLICY_V1_HASH | `5c2a3859dd7605cbdce1076d1ed58e1f362f61bfed41c859fcfca83458c9a91b` |
 | v4 工件 | `31a0d629cb63a6a6e9fdcc2e57a95a1b4eca5f865308ef4a82c68f3468f832f8` |
-| 研究验证报告 | `db05de1e70e7660ce3a149dcfef0848a89e6f534bb3d3fa13b742406cae62b34` |
+| 研究验证报告 | `636c865def284c96e67a00b6b5ccd8a11a88e56c417f2e473023930f40f268dc` |
 | 发布样本评分 | `1e1a87a3b6673375d75233fac7ceb23f53d37a960d0ffe8f9e9cbb36e5e7009b` |
 
 ---
@@ -74,7 +76,7 @@ npm run research:v4:research:check
 |------|------|
 | 研究管道 | **已修复** — 事实文件通过 `v4-source-facts.mjs --restore` 恢复，面板检查和数据审计通过；验证报告和发布样本工件已重建以绑定新政策哈希 |
 | 发布样本 | 4 个门禁未通过（`releaseSample.passed = false`），属既有数据缺口 |
-| 独立复核 | ⚠️ 未完成。`independentApproval=true` 由项目所有者签署，但所有者参与了 v4 实现，属所有者工程验收。GO 前必须由非实现者完成独立复核 |
+| 独立复核 | ❌ 未完成。`independentApproval=false`。所有者工程见证 ≠ 独立复核。GO 前必须由未参与 v4 实现的非实现者完成独立复核 |
 
 ---
 
@@ -83,6 +85,6 @@ npm run research:v4:research:check
 复核者在完成上述全部操作后，如确认工程状态与报告一致，可签署：
 
 - `engineering.independentApproval = true`
-- `engineeringEvidence.independentApproval`：填写复核者姓名、日期、执行的命令、结论
+- `engineeringEvidence.independentApproval`：填写复核者姓名、日期、执行的命令、结论、所审产欹 SHA-256
 
-**禁止**：实现者自行将 `independentApproval` 改为 `true`。
+**禁止**：实现者自行将 `independentApproval` 改为 `true`。禁止所有者（参与了 v4 实现的人员）作为独立复核人签署。只有真正未参与 v4 实现的独立复核人可以完成上述修改。

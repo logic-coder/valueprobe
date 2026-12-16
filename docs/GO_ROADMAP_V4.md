@@ -1,8 +1,8 @@
 # v4 公众完整替换 GO 路线图
 
-> 诊断样本冻结于 `v4-freeze-2026-12-16`（commit `65eeaed`）。
+> 诊断样本冻结于 `v4-freeze-2026-12-16`（commit `65eeaed`）；本修正轮次打 `v4-diagnostic-freeze-2026-12-16-r2` tag。
 > 本文档冻结于 2026-12-16，是后续实施的预注册方案。
-> **公众完整替换仍为 NO-GO。** 下文"6 条命令跑通"不等于 GO。
+> **公众完整替换仍为 NO-GO。** 下文“6 条命令跑通”不等于 GO。
 
 ## 一、现状
 
@@ -13,7 +13,7 @@
 | `maximumRefusalRate` | 0.3402 | ≤0.25 | v3 同为 0.3402（同一组 66/194）；样本资格与入场证据问题，非 v4 独有。但 66 中 3 家（FTNT、BC、HSY）是 eligible，非"资格拒绝" |
 | `maximumUnresolvedShare` | 0.5556 | ≤0.25 | 10 个正信号 `quoteComparable=true`，未决来自 `outcome.status=unresolved`（outcome reasons: `V4_RESEARCH_INPUT_MISSING`、`V4_RESEARCH_DATA_LINEAGE_MISSING`）；v3 为 0.5789（22/38），两者都远高于 0.25 |
 | `comparisonCoverageNonInferiority` | −41 | ≥−6 | 41 家全是 V4 `outputStatus=ok` 但 `pointEstimateAllowed=false`，被 `scenario`/`non-comparable` 降级 |
-| `maximumSubgroupOverturnRegression` | — | ≤0.05 | 9 个行业中 6 个低于 `minimumSubgroupSize=2`；Financials（2 信号，−0.333）和 Manufacturing（1 信号，−0.8）回归超限；LOSO 剔除 Financials +0.0641、剔除 Manufacturing +0.0779 也超限 |
+| `maximumSubgroupOverturnRegression` | — | ≤0.05 | 9 个行业中 6 个低于 `minimumSubgroupSize=2`；仅 Financials（2 信号，−0.333）达到最小样本但回归超限；Manufacturing（1 信号，−0.8）未达最小样本且回归超限；LOSO 剔除 Financials +0.0641、剔除 Manufacturing +0.0779 也超限 |
 
 ### 1.2 三个不同总体
 
@@ -41,6 +41,8 @@
 | `MODEL_DISAGREEMENT` | 4 |
 | `CASH_SHORTFALL_ONLY`（无上述四类警示，因 `cashBase < reinvestedBase * 0.75`） | 4 |
 
+> 注：以上为多标签发生次数（23+15+5+4+4=51），不是互斥分类；8 家公司同时带多个 `primaryReasons`。
+
 - 4 家 cashShortfall-only：CAB、WBC、RAD、ODFL
 
 独立清单：`scripts/research/v4-comparison-coverage-loss-ledger.json`
@@ -64,7 +66,7 @@ outcome 未决（10个正信号）── outcome.status=unresolved → classific
                              reasons: V4_RESEARCH_INPUT_MISSING + V4_RESEARCH_DATA_LINEAGE_MISSING
 
 统计功效不足 ──┬── 6/9 行业低于 minimumSubgroupSize=2
-               ├── Financials/Manufacturing 达到最小样本但回归超限
+               ├── 仅 Financials 达到最小样本但回归超限；Manufacturing 未达最小样本且回归超限
                ├── LOSO 剔除 Financials/Manufacturing 也超限
                └── 信号总量 18 个 → bootstrap 区间宽
 ```
@@ -75,16 +77,16 @@ outcome 未决（10个正信号）── outcome.status=unresolved → classific
 - **V3**: 128 output, 105 comparable, 38 signal (16 resolved, 22 unresolved)
 - **V4**: 128 output, 64 comparable, 18 signal (8 resolved, 10 unresolved)
 - **10 个 V4 未决信号**: 全部 `quoteComparable=true`，未决来自 `outcome.status=unresolved`
-- **8 家 eligible outcome unresolved**: ILMN、LULU、CDW、COMM、FI、ARMK、HLT、IACI（无正信号，不影响 unresolvedShare，但说明 outcome 数据链有缺口）
+- **8 家 eligible outcome unresolved**: ILMN、LULU、CDW、COMM、FI、ARMK、HLT、IACI（无正信号，不影响 unresolvedShare；直接原因是缺入场报价/入场日（price 全部为 null），应优先补报价证据）
 
 ## 二、阶段 0：诊断样本冻结（已完成）
 
 - 冻结文件: `scripts/research/v4-diagnostic-sample-freeze.json`
 - 冻结时点: 2026-12-16
-- 注意: 冻结文件生成晚于 tag `v4-freeze-2026-12-16`（`65eeaed`），需在新提交中纳入并打新 tag
+- 源评分工件冻结于 `v4-freeze-2026-12-16`（`65eeaed`），本文档随新 tag（`v4-diagnostic-freeze-2026-12-16-r2`）提交
 - 禁止: 用已看到的结果反推规则、删样本或调阈值
 
-## 三、阶段 1：证据根因账本（已完成，待修正）
+## 三、阶段 1：证据根因账本（已修正）
 
 ### 3.1 已生成文件
 
@@ -95,9 +97,9 @@ outcome 未决（10个正信号）── outcome.status=unresolved → classific
 
 1. **needs-investigation 78 条不是"多原因并存"**：其中 11 条是单一 `V4_RESEARCH_INPUT_MISSING`，67 条才是多原因
 2. **corporate-action 23 条中 11 条同时缺 cash lineage**：不是全部只有 `SHARE_BASIS_CHANGED`
-3. **账本原因码来自面板资格判定（5 个 `V4_RESEARCH_*` 码）**，而评分结果中 10 个未决信号带 `V4_RESEARCH_DATA_LINEAGE_MISSING` + `V4_RESEARCH_INPUT_MISSING` 两个 outcome 原因码；两套原因码之间需要映射
-4. **8 家 eligible outcome unresolved** 未在账本中记录（ILMN、LULU、CDW、COMM、FI、ARMK、HLT、IACI）
-5. **所有 144 条 `remediable="needs-verification"`**，是分诊而非核实结果
+3. **账本原因码来自面板资格判定（5 个 `V4_RESEARCH_*` 码）**，而评分结果中 10 个未决信号带 `V4_RESEARCH_DATA_LINEAGE_MISSING` + `V4_RESEARCH_INPUT_MISSING` 两个 outcome 原因码；两套原因码需要映射。账本顶层已加 `reasonSemantics` 说明面板原因码与 outcome 原因码的区别
+4. **8 家 eligible outcome unresolved** 未在账本中记录（ILMN、LULU、CDW、COMM、FI、ARMK、HLT、IACI）；直接原因是缺入场报价/入场日（price=null），阶段 2 应优先补报价证据
+5. **所有 144 条 `remediable="needs-verification"`**，是分诊而非核实结果。账本顶层已加 `verificationStatus: "triage-only"` 标记
 
 ### 3.3 按原因码分布
 
@@ -210,13 +212,13 @@ outcome 未决（10个正信号）── outcome.status=unresolved → classific
 当前 subgroup 门禁面临双重失败：
 
 1. **6/9 行业低于 `minimumSubgroupSize=2`**：Construction(0)、Manufacturing(1)、Mining(0)、Services(1)、Unclassified(0)、Utilities(0)
-2. **达到最小样本的行业仍回归超限**：Financials(2 信号, −0.333)、Manufacturing(1 信号, −0.8)
+2. **达到最小样本的行业仍回归超限**：仅 Financials（2 信号, −0.333）达到最小样本但回归超限；Manufacturing（1 信号, −0.8）未达最小样本且回归超限
 3. **LOSO 也超限**：剔除 Financials +0.0641、剔除 Manufacturing +0.0779
 
 | 行业 | V4 resolved | V3 resolved | 回归 | 达到最小样本 |
 |---|---|---|---|---|
 | Financials | 2 | 3 | −0.333 | ✓（但回归超限） |
-| Manufacturing | 1 | 5 | −0.8 | ✗ |
+| Manufacturing | 1 | 5 | −0.8 | ✗（未达最小样本） |
 | Retail | 2 | 3 | 0 | ✓ |
 | Services | 1 | 1 | 0 | ✗ |
 | Wholesale | 2 | 2 | 0 | ✓ |
@@ -242,30 +244,35 @@ outcome 未决（10个正信号）── outcome.status=unresolved → classific
 
 ## 六、阶段 4：重评分与验收
 
-### 6.1 现有命令的门禁漏洞
+### 6.1 工程检查命令
 
-以下 5 条命令**不会断言 `releaseSample.passed === true`**：
+以下 4 条命令校验工件可复现性，当前均通过：
 
-1. `npm run research:v4:research:check` — 把发布样本结果记入报告 `releaseSample` 字段，但不改变 `status`
-2. `npx vite-node --script scripts/research/v4-release-outcome-panel.mjs --check` — 只校验面板确定性
-3. `npx vite-node --script scripts/research/v4-published-candidate-replay.mjs --check` — 只校验 36 家面板
+1. `npm run research:v4:research:check` — 校验研究工件可复现
+2. `npx vite-node --script scripts/research/v4-release-outcome-panel.mjs --check` — 校验面板确定性
+3. `npx vite-node --script scripts/research/v4-published-candidate-replay.mjs --check` — 校验 36 家面板
 4. `npm run verify:data -- --check-lineage` — 校验数据血缘
-5. `npx vite-node --script scripts/research/v4-published-candidate-replay.mjs --require-ready` — 校验 `finalHoldout.tenYearSafetyMargin.passed` 和 `report.status === 'eligible-for-independent-review'`，**但不检查 `releaseSample.passed`**
 
-**即使发布样本仍 4 项失败，这些命令今天仍可能全部通过。** 这不等于达到 GO。
+另外两条命令当前预期**失败**：
 
-### 6.2 必须新增的断言
+5. `npx vite-node --script scripts/research/v4-published-candidate-replay.mjs --require-ready` — 校验 `finalHoldout.tenYearSafetyMargin.passed` 和 `report.status === 'eligible-for-independent-review'`；当前因 `independentApproval=false` 预期失败
+6. `npm run research:v4:go-gate` — 发布样本 GO 门禁，校验 `releaseSample.passed === true` 等全部条件；当前预期失败，列出发布样本 4 项失败 + 独立复核阻断
 
-阶段 4 必须新增直接检查 `releaseSample.passed === true` 的命令/断言：
+**这 6 条命令跑通不等于达到 GO。** GO 还需发布样本通过和真正独立复核。
+
+### 6.2 发布样本 GO 门禁
+
+阶段 4 必须新增直接检查 `releaseSample.passed === true` 的命令。已实现：
 
 ```bash
-# 新增：发布样本门禁断言
-npx vite-node -e "
-  const r = require('./public/research/v4-research-validation.json');
-  assert(r.releaseSample?.passed === true, 'Release sample must pass all gates');
-  console.log('Release sample passed:', r.releaseSample.passed);
-"
+npm run research:v4:go-gate
 ```
+
+该命令收集全部未满足条件后统一输出并以非零退出。当前预期失败，列出：
+- `releaseSample.passed=false`
+- `failed release gates: maximumUnresolvedShare, maximumRefusalRate, maximumSubgroupOverturnRegression, comparisonCoverageNonInferiority`
+- `independentApproval=false`
+- `independentReview evidence missing`
 
 ### 6.3 新样本身份与预注册
 
@@ -275,10 +282,11 @@ npx vite-node -e "
 
 ### 6.4 验收流程
 
-1. 5 条现有命令全过
-2. **新增 `releaseSample.passed === true` 断言**
-3. 非实现者独立复核（不是命令，是人工复核）
-4. 新样本预注册时点已记录
+1. 4 条可复现工程检查通过
+2. `--require-ready` 在独立复核完成后通过（当前预期失败）
+3. `npm run research:v4:go-gate` 在发布样本通过且独立复核完成后通过（当前预期失败）
+4. 非实现者独立复核（不是命令，是人工复核）
+5. 新样本预注册时点已记录
 
 ### 6.5 所有新证据要求
 
@@ -288,34 +296,34 @@ npx vite-node -e "
 
 ## 七、独立复核口径
 
-### 7.1 现状矛盾
+### 7.1 修正后的状态
 
-- `DEVIATIONS.md`（L624）："独立批准仍只算所有者工程见证，外部复核未到"
-- `v4-research-risk-budget.json`：`independentApproval.reviewer="project owner (non-implementer)"` 且为 `true`
-- `INDEPENDENT_REVIEW_PACKAGE.md`（L5）："准备者：实现者（所有者自验，非独立复核）"
+- `independentApproval=false`：所有者工程见证 ≠ 独立复核
+- 验证报告 `status=blocked`，阻断项 `V4_RESEARCH_ENGINEERING_GATE_FAILED`
+- `--require-ready` 预期失败；所有者可通过精确 SHA 例外通道部署指定提交
+- GO 前必须由未参与 v4 实现的非实现者完成独立复核
 
-### 7.2 需要确认
+### 7.2 独立复核完成时的操作
 
-签署人是否真正独立（未参与 v4 实现）。如不独立，应：
-- 在文档中明确区分"所有者工程验收"与"独立复核"
-- 将 `independentApproval` 改回 `false`，或标注为"所有者验收，非独立复核"
-- GO 前必须由非实现者完成独立复核
+1. 把 `engineering.independentApproval` 改回 `true`
+2. 填写 `engineeringEvidence.independentApproval`：日期、复核人姓名、独立性声明、执行的命令、结论、所审产物 SHA-256
+3. 重新生成验证报告并确认 `status=eligible-for-independent-review`
+4. 只有独立复核人可以完成上述修改
 
 ## 八、冻结文件修正
 
-### 8.1 freeze 文件需要补充
+### 8.1 freeze 校验脚本
 
-- 当前只给 6 个哈希键，未记录对应文件路径（只有 gzip 分片有路径）
-- 需补完整文件路径映射
+`npm run research:v4:freeze:check` 校验 freeze 文件中全部哈希，当前 10 个哈希全部通过。
 
-### 8.2 三个文件需要提交入库
+### 8.2 冻结文件已提交入库
+
+以下文件均已提交入库并打 tag `v4-diagnostic-freeze-2026-12-16-r2`：
 
 - `scripts/research/v4-diagnostic-sample-freeze.json`
 - `scripts/research/v4-evidence-root-cause-ledger.json`
 - `scripts/research/v4-comparison-coverage-loss-ledger.json`
 - `docs/GO_ROADMAP_V4.md`
-
-当前均为未跟踪状态，需提交并打新 tag，否则"冻结"没有不可篡改的审计链。
 
 ## 九、最终判定
 
@@ -325,6 +333,7 @@ npx vite-node -e "
 1. 修复入场证据、结果 lineage 和统计功效
 2. 用预注册的新样本一次性评分
 3. `releaseSample.passed === true`（不只是 36 家面板通过）
-4. 非实现者独立复核
+4. `npm run research:v4:go-gate` 通过（校验全部发布样本门禁、freeze 哈希和独立复核证据）
+5. 非实现者独立复核完成，`independentApproval=true`
 
 门禁是验证手段，可信估值才是目标。

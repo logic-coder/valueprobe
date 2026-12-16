@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "role": "diagnostic-sample-freeze",
   "frozenAt": "2026-12-16T00:00:00Z",
-  "frozenBy": "v4-freeze-2026-12-16 tag at 65eeaed (files generated after tag; to be committed in a subsequent freeze commit)",
+  "frozenBy": "v4-freeze-2026-12-16 tag at 65eeaed; this document committed with tag v4-diagnostic-freeze-2026-12-16-r2",
   "description": "当前 2015 发布样本标记为诊断样本。评分和哈希已冻结，不得用已看到的结果反推规则、删样本或调阈值。",
   "goDefinition": "公众点估计在证据充分样本上可靠、可复现、可比覆盖不劣于 v3；拒绝和情景值是数据不足时的正确行为。",
   "hashes": {
@@ -146,7 +146,7 @@
   },
   "eligibleOutcomeUnresolved": {
     "count": 8,
-    "note": "无正信号，不影响 unresolvedShare，但说明 outcome 数据链有缺口",
+    "note": "无正信号，不影响 unresolvedShare。直接原因是缺入场报价/入场日（price 全部为 null，导致 entryAt 缺失、outcomeYears=0），应优先补报价证据",
     "tickers": ["ILMN", "LULU", "CDW", "COMM", "FI", "ARMK", "HLT", "IACI"]
   },
   "threePopulations": {

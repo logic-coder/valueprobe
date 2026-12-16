@@ -31,7 +31,7 @@
     "issueCounts": {},
     "issues": []
   },
-  "status": "eligible-for-independent-review",
+  "status": "blocked",
   "riskBudget": {
     "minimumPaired": 20,
     "economicMargin": 0.02,
@@ -68,15 +68,16 @@
       "deterministicReplay": true,
       "registeredReasonCodesOnly": true,
       "zeroCriticalFindings": true,
-      "independentApproval": true,
+      "ownerEngineeringWitness": true,
+      "independentApproval": false,
       "rollbackDrill": true
     },
     "registeredAt": "2026-11-28",
     "status": "preregistered-universe-frozen-sealed",
     "engineeringEvidence": {
-      "independentApproval": {
+      "ownerEngineeringWitness": {
         "at": "2026-12-16",
-        "reviewer": "project owner (engineering witness, not independent reviewer — owner participated in v4 implementation)",
+        "reviewer": "project owner (participated in v4 implementation)",
         "commands": [
           "npm run verify",
           "npm run test:real",
@@ -84,8 +85,9 @@
           "npm run research:v4:research:check",
           "npx vite-node --script scripts/research/v4-published-candidate-replay.mjs --require-ready"
         ],
-        "result": "all engineering gates pass; policy and artifact hashes match; research:v4:research:check 13/13 pass; ten-year safety margin 10/10 gates pass; engineering witness granted by project owner. NOTE: this is owner engineering verification, NOT independent review — the owner participated in v4 implementation. GO requires independent review by a non-implementer."
+        "result": "owner engineering verification only; NOT independent review"
       },
+      "independentApproval": null,
       "zeroCriticalFindings": {
         "at": "2026-12-05",
         "command": "node scripts/research/v4-research-data-audit.mjs",
@@ -12029,8 +12031,10 @@
   },
   "promotion": {
     "promoted": false,
-    "eligibleForIndependentReview": true,
-    "blockers": [],
+    "eligibleForIndependentReview": false,
+    "blockers": [
+      "V4_RESEARCH_ENGINEERING_GATE_FAILED"
+    ],
     "underpowered": [],
     "checks": {
       "paired": 28,
