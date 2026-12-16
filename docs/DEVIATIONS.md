@@ -621,7 +621,7 @@ v2 改变模型路由、残差区间和终值边界，不能沿用 v1 标识覆�
 - 门禁口径三处调整并写进协议：子群最小样本 5→2（每行业 12 家，5 条信号在价值压力样本凑不满）、比较覆盖容差由固定 5 个百分点改为“基线条数减 5”、bootstrap 有效重采样达 90% 即返回区间（此前少数缺失重采样让配对项整体判空）。协议、预注册、预算和面板哈希全部重钉：protocol `62ad8f18…`、finalHoldout `b3d26acd…`、diagnostic `ee0dd63b…`、原始预注册副本 `86b9924b…`、预注册 `355f2ace…`。
 - 十年结果：36 家面板中候选 35 出值、28 可比、9 信号、7 可判定、24 配对；10 项检查全过（未解决 22.22%、经济优势 +6.35pp、覆盖差 0、区间回归 −1.41%），报告 `status=eligible-for-independent-review`、`blockers=[]`。`minimumResolvedSignals` 的 7 未下调。正常重放 10 项全过；`--current-inputs` 重放仅配对下界 −0.0952 失败。Pages 的 `--require-ready` 现在可过，不必再设例外变量。
 - 独立发布样本（第二个批次）仍失败：211 锁定成员中 194 家有事实、154 家有价格、50 家合格；候选可比 64 对 v3 105（少 41，容差 6）、信号 18 对 38、可判定 8 对 16、拒答 34.02%、未解决 55.56%，Manufacturing −80pp、Financials −33.33pp 及 leave-one 全部超 5pp，`passed=false`。完整替换仍 NO-GO。工件面板 `2c263541…`、评分 `cf353129…`。
-- 验证报告 `b9ea7091…`；单测 84 文件 / 860 条通过，`npm run verify`、`research:check`、`verify:data --check-lineage` 与 `--require-ready` 全部通过。独立批准仍只算所有者工程见证，外部复核未到。
+- 验证报告 `b9ea7091…`；单测 84 文件 / 860 条通过，`npm run verify`、`research:check`、`verify:data --check-lineage` 与 `--require-ready` 全部通过。`independentApproval=true` 由项目所有者签署，但所有者参与了 v4 实现，属所有者工程验收而非独立复核。GO 前必须由非实现者完成独立复核。
 - 回滚：`POLICY_VERSION` 指回 `v3`、恢复 v3 哈希与校验，重新生成 v3 工件与批次；不改动 v3 字节和冻结内核。
 
 完整覆盖、代表值和已知缺口见 [RELEASE_V4.md](RELEASE_V4.md)。这不是投资建议。

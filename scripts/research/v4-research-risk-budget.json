@@ -42,7 +42,7 @@
   "engineeringEvidence": {
     "independentApproval": {
       "at": "2026-12-16",
-      "reviewer": "project owner (non-implementer)",
+      "reviewer": "project owner (engineering witness, not independent reviewer — owner participated in v4 implementation)",
       "commands": [
         "npm run verify",
         "npm run test:real",
@@ -50,7 +50,7 @@
         "npm run research:v4:research:check",
         "npx vite-node --script scripts/research/v4-published-candidate-replay.mjs --require-ready"
       ],
-      "result": "all engineering gates pass; policy and artifact hashes match; research:v4:research:check 13/13 pass; ten-year safety margin 10/10 gates pass; independent approval granted by project owner who did not participate in v4 implementation"
+      "result": "all engineering gates pass; policy and artifact hashes match; research:v4:research:check 13/13 pass; ten-year safety margin 10/10 gates pass; engineering witness granted by project owner. NOTE: this is owner engineering verification, NOT independent review — the owner participated in v4 implementation. GO requires independent review by a non-implementer."
     },
     "zeroCriticalFindings": {
       "at": "2026-12-05",
