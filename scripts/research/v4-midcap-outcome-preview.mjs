@@ -143,6 +143,32 @@ const report = {
   outcomeCoverage,
   rows,
 }
+const primaryRate = (counts) => {
+  const denominator = counts.supported + counts.overturned + counts['continuation-dependent']
+  return denominator ? Number((counts.overturned / denominator).toFixed(4)) : null
+}
+const candidatePrimaryRate = primaryRate(report.counts.classification)
+const baselinePrimaryRate = primaryRate(report.baselineSignalCounts.classification)
+const supportedOutcomes = outcomeCoverage.filter((row) => row.classification === 'supported')
+const entryByTicker = new Map(entries.data.rows.map((row) => [row.ticker, row]))
+const candidateMissed = supportedOutcomes.filter((row) => entryByTicker.get(row.ticker)?.v4?.signal !== true).length
+const baselineMissed = supportedOutcomes.filter((row) => !(entryByTicker.get(row.ticker)?.v3?.status === 'ok' && entryByTicker.get(row.ticker).price > 0 && entryByTicker.get(row.ticker).v3.value > entryByTicker.get(row.ticker).price)).length
+report.preliminaryGateView = {
+  status: 'unsealed-precheck-not-the-registered-score',
+  primaryRate: { candidate: candidatePrimaryRate, baseline: baselinePrimaryRate },
+  economicMargin: candidatePrimaryRate !== null && baselinePrimaryRate !== null ? Number((baselinePrimaryRate - candidatePrimaryRate).toFixed(4)) : null,
+  pairedOutcomeEligible: bothOutputsResolved.filter((row) => entryByTicker.get(row.ticker)?.v4?.pointEstimateAllowed === true).length,
+  pairedOutcomeResolved: bothOutputsResolved.length,
+  candidatePointEstimateAllowed: entries.data.counts.v4PointEstimates,
+  baselineOutputs: entries.data.counts.v3Estimates,
+  comparisonShortfallProxy: entries.data.counts.v4PointEstimates - entries.data.counts.v3Estimates,
+  comparisonAllowedShortfall: Math.max(5, Math.ceil(entries.data.counts.v3Estimates * 0.05)),
+  candidateMissedOpportunityRate: supportedOutcomes.length ? Number((candidateMissed / supportedOutcomes.length).toFixed(4)) : null,
+  baselineMissedOpportunityRate: supportedOutcomes.length ? Number((baselineMissed / supportedOutcomes.length).toFixed(4)) : null,
+  v4RefusalShareOfEntryRows: entries.data.rows.length ? Number(((entries.data.rows.length - entries.data.counts.v4Outputs) / entries.data.rows.length).toFixed(4)) : null,
+  missingFromPrecheck: ['stage3 subgroup industry map', 'paired bootstrap', 'formal refusal-rate denominator'],
+}
+
 const output = new URL('./v4-evidence/midcap-400-v4-outcome-preview-2013.json', import.meta.url)
 const content = `${JSON.stringify(report, null, 2)}\n`
 if (process.argv.includes('--check')) {
