@@ -28,9 +28,16 @@ const closeFile = 'scripts/research/v4-evidence/spdr-russell-1000-close-leads-20
 const coversFile = 'scripts/research/v4-evidence/spdr-russell-1000-entry-covers-2015.json'
 const rateFile = 'scripts/research/v4-evidence/spdr-russell-1000-entry-rate-2015.json'
 const outcomeFactsShards = factsShards
-const panelFile = 'scripts/research/v4-release-outcome-panel-2015.json'
-const scoreFile = 'public/research/v4-release-sample-outcome-score.json'
+const repairEvidence = process.argv.includes('--evidence-repair')
+const panelFile = repairEvidence ? 'scripts/research/v4-release-outcome-panel-2015-repaired.json' : 'scripts/research/v4-release-outcome-panel-2015.json'
+const scoreFile = repairEvidence ? 'public/research/v4-release-sample-outcome-score-repaired.json' : 'public/research/v4-release-sample-outcome-score.json'
 const check = process.argv.includes('--check')
+const historyOptions = repairEvidence
+  ? { visibleOnly: true, requireDiluted: false, epsIncomeBasis: 'available-to-common' }
+  : { visibleOnly: true, requireDiluted: false }
+const observationOptions = repairEvidence
+  ? { visibleOnly: false, outcomeVersion: 'first-as-filed', requireDiluted: false, epsIncomeBasis: 'available-to-common', capexComponents: true }
+  : { visibleOnly: false, outcomeVersion: 'first-as-filed', requireDiluted: false }
 
 const hash = (value) => createHash('sha256').update(value).digest('hex')
 const readJson = (path) => JSON.parse(readFileSync(resolve(root, path), 'utf8'))
@@ -94,16 +101,16 @@ for (const row of symbols) {
   const context = { asOf: decisionAt, cutoff: outcomeCutoff, exchange: row.exchange, filingTimes }
   const history = []
   for (let fy = historyStart; fy <= 2015; fy += 1) {
-    const item = yearRow(raw, row.cik, row.ticker, fy, { visibleOnly: true, requireDiluted: false }, null, context)
+    const item = yearRow(raw, row.cik, row.ticker, fy, historyOptions, null, context)
     if (item) history.push(item)
   }
   if (!history.length) continue
-  const entry = history.at(-1)
   const observations = []
   for (let fy = outcomeStart; fy <= outcomeEnd; fy += 1) {
-    const item = yearRow(raw, row.cik, row.ticker, fy, { visibleOnly: false, outcomeVersion: 'first-as-filed', requireDiluted: false }, null, context)
+    const item = yearRow(raw, row.cik, row.ticker, fy, observationOptions, null, context)
     if (item && item.periodEnd > decisionAt) observations.push(item)
   }
+  const entryBeforeAdjust = history.at(-1)
   const splits = detectSplits([...history, ...observations])
   const adjust = (item) => {
     const factor = splits.filter((split) => split.at <= item.periodEnd).reduce((product, split) => product * split.factor, 1)
@@ -112,6 +119,9 @@ for (const row of symbols) {
   }
   for (let index = 0; index < history.length; index += 1) history[index] = adjust(history[index])
   for (let index = 0; index < observations.length; index += 1) observations[index] = adjust(observations[index])
+  // The frozen baseline captured entry before split adjustment; the repair
+  // version compares entry shares on the same split-adjusted basis as outcomes.
+  const entry = repairEvidence ? history.at(-1) : entryBeforeAdjust
   const entryCover = entry.shares ?? coverOf(entry)
   const entryShares = Number.isFinite(entryCover) && entryCover > 0 ? entryCover : null
   // shortcut: 0.6..1.67 tolerates a decade of issuance and buybacks once splits are removed
@@ -177,12 +187,14 @@ const panel = {
   candidate: sample.candidate,
   inputSha256: { sample: hash(readFileSync(resolve(root, sampleFile))), close: hash(readFileSync(resolve(root, closeFile))), covers: hash(readFileSync(resolve(root, coversFile))), rate: hash(readFileSync(resolve(root, rateFile))), outcomeFactsShards: outcomeFactsShards.map((shard) => hash(readFileSync(resolve(root, shard)))) },
   outcomeFacts: { shards: outcomeFactsShards, note: 'gzip shards of first-as-filed company facts' },
+  ...(repairEvidence ? { evidenceRepair: 'available-to-common EPS; component capex; split-adjusted entry shares' } : {}),
   market, counts, companies,
 }
 const report = scoreSafetyMargin(panel, [], { validateContract: false, finalHoldout: true, publishedValues })
 const gates = diagnosticEffectivenessGates(report, { candidateId: 'symmetricBlend', compareLeaveOneOutWithBaseline: true })
 const sizeGate = gates.checks.find((row) => row.gate === 'minimumPaired')
 Object.assign(report, { role: 'release-sample-outcome-score', sampleFile, panelFile, rateFile, outcomeFactsShards, capturedAt: '2026-12-13',
+  ...(repairEvidence ? { evidenceRepair: 'available-to-common EPS; component capex; split-adjusted entry shares' } : {}),
   passed: gates.passed, checks: gates.checks, power: { paired: sizeGate.observed, minimumPaired: sizeGate.minimum, powered: sizeGate.passed } })
 if (check) {
   for (const path of [panelFile, scoreFile]) {

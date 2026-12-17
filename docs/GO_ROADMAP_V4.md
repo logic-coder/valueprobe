@@ -210,6 +210,13 @@ outcome 未决（10个正信号）── outcome.status=unresolved → classific
 - 审计（`npm run research:v4:capex-component:audit`，同时启用上一节 EPS 口径）恢复 **15 家、74 个观察年度**的 capex，涉及两个未决信号：**GPK**（2019–2025，7 年）和 **GPOR**（2016–2019，4 年）。GPOR 仍有 2021 年缺失与部分单位/股数未对账，尚不能仅靠该修复解决；GPK 的十年现金归属有机会转为可判定。
 - 代码入口：`scripts/research/pit-panel-2015.mjs` 的 `yearRow(..., { capexComponents })`；审计脚本 `scripts/research/v4-capex-component-audit.mjs`。
 
+#### 4.1.9 入场股数与拆股基准（2026-12-17 修复，诊断版）
+
+- 修复 `v4-release-outcome-panel.mjs` 的入场股数时序缺陷：原代码在拆股调整前缓存 `entry`，使入口股数未随拆股调整、而观察期股数已调整，TTC 等公司因此被误判 `V4_RESEARCH_SHARE_BASIS_CHANGED`。修复后入口与观察期统一在拆股调整后的基准上比较。
+- 新增 opt-in 的 `--evidence-repair` 诊断路径，同时启用 `epsIncomeBasis: 'available-to-common'`、`capexComponents: true` 与调整后入场股数；**不覆盖冻结的 2015 官方工件**。
+- 2015 诊断样本的修复版结果：合格公司 50→**59**；V4 可判定正信号 8→**10**，`unresolvedShare` 0.5556→**0.4444**（V3 0.5789→0.5）；`pairedNull` 由通过（0）变为失败（−0.1429）；comparison 覆盖仍为 −41、refusal 仍为 0.3402、仍为 `passed=false`、共 5 项失败。
+- 文件：`scripts/research/v4-release-outcome-panel-2015-repaired.json`、`public/research/v4-release-sample-outcome-score-repaired.json`；命令 `npm run research:v4:release-repair` / `npm run research:v4:release-repair:check`。该版本仅作诊断，不改变官方冻结评分，也不能替代新预注册样本。
+
 ### 4.2 明确禁止
 
 - 把 `insufficient-evidence` 重标 supported/overturned
