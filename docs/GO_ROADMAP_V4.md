@@ -225,6 +225,13 @@ outcome 未决（10个正信号）── outcome.status=unresolved → classific
 - 严格证明口径下 2015 诊断样本：V3 comparison 108、信号 34、可判定 19、unresolvedShare 0.4412、primaryRate 0.6842；V4 comparison **78**、信号 17、可判定 10、unresolvedShare **0.4118**、primaryRate **0.7000**、refusalRate **0.3247**。`maximumUnresolvedShare`、`economicMargin`（−0.0158）、`maximumRefusalRate`、`pairedNull`（−0.1582）、`maximumSubgroupOverturnRegression`、`comparisonCoverageNonInferiority`（−30）共 6 项失败，仍 `passed=false`。
 - 当前严格口径只覆盖有报表证据的银行/保险/经营公司/券商；SIC 6798 等非银行金融分类仍需额外证据。该口径仍为诊断实验，不写入官方冻结评分。
 
+#### 4.1.11 股数漂移与金融企业 capex（2026-12-17，证据修复口径）
+
+- 修复路径在拆股检测之后，额外接受“逐年无跳变（相邻年股数比 0.7–1.3）且十年累计倍数 0.25–4”的渐进股数漂移，作为回购/增发的证据口径；冻结基线的 0.6–1.67 规则不变。该规则解决了 HCA、AGO、IBKR 等因回购/增发被误判 `SHARE_BASIS_CHANGED` 的问题。
+- 金融企业（sectorFor(sic) 为 Financials）在修复路径中若某年缺少 capex 披露，则将该年 capex 记为零并标记 `derived-zero`，归属判定在 OCF 与 capex 同一申报的前提下接受这一派生值；这修复了 AGO、IBKR 等金融企业因现金流行缺少资本开支标签而无法判定的问题。
+- 这两条把 2015 诊断样本的 V4 outcomeResolved 提升到 **79**，V4 可判定信号 13、unresolvedShare **0.2353**（≤0.25，通过），V4 primaryRate 0.6154 对 V3 0.6522，economicMargin **0.0368** 转为通过。剩余 4 个未决信号为 GWR、WRK、ATVI、GPOR（结果年限不足或缺少单年）。
+- 当前剩余 4 项失败：`maximumRefusalRate` 0.3247、`pairedNull` −0.1072、`maximumSubgroupOverturnRegression`、`comparisonCoverageNonInferiority` −30；整体仍 `passed=false`。这些股数/派生零口径属于新的证据口径，需按预注册流程固定后再用于最终新样本。
+
 ### 4.2 明确禁止
 
 - 把 `insufficient-evidence` 重标 supported/overturned

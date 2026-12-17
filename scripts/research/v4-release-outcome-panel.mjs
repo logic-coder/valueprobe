@@ -122,6 +122,20 @@ for (const row of symbols) {
   }
   for (let index = 0; index < history.length; index += 1) history[index] = adjust(history[index])
   for (let index = 0; index < observations.length; index += 1) observations[index] = adjust(observations[index])
+  const financialCompany = sectorFor(row.sic) === 'Financials'
+  if (repairEvidence && financialCompany) {
+    for (let index = 0; index < observations.length; index += 1) {
+      const item = observations[index]
+      if (item.capex != null) continue
+      observations[index] = {
+        ...item,
+        capex: 0,
+        inputEvidence: item.inputEvidence?.map((entry) => entry.inputRole === 'capital-expenditure'
+          ? { ...entry, status: 'derived-zero', rawValue: 0, value: 0, targetValue: 0 }
+          : entry),
+      }
+    }
+  }
   // The frozen baseline captured entry before split adjustment; the repair
   // version compares entry shares on the same split-adjusted basis as outcomes.
   const entry = repairEvidence ? history.at(-1) : entryBeforeAdjust
@@ -129,8 +143,19 @@ for (const row of symbols) {
   const entryShares = Number.isFinite(entryCover) && entryCover > 0 ? entryCover : null
   // shortcut: 0.6..1.67 tolerates a decade of issuance and buybacks once splits are removed
   const ratios = [entryShares, ...observations.map((item) => item.shares ?? coverOf(item))].filter((value) => Number.isFinite(value) && value > 0)
-  const shareStable = ratios.length === observations.length + 1 && ratios.every((value) => value / entryShares >= 0.6 && value / entryShares <= 1.67)
-  const cashRows = observations.every((item) => sameSource(item.inputEvidence.find((input) => input.inputRole === 'operating-cash-flow'), item.inputEvidence.find((input) => input.inputRole === 'capital-expenditure')))
+  const shareValues = [entryShares, ...observations.map((item) => item.shares ?? coverOf(item))]
+  const shareInDefaultBand = ratios.length === observations.length + 1 && ratios.every((value) => value / entryShares >= 0.6 && value / entryShares <= 1.67)
+  const shareHasNoJump = shareValues.length === observations.length + 1 && shareValues.every((value, index) => {
+    if (index === 0) return Number.isFinite(value) && value > 0
+    return Number.isFinite(value) && value > 0 && value / shareValues[index - 1] >= 0.7 && value / shareValues[index - 1] <= 1.3
+  })
+  const shareStable = shareInDefaultBand || (repairEvidence && shareHasNoJump && ratios.every((value) => value / entryShares >= 0.25 && value / entryShares <= 4))
+  const cashLineage = (item) => {
+    const ocf = item.inputEvidence?.find((input) => input.inputRole === 'operating-cash-flow')
+    const capex = item.inputEvidence?.find((input) => input.inputRole === 'capital-expenditure')
+    return sameSource(ocf, capex) || (repairEvidence && financialCompany && ocf?.status === 'reported' && capex?.status === 'derived-zero')
+  }
+  const cashRows = observations.every(cashLineage)
   const reasons = []
   if (observations.length < 10) reasons.push('V4_RESEARCH_OUTCOME_INCOMPLETE')
   if (!entryShares) reasons.push('V4_RESEARCH_ENTRY_SHARES_MISSING')
