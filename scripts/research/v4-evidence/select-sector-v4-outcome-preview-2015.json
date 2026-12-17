@@ -1,0 +1,200 @@
+{
+  "schemaVersion": 1,
+  "role": "new-sample-v4-outcome-preview",
+  "status": "preview-not-a-sealed-score",
+  "decisionAt": "2015-03-03",
+  "candidate": {
+    "id": "symmetricBlend",
+    "policyVersion": "v4-shadow-12",
+    "policySha256": "d4373998216b7f5f90b5c41732f0721cfe3b6385a6d537db6b3e895ce04dc152"
+  },
+  "sourceSha256": {
+    "registration": "921c38335b1396b51b87498df8e226c41bc63f0e0bbeebe3e77775151fdc8aa2",
+    "entryReplay": "75c651e00591f96fa69c7d34b89105f4d2f6a0300c59d06481a5dcbe51a0d964",
+    "ownershipCash": "75146eee4c4e9925ccf115906762991de4d193f0a7b23b9ca0da6d30ac7545f6",
+    "entryFacts": "af80582504d2d305cc887b2fdfd14d1e48241396f18c9ca52db0b0a28cccfc3a",
+    "repairs": "3d6566d254431aeb6331c03af020df495bf21565189895fea4ccb2ccbd573a63"
+  },
+  "assumptions": [
+    "entryShares uses the latest pre-entry dei EntityCommonStockSharesOutstanding; share-split and attribution review is not yet complete",
+    "corporateActionAttribution is treated as resolved for this preview; it still needs the full share-basis/cash-lineage review",
+    "ownership cash scope flags remain; only RRC 2019-2025 capex is overlaid from SEC companyfacts",
+    "outcome discount uses policyDiscountRate(2) (the entry-period H.15 yield); this must be frozen before a sealed score"
+  ],
+  "gatesConsidered": {
+    "minimumResolvedSignals": 7,
+    "maximumUnresolvedShare": 0.25,
+    "requiredResolvedSignals": 10,
+    "requiredAtUnresolvedShare": 10
+  },
+  "counts": {
+    "positiveSignals": 13,
+    "resolvedPositiveSignals": 10,
+    "unresolvedPositiveSignals": 3,
+    "unresolvedShare": 0.2308,
+    "classification": {
+      "supported": 0,
+      "overturned": 9,
+      "continuation-dependent": 1,
+      "insufficient-evidence": 3
+    },
+    "meetsMinimumResolvedSignals": true,
+    "meetsMaximumUnresolvedShare": true
+  },
+  "rows": [
+    {
+      "ticker": "BLL",
+      "cik": 9389,
+      "price": 72.3,
+      "entryShares": 137343010,
+      "outcomeYears": 10,
+      "status": "resolved",
+      "reasons": [],
+      "classification": "overturned",
+      "repairedCapexYears": []
+    },
+    {
+      "ticker": "PPG",
+      "cik": 79879,
+      "price": 234.54,
+      "entryShares": 136050193,
+      "outcomeYears": 10,
+      "status": "resolved",
+      "reasons": [],
+      "classification": "overturned",
+      "repairedCapexYears": []
+    },
+    {
+      "ticker": "XRX",
+      "cik": 108772,
+      "price": 13.43,
+      "entryShares": 1112199705,
+      "outcomeYears": 4,
+      "status": "unresolved",
+      "reasons": [
+        "V4_RESEARCH_INPUT_MISSING"
+      ],
+      "classification": "insufficient-evidence",
+      "repairedCapexYears": []
+    },
+    {
+      "ticker": "RRC",
+      "cik": 315852,
+      "price": 50.27,
+      "entryShares": 168909287,
+      "outcomeYears": 10,
+      "status": "resolved",
+      "reasons": [],
+      "classification": "overturned",
+      "repairedCapexYears": [
+        "2019-12-31",
+        "2020-12-31",
+        "2021-12-31",
+        "2022-12-31",
+        "2023-12-31",
+        "2024-12-31",
+        "2025-12-31"
+      ]
+    },
+    {
+      "ticker": "TSS",
+      "cik": 721683,
+      "price": 38.17,
+      "entryShares": 185053781,
+      "outcomeYears": 4,
+      "status": "unresolved",
+      "reasons": [
+        "V4_RESEARCH_INPUT_MISSING"
+      ],
+      "classification": "insufficient-evidence",
+      "repairedCapexYears": []
+    },
+    {
+      "ticker": "EMN",
+      "cik": 915389,
+      "price": 74.32,
+      "entryShares": 148647456,
+      "outcomeYears": 10,
+      "status": "resolved",
+      "reasons": [],
+      "classification": "overturned",
+      "repairedCapexYears": []
+    },
+    {
+      "ticker": "NTAP",
+      "cik": 1002047,
+      "price": 38.03,
+      "entryShares": 311757916,
+      "outcomeYears": 10,
+      "status": "resolved",
+      "reasons": [],
+      "classification": "continuation-dependent",
+      "repairedCapexYears": []
+    },
+    {
+      "ticker": "NOV",
+      "cik": 1021860,
+      "price": 54.44,
+      "entryShares": 409935076,
+      "outcomeYears": 10,
+      "status": "resolved",
+      "reasons": [],
+      "classification": "overturned",
+      "repairedCapexYears": []
+    },
+    {
+      "ticker": "FTI",
+      "cik": 1135152,
+      "status": "no-outcome-evidence",
+      "classification": "insufficient-evidence",
+      "reasons": [
+        "V4_RESEARCH_INPUT_MISSING"
+      ],
+      "outcomeYears": 0
+    },
+    {
+      "ticker": "STX",
+      "cik": 1137789,
+      "price": 58.82,
+      "entryShares": 328338005,
+      "outcomeYears": 10,
+      "status": "resolved",
+      "reasons": [],
+      "classification": "overturned",
+      "repairedCapexYears": []
+    },
+    {
+      "ticker": "ORCL",
+      "cik": 1341439,
+      "price": 43.38,
+      "entryShares": 4391367000,
+      "outcomeYears": 10,
+      "status": "resolved",
+      "reasons": [],
+      "classification": "overturned",
+      "repairedCapexYears": []
+    },
+    {
+      "ticker": "TEL",
+      "cik": 1385157,
+      "price": 73.04,
+      "entryShares": 406220867,
+      "outcomeYears": 10,
+      "status": "resolved",
+      "reasons": [],
+      "classification": "overturned",
+      "repairedCapexYears": []
+    },
+    {
+      "ticker": "LYB",
+      "cik": 1489393,
+      "price": 86.49,
+      "entryShares": 477142443,
+      "outcomeYears": 10,
+      "status": "resolved",
+      "reasons": [],
+      "classification": "overturned",
+      "repairedCapexYears": []
+    }
+  ]
+}

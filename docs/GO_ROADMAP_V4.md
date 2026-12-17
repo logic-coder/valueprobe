@@ -357,6 +357,9 @@ GO 门禁还会核对独立复核证据的 `policyHash`、`protocolHash` 和 `ar
 - 新样本门禁已与当前 v4 risk budget 对齐（minimumResolvedSignals 7、minimumPaired 20、unresolvedShare ≤0.25、refusal ≤0.25、economicMargin 0.02、missedOpportunity 0.05），并保留阶段 3 的行业最小样本 5。
 - 已生成入场价值重放 `scripts/research/v4-evidence/select-sector-v4-entry-replay-2015.json`（`npm run research:v4:new-sample-entry`）：143 家 roster 中 93 家已有可归属入场行；其中 v4 输出 74 家、point-estimate/comparable 42 家、scenario 32 家、v4 正信号 13 家；85 家有 outcome 证据、16 家拥有连续十年 outcome 字段。当前 v3 replay 与旧 continuation 记录的数值有 14 家不同（同一当前代码、不同 v3 版本）。
 - 以当前 13 个 v4 正信号计，只有 6 个具备连续十年 outcome 字段；按 `maximumUnresolvedShare=0.25` 至少需要 10 个 resolved（按 `minimumResolvedSignals=7` 至少 7 个），因此还缺 4 个。缺失十年字段的正信号为 PPG、XRX、RRC、TSS、FTI、TEL、LYB（FTI 连 outcome 证据都缺失）。该样本尚未产生 outcome score，GO 门禁现会因 `scored=false` 额外报 `newSamplePreregistration: new sample is not scored yet`（当前共 8 个 blocker）。下一阶段需补这些信号的十年结果归属，并为剩余 50 家补入场身份。
+- 已为 RRC 由 SEC companyfacts 取得 2019–2025 年 `PaymentsToAcquireOilAndGasPropertyAndEquipment`（10-K），存入 `select-sector-outcome-capex-repairs-2015.json`；受影响的旧 RRC 表 capex 缺失为 2019–2025 年。
+- 已实现 V4 专用结果预演（`npm run research:v4:new-sample-outcome-preview`，输出 `select-sector-v4-outcome-preview-2015.json`）：13 个 V4 正信号中 10 个可由现有 outcome builder 解析为 resolved（9 overturned、1 continuation-dependent），3 个仍未决（XRX、TSS、FTI）；按当前 13 个信号计 unresolvedShare 0.2308（≤0.25）、resolved 10（≥7），覆盖门槛达标。
+- 该预演仍不是封存的 V4 分数：entry shares 暂取入场前最新的 dei cover，attribution 暂假定 resolved（share split / 股份变化复核尚未完成），cashScope 复核尚未完成，折现率暂取 H.15 的 2% 对应 10%。尤其 10 个 resolved 中 0 supported、9 overturned、1 continuation-dependent，经济优势/配对区间仍可能在正式评分中失败；需补齐 V3 baseline 的对应结果后按新样本门禁一次性评分。
 
 ### 6.4 验收流程
 
