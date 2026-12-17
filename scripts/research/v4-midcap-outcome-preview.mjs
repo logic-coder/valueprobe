@@ -63,12 +63,17 @@ const rows = entries.data.rows.filter((row) => row.v4?.signal === true).map((ent
     ticker: entry.ticker, cik: entry.cik, decisionAt, entryAt: decisionAt, entryShares, status: 'eligible',
     corporateActionAttribution: { status: 'resolved', ...(claimPath ? { claimPathTicker: claimPath.ticker } : {}) },
   }, observations, discountPct, { requireFullDecade: true, decoupleEligibility: true })
-  const classification = outcome.status === 'resolved' ? classifyTenYearCash(entry.price, outcome.values) : 'insufficient-evidence'
+  const terminalClaim = claimPath?.terminalClaim === true
+  const classification = outcome.status === 'resolved'
+    ? terminalClaim
+      ? (entry.price <= outcome.values.explicitOperatingValue ? 'supported' : 'overturned')
+      : classifyTenYearCash(entry.price, outcome.values)
+    : 'insufficient-evidence'
   return {
     ticker: entry.ticker, cik: entry.cik, price: entry.price, entryShares, outcomeYears: outcome.outcomeYears,
     status: outcome.status, reasons: outcome.reasons, classification,
     ownershipFilings: ownershipRow?.filings.length ?? 0, continuousSourceHorizons: ownershipRow?.continuousSourceHorizons ?? [],
-    appliedRepairs, appliedClaimPath: claimPath?.kind ?? null,
+    appliedRepairs, appliedClaimPath: claimPath?.kind ?? null, terminalClaim,
   }
 })
 const positiveSignals = rows.length
@@ -87,11 +92,12 @@ const report = {
   sourceSha256: { registration: registration.sha256, entryReplay: entries.sha256, ownershipCash: ownership.sha256, entryFacts: facts.sha256, sourceRosterRegistration: sourceRoster.sha256, outcomeRepairs: repairs.sha256, outcomeClaimPaths: claimPaths.sha256 },
   assumptions: [
     'entryShares uses the latest pre-entry dei EntityCommonStockSharesOutstanding; split and attribution review is not complete',
-    'corporateActionAttribution is treated as resolved for preview; ENDP and JNS have sourced claim paths in this run; the other M&A and successor claim paths remain unresolved',
-    'only the first ten full fiscal periods are used; short-history and acquired issuers without a claim path remain unresolved',
+    'corporateActionAttribution is treated as resolved for preview; ENDP, JNS and MDP have sourced claim paths in this run; the other M&A and successor claim paths remain unresolved',
+    'only the first ten periods after entry are used; MDP combines nine annual periods with a 2021-07-01..2021-12-01 terminal settlement stub; short-history and acquired issuers without a claim path remain unresolved',
     `outcome discount uses policyDiscountRate(${sourceRoster.data.rate.yieldPct}) = ${discountPct}% applied to the 2013 registration rate`,
     'UFS 2021 is filled from the same 10-K\'s two transition sub-periods (Jan-Nov and Dec 2021), summed to the calendar year; source accession 0001564590-22-009469.',
     'ENDP: 2014-02-28 one-for-one New Endo ordinary share exchange; 2013 old CIK 1100962 plus 2014-2022 successor CIK 1593034 first-filed annual 10-K values. JNS: 2017-05-30 0.47190 JHG exchange ratio; 2013-2016 first-filed JNS continuing-operations OCF and 2017-2022 JHG values adjusted by the ratio to the pre-merger entry-share basis.',
+    'MDP: 2021-12-01 sequential cash merger; $59.17 per share ($16.99 Gray + $42.18 Dotdash) is the terminal claim. Classification for this terminal path compares entry price to explicit PV only; no post-acquisition perpetuity is credited and the 2021-07-01..2021-12-01 stub operating cash flow is conservatively omitted.',
   ],
   gatesConsidered: { minimumResolvedSignals, maximumUnresolvedShare, requiredResolvedSignals, requiredAtUnresolvedShare },
   counts: {
@@ -105,6 +111,7 @@ const report = {
     missingRequiredResolvedSignals: Math.max(0, requiredResolvedSignals - resolvedRows.length),
     repairedTransitionRows: rows.reduce((sum, row) => sum + (row.appliedRepairs?.length ?? 0), 0),
     claimPathResolvedRows: rows.reduce((sum, row) => sum + (row.appliedClaimPath ? 1 : 0), 0),
+    terminalClaimResolvedRows: rows.reduce((sum, row) => sum + (row.terminalClaim ? 1 : 0), 0),
   },
   rows,
 }

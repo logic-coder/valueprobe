@@ -37,7 +37,7 @@
 
 **后续登记（2026-12-17）**：已建立 `scripts/research/v4-confirmatory-preregistration-2013-midcap-v4.json`，把 2013 MidCap 400（`decisionAt=2013-01-30`）登记为 V4 的唯一新确认样本，登记时点早于任何 V4 入场值/结果计算。该 cohort 的 V3 与 `v3ContinuationCap2` 入场信号此前已由 continuation 研究使用，但未读取 V4 候选结果；这一点已写入预注册。2015 select-sector 样本继续作为 development，不再充当确认样本。
 
-**后续进展（2026-12-17）**：MidCap 入场公司事实已从 SEC 快照/API 补回，V4 入场值为 13 个正信号；UFS 2021 过渡年已用同一 10-K（accession 0001564590-22-009469）的两个子期间合并修复。又补齐 ENDP 的一比一 New Endo 换股路径（8-K 0001193125-14-077915）和 JNS 的 0.47190 JHG 换股路径（8-K 0001104659-17-036203），后继 2017-2022 现金流按交换比率折算回原入场股。V4 outcome 预演现有 9 个可解析（0 supported、6 overturned、3 continuation-dependent）、4 个未决（DST、XLS、MDP、ASNA），unresolvedShare 0.3077，仍高于预注册的 25% 上限（按 13 个信号需 10 个 resolved，还缺 1 个）；最低 7 个 resolved 已满足。在补齐最后 1 个 claim path 或明确确认样本因数据不足而不成立之前，不应宣称 GO。
+**后续进展（2026-12-17）**：MidCap 入场公司事实已从 SEC 快照/API 补回，V4 入场值为 13 个正信号；UFS、ENDP、JNS 的三条 claim path 之后，又补齐 MDP 的 2021-12-01 现金并购路径（Gray $16.99 + Dotdash $42.18 = $59.17/股，8-K 0001193125-21-345548；terminal claim 只计 explicit PV，不计并购后永续）。V4 outcome 预演现有 10 个可解析（1 supported、6 overturned、3 continuation-dependent）、3 个未决（DST、XLS、ASNA），unresolvedShare 0.2308，首次同时满足最低 7 个 resolved 和 25% 上限。下一阶段是密封 outcome score 的 V3/V4 paired、经济优势、拒绝率、组内回归等全部门禁，之后是独立复核；在此之前仍不应宣称 GO。
 
 ## 明确不再做
 

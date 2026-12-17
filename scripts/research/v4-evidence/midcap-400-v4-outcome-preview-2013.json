@@ -15,15 +15,16 @@
     "entryFacts": "b2b8dc4c7fd48d780baa8a3dd07408cfb36a9a6700bc7a4036da0ace5331e715",
     "sourceRosterRegistration": "c459243e36f0848252add4ad20401eed2c020437a18749b5eac37e3d4458b917",
     "outcomeRepairs": "13230daf78350fec3284c8476ea671f01894648fdce34b1bcb1e45d7f9917607",
-    "outcomeClaimPaths": "0590846546dbdd9bfc625cf9be619849f5533c0c1f91a6f5bdff1b52c35b85d5"
+    "outcomeClaimPaths": "c9791cd2c204d97666851e01f95165741ebad9301d17ed8187c66375c6e76d2f"
   },
   "assumptions": [
     "entryShares uses the latest pre-entry dei EntityCommonStockSharesOutstanding; split and attribution review is not complete",
-    "corporateActionAttribution is treated as resolved for preview; ENDP and JNS have sourced claim paths in this run; the other M&A and successor claim paths remain unresolved",
-    "only the first ten full fiscal periods are used; short-history and acquired issuers without a claim path remain unresolved",
+    "corporateActionAttribution is treated as resolved for preview; ENDP, JNS and MDP have sourced claim paths in this run; the other M&A and successor claim paths remain unresolved",
+    "only the first ten periods after entry are used; MDP combines nine annual periods with a 2021-07-01..2021-12-01 terminal settlement stub; short-history and acquired issuers without a claim path remain unresolved",
     "outcome discount uses policyDiscountRate(1.98) = 10% applied to the 2013 registration rate",
     "UFS 2021 is filled from the same 10-K's two transition sub-periods (Jan-Nov and Dec 2021), summed to the calendar year; source accession 0001564590-22-009469.",
-    "ENDP: 2014-02-28 one-for-one New Endo ordinary share exchange; 2013 old CIK 1100962 plus 2014-2022 successor CIK 1593034 first-filed annual 10-K values. JNS: 2017-05-30 0.47190 JHG exchange ratio; 2013-2016 first-filed JNS continuing-operations OCF and 2017-2022 JHG values adjusted by the ratio to the pre-merger entry-share basis."
+    "ENDP: 2014-02-28 one-for-one New Endo ordinary share exchange; 2013 old CIK 1100962 plus 2014-2022 successor CIK 1593034 first-filed annual 10-K values. JNS: 2017-05-30 0.47190 JHG exchange ratio; 2013-2016 first-filed JNS continuing-operations OCF and 2017-2022 JHG values adjusted by the ratio to the pre-merger entry-share basis.",
+    "MDP: 2021-12-01 sequential cash merger; $59.17 per share ($16.99 Gray + $42.18 Dotdash) is the terminal claim. Classification for this terminal path compares entry price to explicit PV only; no post-acquisition perpetuity is credited and the 2021-07-01..2021-12-01 stub operating cash flow is conservatively omitted."
   ],
   "gatesConsidered": {
     "minimumResolvedSignals": 7,
@@ -33,20 +34,21 @@
   },
   "counts": {
     "positiveSignals": 13,
-    "resolvedPositiveSignals": 9,
-    "unresolvedPositiveSignals": 4,
-    "unresolvedShare": 0.3077,
+    "resolvedPositiveSignals": 10,
+    "unresolvedPositiveSignals": 3,
+    "unresolvedShare": 0.2308,
     "classification": {
-      "supported": 0,
+      "supported": 1,
       "overturned": 6,
       "continuation-dependent": 3,
-      "insufficient-evidence": 4
+      "insufficient-evidence": 3
     },
     "meetsMinimumResolvedSignals": true,
-    "meetsMaximumUnresolvedShare": false,
-    "missingRequiredResolvedSignals": 1,
+    "meetsMaximumUnresolvedShare": true,
+    "missingRequiredResolvedSignals": 0,
     "repairedTransitionRows": 1,
-    "claimPathResolvedRows": 2
+    "claimPathResolvedRows": 3,
+    "terminalClaimResolvedRows": 1
   },
   "rows": [
     {
@@ -65,7 +67,8 @@
         1
       ],
       "appliedRepairs": [],
-      "appliedClaimPath": null
+      "appliedClaimPath": null,
+      "terminalClaim": false
     },
     {
       "ticker": "UFS",
@@ -85,7 +88,8 @@
       "appliedRepairs": [
         "2021-12-31"
       ],
-      "appliedClaimPath": null
+      "appliedClaimPath": null,
+      "terminalClaim": false
     },
     {
       "ticker": "DST",
@@ -103,7 +107,8 @@
         1
       ],
       "appliedRepairs": [],
-      "appliedClaimPath": null
+      "appliedClaimPath": null,
+      "terminalClaim": false
     },
     {
       "ticker": "ENDP",
@@ -117,7 +122,8 @@
       "ownershipFilings": 0,
       "continuousSourceHorizons": [],
       "appliedRepairs": [],
-      "appliedClaimPath": "merger-one-for-one-share-exchange"
+      "appliedClaimPath": "merger-one-for-one-share-exchange",
+      "terminalClaim": false
     },
     {
       "ticker": "XLS",
@@ -133,7 +139,8 @@
       "ownershipFilings": 2,
       "continuousSourceHorizons": [],
       "appliedRepairs": [],
-      "appliedClaimPath": null
+      "appliedClaimPath": null,
+      "terminalClaim": false
     },
     {
       "ticker": "FICO",
@@ -152,7 +159,8 @@
         10
       ],
       "appliedRepairs": [],
-      "appliedClaimPath": null
+      "appliedClaimPath": null,
+      "terminalClaim": false
     },
     {
       "ticker": "JNS",
@@ -166,7 +174,8 @@
       "ownershipFilings": 4,
       "continuousSourceHorizons": [],
       "appliedRepairs": [],
-      "appliedClaimPath": "merger-stock-exchange"
+      "appliedClaimPath": "merger-stock-exchange",
+      "terminalClaim": false
     },
     {
       "ticker": "KBR",
@@ -185,19 +194,18 @@
         10
       ],
       "appliedRepairs": [],
-      "appliedClaimPath": null
+      "appliedClaimPath": null,
+      "terminalClaim": false
     },
     {
       "ticker": "MDP",
       "cik": 65011,
       "price": 36.29,
       "entryShares": 44366750,
-      "outcomeYears": 6,
-      "status": "unresolved",
-      "reasons": [
-        "V4_RESEARCH_INPUT_MISSING"
-      ],
-      "classification": "insufficient-evidence",
+      "outcomeYears": 10,
+      "status": "resolved",
+      "reasons": [],
+      "classification": "supported",
       "ownershipFilings": 6,
       "continuousSourceHorizons": [
         1,
@@ -205,7 +213,8 @@
         5
       ],
       "appliedRepairs": [],
-      "appliedClaimPath": null
+      "appliedClaimPath": "sequential-merger-cash-consideration",
+      "terminalClaim": true
     },
     {
       "ticker": "OSK",
@@ -224,7 +233,8 @@
         10
       ],
       "appliedRepairs": [],
-      "appliedClaimPath": null
+      "appliedClaimPath": null,
+      "terminalClaim": false
     },
     {
       "ticker": "SON",
@@ -243,7 +253,8 @@
         10
       ],
       "appliedRepairs": [],
-      "appliedClaimPath": null
+      "appliedClaimPath": null,
+      "terminalClaim": false
     },
     {
       "ticker": "STRA",
@@ -262,7 +273,8 @@
         10
       ],
       "appliedRepairs": [],
-      "appliedClaimPath": null
+      "appliedClaimPath": null,
+      "terminalClaim": false
     },
     {
       "ticker": "UVV",
@@ -281,7 +293,8 @@
         10
       ],
       "appliedRepairs": [],
-      "appliedClaimPath": null
+      "appliedClaimPath": null,
+      "terminalClaim": false
     }
   ]
 }

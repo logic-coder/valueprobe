@@ -3,7 +3,7 @@
   "role": "midcap-400-outcome-claim-paths",
   "decisionAt": "2013-01-30",
   "status": "diagnostic-preview-claim-path-evidence",
-  "note": "Diagnostic-preview claim paths for the 2013 MidCap confirmatory arm. ENDP: one old Endo share converted into one New Endo ordinary share on 2014-02-28. JNS: each Janus share converted into 0.47190 Janus Henderson ordinary share on 2017-05-30. Observations use first-filed 10-K annual values; JNS successor values are adjusted by the exchange ratio to the pre-merger entry-share basis.",
+  "note": "Diagnostic-preview claim paths for the 2013 MidCap confirmatory arm. ENDP: 1-for-1 New Endo share exchange 2014-02-28. JNS: 0.47190 JHG exchange ratio 2017-05-30; successor 2017-2022 values scaled to pre-merger entry-share basis. MDP: 2021-12-01 two-step cash acquisition; $59.17 per-share settlement enters the explicit PV, with no post-acquisition continuation. All annual values are first-filed 10-K.",
   "claimPaths": [
     {
       "ticker": "ENDP",
@@ -296,6 +296,138 @@
           "sourceIssuer": "janus-henderson-group-plc",
           "tagOcf": "NetCashProvidedByUsedInOperatingActivities",
           "tagCapex": "PaymentsToAcquirePropertyPlantAndEquipment"
+        }
+      ]
+    },
+    {
+      "ticker": "MDP",
+      "entryCik": 65011,
+      "kind": "sequential-merger-cash-consideration",
+      "terminalClaim": true,
+      "attributionStatus": "resolved",
+      "effectiveAt": "2021-12-01",
+      "entryShareToSuccessorOrdinaryShare": 0,
+      "consideration": {
+        "dotdashCashUSDPerShare": 42.18,
+        "grayCashUSDPerShare": 16.99,
+        "totalCashUSDPerShare": 59.17,
+        "structure": "one-to-one spin-off of Meredith Holdings immediately followed by Gray cash merger ($16.99/share) and Dotdash cash merger of Meredith Holdings ($42.18/share); no continuing successor security"
+      },
+      "evidence": {
+        "accession": "0001193125-21-345548",
+        "filed": "2021-12-01",
+        "url": "https://www.sec.gov/Archives/edgar/data/65011/000119312521345548/d234670d8k.htm",
+        "quotes": [
+          "each share ... of Meredith Stock ... was automatically converted into the right to receive $16.99 in cash",
+          "each share ... of Meredith Holdings Stock ... was automatically converted into the right to receive $42.18 in cash"
+        ]
+      },
+      "terminalClaimPolicy": "The nine first-filed annual 10-K periods 2013-2021 are followed by a 2021-07-01..2021-12-01 terminal observation whose only cash is the $59.17 per-share acquisition settlement. The explicit PV is the discounted sum of the annual FCFs plus the terminal settlement; no post-acquisition continuation is credited (so classification uses explicit PV, not totalOperatingValue). The stub operating cash flow after 2021-06-30 is not included (conservative).",
+      "sourceSha256": {
+        "companyFacts": "da013fd474e24c1d2a079b774c9490b4d07884954677b8531d3912570e96be2b"
+      },
+      "observations": [
+        {
+          "periodStart": "2012-07-01",
+          "periodEnd": "2013-06-30",
+          "availableAt": "2013-08-21",
+          "accession": "0000065011-13-000104",
+          "source": "https://www.sec.gov/Archives/edgar/data/65011/000006501113000104/fy13q4june10k.htm",
+          "ocfUSD": 189087000,
+          "capexUSD": 25969000,
+          "sourceIssuer": "meredith-corporation"
+        },
+        {
+          "periodStart": "2013-07-01",
+          "periodEnd": "2014-06-30",
+          "availableAt": "2014-08-27",
+          "accession": "0000065011-14-000108",
+          "source": "https://www.sec.gov/Archives/edgar/data/65011/000006501114000108/fy14q4june10k.htm",
+          "ocfUSD": 178090000,
+          "capexUSD": 24822000,
+          "sourceIssuer": "meredith-corporation"
+        },
+        {
+          "periodStart": "2014-07-01",
+          "periodEnd": "2015-06-30",
+          "availableAt": "2015-08-26",
+          "accession": "0000065011-15-000096",
+          "source": "https://www.sec.gov/Archives/edgar/data/65011/000006501115000096/fy15q4june10k.htm",
+          "ocfUSD": 192347000,
+          "capexUSD": 33245000,
+          "sourceIssuer": "meredith-corporation"
+        },
+        {
+          "periodStart": "2015-07-01",
+          "periodEnd": "2016-06-30",
+          "availableAt": "2016-08-26",
+          "accession": "0000065011-16-000334",
+          "source": "https://www.sec.gov/Archives/edgar/data/65011/000006501116000334/fy16q4june10k.htm",
+          "ocfUSD": 226597000,
+          "capexUSD": 25035000,
+          "sourceIssuer": "meredith-corporation"
+        },
+        {
+          "periodStart": "2016-07-01",
+          "periodEnd": "2017-06-30",
+          "availableAt": "2017-08-29",
+          "accession": "0000065011-17-000118",
+          "source": "https://www.sec.gov/Archives/edgar/data/65011/000006501117000118/fy17q4june10-k.htm",
+          "ocfUSD": 219346000,
+          "capexUSD": 34785000,
+          "sourceIssuer": "meredith-corporation"
+        },
+        {
+          "periodStart": "2017-07-01",
+          "periodEnd": "2018-06-30",
+          "availableAt": "2018-09-04",
+          "accession": "0000065011-18-000107",
+          "source": "https://www.sec.gov/Archives/edgar/data/65011/000006501118000107/fy18q4june10-k.htm",
+          "ocfUSD": 151400000,
+          "capexUSD": 53200000,
+          "sourceIssuer": "meredith-corporation"
+        },
+        {
+          "periodStart": "2018-07-01",
+          "periodEnd": "2019-06-30",
+          "availableAt": "2019-09-13",
+          "accession": "0000065011-19-000085",
+          "source": "https://www.sec.gov/Archives/edgar/data/65011/000006501119000085/fy19q4june10-k.htm",
+          "ocfUSD": 245300000,
+          "capexUSD": 46400000,
+          "sourceIssuer": "meredith-corporation"
+        },
+        {
+          "periodStart": "2019-07-01",
+          "periodEnd": "2020-06-30",
+          "availableAt": "2020-08-27",
+          "accession": "0000065011-20-000104",
+          "source": "https://www.sec.gov/Archives/edgar/data/65011/000006501120000104/fy20q4june10-k.htm",
+          "ocfUSD": 306600000,
+          "capexUSD": 55400000,
+          "sourceIssuer": "meredith-corporation"
+        },
+        {
+          "periodStart": "2020-07-01",
+          "periodEnd": "2021-06-30",
+          "availableAt": "2021-09-10",
+          "accession": "0000065011-21-000079",
+          "source": "https://www.sec.gov/Archives/edgar/data/65011/000006501121000079/mdp-20210630.htm",
+          "ocfUSD": 398600000,
+          "capexUSD": 35200000,
+          "sourceIssuer": "meredith-corporation"
+        },
+        {
+          "periodStart": "2021-07-01",
+          "periodEnd": "2021-12-01",
+          "availableAt": "2021-12-01",
+          "accession": "0001193125-21-345548",
+          "source": "https://www.sec.gov/Archives/edgar/data/65011/000119312521345548/d234670d8k.htm",
+          "ocfUSD": 2625180598,
+          "capexUSD": 0,
+          "sourceIssuer": "meredith-cash-acquisition",
+          "terminal": true,
+          "settlementUSDPerShare": 59.17
         }
       ]
     }
