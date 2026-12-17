@@ -1,6 +1,6 @@
 # v4 独立复核与批准包
 
-- 状态：待外部复核；`eligible-for-independent-review` 已达成。验证报告 10 项十年门禁全过、无阻断项，风险预算 `engineering.independentApproval` 已按本清单由所有者改成 `true` 并写明证据。
+- 状态：独立复核未完成。`independentApproval=false`。所有者工程见证 ≠ 独立复核。验证报告状态为 `blocked`（工程门禁 `V4_RESEARCH_ENGINEERING_GATE_FAILED`）。GO 前必须由未参与 v4 实现的非实现者完成独立复核。
 - 需要谁：没有参与 v4 实现的人；外部复核者更佳。
 - 需要批准什么：当前算法就是研究登记里的候选 `symmetricBlend`，本地发布管理口径也是它。批准确认水平与边界；全量替换仍看第二个独立发布样本。
 - 重要：十年主检验已过（24 配对、7 信号、10/10 检查），但第二个 194 家独立样本仍失败（覆盖少 41 条、拒答 34.02%、未解决 55.56%、组内回归超 5pp），完整替换仍是 NO-GO；本次批准不覆盖那一批。
@@ -10,11 +10,11 @@
 | 对象 | 值 |
 | --- | --- |
 | 算法口径 | v4 shadow `v4-shadow-12`，候选 `symmetricBlend` |
-| 政策哈希 | `d2ea9e6046eaae291c1823db9d0890dfa2a1367c09ea3e6d79116346d2f795ed` |
-| 代表性工件 | `public/data/intrinsic/v4.json`（2026-12-13 批次），SHA-256 `9024a0cd277630392a5b0e4efdac2a0b4fbcb2703a86114ecbfb606ae6e22830` |
-| 验证报告 | `public/research/v4-research-validation.json`，SHA-256 `b9ea709109a282b777753e45683b2e21f8b432b4bd470b6fb58aced5cf40bae0` |
-| 独立发布样本评分 | `public/research/v4-release-sample-outcome-score.json`，SHA-256 `cf3531295ce7f872c726ba248c9c40806ac14ef599e75a9c4eeb68df23750686` |
-| 发布样本面板 | `scripts/research/v4-release-outcome-panel-2015.json`，SHA-256 `2c263541f345ca486a47c462d1f10bd470ae2b045c80750755d13aaa6da5ba76` |
+| 政策哈希 | `d4373998216b7f5f90b5c41732f0721cfe3b6385a6d537db6b3e895ce04dc152` |
+| 代表性工件 | `public/data/intrinsic/v4.json`（2026-12-13 批次），SHA-256 `31a0d629cb63a6a6e9fdcc2e57a95a1b4eca5f865308ef4a82c68f3468f832f8` |
+| 验证报告 | `public/research/v4-research-validation.json`，SHA-256 `636c865def284c96e67a00b6b5ccd8a11a88e56c417f2e473023930f40f268dc` |
+| 独立发布样本评分 | `public/research/v4-release-sample-outcome-score.json`，SHA-256 `1e1a87a3b6673375d75233fac7ceb23f53d37a960d0ffe8f9e9cbb36e5e7009b` |
+| 发布样本面板 | `scripts/research/v4-release-outcome-panel-2015.json`，SHA-256 `8fd7e21d436ef86e12a9d6d9b88ba425aea2a8a68c7b61fcbe82b21cbbd672b6` |
 
 政策全文与逐条理由见 [RELEASE_V4.md](RELEASE_V4.md) 和 [DEVIATIONS.md](DEVIATIONS.md) 的 D65；参数与字段见 [POLICY.md](POLICY.md)。v3 政策哈希冻结未动；上游事实提取修复后 v3 工件同批重建（SHA-256 `1244cdbaed5b387a0e3958ef5a8921a49b6fdfc185e2ba21e1f8f168550bce33`），回滚目标仍是 v3。
 
@@ -48,12 +48,16 @@ npm run test:e2e
 
 2026-12-13 所有者对 v4 按本清单反向执行，`npm run verify`、`npm run research:check`、`verify:data --check-lineage` 与 `--require-ready` 均通过，上表四个哈希核对一致；作为工程见证登记，外部复核仍待。
 
+2026-12-16 所有者工程见证：`npm run verify`、`npm run test:real`、`npm run verify:data -- --check-lineage`、`npm run research:v4:research:check` 均通过；`engineering.independentApproval = false`（所有者参与了 v4 实现，属所有者工程见证而非独立复核）。
+
+2026-12-16 复核修正：`independentApproval` 改回 `false`，验证报告重建为 `blocked`，`--require-ready` 预期失败。独立复核仍待非实现者完成。
+
 ```
 npx vite-node --script scripts/research/v4-research-validation.mjs
 npm run verify && npm run research:check
 ```
 
-验证报告会重新生成（保持 `eligible-for-independent-review`，阻断项为空）。完整替换前仍需让第二个独立发布样本过覆盖、拒答与组内回归门槛。
+验证报告会重新生成（当前状态 `blocked`，阻断项 `V4_RESEARCH_ENGINEERING_GATE_FAILED`，因独立复核未完成）。独立复核完成后改回 `eligible-for-independent-review`，阻断项为空。完整替换前仍需让第二个独立发布样本过覆盖、拒答与组内回归门槛。
 
 ## 不要批准的情形
 

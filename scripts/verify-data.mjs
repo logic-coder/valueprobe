@@ -3,8 +3,8 @@
 //   npm run verify:data
 import { createHash } from 'node:crypto'
 import { execFileSync } from 'node:child_process'
-import { readFileSync } from 'node:fs'
-import { resolve } from 'node:path'
+import { readFileSync, readdirSync } from 'node:fs'
+import { resolve, join, extname } from 'node:path'
 import { POLICY_V1, POLICY_V4_HASH, publishedValue } from '../src/lib/policy.js'
 import { isKnownReason, isKnownWarning } from '../src/lib/reasons.js'
 import { toStock } from '../src/lib/stockRecord.js'
@@ -20,6 +20,31 @@ const ok = (name, detail = '') => console.log('ok   ' + name + (detail ? ' — '
 const fail = (name, detail = '') => { console.log('FAIL ' + name + (detail ? ' — ' + detail : '')); failures.push(name) }
 const warn = (name, detail = '') => { console.log('warn ' + name + (detail ? ' — ' + detail : '')); warnings.push(name) }
 const readJson = (path) => JSON.parse(readFileSync(resolve(root, path), 'utf8'))
+
+// UTF-8 strict validation: all text files under src/, scripts/, tests/, docs/
+// must be valid UTF-8. Catches encoding corruption (e.g. truncated em dash).
+{
+  const TEXT_DIRS = ['src', 'scripts', 'tests', 'docs']
+  const TEXT_EXTS = new Set(['.js', '.mjs', '.vue', '.json', '.md', '.css', '.html', '.ts', '.cjs', '.yaml', '.yml'])
+  const utf8Errors = []
+  const walkUtf8 = (dir) => {
+    let entries
+    try { entries = readdirSync(dir, { withFileTypes: true }) } catch { return }
+    for (const entry of entries) {
+      const full = join(dir, entry.name)
+      if (entry.isDirectory()) {
+        if (entry.name === 'node_modules' || entry.name === 'dist' || entry.name.startsWith('.')) continue
+        walkUtf8(full)
+      } else if (entry.isFile() && TEXT_EXTS.has(extname(entry.name))) {
+        const buf = readFileSync(full)
+        const decoder = new TextDecoder('utf-8', { fatal: true })
+        try { decoder.decode(buf) } catch (e) { utf8Errors.push(full + ': ' + e.message) }
+      }
+    }
+  }
+  for (const d of TEXT_DIRS) walkUtf8(join(root, d))
+  utf8Errors.length ? fail('UTF-8 validation', utf8Errors.length + ' file(s) with invalid bytes') : ok('UTF-8 validation', 'all text files valid')
+}
 
 const hash = policyHash()
 if (hash === POLICY_V4_HASH) ok('policy hash pinned', hash.slice(0, 12) + '…')

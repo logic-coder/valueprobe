@@ -1,0 +1,171 @@
+{
+  "schemaVersion": 1,
+  "role": "diagnostic-sample-freeze",
+  "frozenAt": "2026-12-16T00:00:00Z",
+  "frozenBy": "v4-freeze-2026-12-16 tag at 65eeaed; this document committed with tag v4-diagnostic-freeze-2026-12-16-r2",
+  "description": "当前 2015 发布样本标记为诊断样本。评分和哈希已冻结，不得用已看到的结果反推规则、删样本或调阈值。",
+  "goDefinition": "公众点估计在证据充分样本上可靠、可复现、可比覆盖不劣于 v3；拒绝和情景值是数据不足时的正确行为。",
+  "hashes": {
+    "panel": { "file": "scripts/research/v4-release-outcome-panel-2015.json", "sha256": "8fd7e21d436ef86e12a9d6d9b88ba425aea2a8a68c7b61fcbe82b21cbbd672b6" },
+    "score": { "file": "public/research/v4-release-sample-outcome-score.json", "sha256": "1e1a87a3b6673375d75233fac7ceb23f53d37a960d0ffe8f9e9cbb36e5e7009b" },
+    "sample": { "file": "scripts/research/v4-evidence/spdr-russell-1000-release-sample-2015.json", "sha256": "3f5e592bdb4901a16e0f6db9213f2b49166b658636c57b1dc9f9a50dcaf5bace" },
+    "close": { "file": "scripts/research/v4-evidence/spdr-russell-1000-close-leads-2015.json", "sha256": "7fc217400ad44bb9b37e9ecd7fba81352bfbaf667c8cc898ff70cf491540a0d0" },
+    "covers": { "file": "scripts/research/v4-evidence/spdr-russell-1000-entry-covers-2015.json", "sha256": "8bf5ec2b4800b2b89dc069fc45b7f6824408981cdd9498c768a6708bc7c47589" },
+    "rate": { "file": "scripts/research/v4-evidence/spdr-russell-1000-entry-rate-2015.json", "sha256": "1300b9020ddb02b1323bb5c382722fda1ce069860a0e58d7615308cfd62c7fd3" }
+  },
+  "outcomeFactsShards": [
+    {
+      "file": "scripts/research/v4-evidence/spdr-russell-1000-outcome-facts-2025-a.json.gz",
+      "sha256": "d272b75bdac46a7bd6638a9fa84822eda591ad42824c040f27aa5a790da5999f"
+    },
+    {
+      "file": "scripts/research/v4-evidence/spdr-russell-1000-outcome-facts-2025-b.json.gz",
+      "sha256": "9ff118977e6cf35d4c6f145ceeb3844ca6c28b9fe089ceff6c667fe344c4a5b5"
+    },
+    {
+      "file": "scripts/research/v4-evidence/spdr-russell-1000-outcome-facts-2025-c.json.gz",
+      "sha256": "9caccf99d99c5f4caf1db3cf6ee7c584119e9d11ad98ae87d0acb03f2c8dbfce"
+    },
+    {
+      "file": "scripts/research/v4-evidence/spdr-russell-1000-outcome-facts-2025-d.json.gz",
+      "sha256": "0ed8202c2f1b7e796516e05e4feb0ce65dd7439a11258c3d5a8404c1c93878f6"
+    }
+  ],
+  "panelSummary": {
+    "members": 211,
+    "withFacts": 194,
+    "priced": 154,
+    "eligible": 50,
+    "refused": 144,
+    "reasons": {
+      "V4_RESEARCH_CASH_LINEAGE_MISSING": 27,
+      "V4_RESEARCH_ENTRY_SHARES_MISSING": 2,
+      "V4_RESEARCH_INPUT_MISSING": 78,
+      "V4_RESEARCH_OUTCOME_INCOMPLETE": 78,
+      "V4_RESEARCH_SHARE_BASIS_CHANGED": 43
+    },
+    "sectors": {
+      "Construction": 2,
+      "Financials": 47,
+      "Manufacturing": 58,
+      "Mining": 11,
+      "Retail": 15,
+      "Services": 41,
+      "Unclassified": 1,
+      "Utilities": 9,
+      "Wholesale": 10
+    }
+  },
+  "scoreSummary": {
+    "passed": false,
+    "checks": [
+      {
+        "gate": "minimumResolvedSignals",
+        "passed": true,
+        "observed": 8
+      },
+      {
+        "gate": "maximumUnresolvedShare",
+        "passed": false,
+        "observed": 0.5556,
+        "maximum": 0.25
+      },
+      {
+        "gate": "economicMargin",
+        "passed": true,
+        "observed": 0.0625,
+        "minimum": 0.02
+      },
+      {
+        "gate": "maximumRefusalRate",
+        "passed": false,
+        "observed": 0.3402,
+        "maximum": 0.25
+      },
+      {
+        "gate": "coverageNonInferiority",
+        "passed": true,
+        "observed": 0,
+        "minimum": -0.05
+      },
+      {
+        "gate": "maximumMissedOpportunityRegression",
+        "passed": true,
+        "observed": 0.0021000000000000046,
+        "maximum": 0.05
+      },
+      {
+        "gate": "minimumPaired",
+        "passed": true,
+        "observed": 29,
+        "minimum": 20
+      },
+      {
+        "gate": "pairedNull",
+        "passed": true,
+        "observed": 0
+      },
+      {
+        "gate": "maximumSubgroupOverturnRegression",
+        "passed": false,
+        "maximum": 0.05
+      },
+      {
+        "gate": "comparisonCoverageNonInferiority",
+        "passed": false,
+        "observed": -41,
+        "minimum": -6
+      }
+    ]
+  },
+  "metrics": {
+    "v3": {
+      "outputCount": 128,
+      "comparisonCount": 105,
+      "signalCount": 38,
+      "resolvedSignals": 16,
+      "unresolvedShare": 0.5789,
+      "refusalRate": 0.3402,
+      "primaryRate": 0.6875
+    },
+    "symmetricBlend": {
+      "outputCount": 128,
+      "comparisonCount": 64,
+      "signalCount": 18,
+      "resolvedSignals": 8,
+      "unresolvedShare": 0.5556,
+      "refusalRate": 0.3402,
+      "primaryRate": 0.625
+    }
+  },
+  "unresolvedSignalDetails": {
+    "count": 10,
+    "allQuoteComparable": true,
+    "cause": "outcome.status=unresolved (reasons: V4_RESEARCH_INPUT_MISSING, V4_RESEARCH_DATA_LINEAGE_MISSING)",
+    "tickers": ["GWR", "AFSI", "GPK", "CFX", "WRK", "ATVI", "TTC", "CFG", "HCA", "GPOR"]
+  },
+  "eligibleOutcomeUnresolved": {
+    "count": 8,
+    "note": "无正信号，不影响 unresolvedShare。直接原因是缺入场报价/入场日（price 全部为 null，导致 entryAt 缺失、outcomeYears=0），应优先补报价证据",
+    "tickers": ["ILMN", "LULU", "CDW", "COMM", "FI", "ARMK", "HLT", "IACI"]
+  },
+  "threePopulations": {
+    "refused_144": { "definition": "面板资格拒绝 (status=refused)", "in_66": 63, "in_41": 32 },
+    "refused_66": { "definition": "V4 估值输出被拒 (outputStatus=refused)", "in_144": 63, "eligible_not_in_144": ["FTNT", "BC", "HSY"] },
+    "comparison_loss_41": { "definition": "V3 comparable 但 V4 不可比", "in_144": 32, "eligible_not_in_144": ["SCCO", "KMX", "MOS", "TFSL", "BK", "ACHC", "GT", "AWI", "ODFL"] }
+  },
+  "failedGates": [
+    "maximumUnresolvedShare",
+    "maximumRefusalRate",
+    "maximumSubgroupOverturnRegression",
+    "comparisonCoverageNonInferiority"
+  ],
+  "prohibitedActions": [
+    "为过门禁降低阈值",
+    "把 scenario 改成 comparable",
+    "把 unresolved 改成 resolved",
+    "放宽拒绝规则强行出值",
+    "用已评分样本继续调参",
+    "用所有者自验替代独立复核"
+  ]
+}

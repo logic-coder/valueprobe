@@ -1,6 +1,6 @@
 // ValueProbe public policy v3: the single place that decides which inputs the
 // published intrinsic value uses, and which caveats travel with it. Pure
-// functions only — the browser, the tests and scripts/policy-values.mjs all call
+// functions only -- the browser, the tests and scripts/policy-values.mjs all call
 // this module, so the committed artifact and the screen cannot drift apart.
 //
 // Editing POLICY_V1 or the policy functions changes every published number. Bump POLICY_VERSION and
@@ -154,8 +154,10 @@ export const POLICY_V4 = deepFreeze({
 // sha256(JSON.stringify(POLICY_V4) + algorithmModuleHash); pinned by tests and
 // verify-data. The hash covers both the policy object and the production
 // algorithm module source files (valuationV4.js, dcf.js, stockRecord.js,
-// riskFree.js) so a code change cannot ship without a hash update.
-export const POLICY_V4_HASH = 'd2ea9e6046eaae291c1823db9d0890dfa2a1367c09ea3e6d79116346d2f795ed'
+// riskFree.js, policy.js) so a code change cannot ship without a hash update.
+// The constant lives in policy-constants.js to avoid a self-referential cycle
+// (policy.js is itself in the hash module list).
+export { POLICY_V4_HASH } from './policy-constants.js'
 
 const num = (value) => {
   if (value === null || value === undefined || value === '') return null

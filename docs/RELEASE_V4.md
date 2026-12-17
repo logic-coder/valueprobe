@@ -4,14 +4,14 @@
 
 2026-12-13，所有者批准第二次单提交例外，用于全量报价刷新后的同一口径重新上线；核验条件不变，报价日从 2026-11-25 推进到 2026-12-11。
 
-同日稍后提交的研究覆盖修复通过全部十年门禁，验证报告转为 `eligible-for-independent-review`，独立批准登记为 `true`；从该提交起上传前的 `--require-ready` 核验可以走普通分支，不再依赖例外变量。完整替换仍为 NO-GO：独立发布样本批次的比较覆盖、拒答率、未解决比例和组内回归仍未过。
+同日稍后提交的研究覆盖修复通过全部十年门禁，验证报告原转为 `eligible-for-independent-review`；复核修正后 `independentApproval` 改回 `false`（所有者工程见证 ≠ 独立复核），验证报告转为 `blocked`。完整替换仍为 NO-GO：独立复核未完成，且独立发布样本批次的比较覆盖、拒答率、未解决比例和组内回归仍未过。
 
 v4 沿用 v3 的冻结对照，对非金融路径先按留存率扣减，再与财报现金对称混合，并给出分级。公开发布的新基数规则通过了协议十年门禁，但第二个独立样本批次仍显示覆盖短板，见后文。
 
 ## 本批发布例外
 
 - 上一批（2026-12-13 报价刷新 `805092560ee3…`）走的是所有者批准的第二次单提交例外（1119 条报价全部重取，失败 0）。本批不再设例外变量，上传前的 `--require-ready` 按普通分支断言十年门禁、验证状态、政策哈希和独立批准，另照常通过单测、冻结回放、数据血缘、生产构建与浏览器检查。
-- 研究协议登记的是 `symmetricBlend`，实际计算也改为对称混合（现金可下调基数）。原始报告曾保留 `blocked`，独立批准字段曾保留 `false`。本轮把验证接上生产 `publishedValue()` 路径，并修好上游事实提取与口径后，报告转为 `eligible-for-independent-review`，风险预算的独立批准登记为 `true`，证据在同文件 `engineeringEvidence.independentApproval`。
+- 研究协议登记的是 `symmetricBlend`，实际计算也改为对称混合（现金可下调基数）。本轮复核修正后，`independentApproval=false`（所有者工程见证 ≠ 独立复核），验证报告为 `blocked`，`--require-ready` 预期失败。
 - 实际候选的回顾性诊断中，v3 可比 33/36，v4 可比 28/36，按协议最多允许丢 5 条；判正信号 7 条（门槛 7），可用配对 24 条（门槛 20），十项门禁全过。`--current-inputs` 变体仍有一项 `pairedNull` 未过（−9.52pp），保留为诊断。 [候选诊断](../scripts/research/v4-evidence/published-candidate-replay-2016.json)
 
 ## 相对于 v3 的改动
@@ -37,7 +37,7 @@ v4 沿用 v3 的冻结对照，对非金融路径先按留存率扣减，再与�
 
 实际发布候选的诊断分别复核入场时已知股份和后来公布的现金流。经营现金和资本开支须出自同一申报及同一期间。PayPal 和 Teradata 有足够的结果证据；西部数据在窗口内分拆闪迪，原股东取得的股份在补齐归属前按未解决处理。资本开支标签、股数回退和 1–2 月周年结的财年归属修好后，36 行只剩 AVGO 因合并后主体缺少早年申报而拒绝；28 行有可判定结果，现有比价资格最多支持 28 组配对和 9 个信号；实际按点估计资格通过 24 组配对、7 条可判定信号，两项门槛都是 20 和 7。 [PayPal 2015 年报](https://www.sec.gov/Archives/edgar/data/1633917/000163391716000113/pypl201510-k.htm) · [西部数据分拆公告](https://www.sec.gov/Archives/edgar/data/106040/000119312525033383/d847507d8k.htm)
 
-这个面板已经用于此前研究，本次回放用于定位覆盖和输入问题。GitHub Pages 部署在上传前核对实际候选、政策哈希、十年结果与独立批准，现在普通分支也会执行这套断言。协议十年门禁通过，但独立发布样本批次仍失败，完整替换的发布判断仍为 **NO-GO**。
+这个面板已经用于此前研究，本次回放用于定位覆盖和输入问题。GitHub Pages 部署在上传前核对实际候选、政策哈希、十年结果与独立批准，但 `independentApproval=false`（独立复核未完成），普通分支的 `--require-ready` 预期失败；所有者可通过精确 SHA 例外通道部署指定提交。协议十年门禁通过，但独立发布样本批次仍失败，完整替换的发布判断仍为 **NO-GO**。
 
 新增的 Russell 1000 核验保留了 1,031 条原始证券记录。按既往研究名册、原 CIK 和有证据的公司行动，644 条对应已研究或关联发行人。213 条有唯一历史 CIK，并在两个申报日找到相同历史代码和匹配的普通股类别。其余 174 条保留原因。此阶段仅锁定同期身份线索，交易所、入场日的证券连续性和收盘价需要进一步核对，未开启这批公司的事后结果。 [SEC Form 3/4/5 公开数据](https://www.sec.gov/data-research/sec-markets-data/insider-transactions-data-sets) · [身份核验工件](../scripts/research/v4-evidence/spdr-russell-1000-identity-leads-2015.json)
 
@@ -94,7 +94,7 @@ v4 沿用 v3 的冻结对照，对非金融路径先按留存率扣减，再与�
 
 ## 验证状态
 
-`public/research/v4-research-validation.json` 的状态为 `eligible-for-independent-review`，阻断项清空，十年检验 10 项全过；独立批准按 [APPROVAL_V4.md](APPROVAL_V4.md) 的清单登记在风险预算 `engineeringEvidence.independentApproval`。数据审计（0 issue）与本地回滚演练已记录。Pages 上传前还会核对研究对象与实际发布算法，两者现在都是 `symmetricBlend`。独立发布样本批次仍失败，所以整批还不是 GO。
+`public/research/v4-research-validation.json` 的状态为 `blocked`，阻断项 `V4_RESEARCH_ENGINEERING_GATE_FAILED`（因 `independentApproval=false`）；十年检验 10 项全过。独立复核未完成：所有者工程见证 ≠ 独立复核。Pages 上传前的 `--require-ready` 预期失败；所有者可通过精确 SHA 例外通道部署指定提交。独立发布样本批次仍失败，所以整批还不是 GO。
 
 一年期封存留出有 20 组配对。`symmetricBlend` 的 SMAPE 为 0.4096，v3 为 0.536，改善 12.64 个百分点，聚类 bootstrap 下界为 +0.0403。这项结果用于研究一年期现金预测。
 

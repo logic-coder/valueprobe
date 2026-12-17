@@ -1,0 +1,339 @@
+# v4 公众完整替换 GO 路线图
+
+> 诊断样本冻结于 `v4-freeze-2026-12-16`（commit `65eeaed`）；本修正轮次打 `v4-diagnostic-freeze-2026-12-16-r2` tag。
+> 本文档冻结于 2026-12-16，是后续实施的预注册方案。
+> **公众完整替换仍为 NO-GO。** 下文“6 条命令跑通”不等于 GO。
+
+## 一、现状
+
+### 1.1 四项未过门禁
+
+| 门禁 | 观测值 | 门槛 | 根因 |
+|---|---|---|---|
+| `maximumRefusalRate` | 0.3402 | ≤0.25 | v3 同为 0.3402（同一组 66/194）；样本资格与入场证据问题，非 v4 独有。但 66 中 3 家（FTNT、BC、HSY）是 eligible，非"资格拒绝" |
+| `maximumUnresolvedShare` | 0.5556 | ≤0.25 | 10 个正信号 `quoteComparable=true`，未决来自 `outcome.status=unresolved`（outcome reasons: `V4_RESEARCH_INPUT_MISSING`、`V4_RESEARCH_DATA_LINEAGE_MISSING`）；v3 为 0.5789（22/38），两者都远高于 0.25 |
+| `comparisonCoverageNonInferiority` | −41 | ≥−6 | 41 家全是 V4 `outputStatus=ok` 但 `pointEstimateAllowed=false`，被 `scenario`/`non-comparable` 降级 |
+| `maximumSubgroupOverturnRegression` | — | ≤0.05 | 9 个行业中 6 个低于 `minimumSubgroupSize=2`；仅 Financials（2 信号，−0.333）达到最小样本但回归超限；Manufacturing（1 信号，−0.8）未达最小样本且回归超限；LOSO 剔除 Financials +0.0641、剔除 Manufacturing +0.0779 也超限 |
+
+### 1.2 三个不同总体
+
+**144**、**66** 和 **41** 是三个不同的总体，不得混用：
+
+| 总体 | 定义 | 与其他总体的关系 |
+|---|---|---|
+| **144** | 面板资格拒绝（`status=refused`），因 5 个 `V4_RESEARCH_*` 原因码 | 其中 63 家在 66 内，81 家有 V4 估值输出 |
+| **66** | V4 估值输出被拒（`outputStatus=refused`），V3 与 V4 是同一组 | 63/66 在 144 内；3 家（FTNT、BC、HSY）是 eligible，不在 144 |
+| **41** | 比较覆盖损失（V3 comparable 但 V4 不可比），全部 V4 `outputStatus=ok` | 32/41 在 144 内；9 家（SCCO、KMX、MOS、TFSL、BK、ACHC、GT、AWI、ODFL）是 eligible，不在 144 |
+
+阶段 2 若只按 144 家逐条核实，会漏掉 9 家比较覆盖损失。**需要将 144 账本与 41 家清单做并集（153 家）**。
+
+### 1.3 41 家比较覆盖损失明细
+
+- **36 家 scenario** + **5 家 non-comparable**
+- 5 家 non-comparable 全部因 `TINY_PRICED_BASE`
+- 按决定性原因码：
+
+| 原因码 | 数量 |
+|---|---|
+| `ROUTE_UNVERIFIED` | 23 |
+| `CASH_UNAVAILABLE` | 15 |
+| `TINY_PRICED_BASE` | 5 |
+| `MODEL_DISAGREEMENT` | 4 |
+| `CASH_SHORTFALL_ONLY`（无上述四类警示，因 `cashBase < reinvestedBase * 0.75`） | 4 |
+
+> 注：以上为多标签发生次数（23+15+5+4+4=51），不是互斥分类；8 家公司同时带多个 `primaryReasons`。
+
+- 4 家 cashShortfall-only：CAB、WBC、RAD、ODFL
+
+独立清单：`scripts/research/v4-comparison-coverage-loss-ledger.json`
+
+### 1.4 根因链
+
+```
+入场证据不足 ──┬── V4_CASH_UNAVAILABLE → scenario → pointEstimateAllowed=false → 比较覆盖损失（41家）
+               ├── V4_ROUTE_UNVERIFIED → scenario → 同上
+               ├── V4_MODEL_DISAGREEMENT → scenario → 同上
+               ├── V4_TINY_PRICED_BASE → non-comparable → 同上
+               └── cashShortfall → scenario → 同上
+
+outcome 数据不足 ──┬── V4_RESEARCH_OUTCOME_INCOMPLETE → refused → 信号减少（144家）
+                   ├── V4_RESEARCH_CASH_LINEAGE_MISSING → refused → 同上
+                   ├── V4_RESEARCH_SHARE_BASIS_CHANGED → refused → 同上
+                   ├── V4_RESEARCH_INPUT_MISSING → refused → 同上
+                   └── V4_RESEARCH_ENTRY_SHARES_MISSING → refused → 同上
+
+outcome 未决（10个正信号）── outcome.status=unresolved → classification=insufficient-evidence
+                             reasons: V4_RESEARCH_INPUT_MISSING + V4_RESEARCH_DATA_LINEAGE_MISSING
+
+统计功效不足 ──┬── 6/9 行业低于 minimumSubgroupSize=2
+               ├── 仅 Financials 达到最小样本但回归超限；Manufacturing 未达最小样本且回归超限
+               ├── LOSO 剔除 Financials/Manufacturing 也超限
+               └── 信号总量 18 个 → bootstrap 区间宽
+```
+
+### 1.5 关键数字
+
+- **Universe**: 211 成员 → 194 有事实 → 154 有报价 → 50 eligible → 42 有报价+eligible
+- **V3**: 128 output, 105 comparable, 38 signal (16 resolved, 22 unresolved)
+- **V4**: 128 output, 64 comparable, 18 signal (8 resolved, 10 unresolved)
+- **10 个 V4 未决信号**: 全部 `quoteComparable=true`，未决来自 `outcome.status=unresolved`
+- **8 家 eligible outcome unresolved**: ILMN、LULU、CDW、COMM、FI、ARMK、HLT、IACI（无正信号，不影响 unresolvedShare；直接原因是缺入场报价/入场日（price 全部为 null），应优先补报价证据）
+
+## 二、阶段 0：诊断样本冻结（已完成）
+
+- 冻结文件: `scripts/research/v4-diagnostic-sample-freeze.json`
+- 冻结时点: 2026-12-16
+- 源评分工件冻结于 `v4-freeze-2026-12-16`（`65eeaed`），本文档随新 tag（`v4-diagnostic-freeze-2026-12-16-r2`）提交
+- 禁止: 用已看到的结果反推规则、删样本或调阈值
+
+## 三、阶段 1：证据根因账本（已修正）
+
+### 3.1 已生成文件
+
+- `scripts/research/v4-evidence-root-cause-ledger.json`：144 条 refused 标的
+- `scripts/research/v4-comparison-coverage-loss-ledger.json`：41 家比较覆盖损失
+
+### 3.2 账本修正事项
+
+1. **needs-investigation 78 条不是"多原因并存"**：其中 11 条是单一 `V4_RESEARCH_INPUT_MISSING`，67 条才是多原因
+2. **corporate-action 23 条中 11 条同时缺 cash lineage**：不是全部只有 `SHARE_BASIS_CHANGED`
+3. **账本原因码来自面板资格判定（5 个 `V4_RESEARCH_*` 码）**，而评分结果中 10 个未决信号带 `V4_RESEARCH_DATA_LINEAGE_MISSING` + `V4_RESEARCH_INPUT_MISSING` 两个 outcome 原因码；两套原因码需要映射。账本顶层已加 `reasonSemantics` 说明面板原因码与 outcome 原因码的区别
+4. **8 家 eligible outcome unresolved** 未在账本中记录（ILMN、LULU、CDW、COMM、FI、ARMK、HLT、IACI）；直接原因是缺入场报价/入场日（price=null），阶段 2 应优先补报价证据
+5. **所有 144 条 `remediable="needs-verification"`**，是分诊而非核实结果。账本顶层已加 `verificationStatus: "triage-only"` 标记
+
+### 3.3 按原因码分布
+
+| 原因码 | 数量 | 可补性 |
+|---|---|---|
+| V4_RESEARCH_OUTCOME_INCOMPLETE | 78 | 需核实 EDGAR 是否有未抓取的年报 |
+| V4_RESEARCH_INPUT_MISSING | 78 | 需核实是否有未入库的 EPS 数据 |
+| V4_RESEARCH_SHARE_BASIS_CHANGED | 43 | 需公司行动账本（拆股/并购/分拆） |
+| V4_RESEARCH_CASH_LINEAGE_MISSING | 27 | 需核实 OCF/capex 是否在同一年报中 |
+| V4_RESEARCH_ENTRY_SHARES_MISSING | 2 | 需核实封面股数 |
+
+### 3.4 分类统计（修正后）
+
+| 分类 | 数量 | 修正说明 |
+|---|---|---|
+| needs-investigation | 78 | 其中 11 条单一 INPUT_MISSING，67 条多原因 |
+| potentially-remediable | 36 | 仅 OUTCOME_INCOMPLETE，未经 EDGAR 核实 |
+| corporate-action | 23 | 其中 11 条同时缺 CASH_LINEAGE_MISSING，12 条仅 SHARE_BASIS_CHANGED |
+| cash-evidence | 7 | 仅 CASH_LINEAGE_MISSING |
+
+## 四、阶段 2：补证据，不改结论标签
+
+### 4.1 优先修复四类决定性原因
+
+#### 4.1.1 V4_ROUTE_UNVERIFIED（路由未核实）— 23 家比较覆盖损失
+
+**影响**: 导致 `comparability=scenario`，直接削减比较覆盖。
+
+**修复方法**:
+1. 对每个 affected 标的，核对 decision date (2015-12-31) 前可得的 SIC 代码
+2. 核对同期行业路由（金融/非金融分类）
+3. 补充同期 SEC 申报中的经营收入、存款或保险准备金证据
+4. 证据须带 filing date、period、accession、hash
+
+**现有工具**: `python scripts/research/v4-entry-sic-evidence.py --russell --check`
+
+**判定**:
+- 可补: 同期 SIC 存在于申报但 intake 未抓到
+- 不可补: 决策日不存在该证据
+- 规则性: 证据存在但政策要求降级
+
+#### 4.1.2 V4_CASH_UNAVAILABLE（现金不足）— 15 家比较覆盖损失
+
+**影响**: 导致 `comparability=scenario`，直接削减比较覆盖。
+
+**修复方法**:
+1. 对每个 affected 标的，核对同申报、同期间的 OCF/capex
+2. 确认股本口径一致
+3. 补充标准资本开支标签（`us-gaap:PaymentsToAcquirePropertyPlantAndEquipment` 等）
+4. 核实实际流出方向和可加总的投资现金小计
+
+**现有工具**: `python scripts/research/v4-companyfacts-intake.py --russell`
+
+**判定**:
+- 可补: 年报中有 OCF/capex 但 intake 未对齐
+- 不可补: 年报中确实缺失
+- 规则性: 存在但口径不一致
+
+#### 4.1.3 V4_MODEL_DISAGREEMENT（模型分歧）— 4 家比较覆盖损失
+
+**影响**: 导致 `comparability=scenario`。
+
+**修复方法**:
+1. 核对双模型（留存盈利 vs 现金基数）的价基
+2. 不因接近门槛强行点估
+3. 差距 >50% 是数据质量问题，不是模型数学错误
+
+#### 4.1.4 V4_TINY_PRICED_BASE（价基极小）— 5 家比较覆盖损失（全部 non-comparable）
+
+**影响**: 导致 `comparability=non-comparable`。
+
+**修复方法**:
+1. 核对估值/报价比是否确实低于 `tinyPricedBaseRatio` 阈值
+2. 若估值因输入缺失而过低，补证据后可能恢复
+3. 若估值合理但报价过高，不可比是正确行为
+
+#### 4.1.5 cashShortfall（现金低于留存盈利 25%）— 4 家比较覆盖损失
+
+**影响**: 导致 `comparability=scenario`，无其他警示码。
+
+**修复方法**:
+1. 核对现金中位数与留存盈利的口径
+2. 若现金数据有误，补正后可能恢复
+3. 若现金确实远低于留存盈利，降级是正确行为
+
+#### 4.1.6 outcome lineage（结果归属）— 144 账本 + 10 未决信号
+
+**影响**: 导致 `V4_RESEARCH_OUTCOME_INCOMPLETE`（78条）和 `V4_RESEARCH_SHARE_BASIS_CHANGED`（43条）。
+
+**修复方法**:
+1. 补公司行动后的十年结果归属
+2. 严格 first-as-filed
+3. 拆股、并购、分拆、退市后的结果归属按公司行动账本
+
+**10 个未决信号的 outcome reasons**: `V4_RESEARCH_INPUT_MISSING` + `V4_RESEARCH_DATA_LINEAGE_MISSING`
+
+### 4.2 明确禁止
+
+- 把 `insufficient-evidence` 重标 supported/overturned
+- 把 scenario 改 comparable
+- 把 unresolved 改 resolved
+- 放宽拒绝规则强行出值
+- 用已评分样本继续调参
+- 用所有者自验替代独立复核
+
+## 五、阶段 3：修正统计设计
+
+### 5.1 问题
+
+当前 subgroup 门禁面临双重失败：
+
+1. **6/9 行业低于 `minimumSubgroupSize=2`**：Construction(0)、Manufacturing(1)、Mining(0)、Services(1)、Unclassified(0)、Utilities(0)
+2. **达到最小样本的行业仍回归超限**：仅 Financials（2 信号, −0.333）达到最小样本但回归超限；Manufacturing（1 信号, −0.8）未达最小样本且回归超限
+3. **LOSO 也超限**：剔除 Financials +0.0641、剔除 Manufacturing +0.0779
+
+| 行业 | V4 resolved | V3 resolved | 回归 | 达到最小样本 |
+|---|---|---|---|---|
+| Financials | 2 | 3 | −0.333 | ✓（但回归超限） |
+| Manufacturing | 1 | 5 | −0.8 | ✗（未达最小样本） |
+| Retail | 2 | 3 | 0 | ✓ |
+| Services | 1 | 1 | 0 | ✗ |
+| Wholesale | 2 | 2 | 0 | ✓ |
+| Construction | 0 | 0 | null | ✗ |
+| Mining | 0 | 1 | null | ✗ |
+| Utilities | 0 | 1 | null | ✗ |
+| Unclassified | 0 | 0 | null | ✗ |
+
+### 5.2 新协议
+
+1. **行业最小有效信号**: 每个行业至少 5 个有效信号才参与 subgroup 回归判定
+2. **区间估计**: 用分层收缩估计（empirical Bayes shrinkage）而非单点比例
+3. **underpowered 标记**: 某行业样本不足时标 `underpowered`，不算 pass 也不算经济退化；**但所有行业都标 underpowered 时，subgroup 门禁不能因此失效——总体验证仍须通过其他门禁**
+4. **预注册**: 阈值、分母、行业最小样本必须在读取新样本结果前冻结
+5. **阈值调整约束**: `DEVIATIONS.md` 已记录 `minimumSubgroupSize` 从 5 降到 2 的先例；再次调整必须在新样本结果读取前完成，并明确记录理由
+
+### 5.3 量化目标
+
+- unresolved ≤25%: 若仍 18 个信号，则未决 ≤4
+- refusal ≤25%: 若分母仍 194，则拒绝 ≤48；若改用合格分母，必须预注册
+- comparable ≥99: v3 为 105，按当前容差最多允许差 6
+- 每个行业有效信号充足，且区间上界满足非劣效要求
+
+## 六、阶段 4：重评分与验收
+
+### 6.1 工程检查命令
+
+以下 4 条命令校验工件可复现性，当前均通过：
+
+1. `npm run research:v4:research:check` — 校验研究工件可复现
+2. `npx vite-node --script scripts/research/v4-release-outcome-panel.mjs --check` — 校验面板确定性
+3. `npx vite-node --script scripts/research/v4-published-candidate-replay.mjs --check` — 校验 36 家面板
+4. `npm run verify:data -- --check-lineage` — 校验数据血缘
+
+另外两条命令当前预期**失败**：
+
+5. `npx vite-node --script scripts/research/v4-published-candidate-replay.mjs --require-ready` — 校验 `finalHoldout.tenYearSafetyMargin.passed` 和 `report.status === 'eligible-for-independent-review'`；当前因 `independentApproval=false` 预期失败
+6. `npm run research:v4:go-gate` — 发布样本 GO 门禁，校验 `releaseSample.passed === true` 等全部条件；当前预期失败，列出发布样本 4 项失败 + 独立复核阻断
+
+**这 6 条命令跑通不等于达到 GO。** GO 还需发布样本通过和真正独立复核。
+
+### 6.2 发布样本 GO 门禁
+
+阶段 4 必须新增直接检查 `releaseSample.passed === true` 的命令。已实现：
+
+```bash
+npm run research:v4:go-gate
+```
+
+该命令收集全部未满足条件后统一输出并以非零退出。当前预期失败，列出：
+- `releaseSample.passed=false`
+- `failed release gates: maximumUnresolvedShare, maximumRefusalRate, maximumSubgroupOverturnRegression, comparisonCoverageNonInferiority`
+- `independentApproval=false`
+- `independentReview evidence missing`
+
+### 6.3 新样本身份与预注册
+
+- "预注册的新样本"不能是当前 2015 样本补证据后重评分
+- 必须指定新样本的来源、选择规则和预注册时点
+- 新样本与当前 2015 样本必须独立（不共用 issuers 或不共用 decision date）
+
+### 6.4 验收流程
+
+1. 4 条可复现工程检查通过
+2. `--require-ready` 在独立复核完成后通过（当前预期失败）
+3. `npm run research:v4:go-gate` 在发布样本通过且独立复核完成后通过（当前预期失败）
+4. 非实现者独立复核（不是命令，是人工复核）
+5. 新样本预注册时点已记录
+
+### 6.5 所有新证据要求
+
+- 带 filing date、period、accession、hash
+- 无 look-ahead（严格使用 decision date 前提交的申报）
+- 可离线复算
+
+## 七、独立复核口径
+
+### 7.1 修正后的状态
+
+- `independentApproval=false`：所有者工程见证 ≠ 独立复核
+- 验证报告 `status=blocked`，阻断项 `V4_RESEARCH_ENGINEERING_GATE_FAILED`
+- `--require-ready` 预期失败；所有者可通过精确 SHA 例外通道部署指定提交
+- GO 前必须由未参与 v4 实现的非实现者完成独立复核
+
+### 7.2 独立复核完成时的操作
+
+1. 把 `engineering.independentApproval` 改回 `true`
+2. 填写 `engineeringEvidence.independentApproval`：日期、复核人姓名、独立性声明、执行的命令、结论、所审产物 SHA-256
+3. 重新生成验证报告并确认 `status=eligible-for-independent-review`
+4. 只有独立复核人可以完成上述修改
+
+## 八、冻结文件修正
+
+### 8.1 freeze 校验脚本
+
+`npm run research:v4:freeze:check` 校验 freeze 文件中全部哈希，当前 10 个哈希全部通过。
+
+### 8.2 冻结文件已提交入库
+
+以下文件均已提交入库并打 tag `v4-diagnostic-freeze-2026-12-16-r2`：
+
+- `scripts/research/v4-diagnostic-sample-freeze.json`
+- `scripts/research/v4-evidence-root-cause-ledger.json`
+- `scripts/research/v4-comparison-coverage-loss-ledger.json`
+- `docs/GO_ROADMAP_V4.md`
+
+## 九、最终判定
+
+当前工程分支可以走 CI 推送，但**公众完整替换仍 NO-GO**。
+
+要真正 GO，必须：
+1. 修复入场证据、结果 lineage 和统计功效
+2. 用预注册的新样本一次性评分
+3. `releaseSample.passed === true`（不只是 36 家面板通过）
+4. `npm run research:v4:go-gate` 通过（校验全部发布样本门禁、freeze 哈希和独立复核证据）
+5. 非实现者独立复核完成，`independentApproval=true`
+
+门禁是验证手段，可信估值才是目标。

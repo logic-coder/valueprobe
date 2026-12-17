@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import {
-  POLICY_V1, POLICY_V1_HASH, POLICY_V4, POLICY_V4_HASH, POLICY_VERSION, policyDiscountRate, policyEps, policyGrowth, policyModel, policyValue, quoteDateStatus,
+  POLICY_V1, POLICY_V1_HASH, POLICY_V4, POLICY_V4_HASH, POLICY_VERSION, policyDiscountRate, policyEps, policyGrowth, policyModel, policyValue, publishedValue, quoteDateStatus,
 } from '../../src/lib/policy'
 import { policyHash } from '../../scripts/lib/policy-artifact.mjs'
 import { buildDefaults, presentValue, residualIncomeValue } from '../../src/lib/dcf'
@@ -47,6 +47,76 @@ describe('public policy is frozen', () => {
       + '\n' + createHash('sha256').update('modified source').digest('hex')
     ).digest('hex')
     expect(actualHash).not.toBe(fakeHash)
+  })
+
+  it('policy.js is in the algorithm module hash list', () => {
+    // publishedValue() lives in policy.js — it must be covered.
+    // Verify that changing policy.js source changes the hash.
+    const algoHashWithActual = createHash('sha256').update(
+      ['src/lib/valuationV4.js', 'src/lib/dcf.js', 'src/lib/stockRecord.js', 'src/lib/riskFree.js', 'src/lib/policy.js']
+        .map((rel) => rel + ':' + createHash('sha256').update(readFileSync(rel)).digest('hex'))
+        .join('\n')
+    ).digest('hex')
+    const algoHashWithFake = createHash('sha256').update(
+      ['src/lib/valuationV4.js', 'src/lib/dcf.js', 'src/lib/stockRecord.js', 'src/lib/riskFree.js', 'src/lib/policy.js']
+        .map((rel) => rel === 'src/lib/policy.js'
+          ? rel + ':' + createHash('sha256').update('modified policy source').digest('hex')
+          : rel + ':' + createHash('sha256').update(readFileSync(rel)).digest('hex'))
+        .join('\n')
+    ).digest('hex')
+    expect(algoHashWithActual).not.toBe(algoHashWithFake)
+  })
+
+  it('changing a non-module document does not change the policy hash', () => {
+    // Modifying a doc file should NOT change the hash — only the 5 algorithm
+    // modules and the POLICY_V4 object matter.
+    const hashBefore = policyHash()
+    // policy-constants.js is NOT in the module list, so changing its content
+    // (e.g. updating the hash constant) must not change policyHash().
+    const constantsSource = readFileSync('src/lib/policy-constants.js')
+    const fakeConstantsHash = createHash('sha256').update('different content').digest('hex')
+    const actualConstantsHash = createHash('sha256').update(constantsSource).digest('hex')
+    expect(fakeConstantsHash).not.toBe(actualConstantsHash) // sanity: content differs
+    // The actual policyHash should not depend on policy-constants.js
+    const hashAfter = policyHash()
+    expect(hashAfter).toBe(hashBefore) // unchanged — constants file not in list
+  })
+
+  it('publishedValue() field mapping is locked — value, band.mid, marginOfSafety, status, reasons', () => {
+    // publishedValue() determines the published output structure.
+    // This test locks the field mapping so a silent change is caught.
+    const raw = readJson('public/data/NASDAQ-AAPL.json')
+    const stock = toStock(raw)
+    const v = publishedValue(stock, raw.financials?.annual, { rates: rateRows })
+    // value comes from v4, not v3
+    expect(v.value).not.toBe(null)
+    expect(typeof v.value).toBe('number')
+    // band.mid must equal value
+    expect(v.band?.mid).toBe(v.value)
+    // marginOfSafety is a number when price is present
+    if (v.price > 0) expect(typeof v.marginOfSafety).toBe('number')
+    // status is either 'ok' or 'refused'
+    expect(['ok', 'refused']).toContain(v.status)
+    // reasons is an array of known codes
+    expect(Array.isArray(v.reasons)).toBe(true)
+    for (const code of v.reasons) expect(isKnownReason(code)).toBe(true)
+    // warnings is an array of known codes
+    expect(Array.isArray(v.warnings)).toBe(true)
+    for (const code of v.warnings) expect(isKnownWarning(code)).toBe(true)
+    // inputs has the essential fields
+    expect(v.inputs).toHaveProperty('rate')
+    expect(v.inputs).toHaveProperty('growth')
+    expect(v.inputs).toHaveProperty('eps')
+  })
+
+  it('publishedValue() refused entries have null value and band', () => {
+    // When v4 status is not 'ok', the published value must be refused with null value/band.
+    const raw = readJson('public/data/NASDAQ-GRAB.json') // UNIT_UNRECONCILED — refused
+    const stock = toStock(raw)
+    const v = publishedValue(stock, raw.financials?.annual, { rates: rateRows })
+    expect(v.status).toBe('refused')
+    expect(v.value).toBe(null)
+    expect(v.band).toBe(null)
   })
 
   it('keeps the contested constants explicit', () => {

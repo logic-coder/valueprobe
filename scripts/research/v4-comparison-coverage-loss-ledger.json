@@ -1,0 +1,1132 @@
+{
+  "schemaVersion": 1,
+  "role": "comparison-coverage-loss-ledger",
+  "createdAt": "2026-12-16T00:00:00Z",
+  "description": "41 家比较覆盖损失独立清单：V3=ok+quote 但 V4 pointEstimateAllowed=false。其中 9 家不在 144 refused 账本中（eligible 公司），5 家 non-comparable 全部因 TINY_PRICED_BASE，4 家 scenario 无四类警示码（cashShortfall-only）。",
+  "summary": {
+    "total": 41,
+    "inRefusedLedger": 32,
+    "notInRefusedLedger": 9,
+    "notInRefusedLedgerList": [
+      "SCCO",
+      "KMX",
+      "MOS",
+      "TFSL",
+      "BK",
+      "ACHC",
+      "GT",
+      "AWI",
+      "ODFL"
+    ],
+    "nonComparable": 5,
+    "scenario": 36,
+    "byReason": {
+      "ROUTE_UNVERIFIED": 23,
+      "CASH_UNAVAILABLE": 15,
+      "MODEL_DISAGREEMENT": 4,
+      "TINY_PRICED_BASE": 5,
+      "CASH_SHORTFALL_ONLY": 4
+    },
+    "byReasonNote": "multi-label incidence; totals 51 labels across 41 companies; 8 companies have more than one primary reason",
+    "byIndustry": {
+      "Construction": 1,
+      "Financials": 20,
+      "Manufacturing": 6,
+      "Mining": 3,
+      "Retail": 3,
+      "Services": 3,
+      "Utilities": 3,
+      "Wholesale": 2
+    }
+  },
+  "loss": [
+    {
+      "ticker": "SCCO",
+      "cik": "1001838",
+      "industry": "Mining",
+      "inRefusedLedger": false,
+      "comparability": "scenario",
+      "warnings": [
+        "SHORT_HISTORY",
+        "CASH_DIVERGENCE",
+        "NORMALIZED_EPS",
+        "CASH_PERIOD_LAG",
+        "MODEL_DISAGREEMENT",
+        "PAYOUT_DERIVED"
+      ],
+      "primaryReasons": [
+        "MODEL_DISAGREEMENT"
+      ],
+      "fairValue": 12.22,
+      "price": 26.72,
+      "v3FairValue": 40.87,
+      "v3MarginOfSafety": 34.62,
+      "companyStatus": "eligible",
+      "companyReasons": []
+    },
+    {
+      "ticker": "MDVN",
+      "cik": "1011835",
+      "industry": "Manufacturing",
+      "inRefusedLedger": true,
+      "comparability": "scenario",
+      "warnings": [
+        "SHORT_HISTORY",
+        "NO_WINDOW_ZERO_START",
+        "STALE_DATA",
+        "NORMALIZED_EPS",
+        "CASH_UNAVAILABLE",
+        "ROUTE_UNVERIFIED"
+      ],
+      "primaryReasons": [
+        "ROUTE_UNVERIFIED",
+        "CASH_UNAVAILABLE"
+      ],
+      "fairValue": 20.9,
+      "price": 42.5,
+      "v3FairValue": 20.9,
+      "v3MarginOfSafety": -103.35,
+      "companyStatus": "refused",
+      "companyReasons": [
+        "V4_RESEARCH_OUTCOME_INCOMPLETE",
+        "V4_RESEARCH_INPUT_MISSING"
+      ]
+    },
+    {
+      "ticker": "CBI",
+      "cik": "1027884",
+      "industry": "Construction",
+      "inRefusedLedger": true,
+      "comparability": "scenario",
+      "warnings": [
+        "CAPPED_GROWTH",
+        "SHORT_HISTORY",
+        "CASH_DIVERGENCE",
+        "NORMALIZED_EPS",
+        "PERSISTENT_STEP_BASE",
+        "MODEL_DISAGREEMENT",
+        "PAYOUT_DERIVED",
+        "BASE_TREND_ADJUSTED"
+      ],
+      "primaryReasons": [
+        "MODEL_DISAGREEMENT"
+      ],
+      "fairValue": 4.31,
+      "price": 39.66,
+      "v3FairValue": 119.79,
+      "v3MarginOfSafety": 66.89,
+      "companyStatus": "refused",
+      "companyReasons": [
+        "V4_RESEARCH_OUTCOME_INCOMPLETE"
+      ]
+    },
+    {
+      "ticker": "SLM",
+      "cik": "1032033",
+      "industry": "Financials",
+      "inRefusedLedger": true,
+      "comparability": "scenario",
+      "warnings": [
+        "SHORT_HISTORY",
+        "NO_WINDOW_ZERO_START",
+        "CLASSIFICATION_UNVERIFIED",
+        "CASH_PERIOD_LAG",
+        "ROUTE_UNVERIFIED"
+      ],
+      "primaryReasons": [
+        "ROUTE_UNVERIFIED"
+      ],
+      "fairValue": 4.13,
+      "price": 7.4,
+      "v3FairValue": 4.13,
+      "v3MarginOfSafety": -79.18,
+      "companyStatus": "refused",
+      "companyReasons": [
+        "V4_RESEARCH_SHARE_BASIS_CHANGED",
+        "V4_RESEARCH_CASH_LINEAGE_MISSING"
+      ]
+    },
+    {
+      "ticker": "NLY",
+      "cik": "1043219",
+      "industry": "Financials",
+      "inRefusedLedger": true,
+      "comparability": "scenario",
+      "warnings": [
+        "SHORT_HISTORY",
+        "NO_WINDOW_ZERO_START",
+        "CLASSIFICATION_UNVERIFIED",
+        "NORMALIZED_EPS",
+        "CASH_PERIOD_LAG",
+        "ROUTE_UNVERIFIED"
+      ],
+      "primaryReasons": [
+        "ROUTE_UNVERIFIED"
+      ],
+      "fairValue": 14.44,
+      "price": 9.87,
+      "v3FairValue": 14.44,
+      "v3MarginOfSafety": 31.65,
+      "companyStatus": "refused",
+      "companyReasons": [
+        "V4_RESEARCH_SHARE_BASIS_CHANGED",
+        "V4_RESEARCH_CASH_LINEAGE_MISSING",
+        "V4_RESEARCH_INPUT_MISSING"
+      ]
+    },
+    {
+      "ticker": "MFA",
+      "cik": "1055160",
+      "industry": "Financials",
+      "inRefusedLedger": true,
+      "comparability": "scenario",
+      "warnings": [
+        "SHORT_HISTORY",
+        "CLASSIFICATION_UNVERIFIED",
+        "REGIME_UNCERTAIN",
+        "CASH_PERIOD_LAG",
+        "ROUTE_UNVERIFIED",
+        "BASE_TREND_ADJUSTED"
+      ],
+      "primaryReasons": [
+        "ROUTE_UNVERIFIED"
+      ],
+      "fairValue": 8.43,
+      "price": 6.81,
+      "v3FairValue": 8.51,
+      "v3MarginOfSafety": 19.98,
+      "companyStatus": "refused",
+      "companyReasons": [
+        "V4_RESEARCH_CASH_LINEAGE_MISSING"
+      ]
+    },
+    {
+      "ticker": "PRA",
+      "cik": "1127703",
+      "industry": "Financials",
+      "inRefusedLedger": true,
+      "comparability": "scenario",
+      "warnings": [
+        "SHORT_HISTORY",
+        "CLASSIFICATION_UNVERIFIED",
+        "NORMALIZED_EPS",
+        "REGIME_UNCERTAIN",
+        "CASH_PERIOD_LAG",
+        "ROUTE_UNVERIFIED",
+        "BASE_TREND_ADJUSTED",
+        "EXCESS_ROE_EXTENDED"
+      ],
+      "primaryReasons": [
+        "ROUTE_UNVERIFIED"
+      ],
+      "fairValue": 36.48,
+      "price": 49.07,
+      "v3FairValue": 35.87,
+      "v3MarginOfSafety": -36.8,
+      "companyStatus": "refused",
+      "companyReasons": [
+        "V4_RESEARCH_SHARE_BASIS_CHANGED",
+        "V4_RESEARCH_CASH_LINEAGE_MISSING"
+      ]
+    },
+    {
+      "ticker": "KMX",
+      "cik": "1170010",
+      "industry": "Retail",
+      "inRefusedLedger": false,
+      "comparability": "scenario",
+      "warnings": [
+        "CAPPED_GROWTH",
+        "SHORT_HISTORY",
+        "STALE_DATA",
+        "NORMALIZED_EPS",
+        "CASH_PERIOD_LAG",
+        "CASH_UNAVAILABLE",
+        "PAYOUT_DERIVED",
+        "BASE_TREND_ADJUSTED"
+      ],
+      "primaryReasons": [
+        "CASH_UNAVAILABLE"
+      ],
+      "fairValue": 6.46,
+      "price": 59.32,
+      "v3FairValue": 59.97,
+      "v3MarginOfSafety": 1.08,
+      "companyStatus": "eligible",
+      "companyReasons": []
+    },
+    {
+      "ticker": "CAB",
+      "cik": "1267130",
+      "industry": "Retail",
+      "inRefusedLedger": true,
+      "comparability": "scenario",
+      "warnings": [
+        "SHORT_HISTORY",
+        "GROWTH_ABOVE_RETENTION",
+        "CASH_DIVERGENCE",
+        "PERSISTENT_STEP_BASE",
+        "PAYOUT_DERIVED",
+        "BASE_TREND_ADJUSTED"
+      ],
+      "primaryReasons": [
+        "CASH_SHORTFALL_ONLY"
+      ],
+      "fairValue": 5.99,
+      "price": 45.6,
+      "v3FairValue": 66.73,
+      "v3MarginOfSafety": 31.66,
+      "companyStatus": "refused",
+      "companyReasons": [
+        "V4_RESEARCH_OUTCOME_INCOMPLETE"
+      ]
+    },
+    {
+      "ticker": "AGO",
+      "cik": "1273813",
+      "industry": "Financials",
+      "inRefusedLedger": true,
+      "comparability": "scenario",
+      "warnings": [
+        "CAPPED_GROWTH",
+        "SHORT_HISTORY",
+        "CLASSIFICATION_UNVERIFIED",
+        "NORMALIZED_EPS",
+        "CASH_PERIOD_LAG",
+        "ROUTE_UNVERIFIED",
+        "BASE_TREND_ADJUSTED",
+        "EXCESS_ROE_EXTENDED"
+      ],
+      "primaryReasons": [
+        "ROUTE_UNVERIFIED"
+      ],
+      "fairValue": 37.1,
+      "price": 25,
+      "v3FairValue": 36.65,
+      "v3MarginOfSafety": 31.79,
+      "companyStatus": "refused",
+      "companyReasons": [
+        "V4_RESEARCH_SHARE_BASIS_CHANGED",
+        "V4_RESEARCH_CASH_LINEAGE_MISSING"
+      ]
+    },
+    {
+      "ticker": "TMUS",
+      "cik": "1283699",
+      "industry": "Utilities",
+      "inRefusedLedger": true,
+      "comparability": "non-comparable",
+      "warnings": [
+        "SHORT_HISTORY",
+        "NORMALIZED_EPS",
+        "REGIME_UNCERTAIN",
+        "PERSISTENT_STEP_BASE",
+        "CASH_UNAVAILABLE",
+        "TINY_PRICED_BASE",
+        "BASE_TREND_ADJUSTED"
+      ],
+      "primaryReasons": [
+        "CASH_UNAVAILABLE",
+        "TINY_PRICED_BASE"
+      ],
+      "fairValue": 1.02,
+      "price": 39.81,
+      "v3FairValue": 0.73,
+      "v3MarginOfSafety": -5353.42,
+      "companyStatus": "refused",
+      "companyReasons": [
+        "V4_RESEARCH_SHARE_BASIS_CHANGED",
+        "V4_RESEARCH_INPUT_MISSING"
+      ]
+    },
+    {
+      "ticker": "MOS",
+      "cik": "1285785",
+      "industry": "Manufacturing",
+      "inRefusedLedger": false,
+      "comparability": "scenario",
+      "warnings": [
+        "SHORT_HISTORY",
+        "CASH_MIDPOINT",
+        "REGIME_UNCERTAIN",
+        "CASH_PERIOD_LAG",
+        "CASH_UNAVAILABLE"
+      ],
+      "primaryReasons": [
+        "CASH_UNAVAILABLE"
+      ],
+      "fairValue": 38.29,
+      "price": 31.11,
+      "v3FairValue": 46,
+      "v3MarginOfSafety": 32.37,
+      "companyStatus": "eligible",
+      "companyReasons": []
+    },
+    {
+      "ticker": "EXR",
+      "cik": "1289490",
+      "industry": "Financials",
+      "inRefusedLedger": true,
+      "comparability": "non-comparable",
+      "warnings": [
+        "SHORT_HISTORY",
+        "GROWTH_ABOVE_RETENTION",
+        "STALE_DATA",
+        "PERSISTENT_STEP_BASE",
+        "CASH_UNAVAILABLE",
+        "ROUTE_UNVERIFIED",
+        "TINY_PRICED_BASE",
+        "PAYOUT_DERIVED",
+        "BASE_TREND_ADJUSTED"
+      ],
+      "primaryReasons": [
+        "ROUTE_UNVERIFIED",
+        "CASH_UNAVAILABLE",
+        "TINY_PRICED_BASE"
+      ],
+      "fairValue": 5.75,
+      "price": 77.16,
+      "v3FairValue": 31.61,
+      "v3MarginOfSafety": -144.1,
+      "companyStatus": "refused",
+      "companyReasons": [
+        "V4_RESEARCH_SHARE_BASIS_CHANGED",
+        "V4_RESEARCH_CASH_LINEAGE_MISSING"
+      ]
+    },
+    {
+      "ticker": "VR",
+      "cik": "1348259",
+      "industry": "Financials",
+      "inRefusedLedger": true,
+      "comparability": "scenario",
+      "warnings": [
+        "SHORT_HISTORY",
+        "OWNER_BASE_GAP",
+        "REGIME_UNCERTAIN",
+        "PERSISTENT_STEP_BASE",
+        "CASH_UNAVAILABLE"
+      ],
+      "primaryReasons": [
+        "CASH_UNAVAILABLE"
+      ],
+      "fairValue": 48.52,
+      "price": 45.07,
+      "v3FairValue": 71.08,
+      "v3MarginOfSafety": 36.59,
+      "companyStatus": "refused",
+      "companyReasons": [
+        "V4_RESEARCH_OUTCOME_INCOMPLETE"
+      ]
+    },
+    {
+      "ticker": "IBKR",
+      "cik": "1381197",
+      "industry": "Financials",
+      "inRefusedLedger": true,
+      "comparability": "scenario",
+      "warnings": [
+        "SHORT_HISTORY",
+        "CLASSIFICATION_UNVERIFIED",
+        "REGIME_UNCERTAIN",
+        "CASH_PERIOD_LAG",
+        "ROUTE_UNVERIFIED",
+        "BASE_TREND_ADJUSTED"
+      ],
+      "primaryReasons": [
+        "ROUTE_UNVERIFIED"
+      ],
+      "fairValue": 60.29,
+      "price": 39.47,
+      "v3FairValue": 60.16,
+      "v3MarginOfSafety": 34.39,
+      "companyStatus": "refused",
+      "companyReasons": [
+        "V4_RESEARCH_SHARE_BASIS_CHANGED",
+        "V4_RESEARCH_CASH_LINEAGE_MISSING"
+      ]
+    },
+    {
+      "ticker": "TFSL",
+      "cik": "1381668",
+      "industry": "Financials",
+      "inRefusedLedger": false,
+      "comparability": "scenario",
+      "warnings": [
+        "CAPPED_GROWTH",
+        "SHORT_HISTORY",
+        "NORMALIZED_EPS",
+        "ROUTE_UNVERIFIED",
+        "BASE_TREND_ADJUSTED"
+      ],
+      "primaryReasons": [
+        "ROUTE_UNVERIFIED"
+      ],
+      "fairValue": 4.6,
+      "price": 17.25,
+      "v3FairValue": 4.32,
+      "v3MarginOfSafety": -299.31,
+      "companyStatus": "eligible",
+      "companyReasons": []
+    },
+    {
+      "ticker": "TRGP",
+      "cik": "1389170",
+      "industry": "Wholesale",
+      "inRefusedLedger": true,
+      "comparability": "scenario",
+      "warnings": [
+        "SHORT_HISTORY",
+        "NO_WINDOW_ZERO_START",
+        "NORMALIZED_EPS",
+        "PERSISTENT_STEP_BASE",
+        "CASH_UNAVAILABLE",
+        "ROUTE_UNVERIFIED"
+      ],
+      "primaryReasons": [
+        "ROUTE_UNVERIFIED",
+        "CASH_UNAVAILABLE"
+      ],
+      "fairValue": 27.59,
+      "price": 51.52,
+      "v3FairValue": 27.59,
+      "v3MarginOfSafety": -86.73,
+      "companyStatus": "refused",
+      "companyReasons": [
+        "V4_RESEARCH_SHARE_BASIS_CHANGED"
+      ]
+    },
+    {
+      "ticker": "BK",
+      "cik": "1390777",
+      "industry": "Financials",
+      "inRefusedLedger": false,
+      "comparability": "scenario",
+      "warnings": [
+        "REGIME_UNCERTAIN",
+        "CASH_PERIOD_LAG",
+        "ROUTE_UNVERIFIED",
+        "EXCESS_ROE_EXTENDED"
+      ],
+      "primaryReasons": [
+        "ROUTE_UNVERIFIED"
+      ],
+      "fairValue": 17.06,
+      "price": 39.15,
+      "v3FairValue": 16.48,
+      "v3MarginOfSafety": -137.56,
+      "companyStatus": "eligible",
+      "companyReasons": []
+    },
+    {
+      "ticker": "WBC",
+      "cik": "1390844",
+      "industry": "Manufacturing",
+      "inRefusedLedger": true,
+      "comparability": "scenario",
+      "warnings": [
+        "SHORT_HISTORY",
+        "NO_WINDOW_ZERO_START",
+        "CASH_DIVERGENCE",
+        "NORMALIZED_EPS",
+        "CASH_PERIOD_LAG"
+      ],
+      "primaryReasons": [
+        "CASH_SHORTFALL_ONLY"
+      ],
+      "fairValue": 67.87,
+      "price": 104.83,
+      "v3FairValue": 84.03,
+      "v3MarginOfSafety": -24.75,
+      "companyStatus": "refused",
+      "companyReasons": [
+        "V4_RESEARCH_OUTCOME_INCOMPLETE"
+      ]
+    },
+    {
+      "ticker": "CIM",
+      "cik": "1409493",
+      "industry": "Financials",
+      "inRefusedLedger": true,
+      "comparability": "scenario",
+      "warnings": [
+        "SHORT_HISTORY",
+        "STALE_DATA",
+        "CLASSIFICATION_UNVERIFIED",
+        "NORMALIZED_EPS",
+        "ROUTE_UNVERIFIED",
+        "BASE_TREND_ADJUSTED",
+        "EXCESS_ROE_EXTENDED"
+      ],
+      "primaryReasons": [
+        "ROUTE_UNVERIFIED"
+      ],
+      "fairValue": 3.88,
+      "price": 13.37,
+      "v3FairValue": 3.65,
+      "v3MarginOfSafety": -266.3,
+      "companyStatus": "refused",
+      "companyReasons": [
+        "V4_RESEARCH_SHARE_BASIS_CHANGED",
+        "V4_RESEARCH_CASH_LINEAGE_MISSING"
+      ]
+    },
+    {
+      "ticker": "AGNC",
+      "cik": "1423689",
+      "industry": "Financials",
+      "inRefusedLedger": true,
+      "comparability": "scenario",
+      "warnings": [
+        "SHORT_HISTORY",
+        "NO_WINDOW_ZERO_START",
+        "CLASSIFICATION_UNVERIFIED",
+        "NORMALIZED_EPS",
+        "CASH_PERIOD_LAG",
+        "ROUTE_UNVERIFIED"
+      ],
+      "primaryReasons": [
+        "ROUTE_UNVERIFIED"
+      ],
+      "fairValue": 25.71,
+      "price": 18.7,
+      "v3FairValue": 25.71,
+      "v3MarginOfSafety": 27.27,
+      "companyStatus": "refused",
+      "companyReasons": [
+        "V4_RESEARCH_SHARE_BASIS_CHANGED",
+        "V4_RESEARCH_CASH_LINEAGE_MISSING",
+        "V4_RESEARCH_INPUT_MISSING"
+      ]
+    },
+    {
+      "ticker": "STWD",
+      "cik": "1465128",
+      "industry": "Financials",
+      "inRefusedLedger": true,
+      "comparability": "scenario",
+      "warnings": [
+        "SHORT_HISTORY",
+        "GROWTH_ABOVE_RETENTION",
+        "CASH_PERIOD_LAG",
+        "CASH_UNAVAILABLE",
+        "PAYOUT_DERIVED",
+        "BASE_TREND_ADJUSTED"
+      ],
+      "primaryReasons": [
+        "CASH_UNAVAILABLE"
+      ],
+      "fairValue": 4.77,
+      "price": 20.52,
+      "v3FairValue": 43,
+      "v3MarginOfSafety": 52.28,
+      "companyStatus": "refused",
+      "companyReasons": [
+        "V4_RESEARCH_CASH_LINEAGE_MISSING"
+      ]
+    },
+    {
+      "ticker": "TWO",
+      "cik": "1465740",
+      "industry": "Financials",
+      "inRefusedLedger": true,
+      "comparability": "scenario",
+      "warnings": [
+        "SHORT_HISTORY",
+        "STALE_DATA",
+        "CLASSIFICATION_UNVERIFIED",
+        "NORMALIZED_EPS",
+        "REGIME_UNCERTAIN",
+        "ROUTE_UNVERIFIED",
+        "BASE_TREND_ADJUSTED"
+      ],
+      "primaryReasons": [
+        "ROUTE_UNVERIFIED"
+      ],
+      "fairValue": 10.42,
+      "price": 8.82,
+      "v3FairValue": 11.12,
+      "v3MarginOfSafety": 20.68,
+      "companyStatus": "refused",
+      "companyReasons": [
+        "V4_RESEARCH_SHARE_BASIS_CHANGED",
+        "V4_RESEARCH_CASH_LINEAGE_MISSING"
+      ]
+    },
+    {
+      "ticker": "BKU",
+      "cik": "1504008",
+      "industry": "Financials",
+      "inRefusedLedger": true,
+      "comparability": "scenario",
+      "warnings": [
+        "SHORT_HISTORY",
+        "CLASSIFICATION_UNVERIFIED",
+        "CASH_PERIOD_LAG",
+        "ROUTE_UNVERIFIED",
+        "BASE_TREND_ADJUSTED"
+      ],
+      "primaryReasons": [
+        "ROUTE_UNVERIFIED"
+      ],
+      "fairValue": 20.09,
+      "price": 35.75,
+      "v3FairValue": 19.62,
+      "v3MarginOfSafety": -82.21,
+      "companyStatus": "refused",
+      "companyReasons": [
+        "V4_RESEARCH_CASH_LINEAGE_MISSING"
+      ]
+    },
+    {
+      "ticker": "KOS",
+      "cik": "1509991",
+      "industry": "Mining",
+      "inRefusedLedger": true,
+      "comparability": "scenario",
+      "warnings": [
+        "SHORT_HISTORY",
+        "NO_WINDOW_ZERO_START",
+        "CASH_DIVERGENCE",
+        "NORMALIZED_EPS",
+        "CASH_PERIOD_LAG",
+        "MODEL_DISAGREEMENT"
+      ],
+      "primaryReasons": [
+        "MODEL_DISAGREEMENT"
+      ],
+      "fairValue": 1.34,
+      "price": 5.58,
+      "v3FairValue": 2.77,
+      "v3MarginOfSafety": -101.44,
+      "companyStatus": "refused",
+      "companyReasons": [
+        "V4_RESEARCH_CASH_LINEAGE_MISSING",
+        "V4_RESEARCH_INPUT_MISSING"
+      ]
+    },
+    {
+      "ticker": "NCLH",
+      "cik": "1513761",
+      "industry": "Utilities",
+      "inRefusedLedger": true,
+      "comparability": "scenario",
+      "warnings": [
+        "SHORT_HISTORY",
+        "NO_WINDOW_ZERO_START",
+        "NORMALIZED_EPS",
+        "CASH_PERIOD_LAG",
+        "CASH_UNAVAILABLE"
+      ],
+      "primaryReasons": [
+        "CASH_UNAVAILABLE"
+      ],
+      "fairValue": 15.44,
+      "price": 57.3,
+      "v3FairValue": 15.44,
+      "v3MarginOfSafety": -271.11,
+      "companyStatus": "refused",
+      "companyReasons": [
+        "V4_RESEARCH_SHARE_BASIS_CHANGED"
+      ]
+    },
+    {
+      "ticker": "ACHC",
+      "cik": "1520697",
+      "industry": "Services",
+      "inRefusedLedger": false,
+      "comparability": "scenario",
+      "warnings": [
+        "CAPPED_GROWTH",
+        "SHORT_HISTORY",
+        "CASH_DIVERGENCE",
+        "NORMALIZED_EPS",
+        "CASH_PERIOD_LAG",
+        "ROUTE_UNVERIFIED",
+        "MODEL_DISAGREEMENT",
+        "PAYOUT_DERIVED",
+        "BASE_TREND_ADJUSTED"
+      ],
+      "primaryReasons": [
+        "ROUTE_UNVERIFIED",
+        "MODEL_DISAGREEMENT"
+      ],
+      "fairValue": 8.91,
+      "price": 66.27,
+      "v3FairValue": 16.51,
+      "v3MarginOfSafety": -301.39,
+      "companyStatus": "eligible",
+      "companyReasons": []
+    },
+    {
+      "ticker": "FANG",
+      "cik": "1539838",
+      "industry": "Mining",
+      "inRefusedLedger": true,
+      "comparability": "scenario",
+      "warnings": [
+        "SHORT_HISTORY",
+        "NO_WINDOW_ZERO_START",
+        "NORMALIZED_EPS",
+        "CASH_PERIOD_LAG",
+        "CASH_UNAVAILABLE",
+        "ROUTE_UNVERIFIED"
+      ],
+      "primaryReasons": [
+        "ROUTE_UNVERIFIED",
+        "CASH_UNAVAILABLE"
+      ],
+      "fairValue": 33.09,
+      "price": 64.6,
+      "v3FairValue": 33.09,
+      "v3MarginOfSafety": -95.23,
+      "companyStatus": "refused",
+      "companyReasons": [
+        "V4_RESEARCH_SHARE_BASIS_CHANGED",
+        "V4_RESEARCH_CASH_LINEAGE_MISSING",
+        "V4_RESEARCH_INPUT_MISSING"
+      ]
+    },
+    {
+      "ticker": "EVHC",
+      "cik": "1578318",
+      "industry": "Services",
+      "inRefusedLedger": true,
+      "comparability": "scenario",
+      "warnings": [
+        "SHORT_HISTORY",
+        "NO_WINDOW_ZERO_START",
+        "CASH_DIVERGENCE",
+        "NORMALIZED_EPS",
+        "CASH_PERIOD_LAG",
+        "ROUTE_UNVERIFIED"
+      ],
+      "primaryReasons": [
+        "ROUTE_UNVERIFIED"
+      ],
+      "fairValue": 11.78,
+      "price": 36.79,
+      "v3FairValue": 5.1,
+      "v3MarginOfSafety": -621.37,
+      "companyStatus": "refused",
+      "companyReasons": [
+        "V4_RESEARCH_OUTCOME_INCOMPLETE"
+      ]
+    },
+    {
+      "ticker": "GT",
+      "cik": "42582",
+      "industry": "Manufacturing",
+      "inRefusedLedger": false,
+      "comparability": "scenario",
+      "warnings": [
+        "SHORT_HISTORY",
+        "NO_WINDOW_ZERO_START",
+        "NORMALIZED_EPS",
+        "PERSISTENT_STEP_BASE",
+        "CASH_UNAVAILABLE"
+      ],
+      "primaryReasons": [
+        "CASH_UNAVAILABLE"
+      ],
+      "fairValue": 77.26,
+      "price": 29.33,
+      "v3FairValue": 77.26,
+      "v3MarginOfSafety": 62.04,
+      "companyStatus": "eligible",
+      "companyReasons": []
+    },
+    {
+      "ticker": "AWI",
+      "cik": "7431",
+      "industry": "Manufacturing",
+      "inRefusedLedger": false,
+      "comparability": "scenario",
+      "warnings": [
+        "SHORT_HISTORY",
+        "REGIME_UNCERTAIN",
+        "CASH_PERIOD_LAG",
+        "CASH_UNAVAILABLE"
+      ],
+      "primaryReasons": [
+        "CASH_UNAVAILABLE"
+      ],
+      "fairValue": 15.11,
+      "price": 47.74,
+      "v3FairValue": 22.13,
+      "v3MarginOfSafety": -115.73,
+      "companyStatus": "eligible",
+      "companyReasons": []
+    },
+    {
+      "ticker": "WTM",
+      "cik": "776867",
+      "industry": "Financials",
+      "inRefusedLedger": true,
+      "comparability": "scenario",
+      "warnings": [
+        "SHORT_HISTORY",
+        "STALE_DATA",
+        "CLASSIFICATION_UNVERIFIED",
+        "REGIME_UNCERTAIN",
+        "ROUTE_UNVERIFIED"
+      ],
+      "primaryReasons": [
+        "ROUTE_UNVERIFIED"
+      ],
+      "fairValue": 567.97,
+      "price": 747.3,
+      "v3FairValue": 567.48,
+      "v3MarginOfSafety": -31.69,
+      "companyStatus": "refused",
+      "companyReasons": [
+        "V4_RESEARCH_SHARE_BASIS_CHANGED",
+        "V4_RESEARCH_CASH_LINEAGE_MISSING"
+      ]
+    },
+    {
+      "ticker": "RAD",
+      "cik": "84129",
+      "industry": "Retail",
+      "inRefusedLedger": true,
+      "comparability": "scenario",
+      "warnings": [
+        "SHORT_HISTORY",
+        "NO_WINDOW_ZERO_START",
+        "STALE_DATA",
+        "CASH_MIDPOINT",
+        "NORMALIZED_EPS",
+        "CASH_PERIOD_LAG"
+      ],
+      "primaryReasons": [
+        "CASH_SHORTFALL_ONLY"
+      ],
+      "fairValue": 6.99,
+      "price": 6.07,
+      "v3FairValue": 7.73,
+      "v3MarginOfSafety": 21.47,
+      "companyStatus": "refused",
+      "companyReasons": [
+        "V4_RESEARCH_OUTCOME_INCOMPLETE",
+        "V4_RESEARCH_INPUT_MISSING"
+      ]
+    },
+    {
+      "ticker": "SPWR",
+      "cik": "867773",
+      "industry": "Manufacturing",
+      "inRefusedLedger": true,
+      "comparability": "scenario",
+      "warnings": [
+        "SHORT_HISTORY",
+        "GROWTH_ABOVE_RETENTION",
+        "CASH_PERIOD_LAG",
+        "CASH_UNAVAILABLE",
+        "PAYOUT_DERIVED",
+        "BASE_TREND_ADJUSTED"
+      ],
+      "primaryReasons": [
+        "CASH_UNAVAILABLE"
+      ],
+      "fairValue": 10.18,
+      "price": 20.04,
+      "v3FairValue": 6.18,
+      "v3MarginOfSafety": -224.27,
+      "companyStatus": "refused",
+      "companyReasons": [
+        "V4_RESEARCH_OUTCOME_INCOMPLETE",
+        "V4_RESEARCH_INPUT_MISSING"
+      ]
+    },
+    {
+      "ticker": "ODFL",
+      "cik": "878927",
+      "industry": "Utilities",
+      "inRefusedLedger": false,
+      "comparability": "scenario",
+      "warnings": [
+        "CAPPED_GROWTH",
+        "SHORT_HISTORY",
+        "PERSISTENT_STEP_BASE",
+        "PAYOUT_DERIVED",
+        "BASE_TREND_ADJUSTED"
+      ],
+      "primaryReasons": [
+        "CASH_SHORTFALL_ONLY"
+      ],
+      "fairValue": 8.7,
+      "price": 61,
+      "v3FairValue": 72.64,
+      "v3MarginOfSafety": 16.02,
+      "companyStatus": "eligible",
+      "companyReasons": []
+    },
+    {
+      "ticker": "DDR",
+      "cik": "894315",
+      "industry": "Financials",
+      "inRefusedLedger": true,
+      "comparability": "non-comparable",
+      "warnings": [
+        "SHORT_HISTORY",
+        "NO_WINDOW_ZERO_START",
+        "NORMALIZED_EPS",
+        "PERSISTENT_STEP_BASE",
+        "CASH_UNAVAILABLE",
+        "ROUTE_UNVERIFIED",
+        "TINY_PRICED_BASE"
+      ],
+      "primaryReasons": [
+        "ROUTE_UNVERIFIED",
+        "CASH_UNAVAILABLE",
+        "TINY_PRICED_BASE"
+      ],
+      "fairValue": 0.63,
+      "price": 15.38,
+      "v3FairValue": 0.63,
+      "v3MarginOfSafety": -2341.27,
+      "companyStatus": "refused",
+      "companyReasons": [
+        "V4_RESEARCH_SHARE_BASIS_CHANGED",
+        "V4_RESEARCH_CASH_LINEAGE_MISSING",
+        "V4_RESEARCH_INPUT_MISSING"
+      ]
+    },
+    {
+      "ticker": "CBL",
+      "cik": "910612",
+      "industry": "Financials",
+      "inRefusedLedger": true,
+      "comparability": "non-comparable",
+      "warnings": [
+        "SHORT_HISTORY",
+        "GROWTH_ABOVE_RETENTION",
+        "NORMALIZED_EPS",
+        "CASH_PERIOD_LAG",
+        "CASH_UNAVAILABLE",
+        "TINY_PRICED_BASE",
+        "PAYOUT_DERIVED",
+        "BASE_TREND_ADJUSTED"
+      ],
+      "primaryReasons": [
+        "CASH_UNAVAILABLE",
+        "TINY_PRICED_BASE"
+      ],
+      "fairValue": 1.23,
+      "price": 13.75,
+      "v3FairValue": 11.56,
+      "v3MarginOfSafety": -18.94,
+      "companyStatus": "refused",
+      "companyReasons": [
+        "V4_RESEARCH_OUTCOME_INCOMPLETE"
+      ]
+    },
+    {
+      "ticker": "PRE",
+      "cik": "911421",
+      "industry": "Financials",
+      "inRefusedLedger": true,
+      "comparability": "scenario",
+      "warnings": [
+        "SHORT_HISTORY",
+        "CLASSIFICATION_UNVERIFIED",
+        "NORMALIZED_EPS",
+        "REGIME_UNCERTAIN",
+        "CASH_PERIOD_LAG",
+        "ROUTE_UNVERIFIED",
+        "BASE_TREND_ADJUSTED",
+        "EXCESS_ROE_EXTENDED"
+      ],
+      "primaryReasons": [
+        "ROUTE_UNVERIFIED"
+      ],
+      "fairValue": 129.13,
+      "price": 138.88,
+      "v3FairValue": 125.32,
+      "v3MarginOfSafety": -10.82,
+      "companyStatus": "refused",
+      "companyReasons": [
+        "V4_RESEARCH_OUTCOME_INCOMPLETE"
+      ]
+    },
+    {
+      "ticker": "RNR",
+      "cik": "913144",
+      "industry": "Financials",
+      "inRefusedLedger": true,
+      "comparability": "scenario",
+      "warnings": [
+        "SHORT_HISTORY",
+        "CLASSIFICATION_UNVERIFIED",
+        "REGIME_UNCERTAIN",
+        "CASH_PERIOD_LAG",
+        "ROUTE_UNVERIFIED",
+        "EXCESS_ROE_EXTENDED"
+      ],
+      "primaryReasons": [
+        "ROUTE_UNVERIFIED"
+      ],
+      "fairValue": 102.19,
+      "price": 106.32,
+      "v3FairValue": 101.3,
+      "v3MarginOfSafety": -4.96,
+      "companyStatus": "refused",
+      "companyReasons": [
+        "V4_RESEARCH_CASH_LINEAGE_MISSING"
+      ]
+    },
+    {
+      "ticker": "CPN",
+      "cik": "916457",
+      "industry": "Wholesale",
+      "inRefusedLedger": true,
+      "comparability": "non-comparable",
+      "warnings": [
+        "SHORT_HISTORY",
+        "GROWTH_ABOVE_RETENTION",
+        "NORMALIZED_EPS",
+        "CASH_PERIOD_LAG",
+        "TINY_PRICED_BASE",
+        "PAYOUT_DERIVED",
+        "BASE_TREND_ADJUSTED"
+      ],
+      "primaryReasons": [
+        "TINY_PRICED_BASE"
+      ],
+      "fairValue": 0.95,
+      "price": 14.6,
+      "v3FairValue": 17.86,
+      "v3MarginOfSafety": 18.25,
+      "companyStatus": "refused",
+      "companyReasons": [
+        "V4_RESEARCH_OUTCOME_INCOMPLETE"
+      ]
+    },
+    {
+      "ticker": "DVA",
+      "cik": "927066",
+      "industry": "Services",
+      "inRefusedLedger": true,
+      "comparability": "scenario",
+      "warnings": [
+        "NORMALIZED_EPS",
+        "PERSISTENT_STEP_BASE",
+        "CASH_PERIOD_LAG",
+        "ROUTE_UNVERIFIED",
+        "PAYOUT_DERIVED",
+        "BASE_TREND_ADJUSTED"
+      ],
+      "primaryReasons": [
+        "ROUTE_UNVERIFIED"
+      ],
+      "fairValue": 77.9,
+      "price": 72.33,
+      "v3FairValue": 67.25,
+      "v3MarginOfSafety": -7.55,
+      "companyStatus": "refused",
+      "companyReasons": [
+        "V4_RESEARCH_SHARE_BASIS_CHANGED"
+      ]
+    }
+  ]
+}
