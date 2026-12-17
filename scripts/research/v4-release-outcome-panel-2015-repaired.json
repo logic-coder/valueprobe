@@ -30,7 +30,7 @@
     ],
     "note": "gzip shards of first-as-filed company facts"
   },
-  "evidenceRepair": "available-to-common EPS; component capex; split-adjusted entry shares; decoupled outcome eligibility",
+  "evidenceRepair": "available-to-common EPS; component capex; split-adjusted entry shares; decoupled outcome eligibility; SIC industry route",
   "market": {
     "bundle": {
       "quotes": [
@@ -13702,6 +13702,7 @@
           "growth": 15,
           "discountRate": 10,
           "model": "owner",
+          "classification": "industry",
           "kernel": {
             "model": "owner",
             "base": 1.9417,
@@ -25301,6 +25302,7 @@
           "growth": 0.0114,
           "discountRate": 10,
           "model": "owner",
+          "classification": "industry",
           "kernel": {
             "model": "owner",
             "base": 0.0013,
@@ -38671,6 +38673,7 @@
           "growth": 15,
           "discountRate": 10,
           "model": "owner",
+          "classification": "industry",
           "kernel": {
             "model": "owner",
             "base": 6.5874,
@@ -51343,6 +51346,7 @@
           "growth": null,
           "discountRate": 10,
           "model": "owner",
+          "classification": "industry",
           "kernel": {
             "model": "owner",
             "base": null,
@@ -63902,6 +63906,7 @@
           "growth": 0,
           "discountRate": 10,
           "model": "owner",
+          "classification": "industry",
           "kernel": {
             "model": "owner",
             "base": 5.2733,
@@ -76434,6 +76439,7 @@
           "growth": null,
           "discountRate": 10,
           "model": "owner",
+          "classification": "industry",
           "kernel": {
             "model": "owner",
             "base": null,
@@ -88845,6 +88851,7 @@
           "growth": 8.61,
           "discountRate": 10,
           "model": "residual",
+          "classification": "industry",
           "kernel": {
             "model": "residual",
             "base": 1.9473,
@@ -88865,7 +88872,6 @@
           "reasons": [],
           "warnings": [
             "SHORT_HISTORY",
-            "CLASSIFICATION_UNVERIFIED",
             "CASH_PERIOD_LAG"
           ],
           "price": 35.75,
@@ -100625,23 +100631,24 @@
       ],
       "v3Forecasts": [
         {
-          "value": 28.52,
+          "value": 18.32,
           "band": {
-            "low": 12.73,
-            "mid": 28.52,
-            "high": 59.8
+            "low": 17.02,
+            "mid": 18.32,
+            "high": 19.79
           },
-          "cashProxy": 1.9465,
+          "cashProxy": 1.15,
           "cashProxyMethod": "v3-eps-base-times-one-plus-growth",
           "decisionAt": "2015-12-31",
           "entryAt": "2015-12-31",
-          "epsBase": 1.9465,
+          "epsBase": 1.15,
           "growth": 0,
           "discountRate": 10,
-          "model": "owner",
+          "model": "residual",
+          "classification": "industry",
           "kernel": {
-            "model": "owner",
-            "base": 1.94645,
+            "model": "residual",
+            "base": 1.15,
             "growthPct": 0,
             "discountRatePct": 10,
             "terminalGrowthRatePct": 4,
@@ -100653,19 +100660,17 @@
             "discountRateUnit": "percent-per-year",
             "terminalGrowthRateUnit": "percent-per-year"
           },
-          "baseKind": "midpoint",
+          "baseKind": "median-fallback",
           "baseMethod": "median-fallback",
           "status": "ok",
           "reasons": [],
           "warnings": [
             "SHORT_HISTORY",
             "NO_WINDOW_ZERO_START",
-            "CASH_MIDPOINT",
-            "NORMALIZED_EPS",
             "CASH_PERIOD_LAG"
           ],
           "price": 23.86,
-          "marginOfSafety": 16.34,
+          "marginOfSafety": -30.24,
           "marginAssessable": true,
           "comparisonStatus": null,
           "quote": {
@@ -113294,18 +113299,23 @@
       ],
       "v3Forecasts": [
         {
-          "value": null,
-          "band": null,
-          "cashProxy": null,
+          "value": 7.78,
+          "band": {
+            "low": 7.22,
+            "mid": 7.78,
+            "high": 8.42
+          },
+          "cashProxy": 0.3547,
           "cashProxyMethod": "v3-eps-base-times-one-plus-growth",
           "decisionAt": "2015-12-31",
           "entryAt": "2015-12-31",
           "epsBase": 0.3547,
           "growth": 0,
           "discountRate": 10,
-          "model": "owner",
+          "model": "residual",
+          "classification": "industry",
           "kernel": {
-            "model": "owner",
+            "model": "residual",
             "base": 0.3547,
             "growthPct": 0,
             "discountRatePct": 10,
@@ -113320,10 +113330,8 @@
           },
           "baseKind": "normalized",
           "baseMethod": "weighted",
-          "status": "refused",
-          "reasons": [
-            "CASH_UNRECONCILED"
-          ],
+          "status": "ok",
+          "reasons": [],
           "warnings": [
             "SHORT_HISTORY",
             "NO_WINDOW_ZERO_START",
@@ -113331,8 +113339,8 @@
             "NORMALIZED_EPS"
           ],
           "price": 14.18,
-          "marginOfSafety": null,
-          "marginAssessable": false,
+          "marginOfSafety": -82.26,
+          "marginAssessable": true,
           "comparisonStatus": null,
           "quote": {
             "cik": 36966,
@@ -125795,18 +125803,23 @@
       ],
       "v3Forecasts": [
         {
-          "value": null,
-          "band": null,
-          "cashProxy": null,
+          "value": 27.56,
+          "band": {
+            "low": 25.57,
+            "mid": 27.56,
+            "high": 29.82
+          },
+          "cashProxy": 1.1727,
           "cashProxyMethod": "v3-eps-base-times-one-plus-growth",
           "decisionAt": "2015-12-31",
           "entryAt": "2015-12-31",
           "epsBase": 1.1727,
           "growth": 0,
           "discountRate": 10,
-          "model": "owner",
+          "model": "residual",
+          "classification": "industry",
           "kernel": {
-            "model": "owner",
+            "model": "residual",
             "base": 1.1727,
             "growthPct": 0,
             "discountRatePct": 10,
@@ -125821,10 +125834,8 @@
           },
           "baseKind": "normalized",
           "baseMethod": "weighted",
-          "status": "refused",
-          "reasons": [
-            "CASH_UNRECONCILED"
-          ],
+          "status": "ok",
+          "reasons": [],
           "warnings": [
             "SHORT_HISTORY",
             "NO_WINDOW_ZERO_START",
@@ -125832,8 +125843,8 @@
             "CASH_PERIOD_LAG"
           ],
           "price": 30.23,
-          "marginOfSafety": null,
-          "marginAssessable": false,
+          "marginOfSafety": -9.69,
+          "marginAssessable": true,
           "comparisonStatus": null,
           "quote": {
             "cik": 763901,
@@ -137520,6 +137531,7 @@
           "growth": null,
           "discountRate": 10,
           "model": "owner",
+          "classification": "industry",
           "kernel": {
             "model": "owner",
             "base": null,
@@ -150153,6 +150165,7 @@
           "growth": null,
           "discountRate": 10,
           "model": "owner",
+          "classification": "industry",
           "kernel": {
             "model": "owner",
             "base": null,
@@ -161118,6 +161131,7 @@
           "growth": null,
           "discountRate": 10,
           "model": "owner",
+          "classification": "industry",
           "kernel": {
             "model": "owner",
             "base": null,
@@ -173665,6 +173679,7 @@
           "growth": null,
           "discountRate": 10,
           "model": "owner",
+          "classification": "industry",
           "kernel": {
             "model": "owner",
             "base": null,
@@ -183099,9 +183114,10 @@
           "epsBase": null,
           "growth": null,
           "discountRate": 10,
-          "model": "residual",
+          "model": "owner",
+          "classification": "industry",
           "kernel": {
-            "model": "residual",
+            "model": "owner",
             "base": null,
             "growthPct": null,
             "discountRatePct": 10,
@@ -195503,6 +195519,7 @@
           "growth": 0,
           "discountRate": 10,
           "model": "owner",
+          "classification": "industry",
           "kernel": {
             "model": "owner",
             "base": null,
@@ -198220,6 +198237,7 @@
           "growth": 0,
           "discountRate": 10,
           "model": "owner",
+          "classification": "industry",
           "kernel": {
             "model": "owner",
             "base": 1.4267,
@@ -210808,6 +210826,7 @@
           "growth": null,
           "discountRate": 10,
           "model": "owner",
+          "classification": "industry",
           "kernel": {
             "model": "owner",
             "base": null,
@@ -223207,6 +223226,7 @@
           "growth": null,
           "discountRate": 10,
           "model": "owner",
+          "classification": "industry",
           "kernel": {
             "model": "owner",
             "base": null,
@@ -232805,6 +232825,7 @@
           "growth": null,
           "discountRate": 10,
           "model": "owner",
+          "classification": "industry",
           "kernel": {
             "model": "owner",
             "base": null,
@@ -245448,6 +245469,7 @@
           "growth": 0,
           "discountRate": 10,
           "model": "owner",
+          "classification": "industry",
           "kernel": {
             "model": "owner",
             "base": 1.5107,
@@ -257998,6 +258020,7 @@
           "growth": 0,
           "discountRate": 10,
           "model": "residual",
+          "classification": "industry",
           "kernel": {
             "model": "residual",
             "base": 1.9913,
@@ -270629,23 +270652,20 @@
       ],
       "v3Forecasts": [
         {
-          "value": 29.62,
-          "band": {
-            "low": 12.94,
-            "mid": 29.62,
-            "high": 54.28
-          },
-          "cashProxy": 2.0216,
+          "value": null,
+          "band": null,
+          "cashProxy": null,
           "cashProxyMethod": "v3-eps-base-times-one-plus-growth",
           "decisionAt": "2015-12-31",
           "entryAt": "2015-12-31",
-          "epsBase": 2.0216,
+          "epsBase": 1.5533,
           "growth": 0,
           "discountRate": 10,
-          "model": "owner",
+          "model": "residual",
+          "classification": "industry",
           "kernel": {
-            "model": "owner",
-            "base": 2.0216,
+            "model": "residual",
+            "base": 1.5533,
             "growthPct": 0,
             "discountRatePct": 10,
             "terminalGrowthRatePct": 4,
@@ -270657,20 +270677,20 @@
             "discountRateUnit": "percent-per-year",
             "terminalGrowthRateUnit": "percent-per-year"
           },
-          "baseKind": "midpoint",
+          "baseKind": "normalized",
           "baseMethod": "weighted",
-          "status": "ok",
-          "reasons": [],
+          "status": "refused",
+          "reasons": [
+            "NO_BOOK"
+          ],
           "warnings": [
             "SHORT_HISTORY",
-            "CASH_MIDPOINT",
-            "NORMALIZED_EPS",
             "REGIME_UNCERTAIN",
             "CASH_PERIOD_LAG"
           ],
           "price": 28.9,
-          "marginOfSafety": 2.43,
-          "marginAssessable": true,
+          "marginOfSafety": null,
+          "marginAssessable": false,
           "comparisonStatus": null,
           "quote": {
             "cik": 1056288,
@@ -283044,6 +283064,7 @@
           "growth": 0,
           "discountRate": 10,
           "model": "residual",
+          "classification": "industry",
           "kernel": {
             "model": "residual",
             "base": 0.7967,
@@ -283064,7 +283085,6 @@
           "reasons": [],
           "warnings": [
             "SHORT_HISTORY",
-            "CLASSIFICATION_UNVERIFIED",
             "REGIME_UNCERTAIN",
             "CASH_PERIOD_LAG"
           ],
@@ -295797,6 +295817,7 @@
           "growth": 14.5174,
           "discountRate": 10,
           "model": "owner",
+          "classification": "industry",
           "kernel": {
             "model": "owner",
             "base": 1.0233,
@@ -308412,6 +308433,7 @@
           "growth": 15,
           "discountRate": 10,
           "model": "owner",
+          "classification": "industry",
           "kernel": {
             "model": "owner",
             "base": 4.475,
@@ -321014,6 +321036,7 @@
           "growth": 0,
           "discountRate": 10,
           "model": "owner",
+          "classification": "industry",
           "kernel": {
             "model": "owner",
             "base": 3.13965,
@@ -333635,6 +333658,7 @@
           "growth": 9.34,
           "discountRate": 10,
           "model": "owner",
+          "classification": "industry",
           "kernel": {
             "model": "owner",
             "base": 7.8133,
@@ -346275,6 +346299,7 @@
           "growth": 14.5894,
           "discountRate": 10,
           "model": "owner",
+          "classification": "industry",
           "kernel": {
             "model": "owner",
             "base": 3.1107,
@@ -349704,6 +349729,7 @@
           "growth": 1.98,
           "discountRate": 10,
           "model": "owner",
+          "classification": "industry",
           "kernel": {
             "model": "owner",
             "base": 1.7207,
@@ -355447,6 +355473,7 @@
           "growth": 0,
           "discountRate": 10,
           "model": "owner",
+          "classification": "industry",
           "kernel": {
             "model": "owner",
             "base": 0.6843,
@@ -368053,6 +368080,7 @@
           "growth": 15,
           "discountRate": 10,
           "model": "owner",
+          "classification": "industry",
           "kernel": {
             "model": "owner",
             "base": 0.76,
@@ -379939,6 +379967,7 @@
           "growth": 0,
           "discountRate": 10,
           "model": "owner",
+          "classification": "industry",
           "kernel": {
             "model": "owner",
             "base": 0.95,
@@ -382679,6 +382708,7 @@
           "growth": 15,
           "discountRate": 10,
           "model": "owner",
+          "classification": "industry",
           "kernel": {
             "model": "owner",
             "base": 0.7433,
@@ -394591,6 +394621,7 @@
           "growth": 0,
           "discountRate": 10,
           "model": "owner",
+          "classification": "industry",
           "kernel": {
             "model": "owner",
             "base": 0.9919,
@@ -406178,6 +406209,7 @@
           "growth": 0,
           "discountRate": 10,
           "model": "owner",
+          "classification": "industry",
           "kernel": {
             "model": "owner",
             "base": 1.33135,
@@ -416719,6 +416751,7 @@
           "growth": 0,
           "discountRate": 10,
           "model": "owner",
+          "classification": "industry",
           "kernel": {
             "model": "owner",
             "base": 0.0483,
@@ -429951,6 +429984,7 @@
           "growth": null,
           "discountRate": 10,
           "model": "owner",
+          "classification": "industry",
           "kernel": {
             "model": "owner",
             "base": null,
@@ -434688,6 +434722,7 @@
           "growth": 15,
           "discountRate": 10,
           "model": "owner",
+          "classification": "industry",
           "kernel": {
             "model": "owner",
             "base": 4.4117,
@@ -447956,6 +447991,7 @@
           "growth": 15,
           "discountRate": 10,
           "model": "owner",
+          "classification": "industry",
           "kernel": {
             "model": "owner",
             "base": 2.8883,
@@ -460385,6 +460421,7 @@
           "growth": null,
           "discountRate": 10,
           "model": "residual",
+          "classification": "industry",
           "kernel": {
             "model": "residual",
             "base": null,
@@ -472824,9 +472861,10 @@
           "epsBase": null,
           "growth": null,
           "discountRate": 10,
-          "model": "owner",
+          "model": "residual",
+          "classification": "industry",
           "kernel": {
-            "model": "owner",
+            "model": "residual",
             "base": null,
             "growthPct": null,
             "discountRatePct": 10,
@@ -479768,6 +479806,7 @@
           "growth": 0,
           "discountRate": 10,
           "model": "residual",
+          "classification": "industry",
           "kernel": {
             "model": "residual",
             "base": 2.09,
@@ -479790,7 +479829,6 @@
             "SHORT_HISTORY",
             "NO_WINDOW_ZERO_START",
             "PRICE_MISSING",
-            "CLASSIFICATION_UNVERIFIED",
             "NORMALIZED_EPS",
             "CASH_PERIOD_LAG"
           ],
@@ -492060,6 +492098,7 @@
           "growth": 0,
           "discountRate": 10,
           "model": "residual",
+          "classification": "industry",
           "kernel": {
             "model": "residual",
             "base": 0.3957,
@@ -492081,7 +492120,6 @@
           "warnings": [
             "SHORT_HISTORY",
             "NO_WINDOW_ZERO_START",
-            "CLASSIFICATION_UNVERIFIED",
             "CASH_PERIOD_LAG"
           ],
           "price": 7.4,
@@ -504609,6 +504647,7 @@
           "growth": 11.03,
           "discountRate": 10,
           "model": "owner",
+          "classification": "industry",
           "kernel": {
             "model": "owner",
             "base": 0.5374,
@@ -508696,6 +508735,7 @@
           "growth": 0,
           "discountRate": 10,
           "model": "owner",
+          "classification": "industry",
           "kernel": {
             "model": "owner",
             "base": 3.3917,
@@ -516655,6 +516695,7 @@
           "growth": null,
           "discountRate": 10,
           "model": "owner",
+          "classification": "industry",
           "kernel": {
             "model": "owner",
             "base": null,
@@ -529349,22 +529390,19 @@
       ],
       "v3Forecasts": [
         {
-          "value": 57.51,
-          "band": {
-            "low": 39.3,
-            "mid": 57.51,
-            "high": 92.08
-          },
-          "cashProxy": 2.5258,
+          "value": null,
+          "band": null,
+          "cashProxy": null,
           "cashProxyMethod": "v3-eps-base-times-one-plus-growth",
           "decisionAt": "2015-12-31",
           "entryAt": "2015-12-31",
           "epsBase": 2.2187,
           "growth": 13.84,
           "discountRate": 10,
-          "model": "owner",
+          "model": "residual",
+          "classification": "industry",
           "kernel": {
-            "model": "owner",
+            "model": "residual",
             "base": 2.2187,
             "growthPct": 13.84,
             "discountRatePct": 10,
@@ -529379,16 +529417,17 @@
           },
           "baseKind": "normalized",
           "baseMethod": "weighted",
-          "status": "ok",
-          "reasons": [],
+          "status": "refused",
+          "reasons": [
+            "NO_BOOK"
+          ],
           "warnings": [
             "SHORT_HISTORY",
-            "CASH_DIVERGENCE",
             "CASH_PERIOD_LAG"
           ],
           "price": 53.33,
-          "marginOfSafety": 7.27,
-          "marginAssessable": true,
+          "marginOfSafety": null,
+          "marginAssessable": false,
           "comparisonStatus": null,
           "quote": {
             "cik": 1120193,
@@ -541817,9 +541856,10 @@
           "epsBase": null,
           "growth": null,
           "discountRate": 10,
-          "model": "owner",
+          "model": "residual",
+          "classification": "industry",
           "kernel": {
-            "model": "owner",
+            "model": "residual",
             "base": null,
             "growthPct": null,
             "discountRatePct": 10,
@@ -547190,6 +547230,7 @@
           "growth": null,
           "discountRate": 10,
           "model": "owner",
+          "classification": "industry",
           "kernel": {
             "model": "owner",
             "base": null,
@@ -550925,6 +550966,7 @@
           "growth": null,
           "discountRate": 10,
           "model": "owner",
+          "classification": "industry",
           "kernel": {
             "model": "owner",
             "base": null,
@@ -563578,6 +563620,7 @@
           "growth": 0,
           "discountRate": 10,
           "model": "owner",
+          "classification": "industry",
           "kernel": {
             "model": "owner",
             "base": 1.50365,
@@ -576942,11 +576985,11 @@
       ],
       "v3Forecasts": [
         {
-          "value": 29.2,
+          "value": 15.74,
           "band": {
-            "low": 16.61,
-            "mid": 29.2,
-            "high": 43.46
+            "low": 14.65,
+            "mid": 15.74,
+            "high": 16.94
           },
           "cashProxy": 1.9933,
           "cashProxyMethod": "v3-eps-base-times-one-plus-growth",
@@ -576955,9 +576998,10 @@
           "epsBase": 1.9933,
           "growth": 0,
           "discountRate": 10,
-          "model": "owner",
+          "model": "residual",
+          "classification": "industry",
           "kernel": {
-            "model": "owner",
+            "model": "residual",
             "base": 1.9933,
             "growthPct": 0,
             "discountRatePct": 10,
@@ -576978,7 +577022,7 @@
             "REGIME_UNCERTAIN"
           ],
           "price": 32.6,
-          "marginOfSafety": -11.64,
+          "marginOfSafety": -107.12,
           "marginAssessable": true,
           "comparisonStatus": null,
           "quote": {
@@ -589594,6 +589638,7 @@
           "growth": 12.0898,
           "discountRate": 10,
           "model": "owner",
+          "classification": "industry",
           "kernel": {
             "model": "owner",
             "base": 2.3731,
@@ -602210,6 +602255,7 @@
           "growth": 0,
           "discountRate": 10,
           "model": "owner",
+          "classification": "industry",
           "kernel": {
             "model": "owner",
             "base": 1.2083,
@@ -610179,6 +610225,7 @@
           "growth": 0,
           "discountRate": 10,
           "model": "owner",
+          "classification": "industry",
           "kernel": {
             "model": "owner",
             "base": 0.52735,
@@ -619802,6 +619849,7 @@
           "growth": 0,
           "discountRate": 10,
           "model": "owner",
+          "classification": "industry",
           "kernel": {
             "model": "owner",
             "base": 3.3213,
@@ -633090,6 +633138,7 @@
           "growth": 15,
           "discountRate": 10,
           "model": "owner",
+          "classification": "industry",
           "kernel": {
             "model": "owner",
             "base": 1.4783,
@@ -645663,6 +645712,7 @@
           "growth": null,
           "discountRate": 10,
           "model": "owner",
+          "classification": "industry",
           "kernel": {
             "model": "owner",
             "base": null,
@@ -650402,6 +650452,7 @@
           "growth": 0,
           "discountRate": 10,
           "model": "owner",
+          "classification": "industry",
           "kernel": {
             "model": "owner",
             "base": 1.162,
@@ -654100,6 +654151,7 @@
           "growth": null,
           "discountRate": 10,
           "model": "owner",
+          "classification": "industry",
           "kernel": {
             "model": "owner",
             "base": null,
@@ -666713,6 +666765,7 @@
           "growth": 15,
           "discountRate": 10,
           "model": "owner",
+          "classification": "industry",
           "kernel": {
             "model": "owner",
             "base": 1.5654,
@@ -679306,6 +679359,7 @@
           "growth": null,
           "discountRate": 10,
           "model": "owner",
+          "classification": "industry",
           "kernel": {
             "model": "owner",
             "base": null,
@@ -682730,6 +682784,7 @@
           "growth": 15,
           "discountRate": 10,
           "model": "owner",
+          "classification": "industry",
           "kernel": {
             "model": "owner",
             "base": 3.1283,
@@ -691071,6 +691126,7 @@
           "growth": 7.04,
           "discountRate": 10,
           "model": "owner",
+          "classification": "industry",
           "kernel": {
             "model": "owner",
             "base": 3.906,
@@ -703645,6 +703701,7 @@
           "growth": 15,
           "discountRate": 10,
           "model": "owner",
+          "classification": "industry",
           "kernel": {
             "model": "owner",
             "base": 0.608,
@@ -708381,6 +708438,7 @@
           "growth": 0,
           "discountRate": 10,
           "model": "owner",
+          "classification": "industry",
           "kernel": {
             "model": "owner",
             "base": 0.1867,
@@ -720924,6 +720982,7 @@
           "growth": null,
           "discountRate": 10,
           "model": "owner",
+          "classification": "industry",
           "kernel": {
             "model": "owner",
             "base": null,
@@ -733557,18 +733616,23 @@
       ],
       "v3Forecasts": [
         {
-          "value": null,
-          "band": null,
-          "cashProxy": null,
+          "value": 11.54,
+          "band": {
+            "low": 10.5,
+            "mid": 11.54,
+            "high": 12.61
+          },
+          "cashProxy": 1.861,
           "cashProxyMethod": "v3-eps-base-times-one-plus-growth",
           "decisionAt": "2015-12-31",
           "entryAt": "2015-12-31",
           "epsBase": 1.6183,
           "growth": 15,
           "discountRate": 10,
-          "model": "owner",
+          "model": "residual",
+          "classification": "industry",
           "kernel": {
-            "model": "owner",
+            "model": "residual",
             "base": 1.6183,
             "growthPct": 15,
             "discountRatePct": 10,
@@ -733583,10 +733647,8 @@
           },
           "baseKind": "persistent-step",
           "baseMethod": "persistent-step",
-          "status": "refused",
-          "reasons": [
-            "CASH_UNRECONCILED"
-          ],
+          "status": "ok",
+          "reasons": [],
           "warnings": [
             "CAPPED_GROWTH",
             "SHORT_HISTORY",
@@ -733595,8 +733657,8 @@
             "PERSISTENT_STEP_BASE"
           ],
           "price": 54.23,
-          "marginOfSafety": null,
-          "marginAssessable": false,
+          "marginOfSafety": -369.93,
+          "marginAssessable": true,
           "comparisonStatus": null,
           "quote": {
             "cik": 1071739,
@@ -746185,6 +746247,7 @@
           "growth": 9.4,
           "discountRate": 10,
           "model": "owner",
+          "classification": "industry",
           "kernel": {
             "model": "owner",
             "base": 3.105,
@@ -748273,6 +748336,7 @@
           "growth": 0,
           "discountRate": 10,
           "model": "owner",
+          "classification": "industry",
           "kernel": {
             "model": "owner",
             "base": 0.348,
@@ -760694,6 +760758,7 @@
           "growth": 11.26,
           "discountRate": 10,
           "model": "owner",
+          "classification": "industry",
           "kernel": {
             "model": "owner",
             "base": 3.83,
@@ -773375,6 +773440,7 @@
           "growth": null,
           "discountRate": 10,
           "model": "owner",
+          "classification": "industry",
           "kernel": {
             "model": "owner",
             "base": null,
@@ -775459,6 +775525,7 @@
           "growth": null,
           "discountRate": 10,
           "model": "owner",
+          "classification": "industry",
           "kernel": {
             "model": "owner",
             "base": null,
@@ -787910,6 +787977,7 @@
           "growth": 0,
           "discountRate": 10,
           "model": "owner",
+          "classification": "industry",
           "kernel": {
             "model": "owner",
             "base": 0.181,
@@ -800522,6 +800590,7 @@
           "growth": 0,
           "discountRate": 10,
           "model": "owner",
+          "classification": "industry",
           "kernel": {
             "model": "owner",
             "base": 0.688,
@@ -813131,6 +813200,7 @@
           "growth": 5.2,
           "discountRate": 10,
           "model": "owner",
+          "classification": "industry",
           "kernel": {
             "model": "owner",
             "base": 1.9993,
@@ -825778,6 +825848,7 @@
           "growth": 15,
           "discountRate": 10,
           "model": "owner",
+          "classification": "industry",
           "kernel": {
             "model": "owner",
             "base": 2.575,
@@ -832526,6 +832597,7 @@
           "growth": 0,
           "discountRate": 10,
           "model": "owner",
+          "classification": "industry",
           "kernel": {
             "model": "owner",
             "base": 1.4333,
@@ -844525,6 +844597,7 @@
           "growth": 0,
           "discountRate": 10,
           "model": "owner",
+          "classification": "industry",
           "kernel": {
             "model": "owner",
             "base": 0.83345,
@@ -857145,6 +857218,7 @@
           "growth": 15,
           "discountRate": 10,
           "model": "owner",
+          "classification": "industry",
           "kernel": {
             "model": "owner",
             "base": 2.9983,
@@ -869840,6 +869914,7 @@
           "growth": null,
           "discountRate": 10,
           "model": "owner",
+          "classification": "industry",
           "kernel": {
             "model": "owner",
             "base": null,
@@ -882409,6 +882484,7 @@
           "growth": 0,
           "discountRate": 10,
           "model": "owner",
+          "classification": "industry",
           "kernel": {
             "model": "owner",
             "base": 1.054,
@@ -893074,6 +893150,7 @@
           "growth": 0,
           "discountRate": 10,
           "model": "owner",
+          "classification": "industry",
           "kernel": {
             "model": "owner",
             "base": 1.94605,
@@ -902105,6 +902182,7 @@
           "growth": 0,
           "discountRate": 10,
           "model": "owner",
+          "classification": "industry",
           "kernel": {
             "model": "owner",
             "base": 0.6283,
@@ -915366,6 +915444,7 @@
           "growth": 0.61,
           "discountRate": 10,
           "model": "owner",
+          "classification": "industry",
           "kernel": {
             "model": "owner",
             "base": 4.258,
@@ -919760,6 +919839,7 @@
           "growth": 0,
           "discountRate": 10,
           "model": "owner",
+          "classification": "industry",
           "kernel": {
             "model": "owner",
             "base": 4.42375,
@@ -926412,6 +926492,7 @@
           "growth": 9.712,
           "discountRate": 10,
           "model": "owner",
+          "classification": "industry",
           "kernel": {
             "model": "owner",
             "base": 0.814,
@@ -931085,6 +931166,7 @@
           "growth": null,
           "discountRate": 10,
           "model": "owner",
+          "classification": "industry",
           "kernel": {
             "model": "owner",
             "base": null,
@@ -943581,6 +943663,7 @@
           "growth": 0,
           "discountRate": 10,
           "model": "residual",
+          "classification": "industry",
           "kernel": {
             "model": "residual",
             "base": 4.6207,
@@ -954250,23 +954333,24 @@
       ],
       "v3Forecasts": [
         {
-          "value": 210.89,
+          "value": 29.67,
           "band": {
-            "low": 79.7,
-            "mid": 210.89,
-            "high": 466.11
+            "low": 26.96,
+            "mid": 29.67,
+            "high": 32.4
           },
-          "cashProxy": 8.9315,
+          "cashProxy": 4.947,
           "cashProxyMethod": "v3-eps-base-times-one-plus-growth",
           "decisionAt": "2015-12-31",
           "entryAt": "2015-12-31",
-          "epsBase": 7.7665,
+          "epsBase": 4.3017,
           "growth": 15,
           "discountRate": 10,
-          "model": "owner",
+          "model": "residual",
+          "classification": "industry",
           "kernel": {
-            "model": "owner",
-            "base": 7.7665,
+            "model": "residual",
+            "base": 4.3017,
             "growthPct": 15,
             "discountRatePct": 10,
             "terminalGrowthRatePct": 4,
@@ -954278,20 +954362,19 @@
             "discountRateUnit": "percent-per-year",
             "terminalGrowthRateUnit": "percent-per-year"
           },
-          "baseKind": "midpoint",
+          "baseKind": "persistent-step",
           "baseMethod": "persistent-step",
           "status": "ok",
           "reasons": [],
           "warnings": [
             "CAPPED_GROWTH",
             "SHORT_HISTORY",
-            "CASH_MIDPOINT",
             "NORMALIZED_EPS",
             "PERSISTENT_STEP_BASE",
             "CASH_PERIOD_LAG"
           ],
           "price": 62.98,
-          "marginOfSafety": 70.14,
+          "marginOfSafety": -112.27,
           "marginAssessable": true,
           "comparisonStatus": null,
           "quote": {
@@ -966673,11 +966756,11 @@
       ],
       "v3Forecasts": [
         {
-          "value": 90.96,
+          "value": 49.96,
           "band": {
-            "low": 62.82,
-            "mid": 90.96,
-            "high": 149.18
+            "low": 46.12,
+            "mid": 49.96,
+            "high": 54.44
           },
           "cashProxy": 5.1817,
           "cashProxyMethod": "v3-eps-base-times-one-plus-growth",
@@ -966686,9 +966769,10 @@
           "epsBase": 4.906,
           "growth": 5.62,
           "discountRate": 10,
-          "model": "owner",
+          "model": "residual",
+          "classification": "industry",
           "kernel": {
-            "model": "owner",
+            "model": "residual",
             "base": 4.906,
             "growthPct": 5.62,
             "discountRatePct": 10,
@@ -966707,12 +966791,10 @@
           "reasons": [],
           "warnings": [
             "SHORT_HISTORY",
-            "CASH_DIVERGENCE",
-            "OWNER_BASE_GAP",
             "CASH_PERIOD_LAG"
           ],
           "price": 73.47,
-          "marginOfSafety": 19.23,
+          "marginOfSafety": -47.06,
           "marginAssessable": true,
           "comparisonStatus": null,
           "quote": {
@@ -978981,6 +979063,7 @@
           "growth": 15,
           "discountRate": 10,
           "model": "residual",
+          "classification": "industry",
           "kernel": {
             "model": "residual",
             "base": 4.0727,
@@ -979002,7 +979085,6 @@
           "warnings": [
             "CAPPED_GROWTH",
             "SHORT_HISTORY",
-            "CLASSIFICATION_UNVERIFIED",
             "NORMALIZED_EPS",
             "CASH_PERIOD_LAG"
           ],
@@ -981678,6 +981760,7 @@
           "growth": 3,
           "discountRate": 10,
           "model": "residual",
+          "classification": "industry",
           "kernel": {
             "model": "residual",
             "base": 7.6407,
@@ -994310,23 +994393,24 @@
       ],
       "v3Forecasts": [
         {
-          "value": 530.22,
+          "value": 343.6,
           "band": {
-            "low": 247.48,
-            "mid": 530.22,
-            "high": 1156.07
+            "low": 318.15,
+            "mid": 343.6,
+            "high": 372.35
           },
-          "cashProxy": 34.3118,
+          "cashProxy": 22.7297,
           "cashProxyMethod": "v3-eps-base-times-one-plus-growth",
           "decisionAt": "2015-12-31",
           "entryAt": "2015-12-31",
-          "epsBase": 33.7549,
+          "epsBase": 22.3607,
           "growth": 1.65,
           "discountRate": 10,
-          "model": "owner",
+          "model": "residual",
+          "classification": "industry",
           "kernel": {
-            "model": "owner",
-            "base": 33.754850000000005,
+            "model": "residual",
+            "base": 22.3607,
             "growthPct": 1.65,
             "discountRatePct": 10,
             "terminalGrowthRatePct": 4,
@@ -994338,17 +994422,17 @@
             "discountRateUnit": "percent-per-year",
             "terminalGrowthRateUnit": "percent-per-year"
           },
-          "baseKind": "midpoint",
+          "baseKind": "normalized",
           "baseMethod": "weighted",
           "status": "ok",
           "reasons": [],
           "warnings": [
             "SHORT_HISTORY",
-            "CASH_MIDPOINT",
+            "NORMALIZED_EPS",
             "CASH_PERIOD_LAG"
           ],
           "price": 801.86,
-          "marginOfSafety": -51.23,
+          "marginOfSafety": -133.37,
           "marginAssessable": true,
           "comparisonStatus": null,
           "quote": {
@@ -997035,6 +997119,7 @@
           "growth": 0,
           "discountRate": 10,
           "model": "residual",
+          "classification": "industry",
           "kernel": {
             "model": "residual",
             "base": 12.276,
@@ -997055,7 +997140,6 @@
           "reasons": [],
           "warnings": [
             "SHORT_HISTORY",
-            "CLASSIFICATION_UNVERIFIED",
             "NORMALIZED_EPS",
             "REGIME_UNCERTAIN",
             "CASH_PERIOD_LAG"
@@ -1009599,6 +1009683,7 @@
           "growth": 0,
           "discountRate": 10,
           "model": "residual",
+          "classification": "industry",
           "kernel": {
             "model": "residual",
             "base": 4.132,
@@ -1009619,7 +1009704,6 @@
           "reasons": [],
           "warnings": [
             "SHORT_HISTORY",
-            "CLASSIFICATION_UNVERIFIED",
             "NORMALIZED_EPS",
             "REGIME_UNCERTAIN",
             "CASH_PERIOD_LAG"
@@ -1022085,6 +1022169,7 @@
           "growth": 0,
           "discountRate": 10,
           "model": "residual",
+          "classification": "industry",
           "kernel": {
             "model": "residual",
             "base": 10.9867,
@@ -1022105,7 +1022190,6 @@
           "reasons": [],
           "warnings": [
             "SHORT_HISTORY",
-            "CLASSIFICATION_UNVERIFIED",
             "REGIME_UNCERTAIN",
             "CASH_PERIOD_LAG"
           ],
@@ -1026750,11 +1026834,11 @@
       ],
       "v3Forecasts": [
         {
-          "value": 71.08,
+          "value": 39.64,
           "band": {
-            "low": 40.43,
-            "mid": 71.08,
-            "high": 105.77
+            "low": 36.91,
+            "mid": 39.64,
+            "high": 42.69
           },
           "cashProxy": 4.8517,
           "cashProxyMethod": "v3-eps-base-times-one-plus-growth",
@@ -1026763,9 +1026847,10 @@
           "epsBase": 4.8517,
           "growth": 0,
           "discountRate": 10,
-          "model": "owner",
+          "model": "residual",
+          "classification": "industry",
           "kernel": {
-            "model": "owner",
+            "model": "residual",
             "base": 4.8517,
             "growthPct": 0,
             "discountRatePct": 10,
@@ -1026784,12 +1026869,11 @@
           "reasons": [],
           "warnings": [
             "SHORT_HISTORY",
-            "OWNER_BASE_GAP",
             "REGIME_UNCERTAIN",
             "PERSISTENT_STEP_BASE"
           ],
           "price": 45.07,
-          "marginOfSafety": 36.59,
+          "marginOfSafety": -13.7,
           "marginAssessable": true,
           "comparisonStatus": null,
           "quote": {
@@ -1039240,6 +1039324,7 @@
           "growth": 0,
           "discountRate": 10,
           "model": "residual",
+          "classification": "industry",
           "kernel": {
             "model": "residual",
             "base": 50.674,
@@ -1039261,7 +1039346,6 @@
           "warnings": [
             "SHORT_HISTORY",
             "STALE_DATA",
-            "CLASSIFICATION_UNVERIFIED",
             "REGIME_UNCERTAIN"
           ],
           "price": 747.3,
@@ -1051857,6 +1051941,7 @@
           "growth": 15,
           "discountRate": 10,
           "model": "owner",
+          "classification": "industry",
           "kernel": {
             "model": "owner",
             "base": 39.4817,
@@ -1064504,6 +1064589,7 @@
           "growth": 9.21,
           "discountRate": 10,
           "model": "owner",
+          "classification": "industry",
           "kernel": {
             "model": "owner",
             "base": 1.1417,
@@ -1077134,6 +1077220,7 @@
           "growth": 15,
           "discountRate": 10,
           "model": "owner",
+          "classification": "industry",
           "kernel": {
             "model": "owner",
             "base": 3.7217,
@@ -1079904,6 +1079991,7 @@
           "growth": 0,
           "discountRate": 10,
           "model": "owner",
+          "classification": "industry",
           "kernel": {
             "model": "owner",
             "base": 0.0753,
@@ -1083935,6 +1084023,7 @@
           "growth": null,
           "discountRate": 10,
           "model": "owner",
+          "classification": "industry",
           "kernel": {
             "model": "owner",
             "base": null,
@@ -1091884,6 +1091973,7 @@
           "growth": null,
           "discountRate": 10,
           "model": "owner",
+          "classification": "industry",
           "kernel": {
             "model": "owner",
             "base": null,
@@ -1104525,6 +1104615,7 @@
           "growth": 15,
           "discountRate": 10,
           "model": "owner",
+          "classification": "industry",
           "kernel": {
             "model": "owner",
             "base": 3.66,
@@ -1117047,6 +1117138,7 @@
           "growth": 7.94,
           "discountRate": 10,
           "model": "owner",
+          "classification": "industry",
           "kernel": {
             "model": "owner",
             "base": 0.848,
@@ -1129760,6 +1129852,7 @@
           "growth": 0,
           "discountRate": 10,
           "model": "owner",
+          "classification": "industry",
           "kernel": {
             "model": "owner",
             "base": 0.502,
@@ -1141706,6 +1141799,7 @@
           "growth": null,
           "discountRate": 10,
           "model": "owner",
+          "classification": "industry",
           "kernel": {
             "model": "owner",
             "base": null,
@@ -1154392,6 +1154486,7 @@
           "growth": 0,
           "discountRate": 10,
           "model": "owner",
+          "classification": "industry",
           "kernel": {
             "model": "owner",
             "base": 4.1133,
@@ -1165352,6 +1165447,7 @@
           "growth": 0,
           "discountRate": 10,
           "model": "owner",
+          "classification": "industry",
           "kernel": {
             "model": "owner",
             "base": 1.49,
@@ -1178059,6 +1178155,7 @@
           "growth": 0,
           "discountRate": 10,
           "model": "owner",
+          "classification": "industry",
           "kernel": {
             "model": "owner",
             "base": 0.442,
@@ -1190708,6 +1190805,7 @@
           "growth": 15,
           "discountRate": 10,
           "model": "owner",
+          "classification": "industry",
           "kernel": {
             "model": "owner",
             "base": 1.8013,
@@ -1203341,6 +1203439,7 @@
           "growth": 0,
           "discountRate": 10,
           "model": "owner",
+          "classification": "industry",
           "kernel": {
             "model": "owner",
             "base": 2.126,
@@ -1216010,6 +1216109,7 @@
           "growth": 15,
           "discountRate": 10,
           "model": "owner",
+          "classification": "industry",
           "kernel": {
             "model": "owner",
             "base": 1.87,
@@ -1228580,6 +1228680,7 @@
           "growth": 0,
           "discountRate": 10,
           "model": "owner",
+          "classification": "industry",
           "kernel": {
             "model": "owner",
             "base": 0.765,
@@ -1241958,6 +1242059,7 @@
           "growth": 12.57,
           "discountRate": 10,
           "model": "owner",
+          "classification": "industry",
           "kernel": {
             "model": "owner",
             "base": 3.2183,
@@ -1248630,6 +1248732,7 @@
           "growth": 0,
           "discountRate": 10,
           "model": "owner",
+          "classification": "industry",
           "kernel": {
             "model": "owner",
             "base": 5.7353,
@@ -1260222,6 +1260325,7 @@
           "growth": 2.81,
           "discountRate": 10,
           "model": "owner",
+          "classification": "industry",
           "kernel": {
             "model": "owner",
             "base": 2.03,
@@ -1273560,6 +1273664,7 @@
           "growth": 0,
           "discountRate": 10,
           "model": "owner",
+          "classification": "industry",
           "kernel": {
             "model": "owner",
             "base": 1.23,
@@ -1286079,6 +1286184,7 @@
           "growth": null,
           "discountRate": 10,
           "model": "owner",
+          "classification": "industry",
           "kernel": {
             "model": "owner",
             "base": null,
@@ -1297721,11 +1297827,11 @@
       ],
       "v3Forecasts": [
         {
-          "value": 32.17,
+          "value": 10.72,
           "band": {
-            "low": 23.23,
-            "mid": 32.17,
-            "high": 52.39
+            "low": 9.88,
+            "mid": 10.72,
+            "high": 11.86
           },
           "cashProxy": 2.1212,
           "cashProxyMethod": "v3-eps-base-times-one-plus-growth",
@@ -1297734,9 +1297840,10 @@
           "epsBase": 2.0987,
           "growth": 1.07,
           "discountRate": 10,
-          "model": "owner",
+          "model": "residual",
+          "classification": "industry",
           "kernel": {
-            "model": "owner",
+            "model": "residual",
             "base": 2.0987,
             "growthPct": 1.07,
             "discountRatePct": 10,
@@ -1297759,7 +1297866,7 @@
             "CASH_PERIOD_LAG"
           ],
           "price": 80.26,
-          "marginOfSafety": -149.49,
+          "marginOfSafety": -648.69,
           "marginAssessable": true,
           "comparisonStatus": null,
           "quote": {
@@ -1310249,6 +1310356,7 @@
           "growth": 8.11,
           "discountRate": 10,
           "model": "owner",
+          "classification": "industry",
           "kernel": {
             "model": "owner",
             "base": 1.9893,
@@ -1321806,6 +1321914,7 @@
           "growth": 0,
           "discountRate": 10,
           "model": "owner",
+          "classification": "industry",
           "kernel": {
             "model": "owner",
             "base": null,
@@ -1328490,6 +1328599,7 @@
           "growth": null,
           "discountRate": 10,
           "model": "owner",
+          "classification": "industry",
           "kernel": {
             "model": "owner",
             "base": null,
@@ -1333193,6 +1333303,7 @@
           "growth": null,
           "discountRate": 10,
           "model": "owner",
+          "classification": "industry",
           "kernel": {
             "model": "owner",
             "base": null,
@@ -1344006,6 +1344117,7 @@
           "growth": 0,
           "discountRate": 10,
           "model": "owner",
+          "classification": "industry",
           "kernel": {
             "model": "owner",
             "base": 1.8,
@@ -1356570,6 +1356682,7 @@
           "growth": null,
           "discountRate": 10,
           "model": "owner",
+          "classification": "industry",
           "kernel": {
             "model": "owner",
             "base": null,
@@ -1361188,6 +1361301,7 @@
           "growth": null,
           "discountRate": 10,
           "model": "owner",
+          "classification": "industry",
           "kernel": {
             "model": "owner",
             "base": null,
@@ -1367793,6 +1367907,7 @@
           "growth": 8.1913,
           "discountRate": 10,
           "model": "owner",
+          "classification": "industry",
           "kernel": {
             "model": "owner",
             "base": 3.9433,
@@ -1380266,6 +1380381,7 @@
           "growth": 15,
           "discountRate": 10,
           "model": "owner",
+          "classification": "industry",
           "kernel": {
             "model": "owner",
             "base": 2.0317,
@@ -1392703,6 +1392819,7 @@
           "growth": 0,
           "discountRate": 10,
           "model": "owner",
+          "classification": "industry",
           "kernel": {
             "model": "owner",
             "base": 2.2583,
@@ -1404172,6 +1404289,7 @@
           "growth": 10.8693,
           "discountRate": 10,
           "model": "owner",
+          "classification": "industry",
           "kernel": {
             "model": "owner",
             "base": 2.90855,
@@ -1416583,6 +1416701,7 @@
           "growth": 0,
           "discountRate": 10,
           "model": "owner",
+          "classification": "industry",
           "kernel": {
             "model": "owner",
             "base": 0.189,
@@ -1418649,6 +1418768,7 @@
           "growth": null,
           "discountRate": 10,
           "model": "owner",
+          "classification": "industry",
           "kernel": {
             "model": "owner",
             "base": null,
@@ -1431227,6 +1431347,7 @@
           "growth": 0,
           "discountRate": 10,
           "model": "owner",
+          "classification": "industry",
           "kernel": {
             "model": "owner",
             "base": 1.8833,
@@ -1437835,6 +1437956,7 @@
           "growth": null,
           "discountRate": 10,
           "model": "owner",
+          "classification": "industry",
           "kernel": {
             "model": "owner",
             "base": null,
@@ -1450505,6 +1450627,7 @@
           "growth": 0,
           "discountRate": 10,
           "model": "owner",
+          "classification": "industry",
           "kernel": {
             "model": "owner",
             "base": 0.175,
@@ -1463163,6 +1463286,7 @@
           "growth": 15,
           "discountRate": 10,
           "model": "owner",
+          "classification": "industry",
           "kernel": {
             "model": "owner",
             "base": 3.8313,
@@ -1475815,6 +1475939,7 @@
           "growth": 15,
           "discountRate": 10,
           "model": "owner",
+          "classification": "industry",
           "kernel": {
             "model": "owner",
             "base": 4.1217,
@@ -1478575,6 +1478700,7 @@
           "growth": 7.36,
           "discountRate": 10,
           "model": "owner",
+          "classification": "industry",
           "kernel": {
             "model": "owner",
             "base": 4.17935,
@@ -1490897,6 +1491023,7 @@
           "growth": 0,
           "discountRate": 10,
           "model": "residual",
+          "classification": "industry",
           "kernel": {
             "model": "residual",
             "base": 2.401,
@@ -1490918,7 +1491045,6 @@
           "warnings": [
             "SHORT_HISTORY",
             "NO_WINDOW_ZERO_START",
-            "CLASSIFICATION_UNVERIFIED",
             "NORMALIZED_EPS",
             "CASH_PERIOD_LAG"
           ],
@@ -1503199,6 +1503325,7 @@
           "growth": 0,
           "discountRate": 10,
           "model": "residual",
+          "classification": "industry",
           "kernel": {
             "model": "residual",
             "base": 1.526,
@@ -1503220,7 +1503347,6 @@
           "warnings": [
             "SHORT_HISTORY",
             "NO_WINDOW_ZERO_START",
-            "CLASSIFICATION_UNVERIFIED",
             "NORMALIZED_EPS",
             "CASH_PERIOD_LAG"
           ],
@@ -1515591,23 +1515717,24 @@
       ],
       "v3Forecasts": [
         {
-          "value": 6.59,
+          "value": 6.74,
           "band": {
-            "low": 2.63,
-            "mid": 6.59,
-            "high": 12.73
+            "low": 6.26,
+            "mid": 6.74,
+            "high": 7.29
           },
-          "cashProxy": 0.4497,
+          "cashProxy": 0.3153,
           "cashProxyMethod": "v3-eps-base-times-one-plus-growth",
           "decisionAt": "2015-12-31",
           "entryAt": null,
-          "epsBase": 0.4497,
+          "epsBase": 0.3153,
           "growth": 0,
           "discountRate": 10,
-          "model": "owner",
+          "model": "residual",
+          "classification": "industry",
           "kernel": {
-            "model": "owner",
-            "base": 0.4497,
+            "model": "residual",
+            "base": 0.3153,
             "growthPct": 0,
             "discountRatePct": 10,
             "terminalGrowthRatePct": 4,
@@ -1515619,7 +1515746,7 @@
             "discountRateUnit": "percent-per-year",
             "terminalGrowthRateUnit": "percent-per-year"
           },
-          "baseKind": "midpoint",
+          "baseKind": "normalized",
           "baseMethod": "weighted",
           "status": "ok",
           "reasons": [],
@@ -1515627,7 +1515754,6 @@
             "SHORT_HISTORY",
             "PRICE_MISSING",
             "STALE_DATA",
-            "CASH_MIDPOINT",
             "NORMALIZED_EPS",
             "REGIME_UNCERTAIN"
           ],
@@ -1525358,6 +1525484,7 @@
           "growth": null,
           "discountRate": 10,
           "model": "residual",
+          "classification": "industry",
           "kernel": {
             "model": "residual",
             "base": null,
@@ -1536660,24 +1536787,25 @@
       ],
       "v3Forecasts": [
         {
-          "value": 11.56,
+          "value": 8.28,
           "band": {
-            "low": 7.97,
-            "mid": 11.56,
-            "high": 17.41
+            "low": 7.6,
+            "mid": 8.28,
+            "high": 9.05
           },
-          "cashProxy": 0.6464,
+          "cashProxy": 0.7,
           "cashProxyMethod": "v3-eps-base-times-one-plus-growth",
           "decisionAt": "2015-12-31",
           "entryAt": "2015-12-31",
           "epsBase": 0.6087,
-          "growth": 6.1949,
+          "growth": 15,
           "discountRate": 10,
-          "model": "owner",
+          "model": "residual",
+          "classification": "industry",
           "kernel": {
-            "model": "owner",
+            "model": "residual",
             "base": 0.6087,
-            "growthPct": 6.1949,
+            "growthPct": 15,
             "discountRatePct": 10,
             "terminalGrowthRatePct": 4,
             "years": 10,
@@ -1536693,13 +1536821,13 @@
           "status": "ok",
           "reasons": [],
           "warnings": [
+            "CAPPED_GROWTH",
             "SHORT_HISTORY",
-            "GROWTH_ABOVE_RETENTION",
             "NORMALIZED_EPS",
             "CASH_PERIOD_LAG"
           ],
           "price": 13.75,
-          "marginOfSafety": -18.94,
+          "marginOfSafety": -66.06,
           "marginAssessable": true,
           "comparisonStatus": null,
           "quote": {
@@ -1548908,6 +1549036,7 @@
           "growth": 4.38,
           "discountRate": 10,
           "model": "residual",
+          "classification": "industry",
           "kernel": {
             "model": "residual",
             "base": 0.3847,
@@ -1548929,7 +1549058,6 @@
           "warnings": [
             "SHORT_HISTORY",
             "STALE_DATA",
-            "CLASSIFICATION_UNVERIFIED",
             "NORMALIZED_EPS"
           ],
           "price": 13.37,
@@ -1556407,11 +1556535,11 @@
       ],
       "v3Forecasts": [
         {
-          "value": 6.86,
+          "value": 14.38,
           "band": {
-            "low": 5.18,
-            "mid": 6.86,
-            "high": 10.21
+            "low": 13.33,
+            "mid": 14.38,
+            "high": 15.57
           },
           "cashProxy": 0.4683,
           "cashProxyMethod": "v3-eps-base-times-one-plus-growth",
@@ -1556420,9 +1556548,10 @@
           "epsBase": 0.4683,
           "growth": 0,
           "discountRate": 10,
-          "model": "owner",
+          "model": "residual",
+          "classification": "industry",
           "kernel": {
-            "model": "owner",
+            "model": "residual",
             "base": 0.4683,
             "growthPct": 0,
             "discountRatePct": 10,
@@ -1568857,11 +1568986,11 @@
       ],
       "v3Forecasts": [
         {
-          "value": 0.63,
+          "value": 6.23,
           "band": {
-            "low": 0.48,
-            "mid": 0.63,
-            "high": 0.94
+            "low": 5.77,
+            "mid": 6.23,
+            "high": 6.76
           },
           "cashProxy": 0.0433,
           "cashProxyMethod": "v3-eps-base-times-one-plus-growth",
@@ -1568870,9 +1568999,10 @@
           "epsBase": 0.0433,
           "growth": 0,
           "discountRate": 10,
-          "model": "owner",
+          "model": "residual",
+          "classification": "industry",
           "kernel": {
-            "model": "owner",
+            "model": "residual",
             "base": 0.0433,
             "growthPct": 0,
             "discountRatePct": 10,
@@ -1568896,7 +1569026,7 @@
             "PERSISTENT_STEP_BASE"
           ],
           "price": 15.38,
-          "marginOfSafety": -2341.27,
+          "marginOfSafety": -146.87,
           "marginAssessable": true,
           "comparisonStatus": null,
           "quote": {
@@ -1581408,11 +1581538,11 @@
       ],
       "v3Forecasts": [
         {
-          "value": 4.1,
+          "value": 9.37,
           "band": {
-            "low": 3.1,
-            "mid": 4.1,
-            "high": 6.1
+            "low": 8.68,
+            "mid": 9.37,
+            "high": 10.14
           },
           "cashProxy": 0.28,
           "cashProxyMethod": "v3-eps-base-times-one-plus-growth",
@@ -1581421,9 +1581551,10 @@
           "epsBase": 0.28,
           "growth": 0,
           "discountRate": 10,
-          "model": "owner",
+          "model": "residual",
+          "classification": "industry",
           "kernel": {
-            "model": "owner",
+            "model": "residual",
             "base": 0.28,
             "growthPct": 0,
             "discountRatePct": 10,
@@ -1581447,7 +1581578,7 @@
             "PERSISTENT_STEP_BASE"
           ],
           "price": 28.72,
-          "marginOfSafety": -600.49,
+          "marginOfSafety": -206.51,
           "marginAssessable": true,
           "comparisonStatus": null,
           "quote": {
@@ -1594047,23 +1594178,24 @@
       ],
       "v3Forecasts": [
         {
-          "value": 45.24,
+          "value": 11.41,
           "band": {
-            "low": 23.01,
-            "mid": 45.24,
-            "high": 86.75
+            "low": 10.45,
+            "mid": 11.41,
+            "high": 12.49
           },
-          "cashProxy": 1.916,
+          "cashProxy": 1.428,
           "cashProxyMethod": "v3-eps-base-times-one-plus-growth",
           "decisionAt": "2015-12-31",
           "entryAt": "2015-12-31",
-          "epsBase": 1.666,
+          "epsBase": 1.2417,
           "growth": 15,
           "discountRate": 10,
-          "model": "owner",
+          "model": "residual",
+          "classification": "industry",
           "kernel": {
-            "model": "owner",
-            "base": 1.6660499999999998,
+            "model": "residual",
+            "base": 1.2417,
             "growthPct": 15,
             "discountRatePct": 10,
             "terminalGrowthRatePct": 4,
@@ -1594075,19 +1594207,18 @@
             "discountRateUnit": "percent-per-year",
             "terminalGrowthRateUnit": "percent-per-year"
           },
-          "baseKind": "midpoint",
+          "baseKind": "persistent-step",
           "baseMethod": "persistent-step",
           "status": "ok",
           "reasons": [],
           "warnings": [
             "CAPPED_GROWTH",
             "SHORT_HISTORY",
-            "CASH_MIDPOINT",
             "PERSISTENT_STEP_BASE",
             "CASH_PERIOD_LAG"
           ],
           "price": 58.57,
-          "marginOfSafety": -29.47,
+          "marginOfSafety": -413.32,
           "marginAssessable": true,
           "comparisonStatus": null,
           "quote": {
@@ -1606570,24 +1606701,25 @@
       ],
       "v3Forecasts": [
         {
-          "value": 31.61,
+          "value": 15.27,
           "band": {
-            "low": 21.72,
-            "mid": 31.61,
-            "high": 47.87
+            "low": 14,
+            "mid": 15.27,
+            "high": 16.7
           },
-          "cashProxy": 1.6013,
+          "cashProxy": 1.6848,
           "cashProxyMethod": "v3-eps-base-times-one-plus-growth",
           "decisionAt": "2015-12-31",
           "entryAt": "2015-12-31",
           "epsBase": 1.465,
-          "growth": 9.3046,
+          "growth": 15,
           "discountRate": 10,
-          "model": "owner",
+          "model": "residual",
+          "classification": "industry",
           "kernel": {
-            "model": "owner",
+            "model": "residual",
             "base": 1.465,
-            "growthPct": 9.3046,
+            "growthPct": 15,
             "discountRatePct": 10,
             "terminalGrowthRatePct": 4,
             "years": 10,
@@ -1606603,13 +1606735,13 @@
           "status": "ok",
           "reasons": [],
           "warnings": [
+            "CAPPED_GROWTH",
             "SHORT_HISTORY",
-            "GROWTH_ABOVE_RETENTION",
             "STALE_DATA",
             "PERSISTENT_STEP_BASE"
           ],
           "price": 77.16,
-          "marginOfSafety": -144.1,
+          "marginOfSafety": -405.3,
           "marginAssessable": true,
           "comparisonStatus": null,
           "quote": {
@@ -1618957,6 +1619089,7 @@
           "growth": 0,
           "discountRate": 10,
           "model": "residual",
+          "classification": "industry",
           "kernel": {
             "model": "residual",
             "base": 0.826,
@@ -1618977,7 +1619110,6 @@
           "reasons": [],
           "warnings": [
             "SHORT_HISTORY",
-            "CLASSIFICATION_UNVERIFIED",
             "REGIME_UNCERTAIN",
             "CASH_PERIOD_LAG"
           ],
@@ -1629174,24 +1629306,25 @@
       ],
       "v3Forecasts": [
         {
-          "value": 55.8,
+          "value": 18.91,
           "band": {
-            "low": 23.32,
-            "mid": 55.8,
-            "high": 117.85
+            "low": 17.35,
+            "mid": 18.91,
+            "high": 20.66
           },
-          "cashProxy": 2.6786,
+          "cashProxy": 1.6913,
           "cashProxyMethod": "v3-eps-base-times-one-plus-growth",
           "decisionAt": "2015-12-31",
           "entryAt": "2015-12-31",
-          "epsBase": 2.413,
-          "growth": 11.01,
+          "epsBase": 1.4707,
+          "growth": 15,
           "discountRate": 10,
-          "model": "owner",
+          "model": "residual",
+          "classification": "industry",
           "kernel": {
-            "model": "owner",
-            "base": 2.41295,
-            "growthPct": 11.01,
+            "model": "residual",
+            "base": 1.4707,
+            "growthPct": 15,
             "discountRatePct": 10,
             "terminalGrowthRatePct": 4,
             "years": 10,
@@ -1629202,15 +1629335,14 @@
             "discountRateUnit": "percent-per-year",
             "terminalGrowthRateUnit": "percent-per-year"
           },
-          "baseKind": "midpoint",
+          "baseKind": "normalized",
           "baseMethod": "weighted",
           "status": "ok",
           "reasons": [],
           "warnings": [
+            "CAPPED_GROWTH",
             "SHORT_HISTORY",
-            "GROWTH_ABOVE_RETENTION",
             "STALE_DATA",
-            "CASH_MIDPOINT",
             "NORMALIZED_EPS",
             "CASH_PERIOD_LAG"
           ],
@@ -1641157,22 +1641289,19 @@
       ],
       "v3Forecasts": [
         {
-          "value": 28.08,
-          "band": {
-            "low": 21.21,
-            "mid": 28.08,
-            "high": 41.79
-          },
-          "cashProxy": 1.9167,
+          "value": null,
+          "band": null,
+          "cashProxy": null,
           "cashProxyMethod": "v3-eps-base-times-one-plus-growth",
           "decisionAt": "2015-12-31",
           "entryAt": null,
           "epsBase": 1.9167,
           "growth": 0,
           "discountRate": 10,
-          "model": "owner",
+          "model": "residual",
+          "classification": "industry",
           "kernel": {
-            "model": "owner",
+            "model": "residual",
             "base": 1.9167,
             "growthPct": 0,
             "discountRatePct": 10,
@@ -1641187,8 +1641316,10 @@
           },
           "baseKind": "normalized",
           "baseMethod": "weighted",
-          "status": "ok",
-          "reasons": [],
+          "status": "refused",
+          "reasons": [
+            "NO_BOOK"
+          ],
           "warnings": [
             "SHORT_HISTORY",
             "NO_WINDOW_ZERO_START",
@@ -1648764,11 +1648895,11 @@
       ],
       "v3Forecasts": [
         {
-          "value": 1.12,
+          "value": 5.85,
           "band": {
-            "low": 0.85,
-            "mid": 1.12,
-            "high": 1.67
+            "low": 5.41,
+            "mid": 5.85,
+            "high": 6.34
           },
           "cashProxy": 0.0767,
           "cashProxyMethod": "v3-eps-base-times-one-plus-growth",
@@ -1648777,9 +1648908,10 @@
           "epsBase": 0.0767,
           "growth": 0,
           "discountRate": 10,
-          "model": "owner",
+          "model": "residual",
+          "classification": "industry",
           "kernel": {
-            "model": "owner",
+            "model": "residual",
             "base": 0.0767,
             "growthPct": 0,
             "discountRatePct": 10,
@@ -1648803,7 +1648935,7 @@
             "PERSISTENT_STEP_BASE"
           ],
           "price": 14.09,
-          "marginOfSafety": -1158.04,
+          "marginOfSafety": -140.85,
           "marginAssessable": true,
           "comparisonStatus": null,
           "quote": {
@@ -1658357,9 +1658489,10 @@
           "epsBase": null,
           "growth": null,
           "discountRate": 10,
-          "model": "owner",
+          "model": "residual",
+          "classification": "industry",
           "kernel": {
-            "model": "owner",
+            "model": "residual",
             "base": null,
             "growthPct": null,
             "discountRatePct": 10,
@@ -1670921,24 +1671054,25 @@
       ],
       "v3Forecasts": [
         {
-          "value": 43,
+          "value": 17.35,
           "band": {
-            "low": 29.47,
-            "mid": 43,
-            "high": 65.32
+            "low": 15.9,
+            "mid": 17.35,
+            "high": 18.99
           },
-          "cashProxy": 2.0507,
+          "cashProxy": 2.1206,
           "cashProxyMethod": "v3-eps-base-times-one-plus-growth",
           "decisionAt": "2015-12-31",
           "entryAt": "2015-12-31",
           "epsBase": 1.844,
-          "growth": 11.2117,
+          "growth": 15,
           "discountRate": 10,
-          "model": "owner",
+          "model": "residual",
+          "classification": "industry",
           "kernel": {
-            "model": "owner",
+            "model": "residual",
             "base": 1.844,
-            "growthPct": 11.2117,
+            "growthPct": 15,
             "discountRatePct": 10,
             "terminalGrowthRatePct": 4,
             "years": 10,
@@ -1670954,12 +1671088,12 @@
           "status": "ok",
           "reasons": [],
           "warnings": [
+            "CAPPED_GROWTH",
             "SHORT_HISTORY",
-            "GROWTH_ABOVE_RETENTION",
             "CASH_PERIOD_LAG"
           ],
           "price": 20.52,
-          "marginOfSafety": 52.28,
+          "marginOfSafety": -18.27,
           "marginAssessable": true,
           "comparisonStatus": null,
           "quote": {
@@ -1683182,6 +1683316,7 @@
           "growth": 0,
           "discountRate": 10,
           "model": "residual",
+          "classification": "industry",
           "kernel": {
             "model": "residual",
             "base": 1.112,
@@ -1683203,7 +1683338,6 @@
           "warnings": [
             "SHORT_HISTORY",
             "STALE_DATA",
-            "CLASSIFICATION_UNVERIFIED",
             "NORMALIZED_EPS",
             "REGIME_UNCERTAIN"
           ],
@@ -1694718,9 +1694852,10 @@
           "epsBase": null,
           "growth": null,
           "discountRate": 10,
-          "model": "owner",
+          "model": "residual",
+          "classification": "industry",
           "kernel": {
-            "model": "owner",
+            "model": "residual",
             "base": null,
             "growthPct": null,
             "discountRatePct": 10,
@@ -1694738,7 +1694873,8 @@
           "status": "refused",
           "reasons": [
             "NO_EPS",
-            "NO_GROWTH"
+            "NO_GROWTH",
+            "NO_BOOK"
           ],
           "warnings": [
             "CASH_PERIOD_LAG"
@@ -1700446,6 +1700582,7 @@
           "growth": 15,
           "discountRate": 10,
           "model": "owner",
+          "classification": "industry",
           "kernel": {
             "model": "owner",
             "base": 4.0567,
@@ -1712920,6 +1713057,7 @@
           "growth": 0,
           "discountRate": 10,
           "model": "owner",
+          "classification": "industry",
           "kernel": {
             "model": "owner",
             "base": 0.242,
@@ -1725414,6 +1725552,7 @@
           "growth": 15,
           "discountRate": 10,
           "model": "owner",
+          "classification": "industry",
           "kernel": {
             "model": "owner",
             "base": 2.675,
@@ -1734823,6 +1734962,7 @@
           "growth": 12.16,
           "discountRate": 10,
           "model": "owner",
+          "classification": "industry",
           "kernel": {
             "model": "owner",
             "base": 1.6431999999999998,
@@ -1746705,6 +1746845,7 @@
           "growth": 0,
           "discountRate": 10,
           "model": "owner",
+          "classification": "industry",
           "kernel": {
             "model": "owner",
             "base": 0.9883,
@@ -1756343,6 +1756484,7 @@
           "growth": 3.8942,
           "discountRate": 10,
           "model": "owner",
+          "classification": "industry",
           "kernel": {
             "model": "owner",
             "base": 0.358,
@@ -1766061,6 +1766203,7 @@
           "growth": 15,
           "discountRate": 10,
           "model": "owner",
+          "classification": "industry",
           "kernel": {
             "model": "owner",
             "base": 0.9767,
@@ -1774095,6 +1774238,7 @@
           "growth": 0,
           "discountRate": 10,
           "model": "owner",
+          "classification": "industry",
           "kernel": {
             "model": "owner",
             "base": 1.23,
@@ -1782072,6 +1782216,7 @@
           "growth": null,
           "discountRate": 10,
           "model": "owner",
+          "classification": "industry",
           "kernel": {
             "model": "owner",
             "base": null,
@@ -1794706,6 +1794851,7 @@
           "growth": 0,
           "discountRate": 10,
           "model": "owner",
+          "classification": "industry",
           "kernel": {
             "model": "owner",
             "base": 0.2673,
@@ -1797465,6 +1797611,7 @@
           "growth": null,
           "discountRate": 10,
           "model": "owner",
+          "classification": "industry",
           "kernel": {
             "model": "owner",
             "base": null,
@@ -1806810,6 +1806957,7 @@
           "growth": null,
           "discountRate": 10,
           "model": "owner",
+          "classification": "industry",
           "kernel": {
             "model": "owner",
             "base": null,
@@ -1819421,6 +1819569,7 @@
           "growth": null,
           "discountRate": 10,
           "model": "owner",
+          "classification": "industry",
           "kernel": {
             "model": "owner",
             "base": null,
@@ -1829089,6 +1829238,7 @@
           "growth": null,
           "discountRate": 10,
           "model": "owner",
+          "classification": "industry",
           "kernel": {
             "model": "owner",
             "base": null,
@@ -1834739,6 +1834889,7 @@
           "growth": 0,
           "discountRate": 10,
           "model": "owner",
+          "classification": "industry",
           "kernel": {
             "model": "owner",
             "base": 0.072,
@@ -1840468,6 +1840619,7 @@
           "growth": 0,
           "discountRate": 10,
           "model": "owner",
+          "classification": "industry",
           "kernel": {
             "model": "owner",
             "base": 1.14,
@@ -1850078,6 +1850230,7 @@
           "growth": null,
           "discountRate": 10,
           "model": "owner",
+          "classification": "industry",
           "kernel": {
             "model": "owner",
             "base": null,
@@ -1858788,6 +1858941,7 @@
           "growth": null,
           "discountRate": 10,
           "model": "owner",
+          "classification": "industry",
           "kernel": {
             "model": "owner",
             "base": null,
@@ -1862523,6 +1862677,7 @@
           "growth": 11.2999,
           "discountRate": 10,
           "model": "owner",
+          "classification": "industry",
           "kernel": {
             "model": "owner",
             "base": 2.8517,
@@ -1875011,6 +1875166,7 @@
           "growth": 15,
           "discountRate": 10,
           "model": "owner",
+          "classification": "industry",
           "kernel": {
             "model": "owner",
             "base": 2.2087,
@@ -1883056,6 +1883212,7 @@
           "growth": 0,
           "discountRate": 10,
           "model": "owner",
+          "classification": "industry",
           "kernel": {
             "model": "owner",
             "base": 1.6437,
@@ -1895698,6 +1895855,7 @@
           "growth": 12.68,
           "discountRate": 10,
           "model": "owner",
+          "classification": "industry",
           "kernel": {
             "model": "owner",
             "base": 2.7367,
@@ -1908974,6 +1909132,7 @@
           "growth": 13.82,
           "discountRate": 10,
           "model": "owner",
+          "classification": "industry",
           "kernel": {
             "model": "owner",
             "base": 1.495,
@@ -1921532,6 +1921691,7 @@
           "growth": 15,
           "discountRate": 10,
           "model": "owner",
+          "classification": "industry",
           "kernel": {
             "model": "owner",
             "base": 3.4867,
@@ -1934187,6 +1934347,7 @@
           "growth": 0,
           "discountRate": 10,
           "model": "owner",
+          "classification": "industry",
           "kernel": {
             "model": "owner",
             "base": 0.322,
@@ -1946710,6 +1946871,7 @@
           "growth": 15,
           "discountRate": 10,
           "model": "owner",
+          "classification": "industry",
           "kernel": {
             "model": "owner",
             "base": 1.6587,
@@ -1958229,6 +1958391,7 @@
           "growth": 5.5539,
           "discountRate": 10,
           "model": "owner",
+          "classification": "industry",
           "kernel": {
             "model": "owner",
             "base": 1.2327,
@@ -1971305,6 +1971468,7 @@
           "growth": 15,
           "discountRate": 10,
           "model": "residual",
+          "classification": "industry",
           "kernel": {
             "model": "residual",
             "base": 0.1853,
@@ -1977359,6 +1977523,7 @@
           "growth": null,
           "discountRate": 10,
           "model": "owner",
+          "classification": "industry",
           "kernel": {
             "model": "owner",
             "base": null,
@@ -1985029,6 +1985194,7 @@
           "growth": 15,
           "discountRate": 10,
           "model": "owner",
+          "classification": "industry",
           "kernel": {
             "model": "owner",
             "base": 3.88255,
@@ -1989383,6 +1989549,7 @@
           "growth": null,
           "discountRate": 10,
           "model": "owner",
+          "classification": "industry",
           "kernel": {
             "model": "owner",
             "base": null,
@@ -2001973,6 +2002140,7 @@
           "growth": 0,
           "discountRate": 10,
           "model": "owner",
+          "classification": "industry",
           "kernel": {
             "model": "owner",
             "base": 0.05,

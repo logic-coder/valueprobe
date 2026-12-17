@@ -152,7 +152,10 @@ for (const row of symbols) {
   const capture = (cik, stock, annual, options) => {
     try { publishedValues.set(cik, publishedValue(stock, annual, options)) } catch { publishedValues.set(cik, { status: 'refused', reasons: ['V4_RESEARCH_INPUT_MISSING'], warnings: [], inputs: { pointEstimateAllowed: false, comparability: 'non-comparable' } }) }
   }
-  forecast = v3Forecast(raw, row.symbol, row.ticker, decisionAt, market, filingTimes, identityFor(row), null, capture)
+  const routeEvidence = repairEvidence && Number.isFinite(row.sic)
+    ? { industryRoute: { financial: sectorFor(row.sic) === 'Financials' } }
+    : null
+  forecast = v3Forecast(raw, row.symbol, row.ticker, decisionAt, market, filingTimes, identityFor(row), routeEvidence, capture)
   if (forecast.status === 'ok' && !publishedValues.has(row.cik)) throw Error(`Missing published replay for ${row.ticker}`)
   companies.push({
     ticker: row.ticker, cik: row.cik, companyId: row.cik, exchange: row.exchange, industry: sectorFor(row.sic),
@@ -188,14 +191,14 @@ const panel = {
   candidate: sample.candidate,
   inputSha256: { sample: hash(readFileSync(resolve(root, sampleFile))), close: hash(readFileSync(resolve(root, closeFile))), covers: hash(readFileSync(resolve(root, coversFile))), rate: hash(readFileSync(resolve(root, rateFile))), outcomeFactsShards: outcomeFactsShards.map((shard) => hash(readFileSync(resolve(root, shard)))) },
   outcomeFacts: { shards: outcomeFactsShards, note: 'gzip shards of first-as-filed company facts' },
-  ...(repairEvidence ? { evidenceRepair: 'available-to-common EPS; component capex; split-adjusted entry shares; decoupled outcome eligibility' } : {}),
+  ...(repairEvidence ? { evidenceRepair: 'available-to-common EPS; component capex; split-adjusted entry shares; decoupled outcome eligibility; SIC industry route' } : {}),
   market, counts, companies,
 }
 const report = scoreSafetyMargin(panel, [], { validateContract: false, finalHoldout: true, publishedValues, decoupleEligibility: repairEvidence })
 const gates = diagnosticEffectivenessGates(report, { candidateId: 'symmetricBlend', compareLeaveOneOutWithBaseline: true })
 const sizeGate = gates.checks.find((row) => row.gate === 'minimumPaired')
 Object.assign(report, { role: 'release-sample-outcome-score', sampleFile, panelFile, rateFile, outcomeFactsShards, capturedAt: '2026-12-13',
-  ...(repairEvidence ? { evidenceRepair: 'available-to-common EPS; component capex; split-adjusted entry shares; decoupled outcome eligibility' } : {}),
+  ...(repairEvidence ? { evidenceRepair: 'available-to-common EPS; component capex; split-adjusted entry shares; decoupled outcome eligibility; SIC industry route' } : {}),
   passed: gates.passed, checks: gates.checks, power: { paired: sizeGate.observed, minimumPaired: sizeGate.minimum, powered: sizeGate.passed } })
 if (check) {
   for (const path of [panelFile, scoreFile]) {

@@ -218,6 +218,12 @@ outcome 未决（10个正信号）── outcome.status=unresolved → classific
 - 2015 诊断样本的修复版结果：合格公司 50→**59**；V4 outcomeResolved 42→**65**；V4 可判定正信号 8→**11**，`unresolvedShare` 0.5556→**0.3889**（V3 0.5789→0.4737）；但 `economicMargin` 0.0625→**0.0136** 转为失败，`pairedNull` 由通过（0）变为失败（−0.1403）；comparison 覆盖仍为 −41、refusal 仍为 0.3402、subgroup 仍失败、整体 `passed=false`、共 **6 项失败**。
 - 文件：`scripts/research/v4-release-outcome-panel-2015-repaired.json`、`public/research/v4-release-sample-outcome-score-repaired.json`；命令 `npm run research:v4:release-repair` / `npm run research:v4:release-repair:check`。该版本仅作诊断，不改变官方冻结评分，也不能替代新预注册样本。
 
+#### 4.1.10 SIC 行业路由（2026-12-17，修复诊断的进一步实验）
+
+- 修复路径开始将入场前同一申报的 SIC 作为行业路由证据：`v3Forecast(..., routeEvidence)` 设置 `classification_basis='industry'` 与 `financial_institution = sectorFor(sic) === 'Financials'`，并使 V3 基线与 V4 候选使用同一路由口径；这替代了原先只在候选侧覆盖 `classification_basis` 的试验写法。
+- 叠加该证据后 2015 诊断样本结果：V3 comparison 106、信号 31、可判定 16、unresolvedShare 0.4839、primaryRate 0.6875；V4 comparison **87**、信号 21、可判定 9、unresolvedShare **0.5714**、primaryRate **0.7778**。`comparisonCoverageNonInferiority` 从 −41 改善到 **−19**（门槛 −6），但 `maximumUnresolvedShare`、`economicMargin`（−0.0903）、`maximumRefusalRate`、`pairedNull`（−0.2143）、`maximumSubgroupOverturnRegression`、`comparisonCoverageNonInferiority` 共 6 项失败，仍 `passed=false`。
+- 当前 SIC 路由只完成行业分类层面的证据；按 4.1.1 还需要用同期 SEC 申报的经营收入、存款或保险准备金证据逐条核验，尤其是 SIC 6798 等非银行金融分类。该口径仍为诊断实验，不写入官方冻结评分。
+
 ### 4.2 明确禁止
 
 - 把 `insufficient-evidence` 重标 supported/overturned

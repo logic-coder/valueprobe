@@ -268,6 +268,10 @@ export function v3Forecast (raw, symbol, ticker, decisionAt, market = marketInpu
   }
   const stock = toStock({ ...fields, financials, price: inputs.quote?.price ?? null, as_of: decisionAt, quote_as_of: inputs.quote?.asOf ?? null },
     routeEvidence ?? undefined)
+  if (routeEvidence?.industryRoute) {
+    stock.classification_basis = 'industry'
+    stock.financial_institution = routeEvidence.industryRoute.financial === true
+  }
   const policyOptions = { rate: inputs.rate?.yieldPct ?? null, generatedAt: decisionAt }
   const result = policyValue(stock, policyOptions)
   onPreparedInputs?.(identity.cik, stock, financials.annual, policyOptions, { symbol, facts })
