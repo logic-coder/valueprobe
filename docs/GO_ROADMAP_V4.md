@@ -426,4 +426,5 @@ GO 门禁还会核对独立复核证据的 `policyHash`、`protocolHash` 和 `ar
 - **依据**：2015 官方发布样本 4 项门禁失败；2015 证据修复版仍有 refusal、pairedNull、subgroup、comparison 四项失败；新 select-sector 预演的 10 个可判定正信号为 9 overturned、1 continuation-dependent、0 supported；2016 final holdout 通过但已用过且仅 36 家；`independentApproval=false`。
 - **冻结**：不再在 2015 诊断样本上改阈值、成员或结果标签；当前证据修复口径只作为诊断/开发口径，进入确认协议前需重新预注册。
 - **唯一决定性实验**：新的独立预注册样本上的一次性 V3/V4 paired 结果与门禁评估；候选为 2013 MidCap 400，但必须先建立并冻结 V4 arm 后再读取其结果。
+- **已登记的新确认 arm**：`scripts/research/v4-confirmatory-preregistration-2013-midcap-v4.json`。2013 MidCap 400（`decisionAt=2013-01-30`）现为 V4 的唯一新确认样本；登记时点早于 V4 入场值和结果计算。2015 select-sector 样本因已做 V4 预演，继续作为 development。
 - **下一次重新考虑 GO 的条件**：新样本通过预注册门禁，且非实现者完成独立复核并签署；如果候选仍不如 V3，保留 V3 生产并推进模型改进。

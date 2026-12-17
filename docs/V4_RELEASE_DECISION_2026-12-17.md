@@ -35,6 +35,8 @@
 
 选一个新的独立样本（候选：2013 MidCap 400，需在首次读取 V4 结果前为该候选建立预注册 arm；若功率不足则另取新 cohort），完成 V3/V4 paired 结果对比与预注册门禁；只有在候选通过且非实现者独立复核完成之后，才重新讨论 GO。若 V4 仍不优于 V3，保留 V3 生产并推进模型改进，而不是强行 GO。
 
+**后续登记（2026-12-17）**：已建立 `scripts/research/v4-confirmatory-preregistration-2013-midcap-v4.json`，把 2013 MidCap 400（`decisionAt=2013-01-30`）登记为 V4 的唯一新确认样本，登记时点早于任何 V4 入场值/结果计算。该 cohort 的 V3 与 `v3ContinuationCap2` 入场信号此前已由 continuation 研究使用，但未读取 V4 候选结果；这一点已写入预注册。2015 select-sector 样本继续作为 development，不再充当确认样本。
+
 ## 明确不再做
 
 - 不降低阈值；
