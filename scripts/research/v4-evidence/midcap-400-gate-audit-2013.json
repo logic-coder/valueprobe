@@ -1,0 +1,682 @@
+{
+  "schemaVersion": 1,
+  "role": "midcap-400-v4-gate-audit-precheck",
+  "status": "unsealed-precheck-not-the-registered-score",
+  "generatedBy": "scripts/research/v4-midcap-gate-audit.mjs",
+  "registrationId": "midcap-400-2013-01-30-v4-shadow-12",
+  "registeredAt": "2026-12-17T05:50:57.970Z",
+  "decisionAt": "2013-01-30",
+  "candidate": {
+    "id": "symmetricBlend",
+    "policyVersion": "v4-shadow-12",
+    "policySha256": "d4373998216b7f5f90b5c41732f0721cfe3b6385a6d537db6b3e895ce04dc152"
+  },
+  "baseline": "v3",
+  "sourceSha256": {
+    "registration": "c0eef4b64702d55c8f2902a09dfb4019d2c6647285a3063f7bc201eb6b3ec20e",
+    "preview": "04b30c320a6287db3cf6ced1aeb74f71d287ba9b9ea5095413b650718c08897f",
+    "entryReplay": "18247b1724e05df7c8d3c2924e710ff233a1012b9168a2d9ec98584f3ba1de3f",
+    "baseProtocol": "8a0bc287115473b640515d4f53f98a6e64832075ab76fcc471f7a9c3a2e73532",
+    "stage3Subgroup": "d01126e8d2c4fbce6233eef4952f30c1da0ecb72c30f47a20d5e9e7bf4f8a3fa"
+  },
+  "previewDeclaredSourceSha256": {
+    "registration": "c0eef4b64702d55c8f2902a09dfb4019d2c6647285a3063f7bc201eb6b3ec20e",
+    "entryReplay": "18247b1724e05df7c8d3c2924e710ff233a1012b9168a2d9ec98584f3ba1de3f",
+    "ownershipCash": "103658050d0d77a0ec9cef39e59d17aa23568e3f5d253bddeba776514062976e",
+    "entryFacts": "b2b8dc4c7fd48d780baa8a3dd07408cfb36a9a6700bc7a4036da0ace5331e715",
+    "sourceRosterRegistration": "c459243e36f0848252add4ad20401eed2c020437a18749b5eac37e3d4458b917",
+    "outcomeRepairs": "13230daf78350fec3284c8476ea671f01894648fdce34b1bcb1e45d7f9917607",
+    "outcomeClaimPaths": "c9791cd2c204d97666851e01f95165741ebad9301d17ed8187c66375c6e76d2f"
+  },
+  "inputIntegrity": {
+    "registrationHashMatchesPreview": true,
+    "entryReplayHashMatchesPreview": true,
+    "candidateMatchesAcrossInputs": true,
+    "decisionAtMatchesAcrossInputs": true,
+    "thresholdsMatchFrozenProtocol": true,
+    "previewCountsReconcile": true,
+    "entryReplayCountsReconcile": true,
+    "coverageCountsReconcile": true,
+    "pairedEligibleReconciles": true
+  },
+  "preregisteredThresholds": {
+    "minimumResolvedSignals": 7,
+    "minimumPaired": 20,
+    "maximumUnresolvedShare": 0.25,
+    "economicMargin": 0.02,
+    "maximumRefusalRate": 0.25,
+    "oneSidedConfidence": 0.95,
+    "maximumMissedOpportunityRegression": 0.05,
+    "maximumSubgroupOverturnRegression": 0.05,
+    "minimumSectorSignals": 5,
+    "comparisonCoverageSizing": "at-least-baseline-comparisons-minus-the-larger-of-five-issuers-or-five-percent"
+  },
+  "thresholdIntegrity": {
+    "gateNamesMatchRegistration": true,
+    "thresholdsMatchFrozenProtocol": true,
+    "baseProtocolHash": "d8f9ebd3613b3588cf632433c4f37a11c07b96e2f7d95048da4ea5adf4261c7c",
+    "currentProtocolHash": "d8f9ebd3613b3588cf632433c4f37a11c07b96e2f7d95048da4ea5adf4261c7c",
+    "stage3MinimumSubgroupSize": 5
+  },
+  "universeCaveat": {
+    "registeredUniverseSize": 400,
+    "entryReplayRows": 128,
+    "quotePresentRows": 128,
+    "v3Estimates": 100,
+    "v4Outputs": 100,
+    "v4PointEstimates": 51,
+    "v4PositiveSignals": 13,
+    "note": "All entry-derived gates use the 128-row delivered V4 entry replay; registration.universe.size is 400. The remaining 272 registered holdings are absent from the entry replay and preview, so denominator-dependent gates are conditional on the delivered 128-row ledger. The registration is unscored and the preview is unsealed."
+  },
+  "methodology": {
+    "primaryRate": "overturned / (overturned + supported + continuation-dependent), evaluated on resolved positive signals",
+    "unresolvedShare": "unresolved positive signals / all positive signals (scoreSafetyMargin modelMetrics)",
+    "economicMargin": "baseline.primaryRate - candidate.primaryRate (diagnosticEffectivenessGates)",
+    "pairedBootstrap": "existing V4 safety-margin bootstrap: issuer-cluster resampling with replacement, xorshift32, linear-interpolated 5th/95th quantiles, seed 7795529, 2000 replicates",
+    "missedOpportunity": "common supported-opportunity denominator as in preview.preliminaryGateView, with resolved-non-signal and strict-quoteComparable sensitivities recorded",
+    "comparisonCoverage": "candidate comparison count = v4 pointEstimateAllowed=true entries; baseline comparisons = v3 status ok entries with quote",
+    "sectorSubgroup": "v4-stage3-subgroup.mjs protocol: minimumSubgroupSize 5, underpowered sectors neutral, all-underpowered defers to other gates; frozen sector map absent"
+  },
+  "gates": [
+    {
+      "gate": "minimumResolvedSignals",
+      "passed": true,
+      "status": "pass",
+      "observed": 10,
+      "threshold": 7,
+      "assumption": "Candidate resolved positive signals = preview.rows with classification != insufficient-evidence = 10. The preregistered minimum is 7; the coupled unresolved-share arithmetic requires max(7, ceil(13 * (1 - 0.25))) = 10 resolved signals. Observed 10 meets both exactly. Counts reconcile with preview.counts and with the entry-replay v4.signal rows.",
+      "decisionRule": "resolved positive signals >= minimumResolvedSignals",
+      "evidence": {
+        "positiveSignals": 13,
+        "resolvedSignals": 10,
+        "unresolvedSignals": 3,
+        "candidateUnresolvedTickers": [
+          "ASNA",
+          "DST",
+          "XLS"
+        ],
+        "requiredResolvedSignalsFromUnresolvedShare": 10,
+        "candidateClassification": {
+          "supported": 1,
+          "overturned": 6,
+          "continuation-dependent": 3,
+          "insufficient-evidence": 3
+        }
+      }
+    },
+    {
+      "gate": "maximumUnresolvedShare",
+      "passed": true,
+      "status": "pass",
+      "observed": 0.2308,
+      "threshold": 0.25,
+      "assumption": "Unresolved share = unresolved positive signals / all positive signals = 3/13 = 0.230769... (round4 0.2308), per scoreSafetyMargin modelMetrics. Passes <= 0.25 with no integer cushion: 10 resolved of 13 is the smallest resolved count satisfying <= 25% unresolved. Unresolved signal tickers: ASNA, DST, XLS.",
+      "decisionRule": "unresolved positive signals / positive signals <= maximumUnresolvedShare",
+      "evidence": {
+        "positiveSignals": 13,
+        "resolvedSignals": 10,
+        "unresolvedSignals": 3,
+        "unresolvedShareRaw": 0.23076923076923078,
+        "unresolvedTickers": [
+          "ASNA",
+          "DST",
+          "XLS"
+        ],
+        "resolvedSignalsNeededAtMaximumShare": 10,
+        "cushionResolvedSignals": 0
+      }
+    },
+    {
+      "gate": "economicMargin",
+      "passed": false,
+      "status": "fail",
+      "observed": -0.1,
+      "threshold": 0.02,
+      "assumption": "Diagnostic formula reused from diagnosticEffectivenessGates: economicMargin = baseline.primaryRate - candidate.primaryRate, where primaryRate = overturned / resolved positive signals. Baseline 5/10 = 0.5; candidate 6/10 = 0.6; observed -0.1 < 0.02. Candidate overturn rate is 10 percentage points higher than v3.",
+      "decisionRule": "baseline.primaryRate - candidate.primaryRate >= economicMargin",
+      "evidence": {
+        "baselinePrimaryRate": 0.5,
+        "candidatePrimaryRate": 0.6,
+        "baselineOverturned": 5,
+        "candidateOverturned": 6,
+        "baselineResolvedSignals": 10,
+        "candidateResolvedSignals": 10,
+        "baselineClassification": {
+          "supported": 1,
+          "overturned": 5,
+          "continuation-dependent": 4,
+          "insufficient-evidence": 7
+        },
+        "candidateClassification": {
+          "supported": 1,
+          "overturned": 6,
+          "continuation-dependent": 3,
+          "insufficient-evidence": 3
+        },
+        "economicMarginRaw": -0.09999999999999998
+      }
+    },
+    {
+      "gate": "maximumRefusalRate",
+      "passed": null,
+      "status": "pending",
+      "observed": 0.2188,
+      "threshold": 0.25,
+      "assumption": "Formal refusal-rate denominator is not frozen: preview.preliminaryGateView.missingFromPrecheck lists 'formal refusal-rate denominator', and registration.universe.size=400 while the delivered entry replay has 128 entryRows. Preview proxy = all V4 non-output entry rows / entryRows = (128-100)/128 = 28/128 = 0.2188 <= 0.25. Every tested denominator also passes (explicit refused 0.1094; refused+input-missing 0.1250; non-outputs/listingVerifiedRows 0.2414; non-outputs/registeredRosterSize 0.0700). Recorded pending, not a formal pass, because the registered denominator is absent.",
+      "decisionRule": "refusal rate <= maximumRefusalRate once the formal denominator is frozen",
+      "reason": "formal refusal-rate denominator not fixed in the preregistration or preview; preview proxy and all tested reasonable denominators pass",
+      "proxyPassesThreshold": true,
+      "evidence": {
+        "entryRows": 128,
+        "v4Outputs": 100,
+        "nonOutputs": 28,
+        "refused": 14,
+        "inputMissing": 2,
+        "listingNotVerified": 12,
+        "listingVerifiedRows": 116,
+        "registeredRosterSize": 400,
+        "refusalSensitivity": [
+          {
+            "definition": "preview conservative proxy: all non-output v4 entry rows / entryRows",
+            "numerator": 28,
+            "denominator": 128,
+            "rate": 0.2188,
+            "passesThreshold": true
+          },
+          {
+            "definition": "explicit v4 status refused / entryRows",
+            "numerator": 14,
+            "denominator": 128,
+            "rate": 0.1094,
+            "passesThreshold": true
+          },
+          {
+            "definition": "(refused + input-missing) / entryRows",
+            "numerator": 16,
+            "denominator": 128,
+            "rate": 0.125,
+            "passesThreshold": true
+          },
+          {
+            "definition": "(refused + input-missing) / listingVerifiedRows",
+            "numerator": 16,
+            "denominator": 116,
+            "rate": 0.1379,
+            "passesThreshold": true
+          },
+          {
+            "definition": "all non-output v4 entry rows / listingVerifiedRows",
+            "numerator": 28,
+            "denominator": 116,
+            "rate": 0.2414,
+            "passesThreshold": true
+          },
+          {
+            "definition": "all non-output v4 entry rows / registeredRosterSize",
+            "numerator": 28,
+            "denominator": 400,
+            "rate": 0.07,
+            "passesThreshold": true
+          },
+          {
+            "definition": "explicit v4 status refused / registeredRosterSize",
+            "numerator": 14,
+            "denominator": 400,
+            "rate": 0.035,
+            "passesThreshold": true
+          }
+        ],
+        "previewProxy": 0.2188
+      }
+    },
+    {
+      "gate": "oneSidedConfidence",
+      "passed": false,
+      "status": "fail",
+      "observed": -0.1389,
+      "threshold": 0.95,
+      "assumption": "The preregistration supplies only the confidence level (0.95); the MidCap scoring harness is not built. Following V4_RESEARCH_PROTOCOL.gates.risk.pairedNullSizing and diagnosticEffectivenessGates.pairedNull, evaluate the one-sided 95% issuer-bootstrap lower bound on paired overturn-rate improvement (baseline primaryRate - candidate primaryRate): pass requires estimate > 0 and lower95 >= 0 (and paired clusters >= minimumPaired). Mirrored xorshift bootstrap (seed 7795529, 2000 replicates, all valid; 22 paired outcome-eligible issuers) gives estimate -0.0444 (baseline 5/9 = 0.5556 vs candidate 6/10 = 0.6000), lower95 = -0.1389, upper95 = 0. Fails. Sensitivity using all 34 both-output outcome-resolved issuers also fails: estimate -0.1, lower95 -0.25, upper95 0.",
+      "decisionRule": "one-sided 95% issuer-bootstrap lower bound on paired (baseline - candidate) overturn-rate improvement >= 0 and estimate > 0",
+      "decisionBound": 0,
+      "confidenceLevel": 0.95,
+      "quantileProbability": 0.05,
+      "statistic": "baseline primaryRate - candidate primaryRate among resampled paired outcome-eligible issuers",
+      "observedEstimate": -0.0444,
+      "observedLower95": -0.1389,
+      "observedUpper95": 0,
+      "evidence": {
+        "pairedEligibleDefinition": "outcome resolved, baseline v3 status ok, candidate v4 pointEstimateAllowed=true (quoteComparable)",
+        "pairedClusters": 22,
+        "baselineSignalsInPairs": 9,
+        "candidateSignalsInPairs": 10,
+        "baselineOverturnedInPairs": 5,
+        "candidateOverturnedInPairs": 6,
+        "pairedBootstrap": {
+          "estimate": -0.0444,
+          "lower95": -0.1389,
+          "upper95": 0,
+          "clusters": 22,
+          "replicates": 2000,
+          "validReplicates": 2000
+        },
+        "sensitivityAllResolvedPairs34": {
+          "estimate": -0.1,
+          "lower95": -0.25,
+          "upper95": 0,
+          "clusters": 34,
+          "replicates": 2000,
+          "validReplicates": 2000
+        },
+        "seed": 7795529,
+        "replicates": 2000,
+        "validReplicates": 2000
+      }
+    },
+    {
+      "gate": "maximumMissedOpportunityRegression",
+      "passed": true,
+      "status": "pass",
+      "observed": 0,
+      "threshold": 0.05,
+      "assumption": "Common-opportunity basis matching preview.preliminaryGateView: denominator = all outcome-resolved supported outcomes in outcomeCoverage (THG, MDP; n=2); each model misses THG only (both signal MDP), so rates are 0.5 vs 0.5 and regression is 0. Using scoreSafetyMargin modelMetrics resolved-non-signal denominator (24 each), both miss rates are 1/24 = 0.0417 and regression is 0. With a strict candidate quoteComparable filter (22 paired issuers), candidate misses 0/12 vs baseline 1/24, giving regression -0.0417. All bases are <= 0.05, so pass.",
+      "decisionRule": "candidate.missedOpportunityRate - baseline.missedOpportunityRate <= maximumMissedOpportunityRegression",
+      "evidence": {
+        "supportedOutcomes": [
+          "THG",
+          "MDP"
+        ],
+        "candidateMissed": [
+          "THG"
+        ],
+        "baselineMissed": [
+          "THG"
+        ],
+        "commonOpportunityCandidateRate": 0.5,
+        "commonOpportunityBaselineRate": 0.5,
+        "commonOpportunityRegressionRaw": 0,
+        "modelMetricSensitivity": {
+          "candidateResolvedNonSignals": 24,
+          "baselineResolvedNonSignals": 24,
+          "candidateMissed": [
+            "THG"
+          ],
+          "baselineMissed": [
+            "THG"
+          ],
+          "candidateRate": 0.0417,
+          "baselineRate": 0.0417,
+          "regression": 0
+        },
+        "strictQuoteComparableSensitivity": {
+          "candidateResolvedNonSignals": 12,
+          "candidateMissed": [],
+          "candidateRate": 0,
+          "baselineRate": 0.0417,
+          "regression": -0.0417
+        }
+      }
+    },
+    {
+      "gate": "maximumSubgroupOverturnRegression",
+      "passed": null,
+      "status": "pending",
+      "observed": null,
+      "threshold": 0.05,
+      "assumption": "Stage3 subgroup gate needs per-sector and leave-one-sector-out candidateResolvedSignals and primaryRateRegression = candidate.primaryRate - baseline.primaryRate. No frozen industry/sector map exists in the registration, preview, V4 entry replay, or other MidCap evidence files. Stage3 addendum sets minimumSubgroupSize=5, underpoweredSectorsNeutral=true, allUnderpoweredRequiresOtherGates=true. Aggregate only: 10 candidate resolved signals and 10 baseline resolved signals; the sector split is not computable, so pending.",
+      "decisionRule": "every powered sector and leave-one-sector-out cell has candidateResolvedSignals >= 5 and primaryRateRegression <= 0.05, subject to underpowered-sector neutrality",
+      "reason": "frozen sector/industry map missing; per-sector and leave-one-sector-out primary rates cannot be computed",
+      "missingInput": "frozen stage3 sector/industry map for the 128 entry rows",
+      "evidence": {
+        "sectorMapAvailable": false,
+        "minimumSubgroupSize": 5,
+        "underpoweredSectorsNeutral": true,
+        "allUnderpoweredRequiresOtherGates": true,
+        "aggregateCandidateResolvedSignals": 10,
+        "aggregateBaselineResolvedSignals": 10
+      }
+    },
+    {
+      "gate": "minimumSectorSignals",
+      "passed": null,
+      "status": "pending",
+      "observed": null,
+      "threshold": 5,
+      "assumption": "minimumSectorSignals threshold 5 is interpreted from the stage3 addendum as every sector and every leave-one-sector-out cell needing at least 5 candidate resolved signals (underpowered cells neutral; all-underpowered defers to other gates). The frozen sector/industry map is missing, so per-cell counts cannot be computed (aggregate candidate resolved signals = 10). Pending. With 10 resolved signals total, only a two-sector 5/5 partition could satisfy both sector and leave-one-sector-out cells, but partition membership is unknown.",
+      "decisionRule": "each sector and each leave-one-sector-out cell has candidateResolvedSignals >= minimumSectorSignals",
+      "reason": "frozen sector/industry map missing; per-sector and leave-one-sector-out candidate resolved signal counts cannot be computed",
+      "missingInput": "frozen stage3 sector/industry map for the 128 entry rows",
+      "evidence": {
+        "sectorMapAvailable": false,
+        "aggregateCandidateResolvedSignals": 10,
+        "minimumSubgroupSize": 5,
+        "note": "10 resolved candidate signals permit a passing sector/leave-one-out layout only if the map is exactly two sectors with 5 and 5 candidate resolved signals."
+      }
+    },
+    {
+      "gate": "comparisonCoverageSizing",
+      "passed": false,
+      "status": "fail",
+      "observed": -49,
+      "threshold": "at-least-baseline-comparisons-minus-the-larger-of-five-issuers-or-five-percent",
+      "assumption": "Threshold string interpreted per V4_RESEARCH_PROTOCOL gates.risk.safetyMargin and diagnosticEffectivenessGates comparisonCoverageNonInferiority: candidateComparisons >= baselineComparisons - max(5, ceil(5% * baselineComparisons)). Candidate comparison count = v4.pointEstimateAllowed=true entries (51); baseline comparisons = v3.status ok entries with quote (100); allowed shortfall = max(5, ceil(0.05 * 100)) = 5, so minimum candidate = 95; observed shortfall = 51 - 100 = -49 -> FAIL. Sensitivity using outcome-resolved pairs (candidate 22 vs baseline 34; allowed 5; shortfall -12) also fails. These are entry-replay comparisons, not a sealed score.",
+      "decisionRule": "candidate comparisons >= baseline comparisons - max(5, ceil(0.05 * baseline comparisons))",
+      "derivedThreshold": {
+        "baselineComparisons": 100,
+        "allowedShortfall": 5,
+        "minimumCandidateComparisons": 95
+      },
+      "evidence": {
+        "candidateComparisons": 51,
+        "baselineComparisons": 100,
+        "shortfall": -49,
+        "allowedShortfall": 5,
+        "resolvedPairsSensitivity": {
+          "candidateComparisons": 22,
+          "baselineComparisons": 34,
+          "allowedShortfall": 5,
+          "shortfall": -12,
+          "passes": false
+        }
+      }
+    },
+    {
+      "gate": "minimumPaired",
+      "passed": true,
+      "status": "pass",
+      "observed": 22,
+      "threshold": 20,
+      "assumption": "Paired cluster count = issuers with outcome resolved, baseline v3 output ok, and candidate pointEstimateAllowed=true (quoteComparable) = 22, matching preview.preliminaryGateView.pairedOutcomeEligible. Threshold 20 -> pass. Relaxing to all 34 both-output outcome-resolved issuers also passes (34 >= 20). Candidate resolved signals 10 all lie in the 22; baseline resolved signals in the 22 = 9 (DECK is excluded because candidate is scenario).",
+      "decisionRule": "paired issuer count >= minimumPaired",
+      "evidence": {
+        "pairedClusters": 22,
+        "pairedOutcomeResolvedAll": 34,
+        "candidateResolvedSignalsInPairs": 10,
+        "baselineResolvedSignalsInPairs": 9,
+        "excludedBaselineResolvedSignalTickers": [
+          "DECK"
+        ],
+        "pairTickers": [
+          "ANSS",
+          "STRA",
+          "UVV",
+          "JNS",
+          "ENDP",
+          "AYI",
+          "KBR",
+          "UFS",
+          "CHD",
+          "RYN",
+          "MDP",
+          "WSM",
+          "OII",
+          "OSK",
+          "FICO",
+          "FL",
+          "UGI",
+          "SCI",
+          "CPRT",
+          "SON",
+          "PII",
+          "RMD"
+        ]
+      }
+    }
+  ],
+  "pairedBootstrap": {
+    "statistic": "baseline primaryRate - candidate primaryRate among resampled paired outcome-eligible issuers",
+    "eligibleDefinition": "outcome resolved, baseline v3 status ok, candidate v4 pointEstimateAllowed=true (quoteComparable)",
+    "seed": 7795529,
+    "replicates": 2000,
+    "confidence": 0.95,
+    "pairCount": 22,
+    "pairs": [
+      {
+        "issuer": "1013462",
+        "ticker": "ANSS",
+        "baselineSignal": false,
+        "candidateSignal": false,
+        "classification": "overturned"
+      },
+      {
+        "issuer": "1013934",
+        "ticker": "STRA",
+        "baselineSignal": true,
+        "candidateSignal": true,
+        "classification": "continuation-dependent"
+      },
+      {
+        "issuer": "102037",
+        "ticker": "UVV",
+        "baselineSignal": true,
+        "candidateSignal": true,
+        "classification": "overturned"
+      },
+      {
+        "issuer": "1065865",
+        "ticker": "JNS",
+        "baselineSignal": true,
+        "candidateSignal": true,
+        "classification": "continuation-dependent"
+      },
+      {
+        "issuer": "1100962",
+        "ticker": "ENDP",
+        "baselineSignal": true,
+        "candidateSignal": true,
+        "classification": "overturned"
+      },
+      {
+        "issuer": "1144215",
+        "ticker": "AYI",
+        "baselineSignal": false,
+        "candidateSignal": false,
+        "classification": "overturned"
+      },
+      {
+        "issuer": "1357615",
+        "ticker": "KBR",
+        "baselineSignal": true,
+        "candidateSignal": true,
+        "classification": "overturned"
+      },
+      {
+        "issuer": "1381531",
+        "ticker": "UFS",
+        "baselineSignal": true,
+        "candidateSignal": true,
+        "classification": "overturned"
+      },
+      {
+        "issuer": "313927",
+        "ticker": "CHD",
+        "baselineSignal": false,
+        "candidateSignal": false,
+        "classification": "overturned"
+      },
+      {
+        "issuer": "52827",
+        "ticker": "RYN",
+        "baselineSignal": false,
+        "candidateSignal": false,
+        "classification": "overturned"
+      },
+      {
+        "issuer": "65011",
+        "ticker": "MDP",
+        "baselineSignal": true,
+        "candidateSignal": true,
+        "classification": "supported"
+      },
+      {
+        "issuer": "719955",
+        "ticker": "WSM",
+        "baselineSignal": false,
+        "candidateSignal": false,
+        "classification": "continuation-dependent"
+      },
+      {
+        "issuer": "73756",
+        "ticker": "OII",
+        "baselineSignal": false,
+        "candidateSignal": false,
+        "classification": "overturned"
+      },
+      {
+        "issuer": "775158",
+        "ticker": "OSK",
+        "baselineSignal": true,
+        "candidateSignal": true,
+        "classification": "overturned"
+      },
+      {
+        "issuer": "814547",
+        "ticker": "FICO",
+        "baselineSignal": true,
+        "candidateSignal": true,
+        "classification": "continuation-dependent"
+      },
+      {
+        "issuer": "850209",
+        "ticker": "FL",
+        "baselineSignal": false,
+        "candidateSignal": false,
+        "classification": "overturned"
+      },
+      {
+        "issuer": "884614",
+        "ticker": "UGI",
+        "baselineSignal": false,
+        "candidateSignal": false,
+        "classification": "overturned"
+      },
+      {
+        "issuer": "89089",
+        "ticker": "SCI",
+        "baselineSignal": false,
+        "candidateSignal": false,
+        "classification": "continuation-dependent"
+      },
+      {
+        "issuer": "900075",
+        "ticker": "CPRT",
+        "baselineSignal": false,
+        "candidateSignal": false,
+        "classification": "continuation-dependent"
+      },
+      {
+        "issuer": "91767",
+        "ticker": "SON",
+        "baselineSignal": false,
+        "candidateSignal": true,
+        "classification": "overturned"
+      },
+      {
+        "issuer": "931015",
+        "ticker": "PII",
+        "baselineSignal": false,
+        "candidateSignal": false,
+        "classification": "overturned"
+      },
+      {
+        "issuer": "943819",
+        "ticker": "RMD",
+        "baselineSignal": false,
+        "candidateSignal": false,
+        "classification": "overturned"
+      }
+    ],
+    "primary": {
+      "estimate": -0.0444,
+      "lower95": -0.1389,
+      "upper95": 0,
+      "clusters": 22,
+      "replicates": 2000,
+      "validReplicates": 2000
+    },
+    "sensitivityAllResolvedPairs34": {
+      "estimate": -0.1,
+      "lower95": -0.25,
+      "upper95": 0,
+      "clusters": 34,
+      "replicates": 2000,
+      "validReplicates": 2000
+    }
+  },
+  "supportingDiagnostics": {
+    "signalOverturnIntervals": {
+      "definition": "two-sided 90% percentile interval (5th, 95th percentiles) from the same bootstrap, mirroring scoreSafetyMargin.signalInterval; not a preregistered gate",
+      "candidate": {
+        "estimate": 0.6,
+        "lower95": 0.3,
+        "upper95": 0.8,
+        "clusters": 10,
+        "replicates": 2000,
+        "validReplicates": 2000,
+        "rate": 0.6,
+        "resolvedSignals": 10
+      },
+      "baseline": {
+        "estimate": 0.5,
+        "lower95": 0.2,
+        "upper95": 0.7,
+        "clusters": 10,
+        "replicates": 2000,
+        "validReplicates": 2000,
+        "rate": 0.5,
+        "resolvedSignals": 10
+      }
+    }
+  },
+  "previewAssumptions": [
+    "entryShares uses the latest pre-entry dei EntityCommonStockSharesOutstanding; split and attribution review is not complete",
+    "corporateActionAttribution is treated as resolved for preview; ENDP, JNS and MDP have sourced claim paths in this run; the other M&A and successor claim paths remain unresolved",
+    "only the first ten periods after entry are used; MDP combines nine annual periods with a 2021-07-01..2021-12-01 terminal settlement stub; short-history and acquired issuers without a claim path remain unresolved",
+    "outcome discount uses policyDiscountRate(1.98) = 10% applied to the 2013 registration rate",
+    "UFS 2021 is filled from the same 10-K's two transition sub-periods (Jan-Nov and Dec 2021), summed to the calendar year; source accession 0001564590-22-009469.",
+    "ENDP: 2014-02-28 one-for-one New Endo ordinary share exchange; 2013 old CIK 1100962 plus 2014-2022 successor CIK 1593034 first-filed annual 10-K values. JNS: 2017-05-30 0.47190 JHG exchange ratio; 2013-2016 first-filed JNS continuing-operations OCF and 2017-2022 JHG values adjusted by the ratio to the pre-merger entry-share basis.",
+    "MDP: 2021-12-01 sequential cash merger; $59.17 per share ($16.99 Gray + $42.18 Dotdash) is the terminal claim. Classification for this terminal path compares entry price to explicit PV only; no post-acquisition perpetuity is credited and the 2021-07-01..2021-12-01 stub operating cash flow is conservatively omitted."
+  ],
+  "caveats": [
+    "Unsealed precheck: registration.panelSealed=false, registration.scored=false, preview.status=preview-not-a-sealed-score; none of these values is the registered score artifact.",
+    "Entry coverage: registration.universe.size=400 but the delivered V4 entry replay has 128 rows (all quote-ready). The other 272 registered holdings are absent from this replay and preview; entry-derived gates (especially refusal and comparison coverage) are conditional on the 128-row ledger.",
+    "No frozen sector/industry map exists for the MidCap entry rows, so maximumSubgroupOverturnRegression and minimumSectorSignals remain pending.",
+    "The formal refusal-rate denominator is not fixed: the preview calls 28/128 a proxy. Every plausible denominator tested gives <= 0.25, but maximumRefusalRate is recorded pending rather than as a formal pass.",
+    "oneSidedConfidence is interpreted as the diagnostic pairedNull one-sided 95% issuer-bootstrap lower bound on the paired overturn-rate improvement; the MidCap-specific scoring harness does not exist yet.",
+    "Outcome-dependent gates inherit the preview assumptions: entryShares uses the latest pre-entry dei EntityCommonStockSharesOutstanding and split/attribution review is not complete; corporateActionAttribution is treated as resolved for preview (ENDP, JNS, MDP claim paths only); other M&A/successor claim paths remain unresolved; MDP terminal claim compares price to explicit PV only."
+  ],
+  "summary": {
+    "verdict": "not-full-go",
+    "formalGoSupported": false,
+    "gatesTotal": 10,
+    "evaluatedCount": 7,
+    "passedCount": 4,
+    "failedCount": 3,
+    "pendingCount": 3,
+    "passedGates": [
+      "minimumResolvedSignals",
+      "maximumUnresolvedShare",
+      "maximumMissedOpportunityRegression",
+      "minimumPaired"
+    ],
+    "failedGates": [
+      "economicMargin",
+      "oneSidedConfidence",
+      "comparisonCoverageSizing"
+    ],
+    "pendingGates": [
+      "maximumRefusalRate",
+      "maximumSubgroupOverturnRegression",
+      "minimumSectorSignals"
+    ],
+    "blockingReasons": [
+      "economicMargin = -0.1 < 0.02 (baseline primaryRate 0.5, candidate 0.6)",
+      "oneSidedConfidence paired bootstrap: estimate -0.0444, lower95 -0.1389 < 0",
+      "comparisonCoverageSizing: shortfall -49 vs allowed shortfall 5 (51 candidate point-estimate comparisons vs 100 baseline comparisons; minimum 95)"
+    ],
+    "unresolvedDefinitions": [
+      "maximumRefusalRate: formal refusal-rate denominator not frozen; preview proxy 0.2188 and all tested denominators pass",
+      "maximumSubgroupOverturnRegression: frozen sector map missing",
+      "minimumSectorSignals: frozen sector map missing"
+    ]
+  }
+}
