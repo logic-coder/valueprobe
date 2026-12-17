@@ -1,0 +1,617 @@
+{
+  "schemaVersion": 1,
+  "role": "midcap-400-baseline-outcome-claim-paths-and-repairs",
+  "decisionAt": "2013-01-30",
+  "status": "diagnostic-evidence-not-integrated-into-preview",
+  "scope": "V3 baseline positive signals left insufficient-evidence by midcap-400-v4-outcome-preview-2013.json: ACI, ASNA, CNL, DLX, DST, XLS, ESI. No new sample, no threshold changes, no edits to existing artifacts.",
+  "selectionRule": "First-filed annual 10-K (including predecessor/transition periods in the 10-K) and first-filed 10-Q periods ending before a terminal event; first ten fiscal years after 2013-01-30; first-year cash prorated from 2013-01-30 by the preview's cashRowsForEntry convention. Terminal claims credit only the per-entry-share settlement at the effective date and no post-event continuation.",
+  "discount": {
+    "pct": 10,
+    "source": "policyDiscountRate(1.98) = 10, where 1.98 is v4-continuation-preregistration-2013-midcap.json rate.yieldPct; identical to the preview's discountPct"
+  },
+  "methods": {
+    "annualRepairs": "Apply repairs by cik:periodEnd onto the ownership filings, then evaluate with buildTenYearOutcome({requireFullDecade:true, decoupleEligibility:true}) and classifyTenYearCash from v4-ten-year-safety-margin.mjs. The ten years are 2013-2022 (2023 filings are outside the decade).",
+    "terminalClaims": "For issuers acquired or liquidated before ten annual 10-K periods exist, compute the explicit PV per entry share as the sum of discounted reported FCF per entry share (same cashRowsForEntry convention) plus the discounted settlement per entry share from the effective date. Classification compares entry price to explicit PV only: supported if price <= explicit PV, otherwise overturned. No post-event perpetuity or continuation is credited. This mirrors the MDP terminal-claim rule.",
+    "corporateActions": "Pre-entry shares are the preview's entryShares. Ongoing FCF per entry share is total FCF divided by those entry shares, so stock splits do not change the annual series; per-share cash settlements are converted to the pre-split entry-share basis. Old ACI and CNL common stock was canceled by a Chapter 11 plan / cash merger, so post-event FCF is not part of the claim.",
+    "evidence": "All amounts are USD from the cited SEC filing. Documents were downloaded 2026-12-17 from sec.gov with User-Agent ValueProbeResearch research@example.com. sourceDocumentSha256 records the downloaded document bytes."
+  },
+  "inputs": {
+    "scripts/research/v4-evidence/midcap-400-v4-outcome-preview-2013.json": "04b30c320a6287db3cf6ced1aeb74f71d287ba9b9ea5095413b650718c08897f",
+    "scripts/research/v4-evidence/midcap-400-ownership-cash-2013.json": "103658050d0d77a0ec9cef39e59d17aa23568e3f5d253bddeba776514062976e",
+    "scripts/research/v4-evidence/midcap-400-outcome-claim-paths-2013.json": "c9791cd2c204d97666851e01f95165741ebad9301d17ed8187c66375c6e76d2f",
+    "scripts/research/v4-evidence/midcap-400-outcome-repairs-2013.json": "13230daf78350fec3284c8476ea671f01894648fdce34b1bcb1e45d7f9917607",
+    "scripts/research/v4-confirmatory-preregistration-2013-midcap-v4.json": "c0eef4b64702d55c8f2902a09dfb4019d2c6647285a3063f7bc201eb6b3ec20e",
+    "scripts/research/v4-continuation-preregistration-2013-midcap.json": "c459243e36f0848252add4ad20401eed2c020437a18749b5eac37e3d4458b917",
+    "scripts/research/v4-evidence/midcap-400-v4-entry-replay-2013.json": "18247b1724e05df7c8d3c2924e710ff233a1012b9168a2d9ec98584f3ba1de3f"
+  },
+  "repairs": [
+    {
+      "ticker": "DLX",
+      "cik": 27996,
+      "periodStart": "2020-01-01",
+      "periodEnd": "2020-12-31",
+      "filed": "2021-02-19",
+      "accession": "0000027996-21-000033",
+      "form": "10-K",
+      "url": "https://www.sec.gov/Archives/edgar/data/27996/000002799621000033/dlx-20201231.htm",
+      "ocfUSD": 217553000,
+      "capexUSD": 62638000,
+      "ocfUnchangedFromOwnership": true,
+      "reason": "Ownership row had 2020 OCF 217,553 but null capex with cashScope cash-flow-line-unresolved. The audited cash flow statement labels the line 'Purchases of capital assets' = 62,638 (thousands), not the previously used PaymentsToAcquire* tag.",
+      "quotes": [
+        "Cash flows from investing activities: Purchases of capital assets (62,638) (66,595) (62,238)"
+      ]
+    },
+    {
+      "ticker": "DLX",
+      "cik": 27996,
+      "periodStart": "2021-01-01",
+      "periodEnd": "2021-12-31",
+      "filed": "2022-02-28",
+      "accession": "0000027996-22-000078",
+      "form": "10-K",
+      "url": "https://www.sec.gov/Archives/edgar/data/27996/000002799622000078/dlx-20211231.htm",
+      "ocfUSD": 210821000,
+      "capexUSD": 109140000,
+      "ocfUnchangedFromOwnership": true,
+      "reason": "Ownership row had 2021 OCF 210,821 but null capex. 'Purchases of capital assets' = 109,140 (thousands) in the first-filed 2021 10-K; this equals the 2021 capital-expenditures figure cited in the 2022 10-K MD&A (109.1 million).",
+      "quotes": [
+        "Cash flows from investing activities: Purchases of capital assets (109,140) (62,638) (66,595)"
+      ]
+    },
+    {
+      "ticker": "DLX",
+      "cik": 27996,
+      "periodStart": "2022-01-01",
+      "periodEnd": "2022-12-31",
+      "filed": "2023-02-24",
+      "accession": "0000027996-23-000060",
+      "form": "10-K",
+      "url": "https://www.sec.gov/Archives/edgar/data/27996/000002799623000060/dlx-20221231.htm",
+      "ocfUSD": 191531000,
+      "capexUSD": 104598000,
+      "ocfUnchangedFromOwnership": true,
+      "reason": "Ownership row had 2022 OCF 191,531 but null capex. 'Purchases of capital assets' = 104,598 (thousands) in the first-filed 2022 10-K; this equals the 2022 capital-expenditures figure cited in the MD&A (104.6 million).",
+      "quotes": [
+        "Cash flows from investing activities: Purchases of capital assets (104,598) (109,140) (62,638)"
+      ]
+    }
+  ],
+  "claimPaths": [
+    {
+      "ticker": "ACI",
+      "entryCik": 1037676,
+      "kind": "chapter-11-old-equity-cancellation-terminal",
+      "terminalClaim": true,
+      "effectiveAt": "2016-10-05",
+      "settlementUSDPerShare": 0,
+      "attributionStatus": "resolved",
+      "evidence": {
+        "chapter11": {
+          "accession": "0001628280-17-001690",
+          "filed": "2017-02-24",
+          "url": "https://www.sec.gov/Archives/edgar/data/1037676/000162828017001690/aci-20161231x10k.htm",
+          "quotes": [
+            "On October 5, 2016, Arch Coal emerged from Chapter 11 and the Plan became effective on such date (the 'Effective Date').",
+            "On the Plan Effective Date, all shares of our old common stock were canceled and 24,589,834 shares of Class A Common Stock and 410,166 shares of Class B Common Stock, par value $.01 per share, were distributed to the secured lenders and to certain holders of general unsecured claims under the Plan.",
+            "On August 4, 2015, the Company effected a 1-for-10 reverse stock split of our common stock."
+          ]
+        },
+        "planTreatment": {
+          "accession": "0001104659-16-144709",
+          "filed": "2016-09-15",
+          "url": "https://www.sec.gov/Archives/edgar/data/1037676/000110465916144709/a16-18078_2ex2d1.htm",
+          "quote": "1G Interests in Arch Coal No distribution. Impaired Deemed to Reject"
+        },
+        "confirmation8k": {
+          "accession": "0001104659-16-144709",
+          "filed": "2016-09-15",
+          "url": "https://www.sec.gov/Archives/edgar/data/1037676/000110465916144709/a16-18078_28k.htm",
+          "note": "Filed with the Plan as Exhibit 2.1; confirmation order entered 2016-09-13, amended 2016-09-15."
+        }
+      },
+      "terminalPolicy": "Old common stock (Class 1G) was canceled on the Plan Effective Date with no distribution. The claim is first-filed annual FCF for 2013-2015 plus the 2016 Predecessor period Jan 1-Oct 1, with a $0 terminal settlement at 2016-10-05. The 2016 Successor period Oct 2-Dec 31 belongs to the new equity issued to lenders and creditors, not to the old shares. The Aug 4, 2015 1-for-10 reverse split leaves total FCF per pre-split entry share unchanged; FCF is divided by the original 212,246,799 entry shares.",
+      "previewCompatibility": "Four observations + $0 terminal settlement. Requires the terminal-claim evaluator; the unmodified preview's ten-observation buildTenYearOutcome will not consume it.",
+      "observations": [
+        {
+          "periodStart": "2013-01-01",
+          "periodEnd": "2013-12-31",
+          "availableAt": "2014-02-28",
+          "accession": "0001047469-14-001604",
+          "source": "https://www.sec.gov/Archives/edgar/data/1037676/000104746914001604/a2218540z10-k.htm",
+          "ocfUSD": 55742000,
+          "capexUSD": 296984000
+        },
+        {
+          "periodStart": "2014-01-01",
+          "periodEnd": "2014-12-31",
+          "availableAt": "2015-02-27",
+          "accession": "0001047469-15-001419",
+          "source": "https://www.sec.gov/Archives/edgar/data/1037676/000104746915001419/a2223254z10-k.htm",
+          "ocfUSD": -33582000,
+          "capexUSD": 147286000
+        },
+        {
+          "periodStart": "2015-01-01",
+          "periodEnd": "2015-12-31",
+          "availableAt": "2016-03-15",
+          "accession": "0001104659-16-105176",
+          "source": "https://www.sec.gov/Archives/edgar/data/1037676/000110465916105176/a15-23239_210k.htm",
+          "ocfUSD": -44367000,
+          "capexUSD": 119024000
+        },
+        {
+          "periodStart": "2016-01-01",
+          "periodEnd": "2016-10-01",
+          "availableAt": "2017-02-24",
+          "accession": "0001628280-17-001690",
+          "source": "https://www.sec.gov/Archives/edgar/data/1037676/000162828017001690/aci-20161231x10k.htm",
+          "ocfUSD": -228218000,
+          "capexUSD": 82434000,
+          "label": "Predecessor (Jan 1-Oct 1, 2016)"
+        }
+      ],
+      "quotes": [
+        "2016 10-K Predecessor cash flow: Cash provided by (used in) operating activities 84,192 (228,218) ... Capital expenditures (15,214) (82,434)",
+        "2015 10-K: Cash provided by (used in) operating activities (44,367) (33,582) 55,742; Capital expenditures (119,024) (147,286) (296,984)",
+        "2014 10-K: Cash provided by (used in) operating activities (33,582) 55,742 332,804; Capital expenditures (147,286) (296,984) (395,225)",
+        "2013 10-K: Cash provided by operating activities 55,742 332,804 642,242; Capital expenditures (296,984) (395,225) (540,936)"
+      ],
+      "caveats": [
+        "If one instead ignored the Chapter 11 cancellation and summed the full 2016 calendar year plus 2017-2022 FCF, the old-share claim would look continuation-dependent (explicit 0.5869, continuation 18.9839). That is not the shareholder claim: old shares were canceled with no distribution and post-2016 FCF belongs to creditors/new equity.",
+        "Entry shares 212,246,799 are pre-reverse-split; the 1-for-10 split is already reflected in the post-split predecessor share count but does not change total FCF per original entry share."
+      ]
+    },
+    {
+      "ticker": "CNL",
+      "entryCik": 1089819,
+      "kind": "cash-merger-terminal",
+      "terminalClaim": true,
+      "effectiveAt": "2016-04-13",
+      "settlementUSDPerShare": 55.37,
+      "attributionStatus": "resolved",
+      "evidence": {
+        "accession": "0001089819-17-000007",
+        "filed": "2017-02-22",
+        "url": "https://www.sec.gov/Archives/edgar/data/1089819/000108981917000007/cnl-12312016x10k.htm",
+        "quote": "At the effective time of the Merger, each outstanding share of Cleco Corporation common stock, par value $1.00 per share ... were cancelled and converted into the right to receive $55.37 per share in cash, without interest, with all dividends payable before the effective time of the Merger.",
+        "effectiveQuote": "Merger of Merger Sub with and into Cleco Corporation pursuant to the terms of the Merger Agreement which was completed on April 13, 2016"
+      },
+      "terminalPolicy": "At the effective time of the 2016 merger, every Cleco Corporation common share was canceled and converted into the right to receive $55.37 in cash. The successor periods (from Apr 13, 2016) belong to Cleco Partners, not to the public shareholder. Explicit PV = 2013-2015 annual FCF + the 2016 Predecessor period Jan 1-Apr 12 + $55.37 at 2016-04-13. Omitting the positive 2016 predecessor stub is a conservative sensitivity (PV 47.2289; still supported).",
+      "previewCompatibility": "Four observations + $55.37 settlement. Requires the terminal-claim evaluator; the unmodified preview's ten-observation buildTenYearOutcome will not consume it.",
+      "observations": [
+        {
+          "periodStart": "2013-01-01",
+          "periodEnd": "2013-12-31",
+          "availableAt": "2014-02-25",
+          "accession": "0001089819-14-000006",
+          "source": "https://www.sec.gov/Archives/edgar/data/1089819/000108981914000006/cnl-12312013x10k.htm",
+          "ocfUSD": 341690000,
+          "capexUSD": 188614000
+        },
+        {
+          "periodStart": "2014-01-01",
+          "periodEnd": "2014-12-31",
+          "availableAt": "2015-02-27",
+          "accession": "0001089819-15-000019",
+          "source": "https://www.sec.gov/Archives/edgar/data/1089819/000108981915000019/cnl-12312014x10k.htm",
+          "ocfUSD": 335169000,
+          "capexUSD": 207636000
+        },
+        {
+          "periodStart": "2015-01-01",
+          "periodEnd": "2015-12-31",
+          "availableAt": "2016-02-26",
+          "accession": "0001089819-16-000071",
+          "source": "https://www.sec.gov/Archives/edgar/data/1089819/000108981916000071/cnl-12312015x10k.htm",
+          "ocfUSD": 361022000,
+          "capexUSD": 156819000
+        },
+        {
+          "periodStart": "2016-01-01",
+          "periodEnd": "2016-04-12",
+          "availableAt": "2017-02-22",
+          "accession": "0001089819-17-000007",
+          "source": "https://www.sec.gov/Archives/edgar/data/1089819/000108981917000007/cnl-12312016x10k.htm",
+          "ocfUSD": 129780000,
+          "capexUSD": 42392000,
+          "label": "Predecessor (Jan 1-Apr 12, 2016)"
+        }
+      ],
+      "quotes": [
+        "2016 10-K Predecessor cash flow: Net cash provided by operating activities 51,322 129,780 361,022 335,169; Additions to property, plant, and equipment (144,444) (42,392) (156,819) (207,636)",
+        "2015 10-K: Net cash provided by operating activities 361,022 335,169 341,690; Additions to property, plant, and equipment (156,819) (207,636) (188,614)",
+        "2014 10-K: Net cash provided by operating activities 335,169 341,690 263,105; Additions to property, plant, and equipment (207,636) (188,614) (245,033)",
+        "2013 10-K: Net cash provided by operating activities 341,690 263,105 310,061; Additions to property, plant, and equipment (188,614) (245,033) (202,405)"
+      ],
+      "caveats": [
+        "The successor-period OCF 51,322 (and its later 2018 10-K restatement 69,890) and capex 144,444 belong to the acquirer and are not part of the old public-shareholder claim.",
+        "Using only 2013-2015 plus the $55.37 settlement (no 2016 predecessor stub) gives explicit PV 47.2289, still above 42.55."
+      ]
+    },
+    {
+      "ticker": "DST",
+      "entryCik": 714603,
+      "kind": "cash-merger-terminal",
+      "terminalClaim": true,
+      "effectiveAt": "2018-04-16",
+      "settlementUSDPerShare": 168,
+      "attributionStatus": "resolved",
+      "settlementBasis": {
+        "mergerCashUSDPerPostSplitShare": 84,
+        "stockSplit": "two-for-one stock split effected as a stock dividend, paid 2017-06-08",
+        "preSplitEntryShares": 45297344,
+        "settlementPerPreSplitEntryShare": 168
+      },
+      "evidence": {
+        "accession": "0001144204-18-020618",
+        "filed": "2018-04-16",
+        "url": "https://www.sec.gov/Archives/edgar/data/714603/000114420418020618/tv491125_8-k.htm",
+        "quote": "each share of common stock, par value $0.01 per share, of the Company ... were automatically cancelled and converted into the right to receive $84.00 per share in cash ('Merger Consideration'), without interest.",
+        "splitAccession": "0000714603-18-000013",
+        "splitFiled": "2018-02-28",
+        "splitUrl": "https://www.sec.gov/Archives/edgar/data/714603/000071460318000013/dst10k2017.htm",
+        "splitQuote": "In May 2017, our Board of Directors declared a two-for-one stock split of DST's outstanding common stock effected in the form of a stock dividend, which was paid on June 8, 2017. All share and per share data, excluding treasury shares, have been retroactively adjusted for all periods presented to reflect the stock split as if the stock split had occurred at the beginning of the earliest period presented."
+      },
+      "terminalPolicy": "DST paid a two-for-one stock split on 2017-06-08. Each pre-split entry share became two post-split shares, so the $84.00 per-share merger consideration equals $168.00 per original entry share. Annual FCF per entry share uses total FCF divided by the original 45,297,344 entry shares and is unaffected by the split (the 2017 10-K's per-share data is retroactively split-adjusted; the preview entryShares are pre-split). 2013-2017 annual FCF plus $168.00 at 2018-04-16; the 2018 stub OCF is omitted.",
+      "previewCompatibility": "Five observations + $168 settlement per entry share. Requires the terminal-claim evaluator; the unmodified preview's ten-observation buildTenYearOutcome will not consume it.",
+      "observations": [
+        {
+          "periodStart": "2013-01-01",
+          "periodEnd": "2013-12-31",
+          "availableAt": "2014-02-27",
+          "accession": "0000714603-14-000006",
+          "source": "https://www.sec.gov/Archives/edgar/data/714603/000071460314000006/dst10k2013.htm",
+          "ocfUSD": 395200000,
+          "capexUSD": 102800000
+        },
+        {
+          "periodStart": "2014-01-01",
+          "periodEnd": "2014-12-31",
+          "availableAt": "2015-02-26",
+          "accession": "0000714603-15-000005",
+          "source": "https://www.sec.gov/Archives/edgar/data/714603/000071460315000005/dst10k2014.htm",
+          "ocfUSD": 312500000,
+          "capexUSD": 113400000
+        },
+        {
+          "periodStart": "2015-01-01",
+          "periodEnd": "2015-12-31",
+          "availableAt": "2016-02-26",
+          "accession": "0000714603-16-000050",
+          "source": "https://www.sec.gov/Archives/edgar/data/714603/000071460316000050/dst10k2015.htm",
+          "ocfUSD": 220200000,
+          "capexUSD": 111200000
+        },
+        {
+          "periodStart": "2016-01-01",
+          "periodEnd": "2016-12-31",
+          "availableAt": "2017-02-28",
+          "accession": "0000714603-17-000006",
+          "source": "https://www.sec.gov/Archives/edgar/data/714603/000071460317000006/dst10k20161.htm",
+          "ocfUSD": 189100000,
+          "capexUSD": 60400000
+        },
+        {
+          "periodStart": "2017-01-01",
+          "periodEnd": "2017-12-31",
+          "availableAt": "2018-02-28",
+          "accession": "0000714603-18-000013",
+          "source": "https://www.sec.gov/Archives/edgar/data/714603/000071460318000013/dst10k2017.htm",
+          "ocfUSD": 151900000,
+          "capexUSD": 78800000
+        }
+      ],
+      "quotes": [
+        "2017 10-K Consolidated Statement of Cash Flows: Net cash provided from operating activities 151.9 189.1 220.2; Cash paid for capital expenditures (78.8) (60.4) (88.9)",
+        "2016 10-K Consolidated Statement of Cash Flows: Net cash provided from operating activities 189.1 220.2 312.5; Cash paid for capital expenditures (60.4) (88.9) (82.6)",
+        "2015 10-K Consolidated Statement of Cash Flows: Net cash provided from operating activities 220.2 312.5 395.2; Capital expenditures (111.2) (113.4) (102.8)",
+        "2014 10-K Consolidated Statement of Cash Flows: Net cash provided from operating activities 312.5 395.2 216.0; Capital expenditures (113.4) (102.8) (98.0)",
+        "2013 10-K Consolidated Statement of Cash Flows: Net cash provided from operating activities 395.2 216.0 404.3; Capital expenditures (102.8) (98.0) (83.6)"
+      ],
+      "caveats": [
+        "Without the split adjustment (crediting only $84 per pre-split entry share), explicit PV would be 65.0151, still above 64.53 but understated; the correct pre-split equivalent is $168.",
+        "The 2016 10-K re-presents 2015/2014 capex as 88.9/82.6 after discontinued-operations reclassification; first-filed 111.2/113.4 is used. Using restated 2015 capex alone raises explicit PV to about 116.52; both supported."
+      ]
+    },
+    {
+      "ticker": "XLS",
+      "entryCik": 1524471,
+      "kind": "cash-and-stock-merger-terminal",
+      "terminalClaim": true,
+      "effectiveAt": "2015-05-29",
+      "settlementUSDPerShare": 16.625,
+      "attributionStatus": "resolved",
+      "consideration": {
+        "cashUSDPerShare": 16.625,
+        "successorSharesPerEntryShare": 0.1025,
+        "successorTicker": "HRS",
+        "stockLegCreditedInExplicitPV": false
+      },
+      "evidence": {
+        "accession": "0001193125-15-212166",
+        "filed": "2015-06-03",
+        "url": "https://www.sec.gov/Archives/edgar/data/1524471/000119312515212166/d935445d8k.htm",
+        "quote": "At the effective time of the Merger, each share of common stock, par value $0.01 per share, of Exelis ... was automatically cancelled and converted into the right to receive an amount equal to (a) $16.625 in cash, without interest, and (b) 0.1025 shares of common stock, par value $1.00 per share, of Harris ..."
+      },
+      "terminalPolicy": "Conservative cash-only lower bound: the $16.625 cash consideration is credited at 2015-05-29; the 0.1025 Harris (HRS) shares per Exelis share are valued at zero in the explicit PV and no HRS post-merger cash flows are modeled. Because the cash-only explicit PV exceeds the entry price, the claim is supported regardless of the HRS shares' value; the actual claim also includes them. No Exelis stock split occurred between entry and the merger.",
+      "previewCompatibility": "Two observations + terminal settlement. Requires the terminal-claim evaluator; the unmodified preview's ten-observation buildTenYearOutcome will not consume it.",
+      "observations": [
+        {
+          "periodStart": "2013-01-01",
+          "periodEnd": "2013-12-31",
+          "availableAt": "2014-02-28",
+          "accession": "0001524471-14-000004",
+          "source": "https://www.sec.gov/Archives/edgar/data/1524471/000152447114000004/xls-20131231x10k.htm",
+          "ocfUSD": 310000000,
+          "capexUSD": 78000000
+        },
+        {
+          "periodStart": "2014-01-01",
+          "periodEnd": "2014-12-31",
+          "availableAt": "2015-02-27",
+          "accession": "0001524471-15-000006",
+          "source": "https://www.sec.gov/Archives/edgar/data/1524471/000152447115000006/xls-20141231x10k.htm",
+          "ocfUSD": 160000000,
+          "capexUSD": 53000000
+        }
+      ],
+      "quotes": [
+        "2013 10-K Consolidated and Combined Statements of Cash Flows: Net cash provided by operating activities 310 ... Capital expenditures (78)",
+        "2014 10-K Consolidated Statements of Cash Flows: Net cash provided by operating activities from continuing operations 160 ... Capital expenditures (53)"
+      ],
+      "caveats": [
+        "The 2013 10-K reports 2013 OCF 310 and capex 78 before the 2014 Vectrus spin-off; the 2014 10-K re-presents 2013 continuing operations as OCF 194 and capex 76. The first-filed 2013 values (310/78) are used, matching the ownership row. Using 194/76 would still give explicit PV 14.3255, above 11.17.",
+        "The stock consideration is not valued; treating it as worth nothing is conservative. HRS shares are additional value."
+      ]
+    },
+    {
+      "ticker": "ESI",
+      "entryCik": 922475,
+      "kind": "chapter-7-liquidation-terminal",
+      "terminalClaim": true,
+      "effectiveAt": "2016-09-16",
+      "settlementUSDPerShare": 0,
+      "attributionStatus": "resolved",
+      "evidence": {
+        "accession": "0000922475-16-000088",
+        "filed": "2016-09-19",
+        "url": "https://www.sec.gov/Archives/edgar/data/922475/000092247516000088/form8_k.htm",
+        "quote": "On September 16, 2016, ITT Educational Services, Inc. ... and its subsidiaries ... ceased operations and commenced bankruptcy proceedings (the 'Chapter 7 Cases') by filing voluntary petitions for relief under the provisions of Chapter 7 ... The assets of the Company and the Subsidiaries will be liquidated and claims administered in accordance with the Code."
+      },
+      "terminalPolicy": "First-filed annual 10-K periods 2013-2015 plus the six months ended 2016-06-30 from the Q2 2016 10-Q. No 10-K or Q3 10-Q was filed thereafter: the company ceased operations and filed Chapter 7 on 2016-09-16. No distribution to common stockholders is identified, so terminal settlement is $0. Explicit PV = discounted 2013-2015 and H1-2016 FCF per entry share; no continuation is credited.",
+      "previewCompatibility": "Four observations + $0 terminal settlement. Requires the terminal-claim evaluator; the unmodified preview's ten-observation buildTenYearOutcome will not consume it.",
+      "observations": [
+        {
+          "periodStart": "2013-01-01",
+          "periodEnd": "2013-12-31",
+          "availableAt": "2014-10-16",
+          "accession": "0001193125-14-373244",
+          "source": "https://www.sec.gov/Archives/edgar/data/922475/000119312514373244/d656177d10k.htm",
+          "ocfUSD": 77725000,
+          "capexUSD": 5147000
+        },
+        {
+          "periodStart": "2014-01-01",
+          "periodEnd": "2014-12-31",
+          "availableAt": "2015-05-29",
+          "accession": "0001193125-15-205473",
+          "source": "https://www.sec.gov/Archives/edgar/data/922475/000119312515205473/d915248d10k.htm",
+          "ocfUSD": 136777000,
+          "capexUSD": 6092000
+        },
+        {
+          "periodStart": "2015-01-01",
+          "periodEnd": "2015-12-31",
+          "availableAt": "2016-03-15",
+          "accession": "0001193125-16-504396",
+          "source": "https://www.sec.gov/Archives/edgar/data/922475/000119312516504396/d129120d10k.htm",
+          "ocfUSD": 76710000,
+          "capexUSD": 7405000
+        },
+        {
+          "periodStart": "2016-01-01",
+          "periodEnd": "2016-06-30",
+          "availableAt": "2016-07-29",
+          "accession": "0001193125-16-663358",
+          "source": "https://www.sec.gov/Archives/edgar/data/922475/000119312516663358/d224345d10q.htm",
+          "ocfUSD": 5587000,
+          "capexUSD": 1022000,
+          "label": "H1 2016 (Q2 10-Q six months)"
+        }
+      ],
+      "quotes": [
+        "2013 10-K Consolidated Statements of Cash Flows: Net cash flows from operating activities 77,725 ... Facility expenditures and land purchases (679) ... Capital expenditures, net (4,468)",
+        "2014 10-K Consolidated Statements of Cash Flows: Net cash flows from operating activities 136,777 ... Capital expenditures, net (6,092)",
+        "2015 10-K Consolidated Statements of Cash Flows: Net cash flows from operating activities 76,710 ... Capital expenditures (7,405)",
+        "Q2 2016 10-Q Condensed Consolidated Statements of Cash Flows: six months ended June 30, 2016 - Net cash flows from operating activities 5,587 ... Capital expenditures (1,022)"
+      ],
+      "caveats": [
+        "Capex for 2013 is the sum of the two reported investing lines: Facility expenditures and land purchases 679 + Capital expenditures, net 4,468 = 5,147 (thousands). The 2014-2015 10-Ks show the same combined 5,147 as the 2013 comparative.",
+        "For 2015 the cash flow statement and MD&A report capex 7,405 and 7.4 million, while the selected-data table shows 6,586. Using 6,586 raises explicit PV only to 9.7027; still overturned.",
+        "Only H1 2016 cash flow is filed. Q3 2016 was reported late via NT 10-Q and then Chapter 7; no filed cash flow covers 2016-07-01..2016-09-16. Any residual cash went to the Chapter 7 estate; $0 to common is assumed. Residual uncertainty: no trustee distribution report was located in SEC filings."
+      ]
+    },
+    {
+      "ticker": "ASNA",
+      "entryCik": 1498301,
+      "kind": "chapter-11-equity-cancellation-terminal",
+      "terminalClaim": true,
+      "effectiveAt": "2021-03-05",
+      "settlementUSDPerShare": 0,
+      "attributionStatus": "resolved",
+      "evidence": {
+        "planConfirmation": {
+          "accession": "0001104659-21-031505",
+          "filed": "2021-03-03",
+          "url": "https://www.sec.gov/Archives/edgar/data/1498301/000110465921031505/tm218212d1_8k.htm",
+          "quote": "on the Effective Date, all of the Debtors' Interests (Class 8), including the Company's common stock, will be canceled, released and extinguished without any distribution."
+        },
+        "effectiveDate": {
+          "accession": "0001104659-21-032859",
+          "filed": "2021-03-08",
+          "url": "https://www.sec.gov/Archives/edgar/data/1498301/000110465921032859/tm218212d2_8k.htm",
+          "quote": "On March 5, 2021 (the 'Effective Date'), the Plan of Reorganization became effective pursuant to its terms ..."
+        },
+        "sale": {
+          "accession": "0001104659-20-139140",
+          "filed": "2020-12-23",
+          "url": "https://www.sec.gov/Archives/edgar/data/1498301/000110465920139140/tm2039145d1_8k.htm",
+          "quote": "The Company anticipates that there will be no proceeds from the 363 Sale available for distribution to the Company's common stockholders."
+        },
+        "reverseSplit": {
+          "accession": "0001498301-20-000105",
+          "filed": "2020-12-11",
+          "url": "https://www.sec.gov/Archives/edgar/data/1498301/000149830120000105/asna-20200801.htm",
+          "quote": "On December 19, 2019, the Company announced that the Board of Directors (the 'Board') has approved a reverse stock split of the Company's common stock at a ratio of 1-for-20."
+        }
+      },
+      "terminalPolicy": "FY2013-FY2020 first-filed annual 10-Ks, the FY2021 Q1 10-Q (three months ended 2020-10-31), then a zero-cash terminal stub 2020-11-01..2021-03-05 ending on the Plan Effective Date. The Company common stock was canceled without distribution and had no 10-Q for FY2021 Q2/Q3. Any stub cash accrued to the estate/creditors, not to common; the zero stub makes the series ten periods so it also satisfies the existing preview's full-decade requirement.",
+      "previewCompatibility": "Ten observations (8 annual + Q1 10-Q + zero terminal stub). Passes the existing buildTenYearOutcome + classifyTenYearCash path, and with terminalClaim=true the preview's explicit-PV branch gives the same overturned result because the last annual cash is zero.",
+      "observations": [
+        {
+          "periodStart": "2012-07-29",
+          "periodEnd": "2013-07-27",
+          "availableAt": "2013-09-24",
+          "accession": "0001144204-13-052188",
+          "source": "https://www.sec.gov/Archives/edgar/data/1498301/000114420413052188/v355000_10k.htm",
+          "ocfUSD": 450000000,
+          "capexUSD": 290900000
+        },
+        {
+          "periodStart": "2013-07-28",
+          "periodEnd": "2014-07-26",
+          "availableAt": "2014-09-23",
+          "accession": "0001498301-14-000039",
+          "source": "https://www.sec.gov/Archives/edgar/data/1498301/000149830114000039/asna10-k7262014.htm",
+          "ocfUSD": 374700000,
+          "capexUSD": 477500000
+        },
+        {
+          "periodStart": "2014-07-27",
+          "periodEnd": "2015-07-25",
+          "availableAt": "2015-09-16",
+          "accession": "0001498301-15-000041",
+          "source": "https://www.sec.gov/Archives/edgar/data/1498301/000149830115000041/asna10-k7252015.htm",
+          "ocfUSD": 431300000,
+          "capexUSD": 312500000
+        },
+        {
+          "periodStart": "2015-07-26",
+          "periodEnd": "2016-07-30",
+          "availableAt": "2016-09-19",
+          "accession": "0001498301-16-000157",
+          "source": "https://www.sec.gov/Archives/edgar/data/1498301/000149830116000157/asna10-k7302016.htm",
+          "ocfUSD": 445400000,
+          "capexUSD": 366500000
+        },
+        {
+          "periodStart": "2016-07-31",
+          "periodEnd": "2017-07-29",
+          "availableAt": "2017-09-25",
+          "accession": "0001498301-17-000079",
+          "source": "https://www.sec.gov/Archives/edgar/data/1498301/000149830117000079/asna10-k7292017.htm",
+          "ocfUSD": 343600000,
+          "capexUSD": 258100000
+        },
+        {
+          "periodStart": "2017-07-30",
+          "periodEnd": "2018-08-04",
+          "availableAt": "2018-09-24",
+          "accession": "0001498301-18-000059",
+          "source": "https://www.sec.gov/Archives/edgar/data/1498301/000149830118000059/asna10-k8042018.htm",
+          "ocfUSD": 273900000,
+          "capexUSD": 186300000
+        },
+        {
+          "periodStart": "2018-08-05",
+          "periodEnd": "2019-08-03",
+          "availableAt": "2019-10-10",
+          "accession": "0001498301-19-000092",
+          "source": "https://www.sec.gov/Archives/edgar/data/1498301/000149830119000092/asna10-k8032019.htm",
+          "ocfUSD": 21100000,
+          "capexUSD": 136500000
+        },
+        {
+          "periodStart": "2019-08-04",
+          "periodEnd": "2020-08-01",
+          "availableAt": "2020-12-11",
+          "accession": "0001498301-20-000105",
+          "source": "https://www.sec.gov/Archives/edgar/data/1498301/000149830120000105/asna-20200801.htm",
+          "ocfUSD": 131600000,
+          "capexUSD": 65100000
+        },
+        {
+          "periodStart": "2020-08-02",
+          "periodEnd": "2020-10-31",
+          "availableAt": "2021-03-03",
+          "accession": "0001498301-21-000008",
+          "source": "https://www.sec.gov/Archives/edgar/data/1498301/000149830121000008/asna-20201031.htm",
+          "ocfUSD": -137000000,
+          "capexUSD": 2900000,
+          "label": "FY2021 Q1 (10-Q)"
+        },
+        {
+          "periodStart": "2020-11-01",
+          "periodEnd": "2021-03-05",
+          "availableAt": "2021-03-08",
+          "accession": "0001104659-21-032859",
+          "source": "https://www.sec.gov/Archives/edgar/data/1498301/000110465921032859/tm218212d2_8k.htm",
+          "ocfUSD": 0,
+          "capexUSD": 0,
+          "terminalZeroStub": true,
+          "label": "terminal zero stub to Plan Effective Date (no filed 10-Q/Q3)"
+        }
+      ],
+      "quotes": [
+        "FY2020 10-K Consolidated Statements of Cash Flows: Cash flows provided by operating activities 131.6 21.1; Capital expenditures (65.1) (136.5) (millions)",
+        "Q1 FY2021 10-Q Condensed Consolidated Statements of Cash Flows: Three Months Ended October 31, 2020 - Cash flows used in operating activities (137.0); Capital expenditures (2.9) (millions)"
+      ],
+      "caveats": [
+        "The FY2021 Q1 10-Q was filed 2021-03-03; it is the last filed cash flow statement. No FY2021 Q2/Q3 10-Q or FY2021 10-K exists in SEC submissions.",
+        "A 1-for-20 reverse stock split was approved in Dec 2019; entryShares stays at the 157,491,731 pre-split entry shares from the preview and all FCF is divided by that same entry-share count, so per-entry-share cash is consistent."
+      ]
+    }
+  ],
+  "sourceDocumentSha256": {
+    "https://www.sec.gov/Archives/edgar/data/27996/000002799621000033/dlx-20201231.htm": "b323787667f87b5164d3de87d1d80873981bc55bc2e9416a0235f308f7d82672",
+    "https://www.sec.gov/Archives/edgar/data/27996/000002799622000078/dlx-20211231.htm": "579cb63d45c3dc12746fe10e71852acf907350ff60411854320a8c8cd39ae587",
+    "https://www.sec.gov/Archives/edgar/data/27996/000002799623000060/dlx-20221231.htm": "35c2f7973d092d383c74704d236c9860f017d700deee26541b96f3e9f46b976d",
+    "https://www.sec.gov/Archives/edgar/data/1037676/000162828017001690/aci-20161231x10k.htm": "76338c65dc64ace912b660fe90cdf5b1b00fc5ef14b06fde3df74584354c893d",
+    "https://www.sec.gov/Archives/edgar/data/1037676/000110465916144709/a16-18078_2ex2d1.htm": "34b2dc82d17af6ecd49f1f5f53bef8ac6765e6942d391c1070d503b3580c910d",
+    "https://www.sec.gov/Archives/edgar/data/1037676/000110465916144709/a16-18078_28k.htm": "81132e937711b7b678aa572e9c77b9309656d913707666619b390bc79fc6d6de",
+    "https://www.sec.gov/Archives/edgar/data/1037676/000104746914001604/a2218540z10-k.htm": "fcc7ee725b08e67676d6dff562c3e7cf20e1839886338cca9bb9f0d9c5772b87",
+    "https://www.sec.gov/Archives/edgar/data/1037676/000104746915001419/a2223254z10-k.htm": "e36607cbd0a64775fc65ec8b39c753bec586fc24729d63554b802aee2bdb1fc2",
+    "https://www.sec.gov/Archives/edgar/data/1037676/000110465916105176/a15-23239_210k.htm": "2239baef23d893d5ddc2e497bf002fad7f301efbe7217ba25e49efc3cabcee77",
+    "https://www.sec.gov/Archives/edgar/data/1089819/000108981917000007/cnl-12312016x10k.htm": "ad64ca15555571f45444e5d4bf4082eb91b87a7f263d8f971a00949d82e43caa",
+    "https://www.sec.gov/Archives/edgar/data/1089819/000108981914000006/cnl-12312013x10k.htm": "71def3725ab385eef1c4a9a9433c7c8139662aa98f935f11c8108f4db122a97d",
+    "https://www.sec.gov/Archives/edgar/data/1089819/000108981915000019/cnl-12312014x10k.htm": "60e84c94df0b2a026d405e6bcf4539408578e12a4925286699b19eec5c6b52f6",
+    "https://www.sec.gov/Archives/edgar/data/1089819/000108981916000071/cnl-12312015x10k.htm": "b5fa550d9646245c1f9b7f2340d02a260fb30aceadb41aa39354008f31857381",
+    "https://www.sec.gov/Archives/edgar/data/714603/000114420418020618/tv491125_8-k.htm": "d13cafff4674cba569cc8d1c20afd94594846af7bf0166a353c800dba5c05ae7",
+    "https://www.sec.gov/Archives/edgar/data/714603/000071460318000013/dst10k2017.htm": "a54aa31eeb5c5be780f5619dddaeb0f8726947c2ea0bc0585296f4ca386d3bc3",
+    "https://www.sec.gov/Archives/edgar/data/714603/000071460314000006/dst10k2013.htm": "a440e04d8ba3389ae2927dca3edb59f57dd9fb2cfa3e8ffd5d54bce16d4dbd15",
+    "https://www.sec.gov/Archives/edgar/data/714603/000071460315000005/dst10k2014.htm": "f5b6daf1928d803dd6588a31d4b7615111a62fbf843eb831680b28b657a2da9c",
+    "https://www.sec.gov/Archives/edgar/data/714603/000071460316000050/dst10k2015.htm": "4826fa60339240fdcef31f3e107616283dca726cf3222dadf849bfef6e3a4427",
+    "https://www.sec.gov/Archives/edgar/data/714603/000071460317000006/dst10k20161.htm": "c17d60c07bffc77fa9b15ecd3b58c966e9195f37353f37df8ae9e17f423a0e8f",
+    "https://www.sec.gov/Archives/edgar/data/1524471/000119312515212166/d935445d8k.htm": "b2ef9e2ae703008bd02a7590cd4344a02a4d89d9b80383fc948e20febd23ae2b",
+    "https://www.sec.gov/Archives/edgar/data/1524471/000152447114000004/xls-20131231x10k.htm": "03b024645e693286085b5a5ca63cb0b0b16ec5be751570871c01e8be5d485220",
+    "https://www.sec.gov/Archives/edgar/data/1524471/000152447115000006/xls-20141231x10k.htm": "77f6760e6843110839a18a6bc81317ead9e72c3ca9be7ac887b1ccb2706c65ae",
+    "https://www.sec.gov/Archives/edgar/data/922475/000092247516000088/form8_k.htm": "684e7c88555aeb996ca99003945f2533d409e3e6fa993513f28a21db3bbc5ba4",
+    "https://www.sec.gov/Archives/edgar/data/922475/000119312514373244/d656177d10k.htm": "abe2c2ebc6d4aca1e538577bb610295d2556f3b922706d26dfdc6f9a14e355be",
+    "https://www.sec.gov/Archives/edgar/data/922475/000119312515205473/d915248d10k.htm": "64e7583cba17f2e4cf7346c091589e1a3637c664e6d15828c373f29aaf8652f5",
+    "https://www.sec.gov/Archives/edgar/data/922475/000119312516504396/d129120d10k.htm": "cb2f438e8be19d8c4923ea35e675454ac3476469da8d4637350cbc1d4ffc56a2",
+    "https://www.sec.gov/Archives/edgar/data/922475/000119312516663358/d224345d10q.htm": "3ef4d1b00f6d3ce695c621eecdcb7204668d1962cbba82c52412896f22c3ec5e",
+    "https://www.sec.gov/Archives/edgar/data/1498301/000110465921031505/tm218212d1_8k.htm": "181ebb0f006462485ff6b9bf3dbdd433afcc7799f762b69e549117e9e43f3b17",
+    "https://www.sec.gov/Archives/edgar/data/1498301/000110465921032859/tm218212d2_8k.htm": "838c3184d25d93bf0c6eb2fdc769d61bdf300307d27d28566156d6d8f39f4371",
+    "https://www.sec.gov/Archives/edgar/data/1498301/000110465920139140/tm2039145d1_8k.htm": "c405aaf8906f8d3e62b3702aa38505065af73b4f7c7da7190715698510397b9e",
+    "https://www.sec.gov/Archives/edgar/data/1498301/000149830120000105/asna-20200801.htm": "226bf831686d3cbe10a80927fdd2bf8ae2f75f380c71ef71ee500bdcd147bb6d",
+    "https://www.sec.gov/Archives/edgar/data/1498301/000114420413052188/v355000_10k.htm": "bb78b1b91f4a9ad70a552e2e0be1e43f09698e7e150307e01008a1b61ae7f170",
+    "https://www.sec.gov/Archives/edgar/data/1498301/000149830114000039/asna10-k7262014.htm": "cb32443e1278e050a6cc786335622ebea8ebfc7ad5913fccf7ae713bf8eb2ad2",
+    "https://www.sec.gov/Archives/edgar/data/1498301/000149830115000041/asna10-k7252015.htm": "8cd7a09eefc19ada467fb5c1bc4ca6068d76e52a75fa67e1002f0c0fd55ea4da",
+    "https://www.sec.gov/Archives/edgar/data/1498301/000149830116000157/asna10-k7302016.htm": "3d9798006aa1ba91640f10415bd4b2cb7a1cf6b025556c47d8fda80fd06da32e",
+    "https://www.sec.gov/Archives/edgar/data/1498301/000149830117000079/asna10-k7292017.htm": "7430658341845c02051d6274c5e49fec89c014ac0b739c7b940bf600e0836b17",
+    "https://www.sec.gov/Archives/edgar/data/1498301/000149830118000059/asna10-k8042018.htm": "1c57ac8e9beb5dcf25ee02985a324a1e07031e7ec33690303c81408c69b7b6c8",
+    "https://www.sec.gov/Archives/edgar/data/1498301/000149830119000092/asna10-k8032019.htm": "c2b79c8c6dd95695ebfd54e40d4cfa886a701d2504f433e39afe3c70f4580067",
+    "https://www.sec.gov/Archives/edgar/data/1498301/000149830121000008/asna-20201031.htm": "8fa5df2b0a7c894200b014ddabe47d62901ad80b7ec3910e83a68433bf1e8324"
+  }
+}
