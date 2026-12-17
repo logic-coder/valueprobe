@@ -84,6 +84,10 @@ const unresolvedRows = rows.filter((row) => row.classification === 'insufficient
 const resolvedRows = rows.filter((row) => row.classification !== 'insufficient-evidence')
 const baselineUnresolvedRows = baselineSignalRows.filter((row) => row.classification === 'insufficient-evidence')
 const baselineResolvedRows = baselineSignalRows.filter((row) => row.classification !== 'insufficient-evidence')
+const outputRows = entries.data.rows.filter((entry) => entry.v3?.status === 'ok' || entry.v4?.status === 'ok')
+const outcomeCoverage = outputRows.map((entry) => ({ ...classifyEntry(entry), v3Status: entry.v3?.status ?? null, v4Status: entry.v4?.status ?? null }))
+const bothOutputsResolved = outcomeCoverage.filter((row) => row.v3Status === 'ok' && row.v4Status === 'ok' && row.classification !== 'insufficient-evidence')
+const bothOutputs = outcomeCoverage.filter((row) => row.v3Status === 'ok' && row.v4Status === 'ok')
 const minimumResolvedSignals = registration.data.gates.minimumResolvedSignals
 const maximumUnresolvedShare = registration.data.gates.maximumUnresolvedShare
 const requiredAtUnresolvedShare = Math.ceil(positiveSignals * (1 - maximumUnresolvedShare))
@@ -127,6 +131,16 @@ const report = {
     unresolvedTickers: baselineUnresolvedRows.map((row) => row.ticker),
   },
   baselineSignalRows,
+  outcomeCoverageSummary: {
+    issuersWithAnyOutput: outcomeCoverage.length,
+    resolvedOutcomes: outcomeCoverage.filter((row) => row.classification !== 'insufficient-evidence').length,
+    unresolvedOutcomes: outcomeCoverage.filter((row) => row.classification === 'insufficient-evidence').length,
+    classification: Object.fromEntries(['supported', 'overturned', 'continuation-dependent', 'insufficient-evidence'].map((key) => [key, outcomeCoverage.filter((row) => row.classification === key).length])),
+    bothOutputs: bothOutputs.length,
+    bothOutputsResolved: bothOutputsResolved.length,
+    bothOutputsResolvedTickers: bothOutputsResolved.map((row) => row.ticker),
+  },
+  outcomeCoverage,
   rows,
 }
 const output = new URL('./v4-evidence/midcap-400-v4-outcome-preview-2013.json', import.meta.url)
