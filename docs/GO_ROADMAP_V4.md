@@ -253,6 +253,12 @@ outcome 未决（10个正信号）── outcome.status=unresolved → classific
 - 最新修复版结果：eligible 73、V4 outcomeResolved 84；V3 comparison 108、信号 34、可判定 25、unresolvedShare 0.2647、primaryRate 0.6000；V4 comparison **85**、信号 22、可判定 17、unresolvedShare **0.2273（通过）**、primaryRate **0.5294**、refusalRate 0.3247、outcomeResolved 84。economicMargin **0.0706 通过**。
 - 当前失败 **4 项**：`maximumRefusalRate` 0.3247、`pairedNull` −0.0649、`maximumSubgroupOverturnRegression`、`comparisonCoverageNonInferiority` −23；整体仍 `passed=false`。剩余未决信号：GWR、TWO、WRK、ATVI、GPOR。
 
+#### 4.1.15 修复路径拆股检测的回看稳定窗（2026-12-17）
+
+- 修复路径的拆股检测原先要求拆股后两期股数环比都低于 1.3；TWO 在 2016 年 1 拆 2 后次年又有发行（环比 1.43），因此漏检，导致股数序列从 0.474 直接跳跃。修复路径把拆股后稳定窗放宽到 1.7（默认路径仍为 1.3），TWO 的 2016 年拆股被识别并调整。
+- 最新修复版：eligible **74**，V4 outcomeResolved **85**；V3 comparison 108、信号 34、可判定 26、unresolvedShare 0.2353、primaryRate 0.5769；V4 comparison 85、信号 22、可判定 18、unresolvedShare **0.1818**、primaryRate 0.5000；economicMargin 0.0769 通过。
+- 当前仍为 4 项失败：`maximumRefusalRate` 0.3247、`pairedNull` −0.0599、`maximumSubgroupOverturnRegression`、`comparisonCoverageNonInferiority` −23；整体 `passed=false`。剩余未决信号减少为 GWR、WRK、ATVI、GPOR。
+
 ### 4.2 明确禁止
 
 - 把 `insufficient-evidence` 重标 supported/overturned

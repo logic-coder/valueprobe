@@ -63,7 +63,7 @@ const coverByCik = new Map(covers.securities.map((row) => [row.cik, row]))
 // shortcut: splits are inferred from cover-share jumps that are stable on both
 // sides and near 3:2/2:1/3:1/4:1/5:1/10:1; exact split dates are not fetched.
 const splitFactors = [1.5, 2, 3, 4, 5, 6, 8, 10, 15, 1 / 15, 1 / 10, 1 / 8, 1 / 6, 1 / 5, 1 / 4, 1 / 3, 1 / 2, 1 / 1.5]
-const detectSplits = (rows, tolerance = 0.1) => {
+const detectSplits = (rows, tolerance = 0.1, afterLimit = 1.3) => {
   const shares = rows.map((item) => item.shares ?? coverOf(item))
   const splits = []
   for (let index = 1; index < shares.length; index += 1) {
@@ -72,8 +72,8 @@ const detectSplits = (rows, tolerance = 0.1) => {
     if (ratio < 0.82 && ratio > 0.6) continue
     const factor = splitFactors.find((candidate) => Math.abs(ratio - candidate) / candidate <= tolerance)
     if (!factor) continue
-    const after = (index === shares.length - 1 || shares[index + 1] / shares[index] < 1.3)
-      && (index >= shares.length - 2 || shares[index + 2] / shares[index + 1] < 1.3)
+    const after = (index === shares.length - 1 || shares[index + 1] / shares[index] < afterLimit)
+      && (index >= shares.length - 2 || shares[index + 2] / shares[index + 1] < afterLimit)
     if (after) splits.push({ at: rows[index].periodEnd, factor })
   }
   return splits
@@ -115,7 +115,7 @@ for (const row of symbols) {
     if (item && item.periodEnd > decisionAt) observations.push(item)
   }
   const entryBeforeAdjust = history.at(-1)
-  const splits = detectSplits([...history, ...observations], repairEvidence ? 0.15 : 0.1)
+  const splits = detectSplits([...history, ...observations], repairEvidence ? 0.15 : 0.1, repairEvidence ? 1.7 : 1.3)
   const adjust = (item) => {
     const factor = splits.filter((split) => split.at <= item.periodEnd).reduce((product, split) => product * split.factor, 1)
     if (factor === 1) return item
