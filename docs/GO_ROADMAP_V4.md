@@ -221,9 +221,9 @@ outcome 未决（10个正信号）── outcome.status=unresolved → classific
 #### 4.1.10 行业路由与同期报表证据（2026-12-17，修复诊断的进一步实验）
 
 - 初版修复路径把入场前同一申报的 SIC 直接当作行业路由证据，`v3Forecast(..., routeEvidence)` 设置 `classification_basis='industry'` 与 `financial_institution = sectorFor(sic) === 'Financials'`，并使 V3 基线与 V4 候选使用同一路由口径。该宽松口径下 2015 诊断样本的 V4 comparison 为 87、信号 21、unresolvedShare 0.5714、primaryRate 0.7778，comparison 覆盖 −19；虽然覆盖明显改善，但经济优势与配对区间转差。
-- 进一步要求 SIC 路由必须由**同一入场前 10-K 申报**中的对应报表项目证明（`scripts/research/v4-route-proof.mjs`：银行 `Deposits`；保险准备金；经营公司的营业收入/经营利润）。初筛 194 家中有 120 家取得证明；23 家 ROUTE_UNVERIFIED 比较损失中仅 9 家取得证明。
-- 严格证明口径下 2015 诊断样本：V3 comparison 108、信号 34、可判定 19、unresolvedShare 0.4412、primaryRate 0.6842；V4 comparison **74**、信号 16、可判定 10、unresolvedShare **0.375**、primaryRate **0.7000**、refusalRate **0.3247**。`maximumUnresolvedShare`、`economicMargin`（−0.0158）、`maximumRefusalRate`、`pairedNull`（−0.1615）、`maximumSubgroupOverturnRegression`、`comparisonCoverageNonInferiority`（−34）共 6 项失败，仍 `passed=false`。
-- 当前严格口径只覆盖有报表证据的银行/保险/经营公司；SIC 6798 等非银行金融分类仍需额外证据。该口径仍为诊断实验，不写入官方冻结评分。
+- 进一步要求 SIC 路由必须由**同一入场前 10-K 申报**中的对应报表项目证明（`scripts/research/v4-route-proof.mjs`：银行存款、保险准备金、经营公司营业收入/经营利润、券商佣金收入）。初筛 194 家中有 124 家取得证明；23 家 ROUTE_UNVERIFIED 比较损失中 12 家取得证明（新增覆盖 6141 消费金融与 6211 券商）。
+- 严格证明口径下 2015 诊断样本：V3 comparison 108、信号 34、可判定 19、unresolvedShare 0.4412、primaryRate 0.6842；V4 comparison **78**、信号 17、可判定 10、unresolvedShare **0.4118**、primaryRate **0.7000**、refusalRate **0.3247**。`maximumUnresolvedShare`、`economicMargin`（−0.0158）、`maximumRefusalRate`、`pairedNull`（−0.1582）、`maximumSubgroupOverturnRegression`、`comparisonCoverageNonInferiority`（−30）共 6 项失败，仍 `passed=false`。
+- 当前严格口径只覆盖有报表证据的银行/保险/经营公司/券商；SIC 6798 等非银行金融分类仍需额外证据。该口径仍为诊断实验，不写入官方冻结评分。
 
 ### 4.2 明确禁止
 

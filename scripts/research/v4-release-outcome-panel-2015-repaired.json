@@ -76587,7 +76587,9 @@
         "sic": 6035,
         "accession": "0001504008-15-000008",
         "statements": [
-          "Deposits"
+          "Deposits",
+          "InterestExpenseDeposits",
+          "InterestExpenseDomesticDeposits"
         ]
       },
       "epsSeries": [
@@ -89006,7 +89008,9 @@
         "sic": 6022,
         "accession": "0000759944-15-000016",
         "statements": [
-          "Deposits"
+          "Deposits",
+          "InterestBearingDepositLiabilities",
+          "InterestExpenseDeposits"
         ]
       },
       "epsSeries": [
@@ -100809,7 +100813,8 @@
         "sic": 6021,
         "accession": "0000930413-15-000780",
         "statements": [
-          "Deposits"
+          "Deposits",
+          "InterestBearingDepositLiabilities"
         ]
       },
       "epsSeries": [
@@ -113485,7 +113490,8 @@
         "sic": 6022,
         "accession": "0001193125-15-073457",
         "statements": [
-          "Deposits"
+          "Deposits",
+          "InterestBearingDepositLiabilities"
         ]
       },
       "epsSeries": [
@@ -245724,7 +245730,14 @@
         "events": [],
         "reasons": []
       },
-      "routeProof": null,
+      "routeProof": {
+        "kind": "depository-bank",
+        "sic": 6022,
+        "accession": "0001628280-15-001194",
+        "statements": [
+          "InterestExpenseDomesticDeposits"
+        ]
+      },
       "epsSeries": [
         {
           "fy": 2011,
@@ -258193,6 +258206,7 @@
           "growth": 0,
           "discountRate": 10,
           "model": "residual",
+          "classification": "industry",
           "kernel": {
             "model": "residual",
             "base": 1.9913,
@@ -270926,7 +270940,14 @@
         "events": [],
         "reasons": []
       },
-      "routeProof": null,
+      "routeProof": {
+        "kind": "broker-dealer",
+        "sic": 6211,
+        "accession": "0001047469-15-001520",
+        "statements": [
+          "BrokerageCommissionsRevenue"
+        ]
+      },
       "epsSeries": [
         {
           "fy": 2011,
@@ -283241,6 +283262,7 @@
           "growth": 0,
           "discountRate": 10,
           "model": "residual",
+          "classification": "industry",
           "kernel": {
             "model": "residual",
             "base": 0.7967,
@@ -283261,7 +283283,6 @@
           "reasons": [],
           "warnings": [
             "SHORT_HISTORY",
-            "CLASSIFICATION_UNVERIFIED",
             "REGIME_UNCERTAIN",
             "CASH_PERIOD_LAG"
           ],
@@ -480208,7 +480229,16 @@
         "events": [],
         "reasons": []
       },
-      "routeProof": null,
+      "routeProof": {
+        "kind": "depository-bank",
+        "sic": 6141,
+        "accession": "0001628280-15-001094",
+        "statements": [
+          "Deposits",
+          "InterestBearingDepositLiabilities",
+          "InterestExpenseDeposits"
+        ]
+      },
       "epsSeries": [
         {
           "fy": 2011,
@@ -492419,6 +492449,7 @@
           "growth": 0,
           "discountRate": 10,
           "model": "residual",
+          "classification": "industry",
           "kernel": {
             "model": "residual",
             "base": 0.3957,
@@ -492440,7 +492471,6 @@
           "warnings": [
             "SHORT_HISTORY",
             "NO_WINDOW_ZERO_START",
-            "CLASSIFICATION_UNVERIFIED",
             "CASH_PERIOD_LAG"
           ],
           "price": 7.4,
@@ -967470,7 +967500,8 @@
         "accession": "0001273813-15-000006",
         "statements": [
           "LiabilityForClaimsAndClaimsAdjustmentExpense",
-          "LiabilityForUnpaidClaimsAndClaimsAdjustmentExpenseNet"
+          "LiabilityForUnpaidClaimsAndClaimsAdjustmentExpenseNet",
+          "ReinsuranceRecoverableForUnpaidClaimsAndClaimsAdjustments"
         ]
       },
       "epsSeries": [
@@ -1959569,7 +1959600,16 @@
         "events": [],
         "reasons": []
       },
-      "routeProof": null,
+      "routeProof": {
+        "kind": "depository-bank",
+        "sic": 6035,
+        "accession": "0001381668-15-000102",
+        "statements": [
+          "DepositsDomestic",
+          "InterestBearingDepositLiabilitiesDomestic",
+          "InterestExpenseDeposits"
+        ]
+      },
       "epsSeries": [
         {
           "fy": 2011,
@@ -1972563,6 +1972603,7 @@
           "growth": 15,
           "discountRate": 10,
           "model": "residual",
+          "classification": "industry",
           "kernel": {
             "model": "residual",
             "base": 0.1853,

@@ -21,6 +21,10 @@ describe('statement route proof', () => {
     expect(statementRouteProof(entry(6331), pack({ LiabilityForClaimsAndClaimsAdjustmentExpense: { units: { USD: [fact(300, { start: null })] } } }), '2015-12-31'))
       .toMatchObject({ kind: 'insurance-carrier' })
     expect(statementRouteProof(entry(6022), pack({ Deposits: { units: { USD: [fact(0, { start: null })] } } }), '2015-12-31')).toBeNull()
+    expect(statementRouteProof(entry(6035), pack({ DepositsDomestic: { units: { USD: [fact(500, { start: null })] } } }), '2015-12-31'))
+      .toMatchObject({ kind: 'depository-bank' })
+    expect(statementRouteProof(entry(6211), pack({ BrokerageCommissionsRevenue: { units: { USD: [fact(50)] } } }), '2015-12-31'))
+      .toMatchObject({ kind: 'broker-dealer' })
   })
   it('leaves unproved SIC groups unverified', () => {
     expect(statementRouteProof(entry(6798), pack({ Revenues: { units: { USD: [fact(100)] } } }), '2015-12-31')).toBeNull()

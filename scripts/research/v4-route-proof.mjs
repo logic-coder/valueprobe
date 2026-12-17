@@ -2,8 +2,9 @@
 // opt-in research proof: it replenishes the SIC classification only when the
 // filing named by the SIC record also contains the corresponding statement line.
 
-export const DEPOSITORY_SIC = Object.freeze([6021, 6022, 6029, 6035, 6036])
+export const DEPOSITORY_SIC = Object.freeze([6021, 6022, 6029, 6035, 6036, 6141])
 export const INSURANCE_CARRIER_SIC = Object.freeze([6311, 6321, 6324, 6331, 6351, 6361, 6399])
+export const BROKER_DEALER_SIC = Object.freeze([6211])
 
 const OPERATING_TAGS = Object.freeze([
   'OperatingIncomeLoss',
@@ -14,12 +15,25 @@ const OPERATING_TAGS = Object.freeze([
   'RevenueFromContractWithCustomerIncludingAssessedTax',
   'Revenues',
 ])
+const DEPOSIT_TAGS = Object.freeze([
+  'Deposits',
+  'DepositsDomestic',
+  'InterestBearingDepositLiabilities',
+  'InterestBearingDepositLiabilitiesDomestic',
+])
+const DEPOSIT_FLOW_TAGS = Object.freeze(['InterestExpenseDeposits', 'InterestExpenseDomesticDeposits'])
 const INSURANCE_TAGS = Object.freeze([
   'LiabilityForClaimsAndClaimsAdjustmentExpense',
   'LiabilityForFuturePolicyBenefits',
   'LiabilityForFuturePolicyBenefitsAndUnpaidClaimsAndClaimsAdjustmentExpense',
   'LiabilityForUnpaidClaimsAndClaimsAdjustmentExpenseNet',
   'ReserveForLossesAndLossAdjustmentExpenses',
+  'ReinsuranceRecoverableForUnpaidClaimsAndClaimsAdjustments',
+])
+const BROKER_TAGS = Object.freeze([
+  'BrokerageCommissionsRevenue',
+  'RevenuesNetOfInterestExpense',
+  'InterestAndDividendIncomeOperating',
 ])
 
 const days = (later, earlier) => (Date.parse(later) - Date.parse(earlier)) / 86400000
@@ -48,7 +62,7 @@ export function statementRouteProof (entry, pack, decisionAt) {
   let kind = null
   let statements = []
   if (DEPOSITORY_SIC.includes(entry.sic)) {
-    statements = prove(['Deposits'], false)
+    statements = prove(DEPOSIT_TAGS, false).concat(prove(DEPOSIT_FLOW_TAGS, true))
     kind = 'depository-bank'
   } else if (INSURANCE_CARRIER_SIC.includes(entry.sic)) {
     statements = prove(INSURANCE_TAGS, false)
@@ -56,6 +70,9 @@ export function statementRouteProof (entry, pack, decisionAt) {
   } else if (entry.sic >= 100 && entry.sic < 6000) {
     statements = prove(OPERATING_TAGS, true)
     kind = 'operating-company'
+  } else if (BROKER_DEALER_SIC.includes(entry.sic)) {
+    statements = prove(BROKER_TAGS, true)
+    kind = 'broker-dealer'
   } else {
     return null
   }
