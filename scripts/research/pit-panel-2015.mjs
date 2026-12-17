@@ -83,7 +83,7 @@ function visibleFact (fact, context) {
 // Float noise can make two equally valid scale options differ in the last digits; one scale unit decides.
 const closeness = (left, right) => Math.round(Math.log(left) * 1e6) - Math.round(Math.log(right) * 1e6)
 
-function reconcileShareScale ({ income, diluted, eps, cover, dilutedFactor = 1, coverFactor = 1 }) {
+function reconcileShareScale ({ income, diluted, eps, cover, dilutedFactor = 1, coverFactor = 1, epsRoundingTolerance = 0 }) {
   const issues = []
   let weightedScale = 1
   let coverScale = 1
@@ -96,7 +96,10 @@ function reconcileShareScale ({ income, diluted, eps, cover, dilutedFactor = 1, 
       return { scale, error: Math.abs(reconstructed - reportedEps) / Math.max(Math.abs(reportedEps), 1e-9) }
     }).sort((left, right) => left.error - right.error)
     weightedScale = options[0].scale
-    if (options[0].error > 0.02) issues.push('V4_RESEARCH_UNIT_UNRECONCILED')
+    const reconstructed = Number(income.val) / (Number(diluted.val) * weightedScale)
+    if (Math.abs(reconstructed - reportedEps) > Math.max(Math.abs(reportedEps) * 0.02, epsRoundingTolerance)) {
+      issues.push('V4_RESEARCH_UNIT_UNRECONCILED')
+    }
   } else if (rawWeighted !== null && rawCover !== null) {
     const options = [1, 1000].flatMap((weighted) => [1, 1000].map((coverScale) => ({ weighted, coverScale, ratio: rawCover * coverScale * coverFactor / (rawWeighted * weighted * dilutedFactor) })))
       .filter((option) => option.ratio >= 0.2 && option.ratio <= 5)
@@ -144,6 +147,7 @@ export function yearRow (raw, cik, ticker, year, { visibleOnly, outcomeVersion =
   const availableIncome = epsIncomeBasis === 'available-to-common'
     ? fact('NetIncomeLossAvailableToCommonStockholdersBasic')
     : null
+  const epsRoundingTolerance = epsIncomeBasis === 'available-to-common' ? 0.0051 : 0
   const diluted = fact('WeightedAverageNumberOfDilutedSharesOutstanding', 'shares')
     || fact('WeightedAverageNumberOfSharesOutstandingBasic', 'shares')
   const epsFact = fact('EarningsPerShareDiluted', 'USD/shares')
@@ -212,7 +216,7 @@ export function yearRow (raw, cik, ticker, year, { visibleOnly, outcomeVersion =
   let epsIncome = null
   let scale = null
   for (const candidate of [availableIncome, income].filter(Boolean)) {
-    const candidateScale = reconcileShareScale({ income: candidate, diluted, eps: epsFact, cover: sharesFact, dilutedFactor, coverFactor })
+    const candidateScale = reconcileShareScale({ income: candidate, diluted, eps: epsFact, cover: sharesFact, dilutedFactor, coverFactor, epsRoundingTolerance })
     if (candidateScale.issues.length === 0) {
       epsIncome = candidate
       scale = candidateScale
@@ -221,7 +225,7 @@ export function yearRow (raw, cik, ticker, year, { visibleOnly, outcomeVersion =
   }
   if (!epsIncome) {
     epsIncome = income
-    scale = reconcileShareScale({ income, diluted, eps: epsFact, cover: sharesFact, dilutedFactor, coverFactor })
+    scale = reconcileShareScale({ income, diluted, eps: epsFact, cover: sharesFact, dilutedFactor, coverFactor, epsRoundingTolerance })
   }
   const unitReasons = [...scale.issues]
   const weightedShares = diluted && unitReasons.length === 0 ? Number(diluted.val) * scale.weightedScale * dilutedFactor : null

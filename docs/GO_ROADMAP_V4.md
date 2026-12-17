@@ -246,6 +246,13 @@ outcome 未决（10个正信号）── outcome.status=unresolved → classific
 - 最新修复版结果：V3 comparison 108、信号 34、可判定 23、unresolvedShare 0.3235、primaryRate 0.6522；V4 comparison **85**、信号 22、可判定 15、unresolvedShare **0.3182**、primaryRate 0.6000、refusalRate 0.3247、outcomeResolved 79。新增 REIT 信号中 NLY、AGNC、TWO 仍是未决（股数变化/输入缺失），使 unresolvedShare 重新超过 0.25。
 - 当前失败 5 项：`maximumUnresolvedShare` 0.3182、`maximumRefusalRate` 0.3247、`pairedNull` −0.0769、`maximumSubgroupOverturnRegression`、`comparisonCoverageNonInferiority` −23；economicMargin 0.0522 通过，整体仍 `passed=false`。
 
+#### 4.1.14 EPS 分为取整与股数漂移带（2026-12-17 修复）
+
+- `reconcileShareScale` 的 EPS 对账原先只允许 2% 相对误差；EPS 只报到分的公司（如 EPS=0.05、归母普通股收益 32M/股数 619.6M=0.0516）会被误判 `UNIT_UNRECONCILED`。修复路径在 `epsIncomeBasis='available-to-common'` 时允许额外半分钱绝对误差，NLY、AGNC 等被错误清空的 shares/EPS 恢复，随后 NLY、AGNC 的税后结果转可判定。
+- 修复路径的渐进股数漂移判定与拆股检测自身“普通发行/回购”带对齐（相邻年比 0.6–1.7，而非 0.7–1.3）；拆股检测容差在修复路径放宽至 15%。这解决 AGNC 的年度发行跳变等误判。
+- 最新修复版结果：eligible 73、V4 outcomeResolved 84；V3 comparison 108、信号 34、可判定 25、unresolvedShare 0.2647、primaryRate 0.6000；V4 comparison **85**、信号 22、可判定 17、unresolvedShare **0.2273（通过）**、primaryRate **0.5294**、refusalRate 0.3247、outcomeResolved 84。economicMargin **0.0706 通过**。
+- 当前失败 **4 项**：`maximumRefusalRate` 0.3247、`pairedNull` −0.0649、`maximumSubgroupOverturnRegression`、`comparisonCoverageNonInferiority` −23；整体仍 `passed=false`。剩余未决信号：GWR、TWO、WRK、ATVI、GPOR。
+
 ### 4.2 明确禁止
 
 - 把 `insufficient-evidence` 重标 supported/overturned

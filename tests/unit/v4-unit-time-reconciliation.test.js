@@ -116,6 +116,17 @@ describe('decision-date unit and filing-time reconciliation', () => {
     expect(row.unitReasons).toEqual([])
   })
 
+  it('accepts EPS reported to cents when the available-to-common income reconciles', () => {
+    const raw = annualRaw({ income: 155000000, eps: 0.05, diluted: 619600000, cover: 619600000 })
+    raw.facts['us-gaap'].NetIncomeLossAvailableToCommonStockholdersBasic = {
+      units: { USD: [annualFact(32000000, '2014-12-31', '2015-02-02', { start: '2014-01-01' })] },
+    }
+    const frozen = yearRow(raw, 1, 'AGNC', 2014, { visibleOnly: true })
+    expect(frozen.unitReconciled).toBe(false)
+    const fixed = yearRow(raw, 1, 'AGNC', 2014, { visibleOnly: true, epsIncomeBasis: 'available-to-common' })
+    expect(fixed).toMatchObject({ eps: 0.05, shares: 619600000, unitReconciled: true })
+  })
+
   it('sums same-filing capex component tags only in the opt-in evidence version', () => {
     const raw = annualRaw({ income: 1200, eps: 12, diluted: 100, cover: 100 })
     delete raw.facts['us-gaap'].PaymentsToAcquirePropertyPlantAndEquipment
