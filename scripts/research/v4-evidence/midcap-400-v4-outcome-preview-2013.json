@@ -50,6 +50,348 @@
     "claimPathResolvedRows": 3,
     "terminalClaimResolvedRows": 1
   },
+  "baselineSignalCounts": {
+    "positiveSignals": 17,
+    "resolvedSignals": 10,
+    "unresolvedSignals": 7,
+    "unresolvedShare": 0.4118,
+    "classification": {
+      "supported": 1,
+      "overturned": 5,
+      "continuation-dependent": 4,
+      "insufficient-evidence": 7
+    },
+    "unresolvedTickers": [
+      "ACI",
+      "ASNA",
+      "CNL",
+      "DLX",
+      "DST",
+      "XLS",
+      "ESI"
+    ]
+  },
+  "baselineSignalRows": [
+    {
+      "ticker": "ACI",
+      "cik": 1037676,
+      "price": 7.03,
+      "entryShares": 212246799,
+      "outcomeYears": 10,
+      "status": "unresolved",
+      "reasons": [
+        "V4_RESEARCH_NON_CONSECUTIVE_HISTORY"
+      ],
+      "classification": "insufficient-evidence",
+      "ownershipFilings": 11,
+      "continuousSourceHorizons": [],
+      "appliedRepairs": [],
+      "appliedClaimPath": null,
+      "terminalClaim": false
+    },
+    {
+      "ticker": "ASNA",
+      "cik": 1498301,
+      "price": 16.72,
+      "entryShares": 157491731,
+      "outcomeYears": 2,
+      "status": "unresolved",
+      "reasons": [
+        "V4_RESEARCH_INPUT_MISSING"
+      ],
+      "classification": "insufficient-evidence",
+      "ownershipFilings": 2,
+      "continuousSourceHorizons": [
+        1
+      ],
+      "appliedRepairs": [],
+      "appliedClaimPath": null,
+      "terminalClaim": false
+    },
+    {
+      "ticker": "CNL",
+      "cik": 1089819,
+      "price": 42.55,
+      "entryShares": 60726390,
+      "outcomeYears": 8,
+      "status": "unresolved",
+      "reasons": [
+        "V4_RESEARCH_INPUT_MISSING"
+      ],
+      "classification": "insufficient-evidence",
+      "ownershipFilings": 11,
+      "continuousSourceHorizons": [
+        1
+      ],
+      "appliedRepairs": [],
+      "appliedClaimPath": null,
+      "terminalClaim": false
+    },
+    {
+      "ticker": "DECK",
+      "cik": 910521,
+      "price": 39.42,
+      "entryShares": 35261306,
+      "outcomeYears": 10,
+      "status": "resolved",
+      "reasons": [],
+      "classification": "continuation-dependent",
+      "ownershipFilings": 11,
+      "continuousSourceHorizons": [
+        1,
+        3,
+        5,
+        10
+      ],
+      "appliedRepairs": [],
+      "appliedClaimPath": null,
+      "terminalClaim": false
+    },
+    {
+      "ticker": "DLX",
+      "cik": 27996,
+      "price": 36.68,
+      "entryShares": 50902714,
+      "outcomeYears": 11,
+      "status": "unresolved",
+      "reasons": [
+        "V4_RESEARCH_DATA_LINEAGE_MISSING"
+      ],
+      "classification": "insufficient-evidence",
+      "ownershipFilings": 11,
+      "continuousSourceHorizons": [
+        1,
+        3,
+        5
+      ],
+      "appliedRepairs": [],
+      "appliedClaimPath": null,
+      "terminalClaim": false
+    },
+    {
+      "ticker": "UFS",
+      "cik": 1381531,
+      "price": 82.66,
+      "entryShares": 34646777,
+      "outcomeYears": 10,
+      "status": "resolved",
+      "reasons": [],
+      "classification": "overturned",
+      "ownershipFilings": 11,
+      "continuousSourceHorizons": [
+        1,
+        3,
+        5
+      ],
+      "appliedRepairs": [
+        "2021-12-31"
+      ],
+      "appliedClaimPath": null,
+      "terminalClaim": false
+    },
+    {
+      "ticker": "DST",
+      "cik": 714603,
+      "price": 64.53,
+      "entryShares": 45297344,
+      "outcomeYears": 4,
+      "status": "unresolved",
+      "reasons": [
+        "V4_RESEARCH_INPUT_MISSING"
+      ],
+      "classification": "insufficient-evidence",
+      "ownershipFilings": 4,
+      "continuousSourceHorizons": [
+        1
+      ],
+      "appliedRepairs": [],
+      "appliedClaimPath": null,
+      "terminalClaim": false
+    },
+    {
+      "ticker": "ENDP",
+      "cik": 1100962,
+      "price": 31.66,
+      "entryShares": 114095441,
+      "outcomeYears": 10,
+      "status": "resolved",
+      "reasons": [],
+      "classification": "overturned",
+      "ownershipFilings": 0,
+      "continuousSourceHorizons": [],
+      "appliedRepairs": [],
+      "appliedClaimPath": "merger-one-for-one-share-exchange",
+      "terminalClaim": false
+    },
+    {
+      "ticker": "XLS",
+      "cik": 1524471,
+      "price": 11.17,
+      "entryShares": 187593063,
+      "outcomeYears": 2,
+      "status": "unresolved",
+      "reasons": [
+        "V4_RESEARCH_INPUT_MISSING"
+      ],
+      "classification": "insufficient-evidence",
+      "ownershipFilings": 2,
+      "continuousSourceHorizons": [],
+      "appliedRepairs": [],
+      "appliedClaimPath": null,
+      "terminalClaim": false
+    },
+    {
+      "ticker": "FICO",
+      "cik": 814547,
+      "price": 44.44,
+      "entryShares": 34915741,
+      "outcomeYears": 10,
+      "status": "resolved",
+      "reasons": [],
+      "classification": "continuation-dependent",
+      "ownershipFilings": 11,
+      "continuousSourceHorizons": [
+        1,
+        3,
+        5,
+        10
+      ],
+      "appliedRepairs": [],
+      "appliedClaimPath": null,
+      "terminalClaim": false
+    },
+    {
+      "ticker": "ESI",
+      "cik": 922475,
+      "price": 15.95,
+      "entryShares": 23324430,
+      "outcomeYears": 2,
+      "status": "unresolved",
+      "reasons": [
+        "V4_RESEARCH_INPUT_MISSING"
+      ],
+      "classification": "insufficient-evidence",
+      "ownershipFilings": 2,
+      "continuousSourceHorizons": [],
+      "appliedRepairs": [],
+      "appliedClaimPath": null,
+      "terminalClaim": false
+    },
+    {
+      "ticker": "JNS",
+      "cik": 1065865,
+      "price": 9.3,
+      "entryShares": 187209321,
+      "outcomeYears": 10,
+      "status": "resolved",
+      "reasons": [],
+      "classification": "continuation-dependent",
+      "ownershipFilings": 4,
+      "continuousSourceHorizons": [],
+      "appliedRepairs": [],
+      "appliedClaimPath": "merger-stock-exchange",
+      "terminalClaim": false
+    },
+    {
+      "ticker": "KBR",
+      "cik": 1357615,
+      "price": 31.21,
+      "entryShares": 147553868,
+      "outcomeYears": 10,
+      "status": "resolved",
+      "reasons": [],
+      "classification": "overturned",
+      "ownershipFilings": 11,
+      "continuousSourceHorizons": [
+        1,
+        3,
+        5,
+        10
+      ],
+      "appliedRepairs": [],
+      "appliedClaimPath": null,
+      "terminalClaim": false
+    },
+    {
+      "ticker": "MDP",
+      "cik": 65011,
+      "price": 36.29,
+      "entryShares": 44366750,
+      "outcomeYears": 10,
+      "status": "resolved",
+      "reasons": [],
+      "classification": "supported",
+      "ownershipFilings": 6,
+      "continuousSourceHorizons": [
+        1,
+        3,
+        5
+      ],
+      "appliedRepairs": [],
+      "appliedClaimPath": "sequential-merger-cash-consideration",
+      "terminalClaim": true
+    },
+    {
+      "ticker": "OSK",
+      "cik": 775158,
+      "price": 39.68,
+      "entryShares": 87364817,
+      "outcomeYears": 10,
+      "status": "resolved",
+      "reasons": [],
+      "classification": "overturned",
+      "ownershipFilings": 12,
+      "continuousSourceHorizons": [
+        1,
+        3,
+        5,
+        10
+      ],
+      "appliedRepairs": [],
+      "appliedClaimPath": null,
+      "terminalClaim": false
+    },
+    {
+      "ticker": "STRA",
+      "cik": 1013934,
+      "price": 56.02,
+      "entryShares": 11873156,
+      "outcomeYears": 10,
+      "status": "resolved",
+      "reasons": [],
+      "classification": "continuation-dependent",
+      "ownershipFilings": 11,
+      "continuousSourceHorizons": [
+        1,
+        3,
+        5,
+        10
+      ],
+      "appliedRepairs": [],
+      "appliedClaimPath": null,
+      "terminalClaim": false
+    },
+    {
+      "ticker": "UVV",
+      "cik": 102037,
+      "price": 54.44,
+      "entryShares": 23439992,
+      "outcomeYears": 10,
+      "status": "resolved",
+      "reasons": [],
+      "classification": "overturned",
+      "ownershipFilings": 11,
+      "continuousSourceHorizons": [
+        1,
+        3,
+        5,
+        10
+      ],
+      "appliedRepairs": [],
+      "appliedClaimPath": null,
+      "terminalClaim": false
+    }
+  ],
   "rows": [
     {
       "ticker": "ASNA",

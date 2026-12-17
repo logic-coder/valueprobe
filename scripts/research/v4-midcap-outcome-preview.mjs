@@ -33,7 +33,7 @@ const entrySharesFor = (issuer) => {
   return rows[0]?.val ?? null
 }
 const discountPct = policyDiscountRate(sourceRoster.data.rate.yieldPct)
-const rows = entries.data.rows.filter((row) => row.v4?.signal === true).map((entry) => {
+const classifyEntry = (entry) => {
   const issuer = factsByCik.get(entry.cik)
   const ownershipRow = ownershipByCik.get(entry.cik)
   const claimPath = claimPathByTicker.get(entry.ticker)
@@ -75,10 +75,15 @@ const rows = entries.data.rows.filter((row) => row.v4?.signal === true).map((ent
     ownershipFilings: ownershipRow?.filings.length ?? 0, continuousSourceHorizons: ownershipRow?.continuousSourceHorizons ?? [],
     appliedRepairs, appliedClaimPath: claimPath?.kind ?? null, terminalClaim,
   }
-})
+}
+const v3Signal = (entry) => entry.v3?.status === 'ok' && Number(entry.price) > 0 && entry.v3.value > entry.price
+const rows = entries.data.rows.filter((entry) => entry.v4?.signal === true).map(classifyEntry)
+const baselineSignalRows = entries.data.rows.filter(v3Signal).map(classifyEntry)
 const positiveSignals = rows.length
 const unresolvedRows = rows.filter((row) => row.classification === 'insufficient-evidence')
 const resolvedRows = rows.filter((row) => row.classification !== 'insufficient-evidence')
+const baselineUnresolvedRows = baselineSignalRows.filter((row) => row.classification === 'insufficient-evidence')
+const baselineResolvedRows = baselineSignalRows.filter((row) => row.classification !== 'insufficient-evidence')
 const minimumResolvedSignals = registration.data.gates.minimumResolvedSignals
 const maximumUnresolvedShare = registration.data.gates.maximumUnresolvedShare
 const requiredAtUnresolvedShare = Math.ceil(positiveSignals * (1 - maximumUnresolvedShare))
@@ -113,6 +118,15 @@ const report = {
     claimPathResolvedRows: rows.reduce((sum, row) => sum + (row.appliedClaimPath ? 1 : 0), 0),
     terminalClaimResolvedRows: rows.reduce((sum, row) => sum + (row.terminalClaim ? 1 : 0), 0),
   },
+  baselineSignalCounts: {
+    positiveSignals: baselineSignalRows.length,
+    resolvedSignals: baselineResolvedRows.length,
+    unresolvedSignals: baselineUnresolvedRows.length,
+    unresolvedShare: baselineSignalRows.length ? Number((baselineUnresolvedRows.length / baselineSignalRows.length).toFixed(4)) : null,
+    classification: Object.fromEntries(['supported', 'overturned', 'continuation-dependent', 'insufficient-evidence'].map((key) => [key, baselineSignalRows.filter((row) => row.classification === key).length])),
+    unresolvedTickers: baselineUnresolvedRows.map((row) => row.ticker),
+  },
+  baselineSignalRows,
   rows,
 }
 const output = new URL('./v4-evidence/midcap-400-v4-outcome-preview-2013.json', import.meta.url)
@@ -124,4 +138,4 @@ if (process.argv.includes('--check')) {
   writeFileSync(temporary, content)
   renameSync(temporary, output)
 }
-console.log(JSON.stringify({ counts: report.counts, requiredResolvedSignals, discountPct }, null, 2))
+console.log(JSON.stringify({ counts: report.counts, baselineSignalCounts: report.baselineSignalCounts, requiredResolvedSignals, discountPct }, null, 2))
