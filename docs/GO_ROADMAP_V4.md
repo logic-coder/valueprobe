@@ -354,6 +354,8 @@ GO 门禁还会核对独立复核证据的 `policyHash`、`protocolHash` 和 `ar
 - 必须指定新样本的来源、选择规则和预注册时点
 - 新样本与当前 2015 样本必须独立（不共用 issuers 或不共用 decision date）
 - **已登记的候选新样本**：`select-sector-2015-03-03-v4-shadow-12`，沿用 2015 continuation cohort 的 143 家 roster 与 `decisionAt=2015-03-03`，与 2015-12-31 发布样本决策日不同；候选为当前发布策略 `v4-shadow-12`，注册时点 `2026-12-17T02:55:00Z`。该样本尚 `scored=false`，需要在读取 v4 结果前完成评分与证书。
+- 新样本门禁已与当前 v4 risk budget 对齐（minimumResolvedSignals 7、minimumPaired 20、unresolvedShare ≤0.25、refusal ≤0.25、economicMargin 0.02、missedOpportunity 0.05），并保留阶段 3 的行业最小样本 5。
+- 已生成入场价值重放 `scripts/research/v4-evidence/select-sector-v4-entry-replay-2015.json`（`npm run research:v4:new-sample-entry`）：143 家 roster 中 93 家已有可归属入场行；其中 v4 输出 74 家、point-estimate/comparable 42 家、scenario 32 家、v4 正信号 13 家；85 家有 outcome 证据、16 家拥有连续十年 outcome 字段。当前 v3 replay 与旧 continuation 记录的数值有 14 家不同（同一当前代码、不同 v3 版本）。该样本尚未产生 outcome score；下一阶段需为剩余 50 家补入场与十年结果归属，否则最低 resolved/paired 门槛与十年覆盖均不足。
 
 ### 6.4 验收流程
 

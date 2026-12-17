@@ -75,7 +75,7 @@ export function validateNewSamplePreregistration (registration, { expectedPolicy
   }
   requireString(independence.rule, 'independence.rule')
   const gates = registration.gates ?? {}
-  for (const key of ['minimumResolvedSignals', 'minimumPairedIssuers', 'economicMargin', 'maximumUnresolvedSignalShare', 'maximumRefusalRate', 'maximumMissedOpportunityRegression', 'maximumSectorOverturnRegression', 'oneSidedConfidence']) {
+  for (const key of ['minimumResolvedSignals', 'minimumPaired', 'economicMargin', 'maximumUnresolvedShare', 'maximumRefusalRate', 'maximumMissedOpportunityRegression', 'maximumSubgroupOverturnRegression', 'oneSidedConfidence']) {
     if (!Number.isFinite(gates[key])) issues.push(`new sample pre-registration gate missing: ${key}`)
   }
   if (!Number.isFinite(gates.minimumSectorSignals) || gates.minimumSectorSignals < 5) {

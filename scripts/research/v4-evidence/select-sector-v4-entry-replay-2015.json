@@ -1,0 +1,3438 @@
+{
+  "schemaVersion": 1,
+  "role": "new-sample-v4-entry-replay-before-outcome-scoring",
+  "registeredAt": "2026-12-17T02:55:00.000Z",
+  "decisionAt": "2015-03-03",
+  "candidate": {
+    "model": "symmetricBlend",
+    "policyVersion": "v4-shadow-12",
+    "policySha256": "d4373998216b7f5f90b5c41732f0721cfe3b6385a6d537db6b3e895ce04dc152"
+  },
+  "sourceSha256": {
+    "registration": "921c38335b1396b51b87498df8e226c41bc63f0e0bbeebe3e77775151fdc8aa2",
+    "expandedEntryReplay": "c3e246ae56fbfa0f2f4ae487d0cdabc0b556ea9baaaffc2470211199082245eb",
+    "entryFacts": "af80582504d2d305cc887b2fdfd14d1e48241396f18c9ca52db0b0a28cccfc3a",
+    "entryRate": "4d3f819849ff29c8936dae8c88c981c7e74a6faf5c5b87edf9681052a341277b",
+    "outcomeCash": "75146eee4c4e9925ccf115906762991de4d193f0a7b23b9ca0da6d30ac7545f6"
+  },
+  "counts": {
+    "registeredRosterSize": 143,
+    "entryRows": 93,
+    "resolvedEntryRows": 93,
+    "v3Estimates": 74,
+    "v3PositiveSignals": 24,
+    "v4Outputs": 74,
+    "v3ReplayMismatches": 14,
+    "v4PointEstimates": 42,
+    "v4Comparable": 42,
+    "v4Scenario": 32,
+    "v4NonComparable": 0,
+    "v4PositiveSignals": 13,
+    "priceComparableRows": 71,
+    "outcomeEvidenceRows": 85,
+    "continuousTenYearOutcomeRows": 16,
+    "scoredIssuers": 0
+  },
+  "rows": [
+    {
+      "cik": 2969,
+      "ticker": "APD",
+      "exchange": null,
+      "price": null,
+      "quoteProof": null,
+      "settlementStatus": "fund-share-price-match",
+      "expandedModelStatus": "historical-listing-or-share-class-pending",
+      "status": "refused",
+      "v3": {
+        "status": "refused",
+        "value": null,
+        "reasons": [
+          "V4_RESEARCH_INPUT_MISSING"
+        ],
+        "warnings": [
+          "EDGAR: no fundamentals for APD"
+        ]
+      },
+      "v4": {
+        "status": "input-missing",
+        "value": null,
+        "comparability": null,
+        "pointEstimateAllowed": false,
+        "warnings": [],
+        "reasons": [
+          "V4_RESEARCH_INPUT_MISSING"
+        ],
+        "signal": false
+      }
+    },
+    {
+      "cik": 4281,
+      "ticker": "AA",
+      "exchange": null,
+      "price": null,
+      "quoteProof": null,
+      "settlementStatus": "quote-archive-missing-fund-date",
+      "expandedModelStatus": "historical-listing-or-share-class-pending",
+      "status": "refused",
+      "v3": {
+        "status": "refused",
+        "value": null,
+        "reasons": [
+          "V4_RESEARCH_INPUT_MISSING"
+        ],
+        "warnings": [
+          "EDGAR: no fundamentals for AA"
+        ]
+      },
+      "v4": {
+        "status": "input-missing",
+        "value": null,
+        "comparability": null,
+        "pointEstimateAllowed": false,
+        "warnings": [],
+        "reasons": [
+          "V4_RESEARCH_INPUT_MISSING"
+        ],
+        "signal": false
+      }
+    },
+    {
+      "cik": 4447,
+      "ticker": "HES",
+      "exchange": "NYSE",
+      "price": 74.49,
+      "quoteProof": "fund-and-ownership-identity-plus-two-market-closes",
+      "settlementStatus": "fund-share-price-match",
+      "expandedModelStatus": "ok",
+      "v3ReplayMismatch": false,
+      "v3RegisteredForecast": 151.37,
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 151.37,
+        "reasons": [],
+        "warnings": [
+          "PRICE_MISSING"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 114.21,
+        "comparability": "scenario",
+        "pointEstimateAllowed": false,
+        "warnings": [
+          "PRICE_MISSING",
+          "CASH_UNAVAILABLE",
+          "PAYOUT_DERIVED",
+          "BASE_TREND_ADJUSTED"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 6281,
+      "ticker": "ADI",
+      "exchange": "NASDAQ",
+      "price": 58.74,
+      "quoteProof": "fund-and-ownership-identity-plus-two-market-closes",
+      "settlementStatus": "fund-share-price-match",
+      "expandedModelStatus": "ok",
+      "v3ReplayMismatch": false,
+      "v3RegisteredForecast": 24.03,
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 24.03,
+        "reasons": [],
+        "warnings": [
+          "PRICE_MISSING",
+          "STALE_DATA",
+          "CASH_DIVERGENCE",
+          "NORMALIZED_EPS",
+          "REGIME_UNCERTAIN"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 18.75,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "PRICE_MISSING",
+          "STALE_DATA",
+          "CASH_DIVERGENCE",
+          "NORMALIZED_EPS",
+          "REGIME_UNCERTAIN",
+          "BASE_TREND_ADJUSTED"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 6769,
+      "ticker": "APA",
+      "exchange": null,
+      "price": null,
+      "quoteProof": null,
+      "settlementStatus": "fund-share-price-match",
+      "expandedModelStatus": "historical-listing-or-share-class-pending",
+      "status": "refused",
+      "v3": {
+        "status": "refused",
+        "value": null,
+        "reasons": [
+          "V4_RESEARCH_INPUT_MISSING"
+        ],
+        "warnings": [
+          "EDGAR: no fundamentals for APA"
+        ]
+      },
+      "v4": {
+        "status": "input-missing",
+        "value": null,
+        "comparability": null,
+        "pointEstimateAllowed": false,
+        "warnings": [],
+        "reasons": [
+          "V4_RESEARCH_INPUT_MISSING"
+        ],
+        "signal": false
+      }
+    },
+    {
+      "cik": 7332,
+      "ticker": "SWN",
+      "exchange": "NYSE",
+      "price": 24.89,
+      "quoteProof": "fund-and-ownership-identity-plus-two-market-closes",
+      "settlementStatus": "fund-share-price-match",
+      "expandedModelStatus": "ok",
+      "v3ReplayMismatch": false,
+      "v3RegisteredForecast": 37.77,
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 37.77,
+        "reasons": [],
+        "warnings": [
+          "PRICE_MISSING",
+          "NORMALIZED_EPS",
+          "PERSISTENT_STEP_BASE"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 13.23,
+        "comparability": "scenario",
+        "pointEstimateAllowed": false,
+        "warnings": [
+          "PRICE_MISSING",
+          "NORMALIZED_EPS",
+          "PERSISTENT_STEP_BASE",
+          "CASH_UNAVAILABLE",
+          "PAYOUT_DERIVED",
+          "BASE_TREND_ADJUSTED"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 8818,
+      "ticker": "AVY",
+      "exchange": "NYSE",
+      "price": 53.26,
+      "quoteProof": "fund-and-ownership-identity-plus-two-market-closes",
+      "settlementStatus": "fund-share-price-match",
+      "expandedModelStatus": "ok",
+      "v3ReplayMismatch": false,
+      "v3RegisteredForecast": 27.48,
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 27.48,
+        "reasons": [],
+        "warnings": [
+          "PRICE_MISSING",
+          "CASH_DIVERGENCE",
+          "NORMALIZED_EPS",
+          "REGIME_UNCERTAIN"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 22.02,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "PRICE_MISSING",
+          "CASH_DIVERGENCE",
+          "NORMALIZED_EPS",
+          "REGIME_UNCERTAIN"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 9389,
+      "ticker": "BLL",
+      "exchange": "NYSE",
+      "price": 72.3,
+      "quoteProof": "original-security-quote-audit",
+      "settlementStatus": "fund-share-price-match",
+      "expandedModelStatus": "ok",
+      "v3ReplayMismatch": false,
+      "v3RegisteredForecast": 63.49,
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 63.49,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "PRICE_MISSING"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 73.42,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "SHORT_HISTORY",
+          "PRICE_MISSING",
+          "PAYOUT_DERIVED",
+          "BASE_TREND_ADJUSTED"
+        ],
+        "reasons": [],
+        "signal": true
+      }
+    },
+    {
+      "cik": 18926,
+      "ticker": "CTL",
+      "exchange": "NYSE",
+      "price": 37.68,
+      "quoteProof": "fund-and-ownership-identity-plus-two-market-closes",
+      "settlementStatus": "fund-share-price-match",
+      "expandedModelStatus": "ok",
+      "v3ReplayMismatch": true,
+      "v3RegisteredForecast": 19.65,
+      "status": "refused",
+      "v3": {
+        "status": "refused",
+        "value": null,
+        "reasons": [
+          "CASH_UNRECONCILED"
+        ],
+        "warnings": [
+          "PRICE_MISSING",
+          "NORMALIZED_EPS"
+        ]
+      },
+      "v4": {
+        "status": "refused",
+        "value": null,
+        "comparability": null,
+        "pointEstimateAllowed": false,
+        "warnings": [
+          "PRICE_MISSING",
+          "NORMALIZED_EPS"
+        ],
+        "reasons": [
+          "CASH_UNRECONCILED"
+        ],
+        "signal": false
+      }
+    },
+    {
+      "cik": 23082,
+      "ticker": "CSC",
+      "exchange": "NYSE",
+      "price": 70.59,
+      "quoteProof": "fund-and-ownership-identity-plus-two-market-closes",
+      "settlementStatus": "fund-share-price-match",
+      "expandedModelStatus": "ok",
+      "v3ReplayMismatch": false,
+      "v3RegisteredForecast": 69.3,
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 69.3,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "PRICE_MISSING",
+          "STALE_DATA",
+          "REGIME_UNCERTAIN"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 46.68,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "SHORT_HISTORY",
+          "PRICE_MISSING",
+          "STALE_DATA",
+          "REGIME_UNCERTAIN",
+          "BASE_TREND_ADJUSTED"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 31462,
+      "ticker": "ECL",
+      "exchange": "NYSE",
+      "price": 116.19,
+      "quoteProof": "fund-and-ownership-identity-plus-two-market-closes",
+      "settlementStatus": "fund-share-price-match",
+      "expandedModelStatus": "ok",
+      "v3ReplayMismatch": false,
+      "v3RegisteredForecast": 84.5,
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 84.5,
+        "reasons": [],
+        "warnings": [
+          "PRICE_MISSING",
+          "PERSISTENT_STEP_BASE"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 75.72,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "PRICE_MISSING",
+          "PERSISTENT_STEP_BASE",
+          "PAYOUT_DERIVED",
+          "BASE_TREND_ADJUSTED"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 33213,
+      "ticker": "EQT",
+      "exchange": "NYSE",
+      "price": 82.23,
+      "quoteProof": "fund-and-ownership-identity-plus-two-market-closes",
+      "settlementStatus": "fund-share-price-match",
+      "expandedModelStatus": "ok",
+      "v3ReplayMismatch": false,
+      "v3RegisteredForecast": 38.33,
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 38.33,
+        "reasons": [],
+        "warnings": [
+          "PRICE_MISSING",
+          "PERSISTENT_STEP_BASE"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 82.05,
+        "comparability": "scenario",
+        "pointEstimateAllowed": false,
+        "warnings": [
+          "PRICE_MISSING",
+          "CASH_DIVERGENCE",
+          "PERSISTENT_STEP_BASE",
+          "ROUTE_UNVERIFIED",
+          "PAYOUT_DERIVED",
+          "BASE_TREND_ADJUSTED",
+          "REINVESTMENT_QUALITY"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 37785,
+      "ticker": "FMC",
+      "exchange": "NYSE",
+      "price": 64,
+      "quoteProof": "fund-and-ownership-identity-plus-two-market-closes",
+      "settlementStatus": "fund-share-price-match",
+      "expandedModelStatus": "ok",
+      "v3ReplayMismatch": true,
+      "v3RegisteredForecast": 48.19,
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 38.87,
+        "reasons": [],
+        "warnings": [
+          "PRICE_MISSING",
+          "CASH_MIDPOINT"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 33.01,
+        "comparability": "scenario",
+        "pointEstimateAllowed": false,
+        "warnings": [
+          "PRICE_MISSING",
+          "CASH_MIDPOINT",
+          "PAYOUT_DERIVED",
+          "BASE_TREND_ADJUSTED"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 45012,
+      "ticker": "HAL",
+      "exchange": "NYSE",
+      "price": 43.11,
+      "quoteProof": "original-security-quote-audit",
+      "settlementStatus": "fund-share-price-match",
+      "expandedModelStatus": "refused",
+      "v3ReplayMismatch": false,
+      "v3RegisteredForecast": null,
+      "status": "refused",
+      "v3": {
+        "status": "refused",
+        "value": null,
+        "reasons": [
+          "CASH_UNRECONCILED"
+        ],
+        "warnings": [
+          "PRICE_MISSING"
+        ]
+      },
+      "v4": {
+        "status": "refused",
+        "value": null,
+        "comparability": null,
+        "pointEstimateAllowed": false,
+        "warnings": [
+          "PRICE_MISSING"
+        ],
+        "reasons": [
+          "CASH_UNRECONCILED"
+        ],
+        "signal": false
+      }
+    },
+    {
+      "cik": 46765,
+      "ticker": null,
+      "exchange": null,
+      "price": null,
+      "quoteProof": null,
+      "settlementStatus": "single-symbol-unavailable",
+      "expandedModelStatus": "historical-listing-or-share-class-pending",
+      "status": "refused",
+      "v3": {
+        "status": "refused",
+        "value": null,
+        "reasons": [
+          "V4_RESEARCH_INPUT_MISSING"
+        ],
+        "warnings": [
+          "EDGAR: no fundamentals for null"
+        ]
+      },
+      "v4": {
+        "status": "input-missing",
+        "value": null,
+        "comparability": null,
+        "pointEstimateAllowed": false,
+        "warnings": [],
+        "reasons": [
+          "V4_RESEARCH_INPUT_MISSING"
+        ],
+        "signal": false
+      }
+    },
+    {
+      "cik": 50104,
+      "ticker": "TSO",
+      "exchange": "NYSE",
+      "price": 91.04,
+      "quoteProof": "fund-and-ownership-identity-plus-two-market-closes",
+      "settlementStatus": "fund-share-price-match",
+      "expandedModelStatus": "ok",
+      "v3ReplayMismatch": false,
+      "v3RegisteredForecast": 65.79,
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 65.79,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "PRICE_MISSING",
+          "NORMALIZED_EPS"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 72.63,
+        "comparability": "scenario",
+        "pointEstimateAllowed": false,
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "PRICE_MISSING",
+          "NORMALIZED_EPS",
+          "ROUTE_UNVERIFIED"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 51434,
+      "ticker": "IP",
+      "exchange": "NYSE",
+      "price": null,
+      "quoteProof": null,
+      "settlementStatus": "fund-share-price-match",
+      "expandedModelStatus": "ok",
+      "v3ReplayMismatch": false,
+      "v3RegisteredForecast": 44.61,
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 44.61,
+        "reasons": [],
+        "warnings": [
+          "PRICE_MISSING",
+          "CASH_MIDPOINT",
+          "NORMALIZED_EPS",
+          "REGIME_UNCERTAIN"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 33.09,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "PRICE_MISSING",
+          "CASH_MIDPOINT",
+          "NORMALIZED_EPS",
+          "REGIME_UNCERTAIN",
+          "BASE_TREND_ADJUSTED"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 68505,
+      "ticker": "MSI",
+      "exchange": "NYSE",
+      "price": 68.14,
+      "quoteProof": "fund-and-ownership-identity-plus-two-market-closes",
+      "settlementStatus": "fund-share-price-match",
+      "expandedModelStatus": "ok",
+      "v3ReplayMismatch": false,
+      "v3RegisteredForecast": 109.08,
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 109.08,
+        "reasons": [],
+        "warnings": [
+          "CAPPED_GROWTH",
+          "SHORT_HISTORY",
+          "PRICE_MISSING"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 54.74,
+        "comparability": "scenario",
+        "pointEstimateAllowed": false,
+        "warnings": [
+          "CAPPED_GROWTH",
+          "SHORT_HISTORY",
+          "PRICE_MISSING",
+          "CASH_DIVERGENCE",
+          "PAYOUT_DERIVED",
+          "BASE_TREND_ADJUSTED"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 72207,
+      "ticker": "NBL",
+      "exchange": "NYSE",
+      "price": 46.98,
+      "quoteProof": "fund-and-ownership-identity-plus-two-market-closes",
+      "settlementStatus": "fund-share-price-match",
+      "expandedModelStatus": "ok",
+      "v3ReplayMismatch": false,
+      "v3RegisteredForecast": 43.97,
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 43.97,
+        "reasons": [],
+        "warnings": [
+          "PRICE_MISSING"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 37.02,
+        "comparability": "scenario",
+        "pointEstimateAllowed": false,
+        "warnings": [
+          "PRICE_MISSING",
+          "CASH_UNAVAILABLE",
+          "PAYOUT_DERIVED",
+          "BASE_TREND_ADJUSTED"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 73309,
+      "ticker": "NUE",
+      "exchange": "NYSE",
+      "price": 47.15,
+      "quoteProof": "original-security-quote-audit",
+      "settlementStatus": "fund-share-price-match",
+      "expandedModelStatus": "ok",
+      "v3ReplayMismatch": false,
+      "v3RegisteredForecast": 26.61,
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 26.61,
+        "reasons": [],
+        "warnings": [
+          "PRICE_MISSING",
+          "REGIME_UNCERTAIN"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 11.35,
+        "comparability": "scenario",
+        "pointEstimateAllowed": false,
+        "warnings": [
+          "PRICE_MISSING",
+          "CASH_DIVERGENCE",
+          "REGIME_UNCERTAIN"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 79879,
+      "ticker": "PPG",
+      "exchange": "NYSE",
+      "price": 234.54,
+      "quoteProof": "fund-and-ownership-identity-plus-two-market-closes",
+      "settlementStatus": "fund-share-price-match",
+      "expandedModelStatus": "ok",
+      "v3ReplayMismatch": false,
+      "v3RegisteredForecast": 433.05,
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 433.05,
+        "reasons": [],
+        "warnings": [
+          "CAPPED_GROWTH",
+          "PRICE_MISSING",
+          "PERSISTENT_STEP_BASE"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 242.72,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "CAPPED_GROWTH",
+          "PRICE_MISSING",
+          "PERSISTENT_STEP_BASE",
+          "PAYOUT_DERIVED",
+          "BASE_TREND_ADJUSTED"
+        ],
+        "reasons": [],
+        "signal": true
+      }
+    },
+    {
+      "cik": 87347,
+      "ticker": "SLB",
+      "exchange": "NYSE",
+      "price": 84.91,
+      "quoteProof": "fund-and-ownership-identity-plus-two-market-closes",
+      "settlementStatus": "fund-share-price-match",
+      "expandedModelStatus": "refused",
+      "v3ReplayMismatch": true,
+      "v3RegisteredForecast": null,
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 62.53,
+        "reasons": [],
+        "warnings": [
+          "PRICE_MISSING",
+          "REGIME_UNCERTAIN"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 48.64,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "PRICE_MISSING",
+          "REGIME_UNCERTAIN",
+          "BASE_TREND_ADJUSTED"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 90185,
+      "ticker": "SIAL",
+      "exchange": "NASDAQ",
+      "price": null,
+      "quoteProof": null,
+      "settlementStatus": "fund-share-price-match",
+      "expandedModelStatus": "ok",
+      "v3ReplayMismatch": false,
+      "v3RegisteredForecast": 81.36,
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 81.36,
+        "reasons": [],
+        "warnings": [
+          "PRICE_MISSING"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 78.44,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "PRICE_MISSING",
+          "PAYOUT_DERIVED",
+          "BASE_TREND_ADJUSTED"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 101778,
+      "ticker": "MRO",
+      "exchange": "NYSE",
+      "price": 27.74,
+      "quoteProof": "fund-and-ownership-identity-plus-two-market-closes",
+      "settlementStatus": "fund-share-price-match",
+      "expandedModelStatus": "ok",
+      "v3ReplayMismatch": false,
+      "v3RegisteredForecast": 49.56,
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 49.56,
+        "reasons": [],
+        "warnings": [
+          "PRICE_MISSING",
+          "REGIME_UNCERTAIN"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 14.47,
+        "comparability": "scenario",
+        "pointEstimateAllowed": false,
+        "warnings": [
+          "PRICE_MISSING",
+          "CASH_DIVERGENCE",
+          "REGIME_UNCERTAIN",
+          "MODEL_DISAGREEMENT"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 108772,
+      "ticker": "XRX",
+      "exchange": "NYSE",
+      "price": 13.43,
+      "quoteProof": "fund-and-ownership-identity-plus-two-market-closes",
+      "settlementStatus": "fund-share-price-match",
+      "expandedModelStatus": "ok",
+      "v3ReplayMismatch": true,
+      "v3RegisteredForecast": 12.27,
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 17.8,
+        "reasons": [],
+        "warnings": [
+          "PRICE_MISSING",
+          "CASH_MIDPOINT",
+          "NORMALIZED_EPS",
+          "REGIME_UNCERTAIN"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 13.65,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "PRICE_MISSING",
+          "CASH_MIDPOINT",
+          "NORMALIZED_EPS",
+          "REGIME_UNCERTAIN",
+          "BASE_TREND_ADJUSTED"
+        ],
+        "reasons": [],
+        "signal": true
+      }
+    },
+    {
+      "cik": 202058,
+      "ticker": "HRS",
+      "exchange": "NYSE",
+      "price": 77.44,
+      "quoteProof": "fund-and-ownership-identity-plus-two-market-closes",
+      "settlementStatus": "fund-share-price-match",
+      "expandedModelStatus": "ok",
+      "v3ReplayMismatch": true,
+      "v3RegisteredForecast": 75.61,
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 64.71,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "PRICE_MISSING",
+          "CASH_MIDPOINT",
+          "CASH_PERIOD_LAG"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 72.26,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "PRICE_MISSING",
+          "CASH_MIDPOINT",
+          "CASH_PERIOD_LAG"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 314808,
+      "ticker": "ESV",
+      "exchange": null,
+      "price": null,
+      "quoteProof": null,
+      "settlementStatus": "fund-share-price-match",
+      "expandedModelStatus": "historical-listing-or-share-class-pending",
+      "status": "refused",
+      "v3": {
+        "status": "refused",
+        "value": null,
+        "reasons": [
+          "V4_RESEARCH_INPUT_MISSING"
+        ],
+        "warnings": [
+          "EDGAR: no fundamentals for ESV"
+        ]
+      },
+      "v4": {
+        "status": "input-missing",
+        "value": null,
+        "comparability": null,
+        "pointEstimateAllowed": false,
+        "warnings": [],
+        "reasons": [
+          "V4_RESEARCH_INPUT_MISSING"
+        ],
+        "signal": false
+      }
+    },
+    {
+      "cik": 315852,
+      "ticker": "RRC",
+      "exchange": "NYSE",
+      "price": 50.27,
+      "quoteProof": "fund-and-ownership-identity-plus-two-market-closes",
+      "settlementStatus": "fund-share-price-match",
+      "expandedModelStatus": "ok",
+      "v3ReplayMismatch": true,
+      "v3RegisteredForecast": 67.6,
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 90.07,
+        "reasons": [],
+        "warnings": [
+          "PRICE_MISSING",
+          "CASH_MIDPOINT",
+          "PERSISTENT_STEP_BASE"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 83.69,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "PRICE_MISSING",
+          "CASH_DIVERGENCE",
+          "CASH_MIDPOINT",
+          "PERSISTENT_STEP_BASE",
+          "PAYOUT_DERIVED"
+        ],
+        "reasons": [],
+        "signal": true
+      }
+    },
+    {
+      "cik": 354908,
+      "ticker": "FLIR",
+      "exchange": "NASDAQ",
+      "price": 32.73,
+      "quoteProof": "fund-and-ownership-identity-plus-two-market-closes",
+      "settlementStatus": "fund-share-price-match",
+      "expandedModelStatus": "ok",
+      "v3ReplayMismatch": false,
+      "v3RegisteredForecast": 20,
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 20,
+        "reasons": [],
+        "warnings": [
+          "PRICE_MISSING",
+          "REGIME_UNCERTAIN"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 14.32,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "PRICE_MISSING",
+          "REGIME_UNCERTAIN",
+          "BASE_TREND_ADJUSTED"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 356028,
+      "ticker": "CA",
+      "exchange": null,
+      "price": null,
+      "quoteProof": null,
+      "settlementStatus": "fund-share-price-match",
+      "expandedModelStatus": "historical-listing-or-share-class-pending",
+      "status": "refused",
+      "v3": {
+        "status": "refused",
+        "value": null,
+        "reasons": [
+          "V4_RESEARCH_INPUT_MISSING"
+        ],
+        "warnings": [
+          "EDGAR: no fundamentals for CA"
+        ]
+      },
+      "v4": {
+        "status": "input-missing",
+        "value": null,
+        "comparability": null,
+        "pointEstimateAllowed": false,
+        "warnings": [],
+        "reasons": [
+          "V4_RESEARCH_INPUT_MISSING"
+        ],
+        "signal": false
+      }
+    },
+    {
+      "cik": 717423,
+      "ticker": "MUR",
+      "exchange": "NYSE",
+      "price": 49.94,
+      "quoteProof": "fund-and-ownership-identity-plus-two-market-closes",
+      "settlementStatus": "fund-share-price-match",
+      "expandedModelStatus": "ok",
+      "v3ReplayMismatch": false,
+      "v3RegisteredForecast": 85.15,
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 85.15,
+        "reasons": [],
+        "warnings": [
+          "PRICE_MISSING"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 51.65,
+        "comparability": "scenario",
+        "pointEstimateAllowed": false,
+        "warnings": [
+          "PRICE_MISSING",
+          "CASH_UNAVAILABLE",
+          "PAYOUT_DERIVED",
+          "BASE_TREND_ADJUSTED",
+          "REINVESTMENT_QUALITY"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 721683,
+      "ticker": "TSS",
+      "exchange": "NYSE",
+      "price": 38.17,
+      "quoteProof": "fund-and-ownership-identity-plus-two-market-closes",
+      "settlementStatus": "fund-share-price-match",
+      "expandedModelStatus": "ok",
+      "v3ReplayMismatch": true,
+      "v3RegisteredForecast": 40.19,
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 39.92,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "PRICE_MISSING",
+          "CASH_MIDPOINT"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 43.9,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "SHORT_HISTORY",
+          "PRICE_MISSING",
+          "CASH_MIDPOINT",
+          "PAYOUT_DERIVED",
+          "BASE_TREND_ADJUSTED"
+        ],
+        "reasons": [],
+        "signal": true
+      }
+    },
+    {
+      "cik": 723531,
+      "ticker": "PAYX",
+      "exchange": "NASDAQ",
+      "price": 49.33,
+      "quoteProof": "fund-and-ownership-identity-plus-two-market-closes",
+      "settlementStatus": "fund-share-price-match",
+      "expandedModelStatus": "ok",
+      "v3ReplayMismatch": false,
+      "v3RegisteredForecast": 25.95,
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 25.95,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "PRICE_MISSING",
+          "CASH_PERIOD_LAG"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 27.25,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "SHORT_HISTORY",
+          "PRICE_MISSING",
+          "CASH_PERIOD_LAG",
+          "PAYOUT_DERIVED",
+          "BASE_TREND_ADJUSTED"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 743988,
+      "ticker": "XLNX",
+      "exchange": "NASDAQ",
+      "price": null,
+      "quoteProof": null,
+      "settlementStatus": "fund-share-price-match",
+      "expandedModelStatus": "ok",
+      "v3ReplayMismatch": false,
+      "v3RegisteredForecast": 45.94,
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 45.94,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "PRICE_MISSING",
+          "CASH_DIVERGENCE",
+          "CASH_PERIOD_LAG"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 49.12,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "SHORT_HISTORY",
+          "PRICE_MISSING",
+          "CASH_DIVERGENCE",
+          "CASH_PERIOD_LAG",
+          "PAYOUT_DERIVED",
+          "BASE_TREND_ADJUSTED"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 768251,
+      "ticker": "ALTR",
+      "exchange": "NASDAQ",
+      "price": 36.55,
+      "quoteProof": "fund-and-ownership-identity-plus-two-market-closes",
+      "settlementStatus": "fund-share-price-match",
+      "expandedModelStatus": "ok",
+      "v3ReplayMismatch": false,
+      "v3RegisteredForecast": 36.4,
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 36.4,
+        "reasons": [],
+        "warnings": [
+          "PRICE_MISSING"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 29.78,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "PRICE_MISSING",
+          "PAYOUT_DERIVED"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 769397,
+      "ticker": "ADSK",
+      "exchange": "NASDAQ",
+      "price": null,
+      "quoteProof": null,
+      "settlementStatus": "fund-share-price-match",
+      "expandedModelStatus": "ok",
+      "v3ReplayMismatch": true,
+      "v3RegisteredForecast": 17.73,
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 28.16,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "PRICE_MISSING",
+          "STALE_DATA",
+          "CASH_MIDPOINT",
+          "NORMALIZED_EPS",
+          "CASH_PERIOD_LAG"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 29.06,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "SHORT_HISTORY",
+          "PRICE_MISSING",
+          "STALE_DATA",
+          "CASH_DIVERGENCE",
+          "CASH_MIDPOINT",
+          "NORMALIZED_EPS",
+          "CASH_PERIOD_LAG",
+          "PAYOUT_DERIVED",
+          "BASE_TREND_ADJUSTED",
+          "REINVESTMENT_QUALITY"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 773910,
+      "ticker": "APC",
+      "exchange": "NYSE",
+      "price": 82.78,
+      "quoteProof": "fund-and-ownership-identity-plus-two-market-closes",
+      "settlementStatus": "fund-share-price-match",
+      "expandedModelStatus": "ok",
+      "v3ReplayMismatch": false,
+      "v3RegisteredForecast": 22.27,
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 22.27,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "PRICE_MISSING",
+          "NORMALIZED_EPS"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 28.77,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "PRICE_MISSING",
+          "NORMALIZED_EPS"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 794323,
+      "ticker": "LVLT",
+      "exchange": "NYSE",
+      "price": 54.9,
+      "quoteProof": "fund-and-ownership-identity-plus-two-market-closes",
+      "settlementStatus": "fund-share-price-match",
+      "expandedModelStatus": "refused",
+      "v3ReplayMismatch": false,
+      "v3RegisteredForecast": null,
+      "status": "refused",
+      "v3": {
+        "status": "refused",
+        "value": null,
+        "reasons": [
+          "NO_EPS",
+          "NO_GROWTH"
+        ],
+        "warnings": [
+          "PRICE_MISSING"
+        ]
+      },
+      "v4": {
+        "status": "refused",
+        "value": null,
+        "comparability": null,
+        "pointEstimateAllowed": false,
+        "warnings": [
+          "PRICE_MISSING"
+        ],
+        "reasons": [
+          "NO_EPS",
+          "NO_GROWTH"
+        ],
+        "signal": false
+      }
+    },
+    {
+      "cik": 796343,
+      "ticker": "ADBE",
+      "exchange": "NASDAQ",
+      "price": 78.99,
+      "quoteProof": "original-security-quote-audit",
+      "settlementStatus": "fund-share-price-match",
+      "expandedModelStatus": "ok",
+      "v3ReplayMismatch": false,
+      "v3RegisteredForecast": 23.56,
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 23.56,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "PRICE_MISSING",
+          "CASH_MIDPOINT",
+          "NORMALIZED_EPS"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 26.65,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "PRICE_MISSING",
+          "CASH_MIDPOINT",
+          "NORMALIZED_EPS"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 797468,
+      "ticker": "OXY",
+      "exchange": "NYSE",
+      "price": 78.01,
+      "quoteProof": "fund-and-ownership-identity-plus-two-market-closes",
+      "settlementStatus": "fund-share-price-match",
+      "expandedModelStatus": "ok",
+      "v3ReplayMismatch": false,
+      "v3RegisteredForecast": 70.75,
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 70.75,
+        "reasons": [],
+        "warnings": [
+          "PRICE_MISSING",
+          "NORMALIZED_EPS",
+          "REGIME_UNCERTAIN"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 39.46,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "PRICE_MISSING",
+          "NORMALIZED_EPS",
+          "REGIME_UNCERTAIN",
+          "BASE_TREND_ADJUSTED"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 798354,
+      "ticker": "FISV",
+      "exchange": "NASDAQ",
+      "price": 78.5,
+      "quoteProof": "fund-and-ownership-identity-plus-two-market-closes",
+      "settlementStatus": "fund-share-price-match",
+      "expandedModelStatus": "ok",
+      "v3ReplayMismatch": false,
+      "v3RegisteredForecast": 65.88,
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 65.88,
+        "reasons": [],
+        "warnings": [
+          "PRICE_MISSING",
+          "PERSISTENT_STEP_BASE"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 72.57,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "PRICE_MISSING",
+          "PERSISTENT_STEP_BASE",
+          "PAYOUT_DERIVED",
+          "BASE_TREND_ADJUSTED"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 804212,
+      "ticker": "ARG",
+      "exchange": "NYSE",
+      "price": 116.72,
+      "quoteProof": "fund-and-ownership-identity-plus-two-market-closes",
+      "settlementStatus": "fund-share-price-match",
+      "expandedModelStatus": "ok",
+      "v3ReplayMismatch": true,
+      "v3RegisteredForecast": 92.85,
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 76.33,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "PRICE_MISSING",
+          "CASH_MIDPOINT",
+          "PERSISTENT_STEP_BASE",
+          "CASH_PERIOD_LAG"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 70.63,
+        "comparability": "scenario",
+        "pointEstimateAllowed": false,
+        "warnings": [
+          "SHORT_HISTORY",
+          "PRICE_MISSING",
+          "CASH_MIDPOINT",
+          "PERSISTENT_STEP_BASE",
+          "CASH_PERIOD_LAG",
+          "PAYOUT_DERIVED",
+          "BASE_TREND_ADJUSTED"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 804328,
+      "ticker": "QCOM",
+      "exchange": "NASDAQ",
+      "price": null,
+      "quoteProof": null,
+      "settlementStatus": "fund-share-price-match",
+      "expandedModelStatus": "ok",
+      "v3ReplayMismatch": false,
+      "v3RegisteredForecast": 106.53,
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 106.53,
+        "reasons": [],
+        "warnings": [
+          "PRICE_MISSING",
+          "PERSISTENT_STEP_BASE"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 91.72,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "PRICE_MISSING",
+          "PERSISTENT_STEP_BASE",
+          "PAYOUT_DERIVED",
+          "BASE_TREND_ADJUSTED"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 808362,
+      "ticker": "BHI",
+      "exchange": "NYSE",
+      "price": null,
+      "quoteProof": null,
+      "settlementStatus": "fund-share-price-match",
+      "expandedModelStatus": "ok",
+      "v3ReplayMismatch": false,
+      "v3RegisteredForecast": 47.26,
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 47.26,
+        "reasons": [],
+        "warnings": [
+          "PRICE_MISSING",
+          "REGIME_UNCERTAIN"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 27.41,
+        "comparability": "scenario",
+        "pointEstimateAllowed": false,
+        "warnings": [
+          "PRICE_MISSING",
+          "REGIME_UNCERTAIN",
+          "BASE_TREND_ADJUSTED"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 812074,
+      "ticker": "OI",
+      "exchange": "NYSE",
+      "price": 25.82,
+      "quoteProof": "fund-and-ownership-identity-plus-two-market-closes",
+      "settlementStatus": "fund-share-price-match",
+      "expandedModelStatus": "refused",
+      "v3ReplayMismatch": false,
+      "v3RegisteredForecast": null,
+      "status": "refused",
+      "v3": {
+        "status": "refused",
+        "value": null,
+        "reasons": [
+          "CASH_UNRECONCILED"
+        ],
+        "warnings": [
+          "PRICE_MISSING",
+          "NORMALIZED_EPS",
+          "REGIME_UNCERTAIN"
+        ]
+      },
+      "v4": {
+        "status": "refused",
+        "value": null,
+        "comparability": null,
+        "pointEstimateAllowed": false,
+        "warnings": [
+          "PRICE_MISSING",
+          "NORMALIZED_EPS",
+          "REGIME_UNCERTAIN"
+        ],
+        "reasons": [
+          "CASH_UNRECONCILED"
+        ],
+        "signal": false
+      }
+    },
+    {
+      "cik": 821189,
+      "ticker": "EOG",
+      "exchange": "NYSE",
+      "price": 90.37,
+      "quoteProof": "fund-and-ownership-identity-plus-two-market-closes",
+      "settlementStatus": "fund-share-price-match",
+      "expandedModelStatus": "ok",
+      "v3ReplayMismatch": false,
+      "v3RegisteredForecast": 104.34,
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 104.34,
+        "reasons": [],
+        "warnings": [
+          "GROWTH_ABOVE_RETENTION",
+          "PRICE_MISSING",
+          "PERSISTENT_STEP_BASE"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 20.03,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "GROWTH_ABOVE_RETENTION",
+          "PRICE_MISSING",
+          "PERSISTENT_STEP_BASE",
+          "PAYOUT_DERIVED",
+          "BASE_TREND_ADJUSTED"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 831259,
+      "ticker": "FCX",
+      "exchange": "NYSE",
+      "price": 20.99,
+      "quoteProof": "fund-and-ownership-identity-plus-two-market-closes",
+      "settlementStatus": "fund-share-price-match",
+      "expandedModelStatus": "ok",
+      "v3ReplayMismatch": false,
+      "v3RegisteredForecast": 27.31,
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 27.31,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "PRICE_MISSING",
+          "NORMALIZED_EPS",
+          "OWNER_BASE_GAP"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 11.97,
+        "comparability": "scenario",
+        "pointEstimateAllowed": false,
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "PRICE_MISSING",
+          "CASH_DIVERGENCE",
+          "NORMALIZED_EPS",
+          "OWNER_BASE_GAP",
+          "MODEL_DISAGREEMENT"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 858470,
+      "ticker": "COG",
+      "exchange": "NYSE",
+      "price": 29.19,
+      "quoteProof": "fund-and-ownership-identity-plus-two-market-closes",
+      "settlementStatus": "fund-share-price-match",
+      "expandedModelStatus": "ok",
+      "v3ReplayMismatch": false,
+      "v3RegisteredForecast": 5.51,
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 5.51,
+        "reasons": [],
+        "warnings": [
+          "PRICE_MISSING",
+          "NORMALIZED_EPS",
+          "REGIME_UNCERTAIN"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 3.76,
+        "comparability": "scenario",
+        "pointEstimateAllowed": false,
+        "warnings": [
+          "PRICE_MISSING",
+          "NORMALIZED_EPS",
+          "REGIME_UNCERTAIN",
+          "CASH_UNAVAILABLE"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 877890,
+      "ticker": "CTXS",
+      "exchange": "NASDAQ",
+      "price": 62.42,
+      "quoteProof": "fund-and-ownership-identity-plus-two-market-closes",
+      "settlementStatus": "fund-share-price-match",
+      "expandedModelStatus": "ok",
+      "v3ReplayMismatch": true,
+      "v3RegisteredForecast": 28.91,
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 48.46,
+        "reasons": [],
+        "warnings": [
+          "PRICE_MISSING",
+          "CASH_MIDPOINT",
+          "NORMALIZED_EPS"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 54.98,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "PRICE_MISSING",
+          "CASH_MIDPOINT",
+          "NORMALIZED_EPS",
+          "PAYOUT_DERIVED"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 884905,
+      "ticker": "PX",
+      "exchange": "NYSE",
+      "price": 129.05,
+      "quoteProof": "fund-and-ownership-identity-plus-two-market-closes",
+      "settlementStatus": "fund-share-price-match",
+      "expandedModelStatus": "ok",
+      "v3ReplayMismatch": true,
+      "v3RegisteredForecast": 75.14,
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 83.45,
+        "reasons": [],
+        "warnings": [
+          "PRICE_MISSING",
+          "CASH_MIDPOINT",
+          "NORMALIZED_EPS"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 73.83,
+        "comparability": "scenario",
+        "pointEstimateAllowed": false,
+        "warnings": [
+          "PRICE_MISSING",
+          "CASH_MIDPOINT",
+          "NORMALIZED_EPS",
+          "PAYOUT_DERIVED",
+          "BASE_TREND_ADJUSTED"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 895126,
+      "ticker": "CHK",
+      "exchange": null,
+      "price": null,
+      "quoteProof": null,
+      "settlementStatus": "fund-share-price-match",
+      "expandedModelStatus": "historical-listing-or-share-class-pending",
+      "status": "refused",
+      "v3": {
+        "status": "refused",
+        "value": null,
+        "reasons": [
+          "V4_RESEARCH_INPUT_MISSING"
+        ],
+        "warnings": [
+          "EDGAR: no fundamentals for CHK"
+        ]
+      },
+      "v4": {
+        "status": "input-missing",
+        "value": null,
+        "comparability": null,
+        "pointEstimateAllowed": false,
+        "warnings": [],
+        "reasons": [
+          "V4_RESEARCH_INPUT_MISSING"
+        ],
+        "signal": false
+      }
+    },
+    {
+      "cik": 912750,
+      "ticker": "NFX",
+      "exchange": "NYSE",
+      "price": 32.94,
+      "quoteProof": "fund-and-ownership-identity-plus-two-market-closes",
+      "settlementStatus": "fund-share-price-match",
+      "expandedModelStatus": "ok",
+      "v3ReplayMismatch": false,
+      "v3RegisteredForecast": 26.5,
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 26.5,
+        "reasons": [],
+        "warnings": [
+          "GROWTH_ABOVE_RETENTION",
+          "PRICE_MISSING",
+          "NORMALIZED_EPS"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 2.65,
+        "comparability": "scenario",
+        "pointEstimateAllowed": false,
+        "warnings": [
+          "GROWTH_ABOVE_RETENTION",
+          "PRICE_MISSING",
+          "NORMALIZED_EPS",
+          "CASH_UNAVAILABLE",
+          "ROUTE_UNVERIFIED",
+          "PAYOUT_DERIVED"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 915389,
+      "ticker": "EMN",
+      "exchange": "NYSE",
+      "price": 74.32,
+      "quoteProof": "fund-and-ownership-identity-plus-two-market-closes",
+      "settlementStatus": "fund-share-price-match",
+      "expandedModelStatus": "ok",
+      "v3ReplayMismatch": false,
+      "v3RegisteredForecast": 148.08,
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 148.08,
+        "reasons": [],
+        "warnings": [
+          "CAPPED_GROWTH",
+          "SHORT_HISTORY",
+          "PRICE_MISSING",
+          "PERSISTENT_STEP_BASE"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 141.23,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "CAPPED_GROWTH",
+          "SHORT_HISTORY",
+          "PRICE_MISSING",
+          "PERSISTENT_STEP_BASE",
+          "PAYOUT_DERIVED",
+          "BASE_TREND_ADJUSTED"
+        ],
+        "reasons": [],
+        "signal": true
+      }
+    },
+    {
+      "cik": 916076,
+      "ticker": "MLM",
+      "exchange": "NYSE",
+      "price": 143,
+      "quoteProof": "original-security-quote-audit",
+      "settlementStatus": "fund-share-price-match",
+      "expandedModelStatus": "ok",
+      "v3ReplayMismatch": false,
+      "v3RegisteredForecast": 50.18,
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 50.18,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "PRICE_MISSING",
+          "PERSISTENT_STEP_BASE"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 36.31,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "SHORT_HISTORY",
+          "PRICE_MISSING",
+          "CASH_DIVERGENCE",
+          "PERSISTENT_STEP_BASE",
+          "PAYOUT_DERIVED",
+          "BASE_TREND_ADJUSTED",
+          "REINVESTMENT_QUALITY"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 941548,
+      "ticker": "CAM",
+      "exchange": "NYSE",
+      "price": 46.23,
+      "quoteProof": "fund-and-ownership-identity-plus-two-market-closes",
+      "settlementStatus": "fund-share-price-match",
+      "expandedModelStatus": "ok",
+      "v3ReplayMismatch": true,
+      "v3RegisteredForecast": 19.87,
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 47.97,
+        "reasons": [],
+        "warnings": [
+          "PRICE_MISSING",
+          "CASH_MIDPOINT",
+          "NORMALIZED_EPS"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 35.98,
+        "comparability": "scenario",
+        "pointEstimateAllowed": false,
+        "warnings": [
+          "PRICE_MISSING",
+          "CASH_MIDPOINT",
+          "NORMALIZED_EPS",
+          "PAYOUT_DERIVED",
+          "BASE_TREND_ADJUSTED"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 945764,
+      "ticker": "DNR",
+      "exchange": "NYSE",
+      "price": 8.58,
+      "quoteProof": "fund-and-ownership-identity-plus-two-market-closes",
+      "settlementStatus": "fund-share-price-match",
+      "expandedModelStatus": "ok",
+      "v3ReplayMismatch": false,
+      "v3RegisteredForecast": 13.09,
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 13.09,
+        "reasons": [],
+        "warnings": [
+          "PRICE_MISSING",
+          "CLASSIFICATION_UNVERIFIED"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 14.19,
+        "comparability": "scenario",
+        "pointEstimateAllowed": false,
+        "warnings": [
+          "PRICE_MISSING",
+          "CLASSIFICATION_UNVERIFIED",
+          "ROUTE_UNVERIFIED",
+          "BASE_TREND_ADJUSTED",
+          "EXCESS_ROE_EXTENDED"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 949039,
+      "ticker": "DO",
+      "exchange": "NYSE",
+      "price": 30.33,
+      "quoteProof": "fund-and-ownership-identity-plus-two-market-closes",
+      "settlementStatus": "fund-share-price-match",
+      "expandedModelStatus": "ok",
+      "v3ReplayMismatch": false,
+      "v3RegisteredForecast": 64.56,
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 64.56,
+        "reasons": [],
+        "warnings": [
+          "PRICE_MISSING",
+          "NORMALIZED_EPS",
+          "OWNER_BASE_GAP",
+          "REGIME_UNCERTAIN"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 17.61,
+        "comparability": "scenario",
+        "pointEstimateAllowed": false,
+        "warnings": [
+          "PRICE_MISSING",
+          "CASH_DIVERGENCE",
+          "NORMALIZED_EPS",
+          "OWNER_BASE_GAP",
+          "REGIME_UNCERTAIN",
+          "MODEL_DISAGREEMENT",
+          "BASE_TREND_ADJUSTED"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 1002047,
+      "ticker": "NTAP",
+      "exchange": "NASDAQ",
+      "price": 38.03,
+      "quoteProof": "original-security-quote-audit",
+      "settlementStatus": "fund-share-price-match",
+      "expandedModelStatus": "ok",
+      "v3ReplayMismatch": true,
+      "v3RegisteredForecast": 39.66,
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 56.43,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "PRICE_MISSING",
+          "CASH_MIDPOINT",
+          "CASH_PERIOD_LAG"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 54.46,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "SHORT_HISTORY",
+          "PRICE_MISSING",
+          "CASH_DIVERGENCE",
+          "CASH_MIDPOINT",
+          "CASH_PERIOD_LAG",
+          "PAYOUT_DERIVED",
+          "BASE_TREND_ADJUSTED"
+        ],
+        "reasons": [],
+        "signal": true
+      }
+    },
+    {
+      "cik": 1012100,
+      "ticker": "SEE",
+      "exchange": "NYSE",
+      "price": 46.83,
+      "quoteProof": "fund-and-ownership-identity-plus-two-market-closes",
+      "settlementStatus": "fund-share-price-match",
+      "expandedModelStatus": "ok",
+      "v3ReplayMismatch": false,
+      "v3RegisteredForecast": 11.72,
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 11.72,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "PRICE_MISSING",
+          "NORMALIZED_EPS",
+          "REGIME_UNCERTAIN"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 12.06,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "SHORT_HISTORY",
+          "PRICE_MISSING",
+          "NORMALIZED_EPS",
+          "REGIME_UNCERTAIN",
+          "BASE_TREND_ADJUSTED"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 1014473,
+      "ticker": "VRSN",
+      "exchange": "NASDAQ",
+      "price": null,
+      "quoteProof": null,
+      "settlementStatus": "fund-share-price-match",
+      "expandedModelStatus": "ok",
+      "v3ReplayMismatch": false,
+      "v3RegisteredForecast": 68.82,
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 68.82,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "PRICE_MISSING",
+          "CASH_DIVERGENCE"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 80.73,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "SHORT_HISTORY",
+          "PRICE_MISSING",
+          "CASH_DIVERGENCE",
+          "PAYOUT_DERIVED",
+          "BASE_TREND_ADJUSTED"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 1018963,
+      "ticker": "ATI",
+      "exchange": "NYSE",
+      "price": 33.25,
+      "quoteProof": "original-security-quote-audit",
+      "settlementStatus": "fund-share-price-match",
+      "expandedModelStatus": "ok",
+      "v3ReplayMismatch": false,
+      "v3RegisteredForecast": 14.22,
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 14.22,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "PRICE_MISSING",
+          "NORMALIZED_EPS"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 14.22,
+        "comparability": "scenario",
+        "pointEstimateAllowed": false,
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "PRICE_MISSING",
+          "NORMALIZED_EPS",
+          "CASH_UNAVAILABLE"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 1021860,
+      "ticker": "NOV",
+      "exchange": "NYSE",
+      "price": 54.44,
+      "quoteProof": "original-security-quote-audit",
+      "settlementStatus": "fund-share-price-match",
+      "expandedModelStatus": "ok",
+      "v3ReplayMismatch": false,
+      "v3RegisteredForecast": 104.51,
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 104.51,
+        "reasons": [],
+        "warnings": [
+          "PRICE_MISSING"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 86.45,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "PRICE_MISSING",
+          "PAYOUT_DERIVED",
+          "BASE_TREND_ADJUSTED"
+        ],
+        "reasons": [],
+        "signal": true
+      }
+    },
+    {
+      "cik": 1038357,
+      "ticker": "PXD",
+      "exchange": "NYSE",
+      "price": 159.5,
+      "quoteProof": "fund-and-ownership-identity-plus-two-market-closes",
+      "settlementStatus": "fund-share-price-match",
+      "expandedModelStatus": "ok",
+      "v3ReplayMismatch": false,
+      "v3RegisteredForecast": 43,
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 43,
+        "reasons": [],
+        "warnings": [
+          "PRICE_MISSING",
+          "NORMALIZED_EPS"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 47,
+        "comparability": "scenario",
+        "pointEstimateAllowed": false,
+        "warnings": [
+          "PRICE_MISSING",
+          "NORMALIZED_EPS",
+          "ROUTE_UNVERIFIED",
+          "BASE_TREND_ADJUSTED",
+          "EXCESS_ROE_EXTENDED"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 1039684,
+      "ticker": "OKE",
+      "exchange": "NYSE",
+      "price": 45.23,
+      "quoteProof": "fund-and-ownership-identity-plus-two-market-closes",
+      "settlementStatus": "fund-share-price-match",
+      "expandedModelStatus": "ok",
+      "v3ReplayMismatch": false,
+      "v3RegisteredForecast": 22.77,
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 22.77,
+        "reasons": [],
+        "warnings": [
+          "PRICE_MISSING"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 21.13,
+        "comparability": "scenario",
+        "pointEstimateAllowed": false,
+        "warnings": [
+          "PRICE_MISSING",
+          "CASH_UNAVAILABLE",
+          "PAYOUT_DERIVED"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 1043604,
+      "ticker": "JNPR",
+      "exchange": "NYSE",
+      "price": 23.88,
+      "quoteProof": "fund-and-ownership-identity-plus-two-market-closes",
+      "settlementStatus": "fund-share-price-match",
+      "expandedModelStatus": "refused",
+      "v3ReplayMismatch": false,
+      "v3RegisteredForecast": null,
+      "status": "refused",
+      "v3": {
+        "status": "refused",
+        "value": null,
+        "reasons": [
+          "CASH_UNRECONCILED"
+        ],
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "PRICE_MISSING",
+          "NORMALIZED_EPS"
+        ]
+      },
+      "v4": {
+        "status": "refused",
+        "value": null,
+        "comparability": null,
+        "pointEstimateAllowed": false,
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "PRICE_MISSING",
+          "NORMALIZED_EPS"
+        ],
+        "reasons": [
+          "CASH_UNRECONCILED"
+        ],
+        "signal": false
+      }
+    },
+    {
+      "cik": 1070412,
+      "ticker": "CNX",
+      "exchange": "NYSE",
+      "price": 31.78,
+      "quoteProof": "fund-and-ownership-identity-plus-two-market-closes",
+      "settlementStatus": "fund-share-price-match",
+      "expandedModelStatus": "ok",
+      "v3ReplayMismatch": false,
+      "v3RegisteredForecast": 26.57,
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 26.57,
+        "reasons": [],
+        "warnings": [
+          "PRICE_MISSING",
+          "NORMALIZED_EPS",
+          "REGIME_UNCERTAIN"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 15.3,
+        "comparability": "scenario",
+        "pointEstimateAllowed": false,
+        "warnings": [
+          "PRICE_MISSING",
+          "NORMALIZED_EPS",
+          "REGIME_UNCERTAIN",
+          "CASH_UNAVAILABLE",
+          "BASE_TREND_ADJUSTED"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 1087423,
+      "ticker": "RHT",
+      "exchange": "NYSE",
+      "price": 68.5,
+      "quoteProof": "fund-and-ownership-identity-plus-two-market-closes",
+      "settlementStatus": "fund-share-price-match",
+      "expandedModelStatus": "ok",
+      "v3ReplayMismatch": false,
+      "v3RegisteredForecast": 22.99,
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 22.99,
+        "reasons": [],
+        "warnings": [
+          "CAPPED_GROWTH",
+          "SHORT_HISTORY",
+          "PRICE_MISSING",
+          "PERSISTENT_STEP_BASE"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 38.09,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "CAPPED_GROWTH",
+          "SHORT_HISTORY",
+          "PRICE_MISSING",
+          "CASH_DIVERGENCE",
+          "PERSISTENT_STEP_BASE",
+          "PAYOUT_DERIVED",
+          "BASE_TREND_ADJUSTED"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 1090012,
+      "ticker": "DVN",
+      "exchange": "NYSE",
+      "price": 61.25,
+      "quoteProof": "fund-and-ownership-identity-plus-two-market-closes",
+      "settlementStatus": "fund-share-price-match",
+      "expandedModelStatus": "ok",
+      "v3ReplayMismatch": false,
+      "v3RegisteredForecast": 49.38,
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 49.38,
+        "reasons": [],
+        "warnings": [
+          "PRICE_MISSING",
+          "REGIME_UNCERTAIN"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 45.34,
+        "comparability": "scenario",
+        "pointEstimateAllowed": false,
+        "warnings": [
+          "PRICE_MISSING",
+          "REGIME_UNCERTAIN",
+          "CASH_UNAVAILABLE",
+          "BASE_TREND_ADJUSTED"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 1101215,
+      "ticker": "ADS",
+      "exchange": "NYSE",
+      "price": null,
+      "quoteProof": null,
+      "settlementStatus": "fund-share-price-match",
+      "expandedModelStatus": "ok",
+      "v3ReplayMismatch": false,
+      "v3RegisteredForecast": 203.79,
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 203.79,
+        "reasons": [],
+        "warnings": [
+          "CAPPED_GROWTH",
+          "SHORT_HISTORY",
+          "PRICE_MISSING",
+          "PERSISTENT_STEP_BASE"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 360.7,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "CAPPED_GROWTH",
+          "SHORT_HISTORY",
+          "PRICE_MISSING",
+          "PERSISTENT_STEP_BASE",
+          "PAYOUT_DERIVED",
+          "BASE_TREND_ADJUSTED"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 1108524,
+      "ticker": "CRM",
+      "exchange": "NYSE",
+      "price": 66.95,
+      "quoteProof": "original-security-quote-audit",
+      "settlementStatus": "fund-share-price-match",
+      "expandedModelStatus": "refused",
+      "v3ReplayMismatch": false,
+      "v3RegisteredForecast": null,
+      "status": "refused",
+      "v3": {
+        "status": "refused",
+        "value": null,
+        "reasons": [
+          "NO_EPS",
+          "NO_GROWTH"
+        ],
+        "warnings": [
+          "PRICE_MISSING",
+          "STALE_DATA",
+          "CASH_PERIOD_LAG"
+        ]
+      },
+      "v4": {
+        "status": "refused",
+        "value": null,
+        "comparability": null,
+        "pointEstimateAllowed": false,
+        "warnings": [
+          "PRICE_MISSING",
+          "STALE_DATA",
+          "CASH_PERIOD_LAG"
+        ],
+        "reasons": [
+          "NO_EPS",
+          "NO_GROWTH"
+        ],
+        "signal": false
+      }
+    },
+    {
+      "cik": 1108827,
+      "ticker": "QEP",
+      "exchange": "NYSE",
+      "price": null,
+      "quoteProof": null,
+      "settlementStatus": "fund-share-price-match",
+      "expandedModelStatus": "ok",
+      "v3ReplayMismatch": false,
+      "v3RegisteredForecast": 46.95,
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 46.95,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "GROWTH_ABOVE_RETENTION",
+          "PRICE_MISSING",
+          "NORMALIZED_EPS"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 4.43,
+        "comparability": "scenario",
+        "pointEstimateAllowed": false,
+        "warnings": [
+          "SHORT_HISTORY",
+          "GROWTH_ABOVE_RETENTION",
+          "PRICE_MISSING",
+          "NORMALIZED_EPS",
+          "CASH_UNAVAILABLE",
+          "ROUTE_UNVERIFIED",
+          "PAYOUT_DERIVED",
+          "BASE_TREND_ADJUSTED"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 1110783,
+      "ticker": "MON",
+      "exchange": "NYSE",
+      "price": 120.2,
+      "quoteProof": "fund-and-ownership-identity-plus-two-market-closes",
+      "settlementStatus": "fund-share-price-match",
+      "expandedModelStatus": "ok",
+      "v3ReplayMismatch": false,
+      "v3RegisteredForecast": 92.65,
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 92.65,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "PRICE_MISSING",
+          "PERSISTENT_STEP_BASE"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 82.42,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "SHORT_HISTORY",
+          "PRICE_MISSING",
+          "PERSISTENT_STEP_BASE",
+          "PAYOUT_DERIVED",
+          "BASE_TREND_ADJUSTED"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 1135152,
+      "ticker": "FTI",
+      "exchange": "NYSE",
+      "price": 39.62,
+      "quoteProof": "fund-and-ownership-identity-plus-two-market-closes",
+      "settlementStatus": "fund-share-price-match",
+      "expandedModelStatus": "ok",
+      "v3ReplayMismatch": false,
+      "v3RegisteredForecast": 66.29,
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 66.29,
+        "reasons": [],
+        "warnings": [
+          "PRICE_MISSING",
+          "PERSISTENT_STEP_BASE"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 49.8,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "PRICE_MISSING",
+          "PERSISTENT_STEP_BASE",
+          "PAYOUT_DERIVED",
+          "BASE_TREND_ADJUSTED"
+        ],
+        "reasons": [],
+        "signal": true
+      }
+    },
+    {
+      "cik": 1136893,
+      "ticker": "FIS",
+      "exchange": "NYSE",
+      "price": 67.61,
+      "quoteProof": "fund-and-ownership-identity-plus-two-market-closes",
+      "settlementStatus": "fund-share-price-match",
+      "expandedModelStatus": "ok",
+      "v3ReplayMismatch": true,
+      "v3RegisteredForecast": 63.19,
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 36.47,
+        "reasons": [],
+        "warnings": [
+          "PRICE_MISSING",
+          "CASH_MIDPOINT",
+          "REGIME_UNCERTAIN"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 27.71,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "PRICE_MISSING",
+          "CASH_MIDPOINT",
+          "REGIME_UNCERTAIN",
+          "BASE_TREND_ADJUSTED"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 1137789,
+      "ticker": "STX",
+      "exchange": "NASDAQ",
+      "price": 58.82,
+      "quoteProof": "fund-and-ownership-identity-plus-two-market-closes",
+      "settlementStatus": "fund-share-price-match",
+      "expandedModelStatus": "ok",
+      "v3ReplayMismatch": false,
+      "v3RegisteredForecast": 96.73,
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 96.73,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "PRICE_MISSING",
+          "CASH_DIVERGENCE",
+          "NORMALIZED_EPS",
+          "CASH_PERIOD_LAG"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 117.63,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "SHORT_HISTORY",
+          "PRICE_MISSING",
+          "CASH_DIVERGENCE",
+          "NORMALIZED_EPS",
+          "CASH_PERIOD_LAG",
+          "PAYOUT_DERIVED",
+          "BASE_TREND_ADJUSTED"
+        ],
+        "reasons": [],
+        "signal": true
+      }
+    },
+    {
+      "cik": 1159297,
+      "ticker": "MWV",
+      "exchange": "NYSE",
+      "price": 51.87,
+      "quoteProof": "fund-and-ownership-identity-plus-two-market-closes",
+      "settlementStatus": "fund-share-price-match",
+      "expandedModelStatus": "ok",
+      "v3ReplayMismatch": false,
+      "v3RegisteredForecast": 37.31,
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 37.31,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "PRICE_MISSING",
+          "NORMALIZED_EPS"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 33.41,
+        "comparability": "scenario",
+        "pointEstimateAllowed": false,
+        "warnings": [
+          "SHORT_HISTORY",
+          "PRICE_MISSING",
+          "NORMALIZED_EPS",
+          "CASH_UNAVAILABLE",
+          "PAYOUT_DERIVED",
+          "BASE_TREND_ADJUSTED"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 1163165,
+      "ticker": "COP",
+      "exchange": "NYSE",
+      "price": 64.78,
+      "quoteProof": "fund-and-ownership-identity-plus-two-market-closes",
+      "settlementStatus": "fund-share-price-match",
+      "expandedModelStatus": "ok",
+      "v3ReplayMismatch": false,
+      "v3RegisteredForecast": 100.4,
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 100.4,
+        "reasons": [],
+        "warnings": [
+          "PRICE_MISSING",
+          "REGIME_UNCERTAIN"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 68.53,
+        "comparability": "scenario",
+        "pointEstimateAllowed": false,
+        "warnings": [
+          "PRICE_MISSING",
+          "REGIME_UNCERTAIN",
+          "CASH_UNAVAILABLE"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 1163739,
+      "ticker": "NBR",
+      "exchange": "NYSE",
+      "price": 12.61,
+      "quoteProof": "original-security-quote-audit",
+      "settlementStatus": "fund-share-price-match",
+      "expandedModelStatus": "ok",
+      "v3ReplayMismatch": false,
+      "v3RegisteredForecast": 6.89,
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 6.89,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "PRICE_MISSING",
+          "NORMALIZED_EPS"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 3.77,
+        "comparability": "scenario",
+        "pointEstimateAllowed": false,
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "PRICE_MISSING",
+          "CASH_DIVERGENCE",
+          "NORMALIZED_EPS",
+          "MODEL_DISAGREEMENT"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 1164727,
+      "ticker": "NEM",
+      "exchange": "NYSE",
+      "price": null,
+      "quoteProof": null,
+      "settlementStatus": "fund-share-price-match",
+      "expandedModelStatus": "ok",
+      "v3ReplayMismatch": false,
+      "v3RegisteredForecast": 1.54,
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 1.54,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "PRICE_MISSING",
+          "NORMALIZED_EPS",
+          "REGIME_UNCERTAIN"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 7.05,
+        "comparability": "scenario",
+        "pointEstimateAllowed": false,
+        "warnings": [
+          "SHORT_HISTORY",
+          "PRICE_MISSING",
+          "NORMALIZED_EPS",
+          "REGIME_UNCERTAIN",
+          "CASH_UNAVAILABLE",
+          "BASE_TREND_ADJUSTED"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 1168054,
+      "ticker": "XEC",
+      "exchange": "NYSE",
+      "price": 110.69,
+      "quoteProof": "fund-and-ownership-identity-plus-two-market-closes",
+      "settlementStatus": "fund-share-price-match",
+      "expandedModelStatus": "ok",
+      "v3ReplayMismatch": false,
+      "v3RegisteredForecast": 83.99,
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 83.99,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "PRICE_MISSING",
+          "OWNER_BASE_GAP",
+          "REGIME_UNCERTAIN"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 56.03,
+        "comparability": "scenario",
+        "pointEstimateAllowed": false,
+        "warnings": [
+          "SHORT_HISTORY",
+          "PRICE_MISSING",
+          "OWNER_BASE_GAP",
+          "REGIME_UNCERTAIN",
+          "CASH_UNAVAILABLE",
+          "BASE_TREND_ADJUSTED"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 1282266,
+      "ticker": "WIN",
+      "exchange": "NASDAQ",
+      "price": 7.77,
+      "quoteProof": "fund-and-ownership-identity-plus-two-market-closes",
+      "settlementStatus": "fund-share-price-match",
+      "expandedModelStatus": "refused",
+      "v3ReplayMismatch": false,
+      "v3RegisteredForecast": null,
+      "status": "refused",
+      "v3": {
+        "status": "refused",
+        "value": null,
+        "reasons": [
+          "CASH_UNRECONCILED"
+        ],
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "PRICE_MISSING",
+          "NORMALIZED_EPS"
+        ]
+      },
+      "v4": {
+        "status": "refused",
+        "value": null,
+        "comparability": null,
+        "pointEstimateAllowed": false,
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "PRICE_MISSING",
+          "NORMALIZED_EPS"
+        ],
+        "reasons": [
+          "CASH_UNRECONCILED"
+        ],
+        "signal": false
+      }
+    },
+    {
+      "cik": 1288776,
+      "ticker": "GOOG",
+      "exchange": null,
+      "price": null,
+      "quoteProof": null,
+      "settlementStatus": "fund-price-mismatch",
+      "expandedModelStatus": "related-to-prior-issuer",
+      "status": "refused",
+      "v3": {
+        "status": "refused",
+        "value": null,
+        "reasons": [
+          "V4_RESEARCH_INPUT_MISSING"
+        ],
+        "warnings": [
+          "EDGAR: no fundamentals for GOOG"
+        ]
+      },
+      "v4": {
+        "status": "input-missing",
+        "value": null,
+        "comparability": null,
+        "pointEstimateAllowed": false,
+        "warnings": [],
+        "reasons": [
+          "V4_RESEARCH_INPUT_MISSING"
+        ],
+        "signal": false
+      }
+    },
+    {
+      "cik": 1324404,
+      "ticker": "CF",
+      "exchange": "NYSE",
+      "price": 311.23,
+      "quoteProof": "original-security-quote-audit",
+      "settlementStatus": "single-symbol-unavailable",
+      "expandedModelStatus": "ok",
+      "v3ReplayMismatch": false,
+      "v3RegisteredForecast": 668.76,
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 668.76,
+        "reasons": [],
+        "warnings": [
+          "CAPPED_GROWTH",
+          "PRICE_MISSING"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 408.89,
+        "comparability": "scenario",
+        "pointEstimateAllowed": false,
+        "warnings": [
+          "CAPPED_GROWTH",
+          "PRICE_MISSING",
+          "CASH_DIVERGENCE",
+          "PAYOUT_DERIVED",
+          "BASE_TREND_ADJUSTED"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 1326801,
+      "ticker": "FB",
+      "exchange": null,
+      "price": null,
+      "quoteProof": null,
+      "settlementStatus": "fund-share-price-match",
+      "expandedModelStatus": "historical-listing-or-share-class-pending",
+      "status": "refused",
+      "v3": {
+        "status": "refused",
+        "value": null,
+        "reasons": [
+          "V4_RESEARCH_INPUT_MISSING"
+        ],
+        "warnings": [
+          "EDGAR: no fundamentals for FB"
+        ]
+      },
+      "v4": {
+        "status": "input-missing",
+        "value": null,
+        "comparability": null,
+        "pointEstimateAllowed": false,
+        "warnings": [],
+        "reasons": [
+          "V4_RESEARCH_INPUT_MISSING"
+        ],
+        "signal": false
+      }
+    },
+    {
+      "cik": 1341439,
+      "ticker": "ORCL",
+      "exchange": "NYSE",
+      "price": 43.38,
+      "quoteProof": "fund-and-ownership-identity-plus-two-market-closes",
+      "settlementStatus": "fund-share-price-match",
+      "expandedModelStatus": "ok",
+      "v3ReplayMismatch": false,
+      "v3RegisteredForecast": 61.64,
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 61.64,
+        "reasons": [],
+        "warnings": [
+          "CAPPED_GROWTH",
+          "SHORT_HISTORY",
+          "PRICE_MISSING",
+          "PERSISTENT_STEP_BASE"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 69.18,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "CAPPED_GROWTH",
+          "SHORT_HISTORY",
+          "PRICE_MISSING",
+          "PERSISTENT_STEP_BASE",
+          "PAYOUT_DERIVED",
+          "BASE_TREND_ADJUSTED"
+        ],
+        "reasons": [],
+        "signal": true
+      }
+    },
+    {
+      "cik": 1373835,
+      "ticker": "SE",
+      "exchange": "NYSE",
+      "price": 35.32,
+      "quoteProof": "fund-and-ownership-identity-plus-two-market-closes",
+      "settlementStatus": "fund-share-price-match",
+      "expandedModelStatus": "ok",
+      "v3ReplayMismatch": false,
+      "v3RegisteredForecast": 24.14,
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 24.14,
+        "reasons": [],
+        "warnings": [
+          "PRICE_MISSING"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 8.91,
+        "comparability": "scenario",
+        "pointEstimateAllowed": false,
+        "warnings": [
+          "PRICE_MISSING",
+          "CASH_DIVERGENCE",
+          "MODEL_DISAGREEMENT",
+          "PAYOUT_DERIVED"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 1385157,
+      "ticker": "TEL",
+      "exchange": "NYSE",
+      "price": 73.04,
+      "quoteProof": "fund-and-ownership-identity-plus-two-market-closes",
+      "settlementStatus": "fund-share-price-match",
+      "expandedModelStatus": "ok",
+      "v3ReplayMismatch": false,
+      "v3RegisteredForecast": 97.03,
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 97.03,
+        "reasons": [],
+        "warnings": [
+          "CAPPED_GROWTH",
+          "SHORT_HISTORY",
+          "PRICE_MISSING",
+          "PERSISTENT_STEP_BASE"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 84.41,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "CAPPED_GROWTH",
+          "SHORT_HISTORY",
+          "PRICE_MISSING",
+          "PERSISTENT_STEP_BASE",
+          "PAYOUT_DERIVED",
+          "BASE_TREND_ADJUSTED"
+        ],
+        "reasons": [],
+        "signal": true
+      }
+    },
+    {
+      "cik": 1396009,
+      "ticker": "VMC",
+      "exchange": "NYSE",
+      "price": 84.77,
+      "quoteProof": "fund-and-ownership-identity-plus-two-market-closes",
+      "settlementStatus": "fund-share-price-match",
+      "expandedModelStatus": "ok",
+      "v3ReplayMismatch": false,
+      "v3RegisteredForecast": 11.21,
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 11.21,
+        "reasons": [],
+        "warnings": [
+          "PRICE_MISSING",
+          "NORMALIZED_EPS",
+          "REGIME_UNCERTAIN",
+          "PERSISTENT_STEP_BASE"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 6.01,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "PRICE_MISSING",
+          "NORMALIZED_EPS",
+          "REGIME_UNCERTAIN",
+          "PERSISTENT_STEP_BASE",
+          "BASE_TREND_ADJUSTED"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 1441634,
+      "ticker": "AVGO",
+      "exchange": "NASDAQ",
+      "price": null,
+      "quoteProof": null,
+      "settlementStatus": "fund-share-price-match",
+      "expandedModelStatus": "ok",
+      "v3ReplayMismatch": false,
+      "v3RegisteredForecast": 25.91,
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 25.91,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "PRICE_MISSING",
+          "STALE_DATA",
+          "NORMALIZED_EPS",
+          "REGIME_UNCERTAIN"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 18.21,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "SHORT_HISTORY",
+          "PRICE_MISSING",
+          "STALE_DATA",
+          "NORMALIZED_EPS",
+          "REGIME_UNCERTAIN",
+          "BASE_TREND_ADJUSTED"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 1451505,
+      "ticker": "RIG",
+      "exchange": "NYSE",
+      "price": 16.51,
+      "quoteProof": "original-security-quote-audit",
+      "settlementStatus": "fund-share-price-match",
+      "expandedModelStatus": "refused",
+      "v3ReplayMismatch": false,
+      "v3RegisteredForecast": null,
+      "status": "refused",
+      "v3": {
+        "status": "refused",
+        "value": null,
+        "reasons": [
+          "NO_EPS",
+          "NO_GROWTH"
+        ],
+        "warnings": [
+          "PRICE_MISSING"
+        ]
+      },
+      "v4": {
+        "status": "refused",
+        "value": null,
+        "comparability": null,
+        "pointEstimateAllowed": false,
+        "warnings": [
+          "PRICE_MISSING"
+        ],
+        "reasons": [
+          "NO_EPS",
+          "NO_GROWTH"
+        ],
+        "signal": false
+      }
+    },
+    {
+      "cik": 1458891,
+      "ticker": "NE",
+      "exchange": null,
+      "price": null,
+      "quoteProof": null,
+      "settlementStatus": "fund-share-price-match",
+      "expandedModelStatus": "historical-listing-or-share-class-pending",
+      "status": "refused",
+      "v3": {
+        "status": "refused",
+        "value": null,
+        "reasons": [
+          "V4_RESEARCH_INPUT_MISSING"
+        ],
+        "warnings": [
+          "EDGAR: no fundamentals for NE"
+        ]
+      },
+      "v4": {
+        "status": "input-missing",
+        "value": null,
+        "comparability": null,
+        "pointEstimateAllowed": false,
+        "warnings": [],
+        "reasons": [
+          "V4_RESEARCH_INPUT_MISSING"
+        ],
+        "signal": false
+      }
+    },
+    {
+      "cik": 1489393,
+      "ticker": "LYB",
+      "exchange": "NYSE",
+      "price": 86.49,
+      "quoteProof": "fund-and-ownership-identity-plus-two-market-closes",
+      "settlementStatus": "fund-share-price-match",
+      "expandedModelStatus": "ok",
+      "v3ReplayMismatch": false,
+      "v3RegisteredForecast": 96.39,
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 96.39,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "PRICE_MISSING"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 95.41,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "PRICE_MISSING"
+        ],
+        "reasons": [],
+        "signal": true
+      }
+    },
+    {
+      "cik": 1506307,
+      "ticker": "KMI",
+      "exchange": "NYSE",
+      "price": null,
+      "quoteProof": null,
+      "settlementStatus": "fund-share-price-match",
+      "expandedModelStatus": "historical-listing-or-share-class-pending",
+      "v3ReplayMismatch": false,
+      "v3RegisteredForecast": null,
+      "status": "refused",
+      "v3": {
+        "status": "refused",
+        "value": null,
+        "reasons": [
+          "NO_EPS",
+          "NO_GROWTH"
+        ],
+        "warnings": [
+          "PRICE_MISSING",
+          "EARNINGS_DATE_UNKNOWN"
+        ]
+      },
+      "v4": {
+        "status": "refused",
+        "value": null,
+        "comparability": null,
+        "pointEstimateAllowed": false,
+        "warnings": [
+          "PRICE_MISSING",
+          "EARNINGS_DATE_UNKNOWN"
+        ],
+        "reasons": [
+          "NO_EPS",
+          "NO_GROWTH"
+        ],
+        "signal": false
+      }
+    }
+  ]
+}
