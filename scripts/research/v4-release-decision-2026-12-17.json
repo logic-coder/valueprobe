@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 1,
+  "role": "v4-release-decision",
+  "decidedAt": "2026-12-17T05:47:43.345Z",
+  "decision": "no-go-public-replacement",
+  "productionBaseline": "v3",
+  "candidateMode": "shadow",
+  "decisionAuthority": "engineering-owner-decision; not an independent review or GO approval",
+  "candidate": {
+    "model": "symmetricBlend",
+    "policyVersion": "v4-shadow-12",
+    "policySha256": "d4373998216b7f5f90b5c41732f0721cfe3b6385a6d537db6b3e895ce04dc152"
+  },
+  "protocol": {
+    "version": "v4",
+    "hash": "d8f9ebd3613b3588cf632433c4f37a11c07b96e2f7d95048da4ea5adf4261c7c"
+  },
+  "evidence": {
+    "official2015": {
+      "passed": false,
+      "failedGates": [
+        "maximumUnresolvedShare",
+        "maximumRefusalRate",
+        "maximumSubgroupOverturnRegression",
+        "comparisonCoverageNonInferiority"
+      ],
+      "v4Signals": 18,
+      "v4Resolved": 8,
+      "v4Comparison": 64,
+      "v4PrimaryRate": 0.625
+    },
+    "repaired2015": {
+      "passed": false,
+      "failedGates": [
+        "maximumRefusalRate",
+        "pairedNull",
+        "maximumSubgroupOverturnRegression",
+        "comparisonCoverageNonInferiority"
+      ],
+      "v4Signals": 22,
+      "v4Resolved": 18,
+      "v4Comparison": 85,
+      "v4PrimaryRate": 0.5
+    },
+    "finalHoldout2016": {
+      "passed": true,
+      "sized": 36,
+      "caveat": "previously used; not a new independent confirmation"
+    },
+    "newSample2015": {
+      "sample": "select-sector-2015-03-03-v4-shadow-12",
+      "roster": 143,
+      "entryRows": 93,
+      "v4Signals": 13,
+      "previewResolved": 10,
+      "previewClassification": {
+        "supported": 0,
+        "overturned": 9,
+        "continuation-dependent": 1,
+        "insufficient-evidence": 3
+      },
+      "formalScore": false,
+      "caveat": "previewed before sealing; treat as development"
+    },
+    "independentReview": {
+      "independentApproval": false,
+      "reportStatus": "blocked"
+    }
+  },
+  "frozenArtifacts": {
+    "freeze": {
+      "file": "scripts/research/v4-diagnostic-sample-freeze.json",
+      "sha256": "1b78fca10bba5b19389a6c9e6b2e6015120411c64c29ada0d89ac6be8cb34393"
+    },
+    "panel": {
+      "file": "scripts/research/v4-release-outcome-panel-2015.json",
+      "sha256": "8fd7e21d436ef86e12a9d6d9b88ba425aea2a8a68c7b61fcbe82b21cbbd672b6"
+    },
+    "score": {
+      "file": "public/research/v4-release-sample-outcome-score.json",
+      "sha256": "1e1a87a3b6673375d75233fac7ceb23f53d37a960d0ffe8f9e9cbb36e5e7009b"
+    },
+    "validationReport": {
+      "file": "public/research/v4-research-validation.json",
+      "sha256": "636c865def284c96e67a00b6b5ccd8a11a88e56c417f2e473023930f40f268dc"
+    },
+    "repairedScore": {
+      "file": "public/research/v4-release-sample-outcome-score-repaired.json",
+      "sha256": "182f2941ef113c099a3b873268d6e29a422235b3d2bef619a4c28e5a6eb94806"
+    },
+    "newSamplePreregistration": {
+      "file": "scripts/research/v4-release-new-sample-preregistration.json",
+      "sha256": "921c38335b1396b51b87498df8e226c41bc63f0e0bbeebe3e77775151fdc8aa2"
+    },
+    "newSampleEntryReplay": {
+      "file": "scripts/research/v4-evidence/select-sector-v4-entry-replay-2015.json",
+      "sha256": "75c651e00591f96fa69c7d34b89105f4d2f6a0300c59d06481a5dcbe51a0d964"
+    },
+    "newSampleOutcomePreview": {
+      "file": "scripts/research/v4-evidence/select-sector-v4-outcome-preview-2015.json",
+      "sha256": "94631ee79553b62697e8d84a4a533d83f6dd7d8004ee4e357b2575c7edb72a56"
+    }
+  },
+  "freeze": {
+    "status": "frozen-for-diagnostic-use",
+    "rule": "No further threshold, membership, label or evidence-rule changes on the 2015 diagnostic sample without a recorded protocol amendment.",
+    "repairRulesAreDiagnostic": true,
+    "confirmatorySampleStatus": "needs a fresh pre-registered V4 arm before scoring",
+    "candidateNextSample": "2013 MidCap 400 (decisionAt 2013-01-30) contingent on pre-registration before V4 scoring and adequate power"
+  },
+  "nextDecisiveStep": "Pre-register one fresh independent sample for the V4 candidate, score V3/V4 paired outcomes once, and require an independent non-implementer review before reconsidering GO.",
+  "prohibitions": [
+    "do not lower thresholds",
+    "do not relabel scenario as comparable or unresolved as resolved",
+    "do not replace independent review with owner self-review",
+    "do not treat previewed 2015 or select-sector samples as independent confirmation"
+  ]
+}

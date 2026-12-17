@@ -360,6 +360,7 @@ GO 门禁还会核对独立复核证据的 `policyHash`、`protocolHash` 和 `ar
 - 已为 RRC 由 SEC companyfacts 取得 2019–2025 年 `PaymentsToAcquireOilAndGasPropertyAndEquipment`（10-K），存入 `select-sector-outcome-capex-repairs-2015.json`；受影响的旧 RRC 表 capex 缺失为 2019–2025 年。
 - 已实现 V4 专用结果预演（`npm run research:v4:new-sample-outcome-preview`，输出 `select-sector-v4-outcome-preview-2015.json`）：13 个 V4 正信号中 10 个可由现有 outcome builder 解析为 resolved（9 overturned、1 continuation-dependent），3 个仍未决（XRX、TSS、FTI）；按当前 13 个信号计 unresolvedShare 0.2308（≤0.25）、resolved 10（≥7），覆盖门槛达标。
 - 该预演仍不是封存的 V4 分数：entry shares 暂取入场前最新的 dei cover，attribution 暂假定 resolved（share split / 股份变化复核尚未完成），cashScope 复核尚未完成，折现率暂取 H.15 的 2% 对应 10%。尤其 10 个 resolved 中 0 supported、9 overturned、1 continuation-dependent，经济优势/配对区间仍可能在正式评分中失败；需补齐 V3 baseline 的对应结果后按新样本门禁一次性评分。
+- **2026-12-17 发布决策**：公共替换 **NO-GO**，V3 继续生产，V4 保持 shadow/research candidate。由于已经查看该 select-sector 样本的 V4 结果预演，它不再充当最终独立确认样本；后续需为 V4 另行预注册新的独立样本，并先完成 V3/V4 paired 结果对比。决策记录见 `docs/V4_RELEASE_DECISION_2026-12-17.md` 与 `scripts/research/v4-release-decision-2026-12-17.json`。
 
 ### 6.4 验收流程
 
@@ -418,3 +419,11 @@ GO 门禁还会核对独立复核证据的 `policyHash`、`protocolHash` 和 `ar
 5. 非实现者独立复核完成，`independentApproval=true`
 
 门禁是验证手段，可信估值才是目标。
+
+## 十、发布决策（2026-12-17）
+
+- **决策**：公众完整替换保持 NO-GO；生产基线为 V3，V4（`v4-shadow-12`，`symmetricBlend`）保持 shadow/research candidate。
+- **依据**：2015 官方发布样本 4 项门禁失败；2015 证据修复版仍有 refusal、pairedNull、subgroup、comparison 四项失败；新 select-sector 预演的 10 个可判定正信号为 9 overturned、1 continuation-dependent、0 supported；2016 final holdout 通过但已用过且仅 36 家；`independentApproval=false`。
+- **冻结**：不再在 2015 诊断样本上改阈值、成员或结果标签；当前证据修复口径只作为诊断/开发口径，进入确认协议前需重新预注册。
+- **唯一决定性实验**：新的独立预注册样本上的一次性 V3/V4 paired 结果与门禁评估；候选为 2013 MidCap 400，但必须先建立并冻结 V4 arm 后再读取其结果。
+- **下一次重新考虑 GO 的条件**：新样本通过预注册门禁，且非实现者完成独立复核并签署；如果候选仍不如 V3，保留 V3 生产并推进模型改进。
