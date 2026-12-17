@@ -84,6 +84,11 @@ const verified = {
   // so the snapshot has no EPS and stays unpublished; book and revenue are per
   // ordinary share (equity / ~1.08 billion shares) and still need the mapping.
   'NYSE:TS': { ordinarySharesPerAdr: 2 },
+  // NYSE:SE 20-F: 1 ADS = 1 Class A ordinary share. The company is incorporated
+  // in Singapore and files 20-F. SEC Company Facts reports USD EPS per ordinary
+  // share, matching the ADS 1:1 ratio — no scaling needed but the ratio must be
+  // explicit so the foreign-filer gate does not reject it.
+  'NYSE:SE': { ordinarySharesPerAdr: 1 },
 }
 
 // Ordinary shares quoted in the same class as the SEC per-share facts. The
@@ -95,6 +100,40 @@ const shareBasisVerified = new Set([
   'NASDAQ:DPZ', 'NYSE:PAYC', 'NYSE:NOW', 'NYSE:SNOW', 'NYSE:NET', 'NASDAQ:CRWD',
   'NASDAQ:PANW', 'NASDAQ:ZS', 'NASDAQ:MDB', 'NASDAQ:TEAM',
 ])
+
+// Known foreign filers — companies incorporated outside the US that file 20-F
+// or 40-F with the SEC. Every foreign filer must have a verified ADS ratio in
+// the table above; if missing, the snapshot gate marks unit_unreconciled=true.
+// This prevents a foreign filer from publishing on a 1:1 assumption just because
+// its per-share currency happens to be USD.
+export const foreignFilers = new Set([
+  'NYSE:TSM',    // Taiwan
+  'NASDAQ:PDD',  // China
+  'NYSE:BEKE',   // China
+  'NYSE:UMC',    // Taiwan
+  'NYSE:PBR',    // Brazil
+  'NYSE:AMX',    // Mexico
+  'NYSE:CHT',    // Taiwan
+  'NYSE:CX',     // Mexico
+  'NASDAQ:BZ',   // Brazil
+  'NYSE:VIPS',   // China
+  'NYSE:TS',     // Canada (foreign filer)
+  'NYSE:SE',     // Singapore
+  'NASDAQ:GRAB', // Singapore
+  'NASDAQ:TCOM', // China
+  'NYSE:BCH',    // Chile
+  'NYSE:IX',     // Japan
+  'NYSE:PKX',    // South Korea
+  'NYSE:SBS',    // Brazil
+  'NYSE:WF',     // South Korea (Woori)
+  'NYSE:EQNR',   // Norway
+  'NYSE:TEVA',   // Israel
+])
+
+// Check if a symbol is a foreign filer requiring a verified ADS ratio.
+export function isForeignFiler (symbol) {
+  return foreignFilers.has(symbol)
+}
 
 export const verifiedQuoteFactor = (symbol) => {
   const ratio = verified[symbol]?.ordinarySharesPerAdr

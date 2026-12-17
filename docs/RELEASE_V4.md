@@ -107,7 +107,7 @@ v4 沿用 v3 的冻结对照，对非金融路径先按留存率扣减，再与�
 | 项 | 值 |
 | --- | --- |
 | `POLICY_VERSION` | `v4` |
-| 政策哈希 | `aa7cde546e990d6440dfde4a297822bbc997794c40d5e135cf88a2650e4a89be` |
+| 政策哈希 | `d2ea9e6046eaae291c1823db9d0890dfa2a1367c09ea3e6d79116346d2f795ed` |
 | 工件 SHA-256 | `9024a0cd277630392a5b0e4efdac2a0b4fbcb2703a86114ecbfb606ae6e22830` |
 | 工件生成日 | 2026-12-13 |
 | 发布批次 | `cc543d78df7b766b8b8adab21c829d9ef2ee11fc5c5b674762251f89cb6d12f7` |

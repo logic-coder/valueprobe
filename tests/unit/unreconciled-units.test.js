@@ -16,7 +16,7 @@ const valueOf = (raw) => policyValue(toStock(raw), { rates: rateRows, generatedA
 
 describe('quote units are reconciled from metadata, not symbol names', () => {
   it('refuses local-currency ADR figures without an explicit conversion', () => {
-    for (const symbol of ['NASDAQ:TCOM', 'NYSE:AMX', 'NYSE:BCH', 'NYSE:IX', 'NYSE:PKX', 'NYSE:SBS', 'NYSE:WF']) {
+    for (const symbol of ['NASDAQ:TCOM', 'NYSE:AMX', 'NYSE:BCH', 'NYSE:IX', 'NYSE:PKX', 'NYSE:SBS', 'NYSE:WF', 'NASDAQ:GRAB']) {
       const raw = load(symbol)
       expect(quoteUnitReconciliation(raw), symbol).toMatchObject({ ok: false, metadataComplete: true })
       const stock = toStock(raw)

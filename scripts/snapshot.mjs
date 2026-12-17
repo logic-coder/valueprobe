@@ -16,7 +16,7 @@ import { fundamentalsFromFacts, quoteSplitFactor, scalePerShare } from '../src/d
 import { parseEastMoneyYields } from '../src/lib/riskFree.js'
 import { ARTIFACT_PATH, DATA_DIR, buildArtifacts, snapshotFiles } from './lib/policy-artifact.mjs'
 import { atomicWrite, classifyShareBasis, readOptionalJson, recoverRecord, transport, useQuote } from './lib/snapshot-transport.mjs'
-import { applyVerifiedEarnings, verifiedQuoteFactor, verifiedReportingUnits } from './lib/verified-earnings.mjs'
+import { applyVerifiedEarnings, isForeignFiler, verifiedQuoteFactor, verifiedReportingUnits } from './lib/verified-earnings.mjs'
 import { parseSymbol } from '../src/config/markets.js'
 import { recoverInstall, installSnapshots } from './lib/snapshot-install.mjs'
 import { indicativeQuoteDate, tencentKlineQuote, tencentKlineSymbol } from './lib/snapshot-quotes.mjs'
@@ -466,7 +466,10 @@ async function refresh (existing, baseline) {
                 pack.fields.eps_as_of && pack.fields.eps_as_of >= seed.checkedSince && pack.fields.eps_as_of <= seed.asOf
               if (!verified && !checkedOrdinaryShare && classifyShareBasis(shareRatio, factor) !== 'comparable') {
                 if (Number(seed.marketCap) > 0) throw new Error('share basis needs verification')
-                if (baseline.has(symbol)) note.share_basis_unverified = true
+                // Foreign filers must have a verified ADS ratio — they cannot
+                // rely on SHARE_BASIS_UNVERIFIED to publish on a 1:1 assumption.
+                if (isForeignFiler(symbol)) note.unit_unreconciled = true
+                else if (baseline.has(symbol)) note.share_basis_unverified = true
                 else note.unit_unreconciled = true
               }
               if (factor !== 1) {
