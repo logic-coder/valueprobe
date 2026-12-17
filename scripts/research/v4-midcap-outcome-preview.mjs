@@ -14,12 +14,15 @@ const sourceRoster = read('./v4-continuation-preregistration-2013-midcap.json')
 const entries = read('./v4-evidence/midcap-400-v4-entry-replay-2013.json')
 const ownership = read('./v4-evidence/midcap-400-ownership-cash-2013.json')
 const facts = read('./v4-evidence/midcap-400-companyfacts-asof-2013-restored.json.gz')
+const repairs = read('./v4-evidence/midcap-400-outcome-repairs-2013.json')
 const decisionAt = registration.data.universe.decisionAt
 assert.equal(entries.data.decisionAt, decisionAt)
 assert.equal(ownership.data.decisionAt, decisionAt)
+assert.equal(repairs.data.decisionAt, decisionAt)
 assert.equal(sourceRoster.data.universe.decisionAt, decisionAt)
 const factsByCik = new Map(facts.data.issuers.map((issuer) => [issuer.cik, issuer]))
 const ownershipByCik = new Map(ownership.data.issuers.map((issuer) => [issuer.cik, issuer]))
+const repairByKey = new Map(repairs.data.repairs.map((repair) => [`${repair.cik}:${repair.periodEnd}`, repair]))
 const entrySharesFor = (issuer) => {
   const rows = (issuer?.facts?.dei?.EntityCommonStockSharesOutstanding?.units?.shares ?? [])
     .filter((row) => row.filed < decisionAt && row.end < decisionAt)
@@ -32,11 +35,17 @@ const rows = entries.data.rows.filter((row) => row.v4?.signal === true).map((ent
   const ownershipRow = ownershipByCik.get(entry.cik)
   if (!ownershipRow) return { ticker: entry.ticker, cik: entry.cik, status: 'no-outcome-evidence', classification: 'insufficient-evidence', reasons: ['V4_RESEARCH_INPUT_MISSING'], outcomeYears: 0 }
   const entryShares = entrySharesFor(issuer)
-  const observations = ownershipRow.filings.map((filing) => ({
-    periodStart: filing.periodStart, periodEnd: filing.periodEnd, availableAt: filing.filed, source: filing.source,
-    ocf: Number(filing.cfoUSD),
-    capex: filing.capexUSD != null ? Number(filing.capexUSD) : null,
-  }))
+  const appliedRepairs = []
+  const observations = ownershipRow.filings.map((filing) => {
+    const repair = repairByKey.get(`${entry.cik}:${filing.periodEnd}`)
+    if (repair) appliedRepairs.push(filing.periodEnd)
+    return {
+      periodStart: filing.periodStart ?? repair?.periodStart ?? null, periodEnd: filing.periodEnd,
+      availableAt: filing.filed ?? repair?.filed ?? null, source: filing.source,
+      ocf: filing.cfoUSD != null ? Number(filing.cfoUSD) : repair ? repair.ocfUSD : null,
+      capex: filing.capexUSD != null ? Number(filing.capexUSD) : repair ? repair.capexUSD : null,
+    }
+  })
   const outcome = buildTenYearOutcome({
     ticker: entry.ticker, cik: entry.cik, decisionAt, entryAt: decisionAt, entryShares, status: 'eligible',
     corporateActionAttribution: { status: 'resolved' },
@@ -46,6 +55,7 @@ const rows = entries.data.rows.filter((row) => row.v4?.signal === true).map((ent
     ticker: entry.ticker, cik: entry.cik, price: entry.price, entryShares, outcomeYears: outcome.outcomeYears,
     status: outcome.status, reasons: outcome.reasons, classification,
     ownershipFilings: ownershipRow.filings.length, continuousSourceHorizons: ownershipRow.continuousSourceHorizons,
+    appliedRepairs,
   }
 })
 const positiveSignals = rows.length
@@ -61,12 +71,13 @@ const report = {
   status: 'preview-not-a-sealed-score',
   decisionAt,
   candidate: registration.data.candidate,
-  sourceSha256: { registration: registration.sha256, entryReplay: entries.sha256, ownershipCash: ownership.sha256, entryFacts: facts.sha256, sourceRosterRegistration: sourceRoster.sha256 },
+  sourceSha256: { registration: registration.sha256, entryReplay: entries.sha256, ownershipCash: ownership.sha256, entryFacts: facts.sha256, sourceRosterRegistration: sourceRoster.sha256, outcomeRepairs: repairs.sha256 },
   assumptions: [
     'entryShares uses the latest pre-entry dei EntityCommonStockSharesOutstanding; split and attribution review is not complete',
     'corporateActionAttribution is treated as resolved for this preview; M&A and successor claim paths remain unresolved',
     'only the first ten full fiscal periods are used; short-history and acquired issuers remain unresolved',
     `outcome discount uses policyDiscountRate(${sourceRoster.data.rate.yieldPct}) = ${discountPct}% applied to the 2013 registration rate`,
+    'UFS 2021 is filled from the same 10-K\'s two transition sub-periods (Jan-Nov and Dec 2021), summed to the calendar year; source accession 0001564590-22-009469.',
   ],
   gatesConsidered: { minimumResolvedSignals, maximumUnresolvedShare, requiredResolvedSignals, requiredAtUnresolvedShare },
   counts: {
@@ -78,6 +89,7 @@ const report = {
     meetsMinimumResolvedSignals: resolvedRows.length >= minimumResolvedSignals,
     meetsMaximumUnresolvedShare: positiveSignals > 0 && unresolvedRows.length / positiveSignals <= maximumUnresolvedShare,
     missingRequiredResolvedSignals: Math.max(0, requiredResolvedSignals - resolvedRows.length),
+    repairedTransitionRows: rows.reduce((sum, row) => sum + (row.appliedRepairs?.length ?? 0), 0),
   },
   rows,
 }

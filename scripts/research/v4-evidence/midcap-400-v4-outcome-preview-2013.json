@@ -13,13 +13,15 @@
     "entryReplay": "18247b1724e05df7c8d3c2924e710ff233a1012b9168a2d9ec98584f3ba1de3f",
     "ownershipCash": "103658050d0d77a0ec9cef39e59d17aa23568e3f5d253bddeba776514062976e",
     "entryFacts": "b2b8dc4c7fd48d780baa8a3dd07408cfb36a9a6700bc7a4036da0ace5331e715",
-    "sourceRosterRegistration": "c459243e36f0848252add4ad20401eed2c020437a18749b5eac37e3d4458b917"
+    "sourceRosterRegistration": "c459243e36f0848252add4ad20401eed2c020437a18749b5eac37e3d4458b917",
+    "outcomeRepairs": "13230daf78350fec3284c8476ea671f01894648fdce34b1bcb1e45d7f9917607"
   },
   "assumptions": [
     "entryShares uses the latest pre-entry dei EntityCommonStockSharesOutstanding; split and attribution review is not complete",
     "corporateActionAttribution is treated as resolved for this preview; M&A and successor claim paths remain unresolved",
     "only the first ten full fiscal periods are used; short-history and acquired issuers remain unresolved",
-    "outcome discount uses policyDiscountRate(1.98) = 10% applied to the 2013 registration rate"
+    "outcome discount uses policyDiscountRate(1.98) = 10% applied to the 2013 registration rate",
+    "UFS 2021 is filled from the same 10-K's two transition sub-periods (Jan-Nov and Dec 2021), summed to the calendar year; source accession 0001564590-22-009469."
   ],
   "gatesConsidered": {
     "minimumResolvedSignals": 7,
@@ -29,18 +31,19 @@
   },
   "counts": {
     "positiveSignals": 13,
-    "resolvedPositiveSignals": 6,
-    "unresolvedPositiveSignals": 7,
-    "unresolvedShare": 0.5385,
+    "resolvedPositiveSignals": 7,
+    "unresolvedPositiveSignals": 6,
+    "unresolvedShare": 0.4615,
     "classification": {
       "supported": 0,
-      "overturned": 4,
+      "overturned": 5,
       "continuation-dependent": 2,
-      "insufficient-evidence": 7
+      "insufficient-evidence": 6
     },
-    "meetsMinimumResolvedSignals": false,
+    "meetsMinimumResolvedSignals": true,
     "meetsMaximumUnresolvedShare": false,
-    "missingRequiredResolvedSignals": 4
+    "missingRequiredResolvedSignals": 3,
+    "repairedTransitionRows": 1
   },
   "rows": [
     {
@@ -57,7 +60,8 @@
       "ownershipFilings": 2,
       "continuousSourceHorizons": [
         1
-      ]
+      ],
+      "appliedRepairs": []
     },
     {
       "ticker": "UFS",
@@ -65,16 +69,17 @@
       "price": 82.66,
       "entryShares": 34646777,
       "outcomeYears": 10,
-      "status": "unresolved",
-      "reasons": [
-        "V4_RESEARCH_NON_CONSECUTIVE_HISTORY"
-      ],
-      "classification": "insufficient-evidence",
+      "status": "resolved",
+      "reasons": [],
+      "classification": "overturned",
       "ownershipFilings": 11,
       "continuousSourceHorizons": [
         1,
         3,
         5
+      ],
+      "appliedRepairs": [
+        "2021-12-31"
       ]
     },
     {
@@ -91,7 +96,8 @@
       "ownershipFilings": 4,
       "continuousSourceHorizons": [
         1
-      ]
+      ],
+      "appliedRepairs": []
     },
     {
       "ticker": "ENDP",
@@ -105,7 +111,8 @@
       ],
       "classification": "insufficient-evidence",
       "ownershipFilings": 0,
-      "continuousSourceHorizons": []
+      "continuousSourceHorizons": [],
+      "appliedRepairs": []
     },
     {
       "ticker": "XLS",
@@ -119,7 +126,8 @@
       ],
       "classification": "insufficient-evidence",
       "ownershipFilings": 2,
-      "continuousSourceHorizons": []
+      "continuousSourceHorizons": [],
+      "appliedRepairs": []
     },
     {
       "ticker": "FICO",
@@ -136,7 +144,8 @@
         3,
         5,
         10
-      ]
+      ],
+      "appliedRepairs": []
     },
     {
       "ticker": "JNS",
@@ -150,7 +159,8 @@
       ],
       "classification": "insufficient-evidence",
       "ownershipFilings": 4,
-      "continuousSourceHorizons": []
+      "continuousSourceHorizons": [],
+      "appliedRepairs": []
     },
     {
       "ticker": "KBR",
@@ -167,7 +177,8 @@
         3,
         5,
         10
-      ]
+      ],
+      "appliedRepairs": []
     },
     {
       "ticker": "MDP",
@@ -185,7 +196,8 @@
         1,
         3,
         5
-      ]
+      ],
+      "appliedRepairs": []
     },
     {
       "ticker": "OSK",
@@ -202,7 +214,8 @@
         3,
         5,
         10
-      ]
+      ],
+      "appliedRepairs": []
     },
     {
       "ticker": "SON",
@@ -219,7 +232,8 @@
         3,
         5,
         10
-      ]
+      ],
+      "appliedRepairs": []
     },
     {
       "ticker": "STRA",
@@ -236,7 +250,8 @@
         3,
         5,
         10
-      ]
+      ],
+      "appliedRepairs": []
     },
     {
       "ticker": "UVV",
@@ -253,7 +268,8 @@
         3,
         5,
         10
-      ]
+      ],
+      "appliedRepairs": []
     }
   ]
 }

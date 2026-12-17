@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "role": "midcap-400-outcome-evidence-repairs",
+  "decisionAt": "2013-01-30",
+  "source": {
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001381531.json",
+    "accession": "0001564590-22-009469",
+    "form": "10-K",
+    "filed": "2022-03-10",
+    "note": "UFS 2021 was reported as an 11-month pre-successor period and a 1-month post-successor period; their sum reconciles to the 2021 fiscal year."
+  },
+  "repairs": [
+    {
+      "cik": 1381531,
+      "ticker": "UFS",
+      "periodStart": "2021-01-01",
+      "periodEnd": "2021-12-31",
+      "filed": "2022-03-10",
+      "accession": "0001564590-22-009469",
+      "ocfUSD": 104000000,
+      "capexUSD": 309000000,
+      "components": [
+        {
+          "periodStart": "2021-01-01",
+          "periodEnd": "2021-11-30",
+          "ocfUSD": 206000000,
+          "capexUSD": 268000000
+        },
+        {
+          "periodStart": "2021-12-01",
+          "periodEnd": "2021-12-31",
+          "ocfUSD": -102000000,
+          "capexUSD": 41000000
+        }
+      ],
+      "reason": "ownership evidence had an unresolved transition year with no period start or cash values; source filing provides both sub-periods"
+    }
+  ]
+}
