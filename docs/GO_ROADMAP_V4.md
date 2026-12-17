@@ -203,6 +203,13 @@ outcome 未决（10个正信号）── outcome.status=unresolved → classific
 - 该选项默认关闭，未改动冻结的 2015 诊断评估；它只能修复输入，不能使当前四项门禁自动通过，且必须在新预注册样本上验证后才用于 GO。
 - 代码入口：`scripts/research/pit-panel-2015.mjs` 的 `yearRow(..., { epsIncomeBasis })`；回归测试在 `tests/unit/v4-unit-time-reconciliation.test.js`。
 
+#### 4.1.8 资本开支分项标签（2026-12-17 新发现）
+
+- 部分发行人不在单列行披露 `PaymentsToAcquirePropertyPlantAndEquipment`，而把资本开支拆成同一申报内的多个分项；原 `yearRow` 只认聚合标签，导致这些年度 capex 为空、十年现金归属判为未决。GPK 即典型案例：2019 年 22.0M `PaymentsToAcquireMachineryAndEquipment` + 330.9M `PaymentsToAcquireOtherProductiveAssets` = 352.9M。
+- 新选项 `yearRow(..., { capexComponents: true })` 只在该行无聚合标签时，将同一申报、同一期间的机器设备、其他生产性资产、其他固定资产分项相加；默认关闭以保持冻结工件可复现。
+- 审计（`npm run research:v4:capex-component:audit`，同时启用上一节 EPS 口径）恢复 **15 家、74 个观察年度**的 capex，涉及两个未决信号：**GPK**（2019–2025，7 年）和 **GPOR**（2016–2019，4 年）。GPOR 仍有 2021 年缺失与部分单位/股数未对账，尚不能仅靠该修复解决；GPK 的十年现金归属有机会转为可判定。
+- 代码入口：`scripts/research/pit-panel-2015.mjs` 的 `yearRow(..., { capexComponents })`；审计脚本 `scripts/research/v4-capex-component-audit.mjs`。
+
 ### 4.2 明确禁止
 
 - 把 `insufficient-evidence` 重标 supported/overturned

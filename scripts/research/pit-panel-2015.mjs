@@ -134,7 +134,7 @@ export function shareAdjustment (ticker, end, splitOverride = null, context = { 
 // epsIncomeBasis defaults to the frozen net-income basis. New samples may opt in
 // to reconciling reported EPS against net income available to common, which
 // avoids discarding shares and EPS for issuers with preferred dividends or NCI.
-export function yearRow (raw, cik, ticker, year, { visibleOnly, outcomeVersion = 'latest-as-filed', requireDiluted: _requireDiluted = true, epsIncomeBasis = 'net-income' }, splitOverride = null, context = { asOf, cutoff }) {
+export function yearRow (raw, cik, ticker, year, { visibleOnly, outcomeVersion = 'latest-as-filed', requireDiluted: _requireDiluted = true, epsIncomeBasis = 'net-income', capexComponents = false }, splitOverride = null, context = { asOf, cutoff }) {
   const findFact = (concept, unit = 'USD') => annual(raw, concept, year, unit, visibleOnly, context, null, outcomeVersion)
   const firstIncome = findFact('NetIncomeLoss') || findFact('NetIncomeLossAvailableToCommonStockholdersBasic')
   if (!firstIncome) return null
@@ -171,10 +171,27 @@ export function yearRow (raw, cik, ticker, year, { visibleOnly, outcomeVersion =
   const ocf = fact('NetCashProvidedByUsedInOperatingActivities')
     || fact('NetCashProvidedByUsedInOperatingActivitiesContinuingOperations')
   // Older 10-Ks tag capital spending as additions (negative) or capital improvements instead of payments.
-  const capex = fact('PaymentsToAcquirePropertyPlantAndEquipment') || fact('PaymentsToAcquireProductiveAssets')
+  let capex = fact('PaymentsToAcquirePropertyPlantAndEquipment') || fact('PaymentsToAcquireProductiveAssets')
     || fact('PaymentsForCapitalImprovements') || fact('PropertyPlantAndEquipmentAdditions')
     // Segment notes can be the only place a filer tags cash capital additions (e.g. URI FY2025).
     || fact('SegmentExpenditureAdditionToLongLivedAssets')
+  // Some filers never tag the aggregate line and instead split capex into components.
+  // Only the new opt-in evidence version sums same-filing components; the frozen
+  // default stays bit-for-bit reproducible.
+  if (!capex && capexComponents) {
+    const components = [
+      'PaymentsToAcquireMachineryAndEquipment',
+      'PaymentsToAcquireOtherProductiveAssets',
+      'PaymentsToAcquireOtherPropertyPlantAndEquipment',
+    ].map((concept) => fact(concept)).filter(Boolean)
+    if (components.length && components.every((row) => row.accn === income.accn && row.filed === income.filed)) {
+      capex = {
+        ...components[0],
+        val: components.reduce((sum, row) => sum + Math.abs(Number(row.val)), 0),
+        componentTags: components.map((row) => [row.accn, row.val]),
+      }
+    }
+  }
   const depreciation = fact('DepreciationDepletionAndAmortization')
     || fact('DepreciationAmortizationAndAccretionNet') || fact('DepreciationAndAmortization')
   const sbc = fact('ShareBasedCompensation')

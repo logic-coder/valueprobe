@@ -115,4 +115,21 @@ describe('decision-date unit and filing-time reconciliation', () => {
     expect(row).toMatchObject({ eps: 12, shares: 100, unitReconciled: true })
     expect(row.unitReasons).toEqual([])
   })
+
+  it('sums same-filing capex component tags only in the opt-in evidence version', () => {
+    const raw = annualRaw({ income: 1200, eps: 12, diluted: 100, cover: 100 })
+    delete raw.facts['us-gaap'].PaymentsToAcquirePropertyPlantAndEquipment
+    raw.facts['us-gaap'].PaymentsToAcquireMachineryAndEquipment = {
+      units: { USD: [annualFact(100, '2014-12-31', '2015-02-02', { start: '2014-01-01' })] },
+    }
+    raw.facts['us-gaap'].PaymentsToAcquireOtherProductiveAssets = {
+      units: { USD: [annualFact(300, '2014-12-31', '2015-02-02', { start: '2014-01-01' })] },
+    }
+
+    const frozen = yearRow(raw, 1, 'GPK', 2014, { visibleOnly: true })
+    expect(frozen).toMatchObject({ capex: null, fcf: null })
+
+    const recovered = yearRow(raw, 1, 'GPK', 2014, { visibleOnly: true, capexComponents: true })
+    expect(recovered).toMatchObject({ capex: 400, fcf: 4 })
+  })
 })
