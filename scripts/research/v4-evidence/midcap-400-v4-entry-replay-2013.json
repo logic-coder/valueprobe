@@ -1,0 +1,4716 @@
+{
+  "schemaVersion": 1,
+  "role": "midcap-400-v4-entry-replay-before-outcome-scoring",
+  "decisionAt": "2013-01-30",
+  "status": "preview-not-a-sealed-score",
+  "candidate": {
+    "id": "symmetricBlend",
+    "policyVersion": "v4-shadow-12",
+    "policySha256": "d4373998216b7f5f90b5c41732f0721cfe3b6385a6d537db6b3e895ce04dc152"
+  },
+  "sourceSha256": {
+    "registration": "c0eef4b64702d55c8f2902a09dfb4019d2c6647285a3063f7bc201eb6b3ec20e",
+    "covers": "a3e3f95c6951da0e7cd785e0959a3216aab14e6b59b22928f396a72a2c7be391",
+    "quotes": "e50e43d451a00004035f9012ab088c84009da4bb99918cda3d07d86d95ca6656",
+    "facts": "b2b8dc4c7fd48d780baa8a3dd07408cfb36a9a6700bc7a4036da0ace5331e715",
+    "existingContinuationReplay": "4ccc5b7034d7191c6eee143d689ed64a20d3bb248a01d4c370bca1332f203622"
+  },
+  "notes": [
+    "Facts were restored from SEC companyfacts snapshots for filing dates before 2013-01-30; the original continuation facts payload is not in the workspace.",
+    "V3 baseline values are recomputed with current code on the restored facts; the prior continuation replay used possibly older code. Mismatches are recorded, not hidden.",
+    "V4 outcomes and gate score are not computed yet."
+  ],
+  "counts": {
+    "registeredRosterSize": 400,
+    "entryRows": 128,
+    "listingVerifiedRows": 116,
+    "v3Estimates": 100,
+    "v3PositiveSignalsWithPrice": 17,
+    "v3ReplayMismatches": 11,
+    "v4Outputs": 100,
+    "v4PointEstimates": 51,
+    "v4Comparable": 51,
+    "v4Scenario": 47,
+    "v4NonComparable": 2,
+    "v4PositiveSignals": 13,
+    "pricePresentRows": 128,
+    "scoredIssuers": 0
+  },
+  "rows": [
+    {
+      "cik": 706688,
+      "ticker": "AAN",
+      "exchange": "NYSE",
+      "price": 29.63,
+      "listingStatus": "ordinary-listing-verified",
+      "quoteStatus": "entry-quote-evidence-ready",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 5.71,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "BASE_HISTORY_SHORT"
+        ]
+      },
+      "registeredV3": 7.74,
+      "v3ReplayMismatch": true,
+      "v4": {
+        "status": "ok",
+        "value": 16.19,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_DIVERGENCE",
+          "BASE_HISTORY_SHORT"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 1144215,
+      "ticker": "AYI",
+      "exchange": "NYSE",
+      "price": 68.98,
+      "listingStatus": "ordinary-listing-verified",
+      "quoteStatus": "entry-quote-evidence-ready",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 34.78,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_DIVERGENCE"
+        ]
+      },
+      "registeredV3": 34.78,
+      "v3ReplayMismatch": false,
+      "v4": {
+        "status": "ok",
+        "value": 43.04,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_DIVERGENCE"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 1035443,
+      "ticker": "ARE",
+      "exchange": "NYSE",
+      "price": 73.21,
+      "listingStatus": "ordinary-listing-verified",
+      "quoteStatus": "entry-quote-evidence-ready",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 44.93,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "CLASSIFICATION_UNVERIFIED",
+          "NORMALIZED_EPS",
+          "CASH_PERIOD_LAG"
+        ]
+      },
+      "registeredV3": 44.93,
+      "v3ReplayMismatch": false,
+      "v4": {
+        "status": "ok",
+        "value": 44.93,
+        "comparability": "scenario",
+        "pointEstimateAllowed": false,
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "CLASSIFICATION_UNVERIFIED",
+          "NORMALIZED_EPS",
+          "CASH_PERIOD_LAG",
+          "ROUTE_UNVERIFIED"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 1042046,
+      "ticker": "AFG",
+      "exchange": null,
+      "price": 42.56,
+      "listingStatus": "exchange-or-share-class-review",
+      "quoteStatus": "entry-quote-evidence-ready",
+      "status": "listing-not-verified"
+    },
+    {
+      "cik": 1013462,
+      "ticker": "ANSS",
+      "exchange": "NASDAQ",
+      "price": 73.73,
+      "listingStatus": "ordinary-listing-verified",
+      "quoteStatus": "entry-quote-evidence-ready",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 24.01,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_PERIOD_LAG"
+        ]
+      },
+      "registeredV3": 24.01,
+      "v3ReplayMismatch": false,
+      "v4": {
+        "status": "ok",
+        "value": 25.6,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_PERIOD_LAG"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 896622,
+      "ticker": "ATR",
+      "exchange": "NYSE",
+      "price": 51.86,
+      "listingStatus": "ordinary-listing-verified",
+      "quoteStatus": "entry-quote-evidence-ready",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 34.87,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_PERIOD_LAG"
+        ]
+      },
+      "registeredV3": 34.87,
+      "v3ReplayMismatch": false,
+      "v4": {
+        "status": "ok",
+        "value": 30.5,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_PERIOD_LAG"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 78128,
+      "ticker": "WTR",
+      "exchange": "NYSE",
+      "price": 27.27,
+      "listingStatus": "ordinary-listing-verified",
+      "quoteStatus": "entry-quote-evidence-ready",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 19.38,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_PERIOD_LAG"
+        ]
+      },
+      "registeredV3": 19.38,
+      "v3ReplayMismatch": false,
+      "v4": {
+        "status": "ok",
+        "value": 2.06,
+        "comparability": "non-comparable",
+        "pointEstimateAllowed": false,
+        "warnings": [
+          "SHORT_HISTORY",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_PERIOD_LAG",
+          "CASH_UNAVAILABLE",
+          "TINY_PRICED_BASE",
+          "PAYOUT_DERIVED",
+          "BASE_TREND_ADJUSTED"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 1037676,
+      "ticker": "ACI",
+      "exchange": "NYSE",
+      "price": 7.03,
+      "listingStatus": "ordinary-listing-verified",
+      "quoteStatus": "entry-quote-evidence-ready",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 10.98,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_MIDPOINT"
+        ]
+      },
+      "registeredV3": 10.98,
+      "v3ReplayMismatch": false,
+      "v4": {
+        "status": "ok",
+        "value": 9.91,
+        "comparability": "scenario",
+        "pointEstimateAllowed": false,
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_MIDPOINT",
+          "ROUTE_UNVERIFIED"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 1498301,
+      "ticker": "ASNA",
+      "exchange": "NASDAQ",
+      "price": 16.72,
+      "listingStatus": "ordinary-listing-verified",
+      "quoteStatus": "entry-quote-evidence-ready",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 22.77,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_MIDPOINT",
+          "NORMALIZED_EPS"
+        ]
+      },
+      "registeredV3": 13.92,
+      "v3ReplayMismatch": true,
+      "v4": {
+        "status": "ok",
+        "value": 25.72,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_MIDPOINT",
+          "NORMALIZED_EPS"
+        ],
+        "reasons": [],
+        "signal": true
+      }
+    },
+    {
+      "cik": 1305014,
+      "ticker": "ASH",
+      "exchange": "NYSE",
+      "price": 78.69,
+      "listingStatus": "ordinary-listing-verified",
+      "quoteStatus": "entry-quote-evidence-ready",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 22.56,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_DIVERGENCE",
+          "NORMALIZED_EPS",
+          "REGIME_UNCERTAIN"
+        ]
+      },
+      "registeredV3": 22.56,
+      "v3ReplayMismatch": false,
+      "v4": {
+        "status": "ok",
+        "value": 11.11,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "SHORT_HISTORY",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_DIVERGENCE",
+          "NORMALIZED_EPS",
+          "REGIME_UNCERTAIN",
+          "BASE_TREND_ADJUSTED"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 1267395,
+      "ticker": "AHL",
+      "exchange": null,
+      "price": 33.91,
+      "listingStatus": "historical-annual-cover-unavailable",
+      "quoteStatus": "entry-quote-evidence-ready",
+      "status": "listing-not-verified"
+    },
+    {
+      "cik": 731802,
+      "ticker": "ATO",
+      "exchange": "NYSE",
+      "price": 37.25,
+      "listingStatus": "ordinary-listing-verified",
+      "quoteStatus": "entry-quote-evidence-ready",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 33.34,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN"
+        ]
+      },
+      "registeredV3": 33.34,
+      "v3ReplayMismatch": false,
+      "v4": {
+        "status": "ok",
+        "value": 33.34,
+        "comparability": "scenario",
+        "pointEstimateAllowed": false,
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_UNAVAILABLE",
+          "ROUTE_UNVERIFIED"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 701853,
+      "ticker": "BXS",
+      "exchange": "NYSE",
+      "price": 14.53,
+      "listingStatus": "ordinary-listing-verified",
+      "quoteStatus": "entry-quote-evidence-ready",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 9.75,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "NORMALIZED_EPS",
+          "CASH_PERIOD_LAG"
+        ]
+      },
+      "registeredV3": 9.75,
+      "v3ReplayMismatch": false,
+      "v4": {
+        "status": "ok",
+        "value": 9.75,
+        "comparability": "scenario",
+        "pointEstimateAllowed": false,
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "NORMALIZED_EPS",
+          "CASH_PERIOD_LAG",
+          "ROUTE_UNVERIFIED"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 890491,
+      "ticker": "BKS",
+      "exchange": "NYSE",
+      "price": 13.37,
+      "listingStatus": "ordinary-listing-verified",
+      "quoteStatus": "entry-quote-evidence-ready",
+      "status": "refused",
+      "v3": {
+        "status": "refused",
+        "value": null,
+        "reasons": [
+          "NO_EPS",
+          "NO_GROWTH"
+        ],
+        "warnings": [
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN"
+        ]
+      },
+      "registeredV3": null,
+      "v3ReplayMismatch": false,
+      "v4": {
+        "status": "refused",
+        "value": null,
+        "comparability": null,
+        "pointEstimateAllowed": false,
+        "warnings": [
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN"
+        ],
+        "reasons": [
+          "NO_EPS",
+          "NO_GROWTH"
+        ],
+        "signal": false
+      }
+    },
+    {
+      "cik": 1289236,
+      "ticker": "BMR",
+      "exchange": "NYSE",
+      "price": 20.26,
+      "listingStatus": "ordinary-listing-verified",
+      "quoteStatus": "entry-quote-evidence-ready",
+      "status": "input-missing",
+      "v3": {
+        "status": "refused",
+        "value": null,
+        "reasons": [
+          "V4_RESEARCH_INPUT_MISSING"
+        ],
+        "warnings": [
+          "EDGAR: no fundamentals for BMR"
+        ]
+      },
+      "v4": {
+        "status": "input-missing",
+        "value": null,
+        "comparability": null,
+        "pointEstimateAllowed": false,
+        "warnings": [],
+        "reasons": [
+          "V4_RESEARCH_INPUT_MISSING"
+        ],
+        "signal": false
+      }
+    },
+    {
+      "cik": 1130464,
+      "ticker": "BKH",
+      "exchange": "NYSE",
+      "price": 40.57,
+      "listingStatus": "ordinary-listing-verified",
+      "quoteStatus": "entry-quote-evidence-ready",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 25.21,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "NORMALIZED_EPS"
+        ]
+      },
+      "registeredV3": 25.21,
+      "v3ReplayMismatch": false,
+      "v4": {
+        "status": "ok",
+        "value": 25.21,
+        "comparability": "scenario",
+        "pointEstimateAllowed": false,
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "NORMALIZED_EPS",
+          "CASH_UNAVAILABLE"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 703351,
+      "ticker": "EAT",
+      "exchange": null,
+      "price": 32.42,
+      "listingStatus": "exchange-or-share-class-review",
+      "quoteStatus": "entry-quote-evidence-ready",
+      "status": "listing-not-verified"
+    },
+    {
+      "cik": 79282,
+      "ticker": "BRO",
+      "exchange": "NYSE",
+      "price": 27.35,
+      "listingStatus": "ordinary-listing-verified",
+      "quoteStatus": "entry-quote-evidence-ready",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 16.42,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_DIVERGENCE",
+          "CASH_PERIOD_LAG"
+        ]
+      },
+      "registeredV3": 16.42,
+      "v3ReplayMismatch": false,
+      "v4": {
+        "status": "ok",
+        "value": 21.07,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_DIVERGENCE",
+          "CASH_PERIOD_LAG"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 1009672,
+      "ticker": "CRR",
+      "exchange": "NYSE",
+      "price": 75.03,
+      "listingStatus": "ordinary-listing-verified",
+      "quoteStatus": "entry-quote-evidence-ready",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 61.14,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_PERIOD_LAG"
+        ]
+      },
+      "registeredV3": 61.14,
+      "v3ReplayMismatch": false,
+      "v4": {
+        "status": "ok",
+        "value": 61.14,
+        "comparability": "scenario",
+        "pointEstimateAllowed": false,
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_PERIOD_LAG",
+          "CASH_UNAVAILABLE"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 861842,
+      "ticker": "CATY",
+      "exchange": "NASDAQ",
+      "price": 19.46,
+      "listingStatus": "ordinary-listing-verified",
+      "quoteStatus": "entry-quote-evidence-ready",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 10.51,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "CLASSIFICATION_UNVERIFIED",
+          "NORMALIZED_EPS",
+          "CASH_PERIOD_LAG"
+        ]
+      },
+      "registeredV3": 10.51,
+      "v3ReplayMismatch": false,
+      "v4": {
+        "status": "ok",
+        "value": 10.51,
+        "comparability": "scenario",
+        "pointEstimateAllowed": false,
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "CLASSIFICATION_UNVERIFIED",
+          "NORMALIZED_EPS",
+          "CASH_PERIOD_LAG",
+          "ROUTE_UNVERIFIED"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 897429,
+      "ticker": "CHS",
+      "exchange": "NYSE",
+      "price": 17.65,
+      "listingStatus": "ordinary-listing-verified",
+      "quoteStatus": "entry-quote-evidence-ready",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 8.6,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_DIVERGENCE",
+          "NORMALIZED_EPS",
+          "CASH_PERIOD_LAG"
+        ]
+      },
+      "registeredV3": 8.6,
+      "v3ReplayMismatch": false,
+      "v4": {
+        "status": "ok",
+        "value": 10.92,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_DIVERGENCE",
+          "NORMALIZED_EPS",
+          "CASH_PERIOD_LAG"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 313927,
+      "ticker": "CHD",
+      "exchange": "NYSE",
+      "price": 57.72,
+      "listingStatus": "ordinary-listing-verified",
+      "quoteStatus": "entry-quote-evidence-ready",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 27.66,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_DIVERGENCE",
+          "CASH_PERIOD_LAG"
+        ]
+      },
+      "registeredV3": 27.66,
+      "v3ReplayMismatch": false,
+      "v4": {
+        "status": "ok",
+        "value": 33.42,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_DIVERGENCE",
+          "CASH_PERIOD_LAG"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 1385280,
+      "ticker": "CNK",
+      "exchange": "NYSE",
+      "price": 28.1,
+      "listingStatus": "ordinary-listing-verified",
+      "quoteStatus": "entry-quote-evidence-ready",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 16.77,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_PERIOD_LAG"
+        ]
+      },
+      "registeredV3": 16.77,
+      "v3ReplayMismatch": false,
+      "v4": {
+        "status": "ok",
+        "value": 15.05,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_PERIOD_LAG"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 201461,
+      "ticker": "CYN",
+      "exchange": "NYSE",
+      "price": 54.1,
+      "listingStatus": "ordinary-listing-verified",
+      "quoteStatus": "entry-quote-evidence-ready",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 27.9,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "NORMALIZED_EPS",
+          "CASH_PERIOD_LAG"
+        ]
+      },
+      "registeredV3": 27.9,
+      "v3ReplayMismatch": false,
+      "v4": {
+        "status": "ok",
+        "value": 27.69,
+        "comparability": "scenario",
+        "pointEstimateAllowed": false,
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "NORMALIZED_EPS",
+          "CASH_PERIOD_LAG",
+          "ROUTE_UNVERIFIED",
+          "EXCESS_ROE_EXTENDED"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 20740,
+      "ticker": "CLC",
+      "exchange": "NYSE",
+      "price": 50.24,
+      "listingStatus": "ordinary-listing-verified",
+      "quoteStatus": "entry-quote-evidence-ready",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 45.36,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "PERSISTENT_STEP_BASE"
+        ]
+      },
+      "registeredV3": 45.36,
+      "v3ReplayMismatch": false,
+      "v4": {
+        "status": "ok",
+        "value": 35.89,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "PERSISTENT_STEP_BASE",
+          "PAYOUT_DERIVED",
+          "BASE_TREND_ADJUSTED"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 822818,
+      "ticker": "CLH",
+      "exchange": "NYSE",
+      "price": 56.49,
+      "listingStatus": "ordinary-listing-verified",
+      "quoteStatus": "entry-quote-evidence-ready",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 23.55,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_MIDPOINT",
+          "CASH_PERIOD_LAG"
+        ]
+      },
+      "registeredV3": 23.55,
+      "v3ReplayMismatch": false,
+      "v4": {
+        "status": "ok",
+        "value": 21.78,
+        "comparability": "scenario",
+        "pointEstimateAllowed": false,
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_MIDPOINT",
+          "CASH_PERIOD_LAG"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 1089819,
+      "ticker": "CNL",
+      "exchange": "NYSE",
+      "price": 42.55,
+      "listingStatus": "ordinary-listing-verified",
+      "quoteStatus": "entry-quote-evidence-ready",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 48.4,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN"
+        ]
+      },
+      "registeredV3": 48.4,
+      "v3ReplayMismatch": false,
+      "v4": {
+        "status": "ok",
+        "value": 48.4,
+        "comparability": "scenario",
+        "pointEstimateAllowed": false,
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_UNAVAILABLE"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 22356,
+      "ticker": "CBSH",
+      "exchange": "NASDAQ",
+      "price": 37.45,
+      "listingStatus": "ordinary-listing-verified",
+      "quoteStatus": "entry-quote-evidence-ready",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 23.75,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "CLASSIFICATION_UNVERIFIED"
+        ]
+      },
+      "registeredV3": 23.75,
+      "v3ReplayMismatch": false,
+      "v4": {
+        "status": "ok",
+        "value": 23.8,
+        "comparability": "scenario",
+        "pointEstimateAllowed": false,
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "CLASSIFICATION_UNVERIFIED",
+          "ROUTE_UNVERIFIED",
+          "EXCESS_ROE_EXTENDED"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 22444,
+      "ticker": "CMC",
+      "exchange": "NYSE",
+      "price": 16.61,
+      "listingStatus": "ordinary-listing-verified",
+      "quoteStatus": "entry-quote-evidence-ready",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 2.85,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "GROWTH_ABOVE_RETENTION",
+          "QUOTE_DATE_UNKNOWN",
+          "NORMALIZED_EPS"
+        ]
+      },
+      "registeredV3": 2.85,
+      "v3ReplayMismatch": false,
+      "v4": {
+        "status": "ok",
+        "value": 0.28,
+        "comparability": "non-comparable",
+        "pointEstimateAllowed": false,
+        "warnings": [
+          "SHORT_HISTORY",
+          "GROWTH_ABOVE_RETENTION",
+          "QUOTE_DATE_UNKNOWN",
+          "NORMALIZED_EPS",
+          "CASH_UNAVAILABLE",
+          "TINY_PRICED_BASE",
+          "PAYOUT_DERIVED"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 1062047,
+      "ticker": "CVG",
+      "exchange": "NYSE",
+      "price": 16.84,
+      "listingStatus": "ordinary-listing-verified",
+      "quoteStatus": "entry-quote-evidence-ready",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 11.15,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_DIVERGENCE",
+          "NORMALIZED_EPS",
+          "CASH_PERIOD_LAG"
+        ]
+      },
+      "registeredV3": 11.15,
+      "v3ReplayMismatch": false,
+      "v4": {
+        "status": "ok",
+        "value": 13.89,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_DIVERGENCE",
+          "NORMALIZED_EPS",
+          "CASH_PERIOD_LAG"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 900075,
+      "ticker": "CPRT",
+      "exchange": "NASDAQ",
+      "price": 33.83,
+      "listingStatus": "ordinary-listing-verified",
+      "quoteStatus": "entry-quote-evidence-ready",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 17.63,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN"
+        ]
+      },
+      "registeredV3": 17.63,
+      "v3ReplayMismatch": false,
+      "v4": {
+        "status": "ok",
+        "value": 16.88,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 39263,
+      "ticker": "CFR",
+      "exchange": "NYSE",
+      "price": 59.24,
+      "listingStatus": "ordinary-listing-verified",
+      "quoteStatus": "entry-quote-evidence-ready",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 30.49,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "CLASSIFICATION_UNVERIFIED",
+          "CASH_PERIOD_LAG"
+        ]
+      },
+      "registeredV3": 30.49,
+      "v3ReplayMismatch": false,
+      "v4": {
+        "status": "ok",
+        "value": 31.04,
+        "comparability": "scenario",
+        "pointEstimateAllowed": false,
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "CLASSIFICATION_UNVERIFIED",
+          "CASH_PERIOD_LAG",
+          "ROUTE_UNVERIFIED",
+          "EXCESS_ROE_EXTENDED"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 910521,
+      "ticker": "DECK",
+      "exchange": "NASDAQ",
+      "price": 39.42,
+      "listingStatus": "ordinary-listing-verified",
+      "quoteStatus": "entry-quote-evidence-ready",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 58.84,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_PERIOD_LAG"
+        ]
+      },
+      "registeredV3": 58.84,
+      "v3ReplayMismatch": false,
+      "v4": {
+        "status": "ok",
+        "value": 48.8,
+        "comparability": "scenario",
+        "pointEstimateAllowed": false,
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_PERIOD_LAG"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 27996,
+      "ticker": "DLX",
+      "exchange": "NYSE",
+      "price": 36.68,
+      "listingStatus": "ordinary-listing-verified",
+      "quoteStatus": "entry-quote-evidence-ready",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 37.99,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_PERIOD_LAG"
+        ]
+      },
+      "registeredV3": 37.99,
+      "v3ReplayMismatch": false,
+      "v4": {
+        "status": "ok",
+        "value": 37.99,
+        "comparability": "scenario",
+        "pointEstimateAllowed": false,
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_PERIOD_LAG",
+          "CASH_UNAVAILABLE"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 1381531,
+      "ticker": "UFS",
+      "exchange": "NYSE",
+      "price": 82.66,
+      "listingStatus": "ordinary-listing-verified",
+      "quoteStatus": "entry-quote-evidence-ready",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 192.79,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_MIDPOINT",
+          "NORMALIZED_EPS",
+          "CASH_PERIOD_LAG"
+        ]
+      },
+      "registeredV3": 192.79,
+      "v3ReplayMismatch": false,
+      "v4": {
+        "status": "ok",
+        "value": 218.3,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_MIDPOINT",
+          "NORMALIZED_EPS",
+          "CASH_PERIOD_LAG"
+        ],
+        "reasons": [],
+        "signal": true
+      }
+    },
+    {
+      "cik": 29644,
+      "ticker": "DCI",
+      "exchange": "NYSE",
+      "price": 37.85,
+      "listingStatus": "ordinary-listing-verified",
+      "quoteStatus": "entry-quote-evidence-ready",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 20.72,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN"
+        ]
+      },
+      "registeredV3": 20.72,
+      "v3ReplayMismatch": false,
+      "v4": {
+        "status": "ok",
+        "value": 18.43,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 1297401,
+      "ticker": "DWA",
+      "exchange": null,
+      "price": 17.44,
+      "listingStatus": "exchange-or-share-class-review",
+      "quoteStatus": "entry-quote-evidence-ready",
+      "status": "listing-not-verified"
+    },
+    {
+      "cik": 714603,
+      "ticker": "DST",
+      "exchange": "NYSE",
+      "price": 64.53,
+      "listingStatus": "ordinary-listing-verified",
+      "quoteStatus": "entry-quote-evidence-ready",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 73.08,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "NORMALIZED_EPS",
+          "CASH_PERIOD_LAG"
+        ]
+      },
+      "registeredV3": 73.08,
+      "v3ReplayMismatch": false,
+      "v4": {
+        "status": "ok",
+        "value": 78.42,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "NORMALIZED_EPS",
+          "CASH_PERIOD_LAG"
+        ],
+        "reasons": [],
+        "signal": true
+      }
+    },
+    {
+      "cik": 783280,
+      "ticker": "DRE",
+      "exchange": null,
+      "price": 15.13,
+      "listingStatus": "registration-table-unverified",
+      "quoteStatus": "entry-quote-evidence-ready",
+      "status": "listing-not-verified"
+    },
+    {
+      "cik": 1069157,
+      "ticker": "EWBC",
+      "exchange": "NASDAQ",
+      "price": 23.39,
+      "listingStatus": "ordinary-listing-verified",
+      "quoteStatus": "entry-quote-evidence-ready",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 12.3,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "CLASSIFICATION_UNVERIFIED",
+          "NORMALIZED_EPS"
+        ]
+      },
+      "registeredV3": 12.3,
+      "v3ReplayMismatch": false,
+      "v4": {
+        "status": "ok",
+        "value": 12.26,
+        "comparability": "scenario",
+        "pointEstimateAllowed": false,
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "CLASSIFICATION_UNVERIFIED",
+          "NORMALIZED_EPS",
+          "ROUTE_UNVERIFIED",
+          "EXCESS_ROE_EXTENDED"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 350797,
+      "ticker": "EV",
+      "exchange": "NYSE",
+      "price": 36.11,
+      "listingStatus": "ordinary-listing-verified",
+      "quoteStatus": "entry-quote-evidence-ready",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 27.08,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "PERSISTENT_STEP_BASE"
+        ]
+      },
+      "registeredV3": 27.08,
+      "v3ReplayMismatch": false,
+      "v4": {
+        "status": "ok",
+        "value": 23.15,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "PERSISTENT_STEP_BASE",
+          "PAYOUT_DERIVED",
+          "BASE_TREND_ADJUSTED"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 1100962,
+      "ticker": "ENDP",
+      "exchange": "NASDAQ",
+      "price": 31.66,
+      "listingStatus": "ordinary-listing-verified",
+      "quoteStatus": "entry-quote-evidence-ready",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 41.15,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_MIDPOINT",
+          "NORMALIZED_EPS",
+          "CASH_PERIOD_LAG"
+        ]
+      },
+      "registeredV3": 41.15,
+      "v3ReplayMismatch": false,
+      "v4": {
+        "status": "ok",
+        "value": 45.39,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_MIDPOINT",
+          "NORMALIZED_EPS",
+          "CASH_PERIOD_LAG"
+        ],
+        "reasons": [],
+        "signal": true
+      }
+    },
+    {
+      "cik": 1042810,
+      "ticker": "EQY",
+      "exchange": "NYSE",
+      "price": 22.45,
+      "listingStatus": "ordinary-listing-verified",
+      "quoteStatus": "entry-quote-evidence-ready",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 5.84,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "NORMALIZED_EPS"
+        ]
+      },
+      "registeredV3": 5.84,
+      "v3ReplayMismatch": false,
+      "v4": {
+        "status": "ok",
+        "value": 5.84,
+        "comparability": "scenario",
+        "pointEstimateAllowed": false,
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "NORMALIZED_EPS",
+          "CASH_UNAVAILABLE"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 1095073,
+      "ticker": "RE",
+      "exchange": "NYSE",
+      "price": 115.45,
+      "listingStatus": "ordinary-listing-verified",
+      "quoteStatus": "entry-quote-evidence-ready",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 90.66,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "NORMALIZED_EPS",
+          "CASH_PERIOD_LAG"
+        ]
+      },
+      "registeredV3": 90.66,
+      "v3ReplayMismatch": false,
+      "v4": {
+        "status": "ok",
+        "value": 90.66,
+        "comparability": "scenario",
+        "pointEstimateAllowed": false,
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "NORMALIZED_EPS",
+          "CASH_PERIOD_LAG",
+          "ROUTE_UNVERIFIED"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 1524471,
+      "ticker": "XLS",
+      "exchange": "NYSE",
+      "price": 11.17,
+      "listingStatus": "ordinary-listing-verified",
+      "quoteStatus": "entry-quote-evidence-ready",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 34.28,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "NORMALIZED_EPS"
+        ]
+      },
+      "registeredV3": 34.28,
+      "v3ReplayMismatch": false,
+      "v4": {
+        "status": "ok",
+        "value": 39.25,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "NORMALIZED_EPS"
+        ],
+        "reasons": [],
+        "signal": true
+      }
+    },
+    {
+      "cik": 814547,
+      "ticker": "FICO",
+      "exchange": "NYSE",
+      "price": 44.44,
+      "listingStatus": "ordinary-listing-verified",
+      "quoteStatus": "entry-quote-evidence-ready",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 48.09,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "PERSISTENT_STEP_BASE"
+        ]
+      },
+      "registeredV3": 48.09,
+      "v3ReplayMismatch": false,
+      "v4": {
+        "status": "ok",
+        "value": 60.1,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "SHORT_HISTORY",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "PERSISTENT_STEP_BASE",
+          "PAYOUT_DERIVED",
+          "BASE_TREND_ADJUSTED"
+        ],
+        "reasons": [],
+        "signal": true
+      }
+    },
+    {
+      "cik": 1036960,
+      "ticker": "FCS",
+      "exchange": "NYSE",
+      "price": 14.88,
+      "listingStatus": "ordinary-listing-verified",
+      "quoteStatus": "entry-quote-evidence-ready",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 11.82,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_MIDPOINT",
+          "NORMALIZED_EPS"
+        ]
+      },
+      "registeredV3": 11.82,
+      "v3ReplayMismatch": false,
+      "v4": {
+        "status": "ok",
+        "value": 12.95,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_MIDPOINT",
+          "NORMALIZED_EPS"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 1472787,
+      "ticker": "FAF",
+      "exchange": null,
+      "price": 23.49,
+      "listingStatus": "exchange-or-share-class-review",
+      "quoteStatus": "entry-quote-evidence-ready",
+      "status": "listing-not-verified"
+    },
+    {
+      "cik": 850209,
+      "ticker": "FL",
+      "exchange": "NYSE",
+      "price": 34.41,
+      "listingStatus": "ordinary-listing-verified",
+      "quoteStatus": "entry-quote-evidence-ready",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 19.73,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_MIDPOINT",
+          "NORMALIZED_EPS",
+          "CASH_PERIOD_LAG"
+        ]
+      },
+      "registeredV3": 15.37,
+      "v3ReplayMismatch": true,
+      "v4": {
+        "status": "ok",
+        "value": 21.18,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_MIDPOINT",
+          "NORMALIZED_EPS",
+          "CASH_PERIOD_LAG"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 749251,
+      "ticker": "IT",
+      "exchange": "NYSE",
+      "price": 51.71,
+      "listingStatus": "ordinary-listing-verified",
+      "quoteStatus": "entry-quote-evidence-ready",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 21.68,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_MIDPOINT",
+          "CASH_PERIOD_LAG"
+        ]
+      },
+      "registeredV3": 16.39,
+      "v3ReplayMismatch": true,
+      "v4": {
+        "status": "ok",
+        "value": 23.45,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_MIDPOINT",
+          "CASH_PERIOD_LAG"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 886035,
+      "ticker": "BGC",
+      "exchange": "NYSE",
+      "price": 33.42,
+      "listingStatus": "ordinary-listing-verified",
+      "quoteStatus": "entry-quote-evidence-ready",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 22.9,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "NORMALIZED_EPS",
+          "CASH_PERIOD_LAG"
+        ]
+      },
+      "registeredV3": 22.9,
+      "v3ReplayMismatch": false,
+      "v4": {
+        "status": "ok",
+        "value": 22.9,
+        "comparability": "scenario",
+        "pointEstimateAllowed": false,
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "NORMALIZED_EPS",
+          "CASH_PERIOD_LAG",
+          "CASH_UNAVAILABLE"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 1143068,
+      "ticker": "GXP",
+      "exchange": "NYSE",
+      "price": 21.13,
+      "listingStatus": "ordinary-listing-verified",
+      "quoteStatus": "entry-quote-evidence-ready",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 19.41,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN"
+        ]
+      },
+      "registeredV3": 19.41,
+      "v3ReplayMismatch": false,
+      "v4": {
+        "status": "ok",
+        "value": 19.41,
+        "comparability": "scenario",
+        "pointEstimateAllowed": false,
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_UNAVAILABLE",
+          "ROUTE_UNVERIFIED"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 1282977,
+      "ticker": "GHL",
+      "exchange": "NYSE",
+      "price": 58.84,
+      "listingStatus": "ordinary-listing-verified",
+      "quoteStatus": "entry-quote-evidence-ready",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 22.91,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_PERIOD_LAG"
+        ]
+      },
+      "registeredV3": 22.91,
+      "v3ReplayMismatch": false,
+      "v4": {
+        "status": "ok",
+        "value": 26.69,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_PERIOD_LAG"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 944695,
+      "ticker": "THG",
+      "exchange": "NYSE",
+      "price": 41.15,
+      "listingStatus": "ordinary-listing-verified",
+      "quoteStatus": "entry-quote-evidence-ready",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 31.32,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_DIVERGENCE",
+          "NORMALIZED_EPS"
+        ]
+      },
+      "registeredV3": 31.32,
+      "v3ReplayMismatch": false,
+      "v4": {
+        "status": "ok",
+        "value": 25.96,
+        "comparability": "scenario",
+        "pointEstimateAllowed": false,
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_DIVERGENCE",
+          "NORMALIZED_EPS",
+          "REINVESTMENT_QUALITY"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 354707,
+      "ticker": "HE",
+      "exchange": "NYSE",
+      "price": 26.74,
+      "listingStatus": "ordinary-listing-verified",
+      "quoteStatus": "entry-quote-evidence-ready",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 17.99,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN"
+        ]
+      },
+      "registeredV3": 17.99,
+      "v3ReplayMismatch": false,
+      "v4": {
+        "status": "ok",
+        "value": 7.55,
+        "comparability": "scenario",
+        "pointEstimateAllowed": false,
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_DIVERGENCE",
+          "MODEL_DISAGREEMENT"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 48039,
+      "ticker": "HFC",
+      "exchange": "NYSE",
+      "price": 50.36,
+      "listingStatus": "ordinary-listing-verified",
+      "quoteStatus": "entry-quote-evidence-ready",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 43.05,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "NORMALIZED_EPS",
+          "CASH_PERIOD_LAG"
+        ]
+      },
+      "registeredV3": 43.05,
+      "v3ReplayMismatch": false,
+      "v4": {
+        "status": "ok",
+        "value": 20.13,
+        "comparability": "scenario",
+        "pointEstimateAllowed": false,
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_DIVERGENCE",
+          "NORMALIZED_EPS",
+          "CASH_PERIOD_LAG",
+          "ROUTE_UNVERIFIED",
+          "MODEL_DISAGREEMENT"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 923118,
+      "ticker": "HME",
+      "exchange": "NYSE",
+      "price": 62.15,
+      "listingStatus": "ordinary-listing-verified",
+      "quoteStatus": "entry-quote-evidence-ready",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 19.12,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_MIDPOINT",
+          "CASH_PERIOD_LAG"
+        ]
+      },
+      "registeredV3": 13.63,
+      "v3ReplayMismatch": true,
+      "v4": {
+        "status": "ok",
+        "value": 20.95,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_MIDPOINT",
+          "CASH_PERIOD_LAG"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 1057877,
+      "ticker": "IDA",
+      "exchange": "NYSE",
+      "price": 46.1,
+      "listingStatus": "ordinary-listing-verified",
+      "quoteStatus": "entry-quote-evidence-ready",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 43.57,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_PERIOD_LAG"
+        ]
+      },
+      "registeredV3": 43.57,
+      "v3ReplayMismatch": false,
+      "v4": {
+        "status": "ok",
+        "value": 43.57,
+        "comparability": "scenario",
+        "pointEstimateAllowed": false,
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_PERIOD_LAG",
+          "CASH_UNAVAILABLE"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 1046257,
+      "ticker": "INGR",
+      "exchange": "NYSE",
+      "price": 66.28,
+      "listingStatus": "ordinary-listing-verified",
+      "quoteStatus": "entry-quote-evidence-ready",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 47.59,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "NORMALIZED_EPS",
+          "CASH_PERIOD_LAG"
+        ]
+      },
+      "registeredV3": 47.59,
+      "v3ReplayMismatch": false,
+      "v4": {
+        "status": "ok",
+        "value": 45.75,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "NORMALIZED_EPS",
+          "CASH_PERIOD_LAG"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 316793,
+      "ticker": "IRF",
+      "exchange": "NYSE",
+      "price": 19.59,
+      "listingStatus": "ordinary-listing-verified",
+      "quoteStatus": "entry-quote-evidence-ready",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 3.91,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "QUOTE_DATE_UNKNOWN",
+          "NORMALIZED_EPS"
+        ]
+      },
+      "registeredV3": 3.91,
+      "v3ReplayMismatch": false,
+      "v4": {
+        "status": "ok",
+        "value": 3.91,
+        "comparability": "scenario",
+        "pointEstimateAllowed": false,
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "QUOTE_DATE_UNKNOWN",
+          "NORMALIZED_EPS",
+          "CASH_UNAVAILABLE"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 922475,
+      "ticker": "ESI",
+      "exchange": "NYSE",
+      "price": 15.95,
+      "listingStatus": "ordinary-listing-verified",
+      "quoteStatus": "entry-quote-evidence-ready",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 145.01,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_PERIOD_LAG"
+        ]
+      },
+      "registeredV3": 145.01,
+      "v3ReplayMismatch": false,
+      "v4": {
+        "status": "ok",
+        "value": 145.01,
+        "comparability": "scenario",
+        "pointEstimateAllowed": false,
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_PERIOD_LAG",
+          "CASH_UNAVAILABLE"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 1065865,
+      "ticker": "JNS",
+      "exchange": "NYSE",
+      "price": 9.3,
+      "listingStatus": "ordinary-listing-verified",
+      "quoteStatus": "entry-quote-evidence-ready",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 11.94,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_DIVERGENCE",
+          "NORMALIZED_EPS",
+          "CASH_PERIOD_LAG"
+        ]
+      },
+      "registeredV3": 11.94,
+      "v3ReplayMismatch": false,
+      "v4": {
+        "status": "ok",
+        "value": 15.5,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_DIVERGENCE",
+          "NORMALIZED_EPS",
+          "CASH_PERIOD_LAG"
+        ],
+        "reasons": [],
+        "signal": true
+      }
+    },
+    {
+      "cik": 895655,
+      "ticker": "JAH",
+      "exchange": "NYSE",
+      "price": 58.5,
+      "listingStatus": "ordinary-listing-verified",
+      "quoteStatus": "entry-quote-evidence-ready",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 35.86,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_MIDPOINT",
+          "CASH_PERIOD_LAG"
+        ]
+      },
+      "registeredV3": 35.86,
+      "v3ReplayMismatch": false,
+      "v4": {
+        "status": "ok",
+        "value": 40.45,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_MIDPOINT",
+          "CASH_PERIOD_LAG"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 795266,
+      "ticker": "KBH",
+      "exchange": "NYSE",
+      "price": 18.86,
+      "listingStatus": "ordinary-listing-verified",
+      "quoteStatus": "entry-quote-evidence-ready",
+      "status": "refused",
+      "v3": {
+        "status": "refused",
+        "value": null,
+        "reasons": [
+          "NON_POSITIVE_EPS",
+          "NO_GROWTH"
+        ],
+        "warnings": [
+          "QUOTE_DATE_UNKNOWN"
+        ]
+      },
+      "registeredV3": null,
+      "v3ReplayMismatch": false,
+      "v4": {
+        "status": "refused",
+        "value": null,
+        "comparability": null,
+        "pointEstimateAllowed": false,
+        "warnings": [
+          "QUOTE_DATE_UNKNOWN"
+        ],
+        "reasons": [
+          "NON_POSITIVE_EPS",
+          "NO_GROWTH"
+        ],
+        "signal": false
+      }
+    },
+    {
+      "cik": 1357615,
+      "ticker": "KBR",
+      "exchange": "NYSE",
+      "price": 31.21,
+      "listingStatus": "ordinary-listing-verified",
+      "quoteStatus": "entry-quote-evidence-ready",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 69.74,
+        "reasons": [],
+        "warnings": [
+          "CAPPED_GROWTH",
+          "SHORT_HISTORY",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "NORMALIZED_EPS",
+          "PERSISTENT_STEP_BASE"
+        ]
+      },
+      "registeredV3": 69.74,
+      "v3ReplayMismatch": false,
+      "v4": {
+        "status": "ok",
+        "value": 67.01,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "CAPPED_GROWTH",
+          "SHORT_HISTORY",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "NORMALIZED_EPS",
+          "PERSISTENT_STEP_BASE",
+          "PAYOUT_DERIVED",
+          "BASE_TREND_ADJUSTED"
+        ],
+        "reasons": [],
+        "signal": true
+      }
+    },
+    {
+      "cik": 55242,
+      "ticker": "KMT",
+      "exchange": null,
+      "price": 40.34,
+      "listingStatus": "exchange-or-share-class-review",
+      "quoteStatus": "entry-quote-evidence-ready",
+      "status": "listing-not-verified"
+    },
+    {
+      "cik": 853816,
+      "ticker": "LSTR",
+      "exchange": "NASDAQ",
+      "price": 58.36,
+      "listingStatus": "ordinary-listing-verified",
+      "quoteStatus": "entry-quote-evidence-ready",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 28.82,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "NORMALIZED_EPS",
+          "CASH_PERIOD_LAG"
+        ]
+      },
+      "registeredV3": 28.82,
+      "v3ReplayMismatch": false,
+      "v4": {
+        "status": "ok",
+        "value": 32.97,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "NORMALIZED_EPS",
+          "CASH_PERIOD_LAG"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 1001288,
+      "ticker": "LXK",
+      "exchange": null,
+      "price": 24.15,
+      "listingStatus": "exchange-or-share-class-review",
+      "quoteStatus": "entry-quote-evidence-ready",
+      "status": "listing-not-verified"
+    },
+    {
+      "cik": 1076195,
+      "ticker": "LTM",
+      "exchange": "NYSE",
+      "price": 50.73,
+      "listingStatus": "ordinary-listing-verified",
+      "quoteStatus": "entry-quote-evidence-ready",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 30.05,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_DIVERGENCE",
+          "CASH_PERIOD_LAG"
+        ]
+      },
+      "registeredV3": 30.05,
+      "v3ReplayMismatch": false,
+      "v4": {
+        "status": "ok",
+        "value": 24.67,
+        "comparability": "scenario",
+        "pointEstimateAllowed": false,
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_DIVERGENCE",
+          "CASH_PERIOD_LAG",
+          "REINVESTMENT_QUALITY"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 912242,
+      "ticker": "MAC",
+      "exchange": "NYSE",
+      "price": 59.83,
+      "listingStatus": "ordinary-listing-verified",
+      "quoteStatus": "entry-quote-evidence-ready",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 19.07,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "NORMALIZED_EPS",
+          "CASH_PERIOD_LAG"
+        ]
+      },
+      "registeredV3": 19.07,
+      "v3ReplayMismatch": false,
+      "v4": {
+        "status": "ok",
+        "value": 19.07,
+        "comparability": "scenario",
+        "pointEstimateAllowed": false,
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "NORMALIZED_EPS",
+          "CASH_PERIOD_LAG",
+          "ROUTE_UNVERIFIED"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 924901,
+      "ticker": "CLI",
+      "exchange": "NYSE",
+      "price": 27.27,
+      "listingStatus": "ordinary-listing-verified",
+      "quoteStatus": "entry-quote-evidence-ready",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 10.93,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN"
+        ]
+      },
+      "registeredV3": 10.93,
+      "v3ReplayMismatch": false,
+      "v4": {
+        "status": "ok",
+        "value": 10.93,
+        "comparability": "scenario",
+        "pointEstimateAllowed": false,
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_UNAVAILABLE",
+          "ROUTE_UNVERIFIED"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 871763,
+      "ticker": "MAN",
+      "exchange": "NYSE",
+      "price": 51.78,
+      "listingStatus": "ordinary-listing-verified",
+      "quoteStatus": "entry-quote-evidence-ready",
+      "status": "refused",
+      "v3": {
+        "status": "refused",
+        "value": null,
+        "reasons": [
+          "CASH_UNRECONCILED"
+        ],
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "NORMALIZED_EPS",
+          "CASH_PERIOD_LAG"
+        ]
+      },
+      "registeredV3": null,
+      "v3ReplayMismatch": false,
+      "v4": {
+        "status": "refused",
+        "value": null,
+        "comparability": null,
+        "pointEstimateAllowed": false,
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "NORMALIZED_EPS",
+          "CASH_PERIOD_LAG"
+        ],
+        "reasons": [
+          "CASH_UNRECONCILED"
+        ],
+        "signal": false
+      }
+    },
+    {
+      "cik": 63296,
+      "ticker": "MATW",
+      "exchange": null,
+      "price": 32.56,
+      "listingStatus": "exchange-or-share-class-review",
+      "quoteStatus": "entry-quote-evidence-ready",
+      "status": "listing-not-verified"
+    },
+    {
+      "cik": 773141,
+      "ticker": "MDC",
+      "exchange": "NYSE",
+      "price": 41.76,
+      "listingStatus": "ordinary-listing-verified",
+      "quoteStatus": "entry-quote-evidence-ready",
+      "status": "refused",
+      "v3": {
+        "status": "refused",
+        "value": null,
+        "reasons": [
+          "NO_EPS",
+          "NO_GROWTH"
+        ],
+        "warnings": [
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_PERIOD_LAG"
+        ]
+      },
+      "registeredV3": null,
+      "v3ReplayMismatch": false,
+      "v4": {
+        "status": "refused",
+        "value": null,
+        "comparability": null,
+        "pointEstimateAllowed": false,
+        "warnings": [
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_PERIOD_LAG"
+        ],
+        "reasons": [
+          "NO_EPS",
+          "NO_GROWTH"
+        ],
+        "signal": false
+      }
+    },
+    {
+      "cik": 67716,
+      "ticker": "MDU",
+      "exchange": "NYSE",
+      "price": 23.17,
+      "listingStatus": "ordinary-listing-verified",
+      "quoteStatus": "entry-quote-evidence-ready",
+      "status": "refused",
+      "v3": {
+        "status": "refused",
+        "value": null,
+        "reasons": [
+          "NO_EPS",
+          "NO_GROWTH"
+        ],
+        "warnings": [
+          "QUOTE_DATE_UNKNOWN",
+          "EARNINGS_DATE_UNKNOWN"
+        ]
+      },
+      "registeredV3": null,
+      "v3ReplayMismatch": false,
+      "v4": {
+        "status": "refused",
+        "value": null,
+        "comparability": null,
+        "pointEstimateAllowed": false,
+        "warnings": [
+          "QUOTE_DATE_UNKNOWN",
+          "EARNINGS_DATE_UNKNOWN"
+        ],
+        "reasons": [
+          "NO_EPS",
+          "NO_GROWTH"
+        ],
+        "signal": false
+      }
+    },
+    {
+      "cik": 65011,
+      "ticker": "MDP",
+      "exchange": "NYSE",
+      "price": 36.29,
+      "listingStatus": "ordinary-listing-verified",
+      "quoteStatus": "entry-quote-evidence-ready",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 41.32,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_MIDPOINT",
+          "CASH_PERIOD_LAG"
+        ]
+      },
+      "registeredV3": 41.32,
+      "v3ReplayMismatch": false,
+      "v4": {
+        "status": "ok",
+        "value": 45.45,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_MIDPOINT",
+          "CASH_PERIOD_LAG"
+        ],
+        "reasons": [],
+        "signal": true
+      }
+    },
+    {
+      "cik": 70145,
+      "ticker": "NFG",
+      "exchange": "NYSE",
+      "price": 54.63,
+      "listingStatus": "ordinary-listing-verified",
+      "quoteStatus": "entry-quote-evidence-ready",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 38.46,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "REGIME_UNCERTAIN"
+        ]
+      },
+      "registeredV3": 38.46,
+      "v3ReplayMismatch": false,
+      "v4": {
+        "status": "ok",
+        "value": 26.25,
+        "comparability": "scenario",
+        "pointEstimateAllowed": false,
+        "warnings": [
+          "SHORT_HISTORY",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "REGIME_UNCERTAIN",
+          "CASH_UNAVAILABLE"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 1282637,
+      "ticker": "NEU",
+      "exchange": "NYSE",
+      "price": 256.41,
+      "listingStatus": "ordinary-listing-verified",
+      "quoteStatus": "entry-quote-evidence-ready",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 179.73,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_DIVERGENCE",
+          "NORMALIZED_EPS",
+          "CASH_PERIOD_LAG"
+        ]
+      },
+      "registeredV3": 179.73,
+      "v3ReplayMismatch": false,
+      "v4": {
+        "status": "ok",
+        "value": 147.4,
+        "comparability": "scenario",
+        "pointEstimateAllowed": false,
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_DIVERGENCE",
+          "NORMALIZED_EPS",
+          "CASH_PERIOD_LAG"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 73756,
+      "ticker": "OII",
+      "exchange": "NYSE",
+      "price": 62.13,
+      "listingStatus": "ordinary-listing-verified",
+      "quoteStatus": "entry-quote-evidence-ready",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 28.25,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_PERIOD_LAG"
+        ]
+      },
+      "registeredV3": 28.25,
+      "v3ReplayMismatch": false,
+      "v4": {
+        "status": "ok",
+        "value": 31,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_PERIOD_LAG"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 800240,
+      "ticker": "ODP",
+      "exchange": "NYSE",
+      "price": 4.29,
+      "listingStatus": "ordinary-listing-verified",
+      "quoteStatus": "entry-quote-evidence-ready",
+      "status": "refused",
+      "v3": {
+        "status": "refused",
+        "value": null,
+        "reasons": [
+          "NO_EPS",
+          "NO_GROWTH"
+        ],
+        "warnings": [
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_PERIOD_LAG"
+        ]
+      },
+      "registeredV3": null,
+      "v3ReplayMismatch": false,
+      "v4": {
+        "status": "refused",
+        "value": null,
+        "comparability": null,
+        "pointEstimateAllowed": false,
+        "warnings": [
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_PERIOD_LAG"
+        ],
+        "reasons": [
+          "NO_EPS",
+          "NO_GROWTH"
+        ],
+        "signal": false
+      }
+    },
+    {
+      "cik": 1021635,
+      "ticker": "OGE",
+      "exchange": "NYSE",
+      "price": 58.67,
+      "listingStatus": "ordinary-listing-verified",
+      "quoteStatus": "entry-quote-evidence-ready",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 44.8,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_PERIOD_LAG"
+        ]
+      },
+      "registeredV3": 44.8,
+      "v3ReplayMismatch": false,
+      "v4": {
+        "status": "ok",
+        "value": 44.8,
+        "comparability": "scenario",
+        "pointEstimateAllowed": false,
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_PERIOD_LAG",
+          "CASH_UNAVAILABLE"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 74260,
+      "ticker": "ORI",
+      "exchange": "NYSE",
+      "price": 11.3,
+      "listingStatus": "ordinary-listing-verified",
+      "quoteStatus": "entry-quote-evidence-ready",
+      "status": "refused",
+      "v3": {
+        "status": "refused",
+        "value": null,
+        "reasons": [
+          "NO_EPS",
+          "NO_GROWTH"
+        ],
+        "warnings": [
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_PERIOD_LAG"
+        ]
+      },
+      "registeredV3": null,
+      "v3ReplayMismatch": false,
+      "v4": {
+        "status": "refused",
+        "value": null,
+        "comparability": null,
+        "pointEstimateAllowed": false,
+        "warnings": [
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_PERIOD_LAG"
+        ],
+        "reasons": [
+          "NO_EPS",
+          "NO_GROWTH"
+        ],
+        "signal": false
+      }
+    },
+    {
+      "cik": 888491,
+      "ticker": "OHI",
+      "exchange": "NYSE",
+      "price": 25.52,
+      "listingStatus": "ordinary-listing-verified",
+      "quoteStatus": "entry-quote-evidence-ready",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 15.22,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_MIDPOINT",
+          "CASH_PERIOD_LAG"
+        ]
+      },
+      "registeredV3": 8.91,
+      "v3ReplayMismatch": true,
+      "v4": {
+        "status": "ok",
+        "value": 17.32,
+        "comparability": "scenario",
+        "pointEstimateAllowed": false,
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_MIDPOINT",
+          "CASH_PERIOD_LAG",
+          "ROUTE_UNVERIFIED"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 775158,
+      "ticker": "OSK",
+      "exchange": "NYSE",
+      "price": 39.68,
+      "listingStatus": "ordinary-listing-verified",
+      "quoteStatus": "entry-quote-evidence-ready",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 66.01,
+        "reasons": [],
+        "warnings": [
+          "CAPPED_GROWTH",
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_MIDPOINT"
+        ]
+      },
+      "registeredV3": 66.01,
+      "v3ReplayMismatch": false,
+      "v4": {
+        "status": "ok",
+        "value": 83.01,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "CAPPED_GROWTH",
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_MIDPOINT",
+          "PAYOUT_DERIVED",
+          "BASE_TREND_ADJUSTED"
+        ],
+        "reasons": [],
+        "signal": true
+      }
+    },
+    {
+      "cik": 75677,
+      "ticker": "PKG",
+      "exchange": "NYSE",
+      "price": 38.6,
+      "listingStatus": "ordinary-listing-verified",
+      "quoteStatus": "entry-quote-evidence-ready",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 18.53,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_MIDPOINT",
+          "CASH_PERIOD_LAG"
+        ]
+      },
+      "registeredV3": 18.53,
+      "v3ReplayMismatch": false,
+      "v4": {
+        "status": "ok",
+        "value": 15.53,
+        "comparability": "scenario",
+        "pointEstimateAllowed": false,
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_DIVERGENCE",
+          "CASH_MIDPOINT",
+          "CASH_PERIOD_LAG"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 931015,
+      "ticker": "PII",
+      "exchange": "NYSE",
+      "price": 86.45,
+      "listingStatus": "ordinary-listing-verified",
+      "quoteStatus": "entry-quote-evidence-ready",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 50.66,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_MIDPOINT",
+          "CASH_PERIOD_LAG"
+        ]
+      },
+      "registeredV3": 35.21,
+      "v3ReplayMismatch": true,
+      "v4": {
+        "status": "ok",
+        "value": 55.82,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_MIDPOINT",
+          "CASH_PERIOD_LAG"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 1338749,
+      "ticker": "PCH",
+      "exchange": "NASDAQ",
+      "price": 43.4,
+      "listingStatus": "ordinary-listing-verified",
+      "quoteStatus": "entry-quote-evidence-ready",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 30.11,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_MIDPOINT",
+          "NORMALIZED_EPS",
+          "CASH_PERIOD_LAG"
+        ]
+      },
+      "registeredV3": 17.84,
+      "v3ReplayMismatch": true,
+      "v4": {
+        "status": "ok",
+        "value": 34.19,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_MIDPOINT",
+          "NORMALIZED_EPS",
+          "CASH_PERIOD_LAG"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 1068851,
+      "ticker": "PB",
+      "exchange": "NYSE",
+      "price": 45.15,
+      "listingStatus": "ordinary-listing-verified",
+      "quoteStatus": "entry-quote-evidence-ready",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 18.31,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "CLASSIFICATION_UNVERIFIED",
+          "CASH_PERIOD_LAG"
+        ]
+      },
+      "registeredV3": 18.31,
+      "v3ReplayMismatch": false,
+      "v4": {
+        "status": "ok",
+        "value": 19.38,
+        "comparability": "scenario",
+        "pointEstimateAllowed": false,
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "CLASSIFICATION_UNVERIFIED",
+          "CASH_PERIOD_LAG",
+          "ROUTE_UNVERIFIED",
+          "EXCESS_ROE_EXTENDED"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 751652,
+      "ticker": "STR",
+      "exchange": "NYSE",
+      "price": 23.44,
+      "listingStatus": "ordinary-listing-verified",
+      "quoteStatus": "entry-quote-evidence-ready",
+      "status": "refused",
+      "v3": {
+        "status": "refused",
+        "value": null,
+        "reasons": [
+          "CASH_UNRECONCILED"
+        ],
+        "warnings": [
+          "SHORT_HISTORY",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "NORMALIZED_EPS",
+          "REGIME_UNCERTAIN"
+        ]
+      },
+      "registeredV3": 30.05,
+      "v3ReplayMismatch": true,
+      "v4": {
+        "status": "refused",
+        "value": null,
+        "comparability": null,
+        "pointEstimateAllowed": false,
+        "warnings": [
+          "SHORT_HISTORY",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "NORMALIZED_EPS",
+          "REGIME_UNCERTAIN"
+        ],
+        "reasons": [
+          "CASH_UNRECONCILED"
+        ],
+        "signal": false
+      }
+    },
+    {
+      "cik": 720005,
+      "ticker": "RJF",
+      "exchange": "NYSE",
+      "price": 45.04,
+      "listingStatus": "ordinary-listing-verified",
+      "quoteStatus": "entry-quote-evidence-ready",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 33.35,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN"
+        ]
+      },
+      "registeredV3": 33.35,
+      "v3ReplayMismatch": false,
+      "v4": {
+        "status": "ok",
+        "value": 34.29,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "SHORT_HISTORY",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "PAYOUT_DERIVED",
+          "BASE_TREND_ADJUSTED"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 52827,
+      "ticker": "RYN",
+      "exchange": "NYSE",
+      "price": 53.73,
+      "listingStatus": "ordinary-listing-verified",
+      "quoteStatus": "entry-quote-evidence-ready",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 31.12,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_PERIOD_LAG"
+        ]
+      },
+      "registeredV3": 31.12,
+      "v3ReplayMismatch": false,
+      "v4": {
+        "status": "ok",
+        "value": 32.79,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_PERIOD_LAG"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 726728,
+      "ticker": "O",
+      "exchange": null,
+      "price": 43.56,
+      "listingStatus": "exchange-or-share-class-review",
+      "quoteStatus": "entry-quote-evidence-ready",
+      "status": "listing-not-verified"
+    },
+    {
+      "cik": 910606,
+      "ticker": "REG",
+      "exchange": "NYSE",
+      "price": 50,
+      "listingStatus": "ordinary-listing-verified",
+      "quoteStatus": "entry-quote-evidence-ready",
+      "status": "input-missing",
+      "v3": {
+        "status": "refused",
+        "value": null,
+        "reasons": [
+          "V4_RESEARCH_INPUT_MISSING"
+        ],
+        "warnings": [
+          "EDGAR: no fundamentals for REG"
+        ]
+      },
+      "v4": {
+        "status": "input-missing",
+        "value": null,
+        "comparability": null,
+        "pointEstimateAllowed": false,
+        "warnings": [],
+        "reasons": [
+          "V4_RESEARCH_INPUT_MISSING"
+        ],
+        "signal": false
+      }
+    },
+    {
+      "cik": 716643,
+      "ticker": "RGS",
+      "exchange": "NYSE",
+      "price": 16.77,
+      "listingStatus": "ordinary-listing-verified",
+      "quoteStatus": "entry-quote-evidence-ready",
+      "status": "refused",
+      "v3": {
+        "status": "refused",
+        "value": null,
+        "reasons": [
+          "NO_EPS",
+          "NO_GROWTH"
+        ],
+        "warnings": [
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN"
+        ]
+      },
+      "registeredV3": null,
+      "v3ReplayMismatch": false,
+      "v4": {
+        "status": "refused",
+        "value": null,
+        "comparability": null,
+        "pointEstimateAllowed": false,
+        "warnings": [
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN"
+        ],
+        "reasons": [
+          "NO_EPS",
+          "NO_GROWTH"
+        ],
+        "signal": false
+      }
+    },
+    {
+      "cik": 861884,
+      "ticker": "RS",
+      "exchange": "NYSE",
+      "price": 64.14,
+      "listingStatus": "ordinary-listing-verified",
+      "quoteStatus": "entry-quote-evidence-ready",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 37.01,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_MIDPOINT",
+          "NORMALIZED_EPS",
+          "CASH_PERIOD_LAG"
+        ]
+      },
+      "registeredV3": 77.94,
+      "v3ReplayMismatch": true,
+      "v4": {
+        "status": "ok",
+        "value": 31.41,
+        "comparability": "scenario",
+        "pointEstimateAllowed": false,
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_DIVERGENCE",
+          "CASH_MIDPOINT",
+          "NORMALIZED_EPS",
+          "CASH_PERIOD_LAG"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 943819,
+      "ticker": "RMD",
+      "exchange": "NYSE",
+      "price": 46.84,
+      "listingStatus": "ordinary-listing-verified",
+      "quoteStatus": "entry-quote-evidence-ready",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 21.35,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN"
+        ]
+      },
+      "registeredV3": 21.35,
+      "v3ReplayMismatch": false,
+      "v4": {
+        "status": "ok",
+        "value": 20.57,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 866729,
+      "ticker": "SCHL",
+      "exchange": "NASDAQ",
+      "price": 29.61,
+      "listingStatus": "ordinary-listing-verified",
+      "quoteStatus": "entry-quote-evidence-ready",
+      "status": "refused",
+      "v3": {
+        "status": "refused",
+        "value": null,
+        "reasons": [
+          "CASH_UNRECONCILED"
+        ],
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_PERIOD_LAG"
+        ]
+      },
+      "registeredV3": null,
+      "v3ReplayMismatch": false,
+      "v4": {
+        "status": "refused",
+        "value": null,
+        "comparability": null,
+        "pointEstimateAllowed": false,
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_PERIOD_LAG"
+        ],
+        "reasons": [
+          "CASH_UNRECONCILED"
+        ],
+        "signal": false
+      }
+    },
+    {
+      "cik": 310142,
+      "ticker": "SXT",
+      "exchange": "NYSE",
+      "price": 38.22,
+      "listingStatus": "ordinary-listing-verified",
+      "quoteStatus": "entry-quote-evidence-ready",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 31.65,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_PERIOD_LAG"
+        ]
+      },
+      "registeredV3": 31.65,
+      "v3ReplayMismatch": false,
+      "v4": {
+        "status": "ok",
+        "value": 28.74,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_PERIOD_LAG"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 89089,
+      "ticker": "SCI",
+      "exchange": "NYSE",
+      "price": 15.01,
+      "listingStatus": "ordinary-listing-verified",
+      "quoteStatus": "entry-quote-evidence-ready",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 12.22,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_MIDPOINT",
+          "CASH_PERIOD_LAG"
+        ]
+      },
+      "registeredV3": 12.22,
+      "v3ReplayMismatch": false,
+      "v4": {
+        "status": "ok",
+        "value": 13.71,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_MIDPOINT",
+          "CASH_PERIOD_LAG"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 832988,
+      "ticker": "SIG",
+      "exchange": null,
+      "price": 62.77,
+      "listingStatus": "registration-table-unverified",
+      "quoteStatus": "entry-quote-evidence-ready",
+      "status": "listing-not-verified"
+    },
+    {
+      "cik": 1040971,
+      "ticker": "SLG",
+      "exchange": "NYSE",
+      "price": 80.32,
+      "listingStatus": "ordinary-listing-verified",
+      "quoteStatus": "entry-quote-evidence-ready",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 53.13,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_MIDPOINT",
+          "NORMALIZED_EPS",
+          "CASH_PERIOD_LAG"
+        ]
+      },
+      "registeredV3": 53.13,
+      "v3ReplayMismatch": false,
+      "v4": {
+        "status": "ok",
+        "value": 47.91,
+        "comparability": "scenario",
+        "pointEstimateAllowed": false,
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_MIDPOINT",
+          "NORMALIZED_EPS",
+          "CASH_PERIOD_LAG"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 893538,
+      "ticker": "SM",
+      "exchange": "NYSE",
+      "price": 58.99,
+      "listingStatus": "ordinary-listing-verified",
+      "quoteStatus": "entry-quote-evidence-ready",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 29.42,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "NORMALIZED_EPS",
+          "OWNER_BASE_GAP",
+          "CASH_PERIOD_LAG"
+        ]
+      },
+      "registeredV3": 29.42,
+      "v3ReplayMismatch": false,
+      "v4": {
+        "status": "ok",
+        "value": 29.42,
+        "comparability": "scenario",
+        "pointEstimateAllowed": false,
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "NORMALIZED_EPS",
+          "OWNER_BASE_GAP",
+          "CASH_PERIOD_LAG",
+          "CASH_UNAVAILABLE"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 1428669,
+      "ticker": "SWI",
+      "exchange": "NYSE",
+      "price": 54.12,
+      "listingStatus": "ordinary-listing-verified",
+      "quoteStatus": "entry-quote-evidence-ready",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 10.4,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "NORMALIZED_EPS",
+          "CASH_PERIOD_LAG"
+        ]
+      },
+      "registeredV3": 10.4,
+      "v3ReplayMismatch": false,
+      "v4": {
+        "status": "ok",
+        "value": 11.95,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "NORMALIZED_EPS",
+          "CASH_PERIOD_LAG"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 91767,
+      "ticker": "SON",
+      "exchange": "NYSE",
+      "price": 31.01,
+      "listingStatus": "ordinary-listing-verified",
+      "quoteStatus": "entry-quote-evidence-ready",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 27.88,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN"
+        ]
+      },
+      "registeredV3": 27.88,
+      "v3ReplayMismatch": false,
+      "v4": {
+        "status": "ok",
+        "value": 31.13,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN"
+        ],
+        "reasons": [],
+        "signal": true
+      }
+    },
+    {
+      "cik": 823094,
+      "ticker": "BID",
+      "exchange": "NYSE",
+      "price": 36.19,
+      "listingStatus": "ordinary-listing-verified",
+      "quoteStatus": "entry-quote-evidence-ready",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 24.96,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_PERIOD_LAG"
+        ]
+      },
+      "registeredV3": 24.96,
+      "v3ReplayMismatch": false,
+      "v4": {
+        "status": "ok",
+        "value": 24.96,
+        "comparability": "scenario",
+        "pointEstimateAllowed": false,
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_PERIOD_LAG",
+          "CASH_UNAVAILABLE"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 815065,
+      "ticker": "STE",
+      "exchange": "NYSE",
+      "price": 37.8,
+      "listingStatus": "ordinary-listing-verified",
+      "quoteStatus": "entry-quote-evidence-ready",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 21.32,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_DIVERGENCE",
+          "NORMALIZED_EPS",
+          "CASH_PERIOD_LAG"
+        ]
+      },
+      "registeredV3": 21.32,
+      "v3ReplayMismatch": false,
+      "v4": {
+        "status": "ok",
+        "value": 27.97,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_DIVERGENCE",
+          "NORMALIZED_EPS",
+          "CASH_PERIOD_LAG"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 1013934,
+      "ticker": "STRA",
+      "exchange": "NASDAQ",
+      "price": 56.02,
+      "listingStatus": "ordinary-listing-verified",
+      "quoteStatus": "entry-quote-evidence-ready",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 125.25,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "NORMALIZED_EPS",
+          "CASH_PERIOD_LAG"
+        ]
+      },
+      "registeredV3": 125.25,
+      "v3ReplayMismatch": false,
+      "v4": {
+        "status": "ok",
+        "value": 126.04,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "NORMALIZED_EPS",
+          "CASH_PERIOD_LAG"
+        ],
+        "reasons": [],
+        "signal": true
+      }
+    },
+    {
+      "cik": 95521,
+      "ticker": "SVU",
+      "exchange": "NYSE",
+      "price": 3.91,
+      "listingStatus": "ordinary-listing-verified",
+      "quoteStatus": "entry-quote-evidence-ready",
+      "status": "refused",
+      "v3": {
+        "status": "refused",
+        "value": null,
+        "reasons": [
+          "NO_EPS",
+          "NO_GROWTH"
+        ],
+        "warnings": [
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_PERIOD_LAG"
+        ]
+      },
+      "registeredV3": null,
+      "v3ReplayMismatch": false,
+      "v4": {
+        "status": "refused",
+        "value": null,
+        "comparability": null,
+        "pointEstimateAllowed": false,
+        "warnings": [
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_PERIOD_LAG"
+        ],
+        "reasons": [
+          "NO_EPS",
+          "NO_GROWTH"
+        ],
+        "signal": false
+      }
+    },
+    {
+      "cik": 719739,
+      "ticker": "SIVB",
+      "exchange": "NASDAQ",
+      "price": 65.67,
+      "listingStatus": "ordinary-listing-verified",
+      "quoteStatus": "entry-quote-evidence-ready",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 43.99,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_PERIOD_LAG"
+        ]
+      },
+      "registeredV3": 43.99,
+      "v3ReplayMismatch": false,
+      "v4": {
+        "status": "ok",
+        "value": 43.99,
+        "comparability": "scenario",
+        "pointEstimateAllowed": false,
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_PERIOD_LAG",
+          "ROUTE_UNVERIFIED"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 18349,
+      "ticker": "SNV",
+      "exchange": "NYSE",
+      "price": 2.52,
+      "listingStatus": "ordinary-listing-verified",
+      "quoteStatus": "entry-quote-evidence-ready",
+      "status": "refused",
+      "v3": {
+        "status": "refused",
+        "value": null,
+        "reasons": [
+          "NON_POSITIVE_EPS",
+          "NO_GROWTH"
+        ],
+        "warnings": [
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN"
+        ]
+      },
+      "registeredV3": null,
+      "v3ReplayMismatch": false,
+      "v4": {
+        "status": "refused",
+        "value": null,
+        "comparability": null,
+        "pointEstimateAllowed": false,
+        "warnings": [
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN"
+        ],
+        "reasons": [
+          "NON_POSITIVE_EPS",
+          "NO_GROWTH"
+        ],
+        "signal": false
+      }
+    },
+    {
+      "cik": 814184,
+      "ticker": "TCB",
+      "exchange": "NYSE",
+      "price": 13.5,
+      "listingStatus": "ordinary-listing-verified",
+      "quoteStatus": "entry-quote-evidence-ready",
+      "status": "refused",
+      "v3": {
+        "status": "refused",
+        "value": null,
+        "reasons": [
+          "CASH_UNRECONCILED"
+        ],
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN"
+        ]
+      },
+      "registeredV3": null,
+      "v3ReplayMismatch": false,
+      "v4": {
+        "status": "refused",
+        "value": null,
+        "comparability": null,
+        "pointEstimateAllowed": false,
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN"
+        ],
+        "reasons": [
+          "CASH_UNRECONCILED"
+        ],
+        "signal": false
+      }
+    },
+    {
+      "cik": 97216,
+      "ticker": "TEX",
+      "exchange": "NYSE",
+      "price": 31.98,
+      "listingStatus": "ordinary-listing-verified",
+      "quoteStatus": "entry-quote-evidence-ready",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 10.67,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "NORMALIZED_EPS",
+          "REGIME_UNCERTAIN",
+          "CASH_PERIOD_LAG"
+        ]
+      },
+      "registeredV3": 10.67,
+      "v3ReplayMismatch": false,
+      "v4": {
+        "status": "ok",
+        "value": 6.58,
+        "comparability": "scenario",
+        "pointEstimateAllowed": false,
+        "warnings": [
+          "SHORT_HISTORY",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "NORMALIZED_EPS",
+          "REGIME_UNCERTAIN",
+          "CASH_PERIOD_LAG",
+          "CASH_UNAVAILABLE",
+          "BASE_TREND_ADJUSTED"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 730263,
+      "ticker": "THO",
+      "exchange": "NYSE",
+      "price": 41.91,
+      "listingStatus": "ordinary-listing-verified",
+      "quoteStatus": "entry-quote-evidence-ready",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 28.2,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "QUOTE_DATE_UNKNOWN"
+        ]
+      },
+      "registeredV3": 12.87,
+      "v3ReplayMismatch": true,
+      "v4": {
+        "status": "ok",
+        "value": 25.68,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "QUOTE_DATE_UNKNOWN"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 864749,
+      "ticker": "TRMB",
+      "exchange": "NASDAQ",
+      "price": 63.26,
+      "listingStatus": "ordinary-listing-verified",
+      "quoteStatus": "entry-quote-evidence-ready",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 15.68,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN"
+        ]
+      },
+      "registeredV3": 15.68,
+      "v3ReplayMismatch": false,
+      "v4": {
+        "status": "ok",
+        "value": 15.68,
+        "comparability": "scenario",
+        "pointEstimateAllowed": false,
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_UNAVAILABLE"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 99780,
+      "ticker": "TRN",
+      "exchange": "NYSE",
+      "price": 39.27,
+      "listingStatus": "ordinary-listing-verified",
+      "quoteStatus": "entry-quote-evidence-ready",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 13.86,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "NORMALIZED_EPS",
+          "CASH_PERIOD_LAG"
+        ]
+      },
+      "registeredV3": 13.86,
+      "v3ReplayMismatch": false,
+      "v4": {
+        "status": "ok",
+        "value": 13.86,
+        "comparability": "scenario",
+        "pointEstimateAllowed": false,
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "NORMALIZED_EPS",
+          "CASH_PERIOD_LAG",
+          "CASH_UNAVAILABLE"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 36146,
+      "ticker": "TRMK",
+      "exchange": "NASDAQ",
+      "price": 23.05,
+      "listingStatus": "ordinary-listing-verified",
+      "quoteStatus": "entry-quote-evidence-ready",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 14.64,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "CLASSIFICATION_UNVERIFIED",
+          "CASH_PERIOD_LAG"
+        ]
+      },
+      "registeredV3": 14.64,
+      "v3ReplayMismatch": false,
+      "v4": {
+        "status": "ok",
+        "value": 14.7,
+        "comparability": "scenario",
+        "pointEstimateAllowed": false,
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "CLASSIFICATION_UNVERIFIED",
+          "CASH_PERIOD_LAG",
+          "ROUTE_UNVERIFIED",
+          "EXCESS_ROE_EXTENDED"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 1008654,
+      "ticker": "TUP",
+      "exchange": "NYSE",
+      "price": 74.35,
+      "listingStatus": "ordinary-listing-verified",
+      "quoteStatus": "entry-quote-evidence-ready",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 48.11,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_PERIOD_LAG"
+        ]
+      },
+      "registeredV3": 48.11,
+      "v3ReplayMismatch": false,
+      "v4": {
+        "status": "ok",
+        "value": 47.98,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_PERIOD_LAG"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 884614,
+      "ticker": "UGI",
+      "exchange": "NYSE",
+      "price": 35.07,
+      "listingStatus": "ordinary-listing-verified",
+      "quoteStatus": "entry-quote-evidence-ready",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 30.11,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "REGIME_UNCERTAIN"
+        ]
+      },
+      "registeredV3": 30.11,
+      "v3ReplayMismatch": false,
+      "v4": {
+        "status": "ok",
+        "value": 21.83,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "SHORT_HISTORY",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "REGIME_UNCERTAIN",
+          "BASE_TREND_ADJUSTED"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 798949,
+      "ticker": "UNT",
+      "exchange": "NYSE",
+      "price": 47.88,
+      "listingStatus": "ordinary-listing-verified",
+      "quoteStatus": "entry-quote-evidence-ready",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 38.52,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_PERIOD_LAG"
+        ]
+      },
+      "registeredV3": 38.52,
+      "v3ReplayMismatch": false,
+      "v4": {
+        "status": "ok",
+        "value": 38.52,
+        "comparability": "scenario",
+        "pointEstimateAllowed": false,
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_PERIOD_LAG",
+          "CASH_UNAVAILABLE"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 102037,
+      "ticker": "UVV",
+      "exchange": "NYSE",
+      "price": 54.44,
+      "listingStatus": "ordinary-listing-verified",
+      "quoteStatus": "entry-quote-evidence-ready",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 65.84,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_PERIOD_LAG"
+        ]
+      },
+      "registeredV3": 65.84,
+      "v3ReplayMismatch": false,
+      "v4": {
+        "status": "ok",
+        "value": 56.41,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_PERIOD_LAG"
+        ],
+        "reasons": [],
+        "signal": true
+      }
+    },
+    {
+      "cik": 102379,
+      "ticker": "URS",
+      "exchange": "NYSE",
+      "price": 41.94,
+      "listingStatus": "ordinary-listing-verified",
+      "quoteStatus": "entry-quote-evidence-ready",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 37.95,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "NORMALIZED_EPS",
+          "CASH_PERIOD_LAG"
+        ]
+      },
+      "registeredV3": 37.95,
+      "v3ReplayMismatch": false,
+      "v4": {
+        "status": "ok",
+        "value": 37.95,
+        "comparability": "scenario",
+        "pointEstimateAllowed": false,
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "NORMALIZED_EPS",
+          "CASH_PERIOD_LAG",
+          "CASH_UNAVAILABLE",
+          "ROUTE_UNVERIFIED"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 102741,
+      "ticker": "VAL",
+      "exchange": "NYSE",
+      "price": 66.32,
+      "listingStatus": "ordinary-listing-verified",
+      "quoteStatus": "entry-quote-evidence-ready",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 50.98,
+        "reasons": [],
+        "warnings": [
+          "CAPPED_GROWTH",
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_MIDPOINT",
+          "NORMALIZED_EPS"
+        ]
+      },
+      "registeredV3": 50.98,
+      "v3ReplayMismatch": false,
+      "v4": {
+        "status": "ok",
+        "value": 62.7,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "CAPPED_GROWTH",
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_MIDPOINT",
+          "NORMALIZED_EPS",
+          "PAYOUT_DERIVED",
+          "BASE_TREND_ADJUSTED"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 1052100,
+      "ticker": "WDR",
+      "exchange": null,
+      "price": 39.49,
+      "listingStatus": "exchange-or-share-class-review",
+      "quoteStatus": "entry-quote-evidence-ready",
+      "status": "listing-not-verified"
+    },
+    {
+      "cik": 801337,
+      "ticker": "WBS",
+      "exchange": "NYSE",
+      "price": 22.17,
+      "listingStatus": "ordinary-listing-verified",
+      "quoteStatus": "entry-quote-evidence-ready",
+      "status": "refused",
+      "v3": {
+        "status": "refused",
+        "value": null,
+        "reasons": [
+          "NO_EPS",
+          "NO_GROWTH"
+        ],
+        "warnings": [
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN"
+        ]
+      },
+      "registeredV3": null,
+      "v3ReplayMismatch": false,
+      "v4": {
+        "status": "refused",
+        "value": null,
+        "comparability": null,
+        "pointEstimateAllowed": false,
+        "warnings": [
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN"
+        ],
+        "reasons": [
+          "NO_EPS",
+          "NO_GROWTH"
+        ],
+        "signal": false
+      }
+    },
+    {
+      "cik": 828916,
+      "ticker": "WRI",
+      "exchange": "NYSE",
+      "price": 28.72,
+      "listingStatus": "ordinary-listing-verified",
+      "quoteStatus": "entry-quote-evidence-ready",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 4.88,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "NORMALIZED_EPS",
+          "CASH_PERIOD_LAG"
+        ]
+      },
+      "registeredV3": 4.88,
+      "v3ReplayMismatch": false,
+      "v4": {
+        "status": "ok",
+        "value": 4.37,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "NORMALIZED_EPS",
+          "CASH_PERIOD_LAG"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 311094,
+      "ticker": "WABC",
+      "exchange": "NASDAQ",
+      "price": 44.47,
+      "listingStatus": "ordinary-listing-verified",
+      "quoteStatus": "entry-quote-evidence-ready",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 20.87,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "CLASSIFICATION_UNVERIFIED",
+          "CASH_PERIOD_LAG"
+        ]
+      },
+      "registeredV3": 20.87,
+      "v3ReplayMismatch": false,
+      "v4": {
+        "status": "ok",
+        "value": 22.72,
+        "comparability": "scenario",
+        "pointEstimateAllowed": false,
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "CLASSIFICATION_UNVERIFIED",
+          "CASH_PERIOD_LAG",
+          "ROUTE_UNVERIFIED",
+          "EXCESS_ROE_EXTENDED"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 1103601,
+      "ticker": "WGL",
+      "exchange": "NYSE",
+      "price": 41.73,
+      "listingStatus": "ordinary-listing-verified",
+      "quoteStatus": "entry-quote-evidence-ready",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 41.64,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "OWNER_BASE_GAP"
+        ]
+      },
+      "registeredV3": 41.64,
+      "v3ReplayMismatch": false,
+      "v4": {
+        "status": "ok",
+        "value": 27.21,
+        "comparability": "scenario",
+        "pointEstimateAllowed": false,
+        "warnings": [
+          "SHORT_HISTORY",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "OWNER_BASE_GAP",
+          "CASH_UNAVAILABLE",
+          "ROUTE_UNVERIFIED",
+          "PAYOUT_DERIVED",
+          "BASE_TREND_ADJUSTED"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 719955,
+      "ticker": "WSM",
+      "exchange": "NYSE",
+      "price": 43.6,
+      "listingStatus": "ordinary-listing-verified",
+      "quoteStatus": "entry-quote-evidence-ready",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 31.46,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_MIDPOINT",
+          "CASH_PERIOD_LAG"
+        ]
+      },
+      "registeredV3": 31.46,
+      "v3ReplayMismatch": false,
+      "v4": {
+        "status": "ok",
+        "value": 34.08,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_MIDPOINT",
+          "CASH_PERIOD_LAG"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    }
+  ]
+}

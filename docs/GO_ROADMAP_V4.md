@@ -427,4 +427,5 @@ GO 门禁还会核对独立复核证据的 `policyHash`、`protocolHash` 和 `ar
 - **冻结**：不再在 2015 诊断样本上改阈值、成员或结果标签；当前证据修复口径只作为诊断/开发口径，进入确认协议前需重新预注册。
 - **唯一决定性实验**：新的独立预注册样本上的一次性 V3/V4 paired 结果与门禁评估；候选为 2013 MidCap 400，但必须先建立并冻结 V4 arm 后再读取其结果。
 - **已登记的新确认 arm**：`scripts/research/v4-confirmatory-preregistration-2013-midcap-v4.json`。2013 MidCap 400（`decisionAt=2013-01-30`）现为 V4 的唯一新确认样本；登记时点早于 V4 入场值和结果计算。2015 select-sector 样本因已做 V4 预演，继续作为 development。
+- **MidCap V4 入场数据恢复结果**：从工作区 SEC companyfacts snapshot cache 与 SEC companyfacts API 补回 116 家 listing-verified 公司的入场前申报，写入 `scripts/research/v4-evidence/midcap-400-companyfacts-asof-2013-restored.json.gz`（保留每家来源与快照/API SHA-256）。随后生成的 V4 入场值（`npm run research:v4:midcap-v4-entry`）显示：400 家 roster 中 128 家入场行、116 家 listing verified；V4 输出 100 家、point estimate/comparable 51 家、scenario 47 家、non-comparable 2 家、V4 正信号 **13 家**；重算 V3 正信号 17 家。与旧 continuation 记录相比 11 家 V3 数值不同（当前 v3 代码版本差异，已记录）。V4 outcome 与最终门禁评分尚未计算。
 - **下一次重新考虑 GO 的条件**：新样本通过预注册门禁，且非实现者完成独立复核并签署；如果候选仍不如 V3，保留 V3 生产并推进模型改进。
