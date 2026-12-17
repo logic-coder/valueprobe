@@ -346,13 +346,14 @@ npm run research:v4:go-gate
 - `independentApproval=false`
 - `independentReview evidence missing`
 
-GO 门禁还会核对独立复核证据的 `policyHash`、`protocolHash` 和 `artifactHashes`（`freeze`/`panel`/`score` 当前 SHA-256）；风险预算和验证报告在签署时会被改写，因此不做自哈希。**新样本预注册检查尚未实现（代码中为 TODO），阶段 4 前必须补上，不能让 GO 门禁在缺少新样本时通过。**
+GO 门禁还会核对独立复核证据的 `policyHash`、`protocolHash` 和 `artifactHashes`（`freeze`/`panel`/`score` 当前 SHA-256）；风险预算和验证报告在签署时会被改写，因此不做自哈希。新样本预注册检查已实现：GO 门禁会读取 [v4-release-new-sample-preregistration.json](</D:/doc/AI/fairvalue/scripts/research/v4-release-new-sample-preregistration.json>)，校验 schema/role/status、候选策略哈希与 base protocol 哈希、决策日与 2015 发布样本不同、必需门禁与 stage 3 的行业最小样本 5，以及 scored 标记一致性；缺失或不合法会作为 `newSamplePreregistration: ...` blocker。
 
 ### 6.3 新样本身份与预注册
 
 - "预注册的新样本"不能是当前 2015 样本补证据后重评分
 - 必须指定新样本的来源、选择规则和预注册时点
 - 新样本与当前 2015 样本必须独立（不共用 issuers 或不共用 decision date）
+- **已登记的候选新样本**：`select-sector-2015-03-03-v4-shadow-12`，沿用 2015 continuation cohort 的 143 家 roster 与 `decisionAt=2015-03-03`，与 2015-12-31 发布样本决策日不同；候选为当前发布策略 `v4-shadow-12`，注册时点 `2026-12-17T02:55:00Z`。该样本尚 `scored=false`，需要在读取 v4 结果前完成评分与证书。
 
 ### 6.4 验收流程
 

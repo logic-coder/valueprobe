@@ -56,6 +56,35 @@ function passingFreeze (scoreHash = 'abc123') {
 
 const passingFreezeVerification = { pass: true, total: 10, passed: 10, mismatches: [] }
 
+function passingNewSample (overrides = {}) {
+  return {
+    schemaVersion: 'v4-release-new-sample-preregistration-1',
+    role: 'v4-release-new-sample-preregistration',
+    registrationId: 'test-registration',
+    status: 'registered-before-scoring',
+    registeredAt: '2026-12-17T00:00:00Z',
+    candidate: { id: 'symmetricBlend', policyVersion: 'v4-shadow-12', policySha256: 'policy-hash' },
+    baseline: 'v3',
+    universe: { source: 'test-source', selectionRule: 'test-selection', size: 143, decisionAt: '2015-03-03', observedAt: '2014-12-31' },
+    independence: { releaseSampleDecisionAt: '2015-12-31', decisionDateDifferentFromRelease: true, rule: 'different decision date' },
+    protocol: { baseProtocolVersion: 'v4', baseProtocolHash: 'protocol-hash' },
+    gates: {
+      minimumResolvedSignals: 20,
+      minimumPairedIssuers: 20,
+      economicMargin: 0.02,
+      maximumUnresolvedSignalShare: 0.25,
+      maximumRefusalRate: 0.25,
+      maximumMissedOpportunityRegression: 0.05,
+      maximumSectorOverturnRegression: 0.05,
+      oneSidedConfidence: 0.95,
+      minimumSectorSignals: 5,
+    },
+    scored: false,
+    scoreArtifact: null,
+    ...overrides,
+  }
+}
+
 describe('v4-go-readiness', () => {
   it('current artifacts: ready=false with release sample failures and independent approval blocker', () => {
     const result = evaluateGoReadiness()
@@ -64,6 +93,7 @@ describe('v4-go-readiness', () => {
     expect(result.blockers.some((b) => b.startsWith('failed release gates:'))).toBe(true)
     expect(result.blockers).toContain('independentApproval=false')
     expect(result.blockers).toContain('independentReview evidence missing')
+    expect(result.blockers.some((b) => b.startsWith('newSamplePreregistration'))).toBe(false)
   })
 
   it('all-pass mock: ready=true', () => {
@@ -75,9 +105,43 @@ describe('v4-go-readiness', () => {
       freeze: passingFreeze(scoreHash),
       freezeVerification: passingFreezeVerification,
       scoreFileHash: scoreHash,
+      newSampleRegistration: passingNewSample(),
     })
     expect(result.ready).toBe(true)
     expect(result.blockers).toHaveLength(0)
+  })
+
+  it('requires a pre-registered new sample before GO can pass', () => {
+    const report = passingReport()
+    const scoreHash = report.releaseSample.scoreSha256
+    const result = evaluateGoReadiness({
+      report,
+      score: passingScore(),
+      freeze: passingFreeze(scoreHash),
+      freezeVerification: passingFreezeVerification,
+      scoreFileHash: scoreHash,
+      newSampleRegistration: null,
+    })
+    expect(result.ready).toBe(false)
+    expect(result.blockers).toContain('newSamplePreregistration: new sample pre-registration missing')
+  })
+
+  it('rejects a pre-registered new sample that reuses the release decision date', () => {
+    const report = passingReport()
+    const scoreHash = report.releaseSample.scoreSha256
+    const registration = passingNewSample()
+    registration.universe.decisionAt = '2015-12-31'
+    registration.independence.decisionDateDifferentFromRelease = false
+    const result = evaluateGoReadiness({
+      report,
+      score: passingScore(),
+      freeze: passingFreeze(scoreHash),
+      freezeVerification: passingFreezeVerification,
+      scoreFileHash: scoreHash,
+      newSampleRegistration: registration,
+    })
+    expect(result.ready).toBe(false)
+    expect(result.blockers.some((b) => b.includes('decision date'))).toBe(true)
   })
 
   it('release sample any gate failure: ready=false', () => {
@@ -91,6 +155,7 @@ describe('v4-go-readiness', () => {
       freeze: passingFreeze(scoreHash),
       freezeVerification: passingFreezeVerification,
       scoreFileHash: scoreHash,
+      newSampleRegistration: passingNewSample(),
     })
     expect(result.ready).toBe(false)
     expect(result.blockers.some((b) => b.includes('maximumUnresolvedShare'))).toBe(true)
@@ -105,6 +170,7 @@ describe('v4-go-readiness', () => {
       freeze: passingFreeze('yet_another_hash'),
       freezeVerification: passingFreezeVerification,
       scoreFileHash: 'actual_file_hash',
+      newSampleRegistration: passingNewSample(),
     })
     expect(result.ready).toBe(false)
     expect(result.blockers.some((b) => b.includes('scoreSha256 mismatch'))).toBe(true)
@@ -120,6 +186,7 @@ describe('v4-go-readiness', () => {
       freeze: passingFreeze(scoreHash),
       freezeVerification: passingFreezeVerification,
       scoreFileHash: scoreHash,
+      newSampleRegistration: passingNewSample(),
     })
     expect(result.ready).toBe(false)
     expect(result.blockers).toContain('independentReview evidence missing')
@@ -135,6 +202,7 @@ describe('v4-go-readiness', () => {
       freeze: passingFreeze(scoreHash),
       freezeVerification: passingFreezeVerification,
       scoreFileHash: scoreHash,
+      newSampleRegistration: passingNewSample(),
     })
     expect(result.ready).toBe(false)
     expect(result.blockers.some((b) => b.includes('not independent'))).toBe(true)
@@ -150,6 +218,7 @@ describe('v4-go-readiness', () => {
       freeze: passingFreeze(scoreHash),
       freezeVerification: passingFreezeVerification,
       scoreFileHash: scoreHash,
+      newSampleRegistration: passingNewSample(),
     })
     expect(result.ready).toBe(false)
     expect(result.blockers).toContain('independentReview artifactHash mismatch: score')

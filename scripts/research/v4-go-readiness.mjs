@@ -28,8 +28,61 @@ const REVIEW_ARTIFACT_FILES = {
   score: 'public/research/v4-release-sample-outcome-score.json',
 }
 
+export const NEW_SAMPLE_PREREGISTRATION_FILE = 'scripts/research/v4-release-new-sample-preregistration.json'
+
 export function reviewArtifactHashes () {
   return Object.fromEntries(Object.entries(REVIEW_ARTIFACT_FILES).map(([key, path]) => [key, sha256(path)]))
+}
+
+/**
+ * Validate the pre-registered independent sample required before a GO decision.
+ * The 2015 release sample may not be re-used; the new sample needs a distinct
+ * decision date, a candidate arm frozen before scoring, and pre-registered gates.
+ */
+export function validateNewSamplePreregistration (registration, { expectedPolicySha256 = null, expectedProtocolHash = null, releaseDecisionAt = null } = {}) {
+  if (!registration) return { valid: false, issues: ['new sample pre-registration missing'] }
+  const issues = []
+  const requireString = (value, label) => {
+    if (typeof value !== 'string' || value.length === 0) issues.push(`new sample pre-registration missing ${label}`)
+  }
+  if (registration.schemaVersion !== 'v4-release-new-sample-preregistration-1') issues.push('new sample pre-registration schemaVersion mismatch')
+  if (registration.role !== 'v4-release-new-sample-preregistration') issues.push('new sample pre-registration role mismatch')
+  if (registration.status !== 'registered-before-scoring') issues.push('new sample pre-registration is not marked registered-before-scoring')
+  if (!Number.isFinite(Date.parse(registration.registeredAt))) issues.push('new sample pre-registration missing valid registeredAt')
+  requireString(registration.registrationId, 'registrationId')
+  requireString(registration.candidate?.id, 'candidate.id')
+  requireString(registration.candidate?.policyVersion, 'candidate.policyVersion')
+  requireString(registration.candidate?.policySha256, 'candidate.policySha256')
+  if (expectedPolicySha256 && registration.candidate?.policySha256 !== expectedPolicySha256) {
+    issues.push('new sample pre-registration candidate policySha256 does not match the release candidate')
+  }
+  if (registration.baseline !== 'v3') issues.push('new sample pre-registration baseline must be v3')
+  if (expectedProtocolHash && registration.protocol?.baseProtocolHash !== expectedProtocolHash) {
+    issues.push('new sample pre-registration baseProtocolHash does not match the current protocol')
+  }
+  const universe = registration.universe ?? {}
+  requireString(universe.source, 'universe.source')
+  requireString(universe.selectionRule, 'universe.selectionRule')
+  if (!Number.isInteger(universe.size) || universe.size <= 0) issues.push('new sample pre-registration universe.size must be a positive integer')
+  if (!Number.isFinite(Date.parse(universe.decisionAt))) issues.push('new sample pre-registration universe.decisionAt is missing or invalid')
+  if (!Number.isFinite(Date.parse(universe.observedAt))) issues.push('new sample pre-registration universe.observedAt is missing or invalid')
+  const independence = registration.independence ?? {}
+  if (independence.decisionDateDifferentFromRelease !== true) issues.push('new sample pre-registration must declare a decision date different from the release sample')
+  if (!Number.isFinite(Date.parse(independence.releaseSampleDecisionAt))) issues.push('new sample pre-registration missing releaseSampleDecisionAt')
+  if (independence.releaseSampleDecisionAt === universe.decisionAt) issues.push('new sample pre-registration decision date equals the release sample decision date')
+  if (releaseDecisionAt && independence.releaseSampleDecisionAt !== releaseDecisionAt) {
+    issues.push('new sample pre-registration releaseSampleDecisionAt does not match the released panel')
+  }
+  requireString(independence.rule, 'independence.rule')
+  const gates = registration.gates ?? {}
+  for (const key of ['minimumResolvedSignals', 'minimumPairedIssuers', 'economicMargin', 'maximumUnresolvedSignalShare', 'maximumRefusalRate', 'maximumMissedOpportunityRegression', 'maximumSectorOverturnRegression', 'oneSidedConfidence']) {
+    if (!Number.isFinite(gates[key])) issues.push(`new sample pre-registration gate missing: ${key}`)
+  }
+  if (!Number.isFinite(gates.minimumSectorSignals) || gates.minimumSectorSignals < 5) {
+    issues.push('new sample pre-registration minimumSectorSignals must be at least the stage 3 minimum of 5')
+  }
+  if (registration.scored === true && !registration.scoreArtifact) issues.push('new sample is marked scored but has no scoreArtifact')
+  return { valid: issues.length === 0, issues }
 }
 
 const REQUIRED_RELEASE_GATES = [
@@ -147,7 +200,7 @@ export function validateIndependentReviewEvidence (report, { expectedArtifacts =
   return { valid: issues.length === 0, issues }
 }
 
-export function evaluateGoReadiness ({ report, score, freeze, independentReviewEvidence, freezeVerification, scoreFileHash } = {}) {
+export function evaluateGoReadiness ({ report, score, freeze, independentReviewEvidence, freezeVerification, scoreFileHash, newSampleRegistration } = {}) {
   // Allow injecting mocks for testing; otherwise read from files
   report = report ?? readJson('public/research/v4-research-validation.json')
   score = score ?? readJson('public/research/v4-release-sample-outcome-score.json')
@@ -227,8 +280,21 @@ export function evaluateGoReadiness ({ report, score, freeze, independentReviewE
     blockers.push(`freeze hash verification failed: ${freezeVerification.mismatches.length} mismatch(es)`)
   }
 
-  // 11. Future new sample pre-registration (TODO for stage 4)
-  // Not yet enforced; left as a documented TODO
+  // 11. Independent pre-registered sample (not a re-score of the 2015 release sample)
+  let registration = newSampleRegistration
+  if (registration === undefined) {
+    try { registration = readJson(NEW_SAMPLE_PREREGISTRATION_FILE) } catch { registration = null }
+  }
+  let releaseDecisionAt = null
+  if (typeof report.releaseSample?.panel === 'string') {
+    try { releaseDecisionAt = readJson(report.releaseSample.panel)?.decisionAt ?? null } catch { releaseDecisionAt = null }
+  }
+  const newSampleValidation = validateNewSamplePreregistration(registration, {
+    expectedPolicySha256: report.releaseCandidatePolicySha256 ?? null,
+    expectedProtocolHash: report.protocolHash ?? null,
+    releaseDecisionAt,
+  })
+  for (const issue of newSampleValidation.issues) blockers.push(`newSamplePreregistration: ${issue}`)
 
   return {
     ready: blockers.length === 0,

@@ -1,0 +1,65 @@
+{
+  "schemaVersion": "v4-release-new-sample-preregistration-1",
+  "role": "v4-release-new-sample-preregistration",
+  "registrationId": "select-sector-2015-03-03-v4-shadow-12",
+  "status": "registered-before-scoring",
+  "registeredAt": "2026-12-17T02:55:00.000Z",
+  "candidate": {
+    "id": "symmetricBlend",
+    "policyVersion": "v4-shadow-12",
+    "policySha256": "d4373998216b7f5f90b5c41732f0721cfe3b6385a6d537db6b3e895ce04dc152"
+  },
+  "baseline": "v3",
+  "universe": {
+    "sameRosterAs": "scripts/research/v4-continuation-preregistration-2015.json",
+    "sameRosterSha256": "71f0d22d2e3e41c811757ffc99d92d41c5988172d25f15816968105d986c0917",
+    "source": "scripts/research/v4-evidence/select-sector-spdr-holdings-2013-2014.json",
+    "sourceSha256": "604d36d931b6bbbb80f804fc23265e4d492b21260a2fba986e226e930d60f239",
+    "observedAt": "2014-12-31",
+    "decisionAt": "2015-03-03",
+    "accession": "0000950123-15-003723",
+    "size": 143,
+    "selectionRule": "Keep every common-stock line in the three archived funds. Resolve identities using historical filings. Resolve duplicate issuer lines using greatest market value in the archived filing, then earliest source line if tied. Keep pending identities and missing forecasts and outcomes in the intake ledger. Do not replace unavailable or delisted companies with another security."
+  },
+  "independence": {
+    "releaseSampleDecisionAt": "2015-12-31",
+    "decisionDateDifferentFromRelease": true,
+    "rule": "The pre-registered sample uses decision date 2015-03-03, different from the 2015-12-31 release sample. Its issuer exclusions follow the prior-issuer basis frozen in the 2015 continuation registration. The v4-shadow-12 candidate arm has not been scored on this roster.",
+    "priorIssuerSha256": "44db32fcfc2805542add715e4cca6e09b7bb1a10f75cd95228bc9145f7d3bcc9"
+  },
+  "protocol": {
+    "baseProtocolVersion": "v4",
+    "baseProtocolHash": "d8f9ebd3613b3588cf632433c4f37a11c07b96e2f7d95048da4ea5adf4261c7c",
+    "stage3Addendum": {
+      "file": "scripts/research/v4-stage3-subgroup.mjs",
+      "minimumSubgroupSize": 5,
+      "underpoweredSectorsNeutral": true,
+      "allUnderpoweredRequiresOtherGates": true
+    }
+  },
+  "gates": {
+    "minimumResolvedSignals": 20,
+    "minimumPairedIssuers": 20,
+    "economicMargin": 0.02,
+    "oneSidedConfidence": 0.95,
+    "maximumCoverageLoss": 0.05,
+    "maximumUnresolvedSignalShare": 0.25,
+    "maximumRefusalRate": 0.25,
+    "maximumMissedOpportunityRegression": 0.05,
+    "minimumSectorSignals": 5,
+    "maximumSectorOverturnRegression": 0.05
+  },
+  "outcome": {
+    "minimumElapsedYears": 10,
+    "monitoringHorizonsYears": [
+      1,
+      3,
+      5
+    ],
+    "source": "First annual filings, actual entry-session reference price, v3 entry-day discount rate and attributable cash per entry share with a documented shareholder claim path.",
+    "support": "Only when the explicit realized cash covers the entry quote. Evidence without an attributable shareholder path remains unresolved."
+  },
+  "panelSealed": false,
+  "scored": false,
+  "scoreArtifact": null
+}
