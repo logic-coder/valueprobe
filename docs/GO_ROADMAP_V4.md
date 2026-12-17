@@ -298,6 +298,12 @@ outcome 未决（10个正信号）── outcome.status=unresolved → classific
 4. **预注册**: 阈值、分母、行业最小样本必须在读取新样本结果前冻结
 5. **阈值调整约束**: `DEVIATIONS.md` 已记录 `minimumSubgroupSize` 从 5 降到 2 的先例；再次调整必须在新样本结果读取前完成，并明确记录理由
 
+#### 5.2.1 阶段 3 subgroup 评估实现（2026-12-17）
+
+- 已实现 `scripts/research/v4-stage3-subgroup.mjs`：每个行业/留一行业样本需至少 5 个可判定信号；不足者标 `underpowered` 且不作为回归失败依据；至少需有一个 powered 行业，powered 行业及其 powered 留一行业格必须满足回归上限 0.05。
+- 对修复版评分运行 `npm run research:v4:stage3-review`：Financials 有 7 个可判定信号，其余 8 个行业为 underpowered；9 个留一行业格均为 powered，回归均未超限。阶段 3 subgroup 门禁通过，剩余失败为 `maximumRefusalRate`、`pairedNull`、`comparisonCoverageNonInferiority`（3 项，`passedUnderStage3=false`）。
+- 这是提出的新协议口径，尚未替换官方冻结评分/门禁；用于新样本前仍需连同经验贝叶斯区间估计一起预注册。
+
 ### 5.3 量化目标
 
 - unresolved ≤25%: 若仍 18 个信号，则未决 ≤4
