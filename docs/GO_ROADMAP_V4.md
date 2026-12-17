@@ -232,6 +232,13 @@ outcome 未决（10个正信号）── outcome.status=unresolved → classific
 - 这两条把 2015 诊断样本的 V4 outcomeResolved 提升到 **79**，V4 可判定信号 13、unresolvedShare **0.2353**（≤0.25，通过），V4 primaryRate 0.6154 对 V3 0.6522，economicMargin **0.0368** 转为通过。剩余 4 个未决信号为 GWR、WRK、ATVI、GPOR（结果年限不足或缺少单年）。
 - 当前剩余 4 项失败：`maximumRefusalRate` 0.3247、`pairedNull` −0.1072、`maximumSubgroupOverturnRegression`、`comparisonCoverageNonInferiority` −30；整体仍 `passed=false`。这些股数/派生零口径属于新的证据口径，需按预注册流程固定后再用于最终新样本。
 
+#### 4.1.12 服务业 SIC 路由与最新修复结果（2026-12-17）
+
+- 修复 `statementRouteProof` 漏掉 SIC 7000–8999 经营公司（如医疗服务 ACHC 8093、EVHC 8062、DVA 8090）的问题，并允许使用同一申报中最新年度比较期。采用该证明的经营公司现包括制造、能源、服务等 SIC 100–5999 与 7000–8999。
+- 修复版目前 194 家中有 **165 家**取得同期报表证明；仍为 `ROUTE_UNVERIFIED` 的 7 家比较损失全部是 SIC 6798 REITs（NLY、MFA、EXR、CIM、AGNC、TWO、DDR）。
+- 最新修复版 2015 诊断结果：V3 comparison 108、信号 34、可判定 23、unresolvedShare 0.3235、primaryRate 0.6522；V4 comparison **80**、信号 18、可判定 14、unresolvedShare **0.2222**、primaryRate **0.5714**、refusalRate **0.3247**、outcomeResolved 79；economicMargin **0.0808 通过**。剩余 4 项失败：`maximumRefusalRate` 0.3247、`pairedNull` −0.0821、`maximumSubgroupOverturnRegression`、`comparisonCoverageNonInferiority` −28，整体仍 `passed=false`。
+- 该结果仍为诊断实验，官方冻结评分未变。下一步需补 REIT 路由证据、refusal、配对区间、subgroup 与比较覆盖的结构性缺口。
+
 ### 4.2 明确禁止
 
 - 把 `insufficient-evidence` 重标 supported/overturned

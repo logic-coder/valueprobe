@@ -50,9 +50,14 @@ export function statementRouteProof (entry, pack, decisionAt) {
     const facts = (gaap?.[concept]?.units?.USD ?? []).filter((row) => {
       const span = row.start == null ? 0 : days(row.end, row.start) + 1
       return row.accn === entry.filing.accession && row.filed === entry.filing.filed
-        && row.end === entry.filing.periodEnd && (flow ? span >= 350 && span <= 378 : row.start == null)
+        && (flow ? span >= 350 && span <= 378 : row.start == null)
     })
-    const values = new Set(facts.map((row) => row.val))
+    // A filing may carry the primary period and comparative periods; the
+    // latest annual period it reports still proves the route. Require a unique
+    // value at that latest period.
+    const latestEnd = facts.map((row) => row.end).filter(Boolean).sort().at(-1)
+    if (!latestEnd) return null
+    const values = new Set(facts.filter((row) => row.end === latestEnd).map((row) => row.val))
     const [value] = values
     return values.size === 1 && Number.isFinite(value) ? value : null
   }
@@ -67,7 +72,7 @@ export function statementRouteProof (entry, pack, decisionAt) {
   } else if (INSURANCE_CARRIER_SIC.includes(entry.sic)) {
     statements = prove(INSURANCE_TAGS, false)
     kind = entry.sic === 6311 ? 'life-insurer' : 'insurance-carrier'
-  } else if (entry.sic >= 100 && entry.sic < 6000) {
+  } else if ((entry.sic >= 100 && entry.sic < 6000) || (entry.sic >= 7000 && entry.sic < 9000)) {
     statements = prove(OPERATING_TAGS, true)
     kind = 'operating-company'
   } else if (BROKER_DEALER_SIC.includes(entry.sic)) {

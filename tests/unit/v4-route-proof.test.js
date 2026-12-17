@@ -11,6 +11,7 @@ describe('statement route proof', () => {
   it('proves an operating route only from the same filing period', () => {
     const raw = pack({ OperatingIncomeLoss: { units: { USD: [fact(100)] } } })
     expect(statementRouteProof(entry(2834), raw, '2015-12-31')).toMatchObject({ kind: 'operating-company', sic: 2834 })
+    expect(statementRouteProof(entry(8093), raw, '2015-12-31')).toMatchObject({ kind: 'operating-company', sic: 8093 })
     expect(statementRouteProof(entry(2834), raw, '2015-01-31')).toBeNull()
     const restated = pack({ OperatingIncomeLoss: { units: { USD: [fact(100), fact(200, { accn: 'other' })] } } })
     expect(statementRouteProof(entry(2834), restated, '2015-12-31')).toMatchObject({ kind: 'operating-company' })
@@ -29,5 +30,9 @@ describe('statement route proof', () => {
   it('leaves unproved SIC groups unverified', () => {
     expect(statementRouteProof(entry(6798), pack({ Revenues: { units: { USD: [fact(100)] } } }), '2015-12-31')).toBeNull()
     expect(statementRouteProof(entry(2834), pack({}), '2015-12-31')).toBeNull()
+  })
+  it('accepts the latest annual comparative in the same filing', () => {
+    const raw = pack({ OperatingIncomeLoss: { units: { USD: [fact(100, { start: '2013-01-01', end: '2013-12-31' })] } } })
+    expect(statementRouteProof(entry(2834), raw, '2015-12-31')).toMatchObject({ kind: 'operating-company' })
   })
 })
