@@ -15,14 +15,17 @@ const entries = read('./v4-evidence/midcap-400-v4-entry-replay-2013.json')
 const ownership = read('./v4-evidence/midcap-400-ownership-cash-2013.json')
 const facts = read('./v4-evidence/midcap-400-companyfacts-asof-2013-restored.json.gz')
 const repairs = read('./v4-evidence/midcap-400-outcome-repairs-2013.json')
+const claimPaths = read('./v4-evidence/midcap-400-outcome-claim-paths-2013.json')
 const decisionAt = registration.data.universe.decisionAt
 assert.equal(entries.data.decisionAt, decisionAt)
 assert.equal(ownership.data.decisionAt, decisionAt)
 assert.equal(repairs.data.decisionAt, decisionAt)
+assert.equal(claimPaths.data.decisionAt, decisionAt)
 assert.equal(sourceRoster.data.universe.decisionAt, decisionAt)
 const factsByCik = new Map(facts.data.issuers.map((issuer) => [issuer.cik, issuer]))
 const ownershipByCik = new Map(ownership.data.issuers.map((issuer) => [issuer.cik, issuer]))
 const repairByKey = new Map(repairs.data.repairs.map((repair) => [`${repair.cik}:${repair.periodEnd}`, repair]))
+const claimPathByTicker = new Map(claimPaths.data.claimPaths.map((claimPath) => [claimPath.ticker, claimPath]))
 const entrySharesFor = (issuer) => {
   const rows = (issuer?.facts?.dei?.EntityCommonStockSharesOutstanding?.units?.shares ?? [])
     .filter((row) => row.filed < decisionAt && row.end < decisionAt)
@@ -33,29 +36,39 @@ const discountPct = policyDiscountRate(sourceRoster.data.rate.yieldPct)
 const rows = entries.data.rows.filter((row) => row.v4?.signal === true).map((entry) => {
   const issuer = factsByCik.get(entry.cik)
   const ownershipRow = ownershipByCik.get(entry.cik)
-  if (!ownershipRow) return { ticker: entry.ticker, cik: entry.cik, status: 'no-outcome-evidence', classification: 'insufficient-evidence', reasons: ['V4_RESEARCH_INPUT_MISSING'], outcomeYears: 0 }
+  const claimPath = claimPathByTicker.get(entry.ticker)
+  if (claimPath) {
+    assert.equal(claimPath.entryCik, entry.cik)
+    assert.equal(claimPath.attributionStatus, 'resolved')
+  }
+  if (!ownershipRow && !claimPath) return { ticker: entry.ticker, cik: entry.cik, status: 'no-outcome-evidence', classification: 'insufficient-evidence', reasons: ['V4_RESEARCH_INPUT_MISSING'], outcomeYears: 0 }
   const entryShares = entrySharesFor(issuer)
   const appliedRepairs = []
-  const observations = ownershipRow.filings.map((filing) => {
-    const repair = repairByKey.get(`${entry.cik}:${filing.periodEnd}`)
-    if (repair) appliedRepairs.push(filing.periodEnd)
-    return {
-      periodStart: filing.periodStart ?? repair?.periodStart ?? null, periodEnd: filing.periodEnd,
-      availableAt: filing.filed ?? repair?.filed ?? null, source: filing.source,
-      ocf: filing.cfoUSD != null ? Number(filing.cfoUSD) : repair ? repair.ocfUSD : null,
-      capex: filing.capexUSD != null ? Number(filing.capexUSD) : repair ? repair.capexUSD : null,
-    }
-  })
+  const observations = claimPath
+    ? claimPath.observations.map((row) => ({
+        periodStart: row.periodStart, periodEnd: row.periodEnd, availableAt: row.availableAt,
+        source: row.source, ocf: Number(row.ocfUSD), capex: row.capexUSD != null ? Number(row.capexUSD) : null,
+      }))
+    : ownershipRow.filings.map((filing) => {
+        const repair = repairByKey.get(`${entry.cik}:${filing.periodEnd}`)
+        if (repair) appliedRepairs.push(filing.periodEnd)
+        return {
+          periodStart: filing.periodStart ?? repair?.periodStart ?? null, periodEnd: filing.periodEnd,
+          availableAt: filing.filed ?? repair?.filed ?? null, source: filing.source,
+          ocf: filing.cfoUSD != null ? Number(filing.cfoUSD) : repair ? repair.ocfUSD : null,
+          capex: filing.capexUSD != null ? Number(filing.capexUSD) : repair ? repair.capexUSD : null,
+        }
+      })
   const outcome = buildTenYearOutcome({
     ticker: entry.ticker, cik: entry.cik, decisionAt, entryAt: decisionAt, entryShares, status: 'eligible',
-    corporateActionAttribution: { status: 'resolved' },
+    corporateActionAttribution: { status: 'resolved', ...(claimPath ? { claimPathTicker: claimPath.ticker } : {}) },
   }, observations, discountPct, { requireFullDecade: true, decoupleEligibility: true })
   const classification = outcome.status === 'resolved' ? classifyTenYearCash(entry.price, outcome.values) : 'insufficient-evidence'
   return {
     ticker: entry.ticker, cik: entry.cik, price: entry.price, entryShares, outcomeYears: outcome.outcomeYears,
     status: outcome.status, reasons: outcome.reasons, classification,
-    ownershipFilings: ownershipRow.filings.length, continuousSourceHorizons: ownershipRow.continuousSourceHorizons,
-    appliedRepairs,
+    ownershipFilings: ownershipRow?.filings.length ?? 0, continuousSourceHorizons: ownershipRow?.continuousSourceHorizons ?? [],
+    appliedRepairs, appliedClaimPath: claimPath?.kind ?? null,
   }
 })
 const positiveSignals = rows.length
@@ -71,13 +84,14 @@ const report = {
   status: 'preview-not-a-sealed-score',
   decisionAt,
   candidate: registration.data.candidate,
-  sourceSha256: { registration: registration.sha256, entryReplay: entries.sha256, ownershipCash: ownership.sha256, entryFacts: facts.sha256, sourceRosterRegistration: sourceRoster.sha256, outcomeRepairs: repairs.sha256 },
+  sourceSha256: { registration: registration.sha256, entryReplay: entries.sha256, ownershipCash: ownership.sha256, entryFacts: facts.sha256, sourceRosterRegistration: sourceRoster.sha256, outcomeRepairs: repairs.sha256, outcomeClaimPaths: claimPaths.sha256 },
   assumptions: [
     'entryShares uses the latest pre-entry dei EntityCommonStockSharesOutstanding; split and attribution review is not complete',
-    'corporateActionAttribution is treated as resolved for this preview; M&A and successor claim paths remain unresolved',
-    'only the first ten full fiscal periods are used; short-history and acquired issuers remain unresolved',
+    'corporateActionAttribution is treated as resolved for preview; ENDP and JNS have sourced claim paths in this run; the other M&A and successor claim paths remain unresolved',
+    'only the first ten full fiscal periods are used; short-history and acquired issuers without a claim path remain unresolved',
     `outcome discount uses policyDiscountRate(${sourceRoster.data.rate.yieldPct}) = ${discountPct}% applied to the 2013 registration rate`,
     'UFS 2021 is filled from the same 10-K\'s two transition sub-periods (Jan-Nov and Dec 2021), summed to the calendar year; source accession 0001564590-22-009469.',
+    'ENDP: 2014-02-28 one-for-one New Endo ordinary share exchange; 2013 old CIK 1100962 plus 2014-2022 successor CIK 1593034 first-filed annual 10-K values. JNS: 2017-05-30 0.47190 JHG exchange ratio; 2013-2016 first-filed JNS continuing-operations OCF and 2017-2022 JHG values adjusted by the ratio to the pre-merger entry-share basis.',
   ],
   gatesConsidered: { minimumResolvedSignals, maximumUnresolvedShare, requiredResolvedSignals, requiredAtUnresolvedShare },
   counts: {
@@ -90,6 +104,7 @@ const report = {
     meetsMaximumUnresolvedShare: positiveSignals > 0 && unresolvedRows.length / positiveSignals <= maximumUnresolvedShare,
     missingRequiredResolvedSignals: Math.max(0, requiredResolvedSignals - resolvedRows.length),
     repairedTransitionRows: rows.reduce((sum, row) => sum + (row.appliedRepairs?.length ?? 0), 0),
+    claimPathResolvedRows: rows.reduce((sum, row) => sum + (row.appliedClaimPath ? 1 : 0), 0),
   },
   rows,
 }
