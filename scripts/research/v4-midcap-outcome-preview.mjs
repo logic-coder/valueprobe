@@ -1,0 +1,93 @@
+import assert from 'node:assert/strict'
+import { createHash } from 'node:crypto'
+import { readFileSync, renameSync, writeFileSync } from 'node:fs'
+import { gunzipSync } from 'node:zlib'
+import { policyDiscountRate } from '../../src/lib/policy.js'
+import { buildTenYearOutcome, classifyTenYearCash } from './v4-ten-year-safety-margin.mjs'
+
+const read = (path) => {
+  const bytes = readFileSync(new URL(path, import.meta.url))
+  return { sha256: createHash('sha256').update(bytes).digest('hex'), data: JSON.parse(path.endsWith('.gz') ? gunzipSync(bytes) : bytes) }
+}
+const registration = read('./v4-confirmatory-preregistration-2013-midcap-v4.json')
+const sourceRoster = read('./v4-continuation-preregistration-2013-midcap.json')
+const entries = read('./v4-evidence/midcap-400-v4-entry-replay-2013.json')
+const ownership = read('./v4-evidence/midcap-400-ownership-cash-2013.json')
+const facts = read('./v4-evidence/midcap-400-companyfacts-asof-2013-restored.json.gz')
+const decisionAt = registration.data.universe.decisionAt
+assert.equal(entries.data.decisionAt, decisionAt)
+assert.equal(ownership.data.decisionAt, decisionAt)
+assert.equal(sourceRoster.data.universe.decisionAt, decisionAt)
+const factsByCik = new Map(facts.data.issuers.map((issuer) => [issuer.cik, issuer]))
+const ownershipByCik = new Map(ownership.data.issuers.map((issuer) => [issuer.cik, issuer]))
+const entrySharesFor = (issuer) => {
+  const rows = (issuer?.facts?.dei?.EntityCommonStockSharesOutstanding?.units?.shares ?? [])
+    .filter((row) => row.filed < decisionAt && row.end < decisionAt)
+    .sort((left, right) => right.end.localeCompare(left.end) || right.filed.localeCompare(left.filed))
+  return rows[0]?.val ?? null
+}
+const discountPct = policyDiscountRate(sourceRoster.data.rate.yieldPct)
+const rows = entries.data.rows.filter((row) => row.v4?.signal === true).map((entry) => {
+  const issuer = factsByCik.get(entry.cik)
+  const ownershipRow = ownershipByCik.get(entry.cik)
+  if (!ownershipRow) return { ticker: entry.ticker, cik: entry.cik, status: 'no-outcome-evidence', classification: 'insufficient-evidence', reasons: ['V4_RESEARCH_INPUT_MISSING'], outcomeYears: 0 }
+  const entryShares = entrySharesFor(issuer)
+  const observations = ownershipRow.filings.map((filing) => ({
+    periodStart: filing.periodStart, periodEnd: filing.periodEnd, availableAt: filing.filed, source: filing.source,
+    ocf: Number(filing.cfoUSD),
+    capex: filing.capexUSD != null ? Number(filing.capexUSD) : null,
+  }))
+  const outcome = buildTenYearOutcome({
+    ticker: entry.ticker, cik: entry.cik, decisionAt, entryAt: decisionAt, entryShares, status: 'eligible',
+    corporateActionAttribution: { status: 'resolved' },
+  }, observations, discountPct, { requireFullDecade: true, decoupleEligibility: true })
+  const classification = outcome.status === 'resolved' ? classifyTenYearCash(entry.price, outcome.values) : 'insufficient-evidence'
+  return {
+    ticker: entry.ticker, cik: entry.cik, price: entry.price, entryShares, outcomeYears: outcome.outcomeYears,
+    status: outcome.status, reasons: outcome.reasons, classification,
+    ownershipFilings: ownershipRow.filings.length, continuousSourceHorizons: ownershipRow.continuousSourceHorizons,
+  }
+})
+const positiveSignals = rows.length
+const unresolvedRows = rows.filter((row) => row.classification === 'insufficient-evidence')
+const resolvedRows = rows.filter((row) => row.classification !== 'insufficient-evidence')
+const minimumResolvedSignals = registration.data.gates.minimumResolvedSignals
+const maximumUnresolvedShare = registration.data.gates.maximumUnresolvedShare
+const requiredAtUnresolvedShare = Math.ceil(positiveSignals * (1 - maximumUnresolvedShare))
+const requiredResolvedSignals = Math.max(minimumResolvedSignals, requiredAtUnresolvedShare)
+const report = {
+  schemaVersion: 1,
+  role: 'midcap-400-v4-outcome-preview',
+  status: 'preview-not-a-sealed-score',
+  decisionAt,
+  candidate: registration.data.candidate,
+  sourceSha256: { registration: registration.sha256, entryReplay: entries.sha256, ownershipCash: ownership.sha256, entryFacts: facts.sha256, sourceRosterRegistration: sourceRoster.sha256 },
+  assumptions: [
+    'entryShares uses the latest pre-entry dei EntityCommonStockSharesOutstanding; split and attribution review is not complete',
+    'corporateActionAttribution is treated as resolved for this preview; M&A and successor claim paths remain unresolved',
+    'only the first ten full fiscal periods are used; short-history and acquired issuers remain unresolved',
+    `outcome discount uses policyDiscountRate(${sourceRoster.data.rate.yieldPct}) = ${discountPct}% applied to the 2013 registration rate`,
+  ],
+  gatesConsidered: { minimumResolvedSignals, maximumUnresolvedShare, requiredResolvedSignals, requiredAtUnresolvedShare },
+  counts: {
+    positiveSignals,
+    resolvedPositiveSignals: resolvedRows.length,
+    unresolvedPositiveSignals: unresolvedRows.length,
+    unresolvedShare: positiveSignals ? Number((unresolvedRows.length / positiveSignals).toFixed(4)) : null,
+    classification: Object.fromEntries(['supported', 'overturned', 'continuation-dependent', 'insufficient-evidence'].map((key) => [key, rows.filter((row) => row.classification === key).length])),
+    meetsMinimumResolvedSignals: resolvedRows.length >= minimumResolvedSignals,
+    meetsMaximumUnresolvedShare: positiveSignals > 0 && unresolvedRows.length / positiveSignals <= maximumUnresolvedShare,
+    missingRequiredResolvedSignals: Math.max(0, requiredResolvedSignals - resolvedRows.length),
+  },
+  rows,
+}
+const output = new URL('./v4-evidence/midcap-400-v4-outcome-preview-2013.json', import.meta.url)
+const content = `${JSON.stringify(report, null, 2)}\n`
+if (process.argv.includes('--check')) {
+  assert.equal(readFileSync(output, 'utf8'), content)
+} else {
+  const temporary = new URL(`${output.href}.tmp`)
+  writeFileSync(temporary, content)
+  renameSync(temporary, output)
+}
+console.log(JSON.stringify({ counts: report.counts, requiredResolvedSignals, discountPct }, null, 2))

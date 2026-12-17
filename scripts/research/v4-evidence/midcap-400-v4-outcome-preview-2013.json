@@ -1,0 +1,259 @@
+{
+  "schemaVersion": 1,
+  "role": "midcap-400-v4-outcome-preview",
+  "status": "preview-not-a-sealed-score",
+  "decisionAt": "2013-01-30",
+  "candidate": {
+    "id": "symmetricBlend",
+    "policyVersion": "v4-shadow-12",
+    "policySha256": "d4373998216b7f5f90b5c41732f0721cfe3b6385a6d537db6b3e895ce04dc152"
+  },
+  "sourceSha256": {
+    "registration": "c0eef4b64702d55c8f2902a09dfb4019d2c6647285a3063f7bc201eb6b3ec20e",
+    "entryReplay": "18247b1724e05df7c8d3c2924e710ff233a1012b9168a2d9ec98584f3ba1de3f",
+    "ownershipCash": "103658050d0d77a0ec9cef39e59d17aa23568e3f5d253bddeba776514062976e",
+    "entryFacts": "b2b8dc4c7fd48d780baa8a3dd07408cfb36a9a6700bc7a4036da0ace5331e715",
+    "sourceRosterRegistration": "c459243e36f0848252add4ad20401eed2c020437a18749b5eac37e3d4458b917"
+  },
+  "assumptions": [
+    "entryShares uses the latest pre-entry dei EntityCommonStockSharesOutstanding; split and attribution review is not complete",
+    "corporateActionAttribution is treated as resolved for this preview; M&A and successor claim paths remain unresolved",
+    "only the first ten full fiscal periods are used; short-history and acquired issuers remain unresolved",
+    "outcome discount uses policyDiscountRate(1.98) = 10% applied to the 2013 registration rate"
+  ],
+  "gatesConsidered": {
+    "minimumResolvedSignals": 7,
+    "maximumUnresolvedShare": 0.25,
+    "requiredResolvedSignals": 10,
+    "requiredAtUnresolvedShare": 10
+  },
+  "counts": {
+    "positiveSignals": 13,
+    "resolvedPositiveSignals": 6,
+    "unresolvedPositiveSignals": 7,
+    "unresolvedShare": 0.5385,
+    "classification": {
+      "supported": 0,
+      "overturned": 4,
+      "continuation-dependent": 2,
+      "insufficient-evidence": 7
+    },
+    "meetsMinimumResolvedSignals": false,
+    "meetsMaximumUnresolvedShare": false,
+    "missingRequiredResolvedSignals": 4
+  },
+  "rows": [
+    {
+      "ticker": "ASNA",
+      "cik": 1498301,
+      "price": 16.72,
+      "entryShares": 157491731,
+      "outcomeYears": 2,
+      "status": "unresolved",
+      "reasons": [
+        "V4_RESEARCH_INPUT_MISSING"
+      ],
+      "classification": "insufficient-evidence",
+      "ownershipFilings": 2,
+      "continuousSourceHorizons": [
+        1
+      ]
+    },
+    {
+      "ticker": "UFS",
+      "cik": 1381531,
+      "price": 82.66,
+      "entryShares": 34646777,
+      "outcomeYears": 10,
+      "status": "unresolved",
+      "reasons": [
+        "V4_RESEARCH_NON_CONSECUTIVE_HISTORY"
+      ],
+      "classification": "insufficient-evidence",
+      "ownershipFilings": 11,
+      "continuousSourceHorizons": [
+        1,
+        3,
+        5
+      ]
+    },
+    {
+      "ticker": "DST",
+      "cik": 714603,
+      "price": 64.53,
+      "entryShares": 45297344,
+      "outcomeYears": 4,
+      "status": "unresolved",
+      "reasons": [
+        "V4_RESEARCH_INPUT_MISSING"
+      ],
+      "classification": "insufficient-evidence",
+      "ownershipFilings": 4,
+      "continuousSourceHorizons": [
+        1
+      ]
+    },
+    {
+      "ticker": "ENDP",
+      "cik": 1100962,
+      "price": 31.66,
+      "entryShares": 114095441,
+      "outcomeYears": 0,
+      "status": "unresolved",
+      "reasons": [
+        "V4_RESEARCH_INPUT_MISSING"
+      ],
+      "classification": "insufficient-evidence",
+      "ownershipFilings": 0,
+      "continuousSourceHorizons": []
+    },
+    {
+      "ticker": "XLS",
+      "cik": 1524471,
+      "price": 11.17,
+      "entryShares": 187593063,
+      "outcomeYears": 2,
+      "status": "unresolved",
+      "reasons": [
+        "V4_RESEARCH_INPUT_MISSING"
+      ],
+      "classification": "insufficient-evidence",
+      "ownershipFilings": 2,
+      "continuousSourceHorizons": []
+    },
+    {
+      "ticker": "FICO",
+      "cik": 814547,
+      "price": 44.44,
+      "entryShares": 34915741,
+      "outcomeYears": 10,
+      "status": "resolved",
+      "reasons": [],
+      "classification": "continuation-dependent",
+      "ownershipFilings": 11,
+      "continuousSourceHorizons": [
+        1,
+        3,
+        5,
+        10
+      ]
+    },
+    {
+      "ticker": "JNS",
+      "cik": 1065865,
+      "price": 9.3,
+      "entryShares": 187209321,
+      "outcomeYears": 0,
+      "status": "unresolved",
+      "reasons": [
+        "V4_RESEARCH_INPUT_MISSING"
+      ],
+      "classification": "insufficient-evidence",
+      "ownershipFilings": 4,
+      "continuousSourceHorizons": []
+    },
+    {
+      "ticker": "KBR",
+      "cik": 1357615,
+      "price": 31.21,
+      "entryShares": 147553868,
+      "outcomeYears": 10,
+      "status": "resolved",
+      "reasons": [],
+      "classification": "overturned",
+      "ownershipFilings": 11,
+      "continuousSourceHorizons": [
+        1,
+        3,
+        5,
+        10
+      ]
+    },
+    {
+      "ticker": "MDP",
+      "cik": 65011,
+      "price": 36.29,
+      "entryShares": 44366750,
+      "outcomeYears": 6,
+      "status": "unresolved",
+      "reasons": [
+        "V4_RESEARCH_INPUT_MISSING"
+      ],
+      "classification": "insufficient-evidence",
+      "ownershipFilings": 6,
+      "continuousSourceHorizons": [
+        1,
+        3,
+        5
+      ]
+    },
+    {
+      "ticker": "OSK",
+      "cik": 775158,
+      "price": 39.68,
+      "entryShares": 87364817,
+      "outcomeYears": 10,
+      "status": "resolved",
+      "reasons": [],
+      "classification": "overturned",
+      "ownershipFilings": 12,
+      "continuousSourceHorizons": [
+        1,
+        3,
+        5,
+        10
+      ]
+    },
+    {
+      "ticker": "SON",
+      "cik": 91767,
+      "price": 31.01,
+      "entryShares": 100740994,
+      "outcomeYears": 10,
+      "status": "resolved",
+      "reasons": [],
+      "classification": "overturned",
+      "ownershipFilings": 11,
+      "continuousSourceHorizons": [
+        1,
+        3,
+        5,
+        10
+      ]
+    },
+    {
+      "ticker": "STRA",
+      "cik": 1013934,
+      "price": 56.02,
+      "entryShares": 11873156,
+      "outcomeYears": 10,
+      "status": "resolved",
+      "reasons": [],
+      "classification": "continuation-dependent",
+      "ownershipFilings": 11,
+      "continuousSourceHorizons": [
+        1,
+        3,
+        5,
+        10
+      ]
+    },
+    {
+      "ticker": "UVV",
+      "cik": 102037,
+      "price": 54.44,
+      "entryShares": 23439992,
+      "outcomeYears": 10,
+      "status": "resolved",
+      "reasons": [],
+      "classification": "overturned",
+      "ownershipFilings": 11,
+      "continuousSourceHorizons": [
+        1,
+        3,
+        5,
+        10
+      ]
+    }
+  ]
+}

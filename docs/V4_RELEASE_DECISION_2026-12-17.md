@@ -37,6 +37,8 @@
 
 **后续登记（2026-12-17）**：已建立 `scripts/research/v4-confirmatory-preregistration-2013-midcap-v4.json`，把 2013 MidCap 400（`decisionAt=2013-01-30`）登记为 V4 的唯一新确认样本，登记时点早于任何 V4 入场值/结果计算。该 cohort 的 V3 与 `v3ContinuationCap2` 入场信号此前已由 continuation 研究使用，但未读取 V4 候选结果；这一点已写入预注册。2015 select-sector 样本继续作为 development，不再充当确认样本。
 
+**后续进展（2026-12-17）**：MidCap 入场公司事实已从 SEC 快照/API 补回，V4 入场值为 13 个正信号；V4 outcome 预演只有 6 个可解析（0 supported、4 overturned、2 continuation-dependent），7 个未决，unresolvedShare 0.5385，未达到预注册的 25% 上限和最低 7 个 resolved 要求（按当前 13 个信号需 10 个 resolved）。在补齐至少 4 个 M&A/短历史 claim path、或明确该确认样本因数据不足而不成立之前，不应宣称 GO；下一步只做这一项数据归属工作。
+
 ## 明确不再做
 
 - 不降低阈值；
