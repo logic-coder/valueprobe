@@ -28,11 +28,17 @@ describe('statement route proof', () => {
       .toMatchObject({ kind: 'broker-dealer' })
   })
   it('leaves unproved SIC groups unverified', () => {
-    expect(statementRouteProof(entry(6798), pack({ Revenues: { units: { USD: [fact(100)] } } }), '2015-12-31')).toBeNull()
+    expect(statementRouteProof(entry(6411), pack({ Revenues: { units: { USD: [fact(100)] } } }), '2015-12-31')).toBeNull()
     expect(statementRouteProof(entry(2834), pack({}), '2015-12-31')).toBeNull()
   })
   it('accepts the latest annual comparative in the same filing', () => {
     const raw = pack({ OperatingIncomeLoss: { units: { USD: [fact(100, { start: '2013-01-01', end: '2013-12-31' })] } } })
     expect(statementRouteProof(entry(2834), raw, '2015-12-31')).toMatchObject({ kind: 'operating-company' })
+  })
+  it('routes equity and mortgage REITs from their own statement evidence', () => {
+    expect(statementRouteProof(entry(6798), pack({ OperatingIncomeLoss: { units: { USD: [fact(100)] } } }), '2015-12-31'))
+      .toMatchObject({ kind: 'reit-equity', financial: false })
+    expect(statementRouteProof(entry(6798), pack({ MortgageBackedSecuritiesAvailableForSaleFairValueDisclosure: { units: { USD: [fact(900, { start: null })] } } }), '2015-12-31'))
+      .toMatchObject({ kind: 'mortgage-reit', financial: true })
   })
 })

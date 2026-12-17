@@ -239,6 +239,13 @@ outcome 未决（10个正信号）── outcome.status=unresolved → classific
 - 最新修复版 2015 诊断结果：V3 comparison 108、信号 34、可判定 23、unresolvedShare 0.3235、primaryRate 0.6522；V4 comparison **80**、信号 18、可判定 14、unresolvedShare **0.2222**、primaryRate **0.5714**、refusalRate **0.3247**、outcomeResolved 79；economicMargin **0.0808 通过**。剩余 4 项失败：`maximumRefusalRate` 0.3247、`pairedNull` −0.0821、`maximumSubgroupOverturnRegression`、`comparisonCoverageNonInferiority` −28，整体仍 `passed=false`。
 - 该结果仍为诊断实验，官方冻结评分未变。下一步需补 REIT 路由证据、refusal、配对区间、subgroup 与比较覆盖的结构性缺口。
 
+#### 4.1.13 REIT 路由证明与最新修复结果（2026-12-17）
+
+- 新增 SIC 6798 的 REIT 路由证明：有经营利润/经营收入证据的权益型 REIT 记为 `reit-equity`、`financial=false`（与 `src/config/industry.js` 中 O/WELL 的 reit 先例一致）；无经营利润但同申报存在 MBS/抵押贷款/抵押服务权等证据的按揭型 REIT 记为 `mortgage-reit`、`financial=true`。
+- 194 家中现在 **180 家**取得报表路由证明；所有原 `ROUTE_UNVERIFIED` 比较损失均已有证据。
+- 最新修复版结果：V3 comparison 108、信号 34、可判定 23、unresolvedShare 0.3235、primaryRate 0.6522；V4 comparison **85**、信号 22、可判定 15、unresolvedShare **0.3182**、primaryRate 0.6000、refusalRate 0.3247、outcomeResolved 79。新增 REIT 信号中 NLY、AGNC、TWO 仍是未决（股数变化/输入缺失），使 unresolvedShare 重新超过 0.25。
+- 当前失败 5 项：`maximumUnresolvedShare` 0.3182、`maximumRefusalRate` 0.3247、`pairedNull` −0.0769、`maximumSubgroupOverturnRegression`、`comparisonCoverageNonInferiority` −23；economicMargin 0.0522 通过，整体仍 `passed=false`。
+
 ### 4.2 明确禁止
 
 - 把 `insufficient-evidence` 重标 supported/overturned

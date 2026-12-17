@@ -102,6 +102,7 @@ for (const row of symbols) {
   const raw = factsByCik.get(String(row.cik))
   if (!raw) continue
   const context = { asOf: decisionAt, cutoff: outcomeCutoff, exchange: row.exchange, filingTimes }
+  const routeProof = repairEvidence ? statementRouteProof(entrySicByCik.get(String(row.cik)), raw, decisionAt) : null
   const history = []
   for (let fy = historyStart; fy <= 2015; fy += 1) {
     const item = yearRow(raw, row.cik, row.ticker, fy, historyOptions, null, context)
@@ -122,7 +123,7 @@ for (const row of symbols) {
   }
   for (let index = 0; index < history.length; index += 1) history[index] = adjust(history[index])
   for (let index = 0; index < observations.length; index += 1) observations[index] = adjust(observations[index])
-  const financialCompany = sectorFor(row.sic) === 'Financials'
+  const financialCompany = repairEvidence && routeProof ? routeProof.financial : sectorFor(row.sic) === 'Financials'
   if (repairEvidence && financialCompany) {
     for (let index = 0; index < observations.length; index += 1) {
       const item = observations[index]
@@ -180,9 +181,8 @@ for (const row of symbols) {
   const capture = (cik, stock, annual, options) => {
     try { publishedValues.set(cik, publishedValue(stock, annual, options)) } catch { publishedValues.set(cik, { status: 'refused', reasons: ['V4_RESEARCH_INPUT_MISSING'], warnings: [], inputs: { pointEstimateAllowed: false, comparability: 'non-comparable' } }) }
   }
-  const routeProof = repairEvidence ? statementRouteProof(entrySicByCik.get(String(row.cik)), raw, decisionAt) : null
   const routeEvidence = routeProof
-    ? { industryRoute: { financial: sectorFor(routeProof.sic) === 'Financials' } }
+    ? { industryRoute: { financial: routeProof.financial } }
     : null
   forecast = v3Forecast(raw, row.symbol, row.ticker, decisionAt, market, filingTimes, identityFor(row), routeEvidence, capture)
   if (forecast.status === 'ok' && !publishedValues.has(row.cik)) throw Error(`Missing published replay for ${row.ticker}`)

@@ -5,6 +5,7 @@
 export const DEPOSITORY_SIC = Object.freeze([6021, 6022, 6029, 6035, 6036, 6141])
 export const INSURANCE_CARRIER_SIC = Object.freeze([6311, 6321, 6324, 6331, 6351, 6361, 6399])
 export const BROKER_DEALER_SIC = Object.freeze([6211])
+export const REIT_SIC = 6798
 
 const OPERATING_TAGS = Object.freeze([
   'OperatingIncomeLoss',
@@ -34,6 +35,18 @@ const BROKER_TAGS = Object.freeze([
   'BrokerageCommissionsRevenue',
   'RevenuesNetOfInterestExpense',
   'InterestAndDividendIncomeOperating',
+])
+const MORTGAGE_REIT_TAGS = Object.freeze([
+  'MortgageBackedSecuritiesAvailableForSaleFairValueDisclosure',
+  'FinancialInstrumentsOwnedMortgagesMortgageBackedAndAssetBackedSecuritiesAtFairValue',
+  'MortgageLoansOnRealEstateCarryingAmountOfMortgages',
+  'InterestAndFeeIncomeLoansCommercialAndResidentialRealEstate',
+  'GainLossOnSalesOfMortgageBackedSecuritiesMBS',
+  'InterestIncomeSecuritiesMortgageBacked',
+  'PaymentsToAcquireMortgageServicingRightsMSR',
+  'ProceedsFromSaleOfMortgageLoansHeldForSale',
+  'SecuritiesSoldUnderAgreementsToRepurchaseCollateralRightToReclaimSecurities',
+  'OtherRealEstate',
 ])
 
 const days = (later, earlier) => (Date.parse(later) - Date.parse(earlier)) / 86400000
@@ -65,21 +78,34 @@ export function statementRouteProof (entry, pack, decisionAt) {
     .map((tag) => ({ tag, value: match(tag, flow) }))
     .filter((row) => row.value != null && (row.tag === 'OperatingIncomeLoss' || row.value > 0))
   let kind = null
+  let financial = false
   let statements = []
   if (DEPOSITORY_SIC.includes(entry.sic)) {
     statements = prove(DEPOSIT_TAGS, false).concat(prove(DEPOSIT_FLOW_TAGS, true))
     kind = 'depository-bank'
+    financial = true
   } else if (INSURANCE_CARRIER_SIC.includes(entry.sic)) {
     statements = prove(INSURANCE_TAGS, false)
     kind = entry.sic === 6311 ? 'life-insurer' : 'insurance-carrier'
+    financial = true
+  } else if (entry.sic === REIT_SIC) {
+    statements = prove(OPERATING_TAGS, true)
+    if (statements.length) {
+      kind = 'reit-equity'
+    } else {
+      statements = prove(MORTGAGE_REIT_TAGS, false).concat(prove(MORTGAGE_REIT_TAGS, true))
+      kind = 'mortgage-reit'
+      financial = statements.length > 0
+    }
   } else if ((entry.sic >= 100 && entry.sic < 6000) || (entry.sic >= 7000 && entry.sic < 9000)) {
     statements = prove(OPERATING_TAGS, true)
     kind = 'operating-company'
   } else if (BROKER_DEALER_SIC.includes(entry.sic)) {
     statements = prove(BROKER_TAGS, true)
     kind = 'broker-dealer'
+    financial = true
   } else {
     return null
   }
-  return statements.length ? { kind, sic: entry.sic, accession: entry.filing.accession, statements } : null
+  return statements.length ? { kind, sic: entry.sic, financial, accession: entry.filing.accession, statements } : null
 }
