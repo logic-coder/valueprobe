@@ -139,8 +139,9 @@ for (const row of symbols) {
   })
   if (!usableBase) reasons.push('V4_RESEARCH_INPUT_MISSING')
   const status = reasons.length ? 'refused' : 'eligible'
+  const outcomeEvidenceReady = Boolean(entryShares) && observations.length >= 10 && shareStable && cashRows
   const attribution = {
-    status: status === 'eligible' ? 'resolved' : 'unresolved',
+    status: repairEvidence ? (outcomeEvidenceReady ? 'resolved' : 'unresolved') : status === 'eligible' ? 'resolved' : 'unresolved',
     policy: 'cash remains attributed to the frozen entry claim only with ten consecutive first-as-filed years, a stable share basis and same-filing operating cash and capex; pre-entry index actions are in the sealed roster',
     events: [],
     reasons: [],
@@ -187,14 +188,14 @@ const panel = {
   candidate: sample.candidate,
   inputSha256: { sample: hash(readFileSync(resolve(root, sampleFile))), close: hash(readFileSync(resolve(root, closeFile))), covers: hash(readFileSync(resolve(root, coversFile))), rate: hash(readFileSync(resolve(root, rateFile))), outcomeFactsShards: outcomeFactsShards.map((shard) => hash(readFileSync(resolve(root, shard)))) },
   outcomeFacts: { shards: outcomeFactsShards, note: 'gzip shards of first-as-filed company facts' },
-  ...(repairEvidence ? { evidenceRepair: 'available-to-common EPS; component capex; split-adjusted entry shares' } : {}),
+  ...(repairEvidence ? { evidenceRepair: 'available-to-common EPS; component capex; split-adjusted entry shares; decoupled outcome eligibility' } : {}),
   market, counts, companies,
 }
-const report = scoreSafetyMargin(panel, [], { validateContract: false, finalHoldout: true, publishedValues })
+const report = scoreSafetyMargin(panel, [], { validateContract: false, finalHoldout: true, publishedValues, decoupleEligibility: repairEvidence })
 const gates = diagnosticEffectivenessGates(report, { candidateId: 'symmetricBlend', compareLeaveOneOutWithBaseline: true })
 const sizeGate = gates.checks.find((row) => row.gate === 'minimumPaired')
 Object.assign(report, { role: 'release-sample-outcome-score', sampleFile, panelFile, rateFile, outcomeFactsShards, capturedAt: '2026-12-13',
-  ...(repairEvidence ? { evidenceRepair: 'available-to-common EPS; component capex; split-adjusted entry shares' } : {}),
+  ...(repairEvidence ? { evidenceRepair: 'available-to-common EPS; component capex; split-adjusted entry shares; decoupled outcome eligibility' } : {}),
   passed: gates.passed, checks: gates.checks, power: { paired: sizeGate.observed, minimumPaired: sizeGate.minimum, powered: sizeGate.passed } })
 if (check) {
   for (const path of [panelFile, scoreFile]) {

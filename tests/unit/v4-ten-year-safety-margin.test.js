@@ -419,4 +419,11 @@ describe('ten-year cash safety-margin scoring', () => {
     expect(buildTenYearOutcome(fixture, fixture.observations, 10)).toMatchObject({ status: 'unresolved', classification: 'insufficient-evidence' })
     expect(() => scoreV4TenYearSafetyMargin({ split: 'final-holdout', companies: [fixture] }, [], { validateContract: false })).toThrow('development-only')
   })
+
+  it('resolves ten-year outcome evidence for a refused entry screen only when decoupled', () => {
+    const fixture = company()
+    fixture.status = 'refused'
+    expect(buildTenYearOutcome(fixture, fixture.observations, 10)).toMatchObject({ status: 'unresolved' })
+    expect(buildTenYearOutcome(fixture, fixture.observations, 10, { decoupleEligibility: true })).toMatchObject({ status: 'resolved' })
+  })
 })

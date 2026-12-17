@@ -104,7 +104,7 @@ export function valueWithV3Kernel (base, kernel) {
   return null
 }
 
-export function buildTenYearOutcome (company, outcomes, discountPct, { requireFullDecade = false } = {}) {
+export function buildTenYearOutcome (company, outcomes, discountPct, { requireFullDecade = false, decoupleEligibility = false } = {}) {
   const reasons = []
   const decisionAt = date(company.decisionAt ?? company.entryAt)
   const entryAt = date(company.entryAt) ?? null
@@ -113,7 +113,10 @@ export function buildTenYearOutcome (company, outcomes, discountPct, { requireFu
     .filter((row) => validDate(row.periodStart) && validDate(row.periodEnd) && validDate(entryAt) && date(row.periodEnd) > entryAt)
     .sort((left, right) => date(left.periodEnd).localeCompare(date(right.periodEnd)))
   const ordered = requireFullDecade ? fullTenYearPeriods(eligible, entryAt) : eligible.slice(0, 10)
-  if (company.status !== 'eligible') reasons.push('V4_RESEARCH_INPUT_MISSING')
+  // Valuation eligibility (e.g. positive base EPS) is an entry-screen input, not
+  // outcome evidence. New evidence versions may resolve outcomes for refused
+  // entry screens when the ten-year cash and share lineage is complete.
+  if (!decoupleEligibility && company.status !== 'eligible') reasons.push('V4_RESEARCH_INPUT_MISSING')
   if (!finite(company.entryShares) || !(company.entryShares > 0)) reasons.push('V4_RESEARCH_DATA_LINEAGE_MISSING')
   if (!resolvedAttribution(company)) reasons.push('V4_RESEARCH_DATA_LINEAGE_MISSING')
   if (!finite(discountPct) || !(discountPct > 0)) reasons.push('V4_RESEARCH_INPUT_MISSING')
@@ -224,7 +227,7 @@ function modelMetrics (rows, model, bootstrapOptions = {}) {
   }
 }
 
-export function scoreSafetyMargin (panel, training, { validateContract = true, diagnostic = false, finalHoldout = false, includeContinuation = false, publishedValues = null, publishedOutcomes = null } = {}) {
+export function scoreSafetyMargin (panel, training, { validateContract = true, diagnostic = false, finalHoldout = false, includeContinuation = false, publishedValues = null, publishedOutcomes = null, decoupleEligibility = false } = {}) {
   const expectedSplit = finalHoldout ? 'final-holdout' : diagnostic ? 'diagnostic' : 'development'
   if (panel?.split !== expectedSplit) throw Error('Ten-year safety-margin scoring is development-only, or requires its dedicated diagnostic or final-holdout entry point')
   const contract = validateContract ? validateV4ResearchPanel(panel) : null
@@ -245,7 +248,7 @@ export function scoreSafetyMargin (panel, training, { validateContract = true, d
     const discountPct = finite(forecast?.rate?.yieldPct) ? policyDiscountRate(forecast.rate.yieldPct) : null
     const outcome = publishedOutcomes
       ? { ...publishedOutcomes.get(company.cik) }
-      : buildTenYearOutcome(outcomeCompany, company.observations, discountPct, { requireFullDecade: finalHoldout })
+      : buildTenYearOutcome(outcomeCompany, company.observations, discountPct, { requireFullDecade: finalHoldout, decoupleEligibility })
     if (!outcome.status) throw Error(`Missing reconciled outcome for ${company.ticker}`)
     if (finite(price) && outcome.values) {
       outcome.classification = includeContinuation ? classifyContinuationOutcome(Number(price), outcome) : classifyTenYearCash(price, outcome.values)
@@ -447,7 +450,7 @@ export function scoreV4TenYearSafetyMargin (panel, training, options = {}) {
   return scoreSafetyMargin(panel, training, { ...options, diagnostic: false, finalHoldout: false })
 }
 
-export function scoreV4FinalHoldout (panel, development, riskBudget, { publishedValues = null, publishedOutcomes = null } = {}) {
+export function scoreV4FinalHoldout (panel, development, riskBudget, { publishedValues = null, publishedOutcomes = null, decoupleEligibility = false } = {}) {
   const seal = riskBudget?.finalHoldout
   const registered = V4_RESEARCH_PROTOCOL.split.finalHoldout
   if (panel?.split !== 'final-holdout' || !registered.sealed || !seal?.sealed
@@ -469,7 +472,7 @@ export function scoreV4FinalHoldout (panel, development, riskBudget, { published
   }
   if (panel.companies.some((company) => previousIssuers.has(Number(company.cik)))) throw Error('Final holdout overlaps an earlier panel or case study')
   if (publishedOutcomes && !publishedValues) throw Error('Published outcomes require the exact published-value replay')
-  const report = scoreSafetyMargin(panel, development, { finalHoldout: true, publishedValues, publishedOutcomes })
+  const report = scoreSafetyMargin(panel, development, { finalHoldout: true, publishedValues, publishedOutcomes, decoupleEligibility })
   const candidate = report.securities.some((row) => row[PUBLISHED_V4_CANDIDATE]) ? PUBLISHED_V4_CANDIDATE : 'symmetricBlend'
   return { ...effectivenessWithCommonOpportunities(report, candidate), panelSha256: seal.panelSha256, securities: report.securities }
 }
