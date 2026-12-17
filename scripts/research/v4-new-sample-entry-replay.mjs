@@ -57,6 +57,7 @@ const rows = expanded.data.issuers.map((row) => {
     ...base,
     v3ReplayMismatch,
     v3RegisteredForecast: row.forecast?.v3 ?? null,
+    outcomeContinuousHorizons: outcomeByCik.get(row.cik)?.continuousSourceHorizons ?? [],
     status: candidateOk ? 'ok' : 'refused',
     v3: { status: forecast.status, value: forecast.value, reasons: forecast.reasons, warnings: forecast.warnings },
     v4: { status: published.status, value: published.value, comparability, pointEstimateAllowed,
@@ -64,6 +65,16 @@ const rows = expanded.data.issuers.map((row) => {
   }
 })
 const count = (predicate) => rows.filter(predicate).length
+const v4PositiveRows = rows.filter((row) => row.v4?.signal === true)
+const v4PositiveWithTenYear = v4PositiveRows.filter((row) => outcomeByCik.get(row.cik)?.continuousSourceHorizons?.includes(10))
+const minimumResolvedSignals = registration.data.gates?.minimumResolvedSignals ?? null
+const maximumUnresolvedShare = registration.data.gates?.maximumUnresolvedShare ?? null
+const requiredAtUnresolvedShare = Number.isFinite(maximumUnresolvedShare) && maximumUnresolvedShare < 1
+  ? Math.ceil(v4PositiveRows.length * (1 - maximumUnresolvedShare))
+  : null
+const requiredResolvedSignals = Number.isFinite(minimumResolvedSignals)
+  ? Math.max(minimumResolvedSignals, requiredAtUnresolvedShare ?? minimumResolvedSignals)
+  : requiredAtUnresolvedShare
 const counts = {
   registeredRosterSize: registration.data.universe.size,
   entryRows: rows.length,
@@ -77,16 +88,29 @@ const counts = {
   v4Scenario: count((row) => row.v4?.comparability === 'scenario'),
   v4NonComparable: count((row) => row.v4?.comparability === 'non-comparable'),
   v4PositiveSignals: count((row) => row.v4?.signal === true),
+  v4PositiveSignalsWithContinuousTenYearOutcome: v4PositiveWithTenYear.length,
   priceComparableRows: count((row) => Number.isFinite(row.price) && row.price > 0),
   outcomeEvidenceRows: rows.filter((row) => outcomeByCik.has(row.cik)).length,
   continuousTenYearOutcomeRows: rows.filter((row) => outcomeByCik.get(row.cik)?.continuousSourceHorizons?.includes(10)).length,
   scoredIssuers: 0,
 }
+const signalOutcomeReadiness = {
+  candidatePositiveSignals: v4PositiveRows.length,
+  withContinuousTenYearOutcome: v4PositiveWithTenYear.length,
+  requiredResolvedSignalsAtCurrentSignalCount: requiredResolvedSignals,
+  additionalResolvedSignalsNeeded: Number.isFinite(requiredResolvedSignals)
+    ? Math.max(0, requiredResolvedSignals - v4PositiveWithTenYear.length)
+    : null,
+  missingContinuousTenYearOutcome: v4PositiveRows
+    .filter((row) => !outcomeByCik.get(row.cik)?.continuousSourceHorizons?.includes(10))
+    .map((row) => row.ticker),
+  missingAnyOutcomeEvidence: v4PositiveRows.filter((row) => !outcomeByCik.has(row.cik)).map((row) => row.ticker),
+}
 const report = { schemaVersion: 1, role: 'new-sample-v4-entry-replay-before-outcome-scoring', registeredAt: registration.data.registeredAt,
   decisionAt: expanded.data.decisionAt, candidate: { model: 'symmetricBlend', policyVersion: registration.data.candidate.policyVersion,
   policySha256: registration.data.candidate.policySha256 },
   sourceSha256: { registration: registration.sha256, expandedEntryReplay: expanded.sha256, entryFacts: facts.sha256, entryRate: entryRate.sha256, outcomeCash: outcomeCash.sha256 },
-  counts, rows }
+  counts, signalOutcomeReadiness, rows }
 const output = new URL('./v4-evidence/select-sector-v4-entry-replay-2015.json', import.meta.url)
 const content = `${JSON.stringify(report, null, 2)}\n`
 if (process.argv.includes('--check')) {

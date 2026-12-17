@@ -79,8 +79,8 @@ function passingNewSample (overrides = {}) {
       oneSidedConfidence: 0.95,
       minimumSectorSignals: 5,
     },
-    scored: false,
-    scoreArtifact: null,
+    scored: true,
+    scoreArtifact: 'test-score-artifact.json',
     ...overrides,
   }
 }
@@ -93,7 +93,7 @@ describe('v4-go-readiness', () => {
     expect(result.blockers.some((b) => b.startsWith('failed release gates:'))).toBe(true)
     expect(result.blockers).toContain('independentApproval=false')
     expect(result.blockers).toContain('independentReview evidence missing')
-    expect(result.blockers.some((b) => b.startsWith('newSamplePreregistration'))).toBe(false)
+    expect(result.blockers).toContain('newSamplePreregistration: new sample is not scored yet')
   })
 
   it('all-pass mock: ready=true', () => {

@@ -81,7 +81,10 @@ export function validateNewSamplePreregistration (registration, { expectedPolicy
   if (!Number.isFinite(gates.minimumSectorSignals) || gates.minimumSectorSignals < 5) {
     issues.push('new sample pre-registration minimumSectorSignals must be at least the stage 3 minimum of 5')
   }
-  if (registration.scored === true && !registration.scoreArtifact) issues.push('new sample is marked scored but has no scoreArtifact')
+  if (registration.scored !== true) issues.push('new sample is not scored yet')
+  else if (typeof registration.scoreArtifact !== 'string' || registration.scoreArtifact.length === 0) {
+    issues.push('new sample is marked scored but has no scoreArtifact')
+  }
   return { valid: issues.length === 0, issues }
 }
 
