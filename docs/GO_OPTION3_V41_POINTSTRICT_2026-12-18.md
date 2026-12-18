@@ -18,3 +18,9 @@ The point-strict 10% rule does not generalize as cleanly: on the 2014 developmen
 Threshold grid: 2014 point-strict 5% has lower95 0 (boundary pass), 2015 MDY v2 fails at -0.036; 2015 MDY passes at 6.5%-10% with lower95 .005, while 2014 fails at those thresholds (-.028 to -.106). A two-parameter (point threshold × fallback threshold) search over 42 combinations found no rule that clears unresolvedShare and one-sided confidence on both development samples.
 
 Conclusion: V4.1 point-strict is a promising lead for 2015 MDY but not yet a settled candidate. The next candidate needs a structural change (e.g. different fallback gating or risk control), not another threshold chosen on 2015 MDY.
+
+## Round 6: structural checks
+
+- Using V4 scenario values (v4.value even when not point-comparable) did not help: 10% yields 2014 18/16 resolved/.625 rate but lower95 -0.021; 2015 54/41/.341 but lower95 -0.013. Lower thresholds likewise remain negative on 2015.
+- Excluding signals whose v3/v4 warnings include STALE_DATA: with point-strict 5% and no stale, 2014 has only 6 signals (below minimumResolvedSignals=7); 2015 has 44 signals /33 resolved /11 O / rate .333 / unresolved .250. No dual-sample pass.
+- No simple threshold or warning filter yet clears all gates on both development samples. V4.1 remains unfrozen.
