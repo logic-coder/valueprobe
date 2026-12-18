@@ -201,7 +201,7 @@
     },
     "partialGateAudit": {
       "file": "scripts/research/v4-evidence/midcap-400-2014-anchored-gate-audit-partial.json",
-      "sha256": "d5160ceec2c7c17038f79a94d650180e620869e0ce05fa65cc6af903ba580c8d",
+      "sha256": "2a7e47ade834831b974eb5078d8171b655e71db8ea267b1154aa75292867a7d6",
       "checks": {
         "minimumResolvedSignals": {
           "observed": 22,
@@ -232,7 +232,12 @@
           "passes": true,
           "note": "anchored candidate uses v3 fallback for non-point-comparable rows; comparison counts use the 117 v3 estimates only"
         },
-        "maximumRefusalRate": null,
+        "maximumRefusalRate": {
+          "observed": 0.48,
+          "threshold": 0.25,
+          "passes": false,
+          "denominator": "quoteMatchedRows=225 (analog of the 2013 quote-ready proxy)"
+        },
         "maximumSubgroupOverturnRegression": null,
         "minimumSectorSignals": null
       },

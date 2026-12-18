@@ -54,7 +54,12 @@
       "passes": true,
       "note": "anchored candidate uses v3 fallback for non-point-comparable rows; comparison counts use the 117 v3 estimates only"
     },
-    "maximumRefusalRate": null,
+    "maximumRefusalRate": {
+      "observed": 0.48,
+      "threshold": 0.25,
+      "passes": false,
+      "denominator": "quoteMatchedRows=225 (analog of the 2013 quote-ready proxy)"
+    },
     "maximumSubgroupOverturnRegression": null,
     "minimumSectorSignals": null
   },
