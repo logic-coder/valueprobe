@@ -10,3 +10,11 @@ After the pre-entry share-count fallback (v2 outcome, 130/196 resolved), V4 poin
 Candidate definition: signal only when v4.pointEstimateAllowed===true and (v4.value-price)/v4.value ≥ .10; values for comparison use anchored value (V4 point, otherwise V3 anchor); no V3 fallback signal.
 
 This is development-only, not a confirmed candidate or a final prerun. A new cohort must be pre-registered before scoring.
+
+## Cross-development check (Round 5)
+
+The point-strict 10% rule does not generalize as cleanly: on the 2014 development outcome it gives 14 signals, 12 resolved, 8 overturned, 2 supported, 2 continuation-dependent; candidate primary .6667 vs baseline .7353 (+.0686), unresolved 2/14=.1429, but the signal-bearing bootstrap lower95 is -0.106 (fails one-sided confidence).
+
+Threshold grid: 2014 point-strict 5% has lower95 0 (boundary pass), 2015 MDY v2 fails at -0.036; 2015 MDY passes at 6.5%-10% with lower95 .005, while 2014 fails at those thresholds (-.028 to -.106). A two-parameter (point threshold × fallback threshold) search over 42 combinations found no rule that clears unresolvedShare and one-sided confidence on both development samples.
+
+Conclusion: V4.1 point-strict is a promising lead for 2015 MDY but not yet a settled candidate. The next candidate needs a structural change (e.g. different fallback gating or risk control), not another threshold chosen on 2015 MDY.
