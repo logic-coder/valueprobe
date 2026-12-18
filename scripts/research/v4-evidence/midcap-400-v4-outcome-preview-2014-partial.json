@@ -4,16 +4,16 @@
   "decisionAt": "2014-01-30",
   "status": "partial-after-2014-outcome-facts-not-sealed",
   "estimated": 117,
-  "resolved": 67,
-  "unresolved": 50,
+  "resolved": 68,
+  "unresolved": 49,
   "classification": {
-    "overturned": 41,
+    "overturned": 42,
     "supported": 3,
     "continuation-dependent": 23
   },
   "unresolvedReasons": {
     "V4_RESEARCH_INPUT_MISSING": 43,
-    "V4_RESEARCH_NON_CONSECUTIVE_HISTORY": 3,
+    "V4_RESEARCH_NON_CONSECUTIVE_HISTORY": 2,
     "no-facts-or-shares": 4
   },
   "rows": [
@@ -287,7 +287,7 @@
       "ticker": "DLX",
       "cik": 27996,
       "classification": "insufficient-evidence",
-      "outcomeYears": 6,
+      "outcomeYears": 9,
       "reasons": [
         "V4_RESEARCH_INPUT_MISSING"
       ]
@@ -320,11 +320,9 @@
     {
       "ticker": "UFS",
       "cik": 1381531,
-      "classification": "insufficient-evidence",
+      "classification": "overturned",
       "outcomeYears": 10,
-      "reasons": [
-        "V4_RESEARCH_NON_CONSECUTIVE_HISTORY"
-      ]
+      "reasons": []
     },
     {
       "ticker": "DCI",
@@ -938,7 +936,7 @@
     }
   ],
   "notes": [
-    "Uses restored 2014-2024 outcomefacts; first-filed annual 10-K OCF and capex; no claim paths or 2013 experience repairs applied yet.",
+    "Uses restored 2014-2024 outcomefacts; first-filed annual 10-K OCF and capex; UFS and DLX 2013-diagnostic repairs applied where the period falls in the 2014 horizon; other claim paths not yet applied.",
     "No outcome was read before 2014 sample registration."
   ]
 }
