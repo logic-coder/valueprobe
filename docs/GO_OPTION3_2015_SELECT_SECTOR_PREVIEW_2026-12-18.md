@@ -32,3 +32,5 @@ After TSS, all 31 resolved estimates are paired. 2000-replicate bootstrap (seed 
 ## Post-supplement diagnostic gate audit
 
 After the six supplements, all ten anchored gates pass on this diagnostic ledger: minimumResolvedSignals 16; unresolvedShare 0.20; economicMargin 0.0208; paired clusters 31 (`lower95=0`, boundary); missed opportunity 0; comparison shortfall 0; refusal 19/93=0.2043; stage3 passed (manufacturing powered, regression -0.0222; 4 LOO cells). This is still an already-previewed sample, not an untouched independent confirmation. See `scripts/research/v4-evidence/select-sector-2015-anchored-gate-audit.json`.
+
+Independence check: the 93 2015 select-sector entry CIKs have zero overlap with both the 2014 entry sample (225) and the 2013 MidCap entry sample (128). The sample was previously previewed for symmetricBlend, but is issuer-independent relative to the MidCap samples for the anchored candidate.
