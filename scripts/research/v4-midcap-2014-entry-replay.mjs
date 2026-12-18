@@ -18,12 +18,14 @@ for (const q of quotes.securities) {
   const cik = Number(q.cik); const pack = factsByCik.get(cik); const cover = coverByCik.get(cik)
   const exchange = cover?.exchange ?? cover?.exchanges?.[0] ?? secExchangeByCik.get(cik) ?? 'US' // fallback symbol prefix only; filingTimes is empty
   const exchangeAssumedUS = !cover?.exchange && !cover?.exchanges?.[0] && !secExchangeByCik.get(cik)
-  const base = { cik, ticker: q.ticker, price: q.previousCloseUSD, exchange, exchangeAssumedUS, settlementDate: q.settlementDate }
+  const exchangeKey = String(exchange).toUpperCase()
+  const filingExchange = exchangeKey === 'NYSE' || exchangeKey === 'NASDAQ' ? exchangeKey : 'NYSE'
+  const base = { cik, ticker: q.ticker, price: q.previousCloseUSD, exchange, exchangeAssumedUS, filingExchange, settlementDate: q.settlementDate }
   if (!pack) { rows.push({ ...base, status: 'entry-facts-missing' }); continue }
   if (!exchange) { rows.push({ ...base, status: 'exchange-missing' }); continue }
   let stock, annual, options, forecast
   try {
-    forecast = v3Forecast(pack, `${exchange}:${q.ticker}`, q.ticker, decisionAt, market, new Map(), { cik, exchange, security: { securityClass: 'common-stock', securityPath: 'ordinary-common', adrRatio: 1 } }, null, (_cik, s, a, o) => { stock = s; annual = a; options = o })
+    forecast = v3Forecast(pack, `${filingExchange}:${q.ticker}`, q.ticker, decisionAt, market, new Map(), { cik, exchange: filingExchange, security: { securityClass: 'common-stock', securityPath: 'ordinary-common', adrRatio: 1 } }, null, (_cik, s, a, o) => { stock = s; annual = a; options = o })
   } catch (error) { rows.push({ ...base, status: 'forecast-failed', error: error.message }); continue }
   if (!stock || !annual) { rows.push({ ...base, status: 'input-missing', v3: { status: forecast.status, value: forecast.value, reasons: forecast.reasons, warnings: forecast.warnings } }); continue }
   const published = publishedValue(stock, annual, options)

@@ -4,48 +4,49 @@
   "decisionAt": "2014-01-30",
   "status": "partial-unsealed-only",
   "counts": {
-    "estimates": 117,
-    "anchoredSignals": 25,
-    "baselineSignals": 34,
+    "estimates": 184,
+    "anchoredSignals": 29,
+    "baselineSignals": 42,
     "anchoredClass": {
-      "supported": 4,
-      "overturned": 16,
+      "supported": 5,
+      "insufficient-evidence": 2,
+      "overturned": 17,
       "continuation-dependent": 5
     },
     "baselineClass": {
-      "insufficient-evidence": 4,
-      "supported": 3,
-      "overturned": 23,
-      "continuation-dependent": 4
+      "insufficient-evidence": 8,
+      "supported": 4,
+      "overturned": 25,
+      "continuation-dependent": 5
     },
-    "anchoredPrimaryRate": 0.64,
-    "baselinePrimaryRate": 0.7667,
-    "economicMargin": 0.1267,
-    "pairedClusters": 83
+    "anchoredPrimaryRate": 0.6296,
+    "baselinePrimaryRate": 0.7353,
+    "economicMargin": 0.1057,
+    "pairedClusters": 114
   },
   "checks": {
     "minimumResolvedSignals": {
-      "observed": 25,
+      "observed": 27,
       "passes": true
     },
     "maximumUnresolvedShare": {
-      "observed": 0,
+      "observed": 0.069,
       "passes": true
     },
     "economicMargin": {
-      "observed": 0.1267,
+      "observed": 0.1057,
       "passes": true
     },
     "minimumPaired": {
-      "observed": 83,
+      "observed": 114,
       "passes": true
     },
     "oneSidedConfidence": {
-      "observed": 0.0278,
+      "observed": 0.0064,
       "passes": true
     },
     "maximumMissedOpportunityRegression": {
-      "observed": -0.1429,
+      "observed": -0.1,
       "passes": true
     },
     "comparisonCoverageSizing": {
@@ -54,13 +55,13 @@
       "note": "anchored candidate uses v3 fallback for non-point-comparable rows; comparison counts use the 117 v3 estimates only"
     },
     "maximumRefusalRate": {
-      "observed": 0.48,
+      "observed": 0.1822,
       "threshold": 0.25,
-      "passes": false,
+      "passes": true,
       "denominator": "quoteMatchedRows=225 (analog of the 2013 quote-ready proxy)"
     },
     "maximumSubgroupOverturnRegression": {
-      "observed": -0.0692,
+      "observed": -0.0333,
       "threshold": 0.05,
       "passes": true,
       "poweredSubgroupCount": 2,
@@ -74,26 +75,32 @@
     }
   },
   "paired": {
-    "clusters": 83,
-    "estimate": 0.1267,
-    "lower95": 0.0278,
-    "upper95": 0.2348,
+    "clusters": 114,
+    "estimate": 0.1057,
+    "lower95": 0.0064,
+    "upper95": 0.2101,
     "replicates": 2000,
     "validReplicates": 2000
   },
   "missedOpportunity": {
-    "supported": 7,
-    "baselineMissed": 4,
-    "anchoredMissed": 3
+    "supported": 10,
+    "baselineMissed": 6,
+    "anchoredMissed": 5
   },
   "supportedTickers": [
     "ACM",
     "CNL",
     "FAF",
+    "IDCC",
     "RGA",
+    "STLD",
+    "VLY",
     "VAL",
     "WBS",
     "WGL"
   ],
-  "unresolvedAnchored": []
+  "unresolvedAnchored": [
+    "ATK",
+    "VCI"
+  ]
 }

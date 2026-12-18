@@ -107,19 +107,20 @@
     },
     "partialEntryReplay": {
       "file": "scripts/research/v4-evidence/midcap-400-v4-entry-replay-2014-partial.json",
-      "sha256": "14fa7a8e6373851c54b818a75c9b1097c6a7be8e31616d1c90c95d7cb4c250be",
+      "sha256": "737e7f6e66a45180bf8665712c282e418c742e80fd561356a3a3d4cd56f5acd6",
       "quoteMatchedRows": 225,
       "restoredFactsCiks": 356,
-      "v3Estimates": 117,
-      "v4Outputs": 117,
-      "v4PointEstimates": 67,
-      "v4PositiveSignals": 18,
-      "v3PositiveSignalsWithPrice": 34,
+      "v3Estimates": 184,
+      "v4Outputs": 184,
+      "v4PointEstimates": 107,
+      "v4PositiveSignals": 21,
+      "v3PositiveSignalsWithPrice": 42,
       "statuses": {
         "ok": 117,
         "input-missing": 87,
         "refused": 21
-      }
+      },
+      "exchangeNormalization": "mapped filingAvailability exchange casing to NYSE/NASDAQ; US/OTC fallback to NYSE timezone"
     },
     "partialOutcomeNotRead": true,
     "partialOutcomeReadiness": {
@@ -143,86 +144,88 @@
     },
     "partialOutcomePreview": {
       "file": "scripts/research/v4-evidence/midcap-400-v4-outcome-preview-2014-partial.json",
-      "sha256": "9a6e075e3600da58e8808385c933c0b19da6f9a894c9b64511285ba203ce1d73",
-      "estimated": 117,
-      "resolved": 83,
-      "unresolved": 34,
+      "sha256": "c7857f4b3d9223d4767d687e76cdc13a73c8e63b28dc92636f8ad8a7fb57e691",
+      "estimated": 184,
+      "resolved": 114,
+      "unresolved": 70,
       "classification": {
-        "overturned": 52,
-        "supported": 7,
-        "continuation-dependent": 24
+        "overturned": 76,
+        "supported": 10,
+        "continuation-dependent": 28
       }
     },
     "partialAnchoredCandidatePreview": {
       "file": "scripts/research/v4-evidence/midcap-400-anchored-coverage-candidate-preview-2014-partial.json",
-      "sha256": "a0f9d108000fa2f8f421e231b38c9d677c3d18ac3203c485b3df84cfa734b1b1",
+      "sha256": "c67f308e60907a8071242a00403b86d9be846b0962070ad97f088ad4f432d3f5",
       "counts": {
         "v3": {
-          "signals": 34,
-          "resolved": 30,
-          "unresolved": 4,
-          "unresolvedShare": 0.1176,
+          "signals": 42,
+          "resolved": 34,
+          "unresolved": 8,
+          "unresolvedShare": 0.1905,
           "classification": {
-            "insufficient-evidence": 4,
-            "supported": 3,
-            "overturned": 23,
-            "continuation-dependent": 4
+            "insufficient-evidence": 8,
+            "supported": 4,
+            "overturned": 25,
+            "continuation-dependent": 5
           },
-          "primaryRate": 0.7667
+          "primaryRate": 0.7353
         },
         "v4": {
-          "signals": 18,
-          "resolved": 18,
-          "unresolved": 0,
-          "unresolvedShare": 0,
+          "signals": 21,
+          "resolved": 19,
+          "unresolved": 2,
+          "unresolvedShare": 0.0952,
           "classification": {
-            "supported": 2,
+            "supported": 3,
+            "insufficient-evidence": 2,
             "overturned": 12,
             "continuation-dependent": 4
           },
-          "primaryRate": 0.6667
+          "primaryRate": 0.6316
         },
         "anchored": {
-          "signals": 25,
-          "resolved": 25,
-          "unresolved": 0,
-          "unresolvedShare": 0,
+          "signals": 29,
+          "resolved": 27,
+          "unresolved": 2,
+          "unresolvedShare": 0.069,
           "classification": {
-            "supported": 4,
-            "overturned": 16,
+            "supported": 5,
+            "insufficient-evidence": 2,
+            "overturned": 17,
             "continuation-dependent": 5
           },
-          "primaryRate": 0.64
+          "primaryRate": 0.6296
         }
       },
-      "economicMargin": 0.1267
+      "economicMargin": 0.1057
     },
     "partialGateAudit": {
       "file": "scripts/research/v4-evidence/midcap-400-2014-anchored-gate-audit-partial.json",
-      "sha256": "83965bd50b462624baf711603fd6b127d5caab437550868f8819b8ae4af3ed5d",
+      "sha256": "d8829a7ad1f760d28c42cc8230d1a1438f73287f760b9bec953ae7bfde374fcb",
       "checks": {
         "minimumResolvedSignals": {
-          "observed": 25,
+          "observed": 27,
           "passes": true
         },
         "maximumUnresolvedShare": {
-          "observed": 0,
+          "observed": 0.069,
           "passes": true
         },
         "economicMargin": {
-          "observed": 0.1267,
+          "observed": 0.1057,
           "passes": true
         },
         "minimumPaired": {
-          "observed": 83,
+          "observed": 114,
           "passes": true
         },
         "oneSidedConfidence": {
-          "observed": 0.0278,
+          "observed": 0.0064,
           "passes": true
         },
         "maximumMissedOpportunityRegression": {
-          "observed": -0.1429,
+          "observed": -0.1,
           "passes": true
         },
         "comparisonCoverageSizing": {
@@ -231,13 +234,13 @@
           "note": "anchored candidate uses v3 fallback for non-point-comparable rows; comparison counts use the 117 v3 estimates only"
         },
         "maximumRefusalRate": {
-          "observed": 0.48,
+          "observed": 0.1822,
           "threshold": 0.25,
-          "passes": false,
+          "passes": true,
           "denominator": "quoteMatchedRows=225 (analog of the 2013 quote-ready proxy)"
         },
         "maximumSubgroupOverturnRegression": {
-          "observed": -0.0692,
+          "observed": -0.0333,
           "threshold": 0.05,
           "passes": true,
           "poweredSubgroupCount": 2,
@@ -251,10 +254,10 @@
         }
       },
       "paired": {
-        "clusters": 83,
-        "estimate": 0.1267,
-        "lower95": 0.0278,
-        "upper95": 0.2348,
+        "clusters": 114,
+        "estimate": 0.1057,
+        "lower95": 0.0064,
+        "upper95": 0.2101,
         "replicates": 2000,
         "validReplicates": 2000
       }
@@ -275,7 +278,7 @@
     },
     "stage3SubgroupPrecheck": {
       "file": "scripts/research/v4-evidence/midcap-400-2014-stage3-precheck.json",
-      "sha256": "484d7edb65b764740c6f4efb605c9e3920f75bc08bf199cf62f51a4ff3a6b16d",
+      "sha256": "e51a932978c823e73301953349afed2ecc3d715b51f5b20ad845f52d7a0a6fbe",
       "passed": true,
       "poweredSubgroupCount": 2,
       "poweredLeaveOneSectorOutCount": 8,
@@ -283,10 +286,10 @@
     },
     "sectorMap2014Extension": {
       "file": "scripts/research/v4-evidence/midcap-400-sector-map-2014-extension.json",
-      "sha256": "a988d9fe0805a9132315c10d98309b0cddde0691f3156a098bc9f20f4b73d90f",
+      "sha256": "f8ac61f88fa1fa3dc3c318c937667164d2659ee6407e4126a542f79c9c2b4812",
       "counts": {
-        "missingBefore": 39,
-        "added": 39
+        "missingBefore": 67,
+        "added": 106
       }
     }
   }
