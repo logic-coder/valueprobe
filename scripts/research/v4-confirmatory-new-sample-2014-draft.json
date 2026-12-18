@@ -198,6 +198,52 @@
         }
       },
       "economicMargin": 0.0962
+    },
+    "partialGateAudit": {
+      "file": "scripts/research/v4-evidence/midcap-400-2014-anchored-gate-audit-partial.json",
+      "sha256": "5befe6747b06dd3516b9dc2dd88e2748475c2c5b19128df06db15c2bcb2b53ae",
+      "checks": {
+        "minimumResolvedSignals": {
+          "observed": 20,
+          "passes": true
+        },
+        "maximumUnresolvedShare": {
+          "observed": 0.2,
+          "passes": true
+        },
+        "economicMargin": {
+          "observed": 0.0962,
+          "passes": true
+        },
+        "minimumPaired": {
+          "observed": 78,
+          "passes": true
+        },
+        "oneSidedConfidence": {
+          "observed": -0.0091,
+          "passes": false
+        },
+        "maximumMissedOpportunityRegression": {
+          "observed": 0,
+          "passes": true
+        },
+        "comparisonCoverageSizing": {
+          "observed": 0,
+          "passes": true,
+          "note": "anchored candidate uses v3 fallback for non-point-comparable rows; comparison counts use the 117 v3 estimates only"
+        },
+        "maximumRefusalRate": null,
+        "maximumSubgroupOverturnRegression": null,
+        "minimumSectorSignals": null
+      },
+      "paired": {
+        "clusters": 78,
+        "estimate": 0.0962,
+        "lower95": -0.0091,
+        "upper95": 0.2299,
+        "replicates": 2000,
+        "validReplicates": 2000
+      }
     }
   }
 }

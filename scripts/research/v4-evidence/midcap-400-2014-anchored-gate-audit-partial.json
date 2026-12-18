@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "role": "midcap-400-2014-anchored-candidate-gate-audit-partial",
+  "decisionAt": "2014-01-30",
+  "status": "partial-unsealed-only",
+  "counts": {
+    "estimates": 117,
+    "anchoredSignals": 25,
+    "baselineSignals": 34,
+    "anchoredClass": {
+      "supported": 1,
+      "overturned": 15,
+      "continuation-dependent": 4,
+      "insufficient-evidence": 5
+    },
+    "baselineClass": {
+      "insufficient-evidence": 8,
+      "supported": 1,
+      "overturned": 22,
+      "continuation-dependent": 3
+    },
+    "anchoredPrimaryRate": 0.75,
+    "baselinePrimaryRate": 0.8462,
+    "economicMargin": 0.0962,
+    "pairedClusters": 78
+  },
+  "checks": {
+    "minimumResolvedSignals": {
+      "observed": 20,
+      "passes": true
+    },
+    "maximumUnresolvedShare": {
+      "observed": 0.2,
+      "passes": true
+    },
+    "economicMargin": {
+      "observed": 0.0962,
+      "passes": true
+    },
+    "minimumPaired": {
+      "observed": 78,
+      "passes": true
+    },
+    "oneSidedConfidence": {
+      "observed": -0.0091,
+      "passes": false
+    },
+    "maximumMissedOpportunityRegression": {
+      "observed": 0,
+      "passes": true
+    },
+    "comparisonCoverageSizing": {
+      "observed": 0,
+      "passes": true,
+      "note": "anchored candidate uses v3 fallback for non-point-comparable rows; comparison counts use the 117 v3 estimates only"
+    },
+    "maximumRefusalRate": null,
+    "maximumSubgroupOverturnRegression": null,
+    "minimumSectorSignals": null
+  },
+  "paired": {
+    "clusters": 78,
+    "estimate": 0.0962,
+    "lower95": -0.0091,
+    "upper95": 0.2299,
+    "replicates": 2000,
+    "validReplicates": 2000
+  },
+  "missedOpportunity": {
+    "supported": 4,
+    "baselineMissed": 3,
+    "anchoredMissed": 3
+  },
+  "supportedTickers": [
+    "ACM",
+    "CNL",
+    "FAF",
+    "WBS"
+  ],
+  "unresolvedAnchored": [
+    "HFC",
+    "JLL",
+    "RGA",
+    "VAL",
+    "WGL"
+  ]
+}
