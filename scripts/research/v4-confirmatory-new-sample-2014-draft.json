@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "role": "v4-confirmatory-new-sample-preregistration-draft",
-  "registrationId": "midcap-400-2014-01-30-anchored-coverage-v1",
-  "status": "draft-roster-parsed-not-yet-registered",
+  "registrationId": "midcap-400-2014-01-30-anchored-coverage-temporal-replication-v1",
+  "status": "registered-before-scoring-with-overlap-caveat",
   "createdAt": "2026-12-18T01:22:44.362Z",
   "candidate": {
     "id": "anchoredCoverageV4",
@@ -32,11 +32,52 @@
       "note": "2014 MDY has 400 holdings but 363 names overlap the 2013 MidCap 400 roster. It is a new decision-date cohort, not an issuer-independent sample under the prior prereg rule. Excluding prior-roster issuers would leave only 37 new names and likely too few signals."
     }
   },
-  "statusDetail": "Roster parsed: 400 names, total $13,997,683,337 reconciles exactly. Independence caveat: 363/400 names also appeared in the 2013 MidCap roster. Entry facts and quotes not yet restored; no outcome read.",
-  "gates": "copy unchanged from scripts/research/v4-confirmatory-preregistration-2013-midcap-v4.json",
+  "gates": {
+    "minimumResolvedSignals": 7,
+    "minimumPaired": 20,
+    "maximumUnresolvedShare": 0.25,
+    "economicMargin": 0.02,
+    "maximumRefusalRate": 0.25,
+    "oneSidedConfidence": 0.95,
+    "maximumMissedOpportunityRegression": 0.05,
+    "maximumSubgroupOverturnRegression": 0.05,
+    "minimumSectorSignals": 5,
+    "comparisonCoverageSizing": "at-least-baseline-comparisons-minus-the-larger-of-five-issuers-or-five-percent"
+  },
   "notes": [
     "This is a new decision date (2014-01-30) and a new portfolio date (2013-09-30), not the 2013 MidCap sample.",
     "No outcome has been read for this 2014 sample; candidate threshold was chosen only from 2013 MidCap development evidence.",
-    "Must be completed, hashed, and declared registered-before-scoring before any candidate/outcome computation."
-  ]
+    "Must be completed, hashed, and declared registered-before-scoring before any candidate/outcome computation.",
+    "Registered with disclosed overlap caveat; entry facts and quotes not yet restored. No 2014 outcome read."
+  ],
+  "registeredAt": "2026-12-18T01:27:20.109Z",
+  "protocol": {
+    "baseProtocolVersion": "v4",
+    "baseProtocolHash": "d8f9ebd3613b3588cf632433c4f37a11c07b96e2f7d95048da4ea5adf4261c7c",
+    "stage3Addendum": {
+      "file": "scripts/research/v4-stage3-subgroup.mjs",
+      "minimumSubgroupSize": 5,
+      "underpoweredSectorsNeutral": true,
+      "allUnderpoweredRequiresOtherGates": true
+    }
+  },
+  "independence": {
+    "decisionDateDifferentFrom2013MidCap": true,
+    "issuerListIndependent": false,
+    "overlapWith2013MidCap": {
+      "sameNameIssuers": 370,
+      "newIssuers": 30,
+      "rosterSize": 400
+    },
+    "interpretation": "Temporal replication on the next annual MDY roster, not an issuer-independent sample: 370/400 names also appear in the 2013 MidCap roster and many outcome years overlap. Treat any passing score as provisional, not sole full-GO confirmation.",
+    "priorRosterExclusionApplied": false
+  },
+  "dataStatus": {
+    "rosterParsed": true,
+    "rosterSha256": "bdbcab8d5dd652cd46c27e6b331e25efcdd3ce70966a504fcf97924a721ac383",
+    "entryValuesComputed": false,
+    "outcomesComputed": false,
+    "panelSealed": false,
+    "scored": false
+  }
 }
