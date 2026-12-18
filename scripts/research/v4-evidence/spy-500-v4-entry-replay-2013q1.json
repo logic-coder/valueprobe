@@ -1,0 +1,5268 @@
+{
+  "schemaVersion": 1,
+  "role": "spy-500-2013q1-entry-replay",
+  "decisionAt": "2013-05-31",
+  "status": "spy-500-2013q1-pre-outcome-entry-replay",
+  "counts": {
+    "quoteMatchedRows": 149,
+    "restoredFactsCiks": 149,
+    "v3Estimates": 124,
+    "v4Outputs": 124,
+    "v4PointEstimates": 87,
+    "v4PositiveSignals": 35,
+    "v3PositiveSignalsWithPrice": 49,
+    "statuses": {
+      "ok": 124,
+      "input-missing": 13,
+      "refused": 12
+    }
+  },
+  "rate": {
+    "decisionAt": "2013-05-31",
+    "asOf": "2013-05-30",
+    "yieldPct": 2.13,
+    "source": "FRED DGS10",
+    "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS10&cosd=2013-05-15&coed=2013-06-10"
+  },
+  "notes": [
+    "Only the 149 quote-matched CIKs are represented; 351 of 500 holdings have no settlement quote yet.",
+    "Quotes are 2013-06-03 settlement previousClose; decision date 2013-05-31.",
+    "Facts are filed < 2013-05-31; no SPY 2013q1 outcomes have been read.",
+    "DGS10 used is the last observation before the decision (2013-05-30, 2.13%); 2013-05-31 closed at 2.16%.",
+    "Exchange is 2013 covers if present, otherwise the current SEC company_tickers_exchange map, otherwise symbol prefix US; it is used only for symbol routing and filingTimes is empty."
+  ],
+  "rows": [
+    {
+      "cik": 66740,
+      "ticker": "MMM",
+      "price": 110.27,
+      "exchange": "NYSE",
+      "exchangeAssumedUS": false,
+      "filingExchange": "NYSE",
+      "settlementDate": "20130603",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 98.85,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "PERSISTENT_STEP_BASE"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 90.84,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "PERSISTENT_STEP_BASE",
+          "PAYOUT_DERIVED",
+          "BASE_TREND_ADJUSTED"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 1800,
+      "ticker": "ABT",
+      "price": 36.67,
+      "exchange": "NYSE",
+      "exchangeAssumedUS": false,
+      "filingExchange": "NYSE",
+      "settlementDate": "20130603",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 74.02,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_DIVERGENCE"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 94.31,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_DIVERGENCE",
+          "PAYOUT_DERIVED",
+          "BASE_TREND_ADJUSTED"
+        ],
+        "reasons": [],
+        "signal": true
+      }
+    },
+    {
+      "cik": 1551152,
+      "ticker": "ABBV",
+      "price": 42.69,
+      "exchange": "NYSE",
+      "exchangeAssumedUS": false,
+      "filingExchange": "NYSE",
+      "settlementDate": "20130603",
+      "status": "input-missing",
+      "v3": {
+        "status": "refused",
+        "value": null,
+        "reasons": [
+          "V4_RESEARCH_INPUT_MISSING"
+        ],
+        "warnings": [
+          "EDGAR: no fundamentals for ABBV"
+        ]
+      }
+    },
+    {
+      "cik": 1467373,
+      "ticker": "ACN",
+      "price": 82.11,
+      "exchange": "NYSE",
+      "exchangeAssumedUS": false,
+      "filingExchange": "NYSE",
+      "settlementDate": "20130603",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 76.97,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "PERSISTENT_STEP_BASE",
+          "CASH_PERIOD_LAG"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 83.01,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "PERSISTENT_STEP_BASE",
+          "CASH_PERIOD_LAG",
+          "PAYOUT_DERIVED",
+          "BASE_TREND_ADJUSTED"
+        ],
+        "reasons": [],
+        "signal": true
+      }
+    },
+    {
+      "cik": 2488,
+      "ticker": "AMD",
+      "price": 4,
+      "exchange": "Nasdaq",
+      "exchangeAssumedUS": false,
+      "filingExchange": "NASDAQ",
+      "settlementDate": "20130603",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 6.59,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "QUOTE_DATE_UNKNOWN",
+          "NORMALIZED_EPS"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 6.59,
+        "comparability": "scenario",
+        "pointEstimateAllowed": false,
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "QUOTE_DATE_UNKNOWN",
+          "NORMALIZED_EPS",
+          "CASH_UNAVAILABLE"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 1090872,
+      "ticker": "A",
+      "price": 45.45,
+      "exchange": "NYSE",
+      "exchangeAssumedUS": false,
+      "filingExchange": "NYSE",
+      "settlementDate": "20130603",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 78.97,
+        "reasons": [],
+        "warnings": [
+          "CAPPED_GROWTH",
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "PERSISTENT_STEP_BASE"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 76.68,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "CAPPED_GROWTH",
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "PERSISTENT_STEP_BASE",
+          "PAYOUT_DERIVED",
+          "BASE_TREND_ADJUSTED"
+        ],
+        "reasons": [],
+        "signal": true
+      }
+    },
+    {
+      "cik": 2969,
+      "ticker": "APD",
+      "price": 94.41,
+      "exchange": "NYSE",
+      "exchangeAssumedUS": false,
+      "filingExchange": "NYSE",
+      "settlementDate": "20130603",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 90.41,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "PERSISTENT_STEP_BASE"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 48.07,
+        "comparability": "scenario",
+        "pointEstimateAllowed": false,
+        "warnings": [
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_DIVERGENCE",
+          "PERSISTENT_STEP_BASE",
+          "PAYOUT_DERIVED",
+          "BASE_TREND_ADJUSTED"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 1675149,
+      "ticker": "AA",
+      "price": 8.5,
+      "exchange": "NYSE",
+      "exchangeAssumedUS": false,
+      "filingExchange": "NYSE",
+      "settlementDate": "20130603",
+      "status": "input-missing",
+      "v3": {
+        "status": "refused",
+        "value": null,
+        "reasons": [
+          "V4_RESEARCH_INPUT_MISSING"
+        ],
+        "warnings": [
+          "EDGAR: no fundamentals for AA"
+        ]
+      }
+    },
+    {
+      "cik": 764180,
+      "ticker": "MO",
+      "price": 36.1,
+      "exchange": "NYSE",
+      "exchangeAssumedUS": false,
+      "filingExchange": "NYSE",
+      "settlementDate": "20130603",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 27.26,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "REGIME_UNCERTAIN"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 17.42,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "SHORT_HISTORY",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "REGIME_UNCERTAIN",
+          "BASE_TREND_ADJUSTED"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 1018724,
+      "ticker": "AMZN",
+      "price": 269.03,
+      "exchange": "Nasdaq",
+      "exchangeAssumedUS": false,
+      "filingExchange": "NASDAQ",
+      "settlementDate": "20130603",
+      "status": "refused",
+      "v3": {
+        "status": "refused",
+        "value": null,
+        "reasons": [
+          "CASH_UNRECONCILED"
+        ],
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "QUOTE_DATE_UNKNOWN",
+          "NORMALIZED_EPS"
+        ]
+      },
+      "v4": {
+        "status": "refused",
+        "value": null,
+        "comparability": null,
+        "pointEstimateAllowed": false,
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "QUOTE_DATE_UNKNOWN",
+          "NORMALIZED_EPS"
+        ],
+        "reasons": [
+          "CASH_UNRECONCILED"
+        ],
+        "signal": false
+      }
+    },
+    {
+      "cik": 318154,
+      "ticker": "AMGN",
+      "price": 100.53,
+      "exchange": "Nasdaq",
+      "exchangeAssumedUS": false,
+      "filingExchange": "NASDAQ",
+      "settlementDate": "20130603",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 128.38,
+        "reasons": [],
+        "warnings": [
+          "CAPPED_GROWTH",
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 135.42,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "CAPPED_GROWTH",
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "PAYOUT_DERIVED",
+          "BASE_TREND_ADJUSTED"
+        ],
+        "reasons": [],
+        "signal": true
+      }
+    },
+    {
+      "cik": 315293,
+      "ticker": "AON",
+      "price": 63.67,
+      "exchange": "NYSE",
+      "exchangeAssumedUS": false,
+      "filingExchange": "NYSE",
+      "settlementDate": "20130603",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 46.93,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 36.9,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "SHORT_HISTORY",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "PAYOUT_DERIVED"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 320193,
+      "ticker": "AAPL",
+      "price": 449.68,
+      "exchange": "Nasdaq",
+      "exchangeAssumedUS": false,
+      "filingExchange": "NASDAQ",
+      "settlementDate": "20130603",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 918.51,
+        "reasons": [],
+        "warnings": [
+          "CAPPED_GROWTH",
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "PERSISTENT_STEP_BASE",
+          "CASH_PERIOD_LAG"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 828.68,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "CAPPED_GROWTH",
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "PERSISTENT_STEP_BASE",
+          "CASH_PERIOD_LAG",
+          "PAYOUT_DERIVED",
+          "BASE_TREND_ADJUSTED"
+        ],
+        "reasons": [],
+        "signal": true
+      }
+    },
+    {
+      "cik": 732717,
+      "ticker": "T",
+      "price": 34.99,
+      "exchange": "NYSE",
+      "exchangeAssumedUS": false,
+      "filingExchange": "NYSE",
+      "settlementDate": "20130603",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 30.39,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_MIDPOINT",
+          "NORMALIZED_EPS"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 33.17,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_MIDPOINT",
+          "NORMALIZED_EPS"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 769397,
+      "ticker": "ADSK",
+      "price": 37.73,
+      "exchange": "Nasdaq",
+      "exchangeAssumedUS": false,
+      "filingExchange": "NASDAQ",
+      "settlementDate": "20130603",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 15.99,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "REGIME_UNCERTAIN",
+          "PERSISTENT_STEP_BASE"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 18.23,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "REGIME_UNCERTAIN",
+          "PERSISTENT_STEP_BASE"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 350698,
+      "ticker": "AN",
+      "price": 46.33,
+      "exchange": "NYSE",
+      "exchangeAssumedUS": false,
+      "filingExchange": "NYSE",
+      "settlementDate": "20130603",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 31.28,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "QUOTE_DATE_UNKNOWN",
+          "PERSISTENT_STEP_BASE"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 31.28,
+        "comparability": "scenario",
+        "pointEstimateAllowed": false,
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "QUOTE_DATE_UNKNOWN",
+          "PERSISTENT_STEP_BASE",
+          "CASH_UNAVAILABLE"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 866787,
+      "ticker": "AZO",
+      "price": 408.83,
+      "exchange": "NYSE",
+      "exchangeAssumedUS": false,
+      "filingExchange": "NYSE",
+      "settlementDate": "20130603",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 562.76,
+        "reasons": [],
+        "warnings": [
+          "CAPPED_GROWTH",
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "PERSISTENT_STEP_BASE"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 579.68,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "CAPPED_GROWTH",
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "PERSISTENT_STEP_BASE",
+          "PAYOUT_DERIVED",
+          "BASE_TREND_ADJUSTED"
+        ],
+        "reasons": [],
+        "signal": true
+      }
+    },
+    {
+      "cik": 8818,
+      "ticker": "AVY",
+      "price": 43.5,
+      "exchange": "NYSE",
+      "exchangeAssumedUS": false,
+      "filingExchange": "NYSE",
+      "settlementDate": "20130603",
+      "status": "refused",
+      "v3": {
+        "status": "refused",
+        "value": null,
+        "reasons": [
+          "CASH_UNRECONCILED"
+        ],
+        "warnings": [
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "NORMALIZED_EPS",
+          "REGIME_UNCERTAIN"
+        ]
+      },
+      "v4": {
+        "status": "refused",
+        "value": null,
+        "comparability": null,
+        "pointEstimateAllowed": false,
+        "warnings": [
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "NORMALIZED_EPS",
+          "REGIME_UNCERTAIN"
+        ],
+        "reasons": [
+          "CASH_UNRECONCILED"
+        ],
+        "signal": false
+      }
+    },
+    {
+      "cik": 1701605,
+      "ticker": "BKR",
+      "price": 26.3,
+      "exchange": "Nasdaq",
+      "exchangeAssumedUS": false,
+      "filingExchange": "NASDAQ",
+      "settlementDate": "20130603",
+      "status": "input-missing",
+      "v3": {
+        "status": "refused",
+        "value": null,
+        "reasons": [
+          "V4_RESEARCH_INPUT_MISSING"
+        ],
+        "warnings": [
+          "EDGAR: no fundamentals for BKR"
+        ]
+      }
+    },
+    {
+      "cik": 10456,
+      "ticker": "BAX",
+      "price": 70.33,
+      "exchange": "NYSE",
+      "exchangeAssumedUS": false,
+      "filingExchange": "NYSE",
+      "settlementDate": "20130603",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 83.53,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "PERSISTENT_STEP_BASE"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 73.83,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "PERSISTENT_STEP_BASE",
+          "PAYOUT_DERIVED",
+          "BASE_TREND_ADJUSTED"
+        ],
+        "reasons": [],
+        "signal": true
+      }
+    },
+    {
+      "cik": 10795,
+      "ticker": "BDX",
+      "price": 98.62,
+      "exchange": "NYSE",
+      "exchangeAssumedUS": false,
+      "filingExchange": "NYSE",
+      "settlementDate": "20130603",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 119.78,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "NORMALIZED_EPS",
+          "CASH_PERIOD_LAG"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 104.31,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "NORMALIZED_EPS",
+          "CASH_PERIOD_LAG",
+          "PAYOUT_DERIVED",
+          "BASE_TREND_ADJUSTED"
+        ],
+        "reasons": [],
+        "signal": true
+      }
+    },
+    {
+      "cik": 764478,
+      "ticker": "BBY",
+      "price": 27.55,
+      "exchange": "NYSE",
+      "exchangeAssumedUS": false,
+      "filingExchange": "NYSE",
+      "settlementDate": "20130603",
+      "status": "refused",
+      "v3": {
+        "status": "refused",
+        "value": null,
+        "reasons": [
+          "CASH_UNRECONCILED"
+        ],
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "NORMALIZED_EPS"
+        ]
+      },
+      "v4": {
+        "status": "refused",
+        "value": null,
+        "comparability": null,
+        "pointEstimateAllowed": false,
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "NORMALIZED_EPS"
+        ],
+        "reasons": [
+          "CASH_UNRECONCILED"
+        ],
+        "signal": false
+      }
+    },
+    {
+      "cik": 2012383,
+      "ticker": "BLK",
+      "price": 279.2,
+      "exchange": "NYSE",
+      "exchangeAssumedUS": false,
+      "filingExchange": "NYSE",
+      "settlementDate": "20130603",
+      "status": "input-missing",
+      "v3": {
+        "status": "refused",
+        "value": null,
+        "reasons": [
+          "V4_RESEARCH_INPUT_MISSING"
+        ],
+        "warnings": [
+          "EDGAR: no fundamentals for BLK"
+        ]
+      }
+    },
+    {
+      "cik": 14272,
+      "ticker": "BMY",
+      "price": 46.01,
+      "exchange": "NYSE",
+      "exchangeAssumedUS": false,
+      "filingExchange": "NYSE",
+      "settlementDate": "20130603",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 32.34,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "QUOTE_DATE_UNKNOWN",
+          "NORMALIZED_EPS"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 36.22,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "QUOTE_DATE_UNKNOWN",
+          "NORMALIZED_EPS"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 1043277,
+      "ticker": "CHRW",
+      "price": 56.69,
+      "exchange": "Nasdaq",
+      "exchangeAssumedUS": false,
+      "filingExchange": "NASDAQ",
+      "settlementDate": "20130603",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 82.62,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "PERSISTENT_STEP_BASE"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 66.52,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "PERSISTENT_STEP_BASE",
+          "PAYOUT_DERIVED",
+          "BASE_TREND_ADJUSTED"
+        ],
+        "reasons": [],
+        "signal": true
+      }
+    },
+    {
+      "cik": 927628,
+      "ticker": "COF",
+      "price": 60.93,
+      "exchange": "NYSE",
+      "exchangeAssumedUS": false,
+      "filingExchange": "NYSE",
+      "settlementDate": "20130603",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 235.1,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_MIDPOINT",
+          "NORMALIZED_EPS",
+          "PERSISTENT_STEP_BASE"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 242.36,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_DIVERGENCE",
+          "CASH_MIDPOINT",
+          "NORMALIZED_EPS",
+          "PERSISTENT_STEP_BASE",
+          "PAYOUT_DERIVED",
+          "BASE_TREND_ADJUSTED"
+        ],
+        "reasons": [],
+        "signal": true
+      }
+    },
+    {
+      "cik": 815097,
+      "ticker": "CCL",
+      "price": 33.1,
+      "exchange": "NYSE",
+      "exchangeAssumedUS": false,
+      "filingExchange": "NYSE",
+      "settlementDate": "20130603",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 22.3,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_MIDPOINT",
+          "REGIME_UNCERTAIN"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 12.48,
+        "comparability": "scenario",
+        "pointEstimateAllowed": false,
+        "warnings": [
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_DIVERGENCE",
+          "CASH_MIDPOINT",
+          "REGIME_UNCERTAIN",
+          "BASE_TREND_ADJUSTED"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 18230,
+      "ticker": "CAT",
+      "price": 85.8,
+      "exchange": "NYSE",
+      "exchangeAssumedUS": false,
+      "filingExchange": "NYSE",
+      "settlementDate": "20130603",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 161.36,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "PERSISTENT_STEP_BASE"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 124.22,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "PERSISTENT_STEP_BASE",
+          "PAYOUT_DERIVED",
+          "BASE_TREND_ADJUSTED"
+        ],
+        "reasons": [],
+        "signal": true
+      }
+    },
+    {
+      "cik": 1130310,
+      "ticker": "CNP",
+      "price": 23.18,
+      "exchange": "NYSE",
+      "exchangeAssumedUS": false,
+      "filingExchange": "NYSE",
+      "settlementDate": "20130603",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 23.5,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "NORMALIZED_EPS",
+          "REGIME_UNCERTAIN"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 14.44,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "NORMALIZED_EPS",
+          "REGIME_UNCERTAIN"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 93410,
+      "ticker": "CVX",
+      "price": 122.75,
+      "exchange": "NYSE",
+      "exchangeAssumedUS": false,
+      "filingExchange": "NYSE",
+      "settlementDate": "20130603",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 181.67,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_MIDPOINT",
+          "NORMALIZED_EPS"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 126.11,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_MIDPOINT",
+          "NORMALIZED_EPS",
+          "PAYOUT_DERIVED",
+          "BASE_TREND_ADJUSTED"
+        ],
+        "reasons": [],
+        "signal": true
+      }
+    },
+    {
+      "cik": 1058090,
+      "ticker": "CMG",
+      "price": 361,
+      "exchange": "NYSE",
+      "exchangeAssumedUS": false,
+      "filingExchange": "NYSE",
+      "settlementDate": "20130603",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 205.51,
+        "reasons": [],
+        "warnings": [
+          "CAPPED_GROWTH",
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "PERSISTENT_STEP_BASE"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 151.45,
+        "comparability": "scenario",
+        "pointEstimateAllowed": false,
+        "warnings": [
+          "CAPPED_GROWTH",
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_DIVERGENCE",
+          "PERSISTENT_STEP_BASE",
+          "ROUTE_UNVERIFIED",
+          "PAYOUT_DERIVED",
+          "BASE_TREND_ADJUSTED"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 20286,
+      "ticker": "CINF",
+      "price": 47.34,
+      "exchange": "Nasdaq",
+      "exchangeAssumedUS": false,
+      "filingExchange": "NASDAQ",
+      "settlementDate": "20130603",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 28.88,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "NORMALIZED_EPS",
+          "REGIME_UNCERTAIN"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 28.23,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "NORMALIZED_EPS",
+          "REGIME_UNCERTAIN",
+          "BASE_TREND_ADJUSTED"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 723254,
+      "ticker": "CTAS",
+      "price": 45.66,
+      "exchange": "Nasdaq",
+      "exchangeAssumedUS": false,
+      "filingExchange": "NASDAQ",
+      "settlementDate": "20130603",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 26.96,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_DIVERGENCE",
+          "CASH_PERIOD_LAG"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 32.2,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_DIVERGENCE",
+          "CASH_PERIOD_LAG"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 858877,
+      "ticker": "CSCO",
+      "price": 24.08,
+      "exchange": "Nasdaq",
+      "exchangeAssumedUS": false,
+      "filingExchange": "NASDAQ",
+      "settlementDate": "20130603",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 21.89,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "NORMALIZED_EPS",
+          "OWNER_BASE_GAP",
+          "CASH_PERIOD_LAG"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 22.13,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "NORMALIZED_EPS",
+          "OWNER_BASE_GAP",
+          "CASH_PERIOD_LAG",
+          "PAYOUT_DERIVED",
+          "BASE_TREND_ADJUSTED",
+          "REINVESTMENT_QUALITY"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 831001,
+      "ticker": "C",
+      "price": 51.99,
+      "exchange": "NYSE",
+      "exchangeAssumedUS": false,
+      "filingExchange": "NYSE",
+      "settlementDate": "20130603",
+      "status": "refused",
+      "v3": {
+        "status": "refused",
+        "value": null,
+        "reasons": [
+          "CASH_UNRECONCILED"
+        ],
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "QUOTE_DATE_UNKNOWN",
+          "NORMALIZED_EPS"
+        ]
+      },
+      "v4": {
+        "status": "refused",
+        "value": null,
+        "comparability": null,
+        "pointEstimateAllowed": false,
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "QUOTE_DATE_UNKNOWN",
+          "NORMALIZED_EPS"
+        ],
+        "reasons": [
+          "CASH_UNRECONCILED"
+        ],
+        "signal": false
+      }
+    },
+    {
+      "cik": 811156,
+      "ticker": "CMS",
+      "price": 26.95,
+      "exchange": "NYSE",
+      "exchangeAssumedUS": false,
+      "filingExchange": "NYSE",
+      "settlementDate": "20130603",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 25.45,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "PERSISTENT_STEP_BASE"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 9.12,
+        "comparability": "scenario",
+        "pointEstimateAllowed": false,
+        "warnings": [
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_DIVERGENCE",
+          "PERSISTENT_STEP_BASE",
+          "MODEL_DISAGREEMENT",
+          "PAYOUT_DERIVED",
+          "BASE_TREND_ADJUSTED"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 1058290,
+      "ticker": "CTSH",
+      "price": 64.65,
+      "exchange": "Nasdaq",
+      "exchangeAssumedUS": false,
+      "filingExchange": "NASDAQ",
+      "settlementDate": "20130603",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 67.29,
+        "reasons": [],
+        "warnings": [
+          "CAPPED_GROWTH",
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_MIDPOINT",
+          "NORMALIZED_EPS",
+          "PERSISTENT_STEP_BASE"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 44.27,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "CAPPED_GROWTH",
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_MIDPOINT",
+          "NORMALIZED_EPS",
+          "PERSISTENT_STEP_BASE",
+          "PAYOUT_DERIVED",
+          "BASE_TREND_ADJUSTED"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 21665,
+      "ticker": "CL",
+      "price": 57.84,
+      "exchange": "NYSE",
+      "exchangeAssumedUS": false,
+      "filingExchange": "NYSE",
+      "settlementDate": "20130603",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 104.74,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 113.81,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "PAYOUT_DERIVED",
+          "BASE_TREND_ADJUSTED"
+        ],
+        "reasons": [],
+        "signal": true
+      }
+    },
+    {
+      "cik": 1166691,
+      "ticker": "CCZ",
+      "price": 45.5,
+      "exchange": "NYSE",
+      "exchangeAssumedUS": false,
+      "filingExchange": "NYSE",
+      "settlementDate": "20130603",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 69.36,
+        "reasons": [],
+        "warnings": [
+          "CAPPED_GROWTH",
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_MIDPOINT",
+          "PERSISTENT_STEP_BASE"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 65.36,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "CAPPED_GROWTH",
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_DIVERGENCE",
+          "CASH_MIDPOINT",
+          "PERSISTENT_STEP_BASE",
+          "PAYOUT_DERIVED",
+          "BASE_TREND_ADJUSTED"
+        ],
+        "reasons": [],
+        "signal": true
+      }
+    },
+    {
+      "cik": 1163165,
+      "ticker": "COP",
+      "price": 61.34,
+      "exchange": "NYSE",
+      "exchangeAssumedUS": false,
+      "filingExchange": "NYSE",
+      "settlementDate": "20130603",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 45.88,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "CLASSIFICATION_UNVERIFIED",
+          "REGIME_UNCERTAIN"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 47.15,
+        "comparability": "scenario",
+        "pointEstimateAllowed": false,
+        "warnings": [
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "CLASSIFICATION_UNVERIFIED",
+          "REGIME_UNCERTAIN",
+          "ROUTE_UNVERIFIED",
+          "EXCESS_ROE_EXTENDED"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 1047862,
+      "ticker": "ED",
+      "price": 57.07,
+      "exchange": "NYSE",
+      "exchangeAssumedUS": false,
+      "filingExchange": "NYSE",
+      "settlementDate": "20130603",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 87.41,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_MIDPOINT",
+          "NORMALIZED_EPS"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 98.85,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_MIDPOINT",
+          "NORMALIZED_EPS"
+        ],
+        "reasons": [],
+        "signal": true
+      }
+    },
+    {
+      "cik": 16918,
+      "ticker": "STZ",
+      "price": 53.01,
+      "exchange": "NYSE",
+      "exchangeAssumedUS": false,
+      "filingExchange": "NYSE",
+      "settlementDate": "20130603",
+      "status": "input-missing",
+      "v3": {
+        "status": "refused",
+        "value": null,
+        "reasons": [
+          "V4_RESEARCH_INPUT_MISSING"
+        ],
+        "warnings": [
+          "EDGAR: no fundamentals for STZ"
+        ]
+      }
+    },
+    {
+      "cik": 26172,
+      "ticker": "CMI",
+      "price": 119.63,
+      "exchange": "NYSE",
+      "exchangeAssumedUS": false,
+      "filingExchange": "NYSE",
+      "settlementDate": "20130603",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 228.04,
+        "reasons": [],
+        "warnings": [
+          "CAPPED_GROWTH",
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "PERSISTENT_STEP_BASE"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 117.74,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "CAPPED_GROWTH",
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "PERSISTENT_STEP_BASE",
+          "PAYOUT_DERIVED",
+          "BASE_TREND_ADJUSTED"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 927066,
+      "ticker": "DVA",
+      "price": 124.07,
+      "exchange": "NYSE",
+      "exchangeAssumedUS": false,
+      "filingExchange": "NYSE",
+      "settlementDate": "20130603",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 107.64,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "PERSISTENT_STEP_BASE"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 117.01,
+        "comparability": "scenario",
+        "pointEstimateAllowed": false,
+        "warnings": [
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "PERSISTENT_STEP_BASE",
+          "ROUTE_UNVERIFIED",
+          "PAYOUT_DERIVED",
+          "BASE_TREND_ADJUSTED"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 315189,
+      "ticker": "DE",
+      "price": 87.11,
+      "exchange": "NYSE",
+      "exchangeAssumedUS": false,
+      "filingExchange": "NYSE",
+      "settlementDate": "20130603",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 174.63,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "PERSISTENT_STEP_BASE"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 94.28,
+        "comparability": "scenario",
+        "pointEstimateAllowed": false,
+        "warnings": [
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "PERSISTENT_STEP_BASE",
+          "PAYOUT_DERIVED",
+          "BASE_TREND_ADJUSTED"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 29534,
+      "ticker": "DG",
+      "price": 52.8,
+      "exchange": "NYSE",
+      "exchangeAssumedUS": false,
+      "filingExchange": "NYSE",
+      "settlementDate": "20130603",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 33.32,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_DIVERGENCE"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 26.26,
+        "comparability": "scenario",
+        "pointEstimateAllowed": false,
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_DIVERGENCE"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 29905,
+      "ticker": "DOV",
+      "price": 78.25,
+      "exchange": "NYSE",
+      "exchangeAssumedUS": false,
+      "filingExchange": "NYSE",
+      "settlementDate": "20130603",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 83.7,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "PERSISTENT_STEP_BASE"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 69.08,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "PERSISTENT_STEP_BASE",
+          "PAYOUT_DERIVED",
+          "BASE_TREND_ADJUSTED"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 936340,
+      "ticker": "DTE",
+      "price": 66.61,
+      "exchange": "NYSE",
+      "exchangeAssumedUS": false,
+      "filingExchange": "NYSE",
+      "settlementDate": "20130603",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 54.22,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "REGIME_UNCERTAIN"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 37.01,
+        "comparability": "scenario",
+        "pointEstimateAllowed": false,
+        "warnings": [
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "REGIME_UNCERTAIN",
+          "CASH_UNAVAILABLE"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 915389,
+      "ticker": "EMN",
+      "price": 71.72,
+      "exchange": "NYSE",
+      "exchangeAssumedUS": false,
+      "filingExchange": "NYSE",
+      "settlementDate": "20130603",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 58.41,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_DIVERGENCE"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 43.25,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_DIVERGENCE",
+          "PAYOUT_DERIVED",
+          "BASE_TREND_ADJUSTED"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 1551182,
+      "ticker": "ETN",
+      "price": 66.06,
+      "exchange": "NYSE",
+      "exchangeAssumedUS": false,
+      "filingExchange": "NYSE",
+      "settlementDate": "20130603",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 51.2,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_DIVERGENCE"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 42.61,
+        "comparability": "scenario",
+        "pointEstimateAllowed": false,
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_DIVERGENCE"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 1065088,
+      "ticker": "EBAY",
+      "price": 54.1,
+      "exchange": "Nasdaq",
+      "exchangeAssumedUS": false,
+      "filingExchange": "NASDAQ",
+      "settlementDate": "20130603",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 45.28,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "PERSISTENT_STEP_BASE"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 35.29,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "PERSISTENT_STEP_BASE",
+          "PAYOUT_DERIVED",
+          "BASE_TREND_ADJUSTED"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 31462,
+      "ticker": "ECL",
+      "price": 84.47,
+      "exchange": "NYSE",
+      "exchangeAssumedUS": false,
+      "filingExchange": "NYSE",
+      "settlementDate": "20130603",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 40.52,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 40.75,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "PAYOUT_DERIVED",
+          "BASE_TREND_ADJUSTED"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 1099800,
+      "ticker": "EW",
+      "price": 66.46,
+      "exchange": "NYSE",
+      "exchangeAssumedUS": false,
+      "filingExchange": "NYSE",
+      "settlementDate": "20130603",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 55.77,
+        "reasons": [],
+        "warnings": [
+          "CAPPED_GROWTH",
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "NORMALIZED_EPS"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 43.84,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "CAPPED_GROWTH",
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "NORMALIZED_EPS",
+          "PAYOUT_DERIVED",
+          "BASE_TREND_ADJUSTED"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 59478,
+      "ticker": "LLY",
+      "price": 53.16,
+      "exchange": "NYSE",
+      "exchangeAssumedUS": false,
+      "filingExchange": "NYSE",
+      "settlementDate": "20130603",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 67.01,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_MIDPOINT"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 71.89,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_MIDPOINT"
+        ],
+        "reasons": [],
+        "signal": true
+      }
+    },
+    {
+      "cik": 32604,
+      "ticker": "EMR",
+      "price": 57.46,
+      "exchange": "NYSE",
+      "exchangeAssumedUS": false,
+      "filingExchange": "NYSE",
+      "settlementDate": "20130603",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 41.7,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_PERIOD_LAG"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 47.53,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_PERIOD_LAG",
+          "PAYOUT_DERIVED"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 821189,
+      "ticker": "EOG",
+      "price": 129.1,
+      "exchange": "NYSE",
+      "exchangeAssumedUS": false,
+      "filingExchange": "NYSE",
+      "settlementDate": "20130603",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 41.9,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "REGIME_UNCERTAIN"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 22.26,
+        "comparability": "scenario",
+        "pointEstimateAllowed": false,
+        "warnings": [
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "REGIME_UNCERTAIN",
+          "CASH_UNAVAILABLE",
+          "BASE_TREND_ADJUSTED"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 746515,
+      "ticker": "EXPD",
+      "price": 39.03,
+      "exchange": "NYSE",
+      "exchangeAssumedUS": false,
+      "filingExchange": "NYSE",
+      "settlementDate": "20130603",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 28.57,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 24.06,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "PAYOUT_DERIVED",
+          "BASE_TREND_ADJUSTED",
+          "REINVESTMENT_QUALITY"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 815556,
+      "ticker": "FAST",
+      "price": 52.18,
+      "exchange": "Nasdaq",
+      "exchangeAssumedUS": false,
+      "filingExchange": "NASDAQ",
+      "settlementDate": "20130603",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 17.19,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_DIVERGENCE"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 14.21,
+        "comparability": "scenario",
+        "pointEstimateAllowed": false,
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_DIVERGENCE"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 35527,
+      "ticker": "FITB",
+      "price": 18.2,
+      "exchange": "NYSE",
+      "exchangeAssumedUS": false,
+      "filingExchange": "NYSE",
+      "settlementDate": "20130603",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 10.57,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "NORMALIZED_EPS",
+          "REGIME_UNCERTAIN"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 10.41,
+        "comparability": "scenario",
+        "pointEstimateAllowed": false,
+        "warnings": [
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "NORMALIZED_EPS",
+          "REGIME_UNCERTAIN",
+          "ROUTE_UNVERIFIED",
+          "EXCESS_ROE_EXTENDED"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 1124198,
+      "ticker": "FLR",
+      "price": 63.21,
+      "exchange": "NYSE",
+      "exchangeAssumedUS": false,
+      "filingExchange": "NYSE",
+      "settlementDate": "20130603",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 43.44,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_DIVERGENCE",
+          "REGIME_UNCERTAIN"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 24.05,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_DIVERGENCE",
+          "REGIME_UNCERTAIN",
+          "BASE_TREND_ADJUSTED"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 37996,
+      "ticker": "F",
+      "price": 15.68,
+      "exchange": "NYSE",
+      "exchangeAssumedUS": false,
+      "filingExchange": "NYSE",
+      "settlementDate": "20130603",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 26.43,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "QUOTE_DATE_UNKNOWN"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 22.95,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "QUOTE_DATE_UNKNOWN"
+        ],
+        "reasons": [],
+        "signal": true
+      }
+    },
+    {
+      "cik": 883569,
+      "ticker": "FOSL",
+      "price": 106.2,
+      "exchange": "Nasdaq",
+      "exchangeAssumedUS": false,
+      "filingExchange": "NASDAQ",
+      "settlementDate": "20130603",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 62.05,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "QUOTE_DATE_UNKNOWN",
+          "NORMALIZED_EPS"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 62.05,
+        "comparability": "scenario",
+        "pointEstimateAllowed": false,
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "QUOTE_DATE_UNKNOWN",
+          "NORMALIZED_EPS",
+          "CASH_UNAVAILABLE"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 1326380,
+      "ticker": "GME",
+      "price": 33.16,
+      "exchange": "NYSE",
+      "exchangeAssumedUS": false,
+      "filingExchange": "NYSE",
+      "settlementDate": "20130603",
+      "status": "refused",
+      "v3": {
+        "status": "refused",
+        "value": null,
+        "reasons": [
+          "CASH_UNRECONCILED"
+        ],
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "QUOTE_DATE_UNKNOWN",
+          "NORMALIZED_EPS"
+        ]
+      },
+      "v4": {
+        "status": "refused",
+        "value": null,
+        "comparability": null,
+        "pointEstimateAllowed": false,
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "QUOTE_DATE_UNKNOWN",
+          "NORMALIZED_EPS"
+        ],
+        "reasons": [
+          "CASH_UNRECONCILED"
+        ],
+        "signal": false
+      }
+    },
+    {
+      "cik": 1121788,
+      "ticker": "GRMN",
+      "price": 34.93,
+      "exchange": "NYSE",
+      "exchangeAssumedUS": false,
+      "filingExchange": "NYSE",
+      "settlementDate": "20130603",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 42.79,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_DIVERGENCE",
+          "REGIME_UNCERTAIN"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 34.12,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_DIVERGENCE",
+          "REGIME_UNCERTAIN",
+          "BASE_TREND_ADJUSTED"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 40533,
+      "ticker": "GD",
+      "price": 77.1,
+      "exchange": "NYSE",
+      "exchangeAssumedUS": false,
+      "filingExchange": "NYSE",
+      "settlementDate": "20130603",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 79.88,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_MIDPOINT",
+          "NORMALIZED_EPS"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 86.42,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_MIDPOINT",
+          "NORMALIZED_EPS"
+        ],
+        "reasons": [],
+        "signal": true
+      }
+    },
+    {
+      "cik": 40545,
+      "ticker": "GE",
+      "price": 23.32,
+      "exchange": "NYSE",
+      "exchangeAssumedUS": false,
+      "filingExchange": "NYSE",
+      "settlementDate": "20130603",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 18.05,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "REGIME_UNCERTAIN",
+          "PERSISTENT_STEP_BASE"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 17.03,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "REGIME_UNCERTAIN",
+          "PERSISTENT_STEP_BASE",
+          "BASE_TREND_ADJUSTED"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 40704,
+      "ticker": "GIS",
+      "price": 47.08,
+      "exchange": "NYSE",
+      "exchangeAssumedUS": false,
+      "filingExchange": "NYSE",
+      "settlementDate": "20130603",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 46.42,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "PERSISTENT_STEP_BASE",
+          "CASH_PERIOD_LAG"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 42.49,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "PERSISTENT_STEP_BASE",
+          "CASH_PERIOD_LAG",
+          "PAYOUT_DERIVED",
+          "BASE_TREND_ADJUSTED"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 882095,
+      "ticker": "GILD",
+      "price": 54.48,
+      "exchange": "Nasdaq",
+      "exchangeAssumedUS": false,
+      "filingExchange": "NASDAQ",
+      "settlementDate": "20130603",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 64.58,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_MIDPOINT",
+          "NORMALIZED_EPS"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 66.22,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "SHORT_HISTORY",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_DIVERGENCE",
+          "CASH_MIDPOINT",
+          "NORMALIZED_EPS",
+          "PAYOUT_DERIVED",
+          "BASE_TREND_ADJUSTED"
+        ],
+        "reasons": [],
+        "signal": true
+      }
+    },
+    {
+      "cik": 45012,
+      "ticker": "HAL",
+      "price": 41.85,
+      "exchange": "NYSE",
+      "exchangeAssumedUS": false,
+      "filingExchange": "NYSE",
+      "settlementDate": "20130603",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 40.75,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "NORMALIZED_EPS",
+          "REGIME_UNCERTAIN",
+          "PERSISTENT_STEP_BASE"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 10.32,
+        "comparability": "scenario",
+        "pointEstimateAllowed": false,
+        "warnings": [
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_DIVERGENCE",
+          "NORMALIZED_EPS",
+          "REGIME_UNCERTAIN",
+          "PERSISTENT_STEP_BASE",
+          "MODEL_DISAGREEMENT"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 46080,
+      "ticker": "HAS",
+      "price": 44.48,
+      "exchange": "Nasdaq",
+      "exchangeAssumedUS": false,
+      "filingExchange": "NASDAQ",
+      "settlementDate": "20130603",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 49.77,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 42.96,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "PAYOUT_DERIVED",
+          "BASE_TREND_ADJUSTED"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 773840,
+      "ticker": "HON",
+      "price": 78.46,
+      "exchange": "Nasdaq",
+      "exchangeAssumedUS": false,
+      "filingExchange": "NASDAQ",
+      "settlementDate": "20130603",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 46.66,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "NORMALIZED_EPS"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 55.53,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "NORMALIZED_EPS",
+          "PAYOUT_DERIVED",
+          "BASE_TREND_ADJUSTED"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 1070750,
+      "ticker": "HST",
+      "price": 17.79,
+      "exchange": "Nasdaq",
+      "exchangeAssumedUS": false,
+      "filingExchange": "NASDAQ",
+      "settlementDate": "20130603",
+      "status": "refused",
+      "v3": {
+        "status": "refused",
+        "value": null,
+        "reasons": [
+          "CASH_UNRECONCILED"
+        ],
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "NORMALIZED_EPS"
+        ]
+      },
+      "v4": {
+        "status": "refused",
+        "value": null,
+        "comparability": null,
+        "pointEstimateAllowed": false,
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "NORMALIZED_EPS"
+        ],
+        "reasons": [
+          "CASH_UNRECONCILED"
+        ],
+        "signal": false
+      }
+    },
+    {
+      "cik": 49826,
+      "ticker": "ITW",
+      "price": 70.13,
+      "exchange": "NYSE",
+      "exchangeAssumedUS": false,
+      "filingExchange": "NYSE",
+      "settlementDate": "20130603",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 121.07,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "PERSISTENT_STEP_BASE"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 89.1,
+        "comparability": "scenario",
+        "pointEstimateAllowed": false,
+        "warnings": [
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "PERSISTENT_STEP_BASE",
+          "PAYOUT_DERIVED",
+          "BASE_TREND_ADJUSTED"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 1699150,
+      "ticker": "IR",
+      "price": 57.53,
+      "exchange": "NYSE",
+      "exchangeAssumedUS": false,
+      "filingExchange": "NYSE",
+      "settlementDate": "20130603",
+      "status": "input-missing",
+      "v3": {
+        "status": "refused",
+        "value": null,
+        "reasons": [
+          "V4_RESEARCH_INPUT_MISSING"
+        ],
+        "warnings": [
+          "EDGAR: no fundamentals for IR"
+        ]
+      }
+    },
+    {
+      "cik": 50863,
+      "ticker": "INTC",
+      "price": 24.28,
+      "exchange": "Nasdaq",
+      "exchangeAssumedUS": false,
+      "filingExchange": "NASDAQ",
+      "settlementDate": "20130603",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 54.04,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "PERSISTENT_STEP_BASE"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 43.59,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "PERSISTENT_STEP_BASE",
+          "PAYOUT_DERIVED",
+          "BASE_TREND_ADJUSTED"
+        ],
+        "reasons": [],
+        "signal": true
+      }
+    },
+    {
+      "cik": 51143,
+      "ticker": "IBM",
+      "price": 208.02,
+      "exchange": "NYSE",
+      "exchangeAssumedUS": false,
+      "filingExchange": "NYSE",
+      "settlementDate": "20130603",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 365.15,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "PERSISTENT_STEP_BASE"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 351.8,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "PERSISTENT_STEP_BASE",
+          "PAYOUT_DERIVED",
+          "BASE_TREND_ADJUSTED"
+        ],
+        "reasons": [],
+        "signal": true
+      }
+    },
+    {
+      "cik": 896878,
+      "ticker": "INTU",
+      "price": 58.44,
+      "exchange": "Nasdaq",
+      "exchangeAssumedUS": false,
+      "filingExchange": "NASDAQ",
+      "settlementDate": "20130603",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 61.41,
+        "reasons": [],
+        "warnings": [
+          "CAPPED_GROWTH",
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_DIVERGENCE",
+          "PERSISTENT_STEP_BASE",
+          "CASH_PERIOD_LAG"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 71.32,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "CAPPED_GROWTH",
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_DIVERGENCE",
+          "PERSISTENT_STEP_BASE",
+          "CASH_PERIOD_LAG",
+          "PAYOUT_DERIVED",
+          "BASE_TREND_ADJUSTED"
+        ],
+        "reasons": [],
+        "signal": true
+      }
+    },
+    {
+      "cik": 1035267,
+      "ticker": "ISRG",
+      "price": 497.53,
+      "exchange": "Nasdaq",
+      "exchangeAssumedUS": false,
+      "filingExchange": "NASDAQ",
+      "settlementDate": "20130603",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 371.32,
+        "reasons": [],
+        "warnings": [
+          "CAPPED_GROWTH",
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "PERSISTENT_STEP_BASE"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 289.69,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "CAPPED_GROWTH",
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_DIVERGENCE",
+          "PERSISTENT_STEP_BASE",
+          "PAYOUT_DERIVED",
+          "BASE_TREND_ADJUSTED"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 1020569,
+      "ticker": "IRM",
+      "price": 35.84,
+      "exchange": "NYSE",
+      "exchangeAssumedUS": false,
+      "filingExchange": "NYSE",
+      "settlementDate": "20130603",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 37.88,
+        "reasons": [],
+        "warnings": [
+          "CAPPED_GROWTH",
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_MIDPOINT",
+          "NORMALIZED_EPS"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 44.4,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "CAPPED_GROWTH",
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_MIDPOINT",
+          "NORMALIZED_EPS",
+          "PAYOUT_DERIVED",
+          "BASE_TREND_ADJUSTED"
+        ],
+        "reasons": [],
+        "signal": true
+      }
+    },
+    {
+      "cik": 200406,
+      "ticker": "JNJ",
+      "price": 84.18,
+      "exchange": "NYSE",
+      "exchangeAssumedUS": false,
+      "filingExchange": "NYSE",
+      "settlementDate": "20130603",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 60.3,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_DIVERGENCE"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 61.42,
+        "comparability": "scenario",
+        "pointEstimateAllowed": false,
+        "warnings": [
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_DIVERGENCE",
+          "CASH_UNAVAILABLE",
+          "PAYOUT_DERIVED",
+          "BASE_TREND_ADJUSTED"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 1506307,
+      "ticker": "KMI",
+      "price": 37.98,
+      "exchange": "NYSE",
+      "exchangeAssumedUS": false,
+      "filingExchange": "NYSE",
+      "settlementDate": "20130603",
+      "status": "input-missing",
+      "v3": {
+        "status": "refused",
+        "value": null,
+        "reasons": [
+          "V4_RESEARCH_INPUT_MISSING"
+        ],
+        "warnings": [
+          "EDGAR: no fundamentals for KMI"
+        ]
+      }
+    },
+    {
+      "cik": 59558,
+      "ticker": "LNC",
+      "price": 35.66,
+      "exchange": "NYSE",
+      "exchangeAssumedUS": false,
+      "filingExchange": "NYSE",
+      "settlementDate": "20130603",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 35.01,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "NORMALIZED_EPS"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 34.23,
+        "comparability": "scenario",
+        "pointEstimateAllowed": false,
+        "warnings": [
+          "SHORT_HISTORY",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "NORMALIZED_EPS",
+          "ROUTE_UNVERIFIED",
+          "BASE_TREND_ADJUSTED",
+          "EXCESS_ROE_EXTENDED"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 936468,
+      "ticker": "LMT",
+      "price": 105.83,
+      "exchange": "NYSE",
+      "exchangeAssumedUS": false,
+      "filingExchange": "NYSE",
+      "settlementDate": "20130603",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 134.35,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 124.75,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "PAYOUT_DERIVED",
+          "BASE_TREND_ADJUSTED"
+        ],
+        "reasons": [],
+        "signal": true
+      }
+    },
+    {
+      "cik": 36270,
+      "ticker": "MTB",
+      "price": 104.9,
+      "exchange": "NYSE",
+      "exchangeAssumedUS": false,
+      "filingExchange": "NYSE",
+      "settlementDate": "20130603",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 55.41,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 59.14,
+        "comparability": "scenario",
+        "pointEstimateAllowed": false,
+        "warnings": [
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "ROUTE_UNVERIFIED",
+          "BASE_TREND_ADJUSTED",
+          "EXCESS_ROE_EXTENDED"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 63754,
+      "ticker": "MKC",
+      "price": 69.08,
+      "exchange": "NYSE",
+      "exchangeAssumedUS": false,
+      "filingExchange": "NYSE",
+      "settlementDate": "20130603",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 69.67,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "PERSISTENT_STEP_BASE"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 53.09,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "PERSISTENT_STEP_BASE",
+          "PAYOUT_DERIVED",
+          "BASE_TREND_ADJUSTED"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 1613103,
+      "ticker": "MDT",
+      "price": 51.01,
+      "exchange": "NYSE",
+      "exchangeAssumedUS": false,
+      "filingExchange": "NYSE",
+      "settlementDate": "20130603",
+      "status": "input-missing",
+      "v3": {
+        "status": "refused",
+        "value": null,
+        "reasons": [
+          "V4_RESEARCH_INPUT_MISSING"
+        ],
+        "warnings": [
+          "EDGAR: no fundamentals for MDT"
+        ]
+      }
+    },
+    {
+      "cik": 723125,
+      "ticker": "MU",
+      "price": 11.68,
+      "exchange": "Nasdaq",
+      "exchangeAssumedUS": false,
+      "filingExchange": "NASDAQ",
+      "settlementDate": "20130603",
+      "status": "refused",
+      "v3": {
+        "status": "refused",
+        "value": null,
+        "reasons": [
+          "NO_EPS",
+          "NO_GROWTH"
+        ],
+        "warnings": [
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_PERIOD_LAG"
+        ]
+      },
+      "v4": {
+        "status": "refused",
+        "value": null,
+        "comparability": null,
+        "pointEstimateAllowed": false,
+        "warnings": [
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_PERIOD_LAG"
+        ],
+        "reasons": [
+          "NO_EPS",
+          "NO_GROWTH"
+        ],
+        "signal": false
+      }
+    },
+    {
+      "cik": 789019,
+      "ticker": "MSFT",
+      "price": 34.88,
+      "exchange": "Nasdaq",
+      "exchangeAssumedUS": false,
+      "filingExchange": "NASDAQ",
+      "settlementDate": "20130603",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 58.24,
+        "reasons": [],
+        "warnings": [
+          "CAPPED_GROWTH",
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_DIVERGENCE",
+          "CASH_PERIOD_LAG"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 53.92,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "CAPPED_GROWTH",
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_DIVERGENCE",
+          "CASH_PERIOD_LAG",
+          "PAYOUT_DERIVED",
+          "BASE_TREND_ADJUSTED",
+          "REINVESTMENT_QUALITY"
+        ],
+        "reasons": [],
+        "signal": true
+      }
+    },
+    {
+      "cik": 865752,
+      "ticker": "MNST",
+      "price": 54.59,
+      "exchange": "Nasdaq",
+      "exchangeAssumedUS": false,
+      "filingExchange": "NASDAQ",
+      "settlementDate": "20130603",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 30.21,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 26.2,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 717423,
+      "ticker": "MUR",
+      "price": 63.32,
+      "exchange": "NYSE",
+      "exchangeAssumedUS": false,
+      "filingExchange": "NYSE",
+      "settlementDate": "20130603",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 86.1,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 10.66,
+        "comparability": "scenario",
+        "pointEstimateAllowed": false,
+        "warnings": [
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_UNAVAILABLE",
+          "PAYOUT_DERIVED",
+          "REINVESTMENT_QUALITY"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 1163739,
+      "ticker": "NBR",
+      "price": 16.01,
+      "exchange": "NYSE",
+      "exchangeAssumedUS": false,
+      "filingExchange": "NYSE",
+      "settlementDate": "20130603",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 7.97,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "NORMALIZED_EPS",
+          "REGIME_UNCERTAIN"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 2.61,
+        "comparability": "scenario",
+        "pointEstimateAllowed": false,
+        "warnings": [
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_DIVERGENCE",
+          "NORMALIZED_EPS",
+          "REGIME_UNCERTAIN",
+          "MODEL_DISAGREEMENT",
+          "BASE_TREND_ADJUSTED"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 1002047,
+      "ticker": "NTAP",
+      "price": 37.53,
+      "exchange": "Nasdaq",
+      "exchangeAssumedUS": false,
+      "filingExchange": "NASDAQ",
+      "settlementDate": "20130603",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 30.3,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_MIDPOINT",
+          "NORMALIZED_EPS",
+          "CASH_PERIOD_LAG"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 33.61,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_MIDPOINT",
+          "NORMALIZED_EPS",
+          "CASH_PERIOD_LAG"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 1065280,
+      "ticker": "NFLX",
+      "price": 226.25,
+      "exchange": "Nasdaq",
+      "exchangeAssumedUS": false,
+      "filingExchange": "NASDAQ",
+      "settlementDate": "20130603",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 31.5,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "NORMALIZED_EPS",
+          "REGIME_UNCERTAIN"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 35.01,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_DIVERGENCE",
+          "NORMALIZED_EPS",
+          "REGIME_UNCERTAIN",
+          "BASE_TREND_ADJUSTED"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 1564708,
+      "ticker": "NWSA",
+      "price": 32.11,
+      "exchange": "OTC",
+      "exchangeAssumedUS": false,
+      "filingExchange": "NYSE",
+      "settlementDate": "20130603",
+      "status": "input-missing",
+      "v3": {
+        "status": "refused",
+        "value": null,
+        "reasons": [
+          "V4_RESEARCH_INPUT_MISSING"
+        ],
+        "warnings": [
+          "EDGAR: no fundamentals for NWSA"
+        ]
+      }
+    },
+    {
+      "cik": 1013871,
+      "ticker": "NRG",
+      "price": 25.52,
+      "exchange": "NYSE",
+      "exchangeAssumedUS": false,
+      "filingExchange": "NYSE",
+      "settlementDate": "20130603",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 36.17,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 3.62,
+        "comparability": "scenario",
+        "pointEstimateAllowed": false,
+        "warnings": [
+          "SHORT_HISTORY",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_UNAVAILABLE",
+          "PAYOUT_DERIVED",
+          "REINVESTMENT_QUALITY"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 29989,
+      "ticker": "OMC",
+      "price": 62.13,
+      "exchange": "NYSE",
+      "exchangeAssumedUS": false,
+      "filingExchange": "NYSE",
+      "settlementDate": "20130603",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 58.96,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "PERSISTENT_STEP_BASE"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 71.09,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "PERSISTENT_STEP_BASE",
+          "PAYOUT_DERIVED",
+          "BASE_TREND_ADJUSTED"
+        ],
+        "reasons": [],
+        "signal": true
+      }
+    },
+    {
+      "cik": 1341439,
+      "ticker": "ORCL",
+      "price": 33.76,
+      "exchange": "NYSE",
+      "exchangeAssumedUS": false,
+      "filingExchange": "NYSE",
+      "settlementDate": "20130603",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 47.2,
+        "reasons": [],
+        "warnings": [
+          "CAPPED_GROWTH",
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "PERSISTENT_STEP_BASE"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 51.46,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "CAPPED_GROWTH",
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "PERSISTENT_STEP_BASE",
+          "PAYOUT_DERIVED",
+          "BASE_TREND_ADJUSTED"
+        ],
+        "reasons": [],
+        "signal": true
+      }
+    },
+    {
+      "cik": 75362,
+      "ticker": "PCAR",
+      "price": 53.6,
+      "exchange": "Nasdaq",
+      "exchangeAssumedUS": false,
+      "filingExchange": "NASDAQ",
+      "settlementDate": "20130603",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 41.86,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_MIDPOINT",
+          "REGIME_UNCERTAIN"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 30.5,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_MIDPOINT",
+          "REGIME_UNCERTAIN"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 723531,
+      "ticker": "PAYX",
+      "price": 37.23,
+      "exchange": "Nasdaq",
+      "exchangeAssumedUS": false,
+      "filingExchange": "NASDAQ",
+      "settlementDate": "20130603",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 21.2,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "REGIME_UNCERTAIN",
+          "CASH_PERIOD_LAG"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 16.1,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "REGIME_UNCERTAIN",
+          "CASH_PERIOD_LAG",
+          "BASE_TREND_ADJUSTED"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 1064728,
+      "ticker": "BTU",
+      "price": 19.67,
+      "exchange": "NYSE",
+      "exchangeAssumedUS": false,
+      "filingExchange": "NYSE",
+      "settlementDate": "20130603",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 23.71,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_MIDPOINT",
+          "NORMALIZED_EPS"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 25.59,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_MIDPOINT",
+          "NORMALIZED_EPS"
+        ],
+        "reasons": [],
+        "signal": true
+      }
+    },
+    {
+      "cik": 1585364,
+      "ticker": "PRGO",
+      "price": 115.91,
+      "exchange": "NYSE",
+      "exchangeAssumedUS": false,
+      "filingExchange": "NYSE",
+      "settlementDate": "20130603",
+      "status": "input-missing",
+      "v3": {
+        "status": "refused",
+        "value": null,
+        "reasons": [
+          "V4_RESEARCH_INPUT_MISSING"
+        ],
+        "warnings": [
+          "EDGAR: no fundamentals for PRGO"
+        ]
+      }
+    },
+    {
+      "cik": 78003,
+      "ticker": "PFE",
+      "price": 27.23,
+      "exchange": "NYSE",
+      "exchangeAssumedUS": false,
+      "filingExchange": "NYSE",
+      "settlementDate": "20130603",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 32.65,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_DIVERGENCE",
+          "NORMALIZED_EPS"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 43.28,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_DIVERGENCE",
+          "NORMALIZED_EPS",
+          "PAYOUT_DERIVED",
+          "BASE_TREND_ADJUSTED"
+        ],
+        "reasons": [],
+        "signal": true
+      }
+    },
+    {
+      "cik": 1004980,
+      "ticker": "PCG",
+      "price": 44.91,
+      "exchange": "NYSE",
+      "exchangeAssumedUS": false,
+      "filingExchange": "NYSE",
+      "settlementDate": "20130603",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 35.64,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "NORMALIZED_EPS",
+          "OWNER_BASE_GAP",
+          "REGIME_UNCERTAIN"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 21.62,
+        "comparability": "scenario",
+        "pointEstimateAllowed": false,
+        "warnings": [
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "NORMALIZED_EPS",
+          "OWNER_BASE_GAP",
+          "REGIME_UNCERTAIN",
+          "CASH_UNAVAILABLE",
+          "BASE_TREND_ADJUSTED"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 1413329,
+      "ticker": "PM",
+      "price": 90.91,
+      "exchange": "NYSE",
+      "exchangeAssumedUS": false,
+      "filingExchange": "NYSE",
+      "settlementDate": "20130603",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 119.59,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "PERSISTENT_STEP_BASE"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 121.78,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "PERSISTENT_STEP_BASE",
+          "PAYOUT_DERIVED",
+          "BASE_TREND_ADJUSTED"
+        ],
+        "reasons": [],
+        "signal": true
+      }
+    },
+    {
+      "cik": 764622,
+      "ticker": "PNW",
+      "price": 56.48,
+      "exchange": "NYSE",
+      "exchangeAssumedUS": false,
+      "filingExchange": "NYSE",
+      "settlementDate": "20130603",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 59.02,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "GROWTH_ABOVE_RETENTION",
+          "QUOTE_DATE_UNKNOWN"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 32.21,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "SHORT_HISTORY",
+          "GROWTH_ABOVE_RETENTION",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_DIVERGENCE",
+          "PAYOUT_DERIVED",
+          "BASE_TREND_ADJUSTED"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 922224,
+      "ticker": "PPL",
+      "price": 29.7,
+      "exchange": "NYSE",
+      "exchangeAssumedUS": false,
+      "filingExchange": "NYSE",
+      "settlementDate": "20130603",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 34.13,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "OWNER_BASE_GAP",
+          "REGIME_UNCERTAIN"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 8.01,
+        "comparability": "scenario",
+        "pointEstimateAllowed": false,
+        "warnings": [
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_DIVERGENCE",
+          "OWNER_BASE_GAP",
+          "REGIME_UNCERTAIN",
+          "MODEL_DISAGREEMENT"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 1137774,
+      "ticker": "PFH",
+      "price": 21.82,
+      "exchange": "NYSE",
+      "exchangeAssumedUS": false,
+      "filingExchange": "NYSE",
+      "settlementDate": "20130603",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 56.21,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "CLASSIFICATION_UNVERIFIED",
+          "NORMALIZED_EPS"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 56.21,
+        "comparability": "scenario",
+        "pointEstimateAllowed": false,
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "CLASSIFICATION_UNVERIFIED",
+          "NORMALIZED_EPS",
+          "ROUTE_UNVERIFIED"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 788784,
+      "ticker": "PEG",
+      "price": 33.04,
+      "exchange": "NYSE",
+      "exchangeAssumedUS": false,
+      "filingExchange": "NYSE",
+      "settlementDate": "20130603",
+      "status": "refused",
+      "v3": {
+        "status": "refused",
+        "value": null,
+        "reasons": [
+          "CASH_UNRECONCILED"
+        ],
+        "warnings": [
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "NORMALIZED_EPS",
+          "REGIME_UNCERTAIN"
+        ]
+      },
+      "v4": {
+        "status": "refused",
+        "value": null,
+        "comparability": null,
+        "pointEstimateAllowed": false,
+        "warnings": [
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "NORMALIZED_EPS",
+          "REGIME_UNCERTAIN"
+        ],
+        "reasons": [
+          "CASH_UNRECONCILED"
+        ],
+        "signal": false
+      }
+    },
+    {
+      "cik": 1050915,
+      "ticker": "PWR",
+      "price": 28.37,
+      "exchange": "NYSE",
+      "exchangeAssumedUS": false,
+      "filingExchange": "NYSE",
+      "settlementDate": "20130603",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 21.13,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "GROWTH_ABOVE_RETENTION",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "NORMALIZED_EPS"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 3.61,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "SHORT_HISTORY",
+          "GROWTH_ABOVE_RETENTION",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "NORMALIZED_EPS",
+          "PAYOUT_DERIVED",
+          "BASE_TREND_ADJUSTED"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 1024478,
+      "ticker": "ROK",
+      "price": 88.02,
+      "exchange": "NYSE",
+      "exchangeAssumedUS": false,
+      "filingExchange": "NYSE",
+      "settlementDate": "20130603",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 68.88,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "REGIME_UNCERTAIN",
+          "PERSISTENT_STEP_BASE",
+          "CASH_PERIOD_LAG"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 39.71,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "REGIME_UNCERTAIN",
+          "PERSISTENT_STEP_BASE",
+          "CASH_PERIOD_LAG"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 1137789,
+      "ticker": "STX",
+      "price": 43.08,
+      "exchange": "Nasdaq",
+      "exchangeAssumedUS": false,
+      "filingExchange": "NASDAQ",
+      "settlementDate": "20130603",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 42.65,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "QUOTE_DATE_UNKNOWN",
+          "NORMALIZED_EPS",
+          "CASH_PERIOD_LAG"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 38.79,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "QUOTE_DATE_UNKNOWN",
+          "NORMALIZED_EPS",
+          "CASH_PERIOD_LAG"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 1032033,
+      "ticker": "SLMBP",
+      "price": 69.4,
+      "exchange": "Nasdaq",
+      "exchangeAssumedUS": false,
+      "filingExchange": "NASDAQ",
+      "settlementDate": "20130603",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 10.24,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "QUOTE_DATE_UNKNOWN",
+          "CLASSIFICATION_UNVERIFIED",
+          "NORMALIZED_EPS"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 10.38,
+        "comparability": "scenario",
+        "pointEstimateAllowed": false,
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "QUOTE_DATE_UNKNOWN",
+          "CLASSIFICATION_UNVERIFIED",
+          "NORMALIZED_EPS",
+          "ROUTE_UNVERIFIED",
+          "EXCESS_ROE_EXTENDED"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 92380,
+      "ticker": "LUV",
+      "price": 14.17,
+      "exchange": "NYSE",
+      "exchangeAssumedUS": false,
+      "filingExchange": "NYSE",
+      "settlementDate": "20130603",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 9.88,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_MIDPOINT",
+          "NORMALIZED_EPS",
+          "REGIME_UNCERTAIN"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 7.65,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_MIDPOINT",
+          "NORMALIZED_EPS",
+          "REGIME_UNCERTAIN"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 829224,
+      "ticker": "SBUX",
+      "price": 63.07,
+      "exchange": "Nasdaq",
+      "exchangeAssumedUS": false,
+      "filingExchange": "NASDAQ",
+      "settlementDate": "20130603",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 44.58,
+        "reasons": [],
+        "warnings": [
+          "CAPPED_GROWTH",
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "PERSISTENT_STEP_BASE"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 34.44,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "CAPPED_GROWTH",
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "PERSISTENT_STEP_BASE",
+          "PAYOUT_DERIVED",
+          "BASE_TREND_ADJUSTED"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 96021,
+      "ticker": "SYY",
+      "price": 33.8,
+      "exchange": "NYSE",
+      "exchangeAssumedUS": false,
+      "filingExchange": "NYSE",
+      "settlementDate": "20130603",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 20.7,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_MIDPOINT",
+          "CASH_PERIOD_LAG"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 15.65,
+        "comparability": "scenario",
+        "pointEstimateAllowed": false,
+        "warnings": [
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_MIDPOINT",
+          "CASH_PERIOD_LAG",
+          "PAYOUT_DERIVED",
+          "BASE_TREND_ADJUSTED",
+          "REINVESTMENT_QUALITY"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 1385157,
+      "ticker": "TEL",
+      "price": 44.39,
+      "exchange": "NYSE",
+      "exchangeAssumedUS": false,
+      "filingExchange": "NYSE",
+      "settlementDate": "20130603",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 30.92,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_MIDPOINT",
+          "REGIME_UNCERTAIN"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 25.42,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_MIDPOINT",
+          "REGIME_UNCERTAIN",
+          "BASE_TREND_ADJUSTED"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 70318,
+      "ticker": "THC",
+      "price": 47.37,
+      "exchange": "NYSE",
+      "exchangeAssumedUS": false,
+      "filingExchange": "NYSE",
+      "settlementDate": "20130603",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 10.89,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "NORMALIZED_EPS"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 10.89,
+        "comparability": "scenario",
+        "pointEstimateAllowed": false,
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "NORMALIZED_EPS",
+          "CASH_UNAVAILABLE",
+          "ROUTE_UNVERIFIED"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 97210,
+      "ticker": "TER",
+      "price": 17.94,
+      "exchange": "Nasdaq",
+      "exchangeAssumedUS": false,
+      "filingExchange": "NASDAQ",
+      "settlementDate": "20130603",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 12.33,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_DIVERGENCE"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 16.22,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_DIVERGENCE"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 97476,
+      "ticker": "TXN",
+      "price": 35.89,
+      "exchange": "Nasdaq",
+      "exchangeAssumedUS": false,
+      "filingExchange": "NASDAQ",
+      "settlementDate": "20130603",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 26.05,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "REGIME_UNCERTAIN"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 20.33,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "REGIME_UNCERTAIN"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 217346,
+      "ticker": "TXT",
+      "price": 26.96,
+      "exchange": "NYSE",
+      "exchangeAssumedUS": false,
+      "filingExchange": "NYSE",
+      "settlementDate": "20130603",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 24.34,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_MIDPOINT"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 17.68,
+        "comparability": "scenario",
+        "pointEstimateAllowed": false,
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_MIDPOINT",
+          "CASH_UNAVAILABLE"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 1703056,
+      "ticker": "ADT",
+      "price": 40.59,
+      "exchange": "NYSE",
+      "exchangeAssumedUS": false,
+      "filingExchange": "NYSE",
+      "settlementDate": "20130603",
+      "status": "input-missing",
+      "v3": {
+        "status": "refused",
+        "value": null,
+        "reasons": [
+          "V4_RESEARCH_INPUT_MISSING"
+        ],
+        "warnings": [
+          "EDGAR: no fundamentals for ADT"
+        ]
+      }
+    },
+    {
+      "cik": 1390777,
+      "ticker": "BNY",
+      "price": 14.41,
+      "exchange": "NYSE",
+      "exchangeAssumedUS": false,
+      "filingExchange": "NYSE",
+      "settlementDate": "20130603",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 13.42,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "REGIME_UNCERTAIN"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 13.64,
+        "comparability": "scenario",
+        "pointEstimateAllowed": false,
+        "warnings": [
+          "SHORT_HISTORY",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "REGIME_UNCERTAIN",
+          "ROUTE_UNVERIFIED",
+          "EXCESS_ROE_EXTENDED"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 12927,
+      "ticker": "BA",
+      "price": 99.02,
+      "exchange": "NYSE",
+      "exchangeAssumedUS": false,
+      "filingExchange": "NYSE",
+      "settlementDate": "20130603",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 74.38,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "REGIME_UNCERTAIN",
+          "PERSISTENT_STEP_BASE"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 37.37,
+        "comparability": "scenario",
+        "pointEstimateAllowed": false,
+        "warnings": [
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "REGIME_UNCERTAIN",
+          "PERSISTENT_STEP_BASE"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 21344,
+      "ticker": "KO",
+      "price": 39.99,
+      "exchange": "NYSE",
+      "exchangeAssumedUS": false,
+      "filingExchange": "NYSE",
+      "settlementDate": "20130603",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 42.97,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "PERSISTENT_STEP_BASE"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 34.47,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "SHORT_HISTORY",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "PERSISTENT_STEP_BASE",
+          "PAYOUT_DERIVED",
+          "BASE_TREND_ADJUSTED"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 886982,
+      "ticker": "GS",
+      "price": 162.08,
+      "exchange": "NYSE",
+      "exchangeAssumedUS": false,
+      "filingExchange": "NYSE",
+      "settlementDate": "20130603",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 138.04,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "REGIME_UNCERTAIN"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 135.86,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "SHORT_HISTORY",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "REGIME_UNCERTAIN",
+          "BASE_TREND_ADJUSTED",
+          "EXCESS_ROE_EXTENDED"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 47111,
+      "ticker": "HSY",
+      "price": 89.11,
+      "exchange": "NYSE",
+      "exchangeAssumedUS": false,
+      "filingExchange": "NYSE",
+      "settlementDate": "20130603",
+      "status": "refused",
+      "v3": {
+        "status": "refused",
+        "value": null,
+        "reasons": [
+          "NO_EPS",
+          "NO_GROWTH"
+        ],
+        "warnings": [
+          "QUOTE_DATE_UNKNOWN",
+          "EARNINGS_DATE_UNKNOWN"
+        ]
+      },
+      "v4": {
+        "status": "refused",
+        "value": null,
+        "comparability": null,
+        "pointEstimateAllowed": false,
+        "warnings": [
+          "QUOTE_DATE_UNKNOWN",
+          "EARNINGS_DATE_UNKNOWN"
+        ],
+        "reasons": [
+          "NO_EPS",
+          "NO_GROWTH"
+        ],
+        "signal": false
+      }
+    },
+    {
+      "cik": 354950,
+      "ticker": "HD",
+      "price": 78.66,
+      "exchange": "NYSE",
+      "exchangeAssumedUS": false,
+      "filingExchange": "NYSE",
+      "settlementDate": "20130603",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 47.7,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_DIVERGENCE",
+          "PERSISTENT_STEP_BASE"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 55.15,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_DIVERGENCE",
+          "PERSISTENT_STEP_BASE",
+          "PAYOUT_DERIVED",
+          "BASE_TREND_ADJUSTED"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 56873,
+      "ticker": "KR",
+      "price": 33.67,
+      "exchange": "NYSE",
+      "exchangeAssumedUS": false,
+      "filingExchange": "NYSE",
+      "settlementDate": "20130603",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 37.12,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "NORMALIZED_EPS"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 29.99,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "NORMALIZED_EPS",
+          "PAYOUT_DERIVED",
+          "BASE_TREND_ADJUSTED"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 1285785,
+      "ticker": "MOS",
+      "price": 60.82,
+      "exchange": "NYSE",
+      "exchangeAssumedUS": false,
+      "filingExchange": "NYSE",
+      "settlementDate": "20130603",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 49.77,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_MIDPOINT",
+          "CASH_PERIOD_LAG"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 45.11,
+        "comparability": "scenario",
+        "pointEstimateAllowed": false,
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_MIDPOINT",
+          "CASH_PERIOD_LAG"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 80424,
+      "ticker": "PG",
+      "price": 76.76,
+      "exchange": "NYSE",
+      "exchangeAssumedUS": false,
+      "filingExchange": "NYSE",
+      "settlementDate": "20130603",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 57.49,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_PERIOD_LAG"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 49.21,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_PERIOD_LAG",
+          "PAYOUT_DERIVED"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 1744489,
+      "ticker": "DIS",
+      "price": 63.08,
+      "exchange": "NYSE",
+      "exchangeAssumedUS": false,
+      "filingExchange": "NYSE",
+      "settlementDate": "20130603",
+      "status": "input-missing",
+      "v3": {
+        "status": "refused",
+        "value": null,
+        "reasons": [
+          "V4_RESEARCH_INPUT_MISSING"
+        ],
+        "warnings": [
+          "EDGAR: no fundamentals for DIS"
+        ]
+      }
+    },
+    {
+      "cik": 1365135,
+      "ticker": "WU",
+      "price": 16.38,
+      "exchange": "NYSE",
+      "exchangeAssumedUS": false,
+      "filingExchange": "NYSE",
+      "settlementDate": "20130603",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 35.57,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "PERSISTENT_STEP_BASE"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 37.09,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "PERSISTENT_STEP_BASE",
+          "PAYOUT_DERIVED",
+          "BASE_TREND_ADJUSTED"
+        ],
+        "reasons": [],
+        "signal": true
+      }
+    },
+    {
+      "cik": 97745,
+      "ticker": "TMO",
+      "price": 88.3,
+      "exchange": "NYSE",
+      "exchangeAssumedUS": false,
+      "filingExchange": "NYSE",
+      "settlementDate": "20130603",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 81.94,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "PERSISTENT_STEP_BASE"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 92.04,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "PERSISTENT_STEP_BASE",
+          "PAYOUT_DERIVED",
+          "BASE_TREND_ADJUSTED"
+        ],
+        "reasons": [],
+        "signal": true
+      }
+    },
+    {
+      "cik": 1526520,
+      "ticker": "TRIP",
+      "price": 64.49,
+      "exchange": "Nasdaq",
+      "exchangeAssumedUS": false,
+      "filingExchange": "NASDAQ",
+      "settlementDate": "20130603",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 18.01,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "QUOTE_DATE_UNKNOWN"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 20.24,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "QUOTE_DATE_UNKNOWN"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 100493,
+      "ticker": "TSN",
+      "price": 25,
+      "exchange": "NYSE",
+      "exchangeAssumedUS": false,
+      "filingExchange": "NYSE",
+      "settlementDate": "20130603",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 18.81,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_PERIOD_LAG"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 19.39,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_PERIOD_LAG"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 100885,
+      "ticker": "UNP",
+      "price": 154.62,
+      "exchange": "NYSE",
+      "exchangeAssumedUS": false,
+      "filingExchange": "NYSE",
+      "settlementDate": "20130603",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 198.13,
+        "reasons": [],
+        "warnings": [
+          "CAPPED_GROWTH",
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_DIVERGENCE",
+          "PERSISTENT_STEP_BASE"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 104.28,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "CAPPED_GROWTH",
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_DIVERGENCE",
+          "PERSISTENT_STEP_BASE",
+          "PAYOUT_DERIVED",
+          "BASE_TREND_ADJUSTED"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 731766,
+      "ticker": "UNH",
+      "price": 62.63,
+      "exchange": "NYSE",
+      "exchangeAssumedUS": false,
+      "filingExchange": "NYSE",
+      "settlementDate": "20130603",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 104.71,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "PERSISTENT_STEP_BASE"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 114.82,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "PERSISTENT_STEP_BASE",
+          "PAYOUT_DERIVED",
+          "BASE_TREND_ADJUSTED"
+        ],
+        "reasons": [],
+        "signal": true
+      }
+    },
+    {
+      "cik": 103379,
+      "ticker": "VFC",
+      "price": 183.86,
+      "exchange": "NYSE",
+      "exchangeAssumedUS": false,
+      "filingExchange": "NYSE",
+      "settlementDate": "20130603",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 183.3,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "NORMALIZED_EPS"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 193.83,
+        "comparability": "scenario",
+        "pointEstimateAllowed": false,
+        "warnings": [
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "NORMALIZED_EPS",
+          "CASH_UNAVAILABLE",
+          "PAYOUT_DERIVED",
+          "BASE_TREND_ADJUSTED"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 740260,
+      "ticker": "VTR",
+      "price": 71.37,
+      "exchange": "NYSE",
+      "exchangeAssumedUS": false,
+      "filingExchange": "NYSE",
+      "settlementDate": "20130603",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 33.79,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_MIDPOINT",
+          "NORMALIZED_EPS",
+          "REGIME_UNCERTAIN"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 25.6,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_MIDPOINT",
+          "NORMALIZED_EPS",
+          "REGIME_UNCERTAIN",
+          "BASE_TREND_ADJUSTED"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 732712,
+      "ticker": "VZ",
+      "price": 48.48,
+      "exchange": "NYSE",
+      "exchangeAssumedUS": false,
+      "filingExchange": "NYSE",
+      "settlementDate": "20130603",
+      "status": "refused",
+      "v3": {
+        "status": "refused",
+        "value": null,
+        "reasons": [
+          "CASH_UNRECONCILED"
+        ],
+        "warnings": [
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "NORMALIZED_EPS",
+          "REGIME_UNCERTAIN"
+        ]
+      },
+      "v4": {
+        "status": "refused",
+        "value": null,
+        "comparability": null,
+        "pointEstimateAllowed": false,
+        "warnings": [
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "NORMALIZED_EPS",
+          "REGIME_UNCERTAIN"
+        ],
+        "reasons": [
+          "CASH_UNRECONCILED"
+        ],
+        "signal": false
+      }
+    },
+    {
+      "cik": 1403161,
+      "ticker": "V",
+      "price": 178.14,
+      "exchange": "NYSE",
+      "exchangeAssumedUS": false,
+      "filingExchange": "NYSE",
+      "settlementDate": "20130603",
+      "status": "refused",
+      "v3": {
+        "status": "refused",
+        "value": null,
+        "reasons": [
+          "NO_EPS",
+          "NO_GROWTH"
+        ],
+        "warnings": [
+          "QUOTE_DATE_UNKNOWN",
+          "EARNINGS_DATE_UNKNOWN"
+        ]
+      },
+      "v4": {
+        "status": "refused",
+        "value": null,
+        "comparability": null,
+        "pointEstimateAllowed": false,
+        "warnings": [
+          "QUOTE_DATE_UNKNOWN",
+          "EARNINGS_DATE_UNKNOWN"
+        ],
+        "reasons": [
+          "NO_EPS",
+          "NO_GROWTH"
+        ],
+        "signal": false
+      }
+    },
+    {
+      "cik": 899689,
+      "ticker": "VNO",
+      "price": 79.95,
+      "exchange": "NYSE",
+      "exchangeAssumedUS": false,
+      "filingExchange": "NYSE",
+      "settlementDate": "20130603",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 38.88,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_DIVERGENCE",
+          "REGIME_UNCERTAIN"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 30.98,
+        "comparability": "scenario",
+        "pointEstimateAllowed": false,
+        "warnings": [
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_DIVERGENCE",
+          "REGIME_UNCERTAIN",
+          "ROUTE_UNVERIFIED"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 1396009,
+      "ticker": "VMC",
+      "price": 53.58,
+      "exchange": "NYSE",
+      "exchangeAssumedUS": false,
+      "filingExchange": "NYSE",
+      "settlementDate": "20130603",
+      "status": "refused",
+      "v3": {
+        "status": "refused",
+        "value": null,
+        "reasons": [
+          "NO_EPS",
+          "NO_GROWTH"
+        ],
+        "warnings": [
+          "QUOTE_DATE_UNKNOWN"
+        ]
+      },
+      "v4": {
+        "status": "refused",
+        "value": null,
+        "comparability": null,
+        "pointEstimateAllowed": false,
+        "warnings": [
+          "QUOTE_DATE_UNKNOWN"
+        ],
+        "reasons": [
+          "NO_EPS",
+          "NO_GROWTH"
+        ],
+        "signal": false
+      }
+    },
+    {
+      "cik": 277135,
+      "ticker": "GWW",
+      "price": 257.44,
+      "exchange": "NYSE",
+      "exchangeAssumedUS": false,
+      "filingExchange": "NYSE",
+      "settlementDate": "20130603",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 234.69,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "PERSISTENT_STEP_BASE"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 173.09,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "PERSISTENT_STEP_BASE",
+          "PAYOUT_DERIVED",
+          "BASE_TREND_ADJUSTED"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 823768,
+      "ticker": "WM",
+      "price": 41.93,
+      "exchange": "NYSE",
+      "exchangeAssumedUS": false,
+      "filingExchange": "NYSE",
+      "settlementDate": "20130603",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 28.43,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_DIVERGENCE",
+          "REGIME_UNCERTAIN"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 22.47,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_DIVERGENCE",
+          "REGIME_UNCERTAIN",
+          "BASE_TREND_ADJUSTED"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 106040,
+      "ticker": "WDC",
+      "price": 63.32,
+      "exchange": "Nasdaq",
+      "exchangeAssumedUS": false,
+      "filingExchange": "NASDAQ",
+      "settlementDate": "20130603",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 125.62,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "NORMALIZED_EPS"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 110.37,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "SHORT_HISTORY",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "NORMALIZED_EPS",
+          "PAYOUT_DERIVED",
+          "BASE_TREND_ADJUSTED"
+        ],
+        "reasons": [],
+        "signal": true
+      }
+    },
+    {
+      "cik": 106535,
+      "ticker": "WY",
+      "price": 29.82,
+      "exchange": "NYSE",
+      "exchangeAssumedUS": false,
+      "filingExchange": "NYSE",
+      "settlementDate": "20130603",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 17.92,
+        "reasons": [],
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "NORMALIZED_EPS",
+          "PERSISTENT_STEP_BASE"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 11.83,
+        "comparability": "scenario",
+        "pointEstimateAllowed": false,
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "QUOTE_DATE_UNKNOWN",
+          "CASH_DIVERGENCE",
+          "NORMALIZED_EPS",
+          "PERSISTENT_STEP_BASE"
+        ],
+        "reasons": [],
+        "signal": false
+      }
+    },
+    {
+      "cik": 1174922,
+      "ticker": "WYNN",
+      "price": 135.89,
+      "exchange": "Nasdaq",
+      "exchangeAssumedUS": false,
+      "filingExchange": "NASDAQ",
+      "settlementDate": "20130603",
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 115.45,
+        "reasons": [],
+        "warnings": [
+          "CAPPED_GROWTH",
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "PERSISTENT_STEP_BASE"
+        ]
+      },
+      "v4": {
+        "status": "ok",
+        "value": 202.59,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "CAPPED_GROWTH",
+          "SHORT_HISTORY",
+          "QUOTE_DATE_UNKNOWN",
+          "PERSISTENT_STEP_BASE",
+          "PAYOUT_DERIVED",
+          "BASE_TREND_ADJUSTED"
+        ],
+        "reasons": [],
+        "signal": true
+      }
+    },
+    {
+      "cik": 1770450,
+      "ticker": "XRX",
+      "price": 8.79,
+      "exchange": "Nasdaq",
+      "exchangeAssumedUS": false,
+      "filingExchange": "NASDAQ",
+      "settlementDate": "20130603",
+      "status": "input-missing",
+      "v3": {
+        "status": "refused",
+        "value": null,
+        "reasons": [
+          "V4_RESEARCH_INPUT_MISSING"
+        ],
+        "warnings": [
+          "EDGAR: no fundamentals for XRX"
+        ]
+      }
+    }
+  ]
+}
