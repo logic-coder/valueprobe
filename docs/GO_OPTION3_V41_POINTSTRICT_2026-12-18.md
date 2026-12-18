@@ -44,3 +44,8 @@ The SPY S&P 500 2015-09-30 cohort was pre-registered, frozen at entry and read o
 A new temporal cohort, SPY 2014-03-31 (decision 2014-06-02), was pre-registered for the round-22 `liteMargin10` lead. 500 holding lines → 264 identity leads → 248 quotes → 218 V3 estimates → 13 candidate signals. Outcomes: 186/218 resolved. Candidate 10 resolved, 7 overturned, rate .7000 vs V3 .6857 (70 resolved signals, 48 overturned); difference **−.0143**, bootstrap lower95 **−.2321**. The economicMargin and maximumMissedOpportunityRegression gates also fail; stage3 subgroup gates are all-underpowered pending-neutral.
 
 **Decision: retain V3; SPY 2014 cohort closed.** See `docs/GO_OPTION3_SPY_2014_DECISION_2026-12-18.md` and `scripts/research/v4-option3-spy-2014-decision.json`.
+
+
+## SPY 2013 V4.3 bothMargin10 confirmation (round 24)
+
+The round-24 candidate required both V3 and anchored margins ≥10%. On SPY 2013-09-30 (143 v3 estimates, 43 signals): candidate 27 signals, 24 resolved, 13 overturned, rate .5417 vs V3 .6316 (38 resolved, 24 overturned); difference +.0899, bootstrap lower95 −.0048 (38 clusters). All safety gates passed; the primary confidence bound missed zero by .0048, so the strict rule keeps V3. See `docs/GO_OPTION3_SPY_2013_DECISION_2026-12-18.md`.

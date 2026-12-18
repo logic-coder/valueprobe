@@ -1,0 +1,335 @@
+{
+  "schemaVersion": 1,
+  "role": "anchoredCoverageV4.3-bothMargin10-one-shot-deployment-decision",
+  "at": "2026-12-18T11:52:35.349Z",
+  "registrationId": "spy-2013-09-30-bothmargin10-v4.3-2013-12-02-v1",
+  "decision": "retain-v3",
+  "shadow": false,
+  "decisionBasis": {
+    "primaryPass": false,
+    "safetyPass": true,
+    "safetyPassRaw": true
+  },
+  "candidate": {
+    "id": "anchoredCoverageV4.3-bothMargin10",
+    "policyVersion": "v4.3-both-margin-10",
+    "spec": "scripts/research/v4-option3-v43-bothmargin10-candidate.json",
+    "specSha256": "548c6af8b5f8990ca6161da379ba15beff59a8ecd2c83e1b6fb3a8cafcb921c4",
+    "rule": "signal only when (v3.value-price)/v3.value>=0.10 AND (anchoredValue-price)/anchoredValue>=0.10 where anchoredValue=v4.value if v4.pointEstimateAllowed===true else v3.value"
+  },
+  "hashes": {
+    "entryReplayFile": "d001cac936c226c04ea28f51c41faacc74113db812f5d4eddeeaeef6765d999f",
+    "outcomeClassificationFile": "dfcd85208634d5f8dd2d77a33f891e03c1c5b23cbf1724b8d31f6ca4de754ec6",
+    "sectorMapFile": "13f925eb7dcc621ba719373264fea001075c55e5bcc2fee435aef3af706bf0aa",
+    "outcomeFactsFile": "86a80060918ba31d7cafd7c6bfb3b78b67c5b1233f45a0f0dc87e6078925cda0"
+  },
+  "primaryEstimand": {
+    "estimate": 0.08991228070175439,
+    "lower95": -0.004784688995215336,
+    "upper95": 0.19433198380566802,
+    "clusters": 38,
+    "clustersDefinition": "outcome-resolved issuers carrying V3 or V4.3 bothMargin10 signals (union)",
+    "replicates": 2000,
+    "validReplicates": 2000,
+    "seed": 7795529,
+    "quantile": "nearest-rank empirical percentile sortedDraws[ceil(p*N)-1] as used by the MDY 2015 one-shot decision",
+    "baseRate": 0.631578947368421,
+    "candidateRate": 0.5416666666666666,
+    "passes": false
+  },
+  "secondaryComparator": {
+    "rule": "V3+5% signal rule (v3.value-price)/v3.value>=.05",
+    "signals": 36,
+    "classification": {
+      "overturned": 20,
+      "insufficient-evidence": 3,
+      "continuation-dependent": 12,
+      "supported": 1
+    },
+    "resolved": 33,
+    "rate": 0.6060606060606061,
+    "differenceVsCandidate": 0.06439393939393945
+  },
+  "sample": {
+    "entryRoster": 500,
+    "quoteMatched": 170,
+    "v3Estimates": 143,
+    "v3PositiveSignals": 43,
+    "v3Classification": {
+      "overturned": 24,
+      "insufficient-evidence": 5,
+      "continuation-dependent": 13,
+      "supported": 1
+    },
+    "v3Resolved": 38,
+    "v3PrimaryRate": 0.631578947368421,
+    "v43Signals": 27,
+    "v43Classification": {
+      "overturned": 13,
+      "insufficient-evidence": 3,
+      "continuation-dependent": 10,
+      "supported": 1
+    },
+    "v43Resolved": 24,
+    "v43UnresolvedShare": 0.1111111111111111,
+    "v43PrimaryRate": 0.5416666666666666,
+    "unionSignalRows": 43,
+    "unionResolvedClusters": 38,
+    "overlapSignals": 27
+  },
+  "safetyGates": {
+    "minimumResolvedSignals": {
+      "observed": 24,
+      "threshold": 7,
+      "passes": true
+    },
+    "maximumUnresolvedShare": {
+      "observed": 0.1111111111111111,
+      "threshold": 0.25,
+      "passes": true
+    },
+    "economicMargin": {
+      "observed": 0.08991228070175439,
+      "threshold": 0.02,
+      "passes": true
+    },
+    "maximumRefusalRate": {
+      "observed": 0.1588235294117647,
+      "threshold": 0.25,
+      "passes": true,
+      "denominator": "quote-matched entry rows: (170-143)/170; entry-roster sensitivity (500-143)/500=0.714 (not the registered denominator)"
+    },
+    "maximumMissedOpportunityRegression": {
+      "observed": 0,
+      "threshold": 0.05,
+      "passes": true,
+      "supported": 4,
+      "candidateMissed": [
+        "CME",
+        "LRCX",
+        "TRIP"
+      ],
+      "baselineMissed": [
+        "CME",
+        "LRCX",
+        "TRIP"
+      ],
+      "candidateMissedRate": 0.75,
+      "baselineMissedRate": 0.75,
+      "rule": "candidate missedOpportunityRate - baseline missedOpportunityRate <= .05; supported outcomes among resolved estimates"
+    },
+    "maximumSubgroupOverturnRegression": {
+      "observed": -0.0662,
+      "threshold": 0.05,
+      "passes": true,
+      "stage3": {
+        "passed": true,
+        "reason": "powered-cells-within-maximum-regression",
+        "minimumSubgroupSize": 5,
+        "maximumRegression": 0.05,
+        "allUnderpowered": false,
+        "poweredSubgroupCount": 1,
+        "poweredLeaveOneSectorOutCount": 8,
+        "subgroup": [
+          {
+            "industry": "Construction",
+            "candidateResolvedSignals": 0,
+            "baselineResolvedSignals": 0,
+            "primaryRateRegression": null,
+            "underpowered": true,
+            "regressionPassed": null
+          },
+          {
+            "industry": "Financials",
+            "candidateResolvedSignals": 2,
+            "baselineResolvedSignals": 2,
+            "primaryRateRegression": 0,
+            "underpowered": true,
+            "regressionPassed": null
+          },
+          {
+            "industry": "Manufacturing",
+            "candidateResolvedSignals": 12,
+            "baselineResolvedSignals": 20,
+            "primaryRateRegression": -0.0667,
+            "underpowered": false,
+            "regressionPassed": true
+          },
+          {
+            "industry": "Mining",
+            "candidateResolvedSignals": 2,
+            "baselineResolvedSignals": 2,
+            "primaryRateRegression": 0,
+            "underpowered": true,
+            "regressionPassed": null
+          },
+          {
+            "industry": "Retail",
+            "candidateResolvedSignals": 1,
+            "baselineResolvedSignals": 2,
+            "primaryRateRegression": -0.5,
+            "underpowered": true,
+            "regressionPassed": null
+          },
+          {
+            "industry": "Services",
+            "candidateResolvedSignals": 2,
+            "baselineResolvedSignals": 2,
+            "primaryRateRegression": 0,
+            "underpowered": true,
+            "regressionPassed": null
+          },
+          {
+            "industry": "Utilities",
+            "candidateResolvedSignals": 2,
+            "baselineResolvedSignals": 3,
+            "primaryRateRegression": -0.3333,
+            "underpowered": true,
+            "regressionPassed": null
+          },
+          {
+            "industry": "Wholesale",
+            "candidateResolvedSignals": 3,
+            "baselineResolvedSignals": 7,
+            "primaryRateRegression": 0.1429,
+            "underpowered": true,
+            "regressionPassed": null
+          }
+        ],
+        "leaveOneSectorOut": [
+          {
+            "excludedSector": "Construction",
+            "candidateResolvedSignals": 24,
+            "baselineResolvedSignals": 38,
+            "primaryRateRegression": -0.0899,
+            "underpowered": false,
+            "regressionPassed": true
+          },
+          {
+            "excludedSector": "Financials",
+            "candidateResolvedSignals": 22,
+            "baselineResolvedSignals": 36,
+            "primaryRateRegression": -0.0758,
+            "underpowered": false,
+            "regressionPassed": true
+          },
+          {
+            "excludedSector": "Manufacturing",
+            "candidateResolvedSignals": 12,
+            "baselineResolvedSignals": 18,
+            "primaryRateRegression": -0.1111,
+            "underpowered": false,
+            "regressionPassed": true
+          },
+          {
+            "excludedSector": "Mining",
+            "candidateResolvedSignals": 22,
+            "baselineResolvedSignals": 36,
+            "primaryRateRegression": -0.1111,
+            "underpowered": false,
+            "regressionPassed": true
+          },
+          {
+            "excludedSector": "Retail",
+            "candidateResolvedSignals": 23,
+            "baselineResolvedSignals": 36,
+            "primaryRateRegression": -0.0737,
+            "underpowered": false,
+            "regressionPassed": true
+          },
+          {
+            "excludedSector": "Services",
+            "candidateResolvedSignals": 22,
+            "baselineResolvedSignals": 36,
+            "primaryRateRegression": -0.0934,
+            "underpowered": false,
+            "regressionPassed": true
+          },
+          {
+            "excludedSector": "Utilities",
+            "candidateResolvedSignals": 22,
+            "baselineResolvedSignals": 35,
+            "primaryRateRegression": -0.0662,
+            "underpowered": false,
+            "regressionPassed": true
+          },
+          {
+            "excludedSector": "Wholesale",
+            "candidateResolvedSignals": 21,
+            "baselineResolvedSignals": 31,
+            "primaryRateRegression": -0.1045,
+            "underpowered": false,
+            "regressionPassed": true
+          }
+        ]
+      },
+      "stage3Addendum": {
+        "status": "pass",
+        "passed": true,
+        "pending": false,
+        "blocking": false,
+        "countedAsFailure": false,
+        "requiresOtherGates": false,
+        "rawPassed": true,
+        "rawReason": "powered-cells-within-maximum-regression"
+      }
+    },
+    "minimumSectorSignals": {
+      "observed": 12,
+      "threshold": 5,
+      "passes": true,
+      "countCriterionPasses": true,
+      "note": "observed = min candidateResolvedSignals among powered SEC SIC-division subgroup cells; passes mirrors the stage3 subgroup evaluator (which combines the size and regression criteria); countCriterionPasses reports the count alone",
+      "poweredSubgroupCount": 1,
+      "poweredLeaveOneSectorOutCount": 8,
+      "underpoweredSectorsNeutral": true,
+      "allUnderpowered": false,
+      "stage3Addendum": {
+        "status": "pass",
+        "passed": true,
+        "pending": false,
+        "blocking": false,
+        "countedAsFailure": false,
+        "requiresOtherGates": false,
+        "rawPassed": true,
+        "rawReason": "powered-cells-within-maximum-regression"
+      }
+    },
+    "minimumPaired": {
+      "observed": 38,
+      "threshold": 20,
+      "passes": true
+    },
+    "comparisonCoverageSizing": {
+      "observed": 0,
+      "threshold": null,
+      "passes": true,
+      "note": "anchored coverage values available for all 143 v3 estimates; candidate comparisons 143 = baseline comparisons 143; shortfall 0 <= max(5, ceil(5% * 143)) = 8"
+    }
+  },
+  "failedGates": [],
+  "failedGatesAfterStage3Addendum": [],
+  "stage3Addendum": {
+    "status": "pass",
+    "passed": true,
+    "pending": false,
+    "blocking": false,
+    "countedAsFailure": false,
+    "requiresOtherGates": false,
+    "rawPassed": true,
+    "rawReason": "powered-cells-within-maximum-regression"
+  },
+  "notes": [
+    "Single pre-registered one-shot score after the entry replay was frozen; no post-outcome tuning.",
+    "Outcome classification uses first-filed 10-K OCF and capex, share-count fallback to CommonStockSharesOutstanding / WeightedAverageNumberOfSharesOutstandingBasic from the pre-entry facts, and the same 2013-12-02 decision date and 2.48% discount rate as frozen in entry replay.",
+    "No ticker overlap existed for the earlier MDY repair or terminal-claim overlays; zero SPY rows were affected by them.",
+    "Sector labels are the current SEC submissions SIC division (not point-in-time GICS); see spy-500-sector-map-2013.json.",
+    "The candidate V4.3 comparison value is the anchored coverage value; candidate signals require both V3 margin>=10% and anchored margin>=10%."
+  ],
+  "reason": "pre-registered primary estimand failed strictly on the confidence rule: difference +0.0899 but bootstrap lower95 -0.0048 (needs lower95>0). All safety gates passed. Retain V3 per the registered rule.",
+  "nextAction": "Keep production V3. Close the SPY 2013-09-30 confirmation cohort without re-scoring, supplementation, denominator changes or threshold changes. V4.3 bothMargin10 is not promoted to shadow.",
+  "scoreFile": {
+    "file": "scripts/research/v4-option3-spy-2013-score.json",
+    "sha256": "e2f3aa60ff001fda2db8bdb5d5c4fcd884c65c6702089c5c2aab5472051a3c86"
+  }
+}
