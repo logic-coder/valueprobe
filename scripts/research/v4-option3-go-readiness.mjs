@@ -23,6 +23,6 @@ else {
 }
 const hashes = { candidateSpec: sha(files.candidateSpec), temporal2014: sha(files.temporal2014), issuerIndependent2015: sha(files.issuerIndependent2015), supplement2015: sha(files.supplement2015) }
 if (review?.artifactHashes) for (const [k,v] of Object.entries(hashes)) if (review.artifactHashes[k] !== v) blockers.push(`independent review artifact hash mismatch: ${k}`)
-const result = { schemaVersion: 1, role: 'option3-full-go-readiness', candidate: { id: spec.id, policyVersion: spec.policyVersion }, status: blockers.length ? 'blocked' : 'eligible-for-independent-review', ready: blockers.length === 0, blockers, hashes }
+const result = { schemaVersion: 1, role: 'option3-full-go-readiness', candidate: { id: spec.id, policyVersion: spec.policyVersion }, status: blockers.length ? 'blocked' : 'full-go-ready', ready: blockers.length === 0, blockers, hashes }
 console.log(JSON.stringify(result, null, 2))
 process.exit(result.ready ? 0 : 1)
