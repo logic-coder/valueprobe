@@ -1,5 +1,5 @@
 import fs from 'node:fs'
-import {evaluateStage3SubgroupGate} from './scripts/research/v4-stage3-subgroup.mjs'
+import {evaluateStage3SubgroupGate} from './v4-stage3-subgroup.mjs'
 const e=JSON.parse(fs.readFileSync('scripts/research/v4-evidence/midcap-400-v4-entry-replay-2014-partial.json','utf8'))
 const o=JSON.parse(fs.readFileSync('scripts/research/v4-evidence/midcap-400-v4-outcome-preview-2014-partial.json','utf8'))
 const sm=JSON.parse(fs.readFileSync('scripts/research/v4-evidence/midcap-400-sector-map-2013.json','utf8'))

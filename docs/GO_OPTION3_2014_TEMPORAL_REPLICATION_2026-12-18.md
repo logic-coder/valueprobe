@@ -40,7 +40,7 @@ Status: all ten registered gates pass on the 2014 full quote-matched partial sam
 
 ### Subgroup
 
-- SEC SIC-division (current-SEC SIC snapshot, not point-in-time) with 117/117 estimate issuers mapped plus all 184 after the estimate repair (0 unmapped).
+- SEC SIC-division (current-SEC SIC snapshot, not point-in-time) with 184/184 estimate issuers mapped (0 unmapped).
 - Powered subgroups: 2. The strongest positive regression is below the 0.05 cap; 8/8 leave-one-sector-out checks pass.
 - The sector labels are a proxy and not a point-in-time classification.
 
