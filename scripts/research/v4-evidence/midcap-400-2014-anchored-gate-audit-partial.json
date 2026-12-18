@@ -8,45 +8,44 @@
     "anchoredSignals": 25,
     "baselineSignals": 34,
     "anchoredClass": {
-      "supported": 3,
+      "supported": 4,
       "overturned": 16,
-      "continuation-dependent": 5,
-      "insufficient-evidence": 1
+      "continuation-dependent": 5
     },
     "baselineClass": {
-      "insufficient-evidence": 5,
-      "supported": 2,
+      "insufficient-evidence": 4,
+      "supported": 3,
       "overturned": 23,
       "continuation-dependent": 4
     },
-    "anchoredPrimaryRate": 0.6667,
-    "baselinePrimaryRate": 0.7931,
-    "economicMargin": 0.1264,
-    "pairedClusters": 82
+    "anchoredPrimaryRate": 0.64,
+    "baselinePrimaryRate": 0.7667,
+    "economicMargin": 0.1267,
+    "pairedClusters": 83
   },
   "checks": {
     "minimumResolvedSignals": {
-      "observed": 24,
+      "observed": 25,
       "passes": true
     },
     "maximumUnresolvedShare": {
-      "observed": 0.04,
+      "observed": 0,
       "passes": true
     },
     "economicMargin": {
-      "observed": 0.1264,
+      "observed": 0.1267,
       "passes": true
     },
     "minimumPaired": {
-      "observed": 82,
+      "observed": 83,
       "passes": true
     },
     "oneSidedConfidence": {
-      "observed": 0.0231,
+      "observed": 0.0278,
       "passes": true
     },
     "maximumMissedOpportunityRegression": {
-      "observed": -0.1667,
+      "observed": -0.1429,
       "passes": true
     },
     "comparisonCoverageSizing": {
@@ -64,15 +63,15 @@
     "minimumSectorSignals": null
   },
   "paired": {
-    "clusters": 82,
-    "estimate": 0.1264,
-    "lower95": 0.0231,
-    "upper95": 0.2414,
+    "clusters": 83,
+    "estimate": 0.1267,
+    "lower95": 0.0278,
+    "upper95": 0.2348,
     "replicates": 2000,
     "validReplicates": 2000
   },
   "missedOpportunity": {
-    "supported": 6,
+    "supported": 7,
     "baselineMissed": 4,
     "anchoredMissed": 3
   },
@@ -80,11 +79,10 @@
     "ACM",
     "CNL",
     "FAF",
+    "RGA",
     "VAL",
     "WBS",
     "WGL"
   ],
-  "unresolvedAnchored": [
-    "RGA"
-  ]
+  "unresolvedAnchored": []
 }

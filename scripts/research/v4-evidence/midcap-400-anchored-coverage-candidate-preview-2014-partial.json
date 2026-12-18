@@ -11,16 +11,16 @@
   "counts": {
     "v3": {
       "signals": 34,
-      "resolved": 29,
-      "unresolved": 5,
-      "unresolvedShare": 0.1471,
+      "resolved": 30,
+      "unresolved": 4,
+      "unresolvedShare": 0.1176,
       "classification": {
-        "insufficient-evidence": 5,
-        "supported": 2,
+        "insufficient-evidence": 4,
+        "supported": 3,
         "overturned": 23,
         "continuation-dependent": 4
       },
-      "primaryRate": 0.7931
+      "primaryRate": 0.7667
     },
     "v4": {
       "signals": 18,
@@ -36,16 +36,15 @@
     },
     "anchored": {
       "signals": 25,
-      "resolved": 24,
-      "unresolved": 1,
-      "unresolvedShare": 0.04,
+      "resolved": 25,
+      "unresolved": 0,
+      "unresolvedShare": 0,
       "classification": {
-        "supported": 3,
+        "supported": 4,
         "overturned": 16,
-        "continuation-dependent": 5,
-        "insufficient-evidence": 1
+        "continuation-dependent": 5
       },
-      "primaryRate": 0.6667
+      "primaryRate": 0.64
     }
   },
   "notes": [
@@ -53,7 +52,7 @@
     "anchoredCoverageV4 includes v3 fallback for v4 pointEstimateAllowed=false and a 5% margin-of-safety threshold."
   ],
   "preliminary": {
-    "anchoredEconomicMargin": 0.1264,
+    "anchoredEconomicMargin": 0.1267,
     "anchoredEconomicMarginReason": "denominators are small and outcome coverage is incomplete"
   }
 }
