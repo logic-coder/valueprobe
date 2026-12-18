@@ -4,17 +4,17 @@
   "decisionAt": "2014-01-30",
   "status": "partial-after-2014-outcome-facts-not-sealed",
   "estimated": 117,
-  "resolved": 75,
-  "unresolved": 42,
+  "resolved": 78,
+  "unresolved": 39,
   "classification": {
-    "overturned": 49,
-    "supported": 3,
+    "overturned": 51,
+    "supported": 4,
     "continuation-dependent": 23
   },
   "unresolvedReasons": {
-    "V4_RESEARCH_INPUT_MISSING": 36,
-    "V4_RESEARCH_NON_CONSECUTIVE_HISTORY": 2,
-    "no-facts-or-shares": 4
+    "V4_RESEARCH_INPUT_MISSING": 34,
+    "no-facts-or-shares": 4,
+    "V4_RESEARCH_NON_CONSECUTIVE_HISTORY": 1
   },
   "rows": [
     {
@@ -87,20 +87,20 @@
     {
       "ticker": "ACI",
       "cik": 1037676,
-      "classification": "insufficient-evidence",
-      "outcomeYears": 10,
-      "reasons": [
-        "V4_RESEARCH_NON_CONSECUTIVE_HISTORY"
-      ]
+      "classification": "overturned",
+      "outcomeYears": 3,
+      "reasons": [],
+      "terminalClaim": true,
+      "terminalExplicitPV": -2.4924
     },
     {
       "ticker": "ASNA",
       "cik": 1498301,
-      "classification": "insufficient-evidence",
-      "outcomeYears": 7,
-      "reasons": [
-        "V4_RESEARCH_INPUT_MISSING"
-      ]
+      "classification": "overturned",
+      "outcomeYears": 8,
+      "reasons": [],
+      "terminalClaim": true,
+      "terminalExplicitPV": 0.8071
     },
     {
       "ticker": "AHL",
@@ -208,11 +208,11 @@
     {
       "ticker": "CNL",
       "cik": 1089819,
-      "classification": "insufficient-evidence",
-      "outcomeYears": 9,
-      "reasons": [
-        "V4_RESEARCH_INPUT_MISSING"
-      ]
+      "classification": "supported",
+      "outcomeYears": 3,
+      "reasons": [],
+      "terminalClaim": true,
+      "terminalExplicitPV": 50.6515
     },
     {
       "ticker": "CBSH",
