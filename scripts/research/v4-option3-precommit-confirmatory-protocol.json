@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "role": "anchoredCoverageV4-precommit-confirmatory-protocol-draft",
+  "status": "precommit-proposed-awaiting-new-cohort",
+  "candidate": {
+    "id": "anchoredCoverageV4",
+    "policyVersion": "v4-coverage-anchor-1",
+    "signalRule": "anchoredValue>price and (anchoredValue-price)/anchoredValue>=0.05",
+    "fallback": "v3.value when v4.pointEstimateAllowed!==true"
+  },
+  "requiredFreshSample": {
+    "decisionDateAfter": "2015-03-03",
+    "mustNotHaveBeenScoredForAnchoredCandidate": true,
+    "preferred": "new roster and new outcome collection with zero overlap to 2013/2014 MidCap and 2015 select-sector",
+    "registeredBeforeAnyOutcomeRead": true
+  },
+  "definitions": {
+    "scoredEstimate": "v3.status===\"ok\" and positive entry price used in the score (63/93 in 2015; 11 v3-ok rows without price are not scored estimates)",
+    "refusalDenominator": "all entry rows (93 in 2015); refusal = 1 - scoredEstimates/entryRows; must be <=0.25",
+    "pairedCluster": "issuer with resolved outcome and either anchored or baseline signal (signal-bearing pair)",
+    "confidence": "one-sided 95% issuer-cluster bootstrap lower bound on baseline.primaryRate - anchored.primaryRate must be strictly >0",
+    "economicMargin": "same primaryRate definition: overturned/(resolved signals); threshold 0.02",
+    "terminalConsideration": "pre-specify valuation of any stock merger consideration before scoring; cash-only is the default"
+  },
+  "requiredPrimaryGateOutcomes": {
+    "minimumResolvedSignals": 7,
+    "minimumPaired": 20,
+    "maximumUnresolvedShare": 0.25,
+    "economicMargin": 0.02,
+    "maximumRefusalRate": 0.25,
+    "maximumMissedOpportunityRegression": 0.05,
+    "maximumSubgroupOverturnRegression": 0.05,
+    "minimumSectorSignals": 5,
+    "oneSidedConfidence": 0.95
+  },
+  "stopRule": "One pre-registered score; no outcome supplementation or denominator change after reading outcomes. If any gate fails, record no-GO for that cohort.",
+  "knownCurrentStatus": "No untouched adequately powered cohort is present in workspace; 2016 sample has 5 anchored signals; 2018 holdout is consumed; 2015 select-sector is boundary-conditioned and previously previewed."
+}
