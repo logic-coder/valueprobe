@@ -9,40 +9,40 @@
     "baselineSignals": 34,
     "anchoredClass": {
       "supported": 3,
-      "overturned": 15,
+      "overturned": 16,
       "continuation-dependent": 5,
-      "insufficient-evidence": 2
+      "insufficient-evidence": 1
     },
     "baselineClass": {
-      "insufficient-evidence": 6,
+      "insufficient-evidence": 5,
       "supported": 2,
-      "overturned": 22,
+      "overturned": 23,
       "continuation-dependent": 4
     },
-    "anchoredPrimaryRate": 0.6522,
-    "baselinePrimaryRate": 0.7857,
-    "economicMargin": 0.1335,
-    "pairedClusters": 81
+    "anchoredPrimaryRate": 0.6667,
+    "baselinePrimaryRate": 0.7931,
+    "economicMargin": 0.1264,
+    "pairedClusters": 82
   },
   "checks": {
     "minimumResolvedSignals": {
-      "observed": 23,
+      "observed": 24,
       "passes": true
     },
     "maximumUnresolvedShare": {
-      "observed": 0.08,
+      "observed": 0.04,
       "passes": true
     },
     "economicMargin": {
-      "observed": 0.1335,
+      "observed": 0.1264,
       "passes": true
     },
     "minimumPaired": {
-      "observed": 81,
+      "observed": 82,
       "passes": true
     },
     "oneSidedConfidence": {
-      "observed": 0.0208,
+      "observed": 0.0231,
       "passes": true
     },
     "maximumMissedOpportunityRegression": {
@@ -64,10 +64,10 @@
     "minimumSectorSignals": null
   },
   "paired": {
-    "clusters": 81,
-    "estimate": 0.1335,
-    "lower95": 0.0208,
-    "upper95": 0.2612,
+    "clusters": 82,
+    "estimate": 0.1264,
+    "lower95": 0.0231,
+    "upper95": 0.2414,
     "replicates": 2000,
     "validReplicates": 2000
   },
@@ -85,7 +85,6 @@
     "WGL"
   ],
   "unresolvedAnchored": [
-    "JLL",
     "RGA"
   ]
 }

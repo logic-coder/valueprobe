@@ -11,42 +11,41 @@
   "counts": {
     "v3": {
       "signals": 34,
-      "resolved": 28,
-      "unresolved": 6,
-      "unresolvedShare": 0.1765,
+      "resolved": 29,
+      "unresolved": 5,
+      "unresolvedShare": 0.1471,
       "classification": {
-        "insufficient-evidence": 6,
+        "insufficient-evidence": 5,
         "supported": 2,
-        "overturned": 22,
+        "overturned": 23,
         "continuation-dependent": 4
       },
-      "primaryRate": 0.7857
+      "primaryRate": 0.7931
     },
     "v4": {
       "signals": 18,
-      "resolved": 17,
-      "unresolved": 1,
-      "unresolvedShare": 0.0556,
+      "resolved": 18,
+      "unresolved": 0,
+      "unresolvedShare": 0,
       "classification": {
         "supported": 2,
-        "overturned": 11,
-        "continuation-dependent": 4,
-        "insufficient-evidence": 1
+        "overturned": 12,
+        "continuation-dependent": 4
       },
-      "primaryRate": 0.6471
+      "primaryRate": 0.6667
     },
     "anchored": {
       "signals": 25,
-      "resolved": 23,
-      "unresolved": 2,
-      "unresolvedShare": 0.08,
+      "resolved": 24,
+      "unresolved": 1,
+      "unresolvedShare": 0.04,
       "classification": {
         "supported": 3,
-        "overturned": 15,
+        "overturned": 16,
         "continuation-dependent": 5,
-        "insufficient-evidence": 2
+        "insufficient-evidence": 1
       },
-      "primaryRate": 0.6522
+      "primaryRate": 0.6667
     }
   },
   "notes": [
@@ -54,7 +53,7 @@
     "anchoredCoverageV4 includes v3 fallback for v4 pointEstimateAllowed=false and a 5% margin-of-safety threshold."
   ],
   "preliminary": {
-    "anchoredEconomicMargin": 0.1335,
+    "anchoredEconomicMargin": 0.1264,
     "anchoredEconomicMarginReason": "denominators are small and outcome coverage is incomplete"
   }
 }
