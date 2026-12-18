@@ -91,6 +91,11 @@
       "issuers": 356,
       "errors": 0,
       "cutoff": "2014-01-30"
+    },
+    "quoteStatus": {
+      "requiredSession": "2014-01-30",
+      "status": "not-restored",
+      "notes": "Yahoo chart/download returns an HTML consent page; Alpha Vantage demo key only supports demo symbols; Nasdaq historical API timed out; Stooq returned an anti-bot 403 page; yfinance hit YFRateLimitError. Local scripts/research/v4-evidence/decision-market-inputs.json has no 2014-01-30 quote rows."
     }
   }
 }
