@@ -1,0 +1,219 @@
+{
+  "schemaVersion": 1,
+  "role": "midcap-400-anchored-coverage-candidate-development-preview",
+  "status": "development-after-outcomes-not-confirmatory",
+  "decisionAt": "2013-01-30",
+  "candidate": {
+    "id": "anchoredCoverageV4",
+    "policyVersion": "v4-coverage-anchor-1",
+    "signalRule": "anchoredValue must exceed price by >=5% margin of safety",
+    "parameterStatus": "selected on MidCap development outcomes; requires fresh sample"
+  },
+  "design": {
+    "fallback": "use v4.value when v4.pointEstimateAllowed; otherwise use v3.value",
+    "signalMarginPct": 5
+  },
+  "inputs": {
+    "entryReplay": "scripts/research/v4-evidence/midcap-400-v4-entry-replay-2013.json",
+    "preview": "scripts/research/v4-evidence/midcap-400-v4-outcome-preview-2013.json",
+    "overlay": "scripts/research/v4-evidence/midcap-400-baseline-outcome-overlay-2013.json"
+  },
+  "counts": {
+    "candidateSignals": 15,
+    "candidateResolved": 15,
+    "candidateClassification": {
+      "supported": 4,
+      "overturned": 7,
+      "continuation-dependent": 4,
+      "insufficient-evidence": 0
+    },
+    "candidatePrimaryRate": 0.4667,
+    "baselineSignals": 17,
+    "baselineResolved": 17,
+    "baselineClassification": {
+      "supported": 4,
+      "overturned": 9,
+      "continuation-dependent": 4,
+      "insufficient-evidence": 0
+    },
+    "baselinePrimaryRate": 0.5294,
+    "economicMargin": 0.0627
+  },
+  "gates": {
+    "minimumResolvedSignals": {
+      "observed": 15,
+      "threshold": 7,
+      "passes": true
+    },
+    "maximumUnresolvedShare": {
+      "observed": 0,
+      "threshold": 0.25,
+      "passes": true
+    },
+    "economicMargin": {
+      "observed": 0.0627,
+      "threshold": 0.02,
+      "passes": true
+    },
+    "maximumMissedOpportunityRegression": {
+      "observed": 0,
+      "threshold": 0.05,
+      "passes": true
+    },
+    "minimumPaired": {
+      "observed": 41,
+      "threshold": 20,
+      "passes": true
+    },
+    "oneSidedConfidence": {
+      "observed": 0,
+      "threshold": 0,
+      "passes": true
+    },
+    "comparisonCoverageSizing": {
+      "observed": 0,
+      "threshold": -5,
+      "passes": true
+    },
+    "maximumRefusalRate": "pending",
+    "maximumSubgroupOverturnRegression": "pending",
+    "minimumSectorSignals": "pending"
+  },
+  "paired": {
+    "clusters": 41,
+    "estimate": 0.0627,
+    "lower95": 0,
+    "upper95": 0.15,
+    "replicates": 2000,
+    "validReplicates": 2000
+  },
+  "comparison": {
+    "candidatePointEstimates": 100,
+    "baselineComparisons": 100,
+    "allowedShortfall": 5
+  },
+  "supported": [
+    {
+      "ticker": "CNL",
+      "candidateSignal": true,
+      "baselineSignal": true
+    },
+    {
+      "ticker": "DST",
+      "candidateSignal": true,
+      "baselineSignal": true
+    },
+    {
+      "ticker": "XLS",
+      "candidateSignal": true,
+      "baselineSignal": true
+    },
+    {
+      "ticker": "THG",
+      "candidateSignal": false,
+      "baselineSignal": false
+    },
+    {
+      "ticker": "MDP",
+      "candidateSignal": true,
+      "baselineSignal": true
+    }
+  ],
+  "candidateSignals": [
+    {
+      "ticker": "ACI",
+      "marginPct": 35.9745,
+      "useV4": false,
+      "classification": "overturned"
+    },
+    {
+      "ticker": "ASNA",
+      "marginPct": 34.9922,
+      "useV4": true,
+      "classification": "overturned"
+    },
+    {
+      "ticker": "CNL",
+      "marginPct": 12.0868,
+      "useV4": false,
+      "classification": "supported"
+    },
+    {
+      "ticker": "DECK",
+      "marginPct": 33.0048,
+      "useV4": false,
+      "classification": "continuation-dependent"
+    },
+    {
+      "ticker": "UFS",
+      "marginPct": 62.1347,
+      "useV4": true,
+      "classification": "overturned"
+    },
+    {
+      "ticker": "DST",
+      "marginPct": 17.7123,
+      "useV4": true,
+      "classification": "supported"
+    },
+    {
+      "ticker": "ENDP",
+      "marginPct": 30.249,
+      "useV4": true,
+      "classification": "overturned"
+    },
+    {
+      "ticker": "XLS",
+      "marginPct": 71.5414,
+      "useV4": true,
+      "classification": "supported"
+    },
+    {
+      "ticker": "FICO",
+      "marginPct": 26.0566,
+      "useV4": true,
+      "classification": "continuation-dependent"
+    },
+    {
+      "ticker": "ESI",
+      "marginPct": 89.0008,
+      "useV4": false,
+      "classification": "overturned"
+    },
+    {
+      "ticker": "JNS",
+      "marginPct": 40,
+      "useV4": true,
+      "classification": "continuation-dependent"
+    },
+    {
+      "ticker": "KBR",
+      "marginPct": 53.4249,
+      "useV4": true,
+      "classification": "overturned"
+    },
+    {
+      "ticker": "MDP",
+      "marginPct": 20.154,
+      "useV4": true,
+      "classification": "supported"
+    },
+    {
+      "ticker": "OSK",
+      "marginPct": 52.1985,
+      "useV4": true,
+      "classification": "overturned"
+    },
+    {
+      "ticker": "STRA",
+      "marginPct": 55.5538,
+      "useV4": true,
+      "classification": "continuation-dependent"
+    }
+  ],
+  "notes": [
+    "Threshold 5% is selected on MidCap outcomes and is not independent confirmation.",
+    "Baseline classification overlay uses v4-midcap-baseline-repair.mjs --check evidence; terminal-claim method applies.",
+    "Stage3 subgroup and formal refusal denominator are not evaluated in this preview."
+  ]
+}
