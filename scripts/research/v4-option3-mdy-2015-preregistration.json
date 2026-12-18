@@ -50,5 +50,12 @@
   },
   "decisionRule": "If primaryEstimand passes and all safety gates pass, move anchoredCoverageV4 to shadow. Otherwise retain V3. A failure ends this cohort; no outgoing evidence replenishment or denominator changes.",
   "outcomeReadBeforeRegistration": false,
-  "scored": false
+  "scored": false,
+  "holdingsFile": {
+    "file": "scripts/research/v4-evidence/midcap-400-holdings-2015-09-30.json",
+    "sha256": "a47377ca21ccd466548e55f89fc0c304e79fdd552afe630ef61b482b5010b239",
+    "count": 400,
+    "totalCommonStockUSD": 14220915205
+  },
+  "outcomeReadBeforeHoldingsExtraction": false
 }
