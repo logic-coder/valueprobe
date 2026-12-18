@@ -13,7 +13,7 @@ const best=(iss,tags)=>{const by={}; for(const tag of tags){for(const r of (iss.
 const repairA=JSON.parse(fs.readFileSync('scripts/research/v4-evidence/midcap-400-outcome-repairs-2013.json','utf8')).repairs||[]
 const repairB=JSON.parse(fs.readFileSync('scripts/research/v4-evidence/midcap-400-baseline-claim-paths-2013.json','utf8')).repairs||[]
 const repairC=JSON.parse(fs.readFileSync('scripts/research/v4-evidence/midcap-400-outcome-repairs-2014.json','utf8')).repairs||[]
-const terminalClaims=new Map(JSON.parse(fs.readFileSync('scripts/research/v4-evidence/midcap-400-baseline-claim-paths-2013.json','utf8')).claimPaths.filter(x=>x.terminalClaim).map(x=>[x.ticker,x]));
+const terminalClaims=new Map([...JSON.parse(fs.readFileSync('scripts/research/v4-evidence/midcap-400-baseline-claim-paths-2013.json','utf8')).claimPaths, ...JSON.parse(fs.readFileSync('scripts/research/v4-evidence/midcap-400-2014-terminal-claim-paths.json','utf8')).claimPaths].filter(x=>x.terminalClaim).map(x=>[x.ticker,x]));
 const repairByTicker=new Map(); for(const x of [...repairA,...repairB,...repairC]){ if(x.ticker&&x.ocfUSD!=null&&x.capexUSD!=null){ const arr=repairByTicker.get(x.ticker)||[]; arr.push(x); repairByTicker.set(x.ticker,arr) } }
 const est=p.rows.filter(r=>r.v3?.status==='ok')
 let resolved=0, cls={}, reasons={}; const rows=[]

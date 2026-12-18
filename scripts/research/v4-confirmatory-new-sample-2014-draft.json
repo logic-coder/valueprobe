@@ -143,32 +143,32 @@
     },
     "partialOutcomePreview": {
       "file": "scripts/research/v4-evidence/midcap-400-v4-outcome-preview-2014-partial.json",
-      "sha256": "425d4d65a4188ebd8b26097692214feecbdd2161e057b42a2d8e17177066db19",
+      "sha256": "65323e04dcc5602b0b1cd3582dbd111025a3af8848d555b973365a979e087cfe",
       "estimated": 117,
-      "resolved": 78,
-      "unresolved": 39,
+      "resolved": 79,
+      "unresolved": 38,
       "classification": {
         "overturned": 51,
-        "supported": 4,
+        "supported": 5,
         "continuation-dependent": 23
       }
     },
     "partialAnchoredCandidatePreview": {
       "file": "scripts/research/v4-evidence/midcap-400-anchored-coverage-candidate-preview-2014-partial.json",
-      "sha256": "5b490bd9f28c6a6ec81e6d0bbc28790c958c932e405f493d905c919e5740d7a9",
+      "sha256": "5d156a7037749815fa8b71803218a2154cc852ae491d13d69f20e068668b33d7",
       "counts": {
         "v3": {
           "signals": 34,
-          "resolved": 26,
-          "unresolved": 8,
-          "unresolvedShare": 0.2353,
+          "resolved": 27,
+          "unresolved": 7,
+          "unresolvedShare": 0.2059,
           "classification": {
-            "insufficient-evidence": 8,
-            "supported": 1,
+            "insufficient-evidence": 7,
+            "supported": 2,
             "overturned": 22,
             "continuation-dependent": 3
           },
-          "primaryRate": 0.8462
+          "primaryRate": 0.8148
         },
         "v4": {
           "signals": 18,
@@ -185,42 +185,42 @@
         },
         "anchored": {
           "signals": 25,
-          "resolved": 20,
-          "unresolved": 5,
-          "unresolvedShare": 0.2,
+          "resolved": 21,
+          "unresolved": 4,
+          "unresolvedShare": 0.16,
           "classification": {
-            "supported": 1,
+            "supported": 2,
             "overturned": 15,
             "continuation-dependent": 4,
-            "insufficient-evidence": 5
+            "insufficient-evidence": 4
           },
-          "primaryRate": 0.75
+          "primaryRate": 0.7143
         }
       },
-      "economicMargin": 0.0962
+      "economicMargin": 0.1005
     },
     "partialGateAudit": {
       "file": "scripts/research/v4-evidence/midcap-400-2014-anchored-gate-audit-partial.json",
-      "sha256": "5befe6747b06dd3516b9dc2dd88e2748475c2c5b19128df06db15c2bcb2b53ae",
+      "sha256": "d69e1372eecba5b2460df89cea54017caa4e18b6b299a4b6042943be59cc6647",
       "checks": {
         "minimumResolvedSignals": {
-          "observed": 20,
+          "observed": 21,
           "passes": true
         },
         "maximumUnresolvedShare": {
-          "observed": 0.2,
+          "observed": 0.16,
           "passes": true
         },
         "economicMargin": {
-          "observed": 0.0962,
+          "observed": 0.1005,
           "passes": true
         },
         "minimumPaired": {
-          "observed": 78,
+          "observed": 79,
           "passes": true
         },
         "oneSidedConfidence": {
-          "observed": -0.0091,
+          "observed": -0.0013,
           "passes": false
         },
         "maximumMissedOpportunityRegression": {
@@ -237,10 +237,10 @@
         "minimumSectorSignals": null
       },
       "paired": {
-        "clusters": 78,
-        "estimate": 0.0962,
-        "lower95": -0.0091,
-        "upper95": 0.2299,
+        "clusters": 79,
+        "estimate": 0.1005,
+        "lower95": -0.0013,
+        "upper95": 0.2208,
         "replicates": 2000,
         "validReplicates": 2000
       }
