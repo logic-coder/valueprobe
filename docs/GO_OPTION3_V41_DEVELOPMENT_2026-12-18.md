@@ -27,3 +27,7 @@ Seven anchored unresolved tickers — AMCX, DKS, HUBB, MSM, NSR, PRI, SM — are
 - Consider stricter V4 point threshold or selective fallback.
 - Fix entryShares extraction from evidence available before decision date (not lookahead); this is a prerequisite for the next pre-registered sample.
 - Do not count this development grid as confirmation.
+
+## Round 2 update: pre-entry weighted-share fallback
+
+Using pre-entry `CommonStockSharesOutstanding` / `WeightedAverageNumberOfSharesOutstandingBasic` only when `dei:EntityCommonStockSharesOutstanding` is absent (v2 development outcome file) resolves 8 more of 196 estimates: resolved 122→130, unresolved 74→66. Anchored resolved 49→53, unresolved 26→22, unresolvedShare .3467→.2933. Anchored classification becomes 21 overturned / 12 supported / 20 continuation-dependent / 22 insufficient-evidence; baseline resolved 68 with primary 28/68=.4118 and anchored primary 21/53=.3962, economicMargin .0155 (<.02). Still a NO-GO on the closed sample; this is development only.
