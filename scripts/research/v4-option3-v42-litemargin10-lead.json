@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "id": "anchoredCoverageV4.2-liteMargin10-lead",
+  "parent": "anchoredCoverageV4.1-pointStrict",
+  "status": "development-lead-not-frozen",
+  "definition": {
+    "valueForComparison": "v4.value if v4.pointEstimateAllowed===true else v3.value",
+    "signalRule": "v3 signal AND anchored margin >=0.10 AND v3 margin >=0.10 AND at least one of warnings REGIME_UNCERTAIN/CASH_MIDPOINT/STALE_DATA on the entry output",
+    "threshold": 0.1
+  },
+  "development": {
+    "2014": {
+      "signals": 19,
+      "resolved": 17,
+      "overturned": 11,
+      "primaryRate": 0.647,
+      "baselinePrimaryRate": 0.735,
+      "diff": 0.088,
+      "lower95": -0.034,
+      "unresolved": 0.105
+    },
+    "2015-mdy-v2": {
+      "signals": 25,
+      "resolved": 19,
+      "overturned": 6,
+      "primaryRate": 0.316,
+      "baselinePrimaryRate": 0.412,
+      "diff": 0.096,
+      "lower95": -0.068,
+      "unresolved": 0.24
+    },
+    "spy-2015": {
+      "signals": 23,
+      "resolved": 19,
+      "overturned": 12,
+      "primaryRate": 0.632,
+      "baselinePrimaryRate": 0.742,
+      "diff": 0.111,
+      "lower95": -0.045,
+      "unresolved": 0.174
+    }
+  },
+  "note": "Post-SPY development lead; all three point estimates positive, but bootstrap lower95 negative on all three. Needs a fresh pre-registered cohort before any confirmation claim.",
+  "generatedAt": "2026-12-18T10:35:24.943Z"
+}
