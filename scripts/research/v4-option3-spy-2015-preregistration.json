@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "role": "anchoredCoverageV4.1-deployment-decision-preregistration",
+  "registrationId": "spy-2015-09-30-pointstrict-v4.1-2015-12-01-v1",
+  "status": "registered-before-scoring",
+  "registeredAt": "2026-12-18T09:31:14.855Z",
+  "candidate": {
+    "id": "anchoredCoverageV4.1-pointStrict",
+    "policyVersion": "v4.1-point-strict-10",
+    "spec": "scripts/research/v4-option3-pointstrict-candidate-draft.json",
+    "specSha256": "d13bf86a7d7f52e1c2a3fa225ef0c289ca51c09f612a344bb43fe7da7593cbf8",
+    "rule": "signal only when v4.pointEstimateAllowed===true and (v4.value-price)/v4.value>=0.10; comparison values use anchored value (v4 point else v3 anchor); no V3 fallback signal"
+  },
+  "cohort": {
+    "name": "SPY S&P 500 annual-report roster 2015-09-30",
+    "accession": "0001193125-15-390230",
+    "form": "N-30D",
+    "periodOfReport": "2015-09-30",
+    "filingDate": "2015-11-30",
+    "acceptedAt": "2015-11-30T11:48:37.000Z",
+    "decisionDate": "2015-12-01",
+    "decisionDateRule": "first US trading session after the N-30D acceptance",
+    "expectedSize": 500,
+    "sourceDocument": "https://www.sec.gov/Archives/edgar/data/884394/000119312515390230/d80506dn30d.htm",
+    "selectionRule": "Every common-stock line in the filing Schedule of Investments; no outcome-based screening; missing quotes/identities stay in the entry universe.",
+    "priorUse": "No prior workspace use found for this accession before registration."
+  },
+  "primaryEstimand": {
+    "definition": "baselinePrimaryRate(V3) - candidatePrimaryRate(V4.1 point-strict) among signal-bearing outcome-resolved issuers (union of V3 and V4.1 signals)",
+    "estimator": "issuer-cluster bootstrap one-sided 95% lower bound, seed 7795529, 2000 replicates",
+    "decision": "pass iff point estimate>0 and lower95>0 (strictly)"
+  },
+  "safetyGates": {
+    "minimumResolvedSignals": 7,
+    "maximumUnresolvedShare": 0.25,
+    "economicMargin": 0.02,
+    "maximumRefusalRate": 0.25,
+    "maximumMissedOpportunityRegression": 0.05,
+    "maximumSubgroupOverturnRegression": 0.05,
+    "minimumSectorSignals": 5,
+    "minimumPaired": 20,
+    "comparisonCoverageSizing": "anchored coverage values still available for all v3 estimates; candidate signal set is point-strict"
+  },
+  "definitions": {
+    "refusalDenominator": "quote-matched entry rows (analogous to previous MDY gate audits); quote-null rows are not priced estimates",
+    "pairedCluster": "outcome-resolved and either V4.1 or V3 signal",
+    "terminalConsideration": "explicit cash only; any stock consideration would need a valuation rule fixed before scoring"
+  },
+  "decisionRule": "If primaryEstimand passes and all safety gates pass → shadow. Otherwise retain V3. One shot; no outcome supplementation after reading.",
+  "outcomeReadBeforeRegistration": false,
+  "scored": false
+}
