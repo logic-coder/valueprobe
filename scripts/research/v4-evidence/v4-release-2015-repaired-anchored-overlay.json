@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "role": "v4-release-2015-repaired-score-anchored-overlay",
+  "decisionAt": "2015-12-31",
+  "status": "diagnostic-outcome-sensitivity",
+  "source": "public/research/v4-release-sample-outcome-score-repaired.json",
+  "counts": {
+    "anchoredSignals": 28,
+    "anchoredClassification": {
+      "supported": 4,
+      "overturned": 9,
+      "continuation-dependent": 4,
+      "insufficient-evidence": 11
+    },
+    "anchoredResolved": 17,
+    "anchoredUnresolvedShare": 0.3929,
+    "baselineSignals": 34,
+    "baselineClassification": {
+      "supported": 6,
+      "overturned": 11,
+      "continuation-dependent": 3,
+      "insufficient-evidence": 14
+    },
+    "baselinePrimaryRate": 0.55,
+    "anchoredPrimaryRate": 0.5294,
+    "economicMargin": 0.0206
+  },
+  "verdict": "fails maximumUnresolvedShare .3929 > .25; economicMargin just above .02",
+  "notes": [
+    "Overlay uses symmetricBlend comparability==comparable ? fairValue : v3 fairValue; same rule as other anchored previews.",
+    "The repaired 2015 release score was already development evidence; not a fresh confirmation."
+  ]
+}
