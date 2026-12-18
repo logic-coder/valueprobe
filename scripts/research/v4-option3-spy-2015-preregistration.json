@@ -50,7 +50,7 @@
   },
   "decisionRule": "If primaryEstimand passes and all safety gates pass → shadow. Otherwise retain V3. One shot; no outcome supplementation after reading.",
   "outcomeReadBeforeRegistration": false,
-  "scored": false,
+  "scored": true,
   "holdingsFile": {
     "file": "scripts/research/v4-evidence/spy-2015-09-30-holdings.json",
     "sha256": "b001405c3e25a42be1d78eedf51be3c4d05e8d355a4b10e70e7318f42bd6b1e3",
@@ -90,5 +90,55 @@
     "v3PositiveSignalsWithPrice": 73,
     "v41PointStrictSignals": 38
   },
-  "entryPanelFrozenBeforeOutcomeRead": true
+  "entryPanelFrozenBeforeOutcomeRead": true,
+  "decision": "retain-v3",
+  "outcomeFactsFile": {
+    "file": "scripts/research/v4-evidence/spy-500-outcomefacts-2015.json.gz",
+    "sha256": "efff13bee0e4c80137437528ce56a19e3a16cf7b5f1ef13d416ae533e7340370",
+    "issuers": 228,
+    "errors": 0,
+    "filingStart": "2015-12-01",
+    "filingEnd": "2026-12-31",
+    "factsFilter": "us-gaap OCF tags NetCashProvidedByUsedInOperatingActivities, NetCashProvidedByUsedInOperatingActivitiesContinuingOperations; us-gaap CAPEX tags PaymentsToAcquirePropertyPlantAndEquipment, PaymentsToAcquireProductiveAssets, PaymentsToAcquireOtherPropertyPlantAndEquipment, PaymentsToAcquireOtherProductiveAssets"
+  },
+  "outcomeClassificationFile": {
+    "file": "scripts/research/v4-evidence/spy-500-v4-outcome-preview-2015.json",
+    "sha256": "2818fde64c45b43a47c576f5c1f5320433508a29b362f566e81329e0fe4ba938",
+    "estimated": 201,
+    "resolved": 171,
+    "unresolved": 30,
+    "classification": {
+      "overturned": 131,
+      "continuation-dependent": 30,
+      "supported": 10
+    },
+    "unresolvedReasons": {
+      "V4_RESEARCH_INPUT_MISSING": 25,
+      "V4_RESEARCH_NON_CONSECUTIVE_HISTORY": 3,
+      "no-facts-or-shares": 2
+    }
+  },
+  "sectorMapFile": {
+    "file": "scripts/research/v4-evidence/spy-500-sector-map-2015.json",
+    "sha256": "a301e521539263a58a0027949c713d1bd3a5449966c26abb0b6255b312c5f520",
+    "entries": 228,
+    "secDivisionCounts": {
+      "Manufacturing": 88,
+      "Wholesale": 27,
+      "Financials": 43,
+      "Utilities": 14,
+      "Services": 21,
+      "Retail": 24,
+      "Mining": 9,
+      "Construction": 2
+    }
+  },
+  "decisionFile": {
+    "file": "scripts/research/v4-option3-spy-2015-decision.json",
+    "sha256": "086f299f979896e25884fc1899f0447bfc5df5cfba40e4667bee37cae0bb9630"
+  },
+  "decisionScoreFile": {
+    "file": "scripts/research/v4-option3-spy-2015-score.json",
+    "sha256": "64e84d9a4de88e54ef27d9839ddf3d2a667629097386ec73c4b60e595e9a51ce"
+  }
 }

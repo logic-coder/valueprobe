@@ -32,3 +32,9 @@ Excluding any one of the 18 observed v3/v4 warning labels from the point-strict 
 ## 2016 MDY confirmation read (preliminary)
 
 Entry replay: 129 quotes, 113 v3 estimates, 75 v4 point estimates, 12 V4.1 point-strict signals. Outcome facts through 2027 were restored; only 20/113 estimates resolve, with 57 estimates at outcomeYears=9 — mostly waiting for 2026 10-K filings. Only 2/12 V4.1 signals resolve (both continuation-dependent). This is an immature outcome read: not the one-shot final score. Do not change gates; wait for 2026 annual filings before the final decision.
+
+## SPY 2015 one-shot confirmation (round 21)
+
+The SPY S&P 500 2015-09-30 cohort was pre-registered, frozen at entry and read once after outcome facts were restored (228/228 CIKs, 0 errors). Of 201 v3 estimates, 171 resolve (131 overturned / 10 supported / 30 continuation-dependent). V4.1 point-strict has 38 signals, 34 resolved (27 overturned / 1 supported / 6 continuation-dependent), unresolvedShare .1053. V3 baseline 66 resolved signals, 49 overturned, rate .7424; candidate rate .7941; difference **−.0517**, bootstrap lower95 **−.1526** (70 clusters, 2000 replicates, seed 7795529). Primary and the economicMargin, maximumMissedOpportunityRegression (.40) and maximumSubgroupOverturnRegression (.0881) gates fail.
+
+**Decision: retain V3; SPY 2015 cohort closed.** See `docs/GO_OPTION3_SPY_2015_DECISION_2026-12-18.md` and `scripts/research/v4-option3-spy-2015-decision.json`.

@@ -1,0 +1,316 @@
+{
+  "schemaVersion": 1,
+  "role": "anchoredCoverageV4.1-pointStrict-one-shot-deployment-decision",
+  "at": "2026-12-18T10:11:18.951Z",
+  "registrationId": "spy-2015-09-30-pointstrict-v4.1-2015-12-01-v1",
+  "decision": "retain-v3",
+  "shadow": false,
+  "decisionBasis": {
+    "primaryPass": false,
+    "safetyPass": false
+  },
+  "candidate": {
+    "id": "anchoredCoverageV4.1-pointStrict",
+    "policyVersion": "v4.1-point-strict-10",
+    "spec": "scripts/research/v4-option3-pointstrict-candidate-draft.json",
+    "specSha256": "d13bf86a7d7f52e1c2a3fa225ef0c289ca51c09f612a344bb43fe7da7593cbf8",
+    "rule": "signal only when v4.pointEstimateAllowed===true and (v4.value-price)/v4.value>=0.10; comparison values use anchored value (v4 point else v3 anchor); no V3 fallback signal"
+  },
+  "hashes": {
+    "entryReplayFile": "44280001b75ac263b84c02adfa812a3569380bde501d85daa09263d6642110a3",
+    "outcomeClassificationFile": "2818fde64c45b43a47c576f5c1f5320433508a29b362f566e81329e0fe4ba938",
+    "sectorMapFile": "a301e521539263a58a0027949c713d1bd3a5449966c26abb0b6255b312c5f520",
+    "outcomeFactsFile": "efff13bee0e4c80137437528ce56a19e3a16cf7b5f1ef13d416ae533e7340370"
+  },
+  "primaryEstimand": {
+    "estimate": -0.05169340463458105,
+    "lower95": -0.15257352941176472,
+    "upper95": 0.04841645431379682,
+    "clusters": 70,
+    "clustersDefinition": "outcome-resolved issuers carrying V3 or V4.1 signals (union)",
+    "replicates": 2000,
+    "validReplicates": 2000,
+    "seed": 7795529,
+    "quantile": "nearest-rank empirical percentile sortedDraws[ceil(p*N)-1] as used by the MDY 2015 one-shot decision",
+    "baseRate": 0.7424242424242424,
+    "candidateRate": 0.7941176470588235,
+    "passes": false
+  },
+  "secondaryComparator": {
+    "rule": "V3+5% signal rule (v3.value-price)/v3.value>=.05",
+    "signals": 60,
+    "classification": {
+      "supported": 5,
+      "insufficient-evidence": 4,
+      "continuation-dependent": 11,
+      "overturned": 40
+    },
+    "resolved": 56,
+    "rate": 0.7142857142857143,
+    "differenceVsCandidate": -0.07983193277310918
+  },
+  "sample": {
+    "entryRoster": 505,
+    "quoteMatched": 229,
+    "v3Estimates": 201,
+    "v3PositiveSignals": 73,
+    "v3Classification": {
+      "supported": 5,
+      "insufficient-evidence": 7,
+      "continuation-dependent": 12,
+      "overturned": 49
+    },
+    "v3Resolved": 66,
+    "v3PrimaryRate": 0.7424242424242424,
+    "v41Signals": 38,
+    "v41Classification": {
+      "insufficient-evidence": 4,
+      "supported": 1,
+      "overturned": 27,
+      "continuation-dependent": 6
+    },
+    "v41Resolved": 34,
+    "v41UnresolvedShare": 0.10526315789473684,
+    "v41PrimaryRate": 0.7941176470588235,
+    "unionSignalRows": 77,
+    "unionResolvedClusters": 70,
+    "overlapSignals": 34
+  },
+  "safetyGates": {
+    "minimumResolvedSignals": {
+      "observed": 34,
+      "threshold": 7,
+      "passes": true
+    },
+    "maximumUnresolvedShare": {
+      "observed": 0.10526315789473684,
+      "threshold": 0.25,
+      "passes": true
+    },
+    "economicMargin": {
+      "observed": -0.05169340463458105,
+      "threshold": 0.02,
+      "passes": false
+    },
+    "maximumRefusalRate": {
+      "observed": 0.1222707423580786,
+      "threshold": 0.25,
+      "passes": true,
+      "denominator": "quote-matched entry rows: (229-201)/229; entry-roster sensitivity (505-201)/505=0.602 (not the registered denominator)"
+    },
+    "maximumMissedOpportunityRegression": {
+      "observed": 0.4,
+      "threshold": 0.05,
+      "passes": false,
+      "supported": 10,
+      "candidateMissed": [
+        "MGR",
+        "ALL",
+        "BNY",
+        "CME",
+        "F",
+        "FCX",
+        "LRCX",
+        "MA",
+        "NUE"
+      ],
+      "baselineMissed": [
+        "ALL",
+        "CME",
+        "LRCX",
+        "MA",
+        "NUE"
+      ],
+      "candidateMissedRate": 0.9,
+      "baselineMissedRate": 0.5,
+      "rule": "candidate missedOpportunityRate - baseline missedOpportunityRate <= .05; supported outcomes among resolved estimates"
+    },
+    "maximumSubgroupOverturnRegression": {
+      "observed": 0.0881,
+      "threshold": 0.05,
+      "passes": false,
+      "stage3": {
+        "passed": false,
+        "reason": "powered-cell-regression-exceeds-maximum",
+        "minimumSubgroupSize": 5,
+        "maximumRegression": 0.05,
+        "allUnderpowered": false,
+        "poweredSubgroupCount": 2,
+        "poweredLeaveOneSectorOutCount": 8,
+        "subgroup": [
+          {
+            "industry": "Construction",
+            "candidateResolvedSignals": 0,
+            "baselineResolvedSignals": 0,
+            "primaryRateRegression": null,
+            "underpowered": true,
+            "regressionPassed": null
+          },
+          {
+            "industry": "Financials",
+            "candidateResolvedSignals": 2,
+            "baselineResolvedSignals": 7,
+            "primaryRateRegression": -0.2857,
+            "underpowered": true,
+            "regressionPassed": null
+          },
+          {
+            "industry": "Manufacturing",
+            "candidateResolvedSignals": 18,
+            "baselineResolvedSignals": 29,
+            "primaryRateRegression": 0.0881,
+            "underpowered": false,
+            "regressionPassed": false
+          },
+          {
+            "industry": "Mining",
+            "candidateResolvedSignals": 0,
+            "baselineResolvedSignals": 2,
+            "primaryRateRegression": null,
+            "underpowered": true,
+            "regressionPassed": null
+          },
+          {
+            "industry": "Retail",
+            "candidateResolvedSignals": 6,
+            "baselineResolvedSignals": 11,
+            "primaryRateRegression": 0,
+            "underpowered": false,
+            "regressionPassed": true
+          },
+          {
+            "industry": "Services",
+            "candidateResolvedSignals": 4,
+            "baselineResolvedSignals": 5,
+            "primaryRateRegression": 0,
+            "underpowered": true,
+            "regressionPassed": null
+          },
+          {
+            "industry": "Utilities",
+            "candidateResolvedSignals": 2,
+            "baselineResolvedSignals": 3,
+            "primaryRateRegression": -0.1667,
+            "underpowered": true,
+            "regressionPassed": null
+          },
+          {
+            "industry": "Wholesale",
+            "candidateResolvedSignals": 2,
+            "baselineResolvedSignals": 9,
+            "primaryRateRegression": 0,
+            "underpowered": true,
+            "regressionPassed": null
+          }
+        ],
+        "leaveOneSectorOut": [
+          {
+            "excludedSector": "Construction",
+            "candidateResolvedSignals": 34,
+            "baselineResolvedSignals": 66,
+            "primaryRateRegression": 0.0517,
+            "underpowered": false,
+            "regressionPassed": false
+          },
+          {
+            "excludedSector": "Financials",
+            "candidateResolvedSignals": 32,
+            "baselineResolvedSignals": 59,
+            "primaryRateRegression": 0.0471,
+            "underpowered": false,
+            "regressionPassed": true
+          },
+          {
+            "excludedSector": "Manufacturing",
+            "candidateResolvedSignals": 16,
+            "baselineResolvedSignals": 37,
+            "primaryRateRegression": 0.0287,
+            "underpowered": false,
+            "regressionPassed": true
+          },
+          {
+            "excludedSector": "Mining",
+            "candidateResolvedSignals": 34,
+            "baselineResolvedSignals": 64,
+            "primaryRateRegression": 0.0285,
+            "underpowered": false,
+            "regressionPassed": true
+          },
+          {
+            "excludedSector": "Retail",
+            "candidateResolvedSignals": 28,
+            "baselineResolvedSignals": 55,
+            "primaryRateRegression": 0.0591,
+            "underpowered": false,
+            "regressionPassed": false
+          },
+          {
+            "excludedSector": "Services",
+            "candidateResolvedSignals": 30,
+            "baselineResolvedSignals": 61,
+            "primaryRateRegression": 0.0454,
+            "underpowered": false,
+            "regressionPassed": true
+          },
+          {
+            "excludedSector": "Utilities",
+            "candidateResolvedSignals": 32,
+            "baselineResolvedSignals": 63,
+            "primaryRateRegression": 0.0665,
+            "underpowered": false,
+            "regressionPassed": false
+          },
+          {
+            "excludedSector": "Wholesale",
+            "candidateResolvedSignals": 32,
+            "baselineResolvedSignals": 57,
+            "primaryRateRegression": 0.0795,
+            "underpowered": false,
+            "regressionPassed": false
+          }
+        ]
+      }
+    },
+    "minimumSectorSignals": {
+      "observed": 6,
+      "threshold": 5,
+      "passes": false,
+      "countCriterionPasses": true,
+      "note": "observed = min candidateResolvedSignals among powered SEC SIC-division subgroup cells; passes mirrors the stage3 subgroup evaluator (which combines the size and regression criteria); countCriterionPasses reports the count alone",
+      "poweredSubgroupCount": 2,
+      "poweredLeaveOneSectorOutCount": 8,
+      "underpoweredSectorsNeutral": true,
+      "allUnderpowered": false
+    },
+    "minimumPaired": {
+      "observed": 70,
+      "threshold": 20,
+      "passes": true
+    },
+    "comparisonCoverageSizing": {
+      "observed": 0,
+      "threshold": null,
+      "passes": true,
+      "note": "anchored coverage values available for all 201 v3 estimates; candidate comparisons 201 = baseline comparisons 201; shortfall 0 <= max(5, ceil(5% * 201)) = 11"
+    }
+  },
+  "failedGates": [
+    "economicMargin",
+    "maximumMissedOpportunityRegression",
+    "maximumSubgroupOverturnRegression",
+    "minimumSectorSignals"
+  ],
+  "notes": [
+    "Single pre-registered one-shot score after the entry replay was frozen; no post-outcome tuning.",
+    "Outcome classification uses first-filed 10-K OCF and capex, share-count fallback to CommonStockSharesOutstanding / WeightedAverageNumberOfSharesOutstandingBasic from the pre-entry facts, and the same 2015-12-01 decision date and 2.21% discount rate as frozen in entry replay.",
+    "No ticker overlap existed for the earlier MDY repair or terminal-claim overlays; zero SPY rows were affected by them.",
+    "Sector labels are the current SEC submissions SIC division (not point-in-time GICS); see spy-500-sector-map-2015.json.",
+    "The candidate V4.1 comparison value is the anchored coverage value for non-signals but candidate signals are only pointEstimateAllowed=true with at least 10% margin."
+  ],
+  "reason": "pre-registered primary estimand failed (V3 overturn rate 0.7424 vs V4.1 point-strict 0.7941; difference -0.0517, lower95 -0.1526) and safety gates economicMargin, maximumMissedOpportunityRegression and maximumSubgroupOverturnRegression failed. Retain V3.",
+  "nextAction": "Keep production V3. Close the SPY 2015 confirmation cohort without re-scoring, supplementation, denominator changes or threshold changes. V4.1 point-strict is not promoted to shadow.",
+  "scoreFile": {
+    "file": "scripts/research/v4-option3-spy-2015-score.json",
+    "sha256": "64e84d9a4de88e54ef27d9839ddf3d2a667629097386ec73c4b60e595e9a51ce"
+  }
+}
