@@ -24,31 +24,48 @@
         "0001163165-24-000010",
         "0001163165-25-000012"
       ]
+    },
+    {
+      "ticker": "HES",
+      "classification": "overturned",
+      "source": "companyfacts annual 10-K: PaymentsToAcquireOilAndGasPropertyAndEquipment + PaymentsToAcquireMachineryAndEquipment",
+      "capex2015to2024": [
+        4321000000,
+        2251000000,
+        1937000000,
+        2097000000,
+        2829000000,
+        2197000000,
+        1747000000,
+        2725000000,
+        4108000000,
+        4946000000
+      ]
     }
   ],
   "postSupplement": {
     "anchoredSignals": 20,
     "anchoredClassification": {
-      "overturned": 12,
+      "overturned": 13,
       "continuation-dependent": 2,
-      "insufficient-evidence": 6
+      "insufficient-evidence": 5
     },
-    "anchoredResolved": 14,
-    "anchoredUnresolvedShare": 0.3,
-    "anchoredPrimaryRate": 0.8571,
+    "anchoredResolved": 15,
+    "anchoredUnresolvedShare": 0.25,
+    "anchoredPrimaryRate": 0.8667,
     "baselineSignals": 24,
     "baselineClassification": {
-      "overturned": 14,
+      "overturned": 15,
       "continuation-dependent": 2,
-      "insufficient-evidence": 8
+      "insufficient-evidence": 7
     },
-    "baselinePrimaryRate": 0.875,
-    "economicMargin": 0.0179,
+    "baselinePrimaryRate": 0.8824,
+    "economicMargin": 0.0157,
     "minimumResolvedSignalsPass": true,
-    "maximumUnresolvedSharePass": false
+    "maximumUnresolvedSharePass": true,
+    "economicMarginPass": false
   },
   "remainingAnchoredUnresolved": [
-    "HES",
     "SWN",
     "MRO",
     "TSS",
