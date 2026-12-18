@@ -152,6 +152,51 @@
         "supported": 2,
         "continuation-dependent": 7
       }
+    },
+    "partialAnchoredCandidatePreview": {
+      "file": "scripts/research/v4-evidence/midcap-400-anchored-coverage-candidate-preview-2014-partial.json",
+      "sha256": "d685d861aa627367c1be5ab91e79a207b272e462edf12e918c77555578a8652a",
+      "counts": {
+        "v3": {
+          "signals": 34,
+          "resolved": 9,
+          "unresolved": 25,
+          "unresolvedShare": 0.7353,
+          "classification": {
+            "insufficient-evidence": 25,
+            "supported": 1,
+            "overturned": 8
+          },
+          "primaryRate": 0.8889
+        },
+        "v4": {
+          "signals": 18,
+          "resolved": 4,
+          "unresolved": 14,
+          "unresolvedShare": 0.7778,
+          "classification": {
+            "supported": 1,
+            "insufficient-evidence": 14,
+            "overturned": 2,
+            "continuation-dependent": 1
+          },
+          "primaryRate": 0.5
+        },
+        "anchored": {
+          "signals": 25,
+          "resolved": 6,
+          "unresolved": 19,
+          "unresolvedShare": 0.76,
+          "classification": {
+            "supported": 1,
+            "insufficient-evidence": 19,
+            "overturned": 4,
+            "continuation-dependent": 1
+          },
+          "primaryRate": 0.6667
+        }
+      },
+      "economicMargin": 0.2222
     }
   }
 }

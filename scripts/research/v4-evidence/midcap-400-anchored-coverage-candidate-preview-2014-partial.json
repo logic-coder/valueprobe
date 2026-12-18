@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "role": "midcap-400-anchored-coverage-candidate-preview-2014-partial",
+  "decisionAt": "2014-01-30",
+  "status": "partial-2014-outcome-coverage-not-sealed",
+  "candidate": {
+    "id": "anchoredCoverageV4",
+    "policyVersion": "v4-coverage-anchor-1",
+    "signalMarginPct": 5
+  },
+  "counts": {
+    "v3": {
+      "signals": 34,
+      "resolved": 9,
+      "unresolved": 25,
+      "unresolvedShare": 0.7353,
+      "classification": {
+        "insufficient-evidence": 25,
+        "supported": 1,
+        "overturned": 8
+      },
+      "primaryRate": 0.8889
+    },
+    "v4": {
+      "signals": 18,
+      "resolved": 4,
+      "unresolved": 14,
+      "unresolvedShare": 0.7778,
+      "classification": {
+        "supported": 1,
+        "insufficient-evidence": 14,
+        "overturned": 2,
+        "continuation-dependent": 1
+      },
+      "primaryRate": 0.5
+    },
+    "anchored": {
+      "signals": 25,
+      "resolved": 6,
+      "unresolved": 19,
+      "unresolvedShare": 0.76,
+      "classification": {
+        "supported": 1,
+        "insufficient-evidence": 19,
+        "overturned": 4,
+        "continuation-dependent": 1
+      },
+      "primaryRate": 0.6667
+    }
+  },
+  "notes": [
+    "2014 temporal replication is a 225 quote-matched, 117 estimate subsample with 33 resolved outcomes; not sealed, not independent.",
+    "anchoredCoverageV4 includes v3 fallback for v4 pointEstimateAllowed=false and a 5% margin-of-safety threshold."
+  ],
+  "preliminary": {
+    "anchoredEconomicMargin": 0.2222,
+    "anchoredEconomicMarginReason": "denominators are small and outcome coverage is incomplete"
+  }
+}

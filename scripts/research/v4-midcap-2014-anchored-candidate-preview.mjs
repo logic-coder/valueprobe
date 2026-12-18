@@ -1,0 +1,12 @@
+import fs from 'node:fs'
+const e=JSON.parse(fs.readFileSync('scripts/research/v4-evidence/midcap-400-v4-entry-replay-2014-partial.json','utf8'))
+const o=JSON.parse(fs.readFileSync('scripts/research/v4-evidence/midcap-400-v4-outcome-preview-2014-partial.json','utf8'))
+const cls=new Map(o.rows.map(r=>[r.ticker,r.classification]))
+const v3s=r=>r.v3?.status==='ok'&&r.price>0&&r.v3.value>r.price
+const anc=r=>{const ok=r.v4?.pointEstimateAllowed===true; const v=ok?r.v4?.value:r.v3?.value; return Number.isFinite(v)&&v>0&&r.price>0&&(v-r.price)/v>=0.05}
+const tally=(rows)=>{const c={}; for(const r of rows){const k=cls.get(r.ticker)||'insufficient-evidence'; c[k]=(c[k]||0)+1} return c}
+const stats=(fn)=>{const s=e.rows.filter(fn); const res=s.filter(r=>cls.get(r.ticker)&&cls.get(r.ticker)!=='insufficient-evidence'); const c=tally(s); const den=(c.supported||0)+(c.overturned||0)+(c['continuation-dependent']||0); return {signals:s.length,resolved:res.length,unresolved:s.length-res.length,unresolvedShare:s.length?Number(((s.length-res.length)/s.length).toFixed(4)):null,classification:c,primaryRate:den?Number(((c.overturned||0)/den).toFixed(4)):null}}
+const report={schemaVersion:1,role:'midcap-400-anchored-coverage-candidate-preview-2014-partial',decisionAt:'2014-01-30',status:'partial-2014-outcome-coverage-not-sealed',candidate:{id:'anchoredCoverageV4',policyVersion:'v4-coverage-anchor-1',signalMarginPct:5},counts:{v3:stats(v3s),v4:stats(r=>r.v4?.signal===true),anchored:stats(anc)},notes:['2014 temporal replication is a 225 quote-matched, 117 estimate subsample with 33 resolved outcomes; not sealed, not independent.','anchoredCoverageV4 includes v3 fallback for v4 pointEstimateAllowed=false and a 5% margin-of-safety threshold.'],preliminary:{anchoredEconomicMargin:null,anchoredEconomicMarginReason:'denominators are small and outcome coverage is incomplete'}}
+const a=report.counts.anchored,b=report.counts.v3; if(a.primaryRate!==null&&b.primaryRate!==null)report.preliminary.anchoredEconomicMargin=Number((b.primaryRate-a.primaryRate).toFixed(4))
+fs.writeFileSync('scripts/research/v4-evidence/midcap-400-anchored-coverage-candidate-preview-2014-partial.json',JSON.stringify(report,null,2)+'\n')
+console.log(JSON.stringify(report.counts,null,2))
