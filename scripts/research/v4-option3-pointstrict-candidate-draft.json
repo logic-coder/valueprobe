@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "anchoredCoverageV4.1-pointStrict",
   "parent": "anchoredCoverageV4",
-  "status": "development-candidate-proposed-not-frozen",
+  "status": "frozen-for-next-confirmation",
   "definition": {
     "valueForComparison": "v4.value if v4.pointEstimateAllowed===true else v3.value",
     "signalRule": "only when v4.pointEstimateAllowed===true and (v4.value-price)/v4.value >=0.10; no V3 fallback signal",
@@ -26,5 +26,27 @@
       "seed": 7795529
     }
   },
-  "note": "Development-only proposal after 2015 MDY one-shot closed. Needs a fresh pre-registered cohort; not a confirmed candidate."
+  "note": "Development-only proposal after 2015 MDY one-shot closed. Needs a fresh pre-registered cohort; not a confirmed candidate.",
+  "frozenAt": "2026-12-18T09:08:46.683Z",
+  "developmentEvidence": {
+    "mdy2015v2": {
+      "signals": 44,
+      "resolved": 35,
+      "overturned": 11,
+      "primaryRate": 0.3143,
+      "unresolvedShare": 0.205,
+      "economicMargin": 0.0975,
+      "lower95": 0.005
+    },
+    "midcap2014": {
+      "signals": 14,
+      "resolved": 12,
+      "overturned": 8,
+      "primaryRate": 0.6667,
+      "unresolvedShare": 0.1429,
+      "economicMargin": 0.0686,
+      "lower95": -0.106,
+      "note": "bootstrap negative; development check mixed"
+    }
+  }
 }
