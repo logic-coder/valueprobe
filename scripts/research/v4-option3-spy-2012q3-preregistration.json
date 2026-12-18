@@ -50,7 +50,7 @@
   },
   "decisionRule": "If primaryEstimand passes and all safety gates pass → shadow. Otherwise retain V3. One shot; no outcome supplementation after reading.",
   "outcomeReadBeforeRegistration": false,
-  "scored": false,
+  "scored": true,
   "holdingsFile": {
     "file": "scripts/research/v4-evidence/spy-2012-09-30-holdings.json",
     "sha256": "cb54489005bffc2b450f6b54aace7a5a952e6dff322b48e36d6207fe1314484c",
@@ -139,5 +139,55 @@
     "UNM",
     "WDC",
     "WU"
-  ]
+  ],
+  "decision": "retain-v3",
+  "outcomeFactsFile": {
+    "file": "scripts/research/v4-evidence/spy-500-outcomefacts-2012q3.json.gz",
+    "sha256": "fd2820896df2751baddd886e04ec764a026a8f43f543f59458f1746b4a70542b",
+    "issuers": 177,
+    "errors": 0,
+    "filingStart": "2012-11-30",
+    "filingEnd": "2026-12-31",
+    "factsFilter": "us-gaap OCF and CAPEX tags only"
+  },
+  "outcomeClassificationFile": {
+    "file": "scripts/research/v4-evidence/spy-500-v4-outcome-preview-2012q3.json",
+    "sha256": "2d10b84a62be87a399ccbb979c244d70e610c7f084126f63625878f7c37b161d",
+    "estimated": 147,
+    "resolved": 130,
+    "unresolved": 17,
+    "classification": {
+      "overturned": 71,
+      "continuation-dependent": 46,
+      "supported": 13
+    },
+    "unresolvedReasons": {
+      "V4_RESEARCH_INPUT_MISSING": 13,
+      "V4_RESEARCH_NON_CONSECUTIVE_HISTORY": 3,
+      "no-facts-or-shares": 1
+    }
+  },
+  "sectorMapFile": {
+    "file": "scripts/research/v4-evidence/spy-500-sector-map-2012q3.json",
+    "sha256": "8b47fad9172d325af7aeed4cd4e9d589f53e984a3ea0cd8afa81fbb344dec9d2",
+    "entries": 177,
+    "secDivisionCounts": {
+      "Manufacturing": 69,
+      "Wholesale": 23,
+      "Financials": 32,
+      "Services": 23,
+      "Retail": 13,
+      "Mining": 9,
+      "Utilities": 6,
+      "Construction": 2
+    }
+  },
+  "decisionFile": {
+    "file": "scripts/research/v4-option3-spy-2012q3-decision.json",
+    "sha256": "9820232263d6bf2f6ddf81e8310731a209a2ef5cdb86e34fd1c156bd2b961bbc"
+  },
+  "decisionScoreFile": {
+    "file": "scripts/research/v4-option3-spy-2012q3-score.json",
+    "sha256": "f8db32029e9dd781f5b762b9b34b190f9f53bdb037aa326b66c7d3c19e29a5c6"
+  }
 }

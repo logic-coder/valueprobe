@@ -8,17 +8,18 @@
   "productionBaseline": "V3",
   "productionChanged": false,
   "doesNotClaimGatePass": true,
-  "rationale": "Seven development/replication cohorts all show a positive V4.3 point difference (7/7; naive inverse-variance pooled +0.053, z 2.87, overlaps make this descriptive). The last three pre-registered SPY cohorts each passed every safety gate but the primary bootstrap lower95 remained slightly below zero (-0.0048, -0.0222, -0.0045). Rather than over-interpret a single near miss, open prospective non-production shadow observation for the frozen candidate; the per-cohort rule (no pass -> retain V3) remains respected.",
+  "rationale": "Eight development/replication cohorts all show a positive V4.3 point difference (8/8; naive inverse-variance pooled +0.0474, z 2.77, overlaps make this descriptive). The last three pre-registered SPY cohorts each passed every safety gate but the primary bootstrap lower95 remained slightly below zero (-0.0048, -0.0222, -0.0045). Rather than over-interpret a single near miss, open prospective non-production shadow observation for the frozen candidate; the per-cohort rule (no pass -> retain V3) remains respected.",
   "evidenceSynthesis": {
     "file": "scripts/research/v4-option3-v43-evidence-synthesis.json",
-    "sha256": "03c0c8b7f50d9a04d88e78f7b2e1d0639c98f4583bca3c28440814f894486845",
-    "positiveSamples": 7,
-    "totalSamples": 7,
+    "sha256": "93b8f0dd24f88fcd99628a642b1f3983449b46f8c2c09012d1f238b6c4ca5d09",
+    "positiveSamples": 8,
+    "totalSamples": 8,
     "naiveInverseVariance": {
-      "pooledDifference": 0.053,
-      "pooledSe": 0.0185,
-      "z": 2.87
-    }
+      "pooledDifference": 0.0474,
+      "pooledSe": 0.0171,
+      "z": 2.77
+    },
+    "updatedFor": "spy-2012q3 addition"
   },
   "shadowSnapshot": {
     "file": "scripts/research/v4-option3-v43-shadow-snapshot-2026-12-13.json",
@@ -37,5 +38,6 @@
     "Do not alter production V3 values, labels or recommendations.",
     "Do not change candidate thresholds, cohorts or denominators after this decision.",
     "Do not call this a gate pass: per-cohort pre-registered primaries still failed."
-  ]
+  ],
+  "updatedAt": "2026-12-18T13:33:58.620Z"
 }

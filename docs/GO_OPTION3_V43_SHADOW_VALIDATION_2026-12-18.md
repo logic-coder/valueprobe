@@ -32,3 +32,8 @@ The last three cohorts were pre-registered confirmations of V4.3; each passed ev
 3. No threshold, cohort, denominator or candidate changes after this point. Per-cohort failures remain failures and are not relabelled.
 
 Shadow observation is a low-risk way to keep collecting evidence while V3 stays the official baseline. It is **not** full replacement and does not close the goal.
+
+
+## Round 28 addendum — eighth sample
+
+SPY 2012-09-30 was pre-registered for the same V4.3 rule: 147 v3 estimates, 59 v3 signals, 42 candidate signals, 37 resolved, 17 overturned => .4595 vs V3 .4717 (53 resolved, 25 overturned); difference +.0122, bootstrap lower95 −.0629. economicMargin (.0122<.02) and missed-opportunity regression (.1538>.05) also failed. The sample is closed and retained V3. Synthesis is now 8/8 positive point differences but pooled naive z is 2.77; the for-cause shadow observation continues.

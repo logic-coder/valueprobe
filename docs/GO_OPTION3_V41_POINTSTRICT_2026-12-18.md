@@ -59,3 +59,8 @@ The same V4.3 candidate was pre-registered on the SPY 2015-03-31 cohort (189 v3 
 ## SPY 2016-03-31 V4.3 bothMargin10 replication (round 26)
 
 Third consecutive V4.3 replication after SPY 2013 and SPY 2015-03-31: 155 v3 estimates, 58 v3 signals, 39 candidate signals, 34 resolved, 20 overturned, rate .5882 vs V3 .6531 (49 resolved, 32 overturned); difference +.0648, bootstrap lower95 −.00446 (49 clusters). All safety gates passed; primary confidence still short of zero → retain V3. See `docs/GO_OPTION3_SPY_2016Q1_DECISION_2026-12-18.md`.
+
+
+## SPY 2012-09-30 V4.3 bothMargin10 replication (round 28)
+
+Eighth sample: 147 v3 estimates, 59 v3 signals, 42 candidate signals, 37 resolved, 17 overturned, rate .4595 vs V3 .4717 (53 resolved, 25 overturned); difference +.0122, bootstrap lower95 −.0629 (53 clusters). economicMargin and missed-opportunity regression also failed → retain V3. See `docs/GO_OPTION3_SPY_2012Q3_DECISION_2026-12-18.md`.
