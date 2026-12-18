@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "role": "v4-release-2015-anchored-coverage-preview",
+  "decisionAt": "2015-12-31",
+  "status": "diagnostic-unsealed-overlay",
+  "source": "public/research/v4-release-sample-outcome-score.json",
+  "comparability": {
+    "comparable": 81,
+    "scenario": 42,
+    "null": 66,
+    "non-comparable": 5
+  },
+  "counts": {
+    "anchoredSignals": 31,
+    "anchoredClassification": {
+      "insufficient-evidence": 23,
+      "overturned": 5,
+      "continuation-dependent": 1,
+      "supported": 2
+    },
+    "anchoredResolved": 8,
+    "anchoredUnresolvedShare": 0.7419,
+    "baselineSignals": 38,
+    "baselineClassification": {
+      "insufficient-evidence": 27,
+      "overturned": 8,
+      "continuation-dependent": 1,
+      "supported": 2
+    },
+    "anchoredPrimaryRate": 0.625,
+    "baselinePrimaryRate": 0.7272727272727273,
+    "economicMargin": 0.10227272727272729,
+    "pairedClusters": 8,
+    "pairedEstimate": 0
+  },
+  "notes": [
+    "Anchored definition: if symmetricBlend comparability is comparable use fairValue, otherwise use the v3 fairValue from the same frozen 2015 release score row set.",
+    "This is an overlay score on the already-unsealed 2015 release sample; it is not a new independent confirmation."
+  ]
+}
