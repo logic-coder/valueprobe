@@ -18,7 +18,8 @@ Status: development simulation only. MidCap outcomes were already observed; this
 - Paired bootstrap: 41 clusters, estimate +0.0627, lower95 0.0000, upper95 +0.15 → oneSidedConfidence on the boundary (pass).
 - comparisonCoverage shortfall 0 (candidate point estimates 100 vs baseline 100).
 - maximumMissedOpportunityRegression 0; minimumPaired 41; minimumResolvedSignals 15; maximumUnresolvedShare 0.
-- Pending: maximumRefusalRate denominator, stage3 subgroup (not recomputed for anchored candidate).
+- Stage3 subgroup under SEC SIC-division grouping: **PASS** — Manufacturing is the only powered subgroup (6 resolved signals), regression −0.0714; all 8 leave-one-out cells within −0.05. (Current-SEC SIC snapshot; sector taxonomy not preregistered.)
+- Pending: maximumRefusalRate formal denominator. Proxy refusal share = 28/128 = 0.2188 ≤0.25.
 
 ## Caveats
 

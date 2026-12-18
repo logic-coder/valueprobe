@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
 import { readFileSync, writeFileSync } from 'node:fs'
+import { evaluateStage3SubgroupGate } from './v4-stage3-subgroup.mjs'
 
 // Development simulation of the coverage-first candidate. MidCap outcomes were
 // already observed, so this is a development preview, not a fresh confirmation.
@@ -9,6 +10,7 @@ const registration = read('./v4-confirmatory-preregistration-2013-midcap-v4.json
 const entries = read('./v4-evidence/midcap-400-v4-entry-replay-2013.json')
 const preview = read('./v4-evidence/midcap-400-v4-outcome-preview-2013.json')
 const overlay = read('./v4-evidence/midcap-400-baseline-outcome-overlay-2013.json')
+const sectorMap = read('./v4-evidence/midcap-400-sector-map-2013.json')
 const decisionAt = registration.universe.decisionAt
 assert.equal(entries.decisionAt, decisionAt)
 assert.equal(preview.decisionAt, decisionAt)
@@ -63,6 +65,20 @@ samples.sort((a,b)=>a-b)
 const q = (p) => { const pos=(samples.length-1)*p; const lo=Math.floor(pos), hi=Math.ceil(pos); return samples[lo]+(samples[hi]-samples[lo])*(pos-lo) }
 const paired = { clusters: both.length, estimate: round4(stat(both)), lower95: round4(q(0.05)), upper95: round4(q(0.95)), replicates, validReplicates: samples.length }
 const comparison = { candidatePointEstimates: rows.filter((r) => r.comparisonEligible).length, baselineComparisons: entries.counts.v3Estimates, allowedShortfall: Math.max(5, Math.ceil(entries.counts.v3Estimates * 0.05)) }
+const sectorByTicker = new Map((sectorMap.entries ?? []).map((row) => [row.ticker, row.secDivision]))
+const sectors = [...new Set(rows.map((r) => sectorByTicker.get(r.ticker)).filter(Boolean))].sort()
+const subgroupRates = (source, sector) => {
+  const candidate = source.filter((r) => r.sector === sector && r.signal && r.classification !== 'insufficient-evidence')
+  const baseline = source.filter((r) => r.sector === sector && r.baselineSignal && r.classification !== 'insufficient-evidence')
+  const cRate = candidate.length ? candidate.filter((r) => r.classification === 'overturned').length / candidate.length : null
+  const bRate = baseline.length ? baseline.filter((r) => r.classification === 'overturned').length / baseline.length : null
+  return { candidateResolvedSignals: candidate.length, primaryRateRegression: cRate !== null && bRate !== null ? round4(cRate - bRate) : null }
+}
+const rateRows = rows.map((r) => ({ ...r, sector: sectorByTicker.get(r.ticker) ?? null, baselineSignal: baselineSignalByTicker.has(r.ticker) ? true : false }))
+const subgroup = sectors.map((sector) => ({ industry: sector, ...subgroupRates(rateRows, sector) }))
+const leaveOneSectorOut = sectors.map((sector) => ({ excludedSector: sector, ...subgroupRates(rateRows.filter((r) => r.sector !== sector), sector) }))
+const stage3 = evaluateStage3SubgroupGate({ subgroup, leaveOneSectorOut })
+const refusalProxy = round4((entries.rows.length - entries.counts.v4Outputs) / entries.rows.length)
 const report = {
   schemaVersion: 1,
   role: 'midcap-400-anchored-coverage-candidate-development-preview',
@@ -80,13 +96,17 @@ const report = {
     minimumPaired: { observed: paired.clusters, threshold: registration.gates.minimumPaired, passes: paired.clusters >= registration.gates.minimumPaired },
     oneSidedConfidence: { observed: paired.lower95, threshold: 0, passes: paired.estimate > 0 && paired.lower95 >= 0 },
     comparisonCoverageSizing: { observed: comparison.candidatePointEstimates - comparison.baselineComparisons, threshold: -comparison.allowedShortfall, passes: comparison.candidatePointEstimates >= comparison.baselineComparisons - comparison.allowedShortfall },
-    maximumRefusalRate: 'pending', maximumSubgroupOverturnRegression: 'pending', minimumSectorSignals: 'pending'
+    maximumRefusalRate: { observed: refusalProxy, threshold: registration.gates.maximumRefusalRate, passes: null, note: 'proxy denominator = 128 entryRows; formal denominator unregistered' },
+    maximumSubgroupOverturnRegression: { passed: stage3.passed, threshold: registration.gates.maximumSubgroupOverturnRegression, reason: stage3.reason },
+    minimumSectorSignals: { observed: stage3.poweredSubgroupCount, threshold: registration.gates.minimumSectorSignals, passes: null, note: 'stage3 addendum underpowered-neutral; see stage3' }
   },
   paired,
   comparison,
+  stage3,
+  refusalProxy,
   supported: supported.map((r) => ({ ticker: r.ticker, candidateSignal: r.signal, baselineSignal: v3Signal(entries.rows.find((e) => e.ticker === r.ticker)) })),
   candidateSignals: candidateSignals.map((r) => ({ ticker: r.ticker, marginPct: r.marginPct, useV4: r.useV4, classification: r.classification })),
-  notes: ['Threshold 5% is selected on MidCap outcomes and is not independent confirmation.', 'Baseline classification overlay uses v4-midcap-baseline-repair.mjs --check evidence; terminal-claim method applies.', 'Stage3 subgroup and formal refusal denominator are not evaluated in this preview.']
+  notes: ['Threshold 5% is selected on MidCap outcomes and is not independent confirmation.', 'Baseline classification overlay uses v4-midcap-baseline-repair.mjs --check evidence; terminal-claim method applies.', 'Stage3 subgroup is evaluated on the current-SEC SIC-division map; formal refusal denominator remains unregistered.']
 }
 const out = new URL('./v4-evidence/midcap-400-anchored-coverage-candidate-preview-2013.json', import.meta.url)
 const content = JSON.stringify(report, null, 2) + '\n'

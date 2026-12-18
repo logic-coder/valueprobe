@@ -75,9 +75,23 @@
       "threshold": -5,
       "passes": true
     },
-    "maximumRefusalRate": "pending",
-    "maximumSubgroupOverturnRegression": "pending",
-    "minimumSectorSignals": "pending"
+    "maximumRefusalRate": {
+      "observed": 0.2188,
+      "threshold": 0.25,
+      "passes": null,
+      "note": "proxy denominator = 128 entryRows; formal denominator unregistered"
+    },
+    "maximumSubgroupOverturnRegression": {
+      "passed": true,
+      "threshold": 0.05,
+      "reason": "powered-cells-within-maximum-regression"
+    },
+    "minimumSectorSignals": {
+      "observed": 1,
+      "threshold": 5,
+      "passes": null,
+      "note": "stage3 addendum underpowered-neutral; see stage3"
+    }
   },
   "paired": {
     "clusters": 41,
@@ -92,6 +106,132 @@
     "baselineComparisons": 100,
     "allowedShortfall": 5
   },
+  "stage3": {
+    "passed": true,
+    "reason": "powered-cells-within-maximum-regression",
+    "minimumSubgroupSize": 5,
+    "maximumRegression": 0.05,
+    "allUnderpowered": false,
+    "poweredSubgroupCount": 1,
+    "poweredLeaveOneSectorOutCount": 0,
+    "subgroup": [
+      {
+        "industry": "Construction",
+        "candidateResolvedSignals": 1,
+        "primaryRateRegression": 0,
+        "underpowered": true,
+        "regressionPassed": null
+      },
+      {
+        "industry": "Financials",
+        "candidateResolvedSignals": 1,
+        "primaryRateRegression": 0,
+        "underpowered": true,
+        "regressionPassed": null
+      },
+      {
+        "industry": "Manufacturing",
+        "candidateResolvedSignals": 6,
+        "primaryRateRegression": -0.0714,
+        "underpowered": false,
+        "regressionPassed": true
+      },
+      {
+        "industry": "Mining",
+        "candidateResolvedSignals": 1,
+        "primaryRateRegression": 0,
+        "underpowered": true,
+        "regressionPassed": null
+      },
+      {
+        "industry": "Retail",
+        "candidateResolvedSignals": 1,
+        "primaryRateRegression": 0,
+        "underpowered": true,
+        "regressionPassed": null
+      },
+      {
+        "industry": "Services",
+        "candidateResolvedSignals": 4,
+        "primaryRateRegression": 0,
+        "underpowered": true,
+        "regressionPassed": null
+      },
+      {
+        "industry": "Utilities",
+        "candidateResolvedSignals": 0,
+        "primaryRateRegression": null,
+        "underpowered": true,
+        "regressionPassed": null
+      },
+      {
+        "industry": "Wholesale",
+        "candidateResolvedSignals": 1,
+        "primaryRateRegression": -0.5,
+        "underpowered": true,
+        "regressionPassed": null
+      }
+    ],
+    "leaveOneSectorOut": [
+      {
+        "excludedSector": "Construction",
+        "candidateResolvedSignals": 0,
+        "primaryRateRegression": null,
+        "underpowered": true,
+        "regressionPassed": null
+      },
+      {
+        "excludedSector": "Financials",
+        "candidateResolvedSignals": 0,
+        "primaryRateRegression": null,
+        "underpowered": true,
+        "regressionPassed": null
+      },
+      {
+        "excludedSector": "Manufacturing",
+        "candidateResolvedSignals": 0,
+        "primaryRateRegression": null,
+        "underpowered": true,
+        "regressionPassed": null
+      },
+      {
+        "excludedSector": "Mining",
+        "candidateResolvedSignals": 0,
+        "primaryRateRegression": null,
+        "underpowered": true,
+        "regressionPassed": null
+      },
+      {
+        "excludedSector": "Retail",
+        "candidateResolvedSignals": 0,
+        "primaryRateRegression": null,
+        "underpowered": true,
+        "regressionPassed": null
+      },
+      {
+        "excludedSector": "Services",
+        "candidateResolvedSignals": 0,
+        "primaryRateRegression": null,
+        "underpowered": true,
+        "regressionPassed": null
+      },
+      {
+        "excludedSector": "Utilities",
+        "candidateResolvedSignals": 0,
+        "primaryRateRegression": null,
+        "underpowered": true,
+        "regressionPassed": null
+      },
+      {
+        "excludedSector": "Wholesale",
+        "candidateResolvedSignals": 0,
+        "primaryRateRegression": null,
+        "underpowered": true,
+        "regressionPassed": null
+      }
+    ]
+  },
+  "refusalProxy": 0.2188,
   "supported": [
     {
       "ticker": "CNL",
@@ -214,6 +354,6 @@
   "notes": [
     "Threshold 5% is selected on MidCap outcomes and is not independent confirmation.",
     "Baseline classification overlay uses v4-midcap-baseline-repair.mjs --check evidence; terminal-claim method applies.",
-    "Stage3 subgroup and formal refusal denominator are not evaluated in this preview."
+    "Stage3 subgroup is evaluated on the current-SEC SIC-division map; formal refusal denominator remains unregistered."
   ]
 }
