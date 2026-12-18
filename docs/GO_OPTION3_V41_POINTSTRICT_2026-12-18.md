@@ -24,3 +24,7 @@ Conclusion: V4.1 point-strict is a promising lead for 2015 MDY but not yet a set
 - Using V4 scenario values (v4.value even when not point-comparable) did not help: 10% yields 2014 18/16 resolved/.625 rate but lower95 -0.021; 2015 54/41/.341 but lower95 -0.013. Lower thresholds likewise remain negative on 2015.
 - Excluding signals whose v3/v4 warnings include STALE_DATA: with point-strict 5% and no stale, 2014 has only 6 signals (below minimumResolvedSignals=7); 2015 has 44 signals /33 resolved /11 O / rate .333 / unresolved .250. No dual-sample pass.
 - No simple threshold or warning filter yet clears all gates on both development samples. V4.1 remains unfrozen.
+
+## Round 7: single-warning exclusion scan
+
+Excluding any one of the 18 observed v3/v4 warning labels from the point-strict 5% candidate did not produce a rule that clears unresolvedShare, bootstrap lower95, and minimumResolvedSignals on both 2014 and 2015 MDY development samples. The warning-based filters tested are not a clear fix.
