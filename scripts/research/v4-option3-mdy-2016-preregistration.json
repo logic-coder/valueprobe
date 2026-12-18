@@ -21,7 +21,9 @@
     "decisionDateRule": "first US trading session after the N-30D filing date",
     "expectedSize": 400,
     "selectionRule": "Every common-stock line in the filing Schedule of Investments; no outcome-based screening; missing quotes/identities count in the entry universe.",
-    "priorUse": "No prior workspace use found for this accession before registration."
+    "priorUse": "No prior workspace use found for this accession before registration.",
+    "acceptedAt": "2017-01-18T13:43:47.000Z",
+    "sourceDocument": "https://www.sec.gov/Archives/edgar/data/936958/000110465917002751/a16-20601_1n30d.htm"
   },
   "primaryEstimand": {
     "definition": "baselinePrimaryRate(V3) - candidatePrimaryRate(V4.1 point-strict) among signal-bearing outcome-resolved issuers (union of V3 and V4.1 signals)",
@@ -46,5 +48,11 @@
   },
   "decisionRule": "If primaryEstimand passes and all safety gates pass → shadow. Otherwise retain V3. One shot; no outcome supplementation after reading.",
   "outcomeReadBeforeRegistration": false,
-  "scored": false
+  "scored": false,
+  "holdingsFile": {
+    "file": "scripts/research/v4-evidence/midcap-400-holdings-2016-09-30.json",
+    "sha256": "9c4ce46afda9d9280a57835fe9191a9e4230893a24f7a0eb25cabc4cfd1e59f9",
+    "count": 400,
+    "totalCommonStockUSD": 17158987894
+  }
 }
