@@ -59,8 +59,19 @@
       "passes": false,
       "denominator": "quoteMatchedRows=225 (analog of the 2013 quote-ready proxy)"
     },
-    "maximumSubgroupOverturnRegression": null,
-    "minimumSectorSignals": null
+    "maximumSubgroupOverturnRegression": {
+      "observed": -0.0692,
+      "threshold": 0.05,
+      "passes": true,
+      "poweredSubgroupCount": 2,
+      "poweredLeaveOneSectorOutCount": 8
+    },
+    "minimumSectorSignals": {
+      "passes": true,
+      "observed": 5,
+      "threshold": 5,
+      "note": "powered SEC SIC-division subgroups; underpowered sectors treated as neutral"
+    }
   },
   "paired": {
     "clusters": 83,

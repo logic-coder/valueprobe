@@ -199,7 +199,7 @@
     },
     "partialGateAudit": {
       "file": "scripts/research/v4-evidence/midcap-400-2014-anchored-gate-audit-partial.json",
-      "sha256": "68c81af744239d856609eace42835f50aac319e68dea6924fcfab290540f8d8f",
+      "sha256": "83965bd50b462624baf711603fd6b127d5caab437550868f8819b8ae4af3ed5d",
       "checks": {
         "minimumResolvedSignals": {
           "observed": 25,
@@ -236,8 +236,19 @@
           "passes": false,
           "denominator": "quoteMatchedRows=225 (analog of the 2013 quote-ready proxy)"
         },
-        "maximumSubgroupOverturnRegression": null,
-        "minimumSectorSignals": null
+        "maximumSubgroupOverturnRegression": {
+          "observed": -0.0692,
+          "threshold": 0.05,
+          "passes": true,
+          "poweredSubgroupCount": 2,
+          "poweredLeaveOneSectorOutCount": 8
+        },
+        "minimumSectorSignals": {
+          "passes": true,
+          "observed": 5,
+          "threshold": 5,
+          "note": "powered SEC SIC-division subgroups; underpowered sectors treated as neutral"
+        }
       },
       "paired": {
         "clusters": 83,
@@ -261,6 +272,22 @@
       "economicMargin": 0.08088235294117652,
       "lower95": -0.04445436507936503,
       "refusalRate": 0.1613
+    },
+    "stage3SubgroupPrecheck": {
+      "file": "scripts/research/v4-evidence/midcap-400-2014-stage3-precheck.json",
+      "sha256": "484d7edb65b764740c6f4efb605c9e3920f75bc08bf199cf62f51a4ff3a6b16d",
+      "passed": true,
+      "poweredSubgroupCount": 2,
+      "poweredLeaveOneSectorOutCount": 8,
+      "unmapped": 0
+    },
+    "sectorMap2014Extension": {
+      "file": "scripts/research/v4-evidence/midcap-400-sector-map-2014-extension.json",
+      "sha256": "a988d9fe0805a9132315c10d98309b0cddde0691f3156a098bc9f20f4b73d90f",
+      "counts": {
+        "missingBefore": 39,
+        "added": 39
+      }
     }
   }
 }
