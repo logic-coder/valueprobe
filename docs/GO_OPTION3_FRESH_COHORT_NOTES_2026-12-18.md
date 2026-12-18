@@ -16,3 +16,9 @@ No untouched, adequately powered cohort is currently present in the repository. 
 
 The 2015 diagnostic remains an encouraging but conditional result; the readiness script's ready:true is a claim-ledger result, not an independent sealed GO.
 
+
+## Round 13 follow-up
+
+- The 2018 DIA holdout has 30 issuers and five v3 forecasts per issuer (decision dates across 2017-2018); it contains no production V4 candidate values. Rebuilding symmetricBlend values would be required, and the panel was already used for the prior V4 research holdout, so it is not an untouched confirmation cohort.
+- The 2016 diagnostic effectiveness sample (36 issuers) gave only 5 anchored signals after fallback; `minimumResolvedSignals=7` cannot pass.
+- No new untouched adequate cohort is present; the goal remains active pending a new roster/decision date and outcome collection.
