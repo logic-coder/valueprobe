@@ -50,7 +50,7 @@
   },
   "decisionRule": "If primaryEstimand passes and all safety gates pass, move anchoredCoverageV4 to shadow. Otherwise retain V3. A failure ends this cohort; no outgoing evidence replenishment or denominator changes.",
   "outcomeReadBeforeRegistration": false,
-  "scored": false,
+  "scored": true,
   "holdingsFile": {
     "file": "scripts/research/v4-evidence/midcap-400-holdings-2015-09-30.json",
     "sha256": "a47377ca21ccd466548e55f89fc0c304e79fdd552afe630ef61b482b5010b239",
@@ -107,5 +107,14 @@
     "errors": 0,
     "filingStart": "2016-01-25",
     "filingEnd": "2026-12-31"
+  },
+  "decision": "retain-v3",
+  "decisionFile": {
+    "file": "scripts/research/v4-option3-mdy-2015-decision.json",
+    "sha256": "ed2a1c6ef25991c85a23fa43b1c363e4a853a6b6eee49b4c148fdc649b36da4b"
+  },
+  "outcomeClassificationFile": {
+    "file": "scripts/research/v4-evidence/midcap-400-v4-outcome-preview-2015.json",
+    "sha256": "8680ce204292b1094b754757c8588f05a25e17abc59210e447e237f8ffbde864"
   }
 }

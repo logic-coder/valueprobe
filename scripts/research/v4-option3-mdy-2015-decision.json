@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "role": "anchoredCoverageV4-one-shot-deployment-decision",
+  "at": "2026-12-18T08:23:14.834Z",
+  "registrationId": "mdy-2015-09-30-anchored-coverage-2016-01-25-v1",
+  "decision": "retain-v3",
+  "shadow": false,
+  "reason": "pre-registered primary estimand failed; unresolvedShare and economicMargin safety gates also failed",
+  "primaryEstimand": {
+    "estimate": 0.018494897959183687,
+    "lower95": -0.045592705167173286,
+    "upper95": 0.0831265508684863,
+    "clusters": 66,
+    "replicates": 2000,
+    "passes": false
+  },
+  "sample": {
+    "entryRoster": 400,
+    "quoteMatched": 235,
+    "v3Estimates": 196,
+    "v3PositiveSignals": 99,
+    "anchoredSignals": 75,
+    "anchoredClassification": {
+      "supported": 11,
+      "overturned": 19,
+      "continuation-dependent": 19,
+      "insufficient-evidence": 26
+    },
+    "anchoredResolved": 49,
+    "anchoredUnresolvedShare": 0.3466666666666667,
+    "v3Resolved": 64,
+    "v3Classification": {
+      "supported": 13,
+      "overturned": 26,
+      "continuation-dependent": 25,
+      "insufficient-evidence": 35
+    },
+    "v3PrimaryRate": 0.40625,
+    "anchoredPrimaryRate": 0.3877551020408163,
+    "v3Plus5Signals": 93,
+    "v3Plus5Resolved": 60,
+    "v3Plus5PrimaryRate": 0.4166666666666667
+  },
+  "safetyGates": {
+    "minimumResolvedSignals": {
+      "observed": 49,
+      "threshold": 7,
+      "passes": true
+    },
+    "maximumUnresolvedShare": {
+      "observed": 0.3466666666666667,
+      "threshold": 0.25,
+      "passes": false
+    },
+    "economicMargin": {
+      "observed": 0.018494897959183687,
+      "threshold": 0.02,
+      "passes": false
+    },
+    "minimumPaired": {
+      "observed": 66,
+      "threshold": 20,
+      "passes": true
+    },
+    "maximumRefusalRate": {
+      "observed": 0.51,
+      "threshold": 0.25,
+      "passes": false,
+      "denominator": "registered 400 entry roster rows: (400-196)/400; quote-matched-denominator sensitivity: (235-196)/235=.166"
+    },
+    "comparisonCoverageSizing": {
+      "observed": 0,
+      "passes": true,
+      "note": "196 v3 estimates and 196 anchored candidates after v3 fallback"
+    }
+  },
+  "nextAction": "Keep production V3; do not add outcome evidence or change denominators; no shadow promotion.",
+  "notes": [
+    "Primary estimator: baselinePrimaryRate(V3) - anchoredPrimaryRate among signal-bearing outcome-resolved issuers (union of V3 and anchored signals), issuer-cluster bootstrap, seed 7795529, 2000 replicates.",
+    "Outcome facts through 2026 were read only after the entry panel was frozen.",
+    "This is a one-shot decision; no further rescue on this cohort."
+  ]
+}
