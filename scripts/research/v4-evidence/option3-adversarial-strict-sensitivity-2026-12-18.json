@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "role": "option3-adversarial-strict-sensitivity",
+  "decisionAt": "2015-03-03",
+  "status": "post-review-sensitivity-values-not-a-new-gate",
+  "values": {
+    "pricedEstimates": 63,
+    "v3StatusOk": 74,
+    "entryRows": 93,
+    "anchoredSignals": 20,
+    "anchoredResolved": 16,
+    "allResolvedPairs": 31,
+    "signalBearingResolvedPairs": 18,
+    "minimumPairedThreshold": 20,
+    "refusalPriced": 0.3225806451612903,
+    "refusalV3Ok": 0.20430107526881722,
+    "economicMargin": 0.020833,
+    "lower95AllResolvedPairs": 0,
+    "signalBearingBootstrapEstimate": 0.020833,
+    "signalBearingBootstrapLower95": 0,
+    "anchoredVsV3Only5PctMargin2015": 0.0699,
+    "anchoredVsV3Only5PctMargin2014": 0.0801,
+    "pooledAllResolvedPairs": 145,
+    "pooledBaselineRate": 0.7692307692307693,
+    "pooledAnchoredRate": 0.6976744186046512,
+    "pooledDifference": 0.0716,
+    "pooledBootstrapCI": [
+      0.0059,
+      0.1398
+    ]
+  },
+  "strictReadings": [
+    {
+      "name": "priced scored set refusal",
+      "observed": 0.3225806451612903,
+      "threshold": 0.25,
+      "passes": false
+    },
+    {
+      "name": "signal-bearing paired cluster count",
+      "observed": 18,
+      "threshold": 20,
+      "passes": false
+    },
+    {
+      "name": "2014 quote-ready subset confidence lower95",
+      "observed": -0.04445,
+      "threshold": 0,
+      "passes": false
+    },
+    {
+      "name": "TSS reverted to unresolved economicMargin",
+      "observed": 0.01569,
+      "threshold": 0.02,
+      "passes": false
+    }
+  ],
+  "surviving": [
+    "2014 arithmetic and all-resolved bootstrap (114 clusters, lower95 .006409)",
+    "2015 arithmetic at all-resolved pairing and v3-ok refusal convention",
+    "zero 2015-to-2014/2013 entry CIK overlap"
+  ],
+  "source": "docs/GO_OPTION3_ADVERSARIAL_REVIEW_2026-12-18.md"
+}
