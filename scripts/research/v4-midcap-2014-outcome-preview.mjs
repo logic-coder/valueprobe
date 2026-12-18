@@ -9,7 +9,7 @@ const fb=new Map(f.issuers.map(x=>[Number(x.cik),x])); const pb=new Map(pre.issu
 const es=cik=>{const a=pb.get(cik)?.facts?.dei?.EntityCommonStockSharesOutstanding?.units?.shares||[]; a.sort((x,y)=>y.end.localeCompare(x.end)||y.filed.localeCompare(x.filed)); return a.find(x=>x.filed<'2014-01-30'&&x.end<'2014-01-30')?.val??null}
 const OCF_TAGS=['NetCashProvidedByUsedInOperatingActivities','NetCashProvidedByUsedInOperatingActivitiesContinuingOperations']
 const CAPEX_TAGS=['PaymentsToAcquirePropertyPlantAndEquipment','PaymentsToAcquireProductiveAssets','PaymentsToAcquireOtherPropertyPlantAndEquipment','PaymentsToAcquireOtherProductiveAssets']
-const best=(iss,tags)=>{const by={}; for(const tag of tags){for(const r of (iss.facts['us-gaap']?.[tag]?.units?.USD||[]).filter(r=>r.form==='10-K'&&r.start&&r.end>'2014-01-30'&&r.filed>='2014-01-30').sort((a,b)=>a.filed.localeCompare(b.filed))){const y=r.end.slice(0,4); if(!(y in by))by[y]=r}} return by}
+const best=(iss,tags)=>{const by={}; for(const tag of tags){for(const r of (iss.facts['us-gaap']?.[tag]?.units?.USD||[]).filter(r=>r.form==='10-K'&&r.start&&r.end>'2014-01-30'&&r.filed>='2014-01-30').sort((a,b)=>a.filed.localeCompare(b.filed))){const y=r.end; if(!(y in by))by[y]=r}} return by}
 const repairA=JSON.parse(fs.readFileSync('scripts/research/v4-evidence/midcap-400-outcome-repairs-2013.json','utf8')).repairs||[]
 const repairB=JSON.parse(fs.readFileSync('scripts/research/v4-evidence/midcap-400-baseline-claim-paths-2013.json','utf8')).repairs||[]
 const repairByTicker=new Map(); for(const x of [...repairA,...repairB]){ if(x.ticker&&x.ocfUSD!=null&&x.capexUSD!=null){ const arr=repairByTicker.get(x.ticker)||[]; arr.push(x); repairByTicker.set(x.ticker,arr) } }

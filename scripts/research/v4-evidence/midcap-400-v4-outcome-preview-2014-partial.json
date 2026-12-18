@@ -4,16 +4,16 @@
   "decisionAt": "2014-01-30",
   "status": "partial-after-2014-outcome-facts-not-sealed",
   "estimated": 117,
-  "resolved": 68,
-  "unresolved": 49,
+  "resolved": 73,
+  "unresolved": 44,
   "classification": {
-    "overturned": 42,
+    "overturned": 47,
     "supported": 3,
     "continuation-dependent": 23
   },
   "unresolvedReasons": {
-    "V4_RESEARCH_INPUT_MISSING": 43,
-    "V4_RESEARCH_NON_CONSECUTIVE_HISTORY": 2,
+    "V4_RESEARCH_INPUT_MISSING": 37,
+    "V4_RESEARCH_NON_CONSECUTIVE_HISTORY": 3,
     "no-facts-or-shares": 4
   },
   "rows": [
@@ -36,11 +36,9 @@
     {
       "ticker": "AAP",
       "cik": 1158449,
-      "classification": "insufficient-evidence",
-      "outcomeYears": 8,
-      "reasons": [
-        "V4_RESEARCH_INPUT_MISSING"
-      ]
+      "classification": "overturned",
+      "outcomeYears": 10,
+      "reasons": []
     },
     {
       "ticker": "ACM",
@@ -164,11 +162,9 @@
     {
       "ticker": "CRI",
       "cik": 1060822,
-      "classification": "insufficient-evidence",
-      "outcomeYears": 8,
-      "reasons": [
-        "V4_RESEARCH_INPUT_MISSING"
-      ]
+      "classification": "overturned",
+      "outcomeYears": 10,
+      "reasons": []
     },
     {
       "ticker": "CATY",
@@ -320,9 +316,11 @@
     {
       "ticker": "UFS",
       "cik": 1381531,
-      "classification": "overturned",
-      "outcomeYears": 10,
-      "reasons": []
+      "classification": "insufficient-evidence",
+      "outcomeYears": 12,
+      "reasons": [
+        "V4_RESEARCH_NON_CONSECUTIVE_HISTORY"
+      ]
     },
     {
       "ticker": "DCI",
@@ -414,11 +412,9 @@
     {
       "ticker": "FLO",
       "cik": 1128928,
-      "classification": "insufficient-evidence",
-      "outcomeYears": 8,
-      "reasons": [
-        "V4_RESEARCH_INPUT_MISSING"
-      ]
+      "classification": "overturned",
+      "outcomeYears": 10,
+      "reasons": []
     },
     {
       "ticker": "FL",
@@ -650,11 +646,9 @@
     {
       "ticker": "OSK",
       "cik": 775158,
-      "classification": "insufficient-evidence",
+      "classification": "overturned",
       "outcomeYears": 10,
-      "reasons": [
-        "V4_RESEARCH_NON_CONSECUTIVE_HISTORY"
-      ]
+      "reasons": []
     },
     {
       "ticker": "PKG",
@@ -818,11 +812,9 @@
     {
       "ticker": "TRMB",
       "cik": 864749,
-      "classification": "insufficient-evidence",
-      "outcomeYears": 8,
-      "reasons": [
-        "V4_RESEARCH_INPUT_MISSING"
-      ]
+      "classification": "overturned",
+      "outcomeYears": 10,
+      "reasons": []
     },
     {
       "ticker": "TRN",
@@ -842,9 +834,9 @@
       "ticker": "TUP",
       "cik": 1008654,
       "classification": "insufficient-evidence",
-      "outcomeYears": 9,
+      "outcomeYears": 15,
       "reasons": [
-        "V4_RESEARCH_INPUT_MISSING"
+        "V4_RESEARCH_NON_CONSECUTIVE_HISTORY"
       ]
     },
     {
@@ -859,11 +851,9 @@
     {
       "ticker": "UNT",
       "cik": 798949,
-      "classification": "insufficient-evidence",
-      "outcomeYears": 9,
-      "reasons": [
-        "V4_RESEARCH_INPUT_MISSING"
-      ]
+      "classification": "overturned",
+      "outcomeYears": 10,
+      "reasons": []
     },
     {
       "ticker": "UVV",
