@@ -37,3 +37,8 @@ Shadow observation is a low-risk way to keep collecting evidence while V3 stays 
 ## Round 28 addendum — eighth sample
 
 SPY 2012-09-30 was pre-registered for the same V4.3 rule: 147 v3 estimates, 59 v3 signals, 42 candidate signals, 37 resolved, 17 overturned => .4595 vs V3 .4717 (53 resolved, 25 overturned); difference +.0122, bootstrap lower95 −.0629. economicMargin (.0122<.02) and missed-opportunity regression (.1538>.05) also failed. The sample is closed and retained V3. Synthesis is now 8/8 positive point differences but pooled naive z is 2.77; the for-cause shadow observation continues.
+
+
+## Round 29 addendum — first formal gate pass (SPY 2013-03-31)
+
+The SPY 2013-03-31 pre-registered cohort gave V4.3 a primary difference of +0.0855 with bootstrap lower95 +0.0060 (46 clusters; 30 resolved candidate signals, 17 overturned, .5667 vs V3 .6522, 46 resolved, 30 overturned). All nine safety gates passed. Per the registered rule the decision is **shadow**. Shadow validation is now formally active; production stays V3 until shadow and independent review succeed.

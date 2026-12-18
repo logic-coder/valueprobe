@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "role": "anchoredCoverageV4.3-v43-bothMargin10-development-synthesis",
-  "generatedAt": "2026-12-18T13:33:39.983Z",
+  "generatedAt": "2026-12-18T13:58:06.812Z",
   "candidateId": "anchoredCoverageV4.3-bothMargin10",
   "samples": [
     {
@@ -123,14 +123,29 @@
       "lower95": -0.0629,
       "upper95": 0.0891,
       "bootstrapSd": 0.0464
+    },
+    {
+      "sample": "spy-2013q1",
+      "clusters": 46,
+      "candidateSignals": 32,
+      "candidateResolved": 30,
+      "candidateOverturned": 17,
+      "candidateRate": 0.5667,
+      "baselineResolved": 46,
+      "baselineOverturned": 30,
+      "baselineRate": 0.6522,
+      "difference": 0.0855,
+      "lower95": 0.006,
+      "upper95": 0.1721,
+      "bootstrapSd": 0.0511
     }
   ],
-  "positiveSamples": 8,
-  "totalSamples": 8,
+  "positiveSamples": 9,
+  "totalSamples": 9,
   "naiveInverseVariance": {
-    "pooledDifference": 0.0474,
-    "pooledSe": 0.0171,
-    "z": 2.77
+    "pooledDifference": 0.0513,
+    "pooledSe": 0.0163,
+    "z": 3.15
   },
   "notes": [
     "Post hoc synthesis of seven development/replication cohorts; not a substitute for any pre-registered one-shot primary gate.",

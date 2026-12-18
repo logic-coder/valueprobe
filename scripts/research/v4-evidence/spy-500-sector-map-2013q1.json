@@ -1,0 +1,2841 @@
+{
+  "schemaVersion": 1,
+  "role": "spy-500-2013q1-entry-issuer-sec-sic-sector-map",
+  "status": "current-sec-submissions-sic-snapshot-not-point-in-time",
+  "decisionAt": "2013-05-31",
+  "generatedAt": "2026-12-18T13:57:05.533Z",
+  "source": {
+    "endpointTemplate": "https://data.sec.gov/submissions/CIK##########.json",
+    "requestHeaders": {
+      "User-Agent": "ValueProbeResearch research@example.com",
+      "Accept": "application/json"
+    },
+    "method": "One JSON GET per entry quote-matched CIK, 160 ms pacing, retries on transient HTTP failure. Current registrant snapshot fetched 2026-12-18, not the 2015 filing-time snapshot. sic and sicDescription copied verbatim; secDivision and sicMajorGroup derived."
+  },
+  "input": {
+    "entryReplay": "scripts/research/v4-evidence/spy-500-v4-entry-replay-2013q1.json",
+    "entryRows": 229,
+    "estimateCiks": 149
+  },
+  "sectorDefinition": {
+    "primary": "SEC SIC division from SIC numeric bands, reusing sectorFor(sic) thresholds in scripts/research/v4-release-outcome-panel.mjs: <1000 Agriculture, <1500 Mining, <1800 Construction, <4000 Manufacturing, <4900 Utilities, <5200 Wholesale, <6000 Retail, <6800 Financials, <9000 Services, else Public administration.",
+    "sensitivities": [
+      "SIC 2-digit major group (sicMajorGroup)",
+      "4-digit SIC (sic)"
+    ]
+  },
+  "counts": {
+    "requested": 149,
+    "mapped": 149,
+    "missingSic": 0,
+    "secDivisionCounts": {
+      "Manufacturing": 72,
+      "Financials": 18,
+      "Retail": 11,
+      "Services": 18,
+      "Mining": 6,
+      "Utilities": 8,
+      "Wholesale": 14,
+      "Construction": 2
+    }
+  },
+  "entries": [
+    {
+      "cik": 1800,
+      "ticker": "ABT",
+      "secName": "ABBOTT LABORATORIES",
+      "sic": 2834,
+      "sicDescription": "Pharmaceutical Preparations",
+      "sicMajorGroup": "28",
+      "secDivision": "Manufacturing",
+      "tickers": [
+        "ABT"
+      ],
+      "exchanges": [
+        "NYSE"
+      ],
+      "fetchedAt": "2026-12-18T13:54:39.470Z",
+      "responseSha256": "a64d71ba86229ec0361eb2751bb483d9a7114d12f3c3a66bd2ef9cb3a49c8cb5",
+      "sourceUrl": "https://data.sec.gov/submissions/CIK0000001800.json"
+    },
+    {
+      "cik": 2488,
+      "ticker": "AMD",
+      "secName": "ADVANCED MICRO DEVICES INC",
+      "sic": 3674,
+      "sicDescription": "Semiconductors & Related Devices",
+      "sicMajorGroup": "36",
+      "secDivision": "Manufacturing",
+      "tickers": [
+        "AMD"
+      ],
+      "exchanges": [
+        "Nasdaq"
+      ],
+      "fetchedAt": "2026-12-18T13:54:43.943Z",
+      "responseSha256": "52cdbe2a661456d66d72c69bee5104e7ca19bf1317044cf8924f715686827874",
+      "sourceUrl": "https://data.sec.gov/submissions/CIK0000002488.json"
+    },
+    {
+      "cik": 2969,
+      "ticker": "APD",
+      "secName": "Air Products & Chemicals, Inc.",
+      "sic": 2810,
+      "sicDescription": "Industrial Inorganic Chemicals",
+      "sicMajorGroup": "28",
+      "secDivision": "Manufacturing",
+      "tickers": [
+        "APD"
+      ],
+      "exchanges": [
+        "NYSE"
+      ],
+      "fetchedAt": "2026-12-18T13:54:44.914Z",
+      "responseSha256": "cd9f2b384c0c1e9b862b04da6c2524ef0d6cb6781bcad88a9862411c516d64ca",
+      "sourceUrl": "https://data.sec.gov/submissions/CIK0000002969.json"
+    },
+    {
+      "cik": 8818,
+      "ticker": "AVY",
+      "secName": "Avery Dennison Corp",
+      "sic": 2670,
+      "sicDescription": "Converted Paper & Paperboard Prods (No Contaners/Boxes)",
+      "sicMajorGroup": "26",
+      "secDivision": "Manufacturing",
+      "tickers": [
+        "AVY"
+      ],
+      "exchanges": [
+        "NYSE"
+      ],
+      "fetchedAt": "2026-12-18T13:54:45.637Z",
+      "responseSha256": "06a097fa2c0c01efb8d11dec6cf5f7bd3d05345a078b500cfd894ca362b1c2a5",
+      "sourceUrl": "https://data.sec.gov/submissions/CIK0000008818.json"
+    },
+    {
+      "cik": 10456,
+      "ticker": "BAX",
+      "secName": "BAXTER INTERNATIONAL INC",
+      "sic": 3841,
+      "sicDescription": "Surgical & Medical Instruments & Apparatus",
+      "sicMajorGroup": "38",
+      "secDivision": "Manufacturing",
+      "tickers": [
+        "BAX"
+      ],
+      "exchanges": [
+        "NYSE"
+      ],
+      "fetchedAt": "2026-12-18T13:54:48.103Z",
+      "responseSha256": "b5235dec5a6ab2ec858871aaccb265771992da47ae522965046dbc47efb2bbdc",
+      "sourceUrl": "https://data.sec.gov/submissions/CIK0000010456.json"
+    },
+    {
+      "cik": 10795,
+      "ticker": "BDX",
+      "secName": "BECTON DICKINSON & CO",
+      "sic": 3841,
+      "sicDescription": "Surgical & Medical Instruments & Apparatus",
+      "sicMajorGroup": "38",
+      "secDivision": "Manufacturing",
+      "tickers": [
+        "BDX"
+      ],
+      "exchanges": [
+        "NYSE"
+      ],
+      "fetchedAt": "2026-12-18T13:54:49.097Z",
+      "responseSha256": "251fb85392a4e7707a3f27e6f71453e9a0c3fcf82421491662fcc00b5cec40bf",
+      "sourceUrl": "https://data.sec.gov/submissions/CIK0000010795.json"
+    },
+    {
+      "cik": 12927,
+      "ticker": "BA",
+      "secName": "BOEING CO",
+      "sic": 3721,
+      "sicDescription": "Aircraft",
+      "sicMajorGroup": "37",
+      "secDivision": "Manufacturing",
+      "tickers": [
+        "BA",
+        "BA-PA"
+      ],
+      "exchanges": [
+        "NYSE",
+        "NYSE"
+      ],
+      "fetchedAt": "2026-12-18T13:54:49.775Z",
+      "responseSha256": "d3c54284c160feb795d5f6d5c39061a5f623f0ea3c0b546f7064f041f561f37f",
+      "sourceUrl": "https://data.sec.gov/submissions/CIK0000012927.json"
+    },
+    {
+      "cik": 14272,
+      "ticker": "BMY",
+      "secName": "BRISTOL MYERS SQUIBB CO",
+      "sic": 2834,
+      "sicDescription": "Pharmaceutical Preparations",
+      "sicMajorGroup": "28",
+      "secDivision": "Manufacturing",
+      "tickers": [
+        "BMY",
+        "CELG-RI"
+      ],
+      "exchanges": [
+        "NYSE",
+        "NYSE"
+      ],
+      "fetchedAt": "2026-12-18T13:54:50.701Z",
+      "responseSha256": "c61d1b999012cc958eb29c9b531e4fa1424269459f87cf1d5fcef221fe108787",
+      "sourceUrl": "https://data.sec.gov/submissions/CIK0000014272.json"
+    },
+    {
+      "cik": 16918,
+      "ticker": "STZ",
+      "secName": "CONSTELLATION BRANDS, INC.",
+      "sic": 2080,
+      "sicDescription": "Beverages",
+      "sicMajorGroup": "20",
+      "secDivision": "Manufacturing",
+      "tickers": [
+        "STZ"
+      ],
+      "exchanges": [
+        "NYSE"
+      ],
+      "fetchedAt": "2026-12-18T13:54:51.416Z",
+      "responseSha256": "be710d7a343c5aef83204cc629face5e039c833ee0a2974052af30d31ff4df25",
+      "sourceUrl": "https://data.sec.gov/submissions/CIK0000016918.json"
+    },
+    {
+      "cik": 18230,
+      "ticker": "CAT",
+      "secName": "CATERPILLAR INC",
+      "sic": 3531,
+      "sicDescription": "Construction Machinery & Equip",
+      "sicMajorGroup": "35",
+      "secDivision": "Manufacturing",
+      "tickers": [
+        "CAT"
+      ],
+      "exchanges": [
+        "NYSE"
+      ],
+      "fetchedAt": "2026-12-18T13:54:52.317Z",
+      "responseSha256": "2608478608d861ee84282c7cb0e106d0ee6d00232738f49f70e2021d68c6a5d6",
+      "sourceUrl": "https://data.sec.gov/submissions/CIK0000018230.json"
+    },
+    {
+      "cik": 20286,
+      "ticker": "CINF",
+      "secName": "CINCINNATI FINANCIAL CORP",
+      "sic": 6331,
+      "sicDescription": "Fire, Marine & Casualty Insurance",
+      "sicMajorGroup": "63",
+      "secDivision": "Financials",
+      "tickers": [
+        "CINF"
+      ],
+      "exchanges": [
+        "Nasdaq"
+      ],
+      "fetchedAt": "2026-12-18T13:54:52.798Z",
+      "responseSha256": "060d69b85cb34d0f35d76c19a22ffdb6de320868e9b728ef400688f0369861ee",
+      "sourceUrl": "https://data.sec.gov/submissions/CIK0000020286.json"
+    },
+    {
+      "cik": 21344,
+      "ticker": "KO",
+      "secName": "COCA COLA CO",
+      "sic": 2080,
+      "sicDescription": "Beverages",
+      "sicMajorGroup": "20",
+      "secDivision": "Manufacturing",
+      "tickers": [
+        "KO"
+      ],
+      "exchanges": [
+        "NYSE"
+      ],
+      "fetchedAt": "2026-12-18T13:54:54.162Z",
+      "responseSha256": "bbbc3859ab5f89d1238b05b9ada1dedd47ead60afc48fa1b5b4e19a762b787ab",
+      "sourceUrl": "https://data.sec.gov/submissions/CIK0000021344.json"
+    },
+    {
+      "cik": 21665,
+      "ticker": "CL",
+      "secName": "COLGATE PALMOLIVE CO",
+      "sic": 2844,
+      "sicDescription": "Perfumes, Cosmetics & Other Toilet Preparations",
+      "sicMajorGroup": "28",
+      "secDivision": "Manufacturing",
+      "tickers": [
+        "CL"
+      ],
+      "exchanges": [
+        "NYSE"
+      ],
+      "fetchedAt": "2026-12-18T13:54:54.859Z",
+      "responseSha256": "21057cb4d5df514cb3e60abac799a10b5acd51f1a8a6ecf437f4e3f5ef7d0feb",
+      "sourceUrl": "https://data.sec.gov/submissions/CIK0000021665.json"
+    },
+    {
+      "cik": 26172,
+      "ticker": "CMI",
+      "secName": "CUMMINS INC",
+      "sic": 3510,
+      "sicDescription": "Engines & Turbines",
+      "sicMajorGroup": "35",
+      "secDivision": "Manufacturing",
+      "tickers": [
+        "CMI"
+      ],
+      "exchanges": [
+        "NYSE"
+      ],
+      "fetchedAt": "2026-12-18T13:54:55.568Z",
+      "responseSha256": "9605651db4dc8f3b0b6807543e1f4c07faa2a26734798ac5a33f8c8d6f7c850e",
+      "sourceUrl": "https://data.sec.gov/submissions/CIK0000026172.json"
+    },
+    {
+      "cik": 29534,
+      "ticker": "DG",
+      "secName": "DOLLAR GENERAL CORP",
+      "sic": 5331,
+      "sicDescription": "Retail-Variety Stores",
+      "sicMajorGroup": "53",
+      "secDivision": "Retail",
+      "tickers": [
+        "DG"
+      ],
+      "exchanges": [
+        "NYSE"
+      ],
+      "fetchedAt": "2026-12-18T13:54:56.278Z",
+      "responseSha256": "76826c094ef60e8bdb7705cd9e911ff261684630a9be12852b44a694508fa29a",
+      "sourceUrl": "https://data.sec.gov/submissions/CIK0000029534.json"
+    },
+    {
+      "cik": 29905,
+      "ticker": "DOV",
+      "secName": "DOVER Corp",
+      "sic": 3530,
+      "sicDescription": "Construction, Mining & Materials Handling Machinery & Equip",
+      "sicMajorGroup": "35",
+      "secDivision": "Manufacturing",
+      "tickers": [
+        "DOV"
+      ],
+      "exchanges": [
+        "NYSE"
+      ],
+      "fetchedAt": "2026-12-18T13:54:57.162Z",
+      "responseSha256": "277f9b214d2b0bea882961b44c984f9ed277a508f4c5b3a4c0a0b4f533c7cd49",
+      "sourceUrl": "https://data.sec.gov/submissions/CIK0000029905.json"
+    },
+    {
+      "cik": 29989,
+      "ticker": "OMC",
+      "secName": "OMNICOM GROUP INC.",
+      "sic": 7311,
+      "sicDescription": "Services-Advertising Agencies",
+      "sicMajorGroup": "73",
+      "secDivision": "Services",
+      "tickers": [
+        "OMC"
+      ],
+      "exchanges": [
+        "NYSE"
+      ],
+      "fetchedAt": "2026-12-18T13:54:57.949Z",
+      "responseSha256": "d9ea4afa1880f129600b338820307f45626b545b04a62ee662666146dfc07389",
+      "sourceUrl": "https://data.sec.gov/submissions/CIK0000029989.json"
+    },
+    {
+      "cik": 31462,
+      "ticker": "ECL",
+      "secName": "ECOLAB INC.",
+      "sic": 2840,
+      "sicDescription": "Soap, Detergents, Cleang Preparations, Perfumes, Cosmetics",
+      "sicMajorGroup": "28",
+      "secDivision": "Manufacturing",
+      "tickers": [
+        "ECL"
+      ],
+      "exchanges": [
+        "NYSE"
+      ],
+      "fetchedAt": "2026-12-18T13:54:58.849Z",
+      "responseSha256": "f3ba05b57d087de0a32239dec683366d9daba751a233b5e14cca8d327e5fac1f",
+      "sourceUrl": "https://data.sec.gov/submissions/CIK0000031462.json"
+    },
+    {
+      "cik": 32604,
+      "ticker": "EMR",
+      "secName": "EMERSON ELECTRIC CO",
+      "sic": 3600,
+      "sicDescription": "Electronic & Other Electrical Equipment (No Computer Equip)",
+      "sicMajorGroup": "36",
+      "secDivision": "Manufacturing",
+      "tickers": [
+        "EMR"
+      ],
+      "exchanges": [
+        "NYSE"
+      ],
+      "fetchedAt": "2026-12-18T13:54:59.759Z",
+      "responseSha256": "39cef85bd722f1f5e8362b2890b785b7045fa1bea3c07013dcd1b7d1e7bb7077",
+      "sourceUrl": "https://data.sec.gov/submissions/CIK0000032604.json"
+    },
+    {
+      "cik": 35527,
+      "ticker": "FITB",
+      "secName": "FIFTH THIRD BANCORP",
+      "sic": 6022,
+      "sicDescription": "State Commercial Banks",
+      "sicMajorGroup": "60",
+      "secDivision": "Financials",
+      "tickers": [
+        "FITB",
+        "FITB-PA",
+        "FITB-PI",
+        "FITB-PK",
+        "FITB-PM"
+      ],
+      "exchanges": [
+        "NYSE",
+        "NYSE",
+        "NYSE",
+        "NYSE",
+        "NYSE"
+      ],
+      "fetchedAt": "2026-12-18T13:55:00.418Z",
+      "responseSha256": "ae3381924069ca4ccdf71b126b8793b4f1430b8d5c491190ac07a909cd9a1df8",
+      "sourceUrl": "https://data.sec.gov/submissions/CIK0000035527.json"
+    },
+    {
+      "cik": 36270,
+      "ticker": "MTB",
+      "secName": "M&T BANK CORP",
+      "sic": 6022,
+      "sicDescription": "State Commercial Banks",
+      "sicMajorGroup": "60",
+      "secDivision": "Financials",
+      "tickers": [
+        "MTB",
+        "MTB-PH",
+        "MTB-PJ",
+        "MTB-PK",
+        "MTB-PL"
+      ],
+      "exchanges": [
+        "NYSE",
+        "NYSE",
+        "NYSE",
+        "NYSE",
+        "NYSE"
+      ],
+      "fetchedAt": "2026-12-18T13:55:01.304Z",
+      "responseSha256": "07253240222acafd57d87f328b4815acfe0fa6f3566b626f95abf9ae7450fe21",
+      "sourceUrl": "https://data.sec.gov/submissions/CIK0000036270.json"
+    },
+    {
+      "cik": 37996,
+      "ticker": "F",
+      "secName": "FORD MOTOR CO",
+      "sic": 3711,
+      "sicDescription": "Motor Vehicles & Passenger Car Bodies",
+      "sicMajorGroup": "37",
+      "secDivision": "Manufacturing",
+      "tickers": [
+        "F",
+        "F-PB",
+        "F-PC",
+        "F-PD"
+      ],
+      "exchanges": [
+        "NYSE",
+        "NYSE",
+        "NYSE",
+        "NYSE"
+      ],
+      "fetchedAt": "2026-12-18T13:55:02.547Z",
+      "responseSha256": "b26952cc5eb53a3566335b34fccdafcd96a07bfe5ed599410827e7f573635f9b",
+      "sourceUrl": "https://data.sec.gov/submissions/CIK0000037996.json"
+    },
+    {
+      "cik": 40533,
+      "ticker": "GD",
+      "secName": "GENERAL DYNAMICS CORP",
+      "sic": 3730,
+      "sicDescription": "Ship & Boat Building & Repairing",
+      "sicMajorGroup": "37",
+      "secDivision": "Manufacturing",
+      "tickers": [
+        "GD"
+      ],
+      "exchanges": [
+        "NYSE"
+      ],
+      "fetchedAt": "2026-12-18T13:55:03.227Z",
+      "responseSha256": "ebf1252aff5522b83041bd253dd7a3dd3d1de12da7db0471c13a7fbbbcb5b956",
+      "sourceUrl": "https://data.sec.gov/submissions/CIK0000040533.json"
+    },
+    {
+      "cik": 40545,
+      "ticker": "GE",
+      "secName": "GENERAL ELECTRIC CO",
+      "sic": 3600,
+      "sicDescription": "Electronic & Other Electrical Equipment (No Computer Equip)",
+      "sicMajorGroup": "36",
+      "secDivision": "Manufacturing",
+      "tickers": [
+        "GE"
+      ],
+      "exchanges": [
+        "NYSE"
+      ],
+      "fetchedAt": "2026-12-18T13:55:03.945Z",
+      "responseSha256": "6b8361706341c92bb66e8b48eec44e17a98acca527a08abff76777c6dac96458",
+      "sourceUrl": "https://data.sec.gov/submissions/CIK0000040545.json"
+    },
+    {
+      "cik": 40704,
+      "ticker": "GIS",
+      "secName": "GENERAL MILLS INC",
+      "sic": 2040,
+      "sicDescription": "Grain Mill Products",
+      "sicMajorGroup": "20",
+      "secDivision": "Manufacturing",
+      "tickers": [
+        "GIS"
+      ],
+      "exchanges": [
+        "NYSE"
+      ],
+      "fetchedAt": "2026-12-18T13:55:04.641Z",
+      "responseSha256": "3a2595b85ecc30fe76f63abe1a74871a6a7c5c3665949b4ea1b1d99a570352e2",
+      "sourceUrl": "https://data.sec.gov/submissions/CIK0000040704.json"
+    },
+    {
+      "cik": 45012,
+      "ticker": "HAL",
+      "secName": "HALLIBURTON CO",
+      "sic": 1389,
+      "sicDescription": "Oil & Gas Field Services, NEC",
+      "sicMajorGroup": "13",
+      "secDivision": "Mining",
+      "tickers": [
+        "HAL"
+      ],
+      "exchanges": [
+        "NYSE"
+      ],
+      "fetchedAt": "2026-12-18T13:55:05.405Z",
+      "responseSha256": "acd6c0878fff45e223ec7685aa7a2ccea59dbbf3926351a7841d304d3f60e78f",
+      "sourceUrl": "https://data.sec.gov/submissions/CIK0000045012.json"
+    },
+    {
+      "cik": 46080,
+      "ticker": "HAS",
+      "secName": "HASBRO, INC.",
+      "sic": 3944,
+      "sicDescription": "Games, Toys & Children's Vehicles (No Dolls & Bicycles)",
+      "sicMajorGroup": "39",
+      "secDivision": "Manufacturing",
+      "tickers": [
+        "HAS"
+      ],
+      "exchanges": [
+        "Nasdaq"
+      ],
+      "fetchedAt": "2026-12-18T13:55:06.745Z",
+      "responseSha256": "f1e34c86bc542327aad4aeda068dedc813bf427c2f823fb8471d3bb7a38aae1a",
+      "sourceUrl": "https://data.sec.gov/submissions/CIK0000046080.json"
+    },
+    {
+      "cik": 47111,
+      "ticker": "HSY",
+      "secName": "HERSHEY CO",
+      "sic": 2060,
+      "sicDescription": "Sugar & Confectionery Products",
+      "sicMajorGroup": "20",
+      "secDivision": "Manufacturing",
+      "tickers": [
+        "HSY"
+      ],
+      "exchanges": [
+        "NYSE"
+      ],
+      "fetchedAt": "2026-12-18T13:55:07.584Z",
+      "responseSha256": "56afd3120f07268d699b88c199b4f5db7b50c0c001ec4a7928c2089a6f07b517",
+      "sourceUrl": "https://data.sec.gov/submissions/CIK0000047111.json"
+    },
+    {
+      "cik": 49826,
+      "ticker": "ITW",
+      "secName": "ILLINOIS TOOL WORKS INC",
+      "sic": 3560,
+      "sicDescription": "General Industrial Machinery & Equipment",
+      "sicMajorGroup": "35",
+      "secDivision": "Manufacturing",
+      "tickers": [
+        "ITW"
+      ],
+      "exchanges": [
+        "NYSE"
+      ],
+      "fetchedAt": "2026-12-18T13:55:08.671Z",
+      "responseSha256": "77173383aad24b60f6c4d21f40cbd6baefae333b2e3494be634d80dff2cf92ae",
+      "sourceUrl": "https://data.sec.gov/submissions/CIK0000049826.json"
+    },
+    {
+      "cik": 50863,
+      "ticker": "INTC",
+      "secName": "INTEL CORP",
+      "sic": 3674,
+      "sicDescription": "Semiconductors & Related Devices",
+      "sicMajorGroup": "36",
+      "secDivision": "Manufacturing",
+      "tickers": [
+        "INTC"
+      ],
+      "exchanges": [
+        "Nasdaq"
+      ],
+      "fetchedAt": "2026-12-18T13:55:09.566Z",
+      "responseSha256": "9a17aa0d3a296cc418353bd2a0ccba7f92d4c2bb8e661d7fc32f2301927941e4",
+      "sourceUrl": "https://data.sec.gov/submissions/CIK0000050863.json"
+    },
+    {
+      "cik": 51143,
+      "ticker": "IBM",
+      "secName": "INTERNATIONAL BUSINESS MACHINES CORP",
+      "sic": 3570,
+      "sicDescription": "Computer & office Equipment",
+      "sicMajorGroup": "35",
+      "secDivision": "Manufacturing",
+      "tickers": [
+        "IBM"
+      ],
+      "exchanges": [
+        "NYSE"
+      ],
+      "fetchedAt": "2026-12-18T13:55:10.676Z",
+      "responseSha256": "3cceb3a8f21dd48a9427ad48f173ae04618fe7838e74ff612c20b1616ffabc93",
+      "sourceUrl": "https://data.sec.gov/submissions/CIK0000051143.json"
+    },
+    {
+      "cik": 56873,
+      "ticker": "KR",
+      "secName": "KROGER CO",
+      "sic": 5411,
+      "sicDescription": "Retail-Grocery Stores",
+      "sicMajorGroup": "54",
+      "secDivision": "Retail",
+      "tickers": [
+        "KR"
+      ],
+      "exchanges": [
+        "NYSE"
+      ],
+      "fetchedAt": "2026-12-18T13:55:11.341Z",
+      "responseSha256": "b2a0b5d145377dbbf5ad9b2d16048f7d1dfac1c808183835be2d5ef2ac511553",
+      "sourceUrl": "https://data.sec.gov/submissions/CIK0000056873.json"
+    },
+    {
+      "cik": 59478,
+      "ticker": "LLY",
+      "secName": "ELI LILLY & Co",
+      "sic": 2834,
+      "sicDescription": "Pharmaceutical Preparations",
+      "sicMajorGroup": "28",
+      "secDivision": "Manufacturing",
+      "tickers": [
+        "LLY"
+      ],
+      "exchanges": [
+        "NYSE"
+      ],
+      "fetchedAt": "2026-12-18T13:55:12.181Z",
+      "responseSha256": "aabeedd119ad0054255a384f7d7a0552dc74669773d061d5207175a5e95e352d",
+      "sourceUrl": "https://data.sec.gov/submissions/CIK0000059478.json"
+    },
+    {
+      "cik": 59558,
+      "ticker": "LNC",
+      "secName": "LINCOLN NATIONAL CORP",
+      "sic": 6311,
+      "sicDescription": "Life Insurance",
+      "sicMajorGroup": "63",
+      "secDivision": "Financials",
+      "tickers": [
+        "LNC",
+        "LNC-PD"
+      ],
+      "exchanges": [
+        "NYSE",
+        "NYSE"
+      ],
+      "fetchedAt": "2026-12-18T13:55:12.844Z",
+      "responseSha256": "fe22e9fff10293f7a80c0f8e142e32cd7a53119f2a39445e7cf80f92288eee03",
+      "sourceUrl": "https://data.sec.gov/submissions/CIK0000059558.json"
+    },
+    {
+      "cik": 63754,
+      "ticker": "MKC",
+      "secName": "MCCORMICK & CO INC",
+      "sic": 2090,
+      "sicDescription": "Miscellaneous Food Preparations & Kindred Products",
+      "sicMajorGroup": "20",
+      "secDivision": "Manufacturing",
+      "tickers": [
+        "MKC",
+        "MKC-V"
+      ],
+      "exchanges": [
+        "NYSE",
+        "NYSE"
+      ],
+      "fetchedAt": "2026-12-18T13:55:14.126Z",
+      "responseSha256": "dfdf1dc7cbaabe28b4e12148f6e0a11ba0e2a1f782bc05233f5743caa489b31b",
+      "sourceUrl": "https://data.sec.gov/submissions/CIK0000063754.json"
+    },
+    {
+      "cik": 66740,
+      "ticker": "MMM",
+      "secName": "3M CO",
+      "sic": 3841,
+      "sicDescription": "Surgical & Medical Instruments & Apparatus",
+      "sicMajorGroup": "38",
+      "secDivision": "Manufacturing",
+      "tickers": [
+        "MMM"
+      ],
+      "exchanges": [
+        "NYSE"
+      ],
+      "fetchedAt": "2026-12-18T13:55:14.837Z",
+      "responseSha256": "df7dbb9d7315e98543f50b6d61501aac89b87ef01ef51e7fdf13093be03af1af",
+      "sourceUrl": "https://data.sec.gov/submissions/CIK0000066740.json"
+    },
+    {
+      "cik": 70318,
+      "ticker": "THC",
+      "secName": "TENET HEALTHCARE CORP",
+      "sic": 8062,
+      "sicDescription": "Services-General Medical & Surgical Hospitals, NEC",
+      "sicMajorGroup": "80",
+      "secDivision": "Services",
+      "tickers": [
+        "THC"
+      ],
+      "exchanges": [
+        "NYSE"
+      ],
+      "fetchedAt": "2026-12-18T13:55:16.065Z",
+      "responseSha256": "b5a3e393356249d1ea32f973ad8067ef7173bead08cab87fce7957de8e7bd337",
+      "sourceUrl": "https://data.sec.gov/submissions/CIK0000070318.json"
+    },
+    {
+      "cik": 75362,
+      "ticker": "PCAR",
+      "secName": "PACCAR INC",
+      "sic": 3711,
+      "sicDescription": "Motor Vehicles & Passenger Car Bodies",
+      "sicMajorGroup": "37",
+      "secDivision": "Manufacturing",
+      "tickers": [
+        "PCAR"
+      ],
+      "exchanges": [
+        "Nasdaq"
+      ],
+      "fetchedAt": "2026-12-18T13:55:16.703Z",
+      "responseSha256": "14fc79334e74cfd94721f9374eb160aea63ac87c8659a1279e4a509ed6247415",
+      "sourceUrl": "https://data.sec.gov/submissions/CIK0000075362.json"
+    },
+    {
+      "cik": 78003,
+      "ticker": "PFE",
+      "secName": "PFIZER INC",
+      "sic": 2834,
+      "sicDescription": "Pharmaceutical Preparations",
+      "sicMajorGroup": "28",
+      "secDivision": "Manufacturing",
+      "tickers": [
+        "PFE"
+      ],
+      "exchanges": [
+        "NYSE"
+      ],
+      "fetchedAt": "2026-12-18T13:55:17.801Z",
+      "responseSha256": "b519522aa1aee7c9861faa4955e9ed4a7cd354ac085dc488aa5b76602061cfa8",
+      "sourceUrl": "https://data.sec.gov/submissions/CIK0000078003.json"
+    },
+    {
+      "cik": 80424,
+      "ticker": "PG",
+      "secName": "PROCTER & GAMBLE Co",
+      "sic": 2840,
+      "sicDescription": "Soap, Detergents, Cleang Preparations, Perfumes, Cosmetics",
+      "sicMajorGroup": "28",
+      "secDivision": "Manufacturing",
+      "tickers": [
+        "PG"
+      ],
+      "exchanges": [
+        "NYSE"
+      ],
+      "fetchedAt": "2026-12-18T13:55:18.489Z",
+      "responseSha256": "b756daca5aca6304a2458a06d2f123eadf96abe7d00002d72aa2e3fb7281b06a",
+      "sourceUrl": "https://data.sec.gov/submissions/CIK0000080424.json"
+    },
+    {
+      "cik": 92380,
+      "ticker": "LUV",
+      "secName": "SOUTHWEST AIRLINES CO",
+      "sic": 4512,
+      "sicDescription": "Air Transportation, Scheduled",
+      "sicMajorGroup": "45",
+      "secDivision": "Utilities",
+      "tickers": [
+        "LUV"
+      ],
+      "exchanges": [
+        "NYSE"
+      ],
+      "fetchedAt": "2026-12-18T13:55:19.198Z",
+      "responseSha256": "bffebc6e791ed3586ac4e7cb7f7e3e49d3b926ddcc33572b7a68a4fa4592ae7a",
+      "sourceUrl": "https://data.sec.gov/submissions/CIK0000092380.json"
+    },
+    {
+      "cik": 93410,
+      "ticker": "CVX",
+      "secName": "CHEVRON CORP",
+      "sic": 2911,
+      "sicDescription": "Petroleum Refining",
+      "sicMajorGroup": "29",
+      "secDivision": "Manufacturing",
+      "tickers": [
+        "CVX"
+      ],
+      "exchanges": [
+        "NYSE"
+      ],
+      "fetchedAt": "2026-12-18T13:55:20.409Z",
+      "responseSha256": "6254ea54e1b290e823e4a122e1bb5c1ce2b6f56171adaa9e598374b58e92d177",
+      "sourceUrl": "https://data.sec.gov/submissions/CIK0000093410.json"
+    },
+    {
+      "cik": 96021,
+      "ticker": "SYY",
+      "secName": "SYSCO CORP",
+      "sic": 5140,
+      "sicDescription": "Wholesale-Groceries & Related Products",
+      "sicMajorGroup": "51",
+      "secDivision": "Wholesale",
+      "tickers": [
+        "SYY"
+      ],
+      "exchanges": [
+        "NYSE"
+      ],
+      "fetchedAt": "2026-12-18T13:55:21.431Z",
+      "responseSha256": "ce2e5349a36d98081a5a3ee373b0666ca7382aeb7c1be77b49f5057f6afd16de",
+      "sourceUrl": "https://data.sec.gov/submissions/CIK0000096021.json"
+    },
+    {
+      "cik": 97210,
+      "ticker": "TER",
+      "secName": "TERADYNE, INC",
+      "sic": 3825,
+      "sicDescription": "Instruments For Meas & Testing of  Electricity & Elec Signals",
+      "sicMajorGroup": "38",
+      "secDivision": "Manufacturing",
+      "tickers": [
+        "TER"
+      ],
+      "exchanges": [
+        "Nasdaq"
+      ],
+      "fetchedAt": "2026-12-18T13:55:22.181Z",
+      "responseSha256": "881136aab34d37a7e5edf521696ae30235ecdefa1e7b080897eea65a46455b7c",
+      "sourceUrl": "https://data.sec.gov/submissions/CIK0000097210.json"
+    },
+    {
+      "cik": 97476,
+      "ticker": "TXN",
+      "secName": "TEXAS INSTRUMENTS INC",
+      "sic": 3674,
+      "sicDescription": "Semiconductors & Related Devices",
+      "sicMajorGroup": "36",
+      "secDivision": "Manufacturing",
+      "tickers": [
+        "TXN"
+      ],
+      "exchanges": [
+        "Nasdaq"
+      ],
+      "fetchedAt": "2026-12-18T13:55:23.495Z",
+      "responseSha256": "7400115d6a6d7208ea93ed4ca45c785ca937a317fd9ed6a4d0276dca05f2d329",
+      "sourceUrl": "https://data.sec.gov/submissions/CIK0000097476.json"
+    },
+    {
+      "cik": 97745,
+      "ticker": "TMO",
+      "secName": "THERMO FISHER SCIENTIFIC INC.",
+      "sic": 3829,
+      "sicDescription": "Measuring & Controlling Devices, NEC",
+      "sicMajorGroup": "38",
+      "secDivision": "Manufacturing",
+      "tickers": [
+        "TMO"
+      ],
+      "exchanges": [
+        "NYSE"
+      ],
+      "fetchedAt": "2026-12-18T13:55:24.193Z",
+      "responseSha256": "641277daca67d5922f6a4916196edba7bb147202f57088602d9c9cd664f4e4f9",
+      "sourceUrl": "https://data.sec.gov/submissions/CIK0000097745.json"
+    },
+    {
+      "cik": 100493,
+      "ticker": "TSN",
+      "secName": "TYSON FOODS, INC.",
+      "sic": 2015,
+      "sicDescription": "Poultry Slaughtering and Processing",
+      "sicMajorGroup": "20",
+      "secDivision": "Manufacturing",
+      "tickers": [
+        "TSN"
+      ],
+      "exchanges": [
+        "NYSE"
+      ],
+      "fetchedAt": "2026-12-18T13:55:24.879Z",
+      "responseSha256": "baf064888e57b05bdb2eb85fe5cc15695b9268ea6455fadf7d2147ce9ec5a09c",
+      "sourceUrl": "https://data.sec.gov/submissions/CIK0000100493.json"
+    },
+    {
+      "cik": 100885,
+      "ticker": "UNP",
+      "secName": "UNION PACIFIC CORP",
+      "sic": 4011,
+      "sicDescription": "Railroads, Line-Haul Operating",
+      "sicMajorGroup": "40",
+      "secDivision": "Utilities",
+      "tickers": [
+        "UNP"
+      ],
+      "exchanges": [
+        "NYSE"
+      ],
+      "fetchedAt": "2026-12-18T13:55:25.616Z",
+      "responseSha256": "22c9ec5d68a2f9cfcf0c80508f2972a0072a1c6c487bb334394b215c56bfe22e",
+      "sourceUrl": "https://data.sec.gov/submissions/CIK0000100885.json"
+    },
+    {
+      "cik": 103379,
+      "ticker": "VFC",
+      "secName": "V F CORP",
+      "sic": 2320,
+      "sicDescription": "Men's & Boys' Furnishgs, Work Clothg, & Allied Garments",
+      "sicMajorGroup": "23",
+      "secDivision": "Manufacturing",
+      "tickers": [
+        "VFC"
+      ],
+      "exchanges": [
+        "NYSE"
+      ],
+      "fetchedAt": "2026-12-18T13:55:26.588Z",
+      "responseSha256": "f50140d44bd091c6a7c106404a18cceb7e9455ab508669e17dfa20dbc7b3879f",
+      "sourceUrl": "https://data.sec.gov/submissions/CIK0000103379.json"
+    },
+    {
+      "cik": 106040,
+      "ticker": "WDC",
+      "secName": "WESTERN DIGITAL CORP",
+      "sic": 3572,
+      "sicDescription": "Computer Storage Devices",
+      "sicMajorGroup": "35",
+      "secDivision": "Manufacturing",
+      "tickers": [
+        "WDC"
+      ],
+      "exchanges": [
+        "Nasdaq"
+      ],
+      "fetchedAt": "2026-12-18T13:55:27.057Z",
+      "responseSha256": "c9b9ce4faecb0b30c5366d78828b2b8fd95681b08322b5da973cd5cdd5f3543a",
+      "sourceUrl": "https://data.sec.gov/submissions/CIK0000106040.json"
+    },
+    {
+      "cik": 106535,
+      "ticker": "WY",
+      "secName": "WEYERHAEUSER CO",
+      "sic": 6798,
+      "sicDescription": "Real Estate Investment Trusts",
+      "sicMajorGroup": "67",
+      "secDivision": "Financials",
+      "tickers": [
+        "WY"
+      ],
+      "exchanges": [
+        "NYSE"
+      ],
+      "fetchedAt": "2026-12-18T13:55:27.971Z",
+      "responseSha256": "33534389a5d099ddc6acf3441df1e9378bf64dd0487911f44283eedcfcbac1c3",
+      "sourceUrl": "https://data.sec.gov/submissions/CIK0000106535.json"
+    },
+    {
+      "cik": 200406,
+      "ticker": "JNJ",
+      "secName": "JOHNSON & JOHNSON",
+      "sic": 2834,
+      "sicDescription": "Pharmaceutical Preparations",
+      "sicMajorGroup": "28",
+      "secDivision": "Manufacturing",
+      "tickers": [
+        "JNJ"
+      ],
+      "exchanges": [
+        "NYSE"
+      ],
+      "fetchedAt": "2026-12-18T13:55:31.879Z",
+      "responseSha256": "535894c4a5391007e6a77c8b9f0ab39996f11d78eb6e2c41edb680beb4d6cdec",
+      "sourceUrl": "https://data.sec.gov/submissions/CIK0000200406.json"
+    },
+    {
+      "cik": 217346,
+      "ticker": "TXT",
+      "secName": "TEXTRON INC",
+      "sic": 3720,
+      "sicDescription": "Aircraft & Parts",
+      "sicMajorGroup": "37",
+      "secDivision": "Manufacturing",
+      "tickers": [
+        "TXT"
+      ],
+      "exchanges": [
+        "NYSE"
+      ],
+      "fetchedAt": "2026-12-18T13:55:32.602Z",
+      "responseSha256": "6aed276d87de268faf52ef2b5c481dd661735d957ee0ffb833d2f0e414bbb0ce",
+      "sourceUrl": "https://data.sec.gov/submissions/CIK0000217346.json"
+    },
+    {
+      "cik": 277135,
+      "ticker": "GWW",
+      "secName": "W.W. GRAINGER, INC.",
+      "sic": 5000,
+      "sicDescription": "Wholesale-Durable Goods",
+      "sicMajorGroup": "50",
+      "secDivision": "Wholesale",
+      "tickers": [
+        "GWW"
+      ],
+      "exchanges": [
+        "NYSE"
+      ],
+      "fetchedAt": "2026-12-18T13:55:33.574Z",
+      "responseSha256": "4401149f4fd0fc1614b029b63df09e487d2e0a55d0cbe5752d7bb7dfed9b0752",
+      "sourceUrl": "https://data.sec.gov/submissions/CIK0000277135.json"
+    },
+    {
+      "cik": 315189,
+      "ticker": "DE",
+      "secName": "DEERE & CO",
+      "sic": 3523,
+      "sicDescription": "Farm Machinery & Equipment",
+      "sicMajorGroup": "35",
+      "secDivision": "Manufacturing",
+      "tickers": [
+        "DE"
+      ],
+      "exchanges": [
+        "NYSE"
+      ],
+      "fetchedAt": "2026-12-18T13:55:34.278Z",
+      "responseSha256": "5cdb77a00de32522fe05cd7c3efe1edd87752e3e56d06e5e531e14b2732b2d36",
+      "sourceUrl": "https://data.sec.gov/submissions/CIK0000315189.json"
+    },
+    {
+      "cik": 315293,
+      "ticker": "AON",
+      "secName": "Aon plc",
+      "sic": 6411,
+      "sicDescription": "Insurance Agents, Brokers & Service",
+      "sicMajorGroup": "64",
+      "secDivision": "Financials",
+      "tickers": [
+        "AON"
+      ],
+      "exchanges": [
+        "NYSE"
+      ],
+      "fetchedAt": "2026-12-18T13:55:34.977Z",
+      "responseSha256": "0fb0595fb634ce02add5f104d3456de7f61bd388a4336715cf63e40930e4ba40",
+      "sourceUrl": "https://data.sec.gov/submissions/CIK0000315293.json"
+    },
+    {
+      "cik": 318154,
+      "ticker": "AMGN",
+      "secName": "AMGEN INC",
+      "sic": 2836,
+      "sicDescription": "Biological Products, (No Diagnostic Substances)",
+      "sicMajorGroup": "28",
+      "secDivision": "Manufacturing",
+      "tickers": [
+        "AMGN"
+      ],
+      "exchanges": [
+        "Nasdaq"
+      ],
+      "fetchedAt": "2026-12-18T13:55:35.646Z",
+      "responseSha256": "0c15ee20bbf7ed94dce9a1e58d4a48eefb860c16dc42af905df8bf0ca0e73752",
+      "sourceUrl": "https://data.sec.gov/submissions/CIK0000318154.json"
+    },
+    {
+      "cik": 320193,
+      "ticker": "AAPL",
+      "secName": "Apple Inc.",
+      "sic": 3571,
+      "sicDescription": "Electronic Computers",
+      "sicMajorGroup": "35",
+      "secDivision": "Manufacturing",
+      "tickers": [
+        "AAPL"
+      ],
+      "exchanges": [
+        "Nasdaq"
+      ],
+      "fetchedAt": "2026-12-18T13:55:36.441Z",
+      "responseSha256": "b7cc005b52e4d6955b75f8141117e103fd8dc0bb608ea396e86cf605f0daa5ea",
+      "sourceUrl": "https://data.sec.gov/submissions/CIK0000320193.json"
+    },
+    {
+      "cik": 350698,
+      "ticker": "AN",
+      "secName": "AUTONATION, INC.",
+      "sic": 5500,
+      "sicDescription": "Retail-Auto Dealers & Gasoline Stations",
+      "sicMajorGroup": "55",
+      "secDivision": "Retail",
+      "tickers": [
+        "AN"
+      ],
+      "exchanges": [
+        "NYSE"
+      ],
+      "fetchedAt": "2026-12-18T13:55:37.369Z",
+      "responseSha256": "40e70c7298c7d3b665523558e24b6fd5f662873a03df8b9f1a7dc2e638faacdd",
+      "sourceUrl": "https://data.sec.gov/submissions/CIK0000350698.json"
+    },
+    {
+      "cik": 354950,
+      "ticker": "HD",
+      "secName": "HOME DEPOT, INC.",
+      "sic": 5211,
+      "sicDescription": "Retail-Lumber & Other Building Materials Dealers",
+      "sicMajorGroup": "52",
+      "secDivision": "Retail",
+      "tickers": [
+        "HD"
+      ],
+      "exchanges": [
+        "NYSE"
+      ],
+      "fetchedAt": "2026-12-18T13:55:38.864Z",
+      "responseSha256": "fb91b4500fe62b7c6ab6cd243ac952827612a7b0de20a5d7eb64d53c00539baa",
+      "sourceUrl": "https://data.sec.gov/submissions/CIK0000354950.json"
+    },
+    {
+      "cik": 717423,
+      "ticker": "MUR",
+      "secName": "MURPHY OIL CORP",
+      "sic": 1311,
+      "sicDescription": "Crude Petroleum & Natural Gas",
+      "sicMajorGroup": "13",
+      "secDivision": "Mining",
+      "tickers": [
+        "MUR"
+      ],
+      "exchanges": [
+        "NYSE"
+      ],
+      "fetchedAt": "2026-12-18T13:55:39.609Z",
+      "responseSha256": "0f7df7d7e119cc315fad0773fa90cecf01357073c3dfc93964d240c42395b5cc",
+      "sourceUrl": "https://data.sec.gov/submissions/CIK0000717423.json"
+    },
+    {
+      "cik": 723125,
+      "ticker": "MU",
+      "secName": "MICRON TECHNOLOGY INC",
+      "sic": 3674,
+      "sicDescription": "Semiconductors & Related Devices",
+      "sicMajorGroup": "36",
+      "secDivision": "Manufacturing",
+      "tickers": [
+        "MU"
+      ],
+      "exchanges": [
+        "Nasdaq"
+      ],
+      "fetchedAt": "2026-12-18T13:55:40.887Z",
+      "responseSha256": "ae15e3a945ad71fda32534f811171f4a1d9ab565cbb303c8c0dce4749e759c85",
+      "sourceUrl": "https://data.sec.gov/submissions/CIK0000723125.json"
+    },
+    {
+      "cik": 723254,
+      "ticker": "CTAS",
+      "secName": "CINTAS CORP",
+      "sic": 2320,
+      "sicDescription": "Men's & Boys' Furnishgs, Work Clothg, & Allied Garments",
+      "sicMajorGroup": "23",
+      "secDivision": "Manufacturing",
+      "tickers": [
+        "CTAS"
+      ],
+      "exchanges": [
+        "Nasdaq"
+      ],
+      "fetchedAt": "2026-12-18T13:55:41.564Z",
+      "responseSha256": "3381d921716bfd4c61e10da0f8cc8aaf6d6038c1ea4068fc09010740f31688bf",
+      "sourceUrl": "https://data.sec.gov/submissions/CIK0000723254.json"
+    },
+    {
+      "cik": 723531,
+      "ticker": "PAYX",
+      "secName": "PAYCHEX INC",
+      "sic": 8700,
+      "sicDescription": "Services-Engineering, Accounting, Research, Management",
+      "sicMajorGroup": "87",
+      "secDivision": "Services",
+      "tickers": [
+        "PAYX"
+      ],
+      "exchanges": [
+        "Nasdaq"
+      ],
+      "fetchedAt": "2026-12-18T13:55:42.291Z",
+      "responseSha256": "3bff258ceaf04093eb11a7427767028299f5ad8f7a53d8083c7f99395f175bc1",
+      "sourceUrl": "https://data.sec.gov/submissions/CIK0000723531.json"
+    },
+    {
+      "cik": 731766,
+      "ticker": "UNH",
+      "secName": "UNITEDHEALTH GROUP INC",
+      "sic": 6324,
+      "sicDescription": "Hospital & Medical Service Plans",
+      "sicMajorGroup": "63",
+      "secDivision": "Financials",
+      "tickers": [
+        "UNH"
+      ],
+      "exchanges": [
+        "NYSE"
+      ],
+      "fetchedAt": "2026-12-18T13:55:43.553Z",
+      "responseSha256": "629d537c59ad583df30eb89aa06da262dd7aba3b8f4135377e272cd07e4cf8ea",
+      "sourceUrl": "https://data.sec.gov/submissions/CIK0000731766.json"
+    },
+    {
+      "cik": 732712,
+      "ticker": "VZ",
+      "secName": "VERIZON COMMUNICATIONS INC",
+      "sic": 4813,
+      "sicDescription": "Telephone Communications (No Radiotelephone)",
+      "sicMajorGroup": "48",
+      "secDivision": "Utilities",
+      "tickers": [
+        "VZ"
+      ],
+      "exchanges": [
+        "NYSE"
+      ],
+      "fetchedAt": "2026-12-18T13:55:44.789Z",
+      "responseSha256": "804096d64c11c261cb0e15b9514b2ac8e33ca346da22f7b25d577927deef7743",
+      "sourceUrl": "https://data.sec.gov/submissions/CIK0000732712.json"
+    },
+    {
+      "cik": 732717,
+      "ticker": "T",
+      "secName": "AT&T INC.",
+      "sic": 4813,
+      "sicDescription": "Telephone Communications (No Radiotelephone)",
+      "sicMajorGroup": "48",
+      "secDivision": "Utilities",
+      "tickers": [
+        "T",
+        "TBB",
+        "T-PA",
+        "T-PC"
+      ],
+      "exchanges": [
+        "NYSE",
+        "NYSE",
+        "NYSE",
+        "NYSE"
+      ],
+      "fetchedAt": "2026-12-18T13:55:45.487Z",
+      "responseSha256": "62d7547ed86129d6e610de25ccaadc71d8ab45457d1da77248336676c9e815c6",
+      "sourceUrl": "https://data.sec.gov/submissions/CIK0000732717.json"
+    },
+    {
+      "cik": 740260,
+      "ticker": "VTR",
+      "secName": "Ventas, Inc.",
+      "sic": 6798,
+      "sicDescription": "Real Estate Investment Trusts",
+      "sicMajorGroup": "67",
+      "secDivision": "Financials",
+      "tickers": [
+        "VTR"
+      ],
+      "exchanges": [
+        "NYSE"
+      ],
+      "fetchedAt": "2026-12-18T13:55:46.743Z",
+      "responseSha256": "e2393ad0998710ca8644e0c56fb63f7c112f476956b8a25178733c0a9904a6b0",
+      "sourceUrl": "https://data.sec.gov/submissions/CIK0000740260.json"
+    },
+    {
+      "cik": 746515,
+      "ticker": "EXPD",
+      "secName": "EXPEDITORS INTERNATIONAL OF WASHINGTON INC",
+      "sic": 4731,
+      "sicDescription": "Arrangement of  Transportation of  Freight & Cargo",
+      "sicMajorGroup": "47",
+      "secDivision": "Utilities",
+      "tickers": [
+        "EXPD"
+      ],
+      "exchanges": [
+        "NYSE"
+      ],
+      "fetchedAt": "2026-12-18T13:55:47.596Z",
+      "responseSha256": "24b6ead8820b48ee86c5550a860a1fe18dd970416f2e09937b47379e7daa90d2",
+      "sourceUrl": "https://data.sec.gov/submissions/CIK0000746515.json"
+    },
+    {
+      "cik": 764180,
+      "ticker": "MO",
+      "secName": "ALTRIA GROUP, INC.",
+      "sic": 2111,
+      "sicDescription": "Cigarettes",
+      "sicMajorGroup": "21",
+      "secDivision": "Manufacturing",
+      "tickers": [
+        "MO"
+      ],
+      "exchanges": [
+        "NYSE"
+      ],
+      "fetchedAt": "2026-12-18T13:55:48.509Z",
+      "responseSha256": "ce1d28a4ddc4a073634bd9c1d22d1218da46a58f4491baf2f9590b4a48007fc1",
+      "sourceUrl": "https://data.sec.gov/submissions/CIK0000764180.json"
+    },
+    {
+      "cik": 764478,
+      "ticker": "BBY",
+      "secName": "BEST BUY CO INC",
+      "sic": 5731,
+      "sicDescription": "Retail-Radio, Tv & Consumer Electronics Stores",
+      "sicMajorGroup": "57",
+      "secDivision": "Retail",
+      "tickers": [
+        "BBY"
+      ],
+      "exchanges": [
+        "NYSE"
+      ],
+      "fetchedAt": "2026-12-18T13:55:49.593Z",
+      "responseSha256": "3e776bfee1b6d45ea4c665a74160fc4056282ec6351645b0d69697e5f4626dea",
+      "sourceUrl": "https://data.sec.gov/submissions/CIK0000764478.json"
+    },
+    {
+      "cik": 764622,
+      "ticker": "PNW",
+      "secName": "PINNACLE WEST CAPITAL CORP",
+      "sic": 4911,
+      "sicDescription": "Electric Services",
+      "sicMajorGroup": "49",
+      "secDivision": "Wholesale",
+      "tickers": [
+        "PNW"
+      ],
+      "exchanges": [
+        "NYSE"
+      ],
+      "fetchedAt": "2026-12-18T13:55:50.480Z",
+      "responseSha256": "d4bbb5a5687071c147475d0f4073b572db19c42e5c164c4715648cd4df1e2a5e",
+      "sourceUrl": "https://data.sec.gov/submissions/CIK0000764622.json"
+    },
+    {
+      "cik": 769397,
+      "ticker": "ADSK",
+      "secName": "Autodesk, Inc.",
+      "sic": 7372,
+      "sicDescription": "Services-Prepackaged Software",
+      "sicMajorGroup": "73",
+      "secDivision": "Services",
+      "tickers": [
+        "ADSK"
+      ],
+      "exchanges": [
+        "Nasdaq"
+      ],
+      "fetchedAt": "2026-12-18T13:55:51.452Z",
+      "responseSha256": "56485458cdb5d24edad0357a3cc4216331d81bc438bb4521011a4e5761e203ac",
+      "sourceUrl": "https://data.sec.gov/submissions/CIK0000769397.json"
+    },
+    {
+      "cik": 773840,
+      "ticker": "HON",
+      "secName": "HONEYWELL INTERNATIONAL INC",
+      "sic": 3724,
+      "sicDescription": "Aircraft Engines & Engine Parts",
+      "sicMajorGroup": "37",
+      "secDivision": "Manufacturing",
+      "tickers": [
+        "HON"
+      ],
+      "exchanges": [
+        "Nasdaq"
+      ],
+      "fetchedAt": "2026-12-18T13:55:52.347Z",
+      "responseSha256": "7a55476003277b2a8936901a03afd9d0e2215531de48feb326bac5b3a036a884",
+      "sourceUrl": "https://data.sec.gov/submissions/CIK0000773840.json"
+    },
+    {
+      "cik": 788784,
+      "ticker": "PEG",
+      "secName": "PUBLIC SERVICE ENTERPRISE GROUP INC",
+      "sic": 4931,
+      "sicDescription": "Electric & Other Services Combined",
+      "sicMajorGroup": "49",
+      "secDivision": "Wholesale",
+      "tickers": [
+        "PEG"
+      ],
+      "exchanges": [
+        "NYSE"
+      ],
+      "fetchedAt": "2026-12-18T13:55:52.860Z",
+      "responseSha256": "22ed85ad1668c28dfc61c52f51200e9c463538bbb05cdd60cd50276b45b23093",
+      "sourceUrl": "https://data.sec.gov/submissions/CIK0000788784.json"
+    },
+    {
+      "cik": 789019,
+      "ticker": "MSFT",
+      "secName": "MICROSOFT CORP",
+      "sic": 7372,
+      "sicDescription": "Services-Prepackaged Software",
+      "sicMajorGroup": "73",
+      "secDivision": "Services",
+      "tickers": [
+        "MSFT"
+      ],
+      "exchanges": [
+        "Nasdaq"
+      ],
+      "fetchedAt": "2026-12-18T13:55:53.517Z",
+      "responseSha256": "79ffac766dceefdf0106ec4152e1b7d401cb804c791cf99c05abe3f59dbf1ff4",
+      "sourceUrl": "https://data.sec.gov/submissions/CIK0000789019.json"
+    },
+    {
+      "cik": 811156,
+      "ticker": "CMS",
+      "secName": "CMS ENERGY CORP",
+      "sic": 4931,
+      "sicDescription": "Electric & Other Services Combined",
+      "sicMajorGroup": "49",
+      "secDivision": "Wholesale",
+      "tickers": [
+        "CMS",
+        "CMSA",
+        "CMSC",
+        "CMSD",
+        "CMS-PC"
+      ],
+      "exchanges": [
+        "NYSE",
+        "NYSE",
+        "NYSE",
+        "NYSE",
+        "NYSE"
+      ],
+      "fetchedAt": "2026-12-18T13:55:54.240Z",
+      "responseSha256": "e18cad81498d5daf92a6621b375b1145673cc9b5f3e74d57839d57d40db3ef11",
+      "sourceUrl": "https://data.sec.gov/submissions/CIK0000811156.json"
+    },
+    {
+      "cik": 815097,
+      "ticker": "CCL",
+      "secName": "Carnival Corp Ltd.",
+      "sic": 4400,
+      "sicDescription": "Water Transportation",
+      "sicMajorGroup": "44",
+      "secDivision": "Utilities",
+      "tickers": [
+        "CCL"
+      ],
+      "exchanges": [
+        "NYSE"
+      ],
+      "fetchedAt": "2026-12-18T13:55:55.317Z",
+      "responseSha256": "f185bd872307687eeaf5e0ded4b8a69d7a9eced7ddf2d4b5e673daf412bf2778",
+      "sourceUrl": "https://data.sec.gov/submissions/CIK0000815097.json"
+    },
+    {
+      "cik": 815556,
+      "ticker": "FAST",
+      "secName": "FASTENAL CO",
+      "sic": 5200,
+      "sicDescription": "Retail-Building Materials, Hardware, Garden Supply",
+      "sicMajorGroup": "52",
+      "secDivision": "Retail",
+      "tickers": [
+        "FAST"
+      ],
+      "exchanges": [
+        "Nasdaq"
+      ],
+      "fetchedAt": "2026-12-18T13:55:56.013Z",
+      "responseSha256": "a272bbb7dcf35dbe4f3fde5bd922d33cfc898e8f8997a297d1bbea3573d22f23",
+      "sourceUrl": "https://data.sec.gov/submissions/CIK0000815556.json"
+    },
+    {
+      "cik": 821189,
+      "ticker": "EOG",
+      "secName": "EOG RESOURCES INC",
+      "sic": 1311,
+      "sicDescription": "Crude Petroleum & Natural Gas",
+      "sicMajorGroup": "13",
+      "secDivision": "Mining",
+      "tickers": [
+        "EOG"
+      ],
+      "exchanges": [
+        "NYSE"
+      ],
+      "fetchedAt": "2026-12-18T13:55:56.698Z",
+      "responseSha256": "5cbf5626343df7d5edc0bc66a66e861a01e625d16d4fc572e6b44c9318ab43d0",
+      "sourceUrl": "https://data.sec.gov/submissions/CIK0000821189.json"
+    },
+    {
+      "cik": 823768,
+      "ticker": "WM",
+      "secName": "WASTE MANAGEMENT INC",
+      "sic": 4953,
+      "sicDescription": "Refuse Systems",
+      "sicMajorGroup": "49",
+      "secDivision": "Wholesale",
+      "tickers": [
+        "WM"
+      ],
+      "exchanges": [
+        "NYSE"
+      ],
+      "fetchedAt": "2026-12-18T13:55:57.360Z",
+      "responseSha256": "d8931776c9f0c50ddc2350c223254dd57eee21ee8ebfc88ac5ed2b6ba8c9efbf",
+      "sourceUrl": "https://data.sec.gov/submissions/CIK0000823768.json"
+    },
+    {
+      "cik": 829224,
+      "ticker": "SBUX",
+      "secName": "STARBUCKS CORP",
+      "sic": 5810,
+      "sicDescription": "Retail-Eating & Drinking Places",
+      "sicMajorGroup": "58",
+      "secDivision": "Retail",
+      "tickers": [
+        "SBUX"
+      ],
+      "exchanges": [
+        "Nasdaq"
+      ],
+      "fetchedAt": "2026-12-18T13:55:58.461Z",
+      "responseSha256": "758507123600950397e638c03882f1c34e7d5cad5ddb708d0f112211e42d4c13",
+      "sourceUrl": "https://data.sec.gov/submissions/CIK0000829224.json"
+    },
+    {
+      "cik": 831001,
+      "ticker": "C",
+      "secName": "CITIGROUP INC",
+      "sic": 6021,
+      "sicDescription": "National Commercial Banks",
+      "sicMajorGroup": "60",
+      "secDivision": "Financials",
+      "tickers": [
+        "C",
+        "C-PN",
+        "C-PR",
+        "DWTS",
+        "UWTU"
+      ],
+      "exchanges": [
+        "NYSE",
+        "NYSE",
+        "NYSE",
+        "NYSE",
+        "NYSE"
+      ],
+      "fetchedAt": "2026-12-18T13:56:00.580Z",
+      "responseSha256": "b1186a38627777bfb7196da9900d205a161336741c04879a5c86bd55d95c722a",
+      "sourceUrl": "https://data.sec.gov/submissions/CIK0000831001.json"
+    },
+    {
+      "cik": 858877,
+      "ticker": "CSCO",
+      "secName": "CISCO SYSTEMS, INC.",
+      "sic": 3576,
+      "sicDescription": "Computer Communications Equipment",
+      "sicMajorGroup": "35",
+      "secDivision": "Manufacturing",
+      "tickers": [
+        "CSCO"
+      ],
+      "exchanges": [
+        "Nasdaq"
+      ],
+      "fetchedAt": "2026-12-18T13:56:01.430Z",
+      "responseSha256": "578025a8d199863536741a1f4b1a2b876c7e3f08441ad945793130ef0ebdb45e",
+      "sourceUrl": "https://data.sec.gov/submissions/CIK0000858877.json"
+    },
+    {
+      "cik": 865752,
+      "ticker": "MNST",
+      "secName": "Monster Beverage Corp",
+      "sic": 2086,
+      "sicDescription": "Bottled & Canned Soft Drinks & Carbonated Waters",
+      "sicMajorGroup": "20",
+      "secDivision": "Manufacturing",
+      "tickers": [
+        "MNST"
+      ],
+      "exchanges": [
+        "Nasdaq"
+      ],
+      "fetchedAt": "2026-12-18T13:56:02.339Z",
+      "responseSha256": "a0da53033c6eb1903f8970746f12dd307d5bc2e2a00e10248cdf50985a5aec41",
+      "sourceUrl": "https://data.sec.gov/submissions/CIK0000865752.json"
+    },
+    {
+      "cik": 866787,
+      "ticker": "AZO",
+      "secName": "AUTOZONE INC",
+      "sic": 5531,
+      "sicDescription": "Retail-Auto & Home Supply Stores",
+      "sicMajorGroup": "55",
+      "secDivision": "Retail",
+      "tickers": [
+        "AZO"
+      ],
+      "exchanges": [
+        "NYSE"
+      ],
+      "fetchedAt": "2026-12-18T13:56:03.235Z",
+      "responseSha256": "00b1512e2c14a88afd476db17c2c789bba566b9893aea5dd910426f6b64510c2",
+      "sourceUrl": "https://data.sec.gov/submissions/CIK0000866787.json"
+    },
+    {
+      "cik": 882095,
+      "ticker": "GILD",
+      "secName": "GILEAD SCIENCES, INC.",
+      "sic": 2836,
+      "sicDescription": "Biological Products, (No Diagnostic Substances)",
+      "sicMajorGroup": "28",
+      "secDivision": "Manufacturing",
+      "tickers": [
+        "GILD"
+      ],
+      "exchanges": [
+        "Nasdaq"
+      ],
+      "fetchedAt": "2026-12-18T13:56:03.913Z",
+      "responseSha256": "d9a3fdb1588dd9b98928c1f1b8e8f4b0ddcd45ff5a9f7509d1fc6941350961a1",
+      "sourceUrl": "https://data.sec.gov/submissions/CIK0000882095.json"
+    },
+    {
+      "cik": 883569,
+      "ticker": "FOSL",
+      "secName": "Fossil Group, Inc.",
+      "sic": 3873,
+      "sicDescription": "Watches, Clocks, Clockwork Operated Devices/Parts",
+      "sicMajorGroup": "38",
+      "secDivision": "Manufacturing",
+      "tickers": [
+        "FOSL"
+      ],
+      "exchanges": [
+        "Nasdaq"
+      ],
+      "fetchedAt": "2026-12-18T13:56:04.596Z",
+      "responseSha256": "4ef1f97d5608680a8a07c2387bf4255a9c0558c062881436e3b27ea89bab34b5",
+      "sourceUrl": "https://data.sec.gov/submissions/CIK0000883569.json"
+    },
+    {
+      "cik": 886982,
+      "ticker": "GS",
+      "secName": "GOLDMAN SACHS GROUP INC",
+      "sic": 6211,
+      "sicDescription": "Security Brokers, Dealers & Flotation Companies",
+      "sicMajorGroup": "62",
+      "secDivision": "Financials",
+      "tickers": [
+        "GS",
+        "GSCE",
+        "GS-PA",
+        "GS-PC",
+        "GS-PD"
+      ],
+      "exchanges": [
+        "NYSE",
+        "OTC",
+        "NYSE",
+        "NYSE",
+        "NYSE"
+      ],
+      "fetchedAt": "2026-12-18T13:56:06.842Z",
+      "responseSha256": "4468cfbff5e55a5ec6efb5ddcb495efaa8f596df86eddeb91fcbc869c3d12e71",
+      "sourceUrl": "https://data.sec.gov/submissions/CIK0000886982.json"
+    },
+    {
+      "cik": 896878,
+      "ticker": "INTU",
+      "secName": "INTUIT INC.",
+      "sic": 7372,
+      "sicDescription": "Services-Prepackaged Software",
+      "sicMajorGroup": "73",
+      "secDivision": "Services",
+      "tickers": [
+        "INTU"
+      ],
+      "exchanges": [
+        "Nasdaq"
+      ],
+      "fetchedAt": "2026-12-18T13:56:09.127Z",
+      "responseSha256": "8baed2e4372d31abbe127ec4ea93ab0bab09bb98d5253b02bac75e11f3ec0167",
+      "sourceUrl": "https://data.sec.gov/submissions/CIK0000896878.json"
+    },
+    {
+      "cik": 899689,
+      "ticker": "VNO",
+      "secName": "VORNADO REALTY TRUST",
+      "sic": 6798,
+      "sicDescription": "Real Estate Investment Trusts",
+      "sicMajorGroup": "67",
+      "secDivision": "Financials",
+      "tickers": [
+        "VNO",
+        "VNORP",
+        "VNO-PL",
+        "VNO-PM",
+        "VNO-PN",
+        "VNO-PO"
+      ],
+      "exchanges": [
+        "NYSE",
+        "OTC",
+        "NYSE",
+        "NYSE",
+        "NYSE",
+        "NYSE"
+      ],
+      "fetchedAt": "2026-12-18T13:56:09.843Z",
+      "responseSha256": "06f865c02ce3277513bccab7d0342a20cf374923b9cbadd7de00a5b17aeeafb1",
+      "sourceUrl": "https://data.sec.gov/submissions/CIK0000899689.json"
+    },
+    {
+      "cik": 915389,
+      "ticker": "EMN",
+      "secName": "EASTMAN CHEMICAL CO",
+      "sic": 2821,
+      "sicDescription": "Plastic Materials, Synth Resins & Nonvulcan Elastomers",
+      "sicMajorGroup": "28",
+      "secDivision": "Manufacturing",
+      "tickers": [
+        "EMN"
+      ],
+      "exchanges": [
+        "NYSE"
+      ],
+      "fetchedAt": "2026-12-18T13:56:10.526Z",
+      "responseSha256": "aaaeeeaceff562106dd311f88d0fbd8ae7ed00afd6555b45c232cc30efaf23c6",
+      "sourceUrl": "https://data.sec.gov/submissions/CIK0000915389.json"
+    },
+    {
+      "cik": 922224,
+      "ticker": "PPL",
+      "secName": "PPL Corp",
+      "sic": 4911,
+      "sicDescription": "Electric Services",
+      "sicMajorGroup": "49",
+      "secDivision": "Wholesale",
+      "tickers": [
+        "PPL",
+        "PPLC"
+      ],
+      "exchanges": [
+        "NYSE",
+        "NYSE"
+      ],
+      "fetchedAt": "2026-12-18T13:56:11.197Z",
+      "responseSha256": "ec63aab4260d1abb946068b9d3c6b9daf9d4107b21275deb632a7706364b7d8b",
+      "sourceUrl": "https://data.sec.gov/submissions/CIK0000922224.json"
+    },
+    {
+      "cik": 927066,
+      "ticker": "DVA",
+      "secName": "DAVITA INC.",
+      "sic": 8090,
+      "sicDescription": "Services-Misc Health & Allied Services, NEC",
+      "sicMajorGroup": "80",
+      "secDivision": "Services",
+      "tickers": [
+        "DVA"
+      ],
+      "exchanges": [
+        "NYSE"
+      ],
+      "fetchedAt": "2026-12-18T13:56:11.878Z",
+      "responseSha256": "43ca5234464075b0218876c464358ef6e7fb8e31d0200765b0f52dd16de92d3e",
+      "sourceUrl": "https://data.sec.gov/submissions/CIK0000927066.json"
+    },
+    {
+      "cik": 927628,
+      "ticker": "COF",
+      "secName": "CAPITAL ONE FINANCIAL CORP",
+      "sic": 6021,
+      "sicDescription": "National Commercial Banks",
+      "sicMajorGroup": "60",
+      "secDivision": "Financials",
+      "tickers": [
+        "COF",
+        "COF-PI",
+        "COF-PJ",
+        "COF-PK",
+        "COF-PL",
+        "COF-PN"
+      ],
+      "exchanges": [
+        "NYSE",
+        "NYSE",
+        "NYSE",
+        "NYSE",
+        "NYSE",
+        "NYSE"
+      ],
+      "fetchedAt": "2026-12-18T13:56:12.552Z",
+      "responseSha256": "815020d46e8725fec5d08767f810ee417d654feb09b928da4ed0cb6ee7e5bce2",
+      "sourceUrl": "https://data.sec.gov/submissions/CIK0000927628.json"
+    },
+    {
+      "cik": 936340,
+      "ticker": "DTE",
+      "secName": "DTE ENERGY CO",
+      "sic": 4911,
+      "sicDescription": "Electric Services",
+      "sicMajorGroup": "49",
+      "secDivision": "Wholesale",
+      "tickers": [
+        "DTE",
+        "DTW",
+        "DTB",
+        "DTG",
+        "DTK"
+      ],
+      "exchanges": [
+        "NYSE",
+        "NYSE",
+        "NYSE",
+        "NYSE",
+        "NYSE"
+      ],
+      "fetchedAt": "2026-12-18T13:56:13.005Z",
+      "responseSha256": "ed8676e111a1742df7dd889597216af57297ece21f12bf7ae1a5b64fa22e80a6",
+      "sourceUrl": "https://data.sec.gov/submissions/CIK0000936340.json"
+    },
+    {
+      "cik": 936468,
+      "ticker": "LMT",
+      "secName": "LOCKHEED MARTIN CORP",
+      "sic": 3760,
+      "sicDescription": "Guided Missiles & Space Vehicles & Parts",
+      "sicMajorGroup": "37",
+      "secDivision": "Manufacturing",
+      "tickers": [
+        "LMT"
+      ],
+      "exchanges": [
+        "NYSE"
+      ],
+      "fetchedAt": "2026-12-18T13:56:14.065Z",
+      "responseSha256": "5401993bec0d5e0a6abf972ddec8996dbe24801e0e95e5ac00cc507addd3ed59",
+      "sourceUrl": "https://data.sec.gov/submissions/CIK0000936468.json"
+    },
+    {
+      "cik": 1002047,
+      "ticker": "NTAP",
+      "secName": "NetApp, Inc.",
+      "sic": 3572,
+      "sicDescription": "Computer Storage Devices",
+      "sicMajorGroup": "35",
+      "secDivision": "Manufacturing",
+      "tickers": [
+        "NTAP"
+      ],
+      "exchanges": [
+        "Nasdaq"
+      ],
+      "fetchedAt": "2026-12-18T13:56:15.397Z",
+      "responseSha256": "e2080a84e2e09ea6897b089cbc2e2354ec14fa1cc3c82cb24ee8bd571becbd80",
+      "sourceUrl": "https://data.sec.gov/submissions/CIK0001002047.json"
+    },
+    {
+      "cik": 1004980,
+      "ticker": "PCG",
+      "secName": "PG&E Corp",
+      "sic": 4931,
+      "sicDescription": "Electric & Other Services Combined",
+      "sicMajorGroup": "49",
+      "secDivision": "Wholesale",
+      "tickers": [
+        "PCG",
+        "PCG-PX"
+      ],
+      "exchanges": [
+        "NYSE",
+        "NYSE"
+      ],
+      "fetchedAt": "2026-12-18T13:56:16.305Z",
+      "responseSha256": "d050a8404ca5c82145fdc1844b73175f9652b614e532718b155f3e5fcc762599",
+      "sourceUrl": "https://data.sec.gov/submissions/CIK0001004980.json"
+    },
+    {
+      "cik": 1013871,
+      "ticker": "NRG",
+      "secName": "NRG ENERGY, INC.",
+      "sic": 4911,
+      "sicDescription": "Electric Services",
+      "sicMajorGroup": "49",
+      "secDivision": "Wholesale",
+      "tickers": [
+        "NRG"
+      ],
+      "exchanges": [
+        "NYSE"
+      ],
+      "fetchedAt": "2026-12-18T13:56:17.227Z",
+      "responseSha256": "a3ec1af2c00ff740bd34231150551b8208b0e4caa44a439e5573a63402e3dd07",
+      "sourceUrl": "https://data.sec.gov/submissions/CIK0001013871.json"
+    },
+    {
+      "cik": 1018724,
+      "ticker": "AMZN",
+      "secName": "AMAZON COM INC",
+      "sic": 5961,
+      "sicDescription": "Retail-Catalog & Mail-Order Houses",
+      "sicMajorGroup": "59",
+      "secDivision": "Retail",
+      "tickers": [
+        "AMZN"
+      ],
+      "exchanges": [
+        "Nasdaq"
+      ],
+      "fetchedAt": "2026-12-18T13:56:18.117Z",
+      "responseSha256": "718793cf61a484505c028d5d5fa3e0ae623a76f8e30f3b1a095fe36d00119d7b",
+      "sourceUrl": "https://data.sec.gov/submissions/CIK0001018724.json"
+    },
+    {
+      "cik": 1020569,
+      "ticker": "IRM",
+      "secName": "IRON MOUNTAIN INC",
+      "sic": 6798,
+      "sicDescription": "Real Estate Investment Trusts",
+      "sicMajorGroup": "67",
+      "secDivision": "Financials",
+      "tickers": [
+        "IRM"
+      ],
+      "exchanges": [
+        "NYSE"
+      ],
+      "fetchedAt": "2026-12-18T13:56:18.973Z",
+      "responseSha256": "d3840dbeb0febad4719d986432fb47e483c923c2c0b8ca287b98be36138351fc",
+      "sourceUrl": "https://data.sec.gov/submissions/CIK0001020569.json"
+    },
+    {
+      "cik": 1024478,
+      "ticker": "ROK",
+      "secName": "ROCKWELL AUTOMATION, INC",
+      "sic": 3829,
+      "sicDescription": "Measuring & Controlling Devices, NEC",
+      "sicMajorGroup": "38",
+      "secDivision": "Manufacturing",
+      "tickers": [
+        "ROK"
+      ],
+      "exchanges": [
+        "NYSE"
+      ],
+      "fetchedAt": "2026-12-18T13:56:19.972Z",
+      "responseSha256": "3c89e56ce697e6148cbb7627e42aa65e391e01acba722f06361c92d686a0bace",
+      "sourceUrl": "https://data.sec.gov/submissions/CIK0001024478.json"
+    },
+    {
+      "cik": 1032033,
+      "ticker": "SLMBP",
+      "secName": "SLM Corp",
+      "sic": 6141,
+      "sicDescription": "Personal Credit Institutions",
+      "sicMajorGroup": "61",
+      "secDivision": "Financials",
+      "tickers": [
+        "SLM",
+        "SLMBP"
+      ],
+      "exchanges": [
+        "Nasdaq",
+        "Nasdaq"
+      ],
+      "fetchedAt": "2026-12-18T13:56:20.657Z",
+      "responseSha256": "36761a5a8778383d5f61b9e74cd231fcc393c83d76bfea7d491d5b7db8d3b0d8",
+      "sourceUrl": "https://data.sec.gov/submissions/CIK0001032033.json"
+    },
+    {
+      "cik": 1035267,
+      "ticker": "ISRG",
+      "secName": "INTUITIVE SURGICAL INC",
+      "sic": 3842,
+      "sicDescription": "Orthopedic, Prosthetic & Surgical Appliances & Supplies",
+      "sicMajorGroup": "38",
+      "secDivision": "Manufacturing",
+      "tickers": [
+        "ISRG"
+      ],
+      "exchanges": [
+        "Nasdaq"
+      ],
+      "fetchedAt": "2026-12-18T13:56:21.575Z",
+      "responseSha256": "51e31801b45f9c531ee2a276de97e00f0449b5e02771e5b18271d027db325f0d",
+      "sourceUrl": "https://data.sec.gov/submissions/CIK0001035267.json"
+    },
+    {
+      "cik": 1043277,
+      "ticker": "CHRW",
+      "secName": "C. H. ROBINSON WORLDWIDE, INC.",
+      "sic": 4731,
+      "sicDescription": "Arrangement of  Transportation of  Freight & Cargo",
+      "sicMajorGroup": "47",
+      "secDivision": "Utilities",
+      "tickers": [
+        "CHRW"
+      ],
+      "exchanges": [
+        "Nasdaq"
+      ],
+      "fetchedAt": "2026-12-18T13:56:22.834Z",
+      "responseSha256": "c73ab0339e222167e3fe06ae9d3b8c718f12be150372d783c4813bee3bff6487",
+      "sourceUrl": "https://data.sec.gov/submissions/CIK0001043277.json"
+    },
+    {
+      "cik": 1047862,
+      "ticker": "ED",
+      "secName": "CONSOLIDATED EDISON INC",
+      "sic": 4931,
+      "sicDescription": "Electric & Other Services Combined",
+      "sicMajorGroup": "49",
+      "secDivision": "Wholesale",
+      "tickers": [
+        "ED"
+      ],
+      "exchanges": [
+        "NYSE"
+      ],
+      "fetchedAt": "2026-12-18T13:56:23.740Z",
+      "responseSha256": "f09aa634f17f7e1f987cd3762ec4f67ab56cf3eba2568bcff365ffe1e677ca34",
+      "sourceUrl": "https://data.sec.gov/submissions/CIK0001047862.json"
+    },
+    {
+      "cik": 1050915,
+      "ticker": "PWR",
+      "secName": "QUANTA SERVICES, INC.",
+      "sic": 1731,
+      "sicDescription": "Electrical Work",
+      "sicMajorGroup": "17",
+      "secDivision": "Construction",
+      "tickers": [
+        "PWR"
+      ],
+      "exchanges": [
+        "NYSE"
+      ],
+      "fetchedAt": "2026-12-18T13:56:24.658Z",
+      "responseSha256": "339184dd2321a2503b5227d85f96bc4a32cf3de82a5e3c3ccfc6ed41a53b6c99",
+      "sourceUrl": "https://data.sec.gov/submissions/CIK0001050915.json"
+    },
+    {
+      "cik": 1058090,
+      "ticker": "CMG",
+      "secName": "CHIPOTLE MEXICAN GRILL INC",
+      "sic": 5812,
+      "sicDescription": "Retail-Eating  Places",
+      "sicMajorGroup": "58",
+      "secDivision": "Retail",
+      "tickers": [
+        "CMG"
+      ],
+      "exchanges": [
+        "NYSE"
+      ],
+      "fetchedAt": "2026-12-18T13:56:25.345Z",
+      "responseSha256": "ea3cbbae152a025f025e4bac09254bf239068115ffd668ba31968ec0cb53c1b7",
+      "sourceUrl": "https://data.sec.gov/submissions/CIK0001058090.json"
+    },
+    {
+      "cik": 1058290,
+      "ticker": "CTSH",
+      "secName": "COGNIZANT TECHNOLOGY SOLUTIONS CORP",
+      "sic": 7371,
+      "sicDescription": "Services-Computer Programming Services",
+      "sicMajorGroup": "73",
+      "secDivision": "Services",
+      "tickers": [
+        "CTSH"
+      ],
+      "exchanges": [
+        "Nasdaq"
+      ],
+      "fetchedAt": "2026-12-18T13:56:26.667Z",
+      "responseSha256": "eabe824821e90a510bd629d272ab1eb8fe8cc085b6518886131864aeb9cccce6",
+      "sourceUrl": "https://data.sec.gov/submissions/CIK0001058290.json"
+    },
+    {
+      "cik": 1064728,
+      "ticker": "BTU",
+      "secName": "PEABODY ENERGY CORP",
+      "sic": 1221,
+      "sicDescription": "Bituminous Coal & Lignite Surface Mining",
+      "sicMajorGroup": "12",
+      "secDivision": "Mining",
+      "tickers": [
+        "BTU"
+      ],
+      "exchanges": [
+        "NYSE"
+      ],
+      "fetchedAt": "2026-12-18T13:56:28.119Z",
+      "responseSha256": "ff62fa52eabceed1a7d38b585f4d001f85481fbec501eb4bd17ff62b102044b9",
+      "sourceUrl": "https://data.sec.gov/submissions/CIK0001064728.json"
+    },
+    {
+      "cik": 1065088,
+      "ticker": "EBAY",
+      "secName": "EBAY INC",
+      "sic": 7389,
+      "sicDescription": "Services-Business Services, NEC",
+      "sicMajorGroup": "73",
+      "secDivision": "Services",
+      "tickers": [
+        "EBAY"
+      ],
+      "exchanges": [
+        "Nasdaq"
+      ],
+      "fetchedAt": "2026-12-18T13:56:28.805Z",
+      "responseSha256": "f68d53d061ed41974ac49ba6fa217c2694814c841f1790695e90fe3d2e6733ba",
+      "sourceUrl": "https://data.sec.gov/submissions/CIK0001065088.json"
+    },
+    {
+      "cik": 1065280,
+      "ticker": "NFLX",
+      "secName": "NETFLIX INC",
+      "sic": 7841,
+      "sicDescription": "Services-Video Tape Rental",
+      "sicMajorGroup": "78",
+      "secDivision": "Services",
+      "tickers": [
+        "NFLX"
+      ],
+      "exchanges": [
+        "Nasdaq"
+      ],
+      "fetchedAt": "2026-12-18T13:56:29.701Z",
+      "responseSha256": "c300d8a9a7e587c099c20227c25fcad65b189f8b816f8a1f6f9dcd3b106a560b",
+      "sourceUrl": "https://data.sec.gov/submissions/CIK0001065280.json"
+    },
+    {
+      "cik": 1070750,
+      "ticker": "HST",
+      "secName": "HOST HOTELS & RESORTS, INC.",
+      "sic": 6798,
+      "sicDescription": "Real Estate Investment Trusts",
+      "sicMajorGroup": "67",
+      "secDivision": "Financials",
+      "tickers": [
+        "HST"
+      ],
+      "exchanges": [
+        "Nasdaq"
+      ],
+      "fetchedAt": "2026-12-18T13:56:31.182Z",
+      "responseSha256": "b096b17e3332f2f1dd4fe3e033d04c91a5d663e83a8b14aa506b3af4266786c0",
+      "sourceUrl": "https://data.sec.gov/submissions/CIK0001070750.json"
+    },
+    {
+      "cik": 1090872,
+      "ticker": "A",
+      "secName": "AGILENT TECHNOLOGIES, INC.",
+      "sic": 3826,
+      "sicDescription": "Laboratory Analytical Instruments",
+      "sicMajorGroup": "38",
+      "secDivision": "Manufacturing",
+      "tickers": [
+        "A"
+      ],
+      "exchanges": [
+        "NYSE"
+      ],
+      "fetchedAt": "2026-12-18T13:56:32.441Z",
+      "responseSha256": "445ee1f1a22fcc3be4e80d23901d7242b992c378c6e49e7a3d5a7740dbaa07b2",
+      "sourceUrl": "https://data.sec.gov/submissions/CIK0001090872.json"
+    },
+    {
+      "cik": 1099800,
+      "ticker": "EW",
+      "secName": "Edwards Lifesciences Corp",
+      "sic": 3842,
+      "sicDescription": "Orthopedic, Prosthetic & Surgical Appliances & Supplies",
+      "sicMajorGroup": "38",
+      "secDivision": "Manufacturing",
+      "tickers": [
+        "EW"
+      ],
+      "exchanges": [
+        "NYSE"
+      ],
+      "fetchedAt": "2026-12-18T13:56:33.094Z",
+      "responseSha256": "d7c1565bdf057e7a6d5da5904a996efd20a9f2cdb3d9f6edb24688720650c99c",
+      "sourceUrl": "https://data.sec.gov/submissions/CIK0001099800.json"
+    },
+    {
+      "cik": 1121788,
+      "ticker": "GRMN",
+      "secName": "GARMIN LTD",
+      "sic": 3812,
+      "sicDescription": "Search, Detection, Navigation, Guidance, Aeronautical Sys",
+      "sicMajorGroup": "38",
+      "secDivision": "Manufacturing",
+      "tickers": [
+        "GRMN"
+      ],
+      "exchanges": [
+        "NYSE"
+      ],
+      "fetchedAt": "2026-12-18T13:56:33.764Z",
+      "responseSha256": "73292cde3ea436a88bb7548c543cca89b99ff39df646a98773d57110584ba8a4",
+      "sourceUrl": "https://data.sec.gov/submissions/CIK0001121788.json"
+    },
+    {
+      "cik": 1124198,
+      "ticker": "FLR",
+      "secName": "FLUOR CORP",
+      "sic": 1600,
+      "sicDescription": "Heavy Construction Other Than Bldg Const - Contractors",
+      "sicMajorGroup": "16",
+      "secDivision": "Construction",
+      "tickers": [
+        "FLR"
+      ],
+      "exchanges": [
+        "NYSE"
+      ],
+      "fetchedAt": "2026-12-18T13:56:34.431Z",
+      "responseSha256": "dd602daa8031ca9fede881d0467f6fec9b192178e541155026778a7257c81478",
+      "sourceUrl": "https://data.sec.gov/submissions/CIK0001124198.json"
+    },
+    {
+      "cik": 1130310,
+      "ticker": "CNP",
+      "secName": "CENTERPOINT ENERGY INC",
+      "sic": 4911,
+      "sicDescription": "Electric Services",
+      "sicMajorGroup": "49",
+      "secDivision": "Wholesale",
+      "tickers": [
+        "CNP"
+      ],
+      "exchanges": [
+        "NYSE"
+      ],
+      "fetchedAt": "2026-12-18T13:56:35.328Z",
+      "responseSha256": "52f026a8ad1c6583dd7575a14786216e9e81ec0414f8767d3d9d1a514a5476bd",
+      "sourceUrl": "https://data.sec.gov/submissions/CIK0001130310.json"
+    },
+    {
+      "cik": 1137774,
+      "ticker": "PFH",
+      "secName": "PRUDENTIAL FINANCIAL INC",
+      "sic": 6311,
+      "sicDescription": "Life Insurance",
+      "sicMajorGroup": "63",
+      "secDivision": "Financials",
+      "tickers": [
+        "PRU",
+        "PFH",
+        "PRH",
+        "PRS"
+      ],
+      "exchanges": [
+        "NYSE",
+        "NYSE",
+        "NYSE",
+        "NYSE"
+      ],
+      "fetchedAt": "2026-12-18T13:56:35.770Z",
+      "responseSha256": "ec37452a09e850da4be0291ea6e191fb133c2896c9d4108eb44ec7cbb3868bc0",
+      "sourceUrl": "https://data.sec.gov/submissions/CIK0001137774.json"
+    },
+    {
+      "cik": 1137789,
+      "ticker": "STX",
+      "secName": "Seagate Technology Holdings plc",
+      "sic": 3572,
+      "sicDescription": "Computer Storage Devices",
+      "sicMajorGroup": "35",
+      "secDivision": "Manufacturing",
+      "tickers": [
+        "STX"
+      ],
+      "exchanges": [
+        "Nasdaq"
+      ],
+      "fetchedAt": "2026-12-18T13:56:36.452Z",
+      "responseSha256": "bc0b6bee46570e6842407d4a62756e48613fc4f1ba6cefd8a51b6a831b7fd1c3",
+      "sourceUrl": "https://data.sec.gov/submissions/CIK0001137789.json"
+    },
+    {
+      "cik": 1163165,
+      "ticker": "COP",
+      "secName": "CONOCOPHILLIPS",
+      "sic": 2911,
+      "sicDescription": "Petroleum Refining",
+      "sicMajorGroup": "29",
+      "secDivision": "Manufacturing",
+      "tickers": [
+        "COP"
+      ],
+      "exchanges": [
+        "NYSE"
+      ],
+      "fetchedAt": "2026-12-18T13:56:37.704Z",
+      "responseSha256": "e052ec11ea9cd209ffbdb6f36a80208ece110522242d5266dadf589bec96faac",
+      "sourceUrl": "https://data.sec.gov/submissions/CIK0001163165.json"
+    },
+    {
+      "cik": 1163739,
+      "ticker": "NBR",
+      "secName": "NABORS INDUSTRIES LTD",
+      "sic": 1381,
+      "sicDescription": "Drilling Oil & Gas Wells",
+      "sicMajorGroup": "13",
+      "secDivision": "Mining",
+      "tickers": [
+        "NBR"
+      ],
+      "exchanges": [
+        "NYSE"
+      ],
+      "fetchedAt": "2026-12-18T13:56:38.734Z",
+      "responseSha256": "57e20c3aa0d36008b4a51b88a956cc9e1045912bed3052cee15e1cd656d3668f",
+      "sourceUrl": "https://data.sec.gov/submissions/CIK0001163739.json"
+    },
+    {
+      "cik": 1166691,
+      "ticker": "CCZ",
+      "secName": "COMCAST CORP",
+      "sic": 4841,
+      "sicDescription": "Cable & Other Pay Television Services",
+      "sicMajorGroup": "48",
+      "secDivision": "Utilities",
+      "tickers": [
+        "CMCSA",
+        "CCZ"
+      ],
+      "exchanges": [
+        "Nasdaq",
+        "NYSE"
+      ],
+      "fetchedAt": "2026-12-18T13:56:39.596Z",
+      "responseSha256": "1ee8a07731470c18f6b6eb0d3575f0e298c9c91b1fc16b4d2fc561c75406b19c",
+      "sourceUrl": "https://data.sec.gov/submissions/CIK0001166691.json"
+    },
+    {
+      "cik": 1174922,
+      "ticker": "WYNN",
+      "secName": "WYNN RESORTS LTD",
+      "sic": 7011,
+      "sicDescription": "Hotels & Motels",
+      "sicMajorGroup": "70",
+      "secDivision": "Services",
+      "tickers": [
+        "WYNN"
+      ],
+      "exchanges": [
+        "Nasdaq"
+      ],
+      "fetchedAt": "2026-12-18T13:56:43.497Z",
+      "responseSha256": "bad296a9250ae0996ae98ef2e5cdd1d83d23a5ab45dfdaf9e461ecdf9b1dea56",
+      "sourceUrl": "https://data.sec.gov/submissions/CIK0001174922.json"
+    },
+    {
+      "cik": 1285785,
+      "ticker": "MOS",
+      "secName": "MOSAIC CO",
+      "sic": 2870,
+      "sicDescription": "Agricultural Chemicals",
+      "sicMajorGroup": "28",
+      "secDivision": "Manufacturing",
+      "tickers": [
+        "MOS"
+      ],
+      "exchanges": [
+        "NYSE"
+      ],
+      "fetchedAt": "2026-12-18T13:56:44.416Z",
+      "responseSha256": "163875bedd155b7aa85de77f69a42abbc9ef4bfd0f94e39df920982b3562e222",
+      "sourceUrl": "https://data.sec.gov/submissions/CIK0001285785.json"
+    },
+    {
+      "cik": 1326380,
+      "ticker": "GME",
+      "secName": "GameStop Corp.",
+      "sic": 5734,
+      "sicDescription": "Retail-Computer & Computer Software Stores",
+      "sicMajorGroup": "57",
+      "secDivision": "Retail",
+      "tickers": [
+        "GME"
+      ],
+      "exchanges": [
+        "NYSE"
+      ],
+      "fetchedAt": "2026-12-18T13:56:45.232Z",
+      "responseSha256": "5dd900b02b89de12c16b82264e5b1c2353bd0389ab511281be5aaff3f72985ed",
+      "sourceUrl": "https://data.sec.gov/submissions/CIK0001326380.json"
+    },
+    {
+      "cik": 1341439,
+      "ticker": "ORCL",
+      "secName": "ORACLE CORP",
+      "sic": 7372,
+      "sicDescription": "Services-Prepackaged Software",
+      "sicMajorGroup": "73",
+      "secDivision": "Services",
+      "tickers": [
+        "ORCL",
+        "ORCL-PD"
+      ],
+      "exchanges": [
+        "NYSE",
+        "NYSE"
+      ],
+      "fetchedAt": "2026-12-18T13:56:46.048Z",
+      "responseSha256": "adaa18e843f9b1c902063816b07e7167392ecfe18b4551c04125ffb8a2525558",
+      "sourceUrl": "https://data.sec.gov/submissions/CIK0001341439.json"
+    },
+    {
+      "cik": 1365135,
+      "ticker": "WU",
+      "secName": "Western Union CO",
+      "sic": 7389,
+      "sicDescription": "Services-Business Services, NEC",
+      "sicMajorGroup": "73",
+      "secDivision": "Services",
+      "tickers": [
+        "WU"
+      ],
+      "exchanges": [
+        "NYSE"
+      ],
+      "fetchedAt": "2026-12-18T13:56:47.169Z",
+      "responseSha256": "4206e3b368e77b027d808c0fe393b320c95830261e6006d4d89b17387ad2daf5",
+      "sourceUrl": "https://data.sec.gov/submissions/CIK0001365135.json"
+    },
+    {
+      "cik": 1385157,
+      "ticker": "TEL",
+      "secName": "TE Connectivity plc",
+      "sic": 5065,
+      "sicDescription": "Wholesale-Electronic Parts & Equipment, NEC",
+      "sicMajorGroup": "50",
+      "secDivision": "Wholesale",
+      "tickers": [
+        "TEL"
+      ],
+      "exchanges": [
+        "NYSE"
+      ],
+      "fetchedAt": "2026-12-18T13:56:47.872Z",
+      "responseSha256": "bb5c81cb4b29579eb95e4103b8b50803eab70995dcebcda61f1974380c2e15fc",
+      "sourceUrl": "https://data.sec.gov/submissions/CIK0001385157.json"
+    },
+    {
+      "cik": 1390777,
+      "ticker": "BNY",
+      "secName": "Bank of New York Mellon Corp",
+      "sic": 6022,
+      "sicDescription": "State Commercial Banks",
+      "sicMajorGroup": "60",
+      "secDivision": "Financials",
+      "tickers": [
+        "BNY",
+        "BNY-PK"
+      ],
+      "exchanges": [
+        "NYSE",
+        "NYSE"
+      ],
+      "fetchedAt": "2026-12-18T13:56:49.321Z",
+      "responseSha256": "3a488e9531ed6c8506efca6a4bf1961f2e844c4d9678e085507c69d3905f6a09",
+      "sourceUrl": "https://data.sec.gov/submissions/CIK0001390777.json"
+    },
+    {
+      "cik": 1396009,
+      "ticker": "VMC",
+      "secName": "Vulcan Materials CO",
+      "sic": 1400,
+      "sicDescription": "Mining & Quarrying of  Nonmetallic Minerals (No Fuels)",
+      "sicMajorGroup": "14",
+      "secDivision": "Mining",
+      "tickers": [
+        "VMC"
+      ],
+      "exchanges": [
+        "NYSE"
+      ],
+      "fetchedAt": "2026-12-18T13:56:50.253Z",
+      "responseSha256": "7c1111a5bb8360fe37a2218b1cb5683e44d9e13799f19fc5a28e4bb23f78943a",
+      "sourceUrl": "https://data.sec.gov/submissions/CIK0001396009.json"
+    },
+    {
+      "cik": 1403161,
+      "ticker": "V",
+      "secName": "VISA INC.",
+      "sic": 7389,
+      "sicDescription": "Services-Business Services, NEC",
+      "sicMajorGroup": "73",
+      "secDivision": "Services",
+      "tickers": [
+        "V"
+      ],
+      "exchanges": [
+        "NYSE"
+      ],
+      "fetchedAt": "2026-12-18T13:56:50.907Z",
+      "responseSha256": "e051c18259b9eaed9eadb7d6de829eb4ba9fe6f7cb02fb9e7afe0a5b67c72acc",
+      "sourceUrl": "https://data.sec.gov/submissions/CIK0001403161.json"
+    },
+    {
+      "cik": 1413329,
+      "ticker": "PM",
+      "secName": "Philip Morris International Inc.",
+      "sic": 2111,
+      "sicDescription": "Cigarettes",
+      "sicMajorGroup": "21",
+      "secDivision": "Manufacturing",
+      "tickers": [
+        "PM"
+      ],
+      "exchanges": [
+        "NYSE"
+      ],
+      "fetchedAt": "2026-12-18T13:56:51.834Z",
+      "responseSha256": "c2ba4995fd5550c1a63a7523676acb8a505bae476856db0c90c8c8478f5465db",
+      "sourceUrl": "https://data.sec.gov/submissions/CIK0001413329.json"
+    },
+    {
+      "cik": 1467373,
+      "ticker": "ACN",
+      "secName": "Accenture plc",
+      "sic": 7389,
+      "sicDescription": "Services-Business Services, NEC",
+      "sicMajorGroup": "73",
+      "secDivision": "Services",
+      "tickers": [
+        "ACN"
+      ],
+      "exchanges": [
+        "NYSE"
+      ],
+      "fetchedAt": "2026-12-18T13:56:52.498Z",
+      "responseSha256": "140bb0a3eb1edbfae254b8fcc39c1dca790aa33be4362002d055373db292c275",
+      "sourceUrl": "https://data.sec.gov/submissions/CIK0001467373.json"
+    },
+    {
+      "cik": 1506307,
+      "ticker": "KMI",
+      "secName": "KINDER MORGAN, INC.",
+      "sic": 4922,
+      "sicDescription": "Natural Gas Transmission",
+      "sicMajorGroup": "49",
+      "secDivision": "Wholesale",
+      "tickers": [
+        "KMI",
+        "EP-PC"
+      ],
+      "exchanges": [
+        "NYSE",
+        "NYSE"
+      ],
+      "fetchedAt": "2026-12-18T13:56:53.196Z",
+      "responseSha256": "8dc1156492d9dde46d5fd9eae0ec593518dc8f7f5afea21ae32da771f93bcb70",
+      "sourceUrl": "https://data.sec.gov/submissions/CIK0001506307.json"
+    },
+    {
+      "cik": 1526520,
+      "ticker": "TRIP",
+      "secName": "TripAdvisor, Inc.",
+      "sic": 7370,
+      "sicDescription": "Services-Computer Programming, Data Processing, Etc.",
+      "sicMajorGroup": "73",
+      "secDivision": "Services",
+      "tickers": [
+        "TRIP"
+      ],
+      "exchanges": [
+        "Nasdaq"
+      ],
+      "fetchedAt": "2026-12-18T13:56:54.696Z",
+      "responseSha256": "fc5408000978b004f698d12b6ecfa048dcc46a74f94708b00a7d6ca309033cfb",
+      "sourceUrl": "https://data.sec.gov/submissions/CIK0001526520.json"
+    },
+    {
+      "cik": 1551152,
+      "ticker": "ABBV",
+      "secName": "AbbVie Inc.",
+      "sic": 2834,
+      "sicDescription": "Pharmaceutical Preparations",
+      "sicMajorGroup": "28",
+      "secDivision": "Manufacturing",
+      "tickers": [
+        "ABBV"
+      ],
+      "exchanges": [
+        "NYSE"
+      ],
+      "fetchedAt": "2026-12-18T13:56:55.314Z",
+      "responseSha256": "ab82391464c4064d1bc5e655d5976cc5e0b9040ed64fa7d0c3759132fc951829",
+      "sourceUrl": "https://data.sec.gov/submissions/CIK0001551152.json"
+    },
+    {
+      "cik": 1551182,
+      "ticker": "ETN",
+      "secName": "Eaton Corp plc",
+      "sic": 3590,
+      "sicDescription": "Misc Industrial & Commercial Machinery & Equipment",
+      "sicMajorGroup": "35",
+      "secDivision": "Manufacturing",
+      "tickers": [
+        "ETN"
+      ],
+      "exchanges": [
+        "NYSE"
+      ],
+      "fetchedAt": "2026-12-18T13:56:55.972Z",
+      "responseSha256": "2fab42a408e47a68e4e252043b3efa2175244b170c287ae5a3e4bbb694a03e20",
+      "sourceUrl": "https://data.sec.gov/submissions/CIK0001551182.json"
+    },
+    {
+      "cik": 1564708,
+      "ticker": "NWSA",
+      "secName": "NEWS CORP",
+      "sic": 2711,
+      "sicDescription": "Newspapers: Publishing or  Publishing & Printing",
+      "sicMajorGroup": "27",
+      "secDivision": "Manufacturing",
+      "tickers": [
+        "NWSA",
+        "NWS",
+        "NWSLL"
+      ],
+      "exchanges": [
+        "Nasdaq",
+        "Nasdaq",
+        "OTC"
+      ],
+      "fetchedAt": "2026-12-18T13:56:56.640Z",
+      "responseSha256": "37be9b342619ef87dab8610a50a45a473a48d9d1147c46dfff267878cd00305c",
+      "sourceUrl": "https://data.sec.gov/submissions/CIK0001564708.json"
+    },
+    {
+      "cik": 1585364,
+      "ticker": "PRGO",
+      "secName": "PERRIGO Co plc",
+      "sic": 2834,
+      "sicDescription": "Pharmaceutical Preparations",
+      "sicMajorGroup": "28",
+      "secDivision": "Manufacturing",
+      "tickers": [
+        "PRGO"
+      ],
+      "exchanges": [
+        "NYSE"
+      ],
+      "fetchedAt": "2026-12-18T13:56:57.573Z",
+      "responseSha256": "7eea3916e8d3abd1cfe169a852fe264cc451f99bd157db100be8c80d7aff355c",
+      "sourceUrl": "https://data.sec.gov/submissions/CIK0001585364.json"
+    },
+    {
+      "cik": 1613103,
+      "ticker": "MDT",
+      "secName": "Medtronic plc",
+      "sic": 3845,
+      "sicDescription": "Electromedical & Electrotherapeutic Apparatus",
+      "sicMajorGroup": "38",
+      "secDivision": "Manufacturing",
+      "tickers": [
+        "MDT"
+      ],
+      "exchanges": [
+        "NYSE"
+      ],
+      "fetchedAt": "2026-12-18T13:56:58.786Z",
+      "responseSha256": "90c42c9fbb12aca552a7be43be548d86615e31cb26c48fa336cded05d2f2f19d",
+      "sourceUrl": "https://data.sec.gov/submissions/CIK0001613103.json"
+    },
+    {
+      "cik": 1675149,
+      "ticker": "AA",
+      "secName": "Alcoa Corp",
+      "sic": 3334,
+      "sicDescription": "Primary Production of  Aluminum",
+      "sicMajorGroup": "33",
+      "secDivision": "Manufacturing",
+      "tickers": [
+        "AA"
+      ],
+      "exchanges": [
+        "NYSE"
+      ],
+      "fetchedAt": "2026-12-18T13:57:00.054Z",
+      "responseSha256": "e0acd720e54b57d54c78bbe1ea46915c22a8e78db64d732f73cdbf8841ae66ff",
+      "sourceUrl": "https://data.sec.gov/submissions/CIK0001675149.json"
+    },
+    {
+      "cik": 1699150,
+      "ticker": "IR",
+      "secName": "Ingersoll Rand Inc.",
+      "sic": 3560,
+      "sicDescription": "General Industrial Machinery & Equipment",
+      "sicMajorGroup": "35",
+      "secDivision": "Manufacturing",
+      "tickers": [
+        "IR"
+      ],
+      "exchanges": [
+        "NYSE"
+      ],
+      "fetchedAt": "2026-12-18T13:57:00.917Z",
+      "responseSha256": "6ca094b45fe8131652e85bd8cdb69e81acf0aa0c145e4d9b8531986b99e860b3",
+      "sourceUrl": "https://data.sec.gov/submissions/CIK0001699150.json"
+    },
+    {
+      "cik": 1701605,
+      "ticker": "BKR",
+      "secName": "Baker Hughes Co",
+      "sic": 3533,
+      "sicDescription": "Oil & Gas Field Machinery & Equipment",
+      "sicMajorGroup": "35",
+      "secDivision": "Manufacturing",
+      "tickers": [
+        "BKR"
+      ],
+      "exchanges": [
+        "Nasdaq"
+      ],
+      "fetchedAt": "2026-12-18T13:57:01.594Z",
+      "responseSha256": "b844d80baf30ad19fa90983367d3157604bd59f2c1d8d2aeca60baf6d4bd410e",
+      "sourceUrl": "https://data.sec.gov/submissions/CIK0001701605.json"
+    },
+    {
+      "cik": 1703056,
+      "ticker": "ADT",
+      "secName": "ADT Inc.",
+      "sic": 7381,
+      "sicDescription": "Services-Detective, Guard & Armored Car Services",
+      "sicMajorGroup": "73",
+      "secDivision": "Services",
+      "tickers": [
+        "ADT"
+      ],
+      "exchanges": [
+        "NYSE"
+      ],
+      "fetchedAt": "2026-12-18T13:57:02.913Z",
+      "responseSha256": "80315692f58b0d6b748201313add9ddfdd510ab667e45f352055686b8f9314e0",
+      "sourceUrl": "https://data.sec.gov/submissions/CIK0001703056.json"
+    },
+    {
+      "cik": 1744489,
+      "ticker": "DIS",
+      "secName": "Walt Disney Co",
+      "sic": 7990,
+      "sicDescription": "Services-Miscellaneous Amusement & Recreation",
+      "sicMajorGroup": "79",
+      "secDivision": "Services",
+      "tickers": [
+        "DIS"
+      ],
+      "exchanges": [
+        "NYSE"
+      ],
+      "fetchedAt": "2026-12-18T13:57:03.983Z",
+      "responseSha256": "a7a3a5a8105cd1664d4e3e019aaedefb16aca9c887937eec8e88a47d4c56b4fd",
+      "sourceUrl": "https://data.sec.gov/submissions/CIK0001744489.json"
+    },
+    {
+      "cik": 1770450,
+      "ticker": "XRX",
+      "secName": "Xerox Holdings Corp",
+      "sic": 3577,
+      "sicDescription": "Computer Peripheral Equipment, NEC",
+      "sicMajorGroup": "35",
+      "secDivision": "Manufacturing",
+      "tickers": [
+        "XRX",
+        "XRXDW"
+      ],
+      "exchanges": [
+        "Nasdaq",
+        "Nasdaq"
+      ],
+      "fetchedAt": "2026-12-18T13:57:04.529Z",
+      "responseSha256": "88c21229d94abc890da043a7fa7fa6766f50f918c329ee75a677c561dafec1ad",
+      "sourceUrl": "https://data.sec.gov/submissions/CIK0001770450.json"
+    },
+    {
+      "cik": 2012383,
+      "ticker": "BLK",
+      "secName": "BlackRock, Inc.",
+      "sic": 6211,
+      "sicDescription": "Security Brokers, Dealers & Flotation Companies",
+      "sicMajorGroup": "62",
+      "secDivision": "Financials",
+      "tickers": [
+        "BLK"
+      ],
+      "exchanges": [
+        "NYSE"
+      ],
+      "fetchedAt": "2026-12-18T13:57:05.365Z",
+      "responseSha256": "d98afb475725b2673f26ac3ffcd2d2a59486a15c57bca10174fe9e05bff4e2d1",
+      "sourceUrl": "https://data.sec.gov/submissions/CIK0002012383.json"
+    }
+  ],
+  "errors": []
+}

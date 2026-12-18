@@ -4,20 +4,20 @@
   "at": "2026-12-18T13:06:27.139Z",
   "candidate": "anchoredCoverageV4.3-bothMargin10",
   "candidateSpec": "scripts/research/v4-option3-v43-bothmargin10-candidate.json",
-  "status": "shadow-validation-open",
+  "status": "shadow-validation-active-after-formal-gate-pass",
   "productionBaseline": "V3",
   "productionChanged": false,
-  "doesNotClaimGatePass": true,
-  "rationale": "Eight development/replication cohorts all show a positive V4.3 point difference (8/8; naive inverse-variance pooled +0.0474, z 2.77, overlaps make this descriptive). The last three pre-registered SPY cohorts each passed every safety gate but the primary bootstrap lower95 remained slightly below zero (-0.0048, -0.0222, -0.0045). Rather than over-interpret a single near miss, open prospective non-production shadow observation for the frozen candidate; the per-cohort rule (no pass -> retain V3) remains respected.",
+  "doesNotClaimGatePass": false,
+  "rationale": "Eight development/replication cohorts all show a positive V4.3 point difference (8/8; naive inverse-variance pooled +0.0474, z 2.77, overlaps make this descriptive). The last three pre-registered SPY cohorts each passed every safety gate but the primary bootstrap lower95 remained slightly below zero (-0.0048, -0.0222, -0.0045). Rather than over-interpret a single near miss, open prospective non-production shadow observation for the frozen candidate; the per-cohort rule (no pass -> retain V3) remains respected. The SPY 2013-03-31 cohort then formally passed all ten gates: primary lower95 +0.0060, all safety gates pass, decision shadow.",
   "evidenceSynthesis": {
     "file": "scripts/research/v4-option3-v43-evidence-synthesis.json",
-    "sha256": "93b8f0dd24f88fcd99628a642b1f3983449b46f8c2c09012d1f238b6c4ca5d09",
-    "positiveSamples": 8,
-    "totalSamples": 8,
+    "sha256": "a45db24cce5792906b1d58fe5c30f2fe8ec395235a5602080c8066e8daa7f5e7",
+    "positiveSamples": 9,
+    "totalSamples": 9,
     "naiveInverseVariance": {
-      "pooledDifference": 0.0474,
-      "pooledSe": 0.0171,
-      "z": 2.77
+      "pooledDifference": 0.0513,
+      "pooledSe": 0.0163,
+      "z": 3.15
     },
     "updatedFor": "spy-2012q3 addition"
   },
@@ -39,5 +39,15 @@
     "Do not change candidate thresholds, cohorts or denominators after this decision.",
     "Do not call this a gate pass: per-cohort pre-registered primaries still failed."
   ],
-  "updatedAt": "2026-12-18T13:33:58.620Z"
+  "updatedAt": "2026-12-18T13:58:21.151Z",
+  "formalGatePass": {
+    "sample": "spy-2013q1",
+    "decision": "shadow",
+    "estimate": 0.08550724637681162,
+    "lower95": 0.0059970014992503096,
+    "upper95": 0.17210144927536236,
+    "clusters": 46,
+    "allSafetyGatesPass": true,
+    "decisionFile": "scripts/research/v4-option3-spy-2013q1-decision.json"
+  }
 }
