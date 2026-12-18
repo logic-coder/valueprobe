@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "id": "anchoredCoverageV4.3-bothMargin10",
+  "parent": "anchoredCoverageV4.2-liteMargin10",
+  "policyVersion": "v4.3-both-margin-10",
+  "status": "frozen-for-next-confirmation",
+  "frozenAt": "2026-12-18T11:24:40.911Z",
+  "definition": {
+    "comparisonValue": "v4.value when v4.pointEstimateAllowed===true, else v3.value",
+    "signalRule": "signal only when (v3.value-price)/v3.value>=0.10 AND (comparisonValue-price)/comparisonValue>=0.10",
+    "thresholds": {
+      "v3Margin": 0.1,
+      "anchoredMargin": 0.1
+    },
+    "missing": "if v3 or comparisonValue is missing/non-positive, no signal"
+  },
+  "development": {
+    "2014-mdy": {
+      "signals": 21,
+      "resolved": 19,
+      "overturned": 13,
+      "primaryRate": 0.684,
+      "baselinePrimaryRate": 0.735,
+      "diff": 0.051,
+      "lower95": -0.059
+    },
+    "2015-mdy-v2": {
+      "signals": 63,
+      "resolved": 46,
+      "overturned": 17,
+      "primaryRate": 0.37,
+      "baselinePrimaryRate": 0.412,
+      "diff": 0.042,
+      "lower95": -0.03
+    },
+    "spy-2015": {
+      "signals": 46,
+      "resolved": 42,
+      "overturned": 31,
+      "primaryRate": 0.738,
+      "baselinePrimaryRate": 0.742,
+      "diff": 0.004,
+      "lower95": -0.065
+    },
+    "spy-2014": {
+      "signals": 44,
+      "resolved": 39,
+      "overturned": 23,
+      "primaryRate": 0.59,
+      "baselinePrimaryRate": 0.686,
+      "diff": 0.096,
+      "lower95": 0.014
+    }
+  },
+  "note": "After the SPY 2014 V4.2 failure, the 4-sample screen showed this simpler double-confirmed margin filter positive on all four samples; only SPY 2014 has a positive bootstrap lower95. Needs a fresh pre-registered cohort (SPY 2013-09-30) before any confirmation claim."
+}

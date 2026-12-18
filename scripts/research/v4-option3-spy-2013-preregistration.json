@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 1,
+  "role": "anchoredCoverageV4.3-deployment-decision-preregistration",
+  "registrationId": "spy-2013-09-30-bothmargin10-v4.3-2013-12-02-v1",
+  "status": "registered-before-scoring",
+  "registeredAt": "2026-12-18T11:42:22.146Z",
+  "candidate": {
+    "id": "anchoredCoverageV4.3-bothMargin10",
+    "policyVersion": "v4.3-both-margin-10",
+    "spec": "scripts/research/v4-option3-v43-bothmargin10-candidate.json",
+    "specSha256": "548c6af8b5f8990ca6161da379ba15beff59a8ecd2c83e1b6fb3a8cafcb921c4",
+    "rule": "signal only when (v3.value-price)/v3.value>=0.10 AND (anchoredValue-price)/anchoredValue>=0.10 where anchoredValue=v4.value if v4.pointEstimateAllowed===true else v3.value"
+  },
+  "cohort": {
+    "name": "SPY S&P 500 annual-report roster 2013-09-30",
+    "accession": "0001193125-13-457894",
+    "form": "N-30D",
+    "periodOfReport": "2013-09-30",
+    "filingDate": "2013-11-29",
+    "acceptedAt": "2013-11-29T17:39:34.000Z",
+    "decisionDate": "2013-12-02",
+    "decisionDateRule": "first US trading session after the N-30D acceptance",
+    "expectedSize": 500,
+    "sourceDocument": "https://www.sec.gov/Archives/edgar/data/884394/000119312513457894/d623691dn30d.htm",
+    "selectionRule": "Every common-stock line in the filing Schedule of Investments; no outcome-based screening; missing quotes/identities stay in the entry universe.",
+    "priorUse": "No prior workspace use found for this accession before registration.",
+    "actualSize": 500,
+    "actualSizeNote": "annual N-30D Schedule of Investments; 500 common-stock lines; total value reconciles exactly to the filing total"
+  },
+  "primaryEstimand": {
+    "definition": "baselinePrimaryRate(V3) - candidatePrimaryRate(anchoredCoverageV4.3 bothMargin10) among signal-bearing outcome-resolved issuers (union of V3 and candidate signals)",
+    "estimator": "issuer-cluster bootstrap one-sided 95% lower bound, seed 7795529, 2000 replicates",
+    "decision": "pass iff point estimate>0 and lower95>0 (strictly)"
+  },
+  "safetyGates": {
+    "minimumResolvedSignals": 7,
+    "maximumUnresolvedShare": 0.25,
+    "economicMargin": 0.02,
+    "maximumRefusalRate": 0.25,
+    "maximumMissedOpportunityRegression": 0.05,
+    "maximumSubgroupOverturnRegression": 0.05,
+    "minimumSectorSignals": 5,
+    "minimumPaired": 20,
+    "comparisonCoverageSizing": "anchored coverage values still available for all v3 estimates; candidate signal set is anchored-margin gated"
+  },
+  "definitions": {
+    "refusalDenominator": "quote-matched entry rows (analogous to previous MDY gate audits); quote-null rows are not priced estimates",
+    "pairedCluster": "outcome-resolved and either candidate or V3 signal",
+    "terminalConsideration": "explicit cash only; any stock consideration would need a valuation rule fixed before scoring"
+  },
+  "decisionRule": "If primaryEstimand passes and all safety gates pass → shadow. Otherwise retain V3. One shot; no outcome supplementation after reading.",
+  "outcomeReadBeforeRegistration": false,
+  "scored": false,
+  "holdingsFile": {
+    "file": "scripts/research/v4-evidence/spy-2013-09-30-holdings.json",
+    "sha256": "2f2777f31555bf9776e255fd7345520cf1b8e271e57365f8c9f74b08d99aeb1d",
+    "count": 500,
+    "totalCommonStockUSD": 144553504942
+  },
+  "identityLeadsFile": {
+    "file": "scripts/research/v4-evidence/spy-500-2013-identity-leads.json",
+    "sha256": "de0399f74f78522069b01a70f68d169ec47268baf874b842723019d4286d311f",
+    "matched": 260,
+    "unmatched": 240
+  },
+  "quoteEvidenceFile": {
+    "file": "scripts/research/v4-evidence/spy-500-2013-quote-evidence.json",
+    "sha256": "33c7f348e06ca7c15a1e31b2ef76e4344fd2cf92740ba071e06bb7474fbe57d5",
+    "decisionAt": "2013-12-02",
+    "settlementDate": "2013-12-03",
+    "matchedQuotes": 170,
+    "unmatchedLeads": 330
+  },
+  "factsAsOfFile": {
+    "file": "scripts/research/v4-evidence/spy-500-companyfacts-asof-2013.json.gz",
+    "sha256": "04c0eb8590113193614d1f948f04de1ce12f20b69359f422dfd8e195733e387a",
+    "issuers": 170,
+    "errors": 0,
+    "cutoff": "2013-12-02"
+  },
+  "entryReplayFile": {
+    "file": "scripts/research/v4-evidence/spy-500-v4-entry-replay-2013.json",
+    "sha256": "d001cac936c226c04ea28f51c41faacc74113db812f5d4eddeeaeef6765d999f",
+    "quoteMatchedRows": 170,
+    "restoredFactsCiks": 170,
+    "v3Estimates": 143,
+    "v4Outputs": 143,
+    "v4PointEstimates": 108,
+    "v4PositiveSignals": 32,
+    "v3PositiveSignalsWithPrice": 43,
+    "statuses": {
+      "ok": 143,
+      "input-missing": 13,
+      "refused": 14
+    }
+  },
+  "entryPanelFrozenBeforeOutcomeRead": true,
+  "candidateSignalCount": 27,
+  "candidateSignalTickers": [
+    "AAPL",
+    "ABT",
+    "AEP",
+    "AMGN",
+    "AZO",
+    "BTU",
+    "CAT",
+    "CF",
+    "CHRW",
+    "CL",
+    "CMCSA",
+    "COF",
+    "CSCO",
+    "DE",
+    "ED",
+    "F",
+    "FLS",
+    "IBM",
+    "LLY",
+    "MSFT",
+    "MUR",
+    "NRG",
+    "ORCL",
+    "PFH",
+    "PM",
+    "PPL",
+    "UNH"
+  ]
+}
