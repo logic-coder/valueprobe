@@ -50,7 +50,7 @@
   },
   "decisionRule": "If primaryEstimand passes and all safety gates pass → shadow. Otherwise retain V3. One shot; no outcome supplementation after reading.",
   "outcomeReadBeforeRegistration": false,
-  "scored": false,
+  "scored": true,
   "holdingsFile": {
     "file": "scripts/research/v4-evidence/spy-2016-03-31-holdings.json",
     "sha256": "712e48c01dba37d8fcd1f39e8380762340e84a849d1926988f6e572596f0703f",
@@ -136,5 +136,54 @@
     "VZ",
     "WTW",
     "WU"
-  ]
+  ],
+  "decision": "retain-v3",
+  "outcomeFactsFile": {
+    "file": "scripts/research/v4-evidence/spy-500-outcomefacts-2016q1.json.gz",
+    "sha256": "4515f982c39e115afdb6104d798dac6e5b6f27e6b69b85341392c741d135c0a4",
+    "issuers": 176,
+    "errors": 0,
+    "filingStart": "2016-05-31",
+    "filingEnd": "2026-12-31",
+    "factsFilter": "us-gaap OCF and CAPEX tags only"
+  },
+  "outcomeClassificationFile": {
+    "file": "scripts/research/v4-evidence/spy-500-v4-outcome-preview-2016q1.json",
+    "sha256": "adc29be8fce8ae14c698c292cfd3fcae6243fca51978155bb76c523ce3ef69d5",
+    "estimated": 155,
+    "resolved": 139,
+    "unresolved": 16,
+    "classification": {
+      "overturned": 101,
+      "continuation-dependent": 29,
+      "supported": 9
+    },
+    "unresolvedReasons": {
+      "V4_RESEARCH_INPUT_MISSING": 12,
+      "V4_RESEARCH_NON_CONSECUTIVE_HISTORY": 4
+    }
+  },
+  "sectorMapFile": {
+    "file": "scripts/research/v4-evidence/spy-500-sector-map-2016q1.json",
+    "sha256": "ecb64834d4c24ece044b2e2a3efc5709db0067e25bd5e0fdf037c09266f1ba0f",
+    "entries": 176,
+    "secDivisionCounts": {
+      "Manufacturing": 83,
+      "Wholesale": 15,
+      "Financials": 17,
+      "Utilities": 14,
+      "Services": 22,
+      "Retail": 15,
+      "Mining": 8,
+      "Construction": 2
+    }
+  },
+  "decisionFile": {
+    "file": "scripts/research/v4-option3-spy-2016q1-decision.json",
+    "sha256": "8e6c357e662a32e82a2aa1032085f2ac16959387fc75daae559b1b388000e2ed"
+  },
+  "decisionScoreFile": {
+    "file": "scripts/research/v4-option3-spy-2016q1-score.json",
+    "sha256": "b85b5f7d3285d902cb2ea7658c04e072d589370f672267c77c799b82c9389cb2"
+  }
 }
