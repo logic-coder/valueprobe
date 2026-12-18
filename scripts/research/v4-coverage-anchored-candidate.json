@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "anchoredCoverageV4",
+  "policyVersion": "v4-coverage-anchor-1",
+  "status": "development-candidate-not-registered",
+  "baseline": "v3",
+  "parentCandidate": "symmetricBlend/v4-shadow-12",
+  "definition": {
+    "valueRule": "v4.value when v4.pointEstimateAllowed===true, otherwise v3.value",
+    "signalRule": "anchoredValue > price and (anchoredValue-price)/anchoredValue >= 0.05",
+    "comparisonEligible": "anchoredValue is finite and positive from the selected source",
+    "nonComparabilityFallback": "v3"
+  },
+  "parameter": {
+    "minimumMarginOfSafetyPct": 5,
+    "selection": "MidCap 2013 development outcome grid; 5-12% produces the same 15 signals; not an independent confirmation"
+  },
+  "evidence": {
+    "developmentPreview": "scripts/research/v4-evidence/midcap-400-anchored-coverage-candidate-preview-2013.json"
+  },
+  "hashMeaning": "sha256 of this canonical JSON spec; not a production POLICY_V4_HASH"
+}

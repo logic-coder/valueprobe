@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "role": "v4-confirmatory-new-sample-preregistration-draft",
+  "registrationId": "midcap-400-2014-01-30-anchored-coverage-v1",
+  "status": "draft-source-identified-not-yet-registered",
+  "createdAt": "2026-12-18T01:22:44.362Z",
+  "candidate": {
+    "id": "anchoredCoverageV4",
+    "policyVersion": "v4-coverage-anchor-1",
+    "candidateSpec": "scripts/research/v4-coverage-anchored-candidate.json",
+    "candidateSpecSha256": "bf15acb1f0dd022ee95a14cef48c4843538eaaed2384281bb53cbb8ac4c9e01f"
+  },
+  "baseline": "v3",
+  "universe": {
+    "source": "SPDR S&P MidCap 400 ETF Trust (MDY), Form 497, accession 0001193125-14-020347, filed 2014-01-24; portfolio dated 2013-09-30",
+    "filerCik": 936958,
+    "fundTicker": "MDY",
+    "accession": "0001193125-14-020347",
+    "primaryDocument": "d632040d497.htm",
+    "acceptanceDateTime": "2014-01-24T20:57:25.000Z",
+    "observedAt": "2013-09-30",
+    "decisionAt": "2014-01-30",
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/936958/000119312514020347/d632040d497.htm",
+    "selectionRule": "Use the previous 2013 MidCap selection rule unchanged: retain all positions in the Form 497 long common-stock table before short positions; keep unresolved and delisted securities in the ledger; apply the original rule for multiple share classes; do not drop rows for signal or outcome."
+  },
+  "statusDetail": "New sample source identified from the next annual MDY 497 filing (portfolio 2013-09-30, filed 2014-01-24). Roster parsing and entry facts/quotes are not yet complete. Fill size and hashes before changing status to registered-before-scoring.",
+  "gates": "copy unchanged from scripts/research/v4-confirmatory-preregistration-2013-midcap-v4.json",
+  "notes": [
+    "This is a new decision date (2014-01-30) and a new portfolio date (2013-09-30), not the 2013 MidCap sample.",
+    "No outcome has been read for this 2014 sample; candidate threshold was chosen only from 2013 MidCap development evidence.",
+    "Must be completed, hashed, and declared registered-before-scoring before any candidate/outcome computation."
+  ]
+}
