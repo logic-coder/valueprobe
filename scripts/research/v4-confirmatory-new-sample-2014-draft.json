@@ -143,60 +143,61 @@
     },
     "partialOutcomePreview": {
       "file": "scripts/research/v4-evidence/midcap-400-v4-outcome-preview-2014-partial.json",
-      "sha256": "362901f7656d6bec65593579c2be7b5f0c41587234e85c455bb9ad19e7035814",
+      "sha256": "90cdfe029345e0732793368b4dc49b4f7e54bc7709cf3b3883c4a61939875300",
       "estimated": 117,
-      "resolved": 33,
-      "unresolved": 84,
+      "resolved": 67,
+      "unresolved": 50,
       "classification": {
-        "overturned": 24,
-        "supported": 2,
-        "continuation-dependent": 7
+        "overturned": 41,
+        "supported": 3,
+        "continuation-dependent": 23
       }
     },
     "partialAnchoredCandidatePreview": {
       "file": "scripts/research/v4-evidence/midcap-400-anchored-coverage-candidate-preview-2014-partial.json",
-      "sha256": "d685d861aa627367c1be5ab91e79a207b272e462edf12e918c77555578a8652a",
+      "sha256": "6d67fdfec144a9dc7d39cae88cc7def14ea2fb55f404d5352c9fb7f85cfa4a15",
       "counts": {
         "v3": {
           "signals": 34,
-          "resolved": 9,
-          "unresolved": 25,
-          "unresolvedShare": 0.7353,
+          "resolved": 21,
+          "unresolved": 13,
+          "unresolvedShare": 0.3824,
           "classification": {
-            "insufficient-evidence": 25,
+            "insufficient-evidence": 13,
             "supported": 1,
-            "overturned": 8
+            "overturned": 17,
+            "continuation-dependent": 3
           },
-          "primaryRate": 0.8889
+          "primaryRate": 0.8095
         },
         "v4": {
           "signals": 18,
-          "resolved": 4,
-          "unresolved": 14,
-          "unresolvedShare": 0.7778,
+          "resolved": 12,
+          "unresolved": 6,
+          "unresolvedShare": 0.3333,
           "classification": {
             "supported": 1,
-            "insufficient-evidence": 14,
-            "overturned": 2,
-            "continuation-dependent": 1
+            "overturned": 7,
+            "insufficient-evidence": 6,
+            "continuation-dependent": 4
           },
-          "primaryRate": 0.5
+          "primaryRate": 0.5833
         },
         "anchored": {
           "signals": 25,
-          "resolved": 6,
-          "unresolved": 19,
-          "unresolvedShare": 0.76,
+          "resolved": 15,
+          "unresolved": 10,
+          "unresolvedShare": 0.4,
           "classification": {
             "supported": 1,
-            "insufficient-evidence": 19,
-            "overturned": 4,
-            "continuation-dependent": 1
+            "overturned": 10,
+            "insufficient-evidence": 10,
+            "continuation-dependent": 4
           },
           "primaryRate": 0.6667
         }
       },
-      "economicMargin": 0.2222
+      "economicMargin": 0.1428
     }
   }
 }
