@@ -1,0 +1,109 @@
+{
+  "schemaVersion": 1,
+  "role": "select-sector-2015-anchoredCoverageV4-gate-audit",
+  "decisionAt": "2015-03-03",
+  "status": "diagnostic-preview-not-sealed",
+  "candidate": {
+    "id": "anchoredCoverageV4",
+    "policyVersion": "v4-coverage-anchor-1",
+    "threshold": 0.05
+  },
+  "counts": {
+    "anchoredSignals": 20,
+    "anchoredResolved": 16,
+    "anchoredClassification": {
+      "supported": 1,
+      "overturned": 13,
+      "continuation-dependent": 2,
+      "insufficient-evidence": 4
+    },
+    "baselineSignals": 24,
+    "baselineResolved": 18,
+    "baselineClassification": {
+      "supported": 1,
+      "overturned": 15,
+      "continuation-dependent": 2,
+      "insufficient-evidence": 6
+    }
+  },
+  "checks": {
+    "minimumResolvedSignals": {
+      "observed": 16,
+      "threshold": 7,
+      "passes": true
+    },
+    "maximumUnresolvedShare": {
+      "observed": 0.2,
+      "threshold": 0.25,
+      "passes": true
+    },
+    "economicMargin": {
+      "observed": 0.0208,
+      "threshold": 0.02,
+      "passes": true
+    },
+    "minimumPaired": {
+      "observed": 31,
+      "threshold": 20,
+      "passes": true
+    },
+    "oneSidedConfidence": {
+      "observed": 0,
+      "passes": true,
+      "note": "lower95=0 boundary"
+    },
+    "maximumMissedOpportunityRegression": {
+      "observed": 0,
+      "threshold": 0.05,
+      "passes": true
+    },
+    "comparisonCoverageSizing": {
+      "observed": 0,
+      "passes": true,
+      "baselineComparisons": 74,
+      "candidateComparisons": 74
+    },
+    "maximumRefusalRate": {
+      "observed": 0.2043,
+      "threshold": 0.25,
+      "passes": true,
+      "entryRows": 93,
+      "estimates": 74,
+      "refusalCount": 19
+    },
+    "maximumSubgroupOverturnRegression": {
+      "observed": -0.0222,
+      "threshold": 0.05,
+      "passes": true,
+      "poweredSubgroupCount": 1,
+      "poweredLeaveOneSectorOutCount": 4
+    },
+    "minimumSectorSignals": {
+      "observed": 9,
+      "threshold": 5,
+      "passes": true
+    }
+  },
+  "paired": {
+    "clusters": 31,
+    "estimate": 0.0208,
+    "lower95": 0,
+    "upper95": 0.0568,
+    "replicates": 2000,
+    "seed": 7795529
+  },
+  "stage3": {
+    "passed": true,
+    "poweredSubgroupCount": 1,
+    "poweredLeaveOneSectorOutCount": 4,
+    "manufacturing": {
+      "candidateResolvedSignals": 9,
+      "primaryRateRegression": -0.0222
+    }
+  },
+  "notes": [
+    "All ten registered gates pass on the 2015 select-sector anchored diagnostic ledger after the companyfacts/terminal supplement.",
+    "2015 select-sector was previously previewed for symmetricBlend; not an untouched independent confirmation.",
+    "maximumRefusalRate follows the pre-registered entry-row denominator (93 entry rows, 74 estimates)."
+  ]
+}
