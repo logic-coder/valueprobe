@@ -26,3 +26,5 @@ COP was added from the 2024 10-K capital program table (2023 $11,248M; 2024 $12,
 HES: using PaymentsToAcquireOilAndGasPropertyAndEquipment plus PaymentsToAcquireMachineryAndEquipment for 2015–2024 resolves all ten years and gives overturned. After HES the anchored sample has 15/20 resolved, unresolvedShare 0.25 (passes); anchored primary 0.8667 vs baseline 0.8824 → economicMargin 0.0157 (fails 0.02). Remaining unresolved: SWN, MRO, TSS, DNR, FTI.
 
 TSS: 2019-09-18 Global Payments all-stock merger, 0.8101 GPN shares per TSS share at $163.74 = $132.6458 terminal value; 2015-2018 observations plus terminal PV 98.03 vs price 38.17 → supported. After TSS: anchored 16 resolved (13 overturned, 2 continuation, 1 supported), 4 unresolved, unresolvedShare 0.20; anchored primary 0.8125 vs baseline 0.8333 → economicMargin 0.0208 (passes). Remaining unresolved: SWN, MRO, DNR, FTI.
+
+After TSS, all 31 resolved estimates are paired. 2000-replicate bootstrap (seed 7795529): estimate +0.0208, lower95 0, upper95 +0.0568 — the one-sided boundary just passes (a stricter >0 reading would not).
