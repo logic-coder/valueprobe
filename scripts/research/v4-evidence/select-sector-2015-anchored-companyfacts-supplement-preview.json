@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "role": "select-sector-2015-anchored-companyfacts-supplement-preview",
+  "decisionAt": "2015-03-03",
+  "status": "diagnostic-unsealed",
+  "newlyResolved": [
+    {
+      "ticker": "MUR",
+      "classification": "overturned"
+    },
+    {
+      "ticker": "FCX",
+      "classification": "overturned"
+    },
+    {
+      "ticker": "DO",
+      "classification": "overturned"
+    }
+  ],
+  "postSupplement": {
+    "anchoredSignals": 20,
+    "anchoredClassification": {
+      "overturned": 11,
+      "continuation-dependent": 2,
+      "insufficient-evidence": 7
+    },
+    "anchoredResolved": 13,
+    "anchoredUnresolvedShare": 0.35,
+    "anchoredPrimaryRate": 0.8462,
+    "baselineSignals": 24,
+    "baselineClassification": {
+      "overturned": 13,
+      "continuation-dependent": 2,
+      "insufficient-evidence": 9
+    },
+    "baselinePrimaryRate": 0.8667,
+    "economicMargin": 0.0205,
+    "minimumResolvedSignalsPass": true,
+    "maximumUnresolvedSharePass": false
+  },
+  "remainingAnchoredUnresolved": [
+    "HES",
+    "SWN",
+    "MRO",
+    "TSS",
+    "DNR",
+    "FTI",
+    "COP"
+  ],
+  "notes": [
+    "Supplement uses current SEC companyfacts 10-K OCF and capex tags for the ten unresolved anchored tickers fetched 2026-12-18; first-filed rows retained.",
+    "MUR, FCX and DO become overturned; the remaining seven still lack ten-year observations. The original 2015 ownership-cash evidence is retained as the base."
+  ]
+}

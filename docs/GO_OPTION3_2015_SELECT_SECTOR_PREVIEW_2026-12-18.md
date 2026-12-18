@@ -16,3 +16,7 @@ This 2015 check does not pass the unresolved-share gate. It identifies the next 
 
 Artifact: `scripts/research/v4-evidence/select-sector-2015-anchored-coverage-preview.json`
 Script: `scripts/research/v4-select-sector-2015-anchored-preview.mjs`
+
+## Companyfacts supplement (diagnostic)
+
+Current SEC companyfacts for the ten unresolved anchored tickers resolves MUR, FCX and DO (all overturned): anchored resolved rises 10→13, unresolved 10→7, unresolvedShare 0.50→0.35 (still >0.25). Baseline also gains the same three resolved signals. Anchored primary 0.8462 vs baseline 0.8667 (economicMargin +0.0205). Remaining unresolved: HES, SWN, MRO, TSS, DNR, FTI, COP. This supplement is a diagnostic extraction, not a sealed score.
