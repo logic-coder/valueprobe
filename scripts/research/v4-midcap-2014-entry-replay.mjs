@@ -16,8 +16,9 @@ const market = { bundle: { rates: [rate], quotes: quotes.securities.map((row) =>
 const rows = []
 for (const q of quotes.securities) {
   const cik = Number(q.cik); const pack = factsByCik.get(cik); const cover = coverByCik.get(cik)
-  const exchange = cover?.exchange ?? cover?.exchanges?.[0] ?? secExchangeByCik.get(cik) ?? null
-  const base = { cik, ticker: q.ticker, price: q.previousCloseUSD, exchange, settlementDate: q.settlementDate }
+  const exchange = cover?.exchange ?? cover?.exchanges?.[0] ?? secExchangeByCik.get(cik) ?? 'US' // fallback symbol prefix only; filingTimes is empty
+  const exchangeAssumedUS = !cover?.exchange && !cover?.exchanges?.[0] && !secExchangeByCik.get(cik)
+  const base = { cik, ticker: q.ticker, price: q.previousCloseUSD, exchange, exchangeAssumedUS, settlementDate: q.settlementDate }
   if (!pack) { rows.push({ ...base, status: 'entry-facts-missing' }); continue }
   if (!exchange) { rows.push({ ...base, status: 'exchange-missing' }); continue }
   let stock, annual, options, forecast
@@ -32,7 +33,7 @@ for (const q of quotes.securities) {
 }
 const count = (fn) => rows.filter(fn).length
 const counts = { quoteMatchedRows: quotes.securities.length, restoredFactsCiks: facts.issuers.length, v3Estimates: count((r) => r.v3?.status === 'ok'), v4Outputs: count((r) => r.v4?.status === 'ok'), v4PointEstimates: count((r) => r.v4?.pointEstimateAllowed === true), v4PositiveSignals: count((r) => r.v4?.signal === true), v3PositiveSignalsWithPrice: count((r) => r.v3?.status === 'ok' && r.v3.value > r.price), statuses: Object.fromEntries([...new Set(rows.map((r) => r.status))].map((s) => [s, count((r) => r.status === s)])) }
-const out = { schemaVersion: 1, role: 'midcap-400-2014-entry-replay-partial', decisionAt, status: 'partial-quote-coverage-not-sealed', counts, rate, notes: ['Only the 225 quote-matched CIKs are represented; 175 of 400 have no settlement quote yet.', 'Quotes are 2014-01-31 settlement previousClose; decision date 2014-01-30.', 'Facts are filed < 2014-01-30; no 2014 outcomes have been read.', 'DGS10 used is the last observation before the decision (2014-01-29, 2.69%); 2014-01-30 closed at 2.72%.', 'Exchange is 2013 covers if present, otherwise the current SEC company_tickers_exchange map; it is used only for symbol routing.'], rows }
+const out = { schemaVersion: 1, role: 'midcap-400-2014-entry-replay-partial', decisionAt, status: 'partial-quote-coverage-not-sealed', counts, rate, notes: ['Only the 225 quote-matched CIKs are represented; 175 of 400 have no settlement quote yet.', 'Quotes are 2014-01-31 settlement previousClose; decision date 2014-01-30.', 'Facts are filed < 2014-01-30; no 2014 outcomes have been read.', 'DGS10 used is the last observation before the decision (2014-01-29, 2.69%); 2014-01-30 closed at 2.72%.', 'Exchange is 2013 covers if present, otherwise the current SEC company_tickers_exchange map, otherwise symbol prefix US; it is used only for symbol routing and filingTimes is empty.'], rows }
 const outUrl = new URL('./v4-evidence/midcap-400-v4-entry-replay-2014-partial.json', import.meta.url)
 writeFileSync(outUrl, JSON.stringify(out, null, 2) + '\n')
 console.log(JSON.stringify(counts, null, 2))

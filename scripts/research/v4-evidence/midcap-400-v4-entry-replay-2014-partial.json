@@ -13,8 +13,7 @@
     "v3PositiveSignalsWithPrice": 34,
     "statuses": {
       "ok": 117,
-      "input-missing": 34,
-      "exchange-missing": 53,
+      "input-missing": 87,
       "refused": 21
     }
   },
@@ -30,7 +29,7 @@
     "Quotes are 2014-01-31 settlement previousClose; decision date 2014-01-30.",
     "Facts are filed < 2014-01-30; no 2014 outcomes have been read.",
     "DGS10 used is the last observation before the decision (2014-01-29, 2.69%); 2014-01-30 closed at 2.72%.",
-    "Exchange is 2013 covers if present, otherwise the current SEC company_tickers_exchange map; it is used only for symbol routing."
+    "Exchange is 2013 covers if present, otherwise the current SEC company_tickers_exchange map, otherwise symbol prefix US; it is used only for symbol routing and filingTimes is empty."
   ],
   "rows": [
     {
@@ -38,6 +37,7 @@
       "ticker": "AAN",
       "price": 26.74,
       "exchange": "NYSE",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "ok",
       "v3": {
@@ -74,6 +74,7 @@
       "ticker": "ACIW",
       "price": 61.43,
       "exchange": "Nasdaq",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "input-missing",
       "v3": {
@@ -92,6 +93,7 @@
       "ticker": "AYI",
       "price": 127.04,
       "exchange": "NYSE",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "ok",
       "v3": {
@@ -127,6 +129,7 @@
       "ticker": "ADTN",
       "price": 25.91,
       "exchange": "Nasdaq",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "input-missing",
       "v3": {
@@ -145,6 +148,7 @@
       "ticker": "AAP",
       "price": 115.2,
       "exchange": "NYSE",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "ok",
       "v3": {
@@ -180,15 +184,27 @@
       "cik": 1002225,
       "ticker": "ADVS",
       "price": 33.5,
-      "exchange": null,
+      "exchange": "US",
+      "exchangeAssumedUS": true,
       "settlementDate": "20140131",
-      "status": "exchange-missing"
+      "status": "input-missing",
+      "v3": {
+        "status": "refused",
+        "value": null,
+        "reasons": [
+          "V4_RESEARCH_INPUT_MISSING"
+        ],
+        "warnings": [
+          "EDGAR: no fundamentals for ADVS"
+        ]
+      }
     },
     {
       "cik": 868857,
       "ticker": "ACM",
       "price": 29.14,
       "exchange": "NYSE",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "ok",
       "v3": {
@@ -224,6 +240,7 @@
       "ticker": "ALK",
       "price": 77.88,
       "exchange": "NYSE",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "ok",
       "v3": {
@@ -263,6 +280,7 @@
       "ticker": "ALB",
       "price": 64.62,
       "exchange": "NYSE",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "ok",
       "v3": {
@@ -298,6 +316,7 @@
       "ticker": "ARE",
       "price": 69.25,
       "exchange": "NYSE",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "ok",
       "v3": {
@@ -337,6 +356,7 @@
       "ticker": "LNT",
       "price": 51.75,
       "exchange": "Nasdaq",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "input-missing",
       "v3": {
@@ -354,31 +374,65 @@
       "cik": 866121,
       "ticker": "ATK",
       "price": 136.63,
-      "exchange": null,
+      "exchange": "US",
+      "exchangeAssumedUS": true,
       "settlementDate": "20140131",
-      "status": "exchange-missing"
+      "status": "input-missing",
+      "v3": {
+        "status": "refused",
+        "value": null,
+        "reasons": [
+          "V4_RESEARCH_INPUT_MISSING"
+        ],
+        "warnings": [
+          "EDGAR: no fundamentals for ATK"
+        ]
+      }
     },
     {
       "cik": 1124804,
       "ticker": "MDRX",
       "price": 16.67,
-      "exchange": null,
+      "exchange": "US",
+      "exchangeAssumedUS": true,
       "settlementDate": "20140131",
-      "status": "exchange-missing"
+      "status": "input-missing",
+      "v3": {
+        "status": "refused",
+        "value": null,
+        "reasons": [
+          "V4_RESEARCH_INPUT_MISSING"
+        ],
+        "warnings": [
+          "EDGAR: no fundamentals for MDRX"
+        ]
+      }
     },
     {
       "cik": 1283630,
       "ticker": "ACC",
       "price": 35.06,
-      "exchange": null,
+      "exchange": "US",
+      "exchangeAssumedUS": true,
       "settlementDate": "20140131",
-      "status": "exchange-missing"
+      "status": "input-missing",
+      "v3": {
+        "status": "refused",
+        "value": null,
+        "reasons": [
+          "V4_RESEARCH_INPUT_MISSING"
+        ],
+        "warnings": [
+          "EDGAR: no fundamentals for ACC"
+        ]
+      }
     },
     {
       "cik": 919012,
       "ticker": "AEO",
       "price": 13.66,
       "exchange": "NYSE",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "ok",
       "v3": {
@@ -417,6 +471,7 @@
       "ticker": "ANSS",
       "price": 78.78,
       "exchange": "NASDAQ",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "ok",
       "v3": {
@@ -455,15 +510,27 @@
       "cik": 1468516,
       "ticker": "AOL",
       "price": 46.25,
-      "exchange": null,
+      "exchange": "US",
+      "exchangeAssumedUS": true,
       "settlementDate": "20140131",
-      "status": "exchange-missing"
+      "status": "input-missing",
+      "v3": {
+        "status": "refused",
+        "value": null,
+        "reasons": [
+          "V4_RESEARCH_INPUT_MISSING"
+        ],
+        "warnings": [
+          "EDGAR: no fundamentals for AOL"
+        ]
+      }
     },
     {
       "cik": 1037676,
       "ticker": "ACI",
       "price": 4.32,
       "exchange": "NYSE",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "ok",
       "v3": {
@@ -502,6 +569,7 @@
       "ticker": "ARW",
       "price": 52.57,
       "exchange": "NYSE",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "refused",
       "v3": {
@@ -541,6 +609,7 @@
       "ticker": "ASNA",
       "price": 18.77,
       "exchange": "NASDAQ",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "ok",
       "v3": {
@@ -576,6 +645,7 @@
       "ticker": "ASH",
       "price": 94.12,
       "exchange": "NYSE",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "refused",
       "v3": {
@@ -615,6 +685,7 @@
       "ticker": "AHL",
       "price": 39.4,
       "exchange": "NYSE",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "ok",
       "v3": {
@@ -653,6 +724,7 @@
       "ticker": "ASBC",
       "price": 16.96,
       "exchange": "NYSE",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "ok",
       "v3": {
@@ -690,15 +762,27 @@
       "cik": 2491,
       "ticker": "BYI",
       "price": 72.78,
-      "exchange": null,
+      "exchange": "US",
+      "exchangeAssumedUS": true,
       "settlementDate": "20140131",
-      "status": "exchange-missing"
+      "status": "input-missing",
+      "v3": {
+        "status": "refused",
+        "value": null,
+        "reasons": [
+          "V4_RESEARCH_INPUT_MISSING"
+        ],
+        "warnings": [
+          "EDGAR: no fundamentals for BYI"
+        ]
+      }
     },
     {
       "cik": 701853,
       "ticker": "BXS",
       "price": 24.08,
       "exchange": "NYSE",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "ok",
       "v3": {
@@ -735,23 +819,46 @@
       "cik": 861361,
       "ticker": "BEAV",
       "price": 77.12,
-      "exchange": null,
+      "exchange": "US",
+      "exchangeAssumedUS": true,
       "settlementDate": "20140131",
-      "status": "exchange-missing"
+      "status": "input-missing",
+      "v3": {
+        "status": "refused",
+        "value": null,
+        "reasons": [
+          "V4_RESEARCH_INPUT_MISSING"
+        ],
+        "warnings": [
+          "EDGAR: no fundamentals for BEAV"
+        ]
+      }
     },
     {
       "cik": 1172139,
       "ticker": "BBG",
       "price": 28.12,
-      "exchange": null,
+      "exchange": "US",
+      "exchangeAssumedUS": true,
       "settlementDate": "20140131",
-      "status": "exchange-missing"
+      "status": "input-missing",
+      "v3": {
+        "status": "refused",
+        "value": null,
+        "reasons": [
+          "V4_RESEARCH_INPUT_MISSING"
+        ],
+        "warnings": [
+          "EDGAR: no fundamentals for BBG"
+        ]
+      }
     },
     {
       "cik": 1289236,
       "ticker": "BMR",
       "price": 19.32,
       "exchange": "NYSE",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "input-missing",
       "v3": {
@@ -769,15 +876,27 @@
       "cik": 1011174,
       "ticker": "BRE",
       "price": 58.59,
-      "exchange": null,
+      "exchange": "US",
+      "exchangeAssumedUS": true,
       "settlementDate": "20140131",
-      "status": "exchange-missing"
+      "status": "input-missing",
+      "v3": {
+        "status": "refused",
+        "value": null,
+        "reasons": [
+          "V4_RESEARCH_INPUT_MISSING"
+        ],
+        "warnings": [
+          "EDGAR: no fundamentals for BRE"
+        ]
+      }
     },
     {
       "cik": 78890,
       "ticker": "BCO",
       "price": 32.84,
       "exchange": "NYSE",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "ok",
       "v3": {
@@ -817,6 +936,7 @@
       "ticker": "BRO",
       "price": 31.87,
       "exchange": "NYSE",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "ok",
       "v3": {
@@ -852,6 +972,7 @@
       "ticker": "CDNS",
       "price": 14.3,
       "exchange": "Nasdaq",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "input-missing",
       "v3": {
@@ -870,6 +991,7 @@
       "ticker": "CPT",
       "price": 61.41,
       "exchange": "NYSE",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "ok",
       "v3": {
@@ -910,6 +1032,7 @@
       "ticker": "CRR",
       "price": 116.93,
       "exchange": "NYSE",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "ok",
       "v3": {
@@ -947,6 +1070,7 @@
       "ticker": "CRI",
       "price": 67.72,
       "exchange": "NYSE",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "ok",
       "v3": {
@@ -983,6 +1107,7 @@
       "ticker": "CATY",
       "price": 23.84,
       "exchange": "NASDAQ",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "ok",
       "v3": {
@@ -1023,6 +1148,7 @@
       "ticker": "CAKE",
       "price": 44.6,
       "exchange": "Nasdaq",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "input-missing",
       "v3": {
@@ -1041,6 +1167,7 @@
       "ticker": "CHD",
       "price": 64.5,
       "exchange": "NYSE",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "ok",
       "v3": {
@@ -1080,6 +1207,7 @@
       "ticker": "CIEN",
       "price": 23.45,
       "exchange": "NYSE",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "refused",
       "v3": {
@@ -1113,6 +1241,7 @@
       "ticker": "CNK",
       "price": 29.44,
       "exchange": "NYSE",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "ok",
       "v3": {
@@ -1148,6 +1277,7 @@
       "ticker": "CYN",
       "price": 73.14,
       "exchange": "NYSE",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "ok",
       "v3": {
@@ -1190,6 +1320,7 @@
       "ticker": "CLH",
       "price": 56.22,
       "exchange": "NYSE",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "ok",
       "v3": {
@@ -1227,6 +1358,7 @@
       "ticker": "CNL",
       "price": 48.39,
       "exchange": "NYSE",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "ok",
       "v3": {
@@ -1264,6 +1396,7 @@
       "ticker": "CBSH",
       "price": 44.42,
       "exchange": "NASDAQ",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "ok",
       "v3": {
@@ -1300,6 +1433,7 @@
       "ticker": "CMC",
       "price": 19.17,
       "exchange": "NYSE",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "ok",
       "v3": {
@@ -1335,6 +1469,7 @@
       "ticker": "CYH",
       "price": 40.31,
       "exchange": "NYSE",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "ok",
       "v3": {
@@ -1374,15 +1509,27 @@
       "cik": 1066026,
       "ticker": "CNQR",
       "price": 127.45,
-      "exchange": null,
+      "exchange": "US",
+      "exchangeAssumedUS": true,
       "settlementDate": "20140131",
-      "status": "exchange-missing"
+      "status": "input-missing",
+      "v3": {
+        "status": "refused",
+        "value": null,
+        "reasons": [
+          "V4_RESEARCH_INPUT_MISSING"
+        ],
+        "warnings": [
+          "EDGAR: no fundamentals for CNQR"
+        ]
+      }
     },
     {
       "cik": 1062047,
       "ticker": "CVG",
       "price": 20.84,
       "exchange": "NYSE",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "ok",
       "v3": {
@@ -1418,6 +1565,7 @@
       "ticker": "CXW",
       "price": 33.82,
       "exchange": "NYSE",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "ok",
       "v3": {
@@ -1460,6 +1608,7 @@
       "ticker": "CR",
       "price": 63.9,
       "exchange": "NYSE",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "ok",
       "v3": {
@@ -1496,6 +1645,7 @@
       "ticker": "CREE",
       "price": 62.58,
       "exchange": "NYSE",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "ok",
       "v3": {
@@ -1534,6 +1684,7 @@
       "ticker": "CFR",
       "price": 74.89,
       "exchange": "NYSE",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "ok",
       "v3": {
@@ -1571,15 +1722,27 @@
       "cik": 791915,
       "ticker": "CY",
       "price": 10.21,
-      "exchange": null,
+      "exchange": "US",
+      "exchangeAssumedUS": true,
       "settlementDate": "20140131",
-      "status": "exchange-missing"
+      "status": "input-missing",
+      "v3": {
+        "status": "refused",
+        "value": null,
+        "reasons": [
+          "V4_RESEARCH_INPUT_MISSING"
+        ],
+        "warnings": [
+          "EDGAR: no fundamentals for CY"
+        ]
+      }
     },
     {
       "cik": 910521,
       "ticker": "DECK",
       "price": 78.63,
       "exchange": "NASDAQ",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "ok",
       "v3": {
@@ -1619,6 +1782,7 @@
       "ticker": "DLX",
       "price": 49.36,
       "exchange": "NYSE",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "ok",
       "v3": {
@@ -1654,6 +1818,7 @@
       "ticker": "DV",
       "price": 36.93,
       "exchange": "NYSE",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "ok",
       "v3": {
@@ -1690,6 +1855,7 @@
       "ticker": "DKS",
       "price": 53.5,
       "exchange": "NYSE",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "ok",
       "v3": {
@@ -1723,6 +1889,7 @@
       "ticker": "DBD",
       "price": 33.78,
       "exchange": "NYSE",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "ok",
       "v3": {
@@ -1759,6 +1926,7 @@
       "ticker": "UFS",
       "price": 96.32,
       "exchange": "NYSE",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "ok",
       "v3": {
@@ -1799,6 +1967,7 @@
       "ticker": "DCI",
       "price": 41.53,
       "exchange": "NYSE",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "ok",
       "v3": {
@@ -1836,6 +2005,7 @@
       "ticker": "DRQ",
       "price": 101.75,
       "exchange": "NYSE",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "ok",
       "v3": {
@@ -1874,15 +2044,27 @@
       "cik": 783280,
       "ticker": "DRE",
       "price": 15.4,
-      "exchange": null,
+      "exchange": "US",
+      "exchangeAssumedUS": true,
       "settlementDate": "20140131",
-      "status": "exchange-missing"
+      "status": "input-missing",
+      "v3": {
+        "status": "refused",
+        "value": null,
+        "reasons": [
+          "V4_RESEARCH_INPUT_MISSING"
+        ],
+        "warnings": [
+          "EDGAR: no fundamentals for DRE"
+        ]
+      }
     },
     {
       "cik": 1069157,
       "ticker": "EWBC",
       "price": 34.48,
       "exchange": "NASDAQ",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "ok",
       "v3": {
@@ -1924,6 +2106,7 @@
       "ticker": "ENDP",
       "price": 66.09,
       "exchange": "NASDAQ",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "ok",
       "v3": {
@@ -1963,15 +2146,27 @@
       "cik": 277595,
       "ticker": "EGN",
       "price": 71.16,
-      "exchange": null,
+      "exchange": "US",
+      "exchangeAssumedUS": true,
       "settlementDate": "20140131",
-      "status": "exchange-missing"
+      "status": "input-missing",
+      "v3": {
+        "status": "refused",
+        "value": null,
+        "reasons": [
+          "V4_RESEARCH_INPUT_MISSING"
+        ],
+        "warnings": [
+          "EDGAR: no fundamentals for EGN"
+        ]
+      }
     },
     {
       "cik": 1096752,
       "ticker": "ENR",
       "price": 95.01,
       "exchange": "NYSE",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "ok",
       "v3": {
@@ -2009,6 +2204,7 @@
       "ticker": "EQIX",
       "price": 184.34,
       "exchange": "Nasdaq",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "input-missing",
       "v3": {
@@ -2026,15 +2222,27 @@
       "cik": 33619,
       "ticker": "ESL",
       "price": 102.96,
-      "exchange": null,
+      "exchange": "US",
+      "exchangeAssumedUS": true,
       "settlementDate": "20140131",
-      "status": "exchange-missing"
+      "status": "input-missing",
+      "v3": {
+        "status": "refused",
+        "value": null,
+        "reasons": [
+          "V4_RESEARCH_INPUT_MISSING"
+        ],
+        "warnings": [
+          "EDGAR: no fundamentals for ESL"
+        ]
+      }
     },
     {
       "cik": 1095073,
       "ticker": "RE",
       "price": 148.12,
       "exchange": "NYSE",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "ok",
       "v3": {
@@ -2074,6 +2282,7 @@
       "ticker": "FDS",
       "price": 105.66,
       "exchange": "NYSE",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "ok",
       "v3": {
@@ -2107,6 +2316,7 @@
       "ticker": "FICO",
       "price": 54.53,
       "exchange": "NYSE",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "ok",
       "v3": {
@@ -2140,6 +2350,7 @@
       "ticker": "FCS",
       "price": 13.03,
       "exchange": "NYSE",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "ok",
       "v3": {
@@ -2177,6 +2388,7 @@
       "ticker": "FNF",
       "price": 30.34,
       "exchange": "NYSE",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "ok",
       "v3": {
@@ -2217,6 +2429,7 @@
       "ticker": "FAF",
       "price": 25.87,
       "exchange": "NYSE",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "ok",
       "v3": {
@@ -2256,23 +2469,46 @@
       "cik": 1051741,
       "ticker": "FNFG",
       "price": 8.56,
-      "exchange": null,
+      "exchange": "US",
+      "exchangeAssumedUS": true,
       "settlementDate": "20140131",
-      "status": "exchange-missing"
+      "status": "input-missing",
+      "v3": {
+        "status": "refused",
+        "value": null,
+        "reasons": [
+          "V4_RESEARCH_INPUT_MISSING"
+        ],
+        "warnings": [
+          "EDGAR: no fundamentals for FNFG"
+        ]
+      }
     },
     {
       "cik": 354869,
       "ticker": "FMER",
       "price": 20.8,
-      "exchange": null,
+      "exchange": "US",
+      "exchangeAssumedUS": true,
       "settlementDate": "20140131",
-      "status": "exchange-missing"
+      "status": "input-missing",
+      "v3": {
+        "status": "refused",
+        "value": null,
+        "reasons": [
+          "V4_RESEARCH_INPUT_MISSING"
+        ],
+        "warnings": [
+          "EDGAR: no fundamentals for FMER"
+        ]
+      }
     },
     {
       "cik": 1128928,
       "ticker": "FLO",
       "price": 21.09,
       "exchange": "NYSE",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "ok",
       "v3": {
@@ -2307,6 +2543,7 @@
       "ticker": "FL",
       "price": 38.76,
       "exchange": "NYSE",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "ok",
       "v3": {
@@ -2342,6 +2579,7 @@
       "ticker": "FCN",
       "price": 37.79,
       "exchange": "NYSE",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "ok",
       "v3": {
@@ -2382,6 +2620,7 @@
       "ticker": "FULT",
       "price": 12.75,
       "exchange": "Nasdaq",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "input-missing",
       "v3": {
@@ -2400,6 +2639,7 @@
       "ticker": "IT",
       "price": 70.32,
       "exchange": "NYSE",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "ok",
       "v3": {
@@ -2439,6 +2679,7 @@
       "ticker": "GNTX",
       "price": 32.71,
       "exchange": "Nasdaq",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "input-missing",
       "v3": {
@@ -2457,6 +2698,7 @@
       "ticker": "GGG",
       "price": 71.72,
       "exchange": "NYSE",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "refused",
       "v3": {
@@ -2500,6 +2742,7 @@
       "ticker": "GXP",
       "price": 24.49,
       "exchange": "NYSE",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "ok",
       "v3": {
@@ -2537,6 +2780,7 @@
       "ticker": "GHL",
       "price": 52.06,
       "exchange": "NYSE",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "ok",
       "v3": {
@@ -2576,15 +2820,27 @@
       "cik": 912463,
       "ticker": "GES",
       "price": 28.02,
-      "exchange": null,
+      "exchange": "US",
+      "exchangeAssumedUS": true,
       "settlementDate": "20140131",
-      "status": "exchange-missing"
+      "status": "input-missing",
+      "v3": {
+        "status": "refused",
+        "value": null,
+        "reasons": [
+          "V4_RESEARCH_INPUT_MISSING"
+        ],
+        "warnings": [
+          "EDGAR: no fundamentals for GES"
+        ]
+      }
     },
     {
       "cik": 750577,
       "ticker": "HBHC",
       "price": 35.39,
       "exchange": "Nasdaq",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "input-missing",
       "v3": {
@@ -2602,15 +2858,27 @@
       "cik": 1359841,
       "ticker": "HBI",
       "price": 72.49,
-      "exchange": null,
+      "exchange": "US",
+      "exchangeAssumedUS": true,
       "settlementDate": "20140131",
-      "status": "exchange-missing"
+      "status": "input-missing",
+      "v3": {
+        "status": "refused",
+        "value": null,
+        "reasons": [
+          "V4_RESEARCH_INPUT_MISSING"
+        ],
+        "warnings": [
+          "EDGAR: no fundamentals for HBI"
+        ]
+      }
     },
     {
       "cik": 354707,
       "ticker": "HE",
       "price": 26.12,
       "exchange": "NYSE",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "ok",
       "v3": {
@@ -2645,15 +2913,27 @@
       "cik": 916085,
       "ticker": "HNT",
       "price": 33.07,
-      "exchange": null,
+      "exchange": "US",
+      "exchangeAssumedUS": true,
       "settlementDate": "20140131",
-      "status": "exchange-missing"
+      "status": "input-missing",
+      "v3": {
+        "status": "refused",
+        "value": null,
+        "reasons": [
+          "V4_RESEARCH_INPUT_MISSING"
+        ],
+        "warnings": [
+          "EDGAR: no fundamentals for HNT"
+        ]
+      }
     },
     {
       "cik": 866829,
       "ticker": "HLX",
       "price": 20.69,
       "exchange": "NYSE",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "refused",
       "v3": {
@@ -2689,6 +2969,7 @@
       "ticker": "HSIC",
       "price": 115.06,
       "exchange": "Nasdaq",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "input-missing",
       "v3": {
@@ -2707,6 +2988,7 @@
       "ticker": "HIW",
       "price": 36.98,
       "exchange": "NYSE",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "ok",
       "v3": {
@@ -2748,15 +3030,27 @@
       "cik": 47518,
       "ticker": "HRC",
       "price": 36.95,
-      "exchange": null,
+      "exchange": "US",
+      "exchangeAssumedUS": true,
       "settlementDate": "20140131",
-      "status": "exchange-missing"
+      "status": "input-missing",
+      "v3": {
+        "status": "refused",
+        "value": null,
+        "reasons": [
+          "V4_RESEARCH_INPUT_MISSING"
+        ],
+        "warnings": [
+          "EDGAR: no fundamentals for HRC"
+        ]
+      }
     },
     {
       "cik": 48287,
       "ticker": "HNI",
       "price": 35.18,
       "exchange": "NYSE",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "refused",
       "v3": {
@@ -2798,6 +3092,7 @@
       "ticker": "HFC",
       "price": 47.01,
       "exchange": "NYSE",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "ok",
       "v3": {
@@ -2835,23 +3130,46 @@
       "cik": 859737,
       "ticker": "HOLX",
       "price": 21.01,
-      "exchange": null,
+      "exchange": "US",
+      "exchangeAssumedUS": true,
       "settlementDate": "20140131",
-      "status": "exchange-missing"
+      "status": "input-missing",
+      "v3": {
+        "status": "refused",
+        "value": null,
+        "reasons": [
+          "V4_RESEARCH_INPUT_MISSING"
+        ],
+        "warnings": [
+          "EDGAR: no fundamentals for HOLX"
+        ]
+      }
     },
     {
       "cik": 1434729,
       "ticker": "HSNI",
       "price": 55.49,
-      "exchange": null,
+      "exchange": "US",
+      "exchangeAssumedUS": true,
       "settlementDate": "20140131",
-      "status": "exchange-missing"
+      "status": "input-missing",
+      "v3": {
+        "status": "refused",
+        "value": null,
+        "reasons": [
+          "V4_RESEARCH_INPUT_MISSING"
+        ],
+        "warnings": [
+          "EDGAR: no fundamentals for HSNI"
+        ]
+      }
     },
     {
       "cik": 1501585,
       "ticker": "HII",
       "price": 93.91,
       "exchange": "NYSE",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "ok",
       "v3": {
@@ -2892,6 +3210,7 @@
       "ticker": "IDA",
       "price": 52.61,
       "exchange": "NYSE",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "ok",
       "v3": {
@@ -2930,6 +3249,7 @@
       "ticker": "IDXX",
       "price": 113.76,
       "exchange": "Nasdaq",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "input-missing",
       "v3": {
@@ -2947,23 +3267,46 @@
       "cik": 1080099,
       "ticker": "INFA",
       "price": 40.39,
-      "exchange": null,
+      "exchange": "US",
+      "exchangeAssumedUS": true,
       "settlementDate": "20140131",
-      "status": "exchange-missing"
+      "status": "input-missing",
+      "v3": {
+        "status": "refused",
+        "value": null,
+        "reasons": [
+          "V4_RESEARCH_INPUT_MISSING"
+        ],
+        "warnings": [
+          "EDGAR: no fundamentals for INFA"
+        ]
+      }
     },
     {
       "cik": 1018003,
       "ticker": "IM",
       "price": 25.25,
-      "exchange": null,
+      "exchange": "US",
+      "exchangeAssumedUS": true,
       "settlementDate": "20140131",
-      "status": "exchange-missing"
+      "status": "input-missing",
+      "v3": {
+        "status": "refused",
+        "value": null,
+        "reasons": [
+          "V4_RESEARCH_INPUT_MISSING"
+        ],
+        "warnings": [
+          "EDGAR: no fundamentals for IM"
+        ]
+      }
     },
     {
       "cik": 1046257,
       "ticker": "INGR",
       "price": 61.98,
       "exchange": "NYSE",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "ok",
       "v3": {
@@ -2998,15 +3341,27 @@
       "cik": 703361,
       "ticker": "IDTI",
       "price": 9.73,
-      "exchange": null,
+      "exchange": "US",
+      "exchangeAssumedUS": true,
       "settlementDate": "20140131",
-      "status": "exchange-missing"
+      "status": "input-missing",
+      "v3": {
+        "status": "refused",
+        "value": null,
+        "reasons": [
+          "V4_RESEARCH_INPUT_MISSING"
+        ],
+        "warnings": [
+          "EDGAR: no fundamentals for IDTI"
+        ]
+      }
     },
     {
       "cik": 1405495,
       "ticker": "IDCC",
       "price": 29.39,
       "exchange": "Nasdaq",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "input-missing",
       "v3": {
@@ -3025,6 +3380,7 @@
       "ticker": "IRF",
       "price": 25.64,
       "exchange": "NYSE",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "refused",
       "v3": {
@@ -3059,15 +3415,27 @@
       "cik": 1096325,
       "ticker": "ISIL",
       "price": 11.38,
-      "exchange": null,
+      "exchange": "US",
+      "exchangeAssumedUS": true,
       "settlementDate": "20140131",
-      "status": "exchange-missing"
+      "status": "input-missing",
+      "v3": {
+        "status": "refused",
+        "value": null,
+        "reasons": [
+          "V4_RESEARCH_INPUT_MISSING"
+        ],
+        "warnings": [
+          "EDGAR: no fundamentals for ISIL"
+        ]
+      }
     },
     {
       "cik": 1421461,
       "ticker": "IPI",
       "price": 15.01,
       "exchange": "NYSE",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "ok",
       "v3": {
@@ -3107,6 +3475,7 @@
       "ticker": "ITRI",
       "price": 41.23,
       "exchange": "Nasdaq",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "input-missing",
       "v3": {
@@ -3125,6 +3494,7 @@
       "ticker": "JNS",
       "price": 11.12,
       "exchange": "NYSE",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "refused",
       "v3": {
@@ -3166,6 +3536,7 @@
       "ticker": "JAH",
       "price": 61.13,
       "exchange": "NYSE",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "ok",
       "v3": {
@@ -3203,6 +3574,7 @@
       "ticker": "JBLU",
       "price": 9,
       "exchange": "Nasdaq",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "input-missing",
       "v3": {
@@ -3221,6 +3593,7 @@
       "ticker": "JLL",
       "price": 114.35,
       "exchange": "NYSE",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "ok",
       "v3": {
@@ -3260,6 +3633,7 @@
       "ticker": "KBH",
       "price": 19.11,
       "exchange": "NYSE",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "refused",
       "v3": {
@@ -3293,6 +3667,7 @@
       "ticker": "KMT",
       "price": 44.35,
       "exchange": "NYSE",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "ok",
       "v3": {
@@ -3326,6 +3701,7 @@
       "ticker": "LANC",
       "price": 84.24,
       "exchange": "Nasdaq",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "input-missing",
       "v3": {
@@ -3344,6 +3720,7 @@
       "ticker": "LSTR",
       "price": 57.57,
       "exchange": "NASDAQ",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "ok",
       "v3": {
@@ -3381,6 +3758,7 @@
       "ticker": "LII",
       "price": 86.79,
       "exchange": "NYSE",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "ok",
       "v3": {
@@ -3420,6 +3798,7 @@
       "ticker": "LXK",
       "price": 39.51,
       "exchange": "NYSE",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "ok",
       "v3": {
@@ -3455,15 +3834,27 @@
       "cik": 921112,
       "ticker": "LRY",
       "price": 36.2,
-      "exchange": null,
+      "exchange": "US",
+      "exchangeAssumedUS": true,
       "settlementDate": "20140131",
-      "status": "exchange-missing"
+      "status": "input-missing",
+      "v3": {
+        "status": "refused",
+        "value": null,
+        "reasons": [
+          "V4_RESEARCH_INPUT_MISSING"
+        ],
+        "warnings": [
+          "EDGAR: no fundamentals for LRY"
+        ]
+      }
     },
     {
       "cik": 1076195,
       "ticker": "LTM",
       "price": 41.05,
       "exchange": "NYSE",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "ok",
       "v3": {
@@ -3499,15 +3890,27 @@
       "cik": 1301611,
       "ticker": "LPNT",
       "price": 52.63,
-      "exchange": null,
+      "exchange": "US",
+      "exchangeAssumedUS": true,
       "settlementDate": "20140131",
-      "status": "exchange-missing"
+      "status": "input-missing",
+      "v3": {
+        "status": "refused",
+        "value": null,
+        "reasons": [
+          "V4_RESEARCH_INPUT_MISSING"
+        ],
+        "warnings": [
+          "EDGAR: no fundamentals for LPNT"
+        ]
+      }
     },
     {
       "cik": 59527,
       "ticker": "LECO",
       "price": 69.02,
       "exchange": "Nasdaq",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "input-missing",
       "v3": {
@@ -3526,6 +3929,7 @@
       "ticker": "LKQ",
       "price": 27.32,
       "exchange": "Nasdaq",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "input-missing",
       "v3": {
@@ -3543,23 +3947,46 @@
       "cik": 892537,
       "ticker": "MANT",
       "price": 29.31,
-      "exchange": null,
+      "exchange": "US",
+      "exchangeAssumedUS": true,
       "settlementDate": "20140131",
-      "status": "exchange-missing"
+      "status": "input-missing",
+      "v3": {
+        "status": "refused",
+        "value": null,
+        "reasons": [
+          "V4_RESEARCH_INPUT_MISSING"
+        ],
+        "warnings": [
+          "EDGAR: no fundamentals for MANT"
+        ]
+      }
     },
     {
       "cik": 701811,
       "ticker": "MENT",
       "price": 21.03,
-      "exchange": null,
+      "exchange": "US",
+      "exchangeAssumedUS": true,
       "settlementDate": "20140131",
-      "status": "exchange-missing"
+      "status": "input-missing",
+      "v3": {
+        "status": "refused",
+        "value": null,
+        "reasons": [
+          "V4_RESEARCH_INPUT_MISSING"
+        ],
+        "warnings": [
+          "EDGAR: no fundamentals for MENT"
+        ]
+      }
     },
     {
       "cik": 1037646,
       "ticker": "MTD",
       "price": 249.43,
       "exchange": "NYSE",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "ok",
       "v3": {
@@ -3598,15 +4025,27 @@
       "cik": 320345,
       "ticker": "MCRS",
       "price": 54.97,
-      "exchange": null,
+      "exchange": "US",
+      "exchangeAssumedUS": true,
       "settlementDate": "20140131",
-      "status": "exchange-missing"
+      "status": "input-missing",
+      "v3": {
+        "status": "refused",
+        "value": null,
+        "reasons": [
+          "V4_RESEARCH_INPUT_MISSING"
+        ],
+        "warnings": [
+          "EDGAR: no fundamentals for MCRS"
+        ]
+      }
     },
     {
       "cik": 891014,
       "ticker": "MTX",
       "price": 53.85,
       "exchange": "NYSE",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "ok",
       "v3": {
@@ -3642,15 +4081,27 @@
       "cik": 1020416,
       "ticker": "MWW",
       "price": 6.26,
-      "exchange": null,
+      "exchange": "US",
+      "exchangeAssumedUS": true,
       "settlementDate": "20140131",
-      "status": "exchange-missing"
+      "status": "input-missing",
+      "v3": {
+        "status": "refused",
+        "value": null,
+        "reasons": [
+          "V4_RESEARCH_INPUT_MISSING"
+        ],
+        "warnings": [
+          "EDGAR: no fundamentals for MWW"
+        ]
+      }
     },
     {
       "cik": 1003078,
       "ticker": "MSM",
       "price": 84.33,
       "exchange": "NYSE",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "ok",
       "v3": {
@@ -3686,6 +4137,7 @@
       "ticker": "MSCI",
       "price": 42.58,
       "exchange": "NYSE",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "ok",
       "v3": {
@@ -3729,6 +4181,7 @@
       "ticker": "NFG",
       "price": 75.41,
       "exchange": "NYSE",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "ok",
       "v3": {
@@ -3762,15 +4215,27 @@
       "cik": 935494,
       "ticker": "NATI",
       "price": 31.19,
-      "exchange": null,
+      "exchange": "US",
+      "exchangeAssumedUS": true,
       "settlementDate": "20140131",
-      "status": "exchange-missing"
+      "status": "input-missing",
+      "v3": {
+        "status": "refused",
+        "value": null,
+        "reasons": [
+          "V4_RESEARCH_INPUT_MISSING"
+        ],
+        "warnings": [
+          "EDGAR: no fundamentals for NATI"
+        ]
+      }
     },
     {
       "cik": 751364,
       "ticker": "NNN",
       "price": 33.11,
       "exchange": "NYSE",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "ok",
       "v3": {
@@ -3808,6 +4273,7 @@
       "ticker": "NCR",
       "price": 35.5,
       "exchange": "OTC",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "input-missing",
       "v3": {
@@ -3825,15 +4291,27 @@
       "cik": 1265888,
       "ticker": "NSR",
       "price": 35.11,
-      "exchange": null,
+      "exchange": "US",
+      "exchangeAssumedUS": true,
       "settlementDate": "20140131",
-      "status": "exchange-missing"
+      "status": "input-missing",
+      "v3": {
+        "status": "refused",
+        "value": null,
+        "reasons": [
+          "V4_RESEARCH_INPUT_MISSING"
+        ],
+        "warnings": [
+          "EDGAR: no fundamentals for NSR"
+        ]
+      }
     },
     {
       "cik": 1282637,
       "ticker": "NEU",
       "price": 318.5,
       "exchange": "NYSE",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "ok",
       "v3": {
@@ -3871,6 +4349,7 @@
       "ticker": "OII",
       "price": 69.23,
       "exchange": "NYSE",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "ok",
       "v3": {
@@ -3908,6 +4387,7 @@
       "ticker": "OIS",
       "price": 94.29,
       "exchange": "NYSE",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "ok",
       "v3": {
@@ -3945,6 +4425,7 @@
       "ticker": "ORI",
       "price": 15.76,
       "exchange": "NYSE",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "refused",
       "v3": {
@@ -3982,6 +4463,7 @@
       "ticker": "OLN",
       "price": 25.75,
       "exchange": "NYSE",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "refused",
       "v3": {
@@ -4021,6 +4503,7 @@
       "ticker": "OHI",
       "price": 31.54,
       "exchange": "NYSE",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "ok",
       "v3": {
@@ -4058,15 +4541,27 @@
       "cik": 353230,
       "ticker": "OCR",
       "price": 62.49,
-      "exchange": null,
+      "exchange": "US",
+      "exchangeAssumedUS": true,
       "settlementDate": "20140131",
-      "status": "exchange-missing"
+      "status": "input-missing",
+      "v3": {
+        "status": "refused",
+        "value": null,
+        "reasons": [
+          "V4_RESEARCH_INPUT_MISSING"
+        ],
+        "warnings": [
+          "EDGAR: no fundamentals for OCR"
+        ]
+      }
     },
     {
       "cik": 775158,
       "ticker": "OSK",
       "price": 53.99,
       "exchange": "NYSE",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "ok",
       "v3": {
@@ -4104,6 +4599,7 @@
       "ticker": "OMI",
       "price": 35.15,
       "exchange": "OTC",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "input-missing",
       "v3": {
@@ -4122,6 +4618,7 @@
       "ticker": "PKG",
       "price": 63.98,
       "exchange": "NYSE",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "ok",
       "v3": {
@@ -4160,6 +4657,7 @@
       "ticker": "PTEN",
       "price": 25.7,
       "exchange": "Nasdaq",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "input-missing",
       "v3": {
@@ -4177,15 +4675,27 @@
       "cik": 914025,
       "ticker": "PLT",
       "price": 43.35,
-      "exchange": null,
+      "exchange": "US",
+      "exchangeAssumedUS": true,
       "settlementDate": "20140131",
-      "status": "exchange-missing"
+      "status": "input-missing",
+      "v3": {
+        "status": "refused",
+        "value": null,
+        "reasons": [
+          "V4_RESEARCH_INPUT_MISSING"
+        ],
+        "warnings": [
+          "EDGAR: no fundamentals for PLT"
+        ]
+      }
     },
     {
       "cik": 931015,
       "ticker": "PII",
       "price": 127.69,
       "exchange": "NYSE",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "ok",
       "v3": {
@@ -4224,15 +4734,27 @@
       "cik": 1010552,
       "ticker": "PLCM",
       "price": 12.16,
-      "exchange": null,
+      "exchange": "US",
+      "exchangeAssumedUS": true,
       "settlementDate": "20140131",
-      "status": "exchange-missing"
+      "status": "input-missing",
+      "v3": {
+        "status": "refused",
+        "value": null,
+        "reasons": [
+          "V4_RESEARCH_INPUT_MISSING"
+        ],
+        "warnings": [
+          "EDGAR: no fundamentals for PLCM"
+        ]
+      }
     },
     {
       "cik": 1530950,
       "ticker": "POST",
       "price": 53.72,
       "exchange": "NYSE",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "refused",
       "v3": {
@@ -4272,6 +4794,7 @@
       "ticker": "PCH",
       "price": 40.45,
       "exchange": "NASDAQ",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "ok",
       "v3": {
@@ -4310,6 +4833,7 @@
       "ticker": "PB",
       "price": 63.42,
       "exchange": "NYSE",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "ok",
       "v3": {
@@ -4348,6 +4872,7 @@
       "ticker": "STR",
       "price": 23.52,
       "exchange": "NYSE",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "refused",
       "v3": {
@@ -4386,15 +4911,27 @@
       "cik": 1107694,
       "ticker": "RAX",
       "price": 36.53,
-      "exchange": null,
+      "exchange": "US",
+      "exchangeAssumedUS": true,
       "settlementDate": "20140131",
-      "status": "exchange-missing"
+      "status": "input-missing",
+      "v3": {
+        "status": "refused",
+        "value": null,
+        "reasons": [
+          "V4_RESEARCH_INPUT_MISSING"
+        ],
+        "warnings": [
+          "EDGAR: no fundamentals for RAX"
+        ]
+      }
     },
     {
       "cik": 52827,
       "ticker": "RYN",
       "price": 44.11,
       "exchange": "NYSE",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "ok",
       "v3": {
@@ -4430,6 +4967,7 @@
       "ticker": "O",
       "price": 40.77,
       "exchange": "NYSE",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "refused",
       "v3": {
@@ -4471,6 +5009,7 @@
       "ticker": "RBC",
       "price": 75.58,
       "exchange": "NYSE",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "refused",
       "v3": {
@@ -4512,6 +5051,7 @@
       "ticker": "REG",
       "price": 48.05,
       "exchange": "NYSE",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "input-missing",
       "v3": {
@@ -4530,6 +5070,7 @@
       "ticker": "RGS",
       "price": 12.32,
       "exchange": "NYSE",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "refused",
       "v3": {
@@ -4565,6 +5106,7 @@
       "ticker": "RGA",
       "price": 73.68,
       "exchange": "NYSE",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "ok",
       "v3": {
@@ -4603,6 +5145,7 @@
       "ticker": "RS",
       "price": 70.55,
       "exchange": "NYSE",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "ok",
       "v3": {
@@ -4640,6 +5183,7 @@
       "ticker": "RMD",
       "price": 43.94,
       "exchange": "NYSE",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "ok",
       "v3": {
@@ -4677,39 +5221,84 @@
       "cik": 911160,
       "ticker": "RFMD",
       "price": 5.27,
-      "exchange": null,
+      "exchange": "US",
+      "exchangeAssumedUS": true,
       "settlementDate": "20140131",
-      "status": "exchange-missing"
+      "status": "input-missing",
+      "v3": {
+        "status": "refused",
+        "value": null,
+        "reasons": [
+          "V4_RESEARCH_INPUT_MISSING"
+        ],
+        "warnings": [
+          "EDGAR: no fundamentals for RFMD"
+        ]
+      }
     },
     {
       "cik": 1357326,
       "ticker": "RVBD",
       "price": 19.78,
-      "exchange": null,
+      "exchange": "US",
+      "exchangeAssumedUS": true,
       "settlementDate": "20140131",
-      "status": "exchange-missing"
+      "status": "input-missing",
+      "v3": {
+        "status": "refused",
+        "value": null,
+        "reasons": [
+          "V4_RESEARCH_INPUT_MISSING"
+        ],
+        "warnings": [
+          "EDGAR: no fundamentals for RVBD"
+        ]
+      }
     },
     {
       "cik": 1340282,
       "ticker": "ROSE",
       "price": 43.94,
-      "exchange": null,
+      "exchange": "US",
+      "exchangeAssumedUS": true,
       "settlementDate": "20140131",
-      "status": "exchange-missing"
+      "status": "input-missing",
+      "v3": {
+        "status": "refused",
+        "value": null,
+        "reasons": [
+          "V4_RESEARCH_INPUT_MISSING"
+        ],
+        "warnings": [
+          "EDGAR: no fundamentals for ROSE"
+        ]
+      }
     },
     {
       "cik": 1424454,
       "ticker": "ROVI",
       "price": 21.65,
-      "exchange": null,
+      "exchange": "US",
+      "exchangeAssumedUS": true,
       "settlementDate": "20140131",
-      "status": "exchange-missing"
+      "status": "input-missing",
+      "v3": {
+        "status": "refused",
+        "value": null,
+        "reasons": [
+          "V4_RESEARCH_INPUT_MISSING"
+        ],
+        "warnings": [
+          "EDGAR: no fundamentals for ROVI"
+        ]
+      }
     },
     {
       "cik": 85535,
       "ticker": "RGLD",
       "price": 53.65,
       "exchange": "Nasdaq",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "input-missing",
       "v3": {
@@ -4728,6 +5317,7 @@
       "ticker": "SCHL",
       "price": 33.65,
       "exchange": "NASDAQ",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "refused",
       "v3": {
@@ -4767,6 +5357,7 @@
       "ticker": "SGMS",
       "price": 14.31,
       "exchange": "OTC",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "input-missing",
       "v3": {
@@ -4785,6 +5376,7 @@
       "ticker": "SMTC",
       "price": 23.04,
       "exchange": "Nasdaq",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "input-missing",
       "v3": {
@@ -4803,6 +5395,7 @@
       "ticker": "SXT",
       "price": 49.55,
       "exchange": "NYSE",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "ok",
       "v3": {
@@ -4838,6 +5431,7 @@
       "ticker": "SCI",
       "price": 17.58,
       "exchange": "NYSE",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "ok",
       "v3": {
@@ -4881,6 +5475,7 @@
       "ticker": "SIG",
       "price": 80.86,
       "exchange": "NYSE",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "ok",
       "v3": {
@@ -4914,6 +5509,7 @@
       "ticker": "SLAB",
       "price": 48.02,
       "exchange": "Nasdaq",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "input-missing",
       "v3": {
@@ -4932,6 +5528,7 @@
       "ticker": "SWKS",
       "price": 30.56,
       "exchange": "Nasdaq",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "input-missing",
       "v3": {
@@ -4950,6 +5547,7 @@
       "ticker": "SLG",
       "price": 93.74,
       "exchange": "NYSE",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "ok",
       "v3": {
@@ -4989,6 +5587,7 @@
       "ticker": "SM",
       "price": 83.39,
       "exchange": "NYSE",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "ok",
       "v3": {
@@ -5027,6 +5626,7 @@
       "ticker": "SWI",
       "price": 40.25,
       "exchange": "NYSE",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "ok",
       "v3": {
@@ -5063,15 +5663,27 @@
       "cik": 1324245,
       "ticker": "SLH",
       "price": 67.62,
-      "exchange": null,
+      "exchange": "US",
+      "exchangeAssumedUS": true,
       "settlementDate": "20140131",
-      "status": "exchange-missing"
+      "status": "input-missing",
+      "v3": {
+        "status": "refused",
+        "value": null,
+        "reasons": [
+          "V4_RESEARCH_INPUT_MISSING"
+        ],
+        "warnings": [
+          "EDGAR: no fundamentals for SLH"
+        ]
+      }
     },
     {
       "cik": 91767,
       "ticker": "SON",
       "price": 41.6,
       "exchange": "NYSE",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "ok",
       "v3": {
@@ -5107,6 +5719,7 @@
       "ticker": "STLD",
       "price": 16.71,
       "exchange": "Nasdaq",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "input-missing",
       "v3": {
@@ -5125,6 +5738,7 @@
       "ticker": "STE",
       "price": 46.66,
       "exchange": "NYSE",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "ok",
       "v3": {
@@ -5164,15 +5778,27 @@
       "cik": 886835,
       "ticker": "SPN",
       "price": 24.22,
-      "exchange": null,
+      "exchange": "US",
+      "exchangeAssumedUS": true,
       "settlementDate": "20140131",
-      "status": "exchange-missing"
+      "status": "input-missing",
+      "v3": {
+        "status": "refused",
+        "value": null,
+        "reasons": [
+          "V4_RESEARCH_INPUT_MISSING"
+        ],
+        "warnings": [
+          "EDGAR: no fundamentals for SPN"
+        ]
+      }
     },
     {
       "cik": 95521,
       "ticker": "SVU",
       "price": 5.95,
       "exchange": "NYSE",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "refused",
       "v3": {
@@ -5208,6 +5834,7 @@
       "ticker": "SIVB",
       "price": 114.06,
       "exchange": "NASDAQ",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "ok",
       "v3": {
@@ -5249,6 +5876,7 @@
       "ticker": "SNPS",
       "price": 40.52,
       "exchange": "Nasdaq",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "input-missing",
       "v3": {
@@ -5267,6 +5895,7 @@
       "ticker": "SNV",
       "price": 3.43,
       "exchange": "NYSE",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "refused",
       "v3": {
@@ -5303,15 +5932,27 @@
       "cik": 890319,
       "ticker": "TCO",
       "price": 64.1,
-      "exchange": null,
+      "exchange": "US",
+      "exchangeAssumedUS": true,
       "settlementDate": "20140131",
-      "status": "exchange-missing"
+      "status": "input-missing",
+      "v3": {
+        "status": "refused",
+        "value": null,
+        "reasons": [
+          "V4_RESEARCH_INPUT_MISSING"
+        ],
+        "warnings": [
+          "EDGAR: no fundamentals for TCO"
+        ]
+      }
     },
     {
       "cik": 814184,
       "ticker": "TCB",
       "price": 16.55,
       "exchange": "NYSE",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "refused",
       "v3": {
@@ -5352,15 +5993,27 @@
       "cik": 842023,
       "ticker": "TECH",
       "price": 92.24,
-      "exchange": null,
+      "exchange": "US",
+      "exchangeAssumedUS": true,
       "settlementDate": "20140131",
-      "status": "exchange-missing"
+      "status": "input-missing",
+      "v3": {
+        "status": "refused",
+        "value": null,
+        "reasons": [
+          "V4_RESEARCH_INPUT_MISSING"
+        ],
+        "warnings": [
+          "EDGAR: no fundamentals for TECH"
+        ]
+      }
     },
     {
       "cik": 1051512,
       "ticker": "TDS",
       "price": 26.96,
       "exchange": "NYSE",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "ok",
       "v3": {
@@ -5400,6 +6053,7 @@
       "ticker": "TEX",
       "price": 39.81,
       "exchange": "NYSE",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "ok",
       "v3": {
@@ -5438,6 +6092,7 @@
       "ticker": "THO",
       "price": 52.21,
       "exchange": "NYSE",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "ok",
       "v3": {
@@ -5470,23 +6125,46 @@
       "cik": 350907,
       "ticker": "THOR",
       "price": 34.96,
-      "exchange": null,
+      "exchange": "US",
+      "exchangeAssumedUS": true,
       "settlementDate": "20140131",
-      "status": "exchange-missing"
+      "status": "input-missing",
+      "v3": {
+        "status": "refused",
+        "value": null,
+        "reasons": [
+          "V4_RESEARCH_INPUT_MISSING"
+        ],
+        "warnings": [
+          "EDGAR: no fundamentals for THOR"
+        ]
+      }
     },
     {
       "cik": 1085280,
       "ticker": "TIBX",
       "price": 21.49,
-      "exchange": null,
+      "exchange": "US",
+      "exchangeAssumedUS": true,
       "settlementDate": "20140131",
-      "status": "exchange-missing"
+      "status": "input-missing",
+      "v3": {
+        "status": "refused",
+        "value": null,
+        "reasons": [
+          "V4_RESEARCH_INPUT_MISSING"
+        ],
+        "warnings": [
+          "EDGAR: no fundamentals for TIBX"
+        ]
+      }
     },
     {
       "cik": 794170,
       "ticker": "TOL",
       "price": 36.13,
       "exchange": "NYSE",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "ok",
       "v3": {
@@ -5524,6 +6202,7 @@
       "ticker": "TRMB",
       "price": 33.05,
       "exchange": "NASDAQ",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "ok",
       "v3": {
@@ -5559,6 +6238,7 @@
       "ticker": "TRN",
       "price": 59.17,
       "exchange": "NYSE",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "ok",
       "v3": {
@@ -5597,6 +6277,7 @@
       "ticker": "TRMK",
       "price": 24.3,
       "exchange": "NASDAQ",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "ok",
       "v3": {
@@ -5635,6 +6316,7 @@
       "ticker": "TUP",
       "price": 79.22,
       "exchange": "NYSE",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "ok",
       "v3": {
@@ -5673,15 +6355,27 @@
       "cik": 1057758,
       "ticker": "TWTC",
       "price": 29.37,
-      "exchange": null,
+      "exchange": "US",
+      "exchangeAssumedUS": true,
       "settlementDate": "20140131",
-      "status": "exchange-missing"
+      "status": "input-missing",
+      "v3": {
+        "status": "refused",
+        "value": null,
+        "reasons": [
+          "V4_RESEARCH_INPUT_MISSING"
+        ],
+        "warnings": [
+          "EDGAR: no fundamentals for TWTC"
+        ]
+      }
     },
     {
       "cik": 74208,
       "ticker": "UDR",
       "price": 24.4,
       "exchange": "NYSE",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "refused",
       "v3": {
@@ -5721,6 +6415,7 @@
       "ticker": "UA",
       "price": 104.76,
       "exchange": "NYSE",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "ok",
       "v3": {
@@ -5761,6 +6456,7 @@
       "ticker": "UNT",
       "price": 50.4,
       "exchange": "NYSE",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "ok",
       "v3": {
@@ -5798,6 +6494,7 @@
       "ticker": "UVV",
       "price": 51.8,
       "exchange": "NYSE",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "ok",
       "v3": {
@@ -5833,15 +6530,27 @@
       "cik": 883293,
       "ticker": "VCI",
       "price": 34.03,
-      "exchange": null,
+      "exchange": "US",
+      "exchangeAssumedUS": true,
       "settlementDate": "20140131",
-      "status": "exchange-missing"
+      "status": "input-missing",
+      "v3": {
+        "status": "refused",
+        "value": null,
+        "reasons": [
+          "V4_RESEARCH_INPUT_MISSING"
+        ],
+        "warnings": [
+          "EDGAR: no fundamentals for VCI"
+        ]
+      }
     },
     {
       "cik": 714310,
       "ticker": "VLY",
       "price": 9.92,
       "exchange": "Nasdaq",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "input-missing",
       "v3": {
@@ -5860,6 +6569,7 @@
       "ticker": "VMI",
       "price": 147.61,
       "exchange": "NYSE",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "ok",
       "v3": {
@@ -5897,6 +6607,7 @@
       "ticker": "VAL",
       "price": 70.7,
       "exchange": "NYSE",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "ok",
       "v3": {
@@ -5933,23 +6644,46 @@
       "cik": 1096385,
       "ticker": "VVC",
       "price": 36.59,
-      "exchange": null,
+      "exchange": "US",
+      "exchangeAssumedUS": true,
       "settlementDate": "20140131",
-      "status": "exchange-missing"
+      "status": "input-missing",
+      "v3": {
+        "status": "refused",
+        "value": null,
+        "reasons": [
+          "V4_RESEARCH_INPUT_MISSING"
+        ],
+        "warnings": [
+          "EDGAR: no fundamentals for VVC"
+        ]
+      }
     },
     {
       "cik": 1312073,
       "ticker": "PAY",
       "price": 29.45,
-      "exchange": null,
+      "exchange": "US",
+      "exchangeAssumedUS": true,
       "settlementDate": "20140131",
-      "status": "exchange-missing"
+      "status": "input-missing",
+      "v3": {
+        "status": "refused",
+        "value": null,
+        "reasons": [
+          "V4_RESEARCH_INPUT_MISSING"
+        ],
+        "warnings": [
+          "EDGAR: no fundamentals for PAY"
+        ]
+      }
     },
     {
       "cik": 936528,
       "ticker": "WAFD",
       "price": 22.29,
       "exchange": "Nasdaq",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "input-missing",
       "v3": {
@@ -5967,15 +6701,27 @@
       "cik": 1057058,
       "ticker": "WCN",
       "price": 40.67,
-      "exchange": null,
+      "exchange": "US",
+      "exchangeAssumedUS": true,
       "settlementDate": "20140131",
-      "status": "exchange-missing"
+      "status": "input-missing",
+      "v3": {
+        "status": "refused",
+        "value": null,
+        "reasons": [
+          "V4_RESEARCH_INPUT_MISSING"
+        ],
+        "warnings": [
+          "EDGAR: no fundamentals for WCN"
+        ]
+      }
     },
     {
       "cik": 801337,
       "ticker": "WBS",
       "price": 30.55,
       "exchange": "NYSE",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "ok",
       "v3": {
@@ -6015,6 +6761,7 @@
       "ticker": "WRI",
       "price": 28.9,
       "exchange": "NYSE",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "ok",
       "v3": {
@@ -6054,6 +6801,7 @@
       "ticker": "WEN",
       "price": 9.07,
       "exchange": "Nasdaq",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "input-missing",
       "v3": {
@@ -6072,6 +6820,7 @@
       "ticker": "WERN",
       "price": 26.42,
       "exchange": "Nasdaq",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "input-missing",
       "v3": {
@@ -6090,6 +6839,7 @@
       "ticker": "WABC",
       "price": 49.9,
       "exchange": "NASDAQ",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "ok",
       "v3": {
@@ -6128,6 +6878,7 @@
       "ticker": "WGL",
       "price": 38.23,
       "exchange": "NYSE",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "ok",
       "v3": {
@@ -6167,6 +6918,7 @@
       "ticker": "WSM",
       "price": 53.01,
       "exchange": "NYSE",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "ok",
       "v3": {
@@ -6202,6 +6954,7 @@
       "ticker": "WWD",
       "price": 43.31,
       "exchange": "Nasdaq",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "input-missing",
       "v3": {
@@ -6220,6 +6973,7 @@
       "ticker": "WOR",
       "price": 40.96,
       "exchange": "NYSE",
+      "exchangeAssumedUS": false,
       "settlementDate": "20140131",
       "status": "ok",
       "v3": {
