@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "id": "anchoredCoverageV4.2-liteMargin10",
+  "parent": "anchoredCoverageV4.1-pointStrict",
+  "policyVersion": "v4.2-lite-margin-10",
+  "status": "frozen-for-next-confirmation",
+  "frozenAt": "2026-12-18T10:47:13.707Z",
+  "definition": {
+    "comparisonValue": "v4.value when v4.pointEstimateAllowed===true, else v3.value",
+    "signalRule": "signal only when v3.value>price AND (v3.value-price)/v3.value>=0.10 AND (comparisonValue-price)/comparisonValue>=0.10 AND the entry v3/v4 warning set includes at least one of REGIME_UNCERTAIN, CASH_MIDPOINT, STALE_DATA",
+    "thresholds": {
+      "v3Margin": 0.1,
+      "anchoredMargin": 0.1
+    },
+    "warningSet": [
+      "REGIME_UNCERTAIN",
+      "CASH_MIDPOINT",
+      "STALE_DATA"
+    ],
+    "missing": "if v3 or comparisonValue is missing/non-positive, no signal"
+  },
+  "development": {
+    "2014": {
+      "signals": 19,
+      "resolved": 17,
+      "overturned": 11,
+      "primaryRate": 0.647,
+      "baselinePrimaryRate": 0.735,
+      "diff": 0.088,
+      "lower95": -0.034,
+      "unresolved": 0.105
+    },
+    "2015-mdy-v2": {
+      "signals": 25,
+      "resolved": 19,
+      "overturned": 6,
+      "primaryRate": 0.316,
+      "baselinePrimaryRate": 0.412,
+      "diff": 0.096,
+      "lower95": -0.068,
+      "unresolved": 0.24
+    },
+    "spy-2015": {
+      "signals": 23,
+      "resolved": 19,
+      "overturned": 12,
+      "primaryRate": 0.632,
+      "baselinePrimaryRate": 0.742,
+      "diff": 0.111,
+      "lower95": -0.045,
+      "unresolved": 0.174
+    }
+  },
+  "note": "Frozen from the round-22 development screen; it has not passed a one-shot primary gate on any sample (all bootstrap lower95 negative), but points positive on all three. Next confirmation is SPY 2014-03-31 (decision 2014-06-02), preregistered before outcomes are opened."
+}

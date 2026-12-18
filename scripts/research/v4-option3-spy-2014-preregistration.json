@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "role": "anchoredCoverageV4.2-deployment-decision-preregistration",
+  "registrationId": "spy-2014-03-31-litemargin10-v4.2-2014-06-02-v1",
+  "status": "registered-before-scoring",
+  "registeredAt": "2026-12-18T11:07:15.030Z",
+  "candidate": {
+    "id": "anchoredCoverageV4.2-liteMargin10",
+    "policyVersion": "v4.2-lite-margin-10",
+    "spec": "scripts/research/v4-option3-litemargin10-candidate.json",
+    "specSha256": "76ac415a7ea92888da1c15a8860ca11ca4c28d84d1e3b90226f616c777f8ca5b",
+    "rule": "signal only when v3.value>price AND (v3.value-price)/v3.value>=0.10 AND (anchoredValue-price)/anchoredValue>=0.10 where anchoredValue=v4.value if v4.pointEstimateAllowed===true else v3.value AND warning set (v3 warnings union v4 warnings) includes at least one of REGIME_UNCERTAIN, CASH_MIDPOINT, STALE_DATA"
+  },
+  "cohort": {
+    "name": "SPY S&P 500 semiannual-report roster 2014-03-31",
+    "accession": "0001193125-14-220028",
+    "form": "N-30D",
+    "periodOfReport": "2014-03-31",
+    "filingDate": "2014-05-30",
+    "acceptedAt": "2014-05-30T20:55:09.000Z",
+    "decisionDate": "2014-06-02",
+    "decisionDateRule": "first US trading session after the N-30D acceptance",
+    "expectedSize": 500,
+    "sourceDocument": "https://www.sec.gov/Archives/edgar/data/884394/000119312514220028/d709664dn30d.htm",
+    "selectionRule": "Every common-stock line in the filing Schedule of Investments; no outcome-based screening; missing quotes/identities stay in the entry universe.",
+    "priorUse": "No prior workspace use found for this accession before registration.",
+    "actualSize": 500,
+    "actualSizeNote": "semiannual N-30D Schedule of Investments; 500 common-stock lines; total value reconciles exactly to the filing total"
+  },
+  "primaryEstimand": {
+    "definition": "baselinePrimaryRate(V3) - candidatePrimaryRate(anchoredCoverageV4.2 liteMargin10) among signal-bearing outcome-resolved issuers (union of V3 and candidate signals)",
+    "estimator": "issuer-cluster bootstrap one-sided 95% lower bound, seed 7795529, 2000 replicates",
+    "decision": "pass iff point estimate>0 and lower95>0 (strictly)"
+  },
+  "safetyGates": {
+    "minimumResolvedSignals": 7,
+    "maximumUnresolvedShare": 0.25,
+    "economicMargin": 0.02,
+    "maximumRefusalRate": 0.25,
+    "maximumMissedOpportunityRegression": 0.05,
+    "maximumSubgroupOverturnRegression": 0.05,
+    "minimumSectorSignals": 5,
+    "minimumPaired": 20,
+    "comparisonCoverageSizing": "anchored coverage values still available for all v3 estimates; candidate signal set is lite-gated"
+  },
+  "definitions": {
+    "refusalDenominator": "quote-matched entry rows (analogous to previous MDY gate audits); quote-null rows are not priced estimates",
+    "pairedCluster": "outcome-resolved and either candidate or V3 signal",
+    "terminalConsideration": "explicit cash only; any stock consideration would need a valuation rule fixed before scoring"
+  },
+  "decisionRule": "If primaryEstimand passes and all safety gates pass → shadow. Otherwise retain V3. One shot; no outcome supplementation after reading.",
+  "outcomeReadBeforeRegistration": false,
+  "scored": false,
+  "holdingsFile": {
+    "file": "scripts/research/v4-evidence/spy-2014-03-31-holdings.json",
+    "sha256": "58bf44ab9a7bb9d21502d7bd9bf94b113e7f6ab0c3bc743fa537d229f8495df8",
+    "count": 500,
+    "totalCommonStockUSD": 157149214447
+  },
+  "identityLeadsFile": {
+    "file": "scripts/research/v4-evidence/spy-500-2014-identity-leads.json",
+    "sha256": "44b74526d3b21caba0cb42a9c28ba91761e89c952ed2d41bbd4063f04ff00eab",
+    "matched": 264,
+    "unmatched": 236
+  },
+  "quoteEvidenceFile": {
+    "file": "scripts/research/v4-evidence/spy-500-2014-quote-evidence.json",
+    "sha256": "77a7ac8b0527d269c06a327943c6521de38cace4678b31b291b3fbc833caccbf",
+    "decisionAt": "2014-06-02",
+    "settlementDate": "2014-06-03",
+    "matchedQuotes": 248,
+    "unmatchedLeads": 252
+  },
+  "factsAsOfFile": {
+    "file": "scripts/research/v4-evidence/spy-500-companyfacts-asof-2014.json.gz",
+    "sha256": "8567a72475a653a64e65f4301dc326048acff23f956b83ca6292f5aa3c05f922",
+    "issuers": 248,
+    "errors": 0,
+    "cutoff": "2014-06-02"
+  },
+  "entryReplayFile": {
+    "file": "scripts/research/v4-evidence/spy-500-v4-entry-replay-2014.json",
+    "sha256": "84e4d0a158a5ddb9a38801f62fa4586672d8c72b2b73ea2add17048de1617d5f",
+    "quoteMatchedRows": 248,
+    "restoredFactsCiks": 248,
+    "v3Estimates": 218,
+    "v4Outputs": 218,
+    "v4PointEstimates": 163,
+    "v4PositiveSignals": 51,
+    "v3PositiveSignalsWithPrice": 76,
+    "statuses": {
+      "ok": 218,
+      "refused": 16,
+      "input-missing": 14
+    }
+  },
+  "entryPanelFrozenBeforeOutcomeRead": true,
+  "candidateSignalCount": 13,
+  "candidateSignalTickers": [
+    "AEP",
+    "AXP",
+    "COF",
+    "CVX",
+    "CTSH",
+    "ED",
+    "F",
+    "GME",
+    "M",
+    "MRK",
+    "PFH",
+    "VZ",
+    "WDC"
+  ]
+}
