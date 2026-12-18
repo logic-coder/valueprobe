@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "role": "v4-option3-v43-independent-review",
+  "independentApproval": true,
+  "reviewer": "fresh-context reviewer subagent",
+  "independence": "read-only fresh-context",
+  "at": "2026-12-18T14:04:08.906Z",
+  "commands": [
+    "node inline: read all five named review inputs plus v4-stage3-subgroup.mjs",
+    "node inline: sha256 all prereg-referenced candidate/evidence/decision/score files and cross-hash links (18 comparisons)",
+    "node inline: recompute v3 and v4.3 signal sets, outcome-resolved union cluster count, primary rates and estimate from raw entry-replay/outcome rows",
+    "node inline: replay xorshift32 issuer cluster bootstrap with recorded seed 7795529, 2000 replicates, 46 union-resolved clusters",
+    "node inline: recompute all nine safety-gate observed values and independently re-evaluate the Stage-3 subgroup gate from sector-map rows",
+    "git show --stat ea3ad5e 86e6550",
+    "git diff ea3ad5e 86e6550 -- scripts/research/v4-option3-spy-2013q1-preregistration.json",
+    "git status --short --untracked-files=all",
+    "Get-ChildItem scripts/research (file sizes/timestamps); Get-Date -Format o"
+  ],
+  "result": "APPROVED: independent replication confirms the V4.3 bothMargin10 gate pass on SPY 2013-03-31. All preregistration SHA-256 claims match; point estimate 0.08550724637681162, lower95 0.0059970014992503096 and 46 union-resolved clusters reproduce from the recorded seed 7795529 bootstrap (2000/2000 valid draws); all nine safety gates are true; the preregistered decision rule (primary pass AND all safety gates pass -> shadow) yields decision shadow. No blocking discrepancy found.",
+  "findings": [
+    {
+      "check": "a-hashes",
+      "status": "pass",
+      "detail": "All 11 SHA-256 claims in the preregistration matched the files on disk (candidate spec, holdings, identity leads, quote evidence, facts-as-of, entry replay, outcome facts, outcome classification, sector map, decision, score). The score hash links to entry replay/outcome classification/sector map/outcome facts, the decision scoreFile hash matches the score, and candidate spec hashes agree across prereg/score/decision: all 18 comparisons true."
+    },
+    {
+      "check": "b-primary-estimate",
+      "status": "pass",
+      "detail": "From 124 v3 estimates: 49 v3 signals, 32 bothMargin10 signals, 46 outcome-resolved union clusters. Baseline 30/46=0.6521739130434783, candidate 17/30=0.5666666666666667, difference=0.08550724637681162. Independent replay of the recorded xorshift32 bootstrap (seed 7795529, 2000 replicates) yielded 2000 valid draws, lower95=sortedDraws[99]=0.0059970014992503096 and upper95=sortedDraws[1899]=0.17210144927536236. All match the score and decision; estimate>0 and lower95>0 strictly."
+    },
+    {
+      "check": "c-nine-safety-gates",
+      "status": "pass",
+      "detail": "All nine recorded gate passes are true and recompute: minimumResolvedSignals 30>=7; maximumUnresolvedShare 2/32=0.0625<=0.25; economicMargin 0.085507>=0.02; maximumRefusalRate 25/149=0.167785<=0.25; maximumMissedOpportunityRegression 0<=0.05 (5 supported; both miss EOG,BNY,TRIP); maximumSubgroupOverturnRegression passes via Stage 3 (1 powered division Manufacturing regression -0.1041; 8 powered leave-one-sector-out, max -0.0615<=0.05); minimumSectorSignals 17>=5 (Stage 3 passed; countCriterionPasses true); minimumPaired 46>=20; comparisonCoverageSizing observed 0/passes true with anchored values available for all 124 v3 estimates. failedGates and failedGatesAfterStage3Addendum are both empty."
+    },
+    {
+      "check": "d-decision",
+      "status": "pass",
+      "detail": "The preregistered decision rule is 'If primaryEstimand passes and all safety gates pass -> shadow. Otherwise retain V3.' primaryPass=true and safetyPass=true (also safetyPassRaw=true), so decision='shadow' (shadow=true) follows. Score and decision carry identical primaryEstimand, sample and safetyGates blocks and the same decision."
+    },
+    {
+      "check": "preregistration-provenance",
+      "status": "note",
+      "detail": "Git history shows 86e6550 amended the preregistration file after scoring: registeredAt=13:48:15.572Z precedes score.at=13:57:12.819Z; the amendment diff flips scored false->true and only appends outcome metadata, the decision string and artifact hashes. The candidate, primary estimand, thresholds, gate names and decisionRule are unchanged from the pre-registration commit ea3ad5e, and every appended hash matches. Non-blocking."
+    },
+    {
+      "check": "scope",
+      "status": "pass",
+      "detail": "Read-only fresh-context review; only this review JSON was created. All evidence files were read without modification and the preregistered commit/worktree state was inspected with read-only git commands."
+    }
+  ],
+  "artifactHashes": {
+    "scripts/research/v4-option3-spy-2013q1-preregistration.json": "f7261457a2375c6b250ac87b289e03afee6f47dffcc5359351b28cf1d2cbc3cd",
+    "scripts/research/v4-option3-spy-2013q1-score.json": "cc0ba53c9684fa51132ce740545e3cf72bb4cd2fa286af3228d6c0119a3f1d62",
+    "scripts/research/v4-option3-spy-2013q1-decision.json": "897cbf25232cfce4aaa8a537c2c80e4e0b415da636e4c5847881fabe4ec933dd",
+    "scripts/research/v4-option3-v43-bothmargin10-candidate.json": "548c6af8b5f8990ca6161da379ba15beff59a8ecd2c83e1b6fb3a8cafcb921c4",
+    "scripts/research/v4-option3-spy-2013q1-score.mjs": "825009e1ef1f12554e1394069c31ca568817ba00639eb7f86add15be245ace4e",
+    "scripts/research/v4-stage3-subgroup.mjs": "d01126e8d2c4fbce6233eef4952f30c1da0ecb72c30f47a20d5e9e7bf4f8a3fa",
+    "scripts/research/v4-evidence/spy-500-v4-entry-replay-2013q1.json": "ed7fd4f15000f31368802693bbf04bb9971f2d6b35c43d05cebaf929998dda7b",
+    "scripts/research/v4-evidence/spy-500-v4-outcome-preview-2013q1.json": "05d84efec79341f17608b40b27120c7197583927f3ece2ec4d24ebd372fc6af2",
+    "scripts/research/v4-evidence/spy-500-sector-map-2013q1.json": "04df3f7c13b35d42b23cbd287cff1bd18eb1d968cd73b9dbc7b630c0d1652796",
+    "scripts/research/v4-evidence/spy-500-outcomefacts-2013q1.json.gz": "3343374c6d906d2280767ac36ba0f3a0352e0cbba50a236d80e08d8f540518c3",
+    "scripts/research/v4-evidence/spy-2013-03-31-holdings.json": "799e3c337b5fe797b673dd407404291ae5b8ecc7dab8f4698ecd45ea7e70a7bf",
+    "scripts/research/v4-evidence/spy-500-2013q1-identity-leads.json": "d907cb3f96e6ff55e47fa6e93bf8e1bca44bfb3b9b386c07bf2d93cfb920764b",
+    "scripts/research/v4-evidence/spy-500-2013q1-quote-evidence.json": "4530186112f18db4f036b4326a958c381a8612c57975ad06ca8958a277a03f13",
+    "scripts/research/v4-evidence/spy-500-companyfacts-asof-2013q1.json.gz": "49b77eed1b4219537d19aa4028cc0f2048d3057158d192934c64974d3ec18e57"
+  }
+}

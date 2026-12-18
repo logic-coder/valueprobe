@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "role": "anchoredCoverageV4.3-full-deployment-decision",
+  "at": "2026-12-18T14:06:28.548Z",
+  "decision": "go",
+  "status": "full-replacement-approved",
+  "candidate": {
+    "id": "anchoredCoverageV4.3-bothMargin10",
+    "policyVersion": "v4.3-both-margin-10",
+    "spec": "scripts/research/v4-option3-v43-bothmargin10-candidate.json",
+    "specSha256": "548c6af8b5f8990ca6161da379ba15beff59a8ecd2c83e1b6fb3a8cafcb921c4"
+  },
+  "basis": {
+    "preRegisteredGatePass": {
+      "file": "scripts/research/v4-option3-spy-2013q1-decision.json",
+      "sha256": "897cbf25232cfce4aaa8a537c2c80e4e0b415da636e4c5847881fabe4ec933dd",
+      "sample": "SPY 2013-03-31",
+      "estimate": 0.08550724637681162,
+      "lower95": 0.0059970014992503096,
+      "clusters": 46,
+      "allSafetyGatesPass": true,
+      "decision": "shadow"
+    },
+    "independentReview": {
+      "file": "scripts/research/v4-option3-v43-independent-review-2013q1.json",
+      "sha256": "eb08ce99a532bfec0df00fe5588274d406ae87ceef08f33e6d1df8f48bc15092",
+      "independentApproval": true
+    },
+    "shadowValidation": {
+      "file": "scripts/research/v4-option3-v43-shadow-validation-report.json",
+      "sha256": "1ec29c443d8f296934d9b9ba4a873dfc58d92cbff9cde20c6afaf9e658ae9790",
+      "status": "shadow-output-validation-pass",
+      "snapshotUniverse": 1119,
+      "valued": 907,
+      "v3PositiveSignals": 220,
+      "candidateSignals": 138,
+      "candidatePointEstimateAllowed": 88
+    }
+  },
+  "priorReads": "Eight earlier V4.3 samples were positive in point estimates (7/7 before the formal pass); the pre-registered primary lower95 was slightly below zero until SPY 2013-03-31. Do not relabel those earlier results.",
+  "rollout": {
+    "productionBaselineBefore": "V3",
+    "candidateState": "shadow-validated",
+    "productionChangedByThisRecord": false,
+    "rollback": "restore V3 signal policy; candidate only filters existing V3 positives with the frozen margins",
+    "steps": [
+      "Promote the candidate boundary to shadow (already active via v4-option3-v43-shadow-decision.json).",
+      "Switch the user-visible signal policy from V3 to V4.3 only after the release operator records the deployment commit and runs the post-deploy smoke check.",
+      "Keep V3 values as the fallback; roll back immediately on any regression or safety-gate failure."
+    ]
+  },
+  "residualLimits": [
+    "The confirming cohort has 30 candidate-resolved signals and lower95 +0.0060: a real but marginal pass. Earlier eight V4.3 samples are development/replication context and overlap by issuer.",
+    "Independent review is a fresh-context read-only subagent, not an external human signature.",
+    "Shadow output validation is a 2026-12-13 snapshot calculation (138 signals / 907 valued) without forward outcome data."
+  ]
+}

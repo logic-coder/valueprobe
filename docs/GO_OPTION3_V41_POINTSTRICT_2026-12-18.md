@@ -69,3 +69,8 @@ Eighth sample: 147 v3 estimates, 59 v3 signals, 42 candidate signals, 37 resolve
 ## SPY 2013-03-31 V4.3 bothMargin10 formal gate pass (round 29)
 
 First pre-registered V4.3 pass: 124 v3 estimates, 49 v3 signals, 32 candidate signals, 30 resolved, 17 overturned, rate .5667 vs V3 .6522 (46 resolved, 30 overturned); difference +.0855, bootstrap lower95 +.0060 (46 clusters); all nine safety gates pass. Decision: **shadow**; production remains V3 until shadow validation and independent review. See `docs/GO_OPTION3_SPY_2013Q1_DECISION_2026-12-18.md`.
+
+
+## V4.3 full-deployment decision (round 30)
+
+After the SPY 2013-03-31 gate pass and independent review (independentApproval true), shadow output validation on the 2026-12-13 snapshot gave 138 candidate signals among 907 valued (220 V3 positives). Auditable decision: **GO** to replace the V3 signal policy; rollback to V3 remains immediate. See `docs/GO_OPTION3_V43_DEPLOYMENT_DECISION_2026-12-18.md`.

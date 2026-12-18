@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "role": "anchoredCoverageV4.3-bothMargin10-shadow-validation-report",
+  "at": "2026-12-18T14:06:06.744Z",
+  "sourceFile": "public/research/valuation-v4-shadow.json",
+  "sourceSha256": "9b693844a6755ba7d34a6ced2990d502d6597e971be68464354a2b7f4a42bcae",
+  "sourceGeneratedAt": "2026-12-13",
+  "snapshotFile": "scripts/research/v4-option3-v43-shadow-snapshot-2026-12-13.json",
+  "snapshotSha256": "0d4a5f55572cd29930d58e9c11dfeaf3251a935886d9e0eb9c69c61e95c89cc5",
+  "snapshotGeneratedAt": "2026-12-18T13:05:59.414Z",
+  "universe": 1119,
+  "valued": 907,
+  "v3PositiveSignals": 220,
+  "candidateSignals": 138,
+  "candidatePointEstimateAllowed": 88,
+  "candidateShareOfV3PositiveSignals": 0.6273,
+  "candidateShareOfValued": 0.1521,
+  "checks": {
+    "candidateSignalsSubsetOfValued": true,
+    "candidateSignalsSubsetOfV3Positive": true,
+    "allCandidateRowsShowBothMarginsGE10": true,
+    "noProductionArtifactWritten": true,
+    "sourceArtifactReadOnly": true
+  },
+  "status": "shadow-output-validation-pass",
+  "limitations": [
+    "Operational output validation on the 2026-12-13 snapshot only; no forward outcome is available for this snapshot yet.",
+    "The snapshot was produced from public/research/valuation-v4-shadow.json (the same frozen v4.value/pointEstimateAllowed fields used in all confirmation cohorts); no production V3 output changed."
+  ]
+}
