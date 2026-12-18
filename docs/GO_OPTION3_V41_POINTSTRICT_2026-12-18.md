@@ -28,3 +28,7 @@ Conclusion: V4.1 point-strict is a promising lead for 2015 MDY but not yet a set
 ## Round 7: single-warning exclusion scan
 
 Excluding any one of the 18 observed v3/v4 warning labels from the point-strict 5% candidate did not produce a rule that clears unresolvedShare, bootstrap lower95, and minimumResolvedSignals on both 2014 and 2015 MDY development samples. The warning-based filters tested are not a clear fix.
+
+## 2016 MDY confirmation read (preliminary)
+
+Entry replay: 129 quotes, 113 v3 estimates, 75 v4 point estimates, 12 V4.1 point-strict signals. Outcome facts through 2027 were restored; only 20/113 estimates resolve, with 57 estimates at outcomeYears=9 — mostly waiting for 2026 10-K filings. Only 2/12 V4.1 signals resolve (both continuation-dependent). This is an immature outcome read: not the one-shot final score. Do not change gates; wait for 2026 annual filings before the final decision.
