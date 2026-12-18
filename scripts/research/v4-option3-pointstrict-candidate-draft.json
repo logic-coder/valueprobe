@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "id": "anchoredCoverageV4.1-pointStrict",
+  "parent": "anchoredCoverageV4",
+  "status": "development-candidate-proposed-not-frozen",
+  "definition": {
+    "valueForComparison": "v4.value if v4.pointEstimateAllowed===true else v3.value",
+    "signalRule": "only when v4.pointEstimateAllowed===true and (v4.value-price)/v4.value >=0.10; no V3 fallback signal",
+    "threshold": 0.1
+  },
+  "evidence2015mdy_v2": {
+    "estimates": 196,
+    "signals": 44,
+    "resolved": 35,
+    "unresolvedShare": 0.205,
+    "overturned": 11,
+    "primaryRate": 0.3143,
+    "baselinePrimaryRate": 0.4118,
+    "economicMargin": 0.0975,
+    "primaryBootstrap": {
+      "clusters": 69,
+      "estimate": 0.097,
+      "lower95": 0.005,
+      "upper95": 0.197,
+      "replicates": 2000,
+      "seed": 7795529
+    }
+  },
+  "note": "Development-only proposal after 2015 MDY one-shot closed. Needs a fresh pre-registered cohort; not a confirmed candidate."
+}
