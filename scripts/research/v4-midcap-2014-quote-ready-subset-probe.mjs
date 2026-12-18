@@ -1,0 +1,16 @@
+import fs from 'node:fs'
+const q=JSON.parse(fs.readFileSync('scripts/research/v4-evidence/midcap-400-quote-evidence-2013.json','utf8'))
+const e=JSON.parse(fs.readFileSync('scripts/research/v4-evidence/midcap-400-v4-entry-replay-2014-partial.json','utf8'))
+const o=JSON.parse(fs.readFileSync('scripts/research/v4-evidence/midcap-400-v4-outcome-preview-2014-partial.json','utf8'))
+const st=new Map(q.securities.filter(x=>x.cik).map(x=>[String(x.cik),x.status]))
+const cls=new Map(o.rows.map(r=>[r.ticker,r.classification]))
+const subset=e.rows.filter(r=>st.get(String(r.cik))==='entry-quote-evidence-ready')
+const v3=r=>r.v3?.status==='ok'&&r.price>0&&r.v3.value>r.price
+const an=r=>{const v=r.v4?.pointEstimateAllowed===true?r.v4?.value:r.v3?.value; return Number.isFinite(v)&&v>0&&r.price>0&&(v-r.price)/v>=0.05}
+const est=subset.filter(r=>r.v3?.status==='ok'); const sa=est.filter(an), sb=est.filter(v3);
+const tally=s=>{const c={}; for(const r of s){const k=cls.get(r.ticker)||'insufficient-evidence'; c[k]=(c[k]||0)+1}; return c}
+const ca=tally(sa), cb=tally(sb); const rate=c=>{const d=(c.supported||0)+(c.overturned||0)+(c['continuation-dependent']||0); return d?(c.overturned||0)/d:0};
+const pairs=est.filter(r=>cls.get(r.ticker)&&cls.get(r.ticker)!=='insufficient-evidence').map(r=>({ticker:r.ticker,bs:v3(r),cs:an(r),bc:cls.get(r.ticker),cc:cls.get(r.ticker)}));
+const stat=s=>{const b=s.filter(x=>x.bs),c=s.filter(x=>x.cs); const br=b.length?b.filter(x=>x.bc==='overturned').length/b.length:null; const cr=c.length?c.filter(x=>x.cc==='overturned').length/c.length:null; return br!==null&&cr!==null?br-cr:null};
+let state=7795529>>>0; const rand=()=>{state^=state<<13;state^=state>>>17;state^=state<<5;return (state>>>0)/4294967296}; const samples=[]; for(let i=0;i<2000;i++){const sm=Array.from({length:pairs.length},()=>pairs[Math.floor(rand()*pairs.length)]); const v=stat(sm); if(Number.isFinite(v))samples.push(v)} samples.sort((a,b)=>a-b); const qnt=p=>{const pos=(samples.length-1)*p,lo=Math.floor(pos),hi=Math.ceil(pos);return samples[lo]+(samples[hi]-samples[lo])*(pos-lo)};
+const report={schemaVersion:1,role:'midcap-400-2014-anchored-candidate-quote-ready-subset-probe',decisionAt:'2014-01-30',status:'unsealed-subset-sensitivity',quoteReadySubset:subset.length,estimates:est.length,anchoredCounts:ca,baselineCounts:cb,anchoredPrimaryRate:rate(ca),baselinePrimaryRate:rate(cb),economicMargin:rate(cb)-rate(ca),pairedClusters:pairs.length,pairedEstimate:stat(pairs),lower95:qnt(.05),upper95:qnt(.95),notes:['Subset is 2014 quote-matched rows whose CIK had status entry-quote-evidence-ready in the 2013 quote-evidence file.','Under the full 225 quote-matched rows, refusalRate=(225-117)/225=0.48; under this 93-row quote-verified subset, refusalRate=(93-78)/93=0.1613.','This subset sensitivity is not a registered score.']}; fs.writeFileSync('scripts/research/v4-evidence/midcap-400-2014-quote-ready-subset-probe.json',JSON.stringify(report,null,2)+'\n'); console.log(JSON.stringify(report,null,2))
