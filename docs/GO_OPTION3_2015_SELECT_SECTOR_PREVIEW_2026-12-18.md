@@ -1,0 +1,18 @@
+# anchoredCoverageV4 — 2015 select-sector diagnostic preview
+
+Date: 2026-12-18
+Status: diagnostic preview, not a sealed score; not independent confirmation.
+
+The pre-registered select-sector 2015-03-03 sample was previously previewed for the symmetricBlend V4 candidate. This run applies the anchoredCoverageV4 rule (V4 point estimate when allowed, otherwise V3 anchor, 5% hurdle) to the existing 93-entry / 74-estimate entry replay using the same ownership-cash preview evidence and discount policyDiscountRate(2).
+
+- Estimates with positive price: 63
+- Anchored signals: 20
+- Anchored classification: 8 overturned, 2 continuation-dependent, 10 insufficient-evidence, 0 supported.
+- Anchored unresolvedShare: 10/20 = 0.5000 (above 0.25).
+- V3 baseline: 24 signals, 10 overturned, 2 continuation-dependent, 12 insufficient-evidence.
+- The selector V4 preview (old symmetricBlend) had 13 signals, 10 resolved (0 supported / 9 overturned / 1 continuation-dependent).
+
+This 2015 check does not pass the unresolved-share gate. It identifies the next blocker: the 10 anchored-only concern tickers HES, SWN, MRO, MUR, TSS, FCX, DNR, DO, FTI, COP need outcome evidence. The 2015 sample was already previewed for the old candidate, so this result is diagnostic only, not a fresh sealed confirmation.
+
+Artifact: `scripts/research/v4-evidence/select-sector-2015-anchored-coverage-preview.json`
+Script: `scripts/research/v4-select-sector-2015-anchored-preview.mjs`
