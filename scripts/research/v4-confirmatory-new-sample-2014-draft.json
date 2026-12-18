@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "role": "v4-confirmatory-new-sample-preregistration-draft",
   "registrationId": "midcap-400-2014-01-30-anchored-coverage-v1",
-  "status": "draft-source-identified-not-yet-registered",
+  "status": "draft-roster-parsed-not-yet-registered",
   "createdAt": "2026-12-18T01:22:44.362Z",
   "candidate": {
     "id": "anchoredCoverageV4",
@@ -21,9 +21,18 @@
     "observedAt": "2013-09-30",
     "decisionAt": "2014-01-30",
     "sourceUrl": "https://www.sec.gov/Archives/edgar/data/936958/000119312514020347/d632040d497.htm",
-    "selectionRule": "Use the previous 2013 MidCap selection rule unchanged: retain all positions in the Form 497 long common-stock table before short positions; keep unresolved and delisted securities in the ledger; apply the original rule for multiple share classes; do not drop rows for signal or outcome."
+    "selectionRule": "Use the previous 2013 MidCap selection rule unchanged: retain all positions in the Form 497 long common-stock table before short positions; keep unresolved and delisted securities in the ledger; apply the original rule for multiple share classes; do not drop rows for signal or outcome.",
+    "file": "scripts/research/v4-evidence/midcap-400-holdings-2013-09-30.json",
+    "sha256": "bdbcab8d5dd652cd46c27e6b331e25efcdd3ce70966a504fcf97924a721ac383",
+    "size": 400,
+    "totalCommonStockUSD": 13997683337,
+    "overlapWith2013MidCap": {
+      "exactNameOverlap": 370,
+      "newNames": 30,
+      "note": "2014 MDY has 400 holdings but 363 names overlap the 2013 MidCap 400 roster. It is a new decision-date cohort, not an issuer-independent sample under the prior prereg rule. Excluding prior-roster issuers would leave only 37 new names and likely too few signals."
+    }
   },
-  "statusDetail": "New sample source identified from the next annual MDY 497 filing (portfolio 2013-09-30, filed 2014-01-24). Roster parsing and entry facts/quotes are not yet complete. Fill size and hashes before changing status to registered-before-scoring.",
+  "statusDetail": "Roster parsed: 400 names, total $13,997,683,337 reconciles exactly. Independence caveat: 363/400 names also appeared in the 2013 MidCap roster. Entry facts and quotes not yet restored; no outcome read.",
   "gates": "copy unchanged from scripts/research/v4-confirmatory-preregistration-2013-midcap-v4.json",
   "notes": [
     "This is a new decision date (2014-01-30) and a new portfolio date (2013-09-30), not the 2013 MidCap sample.",
