@@ -143,19 +143,19 @@
     },
     "partialOutcomePreview": {
       "file": "scripts/research/v4-evidence/midcap-400-v4-outcome-preview-2014-partial.json",
-      "sha256": "d39a142f29ccbf9cae93fcade8ee024170e8d460b9299c662e2b56094b03c570",
+      "sha256": "3f5a747fe723f063281eb85c1f945fb50e8502dc68e4fbe5788ca626d73bf9f1",
       "estimated": 117,
-      "resolved": 80,
-      "unresolved": 37,
+      "resolved": 81,
+      "unresolved": 36,
       "classification": {
         "overturned": 51,
-        "supported": 5,
+        "supported": 6,
         "continuation-dependent": 24
       }
     },
     "partialAnchoredCandidatePreview": {
       "file": "scripts/research/v4-evidence/midcap-400-anchored-coverage-candidate-preview-2014-partial.json",
-      "sha256": "f3c4005c049b42f099d2ec328490de8f88d881d0f06b1f4f1acc3193289a9aed",
+      "sha256": "fbf101a03a802a9b0bac5f8b516533deb46f134488ec93a4fb9e8d28ce2fb677",
       "counts": {
         "v3": {
           "signals": 34,
@@ -172,59 +172,59 @@
         },
         "v4": {
           "signals": 18,
-          "resolved": 16,
-          "unresolved": 2,
-          "unresolvedShare": 0.1111,
+          "resolved": 17,
+          "unresolved": 1,
+          "unresolvedShare": 0.0556,
           "classification": {
-            "supported": 1,
+            "supported": 2,
             "overturned": 11,
             "continuation-dependent": 4,
-            "insufficient-evidence": 2
+            "insufficient-evidence": 1
           },
-          "primaryRate": 0.6875
+          "primaryRate": 0.6471
         },
         "anchored": {
           "signals": 25,
-          "resolved": 22,
-          "unresolved": 3,
-          "unresolvedShare": 0.12,
+          "resolved": 23,
+          "unresolved": 2,
+          "unresolvedShare": 0.08,
           "classification": {
-            "supported": 2,
+            "supported": 3,
             "overturned": 15,
             "continuation-dependent": 5,
-            "insufficient-evidence": 3
+            "insufficient-evidence": 2
           },
-          "primaryRate": 0.6818
+          "primaryRate": 0.6522
         }
       },
-      "economicMargin": 0.1039
+      "economicMargin": 0.1335
     },
     "partialGateAudit": {
       "file": "scripts/research/v4-evidence/midcap-400-2014-anchored-gate-audit-partial.json",
-      "sha256": "2a7e47ade834831b974eb5078d8171b655e71db8ea267b1154aa75292867a7d6",
+      "sha256": "c30e0cbe16de8aba2b8b6a3ceae215a7730f40ac7b6b5318db5a4ab4a2bcaa93",
       "checks": {
         "minimumResolvedSignals": {
-          "observed": 22,
+          "observed": 23,
           "passes": true
         },
         "maximumUnresolvedShare": {
-          "observed": 0.12,
+          "observed": 0.08,
           "passes": true
         },
         "economicMargin": {
-          "observed": 0.1039,
+          "observed": 0.1335,
           "passes": true
         },
         "minimumPaired": {
-          "observed": 80,
+          "observed": 81,
           "passes": true
         },
         "oneSidedConfidence": {
-          "observed": 0.0072,
+          "observed": 0.0208,
           "passes": true
         },
         "maximumMissedOpportunityRegression": {
-          "observed": 0,
+          "observed": -0.1667,
           "passes": true
         },
         "comparisonCoverageSizing": {
@@ -242,21 +242,26 @@
         "minimumSectorSignals": null
       },
       "paired": {
-        "clusters": 80,
-        "estimate": 0.1039,
-        "lower95": 0.0072,
-        "upper95": 0.2156,
+        "clusters": 81,
+        "estimate": 0.1335,
+        "lower95": 0.0208,
+        "upper95": 0.2612,
         "replicates": 2000,
         "validReplicates": 2000
       }
     },
     "quoteReadySubsetProbe": {
       "file": "scripts/research/v4-evidence/midcap-400-2014-quote-ready-subset-probe.json",
-      "sha256": "789ec6e41e9f369a619038fa398ec78d803c8309887504339ed14482f83848b5",
+      "sha256": "c97e61e809e09a55d33ce21c3c51e32be7e127e14b2db5d4ba5957dddec12d9f",
       "quoteReadySubset": 93,
       "estimates": 78,
-      "economicMargin": 0.03921568627450989,
-      "lower95": -0.07565789473684215,
+      "anchoredCounts": {
+        "overturned": 10,
+        "continuation-dependent": 4,
+        "supported": 2
+      },
+      "economicMargin": 0.08088235294117652,
+      "lower95": -0.04445436507936503,
       "refusalRate": 0.1613
     }
   }
