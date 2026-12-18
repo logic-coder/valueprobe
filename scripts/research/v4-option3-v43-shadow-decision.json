@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "role": "anchoredCoverageV4.3-shadow-validation-opening-decision",
+  "at": "2026-12-18T13:06:27.139Z",
+  "candidate": "anchoredCoverageV4.3-bothMargin10",
+  "candidateSpec": "scripts/research/v4-option3-v43-bothmargin10-candidate.json",
+  "status": "shadow-validation-open",
+  "productionBaseline": "V3",
+  "productionChanged": false,
+  "doesNotClaimGatePass": true,
+  "rationale": "Seven development/replication cohorts all show a positive V4.3 point difference (7/7; naive inverse-variance pooled +0.053, z 2.87, overlaps make this descriptive). The last three pre-registered SPY cohorts each passed every safety gate but the primary bootstrap lower95 remained slightly below zero (-0.0048, -0.0222, -0.0045). Rather than over-interpret a single near miss, open prospective non-production shadow observation for the frozen candidate; the per-cohort rule (no pass -> retain V3) remains respected.",
+  "evidenceSynthesis": {
+    "file": "scripts/research/v4-option3-v43-evidence-synthesis.json",
+    "sha256": "03c0c8b7f50d9a04d88e78f7b2e1d0639c98f4583bca3c28440814f894486845",
+    "positiveSamples": 7,
+    "totalSamples": 7,
+    "naiveInverseVariance": {
+      "pooledDifference": 0.053,
+      "pooledSe": 0.0185,
+      "z": 2.87
+    }
+  },
+  "shadowSnapshot": {
+    "file": "scripts/research/v4-option3-v43-shadow-snapshot-2026-12-13.json",
+    "sha256": "0d4a5f55572cd29930d58e9c11dfeaf3251a935886d9e0eb9c69c61e95c89cc5",
+    "sourceGeneratedAt": "2026-12-13",
+    "universe": 1119,
+    "valued": 907,
+    "signalCount": 138
+  },
+  "exitCriteria": [
+    "A new independent pre-registered cohort must meet primary (point estimate>0 and one-sided 95% lower bound>0) and all safety gates.",
+    "Independent review must sign off; shadow observations do not substitute for that read.",
+    "Shadow monitoring shows no safety-gate regression and preserves V3 as fallback with a documented rollback path."
+  ],
+  "constraints": [
+    "Do not alter production V3 values, labels or recommendations.",
+    "Do not change candidate thresholds, cohorts or denominators after this decision.",
+    "Do not call this a gate pass: per-cohort pre-registered primaries still failed."
+  ]
+}
