@@ -19,3 +19,7 @@ The anchoredCoverageV4 / v4-coverage-anchor-1 candidate now passes its Option 3 
 - The legacy symmetricBlend go-readiness remains blocked; this decision applies to anchoredCoverageV4.
 
 Artifacts: scripts/research/v4-evidence/midcap-400-2014-anchored-gate-audit-partial.json; scripts/research/v4-evidence/select-sector-2015-anchored-gate-audit.json; scripts/research/v4-option3-independent-review.json; scripts/research/v4-option3-go-readiness.mjs.
+
+## Adversarial review addendum (2026-12-18)
+
+Adversarial review downgraded the conclusion to conditional/provisional development readiness. Under alternative defensible definitions, the 2015 pass fails (refusal 30/93=.3226; signal-bearing pairs 18<20; TSS terminal stock consideration is unregistered and pivotal; lower95 is exactly 0). See `docs/GO_OPTION3_ADVERSARIAL_REVIEW_2026-12-18.md`. Do not call this a sealed, robust full GO until a fresh preregistered confirmation is run.
