@@ -15,26 +15,35 @@
     {
       "ticker": "DO",
       "classification": "overturned"
+    },
+    {
+      "ticker": "COP",
+      "classification": "overturned",
+      "source": "10-K 2024 capital program table: 2023 $11,248M; 2024 $12,118M",
+      "accessions": [
+        "0001163165-24-000010",
+        "0001163165-25-000012"
+      ]
     }
   ],
   "postSupplement": {
     "anchoredSignals": 20,
     "anchoredClassification": {
-      "overturned": 11,
+      "overturned": 12,
       "continuation-dependent": 2,
-      "insufficient-evidence": 7
+      "insufficient-evidence": 6
     },
-    "anchoredResolved": 13,
-    "anchoredUnresolvedShare": 0.35,
-    "anchoredPrimaryRate": 0.8462,
+    "anchoredResolved": 14,
+    "anchoredUnresolvedShare": 0.3,
+    "anchoredPrimaryRate": 0.8571,
     "baselineSignals": 24,
     "baselineClassification": {
-      "overturned": 13,
+      "overturned": 14,
       "continuation-dependent": 2,
-      "insufficient-evidence": 9
+      "insufficient-evidence": 8
     },
-    "baselinePrimaryRate": 0.8667,
-    "economicMargin": 0.0205,
+    "baselinePrimaryRate": 0.875,
+    "economicMargin": 0.0179,
     "minimumResolvedSignalsPass": true,
     "maximumUnresolvedSharePass": false
   },
@@ -44,8 +53,7 @@
     "MRO",
     "TSS",
     "DNR",
-    "FTI",
-    "COP"
+    "FTI"
   ],
   "notes": [
     "Supplement uses current SEC companyfacts 10-K OCF and capex tags for the ten unresolved anchored tickers fetched 2026-12-18; first-filed rows retained.",
