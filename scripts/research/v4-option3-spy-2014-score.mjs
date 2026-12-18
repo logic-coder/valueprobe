@@ -61,8 +61,15 @@ const allSafety = {
  minimumPaired: { observed: unionResolved.length, threshold: 20, passes: unionResolved.length >= 20 },
  comparisonCoverageSizing: { observed: 0, threshold: null, passes: true, note: 'anchored coverage values available for all '+v3Estimates+' v3 estimates; candidate comparisons '+v3Estimates+' = baseline comparisons '+v3Estimates+'; shortfall 0 <= max(5, ceil(5% * '+v3Estimates+')) = '+Math.max(5, Math.ceil(0.05 * v3Estimates)) }
 }
-const safetyPass = Object.values(allSafety).every((g) => g.passes === true)
+const stage3Addendum = stage3.allUnderpowered ? { status: 'pending-neutral', passed: null, pending: true, blocking: false, countedAsFailure: false, requiresOtherGates: true, rawPassed: stage3.passed, rawReason: stage3.reason, leaveOneSectorOutCellsExceedingMaximum: poweredLoo.filter((x) => x.primaryRateRegression !== null && x.primaryRateRegression > 0.05).map((x) => ({ excludedSector: x.excludedSector, candidateResolvedSignals: x.candidateResolvedSignals, primaryRateRegression: x.primaryRateRegression })), reason: 'all-sectors-underpowered: underpoweredSectorsNeutral=true makes every underpowered sector neutral; allUnderpoweredRequiresOtherGates=true defers the gate to the other gates instead of treating the raw passed=false as a failure' } : { status: stage3.passed ? 'pass' : 'fail', passed: stage3.passed, pending: false, blocking: !stage3.passed, countedAsFailure: !stage3.passed, requiresOtherGates: false, rawPassed: stage3.passed, rawReason: stage3.reason }
+allSafety.maximumSubgroupOverturnRegression.stage3Addendum = stage3Addendum
+allSafety.minimumSectorSignals.stage3Addendum = stage3Addendum
+const neutralUnderAllUnderpowered = (k) => stage3.allUnderpowered && (k === 'maximumSubgroupOverturnRegression' || k === 'minimumSectorSignals')
+const failedGatesAfterStage3Addendum = Object.entries(allSafety).filter(([k, g]) => g.passes !== true && !neutralUnderAllUnderpowered(k)).map(([k]) => k)
+const safetyPass = Object.entries(allSafety).every(([k, g]) => g.passes === true || neutralUnderAllUnderpowered(k))
+const safetyPassRaw = Object.values(allSafety).every((g) => g.passes === true)
 const decision = bootstrapPass && safetyPass ? 'shadow' : 'retain-v3'
+
 const report = {
  schemaVersion: 1,
  role: 'anchoredCoverageV4.2-liteMargin10-one-shot-deployment-score',
@@ -70,14 +77,14 @@ const report = {
  registrationId: prereg.registrationId,
  decision,
  shadow: decision === 'shadow',
- decisionBasis: { primaryPass: bootstrapPass, safetyPass },
+ decisionBasis: { primaryPass: bootstrapPass, safetyPass, safetyPassRaw },
  candidate: prereg.candidate,
  hashes: { entryReplayFile: sha('scripts/research/v4-evidence/spy-500-v4-entry-replay-2014.json'), outcomeClassificationFile: sha('scripts/research/v4-evidence/spy-500-v4-outcome-preview-2014.json'), sectorMapFile: sha('scripts/research/v4-evidence/spy-500-sector-map-2014.json'), outcomeFactsFile: sha('scripts/research/v4-evidence/spy-500-outcomefacts-2014.json.gz') },
- primaryEstimand: { estimate, lower95, upper95, clusters: unionResolved.length, clustersDefinition: 'outcome-resolved issuers carrying V3 or V4.1 signals (union)', replicates, validReplicates: draws.length, seed, quantile: 'nearest-rank empirical percentile sortedDraws[ceil(p*N)-1] as used by the MDY 2015 one-shot decision', baseRate: primaryRate(t3), candidateRate: primaryRate(t41), passes: bootstrapPass },
+ primaryEstimand: { estimate, lower95, upper95, clusters: unionResolved.length, clustersDefinition: 'outcome-resolved issuers carrying V3 or V4.2 liteMargin10 signals (union)', replicates, validReplicates: draws.length, seed, quantile: 'nearest-rank empirical percentile sortedDraws[ceil(p*N)-1] as used by the MDY 2015 one-shot decision', baseRate: primaryRate(t3), candidateRate: primaryRate(t41), passes: bootstrapPass },
  secondaryComparator: { rule: 'V3+5% signal rule (v3.value-price)/v3.value>=.05', signals: sig3h.length, classification: t3h, resolved: sig3h.length - (t3h['insufficient-evidence'] || 0), rate: primaryRate(t3h), differenceVsCandidate: primaryRate(t3h) - primaryRate(t41) },
  sample: { entryRoster: prereg.cohort.actualSize, quoteMatched, v3Estimates, v3PositiveSignals: sig3.length, v3Classification: t3, v3Resolved: res3, v3PrimaryRate: primaryRate(t3), v42Signals: sig41.length, v42Classification: t41, v42Resolved: res41, v42UnresolvedShare: (sig41.length - res41) / sig41.length, v42PrimaryRate: primaryRate(t41), unionSignalRows: unionRows.length, unionResolvedClusters: unionResolved.length, overlapSignals: estimates.filter((r) => v42(r) && v3(r)).length },
  safetyGates: allSafety,
- failedGates: Object.entries(allSafety).filter(([, g]) => g.passes !== true).map(([k]) => k),
+ failedGates: Object.entries(allSafety).filter(([, g]) => g.passes !== true).map(([k]) => k), failedGatesAfterStage3Addendum, stage3Addendum,
  notes: [ 'Single pre-registered one-shot score after the entry replay was frozen; no post-outcome tuning.', 'Outcome classification uses first-filed 10-K OCF and capex, share-count fallback to CommonStockSharesOutstanding / WeightedAverageNumberOfSharesOutstandingBasic from the pre-entry facts, and the same 2014-06-02 decision date and 2.48% discount rate as frozen in entry replay.', 'No ticker overlap existed for the earlier MDY repair or terminal-claim overlays; zero SPY rows were affected by them.', 'Sector labels are the current SEC submissions SIC division (not point-in-time GICS); see spy-500-sector-map-2014.json.', 'The candidate V4.2 comparison value is the anchored coverage value; candidate signals require V3 margin>=10%, anchored margin>=10%, and a REGIME_UNCERTAIN/CASH_MIDPOINT/STALE_DATA warning.' ]
 }
 fs.writeFileSync(outPath, JSON.stringify(report, null, 2) + '\n')

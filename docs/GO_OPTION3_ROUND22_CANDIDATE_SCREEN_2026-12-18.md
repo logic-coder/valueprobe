@@ -35,3 +35,7 @@ All three point estimates improve, unresolvedShare and minimumResolvedSignals pa
 Do not freeze or pre-register a new confirmation from this round without a fresh cohort. The next step is to either (a) find a genuinely new mature cohort for the `liteMargin10` lead, or (b) seek a larger structural gain (the present effects are close to the sampling noise of a 66–70 cluster bootstrap). Any future read must be pre-registered before outcomes are opened.
 
 Files: `scripts/research/v4-entry-feature-enrichment.mjs`, `scripts/research/v4-evidence/{midcap-400-2014,midcap-400-2015,spy-500-2015}-v4-entry-features.json`. Related: `docs/GO_OPTION3_SPY_2015_DECISION_2026-12-18.md`.
+
+## Round 23 follow-up
+
+The lead was frozen as `anchoredCoverageV4.2-liteMargin10` and tested once on the new SPY 2014-03-31 cohort (decision 2014-06-02): 13 signals, 10 resolved, 7 overturned → rate .7000 vs V3 .6857; difference −.0143, bootstrap lower95 −.2321; decision retain V3. See `docs/GO_OPTION3_SPY_2014_DECISION_2026-12-18.md`.

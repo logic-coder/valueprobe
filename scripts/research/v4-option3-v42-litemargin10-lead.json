@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "anchoredCoverageV4.2-liteMargin10-lead",
   "parent": "anchoredCoverageV4.1-pointStrict",
-  "status": "development-lead-not-frozen",
+  "status": "frozen-for-confirmation",
   "definition": {
     "valueForComparison": "v4.value if v4.pointEstimateAllowed===true else v3.value",
     "signalRule": "v3 signal AND anchored margin >=0.10 AND v3 margin >=0.10 AND at least one of warnings REGIME_UNCERTAIN/CASH_MIDPOINT/STALE_DATA on the entry output",
@@ -41,5 +41,8 @@
     }
   },
   "note": "Post-SPY development lead; all three point estimates positive, but bootstrap lower95 negative on all three. Needs a fresh pre-registered cohort before any confirmation claim.",
-  "generatedAt": "2026-12-18T10:35:24.943Z"
+  "generatedAt": "2026-12-18T10:35:24.943Z",
+  "frozenCandidateFile": "scripts/research/v4-option3-litemargin10-candidate.json",
+  "testedCohort": "spy-2014-03-31",
+  "testedDecision": "retain-v3"
 }

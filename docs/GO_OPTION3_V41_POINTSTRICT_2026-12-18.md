@@ -38,3 +38,9 @@ Entry replay: 129 quotes, 113 v3 estimates, 75 v4 point estimates, 12 V4.1 point
 The SPY S&P 500 2015-09-30 cohort was pre-registered, frozen at entry and read once after outcome facts were restored (228/228 CIKs, 0 errors). Of 201 v3 estimates, 171 resolve (131 overturned / 10 supported / 30 continuation-dependent). V4.1 point-strict has 38 signals, 34 resolved (27 overturned / 1 supported / 6 continuation-dependent), unresolvedShare .1053. V3 baseline 66 resolved signals, 49 overturned, rate .7424; candidate rate .7941; difference **−.0517**, bootstrap lower95 **−.1526** (70 clusters, 2000 replicates, seed 7795529). Primary and the economicMargin, maximumMissedOpportunityRegression (.40) and maximumSubgroupOverturnRegression (.0881) gates fail.
 
 **Decision: retain V3; SPY 2015 cohort closed.** See `docs/GO_OPTION3_SPY_2015_DECISION_2026-12-18.md` and `scripts/research/v4-option3-spy-2015-decision.json`.
+
+## SPY 2014 V4.2 liteMargin10 confirmation (round 23)
+
+A new temporal cohort, SPY 2014-03-31 (decision 2014-06-02), was pre-registered for the round-22 `liteMargin10` lead. 500 holding lines → 264 identity leads → 248 quotes → 218 V3 estimates → 13 candidate signals. Outcomes: 186/218 resolved. Candidate 10 resolved, 7 overturned, rate .7000 vs V3 .6857 (70 resolved signals, 48 overturned); difference **−.0143**, bootstrap lower95 **−.2321**. The economicMargin and maximumMissedOpportunityRegression gates also fail; stage3 subgroup gates are all-underpowered pending-neutral.
+
+**Decision: retain V3; SPY 2014 cohort closed.** See `docs/GO_OPTION3_SPY_2014_DECISION_2026-12-18.md` and `scripts/research/v4-option3-spy-2014-decision.json`.
