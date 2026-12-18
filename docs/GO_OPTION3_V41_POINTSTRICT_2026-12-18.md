@@ -49,3 +49,8 @@ A new temporal cohort, SPY 2014-03-31 (decision 2014-06-02), was pre-registered 
 ## SPY 2013 V4.3 bothMargin10 confirmation (round 24)
 
 The round-24 candidate required both V3 and anchored margins ≥10%. On SPY 2013-09-30 (143 v3 estimates, 43 signals): candidate 27 signals, 24 resolved, 13 overturned, rate .5417 vs V3 .6316 (38 resolved, 24 overturned); difference +.0899, bootstrap lower95 −.0048 (38 clusters). All safety gates passed; the primary confidence bound missed zero by .0048, so the strict rule keeps V3. See `docs/GO_OPTION3_SPY_2013_DECISION_2026-12-18.md`.
+
+
+## SPY 2015-03-31 V4.3 bothMargin10 replication (round 25)
+
+The same V4.3 candidate was pre-registered on the SPY 2015-03-31 cohort (189 v3 estimates, 51 v3 signals): 31 candidate signals, 26 resolved, 20 overturned, rate .7692 vs V3 .8222 (45 resolved, 37 overturned); difference +.0530, bootstrap lower95 −.0222 (45 clusters). All safety gates passed; primary confidence still missed zero → retain V3. See `docs/GO_OPTION3_SPY_2015Q1_DECISION_2026-12-18.md`.
