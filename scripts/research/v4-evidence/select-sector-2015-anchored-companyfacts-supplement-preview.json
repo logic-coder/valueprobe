@@ -41,6 +41,19 @@
         4108000000,
         4946000000
       ]
+    },
+    {
+      "ticker": "TSS",
+      "classification": "supported",
+      "method": "stock-merger-terminal-consideration",
+      "effectiveAt": "2019-09-18",
+      "exchangeRatio": 0.8101,
+      "acquirerPriceUSD": 163.74,
+      "settlementUSDPerShare": 132.645774,
+      "annualPV": 12.01465,
+      "terminalPV": 86.01444,
+      "explicitOperatingValue": 98.02909,
+      "note": "0.8101 GPN shares per TSS share at acquisition-date fair value $163.74; 2015-2018 observations + terminal value"
     }
   ],
   "postSupplement": {
@@ -48,27 +61,28 @@
     "anchoredClassification": {
       "overturned": 13,
       "continuation-dependent": 2,
-      "insufficient-evidence": 5
+      "supported": 1,
+      "insufficient-evidence": 4
     },
-    "anchoredResolved": 15,
-    "anchoredUnresolvedShare": 0.25,
-    "anchoredPrimaryRate": 0.8667,
+    "anchoredResolved": 16,
+    "anchoredUnresolvedShare": 0.2,
+    "anchoredPrimaryRate": 0.8125,
     "baselineSignals": 24,
     "baselineClassification": {
       "overturned": 15,
       "continuation-dependent": 2,
-      "insufficient-evidence": 7
+      "supported": 1,
+      "insufficient-evidence": 6
     },
-    "baselinePrimaryRate": 0.8824,
-    "economicMargin": 0.0157,
+    "baselinePrimaryRate": 0.8333,
+    "economicMargin": 0.0208,
     "minimumResolvedSignalsPass": true,
     "maximumUnresolvedSharePass": true,
-    "economicMarginPass": false
+    "economicMarginPass": true
   },
   "remainingAnchoredUnresolved": [
     "SWN",
     "MRO",
-    "TSS",
     "DNR",
     "FTI"
   ],
