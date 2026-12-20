@@ -29,6 +29,7 @@
     "signals": "node scripts/signal-policy.mjs",
     "signals:check": "node scripts/signal-policy.mjs --check",
     "research:v4:v43-forward-check": "node scripts/research/v4-option3-v43-forward-shadow-ledger.mjs --check && node scripts/research/v4-option3-v43-forward-shadow-status.mjs --check",
+    "research:v4:v43-audit": "node scripts/research/v4-option3-v43-evidence-audit.mjs",
     "verify:data": "vite-node scripts/verify-data.mjs",
     "check:freshness": "vite-node scripts/check-freshness.mjs",
     "refresh": "npm run snapshot && npm run verify:data",

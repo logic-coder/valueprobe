@@ -19,14 +19,14 @@
 | 3 | Second independent confirmation: pre-register a genuinely untouched issuer-disjoint cohort before outcome read, one-shot score against frozen gates, independent-read-only review; external human sign-off remains separate | in_progress — 2013 MidCap supplemental re-read fails; not untouched/pre-registered; fresh cohort still needed |
 | 4 | Statistical power and robustness: preregistered sensitivity/power analysis, overlap-aware evidence summary, honest power statement | complete — gate power ~51%; ~102 clusters for 80% / 141 for 90% planning; LOO naive z 2.66–3.38; no new gate |
 | 5 | Monitoring and drift: versioned monitors for coverage/refusal/unresolved/sector/outcome and explicit escalation/rollback triggers | complete — green on cutover snapshot; hard rollback + review alert rules in monitor policy |
-| 6 | Data and reproducibility hardening: release verifier, fixture tests, immutable manifest checks, re-runnable outcome/evidence checks | pending |
+| 6 | Data and reproducibility hardening: release verifier, fixture tests, immutable manifest checks, re-runnable outcome/evidence checks | complete — consolidated V4.3 evidence audit ok:true; 12 sealed hashes, rebuild, forward-ledger, monitor and cutover all pass |
 | 7 | Structural model improvement: diagnostic decomposition of the +.0855 effect and falsifiable follow-up proposals, without mining a new threshold | pending |
 | 8 | Consolidation: full evidence pack, rerun gates, update goal completion only when defensible | pending |
 
 ## Round log pointer
 - progress.md: chronological work, commands, test results.
 - findings.md: durable facts, constraints, dead ends.
-- Current round target: phase 0-2 complete; phase 3 returned only a supplemental fail; next phase 6 data hardening.
+- Current round target: phase 0-2 complete; phase 3 returned only a supplemental fail; next phase 7 structural diagnosis.
 - Phase 1 evidence: scripts/research/v4-option3-v43-cutover-record.json (productionCutoverExecuted true), docs/GO_OPTION3_V43_SIGNAL_CUTOVER_2026-12-20.md.
 - Phase 2 evidence: docs/GO_OPTION3_V43_FORWARD_SHADOW_2026-12-20.md, scripts/research/v4-option3-v43-forward-shadow-{ledger-2026-12-15,protocol,status-2026-12-20}.json; npm run research:v4:v43-forward-check.
 - Phase 3 supplemental evidence: docs/GO_OPTION3_MIDCAP_2013_V43_SUPPLEMENTAL_2026-12-20.md, scripts/research/v4-option3-midcap-2013-v43-{preregistration,score,decision,independent-review}.json. NOT a fresh pre-registered confirmation; reviewer approved corrected fail. Need truly untouched cohort + external human.

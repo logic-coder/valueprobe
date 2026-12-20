@@ -46,3 +46,6 @@
 ## Round 2 monitoring (phase5)
 - v4-option3-v43-monitor.mjs checks rule integrity, 138 counts, all margins, V3-subset, publish status, coverage>=90% baseline (907 -> >=816.3), refusal<=.25, warning baseline exactly equal, cutover match. Current status green, no failed checks.
 - Policy defines hard rollback triggers (rule failure, coverage below 90%, refusal >.25, mature outcome gate fail) and review alerts for warning/count drift. Does not alter thresholds. Status/policy JSON and 2 tests pass.
+## Round 2 data/repro hardening (phase6)
+- Consolidated v4-option3-v43-evidence-audit.mjs runs all validators: sealed manifest (12 hashes, semantic), signal rebuild, forward ledger, forward status file, monitor status file green, live cutover record true. ok=true. 
+- Distinct sealed manifest pre-cutover false vs live cutover record true. Added npm script research:v4:v43-audit and test. Source/report reproducibility chain is now one command plus npm test; verified by new 1-test audit.
