@@ -21,3 +21,12 @@ The research goal was marked complete on 2026-12-18. This continuation seals the
 
 - The one-shot confirming pass is marginal (lower95 +0.0060, 30 candidate-resolved signals). Eight earlier V4.3 samples were point-positive but did not cross the strict lower95. The independent review is a fresh-context subagent, not an external human signature. The shadow snapshot has no forward outcomes yet.
 - See `docs/GO_OPTION3_V43_DEPLOYMENT_DECISION_2026-12-18.md` for the decision and `docs/GO_OPTION3_SPY_2013Q1_DECISION_2026-12-18.md` for the gate pass.
+
+## Release-integrity verification (2026-12-20, follow-up zero)
+
+- Command: `node scripts/research/v4-option3-v43-release-verify.mjs`.
+- Result: manifest sha256 matches the recorded `fbeb6984…78861b5`; all 12 sealed artifact hashes match; all 17 semantic checks pass (gate `shadow`, all nine safety gates pass, independentApproval true, shadow 138/220 counts, cross-hash links).
+- Record: `scripts/research/v4-option3-v43-release-integrity-2026-12-20.json`. This checks sealed evidence only; it still reports `productionCutoverExecuted: false`.
+- New unit coverage: `tests/unit/v4-option3-v43-release-verify.test.js` (clean set passes; tampered artifact and wrong pinned manifest digest fail).
+- Readiness finding: at verification time `src` contains no consumer for the V4.3 signal policy (only valuation/margin display), so the earlier wording "switch the user-visible signal policy" had no executable switch yet. A production signal surface/rollback path must be built before an operator cutover can be claimed. Remote reachability was also unavailable (github.com:443 timeout on 2026-12-20).
+

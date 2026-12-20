@@ -1,0 +1,24 @@
+# Findings
+
+## Durable state at 2026-12-20 round 1
+- HEAD 140974fa6b464e0cb14628c1979c2fed8f1a0726; worktree was clean at start.
+- main dfd585f; main...HEAD rev-list was 2 behind / 160 ahead (main has two commits not in this branch, branch carries research).
+- Release manifest: scripts/research/v4-option3-v43-release-manifest.json, sha256 fbeb6984a15fe80d639dae3fa4983d0f70a31f0fdfbebf6a31de59d1b78861b5; manifest contains productionCutoverExecuted=false and status ready-for-operator-cutover.
+- Gate: SPY 2013-03-31; estimate +.08550724637681162; lower95 +.0059970014992503096; upper95 +.17210144927536236; 46 clusters; 30 candidate-resolved; 17 overturned / 2 supported / 11 continuation-dependent; 2000/2000 valid replicates; all nine safety gates pass; decision shadow.
+- Shadow snapshot 2026-12-13: universe 1119, valued 907, V3-positive 220, candidate signals 138, pointEstimateAllowed among candidate 88. Source public/research/valuation-v4-shadow.json. No forward outcome exists for these signals yet.
+- main source state and this branch differ only in tests/scripts research additions for src: git diff --name-status main HEAD -- src tests scripts/lib showed only tests modifications/additions. Docs/research have many branch-only additions.
+
+## Unresolved / risks
+- GitHub remote (origin https://github.com/logic-coder/valueprobe.git) could not be reached from this machine on 2026-12-20 (git ls-remote: failed to connect to github.com port 443 after 21066 ms). gh is not installed. No deployment happened yet.
+- Application has no user-visible 'signal' feature found by rg in src: only margin-of-safety display. V4.3 exists as research candidate/shadow snapshot, not as a production policy object consumed by the app. Need either locate an external operator channel or implement a minimal production policy surface before claiming a cutover.
+- Earlier stated 'online V3 signal policy' is not present as a signal runtime in src. Production policy artifact currently uses POLICY_VERSION='v4' (valuation policy v4, not V4.3 signal threshold). Don't conflate the two.
+
+## Read-only checks done
+- `Get-Date` 2026-12-20T11:17:25+08:00; manifest sha256 verified equals recorded.
+## Round 1 verification results
+- Added scripts/research/v4-option3-v43-release-verify.mjs: verifies manifest digest, 12 artifact hashes, 17 semantic checks; baseline report ok=true, artifactHashesMatched=12, productionCutoverExecuted=false.
+- Added tests/unit/v4-option3-v43-release-verify.test.js: 3 tests pass (baseline; tampered artifact; wrong fixed digest).
+- Generated scripts/research/v4-option3-v43-release-integrity-2026-12-20.json.
+- Current production v3.json (generatedAt 2026-12-13, 1119 entries, 907 valued) + v4.json (2026-12-15, 1119, 907 valued) yield exactly the sealed shadow set: weighed 907, v3-positive 220, candidate 138, candidate point-estimate allowed 88, all 138 overlap with the frozen shadow snapshot. This is a useful recomputation path for a production signal artifact.
+- git merge-tree main HEAD reports conflicts in 5 files: docs/GO_ROADMAP_V4.md, docs/INDEPENDENT_REVIEW_PACKAGE.md, package.json, scripts/research/v4-go-readiness.mjs, tests/unit/v4-go-readiness.test.js. Not merged yet.
+

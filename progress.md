@@ -1,0 +1,11 @@
+# Progress log
+
+## 2026-12-20 — round 1
+- Goal becomes active: goal-10b21e57-5392-4d9f-ad11-02d3b7f16d76, phase active, round 1/256.
+- Read release checklist, release manifest, full deployment decision, candidate and SPY 2013Q1 decision, protocol, preregistration and scorer.
+- Baseline: HEAD 140974f clean; manifest sha256 matches; main is 2 ahead / branch 160 ahead at merge-base 22b7934.
+- Remote check failed: github.com:443 connection timed out; gh absent.
+- Production source search: no signal-policy runtime; policy-delivery plugin only serves official v4 intrinsic values. V4.3 is a research signal candidate.
+- Created root planning memory: task_plan.md, findings.md, progress.md.
+- Next: build local release verifier and cutover preflight; investigate whether current branch/main can merge without conflicts; decide whether a minimal signal release surface is needed and possible.- Added release verifier + 3 unit tests; all pass. Generated release integrity record. Confirmed all 138 candidate rows can be recomputed from production v3/v4 artifacts. Merge-tree reports 5 conflict files (see findings).
+
