@@ -113,6 +113,8 @@ test('refused units never leak an automatic trial value', async ({ page }) => {
     if (await chart.count()) {
       await expect(chart).toHaveAttribute('data-unit-state', 'unreconciled')
       await expect(chart).toContainText('暂不展示')
+      await expect(chart.getByTestId('valuation-bridge')).toHaveCount(0)
+      await expect(chart.getByTestId('earnings-cash')).toHaveCount(0)
     }
     await page.getByRole('button', { name: /每股收益.*点击修改/ }).click()
     await expect(page.getByRole('spinbutton', { name: '每股收益' })).toHaveValue('')

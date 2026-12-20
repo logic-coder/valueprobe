@@ -16,6 +16,9 @@ export const useDcfStore = defineStore('dcf', {
     // The calculator's price, shared with the page header so both edit one number.
     // Empty symbol means no calculator is mounted and the header shows the snapshot quote.
     workingPrice: { symbol: '', value: null },
+    // A trial changes the calculator inputs in memory. Its chart is not the
+    // published default any more, so the companion bridge must hide until reset.
+    chartTrial: { symbol: '', active: false },
   }),
   getters: {
     loading: (state) => state.financials.loading || state.view.loading,
@@ -26,6 +29,12 @@ export const useDcfStore = defineStore('dcf', {
     },
     releaseWorkingPrice (symbol) {
       if (this.workingPrice.symbol === symbol) this.workingPrice = { symbol: '', value: null }
+    },
+    setChartTrial (symbol, active) {
+      this.chartTrial = { symbol, active: Boolean(active) }
+    },
+    releaseChartTrial (symbol) {
+      if (this.chartTrial.symbol === symbol) this.chartTrial = { symbol: '', active: false }
     },
     async preFetch (symbol) {
       this.symbol = symbol

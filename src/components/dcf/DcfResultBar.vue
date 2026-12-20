@@ -1,6 +1,15 @@
 <template>
   <div class="dcf__strip" data-testid="dcf-result" :data-mode="bandMode">
     <h2 class="sr-only">{{ t('valuation_result') }}</h2>
+    <div v-if="securityKey || stock.company" class="dcf__identity" data-testid="dcf-identity">
+      <strong class="dcf__identity-name">{{ securityName || stock.company || securityKey }}</strong>
+      <span class="dcf__identity-code">{{ securityKey }} · {{ currencyCode }}</span>
+      <span class="dcf__identity-quote">
+        <span data-testid="dcf-quote-date">{{ quoteDateLabel }}</span>
+        <span><span class="dcf__identity-price-label">{{ t('working_price') }}</span>
+          <strong data-testid="dcf-reference-price" :data-state="quotePrice > 0 ? 'available' : 'missing'">{{ referencePriceText }}</strong></span>
+      </span>
+    </div>
     <div v-if="officialPresent" class="dcf__band-official">
       <div class="dcf__strip-head">
         <div v-if="!comparisonStatus" class="dcf__strip-title" data-testid="value-title">{{ t('official_title') }}</div>
@@ -65,7 +74,7 @@
             <animated-amount :value="officialResult.marginOfSafety" :format="percent" />
           </div>
         </div>
-        <div v-if="showImplied" class="dcf__block dcf__implied">
+        <div v-if="showImplied && !trialActive" class="dcf__block dcf__implied">
           <div class="dcf__label">
             <a-popover placement="top">
               <span class="dcf__label-text">
@@ -84,9 +93,18 @@
             {{ percent(officialResult.reverseGrowthRate) }}
           </div>
           <div v-else class="dcf__implied-empty" data-testid="reverse-growth" :data-state="reverseState">
-            {{ t(reverseState) }}
+            {{ reverseText }}
           </div>
         </div>
+      </div>
+      <div v-if="stress && !trialActive" class="dcf__glance" data-testid="conservative-glance">
+        <div class="dcf__block">
+          <span class="dcf__label-text">{{ t('stress_glance_label') }}</span>
+          <strong class="dcf__glance-margin" data-testid="conservative-margin" :style="{ color: safetyColor(stress.margin) }">{{ percent(stress.margin) }}</strong>
+          <span class="dcf__glance-value" data-testid="conservative-value">{{ t('stress_glance_value', { value: moneyIn(stock.currency, stress.value) }) }}</span>
+        </div>
+        <p class="dcf__glance-rule" data-testid="conservative-rule">{{ stressRule }}</p>
+        <p class="dcf__glance-rule dcf__glance-crossing" data-testid="conservative-crossing">{{ stressCrossing }}</p>
       </div>
     </div>
     <div v-if="trialActive" class="dcf__band-trial" data-testid="dcf-trial">
@@ -112,6 +130,7 @@
           <div v-if="trialHasBand && !officialPresent" class="dcf__range">{{ trialBandText }}</div>
         </div>
       </div>
+      <p v-if="trialDifference" class="dcf__trial-delta" data-testid="trial-difference">{{ trialDifference }}</p>
       <p v-if="officialPresent && !comparisonStatus" class="dcf__trial-note">{{ t('trial_not_default_price') }}</p>
       <button
         v-if="!unavailable"
@@ -138,7 +157,7 @@
             <animated-amount :value="trialResult.marginOfSafety" :format="percent" />
           </div>
         </div>
-        <div v-if="!officialPresent && showImplied" class="dcf__block dcf__implied">
+        <div v-if="showImplied" class="dcf__block dcf__implied">
           <div class="dcf__label">
             <a-popover placement="top">
               <span class="dcf__label-text">
@@ -157,7 +176,7 @@
             {{ percent(trialResult.reverseGrowthRate) }}
           </div>
           <div v-else class="dcf__implied-empty" data-testid="reverse-growth" :data-state="reverseState">
-            {{ t(reverseState) }}
+            {{ reverseText }}
           </div>
         </div>
       </div>
@@ -195,7 +214,7 @@
             </a-popover>
           </div>
           <div class="dcf__implied-empty" data-testid="reverse-growth" :data-state="reverseState">
-            {{ t(reverseState) }}
+            {{ reverseText }}
           </div>
         </div>
       </div>
@@ -208,8 +227,9 @@
 <script setup>
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { isNum, percent } from '../../lib/format'
+import { isNum, money, percent } from '../../lib/format'
 import { useMoney } from '../../composables/useMoney'
+import { codeOf } from '../../store/display'
 import AnimatedAmount from '../AnimatedAmount.vue'
 import APopover from '../APopover.vue'
 
@@ -228,16 +248,56 @@ const props = defineProps({
   unavailable: { type: Boolean, default: false },
   marginLabel: { type: String, default: 'margin_of_safety' },
   reverseState: { type: String, required: true },
+  reverseLow: { type: Number, default: null },
+  reverseHigh: { type: Number, default: null },
+  reverseRoe: { type: Number, default: null },
   cash: { type: Object, default: null },
   cashUnchecked: { type: Boolean, default: false },
   comparisonEnabled: { type: Boolean, default: true },
   officialComparisonEnabled: { type: Boolean, default: true },
   comparisonStatus: { type: String, default: '' },
   comparability: { type: String, default: '' },
+  securityKey: { type: String, default: '' },
+  securityName: { type: String, default: '' },
+  quotePrice: { type: Number, default: null },
+  quoteDateLabel: { type: String, default: '' },
+  stress: { type: Object, default: null },
 })
 const emit = defineEmits(['reset'])
 const { t } = useI18n()
 const { moneyIn } = useMoney()
+const currencyCode = computed(() => codeOf(props.stock.currency) || props.stock.currency || '')
+const referencePriceText = computed(() => (Number(props.quotePrice) > 0
+  ? money(props.stock.currency, Number(props.quotePrice))
+  : '—'))
+const reverseText = computed(() => {
+  if (props.reverseState === 'reverse_missing_quote') return t('reverse_missing_quote', { currency: currencyCode.value })
+  if (props.reverseState !== 'reverse_outside_range' || !isNum(props.reverseLow) || !isNum(props.reverseHigh) || !isNum(props.reverseRoe)) {
+    return t(props.reverseState)
+  }
+  return t('reverse_outside_range', {
+    roe: percent(props.reverseRoe),
+    low: moneyIn(props.stock.currency, props.reverseLow),
+    high: moneyIn(props.stock.currency, props.reverseHigh),
+  })
+})
+const stressRule = computed(() => {
+  if (!props.stress) return ''
+  const p = props.stress
+  const compactPercent = value => percent(value).replace(/%$/, '').replace(/\.0+$/, '')
+  const values = { rateFrom: compactPercent(p.rateFrom), rateTo: compactPercent(p.rateTo), growthFrom: compactPercent(p.growthFrom), growthTo: compactPercent(p.growthTo) }
+  return t(p.residual ? 'stress_glance_bank_rule' : 'stress_glance_owner_rule', values)
+})
+const stressCrossing = computed(() => {
+  if (!props.stress) return ''
+  const from = Number(props.stress.fromMargin)
+  const to = Number(props.stress.margin)
+  const values = { from: percent(from), to: percent(to) }
+  if ((from > 0 && to < 0) || (from < 0 && to > 0)) return t('stress_glance_crossed', values)
+  if (to > 0) return t('stress_glance_above_zero', values)
+  if (to < 0) return t('stress_glance_below_zero', values)
+  return t('stress_glance_at_zero', values)
+})
 
 const bandMode = computed(() => {
   if (props.officialPresent && props.trialActive) return 'compare'
@@ -267,4 +327,16 @@ const safetyColor = (value) => {
 }
 const officialSafetyColor = computed(() => safetyColor(props.officialResult?.marginOfSafety))
 const trialSafetyColor = computed(() => safetyColor(props.trialResult?.marginOfSafety))
+const trialDifference = computed(() => {
+  if (!props.officialPresent || !props.trialActive) return ''
+  const before = Number(props.officialResult?.fairValue)
+  const after = Number(props.trialResult?.fairValue)
+  if (!isNum(before) || before <= 0 || !isNum(after) || after <= 0) return ''
+  const diff = after - before
+  const sign = diff > 0 ? '+' : diff < 0 ? '−' : ''
+  return t('trial_difference', {
+    amount: sign + moneyIn(props.stock.currency, Math.abs(diff)),
+    percent: sign + percent(Math.abs(diff / before * 100)),
+  })
+})
 </script>

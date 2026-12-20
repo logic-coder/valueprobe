@@ -64,5 +64,5 @@
 ## 未做 / 后续批次
 
 - 未部署、未改 GitHub 变量、未推送；未改任何估值权重、政策哈希、历史研究哈希或独立批准状态。
-- §4 历史证券身份修复（SPY 2013Q1 的 CCZ/BNY/PFH/SLMBP/BKR 错配、通用匹配器、公司行动、跨组扫描）；§5.2–5.3 刷新/回退链已由 [V4_SIGNAL_POLICY_REFRESH_AND_ROLLBACK_2026-12-20.md](./V4_SIGNAL_POLICY_REFRESH_AND_ROLLBACK_2026-12-20.md) 交付（含旧回滚快照 151 条 margin 修正、同批信号/清单与三阶段真实浏览器演练）；§7.2 移动布局/信息层级；§6 现金/会计/行业口径；§8 模型实验均待后续。
+- §4 历史证券身份修复（SPY 2013Q1 的 CCZ/BNY/PFH/SLMBP/BKR 错配、通用匹配器、公司行动、跨组扫描）；§5.2–5.3 刷新/回退链已由 [V4_SIGNAL_POLICY_REFRESH_AND_ROLLBACK_2026-12-20.md](./V4_SIGNAL_POLICY_REFRESH_AND_ROLLBACK_2026-12-20.md) 交付（含旧回滚快照 151 条 margin 修正、同批信号/清单与三阶段真实浏览器演练）；§7.2 的移动布局/信息层级和自动验收已由 [V4_UI_ACCEPTANCE_2026-12-20.md](./V4_UI_ACCEPTANCE_2026-12-20.md) 交付，未读代码者三分钟试用仍待执行；§6 现金/会计/行业口径；§8 模型实验均待后续。
 - 注意：旧 V4.3 cutover 文档描述的是历史 138 条线上状态；2026-12-20 之后的当前生产信号以本文件和 `public/data/signals.json` 为准。

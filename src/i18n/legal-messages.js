@@ -343,7 +343,7 @@ export const legalMessages = {
     policy_version_line: 'Public policy {version} · an estimate, not investment advice',
     official_title: 'ValueProbe fair value',
     official_trial_title: 'Your calculation',
-    official_context: '{version} · published {asOf} · an estimate, not investment advice',
+    official_context: '{version} · published {asOf} · an estimate, not advice',
     trial_margin_of_safety: 'Scenario margin of safety',
     comparison_short_historical: 'Historical valuation',
     comparison_short_unit_unverified: 'Share basis unverified',

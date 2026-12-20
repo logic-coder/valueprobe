@@ -81,6 +81,7 @@
     "test:e2e:base": "node scripts/build-base.mjs && playwright test tests/e2e/base-path.spec.js",
     "test:e2e:upload": "node scripts/test-upload.mjs",
     "rehearse:pages": "node scripts/rehearse-pages.mjs",
+    "acceptance:ui": "node scripts/research/v4-ui-acceptance.mjs",
     "audit:contrast": "node scripts/contrast-audit.mjs",
     "audit:policy:diff": "node scripts/audit-policy-diff.mjs",
     "research:v4:identity-audit": "node scripts/research/v4-identity-audit-2013q1.mjs",

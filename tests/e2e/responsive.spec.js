@@ -61,7 +61,8 @@ test.describe('mobile layout', () => {
       for (const [label, id] of [['假设', 'dcf-assumptions'], ['压力测试', 'dcf-stress'], ['敏感性', 'dcf-sensitivity'], ['交叉验证', 'dcf-checks']]) {
         await navigation.getByRole('button', { name: label }).click()
         const target = page.locator('#' + id)
-        await expect(target).toBeFocused()
+        if (id === 'dcf-assumptions') await expect(page.getByRole('heading', { name: '调整假设', exact: true })).toBeFocused()
+        else await expect(target).toBeFocused()
         const [targetBox, headerBox] = await Promise.all([target.boundingBox(), page.locator('.site-header').boundingBox()])
         expect(targetBox.y).toBeGreaterThanOrEqual(headerBox.y + headerBox.height)
       }
@@ -75,6 +76,44 @@ test.describe('mobile layout', () => {
       }
     })
   }
+
+  test('phone signals use compact expandable cards with touch and keyboard', async ({ page }) => {
+    await page.goto('/#/signals')
+    const cards = page.locator('.signals__card')
+    await expect(cards).toHaveCount(52, { timeout: 20000 })
+    await expect(page.locator('.signals__scroll')).toBeHidden()
+    await expect(page.locator('.signals__cards')).toBeVisible()
+    await assertNoRootOverflow(page, 390)
+    const first = cards.first()
+    await expect(first.locator('summary')).toContainText('长和')
+    await expect(first).toContainText('HKSE:00001')
+    await expect(first.getByTestId('signal-card-margin')).toHaveText('20.7%')
+    await expect(first.getByTestId('signal-card-value')).toHaveText('HK$ 82.29')
+    await expect(first.getByTestId('signal-card-price')).toHaveText('HK$ 65.25')
+    await expect(first.locator('.signals__card-details')).toBeHidden()
+    const summary = first.locator('summary')
+    await summary.scrollIntoViewIfNeeded()
+    const box = await summary.boundingBox()
+    expect(box.height).toBeGreaterThanOrEqual(44)
+    await page.touchscreen.tap(box.x + box.width / 2, box.y + box.height / 2)
+    await expect(first).toHaveAttribute('open', '')
+    await expect(first).toContainText('HK$ 98.56 · 33.8%')
+    await expect(first).toContainText('2026-12-11 · HKD')
+    await expect(first.locator('.signals__card-details a')).toHaveAttribute('href', '#/stock/HKSE:00001/dcf')
+    await summary.focus()
+    await expect(summary).toBeFocused()
+    await page.keyboard.press('Enter')
+    await expect(first).not.toHaveAttribute('open', '')
+    await page.keyboard.press('Enter')
+    await expect(first).toHaveAttribute('open', '')
+    await assertNoRootOverflow(page, 390)
+
+    await page.setViewportSize({ width: 320, height: 844 })
+    await expect(cards).toHaveCount(52)
+    await assertNoRootOverflow(page, 320)
+    const cardBox = await cards.first().boundingBox()
+    expect(cardBox.width).toBeLessThanOrEqual(296)
+  })
 
   test('mobile comparison cards keep an accessible table structure', async ({ page }) => {
     await page.goto('/#/compare?s=SHSE:601398,NASDAQ:AAPL')

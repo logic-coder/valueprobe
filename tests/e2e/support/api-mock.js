@@ -7,7 +7,7 @@ const fixture = (name) => JSON.parse(readFileSync(resolve(here, '../../../src/da
 
 export const stockFixture = fixture('stock_icbc.json')
 export const financialFixture = fixture('fin_1983.json')
-const indicatorFixture = fixture('indicator_data.json')
+export const indicatorFixture = fixture('indicator_data.json')
 const publicData = name => JSON.parse(readFileSync(resolve(here, '../../../public/data', name), 'utf8'))
 export const publishedPolicyVersion = publicData('manifest.json').policyVersion
 const policyArtifact = publicData('intrinsic/' + publishedPolicyVersion + '.json')
@@ -21,7 +21,7 @@ const concept = (unit, rows) => {
   return { units }
 }
 
-const snapshotFixture = {
+export const snapshotFixture = {
   symbol: '601398',
   exchange_: 'SHSE',
   company: '工商银行',

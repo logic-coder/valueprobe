@@ -56,3 +56,38 @@ test('paused signal artifact shows an empty current screen and last qualified ro
   await expect(page.locator('.signals__table tbody tr')).toHaveCount(52)
   await expect(page).toHaveTitle(/V4\.4 可比双边际 10% 信号 · valueprobe/)
 })
+
+test('desktop signal headers sort by each column and toggle direction', async ({ page }) => {
+  await mockApi(page)
+  await page.goto('/#/signals')
+  const rows = page.locator('.signals__table tbody tr')
+  await expect(rows).toHaveCount(52, { timeout: 20000 })
+  await expect(page.locator('.signals__table thead th[aria-sort]')).toHaveCount(0)
+  const headers = page.locator('.signals__table thead th')
+  const buttons = page.locator('.signals__sort')
+  const margins = async (column) => (await page.locator('.signals__table tbody tr').evaluateAll((rows, n) => rows.map((row) => {
+    const cell = row.children[n - 1]
+    return (cell.querySelector('.signals__margin') || cell).textContent
+  }), column)).map((text) => Number(text.replace(/[^0-9.-]/g, '')))
+  for (const [index, column, label] of [[4, 5, 'v4 评估值 / 安全边际'], [3, 4, 'v3 价值 / 安全边际（交叉检查）'], [2, 3, '股价']]) {
+    await buttons.filter({ hasText: label }).click()
+    await expect(headers.nth(index)).toHaveAttribute('aria-sort', 'descending')
+    const descending = await margins(column)
+    expect(descending).toHaveLength(52)
+    expect(descending).toEqual([...descending].sort((a, b) => b - a))
+    await buttons.filter({ hasText: label }).click()
+    await expect(headers.nth(index)).toHaveAttribute('aria-sort', 'ascending')
+    const ascending = await margins(column)
+    expect(ascending).toEqual([...ascending].sort((a, b) => a - b))
+  }
+  await buttons.filter({ hasText: 'v4 评估值 / 安全边际' }).click()
+  await expect(rows.first()).toContainText('FISERV, INC.')
+  await expect(page.locator('.signals__table thead th[aria-sort]')).toHaveCount(1)
+  await buttons.filter({ hasText: '公司' }).click()
+  await expect(headers.nth(0)).toHaveAttribute('aria-sort', 'ascending')
+  await buttons.filter({ hasText: '公司' }).click()
+  await expect(headers.nth(0)).toHaveAttribute('aria-sort', 'descending')
+  await buttons.filter({ hasText: '报价日 / 原币' }).click()
+  await expect(headers.nth(1)).toHaveAttribute('aria-sort', 'ascending')
+  await expect(headers.nth(0)).not.toHaveAttribute('aria-sort')
+})

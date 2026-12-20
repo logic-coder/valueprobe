@@ -29,7 +29,7 @@
       <section v-if="tabReady && (isManual || stockStore.stock)" class="panel chart-panel">
         <div class="panel__head"><h2 class="panel__title">{{ t('chart_title') }}</h2></div>
         <div class="panel__body">
-          <lazy-financial-chart :symbol="symbol" indicator="revenue_per_share" />
+          <valuation-evidence-charts :symbol="symbol" />
         </div>
       </section>
     </div>
@@ -49,7 +49,7 @@ import { useDcfStore } from '../store/dcf'
 import { useDataStateStore } from '../store/dataState'
 import { usePolicyStore } from '../store/policy'
 import DcfTab from '../components/stock/DcfTab.vue'
-import LazyFinancialChart from '../components/LazyFinancialChart.vue'
+import ValuationEvidenceCharts from '../components/ValuationEvidenceCharts.vue'
 import DataStateBanner from '../components/DataStateBanner.vue'
 import StockNotFoundPage from './StockNotFoundPage.vue'
 
