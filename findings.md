@@ -29,3 +29,8 @@
 - npm run lint (after mechanical cleanup of 44 existing research scripts), npm run verify, research:check/kernel/cash-path, verify:data --check-lineage, test:e2e:upload passed. Worktree clean after merge before cutover record writes.
 - Local gates docs: release integrity verifier still detects productionCutoverExecuted=false in sealed manifest (expected; manifest immutable); new cutover record says true and is authoritative for live state.
 
+## Round 1 phase-2 forward shadow registration
+- Ledger: 220 V3-positive baseline rows (138 V4.3 candidate, 82 V3-only), 212 baseline issuer clusters / 131 candidate clusters (7 duplicate A/H candidate pairs, 9 linked candidate groups), 88 candidate point-estimate allowed.
+- Ledger hash 93c1ca9afbb3d6e53b50f65386ecc81184a1cacc12f03c43725af358d184cc29; registeredAt 2026-12-20T04:54:29.232Z; registration v4.3-forward-shadow-2026-12-15-v1.
+- Protocol freezes the same gate thresholds and bootstrap as the 2013Q1 gate; formal read only after 2036-12-15 and ten consecutive post-entry fiscal years; 2027/2029/2031 interim descriptive only. Current publish latestPeriod 2026-11-01 < entry 2026-12-15, candidate annual data end 2026-09; 220 awaiting, 0 resolved.
+- Open before first outcome read: SEC SIC sector labels (not in production artifact; existing maps cover only 40/138 candidates), CIK linkage (no CIK in production artifacts). Do not choose labels from outcomes.

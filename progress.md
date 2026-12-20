@@ -14,3 +14,4 @@
 - Fixed 44 existing research scripts lint defects so the Pages workflow could pass; verified full chain and deployed commit 6a21a67 to main via GitHub.
 - Observed Pages workflow 50579948860 success and live signals.json 138/88; cutover record written. Phase 0 + 1 complete. Next phase 2.
 
+- Phase 2: wrote forward-shadow ledger/protocol/status and 5 unit tests; full identity-cluster counts and maturity date frozen; tests pass; awaiting outcomes. Next phase 3.
