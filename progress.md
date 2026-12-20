@@ -9,3 +9,8 @@
 - Created root planning memory: task_plan.md, findings.md, progress.md.
 - Next: build local release verifier and cutover preflight; investigate whether current branch/main can merge without conflicts; decide whether a minimal signal release surface is needed and possible.- Added release verifier + 3 unit tests; all pass. Generated release integrity record. Confirmed all 138 candidate rows can be recomputed from production v3/v4 artifacts. Merge-tree reports 5 conflict files (see findings).
 
+## Round 1 cutover completion
+- Released V4.3 signal policy runtime (deterministic artifact + UI + V3 rollback drill) and merged main after resolving 5 conflicts with branch supersets.
+- Fixed 44 existing research scripts lint defects so the Pages workflow could pass; verified full chain and deployed commit 6a21a67 to main via GitHub.
+- Observed Pages workflow 50579948860 success and live signals.json 138/88; cutover record written. Phase 0 + 1 complete. Next phase 2.
+

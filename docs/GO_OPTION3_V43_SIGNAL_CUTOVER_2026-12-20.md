@@ -1,7 +1,6 @@
 # V4.3 signal policy — operator cutover implementation (2026-12-20, round 1)
 
-**Status at this record: implemented and locally verified; live push/deploy not yet observed.**
-The initial preflight found that the sealed GO decision had no user-visible signal runtime to switch. This record covers the missing production surface and its rollback drill. Read `docs/GO_OPTION3_V43_RELEASE_CHECKLIST_2026-12-20.md` together with it.
+**Status: LIVE CUTOVER VERIFIED on 2026-12-20.** Main moved `dfd585f → 6a21a67`; GitHub Actions `pages` run 50579948860 succeeded (build + deploy), and the live site serves the new 138-signal artifact and the matching build. See `scripts/research/v4-option3-v43-cutover-record.json`. The initial preflight had found that the sealed GO decision had no user-visible signal runtime to switch; this record covers the missing production surface, its verification, and its rollback drill.
 
 ## What was added
 - `scripts/signal-policy.mjs` — deterministic generator from the committed `public/data/intrinsic/v3.json` and `v4.json`. It checks the frozen candidate spec sha (`548c6af8…921c4`), uses `v4.value` only when `v4.inputs.pointEstimateAllowed === true` and otherwise falls back to `v3.value`, and requires both margins >= 0.10.
@@ -11,18 +10,23 @@ The initial preflight found that the sealed GO decision had no user-visible sign
 - `tests/unit/signal-policy.test.js`, `tests/unit/v4-option3-v43-release-verify.test.js`, `tests/e2e/signals.spec.js` — generator/rollback/validator, sealed-integrity, and browser checks.
 - `npm run signals:check` verifies a byte-identical rebuild; it is also in `npm run verify`.
 
+## Live cutover result (2026-12-20)
+- Cutover commit: `6a21a676c5080dfdb71f93bda27423f4952a9325` (merged main plus V4.3 signal release; preceding main `dfd585f7...`).
+- GitHub Actions run [50579948860](https://github.com/logic-coder/valueprobe/actions/runs/50579948860): `pages` completed/success; build and deploy both success; `VALUEPROBE_V4_EXCEPTION_SHA` moved to the exact cutover SHA as the owner-exception gate requires.
+- Live `data/signals.json`: HTTP 200, policy version `v4.3-both-margin-10`, 138 rows, 88 point-estimate allowed, 50 v3-fallback; response character count 50806 equals the local artifact text length. Live index HTML sha256 `e2bf661a…d30a90` equals local verified `dist/index.html`.
+- Live record: `scripts/research/v4-option3-v43-cutover-record.json` (`productionCutoverExecuted: true`). Rollback drill passed before cutover; live rollback was not needed/exercised.
+
 ## Verification actually run
 - `npm run lint` — pass after isolating a mechanical cleanup of 44 pre-existing research scripts (unused imports/bindings, duplicate same-value `cik` keys, empty catch comments; no candidate thresholds or artifact values changed).
-- `npm run test` — 978 tests passed before the lint cleanup; rerun the final tree before live cutover.
+- `npm run verify` on the merged cutover tree — passed: lint, 978 unit tests, test:real, `signals:check`, `verify:data`, and all static-host smoke checks. `npm run research:check`, `research:kernel`, `research:cash-path -- --check`, `verify:data -- --check-lineage`, and `test:e2e:upload` (7 passed) also passed before deployment.
 - `npx playwright test tests/e2e/signals.spec.js` — passed: page renders 138 rows, 88 v4-point and 50 v3-fallback rows, title correct.
-- `VITE_BASE=/valueprobe/ VITE_SITE_URL=https://logic-coder.github.io/valueprobe/ VITE_TRANSPORT=direct npm run build` then `npm run smoke:pages -- --built` — all static-host checks passed.
 - `node scripts/research/v4-option3-v43-rollback-drill.mjs` — all seven drill checks true; V3 rollback restores 220 signals.
 
-## Operator sequence (remaining)
-1. Commit, merge main without losing the two reviewed main-only release commits, let the Pages workflow verify and deploy.
-2. Observe the live `data/signals.json`: `policy.version === 'v4.3-both-margin-10'`, `summary.signals === 138`, `summary.pointEstimateAllowedSignals === 88`; observe `#/signals` shows 138 rows.
-3. Record deployment commit / workflow / live artifact sha in a new cutover record; do not change the sealed candidate or its gate.
-4. If regression, roll back: `node scripts/signal-policy.mjs --rollback-v3 --out public/data/signals.json`, commit/push, then confirm 220 rows and `policy.version === 'v3'`. A direct deployment rollback to the previous commit is the quicker option; this generated fallback is the auditable alternative.
+## Operator sequence (cutover executed; rollback standby)
+1. Done: merged main and verified the cutover tree; pushed `6a21a67` to main and GitHub Actions run 50579948860 succeeded. The exact-SHA owner-exception variable was moved to this commit.
+2. Done: live `data/signals.json` reports `policy.version === 'v4.3-both-margin-10'`, `summary.signals === 138`, `summary.pointEstimateAllowedSignals === 88`, 138 rows; live index equals the local build.
+3. Done: recorded deployment commit/workflow/live checks in `scripts/research/v4-option3-v43-cutover-record.json`; the sealed candidate and gate were not changed.
+4. Rollback standby (not triggered): `node scripts/signal-policy.mjs --rollback-v3 --out public/data/signals.json`, commit/push (with the current exact SHA in the owner-exception variable), then confirm 220 rows and `policy.version === 'v3'`; or redeploy the previous main commit if a fast rollback is needed.
 
 ## Limits
 - The gate is the same marginal pass: lower95 +0.0060, 30 candidate-resolved signals, 46 clusters. UI copy states this.

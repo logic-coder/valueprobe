@@ -1,7 +1,7 @@
 # V4.3 follow-up long-term plan
 
 **Objective (goal-10b21e57-5392-4d9f-ad11-02d3b7f16d76):** execute follow-up priorities 1 -> 2 -> 3, then 4-6, 7 from the completed V4.3 research goal.
-**Started:** 2026-12-20 (round 1/256). **Last updated:** 2026-12-20 round 1.
+**Started:** 2026-12-20 (round 1/256). **Last updated:** 2026-12-20 round 1 after live cutover.
 **Authoritative HEAD at start:** 140974fa6b464e0cb14628c1979c2fed8f1a0726 (branch fix/v4-review-corrections-r2).
 
 ## Non-negotiable guardrails
@@ -13,8 +13,8 @@
 ## Phases and exit evidence
 | Phase | Objective / exit condition | Status |
 | --- | --- | --- |
-| 0 | Baseline audit: verify release manifest hashes, branch/remote state, actual production surface | in_progress |
-| 1 | Production cutover + rollback drill: deployment commit, post-deploy smoke, verified V3 rollback path. If no deploy channel/signal runtime exists, record the blocking fact, build the missing release surface, and do not mislabel it as deployed | pending |
+| 0 | Baseline audit: verify release manifest hashes, branch/remote state, actual production surface | complete |
+| 1 | Production cutover + rollback drill: deployment commit, post-deploy smoke, verified V3 rollback path. If no deploy channel/signal runtime exists, record the blocking fact, build the missing release surface, and do not mislabel it as deployed | complete — main 6a21a67; Pages run 50579948860 success; live signals.json 138; V3 rollback drill pass |
 | 2 | Forward shadow validation: versioned ledger of the 138 snapshot signals, pre-registered outcome maturity/evaluation route, repeatable status report; no tuning after outcomes | pending |
 | 3 | Second independent confirmation: pre-register a genuinely untouched issuer-disjoint cohort before outcome read, one-shot score against frozen gates, independent-read-only review; external human sign-off remains separate | pending |
 | 4 | Statistical power and robustness: preregistered sensitivity/power analysis, overlap-aware evidence summary, honest power statement | pending |
@@ -26,4 +26,5 @@
 ## Round log pointer
 - progress.md: chronological work, commands, test results.
 - findings.md: durable facts, constraints, dead ends.
-- Current round target: phase 0 baseline audit then phase 1 preflight.
+- Current round target: phase 0 and 1 are complete; next start phase 2 (forward shadow ledger and evaluation protocol).
+- Phase 1 evidence: scripts/research/v4-option3-v43-cutover-record.json (productionCutoverExecuted true), docs/GO_OPTION3_V43_SIGNAL_CUTOVER_2026-12-20.md.

@@ -22,3 +22,10 @@
 - Current production v3.json (generatedAt 2026-12-13, 1119 entries, 907 valued) + v4.json (2026-12-15, 1119, 907 valued) yield exactly the sealed shadow set: weighed 907, v3-positive 220, candidate 138, candidate point-estimate allowed 88, all 138 overlap with the frozen shadow snapshot. This is a useful recomputation path for a production signal artifact.
 - git merge-tree main HEAD reports conflicts in 5 files: docs/GO_ROADMAP_V4.md, docs/INDEPENDENT_REVIEW_PACKAGE.md, package.json, scripts/research/v4-go-readiness.mjs, tests/unit/v4-go-readiness.test.js. Not merged yet.
 
+## Round 1 live cutover outcome (later)
+- Local missing production surface was implemented: scripts/signal-policy.mjs, public/data/signals.json, src/api/signals.js, src/pages/SignalsPage.vue, route #/signals, footer link, tests.
+- Main moved dfd585f -> 6a21a676c5080dfdb71f93bda27423f4952a9325; remote audit branch release/v4-option3-v43-2026-12-20 at same commit. GitHub Actions pages run 50579948860 success (build+deploy); live signals JSON 200 with policy version v4.3-both-margin-10, 138 rows, 88 point-estimate allowed; live index sha256 equals local verified dist.
+- VALUEPROBE_V4_EXCEPTION_SHA updated dfd585f -> 6a21a67 (owner-exact-SHA exception path) before push.
+- npm run lint (after mechanical cleanup of 44 existing research scripts), npm run verify, research:check/kernel/cash-path, verify:data --check-lineage, test:e2e:upload passed. Worktree clean after merge before cutover record writes.
+- Local gates docs: release integrity verifier still detects productionCutoverExecuted=false in sealed manifest (expected; manifest immutable); new cutover record says true and is authoritative for live state.
+
