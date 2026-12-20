@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "role": "v4-signal-rollback-cycle-build-rehearsal",
+  "at": "2026-12-20T12:53:52.993Z",
+  "status": "cycle-pass-not-deployed",
+  "basePath": "/valueprobe/",
+  "activeSha256": "5ccfc10d31278453166e47a09f938adc52a8c96a024cbce9fbe45cc3f09d25a9",
+  "checks": {
+    "current": true,
+    "paused": true,
+    "restored": true,
+    "restoredExactOriginal": true
+  },
+  "phases": [
+    {
+      "name": "current",
+      "state": "active",
+      "outDir": "tmp-signal-rollback-cycle-2026-12-20/current",
+      "release": "966fb89084edac1f6ebc",
+      "buildTreeSha256": "e7db95915a30f21ebdefbcfad39543579252ee5799a5dac85068c62b997d1dcf",
+      "signalsSha256": "5ccfc10d31278453166e47a09f938adc52a8c96a024cbce9fbe45cc3f09d25a9",
+      "currentSignals": 52,
+      "retainedSignals": 52,
+      "browserRows": 52,
+      "stockValue": "¥ 10.72",
+      "passed": true
+    },
+    {
+      "name": "paused",
+      "state": "paused",
+      "outDir": "tmp-signal-rollback-cycle-2026-12-20/paused",
+      "release": "d30f64b03412a4bfcb87",
+      "buildTreeSha256": "3137cb1c9358de339574a3eba063d493cdacb0abdb8b272d0c8c871068c6b739",
+      "signalsSha256": "de7ea31657c1a0bc26e1e04368a5cbc3a60b6c1a4e61cb62d31eecf084aba19f",
+      "currentSignals": 0,
+      "retainedSignals": 52,
+      "browserRows": 52,
+      "stockValue": "¥ 10.72",
+      "passed": true
+    },
+    {
+      "name": "restored",
+      "state": "active",
+      "outDir": "tmp-signal-rollback-cycle-2026-12-20/restored",
+      "release": "966fb89084edac1f6ebc",
+      "buildTreeSha256": "e7db95915a30f21ebdefbcfad39543579252ee5799a5dac85068c62b997d1dcf",
+      "signalsSha256": "5ccfc10d31278453166e47a09f938adc52a8c96a024cbce9fbe45cc3f09d25a9",
+      "currentSignals": 52,
+      "retainedSignals": 52,
+      "browserRows": 52,
+      "stockValue": "¥ 10.72",
+      "passed": true
+    }
+  ]
+}

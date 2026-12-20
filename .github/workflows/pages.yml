@@ -48,6 +48,9 @@ jobs:
         env:
           PUBLISH_HISTORY_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
 
+      - name: Selected signal policy gate
+        run: npm run signals:check
+
       - name: Confirm the selected valuation policy has release evidence
         if: github.event_name != 'pull_request'
         env:

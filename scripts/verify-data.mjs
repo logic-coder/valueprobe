@@ -11,6 +11,8 @@ import { toStock } from '../src/lib/stockRecord.js'
 import { quoteUnitReconciliation } from '../src/lib/unreconciledUnits.js'
 import { ARTIFACT_PATH, MANIFEST_PATH, buildArtifacts, crossListingReview, policyHash, readRates, snapshotFiles } from './lib/policy-artifact.mjs'
 import { PUBLISH_PATH, isPublishReady, latestPeriod, matchesPublishHistory } from './lib/publish-gate.mjs'
+import { CURRENT_V3_OUT, SIGNAL_MANIFEST_EXTRAS, verifySignalPolicy } from './signal-policy.mjs'
+import { buildCurrentV3Artifact } from './lib/signal-batch.mjs'
 
 // Verify from the repository root even when npm runs the script from a workspace.
 const root = process.cwd()
@@ -52,10 +54,22 @@ else fail('policy hash pinned', 'POLICY_V4 changed without a version bump and ha
 
 const artifact = readJson(ARTIFACT_PATH)
 const manifest = readJson(MANIFEST_PATH)
-const { artifact: rebuilt, manifest: rebuiltManifest, problems } = buildArtifacts({ root, generatedAt: artifact.generatedAt })
+const { artifact: rebuilt, manifest: rebuiltManifest, problems } = buildArtifacts({ root, generatedAt: artifact.generatedAt, extraManifestFiles: SIGNAL_MANIFEST_EXTRAS })
 for (const problem of problems) fail('artifact build', problem)
 const same = JSON.stringify(rebuilt) === JSON.stringify(artifact) && JSON.stringify(rebuiltManifest) === JSON.stringify(manifest)
 same ? ok('artifact reproducible', ARTIFACT_PATH) : fail('artifact reproducible', 'committed artifact is stale: run npm run intrinsic')
+
+let v3Control
+try { v3Control = buildCurrentV3Artifact({ root, generatedAt: artifact.generatedAt }) } catch (error) { fail('current v3 comparator build', error.message) }
+if (v3Control) {
+  JSON.stringify(v3Control.artifact) === JSON.stringify(readJson(CURRENT_V3_OUT))
+    ? ok('current v3 comparator reproducible', v3Control.artifact.policyHash.slice(0, 12) + '…')
+    : fail('current v3 comparator reproducible', CURRENT_V3_OUT + ' is stale: run npm run intrinsic')
+}
+const signalCheck = verifySignalPolicy(root)
+signalCheck.ok
+  ? ok('selected signal policy', signalCheck.state + ' ' + signalCheck.summary.signals + ' current / ' + (signalCheck.summary.retainedSignals ?? signalCheck.summary.signals) + ' retained')
+  : fail('selected signal policy', signalCheck.reason || JSON.stringify(signalCheck.problems))
 
 // Freshness is disclosed, not enforced: the product's policy is to keep publishing
 // and label stale data (STALE_DATA / STALE_PRICE warnings on the value). Making age

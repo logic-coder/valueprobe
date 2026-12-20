@@ -160,6 +160,7 @@ import { money, parseAmount } from './lib/format'
 import EditableValue from './components/EditableValue.vue'
 import StockSearch from './components/StockSearch.vue'
 import { useMoney } from './composables/useMoney'
+import { signalArtifactState } from './api/signals'
 
 const { locale, t } = useI18n()
 const focusMain = () => document.getElementById('main')?.focus()
@@ -191,7 +192,8 @@ const onSlash = (event) => {
 
 const pageTitle = computed(() => {
   if (currentSymbol.value) return [stock.value.company || currentSymbol.value, 'valueprobe'].join(' · ')
-  const key = ROUTE_TITLES[String(route.name)]
+  const paused = String(route.name) === 'signals' && signalArtifactState.value === 'paused'
+  const key = paused ? 'signals_title_paused' : ROUTE_TITLES[String(route.name)]
   return key ? t(key) + ' · valueprobe' : t('doc_title')
 })
 

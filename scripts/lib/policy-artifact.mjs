@@ -188,11 +188,11 @@ const crossListingOf = (groups, entries, rawBySymbol) => {
 }
 
 /**
- * @param {{root?: string, generatedAt?: string, policyVersion?: string, valueAt?: Function}} options
+ * @param {{root?: string, generatedAt?: string, policyVersion?: string, valueAt?: Function, extraManifestFiles?: string[]}} options
  * @returns {{artifact: object, manifest: object, problems: string[]}}
  */
 export function buildArtifacts ({ root = process.cwd(), dataDir = DATA_DIR, generatedAt = new Date().toISOString().slice(0, 10),
-  declared = readJson(root, 'scripts/watchlist.json'), policyVersion = POLICY_VERSION, valueAt = publishedValue } = {}) {
+  declared = readJson(root, 'scripts/watchlist.json'), policyVersion = POLICY_VERSION, valueAt = publishedValue, extraManifestFiles = [] } = {}) {
   const problems = []
   const v4 = policyVersion === POLICY_VERSION
   // The frozen v3 baseline is rebuilt from the same snapshots; only the value
@@ -284,6 +284,17 @@ export function buildArtifacts ({ root = process.cwd(), dataDir = DATA_DIR, gene
   for (const name of files) {
     const path = dataDir + '/' + name
     const body = readFileSync(resolve(root, path))
+    manifestFiles.push({ name, bytes: body.length, sha256: sha256(body) })
+  }
+  for (const name of [...new Set(extraManifestFiles)].sort()) {
+    if (typeof name !== 'string' || name.includes('\\') || name.startsWith('/') || name.split('/').some(part => !part || part === '..' || part === '.')) {
+      throw new Error('invalid extra manifest path: ' + name)
+    }
+    if (manifestFiles.some(file => file.name === name)) {
+      problems.push('extra manifest file duplicates a snapshot or base file: ' + name)
+      continue
+    }
+    const body = readFileSync(resolve(root, dataDir, name))
     manifestFiles.push({ name, bytes: body.length, sha256: sha256(body) })
   }
   manifestFiles.sort((left, right) => left.name.localeCompare(right.name))

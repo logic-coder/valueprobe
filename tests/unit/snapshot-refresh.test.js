@@ -3,7 +3,7 @@ import { mkdir, mkdtemp, readFile, readdir, stat, unlink, rmdir } from 'node:fs/
 import { basename, dirname, join, resolve } from 'node:path'
 import { atomicWrite, classifyShareBasis, recoverRecord, transport, useQuote } from '../../scripts/lib/snapshot-transport.mjs'
 import { indicativeQuoteDate, tencentKlineQuote, tencentKlineSymbol } from '../../scripts/lib/snapshot-quotes.mjs'
-import { installSnapshots, recoverInstall } from '../../scripts/lib/snapshot-install.mjs'
+import { acquireSnapshotLock, installSnapshots, recoverInstall } from '../../scripts/lib/snapshot-install.mjs'
 import { assessPublish, classifyOutcome, refreshVerification } from '../../scripts/lib/publish-gate.mjs'
 import { POLICY_VERSION } from '../../src/lib/policy'
 
@@ -133,14 +133,14 @@ it('restores the previous snapshot and removes new entries after a failed or int
     const existing = 'NASDAQ-AAPL.json'
     const added = 'NYSE-IBM.json'
     // v1 is frozen and no longer in the installer's list: restore must leave it alone anyway.
-    const release = ['catalog.json', 'rates.json', 'intrinsic/v1.json', 'intrinsic/' + POLICY_VERSION + '.json', 'manifest.json', 'publish.json']
+    const release = ['catalog.json', 'rates.json', 'intrinsic/v1.json', 'intrinsic/' + POLICY_VERSION + '.json', 'intrinsic/v3-current.json', 'signals.json', 'manifest.json', 'publish.json']
     for (const name of [existing, ...release]) {
       await atomicWrite(resolve(live, name), '{"value":"old"}')
       await atomicWrite(resolve(staged, name), '{"value":"new"}')
     }
     await atomicWrite(resolve(staged, added), '{}')
     const fail = async (path, bytes) => {
-      if (path.endsWith('manifest.json')) throw new Error('simulated write failure')
+      if (path.endsWith('signals.json')) throw new Error('simulated write failure')
       await atomicWrite(path, bytes)
     }
     await expect(installSnapshots(staged, live, backup, run, fail)).rejects.toThrow('simulated write failure')
@@ -175,7 +175,7 @@ it('removes fresh release assets when the first upgrade fails', { timeout: 30_00
     const existing = 'NASDAQ-AAPL.json'
     const added = 'NYSE-IBM.json'
     const oldRelease = ['catalog.json', 'rates.json', 'intrinsic/v1.json', 'manifest.json']
-    const newRelease = ['intrinsic/' + POLICY_VERSION + '.json', 'publish.json']
+    const newRelease = ['intrinsic/' + POLICY_VERSION + '.json', 'intrinsic/v3-current.json', 'signals.json', 'publish.json']
     for (const name of [existing, ...oldRelease]) await atomicWrite(resolve(live, name), '{"value":"old"}')
     for (const name of [existing, ...oldRelease, ...newRelease]) await atomicWrite(resolve(staged, name), '{"value":"new"}')
     await atomicWrite(resolve(staged, added), '{}')
@@ -190,5 +190,39 @@ it('removes fresh release assets when the first upgrade fails', { timeout: 30_00
     if (dirname(root) === process.cwd() && basename(root).startsWith('tmp-snapshot-test-')) {
       await cleanupTemp(root)
     }
+  }
+})
+
+it('leaves the previous batch readable when a staged release file is missing', async () => {
+  const root = await mkdtemp(resolve('tmp-snapshot-test-'))
+  try {
+    const live = resolve(root, 'live')
+    const staged = resolve(root, 'staged')
+    const backup = resolve(root, 'backup')
+    const run = resolve(root, 'run')
+    await mkdir(run)
+    const release = ['catalog.json', 'rates.json', 'intrinsic/' + POLICY_VERSION + '.json', 'intrinsic/v3-current.json', 'signals.json', 'manifest.json', 'publish.json']
+    for (const name of ['NASDAQ-AAPL.json', ...release]) {
+      await atomicWrite(resolve(live, name), '{"batch":"previous"}')
+      await atomicWrite(resolve(staged, name), '{"batch":"next"}')
+    }
+    await unlink(resolve(staged, 'signals.json'))
+    await expect(installSnapshots(staged, live, backup, run)).rejects.toThrow('Staged snapshot is missing signals.json')
+    for (const name of ['NASDAQ-AAPL.json', ...release]) expect(await readFile(resolve(live, name), 'utf8')).toBe('{"batch":"previous"}')
+  } finally {
+    if (dirname(root) === process.cwd() && basename(root).startsWith('tmp-snapshot-test-')) await cleanupTemp(root)
+  }
+})
+
+it('lets only one refresh own the lock and leaves the other batch untouched', async () => {
+  const root = await mkdtemp(resolve('tmp-snapshot-test-'))
+  try {
+    const lock = resolve(root, 'tmp-snapshot-lock')
+    await acquireSnapshotLock(lock)
+    await expect(acquireSnapshotLock(lock)).rejects.toThrow('Another refresh owns')
+    await rmdir(lock)
+    await acquireSnapshotLock(lock)
+  } finally {
+    if (dirname(root) === process.cwd() && basename(root).startsWith('tmp-snapshot-test-')) await cleanupTemp(root)
   }
 })

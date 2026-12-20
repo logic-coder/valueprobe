@@ -1,5 +1,8 @@
 import { expect, test } from '@playwright/test'
+import { readFileSync } from 'node:fs'
+import { resolve } from 'node:path'
 import { mockApi } from './support/api-mock'
+import { pauseSignalPolicy } from '../../scripts/signal-policy.mjs'
 
 test('signals page renders the 52-signal V4.4 comparable list from the production artifact', async ({ page }) => {
   await mockApi(page)
@@ -13,4 +16,43 @@ test('signals page renders the 52-signal V4.4 comparable list from the productio
   await expect(page.locator('.signals__table tbody tr').first()).toContainText('2026-12-11')
   await expect(page).toHaveTitle(/V4\.4 可比双边际 10% 信号 · valueprobe/)
   await expect(page.locator('.signals__table tbody tr').first().locator('a')).toHaveAttribute('href', /#\/stock\/[A-Z]+:[A-Z0-9.^-]+\/dcf/)
+  await expect(page.locator('.signals__links a').first()).toHaveAttribute('href', /\/data\/valuation\/[a-f0-9]{20}\/signals\.json$/)
+})
+
+test('paused signal artifact shows an empty current screen and last qualified rows only as reference', async ({ page }) => {
+  await mockApi(page)
+  const active = JSON.parse(readFileSync(resolve(process.cwd(), 'public/data/signals.json'), 'utf8'))
+  const paused = pauseSignalPolicy(active, '2026-12-20T00:00:00.000Z')
+  const pausedRelease = 'b'.repeat(20)
+  await page.route('**/data/valuation/meta.json', async (route) => {
+    const response = await route.fetch()
+    const meta = await response.json()
+    await route.fulfill({ response, json: { ...meta, release: pausedRelease, signals: { ...meta.signals, state: 'paused' } } })
+  })
+  await page.route('**/data/valuation/' + pausedRelease + '/signals.json', (route) => route.fulfill({ json: paused }))
+  await page.goto('/#/signals')
+  await expect(page.getByRole('heading', { name: '筛选已暂停', exact: true })).toBeVisible()
+  await expect(page.locator('.signals__paused')).toContainText('当前筛选为 0 条')
+  await expect(page.locator('.signals__summary')).toContainText('当前筛选 0 条')
+  await expect(page.locator('.signals__summary')).toContainText('上一批合格参考 52 条')
+  await expect(page.locator('.signals__reference-note')).toContainText('不是当前筛选结果')
+  await expect(page.locator('.signals__table tbody tr')).toHaveCount(52)
+  await expect(page.locator('.signals__table tbody tr', { hasText: 'v4 可比点估计' })).toHaveCount(52)
+  await expect(page.locator('.signals__table tbody tr', { hasText: 'v3 回退' })).toHaveCount(0)
+  await expect(page.locator('.signals__table tbody tr').first()).toContainText('2026-12-11')
+  await expect(page).toHaveTitle(/筛选已暂停 · valueprobe/)
+  const download = page.locator('.signals__links a').first()
+  await expect(download).toHaveAttribute('href', new RegExp('/data/valuation/' + pausedRelease + '/signals\\.json$'))
+  await expect(download).toHaveAttribute('download', 'signals-paused.json')
+  await expect(download).toHaveText('下载暂停状态 JSON')
+  const downloaded = await page.evaluate(async () => (await fetch(document.querySelector('.signals__links a').href)).json())
+  expect(downloaded.state).toBe('paused')
+  expect(downloaded.summary.signals).toBe(0)
+  expect(downloaded.lastQualified.rows).toHaveLength(52)
+  await page.unroute('**/data/valuation/meta.json')
+  await page.unroute('**/data/valuation/' + pausedRelease + '/signals.json')
+  await page.reload()
+  await expect(page.getByRole('heading', { name: /V4\.4 可比双边际 10% 信号/ })).toBeVisible()
+  await expect(page.locator('.signals__table tbody tr')).toHaveCount(52)
+  await expect(page).toHaveTitle(/V4\.4 可比双边际 10% 信号 · valueprobe/)
 })

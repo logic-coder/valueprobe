@@ -386,5 +386,15 @@
   "signals_excl_V4_QUOTE_HISTORICAL": "historical basis",
   "signals_excl_V4_MARGIN_BELOW_THRESHOLD": "v4 margin below 10%",
   "signals_excl_V3_MARGIN_BELOW_THRESHOLD": "v3 margin below 10%",
-  "signals_excl_OTHER": "other reason"
+  "signals_excl_OTHER": "other reason",
+  "signals_title_paused": "Screening paused",
+  "signals_asof_paused": "Artifact date {date} · paused at {pausedAt} · rule {version}",
+  "signals_paused_banner": "Screening paused: no v3 rollback policy has passed the qualification review. The current screen has 0 signals; the list below is the last qualified batch, for reference only.",
+  "signals_lead_paused": "While paused, no screening result is published and no v3 fallback value is used. The last batch that passed the V4.4 qualification review stays below for reference; verified single-stock pages, watchlist and compare still work.",
+  "signals_rule_paused": "The reference list follows the V4.4 qualification: v4 allows a point estimate and has no comparison block; v4 and v3 share security, currency, price and quote date; both margins are at least 10%. A v3 rollback policy needs its own qualification review.",
+  "signals_summary_paused": "Of {universe} names, {valued} are valued; {v3} have a positive v3 margin; {legacy} were legacy V4.3 candidates; the current screen has {signals}; the last qualified reference has {retained} rows (not a current screen).",
+  "signals_reference_note": "The table below is not a current screening result: it is the last batch that passed the V4.4 both-margin qualification before the pause, for reference only. Resuming requires the single-step fallback to pass qualification and an explicit release decision.",
+  "signals_evidence_note_paused": "The legacy V4.3 138-row list and the 220-row v3 rollback snapshot stay frozen as historical baselines; the rollback snapshot now has a corrected copy while the original is retained. During the pause the reference list is still a V4.4 comparable both-margin result and not investment advice.",
+  "signals_download_paused": "Download paused-state JSON",
+  "signals_table_caption_paused": "Last V4.4 qualified reference list retained while screening is paused (not the current screen)"
 }

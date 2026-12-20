@@ -149,7 +149,7 @@ function armReason (reason) {
  * the same security, currency, price and quote date, and both must clear the
  * 10% margin threshold. There is no v3 fallback for the v4 arm.
  */
-export function evaluateSignalEligibility ({ v3Entry, v4Entry, symbol = null } = {}) {
+export function evaluateSignalEligibility ({ v3Entry, v4Entry, symbol = null, rule = PRODUCTION_SIGNAL_RULE } = {}) {
   const reasons = []
   if (symbol != null && (!v3Entry || !v4Entry)) {
     if (!v3Entry) reasons.push('V3_ENTRY_MISSING')
@@ -164,8 +164,8 @@ export function evaluateSignalEligibility ({ v3Entry, v4Entry, symbol = null } =
     if (v3Entry.priceDate && v4Entry.priceDate && v3Entry.priceDate !== v4Entry.priceDate) reasons.push('ARMS_QUOTE_DATE_MISMATCH')
     if (v3Entry.inputs?.currency && v4Entry.inputs?.currency && v3Entry.inputs.currency !== v4Entry.inputs.currency) reasons.push('ARMS_CURRENCY_MISMATCH')
     if (v3Entry.inputs?.perShareCurrency && v4Entry.inputs?.perShareCurrency && v3Entry.inputs.perShareCurrency !== v4Entry.inputs.perShareCurrency) reasons.push('ARMS_PER_SHARE_CURRENCY_MISMATCH')
-    if (!meetsMarginThreshold(v3Entry.value, v3Entry.price, PRODUCTION_SIGNAL_RULE.thresholds.v3Margin)) reasons.push('V3_MARGIN_BELOW_THRESHOLD')
-    if (!meetsMarginThreshold(v4Entry.value, v4Entry.price, PRODUCTION_SIGNAL_RULE.thresholds.v4Margin)) reasons.push('V4_MARGIN_BELOW_THRESHOLD')
+    if (!meetsMarginThreshold(v3Entry.value, v3Entry.price, rule.thresholds.v3Margin)) reasons.push('V3_MARGIN_BELOW_THRESHOLD')
+    if (!meetsMarginThreshold(v4Entry.value, v4Entry.price, rule.thresholds.v4Margin)) reasons.push('V4_MARGIN_BELOW_THRESHOLD')
   }
   return {
     eligible: reasons.length === 0,

@@ -1,6 +1,7 @@
 {
   "schemaVersion": 1,
   "kind": "valueprobe-signal-policy",
+  "state": "active",
   "policy": {
     "id": "anchoredCoverageV4.4-comparableBothMargin10",
     "version": "v4.4-comparable-both-margin-10",
@@ -95,16 +96,24 @@
   "generatedAt": "2026-12-15",
   "sources": {
     "v3": {
-      "file": "public/data/intrinsic/v3.json",
+      "file": "public/data/intrinsic/v3-current.json",
+      "role": "current-snapshot-v3-comparator",
       "policyVersion": "v3",
-      "generatedAt": "2026-12-13",
-      "sha256": "1244cdbaed5b387a0e3958ef5a8921a49b6fdfc185e2ba21e1f8f168550bce33"
+      "policyHash": "5c2a3859dd7605cbdce1076d1ed58e1f362f61bfed41c859fcfca83458c9a91b",
+      "generatedAt": "2026-12-15",
+      "sha256": "c375177749bb8f3f8dbedcc80bad14400d44cad7dc3eed59f2b9ae08612fe331"
     },
     "v4": {
       "file": "public/data/intrinsic/v4.json",
       "policyVersion": "v4",
+      "policyHash": "d4373998216b7f5f90b5c41732f0721cfe3b6385a6d537db6b3e895ce04dc152",
       "generatedAt": "2026-12-15",
       "sha256": "31a0d629cb63a6a6e9fdcc2e57a95a1b4eca5f865308ef4a82c68f3468f832f8"
+    },
+    "batch": {
+      "sameGeneratedAt": true,
+      "sameRates": true,
+      "currentV3Comparator": true
     },
     "baseline": {
       "archive": "scripts/research/baseline-2026-12-20/manifest.json",

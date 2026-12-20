@@ -88,7 +88,7 @@ describe('public universe', () => {
 
 describe('manifest', () => {
   it('lists every shipped file with the bytes on disk', () => {
-    const expected = ['catalog.json', 'rates.json', ...snapshotFiles].sort()
+    const expected = ['catalog.json', 'rates.json', 'intrinsic/v3-current.json', 'signals.json', ...snapshotFiles].sort()
     const names = manifest.files.map((file) => file.name)
     expect([...names].sort()).toEqual(expected)
     expect(new Set(names).size).toBe(names.length)

@@ -386,5 +386,15 @@
   "signals_excl_V4_QUOTE_HISTORICAL": "历史口径",
   "signals_excl_V4_MARGIN_BELOW_THRESHOLD": "v4 安全边际低于 10%",
   "signals_excl_V3_MARGIN_BELOW_THRESHOLD": "v3 安全边际低于 10%",
-  "signals_excl_OTHER": "其他原因"
+  "signals_excl_OTHER": "其他原因",
+  "signals_title_paused": "筛选已暂停",
+  "signals_asof_paused": "工件日 {date} · 暂停于 {pausedAt} · 规则 {version}",
+  "signals_paused_banner": "筛选已暂停：暂无通过资格验收的 v3 回退策略。当前筛选为 0 条；下方列表是上一批合格结果，仅供参考。",
+  "signals_lead_paused": "暂停期间不发布筛选结果，也不采用 v3 回退估值。下方保留暂停前最后一批 V4.4 资格合格的参考清单；已核验的个股页、自选与比较保持正常。",
+  "signals_rule_paused": "参考清单沿用 V4.4 资格：v4 允许点估计且没有比较限制；v4 与 v3 的证券、币种、参考价和报价日一致；两边安全边际都至少 10%。v3 回退策略需另行通过资格验收。",
+  "signals_summary_paused": "全量 {universe} 条中 {valued} 条有估值；v3 正边际 {v3} 条；旧 V4.3 候选 {legacy} 条；当前筛选 {signals} 条；上一批合格参考 {retained} 条（不计为当前筛选）。",
+  "signals_reference_note": "下表不是当前筛选结果：它是暂停前最后一批通过 V4.4 双边际资格校验的清单，仅供核对；恢复条件为单步取值方式的回退方案通过资格验收并由发布流程明确授权。",
+  "signals_evidence_note_paused": "旧 V4.3 138 条清单与 220 条 v3 回退快照冻结为历史基线；回退快照已另存修正版并保留原文件。暂停期间参考清单仍属 V4.4 可比双边际规则，不构成投资建议。",
+  "signals_download_paused": "下载暂停状态 JSON",
+  "signals_table_caption_paused": "筛选暂停时保留的上一批 V4.4 合格参考清单（非当前筛选）"
 }

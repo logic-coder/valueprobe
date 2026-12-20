@@ -1,6 +1,10 @@
 import { afterEach, expect, it, vi } from 'vitest'
-import { readFileSync } from 'node:fs'
+import { createHash } from 'node:crypto'
+import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { resolve } from 'node:path'
 import { policyDelivery } from '../../scripts/lib/policy-delivery.mjs'
+import { pauseSignalPolicy, signalArtifactText } from '../../scripts/signal-policy.mjs'
 import { POLICY_VERSION } from '../../src/lib/policy'
 
 const previous = '1'.repeat(20)
@@ -97,4 +101,75 @@ it('suppresses unit_unverified margins even when the model allows a point estima
   expect(entries[entry.symbol].comparisonReasons).toContain('QUOTE_UNIT_UNVERIFIED')
   expect(detail.entry).toMatchObject({ marginOfSafety: null, comparisonEligible: false, inputs: { comparisonEligible: false } })
   expect(entries[entry.symbol].value).toBe(entry.value)
+})
+
+it('binds the signal artifact to its release and refuses invalid or stale selections', () => {
+  const root = mkdtempSync(resolve(tmpdir(), 'valueprobe-delivery-'))
+  try {
+    for (const path of ['public/data', 'scripts/research/baseline-2026-12-20']) cpSync(resolve(path), resolve(root, path), { recursive: true })
+    let handler
+    policyDelivery(root).configureServer({ config: { base: '/' }, middlewares: { use: (callback) => { handler = callback } } })
+    const request = (url) => {
+      let body
+      handler({ url }, { setHeader: () => {}, end: (value) => { body = value } })
+      return body
+    }
+    const digest = (bytes) => createHash('sha256').update(bytes).digest('hex')
+    const activeText = readFileSync(resolve(root, 'public/data/signals.json'), 'utf8')
+    const activeMeta = JSON.parse(request('/data/valuation/meta.json'))
+    expect(activeMeta.signals).toEqual({ file: 'signals.json', state: 'active', sha256: digest(activeText) })
+    expect(request('/data/valuation/' + activeMeta.release + '/signals.json').toString()).toBe(activeText)
+    expect(request('/data/signals.json').toString()).toBe(activeText)
+
+    const pausedText = signalArtifactText(pauseSignalPolicy(JSON.parse(activeText), '2026-12-20T00:00:00.000Z'))
+    writeFileSync(resolve(root, 'public/data/signals.json'), pausedText)
+    const pausedMeta = JSON.parse(request('/data/valuation/meta.json'))
+    expect(pausedMeta.release).not.toBe(activeMeta.release)
+    expect(pausedMeta.signals).toEqual({ file: 'signals.json', state: 'paused', sha256: digest(pausedText) })
+    expect(request('/data/valuation/' + pausedMeta.release + '/signals.json').toString()).toBe(pausedText)
+    expect(request('/data/signals.json').toString()).toBe(pausedText)
+    expect(JSON.parse(request('/data/valuation/' + activeMeta.release + '/signals.json'))).toBeNull()
+
+    const invalid = JSON.parse(pausedText)
+    invalid.rows = [{ symbol: 'SHSE:600000' }]
+    writeFileSync(resolve(root, 'public/data/signals.json'), signalArtifactText(invalid))
+    expect(() => request('/data/valuation/meta.json')).toThrow('selected signal artifact is invalid')
+
+    const tampered = JSON.parse(activeText)
+    tampered.rows[0].name += ' tampered'
+    writeFileSync(resolve(root, 'public/data/signals.json'), signalArtifactText(tampered))
+    expect(() => request('/data/valuation/meta.json')).toThrow(/selected signal artifact is stale/)
+  } finally {
+    rmSync(root, { recursive: true, force: true })
+  }
+})
+
+it('replaces a cached active signal release with the new paused release after a deploy', async () => {
+  vi.resetModules()
+  const active = JSON.parse(readFileSync('public/data/signals.json', 'utf8'))
+  const paused = pauseSignalPolicy(active, '2026-12-20T00:00:00.000Z')
+  const meta = (release, state) => ({ schema: 1, release, policyVersion: POLICY_VERSION, generatedAt: '2026-12-20',
+    universe: {}, coverage: {}, symbols: [], signals: { file: 'signals.json', state, sha256: 'a'.repeat(64) } })
+  let deployed = false
+  let metaCalls = 0
+  const requests = vi.fn(async url => {
+    if (url.endsWith('/meta.json')) {
+      metaCalls += 1
+      return json(deployed ? meta(current, 'paused') : meta(previous, 'active'))
+    }
+    if (url.includes(previous + '/signals.json')) return deployed ? new Response(null, { status: 404 }) : json(active)
+    if (url.includes(current + '/signals.json')) return json(paused)
+    return new Response(null, { status: 404 })
+  })
+  const json = body => new Response(JSON.stringify(body), { headers: { 'Content-Type': 'application/json' } })
+  vi.stubGlobal('fetch', requests)
+  const { getSignalArtifact, signalArtifactState, signalArtifactUrl } = await import('../../src/api/signals')
+  expect((await getSignalArtifact()).state).toBe('active')
+  expect(signalArtifactState.value).toBe('active')
+  deployed = true
+  expect((await getSignalArtifact()).state).toBe('paused')
+  expect(signalArtifactState.value).toBe('paused')
+  expect(signalArtifactUrl.value).toContain(current + '/signals.json')
+  expect(metaCalls).toBe(2)
+  expect(requests.mock.calls.some(([url]) => url.includes(previous + '/signals.json'))).toBe(true)
 })

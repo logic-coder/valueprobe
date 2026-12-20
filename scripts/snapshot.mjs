@@ -18,10 +18,12 @@ import { ARTIFACT_PATH, DATA_DIR, buildArtifacts, snapshotFiles } from './lib/po
 import { atomicWrite, classifyShareBasis, readOptionalJson, recoverRecord, transport, useQuote } from './lib/snapshot-transport.mjs'
 import { applyVerifiedEarnings, isForeignFiler, verifiedQuoteFactor, verifiedReportingUnits } from './lib/verified-earnings.mjs'
 import { parseSymbol } from '../src/config/markets.js'
-import { recoverInstall, installSnapshots } from './lib/snapshot-install.mjs'
+import { acquireSnapshotLock, recoverInstall, installSnapshots } from './lib/snapshot-install.mjs'
 import { indicativeQuoteDate, tencentKlineQuote, tencentKlineSymbol } from './lib/snapshot-quotes.mjs'
 import { filingFactsFor } from './lib/sec-filing-fallback.mjs'
 import { PUBLISH_PATH, assessPublish, classifyOutcome, committedPublish, previousRelease, publishState, refreshVerification } from './lib/publish-gate.mjs'
+import { CURRENT_V3_OUT, SIGNAL_MANIFEST_EXTRAS } from './signal-policy.mjs'
+import { buildCurrentV3Artifact, buildSignalArtifactForBatch } from './lib/signal-batch.mjs'
 
 const here = dirname(fileURLToPath(import.meta.url))
 const root = resolve(here, '..')
@@ -61,10 +63,7 @@ if (options.reference && (!stageOnly || !reference?.quotes)) throw new Error('--
 const backup = resolve(root, 'tmp-snapshot-previous')
 await mkdir(tempRoot, { recursive: true })
 const lock = resolve(root, 'tmp-snapshot-lock')
-await mkdir(lock).catch(error => {
-  if (error.code === 'EEXIST') throw new Error('Another refresh owns tmp-snapshot-lock. After confirming the previous process stopped, remove the empty lock directory and retry.')
-  throw error
-})
+await acquireSnapshotLock(lock)
 try {
   await recoverInstall(liveDir, backup)
   await cp(liveDir, OUT, { recursive: true, force: false })
@@ -526,7 +525,17 @@ async function refresh (existing, baseline) {
 
   // The published value is read from the artifact, not recomputed in the browser, so a
   // refresh that leaves it behind is an incomplete refresh. Regenerate it right here.
-  const built = buildArtifacts({ root, dataDir: OUT, declared, generatedAt: day })
+  let built = buildArtifacts({ root, dataDir: OUT, declared, generatedAt: day })
+  // The signal arm is computed from this staged batch, not from last release's
+  // intrinsic files. Both intrinsic files and signals enter the same manifest,
+  // publish digest and install journal below.
+  const comparator = buildCurrentV3Artifact({ root, dataDir: OUT, declared, generatedAt: day })
+  const previousSignals = await readOptionalJson(resolve(OUT, 'signals.json'))
+  const signalBatch = buildSignalArtifactForBatch({ root, v3: comparator.artifact, v4: built.artifact, previous: previousSignals })
+  await atomicWrite(resolve(OUT, ARTIFACT_PATH.replace(DATA_DIR + '/', '')), JSON.stringify(built.artifact, null, 2) + '\n')
+  await atomicWrite(resolve(OUT, CURRENT_V3_OUT.replace(DATA_DIR + '/', '')), comparator.text)
+  await atomicWrite(resolve(OUT, 'signals.json'), signalBatch.text)
+  built = buildArtifacts({ root, dataDir: OUT, declared, generatedAt: day, extraManifestFiles: SIGNAL_MANIFEST_EXTRAS })
   const byMarket = {}
   for (const symbol of declared) {
     const market = symbol.split(':')[0]
@@ -547,7 +556,6 @@ async function refresh (existing, baseline) {
     ...verification, blocked: assessment.blocked, partial: assessment.partial, mode, scope, rates,
     generatedAt: day, artifact: built.artifact, manifest: built.manifest, previous: committedPublish(root) ?? prior.publish,
   })
-  await atomicWrite(resolve(OUT, ARTIFACT_PATH.replace(DATA_DIR + '/', '')), JSON.stringify(built.artifact, null, 2) + '\n')
   await atomicWrite(resolve(OUT, 'manifest.json'), JSON.stringify(built.manifest, null, 2) + '\n')
   await atomicWrite(resolve(OUT, PUBLISH_PATH.replace('public/data/', '')), JSON.stringify(publish, null, 2) + '\n')
   await atomicWrite(resolve(tempRoot, 'report.json'), JSON.stringify({

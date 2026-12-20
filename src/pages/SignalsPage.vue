@@ -2,38 +2,51 @@
   <div class="signals">
     <section class="panel">
       <div class="panel__head">
-        <h1 class="panel__title">{{ t('signals_title') }}</h1>
-        <span v-if="artifact" class="faint">{{ t('signals_asof', { date: artifact.generatedAt, version: artifact.policy.version }) }}</span>
+        <h1 class="panel__title">{{ paused ? t('signals_title_paused') : t('signals_title') }}</h1>
+        <span v-if="artifact" class="faint">{{ paused
+          ? t('signals_asof_paused', { date: artifact.generatedAt, pausedAt: artifact.pausedAt, version: artifact.policy.version })
+          : t('signals_asof', { date: artifact.generatedAt, version: artifact.policy.version }) }}</span>
       </div>
       <div class="panel__body">
-        <p class="signals__lead">{{ t('signals_lead') }}</p>
-        <p class="signals__rule">{{ t('signals_rule') }}</p>
+        <p class="signals__lead">{{ paused ? t('signals_lead_paused') : t('signals_lead') }}</p>
+        <p class="signals__rule">{{ paused ? t('signals_rule_paused') : t('signals_rule') }}</p>
         <p v-if="error" class="signals__error" role="alert">
           {{ t('signals_load_failed') }}
           <a :href="dataUrl">{{ t('signals_download') }}</a>
         </p>
         <p v-else-if="!artifact" class="muted signals__loading" role="status">{{ t('signals_loading') }}</p>
         <template v-else>
-          <p class="signals__summary">{{ t('signals_summary', {
-            universe: artifact.summary.universe,
-            valued: artifact.summary.valued,
-            v3: artifact.summary.v3Positive,
-            legacy: artifact.summary.legacyV43Signals,
-            signals: artifact.summary.signals,
-            removed: artifact.summary.removedFromLegacyV43,
-          }) }}</p>
+          <p v-if="paused" class="signals__paused" role="status">{{ t('signals_paused_banner') }}</p>
+          <p class="signals__summary">{{ paused
+            ? t('signals_summary_paused', {
+              universe: artifact.summary.universe,
+              valued: artifact.summary.valued,
+              v3: artifact.summary.v3Positive,
+              legacy: artifact.summary.legacyV43Signals,
+              signals: artifact.summary.signals,
+              retained: artifact.summary.retainedSignals,
+            })
+            : t('signals_summary', {
+              universe: artifact.summary.universe,
+              valued: artifact.summary.valued,
+              v3: artifact.summary.v3Positive,
+              legacy: artifact.summary.legacyV43Signals,
+              signals: artifact.summary.signals,
+              removed: artifact.summary.removedFromLegacyV43,
+            }) }}</p>
           <p v-if="exclusions.length" class="signals__note signals__exclusions">{{ t('signals_exclusions', {
-            total: artifact.policy.exclusions.primaryTotal,
+            total: exclusionTotal,
             breakdown: exclusions.map((row) => row.label + ' ' + row.count).join(localeSeparator),
           }) }}</p>
-          <p class="signals__note">{{ t('signals_evidence_note') }}</p>
+          <p v-if="paused" class="signals__note signals__reference-note">{{ t('signals_reference_note') }}</p>
+          <p class="signals__note">{{ paused ? t('signals_evidence_note_paused') : t('signals_evidence_note') }}</p>
           <p class="signals__links">
-            <a :href="dataUrl">{{ t('signals_download') }}</a>
+            <a :href="dataUrl" :download="paused ? 'signals-paused.json' : 'signals.json'">{{ paused ? t('signals_download_paused') : t('signals_download') }}</a>
             · <a href="#/method">{{ t('signals_method_link') }}</a>
           </p>
           <div class="signals__scroll">
             <table class="signals__table">
-              <caption class="sr-only">{{ t('signals_table_caption') }}</caption>
+              <caption class="sr-only">{{ paused ? t('signals_table_caption_paused') : t('signals_table_caption') }}</caption>
               <thead>
                 <tr>
                   <th scope="col">{{ t('peer_company') }}</th>
@@ -44,7 +57,7 @@
                 </tr>
               </thead>
               <tbody>
-                <tr v-for="row in artifact.rows" :key="row.symbol">
+                <tr v-for="row in rows" :key="row.symbol">
                   <th scope="row">
                     <a :href="'#/stock/' + row.symbol + '/dcf'">{{ row.name }}</a>
                     <span class="faint">{{ row.symbol }}</span>
@@ -69,13 +82,17 @@
 <script setup>
 import { computed, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { getSignalArtifact, SIGNAL_DATA_URL } from '../api/signals'
+import { getSignalArtifact, SIGNAL_DATA_URL, signalArtifactUrl } from '../api/signals'
 import { money } from '../lib/format'
 
 const { t, locale } = useI18n()
 const artifact = ref(null)
 const error = ref(false)
-const dataUrl = SIGNAL_DATA_URL
+const dataUrl = computed(() => signalArtifactUrl.value || SIGNAL_DATA_URL)
+const paused = computed(() => artifact.value?.state === 'paused')
+const baseArtifact = computed(() => (paused.value ? artifact.value.lastQualified : artifact.value))
+const rows = computed(() => baseArtifact.value?.rows || [])
+const exclusionTotal = computed(() => baseArtifact.value?.policy?.exclusions?.primaryTotal)
 const margin = (value) => (value * 100).toFixed(1) + '%'
 const localeSeparator = computed(() => (String(locale.value).startsWith('zh') ? '、' : ', '))
 const exclusionLabels = {
@@ -87,7 +104,7 @@ const exclusionLabels = {
   V3_MARGIN_BELOW_THRESHOLD: 'signals_excl_V3_MARGIN_BELOW_THRESHOLD',
 }
 const exclusions = computed(() => {
-  const primary = artifact.value?.policy?.exclusions?.primary || {}
+  const primary = baseArtifact.value?.policy?.exclusions?.primary || {}
   return Object.entries(primary)
     .filter(([, count]) => count > 0)
     .map(([code, count]) => ({ code, count, label: t(exclusionLabels[code] || 'signals_excl_OTHER') }))
@@ -107,6 +124,7 @@ onMounted(async () => {
 .signals__note { color: var(--text-muted); font-size: 13px; line-height: 1.65; }
 .signals__links { font-size: 14px; }
 .signals__error { color: var(--danger, #b42318); }
+.signals__paused { padding: 10px 12px; border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: 6px; font-size: 14px; line-height: 1.6; }
 .signals__scroll { overflow-x: auto; }
 .signals__table { width: 100%; min-width: 680px; border-collapse: collapse; font-size: 13px; }
 .signals__table th, .signals__table td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: right; vertical-align: top; }
