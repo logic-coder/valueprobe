@@ -1,5 +1,4 @@
 import assert from 'node:assert/strict'
-import { createHash } from 'node:crypto'
 import { readFileSync, writeFileSync } from 'node:fs'
 import { evaluateStage3SubgroupGate } from './v4-stage3-subgroup.mjs'
 

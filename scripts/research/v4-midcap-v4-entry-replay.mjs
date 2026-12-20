@@ -18,7 +18,6 @@ const decisionAt = registration.data.universe.decisionAt
 assert.equal(quotes.data.decisionAt, decisionAt)
 assert.equal(existing.data.decisionAt, decisionAt)
 assert.equal(registration.data.status, 'registered-before-v4-scoring')
-const listingByCik = new Map(covers.data.securities.map((row) => [row.cik, row]))
 const quoteByCik = new Map(quotes.data.securities.map((row) => [row.cik, row]))
 const factsByCik = new Map(facts.data.issuers.map((row) => [row.cik, row]))
 const registeredByCik = new Map(existing.data.issuers.map((row) => [row.cik, row]))

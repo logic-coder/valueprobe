@@ -1,10 +1,7 @@
-import assert from 'node:assert/strict'
-import { createHash } from 'node:crypto'
 import { existsSync, readFileSync, writeFileSync, renameSync } from 'node:fs'
 import { gunzipSync, gzipSync } from 'node:zlib'
 
 const CUTOFF = '2016-01-25'
-const root = new URL('.', import.meta.url)
 const read = (p) => JSON.parse(readFileSync(new URL(p, import.meta.url), 'utf8'))
 const leads = read('./v4-evidence/midcap-400-2015-identity-leads.json')
 const ciks = [...new Set(leads.rows.map((row) => row.cik).filter(Boolean))].sort((a, b) => a - b)

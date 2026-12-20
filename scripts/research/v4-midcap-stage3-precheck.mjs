@@ -48,7 +48,6 @@ const read = (relativePath) => {
 }
 const finite = (value) => value !== null && value !== undefined && value !== '' && Number.isFinite(Number(value))
 const round4 = (value) => finite(value) ? Math.round(Number(value) * 10000) / 10000 : null
-const ratio = (numerator, denominator) => finite(numerator) && finite(denominator) && denominator !== 0 ? numerator / denominator : null
 const sectorFor = (sic) => sic === null ? 'Unclassified' : sic < 1000 ? 'Agriculture' : sic < 1500 ? 'Mining' : sic < 1800 ? 'Construction' : sic < 4000 ? 'Manufacturing' : sic < 4900 ? 'Utilities' : sic < 5200 ? 'Wholesale' : sic < 6000 ? 'Retail' : sic < 6800 ? 'Financials' : sic < 9000 ? 'Services' : 'Public administration'
 const tally = (rows) => Object.fromEntries(CLASSIFICATIONS.map((key) => [key, rows.filter((row) => row.classification === key).length]))
 const summarizeSignals = (rows) => {

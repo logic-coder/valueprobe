@@ -22,4 +22,4 @@ const out={schemaVersion:1,role:'post-entry-companyfacts-for-2014-spy-outcomes',
 const finalPath='scripts/research/v4-evidence/spy-500-outcomefacts-2014.json.gz'
 fs.writeFileSync(finalPath+'.tmp',gzipSync(JSON.stringify(out))); fs.renameSync(finalPath+'.tmp',finalPath)
 console.log('DONE',out.issuers.length,'of',ciks.length,'errors',out.errors.length,'sha',createHash('sha256').update(fs.readFileSync(finalPath)).digest('hex'),'bytes',fs.statSync(finalPath).size)
-try{fs.unlinkSync(ck)}catch{}
+try{fs.unlinkSync(ck)}catch{/* best-effort cleanup */}

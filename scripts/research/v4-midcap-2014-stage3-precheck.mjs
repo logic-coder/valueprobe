@@ -4,7 +4,7 @@ const e=JSON.parse(fs.readFileSync('scripts/research/v4-evidence/midcap-400-v4-e
 const o=JSON.parse(fs.readFileSync('scripts/research/v4-evidence/midcap-400-v4-outcome-preview-2014-partial.json','utf8'))
 const sm=JSON.parse(fs.readFileSync('scripts/research/v4-evidence/midcap-400-sector-map-2013.json','utf8'))
 const cls=new Map(o.rows.map(r=>[r.ticker,r.classification])); const sm2=JSON.parse(fs.readFileSync('scripts/research/v4-evidence/midcap-400-sector-map-2014-extension.json','utf8')); const sector=new Map([...(sm.entries||[]),...(sm2.entries||[])].map(x=>[x.ticker,x.secDivision]));
-const est=e.rows.filter(r=>r.v3?.status==='ok'); const v3=r=>r.v3.value>r.price; const an=r=>{const v=r.v4?.pointEstimateAllowed===true?r.v4?.value:r.v3?.value; return Number.isFinite(v)&&v>0&&r.price>0&&(v-r.price)/v>=0.05};
+const v3=r=>r.v3.value>r.price; const an=r=>{const v=r.v4?.pointEstimateAllowed===true?r.v4?.value:r.v3?.value; return Number.isFinite(v)&&v>0&&r.price>0&&(v-r.price)/v>=0.05};
 const tick=e.rows.filter(r=>r.v3?.status==='ok'); const rows=tick.map(r=>({t:r.ticker,s:sector.get(r.ticker)||'unmapped',b:v3(r),c:an(r),cl:cls.get(r.ticker)||'insufficient-evidence'}));
 const secs=[...new Set(rows.map(r=>r.s))].sort();
 const sub=secs.map(s=>{const c=rows.filter(r=>r.s===s&&r.c&&r.cl!=='insufficient-evidence'); const b=rows.filter(r=>r.s===s&&r.b&&r.cl!=='insufficient-evidence'); const cr=c.length?c.filter(r=>r.cl==='overturned').length/c.length:null; const br=b.length?b.filter(r=>r.cl==='overturned').length/b.length:null; return {industry:s,candidateResolvedSignals:c.length,primaryRateRegression:cr!==null&&br!==null?Math.round((cr-br)*10000)/10000:null}})

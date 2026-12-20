@@ -19,5 +19,5 @@ for(const cik of ciks){
 }
 const out={schemaVersion:1,role:'post-entry-companyfacts-for-2015-mdy-outcomes',decisionAt:'2016-01-25',filingStart:CUTOFF,filingEnd:'2026-12-31',issuers:Object.values(state.issuers).sort((a,b)=>a.cik-b.cik),errors:state.errors}
 fs.writeFileSync('scripts/research/v4-evidence/midcap-400-outcomefacts-2015.json.gz',gzipSync(JSON.stringify(out)))
-for(const f of [ck]) try{fs.unlinkSync(f)}catch{}
+for(const f of [ck]) try{fs.unlinkSync(f)}catch{/* best-effort cleanup */}
 console.log('DONE',out.issuers.length,'of',ciks.length,'errors',out.errors.length)
