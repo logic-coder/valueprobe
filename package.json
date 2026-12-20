@@ -79,7 +79,9 @@
     "test:e2e:upload": "node scripts/test-upload.mjs",
     "rehearse:pages": "node scripts/rehearse-pages.mjs",
     "audit:contrast": "node scripts/contrast-audit.mjs",
-    "audit:policy:diff": "node scripts/audit-policy-diff.mjs"
+    "audit:policy:diff": "node scripts/audit-policy-diff.mjs",
+    "research:v4:identity-audit": "node scripts/research/v4-identity-audit-2013q1.mjs",
+    "research:v4:identity-audit:check": "node scripts/research/v4-identity-audit-2013q1.mjs --check"
   },
   "dependencies": {
     "@fontsource/source-sans-3": "^5.3.1",
