@@ -81,7 +81,9 @@
     "audit:contrast": "node scripts/contrast-audit.mjs",
     "audit:policy:diff": "node scripts/audit-policy-diff.mjs",
     "research:v4:identity-audit": "node scripts/research/v4-identity-audit-2013q1.mjs",
-    "research:v4:identity-audit:check": "node scripts/research/v4-identity-audit-2013q1.mjs --check"
+    "research:v4:identity-audit:check": "node scripts/research/v4-identity-audit-2013q1.mjs --check",
+    "research:v4:identity-rescore": "node scripts/research/v4-identity-rescore-summary.mjs",
+    "research:v4:identity-rescore:check": "node scripts/research/v4-identity-rescore-summary.mjs --check"
   },
   "dependencies": {
     "@fontsource/source-sans-3": "^5.3.1",

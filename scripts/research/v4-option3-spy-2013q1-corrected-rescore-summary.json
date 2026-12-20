@@ -1,0 +1,553 @@
+{
+  "schemaVersion": 1,
+  "role": "v4-option3-spy-2013q1-corrected-identity-rescore-summary",
+  "status": "provisional-corrected-rescore-using-verified-wiki-same-date-close",
+  "auditedAt": "2026-12-20",
+  "decisionAt": "2013-05-31",
+  "settlementSession": "2013-06-03",
+  "originalArtifacts": {
+    "audit": {
+      "file": "scripts/research/v4-evidence/spy-500-2013q1-identity-audit-2026-12-20.json",
+      "sha256": "4f79fab203f7c0a6938172c5a089399685681066a29568a4032e4593fd176397"
+    },
+    "wiki": {
+      "file": "scripts/research/v4-evidence/spy-500-2013q1-wiki-close-evidence.json",
+      "sha256": "e0000bb1b2f254d04cdca2fcc4cbd8720ca9d16aab41dd5d65d550074c1b0239"
+    },
+    "correctedQuotes": {
+      "file": "scripts/research/v4-evidence/spy-500-2013q1-corrected-quote-evidence.json",
+      "sha256": "2e83ac2eb0edebe8e615852069c89e69011737f9eee0f3c6bab686724e9b38a0"
+    },
+    "correctedEntry": {
+      "file": "scripts/research/v4-evidence/spy-500-v4-entry-replay-2013q1-corrected.json",
+      "sha256": "236a20a9ee03e2979b50ed9dcf659e3c5ad1c118d4f380e02ea73326b01f1d96"
+    },
+    "correctedOutcome": {
+      "file": "scripts/research/v4-evidence/spy-500-v4-outcome-preview-2013q1-corrected.json",
+      "sha256": "511be5073560b171df5ba0eabe4c4e7b9bbcd7916458ae3c6846c98ee9a97f42"
+    },
+    "correctedScore": {
+      "file": "scripts/research/v4-option3-spy-2013q1-corrected-score.json",
+      "sha256": "a37bb770839bc93064a4a43e6f518cf7cae25bc34dc4db15fdbe8b3546e0dc00"
+    },
+    "originalScore": {
+      "file": "scripts/research/v4-option3-spy-2013q1-score.json",
+      "sha256": "cc0ba53c9684fa51132ce740545e3cf72bb4cd2fa286af3228d6c0119a3f1d62"
+    },
+    "originalEntry": {
+      "file": "scripts/research/v4-evidence/spy-500-v4-entry-replay-2013q1.json",
+      "sha256": "ed7fd4f15000f31368802693bbf04bb9971f2d6b35c43d05cebaf929998dda7b"
+    },
+    "originalOutcome": {
+      "file": "scripts/research/v4-evidence/spy-500-v4-outcome-preview-2013q1.json",
+      "sha256": "05d84efec79341f17608b40b27120c7197583927f3ece2ec4d24ebd372fc6af2"
+    },
+    "corrections": {
+      "file": "scripts/research/v4-identity-corrections-2013q1.json",
+      "sha256": "fa0231c1208d46d46587846631014dc149f72f111ea8eb00bc872ae895efdd1a"
+    }
+  },
+  "priceSource": {
+    "kind": "verified-unadjusted-wiki-same-session-close",
+    "archiveMirror": "https://www.kaggle.com/datasets/marketneutral/quandl-wiki-prices-us-equites",
+    "archiveObjectMd5": "351e06d74790417d90fadbe8ed2b642d",
+    "archiveObjectSha256": "adfd226694c6f3ec2c56b585d973764180a39a3ec516601721e90096dc1de94f",
+    "archiveEnd": "2018-03-27",
+    "archiveFileNotCommitted": "tmp-sec-fsds/quandl-wiki-prices.zip (463,184,323 bytes; hash verified; mirror is the public Kaggle WIKI object used elsewhere in this repository)",
+    "session": "2013-05-31",
+    "settlementArchiveStillPending": "cnsfails201306a.zip is absent locally and re-download returned HTTP 403; preregistered hash is bced5f9c79d0a473d87e6c8962b16f5220b09012b2d466fdfcd7fcf38f0897c8.",
+    "crossCheck": {
+      "verifiedCommonRows": 144,
+      "matchesWithinHalfCent": 133,
+      "differing": 9,
+      "missingTickers": [
+        "AA",
+        "NWSA"
+      ],
+      "note": "Same-date WIKI close is a verified alternative source, not the missing settlement previous close. 9 of 144 verified rows differ by USD 0.01-0.17; re-run when the settlement archive is recovered."
+    }
+  },
+  "corrections": [
+    {
+      "settlementTicker": "CCZ",
+      "settlementCusip": "200300507",
+      "correctTicker": "CMCSA",
+      "correctCik": 1166691,
+      "correctCusip": "20030N101",
+      "originalPriceUSD": 45.5,
+      "correctedPriceUSD": 40.165,
+      "priceSource": {
+        "settlementTicker": "CCZ",
+        "settlementCusip": "200300507",
+        "correctSecurity": {
+          "cik": 1166691,
+          "ticker": "CMCSA",
+          "cusip": "20030N101",
+          "description": "COMCAST CORP CL A (NEW)",
+          "archivedRow": {
+            "file": "scripts/research/v4-evidence/spy-500-2013-quote-evidence.json",
+            "settlementDate": "20131203",
+            "decisionAt": "2013-12-02",
+            "previousCloseUSD": 49.12
+          }
+        },
+        "wikiClose": 40.165,
+        "splitRatio": 1
+      },
+      "before": {
+        "cik": 1166691,
+        "price": 45.5,
+        "v3Value": 69.36,
+        "v4Value": 65.36,
+        "v4PointEstimateAllowed": true,
+        "v43Signal": true
+      },
+      "after": {
+        "cik": 1166691,
+        "price": 40.165,
+        "v3Value": 69.36,
+        "v4Value": 65.36,
+        "v4PointEstimateAllowed": true,
+        "v43Signal": true
+      },
+      "outcomeBefore": "continuation-dependent",
+      "outcomeAfter": "continuation-dependent"
+    },
+    {
+      "settlementTicker": "BNY",
+      "settlementCusip": "09248L106",
+      "correctTicker": "BK",
+      "correctCik": 1390777,
+      "correctCusip": null,
+      "originalPriceUSD": 14.41,
+      "correctedPriceUSD": 30.06,
+      "priceSource": {
+        "settlementTicker": "BNY",
+        "settlementCusip": "09248L106",
+        "correctSecurity": {
+          "cik": 1390777,
+          "ticker": "BK",
+          "cusip": null,
+          "description": null,
+          "basis": "Issuer 1390777 uses ticker BK in the frozen release-sample score; the 2026 ticker snapshot reassigned BNY to BNY Mellon, while the 2013 settlement row BNY/09248L106 is BlackRock New York Municipal Income Trust. Ordinary CUSIP not present in the local archive."
+        },
+        "wikiClose": 30.06,
+        "splitRatio": 1
+      },
+      "before": {
+        "cik": 1390777,
+        "price": 14.41,
+        "v3Value": 13.42,
+        "v4Value": 13.64,
+        "v4PointEstimateAllowed": false,
+        "v43Signal": false
+      },
+      "after": {
+        "cik": 1390777,
+        "price": 30.06,
+        "v3Value": 13.42,
+        "v4Value": 13.64,
+        "v4PointEstimateAllowed": false,
+        "v43Signal": false
+      },
+      "outcomeBefore": "supported",
+      "outcomeAfter": "continuation-dependent"
+    },
+    {
+      "settlementTicker": "PFH",
+      "settlementCusip": "126797208",
+      "correctTicker": "PRU",
+      "correctCik": 1137774,
+      "correctCusip": null,
+      "originalPriceUSD": 21.82,
+      "correctedPriceUSD": 68.97,
+      "priceSource": {
+        "settlementTicker": "PFH",
+        "settlementCusip": "126797208",
+        "correctSecurity": {
+          "cik": 1137774,
+          "ticker": "PRU",
+          "cusip": null,
+          "description": null,
+          "basis": "Current SEC ticker table lists CIK 1137774 ordinary common under PRU; PFH/126797208 is Corp Asset CABCO 7.62% 3/01/97. Ordinary CUSIP and 2013-06-03 quote are not present in the local archive."
+        },
+        "wikiClose": 68.97,
+        "splitRatio": 1
+      },
+      "before": {
+        "cik": 1137774,
+        "price": 21.82,
+        "v3Value": 56.21,
+        "v4Value": 56.21,
+        "v4PointEstimateAllowed": false,
+        "v43Signal": false
+      },
+      "after": {
+        "cik": 1137774,
+        "price": 68.97,
+        "v3Value": 56.21,
+        "v4Value": 56.21,
+        "v4PointEstimateAllowed": true,
+        "v43Signal": false
+      },
+      "outcomeBefore": "insufficient-evidence",
+      "outcomeAfter": "insufficient-evidence"
+    },
+    {
+      "settlementTicker": "SLMBP",
+      "settlementCusip": "78442P502",
+      "correctTicker": "SLM",
+      "correctCik": 1032033,
+      "correctCusip": "78442P106",
+      "originalPriceUSD": 69.4,
+      "correctedPriceUSD": 23.74,
+      "priceSource": {
+        "settlementTicker": "SLMBP",
+        "settlementCusip": "78442P502",
+        "correctSecurity": {
+          "cik": 1032033,
+          "ticker": "SLM",
+          "cusip": "78442P106",
+          "description": "SLM CORPORATION VOTING COM",
+          "archivedRow": {
+            "file": "scripts/research/v4-evidence/spy-500-2013-quote-evidence.json",
+            "settlementDate": "20131203",
+            "decisionAt": "2013-12-02",
+            "previousCloseUSD": 26.46
+          }
+        },
+        "wikiClose": 23.74,
+        "splitRatio": 1
+      },
+      "before": {
+        "cik": 1032033,
+        "price": 69.4,
+        "v3Value": 10.24,
+        "v4Value": 10.38,
+        "v4PointEstimateAllowed": false,
+        "v43Signal": false
+      },
+      "after": {
+        "cik": 1032033,
+        "price": 23.74,
+        "v3Value": 10.24,
+        "v4Value": 10.38,
+        "v4PointEstimateAllowed": false,
+        "v43Signal": false
+      },
+      "outcomeBefore": "insufficient-evidence",
+      "outcomeAfter": "insufficient-evidence"
+    },
+    {
+      "settlementTicker": "BKR",
+      "settlementCusip": "057149106",
+      "correctTicker": "BHI",
+      "correctCik": 808362,
+      "correctCusip": "057224107",
+      "originalPriceUSD": 26.3,
+      "correctedPriceUSD": 45.48,
+      "priceSource": {
+        "settlementTicker": "BKR",
+        "settlementCusip": "057149106",
+        "correctSecurity": {
+          "cik": 808362,
+          "ticker": "BHI",
+          "cusip": "057224107",
+          "description": "Common Stock, $1.00 Par Value",
+          "basis": "The 2015 settlement identity audit records Baker Hughes CIK 808362 ticker BHI CUSIP 057224107; 2013 BKR/057149106 was Michael Baker Corp, and the 2026 BKR ticker belongs to the 2017 Baker Hughes Co successor CIK 1701605.",
+          "archivedRow": {
+            "file": "scripts/research/v4-evidence/select-sector-settlement-identity-audit-2015.json",
+            "cik": 808362,
+            "ticker": "BHI",
+            "cusip": "057224107",
+            "settlementEntryRows": []
+          }
+        },
+        "wikiClose": 45.48,
+        "splitRatio": 1
+      },
+      "before": {
+        "cik": 1701605,
+        "price": 26.3,
+        "v3Value": null,
+        "v4Value": null,
+        "v4PointEstimateAllowed": false,
+        "v43Signal": false
+      },
+      "after": {
+        "cik": 808362,
+        "price": 45.48,
+        "v3Value": 43.88,
+        "v4Value": 29.95,
+        "v4PointEstimateAllowed": false,
+        "v43Signal": false
+      },
+      "outcomeBefore": null,
+      "outcomeAfter": "insufficient-evidence"
+    }
+  ],
+  "correctedScore": {
+    "decision": "shadow",
+    "decisionBasis": {
+      "primaryPass": true,
+      "safetyPass": true,
+      "safetyPassRaw": true
+    },
+    "failedGates": [],
+    "primary": {
+      "estimate": 0.08550724637681162,
+      "lower95": 0.0059970014992503096,
+      "upper95": 0.17210144927536236,
+      "clusters": 46,
+      "passes": true
+    },
+    "secondary": {
+      "signals": 42,
+      "resolved": 40,
+      "rate": 0.675
+    },
+    "sample": {
+      "entryRoster": 500,
+      "quoteMatched": 149,
+      "v3Estimates": 125,
+      "v3PositiveSignals": 48,
+      "v3Classification": {
+        "overturned": 30,
+        "continuation-dependent": 14,
+        "insufficient-evidence": 2,
+        "supported": 2
+      },
+      "v3Resolved": 46,
+      "v3PrimaryRate": 0.6521739130434783,
+      "v43Signals": 31,
+      "v43Classification": {
+        "overturned": 17,
+        "continuation-dependent": 11,
+        "supported": 2,
+        "insufficient-evidence": 1
+      },
+      "v43Resolved": 30,
+      "v43UnresolvedShare": 0.03225806451612903,
+      "v43PrimaryRate": 0.5666666666666667,
+      "unionSignalRows": 48,
+      "unionResolvedClusters": 46,
+      "overlapSignals": 31
+    },
+    "gates": {
+      "minimumResolvedSignals": {
+        "observed": 30,
+        "threshold": 7,
+        "passes": true
+      },
+      "maximumUnresolvedShare": {
+        "observed": 0.03225806451612903,
+        "threshold": 0.25,
+        "passes": true
+      },
+      "economicMargin": {
+        "observed": 0.08550724637681162,
+        "threshold": 0.02,
+        "passes": true
+      },
+      "maximumRefusalRate": {
+        "observed": 0.1610738255033557,
+        "threshold": 0.25,
+        "passes": true
+      },
+      "maximumMissedOpportunityRegression": {
+        "observed": 0,
+        "threshold": 0.05,
+        "passes": true
+      },
+      "maximumSubgroupOverturnRegression": {
+        "observed": -0.0615,
+        "threshold": 0.05,
+        "passes": true
+      },
+      "minimumSectorSignals": {
+        "observed": 17,
+        "threshold": 5,
+        "passes": true
+      },
+      "minimumPaired": {
+        "observed": 46,
+        "threshold": 20,
+        "passes": true
+      },
+      "comparisonCoverageSizing": {
+        "observed": 0,
+        "threshold": null,
+        "passes": true
+      }
+    },
+    "missedOpportunity": {
+      "supported": 4,
+      "candidateMissed": [
+        "EOG",
+        "TRIP"
+      ],
+      "baselineMissed": [
+        "EOG",
+        "TRIP"
+      ],
+      "candidateMissedRate": 0.5,
+      "baselineMissedRate": 0.5
+    }
+  },
+  "originalScore": {
+    "decision": "shadow",
+    "decisionBasis": {
+      "primaryPass": true,
+      "safetyPass": true,
+      "safetyPassRaw": true
+    },
+    "failedGates": [],
+    "primary": {
+      "estimate": 0.08550724637681162,
+      "lower95": 0.0059970014992503096,
+      "upper95": 0.17210144927536236,
+      "clusters": 46,
+      "passes": true
+    },
+    "secondary": {
+      "signals": 43,
+      "resolved": 40,
+      "rate": 0.675
+    },
+    "sample": {
+      "entryRoster": 500,
+      "quoteMatched": 149,
+      "v3Estimates": 124,
+      "v3PositiveSignals": 49,
+      "v3Classification": {
+        "overturned": 30,
+        "continuation-dependent": 14,
+        "insufficient-evidence": 3,
+        "supported": 2
+      },
+      "v3Resolved": 46,
+      "v3PrimaryRate": 0.6521739130434783,
+      "v43Signals": 32,
+      "v43Classification": {
+        "overturned": 17,
+        "continuation-dependent": 11,
+        "supported": 2,
+        "insufficient-evidence": 2
+      },
+      "v43Resolved": 30,
+      "v43UnresolvedShare": 0.0625,
+      "v43PrimaryRate": 0.5666666666666667,
+      "unionSignalRows": 49,
+      "unionResolvedClusters": 46,
+      "overlapSignals": 32
+    },
+    "gates": {
+      "minimumResolvedSignals": {
+        "observed": 30,
+        "threshold": 7,
+        "passes": true
+      },
+      "maximumUnresolvedShare": {
+        "observed": 0.0625,
+        "threshold": 0.25,
+        "passes": true
+      },
+      "economicMargin": {
+        "observed": 0.08550724637681162,
+        "threshold": 0.02,
+        "passes": true
+      },
+      "maximumRefusalRate": {
+        "observed": 0.16778523489932887,
+        "threshold": 0.25,
+        "passes": true
+      },
+      "maximumMissedOpportunityRegression": {
+        "observed": 0,
+        "threshold": 0.05,
+        "passes": true
+      },
+      "maximumSubgroupOverturnRegression": {
+        "observed": -0.0615,
+        "threshold": 0.05,
+        "passes": true
+      },
+      "minimumSectorSignals": {
+        "observed": 17,
+        "threshold": 5,
+        "passes": true
+      },
+      "minimumPaired": {
+        "observed": 46,
+        "threshold": 20,
+        "passes": true
+      },
+      "comparisonCoverageSizing": {
+        "observed": 0,
+        "threshold": null,
+        "passes": true
+      }
+    },
+    "missedOpportunity": {
+      "supported": 5,
+      "candidateMissed": [
+        "EOG",
+        "BNY",
+        "TRIP"
+      ],
+      "baselineMissed": [
+        "EOG",
+        "BNY",
+        "TRIP"
+      ],
+      "candidateMissedRate": 0.6,
+      "baselineMissedRate": 0.6
+    }
+  },
+  "changed": {
+    "primaryEstimateSame": true,
+    "v3Estimates": [
+      124,
+      125
+    ],
+    "v3PositiveSignals": [
+      49,
+      48
+    ],
+    "v43Signals": [
+      32,
+      31
+    ],
+    "v43UnresolvedShare": [
+      0.0625,
+      0.03225806451612903
+    ],
+    "supportedOpportunities": [
+      5,
+      4
+    ],
+    "missedOpportunityRate": [
+      0.6,
+      0.5
+    ],
+    "refusalRate": [
+      0.16778523489932887,
+      0.1610738255033557
+    ],
+    "failedGates": [
+      [],
+      []
+    ]
+  },
+  "conclusion": {
+    "correctedVerdict": "shadow",
+    "primaryStillPasses": true,
+    "summary": "With the five wrong settlement rows replaced by the correct ordinary security and verified 2013-05-31 WIKI unadjusted closes, the primary estimate and lower bound are unchanged (8.5507pp / +0.5997pp; 46 resolved / 30 candidate), the decision remains shadow and all nine gates pass. Supported opportunities fall from 5 to 4 because BNY (fund) becomes BK (BNY Mellon common, continuation-dependent at 30.06); missed-opportunity rate falls from 0.60 to 0.50. v3 estimates rise 124 to 125 (BHI enters), v4.3 signals fall 32 to 31, refusal falls 16.78% to 16.11%, unresolved share falls 6.25% to 3.23%.",
+    "caveats": [
+      "Provisional: corrected row prices come from the verified WIKI same-session archive, not the missing 2013-06-03 settlement extract (cnsfails201306a.zip, HTTP 403); 9 of the 144 unchanged rows differ between the two sources by up to USD 0.17.",
+      "The earlier CCZ-removal sensitivity (lower95 = 0) was a removal diagnostic; after restoring the correct CMCSA row, the primary lower bound returns to +0.5997pp.",
+      "BHI (CIK 808362) enters estimates but has no local 10-year outcome facts; its outcome stays insufficient-evidence and it is not a signal.",
+      "Original protocol, score, decision and evidence files are unchanged; this summary is an appended, versioned re-score."
+    ]
+  }
+}

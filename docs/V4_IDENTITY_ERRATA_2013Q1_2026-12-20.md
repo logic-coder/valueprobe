@@ -5,7 +5,7 @@
 ## 结论
 
 - 2013-03-31 SPY 持仓的 149 条交收匹配报价中，**144 条是普通股、5 条是错误证券**：CCZ（Comcast 可交换次级债）、BNY（BlackRock 纽约市政基金）、PFH（CABCO 证券）、SLMBP（SLM B 系列优先股）、BKR（Michael Baker，而非 Baker Hughes）。
-- 5 条错误记录已逐条登记正确普通股候选与证据；**但 2013-06-03 交收原始 ZIP 不在本机，重新下载返回 HTTP 403，正确普通股在同日的报价尚未恢复**。因此本批只给“移除错误行”的敏感性和待补项，不把旧评分改成“已修正通过/失败”，也不把另一年份或另一证券的价格当同日价。
+- 5 条错误记录已逐条登记正确普通股候选与证据；2013-06-03 交收原始 ZIP 不在本机且重下返回 HTTP 403。随后从仓库既有、哈希核验的未复权 WIKI 日线归档恢复了 2013-05-31 同日收盘价，并完成**暂定修正重算**（见文末“同日价格替代与暂定修正重算”）；settlement 原件对照仍待补。原协议、原评分、原决定保留不动。
 - 500 条持仓逐行有去向：144 条已核验普通股、5 条错误证券（待正确报价）、106 条有发行人线索但交收摘录无报价、245 条发行人身份未定；合计 500。149 条报价行 = 144 + 5。
 - 相同生成模式已扫描 10 个冻结的交收型 SPY/MidCap 组；2026 年 ticker 表与历史交收描述冲突的模式在 2012Q3、2014、2015、2016Q1 及 MidCap 组也出现，详见审计 JSON 的 `cohortScan`。
 
@@ -61,3 +61,32 @@
 2. 为 BK、PRU 补齐普通股 CUSIP/封面证据；确认五条更正的正确 ticker/CUSIP。
 3. 将五条错误行替换为正确普通股，两臂用同一行；按原协议重放入场与结果，输出修正版统计并保留原版对照。
 4. 对 2012Q3、2013、2014、2015、2016Q1 与 MidCap 组逐条处理待核验行；之后才更新相应年度/组的有效性表述。
+
+
+## 更新：同日 WIKI 收盘价替代与暂定修正重算（2026-12-20）
+
+`cnsfails201306a.zip` 仍缺且 SEC 返回 403。检查本机既有缓存发现 `tmp-sec-fsds/quandl-wiki-prices.zip`（463,184,323 字节，MD5 `351e06d74790417d90fadbe8ed2b642d`，SHA-256 `adfd226694c6f3ec2c56b585d973764180a39a3ec516601721e90096dc1de94f`，未复权 WIKI_PRICES.csv，覆盖到 2018-03-27；镜像与哈希与其他研究脚本一致）。用同一归档提取 2013-05-31 收盘价：
+
+| 更正 | 正确普通股 | WIKI 2013-05-31 close | split_ratio | 修正后入场估值/分类 |
+| --- | --- | ---: | ---: | --- |
+| CCZ→CMCSA | CMCSA 20030N101 | 40.165 | 1.0 | v3 69.36 / v4 65.36；v4.3 signal；continuation-dependent |
+| BNY→BK | BK（CUSIP 待归档封面确认） | 30.06 | 1.0 | v3 13.42 / v4 13.64（scenario）；无信号；continuation-dependent |
+| PFH→PRU | PRU（CUSIP 待归档封面确认） | 68.97 | 1.0 | v3 56.21 / v4 56.21；v4 点估计允许但无信号；insufficient-evidence |
+| SLMBP→SLM | SLM 78442P106 | 23.74 | 1.0 | v3 10.24 / v4 10.38；无信号；insufficient-evidence |
+| BKR→BHI | BHI 057224107（CIK 808362） | 45.48 | 1.0 | v3 43.88 / v4 29.95；无信号；insufficient-evidence（本地无 808362 十年结果事实） |
+
+- 同日交叉核对：144 条已核验普通股中 133 条与交收 previousClose 相差 ≤0.005 美元；9 条相差 0.01–0.17 美元（AMZN、AAPL、CHRW、CSCO、MSFT、ORCL、PRGO、SBUX、TXN）；AA、NWSA 在 WIKI 中缺该日 bar。五条错配旧 ticker（CCZ/BNY/PFH/SLMBP/BKR）均无 bar，与它们是另一证券一致。
+- 使用限制：WIKI 收盘价是**同日、正确普通股、未复权**的替代来源，不是缺失的 2013-06-03 交收原件；9 条原行两种来源已有小差，故修正结果标 `provisional-corrected-rescore-using-verified-wiki-same-date-close`。恢复 settlement 归档后应按原件复核五条价格与九条差异。
+- 修正重放（`scripts/research/v4-spy-2013q1-corrected-replay.mjs`、`v4-spy-2013q1-corrected-outcome-preview.mjs`、`v4-option3-spy-2013q1-corrected-score.mjs`）只替换五条错误行；结果：
+  - 主检验不变：46 个可判定、30 条 v4.3 信号，基线推翻率 30/46、候选 17/30，差 **+8.5507pp**，单侧 95% 下界 **+0.5997pp**；`decision=shadow`、`failedGates=[]`（九项安全门全过）。
+  - BNY→BK 使 supported 机会 **5→4**、遗漏率 **0.60→0.50**；BK 在 30.06 美元为 continuation-dependent（BNY 基金在 14.41 美元原为 supported）。
+  - 覆盖/分母：v3 估计 124→125（BHI 进入），v3 正信号 49→48，v4.3 信号 32→31（PFH 错价行移除；CMCSA 替代 CCZ），未解决比例 6.25%→3.23%，拒答率 16.78%→16.11%；子群新增 unmapped 空组，powered leave-one 8→9。
+  - 早先“仅移除 CCZ 下界落 0”是移除诊断；恢复正确 CMCSA 行（40.165 美元）后主检验下界仍在 +0.5997pp，不能据此说修正后失败。BHI 仍因缺本地十年结果事实而不进入判定；补其 outcome facts 后才算完整修正。
+- 工件：`scripts/research/v4-evidence/spy-500-2013q1-wiki-close-evidence.json`、`spy-500-2013q1-corrected-quote-evidence.json`、`spy-500-v4-entry-replay-2013q1-corrected.json`、`spy-500-v4-outcome-preview-2013q1-corrected.json`、`spy-500-baker-hughes-808362-companyfacts-asof-2013q1.json.gz`、`scripts/research/v4-option3-spy-2013q1-corrected-score.json`、`v4-option3-spy-2013q1-corrected-rescore-summary.json`（`node scripts/research/v4-identity-rescore-summary.mjs --check` 可复算）。原审计 JSON、原评分/决定/协议哈希未改。
+
+### 下一步更新
+
+1. 取回 `cnsfails201306a.zip` 或等价 2013-06-03 归档，核对预注册 SHA-256；用 settlement previousClose 复核五条修正价与九条小差。
+2. 为 BK、PRU 补齐普通股 CUSIP/封面；确认 CMCSA/BK/PRU/SLM/BHI 五条的普通股权利。
+3. 若需要完整 125 行覆盖，为 CIK 808362 补 2013–2023 结果事实，重算 BHI outcome；然后按原协议重放并独立复算。
+4. 对 2012Q3、2013、2014、2015、2016Q1 与 MidCap 组逐条处理 needs-review / wrong-security 行，再更新各组的有效性表述。
