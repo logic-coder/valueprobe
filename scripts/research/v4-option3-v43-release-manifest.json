@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "role": "anchoredCoverageV4.3-release-manifest",
+  "at": "2026-12-20T03:05:35.995Z",
+  "candidateId": "anchoredCoverageV4.3-bothMargin10",
+  "decision": "go",
+  "productionCutoverExecuted": false,
+  "status": "ready-for-operator-cutover",
+  "artifacts": {
+    "scripts/research/v4-option3-v43-bothmargin10-candidate.json": "548c6af8b5f8990ca6161da379ba15beff59a8ecd2c83e1b6fb3a8cafcb921c4",
+    "scripts/research/v4-option3-v43-full-deployment-decision.json": "886ecae9a5344a59ad9045b78b06cd36bbb82f9f8acdb75a63530b4d86b1c8c4",
+    "scripts/research/v4-option3-v43-independent-review-2013q1.json": "eb08ce99a532bfec0df00fe5588274d406ae87ceef08f33e6d1df8f48bc15092",
+    "scripts/research/v4-option3-v43-shadow-validation-report.json": "1ec29c443d8f296934d9b9ba4a873dfc58d92cbff9cde20c6afaf9e658ae9790",
+    "scripts/research/v4-option3-spy-2013q1-decision.json": "897cbf25232cfce4aaa8a537c2c80e4e0b415da636e4c5847881fabe4ec933dd",
+    "scripts/research/v4-option3-spy-2013q1-score.json": "cc0ba53c9684fa51132ce740545e3cf72bb4cd2fa286af3228d6c0119a3f1d62",
+    "scripts/research/v4-option3-spy-2013q1-preregistration.json": "f7261457a2375c6b250ac87b289e03afee6f47dffcc5359351b28cf1d2cbc3cd",
+    "scripts/research/v4-option3-v43-evidence-synthesis.json": "a45db24cce5792906b1d58fe5c30f2fe8ec395235a5602080c8066e8daa7f5e7",
+    "scripts/research/v4-option3-v43-shadow-decision.json": "776f364cea9736a04ede7ef1431fa78d4388a2c9fae8f62b33ab66aa42d0830b",
+    "scripts/research/v4-option3-v43-shadow-snapshot-2026-12-13.json": "0d4a5f55572cd29930d58e9c11dfeaf3251a935886d9e0eb9c69c61e95c89cc5",
+    "docs/GO_OPTION3_SPY_2013Q1_DECISION_2026-12-18.md": "6a0952aa679a20dcf5efce89d8098eebd0296d4909866ff04600effa457e3897",
+    "docs/GO_OPTION3_V43_DEPLOYMENT_DECISION_2026-12-18.md": "38d404512b3e365126bd1d2ce2bee38c6cf5c8ce4b15740da469ebe19995ca54"
+  },
+  "checks": {
+    "independentApproval": true,
+    "gateDecision": "shadow",
+    "gatePass": true,
+    "allSafetyGatesPass": true,
+    "shadowValidationStatus": "shadow-output-validation-pass"
+  },
+  "checksPassed": true,
+  "nextAction": [
+    "Operator: merge/cut over according to the release procedure and record the deployment commit.",
+    "Record post-deploy smoke result and rollback confirmation.",
+    "Keep V3 as immediate rollback target."
+  ]
+}

@@ -1,0 +1,23 @@
+# Option 3 V4.3 — post-GO release manifest and operator checklist (2026-12-20)
+
+The research goal was marked complete on 2026-12-18. This continuation seals the approved artifact set so the remaining operator cutover is a mechanical, auditable step.
+
+**Status: GO decision sealed; production cutover has NOT been executed by this research workspace.** The code branch contains research artifacts only, not a production-policy change; the online V3 signal policy is still live until the operator executes the cutover.
+
+## Manifest
+
+- `scripts/research/v4-option3-v43-release-manifest.json` — sha256 fbeb6984a15fe80d639dae3fa4983d0f70a31f0fdfbebf6a31de59d1b78861b5.
+- It lists sha256 for the candidate spec, full-deployment decision, independent review, shadow validation report, gate score/decision/preregistration, evidence synthesis, shadow decision/snapshot and decision docs.
+- `checksPassed: true`: independentApproval true; gate decision shadow; primary pass true; all nine safety gates pass; shadow output validation pass.
+
+## Operator checklist (not yet executed)
+
+1. Use the sealed artifact hashes above; do not change candidate thresholds or re-score any cohort.
+2. Execute the production cutover per the normal release procedure and record the deployment commit SHA.
+3. Run the post-deploy smoke check and record the result; verify V3 compares/rollbacks remain available.
+4. If any regression appears, immediately roll back to V3 (the V4.3 signal is a filter on existing V3 positives; no threshold or evidence change is needed).
+
+## Evidence still to review
+
+- The one-shot confirming pass is marginal (lower95 +0.0060, 30 candidate-resolved signals). Eight earlier V4.3 samples were point-positive but did not cross the strict lower95. The independent review is a fresh-context subagent, not an external human signature. The shadow snapshot has no forward outcomes yet.
+- See `docs/GO_OPTION3_V43_DEPLOYMENT_DECISION_2026-12-18.md` for the decision and `docs/GO_OPTION3_SPY_2013Q1_DECISION_2026-12-18.md` for the gate pass.
