@@ -49,3 +49,5 @@
 ## Round 2 data/repro hardening (phase6)
 - Consolidated v4-option3-v43-evidence-audit.mjs runs all validators: sealed manifest (12 hashes, semantic), signal rebuild, forward ledger, forward status file, monitor status file green, live cutover record true. ok=true. 
 - Distinct sealed manifest pre-cutover false vs live cutover record true. Added npm script research:v4:v43-audit and test. Source/report reproducibility chain is now one command plus npm test; verified by new 1-test audit.
+## Round 2 structural diagnosis (phase7)
+- Gate sample: kept32 (resolved30,17 over .5667), excluded17 (resolved16,13 over .8125), baseline49 (resolved46,30 over .6522). Difference +.08551 entirely selection (V4.3 changes no forecast). Excluded: 10 v3-margin-only (7 over,3 cont), 7 anchor-margin-only (6 over,1 unresolved). All17 excluded were pointEstimateAllowed true. Follow-up hypotheses only: reliability curve, anchor exclusion mechanism, dispersion, continuation overlap.

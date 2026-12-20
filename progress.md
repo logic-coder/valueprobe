@@ -20,3 +20,4 @@
 - Round 2 phase4: wrote power/robustness report; gate power 51.1%, planning target 102/141 clusters; tests pass. No new gate introduced. Next phase5.
 - Round 2 phase5: active monitor green, explicit rollback/review policy written and tested. Next phase6.
 - Round 2 phase6: consolidated evidence audit ok=true; added regression test and doc; complete. Next phase7 structural diagnosis.
+- Round 2 phase7: structural diagnosis and 4 falsifiable hypotheses written/tested; no new threshold. Phase3 still incomplete (supplemental fail, no fresh untouched confirmation).

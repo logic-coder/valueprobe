@@ -1,0 +1,109 @@
+{
+  "schemaVersion": 1,
+  "role": "anchoredCoverageV4.3-structural-diagnosis",
+  "at": "2026-12-20",
+  "gateSample": "SPY 2013-03-31",
+  "inputs": {
+    "entryReplay": "scripts/research/v4-evidence/spy-500-v4-entry-replay-2013q1.json",
+    "outcomePreview": "scripts/research/v4-evidence/spy-500-v4-outcome-preview-2013q1.json"
+  },
+  "primaryDecomposition": {
+    "baseline": {
+      "signals": 49,
+      "classification": {
+        "overturned": 30,
+        "continuation-dependent": 14,
+        "insufficient-evidence": 3,
+        "supported": 2
+      },
+      "rate": 0.6521739130434783
+    },
+    "kept": {
+      "signals": 32,
+      "classification": {
+        "overturned": 17,
+        "continuation-dependent": 11,
+        "supported": 2,
+        "insufficient-evidence": 2
+      },
+      "rate": 0.5666666666666667
+    },
+    "removed": {
+      "signals": 17,
+      "classification": {
+        "insufficient-evidence": 1,
+        "overturned": 13,
+        "continuation-dependent": 3
+      },
+      "rate": 0.8125
+    },
+    "difference": 0.085507,
+    "selectedOutOverturnRate": 0.8125,
+    "keptOverturnRate": 0.566667,
+    "excludedSignalCount": 17,
+    "excludedResolved": 16,
+    "shareOfBaselineSignalsRemoved": 0.346939,
+    "resolvedRemovedShare": 0.326531,
+    "selectionShareOfGain": 1,
+    "interpretation": "V4.3 does not change any forecast. All 17 excluded baseline signals had v4.pointEstimateAllowed=true; 13 of 16 resolved excluded signals were overturned (.8125) vs 17/30 kept (.5667). The entire +.0855 difference is selection on margin."
+  },
+  "exclusionReasons": {
+    "anchorMarginBelow10": {
+      "n": 7,
+      "classification": {
+        "insufficient-evidence": 1,
+        "overturned": 6
+      }
+    },
+    "v3MarginBelow10": {
+      "n": 10,
+      "classification": {
+        "overturned": 7,
+        "continuation-dependent": 3
+      }
+    }
+  },
+  "pointEstimateAllowed": {
+    "keptPointAllowed": 25,
+    "keptPointAllowedClassification": {
+      "overturned": 13,
+      "continuation-dependent": 10,
+      "supported": 2
+    },
+    "removedPointAllowed": 17,
+    "removedPointAllowedClassification": {
+      "insufficient-evidence": 1,
+      "overturned": 13,
+      "continuation-dependent": 3
+    },
+    "removedNotPointAllowed": 0,
+    "note": "All 17 removed signals were v4 point-estimate allowed; point-estimate eligibility alone is not the differentiator."
+  },
+  "proposals": [
+    {
+      "id": "reliability_curve",
+      "status": "hypothesis-only-not-a-gate",
+      "question": "On a newly pre-registered independent cohort, is overturn monotonically decreasing in V3 margin and anchored margin across the observed range?",
+      "falsifier": "No monotone decline or a high-overturn middle bucket would weaken a pure threshold-selection story."
+    },
+    {
+      "id": "anchor_exclusion_mechanism",
+      "status": "hypothesis-only-not-a-gate",
+      "question": "Do anchor-margin exclusions remove V4 point-estimate optimism that V3 did not see, rather than only low-V3-margin names?",
+      "falsifier": "In the 2013Q1 gate data the anchor-only exclusion group is 6/6 overturned among resolved; a future cohort where that group is mostly supported would weaken it."
+    },
+    {
+      "id": "dispersion_uncertainty",
+      "status": "hypothesis-only-not-a-gate",
+      "question": "Conditional on both margins, does v3-v4 dispersion or a comparability warning predict later overturns?",
+      "falsifier": "No incremental association after pre-registration; avoid choosing thresholds after inspecting outcomes."
+    },
+    {
+      "id": "v3low_overlap",
+      "status": "hypothesis-only-not-a-gate",
+      "question": "Do the V3-margin-only exclusions (10 signals, 7 overturned, 3 continuation-dependent) reflect continuation-dependent cash rather than outright misses?",
+      "falsifier": "A fresh sample where they are not more often overturned would reduce confidence in stacking both hurdles."
+    }
+  ],
+  "placebo": "The 10 baseline signals excluded only by the V3-hurdle are also more often overturned (7/10) than kept signals (17/30), while the 6 resolved signals excluded only by the anchor margin were 6/6 overturned."
+}
