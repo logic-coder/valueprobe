@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "role": "anchoredCoverageV4.3-midcap-2013-reread-registration",
+  "registrationId": "midcap-2013-01-30-v4.3-bothmargin10-supplemental-2026-12-20-v1",
+  "status": "registered-after-feasibility-peek-not-blind",
+  "registeredAt": "2026-12-20T05:42:07.141Z",
+  "candidate": {
+    "id": "anchoredCoverageV4.3-bothMargin10",
+    "policyVersion": "v4.3-both-margin-10",
+    "spec": "scripts/research/v4-option3-v43-bothmargin10-candidate.json",
+    "specSha256": "548c6af8b5f8990ca6161da379ba15beff59a8ecd2c83e1b6fb3a8cafcb921c4"
+  },
+  "cohort": {
+    "name": "MidCap 400 2013-01-30 (holdings 2012-09-30) — supplemental V4.3 reread",
+    "decisionDate": "2013-01-30",
+    "holdingsDate": "2012-09-30",
+    "rosterSize": 400,
+    "entryRows": 128,
+    "v3Estimates": 100,
+    "v3PositiveSignals": 17,
+    "v43Signals": 14,
+    "v43PointEstimateAllowed": 10,
+    "priorV43Use": "Not included in the nine-sample V4.43 evidence synthesis; fresh to the V4.3 rule specifically.",
+    "priorUse": "Used as development for earlier V4 / anchoredCoverageV4 candidates; its outcomes were not unseen data.",
+    "independence": "Entry CIK overlap with the 2013-03-31 gate-pass SPY cohort is 0/128. Overlap with the union of the other prior V4.3 samples is 117/128, so this is NOT issuer-disjoint from all earlier evidence. Treat as a supplemental, non-blind independent-of-gate-pass check."
+  },
+  "registrationTiming": {
+    "outcomeReadBeforeRegistration": true,
+    "peekDisclosure": "Before writing this record we computed feasibility counts, merged classifications and point/bootstrap estimates for V4.3 on this old cohort. This is a retrospective re-read, not a blind prospective confirmation.",
+    "candidateAndThresholdsWereAlreadyFrozen": true,
+    "noThresholdChangeAfterPeek": true
+  },
+  "primaryEstimand": {
+    "definition": "baselinePrimaryRate(V3) - candidatePrimaryRate(V4.3) among signal-bearing outcome-resolved issuers (union)",
+    "estimator": "issuer-cluster bootstrap one-sided 95% lower bound, seed 7795529, 2000 replicates",
+    "decision": "pass iff point estimate>0 and lower95>0 (strictly)"
+  },
+  "classificationPolicy": {
+    "primary": "As-frozen v4 outcome-preview 2013 classification for every ticker (v4 candidate rows plus baselineSignalRows; zero disagreements among the 12 overlapping tickers). No post-hoc overlay in the primary read.",
+    "sensitivity": "Apply the seven diagnostic baseline-outcome-overlay repairs to both arms (the same outcome truth by ticker): ACI overturned, ASNA overturned, CNL supported, DLX overturned, DST supported, XLS supported, ESI overturned. The overlay only changes previously insufficient-evidence rows; it is a sensitivity, not a new sealed outcome."
+  },
+  "safetyGates": {
+    "minimumResolvedSignals": 7,
+    "maximumUnresolvedShare": 0.25,
+    "economicMargin": 0.02,
+    "maximumRefusalRate": 0.25,
+    "maximumMissedOpportunityRegression": 0.05,
+    "maximumSubgroupOverturnRegression": 0.05,
+    "minimumSectorSignals": 5,
+    "minimumPaired": 20,
+    "comparisonCoverageSizing": "same prior gate: anchored coverage values remain available for all v3 estimates; shortfall 0"
+  },
+  "definitions": {
+    "refusalDenominator": "quote-matched entry rows: (128-100)/128 = 0.21875; roster sensitivity (400-100)/400 = 0.75 is not the registered denominator",
+    "pairedCluster": "outcome-resolved and either candidate or V3 signal",
+    "subgroup": "SEC SIC division from scripts/research/v4-evidence/midcap-400-sector-map-2013.json; Stage-3 powered-cell rule with minimum subgroup size 5 and regression limit 0.05",
+    "terminalConsideration": "already frozen in existing outcome preview / overlay; no new terminal claims"
+  },
+  "decisionRule": "If primary and all safety gates pass, record supplemental-pass; otherwise record supplemental-fail. No alterations after reading.",
+  "inputs": {
+    "entryReplay": "scripts/research/v4-evidence/midcap-400-v4-entry-replay-2013.json",
+    "outcomePreview": "scripts/research/v4-evidence/midcap-400-v4-outcome-preview-2013.json",
+    "baselineOutcomeOverlay": "scripts/research/v4-evidence/midcap-400-baseline-outcome-overlay-2013.json",
+    "sectorMap": "scripts/research/v4-evidence/midcap-400-sector-map-2013.json"
+  }
+}

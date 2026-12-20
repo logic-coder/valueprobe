@@ -15,3 +15,5 @@
 - Observed Pages workflow 50579948860 success and live signals.json 138/88; cutover record written. Phase 0 + 1 complete. Next phase 2.
 
 - Phase 2: wrote forward-shadow ledger/protocol/status and 5 unit tests; full identity-cluster counts and maturity date frozen; tests pass; awaiting outcomes. Next phase 3.
+- Round 2: attempted 2013 MidCap V4.3 supplemental re-read: 14 signals, primary fails (estimate0, lower95-.1333), overlay sensitivity also fails (lower95-.0546, minPaired17). Independent subagent review approved after fixing outcomeCoverage missed-opportunity counts. No fresh untouched cohort yet.
+

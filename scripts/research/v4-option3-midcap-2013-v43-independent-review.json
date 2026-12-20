@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "role": "anchoredCoverageV4.3-midcap-2013-supplemental-independent-review",
+  "independentApproval": true,
+  "reviewer": "fresh-context read-only subagent midcap-v43-reviewer",
+  "independence": "read-only fresh-context; no workspace edits",
+  "at": "2026-12-20T05:50:04.817Z",
+  "verdict": "APPROVED — supplemental-fail and decision-bearing numbers independently reproduce; one non-decision-changing reporting defect was found and fixed, then re-confirmed resolved.",
+  "reviewedArtifacts": {
+    "scoreSha256": "13af9b1f5f4325dc9ee7aaa4932a4213aff945c86d7ff38171b16425967d23a5",
+    "preregistrationSha256": "d592b542a16184de4b792bc49597064e944ea13660c11faad711110f48876048",
+    "decisionSha256": "2646da6508e76a3f819aafd72be0574c47da821383bc4fabacf9c0b945816e72"
+  },
+  "checks": [
+    "Thresholds match the SPY 2013Q1 gate: 7, .25, .02, .25, .05, .05, 5, 20.",
+    "Counts: 128 entry rows, 100 V3 estimates, 17 V3 positives, 14 V4.3 signals; 0/128 CIK overlap with 2013Q1 gate sample; 117/128 overlap with prior V4.3 samples.",
+    "Primary: estimate 0, clusters 10, valid 2000, lower95 -0.13333333333333341, upper95 0.13333333333333341.",
+    "Overlay sensitivity: estimate .02941176470588236, clusters 17, valid 2000, lower95 -.054621848739495826, upper95 .12669683257918551.",
+    "Stage-3 and all gate pass/fail values reproduce; failed lists match.",
+    "The registration explicitly discloses the feasibility peek and partial issuer overlap, so this is not a blind confirmation."
+  ],
+  "findings": [
+    {
+      "id": "missed-opportunity-coverage",
+      "severity": "non-blocking",
+      "status": "resolved-after-review",
+      "detail": "The first scorer built its classification map from outcomePreview.rows plus baselineSignalRows, undercounting supported opportunities outside the signal union. Using all 100 outcomeCoverage rows, primary supported=2 {MDP,THG} and both arms miss THG (rates .5/.5); sensitivity supported=5 and both arms miss THG (rates .2/.2). Observed difference stays 0 and pass remains true. Scorer now uses the full map with contradiction/size assertions; tests cover the corrected counts.",
+      "recheck": "Reviewer confirmed the updated score JSON and APPROVED verdict stands; no other decision-bearing value changed."
+    }
+  ],
+  "caveat": "Fresh-context read-only subagent review, not an external human signature."
+}

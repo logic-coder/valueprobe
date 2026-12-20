@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "role": "anchoredCoverageV4.3-midcap-2013-supplemental-decision",
+  "at": "2026-12-20T05:43:00.235Z",
+  "registrationId": "midcap-2013-01-30-v4.3-bothmargin10-supplemental-2026-12-20-v1",
+  "decision": "supplemental-fail",
+  "scope": "Retrospective supplemental re-read after a feasibility peek; not a blind pre-registered confirmation.",
+  "decisionBasis": {
+    "primaryPass": false,
+    "safetyPass": false,
+    "failedGates": [
+      "maximumUnresolvedShare",
+      "economicMargin",
+      "maximumSubgroupOverturnRegression",
+      "minimumSectorSignals",
+      "minimumPaired"
+    ],
+    "estimate": 0,
+    "lower95": -0.13333333333333341,
+    "upper95": 0.13333333333333341,
+    "clusters": 10
+  },
+  "repairedOverlaySensitivity": {
+    "pass": false,
+    "estimate": 0.02941176470588236,
+    "lower95": -0.054621848739495826,
+    "upper95": 0.12669683257918551,
+    "clusters": 17,
+    "failedGates": [
+      "minimumPaired"
+    ]
+  },
+  "whatWouldNeedToPass": "Still needs a genuinely untouched, adequately powered, pre-registered cohort with external human sign-off. This 2013 MidCap re-read does not meet those conditions.",
+  "effectOnProduction": "No change: original 2013-03-31 pre-registered gate pass and live V4.3 cutover remain; this supplemental check is negative evidence about robustness, not a new one-shot gate failure."
+}

@@ -34,3 +34,9 @@
 - Ledger hash 93c1ca9afbb3d6e53b50f65386ecc81184a1cacc12f03c43725af358d184cc29; registeredAt 2026-12-20T04:54:29.232Z; registration v4.3-forward-shadow-2026-12-15-v1.
 - Protocol freezes the same gate thresholds and bootstrap as the 2013Q1 gate; formal read only after 2036-12-15 and ten consecutive post-entry fiscal years; 2027/2029/2031 interim descriptive only. Current publish latestPeriod 2026-11-01 < entry 2026-12-15, candidate annual data end 2026-09; 220 awaiting, 0 resolved.
 - Open before first outcome read: SEC SIC sector labels (not in production artifact; existing maps cover only 40/138 candidates), CIK linkage (no CIK in production artifacts). Do not choose labels from outcomes.
+## Round 2 supplemental 2013 MidCap re-read (non-blind)
+- New to the V4.3 9-sample synthesis; 0/128 CIK overlap with 2013Q1 gate-pass SPY; 117/128 CIK overlap with other prior samples. Honest label: retrospective supplemental-fail, not pre-registered untouched confirmation.
+- Counts: 128 entry rows, 100 v3 estimates, 17 v3 positives, 14 v4.3 candidate signals (10 point estimate allowed). Primary frozen classifications: candidate resolved8 (over4 sup1 cont3 insuff6), baseline resolved10 (over5 sup1 cont4 insuff7); estimate0, lower95 -.133333, upper95 .133333, 10 clusters, 2000 valid; failed gates unresolvedShare .428571, economicMargin0, subgroup .0556, minSector, minPaired10.
+- Diagnostic overlay applied to both arms (sensitivity): 14/14 and17/17 resolved; estimate .0294118, lower95 -.0546218, upper95 .126697, 17 clusters; only minPaired17<20 and primary CI fail.
+- Reviewer approved independently; caught undercounted supported/missed opportunity from using only preview signal rows; fixed by full 100-row outcomeCoverage: primary supported2 (MDP,THG) both miss THG; sensitivity supported5 (MDP,THG,CNL,DST,XLS), both miss THG; observed0 stays pass. Recheck confirmed.
+- Tests: tests/unit/midcap-2013-v43-supplemental.test.js 3 pass; lint targeted pass.
