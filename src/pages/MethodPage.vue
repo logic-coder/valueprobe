@@ -201,7 +201,8 @@
 import { computed, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { getPolicyArtifact } from '../api/policy'
-import { POLICY_V1, POLICY_VERSION, policySummary } from '../lib/policy'
+import { POLICY_V1, POLICY_VERSION, policyFallbackDiscountRate, policySummary } from '../lib/policy'
+import { V4_POLICY } from '../lib/valuationV4'
 import { REASON_CODES, WARNING_CODES } from '../lib/reasons'
 import { REPO_URL } from '../config/site'
 
@@ -214,7 +215,7 @@ const { t } = useI18n()
 const summary = policySummary()
 const bandSpread = POLICY_V1.band.discountSpread
 const cashModelNote = computed(() => summary.ownerModel
-  ? t('method_cash_upside', { threshold: 100 + summary.revision.cashLeadThresholdPct, weight: Math.round(summary.revision.ownerModelWeight * 100) })
+  ? t('method_cash_upside', { threshold: summary.revision.cashLeadThresholdPct, weight: Math.round(summary.revision.ownerModelWeight * 100) })
   : t('method_cash_baseline'))
 
 const parameterRows = computed(() => [
@@ -229,11 +230,11 @@ const parameterRows = computed(() => [
   {
     label: t('method_discount'),
     values: [
-      t('method_rule_discount', { spread: summary.discount.spread, floor: summary.discount.floor }),
+      t('method_rule_discount', { spread: V4_POLICY.equityPremium, floor: V4_POLICY.discountFloor, max: V4_POLICY.discountMax }),
       t('method_rule_currency'),
       t('method_rule_hkd', { proxy: summary.discount.hkdProxy }),
-      t('method_rule_fallback', { fallback: summary.discount.fallback }),
-      t('method_rule_clamp', { min: summary.discount.min, max: summary.discount.max }),
+      t('method_rule_fallback', { fallback: policyFallbackDiscountRate() }),
+      t('method_rule_clamp', { min: V4_POLICY.discountFloor, max: V4_POLICY.discountMax }),
     ],
   },
   {

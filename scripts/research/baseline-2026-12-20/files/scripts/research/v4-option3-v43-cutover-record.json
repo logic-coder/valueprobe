@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "role": "anchoredCoverageV4.3-cutover-record",
+  "at": "2026-12-20T04:35:25.253Z",
+  "candidateId": "anchoredCoverageV4.3-bothMargin10",
+  "policyVersion": "v4.3-both-margin-10",
+  "decision": "go",
+  "productionCutoverExecuted": true,
+  "status": "live-cutover-verified",
+  "deployment": {
+    "repository": "logic-coder/valueprobe",
+    "defaultBranch": "main",
+    "remoteMainBefore": "dfd585f7ba3f9c117de685afb70a72812791bb83",
+    "cutoverCommit": "6a21a676c5080dfdb71f93bda27423f4952a9325",
+    "workflow": "pages",
+    "workflowRunId": 50579948860,
+    "workflowUrl": "https://github.com/logic-coder/valueprobe/actions/runs/50579948860",
+    "workflowConclusion": "success",
+    "buildJobConclusion": "success",
+    "deployJobConclusion": "success",
+    "workflowCreatedAt": "2026-12-20T04:17:16Z",
+    "workflowCompletedAt": "2026-12-20T04:25:08Z",
+    "deploymentUrl": "https://logic-coder.github.io/valueprobe/",
+    "ownerExceptionVariable": {
+      "name": "VALUEPROBE_V4_EXCEPTION_SHA",
+      "before": "dfd585f7ba3f9c117de685afb70a72812791bb83",
+      "after": "6a21a676c5080dfdb71f93bda27423f4952a9325"
+    },
+    "remoteBranch": "release/v4-option3-v43-2026-12-20"
+  },
+  "liveVerification": {
+    "at": "2026-12-20T04:35:25.253Z",
+    "indexHtml": {
+      "httpStatus": 200,
+      "bytes": 2971,
+      "sha256": "e2bf661acc9f4a336f19e141559f7590be75f841e8bc06d342ba9057d3d30a90",
+      "matchesLocalVerifiedDist": true
+    },
+    "signalsJson": {
+      "httpStatus": 200,
+      "responseCharacters": 50806,
+      "localArtifactBytes": 51139,
+      "localArtifactSha256": "816cb82d5dd2c6829020f60b8b87576e1d6eae0eb66a9c38797f4f823c05e67b",
+      "policyId": "anchoredCoverageV4.3-bothMargin10",
+      "policyVersion": "v4.3-both-margin-10",
+      "signals": 138,
+      "pointEstimateAllowedSignals": 88,
+      "rows": 138
+    },
+    "notes": [
+      "Fetched the live signals JSON after workflow success and parsed policy, summary and row count. Its response character count equals the local artifact text length.",
+      "Live index HTML was fetched with curl after workflow success and its sha256 equals the local verified dist/index.html built by npm run verify."
+    ]
+  },
+  "localGatesBeforeCutover": {
+    "npmRunVerify": "passed (lint, unit, test:real, signals:check, verify:data, smoke:pages)",
+    "npmRunResearchCheck": "passed",
+    "npmRunResearchKernel": "passed",
+    "npmRunResearchCashPathCheck": "passed",
+    "verifyDataCheckLineage": "passed",
+    "testE2eUpload": "7 passed",
+    "signalsE2e": "1 passed",
+    "releaseManifestIntegrity": "ok (12/12 artifact hashes, 17/17 semantic checks, 24 checks)"
+  },
+  "rollback": {
+    "prepared": true,
+    "drillRecord": "scripts/research/v4-option3-v43-rollback-drill-2026-12-20.json",
+    "drillStatus": "drill-pass-not-deployed",
+    "rollbackSignals": 220,
+    "liveRollbackExercised": false,
+    "rule": "If regression appears, roll back to previous main commit or regenerated V3 signal policy; V4.3 is a filter on existing V3 positives.",
+    "command": "node scripts/signal-policy.mjs --rollback-v3 --out public/data/signals.json"
+  },
+  "caveats": [
+    "The confirming gate is marginal (lower95 +0.005997, 30 candidate-resolved signals, 46 clusters).",
+    "Independent review is a fresh-context subagent, not external human sign-off.",
+    "The live snapshot has no forward outcome data yet."
+  ]
+}

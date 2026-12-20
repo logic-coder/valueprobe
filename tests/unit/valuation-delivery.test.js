@@ -74,3 +74,27 @@ it('announces a policy mismatch without reloading underneath the reader', async 
   expect(reload).not.toHaveBeenCalled()
   expect(requests.mock.calls.some(([url]) => url.includes(current))).toBe(false)
 })
+
+it('suppresses unit_unverified margins even when the model allows a point estimate', () => {
+  const raw = JSON.parse(readFileSync(`public/data/intrinsic/${POLICY_VERSION}.json`, 'utf8'))
+  const entry = Object.values(raw.entries).find((item) => item.status === 'ok' &&
+    item.inputs?.pointEstimateAllowed === true && item.comparisonStatus === 'unit_unverified')
+  expect(entry).toBeTruthy()
+  let handler
+  policyDelivery().configureServer({ config: { base: '/' }, middlewares: { use: (callback) => { handler = callback } } })
+  const request = (path) => {
+    let body
+    handler({ url: '/data/valuation/' + path }, { setHeader: () => {}, end: (value) => { body = JSON.parse(value) } })
+    return body
+  }
+  const { release } = request('meta.json')
+  const { entries } = request(release + '/summary.json')
+  const detail = request(release + '/' + entry.symbol.replace(':', '-') + '.json')
+  expect(entries[entry.symbol]).toMatchObject({
+    marginOfSafety: null, comparisonEligible: false, comparisonStatus: 'unit_unverified',
+    inputs: { pointEstimateAllowed: true },
+  })
+  expect(entries[entry.symbol].comparisonReasons).toContain('QUOTE_UNIT_UNVERIFIED')
+  expect(detail.entry).toMatchObject({ marginOfSafety: null, comparisonEligible: false, inputs: { comparisonEligible: false } })
+  expect(entries[entry.symbol].value).toBe(entry.value)
+})

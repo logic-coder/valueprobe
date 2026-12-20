@@ -3,7 +3,7 @@
     <section class="panel">
       <div class="panel__head">
         <h1 class="panel__title">{{ t('signals_title') }}</h1>
-        <span v-if="artifact" class="faint">{{ t('signals_asof', { date: artifact.generatedAt }) }}</span>
+        <span v-if="artifact" class="faint">{{ t('signals_asof', { date: artifact.generatedAt, version: artifact.policy.version }) }}</span>
       </div>
       <div class="panel__body">
         <p class="signals__lead">{{ t('signals_lead') }}</p>
@@ -18,8 +18,13 @@
             universe: artifact.summary.universe,
             valued: artifact.summary.valued,
             v3: artifact.summary.v3Positive,
+            legacy: artifact.summary.legacyV43Signals,
             signals: artifact.summary.signals,
-            allowed: artifact.summary.pointEstimateAllowedSignals,
+            removed: artifact.summary.removedFromLegacyV43,
+          }) }}</p>
+          <p v-if="exclusions.length" class="signals__note signals__exclusions">{{ t('signals_exclusions', {
+            total: artifact.policy.exclusions.primaryTotal,
+            breakdown: exclusions.map((row) => row.label + ' ' + row.count).join(localeSeparator),
           }) }}</p>
           <p class="signals__note">{{ t('signals_evidence_note') }}</p>
           <p class="signals__links">
@@ -32,6 +37,7 @@
               <thead>
                 <tr>
                   <th scope="col">{{ t('peer_company') }}</th>
+                  <th scope="col">{{ t('signals_quote_column') }}</th>
                   <th scope="col">{{ t('stock_price') }}</th>
                   <th scope="col">{{ t('signals_v3_column') }}</th>
                   <th scope="col">{{ t('signals_anchor_column') }}</th>
@@ -43,6 +49,7 @@
                     <a :href="'#/stock/' + row.symbol + '/dcf'">{{ row.name }}</a>
                     <span class="faint">{{ row.symbol }}</span>
                   </th>
+                  <td>{{ row.priceDate }}<span class="signals__margin">{{ row.currency }}</span></td>
                   <td>{{ money(row.currency, row.price) }}</td>
                   <td>{{ money(row.currency, row.v3Value) }}<span class="signals__margin">{{ margin(row.v3Margin) }}</span></td>
                   <td>
@@ -60,16 +67,32 @@
 </template>
 
 <script setup>
-import { onMounted, ref } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { getSignalArtifact, SIGNAL_DATA_URL } from '../api/signals'
 import { money } from '../lib/format'
 
-const { t } = useI18n()
+const { t, locale } = useI18n()
 const artifact = ref(null)
 const error = ref(false)
 const dataUrl = SIGNAL_DATA_URL
 const margin = (value) => (value * 100).toFixed(1) + '%'
+const localeSeparator = computed(() => (String(locale.value).startsWith('zh') ? '、' : ', '))
+const exclusionLabels = {
+  V4_MODEL_STATUS_NOT_OK: 'signals_excl_V4_MODEL_STATUS_NOT_OK',
+  V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED: 'signals_excl_V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED',
+  V4_QUOTE_UNIT_UNVERIFIED: 'signals_excl_V4_QUOTE_UNIT_UNVERIFIED',
+  V4_QUOTE_HISTORICAL: 'signals_excl_V4_QUOTE_HISTORICAL',
+  V4_MARGIN_BELOW_THRESHOLD: 'signals_excl_V4_MARGIN_BELOW_THRESHOLD',
+  V3_MARGIN_BELOW_THRESHOLD: 'signals_excl_V3_MARGIN_BELOW_THRESHOLD',
+}
+const exclusions = computed(() => {
+  const primary = artifact.value?.policy?.exclusions?.primary || {}
+  return Object.entries(primary)
+    .filter(([, count]) => count > 0)
+    .map(([code, count]) => ({ code, count, label: t(exclusionLabels[code] || 'signals_excl_OTHER') }))
+    .sort((a, b) => b.count - a.count || a.code.localeCompare(b.code))
+})
 
 onMounted(async () => {
   try { artifact.value = await getSignalArtifact() } catch { error.value = true }

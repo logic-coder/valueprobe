@@ -3,7 +3,9 @@ import { resolve } from 'node:path'
 import { buildSignalPolicy } from '../signal-policy.mjs'
 
 const root = process.cwd()
-const active = buildSignalPolicy(root)
+// The historical drill compares the frozen V4.3 candidate against the V3 rollback;
+// production now runs V4.4, so read the archived V4.3 rule explicitly.
+const active = buildSignalPolicy(root, 'v4.3-both-margin-10')
 const rollback = buildSignalPolicy(root, 'v3')
 const activeSymbols = new Set(active.rows.map((row) => row.symbol))
 const rollbackSymbols = new Set(rollback.rows.map((row) => row.symbol))

@@ -3,12 +3,16 @@ import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { peerRow } from '../../src/lib/peers.js'
 import { parseSymbol } from '../../src/config/markets.js'
+import { modelAllowsComparison, quoteAllowsComparison } from '../../src/lib/comparisonEligibility.js'
 
 const prefix = 'data/valuation/'
 import { POLICY_VERSION } from '../../src/lib/policy.js'
 const full = 'public/data/intrinsic/' + POLICY_VERSION + '.json'
 const manifest = 'public/data/manifest.json'
 const publish = 'public/data/publish.json'
+
+const SNAPSHOT_CURRENCY = { '¥': 'CNY', '￥': 'CNY', '$': 'USD', 'HK$': 'HKD', '€': 'EUR', '£': 'GBP' }
+const snapshotCurrency = (value) => SNAPSHOT_CURRENCY[value] || (/^[A-Z]{3}$/.test(value || '') ? value : null)
 
 export function policyDelivery (root = process.cwd()) {
   let cached
@@ -30,12 +34,23 @@ export function policyDelivery (root = process.cwd()) {
       const ratios = peerRow(stock, symbol)
       const { name, status, value, price, priceDate, marginOfSafety, comparisonStatus, reasons, asOf, inputs: { currency } } = entry
       const sameSnapshot = !comparisonStatus && ratios.price === price && stock.as_of === asOf
-      const pointEstimateAllowed = status === 'ok' && !comparisonStatus && entry.inputs.pointEstimateAllowed !== false
-      const margin = pointEstimateAllowed ? marginOfSafety : null
-      const row = { name, status, value, price, priceDate, marginOfSafety: margin, comparisonStatus, reasons, asOf, inputs: { currency, pointEstimateAllowed },
+      // One shared rule decides quote comparability for list, detail and the app.
+      const comparison = quoteAllowsComparison(entry, {
+        price: ratios.price,
+        priceDate: stock.quote_as_of ?? null,
+        currency: snapshotCurrency(stock.currency ?? stock.price),
+        asOf: stock.as_of ?? null,
+      })
+      const model = modelAllowsComparison(entry)
+      const margin = comparison.eligible ? marginOfSafety : null
+      const row = { name, status, value, price, priceDate, marginOfSafety: margin, comparisonStatus,
+        comparisonEligible: comparison.eligible, comparisonReasons: comparison.reasons, reasons, asOf,
+        inputs: { currency, pointEstimateAllowed: model.eligible, comparability: entry.inputs.comparability ?? null },
         pe: sameSnapshot ? ratios.pe : null, pb: sameSnapshot ? ratios.pb : null }
       summaries[symbol] = row
-      details[symbol] = { ...entry, marginOfSafety: margin, inputs: { ...entry.inputs, pointEstimateAllowed }, pe: row.pe, pb: row.pb }
+      details[symbol] = { ...entry, marginOfSafety: margin, comparisonEligible: comparison.eligible,
+        comparisonReasons: comparison.reasons,
+        inputs: { ...entry.inputs, comparisonEligible: comparison.eligible, comparisonReasons: comparison.reasons }, pe: row.pe, pb: row.pb }
     }
     // Include the derived representation so URLs also change when its schema changes.
     const id = createHash('sha256').update(raw).update(manifestBytes).update(publishBytes)

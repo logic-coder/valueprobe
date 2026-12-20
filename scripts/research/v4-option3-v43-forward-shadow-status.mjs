@@ -1,13 +1,14 @@
-import { createHash } from 'node:crypto'
 import { readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { FORWARD_LEDGER_PATH, FORWARD_PROTOCOL_PATH } from './v4-option3-v43-forward-shadow-ledger.mjs'
+import { baselineJson, baselineSha256 } from './baseline-archive.mjs'
 
 export const FORWARD_STATUS_AS_OF = '2026-12-20'
 export const FORWARD_STATUS_PATH = 'scripts/research/v4-option3-v43-forward-shadow-status-2026-12-20.json'
 
-const readJson = (root, path) => JSON.parse(readFileSync(resolve(root, path), 'utf8'))
-const sha256 = (root, path) => createHash('sha256').update(readFileSync(resolve(root, path))).digest('hex')
+// The registered status stays pinned to the frozen baseline publish and ledger.
+const readJson = (root, path) => baselineJson(root, path)
+const sha256 = (root, path) => baselineSha256(root, path)
 
 export function buildForwardShadowStatus (root = process.cwd(), asOf = FORWARD_STATUS_AS_OF) {
   const ledger = readJson(root, FORWARD_LEDGER_PATH)

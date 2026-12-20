@@ -624,4 +624,6 @@ v2 改变模型路由、残差区间和终值边界，不能沿用 v1 标识覆�
 - 验证报告 `636c865d…`；单测通过，`npm run verify`、`research:check`、`verify:data --check-lineage` 通过；`--require-ready` 预期失败（独立复核未完成）。`independentApproval=false`：所有者工程见证 ≠ 独立复核。GO 前必须由未参与 v4 实现的非实现者完成独立复核。
 - 回滚：`POLICY_VERSION` 指回 `v3`、恢复 v3 哈希与校验，重新生成 v3 工件与批次；不改动 v3 字节和冻结内核。
 
+- 2026-12-20 生产比价资格修复（工作区候选，待提交/部署）：新增 `src/lib/comparisonEligibility.js` 共享判定，生产信号改为 V4.4 可比双边际（两臂均可比、同价同报价日同币种、两臂≥10%，不回退 v3）；旧 138 条 V4.3 清单、V3 回退 220 条、前瞻台账/状态与发布 manifest 在 `scripts/research/baseline-2026-12-20/` 冻结并可逐字节复演。旧筛选 138 中 86 条被移除（unit_unverified 59、点估计未允许/情景 24、historical 3 计入对应主因），新增 0，生产信号 52 条；907 条默认估值、政策哈希 `d4373998216b…` 与 v4 工件 `9024a0cd…` 全部不变。详见 [V4_COMPARISON_ELIGIBILITY_ROUND1_2026-12-20.md](V4_COMPARISON_ELIGIBILITY_ROUND1_2026-12-20.md)。
+
 完整覆盖、代表值和已知缺口见 [RELEASE_V4.md](RELEASE_V4.md)。这不是投资建议。

@@ -42,6 +42,7 @@ import { useI18n } from 'vue-i18n'
 import { useQuasar } from 'quasar'
 import { useRoute } from 'vue-router'
 import { parseSymbol } from '../config/markets'
+import { modelAllowsComparison } from '../lib/comparisonEligibility'
 import { addRecent } from '../lib/recent'
 import { useStockStore } from '../store/stock'
 import { useDcfStore } from '../store/dcf'
@@ -69,7 +70,7 @@ const isManual = computed(() => sourceStore.stateOf(symbol.value) === 'manual')
 const quoteReverseHint = computed(() => {
   const entry = policyStore.entryOf(symbol.value)
   if (!entry) return false
-  return entry.status !== 'ok' || entry.inputs?.pointEstimateAllowed !== true
+  return !modelAllowsComparison(entry).eligible
 })
 const settled = ref(false)
 const loading = ref(false)

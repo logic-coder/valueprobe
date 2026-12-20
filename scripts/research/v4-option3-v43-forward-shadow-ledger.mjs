@@ -1,6 +1,6 @@
-import { createHash } from 'node:crypto'
 import { readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
+import { baselineJson, baselineSha256 } from './baseline-archive.mjs'
 
 export const FORWARD_REGISTRATION_ID = 'v4.3-forward-shadow-2026-12-15-v1'
 export const FORWARD_LEDGER_PATH = 'scripts/research/v4-option3-v43-forward-shadow-ledger-2026-12-15.json'
@@ -8,8 +8,9 @@ export const FORWARD_PROTOCOL_PATH = 'scripts/research/v4-option3-v43-forward-sh
 export const FORWARD_REGISTERED_AT = '2026-12-20T04:54:29.232Z'
 const SOURCE = { signals: 'public/data/signals.json', rollback: 'scripts/research/v4-option3-v43-rollback-snapshot.json', shadow: 'scripts/research/v4-option3-v43-shadow-snapshot-2026-12-13.json', v3: 'public/data/intrinsic/v3.json', v4: 'public/data/intrinsic/v4.json', spec: 'scripts/research/v4-option3-v43-bothmargin10-candidate.json' }
 
-const sha256 = (root, rel) => createHash('sha256').update(readFileSync(resolve(root, rel))).digest('hex')
-const readJson = (root, rel) => JSON.parse(readFileSync(resolve(root, rel), 'utf8'))
+// Historical registration reads the frozen baseline, never the live production files.
+const sha256 = (root, rel) => baselineSha256(root, rel)
+const readJson = (root, rel) => baselineJson(root, rel)
 
 export function issuerKeyFor (symbol, crossListing = []) {
   for (const pair of crossListing) if (pair.a === symbol || pair.h === symbol) return 'ISSUER:' + pair.id

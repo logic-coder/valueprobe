@@ -4,6 +4,7 @@ import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { buildForwardShadowLedger, FORWARD_LEDGER_PATH, FORWARD_PROTOCOL_PATH, verifyForwardShadowLedger } from '../../scripts/research/v4-option3-v43-forward-shadow-ledger.mjs'
 import { buildForwardShadowStatus, FORWARD_STATUS_PATH } from '../../scripts/research/v4-option3-v43-forward-shadow-status.mjs'
+import { baselineSha256, verifyBaselineArchive } from '../../scripts/research/baseline-archive.mjs'
 
 const root = process.cwd()
 const read = (path) => JSON.parse(readFileSync(resolve(root, path), 'utf8'))
@@ -33,7 +34,12 @@ describe('V4.3 forward-shadow ledger', () => {
   it('reproduces the committed ledger and pins its source hashes', () => {
     expect(verifyForwardShadowLedger(root)).toMatchObject({ ok: true })
     expect(buildForwardShadowLedger(root)).toEqual(ledger)
-    expect(ledger.sources.signals.sha256).toBe(sha('public/data/signals.json'))
+    // The historical ledger pins the frozen baseline signals; the live production
+    // file now carries the V4.4 rule and is checked separately by signal-policy tests.
+    expect(ledger.sources.signals.sha256).toBe(baselineSha256(root, 'public/data/signals.json'))
+    expect(ledger.sources.signals.sha256).toBe('816cb82d5dd2c6829020f60b8b87576e1d6eae0eb66a9c38797f4f823c05e67b')
+    expect(read('public/data/signals.json').policy.version).toBe('v4.4-comparable-both-margin-10')
+    expect(verifyBaselineArchive(root)).toMatchObject({ ok: true, files: 15 })
     expect(ledger.sources.spec.sha256).toBe('548c6af8b5f8990ca6161da379ba15beff59a8ecd2c83e1b6fb3a8cafcb921c4')
     expect(ledger.sources.shadow.sha256).toBe('0d4a5f55572cd29930d58e9c11dfeaf3251a935886d9e0eb9c69c61e95c89cc5')
     expect(protocol.ledger.sha256).toBe(sha(FORWARD_LEDGER_PATH))

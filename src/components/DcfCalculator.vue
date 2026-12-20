@@ -450,6 +450,7 @@ import { useMoney } from '../composables/useMoney'
 import { codeOf } from '../store/display'
 import { rateForCurrency, reportingCurrency } from '../lib/riskFree'
 import { quoteDateStatus } from '../lib/policy'
+import { quoteAllowsComparison } from '../lib/comparisonEligibility'
 import APopover from './APopover.vue'
 import EditableValue from './EditableValue.vue'
 import PolicyProvenance from './dcf/PolicyProvenance.vue'
@@ -561,9 +562,12 @@ const classificationHint = computed(() => {
 const firmClaim = computed(() => firmFreeCashFlow(stock.value))
 const model = ref('owner')
 const policyEntry = computed(() => policyStore.entryOf(props.symbol))
+const entryComparison = computed(() => quoteAllowsComparison(policyEntry.value))
+// History/unit/cash-scenario blocks cannot be bypassed by editing the quote or
+// assumptions; a scenario point value can still be tried manually, but never
+// becomes the default comparable margin.
 const quoteComparisonBlocked = computed(() => !isManual.value && Boolean(policyEntry.value?.comparisonStatus))
-const officialComparisonEnabled = computed(() => !quoteComparisonBlocked.value &&
-  policyEntry.value?.inputs.pointEstimateAllowed !== false)
+const officialComparisonEnabled = computed(() => !isManual.value && entryComparison.value.eligible)
 const showProvenance = computed(() => !resultLoading.value && policyEntry.value && !isManual.value)
 const policyInputs = computed(() => {
   const entry = policyEntry.value

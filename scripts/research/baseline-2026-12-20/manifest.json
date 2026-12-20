@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "id": "valueprobe-production-baseline-2026-12-20",
+  "baselineCommit": "fdc257e4c99261dafb51be1df38bc5777d69027b",
+  "capturedAt": "2026-12-20",
+  "note": "Frozen production inputs captured before the V4.4 comparison-eligibility change. Historical scripts read these bytes, not the live production files.",
+  "files": [
+    {
+      "path": "public/data/intrinsic/v3.json",
+      "role": "frozen-v3-artifact",
+      "sha256": "1244cdbaed5b387a0e3958ef5a8921a49b6fdfc185e2ba21e1f8f168550bce33",
+      "bytes": 2641618,
+      "gitBlob": "a8d27757886dae8dfb848dfe487fe887248be65d"
+    },
+    {
+      "path": "public/data/intrinsic/v4.json",
+      "role": "frozen-v4-artifact",
+      "sha256": "31a0d629cb63a6a6e9fdcc2e57a95a1b4eca5f865308ef4a82c68f3468f832f8",
+      "bytes": 3396773,
+      "gitBlob": "3e92b6cb0647e38c8bf143a7000acf676429c94d"
+    },
+    {
+      "path": "public/data/signals.json",
+      "role": "frozen-v43-production-signals",
+      "sha256": "816cb82d5dd2c6829020f60b8b87576e1d6eae0eb66a9c38797f4f823c05e67b",
+      "bytes": 51139,
+      "gitBlob": "b77bf4e4b4e57e22ef23302e54295ffb51e50bf8"
+    },
+    {
+      "path": "public/data/publish.json",
+      "role": "frozen-publish-state",
+      "sha256": "72452a6b92102c646dad034753a8d440a11bda34c3064f74c2da01af8617f123",
+      "bytes": 487,
+      "gitBlob": "f3a8f84db46983805c626d81c0eeb1625b0d02fc"
+    },
+    {
+      "path": "public/data/manifest.json",
+      "role": "snapshot-hash-manifest",
+      "sha256": "8790d02c2cc5840a39e786947be1e2614c7456da98afef5cfcb49d7a1125d3f7",
+      "bytes": 168841,
+      "gitBlob": "ef6fd618d8f8e4b6cb889f3e900937564be6497a"
+    },
+    {
+      "path": "public/data/catalog.json",
+      "role": "snapshot-catalog",
+      "sha256": "5e3576f2686aa979c272e0abe5fc6e146251b4a522b8cc9625d606d41e588600",
+      "bytes": 104812,
+      "gitBlob": "3696bdb8c8db1c9201b14866587cb3c54a75fd94"
+    },
+    {
+      "path": "public/data/rates.json",
+      "role": "frozen-rates",
+      "sha256": "b321466662cd21d761802b119f79d328a44fa517f81810c0d8f0ba860d234264",
+      "bytes": 192,
+      "gitBlob": "24a13fd971fc54fc95fd9f45927c2bd01f5b9835"
+    },
+    {
+      "path": "scripts/research/v4-option3-v43-bothmargin10-candidate.json",
+      "role": "frozen-v43-candidate-spec",
+      "sha256": "548c6af8b5f8990ca6161da379ba15beff59a8ecd2c83e1b6fb3a8cafcb921c4",
+      "bytes": 1736,
+      "gitBlob": "99ce7a6260bfb81cca5b7b7f0c79360aacc1b873"
+    },
+    {
+      "path": "scripts/research/v4-option3-v43-rollback-snapshot.json",
+      "role": "frozen-v43-rollback-snapshot",
+      "sha256": "e5c3cd1903b519155233d5ba09e99e7ad3cc081ab6cb37051929370b3cc80eb3",
+      "bytes": 80253,
+      "gitBlob": "43b889657c866bb16c3de10e5e0e8891ab2f8e96"
+    },
+    {
+      "path": "scripts/research/v4-option3-v43-shadow-snapshot-2026-12-13.json",
+      "role": "frozen-v43-shadow-snapshot",
+      "sha256": "0d4a5f55572cd29930d58e9c11dfeaf3251a935886d9e0eb9c69c61e95c89cc5",
+      "bytes": 38922,
+      "gitBlob": "f8ed71cc2ef9ed70f74beb05ba509b14efc21b41"
+    },
+    {
+      "path": "scripts/research/v4-option3-v43-forward-shadow-protocol.json",
+      "role": "frozen-forward-shadow-protocol",
+      "sha256": "9451de123d4f37987ead8e83d5c16ff641648df4bddb6651521cc4c00e7587f5",
+      "bytes": 8521,
+      "gitBlob": "a94831c13118bbb622e0298d075a9851bd836e16"
+    },
+    {
+      "path": "scripts/research/v4-option3-v43-forward-shadow-ledger-2026-12-15.json",
+      "role": "frozen-forward-shadow-ledger",
+      "sha256": "93c1ca9afbb3d6e53b50f65386ecc81184a1cacc12f03c43725af358d184cc29",
+      "bytes": 133924,
+      "gitBlob": "6e9e77dc152ea711fbfc1f6942519d0af7ab11bd"
+    },
+    {
+      "path": "scripts/research/v4-option3-v43-forward-shadow-status-2026-12-20.json",
+      "role": "frozen-forward-shadow-status",
+      "sha256": "a188294ec4c1db1ee5535073cd679c33750fd2efedc6dd71dca0d57c2316b134",
+      "bytes": 2087,
+      "gitBlob": "1bab911e2e36159fe027d3dd522d172e7e40e502"
+    },
+    {
+      "path": "scripts/research/v4-option3-v43-cutover-record.json",
+      "role": "frozen-v43-cutover-record",
+      "sha256": "a7cf3717e7096f61048581683e41ef67afd45f3769168d320e51b9fbfdda9f85",
+      "bytes": 3414,
+      "gitBlob": "50b9a8c60016607bbd86c1c8639fbfb64f3b08b6"
+    },
+    {
+      "path": "scripts/research/v4-option3-v43-release-manifest.json",
+      "role": "frozen-v43-release-manifest",
+      "sha256": "fbeb6984a15fe80d639dae3fa4983d0f70a31f0fdfbebf6a31de59d1b78861b5",
+      "bytes": 2330,
+      "gitBlob": "1958746bbde2c63f08505b370425e77c087ccaea"
+    }
+  ]
+}

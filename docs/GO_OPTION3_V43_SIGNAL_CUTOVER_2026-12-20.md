@@ -32,3 +32,8 @@
 - The gate is the same marginal pass: lower95 +0.0060, 30 candidate-resolved signals, 46 clusters. UI copy states this.
 - The current 138-row snapshot has no forward outcome; this is not a new validation claim.
 - The independent review remains a fresh-context subagent, not external human sign-off.
+
+
+## 后续（2026-12-20，工作区候选）
+
+生产信号已升级为 V4.4 可比双边际规则（52 条，无 v3 回退），旧 V4.3 138 条清单、220 条 V3 回退和本文件所记 cutover/rollback 路径冻结在 `scripts/research/baseline-2026-12-20/`，可用 `node scripts/signal-policy.mjs --legacy-v43` / `--rollback-v3` 逐字节复演。历史 138/88/50、220 与 run 50579948860 保持为历史记录；当前生产列表见 `docs/V4_COMPARISON_ELIGIBILITY_ROUND1_2026-12-20.md`。
