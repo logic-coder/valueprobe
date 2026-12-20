@@ -43,3 +43,6 @@
 ## Round 2 power/robustness (phase4)
 - Gate bootstrap SD .0511 at 46 clusters; normal-approx power at the observed effect .085507 = 51.1%. Need ~102 independent signal-bearing clusters for 80% power and ~141 for 90%; effect .127 needed at 46 for 80%. Scenarios: pooled .0513 ->26.1% power; MidCap-repaired .0294 ->14.2%.
 - Leave-one-sample-out naive inverse-variance z range 2.66-3.38; 9/9 point positive but only 2/9 lower95>0. Naive pooled z3.15 is optimistic; descriptive only.
+## Round 2 monitoring (phase5)
+- v4-option3-v43-monitor.mjs checks rule integrity, 138 counts, all margins, V3-subset, publish status, coverage>=90% baseline (907 -> >=816.3), refusal<=.25, warning baseline exactly equal, cutover match. Current status green, no failed checks.
+- Policy defines hard rollback triggers (rule failure, coverage below 90%, refusal >.25, mature outcome gate fail) and review alerts for warning/count drift. Does not alter thresholds. Status/policy JSON and 2 tests pass.
