@@ -31,7 +31,8 @@ Ports live in `scripts/lib/ports.mjs`. A host that reserves 5173/4173 (Windows w
 | `npm run intrinsic` | Write the published values `public/data/intrinsic/<POLICY_VERSION>.json`, the hash manifest `public/data/manifest.json` and a `rebuilt` publish state from the committed snapshots. |
 | `npm run verify:data` | Data gate: policy hash, artifact reproducibility, publish status and batch digest, covered-symbol list and catalog agreement, manifest hashes, known codes, independent recompute. Freshness is reported as a warning and does not block. |
 | `npm run refresh` | Stage and rebuild snapshots and valuation artifacts, apply the publish gate, then verify the data. |
-| `npm run verify` | `lint → test → test:real → verify:data → smoke:pages`, the same chain as `package.json` `verify`. |
+| `npm run verify` | `lint → test → test:real → signals:check → verify:data → smoke:pages`, the same chain as `package.json` `verify`. |
+| `npm run signals` / `signals:check` | Build or verify `public/data/signals.json`: the active V4.3 both-margin-10 rule screen (138 signals on the 2026-12-15 v4 artifact), using v4.value only where pointEstimateAllowed. `--rollback-v3` generates the 220-signal baseline path. |
 | `npm run test:e2e` | Playwright browser suites; CI runs the full set on pull requests only. |
 | `npm run test:e2e:upload` | Pre-upload browser gate on the built `dist/`; CI runs it on every push and manual deploy. |
 

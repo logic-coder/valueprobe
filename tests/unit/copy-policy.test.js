@@ -77,7 +77,7 @@ describe('README gates', () => {
   it('documents the same verify chain as package.json', () => {
     const pkg = JSON.parse(read('package.json'))
     const steps = [...pkg.scripts.verify.matchAll(/npm run ([\w:-]+)/g)].map((match) => match[1])
-    expect(steps).toEqual(['lint', 'test', 'test:real', 'verify:data', 'smoke:pages'])
+    expect(steps).toEqual(['lint', 'test', 'test:real', 'signals:check', 'verify:data', 'smoke:pages'])
     const readme = read('README.md')
     expect(readme).toContain(steps.join(' → '))
     let cursor = -1

@@ -134,6 +134,7 @@
         <span class="muted">{{ t('footer_note') }}</span>
         <a :href="repoUrl" target="_blank" rel="noreferrer">GitHub</a>
         <a :href="issuesUrl" target="_blank" rel="noreferrer">{{ t('footer_issues') }}</a>
+        <a href="#/signals">{{ t('signals_title') }}</a>
         <a href="#/method">{{ t('footer_method') }}</a>
         <a href="#/about">{{ t('footer_about') }}</a>
         <a href="#/about">MIT</a>
@@ -177,7 +178,7 @@ const comparing = computed(() => Boolean(currentSymbol.value) && compare.symbols
 const toggleCompare = () => compare.toggle(currentSymbol.value)
 const compareHref = computed(() => '#/compare' + (compare.symbols.length ? '?s=' + compare.symbols.join(',') : ''))
 // Per-route document titles: a stock page names the company, other pages name themselves.
-const ROUTE_TITLES = { home: 'home_title', watchlist: 'watchlist', compare: 'compare_title', about: 'about_title', method: 'method_title' }
+const ROUTE_TITLES = { home: 'home_title', watchlist: 'watchlist', compare: 'compare_title', about: 'about_title', method: 'method_title', signals: 'signals_title' }
 // "/" focuses the lookup, the way search-first sites do; fields keep their own keys.
 const searchInput = ref(null)
 const isTyping = (target) => target instanceof HTMLElement

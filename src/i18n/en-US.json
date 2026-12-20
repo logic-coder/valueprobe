@@ -362,5 +362,20 @@
   "qr_shares_basis": "Share basis",
   "qr_cash_bridge": "Checked cash bridge",
   "qr_cash_bridge_note": "This cash record covers the reporting period. The scenario assumptions determine transition cash and funding needs for shareholders.",
-  "qr_entry": "What cash flow a quote requires"
+  "qr_entry": "What cash flow a quote requires",
+  "signals_title": "V4.3 both-margin-10 signals",
+  "signals_lead": "A signal list recomputed from the published v4 artifact and the frozen v3 artifact using the frozen rule.",
+  "signals_rule": "Included when the V3 margin of safety is at least 10% and the anchored-value margin (v4 when its point estimate is allowed, otherwise v3) is also at least 10%.",
+  "signals_asof": "Artifact date {date}",
+  "signals_summary": "Of {universe} names, {valued} are valued; {v3} have a positive V3 margin and {signals} pass the V4.3 both-margin rule, {allowed} of them with a v4 point estimate allowed.",
+  "signals_evidence_note": "The first preregistered confirmation, SPY 2013-03-31, has a one-sided 95% lower bound of only +0.0060 (30 resolved candidate signals, 46 clusters): a marginal pass. These signals have no forward outcome yet and are not investment advice.",
+  "signals_download": "Download signal JSON",
+  "signals_load_failed": "Could not load the signal artifact. Download the raw JSON or try again later.",
+  "signals_loading": "Loading signals…",
+  "signals_table_caption": "Anchored coverage V4.3 both-margin-10 signal list",
+  "signals_v3_column": "V3 value / margin",
+  "signals_anchor_column": "Anchored value / margin",
+  "signals_anchor_v4": "v4 point estimate",
+  "signals_anchor_v3": "v3 fallback",
+  "signals_method_link": "Method and limits"
 }

@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "role": "anchoredCoverageV4.3-v3-rollback-drill",
+  "at": "2026-12-20T03:33:01.137Z",
+  "status": "drill-pass-not-deployed",
+  "checks": {
+    "activeIsV43": true,
+    "rollbackIsV3": true,
+    "rollbackRestores220V3Positives": true,
+    "everyV3RowIsPositiveMargin": true,
+    "v43IsSubsetOfV3": true,
+    "v43Excludes82V3Signals": true,
+    "rollbackRowsUseV3Anchor": true
+  },
+  "activeSignals": 138,
+  "rollbackSignals": 220,
+  "rollbackArtifact": "scripts/research/v4-option3-v43-rollback-snapshot.json",
+  "commands": [
+    "node scripts/signal-policy.mjs --rollback-v3",
+    "node scripts/signal-policy.mjs --rollback-v3 --out public/data/signals.json"
+  ]
+}

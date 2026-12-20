@@ -17,6 +17,7 @@ const routes = [
   },
   { path: '/watchlist', name: 'watchlist', component: () => import('./pages/WatchlistPage.vue') },
   { path: '/compare', name: 'compare', component: () => import('./pages/ComparePage.vue') },
+  { path: '/signals', name: 'signals', component: () => import('./pages/SignalsPage.vue') },
   { path: '/about', name: 'about', component: () => import('./pages/AboutPage.vue') },
   { path: '/method', name: 'method', component: () => import('./pages/MethodPage.vue') },
   { path: '/quote-reverse', name: 'quote-reverse', component: () => import('./pages/QuoteReversePage.vue') },

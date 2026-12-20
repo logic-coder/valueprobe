@@ -30,3 +30,7 @@ The research goal was marked complete on 2026-12-18. This continuation seals the
 - New unit coverage: `tests/unit/v4-option3-v43-release-verify.test.js` (clean set passes; tampered artifact and wrong pinned manifest digest fail).
 - Readiness finding: at verification time `src` contains no consumer for the V4.3 signal policy (only valuation/margin display), so the earlier wording "switch the user-visible signal policy" had no executable switch yet. A production signal surface/rollback path must be built before an operator cutover can be claimed. Remote reachability was also unavailable (github.com:443 timeout on 2026-12-20).
 
+
+## Cutover implementation (2026-12-20, round 1)
+
+See `docs/GO_OPTION3_V43_SIGNAL_CUTOVER_2026-12-20.md`: a deterministic `public/data/signals.json` (138 rows; 88 v4-point, 50 v3-fallback), a `#/signals` page, and a 220-row V3 rollback drill now make the sealed GO decision executable. Live deployment is still recorded separately after it is actually observed.
