@@ -1,0 +1,139 @@
+{
+  "schemaVersion": 1,
+  "role": "anchoredCoverageV4.3-power-robustness",
+  "at": "2026-12-20T06:01:20.972Z",
+  "inputs": {
+    "evidenceSynthesis": "scripts/research/v4-option3-v43-evidence-synthesis.json",
+    "gateDecision": "scripts/research/v4-option3-spy-2013q1-decision.json",
+    "gateEstimate": 0.08550724637681162,
+    "gateBootstrapSd": 0.0511,
+    "gateClusters": 46
+  },
+  "findings": {
+    "positivePointSamples": 9,
+    "totalSamples": 9,
+    "samplesWithLower95Positive": 2,
+    "gateLower95": 0.0059970014992503096,
+    "gateUpper95": 0.17210144927536236,
+    "naiveInverseVariance": {
+      "pooledDifference": 0.0513,
+      "pooledSe": 0.0163,
+      "z": 3.15
+    },
+    "naiveCaveat": "The nine cohorts overlap by issuer and are not independent; this pooled z is optimistic and descriptive only."
+  },
+  "approximateNormalPower": {
+    "assumptions": [
+      "one-sided alpha .05",
+      "true difference equals the 2013Q1 point estimate .085507",
+      "bootstrap SD .0511 treated as sampling SE",
+      "independent future clusters",
+      "same design/mix; ignores safety gates and bootstrap skew"
+    ],
+    "clustersAtGate": 46,
+    "powerIfGateEffectTrue": 0.5113606439907914,
+    "clustersFor80PctPower": 102,
+    "clustersFor90PctPower": 141,
+    "deltaNeededFor80PctAt46": 0.12705873092085226,
+    "curve": [
+      {
+        "clusters": 46,
+        "se": 0.0511,
+        "powerIfDeltaObserved": 0.5113606439907914
+      },
+      {
+        "clusters": 69,
+        "se": 0.041722975285406805,
+        "powerIfDeltaObserved": 0.6570970194746528
+      },
+      {
+        "clusters": 92,
+        "se": 0.036133156518632574,
+        "powerIfDeltaObserved": 0.7647290159811648
+      },
+      {
+        "clusters": 115,
+        "se": 0.03231847768692084,
+        "powerIfDeltaObserved": 0.8415669125931596
+      },
+      {
+        "clusters": 138,
+        "se": 0.029502598755589877,
+        "powerIfDeltaObserved": 0.8949779213833391
+      },
+      {
+        "clusters": 184,
+        "se": 0.02555,
+        "powerIfDeltaObserved": 0.9556047465079747
+      }
+    ]
+  },
+  "scenarioPowerAt46Clusters": [
+    {
+      "name": "passing_gate_point_estimate",
+      "delta": 0.08550724637681162,
+      "se": 0.0511,
+      "power": 0.5113606439907914
+    },
+    {
+      "name": "naive_inverse_variance_pooled",
+      "delta": 0.0513,
+      "se": 0.0511,
+      "power": 0.2607817132670149
+    },
+    {
+      "name": "midcap_repaired_sensitivity",
+      "delta": 0.02941176470588236,
+      "se": 0.0511,
+      "power": 0.14247217663267853
+    }
+  ],
+  "leaveOneSampleOutNaive": {
+    "caveat": "Leave-one-out weighted z is descriptive; overlap still prevents treating samples as independent.",
+    "minZ": 2.655116437868408,
+    "maxZ": 3.379743423659184,
+    "allExcludedZ": [
+      {
+        "excluded": "2014-mdy",
+        "z": 3.0639535618672022
+      },
+      {
+        "excluded": "2015-mdy-v2",
+        "z": 3.0123406699403272
+      },
+      {
+        "excluded": "spy-2015",
+        "z": 3.379743423659184
+      },
+      {
+        "excluded": "spy-2014",
+        "z": 2.655116437868408
+      },
+      {
+        "excluded": "spy-2013",
+        "z": 2.8606686346124515
+      },
+      {
+        "excluded": "spy-2015q1",
+        "z": 2.950210202168736
+      },
+      {
+        "excluded": "spy-2016q1",
+        "z": 2.825343571351503
+      },
+      {
+        "excluded": "spy-2012q3",
+        "z": 3.2699344430673856
+      },
+      {
+        "excluded": "spy-2013q1",
+        "z": 2.7661525880292817
+      }
+    ]
+  },
+  "interpretation": [
+    "The gate pass is marginal: lower95 +0.0060. With its own effect and SE, an independent future cohort of the same size would clear the primary confidence only about half the time.",
+    "Adequate independent confirmation needs on the order of 102 baseline signal-bearing clusters at 80% power or about 141 at 90% if the observed effect is true. This is a planning approximation, not a new gate.",
+    "Sample overlap makes naive pooled confidence optimistic; no post-hoc reweighting changes the original pre-registered gate."
+  ]
+}

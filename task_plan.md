@@ -17,7 +17,7 @@
 | 1 | Production cutover + rollback drill: deployment commit, post-deploy smoke, verified V3 rollback path. If no deploy channel/signal runtime exists, record the blocking fact, build the missing release surface, and do not mislabel it as deployed | complete — main 6a21a67; Pages run 50579948860 success; live signals.json 138; V3 rollback drill pass |
 | 2 | Forward shadow validation: versioned ledger of the 138 snapshot signals, pre-registered outcome maturity/evaluation route, repeatable status report; no tuning after outcomes | complete — ledger 220 union (138 candidate), 212/131 issuer clusters, protocol frozen; status awaiting 220, 0 resolved |
 | 3 | Second independent confirmation: pre-register a genuinely untouched issuer-disjoint cohort before outcome read, one-shot score against frozen gates, independent-read-only review; external human sign-off remains separate | in_progress — 2013 MidCap supplemental re-read fails; not untouched/pre-registered; fresh cohort still needed |
-| 4 | Statistical power and robustness: preregistered sensitivity/power analysis, overlap-aware evidence summary, honest power statement | pending |
+| 4 | Statistical power and robustness: preregistered sensitivity/power analysis, overlap-aware evidence summary, honest power statement | complete — gate power ~51%; ~102 clusters for 80% / 141 for 90% planning; LOO naive z 2.66–3.38; no new gate |
 | 5 | Monitoring and drift: versioned monitors for coverage/refusal/unresolved/sector/outcome and explicit escalation/rollback triggers | pending |
 | 6 | Data and reproducibility hardening: release verifier, fixture tests, immutable manifest checks, re-runnable outcome/evidence checks | pending |
 | 7 | Structural model improvement: diagnostic decomposition of the +.0855 effect and falsifiable follow-up proposals, without mining a new threshold | pending |
@@ -26,7 +26,8 @@
 ## Round log pointer
 - progress.md: chronological work, commands, test results.
 - findings.md: durable facts, constraints, dead ends.
-- Current round target: phase 0-2 complete; phase 3 returned only a supplemental fail; next either find a fresh untouched cohort or proceed phase 4.
+- Current round target: phase 0-2 complete; phase 3 returned only a supplemental fail; next either find a fresh untouched cohort or proceed phase 5.
 - Phase 1 evidence: scripts/research/v4-option3-v43-cutover-record.json (productionCutoverExecuted true), docs/GO_OPTION3_V43_SIGNAL_CUTOVER_2026-12-20.md.
 - Phase 2 evidence: docs/GO_OPTION3_V43_FORWARD_SHADOW_2026-12-20.md, scripts/research/v4-option3-v43-forward-shadow-{ledger-2026-12-15,protocol,status-2026-12-20}.json; npm run research:v4:v43-forward-check.
 - Phase 3 supplemental evidence: docs/GO_OPTION3_MIDCAP_2013_V43_SUPPLEMENTAL_2026-12-20.md, scripts/research/v4-option3-midcap-2013-v43-{preregistration,score,decision,independent-review}.json. NOT a fresh pre-registered confirmation; reviewer approved corrected fail. Need truly untouched cohort + external human.
+- Phase 4 evidence: docs/GO_OPTION3_V43_POWER_ROBUSTNESS_2026-12-20.md; scripts/research/v4-option3-v43-power-robustness.{mjs,json}; tests/unit/v43-power-robustness.test.js.

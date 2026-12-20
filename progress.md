@@ -17,3 +17,4 @@
 - Phase 2: wrote forward-shadow ledger/protocol/status and 5 unit tests; full identity-cluster counts and maturity date frozen; tests pass; awaiting outcomes. Next phase 3.
 - Round 2: attempted 2013 MidCap V4.3 supplemental re-read: 14 signals, primary fails (estimate0, lower95-.1333), overlay sensitivity also fails (lower95-.0546, minPaired17). Independent subagent review approved after fixing outcomeCoverage missed-opportunity counts. No fresh untouched cohort yet.
 
+- Round 2 phase4: wrote power/robustness report; gate power 51.1%, planning target 102/141 clusters; tests pass. No new gate introduced. Next phase5.

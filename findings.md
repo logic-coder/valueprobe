@@ -40,3 +40,6 @@
 - Diagnostic overlay applied to both arms (sensitivity): 14/14 and17/17 resolved; estimate .0294118, lower95 -.0546218, upper95 .126697, 17 clusters; only minPaired17<20 and primary CI fail.
 - Reviewer approved independently; caught undercounted supported/missed opportunity from using only preview signal rows; fixed by full 100-row outcomeCoverage: primary supported2 (MDP,THG) both miss THG; sensitivity supported5 (MDP,THG,CNL,DST,XLS), both miss THG; observed0 stays pass. Recheck confirmed.
 - Tests: tests/unit/midcap-2013-v43-supplemental.test.js 3 pass; lint targeted pass.
+## Round 2 power/robustness (phase4)
+- Gate bootstrap SD .0511 at 46 clusters; normal-approx power at the observed effect .085507 = 51.1%. Need ~102 independent signal-bearing clusters for 80% power and ~141 for 90%; effect .127 needed at 46 for 80%. Scenarios: pooled .0513 ->26.1% power; MidCap-repaired .0294 ->14.2%.
+- Leave-one-sample-out naive inverse-variance z range 2.66-3.38; 9/9 point positive but only 2/9 lower95>0. Naive pooled z3.15 is optimistic; descriptive only.
