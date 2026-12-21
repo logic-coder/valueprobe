@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "role": "v4.4-spy-2011q3-untouched-cohort-candidate-screen",
+  "observedAt": "2026-12-21",
+  "status": "candidate-roster-verified-not-yet-pre-registered",
+  "candidate": {
+    "name": "SPY S&P 500 annual-report roster 2011-09-30",
+    "accession": "0000950123-11-100622",
+    "form": "N-30D",
+    "filingDate": "2011-11-28",
+    "acceptanceUTC": "2011-11-28T17:48:04.000Z",
+    "periodOfReport": "2011-09-30",
+    "decisionDateCandidate": "2011-11-29",
+    "sourceDocument": "https://www.sec.gov/Archives/edgar/data/884394/000095012311100622/b88694a1nv30d.htm",
+    "sourceSha256": "5f7359257d5b8edcf9c5d769355fc1cbeb9565c1064f23b96ce26e51a73d71a8",
+    "holdingsFile": "scripts/research/v4-evidence/spy-2011-09-30-holdings.json",
+    "holdingsFileSha256": "63d69a020bad7801cdf593feeaecd2ac650423c2ad00672eb23fc015dec4b2d7",
+    "holdings": 500,
+    "totalCommonStockUSD": 80792014610,
+    "reconciles": true,
+    "priorUseSearch": "No docs / filenames / scripts found naming SPY 2011-09-30 or spy-2011; it is outside the nine V4.3 samples and not the 2013 MidCap or DIA datasets. This is a local-search result, not proof of global non-use.",
+    "caveats": [
+      "N-30D/A 0000950123-11-100681 was accepted later the same day; compare both before freezing.",
+      "decision date still a candidate; previous convention is first US trading session after acceptance; verify acceptance-based rule.",
+      "No identity leads, quote evidence, facts, entry replay, outcome classification, or V4.4 signal count yet.",
+      "Need a single pre-registered primary estimand and no outcome look before freezing."
+    ]
+  },
+  "quoteArchiveProbe": {
+    "file": "cnsfails201111b.zip",
+    "url": "https://www.sec.gov/files/data/frequently-requested-foia-document-fails-deliver-data/cnsfails201111b.zip",
+    "sha256": "1e8203b6a74597a710efd4d96011437762327ebdc10d1927a01574fd0a49f237",
+    "bytes": 1375817,
+    "containsSettlementDate": "20111130",
+    "rowsOnThatDate": 5832,
+    "note": "The settlement-day archive exists and covers the day after the candidate decision date. Quote/identity match not built yet."
+  }
+}
