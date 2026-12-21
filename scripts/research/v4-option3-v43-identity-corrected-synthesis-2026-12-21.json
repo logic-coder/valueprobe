@@ -3,8 +3,8 @@
   "role": "anchoredCoverageV4.3-v43-identity-corrected-partial-synthesis",
   "generatedAt": "2026-12-21",
   "candidateId": "anchoredCoverageV4.3-bothMargin10",
-  "status": "sensitivity-only-partial-same-cik-price-corrections",
-  "scope": "Nine original synthesis samples, with 2013Q1 using the already separately corrected replay and eleven same-CIK price/ticker corrections from v44-identity-archive-recheck-2026-12-21.json. Values stay as originally computed for the same CIK; only price/ticker and candidate flags are changed. Rows with a different right-security CIK (AVGO→BRCM, BKR→BHI, MATX→ALEX) or missing valuation are not yet replayed.",
+  "status": "sensitivity-only-identity-corrected-including-missing-cik-replay",
+  "scope": "Nine original synthesis samples, with 2013Q1 using the already separately corrected replay. Applies eleven same-CIK price/ticker fixes and replays six wrong-CIK holding rows (BRCM 2012Q3/2014, BHI 2012Q3, Avago and Broadcom 2015/2015Q1) from freshly fetched SEC companyfacts. Matson/Alexander & Baldwin (outside the nine-sample synthesis) is ALEX on the NYSE with v3 UNSTABLE_BASE_REGIME.",
   "appliedCorrections": [
     {
       "sample": "2015-mdy-v2",
@@ -186,6 +186,71 @@
       "outcome": "continuation-dependent"
     }
   ],
+  "missingCikApplied": [
+    {
+      "sample": "spy-2015",
+      "oldTicker": "AVGO",
+      "oldCik": 1730168,
+      "ticker": "AVGO",
+      "cik": 1441634,
+      "price": 132.89,
+      "outcome": "insufficient-evidence"
+    },
+    {
+      "sample": "spy-2015",
+      "oldTicker": null,
+      "oldCik": null,
+      "ticker": "BRCM",
+      "cik": 1054374,
+      "price": 55.08,
+      "outcome": "insufficient-evidence"
+    },
+    {
+      "sample": "spy-2014",
+      "oldTicker": "AVGO",
+      "oldCik": 1730168,
+      "ticker": "BRCM",
+      "cik": 1054374,
+      "price": 34.84,
+      "outcome": "insufficient-evidence"
+    },
+    {
+      "sample": "spy-2015q1",
+      "oldTicker": "AVGO",
+      "oldCik": 1730168,
+      "ticker": "AVGO",
+      "cik": 1441634,
+      "price": 141.2,
+      "outcome": "insufficient-evidence"
+    },
+    {
+      "sample": "spy-2015q1",
+      "oldTicker": null,
+      "oldCik": null,
+      "ticker": "BRCM",
+      "cik": 1054374,
+      "price": 54.22,
+      "outcome": "insufficient-evidence"
+    },
+    {
+      "sample": "spy-2012q3",
+      "oldTicker": "AVGO",
+      "oldCik": 1730168,
+      "ticker": "BRCM",
+      "cik": 1054374,
+      "price": 32.38,
+      "outcome": "insufficient-evidence"
+    },
+    {
+      "sample": "spy-2012q3",
+      "oldTicker": "BKR",
+      "oldCik": 1701605,
+      "ticker": "BHI",
+      "cik": 808362,
+      "price": 43.15,
+      "outcome": "overturned"
+    }
+  ],
   "note": "Prices from the official settlement archive when same-day ordinary row exists, otherwise the verified WIKI unadjusted close. This is a partial identity-corrected sensitivity, not a new gate and not the pre-registered untouched V4.4 test.",
   "samples": [
     {
@@ -296,7 +361,7 @@
         "bootstrapSd": 0.049
       },
       "clusters": 70,
-      "candidateSignals": 43,
+      "candidateSignals": 44,
       "candidateResolved": 39,
       "candidateOverturned": 23,
       "candidateRate": 0.5897,
@@ -415,18 +480,18 @@
         "upper95": 0.0891,
         "bootstrapSd": 0.0464
       },
-      "clusters": 53,
-      "candidateSignals": 42,
+      "clusters": 54,
+      "candidateSignals": 43,
       "candidateResolved": 37,
       "candidateOverturned": 17,
       "candidateRate": 0.4595,
-      "baselineResolved": 53,
-      "baselineOverturned": 25,
-      "baselineRate": 0.4717,
-      "difference": 0.0122,
-      "lower95": -0.0629,
-      "upper95": 0.0891,
-      "bootstrapSd": 0.0464
+      "baselineResolved": 54,
+      "baselineOverturned": 26,
+      "baselineRate": 0.4815,
+      "difference": 0.022,
+      "lower95": -0.0556,
+      "upper95": 0.0983,
+      "bootstrapSd": 0.0472
     },
     {
       "sample": "spy-2013q1",
@@ -462,9 +527,9 @@
   "positiveSamples": 9,
   "totalSamples": 9,
   "naiveInverseVariance": {
-    "pooledDifference": 0.0502,
+    "pooledDifference": 0.0514,
     "pooledSe": 0.016,
-    "z": 3.14
+    "z": 3.21
   },
   "before": [
     {

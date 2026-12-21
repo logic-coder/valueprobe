@@ -1,0 +1,267 @@
+{
+  "schemaVersion": 1,
+  "role": "v4.4-identity-missing-cik-replay",
+  "observedAt": "2026-12-21",
+  "status": "same-ci-k-initial-rows-plus-six-missing-cik-replacements-replayed",
+  "sourceCompanyfacts": [
+    {
+      "cik": 808362,
+      "file": "tmp-identity-bakerhughes-facts.json",
+      "bytes": 3313200,
+      "sha256": "853be05799ad843023425a8cc3e6a9a252ca57413c366e9083893438f9db5d01",
+      "entityName": "Baker Hughes Co"
+    },
+    {
+      "cik": 1054374,
+      "file": "tmp-identity-brcm-facts.json",
+      "bytes": 1425039,
+      "sha256": "8f224dc608b88f9c3185760f59398c4224cc3e293ef96db9b690f7d2f4a3b2e6",
+      "entityName": "BROADCOM CORP"
+    },
+    {
+      "cik": 1441634,
+      "file": "tmp-identity-avago-facts.json",
+      "bytes": 1301992,
+      "sha256": "412995f4b28acf2125e2e1f6aa1632738874bb67f7f3290b2b3b32bf9b4a7043",
+      "entityName": "Avago Technologies LTD"
+    },
+    {
+      "cik": 1545654,
+      "file": "tmp-identity-alexanderbaldwin-facts.json",
+      "bytes": 3545606,
+      "sha256": "3a887bc8e500c357e881093cdd2c5d2062fb3a67acff5ea2263720f26177640c",
+      "entityName": "ALEXANDER & BALDWIN, INC."
+    }
+  ],
+  "note": "Reproduced via v3Forecast/publishedValue with companyfacts filtered filed<decisionAt and corrected settlement/WIKI quote. Outcome uses ten-year cash classifier; no terminal-claim overlay applied; BRCM acquisition leaves only partial post-entry data, hence unresolved.",
+  "rows": [
+    {
+      "cohort": "2014",
+      "oldTicker": "AVGO",
+      "oldCik": 1730168,
+      "oldPrice": 71.64,
+      "ticker": "BRCM",
+      "cik": 1054374,
+      "price": 34.84,
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 49.92
+      },
+      "v4": {
+        "status": "ok",
+        "value": 48.53,
+        "pointEstimateAllowed": true,
+        "comparability": "comparable"
+      },
+      "v3Positive": true,
+      "v43Candidate": true,
+      "outcomeStatus": "unresolved",
+      "outcomeClassification": null,
+      "outcomeYears": 0,
+      "outcomeObservations": 0,
+      "outcomeReasons": [
+        "V4_RESEARCH_INPUT_MISSING"
+      ]
+    },
+    {
+      "cohort": "2015",
+      "oldTicker": "AVGO",
+      "oldCik": 1730168,
+      "oldPrice": 132.89,
+      "ticker": "AVGO",
+      "cik": 1441634,
+      "price": 132.89,
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 25.91
+      },
+      "v4": {
+        "status": "ok",
+        "value": 18.21,
+        "pointEstimateAllowed": true,
+        "comparability": "comparable"
+      },
+      "v3Positive": false,
+      "v43Candidate": false,
+      "outcomeStatus": "unresolved",
+      "outcomeClassification": null,
+      "outcomeYears": 1,
+      "outcomeObservations": 1,
+      "outcomeReasons": [
+        "V4_RESEARCH_INPUT_MISSING"
+      ]
+    },
+    {
+      "cohort": "2015",
+      "oldTicker": null,
+      "oldCik": null,
+      "oldPrice": null,
+      "ticker": "BRCM",
+      "cik": 1054374,
+      "price": 55.08,
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 28.75
+      },
+      "v4": {
+        "status": "ok",
+        "value": 21.78,
+        "pointEstimateAllowed": true,
+        "comparability": "comparable"
+      },
+      "v3Positive": false,
+      "v43Candidate": false,
+      "outcomeStatus": "unresolved",
+      "outcomeClassification": null,
+      "outcomeYears": 0,
+      "outcomeObservations": 0,
+      "outcomeReasons": [
+        "V4_RESEARCH_INPUT_MISSING"
+      ]
+    },
+    {
+      "cohort": "2012q3",
+      "oldTicker": "AVGO",
+      "oldCik": 1730168,
+      "oldPrice": 35.1,
+      "ticker": "BRCM",
+      "cik": 1054374,
+      "price": 32.38,
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 51.96
+      },
+      "v4": {
+        "status": "ok",
+        "value": 44.86,
+        "pointEstimateAllowed": true,
+        "comparability": "comparable"
+      },
+      "v3Positive": true,
+      "v43Candidate": true,
+      "outcomeStatus": "unresolved",
+      "outcomeClassification": null,
+      "outcomeYears": 0,
+      "outcomeObservations": 0,
+      "outcomeReasons": [
+        "V4_RESEARCH_INPUT_MISSING"
+      ]
+    },
+    {
+      "cohort": "2012q3",
+      "oldTicker": "BKR",
+      "oldCik": 1701605,
+      "oldPrice": 19.45,
+      "ticker": "BHI",
+      "cik": 808362,
+      "price": 43.15,
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 46.39
+      },
+      "v4": {
+        "status": "ok",
+        "value": 27.73,
+        "pointEstimateAllowed": false,
+        "comparability": "scenario"
+      },
+      "v3Positive": true,
+      "v43Candidate": false,
+      "outcomeStatus": "resolved",
+      "outcomeClassification": "overturned",
+      "outcomeYears": 10,
+      "outcomeObservations": 11,
+      "outcomeReasons": []
+    },
+    {
+      "cohort": "2015q1",
+      "oldTicker": "AVGO",
+      "oldCik": 1730168,
+      "oldPrice": 141.2,
+      "ticker": "AVGO",
+      "cik": 1441634,
+      "price": 141.2,
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 25.91
+      },
+      "v4": {
+        "status": "ok",
+        "value": 18.21,
+        "pointEstimateAllowed": true,
+        "comparability": "comparable"
+      },
+      "v3Positive": false,
+      "v43Candidate": false,
+      "outcomeStatus": "unresolved",
+      "outcomeClassification": null,
+      "outcomeYears": 1,
+      "outcomeObservations": 1,
+      "outcomeReasons": [
+        "V4_RESEARCH_INPUT_MISSING"
+      ]
+    },
+    {
+      "cohort": "2015q1",
+      "oldTicker": null,
+      "oldCik": null,
+      "oldPrice": null,
+      "ticker": "BRCM",
+      "cik": 1054374,
+      "price": 54.22,
+      "status": "ok",
+      "v3": {
+        "status": "ok",
+        "value": 28.75
+      },
+      "v4": {
+        "status": "ok",
+        "value": 21.78,
+        "pointEstimateAllowed": true,
+        "comparability": "comparable"
+      },
+      "v3Positive": false,
+      "v43Candidate": false,
+      "outcomeStatus": "unresolved",
+      "outcomeClassification": null,
+      "outcomeYears": 0,
+      "outcomeObservations": 0,
+      "outcomeReasons": [
+        "V4_RESEARCH_INPUT_MISSING"
+      ]
+    },
+    {
+      "cohort": "midcap2016",
+      "oldTicker": "MATX",
+      "oldCik": 3453,
+      "oldPrice": 36.02,
+      "ticker": "ALEX",
+      "cik": 1545654,
+      "price": 43.74,
+      "status": "refused",
+      "v3": {
+        "status": "refused",
+        "value": null
+      },
+      "v4": {
+        "status": "refused",
+        "value": null,
+        "pointEstimateAllowed": false,
+        "comparability": null
+      },
+      "v3Positive": false,
+      "v43Candidate": false,
+      "outcomeStatus": null,
+      "outcomeClassification": null,
+      "outcomeYears": null,
+      "outcomeObservations": null,
+      "outcomeReasons": null
+    }
+  ]
+}
