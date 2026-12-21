@@ -3,7 +3,7 @@
     <p v-if="!unitOk" class="chart-empty faint">{{ t('chart_units_unreconciled') }}</p>
     <div v-else class="valuation-evidence">
       <valuation-bridge-chart :symbol="symbol" :currency="currency" />
-      <earnings-cash-chart :symbol="symbol" :currency="currency" />
+      <earnings-cash-chart :symbol="symbol" :currency="currency" :cashflow-basis="stock.cashflow_basis || ''" />
     </div>
   </div>
 </template>

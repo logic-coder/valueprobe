@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test'
-import { mockApi, snapshotFixture, indicatorFixture, financialFixture } from './support/api-mock.js'
+import { mockApi, snapshotFixture, indicatorFixture, financialFixture, publishedSnapshot } from './support/api-mock.js'
 
 const DCF = '/#/stock/SHSE:601398/dcf'
 
@@ -56,7 +56,7 @@ test('the default mobile page puts identity, margin and stress beside the charts
   const cash = page.getByTestId('earnings-cash')
   await expect(cash.getByRole('img')).toBeVisible({ timeout: 30000 })
   await expect(cash.getByRole('img')).toHaveAttribute('aria-label', /2016–2025 年，单位 CNY／股/)
-  for (const text of ['实线圆点是每股盈利（扣非）', '虚线方点是每股自由现金流', '零线为实线']) {
+  for (const text of ['实线圆点是来源披露的每股盈利', '虚线方点是来源提供的每股现金', '零线为实线']) {
     await expect(cash.getByRole('img')).toHaveAttribute('aria-label', new RegExp(text))
   }
   await expect(cash.getByTestId('earnings-cash-table')).not.toBeVisible()
@@ -199,5 +199,50 @@ test('a missing interior earnings year breaks the line instead of joining across
   await expect(cash.locator('.earnings-cash__line--cash')).toHaveCount(1)
   await cash.locator('summary').focus()
   await page.keyboard.press('Enter')
-  await expect(cash.getByTestId('earnings-cash-table')).toContainText('缺每股盈利（扣非）')
+  await expect(cash.getByTestId('earnings-cash-table')).toContainText('缺每股盈利（来源披露）')
 })
+
+// Published provider payloads, not a hand-written chart fixture: each has a different
+// EPS/cash calculation. The visible and accessible definitions must not collapse them.
+const basisCases = [
+  { symbol: 'HKSE:00175', basis: 'invest', eps: /优先稀释每股盈利，缺失时用基本每股盈利/, cash: /经营现金流净额加上为负的投资现金流净额/, absent: /加权平均稀释股数/, missingCash: false },
+  { symbol: 'SHSE:600028', basis: 'fcff', eps: /优先扣除非经常性损益后的基本每股盈利/, cash: /FCFF_BACK.*归母净利润与基本每股盈利推算的股本/, absent: /优先稀释每股盈利/, missingCash: false },
+  { symbol: 'SHSE:600036', basis: 'ocf', eps: /优先扣除非经常性损益后的基本每股盈利/, cash: /只确认了经营现金流口径/, absent: /FCFF_BACK|加权平均稀释股数/, missingCash: true },
+  { symbol: 'NASDAQ:AAPL', basis: null, eps: /美国 SEC 财报披露的每股盈利.*不保证剔除/, cash: /经拆股调整的股数/, absent: /优先扣除非经常性损益/, missingCash: false },
+]
+for (const item of basisCases) {
+  test(`${item.symbol} chart definitions match its stored source basis`, async ({ page }) => {
+    const snapshot = publishedSnapshot(item.symbol)
+    expect(snapshot.cashflow_basis ?? null).toBe(item.basis)
+    await mockApi(page)
+    await page.route('**/data/' + item.symbol.replace(':', '-') + '.json', (route) => route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify(snapshot),
+    }))
+    await page.goto('/#/stock/' + item.symbol + '/dcf')
+    await expect(page.getByTestId('dcf-fair-value')).toBeVisible({ timeout: 30000 })
+    const chart = page.getByTestId('earnings-cash')
+    await expect(chart.getByRole('img')).toBeVisible({ timeout: 30000 })
+
+    await expect(chart.locator('.earnings-cash__legend')).toContainText('来源披露的每股盈利')
+    await expect(chart.locator('.earnings-cash__legend')).toContainText('来源提供的每股现金')
+    const image = chart.getByRole('img')
+    await expect(image).toHaveAttribute('aria-label', /来源披露的每股盈利.*来源提供的每股现金/)
+    await expect(image).not.toHaveAttribute('aria-label', /扣非|自由现金流/)
+    await expect(chart.locator('.earnings-cash__line--eps')).toHaveCount(1)
+    await expect(chart.locator('.earnings-cash__line--cash')).toHaveCount(item.missingCash ? 0 : 1)
+    // The OCF source intentionally has no cash series. Depending on whether that
+    // absence returns empty history or falls through as an unavailable indicator,
+    // the chart may say missing or partial/retry. Either must leave the series blank.
+    if (item.missingCash) await expect(chart.getByRole('status')).toContainText(/年度每股现金序列暂无数据|只返回了一部分年度每股数据/)
+
+    await chart.locator('summary').click()
+    const definitions = chart.locator('.earnings-cash__definitions')
+    await expect(definitions).toBeVisible()
+    await expect(definitions).toContainText(item.eps)
+    await expect(definitions).toContainText(item.cash)
+    await expect(definitions).not.toContainText(item.absent)
+    await expect(definitions).toContainText('两条序列的利润和股数口径可能不同')
+  })
+}

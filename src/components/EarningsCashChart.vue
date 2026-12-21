@@ -76,8 +76,8 @@
         <details class="valuation-chart__details">
           <summary>{{ t('chart_values_toggle') }}</summary>
           <dl class="earnings-cash__definitions">
-            <div><dt>{{ t('chart_eps_legend_eps') }}</dt><dd>{{ t('chart_eps_definition') }}</dd></div>
-            <div><dt>{{ t('chart_eps_legend_cash') }}</dt><dd>{{ t('chart_cash_definition') }}</dd></div>
+            <div><dt>{{ t('chart_eps_legend_eps') }}</dt><dd>{{ t(definitionKeys.eps) }}</dd></div>
+            <div><dt>{{ t('chart_eps_legend_cash') }}</dt><dd>{{ t(definitionKeys.cash) }}</dd></div>
             <div><dt>{{ t('chart_eps_basis_label') }}</dt><dd>{{ t('chart_eps_basis', { unit: unitLabel }) }}</dd></div>
           </dl>
           <div class="valuation-chart__table-wrap">
@@ -116,9 +116,14 @@ import { computed, onBeforeUnmount, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { api } from '../api'
 import { buildAnnualComparison, seriesSegments, valueAxis } from '../lib/valuationCharts'
+import { chartBasisKind, chartDefinitionKeys } from '../lib/chartBasis'
 
 const MAX_YEARS = 10
-const props = defineProps({ symbol: { type: String, required: true }, currency: { type: String, default: '' } })
+const props = defineProps({
+  symbol: { type: String, required: true },
+  currency: { type: String, default: '' },
+  cashflowBasis: { type: String, default: '' },
+})
 const { t } = useI18n()
 const rows = ref([])
 const loading = ref(true)
@@ -127,6 +132,7 @@ const failedCash = ref(false)
 let requestToken = 0
 
 const unitLabel = computed(() => t('chart_eps_unit', { currency: props.currency || '—' }))
+const definitionKeys = computed(() => chartDefinitionKeys(chartBasisKind(props.symbol, props.cashflowBasis)))
 const bothFailed = computed(() => !loading.value && failedEps.value && failedCash.value)
 const retryable = computed(() => failedEps.value || failedCash.value)
 const anyData = computed(() => rows.value.some((row) => row.eps !== null || row.cash !== null))
