@@ -68,6 +68,7 @@
 
 ## 验证范围与仍未完成
 
+- 首次推送后的远端 `npm run test` 仅 `tests/unit/v4-identity-rescore.test.js` 失败：本地 Windows 工作副本中两份输入 JSON 是 CRLF，摘要把原始字节哈希写进了 LF 的 Git 内容，Linux 检出因此不一致。已让 `scripts/research/v4-identity-rescore-summary.mjs` 的 `fileSha` 把换行统一为 LF 后哈希，并重算摘要中 `wiki`、`correctedQuotes` 两条哈希；`npm run research:v4:identity-rescore:check` 返回 `ok:true`，定向单测 5 条及 lint 通过。这是校验的跨平台修正，不改任何研究结论或原始证据。
 - 最终源码与刷新数据的自动验证已跑完：`npm run verify`（环境 `PW_PREVIEW_PORT=14173`、`VITE_BASE=/valueprobe/`）退出 0，含 lint、104 文件 / 1050 条单元测试、17 条 `test:real`、`signals:check` 活动 26、`verify:data --check-lineage` 及 partial 提示、生产构建与静态 smoke；全量 Playwright 126 通过、3 跳过（预构建预览用例）、0 失败。默认预览端口 4173 本机 `listen EACCES`，换允许端口后同样的 smoke 全通过。`npm run acceptance:ui` 为 `pass-automated`；详细证据见 [UI 验收报告](V4_UI_ACCEPTANCE_2026-12-20.md)，已运行过的不等于已经证明全量交接完成。
 - UI 验收仍是 mock API 下 Chromium 自动采集；缩放通过 CDP 等效视口与 DPR，不是原生快捷键；没有真实屏幕阅读器。
 - **尚未执行未读代码者的三分钟可读性试用**：需要真人用首屏回答当前价要求什么、更严假设后是否仍有折价、试算后如何恢复，并记录卡点。这是一项待办，不是自动化通过所能替代。

@@ -20,7 +20,8 @@ const FILES = {
 }
 const sha256 = (bytes) => createHash('sha256').update(bytes).digest('hex')
 const read = (root, rel) => JSON.parse(readFileSync(resolve(root, rel), 'utf8'))
-const fileSha = (root, rel) => sha256(readFileSync(resolve(root, rel)))
+// Hash the LF form stored in Git, not a platform checkout's CRLF conversion.
+const fileSha = (root, rel) => sha256(readFileSync(resolve(root, rel), 'utf8').replace(/\r\n/g, '\n'))
 
 function scoreView (score) {
   return {
