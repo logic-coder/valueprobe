@@ -64,4 +64,16 @@ describe('SEC 10-K fallback fundamentals', () => {
       unit_unreconciled: true,
     })
   })
+  it('keeps the rendered statement currency evidence instead of assuming USD', async () => {
+    const titled = (name, html) => '<table><tr><th class="tl" colspan="2"><strong>' + name + ' - USD ($)<br> $ in Millions</strong></th></tr>' + html + '</table>'
+    expect(parseSecReport(earningsHtml).currency).toBeNull()
+    const usdText = async (url) => {
+      if (url.endsWith('R4.htm')) return titled('Consolidated Statements of Earnings', earningsHtml)
+      if (url.endsWith('R8.htm')) return titled('Consolidated Statements of Cash Flows', cashHtml)
+      return readText(url)
+    }
+    const pack = await filingFactsFor({ symbol: 'NYSE:BRK.B', cik: 1067983, submissions, shareClass: 'B', readText: usdText })
+    expect(pack.fields).toMatchObject({ reporting_currency: 'USD', per_share_currency: 'USD', unit_unreconciled: false })
+    expect(pack.fields.reporting_currency_source).toContain('/R8.htm')
+  })
 })

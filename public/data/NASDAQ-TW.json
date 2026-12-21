@@ -1,11 +1,11 @@
 {
-  "as_of": "2026-11-26",
+  "as_of": "2026-12-21",
   "symbol": "TW",
   "exchange_": "NASDAQ",
   "company": "Tradeweb Markets Inc.",
   "currency": "$",
-  "price": "$127.02",
-  "quote_as_of": "2026-12-11",
+  "price": "$124.14",
+  "quote_as_of": "2026-12-18",
   "quote_source": "tencent-kline",
   "ttm_eps": 4.26,
   "ttm_eps_nri": 4.26,
@@ -29,6 +29,11 @@
   "eps_period": "TTM",
   "eps_as_of": "2026-09-30",
   "eps_source": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001758730.json",
+  "reporting_currency": "USD",
+  "reporting_currency_source": "us-gaap:NetCashProvidedByUsedInOperatingActivities:USD:2025-12-31:0001758730-26-000015",
+  "per_share_currency": "USD",
+  "per_share_fx_to_quote": null,
+  "unit_unreconciled": false,
   "predictability": 5,
   "financials": {
     "annual": [
@@ -52,7 +57,7 @@
       },
       {
         "date": "2018-12",
-        "eps_without_nri": 0.13,
+        "eps_without_nri": null,
         "revenue_per_share": 0.8295,
         "operating_income_per_share": 0.1483,
         "ebitda_per_share": null,
@@ -587,40 +592,6 @@
         0.1887
       ]
     ],
-    "eps_without_nri": [
-      [
-        "2018-12",
-        0.13
-      ],
-      [
-        "2019-12",
-        0.54
-      ],
-      [
-        "2020-12",
-        0.88
-      ],
-      [
-        "2021-12",
-        1.09
-      ],
-      [
-        "2022-12",
-        1.48
-      ],
-      [
-        "2023-12",
-        1.71
-      ],
-      [
-        "2024-12",
-        2.33
-      ],
-      [
-        "2025-12",
-        3.78
-      ]
-    ],
     "book_value_per_share": [
       [
         "2018-12",
@@ -655,6 +626,36 @@
         10.2822
       ]
     ],
+    "eps_without_nri": [
+      [
+        "2019-12",
+        0.54
+      ],
+      [
+        "2020-12",
+        0.88
+      ],
+      [
+        "2021-12",
+        1.09
+      ],
+      [
+        "2022-12",
+        1.48
+      ],
+      [
+        "2023-12",
+        1.71
+      ],
+      [
+        "2024-12",
+        2.33
+      ],
+      [
+        "2025-12",
+        3.78
+      ]
+    ],
     "net_income": [
       [
         "2019-12",
@@ -685,10 +686,5 @@
         812792000
       ]
     ]
-  },
-  "reporting_currency": "USD",
-  "reporting_currency_source": "us-gaap:NetCashProvidedByUsedInOperatingActivities:USD:2025-12-31:0001758730-26-000015",
-  "per_share_currency": "USD",
-  "per_share_fx_to_quote": null,
-  "unit_unreconciled": false
+  }
 }

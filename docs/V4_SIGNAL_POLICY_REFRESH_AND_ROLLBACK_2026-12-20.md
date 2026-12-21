@@ -1,6 +1,6 @@
 # V4.4 信号刷新、暂停与回退链路（§5.2–§5.3）
 
-日期：2026-12-20。基线提交 `0ab65f4df77e57164f589e09deeeb02cdacba5e5`；本报告记录其上的本地候选改动，**尚未推送或部署**。它不改变估值权重、政策哈希、历史研究输入或独立审批状态。
+日期：2026-12-20。基线提交 `0ab65f4df77e57164f589e09deeeb02cdacba5e5`；本报告记录其上的当时本地候选改动（当时尚未推送或部署），实现随后进入 `39f308b`。它不改变估值权重、政策哈希、历史研究输入或独立审批状态。文中的工件哈希、计数和 release 是 2026-12-20 快照的历史值；[2026-12-21 刷新复核](V4_REFRESH_RELEASE_REVIEW_2026-12-21.md) 记录了刷新后的当前值。
 
 ## 本批解决什么
 
@@ -27,7 +27,7 @@
 ## §5.2 一条生成链与同一 release
 
 - 纯计算：`computeComparableSignalPolicy({ v3, v4, legacy, rule, batch })` 接受显式规则和内存工件；`buildComparableSignalPolicyFromArtifacts` 保留磁盘/基线校验。`buildSignalArtifactForBatch` 选择 active/paused；`buildCurrentV3Artifact` 用同批数据按 v3 规则生成当期对照。fixture 传不同 `generatedAt` 或利率会由共同批次标志暴露，不能仅凭“数量仍为 52”认定同批。
-- 新文件 `public/data/intrinsic/v3-current.json` SHA-256 `5c2a3859dd7605cbdce1076d1ed58e1f362f61bfed41c859fcfca83458c9a91b` 是当期 v3 对照；冻结的 `public/data/intrinsic/v3.json` 仍是历史输入。两者角色在信号的 `sources.v3` 里可区分。
+- 新文件 `public/data/intrinsic/v3-current.json` 文件 SHA-256 `c375177749bb8f3f8dbedcc80bad14400d44cad7dc3eed59f2b9ae08612fe331`（其 `policyHash` 为 `5c2a3859dd7605cbdce1076d1ed58e1f362f61bfed41c859fcfca83458c9a91b`）是当期 v3 对照；冻结的 `public/data/intrinsic/v3.json` 仍是历史输入。两者角色在信号的 `sources.v3` 里可区分。
 - `scripts/snapshot.mjs` 在临时批次里先写 v4、v3-current 与选中信号，再写带 `SIGNAL_MANIFEST_EXTRAS` 的 manifest/publish；`scripts/policy-values.mjs` 的普通重建走同一个 `buildSignalArtifactForBatch`。`snapshot-install` 的发布物清单加入两项，安装备份/恢复覆盖它们；`scripts/verify-data.mjs` 校验两项及 manifest 哈希。当前 manifest 1123 个文件。
 - 老信号文件被新工件/旧内容或不一致批次篡改时 `verifySignalPolicy` 报 `committed signal artifact differs from deterministic rebuild`；缺 v4 报价按排除原因记录。测试把 HKSE:00001 价格 65.25 改为 66.00，同批重建后 v3Margin=0.3304、v4Margin=anchoredMargin=0.198，v4 与 v3-current 的来源哈希跟新工件一致，旧 baseline `inputsMatchBaseline=false`。新工件配旧 signals 会失败；写入新批次后通过。
 

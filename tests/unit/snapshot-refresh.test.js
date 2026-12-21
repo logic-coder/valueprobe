@@ -104,6 +104,22 @@ describe('incremental snapshot refresh', () => {
     await expect(read('https://data.sec.gov/missing')).rejects.toThrow('404')
     expect(fetcher).toHaveBeenCalledTimes(3)
   })
+  it('bounds parallel supplier lanes when the refresh opts in', async () => {
+    let active = 0
+    let peak = 0
+    const fetcher = vi.fn(async () => {
+      active++
+      peak = Math.max(peak, active)
+      await new Promise(resolve => setTimeout(resolve, 10))
+      active--
+      return new Response('{"ok":true}')
+    })
+    const read = transport({ fetcher, headers: {}, lanes: 2 })
+    await Promise.all(Array.from({ length: 6 }, (_, i) => read('https://data.sec.gov/lane-' + i)))
+    expect(fetcher).toHaveBeenCalledTimes(6)
+    expect(peak).toBe(2)
+    expect(() => transport({ fetcher, headers: {}, lanes: 0 })).toThrow('lanes must be an integer from 1 to 4')
+  })
   it('falls back to a dated close only from the listing that was asked for', () => {
     expect(tencentKlineSymbol('SHSE', '600519')).toBe('sh600519')
     expect(tencentKlineSymbol('SZSE', '000001')).toBe('sz000001')

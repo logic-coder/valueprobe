@@ -71,6 +71,26 @@ describe('legal messages', () => {
     expect(legalMessages['zh-hans'].disc_estimate).toContain('非投资建议')
     expect(legalMessages['en-us'].disc_estimate.toLowerCase()).toContain('not investment advice')
   })
+
+  it('describes the cash base and uncertain-growth terminal without overstating them', () => {
+    const zh = legalMessages['zh-hans']
+    const en = legalMessages['en-us']
+    expect(zh.method_cash_upside).toContain('中位数为正')
+    expect(zh.method_cash_upside).not.toContain('均须为正')
+    expect(en.method_cash_upside).toContain('provided that their median is positive')
+    expect(en.method_cash_upside).not.toContain('consecutive positive fiscal years')
+    const enText = JSON.parse(read('src/i18n/en-US.json'))
+    expect(enText.basis_line).toContain('Per-share base')
+    expect(enText.basis_line).not.toContain('EPS {base}')
+    for (const message of [zh.method_rule_growth, zh.method_rule_horizon, zh.method_rule_band]) {
+      expect(message).toContain('0%')
+    }
+    expect(zh.method_rule_band).toContain('默认值与区间各情景的终值增速均为 0%')
+    expect(en.method_rule_band).toContain('terminal growth is 0% for the default and every range scenario')
+    expect(zh.warning_NO_WINDOW_ZERO_START).toContain('报告币种的默认终值增速')
+    expect(en.warning_NO_WINDOW_ZERO_START).toContain('reporting currency')
+    expect(enText.dcf_terminal_desc).not.toContain('default growth rate of 4%')
+  })
 })
 
 describe('README gates', () => {

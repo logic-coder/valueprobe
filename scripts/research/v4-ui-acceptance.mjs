@@ -172,14 +172,14 @@ try {
           check(inside, id + " all first-screen answers inside viewport")
           check(observed.answers["dcf-identity"].text.includes("SHSE:601398") && observed.answers["dcf-identity"].text.includes("CNY"), id + " identity and currency")
           check(observed.answers["dcf-identity"].text.includes("工商银行") && observed.heading === "工商银行", id + " security name and page heading agree")
-          check(observed.answers["dcf-quote-date"].text.includes("2026-12-11"), id + " quote date")
-          check(observed.answers["dcf-reference-price"].text.includes("8.93"), id + " reference price")
+          check(observed.answers["dcf-quote-date"].text.includes("2026-12-18"), id + " quote date")
+          check(observed.answers["dcf-reference-price"].text.includes("8.73"), id + " reference price")
           check(observed.answers["dcf-fair-value"].text.includes("10.72"), id + " default value")
-          check(observed.answers["dcf-margin-of-safety"].text.includes("16.70%"), id + " margin")
+          check(observed.answers["dcf-margin-of-safety"].text.includes("18.56%"), id + " margin")
           check(observed.answers["reverse-growth"].text.includes("8.80%") && observed.answers["reverse-growth"].text.includes("10.66") && observed.answers["reverse-growth"].text.includes("10.75"), id + " implied-growth domain reason")
-          check(observed.answers["conservative-margin"].text.includes("6.69%"), id + " conservative margin")
+          check(observed.answers["conservative-margin"].text.includes("8.78%"), id + " conservative margin")
           check(observed.answers["conservative-rule"].text.includes("80%") && observed.answers["conservative-rule"].text.includes("11%"), id + " stress inputs and from/to")
-          check(observed.answers["conservative-crossing"].text.includes("16.70%") && observed.answers["conservative-crossing"].text.includes("6.69%"), id + " stress crossing retains both margins")
+          check(observed.answers["conservative-crossing"].text.includes("18.56%") && observed.answers["conservative-crossing"].text.includes("8.78%"), id + " stress crossing retains both margins")
         } finally { await context.close() }
       }
     }
@@ -192,7 +192,7 @@ try {
       const page = await context.newPage()
       await mockApi(page)
       await page.goto(base + "/#/stock/HKSE:01109/dcf", { waitUntil: "domcontentloaded" })
-      await waitForValue(page, "23.36")
+      await waitForValue(page, "23.20")
       await page.waitForTimeout(300)
       const observed = await capture(page)
       const comparability = clean(await page.getByTestId("dcf-comparability").innerText())
@@ -207,7 +207,7 @@ try {
       report.states.push(entry)
       check(observed.answers["dcf-identity"].text.includes("华润置地") && observed.answers["dcf-identity"].text.includes("HKSE:01109") && observed.answers["dcf-identity"].text.includes("HKD"), "not-comparable identity")
       check(observed.heading === "华润置地" && observed.documentTitle === "华润置地 · valueprobe", "not-comparable heading and title agree with identity")
-      check(observed.answers["dcf-fair-value"].text.includes("23.36"), "not-comparable scenario value")
+      check(observed.answers["dcf-fair-value"].text.includes("23.20"), "not-comparable scenario value")
       check(comparability === "情景值", "not-comparable shows the scenario label")
       check(!observed.answers["dcf-margin-of-safety"].present, "not-comparable has no numeric margin injected")
       check(comparabilityReason.includes("现金与盈利证据不足以支撑一个点估计") && comparabilityReason.includes("按情景阅读"), "not-comparable pill explains why on hover")
@@ -268,7 +268,7 @@ try {
       report.states.push(entry)
       check(state === "missing" && observed.answers["dcf-reference-price"].text === "—", "no-quote shows missing reference price")
       check(observed.answers["dcf-fair-value"].text.includes("10.72"), "no-quote keeps default value")
-      check(!(observed.answers["dcf-margin-of-safety"].text || "").includes("16.70%"), "no-quote does not keep a numeric margin")
+      check((observed.answers["dcf-margin-of-safety"].text || "").includes("n/a") && !(observed.answers["dcf-margin-of-safety"].text || "").includes("18.56%"), "no-quote replaces the numeric margin with n/a")
       check((observed.answers["reverse-growth"].text || "").includes("缺少参考报价") && (observed.answers["reverse-growth"].text || "").includes("CNY"), "no-quote gives original-currency next action")
       check(unavailable.includes("缺少参考报价") || unavailable.includes("报价"), "no-quote chart explains the missing reference price")
       check(chartShown >= 1, "no-quote earnings chart still renders")
@@ -282,7 +282,7 @@ try {
       const page = await context.newPage()
       await mockApi(page)
       await page.goto(base + "/#/stock/NASDAQ:CMCSA/dcf", { waitUntil: "domcontentloaded" })
-      await waitForValue(page, "83.86")
+      await waitForValue(page, "82.60")
       await page.waitForTimeout(300)
       const observed = await capture(page)
       const note = await page.getByTestId("comparison-note").innerText()
@@ -292,8 +292,8 @@ try {
       const entry = { id: "state-unit-rejected", width: 390, height: 844, locale: "zh-hans", theme: "light", observed, comparisonNote: clean(note), unitState, bridgeCount, earningsCount, ...(await shot(page, "state-unit-rejected-390-zh-hans-light")) }
       report.states.push(entry)
       check(observed.answers["dcf-identity"].text.includes("COMCAST") && observed.answers["dcf-identity"].text.includes("NASDAQ:CMCSA") && observed.answers["dcf-identity"].text.includes("USD"), "unit-rejected identity")
-      check(observed.heading === "COMCAST CORPORATION" && observed.documentTitle === "COMCAST CORPORATION · valueprobe", "unit-rejected heading and title agree with identity")
-      check(observed.answers["dcf-fair-value"].text.includes("83.86"), "unit-rejected still shows the published value")
+      check(observed.heading === "COMCAST CORP" && observed.documentTitle === "COMCAST CORP · valueprobe", "unit-rejected heading and title agree with identity")
+      check(observed.answers["dcf-fair-value"].text.includes("82.60"), "unit-rejected still shows the published value")
       check(!observed.answers["dcf-margin-of-safety"].present, "unit-rejected has no margin")
       check(entry.comparisonNote.includes("财报每股单位与报价单位尚未确认"), "unit-rejected states the reason")
       check(unitState === "unreconciled" && bridgeCount === 0 && earningsCount === 0, "unit-rejected hides both misleading charts")
@@ -325,7 +325,7 @@ try {
       const failedObserved = await capture(page)
       const failureText = clean(await cash.getByRole("alert").innerText())
       report.states.push({ id: "state-request-failure", width: 390, height: 844, locale: "zh-hans", theme: "light", observed: failedObserved, alert: failureText, earningsCashImageCount: await cash.getByRole("img").count(), ...(await shot(page, "state-request-failure-390-zh-hans-light", true)) })
-      check(failedObserved.answers["dcf-fair-value"].text.includes("10.72") && failedObserved.answers["dcf-margin-of-safety"].text.includes("16.70%"), "failure leaves valuation usable")
+      check(failedObserved.answers["dcf-fair-value"].text.includes("10.72") && failedObserved.answers["dcf-margin-of-safety"].text.includes("18.56%"), "failure leaves valuation usable")
       check(failureText.includes("年度每股数据暂时无法取得") && failureText.includes("重试"), "failure explains itself and offers retry")
       withhold = false
       await cash.getByRole("button", { name: "重试图表数据" }).click()
@@ -368,9 +368,9 @@ try {
       await page.getByTestId("earnings-cash-table").waitFor({ state: "visible", timeout: 5000 })
       const bridgeTable = clean(await page.getByTestId("valuation-bridge-table").innerText())
       const cashTable = clean(await page.getByTestId("earnings-cash-table").innerText())
-      check(bridgeTable.includes("9.57") && bridgeTable.includes("8.93") && bridgeTable.includes("10.72"), "keyboard-opened bridge table carries price/default/stress values")
+      check(bridgeTable.includes("9.57") && bridgeTable.includes("8.73") && bridgeTable.includes("10.72"), "keyboard-opened bridge table carries price/default/stress values")
       check(cashTable.includes("5.03") && cashTable.includes("+4.03"), "keyboard-opened earnings/cash table carries exact values")
-      report.interactions.keyboard = { viewport: "1440x1000", locale: "zh-hans", theme: "light", adjustFocused: true, afterEnter: focusAfter, assumptionsTop: Math.round(assumptionsBox?.y ?? -1), headerBottom: Math.round((header?.y ?? 0) + (header?.height ?? 0)), bridgeTableOpenedByEnter: true, cashTableOpenedBySpace: true, bridgeValues: ["9.57", "8.93", "10.72"], cashValues: ["5.03", "+4.03"], ...(await shot(page, "keyboard-chart-tables-open-1440-zh-hans-light", true)) }
+      report.interactions.keyboard = { viewport: "1440x1000", locale: "zh-hans", theme: "light", adjustFocused: true, afterEnter: focusAfter, assumptionsTop: Math.round(assumptionsBox?.y ?? -1), headerBottom: Math.round((header?.y ?? 0) + (header?.height ?? 0)), bridgeTableOpenedByEnter: true, cashTableOpenedBySpace: true, bridgeValues: ["9.57", "8.73", "10.72"], cashValues: ["5.03", "+4.03"], ...(await shot(page, "keyboard-chart-tables-open-1440-zh-hans-light", true)) }
     } finally { await context.close() }
   }
 
@@ -395,8 +395,8 @@ try {
       await page.waitForFunction(() => document.querySelector(".signals__card")?.hasAttribute("open"))
       const card = { company: clean(await first.locator(".signals__card-name").innerText()).slice(0, 120), text: clean(await first.innerText()).slice(0, 500), href: await first.locator(".signals__card-details a").getAttribute("href") }
       report.interactions.touch = { viewport: "390x844", locale: "zh-hans", theme: "light", mobile: true, signalCardCount: count, before, card, ...(await shot(page, "touch-signal-card-open-390-zh-hans-light")) }
-      check(count === 52 && await page.locator(".signals__scroll").isHidden(), "phone uses 52 expandable cards, not the desktop table")
-      check(before.detailsHidden && card.text.includes("HK$ 98.56") && card.text.includes("2026-12-11") && card.href === "#/stock/HKSE:00001/dcf", "touch opens compact signal details with v3 evidence and next link")
+      check(count === 26 && await page.locator(".signals__scroll").isHidden(), "phone uses 26 expandable cards, not the desktop table")
+      check(before.detailsHidden && card.text.includes("HK$ 97.89") && card.text.includes("2026-12-18") && card.href === "#/stock/HKSE:00001/dcf", "touch opens compact signal details with v3 evidence and next link")
       await gotoDcf(page)
       const slider = page.getByRole("slider", { name: "折现率" })
       await slider.scrollIntoViewIfNeeded()

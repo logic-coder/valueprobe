@@ -1,11 +1,11 @@
 {
-  "as_of": "2026-11-26",
+  "as_of": "2026-12-21",
   "symbol": "KNTK",
   "exchange_": "NYSE",
   "company": "KINETIK HOLDINGS INC.",
   "currency": "$",
-  "price": "$56.61",
-  "quote_as_of": "2026-12-11",
+  "price": "$58.24",
+  "quote_as_of": "2026-12-18",
   "quote_source": "tencent-kline",
   "ttm_eps": 3.09,
   "ttm_eps_nri": 3.09,
@@ -29,20 +29,25 @@
   "eps_period": "TTM",
   "eps_as_of": "2026-09-30",
   "eps_source": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001692787.json",
+  "reporting_currency": "USD",
+  "reporting_currency_source": "us-gaap:NetCashProvidedByUsedInOperatingActivities:USD:2025-12-31:0001692787-26-000048",
+  "per_share_currency": "USD",
+  "per_share_fx_to_quote": null,
+  "unit_unreconciled": false,
   "predictability": 2,
   "financials": {
     "annual": [
       {
         "date": "2016-12",
-        "eps_without_nri": 0,
-        "revenue_per_share": null,
+        "eps_without_nri": null,
+        "revenue_per_share": 0,
         "operating_income_per_share": 0,
         "ebitda_per_share": null,
         "free_cash_flow_per_share": 0,
         "depreciation_amortization_per_share": 0,
         "share_based_comp_per_share": null,
         "dividends_per_share": null,
-        "book_value_per_share": 0.0786,
+        "book_value_per_share": 0.2357,
         "quality_facts_searched": true,
         "equity_securities_fv_ni_gain_loss": 0,
         "net_income": -2376,
@@ -53,14 +58,14 @@
       {
         "date": "2017-12",
         "eps_without_nri": -0.075,
-        "revenue_per_share": null,
-        "operating_income_per_share": -0.0154,
+        "revenue_per_share": 0.0608,
+        "operating_income_per_share": -0.0463,
         "ebitda_per_share": null,
         "free_cash_flow_per_share": 0,
-        "depreciation_amortization_per_share": 0.008,
+        "depreciation_amortization_per_share": 0.0241,
         "share_based_comp_per_share": null,
         "dividends_per_share": null,
-        "book_value_per_share": 0.7443,
+        "book_value_per_share": 2.2329,
         "quality_facts_searched": true,
         "equity_securities_fv_ni_gain_loss": 0,
         "net_income": -187108,
@@ -71,7 +76,7 @@
       {
         "date": "2018-12",
         "eps_without_nri": -0.1275,
-        "revenue_per_share": null,
+        "revenue_per_share": 0.1108,
         "operating_income_per_share": -0.0177,
         "ebitda_per_share": null,
         "free_cash_flow_per_share": -0.1203,
@@ -89,7 +94,7 @@
       {
         "date": "2019-12",
         "eps_without_nri": -23.925,
-        "revenue_per_share": null,
+        "revenue_per_share": 0.4531,
         "operating_income_per_share": -4.29,
         "ebitda_per_share": null,
         "free_cash_flow_per_share": null,
@@ -225,42 +230,46 @@
   },
   "share_basis_unverified": true,
   "history": {
-    "eps_without_nri": [
+    "revenue_per_share": [
       [
         "2016-12",
         0
       ],
       [
         "2017-12",
-        -0.075
+        0.0608
       ],
       [
         "2018-12",
-        -0.1275
+        0.1108
       ],
       [
         "2019-12",
-        -23.925
+        0.4531
       ],
       [
         "2020-12",
-        0
+        6.312
       ],
       [
         "2021-12",
-        0
+        10.1878
       ],
       [
         "2022-12",
-        1.47
+        7.3347
       ],
       [
         "2023-12",
-        2.52
+        8.594
+      ],
+      [
+        "2024-12",
+        24.6682
       ],
       [
         "2025-12",
-        2.63
+        28.1559
       ]
     ],
     "operating_income_per_share": [
@@ -270,7 +279,7 @@
       ],
       [
         "2017-12",
-        -0.0154
+        -0.0463
       ],
       [
         "2018-12",
@@ -350,7 +359,7 @@
       ],
       [
         "2017-12",
-        0.008
+        0.0241
       ],
       [
         "2018-12",
@@ -388,11 +397,11 @@
     "book_value_per_share": [
       [
         "2016-12",
-        0.0786
+        0.2357
       ],
       [
         "2017-12",
-        0.7443
+        2.2329
       ],
       [
         "2018-12",
@@ -655,30 +664,38 @@
         7.8588
       ]
     ],
-    "revenue_per_share": [
+    "eps_without_nri": [
+      [
+        "2017-12",
+        -0.075
+      ],
+      [
+        "2018-12",
+        -0.1275
+      ],
+      [
+        "2019-12",
+        -23.925
+      ],
       [
         "2020-12",
-        6.312
+        0
       ],
       [
         "2021-12",
-        10.1878
+        0
       ],
       [
         "2022-12",
-        7.3347
+        1.47
       ],
       [
         "2023-12",
-        8.594
-      ],
-      [
-        "2024-12",
-        24.6682
+        2.52
       ],
       [
         "2025-12",
-        28.1559
+        2.63
       ]
     ],
     "share_based_comp_per_share": [
@@ -707,10 +724,5 @@
         0.9992
       ]
     ]
-  },
-  "reporting_currency": "USD",
-  "reporting_currency_source": "us-gaap:NetCashProvidedByUsedInOperatingActivities:USD:2025-12-31:0001692787-26-000048",
-  "per_share_currency": "USD",
-  "per_share_fx_to_quote": null,
-  "unit_unreconciled": false
+  }
 }

@@ -1,11 +1,11 @@
 {
-  "as_of": "2026-11-26",
+  "as_of": "2026-12-21",
   "symbol": "MDGL",
   "exchange_": "NASDAQ",
   "company": "MADRIGAL PHARMACEUTICALS, INC.",
   "currency": "$",
-  "price": "$471.77",
-  "quote_as_of": "2026-12-11",
+  "price": "$454.33",
+  "quote_as_of": "2026-12-18",
   "quote_source": "tencent-kline",
   "ttm_eps": -12.85,
   "ttm_eps_nri": -12.85,
@@ -29,6 +29,11 @@
   "eps_period": "FY",
   "eps_as_of": "2025-12-31",
   "eps_source": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001157601.json",
+  "reporting_currency": "USD",
+  "reporting_currency_source": "us-gaap:NetCashProvidedByUsedInOperatingActivities:USD:2025-12-31:0001628280-26-009514",
+  "per_share_currency": "USD",
+  "per_share_fx_to_quote": null,
+  "unit_unreconciled": false,
   "predictability": 1,
   "financials": {
     "annual": [
@@ -87,6 +92,24 @@
         "capex_per_share": null
       },
       {
+        "date": "2012-12",
+        "eps_without_nri": null,
+        "revenue_per_share": 0.0031,
+        "operating_income_per_share": null,
+        "ebitda_per_share": null,
+        "free_cash_flow_per_share": null,
+        "depreciation_amortization_per_share": null,
+        "share_based_comp_per_share": null,
+        "dividends_per_share": null,
+        "book_value_per_share": null,
+        "quality_facts_searched": true,
+        "equity_securities_fv_ni_gain_loss": 0,
+        "net_income": null,
+        "operating_income": -60941000,
+        "operating_cash_flow_per_share": null,
+        "capex_per_share": null
+      },
+      {
         "date": "2016-12",
         "eps_without_nri": null,
         "revenue_per_share": null,
@@ -107,7 +130,7 @@
       {
         "date": "2017-12",
         "eps_without_nri": null,
-        "revenue_per_share": null,
+        "revenue_per_share": 0,
         "operating_income_per_share": -0.6793,
         "ebitda_per_share": null,
         "free_cash_flow_per_share": -0.4755,
@@ -125,7 +148,7 @@
       {
         "date": "2018-12",
         "eps_without_nri": null,
-        "revenue_per_share": null,
+        "revenue_per_share": 0,
         "operating_income_per_share": -0.862,
         "ebitda_per_share": null,
         "free_cash_flow_per_share": -0.5409,
@@ -143,7 +166,7 @@
       {
         "date": "2019-12",
         "eps_without_nri": null,
-        "revenue_per_share": null,
+        "revenue_per_share": 0,
         "operating_income_per_share": -2.0122,
         "ebitda_per_share": null,
         "free_cash_flow_per_share": -0.8856,
@@ -161,7 +184,7 @@
       {
         "date": "2020-12",
         "eps_without_nri": -13.09,
-        "revenue_per_share": null,
+        "revenue_per_share": 0,
         "operating_income_per_share": -13.3798,
         "ebitda_per_share": null,
         "free_cash_flow_per_share": -10.222,
@@ -179,7 +202,7 @@
       {
         "date": "2021-12",
         "eps_without_nri": -14.63,
-        "revenue_per_share": null,
+        "revenue_per_share": 0,
         "operating_income_per_share": -14.6646,
         "ebitda_per_share": null,
         "free_cash_flow_per_share": -11.1354,
@@ -331,6 +354,10 @@
         true
       ],
       [
+        "2012-12",
+        true
+      ],
+      [
         "2016-12",
         true
       ],
@@ -382,6 +409,10 @@
       ],
       [
         "2011-12",
+        0
+      ],
+      [
+        "2012-12",
         0
       ],
       [
@@ -439,6 +470,10 @@
         -45432000
       ],
       [
+        "2012-12",
+        -60941000
+      ],
+      [
         "2016-12",
         -25223000
       ],
@@ -477,6 +512,48 @@
       [
         "2025-12",
         -300097000
+      ]
+    ],
+    "revenue_per_share": [
+      [
+        "2012-12",
+        0.0031
+      ],
+      [
+        "2017-12",
+        0
+      ],
+      [
+        "2018-12",
+        0
+      ],
+      [
+        "2019-12",
+        0
+      ],
+      [
+        "2020-12",
+        0
+      ],
+      [
+        "2021-12",
+        0
+      ],
+      [
+        "2022-12",
+        0
+      ],
+      [
+        "2023-12",
+        0
+      ],
+      [
+        "2024-12",
+        8.4677
+      ],
+      [
+        "2025-12",
+        42.7204
       ]
     ],
     "operating_income_per_share": [
@@ -814,29 +891,6 @@
         "2025-12",
         0.0208
       ]
-    ],
-    "revenue_per_share": [
-      [
-        "2022-12",
-        0
-      ],
-      [
-        "2023-12",
-        0
-      ],
-      [
-        "2024-12",
-        8.4677
-      ],
-      [
-        "2025-12",
-        42.7204
-      ]
     ]
-  },
-  "reporting_currency": "USD",
-  "reporting_currency_source": "us-gaap:NetCashProvidedByUsedInOperatingActivities:USD:2025-12-31:0001628280-26-009514",
-  "per_share_currency": "USD",
-  "per_share_fx_to_quote": null,
-  "unit_unreconciled": false
+  }
 }

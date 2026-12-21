@@ -5,7 +5,7 @@ import { PRODUCTION_SIGNAL_RULE, meetsMarginThreshold } from '../../src/lib/comp
 
 const root = process.cwd()
 const read = (path) => JSON.parse(readFileSync(root + '/' + path, 'utf8'))
-const v3 = read('public/data/intrinsic/v3.json').entries
+const v3 = read('public/data/intrinsic/v3-current.json').entries
 const v4 = read('public/data/intrinsic/v4.json').entries
 const signals = read('public/data/signals.json')
 const baselineSignals = read('scripts/research/baseline-2026-12-20/files/public/data/signals.json')
@@ -57,7 +57,7 @@ describe('production signals match delivery and the independent rule', () => {
     const expected = Object.keys(v4).filter(independentlyEligible).sort()
     const actual = signals.rows.map((row) => row.symbol).sort()
     expect(actual).toEqual(expected)
-    expect(actual).toHaveLength(52)
+    expect(actual).toHaveLength(26)
     const legacy = new Set(baselineSignals.rows.map((row) => row.symbol))
     for (const symbol of expected) expect(legacy.has(symbol)).toBe(true)
     expect(signals.summary.signals).toBe(expected.length)
@@ -88,7 +88,7 @@ describe('production signals match delivery and the independent rule', () => {
     }
   })
 
-  it('shows a margin in delivery exactly for the 344 individually comparable v4 quotes', () => {
+  it('shows a margin in delivery exactly for each individually comparable v4 quote', () => {
     let comparable = 0
     let hidden = 0
     for (const [symbol, row] of Object.entries(summary)) {
@@ -102,8 +102,8 @@ describe('production signals match delivery and the independent rule', () => {
         hidden += 1
       }
     }
-    expect(comparable).toBe(344)
-    expect(hidden).toBe(1119 - 344)
+    expect(comparable).toBe(71)
+    expect(hidden).toBe(1119 - 71)
   })
 
   it('pins the named samples from the remediation handoff', () => {
@@ -111,8 +111,10 @@ describe('production signals match delivery and the independent rule', () => {
     expect(summary['NASDAQ:CMCSA']).toMatchObject({ comparisonEligible: false, marginOfSafety: null, comparisonStatus: 'unit_unverified' })
     expect(summary['HKSE:01109']).toMatchObject({ comparisonEligible: false, marginOfSafety: null })
     expect(summary['HKSE:01211']).toMatchObject({ comparisonEligible: false, marginOfSafety: null })
-    expect(summary['NASDAQ:MSFT'].comparisonEligible).toBe(true)
-    expect(summary['NASDAQ:MSFT'].marginOfSafety).toBe(v4['NASDAQ:MSFT'].marginOfSafety)
+    expect(summary['NASDAQ:MSFT'].comparisonEligible).toBe(false)
+    expect(summary['NASDAQ:MSFT'].marginOfSafety).toBeNull()
+    expect(summary['HKSE:00001'].comparisonEligible).toBe(true)
+    expect(summary['HKSE:00001'].marginOfSafety).toBe(v4['HKSE:00001'].marginOfSafety)
     expect(PRODUCTION_SIGNAL_RULE.thresholds.v4Margin).toBe(0.1)
   })
 })

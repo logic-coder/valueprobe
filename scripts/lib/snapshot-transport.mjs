@@ -14,8 +14,10 @@ export async function atomicWrite (path, bytes) {
   }
 }
 
-export function transport ({ headers, cacheDir, fetcher = fetch, timeout = 20_000, valid = () => true, onFetched }) {
+export function transport ({ headers, cacheDir, fetcher = fetch, timeout = 20_000, valid = () => true, onFetched, lanes = 1 }) {
+  if (!Number.isInteger(lanes) || lanes < 1 || lanes > 4) throw new Error('lanes must be an integer from 1 to 4')
   const queues = new Map()
+  let nextLane = 0
   const pending = new Map()
   const work = async (url, pace, queue) => {
     const cooldown = queue.waitUntil - Date.now()
@@ -68,8 +70,9 @@ export function transport ({ headers, cacheDir, fetcher = fetch, timeout = 20_00
       }
       const host = new URL(url).hostname
       const key = host.endsWith('.sec.gov') ? 'sec' : host.endsWith('.eastmoney.com') ? 'eastmoney' : host
-      const queue = queues.get(key) ?? { tail: Promise.resolve(), waitUntil: 0 }
-      queues.set(key, queue)
+      const pool = queues.get(key) ?? Array.from({ length: lanes }, () => ({ tail: Promise.resolve(), waitUntil: 0 }))
+      queues.set(key, pool)
+      const queue = pool[nextLane++ % pool.length]
       const response = queue.tail.then(() => work(url, key === 'sec' ? 190 : 140, queue))
       queue.tail = response.catch(() => {})
       const result = await response

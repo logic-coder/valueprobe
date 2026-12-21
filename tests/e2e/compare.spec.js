@@ -8,7 +8,7 @@ test.beforeEach(async ({ page }) => {
 })
 
 test('compares two symbols, best margin of safety first', async ({ page }) => {
-  await page.goto('/#/compare?s=SHSE:601398,NASDAQ:AAPL')
+  await page.goto('/#/compare?s=SHSE:601398,HKSE:00175')
   await expect(page.getByRole('heading', { level: 1, name: '并排比较' })).toBeVisible()
   await expect(page.locator('.cmp__table tbody tr')).toHaveCount(2, { timeout: 20000 })
   const values = await page.locator(MOS).allTextContents()
@@ -33,7 +33,7 @@ test('adds a symbol from the input and drops one from its row', async ({ page })
 test('preserves the published value when individual sources fail', async ({ page }) => {
   page.apiMock.fail = true
   await page.goto('/#/compare?s=NASDAQ:AAPL')
-  await expect(page.locator('.cmp__table tbody tr')).toContainText('138.70')
+  await expect(page.locator('.cmp__table tbody tr')).toContainText('136.65')
   await expect(page.locator('.cmp__failed')).toHaveCount(0)
 })
 

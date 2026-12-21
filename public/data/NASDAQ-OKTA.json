@@ -1,18 +1,18 @@
 {
-  "as_of": "2026-11-26",
+  "as_of": "2026-12-21",
   "symbol": "OKTA",
   "exchange_": "NASDAQ",
   "company": "Okta, Inc.",
   "currency": "$",
-  "price": "$195.5",
-  "quote_as_of": "2026-12-11",
+  "price": "$223.88",
+  "quote_as_of": "2026-12-18",
   "quote_source": "tencent-kline",
-  "ttm_eps": 1.66,
-  "ttm_eps_nri": 1.66,
+  "ttm_eps": 2.09,
+  "ttm_eps_nri": 2.09,
   "ttm_nonoperating_gain": null,
-  "ttm_net_income": 296000000,
-  "ttm_operating_income": 232000000,
-  "ttm_quality_as_of": "2026-07-31",
+  "ttm_net_income": 374000000,
+  "ttm_operating_income": 312000000,
+  "ttm_quality_as_of": "2026-10-31",
   "ttm_quality_facts_searched": true,
   "free_cash_flow_per_share": 4.8804,
   "tangible_book": 7.9257,
@@ -27,11 +27,34 @@
   "ebit_growth_10y": null,
   "cashflow_basis": null,
   "eps_period": "TTM",
-  "eps_as_of": "2026-07-31",
+  "eps_as_of": "2026-10-31",
   "eps_source": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001660134.json",
+  "reporting_currency": "USD",
+  "reporting_currency_source": "us-gaap:NetCashProvidedByUsedInOperatingActivities:USD:2026-01-31:0001660134-26-000020",
+  "per_share_currency": "USD",
+  "per_share_fx_to_quote": null,
+  "unit_unreconciled": false,
   "predictability": 1,
   "financials": {
     "annual": [
+      {
+        "date": "2016-12",
+        "eps_without_nri": null,
+        "revenue_per_share": null,
+        "operating_income_per_share": null,
+        "ebitda_per_share": null,
+        "free_cash_flow_per_share": null,
+        "depreciation_amortization_per_share": null,
+        "share_based_comp_per_share": null,
+        "dividends_per_share": null,
+        "book_value_per_share": null,
+        "quality_facts_searched": true,
+        "equity_securities_fv_ni_gain_loss": 0,
+        "net_income": -76302000,
+        "operating_income": -75988000,
+        "operating_cash_flow_per_share": null,
+        "capex_per_share": null
+      },
       {
         "date": "2017-12",
         "eps_without_nri": null,
@@ -227,6 +250,10 @@
   "history": {
     "quality_facts_searched": [
       [
+        "2016-12",
+        true
+      ],
+      [
         "2017-12",
         true
       ],
@@ -268,6 +295,10 @@
       ]
     ],
     "equity_securities_fv_ni_gain_loss": [
+      [
+        "2016-12",
+        0
+      ],
       [
         "2017-12",
         0
@@ -311,6 +342,10 @@
     ],
     "net_income": [
       [
+        "2016-12",
+        -76302000
+      ],
+      [
         "2017-12",
         -75056000
       ],
@@ -352,6 +387,10 @@
       ]
     ],
     "operating_income": [
+      [
+        "2016-12",
+        -75988000
+      ],
       [
         "2017-12",
         -74670000
@@ -663,10 +702,5 @@
         0.0502
       ]
     ]
-  },
-  "reporting_currency": "USD",
-  "reporting_currency_source": "us-gaap:NetCashProvidedByUsedInOperatingActivities:USD:2026-01-31:0001660134-26-000020",
-  "per_share_currency": "USD",
-  "per_share_fx_to_quote": null,
-  "unit_unreconciled": false
+  }
 }

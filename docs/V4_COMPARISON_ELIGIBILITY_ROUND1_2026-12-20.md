@@ -1,6 +1,6 @@
 # ValueProbe V4.4 比价资格统一（第一批 P0）与基线冻结
 
-日期：2026-12-20。工作区候选，**尚未提交/推送/部署**。基线提交 `fdc257e4c99261dafb51be1df38bc5777d69027b`；本批只改生产筛选资格与展示，不改估值口径、政策哈希、历史研究工件或部署授权。
+日期：2026-12-20。报告时是基线 `fdc257e4c99261dafb51be1df38bc5777d69027b` 上的本地候选（当时尚未提交/推送/部署），实现随后进入 `d5b2f58` 等提交。本批只改生产筛选资格与展示，不改估值口径、政策哈希、历史研究工件或部署授权。文中的 12 月 15 日快照计数和历史工件哈希是该报告的基线；[2026-12-21 刷新复核](V4_REFRESH_RELEASE_REVIEW_2026-12-21.md) 记录刷新后的当前值。
 
 ## 目标
 
@@ -47,7 +47,7 @@
 
 ## 页面与接口
 
-- `public/data/signals.json` 新规则（55710 字节）。SignalsPage 显示 V4.4 标题/规则/摘要/首要排除原因/报价日与原币/参考价/v3 交叉检查/v4 评估值与边际；下载同一 JSON。
+- `public/data/signals.json` 新规则（当时 55710 字节；加入显式 active 状态后的当前值见刷新复核）。SignalsPage 显示 V4.4 标题/规则/摘要/首要排除原因/报价日与原币/参考价/v3 交叉检查/v4 评估值与边际；下载同一 JSON。
 - `policy-delivery` summary/detail 增加 `comparisonEligible` / `comparisonReasons`，保留 `inputs.pointEstimateAllowed` 原始模型判断；不可比记录边际为空，可比但低于门槛的仍显示边际。
 - 方法页/文案：连续折现（收益率+6pp、10–30%、不向上取整、fallback 10%）、对称现金 2/3（±10% 两个方向）、终值增速按报告币种（CNY 3%、USD/HKD 4%）、区间与 v3 并集、对称 baseKind 标签、cross-listing 当前约 10.9%。
 
@@ -55,7 +55,7 @@
 
 - `npm run lint` 通过。
 - `npx vitest run tests/unit`：99 文件 / 1011 测试通过。
-- `npm run test:real`：17 通过；`signals:check` 通过；`research:v4:v43-forward-check` 通过；`verify:data` 通过（政策哈希 `d4373998216b…`、v4 工件 SHA `9024a0cd…` 未变、publish `rebuilt` 批次 `f7c6bd0dc1cb…`）。
+- `npm run test:real`：17 通过；`signals:check` 通过；`research:v4:v43-forward-check` 通过；`verify:data` 通过（报告时政策哈希 `d4373998216b…`、v4 工件 SHA `31a0d629cb63…` 未变、publish `rebuilt` 批次 `a619fdd16b79…`）。
 - `node scripts/research/v4-option3-v43-release-verify.mjs` 仍通过（历史 V4.3 release manifest 未动）。
 - `npm run smoke:pages`：构建成功；本机 4173 端口被系统保留（EACCES），用 `PW_PREVIEW_PORT=14173` 运行 `--built` 全部静态检查通过。
 - Playwright：`tests/e2e/signals.spec.js` 1 通过；`dcf/watchlist/compare/fidelity` 61 通过；新增 `tests/e2e/eligibility.spec.js` 3 通过（CMCSA 个体限制与列表/比较/自选一致、01109/01211 情景无默认边际、MSFT 改价/改增长/恢复/切股）；`test:e2e:upload` 7 通过。

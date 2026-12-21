@@ -88,17 +88,23 @@ describe('financial institution detector', () => {
   })
 
   it('keeps REITs and refiners on the owner model through industry evidence', () => {
+    // The refreshed provider now supplies free cash flow for both REITs; refining still lacks it.
+    const gaps = {
+      'NYSE-O': ['operating_income_per_share'],
+      'NYSE-WELL': ['operating_income_per_share'],
+      'NYSE-PSX': ['operating_income_per_share', 'free_cash_flow_per_share'],
+    }
     for (const [name, industry] of [['NYSE-O', 'reit'], ['NYSE-WELL', 'reit'], ['NYSE-PSX', 'refining']]) {
       const stock = loadSnapshot(name)
       expect(stock.financial_institution, name).toBeUndefined()
       expect(stock.industry, name).toBe(industry)
       expect(stock.classification_basis, name).toBe('industry')
-      expect(stock.data_gaps, name).toHaveLength(2)
+      expect(stock.data_gaps, name).toEqual(gaps[name])
     }
   })
 
   it('separates missing provider columns from the business classification', () => {
-    expect(dataGaps(loadSnapshot('NYSE-O').financials.annual)).toEqual(['operating_income_per_share', 'free_cash_flow_per_share'])
+    expect(dataGaps(loadSnapshot('NYSE-O').financials.annual)).toEqual(['operating_income_per_share'])
     expect(dataGaps(loadSnapshot('NYSE-CVX').financials.annual)).toEqual(['operating_income_per_share'])
     expect(classify(loadSnapshot('NYSE-O')).basis).toBe('industry')
     expect(classify(loadSnapshot('NYSE-CVX')).basis).toBe('none')

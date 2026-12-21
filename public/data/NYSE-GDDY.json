@@ -1,11 +1,11 @@
 {
-  "as_of": "2026-11-26",
+  "as_of": "2026-12-21",
   "symbol": "GDDY",
   "exchange_": "NYSE",
   "company": "GoDaddy Inc.",
   "currency": "$",
-  "price": "$102.85",
-  "quote_as_of": "2026-12-11",
+  "price": "$101.95",
+  "quote_as_of": "2026-12-18",
   "quote_source": "tencent-kline",
   "ttm_eps": 7.27,
   "ttm_eps_nri": 7.27,
@@ -29,13 +29,18 @@
   "eps_period": "TTM",
   "eps_as_of": "2026-09-30",
   "eps_source": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001609711.json",
-  "predictability": 3,
+  "reporting_currency": "USD",
+  "reporting_currency_source": "us-gaap:NetCashProvidedByUsedInOperatingActivities:USD:2025-12-31:0001609711-26-000010",
+  "per_share_currency": "USD",
+  "per_share_fx_to_quote": null,
+  "unit_unreconciled": false,
+  "predictability": 5,
   "financials": {
     "annual": [
       {
         "date": "2013-12",
         "eps_without_nri": null,
-        "revenue_per_share": null,
+        "revenue_per_share": 29.1248,
         "operating_income_per_share": null,
         "ebitda_per_share": null,
         "free_cash_flow_per_share": null,
@@ -53,7 +58,7 @@
       {
         "date": "2014-12",
         "eps_without_nri": null,
-        "revenue_per_share": null,
+        "revenue_per_share": 35.7312,
         "operating_income_per_share": null,
         "ebitda_per_share": null,
         "free_cash_flow_per_share": null,
@@ -70,8 +75,8 @@
       },
       {
         "date": "2015-12",
-        "eps_without_nri": 0,
-        "revenue_per_share": null,
+        "eps_without_nri": null,
+        "revenue_per_share": 27.3928,
         "operating_income_per_share": null,
         "ebitda_per_share": null,
         "free_cash_flow_per_share": null,
@@ -88,7 +93,7 @@
       },
       {
         "date": "2016-12",
-        "eps_without_nri": -0.02,
+        "eps_without_nri": null,
         "revenue_per_share": 23.1465,
         "operating_income_per_share": 0.6275,
         "ebitda_per_share": null,
@@ -279,6 +284,60 @@
   },
   "share_basis_unverified": true,
   "history": {
+    "revenue_per_share": [
+      [
+        "2013-12",
+        29.1248
+      ],
+      [
+        "2014-12",
+        35.7312
+      ],
+      [
+        "2015-12",
+        27.3928
+      ],
+      [
+        "2016-12",
+        23.1465
+      ],
+      [
+        "2017-12",
+        27.9564
+      ],
+      [
+        "2018-12",
+        33.32
+      ],
+      [
+        "2019-12",
+        37.4284
+      ],
+      [
+        "2020-12",
+        41.5444
+      ],
+      [
+        "2021-12",
+        47.7948
+      ],
+      [
+        "2022-12",
+        51.2469
+      ],
+      [
+        "2023-12",
+        28.0888
+      ],
+      [
+        "2024-12",
+        31.477
+      ],
+      [
+        "2025-12",
+        35.2088
+      ]
+    ],
     "quality_facts_searched": [
       [
         "2013-12",
@@ -493,70 +552,6 @@
       [
         "2025-12",
         1127300000
-      ]
-    ],
-    "eps_without_nri": [
-      [
-        "2015-12",
-        0
-      ],
-      [
-        "2016-12",
-        -0.02
-      ],
-      [
-        "2023-12",
-        9.08
-      ],
-      [
-        "2024-12",
-        6.45
-      ],
-      [
-        "2025-12",
-        6.22
-      ]
-    ],
-    "revenue_per_share": [
-      [
-        "2016-12",
-        23.1465
-      ],
-      [
-        "2017-12",
-        27.9564
-      ],
-      [
-        "2018-12",
-        33.32
-      ],
-      [
-        "2019-12",
-        37.4284
-      ],
-      [
-        "2020-12",
-        41.5444
-      ],
-      [
-        "2021-12",
-        47.7948
-      ],
-      [
-        "2022-12",
-        51.2469
-      ],
-      [
-        "2023-12",
-        28.0888
-      ],
-      [
-        "2024-12",
-        31.477
-      ],
-      [
-        "2025-12",
-        35.2088
       ]
     ],
     "operating_income_per_share": [
@@ -852,11 +847,20 @@
         "2025-12",
         0.17
       ]
+    ],
+    "eps_without_nri": [
+      [
+        "2023-12",
+        9.08
+      ],
+      [
+        "2024-12",
+        6.45
+      ],
+      [
+        "2025-12",
+        6.22
+      ]
     ]
-  },
-  "reporting_currency": "USD",
-  "reporting_currency_source": "us-gaap:NetCashProvidedByUsedInOperatingActivities:USD:2025-12-31:0001609711-26-000010",
-  "per_share_currency": "USD",
-  "per_share_fx_to_quote": null,
-  "unit_unreconciled": false
+  }
 }
