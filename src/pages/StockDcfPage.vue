@@ -29,7 +29,7 @@
       <section v-if="tabReady && (isManual || stockStore.stock)" class="panel chart-panel">
         <div class="panel__head"><h2 class="panel__title">{{ t('chart_title') }}</h2></div>
         <div class="panel__body">
-          <lazy-financial-chart :symbol="symbol" indicator="revenue_per_share" />
+          <valuation-evidence-charts :symbol="symbol" />
         </div>
       </section>
     </div>
@@ -42,13 +42,14 @@ import { useI18n } from 'vue-i18n'
 import { useQuasar } from 'quasar'
 import { useRoute } from 'vue-router'
 import { parseSymbol } from '../config/markets'
+import { modelAllowsComparison } from '../lib/comparisonEligibility'
 import { addRecent } from '../lib/recent'
 import { useStockStore } from '../store/stock'
 import { useDcfStore } from '../store/dcf'
 import { useDataStateStore } from '../store/dataState'
 import { usePolicyStore } from '../store/policy'
 import DcfTab from '../components/stock/DcfTab.vue'
-import LazyFinancialChart from '../components/LazyFinancialChart.vue'
+import ValuationEvidenceCharts from '../components/ValuationEvidenceCharts.vue'
 import DataStateBanner from '../components/DataStateBanner.vue'
 import StockNotFoundPage from './StockNotFoundPage.vue'
 
@@ -69,7 +70,7 @@ const isManual = computed(() => sourceStore.stateOf(symbol.value) === 'manual')
 const quoteReverseHint = computed(() => {
   const entry = policyStore.entryOf(symbol.value)
   if (!entry) return false
-  return entry.status !== 'ok' || entry.inputs?.pointEstimateAllowed !== true
+  return !modelAllowsComparison(entry).eligible
 })
 const settled = ref(false)
 const loading = ref(false)

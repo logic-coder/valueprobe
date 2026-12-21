@@ -4,6 +4,7 @@ import { toStock } from './stockRecord'
 import { symbolOf } from './fx'
 import { peerRow } from './peers'
 import { REASON } from './reasons'
+import { modelAllowsComparison, quoteAllowsComparison } from './comparisonEligibility'
 
 export function publishedListRow (stock, symbol, entry, translate, unavailable) {
   const row = entry
@@ -17,7 +18,8 @@ export function publishedRow (row, entry, translate, unavailable = false) {
   if (!entry) return { ...row, fairValue: null, mos: null, policyNote: translate(unavailable ? 'official_load_failed' : 'official_outside') }
   const status = quoteDateStatus(entry.price, entry.priceDate)
   const sameQuote = row.price === entry.price && row.asOf === entry.asOf
-  const pointEstimateAllowed = entry.inputs.pointEstimateAllowed !== false
+  const comparison = quoteAllowsComparison(entry)
+  const model = modelAllowsComparison(entry)
   return {
     ...row,
     name: entry.name || row.name,
@@ -28,11 +30,13 @@ export function publishedRow (row, entry, translate, unavailable = false) {
     pe: sameQuote ? row.pe : null,
     pb: sameQuote ? row.pb : null,
     fairValue: entry.comparisonStatus === 'cash_scenario' ? null : entry.value,
-    mos: pointEstimateAllowed ? entry.marginOfSafety : null,
+    mos: comparison.eligible ? entry.marginOfSafety : null,
     comparisonLabel: entry.inputs.comparability && entry.inputs.comparability !== 'comparable'
       ? translate('comparability_' + entry.inputs.comparability.replace('-', '_'))
       : entry.comparisonStatus ? translate('comparison_short_' + entry.comparisonStatus) : '',
-    pointEstimateAllowed,
+    pointEstimateAllowed: model.eligible,
+    comparisonEligible: comparison.eligible,
+    comparisonReasons: comparison.reasons,
     trialOnly: entry.reasons.includes(REASON.INDUSTRY_MODEL_PENDING),
     policyNote: entry.reasons.map((reason) => translate('reason_' + reason)).join(' · '),
   }

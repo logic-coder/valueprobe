@@ -1,0 +1,4440 @@
+{
+  "schemaVersion": 1,
+  "role": "v4-spy-2013q1-wiki-close-evidence",
+  "decisionAt": "2013-05-31",
+  "priceSession": "2013-05-31",
+  "source": {
+    "file": "tmp-sec-fsds/quandl-wiki-prices.zip",
+    "mirror": "https://www.kaggle.com/datasets/marketneutral/quandl-wiki-prices-us-equites",
+    "archiveObjectMd5": "351e06d74790417d90fadbe8ed2b642d",
+    "archiveObjectSha256": "adfd226694c6f3ec2c56b585d973764180a39a3ec516601721e90096dc1de94f",
+    "archiveEnd": "2018-03-27",
+    "field": "close",
+    "adjusted": false,
+    "splitRatioField": "split_ratio"
+  },
+  "archiveVerified": true,
+  "counts": {
+    "requestedTickers": 154,
+    "availableTickers": 147,
+    "session20130531Bars": 147,
+    "verifiedCommonChecked": 144,
+    "verifiedCommonMatchesWithinHalfCent": 133,
+    "verifiedCommonMissing": 2,
+    "verifiedCommonDiffering": 9
+  },
+  "verifiedCommonMissing": [
+    "AA",
+    "NWSA"
+  ],
+  "verifiedCommonDiffering": [
+    {
+      "ticker": "AMZN",
+      "settlementPreviousCloseUSD": 269.03,
+      "wikiClose": 269.2,
+      "diffUSD": 0.17
+    },
+    {
+      "ticker": "AAPL",
+      "settlementPreviousCloseUSD": 449.68,
+      "wikiClose": 449.735,
+      "diffUSD": 0.055
+    },
+    {
+      "ticker": "CHRW",
+      "settlementPreviousCloseUSD": 56.69,
+      "wikiClose": 56.7,
+      "diffUSD": 0.01
+    },
+    {
+      "ticker": "CSCO",
+      "settlementPreviousCloseUSD": 24.08,
+      "wikiClose": 24.115,
+      "diffUSD": 0.035
+    },
+    {
+      "ticker": "MSFT",
+      "settlementPreviousCloseUSD": 34.88,
+      "wikiClose": 34.9,
+      "diffUSD": 0.02
+    },
+    {
+      "ticker": "ORCL",
+      "settlementPreviousCloseUSD": 33.76,
+      "wikiClose": 33.78,
+      "diffUSD": 0.02
+    },
+    {
+      "ticker": "PRGO",
+      "settlementPreviousCloseUSD": 115.91,
+      "wikiClose": 115.84,
+      "diffUSD": -0.07
+    },
+    {
+      "ticker": "SBUX",
+      "settlementPreviousCloseUSD": 63.07,
+      "wikiClose": 63.14,
+      "diffUSD": 0.07
+    },
+    {
+      "ticker": "TXN",
+      "settlementPreviousCloseUSD": 35.89,
+      "wikiClose": 35.91,
+      "diffUSD": 0.02
+    }
+  ],
+  "corrections": {
+    "CMCSA": {
+      "settlementTicker": "CCZ",
+      "settlementCusip": "200300507",
+      "correctSecurity": {
+        "cik": 1166691,
+        "ticker": "CMCSA",
+        "cusip": "20030N101",
+        "description": "COMCAST CORP CL A (NEW)",
+        "archivedRow": {
+          "file": "scripts/research/v4-evidence/spy-500-2013-quote-evidence.json",
+          "settlementDate": "20131203",
+          "decisionAt": "2013-12-02",
+          "previousCloseUSD": 49.12
+        }
+      },
+      "wikiClose": 40.165,
+      "splitRatio": 1.0
+    },
+    "BK": {
+      "settlementTicker": "BNY",
+      "settlementCusip": "09248L106",
+      "correctSecurity": {
+        "cik": 1390777,
+        "ticker": "BK",
+        "cusip": null,
+        "description": null,
+        "basis": "Issuer 1390777 uses ticker BK in the frozen release-sample score; the 2026 ticker snapshot reassigned BNY to BNY Mellon, while the 2013 settlement row BNY/09248L106 is BlackRock New York Municipal Income Trust. Ordinary CUSIP not present in the local archive."
+      },
+      "wikiClose": 30.06,
+      "splitRatio": 1.0
+    },
+    "PRU": {
+      "settlementTicker": "PFH",
+      "settlementCusip": "126797208",
+      "correctSecurity": {
+        "cik": 1137774,
+        "ticker": "PRU",
+        "cusip": null,
+        "description": null,
+        "basis": "Current SEC ticker table lists CIK 1137774 ordinary common under PRU; PFH/126797208 is Corp Asset CABCO 7.62% 3/01/97. Ordinary CUSIP and 2013-06-03 quote are not present in the local archive."
+      },
+      "wikiClose": 68.97,
+      "splitRatio": 1.0
+    },
+    "SLM": {
+      "settlementTicker": "SLMBP",
+      "settlementCusip": "78442P502",
+      "correctSecurity": {
+        "cik": 1032033,
+        "ticker": "SLM",
+        "cusip": "78442P106",
+        "description": "SLM CORPORATION VOTING COM",
+        "archivedRow": {
+          "file": "scripts/research/v4-evidence/spy-500-2013-quote-evidence.json",
+          "settlementDate": "20131203",
+          "decisionAt": "2013-12-02",
+          "previousCloseUSD": 26.46
+        }
+      },
+      "wikiClose": 23.74,
+      "splitRatio": 1.0
+    },
+    "BHI": {
+      "settlementTicker": "BKR",
+      "settlementCusip": "057149106",
+      "correctSecurity": {
+        "cik": 808362,
+        "ticker": "BHI",
+        "cusip": "057224107",
+        "description": "Common Stock, $1.00 Par Value",
+        "basis": "The 2015 settlement identity audit records Baker Hughes CIK 808362 ticker BHI CUSIP 057224107; 2013 BKR/057149106 was Michael Baker Corp, and the 2026 BKR ticker belongs to the 2017 Baker Hughes Co successor CIK 1701605.",
+        "archivedRow": {
+          "file": "scripts/research/v4-evidence/select-sector-settlement-identity-audit-2015.json",
+          "cik": 808362,
+          "ticker": "BHI",
+          "cusip": "057224107",
+          "settlementEntryRows": []
+        }
+      },
+      "wikiClose": 45.48,
+      "splitRatio": 1.0
+    }
+  },
+  "bars": {
+    "A": {
+      "2013-05-30": {
+        "open": 46.21,
+        "high": 47.05,
+        "low": 46.01,
+        "close": 46.05,
+        "adj_close": 31.818709086935,
+        "volume": 3090900.0,
+        "split_ratio": 1.0
+      },
+      "2013-05-31": {
+        "open": 45.91,
+        "high": 46.47,
+        "low": 45.43,
+        "close": 45.45,
+        "adj_close": 31.404133072773,
+        "volume": 4608400.0,
+        "split_ratio": 1.0
+      },
+      "2013-06-03": {
+        "open": 45.65,
+        "high": 45.84,
+        "low": 45.04,
+        "close": 45.51,
+        "adj_close": 31.445590674189,
+        "volume": 3689700.0,
+        "split_ratio": 1.0
+      }
+    },
+    "AAPL": {
+      "2013-05-30": {
+        "open": 445.65,
+        "high": 454.5,
+        "low": 444.51,
+        "close": 451.58,
+        "adj_close": 59.283525869768,
+        "volume": 12625700.0,
+        "split_ratio": 1.0
+      },
+      "2013-05-31": {
+        "open": 452.5,
+        "high": 457.1,
+        "low": 449.5,
+        "close": 449.735,
+        "adj_close": 59.041313847026,
+        "volume": 13725100.0,
+        "split_ratio": 1.0
+      },
+      "2013-06-03": {
+        "open": 450.73,
+        "high": 452.36,
+        "low": 442.48,
+        "close": 450.72,
+        "adj_close": 59.170624872717,
+        "volume": 13298300.0,
+        "split_ratio": 1.0
+      }
+    },
+    "ABBV": {
+      "2013-05-30": {
+        "open": 44.07,
+        "high": 45.12,
+        "low": 44.07,
+        "close": 44.55,
+        "adj_close": 38.051999027668,
+        "volume": 4852200.0,
+        "split_ratio": 1.0
+      },
+      "2013-05-31": {
+        "open": 44.27,
+        "high": 44.69,
+        "low": 42.6825,
+        "close": 42.69,
+        "adj_close": 36.463296037961,
+        "volume": 9308800.0,
+        "split_ratio": 1.0
+      },
+      "2013-06-03": {
+        "open": 42.88,
+        "high": 43.58,
+        "low": 42.75,
+        "close": 43.36,
+        "adj_close": 37.035570770812,
+        "volume": 7176800.0,
+        "split_ratio": 1.0
+      }
+    },
+    "ABT": {
+      "2013-05-30": {
+        "open": 37.72,
+        "high": 37.85,
+        "low": 37.47,
+        "close": 37.68,
+        "adj_close": 34.124903786704,
+        "volume": 7569500.0,
+        "split_ratio": 1.0
+      },
+      "2013-05-31": {
+        "open": 37.49,
+        "high": 37.65,
+        "low": 36.62,
+        "close": 36.67,
+        "adj_close": 33.210196970765,
+        "volume": 11796200.0,
+        "split_ratio": 1.0
+      },
+      "2013-06-03": {
+        "open": 36.63,
+        "high": 37.18,
+        "low": 36.13,
+        "close": 37.16,
+        "adj_close": 33.653965624043,
+        "volume": 10555000.0,
+        "split_ratio": 1.0
+      }
+    },
+    "ACN": {
+      "2013-05-30": {
+        "open": 83.02,
+        "high": 83.4,
+        "low": 82.78,
+        "close": 82.84,
+        "adj_close": 74.997086372968,
+        "volume": 2195600.0,
+        "split_ratio": 1.0
+      },
+      "2013-05-31": {
+        "open": 82.25,
+        "high": 83.5,
+        "low": 82.0,
+        "close": 82.11,
+        "adj_close": 74.336199445732,
+        "volume": 3134700.0,
+        "split_ratio": 1.0
+      },
+      "2013-06-03": {
+        "open": 82.48,
+        "high": 82.61,
+        "low": 81.6,
+        "close": 82.1,
+        "adj_close": 74.327146200153,
+        "volume": 2018900.0,
+        "split_ratio": 1.0
+      }
+    },
+    "ADSK": {
+      "2013-05-30": {
+        "open": 37.14,
+        "high": 37.99,
+        "low": 37.08,
+        "close": 37.9,
+        "adj_close": 37.9,
+        "volume": 2327600.0,
+        "split_ratio": 1.0
+      },
+      "2013-05-31": {
+        "open": 37.53,
+        "high": 38.36,
+        "low": 37.4,
+        "close": 37.73,
+        "adj_close": 37.73,
+        "volume": 3034500.0,
+        "split_ratio": 1.0
+      },
+      "2013-06-03": {
+        "open": 37.95,
+        "high": 38.07,
+        "low": 36.915,
+        "close": 37.38,
+        "adj_close": 37.38,
+        "volume": 2239200.0,
+        "split_ratio": 1.0
+      }
+    },
+    "ADT": {
+      "2013-05-30": {
+        "open": 41.94,
+        "high": 42.05,
+        "low": 41.17,
+        "close": 41.21,
+        "adj_close": 38.74211874626656,
+        "volume": 3086200.0,
+        "split_ratio": 1.0
+      },
+      "2013-05-31": {
+        "open": 41.18,
+        "high": 41.51,
+        "low": 40.56,
+        "close": 40.59,
+        "adj_close": 38.15924775323853,
+        "volume": 3041300.0,
+        "split_ratio": 1.0
+      },
+      "2013-06-03": {
+        "open": 40.98,
+        "high": 41.7,
+        "low": 40.05,
+        "close": 41.05,
+        "adj_close": 38.59170042548513,
+        "volume": 3896700.0,
+        "split_ratio": 1.0
+      }
+    },
+    "AMD": {
+      "2013-05-30": {
+        "open": 4.0,
+        "high": 4.06,
+        "low": 3.99,
+        "close": 4.04,
+        "adj_close": 4.04,
+        "volume": 15229500.0,
+        "split_ratio": 1.0
+      },
+      "2013-05-31": {
+        "open": 4.07,
+        "high": 4.11,
+        "low": 3.99,
+        "close": 4.0,
+        "adj_close": 4.0,
+        "volume": 17715000.0,
+        "split_ratio": 1.0
+      },
+      "2013-06-03": {
+        "open": 4.02,
+        "high": 4.03,
+        "low": 3.81,
+        "close": 3.96,
+        "adj_close": 3.96,
+        "volume": 23938100.0,
+        "split_ratio": 1.0
+      }
+    },
+    "AMGN": {
+      "2013-05-30": {
+        "open": 104.49,
+        "high": 105.84,
+        "low": 104.19,
+        "close": 105.22,
+        "adj_close": 95.731990818928,
+        "volume": 2351700.0,
+        "split_ratio": 1.0
+      },
+      "2013-05-31": {
+        "open": 104.4,
+        "high": 105.03,
+        "low": 100.39,
+        "close": 100.53,
+        "adj_close": 91.464902461764,
+        "volume": 6097100.0,
+        "split_ratio": 1.0
+      },
+      "2013-06-03": {
+        "open": 100.61,
+        "high": 101.25,
+        "low": 97.22,
+        "close": 99.13,
+        "adj_close": 90.191144743208,
+        "volume": 5009900.0,
+        "split_ratio": 1.0
+      }
+    },
+    "AMZN": {
+      "2013-05-30": {
+        "open": 265.71,
+        "high": 268.57,
+        "low": 265.615,
+        "close": 266.83,
+        "adj_close": 266.83,
+        "volume": 1667500.0,
+        "split_ratio": 1.0
+      },
+      "2013-05-31": {
+        "open": 266.0,
+        "high": 271.91,
+        "low": 265.94,
+        "close": 269.2,
+        "adj_close": 269.2,
+        "volume": 3374300.0,
+        "split_ratio": 1.0
+      },
+      "2013-06-03": {
+        "open": 268.96,
+        "high": 269.11,
+        "low": 262.95,
+        "close": 266.88,
+        "adj_close": 266.88,
+        "volume": 2543900.0,
+        "split_ratio": 1.0
+      }
+    },
+    "AN": {
+      "2013-05-30": {
+        "open": 46.45,
+        "high": 46.45,
+        "low": 45.4,
+        "close": 46.17,
+        "adj_close": 46.17,
+        "volume": 1100700.0,
+        "split_ratio": 1.0
+      },
+      "2013-05-31": {
+        "open": 46.0,
+        "high": 46.91,
+        "low": 45.81,
+        "close": 46.33,
+        "adj_close": 46.33,
+        "volume": 632900.0,
+        "split_ratio": 1.0
+      },
+      "2013-06-03": {
+        "open": 46.18,
+        "high": 46.34,
+        "low": 45.11,
+        "close": 46.22,
+        "adj_close": 46.22,
+        "volume": 643000.0,
+        "split_ratio": 1.0
+      }
+    },
+    "AON": {
+      "2013-05-30": {
+        "open": 66.29,
+        "high": 67.26,
+        "low": 66.17,
+        "close": 66.41,
+        "adj_close": 63.086884763787,
+        "volume": 1427600.0,
+        "split_ratio": 1.0
+      },
+      "2013-05-31": {
+        "open": 65.88,
+        "high": 66.33,
+        "low": 63.64,
+        "close": 63.67,
+        "adj_close": 60.483992665417,
+        "volume": 4335000.0,
+        "split_ratio": 1.0
+      },
+      "2013-06-03": {
+        "open": 63.69,
+        "high": 64.26,
+        "low": 62.94,
+        "close": 63.72,
+        "adj_close": 60.531490696409,
+        "volume": 2166100.0,
+        "split_ratio": 1.0
+      }
+    },
+    "APD": {
+      "2013-05-30": {
+        "open": 94.85,
+        "high": 95.1,
+        "low": 94.43,
+        "close": 94.89,
+        "adj_close": 84.370290824075,
+        "volume": 703600.0,
+        "split_ratio": 1.0
+      },
+      "2013-05-31": {
+        "open": 94.51,
+        "high": 95.27,
+        "low": 94.208,
+        "close": 94.41,
+        "adj_close": 83.943504654874,
+        "volume": 1642100.0,
+        "split_ratio": 1.0
+      },
+      "2013-06-03": {
+        "open": 94.39,
+        "high": 94.8,
+        "low": 93.98,
+        "close": 94.77,
+        "adj_close": 84.263594281775,
+        "volume": 1422500.0,
+        "split_ratio": 1.0
+      }
+    },
+    "AVY": {
+      "2013-05-30": {
+        "open": 43.78,
+        "high": 44.35,
+        "low": 43.73,
+        "close": 44.01,
+        "adj_close": 39.163076718107,
+        "volume": 476800.0,
+        "split_ratio": 1.0
+      },
+      "2013-05-31": {
+        "open": 43.8,
+        "high": 44.32,
+        "low": 43.5,
+        "close": 43.5,
+        "adj_close": 38.709244199901,
+        "volume": 681200.0,
+        "split_ratio": 1.0
+      },
+      "2013-06-03": {
+        "open": 43.4,
+        "high": 43.43,
+        "low": 42.48,
+        "close": 43.26,
+        "adj_close": 38.753737584039,
+        "volume": 655700.0,
+        "split_ratio": 1.0
+      }
+    },
+    "AZO": {
+      "2013-05-30": {
+        "open": 416.95,
+        "high": 421.79,
+        "low": 416.95,
+        "close": 417.94,
+        "adj_close": 417.94,
+        "volume": 177700.0,
+        "split_ratio": 1.0
+      },
+      "2013-05-31": {
+        "open": 417.01,
+        "high": 419.23,
+        "low": 408.6506,
+        "close": 408.83,
+        "adj_close": 408.83,
+        "volume": 388500.0,
+        "split_ratio": 1.0
+      },
+      "2013-06-03": {
+        "open": 408.35,
+        "high": 412.123,
+        "low": 407.2,
+        "close": 411.21,
+        "adj_close": 411.21,
+        "volume": 220200.0,
+        "split_ratio": 1.0
+      }
+    },
+    "BA": {
+      "2013-05-30": {
+        "open": 99.29,
+        "high": 100.99,
+        "low": 99.06,
+        "close": 100.54,
+        "adj_close": 89.392488912648,
+        "volume": 4784400.0,
+        "split_ratio": 1.0
+      },
+      "2013-05-31": {
+        "open": 100.21,
+        "high": 100.95,
+        "low": 99.02,
+        "close": 99.02,
+        "adj_close": 88.041021007862,
+        "volume": 4218700.0,
+        "split_ratio": 1.0
+      },
+      "2013-06-03": {
+        "open": 99.36,
+        "high": 100.9,
+        "low": 99.3,
+        "close": 100.74,
+        "adj_close": 89.570313636962,
+        "volume": 6472900.0,
+        "split_ratio": 1.0
+      }
+    },
+    "BAX": {
+      "2013-05-30": {
+        "open": 71.4,
+        "high": 72.32,
+        "low": 71.29,
+        "close": 72.0,
+        "adj_close": 35.554781848912,
+        "volume": 1992100.0,
+        "split_ratio": 1.0
+      },
+      "2013-05-31": {
+        "open": 71.79,
+        "high": 71.97,
+        "low": 70.33,
+        "close": 70.33,
+        "adj_close": 34.730108436583,
+        "volume": 3332200.0,
+        "split_ratio": 1.0
+      },
+      "2013-06-03": {
+        "open": 70.42,
+        "high": 70.47,
+        "low": 69.63,
+        "close": 70.44,
+        "adj_close": 34.784428242186,
+        "volume": 3254900.0,
+        "split_ratio": 1.0
+      }
+    },
+    "BBY": {
+      "2013-05-30": {
+        "open": 27.15,
+        "high": 28.17,
+        "low": 27.15,
+        "close": 27.74,
+        "adj_close": 24.380172170937,
+        "volume": 10796800.0,
+        "split_ratio": 1.0
+      },
+      "2013-05-31": {
+        "open": 27.59,
+        "high": 28.26,
+        "low": 27.5,
+        "close": 27.55,
+        "adj_close": 24.213184690314,
+        "volume": 10217700.0,
+        "split_ratio": 1.0
+      },
+      "2013-06-03": {
+        "open": 28.23,
+        "high": 28.37,
+        "low": 26.85,
+        "close": 27.36,
+        "adj_close": 24.046197209691,
+        "volume": 10415800.0,
+        "split_ratio": 1.0
+      }
+    },
+    "BDX": {
+      "2013-05-30": {
+        "open": 101.07,
+        "high": 101.47,
+        "low": 100.56,
+        "close": 100.82,
+        "adj_close": 93.216401644595,
+        "volume": 651500.0,
+        "split_ratio": 1.0
+      },
+      "2013-05-31": {
+        "open": 100.42,
+        "high": 100.95,
+        "low": 98.58,
+        "close": 98.62,
+        "adj_close": 91.18232027564,
+        "volume": 1273900.0,
+        "split_ratio": 1.0
+      },
+      "2013-06-03": {
+        "open": 98.96,
+        "high": 99.23,
+        "low": 98.245,
+        "close": 99.2,
+        "adj_close": 91.718578091092,
+        "volume": 923900.0,
+        "split_ratio": 1.0
+      }
+    },
+    "BHI": {
+      "2013-05-30": {
+        "open": 46.24,
+        "high": 46.97,
+        "low": 45.86,
+        "close": 46.5,
+        "adj_close": 44.334883013241,
+        "volume": 4810100.0,
+        "split_ratio": 1.0
+      },
+      "2013-05-31": {
+        "open": 46.16,
+        "high": 46.42,
+        "low": 45.48,
+        "close": 45.48,
+        "adj_close": 43.362375901983,
+        "volume": 3526800.0,
+        "split_ratio": 1.0
+      },
+      "2013-06-03": {
+        "open": 45.63,
+        "high": 46.0,
+        "low": 45.05,
+        "close": 45.74,
+        "adj_close": 43.610269871519,
+        "volume": 3037200.0,
+        "split_ratio": 1.0
+      }
+    },
+    "BK": {
+      "2013-05-30": {
+        "open": 30.17,
+        "high": 30.79,
+        "low": 30.04,
+        "close": 30.55,
+        "adj_close": 28.199489643409,
+        "volume": 7036400.0,
+        "split_ratio": 1.0
+      },
+      "2013-05-31": {
+        "open": 30.48,
+        "high": 30.85,
+        "low": 30.06,
+        "close": 30.06,
+        "adj_close": 27.747190136853,
+        "volume": 6363600.0,
+        "split_ratio": 1.0
+      },
+      "2013-06-03": {
+        "open": 30.16,
+        "high": 30.45,
+        "low": 29.61,
+        "close": 30.21,
+        "adj_close": 27.885649169472,
+        "volume": 5188200.0,
+        "split_ratio": 1.0
+      }
+    },
+    "BLK": {
+      "2013-05-30": {
+        "open": 282.5,
+        "high": 286.676,
+        "low": 281.3,
+        "close": 284.98,
+        "adj_close": 253.48868084453,
+        "volume": 781900.0,
+        "split_ratio": 1.0
+      },
+      "2013-05-31": {
+        "open": 283.71,
+        "high": 285.99,
+        "low": 279.12,
+        "close": 279.2,
+        "adj_close": 248.34739171799,
+        "volume": 812600.0,
+        "split_ratio": 1.0
+      },
+      "2013-06-03": {
+        "open": 279.94,
+        "high": 279.95,
+        "low": 273.03,
+        "close": 278.33,
+        "adj_close": 247.57352985984,
+        "volume": 774700.0,
+        "split_ratio": 1.0
+      }
+    },
+    "BMY": {
+      "2013-05-30": {
+        "open": 46.98,
+        "high": 47.83,
+        "low": 46.83,
+        "close": 47.02,
+        "adj_close": 41.798098282091,
+        "volume": 9857700.0,
+        "split_ratio": 1.0
+      },
+      "2013-05-31": {
+        "open": 46.82,
+        "high": 47.435,
+        "low": 46.0025,
+        "close": 46.01,
+        "adj_close": 40.900265885985,
+        "volume": 12289600.0,
+        "split_ratio": 1.0
+      },
+      "2013-06-03": {
+        "open": 47.1,
+        "high": 49.57,
+        "low": 46.75,
+        "close": 47.59,
+        "adj_close": 42.304795772963,
+        "volume": 27384300.0,
+        "split_ratio": 1.0
+      }
+    },
+    "BTU": {
+      "2013-05-30": {
+        "open": 19.99,
+        "high": 21.29,
+        "low": 19.56,
+        "close": 20.16,
+        "adj_close": 284.8236273043125,
+        "volume": 21398200.0,
+        "split_ratio": 1.0
+      },
+      "2013-05-31": {
+        "open": 20.04,
+        "high": 20.08,
+        "low": 19.65,
+        "close": 19.67,
+        "adj_close": 277.9008308073327,
+        "volume": 6367700.0,
+        "split_ratio": 1.0
+      },
+      "2013-06-03": {
+        "open": 19.77,
+        "high": 20.01,
+        "low": 19.37,
+        "close": 19.55,
+        "adj_close": 276.2054520733784,
+        "volume": 7542400.0,
+        "split_ratio": 1.0
+      }
+    },
+    "C": {
+      "2013-05-30": {
+        "open": 52.27,
+        "high": 53.56,
+        "low": 52.24,
+        "close": 53.27,
+        "adj_close": 51.803392281674,
+        "volume": 30310100.0,
+        "split_ratio": 1.0
+      },
+      "2013-05-31": {
+        "open": 53.27,
+        "high": 53.44,
+        "low": 51.99,
+        "close": 51.99,
+        "adj_close": 50.558632714928,
+        "volume": 34618000.0,
+        "split_ratio": 1.0
+      },
+      "2013-06-03": {
+        "open": 52.06,
+        "high": 52.23,
+        "low": 50.61,
+        "close": 51.96,
+        "adj_close": 50.529458662583,
+        "volume": 35191300.0,
+        "split_ratio": 1.0
+      }
+    },
+    "CAT": {
+      "2013-05-30": {
+        "open": 86.47,
+        "high": 87.0,
+        "low": 85.99,
+        "close": 86.41,
+        "adj_close": 74.59568628816,
+        "volume": 3568000.0,
+        "split_ratio": 1.0
+      },
+      "2013-05-31": {
+        "open": 86.23,
+        "high": 86.95,
+        "low": 85.8,
+        "close": 85.8,
+        "adj_close": 74.06908787784,
+        "volume": 5522300.0,
+        "split_ratio": 1.0
+      },
+      "2013-06-03": {
+        "open": 85.91,
+        "high": 86.3,
+        "low": 85.74,
+        "close": 86.13,
+        "adj_close": 74.353968985062,
+        "volume": 6092700.0,
+        "split_ratio": 1.0
+      }
+    },
+    "CCL": {
+      "2013-05-30": {
+        "open": 32.99,
+        "high": 33.74,
+        "low": 32.9,
+        "close": 33.51,
+        "adj_close": 30.082166262867,
+        "volume": 4940700.0,
+        "split_ratio": 1.0
+      },
+      "2013-05-31": {
+        "open": 33.18,
+        "high": 33.55,
+        "low": 33.09,
+        "close": 33.1,
+        "adj_close": 29.714106335449,
+        "volume": 6778300.0,
+        "split_ratio": 1.0
+      },
+      "2013-06-03": {
+        "open": 32.73,
+        "high": 32.86,
+        "low": 32.3,
+        "close": 32.66,
+        "adj_close": 29.31911519383,
+        "volume": 6702200.0,
+        "split_ratio": 1.0
+      }
+    },
+    "CHRW": {
+      "2013-05-30": {
+        "open": 57.81,
+        "high": 57.99,
+        "low": 57.36,
+        "close": 57.47,
+        "adj_close": 51.61967444392,
+        "volume": 998800.0,
+        "split_ratio": 1.0
+      },
+      "2013-05-31": {
+        "open": 57.06,
+        "high": 57.26,
+        "low": 56.45,
+        "close": 56.7,
+        "adj_close": 50.928058830177,
+        "volume": 2271500.0,
+        "split_ratio": 1.0
+      },
+      "2013-06-03": {
+        "open": 56.73,
+        "high": 57.04,
+        "low": 56.38,
+        "close": 57.04,
+        "adj_close": 51.233447542739,
+        "volume": 1064600.0,
+        "split_ratio": 1.0
+      }
+    },
+    "CINF": {
+      "2013-05-30": {
+        "open": 47.66,
+        "high": 48.1399,
+        "low": 47.54,
+        "close": 48.01,
+        "adj_close": 41.298283397791,
+        "volume": 503500.0,
+        "split_ratio": 1.0
+      },
+      "2013-05-31": {
+        "open": 47.8,
+        "high": 48.12,
+        "low": 47.34,
+        "close": 47.34,
+        "adj_close": 40.72194826185,
+        "volume": 710400.0,
+        "split_ratio": 1.0
+      },
+      "2013-06-03": {
+        "open": 47.47,
+        "high": 47.47,
+        "low": 46.68,
+        "close": 47.14,
+        "adj_close": 40.549907922764,
+        "volume": 1002200.0,
+        "split_ratio": 1.0
+      }
+    },
+    "CL": {
+      "2013-05-30": {
+        "open": 59.75,
+        "high": 60.1,
+        "low": 59.33,
+        "close": 59.63,
+        "adj_close": 53.999491474128,
+        "volume": 2961000.0,
+        "split_ratio": 1.0
+      },
+      "2013-05-31": {
+        "open": 59.42,
+        "high": 59.47,
+        "low": 57.8325,
+        "close": 57.84,
+        "adj_close": 52.378510596404,
+        "volume": 4731300.0,
+        "split_ratio": 1.0
+      },
+      "2013-06-03": {
+        "open": 57.91,
+        "high": 58.67,
+        "low": 57.52,
+        "close": 58.6,
+        "adj_close": 53.066748287505,
+        "volume": 4101400.0,
+        "split_ratio": 1.0
+      }
+    },
+    "CMCSA": {
+      "2013-05-30": {
+        "open": 40.92,
+        "high": 41.25,
+        "low": 40.9,
+        "close": 40.95,
+        "adj_close": 18.976504353828,
+        "volume": 7390300.0,
+        "split_ratio": 1.0
+      },
+      "2013-05-31": {
+        "open": 40.89,
+        "high": 40.89,
+        "low": 40.15,
+        "close": 40.165,
+        "adj_close": 18.612730094542,
+        "volume": 14503600.0,
+        "split_ratio": 1.0
+      },
+      "2013-06-03": {
+        "open": 40.25,
+        "high": 40.46,
+        "low": 39.51,
+        "close": 40.46,
+        "adj_close": 18.749435070962,
+        "volume": 11662000.0,
+        "split_ratio": 1.0
+      }
+    },
+    "CMG": {
+      "2013-05-30": {
+        "open": 370.93,
+        "high": 373.42,
+        "low": 369.22,
+        "close": 369.85,
+        "adj_close": 369.85,
+        "volume": 195500.0,
+        "split_ratio": 1.0
+      },
+      "2013-05-31": {
+        "open": 366.21,
+        "high": 370.76,
+        "low": 361.0,
+        "close": 361.0,
+        "adj_close": 361.0,
+        "volume": 322100.0,
+        "split_ratio": 1.0
+      },
+      "2013-06-03": {
+        "open": 361.01,
+        "high": 363.28,
+        "low": 354.53,
+        "close": 358.84,
+        "adj_close": 358.84,
+        "volume": 472100.0,
+        "split_ratio": 1.0
+      }
+    },
+    "CMI": {
+      "2013-05-30": {
+        "open": 117.86,
+        "high": 118.88,
+        "low": 117.01,
+        "close": 117.69,
+        "adj_close": 105.17363542645,
+        "volume": 1781400.0,
+        "split_ratio": 1.0
+      },
+      "2013-05-31": {
+        "open": 117.33,
+        "high": 122.315,
+        "low": 116.8,
+        "close": 119.63,
+        "adj_close": 106.90731588127,
+        "volume": 2956300.0,
+        "split_ratio": 1.0
+      },
+      "2013-06-03": {
+        "open": 119.75,
+        "high": 120.71,
+        "low": 116.72,
+        "close": 118.44,
+        "adj_close": 105.84387271568,
+        "volume": 2251700.0,
+        "split_ratio": 1.0
+      }
+    },
+    "CMS": {
+      "2013-05-30": {
+        "open": 27.36,
+        "high": 27.69,
+        "low": 27.18,
+        "close": 27.19,
+        "adj_close": 23.479925787918,
+        "volume": 1982200.0,
+        "split_ratio": 1.0
+      },
+      "2013-05-31": {
+        "open": 27.12,
+        "high": 27.5,
+        "low": 26.95,
+        "close": 26.95,
+        "adj_close": 23.272673776549,
+        "volume": 2240000.0,
+        "split_ratio": 1.0
+      },
+      "2013-06-03": {
+        "open": 26.97,
+        "high": 27.2,
+        "low": 26.62,
+        "close": 26.98,
+        "adj_close": 23.29858027797,
+        "volume": 3240400.0,
+        "split_ratio": 1.0
+      }
+    },
+    "CNP": {
+      "2013-05-30": {
+        "open": 23.14,
+        "high": 23.6,
+        "low": 23.06,
+        "close": 23.2,
+        "adj_close": 19.106112180024,
+        "volume": 2396200.0,
+        "split_ratio": 1.0
+      },
+      "2013-05-31": {
+        "open": 23.15,
+        "high": 23.72,
+        "low": 23.09,
+        "close": 23.18,
+        "adj_close": 19.089641393662,
+        "volume": 4218900.0,
+        "split_ratio": 1.0
+      },
+      "2013-06-03": {
+        "open": 23.19,
+        "high": 23.42,
+        "low": 22.97,
+        "close": 23.2,
+        "adj_close": 19.106112180024,
+        "volume": 3309900.0,
+        "split_ratio": 1.0
+      }
+    },
+    "COF": {
+      "2013-05-30": {
+        "open": 61.73,
+        "high": 62.98,
+        "low": 61.54,
+        "close": 62.43,
+        "adj_close": 57.578539623556,
+        "volume": 5352900.0,
+        "split_ratio": 1.0
+      },
+      "2013-05-31": {
+        "open": 62.07,
+        "high": 62.12,
+        "low": 60.93,
+        "close": 60.93,
+        "adj_close": 56.195105226066,
+        "volume": 5334500.0,
+        "split_ratio": 1.0
+      },
+      "2013-06-03": {
+        "open": 61.18,
+        "high": 62.0,
+        "low": 60.815,
+        "close": 61.91,
+        "adj_close": 57.098949032426,
+        "volume": 3295800.0,
+        "split_ratio": 1.0
+      }
+    },
+    "COP": {
+      "2013-05-30": {
+        "open": 62.58,
+        "high": 62.61,
+        "low": 62.053,
+        "close": 62.28,
+        "adj_close": 53.34181411898,
+        "volume": 5658200.0,
+        "split_ratio": 1.0
+      },
+      "2013-05-31": {
+        "open": 62.12,
+        "high": 62.65,
+        "low": 61.34,
+        "close": 61.34,
+        "adj_close": 52.53671930087,
+        "volume": 8032400.0,
+        "split_ratio": 1.0
+      },
+      "2013-06-03": {
+        "open": 61.58,
+        "high": 62.1,
+        "low": 61.28,
+        "close": 62.09,
+        "adj_close": 53.17908218766,
+        "volume": 6813400.0,
+        "split_ratio": 1.0
+      }
+    },
+    "CSCO": {
+      "2013-05-30": {
+        "open": 24.15,
+        "high": 24.68,
+        "low": 24.02,
+        "close": 24.37,
+        "adj_close": 21.078755766289,
+        "volume": 45162100.0,
+        "split_ratio": 1.0
+      },
+      "2013-05-31": {
+        "open": 24.2,
+        "high": 24.53,
+        "low": 24.08,
+        "close": 24.115,
+        "adj_close": 20.858194308743,
+        "volume": 40885800.0,
+        "split_ratio": 1.0
+      },
+      "2013-06-03": {
+        "open": 24.26,
+        "high": 24.5,
+        "low": 24.03,
+        "close": 24.38,
+        "adj_close": 21.087405235212,
+        "volume": 30815300.0,
+        "split_ratio": 1.0
+      }
+    },
+    "CTAS": {
+      "2013-05-30": {
+        "open": 45.04,
+        "high": 45.98,
+        "low": 44.82,
+        "close": 45.5,
+        "adj_close": 42.778965612446,
+        "volume": 649100.0,
+        "split_ratio": 1.0
+      },
+      "2013-05-31": {
+        "open": 45.37,
+        "high": 45.87,
+        "low": 45.2675,
+        "close": 45.655,
+        "adj_close": 42.924696154642,
+        "volume": 870200.0,
+        "split_ratio": 1.0
+      },
+      "2013-06-03": {
+        "open": 45.71,
+        "high": 45.82,
+        "low": 45.38,
+        "close": 45.71,
+        "adj_close": 42.976406992196,
+        "volume": 390800.0,
+        "split_ratio": 1.0
+      }
+    },
+    "CTSH": {
+      "2013-05-30": {
+        "open": 64.37,
+        "high": 65.0,
+        "low": 63.78,
+        "close": 64.8,
+        "adj_close": 32.190148271099,
+        "volume": 2535900.0,
+        "split_ratio": 1.0
+      },
+      "2013-05-31": {
+        "open": 64.72,
+        "high": 65.17,
+        "low": 64.13,
+        "close": 64.65,
+        "adj_close": 32.11563403899,
+        "volume": 2351300.0,
+        "split_ratio": 1.0
+      },
+      "2013-06-03": {
+        "open": 64.86,
+        "high": 65.2,
+        "low": 64.2,
+        "close": 64.87,
+        "adj_close": 32.224921579417,
+        "volume": 2633100.0,
+        "split_ratio": 1.0
+      }
+    },
+    "CVX": {
+      "2013-05-30": {
+        "open": 125.23,
+        "high": 125.97,
+        "low": 124.51,
+        "close": 125.11,
+        "adj_close": 105.66888813316,
+        "volume": 4353400.0,
+        "split_ratio": 1.0
+      },
+      "2013-05-31": {
+        "open": 124.64,
+        "high": 125.3,
+        "low": 122.75,
+        "close": 122.75,
+        "adj_close": 103.67561360679,
+        "volume": 7905000.0,
+        "split_ratio": 1.0
+      },
+      "2013-06-03": {
+        "open": 122.35,
+        "high": 124.12,
+        "low": 122.35,
+        "close": 124.09,
+        "adj_close": 104.807388126,
+        "volume": 7256900.0,
+        "split_ratio": 1.0
+      }
+    },
+    "DE": {
+      "2013-05-30": {
+        "open": 87.6,
+        "high": 88.12,
+        "low": 87.25,
+        "close": 87.41,
+        "adj_close": 77.844607731663,
+        "volume": 2024000.0,
+        "split_ratio": 1.0
+      },
+      "2013-05-31": {
+        "open": 87.42,
+        "high": 88.47,
+        "low": 87.11,
+        "close": 87.11,
+        "adj_close": 77.577437129678,
+        "volume": 2829900.0,
+        "split_ratio": 1.0
+      },
+      "2013-06-03": {
+        "open": 87.51,
+        "high": 88.4438,
+        "low": 87.11,
+        "close": 88.35,
+        "adj_close": 78.681742284548,
+        "volume": 3371900.0,
+        "split_ratio": 1.0
+      }
+    },
+    "DG": {
+      "2013-05-30": {
+        "open": 53.94,
+        "high": 54.21,
+        "low": 53.66,
+        "close": 53.67,
+        "adj_close": 51.815459693052,
+        "volume": 1145400.0,
+        "split_ratio": 1.0
+      },
+      "2013-05-31": {
+        "open": 53.7,
+        "high": 54.06,
+        "low": 52.72,
+        "close": 52.8,
+        "adj_close": 50.975522112785,
+        "volume": 3723900.0,
+        "split_ratio": 1.0
+      },
+      "2013-06-03": {
+        "open": 53.06,
+        "high": 53.99,
+        "low": 52.65,
+        "close": 53.55,
+        "adj_close": 51.699606233705,
+        "volume": 4486900.0,
+        "split_ratio": 1.0
+      }
+    },
+    "DIS": {
+      "2013-05-30": {
+        "open": 66.44,
+        "high": 67.11,
+        "low": 64.32,
+        "close": 64.65,
+        "adj_close": 60.942220900661,
+        "volume": 13052700.0,
+        "split_ratio": 1.0
+      },
+      "2013-05-31": {
+        "open": 64.57,
+        "high": 65.03,
+        "low": 63.07,
+        "close": 63.08,
+        "adj_close": 59.462262867961,
+        "volume": 11280900.0,
+        "split_ratio": 1.0
+      },
+      "2013-06-03": {
+        "open": 63.06,
+        "high": 63.82,
+        "low": 62.53,
+        "close": 63.8,
+        "adj_close": 60.14096973646,
+        "volume": 8705600.0,
+        "split_ratio": 1.0
+      }
+    },
+    "DOV": {
+      "2013-05-30": {
+        "open": 78.21,
+        "high": 78.925,
+        "low": 77.95,
+        "close": 78.57,
+        "adj_close": 59.531248608426,
+        "volume": 1083400.0,
+        "split_ratio": 1.0
+      },
+      "2013-05-31": {
+        "open": 78.19,
+        "high": 79.91,
+        "low": 77.96,
+        "close": 78.25,
+        "adj_close": 59.288789660294,
+        "volume": 1656300.0,
+        "split_ratio": 1.0
+      },
+      "2013-06-03": {
+        "open": 78.38,
+        "high": 79.1,
+        "low": 77.44,
+        "close": 79.03,
+        "adj_close": 59.879783346365,
+        "volume": 1692600.0,
+        "split_ratio": 1.0
+      }
+    },
+    "DTE": {
+      "2013-05-30": {
+        "open": 66.5,
+        "high": 68.14,
+        "low": 66.5,
+        "close": 67.45,
+        "adj_close": 57.664598558317,
+        "volume": 1816500.0,
+        "split_ratio": 1.0
+      },
+      "2013-05-31": {
+        "open": 67.25,
+        "high": 68.08,
+        "low": 66.59,
+        "close": 66.61,
+        "adj_close": 56.946462712668,
+        "volume": 839100.0,
+        "split_ratio": 1.0
+      },
+      "2013-06-03": {
+        "open": 66.59,
+        "high": 67.28,
+        "low": 65.78,
+        "close": 66.81,
+        "adj_close": 57.117447437823,
+        "volume": 766200.0,
+        "split_ratio": 1.0
+      }
+    },
+    "DVA": {
+      "2013-05-30": {
+        "open": 125.04,
+        "high": 127.069,
+        "low": 124.7,
+        "close": 126.48,
+        "adj_close": 63.24,
+        "volume": 396600.0,
+        "split_ratio": 1.0
+      },
+      "2013-05-31": {
+        "open": 126.1,
+        "high": 127.315,
+        "low": 123.98,
+        "close": 124.07,
+        "adj_close": 62.035,
+        "volume": 751000.0,
+        "split_ratio": 1.0
+      },
+      "2013-06-03": {
+        "open": 124.3,
+        "high": 125.6,
+        "low": 123.55,
+        "close": 125.51,
+        "adj_close": 62.755,
+        "volume": 508000.0,
+        "split_ratio": 1.0
+      }
+    },
+    "EBAY": {
+      "2013-05-30": {
+        "open": 55.01,
+        "high": 55.69,
+        "low": 54.963,
+        "close": 55.1,
+        "adj_close": 21.677234820775418,
+        "volume": 8751200.0,
+        "split_ratio": 1.0
+      },
+      "2013-05-31": {
+        "open": 54.7,
+        "high": 54.91,
+        "low": 53.99,
+        "close": 54.1,
+        "adj_close": 21.28381858083394,
+        "volume": 12809700.0,
+        "split_ratio": 1.0
+      },
+      "2013-06-03": {
+        "open": 53.86,
+        "high": 53.89,
+        "low": 52.4,
+        "close": 53.41,
+        "adj_close": 21.012361375274317,
+        "volume": 13127900.0,
+        "split_ratio": 1.0
+      }
+    },
+    "ECL": {
+      "2013-05-30": {
+        "open": 86.14,
+        "high": 86.45,
+        "low": 85.45,
+        "close": 85.46,
+        "adj_close": 81.200856595434,
+        "volume": 1301600.0,
+        "split_ratio": 1.0
+      },
+      "2013-05-31": {
+        "open": 85.01,
+        "high": 85.59,
+        "low": 84.43,
+        "close": 84.47,
+        "adj_close": 80.260196075548,
+        "volume": 2815000.0,
+        "split_ratio": 1.0
+      },
+      "2013-06-03": {
+        "open": 84.72,
+        "high": 84.74,
+        "low": 83.255,
+        "close": 83.75,
+        "adj_close": 79.576079333813,
+        "volume": 2321300.0,
+        "split_ratio": 1.0
+      }
+    },
+    "ED": {
+      "2013-05-30": {
+        "open": 57.92,
+        "high": 58.48,
+        "low": 57.51,
+        "close": 57.68,
+        "adj_close": 48.720942270047,
+        "volume": 2489100.0,
+        "split_ratio": 1.0
+      },
+      "2013-05-31": {
+        "open": 57.53,
+        "high": 58.2,
+        "low": 57.07,
+        "close": 57.07,
+        "adj_close": 48.20568958654,
+        "volume": 2352000.0,
+        "split_ratio": 1.0
+      },
+      "2013-06-03": {
+        "open": 57.01,
+        "high": 57.33,
+        "low": 55.83,
+        "close": 56.98,
+        "adj_close": 48.129668698809,
+        "volume": 3715700.0,
+        "split_ratio": 1.0
+      }
+    },
+    "EMN": {
+      "2013-05-30": {
+        "open": 72.0,
+        "high": 72.44,
+        "low": 71.44,
+        "close": 71.92,
+        "adj_close": 65.17065621523,
+        "volume": 919000.0,
+        "split_ratio": 1.0
+      },
+      "2013-05-31": {
+        "open": 71.72,
+        "high": 73.47,
+        "low": 71.44,
+        "close": 71.72,
+        "adj_close": 64.989425246889,
+        "volume": 1278400.0,
+        "split_ratio": 1.0
+      },
+      "2013-06-03": {
+        "open": 71.91,
+        "high": 72.64,
+        "low": 70.97,
+        "close": 72.34,
+        "adj_close": 65.551241248745,
+        "volume": 1086200.0,
+        "split_ratio": 1.0
+      }
+    },
+    "EMR": {
+      "2013-05-30": {
+        "open": 57.34,
+        "high": 58.1962,
+        "low": 57.34,
+        "close": 57.81,
+        "adj_close": 50.441059959514,
+        "volume": 2223700.0,
+        "split_ratio": 1.0
+      },
+      "2013-05-31": {
+        "open": 57.62,
+        "high": 58.515,
+        "low": 57.25,
+        "close": 57.46,
+        "adj_close": 50.135673850089,
+        "volume": 3670900.0,
+        "split_ratio": 1.0
+      },
+      "2013-06-03": {
+        "open": 57.62,
+        "high": 57.86,
+        "low": 56.88,
+        "close": 57.75,
+        "adj_close": 50.388708055041,
+        "volume": 4161500.0,
+        "split_ratio": 1.0
+      }
+    },
+    "EOG": {
+      "2013-05-30": {
+        "open": 132.33,
+        "high": 133.94,
+        "low": 130.895,
+        "close": 132.69,
+        "adj_close": 64.340139307044,
+        "volume": 1217600.0,
+        "split_ratio": 1.0
+      },
+      "2013-05-31": {
+        "open": 131.73,
+        "high": 132.595,
+        "low": 129.09,
+        "close": 129.1,
+        "adj_close": 62.599381901721,
+        "volume": 1719100.0,
+        "split_ratio": 1.0
+      },
+      "2013-06-03": {
+        "open": 130.15,
+        "high": 132.13,
+        "low": 129.72,
+        "close": 131.75,
+        "adj_close": 63.884342103422,
+        "volume": 1452100.0,
+        "split_ratio": 1.0
+      }
+    },
+    "ETN": {
+      "2013-05-30": {
+        "open": 67.58,
+        "high": 67.99,
+        "low": 67.11,
+        "close": 67.77,
+        "adj_close": 58.736071368691,
+        "volume": 1945900.0,
+        "split_ratio": 1.0
+      },
+      "2013-05-31": {
+        "open": 67.28,
+        "high": 67.82,
+        "low": 66.06,
+        "close": 66.06,
+        "adj_close": 57.25401910308,
+        "volume": 3847100.0,
+        "split_ratio": 1.0
+      },
+      "2013-06-03": {
+        "open": 66.4,
+        "high": 66.81,
+        "low": 64.97,
+        "close": 66.22,
+        "adj_close": 57.392690660096,
+        "volume": 3151900.0,
+        "split_ratio": 1.0
+      }
+    },
+    "EW": {
+      "2013-05-30": {
+        "open": 64.41,
+        "high": 65.34,
+        "low": 64.29,
+        "close": 64.95,
+        "adj_close": 32.475,
+        "volume": 1280900.0,
+        "split_ratio": 1.0
+      },
+      "2013-05-31": {
+        "open": 64.65,
+        "high": 67.29,
+        "low": 64.25,
+        "close": 66.46,
+        "adj_close": 33.23,
+        "volume": 2061900.0,
+        "split_ratio": 1.0
+      },
+      "2013-06-03": {
+        "open": 66.62,
+        "high": 66.7,
+        "low": 65.55,
+        "close": 66.24,
+        "adj_close": 33.12,
+        "volume": 1369200.0,
+        "split_ratio": 1.0
+      }
+    },
+    "EXPD": {
+      "2013-05-30": {
+        "open": 39.18,
+        "high": 39.35,
+        "low": 38.855,
+        "close": 39.03,
+        "adj_close": 36.771584312998,
+        "volume": 1130300.0,
+        "split_ratio": 1.0
+      },
+      "2013-05-31": {
+        "open": 38.86,
+        "high": 39.385,
+        "low": 38.84,
+        "close": 39.03,
+        "adj_close": 36.771584312998,
+        "volume": 1609000.0,
+        "split_ratio": 1.0
+      },
+      "2013-06-03": {
+        "open": 39.02,
+        "high": 39.21,
+        "low": 38.48,
+        "close": 39.0,
+        "adj_close": 36.74332022052,
+        "volume": 1822600.0,
+        "split_ratio": 1.0
+      }
+    },
+    "F": {
+      "2013-05-30": {
+        "open": 15.76,
+        "high": 16.02,
+        "low": 15.74,
+        "close": 15.9,
+        "adj_close": 12.954016037912,
+        "volume": 61805000.0,
+        "split_ratio": 1.0
+      },
+      "2013-05-31": {
+        "open": 15.88,
+        "high": 16.04,
+        "low": 15.68,
+        "close": 15.68,
+        "adj_close": 12.774778080155,
+        "volume": 52117500.0,
+        "split_ratio": 1.0
+      },
+      "2013-06-03": {
+        "open": 15.93,
+        "high": 16.08,
+        "low": 15.51,
+        "close": 15.89,
+        "adj_close": 12.945868858014,
+        "volume": 59017900.0,
+        "split_ratio": 1.0
+      }
+    },
+    "FAST": {
+      "2013-05-30": {
+        "open": 52.11,
+        "high": 52.19,
+        "low": 51.63,
+        "close": 51.7,
+        "adj_close": 45.999837656356,
+        "volume": 967500.0,
+        "split_ratio": 1.0
+      },
+      "2013-05-31": {
+        "open": 51.49,
+        "high": 53.12,
+        "low": 51.41,
+        "close": 52.18,
+        "adj_close": 46.426915452779,
+        "volume": 1871800.0,
+        "split_ratio": 1.0
+      },
+      "2013-06-03": {
+        "open": 52.46,
+        "high": 52.48,
+        "low": 51.11,
+        "close": 51.98,
+        "adj_close": 46.248966370936,
+        "volume": 1691800.0,
+        "split_ratio": 1.0
+      }
+    },
+    "FITB": {
+      "2013-05-30": {
+        "open": 18.46,
+        "high": 18.7354,
+        "low": 18.45,
+        "close": 18.53,
+        "adj_close": 16.548043033284,
+        "volume": 9266500.0,
+        "split_ratio": 1.0
+      },
+      "2013-05-31": {
+        "open": 18.47,
+        "high": 18.5499,
+        "low": 18.2,
+        "close": 18.2,
+        "adj_close": 16.253339622545,
+        "volume": 9136700.0,
+        "split_ratio": 1.0
+      },
+      "2013-06-03": {
+        "open": 18.23,
+        "high": 18.32,
+        "low": 17.82,
+        "close": 18.2,
+        "adj_close": 16.253339622545,
+        "volume": 10743200.0,
+        "split_ratio": 1.0
+      }
+    },
+    "FLR": {
+      "2013-05-30": {
+        "open": 63.75,
+        "high": 64.27,
+        "low": 63.1201,
+        "close": 63.89,
+        "adj_close": 59.997147603472,
+        "volume": 943000.0,
+        "split_ratio": 1.0
+      },
+      "2013-05-31": {
+        "open": 63.5,
+        "high": 64.43,
+        "low": 63.21,
+        "close": 63.21,
+        "adj_close": 59.358580372757,
+        "volume": 1901200.0,
+        "split_ratio": 1.0
+      },
+      "2013-06-03": {
+        "open": 63.26,
+        "high": 63.58,
+        "low": 61.78,
+        "close": 63.1,
+        "adj_close": 59.255282732495,
+        "volume": 1702000.0,
+        "split_ratio": 1.0
+      }
+    },
+    "FOSL": {
+      "2013-05-30": {
+        "open": 105.05,
+        "high": 107.42,
+        "low": 104.74,
+        "close": 106.25,
+        "adj_close": 106.25,
+        "volume": 547500.0,
+        "split_ratio": 1.0
+      },
+      "2013-05-31": {
+        "open": 106.0,
+        "high": 108.02,
+        "low": 105.57,
+        "close": 106.2,
+        "adj_close": 106.2,
+        "volume": 684000.0,
+        "split_ratio": 1.0
+      },
+      "2013-06-03": {
+        "open": 105.93,
+        "high": 106.7,
+        "low": 103.75,
+        "close": 104.86,
+        "adj_close": 104.86,
+        "volume": 861300.0,
+        "split_ratio": 1.0
+      }
+    },
+    "GD": {
+      "2013-05-30": {
+        "open": 77.79,
+        "high": 78.76,
+        "low": 77.77,
+        "close": 78.35,
+        "adj_close": 71.3529152475,
+        "volume": 1167600.0,
+        "split_ratio": 1.0
+      },
+      "2013-05-31": {
+        "open": 78.0,
+        "high": 78.38,
+        "low": 77.1,
+        "close": 77.1,
+        "adj_close": 70.214547103794,
+        "volume": 1715800.0,
+        "split_ratio": 1.0
+      },
+      "2013-06-03": {
+        "open": 77.23,
+        "high": 77.92,
+        "low": 76.81,
+        "close": 77.57,
+        "adj_close": 70.642573525828,
+        "volume": 1612700.0,
+        "split_ratio": 1.0
+      }
+    },
+    "GE": {
+      "2013-05-30": {
+        "open": 23.58,
+        "high": 23.76,
+        "low": 23.5,
+        "close": 23.6,
+        "adj_close": 20.332893360026,
+        "volume": 29347100.0,
+        "split_ratio": 1.0
+      },
+      "2013-05-31": {
+        "open": 23.59,
+        "high": 23.79,
+        "low": 23.3125,
+        "close": 23.32,
+        "adj_close": 20.091655642195,
+        "volume": 49247600.0,
+        "split_ratio": 1.0
+      },
+      "2013-06-03": {
+        "open": 23.37,
+        "high": 23.78,
+        "low": 23.32,
+        "close": 23.64,
+        "adj_close": 20.367355891145,
+        "volume": 45218400.0,
+        "split_ratio": 1.0
+      }
+    },
+    "GILD": {
+      "2013-05-30": {
+        "open": 55.75,
+        "high": 56.82,
+        "low": 55.45,
+        "close": 55.8,
+        "adj_close": 52.739846210287,
+        "volume": 9719000.0,
+        "split_ratio": 1.0
+      },
+      "2013-05-31": {
+        "open": 56.21,
+        "high": 56.21,
+        "low": 54.48,
+        "close": 54.48,
+        "adj_close": 51.492236945098,
+        "volume": 11526200.0,
+        "split_ratio": 1.0
+      },
+      "2013-06-03": {
+        "open": 54.56,
+        "high": 54.64,
+        "low": 51.35,
+        "close": 53.12,
+        "adj_close": 50.206821338539,
+        "volume": 15319800.0,
+        "split_ratio": 1.0
+      }
+    },
+    "GIS": {
+      "2013-05-30": {
+        "open": 47.93,
+        "high": 48.28,
+        "low": 47.62,
+        "close": 47.84,
+        "adj_close": 41.489225182388,
+        "volume": 3755400.0,
+        "split_ratio": 1.0
+      },
+      "2013-05-31": {
+        "open": 47.62,
+        "high": 47.81,
+        "low": 47.08,
+        "close": 47.08,
+        "adj_close": 40.830115417785,
+        "volume": 6859300.0,
+        "split_ratio": 1.0
+      },
+      "2013-06-03": {
+        "open": 47.14,
+        "high": 47.5,
+        "low": 46.18,
+        "close": 47.5,
+        "adj_close": 41.194360287697,
+        "volume": 6212600.0,
+        "split_ratio": 1.0
+      }
+    },
+    "GME": {
+      "2013-05-30": {
+        "open": 31.63,
+        "high": 33.705,
+        "low": 31.63,
+        "close": 33.5,
+        "adj_close": 27.581163796404,
+        "volume": 4065900.0,
+        "split_ratio": 1.0
+      },
+      "2013-05-31": {
+        "open": 32.73,
+        "high": 33.85,
+        "low": 32.6201,
+        "close": 33.16,
+        "adj_close": 27.527648105456,
+        "volume": 3398000.0,
+        "split_ratio": 1.0
+      },
+      "2013-06-03": {
+        "open": 33.18,
+        "high": 34.64,
+        "low": 33.16,
+        "close": 34.4,
+        "adj_close": 28.557029397698,
+        "volume": 4823400.0,
+        "split_ratio": 1.0
+      }
+    },
+    "GRMN": {
+      "2013-05-30": {
+        "open": 35.15,
+        "high": 35.89,
+        "low": 35.13,
+        "close": 35.62,
+        "adj_close": 28.7237961614,
+        "volume": 868600.0,
+        "split_ratio": 1.0
+      },
+      "2013-05-31": {
+        "open": 35.42,
+        "high": 35.7,
+        "low": 34.92,
+        "close": 34.93,
+        "adj_close": 28.16738349011,
+        "volume": 868700.0,
+        "split_ratio": 1.0
+      },
+      "2013-06-03": {
+        "open": 35.0,
+        "high": 35.3,
+        "low": 34.73,
+        "close": 34.95,
+        "adj_close": 28.183511393625,
+        "volume": 885900.0,
+        "split_ratio": 1.0
+      }
+    },
+    "GS": {
+      "2013-05-30": {
+        "open": 162.66,
+        "high": 165.45,
+        "low": 161.0,
+        "close": 164.35,
+        "adj_close": 155.17839369708,
+        "volume": 4336200.0,
+        "split_ratio": 1.0
+      },
+      "2013-05-31": {
+        "open": 163.95,
+        "high": 165.828,
+        "low": 162.07,
+        "close": 162.08,
+        "adj_close": 153.03507180056,
+        "volume": 4404800.0,
+        "split_ratio": 1.0
+      },
+      "2013-06-03": {
+        "open": 161.56,
+        "high": 163.74,
+        "low": 159.788,
+        "close": 163.56,
+        "adj_close": 154.4324799093,
+        "volume": 4557300.0,
+        "split_ratio": 1.0
+      }
+    },
+    "GWW": {
+      "2013-05-30": {
+        "open": 256.29,
+        "high": 256.61,
+        "low": 252.67,
+        "close": 253.1,
+        "adj_close": 232.39108214695,
+        "volume": 449600.0,
+        "split_ratio": 1.0
+      },
+      "2013-05-31": {
+        "open": 252.9,
+        "high": 261.34,
+        "low": 252.9,
+        "close": 257.44,
+        "adj_close": 236.37597861679,
+        "volume": 398200.0,
+        "split_ratio": 1.0
+      },
+      "2013-06-03": {
+        "open": 257.23,
+        "high": 258.75,
+        "low": 252.58,
+        "close": 258.51,
+        "adj_close": 237.3584300506,
+        "volume": 257400.0,
+        "split_ratio": 1.0
+      }
+    },
+    "HAL": {
+      "2013-05-30": {
+        "open": 42.68,
+        "high": 43.06,
+        "low": 42.03,
+        "close": 42.63,
+        "adj_close": 39.709218708159,
+        "volume": 15691400.0,
+        "split_ratio": 1.0
+      },
+      "2013-05-31": {
+        "open": 42.41,
+        "high": 42.68,
+        "low": 41.85,
+        "close": 41.85,
+        "adj_close": 38.982660167405,
+        "volume": 9361200.0,
+        "split_ratio": 1.0
+      },
+      "2013-06-03": {
+        "open": 41.93,
+        "high": 42.43,
+        "low": 41.55,
+        "close": 42.39,
+        "adj_close": 39.602097897663,
+        "volume": 8135900.0,
+        "split_ratio": 1.0
+      }
+    },
+    "HAS": {
+      "2013-05-30": {
+        "open": 44.39,
+        "high": 45.12,
+        "low": 44.29,
+        "close": 44.83,
+        "adj_close": 39.691653328252,
+        "volume": 1239900.0,
+        "split_ratio": 1.0
+      },
+      "2013-05-31": {
+        "open": 44.46,
+        "high": 45.02,
+        "low": 44.44,
+        "close": 44.48,
+        "adj_close": 39.381769797918,
+        "volume": 1308700.0,
+        "split_ratio": 1.0
+      },
+      "2013-06-03": {
+        "open": 44.97,
+        "high": 44.98,
+        "low": 44.1,
+        "close": 44.81,
+        "adj_close": 39.673945697948,
+        "volume": 1067100.0,
+        "split_ratio": 1.0
+      }
+    },
+    "HD": {
+      "2013-05-30": {
+        "open": 79.55,
+        "high": 80.1,
+        "low": 79.13,
+        "close": 79.44,
+        "adj_close": 72.189447011241,
+        "volume": 5449100.0,
+        "split_ratio": 1.0
+      },
+      "2013-05-31": {
+        "open": 79.54,
+        "high": 80.38,
+        "low": 78.66,
+        "close": 78.66,
+        "adj_close": 71.480638241493,
+        "volume": 6905600.0,
+        "split_ratio": 1.0
+      },
+      "2013-06-03": {
+        "open": 78.65,
+        "high": 79.08,
+        "low": 78.05,
+        "close": 79.08,
+        "adj_close": 71.862304502126,
+        "volume": 6191400.0,
+        "split_ratio": 1.0
+      }
+    },
+    "HON": {
+      "2013-05-30": {
+        "open": 79.01,
+        "high": 79.85,
+        "low": 78.7,
+        "close": 79.44,
+        "adj_close": 72.778232414765,
+        "volume": 2783100.0,
+        "split_ratio": 1.0
+      },
+      "2013-05-31": {
+        "open": 79.21,
+        "high": 80.14,
+        "low": 78.46,
+        "close": 78.46,
+        "adj_close": 71.880414341169,
+        "volume": 3283600.0,
+        "split_ratio": 1.0
+      },
+      "2013-06-03": {
+        "open": 78.55,
+        "high": 79.19,
+        "low": 78.02,
+        "close": 78.85,
+        "adj_close": 72.237709288825,
+        "volume": 2801600.0,
+        "split_ratio": 1.0
+      }
+    },
+    "HST": {
+      "2013-05-30": {
+        "open": 18.05,
+        "high": 18.1,
+        "low": 17.815,
+        "close": 17.97,
+        "adj_close": 15.009266073464,
+        "volume": 9650400.0,
+        "split_ratio": 1.0
+      },
+      "2013-05-31": {
+        "open": 17.91,
+        "high": 18.13,
+        "low": 17.79,
+        "close": 17.79,
+        "adj_close": 14.858922840675,
+        "volume": 10000500.0,
+        "split_ratio": 1.0
+      },
+      "2013-06-03": {
+        "open": 17.93,
+        "high": 17.965,
+        "low": 17.545,
+        "close": 17.71,
+        "adj_close": 14.792103626102,
+        "volume": 8782500.0,
+        "split_ratio": 1.0
+      }
+    },
+    "HSY": {
+      "2013-05-30": {
+        "open": 89.51,
+        "high": 91.3,
+        "low": 89.36,
+        "close": 90.45,
+        "adj_close": 81.604018521261,
+        "volume": 2157000.0,
+        "split_ratio": 1.0
+      },
+      "2013-05-31": {
+        "open": 89.96,
+        "high": 90.27,
+        "low": 87.4,
+        "close": 89.11,
+        "adj_close": 80.395070098724,
+        "volume": 2623900.0,
+        "split_ratio": 1.0
+      },
+      "2013-06-03": {
+        "open": 89.01,
+        "high": 89.03,
+        "low": 87.75,
+        "close": 88.45,
+        "adj_close": 79.799617890608,
+        "volume": 1962700.0,
+        "split_ratio": 1.0
+      }
+    },
+    "IBM": {
+      "2013-05-30": {
+        "open": 206.97,
+        "high": 210.99,
+        "low": 206.97,
+        "close": 209.36,
+        "adj_close": 181.68140230629,
+        "volume": 4399700.0,
+        "split_ratio": 1.0
+      },
+      "2013-05-31": {
+        "open": 208.59,
+        "high": 211.98,
+        "low": 208.02,
+        "close": 208.02,
+        "adj_close": 180.51855802329,
+        "volume": 4949000.0,
+        "split_ratio": 1.0
+      },
+      "2013-06-03": {
+        "open": 208.25,
+        "high": 210.05,
+        "low": 207.33,
+        "close": 208.95,
+        "adj_close": 181.32560666746,
+        "volume": 3322000.0,
+        "split_ratio": 1.0
+      }
+    },
+    "INTC": {
+      "2013-05-30": {
+        "open": 24.28,
+        "high": 24.5,
+        "low": 24.21,
+        "close": 24.21,
+        "adj_close": 20.909669527543,
+        "volume": 26299900.0,
+        "split_ratio": 1.0
+      },
+      "2013-05-31": {
+        "open": 24.23,
+        "high": 24.71,
+        "low": 24.13,
+        "close": 24.28,
+        "adj_close": 20.970127060254,
+        "volume": 47793200.0,
+        "split_ratio": 1.0
+      },
+      "2013-06-03": {
+        "open": 24.88,
+        "high": 25.45,
+        "low": 24.83,
+        "close": 25.24,
+        "adj_close": 21.79925893743,
+        "volume": 76493500.0,
+        "split_ratio": 1.0
+      }
+    },
+    "INTU": {
+      "2013-05-30": {
+        "open": 58.82,
+        "high": 59.62,
+        "low": 58.82,
+        "close": 59.33,
+        "adj_close": 56.442715903857,
+        "volume": 2261100.0,
+        "split_ratio": 1.0
+      },
+      "2013-05-31": {
+        "open": 58.98,
+        "high": 59.5,
+        "low": 58.3,
+        "close": 58.44,
+        "adj_close": 55.596027598541,
+        "volume": 2534700.0,
+        "split_ratio": 1.0
+      },
+      "2013-06-03": {
+        "open": 58.45,
+        "high": 58.69,
+        "low": 57.6,
+        "close": 58.07,
+        "adj_close": 55.244033583971,
+        "volume": 2645100.0,
+        "split_ratio": 1.0
+      }
+    },
+    "IR": {
+      "2013-05-30": {
+        "open": 57.32,
+        "high": 58.36,
+        "low": 57.13,
+        "close": 57.82,
+        "adj_close": 42.344183802928,
+        "volume": 1789800.0,
+        "split_ratio": 1.0
+      },
+      "2013-05-31": {
+        "open": 57.53,
+        "high": 58.535,
+        "low": 57.48,
+        "close": 57.53,
+        "adj_close": 42.131803773477,
+        "volume": 1931800.0,
+        "split_ratio": 1.0
+      },
+      "2013-06-03": {
+        "open": 57.7,
+        "high": 58.55,
+        "low": 57.18,
+        "close": 58.52,
+        "adj_close": 42.856825253326,
+        "volume": 2640800.0,
+        "split_ratio": 1.0
+      }
+    },
+    "IRM": {
+      "2013-05-30": {
+        "open": 36.4,
+        "high": 36.68,
+        "low": 36.34,
+        "close": 36.34,
+        "adj_close": 25.532678839803,
+        "volume": 778000.0,
+        "split_ratio": 1.0
+      },
+      "2013-05-31": {
+        "open": 36.27,
+        "high": 36.54,
+        "low": 35.82,
+        "close": 35.84,
+        "adj_close": 25.181376159014,
+        "volume": 1089400.0,
+        "split_ratio": 1.0
+      },
+      "2013-06-03": {
+        "open": 35.86,
+        "high": 35.89,
+        "low": 34.57,
+        "close": 35.29,
+        "adj_close": 24.794943210145,
+        "volume": 2844400.0,
+        "split_ratio": 1.0
+      }
+    },
+    "ISRG": {
+      "2013-05-30": {
+        "open": 499.01,
+        "high": 507.39,
+        "low": 496.01,
+        "close": 504.68,
+        "adj_close": 168.22666666667,
+        "volume": 270100.0,
+        "split_ratio": 1.0
+      },
+      "2013-05-31": {
+        "open": 503.15,
+        "high": 503.76,
+        "low": 497.53,
+        "close": 497.53,
+        "adj_close": 165.84333333333,
+        "volume": 270500.0,
+        "split_ratio": 1.0
+      },
+      "2013-06-03": {
+        "open": 499.36,
+        "high": 500.569,
+        "low": 495.01,
+        "close": 500.23,
+        "adj_close": 166.74333333333,
+        "volume": 224500.0,
+        "split_ratio": 1.0
+      }
+    },
+    "ITW": {
+      "2013-05-30": {
+        "open": 70.3,
+        "high": 70.99,
+        "low": 70.125,
+        "close": 70.56,
+        "adj_close": 64.116264840154,
+        "volume": 1361600.0,
+        "split_ratio": 1.0
+      },
+      "2013-05-31": {
+        "open": 70.46,
+        "high": 71.35,
+        "low": 70.13,
+        "close": 70.13,
+        "adj_close": 63.725533634354,
+        "volume": 1968500.0,
+        "split_ratio": 1.0
+      },
+      "2013-06-03": {
+        "open": 70.33,
+        "high": 70.96,
+        "low": 69.8101,
+        "close": 70.93,
+        "adj_close": 64.452475412587,
+        "volume": 1978000.0,
+        "split_ratio": 1.0
+      }
+    },
+    "JNJ": {
+      "2013-05-30": {
+        "open": 85.71,
+        "high": 86.31,
+        "low": 85.68,
+        "close": 85.99,
+        "adj_close": 75.936485987818,
+        "volume": 7801200.0,
+        "split_ratio": 1.0
+      },
+      "2013-05-31": {
+        "open": 85.68,
+        "high": 85.99,
+        "low": 84.18,
+        "close": 84.18,
+        "adj_close": 74.338101993889,
+        "volume": 13302700.0,
+        "split_ratio": 1.0
+      },
+      "2013-06-03": {
+        "open": 84.28,
+        "high": 84.71,
+        "low": 83.37,
+        "close": 84.71,
+        "adj_close": 74.806137086034,
+        "volume": 11768500.0,
+        "split_ratio": 1.0
+      }
+    },
+    "KMI": {
+      "2013-05-30": {
+        "open": 39.54,
+        "high": 39.75,
+        "low": 38.6,
+        "close": 39.0,
+        "adj_close": 32.701621829982,
+        "volume": 3978400.0,
+        "split_ratio": 1.0
+      },
+      "2013-05-31": {
+        "open": 38.96,
+        "high": 39.09,
+        "low": 37.98,
+        "close": 37.98,
+        "adj_close": 31.846348643659,
+        "volume": 5887100.0,
+        "split_ratio": 1.0
+      },
+      "2013-06-03": {
+        "open": 38.01,
+        "high": 38.37,
+        "low": 37.8,
+        "close": 38.36,
+        "adj_close": 32.164979830721,
+        "volume": 2896300.0,
+        "split_ratio": 1.0
+      }
+    },
+    "KO": {
+      "2013-05-30": {
+        "open": 41.49,
+        "high": 41.6,
+        "low": 40.75,
+        "close": 40.77,
+        "adj_close": 35.434598968296,
+        "volume": 20874500.0,
+        "split_ratio": 1.0
+      },
+      "2013-05-31": {
+        "open": 40.65,
+        "high": 40.77,
+        "low": 39.99,
+        "close": 39.99,
+        "adj_close": 34.756674337556,
+        "volume": 26184400.0,
+        "split_ratio": 1.0
+      },
+      "2013-06-03": {
+        "open": 39.95,
+        "high": 40.84,
+        "low": 39.63,
+        "close": 40.81,
+        "adj_close": 35.469364333975,
+        "volume": 16577200.0,
+        "split_ratio": 1.0
+      }
+    },
+    "KR": {
+      "2013-05-30": {
+        "open": 34.39,
+        "high": 34.65,
+        "low": 34.28,
+        "close": 34.39,
+        "adj_close": 16.164604176646,
+        "volume": 2098600.0,
+        "split_ratio": 1.0
+      },
+      "2013-05-31": {
+        "open": 34.3,
+        "high": 34.37,
+        "low": 33.67,
+        "close": 33.67,
+        "adj_close": 15.826176871988,
+        "volume": 3554500.0,
+        "split_ratio": 1.0
+      },
+      "2013-06-03": {
+        "open": 33.7,
+        "high": 33.88,
+        "low": 33.1,
+        "close": 33.84,
+        "adj_close": 15.906083318921,
+        "volume": 4170000.0,
+        "split_ratio": 1.0
+      }
+    },
+    "LLY": {
+      "2013-05-30": {
+        "open": 53.93,
+        "high": 54.62,
+        "low": 53.79,
+        "close": 54.08,
+        "adj_close": 47.81268166837,
+        "volume": 4393500.0,
+        "split_ratio": 1.0
+      },
+      "2013-05-31": {
+        "open": 53.92,
+        "high": 54.06,
+        "low": 53.1525,
+        "close": 53.16,
+        "adj_close": 46.999300249455,
+        "volume": 4827100.0,
+        "split_ratio": 1.0
+      },
+      "2013-06-03": {
+        "open": 53.08,
+        "high": 53.245,
+        "low": 52.52,
+        "close": 53.14,
+        "adj_close": 46.981618044696,
+        "volume": 4173000.0,
+        "split_ratio": 1.0
+      }
+    },
+    "LMT": {
+      "2013-05-30": {
+        "open": 107.63,
+        "high": 108.55,
+        "low": 107.02,
+        "close": 107.03,
+        "adj_close": 94.218103652244,
+        "volume": 2068600.0,
+        "split_ratio": 1.0
+      },
+      "2013-05-31": {
+        "open": 106.67,
+        "high": 107.79,
+        "low": 105.83,
+        "close": 105.83,
+        "adj_close": 93.161748196926,
+        "volume": 1975800.0,
+        "split_ratio": 1.0
+      },
+      "2013-06-03": {
+        "open": 106.0,
+        "high": 106.0,
+        "low": 104.65,
+        "close": 105.44,
+        "adj_close": 92.818432673948,
+        "volume": 2035200.0,
+        "split_ratio": 1.0
+      }
+    },
+    "LNC": {
+      "2013-05-30": {
+        "open": 35.53,
+        "high": 36.59,
+        "low": 35.4,
+        "close": 36.36,
+        "adj_close": 33.771035178011,
+        "volume": 2059700.0,
+        "split_ratio": 1.0
+      },
+      "2013-05-31": {
+        "open": 36.04,
+        "high": 36.63,
+        "low": 35.66,
+        "close": 35.66,
+        "adj_close": 33.12087773509,
+        "volume": 3550800.0,
+        "split_ratio": 1.0
+      },
+      "2013-06-03": {
+        "open": 35.78,
+        "high": 35.89,
+        "low": 34.58,
+        "close": 35.3,
+        "adj_close": 32.786511050159,
+        "volume": 3777700.0,
+        "split_ratio": 1.0
+      }
+    },
+    "LUV": {
+      "2013-05-30": {
+        "open": 14.18,
+        "high": 14.37,
+        "low": 14.18,
+        "close": 14.27,
+        "adj_close": 13.747488629281,
+        "volume": 7007900.0,
+        "split_ratio": 1.0
+      },
+      "2013-05-31": {
+        "open": 14.22,
+        "high": 14.36,
+        "low": 14.17,
+        "close": 14.17,
+        "adj_close": 13.651150236644,
+        "volume": 8734000.0,
+        "split_ratio": 1.0
+      },
+      "2013-06-03": {
+        "open": 14.18,
+        "high": 14.28,
+        "low": 13.8401,
+        "close": 14.0,
+        "adj_close": 13.525910326216,
+        "volume": 7664700.0,
+        "split_ratio": 1.0
+      }
+    },
+    "MDT": {
+      "2013-05-30": {
+        "open": 51.86,
+        "high": 52.15,
+        "low": 51.72,
+        "close": 52.0,
+        "adj_close": 47.504762812816,
+        "volume": 6884000.0,
+        "split_ratio": 1.0
+      },
+      "2013-05-31": {
+        "open": 51.93,
+        "high": 52.16,
+        "low": 50.95,
+        "close": 51.01,
+        "adj_close": 46.60034521311,
+        "volume": 8285300.0,
+        "split_ratio": 1.0
+      },
+      "2013-06-03": {
+        "open": 51.24,
+        "high": 52.06,
+        "low": 51.13,
+        "close": 52.06,
+        "adj_close": 47.559576000677,
+        "volume": 6809100.0,
+        "split_ratio": 1.0
+      }
+    },
+    "MKC": {
+      "2013-05-30": {
+        "open": 71.95,
+        "high": 72.02,
+        "low": 71.15,
+        "close": 71.17,
+        "adj_close": 65.116384995334,
+        "volume": 767400.0,
+        "split_ratio": 1.0
+      },
+      "2013-05-31": {
+        "open": 70.51,
+        "high": 70.87,
+        "low": 69.08,
+        "close": 69.08,
+        "adj_close": 63.204157306136,
+        "volume": 1113400.0,
+        "split_ratio": 1.0
+      },
+      "2013-06-03": {
+        "open": 69.04,
+        "high": 69.99,
+        "low": 68.75,
+        "close": 69.5,
+        "adj_close": 63.588432726932,
+        "volume": 826200.0,
+        "split_ratio": 1.0
+      }
+    },
+    "MMM": {
+      "2013-05-30": {
+        "open": 111.34,
+        "high": 112.0,
+        "low": 111.011,
+        "close": 111.42,
+        "adj_close": 100.30697348507,
+        "volume": 2599200.0,
+        "split_ratio": 1.0
+      },
+      "2013-05-31": {
+        "open": 110.79,
+        "high": 112.211,
+        "low": 110.27,
+        "close": 110.27,
+        "adj_close": 99.271674440847,
+        "volume": 3207700.0,
+        "split_ratio": 1.0
+      },
+      "2013-06-03": {
+        "open": 110.7,
+        "high": 110.95,
+        "low": 109.6901,
+        "close": 110.61,
+        "adj_close": 99.577762853923,
+        "volume": 2647100.0,
+        "split_ratio": 1.0
+      }
+    },
+    "MNST": {
+      "2013-05-30": {
+        "open": 55.06,
+        "high": 55.56,
+        "low": 54.75,
+        "close": 54.82,
+        "adj_close": 18.273333333333333,
+        "volume": 961800.0,
+        "split_ratio": 1.0
+      },
+      "2013-05-31": {
+        "open": 54.76,
+        "high": 55.64,
+        "low": 54.51,
+        "close": 54.59,
+        "adj_close": 18.196666666666665,
+        "volume": 1524200.0,
+        "split_ratio": 1.0
+      },
+      "2013-06-03": {
+        "open": 54.43,
+        "high": 54.82,
+        "low": 53.57,
+        "close": 53.96,
+        "adj_close": 17.986666666666665,
+        "volume": 1827400.0,
+        "split_ratio": 1.0
+      }
+    },
+    "MO": {
+      "2013-05-30": {
+        "open": 36.5,
+        "high": 36.64,
+        "low": 36.37,
+        "close": 36.43,
+        "adj_close": 30.13562705615,
+        "volume": 5909000.0,
+        "split_ratio": 1.0
+      },
+      "2013-05-31": {
+        "open": 36.29,
+        "high": 36.6,
+        "low": 36.07,
+        "close": 36.1,
+        "adj_close": 29.862644433901,
+        "volume": 9800300.0,
+        "split_ratio": 1.0
+      },
+      "2013-06-03": {
+        "open": 36.06,
+        "high": 36.5,
+        "low": 35.62,
+        "close": 36.46,
+        "adj_close": 30.160443658173,
+        "volume": 9835400.0,
+        "split_ratio": 1.0
+      }
+    },
+    "MOS": {
+      "2013-05-30": {
+        "open": 62.1,
+        "high": 62.1,
+        "low": 61.31,
+        "close": 61.9,
+        "adj_close": 54.794647994179,
+        "volume": 2166200.0,
+        "split_ratio": 1.0
+      },
+      "2013-05-31": {
+        "open": 61.54,
+        "high": 61.59,
+        "low": 60.81,
+        "close": 60.82,
+        "adj_close": 53.838618594603,
+        "volume": 1750000.0,
+        "split_ratio": 1.0
+      },
+      "2013-06-03": {
+        "open": 60.88,
+        "high": 60.99,
+        "low": 60.29,
+        "close": 60.98,
+        "adj_close": 53.980252579725,
+        "volume": 1462300.0,
+        "split_ratio": 1.0
+      }
+    },
+    "MSFT": {
+      "2013-05-30": {
+        "open": 34.85,
+        "high": 35.25,
+        "low": 34.813,
+        "close": 35.03,
+        "adj_close": 31.149334459232,
+        "volume": 51131000.0,
+        "split_ratio": 1.0
+      },
+      "2013-05-31": {
+        "open": 34.82,
+        "high": 35.28,
+        "low": 34.79,
+        "close": 34.9,
+        "adj_close": 31.033736015621,
+        "volume": 56165700.0,
+        "split_ratio": 1.0
+      },
+      "2013-06-03": {
+        "open": 34.92,
+        "high": 35.63,
+        "low": 34.83,
+        "close": 35.59,
+        "adj_close": 31.647296985557,
+        "volume": 51252600.0,
+        "split_ratio": 1.0
+      }
+    },
+    "MTB": {
+      "2013-05-30": {
+        "open": 105.8,
+        "high": 106.47,
+        "low": 105.11,
+        "close": 106.01,
+        "adj_close": 96.354858529692,
+        "volume": 439000.0,
+        "split_ratio": 1.0
+      },
+      "2013-05-31": {
+        "open": 105.8,
+        "high": 106.29,
+        "low": 104.9,
+        "close": 104.9,
+        "adj_close": 95.345954719033,
+        "volume": 664700.0,
+        "split_ratio": 1.0
+      },
+      "2013-06-03": {
+        "open": 105.16,
+        "high": 105.72,
+        "low": 104.43,
+        "close": 105.6,
+        "adj_close": 95.982200365395,
+        "volume": 818100.0,
+        "split_ratio": 1.0
+      }
+    },
+    "MU": {
+      "2013-05-30": {
+        "open": 11.81,
+        "high": 11.99,
+        "low": 11.75,
+        "close": 11.89,
+        "adj_close": 11.89,
+        "volume": 25785400.0,
+        "split_ratio": 1.0
+      },
+      "2013-05-31": {
+        "open": 11.83,
+        "high": 11.91,
+        "low": 11.68,
+        "close": 11.68,
+        "adj_close": 11.68,
+        "volume": 23852400.0,
+        "split_ratio": 1.0
+      },
+      "2013-06-03": {
+        "open": 11.74,
+        "high": 11.99,
+        "low": 11.405,
+        "close": 11.73,
+        "adj_close": 11.73,
+        "volume": 26382900.0,
+        "split_ratio": 1.0
+      }
+    },
+    "MUR": {
+      "2013-05-30": {
+        "open": 62.98,
+        "high": 64.49,
+        "low": 62.88,
+        "close": 64.12,
+        "adj_close": 48.339435750317,
+        "volume": 1832800.0,
+        "split_ratio": 1.0
+      },
+      "2013-05-31": {
+        "open": 64.0,
+        "high": 64.36,
+        "low": 63.29,
+        "close": 63.32,
+        "adj_close": 47.736323638647,
+        "volume": 2019500.0,
+        "split_ratio": 1.0
+      },
+      "2013-06-03": {
+        "open": 63.38,
+        "high": 63.68,
+        "low": 62.78,
+        "close": 63.32,
+        "adj_close": 47.736323638647,
+        "volume": 1600900.0,
+        "split_ratio": 1.0
+      }
+    },
+    "NBR": {
+      "2013-05-30": {
+        "open": 16.7,
+        "high": 16.72,
+        "low": 16.28,
+        "close": 16.53,
+        "adj_close": 15.463671094442946,
+        "volume": 3192300.0,
+        "split_ratio": 1.0
+      },
+      "2013-05-31": {
+        "open": 16.34,
+        "high": 16.51,
+        "low": 16.01,
+        "close": 16.01,
+        "adj_close": 14.977215621417518,
+        "volume": 5103700.0,
+        "split_ratio": 1.0
+      },
+      "2013-06-03": {
+        "open": 16.14,
+        "high": 16.59,
+        "low": 15.805,
+        "close": 16.57,
+        "adj_close": 15.50109074621413,
+        "volume": 5090500.0,
+        "split_ratio": 1.0
+      }
+    },
+    "NFLX": {
+      "2013-05-30": {
+        "open": 216.03,
+        "high": 223.0,
+        "low": 211.55,
+        "close": 222.66,
+        "adj_close": 31.808571428571426,
+        "volume": 3441100.0,
+        "split_ratio": 1.0
+      },
+      "2013-05-31": {
+        "open": 225.24,
+        "high": 229.58,
+        "low": 224.0501,
+        "close": 226.25,
+        "adj_close": 32.32142857142857,
+        "volume": 3630900.0,
+        "split_ratio": 1.0
+      },
+      "2013-06-03": {
+        "open": 227.05,
+        "high": 227.5,
+        "low": 217.57,
+        "close": 221.97,
+        "adj_close": 31.709999999999997,
+        "volume": 3038700.0,
+        "split_ratio": 1.0
+      }
+    },
+    "NRG": {
+      "2013-05-30": {
+        "open": 25.99,
+        "high": 26.3,
+        "low": 25.63,
+        "close": 25.68,
+        "adj_close": 23.636753196629,
+        "volume": 3934100.0,
+        "split_ratio": 1.0
+      },
+      "2013-05-31": {
+        "open": 25.56,
+        "high": 26.07,
+        "low": 25.52,
+        "close": 25.52,
+        "adj_close": 23.489483706307,
+        "volume": 2739600.0,
+        "split_ratio": 1.0
+      },
+      "2013-06-03": {
+        "open": 25.49,
+        "high": 25.69,
+        "low": 25.21,
+        "close": 25.53,
+        "adj_close": 23.498688049452,
+        "volume": 3181100.0,
+        "split_ratio": 1.0
+      }
+    },
+    "NTAP": {
+      "2013-05-30": {
+        "open": 37.87,
+        "high": 38.12,
+        "low": 37.57,
+        "close": 38.01,
+        "adj_close": 34.72019453084,
+        "volume": 5409900.0,
+        "split_ratio": 1.0
+      },
+      "2013-05-31": {
+        "open": 37.83,
+        "high": 38.105,
+        "low": 37.52,
+        "close": 37.53,
+        "adj_close": 34.28173903558,
+        "volume": 5029700.0,
+        "split_ratio": 1.0
+      },
+      "2013-06-03": {
+        "open": 37.51,
+        "high": 37.77,
+        "low": 37.02,
+        "close": 37.64,
+        "adj_close": 34.382218419911,
+        "volume": 6683200.0,
+        "split_ratio": 1.0
+      }
+    },
+    "OMC": {
+      "2013-05-30": {
+        "open": 62.8,
+        "high": 63.2,
+        "low": 62.61,
+        "close": 63.03,
+        "adj_close": 56.035953030976,
+        "volume": 1771600.0,
+        "split_ratio": 1.0
+      },
+      "2013-05-31": {
+        "open": 62.82,
+        "high": 63.45,
+        "low": 62.13,
+        "close": 62.13,
+        "adj_close": 55.235820431772,
+        "volume": 1684000.0,
+        "split_ratio": 1.0
+      },
+      "2013-06-03": {
+        "open": 62.15,
+        "high": 62.23,
+        "low": 61.39,
+        "close": 62.04,
+        "adj_close": 55.155807171851,
+        "volume": 1529500.0,
+        "split_ratio": 1.0
+      }
+    },
+    "ORCL": {
+      "2013-05-30": {
+        "open": 34.49,
+        "high": 34.79,
+        "low": 34.34,
+        "close": 34.34,
+        "adj_close": 32.183747383773,
+        "volume": 17928400.0,
+        "split_ratio": 1.0
+      },
+      "2013-05-31": {
+        "open": 34.12,
+        "high": 34.46,
+        "low": 33.75,
+        "close": 33.78,
+        "adj_close": 31.658910501568,
+        "volume": 24412100.0,
+        "split_ratio": 1.0
+      },
+      "2013-06-03": {
+        "open": 33.85,
+        "high": 34.4,
+        "low": 33.73,
+        "close": 34.39,
+        "adj_close": 32.230607819684,
+        "volume": 19782700.0,
+        "split_ratio": 1.0
+      }
+    },
+    "PAYX": {
+      "2013-05-30": {
+        "open": 37.83,
+        "high": 38.05,
+        "low": 37.57,
+        "close": 37.76,
+        "adj_close": 32.77311379567,
+        "volume": 1888600.0,
+        "split_ratio": 1.0
+      },
+      "2013-05-31": {
+        "open": 37.54,
+        "high": 38.0,
+        "low": 37.23,
+        "close": 37.23,
+        "adj_close": 32.313109814958,
+        "volume": 3350000.0,
+        "split_ratio": 1.0
+      },
+      "2013-06-03": {
+        "open": 37.49,
+        "high": 37.69,
+        "low": 37.23,
+        "close": 37.38,
+        "adj_close": 32.44329962082,
+        "volume": 2616300.0,
+        "split_ratio": 1.0
+      }
+    },
+    "PCAR": {
+      "2013-05-30": {
+        "open": 53.95,
+        "high": 54.66,
+        "low": 53.93,
+        "close": 54.17,
+        "adj_close": 47.405916965354,
+        "volume": 746600.0,
+        "split_ratio": 1.0
+      },
+      "2013-05-31": {
+        "open": 53.99,
+        "high": 54.55,
+        "low": 53.48,
+        "close": 53.6,
+        "adj_close": 46.907091551467,
+        "volume": 1871200.0,
+        "split_ratio": 1.0
+      },
+      "2013-06-03": {
+        "open": 53.89,
+        "high": 54.02,
+        "low": 52.18,
+        "close": 53.72,
+        "adj_close": 47.012107428074,
+        "volume": 2520200.0,
+        "split_ratio": 1.0
+      }
+    },
+    "PCG": {
+      "2013-05-30": {
+        "open": 45.08,
+        "high": 45.85,
+        "low": 44.97,
+        "close": 45.04,
+        "adj_close": 38.369989851594,
+        "volume": 2709200.0,
+        "split_ratio": 1.0
+      },
+      "2013-05-31": {
+        "open": 44.94,
+        "high": 45.75,
+        "low": 44.85,
+        "close": 44.91,
+        "adj_close": 38.259241657084,
+        "volume": 2642600.0,
+        "split_ratio": 1.0
+      },
+      "2013-06-03": {
+        "open": 44.9,
+        "high": 45.16,
+        "low": 44.35,
+        "close": 44.94,
+        "adj_close": 38.28479893274,
+        "volume": 2869100.0,
+        "split_ratio": 1.0
+      }
+    },
+    "PEG": {
+      "2013-05-30": {
+        "open": 33.45,
+        "high": 34.01,
+        "low": 33.33,
+        "close": 33.35,
+        "adj_close": 27.9064831922,
+        "volume": 2885700.0,
+        "split_ratio": 1.0
+      },
+      "2013-05-31": {
+        "open": 33.22,
+        "high": 33.64,
+        "low": 33.04,
+        "close": 33.04,
+        "adj_close": 27.647082598809,
+        "volume": 3589900.0,
+        "split_ratio": 1.0
+      },
+      "2013-06-03": {
+        "open": 33.02,
+        "high": 33.34,
+        "low": 32.6,
+        "close": 33.09,
+        "adj_close": 27.688921404195,
+        "volume": 3887500.0,
+        "split_ratio": 1.0
+      }
+    },
+    "PFE": {
+      "2013-05-30": {
+        "open": 28.37,
+        "high": 28.45,
+        "low": 28.11,
+        "close": 28.25,
+        "adj_close": 24.082466883268,
+        "volume": 43118100.0,
+        "split_ratio": 1.0
+      },
+      "2013-05-31": {
+        "open": 28.27,
+        "high": 28.27,
+        "low": 27.23,
+        "close": 27.23,
+        "adj_close": 23.212940645359,
+        "volume": 89705700.0,
+        "split_ratio": 1.0
+      },
+      "2013-06-03": {
+        "open": 27.3,
+        "high": 27.77,
+        "low": 27.12,
+        "close": 27.75,
+        "adj_close": 23.656228531351,
+        "volume": 57600800.0,
+        "split_ratio": 1.0
+      }
+    },
+    "PG": {
+      "2013-05-30": {
+        "open": 78.9,
+        "high": 79.88,
+        "low": 78.9,
+        "close": 79.09,
+        "adj_close": 68.632253832051,
+        "volume": 14761500.0,
+        "split_ratio": 1.0
+      },
+      "2013-05-31": {
+        "open": 78.79,
+        "high": 78.81,
+        "low": 76.7525,
+        "close": 76.76,
+        "adj_close": 66.610340171301,
+        "volume": 16461900.0,
+        "split_ratio": 1.0
+      },
+      "2013-06-03": {
+        "open": 76.87,
+        "high": 77.7,
+        "low": 76.12,
+        "close": 77.66,
+        "adj_close": 67.391336864295,
+        "volume": 11720600.0,
+        "split_ratio": 1.0
+      }
+    },
+    "PM": {
+      "2013-05-30": {
+        "open": 92.25,
+        "high": 92.91,
+        "low": 92.02,
+        "close": 92.42,
+        "adj_close": 75.923407446602,
+        "volume": 4373900.0,
+        "split_ratio": 1.0
+      },
+      "2013-05-31": {
+        "open": 91.97,
+        "high": 92.565,
+        "low": 90.89,
+        "close": 90.91,
+        "adj_close": 74.682936279708,
+        "volume": 7408600.0,
+        "split_ratio": 1.0
+      },
+      "2013-06-03": {
+        "open": 90.95,
+        "high": 92.66,
+        "low": 90.2,
+        "close": 92.38,
+        "adj_close": 75.890547283241,
+        "volume": 6554000.0,
+        "split_ratio": 1.0
+      }
+    },
+    "PNW": {
+      "2013-05-30": {
+        "open": 56.6,
+        "high": 57.73,
+        "low": 56.43,
+        "close": 56.9,
+        "adj_close": 48.279298724627,
+        "volume": 1105000.0,
+        "split_ratio": 1.0
+      },
+      "2013-05-31": {
+        "open": 56.8,
+        "high": 57.48,
+        "low": 56.47,
+        "close": 56.48,
+        "adj_close": 47.922931317521,
+        "volume": 684700.0,
+        "split_ratio": 1.0
+      },
+      "2013-06-03": {
+        "open": 56.49,
+        "high": 56.985,
+        "low": 55.73,
+        "close": 56.53,
+        "adj_close": 47.965356008843,
+        "volume": 678700.0,
+        "split_ratio": 1.0
+      }
+    },
+    "PPL": {
+      "2013-05-30": {
+        "open": 30.17,
+        "high": 30.4893,
+        "low": 29.87,
+        "close": 29.9,
+        "adj_close": 22.646970841087,
+        "volume": 5239700.0,
+        "split_ratio": 1.0
+      },
+      "2013-05-31": {
+        "open": 29.82,
+        "high": 30.22,
+        "low": 29.7,
+        "close": 29.7,
+        "adj_close": 22.495486086297,
+        "volume": 6344000.0,
+        "split_ratio": 1.0
+      },
+      "2013-06-03": {
+        "open": 29.69,
+        "high": 30.03,
+        "low": 29.42,
+        "close": 29.66,
+        "adj_close": 22.465189135339,
+        "volume": 6511800.0,
+        "split_ratio": 1.0
+      }
+    },
+    "PRGO": {
+      "2013-05-30": {
+        "open": 117.18,
+        "high": 118.18,
+        "low": 116.87,
+        "close": 117.2,
+        "adj_close": 114.94079343855,
+        "volume": 358400.0,
+        "split_ratio": 1.0
+      },
+      "2013-05-31": {
+        "open": 116.8,
+        "high": 116.97,
+        "low": 115.36,
+        "close": 115.84,
+        "adj_close": 113.60700948739,
+        "volume": 905400.0,
+        "split_ratio": 1.0
+      },
+      "2013-06-03": {
+        "open": 116.24,
+        "high": 116.346,
+        "low": 114.1,
+        "close": 115.95,
+        "adj_close": 113.71488907167,
+        "volume": 673100.0,
+        "split_ratio": 1.0
+      }
+    },
+    "PRU": {
+      "2013-05-30": {
+        "open": 69.3,
+        "high": 70.76,
+        "low": 69.15,
+        "close": 70.01,
+        "adj_close": 61.927318378796,
+        "volume": 2728000.0,
+        "split_ratio": 1.0
+      },
+      "2013-05-31": {
+        "open": 69.63,
+        "high": 70.58,
+        "low": 68.96,
+        "close": 68.97,
+        "adj_close": 61.007386781682,
+        "volume": 3196000.0,
+        "split_ratio": 1.0
+      },
+      "2013-06-03": {
+        "open": 69.33,
+        "high": 69.69,
+        "low": 67.86,
+        "close": 69.57,
+        "adj_close": 61.538116549248,
+        "volume": 2959500.0,
+        "split_ratio": 1.0
+      }
+    },
+    "PWR": {
+      "2013-05-30": {
+        "open": 28.61,
+        "high": 28.78,
+        "low": 28.43,
+        "close": 28.57,
+        "adj_close": 28.57,
+        "volume": 1175700.0,
+        "split_ratio": 1.0
+      },
+      "2013-05-31": {
+        "open": 28.41,
+        "high": 28.76,
+        "low": 28.31,
+        "close": 28.37,
+        "adj_close": 28.37,
+        "volume": 1863100.0,
+        "split_ratio": 1.0
+      },
+      "2013-06-03": {
+        "open": 28.32,
+        "high": 28.37,
+        "low": 27.57,
+        "close": 28.15,
+        "adj_close": 28.15,
+        "volume": 2416700.0,
+        "split_ratio": 1.0
+      }
+    },
+    "ROK": {
+      "2013-05-30": {
+        "open": 88.05,
+        "high": 89.4,
+        "low": 87.93,
+        "close": 88.6,
+        "adj_close": 80.556923309508,
+        "volume": 422700.0,
+        "split_ratio": 1.0
+      },
+      "2013-05-31": {
+        "open": 88.21,
+        "high": 90.27,
+        "low": 87.66,
+        "close": 88.02,
+        "adj_close": 80.029575504548,
+        "volume": 1069600.0,
+        "split_ratio": 1.0
+      },
+      "2013-06-03": {
+        "open": 88.41,
+        "high": 88.76,
+        "low": 86.709,
+        "close": 88.19,
+        "adj_close": 80.184142964622,
+        "volume": 856600.0,
+        "split_ratio": 1.0
+      }
+    },
+    "SBUX": {
+      "2013-05-30": {
+        "open": 63.87,
+        "high": 64.0441,
+        "low": 63.455,
+        "close": 63.47,
+        "adj_close": 29.672400964268,
+        "volume": 4399500.0,
+        "split_ratio": 1.0
+      },
+      "2013-05-31": {
+        "open": 63.21,
+        "high": 64.345,
+        "low": 62.79,
+        "close": 63.14,
+        "adj_close": 29.518125049376,
+        "volume": 5102900.0,
+        "split_ratio": 1.0
+      },
+      "2013-06-03": {
+        "open": 63.26,
+        "high": 63.54,
+        "low": 62.62,
+        "close": 63.46,
+        "adj_close": 29.667725936544,
+        "volume": 5708800.0,
+        "split_ratio": 1.0
+      }
+    },
+    "SLM": {
+      "2013-05-30": {
+        "open": 23.5,
+        "high": 24.32,
+        "low": 23.42,
+        "close": 24.04,
+        "adj_close": 8.390000000000004,
+        "volume": 22645100.0,
+        "split_ratio": 1.0
+      },
+      "2013-05-31": {
+        "open": 23.99,
+        "high": 24.235,
+        "low": 23.7,
+        "close": 23.74,
+        "adj_close": 8.279999999999992,
+        "volume": 13027800.0,
+        "split_ratio": 1.0
+      },
+      "2013-06-03": {
+        "open": 23.84,
+        "high": 24.105,
+        "low": 23.57,
+        "close": 23.96,
+        "adj_close": 8.36,
+        "volume": 13648900.0,
+        "split_ratio": 1.0
+      }
+    },
+    "STX": {
+      "2013-05-30": {
+        "open": 43.9,
+        "high": 44.44,
+        "low": 43.57,
+        "close": 43.67,
+        "adj_close": 34.672142612775,
+        "volume": 3707000.0,
+        "split_ratio": 1.0
+      },
+      "2013-05-31": {
+        "open": 43.59,
+        "high": 43.85,
+        "low": 43.07,
+        "close": 43.08,
+        "adj_close": 34.203707436646,
+        "volume": 6208700.0,
+        "split_ratio": 1.0
+      },
+      "2013-06-03": {
+        "open": 43.15,
+        "high": 44.0,
+        "low": 42.67,
+        "close": 43.96,
+        "adj_close": 34.902390411211,
+        "volume": 4042500.0,
+        "split_ratio": 1.0
+      }
+    },
+    "STZ": {
+      "2013-05-30": {
+        "open": 53.65,
+        "high": 54.64,
+        "low": 53.56,
+        "close": 54.36,
+        "adj_close": 52.996025414415,
+        "volume": 2712600.0,
+        "split_ratio": 1.0
+      },
+      "2013-05-31": {
+        "open": 54.1,
+        "high": 54.44,
+        "low": 52.655,
+        "close": 53.01,
+        "adj_close": 51.679898955448,
+        "volume": 3360400.0,
+        "split_ratio": 1.0
+      },
+      "2013-06-03": {
+        "open": 53.21,
+        "high": 53.5,
+        "low": 52.03,
+        "close": 53.41,
+        "adj_close": 52.069862350697,
+        "volume": 2142300.0,
+        "split_ratio": 1.0
+      }
+    },
+    "SYY": {
+      "2013-05-30": {
+        "open": 34.07,
+        "high": 34.39,
+        "low": 34.01,
+        "close": 34.1,
+        "adj_close": 29.884740459578,
+        "volume": 2787700.0,
+        "split_ratio": 1.0
+      },
+      "2013-05-31": {
+        "open": 34.01,
+        "high": 34.22,
+        "low": 33.76,
+        "close": 33.8,
+        "adj_close": 29.621824854362,
+        "volume": 4616100.0,
+        "split_ratio": 1.0
+      },
+      "2013-06-03": {
+        "open": 33.79,
+        "high": 34.01,
+        "low": 33.07,
+        "close": 33.89,
+        "adj_close": 29.700699535926,
+        "volume": 4383500.0,
+        "split_ratio": 1.0
+      }
+    },
+    "T": {
+      "2013-05-30": {
+        "open": 35.84,
+        "high": 36.08,
+        "low": 35.5,
+        "close": 35.5,
+        "adj_close": 28.116021345604,
+        "volume": 25094300.0,
+        "split_ratio": 1.0
+      },
+      "2013-05-31": {
+        "open": 35.33,
+        "high": 35.5,
+        "low": 34.9825,
+        "close": 34.99,
+        "adj_close": 27.712101038949,
+        "volume": 35799800.0,
+        "split_ratio": 1.0
+      },
+      "2013-06-03": {
+        "open": 34.99,
+        "high": 35.21,
+        "low": 34.58,
+        "close": 35.07,
+        "adj_close": 27.775461087052,
+        "volume": 29759400.0,
+        "split_ratio": 1.0
+      }
+    },
+    "TEL": {
+      "2013-05-30": {
+        "open": 44.73,
+        "high": 45.61,
+        "low": 44.71,
+        "close": 45.15,
+        "adj_close": 36.863608771327,
+        "volume": 1580300.0,
+        "split_ratio": 1.0
+      },
+      "2013-05-31": {
+        "open": 45.02,
+        "high": 45.52,
+        "low": 44.39,
+        "close": 44.39,
+        "adj_close": 36.243091768754,
+        "volume": 2200700.0,
+        "split_ratio": 1.0
+      },
+      "2013-06-03": {
+        "open": 44.55,
+        "high": 45.155,
+        "low": 44.33,
+        "close": 44.99,
+        "adj_close": 36.732973612891,
+        "volume": 1709000.0,
+        "split_ratio": 1.0
+      }
+    },
+    "TER": {
+      "2013-05-30": {
+        "open": 17.47,
+        "high": 18.09,
+        "low": 17.47,
+        "close": 17.83,
+        "adj_close": 17.116006421673,
+        "volume": 3353300.0,
+        "split_ratio": 1.0
+      },
+      "2013-05-31": {
+        "open": 17.78,
+        "high": 18.26,
+        "low": 17.72,
+        "close": 17.94,
+        "adj_close": 17.221601525789,
+        "volume": 2862900.0,
+        "split_ratio": 1.0
+      },
+      "2013-06-03": {
+        "open": 18.46,
+        "high": 18.57,
+        "low": 17.64,
+        "close": 18.03,
+        "adj_close": 17.307997520066,
+        "volume": 3992000.0,
+        "split_ratio": 1.0
+      }
+    },
+    "THC": {
+      "2013-05-30": {
+        "open": 45.89,
+        "high": 47.64,
+        "low": 45.81,
+        "close": 47.17,
+        "adj_close": 47.17,
+        "volume": 1549100.0,
+        "split_ratio": 1.0
+      },
+      "2013-05-31": {
+        "open": 46.96,
+        "high": 48.62,
+        "low": 46.89,
+        "close": 47.37,
+        "adj_close": 47.37,
+        "volume": 2399000.0,
+        "split_ratio": 1.0
+      },
+      "2013-06-03": {
+        "open": 47.56,
+        "high": 47.88,
+        "low": 45.92,
+        "close": 47.04,
+        "adj_close": 47.04,
+        "volume": 1659700.0,
+        "split_ratio": 1.0
+      }
+    },
+    "TMO": {
+      "2013-05-30": {
+        "open": 87.53,
+        "high": 89.1,
+        "low": 87.41,
+        "close": 88.76,
+        "adj_close": 86.90488093291,
+        "volume": 1846700.0,
+        "split_ratio": 1.0
+      },
+      "2013-05-31": {
+        "open": 88.65,
+        "high": 89.5,
+        "low": 88.145,
+        "close": 88.3,
+        "adj_close": 86.454495114645,
+        "volume": 2923200.0,
+        "split_ratio": 1.0
+      },
+      "2013-06-03": {
+        "open": 88.82,
+        "high": 89.0,
+        "low": 87.67,
+        "close": 88.51,
+        "adj_close": 86.660106031679,
+        "volume": 1734400.0,
+        "split_ratio": 1.0
+      }
+    },
+    "TRIP": {
+      "2013-05-30": {
+        "open": 63.77,
+        "high": 64.1,
+        "low": 63.14,
+        "close": 63.99,
+        "adj_close": 63.99,
+        "volume": 1248400.0,
+        "split_ratio": 1.0
+      },
+      "2013-05-31": {
+        "open": 63.92,
+        "high": 65.41,
+        "low": 63.76,
+        "close": 64.49,
+        "adj_close": 64.49,
+        "volume": 6723400.0,
+        "split_ratio": 1.0
+      },
+      "2013-06-03": {
+        "open": 63.15,
+        "high": 63.73,
+        "low": 60.93,
+        "close": 62.06,
+        "adj_close": 62.06,
+        "volume": 4068800.0,
+        "split_ratio": 1.0
+      }
+    },
+    "TSN": {
+      "2013-05-30": {
+        "open": 25.42,
+        "high": 25.76,
+        "low": 25.2101,
+        "close": 25.49,
+        "adj_close": 24.443388012238,
+        "volume": 5618500.0,
+        "split_ratio": 1.0
+      },
+      "2013-05-31": {
+        "open": 25.4,
+        "high": 25.575,
+        "low": 24.99,
+        "close": 25.0,
+        "adj_close": 23.973507269751,
+        "volume": 3613000.0,
+        "split_ratio": 1.0
+      },
+      "2013-06-03": {
+        "open": 24.95,
+        "high": 25.02,
+        "low": 24.48,
+        "close": 24.84,
+        "adj_close": 23.820076823224,
+        "volume": 4092800.0,
+        "split_ratio": 1.0
+      }
+    },
+    "TXN": {
+      "2013-05-30": {
+        "open": 35.92,
+        "high": 36.63,
+        "low": 35.92,
+        "close": 36.47,
+        "adj_close": 32.383716504609,
+        "volume": 15275100.0,
+        "split_ratio": 1.0
+      },
+      "2013-05-31": {
+        "open": 36.08,
+        "high": 36.41,
+        "low": 35.88,
+        "close": 35.91,
+        "adj_close": 31.886461740623,
+        "volume": 8188900.0,
+        "split_ratio": 1.0
+      },
+      "2013-06-03": {
+        "open": 35.94,
+        "high": 36.19,
+        "low": 35.73,
+        "close": 36.03,
+        "adj_close": 31.993016332905,
+        "volume": 8403800.0,
+        "split_ratio": 1.0
+      }
+    },
+    "TXT": {
+      "2013-05-30": {
+        "open": 26.63,
+        "high": 27.38,
+        "low": 26.6,
+        "close": 27.32,
+        "adj_close": 27.068881741066,
+        "volume": 2804200.0,
+        "split_ratio": 1.0
+      },
+      "2013-05-31": {
+        "open": 27.15,
+        "high": 27.57,
+        "low": 26.96,
+        "close": 26.96,
+        "adj_close": 26.71219076644,
+        "volume": 3021000.0,
+        "split_ratio": 1.0
+      },
+      "2013-06-03": {
+        "open": 27.05,
+        "high": 27.18,
+        "low": 26.39,
+        "close": 26.83,
+        "adj_close": 26.58338569227,
+        "volume": 1693900.0,
+        "split_ratio": 1.0
+      }
+    },
+    "UNH": {
+      "2013-05-30": {
+        "open": 63.43,
+        "high": 64.9,
+        "low": 63.02,
+        "close": 64.66,
+        "adj_close": 60.100482852849,
+        "volume": 5671300.0,
+        "split_ratio": 1.0
+      },
+      "2013-05-31": {
+        "open": 64.45,
+        "high": 64.845,
+        "low": 62.6,
+        "close": 62.63,
+        "adj_close": 58.213628844323,
+        "volume": 5888300.0,
+        "split_ratio": 1.0
+      },
+      "2013-06-03": {
+        "open": 62.89,
+        "high": 63.0,
+        "low": 62.09,
+        "close": 62.8,
+        "adj_close": 58.371641248978,
+        "volume": 3756200.0,
+        "split_ratio": 1.0
+      }
+    },
+    "UNP": {
+      "2013-05-30": {
+        "open": 156.7,
+        "high": 158.5,
+        "low": 156.19,
+        "close": 157.17,
+        "adj_close": 71.580906848905,
+        "volume": 1403100.0,
+        "split_ratio": 1.0
+      },
+      "2013-05-31": {
+        "open": 156.32,
+        "high": 159.1,
+        "low": 154.62,
+        "close": 154.62,
+        "adj_close": 70.419544550345,
+        "volume": 2119300.0,
+        "split_ratio": 1.0
+      },
+      "2013-06-03": {
+        "open": 155.2,
+        "high": 156.14,
+        "low": 153.87,
+        "close": 155.89,
+        "adj_close": 70.997948518647,
+        "volume": 2085700.0,
+        "split_ratio": 1.0
+      }
+    },
+    "V": {
+      "2013-05-30": {
+        "open": 178.34,
+        "high": 181.99,
+        "low": 178.34,
+        "close": 181.03,
+        "adj_close": 43.872348090839,
+        "volume": 2407000.0,
+        "split_ratio": 1.0
+      },
+      "2013-05-31": {
+        "open": 180.57,
+        "high": 181.4,
+        "low": 178.1,
+        "close": 178.14,
+        "adj_close": 43.171960939635,
+        "volume": 3128600.0,
+        "split_ratio": 1.0
+      },
+      "2013-06-03": {
+        "open": 178.75,
+        "high": 180.68,
+        "low": 177.51,
+        "close": 180.19,
+        "adj_close": 43.668775354849,
+        "volume": 3808100.0,
+        "split_ratio": 1.0
+      }
+    },
+    "VFC": {
+      "2013-05-30": {
+        "open": 185.08,
+        "high": 185.93,
+        "low": 183.95,
+        "close": 184.95,
+        "adj_close": 41.97080655306,
+        "volume": 433700.0,
+        "split_ratio": 1.0
+      },
+      "2013-05-31": {
+        "open": 184.84,
+        "high": 187.2,
+        "low": 183.86,
+        "close": 183.86,
+        "adj_close": 41.723452245718,
+        "volume": 616900.0,
+        "split_ratio": 1.0
+      },
+      "2013-06-03": {
+        "open": 183.79,
+        "high": 185.69,
+        "low": 182.24,
+        "close": 185.62,
+        "adj_close": 42.12285002638,
+        "volume": 488100.0,
+        "split_ratio": 1.0
+      }
+    },
+    "VMC": {
+      "2013-05-30": {
+        "open": 54.38,
+        "high": 54.88,
+        "low": 54.25,
+        "close": 54.66,
+        "adj_close": 53.392898401243,
+        "volume": 877300.0,
+        "split_ratio": 1.0
+      },
+      "2013-05-31": {
+        "open": 54.32,
+        "high": 54.59,
+        "low": 53.56,
+        "close": 53.58,
+        "adj_close": 52.337934437223,
+        "volume": 495200.0,
+        "split_ratio": 1.0
+      },
+      "2013-06-03": {
+        "open": 53.77,
+        "high": 53.77,
+        "low": 51.86,
+        "close": 53.21,
+        "adj_close": 51.976511597697,
+        "volume": 690300.0,
+        "split_ratio": 1.0
+      }
+    },
+    "VNO": {
+      "2013-05-30": {
+        "open": 82.79,
+        "high": 83.27,
+        "low": 81.3,
+        "close": 81.39,
+        "adj_close": 64.946888134213,
+        "volume": 1063400.0,
+        "split_ratio": 1.0
+      },
+      "2013-05-31": {
+        "open": 81.0,
+        "high": 81.93,
+        "low": 79.95,
+        "close": 79.95,
+        "adj_close": 63.797809390962,
+        "volume": 1250900.0,
+        "split_ratio": 1.0
+      },
+      "2013-06-03": {
+        "open": 79.95,
+        "high": 81.05,
+        "low": 79.0,
+        "close": 80.82,
+        "adj_close": 64.49204446501,
+        "volume": 1035100.0,
+        "split_ratio": 1.0
+      }
+    },
+    "VTR": {
+      "2013-05-30": {
+        "open": 72.54,
+        "high": 73.35,
+        "low": 72.38,
+        "close": 72.79,
+        "adj_close": 51.666340379455,
+        "volume": 2133700.0,
+        "split_ratio": 1.0
+      },
+      "2013-05-31": {
+        "open": 72.51,
+        "high": 73.41,
+        "low": 71.32,
+        "close": 71.37,
+        "adj_close": 50.658424411069,
+        "volume": 3692100.0,
+        "split_ratio": 1.0
+      },
+      "2013-06-03": {
+        "open": 71.26,
+        "high": 71.85,
+        "low": 69.79,
+        "close": 71.44,
+        "adj_close": 51.183676394594,
+        "volume": 1847900.0,
+        "split_ratio": 1.0
+      }
+    },
+    "VZ": {
+      "2013-05-30": {
+        "open": 49.48,
+        "high": 50.06,
+        "low": 49.08,
+        "close": 49.08,
+        "adj_close": 40.54614092515385,
+        "volume": 12459800.0,
+        "split_ratio": 1.0
+      },
+      "2013-05-31": {
+        "open": 48.9,
+        "high": 49.94,
+        "low": 48.4725,
+        "close": 48.48,
+        "adj_close": 40.05046683071431,
+        "volume": 19667500.0,
+        "split_ratio": 1.0
+      },
+      "2013-06-03": {
+        "open": 48.43,
+        "high": 48.71,
+        "low": 47.77,
+        "close": 48.66,
+        "adj_close": 40.19916905904618,
+        "volume": 17573200.0,
+        "split_ratio": 1.0
+      }
+    },
+    "WDC": {
+      "2013-05-30": {
+        "open": 63.96,
+        "high": 64.06,
+        "low": 63.42,
+        "close": 63.79,
+        "adj_close": 57.255310500982,
+        "volume": 2107100.0,
+        "split_ratio": 1.0
+      },
+      "2013-05-31": {
+        "open": 63.31,
+        "high": 64.26,
+        "low": 63.04,
+        "close": 63.32,
+        "adj_close": 56.83345760969,
+        "volume": 3177200.0,
+        "split_ratio": 1.0
+      },
+      "2013-06-03": {
+        "open": 63.02,
+        "high": 63.85,
+        "low": 62.11,
+        "close": 63.8,
+        "adj_close": 57.264286094413,
+        "volume": 2397800.0,
+        "split_ratio": 1.0
+      }
+    },
+    "WM": {
+      "2013-05-30": {
+        "open": 41.95,
+        "high": 42.34,
+        "low": 41.92,
+        "close": 42.15,
+        "adj_close": 36.933925373439,
+        "volume": 1238800.0,
+        "split_ratio": 1.0
+      },
+      "2013-05-31": {
+        "open": 42.02,
+        "high": 42.4,
+        "low": 41.93,
+        "close": 41.93,
+        "adj_close": 36.741150436733,
+        "volume": 2529700.0,
+        "split_ratio": 1.0
+      },
+      "2013-06-03": {
+        "open": 42.0,
+        "high": 42.0,
+        "low": 41.4027,
+        "close": 41.62,
+        "adj_close": 36.46951302592,
+        "volume": 2471500.0,
+        "split_ratio": 1.0
+      }
+    },
+    "WU": {
+      "2013-05-30": {
+        "open": 16.37,
+        "high": 16.575,
+        "low": 16.35,
+        "close": 16.46,
+        "adj_close": 14.25941863291,
+        "volume": 3114700.0,
+        "split_ratio": 1.0
+      },
+      "2013-05-31": {
+        "open": 16.42,
+        "high": 16.59,
+        "low": 16.37,
+        "close": 16.38,
+        "adj_close": 14.190114046602,
+        "volume": 5856300.0,
+        "split_ratio": 1.0
+      },
+      "2013-06-03": {
+        "open": 16.4,
+        "high": 16.44,
+        "low": 16.16,
+        "close": 16.43,
+        "adj_close": 14.233429413044,
+        "volume": 5058200.0,
+        "split_ratio": 1.0
+      }
+    },
+    "WY": {
+      "2013-05-30": {
+        "open": 30.63,
+        "high": 30.72,
+        "low": 29.65,
+        "close": 29.66,
+        "adj_close": 25.401244823954,
+        "volume": 8963000.0,
+        "split_ratio": 1.0
+      },
+      "2013-05-31": {
+        "open": 29.81,
+        "high": 30.327,
+        "low": 29.54,
+        "close": 29.82,
+        "adj_close": 25.538271094077,
+        "volume": 8577600.0,
+        "split_ratio": 1.0
+      },
+      "2013-06-03": {
+        "open": 29.99,
+        "high": 30.47,
+        "low": 29.73,
+        "close": 30.06,
+        "adj_close": 25.74381049926,
+        "volume": 6592400.0,
+        "split_ratio": 1.0
+      }
+    },
+    "WYNN": {
+      "2013-05-30": {
+        "open": 138.98,
+        "high": 139.38,
+        "low": 137.895,
+        "close": 138.12,
+        "adj_close": 122.1437924972,
+        "volume": 2453400.0,
+        "split_ratio": 1.0
+      },
+      "2013-05-31": {
+        "open": 137.18,
+        "high": 139.06,
+        "low": 135.89,
+        "close": 135.89,
+        "adj_close": 120.17173445153,
+        "volume": 1072700.0,
+        "split_ratio": 1.0
+      },
+      "2013-06-03": {
+        "open": 136.2,
+        "high": 138.22,
+        "low": 134.69,
+        "close": 138.1,
+        "adj_close": 122.12610587796,
+        "volume": 1309200.0,
+        "split_ratio": 1.0
+      }
+    },
+    "XRX": {
+      "2013-05-30": {
+        "open": 8.98,
+        "high": 9.04,
+        "low": 8.92,
+        "close": 8.99,
+        "adj_close": 32.151572256554,
+        "volume": 6421900.0,
+        "split_ratio": 1.0
+      },
+      "2013-05-31": {
+        "open": 8.94,
+        "high": 9.05,
+        "low": 8.79,
+        "close": 8.79,
+        "adj_close": 31.436298124039,
+        "volume": 10057100.0,
+        "split_ratio": 1.0
+      },
+      "2013-06-03": {
+        "open": 8.8,
+        "high": 8.91,
+        "low": 8.72,
+        "close": 8.9,
+        "adj_close": 31.829698896922,
+        "volume": 5438600.0,
+        "split_ratio": 1.0
+      }
+    }
+  },
+  "notes": [
+    "WIKI close is the unadjusted same-session close (split_ratio 1.0 for all five correction names on 2013-05-31).",
+    "133 of 144 verified common rows agree with the settlement previous close within 0.005 USD; 9 differ by 0.01-0.17 USD and 2 tickers are absent. This archive is a same-date alternative source, not a substitute for the missing 2013-06-03 settlement extract.",
+    "No 2013-05-31 WIKI bar exists for CCZ, BNY, PFH, SLMBP or BKR, confirming the settlement rows were other securities."
+  ]
+}

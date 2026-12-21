@@ -1,11 +1,11 @@
 {
-  "as_of": "2026-11-26",
+  "as_of": "2026-12-21",
   "symbol": "CVNA",
   "exchange_": "NYSE",
   "company": "CARVANA CO.",
   "currency": "$",
-  "price": "$77.97",
-  "quote_as_of": "2026-12-11",
+  "price": "$79.66",
+  "quote_as_of": "2026-12-18",
   "quote_source": "tencent-kline",
   "ttm_eps": 8.45,
   "ttm_eps_nri": 8.45,
@@ -29,9 +29,32 @@
   "eps_period": "FY",
   "eps_as_of": "2025-12-31",
   "eps_source": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001690820.json",
+  "reporting_currency": "USD",
+  "reporting_currency_source": "us-gaap:NetCashProvidedByUsedInOperatingActivities:USD:2025-12-31:0001690820-26-000009",
+  "per_share_currency": "USD",
+  "per_share_fx_to_quote": null,
+  "unit_unreconciled": false,
   "predictability": 2,
   "financials": {
     "annual": [
+      {
+        "date": "2015-12",
+        "eps_without_nri": null,
+        "revenue_per_share": null,
+        "operating_income_per_share": null,
+        "ebitda_per_share": null,
+        "free_cash_flow_per_share": null,
+        "depreciation_amortization_per_share": null,
+        "share_based_comp_per_share": null,
+        "dividends_per_share": null,
+        "book_value_per_share": null,
+        "quality_facts_searched": true,
+        "equity_securities_fv_ni_gain_loss": 0,
+        "net_income": -36780000,
+        "operating_income": null,
+        "operating_cash_flow_per_share": null,
+        "capex_per_share": null
+      },
       {
         "date": "2016-12",
         "eps_without_nri": null,
@@ -227,6 +250,10 @@
   "history": {
     "quality_facts_searched": [
       [
+        "2015-12",
+        true
+      ],
+      [
         "2016-12",
         true
       ],
@@ -269,6 +296,10 @@
     ],
     "equity_securities_fv_ni_gain_loss": [
       [
+        "2015-12",
+        0
+      ],
+      [
         "2016-12",
         0
       ],
@@ -310,6 +341,10 @@
       ]
     ],
     "net_income": [
+      [
+        "2015-12",
+        -36780000
+      ],
       [
         "2016-12",
         -93112000
@@ -597,10 +632,5 @@
         1881000000
       ]
     ]
-  },
-  "reporting_currency": "USD",
-  "reporting_currency_source": "us-gaap:NetCashProvidedByUsedInOperatingActivities:USD:2025-12-31:0001690820-26-000009",
-  "per_share_currency": "USD",
-  "per_share_fx_to_quote": null,
-  "unit_unreconciled": false
+  }
 }

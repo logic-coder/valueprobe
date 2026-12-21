@@ -2,15 +2,17 @@
 // committed snapshots, then fail loudly on any problem the build found.
 //   npm run intrinsic        (current policy, with manifest and publish state)
 //   npm run intrinsic:v3     (frozen v3 baseline artifact only)
-import { mkdirSync, writeFileSync } from 'node:fs'
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { ARTIFACT_PATH, DATA_DIR, MANIFEST_PATH, buildArtifacts } from './lib/policy-artifact.mjs'
 import { PUBLISH_PATH, committedPublish, previousRelease, publishState } from './lib/publish-gate.mjs'
 import { POLICY_V1, policyValue } from '../src/lib/policy.js'
+import { CURRENT_V3_OUT, SIGNAL_MANIFEST_EXTRAS, SIGNAL_OUT } from './signal-policy.mjs'
+import { buildCurrentV3Artifact, buildSignalArtifactForBatch } from './lib/signal-batch.mjs'
 
 const root = process.cwd()
 const v3 = process.argv.includes('--v3')
-const { artifact, manifest, problems } = v3
+let { artifact, manifest, problems } = v3
   // buildArtifacts passes (stock, annual, options); policyValue takes options as its second argument.
   ? buildArtifacts({ root, policyVersion: POLICY_V1.version, valueAt: (stock, _annual, options) => policyValue(stock, options) })
   : buildArtifacts({ root })
@@ -20,6 +22,19 @@ const artifactPath = v3 ? DATA_DIR + '/intrinsic/' + POLICY_V1.version + '.json'
 mkdirSync(dirname(resolve(root, artifactPath)), { recursive: true })
 writeFileSync(resolve(root, artifactPath), JSON.stringify(artifact, null, 2) + '\n')
 if (!v3) {
+  // Rebuild the current v3 control and the selected signal list from the same
+  // intrinsic inputs before manifest hashing; do not reuse old live signal rows.
+  const comparator = buildCurrentV3Artifact({ root, generatedAt: artifact.generatedAt })
+  let previousSignals = null
+  try { previousSignals = JSON.parse(readFileSync(resolve(root, SIGNAL_OUT), 'utf8')) } catch (error) { if (error.code !== 'ENOENT') throw error }
+  const signalBatch = buildSignalArtifactForBatch({ root, v3: comparator.artifact, v4: artifact, previous: previousSignals })
+  mkdirSync(dirname(resolve(root, CURRENT_V3_OUT)), { recursive: true })
+  writeFileSync(resolve(root, CURRENT_V3_OUT), comparator.text)
+  writeFileSync(resolve(root, SIGNAL_OUT), signalBatch.text)
+  const complete = buildArtifacts({ root, generatedAt: artifact.generatedAt, extraManifestFiles: SIGNAL_MANIFEST_EXTRAS })
+  if (complete.problems.length) throw new Error(complete.problems.join('\n'))
+  artifact = complete.artifact
+  manifest = complete.manifest
   const prior = await previousRelease(resolve(root, DATA_DIR))
   for (const path of [MANIFEST_PATH, PUBLISH_PATH]) mkdirSync(dirname(resolve(root, path)), { recursive: true })
   writeFileSync(resolve(root, MANIFEST_PATH), JSON.stringify(manifest, null, 2) + '\n')

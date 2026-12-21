@@ -51,6 +51,10 @@ function memberOf (row, label) {
 /** Parse one SEC rendered statement into rows with year-aligned values. */
 export function parseSecReport (html) {
   const years = reportYears(html)
+  // EDGAR's rendered statement titles carry the XBRL unit, e.g. "- USD ($)".
+  // Keep that evidence; a trading currency or a dollar sign in a label is not enough.
+  const title = decode((html.match(/<th\b[^>]*class="[^"]*\btl\b[^"]*"[^>]*>([\s\S]*?)<\/th>/) || [])[1] || '')
+  const currency = (/\s-\s([A-Z]{3})\s*\(/.exec(title) || [])[1] || null
   const rows = []
   let currentMember = null
   for (const match of html.matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr>/g)) {
@@ -64,7 +68,7 @@ export function parseSecReport (html) {
     if (!label || !values.some(value => value != null)) continue
     rows.push({ label, concept: conceptOf(row), member: currentMember, values })
   }
-  return { years, rows }
+  return { years, rows, currency }
 }
 
 const isEps = (row) => /EarningsPerShare/i.test(row.concept) && /per share|per average equivalent/i.test(row.label)
@@ -147,6 +151,8 @@ export async function filingFactsFor ({ symbol, cik, submissions, shareClass = n
   const sharesByYear = new Map()
   const cashByYear = new Map()
   const sourceByYear = new Map()
+  const epsCurrencyByYear = new Map()
+  const reportingByYear = new Map()
 
   for (const filing of filings) {
     const dir = base + String(filing.accession || '').replace(/-/g, '') + '/'
@@ -172,6 +178,7 @@ export async function filingFactsFor ({ symbol, cik, submissions, shareClass = n
       if (!epsByYear.has(point.fy)) {
         epsByYear.set(point.fy, point.val)
         sourceByYear.set(point.fy, dir + earningsFile)
+        epsCurrencyByYear.set(point.fy, earnings.currency)
       }
     }
     for (const point of valuesByYear(shareRow, earnings.years)) sharesByYear.set(point.fy, point.val)
@@ -179,6 +186,7 @@ export async function filingFactsFor ({ symbol, cik, submissions, shareClass = n
       const ocf = valuesByYear(cashRow, cash.years).find(point => point.fy === fy)?.val
       const capex = valuesByYear(capexRow, cash.years).find(point => point.fy === fy)?.val
       if (ocf != null && capex != null) cashByYear.set(fy, { ocf: ocf * 1e6, capex: Math.abs(capex) * 1e6 })
+      if (!reportingByYear.has(fy)) reportingByYear.set(fy, { currency: cash.currency, source: dir + cashFile })
     }
     if (shareClass) {
       for (const point of valuesByYear(sharesA, earnings.years)) sharesByYear.set('A:' + point.fy, point.val)
@@ -196,6 +204,8 @@ export async function filingFactsFor ({ symbol, cik, submissions, shareClass = n
   if (series.length < 2) return null
   const latest = series.at(-1)
   const ratio = sharesByYear.get('ratio') || 1
+  const perShareCurrency = epsCurrencyByYear.get(latest.fy) || null
+  const reporting = reportingByYear.get(latest.fy) || { currency: null, source: null }
   const filingSharesByYear = new Map()
   const annual = series.map(({ fy, val }) => {
     const flow = cashByYear.get(fy)
@@ -224,10 +234,10 @@ export async function filingFactsFor ({ symbol, cik, submissions, shareClass = n
       exchange_: String(symbol).split(':')[0],
       company: submissions?.name || String(symbol).split(':')[1],
       currency: '$',
-      reporting_currency: null,
-      reporting_currency_source: 'edgar-rendered-filing-currency-unverified',
-      per_share_currency: null,
-      unit_unreconciled: true,
+      reporting_currency: reporting.currency,
+      reporting_currency_source: reporting.currency ? 'edgar-rendered-filing:' + reporting.source : 'edgar-rendered-filing-currency-unverified',
+      per_share_currency: perShareCurrency,
+      unit_unreconciled: !(reporting.currency && perShareCurrency),
       filingShares: filingSharesByYear.get(latest.fy) || null,
       ttm_eps: latest.val,
       eps_as_of: latest.fy + '-12-31',

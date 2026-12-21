@@ -1,11 +1,12 @@
 {
-  "as_of": "2026-11-25",
+  "as_of": "2026-12-21",
   "symbol": "BKR",
   "exchange_": "NASDAQ",
   "company": "Baker Hughes Company",
   "currency": "$",
-  "price": "$46.39",
-  "quote_as_of": "2026-12-11",
+  "price": "$47.2",
+  "quote_as_of": "2026-12-18",
+  "quote_source": "tencent-kline",
   "ttm_eps": 2.98,
   "ttm_eps_nri": 2.98,
   "ttm_nonoperating_gain": 367000000,
@@ -28,13 +29,18 @@
   "eps_period": "FY",
   "eps_as_of": "2024-12-31",
   "eps_source": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001701605.json",
+  "reporting_currency": "USD",
+  "reporting_currency_source": "us-gaap:NetCashProvidedByUsedInOperatingActivities:USD:2025-12-31:0001701605-26-000007",
+  "per_share_currency": "USD",
+  "per_share_fx_to_quote": null,
+  "unit_unreconciled": false,
   "predictability": 3,
   "financials": {
     "annual": [
       {
         "date": "2015-12",
         "eps_without_nri": null,
-        "revenue_per_share": null,
+        "revenue_per_share": 16.8043,
         "operating_income_per_share": -0.139,
         "ebitda_per_share": null,
         "free_cash_flow_per_share": null,
@@ -240,7 +246,54 @@
     ],
     "quarter": []
   },
+  "share_basis_unverified": true,
   "history": {
+    "revenue_per_share": [
+      [
+        "2015-12",
+        16.8043
+      ],
+      [
+        "2016-12",
+        13.1732
+      ],
+      [
+        "2017-12",
+        17.2987
+      ],
+      [
+        "2018-12",
+        23.0364
+      ],
+      [
+        "2019-12",
+        24.0041
+      ],
+      [
+        "2020-12",
+        20.8493
+      ],
+      [
+        "2021-12",
+        20.6449
+      ],
+      [
+        "2022-12",
+        21.3035
+      ],
+      [
+        "2023-12",
+        25.6838
+      ],
+      [
+        "2024-12",
+        28.023
+      ],
+      [
+        "2025-12",
+        27.9263
+      ]
+    ],
     "operating_income_per_share": [
       [
         "2015-12",
@@ -461,48 +514,6 @@
       [
         "2024-12",
         3081000000
-      ]
-    ],
-    "revenue_per_share": [
-      [
-        "2016-12",
-        13.1732
-      ],
-      [
-        "2017-12",
-        17.2987
-      ],
-      [
-        "2018-12",
-        23.0364
-      ],
-      [
-        "2019-12",
-        24.0041
-      ],
-      [
-        "2020-12",
-        20.8493
-      ],
-      [
-        "2021-12",
-        20.6449
-      ],
-      [
-        "2022-12",
-        21.3035
-      ],
-      [
-        "2023-12",
-        25.6838
-      ],
-      [
-        "2024-12",
-        28.023
-      ],
-      [
-        "2025-12",
-        27.9263
       ]
     ],
     "free_cash_flow_per_share": [
@@ -775,11 +786,5 @@
         0.2044
       ]
     ]
-  },
-  "reporting_currency": "USD",
-  "reporting_currency_source": "us-gaap:NetCashProvidedByUsedInOperatingActivities:USD:2025-12-31:0001701605-26-000007",
-  "per_share_currency": "USD",
-  "per_share_fx_to_quote": null,
-  "unit_unreconciled": false,
-  "quote_source": "tencent-kline"
+  }
 }

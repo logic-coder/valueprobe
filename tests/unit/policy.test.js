@@ -93,8 +93,10 @@ describe('public policy is frozen', () => {
     expect(typeof v.value).toBe('number')
     // band.mid must equal value
     expect(v.band?.mid).toBe(v.value)
-    // marginOfSafety is a number when price is present
-    if (v.price > 0) expect(typeof v.marginOfSafety).toBe('number')
+    // A price is not enough for a comparable margin. The refreshed share
+    // basis is unverified, so Apple withholds its margin until reconciled.
+    if (v.price > 0 && v.warnings.includes(WARNING.SHARE_BASIS_UNVERIFIED)) expect(v.marginOfSafety).toBeNull()
+    else if (v.price > 0) expect(typeof v.marginOfSafety).toBe('number')
     // status is either 'ok' or 'refused'
     expect(['ok', 'refused']).toContain(v.status)
     // reasons is an array of known codes
@@ -549,22 +551,22 @@ describe('the committed artifact is what the policy produces', () => {
     const entry = (symbol) => artifact.entries[symbol]
     expect(entry('SHSE:601398')).toMatchObject({ status: 'ok', value: 10.72 })
     expect(entry('SHSE:601398').inputs.model).toBe('residual')
-    expect(entry('NASDAQ:AAPL').value).toBe(138.7)
+    expect(entry('NASDAQ:AAPL').value).toBe(136.65)
     expect(entry('NYSE:TSM')).toMatchObject({
       value: 114.7, earningsDate: '2025-12-31', earningsPeriod: 'FY',
       inputs: { eps: 4.2242, epsLatest: 10.65, reportingCurrency: 'TWD', perShareCurrency: 'USD' },
     })
     expect(entry('NASDAQ:PDD')).toMatchObject({
-      status: 'ok', value: 118.96, price: 91.52, marginOfSafety: 23.07,
+      status: 'ok', value: 118.96, price: 87.51, marginOfSafety: 26.44,
       inputs: { epsLatest: 9.44, eps: 9.1533, reportingCurrency: 'CNY', perShareCurrency: 'USD', discountRate: 10 },
     })
-    expect(entry('HKSE:00700')).toMatchObject({ status: 'ok', value: 217.09, warnings: expect.arrayContaining(['CASH_MIDPOINT']) })
+    expect(entry('HKSE:00700')).toMatchObject({ status: 'ok', value: 215.62, warnings: expect.arrayContaining(['CASH_MIDPOINT']) })
     expect(entry('NASDAQ:INTC')).toMatchObject({ status: 'refused', value: null })
     expect(entry('NASDAQ:INTC').reasons).toEqual(expect.arrayContaining(['NON_POSITIVE_EPS', 'NO_GROWTH']))
     expect(entry('NASDAQ:INTC').warnings).not.toContain('THROUGH_CYCLE_BASE')
     expect(entry('NYSE:GPC')).toMatchObject({ status: 'ok' })
     expect(entry('NYSE:GPC').value).not.toBe(1.13)
-    expect(entry('NYSE:GPC').value).toBe(40.31)
+    expect(entry('NYSE:GPC').value).toBe(39.94)
     expect(entry('NYSE:GPC').warnings).toContain(WARNING.REGIME_UNCERTAIN)
     expect(entry('NYSE:GPC').warnings).not.toContain(WARNING.THROUGH_CYCLE_BASE)
     expect(entry('NYSE:GPC')).toMatchObject({
@@ -580,7 +582,7 @@ describe('the committed artifact is what the policy produces', () => {
     expect(entry('NYSE:GPC').inputs.payoutSource).toBe('assumed-full')
     expect(entry('SHSE:601398').inputs.baseKind).toBe('normalized')
     expect(entry('SHSE:601398').value).toBe(10.72)
-    expect(entry('NASDAQ:FISV')).toMatchObject({ status: 'ok', value: 159.12 })
+    expect(entry('NASDAQ:FISV')).toMatchObject({ status: 'ok', value: 156.73 })
     expect(entry('NASDAQ:FISV').warnings).not.toContain(WARNING.REGIME_UNCERTAIN)
     expect(entry('NASDAQ:FISV').reasons).not.toContain(REASON.UNSTABLE_BASE_REGIME)
     expect(entry('NYSE:V')).toMatchObject({ status: 'refused', value: null })

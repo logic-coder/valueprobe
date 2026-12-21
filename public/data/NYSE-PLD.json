@@ -1,11 +1,12 @@
 {
-  "as_of": "2026-11-25",
+  "as_of": "2026-12-21",
   "symbol": "PLD",
   "exchange_": "NYSE",
   "company": "Prologis, Inc.",
   "currency": "$",
-  "price": "$125.28",
-  "quote_as_of": "2026-12-11",
+  "price": "$128.86",
+  "quote_as_of": "2026-12-18",
+  "quote_source": "tencent-kline",
   "ttm_eps": 3.98,
   "ttm_eps_nri": 3.98,
   "ttm_nonoperating_gain": null,
@@ -28,6 +29,11 @@
   "eps_period": "TTM",
   "eps_as_of": "2026-03-31",
   "eps_source": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001045609.json",
+  "reporting_currency": "USD",
+  "reporting_currency_source": "us-gaap:NetCashProvidedByUsedInOperatingActivities:USD:2025-12-31:0001193125-26-051453",
+  "per_share_currency": "USD",
+  "per_share_fx_to_quote": null,
+  "unit_unreconciled": false,
   "predictability": 5,
   "financials": {
     "annual": [
@@ -37,7 +43,7 @@
         "revenue_per_share": 4.6338,
         "operating_income_per_share": 1.2226,
         "ebitda_per_share": null,
-        "free_cash_flow_per_share": null,
+        "free_cash_flow_per_share": 2.4061,
         "depreciation_amortization_per_share": 1.703,
         "share_based_comp_per_share": 0.1104,
         "dividends_per_share": null,
@@ -47,7 +53,7 @@
         "net_income": 1209932000,
         "operating_income": 668378000,
         "operating_cash_flow_per_share": 2.5921,
-        "capex_per_share": null
+        "capex_per_share": 0.186
       },
       {
         "date": "2017-12",
@@ -55,7 +61,7 @@
         "revenue_per_share": 4.7404,
         "operating_income_per_share": 3.538,
         "ebitda_per_share": null,
-        "free_cash_flow_per_share": null,
+        "free_cash_flow_per_share": 2.8546,
         "depreciation_amortization_per_share": 1.5918,
         "share_based_comp_per_share": 0.1388,
         "dividends_per_share": null,
@@ -65,7 +71,7 @@
         "net_income": 1652325000,
         "operating_income": 1954031000,
         "operating_cash_flow_per_share": 3.0549,
-        "capex_per_share": null
+        "capex_per_share": 0.2003
       },
       {
         "date": "2018-12",
@@ -73,7 +79,7 @@
         "revenue_per_share": 4.7514,
         "operating_income_per_share": 2.8599,
         "ebitda_per_share": null,
-        "free_cash_flow_per_share": null,
+        "free_cash_flow_per_share": 2.898,
         "depreciation_amortization_per_share": 1.6048,
         "share_based_comp_per_share": 0.1289,
         "dividends_per_share": null,
@@ -83,7 +89,7 @@
         "net_income": 1649361000,
         "operating_income": 1687998000,
         "operating_cash_flow_per_share": 3.0556,
-        "capex_per_share": null
+        "capex_per_share": 0.1577
       },
       {
         "date": "2019-12",
@@ -222,6 +228,7 @@
     ],
     "quarter": []
   },
+  "share_basis_unverified": true,
   "history": {
     "eps_without_nri": [
       [
@@ -347,6 +354,20 @@
       [
         "2025-12",
         4.5545
+      ]
+    ],
+    "free_cash_flow_per_share": [
+      [
+        "2016-12",
+        2.4061
+      ],
+      [
+        "2017-12",
+        2.8546
+      ],
+      [
+        "2018-12",
+        2.898
       ]
     ],
     "depreciation_amortization_per_share": [
@@ -684,12 +705,20 @@
         "2025-12",
         5.2344
       ]
+    ],
+    "capex_per_share": [
+      [
+        "2016-12",
+        0.186
+      ],
+      [
+        "2017-12",
+        0.2003
+      ],
+      [
+        "2018-12",
+        0.1577
+      ]
     ]
-  },
-  "reporting_currency": "USD",
-  "reporting_currency_source": "us-gaap:NetCashProvidedByUsedInOperatingActivities:USD:2025-12-31:0001193125-26-051453",
-  "per_share_currency": "USD",
-  "per_share_fx_to_quote": null,
-  "unit_unreconciled": false,
-  "quote_source": "tencent-kline"
+  }
 }

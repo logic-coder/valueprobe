@@ -1,7 +1,7 @@
 <template>
   <div class="dcf" data-testid="dcf">
     <nav class="dcf__nav" :aria-label="t('dcf_sections')">
-      <button type="button" @click="goToSection('dcf-assumptions')">{{ t('dcf_section_assumptions') }}</button>
+      <button type="button" @click="focusAssumptions">{{ t('adjust_assumptions') }}</button>
       <button v-if="stressRows" type="button" @click="goToSection('dcf-stress')">{{ t('dcf_section_stress') }}</button>
       <button v-if="sensitivityGrid" type="button" @click="goToSection('dcf-sensitivity')">{{ t('dcf_section_sensitivity') }}</button>
       <button v-if="comparisonEnabled || hasPeers" type="button" @click="goToSection('dcf-checks')">{{ t('dcf_section_checks') }}</button>
@@ -24,7 +24,7 @@
             :trial-result="result"
             :live-summary="liveSummary"
             :basis-line="publishedOfficial ? basisLine : ''"
-            :show-implied="comparisonEnabled && !residualIncome"
+            :show-implied="comparisonEnabled"
             :comparison-enabled="comparisonEnabled"
             :official-comparison-enabled="officialComparisonEnabled"
             :comparison-status="policyEntry?.comparisonStatus || ''"
@@ -34,13 +34,18 @@
             :unavailable="!trialActive && !publishedOfficial"
             :margin-label="marginLabel"
             :reverse-state="reverseState"
+            :reverse-low="reverseState === 'reverse_outside_range' ? result.reverseLow : null"
+            :reverse-high="reverseState === 'reverse_outside_range' ? result.reverseHigh : null"
+            :reverse-roe="reverseState === 'reverse_outside_range' ? result.reverseRoe : null"
             :cash="publishedOfficial ? policyEntry?.cash : null"
             :cash-unchecked="Boolean(publishedOfficial) && policyInputs?.model === 'owner' && !(Number(policyInputs?.cashMedian) > 0)"
+            :security-key="props.symbol"
+            :security-name="policyEntry?.name || ''"
+            :quote-price="Number(result.stockPrice) > 0 ? Number(result.stockPrice) : null"
+            :quote-date-label="quoteDateLabel"
+            :stress="glanceStress"
             @reset="resetToDefaults"
           />
-          <button class="dcf__jump" type="button" :disabled="resultLoading" @click="focusAssumptions">
-            {{ t('adjust_assumptions') }}
-          </button>
           </div>
 
         <q-card-section id="dcf-assumptions" ref="assumptionsHead" class="dcf__work" tabindex="-1">
@@ -440,6 +445,7 @@ import { useDataStateStore } from '../store/dataState'
 import { readManual, writeManual } from '../lib/manual'
 import { adoptGrowth, officialGrowth, growthInputCeiling, clampGrowthInput, clampDiscountRate, clampTerminalGrowth, DISCOUNT_RATE_MIN, DISCOUNT_RATE_MAX, TERMINAL_GROWTH_MIN } from '../lib/assumptions'
 import { buildDefaults, impliedGrowth, marginOfSafety, presentValue, residualIncomeValue, valueBand } from '../lib/dcf'
+import { impliedResidualGrowth } from '../lib/impliedResidualGrowth'
 import { REASON } from '../lib/reasons'
 import { marginStress as calculateMarginStress, continuationStress } from '../lib/marginStress'
 import MarginStress from './dcf/MarginStress.vue'
@@ -450,6 +456,7 @@ import { useMoney } from '../composables/useMoney'
 import { codeOf } from '../store/display'
 import { rateForCurrency, reportingCurrency } from '../lib/riskFree'
 import { quoteDateStatus } from '../lib/policy'
+import { quoteAllowsComparison } from '../lib/comparisonEligibility'
 import APopover from './APopover.vue'
 import EditableValue from './EditableValue.vue'
 import PolicyProvenance from './dcf/PolicyProvenance.vue'
@@ -561,9 +568,12 @@ const classificationHint = computed(() => {
 const firmClaim = computed(() => firmFreeCashFlow(stock.value))
 const model = ref('owner')
 const policyEntry = computed(() => policyStore.entryOf(props.symbol))
+const entryComparison = computed(() => quoteAllowsComparison(policyEntry.value))
+// History/unit/cash-scenario blocks cannot be bypassed by editing the quote or
+// assumptions; a scenario point value can still be tried manually, but never
+// becomes the default comparable margin.
 const quoteComparisonBlocked = computed(() => !isManual.value && Boolean(policyEntry.value?.comparisonStatus))
-const officialComparisonEnabled = computed(() => !quoteComparisonBlocked.value &&
-  policyEntry.value?.inputs.pointEstimateAllowed !== false)
+const officialComparisonEnabled = computed(() => !isManual.value && entryComparison.value.eligible)
 const showProvenance = computed(() => !resultLoading.value && policyEntry.value && !isManual.value)
 const policyInputs = computed(() => {
   const entry = policyEntry.value
@@ -638,8 +648,11 @@ const residualIncome = computed(() => model.value === 'residual' && dcfBasedOn.v
 const basisReady = computed(() => (dcfBasedOn.value === 'eps' ? Number(form.eps) : Number(form.freecashflow)) > 0)
 const reverseState = computed(() => {
   if (!showPublished.value && !trialActive.value) return 'reverse_not_started'
-  if (!basisReady.value || !(Number(result.stockPrice) > 0) || !(Number(form.years) > 0) ||
+  if (!(Number(result.stockPrice) > 0)) return 'reverse_missing_quote'
+  if (!basisReady.value || !(Number(form.years) > 0) ||
     finiteOrNull(form.discountRate) === null || finiteOrNull(form.terminalGrowthRate) === null) return 'reverse_missing_inputs'
+  if (residualIncome.value && result.reverseStatus === 'outside') return 'reverse_outside_range'
+  if (residualIncome.value && result.reverseStatus === 'flat') return 'reverse_no_unique'
   return headline.value.reverseGrowthRate == null ? 'reverse_no_solution' : ''
 })
 const assumptionsHead = ref(null)
@@ -669,7 +682,7 @@ const form = reactive({
 const result = reactive({
   tbv: null, stockPrice: null, growthValue: null, terminalValue: null, finiteTerminalValue: null, continuationValue: null, reverseGrowthRate: null,
   marginOfSafety: null, addToFairValue: false, fairValue: null, fairLow: null, fairHigh: null,
-  fadeYears: null,
+  fadeYears: null, reverseStatus: '', reverseLow: null, reverseHigh: null, reverseRoe: null,
 })
 const publishedOfficial = computed(() => {
   const entry = policyEntry.value
@@ -723,6 +736,28 @@ const stressRows = computed(() => {
   const rows = calculateMarginStress(policyEntry.value, stressQuote.value)
   // The default case is already the page's published intrinsic value; show only stricter cases.
   return rows ? rows.slice(1) : null
+})
+// The first screen carries the strictest calculated case. It is the same last
+// row as the full stress section, with the inputs which produced it made plain.
+const glanceStress = computed(() => {
+  if (trialActive.value || !officialComparisonEnabled.value) return null
+  const row = stressRows.value?.at(-1)
+  const inputs = policyInputs.value
+  const fromMargin = finiteOrNull(publishedOfficial.value?.marginOfSafety)
+  if (!row || !inputs || fromMargin === null || finiteOrNull(row.margin) === null || !(Number(row.value) > 0)) return null
+  const rate = finiteOrNull(inputs.discountRate)
+  const growth = finiteOrNull(inputs.growth)
+  if (rate === null || growth === null) return null
+  return {
+    value: row.value,
+    margin: row.margin,
+    fromMargin,
+    rateFrom: rate,
+    rateTo: rate + 1,
+    growthFrom: growth,
+    growthTo: Math.max(0, growth - 3),
+    residual: inputs.model === 'residual',
+  }
 })
 const priceExpectation = computed(() => {
   const inputs = policyInputs.value
@@ -831,6 +866,10 @@ const calculate = () => {
     result.continuationValue = null
     result.marginOfSafety = 'n/a'
     result.reverseGrowthRate = null
+    result.reverseStatus = 'invalid'
+    result.reverseLow = null
+    result.reverseHigh = null
+    result.reverseRoe = null
     return
   }
   if (growth === null) {
@@ -842,12 +881,24 @@ const calculate = () => {
     result.finiteTerminalValue = null
     result.continuationValue = null
     result.marginOfSafety = 'n/a'
-    result.reverseGrowthRate = residualIncome.value
-      ? null
-      : impliedGrowth(
+    if (residualIncome.value) {
+      const reverse = impliedResidualGrowth(result.tbv, base, form.discountRate,
+        form.terminalGrowthRate, form.years, result.fadeYears ?? form.years, result.stockPrice)
+      result.reverseGrowthRate = reverse.growth
+      result.reverseStatus = reverse.status
+      result.reverseLow = reverse.low ?? null
+      result.reverseHigh = reverse.high ?? null
+      result.reverseRoe = reverse.roe ?? null
+    } else {
+      result.reverseStatus = ''
+      result.reverseLow = null
+      result.reverseHigh = null
+      result.reverseRoe = null
+      result.reverseGrowthRate = impliedGrowth(
         result.tbv, form.years, form.discountRate, base, result.stockPrice,
         form.terminalGrowthRate, result.stockPrice, form.yearsOfTerminalGrowth, result.addToFairValue,
       )
+    }
     return
   }
   const band = valueBand({
@@ -871,9 +922,19 @@ const calculate = () => {
     result.finiteTerminalValue = null
     result.continuationValue = null
     result.marginOfSafety = quoteComparisonBlocked.value || result.fairValue == null ? 'n/a' : marginOfSafety(result.stockPrice, result.fairValue)
-    result.reverseGrowthRate = null
+    const reverse = impliedResidualGrowth(result.tbv, base, form.discountRate,
+      form.terminalGrowthRate, form.years, result.fadeYears ?? form.years, result.stockPrice)
+    result.reverseGrowthRate = reverse.growth
+    result.reverseStatus = reverse.status
+    result.reverseLow = reverse.low ?? null
+    result.reverseHigh = reverse.high ?? null
+    result.reverseRoe = reverse.roe ?? null
     return
   }
+  result.reverseStatus = ''
+  result.reverseLow = null
+  result.reverseHigh = null
+  result.reverseRoe = null
   const computedValues = presentValue(result.tbv, form.years, form.discountRate, growth, base, form.terminalGrowthRate, form.yearsOfTerminalGrowth, result.addToFairValue)
   result.fairValue = computedValues.fairValue
   result.growthValue = computedValues.growthValue
@@ -1098,7 +1159,11 @@ watch(() => [props.symbol, result.stockPrice], ([symbol, price]) => dcfStore.set
 watch(() => dcfStore.workingPrice, (shared) => {
   if (shared.symbol === props.symbol && shared.value !== result.stockPrice) result.stockPrice = shared.value
 })
-onBeforeUnmount(() => dcfStore.releaseWorkingPrice(props.symbol))
+watch(() => [props.symbol, trialActive.value], ([symbol, active]) => dcfStore.setChartTrial(symbol, active), { immediate: true })
+onBeforeUnmount(() => {
+  dcfStore.releaseWorkingPrice(props.symbol)
+  dcfStore.releaseChartTrial(props.symbol)
+})
 watch(() => result.fairValue, () => {
   emit('change-result', result.reverseGrowthRate, dcfBasedOn.value)
 })
@@ -1130,4 +1195,3 @@ watch(() => policyEntry.value?.status, async (status, previous) => {
   }
 })
 </script>
-

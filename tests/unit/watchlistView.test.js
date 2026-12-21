@@ -27,28 +27,44 @@ describe('watchlist default view', () => {
   })
 })
 
+const comparableEntry = (overrides = {}) => ({
+  status: 'ok',
+  name: '工商银行', price: 9.03, priceDate: new Date().toISOString().slice(0, 10), asOf: '2026-11-19', ratesAsOf: '2026-11-18',
+  value: 11.86, marginOfSafety: 23.86, reasons: [],
+  inputs: { currency: 'CNY', reportingCurrency: 'CNY', perShareCurrency: 'CNY', pointEstimateAllowed: true, comparability: 'comparable' },
+  ...overrides,
+})
 
 it('uses the released estimate and reference quote even if a separate stock fetch differs', () => {
   const stockRow = { name: 'ICBC', currency: '¥', price: 8.85, pe: 8.2, asOf: '2026-09-30' }
-  const released = {
-    name: '工商银行', price: 9.03, priceDate: null, asOf: '2026-11-19',
-    inputs: { currency: 'CNY' }, value: 11.86, marginOfSafety: 23.86, reasons: [],
-  }
+  const released = comparableEntry()
   expect(publishedRow(stockRow, released, String)).toMatchObject({
     name: '工商银行', currency: '¥', price: 9.03, fairValue: 11.86, mos: 23.86,
-    pe: null, quoteNote: 'quote_unknown',
+    pe: null, quoteNote: '', comparisonEligible: true,
   })
   expect(publishedRow(stockRow, null, String, true)).toMatchObject({
     fairValue: null, mos: null, policyNote: 'official_load_failed',
   })
 })
 
+it('drops the margin when quote metadata or comparison status is incomplete', () => {
+  const stockRow = { name: 'ICBC', currency: '¥', price: 9.03 }
+  expect(publishedRow(stockRow, comparableEntry({ comparisonStatus: 'unit_unverified' }), String)).toMatchObject({
+    fairValue: 11.86, mos: null, comparisonEligible: false,
+  })
+  expect(publishedRow(stockRow, comparableEntry({ priceDate: '' }), String).mos).toBeNull()
+  expect(publishedRow(stockRow, comparableEntry({ inputs: { ...comparableEntry().inputs, pointEstimateAllowed: undefined } }), String).mos).toBeNull()
+  expect(publishedRow(stockRow, comparableEntry({ comparisonStatus: 'historical' }), String).mos).toBeNull()
+})
+
 it.each(['scenario', 'non-comparable'])('keeps %s estimates out of margin displays and rankings', (comparability) => {
-  const released = {
-    name: 'X', price: 10, priceDate: null, inputs: { currency: 'USD', comparability, pointEstimateAllowed: false },
+  const released = comparableEntry({
+    price: 10, priceDate: null,
+    inputs: { currency: 'USD', reportingCurrency: 'USD', perShareCurrency: 'USD', comparability, pointEstimateAllowed: false },
     value: 12, marginOfSafety: 20, reasons: [],
-  }
+  })
   expect(publishedRow({ name: 'X', currency: '$' }, released, String)).toMatchObject({
     fairValue: 12, mos: null, comparisonLabel: 'comparability_' + comparability.replace('-', '_'), pointEstimateAllowed: false,
+    comparisonEligible: false,
   })
 })

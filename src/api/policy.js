@@ -36,6 +36,23 @@ export async function getPolicyArtifact () {
   return compatibleMeta(meta)
 }
 
+// The signal list is a release asset just like summary and details: metadata
+// selects one release, then this reader validates only that release's artifact.
+export async function getSignalArtifactRelease (validate) {
+  // The signal state is a deployment decision, so a cached metadata response
+  // must not pin an active list after the site has published a paused release.
+  // Metadata is still no-store/no-cache; only the immutable release body is reused.
+  pending.delete('meta.json')
+  return withRelease(async meta => {
+    const pointer = meta.signals
+    if (!pointer) return null
+    const body = await read(meta.release + '/' + pointer.file, body =>
+      body?.schemaVersion === 1 && validate(body) && body.state === pointer.state)
+    if (!body || body.missing) return body
+    return { artifact: body, release: meta.release }
+  })
+}
+
 // A deployment or rollback can leave the shell and the published data on
 // different policies. Never reload underneath the reader: an unsaved trial would
 // be lost. Announce the mismatch once and let the reader reload when convenient.
@@ -92,5 +109,6 @@ async function withRelease (load) {
 
 function getMetadataRequest () {
   return read('meta.json', body => body?.schema === 1 && /^[a-f0-9]{20}$/.test(body.release) &&
-    typeof body.policyVersion === 'string' && typeof body.generatedAt === 'string' && body.universe && body.coverage && Array.isArray(body.symbols))
+    typeof body.policyVersion === 'string' && typeof body.generatedAt === 'string' && body.universe && body.coverage && Array.isArray(body.symbols) &&
+    (!body.signals || (body.signals.file === 'signals.json' && /^[a-f0-9]{64}$/.test(body.signals.sha256) && ['active', 'paused'].includes(body.signals.state))))
 }

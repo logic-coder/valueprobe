@@ -1,19 +1,22 @@
-const URL = import.meta.env.BASE_URL + 'data/signals.json'
+import { ref } from 'vue'
+import { validateSignalArtifact } from '../lib/signalPolicyArtifact'
+import { SIGNAL_ARTIFACT_STATE } from '../lib/signalPolicyState'
+import { getSignalArtifactRelease } from './policy'
 
-export function validateSignalArtifact (body) {
-  if (!body || body.schemaVersion !== 1 || body.kind !== 'valueprobe-signal-policy') return false
-  if (!body.policy || typeof body.policy.version !== 'string' || !body.summary || !Array.isArray(body.rows)) return false
-  if (body.rows.length !== body.summary.signals) return false
-  return body.rows.every((row) => typeof row.symbol === 'string' && Number.isFinite(row.price) && Number.isFinite(row.v3Value) &&
-    Number.isFinite(row.anchorValue) && Number.isFinite(row.v3Margin) && Number.isFinite(row.anchoredMargin))
-}
+export { validateActiveSignalArtifact, validatePausedSignalArtifact, validateSignalArtifact } from '../lib/signalPolicyArtifact'
+
+// Document titles read this ref so a paused artifact is not announced as an active screen.
+export const signalArtifactState = ref(SIGNAL_ARTIFACT_STATE.ACTIVE)
+// Set only after the metadata and the artifact from that same release validate.
+export const signalArtifactUrl = ref('')
 
 export async function getSignalArtifact () {
-  const response = await fetch(URL, { cache: 'no-cache' })
-  if (!response.ok) throw new Error('signal artifact HTTP ' + response.status)
-  const body = await response.json()
-  if (!validateSignalArtifact(body)) throw new Error('invalid signal artifact')
-  return body
+  const result = await getSignalArtifactRelease(validateSignalArtifact)
+  if (!result?.artifact) throw new Error('signal artifact unavailable')
+  signalArtifactState.value = result.artifact.state
+  signalArtifactUrl.value = import.meta.env.BASE_URL + 'data/valuation/' + result.release + '/signals.json'
+  return result.artifact
 }
 
-export const SIGNAL_DATA_URL = URL
+// Legacy path for an error-state link before metadata has loaded.
+export const SIGNAL_DATA_URL = import.meta.env.BASE_URL + 'data/signals.json'

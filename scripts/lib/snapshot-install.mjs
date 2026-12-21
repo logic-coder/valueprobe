@@ -1,4 +1,4 @@
-import { cp, readFile, readdir, unlink } from 'node:fs/promises'
+import { cp, mkdir, readFile, readdir, unlink } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { snapshotFiles } from './policy-artifact.mjs'
 import { atomicWrite, readOptionalJson } from './snapshot-transport.mjs'
@@ -7,10 +7,17 @@ import { POLICY_VERSION } from '../../src/lib/policy.js'
 // Files the installer must carry over beside the snapshots. Frozen earlier
   // artifacts stay where they are: they never change, so listing one only makes the
   // list drift (v1 was listed, v2 never was).
-  const releaseFiles = ['catalog.json', 'rates.json', 'intrinsic/' + POLICY_VERSION + '.json', 'manifest.json', 'publish.json']
+  const releaseFiles = ['catalog.json', 'rates.json', 'intrinsic/' + POLICY_VERSION + '.json', 'intrinsic/v3-current.json', 'signals.json', 'manifest.json', 'publish.json']
 const journalPath = backup => resolve(backup, 'install.json')
 const filePattern = /^[A-Z]{2,}-[A-Z0-9.^-]+\.json$/
 const validName = name => filePattern.test(name) || releaseFiles.includes(name)
+
+export async function acquireSnapshotLock(path) {
+  await mkdir(path).catch(error => {
+    if (error.code === 'EEXIST') throw new Error('Another refresh owns ' + path + '. After confirming the previous process stopped, remove the empty lock directory and retry.')
+    throw error
+  })
+}
 
 async function copyChanged (names, from, to, write = atomicWrite) {
   for (const name of names) {
@@ -53,6 +60,13 @@ export async function installSnapshots (staged, live, backup, run, write = atomi
   const oldNames = snapshotFiles(process.cwd(), live)
   const current = new Set(names)
   const previous = new Set(oldNames)
+  for (const name of releaseFiles) {
+    const exists = await readFile(resolve(staged, name)).then(() => true).catch(error => {
+      if (error.code === 'ENOENT') return false
+      throw error
+    })
+    if (!exists) throw new Error('Staged snapshot is missing ' + name)
+  }
   const releaseAdded = []
   for (const name of releaseFiles) {
     const exists = await readFile(resolve(live, name)).then(() => true).catch(error => {

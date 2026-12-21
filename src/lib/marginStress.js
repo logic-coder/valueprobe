@@ -1,8 +1,9 @@
 import { marginOfSafety, presentValue, residualIncomeValue, stressPostHorizonValue } from './dcf'
+import { modelAllowsComparison, quoteAllowsComparison } from './comparisonEligibility'
 
 export function continuationStress (entry, price) {
   const p = entry?.inputs
-  if (entry?.status !== 'ok' || entry.comparisonStatus || p?.model !== 'owner' || !(price > 0)) return []
+  if (!quoteAllowsComparison(entry).eligible || p?.model !== 'owner' || !(price > 0)) return []
   const kernel = { model: p.model, base: p.eps, years: p.years, yearsOfTerminalGrowth: p.yearsOfTerminalGrowth,
     growthPct: p.growth, discountRatePct: p.discountRate, terminalGrowthRatePct: p.terminalGrowthRate }
   const rows = []
@@ -17,7 +18,7 @@ export function continuationStress (entry, price) {
 
 // Fixed public-input sensitivity. The quote is used only after both valuations.
 export function marginStress (entry, price) {
-  if (entry?.status !== 'ok' || !(price > 0) || !Number.isFinite(Number(price))) return null
+  if (!modelAllowsComparison(entry).eligible || !(price > 0) || !Number.isFinite(Number(price))) return null
   const p = entry.inputs
   if (!p || !['owner', 'residual'].includes(p.model) || !(p.eps > 0)) return null
   const bank = p.model === 'residual'

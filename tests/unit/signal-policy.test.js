@@ -1,39 +1,132 @@
-import { readFileSync } from 'node:fs'
-import { resolve } from 'node:path'
+import { execFileSync } from 'node:child_process'
+import { createHash } from 'node:crypto'
+import { copyFileSync, cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join, resolve } from 'node:path'
+import { afterEach } from 'vitest'
 import { describe, expect, it } from 'vitest'
-import { SIGNAL_OUT, SIGNAL_POLICY_VERSION, buildSignalPolicy, verifySignalPolicy } from '../../scripts/signal-policy.mjs'
+import {
+  CORRECTED_ROLLBACK_SNAPSHOT,
+  LEGACY_SIGNAL_POLICY_VERSION,
+  ROLLBACK_SNAPSHOT,
+  SIGNAL_OUT,
+  SIGNAL_POLICY_VERSION,
+  buildSignalPolicy,
+  computeComparableSignalPolicy,
+  pauseSignalPolicy,
+  verifySignalPolicy,
+} from '../../scripts/signal-policy.mjs'
+import {
+  evaluateSignalEligibility,
+  meetsMarginThreshold,
+  PRODUCTION_SIGNAL_RULE,
+} from '../../src/lib/comparisonEligibility'
 import { validateSignalArtifact } from '../../src/api/signals.js'
 
 const root = process.cwd()
 const read = (path) => JSON.parse(readFileSync(resolve(root, path), 'utf8'))
+const baselineSignals = read('scripts/research/baseline-2026-12-20/files/public/data/signals.json')
 
-describe('production signal policy artifact', () => {
-  it('reproduces the sealed 138-signal snapshot exactly by symbol and counts', () => {
+describe('production V4.4 comparable signal policy artifact', () => {
+  it('reproduces the 26-row intersection of the legacy 138 candidates and valid v4 comparability', () => {
     const built = buildSignalPolicy(root)
-    const sealed = read('scripts/research/v4-option3-v43-shadow-snapshot-2026-12-13.json')
+    expect(built.policy.id).toBe(PRODUCTION_SIGNAL_RULE.id)
     expect(built.policy.version).toBe(SIGNAL_POLICY_VERSION)
-    expect(built.summary).toMatchObject({ universe: 1119, valued: 907, v3Positive: 220, signals: 138, pointEstimateAllowedSignals: 88 })
-    expect(built.rows.map((row) => row.symbol)).toEqual(sealed.rows.map((row) => row.symbol).sort((a, b) => a.localeCompare(b)))
-    expect(new Set(built.rows.map((row) => row.symbol))).toEqual(new Set(sealed.rows.map((row) => row.symbol)))
-    for (const row of built.rows) expect(row.pointEstimateAllowed).toBe(sealed.rows.find((s) => s.symbol === row.symbol).pointEstimateAllowed)
+    expect(built.policy.parent.version).toBe('v4.3-both-margin-10')
+    expect(built.summary).toMatchObject({
+      universe: 1119, valued: 901, v3Positive: 224,
+      signals: 26, pointEstimateAllowedSignals: 26, bothArmsComparableSignals: 26,
+      legacyV43Signals: 138, legacyPointEstimateAllowedSignals: 88,
+      removedFromLegacyV43: 112, addedVsLegacyV43: 0,
+    })
+    const legacy = new Set(baselineSignals.rows.map((row) => row.symbol))
+    expect(built.rows.every((row) => legacy.has(row.symbol))).toBe(true)
+    expect(built.rows).toHaveLength(26)
   })
 
-  it('enforces both 10% margins on every signal', () => {
+  it('keeps the full-universe exclusion accounting conserved and explainable', () => {
     const built = buildSignalPolicy(root)
-    expect(built.rows.length).toBeGreaterThan(0)
-    for (const row of built.rows) {
-      expect((row.v3Value - row.price) / row.v3Value).toBeGreaterThanOrEqual(0.1 - 1e-12)
-      const anchor = row.pointEstimateAllowed ? row.v4Value : row.v3Value
-      expect(anchor).toBe(row.anchorValue)
-      expect((anchor - row.price) / anchor).toBeGreaterThanOrEqual(0.1 - 1e-12)
+    const { primary, all, primaryTotal, eligible } = built.policy.exclusions
+    expect(eligible).toBe(26)
+    expect(primaryTotal).toBe(1119 - 26)
+    expect(Object.values(primary).reduce((sum, count) => sum + count, 0)).toBe(primaryTotal)
+    expect(primary).toMatchObject({
+      V4_MODEL_STATUS_NOT_OK: 218,
+      V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED: 260,
+      V4_QUOTE_UNIT_UNVERIFIED: 559,
+      V4_QUOTE_HISTORICAL: 11,
+      V4_MARGIN_BELOW_THRESHOLD: 45,
+    })
+    expect(all.V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED).toBeGreaterThanOrEqual(primary.V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED)
+    expect(all.V4_QUOTE_UNIT_UNVERIFIED).toBeGreaterThanOrEqual(primary.V4_QUOTE_UNIT_UNVERIFIED)
+    expect(built.legacyAccounting.removed).toHaveLength(112)
+    expect(built.legacyAccounting.added).toEqual([])
+    for (const row of built.legacyAccounting.removed) {
+      expect(row.primaryReason).toBeTruthy()
+      expect(row.reasons.length).toBeGreaterThan(0)
     }
+    expect(built.legacyAccounting.removed.filter((row) => row.primaryReason === 'V4_QUOTE_UNIT_UNVERIFIED')).toHaveLength(64)
+    expect(built.legacyAccounting.removed.filter((row) => row.primaryReason === 'V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED')).toHaveLength(47)
+    expect(built.legacyAccounting.removed.filter((row) => row.reasons.includes('V4_QUOTE_HISTORICAL'))).toHaveLength(3)
   })
 
-  it('can build the V3 rollback set with all 220 baseline signals', () => {
+  it('keeps every signal row v4-anchored, comparable and above both 10% thresholds', () => {
+    const built = buildSignalPolicy(root)
+    const v3 = read('public/data/intrinsic/v3-current.json').entries
+    const v4 = read('public/data/intrinsic/v4.json').entries
+    let checked = 0
+    for (const row of built.rows) {
+      expect(row.anchorSource).toBe('v4')
+      expect(row.anchorValue).toBe(row.v4Value)
+      expect(row.anchoredMargin).toBe(row.v4Margin)
+      expect(row.pointEstimateAllowed).toBe(true)
+      expect(row.comparability).toBe('comparable')
+      expect(row.priceDate).toBe(v4[row.symbol].priceDate)
+      expect(row.price).toBe(v4[row.symbol].price)
+      expect(row.currency).toBe(v4[row.symbol].inputs.currency)
+      expect(meetsMarginThreshold(row.v3Value, row.price, 0.1)).toBe(true)
+      expect(meetsMarginThreshold(row.v4Value, row.price, 0.1)).toBe(true)
+      expect(row.v4Margin).toBeGreaterThanOrEqual(0.1)
+      expect(row.v3Margin).toBeGreaterThanOrEqual(0.1)
+      expect(row.marginOfSafetyPct).toBeCloseTo(v4[row.symbol].marginOfSafety, 6)
+      expect(row.priceDate).toBe(v3[row.symbol].priceDate)
+      expect(evaluateSignalEligibility({ v3Entry: v3[row.symbol], v4Entry: v4[row.symbol], symbol: row.symbol }).eligible).toBe(true)
+      checked += 1
+    }
+    expect(checked).toBe(26)
+  })
+
+  it('replays the frozen V4.3 138-row artifact and the corrected, parent-tagged V3 rollback snapshot', () => {
+    const legacy = buildSignalPolicy(root, LEGACY_SIGNAL_POLICY_VERSION)
+    expect(legacy).toEqual(baselineSignals)
+    expect(legacy.policy.version).toBe('v4.3-both-margin-10')
+    expect(legacy.summary).toMatchObject({ signals: 138, pointEstimateAllowedSignals: 88, removedFromV3Positive: 82 })
+    expect(legacy.rows.filter((row) => row.anchorSource === 'v3')).toHaveLength(50)
+    const stale = read(ROLLBACK_SNAPSHOT)
     const rollback = buildSignalPolicy(root, 'v3')
-    expect(rollback.policy.id).toBe('V3-positive')
+    expect(rollback).toEqual(read(CORRECTED_ROLLBACK_SNAPSHOT))
+    expect(rollback.policy).toMatchObject({ id: 'V3-positive-corrected', version: 'v3-corrected-1', parentVersion: 'v3' })
     expect(rollback.summary).toMatchObject({ signals: 220, v3Positive: 220, removedFromV3Positive: 0 })
-    expect(rollback.rows.every((row) => row.v3Value > row.price)).toBe(true)
+    expect(rollback.correction).toMatchObject({ originalFile: ROLLBACK_SNAPSHOT, originalRowsWithChangedMargin: 151 })
+    const oldSha = createHash('sha256').update(readFileSync(resolve(root, ROLLBACK_SNAPSHOT))).digest('hex')
+    expect(rollback.correction.originalSha256).toBe(oldSha)
+    expect(rollback.rows).toHaveLength(220)
+    expect(rollback.rows.every((row) => row.anchorValue === row.v3Value && row.anchorSource === 'v3' && row.anchoredMargin === row.v3Margin)).toBe(true)
+    expect(rollback.rows.every((row) => Math.abs(row.anchoredMargin - (row.anchorValue - row.price) / row.anchorValue) < 5e-5)).toBe(true)
+    const mismatched = stale.rows.filter((row) => Math.abs(row.anchoredMargin - (row.anchorValue - row.price) / row.anchorValue) >= 5e-5)
+    expect(mismatched).toHaveLength(151)
+    const changed = stale.rows.filter((row, index) => JSON.stringify(row) !== JSON.stringify(rollback.rows[index]))
+    expect(changed).toHaveLength(151)
+    for (let index = 0; index < stale.rows.length; index += 1) {
+      const { anchoredMargin: oldMargin, ...oldRest } = stale.rows[index]
+      const { anchoredMargin: newMargin, ...newRest } = rollback.rows[index]
+      expect(newRest).toEqual(oldRest)
+      if (oldMargin !== newMargin) expect(rollback.rows[index].anchoredMargin).toBe(rollback.rows[index].v3Margin)
+    }
+    expect(stale.rows.find((row) => row.symbol === 'HKSE:00001')).toMatchObject({
+      price: 65.25, v3Value: 98.56, anchorValue: 98.56, anchorSource: 'v3', v3Margin: 0.338, anchoredMargin: 0.2071,
+    })
+    expect(rollback.rows.find((row) => row.symbol === 'HKSE:00001').anchoredMargin).toBe(0.338)
   })
 
   it('keeps the committed artifact byte-identical to a deterministic rebuild', () => {
@@ -42,9 +135,145 @@ describe('production signal policy artifact', () => {
     expect(verifySignalPolicy(root)).toMatchObject({ ok: true })
   })
 
-  it('runtime validator accepts the generated artifact and rejects a mismatched row count', () => {
+  it('runtime validator accepts the new artifact and rejects broken rows', () => {
     const built = buildSignalPolicy(root)
     expect(validateSignalArtifact(built)).toBe(true)
     expect(validateSignalArtifact({ ...built, summary: { ...built.summary, signals: built.summary.signals + 1 } })).toBe(false)
+    expect(validateSignalArtifact({ ...built, policy: { ...built.policy, version: 'v4.3-both-margin-10' } })).toBe(false)
+    const badAnchor = structuredClone(built)
+    badAnchor.rows[0].anchorSource = 'v3'
+    expect(validateSignalArtifact(badAnchor)).toBe(false)
+    const badMargin = structuredClone(built)
+    badMargin.rows[0].anchoredMargin = 0.05
+    badMargin.rows[0].v4Margin = 0.05
+    expect(validateSignalArtifact(badMargin)).toBe(false)
+    const dup = structuredClone(built)
+    dup.rows[1].symbol = dup.rows[0].symbol
+    expect(validateSignalArtifact(dup)).toBe(false)
   })
+
+  it('pauses screening reversibly while keeping only the last qualified list as reference', () => {
+    const active = buildSignalPolicy(root)
+    const paused = pauseSignalPolicy(active, '2026-12-20T00:00:00.000Z')
+    expect(paused.state).toBe('paused')
+    expect(paused.rows).toEqual([])
+    expect(paused.summary).toMatchObject({ signals: 0, pointEstimateAllowedSignals: 0, bothArmsComparableSignals: 0, retainedSignals: 26 })
+    expect(paused.lastQualified.sha256).toMatch(/^[0-9a-f]{64}$/)
+    expect(paused.lastQualified.rows).toHaveLength(26)
+    expect(validateSignalArtifact(paused)).toBe(true)
+    expect(pauseSignalPolicy(paused)).toEqual(paused)
+    const badRow = structuredClone(paused)
+    badRow.lastQualified.rows[0].v4Margin = 0.05
+    expect(validateSignalArtifact(badRow)).toBe(false)
+    const badRetained = structuredClone(paused)
+    badRetained.summary.retainedSignals = 25
+    expect(validateSignalArtifact(badRetained)).toBe(false)
+    const extraRow = structuredClone(paused)
+    extraRow.rows = [active.rows[0]]
+    expect(validateSignalArtifact(extraRow)).toBe(false)
+    expect(validateSignalArtifact({ ...active, state: 'unknown' })).toBe(false)
+  })
+
+  it('switches active and paused states with one shared CLI selector and is idempotent', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'v44-signal-state-'))
+    tempRoots.push(dir)
+    cpSync(resolve(root, 'scripts/research/baseline-2026-12-20'), join(dir, 'scripts/research/baseline-2026-12-20'), { recursive: true })
+    mkdirSync(join(dir, 'public/data/intrinsic'), { recursive: true })
+    copyFileSync(resolve(root, 'public/data/intrinsic/v3.json'), join(dir, 'public/data/intrinsic/v3.json'))
+    copyFileSync(resolve(root, 'public/data/intrinsic/v3-current.json'), join(dir, 'public/data/intrinsic/v3-current.json'))
+    copyFileSync(resolve(root, 'public/data/intrinsic/v4.json'), join(dir, 'public/data/intrinsic/v4.json'))
+    copyFileSync(resolve(root, SIGNAL_OUT), join(dir, SIGNAL_OUT))
+    const activeText = readFileSync(join(dir, SIGNAL_OUT), 'utf8')
+    const select = (state) => JSON.parse(execFileSync(process.execPath, [resolve(root, 'scripts/signal-policy.mjs'), '--select', state], { cwd: dir, encoding: 'utf8' }))
+    expect(select('paused')).toMatchObject({ state: 'paused', changed: true })
+    const pausedText = readFileSync(join(dir, SIGNAL_OUT), 'utf8')
+    expect(JSON.parse(pausedText)).toMatchObject({ state: 'paused', summary: { signals: 0, retainedSignals: 26 } })
+    expect(select('paused').changed).toBe(false)
+    expect(readFileSync(join(dir, SIGNAL_OUT), 'utf8')).toBe(pausedText)
+    expect(verifySignalPolicy(dir)).toMatchObject({ ok: true, state: 'paused' })
+    expect(select('active')).toMatchObject({ state: 'active', changed: true })
+    expect(readFileSync(join(dir, SIGNAL_OUT), 'utf8')).toBe(activeText)
+    expect(select('active').changed).toBe(false)
+    expect(verifySignalPolicy(dir)).toMatchObject({ ok: true, state: 'active' })
+  })
+})
+
+const tempRoots = []
+afterEach(() => { while (tempRoots.length) rmSync(tempRoots.pop(), { recursive: true, force: true }) })
+
+function tamperedProductionRoot (mutateV4) {
+  const dir = mkdtempSync(join(tmpdir(), 'v44-signal-policy-'))
+  tempRoots.push(dir)
+  mkdirSync(join(dir, 'public/data/intrinsic'), { recursive: true })
+  copyFileSync(join(root, 'public/data/intrinsic/v3.json'), join(dir, 'public/data/intrinsic/v3.json'))
+  copyFileSync(join(root, 'public/data/intrinsic/v3-current.json'), join(dir, 'public/data/intrinsic/v3-current.json'))
+  const v4 = JSON.parse(readFileSync(join(root, 'public/data/intrinsic/v4.json'), 'utf8'))
+  mutateV4(v4)
+  writeFileSync(join(dir, 'public/data/intrinsic/v4.json'), JSON.stringify(v4))
+  const baselineDir = join(dir, 'scripts/research/baseline-2026-12-20')
+  mkdirSync(join(baselineDir, 'files/public/data'), { recursive: true })
+  mkdirSync(join(baselineDir, 'files/public/data/intrinsic'), { recursive: true })
+  copyFileSync(join(root, 'scripts/research/baseline-2026-12-20/files/public/data/signals.json'), join(baselineDir, 'files/public/data/signals.json'))
+  copyFileSync(join(root, 'scripts/research/baseline-2026-12-20/files/public/data/intrinsic/v3.json'), join(baselineDir, 'files/public/data/intrinsic/v3.json'))
+  const bytes = readFileSync(join(baselineDir, 'files/public/data/signals.json'))
+  const v3Bytes = readFileSync(join(baselineDir, 'files/public/data/intrinsic/v3.json'))
+  writeFileSync(join(baselineDir, 'manifest.json'), JSON.stringify({
+    schemaVersion: 1, baselineCommit: 'test', files: [
+      { path: 'public/data/signals.json', role: 'frozen-v43-production-signals', bytes: bytes.length, sha256: '816cb82d5dd2c6829020f60b8b87576e1d6eae0eb66a9c38797f4f823c05e67b' },
+      { path: 'public/data/intrinsic/v3.json', role: 'frozen-v3', bytes: v3Bytes.length, sha256: createHash('sha256').update(v3Bytes).digest('hex') },
+    ],
+  }))
+  return dir
+}
+
+it('computes from in-memory entries, an explicit rule and shared batch metadata without a repository root', () => {
+  const built = buildSignalPolicy(root)
+  const v3 = read('public/data/intrinsic/v3-current.json')
+  const v4 = read('public/data/intrinsic/v4.json')
+  const legacy = read('scripts/research/baseline-2026-12-20/files/public/data/signals.json')
+  const batch = { generatedAt: v4.generatedAt, sources: built.sources }
+  const computed = computeComparableSignalPolicy({ v3, v4, legacy, batch, rule: PRODUCTION_SIGNAL_RULE })
+  expect(computed).toEqual(built)
+  expect(computed.generatedAt).toBe(v4.generatedAt)
+
+  const missing = structuredClone(v4)
+  delete missing.entries['HKSE:00001'].price
+  const excluded = computeComparableSignalPolicy({ v3, v4: missing, legacy, batch, rule: PRODUCTION_SIGNAL_RULE })
+  expect(excluded.summary.valued).toBe(built.summary.valued)
+  expect(excluded.summary.signals).toBe(built.summary.signals - 1)
+  expect(excluded.policy.exclusions.primary.V4_QUOTE_PRICE_MISSING).toBe(1)
+  expect(excluded.legacyAccounting.removed.find((row) => row.symbol === 'HKSE:00001')).toMatchObject({ primaryReason: 'V4_QUOTE_PRICE_MISSING' })
+
+  const strictRule = { ...PRODUCTION_SIGNAL_RULE, id: 'test-strict-rule', version: 'test-strict-1', thresholds: { v3Margin: 0.5, v4Margin: 0.5 } }
+  const strict = computeComparableSignalPolicy({ v3, v4, legacy, batch, rule: strictRule })
+  expect(strict.policy).toMatchObject({ id: 'test-strict-rule', version: 'test-strict-1', thresholds: { v3Margin: 0.5, v4Margin: 0.5 } })
+  expect(strict.rows.length).toBeLessThan(built.rows.length)
+  expect(strict.rows.length).toBe(strict.summary.signals)
+  expect(strict.policy.exclusions.all.V4_MARGIN_BELOW_THRESHOLD).toBeGreaterThan(built.policy.exclusions.all.V4_MARGIN_BELOW_THRESHOLD)
+  expect(strict.policy.exclusions.eligible).toBe(strict.rows.length)
+  expect(strict.legacyAccounting.removed.length + strict.rows.length).toBe(legacy.summary.signals)
+})
+
+it('changes the production list when one v4 quote is tampered while the historical V4.3 replay stays fixed', () => {
+  const original = buildSignalPolicy(root)
+  const target = 'HKSE:00001'
+  expect(original.rows.some((row) => row.symbol === target)).toBe(true)
+  const dir = tamperedProductionRoot((v4) => {
+    const entry = v4.entries[target]
+    entry.price = Math.round((entry.value * 0.95) * 10000) / 10000
+  })
+  const changed = buildSignalPolicy(dir)
+  expect(changed.summary.signals).toBe(original.summary.signals - 1)
+  expect(changed.rows.some((row) => row.symbol === target)).toBe(false)
+  expect(changed.legacyAccounting.removed.some((row) => row.symbol === target)).toBe(true)
+  expect(changed.sources.baseline.inputsMatchBaseline).toBe(false)
+  const legacy = buildSignalPolicy(root, LEGACY_SIGNAL_POLICY_VERSION)
+  expect(legacy).toEqual(baselineSignals)
+})
+
+it('rejects a tampered frozen baseline archive', () => {
+  const dir = tamperedProductionRoot(() => {})
+  const file = join(dir, 'scripts/research/baseline-2026-12-20/files/public/data/signals.json')
+  writeFileSync(file, readFileSync(file, 'utf8').replace('"signals": 138', '"signals": 139'))
+  expect(() => buildSignalPolicy(dir)).toThrow(/Baseline archive bytes do not match manifest/)
 })

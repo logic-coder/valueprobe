@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { buildDefaults, calGr2fv, calculateReverse, impliedGrowth, marginOfSafety, normalizedEarningsBase, normalizedEpsBase, presentValue, round2, sustainableCashBase } from '../../src/lib/dcf'
+import { buildDefaults, calGr2fv, calculateReverse, impliedGrowth, marginOfSafety, normalizedEarningsBase, normalizedEpsBase, presentValue, residualIncomeValue, round2, sustainableCashBase } from '../../src/lib/dcf'
+import { impliedResidualGrowth } from '../../src/lib/impliedResidualGrowth'
 
 // Locked reference numbers for the 601398 payload:
 // eps 1.08, fcf 6.64, tbv 11.24, price 8.85, indicator 5.14, growth 5, terminal 4.
@@ -333,5 +334,41 @@ describe('normalized earnings base', () => {
     ])
     stock.ttm_eps = 9
     expect(normalizedEpsBase(stock)).toBeNull()
+  })
+})
+
+describe('impliedResidualGrowth', () => {
+  // ICBC's 2026-12-15 assumptions: retained earnings can only raise value until ROE (8.80%).
+  const icbc = [11.2394, 0.9888, 10, 3, 10, 10]
+  const invert = (price, ...args) => impliedResidualGrowth(...icbc, ...args, price)
+
+  it('inverts the same unrounded residual-income kernel for an interior price', () => {
+    const residualAt = (growth) => residualIncomeValue(11.2394, 0.9888, 10, growth, 3, 10, 10)
+    expect(residualAt(3).fairValue).toBe(10.72)
+    const solved = invert(10.72)
+    expect(solved.status).toBe('solved')
+    expect(Number(solved.growth)).toBeCloseTo(2.85, 2)
+    expect(residualAt(Number(solved.growth)).fairValue).toBeCloseTo(10.72, 2)
+  })
+
+  it('explains a quote below the whole retention range instead of returning an edge rate', () => {
+    expect(invert(8.93)).toEqual({ status: 'outside', growth: null, low: 10.66, high: 10.75, roe: 8.8 })
+    expect(invert(100).status).toBe('outside')
+    expect(invert(10.75).status).toBe('solved')
+  })
+
+  it('finds the rising side when ROE exceeds the discount rate', () => {
+    expect(residualIncomeValue(30, 3.6, 10, 3, 3, 10, 10).fairValue).toBe(32.31)
+    const higherRoe = [30, 3.6, 10, 3, 10, 10]
+    const solved = impliedResidualGrowth(...higherRoe, 32.31)
+    expect(solved.status).toBe('solved')
+    expect(Number(solved.growth)).toBeCloseTo(2.93, 2)
+    expect(solved.low).toBeLessThan(solved.high)
+  })
+
+  it('reports when growth no longer changes value or inputs are unusable', () => {
+    expect(impliedResidualGrowth(100, 10, 10, 3, 10, 10, 100)).toEqual({ status: 'flat', growth: null, low: 100, high: 100, roe: 10 })
+    expect(impliedResidualGrowth(0, 10, 10, 3, 10, 10, 100)).toEqual({ status: 'invalid', growth: null })
+    expect(impliedResidualGrowth(100, 10, 10, 3, 10, 10, null)).toEqual({ status: 'invalid', growth: null })
   })
 })

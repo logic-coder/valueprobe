@@ -21,6 +21,8 @@
 | [ARCHITECTURE.md](ARCHITECTURE.md) | 分层、依赖方向、数据流与词汇表 | 第一次读代码的人 |
 | [DESIGN.md](DESIGN.md) | 界面与交互的设计原则、实现约束、已知取舍 | 改 UI/视觉的人 |
 | [DEVIATIONS.md](DEVIATIONS.md) | 每条用户可见的行为差异与理由（编号不复用） | 评审可见变更的人 |
+| [V4_UI_ACCEPTANCE_2026-12-20.md](V4_UI_ACCEPTANCE_2026-12-20.md) | §7.2 首屏、图表、手机卡片的自动验收、改前/改后证据与仍待做的真人试用 | 复核界面可读性的人 |
+| [V4_REFRESH_RELEASE_REVIEW_2026-12-21.md](V4_REFRESH_RELEASE_REVIEW_2026-12-21.md) | 2026-12-21 刷新批次、安全降级、文案修订与发布前复核范围 | 复核本次发布的人 |
 | [RELEASE_V2.md](RELEASE_V2.md) | v2 相对冻结 v1 的发布决定、全量差异、审计证据与回滚 | 发布与复核 v2 的人 |
 | [RELEASE_V3.md](RELEASE_V3.md) | 官方 v3：相对冻结 v2 的发布决定、全量差异、审计证据与回滚 | 发布与复核 v3 的人 |
 | [RELEASE_V4.md](RELEASE_V4.md) | v4 实验发布层：全量差异、七年检验结果、已知缺口与回滚 | 发布与复核 v4 的人 |

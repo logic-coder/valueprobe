@@ -1,11 +1,11 @@
 {
-  "as_of": "2026-11-26",
+  "as_of": "2026-12-21",
   "symbol": "ULS",
   "exchange_": "NYSE",
   "company": "UL Solutions Inc.",
   "currency": "$",
-  "price": "$81.45",
-  "quote_as_of": "2026-12-11",
+  "price": "$80.22",
+  "quote_as_of": "2026-12-18",
   "quote_source": "tencent-kline",
   "ttm_eps": 2.52,
   "ttm_eps_nri": 2.52,
@@ -29,6 +29,11 @@
   "eps_period": "TTM",
   "eps_as_of": "2026-09-30",
   "eps_source": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001901440.json",
+  "reporting_currency": "USD",
+  "reporting_currency_source": "us-gaap:NetCashProvidedByUsedInOperatingActivities:USD:2025-12-31:0001901440-26-000005",
+  "per_share_currency": "USD",
+  "per_share_fx_to_quote": null,
+  "unit_unreconciled": false,
   "predictability": 5,
   "financials": {
     "annual": [
@@ -42,7 +47,7 @@
         "depreciation_amortization_per_share": null,
         "share_based_comp_per_share": null,
         "dividends_per_share": null,
-        "book_value_per_share": null,
+        "book_value_per_share": 11.66,
         "quality_facts_searched": true,
         "equity_securities_fv_ni_gain_loss": 0,
         "net_income": null,
@@ -135,6 +140,28 @@
   },
   "share_basis_unverified": true,
   "history": {
+    "book_value_per_share": [
+      [
+        "2021-12",
+        11.66
+      ],
+      [
+        "2022-12",
+        2.15
+      ],
+      [
+        "2023-12",
+        -0.085
+      ],
+      [
+        "2024-12",
+        1.194
+      ],
+      [
+        "2025-12",
+        2.9064
+      ]
+    ],
     "quality_facts_searched": [
       [
         "2021-12",
@@ -287,24 +314,6 @@
         0.2315
       ]
     ],
-    "book_value_per_share": [
-      [
-        "2022-12",
-        2.15
-      ],
-      [
-        "2023-12",
-        -0.085
-      ],
-      [
-        "2024-12",
-        1.194
-      ],
-      [
-        "2025-12",
-        2.9064
-      ]
-    ],
     "net_income": [
       [
         "2022-12",
@@ -377,10 +386,5 @@
         0.9704
       ]
     ]
-  },
-  "reporting_currency": "USD",
-  "reporting_currency_source": "us-gaap:NetCashProvidedByUsedInOperatingActivities:USD:2025-12-31:0001901440-26-000005",
-  "per_share_currency": "USD",
-  "per_share_fx_to_quote": null,
-  "unit_unreconciled": false
+  }
 }

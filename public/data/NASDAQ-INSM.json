@@ -1,11 +1,11 @@
 {
-  "as_of": "2026-11-26",
+  "as_of": "2026-12-21",
   "symbol": "INSM",
   "exchange_": "NASDAQ",
-  "company": "INSMED INC",
+  "company": "Insmed Incorporated",
   "currency": "$",
-  "price": "$170.09",
-  "quote_as_of": "2026-12-11",
+  "price": "$170.4",
+  "quote_as_of": "2026-12-18",
   "quote_source": "tencent-kline",
   "ttm_eps": -2.81,
   "ttm_eps_nri": -2.81,
@@ -29,13 +29,18 @@
   "eps_period": "TTM",
   "eps_as_of": "2026-09-30",
   "eps_source": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001104506.json",
+  "reporting_currency": "USD",
+  "reporting_currency_source": "us-gaap:NetCashProvidedByUsedInOperatingActivities:USD:2025-12-31:0001104506-26-000009",
+  "per_share_currency": "USD",
+  "per_share_fx_to_quote": null,
+  "unit_unreconciled": false,
   "predictability": 1,
   "financials": {
     "annual": [
       {
         "date": "2009-12",
         "eps_without_nri": 9.3,
-        "revenue_per_share": null,
+        "revenue_per_share": 0.6627,
         "operating_income_per_share": null,
         "ebitda_per_share": null,
         "free_cash_flow_per_share": null,
@@ -53,7 +58,7 @@
       {
         "date": "2010-12",
         "eps_without_nri": -0.49,
-        "revenue_per_share": null,
+        "revenue_per_share": 0.4421,
         "operating_income_per_share": null,
         "ebitda_per_share": null,
         "free_cash_flow_per_share": null,
@@ -71,7 +76,7 @@
       {
         "date": "2011-12",
         "eps_without_nri": -2.95,
-        "revenue_per_share": null,
+        "revenue_per_share": 0.1779,
         "operating_income_per_share": null,
         "ebitda_per_share": null,
         "free_cash_flow_per_share": null,
@@ -83,6 +88,60 @@
         "equity_securities_fv_ni_gain_loss": 0,
         "net_income": -59664000,
         "operating_income": -61719000,
+        "operating_cash_flow_per_share": null,
+        "capex_per_share": null
+      },
+      {
+        "date": "2012-12",
+        "eps_without_nri": null,
+        "revenue_per_share": 0,
+        "operating_income_per_share": null,
+        "ebitda_per_share": null,
+        "free_cash_flow_per_share": null,
+        "depreciation_amortization_per_share": null,
+        "share_based_comp_per_share": null,
+        "dividends_per_share": null,
+        "book_value_per_share": null,
+        "quality_facts_searched": true,
+        "equity_securities_fv_ni_gain_loss": 0,
+        "net_income": -41374000,
+        "operating_income": -42438000,
+        "operating_cash_flow_per_share": null,
+        "capex_per_share": null
+      },
+      {
+        "date": "2013-12",
+        "eps_without_nri": null,
+        "revenue_per_share": 0.2938,
+        "operating_income_per_share": null,
+        "ebitda_per_share": null,
+        "free_cash_flow_per_share": null,
+        "depreciation_amortization_per_share": null,
+        "share_based_comp_per_share": null,
+        "dividends_per_share": null,
+        "book_value_per_share": null,
+        "quality_facts_searched": true,
+        "equity_securities_fv_ni_gain_loss": 0,
+        "net_income": -56073000,
+        "operating_income": -55015000,
+        "operating_cash_flow_per_share": null,
+        "capex_per_share": null
+      },
+      {
+        "date": "2015-12",
+        "eps_without_nri": null,
+        "revenue_per_share": 0,
+        "operating_income_per_share": null,
+        "ebitda_per_share": null,
+        "free_cash_flow_per_share": null,
+        "depreciation_amortization_per_share": null,
+        "share_based_comp_per_share": null,
+        "dividends_per_share": null,
+        "book_value_per_share": null,
+        "quality_facts_searched": true,
+        "equity_securities_fv_ni_gain_loss": 0,
+        "net_income": -118183000,
+        "operating_income": -117493000,
         "operating_cash_flow_per_share": null,
         "capex_per_share": null
       },
@@ -321,6 +380,72 @@
         -6.42
       ]
     ],
+    "revenue_per_share": [
+      [
+        "2009-12",
+        0.6627
+      ],
+      [
+        "2010-12",
+        0.4421
+      ],
+      [
+        "2011-12",
+        0.1779
+      ],
+      [
+        "2012-12",
+        0
+      ],
+      [
+        "2013-12",
+        0.2938
+      ],
+      [
+        "2015-12",
+        0
+      ],
+      [
+        "2016-12",
+        0
+      ],
+      [
+        "2017-12",
+        0
+      ],
+      [
+        "2018-12",
+        0.1279
+      ],
+      [
+        "2019-12",
+        1.6138
+      ],
+      [
+        "2020-12",
+        1.6845
+      ],
+      [
+        "2021-12",
+        1.681
+      ],
+      [
+        "2022-12",
+        1.9942
+      ],
+      [
+        "2023-12",
+        2.1733
+      ],
+      [
+        "2024-12",
+        2.2171
+      ],
+      [
+        "2025-12",
+        3.0471
+      ]
+    ],
     "quality_facts_searched": [
       [
         "2009-12",
@@ -332,6 +457,18 @@
       ],
       [
         "2011-12",
+        true
+      ],
+      [
+        "2012-12",
+        true
+      ],
+      [
+        "2013-12",
+        true
+      ],
+      [
+        "2015-12",
         true
       ],
       [
@@ -389,6 +526,18 @@
         0
       ],
       [
+        "2012-12",
+        0
+      ],
+      [
+        "2013-12",
+        0
+      ],
+      [
+        "2015-12",
+        0
+      ],
+      [
         "2016-12",
         0
       ],
@@ -441,6 +590,18 @@
       [
         "2011-12",
         -59664000
+      ],
+      [
+        "2012-12",
+        -41374000
+      ],
+      [
+        "2013-12",
+        -56073000
+      ],
+      [
+        "2015-12",
+        -118183000
       ],
       [
         "2016-12",
@@ -497,6 +658,18 @@
         -61719000
       ],
       [
+        "2012-12",
+        -42438000
+      ],
+      [
+        "2013-12",
+        -55015000
+      ],
+      [
+        "2015-12",
+        -117493000
+      ],
+      [
         "2016-12",
         -173400000
       ],
@@ -535,48 +708,6 @@
       [
         "2025-12",
         -1246769000
-      ]
-    ],
-    "revenue_per_share": [
-      [
-        "2016-12",
-        0
-      ],
-      [
-        "2017-12",
-        0
-      ],
-      [
-        "2018-12",
-        0.1279
-      ],
-      [
-        "2019-12",
-        1.6138
-      ],
-      [
-        "2020-12",
-        1.6845
-      ],
-      [
-        "2021-12",
-        1.681
-      ],
-      [
-        "2022-12",
-        1.9942
-      ],
-      [
-        "2023-12",
-        2.1733
-      ],
-      [
-        "2024-12",
-        2.2171
-      ],
-      [
-        "2025-12",
-        3.0471
       ]
     ],
     "operating_income_per_share": [
@@ -873,10 +1004,5 @@
         0.1636
       ]
     ]
-  },
-  "reporting_currency": "USD",
-  "reporting_currency_source": "us-gaap:NetCashProvidedByUsedInOperatingActivities:USD:2025-12-31:0001104506-26-000009",
-  "per_share_currency": "USD",
-  "per_share_fx_to_quote": null,
-  "unit_unreconciled": false
+  }
 }

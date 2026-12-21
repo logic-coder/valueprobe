@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "role": "anchoredCoverageV4.3-forward-shadow-status",
+  "asOf": "2026-12-20",
+  "registrationId": "v4.3-forward-shadow-2026-12-15-v1",
+  "status": "awaiting-outcomes",
+  "ledger": {
+    "file": "scripts/research/v4-option3-v43-forward-shadow-ledger-2026-12-15.json",
+    "registeredAt": "2026-12-20T04:54:29.232Z",
+    "rows": 220,
+    "resolvedOutcomes": 0,
+    "awaitingOutcomes": 220
+  },
+  "protocol": {
+    "file": "scripts/research/v4-option3-v43-forward-shadow-protocol.json",
+    "sha256": "9451de123d4f37987ead8e83d5c16ff641648df4bddb6651521cc4c00e7587f5",
+    "ledgerSha256Matches": true
+  },
+  "outcomeInputs": {
+    "publishLatestPeriod": "2026-11-01",
+    "entryAt": "2026-12-15",
+    "sourceDataOlderThanEntryAt": true
+  },
+  "maturity": {
+    "tenthAnniversary": "2036-12-15",
+    "formalReadEarliest": "after 2036-12-15 and after ten consecutive post-entry fiscal years",
+    "interimCheckpoints": [
+      "2027-12-15",
+      "2029-12-15",
+      "2031-12-15"
+    ],
+    "interimRule": "descriptive only; no early decision"
+  },
+  "gatesKnownNow": {
+    "universe": 1119,
+    "quoteMatchedEntryRows": 1119,
+    "valued": 907,
+    "refused": 212,
+    "maximumRefusalRateObserved": 0.18945487042001788,
+    "maximumRefusalRatePasses": true,
+    "comparisonCoverageSizingPasses": true,
+    "minimumResolvedSignals": "pending outcomes",
+    "maximumUnresolvedShare": "pending outcomes",
+    "economicMargin": "pending outcomes",
+    "maximumMissedOpportunityRegression": "pending outcomes",
+    "maximumSubgroupOverturnRegression": "pending outcomes",
+    "minimumSectorSignals": "pending outcomes",
+    "minimumPaired": "pending outcomes"
+  },
+  "gatesPendingOutcomes": [
+    "minimumResolvedSignals",
+    "maximumUnresolvedShare",
+    "economicMargin",
+    "maximumMissedOpportunityRegression",
+    "maximumSubgroupOverturnRegression",
+    "minimumSectorSignals",
+    "minimumPaired"
+  ],
+  "nextAction": "Wait for first post-entry annual facts; keep the registered 220-signal ledger unchanged. No interim value is a confirmation or a decision."
+}

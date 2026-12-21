@@ -1,11 +1,11 @@
 {
-  "as_of": "2026-11-26",
+  "as_of": "2026-12-21",
   "symbol": "FOXA",
   "exchange_": "NASDAQ",
   "company": "Fox Corp",
   "currency": "$",
-  "price": "$70.47",
-  "quote_as_of": "2026-12-11",
+  "price": "$68.42",
+  "quote_as_of": "2026-12-18",
   "quote_source": "tencent-kline",
   "ttm_eps": 4.72,
   "ttm_eps_nri": 4.72,
@@ -29,13 +29,18 @@
   "eps_period": "TTM",
   "eps_as_of": "2026-09-30",
   "eps_source": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001754301.json",
+  "reporting_currency": "USD",
+  "reporting_currency_source": "us-gaap:NetCashProvidedByUsedInOperatingActivities:USD:2026-06-30:0001628280-26-053960",
+  "per_share_currency": "USD",
+  "per_share_fx_to_quote": null,
+  "unit_unreconciled": false,
   "predictability": 5,
   "financials": {
     "annual": [
       {
         "date": "2017-12",
         "eps_without_nri": null,
-        "revenue_per_share": null,
+        "revenue_per_share": 9921000000,
         "operating_income_per_share": null,
         "ebitda_per_share": null,
         "free_cash_flow_per_share": 1464000000,
@@ -53,7 +58,7 @@
       {
         "date": "2018-06",
         "eps_without_nri": 3.52,
-        "revenue_per_share": null,
+        "revenue_per_share": 16.3494,
         "operating_income_per_share": null,
         "ebitda_per_share": null,
         "free_cash_flow_per_share": 1.7746,
@@ -71,7 +76,7 @@
       {
         "date": "2019-06",
         "eps_without_nri": 2.57,
-        "revenue_per_share": null,
+        "revenue_per_share": 18.3398,
         "operating_income_per_share": null,
         "ebitda_per_share": null,
         "free_cash_flow_per_share": 3.686,
@@ -225,6 +230,48 @@
   },
   "share_basis_unverified": true,
   "history": {
+    "revenue_per_share": [
+      [
+        "2017-12",
+        9921000000
+      ],
+      [
+        "2018-06",
+        16.3494
+      ],
+      [
+        "2019-06",
+        18.3398
+      ],
+      [
+        "2020-06",
+        19.9724
+      ],
+      [
+        "2021-06",
+        21.6958
+      ],
+      [
+        "2022-06",
+        24.5158
+      ],
+      [
+        "2023-06",
+        28.0847
+      ],
+      [
+        "2024-06",
+        29.125
+      ],
+      [
+        "2025-06",
+        35.3579
+      ],
+      [
+        "2026-06",
+        39.0114
+      ]
+    ],
     "free_cash_flow_per_share": [
       [
         "2017-12",
@@ -640,41 +687,6 @@
         "2026-06",
         3.84
       ]
-    ],
-    "revenue_per_share": [
-      [
-        "2020-06",
-        19.9724
-      ],
-      [
-        "2021-06",
-        21.6958
-      ],
-      [
-        "2022-06",
-        24.5158
-      ],
-      [
-        "2023-06",
-        28.0847
-      ],
-      [
-        "2024-06",
-        29.125
-      ],
-      [
-        "2025-06",
-        35.3579
-      ],
-      [
-        "2026-06",
-        39.0114
-      ]
     ]
-  },
-  "reporting_currency": "USD",
-  "reporting_currency_source": "us-gaap:NetCashProvidedByUsedInOperatingActivities:USD:2026-06-30:0001628280-26-053960",
-  "per_share_currency": "USD",
-  "per_share_fx_to_quote": null,
-  "unit_unreconciled": false
+  }
 }

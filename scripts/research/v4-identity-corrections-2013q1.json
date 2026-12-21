@@ -1,0 +1,229 @@
+{
+  "schemaVersion": 1,
+  "role": "v4-identity-corrections-2013q1",
+  "decisionAt": "2013-05-31",
+  "settlementDate": "20130603",
+  "registryVersion": "v4.4-identity-corrections-2026-12-20",
+  "note": "Dated row-level corrections keyed by settlement CUSIP, not a ticker blacklist. The general matcher and the 2013-06-03 evidence remain the primary source; these records resolve the five mismatches found by the general rules until the 2013-06-03 archive is recovered.",
+  "corrections": [
+    {
+      "settlementTicker": "CCZ",
+      "settlementCusip": "200300507",
+      "leadCik": 1166691,
+      "holdingName": "Comcast Corp. (Class A)",
+      "observedDescription": "COMCAST HOLDINGS CORP 2.0% EX ",
+      "observedSecurityType": "exchangeable-subordinated-debt",
+      "observedPreviousCloseUSD": 45.5,
+      "status": "wrong-security",
+      "reasonCodes": [
+        "DESCRIPTION_DEBT_OR_EXCHANGEABLE",
+        "DESCRIPTION_COUPON_OR_RATE"
+      ],
+      "correctSecurity": {
+        "cik": 1166691,
+        "ticker": "CMCSA",
+        "cusip": "20030N101",
+        "description": "COMCAST CORP CL A (NEW)",
+        "archivedRow": {
+          "file": "scripts/research/v4-evidence/spy-500-2013-quote-evidence.json",
+          "settlementDate": "20131203",
+          "decisionAt": "2013-12-02",
+          "previousCloseUSD": 49.12
+        }
+      },
+      "quoteStatus": "pending-2013-06-03-archive",
+      "evidence": [
+        {
+          "file": "scripts/research/v4-option3-spy-2013q1-preregistration.json",
+          "sha256": "f7261457a2375c6b250ac87b289e03afee6f47dffcc5359351b28cf1d2cbc3cd"
+        },
+        {
+          "file": "scripts/research/v4-evidence/spy-500-2013q1-quote-evidence.json",
+          "sha256": "4530186112f18db4f036b4326a958c381a8612c57975ad06ca8958a277a03f13"
+        },
+        {
+          "file": "scripts/research/v4-evidence/spy-500-2013-quote-evidence.json",
+          "sha256": "33c7f348e06ca7c15a1e31b2ef76e4344fd2cf92740ba071e06bb7474fbe57d5"
+        },
+        {
+          "file": "scripts/research/v4-evidence/sec-company-tickers-exchange-2026-12-18.json",
+          "sha256": "d800509a6c337c9f2359bfb23d30218dd39121993213f5a0dd1296a670b464f6"
+        }
+      ],
+      "invalidation": "Replace when the 2013-06-03 settlement extract (cnsfails201306a.zip) is obtained or CMCSA/CUSIP evidence changes.",
+      "reviewedAt": "2026-12-20",
+      "reviewTrigger": "A new archived settlement row, SEC cover, or ticker/CUSIP mapping for this holding."
+    },
+    {
+      "settlementTicker": "BNY",
+      "settlementCusip": "09248L106",
+      "leadCik": 1390777,
+      "holdingName": "The Bank of New York Mellon Corp.",
+      "observedDescription": "BLACKROCK NEW YORK MUNICIPAL I",
+      "observedSecurityType": "closed-end-municipal-fund",
+      "observedPreviousCloseUSD": 14.41,
+      "status": "wrong-security",
+      "reasonCodes": [
+        "DESCRIPTION_FUND_OR_TRUST",
+        "ISSUER_NAME_MISMATCH"
+      ],
+      "correctSecurity": {
+        "cik": 1390777,
+        "ticker": "BK",
+        "cusip": null,
+        "description": null,
+        "basis": "Issuer 1390777 uses ticker BK in the frozen release-sample score; the 2026 ticker snapshot reassigned BNY to BNY Mellon, while the 2013 settlement row BNY/09248L106 is BlackRock New York Municipal Income Trust. Ordinary CUSIP not present in the local archive."
+      },
+      "quoteStatus": "pending-ticker-cusip-confirmation-and-2013-06-03-archive",
+      "evidence": [
+        {
+          "file": "scripts/research/v4-evidence/spy-500-2013q1-quote-evidence.json",
+          "sha256": "4530186112f18db4f036b4326a958c381a8612c57975ad06ca8958a277a03f13"
+        },
+        {
+          "file": "public/research/v4-release-sample-outcome-score.json",
+          "sha256": "1e1a87a3b6673375d75233fac7ceb23f53d37a960d0ffe8f9e9cbb36e5e7009b"
+        },
+        {
+          "file": "scripts/research/v4-evidence/sec-company-tickers-exchange-2026-12-18.json",
+          "sha256": "d800509a6c337c9f2359bfb23d30218dd39121993213f5a0dd1296a670b464f6"
+        }
+      ],
+      "invalidation": "Replace when an archived 2013-06-03 settlement row or SEC cover for BNY Mellon ordinary common is obtained.",
+      "reviewedAt": "2026-12-20",
+      "reviewTrigger": "A new archived settlement row, SEC cover, or ticker/CUSIP mapping for this holding."
+    },
+    {
+      "settlementTicker": "PFH",
+      "settlementCusip": "126797208",
+      "leadCik": 1137774,
+      "holdingName": "Prudential Financial, Inc.",
+      "observedDescription": "CORP ASSET CABCO 7.62% 3/01/97",
+      "observedSecurityType": "corporate-asset-cabco-note",
+      "observedPreviousCloseUSD": 21.82,
+      "status": "wrong-security",
+      "reasonCodes": [
+        "DESCRIPTION_FUND_OR_TRUST",
+        "DESCRIPTION_COUPON_OR_RATE",
+        "ISSUER_NAME_MISMATCH"
+      ],
+      "correctSecurity": {
+        "cik": 1137774,
+        "ticker": "PRU",
+        "cusip": null,
+        "description": null,
+        "basis": "Current SEC ticker table lists CIK 1137774 ordinary common under PRU; PFH/126797208 is Corp Asset CABCO 7.62% 3/01/97. Ordinary CUSIP and 2013-06-03 quote are not present in the local archive."
+      },
+      "quoteStatus": "pending-ticker-cusip-confirmation-and-2013-06-03-archive",
+      "evidence": [
+        {
+          "file": "scripts/research/v4-option3-spy-2013q1-preregistration.json",
+          "sha256": "f7261457a2375c6b250ac87b289e03afee6f47dffcc5359351b28cf1d2cbc3cd"
+        },
+        {
+          "file": "scripts/research/v4-evidence/spy-500-2013q1-quote-evidence.json",
+          "sha256": "4530186112f18db4f036b4326a958c381a8612c57975ad06ca8958a277a03f13"
+        },
+        {
+          "file": "scripts/research/v4-evidence/sec-company-tickers-exchange-2026-12-18.json",
+          "sha256": "d800509a6c337c9f2359bfb23d30218dd39121993213f5a0dd1296a670b464f6"
+        }
+      ],
+      "invalidation": "Replace when an archived 2013-06-03 settlement row or SEC cover for PRU common is obtained.",
+      "reviewedAt": "2026-12-20",
+      "reviewTrigger": "A new archived settlement row, SEC cover, or ticker/CUSIP mapping for this holding."
+    },
+    {
+      "settlementTicker": "SLMBP",
+      "settlementCusip": "78442P502",
+      "leadCik": 1032033,
+      "holdingName": "SLM Corp.",
+      "observedDescription": "SLM CORPORATION PFD SER B",
+      "observedSecurityType": "preferred-stock-series-b",
+      "observedPreviousCloseUSD": 69.4,
+      "status": "wrong-security",
+      "reasonCodes": [
+        "DESCRIPTION_PREFERRED"
+      ],
+      "correctSecurity": {
+        "cik": 1032033,
+        "ticker": "SLM",
+        "cusip": "78442P106",
+        "description": "SLM CORPORATION VOTING COM",
+        "archivedRow": {
+          "file": "scripts/research/v4-evidence/spy-500-2013-quote-evidence.json",
+          "settlementDate": "20131203",
+          "decisionAt": "2013-12-02",
+          "previousCloseUSD": 26.46
+        }
+      },
+      "quoteStatus": "pending-2013-06-03-archive",
+      "evidence": [
+        {
+          "file": "scripts/research/v4-option3-spy-2013q1-preregistration.json",
+          "sha256": "f7261457a2375c6b250ac87b289e03afee6f47dffcc5359351b28cf1d2cbc3cd"
+        },
+        {
+          "file": "scripts/research/v4-evidence/spy-500-2013q1-quote-evidence.json",
+          "sha256": "4530186112f18db4f036b4326a958c381a8612c57975ad06ca8958a277a03f13"
+        },
+        {
+          "file": "scripts/research/v4-evidence/spy-500-2013-quote-evidence.json",
+          "sha256": "33c7f348e06ca7c15a1e31b2ef76e4344fd2cf92740ba071e06bb7474fbe57d5"
+        }
+      ],
+      "invalidation": "Replace when the 2013-06-03 settlement extract is obtained.",
+      "reviewedAt": "2026-12-20",
+      "reviewTrigger": "A new archived settlement row, SEC cover, or ticker/CUSIP mapping for this holding."
+    },
+    {
+      "settlementTicker": "BKR",
+      "settlementCusip": "057149106",
+      "leadCik": 1701605,
+      "holdingName": "Baker Hughes, Inc.",
+      "observedDescription": "BAKER MICHAEL CORP",
+      "observedSecurityType": "other-issuer-common-stock",
+      "observedPreviousCloseUSD": 26.3,
+      "status": "wrong-security",
+      "reasonCodes": [
+        "ISSUER_NAME_MISMATCH"
+      ],
+      "correctSecurity": {
+        "cik": 808362,
+        "ticker": "BHI",
+        "cusip": "057224107",
+        "description": "Common Stock, $1.00 Par Value",
+        "basis": "The 2015 settlement identity audit records Baker Hughes CIK 808362 ticker BHI CUSIP 057224107; 2013 BKR/057149106 was Michael Baker Corp, and the 2026 BKR ticker belongs to the 2017 Baker Hughes Co successor CIK 1701605.",
+        "archivedRow": {
+          "file": "scripts/research/v4-evidence/select-sector-settlement-identity-audit-2015.json",
+          "cik": 808362,
+          "ticker": "BHI",
+          "cusip": "057224107",
+          "settlementEntryRows": []
+        }
+      },
+      "quoteStatus": "pending-2013-06-03-archive",
+      "evidence": [
+        {
+          "file": "scripts/research/v4-option3-spy-2013q1-preregistration.json",
+          "sha256": "f7261457a2375c6b250ac87b289e03afee6f47dffcc5359351b28cf1d2cbc3cd"
+        },
+        {
+          "file": "scripts/research/v4-evidence/spy-500-2013q1-quote-evidence.json",
+          "sha256": "4530186112f18db4f036b4326a958c381a8612c57975ad06ca8958a277a03f13"
+        },
+        {
+          "file": "scripts/research/v4-evidence/select-sector-settlement-identity-audit-2015.json",
+          "sha256": "73e96863e0111295218a2a67c83ca09b00e88053f9341f7f9e2000e76f6d577d"
+        },
+        {
+          "file": "scripts/research/v4-evidence/sec-company-tickers-exchange-2026-12-18.json",
+          "sha256": "d800509a6c337c9f2359bfb23d30218dd39121993213f5a0dd1296a670b464f6"
+        }
+      ],
+      "invalidation": "Replace when the 2013-06-03 settlement extract is obtained or the 2015 audit row is superseded.",
+      "reviewedAt": "2026-12-20",
+      "reviewTrigger": "A new archived settlement row, SEC cover, or ticker/CUSIP mapping for this holding."
+    }
+  ]
+}

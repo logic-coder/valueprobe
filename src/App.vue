@@ -68,11 +68,11 @@
     <section v-if="showTicker" class="ticker stock-head">
       <div class="page-width-1440 ticker__inner">
         <div class="ticker__crumb">
-          <a href="#/">{{ t('stocks') }}</a> / {{ stock.company || t('default_company') }}
+          <a href="#/">{{ t('stocks') }}</a> / {{ displayCompany }}
         </div>
         <div class="ticker__line">
           <div class="ticker__identity">
-            <h1 class="ticker__name" :title="t('name_as_reported')">{{ stock.company || t('default_company') }}</h1>
+            <h1 class="ticker__name" :title="t('name_as_reported')">{{ displayCompany }}</h1>
             <div class="ticker__meta">
               <span class="ticker__code">{{ stock.symbol || '601398' }} · {{ stock.exchange_ || 'SHSE' }}</span>
               <button
@@ -160,6 +160,7 @@ import { money, parseAmount } from './lib/format'
 import EditableValue from './components/EditableValue.vue'
 import StockSearch from './components/StockSearch.vue'
 import { useMoney } from './composables/useMoney'
+import { signalArtifactState } from './api/signals'
 
 const { locale, t } = useI18n()
 const focusMain = () => document.getElementById('main')?.focus()
@@ -190,8 +191,9 @@ const onSlash = (event) => {
 }
 
 const pageTitle = computed(() => {
-  if (currentSymbol.value) return [stock.value.company || currentSymbol.value, 'valueprobe'].join(' · ')
-  const key = ROUTE_TITLES[String(route.name)]
+  if (currentSymbol.value) return [displayCompany.value, 'valueprobe'].join(' · ')
+  const paused = String(route.name) === 'signals' && signalArtifactState.value === 'paused'
+  const key = paused ? 'signals_title_paused' : ROUTE_TITLES[String(route.name)]
   return key ? t(key) + ' · valueprobe' : t('doc_title')
 })
 
@@ -208,6 +210,8 @@ const stock = computed(() => {
   const [exchange_, symbol] = currentSymbol.value.split(':')
   return { company: publishedEntry.value?.name || currentSymbol.value, currency: publishedEntry.value?.inputs.currency, exchange_, symbol }
 })
+// The published entry is authoritative beside its own valuation numbers; a quote feed may carry a stale or shared name.
+const displayCompany = computed(() => publishedEntry.value?.name || stock.value.company || t('default_company'))
 const priceValue = computed(() => {
   const entry = publishedEntry.value
   return String((entry ? entry.price : parseAmount(stock.value.price)) ?? '')

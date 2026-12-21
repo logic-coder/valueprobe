@@ -1,11 +1,12 @@
 {
-  "as_of": "2026-11-25",
+  "as_of": "2026-12-21",
   "symbol": "VRT",
   "exchange_": "NYSE",
   "company": "Vertiv Holdings Co",
   "currency": "$",
-  "price": "$172.29",
-  "quote_as_of": "2026-12-11",
+  "price": "$191.81",
+  "quote_as_of": "2026-12-18",
+  "quote_source": "tencent-kline",
   "ttm_eps": 5.35,
   "ttm_eps_nri": 5.35,
   "ttm_nonoperating_gain": null,
@@ -28,13 +29,18 @@
   "eps_period": "TTM",
   "eps_as_of": "2026-09-30",
   "eps_source": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001674101.json",
+  "reporting_currency": "USD",
+  "reporting_currency_source": "us-gaap:NetCashProvidedByUsedInOperatingActivities:USD:2025-12-31:0001674101-26-000008",
+  "per_share_currency": "USD",
+  "per_share_fx_to_quote": null,
+  "unit_unreconciled": false,
   "predictability": 3,
   "financials": {
     "annual": [
       {
         "date": "2016-12",
         "eps_without_nri": null,
-        "revenue_per_share": null,
+        "revenue_per_share": 0,
         "operating_income_per_share": null,
         "ebitda_per_share": null,
         "free_cash_flow_per_share": null,
@@ -52,7 +58,7 @@
       {
         "date": "2017-12",
         "eps_without_nri": null,
-        "revenue_per_share": null,
+        "revenue_per_share": 0,
         "operating_income_per_share": null,
         "ebitda_per_share": null,
         "free_cash_flow_per_share": null,
@@ -222,7 +228,50 @@
     ],
     "quarter": []
   },
+  "share_basis_unverified": true,
   "history": {
+    "revenue_per_share": [
+      [
+        "2016-12",
+        0
+      ],
+      [
+        "2017-12",
+        0
+      ],
+      [
+        "2018-12",
+        12.0794
+      ],
+      [
+        "2019-12",
+        12.4898
+      ],
+      [
+        "2020-12",
+        14.2329
+      ],
+      [
+        "2021-12",
+        13.8782
+      ],
+      [
+        "2022-12",
+        15.048
+      ],
+      [
+        "2023-12",
+        17.7699
+      ],
+      [
+        "2024-12",
+        20.7385
+      ],
+      [
+        "2025-12",
+        26.1867
+      ]
+    ],
     "book_value_per_share": [
       [
         "2016-12",
@@ -463,40 +512,6 @@
         3.41
       ]
     ],
-    "revenue_per_share": [
-      [
-        "2018-12",
-        12.0794
-      ],
-      [
-        "2019-12",
-        12.4898
-      ],
-      [
-        "2020-12",
-        14.2329
-      ],
-      [
-        "2021-12",
-        13.8782
-      ],
-      [
-        "2022-12",
-        15.048
-      ],
-      [
-        "2023-12",
-        17.7699
-      ],
-      [
-        "2024-12",
-        20.7385
-      ],
-      [
-        "2025-12",
-        26.1867
-      ]
-    ],
     "free_cash_flow_per_share": [
       [
         "2018-12",
@@ -693,11 +708,5 @@
         1829700000
       ]
     ]
-  },
-  "reporting_currency": "USD",
-  "reporting_currency_source": "us-gaap:NetCashProvidedByUsedInOperatingActivities:USD:2025-12-31:0001674101-26-000008",
-  "per_share_currency": "USD",
-  "per_share_fx_to_quote": null,
-  "unit_unreconciled": false,
-  "quote_source": "tencent-kline"
+  }
 }

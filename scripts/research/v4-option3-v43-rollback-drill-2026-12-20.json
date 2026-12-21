@@ -1,22 +1,40 @@
 {
   "schemaVersion": 1,
-  "role": "anchoredCoverageV4.3-v3-rollback-drill",
-  "at": "2026-12-20T03:33:01.137Z",
+  "role": "anchoredCoverageV4.4-v3corrected-rollback-pause-drill",
+  "at": "2026-12-20T12:18:03.190Z",
   "status": "drill-pass-not-deployed",
   "checks": {
     "activeIsV43": true,
-    "rollbackIsV3": true,
+    "productionIsActiveV44": true,
+    "rollbackIsCorrectedV3": true,
     "rollbackRestores220V3Positives": true,
     "everyV3RowIsPositiveMargin": true,
     "v43IsSubsetOfV3": true,
     "v43Excludes82V3Signals": true,
-    "rollbackRowsUseV3Anchor": true
+    "rollbackRowsUseV3Anchor": true,
+    "everyCorrectedMarginMatchesItsAnchor": true,
+    "originalSnapshotPreserved": true,
+    "originalHad151MismatchedMargins": true,
+    "correctedSnapshotFileMatches": true,
+    "publicFallbackIsPausedNotV3": true,
+    "pausedKeepsOnlyLastQualifiedReference": true
   },
-  "activeSignals": 138,
+  "activeSignals": 52,
+  "historicalV43Signals": 138,
   "rollbackSignals": 220,
-  "rollbackArtifact": "scripts/research/v4-option3-v43-rollback-snapshot.json",
+  "rollbackArtifact": "scripts/research/v4-option3-v43-rollback-snapshot-corrected-2026-12-20.json",
+  "originalSnapshot": "scripts/research/v4-option3-v43-rollback-snapshot.json",
+  "originalSnapshotSha256": "e5c3cd1903b519155233d5ba09e99e7ad3cc081ab6cb37051929370b3cc80eb3",
+  "originalRowsWithChangedMargin": 151,
+  "paused": {
+    "state": "paused",
+    "currentSignals": 0,
+    "retainedSignals": 52
+  },
   "commands": [
-    "node scripts/signal-policy.mjs --rollback-v3",
-    "node scripts/signal-policy.mjs --rollback-v3 --out public/data/signals.json"
+    "node scripts/signal-policy.mjs --select paused",
+    "node scripts/signal-policy.mjs --check",
+    "node scripts/signal-policy.mjs --select active",
+    "node scripts/signal-policy.mjs --check"
   ]
 }

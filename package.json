@@ -28,6 +28,9 @@
     "intrinsic:v3": "vite-node scripts/policy-values.mjs --v3",
     "signals": "node scripts/signal-policy.mjs",
     "signals:check": "node scripts/signal-policy.mjs --check",
+    "signals:select": "node scripts/signal-policy.mjs --select",
+    "signals:pause": "node scripts/signal-policy.mjs --select paused",
+    "signals:active": "node scripts/signal-policy.mjs --select active",
     "research:v4:v43-forward-check": "node scripts/research/v4-option3-v43-forward-shadow-ledger.mjs --check && node scripts/research/v4-option3-v43-forward-shadow-status.mjs --check",
     "research:v4:v43-audit": "node scripts/research/v4-option3-v43-evidence-audit.mjs",
     "verify:data": "vite-node scripts/verify-data.mjs",
@@ -79,8 +82,13 @@
     "test:e2e:base": "node scripts/build-base.mjs && playwright test tests/e2e/base-path.spec.js",
     "test:e2e:upload": "node scripts/test-upload.mjs",
     "rehearse:pages": "node scripts/rehearse-pages.mjs",
+    "acceptance:ui": "node scripts/research/v4-ui-acceptance.mjs",
     "audit:contrast": "node scripts/contrast-audit.mjs",
-    "audit:policy:diff": "node scripts/audit-policy-diff.mjs"
+    "audit:policy:diff": "node scripts/audit-policy-diff.mjs",
+    "research:v4:identity-audit": "node scripts/research/v4-identity-audit-2013q1.mjs",
+    "research:v4:identity-audit:check": "node scripts/research/v4-identity-audit-2013q1.mjs --check",
+    "research:v4:identity-rescore": "node scripts/research/v4-identity-rescore-summary.mjs",
+    "research:v4:identity-rescore:check": "node scripts/research/v4-identity-rescore-summary.mjs --check"
   },
   "dependencies": {
     "@fontsource/source-sans-3": "^5.3.1",

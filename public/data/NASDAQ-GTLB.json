@@ -1,18 +1,18 @@
 {
-  "as_of": "2026-11-26",
+  "as_of": "2026-12-21",
   "symbol": "GTLB",
   "exchange_": "NASDAQ",
   "company": "GITLAB INC.",
   "currency": "$",
-  "price": "$48.62",
-  "quote_as_of": "2026-12-11",
+  "price": "$51.44",
+  "quote_as_of": "2026-12-18",
   "quote_source": "tencent-kline",
-  "ttm_eps": -0.32,
-  "ttm_eps_nri": -0.32,
+  "ttm_eps": -0.38,
+  "ttm_eps_nri": -0.38,
   "ttm_nonoperating_gain": null,
-  "ttm_net_income": -52689000,
-  "ttm_operating_income": -90204000,
-  "ttm_quality_as_of": "2026-07-31",
+  "ttm_net_income": -63909000,
+  "ttm_operating_income": -118964000,
+  "ttm_quality_as_of": "2026-10-31",
   "ttm_quality_facts_searched": true,
   "free_cash_flow_per_share": 1.3312,
   "tangible_book": 6.05,
@@ -27,8 +27,13 @@
   "ebit_growth_10y": null,
   "cashflow_basis": null,
   "eps_period": "TTM",
-  "eps_as_of": "2026-07-31",
+  "eps_as_of": "2026-10-31",
   "eps_source": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001653482.json",
+  "reporting_currency": "USD",
+  "reporting_currency_source": "us-gaap:NetCashProvidedByUsedInOperatingActivities:USD:2026-01-31:0001628280-26-018731",
+  "per_share_currency": "USD",
+  "per_share_fx_to_quote": null,
+  "unit_unreconciled": false,
   "predictability": 1,
   "financials": {
     "annual": [
@@ -42,7 +47,7 @@
         "depreciation_amortization_per_share": null,
         "share_based_comp_per_share": null,
         "dividends_per_share": null,
-        "book_value_per_share": null,
+        "book_value_per_share": -0.3034,
         "quality_facts_searched": true,
         "equity_securities_fv_ni_gain_loss": 0,
         "net_income": null,
@@ -189,6 +194,40 @@
   },
   "share_basis_unverified": true,
   "history": {
+    "book_value_per_share": [
+      [
+        "2019-12",
+        -0.3034
+      ],
+      [
+        "2020-01",
+        -2.8483
+      ],
+      [
+        "2021-01",
+        -4.6088
+      ],
+      [
+        "2022-01",
+        9.7291
+      ],
+      [
+        "2023-01",
+        5.4071
+      ],
+      [
+        "2024-01",
+        3.8664
+      ],
+      [
+        "2025-01",
+        4.9031
+      ],
+      [
+        "2026-01",
+        6.05
+      ]
+    ],
     "quality_facts_searched": [
       [
         "2019-12",
@@ -437,36 +476,6 @@
         1.2887
       ]
     ],
-    "book_value_per_share": [
-      [
-        "2020-01",
-        -2.8483
-      ],
-      [
-        "2021-01",
-        -4.6088
-      ],
-      [
-        "2022-01",
-        9.7291
-      ],
-      [
-        "2023-01",
-        5.4071
-      ],
-      [
-        "2024-01",
-        3.8664
-      ],
-      [
-        "2025-01",
-        4.9031
-      ],
-      [
-        "2026-01",
-        6.05
-      ]
-    ],
     "net_income": [
       [
         "2020-01",
@@ -587,10 +596,5 @@
         0.0649
       ]
     ]
-  },
-  "reporting_currency": "USD",
-  "reporting_currency_source": "us-gaap:NetCashProvidedByUsedInOperatingActivities:USD:2026-01-31:0001628280-26-018731",
-  "per_share_currency": "USD",
-  "per_share_fx_to_quote": null,
-  "unit_unreconciled": false
+  }
 }

@@ -1,12 +1,11 @@
 {
-  "as_of": "2026-11-26",
+  "as_of": "2026-12-21",
   "symbol": "TS",
   "exchange_": "NYSE",
   "company": "Tenaris SA",
   "currency": "$",
-  "price": "$56.66",
-  "quote_as_of": "2026-12-11",
-  "split_to_quote": 0.5,
+  "price": "$59.66",
+  "quote_as_of": "2026-12-18",
   "quote_source": "tencent-kline",
   "ttm_eps": null,
   "ttm_eps_nri": null,
@@ -30,9 +29,32 @@
   "eps_period": "FY",
   "eps_as_of": null,
   "eps_source": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001190723.json",
+  "reporting_currency": "USD",
+  "reporting_currency_source": "ifrs-full:CashFlowsFromUsedInOperatingActivities:USD:2025-12-31:0001554855-26-000490",
+  "per_share_currency": "USD",
+  "per_share_fx_to_quote": null,
+  "unit_unreconciled": false,
   "predictability": 1,
   "financials": {
     "annual": [
+      {
+        "date": "2015-12",
+        "eps_without_nri": null,
+        "revenue_per_share": 12.879,
+        "operating_income_per_share": null,
+        "ebitda_per_share": null,
+        "free_cash_flow_per_share": null,
+        "depreciation_amortization_per_share": null,
+        "share_based_comp_per_share": null,
+        "dividends_per_share": null,
+        "book_value_per_share": null,
+        "quality_facts_searched": true,
+        "equity_securities_fv_ni_gain_loss": 0,
+        "net_income": -74425000,
+        "operating_income": 165795000,
+        "operating_cash_flow_per_share": null,
+        "capex_per_share": null
+      },
       {
         "date": "2016-12",
         "eps_without_nri": null,
@@ -224,135 +246,59 @@
     ],
     "quarter": []
   },
-  "share_basis_unverified": true,
+  "split_to_quote": 0.5,
   "history": {
     "revenue_per_share": [
       [
+        "2015-12",
+        12.879
+      ],
+      [
         "2016-12",
-        3.637
+        7.274
       ],
       [
         "2017-12",
-        4.4797
+        8.9594
       ],
       [
         "2018-12",
-        6.4874
+        12.9748
       ],
       [
         "2019-12",
-        6.1786
+        12.3572
       ],
       [
         "2020-12",
-        4.3597
+        8.7194
       ],
       [
         "2021-12",
-        5.5239
+        11.0478
       ],
       [
         "2022-12",
-        9.9637
+        19.9274
       ],
       [
         "2023-12",
-        12.6142
+        25.2284
       ],
       [
         "2024-12",
-        11.1078
+        22.2156
       ],
       [
         "2025-12",
-        11.3466
-      ]
-    ],
-    "operating_income_per_share": [
-      [
-        "2016-12",
-        -0.05
-      ],
-      [
-        "2017-12",
-        0.2834
-      ],
-      [
-        "2018-12",
-        0.7385
-      ],
-      [
-        "2019-12",
-        0.7051
-      ],
-      [
-        "2020-12",
-        -0.5617
-      ],
-      [
-        "2021-12",
-        0.5993
-      ],
-      [
-        "2022-12",
-        2.5101
-      ],
-      [
-        "2023-12",
-        3.6619
-      ],
-      [
-        "2024-12",
-        2.1453
-      ],
-      [
-        "2025-12",
-        2.1623
-      ]
-    ],
-    "book_value_per_share": [
-      [
-        "2016-12",
-        7.9833
-      ],
-      [
-        "2017-12",
-        8.3194
-      ],
-      [
-        "2018-12",
-        8.7392
-      ],
-      [
-        "2019-12",
-        8.8328
-      ],
-      [
-        "2020-12",
-        8.33
-      ],
-      [
-        "2021-12",
-        8.9691
-      ],
-      [
-        "2022-12",
-        10.6504
-      ],
-      [
-        "2023-12",
-        13.1207
-      ],
-      [
-        "2024-12",
-        13.5128
-      ],
-      [
-        "2025-12",
-        14.4348
+        22.6932
       ]
     ],
     "quality_facts_searched": [
+      [
+        "2015-12",
+        true
+      ],
       [
         "2016-12",
         true
@@ -396,6 +342,10 @@
     ],
     "equity_securities_fv_ni_gain_loss": [
       [
+        "2015-12",
+        0
+      ],
+      [
         "2016-12",
         0
       ],
@@ -437,6 +387,10 @@
       ]
     ],
     "net_income": [
+      [
+        "2015-12",
+        -74425000
+      ],
       [
         "2016-12",
         58739000
@@ -480,6 +434,10 @@
     ],
     "operating_income": [
       [
+        "2015-12",
+        165795000
+      ],
+      [
         "2016-12",
         -59057000
       ],
@@ -520,82 +478,161 @@
         2283216000
       ]
     ],
-    "operating_cash_flow_per_share": [
+    "operating_income_per_share": [
       [
         "2016-12",
-        0.7315
+        -0.1
       ],
       [
         "2017-12",
-        -0.0187
+        0.5668
       ],
       [
         "2018-12",
-        0.5174
+        1.477
       ],
       [
         "2019-12",
-        1.2943
+        1.4102
       ],
       [
         "2020-12",
-        1.2879
+        -1.1234
       ],
       [
         "2021-12",
-        0.1009
+        1.1986
       ],
       [
         "2022-12",
-        0.9887
+        5.0202
       ],
       [
         "2023-12",
-        3.7286
+        7.3238
       ],
       [
         "2024-12",
-        2.5421
+        4.2906
       ],
       [
         "2025-12",
-        2.4619
+        4.3246
+      ]
+    ],
+    "book_value_per_share": [
+      [
+        "2016-12",
+        15.9666
+      ],
+      [
+        "2017-12",
+        16.6388
+      ],
+      [
+        "2018-12",
+        17.4784
+      ],
+      [
+        "2019-12",
+        17.6656
+      ],
+      [
+        "2020-12",
+        16.66
+      ],
+      [
+        "2021-12",
+        17.9382
+      ],
+      [
+        "2022-12",
+        21.3008
+      ],
+      [
+        "2023-12",
+        26.2414
+      ],
+      [
+        "2024-12",
+        27.0256
+      ],
+      [
+        "2025-12",
+        28.8696
+      ]
+    ],
+    "operating_cash_flow_per_share": [
+      [
+        "2016-12",
+        1.463
+      ],
+      [
+        "2017-12",
+        -0.0374
+      ],
+      [
+        "2018-12",
+        1.0348
+      ],
+      [
+        "2019-12",
+        2.5886
+      ],
+      [
+        "2020-12",
+        2.5758
+      ],
+      [
+        "2021-12",
+        0.2018
+      ],
+      [
+        "2022-12",
+        1.9774
+      ],
+      [
+        "2023-12",
+        7.4572
+      ],
+      [
+        "2024-12",
+        5.0842
+      ],
+      [
+        "2025-12",
+        4.9238
       ]
     ],
     "depreciation_amortization_per_share": [
       [
         "2017-12",
-        0.5156
+        1.0312
       ],
       [
         "2018-12",
-        0.5628
+        1.1256
       ],
       [
         "2019-12",
-        0.457
+        0.914
       ],
       [
         "2020-12",
-        0.575
+        1.15
       ],
       [
         "2021-12",
-        0.5038
+        1.0076
       ],
       [
         "2022-12",
-        0.5148
+        1.0296
       ],
       [
         "2023-12",
-        0.4653
+        0.9306
       ]
     ]
-  },
-  "reporting_currency": "USD",
-  "reporting_currency_source": "ifrs-full:CashFlowsFromUsedInOperatingActivities:USD:2025-12-31:0001554855-26-000490",
-  "per_share_currency": "USD",
-  "per_share_fx_to_quote": null,
-  "unit_unreconciled": false
+  }
 }

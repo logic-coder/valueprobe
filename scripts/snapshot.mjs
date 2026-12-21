@@ -7,7 +7,7 @@
 // Each file keeps a seed price (editable on the page) plus the statement fields
 // that change only when a new report arrives: earnings, cash flow, book, growth,
 // the annual table and the chart series.
-import { cp, mkdir, readFile, rename, rmdir } from 'node:fs/promises'
+import { cp, mkdir, readFile, readdir, rename, rmdir } from 'node:fs/promises'
 import { randomUUID } from 'node:crypto'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -18,10 +18,12 @@ import { ARTIFACT_PATH, DATA_DIR, buildArtifacts, snapshotFiles } from './lib/po
 import { atomicWrite, classifyShareBasis, readOptionalJson, recoverRecord, transport, useQuote } from './lib/snapshot-transport.mjs'
 import { applyVerifiedEarnings, isForeignFiler, verifiedQuoteFactor, verifiedReportingUnits } from './lib/verified-earnings.mjs'
 import { parseSymbol } from '../src/config/markets.js'
-import { recoverInstall, installSnapshots } from './lib/snapshot-install.mjs'
+import { acquireSnapshotLock, recoverInstall, installSnapshots } from './lib/snapshot-install.mjs'
 import { indicativeQuoteDate, tencentKlineQuote, tencentKlineSymbol } from './lib/snapshot-quotes.mjs'
 import { filingFactsFor } from './lib/sec-filing-fallback.mjs'
 import { PUBLISH_PATH, assessPublish, classifyOutcome, committedPublish, previousRelease, publishState, refreshVerification } from './lib/publish-gate.mjs'
+import { CURRENT_V3_OUT, SIGNAL_MANIFEST_EXTRAS } from './signal-policy.mjs'
+import { buildCurrentV3Artifact, buildSignalArtifactForBatch } from './lib/signal-batch.mjs'
 
 const here = dirname(fileURLToPath(import.meta.url))
 const root = resolve(here, '..')
@@ -38,9 +40,13 @@ const options = Object.fromEntries(args.filter(arg => arg.startsWith('--') && ar
   .map(arg => [arg.slice(2, arg.indexOf('=')), arg.slice(arg.indexOf('=') + 1)]))
 const mode = options.mode || 'all'
 if (!['all', 'quotes', 'fundamentals'].includes(mode) || args.some(arg => arg.startsWith('--') &&
-  !['mode', 'universe', 'stage', 'cache', 'candidates', 'rates', 'reference'].includes(arg.slice(2, arg.indexOf('='))))) throw new Error('Unknown snapshot option')
+  !['mode', 'universe', 'stage', 'cache', 'candidates', 'rates', 'reference', 'resume', 'workers', 'install'].includes(arg.slice(2, arg.indexOf('='))))) throw new Error('Unknown snapshot option')
 if (options.stage === '' || options.universe === '' || options.cache === '' || options.reference === '') throw new Error('Expected a non-empty path')
 if (options.rates && options.rates !== 'keep') throw new Error('--rates must be keep')
+if (options.resume && (!options.stage || !['0', '1'].includes(options.resume))) throw new Error('--resume requires a staged path and is 0 or 1')
+if (options.install && (!options.stage || options.install !== '1')) throw new Error('--install requires a staged path and is 1')
+const workerCount = options.workers === undefined ? 8 : Number(options.workers)
+if (!Number.isInteger(workerCount) || workerCount < 1 || workerCount > 32) throw new Error('--workers must be an integer from 1 to 32')
 if (options.candidates && (!['missing', 'new'].includes(options.candidates) || !options.stage || !options.universe)) {
   throw new Error('--candidates requires --stage and --universe')
 }
@@ -55,16 +61,14 @@ const cacheDir = resolve(root, options.cache || 'tmp-snapshot-cache')
 const inLocalTemp = path => path.startsWith(resolve(root, 'tmp-'))
 if (!inLocalTemp(tempRoot) || !inLocalTemp(cacheDir)) throw new Error('Stage and cache must use workspace tmp-* paths')
 const OUT = resolve(tempRoot, 'data')
-const stageOnly = Boolean(options.stage || options.universe)
+// A stage is a checkpoint by default. --install finalizes it into public/data.
+const stageOnly = Boolean(options.stage || options.universe) && options.install !== '1'
 const reference = options.reference ? await readOptionalJson(resolve(root, options.reference)) : null
 if (options.reference && (!stageOnly || !reference?.quotes)) throw new Error('--reference requires a staged release and a quotes object')
 const backup = resolve(root, 'tmp-snapshot-previous')
 await mkdir(tempRoot, { recursive: true })
 const lock = resolve(root, 'tmp-snapshot-lock')
-await mkdir(lock).catch(error => {
-  if (error.code === 'EEXIST') throw new Error('Another refresh owns tmp-snapshot-lock. After confirming the previous process stopped, remove the empty lock directory and retry.')
-  throw error
-})
+await acquireSnapshotLock(lock)
 try {
   await recoverInstall(liveDir, backup)
   await cp(liveDir, OUT, { recursive: true, force: false })
@@ -86,18 +90,22 @@ try {
 }
 
 async function refresh (existing, baseline) {
-  const active = symbols ?? declared.filter(symbol => !baseline.has(symbol) && (options.candidates === 'new' || !existing.has(symbol)))
-  if (!active.length && !stageOnly) throw new Error('No symbols to refresh')
+  const resumed = options.resume === '1' ? new Set((await readdir(resolve(tempRoot, 'outcomes'))).map(name => name.replace(/^([A-Z]+)-(.+)\.json$/, '$1:$2'))) : new Set()
+  const active = options.resume === '1' ? declared.filter(symbol => !resumed.has(symbol)) : symbols ?? declared.filter(symbol => !baseline.has(symbol) && (options.candidates === 'new' || !existing.has(symbol)))
+  // A completed checkpoint may still need finalizing into public/data.
+  if (!active.length && !stageOnly && options.resume !== '1') throw new Error('No symbols to refresh')
   const day = new Date().toISOString().slice(0, 10)
-  const scope = requested.length ? 'targeted' : options.candidates ? 'candidates' : 'all'
+  const scope = options.resume === '1' ? 'all' : requested.length ? 'targeted' : options.candidates ? 'candidates' : 'all'
   const prior = await previousRelease(liveDir)
   const fetched = new WeakSet()
   const onFetched = body => { if (body && typeof body === 'object') fetched.add(body) }
-  const getJson = transport({ headers: HEADERS, cacheDir })
-  const secJson = transport({ headers: { 'User-Agent': UA, Accept: 'application/json' }, cacheDir, onFetched,
+  // More workers only help if a supplier host may serve more than one request at a time.
+  const lanes = workerCount > 20 ? 4 : workerCount > 8 ? 3 : 1
+  const getJson = transport({ headers: HEADERS, cacheDir, lanes })
+  const secJson = transport({ headers: { 'User-Agent': UA, Accept: 'application/json' }, cacheDir, onFetched, lanes,
     valid: body => body?.facts || Object.values(body ?? {}).some(entry => entry?.cik_str && entry.ticker) })
-  const secPlainJson = transport({ headers: { 'User-Agent': UA, Accept: 'application/json' }, cacheDir, onFetched })
-  const reportsJson = transport({ headers: HEADERS, cacheDir, onFetched,
+  const secPlainJson = transport({ headers: { 'User-Agent': UA, Accept: 'application/json' }, cacheDir, onFetched, lanes })
+  const reportsJson = transport({ headers: HEADERS, cacheDir, onFetched, lanes,
     valid: body => Array.isArray(body?.data) || Array.isArray(body?.result?.data) })
   const statement = url => reportsJson(url, day + ':statement:' + url)
 
@@ -417,8 +425,9 @@ async function refresh (existing, baseline) {
 
   const rates = options.rates === 'keep' ? { requested: false } : await writeRates()
 
-  const outcomes = []
-  const workers = Math.min(8, active.length)
+  const outcomeDir = resolve(tempRoot, 'outcomes')
+  const outcomes = options.resume === '1' ? await Promise.all((await readdir(outcomeDir)).filter(name => name.endsWith('.json')).map(name => readFile(resolve(outcomeDir, name), 'utf8').then(JSON.parse))) : []
+  const workers = Math.min(workerCount, active.length)
   const results = await Promise.allSettled(Array.from({ length: workers }, async (_, worker) => {
     for (let i = worker; i < active.length; i += workers) {
         const symbol = active[i]
@@ -526,7 +535,17 @@ async function refresh (existing, baseline) {
 
   // The published value is read from the artifact, not recomputed in the browser, so a
   // refresh that leaves it behind is an incomplete refresh. Regenerate it right here.
-  const built = buildArtifacts({ root, dataDir: OUT, declared, generatedAt: day })
+  let built = buildArtifacts({ root, dataDir: OUT, declared, generatedAt: day })
+  // The signal arm is computed from this staged batch, not from last release's
+  // intrinsic files. Both intrinsic files and signals enter the same manifest,
+  // publish digest and install journal below.
+  const comparator = buildCurrentV3Artifact({ root, dataDir: OUT, declared, generatedAt: day })
+  const previousSignals = await readOptionalJson(resolve(OUT, 'signals.json'))
+  const signalBatch = buildSignalArtifactForBatch({ root, v3: comparator.artifact, v4: built.artifact, previous: previousSignals })
+  await atomicWrite(resolve(OUT, ARTIFACT_PATH.replace(DATA_DIR + '/', '')), JSON.stringify(built.artifact, null, 2) + '\n')
+  await atomicWrite(resolve(OUT, CURRENT_V3_OUT.replace(DATA_DIR + '/', '')), comparator.text)
+  await atomicWrite(resolve(OUT, 'signals.json'), signalBatch.text)
+  built = buildArtifacts({ root, dataDir: OUT, declared, generatedAt: day, extraManifestFiles: SIGNAL_MANIFEST_EXTRAS })
   const byMarket = {}
   for (const symbol of declared) {
     const market = symbol.split(':')[0]
@@ -547,7 +566,6 @@ async function refresh (existing, baseline) {
     ...verification, blocked: assessment.blocked, partial: assessment.partial, mode, scope, rates,
     generatedAt: day, artifact: built.artifact, manifest: built.manifest, previous: committedPublish(root) ?? prior.publish,
   })
-  await atomicWrite(resolve(OUT, ARTIFACT_PATH.replace(DATA_DIR + '/', '')), JSON.stringify(built.artifact, null, 2) + '\n')
   await atomicWrite(resolve(OUT, 'manifest.json'), JSON.stringify(built.manifest, null, 2) + '\n')
   await atomicWrite(resolve(OUT, PUBLISH_PATH.replace('public/data/', '')), JSON.stringify(publish, null, 2) + '\n')
   await atomicWrite(resolve(tempRoot, 'report.json'), JSON.stringify({
