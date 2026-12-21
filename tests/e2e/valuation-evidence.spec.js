@@ -27,16 +27,16 @@ test('the default mobile page puts identity, margin and stress beside the charts
   const identity = page.getByTestId('dcf-identity')
   await expect(identity).toContainText('工商银行')
   await expect(identity).toContainText('SHSE:601398 · CNY')
-  await expect(page.getByTestId('dcf-quote-date')).toHaveText('报价日期 2026-12-18')
+  await expect(page.getByTestId('dcf-quote-date')).toHaveText('报价日期 2026-12-21')
   await expect(page.getByTestId('dcf-reference-price')).toHaveAttribute('data-state', 'available')
-  await expect(page.getByTestId('dcf-reference-price')).toHaveText('¥ 8.73')
+  await expect(page.getByTestId('dcf-reference-price')).toHaveText('¥ 8.62')
   await expect(page.getByTestId('dcf-fair-value')).toContainText('¥ 10.72')
-  await expect(page.getByTestId('dcf-margin-of-safety')).toContainText('18.56%')
+  await expect(page.getByTestId('dcf-margin-of-safety')).toContainText('19.59%')
   await expect(page.getByTestId('reverse-growth')).toContainText('0%–8.80%')
   await expect(page.getByTestId('reverse-growth')).toContainText('¥ 10.66–¥ 10.75')
-  await expect(page.getByTestId('conservative-margin')).toHaveText('8.78%')
+  await expect(page.getByTestId('conservative-margin')).toHaveText('9.93%')
   await expect(page.getByTestId('conservative-rule')).toHaveText('盈利计80%；要求回报率 10→11%；有形账面价值不变。')
-  await expect(page.getByTestId('conservative-crossing')).toHaveText('安全边际 18.56% → 8.78%，仍在 0 以上。')
+  await expect(page.getByTestId('conservative-crossing')).toHaveText('安全边际 19.59% → 9.93%，仍在 0 以上。')
 
   // The first screen at 390 by 844 still contains all four answers.
   for (const id of ['dcf-identity', 'reverse-growth', 'conservative-crossing']) {
@@ -46,8 +46,8 @@ test('the default mobile page puts identity, margin and stress beside the charts
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true)
 
   const bridge = page.getByTestId('valuation-bridge')
-  await expect(bridge.getByRole('img')).toHaveAttribute('aria-label', /参考价 ¥ 8\.73.*默认值 ¥ 10\.72.*生意只值八成 ¥ 9\.95.*更高 ¥ 9\.57/)
-  await expect(bridge.getByTestId('bridge-price')).toContainText('¥ 8.73')
+  await expect(bridge.getByRole('img')).toHaveAttribute('aria-label', /参考价 ¥ 8\.62.*默认值 ¥ 10\.72.*生意只值八成 ¥ 9\.95.*更高 ¥ 9\.57/)
+  await expect(bridge.getByTestId('bridge-price')).toContainText('¥ 8.62')
   await expect(bridge.getByTestId('bridge-default')).toContainText('¥ 10.72')
   await expect(bridge.getByTestId('bridge-stress1')).toContainText('¥ 9.95')
   await expect(bridge.getByTestId('bridge-stress2')).toContainText('¥ 9.57')
@@ -145,7 +145,7 @@ test('chart request failure leaves the valuation usable and retry restores both 
   const cash = page.getByTestId('earnings-cash')
   await expect(cash.getByRole('alert')).toContainText('年度每股数据暂时无法取得')
   await expect(cash.getByRole('img')).toHaveCount(0)
-  await expect(page.getByTestId('dcf-margin-of-safety')).toContainText('18.56%')
+  await expect(page.getByTestId('dcf-margin-of-safety')).toContainText('19.59%')
 
   withhold = false
   await cash.getByRole('button', { name: '重试图表数据' }).click()

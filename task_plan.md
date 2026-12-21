@@ -37,3 +37,5 @@
 - Phase 2 evidence: docs/GO_OPTION3_V43_FORWARD_SHADOW_2026-12-20.md, scripts/research/v4-option3-v43-forward-shadow-{ledger-2026-12-15,protocol,status-2026-12-20}.json; npm run research:v4:v43-forward-check.
 - Phase 3 supplemental evidence: docs/GO_OPTION3_MIDCAP_2013_V43_SUPPLEMENTAL_2026-12-20.md, scripts/research/v4-option3-midcap-2013-v43-{preregistration,score,decision,independent-review}.json. NOT a fresh pre-registered confirmation; reviewer approved corrected fail. Need truly untouched cohort + external human.
 - Phase 4 evidence: docs/GO_OPTION3_V43_POWER_ROBUSTNESS_2026-12-20.md; scripts/research/v4-option3-v43-power-robustness.{mjs,json}; tests/unit/v43-power-robustness.test.js.
+
+- Round 2–9 (2026-12-21): installed basis repair batch6778f4bb, 887 valued / 232 refused / 85 V4.4 signals. 41 remaining share-basis reviews. Next: identity archive replay (WTW etc.) and untouched cohort pre-registration; do not mark goal complete.

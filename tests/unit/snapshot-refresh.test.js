@@ -1,7 +1,7 @@
 import { beforeAll, describe, expect, it, vi } from 'vitest'
 import { mkdir, mkdtemp, readFile, readdir, stat, unlink, rmdir } from 'node:fs/promises'
 import { basename, dirname, join, resolve } from 'node:path'
-import { atomicWrite, classifyShareBasis, recoverRecord, transport, useQuote } from '../../scripts/lib/snapshot-transport.mjs'
+import { atomicWrite, classifyShareBasis, recoverRecord, shareBasisShares, transport, useQuote } from '../../scripts/lib/snapshot-transport.mjs'
 import { indicativeQuoteDate, tencentKlineQuote, tencentKlineSymbol } from '../../scripts/lib/snapshot-quotes.mjs'
 import { acquireSnapshotLock, installSnapshots, recoverInstall } from '../../scripts/lib/snapshot-install.mjs'
 import { assessPublish, classifyOutcome, refreshVerification } from '../../scripts/lib/publish-gate.mjs'
@@ -87,6 +87,16 @@ describe('incremental snapshot refresh', () => {
     const us = new Set(['NYSE'])
     expect(recoverRecord(prior, quote, { market: 'NYSE', fundamentalError: 'share basis needs verification', us }))
       .toMatchObject({ unit_unreconciled: true, split_unverified: true })
+  })
+  it('uses a fresh SEC cover share count but falls back from a stale or missing cover', () => {
+    const pack = { filingShares: 100, outstandingShares: 120, outstandingSharesAsOf: '2026-10-31', outstandingSharesFiled: '2026-11-15' }
+    expect(shareBasisShares(pack, '2026-12-21')).toEqual({ shares: 120, source: 'latest-dei-cover', asOf: '2026-10-31', filed: '2026-11-15' })
+    expect(shareBasisShares({ ...pack, outstandingSharesFiled: '2024-04-30' }, '2026-12-21')).toEqual({ shares: 100, source: 'latest-annual-weighted-average' })
+    expect(shareBasisShares({ filingShares: 100 }, '2026-12-21')).toEqual({ shares: 100, source: 'latest-annual-weighted-average' })
+    expect(shareBasisShares({ ...pack, outstandingSharesFiled: '2026-12-22' }, '2026-12-21')).toEqual({ shares: 100, source: 'latest-annual-weighted-average' })
+    expect(shareBasisShares(pack, '2026-12-21', 10, 1100)).toMatchObject({ shares: 120, source: 'latest-dei-cover' })
+    // If a one-class cover count cannot explain the quote but the annual count can, keep the annual basis.
+    expect(shareBasisShares({ ...pack, outstandingShares: 80 }, '2026-12-21', 10, 1100)).toEqual({ shares: 100, source: 'latest-annual-weighted-average' })
   })
   it('does not assume a split from a share-count discrepancy on a new listing', () => {
     expect(classifyShareBasis(1.04, 1)).toBe('comparable')

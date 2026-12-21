@@ -635,3 +635,8 @@ v2 改变模型路由、残差区间和终值边界，不能沿用 v1 标识覆�
 文案修正：现金比较条件是连续三年有非空 FCF 观察且其中位数为正，不是三年都为正；英文混合基数不再叫 EPS；终值默认按报告币种（CNY 3%、USD/HKD 4%），体制不确定且起始 0% 时 v4 为 0%；信号证据补五条 2013Q1 身份错配的暂定修正下界 +0.5997pp，并保留预注册 +0.0060 的历史结论与待办；图表定义按来源 `cashflow_basis` 区分，不再一概称扣非或自由现金流。首屏新增证券身份/报价日期/原币、价格隐含要求、更严假设及对默认的试算差值，恢复入口保留；小屏信号改可展开证券卡。自动 UI 验收按新数据重拍并记录在 [V4_UI_ACCEPTANCE_2026-12-20.md](V4_UI_ACCEPTANCE_2026-12-20.md)，仍不等于已完成未读代码者三分钟试用。
 
 完整覆盖、代表值和已知缺口见 [RELEASE_V4.md](RELEASE_V4.md)。这不是投资建议。
+
+
+### D67 · 2026-12-21 V4.4 股本科比证据修复
+
+同日后续：Tencent kline 的 `qt[45]` 总市值（1e8 USD）经同日价格/股数守卫后可用于美股；再用 SEC `dei:EntityCommonStockSharesOutstanding` 最新封面股数与年度加权平均互相校验。`publish` batch `6778f4bb…`（partial，blocked=[]）替代 `4fcb68a0…`：valued 901→887、refused 218→232、V4.4 signals 26→85，valued `unit_unverified` 773→9，`SHARE_BASIS_UNVERIFIED` 983→57，UNIT_UNRECONCILED refused 10→44，partial 22→62。规则阈值 10% 未改；41 条仍 fail-closed 为 share-basis review（原第一轮 82 条中解除41条，无新增）。85 条中 59 条新增、0 条移除；2 条（GIS/WMS）是相对旧138名单新增。报价日 101 条刷新到 2026-12-21，故不能把 84→85 全归因于证据修复。详见 [V4_V44_BASIS_EVIDENCE_ROUND2_2026-12-21.md](V4_V44_BASIS_EVIDENCE_ROUND2_2026-12-21.md)。

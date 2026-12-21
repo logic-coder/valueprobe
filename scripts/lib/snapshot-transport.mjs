@@ -126,3 +126,30 @@ export function classifyShareBasis (ratio, factor) {
   if (factor !== 1 || ratio < 0.8 || ratio > 1.25) return 'review'
   return 'comparable'
 }
+
+// A share count from the latest 10-Q cover can be much closer to the quote
+// than the annual weighted average. Use it only while that cover is fresh:
+// otherwise the old annual filing count is the established, disclosed basis.
+export const SHARE_BASIS_COVER_MAX_AGE_DAYS = 450
+export function shareBasisShares (pack, snapshotDate, quotePrice = NaN, marketCap = NaN) {
+  const shares = Number(pack?.outstandingShares)
+  const filed = pack?.outstandingSharesFiled
+  const ageDays = (Date.parse(snapshotDate + 'T00:00:00Z') - Date.parse(filed + 'T00:00:00Z')) / 86400000
+  const coverFresh = shares > 0 && Number.isFinite(ageDays) && ageDays >= 0 && ageDays <= SHARE_BASIS_COVER_MAX_AGE_DAYS
+  if (coverFresh) {
+    // Some multi-class issuers tag only one class in the cover count. If the
+    // fresh cover cannot explain the quote while the annual count can, keep the
+    // established annual basis instead of turning a valid row into a refusal.
+    const quoteShares = marketCap / quotePrice
+    const annual = Number(pack?.filingShares)
+    const coverRatio = quoteShares / shares
+    const annualRatio = quoteShares / annual
+    const coverComparable = Number.isFinite(coverRatio) && coverRatio >= 0.8 && coverRatio <= 1.25
+    const annualComparable = Number.isFinite(annualRatio) && annualRatio >= 0.8 && annualRatio <= 1.25
+    if (Number.isFinite(quoteShares) && quoteShares > 0 && !coverComparable && annualComparable) {
+      return { shares: annual, source: 'latest-annual-weighted-average' }
+    }
+    return { shares, source: 'latest-dei-cover', asOf: pack.outstandingSharesAsOf, filed }
+  }
+  return { shares: pack?.filingShares, source: 'latest-annual-weighted-average' }
+}

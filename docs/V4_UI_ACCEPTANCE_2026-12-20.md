@@ -1,3 +1,5 @@
+> **后续状态（2026-12-21）**：本报告记录的 901 valued / 26 signals / 22 partial 是股本科比修复前的快照。修复后安装 batch `6778f4bb…`：887 valued / 85 signals / 62 partial，详见 [V4_V44_BASIS_EVIDENCE_ROUND2_2026-12-21.md](V4_V44_BASIS_EVIDENCE_ROUND2_2026-12-21.md)。自动验收的数值/截图仍对应本报告时点。
+
 # V4 §7.2 页面信息层级与自动化验收（2026-12-20）
 
 首轮实现提交为 `1cff05f125c83e8bef2d7b7ba94187812f21fa46`，图表来源口径修正为 `df6c8b6`。**本报告已按 2026-12-21 刷新的股票数据重写并重拍验收证据**；当前发布数值与哈希见[刷新与发布前复核](V4_REFRESH_RELEASE_REVIEW_2026-12-21.md)。写报告时最终复核提交尚在工作区，验收 JSON 如实记录生成时 `HEAD=df6c8b6dd84921edb41476300e28ff2533f1c216`、`workingTreeDirty=true`。

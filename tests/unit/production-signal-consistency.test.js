@@ -57,9 +57,9 @@ describe('production signals match delivery and the independent rule', () => {
     const expected = Object.keys(v4).filter(independentlyEligible).sort()
     const actual = signals.rows.map((row) => row.symbol).sort()
     expect(actual).toEqual(expected)
-    expect(actual).toHaveLength(26)
+    expect(actual).toHaveLength(85)
     const legacy = new Set(baselineSignals.rows.map((row) => row.symbol))
-    for (const symbol of expected) expect(legacy.has(symbol)).toBe(true)
+    expect(expected.filter((symbol) => !legacy.has(symbol))).toEqual(['NYSE:GIS', 'NYSE:WMS'])
     expect(signals.summary.signals).toBe(expected.length)
   })
 
@@ -102,17 +102,16 @@ describe('production signals match delivery and the independent rule', () => {
         hidden += 1
       }
     }
-    expect(comparable).toBe(71)
-    expect(hidden).toBe(1119 - 71)
+    expect(comparable).toBe(619)
+    expect(hidden).toBe(1119 - 619)
   })
 
   it('pins the named samples from the remediation handoff', () => {
-    expect(signals.rows.find((row) => row.symbol === 'NASDAQ:CMCSA')).toBeUndefined()
-    expect(summary['NASDAQ:CMCSA']).toMatchObject({ comparisonEligible: false, marginOfSafety: null, comparisonStatus: 'unit_unverified' })
+    expect(signals.rows.find((row) => row.symbol === 'NASDAQ:CMCSA')).toBeDefined()
+    expect(summary['NASDAQ:CMCSA']).toMatchObject({ comparisonEligible: true, marginOfSafety: v4['NASDAQ:CMCSA'].marginOfSafety })
     expect(summary['HKSE:01109']).toMatchObject({ comparisonEligible: false, marginOfSafety: null })
     expect(summary['HKSE:01211']).toMatchObject({ comparisonEligible: false, marginOfSafety: null })
-    expect(summary['NASDAQ:MSFT'].comparisonEligible).toBe(false)
-    expect(summary['NASDAQ:MSFT'].marginOfSafety).toBeNull()
+    expect(summary['NASDAQ:MSFT']).toMatchObject({ comparisonEligible: true, marginOfSafety: v4['NASDAQ:MSFT'].marginOfSafety })
     expect(summary['HKSE:00001'].comparisonEligible).toBe(true)
     expect(summary['HKSE:00001'].marginOfSafety).toBe(v4['HKSE:00001'].marginOfSafety)
     expect(PRODUCTION_SIGNAL_RULE.thresholds.v4Margin).toBe(0.1)

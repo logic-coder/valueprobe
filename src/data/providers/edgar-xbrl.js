@@ -332,6 +332,18 @@ const SHARE_CONCEPTS = [
   'WeightedAverageNumberOfSharesOutstandingBasic',
 ]
 
+// A 10-K weighted average can be a year old (and pre-buyback/split). The
+// cover page's EntityCommonStockSharesOutstanding is the registrant's latest
+// dated count. It is a better reference for today's quote; snapshot.mjs uses
+// it only when the cover filing is recent (see shareBasisShares).
+function latestCoverShares (facts) {
+  const points = taxonomy(facts).dei?.EntityCommonStockSharesOutstanding?.units?.shares || []
+  const valid = points.filter((point) => Number.isFinite(point.val) && point.val > 0 &&
+    /^\d{4}-\d{2}-\d{2}$/.test(point.end || '') && /^\d{4}-\d{2}-\d{2}$/.test(point.filed || '') && point.filed >= point.end)
+  const latest = [...valid].sort((a, b) => String(b.end).localeCompare(String(a.end)) || String(b.filed).localeCompare(String(a.filed)))[0]
+  return latest ? { shares: latest.val, asOf: latest.end, filed: latest.filed } : null
+}
+
 const median = (values) => {
   if (!values.length) return null
   const sorted = [...values].sort((a, b) => a - b)
@@ -888,8 +900,12 @@ function assemble (facts, units) {
   const last = rows.find((row) => Number(row.date.slice(0, 4)) === latestEpsYear) || rows.at(-1)
   const lastAnnualEps = keptEps.at(-1)
   const trailingEps = trailingReportedEps(epsFacts, lastAnnualEps)
+  const cover = latestCoverShares(facts)
   return {
     filingShares: shareFor(latestEpsYear) || null,
+    outstandingShares: cover?.shares ?? null,
+    outstandingSharesAsOf: cover?.asOf ?? null,
+    outstandingSharesFiled: cover?.filed ?? null,
     financials: {
       annual: rows,
       ttm: last ? [{
@@ -949,7 +965,8 @@ export function fundamentalsFromFacts (symbol, facts, units) {
     _filedThrough: built.financials.annual.at(-1)?.date?.slice(0, 4) || null,
   }
   if (fields.ttm_eps == null && fields.tangible_book == null) throw new Error('EDGAR: no fundamentals for ' + code)
-  return { fields, financials: built.financials, filingShares: built.filingShares }
+  return { fields, financials: built.financials, filingShares: built.filingShares,
+    outstandingShares: built.outstandingShares, outstandingSharesAsOf: built.outstandingSharesAsOf, outstandingSharesFiled: built.outstandingSharesFiled }
 }
 
 export async function fetchFinancialsFromEdgar (symbol) {

@@ -28,3 +28,5 @@
 - Added guarded Tencent kline qt[45] marketCap parse + 1 test (1058 unit tests pass). Audit: 1018 US listings fetched; 1016 pass same-date/price/share consistency; 2 date mismatches excluded.
 - Staged full refresh (tmp-v44-basis-us): valued 901→864, refused 218→255, V4.4 signals 26→84, unit_unverified 773→22; status blocked because refused +37 > allowed 23. 82 share-basis review errors explain the downgrade. No install.
 - Re-downloaded 10 settlement archives, all hashes match; 2013-06-03 archive now hash-verified; 10 other flag rows are confirmed wrong, 12 have official same-day replacement quotes; WTW 2016Q1 is a wrongly priced V4.3 signal.
+
+- 2026-12-21 follow-up rounds: used latest SEC dei cover share counts (with annual fallback for multi-class cover) and quote-source preference; stage2/4 passed gate and installed batch 6778f4bb (887 valued, 232 refused, 85 signals, partial62). 41 of first-round 82 share-basis reviews resolved, 41 remain fail-closed; 9 valued unit_unverified. Tests updated to new snapshot; 1061 pass. See docs/V4_V44_BASIS_EVIDENCE_ROUND2_2026-12-21.md.

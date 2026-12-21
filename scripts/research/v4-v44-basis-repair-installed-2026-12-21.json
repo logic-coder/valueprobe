@@ -1,0 +1,142 @@
+{
+  "schemaVersion": 1,
+  "role": "v4.4-basis-repair-installed-result",
+  "observedAt": "2026-12-21",
+  "status": "installed-after-gate-pass",
+  "branch": "research/v44-basis-validation",
+  "before": {
+    "valued": 901,
+    "refused": 218,
+    "signals": 26,
+    "v3Positive": 224,
+    "unitUnverified": 773,
+    "shareBasisUnverified": 983,
+    "splitUnverified": 22,
+    "refusedUnitUnreconciled": 10,
+    "partial": 22,
+    "batch": "4fcb68a02f507d4d85ccc7a530b9da1649c0c62f587012cfd0817cf211eff6a5"
+  },
+  "after": {
+    "valued": 887,
+    "refused": 232,
+    "signals": 85,
+    "v3Positive": 220,
+    "unitUnverified": 9,
+    "shareBasisUnverified": 57,
+    "splitUnverified": 62,
+    "refusedUnitUnreconciled": 44,
+    "partial": 62,
+    "batch": "6778f4bb507b536d2420bb74db0b0883639f4430573537033bcb267fb1ffe8cc"
+  },
+  "gate": {
+    "blocked": [],
+    "status": "partial",
+    "allowedRefusalIncrease": 23,
+    "actualRefusalIncrease": 14
+  },
+  "shareBasisReview": {
+    "round1ErrorCount": 82,
+    "resolvedByNewEvidence": 41,
+    "remainingErrorCount": 41,
+    "remainingBySource": {
+      "latest-annual-weighted-average": 27,
+      "latest-dei-cover": 14
+    },
+    "note": "The 41 remaining are still fail-closed and excluded from comparable margin; not all are known bad. Some are likely real split/ADR/cross-class issues."
+  },
+  "signalSet": {
+    "added": 59,
+    "removed": 0,
+    "addedSymbols": [
+      "NASDAQ:ADBE",
+      "NASDAQ:CHTR",
+      "NASDAQ:CMCSA",
+      "NASDAQ:EXPE",
+      "NASDAQ:FISV",
+      "NASDAQ:GLPI",
+      "NASDAQ:IESC",
+      "NASDAQ:INTU",
+      "NASDAQ:LULU",
+      "NASDAQ:PYPL",
+      "NASDAQ:SFD",
+      "NASDAQ:TIGO",
+      "NASDAQ:TMUS",
+      "NASDAQ:TTD",
+      "NASDAQ:WTFC",
+      "NASDAQ:ZION",
+      "NYSE:AGCO",
+      "NYSE:ALSN",
+      "NYSE:AMP",
+      "NYSE:APTV",
+      "NYSE:BAH",
+      "NYSE:BLDR",
+      "NYSE:CAG",
+      "NYSE:CF",
+      "NYSE:CMC",
+      "NYSE:CNA",
+      "NYSE:CNM",
+      "NYSE:CRM",
+      "NYSE:DECK",
+      "NYSE:DVA",
+      "NYSE:EVR",
+      "NYSE:G",
+      "NYSE:GAP",
+      "NYSE:GIS",
+      "NYSE:GL",
+      "NYSE:GPN",
+      "NYSE:HRB",
+      "NYSE:INGR",
+      "NYSE:IT",
+      "NYSE:KNSL",
+      "NYSE:L",
+      "NYSE:LDOS",
+      "NYSE:LII",
+      "NYSE:LYB",
+      "NYSE:M",
+      "NYSE:MLI",
+      "NYSE:MTDR",
+      "NYSE:NVR",
+      "NYSE:PHM",
+      "NYSE:RJF",
+      "NYSE:RLI",
+      "NYSE:TAP",
+      "NYSE:THC",
+      "NYSE:THG",
+      "NYSE:TOL",
+      "NYSE:UHS",
+      "NYSE:VICI",
+      "NYSE:WMS",
+      "NYSE:ZTS"
+    ]
+  },
+  "transitions": {
+    "okToRefused": 15,
+    "refusedToOk": 1
+  },
+  "quoteDates": {
+    "2026-12-21": 101,
+    "2026-12-18": 1016,
+    "2026-12-01": 1,
+    "2026-12-02": 1
+  },
+  "finalShareBasisSourceCounts": {
+    "latest-dei-cover": 861,
+    "latest-annual-weighted-average": 142,
+    "none": 116
+  },
+  "changes": [
+    "edgar-xbrl: extract latest dei:EntityCommonStockSharesOutstanding as outstandingShares/AsOf/Filed",
+    "snapshot-transport: shareBasisShares prefers a fresh (<=450d) cover count when it can explain the quote, falls back to annual shares if only annual explains a multi-class cover",
+    "snapshot: use selected share basis and require a primary-quote market cap; if missing use guarded dated Tencent cap"
+  ],
+  "validation": {
+    "verifyData": true,
+    "signalsCheck": true,
+    "lint": true,
+    "unitTests": "108 files / 1061 passed"
+  },
+  "unfinished": [
+    "cross-cohort identity corrections are still archive candidates and not replayed",
+    "no truly untouched pre-registered V4.4 cohort test yet"
+  ]
+}

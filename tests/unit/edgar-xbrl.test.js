@@ -187,6 +187,19 @@ describe('EDGAR per-share facts', () => {
     expect(stock.cashflow_growth_10y).toBeNull()
   })
 
+  it('keeps latest cover shares separate from the annual weighted average', () => {
+    const withCover = facts({ EarningsPerShareDiluted: ['USD/shares', [year(2024, 4), year(2025, 5), year(2026, 6)]], WeightedAverageNumberOfDilutedSharesOutstanding: ['shares', [year(2024, 1000), year(2025, 1000), year(2026, 1000)]] })
+    withCover.dei = { EntityCommonStockSharesOutstanding: { units: { shares: [
+      { val: 1000, end: '2025-01-31', filed: '2025-02-15' },
+      { val: 1200, end: '2026-10-01', filed: '2026-10-20' },
+      { val: 1400, end: '2025-04-30', filed: '2025-05-10' },
+    ] } } }
+    const out = fundamentalsFromFacts('NASDAQ:EX', withCover)
+    expect(out.outstandingShares).toBe(1200)
+    expect(out.outstandingSharesAsOf).toBe('2026-10-01')
+    expect(out.outstandingSharesFiled).toBe('2026-10-20')
+    expect(out.filingShares).toBe(1000)
+  })
   it('reads a split that happened after the latest filing from the quote', () => {
     expect(quoteSplitFactor(157.53, 117e9, 37e6)).toBe(20)
     expect(quoteSplitFactor(350, 5.2e12, 15e9)).toBe(1)

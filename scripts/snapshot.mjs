@@ -15,7 +15,7 @@ import { fromAshareReports, fromHkReports, supplementsFromHkCashflowItems, toHkQ
 import { fundamentalsFromFacts, quoteSplitFactor, scalePerShare } from '../src/data/providers/edgar-xbrl.js'
 import { parseEastMoneyYields } from '../src/lib/riskFree.js'
 import { ARTIFACT_PATH, DATA_DIR, buildArtifacts, snapshotFiles } from './lib/policy-artifact.mjs'
-import { atomicWrite, classifyShareBasis, readOptionalJson, recoverRecord, transport, useQuote } from './lib/snapshot-transport.mjs'
+import { atomicWrite, classifyShareBasis, readOptionalJson, recoverRecord, shareBasisShares, transport, useQuote } from './lib/snapshot-transport.mjs'
 import { applyVerifiedEarnings, isForeignFiler, verifiedQuoteFactor, verifiedReportingUnits } from './lib/verified-earnings.mjs'
 import { parseSymbol } from '../src/config/markets.js'
 import { acquireSnapshotLock, recoverInstall, installSnapshots } from './lib/snapshot-install.mjs'
@@ -177,7 +177,14 @@ async function refresh (existing, baseline) {
         marketCap: NaN, checkedSince: saved.checkedSince, issuer: saved.cik, source: reference.source, localReference: true }
     }
     try {
-      return await eastMoneyQuote(market, code)
+      const primary = await eastMoneyQuote(market, code)
+      // The primary feed can return a dated price without f116. For a US listing,
+      // the dated Tencent sibling row also supplies a validated market cap; use it
+      // rather than losing the only share-basis evidence this quote route gives us.
+      if (US.has(market) && !(primary.marketCap > 0)) {
+        try { const fallback = await tencentQuote(market, code); if (fallback.marketCap > 0) return fallback } catch { /* keep primary */ }
+      }
+      return primary
     } catch (error) {
       // The primary feed rate-limits by closing the connection. A dated close from
       // the second feed is better than an undated price; the record keeps the
@@ -444,6 +451,7 @@ async function refresh (existing, baseline) {
         let fundamentalFetched = false
         let fundamentalError = null
         let shareRatio = null
+        let shareRatioSource = null
         try {
           if (mode === 'quotes') {
             if (prev && quote) record = useQuote(prev, quote)
@@ -468,13 +476,15 @@ async function refresh (existing, baseline) {
             if (US.has(market) && pack) {
               const price = Number(String(seed.price).replace(/[^0-9.-]/g, ''))
               const verified = verifiedQuoteFactor(symbol)
+              const basis = shareBasisShares(pack, day, price, seed.marketCap)
+              shareRatioSource = basis.source
               const factor = verified ?? (seed.marketCap > 0
-                ? quoteSplitFactor(price, seed.marketCap, pack.filingShares) : (Number(prev?.split_to_quote) || 1))
-              shareRatio = (seed.marketCap / price) / pack.filingShares
+                ? quoteSplitFactor(price, seed.marketCap, basis.shares) : (Number(prev?.split_to_quote) || 1))
+              shareRatio = (seed.marketCap / price) / basis.shares
               const checkedOrdinaryShare = /^\d{4}-\d{2}-\d{2}$/.test(seed.checkedSince) && pack.filingShares > 0 &&
                 pack.fields.eps_as_of && pack.fields.eps_as_of >= seed.checkedSince && pack.fields.eps_as_of <= seed.asOf
               if (!verified && !checkedOrdinaryShare && classifyShareBasis(shareRatio, factor) !== 'comparable') {
-                if (Number(seed.marketCap) > 0) throw new Error('share basis needs verification')
+                if (Number(seed.marketCap) > 0) throw new Error('share basis needs verification (' + basis.source + ')')
                 // Foreign filers must have a verified ADS ratio — they cannot
                 // rely on SHARE_BASIS_UNVERIFIED to publish on a 1:1 assumption.
                 if (isForeignFiler(symbol)) note.unit_unreconciled = true
@@ -508,7 +518,7 @@ async function refresh (existing, baseline) {
         if (record) record = recoverRecord(record, quote, { market, fundamentalError, us: US })
         const classified = classifyOutcome({ mode, quote, prev, patch: record, fundamentals, fundamentalError, fundamentalFetched })
         if (record && JSON.stringify(record) !== JSON.stringify(prev)) await atomicWrite(file, JSON.stringify(record, null, 2) + '\n')
-        outcomes.push({ symbol, available: Boolean(record), fundamentals, datedQuote: Boolean(record?.quote_as_of), shareRatio,
+        outcomes.push({ symbol, available: Boolean(record), fundamentals, datedQuote: Boolean(record?.quote_as_of), shareRatio, shareRatioSource,
           quoteError, fundamentalError, ...classified })
         await atomicWrite(resolve(tempRoot, 'outcomes', symbol.replace(':', '-') + '.json'), JSON.stringify(outcomes.at(-1)) + '\n')
     }

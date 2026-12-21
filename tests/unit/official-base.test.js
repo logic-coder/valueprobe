@@ -155,7 +155,7 @@ describe('named companies follow the stacked official rules', () => {
   it('still refuses Visa without inventing EPS, and does not use Meituan’s negative TTM as the base', () => {
     const visa = at('NYSE:V')
     expect(visa.status).toBe('refused')
-    expect(visa.reasons).toEqual(expect.arrayContaining([REASON.NO_EPS, REASON.NO_GROWTH]))
+    expect(visa.reasons).toEqual(expect.arrayContaining([REASON.NO_GROWTH, REASON.UNIT_UNRECONCILED]))
     expect(officialGrowth({ hasPositiveBase: false }).adopted).toBeNull()
     const meituan = at('HKSE:03690')
     const stock = stockOf('HKSE:03690')

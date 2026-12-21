@@ -16,7 +16,7 @@ const valueOf = (raw) => policyValue(toStock(raw), { rates: rateRows, generatedA
 
 describe('quote units are reconciled from metadata, not symbol names', () => {
   it('refuses local-currency ADR figures without an explicit conversion', () => {
-    for (const symbol of ['NASDAQ:TCOM', 'NYSE:AMX', 'NYSE:BCH', 'NYSE:IX', 'NYSE:PKX', 'NYSE:SBS', 'NYSE:WF', 'NASDAQ:GRAB']) {
+    for (const symbol of ['NASDAQ:TCOM', 'NYSE:AMX', 'NYSE:BCH', 'NYSE:IX', 'NYSE:PKX', 'NYSE:SBS', 'NYSE:WF']) {
       const raw = load(symbol)
       expect(quoteUnitReconciliation(raw), symbol).toMatchObject({ ok: false, metadataComplete: true })
       const stock = toStock(raw)
@@ -27,6 +27,12 @@ describe('quote units are reconciled from metadata, not symbol names', () => {
     }
   })
 
+  it('reconciles GRAB after market-cap/share-count evidence proves its 1:1 ordinary basis', () => {
+    const raw = load('NASDAQ:GRAB')
+    expect(raw.unit_unreconciled).toBe(false)
+    expect(quoteUnitReconciliation(raw)).toMatchObject({ ok: true, metadataComplete: true })
+    expect(policyValue(toStock(raw), { rates: rateRows, generatedAt: '2026-11-26' }).reasons).toEqual(expect.arrayContaining(['NO_EPS', 'NO_GROWTH']))
+  })
   it('does not let renaming a symbol bypass the same unit evidence', () => {
     const raw = { ...load('NYSE:SBS'), symbol: 'FAKE' }
     expect(quoteUnitUnreconciled(raw)).toBe(true)
