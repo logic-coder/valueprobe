@@ -1,0 +1,707 @@
+{
+  "schemaVersion": 1,
+  "role": "v4.4-basis-repair-staged-result",
+  "observedAt": "2026-12-21",
+  "status": "staged-blocked-not-installed",
+  "baseHead": "07486c11271db65c2e8c2342a14be8414fb2cb3b",
+  "branch": "research/v44-basis-validation",
+  "stageDirectory": "tmp-v44-basis-us",
+  "command": "npx vite-node scripts/snapshot.mjs --stage=tmp-v44-basis-us --cache=tmp-snapshot-cache-v44 --rates=keep --workers=24",
+  "scope": {
+    "outcomes": 1119,
+    "quoteSources": "Tencent kline qt[45] market cap supplied for 984 of 1018 US listings; 34 came from primary Eastmoney; source guard checks same date, price and share count"
+  },
+  "before": {
+    "valued": 901,
+    "refused": 218,
+    "signals": 26,
+    "unitUnverified": 773,
+    "shareBasisUnverified": 983,
+    "splitUnverified": 22,
+    "refusedUnitUnreconciled": 10,
+    "partial": 22
+  },
+  "staged": {
+    "valued": 864,
+    "refused": 255,
+    "signals": 84,
+    "unitUnverified": 22,
+    "shareBasisUnverified": 107,
+    "splitUnverified": 100,
+    "refusedUnitUnreconciled": 84,
+    "partial": 100
+  },
+  "statusTransitions": {
+    "ok->ok": 863,
+    "refused->refused": 217,
+    "ok->refused": 38,
+    "refused->ok": 1
+  },
+  "signalSet": {
+    "removed": [],
+    "added": [
+      "NASDAQ:ADBE",
+      "NASDAQ:CHTR",
+      "NASDAQ:CMCSA",
+      "NASDAQ:EXPE",
+      "NASDAQ:FISV",
+      "NASDAQ:GLPI",
+      "NASDAQ:IESC",
+      "NASDAQ:INTU",
+      "NASDAQ:LULU",
+      "NASDAQ:PYPL",
+      "NASDAQ:SFD",
+      "NASDAQ:TIGO",
+      "NASDAQ:TMUS",
+      "NASDAQ:TTD",
+      "NASDAQ:WTFC",
+      "NASDAQ:ZION",
+      "NYSE:AGCO",
+      "NYSE:ALSN",
+      "NYSE:AMP",
+      "NYSE:APTV",
+      "NYSE:BAH",
+      "NYSE:BLDR",
+      "NYSE:CAG",
+      "NYSE:CF",
+      "NYSE:CMC",
+      "NYSE:CNA",
+      "NYSE:CNM",
+      "NYSE:CRM",
+      "NYSE:DECK",
+      "NYSE:DVA",
+      "NYSE:EVR",
+      "NYSE:G",
+      "NYSE:GAP",
+      "NYSE:GIS",
+      "NYSE:GL",
+      "NYSE:GPN",
+      "NYSE:HRB",
+      "NYSE:INGR",
+      "NYSE:IT",
+      "NYSE:KNSL",
+      "NYSE:L",
+      "NYSE:LDOS",
+      "NYSE:LII",
+      "NYSE:LYB",
+      "NYSE:M",
+      "NYSE:MTDR",
+      "NYSE:NVR",
+      "NYSE:PHM",
+      "NYSE:RJF",
+      "NYSE:RLI",
+      "NYSE:TAP",
+      "NYSE:THC",
+      "NYSE:THG",
+      "NYSE:TOL",
+      "NYSE:UHS",
+      "NYSE:VICI",
+      "NYSE:WMS",
+      "NYSE:ZTS"
+    ]
+  },
+  "publishGate": {
+    "status": "blocked",
+    "blocked": [
+      "refused count rose by 37 (allowed 23)"
+    ],
+    "note": "assessment blocks only because refused count rose 37 > allowed 23. No production file has been installed."
+  },
+  "shareBasisReview": {
+    "fundamentalError": "share basis needs verification",
+    "count": 82,
+    "previousStatusCounts": {
+      "refused:BASE_QUALITY_INSUFFICIENT": 2,
+      "refused:NON_POSITIVE_EPS,NO_GROWTH": 18,
+      "refused:CASH_UNRECONCILED": 9,
+      "valued:unit_unverified": 34,
+      "refused:NO_EPS,NO_GROWTH": 9,
+      "valued:historical": 4,
+      "refused:UNIT_UNRECONCILED": 5,
+      "refused:NO_EPS": 1
+    },
+    "note": "All 82 become UNIT_UNRECONCILED in the staged v4 artifact. The quote source now contains a market cap, so the previously unknown share-basis mismatch is no longer unknown. Some may be legitimate splits or filing-share unit errors; do not bypass the gate or change V4.4 thresholds.",
+    "candidates": [
+      {
+        "symbol": "NASDAQ:BKNG",
+        "shareRatio": 22.785663152262035,
+        "nearestForwardSplitFactor": 25,
+        "previous": "refused",
+        "previousComparisonStatus": null
+      },
+      {
+        "symbol": "NASDAQ:CHYM",
+        "shareRatio": 1.6243331372130474,
+        "nearestForwardSplitFactor": null,
+        "previous": "refused",
+        "previousComparisonStatus": null
+      },
+      {
+        "symbol": "NASDAQ:COKE",
+        "shareRatio": 7.068524236045958,
+        "nearestForwardSplitFactor": null,
+        "previous": "refused",
+        "previousComparisonStatus": null
+      },
+      {
+        "symbol": "NASDAQ:CRWV",
+        "shareRatio": 1.291572763978389,
+        "nearestForwardSplitFactor": null,
+        "previous": "refused",
+        "previousComparisonStatus": null
+      },
+      {
+        "symbol": "NASDAQ:CYTK",
+        "shareRatio": 1159.865736124462,
+        "nearestForwardSplitFactor": null,
+        "previous": "refused",
+        "previousComparisonStatus": null
+      },
+      {
+        "symbol": "NASDAQ:DBX",
+        "shareRatio": 0.7891873660952016,
+        "nearestForwardSplitFactor": null,
+        "previous": "ok",
+        "previousComparisonStatus": "unit_unverified"
+      },
+      {
+        "symbol": "NASDAQ:FOXA",
+        "shareRatio": 1.293635085186697,
+        "nearestForwardSplitFactor": null,
+        "previous": "refused",
+        "previousComparisonStatus": null
+      },
+      {
+        "symbol": "NASDAQ:FWONA",
+        "shareRatio": 0.7487702851697333,
+        "nearestForwardSplitFactor": null,
+        "previous": "refused",
+        "previousComparisonStatus": null
+      },
+      {
+        "symbol": "NASDAQ:GLXY",
+        "shareRatio": 0.5161066064059072,
+        "nearestForwardSplitFactor": null,
+        "previous": "refused",
+        "previousComparisonStatus": null
+      },
+      {
+        "symbol": "NASDAQ:HBAN",
+        "shareRatio": 1.3392736657027822,
+        "nearestForwardSplitFactor": null,
+        "previous": "ok",
+        "previousComparisonStatus": "unit_unverified"
+      },
+      {
+        "symbol": "NASDAQ:IDCC",
+        "shareRatio": 0.7470337325533828,
+        "nearestForwardSplitFactor": null,
+        "previous": "ok",
+        "previousComparisonStatus": "unit_unverified"
+      },
+      {
+        "symbol": "NASDAQ:KMB",
+        "shareRatio": 1.8417626605246789,
+        "nearestForwardSplitFactor": 2,
+        "previous": "ok",
+        "previousComparisonStatus": "unit_unverified"
+      },
+      {
+        "symbol": "NASDAQ:KOD",
+        "shareRatio": 1.2944182855882609,
+        "nearestForwardSplitFactor": null,
+        "previous": "refused",
+        "previousComparisonStatus": null
+      },
+      {
+        "symbol": "NASDAQ:MIRM",
+        "shareRatio": 1.3004830539199717,
+        "nearestForwardSplitFactor": null,
+        "previous": "refused",
+        "previousComparisonStatus": null
+      },
+      {
+        "symbol": "NASDAQ:MNST",
+        "shareRatio": 10.999729819824072,
+        "nearestForwardSplitFactor": 10,
+        "previous": "ok",
+        "previousComparisonStatus": "historical"
+      },
+      {
+        "symbol": "NASDAQ:MSTR",
+        "shareRatio": 1.5689430611055841,
+        "nearestForwardSplitFactor": null,
+        "previous": "refused",
+        "previousComparisonStatus": null
+      },
+      {
+        "symbol": "NASDAQ:NAVN",
+        "shareRatio": 2.7012774323981543,
+        "nearestForwardSplitFactor": 3,
+        "previous": "refused",
+        "previousComparisonStatus": null
+      },
+      {
+        "symbol": "NASDAQ:NTNX",
+        "shareRatio": 932.9449226230699,
+        "nearestForwardSplitFactor": null,
+        "previous": "refused",
+        "previousComparisonStatus": null
+      },
+      {
+        "symbol": "NASDAQ:NTSK",
+        "shareRatio": 1.9475754178061833,
+        "nearestForwardSplitFactor": 2,
+        "previous": "refused",
+        "previousComparisonStatus": null
+      },
+      {
+        "symbol": "NASDAQ:ORKA",
+        "shareRatio": 5.444070224463125,
+        "nearestForwardSplitFactor": 5,
+        "previous": "refused",
+        "previousComparisonStatus": null
+      },
+      {
+        "symbol": "NASDAQ:PAGP",
+        "shareRatio": 0.30477112182028915,
+        "nearestForwardSplitFactor": null,
+        "previous": "refused",
+        "previousComparisonStatus": null
+      },
+      {
+        "symbol": "NASDAQ:RKLB",
+        "shareRatio": 1.2681681385763257,
+        "nearestForwardSplitFactor": null,
+        "previous": "refused",
+        "previousComparisonStatus": null
+      },
+      {
+        "symbol": "NASDAQ:SITM",
+        "shareRatio": 3.6299592977861534,
+        "nearestForwardSplitFactor": 4,
+        "previous": "refused",
+        "previousComparisonStatus": null
+      },
+      {
+        "symbol": "NASDAQ:SNDK",
+        "shareRatio": 7.343967196846871,
+        "nearestForwardSplitFactor": null,
+        "previous": "ok",
+        "previousComparisonStatus": "unit_unverified"
+      },
+      {
+        "symbol": "NASDAQ:SUPN",
+        "shareRatio": 1.6228445236602946,
+        "nearestForwardSplitFactor": null,
+        "previous": "ok",
+        "previousComparisonStatus": "unit_unverified"
+      },
+      {
+        "symbol": "NASDAQ:SWKS",
+        "shareRatio": 1.5553285837361719,
+        "nearestForwardSplitFactor": null,
+        "previous": "ok",
+        "previousComparisonStatus": "unit_unverified"
+      },
+      {
+        "symbol": "NASDAQ:SYRE",
+        "shareRatio": 13.769506848236908,
+        "nearestForwardSplitFactor": null,
+        "previous": "refused",
+        "previousComparisonStatus": null
+      },
+      {
+        "symbol": "NASDAQ:TCOM",
+        "shareRatio": 17.547787985443055,
+        "nearestForwardSplitFactor": 20,
+        "previous": "refused",
+        "previousComparisonStatus": null
+      },
+      {
+        "symbol": "NASDAQ:TEM",
+        "shareRatio": 1147.4603185935457,
+        "nearestForwardSplitFactor": null,
+        "previous": "refused",
+        "previousComparisonStatus": null
+      },
+      {
+        "symbol": "NASDAQ:TPG",
+        "shareRatio": 0.46521643009427294,
+        "nearestForwardSplitFactor": null,
+        "previous": "refused",
+        "previousComparisonStatus": null
+      },
+      {
+        "symbol": "NASDAQ:VNOM",
+        "shareRatio": 1.3596674153595907,
+        "nearestForwardSplitFactor": null,
+        "previous": "ok",
+        "previousComparisonStatus": "unit_unverified"
+      },
+      {
+        "symbol": "NASDAQ:WMG",
+        "shareRatio": 492064.08563650755,
+        "nearestForwardSplitFactor": null,
+        "previous": "refused",
+        "previousComparisonStatus": null
+      },
+      {
+        "symbol": "NYSE:AHR",
+        "shareRatio": 1.390883902058013,
+        "nearestForwardSplitFactor": null,
+        "previous": "refused",
+        "previousComparisonStatus": null
+      },
+      {
+        "symbol": "NYSE:AMG",
+        "shareRatio": 0.7481478156650965,
+        "nearestForwardSplitFactor": null,
+        "previous": "ok",
+        "previousComparisonStatus": "unit_unverified"
+      },
+      {
+        "symbol": "NYSE:APH",
+        "shareRatio": 1.9328854740357266,
+        "nearestForwardSplitFactor": 2,
+        "previous": "ok",
+        "previousComparisonStatus": "unit_unverified"
+      },
+      {
+        "symbol": "NYSE:ARES",
+        "shareRatio": 0.7268506568613795,
+        "nearestForwardSplitFactor": null,
+        "previous": "refused",
+        "previousComparisonStatus": null
+      },
+      {
+        "symbol": "NYSE:BBUC",
+        "shareRatio": 2.3358600198081327,
+        "nearestForwardSplitFactor": 2,
+        "previous": "ok",
+        "previousComparisonStatus": "historical"
+      },
+      {
+        "symbol": "NYSE:BCH",
+        "shareRatio": 0.004999999998370626,
+        "nearestForwardSplitFactor": null,
+        "previous": "refused",
+        "previousComparisonStatus": null
+      },
+      {
+        "symbol": "NYSE:BMNR",
+        "shareRatio": 1.298902466326239,
+        "nearestForwardSplitFactor": null,
+        "previous": "refused",
+        "previousComparisonStatus": null
+      },
+      {
+        "symbol": "NYSE:CDE",
+        "shareRatio": 1.6625345993816025,
+        "nearestForwardSplitFactor": 2,
+        "previous": "ok",
+        "previousComparisonStatus": "unit_unverified"
+      },
+      {
+        "symbol": "NYSE:COMP",
+        "shareRatio": 1.3641912454151839,
+        "nearestForwardSplitFactor": null,
+        "previous": "refused",
+        "previousComparisonStatus": null
+      },
+      {
+        "symbol": "NYSE:CRCL",
+        "shareRatio": 1.6166018277496694,
+        "nearestForwardSplitFactor": null,
+        "previous": "refused",
+        "previousComparisonStatus": null
+      },
+      {
+        "symbol": "NYSE:CTRE",
+        "shareRatio": 1.2624659306289536,
+        "nearestForwardSplitFactor": null,
+        "previous": "ok",
+        "previousComparisonStatus": "unit_unverified"
+      },
+      {
+        "symbol": "NYSE:CVNA",
+        "shareRatio": 3.222415789047297,
+        "nearestForwardSplitFactor": 3,
+        "previous": "refused",
+        "previousComparisonStatus": null
+      },
+      {
+        "symbol": "NYSE:DD",
+        "shareRatio": 0.3161553934216566,
+        "nearestForwardSplitFactor": null,
+        "previous": "ok",
+        "previousComparisonStatus": "unit_unverified"
+      },
+      {
+        "symbol": "NYSE:DVN",
+        "shareRatio": 1.800496551543131,
+        "nearestForwardSplitFactor": 2,
+        "previous": "ok",
+        "previousComparisonStatus": "unit_unverified"
+      },
+      {
+        "symbol": "NYSE:EGO",
+        "shareRatio": 1.2709132333997952,
+        "nearestForwardSplitFactor": null,
+        "previous": "ok",
+        "previousComparisonStatus": "unit_unverified"
+      },
+      {
+        "symbol": "NYSE:EQX",
+        "shareRatio": 1.8968415525454734,
+        "nearestForwardSplitFactor": 2,
+        "previous": "ok",
+        "previousComparisonStatus": "unit_unverified"
+      },
+      {
+        "symbol": "NYSE:ETSY",
+        "shareRatio": 0.694570191394863,
+        "nearestForwardSplitFactor": null,
+        "previous": "refused",
+        "previousComparisonStatus": null
+      },
+      {
+        "symbol": "NYSE:FIG",
+        "shareRatio": 1.5892120168286634,
+        "nearestForwardSplitFactor": null,
+        "previous": "refused",
+        "previousComparisonStatus": null
+      },
+      {
+        "symbol": "NYSE:FITB",
+        "shareRatio": 1.3437054539833901,
+        "nearestForwardSplitFactor": null,
+        "previous": "ok",
+        "previousComparisonStatus": "unit_unverified"
+      },
+      {
+        "symbol": "NYSE:FLR",
+        "shareRatio": 0.7816113391409858,
+        "nearestForwardSplitFactor": null,
+        "previous": "ok",
+        "previousComparisonStatus": "unit_unverified"
+      },
+      {
+        "symbol": "NYSE:HGTY",
+        "shareRatio": 1.6048688654748489,
+        "nearestForwardSplitFactor": null,
+        "previous": "refused",
+        "previousComparisonStatus": null
+      },
+      {
+        "symbol": "NYSE:HNGE",
+        "shareRatio": 1.4891126305609375,
+        "nearestForwardSplitFactor": null,
+        "previous": "refused",
+        "previousComparisonStatus": null
+      },
+      {
+        "symbol": "NYSE:HZN",
+        "shareRatio": 1.8678252617528053,
+        "nearestForwardSplitFactor": 2,
+        "previous": "ok",
+        "previousComparisonStatus": "unit_unverified"
+      },
+      {
+        "symbol": "NYSE:IONQ",
+        "shareRatio": 1.651114926347632,
+        "nearestForwardSplitFactor": 2,
+        "previous": "refused",
+        "previousComparisonStatus": null
+      },
+      {
+        "symbol": "NYSE:KIM",
+        "shareRatio": 1.5769381456456966,
+        "nearestForwardSplitFactor": null,
+        "previous": "ok",
+        "previousComparisonStatus": "historical"
+      },
+      {
+        "symbol": "NYSE:KNTK",
+        "shareRatio": 1.3320624759426323,
+        "nearestForwardSplitFactor": null,
+        "previous": "ok",
+        "previousComparisonStatus": "unit_unverified"
+      },
+      {
+        "symbol": "NYSE:LB",
+        "shareRatio": 0.3874436785896834,
+        "nearestForwardSplitFactor": null,
+        "previous": "refused",
+        "previousComparisonStatus": null
+      },
+      {
+        "symbol": "NYSE:LOAR",
+        "shareRatio": 977.0314062216837,
+        "nearestForwardSplitFactor": null,
+        "previous": "ok",
+        "previousComparisonStatus": "unit_unverified"
+      },
+      {
+        "symbol": "NYSE:MGY",
+        "shareRatio": 1.4349194053875989,
+        "nearestForwardSplitFactor": null,
+        "previous": "refused",
+        "previousComparisonStatus": null
+      },
+      {
+        "symbol": "NYSE:MLI",
+        "shareRatio": 1.955067475794564,
+        "nearestForwardSplitFactor": 2,
+        "previous": "ok",
+        "previousComparisonStatus": "unit_unverified"
+      },
+      {
+        "symbol": "NYSE:OMC",
+        "shareRatio": 1.3316128249926855,
+        "nearestForwardSplitFactor": null,
+        "previous": "ok",
+        "previousComparisonStatus": "unit_unverified"
+      },
+      {
+        "symbol": "NYSE:PB",
+        "shareRatio": 1.2611998412421308,
+        "nearestForwardSplitFactor": null,
+        "previous": "ok",
+        "previousComparisonStatus": "unit_unverified"
+      },
+      {
+        "symbol": "NYSE:PKX",
+        "shareRatio": 3.9922512879885073,
+        "nearestForwardSplitFactor": 4,
+        "previous": "refused",
+        "previousComparisonStatus": null
+      },
+      {
+        "symbol": "NYSE:PNFP",
+        "shareRatio": 1.9452207641826351,
+        "nearestForwardSplitFactor": 2,
+        "previous": "ok",
+        "previousComparisonStatus": "unit_unverified"
+      },
+      {
+        "symbol": "NYSE:QSR",
+        "shareRatio": 0.7622554423702246,
+        "nearestForwardSplitFactor": null,
+        "previous": "ok",
+        "previousComparisonStatus": "unit_unverified"
+      },
+      {
+        "symbol": "NYSE:QXO",
+        "shareRatio": 1.6965067833685088,
+        "nearestForwardSplitFactor": 2,
+        "previous": "refused",
+        "previousComparisonStatus": null
+      },
+      {
+        "symbol": "NYSE:RKT",
+        "shareRatio": 2.14608028423105,
+        "nearestForwardSplitFactor": 2,
+        "previous": "ok",
+        "previousComparisonStatus": "unit_unverified"
+      },
+      {
+        "symbol": "NYSE:RYN",
+        "shareRatio": 1.8593149321567766,
+        "nearestForwardSplitFactor": 2,
+        "previous": "ok",
+        "previousComparisonStatus": "unit_unverified"
+      },
+      {
+        "symbol": "NYSE:SBS",
+        "shareRatio": 5.036231638837594,
+        "nearestForwardSplitFactor": 5,
+        "previous": "refused",
+        "previousComparisonStatus": null
+      },
+      {
+        "symbol": "NYSE:SF",
+        "shareRatio": 1.4419433796579593,
+        "nearestForwardSplitFactor": null,
+        "previous": "ok",
+        "previousComparisonStatus": "unit_unverified"
+      },
+      {
+        "symbol": "NYSE:SKYD",
+        "shareRatio": 7.596720474713225,
+        "nearestForwardSplitFactor": null,
+        "previous": "refused",
+        "previousComparisonStatus": null
+      },
+      {
+        "symbol": "NYSE:SM",
+        "shareRatio": 2.0436460187671606,
+        "nearestForwardSplitFactor": 2,
+        "previous": "ok",
+        "previousComparisonStatus": "unit_unverified"
+      },
+      {
+        "symbol": "NYSE:STAG",
+        "shareRatio": 2.8323965690231865,
+        "nearestForwardSplitFactor": 3,
+        "previous": "refused",
+        "previousComparisonStatus": null
+      },
+      {
+        "symbol": "NYSE:TEX",
+        "shareRatio": 1.6953242835595776,
+        "nearestForwardSplitFactor": 2,
+        "previous": "ok",
+        "previousComparisonStatus": "unit_unverified"
+      },
+      {
+        "symbol": "NYSE:TKO",
+        "shareRatio": 0.373381933775042,
+        "nearestForwardSplitFactor": null,
+        "previous": "ok",
+        "previousComparisonStatus": "unit_unverified"
+      },
+      {
+        "symbol": "NYSE:V",
+        "shareRatio": 3.9726727049838546,
+        "nearestForwardSplitFactor": 4,
+        "previous": "refused",
+        "previousComparisonStatus": null
+      },
+      {
+        "symbol": "NYSE:VMRK",
+        "shareRatio": 1.9845714881431515,
+        "nearestForwardSplitFactor": 2,
+        "previous": "ok",
+        "previousComparisonStatus": "unit_unverified"
+      },
+      {
+        "symbol": "NYSE:WAT",
+        "shareRatio": 1.6461600824777614,
+        "nearestForwardSplitFactor": 2,
+        "previous": "ok",
+        "previousComparisonStatus": "unit_unverified"
+      },
+      {
+        "symbol": "NYSE:WF",
+        "shareRatio": 0.32962940495194776,
+        "nearestForwardSplitFactor": null,
+        "previous": "refused",
+        "previousComparisonStatus": null
+      },
+      {
+        "symbol": "NYSE:WPC",
+        "shareRatio": 2.1491698145914366,
+        "nearestForwardSplitFactor": 2,
+        "previous": "ok",
+        "previousComparisonStatus": "historical"
+      }
+    ]
+  },
+  "coverageReconciliation": {
+    "okToRefused": 38,
+    "refusedToOk": 1,
+    "netRefusedIncrease": 37,
+    "note": "38 ok -> refused (all among the 82 basis failures) and 1 refused -> ok (NYSE:EQNR) net to the reported +37 refused."
+  }
+}

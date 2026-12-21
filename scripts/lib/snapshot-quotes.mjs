@@ -11,6 +11,26 @@ import { POLICY_V1 } from '../../src/lib/policy.js'
 const TENCENT_SUFFIX = { NASDAQ: 'OQ', NYSE: 'N' }
 const INDICATIVE_MAX_AGE_MS = POLICY_V1.price.marginWarningDays * 86400000
 
+// The fallback's daily candle carries no company size, but its sibling `qt`
+// row has the same total market cap East Money reports as f116, in units of
+// 1e8 USD (qt[45]). The row also exposes price (qt[3]), quote time (qt[30])
+// and shares (qt[62]). Require all three to agree with the chosen candle;
+// this turns a quote-only fallback into evidence for the share-basis gate.
+// Do not use a market cap from another session or from a different security.
+function tencentUSMarketCap (listed, symbol, close, date) {
+  const qt = listed?.qt?.[symbol]
+  if (!Array.isArray(qt)) return NaN
+  const cap = Number(qt[45]) * 1e8
+  const quotePrice = Number(qt[3])
+  const quoteDate = String(qt[30] ?? '').slice(0, 10)
+  const shares = Number(qt[62])
+  if (!Number.isFinite(cap) || !(cap > 0)) return NaN
+  if (quotePrice !== close || quoteDate !== date || !(shares > 0)) return NaN
+  // qt[45] is rounded; allow rounding noise, not a different share count.
+  if (Math.abs(cap / close - shares) > shares * 1e-4) return NaN
+  return cap
+}
+
 /** An indicative feed timestamp outside the fresh quote window must fall back to a dated close. */
 export function indicativeQuoteDate (seconds, zone, now = Date.now()) {
   const time = Number(seconds) * 1000
@@ -45,7 +65,7 @@ export function tencentKlineQuote (body, market, code) {
     price: currency + close,
     currency,
     company: listed.qt?.[symbol]?.[1] || '',
-    marketCap: NaN,
+    marketCap: us ? tencentUSMarketCap(listed, symbol, close, date) : NaN,
     asOf: date,
     source: 'tencent-kline',
   }

@@ -1,5 +1,11 @@
 # V4.3 follow-up long-term plan
 
+## 2026-12-21 successor goal — V4.4 evidence repair (active)
+- Goal `goal-1c0a766a-1ebd-45c7-8ea1-910bef13b6be`: 不动 V4.4 阈值，先修复行情/股本科比证据和跨样本身份，再以真正未触碰的 cohort 做预注册 V4.4 检验。Round 1/256.
+- Branch `research/v44-basis-validation` from `07486c11`. Do not install a blocked snapshot: current public data remains the 2026-12-21 partial batch (26 signals).
+- Round 1 completed: Tencent qt[45] market-cap evidence parser + tests; staged 1119 outcome run blocked only by refused +37 > allowed 23; 1018-row field audit. Recovered all 10 settlement archives (2013-06 archive hash confirmed); cross-cohort identity candidates and archive recheck JSON. See docs/V4_V44_BASIS_EVIDENCE_ROUND1_2026-12-21.md.
+- Next: resolve 82 share-basis review cases (unit normalization, split/ADR evidence) → rerun and pass gate → replay identity corrections → find truly untouched cohort and pre-register V4.4.
+
 **Objective (goal-10b21e57-5392-4d9f-ad11-02d3b7f16d76):** execute follow-up priorities 1 -> 2 -> 3, then 4-6, 7 from the completed V4.3 research goal.
 **Started:** 2026-12-20 (round 1/256). **Last updated:** 2026-12-20 round 2 after 2013 MidCap supplemental re-read.
 **Authoritative HEAD at start:** 140974fa6b464e0cb14628c1979c2fed8f1a0726 (branch fix/v4-review-corrections-r2).

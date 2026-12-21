@@ -22,3 +22,9 @@
 - Round 2 phase6: consolidated evidence audit ok=true; added regression test and doc; complete. Next phase7 structural diagnosis.
 - Round 2 phase7: structural diagnosis and 4 falsifiable hypotheses written/tested; no new threshold. Phase3 still incomplete (supplemental fail, no fresh untouched confirmation).
 - 2026-12-21: fetched origin/main (8 new commits, d5b2f58..34b27ab), merged cleanly at ce58de50, post-merge verify passed after adapting historical V4.3 monitor to baseline archive. New active policy V4.4/26 signals, 901 valued, 773 unit_unverified; identity errata provisional. Local obsolete branch cleanup pending. See docs/V4_REMOTE_MERGE_REVIEW_2026-12-21.md.
+
+## 2026-12-21 V4.4 basis-evidence goal, round 1
+- New branch research/v44-basis-validation from 07486c1; public data untouched.
+- Added guarded Tencent kline qt[45] marketCap parse + 1 test (1058 unit tests pass). Audit: 1018 US listings fetched; 1016 pass same-date/price/share consistency; 2 date mismatches excluded.
+- Staged full refresh (tmp-v44-basis-us): valued 901→864, refused 218→255, V4.4 signals 26→84, unit_unverified 773→22; status blocked because refused +37 > allowed 23. 82 share-basis review errors explain the downgrade. No install.
+- Re-downloaded 10 settlement archives, all hashes match; 2013-06-03 archive now hash-verified; 10 other flag rows are confirmed wrong, 12 have official same-day replacement quotes; WTW 2016Q1 is a wrongly priced V4.3 signal.

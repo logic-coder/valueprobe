@@ -91,8 +91,8 @@ const verified = {
   'NYSE:SE': { ordinarySharesPerAdr: 1 },
 }
 
-// Ordinary shares quoted in the same class as the SEC per-share facts. The
-// quote fallback does not carry market cap, so without this the share-basis
+// Ordinary shares quoted in the same class as the SEC per-share facts. When
+// a quote source still lacks a usable market cap, without this the share-basis
 // gate rejects a valid listing as "unknown" instead of accepting its 1:1 basis.
 // These are not ADRs and none has a share-class multiplier.
 const shareBasisVerified = new Set([

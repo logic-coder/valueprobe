@@ -136,6 +136,23 @@ describe('incremental snapshot refresh', () => {
     expect(() => tencentKlineQuote({ data: { hk00700: { day: [['2026-11-25', '339.8', '0']] } } }, 'HKSE', '00700')).toThrow('empty fallback quote')
     expect(() => tencentKlineQuote({}, 'LSE', 'VOD')).toThrow('market not on the fallback quote feed')
   })
+  it('takes a US market cap only from the same Tencent quote row and exact share basis', () => {
+    const body = (overrides = {}) => {
+      const qt = Array(73).fill('')
+      qt[1] = 'Sample'; qt[3] = '100'; qt[30] = '2026-11-25 16:00:02'; qt[45] = '250'; qt[62] = '250000000'
+      Object.assign(qt, overrides)
+      return { data: { 'usTEST.N': { day: [['2026-11-25', '99.0', '100.000']], qt: { 'usTEST.N': qt } } } }
+    }
+    expect(tencentKlineQuote(body(), 'NYSE', 'TEST')).toMatchObject({ price: '$100', marketCap: 25_000_000_000, source: 'tencent-kline' })
+    // A sibling quote from another session, another price, or another share count is not the candle's evidence.
+    for (const bad of [{ 30: '2026-11-24 16:00:02' }, { 3: '101' }, { 62: '240000000' }, { 45: '' }]) {
+      expect(Number.isNaN(tencentKlineQuote(body(bad), 'NYSE', 'TEST').marketCap)).toBe(true)
+    }
+    // The same field numbers mean something else on non-US listings.
+    const hk = body()
+    hk.data.hk00700 = hk.data['usTEST.N']
+    expect(Number.isNaN(tencentKlineQuote(hk, 'HKSE', '00700').marketCap)).toBe(true)
+  })
 })
 
 it('restores the previous snapshot and removes new entries after a failed or interrupted install', { timeout: 30_000 }, async () => {

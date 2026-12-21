@@ -1,0 +1,582 @@
+{
+  "schemaVersion": 1,
+  "role": "v4.4-settlement-identity-archive-recheck",
+  "observedAt": "2026-12-21",
+  "status": "archives-recovered-cross-cohort-candidates-identified-not-rescored",
+  "archiveRecovery": {
+    "previouslyMissing": "cnsfails201306a.zip",
+    "previousAttempt": "HTTP 403 on 2026-12-20",
+    "currentDownload": "HTTP 200 from SEC frequently-requested-foia-document-fails-deliver-data on 2026-12-21",
+    "hashMatchesPreregistered": true,
+    "checkedOrdinaryRowsFromOfficialArchive": [
+      {
+        "settlementTicker": "CCZ",
+        "correctTicker": "CMCSA",
+        "correctCusip": "20030N101",
+        "archivePriceUSD": 40.15,
+        "wikiPriceUSD": 40.165,
+        "exactPriceEqual": false
+      },
+      {
+        "settlementTicker": "BNY",
+        "correctTicker": "BK",
+        "correctCusip": "064058100",
+        "archivePriceUSD": 30.06,
+        "wikiPriceUSD": 30.06,
+        "exactPriceEqual": true
+      },
+      {
+        "settlementTicker": "PFH",
+        "correctTicker": "PRU",
+        "correctCusip": "744320102",
+        "archivePriceUSD": 68.97,
+        "wikiPriceUSD": 68.97,
+        "exactPriceEqual": true
+      }
+    ],
+    "stillNeedsWikiOrOtherSameDateSource": [
+      {
+        "correctTicker": "SLM",
+        "reason": "no 78442P106 ordinary row on 20130603"
+      },
+      {
+        "correctTicker": "BHI",
+        "reason": "no 057224107 ordinary row on 20130603"
+      }
+    ],
+    "effect": "CMCSA 40.165->40.15 leaves v3/v4 values, thresholds, certification and outcome classification unchanged; corrected V4.3 score still 17/30 vs 30/46, lower95 +0.005997.",
+    "rescoreStatus": "official-price-3-of-5-partial; final archive-based rescore artifact not yet generated"
+  },
+  "archives": [
+    {
+      "file": "cnsfails201306a.zip",
+      "bytes": 1313666,
+      "sha256": "bced5f9c79d0a473d87e6c8962b16f5220b09012b2d466fdfcd7fcf38f0897c8",
+      "matchesPreRegistered": true
+    },
+    {
+      "file": "cnsfails201212a.zip",
+      "bytes": 1259404,
+      "sha256": "377789ad357f337e3c3ed5b3aee93e11c8a57ccb6c2625ab43bb2ecf03fd5203",
+      "matchesPreRegistered": true
+    },
+    {
+      "file": "cnsfails201312a.zip",
+      "bytes": 1299305,
+      "sha256": "de99b43cbba5f921109b773c02fca05e62bf673cb97c9079c956b1df72c2cad5",
+      "matchesPreRegistered": true
+    },
+    {
+      "file": "cnsfails201406a.zip",
+      "bytes": 1447372,
+      "sha256": "282e618db5e74fe91bd63dd4001624c66b18b6ebeba5a911f7908e1917b0ddce",
+      "matchesPreRegistered": true
+    },
+    {
+      "file": "cnsfails201512a.zip",
+      "bytes": 1337989,
+      "sha256": "4c58421283d15121b5994e6477e5aa62568332ae26aa7b635b85025894be9ab9",
+      "matchesPreRegistered": true
+    },
+    {
+      "file": "cnsfails201506a.zip",
+      "bytes": 1495636,
+      "sha256": "b8a5a83992ee72572a354723d6cffc8ff8a1c1ea136a8393dc4151b1b883763f",
+      "matchesPreRegistered": true
+    },
+    {
+      "file": "cnsfails201606a.zip",
+      "bytes": 1051070,
+      "sha256": "675b13ba4a08d297d43c45aee8c2e40ed95f599c6ff9ee705a58c1dc4bfe6e2a",
+      "matchesPreRegistered": true
+    },
+    {
+      "file": "cnsfails201401b.zip",
+      "bytes": 1816530,
+      "sha256": "a958d380f842c2ee584a8f9e98b40ee7d73b865916f946cbd88a9cdafafc70dd",
+      "matchesPreRegistered": true
+    },
+    {
+      "file": "cnsfails201601b.zip",
+      "bytes": 1332951,
+      "sha256": "7534397a873b18352c7bfa6a27547172e649b3481f36f8ddc864d3a045404890",
+      "matchesPreRegistered": true
+    },
+    {
+      "file": "cnsfails201701b.zip",
+      "bytes": 1116586,
+      "sha256": "d440037906227ea9d77434c8862f3fdf2d8ac88a120df0d59a875b24760ac936",
+      "matchesPreRegistered": true
+    }
+  ],
+  "crossCohort": {
+    "otherFlaggedRows": 34,
+    "clearlyWrongSecurityCandidates": 17,
+    "benignNameAliasCandidates": [
+      {
+        "cohort": "spy-500-2014",
+        "ticker": "FIS",
+        "securityName": "Fidelity National Information Services, Inc.",
+        "description": "FIDELITY NATIONAL INFORMATION ",
+        "reason": "same issuer name after punctuation/abbreviation/former-name normalization; formal alias approval and replay pending"
+      },
+      {
+        "cohort": "spy-500-2015",
+        "ticker": "FIS",
+        "securityName": "Fidelity National Information Services, Inc.",
+        "description": "FIDELITY NATIONAL INFORMATION ",
+        "reason": "same issuer name after punctuation/abbreviation/former-name normalization; formal alias approval and replay pending"
+      },
+      {
+        "cohort": "spy-500-2016q1",
+        "ticker": "HSIC",
+        "securityName": "Henry Schein, Inc.(a)",
+        "description": "SCHEIN (HENRY) INC",
+        "reason": "same issuer name after punctuation/abbreviation/former-name normalization; formal alias approval and replay pending"
+      },
+      {
+        "cohort": "midcap-400-2014",
+        "ticker": "BEAV",
+        "securityName": "BE Aerospace, Inc.",
+        "description": "B/E AEROSPACE INC COM STK",
+        "reason": "same issuer name after punctuation/abbreviation/former-name normalization; formal alias approval and replay pending"
+      },
+      {
+        "cohort": "midcap-400-2014",
+        "ticker": "BCO",
+        "securityName": "Brink's Co.",
+        "description": "BRINKS CO (THE)",
+        "reason": "same issuer name after punctuation/abbreviation/former-name normalization; formal alias approval and replay pending"
+      },
+      {
+        "cohort": "midcap-400-2014",
+        "ticker": "ENDP",
+        "securityName": "Endo Pharmaceuticals Holdings, Inc.",
+        "description": "ENDO HEALTH SOLUTIONS INC COM ",
+        "reason": "same issuer name after punctuation/abbreviation/former-name normalization; formal alias approval and replay pending"
+      },
+      {
+        "cohort": "midcap-400-2014",
+        "ticker": "FNF",
+        "securityName": "Fidelity National Financial, Inc., Class A",
+        "description": "FIDELITY NATIONAL TITLE GROUP,",
+        "reason": "same issuer name after punctuation/abbreviation/former-name normalization; formal alias approval and replay pending"
+      },
+      {
+        "cohort": "midcap-400-2014",
+        "ticker": "HSIC",
+        "securityName": "Henry Schein, Inc.",
+        "description": "SCHEIN (HENRY) INC",
+        "reason": "same issuer name after punctuation/abbreviation/former-name normalization; formal alias approval and replay pending"
+      },
+      {
+        "cohort": "midcap-400-2014",
+        "ticker": "IDCC",
+        "securityName": "InterDigital, Inc./Pa",
+        "description": "INTERDIGITAL",
+        "reason": "same issuer name after punctuation/abbreviation/former-name normalization; formal alias approval and replay pending"
+      },
+      {
+        "cohort": "midcap-400-2014",
+        "ticker": "WEN",
+        "securityName": "Wendy's Co.",
+        "description": "WENDYS CO CL A COM STK (DE)",
+        "reason": "same issuer name after punctuation/abbreviation/former-name normalization; formal alias approval and replay pending"
+      },
+      {
+        "cohort": "midcap-400-2015",
+        "ticker": "DDD",
+        "securityName": "3D Systems Corp.",
+        "description": "3 D SYSTEMS CORP NEW",
+        "reason": "same issuer name after punctuation/abbreviation/former-name normalization; formal alias approval and replay pending"
+      },
+      {
+        "cohort": "midcap-400-2015",
+        "ticker": "UE",
+        "securityName": "Urban Edge Properties",
+        "description": "URBAN EDGE PPTYS COM SHS (MD) ",
+        "reason": "same issuer name after punctuation/abbreviation/former-name normalization; formal alias approval and replay pending"
+      },
+      {
+        "cohort": "midcap-400-2016",
+        "ticker": "DDD",
+        "securityName": "3D Systems Corp.",
+        "description": "3 D SYSTEMS CORP NEW",
+        "reason": "same issuer name after punctuation/abbreviation/former-name normalization; formal alias approval and replay pending"
+      },
+      {
+        "cohort": "midcap-400-2016",
+        "ticker": "CXW",
+        "securityName": "Corrections Corp. of America",
+        "description": "CORECIVIC INC COM STK (MD)",
+        "reason": "same issuer name after punctuation/abbreviation/former-name normalization; formal alias approval and replay pending"
+      },
+      {
+        "cohort": "midcap-400-2016",
+        "ticker": "EPR",
+        "securityName": "EPR Properties",
+        "description": "EPR PPTYS COM SH BEN INT (MD) ",
+        "reason": "same issuer name after punctuation/abbreviation/former-name normalization; formal alias approval and replay pending"
+      },
+      {
+        "cohort": "midcap-400-2016",
+        "ticker": "TRMB",
+        "securityName": "Trimble Navigation Ltd.",
+        "description": "TRIMBLE INC COM (DEL)",
+        "reason": "same issuer name after punctuation/abbreviation/former-name normalization; formal alias approval and replay pending"
+      },
+      {
+        "cohort": "midcap-400-2016",
+        "ticker": "UE",
+        "securityName": "Urban Edge Properties",
+        "description": "URBAN EDGE PPTYS COM SHS (MD) ",
+        "reason": "same issuer name after punctuation/abbreviation/former-name normalization; formal alias approval and replay pending"
+      }
+    ],
+    "wrongSecurityWithOfficialReplacementQuote": 12,
+    "wrongSecurityStillNeedingExternalSameDatePrice": 0,
+    "signalsAffectedByWrongTickers": [
+      {
+        "cohort": "spy-500-2012q3",
+        "settlementTicker": "PFH",
+        "wasV43Candidate": true,
+        "outcome": "insufficient-evidence",
+        "note": "v4.signal=false in entry replay may only mirror point-estimate signal; V4.3 anchored candidate is the relevant definition"
+      },
+      {
+        "cohort": "spy-500-2013",
+        "settlementTicker": "PFH",
+        "wasV43Candidate": true,
+        "outcome": "insufficient-evidence",
+        "note": "v4.signal=false in entry replay may only mirror point-estimate signal; V4.3 anchored candidate is the relevant definition"
+      },
+      {
+        "cohort": "spy-500-2014",
+        "settlementTicker": "PFH",
+        "wasV43Candidate": true,
+        "outcome": "insufficient-evidence",
+        "note": "v4.signal=false in entry replay may only mirror point-estimate signal; V4.3 anchored candidate is the relevant definition"
+      },
+      {
+        "cohort": "spy-500-2016q1",
+        "settlementTicker": "PRH",
+        "wasV43Candidate": true,
+        "outcome": "insufficient-evidence",
+        "note": "v4.signal=false in entry replay may only mirror point-estimate signal; V4.3 anchored candidate is the relevant definition"
+      },
+      {
+        "cohort": "spy-500-2016q1",
+        "settlementTicker": "WTW",
+        "wasV43Candidate": true,
+        "outcome": "insufficient-evidence",
+        "note": "v4.signal=false in entry replay may only mirror point-estimate signal; V4.3 anchored candidate is the relevant definition"
+      }
+    ],
+    "replacementQuoteCandidates": [
+      {
+        "cohort": "spy-500-2012q3",
+        "settlementTicker": "BKR",
+        "settlementCusip": "057149106",
+        "settlementDescription": "BAKER MICHAEL CORP",
+        "settlementPriceUSD": 19.45,
+        "correctTicker": "BHI",
+        "correctCusip": "057224107",
+        "correctDescription": "BAKER HUGHES INC;COM USD1",
+        "correctPriceUSD": 43.15
+      },
+      {
+        "cohort": "spy-500-2012q3",
+        "settlementTicker": "AVGO",
+        "settlementCusip": "Y0486S104",
+        "settlementDescription": "AVAGO TECH LTD ORD SHS (SG)",
+        "settlementPriceUSD": 35.1,
+        "correctTicker": "BRCM",
+        "correctCusip": "111320107",
+        "correctDescription": "BROADCOM CORP CL-A",
+        "correctPriceUSD": 32.38
+      },
+      {
+        "cohort": "spy-500-2012q3",
+        "settlementTicker": "PFH",
+        "settlementCusip": "126797208",
+        "settlementDescription": "CORP ASSET CABCO 7.62% 3/01/97",
+        "settlementPriceUSD": 20.25,
+        "correctTicker": "PRU",
+        "correctCusip": "744320102",
+        "correctDescription": "PRUDENTIAL FINANCIAL INC.",
+        "correctPriceUSD": 52.12
+      },
+      {
+        "cohort": "spy-500-2012q3",
+        "settlementTicker": "BNY",
+        "settlementCusip": "09248L106",
+        "settlementDescription": "BLACKROCK NEW YORK MUNICIPAL I",
+        "settlementPriceUSD": 17.09,
+        "correctTicker": "BK",
+        "correctCusip": "064058100",
+        "correctDescription": "BANK OF NEW YORK MELLON CORP",
+        "correctPriceUSD": 23.94
+      },
+      {
+        "cohort": "spy-500-2013",
+        "settlementTicker": "PFH",
+        "settlementCusip": "126797208",
+        "settlementDescription": "CORP ASSET CABCO 7.62% 3/01/97",
+        "settlementPriceUSD": 18.43,
+        "correctTicker": "PRU",
+        "correctCusip": "744320102",
+        "correctDescription": "PRUDENTIAL FINANCIAL INC.",
+        "correctPriceUSD": 89.46
+      },
+      {
+        "cohort": "spy-500-2014",
+        "settlementTicker": "AVGO",
+        "settlementCusip": "Y0486S104",
+        "settlementDescription": "AVAGO TECH LTD ORD SHS (SG)",
+        "settlementPriceUSD": 71.64,
+        "correctTicker": "BRCM",
+        "correctCusip": "111320107",
+        "correctDescription": "BROADCOM CORP CL-A",
+        "correctPriceUSD": 34.84
+      },
+      {
+        "cohort": "spy-500-2014",
+        "settlementTicker": "PFH",
+        "settlementCusip": "126797208",
+        "settlementDescription": "CORP ASSET CABCO 7.62% 3/01/97",
+        "settlementPriceUSD": 19.26,
+        "correctTicker": "PRU",
+        "correctCusip": "744320102",
+        "correctDescription": "PRUDENTIAL FINANCIAL INC.",
+        "correctPriceUSD": 84.02
+      },
+      {
+        "cohort": "spy-500-2015",
+        "settlementTicker": "PRH",
+        "settlementCusip": "744320706",
+        "settlementDescription": "PRUDENTIAL FINL INC 5.70% JR S",
+        "settlementPriceUSD": 26.12,
+        "correctTicker": "PRU",
+        "correctCusip": "744320102",
+        "correctDescription": "PRUDENTIAL FINANCIAL INC.",
+        "correctPriceUSD": 87.49
+      },
+      {
+        "cohort": "spy-500-2015",
+        "settlementTicker": "JSM",
+        "settlementCusip": "78442P304",
+        "settlementDescription": "SLM CORP SR NT 12/15/2043",
+        "settlementPriceUSD": 18.57,
+        "correctTicker": "NAVI",
+        "correctCusip": "63938C108",
+        "correctDescription": "NAVIENT CORPORATION",
+        "correctPriceUSD": 12.25
+      },
+      {
+        "cohort": "spy-500-2015q1",
+        "settlementTicker": "AVGO",
+        "settlementCusip": "Y0486S104",
+        "settlementDescription": "AVAGO TECH LTD ORD SHS (SG)",
+        "settlementPriceUSD": 141.2,
+        "correctTicker": "BRCM",
+        "correctCusip": "111320107",
+        "correctDescription": "BROADCOM CORP CL-A",
+        "correctPriceUSD": 54.22
+      },
+      {
+        "cohort": "spy-500-2015q1",
+        "settlementTicker": "PRH",
+        "settlementCusip": "744320706",
+        "settlementDescription": "PRUDENTIAL FINL INC 5.70% JR S",
+        "settlementPriceUSD": 25.15,
+        "correctTicker": "PRU",
+        "correctCusip": "744320102",
+        "correctDescription": "PRUDENTIAL FINANCIAL INC.",
+        "correctPriceUSD": 86.6
+      },
+      {
+        "cohort": "midcap-400-2016",
+        "settlementTicker": "MATX",
+        "settlementCusip": "57686G105",
+        "settlementDescription": "MATSON, INC COM",
+        "settlementPriceUSD": 36.02,
+        "correctTicker": "ALEX",
+        "correctCusip": "014491104",
+        "correctDescription": "ALEXANDER & BALDWIN, INC COM",
+        "correctPriceUSD": 43.74
+      }
+    ],
+    "missingSameDateQuote": [
+      {
+        "cohort": "spy-500-2015",
+        "settlementTicker": "BNY",
+        "correctTicker": "BK",
+        "reason": "same-day archive has no BK fails-to-deliver row",
+        "wikiTicker": "BK",
+        "wikiDate": "2015-12-01",
+        "wikiCloseUSD": 43.91
+      },
+      {
+        "cohort": "spy-500-2015",
+        "settlementTicker": "AVGO",
+        "correctTicker": "BRCM",
+        "reason": "same-day archive has no BRCM fails-to-deliver row; existing AVGO quote belongs to separately held Avago lead",
+        "wikiTicker": "BRCM",
+        "wikiDate": "2015-12-01",
+        "wikiCloseUSD": 55.08
+      },
+      {
+        "cohort": "spy-500-2016q1",
+        "settlementTicker": "PRH",
+        "correctTicker": "PRU",
+        "reason": "same-day archive has no PRU fails-to-deliver row",
+        "wikiTicker": "PRU",
+        "wikiDate": "2016-05-31",
+        "wikiCloseUSD": 79.25
+      },
+      {
+        "cohort": "spy-500-2016q1",
+        "settlementTicker": "WTW",
+        "correctTicker": "WLTW",
+        "reason": "same-day archive has no WLTW fails-to-deliver row",
+        "wikiTicker": "WLTW",
+        "wikiDate": "2016-05-31",
+        "wikiCloseUSD": 128.02
+      },
+      {
+        "cohort": "midcap-400-2015",
+        "settlementTicker": "HOS",
+        "correctTicker": "HLX",
+        "reason": "same-day archive has no HLX fails-to-deliver row",
+        "wikiTicker": "HLX",
+        "wikiDate": "2016-01-25",
+        "wikiCloseUSD": 3.28
+      }
+    ],
+    "notes": [
+      "Wrong-security find derived from archived settlement description, current/historical SEC CIK names and duplicate holdings; it is a correction candidate to be replayed and independently checked, not an applied correction.",
+      "AVGO in 2012Q3/2014/2015Q1/2015 and MATX/HOS/WTW flags were classified needs-review by name matching; their archived descriptions belong to another security.",
+      "FIS, HSIC, IDCC, WEN, DDD, UE, EPR, TRMB, BEAV, BCO, ENDP, FNF and related rows differ only by punctuation/abbreviation/former name and still need a formal alias approval."
+    ],
+    "wrongSecurityWithWikiSameDateReplacementClose": 5,
+    "candidateSignalRows": [
+      {
+        "cohort": "spy-500-2012q3",
+        "settlementTicker": "PFH",
+        "v3Status": "ok",
+        "v3Positive": true,
+        "v43Candidate": true,
+        "outcome": "insufficient-evidence"
+      },
+      {
+        "cohort": "spy-500-2013",
+        "settlementTicker": "PFH",
+        "v3Status": "ok",
+        "v3Positive": true,
+        "v43Candidate": true,
+        "outcome": "insufficient-evidence"
+      },
+      {
+        "cohort": "spy-500-2014",
+        "settlementTicker": "PFH",
+        "v3Status": "ok",
+        "v3Positive": true,
+        "v43Candidate": true,
+        "outcome": "insufficient-evidence"
+      },
+      {
+        "cohort": "spy-500-2016q1",
+        "settlementTicker": "PRH",
+        "v3Status": "ok",
+        "v3Positive": true,
+        "v43Candidate": true,
+        "outcome": "insufficient-evidence"
+      },
+      {
+        "cohort": "spy-500-2016q1",
+        "settlementTicker": "WTW",
+        "v3Status": "ok",
+        "v3Positive": true,
+        "v43Candidate": true,
+        "outcome": "insufficient-evidence"
+      }
+    ],
+    "baselineV3PositiveRows": [
+      {
+        "cohort": "spy-500-2012q3",
+        "settlementTicker": "PFH",
+        "v3Status": "ok",
+        "v3Positive": true,
+        "v43Candidate": true,
+        "outcome": "insufficient-evidence"
+      },
+      {
+        "cohort": "spy-500-2013",
+        "settlementTicker": "PFH",
+        "v3Status": "ok",
+        "v3Positive": true,
+        "v43Candidate": true,
+        "outcome": "insufficient-evidence"
+      },
+      {
+        "cohort": "spy-500-2014",
+        "settlementTicker": "PFH",
+        "v3Status": "ok",
+        "v3Positive": true,
+        "v43Candidate": true,
+        "outcome": "insufficient-evidence"
+      },
+      {
+        "cohort": "spy-500-2015",
+        "settlementTicker": "BNY",
+        "v3Status": "ok",
+        "v3Positive": true,
+        "v43Candidate": false,
+        "outcome": "supported"
+      },
+      {
+        "cohort": "spy-500-2016q1",
+        "settlementTicker": "PRH",
+        "v3Status": "ok",
+        "v3Positive": true,
+        "v43Candidate": true,
+        "outcome": "insufficient-evidence"
+      },
+      {
+        "cohort": "spy-500-2016q1",
+        "settlementTicker": "WTW",
+        "v3Status": "ok",
+        "v3Positive": true,
+        "v43Candidate": true,
+        "outcome": "insufficient-evidence"
+      },
+      {
+        "cohort": "midcap-400-2015",
+        "settlementTicker": "HOS",
+        "v3Status": "ok",
+        "v3Positive": true,
+        "v43Candidate": false,
+        "outcome": "overturned"
+      },
+      {
+        "cohort": "midcap-400-2016",
+        "settlementTicker": "MATX",
+        "v3Status": "ok",
+        "v3Positive": true,
+        "v43Candidate": false,
+        "outcome": "insufficient-evidence"
+      }
+    ],
+    "baselineV3PositiveCount": 8,
+    "candidateSignalDefinition": "V4.3 bothMargin10 anchored candidate: v3 margin>=10%, anchored value (v4 if pointEstimateAllowed else v3) margin>=10%, v3 status ok. entry replay v4.signal alone is not this definition."
+  },
+  "wikiArchive": {
+    "file": "tmp-sec-fsds/quandl-wiki-prices.zip (same canonical cache name; local copy in tmp-v44-identity-archives)",
+    "bytes": 463184323,
+    "md5": "351e06d74790417d90fadbe8ed2b642d",
+    "sha256": "adfd226694c6f3ec2c56b585d973764180a39a3ec516601721e90096dc1de94f",
+    "matched": true,
+    "verifiedAt": "2026-12-21",
+    "note": "Recovered fresh from Kaggle after accidental mixed resume corrupt; final clean file was hash-verified and moved into canonical temp path."
+  }
+}
