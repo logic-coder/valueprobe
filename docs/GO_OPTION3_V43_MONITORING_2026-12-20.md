@@ -1,3 +1,5 @@
+**Post-merge note (2026-12-21):** active production moved to V4.4 and the refreshed snapshot has 26 signals. This V4.3 monitor now reads the frozen 2026-12-20 baseline via `baseline-archive` and is a historical-baseline check; active V4.4 is verified by `signals:check`/`verifySignalPolicy`. See `docs/V4_REMOTE_MERGE_REVIEW_2026-12-21.md`.
+
 # V4.3 active monitoring and escalation policy — 2026-12-20
 
 **Snapshot status: green** on the 2026-12-15 artifact (monitor `asOf` 2026-12-20). This is operational surveillance only; it does not change the frozen candidate or its pre-registered gate.

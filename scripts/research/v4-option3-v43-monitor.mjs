@@ -1,24 +1,27 @@
 import { readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
-import { verifySignalPolicy } from '../signal-policy.mjs'
+import { legacySignalPolicy } from '../signal-policy.mjs'
+import { baselineJson, verifyBaselineArchive } from './baseline-archive.mjs'
 
 export const MONITOR_STATUS_PATH = 'scripts/research/v4-option3-v43-monitor-status-2026-12-20.json'
 export const MONITOR_POLICY_PATH = 'scripts/research/v4-option3-v43-monitor-policy.json'
 const read = (root, p) => JSON.parse(readFileSync(resolve(root, p), 'utf8'))
 
 export function buildMonitorReport (root = process.cwd()) {
-  const s = read(root, 'public/data/signals.json')
-  const v3 = read(root, 'public/data/intrinsic/v3.json')
-  const v4 = read(root, 'public/data/intrinsic/v4.json')
-  const publish = read(root, 'public/data/publish.json')
+  // After the 2026-12-21 refresh, production moved to V4.4. This V4.3 monitor is the frozen historical-baseline check.
+  const s = baselineJson(root, 'public/data/signals.json')
+  const v3 = baselineJson(root, 'public/data/intrinsic/v3.json')
+  const v4 = baselineJson(root, 'public/data/intrinsic/v4.json')
+  const publish = baselineJson(root, 'public/data/publish.json')
   const policy = read(root, MONITOR_POLICY_PATH)
-  const cutover = read(root, 'scripts/research/v4-option3-v43-cutover-record.json')
-  const verify = verifySignalPolicy(root)
+  const cutover = baselineJson(root, 'scripts/research/v4-option3-v43-cutover-record.json')
+  const archiveOk = verifyBaselineArchive(root).ok === true
+  const legacy = legacySignalPolicy(root)
   const v3pos = Object.entries(v3.entries).filter(([, e]) => e.status === 'ok' && e.price > 0 && e.value > e.price).map(([symbol]) => symbol)
   const v3posSet = new Set(v3pos)
   const candidate = s.rows.map((r) => r.symbol)
   const checks = {
-    signalArtifactRebuilds: verify.ok === true,
+    signalArtifactRebuilds: archiveOk && JSON.stringify(legacy) === JSON.stringify(s),
     snapshotCountsMatch: s.summary.universe === policy.baseline.universe && s.summary.valued === policy.baseline.valued && s.summary.v3Positive === policy.baseline.v3Positive && s.summary.signals === policy.baseline.signals && s.summary.pointEstimateAllowedSignals === policy.baseline.pointEstimateAllowedSignals,
     allCandidateRulesHold: s.rows.every((r) => r.v3Margin >= 0.1 && r.anchoredMargin >= 0.1 && r.price > 0 && r.v3Value > r.price),
     candidateSubsetOfV3Positive: candidate.every((symbol) => v3posSet.has(symbol)),
@@ -35,7 +38,8 @@ export function buildMonitorReport (root = process.cwd()) {
   const warningTotal = Object.values(warnings).reduce((a, b) => a + b, 0)
   return {
     schemaVersion: 1,
-    role: 'anchoredCoverageV4.3-monitor-status',
+    role: 'anchoredCoverageV4.3-frozen-baseline-monitor-status',
+    scope: 'frozen-2026-12-15-v4.3-baseline; active production after 2026-12-21 is V4.4 and is audited by verifySignalPolicy',
     at: policy.effectiveAt,
     asOfSnapshot: s.generatedAt,
     status: failed.length ? 'alert' : 'green',

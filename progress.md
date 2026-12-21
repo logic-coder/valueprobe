@@ -21,3 +21,4 @@
 - Round 2 phase5: active monitor green, explicit rollback/review policy written and tested. Next phase6.
 - Round 2 phase6: consolidated evidence audit ok=true; added regression test and doc; complete. Next phase7 structural diagnosis.
 - Round 2 phase7: structural diagnosis and 4 falsifiable hypotheses written/tested; no new threshold. Phase3 still incomplete (supplemental fail, no fresh untouched confirmation).
+- 2026-12-21: fetched origin/main (8 new commits, d5b2f58..34b27ab), merged cleanly at ce58de50, post-merge verify passed after adapting historical V4.3 monitor to baseline archive. New active policy V4.4/26 signals, 901 valued, 773 unit_unverified; identity errata provisional. Local obsolete branch cleanup pending. See docs/V4_REMOTE_MERGE_REVIEW_2026-12-21.md.
