@@ -13,3 +13,10 @@
 - Identity leads/CIK mapping, quote evidence, as-of facts, historical V3/V4.4 entry replay, outcome classification and the actual V4.4 candidate count are not built.
 - No V4.4 pre-registration or score exists for this cohort; do not call it confirmed or aligned.
 - Before outcome look: freeze the roster, quote source, eligibility, primary estimand, gates and handling of missing/linked identities. Then one-shot.
+
+## Update — identity leads and quote evidence built
+
+- `spy-500-2011q3-identity-leads.json`: normalized-name leads matched 239/500 (238 current-SEC unique name, 1 prior-year name); 261 unmatched.
+- `spy-500-2011q3-quote-evidence.json`: settlement-date 2011-11-30 archive matched 233 quote rows, 267 leads unmatched.
+- `auditCohort` classes: 227 verified-common, 2 wrong-security (PFH, BNY), 4 needs-review (BKR, AVGO, CEG, FIS), 6 quote not found, 261 identity unresolved. These flags are inherited from the same matcher limitations seen in later SPY cohorts and must be fixed before using the cohort.
+- Not yet built: as-of facts, full V3/V4.4 entry replay, outcomes, V4.4 candidate count. No outcome has been read; no pre-registration yet.

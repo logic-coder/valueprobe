@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "role": "v4.4-spy-2011q3-untouched-cohort-candidate-screen",
   "observedAt": "2026-12-21",
-  "status": "candidate-roster-verified-not-yet-pre-registered",
+  "status": "candidate-identity-leads-and-quote-evidence-built-not-pre-registered",
   "candidate": {
     "name": "SPY S&P 500 annual-report roster 2011-09-30",
     "accession": "0000950123-11-100622",
@@ -34,5 +34,28 @@
     "containsSettlementDate": "20111130",
     "rowsOnThatDate": 5832,
     "note": "The settlement-day archive exists and covers the day after the candidate decision date. Quote/identity match not built yet."
-  }
+  },
+  "identityLeads": {
+    "file": "scripts/research/v4-evidence/spy-500-2011q3-identity-leads.json",
+    "matched": 239,
+    "unmatched": 261,
+    "methods": {
+      "currentSecUniqueName": 238,
+      "priorYearSameName": 1
+    }
+  },
+  "quoteEvidence": {
+    "file": "scripts/research/v4-evidence/spy-500-2011q3-quote-evidence.json",
+    "matchedQuotes": 233,
+    "unmatchedLeads": 267,
+    "identityAudit": {
+      "verifiedCommon": 227,
+      "wrongSecurity": 2,
+      "needsReview": 4,
+      "quoteNotFound": 6,
+      "identityUnresolved": 261,
+      "note": "auditCohort from v4-security-identity.mjs; flags: PFH, BNY wrong; BKR, AVGO, CEG, FIS needs-review. These are not yet fixed in the build."
+    }
+  },
+  "next": "Now build as-of facts and V3/V4.4 entry replay; resolve 6 flagged quote identities; then outcome preview; pre-register before outcome look."
 }
