@@ -65,3 +65,5 @@
 - Correct-CIK replay: CIKs 1054374 (BRCM),1441634(Avago),808362(BHI),1545654(ALEX). BRCM 2012Q3 v3 51.96/v4 44.86 price32.38 -> candidate, unresolved (partial obs). BHI 46.39/27.73 price43.15 -> v3-positive baseline outcome overturned. 2014 BRCM 49.92/48.53 price34.84 candidate unresolved. 2015 and2015Q1 Avago25.91/18.21 and BRCM28.75/21.78 below price, no candidate. ALEX refused UNSTABLE_BASE_REGIME. Final corrected synthesis z3.21, 9/9 positive only2 lower>0.
 
 - V4.4 forward ledger binds current snapshot 6778f4bb; candidate85 all pointEstimateAllowed/comparable; 6 linked issuer groups, no duplicate candidates. registeredAt id v4.4-forward-shadow-2026-12-21-v1. Status pre-registered-awaiting-outcomes; no outcomes before2026-12-03 latestPeriod vs entry2026-12-21. Prospective, not untouched historical.
+
+- Cohort screen: MidCap2016 (not in nine) has only11 V4.4 candidates:2 continuation-dependent,9 unresolved; resolved2<7, unresolved.818>.25 -> cannot serve as mature V4.4 check yet. Not truly untouched, previously V4.1 prereg preview.

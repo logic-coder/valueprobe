@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "role": "v4.4-untouched-cohort-feasibility-screen",
+  "at": "2026-12-21",
+  "status": "no-mature-untouched-cohort-available",
+  "midcap2016": {
+    "reasonForChecking": "only in-repo non-nine-sample cohort with a pre-outcome V4.1 registration; not included in V4.3 nine-sample synthesis",
+    "entryRows": 129,
+    "v3Estimates": 113,
+    "v44CandidateSignals": 11,
+    "classification": {
+      "insufficient-evidence": 9,
+      "continuation-dependent": 2
+    },
+    "resolved": 2,
+    "unresolved": 9,
+    "resolvedStatuses": [
+      [
+        "EAT",
+        "continuation-dependent",
+        10
+      ],
+      [
+        "GME",
+        "continuation-dependent",
+        10
+      ]
+    ],
+    "gateStatus": "not testable now: candidate resolved 2 < minimumResolvedSignals 7; unresolved share 9/11=.818 > .25; some outcomeYears=9 await future 10-Ks",
+    "note": "This is a maturity screen only; no new pass/fail decision made from outcomes."
+  },
+  "otherReasons": {
+    "nineSamples": "all used in V4.3 development/validation; not untouched",
+    "midcap2013": "supplemental rerun explicitly post-hoc/non-blind and failed",
+    "dia2018": "previously consumed by symmetricBlend holdout",
+    "dia2010_2017": "used in V4 research panels/model development; not a separate clean confirmatory cohort",
+    "currentSnapshot": "prospective forward ledger only; signs known at registration"
+  }
+}
