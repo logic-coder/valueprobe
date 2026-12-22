@@ -454,6 +454,7 @@ import { firmFreeCashFlow, suggestedModel, VALUATION_MODELS } from '../lib/valua
 import { money, percent } from '../lib/format'
 import { useMoney } from '../composables/useMoney'
 import { codeOf } from '../store/display'
+import { useLocale } from '../composables/useLocale'
 import { rateForCurrency, reportingCurrency } from '../lib/riskFree'
 import { quoteDateStatus } from '../lib/policy'
 import { quoteAllowsComparison } from '../lib/comparisonEligibility'
@@ -483,6 +484,7 @@ const sourceStore = useDataStateStore()
 const props = defineProps({ symbol: { type: String, default: '' } })
 const router = useRouter()
 const { moneyIn, convertedIn, display } = useMoney()
+const { listSeparator } = useLocale()
 
 const emit = defineEmits(['change', 'change-result', 'reload'])
 
@@ -611,7 +613,7 @@ const basisLine = computed(() => {
 const trialContext = computed(() => policyEntry.value && !isManual.value
   ? t('official_trial_context', { version: policyStore.metadataOf(props.symbol)?.policyVersion || '' })
   : t('valuation_trial_context'))
-const officialReason = computed(() => (policyEntry.value?.reasons || []).map((code) => t('reason_' + code)).join('、') || t('policy_refused_title'))
+const officialReason = computed(() => (policyEntry.value?.reasons || []).map((code) => t('reason_' + code)).join(listSeparator.value) || t('policy_refused_title'))
 const industryTrialOnly = computed(() => policyEntry.value?.reasons.includes(REASON.INDUSTRY_MODEL_PENDING) === true)
 const publicationNotice = computed(() => {
   if (isManual.value) return ''

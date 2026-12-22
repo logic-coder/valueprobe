@@ -64,3 +64,7 @@
 ### Node: EPS recovery + unit audit complete
 - EPS recovery committed bd5f29a: 898 valued / 221 refused.
 - Unit audit (43 = 40 share-basis failures + 7 currency, 3 currency-only) recorded in `scripts/research/v4-unit-refusal-audit-2026-12-22.json` and `docs/V4_UNIT_REFUSAL_AUDIT_2026-12-22.md`; no flag cleared. Goal `goal-66153486-1768-4302-95c2-441940db2582` phase complete.
+
+### 2026-12-22 quality pass
+- Goal `goal-0145d1f2-beb2-423b-823c-188d43369983`: professional-quality review with real references, rendered after screenshots, e2e. Fixed stale signal date, LOAR pre-IPO EPS comparability (value 3.03→6.26, non-comparable), display-currency chart labels/values, mobile signals sort, English examples/punctuation/labels, mobile currency width, removed dead ECharts path + dependency.
+- Verified: npm run verify pass (114 unit files/1089 tests; real 17; signals check; data gate; smoke); verify:data --check-lineage pass; Playwright 130 passed/3 skipped; npm audit --omit=dev 0.

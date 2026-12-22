@@ -7,7 +7,7 @@
     </div>
     <header class="site-header">
       <div class="page-width-1440 site-header__inner">
-        <a class="brand" href="#/" aria-label="valueprobe 首页">
+        <a class="brand" href="#/" :aria-label="t('brand_home_label')">
           <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true">
             <path d="M4 22a12 12 0 1 1 24 0" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" />
             <path d="M16 22 23 11" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round" />

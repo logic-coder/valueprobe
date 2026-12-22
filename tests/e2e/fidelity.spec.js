@@ -91,6 +91,22 @@ test('D6: the display currency converts results and says the inputs stay native'
   await expect(page.locator('.dcf')).toContainText(`¥ ${ICBC_EPS}`)
 })
 
+test('D6b: the valuation charts and tables also use the display currency', async ({ page }) => {
+  await page.locator('.currency-select').click()
+  await page.locator('.q-menu .q-item', { hasText: 'USD' }).click()
+  const bridge = page.getByTestId('valuation-bridge')
+  await expect(bridge).toContainText('USD／股')
+  await expect(page.getByTestId('bridge-default')).toContainText('≈ $1.50')
+  await expect(page.getByTestId('chart-converted-note')).toContainText('USD')
+  const cash = page.getByTestId('earnings-cash')
+  await expect(cash).toContainText('USD／股')
+  await expect(cash.getByRole('img')).toHaveAttribute('aria-label', /单位 USD／股/)
+  await cash.locator('summary').click()
+  await expect(cash.getByTestId('earnings-cash-table')).toContainText('0.7042')
+  await bridge.locator('summary').click()
+  await expect(bridge.getByTestId('valuation-bridge-table')).toContainText('≈ $1.50')
+})
+
 test('C: the quote editor stays in the native currency while converted values sit beside it', async ({ page }) => {
   await page.locator('.currency-select').click()
   await page.locator('.q-menu .q-item', { hasText: 'USD' }).click()

@@ -25,13 +25,13 @@
         <li v-for="stop in stops" :key="stop.key" :data-testid="'bridge-' + stop.key">
           <span class="valuation-chart__glyph" :class="'is-' + stop.key" aria-hidden="true">{{ stop.glyph }}</span>
           <span class="valuation-chart__keylabel">{{ t(stop.labelKey) }}</span>
-          <strong>{{ money(currency, stop.value) }}</strong>
+          <strong>{{ moneyIn(currency, stop.value) }}</strong>
           <span v-if="stop.margin !== null" class="valuation-chart__margin">{{ percent(stop.margin) }}</span>
         </li>
       </ul>
       <p class="valuation-bridge__band-label">
         <span class="valuation-bridge__band-swatch" aria-hidden="true"></span>
-        {{ t('chart_bridge_band') }} {{ money(currency, band.low) }} – {{ money(currency, band.high) }}
+        {{ t('chart_bridge_band') }} {{ moneyIn(currency, band.low) }} – {{ moneyIn(currency, band.high) }}
       </p>
       <details class="valuation-chart__details">
         <summary>{{ t('chart_values_toggle') }}</summary>
@@ -48,7 +48,7 @@
             <tbody>
               <tr v-for="stop in stops" :key="stop.key">
                 <th scope="row">{{ t(stop.labelKey) }}</th>
-                <td>{{ money(currency, stop.value) }}</td>
+                <td>{{ moneyIn(currency, stop.value) }}</td>
                 <td>{{ stop.margin === null ? '—' : percent(stop.margin) }}</td>
               </tr>
             </tbody>
@@ -70,17 +70,20 @@ import { useDataStateStore } from '../store/dataState'
 import { codeOf } from '../store/display'
 import { quoteAllowsComparison } from '../lib/comparisonEligibility'
 import { marginStress } from '../lib/marginStress'
-import { money, percent } from '../lib/format'
+import { percent } from '../lib/format'
+import { useMoney } from '../composables/useMoney'
 import { valueAxis } from '../lib/valuationCharts'
 
 const props = defineProps({ symbol: { type: String, required: true }, currency: { type: String, default: '' } })
 const { t } = useI18n()
+const { moneyIn, amountIn, display } = useMoney()
 const dcfStore = useDcfStore()
 const policyStore = usePolicyStore()
 const stockStore = useStockStore()
 const sourceStore = useDataStateStore()
 
-const unitLabel = computed(() => t('chart_bridge_unit', { currency: codeOf(props.currency) || props.currency || '—' }))
+const unitCode = computed(() => display.currency || codeOf(props.currency) || props.currency || '—')
+const unitLabel = computed(() => t('chart_bridge_unit', { currency: unitCode.value }))
 const entry = computed(() => policyStore.entryOf(props.symbol))
 const price = computed(() => {
   const shared = dcfStore.workingPrice
@@ -122,14 +125,15 @@ const bandStyle = computed(() => {
   return { left: left + '%', width: Math.max(0, right - left) + '%' }
 })
 const tickText = (value) => {
-  return Number(value.toFixed(4)).toString()
+  const amount = amountIn(props.currency, value)
+  return amount === null ? '≈ n/a' : Number(amount.toFixed(4)).toString()
 }
 const ariaLabel = computed(() => {
   const value = (key) => stops.value.find((stop) => stop.key === key)?.value ?? 0
   return t('chart_bridge_aria', {
-    price: money(props.currency, value('price')), defaultValue: money(props.currency, value('default')),
-    stressOneLabel: t('stress_earnings'), stressOne: money(props.currency, value('stress1')),
-    stressTwoLabel: t('stress_joint'), stressTwo: money(props.currency, value('stress2')), unit: unitLabel.value,
+    price: moneyIn(props.currency, value('price')), defaultValue: moneyIn(props.currency, value('default')),
+    stressOneLabel: t('stress_earnings'), stressOne: moneyIn(props.currency, value('stress1')),
+    stressTwoLabel: t('stress_joint'), stressTwo: moneyIn(props.currency, value('stress2')), unit: unitLabel.value,
   })
 })
 </script>

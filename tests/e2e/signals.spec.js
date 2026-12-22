@@ -10,6 +10,8 @@ if (liveSignals.state === 'paused') delete activeSignals.sha256
 const signalCount = activeSignals.rows.length
 const firstPriceDate = activeSignals.rows[0].priceDate
 const topMargin = activeSignals.rows.reduce((best, row) => row.v4Margin > best.v4Margin ? row : best)
+const topAnchor = activeSignals.rows.reduce((best, row) => row.anchoredMargin > best.anchoredMargin ? row : best)
+const lowestAnchor = activeSignals.rows.reduce((best, row) => row.anchoredMargin < best.anchoredMargin ? row : best)
 const committedPaused = liveSignals.state === 'paused'
 
 test('signals page renders the committed V4.4 signal state from the production artifact', async ({ page }) => {
@@ -26,6 +28,8 @@ test('signals page renders the committed V4.4 signal state from the production a
     await expect(page.locator('.signals__paused')).toContainText('当前筛选为 0 条')
     await expect(page.locator('.signals__summary')).toContainText('当前筛选 0 条')
     await expect(page.locator('.signals__summary')).toContainText('上一批 V4.4 参考 ' + signalCount + ' 条')
+    await expect(page.locator('.signals__lead')).toContainText(activeSignals.generatedAt)
+    await expect(page.locator('.signals__reference-note')).toContainText(activeSignals.generatedAt)
     await expect(page).toHaveTitle(/筛选已暂停 · valueprobe/)
     await expect(page.locator('.signals__links a').first()).toHaveAttribute('download', 'signals-paused.json')
     await expect(page.locator('.signals__links a').first()).toHaveText('下载暂停状态 JSON')
@@ -112,4 +116,21 @@ test('desktop signal headers sort by each column and toggle direction', async ({
   await buttons.filter({ hasText: '报价日 / 原币' }).click()
   await expect(headers.nth(1)).toHaveAttribute('aria-sort', 'ascending')
   await expect(headers.nth(0)).not.toHaveAttribute('aria-sort')
+})
+
+test('mobile signal cards expose the same sorting as the desktop table', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await mockApi(page)
+  await page.goto('/#/signals')
+  const cards = page.locator('.signals__card')
+  await expect(cards).toHaveCount(signalCount, { timeout: 20000 })
+  await expect(page.locator('.signals__scroll')).toBeHidden()
+  const sort = page.getByTestId('signals-mobile-sort')
+  await expect(sort).toBeVisible()
+  const select = sort.getByRole('combobox', { name: '排序' })
+  await select.selectOption('anchor')
+  await expect(cards.first()).toContainText(topAnchor.name)
+  await sort.getByRole('button', { name: '切换排序方向' }).click()
+  await expect(cards.first()).toContainText(lowestAnchor.name)
+  await expect(select).toHaveValue('anchor')
 })

@@ -246,3 +246,21 @@ for (const item of basisCases) {
     await expect(definitions).toContainText('两条序列的利润和股数口径可能不同')
   })
 }
+
+test('LOAR excludes the pre-IPO common-unit EPS from its common-share chart', async ({ page }) => {
+  const snapshot = publishedSnapshot('NYSE:LOAR')
+  expect(snapshot.financials.annual.find((row) => row.date === '2023-12').eps_without_nri).toBeNull()
+  expect(snapshot.history.eps_without_nri.some(([date]) => date === '2023-12')).toBe(false)
+  await mockApi(page)
+  await page.route('**/data/NYSE-LOAR.json', (route) => route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(snapshot) }))
+  await page.goto('/#/stock/NYSE:LOAR/dcf')
+  await expect(page.getByTestId('dcf-fair-value')).toBeVisible({ timeout: 30000 })
+  const chart = page.getByTestId('earnings-cash')
+  await expect(chart.getByRole('img')).toBeVisible({ timeout: 30000 })
+  await expect(chart).not.toContainText('22620')
+  await chart.locator('summary').click()
+  const table = chart.getByTestId('earnings-cash-table')
+  await expect(table).toContainText('2024')
+  await expect(table).toContainText('2025')
+  await expect(table).not.toContainText('2023')
+})

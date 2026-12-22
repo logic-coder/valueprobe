@@ -18,7 +18,7 @@
     <span v-else-if="published" class="q-ml-sm">{{ t('banner_published', { asOf }) }}</span>
     <span v-else class="q-ml-sm">
       {{ t('banner_fallback', { providers: providerText }) }}<template v-if="asOf"> · {{ t('banner_as_of', { asOf }) }}</template>
-      <template v-if="skips.length">（{{ skipText }}）</template>
+      <template v-if="skips.length">{{ openParenthesis }}{{ skipText }}{{ closeParenthesis }}</template>
       ·
       <button class="banner-link" :disabled="busy || disabled" @click="$emit('retry')">{{ busy ? t('retrying') : t('retry_primary') }}</button>
     </span>
@@ -31,7 +31,7 @@ import { useI18n } from 'vue-i18n'
 import { useLocale } from '../composables/useLocale'
 
 const { t } = useI18n()
-const { localeCode, clauseSeparator } = useLocale()
+const { localeCode, clauseSeparator, openParenthesis, closeParenthesis } = useLocale()
 const props = defineProps({
   state: { type: String, default: 'live' },
   dataAt: { type: Number, default: 0 },

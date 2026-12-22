@@ -57,3 +57,6 @@
 
 ## 2026-12-22 — unit verification round
 - Read-only staging of 43 unit refusals: 40 still share-basis fail, 3 only currency (TCOM/AMX/IX); 7 currency total. Created `v4-unit-refusal-audit-2026-12-22.json`, doc, and 3 tests. No live data change. Goal phase complete (revision 2).
+
+## 2026-12-22 — professional-quality polish
+- Fixed date, LOAR basis, chart display currency, mobile sort, English example/punctuation, currency select width; removed 4 dead ECharts files/test/dependency. New e2e tests (4) pass. Full verify and lineage pass; Playwright 130/3 skipped; npm audit --omit=dev 0. Goal complete.

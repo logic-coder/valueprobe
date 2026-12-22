@@ -9,6 +9,9 @@ export function useLocale () {
   const localeCode = computed(() => (isZh.value ? 'zh-CN' : 'en-US'))
   const listSeparator = computed(() => (isZh.value ? '、' : ', '))
   const clauseSeparator = computed(() => (isZh.value ? '，' : '; '))
+  const labelSeparator = computed(() => (isZh.value ? '：' : ': '))
+  const openParenthesis = computed(() => (isZh.value ? '（' : ' ('))
+  const closeParenthesis = computed(() => (isZh.value ? '）' : ')'))
   const pick = (zh, en) => (isZh.value ? zh : (en || zh))
-  return { isZh, localeCode, listSeparator, clauseSeparator, pick }
+  return { isZh, localeCode, listSeparator, clauseSeparator, labelSeparator, openParenthesis, closeParenthesis, pick }
 }

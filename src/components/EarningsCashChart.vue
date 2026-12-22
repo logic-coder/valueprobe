@@ -117,6 +117,7 @@ import { useI18n } from 'vue-i18n'
 import { api } from '../api'
 import { buildAnnualComparison, seriesSegments, valueAxis } from '../lib/valuationCharts'
 import { chartBasisKind, chartDefinitionKeys } from '../lib/chartBasis'
+import { useMoney } from '../composables/useMoney'
 
 const MAX_YEARS = 10
 const props = defineProps({
@@ -125,13 +126,14 @@ const props = defineProps({
   cashflowBasis: { type: String, default: '' },
 })
 const { t } = useI18n()
+const { amountIn, display } = useMoney()
 const rows = ref([])
 const loading = ref(true)
 const failedEps = ref(false)
 const failedCash = ref(false)
 let requestToken = 0
 
-const unitLabel = computed(() => t('chart_eps_unit', { currency: props.currency || '—' }))
+const unitLabel = computed(() => t('chart_eps_unit', { currency: display.currency || props.currency || '—' }))
 const definitionKeys = computed(() => chartDefinitionKeys(chartBasisKind(props.symbol, props.cashflowBasis)))
 const bothFailed = computed(() => !loading.value && failedEps.value && failedCash.value)
 const retryable = computed(() => failedEps.value || failedCash.value)
@@ -212,12 +214,18 @@ const ariaLabel = computed(() => {
   const period = rows.value.length ? rows.value[0].year + '–' + rows.value[rows.value.length - 1].year : ''
   return t('chart_eps_aria', { range: period, unit: unitLabel.value })
 })
-function tickLabel (value) { return Number(value.toFixed(4)).toString() }
-function formatValue (value) { return value === null ? '—' : Number(value.toFixed(4)).toString() }
+function convertedNumber (value) {
+  const amount = amountIn(props.currency, value)
+  return amount === null ? null : Number(amount.toFixed(4)).toString()
+}
+function tickLabel (value) { return convertedNumber(value) ?? '≈ n/a' }
+function formatValue (value) { return value === null ? '—' : (convertedNumber(value) ?? '≈ n/a') }
 function formatDifference (row) {
   if (row.eps === null || row.cash === null) return '—'
-  const difference = row.cash - row.eps
-  return (difference > 0 ? '+' : '') + Number(difference.toFixed(4)).toString()
+  const shown = convertedNumber(row.cash - row.eps)
+  if (shown === null) return '≈ n/a'
+  const difference = Number(shown)
+  return (difference > 0 ? '+' : '') + shown
 }
 function noteFor (row) {
   const notes = []

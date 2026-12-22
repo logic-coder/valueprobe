@@ -31,7 +31,7 @@
 - 公式内核零改动；视觉全部通过 CSS 变量与组件 class，不动数值。
 - Quasar 组件保留（表单、菜单、对话框），但外观由 `src/styles/theme.css` 与 `components.css` 接管。
 - 颜色仅出现在 `:root` 变量表；新增颜色先加变量。危险文字用 `--danger-text`，不用裸红。
-- 大依赖延后：图表组件与 echarts 在面板靠近视口时才挂载。
+- 图表组件现为本地 SVG，不依赖 ECharts；旧的异步 ECharts 链已在 2026-12-22 删除。
 - 图标用 Material Icons 离线条目；品牌 mark 为内联 SVG（`App.vue`），favicon 同源。
 - 本机状态统一走 `lib/storage.js`：localStorage 被禁用时退化为内存，页面不能因持久化失败白屏。
 - 可访问性是门禁：`axe`（wcag2a/aa，深浅两主题）在 e2e 里跑；对比度取样由 `npm run audit:contrast` 自起预览验。浏览器门禁在 PR 时由 Actions 跑，数据推送时本地跑。

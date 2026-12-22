@@ -21,7 +21,7 @@
 
 - 恢复后有 **10 个新 valued**：`NASDAQ:ABNB`、`NYSE:HAL`、`NYSE:HSY`、`NYSE:HXL`、`NYSE:KKR`、`NYSE:MGY`、`NYSE:OSK`、`NYSE:STAG`、`NYSE:TS`、`NYSE:UHAL`。
 - 其中 **5 个新增可点估**：HAL、HSY、HXL、OSK、STAG；FCX 从 scenario 变 comparable，`pointEstimateAllowed` 总数 638→644（没有已可点估的变成不可点估）。
-- **8 个原有 valued 的数值变化**：CHDN 69.7→66、EXC 23.18→32.01、MNST 22.53→14.79、REG 4.27→3.99、VRSN 136.53→179.4、FCX 8.83→12.15、KIM 4.27→6.33、WPC 11.52→21.55。其余 3 个已 valued 只有 TTM/年度 EPS 输入或披露变化，头条不变（PDD、CX、PBR）。AMX、IX 仍在 UNIT 状态。
+- **9 个原有 valued 的数值变化**：CHDN 69.7→66、EXC 23.18→32.01、MNST 22.53→14.79、REG 4.27→3.99、VRSN 136.53→179.4、FCX 8.83→12.15、KIM 4.27→6.33、WPC 11.52→21.55、LOAR 3.03→6.26（另见下方）。其余 3 个已 valued 只有 TTM/年度 EPS 输入或披露变化，头条不变（PDD、CX、PBR）。AMX、IX 仍在 UNIT 状态。
 - 这一次共刷新 25 个快照/条目（20 个由持续经营 EPS 后备触发，5 个由 10-K 报表后备触发）；没有重新估值其他 1094 条。两个候选未安装：`NASDAQ:ORKA`（latest filing is older than the saved filing）和 `NYSE:EDU`（share basis needs verification (latest-dei-cover)），保持原快照。
 - 之后结果仍受 v4 原有 warnings 约束（例如新 valued 的 SHORT_HISTORY、STALE_DATA、REGIME_UNCERTAIN 等）；“valued”不等于可点估。信号仍 paused，当前 0 / retained 85，`lastQualified.rows` 逐行未变；因为 valued/v3Positive summary 改为 898/224，文件哈希变了。
 
@@ -30,3 +30,7 @@
 - 变更记录：[v4-v44-eps-recovery-2026-12-22.json](../scripts/research/v4-v44-eps-recovery-2026-12-22.json)；根因账本和探针已按 898/221 重算：[v4-refused-root-cause-2026-12-22.json](../scripts/research/v4-refused-root-cause-2026-12-22.json)。
 - [DEVIATIONS.md](DEVIATIONS.md) D72；代码：`src/data/providers/edgar-xbrl.js`、`scripts/lib/sec-filing-fallback.mjs`、`scripts/snapshot.mjs`；测试：`tests/unit/sec-filing-fallback.test.js`、`tests/unit/refusal-semantics.test.js`、`tests/unit/v4-refused-root-cause.test.js`、`tests/unit/signal-policy.test.js`、`tests/unit/v44-spy2011-one-shot.test.js`。
 - 所有更新都来自 SEC companyfacts 的申报标签或 SEC 10-K 的已申报每股收益；没有用净利润/股本猜 EPS，没有更改 v4 公式。下一步是补剩余 3 个 EPS（WMG 的股数口径、BEPC 的 20-F、MPLX 的每单位披露），以及 43 个 share-basis 未核验。
+
+### 同日补记：LOAR 的 2023 common-unit EPS 不是普通股 EPS
+
+`NYSE:LOAR` 2023 年的 `eps_without_nri=-22620.18` 是 IPO 前 **net loss per common unit**（申报的加权 average common units 只有 204），与 2024/2025 的 common-share EPS 0.24/0.75 不同口径；把它硬混入会把图表压成一条线，也让 normalised base 只能 median-fallback 到 0.24。现将该年 EPS 置空（同时删掉 history 的 2023 点），保留其它年度指标；归一化基础只用 2024–2025 的 0.495，值 3.03→6.26，仍为 `non-comparable`，新增 `BASE_HISTORY_SHORT`。这也纠正了“2023 不是量纲错误、而是呈报单位不同”的旧判断。

@@ -49,12 +49,12 @@ import { normalizeSearch, resolveSearch, searchStocks } from '../lib/symbolInput
 
 const emit = defineEmits(['select'])
 const { t } = useI18n()
-const examples = [
-  { symbol: 'SHSE:601398', name: '工商银行' },
-  { symbol: 'HKSE:00700', name: '腾讯控股' },
-  { symbol: 'HKSE:00941', name: '中国移动' },
-  { symbol: 'NASDAQ:AAPL', name: '苹果' },
-]
+const examples = computed(() => [
+  { symbol: 'SHSE:601398', name: t('example_icbc') },
+  { symbol: 'HKSE:00700', name: t('example_tencent') },
+  { symbol: 'HKSE:00941', name: t('example_china_mobile') },
+  { symbol: 'NASDAQ:AAPL', name: t('example_apple') },
+])
 const input = ref(null)
 const query = ref('')
 const catalog = ref(null)
@@ -63,8 +63,8 @@ const shown = ref(false)
 const active = ref(-1)
 const message = ref('')
 const needle = computed(() => normalizeSearch(query.value))
-const matches = computed(() => searchStocks(catalog.value ?? examples, needle.value))
-const suggestions = computed(() => needle.value ? matches.value.slice(0, 10).map(result => result.stock) : examples)
+const matches = computed(() => searchStocks(catalog.value ?? examples.value, needle.value))
+const suggestions = computed(() => needle.value ? matches.value.slice(0, 10).map(result => result.stock) : examples.value)
 const optionId = index => 'stock-search-result-' + index
 
 async function loadCatalog () {

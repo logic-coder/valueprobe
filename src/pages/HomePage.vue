@@ -14,7 +14,7 @@
         <div class="home__example-links">
           <a v-for="example in examples" :key="example.symbol" :data-symbol="example.symbol"
             :href="'#/stock/' + example.symbol + '/dcf'">
-            <span>{{ names.get(example.symbol) || example.label }}</span>
+            <span>{{ example.label }}</span>
             <span class="home__example-code">{{ example.symbol }}</span>
           </a>
         </div>
@@ -34,7 +34,7 @@
     <section class="home__preview panel" :aria-label="t('home_example')" data-testid="home-valuation-preview">
       <div class="home__preview-heading">
         <span class="faint">{{ t('home_example') }}</span>
-        <h2>{{ names.get(previewSymbol) || t('home_preview_company') }}</h2>
+        <h2>{{ t('home_preview_company') }}</h2>
         <span class="home__example-code">{{ previewSymbol }}</span>
       </div>
       <dl v-if="preview?.status === 'ok'" class="home__preview-values">
@@ -97,9 +97,9 @@ onMounted(async () => {
   const [rows] = await Promise.all([getCatalog(), policy.load(previewSymbol)])
   if (rows) names.value = new Map(rows.map(row => [row.symbol, row.name]))
 })
-const examples = [
-  { symbol: 'HKSE:00700', label: '腾讯控股' },
-  { symbol: 'NASDAQ:AAPL', label: '苹果' },
-  { symbol: 'SHSE:600519', label: '贵州茅台' },
-]
+const examples = computed(() => [
+  { symbol: 'HKSE:00700', label: t('example_tencent') },
+  { symbol: 'NASDAQ:AAPL', label: t('example_apple') },
+  { symbol: 'SHSE:600519', label: t('example_moutai') },
+])
 </script>

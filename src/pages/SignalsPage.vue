@@ -8,7 +8,7 @@
           : t('signals_asof', { date: artifact.generatedAt, version: artifact.policy.version }) }}</span>
       </div>
       <div class="panel__body">
-        <p class="signals__lead">{{ paused ? t('signals_lead_paused') : t('signals_lead') }}</p>
+        <p class="signals__lead">{{ paused ? t('signals_lead_paused', { date: referenceDate }) : t('signals_lead') }}</p>
         <p class="signals__rule">{{ paused ? t('signals_rule_paused') : t('signals_rule') }}</p>
         <p v-if="error" class="signals__error" role="alert">
           {{ t('signals_load_failed') }}
@@ -38,12 +38,26 @@
             total: exclusionTotal,
             breakdown: exclusions.map((row) => row.label + ' ' + row.count).join(localeSeparator),
           }) }}</p>
-          <p v-if="paused" class="signals__note signals__reference-note">{{ t('signals_reference_note') }}</p>
+          <p v-if="paused" class="signals__note signals__reference-note">{{ t('signals_reference_note', { date: referenceDate }) }}</p>
           <p class="signals__note">{{ paused ? t('signals_evidence_note_paused') : t('signals_evidence_note') }}</p>
           <p class="signals__links">
             <a :href="dataUrl" :download="paused ? 'signals-paused.json' : 'signals.json'">{{ paused ? t('signals_download_paused') : t('signals_download') }}</a>
             · <a href="#/method">{{ t('signals_method_link') }}</a>
           </p>
+          <div class="signals__mobile-sort" data-testid="signals-mobile-sort">
+            <label class="sr-only" for="signals-sort-key">{{ t('signals_sort_label') }}</label>
+            <select id="signals-sort-key" :value="sortKey" @change="selectSort">
+              <option value="">{{ t('signals_sort_default') }}</option>
+              <option value="name">{{ t('peer_company') }}</option>
+              <option value="quote">{{ t('signals_quote_column') }}</option>
+              <option value="price">{{ t('stock_price') }}</option>
+              <option value="v3">{{ t('signals_v3_column') }}</option>
+              <option value="anchor">{{ t('signals_anchor_column') }}</option>
+            </select>
+            <button type="button" :disabled="!sortKey" :aria-label="t('signals_sort_toggle')" @click="toggleDirection">
+              {{ t(sortKey ? (sortDescending ? 'signals_sort_descending' : 'signals_sort_ascending') : 'signals_sort_direction') }} <span aria-hidden="true">{{ sortKey ? (sortDescending ? '↓' : '↑') : '↕' }}</span>
+            </button>
+          </div>
           <div class="signals__scroll">
             <table class="signals__table">
               <caption class="sr-only">{{ paused ? t('signals_table_caption_paused') : t('signals_table_caption') }}</caption>
@@ -114,6 +128,7 @@ const error = ref(false)
 const dataUrl = computed(() => signalArtifactUrl.value || SIGNAL_DATA_URL)
 const paused = computed(() => artifact.value?.state === 'paused')
 const baseArtifact = computed(() => (paused.value ? artifact.value.lastQualified : artifact.value))
+const referenceDate = computed(() => baseArtifact.value?.generatedAt || artifact.value?.generatedAt || '')
 const rows = computed(() => baseArtifact.value?.rows || [])
 const sortKey = ref('')
 const sortDescending = ref(true)
@@ -145,6 +160,11 @@ const toggleSort = (key) => {
     sortDescending.value = !['name', 'quote'].includes(key)
   }
 }
+const selectSort = (event) => {
+  sortKey.value = event.target.value
+  sortDescending.value = Boolean(sortKey.value) && !['name', 'quote'].includes(sortKey.value)
+}
+const toggleDirection = () => { if (sortKey.value) sortDescending.value = !sortDescending.value }
 const ariaSort = (key) => sortKey.value === key ? (sortDescending.value ? 'descending' : 'ascending') : undefined
 const arrow = (key) => sortKey.value !== key ? '↕' : sortDescending.value ? '↓' : '↑'
 const exclusionTotal = computed(() => baseArtifact.value?.policy?.exclusions?.primaryTotal)
@@ -185,6 +205,7 @@ onMounted(async () => {
 .signals__sort:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
 .signals__arrow { color: var(--text-muted); font-size: 12px; }
 .signals__cards { display: none; }
+.signals__mobile-sort { display: none; }
 .signals__table { width: 100%; min-width: 680px; border-collapse: collapse; font-size: 13px; }
 .signals__table th, .signals__table td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: right; vertical-align: top; }
 .signals__table th:first-child, .signals__table td:first-child { text-align: left; }
@@ -195,6 +216,13 @@ onMounted(async () => {
 .signals__source { display: block; font-size: 12px; }
 @media (max-width: 640px) {
   .signals__scroll { display: none; }
+  .signals__mobile-sort { display: flex; align-items: center; gap: 8px; }
+  .signals__mobile-sort label { font-size: 13px; color: var(--text-muted); }
+  .signals__mobile-sort select, .signals__mobile-sort button { min-height: 44px; border: 1px solid var(--border-strong); border-radius: 6px; background: var(--surface); color: var(--text); font: inherit; font-size: 14px; }
+  .signals__mobile-sort select { flex: 1; min-width: 0; padding: 0 8px; }
+  .signals__mobile-sort button { flex: none; padding: 0 10px; }
+  .signals__mobile-sort button:disabled { color: var(--text-muted); opacity: .65; }
+  .signals__mobile-sort :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .signals__cards { display: grid; gap: 8px; }
   .signals__card { border: 1px solid var(--border); border-radius: 8px; background: var(--surface); }
   .signals__card summary { display: block; min-height: 44px; padding: 10px 12px; list-style: none; cursor: pointer; }

@@ -14,6 +14,7 @@
 </template>
 
 <script setup>
+import { computed } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import { useLocale } from '../composables/useLocale'
@@ -27,12 +28,12 @@ const markets = MARKET_CODES
 
 const goDefault = () => router.push('/stock/' + DEFAULT_SYMBOL + '/dcf')
 // A dead end should still offer a way into a real valuation.
-const EXAMPLES = [
-  { symbol: 'SHSE:601398', label: '工商银行' },
-  { symbol: 'HKSE:00700', label: '腾讯控股' },
-  { symbol: 'HKSE:00941', label: '中国移动' },
-  { symbol: 'NASDAQ:AAPL', label: '苹果' },
-]
+const EXAMPLES = computed(() => [
+  { symbol: 'SHSE:601398', label: t('example_icbc') },
+  { symbol: 'HKSE:00700', label: t('example_tencent') },
+  { symbol: 'HKSE:00941', label: t('example_china_mobile') },
+  { symbol: 'NASDAQ:AAPL', label: t('example_apple') },
+])
 </script>
 
 <style scoped>

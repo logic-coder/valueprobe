@@ -60,14 +60,14 @@
         <p v-else-if="invalid" data-testid="qr-invalid">{{ t('qr_invalid') }}</p>
         <template v-else>
           <p>
-            {{ t('qr_first_mature_year') }}：<strong data-testid="qr-mature-year">{{ firstMatureYear }}</strong>
+            {{ t('qr_first_mature_year') }}{{ labelSeparator }}<strong data-testid="qr-mature-year">{{ firstMatureYear }}</strong>
           </p>
           <p>
-            {{ t('qr_required_cash') }}：<strong data-testid="qr-required-cash">{{ formatAmount(result.requiredCash) }}</strong>
+            {{ t('qr_required_cash') }}{{ labelSeparator }}<strong data-testid="qr-required-cash">{{ formatAmount(result.requiredCash) }}</strong>
           </p>
           <p v-if="result.covered" data-testid="qr-covered">{{ t('qr_covered') }}</p>
           <p v-if="roundTrip !== null" class="muted">
-            {{ t('qr_roundtrip') }}：{{ formatAmount(roundTrip) }}
+            {{ t('qr_roundtrip') }}{{ labelSeparator }}{{ formatAmount(roundTrip) }}
           </p>
         </template>
         <p class="muted">{{ t('qr_no_value_note') }}</p>
@@ -77,10 +77,10 @@
     <section v-if="evidence" class="panel quote-reverse__block">
       <div class="panel__head"><span class="panel__title">{{ t('qr_evidence') }}</span></div>
       <div class="panel__body">
-        <p v-if="evidence.priceNote" class="muted">{{ t('qr_price_note') }}：{{ evidence.priceNote }}</p>
-        <p v-if="evidence.sharesBasis">{{ t('qr_shares_basis') }}：{{ evidence.sharesBasis }}</p>
+        <p v-if="evidence.priceNote" class="muted">{{ t('qr_price_note') }}{{ labelSeparator }}{{ evidence.priceNote }}</p>
+        <p v-if="evidence.sharesBasis">{{ t('qr_shares_basis') }}{{ labelSeparator }}{{ evidence.sharesBasis }}</p>
         <div v-if="evidence.cashBridge">
-          <p>{{ t('qr_cash_bridge') }}（{{ evidence.cashBridge.periodEnd }}，{{ evidence.cashBridge.unit }}）</p>
+          <p>{{ t('qr_cash_bridge') }}{{ openParenthesis }}{{ evidence.cashBridge.periodEnd }}{{ listSeparator }}{{ evidence.cashBridge.unit }}{{ closeParenthesis }}</p>
           <p class="muted">{{ evidence.cashBridge.formula }}</p>
           <p class="muted">{{ t('qr_cash_bridge_note') }}</p>
         </div>
@@ -98,6 +98,7 @@
 <script setup>
 import { computed, reactive, shallowRef, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
+import { useLocale } from '../composables/useLocale'
 import { useRoute } from 'vue-router'
 import { api } from '../api'
 import { parseSymbol } from '../config/markets'
@@ -107,6 +108,7 @@ import { cashflowCurrency } from '../lib/riskFree'
 
 const route = useRoute()
 const { t } = useI18n()
+const { listSeparator, labelSeparator, openParenthesis, closeParenthesis } = useLocale()
 const stock = shallowRef(null)
 
 const defaults = {

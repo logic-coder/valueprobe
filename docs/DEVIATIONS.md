@@ -689,3 +689,15 @@ EDGAR 有些公司的年度加权平均股数全部按百万或千股申报；�
 ### D73 · 2026-12-22 UNIT_UNRECONCILED 43 条只读核验
 
 对当前 43 条 unit refused 用现有缓存重跑 staging（rates=keep，不改 live）：40 条仍为 share-basis verification failure（annual weighted average 26、latest DEI cover 14；ratio <0.8 为10、>1.25为30）；7 条为每股/报价币种不同（TCOM、AMX、BCH、IX、PKX、SBS、WF），其中 TCOM/AMX/IX 的股数基准已通过、仅缺显式汇率，BCH/PKX/SBS/WF 同时有股数问题。清 unit 标志的反事实上限仍是 15 条会 valued（其中5条 point），21条仍因其它原因拒绝，7条因unit仍拒绝；没有清任何标志、没有安装任何 staged 数据、没有改阈值。审计见 [V4_UNIT_REFUSAL_AUDIT_2026-12-22.md](V4_UNIT_REFUSAL_AUDIT_2026-12-22.md) 与 `scripts/research/v4-unit-refusal-audit-2026-12-22.json`。
+
+### D74 · 2026-12-22 专业完成度：日期、口径、图表货币与移动/英文细节
+
+复审对照 Morningstar/CFA/Damodaran 的估值呈现标准（数字、区间与敏感性必须同源；不确定性不能假装没有；日期/币种/来源要一致）。本轮未改阈值。
+- Signals 暂停文案里的硬编码 2026-12-21 改为 `{date}`，由 `lastQualified.generatedAt` 填充；外部可见日期和页头工件日一致。
+- LOAR 的 2023 `eps_without_nri=-22620.18` 是 IPO 前 common-unit 的净亏损/单位，不是普通股 EPS：将 2023 的 EPS 与 history 点移出普通股序列，normalized base 0.24→0.495、值 3.03→6.26，仍 non-comparable，新增 BASE_HISTORY_SHORT；不是量纲缩放。
+- 显示货币切到 USD 后，ProfitBridge/年度EPS-Cash 的标签、数值、轴刻度、表格和 aria-label 全部经 `useMoney` 折算并带 ≈，同时显示一次折算说明。`chart_col_value` 中文从“原币每股”改“每股价值”。
+- 手机 Signals 新增 select+方向按钮（field 与桌面相同，sr-only label），320px 无溢出。
+- 英文示例名和 404/搜索示例走 i18n；`:`, 逗号、括号改为 locale-aware；品牌首页 aria-label 本地化；手机 currency-select 宽度64→86px。
+- 删除未引用的 ECharts 图表链（FinancialChart/LazyFinancialChart/DateSelector/lib/ranges及其测试）并移除 echarts 依赖。
+- 证据：[PRODUCT_QUALITY_REVIEW_2026-12-22.md](PRODUCT_QUALITY_REVIEW_2026-12-22.md)、`docs/evidence/v4-quality-2026-12-22/`。测试：新增 e2e 覆盖动态日期/手机排序/USD图表/英文示例与标点/LOAR。
+

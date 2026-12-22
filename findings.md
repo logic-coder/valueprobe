@@ -94,3 +94,7 @@
 ## Unit verification result (2026-12-22)
 - 43 UNIT_UNRECONCILED: 40 share-basis failures (26 annual-weighted-average, 14 latest-DEI-cover; 10 ratios <0.8, 30 >1.25), 7 perShare/quote currency mismatches (TCOM AMX BCH IX PKX SBS WF); only TCOM/AMX/IX pass the share basis and still need an explicit FX conversion. BCH/PKX/SBS/WF overlap both.
 - Clearly flagged flag-clear counterfactual: 15 would value, 5 point; 21 other refusals; 7 currency would remain unit. Ratio hints for BCH(.005~1/200), PKX4, SBS5.04, WF.333 consistent with ADR factors but not installed absent 20-F source. No thresholds changed; no unit flags cleared.
+
+## Quality pass findings
+- Professional reference: Morningstar uncertainty/scenario, CFA sensitivity, Damodaran uncertainty-based margin. Product already models comparability; highest-value fixes were contradictions: dates, LOAR common-unit vs common-share EPS, display currency, English leaks, mobile missing sort. Evidence in docs/evidence/v4-quality-2026-12-22.
+- LOAR is not a unit error: 2023 net loss per common unit $22,620.18 with 204 common units, not comparable with 2024/25 common-share EPS $0.24/$0.75. Remove only 2023 from EPS/history; base 0.24→0.495, value 3.03→6.26, remains non-comparable.
