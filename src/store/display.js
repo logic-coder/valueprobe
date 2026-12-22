@@ -16,7 +16,7 @@ const knownCurrency = (value) => (KNOWN.includes(value) ? value : '')
 // Display currency: '' keeps every figure in the stock's own currency. Anything
 // else converts for reading only; the inputs stay native (DEVIATIONS D6).
 export const useDisplayStore = defineStore('display', {
-  state: () => ({ currency: knownCurrency(readStored(KEY, '')), rates: {}, loading: false, asOf: 0 }),
+  state: () => ({ currency: knownCurrency(readStored(KEY, '')), rates: {}, loading: false, asOf: 0, requestId: 0 }),
   getters: {
     converted: (state) => Boolean(state.currency),
     symbol: (state) => symbolOf(state.currency || 'CNY'),
@@ -27,29 +27,43 @@ export const useDisplayStore = defineStore('display', {
   },
   actions: {
     async setCurrency (code) {
+      this.requestId += 1
       this.currency = code || ''
+      this.rates = {}
+      this.asOf = 0
+      this.loading = false
       writeStored(KEY, this.currency)
       if (this.currency) await this.loadRates()
     },
     async loadRates () {
-      if (!this.currency) return
+      const currency = this.currency
+      if (!currency) return
+      const requestId = ++this.requestId
+      const next = { [currency]: 1 }
+      let asOf = 0
       this.loading = true
       try {
         for (const from of KNOWN) {
-          if (from === this.currency) { this.rates[from] = 1; continue }
-          const result = await fx.convert(1, from, this.currency)
+          if (from === currency) continue
+          const result = await fx.convert(1, from, currency)
+          if (requestId !== this.requestId) return
           if (result.ok) {
-            this.rates[from] = result.rate
-            this.asOf = Math.max(this.asOf, result.asOf)
+            next[from] = result.rate
+            asOf = Math.max(asOf, result.asOf || 0)
           }
         }
+        this.rates = next
+        this.asOf = asOf
       } finally {
-        this.loading = false
+        if (requestId === this.requestId) this.loading = false
       }
     },
     reset () {
+      this.requestId += 1
       this.currency = ''
       this.rates = {}
+      this.asOf = 0
+      this.loading = false
       writeStored(KEY, '')
     },
   },

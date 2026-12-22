@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { FirstValue, MIN_ANNUALIZATION_DAYS, QualityStatus, Reason, ReturnMethod, measure, measurePriceSeries, xirr } from '../../src/lib/measure'
+import { FirstValue, MIN_ANNUALIZATION_DAYS, QualityStatus, Reason, ReturnMethod, measure, measurePriceSeries, xirr } from '../../scripts/research/candidates/measure.mjs'
 
 const DAY = 86_400_000
 

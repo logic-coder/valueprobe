@@ -7,8 +7,11 @@ export const RANGE_LABELS = {
 
 const offset = (years, months, days) => {
   const date = new Date()
+  const day = date.getDate()
+  date.setDate(1)
   date.setFullYear(date.getFullYear() + (years || 0))
   date.setMonth(date.getMonth() - (months || 0))
+  date.setDate(Math.min(day, new Date(date.getFullYear(), date.getMonth() + 1, 0).getDate()))
   date.setDate(date.getDate() - (days || 0))
   return date
 }

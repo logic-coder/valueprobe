@@ -11,7 +11,7 @@
 // The module does NOT replace the production algorithm. It is used by the
 // research protocol to compare candidates against the baseline.
 
-import { presentValue, residualIncomeValue } from './dcf.js'
+import { presentValue, residualIncomeValue } from '../../../src/lib/dcf.js'
 
 const finite = (v) => {
   if (v === null || v === undefined || v === '') return null

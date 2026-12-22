@@ -3,9 +3,9 @@ import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { POLICY_VERSION, publishedValue } from '../../src/lib/policy'
 import { toStock } from '../../src/lib/stockRecord'
-import { dynamicOwnerValue, growthFadePath, returnFadePath } from '../../src/lib/dynamicOwner.js'
-import { assessIncrementalReturn, EVIDENCE_TIER } from '../../src/lib/incrementalReturn.js'
-import { earningsPathValue, cashPathValue, gapPct } from '../../src/lib/earningsCashPaths.js'
+import { dynamicOwnerValue, growthFadePath, returnFadePath } from '../../scripts/research/candidates/dynamicOwner.mjs'
+import { assessIncrementalReturn, EVIDENCE_TIER } from '../../scripts/research/candidates/incrementalReturn.mjs'
+import { earningsPathValue, cashPathValue, gapPct } from '../../scripts/research/candidates/earningsCashPaths.mjs'
 import { WARNING } from '../../src/lib/reasons'
 
 // Real-company regression for the dynamic-owner candidate and F06-F10 features.
@@ -214,7 +214,7 @@ describe('F08 persistent decline detection — real companies', () => {
   })
 
   // Note: F08 persistent-decline detection (effectiveG) is a candidate
-  // feature in dynamicOwner.js, not yet in the production v4 kernel.
+  // feature in the dynamicOwner candidate, not yet in the production v4 kernel.
   // The real companies above already have growth=0 from the v3 baseline.
 })
 

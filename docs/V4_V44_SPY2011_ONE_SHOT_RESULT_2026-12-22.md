@@ -30,6 +30,6 @@
 - 用户批准优先建议后，本地 `main` 从 `34b27ab` fast-forward 到 `8b442ca`；随后的治理改动在工作区/新提交，未推送。
 - 按预注册结果 `retain-v3` 走仓库已有的**可逆暂停**：`node scripts/signal-policy.mjs --select paused`。当前 `public/data/signals.json` 为 `state=paused`、`policy.id=screeningPaused-noQualifiedRule`、`summary.signals=0`、`summary.retainedSignals=85`、`pausedAt=2026-12-22T02:25:00.878Z`；`lastQualified` 仍是 85 行 active 工件，sha256 `55e6faea…1ea48`。没有把 220 条 V3 研究回退当成已合格的生产回退；仓库规则是暂停而不是发布 V3。
 - 暂停同时重建 `public/data/manifest.json` 的 signals 哈希（signals.json 64866 bytes, sha256 `052f64bd…e398`）并把 `publish.batch` 更新到 `33d2ab642fb8569510c8834e61c6be981d59871922f35d22f47e69c398a7be01`（previousBatch=`6778f4bb…ffe8cc`），仍保持 `status=partial` / 62 条 kept；v4/v3-current 估值和 generatedAt 2026-12-21 未变。`verify:data` 通过。
-- 本次只做本地提交；没有 push、没有远端部署。恢复显式运行 `node scripts/signal-policy.mjs --select active`，并在发布前重新同步 manifest/publish batch 与验证。
+- 本次只做本地提交；没有 push、没有远端部署。恢复显式运行 `node scripts/signal-policy.mjs --select active`；选择器现在会同步更新 `manifest.json` 的 signals 哈希与 `publish.json` 的 batch/previousBatch，随后运行 `npm run verify:data -- --check-lineage` 验证。
 
 Follow-up (still exploratory, not confirmatory): `docs/V4_V44_SPY2011_EXPLORATORY_DIAGNOSTICS_2026-12-22.md` decomposes the failed gates by the 60/26/34 signal groups, the 12 missed supported names, threshold/point exclusions, unresolved MS/PRU, and the LUV/HOG v4 outlier flags. No frozen primary inputs or thresholds changed.

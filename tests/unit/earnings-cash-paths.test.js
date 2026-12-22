@@ -5,7 +5,7 @@ import {
   residualIncomePathValue,
   gapPct,
   candidateA,
-} from '../../src/lib/earningsCashPaths.js'
+} from '../../scripts/research/candidates/earningsCashPaths.mjs'
 import { presentValue } from '../../src/lib/dcf.js'
 
 describe('earningsPathValue — Path A (F07)', () => {

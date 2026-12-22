@@ -1,4 +1,5 @@
 import { createHash } from 'node:crypto'
+import { execFileSync } from 'node:child_process'
 import { readFileSync, renameSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import {
@@ -13,6 +14,8 @@ import { baselineBytes, baselineJson, baselineSha256, readBaselineManifest, veri
 import { PAUSED_SIGNAL_POLICY_ID, PAUSED_SIGNAL_POLICY_VERSION, SIGNAL_ARTIFACT_STATE } from '../src/lib/signalPolicyState.js'
 
 export const SIGNAL_OUT = 'public/data/signals.json'
+const MANIFEST_PATH = 'public/data/manifest.json'
+const PUBLISH_PATH = 'public/data/publish.json'
 export const SIGNAL_CANDIDATE = PRODUCTION_SIGNAL_RULE.parent.specFile
 export const SIGNAL_CANDIDATE_SHA256 = PRODUCTION_SIGNAL_RULE.parent.specSha256
 export const SIGNAL_POLICY_VERSION = PRODUCTION_SIGNAL_RULE.version
@@ -453,6 +456,36 @@ export function verifySignalPolicy (root = process.cwd()) {
 }
 
 const invokedDirectly = process.argv[1] && resolve(process.argv[1]).endsWith('signal-policy.mjs')
+
+function nextSignalMetadata (root, text) {
+  const manifestPath = resolve(root, MANIFEST_PATH)
+  const manifestText = readFileSync(manifestPath, 'utf8')
+  const manifest = JSON.parse(manifestText)
+  const entry = manifest.files?.find((file) => file.name === 'signals.json')
+  if (!entry) throw new Error('manifest has no signals.json entry')
+  const sha = sha256(text)
+  const bytes = Buffer.byteLength(text)
+  const manifestChanged = entry.bytes !== bytes || entry.sha256 !== sha
+  if (manifestChanged) { entry.bytes = bytes; entry.sha256 = sha }
+  const artifact = JSON.parse(readFileSync(resolve(root, 'public/data/intrinsic/' + manifest.policyVersion + '.json'), 'utf8'))
+  const publishPath = resolve(root, PUBLISH_PATH)
+  const publish = JSON.parse(readFileSync(publishPath, 'utf8'))
+  let previous = null
+  try {
+    previous = JSON.parse(execFileSync('git', ['show', 'HEAD:' + PUBLISH_PATH], { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }))
+  } catch { /* not a Git checkout: the current file is the best previous state */ }
+  previous ??= publish
+  // Same bytes as releaseDigest(artifact, manifest) in scripts/lib/publish-gate.mjs.
+  const batch = sha256(JSON.stringify(artifact, null, 2) + '\n' + JSON.stringify(manifest, null, 2) + '\n')
+  const previousBatch = (previous.batch === batch ? previous.previousBatch : previous.batch) ?? null
+  const nextPublish = { ...publish, batch, previousBatch }
+  return {
+    manifestPath, manifestText: JSON.stringify(manifest, null, 2) + '\n', manifestChanged,
+    publishPath, publishChanged: JSON.stringify(nextPublish) !== JSON.stringify(publish),
+    nextPublishText: JSON.stringify(nextPublish, null, 2) + '\n',
+  }
+}
+
 if (invokedDirectly) {
   const args = process.argv.slice(2)
   const root = process.cwd()
@@ -471,12 +504,18 @@ if (invokedDirectly) {
     const text = signalArtifactText(report)
     let before = null
     try { before = readFileSync(target, 'utf8') } catch { before = null }
-    if (before !== text) {
-      const temporary = target + '.' + process.pid + '.tmp'
-      writeFileSync(temporary, text)
-      renameSync(temporary, target)
+    const metadata = target === resolve(root, SIGNAL_OUT) ? nextSignalMetadata(root, text) : null
+    const write = (path, body) => {
+      const temporary = path + '.' + process.pid + '.tmp'
+      writeFileSync(temporary, body)
+      renameSync(temporary, path)
     }
-    process.stdout.write(JSON.stringify({ out, state: report.state, changed: before !== text, policy: report.policy.id, version: report.policy.version, summary: report.summary }) + '\n')
+    if (before !== text) {
+      write(target, text)
+    }
+    if (metadata?.manifestChanged) write(metadata.manifestPath, metadata.manifestText)
+    if (metadata?.publishChanged) write(metadata.publishPath, metadata.nextPublishText)
+    process.stdout.write(JSON.stringify({ out, state: report.state, changed: before !== text, metadataChanged: Boolean(metadata?.manifestChanged || metadata?.publishChanged), policy: report.policy.id, version: report.policy.version, summary: report.summary }) + '\n')
   } else {
     const legacy = args.includes('--legacy-v43')
     const rollback = args.includes('--rollback-v3')

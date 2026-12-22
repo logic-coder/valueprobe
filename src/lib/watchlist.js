@@ -73,7 +73,7 @@ export function importWatchlist(text) {
   let incoming = []
   try {
     const parsed = JSON.parse(text)
-    incoming = Array.isArray(parsed) ? parsed : (parsed?.symbols || [])
+    incoming = Array.isArray(parsed) ? parsed : (Array.isArray(parsed?.symbols) ? parsed.symbols : [])
   } catch (error) {
     return read()
   }

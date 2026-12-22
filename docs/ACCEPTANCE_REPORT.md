@@ -5,13 +5,13 @@
 **基线标记**：`pre-v4-public-fix`（`197cdb8`）
 **最终提交**：`65eeaed`（tag: `v4-freeze-2026-12-16`）
 **政策版本**：`v4`（生产算法已恢复到基线 `22b7934`）
-**候选算法**：`dynamicOwner-0.1`（研究候选，生产路径不 import）
+**候选算法**：`dynamicOwner-0.1`（研究候选，位于 `scripts/research/candidates/dynamicOwner.mjs`，生产路径不 import）
 
 ---
 
 ## 1. 轨道选择
 
-**采用轨道 A**：恢复 `valuationV4.js`、`reasons.js`、`legal-messages.js` 及研究脚本到基线 `22b7934` 状态。F01/F06/F08/F10 对生产算法的改动已全部回退为候选，仅保留 `dynamicOwner.js`、`incrementalReturn.js`、`earningsCashPaths.js` 作为研究候选模块。
+**采用轨道 A**：恢复 `valuationV4.js`、`reasons.js`、`legal-messages.js` 及研究脚本到基线 `22b7934` 状态。F01/F06/F08/F10 对生产算法的改动已全部回退为候选，仅保留 `scripts/research/candidates/dynamicOwner.mjs`、`scripts/research/candidates/incrementalReturn.mjs`、`scripts/research/candidates/earningsCashPaths.mjs` 作为研究候选模块。
 
 **保留的改动**（不改变 `publishedValue()`）：
 - F02：银行试算继承 `residualFadeYears`（`DcfCalculator.vue`、`sensitivity.js`、`marginStress.js`）

@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest'
-import { useSymbolPreference } from '../../src/composables/useSymbolPreference'
+import { useSymbolPreference } from '../../scripts/research/candidates/useSymbolPreference.mjs'
 
 describe('per-symbol preference', () => {
   beforeEach(() => window.localStorage.clear())

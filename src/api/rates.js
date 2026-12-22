@@ -25,7 +25,7 @@ export const YIELD_QUERY = {
 
 const asEntry = (row, source) => {
   const value = Number(row?.value)
-  if (!Number.isFinite(value) || value <= 0) return null
+  if (!Number.isFinite(value)) return null
   return { value, asOf: row.as_of || row.asOf || null, source, tenor: row.tenor || '10Y' }
 }
 

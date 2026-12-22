@@ -6,7 +6,7 @@
 
 1. `src/lib/dcf.js` 的 `calGr2fv` 是冻结的闭式解，由 `tests/unit/kernel-parity.test.js` 锁住、不再改动；页面估值用同文件的 `presentValue` 与 `residualIncomeValue`。显示层只读它们的结果，不写回。
 2. 任何用户可见的行为差异必须写进 `DEVIATIONS.md`，并带理由。
-3. 页面/组件可以在显示层格式化内核结果，但不得改写内核输出。测量同理（`lib/measure.js`）。
+3. 页面/组件可以在显示层格式化内核结果，但不得改写内核输出。测量候选同理（`scripts/research/candidates/measure.mjs`）。
 
 ## 分层与允许的依赖方向
 

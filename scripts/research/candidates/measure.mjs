@@ -6,7 +6,7 @@
 // out-of-range paths; a decline is a reported reason, never a throw.
 //
 // Contract (docs/CALCULATION.md): a metric is either a number or null with a stable reason.
-import { div, mul } from './arith'
+import { div, mul } from '../../../src/lib/arith.js'
 
 export const ReturnMethod = Object.freeze({
   POSITION: 'position',

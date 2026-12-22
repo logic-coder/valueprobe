@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { assessIncrementalReturn, EVIDENCE_TIER } from '../../src/lib/incrementalReturn.js'
+import { assessIncrementalReturn, EVIDENCE_TIER } from '../../scripts/research/candidates/incrementalReturn.mjs'
 
 // Helper: build annual rows with eps_without_nri and book_value_per_share.
 const rows = (data) => data.map(([date, eps, bvps]) => ({ date, eps_without_nri: eps, book_value_per_share: bvps }))

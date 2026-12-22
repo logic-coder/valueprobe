@@ -16,6 +16,8 @@ import {
   pauseSignalPolicy,
   verifySignalPolicy,
 } from '../../scripts/signal-policy.mjs'
+import { MANIFEST_PATH } from '../../scripts/lib/policy-artifact.mjs'
+import { PUBLISH_PATH, isPublishReady } from '../../scripts/lib/publish-gate.mjs'
 import {
   evaluateSignalEligibility,
   meetsMarginThreshold,
@@ -186,24 +188,37 @@ describe('production V4.4 comparable signal policy artifact', () => {
   it('switches active and paused states with one shared CLI selector and is idempotent', () => {
     const dir = mkdtempSync(join(tmpdir(), 'v44-signal-state-'))
     tempRoots.push(dir)
+    cpSync(resolve(root, 'public/data'), join(dir, 'public/data'), { recursive: true })
     cpSync(resolve(root, 'scripts/research/baseline-2026-12-20'), join(dir, 'scripts/research/baseline-2026-12-20'), { recursive: true })
-    mkdirSync(join(dir, 'public/data/intrinsic'), { recursive: true })
-    copyFileSync(resolve(root, 'public/data/intrinsic/v3.json'), join(dir, 'public/data/intrinsic/v3.json'))
-    copyFileSync(resolve(root, 'public/data/intrinsic/v3-current.json'), join(dir, 'public/data/intrinsic/v3-current.json'))
-    copyFileSync(resolve(root, 'public/data/intrinsic/v4.json'), join(dir, 'public/data/intrinsic/v4.json'))
-    copyFileSync(resolve(root, SIGNAL_OUT), join(dir, SIGNAL_OUT))
+    copyFileSync(resolve(root, 'scripts/watchlist.json'), join(dir, 'scripts/watchlist.json'))
     const select = (state) => JSON.parse(execFileSync(process.execPath, [resolve(root, 'scripts/signal-policy.mjs'), '--select', state], { cwd: dir, encoding: 'utf8' }))
-    if (JSON.parse(readFileSync(join(dir, SIGNAL_OUT), 'utf8')).state === 'paused') expect(select('active')).toMatchObject({ state: 'active', changed: true })
+    const releaseReady = (signalText) => {
+      const artifact = JSON.parse(readFileSync(join(dir, 'public/data/intrinsic/v4.json'), 'utf8'))
+      const manifest = JSON.parse(readFileSync(join(dir, MANIFEST_PATH), 'utf8'))
+      const publish = JSON.parse(readFileSync(join(dir, PUBLISH_PATH), 'utf8'))
+      expect(manifest.files.find((file) => file.name === 'signals.json')).toEqual({
+        name: 'signals.json', bytes: Buffer.byteLength(signalText), sha256: createHash('sha256').update(signalText).digest('hex'),
+      })
+      expect(isPublishReady(publish, artifact, manifest)).toBe(true)
+      return publish
+    }
+    const initial = JSON.parse(readFileSync(join(dir, SIGNAL_OUT), 'utf8'))
+    const initialPublish = JSON.parse(readFileSync(join(dir, PUBLISH_PATH), 'utf8'))
+    if (initial.state === 'paused') expect(select('active')).toMatchObject({ state: 'active', changed: true, metadataChanged: true })
     const activeText = readFileSync(join(dir, SIGNAL_OUT), 'utf8')
-    expect(select('paused')).toMatchObject({ state: 'paused', changed: true })
+    const activePublish = releaseReady(activeText)
+    if (initial.state === 'paused') expect(activePublish.previousBatch).toBe(initialPublish.batch)
+    expect(select('paused')).toMatchObject({ state: 'paused', changed: true, metadataChanged: true })
     const pausedText = readFileSync(join(dir, SIGNAL_OUT), 'utf8')
     expect(JSON.parse(pausedText)).toMatchObject({ state: 'paused', summary: { signals: 0, retainedSignals: 85 } })
-    expect(select('paused').changed).toBe(false)
+    const pausedPublish = releaseReady(pausedText)
+    expect(pausedPublish.previousBatch).toBe(activePublish.batch)
+    expect(select('paused')).toMatchObject({ changed: false, metadataChanged: false })
     expect(readFileSync(join(dir, SIGNAL_OUT), 'utf8')).toBe(pausedText)
     expect(verifySignalPolicy(dir)).toMatchObject({ ok: true, state: 'paused' })
     expect(select('active')).toMatchObject({ state: 'active', changed: true })
     expect(readFileSync(join(dir, SIGNAL_OUT), 'utf8')).toBe(activeText)
-    expect(select('active').changed).toBe(false)
+    expect(select('active')).toMatchObject({ changed: false, metadataChanged: false })
     expect(verifySignalPolicy(dir)).toMatchObject({ ok: true, state: 'active' })
   })
 })

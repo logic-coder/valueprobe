@@ -53,6 +53,17 @@ describe('risk-free rates', () => {
     expect(result.USD).toMatchObject({ value: 5.1, source: 'bundled' })
   })
 
+  it('keeps zero and negative snapshot yields instead of falling back to the bundle', async () => {
+    get.mockRejectedValue(new Error('offline'))
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue({
+      ok: true,
+      json: async () => ({ USD: { value: 0, as_of: '2026-12-18' }, CNY: { value: -0.2, as_of: '2026-12-18' } }),
+    }))
+    const result = await api.getRiskFreeRates()
+    expect(result.USD).toMatchObject({ value: 0, source: 'snapshot' })
+    expect(result.CNY).toMatchObject({ value: -0.2, source: 'snapshot' })
+  })
+
   it('serves the bundled DCF view without a request', async () => {
     const view = await api.getView(1983)
     expect(get).not.toHaveBeenCalled()

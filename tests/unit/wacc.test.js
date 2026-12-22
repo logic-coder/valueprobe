@@ -17,5 +17,9 @@ describe('build-up discount rate', () => {
   it('rounds to whole percent and rejects junk', () => {
     expect(buildUpRate({ riskFree: 5, erp: 5.5, beta: 1, sizePremium: 0 })).toBe(11)
     expect(buildUpRate({ riskFree: 'x' })).toBeNull()
+    expect(buildUpRate({ riskFree: '' })).toBeNull()
+    expect(buildUpRate({ riskFree: null })).toBeNull()
+    expect(buildUpRate({ riskFree: 5, erp: '' })).toBeNull()
+    expect(buildUpRate({ riskFree: 0 })).toBe(5)
   })
 })

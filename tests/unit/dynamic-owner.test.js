@@ -6,7 +6,7 @@ import {
   supportedGrowth,
   impliedGrowthDynamic,
   DYNAMIC_OWNER_VERSION,
-} from '../../src/lib/dynamicOwner.js'
+} from '../../scripts/research/candidates/dynamicOwner.mjs'
 
 // T01 and T02 use forecastYears=0 (pure terminal perpetuity), so no fade path.
 

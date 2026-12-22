@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { buildFinancialCsv, financialsFilename } from '../../src/lib/financials'
+import { buildFinancialCsv, financialsFilename } from '../../scripts/research/candidates/financials.mjs'
 
 const view = { children: [{ name: 'revenue_per_share', display_name: '每股收入' }, { name: 'eps', display_name: '每股收益' }] }
 const financials = {

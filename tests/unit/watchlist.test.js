@@ -36,6 +36,7 @@ describe('watchlist', () => {
     expect(readWatchlist()).toEqual(['NASDAQ:AAPL', 'SHSE:601398'])
     expect(importWatchlist('[ "NYSE:KO", "junk" ]')).toEqual(['NYSE:KO', 'NASDAQ:AAPL', 'SHSE:601398'])
     expect(importWatchlist('not json')).toHaveLength(3)
+    expect(importWatchlist('{"symbols":"NASDAQ:AAPL"}')).toEqual(['NYSE:KO', 'NASDAQ:AAPL', 'SHSE:601398'])
   })
 
   it('keeps the newest forty entries only', () => {
