@@ -665,5 +665,5 @@ EDGAR 有些公司的年度加权平均股数全部按百万或千股申报；�
 
 - 结果：`publish.status=ok`、`mode=all`、`scope=targeted`、batch `8b3f1d7b…`、previousBatch `d9eddd49…`；v4 有值/拒绝仍 888/231，22 个 entry 的 status/value 与 warning 计数均未变，`value` 不变未改任何投资结论；信号仍 paused / 0 当前 / 85 保留。`NYSE:NVR` 的报价从 4857.2/2026-12-18 更新为 4834.72/2026-12-21，v4 value 8181.48 不变，margin 40.63%→40.91%；故 `signals.json` 和 lastQualified sha 更新。
 - 仍待办：启发式扫描尚有 9 个 flagged：AMRX、FOXA、TEM、CHWY、IX、LOAR、NVR、PKX、WF。NVR 的 500+/3000+ 每股值是合法的（高价低股本），其余 8 个需继续逐个判断，不能直接当作已修复。
-- 位置：22 个刷新快照、`public/data/{catalog.json,intrinsic/v4.json,intrinsic/v3-current.json,manifest.json,publish.json,signals.json}`、`scripts/research/v4-v44-unit-refresh-sweep-2026-12-22.json`。
+- 位置：22 个刷新快照、`public/data/{catalog.json,intrinsic/v4.json,intrinsic/v3-current.json,manifest.json,publish.json,signals.json}`、`scripts/research/v4-v44-unit-refresh-sweep-2026-12-22.json`；9 个剩余 flagged 的逐项状态与最近三年字段见 [V4_V44_UNIT_RESIDUAL_TRIAGE_2026-12-22.md](V4_V44_UNIT_RESIDUAL_TRIAGE_2026-12-22.md)。
 - 测试：全量单测与 data gate 通过；`tests/unit/v44-spy2011-one-shot.test.js` 现固定到 sweep 记录的最终 sha。
