@@ -1,0 +1,1842 @@
+{
+  "schemaVersion": 1,
+  "role": "v4-refusal-root-cause-ledger",
+  "at": "2026-12-22",
+  "status": "read-only-replay",
+  "artifact": {
+    "path": "public/data/intrinsic/v4.json",
+    "generatedAt": "2026-12-22",
+    "policyVersion": "v4",
+    "policyHash": "d4373998216b7f5f90b5c41732f0721cfe3b6385a6d537db6b3e895ce04dc152",
+    "sha256": "26fc525d92a8823e13584d73233abecd7b6767a5196534d2dd2f504d5e3cf748"
+  },
+  "inputs": {
+    "rates": "public/data/rates.json",
+    "universe": 1119
+  },
+  "coverage": {
+    "valued": 888,
+    "refused": 231,
+    "refusalRate": 0.206434
+  },
+  "recordedReasonCounts": {
+    "NO_EPS": 11,
+    "NON_POSITIVE_EPS": 68,
+    "NON_POSITIVE_BASE": 37,
+    "NO_GROWTH": 125,
+    "INDUSTRY_MODEL_PENDING": 3,
+    "CASH_UNRECONCILED": 45,
+    "UNSTABLE_BASE_REGIME": 13,
+    "BASE_QUALITY_INSUFFICIENT": 11,
+    "UNIT_UNRECONCILED": 43
+  },
+  "exclusiveRootCauses": [
+    {
+      "id": "base-quality-insufficient",
+      "count": 11,
+      "shareOfRefused": 0.0476
+    },
+    {
+      "id": "cash-conflict",
+      "count": 45,
+      "shareOfRefused": 0.1948
+    },
+    {
+      "id": "eps-data-missing",
+      "count": 11,
+      "shareOfRefused": 0.0476
+    },
+    {
+      "id": "industry-model-pending",
+      "count": 3,
+      "shareOfRefused": 0.013
+    },
+    {
+      "id": "non-positive-eps",
+      "count": 68,
+      "shareOfRefused": 0.2944
+    },
+    {
+      "id": "normalized-base-nonpositive",
+      "count": 37,
+      "shareOfRefused": 0.1602
+    },
+    {
+      "id": "unit-unreconciled",
+      "count": 43,
+      "shareOfRefused": 0.1861
+    },
+    {
+      "id": "unstable-base-regime",
+      "count": 13,
+      "shareOfRefused": 0.0563
+    }
+  ],
+  "reasonCombinations": [
+    {
+      "reasons": "NON_POSITIVE_EPS+NO_GROWTH",
+      "count": 65
+    },
+    {
+      "reasons": "CASH_UNRECONCILED",
+      "count": 45
+    },
+    {
+      "reasons": "NON_POSITIVE_BASE+NO_GROWTH",
+      "count": 31
+    },
+    {
+      "reasons": "UNIT_UNRECONCILED",
+      "count": 29
+    },
+    {
+      "reasons": "NO_GROWTH+UNIT_UNRECONCILED",
+      "count": 14
+    },
+    {
+      "reasons": "UNSTABLE_BASE_REGIME",
+      "count": 13
+    },
+    {
+      "reasons": "NO_EPS+NO_GROWTH",
+      "count": 11
+    },
+    {
+      "reasons": "BASE_QUALITY_INSUFFICIENT",
+      "count": 7
+    },
+    {
+      "reasons": "NON_POSITIVE_BASE",
+      "count": 6
+    },
+    {
+      "reasons": "NO_GROWTH+BASE_QUALITY_INSUFFICIENT",
+      "count": 4
+    },
+    {
+      "reasons": "INDUSTRY_MODEL_PENDING",
+      "count": 3
+    },
+    {
+      "reasons": "NON_POSITIVE_EPS",
+      "count": 3
+    }
+  ],
+  "noGrowth": {
+    "total": 125,
+    "otherReasons": {
+      "BASE_QUALITY_INSUFFICIENT": 4,
+      "NON_POSITIVE_BASE": 31,
+      "NON_POSITIVE_EPS": 65,
+      "NO_EPS": 11,
+      "UNIT_UNRECONCILED": 14
+    },
+    "standalone": 0
+  },
+  "noEps": {
+    "count": 11,
+    "definition": "No annual EPS value exists in the snapshot.",
+    "symbols": [
+      {
+        "symbol": "NASDAQ:ABNB",
+        "name": "Airbnb, Inc.",
+        "annualEpsYears": 0,
+        "latestEps": null,
+        "latestFyEps": 0,
+        "cashMedian": null
+      },
+      {
+        "symbol": "NASDAQ:WMG",
+        "name": "Warner Music Group Corp.",
+        "annualEpsYears": 0,
+        "latestEps": null,
+        "latestFyEps": 0,
+        "cashMedian": 0.5968
+      },
+      {
+        "symbol": "NYSE:BEPC",
+        "name": "BROOKFIELD RENEWABLE CORPORATION",
+        "annualEpsYears": 0,
+        "latestEps": null,
+        "latestFyEps": 0,
+        "cashMedian": null
+      },
+      {
+        "symbol": "NYSE:HSY",
+        "name": "HERSHEY CO",
+        "annualEpsYears": 0,
+        "latestEps": null,
+        "latestFyEps": 0,
+        "cashMedian": 8.1901
+      },
+      {
+        "symbol": "NYSE:KKR",
+        "name": "KKR & Co. Inc.",
+        "annualEpsYears": 0,
+        "latestEps": null,
+        "latestFyEps": 0,
+        "cashMedian": null
+      },
+      {
+        "symbol": "NYSE:MGY",
+        "name": "Magnolia Oil & Gas Corp",
+        "annualEpsYears": 0,
+        "latestEps": null,
+        "latestFyEps": 0,
+        "cashMedian": null
+      },
+      {
+        "symbol": "NYSE:MPLX",
+        "name": "MPLX LP",
+        "annualEpsYears": 0,
+        "latestEps": null,
+        "latestFyEps": 0,
+        "cashMedian": 4.4026
+      },
+      {
+        "symbol": "NYSE:PJT",
+        "name": "PJT Partners Inc.",
+        "annualEpsYears": 0,
+        "latestEps": null,
+        "latestFyEps": 0,
+        "cashMedian": 19.372
+      },
+      {
+        "symbol": "NYSE:RYAN",
+        "name": "RYAN SPECIALTY HOLDINGS, INC.",
+        "annualEpsYears": 0,
+        "latestEps": null,
+        "latestFyEps": 0,
+        "cashMedian": 4.6847
+      },
+      {
+        "symbol": "NYSE:TS",
+        "name": "Tenaris SA",
+        "annualEpsYears": 0,
+        "latestEps": null,
+        "latestFyEps": 0,
+        "cashMedian": null
+      },
+      {
+        "symbol": "NYSE:UHAL",
+        "name": "U-Haul Holding Company",
+        "annualEpsYears": 0,
+        "latestEps": null,
+        "latestFyEps": 0,
+        "cashMedian": null
+      }
+    ]
+  },
+  "normalizedBaseNonpositive": {
+    "count": 37,
+    "definition": "Annual EPS exists, but the recency-weighted normalized base is not positive; relabelled from NO_EPS to NON_POSITIVE_BASE.",
+    "symbols": [
+      {
+        "symbol": "HKSE:00268",
+        "name": "金蝶国际",
+        "annualEpsYears": 20,
+        "latestEps": 0.0808,
+        "latestFyEps": 0.0309
+      },
+      {
+        "symbol": "HKSE:06160",
+        "name": "百济神州",
+        "annualEpsYears": 10,
+        "latestEps": 4.6752,
+        "latestFyEps": 1.5609
+      },
+      {
+        "symbol": "HKSE:09626",
+        "name": "哔哩哔哩-W",
+        "annualEpsYears": 8,
+        "latestEps": 4.3323,
+        "latestFyEps": 3.2025
+      },
+      {
+        "symbol": "NASDAQ:ALAB",
+        "name": "Astera Labs, Inc.",
+        "annualEpsYears": 4,
+        "latestEps": 2.53,
+        "latestFyEps": 1.22
+      },
+      {
+        "symbol": "NASDAQ:ALNY",
+        "name": "ALNYLAM PHARMACEUTICALS, INC.",
+        "annualEpsYears": 7,
+        "latestEps": 2.33,
+        "latestFyEps": 2.33
+      },
+      {
+        "symbol": "NASDAQ:AMRX",
+        "name": "Amneal Pharmaceuticals, Inc.",
+        "annualEpsYears": 8,
+        "latestEps": 0.4,
+        "latestFyEps": 0.22
+      },
+      {
+        "symbol": "NASDAQ:CRWD",
+        "name": "CROWDSTRIKE HOLDINGS, INC.",
+        "annualEpsYears": 7,
+        "latestEps": -0.65,
+        "latestFyEps": -0.65
+      },
+      {
+        "symbol": "NASDAQ:CZR",
+        "name": "CAESARS ENTERTAINMENT, INC.",
+        "annualEpsYears": 10,
+        "latestEps": -2.61,
+        "latestFyEps": -2.42
+      },
+      {
+        "symbol": "NASDAQ:GRAB",
+        "name": "GRAB HOLDINGS LIMITED",
+        "annualEpsYears": 7,
+        "latestEps": 0.06,
+        "latestFyEps": 0.06
+      },
+      {
+        "symbol": "NASDAQ:LITE",
+        "name": "Lumentum Holdings Inc.",
+        "annualEpsYears": 10,
+        "latestEps": -89.47,
+        "latestFyEps": -92.96
+      },
+      {
+        "symbol": "NASDAQ:MRNA",
+        "name": "Moderna, Inc.",
+        "annualEpsYears": 7,
+        "latestEps": -7.04,
+        "latestFyEps": -7.26
+      },
+      {
+        "symbol": "NASDAQ:RIOT",
+        "name": "RIOT PLATFORMS, INC.",
+        "annualEpsYears": 6,
+        "latestEps": -4.12,
+        "latestFyEps": -1.95
+      },
+      {
+        "symbol": "NASDAQ:SLAB",
+        "name": "SILICON LABORATORIES INC.",
+        "annualEpsYears": 10,
+        "latestEps": -0.6,
+        "latestFyEps": -1.98
+      },
+      {
+        "symbol": "NASDAQ:SMTC",
+        "name": "SEMTECH CORP",
+        "annualEpsYears": 10,
+        "latestEps": 2.51,
+        "latestFyEps": -0.46
+      },
+      {
+        "symbol": "NASDAQ:TTWO",
+        "name": "TAKE-TWO INTERACTIVE SOFTWARE, INC.",
+        "annualEpsYears": 10,
+        "latestEps": -1.29,
+        "latestFyEps": -1.62
+      },
+      {
+        "symbol": "NASDAQ:VSAT",
+        "name": "VIASAT, INC.",
+        "annualEpsYears": 10,
+        "latestEps": -0.68,
+        "latestFyEps": -0.25
+      },
+      {
+        "symbol": "NASDAQ:VTRS",
+        "name": "VIATRIS INC.",
+        "annualEpsYears": 8,
+        "latestEps": -0.53,
+        "latestFyEps": -3
+      },
+      {
+        "symbol": "NASDAQ:ZG",
+        "name": "ZILLOW GROUP, INC.",
+        "annualEpsYears": 7,
+        "latestEps": -0.5,
+        "latestFyEps": 0.09
+      },
+      {
+        "symbol": "NYSE:ADT",
+        "name": "ADT Inc.",
+        "annualEpsYears": 4,
+        "latestEps": -0.57,
+        "latestFyEps": 0
+      },
+      {
+        "symbol": "NYSE:AHR",
+        "name": "American Healthcare REIT, Inc.",
+        "annualEpsYears": 7,
+        "latestEps": 0.49,
+        "latestFyEps": 0.42
+      },
+      {
+        "symbol": "NYSE:APG",
+        "name": "APi Group Corporation",
+        "annualEpsYears": 7,
+        "latestEps": -0.56,
+        "latestFyEps": -0.69
+      },
+      {
+        "symbol": "NYSE:BA",
+        "name": "THE BOEING COMPANY",
+        "annualEpsYears": 10,
+        "latestEps": 9.69,
+        "latestFyEps": 2.48
+      },
+      {
+        "symbol": "NYSE:BAX",
+        "name": "BAXTER INTERNATIONAL INC.",
+        "annualEpsYears": 10,
+        "latestEps": -1.42,
+        "latestFyEps": -1.87
+      },
+      {
+        "symbol": "NYSE:BIO",
+        "name": "BIO-RAD LABORATORIES, INC.",
+        "annualEpsYears": 10,
+        "latestEps": 37.64,
+        "latestFyEps": 27.85
+      },
+      {
+        "symbol": "NYSE:BLCO",
+        "name": "Bausch & Lomb Corp",
+        "annualEpsYears": 6,
+        "latestEps": -0.32,
+        "latestFyEps": -1.02
+      },
+      {
+        "symbol": "NYSE:BMNR",
+        "name": "BITMINE IMMERSION TECHNOLOGIES, INC.",
+        "annualEpsYears": 6,
+        "latestEps": -13.11,
+        "latestFyEps": -13.11
+      },
+      {
+        "symbol": "NYSE:ELAN",
+        "name": "Elanco Animal Health Incorporated",
+        "annualEpsYears": 9,
+        "latestEps": -0.3,
+        "latestFyEps": -0.47
+      },
+      {
+        "symbol": "NYSE:HR",
+        "name": "HEALTHCARE REALTY TRUST INCORPORATED",
+        "annualEpsYears": 10,
+        "latestEps": -0.14,
+        "latestFyEps": -0.71
+      },
+      {
+        "symbol": "NYSE:IFF",
+        "name": "INTERNATIONAL FLAVORS & FRAGRANCES INC",
+        "annualEpsYears": 10,
+        "latestEps": -1.41,
+        "latestFyEps": -1.41
+      },
+      {
+        "symbol": "NYSE:MAC",
+        "name": "MACERICH CO",
+        "annualEpsYears": 10,
+        "latestEps": -0.37,
+        "latestFyEps": -0.78
+      },
+      {
+        "symbol": "NYSE:OSCR",
+        "name": "Oscar Health, Inc.",
+        "annualEpsYears": 7,
+        "latestEps": 2.25,
+        "latestFyEps": -1.69
+      },
+      {
+        "symbol": "NYSE:PATH",
+        "name": "UiPath, Inc.",
+        "annualEpsYears": 7,
+        "latestEps": 0.49,
+        "latestFyEps": 0.52
+      },
+      {
+        "symbol": "NYSE:RDDT",
+        "name": "Reddit, Inc.",
+        "annualEpsYears": 4,
+        "latestEps": 4.9,
+        "latestFyEps": 2.62
+      },
+      {
+        "symbol": "NYSE:RNG",
+        "name": "RingCentral, Inc.",
+        "annualEpsYears": 7,
+        "latestEps": 7.6,
+        "latestFyEps": 0.48
+      },
+      {
+        "symbol": "NYSE:SJM",
+        "name": "The J. M. Smucker Company",
+        "annualEpsYears": 10,
+        "latestEps": 2.2,
+        "latestFyEps": -1.3
+      },
+      {
+        "symbol": "NYSE:TEVA",
+        "name": "TEVA PHARMACEUTICAL INDUSTRIES LIMITED",
+        "annualEpsYears": 10,
+        "latestEps": 0.43,
+        "latestFyEps": 1.21
+      },
+      {
+        "symbol": "NYSE:TWLO",
+        "name": "TWILIO INC.",
+        "annualEpsYears": 7,
+        "latestEps": 7.96,
+        "latestFyEps": 0.21
+      }
+    ]
+  },
+  "cashConflict": {
+    "total": 45,
+    "cashAboveEarnings": 40,
+    "earningsAboveCash": 5,
+    "inputSbcKnown": 45,
+    "samePeriodSbc": 43,
+    "samePeriod": [
+      {
+        "symbol": "NASDAQ:CART",
+        "gapPct": 239.1181,
+        "cashAboveEarnings": true,
+        "samePeriodSbc": true
+      },
+      {
+        "symbol": "NASDAQ:CELH",
+        "gapPct": 318.3206,
+        "cashAboveEarnings": true,
+        "samePeriodSbc": true
+      },
+      {
+        "symbol": "NASDAQ:DASH",
+        "gapPct": 409.6679,
+        "cashAboveEarnings": true,
+        "samePeriodSbc": true
+      },
+      {
+        "symbol": "NASDAQ:DDOG",
+        "gapPct": 563.1068,
+        "cashAboveEarnings": true,
+        "samePeriodSbc": true
+      },
+      {
+        "symbol": "NASDAQ:FORM",
+        "gapPct": -81.8479,
+        "cashAboveEarnings": false,
+        "samePeriodSbc": true
+      },
+      {
+        "symbol": "NASDAQ:HAS",
+        "gapPct": 271.108,
+        "cashAboveEarnings": true,
+        "samePeriodSbc": true
+      },
+      {
+        "symbol": "NASDAQ:LFUS",
+        "gapPct": 226.6929,
+        "cashAboveEarnings": true,
+        "samePeriodSbc": true
+      },
+      {
+        "symbol": "NASDAQ:MIDD",
+        "gapPct": 242.9913,
+        "cashAboveEarnings": true,
+        "samePeriodSbc": false
+      },
+      {
+        "symbol": "NASDAQ:MRVL",
+        "gapPct": 238.4173,
+        "cashAboveEarnings": true,
+        "samePeriodSbc": true
+      },
+      {
+        "symbol": "NASDAQ:MU",
+        "gapPct": -94.4563,
+        "cashAboveEarnings": false,
+        "samePeriodSbc": true
+      },
+      {
+        "symbol": "NASDAQ:OKTA",
+        "gapPct": 1252.7233,
+        "cashAboveEarnings": true,
+        "samePeriodSbc": true
+      },
+      {
+        "symbol": "NASDAQ:ORLY",
+        "gapPct": 279.6399,
+        "cashAboveEarnings": true,
+        "samePeriodSbc": true
+      },
+      {
+        "symbol": "NASDAQ:PAGP",
+        "gapPct": 1133.7321,
+        "cashAboveEarnings": true,
+        "samePeriodSbc": true
+      },
+      {
+        "symbol": "NASDAQ:PANW",
+        "gapPct": 300.7622,
+        "cashAboveEarnings": true,
+        "samePeriodSbc": true
+      },
+      {
+        "symbol": "NASDAQ:RDNT",
+        "gapPct": 1273.9726,
+        "cashAboveEarnings": true,
+        "samePeriodSbc": true
+      },
+      {
+        "symbol": "NASDAQ:SIGI",
+        "gapPct": 221.237,
+        "cashAboveEarnings": true,
+        "samePeriodSbc": true
+      },
+      {
+        "symbol": "NASDAQ:SIRI",
+        "gapPct": 3850.4854,
+        "cashAboveEarnings": true,
+        "samePeriodSbc": true
+      },
+      {
+        "symbol": "NASDAQ:TXN",
+        "gapPct": -74.6227,
+        "cashAboveEarnings": false,
+        "samePeriodSbc": true
+      },
+      {
+        "symbol": "NASDAQ:VIAV",
+        "gapPct": 413.5922,
+        "cashAboveEarnings": true,
+        "samePeriodSbc": true
+      },
+      {
+        "symbol": "NASDAQ:WDAY",
+        "gapPct": 256.7285,
+        "cashAboveEarnings": true,
+        "samePeriodSbc": true
+      },
+      {
+        "symbol": "NYSE:ABBV",
+        "gapPct": 206.4684,
+        "cashAboveEarnings": true,
+        "samePeriodSbc": true
+      },
+      {
+        "symbol": "NYSE:AVTR",
+        "gapPct": 235.6659,
+        "cashAboveEarnings": true,
+        "samePeriodSbc": true
+      },
+      {
+        "symbol": "NYSE:BMY",
+        "gapPct": 366.3801,
+        "cashAboveEarnings": true,
+        "samePeriodSbc": true
+      },
+      {
+        "symbol": "NYSE:BOX",
+        "gapPct": 228.9474,
+        "cashAboveEarnings": true,
+        "samePeriodSbc": true
+      },
+      {
+        "symbol": "NYSE:BXP",
+        "gapPct": 272.5422,
+        "cashAboveEarnings": true,
+        "samePeriodSbc": true
+      },
+      {
+        "symbol": "NYSE:CPNG",
+        "gapPct": 327.5132,
+        "cashAboveEarnings": true,
+        "samePeriodSbc": true
+      },
+      {
+        "symbol": "NYSE:CRL",
+        "gapPct": 260.081,
+        "cashAboveEarnings": true,
+        "samePeriodSbc": true
+      },
+      {
+        "symbol": "NYSE:EDU",
+        "gapPct": 773.1707,
+        "cashAboveEarnings": true,
+        "samePeriodSbc": true
+      },
+      {
+        "symbol": "NYSE:EL",
+        "gapPct": 926.2136,
+        "cashAboveEarnings": true,
+        "samePeriodSbc": true
+      },
+      {
+        "symbol": "NYSE:ETSY",
+        "gapPct": 428.2508,
+        "cashAboveEarnings": true,
+        "samePeriodSbc": true
+      },
+      {
+        "symbol": "NYSE:EW",
+        "gapPct": -69.0969,
+        "cashAboveEarnings": false,
+        "samePeriodSbc": true
+      },
+      {
+        "symbol": "NYSE:F",
+        "gapPct": 1028.1818,
+        "cashAboveEarnings": true,
+        "samePeriodSbc": true
+      },
+      {
+        "symbol": "NYSE:FIS",
+        "gapPct": 458.554,
+        "cashAboveEarnings": true,
+        "samePeriodSbc": true
+      },
+      {
+        "symbol": "NYSE:HAL",
+        "gapPct": 633.3333,
+        "cashAboveEarnings": true,
+        "samePeriodSbc": false
+      },
+      {
+        "symbol": "NYSE:HUBS",
+        "gapPct": 11908.3333,
+        "cashAboveEarnings": true,
+        "samePeriodSbc": true
+      },
+      {
+        "symbol": "NYSE:HXL",
+        "gapPct": 461.2069,
+        "cashAboveEarnings": true,
+        "samePeriodSbc": true
+      },
+      {
+        "symbol": "NYSE:LLY",
+        "gapPct": -77.029,
+        "cashAboveEarnings": false,
+        "samePeriodSbc": true
+      },
+      {
+        "symbol": "NYSE:LYV",
+        "gapPct": 411.6056,
+        "cashAboveEarnings": true,
+        "samePeriodSbc": true
+      },
+      {
+        "symbol": "NYSE:OSK",
+        "gapPct": 215.3752,
+        "cashAboveEarnings": true,
+        "samePeriodSbc": true
+      },
+      {
+        "symbol": "NYSE:OUT",
+        "gapPct": 417.2414,
+        "cashAboveEarnings": true,
+        "samePeriodSbc": true
+      },
+      {
+        "symbol": "NYSE:OWL",
+        "gapPct": 1432.948,
+        "cashAboveEarnings": true,
+        "samePeriodSbc": true
+      },
+      {
+        "symbol": "NYSE:P",
+        "gapPct": 274.7088,
+        "cashAboveEarnings": true,
+        "samePeriodSbc": true
+      },
+      {
+        "symbol": "NYSE:PR",
+        "gapPct": 280.0213,
+        "cashAboveEarnings": true,
+        "samePeriodSbc": true
+      },
+      {
+        "symbol": "NYSE:PRMB",
+        "gapPct": 2860,
+        "cashAboveEarnings": true,
+        "samePeriodSbc": true
+      },
+      {
+        "symbol": "NYSE:VFC",
+        "gapPct": 353.4442,
+        "cashAboveEarnings": true,
+        "samePeriodSbc": true
+      }
+    ]
+  },
+  "probes": {
+    "unitFlagCleared": {
+      "note": "Clear only unit_unreconciled and recompute from the existing snapshot. Does not establish that the underlying share basis is correct.",
+      "summary": {
+        "total": 43,
+        "wouldBeValued": 15,
+        "wouldBePointEstimate": 5,
+        "wouldRemainOtherRefusal": 21,
+        "wouldRemainUnitRefused": 7
+      },
+      "rows": [
+        {
+          "symbol": "NASDAQ:CHYM",
+          "originalReasons": [
+            "NO_GROWTH",
+            "UNIT_UNRECONCILED"
+          ],
+          "outcome": "other-refusal",
+          "reasons": [
+            "NON_POSITIVE_EPS",
+            "NO_GROWTH"
+          ],
+          "unitFlag": true,
+          "perShareCurrency": "USD",
+          "quoteCurrency": "USD"
+        },
+        {
+          "symbol": "NASDAQ:COKE",
+          "originalReasons": [
+            "UNIT_UNRECONCILED"
+          ],
+          "outcome": "other-refusal",
+          "reasons": [
+            "CASH_UNRECONCILED"
+          ],
+          "unitFlag": true,
+          "perShareCurrency": "USD",
+          "quoteCurrency": "USD"
+        },
+        {
+          "symbol": "NASDAQ:CRWV",
+          "originalReasons": [
+            "NO_GROWTH",
+            "UNIT_UNRECONCILED"
+          ],
+          "outcome": "other-refusal",
+          "reasons": [
+            "NON_POSITIVE_EPS",
+            "NO_GROWTH"
+          ],
+          "unitFlag": true,
+          "perShareCurrency": "USD",
+          "quoteCurrency": "USD"
+        },
+        {
+          "symbol": "NASDAQ:DBX",
+          "originalReasons": [
+            "UNIT_UNRECONCILED"
+          ],
+          "outcome": "valued",
+          "reasons": [],
+          "unitFlag": true,
+          "perShareCurrency": "USD",
+          "quoteCurrency": "USD",
+          "value": 63.84,
+          "comparability": "comparable",
+          "pointEstimateAllowed": true
+        },
+        {
+          "symbol": "NASDAQ:FOXA",
+          "originalReasons": [
+            "UNIT_UNRECONCILED"
+          ],
+          "outcome": "other-refusal",
+          "reasons": [
+            "BASE_QUALITY_INSUFFICIENT"
+          ],
+          "unitFlag": true,
+          "perShareCurrency": "USD",
+          "quoteCurrency": "USD"
+        },
+        {
+          "symbol": "NASDAQ:FWONA",
+          "originalReasons": [
+            "UNIT_UNRECONCILED"
+          ],
+          "outcome": "other-refusal",
+          "reasons": [
+            "CASH_UNRECONCILED"
+          ],
+          "unitFlag": true,
+          "perShareCurrency": "USD",
+          "quoteCurrency": "USD"
+        },
+        {
+          "symbol": "NASDAQ:GLXY",
+          "originalReasons": [
+            "NO_GROWTH",
+            "UNIT_UNRECONCILED"
+          ],
+          "outcome": "other-refusal",
+          "reasons": [
+            "NO_EPS",
+            "NO_GROWTH"
+          ],
+          "unitFlag": true,
+          "perShareCurrency": "USD",
+          "quoteCurrency": "USD"
+        },
+        {
+          "symbol": "NASDAQ:KMB",
+          "originalReasons": [
+            "UNIT_UNRECONCILED"
+          ],
+          "outcome": "valued",
+          "reasons": [],
+          "unitFlag": true,
+          "perShareCurrency": "USD",
+          "quoteCurrency": "USD",
+          "value": 70.37,
+          "comparability": "comparable",
+          "pointEstimateAllowed": true
+        },
+        {
+          "symbol": "NASDAQ:MSTR",
+          "originalReasons": [
+            "NO_GROWTH",
+            "UNIT_UNRECONCILED"
+          ],
+          "outcome": "other-refusal",
+          "reasons": [
+            "NON_POSITIVE_BASE",
+            "NO_GROWTH"
+          ],
+          "unitFlag": true,
+          "perShareCurrency": "USD",
+          "quoteCurrency": "USD"
+        },
+        {
+          "symbol": "NASDAQ:NAVN",
+          "originalReasons": [
+            "NO_GROWTH",
+            "UNIT_UNRECONCILED"
+          ],
+          "outcome": "other-refusal",
+          "reasons": [
+            "NON_POSITIVE_EPS",
+            "NO_GROWTH"
+          ],
+          "unitFlag": true,
+          "perShareCurrency": "USD",
+          "quoteCurrency": "USD"
+        },
+        {
+          "symbol": "NASDAQ:NTSK",
+          "originalReasons": [
+            "NO_GROWTH",
+            "UNIT_UNRECONCILED"
+          ],
+          "outcome": "other-refusal",
+          "reasons": [
+            "NON_POSITIVE_EPS",
+            "NO_GROWTH"
+          ],
+          "unitFlag": true,
+          "perShareCurrency": "USD",
+          "quoteCurrency": "USD"
+        },
+        {
+          "symbol": "NASDAQ:SITM",
+          "originalReasons": [
+            "NO_GROWTH",
+            "UNIT_UNRECONCILED"
+          ],
+          "outcome": "other-refusal",
+          "reasons": [
+            "NON_POSITIVE_BASE",
+            "NO_GROWTH"
+          ],
+          "unitFlag": true,
+          "perShareCurrency": "USD",
+          "quoteCurrency": "USD"
+        },
+        {
+          "symbol": "NASDAQ:SNDK",
+          "originalReasons": [
+            "UNIT_UNRECONCILED"
+          ],
+          "outcome": "valued",
+          "reasons": [],
+          "unitFlag": true,
+          "perShareCurrency": "USD",
+          "quoteCurrency": "USD",
+          "value": 347.28,
+          "comparability": "scenario",
+          "pointEstimateAllowed": false
+        },
+        {
+          "symbol": "NASDAQ:SUPN",
+          "originalReasons": [
+            "UNIT_UNRECONCILED"
+          ],
+          "outcome": "valued",
+          "reasons": [],
+          "unitFlag": true,
+          "perShareCurrency": "USD",
+          "quoteCurrency": "USD",
+          "value": 6.67,
+          "comparability": "scenario",
+          "pointEstimateAllowed": false
+        },
+        {
+          "symbol": "NASDAQ:TCOM",
+          "originalReasons": [
+            "UNIT_UNRECONCILED"
+          ],
+          "outcome": "unit-still-unresolved",
+          "reasons": [
+            "UNIT_UNRECONCILED"
+          ],
+          "unitFlag": false,
+          "perShareCurrency": "CNY",
+          "quoteCurrency": "USD"
+        },
+        {
+          "symbol": "NASDAQ:TEM",
+          "originalReasons": [
+            "NO_GROWTH",
+            "UNIT_UNRECONCILED"
+          ],
+          "outcome": "other-refusal",
+          "reasons": [
+            "NON_POSITIVE_EPS",
+            "NO_GROWTH"
+          ],
+          "unitFlag": true,
+          "perShareCurrency": "USD",
+          "quoteCurrency": "USD"
+        },
+        {
+          "symbol": "NASDAQ:TPG",
+          "originalReasons": [
+            "NO_GROWTH",
+            "UNIT_UNRECONCILED"
+          ],
+          "outcome": "other-refusal",
+          "reasons": [
+            "NON_POSITIVE_EPS",
+            "NO_GROWTH"
+          ],
+          "unitFlag": true,
+          "perShareCurrency": "USD",
+          "quoteCurrency": "USD"
+        },
+        {
+          "symbol": "NASDAQ:VNOM",
+          "originalReasons": [
+            "UNIT_UNRECONCILED"
+          ],
+          "outcome": "valued",
+          "reasons": [],
+          "unitFlag": true,
+          "perShareCurrency": "USD",
+          "quoteCurrency": "USD",
+          "value": 21.71,
+          "comparability": "scenario",
+          "pointEstimateAllowed": false
+        },
+        {
+          "symbol": "NYSE:AMX",
+          "originalReasons": [
+            "UNIT_UNRECONCILED"
+          ],
+          "outcome": "unit-still-unresolved",
+          "reasons": [
+            "UNIT_UNRECONCILED"
+          ],
+          "unitFlag": false,
+          "perShareCurrency": "MXN",
+          "quoteCurrency": "USD"
+        },
+        {
+          "symbol": "NYSE:ARES",
+          "originalReasons": [
+            "NO_GROWTH",
+            "UNIT_UNRECONCILED"
+          ],
+          "outcome": "other-refusal",
+          "reasons": [
+            "NO_EPS",
+            "NO_GROWTH"
+          ],
+          "unitFlag": true,
+          "perShareCurrency": "USD",
+          "quoteCurrency": "USD"
+        },
+        {
+          "symbol": "NYSE:BBUC",
+          "originalReasons": [
+            "UNIT_UNRECONCILED"
+          ],
+          "outcome": "valued",
+          "reasons": [],
+          "unitFlag": true,
+          "perShareCurrency": "USD",
+          "quoteCurrency": "USD",
+          "value": 29.62,
+          "comparability": "scenario",
+          "pointEstimateAllowed": false
+        },
+        {
+          "symbol": "NYSE:BCH",
+          "originalReasons": [
+            "UNIT_UNRECONCILED"
+          ],
+          "outcome": "unit-still-unresolved",
+          "reasons": [
+            "UNIT_UNRECONCILED"
+          ],
+          "unitFlag": true,
+          "perShareCurrency": "CLP",
+          "quoteCurrency": "USD"
+        },
+        {
+          "symbol": "NYSE:CRCL",
+          "originalReasons": [
+            "UNIT_UNRECONCILED"
+          ],
+          "outcome": "other-refusal",
+          "reasons": [
+            "CASH_UNRECONCILED"
+          ],
+          "unitFlag": true,
+          "perShareCurrency": "USD",
+          "quoteCurrency": "USD"
+        },
+        {
+          "symbol": "NYSE:CVNA",
+          "originalReasons": [
+            "UNIT_UNRECONCILED"
+          ],
+          "outcome": "other-refusal",
+          "reasons": [
+            "CASH_UNRECONCILED"
+          ],
+          "unitFlag": true,
+          "perShareCurrency": "USD",
+          "quoteCurrency": "USD"
+        },
+        {
+          "symbol": "NYSE:EGO",
+          "originalReasons": [
+            "UNIT_UNRECONCILED"
+          ],
+          "outcome": "valued",
+          "reasons": [],
+          "unitFlag": true,
+          "perShareCurrency": "USD",
+          "quoteCurrency": "USD",
+          "value": 3.99,
+          "comparability": "scenario",
+          "pointEstimateAllowed": false
+        },
+        {
+          "symbol": "NYSE:EQX",
+          "originalReasons": [
+            "UNIT_UNRECONCILED"
+          ],
+          "outcome": "valued",
+          "reasons": [],
+          "unitFlag": true,
+          "perShareCurrency": "USD",
+          "quoteCurrency": "USD",
+          "value": 4.21,
+          "comparability": "scenario",
+          "pointEstimateAllowed": false
+        },
+        {
+          "symbol": "NYSE:FIG",
+          "originalReasons": [
+            "NO_GROWTH",
+            "UNIT_UNRECONCILED"
+          ],
+          "outcome": "other-refusal",
+          "reasons": [
+            "NON_POSITIVE_BASE",
+            "NO_GROWTH"
+          ],
+          "unitFlag": true,
+          "perShareCurrency": "USD",
+          "quoteCurrency": "USD"
+        },
+        {
+          "symbol": "NYSE:HGTY",
+          "originalReasons": [
+            "UNIT_UNRECONCILED"
+          ],
+          "outcome": "other-refusal",
+          "reasons": [
+            "CASH_UNRECONCILED"
+          ],
+          "unitFlag": true,
+          "perShareCurrency": "USD",
+          "quoteCurrency": "USD"
+        },
+        {
+          "symbol": "NYSE:HNGE",
+          "originalReasons": [
+            "NO_GROWTH",
+            "UNIT_UNRECONCILED"
+          ],
+          "outcome": "other-refusal",
+          "reasons": [
+            "NON_POSITIVE_EPS",
+            "NO_GROWTH"
+          ],
+          "unitFlag": true,
+          "perShareCurrency": "USD",
+          "quoteCurrency": "USD"
+        },
+        {
+          "symbol": "NYSE:HZN",
+          "originalReasons": [
+            "UNIT_UNRECONCILED"
+          ],
+          "outcome": "valued",
+          "reasons": [],
+          "unitFlag": true,
+          "perShareCurrency": "USD",
+          "quoteCurrency": "USD",
+          "value": 14.84,
+          "comparability": "scenario",
+          "pointEstimateAllowed": false
+        },
+        {
+          "symbol": "NYSE:IX",
+          "originalReasons": [
+            "UNIT_UNRECONCILED"
+          ],
+          "outcome": "unit-still-unresolved",
+          "reasons": [
+            "UNIT_UNRECONCILED"
+          ],
+          "unitFlag": false,
+          "perShareCurrency": "JPY",
+          "quoteCurrency": "USD"
+        },
+        {
+          "symbol": "NYSE:KNTK",
+          "originalReasons": [
+            "UNIT_UNRECONCILED"
+          ],
+          "outcome": "valued",
+          "reasons": [],
+          "unitFlag": true,
+          "perShareCurrency": "USD",
+          "quoteCurrency": "USD",
+          "value": 27.14,
+          "comparability": "comparable",
+          "pointEstimateAllowed": true
+        },
+        {
+          "symbol": "NYSE:LB",
+          "originalReasons": [
+            "UNIT_UNRECONCILED"
+          ],
+          "outcome": "other-refusal",
+          "reasons": [
+            "CASH_UNRECONCILED"
+          ],
+          "unitFlag": true,
+          "perShareCurrency": "USD",
+          "quoteCurrency": "USD"
+        },
+        {
+          "symbol": "NYSE:PKX",
+          "originalReasons": [
+            "UNIT_UNRECONCILED"
+          ],
+          "outcome": "unit-still-unresolved",
+          "reasons": [
+            "UNIT_UNRECONCILED"
+          ],
+          "unitFlag": true,
+          "perShareCurrency": "KRW",
+          "quoteCurrency": "USD"
+        },
+        {
+          "symbol": "NYSE:QSR",
+          "originalReasons": [
+            "UNIT_UNRECONCILED"
+          ],
+          "outcome": "valued",
+          "reasons": [],
+          "unitFlag": true,
+          "perShareCurrency": "USD",
+          "quoteCurrency": "USD",
+          "value": 52.93,
+          "comparability": "comparable",
+          "pointEstimateAllowed": true
+        },
+        {
+          "symbol": "NYSE:RKT",
+          "originalReasons": [
+            "UNIT_UNRECONCILED"
+          ],
+          "outcome": "valued",
+          "reasons": [],
+          "unitFlag": true,
+          "perShareCurrency": "USD",
+          "quoteCurrency": "USD",
+          "value": 4.96,
+          "comparability": "scenario",
+          "pointEstimateAllowed": false
+        },
+        {
+          "symbol": "NYSE:SBS",
+          "originalReasons": [
+            "UNIT_UNRECONCILED"
+          ],
+          "outcome": "unit-still-unresolved",
+          "reasons": [
+            "UNIT_UNRECONCILED"
+          ],
+          "unitFlag": true,
+          "perShareCurrency": "BRL",
+          "quoteCurrency": "USD"
+        },
+        {
+          "symbol": "NYSE:SF",
+          "originalReasons": [
+            "UNIT_UNRECONCILED"
+          ],
+          "outcome": "valued",
+          "reasons": [],
+          "unitFlag": true,
+          "perShareCurrency": "USD",
+          "quoteCurrency": "USD",
+          "value": 72.27,
+          "comparability": "comparable",
+          "pointEstimateAllowed": true
+        },
+        {
+          "symbol": "NYSE:SKYD",
+          "originalReasons": [
+            "NO_GROWTH",
+            "UNIT_UNRECONCILED"
+          ],
+          "outcome": "other-refusal",
+          "reasons": [
+            "NON_POSITIVE_EPS",
+            "NO_GROWTH"
+          ],
+          "unitFlag": true,
+          "perShareCurrency": "USD",
+          "quoteCurrency": "USD"
+        },
+        {
+          "symbol": "NYSE:TKO",
+          "originalReasons": [
+            "UNIT_UNRECONCILED"
+          ],
+          "outcome": "valued",
+          "reasons": [],
+          "unitFlag": true,
+          "perShareCurrency": "USD",
+          "quoteCurrency": "USD",
+          "value": 15.6,
+          "comparability": "non-comparable",
+          "pointEstimateAllowed": false
+        },
+        {
+          "symbol": "NYSE:V",
+          "originalReasons": [
+            "NO_GROWTH",
+            "UNIT_UNRECONCILED"
+          ],
+          "outcome": "other-refusal",
+          "reasons": [
+            "NO_EPS",
+            "NO_GROWTH"
+          ],
+          "unitFlag": true,
+          "perShareCurrency": "USD",
+          "quoteCurrency": "USD"
+        },
+        {
+          "symbol": "NYSE:VMRK",
+          "originalReasons": [
+            "UNIT_UNRECONCILED"
+          ],
+          "outcome": "valued",
+          "reasons": [],
+          "unitFlag": true,
+          "perShareCurrency": "USD",
+          "quoteCurrency": "USD",
+          "value": 27.49,
+          "comparability": "scenario",
+          "pointEstimateAllowed": false
+        },
+        {
+          "symbol": "NYSE:WF",
+          "originalReasons": [
+            "UNIT_UNRECONCILED"
+          ],
+          "outcome": "unit-still-unresolved",
+          "reasons": [
+            "UNIT_UNRECONCILED"
+          ],
+          "unitFlag": true,
+          "perShareCurrency": "KRW",
+          "quoteCurrency": "USD"
+        }
+      ]
+    },
+    "sbcAdjustedCash": {
+      "note": "Subtract share_based_comp_per_share from annual free_cash_flow_per_share, then recompute. SBC is already expensed in EPS; FCF is OCF-capex and generally adds it back. This is a shadow diagnosis, not an installed policy.",
+      "summary": {
+        "scope": "all entries with at least one matched FCF and SBC year; counterfactual only",
+        "testedEntries": 887,
+        "testedCashConflictRows": 43,
+        "untestedCashConflictRows": 2,
+        "affected": {
+          "valuedToValued": 687,
+          "valuedToRefused": 3,
+          "refusedToValued": 16,
+          "unchanged": 181
+        },
+        "valueShiftOver10Pct": 390,
+        "cashConflictCleared": 16,
+        "cashConflictClearedPointEstimate": 7,
+        "cashConflictStillRefused": 27,
+        "newlyRefused": [
+          "NASDAQ:ISRG CASH_UNRECONCILED",
+          "NASDAQ:TSLA CASH_UNRECONCILED",
+          "NYSE:DY CASH_UNRECONCILED"
+        ],
+        "newlyValued": [
+          "NASDAQ:CART",
+          "NASDAQ:DASH",
+          "NASDAQ:DDOG",
+          "NASDAQ:FORM",
+          "NASDAQ:MRVL",
+          "NASDAQ:MU",
+          "NASDAQ:OKTA",
+          "NASDAQ:PANW",
+          "NASDAQ:VIAV",
+          "NASDAQ:WDAY",
+          "NYSE:ABBV",
+          "NYSE:BOX",
+          "NYSE:CPNG",
+          "NYSE:HUBS",
+          "NYSE:OSK",
+          "NYSE:P"
+        ]
+      },
+      "cashConflictRows": [
+        {
+          "symbol": "NASDAQ:CART",
+          "outcome": "valued",
+          "reasons": [],
+          "value": 15.6,
+          "comparability": "comparable",
+          "pointEstimateAllowed": true
+        },
+        {
+          "symbol": "NASDAQ:CELH",
+          "outcome": "refused",
+          "reasons": [
+            "CASH_UNRECONCILED"
+          ],
+          "value": null,
+          "comparability": null,
+          "pointEstimateAllowed": false
+        },
+        {
+          "symbol": "NASDAQ:DASH",
+          "outcome": "valued",
+          "reasons": [],
+          "value": 25.61,
+          "comparability": "comparable",
+          "pointEstimateAllowed": true
+        },
+        {
+          "symbol": "NASDAQ:DDOG",
+          "outcome": "valued",
+          "reasons": [],
+          "value": 8.43,
+          "comparability": "non-comparable",
+          "pointEstimateAllowed": false
+        },
+        {
+          "symbol": "NASDAQ:FORM",
+          "outcome": "valued",
+          "reasons": [],
+          "value": 7.99,
+          "comparability": "non-comparable",
+          "pointEstimateAllowed": false
+        },
+        {
+          "symbol": "NASDAQ:HAS",
+          "outcome": "refused",
+          "reasons": [
+            "CASH_UNRECONCILED"
+          ],
+          "value": null,
+          "comparability": null,
+          "pointEstimateAllowed": false
+        },
+        {
+          "symbol": "NASDAQ:LFUS",
+          "outcome": "refused",
+          "reasons": [
+            "CASH_UNRECONCILED"
+          ],
+          "value": null,
+          "comparability": null,
+          "pointEstimateAllowed": false
+        },
+        {
+          "symbol": "NASDAQ:MIDD",
+          "outcome": "refused",
+          "reasons": [
+            "CASH_UNRECONCILED"
+          ],
+          "value": null,
+          "comparability": null,
+          "pointEstimateAllowed": false
+        },
+        {
+          "symbol": "NASDAQ:MRVL",
+          "outcome": "valued",
+          "reasons": [],
+          "value": 11.34,
+          "comparability": "non-comparable",
+          "pointEstimateAllowed": false
+        },
+        {
+          "symbol": "NASDAQ:MU",
+          "outcome": "valued",
+          "reasons": [],
+          "value": 59.87,
+          "comparability": "non-comparable",
+          "pointEstimateAllowed": false
+        },
+        {
+          "symbol": "NASDAQ:OKTA",
+          "outcome": "valued",
+          "reasons": [],
+          "value": 11.4,
+          "comparability": "non-comparable",
+          "pointEstimateAllowed": false
+        },
+        {
+          "symbol": "NASDAQ:ORLY",
+          "outcome": "refused",
+          "reasons": [
+            "CASH_UNRECONCILED"
+          ],
+          "value": null,
+          "comparability": null,
+          "pointEstimateAllowed": false
+        },
+        {
+          "symbol": "NASDAQ:PAGP",
+          "outcome": "refused",
+          "reasons": [
+            "CASH_UNRECONCILED"
+          ],
+          "value": null,
+          "comparability": null,
+          "pointEstimateAllowed": false
+        },
+        {
+          "symbol": "NASDAQ:PANW",
+          "outcome": "valued",
+          "reasons": [],
+          "value": 36.5,
+          "comparability": "non-comparable",
+          "pointEstimateAllowed": false
+        },
+        {
+          "symbol": "NASDAQ:RDNT",
+          "outcome": "refused",
+          "reasons": [
+            "CASH_UNRECONCILED"
+          ],
+          "value": null,
+          "comparability": null,
+          "pointEstimateAllowed": false
+        },
+        {
+          "symbol": "NASDAQ:SIGI",
+          "outcome": "refused",
+          "reasons": [
+            "CASH_UNRECONCILED"
+          ],
+          "value": null,
+          "comparability": null,
+          "pointEstimateAllowed": false
+        },
+        {
+          "symbol": "NASDAQ:SIRI",
+          "outcome": "refused",
+          "reasons": [
+            "CASH_UNRECONCILED"
+          ],
+          "value": null,
+          "comparability": null,
+          "pointEstimateAllowed": false
+        },
+        {
+          "symbol": "NASDAQ:TXN",
+          "outcome": "refused",
+          "reasons": [
+            "CASH_UNRECONCILED"
+          ],
+          "value": null,
+          "comparability": null,
+          "pointEstimateAllowed": false
+        },
+        {
+          "symbol": "NASDAQ:VIAV",
+          "outcome": "valued",
+          "reasons": [],
+          "value": 1.51,
+          "comparability": "non-comparable",
+          "pointEstimateAllowed": false
+        },
+        {
+          "symbol": "NASDAQ:WDAY",
+          "outcome": "valued",
+          "reasons": [],
+          "value": 35.56,
+          "comparability": "comparable",
+          "pointEstimateAllowed": true
+        },
+        {
+          "symbol": "NYSE:ABBV",
+          "outcome": "valued",
+          "reasons": [],
+          "value": 72.42,
+          "comparability": "comparable",
+          "pointEstimateAllowed": true
+        },
+        {
+          "symbol": "NYSE:AVTR",
+          "outcome": "refused",
+          "reasons": [
+            "CASH_UNRECONCILED"
+          ],
+          "value": null,
+          "comparability": null,
+          "pointEstimateAllowed": false
+        },
+        {
+          "symbol": "NYSE:BMY",
+          "outcome": "refused",
+          "reasons": [
+            "CASH_UNRECONCILED"
+          ],
+          "value": null,
+          "comparability": null,
+          "pointEstimateAllowed": false
+        },
+        {
+          "symbol": "NYSE:BOX",
+          "outcome": "valued",
+          "reasons": [],
+          "value": 10.87,
+          "comparability": "comparable",
+          "pointEstimateAllowed": true
+        },
+        {
+          "symbol": "NYSE:BXP",
+          "outcome": "refused",
+          "reasons": [
+            "CASH_UNRECONCILED"
+          ],
+          "value": null,
+          "comparability": null,
+          "pointEstimateAllowed": false
+        },
+        {
+          "symbol": "NYSE:CPNG",
+          "outcome": "valued",
+          "reasons": [],
+          "value": 3.7,
+          "comparability": "comparable",
+          "pointEstimateAllowed": true
+        },
+        {
+          "symbol": "NYSE:CRL",
+          "outcome": "refused",
+          "reasons": [
+            "CASH_UNRECONCILED"
+          ],
+          "value": null,
+          "comparability": null,
+          "pointEstimateAllowed": false
+        },
+        {
+          "symbol": "NYSE:EDU",
+          "outcome": "refused",
+          "reasons": [
+            "CASH_UNRECONCILED"
+          ],
+          "value": null,
+          "comparability": null,
+          "pointEstimateAllowed": false
+        },
+        {
+          "symbol": "NYSE:EL",
+          "outcome": "refused",
+          "reasons": [
+            "CASH_UNRECONCILED"
+          ],
+          "value": null,
+          "comparability": null,
+          "pointEstimateAllowed": false
+        },
+        {
+          "symbol": "NYSE:ETSY",
+          "outcome": "refused",
+          "reasons": [
+            "CASH_UNRECONCILED"
+          ],
+          "value": null,
+          "comparability": null,
+          "pointEstimateAllowed": false
+        },
+        {
+          "symbol": "NYSE:EW",
+          "outcome": "refused",
+          "reasons": [
+            "CASH_UNRECONCILED"
+          ],
+          "value": null,
+          "comparability": null,
+          "pointEstimateAllowed": false
+        },
+        {
+          "symbol": "NYSE:F",
+          "outcome": "refused",
+          "reasons": [
+            "CASH_UNRECONCILED"
+          ],
+          "value": null,
+          "comparability": null,
+          "pointEstimateAllowed": false
+        },
+        {
+          "symbol": "NYSE:FIS",
+          "outcome": "refused",
+          "reasons": [
+            "CASH_UNRECONCILED"
+          ],
+          "value": null,
+          "comparability": null,
+          "pointEstimateAllowed": false
+        },
+        {
+          "symbol": "NYSE:HUBS",
+          "outcome": "valued",
+          "reasons": [],
+          "value": 10.97,
+          "comparability": "non-comparable",
+          "pointEstimateAllowed": false
+        },
+        {
+          "symbol": "NYSE:HXL",
+          "outcome": "refused",
+          "reasons": [
+            "CASH_UNRECONCILED"
+          ],
+          "value": null,
+          "comparability": null,
+          "pointEstimateAllowed": false
+        },
+        {
+          "symbol": "NYSE:LLY",
+          "outcome": "refused",
+          "reasons": [
+            "CASH_UNRECONCILED"
+          ],
+          "value": null,
+          "comparability": null,
+          "pointEstimateAllowed": false
+        },
+        {
+          "symbol": "NYSE:LYV",
+          "outcome": "refused",
+          "reasons": [
+            "CASH_UNRECONCILED"
+          ],
+          "value": null,
+          "comparability": null,
+          "pointEstimateAllowed": false
+        },
+        {
+          "symbol": "NYSE:OSK",
+          "outcome": "valued",
+          "reasons": [],
+          "value": 43.75,
+          "comparability": "comparable",
+          "pointEstimateAllowed": true
+        },
+        {
+          "symbol": "NYSE:OUT",
+          "outcome": "refused",
+          "reasons": [
+            "CASH_UNRECONCILED"
+          ],
+          "value": null,
+          "comparability": null,
+          "pointEstimateAllowed": false
+        },
+        {
+          "symbol": "NYSE:OWL",
+          "outcome": "refused",
+          "reasons": [
+            "CASH_UNRECONCILED"
+          ],
+          "value": null,
+          "comparability": null,
+          "pointEstimateAllowed": false
+        },
+        {
+          "symbol": "NYSE:P",
+          "outcome": "valued",
+          "reasons": [],
+          "value": 5.82,
+          "comparability": "non-comparable",
+          "pointEstimateAllowed": false
+        },
+        {
+          "symbol": "NYSE:PR",
+          "outcome": "refused",
+          "reasons": [
+            "CASH_UNRECONCILED"
+          ],
+          "value": null,
+          "comparability": null,
+          "pointEstimateAllowed": false
+        },
+        {
+          "symbol": "NYSE:PRMB",
+          "outcome": "refused",
+          "reasons": [
+            "CASH_UNRECONCILED"
+          ],
+          "value": null,
+          "comparability": null,
+          "pointEstimateAllowed": false
+        },
+        {
+          "symbol": "NYSE:VFC",
+          "outcome": "refused",
+          "reasons": [
+            "CASH_UNRECONCILED"
+          ],
+          "value": null,
+          "comparability": null,
+          "pointEstimateAllowed": false
+        }
+      ]
+    }
+  }
+}

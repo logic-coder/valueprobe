@@ -41,3 +41,12 @@
 - SPY 2011-09-30 pre-registered before outcome (commit 45a62c4); entry 233 quotes → 192 V3 estimates → 26 V4.4 candidates. Outcome classification 166/192 resolved; one-shot V4.4 candidate8/24 overturned vs V3 19/51; estimate+3.92pp, lower95−8.47pp; missed-opportunity regression37.5pp -> decision retain-v3; no thresholds changed. Merged to main at 8b442ca.
 - After owner-approved priorities: applied reversible pause to production signals (0 current,85 lastQualified), refreshed manifest signal SHA/publish batch (partial62 preserved), updated tests to be state-aware, and recorded result docs. No push.
 - 2026-12-22 post hoc exploratory diagnostics (not confirmatory): V4.4 adds 0 signals, removes 34/60 V3-positive (11 overturned,6 supported,10 continuation,7 unresolved); 16 supported -> captures4, misses12 (6 additional misses vs V3), missed gate +37.5pp. Exclusions: 18 V4 point/comparability,1 historical,15 margin. Flags: LUV/HOG extreme v4 cash-per-share values; unresolved candidates MS/PRU. See `docs/V4_V44_SPY2011_EXPLORATORY_DIAGNOSTICS_2026-12-22.md`.
+
+## 2026-12-22 — refusal first-principles, round 1
+- Goal `goal-6f162da1-269f-493c-bf58-af433a3af7aa` active. Repo clean at f05abb9. v4 generatedAt 2026-12-22: 1119 universe, 888 valued, 231 refused. Reason counts re-read from artifact.
+- Read `src/lib/policy.js`, `src/lib/valuationBase.js`, `src/lib/valuationV4.js`, `src/lib/unreconciledUnits.js`, `src/lib/stockRecord.js`, `src/lib/policy-artifact.mjs`, relevant docs. Built a reproducible combinatorial view: reasons overlap, NO_GROWTH entirely derivative of base/unit gates. Provisional exclusive partition 43/140/45/3.
+- Read raw snapshots for representative names; temporary vite-node probes in scripts/research/tmp-unit-*.mjs (to remove before commit). Found unit counterfactual (15 would become valued; 5 pointEstimateAllowed; 14 still refused economically; 7 still FX). Found 37/48 NO_EPS carry annual EPS but have no positive normalized base, exposing wrong label. Need verify with permanent script.
+
+## 2026-12-22 — refusal round 1 close-out
+- Implemented `NON_POSITIVE_BASE` for 37 rows; all values/bands/margins unchanged. Regenerated v4/v3-current/manifest/publish/signals; added label-correction record. Added 2 unit test files and root-cause ledger/report; updated governance hash test to use new after-state record.
+- Verified: npm run verify exit 0 (114 files / 1087 tests; real 17; signals:check; data gate; smoke); verify:data --check-lineage all passed; Playwright 126 passed / 3 skipped. Goal objective achieved.

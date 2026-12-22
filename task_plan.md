@@ -46,3 +46,13 @@
 - Round 2–9 (2026-12-21): installed basis repair batch6778f4bb, 887 valued / 232 refused / 85 V4.4 signals. 41 remaining share-basis reviews. Next: identity archive replay (WTW etc.) and untouched cohort pre-registration; do not mark goal complete.
 - Rounds 10–17 (2026-12-21/22): identity-corrected synthesis, V4.4 forward-shadow registration, SPY 2011 untouched candidate→pre-registration→single negative read, merge to main, reversible pause of production signals. Goal complete.
 - Post-result exploratory diagnostics complete (not confirmatory): see `docs/V4_V44_SPY2011_EXPLORATORY_DIAGNOSTICS_2026-12-22.md`; no thresholds/primary changed.
+
+## 2026-12-22 new goal — 231 refused 的第一性原理研究
+- Goal `goal-6f162da1-269f-493c-bf58-af433a3af7aa`; round 1/256. Objective: research the most fundamental cause of the 231 refused and choose the best solution. Production state at start: `main` f05abb9, v4 1119 / 888 valued / 231 refused.
+- Work in phases: (1) audit the real decision tree and mutually exclusive root causes; (2) distinguish evidence defects, economic losses, and model disagreement; (3) compare remedies and implement only the defensible correction; (4) recreate artifacts/lineage and run gates; (5) report and close the goal only when the whole answer is verified.
+- Guardrail: do not lower policy thresholds just to raise coverage; signal screening stays paused after the failed SPY 2011 confirmation.
+
+### Round 1 conclusion — done
+- Root-cause ledger + report committed in the same round; `NO_EPS` semantic split to `NON_POSITIVE_BASE` (37 rows) applied without value changes.
+- Evidence: 231 = 140 no usable positive base / 45 cash conflict / 43 unit / 3 industry. NO_GROWTH never standalone (0/125). Counterfactual unit: 15 would value (5 point). SBC cash probe: 16 cleared among 43 same-period matched, 27 still refused, 2 untested; full probe changes 390 values by >10%, loses 3, so not installed.
+- Verification: verify chain passes (114 unit files / 1087 tests; real 17; signals:check; data gate all passed; smoke), `verify:data --check-lineage` passed, Playwright 126 passed / 3 skipped. Goal can be marked complete.

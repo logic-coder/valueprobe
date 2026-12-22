@@ -31,7 +31,7 @@ describe('quote units are reconciled from metadata, not symbol names', () => {
     const raw = load('NASDAQ:GRAB')
     expect(raw.unit_unreconciled).toBe(false)
     expect(quoteUnitReconciliation(raw)).toMatchObject({ ok: true, metadataComplete: true })
-    expect(policyValue(toStock(raw), { rates: rateRows, generatedAt: '2026-11-26' }).reasons).toEqual(expect.arrayContaining(['NO_EPS', 'NO_GROWTH']))
+    expect(policyValue(toStock(raw), { rates: rateRows, generatedAt: '2026-11-26' }).reasons).toEqual(expect.arrayContaining(['NON_POSITIVE_BASE', 'NO_GROWTH']))
   })
   it('does not let renaming a symbol bypass the same unit evidence', () => {
     const raw = { ...load('NYSE:SBS'), symbol: 'FAKE' }

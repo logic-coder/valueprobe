@@ -667,3 +667,12 @@ EDGAR 有些公司的年度加权平均股数全部按百万或千股申报；�
 - 仍待办：启发式扫描尚有 9 个 flagged：AMRX、FOXA、TEM、CHWY、IX、LOAR、NVR、PKX、WF。NVR 的 500+/3000+ 每股值是合法的（高价低股本），其余 8 个需继续逐个判断，不能直接当作已修复。
 - 位置：22 个刷新快照、`public/data/{catalog.json,intrinsic/v4.json,intrinsic/v3-current.json,manifest.json,publish.json,signals.json}`、`scripts/research/v4-v44-unit-refresh-sweep-2026-12-22.json`；9 个剩余 flagged 的逐项状态与最近三年字段见 [V4_V44_UNIT_RESIDUAL_TRIAGE_2026-12-22.md](V4_V44_UNIT_RESIDUAL_TRIAGE_2026-12-22.md)。
 - 测试：全量单测与 data gate 通过；`tests/unit/v44-spy2011-one-shot.test.js` 现固定到 sweep 记录的最终 sha。
+### D71 · 2026-12-22 拒绝语义修正：37 个 NO_EPS 改为 NON_POSITIVE_BASE
+
+`NO_EPS` 旧分支实际同时承载了“没有年度 EPS”和“有年度 EPS 但近因加权后的正常化基数为零/负数”两件事。2026-12-22 的 231 个 refused 中，48 个 `NO_EPS` 里只有 11 个真正没有任何年度 EPS；37 个有 EPS 且有正年，但加权基数为负。新增 `NON_POSITIVE_BASE`，其文案说明“有年度 EPS，但正常化盈利基数不为正”；`NO_EPS` 文案收窄为“没有可用的年度每股收益数据”，`NON_POSITIVE_EPS` 文案明确还需要没有干净正年。估值阈值、模型、价格、区间和 warning 均未改。
+
+- 结果：仍 888 valued / 231 refused；37 条仅有拒绝原因变化（`NO_EPS` → `NON_POSITIVE_BASE`），value/band/margin 无变化；原因计数变为 `NO_EPS 11`、`NON_POSITIVE_EPS 68`、`NON_POSITIVE_BASE 37`、`NO_GROWTH 125`、`CASH_UNRECONCILED 45`、`UNIT_UNRECONCILED 43`、`UNSTABLE_BASE_REGIME 13`、`BASE_QUALITY_INSUFFICIENT 11`、`INDUSTRY_MODEL_PENDING 3`。审计证据见 [V4_REFUSAL_FIRST_PRINCIPLES_2026-12-22.md](V4_REFUSAL_FIRST_PRINCIPLES_2026-12-22.md)，可复算账本 `scripts/research/v4-refused-root-cause-2026-12-22.json`。
+- 第一性原理审计（只读影子）：231 可排成互斥的 140 无可形成正盈利基数 / 45 现金与盈利估值冲突 / 43 单位未核验 / 3 行业方法待验证；125 个 NO_GROWTH 全部与另一个拒绝并存，单独 0 个。清掉 43 个单位标志的探针最多 15 个会出值，其中 5 个 `pointEstimateAllowed`；另外 7 个缺换算仍会拒绝。盈利/现金冲突 45 个中 40 个现金高于盈利，43 个有同期间 SBC；做 FCF−SBC 的影子探针（只诊断，非发布）16 个变有值（7 个可点估）、27 个仍拒绝、2 个无同期间 SBC 数据；全量 687 个原估值需重算、390 个变动超过 10%，并让 3 个已出值反转拒绝（ISRG、TSLA、DY），故未直接采用。
+- 发布：`npm run intrinsic` 后 `publish.status=rebuilt`、`mode=intrinsic`、`scope=all`，batch `d75a8092…`、previousBatch `8b3f1d7b…`，`generatedAt=2026-12-22`，rates 未请求；v3 frozen `v3.json` 未改，当前 v3 comparator 与 v4 同批重建；信号仍 paused / 0 当前 / 85 保留，保留行未变。
+- 位置：`src/lib/reasons.js`、`src/lib/valuationBase.js`、`src/i18n/legal-messages.js`、`docs/POLICY.md`、`docs/CALCULATION.md`、`tests/unit/refusal-semantics.test.js`、`tests/unit/unreconciled-units.test.js`、`tests/unit/v4-refused-root-cause.test.js`、公开工件与账本。
+- 验证：显式拒绝语义单测通过；根因账本 `--check` 通过；其余全量门禁见 `progress.md` 本轮记录。

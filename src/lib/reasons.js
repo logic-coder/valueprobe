@@ -6,6 +6,8 @@ export const REASON = Object.freeze({
   NO_SNAPSHOT: 'NO_SNAPSHOT',
   NO_EPS: 'NO_EPS',
   NON_POSITIVE_EPS: 'NON_POSITIVE_EPS',
+  // Annual EPS exists but the recency-weighted normalized base is zero or negative.
+  NON_POSITIVE_BASE: 'NON_POSITIVE_BASE',
   NO_GROWTH: 'NO_GROWTH',
   NO_BOOK: 'NO_BOOK',
   NOT_FINITE: 'NOT_FINITE',

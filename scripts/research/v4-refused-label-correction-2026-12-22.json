@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "role": "v4.4-refusal-label-correction-2026-12-22",
+  "at": "2026-12-22",
+  "status": "installed-local",
+  "basedOn": "scripts/research/v4-v44-unit-refresh-sweep-2026-12-22.json",
+  "reason": "NO_EPS was used for 37 rows that have annual EPS but a non-positive recency-weighted normalised base. Add NON_POSITIVE_BASE for that distinct state; values, bands, margins, warnings and thresholds are unchanged.",
+  "before": {
+    "v4GeneratedAt": "2026-12-22",
+    "valued": 888,
+    "refused": 231,
+    "v4Sha256": "3540054c376a2baf7aec83dc1c124e09b7cc2d86528588f9edec2ebf107a4486",
+    "signalsSha256": "688e65009869b09f2789c294a894c18ffd49e7bd26969cd4fc890b5aff050221",
+    "lastQualifiedSha256": "8baab6151d7273b8be2f04cf0dd11fa1d537d60221ae1b123499069548c01591",
+    "manifestSha256": "2fa9495dcc5d7808a1a3e12d58f8b28b0d5cddee21b0326ca7a14cf276ada9a3",
+    "publishSha256": "1cef927b1599f5cc1a3a6307f38efd289804474eba6637ac700daba43679e91a",
+    "publishStatus": "ok",
+    "batch": "8b3f1d7b0a82134827b5ced5305eb6877b97ce77160b541c737c566335eda8e1",
+    "previousBatch": "d9eddd498dcf97ddbc3f2a6885a3c2a26306382ae044c676e896ec57c45fd784"
+  },
+  "after": {
+    "v4GeneratedAt": "2026-12-22",
+    "valued": 888,
+    "refused": 231,
+    "v4Sha256": "26fc525d92a8823e13584d73233abecd7b6767a5196534d2dd2f504d5e3cf748",
+    "signalsSha256": "4962e62fe96cfe9e4d154b8de5c8cf5c63990fce66d1b65d771fc7e1504d6dcc",
+    "lastQualifiedSha256": "930734785a85a914147c05d76adcbfe1569c32b00d6b4e08dea7b08a32537f0a",
+    "manifestSha256": "5f7ef0f5a96268744d3146230cccb6d60c0e549601a262f92ef286b2bccd152a",
+    "publishSha256": "40c3920b744716cb120c0fa6c5865d7953fc926880b9b3f84947e58c263847c0",
+    "publishStatus": "rebuilt",
+    "publishPartial": 0,
+    "batch": "d75a8092acb395300fd8ad3aa1fe24f3d5b40c7fb7510185a72e0c2b0cab6e9b",
+    "previousBatch": "8b3f1d7b0a82134827b5ced5305eb6877b97ce77160b541c737c566335eda8e1",
+    "v3CurrentSha256": "72a8fd8cccf3dfc10af24b329fd6968ee31a0f6e8b347780b64d803d0003d1a8"
+  },
+  "changed": {
+    "entries": 37,
+    "values": 0,
+    "status": 0,
+    "coverageUnchanged": true,
+    "warningCountsUnchanged": true,
+    "reasonChanges": 37,
+    "beforeReasons": {
+      "NO_EPS": 48,
+      "NON_POSITIVE_EPS": 68,
+      "NO_GROWTH": 125,
+      "INDUSTRY_MODEL_PENDING": 3,
+      "CASH_UNRECONCILED": 45,
+      "UNSTABLE_BASE_REGIME": 13,
+      "BASE_QUALITY_INSUFFICIENT": 11,
+      "UNIT_UNRECONCILED": 43
+    },
+    "afterReasons": {
+      "NO_EPS": 11,
+      "NON_POSITIVE_EPS": 68,
+      "NON_POSITIVE_BASE": 37,
+      "NO_GROWTH": 125,
+      "INDUSTRY_MODEL_PENDING": 3,
+      "CASH_UNRECONCILED": 45,
+      "UNSTABLE_BASE_REGIME": 13,
+      "BASE_QUALITY_INSUFFICIENT": 11,
+      "UNIT_UNRECONCILED": 43
+    },
+    "newReason": "NON_POSITIVE_BASE"
+  },
+  "unchanged": {
+    "thresholds": true,
+    "signalState": true,
+    "currentSignals": 0,
+    "retainedSignals": 85,
+    "lastQualifiedRows": true
+  }
+}

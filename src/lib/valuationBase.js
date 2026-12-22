@@ -627,6 +627,11 @@ export function selectOfficialBase (stock, { financial = false } = {}) {
     hasCleanPositive: normalized.hasCleanPositive,
     knownNonPositive,
   })
+  // A mixed-sign EPS history can contain a clean positive year and still produce
+  // a zero/negative recency-weighted base. That is not missing EPS data: keep
+  // the no-positive-base meaning instead of sending it through policyValue's
+  // `earningsSide === null` NO_EPS branch.
+  if (!refusal && earningsBase === null) refusal = 'NON_POSITIVE_BASE'
   // A missing quality label is a data gap, not evidence that the business has
   // no earning power. When the latest complete year is merely unknown and
   // same-fiscal-year cash is positive with explicit dates on both sides, the
