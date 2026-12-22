@@ -45,3 +45,4 @@
 
 - Round 2–9 (2026-12-21): installed basis repair batch6778f4bb, 887 valued / 232 refused / 85 V4.4 signals. 41 remaining share-basis reviews. Next: identity archive replay (WTW etc.) and untouched cohort pre-registration; do not mark goal complete.
 - Rounds 10–17 (2026-12-21/22): identity-corrected synthesis, V4.4 forward-shadow registration, SPY 2011 untouched candidate→pre-registration→single negative read, merge to main, reversible pause of production signals. Goal complete.
+- Post-result exploratory diagnostics complete (not confirmatory): see `docs/V4_V44_SPY2011_EXPLORATORY_DIAGNOSTICS_2026-12-22.md`; no thresholds/primary changed.

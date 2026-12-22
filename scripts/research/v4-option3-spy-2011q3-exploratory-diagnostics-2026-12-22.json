@@ -1,0 +1,1122 @@
+{
+  "schemaVersion": 1,
+  "role": "v4.4-spy2011-exploratory-posthoc-diagnostics",
+  "at": "2026-12-22",
+  "status": "exploratory-posthoc-not-confirmatory-no-threshold-change",
+  "sourceFiles": {
+    "scripts/research/v4-evidence/spy-500-v4-entry-replay-2011q3.json": "e6ee0f5a7f4329545e9cc275771c9af330f3aed008ff55bae5a89897bbd33829",
+    "scripts/research/v4-evidence/spy-500-v4-outcome-preview-2011q3.json": "30146dab048673f1be0b506f81fb0d91f0273a4ef264c49dca21e48f88f79a0b",
+    "scripts/research/v4-option3-spy-2011q3-score.json": "5476b74e8c635dd591cdcfc5d0722221745165ccbc77ed0ee6d25009e169d2c8",
+    "scripts/research/v4-option3-spy-2011q3-preregistration.json": "93236f112ba78236c815c063586eae2fa3d45edac6ca14ab3a4b9699b63a829b"
+  },
+  "frozenPrimary": {
+    "estimate": 0.03921568627450983,
+    "lower95": -0.08473389355742295,
+    "upper95": 0.15515771526001707,
+    "baseRate": 0.37254901960784315,
+    "candidateRate": 0.3333333333333333,
+    "clusters": 51,
+    "validReplicates": 2000,
+    "decision": "retain-v3",
+    "failedGates": [
+      "maximumMissedOpportunityRegression"
+    ]
+  },
+  "allEstimates": {
+    "n": 192,
+    "classification": {
+      "continuation-dependent": 73,
+      "overturned": 77,
+      "insufficient-evidence": 26,
+      "supported": 16
+    }
+  },
+  "baselineVsCandidate": {
+    "baselineV3Positive": {
+      "n": 60,
+      "classification": {
+        "overturned": 19,
+        "continuation-dependent": 22,
+        "supported": 10,
+        "insufficient-evidence": 9
+      },
+      "resolved": 51,
+      "overturnRate": 0.37254901960784315
+    },
+    "v44Candidates": {
+      "n": 26,
+      "classification": {
+        "supported": 4,
+        "continuation-dependent": 12,
+        "overturned": 8,
+        "insufficient-evidence": 2
+      },
+      "resolved": 24,
+      "overturnRate": 0.3333333333333333
+    },
+    "baselinePositiveRemovedByV44": {
+      "n": 34,
+      "classification": {
+        "overturned": 11,
+        "continuation-dependent": 10,
+        "insufficient-evidence": 7,
+        "supported": 6
+      },
+      "resolved": 27,
+      "overturnRate": 0.4074074074074074
+    },
+    "nonBaselineEstimates": {
+      "n": 132,
+      "classification": {
+        "continuation-dependent": 51,
+        "overturned": 58,
+        "insufficient-evidence": 17,
+        "supported": 6
+      }
+    },
+    "removedShareOfBaseline": 0.5666666666666667,
+    "addedByV44": 0
+  },
+  "missedOpportunity": {
+    "definition": "supported among all 192 v3 estimates; missed = not signaled by the arm (same denominator as frozen gate)",
+    "supportedAll": 16,
+    "captured": 4,
+    "missed": 12,
+    "baselineMissed": 6,
+    "candidateMissedRate": 0.75,
+    "baselineMissedRate": 0.375,
+    "regression": 0.375,
+    "missedGroups": {
+      "v3-below-price (also baseline-missed)": 6,
+      "both-margins-below-10%": 3,
+      "v4-point/quote-comparability exclusion": 2,
+      "v3-margin-below-10% only": 1
+    },
+    "missedRows": [
+      {
+        "ticker": "AMP",
+        "cik": 820027,
+        "outcome": "supported",
+        "price": 42.88,
+        "v3Value": 41.96,
+        "v4Value": 84.88,
+        "v3Margin": -0.0219,
+        "v4Margin": 0.4948,
+        "v3Positive": false,
+        "v4Signal": false,
+        "v4PointEstimateAllowed": true,
+        "comparability": "comparable",
+        "comparisonStatus": null,
+        "eligibilityReasons": [
+          "V3_MARGIN_BELOW_THRESHOLD"
+        ],
+        "missGroup": "v3-below-price (also baseline-missed)"
+      },
+      {
+        "ticker": "COF",
+        "cik": 927628,
+        "outcome": "supported",
+        "price": 41.53,
+        "v3Value": 21.49,
+        "v4Value": 21.49,
+        "v3Margin": -0.9325,
+        "v4Margin": -0.9325,
+        "v3Positive": false,
+        "v4Signal": false,
+        "v4PointEstimateAllowed": false,
+        "comparability": "scenario",
+        "comparisonStatus": "historical",
+        "eligibilityReasons": [
+          "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED"
+        ],
+        "missGroup": "v3-below-price (also baseline-missed)"
+      },
+      {
+        "ticker": "CINF",
+        "cik": 20286,
+        "outcome": "supported",
+        "price": 28.1,
+        "v3Value": 28.75,
+        "v4Value": 28.75,
+        "v3Margin": 0.0226,
+        "v4Margin": 0.0226,
+        "v3Positive": true,
+        "v4Signal": false,
+        "v4PointEstimateAllowed": true,
+        "comparability": "comparable",
+        "comparisonStatus": null,
+        "eligibilityReasons": [
+          "V3_MARGIN_BELOW_THRESHOLD",
+          "V4_MARGIN_BELOW_THRESHOLD"
+        ],
+        "missGroup": "both-margins-below-10%"
+      },
+      {
+        "ticker": "CMCSA",
+        "cik": 1166691,
+        "outcome": "supported",
+        "price": 21.75,
+        "v3Value": 21.53,
+        "v4Value": 23.09,
+        "v3Margin": -0.0102,
+        "v4Margin": 0.058,
+        "v3Positive": false,
+        "v4Signal": false,
+        "v4PointEstimateAllowed": true,
+        "comparability": "comparable",
+        "comparisonStatus": null,
+        "eligibilityReasons": [
+          "V3_MARGIN_BELOW_THRESHOLD",
+          "V4_MARGIN_BELOW_THRESHOLD"
+        ],
+        "missGroup": "v3-below-price (also baseline-missed)"
+      },
+      {
+        "ticker": "EOG",
+        "cik": 821189,
+        "outcome": "supported",
+        "price": 98.23,
+        "v3Value": 48.11,
+        "v4Value": 48.11,
+        "v3Margin": -1.0418,
+        "v4Margin": -1.0418,
+        "v3Positive": false,
+        "v4Signal": false,
+        "v4PointEstimateAllowed": false,
+        "comparability": "scenario",
+        "comparisonStatus": null,
+        "eligibilityReasons": [
+          "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED"
+        ],
+        "missGroup": "v3-below-price (also baseline-missed)"
+      },
+      {
+        "ticker": "FITB",
+        "cik": 35527,
+        "outcome": "supported",
+        "price": 11.22,
+        "v3Value": 11.58,
+        "v4Value": 11.58,
+        "v3Margin": 0.0311,
+        "v4Margin": 0.0311,
+        "v3Positive": true,
+        "v4Signal": false,
+        "v4PointEstimateAllowed": false,
+        "comparability": "scenario",
+        "comparisonStatus": null,
+        "eligibilityReasons": [
+          "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED"
+        ],
+        "missGroup": "v4-point/quote-comparability exclusion"
+      },
+      {
+        "ticker": "GILD",
+        "cik": 882095,
+        "outcome": "supported",
+        "price": 39.27,
+        "v3Value": 40.29,
+        "v4Value": 43.23,
+        "v3Margin": 0.0253,
+        "v4Margin": 0.0916,
+        "v3Positive": true,
+        "v4Signal": false,
+        "v4PointEstimateAllowed": true,
+        "comparability": "comparable",
+        "comparisonStatus": null,
+        "eligibilityReasons": [
+          "V3_MARGIN_BELOW_THRESHOLD",
+          "V4_MARGIN_BELOW_THRESHOLD"
+        ],
+        "missGroup": "both-margins-below-10%"
+      },
+      {
+        "ticker": "MU",
+        "cik": 723125,
+        "outcome": "supported",
+        "price": 5.64,
+        "v3Value": 4.54,
+        "v4Value": 10.27,
+        "v3Margin": -0.2423,
+        "v4Margin": 0.4508,
+        "v3Positive": false,
+        "v4Signal": false,
+        "v4PointEstimateAllowed": true,
+        "comparability": "comparable",
+        "comparisonStatus": null,
+        "eligibilityReasons": [
+          "V3_MARGIN_BELOW_THRESHOLD"
+        ],
+        "missGroup": "v3-below-price (also baseline-missed)"
+      },
+      {
+        "ticker": "LUV",
+        "cik": 92380,
+        "outcome": "supported",
+        "price": 7.93,
+        "v3Value": 6.08,
+        "v4Value": 5272371.68,
+        "v3Margin": -0.3043,
+        "v4Margin": 1,
+        "v3Positive": false,
+        "v4Signal": false,
+        "v4PointEstimateAllowed": true,
+        "comparability": "comparable",
+        "comparisonStatus": null,
+        "eligibilityReasons": [
+          "V3_MARGIN_BELOW_THRESHOLD"
+        ],
+        "missGroup": "v3-below-price (also baseline-missed)"
+      },
+      {
+        "ticker": "ALL",
+        "cik": 899051,
+        "outcome": "supported",
+        "price": 25.53,
+        "v3Value": 26.12,
+        "v4Value": 26.12,
+        "v3Margin": 0.0226,
+        "v4Margin": 0.0226,
+        "v3Positive": true,
+        "v4Signal": false,
+        "v4PointEstimateAllowed": true,
+        "comparability": "comparable",
+        "comparisonStatus": null,
+        "eligibilityReasons": [
+          "V3_MARGIN_BELOW_THRESHOLD",
+          "V4_MARGIN_BELOW_THRESHOLD"
+        ],
+        "missGroup": "both-margins-below-10%"
+      },
+      {
+        "ticker": "UNH",
+        "cik": 731766,
+        "outcome": "supported",
+        "price": 45.88,
+        "v3Value": 50.31,
+        "v4Value": 57.25,
+        "v3Margin": 0.0881,
+        "v4Margin": 0.1986,
+        "v3Positive": true,
+        "v4Signal": false,
+        "v4PointEstimateAllowed": true,
+        "comparability": "comparable",
+        "comparisonStatus": null,
+        "eligibilityReasons": [
+          "V3_MARGIN_BELOW_THRESHOLD"
+        ],
+        "missGroup": "v3-margin-below-10% only"
+      },
+      {
+        "ticker": "UNM",
+        "cik": 5513,
+        "outcome": "supported",
+        "price": 21.35,
+        "v3Value": 25.62,
+        "v4Value": 25.46,
+        "v3Margin": 0.1667,
+        "v4Margin": 0.1614,
+        "v3Positive": true,
+        "v4Signal": false,
+        "v4PointEstimateAllowed": false,
+        "comparability": "scenario",
+        "comparisonStatus": null,
+        "eligibilityReasons": [
+          "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED"
+        ],
+        "missGroup": "v4-point/quote-comparability exclusion"
+      }
+    ],
+    "baselineHitSupports": 10,
+    "ofBaselineHitSupportsMissed": 6
+  },
+  "v3PositiveExclusions": {
+    "n": 34,
+    "groups": {
+      "v4-point-or-comparability": 18,
+      "v3-margin-below-10% only": 8,
+      "both-margins-below-10%": 6,
+      "v4-margin-below-10% only": 1,
+      "v4-comparison-status-historical": 1
+    },
+    "rows": [
+      {
+        "ticker": "AMD",
+        "cik": 2488,
+        "outcome": "overturned",
+        "price": 5.32,
+        "v3Value": 6.59,
+        "v4Value": 6.59,
+        "v3Margin": 0.1927,
+        "v4Margin": 0.1927,
+        "v3Positive": true,
+        "v4Signal": false,
+        "v4PointEstimateAllowed": false,
+        "comparability": "scenario",
+        "comparisonStatus": null,
+        "eligibilityReasons": [
+          "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED"
+        ],
+        "exclusionGroup": "v4-point-or-comparability"
+      },
+      {
+        "ticker": "MO",
+        "cik": 764180,
+        "outcome": "continuation-dependent",
+        "price": 27.95,
+        "v3Value": 31.41,
+        "v4Value": 25.42,
+        "v3Margin": 0.1102,
+        "v4Margin": -0.0995,
+        "v3Positive": true,
+        "v4Signal": false,
+        "v4PointEstimateAllowed": false,
+        "comparability": "scenario",
+        "comparisonStatus": null,
+        "eligibilityReasons": [
+          "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED"
+        ],
+        "exclusionGroup": "v4-point-or-comparability"
+      },
+      {
+        "ticker": "ADM",
+        "cik": 7084,
+        "outcome": "insufficient-evidence",
+        "price": 29.06,
+        "v3Value": 43.23,
+        "v4Value": 30.75,
+        "v3Margin": 0.3278,
+        "v4Margin": 0.055,
+        "v3Positive": true,
+        "v4Signal": false,
+        "v4PointEstimateAllowed": false,
+        "comparability": "scenario",
+        "comparisonStatus": null,
+        "eligibilityReasons": [
+          "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED"
+        ],
+        "exclusionGroup": "v4-point-or-comparability"
+      },
+      {
+        "ticker": "T",
+        "cik": 732717,
+        "outcome": "continuation-dependent",
+        "price": 28.06,
+        "v3Value": 30.19,
+        "v4Value": 35.5,
+        "v3Margin": 0.0706,
+        "v4Margin": 0.2096,
+        "v3Positive": true,
+        "v4Signal": false,
+        "v4PointEstimateAllowed": true,
+        "comparability": "comparable",
+        "comparisonStatus": null,
+        "eligibilityReasons": [
+          "V3_MARGIN_BELOW_THRESHOLD"
+        ],
+        "exclusionGroup": "v3-margin-below-10% only"
+      },
+      {
+        "ticker": "BBY",
+        "cik": 764478,
+        "outcome": "insufficient-evidence",
+        "price": 27.86,
+        "v3Value": 31.57,
+        "v4Value": 27.67,
+        "v3Margin": 0.1175,
+        "v4Margin": -0.0069,
+        "v3Positive": true,
+        "v4Signal": false,
+        "v4PointEstimateAllowed": false,
+        "comparability": "scenario",
+        "comparisonStatus": null,
+        "eligibilityReasons": [
+          "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED"
+        ],
+        "exclusionGroup": "v4-point-or-comparability"
+      },
+      {
+        "ticker": "BMY",
+        "cik": 14272,
+        "outcome": "continuation-dependent",
+        "price": 31.5,
+        "v3Value": 43.23,
+        "v4Value": 33.63,
+        "v3Margin": 0.2713,
+        "v4Margin": 0.0633,
+        "v3Positive": true,
+        "v4Signal": false,
+        "v4PointEstimateAllowed": false,
+        "comparability": "scenario",
+        "comparisonStatus": null,
+        "eligibilityReasons": [
+          "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED"
+        ],
+        "exclusionGroup": "v4-point-or-comparability"
+      },
+      {
+        "ticker": "CCL",
+        "cik": 815097,
+        "outcome": "overturned",
+        "price": 32.05,
+        "v3Value": 37.14,
+        "v4Value": 12.84,
+        "v3Margin": 0.137,
+        "v4Margin": -1.4961,
+        "v3Positive": true,
+        "v4Signal": false,
+        "v4PointEstimateAllowed": false,
+        "comparability": "scenario",
+        "comparisonStatus": null,
+        "eligibilityReasons": [
+          "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED"
+        ],
+        "exclusionGroup": "v4-point-or-comparability"
+      },
+      {
+        "ticker": "CVX",
+        "cik": 93410,
+        "outcome": "overturned",
+        "price": 97.39,
+        "v3Value": 125.63,
+        "v4Value": 89.36,
+        "v3Margin": 0.2248,
+        "v4Margin": -0.0899,
+        "v3Positive": true,
+        "v4Signal": false,
+        "v4PointEstimateAllowed": false,
+        "comparability": "scenario",
+        "comparisonStatus": null,
+        "eligibilityReasons": [
+          "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED"
+        ],
+        "exclusionGroup": "v4-point-or-comparability"
+      },
+      {
+        "ticker": "CINF",
+        "cik": 20286,
+        "outcome": "supported",
+        "price": 28.1,
+        "v3Value": 28.75,
+        "v4Value": 28.75,
+        "v3Margin": 0.0226,
+        "v4Margin": 0.0226,
+        "v3Positive": true,
+        "v4Signal": false,
+        "v4PointEstimateAllowed": true,
+        "comparability": "comparable",
+        "comparisonStatus": null,
+        "eligibilityReasons": [
+          "V3_MARGIN_BELOW_THRESHOLD",
+          "V4_MARGIN_BELOW_THRESHOLD"
+        ],
+        "exclusionGroup": "both-margins-below-10%"
+      },
+      {
+        "ticker": "CSCO",
+        "cik": 858877,
+        "outcome": "continuation-dependent",
+        "price": 17.68,
+        "v3Value": 17.7,
+        "v4Value": 21.21,
+        "v3Margin": 0.0011,
+        "v4Margin": 0.1664,
+        "v3Positive": true,
+        "v4Signal": false,
+        "v4PointEstimateAllowed": true,
+        "comparability": "comparable",
+        "comparisonStatus": null,
+        "eligibilityReasons": [
+          "V3_MARGIN_BELOW_THRESHOLD"
+        ],
+        "exclusionGroup": "v3-margin-below-10% only"
+      },
+      {
+        "ticker": "DTE",
+        "cik": 936340,
+        "outcome": "insufficient-evidence",
+        "price": 50.94,
+        "v3Value": 54.28,
+        "v4Value": 54.28,
+        "v3Margin": 0.0615,
+        "v4Margin": 0.0615,
+        "v3Positive": true,
+        "v4Signal": false,
+        "v4PointEstimateAllowed": false,
+        "comparability": "scenario",
+        "comparisonStatus": null,
+        "eligibilityReasons": [
+          "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED"
+        ],
+        "exclusionGroup": "v4-point-or-comparability"
+      },
+      {
+        "ticker": "EMN",
+        "cik": 915389,
+        "outcome": "continuation-dependent",
+        "price": 37.03,
+        "v3Value": 49.43,
+        "v4Value": 44.74,
+        "v3Margin": 0.2509,
+        "v4Margin": 0.1723,
+        "v3Positive": true,
+        "v4Signal": false,
+        "v4PointEstimateAllowed": false,
+        "comparability": "scenario",
+        "comparisonStatus": null,
+        "eligibilityReasons": [
+          "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED"
+        ],
+        "exclusionGroup": "v4-point-or-comparability"
+      },
+      {
+        "ticker": "EIX",
+        "cik": 827052,
+        "outcome": "overturned",
+        "price": 38.2,
+        "v3Value": 49.36,
+        "v4Value": 49.36,
+        "v3Margin": 0.2261,
+        "v4Margin": 0.2261,
+        "v3Positive": true,
+        "v4Signal": false,
+        "v4PointEstimateAllowed": false,
+        "comparability": "scenario",
+        "comparisonStatus": null,
+        "eligibilityReasons": [
+          "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED"
+        ],
+        "exclusionGroup": "v4-point-or-comparability"
+      },
+      {
+        "ticker": "EMR",
+        "cik": 32604,
+        "outcome": "overturned",
+        "price": 49.1,
+        "v3Value": 52.82,
+        "v4Value": 59.8,
+        "v3Margin": 0.0704,
+        "v4Margin": 0.1789,
+        "v3Positive": true,
+        "v4Signal": false,
+        "v4PointEstimateAllowed": true,
+        "comparability": "comparable",
+        "comparisonStatus": null,
+        "eligibilityReasons": [
+          "V3_MARGIN_BELOW_THRESHOLD"
+        ],
+        "exclusionGroup": "v3-margin-below-10% only"
+      },
+      {
+        "ticker": "FITB",
+        "cik": 35527,
+        "outcome": "supported",
+        "price": 11.22,
+        "v3Value": 11.58,
+        "v4Value": 11.58,
+        "v3Margin": 0.0311,
+        "v4Margin": 0.0311,
+        "v3Positive": true,
+        "v4Signal": false,
+        "v4PointEstimateAllowed": false,
+        "comparability": "scenario",
+        "comparisonStatus": null,
+        "eligibilityReasons": [
+          "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED"
+        ],
+        "exclusionGroup": "v4-point-or-comparability"
+      },
+      {
+        "ticker": "FE",
+        "cik": 1031296,
+        "outcome": "overturned",
+        "price": 43.24,
+        "v3Value": 48.54,
+        "v4Value": 24.54,
+        "v3Margin": 0.1092,
+        "v4Margin": -0.762,
+        "v3Positive": true,
+        "v4Signal": false,
+        "v4PointEstimateAllowed": false,
+        "comparability": "scenario",
+        "comparisonStatus": null,
+        "eligibilityReasons": [
+          "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED"
+        ],
+        "exclusionGroup": "v4-point-or-comparability"
+      },
+      {
+        "ticker": "FLS",
+        "cik": 30625,
+        "outcome": "overturned",
+        "price": 96.01,
+        "v3Value": 102.77,
+        "v4Value": 83.81,
+        "v3Margin": 0.0658,
+        "v4Margin": -0.1456,
+        "v3Positive": true,
+        "v4Signal": false,
+        "v4PointEstimateAllowed": false,
+        "comparability": "scenario",
+        "comparisonStatus": null,
+        "eligibilityReasons": [
+          "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED"
+        ],
+        "exclusionGroup": "v4-point-or-comparability"
+      },
+      {
+        "ticker": "GILD",
+        "cik": 882095,
+        "outcome": "supported",
+        "price": 39.27,
+        "v3Value": 40.29,
+        "v4Value": 43.23,
+        "v3Margin": 0.0253,
+        "v4Margin": 0.0916,
+        "v3Positive": true,
+        "v4Signal": false,
+        "v4PointEstimateAllowed": true,
+        "comparability": "comparable",
+        "comparisonStatus": null,
+        "eligibilityReasons": [
+          "V3_MARGIN_BELOW_THRESHOLD",
+          "V4_MARGIN_BELOW_THRESHOLD"
+        ],
+        "exclusionGroup": "both-margins-below-10%"
+      },
+      {
+        "ticker": "HRB",
+        "cik": 12659,
+        "outcome": "continuation-dependent",
+        "price": 15.18,
+        "v3Value": 16.82,
+        "v4Value": 20.17,
+        "v3Margin": 0.0975,
+        "v4Margin": 0.2474,
+        "v3Positive": true,
+        "v4Signal": false,
+        "v4PointEstimateAllowed": true,
+        "comparability": "comparable",
+        "comparisonStatus": null,
+        "eligibilityReasons": [
+          "V3_MARGIN_BELOW_THRESHOLD"
+        ],
+        "exclusionGroup": "v3-margin-below-10% only"
+      },
+      {
+        "ticker": "HAS",
+        "cik": 46080,
+        "outcome": "continuation-dependent",
+        "price": 34.77,
+        "v3Value": 37.07,
+        "v4Value": 31.69,
+        "v3Margin": 0.062,
+        "v4Margin": -0.0972,
+        "v3Positive": true,
+        "v4Signal": false,
+        "v4PointEstimateAllowed": true,
+        "comparability": "comparable",
+        "comparisonStatus": null,
+        "eligibilityReasons": [
+          "V3_MARGIN_BELOW_THRESHOLD",
+          "V4_MARGIN_BELOW_THRESHOLD"
+        ],
+        "exclusionGroup": "both-margins-below-10%"
+      },
+      {
+        "ticker": "JPM",
+        "cik": 19617,
+        "outcome": "insufficient-evidence",
+        "price": 28.56,
+        "v3Value": 31.14,
+        "v4Value": 31.08,
+        "v3Margin": 0.0829,
+        "v4Margin": 0.0811,
+        "v3Positive": true,
+        "v4Signal": false,
+        "v4PointEstimateAllowed": true,
+        "comparability": "comparable",
+        "comparisonStatus": null,
+        "eligibilityReasons": [
+          "V3_MARGIN_BELOW_THRESHOLD",
+          "V4_MARGIN_BELOW_THRESHOLD"
+        ],
+        "exclusionGroup": "both-margins-below-10%"
+      },
+      {
+        "ticker": "LNC",
+        "cik": 59558,
+        "outcome": "insufficient-evidence",
+        "price": 18.49,
+        "v3Value": 22.97,
+        "v4Value": 22.97,
+        "v3Margin": 0.195,
+        "v4Margin": 0.195,
+        "v3Positive": true,
+        "v4Signal": false,
+        "v4PointEstimateAllowed": false,
+        "comparability": "scenario",
+        "comparisonStatus": null,
+        "eligibilityReasons": [
+          "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED"
+        ],
+        "exclusionGroup": "v4-point-or-comparability"
+      },
+      {
+        "ticker": "MCK",
+        "cik": 927653,
+        "outcome": "continuation-dependent",
+        "price": 78.69,
+        "v3Value": 87.1,
+        "v4Value": 95.94,
+        "v3Margin": 0.0966,
+        "v4Margin": 0.1798,
+        "v3Positive": true,
+        "v4Signal": false,
+        "v4PointEstimateAllowed": true,
+        "comparability": "comparable",
+        "comparisonStatus": null,
+        "eligibilityReasons": [
+          "V3_MARGIN_BELOW_THRESHOLD"
+        ],
+        "exclusionGroup": "v3-margin-below-10% only"
+      },
+      {
+        "ticker": "MRK",
+        "cik": 310158,
+        "outcome": "overturned",
+        "price": 34.48,
+        "v3Value": 39.29,
+        "v4Value": 37.13,
+        "v3Margin": 0.1224,
+        "v4Margin": 0.0714,
+        "v3Positive": true,
+        "v4Signal": false,
+        "v4PointEstimateAllowed": true,
+        "comparability": "comparable",
+        "comparisonStatus": null,
+        "eligibilityReasons": [
+          "V4_MARGIN_BELOW_THRESHOLD"
+        ],
+        "exclusionGroup": "v4-margin-below-10% only"
+      },
+      {
+        "ticker": "NEE",
+        "cik": 753308,
+        "outcome": "insufficient-evidence",
+        "price": 54.4,
+        "v3Value": 61.94,
+        "v4Value": 61.94,
+        "v3Margin": 0.1217,
+        "v4Margin": 0.1217,
+        "v3Positive": true,
+        "v4Signal": false,
+        "v4PointEstimateAllowed": false,
+        "comparability": "scenario",
+        "comparisonStatus": null,
+        "eligibilityReasons": [
+          "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED"
+        ],
+        "exclusionGroup": "v4-point-or-comparability"
+      },
+      {
+        "ticker": "OMC",
+        "cik": 29989,
+        "outcome": "continuation-dependent",
+        "price": 41.42,
+        "v3Value": 53.32,
+        "v4Value": 57.42,
+        "v3Margin": 0.2232,
+        "v4Margin": 0.2786,
+        "v3Positive": true,
+        "v4Signal": false,
+        "v4PointEstimateAllowed": true,
+        "comparability": "comparable",
+        "comparisonStatus": "historical",
+        "eligibilityReasons": [
+          "V3_QUOTE_HISTORICAL",
+          "V3_PUBLISHED_MARGIN_MISSING",
+          "V4_QUOTE_HISTORICAL",
+          "V4_PUBLISHED_MARGIN_MISSING"
+        ],
+        "exclusionGroup": "v4-comparison-status-historical"
+      },
+      {
+        "ticker": "BTU",
+        "cik": 1064728,
+        "outcome": "overturned",
+        "price": 34.32,
+        "v3Value": 35.67,
+        "v4Value": 40.72,
+        "v3Margin": 0.0378,
+        "v4Margin": 0.1572,
+        "v3Positive": true,
+        "v4Signal": false,
+        "v4PointEstimateAllowed": true,
+        "comparability": "comparable",
+        "comparisonStatus": null,
+        "eligibilityReasons": [
+          "V3_MARGIN_BELOW_THRESHOLD"
+        ],
+        "exclusionGroup": "v3-margin-below-10% only"
+      },
+      {
+        "ticker": "PCG",
+        "cik": 1004980,
+        "outcome": "overturned",
+        "price": 38.01,
+        "v3Value": 45.3,
+        "v4Value": 45.3,
+        "v3Margin": 0.1609,
+        "v4Margin": 0.1609,
+        "v3Positive": true,
+        "v4Signal": false,
+        "v4PointEstimateAllowed": false,
+        "comparability": "scenario",
+        "comparisonStatus": null,
+        "eligibilityReasons": [
+          "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED"
+        ],
+        "exclusionGroup": "v4-point-or-comparability"
+      },
+      {
+        "ticker": "PFG",
+        "cik": 1126328,
+        "outcome": "insufficient-evidence",
+        "price": 22.36,
+        "v3Value": 24.6,
+        "v4Value": 24.6,
+        "v3Margin": 0.0911,
+        "v4Margin": 0.0911,
+        "v3Positive": true,
+        "v4Signal": false,
+        "v4PointEstimateAllowed": true,
+        "comparability": "comparable",
+        "comparisonStatus": null,
+        "eligibilityReasons": [
+          "V3_MARGIN_BELOW_THRESHOLD",
+          "V4_MARGIN_BELOW_THRESHOLD"
+        ],
+        "exclusionGroup": "both-margins-below-10%"
+      },
+      {
+        "ticker": "THC",
+        "cik": 70318,
+        "outcome": "continuation-dependent",
+        "price": 4.36,
+        "v3Value": 16.87,
+        "v4Value": 16.87,
+        "v3Margin": 0.7416,
+        "v4Margin": 0.7416,
+        "v3Positive": true,
+        "v4Signal": false,
+        "v4PointEstimateAllowed": false,
+        "comparability": "scenario",
+        "comparisonStatus": null,
+        "eligibilityReasons": [
+          "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED"
+        ],
+        "exclusionGroup": "v4-point-or-comparability"
+      },
+      {
+        "ticker": "ALL",
+        "cik": 899051,
+        "outcome": "supported",
+        "price": 25.53,
+        "v3Value": 26.12,
+        "v4Value": 26.12,
+        "v3Margin": 0.0226,
+        "v4Margin": 0.0226,
+        "v3Positive": true,
+        "v4Signal": false,
+        "v4PointEstimateAllowed": true,
+        "comparability": "comparable",
+        "comparisonStatus": null,
+        "eligibilityReasons": [
+          "V3_MARGIN_BELOW_THRESHOLD",
+          "V4_MARGIN_BELOW_THRESHOLD"
+        ],
+        "exclusionGroup": "both-margins-below-10%"
+      },
+      {
+        "ticker": "WU",
+        "cik": 1365135,
+        "outcome": "overturned",
+        "price": 16.72,
+        "v3Value": 18.55,
+        "v4Value": 22.06,
+        "v3Margin": 0.0987,
+        "v4Margin": 0.2421,
+        "v3Positive": true,
+        "v4Signal": false,
+        "v4PointEstimateAllowed": true,
+        "comparability": "comparable",
+        "comparisonStatus": null,
+        "eligibilityReasons": [
+          "V3_MARGIN_BELOW_THRESHOLD"
+        ],
+        "exclusionGroup": "v3-margin-below-10% only"
+      },
+      {
+        "ticker": "UNH",
+        "cik": 731766,
+        "outcome": "supported",
+        "price": 45.88,
+        "v3Value": 50.31,
+        "v4Value": 57.25,
+        "v3Margin": 0.0881,
+        "v4Margin": 0.1986,
+        "v3Positive": true,
+        "v4Signal": false,
+        "v4PointEstimateAllowed": true,
+        "comparability": "comparable",
+        "comparisonStatus": null,
+        "eligibilityReasons": [
+          "V3_MARGIN_BELOW_THRESHOLD"
+        ],
+        "exclusionGroup": "v3-margin-below-10% only"
+      },
+      {
+        "ticker": "UNM",
+        "cik": 5513,
+        "outcome": "supported",
+        "price": 21.35,
+        "v3Value": 25.62,
+        "v4Value": 25.46,
+        "v3Margin": 0.1667,
+        "v4Margin": 0.1614,
+        "v3Positive": true,
+        "v4Signal": false,
+        "v4PointEstimateAllowed": false,
+        "comparability": "scenario",
+        "comparisonStatus": null,
+        "eligibilityReasons": [
+          "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED"
+        ],
+        "exclusionGroup": "v4-point-or-comparability"
+      }
+    ]
+  },
+  "borderline": {
+    "candidateNearestThreshold": [
+      {
+        "ticker": "AMGN",
+        "minMargin": 0.10818109610802228
+      },
+      {
+        "ticker": "PRU",
+        "minMargin": 0.1268865287870319
+      },
+      {
+        "ticker": "AAPL",
+        "minMargin": 0.12978594413095187
+      }
+    ],
+    "candidateNearestCountBelow15pp": 3,
+    "maximumSubgroupRegression": 0.0471,
+    "subgroupHeadroom": 0.0029,
+    "poweredSubgroupSectors": [
+      "Manufacturing"
+    ],
+    "worstLeaveOneOut": {
+      "excludedSector": "Manufacturing",
+      "candidateResolvedSignals": 11,
+      "baselineResolvedSignals": 27,
+      "primaryRateRegression": 0.0471,
+      "underpowered": false,
+      "regressionPassed": true
+    }
+  },
+  "unresolvedCandidates": [
+    {
+      "ticker": "MS",
+      "cik": 895421,
+      "classification": "insufficient-evidence",
+      "outcomeYears": 0,
+      "reasons": [
+        "V4_RESEARCH_INPUT_MISSING"
+      ],
+      "entryShares": 1927402132
+    },
+    {
+      "ticker": "PRU",
+      "cik": 1137774,
+      "classification": "insufficient-evidence",
+      "outcomeYears": 0,
+      "reasons": [
+        "V4_RESEARCH_INPUT_MISSING"
+      ],
+      "entryShares": 463000000
+    }
+  ],
+  "unresolvedAllReasons": {
+    "V4_RESEARCH_INPUT_MISSING": 20,
+    "V4_RESEARCH_NON_CONSECUTIVE_HISTORY": 4,
+    "no-facts-or-shares": 2
+  },
+  "qualityFlags": {
+    "rule": "arbitrary exploratory flag: v4.value/price >10 among estimates with v4 margin >10%",
+    "count": 2,
+    "rows": [
+      {
+        "ticker": "HOG",
+        "cik": 793952,
+        "outcome": "continuation-dependent",
+        "price": 34.84,
+        "v3Value": 16.23,
+        "v4Value": 20677.94,
+        "v3Margin": -1.1466,
+        "v4Margin": 0.9983,
+        "v3Positive": false,
+        "v4Signal": false,
+        "v4PointEstimateAllowed": true,
+        "comparability": "comparable",
+        "comparisonStatus": null,
+        "eligibilityReasons": [
+          "V3_MARGIN_BELOW_THRESHOLD"
+        ],
+        "v4ValueOverPrice": 593.51,
+        "v4Warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "CASH_DIVERGENCE",
+          "NORMALIZED_EPS",
+          "CASH_PERIOD_LAG"
+        ]
+      },
+      {
+        "ticker": "LUV",
+        "cik": 92380,
+        "outcome": "supported",
+        "price": 7.93,
+        "v3Value": 6.08,
+        "v4Value": 5272371.68,
+        "v3Margin": -0.3043,
+        "v4Margin": 1,
+        "v3Positive": false,
+        "v4Signal": false,
+        "v4PointEstimateAllowed": true,
+        "comparability": "comparable",
+        "comparisonStatus": null,
+        "eligibilityReasons": [
+          "V3_MARGIN_BELOW_THRESHOLD"
+        ],
+        "v4ValueOverPrice": 664864.02,
+        "v4Warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "STALE_DATA",
+          "CASH_DIVERGENCE",
+          "NORMALIZED_EPS"
+        ]
+      }
+    ]
+  },
+  "notes": [
+    "Purely post hoc and exploratory. The frozen pre-registration, entry replay, outcome classification, score and thresholds were not edited.",
+    "No result here changes the decision retain-v3 or the paused production state.",
+    "Rows were classified by the existing outcome classification map; all counts are from the frozen score inputs.",
+    "The 12 missed supported names include 6 that the V3 baseline also missed; the other 6 are incremental misses created by V4.4 filtering.",
+    "The quality flags are diagnostic only: LUV is one of the 12 missed supported names; HOG is continuation-dependent and not a supported outcome.",
+    "All arithmetic is deterministic count decomposition, not a new significance test or gate."
+  ]
+}
