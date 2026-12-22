@@ -139,7 +139,7 @@ export function reportingCurrencyFromFacts (facts, verifiedCurrency = null, repl
     return annualSelection(facts, ['DilutedEarningsLossPerShare', 'BasicEarningsLossPerShare'], currency + '/shares', 'ifrs-full').series
   }
   const eps = new Map(currencies.map((currency) => [currency, epsFor(currency)]))
-  const shares = normalizeShareUnits(annualPrefer(facts, SHARE_CONCEPTS, IFRS_SHARE_CONCEPTS, 'shares', true, replayV1))
+  const shares = normalizeShareUnits(annualPrefer(facts, SHARE_CONCEPTS, IFRS_SHARE_CONCEPTS, 'shares', true, replayV1), shareUnitReferences(facts))
   const coherent = (currency) => {
     const income = annualPrefer(facts, NET_INCOME_CONCEPTS, IFRS_NET_INCOME_CONCEPTS, currency, false, replayV1)
     for (const point of [...eps.get(currency)].reverse()) {
@@ -350,16 +350,29 @@ const median = (values) => {
   return sorted[Math.floor(sorted.length / 2)]
 }
 
+// Some filers tag every annual share count in millions (or thousands), leaving
+// no full-scale value in the chosen series. Use other share facts in the same
+// payload only as scale anchors; a value already on a plausible scale is kept.
+function shareUnitReferences (facts) {
+  const tx = taxonomy(facts)
+  const values = []
+  const add = (points) => { for (const point of points || []) if (Number.isFinite(point?.val) && point.val >= 1e6) values.push(point.val) }
+  for (const concept of [...SHARE_CONCEPTS, 'CommonStockSharesIssued', 'CommonStockSharesOutstanding']) add(tx['us-gaap']?.[concept]?.units?.shares)
+  for (const concept of IFRS_SHARE_CONCEPTS) add(tx['ifrs-full']?.[concept]?.units?.shares)
+  add(tx.dei?.EntityCommonStockSharesOutstanding?.units?.shares)
+  return values
+}
+
 /** 730 next to 730,000,000 is the same count reported in millions. */
-function normalizeShareUnits (series) {
-  const big = series.map((point) => point.val).filter((value) => value >= 1e6)
+function normalizeShareUnits (series, references = []) {
+  const big = [...series.map((point) => point.val), ...references].filter((value) => value >= 1e6)
   const reference = median(big)
   if (!reference) return series
   return series.map((point) => {
     if (!(point.val > 0) || point.val >= reference / 100) return point
     for (const scale of [1e3, 1e6]) {
       const scaled = point.val * scale
-      if (Math.abs(scaled - reference) / reference < 0.5) return { ...point, val: scaled }
+      if (big.some((anchor) => Math.abs(scaled - anchor) / anchor < 0.5)) return { ...point, val: scaled }
     }
     return point
   })
@@ -825,11 +838,13 @@ function assemble (facts, units) {
   // Later 10-Ks sometimes restate older share counts onto a post-split basis.
   // Keep the original filing so the jump stays in the split year; otherwise
   // the same split is also detected from EPS and applied twice.
-  const shares = normalizeShareUnits(selectAnnual(SHARE_CONCEPTS, IFRS_SHARE_CONCEPTS, 'shares', true))
+  const shareReferences = shareUnitReferences(facts)
+  const shares = normalizeShareUnits(selectAnnual(SHARE_CONCEPTS, IFRS_SHARE_CONCEPTS, 'shares', true), shareReferences)
   const { adjusted, splits: shareSplits } = splitAdjustedShares(shares, new Map(revenue.map((item) => [item.fy, item.val])))
   // Alphabet and other dual-class filers stopped tagging weighted-average shares
   // before 2022, so the year-end cover count is the only per-period count left.
-  const coverShares = annualConcept(facts, 'CommonStockSharesOutstanding', 'shares')
+  const coverShares = normalizeShareUnits(annualConcept(facts, 'CommonStockSharesOutstanding', 'shares'), shareReferences)
+  const latestCover = normalizeShareUnits([{ val: deiValue(facts, 'EntityCommonStockSharesOutstanding') }], shareReferences)[0]?.val ?? null
   const coverFor = (fy) => coverShares.find((point) => point.fy === fy)?.val
     ?? coverShares.find((point) => Math.abs(point.fy - fy) <= 1)?.val ?? null
   const splits = mergeSplits(shareSplits, restatementSplits(facts, currency))
@@ -846,7 +861,7 @@ function assemble (facts, units) {
   const years = [...new Set([...keptEps, ...revenue, ...operating, ...equity, ...fcf, ...shares].map((item) => item.fy))].sort((a, b) => a - b)
   const shareFor = (fy) => {
     const match = [...adjusted.entries()].reverse().find(([year]) => year <= fy)
-    return match ? match[1] : coverFor(fy) ?? deiValue(facts, 'EntityCommonStockSharesOutstanding')
+    return match ? match[1] : coverFor(fy) ?? latestCover
   }
   const perShare = (series, fy) => {
     const total = findYear(series, fy)

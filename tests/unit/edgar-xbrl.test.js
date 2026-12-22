@@ -98,6 +98,33 @@ describe('EDGAR per-share facts', () => {
     expect(table.annual.at(-1).free_cash_flow_per_share).toBeLessThan(20)
   })
 
+  it('repairs an annual share series reported only in millions using another full-scale share fact', () => {
+    const table = financialsFromFacts(facts({
+      EarningsPerShareDiluted: ['USD/shares', [year(2023, 10), year(2024, 11), year(2025, 12)]],
+      Revenues: ['USD', [year(2023, 23e9), year(2024, 25e9), year(2025, 26e9)]],
+      NetCashProvidedByUsedInOperatingActivities: ['USD', [year(2023, 8e9), year(2024, 9e9), year(2025, 9e9)]],
+      PaymentsToAcquirePropertyPlantAndEquipment: ['USD', [year(2023, 2e9), year(2024, 2e9), year(2025, 2e9)]],
+      WeightedAverageNumberOfDilutedSharesOutstanding: ['shares', [year(2023, 730), year(2024, 720), year(2025, 710)]],
+      CommonStockSharesIssued: ['shares', [year(2023, 730e6), year(2024, 720e6), year(2025, 710e6)]],
+    }))
+    expect(table.annual.at(-1).revenue_per_share).toBeGreaterThan(20)
+    expect(table.annual.at(-1).revenue_per_share).toBeLessThan(50)
+    expect(table.annual.at(-1).free_cash_flow_per_share).toBeLessThan(20)
+  })
+
+  it('normalizes a year-end cover series in millions, including the latest DEI cover', () => {
+    const input = facts({
+      EarningsPerShareDiluted: ['USD/shares', [year(2024, 10), year(2025, 11)]],
+      Revenues: ['USD', [year(2024, 25e9), year(2025, 26e9)]],
+      CommonStockSharesOutstanding: ['shares', [year(2019, 1060)]],
+      CommonStockSharesIssued: ['shares', [year(2012, 1055e6)]],
+    })
+    input.dei = { EntityCommonStockSharesOutstanding: { units: { shares: [{ val: 1069, end: '2025-12-31', filed: '2026-02-01' }] } } }
+    const table = financialsFromFacts(input)
+    expect(table.annual.at(-1).revenue_per_share).toBeGreaterThan(20)
+    expect(table.annual.at(-1).revenue_per_share).toBeLessThan(30)
+  })
+
   it('drops a one-year earnings hole that looks like a missed 5-for-1', () => {
     const hole = facts({
       EarningsPerShareDiluted: ['USD/shares', [
