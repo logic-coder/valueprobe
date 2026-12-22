@@ -640,3 +640,10 @@ v2 改变模型路由、残差区间和终值边界，不能沿用 v1 标识覆�
 ### D67 · 2026-12-21 V4.4 股本科比证据修复
 
 同日后续：Tencent kline 的 `qt[45]` 总市值（1e8 USD）经同日价格/股数守卫后可用于美股；再用 SEC `dei:EntityCommonStockSharesOutstanding` 最新封面股数与年度加权平均互相校验。`publish` batch `6778f4bb…`（partial，blocked=[]）替代 `4fcb68a0…`：valued 901→887、refused 218→232、V4.4 signals 26→85，valued `unit_unverified` 773→9，`SHARE_BASIS_UNVERIFIED` 983→57，UNIT_UNRECONCILED refused 10→44，partial 22→62。规则阈值 10% 未改；41 条仍 fail-closed 为 share-basis review（原第一轮 82 条中解除41条，无新增）。85 条中 59 条新增、0 条移除；2 条（GIS/WMS）是相对旧138名单新增。报价日 101 条刷新到 2026-12-21，故不能把 84→85 全归因于证据修复。详见 [V4_V44_BASIS_EVIDENCE_ROUND2_2026-12-21.md](V4_V44_BASIS_EVIDENCE_ROUND2_2026-12-21.md)。
+
+### D68 · 2026-12-22 信号页披露 V4.4 预注册确认未通过
+
+V4.4 的预注册 SPY 2011-09-30 一次性检验未获确认，随后暂停。此前暂停页仍把 85 条保留项称作“上一批合格参考”，证据段也仍停留在更早的 2013 年边际通过说明。现在中英文页面都写明：主指标单侧 95% 下界为 −8.47pp，漏选支持样本的回归为 +37.5pp（超过 5pp 上限），因此按规则保留 v3 并暂停；85 条是旧 V4.4 结果，不是已验证的当前信号。旧 V4.3 清单和 220 条 v3 回退快照仍只作冻结历史研究。规则、工件、阈值、暂停状态均未改变。
+
+- 位置：`src/i18n/en-US.json`、`src/i18n/zh-Hans.json`、`README.md`；完整证据见 [V4_V44_SPY2011_ONE_SHOT_RESULT_2026-12-22.md](V4_V44_SPY2011_ONE_SHOT_RESULT_2026-12-22.md)。
+- 测试：`tests/unit/copy-policy.test.js` 将页面引用的三个数字对回 `v4-option3-spy-2011q3-score.json`；`tests/e2e/signals.spec.js` 验证暂停页和参考表的真实文案。

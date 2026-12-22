@@ -25,7 +25,7 @@ test('signals page renders the committed V4.4 signal state from the production a
     await expect(page.getByRole('heading', { name: '筛选已暂停', exact: true })).toBeVisible()
     await expect(page.locator('.signals__paused')).toContainText('当前筛选为 0 条')
     await expect(page.locator('.signals__summary')).toContainText('当前筛选 0 条')
-    await expect(page.locator('.signals__summary')).toContainText('上一批合格参考 ' + signalCount + ' 条')
+    await expect(page.locator('.signals__summary')).toContainText('上一批 V4.4 参考 ' + signalCount + ' 条')
     await expect(page).toHaveTitle(/筛选已暂停 · valueprobe/)
     await expect(page.locator('.signals__links a').first()).toHaveAttribute('download', 'signals-paused.json')
     await expect(page.locator('.signals__links a').first()).toHaveText('下载暂停状态 JSON')
@@ -37,7 +37,7 @@ test('signals page renders the committed V4.4 signal state from the production a
   }
 })
 
-test('paused signal artifact shows an empty current screen and last qualified rows only as reference', async ({ page }) => {
+test('paused signal artifact shows an empty current screen and previous V4.4 rows only as reference', async ({ page }) => {
   await mockApi(page)
   const paused = pauseSignalPolicy(activeSignals, '2026-12-20T00:00:00.000Z')
   const pausedRelease = 'b'.repeat(20)
@@ -51,7 +51,7 @@ test('paused signal artifact shows an empty current screen and last qualified ro
   await expect(page.getByRole('heading', { name: '筛选已暂停', exact: true })).toBeVisible()
   await expect(page.locator('.signals__paused')).toContainText('当前筛选为 0 条')
   await expect(page.locator('.signals__summary')).toContainText('当前筛选 0 条')
-  await expect(page.locator('.signals__summary')).toContainText('上一批合格参考 ' + signalCount + ' 条')
+  await expect(page.locator('.signals__summary')).toContainText('上一批 V4.4 参考 ' + signalCount + ' 条')
   await expect(page.locator('.signals__reference-note')).toContainText('不是当前筛选结果')
   await expect(page.locator('.signals__table tbody tr')).toHaveCount(signalCount)
   await expect(page.locator('.signals__table tbody tr', { hasText: 'v4 可比点估计' })).toHaveCount(signalCount)

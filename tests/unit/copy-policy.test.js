@@ -119,6 +119,21 @@ describe('README gates', () => {
   })
 })
 
+describe('signal evidence disclosure', () => {
+  it('states in both locales that the preregistered SPY 2011 confirmation failed', () => {
+    const score = JSON.parse(read('scripts/research/v4-option3-spy-2011q3-score.json'))
+    for (const locale of ['zh-Hans', 'en-US']) {
+      const copy = JSON.parse(read('src/i18n/' + locale + '.json'))
+      expect(copy.signals_evidence_note_paused).toContain('SPY 2011-09-30')
+      expect(copy.signals_evidence_note_paused).toContain((score.primaryEstimand.estimate * 100).toFixed(2))
+      expect(copy.signals_evidence_note_paused).toMatch(/[−-]8\.47pp/)
+      expect(copy.signals_evidence_note_paused).toContain((score.safetyGates.maximumMissedOpportunityRegression.observed * 100).toFixed(1) + 'pp')
+      expect(copy.signals_evidence_note).toContain('SPY 2011-09-30')
+      expect(copy.signals_evidence_note_paused).toMatch(locale === 'zh-Hans' ? /未获确认/ : /did not confirm/)
+    }
+  })
+})
+
 describe('free-cash-flow basis note', () => {
   const sources = [
     'src/i18n/zh-Hans.json',
