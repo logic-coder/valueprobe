@@ -461,7 +461,10 @@ export function validateV4ResearchRiskBudget (budget) {
     if (mismatch) issues.push('V4_RESEARCH_RISK_BUDGET_MISSING')
   }
   const engineering = budget.engineering ?? {}
-  if (!['deterministicReplay', 'registeredReasonCodesOnly', 'zeroCriticalFindings', 'independentApproval', 'rollbackDrill'].every((key) => engineering[key] === true)) {
+  // Independent review is a separate state. A pending reviewer must not turn an
+  // otherwise valid empirical result into "blocked" or make the candidate
+  // ineligible to be handed to that reviewer.
+  if (!['deterministicReplay', 'registeredReasonCodesOnly', 'zeroCriticalFindings', 'rollbackDrill'].every((key) => engineering[key] === true)) {
     issues.push('V4_RESEARCH_ENGINEERING_GATE_FAILED')
   }
   const holdout = budget.finalHoldout

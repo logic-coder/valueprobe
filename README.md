@@ -1,6 +1,6 @@
 # valueprobe
 
-Open-source, local-first stock valuation. This release deploys **public policy v4** to GitHub Pages under a [release exception](docs/RELEASE_V4.md). It reports whether a valuation has enough evidence for a direct price comparison. Long-horizon validation remains incomplete. Values are estimates for research.
+Open-source, local-first stock valuation. This release deploys **public policy v4** to GitHub Pages as a research preview; CI checks that its [published claim](docs/RELEASE_CLAIM_GATE.md) is supported by the research evidence. It reports whether a valuation has enough evidence for a direct price comparison. Long-horizon validation remains incomplete. Values are estimates for research.
 
 Default values are generated from financial data and shared, versioned rules. Coverage grows when the required data can be refreshed and the relevant valuation rule can be applied automatically.
 

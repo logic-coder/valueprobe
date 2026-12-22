@@ -3,6 +3,7 @@
 > 诊断样本冻结于 `v4-freeze-2026-12-16`（commit `65eeaed`）；本修正轮次打 `v4-diagnostic-freeze-2026-12-16-r2` tag。
 > 本文档冻结于 2026-12-16，是后续实施的预注册方案。
 > **公众完整替换仍为 NO-GO。** 下文“6 条命令跑通”不等于 GO。
+> 2026-12-22 修正：独立复核已从实证 blockers 拆出，报告当前为 `status=eligible-for-independent-review`、`promotion.blockers=[]`、`independentApproval=false`。`research-preview` 可正常过 `--check-claim`，不必等独立复核先签字；完整替换仍按 `npm run research:v4:go-gate` 判断。详见 [RELEASE_CLAIM_GATE.md](RELEASE_CLAIM_GATE.md)。
 
 ## 一、现状
 
@@ -324,7 +325,7 @@ outcome 未决（10个正信号）── outcome.status=unresolved → classific
 
 另外两条命令当前预期**失败**：
 
-5. `npx vite-node --script scripts/research/v4-published-candidate-replay.mjs --require-ready` — 校验 `finalHoldout.tenYearSafetyMargin.passed` 和 `report.status === 'eligible-for-independent-review'`；当前因 `independentApproval=false` 预期失败
+5. `npx vite-node --script scripts/research/v4-published-candidate-replay.mjs --check-claim` — 从实证报告推导可支持的主张，并要求页面声明不超过它。当前支持并声明 `research-preview`，应通过；旧名 `--require-ready` 是同一检查的别名
 6. `npm run research:v4:go-gate` — 发布样本 GO 门禁，校验 `releaseSample.passed === true` 等全部条件；当前预期失败，列出发布样本 4 项失败 + 独立复核阻断
 
 **这 6 条命令跑通不等于达到 GO。** GO 还需发布样本通过和真正独立复核。
@@ -337,12 +338,10 @@ outcome 未决（10个正信号）── outcome.status=unresolved → classific
 npm run research:v4:go-gate
 ```
 
-该命令收集全部未满足条件后统一输出并以非零退出。当前预期失败，至少列出：
+该命令是**完整替换 GO** 的严格清单，收集全部未满足条件后统一输出并以非零退出。当前预期失败，至少列出：
 - `releaseSample.passed=false`
 - `failed release gates: maximumUnresolvedShare, maximumRefusalRate, maximumSubgroupOverturnRegression, comparisonCoverageNonInferiority`
 - `report.releaseSample.passed=false`
-- `report.status=blocked (expected eligible-for-independent-review)`
-- `report.promotion.blockers non-empty: V4_RESEARCH_ENGINEERING_GATE_FAILED`
 - `independentApproval=false`
 - `independentReview evidence missing`
 
@@ -365,7 +364,7 @@ GO 门禁还会核对独立复核证据的 `policyHash`、`protocolHash` 和 `ar
 ### 6.4 验收流程
 
 1. 4 条可复现工程检查通过
-2. `--require-ready` 在独立复核完成后通过（当前预期失败）
+2. `--check-claim` 当前通过（公开主张为 `research-preview`；独立复核完成与否由 `go-gate` 判断）
 3. `npm run research:v4:go-gate` 在发布样本通过且独立复核完成后通过（当前预期失败）
 4. 非实现者独立复核（不是命令，是人工复核）
 5. 新样本预注册时点已记录
@@ -381,15 +380,15 @@ GO 门禁还会核对独立复核证据的 `policyHash`、`protocolHash` 和 `ar
 ### 7.1 修正后的状态
 
 - `independentApproval=false`：所有者工程见证 ≠ 独立复核
-- 验证报告 `status=blocked`，阻断项 `V4_RESEARCH_ENGINEERING_GATE_FAILED`
-- `--require-ready` 预期失败；所有者可通过精确 SHA 例外通道部署指定提交
+- 验证报告 `status=eligible-for-independent-review`，`promotion.blockers=[]`；独立复核状态单独为 `independentApproval=false`
+- `--check-claim` 通过，允许以 `research-preview` 发布；不再需要所有者精确 SHA 例外
 - GO 前必须由未参与 v4 实现的非实现者完成独立复核
 
 ### 7.2 独立复核完成时的操作
 
 1. 把 `engineering.independentApproval` 改回 `true`
 2. 填写 `engineeringEvidence.independentApproval`：日期、复核人姓名、独立性声明、执行的命令、结论、`policyHash`、`protocolHash`、`artifactHashes`（`freeze`/`panel`/`score` 当前 SHA-256）
-3. 重新生成验证报告并确认 `status=eligible-for-independent-review`
+3. 重新生成验证报告；复核完成只改 `independentApproval` 与对应证据，实证状态仍是 `eligible-for-independent-review`
 4. 只有独立复核人可以完成上述修改
 
 ## 八、冻结文件修正

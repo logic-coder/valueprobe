@@ -439,6 +439,8 @@ test('switches the interface language', async ({ page }) => {
   await expect(page.locator('.about')).toContainText('The margin of safety uses the displayed quote.')
   await page.goto('/#/method')
   const method = page.getByTestId('method')
+  await expect(method.locator('[data-release-claim]')).toHaveAttribute('data-release-claim', 'research-preview')
+  await expect(method).toContainText('research preview')
   await expect(method).toContainText('Default assumptions')
   await expect(method).toContainText(publishedPolicyVersion === 'v4' ? 'about 67% of the difference' : 'the model uses their midpoint')
   await expect(method.getByRole('link', { name: 'Download current valuation data (JSON)' })).toBeVisible()

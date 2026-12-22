@@ -700,3 +700,12 @@ EDGAR 有些公司的年度加权平均股数全部按百万或千股申报；�
 - 英文示例名和 404/搜索示例走 i18n；`:`, 逗号、括号改为 locale-aware；品牌首页 aria-label 本地化；手机 currency-select 宽度64→86px。
 - 删除未引用的 ECharts 图表链（FinancialChart/LazyFinancialChart/DateSelector/lib/ranges及其测试）并移除 echarts 依赖。
 - 证据：[PRODUCT_QUALITY_REVIEW_2026-12-22.md](PRODUCT_QUALITY_REVIEW_2026-12-22.md)、`docs/evidence/v4-quality-2026-12-22/`。测试：新增 e2e 覆盖动态日期/手机排序/USD图表/英文示例与标点/LOAR。
+
+### D75 · 2026-12-22 发布主张门：把实证状态、独立复核和公开声明分开
+
+旧发布门把 `independentApproval=false` 放进 `V4_RESEARCH_ENGINEERING_GATE_FAILED`，使报告在真实独立复核完成前永远 `blocked`，又要求它 `eligible-for-independent-review` 才通过 `--require-ready`；结果正常分支永远失败，只能反复改 `VALUEPROBE_V4_EXCEPTION_SHA` 绕过。它还只检查十年面板和状态字符串，未看 `releaseSample.passed=false`，所以既以偏概全又把手段当目标。现改为：
+
+- 实证报告不再消费独立复核位。`status=eligible-for-independent-review`、`promotion.blockers=[]` 表示实证门禁通过、可以送独立复核；当前十年通过，独立发布样本仍失败，`independentApproval=false` 单列。完整替换的 `go-gate` 仍要求独立复核和发布样本都通过。
+- `scripts/lib/release-claim.mjs` 从这些状态推导最强可用主张：实证门禁通过 + 十年通过 + 独立发布样本通过 + 独立复核完成，才是 `validated`；否则是 `research-preview`。页面只声明 `src/lib/publicationClaim.js` 的 `V4_PUBLICATION_CLAIM`，方法页按它显示“研究预览”或“已验证”文案。
+- Pages 的 `--check-claim`（旧 `--require-ready` 仍为别名）核对报告契约、政策哈希、复核记录（若声明已完成）和公开主张；当前 `research-preview` 有证据支持，直接通过，不要例外。`VALUEPROBE_V4_EXCEPTION_SHA` 分支已删除；工程不可复现仍由单测、冻结回放、数据血缘、构建和上传前浏览器门硬阻断。
+- 位置：`.github/workflows/pages.yml`、`scripts/research/v4-research-validation-lib.mjs`、`scripts/research/v4-published-candidate-replay.mjs`、`scripts/lib/release-claim.mjs`、`src/lib/publicationClaim.js`、`src/pages/MethodPage.vue`、两份 i18n、[RELEASE_CLAIM_GATE.md](RELEASE_CLAIM_GATE.md)。验证：`tests/unit/release-claim.test.js` 与 `tests/unit/v4-research-validation.test.js`。

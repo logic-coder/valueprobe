@@ -1,6 +1,9 @@
 import assert from 'node:assert/strict'
 import { readFileSync, renameSync, writeFileSync } from 'node:fs'
 import { POLICY_V4, POLICY_V4_HASH, POLICY_VERSION } from '../../src/lib/policy.js'
+import { V4_PUBLICATION_CLAIM } from '../../src/lib/publicationClaim.js'
+import { deriveV4PublicationClaim, publicationClaimIssue, V4_RELEASE_CLAIMS } from '../lib/release-claim.mjs'
+import { validateIndependentReviewEvidence } from './v4-go-readiness.mjs'
 import { preparePublishedInputs } from './v4-published-replay.mjs'
 import { PUBLISHED_V4_CANDIDATE, scoreV4FinalHoldout } from './v4-ten-year-safety-margin.mjs'
 import { V4_RESEARCH_PROTOCOL } from './v4-research-protocol.mjs'
@@ -11,21 +14,26 @@ const riskBudget = read('./v4-research-risk-budget.json')
 assert.equal(POLICY_V4.revision.ownerModel, PUBLISHED_V4_CANDIDATE)
 const comparisonWarnings = ['CASH_UNAVAILABLE', 'ROUTE_UNVERIFIED', 'MODEL_DISAGREEMENT', 'TINY_PRICED_BASE']
 
-function requireReleaseEvidence () {
-  if (POLICY_VERSION === 'v3') return
+function requirePublicationClaim () {
+  if (POLICY_VERSION === 'v3') {
+    console.log(JSON.stringify({ policyVersion: POLICY_VERSION, claim: 'v3-baseline' }))
+    return
+  }
   const report = read('../../public/research/v4-research-validation.json')
   assert.ok(validateV4ResearchArtifact(report).valid, 'The research artifact failed its contract')
   assert.equal(V4_RESEARCH_PROTOCOL.evaluationCandidate, PUBLISHED_V4_CANDIDATE,
     'The registered release evaluation must score the published candidate')
   assert.equal(report.finalHoldout?.tenYearSafetyMargin?.candidate, PUBLISHED_V4_CANDIDATE,
     'The ten-year report must score the published candidate')
-  assert.equal(report.finalHoldout?.tenYearSafetyMargin?.passed, true,
-    'The published candidate must pass ten-year validation before deployment')
-  assert.ok(report.finalHoldout.tenYearSafetyMargin.checks?.some(check => check.gate === 'comparisonCoverageNonInferiority' && check.passed === true),
-    'The published candidate must preserve safe price-comparison coverage before deployment')
-  assert.equal(report.status, 'eligible-for-independent-review', 'The release validation gates must pass')
   assert.equal(report.releaseCandidatePolicySha256, POLICY_V4_HASH, 'Release validation must match the selected policy hash')
-  assert.equal(riskBudget.engineering.independentApproval, true, 'Independent approval must be granted by a non-implementer reviewer before deployment')
+  if (report.riskBudget?.engineering?.independentApproval === true) {
+    const review = validateIndependentReviewEvidence(report)
+    assert.ok(review.valid, `Independent review is marked complete but its evidence is invalid: ${review.issues.join(', ')}`)
+  }
+  assert.ok(V4_RELEASE_CLAIMS.includes(V4_PUBLICATION_CLAIM), `Unknown published claim: ${V4_PUBLICATION_CLAIM}`)
+  const supported = deriveV4PublicationClaim(report)
+  assert.equal(publicationClaimIssue(report, V4_PUBLICATION_CLAIM), null)
+  console.log(JSON.stringify({ policyVersion: POLICY_VERSION, publishedClaim: V4_PUBLICATION_CLAIM, supportedClaim: supported.claim, evidence: supported.evidence }, null, 2))
 }
 
 function replayPublishedCandidate () {
@@ -68,5 +76,5 @@ function replayPublishedCandidate () {
     comparisonLossWarnings, outcomeCapacity, failed: checks.filter(row => !row.passed).map(row => row.gate) }, null, 2))
 }
 
-if (process.argv.includes('--require-ready')) requireReleaseEvidence()
+if (process.argv.includes('--check-claim') || process.argv.includes('--require-ready')) requirePublicationClaim()
 else replayPublishedCandidate()

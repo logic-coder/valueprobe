@@ -221,7 +221,7 @@ describe('v4 research panel adapter and walk-forward validation', () => {
     expect(result.blockers).toContain('V4_RESEARCH_SAMPLE_INSUFFICIENT')
   })
 
-  it('allows independent review only when every predeclared gate passes', () => {
+  it('passes every predeclared empirical gate without treating a pending review as a failed gate', () => {
     const predictions = Array.from({ length: 30 }, (_, index) => {
       const actual = index % 5 - 2
       return {
@@ -244,6 +244,11 @@ describe('v4 research panel adapter and walk-forward validation', () => {
     expect(result.checks.primaryImprovement).toBeGreaterThan(0)
     expect(result.checks.bootstrap.lower95).toBeGreaterThan(0)
     expect(clusterBootstrapMeanLowerBound([1, 2, 3], ['a', 'a', 'b']).lower95).not.toBeNull()
+    const pendingBudget = { ...riskBudget, engineering: { ...riskBudget.engineering, independentApproval: false } }
+    expect(validateV4ResearchRiskBudget(pendingBudget)).toEqual([])
+    const pendingReview = evaluateV4ResearchPromotion({ predictions, dataContract: { valid: true, reasons: [] }, riskBudget: pendingBudget, holdoutSealed: true, holdoutScored: true, universeCount: 40, refusedCount: 0, protocol: reviewProtocol })
+    expect(pendingReview.blockers).toEqual([])
+    expect(pendingReview.eligibleForIndependentReview).toBe(true)
   })
 
   it('rejects missing interval bounds instead of awarding full coverage', () => {

@@ -9,7 +9,7 @@
       <div class="panel__body">
         <p>{{ t('method_what_body') }}</p>
         <p>{{ cashModelNote }}</p>
-        <p v-if="summary.version === 'v4'">{{ t('method_v4_validation') }}</p>
+        <p v-if="summary.version === 'v4'" :data-release-claim="V4_PUBLICATION_CLAIM">{{ t(v4ClaimMessage) }}</p>
         <p>{{ t('history_meaning') }}</p>
         <details><summary>{{ t('history_data_files') }}</summary>
           <p><a :href="researchBase + 'dia-2015.json'">{{ t('history_download') }}</a>
@@ -203,6 +203,7 @@ import { useI18n } from 'vue-i18n'
 import { getPolicyArtifact } from '../api/policy'
 import { POLICY_V1, POLICY_VERSION, policyFallbackDiscountRate, policySummary } from '../lib/policy'
 import { V4_POLICY } from '../lib/valuationV4'
+import { V4_PUBLICATION_CLAIM } from '../lib/publicationClaim'
 import { REASON_CODES, WARNING_CODES } from '../lib/reasons'
 import { REPO_URL } from '../config/site'
 
@@ -210,6 +211,7 @@ const researchBase = import.meta.env.BASE_URL + 'research/'
 const dataBase = import.meta.env.BASE_URL + 'data/'
 
 const { t } = useI18n()
+const v4ClaimMessage = V4_PUBLICATION_CLAIM === 'validated' ? 'method_v4_validated' : 'method_v4_validation'
 // Values are read from the policy module, never copied into this component: a
 // policy bump changes the tables without touching the page.
 const summary = policySummary()
