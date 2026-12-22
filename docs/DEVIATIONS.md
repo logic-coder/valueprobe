@@ -700,4 +700,3 @@ EDGAR 有些公司的年度加权平均股数全部按百万或千股申报；�
 - 英文示例名和 404/搜索示例走 i18n；`:`, 逗号、括号改为 locale-aware；品牌首页 aria-label 本地化；手机 currency-select 宽度64→86px。
 - 删除未引用的 ECharts 图表链（FinancialChart/LazyFinancialChart/DateSelector/lib/ranges及其测试）并移除 echarts 依赖。
 - 证据：[PRODUCT_QUALITY_REVIEW_2026-12-22.md](PRODUCT_QUALITY_REVIEW_2026-12-22.md)、`docs/evidence/v4-quality-2026-12-22/`。测试：新增 e2e 覆盖动态日期/手机排序/USD图表/英文示例与标点/LOAR。
-
