@@ -530,7 +530,8 @@ describe('the committed artifact is what the policy produces', () => {
     expect(e['NYSE:BEKE']).toMatchObject({ status: 'ok', inputs: { reportingCurrency: 'CNY', perShareCurrency: 'USD', epsLatest: 0.37 } })
     expect(e['NYSE:BEKE'].warnings).not.toContain('SHARE_BASIS_UNVERIFIED')
     expect(e['NYSE:BRK.B']).toMatchObject({ comparisonStatus: 'cash_scenario', marginOfSafety: null })
-    expect(e['NASDAQ:MNST']).toMatchObject({ comparisonStatus: 'historical', marginOfSafety: null })
+    expect(e['NASDAQ:MNST']).toMatchObject({ status: 'ok', value: 14.79, marginOfSafety: -194.59, inputs: { epsLatest: 1.94, eps: 1.6244 } })
+    expect(e['NASDAQ:MNST'].comparisonStatus).toBeUndefined()
     const unverified = Object.values(e).filter(entry => entry.warnings.includes('SHARE_BASIS_UNVERIFIED'))
     expect(unverified.length).toBeGreaterThan(0)
     expect(unverified.every(entry => entry.marginOfSafety === null)).toBe(true)
@@ -557,7 +558,7 @@ describe('the committed artifact is what the policy produces', () => {
       inputs: { eps: 4.2242, epsLatest: 10.65, reportingCurrency: 'TWD', perShareCurrency: 'USD' },
     })
     expect(entry('NASDAQ:PDD')).toMatchObject({
-      status: 'ok', value: 118.96, price: 87.51, marginOfSafety: 26.44,
+      status: 'ok', value: 118.96, price: 87.74, marginOfSafety: 26.24,
       inputs: { epsLatest: 9.44, eps: 9.1533, reportingCurrency: 'CNY', perShareCurrency: 'USD', discountRate: 10 },
     })
     expect(entry('HKSE:00700')).toMatchObject({ status: 'ok', value: 215.62, warnings: expect.arrayContaining(['CASH_MIDPOINT']) })

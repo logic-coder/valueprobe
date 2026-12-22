@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { filingFactsFor, parseSecReport, reportYears } from '../../scripts/lib/sec-filing-fallback.mjs'
+import { filingFactsFor, mergeFilingEps, parseSecReport, reportYears } from '../../scripts/lib/sec-filing-fallback.mjs'
 
 const header = (years) => `<tr><th class="th" colspan="${years.length}">12 Months Ended</th></tr>`
   + '<tr>' + years.map(year => `<th class="th"><div>Dec. 31, ${year}</div></th>`).join('') + '</tr>'
@@ -49,6 +49,14 @@ describe('SEC 10-K fallback fundamentals', () => {
     ])
   })
 
+  it('accepts ordinary-issuer EPS after a common-stock heading without confusing it with a class', () => {
+    const ordinaryHtml = header([2025, 2024])
+      + row('Common stock', 'StatementClassOfStockAxis=us-gaap_CommonStockMember', ['', '', ''], 'Common stock [Member]')
+      + row('Net income per share - diluted', 'EarningsPerShareDiluted', ['4.34', '10.92'])
+    const parsed = parseSecReport(ordinaryHtml)
+    expect(parsed.rows.find(row => /EarningsPerShareDiluted/.test(row.concept)).member).toBe('unknown')
+  })
+
   it('builds B-class per-share facts with the A/B ratio from the filing', async () => {
     const pack = await filingFactsFor({ symbol: 'NYSE:BRK.B', cik: 1067983, submissions, shareClass: 'B', readText })
     expect(pack.fields.ttm_eps).toBe(31.04)
@@ -75,5 +83,38 @@ describe('SEC 10-K fallback fundamentals', () => {
     const pack = await filingFactsFor({ symbol: 'NYSE:BRK.B', cik: 1067983, submissions, shareClass: 'B', readText: usdText })
     expect(pack.fields).toMatchObject({ reporting_currency: 'USD', per_share_currency: 'USD', unit_unreconciled: false })
     expect(pack.fields.reporting_currency_source).toContain('/R8.htm')
+  })
+})
+
+describe('filing EPS merge preserves companyfacts evidence', () => {
+  it('fills missing EPS by fiscal year without replacing quality or totals', () => {
+    const built = {
+      fields: { ttm_eps: null, ttm_eps_nri: null, eps_as_of: null, eps_period: 'FY', ttm_quality_as_of: '2025-12-31', free_cash_flow_per_share: 8.1901 },
+      financials: {
+        annual: [
+          { date: '2024-12', eps_without_nri: null, net_income: 2221239000, quality_facts_searched: true, free_cash_flow_per_share: 8.65 },
+          { date: '2025-12', eps_without_nri: null, net_income: 883259000, quality_facts_searched: true, free_cash_flow_per_share: 8.19 },
+        ],
+        ttm: [{ date: '2025-12', eps_without_nri: null, free_cash_flow_per_share: 8.19 }],
+      },
+    }
+    const fallback = {
+      earningsSource: 'https://www.sec.gov/Archives/edgar/data/0000047111/example/R3.htm',
+      fields: { ttm_eps: 4.34, eps_as_of: '2025-12-31' },
+      financials: { annual: [{ date: '2025-12', eps_without_nri: 4.34 }, { date: '2024-12', eps_without_nri: 10.92 }] },
+    }
+    const merged = mergeFilingEps(built, fallback)
+    expect(merged.financials.annual.map((row) => row.eps_without_nri)).toEqual([10.92, 4.34])
+    expect(merged.financials.annual[1]).toMatchObject({ net_income: 883259000, quality_facts_searched: true, free_cash_flow_per_share: 8.19 })
+    expect(merged.fields.ttm_eps).toBe(4.34)
+    expect(merged.fields.ttm_eps_nri).toBe(4.34)
+    expect(merged.fields.eps_as_of).toBe('2025-12-31')
+    expect(merged.fields.free_cash_flow_per_share).toBe(8.1901)
+    expect(merged.financials.ttm[0].eps_without_nri).toBe(4.34)
+  })
+
+  it('returns the pack unchanged when no reported EPS year matches', () => {
+    const built = { fields: { ttm_eps: null }, financials: { annual: [{ date: '2025-12', eps_without_nri: null }] } }
+    expect(mergeFilingEps(built, { fields: {}, financials: { annual: [{ date: '2020-12', eps_without_nri: 1 }] } })).toBe(built)
   })
 })

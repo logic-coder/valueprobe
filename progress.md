@@ -50,3 +50,7 @@
 ## 2026-12-22 — refusal round 1 close-out
 - Implemented `NON_POSITIVE_BASE` for 37 rows; all values/bands/margins unchanged. Regenerated v4/v3-current/manifest/publish/signals; added label-correction record. Added 2 unit test files and root-cause ledger/report; updated governance hash test to use new after-state record.
 - Verified: npm run verify exit 0 (114 files / 1087 tests; real 17; signals:check; data gate; smoke); verify:data --check-lineage all passed; Playwright 126 passed / 3 skipped. Goal objective achieved.
+
+## 2026-12-22 — annual EPS recovery round
+- Implemented guarded continuing-operations EPS fallback; fixed 10-K fallback parser and added mergeFilingEps; installed 25 refreshed snapshots; regenerated artifacts. Coverage 888→898; refused 231→221; point allowed 638→644. Full verify exit0 (114 files/1090 tests, real17, smoke), verify:data --check-lineage passed, Playwright 126 passed/3 skipped.
+- Still active: remaining 3 EPS gaps + 43 unit items. Docs update pending commit.

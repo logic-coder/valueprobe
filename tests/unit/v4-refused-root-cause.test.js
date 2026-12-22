@@ -10,29 +10,29 @@ describe('v4 refusal root-cause ledger', () => {
   it('has a mutually exclusive partition that sums to the published refused count', () => {
     const classes = Object.fromEntries(report.exclusiveRootCauses.map((row) => [row.id, row.count]))
     expect(Object.values(classes).reduce((total, count) => total + count, 0)).toBe(artifact.coverage.refused)
-    expect(classes).toMatchObject({ 'unit-unreconciled': 43, 'cash-conflict': 45, 'industry-model-pending': 3 })
-    expect(classes['eps-data-missing'] + classes['normalized-base-nonpositive'] + classes['non-positive-eps'] + classes['unstable-base-regime'] + classes['base-quality-insufficient']).toBe(140)
+    expect(classes).toMatchObject({ 'unit-unreconciled': 43, 'cash-conflict': 44, 'industry-model-pending': 3 })
+    expect(classes['eps-data-missing'] + classes['normalized-base-nonpositive'] + classes['non-positive-eps'] + classes['unstable-base-regime'] + classes['base-quality-insufficient']).toBe(131)
   })
 
   it('records NO_GROWTH as compound, never as an independent refusal', () => {
     const noGrowthRows = Object.values(artifact.entries).filter((entry) => entry.reasons.includes('NO_GROWTH'))
-    expect(noGrowthRows).toHaveLength(125)
-    expect(report.noGrowth.total).toBe(125)
+    expect(noGrowthRows).toHaveLength(116)
+    expect(report.noGrowth.total).toBe(116)
     expect(report.noGrowth.standalone).toBe(0)
   })
 
   it('keeps missing annual EPS separate from a non-positive normalized base', () => {
-    expect(report.noEps.count).toBe(11)
+    expect(report.noEps.count).toBe(3)
     expect(report.normalizedBaseNonpositive.count).toBe(37)
     expect(report.noEps.symbols.every((row) => row.annualEpsYears === 0)).toBe(true)
     expect(report.normalizedBaseNonpositive.symbols.every((row) => row.annualEpsYears > 0)).toBe(true)
-    expect(artifact.coverage.reasons.NO_EPS).toBe(11)
+    expect(artifact.coverage.reasons.NO_EPS).toBe(3)
     expect(artifact.coverage.reasons.NON_POSITIVE_BASE).toBe(37)
   })
 
   it('keeps counterfactual probes labelled and internally consistent', () => {
     expect(report.probes.unitFlagCleared.summary).toMatchObject({ total: 43, wouldBeValued: 15, wouldBePointEstimate: 5, wouldRemainOtherRefusal: 21, wouldRemainUnitRefused: 7 })
-    expect(report.probes.sbcAdjustedCash.summary).toMatchObject({ testedEntries: 887, testedCashConflictRows: 43, untestedCashConflictRows: 2, cashConflictCleared: 16, cashConflictClearedPointEstimate: 7, cashConflictStillRefused: 27 })
+    expect(report.probes.sbcAdjustedCash.summary).toMatchObject({ testedEntries: 887, testedCashConflictRows: 43, untestedCashConflictRows: 1, cashConflictCleared: 16, cashConflictClearedPointEstimate: 7, cashConflictStillRefused: 27 })
   })
 
   it('pins the report to the exact v4 artifact bytes it describes', () => {

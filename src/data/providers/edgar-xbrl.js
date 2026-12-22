@@ -29,6 +29,20 @@ export const RESTATEMENT_SPLIT_TOLERANCE = 0.08
 // growth (or a real downturn) rather than a unit break. Protects NVDA FY2023.
 export const REVENUE_SPLIT_GUARD = 0.55
 const EPS_CONCEPTS = ['EarningsPerShareDiluted', 'EarningsPerShareBasicAndDiluted', 'EarningsPerShareBasic']
+// Some filers tag only the continuing-operations per-share face when the
+// diluted/basic labels are absent. These are reported EPS, used as a fallback
+// only when the standard face is missing or older and no trailing quarter is newer.
+const EPS_ALTERNATE_CONCEPTS = [
+  'IncomeLossFromContinuingOperationsPerDilutedShare',
+  'IncomeLossFromContinuingOperationsPerBasicAndDilutedShare',
+  'IncomeLossFromContinuingOperationsPerBasicShare',
+]
+const IFRS_EPS_CONCEPTS = ['DilutedEarningsLossPerShare', 'BasicEarningsLossPerShare']
+const IFRS_ALTERNATE_EPS_CONCEPTS = [
+  'DilutedEarningsLossPerShareFromContinuingOperations',
+  'BasicAndDilutedEarningsLossPerShareFromContinuingOperations',
+  'BasicEarningsLossPerShareFromContinuingOperations',
+]
 // SalesRevenueGoodsNet is the pre-2018 tag for product revenue; the later
 // contract tag starts in 2018 and must not hide those years.
 const REVENUE_CONCEPTS = ['RevenueFromContractWithCustomerExcludingAssessedTax', 'Revenues', 'SalesRevenueNet', 'RevenueFromContractWithCustomerIncludingAssessedTax', 'SalesRevenueGoodsNet', 'SalesRevenueServicesNet']
@@ -291,12 +305,33 @@ function earningsSeries (facts, concepts, taxonomyName, currency, replayV1) {
   return seriesPeriod(singular.series) > seriesPeriod(plural.series) ? singular : plural
 }
 
+// A continuing-operations tag is a fallback, not a silent override: if the
+// primary annual series has a newer trailing 10-Q, keep it. This prevents an
+// older annual-only alternate from regressing the TTM date.
+function chooseEpsSeries (primary, alternate) {
+  if (alternate.series.length < 2) return primary
+  if (primary.series.length < 2) return alternate
+  if (seriesPeriod(alternate.series) <= seriesPeriod(primary.series)) return primary
+  const trailing = trailingReportedEps(primary.points, primary.series.at(-1))
+  const alternateEnd = alternate.series.at(-1).end || ''
+  return trailing?.end && trailing.end >= alternateEnd ? primary : alternate
+}
+
 /** EPS stays in the issuer's reporting currency per ordinary share. */
 function earningsPerShare (facts, currency, replayV1) {
-  const direct = earningsSeries(facts, EPS_CONCEPTS, 'us-gaap', currency, replayV1)
-  if (replayV1 && direct.series.length >= 2) return direct
-  const ifrsConcepts = ['DilutedEarningsLossPerShare', 'BasicEarningsLossPerShare']
-  const ifrs = earningsSeries(facts, ifrsConcepts, 'ifrs-full', currency, replayV1)
+  const directPrimary = earningsSeries(facts, EPS_CONCEPTS, 'us-gaap', currency, replayV1)
+  if (replayV1 && directPrimary.series.length >= 2) return directPrimary
+  const direct = replayV1
+    ? directPrimary
+    : chooseEpsSeries(directPrimary, earningsSeries(facts, EPS_ALTERNATE_CONCEPTS, 'us-gaap', currency, replayV1))
+  if (replayV1) {
+    const ifrs = earningsSeries(facts, IFRS_EPS_CONCEPTS, 'ifrs-full', currency, replayV1)
+    return seriesPeriod(ifrs.series) > seriesPeriod(direct.series) ? ifrs : direct
+  }
+  const ifrs = chooseEpsSeries(
+    earningsSeries(facts, IFRS_EPS_CONCEPTS, 'ifrs-full', currency, replayV1),
+    earningsSeries(facts, IFRS_ALTERNATE_EPS_CONCEPTS, 'ifrs-full', currency, replayV1),
+  )
   return seriesPeriod(ifrs.series) > seriesPeriod(direct.series) ? ifrs : direct
 }
 

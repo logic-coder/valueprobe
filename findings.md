@@ -85,3 +85,8 @@
 - Root-cause ledger `scripts/research/v4-refused-root-cause-2026-12-22.json` reproducible via `npx vite-node ... --check`; report `docs/V4_REFUSAL_FIRST_PRINCIPLES_2026-12-22.md`.
 - Final v4: 888 valued / 231 refused, reasons NO_EPS 11, NON_POSITIVE_EPS 68, NON_POSITIVE_BASE 37, NO_GROWTH 125, CASH_UNRECONCILED 45, UNIT_UNRECONCILED 43, UNSTABLE_BASE_REGIME 13, BASE_QUALITY_INSUFFICIENT 11, INDUSTRY_MODEL_PENDING 3. v4 sha 26fc525d…; batch d75a8092…; publish status rebuilt; signals paused 0 current / 85 retained.
 - Do not install SBC-adjusted cash now: high benefit but broad (390/687 values >10% change; 3 reversals). Next best data repairs: 11 missing annual EPS + 43 unit/share-basis. Do not loosen thresholds.
+
+## EPS recovery round findings
+- `src/data/providers/edgar-xbrl.js` alternate continuing-operations EPS tags (guarded) and `scripts/lib/sec-filing-fallback.mjs` statement parser fixes (`operations`, common-stock member, Basic/Diluted labels, mergeFilingEps) recover 8 of 11 NO_EPS names. 7 missing? counts: recovered ABNB,HSY,KKR,MGY,PJT,RYAN,TS,UHAL; 6 become valued, PJT/RYAN cash-conflict; remaining WMG BEPC MPLX.
+- 10 newly valued: ABNB,HAL,HSY,HXL,KKR,MGY,OSK,STAG,TS,UHAL. New point estimates: HAL,HSY,HXL,OSK,STAG; FCX scenario→comparable. Eight values changed: CHDN 69.7→66, EXC 23.18→32.01, MNST 22.53→14.79, REG 4.27→3.99, VRSN 136.53→179.4, FCX 8.83→12.15, KIM 4.27→6.33, WPC 11.52→21.55.
+- Reasons now: NO_EPS 3, NON_POSITIVE_EPS 67, NON_POSITIVE_BASE 37, NO_GROWTH 116, CASH_UNRECONCILED 44, UNIT_UNRECONCILED 43, UNSTABLE 13, BASE_QUALITY 11, INDUSTRY 3. Signals paused 0/85; retained rows unchanged; v3Positive 224; v4 sha dac0d421…; batch 6a307cda….

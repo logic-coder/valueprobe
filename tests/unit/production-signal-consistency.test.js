@@ -104,8 +104,8 @@ describe('production signals match delivery and the independent rule', () => {
         hidden += 1
       }
     }
-    expect(comparable).toBe(619)
-    expect(hidden).toBe(1119 - 619)
+    expect(comparable).toBe(628)
+    expect(hidden).toBe(1119 - 628)
   })
 
   it('pins the named samples from the remediation handoff', () => {

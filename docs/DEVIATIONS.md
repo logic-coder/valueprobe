@@ -676,3 +676,12 @@ EDGAR 有些公司的年度加权平均股数全部按百万或千股申报；�
 - 发布：`npm run intrinsic` 后 `publish.status=rebuilt`、`mode=intrinsic`、`scope=all`，batch `d75a8092…`、previousBatch `8b3f1d7b…`，`generatedAt=2026-12-22`，rates 未请求；v3 frozen `v3.json` 未改，当前 v3 comparator 与 v4 同批重建；信号仍 paused / 0 当前 / 85 保留，保留行未变。
 - 位置：`src/lib/reasons.js`、`src/lib/valuationBase.js`、`src/i18n/legal-messages.js`、`docs/POLICY.md`、`docs/CALCULATION.md`、`tests/unit/refusal-semantics.test.js`、`tests/unit/unreconciled-units.test.js`、`tests/unit/v4-refused-root-cause.test.js`、公开工件与账本。
 - 验证：显式拒绝语义单测通过；根因账本 `--check` 通过；其余全量门禁见 `progress.md` 本轮记录。
+
+### D72 · 2026-12-22 年度 EPS 有证据恢复：888→898 valued
+
+承接 D71 后的 P1：不调估值阈值，只恢复 SEC 已申报的年度 EPS。`src/data/providers/edgar-xbrl.js` 增加持续经营 EBIT/EPS 标签（U.S. `IncomeLossFromContinuingOperationsPer…Share`、IFRS `…FromContinuingOperations`）的受控后备，仅在标准 EPS 系列缺失或更旧且没有更新 10-Q trailing 时采用。`scripts/lib/sec-filing-fallback.mjs` 修复普通发行人 common-stock 标题后 EPS 行被误判为 unknown member、接受 Statements of Operations 与裸 Basic/Diluted 行；新增 `mergeFilingEps` 将已申报 EPS 按财年合并，保留原有净利/营业利润/质量/现金数据。`scripts/snapshot.mjs` 只在 companyfacts 无任何年度 EPS 时调用 10-K 报表后备。
+
+- 结果：888→**898 valued**，231→**221 refused**；NO_EPS 11→3，NON_POSITIVE_EPS 68→67，NO_GROWTH 125→116，CASH_UNRECONCILED 45→44，UNIT_UNRECONCILED 43 不变。原 11 个 NO_EPS 恢复 8 个（ABNB、HSY、KKR、MGY、PJT、RYAN、TS、UHAL）；其中 6 个变 valued，RYAN/PJT 进入 CASH_UNRECONCILED；剩 WMG、BEPC、MPLX。10 个新 valued：ABNB、HAL、HSY、HXL、KKR、MGY、OSK、STAG、TS、UHAL；`pointEstimateAllowed` 638→644（新增 HAL、HSY、HXL、OSK、STAG；FCX scenario→comparable）。8 个原 valued 值变化：CHDN 69.7→66、EXC 23.18→32.01、MNST 22.53→14.79、REG 4.27→3.99、VRSN 136.53→179.4、FCX 8.83→12.15、KIM 4.27→6.33、WPC 11.52→21.55。
+- 跳过：ORKA（latest filing is older than the saved filing）、EDU（share basis needs verification）；WMG 可读出 Class A EPS，但 share-basis 0.49 倍核验失败，未安装。25 个快照/条目被更新（20 个持续经营 EPS 后备、5 个 10-K 报表后备；其他 1094 个未重估）；PJT 单独最后补入。信号仍 paused、0 当前 / 85 保留（行内容不变，summary valued/v3Positive 898/224，哈希更新）。
+- 发布：`publish.status=ok`、`mode=all`、`scope=targeted`、batch `6a307cda…`、previousBatch `d75a8092…`；v4 sha `dac0d421…`；当前 v3 comparator 同批重建。根因账本同步至 898/221；流水见 [V4_EPS_RECOVERY_ROUND1_2026-12-22.md](V4_EPS_RECOVERY_ROUND1_2026-12-22.md) 和 `scripts/research/v4-v44-eps-recovery-2026-12-22.json`。
+- 未安装的规则：SBC-adjusted owner-cash 影子方案未切换；任何阈值/信号规则未改。下一步是剩余 3 个 EPS（WMG share basis、BEPC 20-F、MPLX MLP）及 43 个 unit 未核验。

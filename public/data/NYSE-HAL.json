@@ -7,18 +7,18 @@
   "price": "$30.06",
   "quote_as_of": "2026-12-21",
   "quote_source": "tencent-kline",
-  "ttm_eps": -39998.37,
-  "ttm_eps_nri": -39998.37,
-  "ttm_nonoperating_gain": null,
-  "ttm_net_income": null,
-  "ttm_operating_income": null,
-  "ttm_quality_as_of": "2022-06-30",
+  "ttm_eps": 1.5,
+  "ttm_eps_nri": 1.5,
+  "ttm_nonoperating_gain": 0,
+  "ttm_net_income": 1283000000,
+  "ttm_operating_income": 2260000000,
+  "ttm_quality_as_of": "2025-12-31",
   "ttm_quality_facts_searched": true,
   "free_cash_flow_per_share": 1.9601,
   "tangible_book": 8.871,
-  "earning_growth_10y": null,
-  "earning_growth_5y": null,
-  "earning_growth_1y": null,
+  "earning_growth_10y": -3.25,
+  "earning_growth_5y": -2.06,
+  "earning_growth_1y": -47,
   "cashflow_growth_10y": 5.69,
   "cashflow_growth_5y": 8.41,
   "cashflow_growth_1y": -28.57,
@@ -26,8 +26,8 @@
   "rvn_growth_10y": null,
   "ebit_growth_10y": null,
   "cashflow_basis": null,
-  "eps_period": "TTM",
-  "eps_as_of": "2022-06-30",
+  "eps_period": "FY",
+  "eps_as_of": "2025-12-31",
   "eps_source": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000045012.json",
   "reporting_currency": "USD",
   "reporting_currency_source": "us-gaap:NetCashProvidedByUsedInOperatingActivities:USD:2025-12-31:0000045012-26-000015",
@@ -201,7 +201,7 @@
       },
       {
         "date": "2016-12",
-        "eps_without_nri": null,
+        "eps_without_nri": -6.69,
         "revenue_per_share": 18.4518,
         "operating_income_per_share": -7.863,
         "ebitda_per_share": null,
@@ -219,7 +219,7 @@
       },
       {
         "date": "2017-12",
-        "eps_without_nri": null,
+        "eps_without_nri": -0.51,
         "revenue_per_share": 23.7011,
         "operating_income_per_share": 1.5793,
         "ebitda_per_share": null,
@@ -309,7 +309,7 @@
       },
       {
         "date": "2022-12",
-        "eps_without_nri": null,
+        "eps_without_nri": 1.73,
         "revenue_per_share": 22.3535,
         "operating_income_per_share": 2.9813,
         "ebitda_per_share": null,
@@ -327,7 +327,7 @@
       },
       {
         "date": "2023-12",
-        "eps_without_nri": null,
+        "eps_without_nri": 2.92,
         "revenue_per_share": 25.5188,
         "operating_income_per_share": 4.5266,
         "ebitda_per_share": null,
@@ -345,7 +345,7 @@
       },
       {
         "date": "2024-12",
-        "eps_without_nri": null,
+        "eps_without_nri": 2.83,
         "revenue_per_share": 25.9841,
         "operating_income_per_share": 4.3284,
         "ebitda_per_share": null,
@@ -363,7 +363,7 @@
       },
       {
         "date": "2025-12",
-        "eps_without_nri": null,
+        "eps_without_nri": 1.5,
         "revenue_per_share": 26.007,
         "operating_income_per_share": 2.6495,
         "ebitda_per_share": null,
@@ -382,10 +382,10 @@
     ],
     "ttm": [
       {
-        "date": "2021-12",
-        "eps_without_nri": 1.63,
-        "free_cash_flow_per_share": 1.2466,
-        "book_value_per_share": 4.3554
+        "date": "2025-12",
+        "eps_without_nri": 1.5,
+        "free_cash_flow_per_share": 1.9601,
+        "book_value_per_share": 8.871
       }
     ],
     "quarter": []
@@ -795,6 +795,48 @@
         0.3514
       ]
     ],
+    "eps_without_nri": [
+      [
+        "2016-12",
+        -6.69
+      ],
+      [
+        "2017-12",
+        -0.51
+      ],
+      [
+        "2018-12",
+        1.89
+      ],
+      [
+        "2019-12",
+        -1.29
+      ],
+      [
+        "2020-12",
+        -3.34
+      ],
+      [
+        "2021-12",
+        1.63
+      ],
+      [
+        "2022-12",
+        1.73
+      ],
+      [
+        "2023-12",
+        2.92
+      ],
+      [
+        "2024-12",
+        2.83
+      ],
+      [
+        "2025-12",
+        1.5
+      ]
+    ],
     "operating_income_per_share": [
       [
         "2016-12",
@@ -1045,24 +1087,6 @@
       [
         "2025-12",
         1.4701
-      ]
-    ],
-    "eps_without_nri": [
-      [
-        "2018-12",
-        1.89
-      ],
-      [
-        "2019-12",
-        -1.29
-      ],
-      [
-        "2020-12",
-        -3.34
-      ],
-      [
-        "2021-12",
-        1.63
       ]
     ]
   }

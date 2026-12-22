@@ -1,6 +1,8 @@
 # 231 个 refused 的第一性原理复盘 — 2026-12-22
 
-> 范围：`public/data/intrinsic/v4.json`，`generatedAt=2026-12-22`，1119 个标的、888 valued、231 refused。策略阈值未动，信号仍暂停。可复算账本：[`scripts/research/v4-refused-root-cause-2026-12-22.json`](../scripts/research/v4-refused-root-cause-2026-12-22.json)，生成器：[`scripts/research/v4-refused-root-cause.mjs`](../scripts/research/v4-refused-root-cause.mjs)。
+> **后续（当天）：P1 年度 EPS 恢复已安装。** 当前工件为 **898 valued / 221 refused**；下文保留为恢复前 231 条基线，后续状态见 [V4_EPS_RECOVERY_ROUND1_2026-12-22.md](V4_EPS_RECOVERY_ROUND1_2026-12-22.md)。
+
+> 基线范围：`public/data/intrinsic/v4.json`，`generatedAt=2026-12-22`，1119 个标的、888 valued、231 refused。策略阈值未动，信号仍暂停。当时可复算账本（现已被 221 状态覆盖，生成器可重放当前）：[`scripts/research/v4-refused-root-cause-2026-12-22.json`](../scripts/research/v4-refused-root-cause-2026-12-22.json)，生成器：[`scripts/research/v4-refused-root-cause.mjs`](../scripts/research/v4-refused-root-cause.mjs)。
 
 ## 结论
 

@@ -56,3 +56,7 @@
 - Root-cause ledger + report committed in the same round; `NO_EPS` semantic split to `NON_POSITIVE_BASE` (37 rows) applied without value changes.
 - Evidence: 231 = 140 no usable positive base / 45 cash conflict / 43 unit / 3 industry. NO_GROWTH never standalone (0/125). Counterfactual unit: 15 would value (5 point). SBC cash probe: 16 cleared among 43 same-period matched, 27 still refused, 2 untested; full probe changes 390 values by >10%, loses 3, so not installed.
 - Verification: verify chain passes (114 unit files / 1087 tests; real 17; signals:check; data gate all passed; smoke), `verify:data --check-lineage` passed, Playwright 126 passed / 3 skipped. Goal can be marked complete.
+
+### 2026-12-22 — EPS evidence round progress
+- Installed annual EPS recovery: coverage 888/231 -> 898/221, pointEstimateAllowed 638->644; 25 snapshots changed; 10 new valued; 8 headline values changed; 2 skipped (ORKA,EDU); 3 still NO_EPS (WMG,BEPC,MPLX). Full verify and lineage passed; Playwright 126/3 skipped.
+- Next: verify 43 unit candidates; do not relax thresholds; SBC shadow probe still not installed.

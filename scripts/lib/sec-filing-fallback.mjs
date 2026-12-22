@@ -71,13 +71,16 @@ export function parseSecReport (html) {
   return { years, rows, currency }
 }
 
-const isEps = (row) => /EarningsPerShare/i.test(row.concept) && /per share|per average equivalent/i.test(row.label)
+const isEps = (row) => /EarningsPerShare|IncomeLossFromContinuingOperationsPer(?:Basic|Diluted|BasicAndDiluted)Share/i.test(row.concept) && /per share|per unit|per average equivalent|^(?:basic|diluted)$/i.test(row.label.trim())
 const isShares = (row) => /WeightedAverageNumberOfShares|SharesOutstanding/i.test(row.concept)
 const isOcf = (row) => /NetCashProvidedByUsedInOperatingActivities/i.test(row.concept)
 const isCapex = (row) => /PaymentsToAcquirePropertyPlantAndEquipment|PaymentsToAcquireProductiveAssets/i.test(row.concept)
 
 const pickRow = (parsed, predicate, member, rank) => {
-  const candidates = parsed.rows.filter(row => predicate(row) && (row.member ?? null) === (member ?? null))
+  // A common-stock heading can precede the EPS row, leaving currentMember as
+  // 'unknown'. For an ordinary issuer that row is the reported EPS series, not
+  // a class-A/B series; a requested class still requires its exact member.
+  const candidates = parsed.rows.filter(row => predicate(row) && ((row.member ?? null) === (member ?? null) || (member == null && row.member === 'unknown')))
   candidates.sort((left, right) => (rank(right) - rank(left)) || right.values.filter(v => v != null).length - left.values.filter(v => v != null).length)
   return candidates[0] || null
 }
@@ -140,6 +143,56 @@ const tenK = (submissions) => {
 }
 
 /**
+ * Merge only a checked annual EPS series into an otherwise complete companyfacts
+ * pack. The SEC facts can omit EarningsPerShare facts while still carrying net
+ * income, operating income and quality flags for the same years. Do not replace
+ * those fields: match by fiscal year and keep every existing total and quality
+ * marker. Returns the input unchanged if no year can be filled.
+ */
+export function mergeFilingEps (built, fallback) {
+  const epsByYear = new Map()
+  for (const row of fallback?.financials?.annual || []) {
+    const year = Number(String(row.date || '').slice(0, 4))
+    if (year && Number.isFinite(row.eps_without_nri)) epsByYear.set(year, row.eps_without_nri)
+  }
+  let filled = 0
+  const annual = (built?.financials?.annual || []).map((row) => {
+    if (row.eps_without_nri != null) return row
+    const eps = epsByYear.get(Number(String(row.date || '').slice(0, 4)))
+    if (!Number.isFinite(eps)) return row
+    filled++
+    return { ...row, eps_without_nri: eps }
+  })
+  if (!filled) return built
+  const points = annual.filter((row) => Number.isFinite(row.eps_without_nri))
+    .map((row) => ({ fy: Number(String(row.date).slice(0, 4)), val: row.eps_without_nri }))
+  const latest = points.at(-1)
+  const positive = points.filter((point) => point.val > 0).length / points.length
+  const predictability = positive >= 0.9 ? 5 : positive >= 0.7 ? 4 : positive >= 0.5 ? 3 : positive >= 0.3 ? 2 : 1
+  const asOf = built.fields?.ttm_quality_as_of || fallback.fields?.eps_as_of || null
+  return {
+    ...built,
+    earningsSource: fallback.earningsSource || built.earningsSource || null,
+    fields: {
+      ...built.fields,
+      ttm_eps: latest.val,
+      ttm_eps_nri: latest.val,
+      eps_as_of: asOf,
+      eps_period: 'FY',
+      earning_growth_10y: windowGrowth(points, 10),
+      earning_growth_5y: windowGrowth(points, 5),
+      earning_growth_1y: windowGrowth(points, 1),
+      predictability,
+    },
+    financials: {
+      ...built.financials,
+      annual,
+      ttm: (built.financials?.ttm || []).map((row) =>
+        Number(String(row.date || '').slice(0, 4)) === latest.fy ? { ...row, eps_without_nri: latest.val } : row),
+    },
+  }
+}
+/**
  * Build a fundamentals pack from the newest 10-Ks. `shareClass` selects a
  * tagged class (A/B) when the issuer reports per-share data by class.
  */
@@ -157,7 +210,7 @@ export async function filingFactsFor ({ symbol, cik, submissions, shareClass = n
   for (const filing of filings) {
     const dir = base + String(filing.accession || '').replace(/-/g, '') + '/'
     const summaryHtml = await readText(dir + 'FilingSummary.xml')
-    const earningsFile = reportFile(summaryHtml, /statements? of earnings|statements? of income/i)
+    const earningsFile = reportFile(summaryHtml, /statements? of (?:earnings|income|operations)/i)
     const cashFile = reportFile(summaryHtml, /statements? of cash flows/i)
     if (!earningsFile) continue
     const earningsHtml = await readText(dir + earningsFile)

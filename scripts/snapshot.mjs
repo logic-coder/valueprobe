@@ -20,7 +20,7 @@ import { applyVerifiedEarnings, isForeignFiler, verifiedQuoteFactor, verifiedRep
 import { parseSymbol } from '../src/config/markets.js'
 import { acquireSnapshotLock, recoverInstall, installSnapshots } from './lib/snapshot-install.mjs'
 import { indicativeQuoteDate, tencentKlineQuote, tencentKlineSymbol } from './lib/snapshot-quotes.mjs'
-import { filingFactsFor } from './lib/sec-filing-fallback.mjs'
+import { filingFactsFor, mergeFilingEps } from './lib/sec-filing-fallback.mjs'
 import { PUBLISH_PATH, assessPublish, classifyOutcome, committedPublish, previousRelease, publishState, refreshVerification } from './lib/publish-gate.mjs'
 import { CURRENT_V3_OUT, SIGNAL_MANIFEST_EXTRAS } from './signal-policy.mjs'
 import { buildCurrentV3Artifact, buildSignalArtifactForBatch } from './lib/signal-batch.mjs'
@@ -337,6 +337,17 @@ async function refresh (existing, baseline) {
       try {
         const symbol = market + ':' + code
         built = fundamentalsFromFacts(symbol, facts, verifiedReportingUnits(symbol))
+        // Some filers have annual revenue, cash and quality facts but no EPS
+        // facts in Company Facts. Recover the reported annual EPS from their
+        // filed statements before refusing the row; never compute it from an
+        // assumed share count.
+        if (!(built.financials?.annual || []).some((row) => row.eps_without_nri != null)) {
+          const submissionsUrl = 'https://data.sec.gov/submissions/CIK' + cik + '.json'
+          const submissions = await secPlainJson(submissionsUrl, day + ':submissions:' + cik)
+          let fallback = await filingFactsFor({ symbol, cik: entry.cik_str, submissions })
+          if (!fallback) fallback = await filingFactsFor({ symbol, cik: entry.cik_str, submissions, shareClass: 'A' })
+          if (fallback) built = mergeFilingEps(built, fallback)
+        }
       } catch (error) {
         // Some issuers tag EPS dimensionally or stop updating Company Facts.
         // Use their own 10-K statements before giving up on the listing.

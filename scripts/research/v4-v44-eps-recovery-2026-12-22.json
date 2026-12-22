@@ -1,0 +1,137 @@
+{
+  "schemaVersion": 1,
+  "role": "v4.4-annual-eps-recovery-2026-12-22",
+  "at": "2026-12-22",
+  "status": "installed-local",
+  "baseCommit": "08d6006235c9ec7a1fddc48cb66389d80af546e7",
+  "reason": "Recover reported annual EPS from SEC companyfacts alternate continuing-operations tags and, for two 10-K issuers, from the filed income statement. Recompute the same v4 policy without threshold changes.",
+  "before": {
+    "valued": 888,
+    "refused": 231,
+    "pointEstimateAllowed": 638,
+    "v3Positive": 220,
+    "v4Sha256": "26fc525d92a8823e13584d73233abecd7b6767a5196534d2dd2f504d5e3cf748",
+    "signalsSha256": "4962e62fe96cfe9e4d154b8de5c8cf5c63990fce66d1b65d771fc7e1504d6dcc",
+    "lastQualifiedSha256": "930734785a85a914147c05d76adcbfe1569c32b00d6b4e08dea7b08a32537f0a",
+    "manifestSha256": "5f7ef0f5a96268744d3146230cccb6d60c0e549601a262f92ef286b2bccd152a",
+    "publishSha256": "40c3920b744716cb120c0fa6c5865d7953fc926880b9b3f84947e58c263847c0",
+    "publishStatus": "rebuilt",
+    "batch": "d75a8092acb395300fd8ad3aa1fe24f3d5b40c7fb7510185a72e0c2b0cab6e9b",
+    "previousBatch": "8b3f1d7b0a82134827b5ced5305eb6877b97ce77160b541c737c566335eda8e1",
+    "reasons": {
+      "NO_EPS": 11,
+      "NON_POSITIVE_EPS": 68,
+      "NON_POSITIVE_BASE": 37,
+      "NO_GROWTH": 125,
+      "INDUSTRY_MODEL_PENDING": 3,
+      "CASH_UNRECONCILED": 45,
+      "UNSTABLE_BASE_REGIME": 13,
+      "BASE_QUALITY_INSUFFICIENT": 11,
+      "UNIT_UNRECONCILED": 43
+    }
+  },
+  "after": {
+    "valued": 898,
+    "refused": 221,
+    "pointEstimateAllowed": 644,
+    "v3Positive": 224,
+    "v4Sha256": "dac0d421042bb0db808425de4463694d26f27213f3a5df23b59b155b447f5b02",
+    "signalsSha256": "0c74e2be7917668b143c1ee13bd2fb21c9386660399d41b603f55cb5bab23399",
+    "lastQualifiedSha256": "3a24a0d3bfc4240d7abed71dbacc127351c1b1781fa75471661674e840dad029",
+    "manifestSha256": "9595c68cb0a76c0f7f85b1ea150292343b99c123ab931ff17320478a3ed26cea",
+    "publishSha256": "2d7bbb09f3aeb37f5f17c6167e75dd1b585eb2501e0a0d57c3df3f110f4836f3",
+    "publishStatus": "ok",
+    "batch": "6a307cdafe04a6de0052485b7829b82c3cee2b34d1efd22ede7cabdd099d9ac6",
+    "previousBatch": "d75a8092acb395300fd8ad3aa1fe24f3d5b40c7fb7510185a72e0c2b0cab6e9b",
+    "reasons": {
+      "NO_EPS": 3,
+      "NON_POSITIVE_EPS": 67,
+      "NON_POSITIVE_BASE": 37,
+      "NO_GROWTH": 116,
+      "INDUSTRY_MODEL_PENDING": 3,
+      "CASH_UNRECONCILED": 44,
+      "UNSTABLE_BASE_REGIME": 13,
+      "BASE_QUALITY_INSUFFICIENT": 11,
+      "UNIT_UNRECONCILED": 43
+    },
+    "publishPartial": 0
+  },
+  "changed": {
+    "snapshots": 25,
+    "entries": 25,
+    "addedValued": [
+      "NASDAQ:ABNB",
+      "NYSE:HAL",
+      "NYSE:HSY",
+      "NYSE:HXL",
+      "NYSE:KKR",
+      "NYSE:MGY",
+      "NYSE:OSK",
+      "NYSE:STAG",
+      "NYSE:TS",
+      "NYSE:UHAL"
+    ],
+    "valueChanged": [
+      "NASDAQ:CHDN 69.7 -> 66",
+      "NASDAQ:EXC 23.18 -> 32.01",
+      "NASDAQ:MNST 22.53 -> 14.79",
+      "NASDAQ:REG 4.27 -> 3.99",
+      "NASDAQ:VRSN 136.53 -> 179.4",
+      "NYSE:FCX 8.83 -> 12.15",
+      "NYSE:KIM 4.27 -> 6.33",
+      "NYSE:WPC 11.52 -> 21.55"
+    ],
+    "sameHeadlineInputChanged": [
+      "NASDAQ:PDD",
+      "NYSE:CX",
+      "NYSE:PBR"
+    ],
+    "reasonChanged": [
+      "NYSE:RYAN NO_EPS+NO_GROWTH -> CASH_UNRECONCILED",
+      "NYSE:PJT NO_EPS+NO_GROWTH -> CASH_UNRECONCILED"
+    ],
+    "unitStillRefused": [
+      "NYSE:AMX",
+      "NYSE:IX"
+    ],
+    "newPointEstimates": [
+      "NYSE:FCX",
+      "NYSE:HAL",
+      "NYSE:HSY",
+      "NYSE:HXL",
+      "NYSE:OSK",
+      "NYSE:STAG"
+    ],
+    "recoveredNoEps": [
+      "NASDAQ:ABNB",
+      "NYSE:HSY",
+      "NYSE:KKR",
+      "NYSE:MGY",
+      "NYSE:PJT",
+      "NYSE:RYAN",
+      "NYSE:TS",
+      "NYSE:UHAL"
+    ]
+  },
+  "unchanged": {
+    "thresholds": true,
+    "signalState": true,
+    "retainedSignals": 85,
+    "lastQualifiedRows": true
+  },
+  "skipped": [
+    {
+      "symbol": "NASDAQ:ORKA",
+      "reason": "latest filing is older than the saved filing",
+      "action": "kept previous snapshot"
+    },
+    {
+      "symbol": "NYSE:EDU",
+      "reason": "share basis needs verification (latest-dei-cover)",
+      "action": "kept previous snapshot"
+    }
+  ],
+  "verification": {
+    "source": "sec companyfacts alt EPS / SEC 10-K income statement; v4 policy unchanged"
+  }
+}

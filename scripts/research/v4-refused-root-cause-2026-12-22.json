@@ -8,24 +8,24 @@
     "generatedAt": "2026-12-22",
     "policyVersion": "v4",
     "policyHash": "d4373998216b7f5f90b5c41732f0721cfe3b6385a6d537db6b3e895ce04dc152",
-    "sha256": "26fc525d92a8823e13584d73233abecd7b6767a5196534d2dd2f504d5e3cf748"
+    "sha256": "dac0d421042bb0db808425de4463694d26f27213f3a5df23b59b155b447f5b02"
   },
   "inputs": {
     "rates": "public/data/rates.json",
     "universe": 1119
   },
   "coverage": {
-    "valued": 888,
-    "refused": 231,
-    "refusalRate": 0.206434
+    "valued": 898,
+    "refused": 221,
+    "refusalRate": 0.197498
   },
   "recordedReasonCounts": {
-    "NO_EPS": 11,
-    "NON_POSITIVE_EPS": 68,
+    "NO_EPS": 3,
+    "NON_POSITIVE_EPS": 67,
     "NON_POSITIVE_BASE": 37,
-    "NO_GROWTH": 125,
+    "NO_GROWTH": 116,
     "INDUSTRY_MODEL_PENDING": 3,
-    "CASH_UNRECONCILED": 45,
+    "CASH_UNRECONCILED": 44,
     "UNSTABLE_BASE_REGIME": 13,
     "BASE_QUALITY_INSUFFICIENT": 11,
     "UNIT_UNRECONCILED": 43
@@ -34,52 +34,52 @@
     {
       "id": "base-quality-insufficient",
       "count": 11,
-      "shareOfRefused": 0.0476
+      "shareOfRefused": 0.0498
     },
     {
       "id": "cash-conflict",
-      "count": 45,
-      "shareOfRefused": 0.1948
+      "count": 44,
+      "shareOfRefused": 0.1991
     },
     {
       "id": "eps-data-missing",
-      "count": 11,
-      "shareOfRefused": 0.0476
+      "count": 3,
+      "shareOfRefused": 0.0136
     },
     {
       "id": "industry-model-pending",
       "count": 3,
-      "shareOfRefused": 0.013
+      "shareOfRefused": 0.0136
     },
     {
       "id": "non-positive-eps",
-      "count": 68,
-      "shareOfRefused": 0.2944
+      "count": 67,
+      "shareOfRefused": 0.3032
     },
     {
       "id": "normalized-base-nonpositive",
       "count": 37,
-      "shareOfRefused": 0.1602
+      "shareOfRefused": 0.1674
     },
     {
       "id": "unit-unreconciled",
       "count": 43,
-      "shareOfRefused": 0.1861
+      "shareOfRefused": 0.1946
     },
     {
       "id": "unstable-base-regime",
       "count": 13,
-      "shareOfRefused": 0.0563
+      "shareOfRefused": 0.0588
     }
   ],
   "reasonCombinations": [
     {
       "reasons": "NON_POSITIVE_EPS+NO_GROWTH",
-      "count": 65
+      "count": 64
     },
     {
       "reasons": "CASH_UNRECONCILED",
-      "count": 45
+      "count": 44
     },
     {
       "reasons": "NON_POSITIVE_BASE+NO_GROWTH",
@@ -96,10 +96,6 @@
     {
       "reasons": "UNSTABLE_BASE_REGIME",
       "count": 13
-    },
-    {
-      "reasons": "NO_EPS+NO_GROWTH",
-      "count": 11
     },
     {
       "reasons": "BASE_QUALITY_INSUFFICIENT",
@@ -120,31 +116,27 @@
     {
       "reasons": "NON_POSITIVE_EPS",
       "count": 3
+    },
+    {
+      "reasons": "NO_EPS+NO_GROWTH",
+      "count": 3
     }
   ],
   "noGrowth": {
-    "total": 125,
+    "total": 116,
     "otherReasons": {
       "BASE_QUALITY_INSUFFICIENT": 4,
       "NON_POSITIVE_BASE": 31,
-      "NON_POSITIVE_EPS": 65,
-      "NO_EPS": 11,
+      "NON_POSITIVE_EPS": 64,
+      "NO_EPS": 3,
       "UNIT_UNRECONCILED": 14
     },
     "standalone": 0
   },
   "noEps": {
-    "count": 11,
+    "count": 3,
     "definition": "No annual EPS value exists in the snapshot.",
     "symbols": [
-      {
-        "symbol": "NASDAQ:ABNB",
-        "name": "Airbnb, Inc.",
-        "annualEpsYears": 0,
-        "latestEps": null,
-        "latestFyEps": 0,
-        "cashMedian": null
-      },
       {
         "symbol": "NASDAQ:WMG",
         "name": "Warner Music Group Corp.",
@@ -162,68 +154,12 @@
         "cashMedian": null
       },
       {
-        "symbol": "NYSE:HSY",
-        "name": "HERSHEY CO",
-        "annualEpsYears": 0,
-        "latestEps": null,
-        "latestFyEps": 0,
-        "cashMedian": 8.1901
-      },
-      {
-        "symbol": "NYSE:KKR",
-        "name": "KKR & Co. Inc.",
-        "annualEpsYears": 0,
-        "latestEps": null,
-        "latestFyEps": 0,
-        "cashMedian": null
-      },
-      {
-        "symbol": "NYSE:MGY",
-        "name": "Magnolia Oil & Gas Corp",
-        "annualEpsYears": 0,
-        "latestEps": null,
-        "latestFyEps": 0,
-        "cashMedian": null
-      },
-      {
         "symbol": "NYSE:MPLX",
         "name": "MPLX LP",
         "annualEpsYears": 0,
         "latestEps": null,
         "latestFyEps": 0,
         "cashMedian": 4.4026
-      },
-      {
-        "symbol": "NYSE:PJT",
-        "name": "PJT Partners Inc.",
-        "annualEpsYears": 0,
-        "latestEps": null,
-        "latestFyEps": 0,
-        "cashMedian": 19.372
-      },
-      {
-        "symbol": "NYSE:RYAN",
-        "name": "RYAN SPECIALTY HOLDINGS, INC.",
-        "annualEpsYears": 0,
-        "latestEps": null,
-        "latestFyEps": 0,
-        "cashMedian": 4.6847
-      },
-      {
-        "symbol": "NYSE:TS",
-        "name": "Tenaris SA",
-        "annualEpsYears": 0,
-        "latestEps": null,
-        "latestFyEps": 0,
-        "cashMedian": null
-      },
-      {
-        "symbol": "NYSE:UHAL",
-        "name": "U-Haul Holding Company",
-        "annualEpsYears": 0,
-        "latestEps": null,
-        "latestFyEps": 0,
-        "cashMedian": null
       }
     ]
   },
@@ -493,10 +429,10 @@
     ]
   },
   "cashConflict": {
-    "total": 45,
-    "cashAboveEarnings": 40,
+    "total": 44,
+    "cashAboveEarnings": 39,
     "earningsAboveCash": 5,
-    "inputSbcKnown": 45,
+    "inputSbcKnown": 44,
     "samePeriodSbc": 43,
     "samePeriod": [
       {
@@ -698,20 +634,8 @@
         "samePeriodSbc": true
       },
       {
-        "symbol": "NYSE:HAL",
-        "gapPct": 633.3333,
-        "cashAboveEarnings": true,
-        "samePeriodSbc": false
-      },
-      {
         "symbol": "NYSE:HUBS",
         "gapPct": 11908.3333,
-        "cashAboveEarnings": true,
-        "samePeriodSbc": true
-      },
-      {
-        "symbol": "NYSE:HXL",
-        "gapPct": 461.2069,
         "cashAboveEarnings": true,
         "samePeriodSbc": true
       },
@@ -724,12 +648,6 @@
       {
         "symbol": "NYSE:LYV",
         "gapPct": 411.6056,
-        "cashAboveEarnings": true,
-        "samePeriodSbc": true
-      },
-      {
-        "symbol": "NYSE:OSK",
-        "gapPct": 215.3752,
         "cashAboveEarnings": true,
         "samePeriodSbc": true
       },
@@ -752,6 +670,12 @@
         "samePeriodSbc": true
       },
       {
+        "symbol": "NYSE:PJT",
+        "gapPct": 252.2103,
+        "cashAboveEarnings": true,
+        "samePeriodSbc": true
+      },
+      {
         "symbol": "NYSE:PR",
         "gapPct": 280.0213,
         "cashAboveEarnings": true,
@@ -760,6 +684,12 @@
       {
         "symbol": "NYSE:PRMB",
         "gapPct": 2860,
+        "cashAboveEarnings": true,
+        "samePeriodSbc": true
+      },
+      {
+        "symbol": "NYSE:RYAN",
+        "gapPct": 793.6198,
         "cashAboveEarnings": true,
         "samePeriodSbc": true
       },
@@ -1392,14 +1322,14 @@
         "scope": "all entries with at least one matched FCF and SBC year; counterfactual only",
         "testedEntries": 887,
         "testedCashConflictRows": 43,
-        "untestedCashConflictRows": 2,
+        "untestedCashConflictRows": 1,
         "affected": {
-          "valuedToValued": 687,
+          "valuedToValued": 693,
           "valuedToRefused": 3,
           "refusedToValued": 16,
-          "unchanged": 181
+          "unchanged": 175
         },
-        "valueShiftOver10Pct": 390,
+        "valueShiftOver10Pct": 391,
         "cashConflictCleared": 16,
         "cashConflictClearedPointEstimate": 7,
         "cashConflictStillRefused": 27,
@@ -1423,8 +1353,8 @@
           "NYSE:BOX",
           "NYSE:CPNG",
           "NYSE:HUBS",
-          "NYSE:OSK",
-          "NYSE:P"
+          "NYSE:P",
+          "NYSE:PJT"
         ]
       },
       "cashConflictRows": [
@@ -1741,16 +1671,6 @@
           "pointEstimateAllowed": false
         },
         {
-          "symbol": "NYSE:HXL",
-          "outcome": "refused",
-          "reasons": [
-            "CASH_UNRECONCILED"
-          ],
-          "value": null,
-          "comparability": null,
-          "pointEstimateAllowed": false
-        },
-        {
           "symbol": "NYSE:LLY",
           "outcome": "refused",
           "reasons": [
@@ -1769,14 +1689,6 @@
           "value": null,
           "comparability": null,
           "pointEstimateAllowed": false
-        },
-        {
-          "symbol": "NYSE:OSK",
-          "outcome": "valued",
-          "reasons": [],
-          "value": 43.75,
-          "comparability": "comparable",
-          "pointEstimateAllowed": true
         },
         {
           "symbol": "NYSE:OUT",
@@ -1807,6 +1719,14 @@
           "pointEstimateAllowed": false
         },
         {
+          "symbol": "NYSE:PJT",
+          "outcome": "valued",
+          "reasons": [],
+          "value": 183.01,
+          "comparability": "comparable",
+          "pointEstimateAllowed": true
+        },
+        {
           "symbol": "NYSE:PR",
           "outcome": "refused",
           "reasons": [
@@ -1818,6 +1738,16 @@
         },
         {
           "symbol": "NYSE:PRMB",
+          "outcome": "refused",
+          "reasons": [
+            "CASH_UNRECONCILED"
+          ],
+          "value": null,
+          "comparability": null,
+          "pointEstimateAllowed": false
+        },
+        {
+          "symbol": "NYSE:RYAN",
           "outcome": "refused",
           "reasons": [
             "CASH_UNRECONCILED"

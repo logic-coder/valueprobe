@@ -36,7 +36,7 @@ export function buildReport () {
   const rates = readJson(RATES).rates
   const refused = Object.entries(artifact.entries).filter(([, entry]) => entry.status === 'refused')
   const classes = count(refused.map(([, entry]) => primaryRefusal(entry)))
-  const expected = { 'unit-unreconciled': 43, 'cash-conflict': 45, 'industry-model-pending': 3, 'unstable-base-regime': 13, 'base-quality-insufficient': 11, 'normalized-base-nonpositive': 37, 'non-positive-eps': 68, 'eps-data-missing': 11 }
+  const expected = { 'unit-unreconciled': 43, 'cash-conflict': 44, 'industry-model-pending': 3, 'unstable-base-regime': 13, 'base-quality-insufficient': 11, 'normalized-base-nonpositive': 37, 'non-positive-eps': 67, 'eps-data-missing': 3 }
   if (JSON.stringify(classes) !== JSON.stringify(Object.fromEntries(Object.entries(expected).sort()))) {
     throw new Error('refusal partition changed: ' + JSON.stringify(classes))
   }
