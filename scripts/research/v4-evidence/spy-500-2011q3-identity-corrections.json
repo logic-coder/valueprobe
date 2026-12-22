@@ -1,0 +1,261 @@
+{
+  "schemaVersion": 1,
+  "role": "spy-500-2011q3-settlement-identity-corrections",
+  "observedAt": "2026-12-22",
+  "decisionAt": "2011-11-29",
+  "settlementDate": "20111130",
+  "status": "six-flagged-settlement-identities-resolved-from-same-day-archive",
+  "archive": {
+    "file": "tmp-cnsfails201111b.zip",
+    "sha256": "1e8203b6a74597a710efd4d96011437762327ebdc10d1927a01574fd0a49f237"
+  },
+  "principle": "Use the archived same-day ordinary security row for that issuer. Do not use a price from a preferred, fund or different issuer. Two lead CIK numbers are corrected to the historical operating company used by the earlier cross-cohort replay.",
+  "beforeCounts": {
+    "holdings": 500,
+    "leadsMatched": 239,
+    "quoteRows": 233,
+    "verified-common": 227,
+    "wrong-security": 2,
+    "needs-review": 4,
+    "quoteNotFound": 6,
+    "identityUnresolved": 261
+  },
+  "afterCounts": {
+    "holdings": 500,
+    "leadsMatched": 239,
+    "quoteRows": 233,
+    "verified-common": 233,
+    "wrong-security": 0,
+    "needs-review": 0,
+    "quoteNotFound": 6,
+    "identityUnresolved": 261
+  },
+  "corrections": [
+    {
+      "settlementTicker": "PFH",
+      "settlementCusip": "126797208",
+      "leadCik": 1137774,
+      "holdingName": "Prudential Financial, Inc.",
+      "observedDescription": "CORP ASSET CABCO 7.62% 3/01/97",
+      "observedPreviousCloseUSD": 25.08,
+      "status": "verified-common",
+      "kind": "replace-quote",
+      "reason": "CORP ASSET CABCO 7.62% 3/01/97 is not Prudential common; the same archive has PRU ordinary common.",
+      "correctSecurity": {
+        "cik": 1137774,
+        "ticker": "PRU",
+        "cusip": "744320102",
+        "description": "PRUDENTIAL FINANCIAL INC.",
+        "previousCloseUSD": 46.86,
+        "settlementDate": "20111130"
+      },
+      "evidence": [
+        {
+          "file": "scripts/research/v4-evidence/spy-500-2011q3-quote-evidence.json",
+          "sha256": "1be5a53ba04a45b116c17ee638f4806c41ac9eef3cbd26b88d459f55ed644d8d"
+        },
+        {
+          "file": "scripts/research/v4-evidence/spy-500-2011q3-identity-leads.json",
+          "sha256": "01e11b7ea9d612a4fb04b0911b795c81f71f26b8d0ced0c0f4002a17ab10c7a3"
+        },
+        {
+          "file": "scripts/research/v4-evidence/v44-identity-missing-cik-replay-2026-12-21.json",
+          "sha256": "2a3674744ceed86b232509a8b68c3502d7ed0483fb62f6e43c7b768dd6336cb7"
+        },
+        {
+          "file": "scripts/research/v4-evidence/sec-company-tickers-exchange-2026-12-18.json",
+          "sha256": "d800509a6c337c9f2359bfb23d30218dd39121993213f5a0dd1296a670b464f6"
+        }
+      ]
+    },
+    {
+      "settlementTicker": "BNY",
+      "settlementCusip": "09248L106",
+      "leadCik": 1390777,
+      "holdingName": "The Bank of New York Mellon Corp.",
+      "observedDescription": "BLACKROCK NEW YORK MUNICIPAL I",
+      "observedPreviousCloseUSD": 15.02,
+      "status": "verified-common",
+      "kind": "replace-quote",
+      "reason": "BLACKROCK NEW YORK MUNICIPAL I is not Bank of New York Mellon common; the same archive has BK ordinary common.",
+      "correctSecurity": {
+        "cik": 1390777,
+        "ticker": "BK",
+        "cusip": "064058100",
+        "description": "BANK OF NEW YORK MELLON CORP",
+        "previousCloseUSD": 18.08,
+        "settlementDate": "20111130"
+      },
+      "evidence": [
+        {
+          "file": "scripts/research/v4-evidence/spy-500-2011q3-quote-evidence.json",
+          "sha256": "1be5a53ba04a45b116c17ee638f4806c41ac9eef3cbd26b88d459f55ed644d8d"
+        },
+        {
+          "file": "scripts/research/v4-evidence/spy-500-2011q3-identity-leads.json",
+          "sha256": "01e11b7ea9d612a4fb04b0911b795c81f71f26b8d0ced0c0f4002a17ab10c7a3"
+        },
+        {
+          "file": "scripts/research/v4-evidence/v44-identity-missing-cik-replay-2026-12-21.json",
+          "sha256": "2a3674744ceed86b232509a8b68c3502d7ed0483fb62f6e43c7b768dd6336cb7"
+        },
+        {
+          "file": "scripts/research/v4-evidence/sec-company-tickers-exchange-2026-12-18.json",
+          "sha256": "d800509a6c337c9f2359bfb23d30218dd39121993213f5a0dd1296a670b464f6"
+        }
+      ]
+    },
+    {
+      "settlementTicker": "BKR",
+      "settlementCusip": "057149106",
+      "leadCik": 1701605,
+      "holdingName": "Baker Hughes, Inc.",
+      "observedDescription": "BAKER MICHAEL CORP",
+      "observedPreviousCloseUSD": 19.12,
+      "status": "verified-common",
+      "kind": "replace-quote+correct-cik",
+      "reason": "BAKER MICHAEL CORP is not Baker Hughes; the same archive has BHI ordinary common. CIK 808362 is the Baker Hughes entity used in the prior cross-cohort identity replay, not current Baker Hughes Co CIK 1701605.",
+      "correctSecurity": {
+        "cik": 808362,
+        "ticker": "BHI",
+        "cusip": "057224107",
+        "description": "BAKER HUGHES INC;COM USD1",
+        "previousCloseUSD": 51.02,
+        "settlementDate": "20111130"
+      },
+      "evidence": [
+        {
+          "file": "scripts/research/v4-evidence/spy-500-2011q3-quote-evidence.json",
+          "sha256": "1be5a53ba04a45b116c17ee638f4806c41ac9eef3cbd26b88d459f55ed644d8d"
+        },
+        {
+          "file": "scripts/research/v4-evidence/spy-500-2011q3-identity-leads.json",
+          "sha256": "01e11b7ea9d612a4fb04b0911b795c81f71f26b8d0ced0c0f4002a17ab10c7a3"
+        },
+        {
+          "file": "scripts/research/v4-evidence/v44-identity-missing-cik-replay-2026-12-21.json",
+          "sha256": "2a3674744ceed86b232509a8b68c3502d7ed0483fb62f6e43c7b768dd6336cb7"
+        },
+        {
+          "file": "scripts/research/v4-evidence/sec-company-tickers-exchange-2026-12-18.json",
+          "sha256": "d800509a6c337c9f2359bfb23d30218dd39121993213f5a0dd1296a670b464f6"
+        }
+      ]
+    },
+    {
+      "settlementTicker": "AVGO",
+      "settlementCusip": "Y0486S104",
+      "leadCik": 1730168,
+      "holdingName": "Broadcom Corp. (Class A)(a)",
+      "observedDescription": "AVAGO TECH LTD ORD SHS (SG)",
+      "observedPreviousCloseUSD": 28.87,
+      "status": "verified-common",
+      "kind": "replace-quote+correct-cik",
+      "reason": "AVAGO TECH LTD is not the held Broadcom Corp.; the same archive has BRCM ordinary common. CIK 1054374 is the historical Broadcom Corp entity used in the prior cross-cohort identity replay, not current Broadcom Inc. CIK 1730168.",
+      "correctSecurity": {
+        "cik": 1054374,
+        "ticker": "BRCM",
+        "cusip": "111320107",
+        "description": "BROADCOM CORP CL-A",
+        "previousCloseUSD": 29.33,
+        "settlementDate": "20111130"
+      },
+      "evidence": [
+        {
+          "file": "scripts/research/v4-evidence/spy-500-2011q3-quote-evidence.json",
+          "sha256": "1be5a53ba04a45b116c17ee638f4806c41ac9eef3cbd26b88d459f55ed644d8d"
+        },
+        {
+          "file": "scripts/research/v4-evidence/spy-500-2011q3-identity-leads.json",
+          "sha256": "01e11b7ea9d612a4fb04b0911b795c81f71f26b8d0ced0c0f4002a17ab10c7a3"
+        },
+        {
+          "file": "scripts/research/v4-evidence/v44-identity-missing-cik-replay-2026-12-21.json",
+          "sha256": "2a3674744ceed86b232509a8b68c3502d7ed0483fb62f6e43c7b768dd6336cb7"
+        },
+        {
+          "file": "scripts/research/v4-evidence/sec-company-tickers-exchange-2026-12-18.json",
+          "sha256": "d800509a6c337c9f2359bfb23d30218dd39121993213f5a0dd1296a670b464f6"
+        }
+      ]
+    },
+    {
+      "settlementTicker": "CEG",
+      "settlementCusip": "210371100",
+      "leadCik": 1868275,
+      "holdingName": "Constellation Energy Group, Inc.",
+      "observedDescription": "CONSTELLATION ENRGY GP(HLDG CO",
+      "observedPreviousCloseUSD": 38.91,
+      "status": "verified-common",
+      "kind": "confirm-same-quote",
+      "reason": "The truncated settlement description is the issuer already led by CIK 1868275; the CUSIP and archive row name agree.",
+      "correctSecurity": {
+        "cik": 1868275,
+        "ticker": "CEG",
+        "cusip": "210371100",
+        "description": "CONSTELLATION ENRGY GP(HLDG CO",
+        "previousCloseUSD": 38.91,
+        "settlementDate": "20111130"
+      },
+      "evidence": [
+        {
+          "file": "scripts/research/v4-evidence/spy-500-2011q3-quote-evidence.json",
+          "sha256": "1be5a53ba04a45b116c17ee638f4806c41ac9eef3cbd26b88d459f55ed644d8d"
+        },
+        {
+          "file": "scripts/research/v4-evidence/spy-500-2011q3-identity-leads.json",
+          "sha256": "01e11b7ea9d612a4fb04b0911b795c81f71f26b8d0ced0c0f4002a17ab10c7a3"
+        },
+        {
+          "file": "scripts/research/v4-evidence/v44-identity-missing-cik-replay-2026-12-21.json",
+          "sha256": "2a3674744ceed86b232509a8b68c3502d7ed0483fb62f6e43c7b768dd6336cb7"
+        },
+        {
+          "file": "scripts/research/v4-evidence/sec-company-tickers-exchange-2026-12-18.json",
+          "sha256": "d800509a6c337c9f2359bfb23d30218dd39121993213f5a0dd1296a670b464f6"
+        }
+      ]
+    },
+    {
+      "settlementTicker": "FIS",
+      "settlementCusip": "31620M106",
+      "leadCik": 1136893,
+      "holdingName": "Fidelity National Information Services, Inc.",
+      "observedDescription": "FIDELITY NATIONAL INFORMATION ",
+      "observedPreviousCloseUSD": 22.79,
+      "status": "verified-common",
+      "kind": "confirm-same-quote",
+      "reason": "The truncated settlement description is the issuer already led by CIK 1136893; the CUSIP and archive row name agree.",
+      "correctSecurity": {
+        "cik": 1136893,
+        "ticker": "FIS",
+        "cusip": "31620M106",
+        "description": "FIDELITY NATIONAL INFORMATION ",
+        "previousCloseUSD": 22.79,
+        "settlementDate": "20111130"
+      },
+      "evidence": [
+        {
+          "file": "scripts/research/v4-evidence/spy-500-2011q3-quote-evidence.json",
+          "sha256": "1be5a53ba04a45b116c17ee638f4806c41ac9eef3cbd26b88d459f55ed644d8d"
+        },
+        {
+          "file": "scripts/research/v4-evidence/spy-500-2011q3-identity-leads.json",
+          "sha256": "01e11b7ea9d612a4fb04b0911b795c81f71f26b8d0ced0c0f4002a17ab10c7a3"
+        },
+        {
+          "file": "scripts/research/v4-evidence/v44-identity-missing-cik-replay-2026-12-21.json",
+          "sha256": "2a3674744ceed86b232509a8b68c3502d7ed0483fb62f6e43c7b768dd6336cb7"
+        },
+        {
+          "file": "scripts/research/v4-evidence/sec-company-tickers-exchange-2026-12-18.json",
+          "sha256": "d800509a6c337c9f2359bfb23d30218dd39121993213f5a0dd1296a670b464f6"
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "Raw evidence files are unchanged. Corrected quote and lead files are separate, hash-bound derivatives of them.",
+    "The 261 identity-unresolved and 6 quote-not-found holding lines are retained; no missing row was imputed."
+  ]
+}

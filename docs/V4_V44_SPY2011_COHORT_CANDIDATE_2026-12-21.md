@@ -20,3 +20,8 @@
 - `spy-500-2011q3-quote-evidence.json`: settlement-date 2011-11-30 archive matched 233 quote rows, 267 leads unmatched.
 - `auditCohort` classes: 227 verified-common, 2 wrong-security (PFH, BNY), 4 needs-review (BKR, AVGO, CEG, FIS), 6 quote not found, 261 identity unresolved. These flags are inherited from the same matcher limitations seen in later SPY cohorts and must be fixed before using the cohort.
 - Not yet built: as-of facts, full V3/V4.4 entry replay, outcomes, V4.4 candidate count. No outcome has been read; no pre-registration yet.
+
+## Update — pre-registered 2026-12-22 (before outcome read)
+
+- N-30D/A amendment audit: same 500-line schedule; only a tax-note amount differs.
+- Six flagged settlement identities resolved (PFH→PRU, BNY→BK, BKR→BHI, AVGO→BRCM, CEG/FIS benign alias); all 233 quote rows verified common. 233 as-of facts, 192 V3 estimates, 128 V4 points, **26 V4.4 candidates**, 60 V3-positive rows. See `docs/V4_V44_SPY2011_PREREGISTRATION_2026-12-22.md` and the frozen registration `scripts/research/v4-option3-spy-2011q3-preregistration.json`.

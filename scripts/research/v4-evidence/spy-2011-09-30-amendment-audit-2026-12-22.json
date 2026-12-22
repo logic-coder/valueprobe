@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "role": "spy-2011q3-n30d-amendment-audit",
+  "observedAt": "2026-12-22",
+  "status": "amendment-changes-only-tax-note-dollar-and-does-not-change-holdings-schedule",
+  "original": {
+    "accession": "0000950123-11-100622",
+    "form": "N-30D",
+    "filingDate": "2011-11-28",
+    "acceptanceLocal": "2011-11-28 12:48:04",
+    "acceptanceUTC": "2011-11-28T17:48:04.000Z",
+    "document": "b88694a1nv30d.htm",
+    "sha256": "5f7359257d5b8edcf9c5d769355fc1cbeb9565c1064f23b96ce26e51a73d71a8",
+    "bytes": 538791
+  },
+  "amendment": {
+    "accession": "0000950123-11-100681",
+    "form": "N-30D/A",
+    "filingDate": "2011-11-28",
+    "acceptanceLocal": "2011-11-28 15:39:31",
+    "acceptanceUTC": "2011-11-28T20:39:31.000Z",
+    "document": "b88694a2nv30dza.htm",
+    "sha256": "3fcbeac94d4a93a5e00ef8dc44c267e8a304aee49cdd86b117939b7d0e7161a0",
+    "bytes": 538846
+  },
+  "textComparison": {
+    "method": "BeautifulSoup get_text(strip=True), whitespace-token SequenceMatcher",
+    "originalTokens": 8287,
+    "amendedTokens": 8287,
+    "nonEqualOpcodes": [
+      {
+        "op": "replace",
+        "before": "N-30D",
+        "after": "N-30D/A"
+      },
+      {
+        "op": "replace",
+        "before": "b88694a1nv30d.htm",
+        "after": "b88694a2nv30dza.htm"
+      },
+      {
+        "op": "replace",
+        "before": "$15,653,865,934.",
+        "after": "$15,653,865,935."
+      }
+    ]
+  },
+  "holdingsComparison": {
+    "tablesChecked": 6,
+    "originalRows": 500,
+    "amendedRows": 500,
+    "rowsExactlyEqualAfterApostropheNormalization": true,
+    "bothEqualExistingHoldingsJson": true,
+    "amendedTotalCommonStockUSD": 80792014610,
+    "holdingsJsonSha256": "63d69a020bad7801cdf593feeaecd2ac650423c2ad00672eb23fc015dec4b2d7"
+  },
+  "decision": {
+    "decisionDate": "2011-11-29",
+    "rule": "first US trading session after both 2011-11-28 acceptances (both before the next session)",
+    "useAmendedFilingForCohortIdentity": true,
+    "useSameAmendedHoldingsSchedule": true
+  },
+  "conclusion": "N-30D/A accepted 2011-11-28 20:39:31Z changes only header form/document names and one tax-note amount (934 to 935); all 500 common-stock holdings and total are identical. No holding leak or restatement."
+}
