@@ -47,7 +47,7 @@
 - v4-option3-v43-monitor.mjs checks rule integrity, 138 counts, all margins, V3-subset, publish status, coverage>=90% baseline (907 -> >=816.3), refusal<=.25, warning baseline exactly equal, cutover match. Current status green, no failed checks.
 - Policy defines hard rollback triggers (rule failure, coverage below 90%, refusal >.25, mature outcome gate fail) and review alerts for warning/count drift. Does not alter thresholds. Status/policy JSON and 2 tests pass.
 ## Round 2 data/repro hardening (phase6)
-- Consolidated v4-option3-v43-evidence-audit.mjs runs all validators: sealed manifest (12 hashes, semantic), signal rebuild, forward ledger, forward status file, monitor status file green, live cutover record true. ok=true. 
+- Consolidated v4-option3-v43-evidence-audit.mjs runs all validators: sealed manifest (12 hashes, semantic), signal rebuild, forward ledger, forward status file, monitor status file green, live cutover record true. ok=true.
 - Distinct sealed manifest pre-cutover false vs live cutover record true. Added npm script research:v4:v43-audit and test. Source/report reproducibility chain is now one command plus npm test; verified by new 1-test audit.
 ## Round 2 structural diagnosis (phase7)
 - Gate sample: kept32 (resolved30,17 over .5667), excluded17 (resolved16,13 over .8125), baseline49 (resolved46,30 over .6522). Difference +.08551 entirely selection (V4.3 changes no forecast). Excluded: 10 v3-margin-only (7 over,3 cont), 7 anchor-margin-only (6 over,1 unresolved). All17 excluded were pointEstimateAllowed true. Follow-up hypotheses only: reliability curve, anchor exclusion mechanism, dispersion, continuation overlap.
@@ -67,3 +67,7 @@
 - V4.4 forward ledger binds current snapshot 6778f4bb; candidate85 all pointEstimateAllowed/comparable; 6 linked issuer groups, no duplicate candidates. registeredAt id v4.4-forward-shadow-2026-12-21-v1. Status pre-registered-awaiting-outcomes; no outcomes before2026-12-03 latestPeriod vs entry2026-12-21. Prospective, not untouched historical.
 
 - Cohort screen: MidCap2016 (not in nine) has only11 V4.4 candidates:2 continuation-dependent,9 unresolved; resolved2<7, unresolved.818>.25 -> cannot serve as mature V4.4 check yet. Not truly untouched, previously V4.1 prereg preview.
+
+## 2026-12-22 final findings
+- SPY 2011-09-30 pre-registered V4.4 one-shot: candidate26/resolved24, V3 rate19/51=37.25%, candidate8/24=33.33%, estimate+3.92pp, lower95−8.47pp; missed-opportunity gate +37.5pp; only failed safety gate. `decision=retain-v3`, not a confirmation. See `docs/V4_V44_SPY2011_ONE_SHOT_RESULT_2026-12-22.md`.
+- main fast-forward to8b442ca. Production signals paused via documented fallback after owner approval: 0 current/85 lastQualified; manifest hash and publish batch33d2ab64 updated while generatedAt2026-12-21 and partial62 kept; v4 values unchanged. No push.

@@ -24,3 +24,10 @@
 - 结果是一次性预注册的历史确认检验，不是 identity-corrected sensitivity，也不是 2026-12-21 的前向 V4.4 shadow。未通过后没有改阈值、换 cohort、补 outcome、换分母或再跑一次。
 - 该样本仍有 261 条 name lead 未能解析、6 条 lead 无报价；39 条已报价行未能 v3 估值（25 refused、16 input missing）；2 个 V4.4 candidate outcome 未解。鉴于 candidate 的 gate 要求，报告保留这些缺口如预注册。
 - 主文件：`scripts/research/v4-option3-spy-2011q3-score.json`；预注册 `scripts/research/v4-option3-spy-2011q3-preregistration.json`；entry `scripts/research/v4-evidence/spy-500-v4-entry-replay-2011q3.json`；outcome `scripts/research/v4-evidence/spy-500-v4-outcome-preview-2011q3.json`；sector map `scripts/research/v4-evidence/spy-500-sector-map-2011q3.json`；outcome facts `scripts/research/v4-evidence/spy-500-outcomefacts-2011q3.json.gz`。
+
+## 事后治理动作 — 2026-12-22（本地 main，未 push）
+
+- 用户批准优先建议后，本地 `main` 从 `34b27ab` fast-forward 到 `8b442ca`；随后的治理改动在工作区/新提交，未推送。
+- 按预注册结果 `retain-v3` 走仓库已有的**可逆暂停**：`node scripts/signal-policy.mjs --select paused`。当前 `public/data/signals.json` 为 `state=paused`、`policy.id=screeningPaused-noQualifiedRule`、`summary.signals=0`、`summary.retainedSignals=85`、`pausedAt=2026-12-22T02:25:00.878Z`；`lastQualified` 仍是 85 行 active 工件，sha256 `55e6faea…1ea48`。没有把 220 条 V3 研究回退当成已合格的生产回退；仓库规则是暂停而不是发布 V3。
+- 暂停同时重建 `public/data/manifest.json` 的 signals 哈希（signals.json 64866 bytes, sha256 `052f64bd…e398`）并把 `publish.batch` 更新到 `33d2ab642fb8569510c8834e61c6be981d59871922f35d22f47e69c398a7be01`（previousBatch=`6778f4bb…ffe8cc`），仍保持 `status=partial` / 62 条 kept；v4/v3-current 估值和 generatedAt 2026-12-21 未变。`verify:data` 通过。
+- 本次只做本地提交；没有 push、没有远端部署。恢复显式运行 `node scripts/signal-policy.mjs --select active`，并在发布前重新同步 manifest/publish batch 与验证。

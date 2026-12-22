@@ -36,3 +36,7 @@
 - 2026-12-21 cohort screen: MidCap2016 V4.4 candidate 11 (2 continuation-dependent,9 unresolved) -> resolved2<7 and unresolved .818>.25, not testable; other existing cohorts previously used. No mature untouched cohort found. Screen saved scripts/research/v4-option3-v44-cohort-feasibility-2026-12-21.json.
 - 2026-12-21 candidate discovery: pre-2012 SPY N-30D 2011-09-30 found untouched by local naming search. Parsed 500 holdings, total $80,792,014,610 reconciles; SHA saved; 2011-11-30 fails archive present (5832 rows). Candidate screen only, not yet pre-registered/scored.
 - SPY2011 candidate next step: identity leads 239/500 matched; settlement quotes 233/500; audit 227 verified-common,2 wrong,4 review,6 qnf,261 unmatched. Facts/entry/outcome not built.
+
+## 2026-12-22 — final round: V4.4 untouched SPY 2011 and close-out
+- SPY 2011-09-30 pre-registered before outcome (commit 45a62c4); entry 233 quotes → 192 V3 estimates → 26 V4.4 candidates. Outcome classification 166/192 resolved; one-shot V4.4 candidate8/24 overturned vs V3 19/51; estimate+3.92pp, lower95−8.47pp; missed-opportunity regression37.5pp -> decision retain-v3; no thresholds changed. Merged to main at 8b442ca.
+- After owner-approved priorities: applied reversible pause to production signals (0 current,85 lastQualified), refreshed manifest signal SHA/publish batch (partial62 preserved), updated tests to be state-aware, and recorded result docs. No push.

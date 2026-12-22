@@ -130,9 +130,17 @@ describe('production V4.4 comparable signal policy artifact', () => {
     expect(rollback.rows.find((row) => row.symbol === 'HKSE:00001').anchoredMargin).toBe(0.338)
   })
 
-  it('keeps the committed artifact byte-identical to a deterministic rebuild', () => {
-    const committed = readFileSync(resolve(root, SIGNAL_OUT), 'utf8')
-    expect(committed).toBe(JSON.stringify(buildSignalPolicy(root), null, 2) + '\n')
+  it('keeps the committed paused artifact bound to the deterministic active rebuild', () => {
+    const committedText = readFileSync(resolve(root, SIGNAL_OUT), 'utf8')
+    const committed = JSON.parse(committedText)
+    const rebuilt = buildSignalPolicy(root)
+    if (committed.state === 'paused') {
+      const { sha256, ...last } = committed.lastQualified
+      expect(last).toEqual(rebuilt)
+      expect(sha256).toBe(createHash('sha256').update(JSON.stringify(rebuilt, null, 2) + '\n').digest('hex'))
+    } else {
+      expect(committedText).toBe(JSON.stringify(rebuilt, null, 2) + '\n')
+    }
     expect(verifySignalPolicy(root)).toMatchObject({ ok: true })
   })
 
@@ -184,8 +192,9 @@ describe('production V4.4 comparable signal policy artifact', () => {
     copyFileSync(resolve(root, 'public/data/intrinsic/v3-current.json'), join(dir, 'public/data/intrinsic/v3-current.json'))
     copyFileSync(resolve(root, 'public/data/intrinsic/v4.json'), join(dir, 'public/data/intrinsic/v4.json'))
     copyFileSync(resolve(root, SIGNAL_OUT), join(dir, SIGNAL_OUT))
-    const activeText = readFileSync(join(dir, SIGNAL_OUT), 'utf8')
     const select = (state) => JSON.parse(execFileSync(process.execPath, [resolve(root, 'scripts/signal-policy.mjs'), '--select', state], { cwd: dir, encoding: 'utf8' }))
+    if (JSON.parse(readFileSync(join(dir, SIGNAL_OUT), 'utf8')).state === 'paused') expect(select('active')).toMatchObject({ state: 'active', changed: true })
+    const activeText = readFileSync(join(dir, SIGNAL_OUT), 'utf8')
     expect(select('paused')).toMatchObject({ state: 'paused', changed: true })
     const pausedText = readFileSync(join(dir, SIGNAL_OUT), 'utf8')
     expect(JSON.parse(pausedText)).toMatchObject({ state: 'paused', summary: { signals: 0, retainedSignals: 85 } })

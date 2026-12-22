@@ -4,7 +4,7 @@ import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:f
 import { tmpdir } from 'node:os'
 import { resolve } from 'node:path'
 import { policyDelivery } from '../../scripts/lib/policy-delivery.mjs'
-import { pauseSignalPolicy, signalArtifactText } from '../../scripts/signal-policy.mjs'
+import { buildSignalPolicy, pauseSignalPolicy, signalArtifactText } from '../../scripts/signal-policy.mjs'
 import { POLICY_VERSION } from '../../src/lib/policy'
 
 const previous = '1'.repeat(20)
@@ -107,6 +107,8 @@ it('binds the signal artifact to its release and refuses invalid or stale select
   const root = mkdtempSync(resolve(tmpdir(), 'valueprobe-delivery-'))
   try {
     for (const path of ['public/data', 'scripts/research/baseline-2026-12-20']) cpSync(resolve(path), resolve(root, path), { recursive: true })
+    // Exercise the active -> paused transition even when committed main is paused.
+    writeFileSync(resolve(root, 'public/data/signals.json'), signalArtifactText(buildSignalPolicy(root)))
     let handler
     policyDelivery(root).configureServer({ config: { base: '/' }, middlewares: { use: (callback) => { handler = callback } } })
     const request = (url) => {
@@ -146,7 +148,7 @@ it('binds the signal artifact to its release and refuses invalid or stale select
 
 it('replaces a cached active signal release with the new paused release after a deploy', async () => {
   vi.resetModules()
-  const active = JSON.parse(readFileSync('public/data/signals.json', 'utf8'))
+  const active = buildSignalPolicy()
   const paused = pauseSignalPolicy(active, '2026-12-20T00:00:00.000Z')
   const meta = (release, state) => ({ schema: 1, release, policyVersion: POLICY_VERSION, generatedAt: '2026-12-20',
     universe: {}, coverage: {}, symbols: [], signals: { file: 'signals.json', state, sha256: 'a'.repeat(64) } })

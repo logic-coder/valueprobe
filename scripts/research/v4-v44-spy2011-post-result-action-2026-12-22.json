@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "role": "v4.4-spy2011-post-result-local-governance-action",
+  "at": "2026-12-22",
+  "approvedByUser": true,
+  "approval": "agree; execute priorities; no push",
+  "action": "pause-production-signals",
+  "reason": "pre-registered untouched SPY 2011 V4.4 one-shot not confirmed (decision retain-v3); no V3 rollback policy has passed current qualification; the repository documented reversible fallback is paused",
+  "baseCommit": "8b442cad24afd778c5b370fa833a01f0bc37fbb9",
+  "before": {
+    "state": "active",
+    "summarySignals": 85,
+    "policyVersion": "v4.4-comparable-both-margin-10",
+    "batch": "6778f4bb507b536d2420bb74db0b0883639f4430573537033bcb267fb1ffe8cc",
+    "signalsSha256": "55e6faea67369ea9bc1f1bf7b6786bf03d5c7f16e4cf3816662a57a189c1ea48"
+  },
+  "after": {
+    "state": "paused",
+    "policyId": "screeningPaused-noQualifiedRule",
+    "policyVersion": "screening-paused-1",
+    "pausedAt": "2026-12-22T02:25:00.878Z",
+    "summarySignals": 0,
+    "retainedSignals": 85,
+    "lastQualifiedState": "active",
+    "lastQualifiedSha256": "55e6faea67369ea9bc1f1bf7b6786bf03d5c7f16e4cf3816662a57a189c1ea48",
+    "signalsSha256": "052f64bd31a7767f08591c9cd3a7595e00d3790e8379732bdb1d1740bbe3e398",
+    "manifestSignals": {
+      "name": "signals.json",
+      "bytes": 64866,
+      "sha256": "052f64bd31a7767f08591c9cd3a7595e00d3790e8379732bdb1d1740bbe3e398"
+    },
+    "batch": "33d2ab642fb8569510c8834e61c6be981d59871922f35d22f47e69c398a7be01",
+    "previousBatch": "6778f4bb507b536d2420bb74db0b0883639f4430573537033bcb267fb1ffe8cc",
+    "publishStatus": "partial",
+    "publishPartial": 62,
+    "manifestSha256": "e59c6e13be5aa6fe304fd273c367a8fec2eb5db11068a6c97174bbea52ee86ad",
+    "publishSha256": "b51c4ec7b31e6ab9d7a7d65f2ac8f7bda928cb8f0411d029942e20bada1adc45"
+  },
+  "unchanged": {
+    "artifactPath": "public/data/intrinsic/v4.json",
+    "artifactSha256": "0633ae1da5606df91e655093f93fd0578d739c290cc7358954a61d071f7974ff",
+    "artifactGeneratedAt": "2026-12-21"
+  },
+  "noPush": true
+}

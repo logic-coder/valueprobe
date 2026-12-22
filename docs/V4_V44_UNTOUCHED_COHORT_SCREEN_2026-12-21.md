@@ -1,6 +1,6 @@
 # V4.4 untouched cohort screen — 2026-12-21
 
-Status: **no mature, genuinely untouched historical cohort is available yet**. The prospective V4.4 forward-shadow registration is in `docs/V4_V44_FORWARD_SHADOW_2026-12-21.md`; it is not a substitute.
+**Update 2026-12-22:** a candidate was found (SPY 2011-09-30), pre-registered before outcome read, and scored once; V4.4 was **not confirmed** (decision `retain-v3`). See `docs/V4_V44_SPY2011_ONE_SHOT_RESULT_2026-12-22.md`. The prospective V4.4 forward-shadow is separate in `docs/V4_V44_FORWARD_SHADOW_2026-12-21.md`. At the original screen date no mature untouched cohort was known; that earlier statement is superseded by the SPY check.
 
 ## MidCap 2016 check (only non-nine-sample cohort with an entry-time V4.1 registration)
 
@@ -16,4 +16,4 @@ Status: **no mature, genuinely untouched historical cohort is available yet**. T
 - 2010–2017 DIA research panels: used in V4 model development.
 - Current 2026-12-21 snapshot: 85 signs are already known; only outcomes are unseen → prospective forward ledger.
 
-Next: acquire a new roster/decision date untouched by prior model/outcome analysis (or wait for MidCap 2016 to mature without reading it again). Until then the goal is active.
+Next after the SPY 2011 one-shot: do not reuse that cohort; another untouched sample would be needed for a new confirmatory read. The SPY 2011 test is complete; its negative result is recorded.

@@ -1,7 +1,12 @@
 # V4.3 follow-up long-term plan
 
+## 2026-12-22 final status — successor goal complete
+- Goal `goal-1c0a766a-1ebd-45c7-8ea1-910bef13b6be` is complete: V4.4 thresholds unchanged; quote/share-basis and cross-cohort identity repairs landed; the untouched SPY 2011-09-30 cohort was pre-registered pre-outcome and scored once (V4.4 not confirmed: estimate +3.92pp, lower95 −8.47pp, missed-opportunity gate +37.5pp fail; decision `retain-v3`).
+- `main` fast-forwarded `34b27ab` → `8b442ca` (16 commits). After owner approval, `public/data/signals.json` is reversibly paused: 0 current, 85 lastQualified; manifest hash updated and publish batch `33d2ab64…` (previous `6778f4bb…`) remains partial with 62 kept entries. No push.
+- See `docs/V4_V44_SPY2011_ONE_SHOT_RESULT_2026-12-22.md`, `docs/V4_V44_UNTOUCHED_COHORT_SCREEN_2026-12-21.md`.
+
 ## 2026-12-21 successor goal — V4.4 evidence repair (active)
-- Goal `goal-1c0a766a-1ebd-45c7-8ea1-910bef13b6be`: 不动 V4.4 阈值，先修复行情/股本科比证据和跨样本身份，再以真正未触碰的 cohort 做预注册 V4.4 检验。Round 1/256.
+- Goal `goal-1c0a766a-1ebd-45c7-8ea1-910bef13b6be`: 不动 V4.4 阈值，先修复行情/股本科比证据和跨样本身份，再以真正未触碰的 cohort 做预注册 V4.4 检验。**Complete (round 17).**
 - Branch `research/v44-basis-validation` from `07486c11`. Do not install a blocked snapshot: current public data remains the 2026-12-21 partial batch (26 signals).
 - Round 1 completed: Tencent qt[45] market-cap evidence parser + tests; staged 1119 outcome run blocked only by refused +37 > allowed 23; 1018-row field audit. Recovered all 10 settlement archives (2013-06 archive hash confirmed); cross-cohort identity candidates and archive recheck JSON. See docs/V4_V44_BASIS_EVIDENCE_ROUND1_2026-12-21.md.
 - Next: resolve 82 share-basis review cases (unit normalization, split/ADR evidence) → rerun and pass gate → replay identity corrections → find truly untouched cohort and pre-register V4.4.
@@ -39,3 +44,4 @@
 - Phase 4 evidence: docs/GO_OPTION3_V43_POWER_ROBUSTNESS_2026-12-20.md; scripts/research/v4-option3-v43-power-robustness.{mjs,json}; tests/unit/v43-power-robustness.test.js.
 
 - Round 2–9 (2026-12-21): installed basis repair batch6778f4bb, 887 valued / 232 refused / 85 V4.4 signals. 41 remaining share-basis reviews. Next: identity archive replay (WTW etc.) and untouched cohort pre-registration; do not mark goal complete.
+- Rounds 10–17 (2026-12-21/22): identity-corrected synthesis, V4.4 forward-shadow registration, SPY 2011 untouched candidate→pre-registration→single negative read, merge to main, reversible pause of production signals. Goal complete.

@@ -35,10 +35,13 @@ describe('V4.3 forward-shadow ledger', () => {
     expect(verifyForwardShadowLedger(root)).toMatchObject({ ok: true })
     expect(buildForwardShadowLedger(root)).toEqual(ledger)
     // The historical ledger pins the frozen baseline signals; the live production
-    // file now carries the V4.4 rule and is checked separately by signal-policy tests.
+    // file currently carries a paused V4.4 rule, with its active list in lastQualified.
     expect(ledger.sources.signals.sha256).toBe(baselineSha256(root, 'public/data/signals.json'))
     expect(ledger.sources.signals.sha256).toBe('816cb82d5dd2c6829020f60b8b87576e1d6eae0eb66a9c38797f4f823c05e67b')
-    expect(read('public/data/signals.json').policy.version).toBe('v4.4-comparable-both-margin-10')
+    const liveSignals = read('public/data/signals.json')
+    const livePolicy = liveSignals.state === 'paused' ? liveSignals.lastQualified.policy : liveSignals.policy
+    expect(livePolicy.version).toBe('v4.4-comparable-both-margin-10')
+    if (liveSignals.state === 'paused') expect(liveSignals.lastQualified.state).toBe('active')
     expect(verifyBaselineArchive(root)).toMatchObject({ ok: true, files: 15 })
     expect(ledger.sources.spec.sha256).toBe('548c6af8b5f8990ca6161da379ba15beff59a8ecd2c83e1b6fb3a8cafcb921c4')
     expect(ledger.sources.shadow.sha256).toBe('0d4a5f55572cd29930d58e9c11dfeaf3251a935886d9e0eb9c69c61e95c89cc5')

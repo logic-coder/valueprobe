@@ -5,29 +5,41 @@ import { mockApi } from './support/api-mock'
 import { pauseSignalPolicy } from '../../scripts/signal-policy.mjs'
 
 const liveSignals = JSON.parse(readFileSync(resolve(process.cwd(), 'public/data/signals.json'), 'utf8'))
-const signalCount = liveSignals.rows.length
-const firstPriceDate = liveSignals.rows[0].priceDate
-const topMargin = liveSignals.rows.reduce((best, row) => row.v4Margin > best.v4Margin ? row : best)
+const activeSignals = structuredClone(liveSignals.state === 'paused' ? liveSignals.lastQualified : liveSignals)
+if (liveSignals.state === 'paused') delete activeSignals.sha256
+const signalCount = activeSignals.rows.length
+const firstPriceDate = activeSignals.rows[0].priceDate
+const topMargin = activeSignals.rows.reduce((best, row) => row.v4Margin > best.v4Margin ? row : best)
+const committedPaused = liveSignals.state === 'paused'
 
-test('signals page renders the current V4.4 comparable list from the production artifact', async ({ page }) => {
+test('signals page renders the committed V4.4 signal state from the production artifact', async ({ page }) => {
   await mockApi(page)
   await page.goto('/#/signals')
-  await expect(page.getByRole('heading', { name: /V4\.4 可比双边际 10% 信号/ })).toBeVisible()
-  await expect(page.locator('.signals__summary')).toContainText(String(signalCount))
-  await expect(page.locator('.signals__summary')).toContainText('旧候选移除 ' + liveSignals.legacyAccounting.removed.length + ' 条')
   await expect(page.locator('.signals__table tbody tr')).toHaveCount(signalCount)
   await expect(page.locator('.signals__table tbody tr', { hasText: 'v4 可比点估计' })).toHaveCount(signalCount)
   await expect(page.locator('.signals__table tbody tr', { hasText: 'v3 回退' })).toHaveCount(0)
   await expect(page.locator('.signals__table tbody tr').first()).toContainText(firstPriceDate)
-  await expect(page).toHaveTitle(/V4\.4 可比双边际 10% 信号 · valueprobe/)
   await expect(page.locator('.signals__table tbody tr').first().locator('a')).toHaveAttribute('href', /#\/stock\/[A-Z]+:[A-Z0-9.^-]+\/dcf/)
   await expect(page.locator('.signals__links a').first()).toHaveAttribute('href', /\/data\/valuation\/[a-f0-9]{20}\/signals\.json$/)
+  if (committedPaused) {
+    await expect(page.getByRole('heading', { name: '筛选已暂停', exact: true })).toBeVisible()
+    await expect(page.locator('.signals__paused')).toContainText('当前筛选为 0 条')
+    await expect(page.locator('.signals__summary')).toContainText('当前筛选 0 条')
+    await expect(page.locator('.signals__summary')).toContainText('上一批合格参考 ' + signalCount + ' 条')
+    await expect(page).toHaveTitle(/筛选已暂停 · valueprobe/)
+    await expect(page.locator('.signals__links a').first()).toHaveAttribute('download', 'signals-paused.json')
+    await expect(page.locator('.signals__links a').first()).toHaveText('下载暂停状态 JSON')
+  } else {
+    await expect(page.getByRole('heading', { name: /V4\.4 可比双边际 10% 信号/ })).toBeVisible()
+    await expect(page.locator('.signals__summary')).toContainText(String(signalCount))
+    await expect(page.locator('.signals__summary')).toContainText('旧候选移除 ' + activeSignals.legacyAccounting.removed.length + ' 条')
+    await expect(page).toHaveTitle(/V4\.4 可比双边际 10% 信号 · valueprobe/)
+  }
 })
 
 test('paused signal artifact shows an empty current screen and last qualified rows only as reference', async ({ page }) => {
   await mockApi(page)
-  const active = JSON.parse(readFileSync(resolve(process.cwd(), 'public/data/signals.json'), 'utf8'))
-  const paused = pauseSignalPolicy(active, '2026-12-20T00:00:00.000Z')
+  const paused = pauseSignalPolicy(activeSignals, '2026-12-20T00:00:00.000Z')
   const pausedRelease = 'b'.repeat(20)
   await page.route('**/data/valuation/meta.json', async (route) => {
     const response = await route.fetch()
@@ -57,9 +69,14 @@ test('paused signal artifact shows an empty current screen and last qualified ro
   await page.unroute('**/data/valuation/meta.json')
   await page.unroute('**/data/valuation/' + pausedRelease + '/signals.json')
   await page.reload()
-  await expect(page.getByRole('heading', { name: /V4\.4 可比双边际 10% 信号/ })).toBeVisible()
   await expect(page.locator('.signals__table tbody tr')).toHaveCount(signalCount)
-  await expect(page).toHaveTitle(/V4\.4 可比双边际 10% 信号 · valueprobe/)
+  if (committedPaused) {
+    await expect(page.getByRole('heading', { name: '筛选已暂停', exact: true })).toBeVisible()
+    await expect(page).toHaveTitle(/筛选已暂停 · valueprobe/)
+  } else {
+    await expect(page.getByRole('heading', { name: /V4\.4 可比双边际 10% 信号/ })).toBeVisible()
+    await expect(page).toHaveTitle(/V4\.4 可比双边际 10% 信号 · valueprobe/)
+  }
 })
 
 test('desktop signal headers sort by each column and toggle direction', async ({ page }) => {

@@ -7,6 +7,7 @@ const sha = (p) => createHash('sha256').update(readFileSync(p)).digest('hex')
 const ledger = read('scripts/research/v4-option3-v44-forward-shadow-ledger-2026-12-21.json')
 const protocol = read('scripts/research/v4-option3-v44-forward-shadow-protocol-2026-12-21.json')
 const signals = read('public/data/signals.json')
+const qualifiedRows = signals.state === 'paused' ? signals.lastQualified.rows : signals.rows
 const v3 = read('public/data/intrinsic/v3-current.json')
 
 describe('V4.4 prospective forward shadow registration', () => {
@@ -15,7 +16,7 @@ describe('V4.4 prospective forward shadow registration', () => {
     expect(ledger.summary).toMatchObject({ baselineSignals: 220, baselineIssuerClusters: 212, candidateSignals: 85, candidateIssuerClusters: 85, v3OnlySignals: 135, awaitingOutcome: 220, resolvedOutcomes: 0 })
     expect(ledger.rows.filter((r) => r.baselineSignal)).toHaveLength(220)
     const candidates = ledger.rows.filter((r) => r.candidateSignal)
-    expect(candidates.map((r) => r.symbol).sort()).toEqual(signals.rows.map((r) => r.symbol).sort())
+    expect(candidates.map((r) => r.symbol).sort()).toEqual(qualifiedRows.map((r) => r.symbol).sort())
     for (const row of candidates) expect(row.pointEstimateAllowed).toBe(true)
     expect(ledger.rows.every((r) => r.baselineSignal === (v3.entries[r.symbol].value > v3.entries[r.symbol].price))).toBe(true)
   })

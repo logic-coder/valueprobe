@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { PRODUCTION_SIGNAL_RULE } from '../../src/lib/comparisonEligibility.js'
+import { verifySignalPolicy } from '../../scripts/signal-policy.mjs'
 const read = (p) => JSON.parse(readFileSync(p, 'utf8'))
 const sha = (p) => createHash('sha256').update(readFileSync(p)).digest('hex')
 const prereg = read('scripts/research/v4-option3-spy-2011q3-preregistration.json')
@@ -37,5 +38,24 @@ describe('SPY 2011 untouched V4.4 one-shot pre-registration and result', () => {
     expect(score.failedGatesAfterStage3Addendum).toEqual(['maximumMissedOpportunityRegression'])
     expect(score.safetyGates.maximumMissedOpportunityRegression).toMatchObject({ observed: 0.375, threshold: 0.05, passes: false, supported: 16, candidateMissedRate: 0.75, baselineMissedRate: 0.375 })
     expect(score.safetyGates.minimumResolvedSignals).toMatchObject({ observed: 24, threshold: 7, passes: true })
+  })
+})
+
+describe('post-result governance action', () => {
+  const signals = read('public/data/signals.json')
+  const publish = read('public/data/publish.json')
+  const action = read('scripts/research/v4-v44-spy2011-post-result-action-2026-12-22.json')
+  it('pauses the active 85-signal list without changing the snapshot or thresholds', () => {
+    expect(signals.state).toBe('paused')
+    expect(signals.policy.id).toBe('screeningPaused-noQualifiedRule')
+    expect(signals.summary).toMatchObject({ signals: 0, retainedSignals: 85 })
+    expect(signals.lastQualified.state).toBe('active')
+    expect(signals.lastQualified.rows).toHaveLength(85)
+    expect(signals.lastQualified.rows.some((row) => row.symbol === 'HKSE:00001')).toBe(true)
+    expect(sha('public/data/signals.json')).toBe(action.after.signalsSha256)
+    expect(publish).toMatchObject({ status: 'partial', batch: action.after.batch, previousBatch: action.after.previousBatch })
+    expect(publish.partial).toHaveLength(62)
+    expect(verifySignalPolicy(process.cwd())).toMatchObject({ ok: true, state: 'paused' })
+    expect(score.decision).toBe('retain-v3')
   })
 })

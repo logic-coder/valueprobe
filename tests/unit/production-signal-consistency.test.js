@@ -8,6 +8,7 @@ const read = (path) => JSON.parse(readFileSync(root + '/' + path, 'utf8'))
 const v3 = read('public/data/intrinsic/v3-current.json').entries
 const v4 = read('public/data/intrinsic/v4.json').entries
 const signals = read('public/data/signals.json')
+const qualifiedRows = signals.state === 'paused' ? signals.lastQualified.rows : signals.rows
 const baselineSignals = read('scripts/research/baseline-2026-12-20/files/public/data/signals.json')
 
 // Independent implementation of the production rule (not calling the shared
@@ -55,18 +56,19 @@ describe('production signals match delivery and the independent rule', () => {
 
   it('agrees with an independent full-universe qualification scan in both directions', () => {
     const expected = Object.keys(v4).filter(independentlyEligible).sort()
-    const actual = signals.rows.map((row) => row.symbol).sort()
+    const actual = qualifiedRows.map((row) => row.symbol).sort()
     expect(actual).toEqual(expected)
     expect(actual).toHaveLength(85)
     const legacy = new Set(baselineSignals.rows.map((row) => row.symbol))
     expect(expected.filter((symbol) => !legacy.has(symbol))).toEqual(['NYSE:GIS', 'NYSE:WMS'])
-    expect(signals.summary.signals).toBe(expected.length)
+    expect(signals.summary.signals).toBe(signals.state === 'paused' ? 0 : expected.length)
+    expect(signals.summary.retainedSignals ?? expected.length).toBe(expected.length)
   })
 
   it('keeps summary, detail and signal rows numerically identical', () => {
-    const details = signals.rows.map((row) => detailOf(row.symbol))
-    for (let index = 0; index < signals.rows.length; index++) {
-      const row = signals.rows[index]
+    const details = qualifiedRows.map((row) => detailOf(row.symbol))
+    for (let index = 0; index < qualifiedRows.length; index++) {
+      const row = qualifiedRows[index]
       const entry = v4[row.symbol]
       const summaryRow = summary[row.symbol]
       const detail = details[index]
@@ -107,7 +109,7 @@ describe('production signals match delivery and the independent rule', () => {
   })
 
   it('pins the named samples from the remediation handoff', () => {
-    expect(signals.rows.find((row) => row.symbol === 'NASDAQ:CMCSA')).toBeDefined()
+    expect(qualifiedRows.find((row) => row.symbol === 'NASDAQ:CMCSA')).toBeDefined()
     expect(summary['NASDAQ:CMCSA']).toMatchObject({ comparisonEligible: true, marginOfSafety: v4['NASDAQ:CMCSA'].marginOfSafety })
     expect(summary['HKSE:01109']).toMatchObject({ comparisonEligible: false, marginOfSafety: null })
     expect(summary['HKSE:01211']).toMatchObject({ comparisonEligible: false, marginOfSafety: null })

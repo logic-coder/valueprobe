@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os'
 import { resolve } from 'node:path'
 import { buildArtifacts } from '../../scripts/lib/policy-artifact.mjs'
 import { buildCurrentV3Artifact, buildSignalArtifactForBatch } from '../../scripts/lib/signal-batch.mjs'
-import { CURRENT_V3_OUT, SIGNAL_MANIFEST_EXTRAS, SIGNAL_OUT, pauseSignalPolicy, selectSignalArtifact, signalArtifactSha256, signalArtifactText, verifySignalPolicy } from '../../scripts/signal-policy.mjs'
+import { buildSignalPolicy, CURRENT_V3_OUT, SIGNAL_MANIFEST_EXTRAS, SIGNAL_OUT, pauseSignalPolicy, selectSignalArtifact, signalArtifactSha256, signalArtifactText, verifySignalPolicy } from '../../scripts/signal-policy.mjs'
 
 const readJson = (root, path) => JSON.parse(readFileSync(resolve(root, path), 'utf8'))
 const writeJson = (root, path, value) => writeFileSync(resolve(root, path), JSON.stringify(value, null, 2) + '\n')
@@ -33,7 +33,9 @@ describe('staged snapshot signal batch', () => {
   it('derives both arms, margins and the selected download from one changed quote batch', () => {
     const root = fixture()
     try {
-      const oldSignals = readJson(root, SIGNAL_OUT)
+      const committedSignals = readJson(root, SIGNAL_OUT)
+      const oldSignals = committedSignals.state === 'paused' ? buildSignalPolicy(root) : committedSignals
+      if (committedSignals.state === 'paused') writeFileSync(resolve(root, SIGNAL_OUT), signalArtifactText(oldSignals))
       const prior = readJson(root, 'public/data/intrinsic/v4.json')
       changePrice(root)
       const batch = buildBatch(root, prior.generatedAt, oldSignals)
@@ -74,7 +76,8 @@ describe('staged snapshot signal batch', () => {
   it('keeps the pause through a refresh, replaces its retained list, and restores byte-exactly', () => {
     const root = fixture()
     try {
-      const previous = readJson(root, SIGNAL_OUT)
+      const committedSignals = readJson(root, SIGNAL_OUT)
+      const previous = committedSignals.state === 'paused' ? buildSignalPolicy(root) : committedSignals
       const pausedAt = '2026-12-20T08:00:00.000Z'
       const paused = pauseSignalPolicy(previous, pausedAt)
       const prior = readJson(root, 'public/data/intrinsic/v4.json')
