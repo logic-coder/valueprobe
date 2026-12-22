@@ -15,4 +15,4 @@ This round registers the **post-repair** V4.4 production snapshot as a new prosp
 - Still open before first read: sector labels (SEC SIC) and CIK-to-symbol linkage in production artifacts; use the same sector policy as the prior gate and freeze before read.
 - The old V4.3 forward ledger remains frozen and historical; this is the current V4.4 policy registration.
 
-Post-result status (2026-12-22): after the negative SPY 2011 one-shot read, `public/data/signals.json` was reversibly paused (0 current, 85 `lastQualified`). This ledger/protocol stays frozen and remains a separate prospective registration; the pause does not alter its entry rows or clock.
+Post-result status (2026-12-22): after the negative SPY 2011 one-shot read, `public/data/signals.json` was reversibly paused (0 current, 85 `lastQualified`). This ledger/protocol stays frozen and remains a separate prospective registration; the pause does not alter its entry rows or clock. A same-day targeted unit refresh changed the release to batch `d9eddd49…` / 888 valued; the 85 candidate rows and this prospective registration are unchanged.

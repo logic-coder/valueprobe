@@ -60,3 +60,7 @@
 
 - `node scripts/research/v4-spy-2011q3-exploratory-diagnostics.mjs` 重算 `scripts/research/v4-option3-spy-2011q3-exploratory-diagnostics-2026-12-22.json`（输入来自已冻结 entry/outcome/score；它们在 JSON 的 sourceFiles SHA 中）。
 - 结论仍为：预注册 primary 未通过，`decision=retain-v3`，生产处于本地可逆暂停 `paused`（0 current / 85 retained），不改变 10% 阈值。若之后要做新的确认，仍需新的未触碰 cohort。
+
+## 事后更新 — 2026-12-22
+
+上述诊断仍按原冻结 entry 保留。发现并修复共享股数量纲归一化器后，重算的 corrected entry 将 LUV 的 v4 值 5,272,371.68 修正为 7.30，HOG 的 20,677.94 修正为 26.08；26 个候选、primary、gate pass/fail 与 `retain-v3` 均不变。原预注册 score 不改；另存的 corrected 结果和完整说明见 [V4_V44_SPY2011_ONE_SHOT_RESULT_2026-12-22.md](V4_V44_SPY2011_ONE_SHOT_RESULT_2026-12-22.md)。

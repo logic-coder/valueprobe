@@ -647,3 +647,14 @@ V4.4 的预注册 SPY 2011-09-30 一次性检验未获确认，随后暂停。�
 
 - 位置：`src/i18n/en-US.json`、`src/i18n/zh-Hans.json`、`README.md`；完整证据见 [V4_V44_SPY2011_ONE_SHOT_RESULT_2026-12-22.md](V4_V44_SPY2011_ONE_SHOT_RESULT_2026-12-22.md)。
 - 测试：`tests/unit/copy-policy.test.js` 将页面引用的三个数字对回 `v4-option3-spy-2011q3-score.json`；`tests/e2e/signals.spec.js` 验证暂停页和参考表的真实文案。
+
+### D69 · 2026-12-22 EDGAR 股数量纲修复并定向刷新 WMG/NTNX
+
+EDGAR 有些公司的年度加权平均股数全部按百万或千股申报；旧归一化器只在序列内部已有全量级值时才能推断比例，找不到参照就把 1055 或 233247 当成真实股数，导致每股 FCF、收入、账面值放大 10^3–10^6 倍。现在把同一 companyfacts 中其他全量级股数（发行股、流通股、DEI 封面股数）作为量纲锚点，必须落在某个全量级值 ±50% 内才换算。
+
+- 影响：`NASDAQ:NTNX` 从拒绝变为有值（32.94），比较状态仍 `unit_unverified`；`NASDAQ:WMG` 仍拒绝但由 `UNIT_UNRECONCILED` 变为 `NO_EPS,NO_GROWTH`，其 FCF/股 716557.5304→0.7166、每股账面 −4035547.2404→−4.0355。v4 覆盖 887→888 有值、232→231 拒绝；`UNIT_UNRECONCILED` 44→43，`SHARE_BASIS_UNVERIFIED` 57→58，`SPLIT_UNVERIFIED` 62→61。两快照的 `as_of` 更新为 2026-12-22，其余快照未动。
+- 发布：`publish.status=verified-unchanged`、`mode=fundamentals`、`scope=targeted`，`generatedAt=2026-12-22`，`batch=d9eddd49…`，`previousBatch=33d2ab64…`，`publish.partial=[]`（上一批的 62 条属于上次 all 刷新；本条只记本次定向动作）。v4 工件 `accc9f60…`，manifest `2a7908f2…`。
+- 信号：规则阈值未改，当前仍 paused / 0 当前 / 85 保留；保留行逐行不变，但 `generatedAt` 和来源哈希导致 `lastQualified.sha256` 变为 `f2ea35a5…ff8f`、`signals.json` sha 变为 `4aab8e96…6b81`。
+- 研究链：共享归一化器变化也会改变 SPY 2011 重放的 LUV/HOG 值。原预注册 entry/score 保持不动，另存 `*-unit-correction.json`；候选集 26、primary 与决策 `retain-v3` 均不变，仅 v3 estimates 192→193（YUM 恢复估值）、refusal 17.60%→17.17%。完整说明和证据见 [V4_V44_SPY2011_ONE_SHOT_RESULT_2026-12-22.md](V4_V44_SPY2011_ONE_SHOT_RESULT_2026-12-22.md)。
+- 位置：`src/data/providers/edgar-xbrl.js`、两个刷新快照、`public/data/{intrinsic/v4.json,intrinsic/v3-current.json,manifest.json,publish.json,signals.json}`、`scripts/research/v4-v44-unit-refresh-2026-12-22.json`。
+- 测试：全量单测覆盖新增的年报股数全量为百万/千股与 DEI cover 回退两种夹具；`tests/unit/v44-spy2011-one-shot.test.js` 锁定 corrected 重放不改变预注册候选和结论；`tests/unit/signal-policy.test.js` 更新为刷新后的 888 条有值及新排除计数。

@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "role": "v4.4-unit-scale-targeted-refresh-2026-12-22",
+  "at": "2026-12-22",
+  "status": "installed-local",
+  "scope": [
+    "NASDAQ:NTNX",
+    "NASDAQ:WMG"
+  ],
+  "reason": "EDGAR annual share histories tagged only in millions were treated as whole share counts; per-share FCF/revenue/book fields were 10^3-10^6 times too large. The normalizer now anchors scale to other full-scale share facts in the same companyfacts payload.",
+  "before": {
+    "v4GeneratedAt": "2026-12-21",
+    "valued": 887,
+    "refused": 232,
+    "batch": "33d2ab642fb8569510c8834e61c6be981d59871922f35d22f47e69c398a7be01",
+    "signalsSha256": "052f64bd31a7767f08591c9cd3a7595e00d3790e8379732bdb1d1740bbe3e398",
+    "lastQualifiedSha256": "55e6faea67369ea9bc1f1bf7b6786bf03d5c7f16e4cf3816662a57a189c1ea48",
+    "v4Sha256": "0633ae1da5606df91e655093f93fd0578d739c290cc7358954a61d071f7974ff",
+    "manifestSha256": "e59c6e13be5aa6fe304fd273c367a8fec2eb5db11068a6c97174bbea52ee86ad",
+    "publishSha256": "b51c4ec7b31e6ab9d7a7d65f2ac8f7bda928cb8f0411d029942e20bada1adc45"
+  },
+  "after": {
+    "v4GeneratedAt": "2026-12-22",
+    "valued": 888,
+    "refused": 231,
+    "publishStatus": "verified-unchanged",
+    "publishPartial": 0,
+    "batch": "d9eddd498dcf97ddbc3f2a6885a3c2a26306382ae044c676e896ec57c45fd784",
+    "previousBatch": "33d2ab642fb8569510c8834e61c6be981d59871922f35d22f47e69c398a7be01",
+    "signalsSha256": "4aab8e968a4818ad99d35a7ba610c741c77ecc383a187dd026cd3dc247406b81",
+    "lastQualifiedSha256": "f2ea35a5606a4512eaac010d76d1e67df3971a6bc528052f07cf8cd281c5ff8f",
+    "v4Sha256": "accc9f60e53181a694a5fd2218b44a64f02c393914ed8c1ec7d5250de501b03d",
+    "manifestSha256": "2a7908f235477e9735150cec27d70caa390570f7cb40a2b6e6713cdf652b5d33",
+    "publishSha256": "f2250b64230915e622032f3f0fa7fb7100816299fc244765d7506d794f203b91"
+  },
+  "pointerCorrection": {
+    "NASDAQ_NTNX": {
+      "status": [
+        "refused",
+        "ok"
+      ],
+      "value": [
+        null,
+        32.94
+      ],
+      "comparisonStatus": "unit_unverified",
+      "freeCashFlowPerShare": [
+        2877.2208,
+        2.8772
+      ],
+      "tangibleBook": [
+        1764.2813,
+        1.7643
+      ]
+    },
+    "NASDAQ_WMG": {
+      "status": [
+        "refused",
+        "refused"
+      ],
+      "value": [
+        null,
+        null
+      ],
+      "reasons": [
+        [
+          "NO_GROWTH",
+          "UNIT_UNRECONCILED"
+        ],
+        [
+          "NO_EPS",
+          "NO_GROWTH"
+        ]
+      ],
+      "freeCashFlowPerShare": [
+        716557.5304,
+        0.7166
+      ],
+      "tangibleBook": [
+        -4035547.2404,
+        -4.0355
+      ]
+    }
+  },
+  "unchanged": {
+    "signals": 0,
+    "retainedSignals": 85,
+    "lastQualifiedRowsUnchanged": true,
+    "rule": "v4.4-comparable-both-margin-10"
+  }
+}

@@ -36,7 +36,7 @@ describe('production V4.4 comparable signal policy artifact', () => {
     expect(built.policy.version).toBe(SIGNAL_POLICY_VERSION)
     expect(built.policy.parent.version).toBe('v4.3-both-margin-10')
     expect(built.summary).toMatchObject({
-      universe: 1119, valued: 887, v3Positive: 220,
+      universe: 1119, valued: 888, v3Positive: 220,
       signals: 85, pointEstimateAllowedSignals: 85, bothArmsComparableSignals: 85,
       legacyV43Signals: 138, legacyPointEstimateAllowedSignals: 88,
       removedFromLegacyV43: 55, addedVsLegacyV43: 2,
@@ -54,9 +54,9 @@ describe('production V4.4 comparable signal policy artifact', () => {
     expect(Object.values(primary).reduce((sum, count) => sum + count, 0)).toBe(primaryTotal)
     expect(primary).toMatchObject({
       V3_MARGIN_BELOW_THRESHOLD: 16,
-      V4_MODEL_STATUS_NOT_OK: 232,
+      V4_MODEL_STATUS_NOT_OK: 231,
       V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED: 250,
-      V4_QUOTE_UNIT_UNVERIFIED: 7,
+      V4_QUOTE_UNIT_UNVERIFIED: 8,
       V4_QUOTE_HISTORICAL: 11,
       V4_MARGIN_BELOW_THRESHOLD: 518,
     })
