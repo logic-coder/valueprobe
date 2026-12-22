@@ -90,3 +90,7 @@
 - `src/data/providers/edgar-xbrl.js` alternate continuing-operations EPS tags (guarded) and `scripts/lib/sec-filing-fallback.mjs` statement parser fixes (`operations`, common-stock member, Basic/Diluted labels, mergeFilingEps) recover 8 of 11 NO_EPS names. 7 missing? counts: recovered ABNB,HSY,KKR,MGY,PJT,RYAN,TS,UHAL; 6 become valued, PJT/RYAN cash-conflict; remaining WMG BEPC MPLX.
 - 10 newly valued: ABNB,HAL,HSY,HXL,KKR,MGY,OSK,STAG,TS,UHAL. New point estimates: HAL,HSY,HXL,OSK,STAG; FCX scenario→comparable. Eight values changed: CHDN 69.7→66, EXC 23.18→32.01, MNST 22.53→14.79, REG 4.27→3.99, VRSN 136.53→179.4, FCX 8.83→12.15, KIM 4.27→6.33, WPC 11.52→21.55.
 - Reasons now: NO_EPS 3, NON_POSITIVE_EPS 67, NON_POSITIVE_BASE 37, NO_GROWTH 116, CASH_UNRECONCILED 44, UNIT_UNRECONCILED 43, UNSTABLE 13, BASE_QUALITY 11, INDUSTRY 3. Signals paused 0/85; retained rows unchanged; v3Positive 224; v4 sha dac0d421…; batch 6a307cda….
+
+## Unit verification result (2026-12-22)
+- 43 UNIT_UNRECONCILED: 40 share-basis failures (26 annual-weighted-average, 14 latest-DEI-cover; 10 ratios <0.8, 30 >1.25), 7 perShare/quote currency mismatches (TCOM AMX BCH IX PKX SBS WF); only TCOM/AMX/IX pass the share basis and still need an explicit FX conversion. BCH/PKX/SBS/WF overlap both.
+- Clearly flagged flag-clear counterfactual: 15 would value, 5 point; 21 other refusals; 7 currency would remain unit. Ratio hints for BCH(.005~1/200), PKX4, SBS5.04, WF.333 consistent with ADR factors but not installed absent 20-F source. No thresholds changed; no unit flags cleared.

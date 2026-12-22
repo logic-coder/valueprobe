@@ -54,3 +54,6 @@
 ## 2026-12-22 — annual EPS recovery round
 - Implemented guarded continuing-operations EPS fallback; fixed 10-K fallback parser and added mergeFilingEps; installed 25 refreshed snapshots; regenerated artifacts. Coverage 888→898; refused 231→221; point allowed 638→644. Full verify exit0 (114 files/1090 tests, real17, smoke), verify:data --check-lineage passed, Playwright 126 passed/3 skipped.
 - Still active: remaining 3 EPS gaps + 43 unit items. Docs update pending commit.
+
+## 2026-12-22 — unit verification round
+- Read-only staging of 43 unit refusals: 40 still share-basis fail, 3 only currency (TCOM/AMX/IX); 7 currency total. Created `v4-unit-refusal-audit-2026-12-22.json`, doc, and 3 tests. No live data change. Goal phase complete (revision 2).

@@ -60,3 +60,7 @@
 ### 2026-12-22 — EPS evidence round progress
 - Installed annual EPS recovery: coverage 888/231 -> 898/221, pointEstimateAllowed 638->644; 25 snapshots changed; 10 new valued; 8 headline values changed; 2 skipped (ORKA,EDU); 3 still NO_EPS (WMG,BEPC,MPLX). Full verify and lineage passed; Playwright 126/3 skipped.
 - Next: verify 43 unit candidates; do not relax thresholds; SBC shadow probe still not installed.
+
+### Node: EPS recovery + unit audit complete
+- EPS recovery committed bd5f29a: 898 valued / 221 refused.
+- Unit audit (43 = 40 share-basis failures + 7 currency, 3 currency-only) recorded in `scripts/research/v4-unit-refusal-audit-2026-12-22.json` and `docs/V4_UNIT_REFUSAL_AUDIT_2026-12-22.md`; no flag cleared. Goal `goal-66153486-1768-4302-95c2-441940db2582` phase complete.

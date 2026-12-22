@@ -1,0 +1,966 @@
+{
+  "schemaVersion": 1,
+  "role": "v4-unit-refusal-audit",
+  "at": "2026-12-22",
+  "artifact": {
+    "path": "public/data/intrinsic/v4.json",
+    "generatedAt": "2026-12-22",
+    "policyHash": "d4373998216b7f5f90b5c41732f0721cfe3b6385a6d537db6b3e895ce04dc152",
+    "sha256": "dac0d421042bb0db808425de4463694d26f27213f3a5df23b59b155b447f5b02"
+  },
+  "method": "Read-only refresh stage tmp-unit-audit with existing cache and rates=keep. shareRatio is quote-implied shares divided by the chosen filing share basis after refresh; no live snapshot was installed by this stage.",
+  "summary": {
+    "unitTotal": 43,
+    "shareBasisFailed": 40,
+    "shareBasisSource": {
+      "latest-annual-weighted-average": 26,
+      "latest-dei-cover": 14
+    },
+    "shareRatioBand": {
+      "below0_8": 10,
+      "above1_25": 30
+    },
+    "currencyMismatch": 7,
+    "currencyOnlyBasisPassed": [
+      "NASDAQ:TCOM",
+      "NYSE:AMX",
+      "NYSE:IX"
+    ],
+    "currencyMismatchAndBasisFailed": [
+      "NYSE:BCH",
+      "NYSE:PKX",
+      "NYSE:SBS",
+      "NYSE:WF"
+    ],
+    "clearedFlagCounterfactual": {
+      "total": 43,
+      "wouldBeValued": 15,
+      "wouldBePointEstimate": 5,
+      "wouldRemainOtherRefusal": 21,
+      "wouldRemainUnitRefused": 7
+    },
+    "clearedFlagCandidateSymbols": [
+      "NASDAQ:DBX",
+      "NASDAQ:KMB",
+      "NASDAQ:SNDK",
+      "NASDAQ:SUPN",
+      "NASDAQ:VNOM",
+      "NYSE:BBUC",
+      "NYSE:EGO",
+      "NYSE:EQX",
+      "NYSE:HZN",
+      "NYSE:KNTK",
+      "NYSE:QSR",
+      "NYSE:RKT",
+      "NYSE:SF",
+      "NYSE:TKO",
+      "NYSE:VMRK"
+    ]
+  },
+  "rows": [
+    {
+      "symbol": "NASDAQ:CHYM",
+      "name": "Chime Financial, Inc.",
+      "reasons": [
+        "NO_GROWTH",
+        "UNIT_UNRECONCILED"
+      ],
+      "unitFlag": true,
+      "perShareCurrency": "USD",
+      "quoteCurrency": "USD",
+      "currencyMismatch": false,
+      "shareBasisFailed": true,
+      "shareRatio": 1.6243332006156006,
+      "shareRatioSource": "latest-annual-weighted-average",
+      "shareRatioBand": "above-1.25",
+      "shareBasisError": "share basis needs verification (latest-annual-weighted-average)",
+      "clearedFlagOutcome": "other-refusal",
+      "clearedFlagReasons": [
+        "NON_POSITIVE_EPS",
+        "NO_GROWTH"
+      ]
+    },
+    {
+      "symbol": "NASDAQ:COKE",
+      "name": "COCA-COLA CONSOLIDATED, INC.",
+      "reasons": [
+        "UNIT_UNRECONCILED"
+      ],
+      "unitFlag": true,
+      "perShareCurrency": "USD",
+      "quoteCurrency": "USD",
+      "currencyMismatch": false,
+      "shareBasisFailed": true,
+      "shareRatio": 7.0685244960546445,
+      "shareRatioSource": "latest-annual-weighted-average",
+      "shareRatioBand": "above-1.25",
+      "shareBasisError": "share basis needs verification (latest-annual-weighted-average)",
+      "clearedFlagOutcome": "other-refusal",
+      "clearedFlagReasons": [
+        "CASH_UNRECONCILED"
+      ]
+    },
+    {
+      "symbol": "NASDAQ:CRWV",
+      "name": "CoreWeave, Inc.",
+      "reasons": [
+        "NO_GROWTH",
+        "UNIT_UNRECONCILED"
+      ],
+      "unitFlag": true,
+      "perShareCurrency": "USD",
+      "quoteCurrency": "USD",
+      "currencyMismatch": false,
+      "shareBasisFailed": true,
+      "shareRatio": 1.2915727523270244,
+      "shareRatioSource": "latest-annual-weighted-average",
+      "shareRatioBand": "above-1.25",
+      "shareBasisError": "share basis needs verification (latest-annual-weighted-average)",
+      "clearedFlagOutcome": "other-refusal",
+      "clearedFlagReasons": [
+        "NON_POSITIVE_EPS",
+        "NO_GROWTH"
+      ]
+    },
+    {
+      "symbol": "NASDAQ:DBX",
+      "name": "Dropbox, Inc.",
+      "reasons": [
+        "UNIT_UNRECONCILED"
+      ],
+      "unitFlag": true,
+      "perShareCurrency": "USD",
+      "quoteCurrency": "USD",
+      "currencyMismatch": false,
+      "shareBasisFailed": true,
+      "shareRatio": 0.7891874227597971,
+      "shareRatioSource": "latest-annual-weighted-average",
+      "shareRatioBand": "below-0.8",
+      "shareBasisError": "share basis needs verification (latest-annual-weighted-average)",
+      "clearedFlagOutcome": "valued",
+      "clearedFlagReasons": [],
+      "clearedFlagValue": 63.84,
+      "comparability": "comparable",
+      "pointEstimateAllowed": true
+    },
+    {
+      "symbol": "NASDAQ:FOXA",
+      "name": "Fox Corp",
+      "reasons": [
+        "UNIT_UNRECONCILED"
+      ],
+      "unitFlag": true,
+      "perShareCurrency": "USD",
+      "quoteCurrency": "USD",
+      "currencyMismatch": false,
+      "shareBasisFailed": true,
+      "shareRatio": 1.2936350731240303,
+      "shareRatioSource": "latest-annual-weighted-average",
+      "shareRatioBand": "above-1.25",
+      "shareBasisError": "share basis needs verification (latest-annual-weighted-average)",
+      "clearedFlagOutcome": "other-refusal",
+      "clearedFlagReasons": [
+        "BASE_QUALITY_INSUFFICIENT"
+      ]
+    },
+    {
+      "symbol": "NASDAQ:FWONA",
+      "name": "Liberty Media Corp",
+      "reasons": [
+        "UNIT_UNRECONCILED"
+      ],
+      "unitFlag": true,
+      "perShareCurrency": "USD",
+      "quoteCurrency": "USD",
+      "currencyMismatch": false,
+      "shareBasisFailed": true,
+      "shareRatio": 0.7487702934576972,
+      "shareRatioSource": "latest-annual-weighted-average",
+      "shareRatioBand": "below-0.8",
+      "shareBasisError": "share basis needs verification (latest-annual-weighted-average)",
+      "clearedFlagOutcome": "other-refusal",
+      "clearedFlagReasons": [
+        "CASH_UNRECONCILED"
+      ]
+    },
+    {
+      "symbol": "NASDAQ:GLXY",
+      "name": "Galaxy Digital Inc.",
+      "reasons": [
+        "NO_GROWTH",
+        "UNIT_UNRECONCILED"
+      ],
+      "unitFlag": true,
+      "perShareCurrency": "USD",
+      "quoteCurrency": "USD",
+      "currencyMismatch": false,
+      "shareBasisFailed": true,
+      "shareRatio": 0.5161065856866459,
+      "shareRatioSource": "latest-annual-weighted-average",
+      "shareRatioBand": "below-0.8",
+      "shareBasisError": "share basis needs verification (latest-annual-weighted-average)",
+      "clearedFlagOutcome": "other-refusal",
+      "clearedFlagReasons": [
+        "NO_EPS",
+        "NO_GROWTH"
+      ]
+    },
+    {
+      "symbol": "NASDAQ:KMB",
+      "name": "KIMBERLY-CLARK CORPORATION",
+      "reasons": [
+        "UNIT_UNRECONCILED"
+      ],
+      "unitFlag": true,
+      "perShareCurrency": "USD",
+      "quoteCurrency": "USD",
+      "currencyMismatch": false,
+      "shareBasisFailed": true,
+      "shareRatio": 1.8450048252691345,
+      "shareRatioSource": "latest-dei-cover",
+      "shareRatioBand": "above-1.25",
+      "shareBasisError": "share basis needs verification (latest-dei-cover)",
+      "clearedFlagOutcome": "valued",
+      "clearedFlagReasons": [],
+      "clearedFlagValue": 70.37,
+      "comparability": "comparable",
+      "pointEstimateAllowed": true
+    },
+    {
+      "symbol": "NASDAQ:MSTR",
+      "name": "STRATEGY INC",
+      "reasons": [
+        "NO_GROWTH",
+        "UNIT_UNRECONCILED"
+      ],
+      "unitFlag": true,
+      "perShareCurrency": "USD",
+      "quoteCurrency": "USD",
+      "currencyMismatch": false,
+      "shareBasisFailed": true,
+      "shareRatio": 1.5689430172825842,
+      "shareRatioSource": "latest-annual-weighted-average",
+      "shareRatioBand": "above-1.25",
+      "shareBasisError": "share basis needs verification (latest-annual-weighted-average)",
+      "clearedFlagOutcome": "other-refusal",
+      "clearedFlagReasons": [
+        "NON_POSITIVE_BASE",
+        "NO_GROWTH"
+      ]
+    },
+    {
+      "symbol": "NASDAQ:NAVN",
+      "name": "NAVAN, INC.",
+      "reasons": [
+        "NO_GROWTH",
+        "UNIT_UNRECONCILED"
+      ],
+      "unitFlag": true,
+      "perShareCurrency": "USD",
+      "quoteCurrency": "USD",
+      "currencyMismatch": false,
+      "shareBasisFailed": true,
+      "shareRatio": 2.7012774267285673,
+      "shareRatioSource": "latest-annual-weighted-average",
+      "shareRatioBand": "above-1.25",
+      "shareBasisError": "share basis needs verification (latest-annual-weighted-average)",
+      "clearedFlagOutcome": "other-refusal",
+      "clearedFlagReasons": [
+        "NON_POSITIVE_EPS",
+        "NO_GROWTH"
+      ]
+    },
+    {
+      "symbol": "NASDAQ:NTSK",
+      "name": "Netskope, Inc.",
+      "reasons": [
+        "NO_GROWTH",
+        "UNIT_UNRECONCILED"
+      ],
+      "unitFlag": true,
+      "perShareCurrency": "USD",
+      "quoteCurrency": "USD",
+      "currencyMismatch": false,
+      "shareBasisFailed": true,
+      "shareRatio": 1.9475754245653076,
+      "shareRatioSource": "latest-annual-weighted-average",
+      "shareRatioBand": "above-1.25",
+      "shareBasisError": "share basis needs verification (latest-annual-weighted-average)",
+      "clearedFlagOutcome": "other-refusal",
+      "clearedFlagReasons": [
+        "NON_POSITIVE_EPS",
+        "NO_GROWTH"
+      ]
+    },
+    {
+      "symbol": "NASDAQ:SITM",
+      "name": "SiTime Corporation",
+      "reasons": [
+        "NO_GROWTH",
+        "UNIT_UNRECONCILED"
+      ],
+      "unitFlag": true,
+      "perShareCurrency": "USD",
+      "quoteCurrency": "USD",
+      "currencyMismatch": false,
+      "shareBasisFailed": true,
+      "shareRatio": 2.999999976640042,
+      "shareRatioSource": "latest-dei-cover",
+      "shareRatioBand": "above-1.25",
+      "shareBasisError": "share basis needs verification (latest-dei-cover)",
+      "clearedFlagOutcome": "other-refusal",
+      "clearedFlagReasons": [
+        "NON_POSITIVE_BASE",
+        "NO_GROWTH"
+      ]
+    },
+    {
+      "symbol": "NASDAQ:SNDK",
+      "name": "Sandisk Corporation",
+      "reasons": [
+        "UNIT_UNRECONCILED"
+      ],
+      "unitFlag": true,
+      "perShareCurrency": "USD",
+      "quoteCurrency": "USD",
+      "currencyMismatch": false,
+      "shareBasisFailed": true,
+      "shareRatio": 7.999999969240841,
+      "shareRatioSource": "latest-dei-cover",
+      "shareRatioBand": "above-1.25",
+      "shareBasisError": "share basis needs verification (latest-dei-cover)",
+      "clearedFlagOutcome": "valued",
+      "clearedFlagReasons": [],
+      "clearedFlagValue": 347.28,
+      "comparability": "scenario",
+      "pointEstimateAllowed": false
+    },
+    {
+      "symbol": "NASDAQ:SUPN",
+      "name": "Supernus, Inc.",
+      "reasons": [
+        "UNIT_UNRECONCILED"
+      ],
+      "unitFlag": true,
+      "perShareCurrency": "USD",
+      "quoteCurrency": "USD",
+      "currencyMismatch": false,
+      "shareBasisFailed": true,
+      "shareRatio": 1.7598475914028493,
+      "shareRatioSource": "latest-dei-cover",
+      "shareRatioBand": "above-1.25",
+      "shareBasisError": "share basis needs verification (latest-dei-cover)",
+      "clearedFlagOutcome": "valued",
+      "clearedFlagReasons": [],
+      "clearedFlagValue": 6.67,
+      "comparability": "scenario",
+      "pointEstimateAllowed": false
+    },
+    {
+      "symbol": "NASDAQ:TCOM",
+      "name": "Trip.com Group Ltd",
+      "reasons": [
+        "UNIT_UNRECONCILED"
+      ],
+      "unitFlag": false,
+      "perShareCurrency": "CNY",
+      "quoteCurrency": "USD",
+      "currencyMismatch": true,
+      "shareBasisFailed": false,
+      "shareRatio": 0.9693983207489592,
+      "shareRatioSource": "latest-dei-cover",
+      "shareRatioBand": "in-0.8-1.25",
+      "shareBasisError": null,
+      "clearedFlagOutcome": "unit-still-unresolved",
+      "clearedFlagReasons": [
+        "UNIT_UNRECONCILED"
+      ]
+    },
+    {
+      "symbol": "NASDAQ:TEM",
+      "name": "Tempus AI, Inc.",
+      "reasons": [
+        "NO_GROWTH",
+        "UNIT_UNRECONCILED"
+      ],
+      "unitFlag": true,
+      "perShareCurrency": "USD",
+      "quoteCurrency": "USD",
+      "currencyMismatch": false,
+      "shareBasisFailed": true,
+      "shareRatio": 1147.460302671691,
+      "shareRatioSource": "latest-annual-weighted-average",
+      "shareRatioBand": "above-1.25",
+      "shareBasisError": "share basis needs verification (latest-annual-weighted-average)",
+      "clearedFlagOutcome": "other-refusal",
+      "clearedFlagReasons": [
+        "NON_POSITIVE_EPS",
+        "NO_GROWTH"
+      ]
+    },
+    {
+      "symbol": "NASDAQ:TPG",
+      "name": "TPG Inc.",
+      "reasons": [
+        "NO_GROWTH",
+        "UNIT_UNRECONCILED"
+      ],
+      "unitFlag": true,
+      "perShareCurrency": "USD",
+      "quoteCurrency": "USD",
+      "currencyMismatch": false,
+      "shareBasisFailed": true,
+      "shareRatio": 0.4652164484630138,
+      "shareRatioSource": "latest-annual-weighted-average",
+      "shareRatioBand": "below-0.8",
+      "shareBasisError": "share basis needs verification (latest-annual-weighted-average)",
+      "clearedFlagOutcome": "other-refusal",
+      "clearedFlagReasons": [
+        "NON_POSITIVE_EPS",
+        "NO_GROWTH"
+      ]
+    },
+    {
+      "symbol": "NASDAQ:VNOM",
+      "name": "Viper Energy, Inc.",
+      "reasons": [
+        "UNIT_UNRECONCILED"
+      ],
+      "unitFlag": true,
+      "perShareCurrency": "USD",
+      "quoteCurrency": "USD",
+      "currencyMismatch": false,
+      "shareBasisFailed": true,
+      "shareRatio": 1.3596673185904518,
+      "shareRatioSource": "latest-annual-weighted-average",
+      "shareRatioBand": "above-1.25",
+      "shareBasisError": "share basis needs verification (latest-annual-weighted-average)",
+      "clearedFlagOutcome": "valued",
+      "clearedFlagReasons": [],
+      "clearedFlagValue": 21.71,
+      "comparability": "scenario",
+      "pointEstimateAllowed": false
+    },
+    {
+      "symbol": "NYSE:AMX",
+      "name": "AMERICA MOVIL SAB DE CV/",
+      "reasons": [
+        "UNIT_UNRECONCILED"
+      ],
+      "unitFlag": false,
+      "perShareCurrency": "MXN",
+      "quoteCurrency": "USD",
+      "currencyMismatch": true,
+      "shareBasisFailed": false,
+      "shareRatio": 0.04952301533205548,
+      "shareRatioSource": "latest-dei-cover",
+      "shareRatioBand": "below-0.8",
+      "shareBasisError": null,
+      "clearedFlagOutcome": "unit-still-unresolved",
+      "clearedFlagReasons": [
+        "UNIT_UNRECONCILED"
+      ]
+    },
+    {
+      "symbol": "NYSE:ARES",
+      "name": "ARES MANAGEMENT CORPORATION",
+      "reasons": [
+        "NO_GROWTH",
+        "UNIT_UNRECONCILED"
+      ],
+      "unitFlag": true,
+      "perShareCurrency": "USD",
+      "quoteCurrency": "USD",
+      "currencyMismatch": false,
+      "shareBasisFailed": true,
+      "shareRatio": 0.7268506576510019,
+      "shareRatioSource": "latest-annual-weighted-average",
+      "shareRatioBand": "below-0.8",
+      "shareBasisError": "share basis needs verification (latest-annual-weighted-average)",
+      "clearedFlagOutcome": "other-refusal",
+      "clearedFlagReasons": [
+        "NO_EPS",
+        "NO_GROWTH"
+      ]
+    },
+    {
+      "symbol": "NYSE:BBUC",
+      "name": "Brookfield Business Corporation",
+      "reasons": [
+        "UNIT_UNRECONCILED"
+      ],
+      "unitFlag": true,
+      "perShareCurrency": "USD",
+      "quoteCurrency": "USD",
+      "currencyMismatch": false,
+      "shareBasisFailed": true,
+      "shareRatio": 2.3358597741059515,
+      "shareRatioSource": "latest-dei-cover",
+      "shareRatioBand": "above-1.25",
+      "shareBasisError": "share basis needs verification (latest-dei-cover)",
+      "clearedFlagOutcome": "valued",
+      "clearedFlagReasons": [],
+      "clearedFlagValue": 29.62,
+      "comparability": "scenario",
+      "pointEstimateAllowed": false
+    },
+    {
+      "symbol": "NYSE:BCH",
+      "name": "Bank of Chile",
+      "reasons": [
+        "UNIT_UNRECONCILED"
+      ],
+      "unitFlag": true,
+      "perShareCurrency": "CLP",
+      "quoteCurrency": "USD",
+      "currencyMismatch": true,
+      "shareBasisFailed": true,
+      "shareRatio": 0.005000000005495768,
+      "shareRatioSource": "latest-dei-cover",
+      "shareRatioBand": "below-0.8",
+      "shareBasisError": "share basis needs verification (latest-dei-cover)",
+      "clearedFlagOutcome": "unit-still-unresolved",
+      "clearedFlagReasons": [
+        "UNIT_UNRECONCILED"
+      ]
+    },
+    {
+      "symbol": "NYSE:CRCL",
+      "name": "CIRCLE INTERNET GROUP, INC.",
+      "reasons": [
+        "UNIT_UNRECONCILED"
+      ],
+      "unitFlag": true,
+      "perShareCurrency": "USD",
+      "quoteCurrency": "USD",
+      "currencyMismatch": false,
+      "shareBasisFailed": true,
+      "shareRatio": 1.6166018473878567,
+      "shareRatioSource": "latest-annual-weighted-average",
+      "shareRatioBand": "above-1.25",
+      "shareBasisError": "share basis needs verification (latest-annual-weighted-average)",
+      "clearedFlagOutcome": "other-refusal",
+      "clearedFlagReasons": [
+        "CASH_UNRECONCILED"
+      ]
+    },
+    {
+      "symbol": "NYSE:CVNA",
+      "name": "CARVANA CO.",
+      "reasons": [
+        "UNIT_UNRECONCILED"
+      ],
+      "unitFlag": true,
+      "perShareCurrency": "USD",
+      "quoteCurrency": "USD",
+      "currencyMismatch": false,
+      "shareBasisFailed": true,
+      "shareRatio": 3.222415783170354,
+      "shareRatioSource": "latest-annual-weighted-average",
+      "shareRatioBand": "above-1.25",
+      "shareBasisError": "share basis needs verification (latest-annual-weighted-average)",
+      "clearedFlagOutcome": "other-refusal",
+      "clearedFlagReasons": [
+        "CASH_UNRECONCILED"
+      ]
+    },
+    {
+      "symbol": "NYSE:EGO",
+      "name": "ELDORADO GOLD CORP /FI",
+      "reasons": [
+        "UNIT_UNRECONCILED"
+      ],
+      "unitFlag": true,
+      "perShareCurrency": "USD",
+      "quoteCurrency": "USD",
+      "currencyMismatch": false,
+      "shareBasisFailed": true,
+      "shareRatio": 1.3147023836794167,
+      "shareRatioSource": "latest-dei-cover",
+      "shareRatioBand": "above-1.25",
+      "shareBasisError": "share basis needs verification (latest-dei-cover)",
+      "clearedFlagOutcome": "valued",
+      "clearedFlagReasons": [],
+      "clearedFlagValue": 3.99,
+      "comparability": "scenario",
+      "pointEstimateAllowed": false
+    },
+    {
+      "symbol": "NYSE:EQX",
+      "name": "Equinox Gold Corp.",
+      "reasons": [
+        "UNIT_UNRECONCILED"
+      ],
+      "unitFlag": true,
+      "perShareCurrency": "USD",
+      "quoteCurrency": "USD",
+      "currencyMismatch": false,
+      "shareBasisFailed": true,
+      "shareRatio": 1.5218198463073909,
+      "shareRatioSource": "latest-dei-cover",
+      "shareRatioBand": "above-1.25",
+      "shareBasisError": "share basis needs verification (latest-dei-cover)",
+      "clearedFlagOutcome": "valued",
+      "clearedFlagReasons": [],
+      "clearedFlagValue": 4.21,
+      "comparability": "scenario",
+      "pointEstimateAllowed": false
+    },
+    {
+      "symbol": "NYSE:FIG",
+      "name": "FIGMA, INC.",
+      "reasons": [
+        "NO_GROWTH",
+        "UNIT_UNRECONCILED"
+      ],
+      "unitFlag": true,
+      "perShareCurrency": "USD",
+      "quoteCurrency": "USD",
+      "currencyMismatch": false,
+      "shareBasisFailed": true,
+      "shareRatio": 1.5892119335299597,
+      "shareRatioSource": "latest-annual-weighted-average",
+      "shareRatioBand": "above-1.25",
+      "shareBasisError": "share basis needs verification (latest-annual-weighted-average)",
+      "clearedFlagOutcome": "other-refusal",
+      "clearedFlagReasons": [
+        "NON_POSITIVE_BASE",
+        "NO_GROWTH"
+      ]
+    },
+    {
+      "symbol": "NYSE:HGTY",
+      "name": "HAGERTY, INC.",
+      "reasons": [
+        "UNIT_UNRECONCILED"
+      ],
+      "unitFlag": true,
+      "perShareCurrency": "USD",
+      "quoteCurrency": "USD",
+      "currencyMismatch": false,
+      "shareBasisFailed": true,
+      "shareRatio": 1.6048688958111565,
+      "shareRatioSource": "latest-annual-weighted-average",
+      "shareRatioBand": "above-1.25",
+      "shareBasisError": "share basis needs verification (latest-annual-weighted-average)",
+      "clearedFlagOutcome": "other-refusal",
+      "clearedFlagReasons": [
+        "CASH_UNRECONCILED"
+      ]
+    },
+    {
+      "symbol": "NYSE:HNGE",
+      "name": "Hinge Health, Inc.",
+      "reasons": [
+        "NO_GROWTH",
+        "UNIT_UNRECONCILED"
+      ],
+      "unitFlag": true,
+      "perShareCurrency": "USD",
+      "quoteCurrency": "USD",
+      "currencyMismatch": false,
+      "shareBasisFailed": true,
+      "shareRatio": 1.4891127035389398,
+      "shareRatioSource": "latest-annual-weighted-average",
+      "shareRatioBand": "above-1.25",
+      "shareBasisError": "share basis needs verification (latest-annual-weighted-average)",
+      "clearedFlagOutcome": "other-refusal",
+      "clearedFlagReasons": [
+        "NON_POSITIVE_EPS",
+        "NO_GROWTH"
+      ]
+    },
+    {
+      "symbol": "NYSE:HZN",
+      "name": "Bright Horizon Energy Corp",
+      "reasons": [
+        "UNIT_UNRECONCILED"
+      ],
+      "unitFlag": true,
+      "perShareCurrency": "USD",
+      "quoteCurrency": "USD",
+      "currencyMismatch": false,
+      "shareBasisFailed": true,
+      "shareRatio": 1.7866730303434621,
+      "shareRatioSource": "latest-dei-cover",
+      "shareRatioBand": "above-1.25",
+      "shareBasisError": "share basis needs verification (latest-dei-cover)",
+      "clearedFlagOutcome": "valued",
+      "clearedFlagReasons": [],
+      "clearedFlagValue": 14.84,
+      "comparability": "scenario",
+      "pointEstimateAllowed": false
+    },
+    {
+      "symbol": "NYSE:IX",
+      "name": "ORIX Corporation",
+      "reasons": [
+        "UNIT_UNRECONCILED"
+      ],
+      "unitFlag": false,
+      "perShareCurrency": "JPY",
+      "quoteCurrency": "USD",
+      "currencyMismatch": true,
+      "shareBasisFailed": false,
+      "shareRatio": 0.9501983954122576,
+      "shareRatioSource": "latest-dei-cover",
+      "shareRatioBand": "in-0.8-1.25",
+      "shareBasisError": null,
+      "clearedFlagOutcome": "unit-still-unresolved",
+      "clearedFlagReasons": [
+        "UNIT_UNRECONCILED"
+      ]
+    },
+    {
+      "symbol": "NYSE:KNTK",
+      "name": "KINETIK HOLDINGS INC.",
+      "reasons": [
+        "UNIT_UNRECONCILED"
+      ],
+      "unitFlag": true,
+      "perShareCurrency": "USD",
+      "quoteCurrency": "USD",
+      "currencyMismatch": false,
+      "shareBasisFailed": true,
+      "shareRatio": 1.3320625329950846,
+      "shareRatioSource": "latest-annual-weighted-average",
+      "shareRatioBand": "above-1.25",
+      "shareBasisError": "share basis needs verification (latest-annual-weighted-average)",
+      "clearedFlagOutcome": "valued",
+      "clearedFlagReasons": [],
+      "clearedFlagValue": 27.14,
+      "comparability": "comparable",
+      "pointEstimateAllowed": true
+    },
+    {
+      "symbol": "NYSE:LB",
+      "name": "LandBridge Corporation",
+      "reasons": [
+        "UNIT_UNRECONCILED"
+      ],
+      "unitFlag": true,
+      "perShareCurrency": "USD",
+      "quoteCurrency": "USD",
+      "currencyMismatch": false,
+      "shareBasisFailed": true,
+      "shareRatio": 0.3874436522127042,
+      "shareRatioSource": "latest-annual-weighted-average",
+      "shareRatioBand": "below-0.8",
+      "shareBasisError": "share basis needs verification (latest-annual-weighted-average)",
+      "clearedFlagOutcome": "other-refusal",
+      "clearedFlagReasons": [
+        "CASH_UNRECONCILED"
+      ]
+    },
+    {
+      "symbol": "NYSE:PKX",
+      "name": "POSCO HOLDINGS INC.",
+      "reasons": [
+        "UNIT_UNRECONCILED"
+      ],
+      "unitFlag": true,
+      "perShareCurrency": "KRW",
+      "quoteCurrency": "USD",
+      "currencyMismatch": true,
+      "shareBasisFailed": true,
+      "shareRatio": 4.000000058219879,
+      "shareRatioSource": "latest-dei-cover",
+      "shareRatioBand": "above-1.25",
+      "shareBasisError": "share basis needs verification (latest-dei-cover)",
+      "clearedFlagOutcome": "unit-still-unresolved",
+      "clearedFlagReasons": [
+        "UNIT_UNRECONCILED"
+      ]
+    },
+    {
+      "symbol": "NYSE:QSR",
+      "name": "RESTAURANT BRANDS INTERNATIONAL INC.",
+      "reasons": [
+        "UNIT_UNRECONCILED"
+      ],
+      "unitFlag": true,
+      "perShareCurrency": "USD",
+      "quoteCurrency": "USD",
+      "currencyMismatch": false,
+      "shareBasisFailed": true,
+      "shareRatio": 0.7622554181939817,
+      "shareRatioSource": "latest-annual-weighted-average",
+      "shareRatioBand": "below-0.8",
+      "shareBasisError": "share basis needs verification (latest-annual-weighted-average)",
+      "clearedFlagOutcome": "valued",
+      "clearedFlagReasons": [],
+      "clearedFlagValue": 52.93,
+      "comparability": "comparable",
+      "pointEstimateAllowed": true
+    },
+    {
+      "symbol": "NYSE:RKT",
+      "name": "Rocket Companies, Inc.",
+      "reasons": [
+        "UNIT_UNRECONCILED"
+      ],
+      "unitFlag": true,
+      "perShareCurrency": "USD",
+      "quoteCurrency": "USD",
+      "currencyMismatch": false,
+      "shareBasisFailed": true,
+      "shareRatio": 2.146080317408646,
+      "shareRatioSource": "latest-annual-weighted-average",
+      "shareRatioBand": "above-1.25",
+      "shareBasisError": "share basis needs verification (latest-annual-weighted-average)",
+      "clearedFlagOutcome": "valued",
+      "clearedFlagReasons": [],
+      "clearedFlagValue": 4.96,
+      "comparability": "scenario",
+      "pointEstimateAllowed": false
+    },
+    {
+      "symbol": "NYSE:SBS",
+      "name": "COMPANHIA DE SANEAMENTO BASICO DO ESTADO DE SAO PAULO-SABESP",
+      "reasons": [
+        "UNIT_UNRECONCILED"
+      ],
+      "unitFlag": true,
+      "perShareCurrency": "BRL",
+      "quoteCurrency": "USD",
+      "currencyMismatch": true,
+      "shareBasisFailed": true,
+      "shareRatio": 5.036231818291733,
+      "shareRatioSource": "latest-dei-cover",
+      "shareRatioBand": "above-1.25",
+      "shareBasisError": "share basis needs verification (latest-dei-cover)",
+      "clearedFlagOutcome": "unit-still-unresolved",
+      "clearedFlagReasons": [
+        "UNIT_UNRECONCILED"
+      ]
+    },
+    {
+      "symbol": "NYSE:SF",
+      "name": "STIFEL FINANCIAL CORP",
+      "reasons": [
+        "UNIT_UNRECONCILED"
+      ],
+      "unitFlag": true,
+      "perShareCurrency": "USD",
+      "quoteCurrency": "USD",
+      "currencyMismatch": false,
+      "shareBasisFailed": true,
+      "shareRatio": 1.4419433119568887,
+      "shareRatioSource": "latest-annual-weighted-average",
+      "shareRatioBand": "above-1.25",
+      "shareBasisError": "share basis needs verification (latest-annual-weighted-average)",
+      "clearedFlagOutcome": "valued",
+      "clearedFlagReasons": [],
+      "clearedFlagValue": 72.27,
+      "comparability": "comparable",
+      "pointEstimateAllowed": true
+    },
+    {
+      "symbol": "NYSE:SKYD",
+      "name": "Skydance Corporation",
+      "reasons": [
+        "NO_GROWTH",
+        "UNIT_UNRECONCILED"
+      ],
+      "unitFlag": true,
+      "perShareCurrency": "USD",
+      "quoteCurrency": "USD",
+      "currencyMismatch": false,
+      "shareBasisFailed": true,
+      "shareRatio": 4.706893560801519,
+      "shareRatioSource": "latest-dei-cover",
+      "shareRatioBand": "above-1.25",
+      "shareBasisError": "share basis needs verification (latest-dei-cover)",
+      "clearedFlagOutcome": "other-refusal",
+      "clearedFlagReasons": [
+        "NON_POSITIVE_EPS",
+        "NO_GROWTH"
+      ]
+    },
+    {
+      "symbol": "NYSE:TKO",
+      "name": "TKO GROUP HOLDINGS, INC.",
+      "reasons": [
+        "UNIT_UNRECONCILED"
+      ],
+      "unitFlag": true,
+      "perShareCurrency": "USD",
+      "quoteCurrency": "USD",
+      "currencyMismatch": false,
+      "shareBasisFailed": true,
+      "shareRatio": 0.3733819449101294,
+      "shareRatioSource": "latest-annual-weighted-average",
+      "shareRatioBand": "below-0.8",
+      "shareBasisError": "share basis needs verification (latest-annual-weighted-average)",
+      "clearedFlagOutcome": "valued",
+      "clearedFlagReasons": [],
+      "clearedFlagValue": 15.6,
+      "comparability": "non-comparable",
+      "pointEstimateAllowed": false
+    },
+    {
+      "symbol": "NYSE:V",
+      "name": "VISA INC.",
+      "reasons": [
+        "NO_GROWTH",
+        "UNIT_UNRECONCILED"
+      ],
+      "unitFlag": true,
+      "perShareCurrency": "USD",
+      "quoteCurrency": "USD",
+      "currencyMismatch": false,
+      "shareBasisFailed": true,
+      "shareRatio": 3.9726727031517965,
+      "shareRatioSource": "latest-annual-weighted-average",
+      "shareRatioBand": "above-1.25",
+      "shareBasisError": "share basis needs verification (latest-annual-weighted-average)",
+      "clearedFlagOutcome": "other-refusal",
+      "clearedFlagReasons": [
+        "NO_EPS",
+        "NO_GROWTH"
+      ]
+    },
+    {
+      "symbol": "NYSE:VMRK",
+      "name": "Vivmark Residential",
+      "reasons": [
+        "UNIT_UNRECONCILED"
+      ],
+      "unitFlag": true,
+      "perShareCurrency": "USD",
+      "quoteCurrency": "USD",
+      "currencyMismatch": false,
+      "shareBasisFailed": true,
+      "shareRatio": 2.0664357996330422,
+      "shareRatioSource": "latest-dei-cover",
+      "shareRatioBand": "above-1.25",
+      "shareBasisError": "share basis needs verification (latest-dei-cover)",
+      "clearedFlagOutcome": "valued",
+      "clearedFlagReasons": [],
+      "clearedFlagValue": 27.49,
+      "comparability": "scenario",
+      "pointEstimateAllowed": false
+    },
+    {
+      "symbol": "NYSE:WF",
+      "name": "Woori Financial Group Inc.",
+      "reasons": [
+        "UNIT_UNRECONCILED"
+      ],
+      "unitFlag": true,
+      "perShareCurrency": "KRW",
+      "quoteCurrency": "USD",
+      "currencyMismatch": true,
+      "shareBasisFailed": true,
+      "shareRatio": 0.3328855427435997,
+      "shareRatioSource": "latest-dei-cover",
+      "shareRatioBand": "below-0.8",
+      "shareBasisError": "share basis needs verification (latest-dei-cover)",
+      "clearedFlagOutcome": "unit-still-unresolved",
+      "clearedFlagReasons": [
+        "UNIT_UNRECONCILED"
+      ]
+    }
+  ],
+  "next": "Do not clear the unit flag globally. 15 rows would value after a hypothetical flag clearance, but all 40 basis failures still need an authoritative share-count/ADR/split check; 7 rows also need explicit per-share/quote currency conversion."
+}

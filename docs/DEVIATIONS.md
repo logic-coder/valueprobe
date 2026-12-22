@@ -685,3 +685,7 @@ EDGAR 有些公司的年度加权平均股数全部按百万或千股申报；�
 - 跳过：ORKA（latest filing is older than the saved filing）、EDU（share basis needs verification）；WMG 可读出 Class A EPS，但 share-basis 0.49 倍核验失败，未安装。25 个快照/条目被更新（20 个持续经营 EPS 后备、5 个 10-K 报表后备；其他 1094 个未重估）；PJT 单独最后补入。信号仍 paused、0 当前 / 85 保留（行内容不变，summary valued/v3Positive 898/224，哈希更新）。
 - 发布：`publish.status=ok`、`mode=all`、`scope=targeted`、batch `6a307cda…`、previousBatch `d75a8092…`；v4 sha `dac0d421…`；当前 v3 comparator 同批重建。根因账本同步至 898/221；流水见 [V4_EPS_RECOVERY_ROUND1_2026-12-22.md](V4_EPS_RECOVERY_ROUND1_2026-12-22.md) 和 `scripts/research/v4-v44-eps-recovery-2026-12-22.json`。
 - 未安装的规则：SBC-adjusted owner-cash 影子方案未切换；任何阈值/信号规则未改。下一步是剩余 3 个 EPS（WMG share basis、BEPC 20-F、MPLX MLP）及 43 个 unit 未核验。
+
+### D73 · 2026-12-22 UNIT_UNRECONCILED 43 条只读核验
+
+对当前 43 条 unit refused 用现有缓存重跑 staging（rates=keep，不改 live）：40 条仍为 share-basis verification failure（annual weighted average 26、latest DEI cover 14；ratio <0.8 为10、>1.25为30）；7 条为每股/报价币种不同（TCOM、AMX、BCH、IX、PKX、SBS、WF），其中 TCOM/AMX/IX 的股数基准已通过、仅缺显式汇率，BCH/PKX/SBS/WF 同时有股数问题。清 unit 标志的反事实上限仍是 15 条会 valued（其中5条 point），21条仍因其它原因拒绝，7条因unit仍拒绝；没有清任何标志、没有安装任何 staged 数据、没有改阈值。审计见 [V4_UNIT_REFUSAL_AUDIT_2026-12-22.md](V4_UNIT_REFUSAL_AUDIT_2026-12-22.md) 与 `scripts/research/v4-unit-refusal-audit-2026-12-22.json`。
