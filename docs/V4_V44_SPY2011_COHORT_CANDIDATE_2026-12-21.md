@@ -25,3 +25,7 @@
 
 - N-30D/A amendment audit: same 500-line schedule; only a tax-note amount differs.
 - Six flagged settlement identities resolved (PFH→PRU, BNY→BK, BKR→BHI, AVGO→BRCM, CEG/FIS benign alias); all 233 quote rows verified common. 233 as-of facts, 192 V3 estimates, 128 V4 points, **26 V4.4 candidates**, 60 V3-positive rows. See `docs/V4_V44_SPY2011_PREREGISTRATION_2026-12-22.md` and the frozen registration `scripts/research/v4-option3-spy-2011q3-preregistration.json`.
+
+## Result — one pre-registered read
+
+- `decision=retain-v3`: V3 19/51=37.25% vs V4.4 8/24=33.33% (difference +3.92pp, one-sided lower95 −8.47pp → primary fails); only safety failure is maximumMissedOpportunityRegression 37.5pp>5pp. See `docs/V4_V44_SPY2011_ONE_SHOT_RESULT_2026-12-22.md` and `scripts/research/v4-option3-spy-2011q3-score.json`.

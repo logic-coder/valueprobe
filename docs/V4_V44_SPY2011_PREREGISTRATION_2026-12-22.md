@@ -9,4 +9,4 @@ Status: **pre-registered; outcome not yet fetched or read for this cohort**. The
 - This is the first outcome-unseen, date-specific SPY 2011 sample; no V4.3 sample, 2013 MidCap retry, DIA panel or 2016 MidCap screen is used as the test cohort. The local-use search is not proof of global non-use.
 - Inputs: `spy-500-2011q3-identity-corrections.json`, `spy-500-2011q3-quote-evidence-corrected.json`, `spy-500-companyfacts-asof-2011q3.json.gz`, `spy-500-v4-entry-replay-2011q3.json`; the amendment audit is `spy-2011-09-30-amendment-audit-2026-12-22.json`.
 
-Next: fetch the post-entry outcome facts only after the registration commit, build the sector map outcome-blind, classify the 192 V3 estimates, then run the one-shot pre-registered V4.4 score with its nine gates.
+Result after the registered read: `decision=retain-v3`; V3 37.25% vs V4.4 33.33% (difference +3.92pp, lower95 −8.47pp, primary fails) and missed-opportunity regression +37.5pp fails. See `docs/V4_V44_SPY2011_ONE_SHOT_RESULT_2026-12-22.md`.

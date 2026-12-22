@@ -3,8 +3,6 @@ import { createHash } from 'node:crypto'
 const read = (p) => JSON.parse(fs.readFileSync(p, 'utf8'))
 const sha = (p) => createHash('sha256').update(fs.readFileSync(p)).digest('hex')
 const e = read('scripts/research/v4-evidence/spy-500-v4-entry-replay-2011q3.json')
-const quotes = read('scripts/research/v4-evidence/spy-500-2011q3-quote-evidence-corrected.json')
-const facts = read('scripts/research/v4-evidence/spy-500-2011q3-identity-corrections.json')
 const tickers = e.rows.filter((r) => r.v44Signal).map((r) => r.ticker).sort()
 if (tickers.length !== e.counts.v4ComparableBothMarginSignals || tickers.length !== 26) throw Error('candidate count changed')
 if (new Set(e.rows.map((r) => r.ticker)).size !== e.rows.length || new Set(e.rows.map((r) => r.cik)).size !== e.rows.length) throw Error('quote rows not unique by ticker/cik')
