@@ -45,7 +45,7 @@ describe('post-result governance action', () => {
   const signals = read('public/data/signals.json')
   const publish = read('public/data/publish.json')
   const action = read('scripts/research/v4-v44-spy2011-post-result-action-2026-12-22.json')
-  const refresh = read('scripts/research/v4-v44-unit-refresh-2026-12-22.json')
+  const refresh = read('scripts/research/v4-v44-unit-refresh-sweep-2026-12-22.json')
   it('pauses the active 85-signal list without changing the snapshot or thresholds', () => {
     expect(signals.state).toBe('paused')
     expect(signals.policy.id).toBe('screeningPaused-noQualifiedRule')

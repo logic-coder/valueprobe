@@ -1,0 +1,103 @@
+{
+  "schemaVersion": 1,
+  "role": "v4.4-unit-scale-refresh-sweep-2026-12-22",
+  "at": "2026-12-22",
+  "status": "installed-local",
+  "basedOn": "scripts/research/v4-v44-unit-refresh-2026-12-22.json",
+  "scope": [
+    "NASDAQ:ADSK",
+    "NASDAQ:AEIS",
+    "NASDAQ:AMRX",
+    "NASDAQ:BIIB",
+    "NASDAQ:GEN",
+    "NASDAQ:MPWR",
+    "NASDAQ:ROP",
+    "NYSE:ALLY",
+    "NYSE:CHWY",
+    "NYSE:COP",
+    "NYSE:ELF",
+    "NYSE:GRMN",
+    "NYSE:HAL",
+    "NYSE:IX",
+    "NYSE:LOAR",
+    "NYSE:NVR",
+    "NYSE:OGE",
+    "NYSE:RTX",
+    "NYSE:SPG",
+    "NYSE:SUI",
+    "NYSE:SYK",
+    "NYSE:WRB"
+  ],
+  "reason": "Follow-up scan of the remaining 26 extreme per-share snapshots. Full quote+fundamentals refresh avoided a fundamentals-only share-basis downgrade; 22 refreshed cleanly and 4 were left unchanged after their share-basis check failed.",
+  "before": {
+    "v4GeneratedAt": "2026-12-22",
+    "valued": 888,
+    "refused": 231,
+    "publishStatus": "verified-unchanged",
+    "publishPartial": 0,
+    "batch": "d9eddd498dcf97ddbc3f2a6885a3c2a26306382ae044c676e896ec57c45fd784",
+    "signalsSha256": "4aab8e968a4818ad99d35a7ba610c741c77ecc383a187dd026cd3dc247406b81",
+    "lastQualifiedSha256": "f2ea35a5606a4512eaac010d76d1e67df3971a6bc528052f07cf8cd281c5ff8f",
+    "v4Sha256": "accc9f60e53181a694a5fd2218b44a64f02c393914ed8c1ec7d5250de501b03d",
+    "manifestSha256": "2a7908f235477e9735150cec27d70caa390570f7cb40a2b6e6713cdf652b5d33",
+    "publishSha256": "f2250b64230915e622032f3f0fa7fb7100816299fc244765d7506d794f203b91"
+  },
+  "after": {
+    "v4GeneratedAt": "2026-12-22",
+    "valued": 888,
+    "refused": 231,
+    "publishStatus": "ok",
+    "publishPartial": 0,
+    "batch": "8b3f1d7b0a82134827b5ced5305eb6877b97ce77160b541c737c566335eda8e1",
+    "previousBatch": "d9eddd498dcf97ddbc3f2a6885a3c2a26306382ae044c676e896ec57c45fd784",
+    "signalsSha256": "688e65009869b09f2789c294a894c18ffd49e7bd26969cd4fc890b5aff050221",
+    "lastQualifiedSha256": "8baab6151d7273b8be2f04cf0dd11fa1d537d60221ae1b123499069548c01591",
+    "v4Sha256": "3540054c376a2baf7aec83dc1c124e09b7cc2d86528588f9edec2ebf107a4486",
+    "manifestSha256": "2fa9495dcc5d7808a1a3e12d58f8b28b0d5cddee21b0326ca7a14cf276ada9a3",
+    "publishSha256": "1cef927b1599f5cc1a3a6307f38efd289804474eba6637ac700daba43679e91a"
+  },
+  "changed": {
+    "snapshots": 22,
+    "v4Entries": 22,
+    "statusOrValueChanged": 0,
+    "coverageUnchanged": true,
+    "warningCountsUnchanged": true,
+    "signalState": "paused",
+    "currentSignals": 0,
+    "retainedSignals": 85,
+    "lastQualifiedRowChanged": "NYSE:NVR price 4857.2/2026-12-18 -> 4834.72/2026-12-21; v4 value unchanged at 8181.48, margins rose with the lower price (40.63% -> 40.91%)"
+  },
+  "remainingHeuristicOutliers": [
+    "NASDAQ:AMRX",
+    "NASDAQ:FOXA",
+    "NASDAQ:TEM",
+    "NYSE:CHWY",
+    "NYSE:IX",
+    "NYSE:LOAR",
+    "NYSE:NVR",
+    "NYSE:PKX",
+    "NYSE:WF"
+  ],
+  "deferred": [
+    {
+      "symbol": "NASDAQ:FOXA",
+      "reason": "quote-dependent share-basis check failed on retry (shareRatio 1.29); left at previous snapshot"
+    },
+    {
+      "symbol": "NASDAQ:TEM",
+      "reason": "share-basis check failed"
+    },
+    {
+      "symbol": "NYSE:PKX",
+      "reason": "share-basis check failed"
+    },
+    {
+      "symbol": "NYSE:WF",
+      "reason": "share-basis check failed"
+    }
+  ],
+  "notes": [
+    "A fundamentals-only trial would have lost quote-based share-basis evidence and dropped NVR from the 85-row list; the installed full-mode refresh avoided that downgrade.",
+    "NVR remains a legitimate high-priced share after the refresh."
+  ]
+}

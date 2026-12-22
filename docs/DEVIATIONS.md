@@ -658,3 +658,12 @@ EDGAR 有些公司的年度加权平均股数全部按百万或千股申报；�
 - 研究链：共享归一化器变化也会改变 SPY 2011 重放的 LUV/HOG 值。原预注册 entry/score 保持不动，另存 `*-unit-correction.json`；候选集 26、primary 与决策 `retain-v3` 均不变，仅 v3 estimates 192→193（YUM 恢复估值）、refusal 17.60%→17.17%。完整说明和证据见 [V4_V44_SPY2011_ONE_SHOT_RESULT_2026-12-22.md](V4_V44_SPY2011_ONE_SHOT_RESULT_2026-12-22.md)。
 - 位置：`src/data/providers/edgar-xbrl.js`、两个刷新快照、`public/data/{intrinsic/v4.json,intrinsic/v3-current.json,manifest.json,publish.json,signals.json}`、`scripts/research/v4-v44-unit-refresh-2026-12-22.json`。
 - 测试：全量单测覆盖新增的年报股数全量为百万/千股与 DEI cover 回退两种夹具；`tests/unit/v44-spy2011-one-shot.test.js` 锁定 corrected 重放不改变预注册候选和结论；`tests/unit/signal-policy.test.js` 更新为刷新后的 888 条有值及新排除计数。
+
+### D70 · 2026-12-22 余下 26 个股数量纲候选的 22 只全模式复核
+
+首轮 WMG/NTNX 修复后仍有 26 个快照带极端每股数量级。对其做全量行情+基本面刷新时，纯基本面模式会因为没有 `marketCap` 而把 NVR 等变成 `SHARE_BASIS_UNVERIFIED`（并可能错误掉出 85 参考表），因此最终使用同时取到报价与市值的 full mode。22 个成功刷新并通过 share-basis 核验，4 个（FOXA、TEM、PKX、WF）share-basis 失败保持原样。
+
+- 结果：`publish.status=ok`、`mode=all`、`scope=targeted`、batch `8b3f1d7b…`、previousBatch `d9eddd49…`；v4 有值/拒绝仍 888/231，22 个 entry 的 status/value 与 warning 计数均未变，`value` 不变未改任何投资结论；信号仍 paused / 0 当前 / 85 保留。`NYSE:NVR` 的报价从 4857.2/2026-12-18 更新为 4834.72/2026-12-21，v4 value 8181.48 不变，margin 40.63%→40.91%；故 `signals.json` 和 lastQualified sha 更新。
+- 仍待办：启发式扫描尚有 9 个 flagged：AMRX、FOXA、TEM、CHWY、IX、LOAR、NVR、PKX、WF。NVR 的 500+/3000+ 每股值是合法的（高价低股本），其余 8 个需继续逐个判断，不能直接当作已修复。
+- 位置：22 个刷新快照、`public/data/{catalog.json,intrinsic/v4.json,intrinsic/v3-current.json,manifest.json,publish.json,signals.json}`、`scripts/research/v4-v44-unit-refresh-sweep-2026-12-22.json`。
+- 测试：全量单测与 data gate 通过；`tests/unit/v44-spy2011-one-shot.test.js` 现固定到 sweep 记录的最终 sha。

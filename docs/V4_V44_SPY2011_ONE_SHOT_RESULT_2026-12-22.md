@@ -37,3 +37,5 @@ Follow-up (still exploratory, not confirmatory): `docs/V4_V44_SPY2011_EXPLORATOR
 ## 事后单位修正 — 2026-12-22（不改变原预注册读数与决策）
 
 原预注册 entry/score 文件保持冻结。事后检查发现共享 EDGAR 归一化器无法处理“年度股数全部以百万或千股申报”的序列；修复后 LUV 的历史 v4 值从 5,272,371.68 变为 7.30，HOG 从 20,677.94 变为 26.08。重算的 entry 与 score 另存为 `scripts/research/v4-evidence/spy-500-v4-entry-replay-2011q3-unit-correction.json`（sha256 `a7908175…af1`）和 `scripts/research/v4-option3-spy-2011q3-score-unit-correction.json`（sha256 `560ae1da…f159`）。26 个候选完全不变；v3 estimates 192→193（YUM 恢复估值），v4 outputs 192→193，v4 point estimates 128、v3 positive 60、primary 差值 +3.92pp 与 lower95 −8.47pp、九道 gate 的 pass/fail 和 `retain-v3` 决策均不变；`maximumRefusalRate` 17.60%→17.17% 仍通过，唯一失败仍是 missed-opportunity regression。该重算属于事后单位修正，不替代原预注册 score，也不是新的确认检验。
+
+同日其后，对余下 26 个股数异常候选用完整报价+基本面模式复核，22 个刷新成功并安装（batch `8b3f1d7b…`，仍 888 有值，估值 value 不变），4 个因 share-basis 检查失败保持原样。详见 [DEVIATIONS.md](DEVIATIONS.md) D70；改造后的剩余风险候选数与限制也记在那里。
