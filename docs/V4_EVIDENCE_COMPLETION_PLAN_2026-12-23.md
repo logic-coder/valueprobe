@@ -43,3 +43,8 @@
 - 21 个 null-book 公司中 20 个已在快照内带 SEC companyfacts 的来源 URL（余下为 TSM/HK 报表口径），说明至少这 20 个字段具备可核对来源。
 - 以 NASDAQ:BZ 样例，SEC companyfacts 的 2021 年 `EarningsPerShareDiluted` 为 -2.33（20-F），而快照的 2021 `eps_without_nri` 为 null；同公司 `StockholdersEquity` 也有 2021–2025 连续事实。证明缺少的字段有一部分可以从原申报恢复，而不是只能换估值公式。
 - 下一轮需要对 20 家公司逐个绑定 accession/期间/币种和每 ADS 股数，复核后才回填快照；无法核对期间/股数的保持 null。
+
+
+### 第三轮：49 家 SEC 来源的缺失年字段检查
+
+对 314 条 level-only 中 50 家 null 字段候选：49 家有 SEC companyfacts URL（1 家非 SEC），49 家 fetch 全部 HTTP 200。缺失年字段共 77 个，其中 **64 个对应年度在 SEC facts 中存在**相关概念（如 StockholdersEquity / EarningsPerShareDiluted），13 个未找到。逐公司明细见 `scripts/research/v4-sec-null-fact-probe-2026-12-23.json`。但“有 fact”不等于可写回：仍需按原快照的 tangible 定义（扣 goodwill/intangibles）、share count、period end 和 `cliffYears` 规则核对；不能直接拿原始 EPS 覆盖被 cliff 规则归属为 null 的 eps_without_nri。

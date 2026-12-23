@@ -759,3 +759,7 @@ EDGAR 有些公司的年度加权平均股数全部按百万或千股申报；�
 ### D81 · 2026-12-23 证据源探测：21 个 null 账面字段中 20 个有 SEC 来源
 
 314 条 level-only 中 21 条有 book=null（21个公司，20个为 SEC 来源）、39 条 eps=null、87 条有负账面。BZ 的 2021 `EarningsPerShareDiluted=-2.33`（20-F）可在 SEC companyfacts 取到，但快照 eps 为 null；同公司 StockholdersEquity 2021–2025 连续。作为下一轮回填候选，尚未写回快照；负账面继续不强行补正。
+
+### D82 · 2026-12-23 SEC 缺失年 facts 探测
+
+49 家 SEC 来源候选均 200；在 77 个缺失年字段中 64 个在 SEC companyfacts 有对应年度的 StockholdersEquity 或 EPS 概念，13 个没有。保存了 `scripts/research/v4-sec-null-fact-probe-2026-12-23.json`。仅代表可核对来源，尚未写入任何 snapshot/annual 字段，也未改 policy hash或资格。

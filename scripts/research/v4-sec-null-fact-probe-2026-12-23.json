@@ -1,0 +1,693 @@
+{
+  "schemaVersion": 1,
+  "kind": "v4-sec-null-fact-probe-2026-12-23",
+  "summary": {
+    "generatedAt": "2026-12-23",
+    "scope": "v4 level-roe-fallback records where an annual field is null",
+    "candidates": 49,
+    "foundMissingYearRows": 64,
+    "notFoundMissingYearRows": 13,
+    "httpFailures": 0
+  },
+  "rows": [
+    {
+      "symbol": "NASDAQ:BZ",
+      "missing": [
+        "2020-12",
+        "2021-12"
+      ],
+      "found": {
+        "2020": [
+          "StockholdersEquity",
+          "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest",
+          "EarningsPerShareBasicAndDiluted",
+          "EarningsPerShareBasic",
+          "EarningsPerShareDiluted"
+        ],
+        "2021": [
+          "StockholdersEquity",
+          "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest",
+          "EarningsPerShareBasicAndDiluted",
+          "EarningsPerShareBasic",
+          "EarningsPerShareDiluted"
+        ]
+      }
+    },
+    {
+      "symbol": "NASDAQ:CART",
+      "missing": [
+        "2020-12"
+      ],
+      "found": {
+        "2020": [
+          "StockholdersEquity"
+        ]
+      }
+    },
+    {
+      "symbol": "NASDAQ:CEG",
+      "missing": [
+        "2020-12",
+        "2021-12"
+      ],
+      "found": {
+        "2020": [
+          "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest",
+          "EarningsPerShareBasic",
+          "EarningsPerShareDiluted"
+        ],
+        "2021": [
+          "StockholdersEquity",
+          "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest",
+          "EarningsPerShareBasic",
+          "EarningsPerShareDiluted"
+        ]
+      }
+    },
+    {
+      "symbol": "NASDAQ:CHRD",
+      "missing": [
+        "2020-12"
+      ],
+      "found": {
+        "2020": [
+          "StockholdersEquity",
+          "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest",
+          "EarningsPerShareBasic",
+          "EarningsPerShareDiluted"
+        ]
+      }
+    },
+    {
+      "symbol": "NASDAQ:EXE",
+      "missing": [
+        "2021-12"
+      ],
+      "found": {
+        "2021": [
+          "StockholdersEquity",
+          "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest",
+          "EarningsPerShareBasic",
+          "EarningsPerShareDiluted"
+        ]
+      }
+    },
+    {
+      "symbol": "NASDAQ:HOOD",
+      "missing": [
+        "2020-12",
+        "2021-12"
+      ],
+      "found": {
+        "2020": [
+          "StockholdersEquity",
+          "EarningsPerShareBasic",
+          "EarningsPerShareDiluted"
+        ],
+        "2021": [
+          "StockholdersEquity",
+          "EarningsPerShareBasic",
+          "EarningsPerShareDiluted"
+        ]
+      }
+    },
+    {
+      "symbol": "NASDAQ:LFUS",
+      "missing": [
+        "2021-12"
+      ],
+      "found": {
+        "2021": [
+          "StockholdersEquity",
+          "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest",
+          "EarningsPerShareBasic",
+          "EarningsPerShareDiluted"
+        ]
+      }
+    },
+    {
+      "symbol": "NASDAQ:LSCC",
+      "missing": [
+        "2020-12"
+      ],
+      "found": {
+        "2020": [
+          "StockholdersEquity",
+          "EarningsPerShareBasic",
+          "EarningsPerShareDiluted"
+        ]
+      }
+    },
+    {
+      "symbol": "NASDAQ:NXT",
+      "missing": [
+        "2021-12",
+        "2022-12"
+      ],
+      "found": {
+        "2021": [
+          "StockholdersEquity",
+          "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+        ],
+        "2022": [
+          "StockholdersEquity",
+          "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+        ]
+      }
+    },
+    {
+      "symbol": "NASDAQ:SFD",
+      "missing": [
+        "2014-12",
+        "2015-12",
+        "2016-12"
+      ],
+      "found": {
+        "2014": [
+          "StockholdersEquity",
+          "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+        ],
+        "2015": [
+          "StockholdersEquity",
+          "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+        ],
+        "2016": [
+          "StockholdersEquity",
+          "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+        ]
+      }
+    },
+    {
+      "symbol": "NASDAQ:SOLS",
+      "missing": [
+        "2022-12"
+      ],
+      "found": {
+        "2022": [
+          "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+        ]
+      }
+    },
+    {
+      "symbol": "NASDAQ:TLN",
+      "missing": [
+        "2022-12",
+        "2023-12"
+      ],
+      "found": {
+        "2022": [
+          "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+        ],
+        "2023": [
+          "StockholdersEquity",
+          "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest",
+          "EarningsPerShareBasic",
+          "EarningsPerShareDiluted"
+        ]
+      }
+    },
+    {
+      "symbol": "NASDAQ:TRI",
+      "missing": [
+        "2020-12",
+        "2021-12",
+        "2022-12",
+        "2023-12",
+        "2024-12",
+        "2025-12"
+      ],
+      "found": {
+        "2020": [
+          "Equity"
+        ],
+        "2021": [
+          "Equity"
+        ],
+        "2022": [
+          "Equity"
+        ],
+        "2023": [
+          "Equity"
+        ],
+        "2024": [
+          "Equity"
+        ],
+        "2025": [
+          "Equity"
+        ]
+      }
+    },
+    {
+      "symbol": "NASDAQ:TTMI",
+      "missing": [
+        "2019-12"
+      ],
+      "found": {
+        "2019": [
+          "StockholdersEquity",
+          "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest",
+          "EarningsPerShareBasic",
+          "EarningsPerShareDiluted"
+        ]
+      }
+    },
+    {
+      "symbol": "NYSE:AEM",
+      "missing": [
+        "2020-12",
+        "2021-12",
+        "2022-12",
+        "2023-12",
+        "2024-12",
+        "2025-12"
+      ],
+      "found": {}
+    },
+    {
+      "symbol": "NYSE:ALC",
+      "missing": [
+        "2020-12",
+        "2021-12",
+        "2022-12",
+        "2023-12"
+      ],
+      "found": {}
+    },
+    {
+      "symbol": "NYSE:AMRZ",
+      "missing": [
+        "2022-12"
+      ],
+      "found": {
+        "2022": [
+          "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+        ]
+      }
+    },
+    {
+      "symbol": "NYSE:AS",
+      "missing": [
+        "2021-12"
+      ],
+      "found": {
+        "2021": [
+          "Equity"
+        ]
+      }
+    },
+    {
+      "symbol": "NYSE:BG",
+      "missing": [
+        "2020-12"
+      ],
+      "found": {
+        "2020": [
+          "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+        ]
+      }
+    },
+    {
+      "symbol": "NYSE:CAVA",
+      "missing": [
+        "2020-12"
+      ],
+      "found": {
+        "2020": [
+          "StockholdersEquity"
+        ]
+      }
+    },
+    {
+      "symbol": "NYSE:CLS",
+      "missing": [
+        "2021-12"
+      ],
+      "found": {
+        "2021": [
+          "StockholdersEquity"
+        ]
+      }
+    },
+    {
+      "symbol": "NYSE:CPNG",
+      "missing": [
+        "2020-12"
+      ],
+      "found": {
+        "2020": [
+          "StockholdersEquity",
+          "EarningsPerShareBasic",
+          "EarningsPerShareDiluted"
+        ]
+      }
+    },
+    {
+      "symbol": "NYSE:CR",
+      "missing": [
+        "2020-12"
+      ],
+      "found": {
+        "2020": [
+          "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+        ]
+      }
+    },
+    {
+      "symbol": "NYSE:CRH",
+      "missing": [
+        "2020-12"
+      ],
+      "found": {
+        "2020": [
+          "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+        ]
+      }
+    },
+    {
+      "symbol": "NYSE:CX",
+      "missing": [
+        "2023-12"
+      ],
+      "found": {
+        "2023": [
+          "Equity"
+        ]
+      }
+    },
+    {
+      "symbol": "NYSE:DAR",
+      "missing": [
+        "2020-12"
+      ],
+      "found": {
+        "2020": [
+          "StockholdersEquity",
+          "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest",
+          "EarningsPerShareBasic",
+          "EarningsPerShareDiluted"
+        ]
+      }
+    },
+    {
+      "symbol": "NYSE:DT",
+      "missing": [
+        "2025-12"
+      ],
+      "found": {
+        "2025": [
+          "StockholdersEquity",
+          "EarningsPerShareBasic",
+          "EarningsPerShareDiluted"
+        ]
+      }
+    },
+    {
+      "symbol": "NYSE:FE",
+      "missing": [
+        "2022-12"
+      ],
+      "found": {
+        "2022": [
+          "StockholdersEquity",
+          "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest",
+          "EarningsPerShareBasic",
+          "EarningsPerShareDiluted"
+        ]
+      }
+    },
+    {
+      "symbol": "NYSE:FERG",
+      "missing": [
+        "2021-12"
+      ],
+      "found": {
+        "2021": [
+          "StockholdersEquity"
+        ]
+      }
+    },
+    {
+      "symbol": "NYSE:FLR",
+      "missing": [
+        "2021-12"
+      ],
+      "found": {
+        "2021": [
+          "StockholdersEquity",
+          "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest",
+          "EarningsPerShareBasic",
+          "EarningsPerShareDiluted"
+        ]
+      }
+    },
+    {
+      "symbol": "NYSE:GEV",
+      "missing": [
+        "2021-12"
+      ],
+      "found": {
+        "2021": [
+          "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+        ]
+      }
+    },
+    {
+      "symbol": "NYSE:HBM",
+      "missing": [
+        "2020-12",
+        "2021-12"
+      ],
+      "found": {
+        "2020": [
+          "Equity"
+        ],
+        "2021": [
+          "Equity"
+        ]
+      }
+    },
+    {
+      "symbol": "NYSE:HWM",
+      "missing": [
+        "2020-12"
+      ],
+      "found": {
+        "2020": [
+          "StockholdersEquity",
+          "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest",
+          "EarningsPerShareBasic",
+          "EarningsPerShareDiluted"
+        ]
+      }
+    },
+    {
+      "symbol": "NYSE:MRK",
+      "missing": [
+        "2023-12"
+      ],
+      "found": {
+        "2023": [
+          "StockholdersEquity",
+          "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest",
+          "EarningsPerShareBasic",
+          "EarningsPerShareDiluted"
+        ]
+      }
+    },
+    {
+      "symbol": "NYSE:PACS",
+      "missing": [
+        "2021-12"
+      ],
+      "found": {
+        "2021": [
+          "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+        ]
+      }
+    },
+    {
+      "symbol": "NYSE:SN",
+      "missing": [
+        "2020-12"
+      ],
+      "found": {
+        "2020": [
+          "StockholdersEquity"
+        ]
+      }
+    },
+    {
+      "symbol": "NYSE:SOBO",
+      "missing": [
+        "2022-12"
+      ],
+      "found": {
+        "2022": [
+          "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+        ]
+      }
+    },
+    {
+      "symbol": "NYSE:SUNB",
+      "missing": [
+        "2023-12"
+      ],
+      "found": {
+        "2023": [
+          "StockholdersEquity"
+        ]
+      }
+    },
+    {
+      "symbol": "NYSE:SW",
+      "missing": [
+        "2021-12"
+      ],
+      "found": {
+        "2021": [
+          "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+        ]
+      }
+    },
+    {
+      "symbol": "NYSE:SWK",
+      "missing": [
+        "2020-12"
+      ],
+      "found": {
+        "2020": [
+          "StockholdersEquity",
+          "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest",
+          "EarningsPerShareBasic",
+          "EarningsPerShareDiluted"
+        ]
+      }
+    },
+    {
+      "symbol": "NYSE:TDY",
+      "missing": [
+        "2020-12"
+      ],
+      "found": {
+        "2020": [
+          "StockholdersEquity",
+          "EarningsPerShareBasic",
+          "EarningsPerShareDiluted"
+        ]
+      }
+    },
+    {
+      "symbol": "NYSE:TFII",
+      "missing": [
+        "2022-12",
+        "2023-12",
+        "2024-12",
+        "2025-12"
+      ],
+      "found": {
+        "2022": [
+          "Equity"
+        ],
+        "2023": [
+          "Equity"
+        ],
+        "2024": [
+          "Equity"
+        ],
+        "2025": [
+          "Equity"
+        ]
+      }
+    },
+    {
+      "symbol": "NYSE:TLK",
+      "missing": [
+        "2019-12",
+        "2020-12"
+      ],
+      "found": {}
+    },
+    {
+      "symbol": "NYSE:TS",
+      "missing": [
+        "2020-12"
+      ],
+      "found": {
+        "2020": [
+          "Equity"
+        ]
+      }
+    },
+    {
+      "symbol": "NYSE:TXT",
+      "missing": [
+        "2020-12",
+        "2021-12"
+      ],
+      "found": {
+        "2020": [
+          "StockholdersEquity",
+          "EarningsPerShareBasic",
+          "EarningsPerShareDiluted"
+        ],
+        "2021": [
+          "StockholdersEquity",
+          "EarningsPerShareBasic",
+          "EarningsPerShareDiluted"
+        ]
+      }
+    },
+    {
+      "symbol": "NYSE:UHAL",
+      "missing": [
+        "2023-12",
+        "2025-12",
+        "2026-12"
+      ],
+      "found": {
+        "2023": [
+          "StockholdersEquity",
+          "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+        ],
+        "2025": [
+          "StockholdersEquity",
+          "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+        ],
+        "2026": [
+          "StockholdersEquity",
+          "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+        ]
+      }
+    },
+    {
+      "symbol": "NYSE:ULS",
+      "missing": [
+        "2021-12"
+      ],
+      "found": {
+        "2021": [
+          "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+        ]
+      }
+    },
+    {
+      "symbol": "NYSE:VG",
+      "missing": [
+        "2023-12"
+      ],
+      "found": {
+        "2023": [
+          "EarningsPerShareBasic",
+          "EarningsPerShareDiluted"
+        ]
+      }
+    },
+    {
+      "symbol": "NYSE:YPF",
+      "missing": [
+        "2020-12"
+      ],
+      "found": {}
+    }
+  ]
+}
