@@ -75,3 +75,8 @@
 ### 第八轮：39 家 null-EPS 中只有5个年度是 cliff guard 移除
 
 新增只读 `epsCliffEvidence(facts, units)`（返回 cliffYears 与 unavailable EPS 年度）及合成 spike30 的回归。对 49 家候选里实际 eps_without_nri=null 的 39 家（48 个缺失年）重取 companyfacts 并分类：只有 **5 个年度**是 cliff/restatement guard 移除，另外 **43 个年度**并不在 cliffYears 内（且不是所有年度都有候选事实）。结果存 [v4-sec-cliff-classification-2026-12-23.json](../scripts/research/v4-sec-cliff-classification-2026-12-23.json)。所以不能把“候选 SEC 有 EPS”直接写回；大部分 null 来自 canonical `earningsSeries` 的年份覆盖/单位选择，需按原选择器的同口径重新抽出，不是恢复 cliff 规则。
+
+
+### 第九轮：验证 canonical 选择器漏掉的是同名/同币种的其它 EPS 概念
+
+在 48 个 eps_without_nri=null 的缺失年度中，用 `per_share_currency + "/shares"` 检查候选事实：有 **7 个**存在同币种的 EarningsPerShareDiluted/Basic 数据（CHRD 2020、EXE 2021、TTMI 2019、DT 2025、FE 2022、FLR 2021、MRK 2023）。它们不是 cliff 移除，而是当前 `earningsSeries` 的 concept 选择规则只选一条序列后没取到。部分年份存在同一 filed 的多个值（如 DT 2025 的0.48与0.13），下一步需按原 annualConcept 的 filed/completeOnly 优先级确认；确认后再考虑同一货币的非重叠序列合并，仍不更改阈值。其余41个年度是其它币种或根本没有同年同币种 EPS 事实。

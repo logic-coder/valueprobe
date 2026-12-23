@@ -783,3 +783,7 @@ EDGAR 有些公司的年度加权平均股数全部按百万或千股申报；�
 ### D87 · 2026-12-23 EPS cliff 分类：5/48 为 cliff，43 为选择器未取到
 
 新增 `epsCliffEvidence` 只读诊断（edgar-xbrl.js）及合成 30x spike 回归。39 家 null-EPS 候选的48个缺失年度，只有5个在 cliffYears；43个不是 cliff 移除。不能把候选 SEC EPS 直接覆盖 `eps_without_nri`。无 policy/snapshot改动。
+
+### D88 · 2026-12-23 EPS 选择器缺口中有7个同币种备选
+
+48个缺失EPS年度中只有7个存在同币种的另一EPS概念事实（CHRD、EXE、TTMI、DT、FE、FLR、MRK）；不是 cliff，是 annualSelection 只取最佳单序列后漏掉。其余41没有同币种候选。7个中DT等有同filed多值待裁定；尚未合并/回填。
