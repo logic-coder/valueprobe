@@ -8,7 +8,7 @@
     "generatedAt": "2026-12-23",
     "policyVersion": "v4",
     "policyHash": "bfd058cfcdb72883f7ce297910c5657b0a52046020f73c197431fffde7accda5",
-    "sha256": "0e378b78d9af1d78054bfcdc128e08b5ecbaa87041987dc7a83f389d114a96b3"
+    "sha256": "d72cf1c95190b1f746ac9b71ff809fe722a89a5e84e37e2460e9cec3a9a530bf"
   },
   "inputs": {
     "rates": "public/data/rates.json",
@@ -1058,16 +1058,16 @@
       "note": "Subtract share_based_comp_per_share from annual free_cash_flow_per_share, then recompute. SBC is already expensed in EPS; FCF is OCF-capex and generally adds it back. This is a shadow diagnosis, not an installed policy.",
       "summary": {
         "scope": "all entries with at least one matched FCF and SBC year; counterfactual only",
-        "testedEntries": 887,
+        "testedEntries": 888,
         "testedCashConflictRows": 0,
         "untestedCashConflictRows": 0,
         "affected": {
-          "valuedToValued": 724,
+          "valuedToValued": 725,
           "valuedToRefused": 0,
           "refusedToValued": 0,
           "unchanged": 163
         },
-        "valueShiftOver10Pct": 660,
+        "valueShiftOver10Pct": 661,
         "cashConflictCleared": 0,
         "cashConflictClearedPointEstimate": 0,
         "cashConflictStillRefused": 0,

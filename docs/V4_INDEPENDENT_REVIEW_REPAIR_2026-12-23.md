@@ -83,7 +83,7 @@ bishop
 ## 工件与验证
 
 - policyHash：`bfd058cfcdb72883f7ce297910c5657b0a52046020f73c197431fffde7accda5`
-- v4 工件 SHA-256：`0e378b78d9af1d78054bfcdc128e08b5ecbaa87041987dc7a83f389d114a96b3`
+- v4 工件 SHA-256：`d72cf1c95190b1f746ac9b71ff809fe722a89a5e84e37e2460e9cec3a9a530bf`
 - 验证报告 SHA-256：`98b18da3e80351be9dabb880c099830273319482b20dc484c62010d39f876d4e`
 - publish batch：`d0b5b45f170b0e02ba3ef40f380f22bf2321dd58a677db046923c305b7090787`
 - 新前瞻登记：`scripts/research/v4-option3-v44-forward-shadow-ledger-2026-12-23-v3.json` 与 `...protocol-2026-12-23-v3.json`（旧 12-23 v2、12-21 v1 保留；`224` 个基线信号、`35` 个候选、`189` 个仅 V3）。`signals.json` 保持 paused，当前 rows 0、lastQualified 35。

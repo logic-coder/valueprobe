@@ -37,7 +37,7 @@ npm run research:v4:research:check
 | 提交 | `65eeaed65acdc4d0a501bc244d86d91e13b73af9` |
 | POLICY_V4_HASH | `bfd058cfcdb72883f7ce297910c5657b0a52046020f73c197431fffde7accda5` |
 | POLICY_V1_HASH | `5c2a3859dd7605cbdce1076d1ed58e1f362f61bfed41c859fcfca83458c9a91b` |
-| v4 工件 | `0e378b78d9af1d78054bfcdc128e08b5ecbaa87041987dc7a83f389d114a96b3` |
+| v4 工件 | `d72cf1c95190b1f746ac9b71ff809fe722a89a5e84e37e2460e9cec3a9a530bf` |
 | 研究验证报告 | `98b18da3e80351be9dabb880c099830273319482b20dc484c62010d39f876d4e` |
 | 发布样本评分 | `344c3b9a89dab5f90dad549ad4770ba757903996dbac4c4a0404cb906d648e96` |
 

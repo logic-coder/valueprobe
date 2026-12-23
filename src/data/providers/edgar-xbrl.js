@@ -291,6 +291,10 @@ function sameFilingCapitalSpending (facts, operatingCash, totalConcepts, currenc
   }
   const oilAndGas = matchingPayment(OIL_AND_GAS_CAPEX)
   const other = matchingPayment(OTHER_CAPEX)
+  // Many oil-and-gas filers report one combined property-and-equipment capex
+  // line and never tag PaymentsToAcquireOtherPropertyPlantAndEquipment. Do not
+  // require a separate OTHER_CAPEX line before using that combined fact.
+  if (oilAndGas != null && other == null) return oilAndGas
   return oilAndGas == null || other == null ? null : oilAndGas + other
 }
 

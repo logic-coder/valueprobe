@@ -52,8 +52,8 @@
       "EARNINGS_DATE_UNKNOWN": 6,
       "CLASSIFICATION_UNVERIFIED": 22,
       "MODEL_CAVEAT": 3,
-      "CASH_DIVERGENCE": 452,
-      "CASH_MIDPOINT": 139,
+      "CASH_DIVERGENCE": 454,
+      "CASH_MIDPOINT": 140,
       "NORMALIZED_EPS": 477,
       "LIFE_BOOK_QUALITY": 3,
       "OWNER_BASE_GAP": 20,
@@ -67,9 +67,9 @@
       "BASE_HISTORY_SHORT": 4,
       "BASE_QUALITY_REDUCED": 75,
       "BASE_CASH_CONFIRMED": 8,
-      "CASH_UNAVAILABLE": 119,
+      "CASH_UNAVAILABLE": 117,
       "ROUTE_UNVERIFIED": 42,
-      "MODEL_DISAGREEMENT": 242,
+      "MODEL_DISAGREEMENT": 243,
       "TINY_PRICED_BASE": 53,
       "PAYOUT_DERIVED": 769,
       "BASE_TREND_ADJUSTED": 530,
@@ -80,7 +80,7 @@
       "GROWTH_EXCEEDS_FUNDING_ROE": 22,
       "PROXY_PATH": 245,
       "CASH_PROXY_UNINDEPENDENT": 154,
-      "CASH_SHORTFALL": 88,
+      "CASH_SHORTFALL": 89,
       "DISCOUNT_FLOOR_APPLIED": 96
     },
     "models": {
@@ -156939,21 +156939,29 @@
         "high": 67.84
       },
       "terminalShare": 0.5543,
-      "cash": null,
+      "cash": {
+        "value": 31.32,
+        "base": 1.6931,
+        "gapPct": -29.0279,
+        "basis": null,
+        "independence": "independent"
+      },
       "price": 46.01,
       "priceDate": "2026-12-18",
       "marginOfSafety": null,
       "scenarioMarginOfSafety": -4.26,
       "extendedBand": {
-        "low": 31.64,
+        "low": 22.29,
         "high": 75.06
       },
       "reasons": [],
       "warnings": [
+        "CASH_DIVERGENCE",
+        "CASH_MIDPOINT",
         "NORMALIZED_EPS",
         "CASH_PERIOD_LAG",
-        "CASH_UNAVAILABLE",
-        "PAYOUT_DERIVED"
+        "PAYOUT_DERIVED",
+        "CASH_SHORTFALL"
       ],
       "inputs": {
         "model": "owner",
@@ -156961,13 +156969,13 @@
         "eps": 2.6507,
         "epsLatest": 3.77,
         "epsNormalized": 2.6507,
-        "cashMedian": null,
+        "cashMedian": 1.6931,
         "latestFyEps": 2.74,
-        "latestFyFcf": 0,
+        "latestFyFcf": 2.4598,
         "baseUpshift": false,
         "baseMethod": "weighted",
         "baseAsOf": "2025-12-31",
-        "cashAsOf": "2018-12-31",
+        "cashAsOf": "2025-12-31",
         "ttmAsOf": "2026-09-30",
         "ttmQuality": "clean",
         "capexToOcf": null,
@@ -157025,6 +157033,7 @@
           "shareBasisToQuote": null,
           "reconciliation": "reconciled"
         },
+        "cashModelBase": 1.6931,
         "rateEvidence": {
           "currency": "USD",
           "yieldPct": 4.98,
@@ -157041,14 +157050,14 @@
           "fallbackApplied": false,
           "fallbackReason": null
         },
-        "v3Base": 2.6507,
+        "v3Base": 2.1719,
         "earningsSideBase": 2.6507,
         "earningsBase": 2.6507,
-        "v4CashMedian": null,
+        "v4CashMedian": 1.6931,
         "cashLead": false,
-        "cashUplift": 0,
-        "cashImpact": 0,
-        "cashRelation": "missing",
+        "cashUplift": -0.9576,
+        "cashImpact": -12.81,
+        "cashRelation": "below-earnings",
         "reinvestedBase": 2.1928,
         "payoutTerminalRatio": 0.9211,
         "payoutSource": "funding-consistent",
@@ -157107,7 +157116,7 @@
         "firstYearDistributable": 2.3978,
         "firstYearReinvestment": 0.5007,
         "valuationPath": "owner-funding-consistent",
-        "cashEvidence": "missing",
+        "cashEvidence": "independent-cross-check",
         "externalFunding": false,
         "base": 2.6507,
         "comparability": "scenario",
@@ -157119,7 +157128,7 @@
           "staleFields": []
         },
         "pointEstimateAllowed": false,
-        "crossModelGapPct": null
+        "crossModelGapPct": 33.9563
       },
       "asOf": "2026-12-21",
       "earningsDate": "2026-09-30",
@@ -160191,21 +160200,28 @@
         "high": 126.71
       },
       "terminalShare": 0.5182,
-      "cash": null,
+      "cash": {
+        "value": 178.07,
+        "base": 12.2778,
+        "gapPct": 112.5955,
+        "basis": null,
+        "independence": "independent"
+      },
       "price": 28.82,
       "priceDate": "2026-12-18",
       "marginOfSafety": null,
       "scenarioMarginOfSafety": 65.59,
       "extendedBand": {
         "low": 60.99,
-        "high": 137.51
+        "high": 178.07
       },
       "reasons": [],
       "warnings": [
+        "CASH_DIVERGENCE",
         "NORMALIZED_EPS",
         "OWNER_BASE_GAP",
         "CASH_PERIOD_LAG",
-        "CASH_UNAVAILABLE",
+        "MODEL_DISAGREEMENT",
         "PAYOUT_DERIVED"
       ],
       "inputs": {
@@ -160214,9 +160230,9 @@
         "eps": 6.2447,
         "epsLatest": 4.61,
         "epsNormalized": 6.2447,
-        "cashMedian": null,
+        "cashMedian": 12.2778,
         "latestFyEps": 5.64,
-        "latestFyFcf": 0,
+        "latestFyFcf": 17.1913,
         "baseUpshift": false,
         "baseMethod": "weighted",
         "baseAsOf": "2025-12-31",
@@ -160278,6 +160294,7 @@
           "shareBasisToQuote": null,
           "reconciliation": "reconciled"
         },
+        "cashModelBase": 12.2778,
         "rateEvidence": {
           "currency": "USD",
           "yieldPct": 4.98,
@@ -160297,11 +160314,11 @@
         "v3Base": 6.2447,
         "earningsSideBase": 6.2447,
         "earningsBase": 6.2447,
-        "v4CashMedian": null,
-        "cashLead": false,
-        "cashUplift": 0,
-        "cashImpact": 0,
-        "cashRelation": "missing",
+        "v4CashMedian": 12.2778,
+        "cashLead": true,
+        "cashUplift": 6.0331,
+        "cashImpact": 94.31,
+        "cashRelation": "above-earnings",
         "reinvestedBase": 5.8291,
         "payoutTerminalRatio": 0.922,
         "payoutSource": "funding-consistent",
@@ -160360,7 +160377,7 @@
         "firstYearDistributable": 6.0238,
         "firstYearReinvestment": 0.4295,
         "valuationPath": "owner-funding-consistent",
-        "cashEvidence": "missing",
+        "cashEvidence": "independent-cross-check",
         "externalFunding": false,
         "base": 6.2447,
         "comparability": "scenario",
@@ -160372,7 +160389,7 @@
           "staleFields": []
         },
         "pointEstimateAllowed": false,
-        "crossModelGapPct": null
+        "crossModelGapPct": 72.0391
       },
       "asOf": "2026-12-21",
       "earningsDate": "2026-09-30",

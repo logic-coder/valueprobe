@@ -3,7 +3,7 @@
   "kind": "v4-evidence-gap-ledger",
   "generatedAt": "2026-12-23",
   "sources": {
-    "artifactSha256": "0e378b78d9af1d78054bfcdc128e08b5ecbaa87041987dc7a83f389d114a96b3",
+    "artifactSha256": "d72cf1c95190b1f746ac9b71ff809fe722a89a5e84e37e2460e9cec3a9a530bf",
     "validationSha256": "98b18da3e80351be9dabb880c099830273319482b20dc484c62010d39f876d4e",
     "policyHash": "bfd058cfcdb72883f7ce297910c5657b0a52046020f73c197431fffde7accda5"
   },
@@ -17,10 +17,10 @@
     "blockerCounts": {
       "FUNDING_ROE_LEVEL_ONLY": 314,
       "PROXY_PATH": 245,
-      "MODEL_DISAGREEMENT": 242,
+      "MODEL_DISAGREEMENT": 243,
       "CASH_PROXY_UNINDEPENDENT": 154,
-      "CASH_UNAVAILABLE": 119,
-      "CASH_SHORTFALL": 88,
+      "CASH_UNAVAILABLE": 117,
+      "CASH_SHORTFALL": 89,
       "TINY_PRICED_BASE": 53,
       "ROUTE_UNVERIFIED": 42,
       "CASH_BASIS_BROAD": 34,
@@ -28,11 +28,11 @@
     },
     "singleBlockerCounts": {
       "FUNDING_ROE_LEVEL_ONLY": 128,
-      "CASH_UNAVAILABLE": 46,
       "PROXY_PATH": 44,
+      "CASH_UNAVAILABLE": 44,
+      "MODEL_DISAGREEMENT": 38,
       "ROUTE_UNVERIFIED": 37,
-      "MODEL_DISAGREEMENT": 37,
-      "CASH_SHORTFALL": 12,
+      "CASH_SHORTFALL": 13,
       "CASH_BASIS_BROAD": 4,
       "GROWTH_EXCEEDS_FUNDING_ROE": 4,
       "TINY_PRICED_BASE": 2
@@ -4866,7 +4866,7 @@
       "symbol": "NYSE:RRC",
       "comparability": "scenario",
       "blockers": [
-        "CASH_UNAVAILABLE"
+        "CASH_SHORTFALL"
       ]
     },
     {
@@ -4966,7 +4966,7 @@
       "symbol": "NYSE:SM",
       "comparability": "scenario",
       "blockers": [
-        "CASH_UNAVAILABLE"
+        "MODEL_DISAGREEMENT"
       ]
     },
     {

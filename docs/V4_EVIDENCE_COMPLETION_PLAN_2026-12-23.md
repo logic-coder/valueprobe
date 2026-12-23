@@ -108,3 +108,10 @@ NASDAQ:FANG 的 OCF fact 齐全（2023 5.92b、2024 6.413b、2025 8.758b），�
 ### 第十四轮：22 条 CASH_UNAVAILABLE 的精确期 SEC 候选值与概念缺口
 
 按 `date` 的月份重新核对 22 条缺输入记录：22 家都有同月 OCF FY fact；只有 11 家有同月 capex 候选，且候选只落在 `CapitalExpendituresIncurredButNotYetPaid`、`PaymentsToAcquireOilAndGasProperty`、`PaymentsToExploreAndDevelopOilAndGasProperties`、`PaymentsToAcquireOilAndGasEquipment`、`PaymentsToAcquireOilAndGasPropertyAndEquipment` 五个 concept；现有 `CAPEX_CONCEPTS` 的常规五类没有一条命中。且“已发生但未付”的 `CapitalExpendituresIncurredButNotYetPaid` 不是现金 capex，需先剔除。候选值存 [v4-sec-cash-candidate-values-2026-12-23.json](../scripts/research/v4-sec-cash-candidate-values-2026-12-23.json)。FANG 的 OCF 6.413B(2024)、8.758B(2025)，`PaymentsToAcquireOilAndGasProperty` 8.92B、5.938B；`PaymentsToExploreAndDevelopOilAndGasProperties` 2.867B、3.523B，直接全加会使 median FCF 仍≤0，需按同 filing 口径并入，不可简单相加。
+
+
+### 第十五轮：首次实际 FCF 证据回填（RRC / SM）
+
+修 `sameFilingCapitalSpending`：油气公司只报一条 `PaymentsToAcquireOilAndGasPropertyAndEquipment`、没有 `PaymentsToAcquireOtherPropertyPlantAndEquipment` 时不再返回 null；用 staged snapshot 核对 RRC/SM 的年报 FCF 已恢复（RRC 1.6931/1.5411/2.4598；SM 12.2778/-2.7784/17.1913）。只把这两个 snapshot 的 FCF 行和派生的现金流增长字段复制回 public（原 staged 的价格/日期刷新不带入），再 `npm run intrinsic`。
+
+结果：valued 仍921、point165、scenario703；`CASH_UNAVAILABLE` 119→117，发生原因转为：RRC `CASH_SHORTFALL`，SM `MODEL_DISAGREEMENT`（各保留 scenario）。这是本轮首次实际补齐企业 annual FCF 字段，不是资格放宽；未改阈值。v4 artifact hash `d72cf1c9…`，policyHash 仍 `bfd058cf…`。v3-current 因同样快照变化重算到 `f4c2f624…`，其中 RRC v3 值由48.89变40.06、baselineSignal true→false，因此 v3 前瞻 ledger 的 baseline 224→223、v3-only189→188、issuer clusters216→215；候选35不变。

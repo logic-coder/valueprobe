@@ -811,3 +811,7 @@ FANG 的 OCF FY fact 齐全，但 capex null；SEC只有 PaymentsToAcquireOilAnd
 ### D94 · 2026-12-23 CASH_UNAVAILABLE 精确期候选与概念缺口；更正 median 规则
 
 CASH_UNAVAILABLE 24条为三年FCF中位≤0（并非要求三年全正；`normalizedCash` 只要求median>0）。22条缺输入中，全部有同月 OCF FY fact；11家有同月 capex 候选但只在油气/应计类5个未纳入 CAPEX_CONCEPTS 的概念里（CapitalExpendituresIncurredButNotYetPaid 不能当现金 capex）。保存候选 `v4-sec-cash-candidate-values-2026-12-23.json`；FANG若直接相加仍 median≤0，需按同filing口径。未改规则/未回填。
+
+### D95 · 2026-12-23 首次 FCF 证据回填：RRC/SM，oil-gas fallback修复
+
+修复 sameFilingCapitalSpending 在 other=null 时也使用单独 OIL_AND_GAS_CAPEX 的分支；RRC/SM staged snapshot FCF 恢复并回填 public（RRC 1.6931/1.5411/2.4598；SM 12.2778/-2.7784/17.1913），未带入staged报价刷新。v4 valued921 point165; CASH_UNAVAILABLE 119→117; RRC→CASH_SHORTFALL scenario, SM→MODEL_DISAGREEMENT scenario；无point新增。v4 sha d72cf1c9…, v3-current f4c2f624…; RRC v3 baseline true→false -> forward ledger baseline224→223/clusters216→215/v3-only189→188; 候选35不变。
