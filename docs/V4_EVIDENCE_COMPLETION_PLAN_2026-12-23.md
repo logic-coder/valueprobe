@@ -70,3 +70,8 @@
 用每个候选的 eps_source 重新取 SEC companyfacts，并按 `end.slice(0,7) === 缺失 date` 精确匹配（不再只看年份）：77 个缺失年字段中只有 **35 个**有同月事实，42 个没有；共 284 个候选事实（StockholdersEquity / Goodwill / IntangibleAssetsNetExcludingGoodwill / EarningsPerShareDiluted 等，均带 unit、accn、form、filed）。保存为 [v4-sec-missing-candidate-values-2026-12-23.json](../scripts/research/v4-sec-missing-candidate-values-2026-12-23.json)。
 
 上一轮 D82 的 64/77 是仅按“年份”匹配；按月份后缩到 35/77，不能直接作为回填依据。下一步只对这 35 个字段做币种、每 ADS 股数、tangible 扣项与 cliff 规则核对；其余 42 个继续保持 null/scenario。
+
+
+### 第八轮：39 家 null-EPS 中只有5个年度是 cliff guard 移除
+
+新增只读 `epsCliffEvidence(facts, units)`（返回 cliffYears 与 unavailable EPS 年度）及合成 spike30 的回归。对 49 家候选里实际 eps_without_nri=null 的 39 家（48 个缺失年）重取 companyfacts 并分类：只有 **5 个年度**是 cliff/restatement guard 移除，另外 **43 个年度**并不在 cliffYears 内（且不是所有年度都有候选事实）。结果存 [v4-sec-cliff-classification-2026-12-23.json](../scripts/research/v4-sec-cliff-classification-2026-12-23.json)。所以不能把“候选 SEC 有 EPS”直接写回；大部分 null 来自 canonical `earningsSeries` 的年份覆盖/单位选择，需按原选择器的同口径重新抽出，不是恢复 cliff 规则。

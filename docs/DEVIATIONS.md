@@ -779,3 +779,7 @@ EDGAR 有些公司的年度加权平均股数全部按百万或千股申报；�
 ### D86 · 2026-12-23 缺失期 SEC 候选值（精确月份后仅35/77）
 
 按缺失 date 的月份过滤后，77 个 null 年字段只有35个有同月 SEC 候选值，共284个事实（带单位/accn），42个没有。改正 D82 按年份得到的64/77口径；尚未写回任何快照。见 `scripts/research/v4-sec-missing-candidate-values-2026-12-23.json` 及证据补全计划第七轮。
+
+### D87 · 2026-12-23 EPS cliff 分类：5/48 为 cliff，43 为选择器未取到
+
+新增 `epsCliffEvidence` 只读诊断（edgar-xbrl.js）及合成 30x spike 回归。39 家 null-EPS 候选的48个缺失年度，只有5个在 cliffYears；43个不是 cliff 移除。不能把候选 SEC EPS 直接覆盖 `eps_without_nri`。无 policy/snapshot改动。

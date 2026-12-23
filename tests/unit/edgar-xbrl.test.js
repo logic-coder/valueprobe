@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { financialsFromFacts, fundamentalsFromFacts, growthWindow, knownSplitFactor, profileFromFacts, qualityFactsFromFacts, quoteSplitFactor, reportingCurrencyFromFacts, scalePerShare, scaleSnapshotRecord, trailingTotal } from '../../src/data/providers/edgar-xbrl'
+import { epsCliffEvidence, financialsFromFacts, fundamentalsFromFacts, growthWindow, knownSplitFactor, profileFromFacts, qualityFactsFromFacts, quoteSplitFactor, reportingCurrencyFromFacts, scalePerShare, scaleSnapshotRecord, trailingTotal } from '../../src/data/providers/edgar-xbrl'
 import { QUALITY, classifyEarningsQuality } from '../../src/lib/valuationBase'
 import interimEps from '../fixtures/edgar-interim-eps.json'
 
@@ -34,6 +34,13 @@ describe('EDGAR per-share facts', () => {
     }))
     expect(fields).toMatchObject({ ttm_eps: expected, eps_as_of: '2026-09-30', eps_period: 'TTM' })
     expect(financials.annual.at(-1).eps_without_nri).toBe(points[1].val)
+  })
+
+  it('reports EPS years removed by the cliff guard without treating them as factually missing', () => {
+    const f = facts({ EarningsPerShareDiluted: ['USD/shares', [year(2021, 1), year(2022, 30), year(2023, 1)]] })
+    const evidence = epsCliffEvidence(f, { reportingCurrency: 'USD', perShareCurrency: 'USD' })
+    expect(evidence.cliffYears).toContain(2022)
+    expect(evidence.nullEpsYears).toContain(2022)
   })
 
   it('falls back to the annual figure if the comparative was restated', () => {

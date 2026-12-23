@@ -952,6 +952,7 @@ function assemble (facts, units) {
   const trailingEps = trailingReportedEps(epsFacts, lastAnnualEps)
   const cover = latestCoverShares(facts)
   return {
+    epsCliffYears: [...cliffYears].sort((a, b) => a - b),
     filingShares: shareFor(latestEpsYear) || null,
     outstandingShares: cover?.shares ?? null,
     outstandingSharesAsOf: cover?.asOf ?? null,
@@ -997,6 +998,20 @@ function assemble (facts, units) {
 /** Annual per-share rows the financial table and the chart can both read. */
 export function financialsFromFacts (facts) {
   return assemble(facts).financials
+}
+
+/** Read-only diagnostic: annual EPS years removed by the cliff/restatement guard. */
+export function epsCliffEvidence (facts, units) {
+  const built = assemble(facts, units)
+  return {
+    cliffYears: built.epsCliffYears ?? [],
+    // The annual row may not even be created if the dropped EPS year has no other
+    // annual series; the union is the set of years unavailable for EPS evidence.
+    nullEpsYears: [...new Set([
+      ...built.epsCliffYears ?? [],
+      ...built.financials.annual.filter((row) => row.eps_without_nri == null).map((row) => Number(String(row.date).slice(0, 4))),
+    ])].sort((a, b) => a - b),
+  }
 }
 
 export function fundamentalsFromFacts (symbol, facts, units) {
