@@ -767,3 +767,7 @@ EDGAR 有些公司的年度加权平均股数全部按百万或千股申报；�
 ### D83 · 2026-12-23 单票快照重拉对 BZ 失败
 
 `npm run snapshot -- NASDAQ:BZ --stage=tmp-snapshot-bz` exit1，报告 `EDGAR: no fundamentals for BZ`；同一时刻直接取 `eps_source` companyfacts 为 200 且有 Equity/EPS 事实。现用快照更新器不能直接补这组字段，需专用回填器；stage 已清理，未改 public 快照/政策哈希。
+
+### D84 · 2026-12-23 BZ 补齐 verified reporting units；snapshot 重拉成功但年度 null 未填
+
+`verified-earnings.mjs` 的 NASDAQ:BZ 原只有 ordinarySharesPerAdr=2，无 units；reportingCurrencyFromFacts 返回 currency null/conflict true，单票 snapshot 报 EDGAR no fundamentals。补 units USD reporting/per-share 后 staged snapshot exit0、coverage 仍921；annual 2020/2021 eps 与2020 book 仍 null。已回退 stage；未改公开快照或 policyHash。

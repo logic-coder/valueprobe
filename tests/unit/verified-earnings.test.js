@@ -23,6 +23,7 @@ describe('verified depositary ratios', () => {
   it('takes the PDD and TSM reporting currencies from checked filings, independently of the USD quote', () => {
     expect(verifiedReportingUnits('NASDAQ:PDD')).toMatchObject({ reportingCurrency: 'CNY', perShareCurrency: 'USD' })
     expect(verifiedReportingUnits('NYSE:TSM')).toMatchObject({ reportingCurrency: 'TWD', perShareCurrency: 'USD' })
+    expect(verifiedReportingUnits('NASDAQ:BZ')).toMatchObject({ reportingCurrency: 'USD', perShareCurrency: 'USD' })
   })
 
   it('uses the checked NVDA interim report without rewriting full-year earnings or overriding newer data', () => {

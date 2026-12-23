@@ -53,3 +53,8 @@
 ### 第四轮：现有 snapshot 单票重拉测试返回阻塞
 
 对 NASDAQ:BZ 运行 `npm run snapshot -- NASDAQ:BZ --stage=tmp-snapshot-bz`，在临时 stage 中返回 exit1 / `publish blocked: every fundamentals request failed`，report 为 `EDGAR: no fundamentals for BZ`（`available=true` 但 `fundamentals=false`；价格与 rates 可读）。同一天直接访问其 `eps_source` SEC companyfacts 是 200 且含 2020–2025 的 StockholdersEquity 与 2020–2021 的稀释 EPS。结论：不能依赖现有快照更新器自动补字段，下一步需专用 SEC 回填器先对上 xbrl 字段、单位、股数与 cliff 过滤，再写回。本次只用了临时 stage，public 快照未改。
+
+
+### 第五轮：补齐 BZ 的 reporting units，snapshot 单票重拉成功但缺失年仍是 null
+
+根因是 `verified-earnings.mjs` 里 BZ 已有 ADR 2:1 的 `ordinarySharesPerAdr`，没有填写 `units`；`reportingCurrencyFromFacts` 因 CNY/USD 两套事实返回 `{currency:null, conflict:true}`，所以 snapshot 报 `EDGAR: no fundamentals`。给该 BZ 记录补 `units: {reportingCurrency:'USD', perShareCurrency:'USD', source: companyfacts URL}` 后，staged snapshot exit0（`publish verified-unchanged`，coverage 921）。但 staged 文件的 2020/2021 `eps_without_nri`、2020 `book_value_per_share` 仍为 null，与公开快照相同；所以它修复了刷新器读取，没有自动补上缺失年。cliffYears/负账面仍是下一步回填器要解释的规则。

@@ -75,7 +75,14 @@ const verified = {
   // NASDAQ:BZ 20-F: 1 ADS = 2 Class A ordinary shares. Company Facts
   // EarningsPerShareDiluted USD/shares FY2025 = 0.42 is per ordinary share
   // (weighted average ~901 million ordinary shares), matching the snapshot.
-  'NASDAQ:BZ': { ordinarySharesPerAdr: 2 },
+  'NASDAQ:BZ': {
+    ordinarySharesPerAdr: 2,
+    units: {
+      reportingCurrency: 'USD',
+      perShareCurrency: 'USD',
+      source: 'https://data.sec.gov/api/xbrl/companyfacts/CIK0001842827.json',
+    },
+  },
   // NYSE:VIPS 20-F: 1 ADS = 0.2 Class A ordinary shares (1 ordinary = 5 ADS).
   // Diluted EPS is per Class A/B ordinary share (FY2025 USD 10.12; weighted
   // average ~100 million ordinary shares), matching the snapshot. Scale down.
