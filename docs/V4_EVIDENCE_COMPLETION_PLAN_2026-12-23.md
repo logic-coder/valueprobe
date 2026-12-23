@@ -35,3 +35,11 @@
 ## 实验记录
 
 - [实验一：多窗口增量 ROE（未采纳）](V4_EVIDENCE_COMPLETION_EXPERIMENT_2026-12-23.md)：点估165→214，但验证 blocker 明确数值不变；因未预注册盲测而回退，当前 baseline 仍165。
+
+
+## 第二轮源可用性探测（2026-12-23）
+
+- 314 条 level-only 中，21 条存在 book_value_per_share=null（不是负账面）；39 条存在 eps_without_nri=null；有 87 条存在负账面。后两者的“负数”不能当作缺数补。
+- 21 个 null-book 公司中 20 个已在快照内带 SEC companyfacts 的来源 URL（余下为 TSM/HK 报表口径），说明至少这 20 个字段具备可核对来源。
+- 以 NASDAQ:BZ 样例，SEC companyfacts 的 2021 年 `EarningsPerShareDiluted` 为 -2.33（20-F），而快照的 2021 `eps_without_nri` 为 null；同公司 `StockholdersEquity` 也有 2021–2025 连续事实。证明缺少的字段有一部分可以从原申报恢复，而不是只能换估值公式。
+- 下一轮需要对 20 家公司逐个绑定 accession/期间/币种和每 ADS 股数，复核后才回填快照；无法核对期间/股数的保持 null。

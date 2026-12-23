@@ -755,3 +755,7 @@ EDGAR 有些公司的年度加权平均股数全部按百万或千股申报；�
 ### D80 · 2026-12-23 证据补全实验一（多窗口增量 ROE）未采纳
 
 尝试以最近10年的每个连续4–6年窗口重算增量ROE、至少2个窗口通过时取均值（新 fundingRoeSource=multi-window-incremental）补 level-only 缺口。旧数据上 valued 921→925、point 165→214（+49），但 final holdout / release sample 的 paired0、resolved0、coverage −33/−105 完全未改善，且 pinned signals 35→39。由于未预注册盲测且未过任何 blocker，实验整体回退至 signed baseline（policyHash bfd058cf…，point165，valued921，retained35）；记录见 [V4_EVIDENCE_COMPLETION_EXPERIMENT_2026-12-23.md](V4_EVIDENCE_COMPLETION_EXPERIMENT_2026-12-23.md)。未改阈值。
+
+### D81 · 2026-12-23 证据源探测：21 个 null 账面字段中 20 个有 SEC 来源
+
+314 条 level-only 中 21 条有 book=null（21个公司，20个为 SEC 来源）、39 条 eps=null、87 条有负账面。BZ 的 2021 `EarningsPerShareDiluted=-2.33`（20-F）可在 SEC companyfacts 取到，但快照 eps 为 null；同公司 StockholdersEquity 2021–2025 连续。作为下一轮回填候选，尚未写回快照；负账面继续不强行补正。
