@@ -22,7 +22,7 @@
 | 阿里 HKSE:09988 | 25.76 | **66.18** | 7.42 | scenario（现金口径宽、与盈利差 160%） |
 | AMZN | 56.14 | **95.46** | 70.96 | scenario（现金低于盈利 25% 以上） |
 
-小米的起始派息从旧值的 0.1 下限回到恒等式的 1.6%（`payout=0.016`），终端回到 74.1%；阿里从 25.76 变为 66.18，主因是不再用 16/24 现金权重下拉，且终值用报告币种 4%；AMZN 从 56.14 变为 95.46，主因是终端派息从 17.9% 回到 78.1%。三者的 `pointEstimateAllowed` 都从 true 变为 false；这是因为修复后的交叉核对显示 `comparable` 不等于「可直接点估」。
+小米的起始派息从旧值的 0.1 下限回到恒等式的 1.6%（`payout=0.016`），终端回到 74.1%；阿里从 25.76 变为 66.18，主因是不再用 16/24 现金权重下拉，且终值用报告币种 3%；AMZN 从 56.14 变为 95.46，主因是终端派息从 17.9% 回到 78.1%。三者的 `pointEstimateAllowed` 都从 true 变为 false；这是因为修复后的交叉核对显示 `comparable` 不等于「可直接点估」。
 
 全量：898 有值、221 拒绝不变；`comparable` 644→**470**、`scenario` 205→**376**、`non-comparable` 49→**52**，`pointEstimateAllowed` 644→**470**。旧的 `ownerModelWeight` 字段删除，`POLICY_V4.revision.ownerModelPath=funding-consistent-payout-fade`、`cashEvidence=cross-check-only`、`regimeTerminal=currency-terminal-through-fade`。
 

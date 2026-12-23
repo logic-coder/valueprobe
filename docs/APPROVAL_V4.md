@@ -10,11 +10,11 @@
 | 对象 | 值 |
 | --- | --- |
 | 算法口径 | v4 shadow `v4-shadow-12`，候选 `symmetricBlend` |
-| 政策哈希 | `84ecf96b8546f19ed19dfa5ea7915b95c614fdc46ac5cfb88b02e8fb6be9a0e9` |
-| 代表性工件 | `public/data/intrinsic/v4.json`（2026-12-23 批次），SHA-256 `b254bb0dbb4e19da9616ee5c601e969b6dbcade14d3dd9e02c21861d2f7d6b33` |
-| 验证报告 | `public/research/v4-research-validation.json`，SHA-256 `b5ac9f8c04b2f9fbd61e891c4d631bc4d5a3e74aa3ae9c9af66c7f2cba1e3931` |
-| 独立发布样本评分 | `public/research/v4-release-sample-outcome-score.json`，SHA-256 `474b0cf214d169eddc13b41c0ce743472224b1ecbfe75e9d5a54c5e273f45c21` |
-| 发布样本面板 | `scripts/research/v4-release-outcome-panel-2015.json`，SHA-256 `f4aee503ab1d2e88d9ba8033a1b4e2ac53604c060e7a657fd0086979c562d8bb` |
+| 政策哈希 | `aff901363775c4cd03cf0e0b6a63bbdc2d0aa3cce21e153214c527c73bf44a45` |
+| 代表性工件 | `public/data/intrinsic/v4.json`（2026-12-23 批次），SHA-256 `0582e7baeb734ab02cc00f88cae38644322971e66e36724ef29f2a8ca8aab4c0` |
+| 验证报告 | `public/research/v4-research-validation.json`，SHA-256 `c028e73f9f1f459cfad1a262f3b640827d4a12c4322b5c0d1dab7194059a7264` |
+| 独立发布样本评分 | `public/research/v4-release-sample-outcome-score.json`，SHA-256 `d092f3937fc40c8427180955fe0d038ec4d3cdc6ba14f1dbe8af29220ef8ffe9` |
+| 发布样本面板 | `scripts/research/v4-release-outcome-panel-2015.json`，SHA-256 `732114032b0147e3ef9b6843db6bd86230456a6cdab340bc3ff35be99fae6c21` |
 
 政策全文与逐条理由见 [RELEASE_V4.md](RELEASE_V4.md) 和 [DEVIATIONS.md](DEVIATIONS.md) 的 D65；参数与字段见 [POLICY.md](POLICY.md)。v3 政策哈希冻结未动；上游事实提取修复后 v3 工件同批重建（SHA-256 `1244cdbaed5b387a0e3958ef5a8921a49b6fdfc185e2ba21e1f8f168550bce33`），回滚目标仍是 v3。
 

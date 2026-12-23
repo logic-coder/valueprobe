@@ -735,3 +735,15 @@ EDGAR 有些公司的年度加权平均股数全部按百万或千股申报；�
 验证：最终留出十年主检验 `blocked`（配对0/20、可判定正信号0/7、比较覆盖−33）；独立发布样本 `passed=false,powered=false`（194家中v4有值134、非拒绝率30.93%、可比较0、配对0、比较覆盖−105）。公开主张仍 `research-preview`，`--check-claim` 通过。
 
 - 位置：`src/lib/{stockRecord,valuationV4,dcf,policy,comparisonEligibility,reasons,sensitivity,marginStress}.js`、`src/components/DcfCalculator.vue`、`scripts/lib/policy-artifact.mjs`、`docs/CALCULATION.md`、`docs/{POLICY,RELEASE_V4,APPROVAL_V4,INDEPENDENT_REVIEW_PACKAGE}.md`、`scripts/research/v4-option3-v44-forward-shadow-{ledger,protocol}-2026-12-23-v3.json`；说明：[V4_INDEPENDENT_REVIEW_REPAIR_2026-12-23.md](V4_INDEPENDENT_REVIEW_REPAIR_2026-12-23.md)。
+
+### D78 · 2026-12-23 独立评审补口：终值回报情景、外部融资现值、residual 反推与字段级新鲜度
+
+补齐 D77 复核发现的未闭环项：
+
+- 新增 `terminalReturnMode` 与 `inputs.terminalReturnScenarios`（maintain / converge-to-cost）；合成例 R20/r10 得 152.78 / 128.55，终值仍以报告币种增速计。
+- 新增 `externalEquityFundingPv`、`selfFundedScenario`；`externalFunding` 只在真实负分配时置真（17 条）；22 条因 max(g,终值)>R 的风险警示保留 `V4_GROWTH_EXCEEDS_FUNDING_ROE`，不虚构 PV。
+- `impliedResidualGrowth` 改为 [0,ROE] 边界扫描（160 点）+ 残差检查；旧固定现金 `impliedGrowth` 仍与 `presentValue` 自洽。
+- `inputs.freshness` 标 `staleFields`（earnings/quote/rates）与相应日期；仍留下 159 条 STALE_DATA、13 条可比较但标注 earnings 过期。
+- 方法页文案纠正：主区间不再称并入 v3；派息用下一年的增长；终值不因 regime 归零；旧 D76 阿里终值 4%→3%；补 ADR/拆股等价验收。
+
+验证见 [V4_INDEPENDENT_REVIEW_REPAIR_2026-12-23.md](V4_INDEPENDENT_REVIEW_REPAIR_2026-12-23.md) 的第二轮补口；截至补口完成仅本地运行，尚未 push/deploy。

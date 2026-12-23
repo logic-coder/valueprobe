@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import { fundingConsistentOwnerBand, fundingConsistentOwnerEarnings, impliedOwnerGrowth, presentValue } from '../../src/lib/dcf.js'
+import { fundingConsistentOwnerBand, fundingConsistentOwnerEarnings, impliedOwnerGrowth, presentValue, residualIncomeValue } from '../../src/lib/dcf.js'
+import { impliedResidualGrowth } from '../../src/lib/impliedResidualGrowth.js'
 import { quoteAllowsComparison, quoteComparisonAvailability } from '../../src/lib/comparisonEligibility.js'
 import { publishedValue } from '../../src/lib/policy.js'
 import { evaluateV4 } from '../../src/lib/valuationV4.js'
@@ -47,6 +48,16 @@ describe('independent review repair acceptance', () => {
     expect(refused.reasons).toContain('UNIT_UNRECONCILED')
     expect(refused.marginOfSafety).toBeNull()
     expect(unitContextOf(std.stock).issue).toBe('per-share-fx-missing')
+    // ADR-like split: five ordinary shares inside one quoted ADS, with the
+    // ordinary-share amount in a different currency. The share ratio stays metadata
+    // and the conversion back to the quote basis must not be applied twice.
+    const tsmBase = valueOf(tsm)
+    const adrRaw = { ...scalePerShare(tsm, 5), per_share_currency: 'CNY', per_share_fx_to_quote: 0.2, financials: { ...tsm.financials, annual: tsm.financials.annual.map((row) => scalePerShare(row, 5)) } }
+    const adr = standardizeStock(adrRaw)
+    expect(adr.units.shareRatioToQuote).toBe(tsm.split_to_quote)
+    expect(contour(publishedValue(adr.stock, adr.annual, { rates: artifact.rates, generatedAt: artifact.generatedAt }))).toEqual(contour(tsmBase))
+    // A ten-for-one split-like per-share transformation is already covered above;
+    // the 10x loop must still return the same contour.
   })
 
   it('uses next-year reinvestment timing so a zero-excess-return path is E1/r', () => {
@@ -168,6 +179,49 @@ describe('independent review repair acceptance', () => {
     expect(artifact.entries['NASDAQ:MSFT'].inputs.comparability).toBe('scenario')
     expect(presentValue(0, 10, 10, 10, 10, 4, 10, false).fairValue).toBeGreaterThan(0)
   })
+  it('publishes both terminal-return scenarios: maintained excess return and gradual convergence to the cost of equity', () => {
+    const inputs = { base: 10, fundingRoe: 20, growth: 10, terminalGrowthRate: 3, discountRate: 10, years: 10, yearsOfTerminalGrowth: 10 }
+    const maintain = fundingConsistentOwnerEarnings({ ...inputs, terminalReturnMode: 'maintain' })
+    const converge = fundingConsistentOwnerEarnings({ ...inputs, terminalReturnMode: 'converge-to-cost' })
+    expect(maintain.fairValue).toBe(152.78)
+    expect(converge.fairValue).toBe(128.55)
+    expect(converge.terminalReturnPct).toBe(10)
+    expect(converge.payoutTerminal).toBeCloseTo(0.7, 8)
+    const valued = Object.values(artifact.entries).filter((entry) => entry.inputs.valuationPath === 'owner-funding-consistent')
+    expect(valued.length).toBeGreaterThan(0)
+    for (const entry of valued) {
+      expect(entry.inputs.terminalReturnScenarios.map((x) => x.mode)).toEqual(['maintain-excess-return', 'converge-to-cost'])
+      expect(entry.inputs.terminalReturnScenarios[0].value).toBe(entry.value)
+      expect(Number.isFinite(entry.inputs.terminalReturnScenarios[1].value)).toBe(true)
+    }
+  })
+
+  it('quantifies the external-equity gap and gives a self-funded growth cap alternative', () => {
+    const gap = fundingConsistentOwnerEarnings({ base: 2, fundingRoe: 4, growth: 8, terminalGrowthRate: 2, discountRate: 10, years: 10, yearsOfTerminalGrowth: 5 })
+    expect(gap.externalFunding).toBe(true)
+    expect(gap.externalEquityPv).toBeGreaterThan(0)
+    expect(gap.payoutStart).toBeCloseTo(-0.83333333, 8)
+    const funded = Object.values(artifact.entries).find((entry) => entry.inputs.externalFunding === true)
+    expect(funded.inputs.externalEquityFundingPv).toBeGreaterThan(0)
+    expect(funded.inputs.selfFundedScenario).not.toBeNull()
+    expect(funded.inputs.selfFundedScenario.growth).toBeLessThanOrEqual(funded.inputs.fundingRoe)
+    expect(funded.inputs.selfFundedScenario.terminalGrowthRate).toBeLessThanOrEqual(funded.inputs.fundingRoe)
+  })
+
+  it('scans residual-income reverse roots and exposes freshness by input field', () => {
+    const solved = impliedResidualGrowth(30, 3.6, 10, 3, 10, 10, residualIncomeValue(30, 3.6, 10, 3, 3, 10, 10).fairValue)
+    expect(solved.status).toBe('solved')
+    expect(Number(solved.growth)).toBeCloseTo(2.93, 2)
+    const valued = Object.values(artifact.entries).filter((entry) => entry.status === 'ok')
+    const staleAllowed = valued.filter((entry) => entry.warnings.includes('STALE_DATA') && Number.isFinite(entry.marginOfSafety))
+    expect(staleAllowed.length).toBeGreaterThan(0)
+    for (const entry of staleAllowed) {
+      expect(entry.inputs.freshness.staleFields).toContain('earnings')
+      expect(entry.inputs.freshness.earningsDate).toMatch(/^\d{4}-\d{2}-\d{2}/)
+      expect(entry.inputs.freshness.quoteDate).toMatch(/^\d{4}-\d{2}-\d{2}/)
+    }
+  })
+
 })
 
 function evaluateV4ForTest (annual, v3) {

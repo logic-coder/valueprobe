@@ -82,13 +82,25 @@ bishop
 
 ## 工件与验证
 
-- policyHash：`84ecf96b8546f19ed19dfa5ea7915b95c614fdc46ac5cfb88b02e8fb6be9a0e9`
-- v4 工件 SHA-256：`b254bb0dbb4e19da9616ee5c601e969b6dbcade14d3dd9e02c21861d2f7d6b33`
-- 验证报告 SHA-256：`b5ac9f8c04b2f9fbd61e891c4d631bc4d5a3e74aa3ae9c9af66c7f2cba1e3931`
-- publish batch：`9f449e67e905a92a597bd2895cfd5284f41a5493048acb51db7b867be105c771`
+- policyHash：`aff901363775c4cd03cf0e0b6a63bbdc2d0aa3cce21e153214c527c73bf44a45`
+- v4 工件 SHA-256：`0582e7baeb734ab02cc00f88cae38644322971e66e36724ef29f2a8ca8aab4c0`
+- 验证报告 SHA-256：`c028e73f9f1f459cfad1a262f3b640827d4a12c4322b5c0d1dab7194059a7264`
+- publish batch：`47d2f9e6746f905ad1c0069389578573634ca2bbed573541ed770c2c237580e4`
 - 新前瞻登记：`scripts/research/v4-option3-v44-forward-shadow-ledger-2026-12-23-v3.json` 与 `...protocol-2026-12-23-v3.json`（旧 12-23 v2、12-21 v1 保留；`224` 个基线信号、`35` 个候选、`189` 个仅 V3）。`signals.json` 保持 paused，当前 rows 0、lastQualified 35。
-- 验证命令：`npm test` **116 文件 / 1109 项全过**；`npm run verify` 全链通过（lint、单测、17 项 real-company、signals:check、verify:data、static smoke）；`npm run test:e2e` **130 passed / 3 skipped**；`npm run test:e2e:upload` **7 passed**；`npm run research:v4:research:check`、`npm run research:check` 通过；`node ValueProbe-4dc1f9a-audit.js` exit 0（16 条重放一致）；`--check-claim` 为 research-preview。审计脚本保留旧的 `equivalentLevelBase` 对照公式，所以 `Default mismatch` 行仍会报旧式差异；现值验收以 `tests/unit/v4-independent-review.test.js` 的 12 项为准。
-- 相应测试：`tests/unit/v4-independent-review.test.js`（单位/汇率等价、缺少换算拒绝、109 无超额回报恒等式、利率边界连续、反推、资格、现金代理、利率证据、字段语义、缺年趋势、旧现金否决重评）。
+- 验证命令：`npm test` **116 文件 / 1112 项全过**；`npm run verify` 全链通过（lint、单测、17 项 real-company、signals:check、verify:data、static smoke）；`npm run test:e2e` **130 passed / 3 skipped**；`npm run test:e2e:upload` **7 passed**；`npm run research:v4:research:check`、`npm run research:check` 通过；`node ValueProbe-4dc1f9a-audit.js` exit 0（16 条重放一致）；`--check-claim` 为 research-preview。审计脚本保留旧的 `equivalentLevelBase` 对照公式，所以 `Default mismatch` 行仍会报旧式差异；现值验收以 `tests/unit/v4-independent-review.test.js` 的 15 项为准。
+- 相应测试：`tests/unit/v4-independent-review.test.js`（单位/汇率等价、ADR 与拆股比例、缺少换算拒绝、109 无超额回报恒等式、终值回报两情景、外部融资、residual 扫描反推、资格、现金代理、利率证据、 freshness、字段语义、缺年趋势、旧现金否决重评）。
+
+## 复查后的第二轮补口（同日，本地未推送）
+
+上一轮复核找出的未闭环项现已补齐：
+
+- **终值新增两个并列情景。** `fundingConsistentOwnerEarnings(..., terminalReturnMode)` 支持 `maintain`（全期沿用当前 fundingRoe）与 `converge-to-cost`（显性期让新增资本回报线性收敛到折现率）。`inputs.terminalReturnScenarios` 在 594 条动态路径中同时列出两者；合成例 R20/r10 得 152.78 对 128.55，二者都只是 model scenario，不称统计置信区间。
+- **外部融资缺口可计算。** 主路径按下一年的增长定留存，`payout<0` 直接表示股东注资；新增 `externalEquityFundingPv`（外部股权贡献的现值）与 `selfFundedScenario`（增长与终值增速同时 cap 到 fundingRoe 的自筹替代）和 `externalFunding` 实际缺口标志。当前有 17 条真实存在负分配、`externalEquityFundingPv>0`；只把 `g>R` 但下一年留存仍能自筹的 5 条留在 `V4_GROWTH_EXCEEDS_FUNDING_ROE` 风险提示，不再误记为外部融资。
+- **residual 反推也改为边界扫描。** `impliedResidualGrowth` 先在 `[0, ROE]` 取 160 点、加入半美分边界兼容与收敛残差检查，能报告 solved/outside/multiple/flat/invalid/unconverged；原有 46 个 dcf 测试仍通过。旧固定现金路径的 `impliedGrowth` 仍保留原接口和同一现值公式（未声称它可跨模型）。
+- **STALE_DATA 按字段标明。** 每条 v4 entry 的 `inputs.freshness` 记录 `earningsDate`、`quoteDate`、`ratesAsOf` 与 `staleFields`。当前仍有 159 条 `STALE_DATA`、其中 13 条允许点估且 margin 有值；它们均标 `staleFields=['earnings']`，报价日另列。报价编辑只改变 quote 日期，不改 `earningsDate`（测试锁定）。评审没有要求把陈旧财报统统禁止点估；这里保留了资格，同时把受影响字段说清楚。
+- **方法页/旧记录文案纠正。** 主区间不再声称与 v3 并集；现金说明改为“下一年增长决定当年留存”；负历史/体制不确定不再说终值归零；旧的 D76 文档中阿里终值改为 CNY 3%；并补了 ADR 5 比 1、普通股与 ADS 币种/股数不再二次换算的等价验收。
+
+这些是第二个本地修复批次，尚未推送或部署；当前远端仍是上一批 `7e9fd2c`。
 
 ## 没做什么 / 不应声称什么
 

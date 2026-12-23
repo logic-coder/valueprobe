@@ -140,7 +140,7 @@ const IMPLIED_ITERATIONS = 60
  * Growth above the funding return is allowed only as an explicitly unfunded
  * path (negative distributable cash means shareholders must add equity).
  */
-export function fundingConsistentOwnerEarnings ({ base, fundingRoe, growth, terminalGrowthRate, discountRate, years, yearsOfTerminalGrowth }) {
+export function fundingConsistentOwnerEarnings ({ base, fundingRoe, growth, terminalGrowthRate, discountRate, years, yearsOfTerminalGrowth, terminalReturnMode = 'maintain' }) {
   const b = Number(base)
   const roe = Number(fundingRoe)
   const g0 = Number(growth)
@@ -157,41 +157,53 @@ export function fundingConsistentOwnerEarnings ({ base, fundingRoe, growth, term
   for (let t = 1; t <= n; t++) {
     gs[t] = n <= 1 ? g0 / 100 : (g0 + (gT * 100 - g0) * ((t - 1) / (n - 1))) / 100
   }
+  const converge = terminalReturnMode === 'converge-to-cost'
+  const returnAt = (t) => converge ? roe + (rPct - roe) * Math.min(1, t / Math.max(1, n)) : roe
+  const terminalReturn = converge ? rPct : roe
   let earnings = b
   let growthValue = 0
   let finiteTerminalValue = 0
   let minimumPayout = null
   let externalFunding = false
-  const payoutAtNextGrowth = (next) => {
-    const payout = 1 - (next * 100) / roe
+  let externalEquityPv = 0
+  const payoutAtNextGrowth = (next, period, rate) => {
+    const payout = 1 - (next * 100) / rate
     if (minimumPayout === null || payout < minimumPayout) minimumPayout = payout
-    if (payout < 0) externalFunding = true
+    if (payout < 0) {
+      externalFunding = true
+      if (period > 0) externalEquityPv += -earnings * payout / Math.pow(1 + r, period)
+    }
     return payout
   }
   for (let t = 1; t <= n; t++) {
     earnings *= 1 + gs[t]
     const nextGrowth = t < n ? gs[t + 1] : gT
-    growthValue += earnings * payoutAtNextGrowth(nextGrowth) / Math.pow(1 + r, t)
+    growthValue += earnings * payoutAtNextGrowth(nextGrowth, t, returnAt(t)) / Math.pow(1 + r, t)
   }
   for (let k = 1; k <= m; k++) {
     earnings *= 1 + gT
-    finiteTerminalValue += earnings * payoutAtNextGrowth(gT) / Math.pow(1 + r, n + k)
+    finiteTerminalValue += earnings * payoutAtNextGrowth(gT, n + k, returnAt(n + k)) / Math.pow(1 + r, n + k)
   }
-  const continuing = earnings * (1 + gT) * payoutAtNextGrowth(gT) / (r - gT) / Math.pow(1 + r, n + m)
+  const terminalPayout = payoutAtNextGrowth(gT, 0, terminalReturn)
+  const continuing = earnings * (1 + gT) * terminalPayout / (r - gT) / Math.pow(1 + r, n + m)
+  if (terminalPayout < 0) externalEquityPv += -continuing
   if (!Number.isFinite(continuing)) return null
   const terminalValue = finiteTerminalValue + continuing
   const value = growthValue + terminalValue
   if (!(value > 0)) return null
   const firstPayout = n > 0
-    ? 1 - ((n > 1 ? gs[2] : gT) * 100) / roe
-    : 1 - (gT * 100) / roe
+    ? 1 - ((n > 1 ? gs[2] : gT) * 100) / returnAt(1)
+    : 1 - (gT * 100) / terminalReturn
   return {
     fairValue: round2(value), rawFairValue: value,
     growthValue: round2(growthValue), terminalValue: round2(terminalValue),
     finiteTerminalValue: round2(finiteTerminalValue), continuationValue: round2(continuing), continuation: true,
     terminalShare: round4(terminalValue / value),
     payoutStart: firstPayout,
-    payoutTerminal: 1 - (gT * 100) / roe,
+    payoutTerminal: 1 - (gT * 100) / terminalReturn,
+    terminalReturnPct: terminalReturn,
+    terminalReturnMode,
+    externalEquityPv: round2(externalEquityPv),
     minimumPayout,
     externalFunding,
     effectiveTerminalGrowth: gT * 100,

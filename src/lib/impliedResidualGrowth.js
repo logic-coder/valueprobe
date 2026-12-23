@@ -57,26 +57,43 @@ export function impliedResidualGrowth (tbv, eps, discountRate, terminalGrowthRat
   const upperFair = Math.max(lowFair, highFair)
   // The displayed value is rounded to cents. A price equal to the displayed
   // end value can therefore sit a fraction of a cent outside the raw range.
-  // Treat that half-cent as the boundary instead of claiming there is no answer.
   if (target < lower - 0.005 || target > upperFair + 0.005) return { status: 'outside', growth: null, ...range }
-  if (target < lower || target > upperFair) {
+  const samples = 160
+  const values = []
+  for (let i = 0; i <= samples; i++) {
+    const growth = upper * i / samples
+    const fair = fairAt(growth)
+    if (!Number.isFinite(fair)) return { status: 'invalid', growth: null }
+    values.push({ growth, fair: fair - target })
+  }
+  const tolerance = Math.max(1e-9, Math.abs(target) * 1e-10)
+  const roots = []
+  const addRoot = (growth) => { if (!roots.some((x) => Math.abs(x - growth) < 1e-6)) roots.push(growth) }
+  for (let i = 0; i < samples; i++) {
+    const left = values[i]; const right = values[i + 1]
+    if (Math.abs(left.fair) <= tolerance) addRoot(left.growth)
+    if (Math.abs(right.fair) <= tolerance) addRoot(right.growth)
+    if (left.fair !== 0 && right.fair !== 0 && ((left.fair < 0 && right.fair > 0) || (left.fair > 0 && right.fair < 0))) {
+      let lo = left.growth; let hi = right.growth
+      for (let i = 0; i < IMPLIED_ITERATIONS; i++) {
+        const mid = (lo + hi) / 2
+        const fair = fairAt(mid) - target
+        if ((fair < 0) === (left.fair < 0)) lo = mid
+        else hi = mid
+      }
+      addRoot((lo + hi) / 2)
+    }
+  }
+  if (!roots.length && (target < lower || target > upperFair)) {
     const boundary = target < lower
       ? (lowFair < highFair ? 0 : upper)
       : (lowFair < highFair ? upper : 0)
     return { status: 'solved', growth: boundary.toFixed(2), ...range }
   }
-  // Both ends are plateaus: 0% is the same as every negative growth, and ROE
-  // is the same as every higher growth. A price exactly on one has no unique rate.
-  if (Math.abs(target - lowFair) < 1e-9 || Math.abs(target - highFair) < 1e-9) return { status: 'flat', growth: null, ...range }
-  const rising = highFair > lowFair
-  let low = 0
-  let high = upper
-  for (let i = 0; i < IMPLIED_ITERATIONS; i++) {
-    const mid = (low + high) / 2
-    const fair = fairAt(mid)
-    if (!Number.isFinite(fair)) return { status: 'invalid', growth: null }
-    if ((fair < target) === rising) low = mid
-    else high = mid
-  }
-  return { status: 'solved', growth: ((low + high) / 2).toFixed(2), ...range }
+  if (!roots.length) return { status: 'invalid', growth: null, ...range }
+  if (roots.length > 1) return { status: 'multiple', growth: null, roots: roots.map((x) => x.toFixed(2)), ...range }
+  const root = roots[0]
+  const residual = Math.abs((fairAt(root) ?? NaN) - target)
+  if (!Number.isFinite(residual) || residual > Math.max(0.01, Math.abs(target) * 1e-8)) return { status: 'unconverged', growth: null, ...range }
+  return { status: 'solved', growth: root.toFixed(2), ...range }
 }

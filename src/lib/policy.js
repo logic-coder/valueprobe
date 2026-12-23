@@ -114,11 +114,10 @@ export const POLICY_V1 = deepFreeze({
 export const POLICY_V1_HASH = '5c2a3859dd7605cbdce1076d1ed58e1f362f61bfed41c859fcfca83458c9a91b'
 
 // v4 published policy: v3 stays the baseline implementation. v4 deducts the
-// earnings growth must retain, blends cash symmetrically around that base, keeps
-// a zeroed growth at a 0% terminal, half-moves a persistent earnings trend,
-// discounts the reporting currency continuously and fades financial excess ROE
-// by evidence. It labels how far the estimate is trusted; financials keep the
-// residual-income model.
+// earnings growth must retain on a next-year investment timeline, keeps cash as
+// a cross-check only, recomputes owner growth from its own earnings base, fades
+// financial excess ROE by evidence and uses the reporting-currency terminal
+// unless a zero-excess-return scenario requires. Financials keep residual income.
 export const POLICY_V4 = deepFreeze({
   version: POLICY_VERSION,
   revision: {
@@ -139,6 +138,10 @@ export const POLICY_V4 = deepFreeze({
     bandEnvelope: 'owner-model-only-with-disclosed-cash-and-v3-diagnostic-extension',
     unitStandardization: 'stock-and-annual-from-one-normalization',
     rateEvidence: 'one-yield-premium-floor-cap-resolution',
+    terminalReturnScenarios: 'maintain-excess-return-or-converge-to-cost',
+    externalFunding: 'negative-distribution-pv-and-self-funded-cap',
+    freshness: 'field-level-stale-fields-with-dates',
+    reverse: 'bounded-scan-owner-and-residual',
     financialRouteEvidence: FED_BANK_ROUTE_EVIDENCE,
     modelDisagreementPct: V4_POLICY.modelDisagreementPct,
     comparability: 'comparable/scenario/non-comparable',
@@ -713,6 +716,9 @@ export function publishedValue (stock, annual = [], { rates = null, rate, genera
   inputs.fundingRoe = v4.inputs.fundingRoe
   inputs.fundingRoeSource = v4.inputs.fundingRoeSource
   inputs.fundingRoeScenarios = v4.inputs.fundingRoeScenarios
+  inputs.terminalReturnScenarios = v4.inputs.terminalReturnScenarios
+  inputs.selfFundedScenario = v4.inputs.selfFundedScenario
+  inputs.externalEquityFundingPv = v4.inputs.externalEquityFundingPv
   inputs.levelRoe = v4.inputs.levelRoe
   inputs.qualityCut = v4.inputs.qualityCut
   inputs.firstYearEarnings = v4.inputs.firstYearEarnings
@@ -723,6 +729,20 @@ export function publishedValue (stock, annual = [], { rates = null, rate, genera
   inputs.externalFunding = v4.inputs.externalFunding
   inputs.base = v4.inputs.base
   inputs.comparability = v4.comparability
+  // Field-level freshness evidence: a quote refresh never replaces the earnings
+  // as-of date. The UI can therefore say which dated input is old instead of a
+  // generic STALE_DATA banner.
+  inputs.freshness = {
+    generatedAt,
+    earningsDate: v3.earningsDate ?? null,
+    quoteDate: v3.priceDate ?? null,
+    ratesAsOf: v4.rateEvidence?.yieldAsOf ?? null,
+    staleFields: [
+      ...(warnings.includes(WARNING.STALE_DATA) ? ['earnings'] : []),
+      ...(warnings.includes(WARNING.STALE_PRICE) ? ['quote'] : []),
+      ...(v4.rateEvidence?.fallbackApplied ? ['rates'] : []),
+    ],
+  }
   inputs.pointEstimateAllowed = v4.pointEstimateAllowed
   inputs.crossModelGapPct = v4.crossModelGapPct
   const comparisonEntry = {

@@ -449,6 +449,21 @@ export function evaluateV4 (stock, annual = [], { v3, roe: roeOverride = null, r
       fundingRoeScenarios.push({ label, fundingRoe: round4(value), value: scenario?.fairValue ?? null })
     }
   }
+  const terminalReturnScenarios = canFadePayout ? [
+    { mode: 'maintain-excess-return', terminalReturnPct: round4(fundingRoe), value: round2(primary?.fairValue ?? null) },
+    { mode: 'converge-to-cost', terminalReturnPct: round4(r), value: round2(fundingConsistentOwnerEarnings({ base, fundingRoe, growth: g, terminalGrowthRate: terminal, discountRate: r, years, yearsOfTerminalGrowth: inputs.yearsOfTerminalGrowth, terminalReturnMode: 'converge-to-cost' })?.fairValue ?? null) },
+  ] : []
+  // Growth above the evidence-based funding return is not silently funded. The
+  // primary path allows negative distributions (new equity) and discloses the PV
+  // of the contribution. The alternative caps growth at the internally fundable
+  // rate; it is a diagnostic scenario, not a second headline.
+  let selfFundedScenario = null
+  if (canFadePayout && primary?.externalFunding) {
+    const selfGrowth = Math.min(g, fundingRoe)
+    const selfTerminal = Math.min(terminal, fundingRoe)
+    const selfValue = fundingConsistentOwnerEarnings({ base, fundingRoe, growth: selfGrowth, terminalGrowthRate: selfTerminal, discountRate: r, years, yearsOfTerminalGrowth: inputs.yearsOfTerminalGrowth })?.fairValue ?? null
+    selfFundedScenario = { growth: round4(selfGrowth), terminalGrowthRate: round4(selfTerminal), value: round2(selfValue) }
+  }
   const firstYearEarnings = canFadePayout ? round4(base * (1 + g / 100)) : null
   const firstYearDistributable = canFadePayout && primary ? round4(firstYearEarnings * payoutRate) : null
   const firstYearReinvestment = canFadePayout && primary ? round4(firstYearEarnings - firstYearDistributable) : null
@@ -470,6 +485,9 @@ export function evaluateV4 (stock, annual = [], { v3, roe: roeOverride = null, r
       fundingRoe,
       fundingRoeSource,
       fundingRoeScenarios,
+      terminalReturnScenarios,
+      selfFundedScenario,
+      externalEquityFundingPv: primary?.externalEquityPv ?? 0,
       levelRoe,
       qualityCut,
       sustainableGrowth,
@@ -492,7 +510,7 @@ export function evaluateV4 (stock, annual = [], { v3, roe: roeOverride = null, r
       baseSource: financial ? 'residual-income' : canFadePayout ? 'funding-consistent-owner-earnings' : payoutSource === 'cash-conversion' ? 'cash-conversion-proxy' : payoutSource === 'reported' ? 'reported-payout-proxy' : 'assumed-payout-proxy',
       valuationPath,
       cashEvidence: financial ? 'not-applicable' : payoutSource === 'cash-conversion' ? 'same-observation-cash-proxy' : cashBase === null ? 'missing' : 'independent-cross-check',
-      externalFunding: Boolean(primary?.externalFunding || (!financial && fundingRoe > 0 && Math.max(g, terminal) > fundingRoe)),
+      externalFunding: Boolean(primary?.externalFunding),
       book,
       reportingCurrency: report.currency,
       reportingCurrencySource: report.source,

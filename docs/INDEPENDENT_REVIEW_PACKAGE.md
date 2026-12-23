@@ -35,11 +35,11 @@ npm run research:v4:research:check
 | 项目 | SHA-256 |
 |------|---------|
 | 提交 | `65eeaed65acdc4d0a501bc244d86d91e13b73af9` |
-| POLICY_V4_HASH | `84ecf96b8546f19ed19dfa5ea7915b95c614fdc46ac5cfb88b02e8fb6be9a0e9` |
+| POLICY_V4_HASH | `aff901363775c4cd03cf0e0b6a63bbdc2d0aa3cce21e153214c527c73bf44a45` |
 | POLICY_V1_HASH | `5c2a3859dd7605cbdce1076d1ed58e1f362f61bfed41c859fcfca83458c9a91b` |
-| v4 工件 | `b254bb0dbb4e19da9616ee5c601e969b6dbcade14d3dd9e02c21861d2f7d6b33` |
-| 研究验证报告 | `b5ac9f8c04b2f9fbd61e891c4d631bc4d5a3e74aa3ae9c9af66c7f2cba1e3931` |
-| 发布样本评分 | `474b0cf214d169eddc13b41c0ce743472224b1ecbfe75e9d5a54c5e273f45c21` |
+| v4 工件 | `0582e7baeb734ab02cc00f88cae38644322971e66e36724ef29f2a8ca8aab4c0` |
+| 研究验证报告 | `c028e73f9f1f459cfad1a262f3b640827d4a12c4322b5c0d1dab7194059a7264` |
+| 发布样本评分 | `d092f3937fc40c8427180955fe0d038ec4d3cdc6ba14f1dbe8af29220ef8ffe9` |
 
 ---
 
