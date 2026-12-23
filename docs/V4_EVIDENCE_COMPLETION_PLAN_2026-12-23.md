@@ -80,3 +80,6 @@
 ### 第九轮：验证 canonical 选择器漏掉的是同名/同币种的其它 EPS 概念
 
 在 48 个 eps_without_nri=null 的缺失年度中，用 `per_share_currency + "/shares"` 检查候选事实：有 **7 个**存在同币种的 EarningsPerShareDiluted/Basic 数据（CHRD 2020、EXE 2021、TTMI 2019、DT 2025、FE 2022、FLR 2021、MRK 2023）。它们不是 cliff 移除，而是当前 `earningsSeries` 的 concept 选择规则只选一条序列后没取到。部分年份存在同一 filed 的多个值（如 DT 2025 的0.48与0.13），下一步需按原 annualConcept 的 filed/completeOnly 优先级确认；确认后再考虑同一货币的非重叠序列合并，仍不更改阈值。其余41个年度是其它币种或根本没有同年同币种 EPS 事实。
+
+
+**第四轮复验修订：** 上段“7个不是 cliff”的表述需要更正。把 7 个同币种候选与 `epsCliffEvidence` 重对后，TTMI 2019、DT 2025、FE 2022、MRK 2023 四个本身就是 cliffYears；其余 CHRD 2020、EXE 2021、FLR 2021 不是 cliff，但其 `EarningsPerShareDiluted` 的 start–end 只有 41、324、91 天（`completeOnly` 要求 350–378 天），所以被完整年度选择器排除。7个中没有可用的完整年度同币种候选。模拟把 EXE 的 8.12 填入后虽把 fundingRoe 变为12.5287，`publishedValue` 仍是 level-roe-fallback/scenario，没成为 point，因此不能作为回填依据。DT 2025 的 0.48/0.13 是 10-Q/Q3，非 FY。

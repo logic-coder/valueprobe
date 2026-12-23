@@ -787,3 +787,7 @@ EDGAR 有些公司的年度加权平均股数全部按百万或千股申报；�
 ### D88 · 2026-12-23 EPS 选择器缺口中有7个同币种备选
 
 48个缺失EPS年度中只有7个存在同币种的另一EPS概念事实（CHRD、EXE、TTMI、DT、FE、FLR、MRK）；不是 cliff，是 annualSelection 只取最佳单序列后漏掉。其余41没有同币种候选。7个中DT等有同filed多值待裁定；尚未合并/回填。
+
+### D89 · 2026-12-23 更正同币种 EPS 候选归因（D88）
+
+7个同币种候选与 cliffYears 复核：TTMI2019、DT2025、FE2022、MRK2023 本来就是 cliff；CHRD2020、EXE2021、FLR2021 非 cliff 但期间41/324/91天，被 completeOnly 的350–378天排除；DT 的10-Q/Q3非FY。没有可用的完整年度同币种候选。模拟填 EXE 8.12 后仍 level-roe-fallback、scenario、point=false，不采纳。
