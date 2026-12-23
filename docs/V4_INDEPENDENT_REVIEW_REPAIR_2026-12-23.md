@@ -87,7 +87,7 @@ bishop
 - 验证报告 SHA-256：`b5ac9f8c04b2f9fbd61e891c4d631bc4d5a3e74aa3ae9c9af66c7f2cba1e3931`
 - publish batch：`9f449e67e905a92a597bd2895cfd5284f41a5493048acb51db7b867be105c771`
 - 新前瞻登记：`scripts/research/v4-option3-v44-forward-shadow-ledger-2026-12-23-v3.json` 与 `...protocol-2026-12-23-v3.json`（旧 12-23 v2、12-21 v1 保留；`224` 个基线信号、`35` 个候选、`189` 个仅 V3）。`signals.json` 保持 paused，当前 rows 0、lastQualified 35。
-- 验证命令：`npm test` **116 文件 / 1109 项全过**；`npm run verify` 全链通过（lint、单测、17 项 real-company、signals:check、verify:data、static smoke）；`npm run test:e2e` **130 passed / 3 skipped**；`npm run research:v4:research:check`、`npm run research:check` 通过；`node ValueProbe-4dc1f9a-audit.js` exit 0（16 条重放一致）；`--check-claim` 为 research-preview。审计脚本保留旧的 `equivalentLevelBase` 对照公式，所以 `Default mismatch` 行仍会报旧式差异；现值验收以 `tests/unit/v4-independent-review.test.js` 的 12 项为准。
+- 验证命令：`npm test` **116 文件 / 1109 项全过**；`npm run verify` 全链通过（lint、单测、17 项 real-company、signals:check、verify:data、static smoke）；`npm run test:e2e` **130 passed / 3 skipped**；`npm run test:e2e:upload` **7 passed**；`npm run research:v4:research:check`、`npm run research:check` 通过；`node ValueProbe-4dc1f9a-audit.js` exit 0（16 条重放一致）；`--check-claim` 为 research-preview。审计脚本保留旧的 `equivalentLevelBase` 对照公式，所以 `Default mismatch` 行仍会报旧式差异；现值验收以 `tests/unit/v4-independent-review.test.js` 的 12 项为准。
 - 相应测试：`tests/unit/v4-independent-review.test.js`（单位/汇率等价、缺少换算拒绝、109 无超额回报恒等式、利率边界连续、反推、资格、现金代理、利率证据、字段语义、缺年趋势、旧现金否决重评）。
 
 ## 没做什么 / 不应声称什么
