@@ -799,3 +799,7 @@ EDGAR 有些公司的年度加权平均股数全部按百万或千股申报；�
 ### D91 · 2026-12-23 CASH_UNAVAILABLE 22条按已有units重取仍无FCF增益
 
 22条缺OCF/capex输入的CASH_UNAVAILABLE单blocker，用已有reporting/perShare units 调 fundamentalsFromFacts 后0家补出 free_cash_flow_per_share，需继续查 fact concepts/期间/股数。未改快照或阈值。
+
+### D92 · 2026-12-23 CASH_UNAVAILABLE 22家均有OCF事实，11家有capex
+
+22家缺FCF输入的公司全部有SEC companyfacts与FY OCF事实，11家也有FY capex事实（并非全缺）。需按annualConcept/sameFilingCapitalSpending规则判定同期间capex后算FCF；尚未回填。

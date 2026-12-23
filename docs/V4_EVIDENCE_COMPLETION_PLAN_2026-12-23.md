@@ -93,3 +93,8 @@ CASH_UNAVAILABLE 是第二大单一 blocker（46条）。逐条看最近3财年 
 ### 第十一轮：22 条 CASH_UNAVAILABLE 缺输入对 reporting units 修复无响应
 
 对这22条用其既有 reporting_currency/per_share_currency 调 `fundamentalsFromFacts` 重取 companyfacts：0 家补上最近三财年 `free_cash_flow_per_share`（原本为空）。所以这些缺的不是币种冲突，需继续查 OCF/capex 的 concept、期间和股数；不能从候选 FCF 直接覆盖。24 条非正 FCF 仍保留 scenario。
+
+
+### 第十二轮：CASH_UNAVAILABLE 22 家 SEC 原始 fact 存在
+
+22 家都有可访问的 SEC companyfacts；按 reporting_currency 与最近三财年匹配，**22 家都有 OCF 的 FY 事实，11 家同时有 capex 的 FY 事实**。因此缺 FCF 至少部分可补，不是来源不存在。下一步需要按原 `sameFilingCapitalSpending`/`annualConcept` 规则计算 capex，不能漏减法；只有 capex 也能同财年、同 filed 对应的才回填。本轮只做了 fact 存在性计数，没有写 snapshot。
