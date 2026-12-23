@@ -763,3 +763,7 @@ EDGAR 有些公司的年度加权平均股数全部按百万或千股申报；�
 ### D82 · 2026-12-23 SEC 缺失年 facts 探测
 
 49 家 SEC 来源候选均 200；在 77 个缺失年字段中 64 个在 SEC companyfacts 有对应年度的 StockholdersEquity 或 EPS 概念，13 个没有。保存了 `scripts/research/v4-sec-null-fact-probe-2026-12-23.json`。仅代表可核对来源，尚未写入任何 snapshot/annual 字段，也未改 policy hash或资格。
+
+### D83 · 2026-12-23 单票快照重拉对 BZ 失败
+
+`npm run snapshot -- NASDAQ:BZ --stage=tmp-snapshot-bz` exit1，报告 `EDGAR: no fundamentals for BZ`；同一时刻直接取 `eps_source` companyfacts 为 200 且有 Equity/EPS 事实。现用快照更新器不能直接补这组字段，需专用回填器；stage 已清理，未改 public 快照/政策哈希。

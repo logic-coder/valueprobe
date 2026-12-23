@@ -48,3 +48,8 @@
 ### 第三轮：49 家 SEC 来源的缺失年字段检查
 
 对 314 条 level-only 中 50 家 null 字段候选：49 家有 SEC companyfacts URL（1 家非 SEC），49 家 fetch 全部 HTTP 200。缺失年字段共 77 个，其中 **64 个对应年度在 SEC facts 中存在**相关概念（如 StockholdersEquity / EarningsPerShareDiluted），13 个未找到。逐公司明细见 `scripts/research/v4-sec-null-fact-probe-2026-12-23.json`。但“有 fact”不等于可写回：仍需按原快照的 tangible 定义（扣 goodwill/intangibles）、share count、period end 和 `cliffYears` 规则核对；不能直接拿原始 EPS 覆盖被 cliff 规则归属为 null 的 eps_without_nri。
+
+
+### 第四轮：现有 snapshot 单票重拉测试返回阻塞
+
+对 NASDAQ:BZ 运行 `npm run snapshot -- NASDAQ:BZ --stage=tmp-snapshot-bz`，在临时 stage 中返回 exit1 / `publish blocked: every fundamentals request failed`，report 为 `EDGAR: no fundamentals for BZ`（`available=true` 但 `fundamentals=false`；价格与 rates 可读）。同一天直接访问其 `eps_source` SEC companyfacts 是 200 且含 2020–2025 的 StockholdersEquity 与 2020–2021 的稀释 EPS。结论：不能依赖现有快照更新器自动补字段，下一步需专用 SEC 回填器先对上 xbrl 字段、单位、股数与 cliff 过滤，再写回。本次只用了临时 stage，public 快照未改。
