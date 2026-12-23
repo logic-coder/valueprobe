@@ -17,7 +17,7 @@ test('continuation stress uses published owner assumptions and the working quote
   const panel = page.getByTestId('continuation-stress')
   await expect(panel).toHaveCount(0) // ICBC uses residual income.
   await page.setViewportSize({ width: 390, height: 844 })
-  await page.goto('/#/stock/NASDAQ:AAPL/dcf')
+  await page.goto('/#/stock/NASDAQ:AMZN/dcf')
   const values = panel.locator('.stress__figures > span')
   const margins = panel.locator('strong')
   await expect(values).toHaveCount(2)

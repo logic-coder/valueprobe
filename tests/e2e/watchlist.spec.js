@@ -85,7 +85,8 @@ test('distinguishes an unverified quote date from the snapshot date', async ({ p
   await page.goto('/#/watchlist')
   await page.reload()
   await expect(page.locator('.wl__table tbody tr')).toBeVisible({ timeout: 20000 })
-  await expect(page.locator('.wl__asof')).toHaveText('快照报价 · 交易日未核实')
+  await expect(page.locator('.wl__asof').first()).toHaveText('快照报价 · 交易日未核实')
+  await expect(page.locator('.wl__asof').nth(1)).toHaveText('情景值')
 })
 
 test('preserves the published estimate when individual sources fail', async ({ page }) => {
@@ -93,7 +94,7 @@ test('preserves the published estimate when individual sources fail', async ({ p
   page.apiMock.fail = true
   await page.goto('/#/watchlist')
   await page.reload() // the init script only runs in a fresh document
-  await expect(page.locator('.wl__table tbody tr')).toContainText('148.09')
+  await expect(page.locator('.wl__table tbody tr')).toContainText('148.40')
   await expect(page.locator('.wl__failed')).toHaveCount(0)
 })
 

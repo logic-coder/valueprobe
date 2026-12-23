@@ -16,7 +16,7 @@ const fixture = () => {
   return root
 }
 const changePrice = (root) => {
-  const path = 'public/data/NASDAQ-ADBE.json'
+  const path = 'public/data/NYSE-ANF.json'
   const snapshot = readJson(root, path)
   snapshot.price = '$100.00'
   writeJson(root, path, snapshot)
@@ -39,12 +39,12 @@ describe('staged snapshot signal batch', () => {
       const prior = readJson(root, 'public/data/intrinsic/v4.json')
       changePrice(root)
       const batch = buildBatch(root, prior.generatedAt, oldSignals)
-      const oldRow = oldSignals.rows.find(row => row.symbol === 'NASDAQ:ADBE')
-      const row = batch.active.rows.find(item => item.symbol === 'NASDAQ:ADBE')
+      const oldRow = oldSignals.rows.find(row => row.symbol === 'NYSE:ANF')
+      const row = batch.active.rows.find(item => item.symbol === 'NYSE:ANF')
       expect(row.price).toBe(100)
       expect(row.price).not.toBe(oldRow.price)
-      expect(row.v3Margin).toBe(0.62)
-      expect(row.v4Margin).toBe(0.6321)
+      expect(row.v3Margin).toBeCloseTo(0.559, 4)
+      expect(row.v4Margin).toBeCloseTo(0.5633, 4)
       expect(row.anchoredMargin).toBe(row.v4Margin)
       expect(row.anchorValue).toBe(row.v4Value)
       expect(batch.active.generatedAt).toBe(prior.generatedAt)
@@ -89,7 +89,7 @@ describe('staged snapshot signal batch', () => {
       expect(batch.selected.summary.signals).toBe(0)
       expect(batch.selected.summary.retainedSignals).toBe(batch.active.rows.length)
       expect(batch.selected.lastQualified.sha256).toBe(signalArtifactSha256(batch.active))
-      expect(batch.selected.lastQualified.rows.find(row => row.symbol === 'NASDAQ:ADBE').price).toBe(100)
+      expect(batch.selected.lastQualified.rows.find(row => row.symbol === 'NYSE:ANF').price).toBe(100)
       expect(signalArtifactText(selectSignalArtifact(batch.active, paused))).toBe(batch.text)
 
       writeJson(root, 'public/data/intrinsic/v4.json', batch.v4)

@@ -1,5 +1,7 @@
-import { presentValue, residualIncomeValue, unroundedPresentValue } from './dcf.js'
+import { presentValue, residualIncomeValue, fundingConsistentOwnerEarnings, fundingConsistentOwnerBand } from './dcf.js'
 import { rateForCurrency } from './riskFree.js'
+import { officialGrowth, retentionCap } from './assumptions.js'
+import { standardizedAnnual } from './stockRecord.js'
 
 export const V4_POLICY = Object.freeze({
   version: 'v4-shadow-12',
@@ -22,8 +24,8 @@ export const V4_POLICY = Object.freeze({
   terminalGrowthByReportingCurrency: Object.freeze({ CNY: 3, USD: 4, HKD: 4 }),
   excessRoeMaxYears: 10,
   excessRoeMaxExtension: 5,
-  // New capital only funds growth when it earns the required return. Retention is
-  // sized by the incremental return once it drops below the cost of equity.
+  // The empirical incremental return sizes retention on new capital. It is chosen
+  // from financial evidence, not by whether it is above or below the discount rate.
 })
 
 const finite = (value) => {
@@ -160,12 +162,18 @@ function v4ReportingCurrency (stock) {
 // half-moves the recency-weighted base, and only when the fit and the disclosed
 // five-year growth point the same way, so one odd year cannot flip the trend.
 function trendAdjustedBase (annual, base, growth5) {
-  const rows = (Array.isArray(annual) ? annual : [])
-    .filter((row) => row?.date && positive(row.eps_without_nri) !== null)
+  const allRows = (Array.isArray(annual) ? annual : [])
+    .filter((row) => row?.date && finite(row.eps_without_nri) !== null)
     .sort((left, right) => String(left.date).localeCompare(String(right.date)))
-    .slice(-5)
-  if (rows.length < 4) return { base, trend: null }
-  const xs = rows.map((_, index) => index)
+  const rows = allRows.slice(-5)
+  // Do not fit a trend across a skipped or loss-making year: the x-axis would
+  // pretend the missing observation was a normal annual step.
+  if (rows.length < 4 || rows.some((row) => !(positive(row.eps_without_nri) !== null))) return { base, trend: null }
+  for (let i = 1; i < rows.length; i++) {
+    const earlier = fiscalClose(rows[i - 1].date); const later = fiscalClose(rows[i].date)
+    if (!earlier || !later || !consecutiveFiscalCloses(earlier, later)) return { base, trend: null }
+  }
+  const xs = rows.map((row) => Number(String(row.date).slice(0, 4)))
   const ys = rows.map((row) => Math.log(positive(row.eps_without_nri)))
   const meanX = xs.reduce((sum, value) => sum + value, 0) / rows.length
   const meanY = ys.reduce((sum, value) => sum + value, 0) / rows.length
@@ -175,7 +183,7 @@ function trendAdjustedBase (annual, base, growth5) {
   if (Math.abs(slope) < 0.01 || history === null || Math.sign(history) !== Math.sign(slope)) {
     return { base, trend: null }
   }
-  const fitted = round4(Math.exp(meanY + slope * (rows.length - 1 - meanX)))
+  const fitted = round4(Math.exp(meanY + slope * (xs.at(-1) - meanX)))
   const adjusted = positive(fitted) === null ? null : round4((base + fitted) / 2)
   if (!adjusted || adjusted === base) return { base, trend: null }
   return {
@@ -188,6 +196,7 @@ function trendAdjustedBase (annual, base, growth5) {
   }
 }
 
+
 // Consecutive latest fiscal years with earnings above the cost of equity and
 // positive book. Ten years is the default fade; reliable excess earns up to five
 // more years before the premium dies.
@@ -197,6 +206,9 @@ function excessRoeYears (annual, r) {
     .sort((left, right) => String(left.date).localeCompare(String(right.date)))
   let count = 0
   for (let index = rows.length - 1; index >= 0 && count < V4_POLICY.excessRoeMaxYears; index--) {
+    const current = fiscalClose(rows[index].date)
+    const newer = index < rows.length - 1 ? fiscalClose(rows[index + 1].date) : null
+    if (count > 0 && (!current || !newer || !consecutiveFiscalCloses(current, newer))) break
     const eps = positive(rows[index].eps_without_nri)
     const book = positive(rows[index].book_value_per_share)
     if (eps === null || book === null || eps / book * 100 <= r) break
@@ -205,6 +217,7 @@ function excessRoeYears (annual, r) {
   return count
 }
 
+
 /** The payout the growth path can sustain without outside equity. */
 export function payoutForGrowth (growthPct, fundingRoePct) {
   if (!(fundingRoePct > 0) || !Number.isFinite(Number(growthPct))) return null
@@ -212,59 +225,12 @@ export function payoutForGrowth (growthPct, fundingRoePct) {
 }
 
 /**
- * Value an owner-earnings path when the next dollar of retained profit earns the
- * same funding ROE. Growth fades from its starting rate to the terminal rate;
- * the payout follows each year's growth (`1 - g_t / ROE`) rather than being
- * frozen at the initial high-growth payout. E0 * payout_t is what a shareholder
- * can receive after financing that year's growth, so the explicit dividends and
- * the continuing value share one accounting identity.
+ * Public compatibility name for the owner-earnings path. The next-year timing
+ * and the payout identity live in dcf.js so the calculator, sensitivity table
+ * and reverse solver cannot drift from the published value.
  */
-export function fundingConsistentOwnerValue ({ base, fundingRoe, growth, terminalGrowthRate, discountRate, years, yearsOfTerminalGrowth }) {
-  const b = positive(base); const roe = positive(fundingRoe); const g0 = finite(growth); const r = positive(discountRate)
-  const n = Math.max(0, Math.round(Number(years) || 0)); const m = Math.max(0, Math.round(Number(yearsOfTerminalGrowth) || 0))
-  if (b === null || roe === null || g0 === null || g0 < 0 || r === null || !finite(terminalGrowthRate)) return null
-  const terminal = Math.min(Number(terminalGrowthRate), r - 2)
-  if (terminal <= -100) return null
-  const rate = r / 100, terminalRate = terminal / 100
-  let earnings = b, growthValue = 0, terminalValue = 0
-  for (let t = 1; t <= n; t++) {
-    const weight = n <= 1 ? 0 : (t - 1) / (n - 1)
-    const g = g0 + (terminal - g0) * weight
-    earnings *= 1 + g / 100
-    growthValue += earnings * payoutForGrowth(g, roe) / Math.pow(1 + rate, t)
-  }
-  for (let k = 1; k <= m; k++) {
-    earnings *= 1 + terminalRate
-    terminalValue += earnings * payoutForGrowth(terminal, roe) / Math.pow(1 + rate, n + k)
-  }
-  const continuing = earnings * payoutForGrowth(terminal, roe) * (1 + terminalRate) / (rate - terminalRate) / Math.pow(1 + rate, n + m)
-  if (!Number.isFinite(continuing)) return null
-  terminalValue += continuing
-  const value = growthValue + terminalValue
-  if (!(value > 0)) return null
-  return {
-    fairValue: round2(value), rawFairValue: value,
-    growthValue: round2(growthValue), terminalValue: round2(terminalValue),
-    terminalShare: round4(terminalValue / value),
-    payoutStart: payoutForGrowth(g0, roe), payoutTerminal: payoutForGrowth(terminal, roe),
-    effectiveTerminalGrowth: terminal,
-  }
-}
-
-// The page's editable calculator still discounts one level flow. Store the flow
-// that reproduces the faded payout value with that same calculator, without
-// exposing a permanently frozen payout. Search the four-decimal neighbourhood
-// so the displayed value and the editable default agree to the cent.
-function equivalentLevelBase (primary, discountRate, growth, terminalGrowthRate, years, yearsOfTerminalGrowth) {
-  const factor = unroundedPresentValue(0, years, discountRate, growth, 1, terminalGrowthRate, yearsOfTerminalGrowth, false).fairValue
-  if (!(factor > 0)) return null
-  const target = primary.fairValue
-  let candidate = round4(primary.rawFairValue / factor)
-  for (const step of [0, -1, 1, -2, 2, -3, 3, -4, 4]) {
-    const trial = round4(candidate + step / 10000)
-    if (presentValue(0, years, discountRate, growth, trial, terminalGrowthRate, yearsOfTerminalGrowth, false).fairValue === target) return trial
-  }
-  return candidate
+export function fundingConsistentOwnerValue (input) {
+  return fundingConsistentOwnerEarnings(input)
 }
 
 // Earnings added per share over the capital added per share across the last up
@@ -273,10 +239,17 @@ function equivalentLevelBase (primary, discountRate, growth, terminalGrowthRate,
 // Book must actually grow, and a non-positive or absurd increment is ignored.
 function incrementalReturnOnEquity (annual) {
   const rows = (Array.isArray(annual) ? annual : [])
-    .filter((row) => row?.date && positive(row.book_value_per_share) !== null && finite(row.eps_without_nri) !== null)
+    .filter((row) => row?.date)
     .sort((left, right) => String(left.date).localeCompare(String(right.date)))
     .slice(-6)
   if (rows.length < 4) return null
+  // Keep missing/loss years in the window. Dropping them makes a trend across
+  // the gap look consecutive; require the complete comparable sequence instead.
+  for (let i = 1; i < rows.length; i++) {
+    const earlier = fiscalClose(rows[i - 1].date); const later = fiscalClose(rows[i].date)
+    if (!earlier || !later || !consecutiveFiscalCloses(earlier, later)) return null
+  }
+  if (rows.some((row) => positive(row.book_value_per_share) === null || finite(row.eps_without_nri) === null)) return null
   const first = rows[0]
   const last = rows.at(-1)
   const addedBook = last.book_value_per_share - first.book_value_per_share
@@ -286,22 +259,52 @@ function incrementalReturnOnEquity (annual) {
   return value >= 2 && value <= 100 ? value : null
 }
 
-// Exact local yield plus the equity premium; the v3 ceil turned a 4.99% yield
-// into 11% and a 5.01% one into 12% for no economic reason.
-function v4DiscountRate (stock, inputs, rates) {
+
+// One resolution of the required return. Yield observation, equity premium, floor
+// and cap are recorded together so the published rate row cannot say USD while
+// the arithmetic used CNY. A missing local yield falls back to 10%; it does not
+// borrow the previous quote-currency proxy by accident.
+function v4RateEvidence (stock, inputs, rates) {
   const report = v4ReportingCurrency(stock)
-  const caller = inputs.rate?.source === 'caller' ? positive(inputs.rate.value) : null
-  const resolved = caller ?? (report.currency && rates ? positive(rateForCurrency(rates, report.currency).value) : null)
-    ?? (inputs.rate?.source === 'fallback' ? null : positive(inputs.rate?.value))
-  return round4(Math.min(V4_POLICY.discountMax, Math.max(V4_POLICY.discountFloor, (resolved ?? 0) + V4_POLICY.equityPremium)))
+  let row = null
+  if (inputs.rate?.source === 'caller' && finite(inputs.rate.value) !== null) {
+    row = { value: finite(inputs.rate.value), asOf: inputs.rate.asOf ?? null, source: 'caller', proxy: null }
+  } else if (report.currency && rates) {
+    const got = rateForCurrency(rates, report.currency)
+    if (got && got.value != null && finite(got.value) !== null) row = { value: Number(got.value), asOf: got.asOf ?? null, source: got.source || 'snapshot', proxy: got.proxy ?? null, currency: got.currency }
+  } else if (inputs.rate?.currency === report.currency && inputs.rate?.source !== 'fallback' && finite(inputs.rate?.value) !== null) {
+    row = { value: finite(inputs.rate.value), asOf: inputs.rate.asOf ?? null, source: inputs.rate.source || 'snapshot', proxy: inputs.rate.proxy ?? null }
+  }
+  const yieldPct = row ? round4(row.value) : null
+  const beforeLimits = yieldPct === null ? V4_POLICY.discountFloor : yieldPct + V4_POLICY.equityPremium
+  const capped = Math.min(V4_POLICY.discountMax, beforeLimits)
+  const discountRate = round4(Math.max(V4_POLICY.discountFloor, capped))
+  return {
+    currency: report.currency ?? null,
+    yieldPct,
+    yieldAsOf: row?.asOf ?? null,
+    yieldSource: row?.source ?? 'fallback',
+    proxyCurrency: row?.proxy ?? null,
+    equityPremium: V4_POLICY.equityPremium,
+    requiredReturnPct: round4(beforeLimits),
+    discountRate,
+    floorPct: V4_POLICY.discountFloor,
+    capPct: V4_POLICY.discountMax,
+    floorApplied: beforeLimits < V4_POLICY.discountFloor,
+    capApplied: beforeLimits > V4_POLICY.discountMax,
+    fallbackApplied: yieldPct === null,
+    fallbackReason: yieldPct === null ? (report.currency ? 'local-yield-missing' : 'reporting-currency-missing') : null,
+  }
 }
 
 export function evaluateV4 (stock, annual = [], { v3, roe: roeOverride = null, rates = null } = {}) {
   if (!v3) throw new Error('v4 shadow valuation requires the v3 result')
+  annual = standardizedAnnual(stock, annual)
   const payout = payoutCoverage(annual)
   const route = routeEvidence(stock, annual)
   const inputs = v3.inputs || {}
-  if (v3.status !== 'ok') {
+  const onlyInheritedCashVeto = v3.status !== 'ok' && Array.isArray(v3.reasons) && v3.reasons.length === 1 && v3.reasons[0] === 'CASH_UNRECONCILED'
+  if (v3.status !== 'ok' && !onlyInheritedCashVeto) {
     return {
       status: 'refused', value: null, band: { low: null, mid: null, high: null },
       model: null, comparability: 'refused', pointEstimateAllowed: false, terminalShare: null, cash: null,
@@ -309,8 +312,9 @@ export function evaluateV4 (stock, annual = [], { v3, roe: roeOverride = null, r
     }
   }
   const report = v4ReportingCurrency(stock)
-  const r = v4DiscountRate(stock, inputs, rates)
-  const g = finite(inputs.growth)
+  const rateEvidence = v4RateEvidence(stock, inputs, rates)
+  const r = rateEvidence.discountRate
+  let g = finite(inputs.growth)
   const selectedBase = positive(inputs.eps ?? inputs.base)
   const cashMedian = positive(inputs.cashMedian)
   const officialBase = positive(stock?.earnings_base) ?? (inputs.baseKind === 'midpoint' && cashMedian
@@ -319,85 +323,83 @@ export function evaluateV4 (stock, annual = [], { v3, roe: roeOverride = null, r
   const trend = officialBase ? trendAdjustedBase(annual, officialBase, inputs.growth5) : { base: null, trend: null }
   const base = trend.base
   const book = positive(inputs.tangibleBook)
-  // Terminal growth is a long-run currency assumption; a temporary growth
-  // regime must not turn it into permanent nominal stagnation. The fade itself
-  // carries the near-term uncertainty.
+  const financial = route.financial
+  const sustainableGrowth = financial ? null : retentionCap({ base, tangibleBook: book, payoutRatio: inputs.payoutRatio })
+  // Recompute the growth envelope from v4's own earnings base. The v3 copy
+  // may have been capped with its cash-blended base; cash must not change the
+  // owner-earnings value indirectly after it becomes a cross-check only.
+  const growthEvidence = !financial && (inputs.growth10 != null || inputs.growth5 != null)
+    ? officialGrowth({ growth10: inputs.growth10, growth5: inputs.growth5, hasPositiveBase: base > 0 && positive(inputs.epsLatest) !== null, sustainableGrowth, financial: false })
+    : null
+  if (growthEvidence && growthEvidence.adopted !== null) g = growthEvidence.adopted
   const terminal = V4_POLICY.terminalGrowthByReportingCurrency[report.currency] ?? finite(inputs.terminalGrowthRate)
   const years = finite(inputs.years)
   if (!r || g === null || !base || terminal === null || !years) {
     return {
       status: 'refused', value: null, band: { low: null, mid: null, high: null },
       model: null, comparability: 'refused', pointEstimateAllowed: false,
-      reasons: ['V4_INPUT_MISSING'], payout: { ...payout, ratio: null, source: 'unavailable' }, route, crossModelGapPct: null, terminalShare: null, cash: null,
+      reasons: ['V4_INPUT_MISSING'], payout: { ...payout, ratio: null, source: 'unavailable' }, route, crossModelGapPct: null, terminalShare: null, cash: null, rateEvidence,
     }
   }
-  const roe = positive(roeOverride) ?? (book ? round4(base / book * 100) : null)
-  const financial = route.financial
-  // Retention is sized by what new capital earns, not by the stocked return on
-  // old capital. The increment only governs once it is below the cost of equity;
-  // above cost the level ROE keeps the estimate, because buybacks distort book.
+  const levelRoe = book ? round4(base / book * 100) : null
+  // The return a new dollar can earn is a financial fact. The cost of equity
+  // does not choose the operating path; r discounts the path that the
+  // incremental-return evidence selected instead of switching it at a threshold.
   const marginalRoe = financial ? null : incrementalReturnOnEquity(annual)
-  const qualityCut = marginalRoe !== null && marginalRoe < r
-  const fundingRoe = qualityCut ? marginalRoe : roe
-  // Only financials fade ROE, and only consecutive earnings above the cost of
-  // equity buy extra time; a bank below its cost of equity keeps the ten-year default.
+  const providedRoe = positive(roeOverride)
+  const fundingRoe = providedRoe ?? (financial ? levelRoe : (marginalRoe ?? levelRoe))
+  const fundingRoeSource = providedRoe ? 'provided-roe' : financial ? 'book-equity' : marginalRoe !== null ? 'incremental-return' : levelRoe !== null ? 'level-roe-fallback' : null
+  const qualityCut = marginalRoe !== null && levelRoe !== null && marginalRoe < levelRoe
   const excessYears = financial && r ? excessRoeYears(annual, r) : 0
   const fadeYears = financial ? years + Math.min(V4_POLICY.excessRoeMaxExtension, excessYears) : years
   const cashBase = financial ? null : normalizedCash(annual)
-  // When no payout is reported, derive a payout for every growth year from
-  // g_t = ROE x (1 - payout_t). This is the same identity in the explicit fade
-  // and the terminal value; a single initial payout cannot serve both a 15%
-  // growth phase and a 4% perpetuity.
+  const cashModelBase = cashBase
   const reportedPayout = finite(inputs.payoutRatio)
   const payoutRatio = reportedPayout === null ? null : Math.min(1, Math.max(0, reportedPayout))
-  const canFadePayout = !financial && payoutRatio === null && fundingRoe > 0 && g <= fundingRoe && terminal <= fundingRoe
-  const payoutAt = (growthPct) => payoutForGrowth(growthPct, fundingRoe)
+  const canFadePayout = !financial && payoutRatio === null && fundingRoe > 0
   let payoutSource = financial ? 'not-applicable' : null
   let payoutRate = financial ? 1 : payoutRatio
   let payoutTerminalRate = payoutRate
-  if (!financial && payoutRate === null && canFadePayout) {
-    payoutRate = payoutAt(g)
-    payoutTerminalRate = payoutAt(terminal)
-    payoutSource = g === 0 && terminal === 0 ? 'assumed-full' : 'derived'
-  } else if (!financial && payoutRate === null && fundingRoe > 0) {
-    // A starting or terminal rate above the funding ROE cannot be financed by
-    // retained profit alone. Keep the explicitly conservative 10% floor here
-    // and flag the gap; the ordinary fade path above is identity-consistent.
-    payoutRate = Math.min(1, Math.max(0.1, 1 - g / fundingRoe))
+  let primary = null
+  if (canFadePayout) {
+    primary = fundingConsistentOwnerEarnings({ base, fundingRoe, growth: g, terminalGrowthRate: terminal, discountRate: r, years, yearsOfTerminalGrowth: inputs.yearsOfTerminalGrowth })
+    payoutRate = primary?.payoutStart ?? null
+    payoutTerminalRate = primary?.payoutTerminal ?? null
+    payoutSource = 'funding-consistent'
+  } else if (financial) {
+    payoutSource = 'not-applicable'
+  } else if (payoutRate === null && fundingRoe > 0) {
+    payoutRate = g === 0 ? 1 : 0
     payoutTerminalRate = payoutRate
-    payoutSource = 'derived'
-  } else if (!financial && payoutRate === null) {
+    payoutSource = g === 0 ? 'assumed-full' : 'unfunded-growth'
+  } else if (payoutRate === null) {
+    // A cash conversion rate turns median cash into distributable dollars.
+    // That is a cash proxy, not an independent cash cross-check.
     payoutRate = g === 0 ? 1 : cashBase !== null ? Math.min(1, Math.max(0.1, cashBase / base)) : 1
     payoutTerminalRate = payoutRate
     payoutSource = g === 0 ? 'assumed-full' : cashBase !== null ? 'cash-conversion' : 'assumed-full'
-  } else if (financial) payoutSource = 'not-applicable'
-  else payoutSource = 'reported'
+  } else if (payoutRate !== null) payoutSource = 'reported'
   const reinvestedBase = financial ? base : round4(base * payoutRate)
-  const cashModelBase = cashBase
   const cashLeads = cashBase !== null && cashBase > base * (1 + V4_POLICY.cashLeadThresholdPct / 100)
   const model = financial ? 'residual-income' : canFadePayout ? 'owner-earnings' : 'earnings-proxy'
   const earningsAt = (discount, growth) => {
     if (financial) return positive(discount) ? residualIncomeValue(book, base, discount, growth, terminal, years, fadeYears)?.fairValue ?? null : null
-    if (canFadePayout) return fundingConsistentOwnerValue({ base, fundingRoe, growth, terminalGrowthRate: terminal, discountRate: discount, years, yearsOfTerminalGrowth: inputs.yearsOfTerminalGrowth })?.fairValue ?? null
+    if (canFadePayout) return fundingConsistentOwnerEarnings({ base, fundingRoe, growth, terminalGrowthRate: terminal, discountRate: discount, years, yearsOfTerminalGrowth: inputs.yearsOfTerminalGrowth })?.fairValue ?? null
     return presentValue(0, years, discount, growth, reinvestedBase, terminal, inputs.yearsOfTerminalGrowth, false).fairValue
   }
   const cashAt = (discount, growth) => positive(discount) && cashBase !== null
     ? presentValue(0, years, discount, growth, cashBase, terminal, inputs.yearsOfTerminalGrowth, false).fairValue
-    : null
-  const primary = canFadePayout
-    ? fundingConsistentOwnerValue({ base, fundingRoe, growth: g, terminalGrowthRate: terminal, discountRate: r, years, yearsOfTerminalGrowth: inputs.yearsOfTerminalGrowth })
     : null
   const mid = financial ? earningsAt(r, g) : primary?.fairValue ?? earningsAt(r, g)
   if (!positive(mid)) {
     return {
       status: 'refused', value: null, band: { low: null, mid: null, high: null },
       model, comparability: 'refused', pointEstimateAllowed: false,
-      reasons: ['V4_NO_POSITIVE_VALUE'], payout: { ...payout, ratio: round4(payoutRate), source: payoutSource, terminalRatio: round4(payoutTerminalRate) }, route, crossModelGapPct: null, roe, terminalShare: null, cash: null,
+      reasons: ['V4_NO_POSITIVE_VALUE'], payout: { ...payout, ratio: round4(payoutRate), source: payoutSource, terminalRatio: round4(payoutTerminalRate) }, route, crossModelGapPct: null, roe: levelRoe, terminalShare: null, cash: null, rateEvidence,
     }
   }
-  // The after-capex cash path is a cross-check, not a second term to average
-  // into the published number. A disagreement becomes a scenario flag; it
-  // cannot be hidden by an arbitrary fixed blend weight.
+  // Cash is a cross-check only. It never enters the main value or main band,
+  // and a cash-conversion payout is labelled as using the same observation.
   let terminalShare = null
   let cash = null
   if (!financial) {
@@ -407,14 +409,15 @@ export function evaluateV4 (stock, annual = [], { v3, roe: roeOverride = null, r
       if (parts.growthValue + parts.terminalValue > 0) terminalShare = round4(parts.terminalValue / (parts.growthValue + parts.terminalValue))
     }
     const cashMid = cashAt(r, g)
-    if (positive(cashMid)) cash = { value: round2(cashMid), base: cashBase, gapPct: round4((cashMid / mid - 1) * 100), basis: stock?.cashflow_basis ?? null }
+    if (positive(cashMid)) cash = { value: round2(cashMid), base: cashBase, gapPct: round4((cashMid / mid - 1) * 100), basis: stock?.cashflow_basis ?? null, independence: payoutSource === 'cash-conversion' ? 'same-observation' : 'independent' }
   }
-  const band = bandOf(earningsAt, r, g, terminal, fundingRoe ?? roe,
-    cashBase && !financial ? cashAt : null)
-  if (v3.band) {
-    if (positive(v3.band.low) !== null) band.low = Math.min(band.low ?? Infinity, v3.band.low)
-    if (positive(v3.band.high) !== null) band.high = Math.max(band.high ?? -Infinity, v3.band.high)
-  }
+  // Main band: the same owner model's four discount/growth scenes. Cash and
+  // the frozen v3 envelope are separate diagnostics, not part of the main range.
+  const band = financial ? bandOf(earningsAt, r, g, terminal, fundingRoe ?? levelRoe)
+    : canFadePayout ? fundingConsistentOwnerBand({ base, fundingRoe, growth: g, terminalGrowthRate: terminal, discountRate: r, years, yearsOfTerminalGrowth: inputs.yearsOfTerminalGrowth })
+      : bandOf(earningsAt, r, g, terminal, fundingRoe ?? levelRoe)
+  const extendedValues = [band.low, band.high, positive(cashAt(r, g)), positive(v3.band?.low), positive(v3.band?.high)].filter((x) => x !== null)
+  const extendedBand = extendedValues.length ? { low: Math.min(...extendedValues), high: Math.max(...extendedValues) } : null
   const alternative = financial || cashBase === null ? null : cashAt(r, g)
   const crossModelGapPct = alternative ? gapPct(mid, alternative) : null
   const tiny = v3.price > 0 && mid / v3.price < V4_POLICY.tinyPricedBaseRatio
@@ -427,25 +430,37 @@ export function evaluateV4 (stock, annual = [], { v3, roe: roeOverride = null, r
   if (trend.trend) reasons.push('V4_BASE_TREND_ADJUSTED')
   if (excessYears) reasons.push('V4_EXCESS_ROE_EXTENDED')
   if (qualityCut) reasons.push('V4_REINVESTMENT_QUALITY')
+  if (canFadePayout && marginalRoe === null && providedRoe === null) reasons.push('V4_FUNDING_ROE_LEVEL_ONLY')
+  if (!financial && fundingRoe > 0 && Math.max(g, terminal) > fundingRoe) reasons.push('V4_GROWTH_EXCEEDS_FUNDING_ROE')
+  if (!financial && !canFadePayout) reasons.push('V4_PROXY_PATH')
+  if (payoutSource === 'cash-conversion') reasons.push('V4_CASH_PROXY_UNINDEPENDENT')
   const cashShortfall = cashBase !== null && alternative !== null && alternative < mid * 0.75
-  // Trend and excess-ROE reasons are estimated adjustments with their own
-  // evidence, not missing or conflicting inputs, so they keep a point estimate.
-  const uncertain = reasons.some((reason) => reason !== 'V4_BASE_TREND_ADJUSTED' && reason !== 'V4_EXCESS_ROE_EXTENDED' && reason !== 'V4_REINVESTMENT_QUALITY')
-  const comparability = tiny ? 'non-comparable' : uncertain || cashShortfall ? 'scenario' : 'comparable'
+  if (cashShortfall) reasons.push('V4_CASH_SHORTFALL')
+  const pointReasons = new Set(['V4_BASE_TREND_ADJUSTED', 'V4_EXCESS_ROE_EXTENDED', 'V4_REINVESTMENT_QUALITY'])
+  const uncertain = reasons.some((reason) => !pointReasons.has(reason))
+  const comparability = tiny ? 'non-comparable' : uncertain ? 'scenario' : 'comparable'
+  const fundingRoeScenarios = []
+  if (canFadePayout) {
+    const seen = new Set()
+    for (const [label, value] of [['incremental', marginalRoe], ['book-level', levelRoe], ['cost-of-equity', r]]) {
+      if (!(value > 0) || seen.has(round4(value))) continue
+      seen.add(round4(value))
+      const scenario = fundingConsistentOwnerEarnings({ base, fundingRoe: value, growth: g, terminalGrowthRate: terminal, discountRate: r, years, yearsOfTerminalGrowth: inputs.yearsOfTerminalGrowth })
+      fundingRoeScenarios.push({ label, fundingRoe: round4(value), value: scenario?.fairValue ?? null })
+    }
+  }
+  const firstYearEarnings = canFadePayout ? round4(base * (1 + g / 100)) : null
+  const firstYearDistributable = canFadePayout && primary ? round4(firstYearEarnings * payoutRate) : null
+  const firstYearReinvestment = canFadePayout && primary ? round4(firstYearEarnings - firstYearDistributable) : null
+  const valuationPath = financial ? 'residual-income' : canFadePayout ? 'owner-funding-consistent' : payoutSource === 'cash-conversion' ? 'cash-conversion-proxy' : payoutSource === 'reported' ? 'reported-payout-proxy' : payoutSource === 'unfunded-growth' ? 'unfunded-growth-proxy' : 'assumed-payout-proxy'
   return {
     status: 'ok', value: round2(mid), band, terminalShare, cash, model, comparability,
     pointEstimateAllowed: comparability === 'comparable', reasons,
     payout: { ...payout, ratio: financial ? null : round4(payoutRate), source: payoutSource, terminalRatio: financial ? null : round4(payoutTerminalRate) }, route,
-    crossModelGapPct, diagnosticValue: round2(alternative), roe, cashBase,
-    growth: { start: g, low: Math.max(0, g - V4_POLICY.growthSpread), high: Math.min(g + V4_POLICY.growthSpread, 15, fundingRoe ?? roe ?? 15) },
-    // Diagnostics only: they never move the published value. `v3Base` is the base
-    // v3 adopted (it can be a cash/earnings midpoint); `earningsBase` is the
-    // official selected earnings side this model starts from; `cashBase` is the
-    // three-year cash median; `cashImpact` is the signed cash effect on the base.
+    crossModelGapPct, diagnosticValue: round2(alternative), roe: levelRoe, cashBase, extendedBand, rateEvidence,
+    growth: { start: g, low: Math.max(0, g - V4_POLICY.growthSpread), high: Math.min(g + V4_POLICY.growthSpread, 15, fundingRoe ?? levelRoe ?? 15) },
     inputs: {
-      base: financial ? base : canFadePayout
-        ? equivalentLevelBase(primary, r, g, terminal, years, inputs.yearsOfTerminalGrowth)
-        : reinvestedBase,
+      base,
       earningsBase: base,
       officialEarningsBase: officialBase,
       baseTrend: trend.trend,
@@ -453,7 +468,16 @@ export function evaluateV4 (stock, annual = [], { v3, roe: roeOverride = null, r
       residualFadeYears: financial ? fadeYears : null,
       marginalRoe,
       fundingRoe,
+      fundingRoeSource,
+      fundingRoeScenarios,
+      levelRoe,
+      qualityCut,
+      sustainableGrowth,
+      growthEvidence,
       reinvestedBase,
+      firstYearEarnings,
+      firstYearDistributable,
+      firstYearReinvestment,
       cashBase,
       cashModelBase,
       payoutRatio: financial ? null : round4(payoutRate),
@@ -465,7 +489,10 @@ export function evaluateV4 (stock, annual = [], { v3, roe: roeOverride = null, r
       cashImpact: financial || cashBase === null ? 0 : round4(alternative - mid),
       cashRelation: financial ? 'not-applicable' : cashBase === null ? 'missing'
         : cashBase > base ? 'above-earnings' : cashBase < base ? 'below-earnings' : 'equal-to-earnings',
-      baseSource: financial ? 'residual-income' : canFadePayout ? 'funding-consistent-owner-earnings' : 'reinvested-earnings',
+      baseSource: financial ? 'residual-income' : canFadePayout ? 'funding-consistent-owner-earnings' : payoutSource === 'cash-conversion' ? 'cash-conversion-proxy' : payoutSource === 'reported' ? 'reported-payout-proxy' : 'assumed-payout-proxy',
+      valuationPath,
+      cashEvidence: financial ? 'not-applicable' : payoutSource === 'cash-conversion' ? 'same-observation-cash-proxy' : cashBase === null ? 'missing' : 'independent-cross-check',
+      externalFunding: Boolean(primary?.externalFunding || (!financial && fundingRoe > 0 && Math.max(g, terminal) > fundingRoe)),
       book,
       reportingCurrency: report.currency,
       reportingCurrencySource: report.source,
@@ -476,6 +503,8 @@ export function evaluateV4 (stock, annual = [], { v3, roe: roeOverride = null, r
     },
   }
 }
+
+
 
 export function v4Summary (rows) {
   const valued = rows.filter((row) => row.status === 'ok')

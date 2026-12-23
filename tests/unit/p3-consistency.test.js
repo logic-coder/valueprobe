@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { evaluateV4 } from '../../src/lib/valuationV4.js'
-import { presentValue } from '../../src/lib/dcf.js'
+import { presentValue, fundingConsistentOwnerEarnings } from '../../src/lib/dcf.js'
 import { dynamicOwnerValue, impliedGrowthDynamic } from '../../scripts/research/candidates/dynamicOwner.mjs'
 import { earningsPathValue, cashPathValue, gapPct } from '../../scripts/research/candidates/earningsCashPaths.mjs'
 import { assessIncrementalReturn, EVIDENCE_TIER } from '../../scripts/research/candidates/incrementalReturn.mjs'
@@ -29,7 +29,9 @@ describe('P3: 16.2 Calculation consistency', () => {
     const base = result.inputs.base
     const terminal = v3.inputs.terminalGrowthRate
     const years = v3.inputs.years
-    const expected = presentValue(0, years, r, g, base, terminal, v3.inputs.yearsOfTerminalGrowth, false).fairValue
+    const expected = result.inputs.valuationPath === 'owner-funding-consistent'
+      ? fundingConsistentOwnerEarnings({ base, fundingRoe: result.inputs.fundingRoe, growth: g, terminalGrowthRate: terminal, discountRate: r, years, yearsOfTerminalGrowth: v3.inputs.yearsOfTerminalGrowth }).fairValue
+      : presentValue(0, years, r, g, base, terminal, v3.inputs.yearsOfTerminalGrowth, false).fairValue
     expect(result.value).toBeCloseTo(expected, 2)
   })
 

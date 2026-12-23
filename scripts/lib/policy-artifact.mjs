@@ -58,6 +58,7 @@ const ALGORITHM_MODULES = [
   'src/lib/stockRecord.js',
   'src/lib/riskFree.js',
   'src/lib/policy.js',
+  'src/lib/comparisonEligibility.js',
 ]
 
 function algorithmModuleHash (root) {
@@ -119,6 +120,8 @@ const entryOf = (symbol, stock, value) => {
     priceDate: value.priceDate,
     ...(value.comparisonStatus ? { comparisonStatus: value.comparisonStatus } : {}),
     marginOfSafety: value.marginOfSafety,
+    ...(value.scenarioMarginOfSafety !== undefined ? { scenarioMarginOfSafety: value.scenarioMarginOfSafety } : {}),
+    ...(value.extendedBand !== undefined ? { extendedBand: value.extendedBand } : {}),
     reasons: value.reasons,
     warnings: value.warnings,
     inputs,

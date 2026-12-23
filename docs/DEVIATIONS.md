@@ -717,3 +717,21 @@ EDGAR 有些公司的年度加权平均股数全部按百万或千股申报；�
 结果：小米 3.51→16.81、阿里 25.76→66.18、AMZN 56.14→95.46；三者均因现金交叉核对不足变 scenario。全量 898 valued / 221 refused 不变；comparable 644→470、scenario 205→376、non-comparable 49→52，pointEstimateAllowed 644→470。免责声明：更自洽不等于更接近真实；没有新增独立校准证据。重新计分的十年检验为 `status=blocked`（配对 19<20、可判定信号 5<7、经济优势 −2.22pp、遗漏机会回归 33.33pp、比较覆盖 −13），独立发布样本仍 `passed=false`（未解决 41.67%、经济优势 −2.68pp、拒答 34.02%、比较覆盖 −65），当前主张仍为 `research-preview` 且 `--check-claim` 通过。信号保持 paused；lastQualified 85→54，另登记 2026-12-23 的前瞻账本/协议。
 
 - 位置：`src/lib/valuationV4.js`、`src/lib/dcf.js`、`src/lib/policy.js`、`src/lib/reasons.js`、`src/lib/policy-constants.js`、`src/i18n/legal-messages.js`、`src/pages/MethodPage.vue`、数据/研究工件、`tests/unit/{valuation-v4,policy,real-companies,copy-policy,signal-policy,production-signal-consistency,signal-batch,release-claim,v4-refused-root-cause,v44-spy2011-one-shot,v44-forward-shadow}.test.js`；说明：[V4_MODEL_REPAIR_2026-12-23.md](V4_MODEL_REPAIR_2026-12-23.md)。
+
+### D77 · 2026-12-23 独立评审修复：单位、回报率/折现率、时点、共享定价和证据资格
+
+独立评审用合成反例指出 D76 仍有五个会翻转判断的缺陷：单位仅换股票侧，4% 与 4.01% 的利率会换 fundingRoe，派息用当年增长，试算和反推仍用等效基数/旧 DCF，现金代理与现金核对共用同一观测且 scenario 仍有数字边际。本轮先复现，再按批次修：
+
+- `standardizeStock` 一次产出 stock、换算后的 annual 与 units；`inputs.unitBasis` 留下汇率/币种/ADR 拆分元数据，缺换算依据仍拒绝。MSFT 0.5/2/10 倍等价每股单位、汇率与估值不变。
+- `fundingRoe` 从连续年份的增量回报证据取 `marginalRoe`，缺证据回退 level 并标 `V4_FUNDING_ROE_LEVEL_ONLY`（scenario）；`fundingRoeScenarios` 列三个回报率情景。r 只折现，不再切换经营路径；TOL 旧 4.9599→4.9699 的 162.12→27.63 跳变及 comparable 翻转消失。
+- `fundingConsistentOwnerEarnings` 改年末投资、次年生效：`I_t=(E_{t+1}-E_t)/R`、`D_t=E_t-I_t`（payout 可使用下一年的增长，允许负分配=外部股权；增长>R 标 `V4_GROWTH_EXCEEDS_FUNDING_ROE`）。R=r、g1=9%、E0=10 的终值1/4/8% 都得109，旧函数为102.11/104.52/108.06；零终值可算。
+- 发布、试算、敏感性用同一个逐期内核；`inputs.eps` 是实际E0，不再是 `equivalentLevelBase`；新增 `fundingConsistentOwnerBand`、`impliedOwnerGrowth`，反推只在[0,R]扫描并报告 outside/multiple/flat/unconverged。
+- 主 `band` 只含本模型四档；cash 与 v3 在 `extendedBand`；`CASH SHORTFALL` <75% 标 `V4_CASH_SHORTFALL`。`quoteComparisonAvailability` 把资格与边际拆开，只有最终可比较才有数值 margin，其余null，差额 `scenarioMarginOfSafety`；现金转换代理标同观测 scenario。
+- `v4RateEvidence` 一次返回 yield/premium/floor/cap/fallback 与币种；CNY 报告不再带 USD proxy 4.98，缺 CNY 变 RATE_FALLBACK=10 而非拿USD得10.98；0/负收益仍为观测并标 `DISCOUNT_FLOOR_APPLIED`。
+- 趋势/超额ROE/增量回报检查跨缺年、亏损年和重复财年；v4增长上限用自身基数重算（现金的FCF变动不再经v3现金混合影响主值）；v4不再继承v3 `CASH_UNRECONCILED`，44条中25 scenario、16 non-comparable、3 refused。
+
+结果（同批快照）：898/221 → **921 valued / 198 refused**；comparable 470→**165**、scenario 376→**703**、non-comparable 52→**53**、pointEstimateAllowed 470→**165**；受限「scenario」数值 margin 411→0，新 `scenarioMarginOfSafety` 759 条。小米16.81→19.31、阿里66.18→64.80、AMZN95.46→91.86、MSFT311.53→305.68、腾讯299.58→309.53、AAPL148.09→148.40。暂停 reference list 54→35；新增 v3 前瞻账本/协议（224 基线、35候选、189 V3-only），旧 v2 保留。
+
+验证：最终留出十年主检验 `blocked`（配对0/20、可判定正信号0/7、比较覆盖−33）；独立发布样本 `passed=false,powered=false`（194家中v4有值134、非拒绝率30.93%、可比较0、配对0、比较覆盖−105）。公开主张仍 `research-preview`，`--check-claim` 通过。
+
+- 位置：`src/lib/{stockRecord,valuationV4,dcf,policy,comparisonEligibility,reasons,sensitivity,marginStress}.js`、`src/components/DcfCalculator.vue`、`scripts/lib/policy-artifact.mjs`、`docs/CALCULATION.md`、`docs/{POLICY,RELEASE_V4,APPROVAL_V4,INDEPENDENT_REVIEW_PACKAGE}.md`、`scripts/research/v4-option3-v44-forward-shadow-{ledger,protocol}-2026-12-23-v3.json`；说明：[V4_INDEPENDENT_REVIEW_REPAIR_2026-12-23.md](V4_INDEPENDENT_REVIEW_REPAIR_2026-12-23.md)。

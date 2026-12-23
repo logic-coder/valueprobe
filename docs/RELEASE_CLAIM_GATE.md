@@ -1,6 +1,6 @@
 # 发布主张门
 
-2026-12-22 起，Pages 上传前判断的是：**公开页面正在作的主张，有没有被现有证据支持**。这不是“研究是否已经全面验证”的门。前者决定能不能用研究预览的方式发布；后者决定能不能使用“已验证”“已独立复核”等结论。2026-12-23 模型恒等式修复后，十年检验重新计分未过，报告回到 `blocked`，但公开主张仍是 `research-preview`，所以门照常通过。
+2026-12-22 起，Pages 上传前判断的是：**公开页面正在作的主张，有没有被现有证据支持**。这不是“研究是否已经全面验证”的门。前者决定能不能用研究预览的方式发布；后者决定能不能使用“已验证”“已独立复核”等结论。2026-12-23 模型恒等式修复后，十年检验重新计分未过，报告回到 `blocked`；随后独立评审修复又清掉阈值切换与伪独立现金交叉，严格的点估资格使可比较信号进一步降到 0。公开主张仍是 `research-preview`，所以门照常通过。
 
 ## 三个独立状态
 
@@ -16,13 +16,13 @@
 
 `scripts/lib/release-claim.mjs` 从报告推导支持的最强主张：只有实证门禁通过、十年安全边际通过、独立发布样本通过、独立复核完成，才是 `validated`；任一证据缺失都只能是 `research-preview`。
 
-当前报告（2026-12-23 模型修复重算后）：实证门禁未通过，十年安全边际未通过，独立发布样本未通过，独立复核未完成；推导值和页面声明 [`V4_PUBLICATION_CLAIM`](../src/lib/publicationClaim.js) 仍是 **`research-preview`**，方法页据此显示研究预览说明。模型修复见 [V4_MODEL_REPAIR_2026-12-23.md](V4_MODEL_REPAIR_2026-12-23.md)。
+当前报告（2026-12-23 独立评审修复重算后）：实证门禁未通过，十年安全边际未通过，独立发布样本未通过，独立复核未完成；推导值和页面声明 [`V4_PUBLICATION_CLAIM`](../src/lib/publicationClaim.js) 仍是 **`research-preview`**，方法页据此显示研究预览说明。模型修复见 [V4_INDEPENDENT_REVIEW_REPAIR_2026-12-23.md](V4_INDEPENDENT_REVIEW_REPAIR_2026-12-23.md)。
 
 证据坐标：
 
-- 报告 `status=blocked`，`promotion.blockers=[V4_RESEARCH_PRIMARY_MARGIN_NOT_MET, V4_RESEARCH_SAMPLE_INSUFFICIENT]`（19 配对、5 条可判定正信号，低于 20 和 7）。
-- `finalHoldout.tenYearSafetyMargin.passed=false`；经济优势 −2.22pp、未解决通过、比较覆盖 −13、遗漏机会回归 33.33pp 仍未过。
-- `releaseSample.passed=false`；未解决比例、经济优势、拒答率、组内回归与比较覆盖有失败项，配对和可判定正信号数量刚好过线。
+- 报告 `status=blocked`，`promotion.blockers=[V4_RESEARCH_PRIMARY_MARGIN_NOT_MET, V4_RESEARCH_SAMPLE_INSUFFICIENT]`（配对 0、可判定正信号 0，低于 20 和 7）。
+- `finalHoldout.tenYearSafetyMargin.passed=false`；可比较信号 0，遗漏机会回归 33.33pp、比较覆盖 −33 仍未过；经济优势因没有配对而为 null。
+- `releaseSample.passed=false, powered=false`；194 家中 v4 有值 134、非拒绝率 30.93%，可比较与正信号均为 0，比较覆盖 −105；只有 coverageNonInferiority +3.09pp 通过。
 - `engineering.independentApproval=false`，独立复核记录为空；所有者工程见证不等于独立复核。
 
 ## CI 做什么

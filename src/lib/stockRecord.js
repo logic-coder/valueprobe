@@ -106,12 +106,71 @@ const CURRENCY_CODE = { '¥': 'CNY', '￥': 'CNY', '$': 'USD', 'HK$': 'HKD', '�
 const currencyCode = value => CURRENCY_CODE[value] || (/^[A-Z]{3}$/.test(value || '') ? value : null)
 const isPerShareField = key => key === 'tangible_book' || key.endsWith('_per_share') || /(^|_)eps($|_)/.test(key)
 
+const UNIT_MEMORY = new WeakMap()
+
+/**
+ * Convert per-share fields once and return both the public stock record and the
+ * annual series on the same basis. Never feed the original annual rows back
+ * into valuation after this conversion: the stock base would be in quote units
+ * while growth, book and cash history would still be in the filing units.
+ */
+export function standardizeStock (raw, options = null) {
+  if (!raw || typeof raw !== 'object') return null
+  const prepared = convertPerShareToQuote(raw)
+  const normalized = prepared.raw
+  const stock = normalizeStockRecord(normalized, options, prepared.rawAnnual)
+  // Attach the converted series to the stock object without changing its serialisable shape.
+  const units = { ...prepared.units, reportingCurrency: stock.reporting_currency || prepared.units.reportingCurrency, quoteCurrency: stock.currency ? currencyCode(stock.currency) || prepared.units.quoteCurrency : prepared.units.quoteCurrency }
+  UNIT_MEMORY.set(stock, { units, annual: prepared.annual, rawAnnual: prepared.rawAnnual })
+  return { stock, annual: prepared.annual, units: prepared.units }
+}
+
+/** Annual rows that belong with a stock returned by toStock(). */
+export function standardizedAnnual (stock, supplied = null) {
+  const memory = stock ? UNIT_MEMORY.get(stock) : null
+  if (Array.isArray(supplied)) {
+    if (memory && supplied === memory.rawAnnual) return memory.annual
+    return supplied
+  }
+  return memory?.annual ?? (Array.isArray(stock?.financials?.annual) ? stock.financials.annual : [])
+}
+
+/** The one conversion record for a normalized record. */
+export function unitContextOf (stock) {
+  return stock ? UNIT_MEMORY.get(stock)?.units ?? null : null
+}
+
 function convertPerShareToQuote (raw) {
   const quote = currencyCode(raw.currency) || currencyCode(String(raw.price || '').trim().match(/^[^\d.-]+/)?.[0])
   const perShare = currencyCode(raw.per_share_currency)
   const fx = Number(raw.per_share_fx_to_quote)
-  if (!quote || !perShare || perShare === quote || raw.unit_unreconciled === true || !(fx > 0) || !Number.isFinite(fx)) return raw
+  const rawAnnual = raw.financials?.annual
+  const units = {
+    quoteCurrency: quote || null,
+    reportingCurrency: currencyCode(raw.reporting_currency) || null,
+    originalPerShareCurrency: perShare || null,
+    perShareCurrency: perShare || null,
+    perShareToQuoteFx: perShare && perShare === quote ? 1 : null,
+    perShareFxToQuote: perShare && perShare === quote ? 1 : null,
+    fxApplied: false,
+    shareRatioToQuote: Number.isFinite(Number(raw.split_to_quote)) ? Number(raw.split_to_quote) : null,
+    issue: null,
+  }
+  if (!quote || !perShare) {
+    units.issue = !quote ? 'quote-currency-missing' : 'per-share-currency-missing'
+    return { raw, annual: Array.isArray(rawAnnual) ? rawAnnual : [], rawAnnual, units: { ...units, issue: units.issue } }
+  }
+  if (raw.unit_unreconciled === true) {
+    units.issue = 'source-unit-conflict'
+    return { raw, annual: Array.isArray(rawAnnual) ? rawAnnual : [], rawAnnual, units }
+  }
+  if (perShare === quote) return { raw, annual: Array.isArray(rawAnnual) ? rawAnnual : [], rawAnnual, units }
+  if (!(fx > 0) || !Number.isFinite(fx)) {
+    units.issue = 'per-share-fx-missing'
+    return { raw, annual: Array.isArray(rawAnnual) ? rawAnnual : [], rawAnnual, units }
+  }
   const scale = (row) => {
+    if (!row || typeof row !== 'object' || Array.isArray(row)) return row
     const converted = { ...row }
     for (const key of Object.keys(row)) {
       if (!isPerShareField(key) || row[key] === null || row[key] === undefined || row[key] === '') continue
@@ -120,20 +179,24 @@ function convertPerShareToQuote (raw) {
     }
     return converted
   }
-  return {
+  const annual = Array.isArray(rawAnnual) ? rawAnnual.map(scale) : []
+  const convertedRaw = {
     ...scale(raw),
     financials: raw.financials ? {
       ...raw.financials,
-      annual: Array.isArray(raw.financials.annual) ? raw.financials.annual.map(scale) : raw.financials.annual,
+      annual: Array.isArray(rawAnnual) ? annual : raw.financials.annual,
     } : raw.financials,
     per_share_currency: quote,
     per_share_fx_to_quote: 1,
   }
+  return {
+    raw: convertedRaw, annual, rawAnnual,
+    units: { ...units, perShareCurrency: quote, perShareToQuoteFx: fx, perShareFxToQuote: 1, fxApplied: true },
+  }
 }
 
-export function toStock (raw, options = null) {
+function normalizeStockRecord (raw, options = null, rawAnnual = null) {
   if (!raw || typeof raw !== 'object') return null
-  raw = convertPerShareToQuote(raw)
   const stock = { ...raw }
   const domestic = ['SHSE', 'SZSE', 'HKSE'].includes(raw.exchange_)
   const quoteCurrency = currencyCode(raw.currency) || currencyCode(String(raw.price || '').trim().match(/^[^\d.-]+/)?.[0])
@@ -205,5 +268,20 @@ export function toStock (raw, options = null) {
   const gaps = dataGaps(raw.financials?.annual)
   if (gaps.length) stock.data_gaps = gaps
   stock._as_of = raw.as_of || stock._as_of || null
+  const units = {
+    source: 'normalized',
+    perShareCurrency: stock.per_share_currency || null,
+    perShareFxToQuote: stock.per_share_fx_to_quote ?? null,
+    reportingCurrency: stock.reporting_currency || null,
+    quoteCurrency: quoteCurrency || null,
+  }
+  Object.defineProperty(stock, '_unitContext', { value: units, enumerable: false, configurable: true })
+  // Kept in a WeakMap so the public stock shape stays byte-for-byte stable.
+  if (rawAnnual) UNIT_MEMORY.set(stock, { units, annual: raw.financials?.annual ?? [], rawAnnual })
   return stock
+}
+
+/** Raw committed snapshot -> the stock shape every consumer reads. */
+export function toStock (raw, options = null) {
+  return standardizeStock(raw, options)?.stock ?? null
 }

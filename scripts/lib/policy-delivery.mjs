@@ -51,7 +51,7 @@ export function policyDelivery (root = process.cwd()) {
       })
       const model = modelAllowsComparison(entry)
       const margin = comparison.eligible ? marginOfSafety : null
-      const row = { name, status, value, price, priceDate, marginOfSafety: margin, comparisonStatus,
+      const row = { name, status, value, price, priceDate, marginOfSafety: margin, scenarioMarginOfSafety: comparison.eligible ? null : (entry.scenarioMarginOfSafety ?? null), comparisonStatus,
         comparisonEligible: comparison.eligible, comparisonReasons: comparison.reasons, reasons, asOf,
         inputs: { currency, pointEstimateAllowed: model.eligible, comparability: entry.inputs.comparability ?? null },
         pe: sameSnapshot ? ratios.pe : null, pb: sameSnapshot ? ratios.pb : null }

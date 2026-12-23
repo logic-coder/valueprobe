@@ -1,6 +1,6 @@
 # v4 发布记录
 
-> **2026-12-23 当前口径：** v4 已修掉「派息率固定在起始增速、再投资恒等式没有穿过增长淡出」等模型缺陷（见 [V4_MODEL_REPAIR_2026-12-23.md](V4_MODEL_REPAIR_2026-12-23.md)）。重算后验证报告 `status=blocked`、`promotion.blockers=[V4_RESEARCH_PRIMARY_MARGIN_NOT_MET, V4_RESEARCH_SAMPLE_INSUFFICIENT]`，十年检验、独立发布样本和独立复核都未通过；公开主张仍是 `research-preview`，`--check-claim` 通过，无须所有者例外。下文带日期的旧数值和「十年已通过」说法是修复前快照；新结果见 [RELEASE_CLAIM_GATE.md](RELEASE_CLAIM_GATE.md) 与修复记录。
+> **2026-12-23 当前口径（独立评审修复后）：** v4 已进一步修复单位错位、折现率驱动的 fundingROE 路径切换、下一页再投资时点、等效基数试算、现金代理自证和公开边际越权。严格资格后 921 valued / 198 refused、comparable 165、scenario 703、non-comparable 53、pointEstimateAllowed 165；十年主检验 `status=blocked`（配对 0、正信号 0，比较覆盖 −33），独立发布样本 0 个可比较信号（比较覆盖 −105），均未通过；公开主张仍是 `research-preview`，`--check-claim` 通过。详见 [V4_INDEPENDENT_REVIEW_REPAIR_2026-12-23.md](V4_INDEPENDENT_REVIEW_REPAIR_2026-12-23.md)。下文带日期的旧数值属于当时快照。
 
 2026-12-07，项目所有者批准一次例外，将本批 v4 上线为公开 GitHub Pages 的默认口径。实际部署状态以对应的 Pages 工作流为准。
 

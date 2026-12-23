@@ -96,7 +96,8 @@ describe('public policy is frozen', () => {
     // A price is not enough for a comparable margin. The refreshed share
     // basis is unverified, so Apple withholds its margin until reconciled.
     if (v.price > 0 && v.warnings.includes(WARNING.SHARE_BASIS_UNVERIFIED)) expect(v.marginOfSafety).toBeNull()
-    else if (v.price > 0) expect(typeof v.marginOfSafety).toBe('number')
+    else if (v.price > 0 && v.inputs.pointEstimateAllowed !== true) expect(v.marginOfSafety).toBeNull()
+    else if (v.price > 0 && !v.comparisonStatus) expect(typeof v.marginOfSafety).toBe('number')
     // status is either 'ok' or 'refused'
     expect(['ok', 'refused']).toContain(v.status)
     // reasons is an array of known codes
@@ -530,7 +531,7 @@ describe('the committed artifact is what the policy produces', () => {
     expect(e['NYSE:BEKE']).toMatchObject({ status: 'ok', inputs: { reportingCurrency: 'CNY', perShareCurrency: 'USD', epsLatest: 0.37 } })
     expect(e['NYSE:BEKE'].warnings).not.toContain('SHARE_BASIS_UNVERIFIED')
     expect(e['NYSE:BRK.B']).toMatchObject({ comparisonStatus: 'cash_scenario', marginOfSafety: null })
-    expect(e['NASDAQ:MNST']).toMatchObject({ status: 'ok', value: 18.02, marginOfSafety: -141.79, inputs: { epsLatest: 1.94, eps: 1.426 } })
+    expect(e['NASDAQ:MNST']).toMatchObject({ status: 'ok', value: 17.88, marginOfSafety: null, scenarioMarginOfSafety: -143.68, inputs: { epsLatest: 1.94, eps: 1.5873 } })
     expect(e['NASDAQ:MNST'].comparisonStatus).toBeUndefined()
     const unverified = Object.values(e).filter(entry => entry.warnings.includes('SHARE_BASIS_UNVERIFIED'))
     expect(unverified.length).toBeGreaterThan(0)
@@ -552,16 +553,16 @@ describe('the committed artifact is what the policy produces', () => {
     const entry = (symbol) => artifact.entries[symbol]
     expect(entry('SHSE:601398')).toMatchObject({ status: 'ok', value: 10.72 })
     expect(entry('SHSE:601398').inputs.model).toBe('residual')
-    expect(entry('NASDAQ:AAPL').value).toBe(148.09)
+    expect(entry('NASDAQ:AAPL').value).toBe(148.4)
     expect(entry('NYSE:TSM')).toMatchObject({
-      value: 173.96, earningsDate: '2025-12-31', earningsPeriod: 'FY',
-      inputs: { eps: 6.4065, epsLatest: 10.65, reportingCurrency: 'TWD', perShareCurrency: 'USD' },
+      value: 176.91, earningsDate: '2025-12-31', earningsPeriod: 'FY',
+      inputs: { eps: 7.9452, epsLatest: 10.65, reportingCurrency: 'TWD', perShareCurrency: 'USD' },
     })
     expect(entry('NASDAQ:PDD')).toMatchObject({
-      status: 'ok', value: 107.81, price: 87.74, marginOfSafety: 18.62,
-      inputs: { epsLatest: 9.44, eps: 8.295, reportingCurrency: 'CNY', perShareCurrency: 'USD', discountRate: 10 },
+      status: 'ok', value: 110.41, price: 87.74, marginOfSafety: null, scenarioMarginOfSafety: 20.53,
+      inputs: { epsLatest: 9.44, eps: 9.1533, reportingCurrency: 'CNY', perShareCurrency: 'USD', discountRate: 10 },
     })
-    expect(entry('HKSE:00700')).toMatchObject({ status: 'ok', value: 299.58, warnings: expect.arrayContaining(['CASH_MIDPOINT']) })
+    expect(entry('HKSE:00700')).toMatchObject({ status: 'ok', value: 309.53, marginOfSafety: null, warnings: expect.arrayContaining(['CASH_MIDPOINT', 'DISCOUNT_FLOOR_APPLIED']) })
     expect(entry('NASDAQ:INTC')).toMatchObject({ status: 'refused', value: null })
     expect(entry('NASDAQ:INTC').reasons).toEqual(expect.arrayContaining(['NON_POSITIVE_EPS', 'NO_GROWTH']))
     expect(entry('NASDAQ:INTC').warnings).not.toContain('THROUGH_CYCLE_BASE')
@@ -611,7 +612,7 @@ describe('the committed artifact is what the policy produces', () => {
     expect(artifact.crossListing).toHaveLength(9)
     const byd = artifact.crossListing.find((row) => row.id === 'BYD')
     expect(byd.status).toBe('input-mismatch')
-    expect(byd.valueDiffPct).toBeCloseTo(-52.48, 2)
+    expect(byd.valueDiffPct).toBeCloseTo(-64.69, 2)
   })
 })
 

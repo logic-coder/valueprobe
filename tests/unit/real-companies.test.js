@@ -68,10 +68,10 @@ describe('NASDAQ:NVDA is published on a confirmed persistent step, not the singl
   it('uses the last three years of weighted earnings, not trailing earnings or the latest year alone', () => {
     const value = valueOf('NASDAQ:NVDA')
     expect(value.status).toBe('ok')
-    expect(value.value).toBeCloseTo(91.73, 2)
+    expect(value.value).toBeCloseTo(93.5, 2)
     expect(value.value).toBe(published('NASDAQ:NVDA').value)
     expect(value.inputs.officialEarningsBase).toBeCloseTo(3.6283, 4)
-    expect(value.inputs.eps).toBeCloseTo(3.9639, 4)
+    expect(value.inputs.eps).toBeCloseTo(4.3171, 4)
     expect(value.inputs.epsLatest).toBeCloseTo(9.31, 2)
     expect(value.earningsDate).toBe('2026-10-25')
     expect(value.warnings).toContain(WARNING.PERSISTENT_STEP_BASE)

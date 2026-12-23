@@ -444,7 +444,7 @@ import { usePolicyStore } from '../store/policy'
 import { useDataStateStore } from '../store/dataState'
 import { readManual, writeManual } from '../lib/manual'
 import { adoptGrowth, officialGrowth, growthInputCeiling, clampGrowthInput, clampDiscountRate, clampTerminalGrowth, DISCOUNT_RATE_MIN, DISCOUNT_RATE_MAX, TERMINAL_GROWTH_MIN } from '../lib/assumptions'
-import { buildDefaults, impliedGrowth, marginOfSafety, presentValue, residualIncomeValue, valueBand } from '../lib/dcf'
+import { buildDefaults, impliedGrowth, impliedOwnerGrowth, marginOfSafety, presentValue, residualIncomeValue, valueBand, fundingConsistentOwnerEarnings } from '../lib/dcf'
 import { impliedResidualGrowth } from '../lib/impliedResidualGrowth'
 import { REASON } from '../lib/reasons'
 import { marginStress as calculateMarginStress, continuationStress } from '../lib/marginStress'
@@ -582,6 +582,7 @@ const policyInputs = computed(() => {
   if (!entry?.inputs || entry.reasons.includes(REASON.UNIT_UNRECONCILED)) return null
   return entry.inputs
 })
+const fundingOwnerPath = computed(() => model.value === 'owner' && dcfBasedOn.value === 'eps' && policyInputs.value?.valuationPath === 'owner-funding-consistent' && Number(policyInputs.value?.fundingRoe) > 0)
 const nonScenarioEdited = ref(false)
 const activeScenario = ref('base')
 const assumptionsEdited = computed(() => nonScenarioEdited.value || activeScenario.value !== 'base')
@@ -653,8 +654,10 @@ const reverseState = computed(() => {
   if (!(Number(result.stockPrice) > 0)) return 'reverse_missing_quote'
   if (!basisReady.value || !(Number(form.years) > 0) ||
     finiteOrNull(form.discountRate) === null || finiteOrNull(form.terminalGrowthRate) === null) return 'reverse_missing_inputs'
-  if (residualIncome.value && result.reverseStatus === 'outside') return 'reverse_outside_range'
-  if (residualIncome.value && result.reverseStatus === 'flat') return 'reverse_no_unique'
+  if ((residualIncome.value || fundingOwnerPath.value) && result.reverseStatus === 'outside') return 'reverse_outside_range'
+  if ((residualIncome.value || fundingOwnerPath.value) && result.reverseStatus === 'flat') return 'reverse_no_unique'
+  if ((residualIncome.value || fundingOwnerPath.value) && result.reverseStatus === 'multiple') return 'reverse_multiple_solutions'
+  if ((residualIncome.value || fundingOwnerPath.value) && result.reverseStatus === 'unconverged') return 'reverse_unconverged'
   return headline.value.reverseGrowthRate == null ? 'reverse_no_solution' : ''
 })
 const assumptionsHead = ref(null)
@@ -684,7 +687,7 @@ const form = reactive({
 const result = reactive({
   tbv: null, stockPrice: null, growthValue: null, terminalValue: null, finiteTerminalValue: null, continuationValue: null, reverseGrowthRate: null,
   marginOfSafety: null, addToFairValue: false, fairValue: null, fairLow: null, fairHigh: null,
-  fadeYears: null, reverseStatus: '', reverseLow: null, reverseHigh: null, reverseRoe: null,
+  fadeYears: null, reverseStatus: '', reverseLow: null, reverseHigh: null, reverseRoe: null, effectiveTerminalGrowth: null,
 })
 const publishedOfficial = computed(() => {
   const entry = policyEntry.value
@@ -852,6 +855,7 @@ const initData = async () => {
 }
 
 const calculate = () => {
+  result.effectiveTerminalGrowth = null
   form.discountRate = clampDiscountRate(form.discountRate)
   form.terminalGrowthRate = clampTerminalGrowth(form.terminalGrowthRate)
   if (form.years < 0) form.years = 0
@@ -891,6 +895,13 @@ const calculate = () => {
       result.reverseLow = reverse.low ?? null
       result.reverseHigh = reverse.high ?? null
       result.reverseRoe = reverse.roe ?? null
+    } else if (fundingOwnerPath.value) {
+      const reverse = impliedOwnerGrowth({ base, fundingRoe: Number(policyInputs.value.fundingRoe), discountRate: form.discountRate, price: result.stockPrice, terminalGrowthRate: form.terminalGrowthRate, years: form.years, yearsOfTerminalGrowth: form.yearsOfTerminalGrowth })
+      result.reverseGrowthRate = reverse.growth
+      result.reverseStatus = reverse.status
+      result.reverseLow = reverse.low ?? null
+      result.reverseHigh = reverse.high ?? null
+      result.reverseRoe = reverse.roe ?? null
     } else {
       result.reverseStatus = ''
       result.reverseLow = null
@@ -914,6 +925,8 @@ const calculate = () => {
     yearsOfTerminalGrowth: form.yearsOfTerminalGrowth,
     addToFairValue: result.addToFairValue,
     fadeYears: result.fadeYears,
+    ownerEarnings: fundingOwnerPath.value,
+    fundingRoe: Number(policyInputs.value?.fundingRoe) || null,
   })
   result.fairLow = band.low
   result.fairHigh = band.high
@@ -933,6 +946,23 @@ const calculate = () => {
     result.reverseRoe = reverse.roe ?? null
     return
   }
+  if (fundingOwnerPath.value) {
+    const owner = fundingConsistentOwnerEarnings({ base, fundingRoe: Number(policyInputs.value.fundingRoe), growth, terminalGrowthRate: form.terminalGrowthRate, discountRate: form.discountRate, years: form.years, yearsOfTerminalGrowth: form.yearsOfTerminalGrowth })
+    result.fairValue = owner?.fairValue ?? null
+    result.growthValue = owner?.growthValue ?? null
+    result.terminalValue = owner?.terminalValue ?? null
+    result.finiteTerminalValue = owner?.finiteTerminalValue ?? null
+    result.continuationValue = owner?.continuationValue ?? null
+    result.effectiveTerminalGrowth = owner?.effectiveTerminalGrowth ?? null
+    result.marginOfSafety = result.fairValue == null || quoteComparisonBlocked.value ? 'n/a' : marginOfSafety(result.stockPrice, result.fairValue)
+    const reverse = impliedOwnerGrowth({ base, fundingRoe: Number(policyInputs.value.fundingRoe), discountRate: form.discountRate, price: result.stockPrice, terminalGrowthRate: form.terminalGrowthRate, years: form.years, yearsOfTerminalGrowth: form.yearsOfTerminalGrowth })
+    result.reverseGrowthRate = reverse.growth
+    result.reverseStatus = reverse.status
+    result.reverseLow = reverse.low ?? null
+    result.reverseHigh = reverse.high ?? null
+    result.reverseRoe = reverse.roe ?? null
+    return
+  }
   result.reverseStatus = ''
   result.reverseLow = null
   result.reverseHigh = null
@@ -943,6 +973,7 @@ const calculate = () => {
   result.terminalValue = computedValues.terminalValue
   result.finiteTerminalValue = computedValues.finiteTerminalValue
   result.continuationValue = computedValues.continuationValue
+  result.effectiveTerminalGrowth = computedValues.effectiveTerminalGrowth
   result.marginOfSafety = quoteComparisonBlocked.value ? 'n/a' : marginOfSafety(result.stockPrice, result.fairValue)
   result.reverseGrowthRate = impliedGrowth(
     result.tbv, form.years, form.discountRate, base, result.stockPrice,

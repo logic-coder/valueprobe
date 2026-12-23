@@ -10,7 +10,9 @@ import { cashflowCurrency, reportingCurrency, reportingCurrencySource, rateForCu
 import { blendOfficialBase, DCF_DEFAULTS, marginOfSafety, preferredEps, presentValue, residualIncomeValue, round2, valueBand } from './dcf'
 import { evaluateV4, V4_POLICY } from './valuationV4'
 import { orderBy, REASON, REASON_ORDER, WARNING, WARNING_ORDER } from './reasons'
-import { quoteUnitUnreconciled } from './unreconciledUnits'
+import { quoteUnitUnreconciled, quoteUnitReconciliation } from './unreconciledUnits'
+import { unitContextOf } from './stockRecord'
+import { quoteComparisonAvailability } from './comparisonEligibility'
 import { FED_BANK_ROUTE_EVIDENCE } from '../config/industry'
 
 export const POLICY_VERSION = 'v4'
@@ -121,8 +123,9 @@ export const POLICY_V4 = deepFreeze({
   version: POLICY_VERSION,
   revision: {
     ownerModel: V4_POLICY.ownerModel,
-    ownerModelPath: 'funding-consistent-payout-fade',
+    ownerModelPath: 'next-year-reinvestment-and-distribution',
     cashEvidence: 'cross-check-only',
+    cashProxy: 'same-observation-labeled-scenario',
     cashLeadThresholdPct: V4_POLICY.cashLeadThresholdPct,
     cashFiscalCadence: V4_POLICY.cashFiscalCadence,
     payout: 'funding-consistent-fade-when-missing',
@@ -131,7 +134,11 @@ export const POLICY_V4 = deepFreeze({
     terminalGrowthByReportingCurrency: V4_POLICY.terminalGrowthByReportingCurrency,
     earningsTrend: 'half-move-when-trend-and-five-year-agree',
     excessRoeDuration: 'ten-years-plus-up-to-five-with-consecutive-evidence',
-    reinvestmentQuality: 'retention-sized-by-incremental-return-below-cost',
+    reinvestmentQuality: 'incremental-return-evidence-independent-of-cost-of-equity',
+    fundingReturn: 'incremental-return-not-discount-gated',
+    bandEnvelope: 'owner-model-only-with-disclosed-cash-and-v3-diagnostic-extension',
+    unitStandardization: 'stock-and-annual-from-one-normalization',
+    rateEvidence: 'one-yield-premium-floor-cap-resolution',
     financialRouteEvidence: FED_BANK_ROUTE_EVIDENCE,
     modelDisagreementPct: V4_POLICY.modelDisagreementPct,
     comparability: 'comparable/scenario/non-comparable',
@@ -194,6 +201,7 @@ export function quoteDateStatus (price, priceDate, referenceDate = new Date().to
 
 
 const close4 = (left, right) => left != null && right != null && Math.abs(left - right) < 0.00015
+const completionHasFiniteMargin = (value) => typeof value === 'number' && Number.isFinite(value)
 
 /** Which ingredient official `eps` came from. Disclosure only; does not change the base. */
 function describeBaseKind (eps, latest, normalized, cash, financial, { upshift = false, blend = null, method = null } = {}) {
@@ -336,6 +344,16 @@ export function policyValue (stock, { rates = null, rate, generatedAt = null } =
   inputs.reportingCurrencySource = reportingCurrencySource(stock)
   inputs.perShareCurrency = stock.per_share_currency || null
   inputs.perShareFxToQuote = num(stock.per_share_fx_to_quote)
+  const unit = unitContextOf(stock)
+  inputs.unitBasis = unit ? {
+    quoteCurrency: unit.quoteCurrency || currency,
+    reportingCurrency: unit.reportingCurrency || reportCurrency,
+    originalPerShareCurrency: unit.originalPerShareCurrency || null,
+    perShareCurrency: unit.perShareCurrency || stock.per_share_currency || null,
+    perShareToQuoteFx: unit.perShareToQuoteFx ?? null,
+    shareBasisToQuote: unit.shareRatioToQuote ?? null,
+    reconciliation: quoteUnitReconciliation(stock).ok ? 'reconciled' : quoteUnitReconciliation(stock).reason,
+  } : null
 
   // ---- discount rate ------------------------------------------------------
   let rateRow = null
@@ -619,8 +637,16 @@ export function publishedValue (stock, annual = [], { rates = null, rate, genera
     else if (code === 'V4_EXCESS_ROE_EXTENDED') warnings.push(WARNING.EXCESS_ROE_EXTENDED)
     else if (code === 'V4_REINVESTMENT_QUALITY') warnings.push(WARNING.REINVESTMENT_QUALITY)
     else if (code === 'V4_CASH_BASIS_BROAD') warnings.push(WARNING.CASH_BASIS_BROAD)
+    else if (code === 'V4_FUNDING_ROE_LEVEL_ONLY') warnings.push(WARNING.FUNDING_ROE_LEVEL_ONLY)
+    else if (code === 'V4_GROWTH_EXCEEDS_FUNDING_ROE') warnings.push(WARNING.GROWTH_EXCEEDS_FUNDING_ROE)
+    else if (code === 'V4_PROXY_PATH') warnings.push(WARNING.PROXY_PATH)
+    else if (code === 'V4_CASH_PROXY_UNINDEPENDENT') warnings.push(WARNING.CASH_PROXY_UNINDEPENDENT)
+    else if (code === 'V4_CASH_SHORTFALL') warnings.push(WARNING.CASH_SHORTFALL)
   }
-  if (v4.payout?.source === 'derived' || v4.payout?.source === 'cash-conversion') warnings.push(WARNING.PAYOUT_DERIVED)
+  if (v4.rateEvidence?.fallbackApplied) warnings.push(WARNING.RATE_FALLBACK)
+  if (v4.rateEvidence?.floorApplied) warnings.push(WARNING.DISCOUNT_FLOOR_APPLIED)
+  if (v4.rateEvidence?.capApplied) warnings.push(WARNING.DISCOUNT_CLAMPED)
+  if (['derived', 'cash-conversion', 'funding-consistent'].includes(v4.payout?.source)) warnings.push(WARNING.PAYOUT_DERIVED)
   if (v4.status !== 'ok') {
     return {
       ...v3, status: 'refused', value: null, band: null, terminalShare: null, cash: null,
@@ -634,16 +660,32 @@ export function publishedValue (stock, annual = [], { rates = null, rate, genera
   }
   inputs.reportingCurrency = v4.inputs.reportingCurrency
   inputs.reportingCurrencySource = v4.inputs.reportingCurrencySource
-  inputs.rate = {
-    ...inputs.rate,
-    currency: v4.inputs.reportingCurrency,
-    proxy: inputs.rate.currency === v4.inputs.reportingCurrency ? inputs.rate.proxy : null,
+  const rateInfo = v4.rateEvidence
+  if (rateInfo) {
+    inputs.rate = {
+      value: rateInfo.yieldPct ?? rateInfo.discountRate,
+      asOf: rateInfo.yieldAsOf,
+      source: rateInfo.yieldSource,
+      proxy: rateInfo.proxyCurrency,
+      currency: rateInfo.currency,
+      yieldPct: rateInfo.yieldPct,
+      equityPremium: rateInfo.equityPremium,
+      requiredReturnPct: rateInfo.requiredReturnPct,
+      floorPct: rateInfo.floorPct,
+      capPct: rateInfo.capPct,
+      floorApplied: rateInfo.floorApplied,
+      capApplied: rateInfo.capApplied,
+      fallbackApplied: rateInfo.fallbackApplied,
+      fallbackReason: rateInfo.fallbackReason,
+    }
+    inputs.rateEvidence = rateInfo
   }
   inputs.discountRate = v4.inputs.discountRate
   inputs.terminalGrowthRate = v4.inputs.terminalGrowthRate
   inputs.model = v4.model === 'residual-income' ? POLICY_V1.model.financialInstitution : POLICY_V1.model.nonFinancial
   inputs.eps = v4.inputs.base
   inputs.growth = v4.growth.start
+  if (v4.inputs.sustainableGrowth !== undefined) inputs.sustainableGrowth = v4.inputs.sustainableGrowth
   // The label must describe the path actually discounted. v4 uses a
   // funding-consistent owner-earnings path; the cash figure is a cross-check,
   // not a weighted component. The old midpoint label cannot survive into v4.
@@ -652,6 +694,7 @@ export function publishedValue (stock, annual = [], { rates = null, rate, genera
   // Evidence fields for the base step; the published value is unchanged by them.
   inputs.v3Base = v4.inputs.v3Base
   inputs.earningsSideBase = v4.inputs.earningsBase
+  inputs.earningsBase = v4.inputs.earningsBase
   inputs.v4CashMedian = v4.inputs.cashBase
   inputs.cashLead = v4.inputs.cashLead
   inputs.cashUplift = v4.inputs.cashUplift
@@ -668,20 +711,44 @@ export function publishedValue (stock, annual = [], { rates = null, rate, genera
   inputs.residualFadeYears = v4.inputs.residualFadeYears
   inputs.marginalRoe = v4.inputs.marginalRoe
   inputs.fundingRoe = v4.inputs.fundingRoe
+  inputs.fundingRoeSource = v4.inputs.fundingRoeSource
+  inputs.fundingRoeScenarios = v4.inputs.fundingRoeScenarios
+  inputs.levelRoe = v4.inputs.levelRoe
+  inputs.qualityCut = v4.inputs.qualityCut
+  inputs.firstYearEarnings = v4.inputs.firstYearEarnings
+  inputs.firstYearDistributable = v4.inputs.firstYearDistributable
+  inputs.firstYearReinvestment = v4.inputs.firstYearReinvestment
+  inputs.valuationPath = v4.inputs.valuationPath
+  inputs.cashEvidence = v4.inputs.cashEvidence
+  inputs.externalFunding = v4.inputs.externalFunding
+  inputs.base = v4.inputs.base
   inputs.comparability = v4.comparability
   inputs.pointEstimateAllowed = v4.pointEstimateAllowed
   inputs.crossModelGapPct = v4.crossModelGapPct
-  const margin = v3.comparisonStatus ? null : Number(marginOfSafety(v3.price, v4.value))
-  return {
+  const comparisonEntry = {
     ...v3,
     value: v4.value,
     band: { ...v4.band, mid: v4.value },
     terminalShare: v4.terminalShare ?? v3.terminalShare,
     cash: v4.cash,
-    marginOfSafety: Number.isFinite(margin) ? margin : null,
     reasons: [],
     warnings: orderBy(warnings, WARNING_ORDER),
     inputs,
+    ...(v4.rateEvidence ? { ratesAsOf: v4.rateEvidence.yieldAsOf } : {}),
+  }
+  // The published margin is a permission, not just arithmetic. A scenario
+  // keeps its numeric difference separately so it cannot enter a positive-margin
+  // ranking by accident.
+  const comparison = quoteComparisonAvailability(comparisonEntry)
+  const numericMargin = Number(marginOfSafety(v3.price, v4.value))
+  const hasMargin = completionHasFiniteMargin(numericMargin)
+  return {
+    ...comparisonEntry,
+    status: 'ok',
+    reasons: [],
+    marginOfSafety: comparison.eligible && hasMargin ? numericMargin : null,
+    ...(comparison.eligible && hasMargin ? {} : { scenarioMarginOfSafety: hasMargin ? numericMargin : null }),
+    extendedBand: v4.extendedBand ?? null,
   }
 }
 

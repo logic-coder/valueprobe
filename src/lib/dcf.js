@@ -5,6 +5,7 @@ import { defaultDiscountRate } from './riskFree'
 import { selectOfficialBase } from './valuationBase'
 
 export const round2 = (value) => Math.round(100 * value) / 100
+const round4 = (value) => Math.round(10000 * value) / 10000
 
 /**
  * Discounted cash-flow / discounted-earnings fair value.
@@ -127,6 +128,145 @@ export function stressPostHorizonValue (kernel, stressGrowthPct) {
 const IMPLIED_LOW = -99
 const IMPLIED_HIGH = 200
 const IMPLIED_ITERATIONS = 60
+
+/**
+ * Funding identities use a next-year timing convention:
+ *   E_t is earnings produced at the end of year t by the capital in place;
+ *   I_t = (E_{t+1} - E_t) / fundingRoe buys the following year's growth;
+ *   D_t = E_t - I_t = E_t * (1 - g_{t+1}/fundingRoe).
+ * The first forecast flow is therefore E_1, already produced by beginning-of-year
+ * capital. When the cost and incremental return are equal, the same no-excess-
+ * return case telescopes to E_1/r=109 independent of terminal growth.
+ * Growth above the funding return is allowed only as an explicitly unfunded
+ * path (negative distributable cash means shareholders must add equity).
+ */
+export function fundingConsistentOwnerEarnings ({ base, fundingRoe, growth, terminalGrowthRate, discountRate, years, yearsOfTerminalGrowth }) {
+  const b = Number(base)
+  const roe = Number(fundingRoe)
+  const g0 = Number(growth)
+  const rPct = Number(discountRate)
+  const gTInput = Number(terminalGrowthRate)
+  const n = Math.max(0, Math.round(Number(years) || 0))
+  const m = Math.max(0, Math.round(Number(yearsOfTerminalGrowth) || 0))
+  if (!(b > 0) || !(roe > 0) || !Number.isFinite(g0) || !Number.isFinite(rPct) || rPct <= 0 ||
+    !Number.isFinite(gTInput)) return null
+  const r = rPct / 100
+  const gT = Math.min(gTInput, rPct - 2) / 100
+  if (!Number.isFinite(gT) || gT <= -1) return null
+  const gs = new Array(n + 1).fill(g0 / 100)
+  for (let t = 1; t <= n; t++) {
+    gs[t] = n <= 1 ? g0 / 100 : (g0 + (gT * 100 - g0) * ((t - 1) / (n - 1))) / 100
+  }
+  let earnings = b
+  let growthValue = 0
+  let finiteTerminalValue = 0
+  let minimumPayout = null
+  let externalFunding = false
+  const payoutAtNextGrowth = (next) => {
+    const payout = 1 - (next * 100) / roe
+    if (minimumPayout === null || payout < minimumPayout) minimumPayout = payout
+    if (payout < 0) externalFunding = true
+    return payout
+  }
+  for (let t = 1; t <= n; t++) {
+    earnings *= 1 + gs[t]
+    const nextGrowth = t < n ? gs[t + 1] : gT
+    growthValue += earnings * payoutAtNextGrowth(nextGrowth) / Math.pow(1 + r, t)
+  }
+  for (let k = 1; k <= m; k++) {
+    earnings *= 1 + gT
+    finiteTerminalValue += earnings * payoutAtNextGrowth(gT) / Math.pow(1 + r, n + k)
+  }
+  const continuing = earnings * (1 + gT) * payoutAtNextGrowth(gT) / (r - gT) / Math.pow(1 + r, n + m)
+  if (!Number.isFinite(continuing)) return null
+  const terminalValue = finiteTerminalValue + continuing
+  const value = growthValue + terminalValue
+  if (!(value > 0)) return null
+  const firstPayout = n > 0
+    ? 1 - ((n > 1 ? gs[2] : gT) * 100) / roe
+    : 1 - (gT * 100) / roe
+  return {
+    fairValue: round2(value), rawFairValue: value,
+    growthValue: round2(growthValue), terminalValue: round2(terminalValue),
+    finiteTerminalValue: round2(finiteTerminalValue), continuationValue: round2(continuing), continuation: true,
+    terminalShare: round4(terminalValue / value),
+    payoutStart: firstPayout,
+    payoutTerminal: 1 - (gT * 100) / roe,
+    minimumPayout,
+    externalFunding,
+    effectiveTerminalGrowth: gT * 100,
+  }
+}
+
+/** Same-model assumption band for the owner-earnings path: discount ±2pp and
+ * start growth ±2pp clipped to [0, fundingRoe]. Cash and v3 bands stay outside. */
+export function fundingConsistentOwnerBand ({ base, fundingRoe, growth, terminalGrowthRate, discountRate, years, yearsOfTerminalGrowth, discountSpread = 2, growthSpread = 2 }) {
+  const r = Number(discountRate); const g = Number(growth); const t = Number(terminalGrowthRate); const roe = Number(fundingRoe)
+  if (!Number.isFinite(r) || !Number.isFinite(g) || !Number.isFinite(t) || !(roe > 0) || !(Number(base) > 0)) return { low: null, mid: null, high: null }
+  const lowDiscount = r + discountSpread
+  const highDiscount = Math.max(r - discountSpread, t + 2)
+  const lowGrowth = Math.max(0, g - growthSpread)
+  const highGrowth = Math.min(g + growthSpread, 15, roe)
+  const scenes = [[lowDiscount, g], [lowDiscount, lowGrowth], [highDiscount, g], [highDiscount, highGrowth]]
+  const values = scenes.map(([discount, rate]) => fundingConsistentOwnerEarnings({ base, fundingRoe, growth: rate, terminalGrowthRate: t, discountRate: discount, years, yearsOfTerminalGrowth })?.fairValue)
+    .filter((v) => Number.isFinite(v) && v > 0)
+  const mid = fundingConsistentOwnerEarnings({ base, fundingRoe, growth: g, terminalGrowthRate: t, discountRate: r, years, yearsOfTerminalGrowth })?.fairValue
+  if (!values.length || !(mid > 0)) return { low: null, mid: null, high: null }
+  return { low: Math.min(...values), mid: round2(mid), high: Math.max(...values) }
+}
+
+/**
+ * Inverse of fundingConsistentOwnerEarnings. The economically fundable domain
+ * is start growth from 0% through the funding return (above it the path needs
+ * outside equity). We scan that domain before any bisection: a sign change is
+ * bracketed, tangencies and flat regions do not get reported as a unique root.
+ */
+export function impliedOwnerGrowth ({ base, fundingRoe, discountRate, price, terminalGrowthRate, years, yearsOfTerminalGrowth }) {
+  const target = Number(price)
+  const roe = Number(fundingRoe)
+  if (!(Number(base) > 0) || !(roe > 0) || !(target > 0) || !Number.isFinite(Number(discountRate)) ||
+    !Number.isFinite(Number(terminalGrowthRate))) return { status: 'invalid', growth: null }
+  const fairAt = (growth) => fundingConsistentOwnerEarnings({ base, fundingRoe: roe, growth,
+    terminalGrowthRate, discountRate, years, yearsOfTerminalGrowth })?.rawFairValue
+  const samples = 160
+  const values = []
+  for (let i = 0; i <= samples; i++) {
+    const growth = roe * i / samples
+    const fair = fairAt(growth)
+    if (!Number.isFinite(fair)) return { status: 'invalid', growth: null }
+    values.push({ growth, fair: fair - target })
+  }
+  const rawValues = values.map((point) => point.fair + target)
+  const lower = Math.min(...rawValues)
+  const upper = Math.max(...rawValues)
+  const range = { low: round2(lower), high: round2(upper), roe: round2(roe) }
+  if (upper - lower < 1e-9) return { status: 'flat', growth: null, ...range }
+  if (target < lower - 0.005 || target > upper + 0.005) return { status: 'outside', growth: null, ...range }
+  const tolerance = Math.max(1e-9, Math.abs(target) * 1e-10)
+  const roots = []
+  const addRoot = (growth) => { if (!roots.some((x) => Math.abs(x - growth) < 1e-6)) roots.push(growth) }
+  for (let i = 0; i < samples; i++) {
+    const left = values[i]; const right = values[i + 1]
+    if (Math.abs(left.fair) <= tolerance) addRoot(left.growth)
+    if (Math.abs(right.fair) <= tolerance) addRoot(right.growth)
+    if (left.fair !== 0 && right.fair !== 0 && ((left.fair < 0 && right.fair > 0) || (left.fair > 0 && right.fair < 0))) {
+      let lo = left.growth; let hi = right.growth
+      for (let i = 0; i < IMPLIED_ITERATIONS; i++) {
+        const mid = (lo + hi) / 2
+        const fair = fairAt(mid) - target
+        if ((fair < 0) === (left.fair < 0)) lo = mid
+        else hi = mid
+      }
+      addRoot((lo + hi) / 2)
+    }
+  }
+  if (!roots.length) return { status: 'invalid', growth: null, ...range }
+  if (roots.length > 1) return { status: 'multiple', growth: null, roots: roots.map((x) => x.toFixed(2)), ...range }
+  const root = roots[0]
+  const residual = Math.abs(fairAt(root) - target)
+  if (!Number.isFinite(residual) || residual > Math.max(0.01, Math.abs(target) * 1e-8)) return { status: 'unconverged', growth: null, ...range }
+  return { status: 'solved', growth: root.toFixed(2), boundary: root <= 1e-8 || root >= roe - 1e-8, ...range }
+}
 
 /** Starting growth whose fading path is worth the market price. */
 export function impliedGrowth (tbv, years, discountRate, base, price, terminalGrowthRate, priceAgain, yearsOfTerminalGrowth, addToFairValue) {
@@ -322,6 +462,7 @@ function bandFromScenarios (input, valueAt) {
 /** Low, mid and high from the same model. Mid is the headline point estimate. */
 export function valueBand (input) {
   if (input.residual) return residualIncomeBand(input)
+  if (input.ownerEarnings === true) return fundingConsistentOwnerBand(input)
   if (input.blend === 'midpoint' && Number(input.cashBase) > 0 && Number(input.base) > 0) {
     return blendedOwnerBand(input)
   }

@@ -8,7 +8,7 @@ test.beforeEach(async ({ page }) => {
 })
 
 test('compares two symbols, best margin of safety first', async ({ page }) => {
-  await page.goto('/#/compare?s=SHSE:601398,NASDAQ:ADBE')
+  await page.goto('/#/compare?s=SHSE:601398,NYSE:VICI')
   await expect(page.getByRole('heading', { level: 1, name: '并排比较' })).toBeVisible()
   await expect(page.locator('.cmp__table tbody tr')).toHaveCount(2, { timeout: 20000 })
   const values = await page.locator(MOS).allTextContents()

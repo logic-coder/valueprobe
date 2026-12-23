@@ -90,7 +90,9 @@ export function modelAllowsComparison (entry) {
  * aligned, and the published margin is finite. An optional quote context
  * (snapshot price/date/currency/asOf) must match the entry exactly.
  */
-export function quoteAllowsComparison (entry, quote = null) {
+/** Unit, date and model preconditions. Deliberately independent of the
+ * published margin so policyValue() can decide whether to expose one. */
+export function quoteComparisonAvailability (entry, quote = null) {
   const model = modelAllowsComparison(entry)
   const reasons = [...model.reasons]
   if (!entry || typeof entry !== 'object') return result(reasons)
@@ -104,13 +106,26 @@ export function quoteAllowsComparison (entry, quote = null) {
   else if (CURRENCY.test(inputs.currency || '') && inputs.perShareCurrency !== inputs.currency) reasons.push('PER_SHARE_UNIT_MISMATCH')
   if (typeof entry.asOf !== 'string' || !entry.asOf) reasons.push('EARNINGS_AS_OF_MISSING')
   if (typeof entry.ratesAsOf !== 'string' || !entry.ratesAsOf) reasons.push('RATE_DATE_MISSING')
-  if (!(typeof entry.marginOfSafety === 'number' && Number.isFinite(entry.marginOfSafety))) reasons.push('PUBLISHED_MARGIN_MISSING')
   if (quote && typeof quote === 'object') {
     if (Number.isFinite(quote.price) && quote.price !== entry.price) reasons.push('QUOTE_PRICE_MISMATCH')
     if (quote.priceDate && entry.priceDate && quote.priceDate !== entry.priceDate) reasons.push('QUOTE_DATE_MISMATCH')
     if (quote.currency && inputs.currency && quote.currency !== inputs.currency) reasons.push('QUOTE_CURRENCY_MISMATCH')
     if (quote.asOf && entry.asOf && quote.asOf !== entry.asOf) reasons.push('EARNINGS_AS_OF_MISMATCH')
   }
+  return result([...new Set(reasons)])
+}
+
+/**
+ * A published v4 estimate can be compared with its quote only when the model
+ * allows a point estimate, no comparison block is set, the quote is a finite
+ * positive number with a date, the per-share/reporting units are stated and
+ * aligned, and the published margin is finite. An optional quote context
+ * (snapshot price/date/currency/asOf) must match the entry exactly.
+ */
+export function quoteAllowsComparison (entry, quote = null) {
+  const availability = quoteComparisonAvailability(entry, quote)
+  const reasons = [...availability.reasons]
+  if (entry && typeof entry === 'object' && !(typeof entry.marginOfSafety === 'number' && Number.isFinite(entry.marginOfSafety))) reasons.push('PUBLISHED_MARGIN_MISSING')
   return result([...new Set(reasons)])
 }
 

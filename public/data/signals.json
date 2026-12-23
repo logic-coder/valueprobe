@@ -12,7 +12,7 @@
       "version": "v4.4-comparable-both-margin-10"
     }
   },
-  "pausedAt": "2026-12-22T02:25:00.878Z",
+  "pausedAt": "2026-12-23T06:34:11.768Z",
   "generatedAt": "2026-12-23",
   "sources": {
     "v3": {
@@ -21,14 +21,14 @@
       "policyVersion": "v3",
       "policyHash": "5c2a3859dd7605cbdce1076d1ed58e1f362f61bfed41c859fcfca83458c9a91b",
       "generatedAt": "2026-12-23",
-      "sha256": "d46d3f832ed291f10e19811124673896bc592750bd8d8f5e3a418d8141c3f047"
+      "sha256": "f27506bb187bc218f7aa42d6fe36b28cb0bc4faacd06bc1cc888e1767132e36e"
     },
     "v4": {
       "file": "public/data/intrinsic/v4.json",
       "policyVersion": "v4",
-      "policyHash": "fc48ae6ea67f84cc32b99424383bc0a950c80b08763cbf13a64f907a79004c50",
+      "policyHash": "84ecf96b8546f19ed19dfa5ea7915b95c614fdc46ac5cfb88b02e8fb6be9a0e9",
       "generatedAt": "2026-12-23",
-      "sha256": "91090ad507bcde3acbfe5b57c088ef699f67656502763b31397fd42601752ade"
+      "sha256": "b254bb0dbb4e19da9616ee5c601e969b6dbcade14d3dd9e02c21861d2f7d6b33"
     },
     "batch": {
       "sameGeneratedAt": true,
@@ -44,17 +44,17 @@
   },
   "summary": {
     "universe": 1119,
-    "valued": 898,
+    "valued": 880,
     "v3Positive": 224,
     "signals": 0,
     "pointEstimateAllowedSignals": 0,
     "bothArmsComparableSignals": 0,
-    "removedFromV3Positive": 170,
+    "removedFromV3Positive": 189,
     "legacyV43Signals": 138,
     "legacyPointEstimateAllowedSignals": 88,
-    "removedFromLegacyV43": 88,
-    "addedVsLegacyV43": 4,
-    "retainedSignals": 54
+    "removedFromLegacyV43": 111,
+    "addedVsLegacyV43": 8,
+    "retainedSignals": 35
   },
   "lastQualified": {
     "schemaVersion": 1,
@@ -112,14 +112,13 @@
         "V3_MARGIN_BELOW_THRESHOLD"
       ],
       "exclusions": {
-        "eligible": 54,
+        "eligible": 35,
         "primary": {
-          "V3_MARGIN_BELOW_THRESHOLD": 3,
-          "V4_MARGIN_BELOW_THRESHOLD": 405,
-          "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED": 428,
-          "V4_MODEL_STATUS_NOT_OK": 221,
-          "V4_QUOTE_HISTORICAL": 3,
-          "V4_QUOTE_UNIT_UNVERIFIED": 5
+          "V3_STATUS_NOT_OK": 41,
+          "V4_MARGIN_BELOW_THRESHOLD": 127,
+          "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED": 715,
+          "V4_MODEL_STATUS_NOT_OK": 198,
+          "V4_QUOTE_UNIT_UNVERIFIED": 3
         },
         "all": {
           "V3_MARGIN_BELOW_THRESHOLD": 936,
@@ -131,19 +130,19 @@
           "V3_RATE_DATE_MISSING": 7,
           "V3_STATUS_NOT_OK": 221,
           "V3_VALUE_MISSING": 221,
-          "V4_MARGIN_BELOW_THRESHOLD": 1008,
-          "V4_MODEL_COMPARABILITY_NOT_COMPARABLE": 428,
-          "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED": 649,
-          "V4_MODEL_STATUS_NOT_OK": 221,
-          "V4_MODEL_VALUE_MISSING": 221,
+          "V4_MARGIN_BELOW_THRESHOLD": 995,
+          "V4_MODEL_COMPARABILITY_NOT_COMPARABLE": 756,
+          "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED": 954,
+          "V4_MODEL_STATUS_NOT_OK": 198,
+          "V4_MODEL_VALUE_MISSING": 198,
           "V4_PER_SHARE_UNIT_MISMATCH": 7,
-          "V4_PUBLISHED_MARGIN_MISSING": 246,
+          "V4_PUBLISHED_MARGIN_MISSING": 940,
           "V4_QUOTE_CASH_SCENARIO": 1,
           "V4_QUOTE_HISTORICAL": 14,
           "V4_QUOTE_UNIT_UNVERIFIED": 10,
           "V4_RATE_DATE_MISSING": 7
         },
-        "primaryTotal": 1065
+        "primaryTotal": 1084
       }
     },
     "fallbackPolicy": {
@@ -159,14 +158,14 @@
         "policyVersion": "v3",
         "policyHash": "5c2a3859dd7605cbdce1076d1ed58e1f362f61bfed41c859fcfca83458c9a91b",
         "generatedAt": "2026-12-23",
-        "sha256": "d46d3f832ed291f10e19811124673896bc592750bd8d8f5e3a418d8141c3f047"
+        "sha256": "f27506bb187bc218f7aa42d6fe36b28cb0bc4faacd06bc1cc888e1767132e36e"
       },
       "v4": {
         "file": "public/data/intrinsic/v4.json",
         "policyVersion": "v4",
-        "policyHash": "fc48ae6ea67f84cc32b99424383bc0a950c80b08763cbf13a64f907a79004c50",
+        "policyHash": "84ecf96b8546f19ed19dfa5ea7915b95c614fdc46ac5cfb88b02e8fb6be9a0e9",
         "generatedAt": "2026-12-23",
-        "sha256": "91090ad507bcde3acbfe5b57c088ef699f67656502763b31397fd42601752ade"
+        "sha256": "b254bb0dbb4e19da9616ee5c601e969b6dbcade14d3dd9e02c21861d2f7d6b33"
       },
       "batch": {
         "sameGeneratedAt": true,
@@ -182,16 +181,16 @@
     },
     "summary": {
       "universe": 1119,
-      "valued": 898,
+      "valued": 880,
       "v3Positive": 224,
-      "signals": 54,
-      "pointEstimateAllowedSignals": 54,
-      "bothArmsComparableSignals": 54,
-      "removedFromV3Positive": 170,
+      "signals": 35,
+      "pointEstimateAllowedSignals": 35,
+      "bothArmsComparableSignals": 35,
+      "removedFromV3Positive": 189,
       "legacyV43Signals": 138,
       "legacyPointEstimateAllowedSignals": 88,
-      "removedFromLegacyV43": 88,
-      "addedVsLegacyV43": 4
+      "removedFromLegacyV43": 111,
+      "addedVsLegacyV43": 8
     },
     "legacyAccounting": {
       "source": "scripts/research/baseline-2026-12-20/files/public/data/signals.json",
@@ -202,6 +201,7 @@
           "reasons": [
             "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
             "V4_MODEL_COMPARABILITY_NOT_COMPARABLE",
+            "V4_PUBLISHED_MARGIN_MISSING",
             "V4_MARGIN_BELOW_THRESHOLD"
           ]
         },
@@ -210,7 +210,8 @@
           "primaryReason": "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
           "reasons": [
             "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
-            "V4_MODEL_COMPARABILITY_NOT_COMPARABLE"
+            "V4_MODEL_COMPARABILITY_NOT_COMPARABLE",
+            "V4_PUBLISHED_MARGIN_MISSING"
           ]
         },
         {
@@ -219,6 +220,7 @@
           "reasons": [
             "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
             "V4_MODEL_COMPARABILITY_NOT_COMPARABLE",
+            "V4_PUBLISHED_MARGIN_MISSING",
             "V4_MARGIN_BELOW_THRESHOLD"
           ]
         },
@@ -227,7 +229,8 @@
           "primaryReason": "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
           "reasons": [
             "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
-            "V4_MODEL_COMPARABILITY_NOT_COMPARABLE"
+            "V4_MODEL_COMPARABILITY_NOT_COMPARABLE",
+            "V4_PUBLISHED_MARGIN_MISSING"
           ]
         },
         {
@@ -235,7 +238,8 @@
           "primaryReason": "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
           "reasons": [
             "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
-            "V4_MODEL_COMPARABILITY_NOT_COMPARABLE"
+            "V4_MODEL_COMPARABILITY_NOT_COMPARABLE",
+            "V4_PUBLISHED_MARGIN_MISSING"
           ]
         },
         {
@@ -243,7 +247,8 @@
           "primaryReason": "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
           "reasons": [
             "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
-            "V4_MODEL_COMPARABILITY_NOT_COMPARABLE"
+            "V4_MODEL_COMPARABILITY_NOT_COMPARABLE",
+            "V4_PUBLISHED_MARGIN_MISSING"
           ]
         },
         {
@@ -252,6 +257,7 @@
           "reasons": [
             "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
             "V4_MODEL_COMPARABILITY_NOT_COMPARABLE",
+            "V4_PUBLISHED_MARGIN_MISSING",
             "V4_MARGIN_BELOW_THRESHOLD"
           ]
         },
@@ -260,7 +266,8 @@
           "primaryReason": "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
           "reasons": [
             "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
-            "V4_MODEL_COMPARABILITY_NOT_COMPARABLE"
+            "V4_MODEL_COMPARABILITY_NOT_COMPARABLE",
+            "V4_PUBLISHED_MARGIN_MISSING"
           ]
         },
         {
@@ -268,7 +275,8 @@
           "primaryReason": "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
           "reasons": [
             "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
-            "V4_MODEL_COMPARABILITY_NOT_COMPARABLE"
+            "V4_MODEL_COMPARABILITY_NOT_COMPARABLE",
+            "V4_PUBLISHED_MARGIN_MISSING"
           ]
         },
         {
@@ -276,7 +284,8 @@
           "primaryReason": "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
           "reasons": [
             "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
-            "V4_MODEL_COMPARABILITY_NOT_COMPARABLE"
+            "V4_MODEL_COMPARABILITY_NOT_COMPARABLE",
+            "V4_PUBLISHED_MARGIN_MISSING"
           ]
         },
         {
@@ -284,7 +293,8 @@
           "primaryReason": "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
           "reasons": [
             "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
-            "V4_MODEL_COMPARABILITY_NOT_COMPARABLE"
+            "V4_MODEL_COMPARABILITY_NOT_COMPARABLE",
+            "V4_PUBLISHED_MARGIN_MISSING"
           ]
         },
         {
@@ -292,7 +302,8 @@
           "primaryReason": "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
           "reasons": [
             "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
-            "V4_MODEL_COMPARABILITY_NOT_COMPARABLE"
+            "V4_MODEL_COMPARABILITY_NOT_COMPARABLE",
+            "V4_PUBLISHED_MARGIN_MISSING"
           ]
         },
         {
@@ -300,7 +311,8 @@
           "primaryReason": "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
           "reasons": [
             "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
-            "V4_MODEL_COMPARABILITY_NOT_COMPARABLE"
+            "V4_MODEL_COMPARABILITY_NOT_COMPARABLE",
+            "V4_PUBLISHED_MARGIN_MISSING"
           ]
         },
         {
@@ -309,6 +321,7 @@
           "reasons": [
             "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
             "V4_MODEL_COMPARABILITY_NOT_COMPARABLE",
+            "V4_PUBLISHED_MARGIN_MISSING",
             "V4_MARGIN_BELOW_THRESHOLD"
           ]
         },
@@ -317,7 +330,8 @@
           "primaryReason": "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
           "reasons": [
             "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
-            "V4_MODEL_COMPARABILITY_NOT_COMPARABLE"
+            "V4_MODEL_COMPARABILITY_NOT_COMPARABLE",
+            "V4_PUBLISHED_MARGIN_MISSING"
           ]
         },
         {
@@ -325,7 +339,8 @@
           "primaryReason": "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
           "reasons": [
             "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
-            "V4_MODEL_COMPARABILITY_NOT_COMPARABLE"
+            "V4_MODEL_COMPARABILITY_NOT_COMPARABLE",
+            "V4_PUBLISHED_MARGIN_MISSING"
           ]
         },
         {
@@ -333,7 +348,8 @@
           "primaryReason": "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
           "reasons": [
             "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
-            "V4_MODEL_COMPARABILITY_NOT_COMPARABLE"
+            "V4_MODEL_COMPARABILITY_NOT_COMPARABLE",
+            "V4_PUBLISHED_MARGIN_MISSING"
           ]
         },
         {
@@ -341,7 +357,8 @@
           "primaryReason": "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
           "reasons": [
             "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
-            "V4_MODEL_COMPARABILITY_NOT_COMPARABLE"
+            "V4_MODEL_COMPARABILITY_NOT_COMPARABLE",
+            "V4_PUBLISHED_MARGIN_MISSING"
           ]
         },
         {
@@ -349,7 +366,17 @@
           "primaryReason": "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
           "reasons": [
             "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
-            "V4_MODEL_COMPARABILITY_NOT_COMPARABLE"
+            "V4_MODEL_COMPARABILITY_NOT_COMPARABLE",
+            "V4_PUBLISHED_MARGIN_MISSING"
+          ]
+        },
+        {
+          "symbol": "NASDAQ:ADBE",
+          "primaryReason": "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
+          "reasons": [
+            "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
+            "V4_MODEL_COMPARABILITY_NOT_COMPARABLE",
+            "V4_PUBLISHED_MARGIN_MISSING"
           ]
         },
         {
@@ -357,7 +384,8 @@
           "primaryReason": "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
           "reasons": [
             "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
-            "V4_MODEL_COMPARABILITY_NOT_COMPARABLE"
+            "V4_MODEL_COMPARABILITY_NOT_COMPARABLE",
+            "V4_PUBLISHED_MARGIN_MISSING"
           ]
         },
         {
@@ -366,13 +394,17 @@
           "reasons": [
             "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
             "V4_MODEL_COMPARABILITY_NOT_COMPARABLE",
+            "V4_PUBLISHED_MARGIN_MISSING",
             "V4_MARGIN_BELOW_THRESHOLD"
           ]
         },
         {
           "symbol": "NASDAQ:CHDN",
-          "primaryReason": "V4_MARGIN_BELOW_THRESHOLD",
+          "primaryReason": "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
           "reasons": [
+            "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
+            "V4_MODEL_COMPARABILITY_NOT_COMPARABLE",
+            "V4_PUBLISHED_MARGIN_MISSING",
             "V4_MARGIN_BELOW_THRESHOLD"
           ]
         },
@@ -382,7 +414,17 @@
           "reasons": [
             "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
             "V4_MODEL_COMPARABILITY_NOT_COMPARABLE",
+            "V4_PUBLISHED_MARGIN_MISSING",
             "V4_MARGIN_BELOW_THRESHOLD"
+          ]
+        },
+        {
+          "symbol": "NASDAQ:CHTR",
+          "primaryReason": "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
+          "reasons": [
+            "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
+            "V4_MODEL_COMPARABILITY_NOT_COMPARABLE",
+            "V4_PUBLISHED_MARGIN_MISSING"
           ]
         },
         {
@@ -391,6 +433,7 @@
           "reasons": [
             "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
             "V4_MODEL_COMPARABILITY_NOT_COMPARABLE",
+            "V4_PUBLISHED_MARGIN_MISSING",
             "V4_MARGIN_BELOW_THRESHOLD"
           ]
         },
@@ -415,7 +458,7 @@
           "reasons": [
             "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
             "V4_MODEL_COMPARABILITY_NOT_COMPARABLE",
-            "V4_MARGIN_BELOW_THRESHOLD"
+            "V4_PUBLISHED_MARGIN_MISSING"
           ]
         },
         {
@@ -424,7 +467,17 @@
           "reasons": [
             "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
             "V4_MODEL_COMPARABILITY_NOT_COMPARABLE",
+            "V4_PUBLISHED_MARGIN_MISSING",
             "V4_MARGIN_BELOW_THRESHOLD"
+          ]
+        },
+        {
+          "symbol": "NASDAQ:FISV",
+          "primaryReason": "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
+          "reasons": [
+            "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
+            "V4_MODEL_COMPARABILITY_NOT_COMPARABLE",
+            "V4_PUBLISHED_MARGIN_MISSING"
           ]
         },
         {
@@ -432,14 +485,27 @@
           "primaryReason": "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
           "reasons": [
             "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
-            "V4_MODEL_COMPARABILITY_NOT_COMPARABLE"
+            "V4_MODEL_COMPARABILITY_NOT_COMPARABLE",
+            "V4_PUBLISHED_MARGIN_MISSING"
           ]
         },
         {
           "symbol": "NASDAQ:GLPI",
-          "primaryReason": "V4_MARGIN_BELOW_THRESHOLD",
+          "primaryReason": "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
           "reasons": [
+            "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
+            "V4_MODEL_COMPARABILITY_NOT_COMPARABLE",
+            "V4_PUBLISHED_MARGIN_MISSING",
             "V4_MARGIN_BELOW_THRESHOLD"
+          ]
+        },
+        {
+          "symbol": "NASDAQ:INTU",
+          "primaryReason": "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
+          "reasons": [
+            "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
+            "V4_MODEL_COMPARABILITY_NOT_COMPARABLE",
+            "V4_PUBLISHED_MARGIN_MISSING"
           ]
         },
         {
@@ -447,7 +513,8 @@
           "primaryReason": "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
           "reasons": [
             "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
-            "V4_MODEL_COMPARABILITY_NOT_COMPARABLE"
+            "V4_MODEL_COMPARABILITY_NOT_COMPARABLE",
+            "V4_PUBLISHED_MARGIN_MISSING"
           ]
         },
         {
@@ -455,7 +522,8 @@
           "primaryReason": "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
           "reasons": [
             "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
-            "V4_MODEL_COMPARABILITY_NOT_COMPARABLE"
+            "V4_MODEL_COMPARABILITY_NOT_COMPARABLE",
+            "V4_PUBLISHED_MARGIN_MISSING"
           ]
         },
         {
@@ -463,7 +531,17 @@
           "primaryReason": "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
           "reasons": [
             "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
-            "V4_MODEL_COMPARABILITY_NOT_COMPARABLE"
+            "V4_MODEL_COMPARABILITY_NOT_COMPARABLE",
+            "V4_PUBLISHED_MARGIN_MISSING"
+          ]
+        },
+        {
+          "symbol": "NASDAQ:PYPL",
+          "primaryReason": "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
+          "reasons": [
+            "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
+            "V4_MODEL_COMPARABILITY_NOT_COMPARABLE",
+            "V4_PUBLISHED_MARGIN_MISSING"
           ]
         },
         {
@@ -472,6 +550,7 @@
           "reasons": [
             "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
             "V4_MODEL_COMPARABILITY_NOT_COMPARABLE",
+            "V4_PUBLISHED_MARGIN_MISSING",
             "V4_MARGIN_BELOW_THRESHOLD"
           ]
         },
@@ -480,7 +559,8 @@
           "primaryReason": "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
           "reasons": [
             "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
-            "V4_MODEL_COMPARABILITY_NOT_COMPARABLE"
+            "V4_MODEL_COMPARABILITY_NOT_COMPARABLE",
+            "V4_PUBLISHED_MARGIN_MISSING"
           ]
         },
         {
@@ -504,6 +584,7 @@
           "reasons": [
             "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
             "V4_MODEL_COMPARABILITY_NOT_COMPARABLE",
+            "V4_PUBLISHED_MARGIN_MISSING",
             "V4_MARGIN_BELOW_THRESHOLD"
           ]
         },
@@ -513,7 +594,17 @@
           "reasons": [
             "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
             "V4_MODEL_COMPARABILITY_NOT_COMPARABLE",
+            "V4_PUBLISHED_MARGIN_MISSING",
             "V4_MARGIN_BELOW_THRESHOLD"
+          ]
+        },
+        {
+          "symbol": "NASDAQ:TMUS",
+          "primaryReason": "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
+          "reasons": [
+            "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
+            "V4_MODEL_COMPARABILITY_NOT_COMPARABLE",
+            "V4_PUBLISHED_MARGIN_MISSING"
           ]
         },
         {
@@ -522,15 +613,7 @@
           "reasons": [
             "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
             "V4_MODEL_COMPARABILITY_NOT_COMPARABLE",
-            "V4_MARGIN_BELOW_THRESHOLD"
-          ]
-        },
-        {
-          "symbol": "NASDAQ:WTFC",
-          "primaryReason": "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
-          "reasons": [
-            "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
-            "V4_MODEL_COMPARABILITY_NOT_COMPARABLE",
+            "V4_PUBLISHED_MARGIN_MISSING",
             "V4_MARGIN_BELOW_THRESHOLD"
           ]
         },
@@ -539,7 +622,8 @@
           "primaryReason": "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
           "reasons": [
             "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
-            "V4_MODEL_COMPARABILITY_NOT_COMPARABLE"
+            "V4_MODEL_COMPARABILITY_NOT_COMPARABLE",
+            "V4_PUBLISHED_MARGIN_MISSING"
           ]
         },
         {
@@ -548,7 +632,17 @@
           "reasons": [
             "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
             "V4_MODEL_COMPARABILITY_NOT_COMPARABLE",
+            "V4_PUBLISHED_MARGIN_MISSING",
             "V4_MARGIN_BELOW_THRESHOLD"
+          ]
+        },
+        {
+          "symbol": "NYSE:ALSN",
+          "primaryReason": "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
+          "reasons": [
+            "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
+            "V4_MODEL_COMPARABILITY_NOT_COMPARABLE",
+            "V4_PUBLISHED_MARGIN_MISSING"
           ]
         },
         {
@@ -556,7 +650,8 @@
           "primaryReason": "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
           "reasons": [
             "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
-            "V4_MODEL_COMPARABILITY_NOT_COMPARABLE"
+            "V4_MODEL_COMPARABILITY_NOT_COMPARABLE",
+            "V4_PUBLISHED_MARGIN_MISSING"
           ]
         },
         {
@@ -564,7 +659,8 @@
           "primaryReason": "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
           "reasons": [
             "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
-            "V4_MODEL_COMPARABILITY_NOT_COMPARABLE"
+            "V4_MODEL_COMPARABILITY_NOT_COMPARABLE",
+            "V4_PUBLISHED_MARGIN_MISSING"
           ]
         },
         {
@@ -572,7 +668,18 @@
           "primaryReason": "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
           "reasons": [
             "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
-            "V4_MODEL_COMPARABILITY_NOT_COMPARABLE"
+            "V4_MODEL_COMPARABILITY_NOT_COMPARABLE",
+            "V4_PUBLISHED_MARGIN_MISSING",
+            "V4_MARGIN_BELOW_THRESHOLD"
+          ]
+        },
+        {
+          "symbol": "NYSE:BAH",
+          "primaryReason": "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
+          "reasons": [
+            "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
+            "V4_MODEL_COMPARABILITY_NOT_COMPARABLE",
+            "V4_PUBLISHED_MARGIN_MISSING"
           ]
         },
         {
@@ -580,7 +687,8 @@
           "primaryReason": "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
           "reasons": [
             "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
-            "V4_MODEL_COMPARABILITY_NOT_COMPARABLE"
+            "V4_MODEL_COMPARABILITY_NOT_COMPARABLE",
+            "V4_PUBLISHED_MARGIN_MISSING"
           ]
         },
         {
@@ -589,7 +697,17 @@
           "reasons": [
             "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
             "V4_MODEL_COMPARABILITY_NOT_COMPARABLE",
+            "V4_PUBLISHED_MARGIN_MISSING",
             "V4_MARGIN_BELOW_THRESHOLD"
+          ]
+        },
+        {
+          "symbol": "NYSE:BLDR",
+          "primaryReason": "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
+          "reasons": [
+            "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
+            "V4_MODEL_COMPARABILITY_NOT_COMPARABLE",
+            "V4_PUBLISHED_MARGIN_MISSING"
           ]
         },
         {
@@ -597,7 +715,17 @@
           "primaryReason": "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
           "reasons": [
             "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
-            "V4_MODEL_COMPARABILITY_NOT_COMPARABLE"
+            "V4_MODEL_COMPARABILITY_NOT_COMPARABLE",
+            "V4_PUBLISHED_MARGIN_MISSING"
+          ]
+        },
+        {
+          "symbol": "NYSE:CMC",
+          "primaryReason": "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
+          "reasons": [
+            "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
+            "V4_MODEL_COMPARABILITY_NOT_COMPARABLE",
+            "V4_PUBLISHED_MARGIN_MISSING"
           ]
         },
         {
@@ -606,13 +734,26 @@
           "reasons": [
             "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
             "V4_MODEL_COMPARABILITY_NOT_COMPARABLE",
+            "V4_PUBLISHED_MARGIN_MISSING",
             "V4_MARGIN_BELOW_THRESHOLD"
           ]
         },
         {
-          "symbol": "NYSE:CRM",
-          "primaryReason": "V4_MARGIN_BELOW_THRESHOLD",
+          "symbol": "NYSE:CNM",
+          "primaryReason": "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
           "reasons": [
+            "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
+            "V4_MODEL_COMPARABILITY_NOT_COMPARABLE",
+            "V4_PUBLISHED_MARGIN_MISSING"
+          ]
+        },
+        {
+          "symbol": "NYSE:CRM",
+          "primaryReason": "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
+          "reasons": [
+            "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
+            "V4_MODEL_COMPARABILITY_NOT_COMPARABLE",
+            "V4_PUBLISHED_MARGIN_MISSING",
             "V4_MARGIN_BELOW_THRESHOLD"
           ]
         },
@@ -621,7 +762,8 @@
           "primaryReason": "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
           "reasons": [
             "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
-            "V4_MODEL_COMPARABILITY_NOT_COMPARABLE"
+            "V4_MODEL_COMPARABILITY_NOT_COMPARABLE",
+            "V4_PUBLISHED_MARGIN_MISSING"
           ]
         },
         {
@@ -629,7 +771,17 @@
           "primaryReason": "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
           "reasons": [
             "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
-            "V4_MODEL_COMPARABILITY_NOT_COMPARABLE"
+            "V4_MODEL_COMPARABILITY_NOT_COMPARABLE",
+            "V4_PUBLISHED_MARGIN_MISSING"
+          ]
+        },
+        {
+          "symbol": "NYSE:EMN",
+          "primaryReason": "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
+          "reasons": [
+            "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
+            "V4_MODEL_COMPARABILITY_NOT_COMPARABLE",
+            "V4_PUBLISHED_MARGIN_MISSING"
           ]
         },
         {
@@ -638,14 +790,36 @@
           "reasons": [
             "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
             "V4_MODEL_COMPARABILITY_NOT_COMPARABLE",
+            "V4_PUBLISHED_MARGIN_MISSING",
             "V4_MARGIN_BELOW_THRESHOLD"
           ]
         },
         {
           "symbol": "NYSE:FICO",
-          "primaryReason": "V3_MARGIN_BELOW_THRESHOLD",
+          "primaryReason": "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
           "reasons": [
+            "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
+            "V4_MODEL_COMPARABILITY_NOT_COMPARABLE",
+            "V4_PUBLISHED_MARGIN_MISSING",
             "V3_MARGIN_BELOW_THRESHOLD"
+          ]
+        },
+        {
+          "symbol": "NYSE:G",
+          "primaryReason": "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
+          "reasons": [
+            "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
+            "V4_MODEL_COMPARABILITY_NOT_COMPARABLE",
+            "V4_PUBLISHED_MARGIN_MISSING"
+          ]
+        },
+        {
+          "symbol": "NYSE:GAP",
+          "primaryReason": "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
+          "reasons": [
+            "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
+            "V4_MODEL_COMPARABILITY_NOT_COMPARABLE",
+            "V4_PUBLISHED_MARGIN_MISSING"
           ]
         },
         {
@@ -653,7 +827,35 @@
           "primaryReason": "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
           "reasons": [
             "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
-            "V4_MODEL_COMPARABILITY_NOT_COMPARABLE"
+            "V4_MODEL_COMPARABILITY_NOT_COMPARABLE",
+            "V4_PUBLISHED_MARGIN_MISSING"
+          ]
+        },
+        {
+          "symbol": "NYSE:GPN",
+          "primaryReason": "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
+          "reasons": [
+            "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
+            "V4_MODEL_COMPARABILITY_NOT_COMPARABLE",
+            "V4_PUBLISHED_MARGIN_MISSING"
+          ]
+        },
+        {
+          "symbol": "NYSE:HPQ",
+          "primaryReason": "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
+          "reasons": [
+            "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
+            "V4_MODEL_COMPARABILITY_NOT_COMPARABLE",
+            "V4_PUBLISHED_MARGIN_MISSING"
+          ]
+        },
+        {
+          "symbol": "NYSE:HRB",
+          "primaryReason": "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
+          "reasons": [
+            "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
+            "V4_MODEL_COMPARABILITY_NOT_COMPARABLE",
+            "V4_PUBLISHED_MARGIN_MISSING"
           ]
         },
         {
@@ -662,8 +864,18 @@
           "reasons": [
             "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
             "V4_MODEL_COMPARABILITY_NOT_COMPARABLE",
+            "V4_PUBLISHED_MARGIN_MISSING",
             "V3_MARGIN_BELOW_THRESHOLD",
             "V4_MARGIN_BELOW_THRESHOLD"
+          ]
+        },
+        {
+          "symbol": "NYSE:IT",
+          "primaryReason": "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
+          "reasons": [
+            "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
+            "V4_MODEL_COMPARABILITY_NOT_COMPARABLE",
+            "V4_PUBLISHED_MARGIN_MISSING"
           ]
         },
         {
@@ -671,7 +883,8 @@
           "primaryReason": "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
           "reasons": [
             "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
-            "V4_MODEL_COMPARABILITY_NOT_COMPARABLE"
+            "V4_MODEL_COMPARABILITY_NOT_COMPARABLE",
+            "V4_PUBLISHED_MARGIN_MISSING"
           ]
         },
         {
@@ -680,7 +893,7 @@
           "reasons": [
             "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
             "V4_MODEL_COMPARABILITY_NOT_COMPARABLE",
-            "V4_MARGIN_BELOW_THRESHOLD"
+            "V4_PUBLISHED_MARGIN_MISSING"
           ]
         },
         {
@@ -689,6 +902,7 @@
           "reasons": [
             "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
             "V4_MODEL_COMPARABILITY_NOT_COMPARABLE",
+            "V4_PUBLISHED_MARGIN_MISSING",
             "V4_MARGIN_BELOW_THRESHOLD"
           ]
         },
@@ -698,6 +912,7 @@
           "reasons": [
             "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
             "V4_MODEL_COMPARABILITY_NOT_COMPARABLE",
+            "V4_PUBLISHED_MARGIN_MISSING",
             "V4_MARGIN_BELOW_THRESHOLD"
           ]
         },
@@ -706,7 +921,35 @@
           "primaryReason": "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
           "reasons": [
             "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
-            "V4_MODEL_COMPARABILITY_NOT_COMPARABLE"
+            "V4_MODEL_COMPARABILITY_NOT_COMPARABLE",
+            "V4_PUBLISHED_MARGIN_MISSING"
+          ]
+        },
+        {
+          "symbol": "NYSE:LDOS",
+          "primaryReason": "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
+          "reasons": [
+            "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
+            "V4_MODEL_COMPARABILITY_NOT_COMPARABLE",
+            "V4_PUBLISHED_MARGIN_MISSING"
+          ]
+        },
+        {
+          "symbol": "NYSE:LEN",
+          "primaryReason": "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
+          "reasons": [
+            "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
+            "V4_MODEL_COMPARABILITY_NOT_COMPARABLE",
+            "V4_PUBLISHED_MARGIN_MISSING"
+          ]
+        },
+        {
+          "symbol": "NYSE:LII",
+          "primaryReason": "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
+          "reasons": [
+            "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
+            "V4_MODEL_COMPARABILITY_NOT_COMPARABLE",
+            "V4_PUBLISHED_MARGIN_MISSING"
           ]
         },
         {
@@ -714,7 +957,8 @@
           "primaryReason": "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
           "reasons": [
             "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
-            "V4_MODEL_COMPARABILITY_NOT_COMPARABLE"
+            "V4_MODEL_COMPARABILITY_NOT_COMPARABLE",
+            "V4_PUBLISHED_MARGIN_MISSING"
           ]
         },
         {
@@ -723,6 +967,7 @@
           "reasons": [
             "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
             "V4_MODEL_COMPARABILITY_NOT_COMPARABLE",
+            "V4_PUBLISHED_MARGIN_MISSING",
             "V4_MARGIN_BELOW_THRESHOLD"
           ]
         },
@@ -732,6 +977,7 @@
           "reasons": [
             "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
             "V4_MODEL_COMPARABILITY_NOT_COMPARABLE",
+            "V4_PUBLISHED_MARGIN_MISSING",
             "V4_MARGIN_BELOW_THRESHOLD"
           ]
         },
@@ -740,7 +986,8 @@
           "primaryReason": "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
           "reasons": [
             "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
-            "V4_MODEL_COMPARABILITY_NOT_COMPARABLE"
+            "V4_MODEL_COMPARABILITY_NOT_COMPARABLE",
+            "V4_PUBLISHED_MARGIN_MISSING"
           ]
         },
         {
@@ -749,6 +996,7 @@
           "reasons": [
             "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
             "V4_MODEL_COMPARABILITY_NOT_COMPARABLE",
+            "V4_PUBLISHED_MARGIN_MISSING",
             "V4_MARGIN_BELOW_THRESHOLD"
           ]
         },
@@ -758,6 +1006,7 @@
           "reasons": [
             "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
             "V4_MODEL_COMPARABILITY_NOT_COMPARABLE",
+            "V4_PUBLISHED_MARGIN_MISSING",
             "V4_MARGIN_BELOW_THRESHOLD"
           ]
         },
@@ -766,7 +1015,8 @@
           "primaryReason": "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
           "reasons": [
             "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
-            "V4_MODEL_COMPARABILITY_NOT_COMPARABLE"
+            "V4_MODEL_COMPARABILITY_NOT_COMPARABLE",
+            "V4_PUBLISHED_MARGIN_MISSING"
           ]
         },
         {
@@ -775,6 +1025,7 @@
           "reasons": [
             "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
             "V4_MODEL_COMPARABILITY_NOT_COMPARABLE",
+            "V4_PUBLISHED_MARGIN_MISSING",
             "V3_MARGIN_BELOW_THRESHOLD",
             "V4_MARGIN_BELOW_THRESHOLD"
           ]
@@ -792,10 +1043,12 @@
           ]
         },
         {
-          "symbol": "NYSE:RJF",
-          "primaryReason": "V4_MARGIN_BELOW_THRESHOLD",
+          "symbol": "NYSE:PHM",
+          "primaryReason": "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
           "reasons": [
-            "V4_MARGIN_BELOW_THRESHOLD"
+            "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
+            "V4_MODEL_COMPARABILITY_NOT_COMPARABLE",
+            "V4_PUBLISHED_MARGIN_MISSING"
           ]
         },
         {
@@ -804,7 +1057,7 @@
           "reasons": [
             "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
             "V4_MODEL_COMPARABILITY_NOT_COMPARABLE",
-            "V4_MARGIN_BELOW_THRESHOLD"
+            "V4_PUBLISHED_MARGIN_MISSING"
           ]
         },
         {
@@ -812,7 +1065,8 @@
           "primaryReason": "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
           "reasons": [
             "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
-            "V4_MODEL_COMPARABILITY_NOT_COMPARABLE"
+            "V4_MODEL_COMPARABILITY_NOT_COMPARABLE",
+            "V4_PUBLISHED_MARGIN_MISSING"
           ]
         },
         {
@@ -820,23 +1074,48 @@
           "primaryReason": "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
           "reasons": [
             "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
-            "V4_MODEL_COMPARABILITY_NOT_COMPARABLE"
+            "V4_MODEL_COMPARABILITY_NOT_COMPARABLE",
+            "V4_PUBLISHED_MARGIN_MISSING"
           ]
         },
         {
           "symbol": "NYSE:T",
-          "primaryReason": "V4_MARGIN_BELOW_THRESHOLD",
+          "primaryReason": "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
           "reasons": [
+            "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
+            "V4_MODEL_COMPARABILITY_NOT_COMPARABLE",
+            "V4_PUBLISHED_MARGIN_MISSING",
             "V3_MARGIN_BELOW_THRESHOLD",
             "V4_MARGIN_BELOW_THRESHOLD"
           ]
         },
         {
-          "symbol": "NYSE:TEX",
-          "primaryReason": "V4_MARGIN_BELOW_THRESHOLD",
+          "symbol": "NYSE:TAP",
+          "primaryReason": "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
           "reasons": [
+            "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
+            "V4_MODEL_COMPARABILITY_NOT_COMPARABLE",
+            "V4_PUBLISHED_MARGIN_MISSING"
+          ]
+        },
+        {
+          "symbol": "NYSE:TEX",
+          "primaryReason": "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
+          "reasons": [
+            "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
+            "V4_MODEL_COMPARABILITY_NOT_COMPARABLE",
+            "V4_PUBLISHED_MARGIN_MISSING",
             "V3_MARGIN_BELOW_THRESHOLD",
             "V4_MARGIN_BELOW_THRESHOLD"
+          ]
+        },
+        {
+          "symbol": "NYSE:THC",
+          "primaryReason": "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
+          "reasons": [
+            "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
+            "V4_MODEL_COMPARABILITY_NOT_COMPARABLE",
+            "V4_PUBLISHED_MARGIN_MISSING"
           ]
         },
         {
@@ -845,6 +1124,7 @@
           "reasons": [
             "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
             "V4_MODEL_COMPARABILITY_NOT_COMPARABLE",
+            "V4_PUBLISHED_MARGIN_MISSING",
             "V4_MARGIN_BELOW_THRESHOLD"
           ]
         },
@@ -854,6 +1134,7 @@
           "reasons": [
             "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
             "V4_MODEL_COMPARABILITY_NOT_COMPARABLE",
+            "V4_PUBLISHED_MARGIN_MISSING",
             "V4_MARGIN_BELOW_THRESHOLD"
           ]
         },
@@ -867,15 +1148,6 @@
             "V4_MODEL_COMPARABILITY_NOT_COMPARABLE",
             "V4_QUOTE_HISTORICAL",
             "V4_PUBLISHED_MARGIN_MISSING",
-            "V4_MARGIN_BELOW_THRESHOLD"
-          ]
-        },
-        {
-          "symbol": "NYSE:VICI",
-          "primaryReason": "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
-          "reasons": [
-            "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
-            "V4_MODEL_COMPARABILITY_NOT_COMPARABLE",
             "V4_MARGIN_BELOW_THRESHOLD"
           ]
         },
@@ -895,7 +1167,17 @@
           "reasons": [
             "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
             "V4_MODEL_COMPARABILITY_NOT_COMPARABLE",
+            "V4_PUBLISHED_MARGIN_MISSING",
             "V4_MARGIN_BELOW_THRESHOLD"
+          ]
+        },
+        {
+          "symbol": "NYSE:ZTS",
+          "primaryReason": "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
+          "reasons": [
+            "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
+            "V4_MODEL_COMPARABILITY_NOT_COMPARABLE",
+            "V4_PUBLISHED_MARGIN_MISSING"
           ]
         },
         {
@@ -904,6 +1186,7 @@
           "reasons": [
             "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
             "V4_MODEL_COMPARABILITY_NOT_COMPARABLE",
+            "V4_PUBLISHED_MARGIN_MISSING",
             "V4_MARGIN_BELOW_THRESHOLD"
           ]
         },
@@ -912,7 +1195,8 @@
           "primaryReason": "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
           "reasons": [
             "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
-            "V4_MODEL_COMPARABILITY_NOT_COMPARABLE"
+            "V4_MODEL_COMPARABILITY_NOT_COMPARABLE",
+            "V4_PUBLISHED_MARGIN_MISSING"
           ]
         },
         {
@@ -920,7 +1204,8 @@
           "primaryReason": "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
           "reasons": [
             "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
-            "V4_MODEL_COMPARABILITY_NOT_COMPARABLE"
+            "V4_MODEL_COMPARABILITY_NOT_COMPARABLE",
+            "V4_PUBLISHED_MARGIN_MISSING"
           ]
         },
         {
@@ -929,6 +1214,7 @@
           "reasons": [
             "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
             "V4_MODEL_COMPARABILITY_NOT_COMPARABLE",
+            "V4_PUBLISHED_MARGIN_MISSING",
             "V4_MARGIN_BELOW_THRESHOLD"
           ]
         },
@@ -937,7 +1223,17 @@
           "primaryReason": "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
           "reasons": [
             "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
-            "V4_MODEL_COMPARABILITY_NOT_COMPARABLE"
+            "V4_MODEL_COMPARABILITY_NOT_COMPARABLE",
+            "V4_PUBLISHED_MARGIN_MISSING"
+          ]
+        },
+        {
+          "symbol": "SHSE:601668",
+          "primaryReason": "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
+          "reasons": [
+            "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
+            "V4_MODEL_COMPARABILITY_NOT_COMPARABLE",
+            "V4_PUBLISHED_MARGIN_MISSING"
           ]
         },
         {
@@ -946,6 +1242,7 @@
           "reasons": [
             "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
             "V4_MODEL_COMPARABILITY_NOT_COMPARABLE",
+            "V4_PUBLISHED_MARGIN_MISSING",
             "V4_MARGIN_BELOW_THRESHOLD"
           ]
         },
@@ -954,49 +1251,37 @@
           "primaryReason": "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
           "reasons": [
             "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
-            "V4_MODEL_COMPARABILITY_NOT_COMPARABLE"
+            "V4_MODEL_COMPARABILITY_NOT_COMPARABLE",
+            "V4_PUBLISHED_MARGIN_MISSING"
           ]
         }
       ],
       "added": [
+        "NASDAQ:BPOP",
+        "NASDAQ:CTSH",
         "NYSE:ANF",
+        "NYSE:DKS",
         "NYSE:DVN",
-        "NYSE:GIS",
-        "NYSE:WMS"
+        "NYSE:OKE",
+        "NYSE:OVV",
+        "SHSE:601857"
       ]
     },
     "rows": [
       {
-        "symbol": "NASDAQ:ADBE",
-        "name": "ADOBE INC.",
-        "price": 205.09,
+        "symbol": "NASDAQ:BPOP",
+        "name": "POPULAR, INC.",
+        "price": 129.96,
         "priceDate": "2026-12-18",
         "currency": "USD",
-        "v3Value": 263.15,
-        "v3Margin": 0.2206,
-        "v4Value": 271.82,
-        "v4Margin": 0.2455,
-        "anchorValue": 271.82,
+        "v3Value": 168.08,
+        "v3Margin": 0.2268,
+        "v4Value": 190.27,
+        "v4Margin": 0.317,
+        "anchorValue": 190.27,
         "anchorSource": "v4",
-        "anchoredMargin": 0.2455,
-        "marginOfSafetyPct": 24.55,
-        "pointEstimateAllowed": true,
-        "comparability": "comparable"
-      },
-      {
-        "symbol": "NASDAQ:CHTR",
-        "name": "Charter Communications, Inc.",
-        "price": 183.91,
-        "priceDate": "2026-12-18",
-        "currency": "USD",
-        "v3Value": 801.92,
-        "v3Margin": 0.7707,
-        "v4Value": 505.24,
-        "v4Margin": 0.636,
-        "anchorValue": 505.24,
-        "anchorSource": "v4",
-        "anchoredMargin": 0.636,
-        "marginOfSafetyPct": 63.6,
+        "anchoredMargin": 0.317,
+        "marginOfSafetyPct": 31.7,
         "pointEstimateAllowed": true,
         "comparability": "comparable"
       },
@@ -1008,29 +1293,29 @@
         "currency": "USD",
         "v3Value": 100.48,
         "v3Margin": 0.7351,
-        "v4Value": 91.94,
-        "v4Margin": 0.7105,
-        "anchorValue": 91.94,
+        "v4Value": 94.86,
+        "v4Margin": 0.7194,
+        "anchorValue": 94.86,
         "anchorSource": "v4",
-        "anchoredMargin": 0.7105,
-        "marginOfSafetyPct": 71.05,
+        "anchoredMargin": 0.7194,
+        "marginOfSafetyPct": 71.94,
         "pointEstimateAllowed": true,
         "comparability": "comparable"
       },
       {
-        "symbol": "NASDAQ:FISV",
-        "name": "FISERV, INC.",
-        "price": 48.97,
+        "symbol": "NASDAQ:CTSH",
+        "name": "COGNIZANT TECHNOLOGY SOLUTIONS CORPORATION",
+        "price": 59.71,
         "priceDate": "2026-12-18",
         "currency": "USD",
-        "v3Value": 139.91,
-        "v3Margin": 0.65,
-        "v4Value": 132.81,
-        "v4Margin": 0.6313,
-        "anchorValue": 132.81,
+        "v3Value": 73.24,
+        "v3Margin": 0.1847,
+        "v4Value": 67.05,
+        "v4Margin": 0.1095,
+        "anchorValue": 67.05,
         "anchorSource": "v4",
-        "anchoredMargin": 0.6313,
-        "marginOfSafetyPct": 63.13,
+        "anchoredMargin": 0.1095,
+        "marginOfSafetyPct": 10.95,
         "pointEstimateAllowed": true,
         "comparability": "comparable"
       },
@@ -1042,29 +1327,12 @@
         "currency": "USD",
         "v3Value": 229.51,
         "v3Margin": 0.1983,
-        "v4Value": 248.9,
-        "v4Margin": 0.2607,
-        "anchorValue": 248.9,
+        "v4Value": 260.58,
+        "v4Margin": 0.2939,
+        "anchorValue": 260.58,
         "anchorSource": "v4",
-        "anchoredMargin": 0.2607,
-        "marginOfSafetyPct": 26.07,
-        "pointEstimateAllowed": true,
-        "comparability": "comparable"
-      },
-      {
-        "symbol": "NASDAQ:INTU",
-        "name": "INTUIT INC.",
-        "price": 277.76,
-        "priceDate": "2026-12-18",
-        "currency": "USD",
-        "v3Value": 335.1,
-        "v3Margin": 0.1711,
-        "v4Value": 356.05,
-        "v4Margin": 0.2199,
-        "anchorValue": 356.05,
-        "anchorSource": "v4",
-        "anchoredMargin": 0.2199,
-        "marginOfSafetyPct": 21.99,
+        "anchoredMargin": 0.2939,
+        "marginOfSafetyPct": 29.39,
         "pointEstimateAllowed": true,
         "comparability": "comparable"
       },
@@ -1076,46 +1344,29 @@
         "currency": "USD",
         "v3Value": 312.45,
         "v3Margin": 0.7098,
-        "v4Value": 272.39,
-        "v4Margin": 0.6672,
-        "anchorValue": 272.39,
+        "v4Value": 277.7,
+        "v4Margin": 0.6735,
+        "anchorValue": 277.7,
         "anchorSource": "v4",
-        "anchoredMargin": 0.6672,
-        "marginOfSafetyPct": 66.72,
+        "anchoredMargin": 0.6735,
+        "marginOfSafetyPct": 67.35,
         "pointEstimateAllowed": true,
         "comparability": "comparable"
       },
       {
-        "symbol": "NASDAQ:PYPL",
-        "name": "PayPal Holdings, Inc.",
-        "price": 55.37,
+        "symbol": "NASDAQ:WTFC",
+        "name": "WINTRUST FINANCIAL CORP",
+        "price": 130.85,
         "priceDate": "2026-12-18",
         "currency": "USD",
-        "v3Value": 75,
-        "v3Margin": 0.2617,
-        "v4Value": 72.84,
-        "v4Margin": 0.2398,
-        "anchorValue": 72.84,
+        "v3Value": 195.54,
+        "v3Margin": 0.3308,
+        "v4Value": 156.05,
+        "v4Margin": 0.1615,
+        "anchorValue": 156.05,
         "anchorSource": "v4",
-        "anchoredMargin": 0.2398,
-        "marginOfSafetyPct": 23.98,
-        "pointEstimateAllowed": true,
-        "comparability": "comparable"
-      },
-      {
-        "symbol": "NASDAQ:TMUS",
-        "name": "T-MOBILE US, INC.",
-        "price": 164.96,
-        "priceDate": "2026-12-18",
-        "currency": "USD",
-        "v3Value": 213.05,
-        "v3Margin": 0.2257,
-        "v4Value": 189.98,
-        "v4Margin": 0.1317,
-        "anchorValue": 189.98,
-        "anchorSource": "v4",
-        "anchoredMargin": 0.1317,
-        "marginOfSafetyPct": 13.17,
+        "anchoredMargin": 0.1615,
+        "marginOfSafetyPct": 16.15,
         "pointEstimateAllowed": true,
         "comparability": "comparable"
       },
@@ -1127,29 +1378,12 @@
         "currency": "USD",
         "v3Value": 145.49,
         "v3Margin": 0.3439,
-        "v4Value": 184.06,
-        "v4Margin": 0.4814,
-        "anchorValue": 184.06,
+        "v4Value": 133.83,
+        "v4Margin": 0.2867,
+        "anchorValue": 133.83,
         "anchorSource": "v4",
-        "anchoredMargin": 0.4814,
-        "marginOfSafetyPct": 48.14,
-        "pointEstimateAllowed": true,
-        "comparability": "comparable"
-      },
-      {
-        "symbol": "NYSE:ALSN",
-        "name": "ALLISON TRANSMISSION HOLDINGS, INC.",
-        "price": 122.22,
-        "priceDate": "2026-12-18",
-        "currency": "USD",
-        "v3Value": 165,
-        "v3Margin": 0.2593,
-        "v4Value": 173.03,
-        "v4Margin": 0.2936,
-        "anchorValue": 173.03,
-        "anchorSource": "v4",
-        "anchoredMargin": 0.2936,
-        "marginOfSafetyPct": 29.36,
+        "anchoredMargin": 0.2867,
+        "marginOfSafetyPct": 28.67,
         "pointEstimateAllowed": true,
         "comparability": "comparable"
       },
@@ -1161,46 +1395,12 @@
         "currency": "USD",
         "v3Value": 226.78,
         "v3Margin": 0.2107,
-        "v4Value": 202.22,
-        "v4Margin": 0.1149,
-        "anchorValue": 202.22,
+        "v4Value": 228.97,
+        "v4Margin": 0.2183,
+        "anchorValue": 228.97,
         "anchorSource": "v4",
-        "anchoredMargin": 0.1149,
-        "marginOfSafetyPct": 11.49,
-        "pointEstimateAllowed": true,
-        "comparability": "comparable"
-      },
-      {
-        "symbol": "NYSE:BAH",
-        "name": "Booz Allen Hamilton Holding Corporation",
-        "price": 107.1,
-        "priceDate": "2026-12-18",
-        "currency": "USD",
-        "v3Value": 123.4,
-        "v3Margin": 0.1321,
-        "v4Value": 131.45,
-        "v4Margin": 0.1852,
-        "anchorValue": 131.45,
-        "anchorSource": "v4",
-        "anchoredMargin": 0.1852,
-        "marginOfSafetyPct": 18.52,
-        "pointEstimateAllowed": true,
-        "comparability": "comparable"
-      },
-      {
-        "symbol": "NYSE:BLDR",
-        "name": "BUILDERS FIRSTSOURCE, INC.",
-        "price": 47.27,
-        "priceDate": "2026-12-18",
-        "currency": "USD",
-        "v3Value": 155.02,
-        "v3Margin": 0.6951,
-        "v4Value": 155.48,
-        "v4Margin": 0.696,
-        "anchorValue": 155.48,
-        "anchorSource": "v4",
-        "anchoredMargin": 0.696,
-        "marginOfSafetyPct": 69.6,
+        "anchoredMargin": 0.2183,
+        "marginOfSafetyPct": 21.83,
         "pointEstimateAllowed": true,
         "comparability": "comparable"
       },
@@ -1212,46 +1412,12 @@
         "currency": "USD",
         "v3Value": 178.96,
         "v3Margin": 0.3912,
-        "v4Value": 146.59,
-        "v4Margin": 0.2568,
-        "anchorValue": 146.59,
+        "v4Value": 161.68,
+        "v4Margin": 0.3261,
+        "anchorValue": 161.68,
         "anchorSource": "v4",
-        "anchoredMargin": 0.2568,
-        "marginOfSafetyPct": 25.68,
-        "pointEstimateAllowed": true,
-        "comparability": "comparable"
-      },
-      {
-        "symbol": "NYSE:CMC",
-        "name": "COMMERCIAL METALS COMPANY",
-        "price": 56.93,
-        "priceDate": "2026-12-18",
-        "currency": "USD",
-        "v3Value": 93.09,
-        "v3Margin": 0.3884,
-        "v4Value": 70.36,
-        "v4Margin": 0.1909,
-        "anchorValue": 70.36,
-        "anchorSource": "v4",
-        "anchoredMargin": 0.1909,
-        "marginOfSafetyPct": 19.09,
-        "pointEstimateAllowed": true,
-        "comparability": "comparable"
-      },
-      {
-        "symbol": "NYSE:CNM",
-        "name": "Core & Main, Inc.",
-        "price": 37.26,
-        "priceDate": "2026-12-18",
-        "currency": "USD",
-        "v3Value": 48.19,
-        "v3Margin": 0.2268,
-        "v4Value": 58.15,
-        "v4Margin": 0.3592,
-        "anchorValue": 58.15,
-        "anchorSource": "v4",
-        "anchoredMargin": 0.3592,
-        "marginOfSafetyPct": 35.92,
+        "anchoredMargin": 0.3261,
+        "marginOfSafetyPct": 32.61,
         "pointEstimateAllowed": true,
         "comparability": "comparable"
       },
@@ -1263,12 +1429,29 @@
         "currency": "USD",
         "v3Value": 148.34,
         "v3Margin": 0.4897,
-        "v4Value": 133.36,
-        "v4Margin": 0.4324,
-        "anchorValue": 133.36,
+        "v4Value": 143.03,
+        "v4Margin": 0.4707,
+        "anchorValue": 143.03,
         "anchorSource": "v4",
-        "anchoredMargin": 0.4324,
-        "marginOfSafetyPct": 43.24,
+        "anchoredMargin": 0.4707,
+        "marginOfSafetyPct": 47.07,
+        "pointEstimateAllowed": true,
+        "comparability": "comparable"
+      },
+      {
+        "symbol": "NYSE:DKS",
+        "name": "DICK’S SPORTING GOODS, INC.",
+        "price": 131.81,
+        "priceDate": "2026-12-18",
+        "currency": "USD",
+        "v3Value": 182.75,
+        "v3Margin": 0.2787,
+        "v4Value": 165.86,
+        "v4Margin": 0.2053,
+        "anchorValue": 165.86,
+        "anchorSource": "v4",
+        "anchoredMargin": 0.2053,
+        "marginOfSafetyPct": 20.53,
         "pointEstimateAllowed": true,
         "comparability": "comparable"
       },
@@ -1280,131 +1463,12 @@
         "currency": "USD",
         "v3Value": 66.42,
         "v3Margin": 0.3838,
-        "v4Value": 54.04,
-        "v4Margin": 0.2426,
-        "anchorValue": 54.04,
+        "v4Value": 59.55,
+        "v4Margin": 0.3127,
+        "anchorValue": 59.55,
         "anchorSource": "v4",
-        "anchoredMargin": 0.2426,
-        "marginOfSafetyPct": 24.26,
-        "pointEstimateAllowed": true,
-        "comparability": "comparable"
-      },
-      {
-        "symbol": "NYSE:EMN",
-        "name": "EASTMAN CHEMICAL CO",
-        "price": 54.54,
-        "priceDate": "2026-12-18",
-        "currency": "USD",
-        "v3Value": 77.81,
-        "v3Margin": 0.2991,
-        "v4Value": 73.87,
-        "v4Margin": 0.2617,
-        "anchorValue": 73.87,
-        "anchorSource": "v4",
-        "anchoredMargin": 0.2617,
-        "marginOfSafetyPct": 26.17,
-        "pointEstimateAllowed": true,
-        "comparability": "comparable"
-      },
-      {
-        "symbol": "NYSE:G",
-        "name": "GENPACT LIMITED",
-        "price": 42.88,
-        "priceDate": "2026-12-18",
-        "currency": "USD",
-        "v3Value": 59.42,
-        "v3Margin": 0.2784,
-        "v4Value": 58.25,
-        "v4Margin": 0.2639,
-        "anchorValue": 58.25,
-        "anchorSource": "v4",
-        "anchoredMargin": 0.2639,
-        "marginOfSafetyPct": 26.39,
-        "pointEstimateAllowed": true,
-        "comparability": "comparable"
-      },
-      {
-        "symbol": "NYSE:GAP",
-        "name": "GAP INC",
-        "price": 20.1,
-        "priceDate": "2026-12-18",
-        "currency": "USD",
-        "v3Value": 28.36,
-        "v3Margin": 0.2913,
-        "v4Value": 25.79,
-        "v4Margin": 0.2206,
-        "anchorValue": 25.79,
-        "anchorSource": "v4",
-        "anchoredMargin": 0.2206,
-        "marginOfSafetyPct": 22.06,
-        "pointEstimateAllowed": true,
-        "comparability": "comparable"
-      },
-      {
-        "symbol": "NYSE:GIS",
-        "name": "GENERAL MILLS, INC.",
-        "price": 29.93,
-        "priceDate": "2026-12-18",
-        "currency": "USD",
-        "v3Value": 34.93,
-        "v3Margin": 0.1431,
-        "v4Value": 35.03,
-        "v4Margin": 0.1456,
-        "anchorValue": 35.03,
-        "anchorSource": "v4",
-        "anchoredMargin": 0.1456,
-        "marginOfSafetyPct": 14.56,
-        "pointEstimateAllowed": true,
-        "comparability": "comparable"
-      },
-      {
-        "symbol": "NYSE:GPN",
-        "name": "GLOBAL PAYMENTS INC.",
-        "price": 87.83,
-        "priceDate": "2026-12-18",
-        "currency": "USD",
-        "v3Value": 161.45,
-        "v3Margin": 0.456,
-        "v4Value": 120.84,
-        "v4Margin": 0.2732,
-        "anchorValue": 120.84,
-        "anchorSource": "v4",
-        "anchoredMargin": 0.2732,
-        "marginOfSafetyPct": 27.32,
-        "pointEstimateAllowed": true,
-        "comparability": "comparable"
-      },
-      {
-        "symbol": "NYSE:HPQ",
-        "name": "HP Inc.",
-        "price": 29.85,
-        "priceDate": "2026-12-18",
-        "currency": "USD",
-        "v3Value": 34.98,
-        "v3Margin": 0.1467,
-        "v4Value": 33.98,
-        "v4Margin": 0.1215,
-        "anchorValue": 33.98,
-        "anchorSource": "v4",
-        "anchoredMargin": 0.1215,
-        "marginOfSafetyPct": 12.15,
-        "pointEstimateAllowed": true,
-        "comparability": "comparable"
-      },
-      {
-        "symbol": "NYSE:HRB",
-        "name": "H&R BLOCK INC",
-        "price": 47.57,
-        "priceDate": "2026-12-18",
-        "currency": "USD",
-        "v3Value": 105.49,
-        "v3Margin": 0.5491,
-        "v4Value": 97.04,
-        "v4Margin": 0.5098,
-        "anchorValue": 97.04,
-        "anchorSource": "v4",
-        "anchoredMargin": 0.5098,
-        "marginOfSafetyPct": 50.98,
+        "anchoredMargin": 0.3127,
+        "marginOfSafetyPct": 31.27,
         "pointEstimateAllowed": true,
         "comparability": "comparable"
       },
@@ -1416,80 +1480,12 @@
         "currency": "USD",
         "v3Value": 151.1,
         "v3Margin": 0.4394,
-        "v4Value": 162.61,
-        "v4Margin": 0.4791,
-        "anchorValue": 162.61,
+        "v4Value": 164.26,
+        "v4Margin": 0.4844,
+        "anchorValue": 164.26,
         "anchorSource": "v4",
-        "anchoredMargin": 0.4791,
-        "marginOfSafetyPct": 47.91,
-        "pointEstimateAllowed": true,
-        "comparability": "comparable"
-      },
-      {
-        "symbol": "NYSE:IT",
-        "name": "Gartner, Inc.",
-        "price": 174.4,
-        "priceDate": "2026-12-18",
-        "currency": "USD",
-        "v3Value": 268.57,
-        "v3Margin": 0.3506,
-        "v4Value": 276.52,
-        "v4Margin": 0.3693,
-        "anchorValue": 276.52,
-        "anchorSource": "v4",
-        "anchoredMargin": 0.3693,
-        "marginOfSafetyPct": 36.93,
-        "pointEstimateAllowed": true,
-        "comparability": "comparable"
-      },
-      {
-        "symbol": "NYSE:LDOS",
-        "name": "Leidos Holdings, Inc.",
-        "price": 139.03,
-        "priceDate": "2026-12-18",
-        "currency": "USD",
-        "v3Value": 172.4,
-        "v3Margin": 0.1936,
-        "v4Value": 178.65,
-        "v4Margin": 0.2218,
-        "anchorValue": 178.65,
-        "anchorSource": "v4",
-        "anchoredMargin": 0.2218,
-        "marginOfSafetyPct": 22.18,
-        "pointEstimateAllowed": true,
-        "comparability": "comparable"
-      },
-      {
-        "symbol": "NYSE:LEN",
-        "name": "LENNAR CORP /NEW/",
-        "price": 64.02,
-        "priceDate": "2026-12-18",
-        "currency": "USD",
-        "v3Value": 156.3,
-        "v3Margin": 0.5904,
-        "v4Value": 129.78,
-        "v4Margin": 0.5067,
-        "anchorValue": 129.78,
-        "anchorSource": "v4",
-        "anchoredMargin": 0.5067,
-        "marginOfSafetyPct": 50.67,
-        "pointEstimateAllowed": true,
-        "comparability": "comparable"
-      },
-      {
-        "symbol": "NYSE:LII",
-        "name": "LENNOX INTERNATIONAL INC",
-        "price": 345.82,
-        "priceDate": "2026-12-18",
-        "currency": "USD",
-        "v3Value": 500.9,
-        "v3Margin": 0.3096,
-        "v4Value": 513.38,
-        "v4Margin": 0.3264,
-        "anchorValue": 513.38,
-        "anchorSource": "v4",
-        "anchoredMargin": 0.3264,
-        "marginOfSafetyPct": 32.64,
+        "anchoredMargin": 0.4844,
+        "marginOfSafetyPct": 48.44,
         "pointEstimateAllowed": true,
         "comparability": "comparable"
       },
@@ -1501,12 +1497,12 @@
         "currency": "USD",
         "v3Value": 134.11,
         "v3Margin": 0.6102,
-        "v4Value": 107.18,
-        "v4Margin": 0.5123,
-        "anchorValue": 107.18,
+        "v4Value": 113.92,
+        "v4Margin": 0.5412,
+        "anchorValue": 113.92,
         "anchorSource": "v4",
-        "anchoredMargin": 0.5123,
-        "marginOfSafetyPct": 51.23,
+        "anchoredMargin": 0.5412,
+        "marginOfSafetyPct": 54.12,
         "pointEstimateAllowed": true,
         "comparability": "comparable"
       },
@@ -1518,12 +1514,46 @@
         "currency": "USD",
         "v3Value": 10073.29,
         "v3Margin": 0.52,
-        "v4Value": 8802.18,
-        "v4Margin": 0.4507,
-        "anchorValue": 8802.18,
+        "v4Value": 9145,
+        "v4Margin": 0.4713,
+        "anchorValue": 9145,
         "anchorSource": "v4",
-        "anchoredMargin": 0.4507,
-        "marginOfSafetyPct": 45.07,
+        "anchoredMargin": 0.4713,
+        "marginOfSafetyPct": 47.13,
+        "pointEstimateAllowed": true,
+        "comparability": "comparable"
+      },
+      {
+        "symbol": "NYSE:OKE",
+        "name": "ONEOK, Inc.",
+        "price": 89.74,
+        "priceDate": "2026-12-18",
+        "currency": "USD",
+        "v3Value": 118.83,
+        "v3Margin": 0.2448,
+        "v4Value": 113.38,
+        "v4Margin": 0.2085,
+        "anchorValue": 113.38,
+        "anchorSource": "v4",
+        "anchoredMargin": 0.2085,
+        "marginOfSafetyPct": 20.85,
+        "pointEstimateAllowed": true,
+        "comparability": "comparable"
+      },
+      {
+        "symbol": "NYSE:OVV",
+        "name": "Ovintiv Inc.",
+        "price": 55.53,
+        "priceDate": "2026-12-18",
+        "currency": "USD",
+        "v3Value": 82.28,
+        "v3Margin": 0.3251,
+        "v4Value": 70.09,
+        "v4Margin": 0.2077,
+        "anchorValue": 70.09,
+        "anchorSource": "v4",
+        "anchoredMargin": 0.2077,
+        "marginOfSafetyPct": 20.77,
         "pointEstimateAllowed": true,
         "comparability": "comparable"
       },
@@ -1535,63 +1565,29 @@
         "currency": "USD",
         "v3Value": 353.02,
         "v3Margin": 0.3995,
-        "v4Value": 282.61,
-        "v4Margin": 0.2498,
-        "anchorValue": 282.61,
+        "v4Value": 267.21,
+        "v4Margin": 0.2066,
+        "anchorValue": 267.21,
         "anchorSource": "v4",
-        "anchoredMargin": 0.2498,
-        "marginOfSafetyPct": 24.98,
+        "anchoredMargin": 0.2066,
+        "marginOfSafetyPct": 20.66,
         "pointEstimateAllowed": true,
         "comparability": "comparable"
       },
       {
-        "symbol": "NYSE:PHM",
-        "name": "PULTEGROUP, INC.",
-        "price": 113.96,
+        "symbol": "NYSE:RJF",
+        "name": "RAYMOND JAMES FINANCIAL, INC.",
+        "price": 151.6,
         "priceDate": "2026-12-18",
         "currency": "USD",
-        "v3Value": 275.26,
-        "v3Margin": 0.586,
-        "v4Value": 198.18,
-        "v4Margin": 0.425,
-        "anchorValue": 198.18,
+        "v3Value": 207.94,
+        "v3Margin": 0.2709,
+        "v4Value": 183.62,
+        "v4Margin": 0.1744,
+        "anchorValue": 183.62,
         "anchorSource": "v4",
-        "anchoredMargin": 0.425,
-        "marginOfSafetyPct": 42.5,
-        "pointEstimateAllowed": true,
-        "comparability": "comparable"
-      },
-      {
-        "symbol": "NYSE:TAP",
-        "name": "Molson Coors Beverage Company",
-        "price": 36.95,
-        "priceDate": "2026-12-18",
-        "currency": "USD",
-        "v3Value": 55.08,
-        "v3Margin": 0.3292,
-        "v4Value": 55.23,
-        "v4Margin": 0.331,
-        "anchorValue": 55.23,
-        "anchorSource": "v4",
-        "anchoredMargin": 0.331,
-        "marginOfSafetyPct": 33.1,
-        "pointEstimateAllowed": true,
-        "comparability": "comparable"
-      },
-      {
-        "symbol": "NYSE:THC",
-        "name": "TENET HEALTHCARE CORP",
-        "price": 297.24,
-        "priceDate": "2026-12-18",
-        "currency": "USD",
-        "v3Value": 452.1,
-        "v3Margin": 0.3425,
-        "v4Value": 358.37,
-        "v4Margin": 0.1706,
-        "anchorValue": 358.37,
-        "anchorSource": "v4",
-        "anchoredMargin": 0.1706,
-        "marginOfSafetyPct": 17.06,
+        "anchoredMargin": 0.1744,
+        "marginOfSafetyPct": 17.44,
         "pointEstimateAllowed": true,
         "comparability": "comparable"
       },
@@ -1603,46 +1599,29 @@
         "currency": "USD",
         "v3Value": 417.24,
         "v3Margin": 0.551,
-        "v4Value": 357.66,
-        "v4Margin": 0.4762,
-        "anchorValue": 357.66,
+        "v4Value": 382.42,
+        "v4Margin": 0.5101,
+        "anchorValue": 382.42,
         "anchorSource": "v4",
-        "anchoredMargin": 0.4762,
-        "marginOfSafetyPct": 47.62,
+        "anchoredMargin": 0.5101,
+        "marginOfSafetyPct": 51.01,
         "pointEstimateAllowed": true,
         "comparability": "comparable"
       },
       {
-        "symbol": "NYSE:WMS",
-        "name": "ADVANCED DRAINAGE SYSTEMS, INC.",
-        "price": 114.81,
+        "symbol": "NYSE:VICI",
+        "name": "VICI Properties Inc.",
+        "price": 23.48,
         "priceDate": "2026-12-18",
         "currency": "USD",
-        "v3Value": 130.58,
-        "v3Margin": 0.1208,
-        "v4Value": 139.81,
-        "v4Margin": 0.1788,
-        "anchorValue": 139.81,
+        "v3Value": 45.48,
+        "v3Margin": 0.4837,
+        "v4Value": 26.63,
+        "v4Margin": 0.1183,
+        "anchorValue": 26.63,
         "anchorSource": "v4",
-        "anchoredMargin": 0.1788,
-        "marginOfSafetyPct": 17.88,
-        "pointEstimateAllowed": true,
-        "comparability": "comparable"
-      },
-      {
-        "symbol": "NYSE:ZTS",
-        "name": "Zoetis Inc.",
-        "price": 80.33,
-        "priceDate": "2026-12-18",
-        "currency": "USD",
-        "v3Value": 116.25,
-        "v3Margin": 0.309,
-        "v4Value": 103.74,
-        "v4Margin": 0.2257,
-        "anchorValue": 103.74,
-        "anchorSource": "v4",
-        "anchoredMargin": 0.2257,
-        "marginOfSafetyPct": 22.57,
+        "anchoredMargin": 0.1183,
+        "marginOfSafetyPct": 11.83,
         "pointEstimateAllowed": true,
         "comparability": "comparable"
       },
@@ -1783,19 +1762,19 @@
         "comparability": "comparable"
       },
       {
-        "symbol": "SHSE:601668",
-        "name": "中国建筑",
-        "price": 4.67,
+        "symbol": "SHSE:601857",
+        "name": "中国石油",
+        "price": 12.29,
         "priceDate": "2026-12-21",
         "currency": "CNY",
-        "v3Value": 14.33,
-        "v3Margin": 0.6741,
-        "v4Value": 8.52,
-        "v4Margin": 0.4519,
-        "anchorValue": 8.52,
+        "v3Value": 18.33,
+        "v3Margin": 0.3295,
+        "v4Value": 15.89,
+        "v4Margin": 0.2266,
+        "anchorValue": 15.89,
         "anchorSource": "v4",
-        "anchoredMargin": 0.4519,
-        "marginOfSafetyPct": 45.19,
+        "anchoredMargin": 0.2266,
+        "marginOfSafetyPct": 22.66,
         "pointEstimateAllowed": true,
         "comparability": "comparable"
       },
@@ -1858,12 +1837,12 @@
         "currency": "CNY",
         "v3Value": 194.09,
         "v3Margin": 0.5534,
-        "v4Value": 144.69,
-        "v4Margin": 0.4009,
-        "anchorValue": 144.69,
+        "v4Value": 132.1,
+        "v4Margin": 0.3438,
+        "anchorValue": 132.1,
         "anchorSource": "v4",
-        "anchoredMargin": 0.4009,
-        "marginOfSafetyPct": 40.09,
+        "anchoredMargin": 0.3438,
+        "marginOfSafetyPct": 34.38,
         "pointEstimateAllowed": true,
         "comparability": "comparable"
       },
@@ -1875,17 +1854,17 @@
         "currency": "CNY",
         "v3Value": 86.83,
         "v3Margin": 0.548,
-        "v4Value": 66.57,
-        "v4Margin": 0.4104,
-        "anchorValue": 66.57,
+        "v4Value": 68.95,
+        "v4Margin": 0.4307,
+        "anchorValue": 68.95,
         "anchorSource": "v4",
-        "anchoredMargin": 0.4104,
-        "marginOfSafetyPct": 41.04,
+        "anchoredMargin": 0.4307,
+        "marginOfSafetyPct": 43.07,
         "pointEstimateAllowed": true,
         "comparability": "comparable"
       }
     ],
-    "sha256": "e4f174909dd3cdf1e32bec42875b261362496c5c914069539845e11437d4e22c"
+    "sha256": "1d877df03c1509ed0e8f0a285fd7376397b8d5ea7d42df06dc04df08244da99b"
   },
   "rows": []
 }

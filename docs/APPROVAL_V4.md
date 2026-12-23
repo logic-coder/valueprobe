@@ -1,33 +1,36 @@
 # v4 独立复核与批准包
 
-- 状态：独立复核未完成。`independentApproval=false`。所有者工程见证 ≠ 独立复核。2026-12-23 模型恒等式修复后，验证报告重算为 `status=blocked`、`promotion.blockers=[V4_RESEARCH_PRIMARY_MARGIN_NOT_MET, V4_RESEARCH_SAMPLE_INSUFFICIENT]`；十年检验不再通过。当前公开主张仍是 `research-preview`。独立复核前还需先恢复实证门禁，完整替换的 GO 仍未取得。
+- 状态：独立复核未完成。`independentApproval=false`。所有者工程见证 ≠ 独立复核。2026-12-23 独立评审修复后，验证报告仍 `status=blocked`、`promotion.blockers=[V4_RESEARCH_PRIMARY_MARGIN_NOT_MET, V4_RESEARCH_SAMPLE_INSUFFICIENT]`；最终留出配对 0/20、可判定正信号 0/7，独立发布样本 0 个可比较信号。当前公开主张仍是 `research-preview`。
 - 需要谁：没有参与 v4 实现的人；外部复核者更佳。
 - 需要批准什么：当前算法就是研究登记里的候选 `symmetricBlend`，本地发布管理口径也是它。批准确认水平与边界；全量替换仍看第二个独立发布样本。
-- 重要：2026-12-23 修复后十年主检验未过（19 配对、5 条可判定正信号、经济优势 −2.22pp）；独立发布样本仍失败（比较覆盖 −65、拒答 34.02%、未解决 41.67%、组内回归和负经济优势）。完整替换仍是 NO-GO；本次批准不覆盖那些未过项。
+- 重要：2026-12-23 独立评审修复后的严格资格把可比较信号降到 0：十年主检验 0 配对、0 可判定正信号，比较覆盖 −33；独立发布样本 v4 有值 134 但可比较 0、配对 0，非拒绝率 30.93%，比较覆盖 −105。完整替换仍是 NO-GO。详见 [V4_INDEPENDENT_REVIEW_REPAIR_2026-12-23.md](V4_INDEPENDENT_REVIEW_REPAIR_2026-12-23.md)。
 
 ## 冻结对象
 
 | 对象 | 值 |
 | --- | --- |
 | 算法口径 | v4 shadow `v4-shadow-12`，候选 `symmetricBlend` |
-| 政策哈希 | `fc48ae6ea67f84cc32b99424383bc0a950c80b08763cbf13a64f907a79004c50` |
-| 代表性工件 | `public/data/intrinsic/v4.json`（2026-12-23 批次），SHA-256 `91090ad507bcde3acbfe5b57c088ef699f67656502763b31397fd42601752ade` |
-| 验证报告 | `public/research/v4-research-validation.json`，SHA-256 `e2251aca45f7e767255649ae3f94a17f3eaf7b93f961023a285eb64ebb1860bb` |
-| 独立发布样本评分 | `public/research/v4-release-sample-outcome-score.json`，SHA-256 `2fddeb178d7d339fa96f77796e50ba7ad8ab9a3a14bfe8f5d5b6616bef353088` |
-| 发布样本面板 | `scripts/research/v4-release-outcome-panel-2015.json`，SHA-256 `1e939bfe62f7c629b5806503d7e3fd9af8c533fdf71c6c2546452dc3c8137147` |
+| 政策哈希 | `84ecf96b8546f19ed19dfa5ea7915b95c614fdc46ac5cfb88b02e8fb6be9a0e9` |
+| 代表性工件 | `public/data/intrinsic/v4.json`（2026-12-23 批次），SHA-256 `b254bb0dbb4e19da9616ee5c601e969b6dbcade14d3dd9e02c21861d2f7d6b33` |
+| 验证报告 | `public/research/v4-research-validation.json`，SHA-256 `b5ac9f8c04b2f9fbd61e891c4d631bc4d5a3e74aa3ae9c9af66c7f2cba1e3931` |
+| 独立发布样本评分 | `public/research/v4-release-sample-outcome-score.json`，SHA-256 `474b0cf214d169eddc13b41c0ce743472224b1ecbfe75e9d5a54c5e273f45c21` |
+| 发布样本面板 | `scripts/research/v4-release-outcome-panel-2015.json`，SHA-256 `f4aee503ab1d2e88d9ba8033a1b4e2ac53604c060e7a657fd0086979c562d8bb` |
 
 政策全文与逐条理由见 [RELEASE_V4.md](RELEASE_V4.md) 和 [DEVIATIONS.md](DEVIATIONS.md) 的 D65；参数与字段见 [POLICY.md](POLICY.md)。v3 政策哈希冻结未动；上游事实提取修复后 v3 工件同批重建（SHA-256 `1244cdbaed5b387a0e3958ef5a8921a49b6fdfc185e2ba21e1f8f168550bce33`），回滚目标仍是 v3。
 
 ## 独立复核要看的点
 
 - [ ] 政策哈希与工件哈希与上表一致；`public/data/intrinsic/v3.json` 只有上游修复带来的重建差异，政策哈希未变。
-- [ ] 发布值只由快照、冻结 v3 与参数决定，价格不改变内在值；同一经济权益的 A/H 折现一致（9 组全部对齐，仅 BYD 因投入资本与现金证据两侧不对称差 −75.11%，按 80% 限期复核到 2027-03-13）。
-- [ ] 留存按增量回报定，回报低于要求时只保留 10% 下限；零增速全额派发且终值归零；金融机构淡出仍按十年，ROE 高于要求的连续财年最多加五年。
-- [ ] 现金对称混合：现金低于留存盈利时压低基数，低于 25% 降为 scenario；双模型差距按现金路径计算。
-- [ ] 拒绝集合与 v3 相同；只有 `comparable` 可点估；不可点估 297 条、non-comparable 49 条都在工件里可见。
-- [ ] 一年期封存留出结果（SMAPE 0.4096 对 v3 0.536，下界 +0.0403）与十年结果（24 配对、7 信号、10 项全过、区间回归 −1.41%）没有被选择性引用。十年检查放宽过三处并写进协议：子群最小 2、比较覆盖容差按基线条数减 5、bootstrap 有效重采样达 90% 即给区间。
-- [ ] 独立发布样本的失败结论：211 条锁定成员、194 家有事实、154 家有价格、50 家合格；候选可比 64 条对 v3 105 条（少 41，容差 6）、拒答 34.02%、未解决 55.56%、Manufacturing/Financials/leave-one 组内回归超 5pp，`passed=false`。该样本在读取结果前已封存，评分逻辑与十年检验同一套，不按价格调参。
-- [ ] 没有新的关键缺陷；已知缺口仍被文档承认（外部复核未到、发布样本覆盖与拒答未过、派息率派生、拆股日靠推断、`shortcut:` 简写仍在）。
+- [ ] 政策哈希与工件哈希与上表一致；`public/data/intrinsic/v3.json` 的 v3 政策哈希未变。
+- [ ] 单位：`standardizeStock()` 同时给出股票、换算后年表、units；等价 0.5/2/10 倍变换不改变值、现金值、区间、资格和边际；缺汇率仍拒绝。
+- [ ] 回报率与折现率分离：`fundingRoe` 由连续年度的增量回报决定，不由 r 阈值切换；缺新增资本证据标 `V4_FUNDING_ROE_LEVEL_ONLY`；回报率高于或等于 r、增长超过 R、零终值都有验收。
+- [ ] 再投资时点：E₁=E₀(1+g₁)、Iₜ=(Eₜ₊₁−Eₜ)/R、Dₜ=Eₜ−Iₜ；零超额回报（R=r）下 E₁/r 与终值增速取值无关；负分配代表外部股权，标 `V4_GROWTH_EXCEEDS_FUNDING_ROE`。
+- [ ] 共享内核：发布、页面试算、敏感性与 `impliedOwnerGrowth()` 同一模型；`inputs.eps` 是实际E0，不是 equivalentLevelBase；反推限定 [0,R] 并识别无解/多解/未收敛。
+- [ ] 资格：只有 comparable 的点估可进 `marginOfSafety`；`scenario`/`non-comparable` 为 null 且差额在 `scenarioMarginOfSafety`。`comparable` 165、scenario 703、non-comparable 53、pointEstimateAllowed 165。
+- [ ] 现金只作交叉核对：主 band 不含 cash/v3；`extendedBand` 单独保存。`cash-conversion` 代理标同一观测 scenario；`V4_CASH_SHORTFALL` <75%、broad `invest` cash 继续降为 scenario；原 v3 `CASH_UNRECONCILED` 不再自动继承。
+- [ ] 折现率证据：一次解析 yield/来源/as-of/premium/floor/cap/fallback；CNY 报告不再带 USD proxy；0/负 yield 按 10% 下限披露；缺失本地 yield 是 fallback 10 并带 RATE_FALLBACK。
+- [ ] 验证状态：最终留出配对0/20、可判定正信号0/7、比较覆盖−33−>blocked；独立发布样本 passed=false/powered=false，可比较0、配对0、比较覆盖−105。`research-preview` 与 `--check-claim` 通过；`independentApproval=false`。
+- [ ] 不是已验证：严格新增资本证据/场景分级使配对较前一轮下降；不得用数值接近市价或在样本内调权重来恢复。
 
 ## 复现命令
 

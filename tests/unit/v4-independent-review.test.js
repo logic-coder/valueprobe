@@ -1,0 +1,175 @@
+import { readFileSync } from 'node:fs'
+import { describe, expect, it } from 'vitest'
+import { fundingConsistentOwnerBand, fundingConsistentOwnerEarnings, impliedOwnerGrowth, presentValue } from '../../src/lib/dcf.js'
+import { quoteAllowsComparison, quoteComparisonAvailability } from '../../src/lib/comparisonEligibility.js'
+import { publishedValue } from '../../src/lib/policy.js'
+import { evaluateV4 } from '../../src/lib/valuationV4.js'
+import { standardizeStock, toStock, unitContextOf } from '../../src/lib/stockRecord.js'
+
+const artifact = JSON.parse(readFileSync('public/data/intrinsic/v4.json', 'utf8'))
+const read = (symbol) => JSON.parse(readFileSync('public/data/' + symbol.replace(':', '-') + '.json', 'utf8'))
+const valueOf = (raw, rates = artifact.rates) => publishedValue(toStock(raw), raw.financials?.annual, { rates, generatedAt: artifact.generatedAt })
+const contour = (value) => ({ value: value.value, band: value.band, comparability: value.inputs.comparability, margin: value.marginOfSafety, cash: value.cash?.value ?? null, eps: value.inputs.eps, growth: value.inputs.growth, discount: value.inputs.discountRate })
+const perShare = (key) => key === 'tangible_book' || key.endsWith('_per_share') || /(^|_)eps($|_)/.test(key)
+const scalePerShare = (row, multiplier) => Object.fromEntries(Object.entries(row).map(([key, value]) => [key, typeof value === 'number' && perShare(key) ? value * multiplier : value]))
+
+describe('independent review repair acceptance', () => {
+  it('keeps the stock, annual history and value invariant to equivalent per-share units', () => {
+    const raw = read('NASDAQ:MSFT')
+    const baseline = valueOf(raw)
+    for (const multiplier of [0.5, 2, 10]) {
+      const scaled = {
+        ...scalePerShare(raw, multiplier),
+        per_share_currency: 'CNY',
+        per_share_fx_to_quote: 1 / multiplier,
+        financials: { ...raw.financials, annual: raw.financials.annual.map((row) => scalePerShare(row, multiplier)) },
+      }
+      const { stock, annual, units } = standardizeStock(scaled)
+      expect(units.fxApplied).toBe(true)
+      expect(units.originalPerShareCurrency).toBe('CNY')
+      expect(stock.per_share_currency).toBe('USD')
+      const converted = publishedValue(stock, annual, { rates: artifact.rates, generatedAt: artifact.generatedAt })
+      expect(contour(converted)).toEqual(contour(baseline))
+      expect(converted.inputs.unitBasis).toMatchObject({ originalPerShareCurrency: 'CNY', perShareCurrency: 'USD', perShareToQuoteFx: 1 / multiplier })
+    }
+  })
+
+  it('keeps ADR/share ratio metadata separate and refuses missing conversion evidence', () => {
+    const tsm = read('NYSE:TSM')
+    const normalized = standardizeStock(tsm)
+    expect(normalized.units.shareRatioToQuote).toBe(tsm.split_to_quote)
+    expect(normalized.units.originalPerShareCurrency).toBe('USD')
+    expect(normalized.units.perShareToQuoteFx).toBe(1)
+    const std = standardizeStock({ ...tsm, per_share_currency: 'CNY', per_share_fx_to_quote: undefined })
+    expect(std.units.issue).toBe('per-share-fx-missing')
+    const refused = publishedValue(std.stock, std.annual, { rates: artifact.rates, generatedAt: artifact.generatedAt })
+    expect(refused.status).toBe('refused')
+    expect(refused.reasons).toContain('UNIT_UNRECONCILED')
+    expect(refused.marginOfSafety).toBeNull()
+    expect(unitContextOf(std.stock).issue).toBe('per-share-fx-missing')
+  })
+
+  it('uses next-year reinvestment timing so a zero-excess-return path is E1/r', () => {
+    for (const terminalGrowthRate of [0, 1, 4, 8]) {
+      const result = fundingConsistentOwnerEarnings({ base: 10, fundingRoe: 10, growth: 9, terminalGrowthRate, discountRate: 10, years: 10, yearsOfTerminalGrowth: 10 })
+      expect(result.fairValue).toBe(109)
+      expect(result.externalFunding).toBe(false)
+    }
+    const noGrowth = fundingConsistentOwnerEarnings({ base: 10, fundingRoe: 10, growth: 0, terminalGrowthRate: 0, discountRate: 10, years: 10, yearsOfTerminalGrowth: 10 })
+    expect(noGrowth.fairValue).toBe(100)
+    const stressed = [8, 9, 10, 11, 12].map((discountRate) => fundingConsistentOwnerEarnings({ base: 10, fundingRoe: 20, growth: 8, terminalGrowthRate: 3, discountRate, years: 10, yearsOfTerminalGrowth: 10 }).fairValue)
+    for (let i = 1; i < stressed.length; i++) expect(stressed[i]).toBeLessThan(stressed[i - 1])
+  })
+
+  it('reports a funding-bounded reverse solver instead of a range-wide bisection guess', () => {
+    const inputs = { base: 10, fundingRoe: 20, growth: 8, terminalGrowthRate: 3, discountRate: 10, years: 10, yearsOfTerminalGrowth: 10 }
+    const target = fundingConsistentOwnerEarnings({ ...inputs, growth: 10 }).rawFairValue
+    const solved = impliedOwnerGrowth({ base: 10, fundingRoe: 20, discountRate: 10, price: target, terminalGrowthRate: 3, years: 10, yearsOfTerminalGrowth: 10 })
+    expect(solved).toMatchObject({ status: 'solved', growth: '10.00', low: 114.98, high: 204.93, roe: 20 })
+    expect(impliedOwnerGrowth({ base: 10, fundingRoe: 20, discountRate: 10, price: target * 100, terminalGrowthRate: 3, years: 10, yearsOfTerminalGrowth: 10 }).status).toBe('outside')
+    expect(impliedOwnerGrowth({ base: 10, fundingRoe: 20, discountRate: 10, price: target, terminalGrowthRate: 3, years: 0, yearsOfTerminalGrowth: 0 }).status).toBe('flat')
+  })
+
+  it('keeps funding ROE unchanged when the discount rate moves by one basis point across the old switch', () => {
+    const raw = read('NYSE:TOL')
+    const rows = [4.9599, 4.9699].map((value) => valueOf(raw, { ...artifact.rates, USD: { ...artifact.rates.USD, value } }))
+    expect(rows[0].inputs.fundingRoe).toBe(rows[1].inputs.fundingRoe)
+    expect(rows[0].inputs.marginalRoe).toBe(rows[1].inputs.marginalRoe)
+    expect(rows[0].inputs.payoutSource).toBe('funding-consistent')
+    expect(rows[1].inputs.payoutSource).toBe('funding-consistent')
+    expect(rows[0].comparability).toBe(rows[1].comparability)
+    expect(rows[0].value).toBeGreaterThan(rows[1].value)
+    expect(rows[0].value - rows[1].value).toBeLessThan(2)
+  })
+
+  it('does not let a point estimate survive unfunded growth', () => {
+    for (const entry of Object.values(artifact.entries)) {
+      if (entry.status !== 'ok' || entry.inputs.valuationPath !== 'owner-funding-consistent' || !(entry.inputs.fundingRoe > 0)) continue
+      if (Math.max(entry.inputs.growth, entry.inputs.terminalGrowthRate) > entry.inputs.fundingRoe) {
+        expect(entry.inputs.pointEstimateAllowed).toBe(false)
+        expect(entry.marginOfSafety).toBeNull()
+      }
+    }
+  })
+
+  it('publishes no numeric margin for scenarios and keeps the difference in its own field', () => {
+    const valued = Object.values(artifact.entries).filter((entry) => entry.status === 'ok')
+    expect(valued.filter((entry) => !entry.inputs.pointEstimateAllowed && entry.marginOfSafety !== null)).toHaveLength(0)
+    expect(valued.some((entry) => !entry.inputs.pointEstimateAllowed && Number.isFinite(entry.scenarioMarginOfSafety))).toBe(true)
+    for (const entry of valued) {
+      if (entry.marginOfSafety === null) continue
+      expect(entry.inputs.pointEstimateAllowed).toBe(true)
+      expect(entry.inputs.comparability).toBe('comparable')
+      expect(quoteAllowsComparison(entry).eligible).toBe(true)
+    }
+    const comparable = valued.find((entry) => entry.inputs.pointEstimateAllowed === true && entry.marginOfSafety !== null)
+    const withoutMargin = { ...comparable, marginOfSafety: null }
+    expect(quoteComparisonAvailability(withoutMargin).eligible).toBe(true)
+    expect(quoteAllowsComparison(withoutMargin).reasons).toContain('PUBLISHED_MARGIN_MISSING')
+  })
+
+  it('labels cash-conversion value as a cash proxy and does not use cash to move a dynamic value', () => {
+    const valued = Object.values(artifact.entries).filter((entry) => entry.status === 'ok')
+    const cashProxy = valued.filter((entry) => entry.inputs.payoutSource === 'cash-conversion')
+    expect(cashProxy.length).toBeGreaterThan(0)
+    expect(cashProxy.every((entry) => entry.inputs.cashEvidence === 'same-observation-cash-proxy')).toBe(true)
+    expect(cashProxy.every((entry) => entry.cash?.independence === 'same-observation')).toBe(true)
+    expect(cashProxy.every((entry) => entry.inputs.pointEstimateAllowed === false)).toBe(true)
+    expect(cashProxy.some((entry) => entry.cash?.value === entry.value)).toBe(true)
+    const raw = read('NASDAQ:MSFT')
+    const base = valueOf(raw)
+    const changed = { ...raw, financials: { ...raw.financials, annual: raw.financials.annual.map((row) => row.free_cash_flow_per_share === null || row.free_cash_flow_per_share === undefined ? row : { ...row, free_cash_flow_per_share: row.free_cash_flow_per_share * 2 }) } }
+    const moved = valueOf(changed)
+    expect(moved.cash.value).not.toBe(base.cash.value)
+    expect(moved.value).toBe(base.value)
+  })
+
+  it('uses the reporting currency rate once, with yield, premium, floor and fallback visible', () => {
+    const raw = read('HKSE:00700')
+    const value = valueOf(raw)
+    expect(value.inputs.reportingCurrency).toBe('CNY')
+    expect(value.inputs.rate).toMatchObject({ currency: 'CNY', yieldPct: 1.5054, source: 'snapshot', proxy: null, equityPremium: 6, floorPct: 10, floorApplied: true })
+    expect(value.inputs.discountRate).toBe(10)
+    expect(value.warnings).toContain('DISCOUNT_FLOOR_APPLIED')
+    const missing = valueOf(raw, { ...artifact.rates, CNY: null })
+    expect(missing.inputs.discountRate).toBe(10)
+    expect(missing.inputs.rate).toMatchObject({ currency: 'CNY', source: 'fallback', value: 10, yieldPct: null, proxy: null, fallbackApplied: true, fallbackReason: 'local-yield-missing' })
+    expect(missing.warnings).toContain('RATE_FALLBACK')
+    expect(missing.marginOfSafety).toBeNull()
+  })
+
+  it('uses the actual earnings base and model-only band in the published inputs', () => {
+    const entry = artifact.entries['NASDAQ:MSFT']
+    const i = entry.inputs
+    expect(i.eps).toBe(i.earningsBase)
+    expect(i.eps).toBe(i.earningsSideBase)
+    expect(i.firstYearEarnings).toBeCloseTo(i.earningsBase * (1 + i.growth / 100), 3)
+    expect(i.firstYearDistributable).toBeCloseTo(i.firstYearEarnings * i.payoutRatio, 2)
+    expect(entry.band).toEqual(fundingConsistentOwnerBand({ base: i.earningsBase, fundingRoe: i.fundingRoe, growth: i.growth, terminalGrowthRate: i.terminalGrowthRate, discountRate: i.discountRate, years: i.years, yearsOfTerminalGrowth: i.yearsOfTerminalGrowth }))
+    expect(entry.extendedBand.low).toBeLessThanOrEqual(entry.band.low)
+    expect(entry.extendedBand.high).toBeGreaterThanOrEqual(entry.band.high)
+    expect(entry.value).toBe(fundingConsistentOwnerEarnings({ base: i.earningsBase, fundingRoe: i.fundingRoe, growth: i.growth, terminalGrowthRate: i.terminalGrowthRate, discountRate: i.discountRate, years: i.years, yearsOfTerminalGrowth: i.yearsOfTerminalGrowth }).fairValue)
+  })
+
+  it('does not fit a trend across a missing fiscal year', () => {
+    const annual = [2016, 2017, 2018, 2020, 2021].map((year, index) => ({ date: `${year}-12-31`, eps_without_nri: 2.4 + index * 0.3, revenue_per_share: 10 }))
+    const v3 = { status: 'ok', value: 30, price: 20, inputs: { base: 2.4, tangibleBook: 24, discountRate: 10, growth: 8, growth5: 20, terminalGrowthRate: 2, years: 10, yearsOfTerminalGrowth: 5 } }
+    const row = fundingConsistentOwnerEarnings({ base: 2.4, fundingRoe: 10, growth: 8, terminalGrowthRate: 2, discountRate: 10, years: 10, yearsOfTerminalGrowth: 5 })
+    expect(row.fairValue).toBeGreaterThan(0)
+    expect(evaluateV4ForTest(annual, v3).inputs.baseTrend).toBeNull()
+  })
+
+  it('re-evaluates the old v3 cash veto in v4 and records coverage truthfully', () => {
+    expect(artifact.coverage.valued).toBe(921)
+    expect(artifact.coverage.refused).toBe(198)
+    const cart = artifact.entries['NASDAQ:CART']
+    expect(cart.status).toBe('ok')
+    expect(cart.reasons).not.toContain('CASH_UNRECONCILED')
+    expect(artifact.entries['NASDAQ:MSFT'].inputs.comparability).toBe('scenario')
+    expect(presentValue(0, 10, 10, 10, 10, 4, 10, false).fairValue).toBeGreaterThan(0)
+  })
+})
+
+function evaluateV4ForTest (annual, v3) {
+  return evaluateV4({ financial_institution: false, classification_basis: 'industry' }, annual, { v3 })
+}

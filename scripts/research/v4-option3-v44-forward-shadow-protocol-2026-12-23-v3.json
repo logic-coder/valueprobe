@@ -1,0 +1,153 @@
+{
+  "schemaVersion": 1,
+  "role": "anchoredCoverageV4.4-forward-shadow-protocol",
+  "registrationId": "v4.4-forward-shadow-2026-12-23-v3",
+  "status": "pre-registered-awaiting-outcomes",
+  "registeredAt": "2026-12-23T06:48:01.854Z",
+  "ledger": {
+    "file": "scripts/research/v4-option3-v44-forward-shadow-ledger-2026-12-23-v3.json",
+    "sha256": "4ce791e89b45d72f6ec3a7c4e449673112d936ad0b49af38080c7691c0490c8e",
+    "rows": 224,
+    "candidateSignals": 35,
+    "baselineSignals": 224
+  },
+  "candidateId": "anchoredCoverageV4.4-comparableBothMargin10",
+  "candidatePolicyVersion": "v4.4-comparable-both-margin-10",
+  "candidateSpec": {
+    "file": "public/data/signals.json",
+    "sha256": "4759868562f47a1ac19303b3317e1d09dde600cbcd21e3f56c83825e82f9ad51",
+    "policyVersion": "v4"
+  },
+  "snapshotDate": "2026-12-23",
+  "entryAt": "2026-12-23",
+  "cohort": {
+    "name": "ValueProbe independent-review repair snapshot 2026-12-23 — V4.4 forward shadow",
+    "population": "Every baseline V3-positive signal on this snapshot (224), plus the whole current V4.4 active signal list (35, all a strict subset of baseline). 35 candidate issuer clusters, 216 baseline issuer clusters; 189 V3-only signals are retained in the union.",
+    "candidateSignals": 35,
+    "candidateIssuerClusters": 35,
+    "baselineSignals": 224,
+    "baselineIssuerClusters": 216,
+    "v3OnlySignals": 189,
+    "pointEstimateAllowedCandidateSignals": 35,
+    "cohortRule": "No outcome-based or after-the-fact filtering. All 224 baseline V3-positive rows remain, including the 189 filtered out by V4.4; no replacements or additions after registration. Snapshot is the model-repair batch 9f449e67e905a92a597bd2895cfd5284f41a5493048acb51db7b867be105c771.",
+    "sourceSignals": {
+      "file": "public/data/signals.json",
+      "sha256": "4759868562f47a1ac19303b3317e1d09dde600cbcd21e3f56c83825e82f9ad51"
+    },
+    "sourceBaseline": {
+      "file": "public/data/intrinsic/v3-current.json",
+      "sha256": "f27506bb187bc218f7aa42d6fe36b28cb0bc4faacd06bc1cc888e1767132e36e"
+    },
+    "sourceV4": {
+      "file": "public/data/intrinsic/v4.json",
+      "sha256": "b254bb0dbb4e19da9616ee5c601e969b6dbcade14d3dd9e02c21861d2f7d6b33"
+    },
+    "issuerClustering": "Use ledger issuerKey: v4.crossListing A/H pairs share ISSUER:<id>; all other symbols are singletons. 0 linked candidate issuer groups; no duplicate candidate issuer group at this snapshot."
+  },
+  "primaryEstimand": {
+    "definition": "baselinePrimaryRate(V3) - candidatePrimaryRate(V4.4) among signal-bearing outcome-resolved issuers (union of V3 and candidate signals).",
+    "signalRules": {
+      "baseline": "v3.value > price",
+      "candidate": "v3 and v4 both quote-comparable on the same security, currency, price and quote date, both safety margins >=0.10 using integer decimal comparison, and v4.pointEstimateAllowed===true; anchoredValue=v4.value only, no v3 fallback."
+    },
+    "rateDefinition": "overturned / (supported + overturned + continuation-dependent) among outcome-resolved signals.",
+    "clusterRule": "Issuer is the bootstrap cluster (ledger issuerKey). A selected cluster contributes all its signal rows; linked A/H share classes remain two signals but travel together in resampling.",
+    "bootstrap": {
+      "seed": 7795529,
+      "replicates": 2000,
+      "confidence": 0.95,
+      "sided": "one-sided lower",
+      "quantile": "nearest-rank empirical percentile sortedDraws[ceil(p*N)-1]",
+      "validReplicatesRule": "Record validReplicates; require at least 1800 valid draws (90%) before reading the interval."
+    },
+    "decision": "pass iff point estimate > 0 AND lower95 > 0 (strict)."
+  },
+  "safetyGates": {
+    "minimumResolvedSignals": {
+      "threshold": 7,
+      "definition": "outcome-resolved candidate signals >= 7"
+    },
+    "maximumUnresolvedShare": {
+      "threshold": 0.25,
+      "definition": "unresolved candidate signals / all candidate signals <= 0.25"
+    },
+    "economicMargin": {
+      "threshold": 0.02,
+      "definition": "primary estimate >= 0.02"
+    },
+    "maximumRefusalRate": {
+      "threshold": 0.25,
+      "definition": "(quote-matched entry rows - v3 estimates) / quote-matched entry rows <= 0.25"
+    },
+    "maximumMissedOpportunityRegression": {
+      "threshold": 0.05,
+      "definition": "candidate missedOpportunityRate - baseline missedOpportunityRate <= 0.05; supported outcomes among resolved estimates"
+    },
+    "maximumSubgroupOverturnRegression": {
+      "threshold": 0.05,
+      "definition": "same Stage-3 powered-cell procedure as the 2013Q1 gate: minimum subgroup size 5, powered cells and powered leave-one-sector-out cells must be within +0.05 regression."
+    },
+    "minimumSectorSignals": {
+      "threshold": 5,
+      "definition": "at least one powered subgroup and minimum candidate-resolved signals in powered subgroups >= 5"
+    },
+    "minimumPaired": {
+      "threshold": 20,
+      "definition": "outcome-resolved union signal clusters >= 20"
+    },
+    "comparisonCoverageSizing": {
+      "definition": "All candidate rows are v4-point and quote-comparable; no unknown fallback value is used in the candidate definition."
+    }
+  },
+  "outcomeDefinition": {
+    "evaluator": "scripts/research/v4-ten-year-safety-margin.mjs::buildTenYearOutcome and classifyTenYearCash; same definitions used by the 2013Q1 one-shot score.",
+    "horizon": "Require ten consecutive post-entry fiscal years after entryAt 2026-12-23 (requireFullDecade convention); maturity line is the tenth anniversary 2036-12-23. The shortest qualifying window ending after the maturity line is the formal read.",
+    "discountRate": "Use each frozen entry v4.inputs.discountRate; no rate forecast or update after entry.",
+    "cashData": "First-filed annual operating cash flow and capex per share basis, with the same share/corporate-action evidence and first-filing rules; unresolved evidence is retained.",
+    "missingOutcome": "Keep every signal in the ledger. Missing evidence is unresolved and affects maximumUnresolvedShare; never impute outcomes away or swap issuers.",
+    "interimCheckpoints": [
+      {
+        "at": "2027-12-23",
+        "months": 12
+      },
+      {
+        "at": "2029-12-23",
+        "months": 36
+      },
+      {
+        "at": "2031-12-23",
+        "months": 60
+      }
+    ],
+    "interimRule": "Interim checkpoints are descriptive only. They cannot pass, fail, or replace the mature one-shot result; no early decisions or threshold adaptation.",
+    "formalRead": "One-shot at the shortest qualifying ten-consecutive-FY window ending after 2036-12-21, using only evidence available and filed by the read date; no supplementation after reading."
+  },
+  "decisionRule": "At the mature one-shot score: if primaryEstimand passes and all safety gates pass, record forward-confirmation-passed. Otherwise record forward-confirmation-failed and restore the V3 baseline (retain V3 rollback path); no threshold, cohort or denominator change.",
+  "preReadGateInputs": {
+    "universe": 1119,
+    "quoteMatchedEntryRows": 1119,
+    "valued": 921,
+    "refused": 198,
+    "maximumRefusalRateObserved": 0.1769436997319035,
+    "maximumRefusalRatePasses": true,
+    "comparisonCoverageSizingPasses": true,
+    "minimumResolvedSignals": "pending outcomes",
+    "maximumUnresolvedShare": "pending outcomes",
+    "economicMargin": "pending outcomes",
+    "maximumMissedOpportunityRegression": "pending outcomes",
+    "maximumSubgroupOverturnRegression": "pending outcomes",
+    "minimumSectorSignals": "pending outcomes",
+    "minimumPaired": "pending outcomes"
+  },
+  "openItems": [
+    "Sector labels for the 224-signal union are not in the production artifact. Before the first outcome read, freeze SEC SIC division labels with the same sectorFor mapping as the 2013Q1 gate; do not choose labels using outcomes.",
+    "CIK-to-symbol linkage is not in the production artifact; current issuer clusters rely on frozen crossListing pairs. Verify CIK linkage before using later EDGAR facts.",
+    "This is a forward prospective cohort, not a genuinely untouched historical independent sample. Its 35 signals were already observed at registration; do not call it out-of-sample confirmation."
+  ],
+  "noOutcomeYet": {
+    "outcomesResolved": 0,
+    "awaitingOutcome": 224,
+    "latestPeriod": "2026-12-03",
+    "note": "The snapshot publish latestPeriod 2026-12-03 is before entryAt 2026-12-23. No post-entry outcome exists at registration."
+  }
+}

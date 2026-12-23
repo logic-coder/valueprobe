@@ -26,9 +26,10 @@ it('suppresses default margins for scenario and non-comparable values in both de
   }
   const { release } = request('meta.json')
   const { entries } = request(release + '/summary.json')
-  const rows = Object.values(raw.entries).filter(entry => Number.isFinite(entry.marginOfSafety))
+  const rows = Object.values(raw.entries).filter(entry => entry.status === 'ok')
   for (const allowed of [true, false]) {
-    const original = rows.find(entry => entry.inputs.pointEstimateAllowed === allowed)
+    const original = rows.find(entry => entry.inputs.pointEstimateAllowed === allowed &&
+      (allowed ? Number.isFinite(entry.marginOfSafety) : entry.marginOfSafety === null))
     const { entry } = request(release + '/' + original.symbol.replace(':', '-') + '.json')
     const expected = { value: original.value, marginOfSafety: allowed ? original.marginOfSafety : null, inputs: { pointEstimateAllowed: allowed } }
     expect(entries[original.symbol]).toMatchObject(expected)

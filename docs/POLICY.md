@@ -1,14 +1,14 @@
 # 公开口径 v4（public policy v4）
 
-> 2026-12-23 模型恒等式修复：现行公式为随增长淡出的派息恒等式与现金交叉核对，不再是固定 2/3 混合；尚未展开的下文句子如与 [V4_MODEL_REPAIR_2026-12-23.md](V4_MODEL_REPAIR_2026-12-23.md) 或 [CALCULATION.md](CALCULATION.md) 的 v4 现节冲突，以现节为准。
+> 2026-12-23 独立评审修复：现行 v4 把单位标准化、下一年的再投资时点、由证据决定的新增资本回报、独立现金核对、最终才给公开边际和逐项折现率证据一起收口。此前 D76 的“序列化水平等效基数”搬到页面试算、按折现率切换 fundingRoe、部分代理路径用同一笔现金当作独立现金等做法已退役。下文如与 [CALCULATION.md](CALCULATION.md) 的 v4 现节或 [V4_INDEPENDENT_REVIEW_REPAIR_2026-12-23.md](V4_INDEPENDENT_REVIEW_REPAIR_2026-12-23.md) 冲突，以现节和代码为准。
 
 这份文档说明 `src/lib/policy.js` 里冻结的口径。**代码是唯一事实源**：参数、拒绝码和警告码都从该模块读取；本文的数字若与 `public/data/intrinsic/v4.json` 或 `src/lib/policy.js` 不一致，以代码与发布值文件为准。`public/data/intrinsic/v1.json`、`v2.json`、`v3.json` 是已冻结的发布值，保留复现。v3 的盈利基线与增速、折现仍是 v4 的内层基线；v4 按与增长一致的派息恒等式扣减再投资并把现金只作交叉核对，再给出可比性分级，**没有替换 v3 的公式**。v4 另加盈利趋势修正、金融机构超额 ROE 久期和按报告币种的终值。
 
 v4 已按所有者批准的例外在 2026-12-07 上线为默认口径，仍属实验发布。`POLICY_VERSION` 为 v4 后应用程序读取 v4 工件；替换结论、未满足条件和回滚办法见 `RELEASE_V4.md`。v3 仍是研究冻结基线：`policyValue()` 与 `POLICY_V1` 保持 v3 语义，研究脚本按 `POLICY_V3_VERSION` 取版本标签。
 
-修改 `POLICY_V4`（含其共享的 `POLICY_V1` 块）或生产算法模块源码（`valuationV4.js`、`dcf.js`、`stockRecord.js`、`riskFree.js`）会改变发布数字。必须同时更新 `revision` 修订字段（含增量回报、留存、对称现金、趋势修正、超额 ROE 久期、连续折现、按币种终值、零增速终值）、重算并更新对应的 `POLICY_V4_HASH` / `POLICY_V1_HASH`，再运行 `npm run intrinsic`；否则 `npm run verify:data` 会以 `policy hash pinned` 失败。拒绝码与警告码只增不改：新增用新代码，不复用、不重编号。
+修改 `POLICY_V4`（含其共享的 `POLICY_V1` 块）或生产算法模块源码（`valuationV4.js`、`dcf.js`、`stockRecord.js`、`riskFree.js`、`comparisonEligibility.js`）会改变发布数字。必须同时更新 `revision` 修订字段（含增量回报、留存、对称现金、趋势修正、超额 ROE 久期、连续折现、按币种终值、零增速终值）、重算并更新对应的 `POLICY_V4_HASH` / `POLICY_V1_HASH`，再运行 `npm run intrinsic`；否则 `npm run verify:data` 会以 `policy hash pinned` 失败。拒绝码与警告码只增不改：新增用新代码，不复用、不重编号。
 
-本地 v4 发布候选修订以 `POLICY_V4.revision` 为准，包含增量回报与留存、对称现金权重、阈值、财年连续性、趋势与超额 ROE 久期、连续折现、按报告币种终值、金融机构路由证据、估值可比性、零增速终值和终值披露。v4 政策哈希 `fc48ae6ea67f84cc32b99424383bc0a950c80b08763cbf13a64f907a79004c50`，内层 v3 基线哈希 `5c2a3859dd7605cbdce1076d1ed58e1f362f61bfed41c859fcfca83458c9a91b`。`calGr2fv` 与 v1 / v2 / v3 工件冻结。
+本地 v4 发布候选修订以 `POLICY_V4.revision` 为准，包含增量回报与留存、对称现金权重、阈值、财年连续性、趋势与超额 ROE 久期、连续折现、按报告币种终值、金融机构路由证据、估值可比性、零增速终值和终值披露。v4 政策哈希 `84ecf96b8546f19ed19dfa5ea7915b95c614fdc46ac5cfb88b02e8fb6be9a0e9`，内层 v3 基线哈希 `5c2a3859dd7605cbdce1076d1ed58e1f362f61bfed41c859fcfca83458c9a91b`。`calGr2fv` 与 v1 / v2 / v3 工件冻结。
 
 ## 1. 口径参数
 

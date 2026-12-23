@@ -17,10 +17,10 @@ describe('v4 unit-refusal audit', () => {
     expect(audit.summary.currencyOnlyBasisPassed).toEqual(['NASDAQ:TCOM', 'NYSE:AMX', 'NYSE:IX'])
   })
 
-  it('does not turn the 15 hypothetical values into installed coverage', () => {
-    expect(audit.summary.clearedFlagCounterfactual).toMatchObject({ wouldBeValued: 15, wouldBePointEstimate: 5, wouldRemainOtherRefusal: 21, wouldRemainUnitRefused: 7 })
-    expect(audit.summary.clearedFlagCandidateSymbols).toHaveLength(15)
-    expect(artifact.coverage).toMatchObject({ valued: 898, refused: 221 })
+  it('does not turn the 18 hypothetical values into installed coverage', () => {
+    expect(audit.summary.clearedFlagCounterfactual).toMatchObject({ wouldBeValued: 18, wouldBePointEstimate: 1, wouldRemainOtherRefusal: 18, wouldRemainUnitRefused: 7 })
+    expect(audit.summary.clearedFlagCandidateSymbols).toHaveLength(18)
+    expect(artifact.coverage).toMatchObject({ valued: 921, refused: 198 })
   })
 
   it('pins the audit to the current v4 bytes', () => {
