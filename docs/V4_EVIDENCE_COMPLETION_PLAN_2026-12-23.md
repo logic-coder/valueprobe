@@ -87,7 +87,7 @@
 
 ### 第十轮：CASH_UNAVAILABLE 的单一 blocker 46 条分类
 
-CASH_UNAVAILABLE 是第二大单一 blocker（46条）。逐条看最近3财年 `free_cash_flow_per_share`：**22条**存在 FCF 或 OCF/capex 输入 null（其中22条均为 OCF 或 capex 组件缺失，不是已算好的 FCF 单独丢失），**24条**是正值但至少一年≤0（规则要求最近三年均正），即不是缺数而是经济证据不支持。22条全部有SEC companyfacts URL，下一步按 cash 所需的 OCF/capex/股数原始 fact 与期间条件核对；24条不补数、保留 scenario。没有改阈值或写回快照。
+CASH_UNAVAILABLE 是第二大单一 blocker（46条）。逐条看最近3财年 `free_cash_flow_per_share`：**22条**存在 FCF 或 OCF/capex 输入 null（其中22条均为 OCF 或 capex 组件缺失，不是已算好的 FCF 单独丢失），**24条**有完整三年 FCF，但三年中位数≤0（`normalizedCash` 只要求中位数>0，允许一年为负），即不是缺数而是经济证据不支持。22条全部有SEC companyfacts URL，下一步按 cash 所需的 OCF/capex/股数原始 fact 与期间条件核对；24条不补数、保留 scenario。没有改阈值或写回快照。
 
 
 ### 第十一轮：22 条 CASH_UNAVAILABLE 缺输入对 reporting units 修复无响应
@@ -103,3 +103,8 @@ CASH_UNAVAILABLE 是第二大单一 blocker（46条）。逐条看最近3财年 
 ### 第十三轮：FANG 的 capex 缺在未纳入的油气类 concept
 
 NASDAQ:FANG 的 OCF fact 齐全（2023 5.92b、2024 6.413b、2025 8.758b），但 `capex_per_share` null。SEC 里只有 `PaymentsToAcquireOilAndGasProperty`、`PaymentsToExploreAndDevelopOilAndGasProperties`、`PaymentsToAcquireOilAndGasEquipment` 等油气资本支出概念；现有 `CAPEX_CONCEPTS`/`OIL_AND_GAS_CAPEX` 未识别它们（也出现了 `CapitalExpendituresIncurredButNotYetPaid`，不能直接替代现金 capex）。这意味着 22 条中的缺失有一部分是概念映射不足，不是没有来源。下一步需按 same-filing、同年期核对是否能将相关油气概念相加（避免把收购与维护 capex 混淆），先选至少一个 fully-covered 公司验证 FCF 转正再回填。
+
+
+### 第十四轮：22 条 CASH_UNAVAILABLE 的精确期 SEC 候选值与概念缺口
+
+按 `date` 的月份重新核对 22 条缺输入记录：22 家都有同月 OCF FY fact；只有 11 家有同月 capex 候选，且候选只落在 `CapitalExpendituresIncurredButNotYetPaid`、`PaymentsToAcquireOilAndGasProperty`、`PaymentsToExploreAndDevelopOilAndGasProperties`、`PaymentsToAcquireOilAndGasEquipment`、`PaymentsToAcquireOilAndGasPropertyAndEquipment` 五个 concept；现有 `CAPEX_CONCEPTS` 的常规五类没有一条命中。且“已发生但未付”的 `CapitalExpendituresIncurredButNotYetPaid` 不是现金 capex，需先剔除。候选值存 [v4-sec-cash-candidate-values-2026-12-23.json](../scripts/research/v4-sec-cash-candidate-values-2026-12-23.json)。FANG 的 OCF 6.413B(2024)、8.758B(2025)，`PaymentsToAcquireOilAndGasProperty` 8.92B、5.938B；`PaymentsToExploreAndDevelopOilAndGasProperties` 2.867B、3.523B，直接全加会使 median FCF 仍≤0，需按同 filing 口径并入，不可简单相加。

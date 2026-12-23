@@ -794,7 +794,7 @@ EDGAR 有些公司的年度加权平均股数全部按百万或千股申报；�
 
 ### D90 · 2026-12-23 CASH_UNAVAILABLE 单一 blocker 分类
 
-46条 CASH_UNAVAILABLE single blocker：22条 FCF/OCF/capex 输入缺失（全部有 SEC来源），24条是最近三年FCF至少一年≤0(真实证据；不补)。下一阶段先处理22条缺输入，24条继续scenario。
+46条 CASH_UNAVAILABLE single blocker：22条 FCF/OCF/capex 输入缺失（全部有 SEC来源），24条有三年FCF但中位数≤0(真实证据；不补)。下一阶段先处理22条缺输入，24条继续scenario。
 
 ### D91 · 2026-12-23 CASH_UNAVAILABLE 22条按已有units重取仍无FCF增益
 
@@ -807,3 +807,7 @@ EDGAR 有些公司的年度加权平均股数全部按百万或千股申报；�
 ### D93 · 2026-12-23 FANG capex 缺在未纳入的油气 concept
 
 FANG 的 OCF FY fact 齐全，但 capex null；SEC只有 PaymentsToAcquireOilAndGasProperty / PaymentsToExploreAndDevelopOilAndGasProperties / PaymentsToAcquireOilAndGasEquipment，现有 CAPEX_CONCEPTS 不包含。缺的数据需评估同filing适配，不是无来源；未写snapshot。
+
+### D94 · 2026-12-23 CASH_UNAVAILABLE 精确期候选与概念缺口；更正 median 规则
+
+CASH_UNAVAILABLE 24条为三年FCF中位≤0（并非要求三年全正；`normalizedCash` 只要求median>0）。22条缺输入中，全部有同月 OCF FY fact；11家有同月 capex 候选但只在油气/应计类5个未纳入 CAPEX_CONCEPTS 的概念里（CapitalExpendituresIncurredButNotYetPaid 不能当现金 capex）。保存候选 `v4-sec-cash-candidate-values-2026-12-23.json`；FANG若直接相加仍 median≤0，需按同filing口径。未改规则/未回填。
