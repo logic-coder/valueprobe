@@ -58,9 +58,9 @@ describe('production signals match delivery and the independent rule', () => {
     const expected = Object.keys(v4).filter(independentlyEligible).sort()
     const actual = qualifiedRows.map((row) => row.symbol).sort()
     expect(actual).toEqual(expected)
-    expect(actual).toHaveLength(85)
+    expect(actual).toHaveLength(54)
     const legacy = new Set(baselineSignals.rows.map((row) => row.symbol))
-    expect(expected.filter((symbol) => !legacy.has(symbol))).toEqual(['NYSE:GIS', 'NYSE:WMS'])
+    expect(expected.filter((symbol) => !legacy.has(symbol))).toEqual(['NYSE:ANF', 'NYSE:DVN', 'NYSE:GIS', 'NYSE:WMS'])
     expect(signals.summary.signals).toBe(signals.state === 'paused' ? 0 : expected.length)
     expect(signals.summary.retainedSignals ?? expected.length).toBe(expected.length)
   })
@@ -104,8 +104,8 @@ describe('production signals match delivery and the independent rule', () => {
         hidden += 1
       }
     }
-    expect(comparable).toBe(628)
-    expect(hidden).toBe(1119 - 628)
+    expect(comparable).toBe(462)
+    expect(hidden).toBe(1119 - 462)
   })
 
   it('pins the named samples from the remediation handoff', () => {
@@ -113,9 +113,9 @@ describe('production signals match delivery and the independent rule', () => {
     expect(summary['NASDAQ:CMCSA']).toMatchObject({ comparisonEligible: true, marginOfSafety: v4['NASDAQ:CMCSA'].marginOfSafety })
     expect(summary['HKSE:01109']).toMatchObject({ comparisonEligible: false, marginOfSafety: null })
     expect(summary['HKSE:01211']).toMatchObject({ comparisonEligible: false, marginOfSafety: null })
-    expect(summary['NASDAQ:MSFT']).toMatchObject({ comparisonEligible: true, marginOfSafety: v4['NASDAQ:MSFT'].marginOfSafety })
-    expect(summary['HKSE:00001'].comparisonEligible).toBe(true)
-    expect(summary['HKSE:00001'].marginOfSafety).toBe(v4['HKSE:00001'].marginOfSafety)
+    expect(summary['NASDAQ:MSFT']).toMatchObject({ comparisonEligible: false, marginOfSafety: null })
+    expect(summary['HKSE:00001'].comparisonEligible).toBe(false)
+    expect(summary['HKSE:00001'].marginOfSafety).toBeNull()
     expect(PRODUCTION_SIGNAL_RULE.thresholds.v4Margin).toBe(0.1)
   })
 })

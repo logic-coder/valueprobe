@@ -75,18 +75,20 @@ describe('legal messages', () => {
   it('describes the cash base and uncertain-growth terminal without overstating them', () => {
     const zh = legalMessages['zh-hans']
     const en = legalMessages['en-us']
-    expect(zh.method_cash_upside).toContain('中位数为正')
+    expect(zh.method_cash_upside).toContain('中位数须为正')
     expect(zh.method_cash_upside).not.toContain('均须为正')
-    expect(en.method_cash_upside).toContain('provided that their median is positive')
+    expect(en.method_cash_upside).toContain('median free-cash-flow figure must be positive')
     expect(en.method_cash_upside).not.toContain('consecutive positive fiscal years')
+    expect(zh.method_cash_upside).toContain('现金只作交叉核对')
+    expect(en.method_cash_upside).toContain('Cash is a cross-check only')
     const enText = JSON.parse(read('src/i18n/en-US.json'))
     expect(enText.basis_line).toContain('Per-share base')
     expect(enText.basis_line).not.toContain('EPS {base}')
     for (const message of [zh.method_rule_growth, zh.method_rule_horizon, zh.method_rule_band]) {
       expect(message).toContain('0%')
     }
-    expect(zh.method_rule_band).toContain('默认值与区间各情景的终值增速均为 0%')
-    expect(en.method_rule_band).toContain('terminal growth is 0% for the default and every range scenario')
+    expect(zh.method_rule_band).toContain('终值增速按报告币种的长期假设')
+    expect(en.method_rule_band).toContain('Terminal growth follows the reporting currency')
     expect(zh.warning_NO_WINDOW_ZERO_START).toContain('报告币种的默认终值增速')
     expect(en.warning_NO_WINDOW_ZERO_START).toContain('reporting currency')
     expect(enText.dcf_terminal_desc).not.toContain('default growth rate of 4%')

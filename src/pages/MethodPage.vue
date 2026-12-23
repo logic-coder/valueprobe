@@ -217,7 +217,7 @@ const v4ClaimMessage = V4_PUBLICATION_CLAIM === 'validated' ? 'method_v4_validat
 const summary = policySummary()
 const bandSpread = POLICY_V1.band.discountSpread
 const cashModelNote = computed(() => summary.ownerModel
-  ? t('method_cash_upside', { threshold: summary.revision.cashLeadThresholdPct, weight: Math.round(summary.revision.ownerModelWeight * 100) })
+  ? t('method_cash_upside', { disagreement: summary.revision.modelDisagreementPct })
   : t('method_cash_baseline'))
 
 const parameterRows = computed(() => [

@@ -32,7 +32,7 @@ describe('v4 refusal root-cause ledger', () => {
 
   it('keeps counterfactual probes labelled and internally consistent', () => {
     expect(report.probes.unitFlagCleared.summary).toMatchObject({ total: 43, wouldBeValued: 15, wouldBePointEstimate: 5, wouldRemainOtherRefusal: 21, wouldRemainUnitRefused: 7 })
-    expect(report.probes.sbcAdjustedCash.summary).toMatchObject({ testedEntries: 887, testedCashConflictRows: 43, untestedCashConflictRows: 1, cashConflictCleared: 16, cashConflictClearedPointEstimate: 7, cashConflictStillRefused: 27 })
+    expect(report.probes.sbcAdjustedCash.summary).toMatchObject({ testedEntries: 887, testedCashConflictRows: 43, untestedCashConflictRows: 1, cashConflictCleared: 16, cashConflictClearedPointEstimate: 3, cashConflictStillRefused: 27 })
   })
 
   it('pins the report to the exact v4 artifact bytes it describes', () => {

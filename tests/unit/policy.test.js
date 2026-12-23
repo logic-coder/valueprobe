@@ -530,7 +530,7 @@ describe('the committed artifact is what the policy produces', () => {
     expect(e['NYSE:BEKE']).toMatchObject({ status: 'ok', inputs: { reportingCurrency: 'CNY', perShareCurrency: 'USD', epsLatest: 0.37 } })
     expect(e['NYSE:BEKE'].warnings).not.toContain('SHARE_BASIS_UNVERIFIED')
     expect(e['NYSE:BRK.B']).toMatchObject({ comparisonStatus: 'cash_scenario', marginOfSafety: null })
-    expect(e['NASDAQ:MNST']).toMatchObject({ status: 'ok', value: 14.79, marginOfSafety: -194.59, inputs: { epsLatest: 1.94, eps: 1.6244 } })
+    expect(e['NASDAQ:MNST']).toMatchObject({ status: 'ok', value: 18.02, marginOfSafety: -141.79, inputs: { epsLatest: 1.94, eps: 1.426 } })
     expect(e['NASDAQ:MNST'].comparisonStatus).toBeUndefined()
     const unverified = Object.values(e).filter(entry => entry.warnings.includes('SHARE_BASIS_UNVERIFIED'))
     expect(unverified.length).toBeGreaterThan(0)
@@ -552,22 +552,22 @@ describe('the committed artifact is what the policy produces', () => {
     const entry = (symbol) => artifact.entries[symbol]
     expect(entry('SHSE:601398')).toMatchObject({ status: 'ok', value: 10.72 })
     expect(entry('SHSE:601398').inputs.model).toBe('residual')
-    expect(entry('NASDAQ:AAPL').value).toBe(136.65)
+    expect(entry('NASDAQ:AAPL').value).toBe(148.09)
     expect(entry('NYSE:TSM')).toMatchObject({
-      value: 114.7, earningsDate: '2025-12-31', earningsPeriod: 'FY',
-      inputs: { eps: 4.2242, epsLatest: 10.65, reportingCurrency: 'TWD', perShareCurrency: 'USD' },
+      value: 173.96, earningsDate: '2025-12-31', earningsPeriod: 'FY',
+      inputs: { eps: 6.4065, epsLatest: 10.65, reportingCurrency: 'TWD', perShareCurrency: 'USD' },
     })
     expect(entry('NASDAQ:PDD')).toMatchObject({
-      status: 'ok', value: 118.96, price: 87.74, marginOfSafety: 26.24,
-      inputs: { epsLatest: 9.44, eps: 9.1533, reportingCurrency: 'CNY', perShareCurrency: 'USD', discountRate: 10 },
+      status: 'ok', value: 107.81, price: 87.74, marginOfSafety: 18.62,
+      inputs: { epsLatest: 9.44, eps: 8.295, reportingCurrency: 'CNY', perShareCurrency: 'USD', discountRate: 10 },
     })
-    expect(entry('HKSE:00700')).toMatchObject({ status: 'ok', value: 215.62, warnings: expect.arrayContaining(['CASH_MIDPOINT']) })
+    expect(entry('HKSE:00700')).toMatchObject({ status: 'ok', value: 299.58, warnings: expect.arrayContaining(['CASH_MIDPOINT']) })
     expect(entry('NASDAQ:INTC')).toMatchObject({ status: 'refused', value: null })
     expect(entry('NASDAQ:INTC').reasons).toEqual(expect.arrayContaining(['NON_POSITIVE_EPS', 'NO_GROWTH']))
     expect(entry('NASDAQ:INTC').warnings).not.toContain('THROUGH_CYCLE_BASE')
     expect(entry('NYSE:GPC')).toMatchObject({ status: 'ok' })
     expect(entry('NYSE:GPC').value).not.toBe(1.13)
-    expect(entry('NYSE:GPC').value).toBe(39.94)
+    expect(entry('NYSE:GPC').value).toBe(42.51)
     expect(entry('NYSE:GPC').warnings).toContain(WARNING.REGIME_UNCERTAIN)
     expect(entry('NYSE:GPC').warnings).not.toContain(WARNING.THROUGH_CYCLE_BASE)
     expect(entry('NYSE:GPC')).toMatchObject({
@@ -575,15 +575,15 @@ describe('the committed artifact is what the policy produces', () => {
         epsLatest: expect.any(Number),
         epsNormalized: expect.any(Number),
         cashMedian: expect.any(Number),
-        baseKind: expect.stringMatching(/^(midpoint|normalized|normalized-cash|earnings-cash-agreement|earnings-cash-divergence|cash|latest|latest-fiscal|repeatable|persistent-step|through-cycle|short-history|median-fallback|cash-confirmed-fallback)$/),
+        baseKind: expect.stringMatching(/^(midpoint|normalized|normalized-cash|earnings-cash-agreement|earnings-cash-divergence|owner-earnings|earnings-proxy|cash|latest|latest-fiscal|repeatable|persistent-step|through-cycle|short-history|median-fallback|cash-confirmed-fallback)$/),
       }),
     })
-    expect(entry('NASDAQ:AAPL').inputs.baseKind).toBe('earnings-cash-agreement')
-    expect(entry('NYSE:GPC').inputs.baseKind).toBe('normalized-cash')
+    expect(entry('NASDAQ:AAPL').inputs.baseKind).toBe('owner-earnings')
+    expect(entry('NYSE:GPC').inputs.baseKind).toBe('earnings-proxy')
     expect(entry('NYSE:GPC').inputs.payoutSource).toBe('assumed-full')
     expect(entry('SHSE:601398').inputs.baseKind).toBe('normalized')
     expect(entry('SHSE:601398').value).toBe(10.72)
-    expect(entry('NASDAQ:FISV')).toMatchObject({ status: 'ok', value: 156.73 })
+    expect(entry('NASDAQ:FISV')).toMatchObject({ status: 'ok', value: 132.81 })
     expect(entry('NASDAQ:FISV').warnings).not.toContain(WARNING.REGIME_UNCERTAIN)
     expect(entry('NASDAQ:FISV').reasons).not.toContain(REASON.UNSTABLE_BASE_REGIME)
     expect(entry('NYSE:V')).toMatchObject({ status: 'refused', value: null })
@@ -611,7 +611,7 @@ describe('the committed artifact is what the policy produces', () => {
     expect(artifact.crossListing).toHaveLength(9)
     const byd = artifact.crossListing.find((row) => row.id === 'BYD')
     expect(byd.status).toBe('input-mismatch')
-    expect(byd.valueDiffPct).toBeCloseTo(-75.11, 2)
+    expect(byd.valueDiffPct).toBeCloseTo(-52.48, 2)
   })
 })
 

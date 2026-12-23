@@ -5,7 +5,7 @@
 **准备者**：实现者（所有者自验，非独立复核）
 **独立复核状态**：未完成。`independentApproval=false`。所有者工程见证 ≠ 独立复核；所有者参与了 v4 实现，不能作为独立复核人。GO 前必须由未参与 v4 实现的非实现者完成独立复核。
 
-**验证报告状态**：`eligible-for-independent-review`，`promotion.blockers=[]`。独立复核仍未完成（`independentApproval=false`），这是独立状态，不是实证失败。十年检验 10 项全过；公开主张仍为 `research-preview`，因为独立发布样本还没有通过。
+**验证报告状态**：2026-12-23 模型恒等式修复后为 `blocked`，`promotion.blockers=[V4_RESEARCH_PRIMARY_MARGIN_NOT_MET, V4_RESEARCH_SAMPLE_INSUFFICIENT]`；十年检验未过。独立复核仍未完成（`independentApproval=false`）。公开主张仍为 `research-preview`。
 
 ---
 
@@ -35,11 +35,11 @@ npm run research:v4:research:check
 | 项目 | SHA-256 |
 |------|---------|
 | 提交 | `65eeaed65acdc4d0a501bc244d86d91e13b73af9` |
-| POLICY_V4_HASH | `d4373998216b7f5f90b5c41732f0721cfe3b6385a6d537db6b3e895ce04dc152` |
+| POLICY_V4_HASH | `fc48ae6ea67f84cc32b99424383bc0a950c80b08763cbf13a64f907a79004c50` |
 | POLICY_V1_HASH | `5c2a3859dd7605cbdce1076d1ed58e1f362f61bfed41c859fcfca83458c9a91b` |
-| v4 工件 | `64bf65d59f5226489cf0784c4b5efc620190336dd27123948e990e8cda51a3c5` |
-| 研究验证报告 | `3d67eaad369e3fe214e640800159ac1c88c92ed85065ec9d13595bbf706d9636` |
-| 发布样本评分 | `b8a0da75c63894da5d29fcd112da0b9900f7312624c86b1c16fd97f1cb402c8d` |
+| v4 工件 | `91090ad507bcde3acbfe5b57c088ef699f67656502763b31397fd42601752ade` |
+| 研究验证报告 | `e2251aca45f7e767255649ae3f94a17f3eaf7b93f961023a285eb64ebb1860bb` |
+| 发布样本评分 | `2fddeb178d7d339fa96f77796e50ba7ad8ab9a3a14bfe8f5d5b6616bef353088` |
 
 ---
 

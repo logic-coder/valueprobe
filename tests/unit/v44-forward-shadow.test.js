@@ -4,28 +4,28 @@ import { describe, expect, it } from 'vitest'
 
 const read = (p) => JSON.parse(readFileSync(p, 'utf8'))
 const sha = (p) => createHash('sha256').update(readFileSync(p)).digest('hex')
-const ledger = read('scripts/research/v4-option3-v44-forward-shadow-ledger-2026-12-21.json')
-const protocol = read('scripts/research/v4-option3-v44-forward-shadow-protocol-2026-12-21.json')
+const ledger = read('scripts/research/v4-option3-v44-forward-shadow-ledger-2026-12-23.json')
+const protocol = read('scripts/research/v4-option3-v44-forward-shadow-protocol-2026-12-23.json')
 const signals = read('public/data/signals.json')
 const qualifiedRows = signals.state === 'paused' ? signals.lastQualified.rows : signals.rows
 const v3 = read('public/data/intrinsic/v3-current.json')
 
 describe('V4.4 prospective forward shadow registration', () => {
-  it('freezes all 220 V3-positive signals and exactly the current 85 V4.4 candidates', () => {
+  it('freezes all 224 V3-positive signals and exactly the current 54 V4.4 candidates', () => {
     expect(ledger.policy.id).toBe('anchoredCoverageV4.4-comparableBothMargin10')
-    expect(ledger.summary).toMatchObject({ baselineSignals: 220, baselineIssuerClusters: 212, candidateSignals: 85, candidateIssuerClusters: 85, v3OnlySignals: 135, awaitingOutcome: 220, resolvedOutcomes: 0 })
-    expect(ledger.rows.filter((r) => r.baselineSignal)).toHaveLength(220)
+    expect(ledger.summary).toMatchObject({ baselineSignals: 224, baselineIssuerClusters: 216, candidateSignals: 54, candidateIssuerClusters: 54, v3OnlySignals: 170, awaitingOutcome: 224, resolvedOutcomes: 0 })
+    expect(ledger.rows.filter((r) => r.baselineSignal)).toHaveLength(224)
     const candidates = ledger.rows.filter((r) => r.candidateSignal)
     expect(candidates.map((r) => r.symbol).sort()).toEqual(qualifiedRows.map((r) => r.symbol).sort())
     for (const row of candidates) expect(row.pointEstimateAllowed).toBe(true)
     expect(ledger.rows.every((r) => r.baselineSignal === (v3.entries[r.symbol].value > v3.entries[r.symbol].price))).toBe(true)
   })
   it('binds protocol to the ledger and has no outcome at registration', () => {
-    expect(protocol.ledger.sha256).toBe(sha('scripts/research/v4-option3-v44-forward-shadow-ledger-2026-12-21.json'))
+    expect(protocol.ledger.sha256).toBe(sha('scripts/research/v4-option3-v44-forward-shadow-ledger-2026-12-23.json'))
     expect(protocol.candidateId).toBe(ledger.policy.id)
-    expect(protocol.entryAt).toBe('2026-12-21')
-    expect(protocol.noOutcomeYet).toMatchObject({ outcomesResolved: 0, awaitingOutcome: 220, latestPeriod: '2026-12-03' })
+    expect(protocol.entryAt).toBe('2026-12-23')
+    expect(protocol.noOutcomeYet).toMatchObject({ outcomesResolved: 0, awaitingOutcome: 224, latestPeriod: '2026-12-03' })
     expect(protocol.status).toBe('pre-registered-awaiting-outcomes')
-    expect(protocol.preReadGateInputs.maximumRefusalRateObserved).toBeCloseTo((1119 - 887) / 1119, 12)
+    expect(protocol.preReadGateInputs.maximumRefusalRateObserved).toBeCloseTo((1119 - 898) / 1119, 12)
   })
 })

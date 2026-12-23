@@ -17,7 +17,7 @@ test('continuation stress uses published owner assumptions and the working quote
   const panel = page.getByTestId('continuation-stress')
   await expect(panel).toHaveCount(0) // ICBC uses residual income.
   await page.setViewportSize({ width: 390, height: 844 })
-  await page.goto('/#/stock/HKSE:00700/dcf')
+  await page.goto('/#/stock/NASDAQ:AAPL/dcf')
   const values = panel.locator('.stress__figures > span')
   const margins = panel.locator('strong')
   await expect(values).toHaveCount(2)
@@ -442,7 +442,7 @@ test('switches the interface language', async ({ page }) => {
   await expect(method.locator('[data-release-claim]')).toHaveAttribute('data-release-claim', 'research-preview')
   await expect(method).toContainText('research preview')
   await expect(method).toContainText('Default assumptions')
-  await expect(method).toContainText(publishedPolicyVersion === 'v4' ? 'about 67% of the difference' : 'the model uses their midpoint')
+  await expect(method).toContainText(publishedPolicyVersion === 'v4' ? 'Cash is a cross-check only' : 'the model uses their midpoint')
   await expect(method.getByRole('link', { name: 'Download current valuation data (JSON)' })).toBeVisible()
   await expect(method).not.toContainText(/npm run|public\/data|RATE_FALLBACK|STALE_PRICE|usd_proxy/)
   await page.goto('/#/stock/BAD')

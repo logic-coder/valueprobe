@@ -16,9 +16,9 @@ const fixture = () => {
   return root
 }
 const changePrice = (root) => {
-  const path = 'public/data/HKSE-00001.json'
+  const path = 'public/data/NASDAQ-ADBE.json'
   const snapshot = readJson(root, path)
-  snapshot.price = 'HK$66.00'
+  snapshot.price = '$100.00'
   writeJson(root, path, snapshot)
 }
 const buildBatch = (root, generatedAt, previous) => {
@@ -39,12 +39,12 @@ describe('staged snapshot signal batch', () => {
       const prior = readJson(root, 'public/data/intrinsic/v4.json')
       changePrice(root)
       const batch = buildBatch(root, prior.generatedAt, oldSignals)
-      const oldRow = oldSignals.rows.find(row => row.symbol === 'HKSE:00001')
-      const row = batch.active.rows.find(item => item.symbol === 'HKSE:00001')
-      expect(row.price).toBe(66)
+      const oldRow = oldSignals.rows.find(row => row.symbol === 'NASDAQ:ADBE')
+      const row = batch.active.rows.find(item => item.symbol === 'NASDAQ:ADBE')
+      expect(row.price).toBe(100)
       expect(row.price).not.toBe(oldRow.price)
-      expect(row.v3Margin).toBe(0.3258)
-      expect(row.v4Margin).toBe(0.1925)
+      expect(row.v3Margin).toBe(0.62)
+      expect(row.v4Margin).toBe(0.6321)
       expect(row.anchoredMargin).toBe(row.v4Margin)
       expect(row.anchorValue).toBe(row.v4Value)
       expect(batch.active.generatedAt).toBe(prior.generatedAt)
@@ -89,7 +89,7 @@ describe('staged snapshot signal batch', () => {
       expect(batch.selected.summary.signals).toBe(0)
       expect(batch.selected.summary.retainedSignals).toBe(batch.active.rows.length)
       expect(batch.selected.lastQualified.sha256).toBe(signalArtifactSha256(batch.active))
-      expect(batch.selected.lastQualified.rows.find(row => row.symbol === 'HKSE:00001').price).toBe(66)
+      expect(batch.selected.lastQualified.rows.find(row => row.symbol === 'NASDAQ:ADBE').price).toBe(100)
       expect(signalArtifactText(selectSignalArtifact(batch.active, paused))).toBe(batch.text)
 
       writeJson(root, 'public/data/intrinsic/v4.json', batch.v4)

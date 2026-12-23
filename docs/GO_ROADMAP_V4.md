@@ -3,7 +3,7 @@
 > 诊断样本冻结于 `v4-freeze-2026-12-16`（commit `65eeaed`）；本修正轮次打 `v4-diagnostic-freeze-2026-12-16-r2` tag。
 > 本文档冻结于 2026-12-16，是后续实施的预注册方案。
 > **公众完整替换仍为 NO-GO。** 下文“6 条命令跑通”不等于 GO。
-> 2026-12-22 修正：独立复核已从实证 blockers 拆出，报告当前为 `status=eligible-for-independent-review`、`promotion.blockers=[]`、`independentApproval=false`。`research-preview` 可正常过 `--check-claim`，不必等独立复核先签字；完整替换仍按 `npm run research:v4:go-gate` 判断。详见 [RELEASE_CLAIM_GATE.md](RELEASE_CLAIM_GATE.md)。
+> 2026-12-23 模型恒等式修复后：独立复核仍与实证 blocker 分开（`independentApproval=false`），但重算的十年检验未过，报告为 `status=blocked`、`promotion.blockers=[V4_RESEARCH_PRIMARY_MARGIN_NOT_MET, V4_RESEARCH_SAMPLE_INSUFFICIENT]`。`research-preview` 仍可过 `--check-claim`；完整替换按 `npm run research:v4:go-gate` 判断。详见 [V4_MODEL_REPAIR_2026-12-23.md](V4_MODEL_REPAIR_2026-12-23.md) 与 [RELEASE_CLAIM_GATE.md](RELEASE_CLAIM_GATE.md)。
 
 ## 一、现状
 
@@ -380,7 +380,7 @@ GO 门禁还会核对独立复核证据的 `policyHash`、`protocolHash` 和 `ar
 ### 7.1 修正后的状态
 
 - `independentApproval=false`：所有者工程见证 ≠ 独立复核
-- 验证报告 `status=eligible-for-independent-review`，`promotion.blockers=[]`；独立复核状态单独为 `independentApproval=false`
+- 验证报告 `status=blocked`（2026-12-23 模型修复后十年检验重算未过）；独立复核状态单独为 `independentApproval=false`
 - `--check-claim` 通过，允许以 `research-preview` 发布；不再需要所有者精确 SHA 例外
 - GO 前必须由未参与 v4 实现的非实现者完成独立复核
 
@@ -388,7 +388,7 @@ GO 门禁还会核对独立复核证据的 `policyHash`、`protocolHash` 和 `ar
 
 1. 把 `engineering.independentApproval` 改回 `true`
 2. 填写 `engineeringEvidence.independentApproval`：日期、复核人姓名、独立性声明、执行的命令、结论、`policyHash`、`protocolHash`、`artifactHashes`（`freeze`/`panel`/`score` 当前 SHA-256）
-3. 重新生成验证报告；复核完成只改 `independentApproval` 与对应证据，实证状态仍是 `eligible-for-independent-review`
+3. 重新生成验证报告；复核完成只改 `independentApproval` 与对应证据，不修复实证 blocker
 4. 只有独立复核人可以完成上述修改
 
 ## 八、冻结文件修正

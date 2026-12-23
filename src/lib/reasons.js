@@ -28,6 +28,8 @@ export const REASON = Object.freeze({
   // v4: incremental return on new capital trails the stocked ROE, so retention
   // was sized by the increment.
   V4_REINVESTMENT_QUALITY: 'V4_REINVESTMENT_QUALITY',
+  // v4: the cash cross-check includes all investing outflows, not only capex.
+  V4_CASH_BASIS_BROAD: 'V4_CASH_BASIS_BROAD',
 })
 
 export const WARNING = Object.freeze({
@@ -109,6 +111,8 @@ export const WARNING = Object.freeze({
   EXCESS_ROE_EXTENDED: 'EXCESS_ROE_EXTENDED',
   // v4: the retained base uses the incremental return, not the level ROE.
   REINVESTMENT_QUALITY: 'REINVESTMENT_QUALITY',
+  // v4: the free-cash-flow cross-check uses total investing flows (HK data).
+  CASH_BASIS_BROAD: 'CASH_BASIS_BROAD',
 })
 
 /** Canonical order for the artifact, so diffs stay readable. */

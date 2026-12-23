@@ -28,6 +28,7 @@
 | [RELEASE_V3.md](RELEASE_V3.md) | 官方 v3：相对冻结 v2 的发布决定、全量差异、审计证据与回滚 | 发布与复核 v3 的人 |
 | [RELEASE_V4.md](RELEASE_V4.md) | v4 实验发布层：全量差异、七年检验结果、已知缺口与回滚 | 发布与复核 v4 的人 |
 | [RELEASE_CLAIM_GATE.md](RELEASE_CLAIM_GATE.md) | 2026-12-22 发布主张门：工程可发布性、实证门禁、独立复核与公开主张的分层 | 改发布门或对外表述的人 |
+| [V4_MODEL_REPAIR_2026-12-23.md](V4_MODEL_REPAIR_2026-12-23.md) | v4 增长-派息恒等式、现金交叉核对与终值修复；前后对比和重验证结果 | 复核估值模型的人 |
 | [APPROVAL_V4.md](APPROVAL_V4.md) | v4 独立复核与批准包：冻结哈希、要看的点、复现命令、签署方式 | 独立复核者 |
 | [FORECAST_VALIDATION.md](FORECAST_VALIDATION.md) | 维护者用的预测检验工具：怎么跑、历史研究跑数与官方口径跑数如何区分；n=4、不含终值的结果不能当作改官方口径的依据 | 复核或改官方口径的人 |
 

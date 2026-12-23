@@ -1,20 +1,20 @@
 # v4 独立复核与批准包
 
-- 状态：独立复核未完成。`independentApproval=false`。所有者工程见证 ≠ 独立复核。验证报告的实证门禁已通过，`status=eligible-for-independent-review`、`promotion.blockers=[]`；这只说明可以交给独立复核，不等于已验证。当前公开主张是 `research-preview`。GO 前必须由未参与 v4 实现的非实现者完成独立复核。
+- 状态：独立复核未完成。`independentApproval=false`。所有者工程见证 ≠ 独立复核。2026-12-23 模型恒等式修复后，验证报告重算为 `status=blocked`、`promotion.blockers=[V4_RESEARCH_PRIMARY_MARGIN_NOT_MET, V4_RESEARCH_SAMPLE_INSUFFICIENT]`；十年检验不再通过。当前公开主张仍是 `research-preview`。独立复核前还需先恢复实证门禁，完整替换的 GO 仍未取得。
 - 需要谁：没有参与 v4 实现的人；外部复核者更佳。
 - 需要批准什么：当前算法就是研究登记里的候选 `symmetricBlend`，本地发布管理口径也是它。批准确认水平与边界；全量替换仍看第二个独立发布样本。
-- 重要：十年主检验已过（24 配对、7 信号、10/10 检查），但第二个 194 家独立样本仍失败（覆盖少 41 条、拒答 34.02%、未解决 55.56%、组内回归超 5pp），完整替换仍是 NO-GO；本次批准不覆盖那一批。
+- 重要：2026-12-23 修复后十年主检验未过（19 配对、5 条可判定正信号、经济优势 −2.22pp）；独立发布样本仍失败（比较覆盖 −65、拒答 34.02%、未解决 41.67%、组内回归和负经济优势）。完整替换仍是 NO-GO；本次批准不覆盖那些未过项。
 
 ## 冻结对象
 
 | 对象 | 值 |
 | --- | --- |
 | 算法口径 | v4 shadow `v4-shadow-12`，候选 `symmetricBlend` |
-| 政策哈希 | `d4373998216b7f5f90b5c41732f0721cfe3b6385a6d537db6b3e895ce04dc152` |
-| 代表性工件 | `public/data/intrinsic/v4.json`（2026-12-22 批次），SHA-256 `64bf65d59f5226489cf0784c4b5efc620190336dd27123948e990e8cda51a3c5` |
-| 验证报告 | `public/research/v4-research-validation.json`，SHA-256 `3d67eaad369e3fe214e640800159ac1c88c92ed85065ec9d13595bbf706d9636` |
-| 独立发布样本评分 | `public/research/v4-release-sample-outcome-score.json`，SHA-256 `b8a0da75c63894da5d29fcd112da0b9900f7312624c86b1c16fd97f1cb402c8d` |
-| 发布样本面板 | `scripts/research/v4-release-outcome-panel-2015.json`，SHA-256 `57cb5078bcca75bb084659d2da62710621cdfaac62178b07468e7eba3eb59c01` |
+| 政策哈希 | `fc48ae6ea67f84cc32b99424383bc0a950c80b08763cbf13a64f907a79004c50` |
+| 代表性工件 | `public/data/intrinsic/v4.json`（2026-12-23 批次），SHA-256 `91090ad507bcde3acbfe5b57c088ef699f67656502763b31397fd42601752ade` |
+| 验证报告 | `public/research/v4-research-validation.json`，SHA-256 `e2251aca45f7e767255649ae3f94a17f3eaf7b93f961023a285eb64ebb1860bb` |
+| 独立发布样本评分 | `public/research/v4-release-sample-outcome-score.json`，SHA-256 `2fddeb178d7d339fa96f77796e50ba7ad8ab9a3a14bfe8f5d5b6616bef353088` |
+| 发布样本面板 | `scripts/research/v4-release-outcome-panel-2015.json`，SHA-256 `1e939bfe62f7c629b5806503d7e3fd9af8c533fdf71c6c2546452dc3c8137147` |
 
 政策全文与逐条理由见 [RELEASE_V4.md](RELEASE_V4.md) 和 [DEVIATIONS.md](DEVIATIONS.md) 的 D65；参数与字段见 [POLICY.md](POLICY.md)。v3 政策哈希冻结未动；上游事实提取修复后 v3 工件同批重建（SHA-256 `1244cdbaed5b387a0e3958ef5a8921a49b6fdfc185e2ba21e1f8f168550bce33`），回滚目标仍是 v3。
 
@@ -57,7 +57,7 @@ npx vite-node --script scripts/research/v4-research-validation.mjs
 npm run verify && npm run research:check
 ```
 
-验证报告当前为 `status=eligible-for-independent-review`、`promotion.blockers=[]`；独立复核未完成体现在 `independentApproval=false`，不再是实证 blocker。复核完成后把 `independentApproval=true` 并填好可核对证据即可；实证报告不会因此重写成另一个状态。完整替换前仍需让独立发布样本过覆盖、拒答与组内回归门槛，届时才能把公开主张从 `research-preview` 升级为 `validated`。
+验证报告当前为 `status=blocked`（十年检验未过），独立复核未完成另由 `independentApproval=false` 表示。先修复十年检验的实证缺口，再由独立复核完成 `independentApproval=true` 并填好可核对证据；届时才能把公开主张从 `research-preview` 升级为 `validated`。
 
 ## 不要批准的情形
 

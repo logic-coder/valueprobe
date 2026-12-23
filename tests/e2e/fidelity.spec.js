@@ -63,7 +63,7 @@ test('D5: a fallback source is announced, not silently used', async ({ page }) =
 test('a US quote and EDGAR fundamentals meet on one page', async ({ page }) => {
   await page.goto('/#/stock/NASDAQ:AAPL/dcf')
   await expect(page.locator('.stock-head h1')).toHaveText('Apple Inc.', { timeout: 25000 })
-  await expect(page.locator('.dcf')).toContainText('$ 136.65')
+  await expect(page.locator('.dcf')).toContainText('$ 148.09')
 })
 
 test('D7: an unreachable source set says so instead of leaving a skeleton', async ({ page }) => {

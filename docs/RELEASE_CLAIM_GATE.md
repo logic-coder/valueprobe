@@ -1,6 +1,6 @@
 # 发布主张门
 
-2026-12-22 起，Pages 上传前判断的是：**公开页面正在作的主张，有没有被现有证据支持**。这不是“研究是否已经全面验证”的门。前者决定能不能用研究预览的方式发布；后者决定能不能使用“已验证”“已独立复核”等结论。
+2026-12-22 起，Pages 上传前判断的是：**公开页面正在作的主张，有没有被现有证据支持**。这不是“研究是否已经全面验证”的门。前者决定能不能用研究预览的方式发布；后者决定能不能使用“已验证”“已独立复核”等结论。2026-12-23 模型恒等式修复后，十年检验重新计分未过，报告回到 `blocked`，但公开主张仍是 `research-preview`，所以门照常通过。
 
 ## 三个独立状态
 
@@ -10,19 +10,19 @@
 | 实证门禁 | `public/research/v4-research-validation.json` 的 `status`、`promotion.blockers`、`finalHoldout.tenYearSafetyMargin` 和 `releaseSample` | 能称为“已验证”之前还缺哪一层证据。 |
 | 独立复核 | `riskBudget.engineering.independentApproval` 及 `engineeringEvidence.independentApproval` | 能否称为“已独立复核”。它不是实证是否成立的同义词。 |
 
-`status=eligible-for-independent-review` 只表示**下文列出的实证门禁全部通过，可以交给独立复核**。它不再要求复核已经完成。独立复核未开始时是 `eligible-for-independent-review`，不是 `blocked`。复核完成也不改变实证结果；`promoted` 始终为 `false`，完整替换仍由 `npm run research:v4:go-gate` 判断。
+`status=eligible-for-independent-review` 只表示**实证门禁通过，可以交给独立复核**；它不表示复核已经完成。实证门禁未过时也可以是 `blocked`，那和“没有复核人”是两件事。复核完成也不改变实证结果；`promoted` 始终为 `false`，完整替换仍由 `npm run research:v4:go-gate` 判断。
 
 ## 当前主张
 
 `scripts/lib/release-claim.mjs` 从报告推导支持的最强主张：只有实证门禁通过、十年安全边际通过、独立发布样本通过、独立复核完成，才是 `validated`；任一证据缺失都只能是 `research-preview`。
 
-当前报告：实证门禁通过，十年安全边际通过，独立发布样本未通过，独立复核未完成；推导值为 **`research-preview`**。页面声明的 [`V4_PUBLICATION_CLAIM`](../src/lib/publicationClaim.js) 也是 `research-preview`，方法页据此显示研究预览说明。
+当前报告（2026-12-23 模型修复重算后）：实证门禁未通过，十年安全边际未通过，独立发布样本未通过，独立复核未完成；推导值和页面声明 [`V4_PUBLICATION_CLAIM`](../src/lib/publicationClaim.js) 仍是 **`research-preview`**，方法页据此显示研究预览说明。模型修复见 [V4_MODEL_REPAIR_2026-12-23.md](V4_MODEL_REPAIR_2026-12-23.md)。
 
 证据坐标：
 
-- 报告 `status=eligible-for-independent-review`，`promotion.blockers=[]`。
-- `finalHoldout.tenYearSafetyMargin.passed=true`。
-- `releaseSample.passed=false`；比较覆盖、拒答率、未解决比例和组内回归仍有失败项。
+- 报告 `status=blocked`，`promotion.blockers=[V4_RESEARCH_PRIMARY_MARGIN_NOT_MET, V4_RESEARCH_SAMPLE_INSUFFICIENT]`（19 配对、5 条可判定正信号，低于 20 和 7）。
+- `finalHoldout.tenYearSafetyMargin.passed=false`；经济优势 −2.22pp、未解决通过、比较覆盖 −13、遗漏机会回归 33.33pp 仍未过。
+- `releaseSample.passed=false`；未解决比例、经济优势、拒答率、组内回归与比较覆盖有失败项，配对和可判定正信号数量刚好过线。
 - `engineering.independentApproval=false`，独立复核记录为空；所有者工程见证不等于独立复核。
 
 ## CI 做什么

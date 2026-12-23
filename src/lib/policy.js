@@ -121,17 +121,19 @@ export const POLICY_V4 = deepFreeze({
   version: POLICY_VERSION,
   revision: {
     ownerModel: V4_POLICY.ownerModel,
-    ownerModelWeight: V4_POLICY.ownerModelWeight,
+    ownerModelPath: 'funding-consistent-payout-fade',
+    cashEvidence: 'cross-check-only',
     cashLeadThresholdPct: V4_POLICY.cashLeadThresholdPct,
     cashFiscalCadence: V4_POLICY.cashFiscalCadence,
-    payout: V4_POLICY.missingPayout,
-    regimeTerminal: 'zero-stays-zero',
+    payout: 'funding-consistent-fade-when-missing',
+    regimeTerminal: 'currency-terminal-through-fade',
     discountRounding: 'continuous-yield-plus-premium',
     terminalGrowthByReportingCurrency: V4_POLICY.terminalGrowthByReportingCurrency,
     earningsTrend: 'half-move-when-trend-and-five-year-agree',
     excessRoeDuration: 'ten-years-plus-up-to-five-with-consecutive-evidence',
     reinvestmentQuality: 'retention-sized-by-incremental-return-below-cost',
     financialRouteEvidence: FED_BANK_ROUTE_EVIDENCE,
+    modelDisagreementPct: V4_POLICY.modelDisagreementPct,
     comparability: 'comparable/scenario/non-comparable',
     terminalShareDisclosed: true,
     publicationGate: POLICY_V1.revision.publicationGate,
@@ -616,6 +618,7 @@ export function publishedValue (stock, annual = [], { rates = null, rate, genera
     else if (code === 'V4_BASE_TREND_ADJUSTED') warnings.push(WARNING.BASE_TREND_ADJUSTED)
     else if (code === 'V4_EXCESS_ROE_EXTENDED') warnings.push(WARNING.EXCESS_ROE_EXTENDED)
     else if (code === 'V4_REINVESTMENT_QUALITY') warnings.push(WARNING.REINVESTMENT_QUALITY)
+    else if (code === 'V4_CASH_BASIS_BROAD') warnings.push(WARNING.CASH_BASIS_BROAD)
   }
   if (v4.payout?.source === 'derived' || v4.payout?.source === 'cash-conversion') warnings.push(WARNING.PAYOUT_DERIVED)
   if (v4.status !== 'ok') {
@@ -641,16 +644,11 @@ export function publishedValue (stock, annual = [], { rates = null, rate, genera
   inputs.model = v4.model === 'residual-income' ? POLICY_V1.model.financialInstitution : POLICY_V1.model.nonFinancial
   inputs.eps = v4.inputs.base
   inputs.growth = v4.growth.start
-  // The label must describe the base actually discounted. v4 starts from the
-  // official earnings side, so v3's midpoint label cannot survive into a v4
-  // record, and a missing cash median needs its own explanation.
-  // A cash-lead uplift gets its own label; cash present but not leading keeps the
-  // earnings label it already had. Only the v3 midpoint cannot survive, because
-  // v4 no longer discounts that midpoint. Cash evidence gaps stay in cashRelation.
-  inputs.baseKind = v4.model === 'normalized-cash' ? 'normalized-cash'
-    : v4.model === 'earnings-cash-agreement' ? 'earnings-cash-agreement'
-    : v4.model === 'earnings-cash-divergence' ? 'earnings-cash-divergence'
-    : v3.inputs.baseKind === 'midpoint' ? 'earnings-side' : v3.inputs.baseKind
+  // The label must describe the path actually discounted. v4 uses a
+  // funding-consistent owner-earnings path; the cash figure is a cross-check,
+  // not a weighted component. The old midpoint label cannot survive into v4.
+  inputs.baseKind = v4.model === 'residual-income' ? v3.inputs.baseKind
+    : v4.model === 'owner-earnings' ? 'owner-earnings' : 'earnings-proxy'
   // Evidence fields for the base step; the published value is unchanged by them.
   inputs.v3Base = v4.inputs.v3Base
   inputs.earningsSideBase = v4.inputs.earningsBase
@@ -661,6 +659,7 @@ export function publishedValue (stock, annual = [], { rates = null, rate, genera
   inputs.cashRelation = v4.inputs.cashRelation
   inputs.reinvestedBase = v4.inputs.reinvestedBase
   inputs.payoutRatio = v4.inputs.payoutRatio
+  inputs.payoutTerminalRatio = v4.inputs.payoutTerminalRatio
   inputs.payoutSource = v4.inputs.payoutSource
   inputs.baseSource = v4.inputs.baseSource
   inputs.officialEarningsBase = v4.inputs.officialEarningsBase

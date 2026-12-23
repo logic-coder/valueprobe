@@ -13,19 +13,28 @@ const report = () => ({
 })
 
 describe('v4 publication claim', () => {
-  it('never turns a pending independent review into failed empirical validation', () => {
+  it('keeps the damaged ten-year evidence as research-preview, not validated', () => {
     const current = JSON.parse(readFileSync(resolve(process.cwd(), 'public/research/v4-research-validation.json'), 'utf8'))
-    expect(current.status).toBe('eligible-for-independent-review')
-    expect(current.promotion.blockers).toEqual([])
+    expect(current.status).toBe('blocked')
+    expect(current.promotion.blockers).toEqual(['V4_RESEARCH_PRIMARY_MARGIN_NOT_MET', 'V4_RESEARCH_SAMPLE_INSUFFICIENT'])
     expect(current.riskBudget.engineering.independentApproval).toBe(false)
     expect(deriveV4PublicationClaim(current)).toMatchObject({
       claim: 'research-preview',
       evidence: {
-        empiricalGatesPassed: true,
-        tenYearSafetyMarginPassed: true,
+        empiricalGatesPassed: false,
+        tenYearSafetyMarginPassed: false,
         releaseSamplePassed: false,
         independentReviewCompleted: false,
       },
+    })
+  })
+
+  it('keeps a pending independent review separate from an otherwise valid empirical result', () => {
+    const pending = report()
+    pending.finalHoldout.tenYearSafetyMargin.passed = true
+    expect(deriveV4PublicationClaim(pending)).toMatchObject({
+      claim: 'research-preview',
+      evidence: { empiricalGatesPassed: true, tenYearSafetyMarginPassed: true, releaseSamplePassed: false, independentReviewCompleted: false },
     })
   })
 

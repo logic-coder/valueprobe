@@ -117,14 +117,13 @@ v3 自 v4 起只作为内层基线和研究冻结口径，仍由 `policyValue()`
 
 ## 公开口径 v4（现行）
 
-`publishedValue()` 复用上节全部 v3 基线，再叠加盈利趋势修正、增量回报、留存扣减、现金对称混合、金融机构超额 ROE 久期、连续折现、按报告币种终值和证据分级；v3 拒绝的记录原样拒绝。公开头条仍是单点默认值，区间仍是假设情景包络，不是统计置信区间。
+`publishedValue()` 复用上节全部 v3 基线，再叠加盈利趋势修正、增量回报、与增长一致的再投资、连续折现、按报告币种终值和证据分级；v3 拒绝的记录原样拒绝。2026-12-23 起，**现金只作交叉核对，不再按固定权重混入公开头条**。公开头条仍是单点默认值，区间仍是假设情景包络，不是统计置信区间。
 
-- 基数起点：v4 的起点是**官方选定的盈利侧**（`stock.earnings_base`，即 `selectOfficialBase()` 的盈利侧结果，可能已含质量回退），不是 v3 采用的发布基数。v3 在现金与盈利对称差距 50%–200% 时取两套估值的中点，v4 **不沿用这个中点**；因此对这类记录，v4 的值与 v3 的差首先来自“移除中点”。页面标签必须描述实际折现的基数：现金高于留存盈利 10% 为 `normalized-cash`；低于 10% 为 `earnings-cash-divergence`；相差在 10% 以内或没有现金时为 `earnings-cash-agreement`。缺现金证据由 `cashRelation: missing` 与 `baseSource: reinvested-earnings-no-cash` 说明。任何 v4 出值记录都不得再显示 `midpoint`。
-- 趋势修正：最近五个正当财年的每股盈利取对数线性拟合，需至少四期；斜率与五年窗口同向且绝对值 ≥1% 时，把官方基数向拟合末值移动一半并标 `BASE_TREND_ADJUSTED`。数据不足或方向不一致不动。持续衰退因此不会被五年均值平滑抬高，持续成长也得到部分承认。趋势修正不降低可比性。
-- 留存与现金混合：只对非金融有值记录。留存率优先取报告派息；没有派息时用 `clamp(1 − 增速/ROE, 0.1, 1)`，缺 ROE 时用 `clamp(现金/盈利, 0.1, 1)`；增速为 0 时无需再投资，按 1 全额派发，都没有按 1。留存盈利 = 盈利侧起点 × 留存率。现金只认最近三个财年 `free_cash_flow_per_share` 连续、都为正、财年间隔合规，且最新每股收益日期等于第三个现金日期时取的中位数。现金高于留存盈利 10% 时基数为 `留存盈利 + (现金 − 留存盈利) × 2/3`，低于 10% 时同式下调，相差在 10% 以内或没有现金时保持留存盈利。0.1 下限是外源融资的简写：`shortcut: 增速高于 ROE 时仍假设 10% 留存，忽略增发与债务；接入增发数据后再细化。`新资本回报低于要求回报时，留存率改用 `clamp(1 − 增速/增量回报, 0.1, 1)` 并标 `REINVESTMENT_QUALITY`；增量回报取最近最多五个财年的新增每股盈利 / 新增每股账面值，至少四期，新增账面至少为首期 5%、新增盈利为正、结果在 2–100 之间，否则退回水平 ROE。金融机构跳过留存，直接用盈利基数，也不混现金；其剩余收益淡出期按连续 `ROE > 要求回报` 的最近财年数（最多十年）延长，最多加五年，并标 `EXCESS_ROE_EXTENDED`。低于要求回报的银行仍按十年淡出。
-- 基数证据字段包括 `v3Base`（v3 采用的基数，可能是中点）、`earningsSideBase`（v4 盈利侧起点）、`reinvestedBase`（留存后基数）、`v4CashMedian`（v4 的三年现金中位数）、`payoutRatio` / `payoutSource`（留存率及其来源）、`marginalRoe` / `fundingRoe`（增量回报与实取留存回报）、`cashLead`（现金是否高出留存盈利 10%）、`cashUplift`（相对盈利侧起点的有符号差）、`cashImpact`（相对留存盈利的有符号差）与 `baseSource`。`cashRelation` 独立记录现金和留存盈利的高低关系，取值为 `above-earnings`、`equal-to-earnings`、`below-earnings`、`missing` 或 `not-applicable`。`inputs.eps` 仍是最终折现基数，试算读取它。
-- 折现与终值：v4 发表值用连续收益率 `round4(收益率 + 6)`（夹 10–30，缺失回退 10），不再向上取整；终值按报告币种取人民币 3%、美元/港币及其他 4%。起点已归零且体制不确定时终值仍为 0%。
-- 双模型与区间：同一组折现率、增速、终值下再算一个只按现金基数的诊断值；两者对称差距 >50% 标 `MODEL_DISAGREEMENT`。区间取四个折现/增速情景（折现 ±2 个百分点，增速向下 / 向上 2 个百分点）在留存后基数和现金基数两条路径上的有效最小 / 最大值，再与 v3 区间取并集。`mid` 等于公开值并落在区间内。
-- 可比性：值/价 <0.1 为 `non-comparable`；缺现金、路由证据不足、双模型差距 >50%、现金低于留存盈利 25% 或极小价基任一项为 `scenario`；否则 `comparable`。只有 `comparable` 允许 `pointEstimateAllowed=true`、参与对比页“最佳”排序；`scenario` 与 `non-comparable` 仍显示数字，但个股页标“情景值”/“不可点估”，自选标签同步，不应当作点值使用。
-- 披露：`CASH_UNAVAILABLE`、`ROUTE_UNVERIFIED`、`MODEL_DISAGREEMENT`、`TINY_PRICED_BASE` 与分级一一对应；现金差距绝对值 ≥25% 另加 `CASH_DIVERGENCE`，留存率是推算值加 `PAYOUT_DERIVED`。终值占比只对非金融计算。
+- 基数起点：v4 的起点是**官方选定的盈利侧**（`stock.earnings_base`，可能已含质量回退），不是 v3 的发布基数；v3 的现金/盈利中点不沿用。最近最多五个正当财年的对数线性趋势与五年窗口同向且斜率至少 1% 时，基数向拟合末值移动一半并标 `BASE_TREND_ADJUSTED`。
+- 增长一致的派息路径：非金融、没有报告派息、`fundingRoe > 0`，且起始增速与终值都不超过 fundingRoe 时，第 t 年先令 `g_t` 从起始值线性淡出到 `min(终值, r−2)`，盈利 `E_t = E_{t−1}(1 + g_t)`，可分配比例为 `clamp(1 − g_t / fundingRoe, 0, 1)`。`fundingRoe` 取水平 ROE（trend-adjusted 盈利基数 ÷ 有形账面）；新资本回报更低时取 `marginalRoe` 并标 `REINVESTMENT_QUALITY`。`fundingConsistentOwnerValue()` 用这条恒等式贯穿十年、十年终值和续营；**不再把第一年的派息率固定到永续**。没有增长且终值为 0 时派息为 1；终值高于 fundingRoe 或没有可用 ROE 时，保留显式的 `0.1` 下限/现金转换回退并披露。
+- 字段：`earningsSideBase` 是起点，`reinvestedBase = 起点 × 起始派息` 是首年可分配金额，`payoutRatio` 与 `payoutTerminalRatio` 分别是起始与终值派息，`input.eps` 是把同一淡出路径换算为水平等效基数后的值（试算读取它，发布值与试算默认到分一致）。`v3Base` 是内层 v3 采用的值。现金中位数 `v4CashMedian` 只作交叉核对：`inputs.cash` 的 `value` 是按同一折现/增长/终值算出的现金路径值，不是混合项。
+- 现金交叉核对：最近三个连续财年 `free_cash_flow_per_share` 都为正、财年间隔合规且最新 EPS 期末等于第三个现金期末时，取中位数；对称差距大于 50% 标 `MODEL_DISAGREEMENT`，现金路径低于盈利路径 25% 时仍标 scenario。港股的 `cashflow_basis='invest'` 口径包含全部投资现金流（含收购和金融投资），标 `V4_CASH_BASIS_BROAD` / `CASH_BASIS_BROAD` 并按 scenario 处理；它不再给头条加权。没有现金证据是 `V4_CASH_UNAVAILABLE`。
+- 折现与终值：发表值用连续收益率 `round4(收益率 + 6)`（夹 10–30，缺失回退 10），不再向上取整；终值增速始终按报告币种（CNY 3%，USD/HKD 及其他 4%）。起始增速因窗口冲突归零时，终值不跟着归零；增长淡出和更宽区间表达体制不确定性（`REGIME_UNCERTAIN`）。`inputs.terminalGrowthRate` 就是实际折现使用的终值。
+- 区间与可比性：同一模型对四个折现/增速情景重算，现金路径仅作为端点交叉检查；区间再与旧 v3 区间取并集。值/价 <0.1 标 `non-comparable`；缺现金、路由证据不足、模型差距 >50%、现金路径低于盈利 25% 或 `V4_CASH_BASIS_BROAD` 任一为 `scenario`；只有 `comparable` 的 `pointEstimateAllowed=true` 并参与对比页“最佳”。`scenario` / `non-comparable` 仍展示数值，但不是点估。
+- 披露：`CASH_DIVERGENCE` 在现金值与公开值相差至少 25% 时附加，`PAYOUT_DERIVED` 表示派息由增长恒等式推算；`CASH_MIDPOINT` 仅继承 v3 基线的旧中点提示，不再表示 v4 头条是混合中点。终值占比只对非金融计算。
 - 刷新、校验与回滚见 `POLICY.md` 与 `RELEASE_V4.md`。

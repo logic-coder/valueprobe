@@ -67,7 +67,7 @@ const CONTINUATION_SPREAD = 0.02
 
 // Year 1 grows at g0 and the last fast-growth year at gT, then gT for the
 // terminal years, then one continuing value for everything after.
-function unroundedPresentValue (tbv, years, discountRate, growthRate, base, terminalGrowthRate, yearsOfTerminalGrowth, addToFairValue) {
+export function unroundedPresentValue (tbv, years, discountRate, growthRate, base, terminalGrowthRate, yearsOfTerminalGrowth, addToFairValue) {
   const r = Number(discountRate) / 100
   const g0 = Number(growthRate) / 100
   const gT = Number(terminalGrowthRate) / 100

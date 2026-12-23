@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs'
 import { presentValue, residualIncomeValue } from '../../src/lib/dcf.js'
 import { POLICY_VERSION, publishedValue } from '../../src/lib/policy.js'
 import { toStock } from '../../src/lib/stockRecord.js'
-import { evaluateV4, payoutCoverage, routeEvidence, v4Summary, V4_POLICY } from '../../src/lib/valuationV4.js'
+import { evaluateV4, fundingConsistentOwnerValue, payoutCoverage, routeEvidence, v4Summary, V4_POLICY } from '../../src/lib/valuationV4.js'
 import { buildV4Report } from '../../scripts/research/v4-shadow-lib.mjs'
 import { buildV4Validation, relativeIntervalScore, summarizeV4Rows } from '../../scripts/research/v4-validation-lib.mjs'
 
@@ -17,6 +17,17 @@ const cashAnnual = [2, 4, 6].map((fcf, index) => ({
 }))
 
 describe('v4 shadow valuation', () => {
+  it('moves payout with the growth fade instead of freezing the first-year payout', () => {
+    const result = fundingConsistentOwnerValue({ base: 2, fundingRoe: 10, growth: 8, terminalGrowthRate: 2, discountRate: 10, years: 10, yearsOfTerminalGrowth: 5 })
+    expect(result.payoutStart).toBeCloseTo(0.2, 8)
+    expect(result.payoutTerminal).toBeCloseTo(0.8, 8)
+    expect(result.fairValue).toBe(20.59)
+    expect(result.terminalShare).toBe(0.6213)
+    // The frozen first-year payout has to use 0.8 in the terminal decades too;
+    // it is not the same company as one that rebalances payout with growth.
+    expect(result.fairValue).toBeGreaterThan(presentValue(0, 10, 10, 8, 0.4, 2, 5, false).fairValue)
+  })
+
   it('keeps the v4 release selector and exploratory policy distinct', () => {
     const scripts = JSON.parse(readFileSync('package.json', 'utf8')).scripts
     expect(POLICY_VERSION).toBe('v4')
@@ -82,45 +93,62 @@ describe('v4 shadow valuation', () => {
     expect(below.inputs.residualFadeYears).toBe(10)
   })
 
-  it('uses cash when it materially leads earnings and otherwise preserves earnings', () => {
+  it('uses a funding-consistent owner-earnings path and treats cash as a cross-check', () => {
     const annual = [2, 4, 6].map((fcf, index) => ({
       date: `${2013 + index}-12`, eps_without_nri: 2, revenue_per_share: 10, free_cash_flow_per_share: fcf,
     }))
     const row = evaluateV4({ financial_institution: false, classification_basis: 'industry' }, annual, { v3 })
+    const expected = fundingConsistentOwnerValue({ base: 2, fundingRoe: 10, growth: 8, terminalGrowthRate: 2, discountRate: 10, years: 10, yearsOfTerminalGrowth: 5 })
     expect(row.cashBase).toBe(4)
-    // roe = base / book = 10%, so 8% growth retains 20% and only 0.4 of the 2 base is discounted; cash 4 then leads and two thirds of the gap returns.
-    expect(row.value).toBe(presentValue(0, 10, 10, 8, 2.8, 2, 5, false).fairValue)
-    expect(row.model).toBe('normalized-cash')
+    expect(row.model).toBe('owner-earnings')
+    expect(row.value).toBe(expected.fairValue)
+    expect(row.inputs.payoutRatio).toBeCloseTo(0.2, 4)
+    expect(row.inputs.payoutTerminalRatio).toBeCloseTo(0.8, 4)
+    expect(row.value).not.toBe(presentValue(0, 10, 10, 8, 2.8, 2, 5, false).fairValue)
+    expect(row.cash.value).toBe(presentValue(0, 10, 10, 8, 4, 2, 5, false).fairValue)
+    expect(row.crossModelGapPct).toBeGreaterThan(50)
+    expect(row.reasons).toContain('V4_MODEL_DISAGREEMENT')
     const faster = evaluateV4({ financial_institution: false, classification_basis: 'industry' }, annual, {
       v3: { ...v3, inputs: { ...v3.inputs, growth: 18 } },
     })
-    // 18% growth exceeds the 10% roe, so the 0.1 payout floor applies.
-    expect(faster.value).toBe(presentValue(0, 10, 10, 18, 2.7333, 2, 5, false).fairValue)
+    // 18% growth exceeds the 10% roe, so the disclosed 0.1 payout floor keeps the fallback path.
+    expect(faster.inputs.payoutRatio).toBe(0.1)
+    expect(faster.value).toBe(presentValue(0, 10, 10, 18, 0.2, 2, 5, false).fairValue)
     const midpoint = evaluateV4({ financial_institution: false, classification_basis: 'industry' }, annual, {
       v3: { ...v3, inputs: { ...v3.inputs, eps: 5 } },
     })
-    expect(midpoint.value).toBe(presentValue(0, 10, 10, 8, 3.8, 2, 5, false).fairValue)
-    expect(midpoint.model).toBe('normalized-cash')
+    expect(midpoint.value).toBe(fundingConsistentOwnerValue({ base: 5, fundingRoe: 25, growth: 8, terminalGrowthRate: 2, discountRate: 10, years: 10, yearsOfTerminalGrowth: 5 }).fairValue)
+    expect(midpoint.model).toBe('owner-earnings')
     const smallLead = evaluateV4({ financial_institution: false, classification_basis: 'industry' }, annual.map((row) => ({ ...row, free_cash_flow_per_share: 2.1 })), { v3 })
-    expect(smallLead.model).toBe('normalized-cash')
-    expect(smallLead.inputs).toMatchObject({ cashModelBase: 2.1, cashRelation: 'above-earnings', cashLead: true })
+    expect(smallLead.value).toBe(row.value)
+    expect(smallLead.inputs).toMatchObject({ cashBase: 2.1, cashRelation: 'above-earnings', cashLead: false })
   })
 
-  it('reports cash direction against the retained base, not the strict blend threshold', () => {
+  it('reports cash direction against normalized earnings, while value stays on the earnings path', () => {
     const stock = { financial_institution: false, classification_basis: 'industry' }
-    // 8% growth against a 10% roe retains 0.4, so the threshold sits at 0.44.
+    // The 10% cash-lead flag is relative to the normalized earnings base of 2.
     for (const [cash, cashRelation, cashLead] of [
-      [0.3, 'below-earnings', false],
-      [0.4, 'equal-to-earnings', false],
-      [0.44, 'above-earnings', false],
-      [0.45, 'above-earnings', true],
+      [1.8, 'below-earnings', false],
+      [2, 'equal-to-earnings', false],
+      [2.19, 'above-earnings', false],
+      [2.21, 'above-earnings', true],
     ]) {
       const annual = cashAnnual.map(row => ({ ...row, free_cash_flow_per_share: cash }))
       expect(evaluateV4(stock, annual, { v3 }).inputs).toMatchObject({ cashRelation, cashLead })
     }
   })
 
-  it('does not blend cash into an official midpoint a second time', () => {
+  it('keeps a broad investing-cash measure as a weak, non-point cross-check only', () => {
+    const stock = { financial_institution: false, classification_basis: 'industry', cashflow_basis: 'invest' }
+    const row = evaluateV4(stock, cashAnnual, { v3 })
+    expect(row.value).toBe(20.59)
+    expect(row.reasons).toContain('V4_CASH_BASIS_BROAD')
+    expect(row.comparability).toBe('scenario')
+    expect(row.pointEstimateAllowed).toBe(false)
+    expect(row.cash).toMatchObject({ basis: 'invest' })
+  })
+
+  it('does not reuse a v3 midpoint or blend cash into the headline', () => {
     const annual = [4, 6, 8].map((fcf, index) => ({
       date: `${2013 + index}-12-31`, eps_without_nri: 2, revenue_per_share: 10, free_cash_flow_per_share: fcf,
     }))
@@ -130,8 +158,8 @@ describe('v4 shadow valuation', () => {
     }
     const row = evaluateV4({ financial_institution: false, classification_basis: 'industry', earnings_base: 2 }, annual, { v3: midpointV3 })
     expect(row.inputs.earningsBase).toBe(2)
-    expect(row.inputs.base).toBe(4.1333)
-    expect(row.value).toBe(presentValue(0, 10, 10, 8, 4.1333, 2, 5, false).fairValue)
+    expect(row.inputs.base).toBe(1.2684)
+    expect(row.value).toBe(fundingConsistentOwnerValue({ base: 2, fundingRoe: 10, growth: 8, terminalGrowthRate: 2, discountRate: 10, years: 10, yearsOfTerminalGrowth: 5 }).fairValue)
     const recovered = evaluateV4({ financial_institution: false, classification_basis: 'industry' }, annual, { v3: midpointV3 })
     expect(recovered.inputs.earningsBase).toBe(2)
   })
@@ -158,8 +186,9 @@ describe('v4 shadow valuation', () => {
     // that the cash-conversion fallback would otherwise imply.
     expect(short.payout).toMatchObject({ ratio: 1, source: 'assumed-full' })
     expect(short.inputs).toMatchObject({ reinvestedBase: 2, payoutSource: 'assumed-full' })
-    expect(short.model).toBe('earnings-cash-divergence')
-    expect(short.value).toBe(presentValue(0, 10, 10, 0, 0.8, 2, 5, false).fairValue)
+    expect(short.model).toBe('earnings-proxy')
+    expect(short.value).toBe(presentValue(0, 10, 10, 0, 2, 2, 5, false).fairValue)
+    expect(short.reasons).toContain('V4_MODEL_DISAGREEMENT')
     const growing = evaluateV4(stock, cashAnnual.map(row => ({ ...row, free_cash_flow_per_share: 0.2 })), { v3: { ...zero, inputs: { ...zero.inputs, growth: 8 } } })
     expect(growing.inputs).toMatchObject({ reinvestedBase: 0.2, payoutSource: 'cash-conversion' })
   })
@@ -192,7 +221,7 @@ describe('v4 shadow valuation', () => {
       { date: '2015-12-31', revenue_per_share: 10, free_cash_flow_per_share: 4 },
     ]
     const row = evaluateV4({ financial_institution: false, classification_basis: 'industry' }, annual, { v3 })
-    expect(row).toMatchObject({ status: 'ok', model: 'earnings-proxy', comparability: 'scenario', pointEstimateAllowed: false, reasons: ['V4_CASH_UNAVAILABLE'] })
+    expect(row).toMatchObject({ status: 'ok', model: 'owner-earnings', comparability: 'scenario', pointEstimateAllowed: false, reasons: ['V4_CASH_UNAVAILABLE'] })
     const gapped = evaluateV4({ financial_institution: false, classification_basis: 'industry' }, [
       { date: '2012-12-31', eps_without_nri: 2, free_cash_flow_per_share: 2 },
       { date: '2014-12-31', eps_without_nri: 2, free_cash_flow_per_share: 2 },
@@ -212,7 +241,7 @@ describe('v4 shadow valuation', () => {
     const stock = { financial_institution: false, classification_basis: 'industry' }
     const row = evaluateV4(stock, cashAnnual, { v3 })
     expect(row.status).toBe('ok')
-    expect(row.model).toBe('normalized-cash')
+    expect(row.model).toBe('owner-earnings')
     expect(row.pointEstimateAllowed).toBe(row.comparability === 'comparable')
     const tiny = evaluateV4(stock, cashAnnual, { v3: { ...v3, price: 1000 } })
     expect(tiny.comparability).toBe('non-comparable')
@@ -342,40 +371,34 @@ describe('v4 base diagnostics and labels', () => {
     return { raw, value: publishedValue(toStock(raw), raw.financials?.annual, { rates: { USD: { value: Number(rates.USD.value), asOf: rates.USD.as_of, source: 'snapshot' } }, generatedAt: '2026-12-06' }) }
   }
 
-  it('records retention, the cash median and the signed cash blend separately', () => {
+  it('records the faded payer, cash median and cross-check distance separately', () => {
     const { value } = published('NASDAQ:MSFT')
     const i = value.inputs
     expect(i.v3Base).toBeGreaterThan(0)
     expect(i.earningsSideBase).toBeGreaterThan(i.v3Base) // v3 used the midpoint; v4 starts from the earnings side
     expect(i.reinvestedBase).toBeLessThan(i.earningsSideBase) // retained cash funds growth
     expect(i.v4CashMedian).toBeLessThan(i.reinvestedBase)
-    expect(i.cashLead).toBe(false) // cash sits just under the retained base
+    expect(i.cashLead).toBe(false)
     expect(i.cashImpact).toBeLessThan(0)
-    expect(i.cashUplift).toBeLessThan(0) // against the gross earnings base, v4 discounts less
+    expect(i.cashUplift).toBeLessThan(0)
     expect(i.cashRelation).toBe('below-earnings')
-    expect(i.baseSource).toBe('reinvested-earnings')
-    expect(i.eps).toBeCloseTo(i.earningsSideBase + i.cashUplift, 4)
-    expect(i.baseKind).toBe('earnings-cash-agreement')
+    expect(i.baseSource).toBe('funding-consistent-owner-earnings')
+    expect(i.baseKind).toBe('owner-earnings')
+    expect(i.payoutRatio).toBeLessThan(i.payoutTerminalRatio)
   })
 
   it('never labels a v4 record as the v3 midpoint', () => {
     const { value } = published('NYSE:TSM')
     expect(value.inputs.baseKind).not.toBe('midpoint')
-    expect(['earnings-side', 'earnings-cash-agreement', 'earnings-cash-divergence', 'normalized-cash']).toContain(value.inputs.baseKind)
+    expect(value.inputs.baseKind).toBe('owner-earnings')
     expect(value.inputs.v3Base).toBeGreaterThan(0)
   })
 
-  it('applies the symmetric cash blend around the retained base', () => {
+  it('uses the owner-earnings path and does not let cash lead the headline', () => {
     const { value } = published('SHSE:600900')
     const i = value.inputs
-    if (i.cashLead) {
-      expect(i.cashUplift).toBeGreaterThan(0)
-      expect(i.cashRelation).toBe('above-earnings')
-      expect(i.baseSource).toBe('reinvested-earnings-cash-uplift')
-      expect(i.eps).toBeCloseTo(i.earningsSideBase + i.cashUplift, 4)
-    } else {
-      expect(i.baseSource).toMatch(/^reinvested-earnings/)
-      expect(i.eps).toBeCloseTo(i.reinvestedBase + i.cashImpact, 4)
-    }
+    expect(i.baseSource).toBe('funding-consistent-owner-earnings')
+    expect(i.eps).not.toBeCloseTo(i.earningsSideBase + i.cashUplift, 4)
+    expect(i.cashImpact).toBeCloseTo(value.cash ? value.cash.value - value.value : 0, 4)
   })
 })

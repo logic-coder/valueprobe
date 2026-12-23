@@ -6,4 +6,4 @@
 // verify-data. The hash covers both the policy object and the production
 // algorithm module source files (valuationV4.js, dcf.js, stockRecord.js,
 // riskFree.js, policy.js) so a code change cannot ship without a hash update.
-export const POLICY_V4_HASH = 'd4373998216b7f5f90b5c41732f0721cfe3b6385a6d537db6b3e895ce04dc152'
+export const POLICY_V4_HASH = 'fc48ae6ea67f84cc32b99424383bc0a950c80b08763cbf13a64f907a79004c50'

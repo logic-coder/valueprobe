@@ -75,12 +75,12 @@ test('exports the list and imports it back', async ({ page }) => {
 test('distinguishes an unverified quote date from the snapshot date', async ({ page }) => {
   // Every committed quote now carries a trading date, so simulate the legacy
   // snapshot at the release boundary: same price, no quote date.
-  await page.route('**/data/valuation/**/HKSE-00700.json', async route => {
+  await page.route('**/data/valuation/**/NASDAQ-AAPL.json', async route => {
     const response = await route.fetch()
     const body = await response.json()
     await route.fulfill({ response, body: JSON.stringify({ ...body, entry: { ...body.entry, priceDate: null } }) })
   })
-  await page.addInitScript(() => window.localStorage.setItem('fv-watchlist', JSON.stringify(['HKSE:00700'])))
+  await page.addInitScript(() => window.localStorage.setItem('fv-watchlist', JSON.stringify(['NASDAQ:AAPL'])))
   page.apiMock.down.add('eastmoney')
   await page.goto('/#/watchlist')
   await page.reload()
@@ -93,7 +93,7 @@ test('preserves the published estimate when individual sources fail', async ({ p
   page.apiMock.fail = true
   await page.goto('/#/watchlist')
   await page.reload() // the init script only runs in a fresh document
-  await expect(page.locator('.wl__table tbody tr')).toContainText('136.65')
+  await expect(page.locator('.wl__table tbody tr')).toContainText('148.09')
   await expect(page.locator('.wl__failed')).toHaveCount(0)
 })
 

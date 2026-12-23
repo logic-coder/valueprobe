@@ -1,6 +1,6 @@
 # v4 发布记录
 
-> **2026-12-22 当前口径：** 发布门已改为按证据主张检查。实证门禁通过不再等于独立复核已经完成：`status=eligible-for-independent-review`、`promotion.blockers=[]`，独立复核仍未完成、独立发布样本仍失败，所以公开主张是 `research-preview`。普通分支用 `--check-claim` 即可通过，不需要所有者例外。详见 [RELEASE_CLAIM_GATE.md](RELEASE_CLAIM_GATE.md)。下文带日期的例外记录保留当时口径。
+> **2026-12-23 当前口径：** v4 已修掉「派息率固定在起始增速、再投资恒等式没有穿过增长淡出」等模型缺陷（见 [V4_MODEL_REPAIR_2026-12-23.md](V4_MODEL_REPAIR_2026-12-23.md)）。重算后验证报告 `status=blocked`、`promotion.blockers=[V4_RESEARCH_PRIMARY_MARGIN_NOT_MET, V4_RESEARCH_SAMPLE_INSUFFICIENT]`，十年检验、独立发布样本和独立复核都未通过；公开主张仍是 `research-preview`，`--check-claim` 通过，无须所有者例外。下文带日期的旧数值和「十年已通过」说法是修复前快照；新结果见 [RELEASE_CLAIM_GATE.md](RELEASE_CLAIM_GATE.md) 与修复记录。
 
 2026-12-07，项目所有者批准一次例外，将本批 v4 上线为公开 GitHub Pages 的默认口径。实际部署状态以对应的 Pages 工作流为准。
 
@@ -96,7 +96,7 @@ v4 沿用 v3 的冻结对照，对非金融路径先按留存率扣减，再与�
 
 ## 验证状态
 
-`public/research/v4-research-validation.json` 的实证门禁已通过：`status=eligible-for-independent-review`、`promotion.blockers=[]`，十年检验 10 项全过。这是否等于独立复核完成？不是：`independentApproval=false`，所有者工程见证 ≠ 独立复核。独立发布样本批次仍失败，公开方法页只能主张 `research-preview`，CI 的 `--check-claim` 会核对这份声明；无需所有者例外，但整批还不是 GO，也不能称为已验证。
+2026-12-23 模型恒等式修复后重算：`status=blocked`、`promotion.blockers=[V4_RESEARCH_PRIMARY_MARGIN_NOT_MET, V4_RESEARCH_SAMPLE_INSUFFICIENT]`，十年检验不再通过；独立复核仍未完成（`independentApproval=false`，所有者工程见证 ≠ 独立复核），独立发布样本也仍失败。公开方法页只能主张 `research-preview`，CI 的 `--check-claim` 会对这份声明放行；整批还不是 GO，也不能称为已验证。详见 [V4_MODEL_REPAIR_2026-12-23.md](V4_MODEL_REPAIR_2026-12-23.md)。
 
 一年期封存留出有 20 组配对。`symmetricBlend` 的 SMAPE 为 0.4096，v3 为 0.536，改善 12.64 个百分点，聚类 bootstrap 下界为 +0.0403。这项结果用于研究一年期现金预测。
 
