@@ -803,3 +803,7 @@ EDGAR 有些公司的年度加权平均股数全部按百万或千股申报；�
 ### D92 · 2026-12-23 CASH_UNAVAILABLE 22家均有OCF事实，11家有capex
 
 22家缺FCF输入的公司全部有SEC companyfacts与FY OCF事实，11家也有FY capex事实（并非全缺）。需按annualConcept/sameFilingCapitalSpending规则判定同期间capex后算FCF；尚未回填。
+
+### D93 · 2026-12-23 FANG capex 缺在未纳入的油气 concept
+
+FANG 的 OCF FY fact 齐全，但 capex null；SEC只有 PaymentsToAcquireOilAndGasProperty / PaymentsToExploreAndDevelopOilAndGasProperties / PaymentsToAcquireOilAndGasEquipment，现有 CAPEX_CONCEPTS 不包含。缺的数据需评估同filing适配，不是无来源；未写snapshot。

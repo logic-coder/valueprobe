@@ -98,3 +98,8 @@ CASH_UNAVAILABLE 是第二大单一 blocker（46条）。逐条看最近3财年 
 ### 第十二轮：CASH_UNAVAILABLE 22 家 SEC 原始 fact 存在
 
 22 家都有可访问的 SEC companyfacts；按 reporting_currency 与最近三财年匹配，**22 家都有 OCF 的 FY 事实，11 家同时有 capex 的 FY 事实**。因此缺 FCF 至少部分可补，不是来源不存在。下一步需要按原 `sameFilingCapitalSpending`/`annualConcept` 规则计算 capex，不能漏减法；只有 capex 也能同财年、同 filed 对应的才回填。本轮只做了 fact 存在性计数，没有写 snapshot。
+
+
+### 第十三轮：FANG 的 capex 缺在未纳入的油气类 concept
+
+NASDAQ:FANG 的 OCF fact 齐全（2023 5.92b、2024 6.413b、2025 8.758b），但 `capex_per_share` null。SEC 里只有 `PaymentsToAcquireOilAndGasProperty`、`PaymentsToExploreAndDevelopOilAndGasProperties`、`PaymentsToAcquireOilAndGasEquipment` 等油气资本支出概念；现有 `CAPEX_CONCEPTS`/`OIL_AND_GAS_CAPEX` 未识别它们（也出现了 `CapitalExpendituresIncurredButNotYetPaid`，不能直接替代现金 capex）。这意味着 22 条中的缺失有一部分是概念映射不足，不是没有来源。下一步需按 same-filing、同年期核对是否能将相关油气概念相加（避免把收购与维护 capex 混淆），先选至少一个 fully-covered 公司验证 FCF 转正再回填。
