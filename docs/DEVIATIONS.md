@@ -775,3 +775,7 @@ EDGAR 有些公司的年度加权平均股数全部按百万或千股申报；�
 ### D85 · 2026-12-23 49 家 reporting units 覆盖检查无新增年度字段
 
 用各候选已有 reporting_currency/per_share_currency 调 `fundamentalsFromFacts`（49 家、0 错误）对比 annual：gainedSyms=0。说明除 BZ 的读取修复外，null 年字段不能靠 units 解决，需 cliffYears/负账面/期间核对；未改快照或政策。
+
+### D86 · 2026-12-23 缺失期 SEC 候选值（精确月份后仅35/77）
+
+按缺失 date 的月份过滤后，77 个 null 年字段只有35个有同月 SEC 候选值，共284个事实（带单位/accn），42个没有。改正 D82 按年份得到的64/77口径；尚未写回任何快照。见 `scripts/research/v4-sec-missing-candidate-values-2026-12-23.json` 及证据补全计划第七轮。

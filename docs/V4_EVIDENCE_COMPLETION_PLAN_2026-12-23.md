@@ -63,3 +63,10 @@
 ### 第六轮：49 家候选补 reporting units 不增加年度字段
 
 按每家快照已有的 reporting_currency/per_share_currency 传入 `fundamentalsFromFacts`（vite-node 实测 49 家，0 个装配错误）对比当前 `annual`：没有任何一家在缺失年新增 `eps_without_nri` 或 `book_value_per_share`（gainedSyms=0）。BZ 的 units 修复只让 snapshot 能读（上一轮已证）；其余 null 不是“币种冲突”导致，主要来自 `cliffYears` 或负账面/期间缺口。下一步要改的是原始字段归一的 cliff 审核流程，不是继续补 units。
+
+
+### 第七轮：按缺失期取出 SEC 候选值（284 个事实/77 个缺失年字段）
+
+用每个候选的 eps_source 重新取 SEC companyfacts，并按 `end.slice(0,7) === 缺失 date` 精确匹配（不再只看年份）：77 个缺失年字段中只有 **35 个**有同月事实，42 个没有；共 284 个候选事实（StockholdersEquity / Goodwill / IntangibleAssetsNetExcludingGoodwill / EarningsPerShareDiluted 等，均带 unit、accn、form、filed）。保存为 [v4-sec-missing-candidate-values-2026-12-23.json](../scripts/research/v4-sec-missing-candidate-values-2026-12-23.json)。
+
+上一轮 D82 的 64/77 是仅按“年份”匹配；按月份后缩到 35/77，不能直接作为回填依据。下一步只对这 35 个字段做币种、每 ADS 股数、tangible 扣项与 cliff 规则核对；其余 42 个继续保持 null/scenario。
