@@ -747,3 +747,7 @@ EDGAR 有些公司的年度加权平均股数全部按百万或千股申报；�
 - 方法页文案纠正：主区间不再称并入 v3；派息用下一年的增长；终值不因 regime 归零；旧 D76 阿里终值 4%→3%；补 ADR/拆股等价验收。
 
 验证见 [V4_INDEPENDENT_REVIEW_REPAIR_2026-12-23.md](V4_INDEPENDENT_REVIEW_REPAIR_2026-12-23.md) 的第二轮补口；截至补口完成仅本地运行，尚未 push/deploy。
+
+### D79 · 2026-12-23 证据补全基线：非点估 blocker、可补性台账与预注册说明
+
+按已同意方案开始实施：新增只读 `v4-evidence-gap-ledger`（package scripts `research:v4:evidence-gaps` / `:check`）与 `tests/unit/v4-evidence-gap-ledger.test.js`。基线是 valued 921、point 165、non-point 756，其中单 blocker 314（FUNDING_ROE_LEVEL_ONLY 128、CASH_UNAVAILABLE 46、PROXY_PATH 44、ROUTE_UNVERIFIED 37、MODEL_DISAGREEMENT 37、CASH_SHORTFALL 12、CASH_BASIS_BROAD 4、GROWTH_EXCEEDS_FUNDING_ROE 4、TINY_PRICED_BASE 2）；若全部单 blocker 修复后的理论上限479。详情与下一步见 [V4_EVIDENCE_COMPLETION_PLAN_2026-12-23.md](V4_EVIDENCE_COMPLETION_PLAN_2026-12-23.md)。未改任何阈值；旧新样本预注册的 policy hash 仍是 d437…，与当前 bfd… 不同，待候选冻结后再登记，不把旧样本结果拿来调权重。

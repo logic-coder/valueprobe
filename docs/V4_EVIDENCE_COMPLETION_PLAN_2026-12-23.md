@@ -1,0 +1,32 @@
+# V4 证据补全实施记录（2026-12-23，第一轮）
+
+依据已同意的方案，本轮先做**盘点与可复验的基线**，不改任何政策阈值、权重或资格规则。
+
+## 当前基线
+
+- v4 valued 921；pointEstimateAllowed 165；非点估 756 = 703 scenario + 53 non-comparable。
+- 非点估的 blocker 可叠加；只按 warning 中的 blocker 集合计数：
+  - FUNDING_ROE_LEVEL_ONLY 314；PROXY_PATH 245；MODEL_DISAGREEMENT 242；CASH_PROXY_UNINDEPENDENT 154；CASH_UNAVAILABLE 119；CASH_SHORTFALL 88；TINY_PRICED_BASE 53；ROUTE_UNVERIFIED 42；CASH_BASIS_BROAD 34；GROWTH_EXCEEDS_FUNDING_ROE 22。
+  - 其中**单一 blocker**：FUNDING_ROE_LEVEL_ONLY 128、CASH_UNAVAILABLE 46、PROXY_PATH 44、ROUTE_UNVERIFIED 37、MODEL_DISAGREEMENT 37、CASH_SHORTFALL 12、CASH_BASIS_BROAD 4、GROWTH_EXCEEDS_FUNDING_ROE 4、TINY_PRICED_BASE 2；共 314 条。
+  - 只解决这 314 条单一 blocker 的理论点估计上限为 165+314=479。不是预测：每条仍须证据通过，剩余 442 条仍有多项 blocker。
+- 发布样本：194 家中 v4 outputs=134、blocked=134；blockingReasons：MODEL_DISAGREEMENT 52、V4_RESEARCH_INPUT_MISSING 43、ROUTE_UNVERIFIED 24、V4_RESEARCH_NON_CONSECUTIVE_HISTORY 17、CASH_UNAVAILABLE 12、TINY_PRICED_BASE 7。可比较/配对数仍为 0，不能用旧样本调权重。
+
+## 最先补哪一类
+
+**FUNDING_ROE_LEVEL_ONLY（314 条）。** 逐条检查最近 6 个年度节点的增量 ROE 输入，失败原因：历史不足 4 行 1、年度不连续或日期不可核 21、book_value_per_share/eps_without_nri 缺失 111、账面每股权益未增长或增幅不足5% 69、EPS 未增长 63、增量 ROE 不在2–100% 49、通过0。
+
+下一步以原始年报（而非二次估算）补账面权益、期末股数与净利润，重算 `incrementalReturnOnEquity`；只有连续年表、正增量投入和可核的 ROE 才能从 scenario 回到 point，否则仍保留 flag。其次是 CASH_UNAVAILABLE 46、PROXY_PATH 44、ROUTE_UNVERIFIED 37 的单一 blocker 队列；同时用原始 filing 复核 CASH_SHORTFALL 与 MODEL_DISAGREEMENT，不为提高覆盖放宽它们。
+
+## 可复验工具
+
+- `npm run research:v4:evidence-gaps`：生成 `public/research/v4-evidence-gap-ledger.json`，含 756 条非点估记录的 blocker 名单与 source SHA-256。
+- `npm run research:v4:evidence-gaps:check`：与当前 v4 artifact 和 validation 重新计算对比。
+- 新增回归 `tests/unit/v4-evidence-gap-ledger.test.js`，锁定 921/165/756、314 单 blocker、479 上限和发布样本 blocker 数。
+
+## 下一道门（尚未执行）
+
+1. 在开发集修复证据，生成新的 policy hash；不使用当前 final holdout/2015 release 的分数挑选权重。
+2. 现有 `scripts/research/v4-release-new-sample-preregistration.json` 的 candidate.policySha256 仍是旧的 `d4373998…`，与当前 `bfd058cf…` 不同；证据补全候选冻结后要另建新的预注册（保留旧文件），写明新 policyHash、协议、门槛、样本。
+3. 预注册后只在未评分的新样本上跑一次；目标 ≥20 配对、≥7 可判定信号，且经济优势、拒绝率、比较覆盖、遗漏机会与分组回归全部过门。届时才由 `--check-claim` 升级 `validated`。
+
+验证：`npm test` 117 文件 / 1114 项通过（新增 ledger 回归 2 项）、`npm run lint` 与 `npm run verify:data -- --check-lineage` 通过。本轮没有修改阈值，没有把 scenario 改成 point，也没有在旧样本上重新选权重。
