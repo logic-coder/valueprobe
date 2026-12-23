@@ -99,23 +99,23 @@
   "sources": {
     "signals": {
       "file": "public/data/signals.json",
-      "sha256": "3fe1985bab595902ebac5d9d6c73c33d6a474f66daa1d1ec12bcb7882599749c"
+      "sha256": "e0633ac5d71834ba73ea4fabe26336667c8d2e81bdbe5f9310dbac976733ba44"
     },
     "v3Comparator": {
       "file": "public/data/intrinsic/v3-current.json",
-      "sha256": "f4c2f6243df7970959983be8ddcf12f7a41bff84a9a3357f0b661651fef6369e"
+      "sha256": "31eb93c6bccbbedffcd527e25aba920edc19b9839451073226e1f095a3fbb0ea"
     },
     "v4": {
       "file": "public/data/intrinsic/v4.json",
-      "sha256": "d72cf1c95190b1f746ac9b71ff809fe722a89a5e84e37e2460e9cec3a9a530bf"
+      "sha256": "ecafa5209c95e4d8ce69e739219199990bbcd7d5dfedada59484e937a52c6910"
     },
     "manifest": {
       "file": "public/data/manifest.json",
-      "sha256": "7a874bb8beab54f7f5d197b4bdccaa45f47e183494fb126bb349f2774469b5ea"
+      "sha256": "b7d4d76208e08e7ddd6da528a1c189d67560763918025bd8ded3a1e5f1a6e86d"
     },
     "publish": {
       "file": "public/data/publish.json",
-      "sha256": "2190c3e86367b6f83a4d3d18fcc88350a7000f7cdb30bdd50c0cb325f0c35c05"
+      "sha256": "571ac85d77c0fc43c7a4aa44d91b7da3cd16faaedf9cb8df42eaa55b86decf4f"
     }
   },
   "summary": {
@@ -123,10 +123,10 @@
     "valued": 921,
     "baselineSignals": 223,
     "baselineIssuerClusters": 215,
-    "candidateSignals": 35,
-    "candidateIssuerClusters": 35,
-    "v3OnlySignals": 188,
-    "candidatePointEstimateAllowed": 35,
+    "candidateSignals": 37,
+    "candidateIssuerClusters": 37,
+    "v3OnlySignals": 186,
+    "candidatePointEstimateAllowed": 37,
     "linkedCandidateIssuerGroups": [],
     "duplicateCandidateIssuerGroups": [],
     "awaitingOutcome": 223,
@@ -2816,14 +2816,14 @@
       "v3Value": 148.6,
       "v3Margin": 0.2718,
       "v4Value": 148.7,
-      "anchorValue": null,
-      "anchorSource": null,
-      "anchoredMargin": null,
-      "pointEstimateAllowed": false,
-      "comparability": "scenario",
+      "anchorValue": 148.7,
+      "anchorSource": "v4",
+      "anchoredMargin": 0.2723,
+      "pointEstimateAllowed": true,
+      "comparability": "comparable",
       "discountRatePct": 10.98,
       "baselineSignal": true,
-      "candidateSignal": false,
+      "candidateSignal": true,
       "issuerKey": "SYMBOL:NYSE:JXN",
       "outcomeStatus": "awaiting-maturity"
     },
@@ -3026,14 +3026,14 @@
       "v3Value": 61.52,
       "v3Margin": 0.376,
       "v4Value": 62.88,
-      "anchorValue": null,
-      "anchorSource": null,
-      "anchoredMargin": null,
-      "pointEstimateAllowed": false,
-      "comparability": "scenario",
+      "anchorValue": 62.88,
+      "anchorSource": "v4",
+      "anchoredMargin": 0.3895,
+      "pointEstimateAllowed": true,
+      "comparability": "comparable",
       "discountRatePct": 10.98,
       "baselineSignal": true,
-      "candidateSignal": false,
+      "candidateSignal": true,
       "issuerKey": "SYMBOL:NYSE:LNC",
       "outcomeStatus": "awaiting-maturity"
     },
@@ -4844,6 +4844,6 @@
       "outcomeStatus": "awaiting-maturity"
     }
   ],
-  "batch": "133002684fc001a391c5055c05bac20b75d81739202470f8fac632367b3eda77",
-  "previousBatch": "d0b5b45f170b0e02ba3ef40f380f22bf2321dd58a677db046923c305b7090787"
+  "batch": "30ace97119a42dd58c4e5b5d903df49c635706647cd60079ed5128954f53218a",
+  "previousBatch": "133002684fc001a391c5055c05bac20b75d81739202470f8fac632367b3eda77"
 }

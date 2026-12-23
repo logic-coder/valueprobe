@@ -50,12 +50,12 @@
       "STALE_PRICE": 2,
       "STALE_DATA": 198,
       "EARNINGS_DATE_UNKNOWN": 6,
-      "CLASSIFICATION_UNVERIFIED": 22,
+      "CLASSIFICATION_UNVERIFIED": 3,
       "MODEL_CAVEAT": 3,
       "CASH_DIVERGENCE": 124,
       "CASH_MIDPOINT": 140,
       "NORMALIZED_EPS": 477,
-      "LIFE_BOOK_QUALITY": 3,
+      "LIFE_BOOK_QUALITY": 6,
       "OWNER_BASE_GAP": 20,
       "REGIME_UNCERTAIN": 209,
       "SPLIT_UNVERIFIED": 56,
@@ -5412,7 +5412,6 @@
       "reasons": [],
       "warnings": [
         "SHORT_HISTORY",
-        "CLASSIFICATION_UNVERIFIED",
         "CASH_PERIOD_LAG"
       ],
       "inputs": {
@@ -5464,8 +5463,8 @@
           "source": "snapshot",
           "proxy": null
         },
-        "classification": "columns",
-        "industry": null,
+        "classification": "industry",
+        "industry": "insurance",
         "unitBasis": {
           "quoteCurrency": "USD",
           "reportingCurrency": "USD",
@@ -7384,7 +7383,6 @@
       "reasons": [],
       "warnings": [
         "SHORT_HISTORY",
-        "CLASSIFICATION_UNVERIFIED",
         "NORMALIZED_EPS",
         "CASH_PERIOD_LAG"
       ],
@@ -7437,8 +7435,8 @@
           "source": "snapshot",
           "proxy": null
         },
-        "classification": "columns",
-        "industry": null,
+        "classification": "industry",
+        "industry": "financial",
         "unitBasis": {
           "quoteCurrency": "USD",
           "reportingCurrency": "USD",
@@ -8438,7 +8436,6 @@
       "marginOfSafety": -43.38,
       "reasons": [],
       "warnings": [
-        "CLASSIFICATION_UNVERIFIED",
         "CASH_PERIOD_LAG"
       ],
       "inputs": {
@@ -8490,8 +8487,8 @@
           "source": "snapshot",
           "proxy": null
         },
-        "classification": "columns",
-        "industry": null,
+        "classification": "industry",
+        "industry": "bank",
         "unitBasis": {
           "quoteCurrency": "USD",
           "reportingCurrency": "USD",
@@ -9258,8 +9255,7 @@
       "marginOfSafety": -54.04,
       "reasons": [],
       "warnings": [
-        "STALE_DATA",
-        "CLASSIFICATION_UNVERIFIED"
+        "STALE_DATA"
       ],
       "inputs": {
         "model": "residual",
@@ -9310,8 +9306,8 @@
           "source": "snapshot",
           "proxy": null
         },
-        "classification": "columns",
-        "industry": null,
+        "classification": "industry",
+        "industry": "bank",
         "unitBasis": {
           "quoteCurrency": "USD",
           "reportingCurrency": "USD",
@@ -18311,8 +18307,8 @@
           "source": "snapshot",
           "proxy": null
         },
-        "classification": "columns",
-        "industry": null,
+        "classification": "industry",
+        "industry": "broker",
         "unitBasis": {
           "quoteCurrency": "USD",
           "reportingCurrency": "USD",
@@ -33076,7 +33072,6 @@
       "marginOfSafety": -51.71,
       "reasons": [],
       "warnings": [
-        "CLASSIFICATION_UNVERIFIED",
         "NORMALIZED_EPS",
         "CASH_PERIOD_LAG"
       ],
@@ -33129,8 +33124,8 @@
           "source": "snapshot",
           "proxy": null
         },
-        "classification": "columns",
-        "industry": null,
+        "classification": "industry",
+        "industry": "bank",
         "unitBasis": {
           "quoteCurrency": "USD",
           "reportingCurrency": "USD",
@@ -33617,7 +33612,6 @@
       "marginOfSafety": -25.26,
       "reasons": [],
       "warnings": [
-        "CLASSIFICATION_UNVERIFIED",
         "NORMALIZED_EPS",
         "CASH_PERIOD_LAG"
       ],
@@ -33670,8 +33664,8 @@
           "source": "snapshot",
           "proxy": null
         },
-        "classification": "columns",
-        "industry": null,
+        "classification": "industry",
+        "industry": "bank",
         "unitBasis": {
           "quoteCurrency": "USD",
           "reportingCurrency": "USD",
@@ -40963,7 +40957,6 @@
       "marginOfSafety": -23.61,
       "reasons": [],
       "warnings": [
-        "CLASSIFICATION_UNVERIFIED",
         "NORMALIZED_EPS",
         "CASH_PERIOD_LAG"
       ],
@@ -41016,8 +41009,8 @@
           "source": "snapshot",
           "proxy": null
         },
-        "classification": "columns",
-        "industry": null,
+        "classification": "industry",
+        "industry": "insurance",
         "unitBasis": {
           "quoteCurrency": "USD",
           "reportingCurrency": "USD",
@@ -43311,8 +43304,8 @@
           "source": "snapshot",
           "proxy": null
         },
-        "classification": "name",
-        "industry": null,
+        "classification": "industry",
+        "industry": "bank",
         "unitBasis": {
           "quoteCurrency": "USD",
           "reportingCurrency": "USD",
@@ -57094,7 +57087,6 @@
       "marginOfSafety": -24.94,
       "reasons": [],
       "warnings": [
-        "CLASSIFICATION_UNVERIFIED",
         "CASH_PERIOD_LAG"
       ],
       "inputs": {
@@ -57146,8 +57138,8 @@
           "source": "snapshot",
           "proxy": null
         },
-        "classification": "columns",
-        "industry": null,
+        "classification": "industry",
+        "industry": "bank",
         "unitBasis": {
           "quoteCurrency": "USD",
           "reportingCurrency": "USD",
@@ -57181,7 +57173,6 @@
       "marginOfSafety": -116.35,
       "reasons": [],
       "warnings": [
-        "CLASSIFICATION_UNVERIFIED",
         "REGIME_UNCERTAIN",
         "CASH_PERIOD_LAG"
       ],
@@ -57234,8 +57225,8 @@
           "source": "snapshot",
           "proxy": null
         },
-        "classification": "columns",
-        "industry": null,
+        "classification": "industry",
+        "industry": "insurance",
         "unitBasis": {
           "quoteCurrency": "USD",
           "reportingCurrency": "USD",
@@ -60980,7 +60971,6 @@
       "marginOfSafety": -55.05,
       "reasons": [],
       "warnings": [
-        "CLASSIFICATION_UNVERIFIED",
         "CASH_PERIOD_LAG"
       ],
       "inputs": {
@@ -61032,8 +61022,8 @@
           "source": "snapshot",
           "proxy": null
         },
-        "classification": "columns",
-        "industry": null,
+        "classification": "industry",
+        "industry": "bank",
         "unitBasis": {
           "quoteCurrency": "USD",
           "reportingCurrency": "USD",
@@ -64650,8 +64640,8 @@
       "warnings": [
         "SHORT_HISTORY",
         "NO_WINDOW_ZERO_START",
-        "CLASSIFICATION_UNVERIFIED",
         "NORMALIZED_EPS",
+        "LIFE_BOOK_QUALITY",
         "CASH_PERIOD_LAG"
       ],
       "inputs": {
@@ -64703,8 +64693,8 @@
           "source": "snapshot",
           "proxy": null
         },
-        "classification": "columns",
-        "industry": null,
+        "classification": "industry",
+        "industry": "life-insurance",
         "unitBasis": {
           "quoteCurrency": "USD",
           "reportingCurrency": "USD",
@@ -67089,8 +67079,8 @@
       "marginOfSafety": 37.6,
       "reasons": [],
       "warnings": [
-        "CLASSIFICATION_UNVERIFIED",
         "NORMALIZED_EPS",
+        "LIFE_BOOK_QUALITY",
         "CASH_PERIOD_LAG"
       ],
       "inputs": {
@@ -67142,8 +67132,8 @@
           "source": "snapshot",
           "proxy": null
         },
-        "classification": "columns",
-        "industry": null,
+        "classification": "industry",
+        "industry": "life-insurance",
         "unitBasis": {
           "quoteCurrency": "USD",
           "reportingCurrency": "USD",
@@ -74015,8 +74005,7 @@
       "marginOfSafety": -70.66,
       "reasons": [],
       "warnings": [
-        "STALE_DATA",
-        "CLASSIFICATION_UNVERIFIED"
+        "STALE_DATA"
       ],
       "inputs": {
         "model": "residual",
@@ -74067,8 +74056,8 @@
           "source": "snapshot",
           "proxy": null
         },
-        "classification": "columns",
-        "industry": null,
+        "classification": "industry",
+        "industry": "consumer-finance",
         "unitBasis": {
           "quoteCurrency": "USD",
           "reportingCurrency": "USD",
@@ -74369,7 +74358,6 @@
       "marginOfSafety": -46.02,
       "reasons": [],
       "warnings": [
-        "CLASSIFICATION_UNVERIFIED",
         "NORMALIZED_EPS",
         "CASH_PERIOD_LAG"
       ],
@@ -74422,8 +74410,8 @@
           "source": "snapshot",
           "proxy": null
         },
-        "classification": "columns",
-        "industry": null,
+        "classification": "industry",
+        "industry": "insurance",
         "unitBasis": {
           "quoteCurrency": "USD",
           "reportingCurrency": "USD",
@@ -75637,7 +75625,6 @@
       "marginOfSafety": -38.32,
       "reasons": [],
       "warnings": [
-        "CLASSIFICATION_UNVERIFIED",
         "CASH_PERIOD_LAG"
       ],
       "inputs": {
@@ -75689,8 +75676,8 @@
           "source": "snapshot",
           "proxy": null
         },
-        "classification": "columns",
-        "industry": null,
+        "classification": "industry",
+        "industry": "bank",
         "unitBasis": {
           "quoteCurrency": "USD",
           "reportingCurrency": "USD",
@@ -77377,8 +77364,7 @@
       "warnings": [
         "SHORT_HISTORY",
         "NO_WINDOW_ZERO_START",
-        "STALE_DATA",
-        "CLASSIFICATION_UNVERIFIED"
+        "STALE_DATA"
       ],
       "inputs": {
         "model": "residual",
@@ -77429,8 +77415,8 @@
           "source": "snapshot",
           "proxy": null
         },
-        "classification": "columns",
-        "industry": null,
+        "classification": "industry",
+        "industry": "bank",
         "unitBasis": {
           "quoteCurrency": "USD",
           "reportingCurrency": "USD",
@@ -77910,8 +77896,8 @@
       "reasons": [],
       "warnings": [
         "CAPPED_GROWTH",
-        "CLASSIFICATION_UNVERIFIED",
         "NORMALIZED_EPS",
+        "LIFE_BOOK_QUALITY",
         "CASH_PERIOD_LAG"
       ],
       "inputs": {
@@ -77963,8 +77949,8 @@
           "source": "snapshot",
           "proxy": null
         },
-        "classification": "columns",
-        "industry": null,
+        "classification": "industry",
+        "industry": "life-insurance",
         "unitBasis": {
           "quoteCurrency": "USD",
           "reportingCurrency": "USD",
@@ -80298,7 +80284,6 @@
       "warnings": [
         "CAPPED_GROWTH",
         "STALE_DATA",
-        "CLASSIFICATION_UNVERIFIED",
         "BASE_QUALITY_REDUCED"
       ],
       "inputs": {
@@ -80350,8 +80335,8 @@
           "source": "snapshot",
           "proxy": null
         },
-        "classification": "columns",
-        "industry": null,
+        "classification": "industry",
+        "industry": "insurance",
         "unitBasis": {
           "quoteCurrency": "USD",
           "reportingCurrency": "USD",
@@ -83685,8 +83670,8 @@
           "source": "snapshot",
           "proxy": null
         },
-        "classification": "name",
-        "industry": null,
+        "classification": "industry",
+        "industry": "bank",
         "unitBasis": {
           "quoteCurrency": "USD",
           "reportingCurrency": "USD",
@@ -91240,7 +91225,6 @@
       "marginOfSafety": 8.44,
       "reasons": [],
       "warnings": [
-        "CLASSIFICATION_UNVERIFIED",
         "CASH_PERIOD_LAG"
       ],
       "inputs": {
@@ -91292,8 +91276,8 @@
           "source": "snapshot",
           "proxy": null
         },
-        "classification": "columns",
-        "industry": null,
+        "classification": "industry",
+        "industry": "bank",
         "unitBasis": {
           "quoteCurrency": "USD",
           "reportingCurrency": "USD",

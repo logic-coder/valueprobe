@@ -50,12 +50,12 @@
       "STALE_PRICE": 2,
       "STALE_DATA": 198,
       "EARNINGS_DATE_UNKNOWN": 6,
-      "CLASSIFICATION_UNVERIFIED": 22,
+      "CLASSIFICATION_UNVERIFIED": 3,
       "MODEL_CAVEAT": 3,
       "CASH_DIVERGENCE": 454,
       "CASH_MIDPOINT": 140,
       "NORMALIZED_EPS": 477,
-      "LIFE_BOOK_QUALITY": 3,
+      "LIFE_BOOK_QUALITY": 6,
       "OWNER_BASE_GAP": 20,
       "REGIME_UNCERTAIN": 209,
       "SPLIT_UNVERIFIED": 56,
@@ -68,7 +68,7 @@
       "BASE_QUALITY_REDUCED": 75,
       "BASE_CASH_CONFIRMED": 8,
       "CASH_UNAVAILABLE": 117,
-      "ROUTE_UNVERIFIED": 42,
+      "ROUTE_UNVERIFIED": 20,
       "MODEL_DISAGREEMENT": 243,
       "TINY_PRICED_BASE": 53,
       "PAYOUT_DERIVED": 769,
@@ -10685,8 +10685,7 @@
       "cash": null,
       "price": 41.05,
       "priceDate": "2026-12-18",
-      "marginOfSafety": null,
-      "scenarioMarginOfSafety": -4.21,
+      "marginOfSafety": -4.21,
       "extendedBand": {
         "low": 34.32,
         "high": 44.94
@@ -10694,9 +10693,7 @@
       "reasons": [],
       "warnings": [
         "SHORT_HISTORY",
-        "CLASSIFICATION_UNVERIFIED",
         "CASH_PERIOD_LAG",
-        "ROUTE_UNVERIFIED",
         "BASE_TREND_ADJUSTED",
         "EXCESS_ROE_EXTENDED"
       ],
@@ -10759,8 +10756,8 @@
           "fallbackApplied": false,
           "fallbackReason": null
         },
-        "classification": "columns",
-        "industry": null,
+        "classification": "industry",
+        "industry": "insurance",
         "unitBasis": {
           "quoteCurrency": "USD",
           "reportingCurrency": "USD",
@@ -10822,7 +10819,7 @@
         "cashEvidence": "not-applicable",
         "externalFunding": false,
         "base": 4.4678,
-        "comparability": "scenario",
+        "comparability": "comparable",
         "freshness": {
           "generatedAt": "2026-12-23",
           "earningsDate": "2026-09-30",
@@ -10830,7 +10827,7 @@
           "ratesAsOf": "2026-12-18",
           "staleFields": []
         },
-        "pointEstimateAllowed": false,
+        "pointEstimateAllowed": true,
         "crossModelGapPct": null
       },
       "asOf": "2026-12-21",
@@ -14506,8 +14503,7 @@
       "cash": null,
       "price": 17.92,
       "priceDate": "2026-12-18",
-      "marginOfSafety": null,
-      "scenarioMarginOfSafety": 8.52,
+      "marginOfSafety": 8.52,
       "extendedBand": {
         "low": 17.97,
         "high": 21.4
@@ -14515,10 +14511,8 @@
       "reasons": [],
       "warnings": [
         "SHORT_HISTORY",
-        "CLASSIFICATION_UNVERIFIED",
         "NORMALIZED_EPS",
-        "CASH_PERIOD_LAG",
-        "ROUTE_UNVERIFIED"
+        "CASH_PERIOD_LAG"
       ],
       "inputs": {
         "model": "residual",
@@ -14579,8 +14573,8 @@
           "fallbackApplied": false,
           "fallbackReason": null
         },
-        "classification": "columns",
-        "industry": null,
+        "classification": "industry",
+        "industry": "financial",
         "unitBasis": {
           "quoteCurrency": "USD",
           "reportingCurrency": "USD",
@@ -14638,7 +14632,7 @@
         "cashEvidence": "not-applicable",
         "externalFunding": false,
         "base": 2.0413,
-        "comparability": "scenario",
+        "comparability": "comparable",
         "freshness": {
           "generatedAt": "2026-12-23",
           "earningsDate": "2026-09-30",
@@ -14646,7 +14640,7 @@
           "ratesAsOf": "2026-12-18",
           "staleFields": []
         },
-        "pointEstimateAllowed": false,
+        "pointEstimateAllowed": true,
         "crossModelGapPct": null
       },
       "asOf": "2026-12-21",
@@ -16065,17 +16059,14 @@
       "cash": null,
       "price": 110.53,
       "priceDate": "2026-12-18",
-      "marginOfSafety": null,
-      "scenarioMarginOfSafety": -42.82,
+      "marginOfSafety": -42.82,
       "extendedBand": {
         "low": 69.01,
         "high": 87.95
       },
       "reasons": [],
       "warnings": [
-        "CLASSIFICATION_UNVERIFIED",
         "CASH_PERIOD_LAG",
-        "ROUTE_UNVERIFIED",
         "BASE_TREND_ADJUSTED",
         "EXCESS_ROE_EXTENDED"
       ],
@@ -16138,8 +16129,8 @@
           "fallbackApplied": false,
           "fallbackReason": null
         },
-        "classification": "columns",
-        "industry": null,
+        "classification": "industry",
+        "industry": "bank",
         "unitBasis": {
           "quoteCurrency": "USD",
           "reportingCurrency": "USD",
@@ -16201,7 +16192,7 @@
         "cashEvidence": "not-applicable",
         "externalFunding": false,
         "base": 8.5027,
-        "comparability": "scenario",
+        "comparability": "comparable",
         "freshness": {
           "generatedAt": "2026-12-23",
           "earningsDate": "2026-09-30",
@@ -16209,7 +16200,7 @@
           "ratesAsOf": "2026-12-18",
           "staleFields": []
         },
-        "pointEstimateAllowed": false,
+        "pointEstimateAllowed": true,
         "crossModelGapPct": null
       },
       "asOf": "2026-12-21",
@@ -17696,8 +17687,7 @@
       "cash": null,
       "price": 45.15,
       "priceDate": "2026-12-18",
-      "marginOfSafety": null,
-      "scenarioMarginOfSafety": -46.4,
+      "marginOfSafety": -46.4,
       "extendedBand": {
         "low": 27.13,
         "high": 34.95
@@ -17705,8 +17695,6 @@
       "reasons": [],
       "warnings": [
         "STALE_DATA",
-        "CLASSIFICATION_UNVERIFIED",
-        "ROUTE_UNVERIFIED",
         "BASE_TREND_ADJUSTED",
         "EXCESS_ROE_EXTENDED"
       ],
@@ -17769,8 +17757,8 @@
           "fallbackApplied": false,
           "fallbackReason": null
         },
-        "classification": "columns",
-        "industry": null,
+        "classification": "industry",
+        "industry": "bank",
         "unitBasis": {
           "quoteCurrency": "USD",
           "reportingCurrency": "USD",
@@ -17832,7 +17820,7 @@
         "cashEvidence": "not-applicable",
         "externalFunding": false,
         "base": 3.7421,
-        "comparability": "scenario",
+        "comparability": "comparable",
         "freshness": {
           "generatedAt": "2026-12-23",
           "earningsDate": "2025-12-31",
@@ -17842,7 +17830,7 @@
             "earnings"
           ]
         },
-        "pointEstimateAllowed": false,
+        "pointEstimateAllowed": true,
         "crossModelGapPct": null
       },
       "asOf": "2026-12-21",
@@ -35300,8 +35288,7 @@
       "cash": null,
       "price": 81.37,
       "priceDate": "2026-12-18",
-      "marginOfSafety": null,
-      "scenarioMarginOfSafety": -139.53,
+      "marginOfSafety": -139.53,
       "extendedBand": {
         "low": 30.3,
         "high": 37.04
@@ -35311,7 +35298,6 @@
         "CAPPED_GROWTH",
         "NORMALIZED_EPS",
         "CASH_PERIOD_LAG",
-        "ROUTE_UNVERIFIED",
         "BASE_TREND_ADJUSTED"
       ],
       "inputs": {
@@ -35373,8 +35359,8 @@
           "fallbackApplied": false,
           "fallbackReason": null
         },
-        "classification": "columns",
-        "industry": null,
+        "classification": "industry",
+        "industry": "broker",
         "unitBasis": {
           "quoteCurrency": "USD",
           "reportingCurrency": "USD",
@@ -35436,7 +35422,7 @@
         "cashEvidence": "not-applicable",
         "externalFunding": false,
         "base": 1.9562,
-        "comparability": "scenario",
+        "comparability": "comparable",
         "freshness": {
           "generatedAt": "2026-12-23",
           "earningsDate": "2026-09-30",
@@ -35444,7 +35430,7 @@
           "ratesAsOf": "2026-12-18",
           "staleFields": []
         },
-        "pointEstimateAllowed": false,
+        "pointEstimateAllowed": true,
         "crossModelGapPct": null
       },
       "asOf": "2026-12-21",
@@ -62979,18 +62965,15 @@
       "cash": null,
       "price": 114.57,
       "priceDate": "2026-12-18",
-      "marginOfSafety": null,
-      "scenarioMarginOfSafety": -46.3,
+      "marginOfSafety": -46.3,
       "extendedBand": {
         "low": 69.56,
         "high": 89.45
       },
       "reasons": [],
       "warnings": [
-        "CLASSIFICATION_UNVERIFIED",
         "NORMALIZED_EPS",
         "CASH_PERIOD_LAG",
-        "ROUTE_UNVERIFIED",
         "BASE_TREND_ADJUSTED",
         "EXCESS_ROE_EXTENDED"
       ],
@@ -63053,8 +63036,8 @@
           "fallbackApplied": false,
           "fallbackReason": null
         },
-        "classification": "columns",
-        "industry": null,
+        "classification": "industry",
+        "industry": "bank",
         "unitBasis": {
           "quoteCurrency": "USD",
           "reportingCurrency": "USD",
@@ -63116,7 +63099,7 @@
         "cashEvidence": "not-applicable",
         "externalFunding": false,
         "base": 8.8738,
-        "comparability": "scenario",
+        "comparability": "comparable",
         "freshness": {
           "generatedAt": "2026-12-23",
           "earningsDate": "2026-09-30",
@@ -63124,7 +63107,7 @@
           "ratesAsOf": "2026-12-18",
           "staleFields": []
         },
-        "pointEstimateAllowed": false,
+        "pointEstimateAllowed": true,
         "crossModelGapPct": null
       },
       "asOf": "2026-12-21",
@@ -64150,18 +64133,15 @@
       "cash": null,
       "price": 12.05,
       "priceDate": "2026-12-18",
-      "marginOfSafety": null,
-      "scenarioMarginOfSafety": -25.26,
+      "marginOfSafety": -25.26,
       "extendedBand": {
         "low": 8.94,
         "high": 10.38
       },
       "reasons": [],
       "warnings": [
-        "CLASSIFICATION_UNVERIFIED",
         "NORMALIZED_EPS",
-        "CASH_PERIOD_LAG",
-        "ROUTE_UNVERIFIED"
+        "CASH_PERIOD_LAG"
       ],
       "inputs": {
         "model": "residual",
@@ -64222,8 +64202,8 @@
           "fallbackApplied": false,
           "fallbackReason": null
         },
-        "classification": "columns",
-        "industry": null,
+        "classification": "industry",
+        "industry": "bank",
         "unitBasis": {
           "quoteCurrency": "USD",
           "reportingCurrency": "USD",
@@ -64281,7 +64261,7 @@
         "cashEvidence": "not-applicable",
         "externalFunding": false,
         "base": 0.9373,
-        "comparability": "scenario",
+        "comparability": "comparable",
         "freshness": {
           "generatedAt": "2026-12-23",
           "earningsDate": "2026-09-30",
@@ -64289,7 +64269,7 @@
           "ratesAsOf": "2026-12-18",
           "staleFields": []
         },
-        "pointEstimateAllowed": false,
+        "pointEstimateAllowed": true,
         "crossModelGapPct": null
       },
       "asOf": "2026-12-21",
@@ -78092,18 +78072,15 @@
       "cash": null,
       "price": 99.02,
       "priceDate": "2026-12-18",
-      "marginOfSafety": null,
-      "scenarioMarginOfSafety": -15.39,
+      "marginOfSafety": -15.39,
       "extendedBand": {
         "low": 73.64,
         "high": 95.77
       },
       "reasons": [],
       "warnings": [
-        "CLASSIFICATION_UNVERIFIED",
         "NORMALIZED_EPS",
         "CASH_PERIOD_LAG",
-        "ROUTE_UNVERIFIED",
         "BASE_TREND_ADJUSTED",
         "EXCESS_ROE_EXTENDED"
       ],
@@ -78166,8 +78143,8 @@
           "fallbackApplied": false,
           "fallbackReason": null
         },
-        "classification": "columns",
-        "industry": null,
+        "classification": "industry",
+        "industry": "insurance",
         "unitBasis": {
           "quoteCurrency": "USD",
           "reportingCurrency": "USD",
@@ -78229,7 +78206,7 @@
         "cashEvidence": "not-applicable",
         "externalFunding": false,
         "base": 10.0296,
-        "comparability": "scenario",
+        "comparability": "comparable",
         "freshness": {
           "generatedAt": "2026-12-23",
           "earningsDate": "2026-09-30",
@@ -78237,7 +78214,7 @@
           "ratesAsOf": "2026-12-18",
           "staleFields": []
         },
-        "pointEstimateAllowed": false,
+        "pointEstimateAllowed": true,
         "crossModelGapPct": null
       },
       "asOf": "2026-12-21",
@@ -82091,8 +82068,7 @@
       "cash": null,
       "price": 140.61,
       "priceDate": "2026-12-18",
-      "marginOfSafety": null,
-      "scenarioMarginOfSafety": -199.62,
+      "marginOfSafety": -199.62,
       "extendedBand": {
         "low": 38.52,
         "high": 52.93
@@ -82101,7 +82077,6 @@
       "warnings": [
         "NORMALIZED_EPS",
         "CASH_PERIOD_LAG",
-        "ROUTE_UNVERIFIED",
         "BASE_TREND_ADJUSTED",
         "EXCESS_ROE_EXTENDED"
       ],
@@ -82164,8 +82139,8 @@
           "fallbackApplied": false,
           "fallbackReason": null
         },
-        "classification": "name",
-        "industry": null,
+        "classification": "industry",
+        "industry": "bank",
         "unitBasis": {
           "quoteCurrency": "USD",
           "reportingCurrency": "USD",
@@ -82227,7 +82202,7 @@
         "cashEvidence": "not-applicable",
         "externalFunding": false,
         "base": 6.0406,
-        "comparability": "scenario",
+        "comparability": "comparable",
         "freshness": {
           "generatedAt": "2026-12-23",
           "earningsDate": "2026-09-30",
@@ -82235,7 +82210,7 @@
           "ratesAsOf": "2026-12-18",
           "staleFields": []
         },
-        "pointEstimateAllowed": false,
+        "pointEstimateAllowed": true,
         "crossModelGapPct": null
       },
       "asOf": "2026-12-21",
@@ -110269,17 +110244,14 @@
       "cash": null,
       "price": 15.03,
       "priceDate": "2026-12-18",
-      "marginOfSafety": null,
-      "scenarioMarginOfSafety": -20.82,
+      "marginOfSafety": -20.82,
       "extendedBand": {
         "low": 11.11,
         "high": 14.14
       },
       "reasons": [],
       "warnings": [
-        "CLASSIFICATION_UNVERIFIED",
         "CASH_PERIOD_LAG",
-        "ROUTE_UNVERIFIED",
         "BASE_TREND_ADJUSTED",
         "EXCESS_ROE_EXTENDED"
       ],
@@ -110342,8 +110314,8 @@
           "fallbackApplied": false,
           "fallbackReason": null
         },
-        "classification": "columns",
-        "industry": null,
+        "classification": "industry",
+        "industry": "bank",
         "unitBasis": {
           "quoteCurrency": "USD",
           "reportingCurrency": "USD",
@@ -110405,7 +110377,7 @@
         "cashEvidence": "not-applicable",
         "externalFunding": false,
         "base": 1.4102,
-        "comparability": "scenario",
+        "comparability": "comparable",
         "freshness": {
           "generatedAt": "2026-12-23",
           "earningsDate": "2026-09-30",
@@ -110413,7 +110385,7 @@
           "ratesAsOf": "2026-12-18",
           "staleFields": []
         },
-        "pointEstimateAllowed": false,
+        "pointEstimateAllowed": true,
         "crossModelGapPct": null
       },
       "asOf": "2026-12-21",
@@ -110436,18 +110408,15 @@
       "cash": null,
       "price": 41.82,
       "priceDate": "2026-12-18",
-      "marginOfSafety": null,
-      "scenarioMarginOfSafety": -123.76,
+      "marginOfSafety": -123.76,
       "extendedBand": {
         "low": 17.11,
         "high": 21.16
       },
       "reasons": [],
       "warnings": [
-        "CLASSIFICATION_UNVERIFIED",
         "REGIME_UNCERTAIN",
         "CASH_PERIOD_LAG",
-        "ROUTE_UNVERIFIED",
         "BASE_TREND_ADJUSTED",
         "EXCESS_ROE_EXTENDED"
       ],
@@ -110510,8 +110479,8 @@
           "fallbackApplied": false,
           "fallbackReason": null
         },
-        "classification": "columns",
-        "industry": null,
+        "classification": "industry",
+        "industry": "insurance",
         "unitBasis": {
           "quoteCurrency": "USD",
           "reportingCurrency": "USD",
@@ -110573,7 +110542,7 @@
         "cashEvidence": "not-applicable",
         "externalFunding": false,
         "base": 2.8896,
-        "comparability": "scenario",
+        "comparability": "comparable",
         "freshness": {
           "generatedAt": "2026-12-23",
           "earningsDate": "2026-09-30",
@@ -110581,7 +110550,7 @@
           "ratesAsOf": "2026-12-18",
           "staleFields": []
         },
-        "pointEstimateAllowed": false,
+        "pointEstimateAllowed": true,
         "crossModelGapPct": null
       },
       "asOf": "2026-12-21",
@@ -118226,17 +118195,14 @@
       "cash": null,
       "price": 25.46,
       "priceDate": "2026-12-18",
-      "marginOfSafety": null,
-      "scenarioMarginOfSafety": -43.6,
+      "marginOfSafety": -43.6,
       "extendedBand": {
         "low": 15.17,
         "high": 20.18
       },
       "reasons": [],
       "warnings": [
-        "CLASSIFICATION_UNVERIFIED",
         "CASH_PERIOD_LAG",
-        "ROUTE_UNVERIFIED",
         "BASE_TREND_ADJUSTED",
         "EXCESS_ROE_EXTENDED"
       ],
@@ -118299,8 +118265,8 @@
           "fallbackApplied": false,
           "fallbackReason": null
         },
-        "classification": "columns",
-        "industry": null,
+        "classification": "industry",
+        "industry": "bank",
         "unitBasis": {
           "quoteCurrency": "USD",
           "reportingCurrency": "USD",
@@ -118362,7 +118328,7 @@
         "cashEvidence": "not-applicable",
         "externalFunding": false,
         "base": 2.1536,
-        "comparability": "scenario",
+        "comparability": "comparable",
         "freshness": {
           "generatedAt": "2026-12-23",
           "earningsDate": "2026-09-30",
@@ -118370,7 +118336,7 @@
           "ratesAsOf": "2026-12-18",
           "staleFields": []
         },
-        "pointEstimateAllowed": false,
+        "pointEstimateAllowed": true,
         "crossModelGapPct": null
       },
       "asOf": "2026-12-21",
@@ -125346,8 +125312,7 @@
       "cash": null,
       "price": 108.21,
       "priceDate": "2026-12-18",
-      "marginOfSafety": null,
-      "scenarioMarginOfSafety": 27.23,
+      "marginOfSafety": 27.23,
       "extendedBand": {
         "low": 138.67,
         "high": 160.47
@@ -125356,10 +125321,9 @@
       "warnings": [
         "SHORT_HISTORY",
         "NO_WINDOW_ZERO_START",
-        "CLASSIFICATION_UNVERIFIED",
         "NORMALIZED_EPS",
-        "CASH_PERIOD_LAG",
-        "ROUTE_UNVERIFIED"
+        "LIFE_BOOK_QUALITY",
+        "CASH_PERIOD_LAG"
       ],
       "inputs": {
         "model": "residual",
@@ -125420,8 +125384,8 @@
           "fallbackApplied": false,
           "fallbackReason": null
         },
-        "classification": "columns",
-        "industry": null,
+        "classification": "industry",
+        "industry": "life-insurance",
         "unitBasis": {
           "quoteCurrency": "USD",
           "reportingCurrency": "USD",
@@ -125479,7 +125443,7 @@
         "cashEvidence": "not-applicable",
         "externalFunding": false,
         "base": 16.914,
-        "comparability": "scenario",
+        "comparability": "comparable",
         "freshness": {
           "generatedAt": "2026-12-23",
           "earningsDate": "2026-09-30",
@@ -125487,7 +125451,7 @@
           "ratesAsOf": "2026-12-18",
           "staleFields": []
         },
-        "pointEstimateAllowed": false,
+        "pointEstimateAllowed": true,
         "crossModelGapPct": null
       },
       "asOf": "2026-12-21",
@@ -130422,18 +130386,16 @@
       "cash": null,
       "price": 38.39,
       "priceDate": "2026-12-18",
-      "marginOfSafety": null,
-      "scenarioMarginOfSafety": 38.95,
+      "marginOfSafety": 38.95,
       "extendedBand": {
         "low": 57.23,
         "high": 69.15
       },
       "reasons": [],
       "warnings": [
-        "CLASSIFICATION_UNVERIFIED",
         "NORMALIZED_EPS",
+        "LIFE_BOOK_QUALITY",
         "CASH_PERIOD_LAG",
-        "ROUTE_UNVERIFIED",
         "EXCESS_ROE_EXTENDED"
       ],
       "inputs": {
@@ -130495,8 +130457,8 @@
           "fallbackApplied": false,
           "fallbackReason": null
         },
-        "classification": "columns",
-        "industry": null,
+        "classification": "industry",
+        "industry": "life-insurance",
         "unitBasis": {
           "quoteCurrency": "USD",
           "reportingCurrency": "USD",
@@ -130554,7 +130516,7 @@
         "cashEvidence": "not-applicable",
         "externalFunding": false,
         "base": 8.2367,
-        "comparability": "scenario",
+        "comparability": "comparable",
         "freshness": {
           "generatedAt": "2026-12-23",
           "earningsDate": "2026-09-30",
@@ -130562,7 +130524,7 @@
           "ratesAsOf": "2026-12-18",
           "staleFields": []
         },
-        "pointEstimateAllowed": false,
+        "pointEstimateAllowed": true,
         "crossModelGapPct": null
       },
       "asOf": "2026-12-21",
@@ -144191,8 +144153,7 @@
       "cash": null,
       "price": 53.28,
       "priceDate": "2026-12-18",
-      "marginOfSafety": null,
-      "scenarioMarginOfSafety": -40.4,
+      "marginOfSafety": -40.4,
       "extendedBand": {
         "low": 28.6,
         "high": 43.83
@@ -144200,8 +144161,6 @@
       "reasons": [],
       "warnings": [
         "STALE_DATA",
-        "CLASSIFICATION_UNVERIFIED",
-        "ROUTE_UNVERIFIED",
         "EXCESS_ROE_EXTENDED"
       ],
       "inputs": {
@@ -144263,8 +144222,8 @@
           "fallbackApplied": false,
           "fallbackReason": null
         },
-        "classification": "columns",
-        "industry": null,
+        "classification": "industry",
+        "industry": "consumer-finance",
         "unitBasis": {
           "quoteCurrency": "USD",
           "reportingCurrency": "USD",
@@ -144322,7 +144281,7 @@
         "cashEvidence": "not-applicable",
         "externalFunding": false,
         "base": 5.9747,
-        "comparability": "scenario",
+        "comparability": "comparable",
         "freshness": {
           "generatedAt": "2026-12-23",
           "earningsDate": "2026-03-31",
@@ -144332,7 +144291,7 @@
             "earnings"
           ]
         },
-        "pointEstimateAllowed": false,
+        "pointEstimateAllowed": true,
         "crossModelGapPct": null
       },
       "asOf": "2026-12-21",
@@ -144888,18 +144847,15 @@
       "cash": null,
       "price": 37.38,
       "priceDate": "2026-12-18",
-      "marginOfSafety": null,
-      "scenarioMarginOfSafety": -43.11,
+      "marginOfSafety": -43.11,
       "extendedBand": {
         "low": 23.58,
         "high": 29.12
       },
       "reasons": [],
       "warnings": [
-        "CLASSIFICATION_UNVERIFIED",
         "NORMALIZED_EPS",
         "CASH_PERIOD_LAG",
-        "ROUTE_UNVERIFIED",
         "EXCESS_ROE_EXTENDED"
       ],
       "inputs": {
@@ -144961,8 +144917,8 @@
           "fallbackApplied": false,
           "fallbackReason": null
         },
-        "classification": "columns",
-        "industry": null,
+        "classification": "industry",
+        "industry": "insurance",
         "unitBasis": {
           "quoteCurrency": "USD",
           "reportingCurrency": "USD",
@@ -145020,7 +144976,7 @@
         "cashEvidence": "not-applicable",
         "externalFunding": false,
         "base": 3.162,
-        "comparability": "scenario",
+        "comparability": "comparable",
         "freshness": {
           "generatedAt": "2026-12-23",
           "earningsDate": "2026-09-30",
@@ -145028,7 +144984,7 @@
           "ratesAsOf": "2026-12-18",
           "staleFields": []
         },
-        "pointEstimateAllowed": false,
+        "pointEstimateAllowed": true,
         "crossModelGapPct": null
       },
       "asOf": "2026-12-21",
@@ -147398,17 +147354,14 @@
       "cash": null,
       "price": 61.9,
       "priceDate": "2026-12-18",
-      "marginOfSafety": null,
-      "scenarioMarginOfSafety": -35.86,
+      "marginOfSafety": -35.86,
       "extendedBand": {
         "low": 41.63,
         "high": 50.61
       },
       "reasons": [],
       "warnings": [
-        "CLASSIFICATION_UNVERIFIED",
         "CASH_PERIOD_LAG",
-        "ROUTE_UNVERIFIED",
         "BASE_TREND_ADJUSTED",
         "EXCESS_ROE_EXTENDED"
       ],
@@ -147471,8 +147424,8 @@
           "fallbackApplied": false,
           "fallbackReason": null
         },
-        "classification": "columns",
-        "industry": null,
+        "classification": "industry",
+        "industry": "bank",
         "unitBasis": {
           "quoteCurrency": "USD",
           "reportingCurrency": "USD",
@@ -147534,7 +147487,7 @@
         "cashEvidence": "not-applicable",
         "externalFunding": false,
         "base": 5.2881,
-        "comparability": "scenario",
+        "comparability": "comparable",
         "freshness": {
           "generatedAt": "2026-12-23",
           "earningsDate": "2026-09-30",
@@ -147542,7 +147495,7 @@
           "ratesAsOf": "2026-12-18",
           "staleFields": []
         },
-        "pointEstimateAllowed": false,
+        "pointEstimateAllowed": true,
         "crossModelGapPct": null
       },
       "asOf": "2026-12-21",
@@ -150864,8 +150817,7 @@
       "cash": null,
       "price": 84.4,
       "priceDate": "2026-12-18",
-      "marginOfSafety": null,
-      "scenarioMarginOfSafety": -27.59,
+      "marginOfSafety": -27.59,
       "extendedBand": {
         "low": 61.42,
         "high": 71.74
@@ -150875,8 +150827,6 @@
         "SHORT_HISTORY",
         "NO_WINDOW_ZERO_START",
         "STALE_DATA",
-        "CLASSIFICATION_UNVERIFIED",
-        "ROUTE_UNVERIFIED",
         "EXCESS_ROE_EXTENDED"
       ],
       "inputs": {
@@ -150938,8 +150888,8 @@
           "fallbackApplied": false,
           "fallbackReason": null
         },
-        "classification": "columns",
-        "industry": null,
+        "classification": "industry",
+        "industry": "bank",
         "unitBasis": {
           "quoteCurrency": "USD",
           "reportingCurrency": "USD",
@@ -150997,7 +150947,7 @@
         "cashEvidence": "not-applicable",
         "externalFunding": false,
         "base": 7.2117,
-        "comparability": "scenario",
+        "comparability": "comparable",
         "freshness": {
           "generatedAt": "2026-12-23",
           "earningsDate": "2025-12-31",
@@ -151007,7 +150957,7 @@
             "earnings"
           ]
         },
-        "pointEstimateAllowed": false,
+        "pointEstimateAllowed": true,
         "crossModelGapPct": null
       },
       "asOf": "2026-12-21",
@@ -151993,8 +151943,7 @@
       "cash": null,
       "price": 260.13,
       "priceDate": "2026-12-18",
-      "marginOfSafety": null,
-      "scenarioMarginOfSafety": -77.84,
+      "marginOfSafety": -77.84,
       "extendedBand": {
         "low": 104.58,
         "high": 165.67
@@ -152002,10 +151951,9 @@
       "reasons": [],
       "warnings": [
         "CAPPED_GROWTH",
-        "CLASSIFICATION_UNVERIFIED",
         "NORMALIZED_EPS",
+        "LIFE_BOOK_QUALITY",
         "CASH_PERIOD_LAG",
-        "ROUTE_UNVERIFIED",
         "BASE_TREND_ADJUSTED",
         "EXCESS_ROE_EXTENDED"
       ],
@@ -152068,8 +152016,8 @@
           "fallbackApplied": false,
           "fallbackReason": null
         },
-        "classification": "columns",
-        "industry": null,
+        "classification": "industry",
+        "industry": "life-insurance",
         "unitBasis": {
           "quoteCurrency": "USD",
           "reportingCurrency": "USD",
@@ -152131,7 +152079,7 @@
         "cashEvidence": "not-applicable",
         "externalFunding": false,
         "base": 18.337,
-        "comparability": "scenario",
+        "comparability": "comparable",
         "freshness": {
           "generatedAt": "2026-12-23",
           "earningsDate": "2026-09-30",
@@ -152139,7 +152087,7 @@
           "ratesAsOf": "2026-12-18",
           "staleFields": []
         },
-        "pointEstimateAllowed": false,
+        "pointEstimateAllowed": true,
         "crossModelGapPct": null
       },
       "asOf": "2026-12-21",
@@ -156226,8 +156174,7 @@
       "cash": null,
       "price": 319.24,
       "priceDate": "2026-12-18",
-      "marginOfSafety": null,
-      "scenarioMarginOfSafety": 10.83,
+      "marginOfSafety": 10.83,
       "extendedBand": {
         "low": 301.68,
         "high": 400.6
@@ -156236,9 +156183,7 @@
       "warnings": [
         "CAPPED_GROWTH",
         "STALE_DATA",
-        "CLASSIFICATION_UNVERIFIED",
         "BASE_QUALITY_REDUCED",
-        "ROUTE_UNVERIFIED",
         "EXCESS_ROE_EXTENDED"
       ],
       "inputs": {
@@ -156300,8 +156245,8 @@
           "fallbackApplied": false,
           "fallbackReason": null
         },
-        "classification": "columns",
-        "industry": null,
+        "classification": "industry",
+        "industry": "insurance",
         "unitBasis": {
           "quoteCurrency": "USD",
           "reportingCurrency": "USD",
@@ -156359,7 +156304,7 @@
         "cashEvidence": "not-applicable",
         "externalFunding": false,
         "base": 45.5227,
-        "comparability": "scenario",
+        "comparability": "comparable",
         "freshness": {
           "generatedAt": "2026-12-23",
           "earningsDate": "2026-03-31",
@@ -156369,7 +156314,7 @@
             "earnings"
           ]
         },
-        "pointEstimateAllowed": false,
+        "pointEstimateAllowed": true,
         "crossModelGapPct": null
       },
       "asOf": "2026-12-21",
@@ -162632,8 +162577,7 @@
       "cash": null,
       "price": 86.72,
       "priceDate": "2026-12-18",
-      "marginOfSafety": null,
-      "scenarioMarginOfSafety": -39.8,
+      "marginOfSafety": -39.8,
       "extendedBand": {
         "low": 54.8,
         "high": 70.44
@@ -162641,7 +162585,6 @@
       "reasons": [],
       "warnings": [
         "CASH_PERIOD_LAG",
-        "ROUTE_UNVERIFIED",
         "BASE_TREND_ADJUSTED",
         "EXCESS_ROE_EXTENDED"
       ],
@@ -162704,8 +162647,8 @@
           "fallbackApplied": false,
           "fallbackReason": null
         },
-        "classification": "name",
-        "industry": null,
+        "classification": "industry",
+        "industry": "bank",
         "unitBasis": {
           "quoteCurrency": "USD",
           "reportingCurrency": "USD",
@@ -162767,7 +162710,7 @@
         "cashEvidence": "not-applicable",
         "externalFunding": false,
         "base": 7.2707,
-        "comparability": "scenario",
+        "comparability": "comparable",
         "freshness": {
           "generatedAt": "2026-12-23",
           "earningsDate": "2026-09-30",
@@ -162775,7 +162718,7 @@
           "ratesAsOf": "2026-12-18",
           "staleFields": []
         },
-        "pointEstimateAllowed": false,
+        "pointEstimateAllowed": true,
         "crossModelGapPct": null
       },
       "asOf": "2026-12-21",
@@ -178266,17 +178209,14 @@
       "cash": null,
       "price": 62.37,
       "priceDate": "2026-12-18",
-      "marginOfSafety": null,
-      "scenarioMarginOfSafety": 11.12,
+      "marginOfSafety": 11.12,
       "extendedBand": {
         "low": 62.04,
         "high": 80.24
       },
       "reasons": [],
       "warnings": [
-        "CLASSIFICATION_UNVERIFIED",
         "CASH_PERIOD_LAG",
-        "ROUTE_UNVERIFIED",
         "EXCESS_ROE_EXTENDED"
       ],
       "inputs": {
@@ -178338,8 +178278,8 @@
           "fallbackApplied": false,
           "fallbackReason": null
         },
-        "classification": "columns",
-        "industry": null,
+        "classification": "industry",
+        "industry": "bank",
         "unitBasis": {
           "quoteCurrency": "USD",
           "reportingCurrency": "USD",
@@ -178397,7 +178337,7 @@
         "cashEvidence": "not-applicable",
         "externalFunding": false,
         "base": 7.98,
-        "comparability": "scenario",
+        "comparability": "comparable",
         "freshness": {
           "generatedAt": "2026-12-23",
           "earningsDate": "2026-09-30",
@@ -178405,7 +178345,7 @@
           "ratesAsOf": "2026-12-18",
           "staleFields": []
         },
-        "pointEstimateAllowed": false,
+        "pointEstimateAllowed": true,
         "crossModelGapPct": null
       },
       "asOf": "2026-12-21",

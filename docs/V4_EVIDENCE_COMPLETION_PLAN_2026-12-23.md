@@ -115,3 +115,10 @@ NASDAQ:FANG 的 OCF fact 齐全（2023 5.92b、2024 6.413b、2025 8.758b），�
 修 `sameFilingCapitalSpending`：油气公司只报一条 `PaymentsToAcquireOilAndGasPropertyAndEquipment`、没有 `PaymentsToAcquireOtherPropertyPlantAndEquipment` 时不再返回 null；用 staged snapshot 核对 RRC/SM 的年报 FCF 已恢复（RRC 1.6931/1.5411/2.4598；SM 12.2778/-2.7784/17.1913）。只把这两个 snapshot 的 FCF 行和派生的现金流增长字段复制回 public（原 staged 的价格/日期刷新不带入），再 `npm run intrinsic`。
 
 结果：valued 仍921、point165、scenario703；`CASH_UNAVAILABLE` 119→117，发生原因转为：RRC `CASH_SHORTFALL`，SM `MODEL_DISAGREEMENT`（各保留 scenario）。这是本轮首次实际补齐企业 annual FCF 字段，不是资格放宽；未改阈值。v4 artifact hash `d72cf1c9…`，policyHash 仍 `bfd058cf…`。v3-current 因同样快照变化重算到 `f4c2f624…`，其中 RRC v3 值由48.89变40.06、baselineSignal true→false，因此 v3 前瞻 ledger 的 baseline 224→223、v3-only189→188、issuer clusters216→215；候选35不变。
+
+
+### 第十六轮：22 条 ROUTE_UNVERIFIED 金融公司补齐 SEC SIC 行业证据
+
+为 22 家 SEC 可核的美国金融公司补 `INDUSTRY_EVIDENCE`（source：最新10-K/20-F primary document；SIC：6021/6022 银行、6311 life、6331/6351/6361/6411 insurance、6211 broker、6141 consumer-finance；ARCC 无SIC但10-K为BDC，按 asset-manager）。都设 `financial:true`（JXN/LNC/PRI life:true）。未纳入 SIC6798 REIT、KGC矿业和HK金融10家（需另核）。
+
+结果：**point 165→187（+22）**，scenario703→681，valued921不变；route_unverified 42→20（single37→15）。`v4.json` hash `ecafa520…`；policyHash 仍bfd。v3-current重算为31eb…但 baseline/候选等指标未变（223/215/188?）；signals.json由35条lastQualified变37（新 JXN、LNC），state仍paused/rows0；`pipeline`/ledger candidate35→37, v3only188→186。验证门仍blocked且关键数值不变。签署的review artifactHashes随之更新为panel b911…、score2b60…，validation 5e60…。

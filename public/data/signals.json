@@ -21,14 +21,14 @@
       "policyVersion": "v3",
       "policyHash": "5c2a3859dd7605cbdce1076d1ed58e1f362f61bfed41c859fcfca83458c9a91b",
       "generatedAt": "2026-12-23",
-      "sha256": "f4c2f6243df7970959983be8ddcf12f7a41bff84a9a3357f0b661651fef6369e"
+      "sha256": "31eb93c6bccbbedffcd527e25aba920edc19b9839451073226e1f095a3fbb0ea"
     },
     "v4": {
       "file": "public/data/intrinsic/v4.json",
       "policyVersion": "v4",
       "policyHash": "bfd058cfcdb72883f7ce297910c5657b0a52046020f73c197431fffde7accda5",
       "generatedAt": "2026-12-23",
-      "sha256": "d72cf1c95190b1f746ac9b71ff809fe722a89a5e84e37e2460e9cec3a9a530bf"
+      "sha256": "ecafa5209c95e4d8ce69e739219199990bbcd7d5dfedada59484e937a52c6910"
     },
     "batch": {
       "sameGeneratedAt": true,
@@ -49,12 +49,12 @@
     "signals": 0,
     "pointEstimateAllowedSignals": 0,
     "bothArmsComparableSignals": 0,
-    "removedFromV3Positive": 188,
+    "removedFromV3Positive": 186,
     "legacyV43Signals": 138,
     "legacyPointEstimateAllowedSignals": 88,
-    "removedFromLegacyV43": 111,
+    "removedFromLegacyV43": 109,
     "addedVsLegacyV43": 8,
-    "retainedSignals": 35
+    "retainedSignals": 37
   },
   "lastQualified": {
     "schemaVersion": 1,
@@ -112,11 +112,12 @@
         "V3_MARGIN_BELOW_THRESHOLD"
       ],
       "exclusions": {
-        "eligible": 35,
+        "eligible": 37,
         "primary": {
+          "V3_MARGIN_BELOW_THRESHOLD": 2,
           "V3_STATUS_NOT_OK": 41,
-          "V4_MARGIN_BELOW_THRESHOLD": 127,
-          "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED": 715,
+          "V4_MARGIN_BELOW_THRESHOLD": 145,
+          "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED": 693,
           "V4_MODEL_STATUS_NOT_OK": 198,
           "V4_QUOTE_UNIT_UNVERIFIED": 3
         },
@@ -131,18 +132,18 @@
           "V3_STATUS_NOT_OK": 221,
           "V3_VALUE_MISSING": 221,
           "V4_MARGIN_BELOW_THRESHOLD": 995,
-          "V4_MODEL_COMPARABILITY_NOT_COMPARABLE": 756,
-          "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED": 954,
+          "V4_MODEL_COMPARABILITY_NOT_COMPARABLE": 734,
+          "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED": 932,
           "V4_MODEL_STATUS_NOT_OK": 198,
           "V4_MODEL_VALUE_MISSING": 198,
           "V4_PER_SHARE_UNIT_MISMATCH": 7,
-          "V4_PUBLISHED_MARGIN_MISSING": 940,
+          "V4_PUBLISHED_MARGIN_MISSING": 918,
           "V4_QUOTE_CASH_SCENARIO": 1,
           "V4_QUOTE_HISTORICAL": 14,
           "V4_QUOTE_UNIT_UNVERIFIED": 10,
           "V4_RATE_DATE_MISSING": 7
         },
-        "primaryTotal": 1084
+        "primaryTotal": 1082
       }
     },
     "fallbackPolicy": {
@@ -158,14 +159,14 @@
         "policyVersion": "v3",
         "policyHash": "5c2a3859dd7605cbdce1076d1ed58e1f362f61bfed41c859fcfca83458c9a91b",
         "generatedAt": "2026-12-23",
-        "sha256": "f4c2f6243df7970959983be8ddcf12f7a41bff84a9a3357f0b661651fef6369e"
+        "sha256": "31eb93c6bccbbedffcd527e25aba920edc19b9839451073226e1f095a3fbb0ea"
       },
       "v4": {
         "file": "public/data/intrinsic/v4.json",
         "policyVersion": "v4",
         "policyHash": "bfd058cfcdb72883f7ce297910c5657b0a52046020f73c197431fffde7accda5",
         "generatedAt": "2026-12-23",
-        "sha256": "d72cf1c95190b1f746ac9b71ff809fe722a89a5e84e37e2460e9cec3a9a530bf"
+        "sha256": "ecafa5209c95e4d8ce69e739219199990bbcd7d5dfedada59484e937a52c6910"
       },
       "batch": {
         "sameGeneratedAt": true,
@@ -183,13 +184,13 @@
       "universe": 1119,
       "valued": 880,
       "v3Positive": 223,
-      "signals": 35,
-      "pointEstimateAllowedSignals": 35,
-      "bothArmsComparableSignals": 35,
-      "removedFromV3Positive": 188,
+      "signals": 37,
+      "pointEstimateAllowedSignals": 37,
+      "bothArmsComparableSignals": 37,
+      "removedFromV3Positive": 186,
       "legacyV43Signals": 138,
       "legacyPointEstimateAllowedSignals": 88,
-      "removedFromLegacyV43": 111,
+      "removedFromLegacyV43": 109,
       "addedVsLegacyV43": 8
     },
     "legacyAccounting": {
@@ -879,15 +880,6 @@
           ]
         },
         {
-          "symbol": "NYSE:JXN",
-          "primaryReason": "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
-          "reasons": [
-            "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
-            "V4_MODEL_COMPARABILITY_NOT_COMPARABLE",
-            "V4_PUBLISHED_MARGIN_MISSING"
-          ]
-        },
-        {
           "symbol": "NYSE:KGC",
           "primaryReason": "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
           "reasons": [
@@ -945,15 +937,6 @@
         },
         {
           "symbol": "NYSE:LII",
-          "primaryReason": "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
-          "reasons": [
-            "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
-            "V4_MODEL_COMPARABILITY_NOT_COMPARABLE",
-            "V4_PUBLISHED_MARGIN_MISSING"
-          ]
-        },
-        {
-          "symbol": "NYSE:LNC",
           "primaryReason": "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
           "reasons": [
             "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
@@ -1490,6 +1473,40 @@
         "comparability": "comparable"
       },
       {
+        "symbol": "NYSE:JXN",
+        "name": "Jackson Financial Inc.",
+        "price": 108.21,
+        "priceDate": "2026-12-18",
+        "currency": "USD",
+        "v3Value": 148.6,
+        "v3Margin": 0.2718,
+        "v4Value": 148.7,
+        "v4Margin": 0.2723,
+        "anchorValue": 148.7,
+        "anchorSource": "v4",
+        "anchoredMargin": 0.2723,
+        "marginOfSafetyPct": 27.23,
+        "pointEstimateAllowed": true,
+        "comparability": "comparable"
+      },
+      {
+        "symbol": "NYSE:LNC",
+        "name": "LINCOLN NATIONAL CORPORATION",
+        "price": 38.39,
+        "priceDate": "2026-12-18",
+        "currency": "USD",
+        "v3Value": 61.52,
+        "v3Margin": 0.376,
+        "v4Value": 62.88,
+        "v4Margin": 0.3895,
+        "anchorValue": 62.88,
+        "anchorSource": "v4",
+        "anchoredMargin": 0.3895,
+        "marginOfSafetyPct": 38.95,
+        "pointEstimateAllowed": true,
+        "comparability": "comparable"
+      },
+      {
         "symbol": "NYSE:MLI",
         "name": "MUELLER INDUSTRIES, INC",
         "price": 52.27,
@@ -1864,7 +1881,7 @@
         "comparability": "comparable"
       }
     ],
-    "sha256": "701d1e98f23191a5ff652dcf85cbc2352829fda15b584395a807f683d108565d"
+    "sha256": "c9b776fc673ca5688b36cc2de176a15576ca77a5c1c1cc771393d59b9287e0d9"
   },
   "rows": []
 }

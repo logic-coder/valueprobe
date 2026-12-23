@@ -11,9 +11,9 @@ const qualifiedRows = signals.state === 'paused' ? signals.lastQualified.rows : 
 const v3 = read('public/data/intrinsic/v3-current.json')
 
 describe('V4.4 prospective forward shadow registration', () => {
-  it('freezes all 224 V3-positive signals and exactly the current 35 V4.4 candidates', () => {
+  it('freezes all 224 V3-positive signals and exactly the current 37 V4.4 candidates', () => {
     expect(ledger.policy.id).toBe('anchoredCoverageV4.4-comparableBothMargin10')
-    expect(ledger.summary).toMatchObject({ baselineSignals: 223, baselineIssuerClusters: 215, candidateSignals: 35, candidateIssuerClusters: 35, v3OnlySignals: 188, awaitingOutcome: 223, resolvedOutcomes: 0 })
+    expect(ledger.summary).toMatchObject({ baselineSignals: 223, baselineIssuerClusters: 215, candidateSignals: 37, candidateIssuerClusters: 37, v3OnlySignals: 186, awaitingOutcome: 223, resolvedOutcomes: 0 })
     expect(ledger.rows.filter((r) => r.baselineSignal)).toHaveLength(223)
     const candidates = ledger.rows.filter((r) => r.candidateSignal)
     expect(candidates.map((r) => r.symbol).sort()).toEqual(qualifiedRows.map((r) => r.symbol).sort())

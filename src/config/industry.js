@@ -3,6 +3,50 @@
 // they never decide the route on their own. Each row cites the filing that states
 // the business. Add a row only with a citable source.
 export const INDUSTRY_EVIDENCE = Object.freeze({
+  // SEC SIC 6411 (Insurance Agents, Brokers & Service); 10-K 2026-02-27 0001823529-26-000060 primary document.
+  'NASDAQ:ACT': Object.freeze({ industry: 'insurance', financial: true, source: 'https://www.sec.gov/Archives/edgar/data/1823529/000182352926000060/act-20251231.htm' }),
+  // SEC SIC (blank) (asset-manager filing); 10-K 2026-02-04 0001287750-26-000006 primary document.
+  'NASDAQ:ARCC': Object.freeze({ industry: 'financial', financial: true, source: 'https://www.sec.gov/Archives/edgar/data/1287750/000128775026000006/arcc-20251231.htm' }),
+  // SEC SIC 6021 (National Commercial Banks); 10-K 2026-02-18 0000875357-26-000013 primary document.
+  'NASDAQ:BOKF': Object.freeze({ industry: 'bank', financial: true, source: 'https://www.sec.gov/Archives/edgar/data/875357/000087535726000013/bokf-20251231.htm' }),
+  // SEC SIC 6022 (State Commercial Banks); 10-K 2026-02-24 0000022356-26-000069 primary document.
+  'NASDAQ:CBSH': Object.freeze({ industry: 'bank', financial: true, source: 'https://www.sec.gov/Archives/edgar/data/22356/000002235626000069/cbsh-20251231.htm' }),
+  // SEC SIC 6211 (Security Brokers, Dealers & Flotation Companies); 10-K 2026-02-27 0001381197-26-000062 primary document.
+  'NASDAQ:IBKR': Object.freeze({ industry: 'broker', financial: true, source: 'https://www.sec.gov/Archives/edgar/data/1381197/000138119726000062/ibkr-20251231.htm' }),
+  // SEC SIC 6021 (National Commercial Banks); 10-K 2026-02-26 0001193125-26-076496 primary document.
+  'NASDAQ:UMBF': Object.freeze({ industry: 'bank', financial: true, source: 'https://www.sec.gov/Archives/edgar/data/101382/000119312526076496/umbf-20251231.htm' }),
+  // SEC SIC 6021 (National Commercial Banks); 10-K 2026-02-27 0000714310-26-000017 primary document.
+  'NASDAQ:VLY': Object.freeze({ industry: 'bank', financial: true, source: 'https://www.sec.gov/Archives/edgar/data/714310/000071431026000017/vly-20251231.htm' }),
+  // SEC SIC 6331 (Fire, Marine & Casualty Insurance); 10-K 2026-02-27 0001214816-26-000097 primary document.
+  'NYSE:AXS': Object.freeze({ industry: 'insurance', financial: true, source: 'https://www.sec.gov/Archives/edgar/data/1214816/000121481626000097/axs-20251231.htm' }),
+  // SEC SIC 6022 (State Commercial Banks); 10-K 2026-02-25 0001390777-26-000033 primary document.
+  'NYSE:BNY': Object.freeze({ industry: 'bank', financial: true, source: 'https://www.sec.gov/Archives/edgar/data/1390777/000139077726000033/bk-20251231.htm' }),
+  // SEC SIC 6021 (National Commercial Banks); 10-K 2026-02-24 0000037808-26-000007 primary document.
+  'NYSE:FNB': Object.freeze({ industry: 'bank', financial: true, source: 'https://www.sec.gov/Archives/edgar/data/37808/000003780826000007/fnb-20251231.htm' }),
+  // SEC SIC 6361 (Title Insurance); 10-K 2026-02-26 0001331875-26-000026 primary document.
+  'NYSE:FNF': Object.freeze({ industry: 'insurance', financial: true, source: 'https://www.sec.gov/Archives/edgar/data/1331875/000133187526000026/fnf-20251231.htm' }),
+  // SEC SIC 6022 (State Commercial Banks); 10-K 2026-02-27 0001331520-26-000051 primary document.
+  'NYSE:HOMB': Object.freeze({ industry: 'bank', financial: true, source: 'https://www.sec.gov/Archives/edgar/data/1331520/000133152026000051/homb-20251231.htm' }),
+  // SEC SIC 6311 (Life Insurance); 10-K 2026-02-24 0001822993-26-000022 primary document.
+  'NYSE:JXN': Object.freeze({ industry: 'life-insurance', financial: true, life: true, source: 'https://www.sec.gov/Archives/edgar/data/1822993/000182299326000022/jxn-20251231.htm' }),
+  // SEC SIC 6311 (Life Insurance); 10-K 2026-02-19 0000059558-26-000016 primary document.
+  'NYSE:LNC': Object.freeze({ industry: 'life-insurance', financial: true, life: true, source: 'https://www.sec.gov/Archives/edgar/data/59558/000005955826000016/lnc-20251231.htm' }),
+  // SEC SIC 6141 (Personal Credit Institutions); 10-K 2026-02-06 0001584207-26-000008 primary document.
+  'NYSE:OMF': Object.freeze({ industry: 'consumer-finance', financial: true, source: 'https://www.sec.gov/Archives/edgar/data/1584207/000158420726000008/omf-20251231.htm' }),
+  // SEC SIC 6351 (Surety Insurance); 10-K 2026-02-26 0000074260-26-000008 primary document.
+  'NYSE:ORI': Object.freeze({ industry: 'insurance', financial: true, source: 'https://www.sec.gov/Archives/edgar/data/74260/000007426026000008/ori-20251231.htm' }),
+  // SEC SIC 6022 (State Commercial Banks); 10-K 2026-02-26 0001193125-26-077437 primary document.
+  'NYSE:PB': Object.freeze({ industry: 'bank', financial: true, source: 'https://www.sec.gov/Archives/edgar/data/1068851/000119312526077437/pb-20251231.htm' }),
+  // SEC SIC 6021 (National Commercial Banks); 10-K 2026-03-02 0002082866-26-000018 primary document.
+  'NYSE:PNFP': Object.freeze({ industry: 'bank', financial: true, source: 'https://www.sec.gov/Archives/edgar/data/2082866/000208286626000018/pnfp-20251231.htm' }),
+  // SEC SIC 6311 (Life Insurance); 10-K 2026-02-27 0001193125-26-082233 primary document.
+  'NYSE:PRI': Object.freeze({ industry: 'life-insurance', financial: true, life: true, source: 'https://www.sec.gov/Archives/edgar/data/1475922/000119312526082233/pri-20251231.htm' }),
+  // SEC SIC 6331 (Fire, Marine & Casualty Insurance); 10-K 2026-02-11 0000913144-26-000012 primary document.
+  'NYSE:RNR': Object.freeze({ industry: 'insurance', financial: true, source: 'https://www.sec.gov/Archives/edgar/data/913144/000091314426000012/rnr-20251231.htm' }),
+  // SEC SIC 6022 (State Commercial Banks); 10-K 2026-02-20 0001104659-26-017884 primary document.
+  'NYSE:SSB': Object.freeze({ industry: 'bank', financial: true, source: 'https://www.sec.gov/Archives/edgar/data/764038/000110465926017884/ssb-20251231x10k.htm' }),
+  // SEC SIC 6022 (State Commercial Banks); 10-K 2026-02-23 0001628280-26-010336 primary document.
+  'NYSE:WAL': Object.freeze({ industry: 'bank', financial: true, source: 'https://www.sec.gov/Archives/edgar/data/1212545/000162828026010336/wal-20251231.htm' }),
   // Net-lease REIT (SEC SIC 6798): the provider files no operating-income or
   // FCF-per-share column, which used to route it to the bank model.
   'NYSE:O': Object.freeze({

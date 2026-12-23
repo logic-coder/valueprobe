@@ -6,7 +6,7 @@
   "registeredAt": "2026-12-23T06:48:01.854Z",
   "ledger": {
     "file": "scripts/research/v4-option3-v44-forward-shadow-ledger-2026-12-23-v3.json",
-    "sha256": "1cd2121f0d8d7dbda5d07f2dac5b6532c45f180ebeb2c3fc5a61fc1652f730f9",
+    "sha256": "06a5990a3dc5eb6b8f727e0e512eb37ab73026322b2f93bbb3d89c5fa24c8b72",
     "rows": 224,
     "candidateSignals": 35,
     "baselineSignals": 224
@@ -15,32 +15,32 @@
   "candidatePolicyVersion": "v4.4-comparable-both-margin-10",
   "candidateSpec": {
     "file": "public/data/signals.json",
-    "sha256": "3fe1985bab595902ebac5d9d6c73c33d6a474f66daa1d1ec12bcb7882599749c",
+    "sha256": "e0633ac5d71834ba73ea4fabe26336667c8d2e81bdbe5f9310dbac976733ba44",
     "policyVersion": "v4"
   },
   "snapshotDate": "2026-12-23",
   "entryAt": "2026-12-23",
   "cohort": {
     "name": "ValueProbe independent-review repair snapshot 2026-12-23 — V4.4 forward shadow",
-    "population": "Every baseline V3-positive signal on this snapshot (223), plus the whole current V4.4 active signal list (35, all a strict subset of baseline). 35 candidate issuer clusters, 215 baseline issuer clusters; 188 V3-only signals are retained in the union.",
-    "candidateSignals": 35,
-    "candidateIssuerClusters": 35,
+    "population": "Every baseline V3-positive signal on this snapshot (223), plus the whole current V4.4 active signal list (37, all a strict subset of baseline). 37 candidate issuer clusters, 215 baseline issuer clusters; 186 V3-only signals are retained in the union.",
+    "candidateSignals": 37,
+    "candidateIssuerClusters": 37,
     "baselineSignals": 223,
     "baselineIssuerClusters": 215,
-    "v3OnlySignals": 188,
-    "pointEstimateAllowedCandidateSignals": 35,
-    "cohortRule": "No outcome-based or after-the-fact filtering. All 223 baseline V3-positive rows remain, including the 188 filtered out by V4.4; no replacements or additions after registration. Snapshot is the model-repair batch 133002684fc001a391c5055c05bac20b75d81739202470f8fac632367b3eda77.",
+    "v3OnlySignals": 186,
+    "pointEstimateAllowedCandidateSignals": 37,
+    "cohortRule": "No outcome-based or after-the-fact filtering. All 223 baseline V3-positive rows remain, including the 186 filtered out by V4.4; no replacements or additions after registration. Snapshot is the model-repair batch 30ace97119a42dd58c4e5b5d903df49c635706647cd60079ed5128954f53218a.",
     "sourceSignals": {
       "file": "public/data/signals.json",
-      "sha256": "3fe1985bab595902ebac5d9d6c73c33d6a474f66daa1d1ec12bcb7882599749c"
+      "sha256": "e0633ac5d71834ba73ea4fabe26336667c8d2e81bdbe5f9310dbac976733ba44"
     },
     "sourceBaseline": {
       "file": "public/data/intrinsic/v3-current.json",
-      "sha256": "f4c2f6243df7970959983be8ddcf12f7a41bff84a9a3357f0b661651fef6369e"
+      "sha256": "31eb93c6bccbbedffcd527e25aba920edc19b9839451073226e1f095a3fbb0ea"
     },
     "sourceV4": {
       "file": "public/data/intrinsic/v4.json",
-      "sha256": "d72cf1c95190b1f746ac9b71ff809fe722a89a5e84e37e2460e9cec3a9a530bf"
+      "sha256": "ecafa5209c95e4d8ce69e739219199990bbcd7d5dfedada59484e937a52c6910"
     },
     "issuerClustering": "Use ledger issuerKey: v4.crossListing A/H pairs share ISSUER:<id>; all other symbols are singletons. 0 linked candidate issuer groups; no duplicate candidate issuer group at this snapshot."
   },

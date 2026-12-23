@@ -8,8 +8,8 @@ describe('v4 evidence-gap ledger', () => {
     const s = ledger.summary
     expect(s.universe).toBe(1119)
     expect(s.valued).toBe(921)
-    expect(s.pointEstimateAllowed).toBe(165)
-    expect(s.nonPoint).toBe(756)
+    expect(s.pointEstimateAllowed).toBe(187)
+    expect(s.nonPoint).toBe(734)
     expect(s.scenario + s.nonComparable).toBe(s.nonPoint)
     expect(ledger.records).toHaveLength(s.nonPoint)
     expect(ledger.records.every((record) => record.blockers.length > 0)).toBe(true)
@@ -17,7 +17,7 @@ describe('v4 evidence-gap ledger', () => {
     expect(Object.values(s.singleBlockerCounts).reduce((a, b) => a + b, 0)).toBe(s.singleBlocker)
     expect(s.pointCeilingIfEverySingleBlockerIsResolved).toBe(s.pointEstimateAllowed + s.singleBlocker)
     expect(s.singleBlockerCounts.FUNDING_ROE_LEVEL_ONLY).toBe(128)
-    expect(s.singleBlocker).toBe(314)
+    expect(s.singleBlocker).toBe(292)
   })
 
   it('keeps the sample blocker counts next to the ledger and pins its source hashes', () => {

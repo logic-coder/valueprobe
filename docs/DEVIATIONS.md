@@ -815,3 +815,7 @@ CASH_UNAVAILABLE 24条为三年FCF中位≤0（并非要求三年全正；`norma
 ### D95 · 2026-12-23 首次 FCF 证据回填：RRC/SM，oil-gas fallback修复
 
 修复 sameFilingCapitalSpending 在 other=null 时也使用单独 OIL_AND_GAS_CAPEX 的分支；RRC/SM staged snapshot FCF 恢复并回填 public（RRC 1.6931/1.5411/2.4598；SM 12.2778/-2.7784/17.1913），未带入staged报价刷新。v4 valued921 point165; CASH_UNAVAILABLE 119→117; RRC→CASH_SHORTFALL scenario, SM→MODEL_DISAGREEMENT scenario；无point新增。v4 sha d72cf1c9…, v3-current f4c2f624…; RRC v3 baseline true→false -> forward ledger baseline224→223/clusters216→215/v3-only189→188; 候选35不变。
+
+### D96 · 2026-12-23 22家美国金融公司补SEC SIC行业证据，point 165→187
+
+新增 INDUSTRY_EVIDENCE 22家（source latest 10-K, SIC categories; financial true；SIC6798/KGC/HK金融暂未纳）。v4 point165→187 (+22), scenario703→681, route_warnings42→20, single blocker314→292. 新signals JXN/LNC: lastQualified 35→37 (state paused, rows0), candidates35→37, baseline223/clusters215/v3only186 unchanged from previous. validation overlay hashes update; status remains blocked. 未改阈值。
