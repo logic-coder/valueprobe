@@ -245,10 +245,15 @@ export function impliedOwnerGrowth ({ base, fundingRoe, discountRate, price, ter
   for (let i = 0; i <= samples; i++) {
     const growth = roe * i / samples
     const fair = fairAt(growth)
-    if (!Number.isFinite(fair)) return { status: 'invalid', growth: null }
-    values.push({ growth, fair: fair - target })
+    // An intermediate point can leave the positive-value domain (for example a
+    // very low funding ROE where the model returns null near full retention)
+    // even when a real root exists earlier in the scan. Null is a hole, not an
+    // instruction to discard valid points already seen.
+    values.push({ growth, fair: Number.isFinite(fair) ? fair - target : null })
   }
-  const rawValues = values.map((point) => point.fair + target)
+  const finiteValues = values.filter((point) => point.fair !== null)
+  if (!finiteValues.length) return { status: 'invalid', growth: null }
+  const rawValues = finiteValues.map((point) => point.fair + target)
   const lower = Math.min(...rawValues)
   const upper = Math.max(...rawValues)
   const range = { low: round2(lower), high: round2(upper), roe: round2(roe) }
@@ -259,20 +264,23 @@ export function impliedOwnerGrowth ({ base, fundingRoe, discountRate, price, ter
   const addRoot = (growth) => { if (!roots.some((x) => Math.abs(x - growth) < 1e-6)) roots.push(growth) }
   for (let i = 0; i < samples; i++) {
     const left = values[i]; const right = values[i + 1]
+    if (left.fair === null || right.fair === null) continue
     if (Math.abs(left.fair) <= tolerance) addRoot(left.growth)
     if (Math.abs(right.fair) <= tolerance) addRoot(right.growth)
     if (left.fair !== 0 && right.fair !== 0 && ((left.fair < 0 && right.fair > 0) || (left.fair > 0 && right.fair < 0))) {
       let lo = left.growth; let hi = right.growth
+      let bracket = true
       for (let i = 0; i < IMPLIED_ITERATIONS; i++) {
         const mid = (lo + hi) / 2
-        const fair = fairAt(mid) - target
-        if ((fair < 0) === (left.fair < 0)) lo = mid
+        const fair = fairAt(mid)
+        if (!Number.isFinite(fair)) { bracket = false; break }
+        if ((fair - target < 0) === (left.fair < 0)) lo = mid
         else hi = mid
       }
-      addRoot((lo + hi) / 2)
+      if (bracket) addRoot((lo + hi) / 2)
     }
   }
-  if (!roots.length) return { status: 'invalid', growth: null, ...range }
+  if (!roots.length) return { status: 'unconverged', growth: null, ...range }
   if (roots.length > 1) return { status: 'multiple', growth: null, roots: roots.map((x) => x.toFixed(2)), ...range }
   const root = roots[0]
   const residual = Math.abs(fairAt(root) - target)

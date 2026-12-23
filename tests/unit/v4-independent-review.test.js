@@ -79,6 +79,13 @@ describe('independent review repair acceptance', () => {
     expect(solved).toMatchObject({ status: 'solved', growth: '10.00', low: 114.98, high: 204.93, roe: 20 })
     expect(impliedOwnerGrowth({ base: 10, fundingRoe: 20, discountRate: 10, price: target * 100, terminalGrowthRate: 3, years: 10, yearsOfTerminalGrowth: 10 }).status).toBe('outside')
     expect(impliedOwnerGrowth({ base: 10, fundingRoe: 20, discountRate: 10, price: target, terminalGrowthRate: 3, years: 0, yearsOfTerminalGrowth: 0 }).status).toBe('flat')
+    // A zero/negative intermediate fair value is a hole in the scan; it must not
+    // hide an earlier valid bracket. This low-ROE counterexample passed only in
+    // the first scan segment (g=0.025→1.72840, 0.05→1.55373; NaN after 0.275).
+    const hole = impliedOwnerGrowth({ base: 1, fundingRoe: 0.5, discountRate: 20, terminalGrowthRate: 1, years: 20, yearsOfTerminalGrowth: 0, price: 1.7124775025 })
+    expect(hole.status).toBe('solved')
+    expect(Number(hole.growth)).toBeGreaterThan(0.025)
+    expect(Number(hole.growth)).toBeLessThan(0.05)
   })
 
   it('keeps funding ROE unchanged when the discount rate moves by one basis point across the old switch', () => {
@@ -187,12 +194,21 @@ describe('independent review repair acceptance', () => {
     expect(converge.fairValue).toBe(128.55)
     expect(converge.terminalReturnPct).toBe(10)
     expect(converge.payoutTerminal).toBeCloseTo(0.7, 8)
+    const stress = { base: 10, fundingRoe: 11, growth: 12, terminalGrowthRate: 3, discountRate: 10, years: 10, yearsOfTerminalGrowth: 10 }
+    expect(fundingConsistentOwnerEarnings(stress).externalFunding).toBe(false)
+    const stressedConvergence = fundingConsistentOwnerEarnings({ ...stress, terminalReturnMode: 'converge-to-cost' })
+    expect(stressedConvergence.externalFunding).toBe(true)
+    expect(stressedConvergence.externalEquityPv).toBeGreaterThan(0)
     const valued = Object.values(artifact.entries).filter((entry) => entry.inputs.valuationPath === 'owner-funding-consistent')
     expect(valued.length).toBeGreaterThan(0)
     for (const entry of valued) {
       expect(entry.inputs.terminalReturnScenarios.map((x) => x.mode)).toEqual(['maintain-excess-return', 'converge-to-cost'])
       expect(entry.inputs.terminalReturnScenarios[0].value).toBe(entry.value)
       expect(Number.isFinite(entry.inputs.terminalReturnScenarios[1].value)).toBe(true)
+      const i = entry.inputs
+      const converge = fundingConsistentOwnerEarnings({ base: i.earningsBase, fundingRoe: i.fundingRoe, growth: i.growth, terminalGrowthRate: i.terminalGrowthRate, discountRate: i.discountRate, years: i.years, yearsOfTerminalGrowth: i.yearsOfTerminalGrowth, terminalReturnMode: 'converge-to-cost' })
+      expect(entry.inputs.terminalReturnScenarios[1].externalFunding).toBe(Boolean(converge.externalFunding))
+      expect(entry.inputs.terminalReturnScenarios[1].externalEquityFundingPv).toBe(converge.externalEquityPv)
     }
   })
 

@@ -3,7 +3,7 @@
 > 诊断样本冻结于 `v4-freeze-2026-12-16`（commit `65eeaed`）；本修正轮次打 `v4-diagnostic-freeze-2026-12-16-r2` tag。
 > 本文档冻结于 2026-12-16，是后续实施的预注册方案。
 > **公众完整替换仍为 NO-GO。** 下文“6 条命令跑通”不等于 GO。
-> 2026-12-23 模型恒等式修复后：独立复核仍与实证 blocker 分开（`independentApproval=false`），但重算的十年检验未过，报告为 `status=blocked`、`promotion.blockers=[V4_RESEARCH_PRIMARY_MARGIN_NOT_MET, V4_RESEARCH_SAMPLE_INSUFFICIENT]`。`research-preview` 仍可过 `--check-claim`；完整替换按 `npm run research:v4:go-gate` 判断。详见 [V4_MODEL_REPAIR_2026-12-23.md](V4_MODEL_REPAIR_2026-12-23.md) 与 [RELEASE_CLAIM_GATE.md](RELEASE_CLAIM_GATE.md)。
+> 2026-12-23 模型恒等式修复后：独立复核已完成（`independentApproval=true`，2026-12-23），与实证 blocker 分开；重算的十年检验未过，报告为 `status=blocked`、`promotion.blockers=[V4_RESEARCH_PRIMARY_MARGIN_NOT_MET, V4_RESEARCH_SAMPLE_INSUFFICIENT]`。`research-preview` 仍可过 `--check-claim`；完整替换按 `npm run research:v4:go-gate` 判断。详见 [V4_MODEL_REPAIR_2026-12-23.md](V4_MODEL_REPAIR_2026-12-23.md) 与 [RELEASE_CLAIM_GATE.md](RELEASE_CLAIM_GATE.md)。
 
 ## 一、现状
 

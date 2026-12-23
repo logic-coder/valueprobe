@@ -8,7 +8,7 @@ v4 已按所有者批准的例外在 2026-12-07 上线为默认口径，仍属�
 
 修改 `POLICY_V4`（含其共享的 `POLICY_V1` 块）或生产算法模块源码（`valuationV4.js`、`dcf.js`、`stockRecord.js`、`riskFree.js`、`comparisonEligibility.js`）会改变发布数字。必须同时更新 `revision` 修订字段（含增量回报、留存、对称现金、趋势修正、超额 ROE 久期、连续折现、按币种终值、零增速终值）、重算并更新对应的 `POLICY_V4_HASH` / `POLICY_V1_HASH`，再运行 `npm run intrinsic`；否则 `npm run verify:data` 会以 `policy hash pinned` 失败。拒绝码与警告码只增不改：新增用新代码，不复用、不重编号。
 
-本地 v4 发布候选修订以 `POLICY_V4.revision` 为准，包含增量回报与留存、对称现金权重、阈值、财年连续性、趋势与超额 ROE 久期、连续折现、按报告币种终值、金融机构路由证据、估值可比性、零增速终值和终值披露。v4 政策哈希 `aff901363775c4cd03cf0e0b6a63bbdc2d0aa3cce21e153214c527c73bf44a45`，内层 v3 基线哈希 `5c2a3859dd7605cbdce1076d1ed58e1f362f61bfed41c859fcfca83458c9a91b`。`calGr2fv` 与 v1 / v2 / v3 工件冻结。
+本地 v4 发布候选修订以 `POLICY_V4.revision` 为准，包含增量回报与留存、对称现金权重、阈值、财年连续性、趋势与超额 ROE 久期、连续折现、按报告币种终值、金融机构路由证据、估值可比性、零增速终值和终值披露。v4 政策哈希 `bfd058cfcdb72883f7ce297910c5657b0a52046020f73c197431fffde7accda5`，内层 v3 基线哈希 `5c2a3859dd7605cbdce1076d1ed58e1f362f61bfed41c859fcfca83458c9a91b`。`calGr2fv` 与 v1 / v2 / v3 工件冻结。
 
 ## 1. 口径参数
 

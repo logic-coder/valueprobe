@@ -77,15 +77,15 @@ bishop
 
 - 最终留出十年检验仍 **`blocked`**；`V4_RESEARCH_PRIMARY_MARGIN_NOT_MET`、`V4_RESEARCH_SAMPLE_INSUFFICIENT`。严格新增资本证据与 scenario 资格后：可判定正信号 **0**（门槛 7），最小配对 **0**（门槛 20），未解决比例因无信号为 null；经济优势 null，遗漏机会仍 3/3、遗漏率回归 33.33pp；比较覆盖差 −33（门槛 −5）。refusal 2.78% 和 coverageNonInferiority 0 仍通过，但不足以改变 blocked。
 - 独立发布样本：**`passed=false`，`powered=false`**。同一 194 家样本，v4 有值 134，非拒绝率 30.93%（要求 ≤25%）；**可比较 0、正信号 0、配对 0**，所以 unresolved share / 经济优势 / 组内回归无定义；比较覆盖差 −105（要求 ≥−6）失败。只有 coverageNonInferiority +3.09pp 通过。
-- `research:v4:research:check` 全套通过只代表工件与**当前**计算规则一致，不意味着模型被验证。`--check-claim` 通过，公开主张保持 `research-preview`；`independentApproval=false`。不得写成“已验证”“恢复十年通过”。
+- `research:v4:research:check` 全套通过只代表工件与**当前**计算规则一致，不意味着模型被验证。`--check-claim` 通过，公开主张保持 `research-preview`；`independentApproval=true`（2026-12-23 fresh-context 复核完成，见 [V4_INDEPENDENT_REVIEW_ROUND2_2026-12-23.md](V4_INDEPENDENT_REVIEW_ROUND2_2026-12-23.md)）。独立复核通过不等于实证通过，不得写成“已验证”“恢复十年通过”。
 - 10 月/新重评效应、样本选择、公司数变化仍是研究限制；本轮没有新增独立前瞻结果（新账本 `awaitingOutcome=224`, `resolvedOutcomes=0`）。
 
 ## 工件与验证
 
-- policyHash：`aff901363775c4cd03cf0e0b6a63bbdc2d0aa3cce21e153214c527c73bf44a45`
-- v4 工件 SHA-256：`0582e7baeb734ab02cc00f88cae38644322971e66e36724ef29f2a8ca8aab4c0`
-- 验证报告 SHA-256：`c028e73f9f1f459cfad1a262f3b640827d4a12c4322b5c0d1dab7194059a7264`
-- publish batch：`47d2f9e6746f905ad1c0069389578573634ca2bbed573541ed770c2c237580e4`
+- policyHash：`bfd058cfcdb72883f7ce297910c5657b0a52046020f73c197431fffde7accda5`
+- v4 工件 SHA-256：`0e378b78d9af1d78054bfcdc128e08b5ecbaa87041987dc7a83f389d114a96b3`
+- 验证报告 SHA-256：`98b18da3e80351be9dabb880c099830273319482b20dc484c62010d39f876d4e`
+- publish batch：`d0b5b45f170b0e02ba3ef40f380f22bf2321dd58a677db046923c305b7090787`
 - 新前瞻登记：`scripts/research/v4-option3-v44-forward-shadow-ledger-2026-12-23-v3.json` 与 `...protocol-2026-12-23-v3.json`（旧 12-23 v2、12-21 v1 保留；`224` 个基线信号、`35` 个候选、`189` 个仅 V3）。`signals.json` 保持 paused，当前 rows 0、lastQualified 35。
 - 验证命令：`npm test` **116 文件 / 1112 项全过**；`npm run verify` 全链通过（lint、单测、17 项 real-company、signals:check、verify:data、static smoke）；`npm run test:e2e` **130 passed / 3 skipped**；`npm run test:e2e:upload` **7 passed**；`npm run research:v4:research:check`、`npm run research:check` 通过；`node ValueProbe-4dc1f9a-audit.js` exit 0（16 条重放一致）；`--check-claim` 为 research-preview。审计脚本保留旧的 `equivalentLevelBase` 对照公式，所以 `Default mismatch` 行仍会报旧式差异；现值验收以 `tests/unit/v4-independent-review.test.js` 的 15 项为准。
 - 相应测试：`tests/unit/v4-independent-review.test.js`（单位/汇率等价、ADR 与拆股比例、缺少换算拒绝、109 无超额回报恒等式、终值回报两情景、外部融资、residual 扫描反推、资格、现金代理、利率证据、 freshness、字段语义、缺年趋势、旧现金否决重评）。

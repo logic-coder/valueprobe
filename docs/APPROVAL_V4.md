@@ -1,6 +1,6 @@
 # v4 独立复核与批准包
 
-- 状态：独立复核未完成。`independentApproval=false`。所有者工程见证 ≠ 独立复核。2026-12-23 独立评审修复后，验证报告仍 `status=blocked`、`promotion.blockers=[V4_RESEARCH_PRIMARY_MARGIN_NOT_MET, V4_RESEARCH_SAMPLE_INSUFFICIENT]`；最终留出配对 0/20、可判定正信号 0/7，独立发布样本 0 个可比较信号。当前公开主张仍是 `research-preview`。
+- 状态：**独立复核已完成（fresh-context reviewer，2026-12-23）**，`independentApproval=true`。复核发现两项残余缺陷，修复后终验 PASS；见 [V4_INDEPENDENT_REVIEW_ROUND2_2026-12-23.md](V4_INDEPENDENT_REVIEW_ROUND2_2026-12-23.md)。实证验证仍 `status=blocked`、`promotion.blockers=[V4_RESEARCH_PRIMARY_MARGIN_NOT_MET, V4_RESEARCH_SAMPLE_INSUFFICIENT]`；最终留出配对 0/20、可判定正信号 0/7，独立发布样本 0 个可比较信号。公开主张仍是 `research-preview`。
 - 需要谁：没有参与 v4 实现的人；外部复核者更佳。
 - 需要批准什么：当前算法就是研究登记里的候选 `symmetricBlend`，本地发布管理口径也是它。批准确认水平与边界；全量替换仍看第二个独立发布样本。
 - 重要：2026-12-23 独立评审修复后的严格资格把可比较信号降到 0：十年主检验 0 配对、0 可判定正信号，比较覆盖 −33；独立发布样本 v4 有值 134 但可比较 0、配对 0，非拒绝率 30.93%，比较覆盖 −105。完整替换仍是 NO-GO。详见 [V4_INDEPENDENT_REVIEW_REPAIR_2026-12-23.md](V4_INDEPENDENT_REVIEW_REPAIR_2026-12-23.md)。
@@ -10,11 +10,11 @@
 | 对象 | 值 |
 | --- | --- |
 | 算法口径 | v4 shadow `v4-shadow-12`，候选 `symmetricBlend` |
-| 政策哈希 | `aff901363775c4cd03cf0e0b6a63bbdc2d0aa3cce21e153214c527c73bf44a45` |
-| 代表性工件 | `public/data/intrinsic/v4.json`（2026-12-23 批次），SHA-256 `0582e7baeb734ab02cc00f88cae38644322971e66e36724ef29f2a8ca8aab4c0` |
-| 验证报告 | `public/research/v4-research-validation.json`，SHA-256 `c028e73f9f1f459cfad1a262f3b640827d4a12c4322b5c0d1dab7194059a7264` |
-| 独立发布样本评分 | `public/research/v4-release-sample-outcome-score.json`，SHA-256 `d092f3937fc40c8427180955fe0d038ec4d3cdc6ba14f1dbe8af29220ef8ffe9` |
-| 发布样本面板 | `scripts/research/v4-release-outcome-panel-2015.json`，SHA-256 `732114032b0147e3ef9b6843db6bd86230456a6cdab340bc3ff35be99fae6c21` |
+| 政策哈希 | `bfd058cfcdb72883f7ce297910c5657b0a52046020f73c197431fffde7accda5` |
+| 代表性工件 | `public/data/intrinsic/v4.json`（2026-12-23 批次），SHA-256 `0e378b78d9af1d78054bfcdc128e08b5ecbaa87041987dc7a83f389d114a96b3` |
+| 验证报告 | `public/research/v4-research-validation.json`，SHA-256 `98b18da3e80351be9dabb880c099830273319482b20dc484c62010d39f876d4e` |
+| 独立发布样本评分 | `public/research/v4-release-sample-outcome-score.json`，SHA-256 `344c3b9a89dab5f90dad549ad4770ba757903996dbac4c4a0404cb906d648e96` |
+| 发布样本面板 | `scripts/research/v4-release-outcome-panel-2015.json`，SHA-256 `6c3dc6b3b239589349a9d5c652463bf04e95fc362b86ac96c0086842b80d5ee2` |
 
 政策全文与逐条理由见 [RELEASE_V4.md](RELEASE_V4.md) 和 [DEVIATIONS.md](DEVIATIONS.md) 的 D65；参数与字段见 [POLICY.md](POLICY.md)。v3 政策哈希冻结未动；上游事实提取修复后 v3 工件同批重建（SHA-256 `1244cdbaed5b387a0e3958ef5a8921a49b6fdfc185e2ba21e1f8f168550bce33`），回滚目标仍是 v3。
 
@@ -29,7 +29,7 @@
 - [ ] 资格：只有 comparable 的点估可进 `marginOfSafety`；`scenario`/`non-comparable` 为 null 且差额在 `scenarioMarginOfSafety`。`comparable` 165、scenario 703、non-comparable 53、pointEstimateAllowed 165。
 - [ ] 现金只作交叉核对：主 band 不含 cash/v3；`extendedBand` 单独保存。`cash-conversion` 代理标同一观测 scenario；`V4_CASH_SHORTFALL` <75%、broad `invest` cash 继续降为 scenario；原 v3 `CASH_UNRECONCILED` 不再自动继承。
 - [ ] 折现率证据：一次解析 yield/来源/as-of/premium/floor/cap/fallback；CNY 报告不再带 USD proxy；0/负 yield 按 10% 下限披露；缺失本地 yield 是 fallback 10 并带 RATE_FALLBACK。
-- [ ] 验证状态：最终留出配对0/20、可判定正信号0/7、比较覆盖−33−>blocked；独立发布样本 passed=false/powered=false，可比较0、配对0、比较覆盖−105。`research-preview` 与 `--check-claim` 通过；`independentApproval=false`。
+- [ ] 验证状态：最终留出配对0/20、可判定正信号0/7、比较覆盖−33−>blocked；独立发布样本 passed=false/powered=false，可比较0、配对0、比较覆盖−105。`research-preview` 与 `--check-claim` 通过；`independentApproval=true`（工程复核通过，不等于实证通过）。
 - [ ] 不是已验证：严格新增资本证据/场景分级使配对较前一轮下降；不得用数值接近市价或在样本内调权重来恢复。
 
 ## 复现命令
@@ -53,14 +53,16 @@ npm run test:e2e
 
 2026-12-16 所有者工程见证：`npm run verify`、`npm run test:real`、`npm run verify:data -- --check-lineage`、`npm run research:v4:research:check` 均通过；`engineering.independentApproval = false`（所有者参与了 v4 实现，属所有者工程见证而非独立复核）。
 
-2026-12-16 复核修正：`independentApproval` 改回 `false`，验证报告重建为 `blocked`，`--require-ready` 预期失败。独立复核仍待非实现者完成。
+2026-12-16 复核修正：`independentApproval` 改回 `false`，验证报告重建为 `blocked`，`--require-ready` 预期失败。
+
+2026-12-23 fresh-context 独立复核：只读复核从原始评审要求与源码/独立数值反例开始，先发现两项残余缺陷（终值收敛情景缺自身外部融资字段、owner 反推扫描遇 null 中段误报 invalid），修复后的终验 PASS，无新增阻塞发现。签名字段已写入 `scripts/research/v4-research-risk-budget.json` 的 `engineeringEvidence.independentApproval`，验证报告重建并内嵌此声明。工程复核完成不改实证 `blocked`；公开主张仍为 `research-preview`。
 
 ```
 npx vite-node --script scripts/research/v4-research-validation.mjs
 npm run verify && npm run research:check
 ```
 
-验证报告当前为 `status=blocked`（十年检验未过），独立复核未完成另由 `independentApproval=false` 表示。先修复十年检验的实证缺口，再由独立复核完成 `independentApproval=true` 并填好可核对证据；届时才能把公开主张从 `research-preview` 升级为 `validated`。
+验证报告当前为 `status=blocked`（十年检验未过）；独立复核已完成并填好可核对证据（`independentApproval=true`）。要升级公开主张为 `validated`，仍需先通过实证门禁。
 
 ## 不要批准的情形
 

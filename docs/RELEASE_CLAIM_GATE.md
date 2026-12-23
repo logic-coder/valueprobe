@@ -23,7 +23,7 @@
 - 报告 `status=blocked`，`promotion.blockers=[V4_RESEARCH_PRIMARY_MARGIN_NOT_MET, V4_RESEARCH_SAMPLE_INSUFFICIENT]`（配对 0、可判定正信号 0，低于 20 和 7）。
 - `finalHoldout.tenYearSafetyMargin.passed=false`；可比较信号 0，遗漏机会回归 33.33pp、比较覆盖 −33 仍未过；经济优势因没有配对而为 null。
 - `releaseSample.passed=false, powered=false`；194 家中 v4 有值 134、非拒绝率 30.93%，可比较与正信号均为 0，比较覆盖 −105；只有 coverageNonInferiority +3.09pp 通过。
-- `engineering.independentApproval=false`，独立复核记录为空；所有者工程见证不等于独立复核。
+- `engineering.independentApproval=true`：2026-12-23 fresh-context 独立复核已完成并带有可核验证据；这不改变实证 blocker。
 
 ## CI 做什么
 

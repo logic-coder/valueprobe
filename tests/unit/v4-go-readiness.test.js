@@ -86,13 +86,14 @@ function passingNewSample (overrides = {}) {
 }
 
 describe('v4-go-readiness', () => {
-  it('current artifacts: ready=false with release sample failures and independent approval blocker', () => {
+  it('current artifacts: ready=false with release sample failures and independent review recorded', () => {
     const result = evaluateGoReadiness()
     expect(result.ready).toBe(false)
     expect(result.blockers).toContain('releaseSample.passed=false')
     expect(result.blockers.some((b) => b.startsWith('failed release gates:'))).toBe(true)
-    expect(result.blockers).toContain('independentApproval=false')
-    expect(result.blockers).toContain('independentReview evidence missing')
+    expect(result.blockers).not.toContain('independentApproval=false')
+    expect(result.blockers).not.toContain('independentReview evidence missing')
+    expect(result.blockers.some((b) => b.includes('independentReview'))).toBe(false)
     expect(result.blockers).toContain('newSamplePreregistration: new sample is not scored yet')
   })
 

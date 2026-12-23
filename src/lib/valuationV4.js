@@ -446,12 +446,15 @@ export function evaluateV4 (stock, annual = [], { v3, roe: roeOverride = null, r
       if (!(value > 0) || seen.has(round4(value))) continue
       seen.add(round4(value))
       const scenario = fundingConsistentOwnerEarnings({ base, fundingRoe: value, growth: g, terminalGrowthRate: terminal, discountRate: r, years, yearsOfTerminalGrowth: inputs.yearsOfTerminalGrowth })
-      fundingRoeScenarios.push({ label, fundingRoe: round4(value), value: scenario?.fairValue ?? null })
+      fundingRoeScenarios.push({ label, fundingRoe: round4(value), value: scenario?.fairValue ?? null, externalFunding: Boolean(scenario?.externalFunding), externalEquityFundingPv: scenario?.externalEquityPv ?? 0 })
     }
   }
+  const convergeOwner = canFadePayout
+    ? fundingConsistentOwnerEarnings({ base, fundingRoe, growth: g, terminalGrowthRate: terminal, discountRate: r, years, yearsOfTerminalGrowth: inputs.yearsOfTerminalGrowth, terminalReturnMode: 'converge-to-cost' })
+    : null
   const terminalReturnScenarios = canFadePayout ? [
-    { mode: 'maintain-excess-return', terminalReturnPct: round4(fundingRoe), value: round2(primary?.fairValue ?? null) },
-    { mode: 'converge-to-cost', terminalReturnPct: round4(r), value: round2(fundingConsistentOwnerEarnings({ base, fundingRoe, growth: g, terminalGrowthRate: terminal, discountRate: r, years, yearsOfTerminalGrowth: inputs.yearsOfTerminalGrowth, terminalReturnMode: 'converge-to-cost' })?.fairValue ?? null) },
+    { mode: 'maintain-excess-return', terminalReturnPct: round4(fundingRoe), value: round2(primary?.fairValue ?? null), externalFunding: Boolean(primary?.externalFunding), externalEquityFundingPv: primary?.externalEquityPv ?? 0 },
+    { mode: 'converge-to-cost', terminalReturnPct: round4(r), value: round2(convergeOwner?.fairValue ?? null), externalFunding: Boolean(convergeOwner?.externalFunding), externalEquityFundingPv: convergeOwner?.externalEquityPv ?? 0 },
   ] : []
   // Growth above the evidence-based funding return is not silently funded. The
   // primary path allows negative distributions (new equity) and discloses the PV

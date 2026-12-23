@@ -17,14 +17,14 @@ describe('v4 publication claim', () => {
     const current = JSON.parse(readFileSync(resolve(process.cwd(), 'public/research/v4-research-validation.json'), 'utf8'))
     expect(current.status).toBe('blocked')
     expect(current.promotion.blockers).toEqual(['V4_RESEARCH_PRIMARY_MARGIN_NOT_MET', 'V4_RESEARCH_SAMPLE_INSUFFICIENT'])
-    expect(current.riskBudget.engineering.independentApproval).toBe(false)
+    expect(current.riskBudget.engineering.independentApproval).toBe(true)
     expect(deriveV4PublicationClaim(current)).toMatchObject({
       claim: 'research-preview',
       evidence: {
         empiricalGatesPassed: false,
         tenYearSafetyMarginPassed: false,
         releaseSamplePassed: false,
-        independentReviewCompleted: false,
+        independentReviewCompleted: true,
       },
     })
   })

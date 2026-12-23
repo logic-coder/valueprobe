@@ -1,5 +1,7 @@
 # v4 发布记录
 
+> 2026-12-23 续：fresh-context 独立复核已完成（`independentApproval=true`，两项发现修复后 PASS）；实证仍 `blocked`，公开主张仍 `research-preview`。见 [V4_INDEPENDENT_REVIEW_ROUND2_2026-12-23.md](V4_INDEPENDENT_REVIEW_ROUND2_2026-12-23.md)。
+
 > **2026-12-23 当前口径（独立评审修复后）：** v4 已进一步修复单位错位、折现率驱动的 fundingROE 路径切换、下一页再投资时点、等效基数试算、现金代理自证和公开边际越权。严格资格后 921 valued / 198 refused、comparable 165、scenario 703、non-comparable 53、pointEstimateAllowed 165；十年主检验 `status=blocked`（配对 0、正信号 0，比较覆盖 −33），独立发布样本 0 个可比较信号（比较覆盖 −105），均未通过；公开主张仍是 `research-preview`，`--check-claim` 通过。详见 [V4_INDEPENDENT_REVIEW_REPAIR_2026-12-23.md](V4_INDEPENDENT_REVIEW_REPAIR_2026-12-23.md)。下文带日期的旧数值属于当时快照。
 
 2026-12-07，项目所有者批准一次例外，将本批 v4 上线为公开 GitHub Pages 的默认口径。实际部署状态以对应的 Pages 工作流为准。

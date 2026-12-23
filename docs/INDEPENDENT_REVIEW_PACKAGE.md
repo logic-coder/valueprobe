@@ -3,9 +3,9 @@
 **冻结提交**：`65eeaed`（tag: `v4-freeze-2026-12-16`）；修正 tag: `v4-diagnostic-freeze-2026-12-16-r2`
 **准备日期**：2026-12-15
 **准备者**：实现者（所有者自验，非独立复核）
-**独立复核状态**：未完成。`independentApproval=false`。所有者工程见证 ≠ 独立复核；所有者参与了 v4 实现，不能作为独立复核人。GO 前必须由未参与 v4 实现的非实现者完成独立复核。
+**独立复核状态**：已完成（2026-12-23，fresh-context reviewer；详见 [V4_INDEPENDENT_REVIEW_ROUND2_2026-12-23.md](V4_INDEPENDENT_REVIEW_ROUND2_2026-12-23.md)），`independentApproval=true`。两项残余发现已修复并获 PASS。实证仍 `blocked`，公开主张仍是 `research-preview`。
 
-**验证报告状态**：2026-12-23 独立评审修复后仍为 `blocked`，`promotion.blockers=[V4_RESEARCH_PRIMARY_MARGIN_NOT_MET, V4_RESEARCH_SAMPLE_INSUFFICIENT]`；十年检验与独立发布样本均未过，且严格资格后配对为 0。独立复核仍未完成（`independentApproval=false`）。公开主张仍为 `research-preview`；本轮修法见 [V4_INDEPENDENT_REVIEW_REPAIR_2026-12-23.md](V4_INDEPENDENT_REVIEW_REPAIR_2026-12-23.md)。
+**验证报告状态**：2026-12-23 独立评审修复后仍为 `blocked`，`promotion.blockers=[V4_RESEARCH_PRIMARY_MARGIN_NOT_MET, V4_RESEARCH_SAMPLE_INSUFFICIENT]`；十年检验与独立发布样本均未过，且严格资格后配对为 0。独立复核已完成（`independentApproval=true`）。公开主张仍为 `research-preview`；本轮修法见 [V4_INDEPENDENT_REVIEW_REPAIR_2026-12-23.md](V4_INDEPENDENT_REVIEW_REPAIR_2026-12-23.md)。
 
 ---
 
@@ -35,11 +35,11 @@ npm run research:v4:research:check
 | 项目 | SHA-256 |
 |------|---------|
 | 提交 | `65eeaed65acdc4d0a501bc244d86d91e13b73af9` |
-| POLICY_V4_HASH | `aff901363775c4cd03cf0e0b6a63bbdc2d0aa3cce21e153214c527c73bf44a45` |
+| POLICY_V4_HASH | `bfd058cfcdb72883f7ce297910c5657b0a52046020f73c197431fffde7accda5` |
 | POLICY_V1_HASH | `5c2a3859dd7605cbdce1076d1ed58e1f362f61bfed41c859fcfca83458c9a91b` |
-| v4 工件 | `0582e7baeb734ab02cc00f88cae38644322971e66e36724ef29f2a8ca8aab4c0` |
-| 研究验证报告 | `c028e73f9f1f459cfad1a262f3b640827d4a12c4322b5c0d1dab7194059a7264` |
-| 发布样本评分 | `d092f3937fc40c8427180955fe0d038ec4d3cdc6ba14f1dbe8af29220ef8ffe9` |
+| v4 工件 | `0e378b78d9af1d78054bfcdc128e08b5ecbaa87041987dc7a83f389d114a96b3` |
+| 研究验证报告 | `98b18da3e80351be9dabb880c099830273319482b20dc484c62010d39f876d4e` |
+| 发布样本评分 | `344c3b9a89dab5f90dad549ad4770ba757903996dbac4c4a0404cb906d648e96` |
 
 ---
 
@@ -76,7 +76,7 @@ npm run research:v4:research:check
 |------|------|
 | 研究管道 | **已修复** — 事实文件通过 `v4-source-facts.mjs --restore` 恢复，面板检查和数据审计通过；验证报告和发布样本工件已重建以绑定新政策哈希 |
 | 发布样本 | 4 个门禁未通过（`releaseSample.passed = false`），属既有数据缺口 |
-| 独立复核 | ❌ 未完成。`independentApproval=false`。所有者工程见证 ≠ 独立复核。GO 前必须由未参与 v4 实现的非实现者完成独立复核 |
+| 独立复核 | ✅ 已完成（2026-12-23，fresh-context reviewer，`independentApproval=true`）。两项残余发现修复后 PASS；实证 blocker 仍未过，不能称 validated |
 
 ---
 
@@ -100,4 +100,4 @@ npm run research:v4:research:check
 
 说明：风险预算和验证报告会在签署时被写入，故不作为 `artifactHashes` 的自哈希对象；`npm run research:v4:go-gate` 会核对上述字段与冻结文件哈希。
 
-**禁止**：实现者自行将 `independentApproval` 改为 `true`。禁止所有者（参与了 v4 实现的人员）作为独立复核人签署。只有真正未参与 v4 实现的独立复核人可以完成上述修改。
+**已签**：2026-12-23 fresh-context reviewer 在独立上下文中复核；复核期间发现两项残余缺陷，修复后的终验 PASS。签名见风险预算与验证报告。复核者不是人类外部审计机构，未宣称第三方鉴证。

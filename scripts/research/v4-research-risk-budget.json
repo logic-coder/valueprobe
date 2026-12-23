@@ -35,7 +35,7 @@
     "registeredReasonCodesOnly": true,
     "zeroCriticalFindings": true,
     "ownerEngineeringWitness": true,
-    "independentApproval": false,
+    "independentApproval": true,
     "rollbackDrill": true
   },
   "registeredAt": "2026-11-28",
@@ -53,7 +53,44 @@
       ],
       "result": "owner engineering verification only; NOT independent review"
     },
-    "independentApproval": null,
+    "independentApproval": {
+      "at": "2026-12-23",
+      "reviewer": "DSH fresh-context reviewer (audit-retry + audit-final)",
+      "independence": "Read-only fresh subagent contexts, separate from the implementing context. First review found two remaining defects; the implementer fixed both and a second reviewer confirmed PASS. Reviewer did not write production code.",
+      "commands": [
+        "npm test",
+        "npm run verify",
+        "npm run verify:data -- --check-lineage",
+        "npm run research:check",
+        "npm run test:e2e",
+        "npm run test:e2e:upload",
+        "node ValueProbe-4dc1f9a-audit.js",
+        "targeted independent numeric checks over 594 dynamic entries"
+      ],
+      "result": "PASS after two findings fixed. Engineering implementation is consistent with the 2026-12-23 review; empirical gates remain blocked (0/20 paired, 0/7 resolved signals), so the public claim stays research-preview.",
+      "policyHash": "bfd058cfcdb72883f7ce297910c5657b0a52046020f73c197431fffde7accda5",
+      "protocolHash": "d8f9ebd3613b3588cf632433c4f37a11c07b96e2f7d95048da4ea5adf4261c7c",
+      "artifactHashes": {
+        "freeze": "1b78fca10bba5b19389a6c9e6b2e6015120411c64c29ada0d89ac6be8cb34393",
+        "panel": "6c3dc6b3b239589349a9d5c652463bf04e95fc362b86ac96c0086842b80d5ee2",
+        "score": "344c3b9a89dab5f90dad549ad4770ba757903996dbac4c4a0404cb906d648e96"
+      },
+      "findings": [
+        {
+          "id": "IR2-1",
+          "status": "fixed",
+          "summary": "terminalReturnScenarios converge branch and fundingRoeScenarios now carry their own externalFunding and externalEquityFundingPv.",
+          "path": "src/lib/valuationV4.js"
+        },
+        {
+          "id": "IR2-2",
+          "status": "fixed",
+          "summary": "impliedOwnerGrowth treats null intermediate scan points as holes and no longer hides an earlier valid bracket.",
+          "path": "src/lib/dcf.js"
+        }
+      ],
+      "reviewReport": "docs/V4_INDEPENDENT_REVIEW_ROUND2_2026-12-23.md"
+    },
     "zeroCriticalFindings": {
       "at": "2026-12-05",
       "command": "node scripts/research/v4-research-data-audit.mjs",

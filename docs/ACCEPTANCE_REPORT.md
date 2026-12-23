@@ -1,5 +1,7 @@
 # ValueProbe v4 公众泛化版修复验收报告
 
+> 2026-12-23 续状态：fresh-context 独立复核已完成（`independentApproval=true`，见 [V4_INDEPENDENT_REVIEW_ROUND2_2026-12-23.md](V4_INDEPENDENT_REVIEW_ROUND2_2026-12-23.md)）；实证验证仍 `blocked`，公开主张仍 `research-preview`。下文 2026-12-15 的“未完成”状态为历史记录。
+
 **报告日期**：2026-12-15
 **修复方案**：轨道 A — 恢复并保护已冻结的公开 v4
 **基线标记**：`pre-v4-public-fix`（`197cdb8`）

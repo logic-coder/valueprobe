@@ -30,7 +30,7 @@
 
 - 十年安全边际检验：**未通过**。`status=blocked`，阻断 `V4_RESEARCH_PRIMARY_MARGIN_NOT_MET`、`V4_RESEARCH_SAMPLE_INSUFFICIENT`。修复后 19 配对（门槛 20，underpowered），可判定正信号 5（门槛 7），经济优势 −2.22pp（门槛 ≥2pp），遗漏机会回归 33.33pp（≤5pp），比较覆盖差 −13 条（≥−6）。原来的 10/10 通过属于旧模型。
 - 独立发布样本（2015-12-31 锁定 194 家）：仍 `passed=false`；本轮后为 minimumResolvedSignals 7 通过、unresolved 41.67% 失败、economic margin −2.68pp 失败、refusal 34.02% 失败、subgroup 失败、comparisonCoverage −65（容差 −6）失败；minPaired 20 通过、pairedNull 通过、missedOpp 3.14pp 通过。
-- 公开主张仍为 **`research-preview`**；`--check-claim` 通过，方法页展示研究预览文字；独立复核仍未完成。这轮修复不恢复已验证资格，反而使十年主检验在本轮重新计分后失掉。
+- 公开主张仍为 **`research-preview`**；`--check-claim` 通过，方法页展示研究预览文字；独立复核已完成（`independentApproval=true`，2026-12-23）。这轮修复不恢复已验证资格，反而使十年主检验在本轮重新计分后失掉。
 - 暂停的旧 V4.4 参考表由 85 行变为 **54 行**（规则阈值不变，点估计资格收紧）；重新登记了 outcome-unseen 前瞻账本 `v4-option3-v44-forward-shadow-ledger-2026-12-23.json` / `protocol-2026-12-23.json`（224 条 V3 正值、170 条仅 V3、54 个候选）。2026-12-21 的旧账本保留为历史。
 - 数据：v4 工件 SHA-256 `91090ad5…752ade`，验证报告 `e2251aca…1860bb`，signals `e3b96f99…0db463`，publish batch `5a85828d…`，previousBatch `45a024b9…`；policyHash `fc48ae6e…04c50`。`v3.json` 冻结字节未动，`v3-current` 同批重建。
 
