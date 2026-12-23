@@ -30,3 +30,8 @@
 3. 预注册后只在未评分的新样本上跑一次；目标 ≥20 配对、≥7 可判定信号，且经济优势、拒绝率、比较覆盖、遗漏机会与分组回归全部过门。届时才由 `--check-claim` 升级 `validated`。
 
 验证：`npm test` 117 文件 / 1114 项通过（新增 ledger 回归 2 项）、`npm run lint` 与 `npm run verify:data -- --check-lineage` 通过。本轮没有修改阈值，没有把 scenario 改成 point，也没有在旧样本上重新选权重。
+
+
+## 实验记录
+
+- [实验一：多窗口增量 ROE（未采纳）](V4_EVIDENCE_COMPLETION_EXPERIMENT_2026-12-23.md)：点估165→214，但验证 blocker 明确数值不变；因未预注册盲测而回退，当前 baseline 仍165。

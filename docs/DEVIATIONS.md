@@ -751,3 +751,7 @@ EDGAR 有些公司的年度加权平均股数全部按百万或千股申报；�
 ### D79 · 2026-12-23 证据补全基线：非点估 blocker、可补性台账与预注册说明
 
 按已同意方案开始实施：新增只读 `v4-evidence-gap-ledger`（package scripts `research:v4:evidence-gaps` / `:check`）与 `tests/unit/v4-evidence-gap-ledger.test.js`。基线是 valued 921、point 165、non-point 756，其中单 blocker 314（FUNDING_ROE_LEVEL_ONLY 128、CASH_UNAVAILABLE 46、PROXY_PATH 44、ROUTE_UNVERIFIED 37、MODEL_DISAGREEMENT 37、CASH_SHORTFALL 12、CASH_BASIS_BROAD 4、GROWTH_EXCEEDS_FUNDING_ROE 4、TINY_PRICED_BASE 2）；若全部单 blocker 修复后的理论上限479。详情与下一步见 [V4_EVIDENCE_COMPLETION_PLAN_2026-12-23.md](V4_EVIDENCE_COMPLETION_PLAN_2026-12-23.md)。未改任何阈值；旧新样本预注册的 policy hash 仍是 d437…，与当前 bfd… 不同，待候选冻结后再登记，不把旧样本结果拿来调权重。
+
+### D80 · 2026-12-23 证据补全实验一（多窗口增量 ROE）未采纳
+
+尝试以最近10年的每个连续4–6年窗口重算增量ROE、至少2个窗口通过时取均值（新 fundingRoeSource=multi-window-incremental）补 level-only 缺口。旧数据上 valued 921→925、point 165→214（+49），但 final holdout / release sample 的 paired0、resolved0、coverage −33/−105 完全未改善，且 pinned signals 35→39。由于未预注册盲测且未过任何 blocker，实验整体回退至 signed baseline（policyHash bfd058cf…，point165，valued921，retained35）；记录见 [V4_EVIDENCE_COMPLETION_EXPERIMENT_2026-12-23.md](V4_EVIDENCE_COMPLETION_EXPERIMENT_2026-12-23.md)。未改阈值。
