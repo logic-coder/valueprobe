@@ -795,3 +795,7 @@ EDGAR 有些公司的年度加权平均股数全部按百万或千股申报；�
 ### D90 · 2026-12-23 CASH_UNAVAILABLE 单一 blocker 分类
 
 46条 CASH_UNAVAILABLE single blocker：22条 FCF/OCF/capex 输入缺失（全部有 SEC来源），24条是最近三年FCF至少一年≤0(真实证据；不补)。下一阶段先处理22条缺输入，24条继续scenario。
+
+### D91 · 2026-12-23 CASH_UNAVAILABLE 22条按已有units重取仍无FCF增益
+
+22条缺OCF/capex输入的CASH_UNAVAILABLE单blocker，用已有reporting/perShare units 调 fundamentalsFromFacts 后0家补出 free_cash_flow_per_share，需继续查 fact concepts/期间/股数。未改快照或阈值。

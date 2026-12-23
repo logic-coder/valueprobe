@@ -88,3 +88,8 @@
 ### 第十轮：CASH_UNAVAILABLE 的单一 blocker 46 条分类
 
 CASH_UNAVAILABLE 是第二大单一 blocker（46条）。逐条看最近3财年 `free_cash_flow_per_share`：**22条**存在 FCF 或 OCF/capex 输入 null（其中22条均为 OCF 或 capex 组件缺失，不是已算好的 FCF 单独丢失），**24条**是正值但至少一年≤0（规则要求最近三年均正），即不是缺数而是经济证据不支持。22条全部有SEC companyfacts URL，下一步按 cash 所需的 OCF/capex/股数原始 fact 与期间条件核对；24条不补数、保留 scenario。没有改阈值或写回快照。
+
+
+### 第十一轮：22 条 CASH_UNAVAILABLE 缺输入对 reporting units 修复无响应
+
+对这22条用其既有 reporting_currency/per_share_currency 调 `fundamentalsFromFacts` 重取 companyfacts：0 家补上最近三财年 `free_cash_flow_per_share`（原本为空）。所以这些缺的不是币种冲突，需继续查 OCF/capex 的 concept、期间和股数；不能从候选 FCF 直接覆盖。24 条非正 FCF 仍保留 scenario。
