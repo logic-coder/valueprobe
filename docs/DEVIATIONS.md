@@ -791,3 +791,7 @@ EDGAR 有些公司的年度加权平均股数全部按百万或千股申报；�
 ### D89 · 2026-12-23 更正同币种 EPS 候选归因（D88）
 
 7个同币种候选与 cliffYears 复核：TTMI2019、DT2025、FE2022、MRK2023 本来就是 cliff；CHRD2020、EXE2021、FLR2021 非 cliff 但期间41/324/91天，被 completeOnly 的350–378天排除；DT 的10-Q/Q3非FY。没有可用的完整年度同币种候选。模拟填 EXE 8.12 后仍 level-roe-fallback、scenario、point=false，不采纳。
+
+### D90 · 2026-12-23 CASH_UNAVAILABLE 单一 blocker 分类
+
+46条 CASH_UNAVAILABLE single blocker：22条 FCF/OCF/capex 输入缺失（全部有 SEC来源），24条是最近三年FCF至少一年≤0(真实证据；不补)。下一阶段先处理22条缺输入，24条继续scenario。

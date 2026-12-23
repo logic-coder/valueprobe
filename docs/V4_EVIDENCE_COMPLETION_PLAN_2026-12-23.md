@@ -83,3 +83,8 @@
 
 
 **第四轮复验修订：** 上段“7个不是 cliff”的表述需要更正。把 7 个同币种候选与 `epsCliffEvidence` 重对后，TTMI 2019、DT 2025、FE 2022、MRK 2023 四个本身就是 cliffYears；其余 CHRD 2020、EXE 2021、FLR 2021 不是 cliff，但其 `EarningsPerShareDiluted` 的 start–end 只有 41、324、91 天（`completeOnly` 要求 350–378 天），所以被完整年度选择器排除。7个中没有可用的完整年度同币种候选。模拟把 EXE 的 8.12 填入后虽把 fundingRoe 变为12.5287，`publishedValue` 仍是 level-roe-fallback/scenario，没成为 point，因此不能作为回填依据。DT 2025 的 0.48/0.13 是 10-Q/Q3，非 FY。
+
+
+### 第十轮：CASH_UNAVAILABLE 的单一 blocker 46 条分类
+
+CASH_UNAVAILABLE 是第二大单一 blocker（46条）。逐条看最近3财年 `free_cash_flow_per_share`：**22条**存在 FCF 或 OCF/capex 输入 null（其中22条均为 OCF 或 capex 组件缺失，不是已算好的 FCF 单独丢失），**24条**是正值但至少一年≤0（规则要求最近三年均正），即不是缺数而是经济证据不支持。22条全部有SEC companyfacts URL，下一步按 cash 所需的 OCF/capex/股数原始 fact 与期间条件核对；24条不补数、保留 scenario。没有改阈值或写回快照。
