@@ -58,3 +58,8 @@
 ### 第五轮：补齐 BZ 的 reporting units，snapshot 单票重拉成功但缺失年仍是 null
 
 根因是 `verified-earnings.mjs` 里 BZ 已有 ADR 2:1 的 `ordinarySharesPerAdr`，没有填写 `units`；`reportingCurrencyFromFacts` 因 CNY/USD 两套事实返回 `{currency:null, conflict:true}`，所以 snapshot 报 `EDGAR: no fundamentals`。给该 BZ 记录补 `units: {reportingCurrency:'USD', perShareCurrency:'USD', source: companyfacts URL}` 后，staged snapshot exit0（`publish verified-unchanged`，coverage 921）。但 staged 文件的 2020/2021 `eps_without_nri`、2020 `book_value_per_share` 仍为 null，与公开快照相同；所以它修复了刷新器读取，没有自动补上缺失年。cliffYears/负账面仍是下一步回填器要解释的规则。
+
+
+### 第六轮：49 家候选补 reporting units 不增加年度字段
+
+按每家快照已有的 reporting_currency/per_share_currency 传入 `fundamentalsFromFacts`（vite-node 实测 49 家，0 个装配错误）对比当前 `annual`：没有任何一家在缺失年新增 `eps_without_nri` 或 `book_value_per_share`（gainedSyms=0）。BZ 的 units 修复只让 snapshot 能读（上一轮已证）；其余 null 不是“币种冲突”导致，主要来自 `cliffYears` 或负账面/期间缺口。下一步要改的是原始字段归一的 cliff 审核流程，不是继续补 units。

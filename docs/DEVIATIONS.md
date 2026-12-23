@@ -771,3 +771,7 @@ EDGAR 有些公司的年度加权平均股数全部按百万或千股申报；�
 ### D84 · 2026-12-23 BZ 补齐 verified reporting units；snapshot 重拉成功但年度 null 未填
 
 `verified-earnings.mjs` 的 NASDAQ:BZ 原只有 ordinarySharesPerAdr=2，无 units；reportingCurrencyFromFacts 返回 currency null/conflict true，单票 snapshot 报 EDGAR no fundamentals。补 units USD reporting/per-share 后 staged snapshot exit0、coverage 仍921；annual 2020/2021 eps 与2020 book 仍 null。已回退 stage；未改公开快照或 policyHash。
+
+### D85 · 2026-12-23 49 家 reporting units 覆盖检查无新增年度字段
+
+用各候选已有 reporting_currency/per_share_currency 调 `fundamentalsFromFacts`（49 家、0 错误）对比 annual：gainedSyms=0。说明除 BZ 的读取修复外，null 年字段不能靠 units 解决，需 cliffYears/负账面/期间核对；未改快照或政策。
