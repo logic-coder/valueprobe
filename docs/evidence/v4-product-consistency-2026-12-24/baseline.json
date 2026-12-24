@@ -1,0 +1,143 @@
+{
+  "kind": "v4-product-consistency-baseline",
+  "date": "2026-12-24",
+  "baselineCommit": "d499203072a36026c26e70f010756ef5c2129cd0",
+  "artifactGeneratedAt": "2026-12-24",
+  "artifactSha256": "54e3b11ef516e09c9d6754cdcab6d439018dd7a714e3c7a04d25772638fb9245",
+  "hashes": {
+    "v3Current": "bea6d5d8f9215714184afae082922527767a989895fcb36610d0a6b1375169f7",
+    "manifest": "00b7802dd21cd02e18a985ea8df339aa163971997c029620c4b007cbf210da6b",
+    "signals": "43aa743da7f1de60f614ec5b1ff2ec3fba6b4fa8388cca44fa14dafc9c837028",
+    "rates": "230a341b377c2140d224ea1a621a9555d4a03667b88b669ec82fc42a0f509972",
+    "snapshots": "abbab1006a11748cd2fadd573bebec53e699149a1b8c9ffb1c10ed72b6493e10",
+    "snapshotFiles": 1119
+  },
+  "head": "7acdb3d539b61a8568b65edf793b19c6e7a081b9",
+  "metrics": {
+    "counts": {
+      "universe": 1119,
+      "valued": 919,
+      "refused": 200,
+      "comparable": 190,
+      "scenario": 676,
+      "nonComparable": 53,
+      "pointEstimateAllowed": 190,
+      "officialMargin": 187
+    },
+    "pathCounts": {
+      "owner-funding-consistent": {
+        "valued": 594,
+        "pointEstimateAllowed": 120,
+        "officialMargin": 117
+      },
+      "residual-income": {
+        "valued": 80,
+        "pointEstimateAllowed": 70,
+        "officialMargin": 70
+      },
+      "cash-conversion-proxy": {
+        "valued": 154,
+        "pointEstimateAllowed": 0,
+        "officialMargin": 0
+      },
+      "assumed-payout-proxy": {
+        "valued": 91,
+        "pointEstimateAllowed": 0,
+        "officialMargin": 0
+      }
+    },
+    "modelLabels": {
+      "owner": 839,
+      "residual": 80
+    },
+    "sensitivity": {
+      "centerMismatch": 645,
+      "centerMissing": 0,
+      "marginMismatch": 117,
+      "directionFlips": 9,
+      "crossesTenPctFloor": 7,
+      "marginMismatchPaths": {
+        "owner-funding-consistent": 117
+      },
+      "mismatchExamples": [
+        {
+          "symbol": "HKSE:00001",
+          "official": 13.98,
+          "legacyCenter": 59.92
+        },
+        {
+          "symbol": "HKSE:00002",
+          "official": 42.94,
+          "legacyCenter": 56.24
+        },
+        {
+          "symbol": "HKSE:00016",
+          "official": 28.14,
+          "legacyCenter": 94.68
+        },
+        {
+          "symbol": "HKSE:00027",
+          "official": 42.67,
+          "legacyCenter": 45.53
+        },
+        {
+          "symbol": "HKSE:00066",
+          "official": 32.57,
+          "legacyCenter": 33.84
+        }
+      ]
+    },
+    "refused": {
+      "leakedMargin": 17,
+      "leakedSymbols": [
+        "HKSE:03690",
+        "NASDAQ:AEIS",
+        "NASDAQ:HUT",
+        "NASDAQ:NBIX",
+        "NASDAQ:PTGX",
+        "NASDAQ:SOFI",
+        "NASDAQ:SYM",
+        "NYSE:AA",
+        "NYSE:ALB",
+        "NYSE:BTG",
+        "NYSE:COHR",
+        "NYSE:DOC",
+        "NYSE:MP",
+        "NYSE:MSM",
+        "NYSE:VTR",
+        "NYSE:WLK",
+        "SZSE:002230"
+      ]
+    },
+    "currency": {
+      "reportingVsUnitBasis": 44,
+      "pairs": {
+        "CNY->HKD": 44
+      }
+    },
+    "standardization": {
+      "identity": {
+        "value": 305.68,
+        "comparability": "scenario",
+        "margin": null
+      },
+      "copiedRows": {
+        "value": 464.47,
+        "comparability": "comparable",
+        "margin": 2.65
+      },
+      "prepared": {
+        "value": 305.68,
+        "comparability": "scenario",
+        "margin": null
+      }
+    },
+    "reverse": {
+      "forwardFairValue": 19.93,
+      "externalFunding": true,
+      "externalEquityPv": 2.45,
+      "status": "solved",
+      "growth": "1.00"
+    }
+  }
+}
