@@ -827,3 +827,5 @@ CASH_UNAVAILABLE 24条为三年FCF中位≤0（并非要求三年全正；`norma
 ### D98 · 2026-12-24 第二份独立评审后的实施方案
 
 在 d499203 上确认新评审的4个P1和1个P2：敏感性调用漏传 ownerEarnings/fundingRoe；17条拒估继承 v3 margin；44条港股 reporting/unitBasis 币种冲突；单位标准化依赖 WeakMap 数组引用；反推未复验外部融资。按 P0→P1→P2 收敛到统一估值上下文、拒绝字段白名单、显式标准化、币种四层、融资约束复验，验收与停止条件见 [V4_PRODUCT_INTEGRATION_REPAIR_PLAN_2026-12-24.md](V4_PRODUCT_INTEGRATION_REPAIR_PLAN_2026-12-24.md)。本轮只是方案，不改模型或阈值。
+
+同日修订方案：补 `ValuationContext` / `PreparedStock` / overrides / 资格分层的契约与 I1–I8 不变量；按 `valuationPath` 给出六种路线分派（有值 919 中 owner 594、residual 80、cash-conversion 154、assumed-payout 91；839 条 `inputs.model=owner` 含 245 条代理，必须用 `reinvestedBase`）；补 W4→W3 依赖、G0–G5 门禁、policyHash 变化与研究证据不再适用的治理规则。仍未实施。
