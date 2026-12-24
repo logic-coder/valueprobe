@@ -3,7 +3,7 @@ import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import { fundamentalsFromFacts } from '../../src/data/providers/edgar-xbrl.js'
 import { policyDiscountRate, publishedValue } from '../../src/lib/policy.js'
-import { toStock } from '../../src/lib/stockRecord.js'
+import { standardizeStock } from '../../src/lib/stockRecord.js'
 import { buildFinalHoldoutPanel } from './build-v4-research-panel.mjs'
 import { reconcilePublishedOutcome } from './v4-published-outcome.mjs'
 
@@ -16,11 +16,11 @@ export function preparePublishedInputs ({ currentInputs = false } = {}) {
       assert.ok(!publishedValues.has(cik), `Duplicate replay for issuer ${cik}`)
       if (currentInputs) {
         const { fields, financials } = fundamentalsFromFacts(symbol, facts)
-        const currentStock = toStock({ ...fields, financials, price: stock.price, as_of: options.generatedAt, quote_as_of: stock.quote_as_of })
-        publishedValues.set(cik, publishedValue(currentStock, financials.annual, options))
+        const currentPrepared = standardizeStock({ ...fields, financials, price: stock.price, as_of: options.generatedAt, quote_as_of: stock.quote_as_of })
+        publishedValues.set(cik, publishedValue(currentPrepared, options))
         return
       }
-      publishedValues.set(cik, publishedValue(stock, annual, options))
+      publishedValues.set(cik, publishedValue(options.prepared, options))
     } })
   const claimBytes = readFileSync(new URL('./v4-evidence/published-outcome-claim-corrections-2016.json', import.meta.url))
   const { distributions } = JSON.parse(claimBytes)

@@ -3,27 +3,27 @@
   "kind": "v4-evidence-gap-ledger",
   "generatedAt": "2026-12-24",
   "sources": {
-    "artifactSha256": "54e3b11ef516e09c9d6754cdcab6d439018dd7a714e3c7a04d25772638fb9245",
+    "artifactSha256": "904e91a5ce7e9ecb00e1c5beb91b240f1b14ede72669099f70582f45e3306144",
     "validationSha256": "ead25c26aca36e7b1e786b2b5196de3b01e26dbabd2080079c0bb279a304ead9",
-    "policyHash": "bfd058cfcdb72883f7ce297910c5657b0a52046020f73c197431fffde7accda5"
+    "policyHash": "201cefad143bc74618bb4d738cb3556eb758215ba431c84290c302d7bfb23f4e"
   },
   "summary": {
     "universe": 1119,
-    "valued": 919,
+    "valued": 918,
     "pointEstimateAllowed": 190,
-    "nonPoint": 729,
-    "scenario": 676,
-    "nonComparable": 53,
+    "nonPoint": 728,
+    "scenario": 674,
+    "nonComparable": 54,
     "blockerCounts": {
-      "FUNDING_ROE_LEVEL_ONLY": 314,
+      "FUNDING_ROE_LEVEL_ONLY": 313,
       "PROXY_PATH": 245,
       "MODEL_DISAGREEMENT": 243,
       "CASH_PROXY_UNINDEPENDENT": 154,
       "CASH_UNAVAILABLE": 117,
-      "CASH_SHORTFALL": 89,
-      "TINY_PRICED_BASE": 53,
-      "CASH_BASIS_BROAD": 34,
-      "GROWTH_EXCEEDS_FUNDING_ROE": 22,
+      "CASH_SHORTFALL": 88,
+      "TINY_PRICED_BASE": 54,
+      "CASH_BASIS_BROAD": 33,
+      "GROWTH_EXCEEDS_FUNDING_ROE": 26,
       "ROUTE_UNVERIFIED": 15
     },
     "singleBlockerCounts": {
@@ -38,7 +38,7 @@
       "TINY_PRICED_BASE": 2
     },
     "singleBlocker": 287,
-    "multiOrUnknownBlocker": 442,
+    "multiOrUnknownBlocker": 441,
     "pointCeilingIfEverySingleBlockerIsResolved": 477
   },
   "releaseSample": {
@@ -56,15 +56,6 @@
   },
   "records": [
     {
-      "symbol": "HKSE:00001",
-      "comparability": "scenario",
-      "blockers": [
-        "MODEL_DISAGREEMENT",
-        "CASH_BASIS_BROAD",
-        "FUNDING_ROE_LEVEL_ONLY"
-      ]
-    },
-    {
       "symbol": "HKSE:00002",
       "comparability": "scenario",
       "blockers": [
@@ -81,11 +72,13 @@
     },
     {
       "symbol": "HKSE:00016",
-      "comparability": "scenario",
+      "comparability": "non-comparable",
       "blockers": [
         "MODEL_DISAGREEMENT",
+        "TINY_PRICED_BASE",
         "CASH_BASIS_BROAD",
-        "FUNDING_ROE_LEVEL_ONLY"
+        "FUNDING_ROE_LEVEL_ONLY",
+        "GROWTH_EXCEEDS_FUNDING_ROE"
       ]
     },
     {
@@ -109,6 +102,7 @@
       "symbol": "HKSE:00175",
       "comparability": "scenario",
       "blockers": [
+        "MODEL_DISAGREEMENT",
         "CASH_BASIS_BROAD"
       ]
     },
@@ -140,8 +134,7 @@
       "symbol": "HKSE:00700",
       "comparability": "scenario",
       "blockers": [
-        "CASH_BASIS_BROAD",
-        "CASH_SHORTFALL"
+        "CASH_BASIS_BROAD"
       ]
     },
     {
@@ -172,7 +165,8 @@
         "CASH_UNAVAILABLE",
         "TINY_PRICED_BASE",
         "CASH_BASIS_BROAD",
-        "FUNDING_ROE_LEVEL_ONLY"
+        "FUNDING_ROE_LEVEL_ONLY",
+        "GROWTH_EXCEEDS_FUNDING_ROE"
       ]
     },
     {
@@ -211,7 +205,8 @@
       "blockers": [
         "MODEL_DISAGREEMENT",
         "CASH_BASIS_BROAD",
-        "FUNDING_ROE_LEVEL_ONLY"
+        "FUNDING_ROE_LEVEL_ONLY",
+        "GROWTH_EXCEEDS_FUNDING_ROE"
       ]
     },
     {
@@ -262,7 +257,8 @@
         "CASH_UNAVAILABLE",
         "TINY_PRICED_BASE",
         "CASH_BASIS_BROAD",
-        "FUNDING_ROE_LEVEL_ONLY"
+        "FUNDING_ROE_LEVEL_ONLY",
+        "GROWTH_EXCEEDS_FUNDING_ROE"
       ]
     },
     {
@@ -319,7 +315,6 @@
       "symbol": "HKSE:02269",
       "comparability": "scenario",
       "blockers": [
-        "MODEL_DISAGREEMENT",
         "CASH_BASIS_BROAD",
         "CASH_SHORTFALL"
       ]
@@ -382,6 +377,7 @@
       "symbol": "HKSE:06618",
       "comparability": "scenario",
       "blockers": [
+        "MODEL_DISAGREEMENT",
         "CASH_BASIS_BROAD",
         "FUNDING_ROE_LEVEL_ONLY"
       ]

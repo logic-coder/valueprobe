@@ -6,7 +6,7 @@ import { createHash } from 'node:crypto'
 import { readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { publishedValue, policyValue } from '../../src/lib/policy.js'
-import { toStock } from '../../src/lib/stockRecord.js'
+import { standardizeStock, toStock } from '../../src/lib/stockRecord.js'
 import { REASON } from '../../src/lib/reasons.js'
 
 const ROOT = process.cwd()
@@ -59,8 +59,8 @@ export function buildReport () {
   for (const [symbol, entry] of unitRows) {
     const raw = readJson('public/data/' + symbol.replace(':', '-') + '.json')
     const cleared = { ...raw, unit_unreconciled: false }
-    const stock = toStock(cleared)
-    const result = publishedValue(stock, cleared.financials?.annual, { rates, generatedAt: artifact.generatedAt })
+    const prepared = standardizeStock(cleared)
+    const result = publishedValue(prepared, { rates, generatedAt: artifact.generatedAt })
     const outcome = result.status === 'ok' ? 'valued' : result.reasons.includes(REASON.UNIT_UNRECONCILED) ? 'unit-still-unresolved' : 'other-refusal'
     unitProbe.push({ symbol, originalReasons: entry.reasons, outcome, reasons: result.reasons, unitFlag: raw.unit_unreconciled === true, perShareCurrency: raw.per_share_currency, quoteCurrency: entry.inputs.currency, ...(result.status === 'ok' ? { value: result.value, comparability: result.inputs.comparability, pointEstimateAllowed: result.inputs.pointEstimateAllowed === true } : {}) })
   }
@@ -104,7 +104,7 @@ export function buildReport () {
       }
     }
     if (!hasSbc) continue
-    const result = publishedValue(toStock(modified), modified.financials?.annual, { rates, generatedAt: artifact.generatedAt })
+    const result = publishedValue(standardizeStock(modified), { rates, generatedAt: artifact.generatedAt })
     if (entry.status === 'ok' && result.status === 'ok') {
       affected.valuedToValued++
       if (Math.abs(result.value / entry.value - 1) > 0.1) valueShiftOver10Pct++

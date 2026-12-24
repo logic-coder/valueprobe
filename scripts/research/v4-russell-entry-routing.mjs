@@ -4,7 +4,7 @@ import { readFileSync, writeFileSync } from 'node:fs'
 import { gunzipSync } from 'node:zlib'
 import { fundamentalsFromFacts } from '../../src/data/providers/edgar-xbrl.js'
 import { POLICY_V4_HASH, publishedValue } from '../../src/lib/policy.js'
-import { toStock } from '../../src/lib/stockRecord.js'
+import { standardizeStock } from '../../src/lib/stockRecord.js'
 import { v3Forecast } from './build-v4-research-panel.mjs'
 
 const hashes = {}
@@ -108,18 +108,20 @@ const rows = covers.securities.map(({ cik, ticker, exchange: coverExchange, stat
       try {
         const { fields, financials } = fundamentalsFromFacts(symbol, facts)
         const raw = { ...fields, financials, price: frozenStock.price, as_of: decisionAt, quote_as_of: frozenStock.quote_as_of }
-        const stock = toStock(raw, pointInTime)
-        candidate = publishedValue(stock, financials.annual, options)
+        const prepared = standardizeStock(raw, pointInTime)
+        const stock = prepared.stock
+        candidate = publishedValue(prepared, options)
         basis = stock.classification_basis
         routing = contemporaneousRoute(entryIndustry, facts)
-        const target = routing?.kind === 'operating-company'
-          ? toStock(raw, { ...pointInTime, corroboratedOperatingSic: routing.sic })
-          : toStock(raw, { ...pointInTime, corroboratedFinancialKind: routing?.kind })
-        const matched = routing && (routing.kind === 'operating-company'
+        const targetPrepared = routing?.kind === 'operating-company'
+          ? standardizeStock(raw, { ...pointInTime, corroboratedOperatingSic: routing.sic })
+          : standardizeStock(raw, { ...pointInTime, corroboratedFinancialKind: routing?.kind })
+        const target = targetPrepared?.stock
+        const matched = routing && target && (routing.kind === 'operating-company'
           ? target.financial_institution !== true
           : target.financial_institution === true)
         // This branch isolates the effect of treating the independently matched filing as model evidence.
-        checked = matched ? publishedValue({ ...target, classification_basis: 'industry' }, financials.annual, options) : candidate
+        checked = matched ? publishedValue({ ...targetPrepared, stock: { ...target, classification_basis: 'industry' } }, options) : candidate
       } catch (error) {
         candidate = { status: 'refused', value: null, reasons: [error.message], warnings: [] }
       }

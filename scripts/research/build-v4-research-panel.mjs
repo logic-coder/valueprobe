@@ -3,7 +3,7 @@ import { mkdirSync, existsSync, readFileSync, readdirSync, renameSync, writeFile
 import { resolve } from 'node:path'
 import { availableFacts } from './as-of-valuation.mjs'
 import { fundamentalsFromFacts } from '../../src/data/providers/edgar-xbrl.js'
-import { toStock } from '../../src/lib/stockRecord.js'
+import { standardizeStock } from '../../src/lib/stockRecord.js'
 import { POLICY_V1_HASH, policyValue } from '../../src/lib/policy.js'
 import { canonicalV4ResearchPanelHash, canonicalV4ResearchUniverseHash, validateV4ResearchPanel, V4_RESEARCH_V3_POLICY_SHA256, v4ResearchSecurityIdentityHash } from './v4-research-data-contract.mjs'
 import { buildV4ResearchTrainingRows } from './v4-research-validation-lib.mjs'
@@ -266,15 +266,17 @@ export function v3Forecast (raw, symbol, ticker, decisionAt, market = marketInpu
       ...replayIdentity,
     }
   }
-  const stock = toStock({ ...fields, financials, price: inputs.quote?.price ?? null, as_of: decisionAt, quote_as_of: inputs.quote?.asOf ?? null },
+  const prepared = standardizeStock({ ...fields, financials, price: inputs.quote?.price ?? null, as_of: decisionAt, quote_as_of: inputs.quote?.asOf ?? null },
     routeEvidence ?? undefined)
+  const stock = prepared.stock
   if (routeEvidence?.industryRoute) {
     stock.classification_basis = 'industry'
     stock.financial_institution = routeEvidence.industryRoute.financial === true
   }
-  const policyOptions = { rate: inputs.rate?.yieldPct ?? null, generatedAt: decisionAt }
+  const policyOptions = { rate: inputs.rate?.yieldPct ?? null, generatedAt: decisionAt, units: prepared.units }
+  policyOptions.prepared = prepared
   const result = policyValue(stock, policyOptions)
-  onPreparedInputs?.(identity.cik, stock, financials.annual, policyOptions, { symbol, facts })
+  onPreparedInputs?.(identity.cik, stock, prepared.annual, policyOptions, { symbol, facts })
   const modelInputs = result.inputs
   const cashProxy = result.status === 'ok' && modelInputs.eps > 0 ? round(modelInputs.eps * (1 + modelInputs.growth / 100)) : null
   const marginOfSafety = result.status === 'ok' && inputs.quote && Number.isFinite(result.marginOfSafety) ? round(result.marginOfSafety) : null

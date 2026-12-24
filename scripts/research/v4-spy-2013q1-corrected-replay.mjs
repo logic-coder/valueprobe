@@ -30,7 +30,7 @@ for (const q of quotes.securities) {
     forecast = v3Forecast(pack, `${filingExchange}:${q.ticker}`, q.ticker, decisionAt, market, new Map(), { cik, exchange: filingExchange, security: { securityClass: 'common-stock', securityPath: 'ordinary-common', adrRatio: 1 } }, null, (_cik, s, a, o) => { stock = s; annual = a; options = o })
   } catch (error) { rows.push({ ...base, status: 'forecast-failed', error: error.message }); continue }
   if (!stock || !annual) { rows.push({ ...base, status: 'input-missing', v3: { status: forecast.status, value: forecast.value, reasons: forecast.reasons, warnings: forecast.warnings } }); continue }
-  const published = publishedValue(stock, annual, options)
+  const published = publishedValue(options.prepared, options)
   const publishedOk = published.status === 'ok'
   const pointEstimateAllowed = publishedOk && published.inputs?.pointEstimateAllowed === true
   rows.push({ ...base, status: publishedOk ? 'ok' : 'refused', v3: { status: forecast.status, value: forecast.value, reasons: forecast.reasons, warnings: forecast.warnings }, v4: { status: published.status, value: published.value, comparability: publishedOk ? published.inputs?.comparability ?? null : null, pointEstimateAllowed, warnings: published.warnings, reasons: published.reasons, signal: pointEstimateAllowed && q.previousCloseUSD > 0 && published.value > q.previousCloseUSD } })

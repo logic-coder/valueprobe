@@ -7,7 +7,7 @@ import {
 import { policyHash } from '../../scripts/lib/policy-artifact.mjs'
 import { buildDefaults, presentValue, residualIncomeValue } from '../../src/lib/dcf'
 import { rateForCurrency, reportingCurrency } from '../../src/lib/riskFree'
-import { toStock } from '../../src/lib/stockRecord'
+import { standardizeStock, toStock } from '../../src/lib/stockRecord'
 import { REASON, WARNING, isKnownReason, isKnownWarning } from '../../src/lib/reasons'
 import { defaultView } from '../../src/lib/watchlistView'
 
@@ -86,8 +86,7 @@ describe('public policy is frozen', () => {
     // publishedValue() determines the published output structure.
     // This test locks the field mapping so a silent change is caught.
     const raw = readJson('public/data/NASDAQ-AAPL.json')
-    const stock = toStock(raw)
-    const v = publishedValue(stock, raw.financials?.annual, { rates: rateRows })
+    const v = publishedValue(standardizeStock(raw), { rates: rateRows })
     // value comes from v4, not v3
     expect(v.value).not.toBe(null)
     expect(typeof v.value).toBe('number')
@@ -115,8 +114,7 @@ describe('public policy is frozen', () => {
   it('publishedValue() refused entries have null value and band', () => {
     // When v4 status is not 'ok', the published value must be refused with null value/band.
     const raw = readJson('public/data/NASDAQ-GRAB.json') // UNIT_UNRECONCILED — refused
-    const stock = toStock(raw)
-    const v = publishedValue(stock, raw.financials?.annual, { rates: rateRows })
+    const v = publishedValue(standardizeStock(raw), { rates: rateRows })
     expect(v.status).toBe('refused')
     expect(v.value).toBe(null)
     expect(v.band).toBe(null)
@@ -555,14 +553,16 @@ describe('the committed artifact is what the policy produces', () => {
     expect(entry('SHSE:601398').inputs.model).toBe('residual')
     expect(entry('NASDAQ:AAPL').value).toBe(148.4)
     expect(entry('NYSE:TSM')).toMatchObject({
-      value: 176.91, earningsDate: '2025-12-31', earningsPeriod: 'FY',
-      inputs: { eps: 7.9452, epsLatest: 10.65, reportingCurrency: 'TWD', perShareCurrency: 'USD' },
+      value: 149.35, earningsDate: '2025-12-31', earningsPeriod: 'FY',
+      inputs: { eps: 7.9452, epsLatest: 10.65, reportingCurrency: 'TWD', perShareCurrency: 'USD', valuationCurrency: 'USD' },
     })
     expect(entry('NASDAQ:PDD')).toMatchObject({
-      status: 'ok', value: 110.41, price: 87.74, marginOfSafety: null, scenarioMarginOfSafety: 20.53,
-      inputs: { epsLatest: 9.44, eps: 9.1533, reportingCurrency: 'CNY', perShareCurrency: 'USD', discountRate: 10 },
+      status: 'ok', value: 104.62, price: 87.74, marginOfSafety: null, scenarioMarginOfSafety: 16.13,
+      inputs: { epsLatest: 9.44, eps: 9.1533, reportingCurrency: 'CNY', perShareCurrency: 'USD', valuationCurrency: 'USD', discountRate: 10.98 },
     })
-    expect(entry('HKSE:00700')).toMatchObject({ status: 'ok', value: 309.53, marginOfSafety: null, warnings: expect.arrayContaining(['CASH_MIDPOINT', 'DISCOUNT_FLOOR_APPLIED']) })
+    expect(entry('HKSE:00700')).toMatchObject({ status: 'ok', value: 279.49, marginOfSafety: null, inputs: { reportingCurrency: 'CNY', valuationCurrency: 'HKD' }, warnings: expect.arrayContaining(['CASH_MIDPOINT']) })
+    expect(entry('HKSE:00700').warnings).not.toContain('DISCOUNT_FLOOR_APPLIED')
+    expect(entry('HKSE:00700').inputs.rate).toMatchObject({ currency: 'HKD', source: 'usd_proxy', proxy: 'USD' })
     expect(entry('NASDAQ:INTC')).toMatchObject({ status: 'refused', value: null })
     expect(entry('NASDAQ:INTC').reasons).toEqual(expect.arrayContaining(['NON_POSITIVE_EPS', 'NO_GROWTH']))
     expect(entry('NASDAQ:INTC').warnings).not.toContain('THROUGH_CYCLE_BASE')
@@ -612,7 +612,7 @@ describe('the committed artifact is what the policy produces', () => {
     expect(artifact.crossListing).toHaveLength(9)
     const byd = artifact.crossListing.find((row) => row.id === 'BYD')
     expect(byd.status).toBe('input-mismatch')
-    expect(byd.valueDiffPct).toBeCloseTo(-64.69, 2)
+    expect(byd.valueDiffPct).toBeCloseTo(-69.47, 2)
   })
 })
 

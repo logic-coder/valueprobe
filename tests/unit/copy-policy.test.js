@@ -87,10 +87,10 @@ describe('legal messages', () => {
     for (const message of [zh.method_rule_growth, zh.method_rule_horizon, zh.method_rule_band]) {
       expect(message).toContain('0%')
     }
-    expect(zh.method_rule_band).toContain('终值增速按报告币种的长期假设')
-    expect(en.method_rule_band).toContain('Terminal growth follows the reporting currency')
-    expect(zh.warning_NO_WINDOW_ZERO_START).toContain('报告币种的默认终值增速')
-    expect(en.warning_NO_WINDOW_ZERO_START).toContain('reporting currency')
+    expect(zh.method_rule_band).toContain('终值增速按标准化每股币种的长期假设')
+    expect(en.method_rule_band).toContain('Terminal growth follows the standardized per-share currency')
+    expect(zh.warning_NO_WINDOW_ZERO_START).toContain('标准化每股币种的默认终值增速')
+    expect(en.warning_NO_WINDOW_ZERO_START).toContain('standardized per-share currency')
     expect(enText.dcf_terminal_desc).not.toContain('default growth rate of 4%')
   })
 })

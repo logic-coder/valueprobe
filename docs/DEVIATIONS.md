@@ -830,6 +830,20 @@ CASH_UNAVAILABLE 24条为三年FCF中位≤0（并非要求三年全正；`norma
 
 同日修订方案：补 `ValuationContext` / `PreparedStock` / overrides / 资格分层的契约与 I1–I8 不变量；按 `valuationPath` 给出六种路线分派（有值 919 中 owner 594、residual 80、cash-conversion 154、assumed-payout 91；839 条 `inputs.model=owner` 含 245 条代理，必须用 `reinvestedBase`）；补 W4→W3 依赖、G0–G5 门禁、policyHash 变化与研究证据不再适用的治理规则。仍未实施。
 
-### D99 · 2026-12-24 产品一致性与数据契约修复实施（本地候选）
+### D99 · 2026-12-24 产品一致性与数据契约修复实施（本地候选；已被 D100 修订）
+
+> 该候选在独立复核中被否决：详见 D100。此处保留原记录，不授权按它发布。
 
 按修订版方案完成 W1–W5：`ValuationContext`/唯一 runner 接入官方 writer、DcfCalculator、敏感性和压力；refused 改白名单（17→0）；显式 `{stock, annual, units}` 标准化并移除 WeakMap；45 条 HK 报表币种证据写入 snapshot（原 44 条 valued 冲突→0，另含美团）；反推解回代正向 `externalFunding`，新增 funding-required 文案。候选 `policyHash=a745544d…`、`v4.json=a1856e6f…`：valued 919→918、refused 200→201、point 190、正式 margin 187；11 条 value 变化，HKSE:00001 因正确 HKD 口径变成 V4_NO_POSITIVE_VALUE，HKSE:00016 变 non-comparable。数据修正也使重建的 v3-current 有 33 条 value 变化（896 条 valued 不变）；与方案「v3 输出不变」的预设不同，已记入结果报告。signals 仍 paused / rows 0 / retained 39 同名单；研究验证未刷新，旧验证只绑定旧哈希。`npm run verify` 通过，未推送、未部署。完整结果见 [V4_PRODUCT_INTEGRATION_REPAIR_RESULT_2026-12-24.md](V4_PRODUCT_INTEGRATION_REPAIR_RESULT_2026-12-24.md)。
+
+### D100 · 2026-12-24 独立复核发现问题的修复（最终本地候选）
+
+撤销 D99 的完成判断并按第一性原理重做：
+
+- W4 删除 `_standardizedAnnual`/`_unitContext` 隐藏属性与 `standardizedAnnual`/`unitContextOf`，`publishedValue` 和 `evaluateV4` 只接受 `standardizeStock()` 返回的显式 bundle（kind/schemaVersion/stock/annual/units）；旧 stock-only/stock+annual 调用抛错。全部研究脚本迁移。
+- W1 `evaluateV4` 不再先算旧 `earningsAt/mid/bandOf`：context 构造后 `runValuation` 算主值和 band，现金也走 runner；资格、tiny、gap、cash shortfall 都读同一 priced.value。
+- W3 折现与终值用标准化后实际被折现的每股金额币种 `valuationCurrency`，不等于报告币种：43 条港股实际 CNY→HKD（fx=1.1688，来自 snapshot provider）；40 条 valued 报告币种与估值币种不同，rate 同步为 valuation。`currencyBasis` 含 conversion stage、原始币种/汇率、来源、证据等级、locator/excerpt（有原文者）。报告币种只披露。修正了全部用户文案。
+- G2 恢复 d499203 的 `v3-current.json` 字节（SHA bea6d5d8…），将候选写入的报表证据从 v3 可见字段移到 `statement_currency`；verify 固定 v3 SHA。signals 仍 paused、rows 0、最后 39 同基线名单；v3 对照恢复为 223 个 v3-positive。
+- W5 新增浏览器 e2e：HKSE:01113 改价 4.91 后原生状态为 `reverse_funding_required`、显示需要外部股权融资且不是百分比。
+- 最终候选 policyHash `201cefad…`，v4 SHA `904e91a5…`，manifest `0280db13…`，signals `1c01bb14…`，publish batch `a46bd142…`；valued 918/refused 201/point 190/margin 187，counts 与复核候选相同；与复核候选相比 35 条 value 变化（同币种口径修正），status/comparability/point/margin 不变。相对基线 46 条 value 变化、1 条 status 变化。
+- 验证：见 [V4_INDEPENDENT_REVIEW_REPAIR_RESULT_2026-12-24.md](V4_INDEPENDENT_REVIEW_REPAIR_RESULT_2026-12-24.md)。未推送、未部署；旧研究验证仍 blocked，仅绑定旧 hash。

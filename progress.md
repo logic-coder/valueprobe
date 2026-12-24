@@ -60,3 +60,14 @@
 
 ## 2026-12-22 — professional-quality polish
 - Fixed date, LOAR basis, chart display currency, mobile sort, English example/punctuation, currency select width; removed 4 dead ECharts files/test/dependency. New e2e tests (4) pass. Full verify and lineage pass; Playwright 130/3 skipped; npm audit --omit=dev 0. Goal complete.
+
+## 2026-12-24 — independent-review repair start
+- Read candidate diff and review findings; planning repair for all five findings. No code changes yet.
+
+## 2026-12-24 — independent-review repair complete
+- W4 hidden state removed; public valuation entries require prepared bundle; all research callers migrated.
+- W1 evaluateV4 uses runValuation value/band for gates and cash cross-check.
+- W3 valuation now actual standardized per-share currency; 43 valued HK conversions CNY→HKD (fx 1.1688) recorded; all user copy updated; evidence tiers/locators recorded (32/45 text-located, 13 screened claims disclosed, not used for valuation currency).
+- v3-current restored byte-identical to d499203 after moving statement evidence to statement_currency; verify pins digest.
+- Final artifact: 918 valued / 201 refused / 190 comparable / 187 margin; 35 value changes vs reviewed candidate, no eligibility-change.
+- Validation: npm run verify exit0 (123 files / 1140 tests, test:real17); npm run test:e2e 133 passed / 3 skipped. No push/deploy.

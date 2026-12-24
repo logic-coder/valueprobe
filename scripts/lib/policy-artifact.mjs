@@ -226,7 +226,7 @@ export function buildArtifacts ({ root = process.cwd(), dataDir = DATA_DIR, gene
     if (!Array.isArray(raw.financials?.annual)) problems.push('snapshot annual data missing: ' + name)
     const unit = quoteUnitReconciliation(stock)
     if (!unit.metadataComplete) problems.push('snapshot unit metadata incomplete: ' + symbol + ' (' + unit.reason + ')')
-    const value = valueAt(stock, prepared.annual, { rates: rates.rates, generatedAt, units: prepared.units })
+    const value = valueAt(prepared, { rates: rates.rates, generatedAt })
     if (value.status === 'ok' && !unit.ok) problems.push('published value has unreconciled quote units: ' + symbol + ' (' + unit.reason + ')')
     entries[symbol] = entryOf(symbol, stock, value)
     if (value.status === 'ok') counts.valued++

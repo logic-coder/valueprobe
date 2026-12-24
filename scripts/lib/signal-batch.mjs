@@ -6,7 +6,7 @@ import { buildComparableSignalPolicyFromArtifacts, selectSignalArtifact, signalA
 export function buildCurrentV3Artifact ({ root = process.cwd(), dataDir = DATA_DIR, generatedAt, declared } = {}) {
   const built = buildArtifacts({
     root, dataDir, generatedAt, declared, policyVersion: POLICY_V1.version,
-    valueAt: (stock, _annual, options) => policyValue(stock, options),
+    valueAt: (prepared, options) => policyValue(prepared.stock, { ...options, units: prepared.units }),
   })
   if (built.problems.length) throw new Error('current v3 comparator: ' + built.problems.join('\n'))
   if (built.artifact.policyVersion !== POLICY_V1.version || built.artifact.policyHash !== POLICY_V1_HASH) {

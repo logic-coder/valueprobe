@@ -32,7 +32,7 @@ for (let i = 0; i < quotes.securities.length; i += 1) {
   catch (error) { rows.push({ ...base, status: 'forecast-failed', error: error.message }); continue }
   if (!stock || !annual) { rows.push({ ...base, status: 'input-missing', v3: { status: forecast.status, value: forecast.value, reasons: forecast.reasons, warnings: forecast.warnings }, v4: null, eligibility: null }); continue }
   const v3Full = policyValue(stock, options)
-  const published = publishedValue(stock, annual, options)
+  const published = publishedValue(options.prepared, options)
   const publishedOk = published.status === 'ok'
   const pointEstimateAllowed = publishedOk && published.inputs?.pointEstimateAllowed === true
   // v3Forecast passes the frozen rate as a scalar to policyValue; attach the same

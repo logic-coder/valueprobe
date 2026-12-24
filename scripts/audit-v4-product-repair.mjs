@@ -52,8 +52,13 @@ const prepared = standardizeStock(scaled)
 const contour = (value) => ({ value: value.value, comparability: value.inputs?.comparability, margin: value.marginOfSafety })
 const valueBundle = (bundle) => publishedValue(bundle, { rates: artifact.rates, generatedAt: artifact.generatedAt })
 const bundleAfter = contour(valueBundle(prepared))
-const copiedRawAfter = contour(publishedValue(toStock(scaled), scaled.financials.annual.slice(), { rates: artifact.rates, generatedAt: artifact.generatedAt }))
+let legacyBundleRejected = false
+try { publishedValue(toStock(scaled), scaled.financials.annual.slice(), { rates: artifact.rates, generatedAt: artifact.generatedAt }) } catch (error) { legacyBundleRejected = /explicit.*bundle/.test(error.message) }
 const jsonAfter = contour(valueBundle(JSON.parse(JSON.stringify(prepared))))
+const valuationVsPerShare = valued.filter((entry) => entry.inputs.currencyBasis?.valuation?.code !== entry.inputs.unitBasis?.perShareCurrency).map((entry) => entry.symbol)
+const conversionRecords = valued.filter((entry) => entry.inputs.currencyBasis?.perShare?.conversion).length
+const actualConverted = valued.filter((entry) => entry.inputs.currencyBasis?.perShare?.originalCode !== entry.inputs.currencyBasis?.perShare?.code).length
+const reportingDiffersFromValuation = valued.filter((entry) => entry.inputs.currencyBasis?.reporting?.code !== entry.inputs.currencyBasis?.valuation?.code).length
 
 const reverseInputs = { base: 10, fundingRoe: 3.9, discountRate: 10, terminalGrowthRate: 4, years: 10, yearsOfTerminalGrowth: 10 }
 const forward = fundingConsistentOwnerEarnings({ ...reverseInputs, growth: 1 })
@@ -74,8 +79,8 @@ const after = {
   counts,
   context: { contextMissing, centerMismatch, bandMismatch, terminalShareMismatch, marginMismatch, directionFlips, floorCrossings },
   refused: { count: refused.length, numericValuationLeaks: leaked }, 
-  currency: { basisMissing: basisMissing.length, reportingVsUnitBasis: currencyConflict.length, rateMismatch: rateCurrencyMismatch.length },
-  standardization: { bundleAfter, copiedRawAfter, jsonAfter },
+  currency: { basisMissing: basisMissing.length, reportingVsUnitBasis: currencyConflict.length, valuationVsPerShare: valuationVsPerShare.length, rateMismatch: rateCurrencyMismatch.length, conversionRecords, actualConverted, reportingDiffersFromValuation },
+  standardization: { bundleAfter, legacyBundleRejected, jsonAfter },
   reverse: { status: reverse.status, growth: reverse.growth, candidateGrowth: reverse.candidateGrowth, externalEquityPv: reverse.externalEquityPv },
 }
 const outArg = process.argv.find((arg) => arg.startsWith('--out='))

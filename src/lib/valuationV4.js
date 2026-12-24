@@ -1,7 +1,8 @@
-import { presentValue, residualIncomeValue, fundingConsistentOwnerEarnings, fundingConsistentOwnerBand } from './dcf.js'
+import { fundingConsistentOwnerEarnings } from './dcf.js'
 import { rateForCurrency } from './riskFree.js'
 import { officialGrowth, retentionCap } from './assumptions.js'
-import { standardizedAnnual } from './stockRecord.js'
+import { assertPreparedStock } from './stockRecord.js'
+import { statementCurrencyOf, valuationCurrencyOf } from './currencyBasis.js'
 import { buildTrialContext, runValuation } from './valuationContext.js'
 
 export const V4_POLICY = Object.freeze({
@@ -22,7 +23,7 @@ export const V4_POLICY = Object.freeze({
   discountMax: 30,
   // Long-run nominal growth in the reporting currency. CNY ran below USD's 4%,
   // so a shared terminal overstated mainland-currency values.
-  terminalGrowthByReportingCurrency: Object.freeze({ CNY: 3, USD: 4, HKD: 4 }),
+  terminalGrowthByValuationCurrency: Object.freeze({ CNY: 3, USD: 4, HKD: 4 }),
   excessRoeMaxYears: 10,
   excessRoeMaxExtension: 5,
   // The empirical incremental return sizes retention on new capital. It is chosen
@@ -119,48 +120,12 @@ export function routeEvidence (stock, annual = []) {
   }
 }
 
-function bandOf (valueAt, r, g, terminal, roe, alternativeAt = null) {
-  const lowDiscount = r + V4_POLICY.discountSpread
-  const highDiscount = Math.max(r - V4_POLICY.discountSpread, terminal + 2)
-  const lowGrowth = Math.max(0, g - V4_POLICY.growthSpread)
-  const highGrowth = Math.min(g + V4_POLICY.growthSpread, 15, roe == null ? 15 : Math.max(0, roe))
-  const scenes = [
-    [lowDiscount, g], [lowDiscount, lowGrowth],
-    [highDiscount, g], [highDiscount, highGrowth],
-  ]
-  const values = scenes.flatMap(([discount, growth]) => [
-    valueAt(discount, growth),
-    ...(alternativeAt ? [alternativeAt(discount, growth)] : []),
-  ]).filter((value) => positive(value) !== null)
-  if (!values.length) return { low: null, mid: round2(valueAt(r, g)), high: null }
-  return {
-    low: Math.min(...values),
-    mid: round2(valueAt(r, g)),
-    high: Math.max(...values),
-  }
-}
 
-const CODE_BY_SYMBOL = { '¥': 'CNY', '￥': 'CNY', '$': 'USD', 'HK$': 'HKD', '€': 'EUR', '£': 'GBP' }
-const A_SHARE_MARKETS = new Set(['SHSE', 'SZSE'])
-const US_MARKETS = new Set(['NYSE', 'NASDAQ', 'AMEX', 'NYSEARCA', 'BATS'])
-const codeOf = (currency) => CODE_BY_SYMBOL[currency] || (/^[A-Z]{3}$/.test(currency || '') ? currency : null)
-
-// The required return and terminal growth follow the enterprise that earns the
-// cash, not the listing venue. A mainland issuer quoted in Hong Kong reports and
-// earns in CNY, so both listings of the same equity discount the same way.
-function v4ReportingCurrency (stock) {
-  const explicit = codeOf(stock?.reporting_currency)
-  if (explicit) return { currency: explicit, source: 'snapshot' }
-  // Hong Kong rows need an explicit, verified reporting-currency record. The
-  // quote unit, listing venue and a provider's normalized fundamentals currency
-  // are not substitutes for the audited statement currency.
-  if (stock?.exchange_ === 'HKSE') return { currency: null, source: 'missing' }
-  if (A_SHARE_MARKETS.has(stock?.exchange_)) return { currency: 'CNY', source: 'market' }
-  const fundamentals = codeOf(stock?.fundamentals_currency)
-  if (fundamentals) return { currency: fundamentals, source: 'fundamentals' }
-  if (US_MARKETS.has(stock?.exchange_)) return { currency: 'USD', source: 'market' }
-  const quote = codeOf(stock?.currency)
-  return { currency: quote, source: quote ? 'quote-fallback' : 'missing' }
+// Discount the currency that the standardized annual rows are actually in.
+// Reporting currency describes the issuer's statements; it is not a licence to
+// relabel the vendor-normalized HKD per-share series as USD or CNY.
+function v4ValuationCurrency (inputs, units = null) {
+  return valuationCurrencyOf(inputs, units)
 }
 
 // A straight log fit over the last five positive annual EPS values. It only
@@ -269,15 +234,15 @@ function incrementalReturnOnEquity (annual) {
 // and cap are recorded together so the published rate row cannot say USD while
 // the arithmetic used CNY. A missing local yield falls back to 10%; it does not
 // borrow the previous quote-currency proxy by accident.
-function v4RateEvidence (stock, inputs, rates) {
-  const report = v4ReportingCurrency(stock)
+function v4RateEvidence (inputs, rates, currency = null) {
+  const valuation = { code: currency }
   let row = null
   if (inputs.rate?.source === 'caller' && finite(inputs.rate.value) !== null) {
     row = { value: finite(inputs.rate.value), asOf: inputs.rate.asOf ?? null, source: 'caller', proxy: null }
-  } else if (report.currency && rates) {
-    const got = rateForCurrency(rates, report.currency)
+  } else if (valuation.code && rates) {
+    const got = rateForCurrency(rates, valuation.code)
     if (got && got.value != null && finite(got.value) !== null) row = { value: Number(got.value), asOf: got.asOf ?? null, source: got.source || 'snapshot', proxy: got.proxy ?? null, currency: got.currency }
-  } else if (inputs.rate?.currency === report.currency && inputs.rate?.source !== 'fallback' && finite(inputs.rate?.value) !== null) {
+  } else if (inputs.rate?.currency === valuation.code && inputs.rate?.source !== 'fallback' && finite(inputs.rate?.value) !== null) {
     row = { value: finite(inputs.rate.value), asOf: inputs.rate.asOf ?? null, source: inputs.rate.source || 'snapshot', proxy: inputs.rate.proxy ?? null }
   }
   const yieldPct = row ? round4(row.value) : null
@@ -285,7 +250,7 @@ function v4RateEvidence (stock, inputs, rates) {
   const capped = Math.min(V4_POLICY.discountMax, beforeLimits)
   const discountRate = round4(Math.max(V4_POLICY.discountFloor, capped))
   return {
-    currency: report.currency ?? null,
+    currency: valuation.code ?? null,
     yieldPct,
     yieldAsOf: row?.asOf ?? null,
     yieldSource: row?.source ?? 'fallback',
@@ -298,13 +263,15 @@ function v4RateEvidence (stock, inputs, rates) {
     floorApplied: beforeLimits < V4_POLICY.discountFloor,
     capApplied: beforeLimits > V4_POLICY.discountMax,
     fallbackApplied: yieldPct === null,
-    fallbackReason: yieldPct === null ? (report.currency ? 'local-yield-missing' : 'reporting-currency-missing') : null,
+    fallbackReason: yieldPct === null ? (valuation.code ? 'local-yield-missing' : 'valuation-currency-missing') : null,
   }
 }
 
-export function evaluateV4 (stock, annual = [], { v3, roe: roeOverride = null, rates = null } = {}) {
+export function evaluateV4 (prepared, { v3, roe: roeOverride = null, rates = null } = {}) {
+  assertPreparedStock(prepared, 'evaluateV4')
   if (!v3) throw new Error('v4 shadow valuation requires the v3 result')
-  annual = standardizedAnnual(stock, annual)
+  const stock = prepared.stock
+  const annual = prepared.annual
   const payout = payoutCoverage(annual)
   const route = routeEvidence(stock, annual)
   const inputs = v3.inputs || {}
@@ -316,8 +283,9 @@ export function evaluateV4 (stock, annual = [], { v3, roe: roeOverride = null, r
       reasons: v3.reasons, payout: { ...payout, ratio: null, source: 'unavailable' }, route, crossModelGapPct: null,
     }
   }
-  const report = v4ReportingCurrency(stock)
-  if (!report.currency && stock?.exchange_ === 'HKSE') {
+  const valuation = v4ValuationCurrency(inputs, prepared.units)
+  const statement = statementCurrencyOf(stock)
+  if (!valuation.code || !statement.code) {
     return {
       status: 'refused', value: null, band: { low: null, mid: null, high: null },
       model: null, comparability: 'refused', pointEstimateAllowed: false, terminalShare: null, cash: null,
@@ -325,7 +293,7 @@ export function evaluateV4 (stock, annual = [], { v3, roe: roeOverride = null, r
       crossModelGapPct: null,
     }
   }
-  const rateEvidence = v4RateEvidence(stock, inputs, rates)
+  const rateEvidence = v4RateEvidence(inputs, rates, valuation.code)
   const r = rateEvidence.discountRate
   let g = finite(inputs.growth)
   const selectedBase = positive(inputs.eps ?? inputs.base)
@@ -345,7 +313,7 @@ export function evaluateV4 (stock, annual = [], { v3, roe: roeOverride = null, r
     ? officialGrowth({ growth10: inputs.growth10, growth5: inputs.growth5, hasPositiveBase: base > 0 && positive(inputs.epsLatest) !== null, sustainableGrowth, financial: false })
     : null
   if (growthEvidence && growthEvidence.adopted !== null) g = growthEvidence.adopted
-  const terminal = V4_POLICY.terminalGrowthByReportingCurrency[report.currency] ?? finite(inputs.terminalGrowthRate)
+  const terminal = V4_POLICY.terminalGrowthByValuationCurrency[valuation.code] ?? finite(inputs.terminalGrowthRate)
   const years = finite(inputs.years)
   if (!r || g === null || !base || terminal === null || !years) {
     return {
@@ -395,43 +363,64 @@ export function evaluateV4 (stock, annual = [], { v3, roe: roeOverride = null, r
   const reinvestedBase = financial ? base : round4(base * payoutRate)
   const cashLeads = cashBase !== null && cashBase > base * (1 + V4_POLICY.cashLeadThresholdPct / 100)
   const model = financial ? 'residual-income' : canFadePayout ? 'owner-earnings' : 'earnings-proxy'
-  const earningsAt = (discount, growth) => {
-    if (financial) return positive(discount) ? residualIncomeValue(book, base, discount, growth, terminal, years, fadeYears)?.fairValue ?? null : null
-    if (canFadePayout) return fundingConsistentOwnerEarnings({ base, fundingRoe, growth, terminalGrowthRate: terminal, discountRate: discount, years, yearsOfTerminalGrowth: inputs.yearsOfTerminalGrowth })?.fairValue ?? null
-    return presentValue(0, years, discount, growth, reinvestedBase, terminal, inputs.yearsOfTerminalGrowth, false).fairValue
-  }
-  const cashAt = (discount, growth) => positive(discount) && cashBase !== null
-    ? presentValue(0, years, discount, growth, cashBase, terminal, inputs.yearsOfTerminalGrowth, false).fairValue
-    : null
-  const mid = financial ? earningsAt(r, g) : primary?.fairValue ?? earningsAt(r, g)
-  if (!positive(mid)) {
+  const valuationPath = financial ? 'residual-income' : canFadePayout ? 'owner-funding-consistent' : payoutSource === 'cash-conversion' ? 'cash-conversion-proxy' : payoutSource === 'reported' ? 'reported-payout-proxy' : payoutSource === 'unfunded-growth' ? 'unfunded-growth-proxy' : 'assumed-payout-proxy'
+  // Up to here is evidence selection. From here the single context computes the
+  // headline. Eligibility below reads this exact result, never a parallel kernel.
+  const pricedContext = buildTrialContext({
+    valuationPath,
+    symbol: stock?.symbol ?? null,
+    base,
+    valuationBase: financial || canFadePayout ? base : reinvestedBase,
+    growth: g,
+    discountRate: r,
+    terminalGrowthRate: terminal,
+    years,
+    yearsOfTerminalGrowth: inputs.yearsOfTerminalGrowth,
+    tbv: book ?? 0,
+    fadeYears: financial ? fadeYears : null,
+    fundingRoe,
+    levelRoe,
+    payoutRatio: financial ? null : round4(payoutRate),
+    addToFairValue: false,
+    currency: valuation.code,
+  })
+  const priced = runValuation(pricedContext)
+  if (priced.status !== 'ok' || !positive(priced.value)) {
     return {
       status: 'refused', value: null, band: { low: null, mid: null, high: null },
       model, comparability: 'refused', pointEstimateAllowed: false,
       reasons: ['V4_NO_POSITIVE_VALUE'], payout: { ...payout, ratio: round4(payoutRate), source: payoutSource, terminalRatio: round4(payoutTerminalRate) }, route, crossModelGapPct: null, roe: levelRoe, terminalShare: null, cash: null, rateEvidence,
     }
   }
-  // Cash is a cross-check only. It never enters the main value or main band,
-  // and a cash-conversion payout is labelled as using the same observation.
-  let terminalShare = null
+  const mid = priced.value
+  // Cash is a cross-check only. It runs through the same context runner on a
+  // separate explicit present-value context; it is never part of the main band.
   let cash = null
-  if (!financial) {
-    if (primary) terminalShare = primary.terminalShare
-    else if (positive(mid)) {
-      const parts = presentValue(0, years, r, g, reinvestedBase, terminal, inputs.yearsOfTerminalGrowth, false)
-      if (parts.growthValue + parts.terminalValue > 0) terminalShare = round4(parts.terminalValue / (parts.growthValue + parts.terminalValue))
-    }
-    const cashMid = cashAt(r, g)
-    if (positive(cashMid)) cash = { value: round2(cashMid), base: cashBase, gapPct: round4((cashMid / mid - 1) * 100), basis: stock?.cashflow_basis ?? null, independence: payoutSource === 'cash-conversion' ? 'same-observation' : 'independent' }
+  let alternative = null
+  if (!financial && cashBase !== null) {
+    const cashPriced = runValuation(buildTrialContext({
+      valuationPath: 'present-value',
+      symbol: stock?.symbol ?? null,
+      base: cashBase,
+      valuationBase: cashBase,
+      growth: g,
+      discountRate: r,
+      terminalGrowthRate: terminal,
+      years,
+      yearsOfTerminalGrowth: inputs.yearsOfTerminalGrowth,
+      tbv: 0,
+      fundingRoe: null,
+      levelRoe: null,
+      payoutRatio: null,
+      addToFairValue: false,
+      currency: valuation.code,
+    }))
+    if (cashPriced.status === 'ok' && positive(cashPriced.value)) alternative = cashPriced.value
+    if (alternative !== null) cash = { value: round2(alternative), base: cashBase, gapPct: round4((alternative / mid - 1) * 100), basis: stock?.cashflow_basis ?? null, independence: payoutSource === 'cash-conversion' ? 'same-observation' : 'independent' }
   }
-  // Main band: the same owner model's four discount/growth scenes. Cash and
-  // the frozen v3 envelope are separate diagnostics, not part of the main range.
-  const band = financial ? bandOf(earningsAt, r, g, terminal, fundingRoe ?? levelRoe)
-    : canFadePayout ? fundingConsistentOwnerBand({ base, fundingRoe, growth: g, terminalGrowthRate: terminal, discountRate: r, years, yearsOfTerminalGrowth: inputs.yearsOfTerminalGrowth })
-      : bandOf(earningsAt, r, g, terminal, fundingRoe ?? levelRoe)
-  const extendedValues = [band.low, band.high, positive(cashAt(r, g)), positive(v3.band?.low), positive(v3.band?.high)].filter((x) => x !== null)
+  const band = priced.band
+  const extendedValues = [band.low, band.high, alternative, positive(v3.band?.low), positive(v3.band?.high)].filter((x) => x !== null)
   const extendedBand = extendedValues.length ? { low: Math.min(...extendedValues), high: Math.max(...extendedValues) } : null
-  const alternative = financial || cashBase === null ? null : cashAt(r, g)
   const crossModelGapPct = alternative ? gapPct(mid, alternative) : null
   const tiny = v3.price > 0 && mid / v3.price < V4_POLICY.tinyPricedBaseRatio
   const reasons = []
@@ -483,31 +472,8 @@ export function evaluateV4 (stock, annual = [], { v3, roe: roeOverride = null, r
   const firstYearEarnings = canFadePayout ? round4(base * (1 + g / 100)) : null
   const firstYearDistributable = canFadePayout && primary ? round4(firstYearEarnings * payoutRate) : null
   const firstYearReinvestment = canFadePayout && primary ? round4(firstYearEarnings - firstYearDistributable) : null
-  const valuationPath = financial ? 'residual-income' : canFadePayout ? 'owner-funding-consistent' : payoutSource === 'cash-conversion' ? 'cash-conversion-proxy' : payoutSource === 'reported' ? 'reported-payout-proxy' : payoutSource === 'unfunded-growth' ? 'unfunded-growth-proxy' : 'assumed-payout-proxy'
-  // The writer's final pricing call is the same runner every trial and grid cell
-  // uses. Up to here is evidence selection; from here the context is the contract.
-  const pricedContext = buildTrialContext({
-    valuationPath,
-    symbol: stock?.symbol ?? null,
-    base,
-    valuationBase: financial || canFadePayout ? base : reinvestedBase,
-    growth: g,
-    discountRate: r,
-    terminalGrowthRate: terminal,
-    years,
-    yearsOfTerminalGrowth: inputs.yearsOfTerminalGrowth,
-    tbv: book ?? 0,
-    fadeYears: financial ? fadeYears : null,
-    fundingRoe,
-    levelRoe,
-    payoutRatio: financial ? null : round4(payoutRate),
-    addToFairValue: false,
-    currency: report.currency,
-  })
-  const priced = runValuation(pricedContext)
-  if (priced.status !== 'ok') throw new Error('canonical V4 valuation could not be priced: ' + valuationPath)
   return {
-    status: 'ok', value: priced.value, band: priced.band, terminalShare: priced.terminalShare ?? terminalShare, cash, model, comparability,
+    status: 'ok', value: priced.value, band: priced.band, terminalShare: priced.terminalShare ?? null, cash, model, comparability,
     pointEstimateAllowed: comparability === 'comparable', reasons,
     payout: { ...payout, ratio: financial ? null : round4(payoutRate), source: payoutSource, terminalRatio: financial ? null : round4(payoutTerminalRate) }, route,
     crossModelGapPct, diagnosticValue: round2(alternative), roe: levelRoe, cashBase, extendedBand, rateEvidence,
@@ -525,7 +491,7 @@ export function evaluateV4 (stock, annual = [], { v3, roe: roeOverride = null, r
       fundingRoeScenarios,
       terminalReturnScenarios,
       selfFundedScenario,
-      externalEquityFundingPv: primary?.externalEquityPv ?? 0,
+      externalEquityFundingPv: priced.externalEquityPv ?? 0,
       levelRoe,
       qualityCut,
       sustainableGrowth,
@@ -548,10 +514,12 @@ export function evaluateV4 (stock, annual = [], { v3, roe: roeOverride = null, r
       baseSource: financial ? 'residual-income' : canFadePayout ? 'funding-consistent-owner-earnings' : payoutSource === 'cash-conversion' ? 'cash-conversion-proxy' : payoutSource === 'reported' ? 'reported-payout-proxy' : 'assumed-payout-proxy',
       valuationPath,
       cashEvidence: financial ? 'not-applicable' : payoutSource === 'cash-conversion' ? 'same-observation-cash-proxy' : cashBase === null ? 'missing' : 'independent-cross-check',
-      externalFunding: Boolean(primary?.externalFunding),
+      externalFunding: Boolean(priced.externalFunding),
       book,
-      reportingCurrency: report.currency,
-      reportingCurrencySource: report.source,
+      reportingCurrency: statement.code,
+      reportingCurrencySource: statement.source,
+      valuationCurrency: valuation.code,
+      valuationCurrencySource: valuation.source,
       discountRate: r,
       terminalGrowthRate: terminal,
       years,

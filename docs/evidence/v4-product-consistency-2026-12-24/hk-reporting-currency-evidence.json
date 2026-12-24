@@ -1,8 +1,8 @@
 {
-  "schema": 1,
+  "schema": 2,
   "kind": "hk-reporting-currency-evidence",
   "asOf": "2026-12-24",
-  "method": "Reporting currency read from the primary financial statements or official results releases listed per row (HKEXnews, company investor relations, or clearly labelled third-party reproductions where no primary landing page was available). Currency of the audited consolidated statements only; this is not the vendor-normalized fundamentals currency.",
+  "method": "Statement currency is a disclosure-layer fact from the cited annual report/results page. It is no longer used to select the discount rate or terminal growth: valuation uses the currency of the standardized per-share series. Entries with excerpt+locator were text-checked against the downloaded cited source; screened-claim entries retain the earlier citation but are not claimed as audit-grade.",
   "entries": [
     {
       "symbol": "HKSE:00001",
@@ -11,16 +11,30 @@
       "document": "FY2025 annual report",
       "sourceUrl": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0417/2026041700411.pdf",
       "basisNote": "Consolidated statements use HK$ million; US$ is a convenience translation.",
-      "verifiedAt": "2026-12-24"
+      "verifiedAt": "2026-12-24",
+      "period": "FY2025",
+      "sourceType": "hkex-filing",
+      "sourceTier": "primary",
+      "evidenceStatus": "source-text-located",
+      "sourceSha256": "34f5a498f634c08889ae3af938bad245b39de268c12d4d7c5eddb32446bc682e",
+      "locator": "PDF p.6",
+      "excerpt": "Services Finance & Investments and Others Telecommunications 1% [•]% (UK: [•]%) Europe HK$277,374 million Asia, Australia & Others HK$78,973 million Hong Kong HK$34,119 million Chinese Mainland HK$24,427"
     },
     {
       "symbol": "HKSE:00002",
       "name": "中电控股",
       "reportingCurrency": "HKD",
       "document": "FY2025 annual results",
-      "sourceUrl": "https://www.clp.com.cn/en/%e4%b8%ad%e7%94%b5%e6%8e%a7%e8%82%a1%e6%9c%89%e9%99%90%e5%85%ac%e5%8f%b82025%e5%b9%b4%e5%85%a8%e5%b9%b4%e4%b8%9a%e7%bb%a9/",
+      "sourceUrl": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0226/2026022600153_c.pdf",
       "basisNote": "Financial summary is presented in HK$ million.",
-      "verifiedAt": "2026-12-24"
+      "verifiedAt": "2026-12-24",
+      "period": "FY2025",
+      "sourceType": "hkex-filing",
+      "sourceTier": "primary",
+      "evidenceStatus": "source-text-located",
+      "sourceSha256": "eed2e8f70d111d356add75f7db78e2959e5aa8a531f7ab6d115129cf882e60cc",
+      "locator": "PDF p.1",
+      "excerpt": "日至 2025 年 12 月 31 日止全年業績、 宣派股息及暫停辦理股份登記手續 財務摘要 • 2025 年集團營運盈利在計入公平價值變動前為 10,685 百萬港元，較 2024 年輕微下 跌 2.4%；香港受規管業務的財務表現有所改善，但被 EnergyAustralia 客戶業務在持 續的零售市場競爭下的不利表現，以及來自中國內地陽江核電和可再生能源資產的 貢獻減少所抵銷。 • 計入一次性的影響"
     },
     {
       "symbol": "HKSE:00005",
@@ -29,7 +43,14 @@
       "document": "Annual Report 2025",
       "sourceUrl": "https://www.hsbc.com/investors/results-and-announcements/annual-report",
       "basisNote": "Annual Report and Accounts and the 6-K consolidated balance sheet are in US$m.",
-      "verifiedAt": "2026-12-24"
+      "verifiedAt": "2026-12-24",
+      "period": "FY2025",
+      "sourceType": "issuer-source",
+      "sourceTier": "primary",
+      "evidenceStatus": "source-text-located",
+      "sourceSha256": "09c2113a04d3c0812b6b47bc90e724ac519f5201f4777ad9033717af7bbbc733",
+      "locator": "HTML page text",
+      "excerpt": "ort and Accounts 2025 - Chinese (PDF 19MB) Annual Report 2025 highlights: $36.6bn $36.6bn US DOLLARS US DOLLARS <p>Profit before tax, excluding notable items</p> Profit before tax, excluding notable items $71.0bn $71.0bn"
     },
     {
       "symbol": "HKSE:00016",
@@ -38,7 +59,14 @@
       "document": "FY2025/26 annual results",
       "sourceUrl": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0910/2026091000334.pdf",
       "basisNote": "Annual results announcement states profit in HK$ million.",
-      "verifiedAt": "2026-12-24"
+      "verifiedAt": "2026-12-24",
+      "period": "FY2025/26",
+      "sourceType": "hkex-filing",
+      "sourceTier": "primary",
+      "evidenceStatus": "source-text-located",
+      "sourceSha256": "e1e01a662e2a6fccae99d2fc3bbcb05576113d623a8505677e97c07fafcaef10",
+      "locator": "PDF p.1",
+      "excerpt": "e 2026, excluding the effect of fair-value changes on investment properties, amounted to HK$22,850 million, compared to HK$21,855 million last year. Underlying earnings per share were HK$7.89, compared to HK$7."
     },
     {
       "symbol": "HKSE:00027",
@@ -47,7 +75,14 @@
       "document": "Annual Report 2025",
       "sourceUrl": "https://galaxyentertainment.com/uploads/investor/933511f1374a0e17d56a9ff97670ec6a25c84314.pdf",
       "basisNote": "Consolidated statements use HK$’ million.",
-      "verifiedAt": "2026-12-24"
+      "verifiedAt": "2026-12-24",
+      "period": "FY2025",
+      "sourceType": "issuer-source",
+      "sourceTier": "primary",
+      "evidenceStatus": "screened-claim",
+      "sourceSha256": null,
+      "locator": null,
+      "excerpt": null
     },
     {
       "symbol": "HKSE:00066",
@@ -56,7 +91,14 @@
       "document": "2025年度业绩报告",
       "sourceUrl": "https://www.mtr.com.hk/archive/corporate/ch/investor/annualresult2025/2025AR_Chi.pdf",
       "basisNote": "财务摘要以百万港元列示。",
-      "verifiedAt": "2026-12-24"
+      "verifiedAt": "2026-12-24",
+      "period": "FY2025",
+      "sourceType": "issuer-source",
+      "sourceTier": "primary",
+      "evidenceStatus": "source-text-located",
+      "sourceSha256": "7f2655d00af75f59e7ff25d21fdcdbbcf8561d913858ae3e237102b3c00ed946",
+      "locator": "PDF p.18",
+      "excerpt": "874 (58) 21,412 截至2025年12月31日止年度的綜合現金流量 現金、銀行結 餘及存款增加 16,356 銀行中期 票據增加 註： * 不包括銀行中期票據的變動 (百萬港元) 經營活動 所得的現 金淨額 融資活動 前現金流 出淨額 每年定額 及非定額 付款 淨提取債 務、扣除 租賃租金 及利息付 款淨額 資本性開支 其他融資 活動 其他投資 活動* 收取與物 業發展有 關的淨額 匯率變動 的影響 發行永續 資"
     },
     {
       "symbol": "HKSE:00175",
@@ -65,7 +107,14 @@
       "document": "FY2025 results announcement",
       "sourceUrl": "https://www.geelyauto.com.hk/wp-content/uploads/2026/03/2026031800310_c.pdf",
       "basisNote": "合并损益表：人民币千元。",
-      "verifiedAt": "2026-12-24"
+      "verifiedAt": "2026-12-24",
+      "period": "FY2025",
+      "sourceType": "issuer-source",
+      "sourceTier": "primary",
+      "evidenceStatus": "screened-claim",
+      "sourceSha256": null,
+      "locator": null,
+      "excerpt": null
     },
     {
       "symbol": "HKSE:00291",
@@ -74,7 +123,14 @@
       "document": "FY2025 annual results",
       "sourceUrl": "https://www.crbeer.com.hk/en/yf2026/2026-03-23/2370599.html",
       "basisNote": "FY2025 results announcement reports RMB amounts.",
-      "verifiedAt": "2026-12-24"
+      "verifiedAt": "2026-12-24",
+      "period": "FY2025",
+      "sourceType": "issuer-source",
+      "sourceTier": "primary",
+      "evidenceStatus": "source-text-located",
+      "sourceSha256": "ee4d2d98256c50f69f8c19e0e0135c51ce3703121ab66b780ea56f1e59fe5582",
+      "locator": "HTML page text",
+      "excerpt": "sults for 2025 Release Date：2026-03-23 The consolidated turnover of the Group in 2025 was RMB37,985,000,000, representing an increase of RMB6,537,000,000 during the \"14th Five-Year Plan\" period. Excluding the spec"
     },
     {
       "symbol": "HKSE:00388",
@@ -83,7 +139,14 @@
       "document": "FY2025 consolidated financial statements",
       "sourceUrl": "https://www.hkexgroup.com/Media-Centre/News-Release/HKEX-Group/2026/2602262news?sc_lang=en",
       "basisNote": "Heading: financial figures are expressed in Hong Kong Dollar.",
-      "verifiedAt": "2026-12-24"
+      "verifiedAt": "2026-12-24",
+      "period": "FY2025",
+      "sourceType": "issuer-source",
+      "sourceTier": "primary",
+      "evidenceStatus": "screened-claim",
+      "sourceSha256": "bd13b84bd804ecbe5c01b62b07b2b4657ea4cea08a61b630c77e0079c012a4ef",
+      "locator": null,
+      "excerpt": null
     },
     {
       "symbol": "HKSE:00688",
@@ -92,16 +155,30 @@
       "document": "FY2025 results announcement",
       "sourceUrl": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0331/2026033100942.pdf",
       "basisNote": "Results announcement records original currency and RMB amounts.",
-      "verifiedAt": "2026-12-24"
+      "verifiedAt": "2026-12-24",
+      "period": "FY2025",
+      "sourceType": "hkex-filing",
+      "sourceTier": "primary",
+      "evidenceStatus": "source-text-located",
+      "sourceSha256": "1a478cd4bb908abacd3fd12e469fa37861df52b2433a9e4de0b7fec9b242a12d",
+      "locator": "PDF p.1",
+      "excerpt": "INANCIAL HIGHLIGHTS 1. Contracted property sales of the Group Series of Companies1 was RMB251.23 billion and the corresponding sales area was 10.56 million sq m. 2. The Group’s revenue was RMB168.09 billion"
     },
     {
       "symbol": "HKSE:00700",
       "name": "腾讯控股",
       "reportingCurrency": "CNY",
       "document": "2025 annual report",
-      "sourceUrl": "https://data.eastmoney.com/notices/detail/00700/AN202604091821090996.html",
+      "sourceUrl": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0409/2026040901231.pdf",
       "basisNote": "2025 annual report consolidated statements are presented in RMB.",
-      "verifiedAt": "2026-12-24"
+      "verifiedAt": "2026-12-24",
+      "period": "FY2025",
+      "sourceType": "hkex-filing",
+      "sourceTier": "primary",
+      "evidenceStatus": "source-text-located",
+      "sourceSha256": "2a7547168077c3d9994af673125e77612e8656bc0f17ad189371d7e4088f4e98",
+      "locator": "PDF p.4",
+      "excerpt": "IDATED STATEMENTS OF COMPREHENSIVE INCOME Year ended 31 December 2021 2022 2023 2024 2025 RMB’Million RMB’Million RMB’Million RMB’Million RMB’Million Revenues 560,118 554,552 609,015 660,257 751,766 Gross pr"
     },
     {
       "symbol": "HKSE:00883",
@@ -110,7 +187,14 @@
       "document": "2025 annual report",
       "sourceUrl": "https://www.cnoocltd.com/tzzgx/dqbg/nb/material/c00883-2025AnnualResults-cn.pdf",
       "basisNote": "Consolidated statements notes: all amounts in RMB million.",
-      "verifiedAt": "2026-12-24"
+      "verifiedAt": "2026-12-24",
+      "period": "FY2025",
+      "sourceType": "issuer-source",
+      "sourceTier": "primary",
+      "evidenceStatus": "screened-claim",
+      "sourceSha256": "178224caad277f43e1b64174de18d448c3a512e82a77b0a9c4a836b1e0eafa35",
+      "locator": null,
+      "excerpt": null
     },
     {
       "symbol": "HKSE:00939",
@@ -119,7 +203,14 @@
       "document": "2025 financial highlights",
       "sourceUrl": "http://ebank3.ccb.cn/chn/home/investor/summary/cwzy/index.shtml",
       "basisNote": "本财务资料以人民币列示。",
-      "verifiedAt": "2026-12-24"
+      "verifiedAt": "2026-12-24",
+      "period": "FY2025",
+      "sourceType": "issuer-source",
+      "sourceTier": "primary",
+      "evidenceStatus": "source-text-located",
+      "sourceSha256": "6b53fd256a2b7f84b4295513e321340da32836006873ed500dd3e24313e43129",
+      "locator": "HTML page text",
+      "excerpt": "保护 分析员联络资料 常见问题 一般信息 股权管理监管规定 如何联系我们 H股股东公司通讯收取方式变更 财务摘要 本财务资料按照国际财务报告准则编制，除特别注明外，为本集团数据，以人民币列示。 （除特别注明外，以人民币百万元列示） 2025年 2024年 变动 全年 变化(%) 经营收入 740,871 728,570 1.69 税前利润 380,623 384,377 (0.98) 净利润 339,790 336,282"
     },
     {
       "symbol": "HKSE:00941",
@@ -128,7 +219,14 @@
       "document": "2025 financial overview",
       "sourceUrl": "https://www.chinamobileltd.com//tc/ir/financial.php",
       "basisNote": "财务概览以人民币百万元列示。",
-      "verifiedAt": "2026-12-24"
+      "verifiedAt": "2026-12-24",
+      "period": "FY2025",
+      "sourceType": "issuer-source",
+      "sourceTier": "primary",
+      "evidenceStatus": "source-text-located",
+      "sourceSha256": "d44da40ce4d523cdee3bd8daa23158c1bea823dd99294361c7ef9b80a57d5b3a",
+      "locator": "HTML page text",
+      "excerpt": "策 財務概覽 2025年，本公司積極拓展市場，深化提質增效，營運收入穩健增長，盈利能力繼續保持國際一流運營商領先水平，持續為股東創造價值。 2024年 2025年 變化 營運收入（人民幣百萬元） 1,040,759 1,050,187 0.9% 主營業務收入（人民幣百萬元） 889,468 895,530 0.7% 其他業務收入（人民幣百萬元） 151,291 154,657 2.2% 營運利潤（人民幣百萬元） 142,5"
     },
     {
       "symbol": "HKSE:00981",
@@ -137,16 +235,30 @@
       "document": "SMIC 2025 Annual Results",
       "sourceUrl": "https://www.smics.com/jp/site/news_read/7817",
       "basisNote": "Financial highlights are reported in US$ million.",
-      "verifiedAt": "2026-12-24"
+      "verifiedAt": "2026-12-24",
+      "period": "FY2025",
+      "sourceType": "issuer-source",
+      "sourceTier": "primary",
+      "evidenceStatus": "source-text-located",
+      "sourceSha256": "9d96eecfa7a88a771ec8929db4ccd4b75893f52f38f312ef3e6b7aeb5559cb92",
+      "locator": "HTML page text",
+      "excerpt": "ordance with International Financial Reporting Standards. Revenue increased by 16.2% from US$8,030 million in 2024 to US$9,327 million in 2025. Gross margin increased from 18.0% in 2024 to 21.0% in 2025. Profit fo"
     },
     {
       "symbol": "HKSE:01024",
       "name": "快手－W",
       "reportingCurrency": "CNY",
       "document": "2025 annual report",
-      "sourceUrl": "https://202.62.215.15/www/tc/stocks/realtime/quote_ci_bs.php?code=1024",
+      "sourceUrl": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0424/2026042401899.pdf",
       "basisNote": "Annual consolidated balance sheet data are in RMB thousand.",
-      "verifiedAt": "2026-12-24"
+      "verifiedAt": "2026-12-24",
+      "period": "FY2025",
+      "sourceType": "hkex-filing",
+      "sourceTier": "primary",
+      "evidenceStatus": "source-text-located",
+      "sourceSha256": "e01084efc9c63859133919b61c419bb1e5248a626cb742435198500f57a9c0d2",
+      "locator": "PDF p.5",
+      "excerpt": "a percentage of revenues Amount As a percentage of revenues Year-over- year change (RMB millions, except for percentages) Revenues 142,776 100.0 126,898 100.0 12.5% Gross profit 78,549 55.0 69,292 54.6 13."
     },
     {
       "symbol": "HKSE:01093",
@@ -155,7 +267,14 @@
       "document": "FY2025 annual results",
       "sourceUrl": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0325/2026032500273.pdf",
       "basisNote": "Consolidated statement of comprehensive income uses RMB thousands.",
-      "verifiedAt": "2026-12-24"
+      "verifiedAt": "2026-12-24",
+      "period": "FY2025",
+      "sourceType": "hkex-filing",
+      "sourceTier": "primary",
+      "evidenceStatus": "source-text-located",
+      "sourceSha256": "244af95ca3bd8f38a4ceecffdc93782df84c02a3151b74715c5196d3e925d54e",
+      "locator": "PDF p.1",
+      "excerpt": "es (together, the “Group”) for the year ended 31 December 2025. FINANCIAL HIGHLIGHTS (in RMB’000, unless otherwise stated) 2025 2024 Change Revenue by business units: Finished drugs 20,583,729 23,736,157 -13.3% B"
     },
     {
       "symbol": "HKSE:01109",
@@ -164,7 +283,14 @@
       "document": "FY2025 results announcement",
       "sourceUrl": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0330/2026033000055.pdf",
       "basisNote": "FY2025 annual results announcement presents RMB amounts.",
-      "verifiedAt": "2026-12-24"
+      "verifiedAt": "2026-12-24",
+      "period": "FY2025",
+      "sourceType": "hkex-filing",
+      "sourceTier": "primary",
+      "evidenceStatus": "source-text-located",
+      "sourceSha256": "5880e43aab594ed9bfbb21e4cc737db7fccc2baecc85a367b60b32ed2c15c8a0",
+      "locator": "PDF p.1",
+      "excerpt": "GHLIGHTS • Consolidated revenue for Year 2025 increased by 0.9% year on year (“YoY”) to Renminbi (“RMB”) 281.44 billion. Amongst that, revenue of development property business amounted to RMB238.16 billion; revenue"
     },
     {
       "symbol": "HKSE:01113",
@@ -173,7 +299,14 @@
       "document": "Financials: CK Asset Holdings",
       "sourceUrl": "https://markets.ft.markitdigital.com/data/equities/tearsheet/financials?s=1CK:HAN&subView=IncomeStatement",
       "basisNote": "Financials are in millions of HKD; annual report statements use HK$.",
-      "verifiedAt": "2026-12-24"
+      "verifiedAt": "2026-12-24",
+      "period": null,
+      "sourceType": "secondary-report",
+      "sourceTier": "secondary",
+      "evidenceStatus": "screened-claim",
+      "sourceSha256": "cb26dbfdf5df47e15af3c725539ff8aae508f610a1c0023c96ac4829ae17e440",
+      "locator": null,
+      "excerpt": null
     },
     {
       "symbol": "HKSE:01177",
@@ -182,7 +315,14 @@
       "document": "Annual Report 2025",
       "sourceUrl": "https://www.en.sbpgroup.com/userfiles/files/E26024364-Sino%20Bio-AR25.pdf",
       "basisNote": "Consolidated statements column headings are RMB’000.",
-      "verifiedAt": "2026-12-24"
+      "verifiedAt": "2026-12-24",
+      "period": "FY2025",
+      "sourceType": "issuer-source",
+      "sourceTier": "primary",
+      "evidenceStatus": "source-text-located",
+      "sourceSha256": "d228fae228adf242cdcc29ba945c8b11a80d5617025353f7b78921dfe2b724ad",
+      "locator": "PDF p.6",
+      "excerpt": "summary does not form part of the audited financial statements. 2025 2024 2023 2022 2021 RMB’000 RMB’000 RMB’000 RMB’000 RMB’000 (Restated) CONTINUING OPERATIONS REVENUE 31,834,488 28,866,159 26,199,409 26"
     },
     {
       "symbol": "HKSE:01209",
@@ -191,7 +331,14 @@
       "document": "FY2025 results announcement",
       "sourceUrl": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0330/2026033000015.pdf",
       "basisNote": "FY2025 annual results announcement presents RMB amounts.",
-      "verifiedAt": "2026-12-24"
+      "verifiedAt": "2026-12-24",
+      "period": "FY2025",
+      "sourceType": "hkex-filing",
+      "sourceTier": "primary",
+      "evidenceStatus": "source-text-located",
+      "sourceSha256": "64f5b90774acd5ca7093ad5b4372155b114b4b9040bf84c8f169c3fd7cdaae02",
+      "locator": "PDF p.2",
+      "excerpt": "OR LOSS AND OTHER COMPREHENSIVE INCOME for the year ended 31 December 2025 (Expressed in Renminbi) 2025 2024 (Restated*) Note RMB’000 RMB’000 Revenue 4 18,021,618 17,154,410 Cost of sales (11,616,048) (11,500,924) Gro"
     },
     {
       "symbol": "HKSE:01211",
@@ -200,7 +347,14 @@
       "document": "2025 annual audit report",
       "sourceUrl": "http://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?stockid=002594&id=12033358",
       "basisNote": "Audited 2025 financial statements are in RMB.",
-      "verifiedAt": "2026-12-24"
+      "verifiedAt": "2026-12-24",
+      "period": "FY2025",
+      "sourceType": "secondary-report",
+      "sourceTier": "secondary",
+      "evidenceStatus": "source-text-located",
+      "sourceSha256": "fe67fd1878ffd7f313358d741ba2b98d44fe6b0a26ee872225798d028765ddec",
+      "locator": "HTML page text",
+      "excerpt": "公开发行证券的公司信息披露编报规则第15号——财务报告的一般规定》披露有关财务信息。 2. 持续经营 本财务报表以持续经营为基础列报。截至2025年12月31日，本集团净流动负债为人民币96,983,799 千元，根据本公司管理层编制的现金流预测，并考虑本集团经营活动产生的现金流量净额、拥有的金融信贷额度以及资本性投入的速度，本集团董事认为，本集团将有足够的营运资金支付其自2025年12月31日起未来十二个月到期的负债和义"
     },
     {
       "symbol": "HKSE:01288",
@@ -209,7 +363,14 @@
       "document": "2025 annual financial statements",
       "sourceUrl": "https://www.abchina.com/cn/aboutabc/investor_relations/report/am/202603/P020260330775691624018.pdf",
       "basisNote": "Financial statements: amounts in RMB million unless otherwise stated.",
-      "verifiedAt": "2026-12-24"
+      "verifiedAt": "2026-12-24",
+      "period": "FY2025",
+      "sourceType": "issuer-source",
+      "sourceTier": "primary",
+      "evidenceStatus": "source-text-located",
+      "sourceSha256": "9353f9a05d9cdf19cabef785e4c633fbd29ab63e7933dcd3c472ca02bc691d83",
+      "locator": "PDF p.9",
+      "excerpt": "8 2.2 财务概要 （本年度报告所载财务数据和指标按照中国会计准则编制，以人民币标价） 资产总额 （人民币百万元） 39,872,989 43,238,135 48,784,674 0 14,000,000 28,000,000 42,000,000 56,000,000 2023年 2024年 2025年 发放贷款和垫款总额 （人民币百万元）"
     },
     {
       "symbol": "HKSE:01299",
@@ -218,7 +379,14 @@
       "document": "AIA Co - Financial Statements 2025",
       "sourceUrl": "https://www.aia.com/content/dam/group-wise/en/docs/investor-relations/2025/AIA%20Co%20-%20Financial%20Statements%202025%20(signed).pdf",
       "basisNote": "Statements and notes use US$ thousand.",
-      "verifiedAt": "2026-12-24"
+      "verifiedAt": "2026-12-24",
+      "period": "FY2025",
+      "sourceType": "issuer-source",
+      "sourceTier": "primary",
+      "evidenceStatus": "source-text-located",
+      "sourceSha256": "f5cb05c85fcf09eb43b58e5b8423ea4527bf739dc7061ce52bab2644c744ee5b",
+      "locator": "PDF p.12",
+      "excerpt": "Financial Statements for the year ended 31 December 2025 9 Income Statement US$’000 Notes Year ended 31 December 2025 Year ended 31 December 2024 Insurance revenue 5, 21 3,109,8"
     },
     {
       "symbol": "HKSE:01347",
@@ -227,7 +395,14 @@
       "document": "Hua Hong Semiconductor 2025 annual results",
       "sourceUrl": "https://stcn.com/article/detail/3703885.html",
       "basisNote": "FY2025 revenue and results are reported in US$ million.",
-      "verifiedAt": "2026-12-24"
+      "verifiedAt": "2026-12-24",
+      "period": "FY2025",
+      "sourceType": "secondary-report",
+      "sourceTier": "secondary",
+      "evidenceStatus": "source-text-located",
+      "sourceSha256": "fa351773e8e66ae0ffd44f72e6ea4d96b7270e5dd6e958d22df4c55a4b7f5fee",
+      "locator": "HTML page text",
+      "excerpt": "分享 3月26日，华虹半导体（A股代码：688347，港股代码：01347）发布了2025年度报告。近一年间，成熟制程芯片市场迎来稳健复苏。华虹半导体全年实现销售收入24.021亿美元，同比增长19.9%，并呈现逐季攀升态势；毛利率提升至11.8%，同比增长1.6个百分点。与此同时，公司产能建设与运营效率持续提质提速，产能利用率维持高位，8英寸和12英寸产线平均产能利用率均保持在100%以上，为营收稳步增长、结构持续优化"
     },
     {
       "symbol": "HKSE:01398",
@@ -236,25 +411,46 @@
       "document": "Financial indicators 2025",
       "sourceUrl": "https://icbc.com.cn/icbcltd/%e6%8a%95%e8%b5%84%e8%80%85%e5%85%b3%e7%b3%bb/%e6%8a%95%e8%b5%84%e4%bb%b7%e5%80%bc/%e6%88%91%e4%bb%ac%e7%9a%84%e6%88%90%e5%b0%b1/",
       "basisNote": "Assets and liabilities are listed in RMB million.",
-      "verifiedAt": "2026-12-24"
+      "verifiedAt": "2026-12-24",
+      "period": "FY2025",
+      "sourceType": "issuer-source",
+      "sourceTier": "primary",
+      "evidenceStatus": "screened-claim",
+      "sourceSha256": null,
+      "locator": null,
+      "excerpt": null
     },
     {
       "symbol": "HKSE:01801",
       "name": "信达生物",
       "reportingCurrency": "CNY",
       "document": "2025 annual balance sheet overview",
-      "sourceUrl": "https://202.62.215.10/www/tc/stocks/realtime/quote_ci_bs.php?code=1801",
+      "sourceUrl": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0410/2026041000366.pdf",
       "basisNote": "Annual balance-sheet amounts are reported in RMB thousand.",
-      "verifiedAt": "2026-12-24"
+      "verifiedAt": "2026-12-24",
+      "period": "FY2025",
+      "sourceType": "hkex-filing",
+      "sourceTier": "primary",
+      "evidenceStatus": "source-text-located",
+      "sourceSha256": "efc4657fbe9a0b29fc941deddc0e8fc97f057fb9d1d1d63f9e1b1e881b10017d",
+      "locator": "PDF p.4",
+      "excerpt": "3 FINANCIAL PERFORMANCE HIGHLIGHTS For the Year Ended December 31, 2024 2025 Change (%) (RMB in thousands, except for percentages) Revenues 144,459,946 112,312,511 (22.3)% Gross profit 29,656,138 20,985,058 (2"
     },
     {
       "symbol": "HKSE:01810",
       "name": "小米集团－W",
       "reportingCurrency": "CNY",
-      "document": "2025 annual results",
-      "sourceUrl": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0324/2026032400609_c.pdf",
+      "document": "2025 Annual Report",
+      "sourceUrl": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0428/2026042800526.pdf",
       "basisNote": "2025 annual results columns: 人民幣千元.",
-      "verifiedAt": "2026-12-24"
+      "verifiedAt": "2026-12-24",
+      "period": "FY2025",
+      "sourceType": "hkex-filing",
+      "sourceTier": "primary",
+      "evidenceStatus": "source-text-located",
+      "sourceSha256": "b787f0290513e48a95078ed2a68dc1e240da68d204e5dd9aedc59b66a7c75ec2",
+      "locator": "PDF p.8",
+      "excerpt": "dated statements of comprehensive income Year ended December 31, 2025 2024 2023 2022 2021 RMB’000 RMB’000 RMB’000 RMB’000 RMB’000 Revenue 457,286,687 365,906,350 270,970,141 280,044,016 328,309,145 Gross profit 10"
     },
     {
       "symbol": "HKSE:01928",
@@ -263,7 +459,14 @@
       "document": "Annual Report 2025",
       "sourceUrl": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0331/2026033101127.pdf",
       "basisNote": "Annual Report notes translation between US$ and HK$; consolidated statements are in US$.",
-      "verifiedAt": "2026-12-24"
+      "verifiedAt": "2026-12-24",
+      "period": "FY2025",
+      "sourceType": "hkex-filing",
+      "sourceTier": "primary",
+      "evidenceStatus": "source-text-located",
+      "sourceSha256": "cbf653f82cf3be73ce3d4db1bb1902f099cb3cc22a4986010fc1eaf7b7b33920",
+      "locator": "PDF p.3",
+      "excerpt": "NCIAL RESULTS SUMMARY Year ended December 31, 2025 2024 Percent change Total net revenues US$7.44 billion US$7.08 billion 5.1% (HK$57.91 billion) (HK$54.99 billion) Profit for the Group US$896 million US$1.05 bill"
     },
     {
       "symbol": "HKSE:02015",
@@ -272,7 +475,14 @@
       "document": "Li Auto 2025 annual results",
       "sourceUrl": "https://ir.lixiang.com/zh-hans/news-releases/news-release-details/li-auto-inc-announces-unaudited-fourth-quarter-and-full-year-4",
       "basisNote": "Condensed consolidated statements show RMB columns.",
-      "verifiedAt": "2026-12-24"
+      "verifiedAt": "2026-12-24",
+      "period": "FY2025",
+      "sourceType": "issuer-source",
+      "sourceTier": "primary",
+      "evidenceStatus": "screened-claim",
+      "sourceSha256": "f8b37600f2d29bd31b29ba8a01235a648138521b33d57d2445b2e93784c661fb",
+      "locator": null,
+      "excerpt": null
     },
     {
       "symbol": "HKSE:02020",
@@ -281,7 +491,14 @@
       "document": "2025 annual results",
       "sourceUrl": "https://ir.anta.com/tc/news_detail.php?id=160710",
       "basisNote": "FY2025 audited results reported in RMB.",
-      "verifiedAt": "2026-12-24"
+      "verifiedAt": "2026-12-24",
+      "period": "FY2025",
+      "sourceType": "issuer-source",
+      "sourceTier": "primary",
+      "evidenceStatus": "source-text-located",
+      "sourceSha256": "3ebe531ca96c6ba93f8a77ea9dd0ab5d95692c84250ba2dbef4c21a4b177312a",
+      "locator": "HTML page text",
+      "excerpt": "02億元 穩居中國行業首位 市場份額再創新高 （中國香港，2026年3月25日） – 安踏體育用品有限公司 （「安踏體育」或「本公司」；股份代號：2020（港幣櫃台）及82020（人民幣櫃台）；及其附屬公司統稱「集團」或「本集團」）公佈本集團截至二零二五年十二月三十一日止年度（「本財政年度」）之經審核全年業績。 財務及營運表現亮點 （以下貨幣單位如無標注，均為人民幣） 市場領導地位進一步強化，收入和市場份額再創新高，整體業"
     },
     {
       "symbol": "HKSE:02269",
@@ -290,7 +507,14 @@
       "document": "2025 annual results",
       "sourceUrl": "https://www.wuxibiologics.com/press-release/wuxi-biologics-reports-record-2025-annual-results/",
       "basisNote": "Financial ratios and results are in RMB million.",
-      "verifiedAt": "2026-12-24"
+      "verifiedAt": "2026-12-24",
+      "period": "FY2025",
+      "sourceType": "issuer-source",
+      "sourceTier": "primary",
+      "evidenceStatus": "source-text-located",
+      "sourceSha256": "bf63bd86c97930c3085186ed4adda27301185e20a9e08bcbfa4df61adf7c6d4b",
+      "locator": "HTML page text",
+      "excerpt": "26 Share WuXi Biologics Reports Record 2025 Annual Results Revenue increased 16.7% YoY to RMB 21.8 billion, and revenue from continuous operations grew over 20% YoY IFRS gross profit margin expanded to 46.0% (+500"
     },
     {
       "symbol": "HKSE:02318",
@@ -299,7 +523,14 @@
       "document": "2025 annual report",
       "sourceUrl": "https://cnfin.com/announ/detail/index.html?dannoun=lcdetail&id=827890053131",
       "basisNote": "2025 annual report is presented in RMB.",
-      "verifiedAt": "2026-12-24"
+      "verifiedAt": "2026-12-24",
+      "period": "FY2025",
+      "sourceType": "secondary-report",
+      "sourceTier": "secondary",
+      "evidenceStatus": "screened-claim",
+      "sourceSha256": "f7b7a9ad797753788e869bb3a17949a6e8c4d6c5faec46707d0255c10c7d45f7",
+      "locator": null,
+      "excerpt": null
     },
     {
       "symbol": "HKSE:02331",
@@ -308,16 +539,30 @@
       "document": "2025 annual results presentation",
       "sourceUrl": "https://ir.lining.com/tc/ir/presentations/pre260319.pdf",
       "basisNote": "Financial summary: RMB million.",
-      "verifiedAt": "2026-12-24"
+      "verifiedAt": "2026-12-24",
+      "period": "FY2025",
+      "sourceType": "secondary-report",
+      "sourceTier": "secondary",
+      "evidenceStatus": "screened-claim",
+      "sourceSha256": "a2c87a387e817603f50ef2cb0fe6a49a0c1a6edb041d72c3632d84723978951c",
+      "locator": null,
+      "excerpt": null
     },
     {
       "symbol": "HKSE:02382",
       "name": "舜宇光学科技",
       "reportingCurrency": "CNY",
       "document": "2025 financial highlights",
-      "sourceUrl": "https://www.sunnyoptical.com/14586.html",
+      "sourceUrl": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0330/2026033003334.pdf",
       "basisNote": "Revenue and profit are in RMB million.",
-      "verifiedAt": "2026-12-24"
+      "verifiedAt": "2026-12-24",
+      "period": "FY2025",
+      "sourceType": "hkex-filing",
+      "sourceTier": "primary",
+      "evidenceStatus": "source-text-located",
+      "sourceSha256": "a14b92e8e25b028c2e05296c37fafea59d25d1e2bde940b197c68682d022b924",
+      "locator": "PDF p.1",
+      "excerpt": "ULT HIGHLIGHTS For the year ended 31 December 2025, the Group’s revenue was approximately Renminbi (“RMB”) 43,229.1 million, representing an increase of approximately 12.9% as compared to that of last year. For the y"
     },
     {
       "symbol": "HKSE:02601",
@@ -326,7 +571,14 @@
       "document": "2025 annual report summary",
       "sourceUrl": "https://paper.cnstock.com/html/2026-03/27/content_2192460.htm",
       "basisNote": "Annual report summary: unit million yuan, currency RMB.",
-      "verifiedAt": "2026-12-24"
+      "verifiedAt": "2026-12-24",
+      "period": "FY2025",
+      "sourceType": "secondary-report",
+      "sourceTier": "secondary",
+      "evidenceStatus": "source-text-located",
+      "sourceSha256": "2928d892c7d7e4a057ce50eeeb8f4e2b5c60d6170266edf558963f0a661fbe4e",
+      "locator": "HTML page text",
+      "excerpt": "咨询服务；通过国联安基金开展公募基金管理业务；通过太保科技提供市场化科技赋能支持和服务。 3、公司主要会计数据和财务指标 3.1近3年的主要会计数据和财务指标 单位：百万元 币种：人民币 ■ 注：以归属于本公司股东的数据填列。 3.2报告期分季度的主要会计数据 单位：百万元 币种：人民币 ■ 季度数据与已披露定期报告数据差异说明 □适用 √不适用 4、股东情况 4.1报告期末及年报披露前一个月末的普通股股东总数、表决权恢复"
     },
     {
       "symbol": "HKSE:02628",
@@ -335,16 +587,30 @@
       "document": "2025 annual report summary",
       "sourceUrl": "https://paper.cnstock.com/html/2026-03/26/content_2192246.htm",
       "basisNote": "除特别注明外，货币币种为人民币。",
-      "verifiedAt": "2026-12-24"
+      "verifiedAt": "2026-12-24",
+      "period": "FY2025",
+      "sourceType": "secondary-report",
+      "sourceTier": "secondary",
+      "evidenceStatus": "source-text-located",
+      "sourceSha256": "9fbf75d8a9ab68b12aa1b4bc7e14ff783b527d749cf0691c28a3bf1728a12176",
+      "locator": "HTML page text",
+      "excerpt": "公司亦控股中国人寿养老保险股份有限公司。本公司是中国领先的寿险、年金险、健康险、意外险供应商。 2.3 公司主要财务数据和财务指标 2.3.1 近三年主要财务数据和财务指标 单位：人民币百万元 ■ 注： 1.对于2023年保险合同相关信息，本公司根据《企业会计准则第25号－保险合同》（财会〔2020〕20号）（以下简称“新保险合同准则”）重述列报；对于2023年金融工具相关信息，本公司根据《企业会计准则第22号－金融工具确"
     },
     {
       "symbol": "HKSE:03328",
       "name": "交通银行",
       "reportingCurrency": "CNY",
       "document": "FY2025 results announcement",
-      "sourceUrl": "https://m.bankcomm.com/BankCommSite/file/fileDownload.html?fileId=00ee1df9b22d4439b4971ec130ced60f",
+      "sourceUrl": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0327/2026032700674.pdf",
       "basisNote": "FY2025 annual results announcement is in RMB.",
-      "verifiedAt": "2026-12-24"
+      "verifiedAt": "2026-12-24",
+      "period": "FY2025",
+      "sourceType": "hkex-filing",
+      "sourceTier": "primary",
+      "evidenceStatus": "source-text-located",
+      "sourceSha256": "141028a6769f647ee098a775bbfa41fe9b3b7c9d192d44df51c2ea53110c883b",
+      "locator": "PDF p.3",
+      "excerpt": "3 Items 2025 2024 2023 2022 2021 (in millions of RMB) Key financial ratios Return on average assets 0.63 0.65 0.69 0.75 0.80 Return on weighted-average shareholders’ equi"
     },
     {
       "symbol": "HKSE:03988",
@@ -353,16 +619,30 @@
       "document": "2025 annual results",
       "sourceUrl": "https://www.bankofchina.com/big5/aboutboc/bi1/202603/t20260330_25657386.html",
       "basisNote": "2025 annual results announcement reports RMB.",
-      "verifiedAt": "2026-12-24"
+      "verifiedAt": "2026-12-24",
+      "period": "FY2025",
+      "sourceType": "issuer-source",
+      "sourceTier": "primary",
+      "evidenceStatus": "screened-claim",
+      "sourceSha256": "5a7ac9c15ed2fd405239b89914afd26318a738ca84ced55a7a5a7337df550ab2",
+      "locator": null,
+      "excerpt": null
     },
     {
       "symbol": "HKSE:06618",
       "name": "京东健康",
       "reportingCurrency": "CNY",
-      "document": "2025 annual report",
-      "sourceUrl": "https://data.eastmoney.com/notices/detail/86618/AN202604241821545512.html",
+      "document": "FY2025 annual results announcement",
+      "sourceUrl": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0305/2026030500466.pdf",
       "basisNote": "2025 annual report consolidated statements are in RMB.",
-      "verifiedAt": "2026-12-24"
+      "verifiedAt": "2026-12-24",
+      "period": "FY2025",
+      "sourceType": "hkex-filing",
+      "sourceTier": "primary",
+      "evidenceStatus": "source-text-located",
+      "sourceSha256": "ba9bf1c5143f9f1277206d92366848e78cc498f24db7d3737689d515a106ca2b",
+      "locator": "PDF p.9",
+      "excerpt": "9 FINANCIAL REVIEW Revenue Our revenue increased by 26.3% from RMB58.2 billion in 2024 to RMB73.4 billion in 2025. The increase in our total revenue was primarily due to a 24.8% increas"
     },
     {
       "symbol": "HKSE:06862",
@@ -371,7 +651,14 @@
       "document": "FY2025 annual results",
       "sourceUrl": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0324/2026032400913_c.pdf",
       "basisNote": "FY2025 results: 人民幣千元.",
-      "verifiedAt": "2026-12-24"
+      "verifiedAt": "2026-12-24",
+      "period": "FY2025",
+      "sourceType": "hkex-filing",
+      "sourceTier": "primary",
+      "evidenceStatus": "screened-claim",
+      "sourceSha256": "31ca7556d5a2d14de2b793263a34e436931a7be4e211ef907f6db6f45dbcf5f2",
+      "locator": null,
+      "excerpt": null
     },
     {
       "symbol": "HKSE:09618",
@@ -380,7 +667,14 @@
       "document": "JD.com 2025 annual results",
       "sourceUrl": "https://ir.jd.com/zh-hans/news-releases/news-release-details/jdcom-announces-fourth-quarter-and-full-year-2025-results-and",
       "basisNote": "Condensed consolidated statements present RMB.",
-      "verifiedAt": "2026-12-24"
+      "verifiedAt": "2026-12-24",
+      "period": "FY2025",
+      "sourceType": "issuer-source",
+      "sourceTier": "primary",
+      "evidenceStatus": "screened-claim",
+      "sourceSha256": "ed59a18fe2f83c38de073cc2e0eb18c1f2ad720c607c63229cd877e74fc93e9e",
+      "locator": null,
+      "excerpt": null
     },
     {
       "symbol": "HKSE:09988",
@@ -389,16 +683,30 @@
       "document": "Fiscal Year 2025 Annual Report",
       "sourceUrl": "https://data.alibabagroup.com/ecms-files/1514443390/dbeaef58-eac8-4c00-9fdf-e361a5841078/Alibaba%20Group%20Holding%20Limited%20Fiscal%20Year%202025%20Annual%20Report.pdf",
       "basisNote": "Consolidated income statements are in RMB millions.",
-      "verifiedAt": "2026-12-24"
+      "verifiedAt": "2026-12-24",
+      "period": "FY2025",
+      "sourceType": "secondary-report",
+      "sourceTier": "secondary",
+      "evidenceStatus": "source-text-located",
+      "sourceSha256": "c7806bf5da28032e1b15dbe9a334011d65f5d69efe3bf11a9d212f64f07ca9b2",
+      "locator": "PDF p.101",
+      "excerpt": "ries and regions, most of our revenue-generating transactions, and a majority of our expense-related transactions, are denominated in Renminbi, which is the functional currency of our major operating subsidiaries and the reporting currency of our financial statements. When considered appropriate, we enter into"
     },
     {
       "symbol": "HKSE:09999",
       "name": "网易",
       "reportingCurrency": "CNY",
-      "document": "2025 unaudited results",
-      "sourceUrl": "https://ir.netease.com/static-files/22858eea-116b-47f2-8975-4286b0f9d3c2",
+      "document": "Annual Report 2025",
+      "sourceUrl": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0415/2026041501230.pdf",
       "basisNote": "Consolidated balance sheet uses RMB thousand.",
-      "verifiedAt": "2026-12-24"
+      "verifiedAt": "2026-12-24",
+      "period": "FY2025",
+      "sourceType": "hkex-filing",
+      "sourceTier": "primary",
+      "evidenceStatus": "source-text-located",
+      "sourceSha256": "45fd2a807ec296857ba914ab2b2af4cf02b6051cdcf9296b7e0d7fa62a82aabf",
+      "locator": "PDF p.4",
+      "excerpt": "ighlights NetEase, Inc. Annual Report 2025 3 For the year ended December 31, 2024 2025 RMB RMB (in thousands) Statement of Consolidated Operations and Comprehensive Income Data: Net revenues 105,295,236 112"
     },
     {
       "symbol": "HKSE:03690",
@@ -407,7 +715,14 @@
       "document": "2025 annual report",
       "sourceUrl": "https://cnfin.com/announ/detail/index.html?announ=hk&code=03690&dannoun=hkdetail&id=830328524666",
       "basisNote": "FY2025 annual report consolidated statements are presented in RMB.",
-      "verifiedAt": "2026-12-24"
+      "verifiedAt": "2026-12-24",
+      "period": "FY2025",
+      "sourceType": "secondary-report",
+      "sourceTier": "secondary",
+      "evidenceStatus": "screened-claim",
+      "sourceSha256": "f7b7a9ad797753788e869bb3a17949a6e8c4d6c5faec46707d0255c10c7d45f7",
+      "locator": null,
+      "excerpt": null
     }
   ]
 }

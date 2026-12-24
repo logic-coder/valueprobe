@@ -98,3 +98,14 @@
 ## Quality pass findings
 - Professional reference: Morningstar uncertainty/scenario, CFA sensitivity, Damodaran uncertainty-based margin. Product already models comparability; highest-value fixes were contradictions: dates, LOAR common-unit vs common-share EPS, display currency, English leaks, mobile missing sort. Evidence in docs/evidence/v4-quality-2026-12-22.
 - LOAR is not a unit error: 2023 net loss per common unit $22,620.18 with 204 common units, not comparable with 2024/25 common-share EPS $0.24/$0.75. Remove only 2023 from EPS/history; base 0.24→0.495, value 3.03→6.26, remains non-comparable.
+
+## 2026-12-24 independent-review repair findings
+- `v3-current` changed in 45 entries: 33 values due to candidate snapshot `reporting_currency` writes; historical comparator must be restored by isolating these new fields from v3 rather than rewriting baseline.
+- HK snapshot amounts are provider-normalized CNY then converted by snapshot to HKD (fundamentals_currency=CNY, fx_to_quote=1.1688). Candidate set valuation=reporting but left amounts HKD; currency consistency requires valuation in the actual standardized amount currency.
+- Candidate `_standardizedAnnual` is non-enumerable and lost by structuredClone; `publishedValue` still accepts legacy pair. Repair: remove hidden fields, require explicit bundle, migrate all call sites.
+
+### Final independent-review repair findings
+- `_standardizedAnnual`/`_unitContext` hidden fields and legacy pair shape were the root of W4 recurrence; strict bundle + source removal closes it.
+- Reporting currency is not valuation currency unless the amounts are converted; final v4 uses `valuationCurrency` = unitBasis.perShareCurrency; report differs from valuation on 40 valued entries.
+- Candidate evidence fields (reporting_currency) collided with v3 historical input; using separate statement_currency keeps v3 byte-identical to d499203.
+- Evidence quality remains partial for disclosure only: 32/45 HK entries have excerpt+locator, 13 are screened-claim; 875 non-HK are metadata-only. Do not call all 45 audit-grade.

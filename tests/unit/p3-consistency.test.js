@@ -1,11 +1,14 @@
 import { describe, expect, it } from 'vitest'
-import { evaluateV4 } from '../../src/lib/valuationV4.js'
+import { evaluateV4 as evaluateV4Raw } from '../../src/lib/valuationV4.js'
+import { syntheticPrepared } from './helpers/prepared.js'
 import { presentValue, fundingConsistentOwnerEarnings } from '../../src/lib/dcf.js'
 import { dynamicOwnerValue, impliedGrowthDynamic } from '../../scripts/research/candidates/dynamicOwner.mjs'
 import { earningsPathValue, cashPathValue, gapPct } from '../../scripts/research/candidates/earningsCashPaths.mjs'
 import { assessIncrementalReturn, EVIDENCE_TIER } from '../../scripts/research/candidates/incrementalReturn.mjs'
 
 // P3: Calculation consistency per section 16.2 of the design document.
+
+const evaluateV4 = (stock, annual, options, units = {}) => evaluateV4Raw(syntheticPrepared(stock, annual, units), options)
 
 const v3 = {
   status: 'ok', value: 30, price: 20,

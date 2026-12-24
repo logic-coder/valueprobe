@@ -1,0 +1,70 @@
+{
+  "kind": "v4-product-consistency-after",
+  "date": "2026-12-24",
+  "artifact": {
+    "sha256": "904e91a5ce7e9ecb00e1c5beb91b240f1b14ede72669099f70582f45e3306144",
+    "policyHash": "201cefad143bc74618bb4d738cb3556eb758215ba431c84290c302d7bfb23f4e",
+    "generatedAt": "2026-12-24"
+  },
+  "before": {
+    "universe": 1119,
+    "valued": 919,
+    "refused": 200,
+    "comparable": 190,
+    "scenario": 676,
+    "nonComparable": 53,
+    "pointEstimateAllowed": 190,
+    "officialMargin": 187
+  },
+  "counts": {
+    "universe": 1119,
+    "valued": 918,
+    "refused": 201,
+    "comparable": 190,
+    "scenario": 674,
+    "nonComparable": 54,
+    "pointEstimateAllowed": 190,
+    "officialMargin": 187
+  },
+  "context": {
+    "contextMissing": 0,
+    "centerMismatch": 0,
+    "bandMismatch": 0,
+    "terminalShareMismatch": 0,
+    "marginMismatch": 0,
+    "directionFlips": 0,
+    "floorCrossings": 0
+  },
+  "refused": {
+    "count": 201,
+    "numericValuationLeaks": []
+  },
+  "currency": {
+    "basisMissing": 0,
+    "reportingVsUnitBasis": 0,
+    "valuationVsPerShare": 0,
+    "rateMismatch": 0,
+    "conversionRecords": 918,
+    "actualConverted": 43,
+    "reportingDiffersFromValuation": 40
+  },
+  "standardization": {
+    "bundleAfter": {
+      "value": 305.68,
+      "comparability": "scenario",
+      "margin": null
+    },
+    "legacyBundleRejected": true,
+    "jsonAfter": {
+      "value": 305.68,
+      "comparability": "scenario",
+      "margin": null
+    }
+  },
+  "reverse": {
+    "status": "funding-required",
+    "growth": null,
+    "candidateGrowth": "1.00",
+    "externalEquityPv": 2.45
+  }
+}

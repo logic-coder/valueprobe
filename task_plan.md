@@ -68,3 +68,17 @@
 ### 2026-12-22 quality pass
 - Goal `goal-0145d1f2-beb2-423b-823c-188d43369983`: professional-quality review with real references, rendered after screenshots, e2e. Fixed stale signal date, LOAR pre-IPO EPS comparability (value 3.03→6.26, non-comparable), display-currency chart labels/values, mobile signals sort, English examples/punctuation/labels, mobile currency width, removed dead ECharts path + dependency.
 - Verified: npm run verify pass (114 unit files/1089 tests; real 17; signals check; data gate; smoke); verify:data --check-lineage pass; Playwright 130 passed/3 skipped; npm audit --omit=dev 0.
+
+## 2026-12-24 — independent-review repair (W4/W1/W3/v3 gate)
+
+Goal: fix all five findings from the read-only candidate review, without push or deployment.
+- Reviewed candidate: `08de3d5`; baseline: `d499203`. Worktree was clean at start.
+- Blocking findings: W4 hidden state bypass; W3 valuation currency not the currency of discounted amounts; v3 comparator changed in 33 values; W1 still two computations; missing reverse e2e.
+- Exit condition: bundle-only public valuation entry, one V4 pricing path, cash-flow-currency basis with real conversion chain, v3-current bytes restored, full verify/e2e and rebuilt artifacts.
+- Guardrails: no threshold tuning; no push/deploy; keep signals paused, rows 0, retained 39; keep public claim research-preview.
+
+### 2026-12-24 independent-review repair — complete
+- Final candidate: policyHash 201cefad…; v4 SHA 904e91a5…; v3 SHA bea6d5d8… (exact baseline); publish batch a46bd142….
+- Closed W4 strict bundle boundary, W1 single V4 pricing path, W3 valuation currency = standardized per-share currency with CNY→HKD chain, G2 v3 freeze, W5 reverse funding UI e2e.
+- Evidence: docs/V4_INDEPENDENT_REVIEW_REPAIR_RESULT_2026-12-24.md and docs/evidence/v4-independent-review-repair-2026-12-24/.
+- Validation: npm run verify exit 0 (123 unit files / 1140 tests; test:real 17); npm run test:e2e 133 passed / 3 skipped (136 total). No push/deploy.

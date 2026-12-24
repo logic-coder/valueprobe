@@ -3,7 +3,7 @@ import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { POLICY_V1, POLICY_V4_HASH, POLICY_VERSION, publishedValue } from '../../src/lib/policy'
 import { REASON, WARNING } from '../../src/lib/reasons'
-import { toStock } from '../../src/lib/stockRecord'
+import { standardizeStock } from '../../src/lib/stockRecord'
 
 // Real-company regression for public policy v3: the committed snapshots the
 // published site reads go through the same cleaning and valuation path as the
@@ -19,8 +19,7 @@ const artifact = readJson('public/data/intrinsic/' + POLICY_VERSION + '.json')
 // HKD -> USD proxy, so a recompute cannot silently use a different rate.
 const rates = artifact.rates
 const snapshotOf = (symbol) => readJson('public/data/' + symbol.replace(':', '-') + '.json')
-const stockOf = (symbol) => toStock(snapshotOf(symbol))
-const valueOf = (symbol) => publishedValue(stockOf(symbol), snapshotOf(symbol).financials?.annual, { rates, generatedAt: artifact.generatedAt })
+const valueOf = (symbol) => publishedValue(standardizeStock(snapshotOf(symbol)), { rates, generatedAt: artifact.generatedAt })
 const published = (symbol) => artifact.entries[symbol]
 
 describe('public policy v3 regression runs on the committed artifact', () => {
@@ -54,8 +53,10 @@ describe('US listings keep a published value', () => {
       expect(value.inputs.currency).toBe('USD')
       if (symbol === 'NYSE:TSM') {
         expect(value.inputs.reportingCurrency).toBe('TWD')
-        expect(value.inputs.rate.source).toBe('fallback')
-        expect(value.warnings).toContain(WARNING.RATE_FALLBACK)
+        expect(value.inputs.valuationCurrency).toBe('USD')
+        expect(value.inputs.rate).toMatchObject({ currency: 'USD', source: 'snapshot', proxy: null })
+        expect(value.warnings).not.toContain(WARNING.RATE_FALLBACK)
+        expect(value.inputs.discountRate).toBe(10.98)
       } else {
         expect(value.inputs.discountRate).toBe(10.98)
       }

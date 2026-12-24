@@ -206,6 +206,24 @@ test('shows the reverse DCF expectation', async ({ page }) => {
   await expect(page.locator('.a-popover__card', { hasText: '不是用来计算内在价值的采用增速' })).toBeVisible()
 })
 
+test('reports a funding-constrained reverse DCF as unsolved instead of a growth rate', async ({ page }) => {
+  await page.goto('/#/stock/HKSE:01113/dcf')
+  await expect(page.getByTestId('value-title')).toContainText('ValueProbe 公允价')
+  await openAdvanced(page)
+  await page.getByRole('button', { name: '每股折现' }).click()
+  await page.getByRole('button', { name: /^参考报价/ }).click()
+  await page.getByRole('spinbutton', { name: /参考报价/ }).fill('4.91')
+  await page.keyboard.press('Enter')
+  // HKSE:01113 is scenario, so a small explicit trial edit exposes the trial-only reverse metric.
+  await page.getByTestId('field-discount').fill('10.99')
+  await page.getByTestId('field-discount').press('Tab')
+  await expect(page.getByTestId('assumption-state')).toHaveText('自定义')
+  const reverse = page.getByTestId('reverse-growth')
+  await expect(reverse).toHaveAttribute('data-state', 'reverse_funding_required')
+  await expect(reverse).toContainText('需要外部股权融资')
+  await expect(reverse).not.toContainText('%')
+})
+
 test('reset restores the defaults from the menu', async ({ page }) => {
   await page.locator('.input-section').first().fill('13')
   await expect(page.locator('.input-section').first()).toHaveValue('13')

@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { POLICY_VERSION, publishedValue } from '../../src/lib/policy'
-import { toStock } from '../../src/lib/stockRecord'
+import { standardizeStock } from '../../src/lib/stockRecord'
 import { dynamicOwnerValue, growthFadePath, returnFadePath } from '../../scripts/research/candidates/dynamicOwner.mjs'
 import { assessIncrementalReturn, EVIDENCE_TIER } from '../../scripts/research/candidates/incrementalReturn.mjs'
 import { earningsPathValue, cashPathValue, gapPct } from '../../scripts/research/candidates/earningsCashPaths.mjs'
@@ -25,8 +25,7 @@ const readJson = (path) => JSON.parse(readFileSync(resolve(root, path), 'utf8'))
 const artifact = readJson('public/data/intrinsic/' + POLICY_VERSION + '.json')
 const rates = artifact.rates
 const snapshotOf = (symbol) => readJson('public/data/' + symbol.replace(':', '-') + '.json')
-const stockOf = (symbol) => toStock(snapshotOf(symbol))
-const valueOf = (symbol) => publishedValue(stockOf(symbol), snapshotOf(symbol).financials?.annual, { rates, generatedAt: artifact.generatedAt })
+const valueOf = (symbol) => publishedValue(standardizeStock(snapshotOf(symbol)), { rates, generatedAt: artifact.generatedAt })
 const published = (symbol) => artifact.entries[symbol]
 
 // ---------------------------------------------------------------------------
@@ -141,10 +140,9 @@ describe('§16.3 real-company regression — declining industrials', () => {
 describe('§16.2 calculation consistency — real companies', () => {
   // Changing the quote does not change the intrinsic value.
   it('AAPL: changing the quote does not change the intrinsic value', () => {
-    const stock = stockOf('NASDAQ:AAPL')
-    const annual = snapshotOf('NASDAQ:AAPL').financials?.annual
-    const v1 = publishedValue(stock, annual, { rates, generatedAt: artifact.generatedAt, v3: { status: 'ok', value: 100, price: 50, inputs: { base: 10, tangibleBook: 50, discountRate: 10, growth: 9, terminalGrowthRate: 4, years: 10 } } })
-    const v2 = publishedValue(stock, annual, { rates, generatedAt: artifact.generatedAt, v3: { status: 'ok', value: 100, price: 500, inputs: { base: 10, tangibleBook: 50, discountRate: 10, growth: 9, terminalGrowthRate: 4, years: 10 } } })
+    const prepared = standardizeStock(snapshotOf('NASDAQ:AAPL'))
+    const v1 = publishedValue(prepared, { rates, generatedAt: artifact.generatedAt })
+    const v2 = publishedValue({ ...prepared, stock: { ...prepared.stock, price: '500' } }, { rates, generatedAt: artifact.generatedAt })
     expect(v1.value).toBe(v2.value)
   })
 
@@ -391,13 +389,15 @@ describe('F09 cross-listing — BYD A/H consistency', () => {
     expect(['aligned', 'input-mismatch', 'not-valued']).toContain(bydRow.status)
   })
 
-  // Same reporting currency produces same discount rate.
-  it('same reporting currency produces same discount rate for A/H pair', () => {
+  it('A/H share amounts have their own actual currency and the CNY→HKD path is explicit', () => {
     const valueA = valueOf('SZSE:002594')
     const valueH = valueOf('HKSE:01211')
-    // If both report in CNY, discount rates should match.
-    if (valueA.inputs.reportingCurrency === valueH.inputs.reportingCurrency) {
-      expect(valueA.inputs.discountRate).toBe(valueH.inputs.discountRate)
-    }
+    expect(valueA.inputs.reportingCurrency).toBe('CNY')
+    expect(valueH.inputs.reportingCurrency).toBe('CNY')
+    expect(valueA.inputs.valuationCurrency).toBe('CNY')
+    expect(valueH.inputs.valuationCurrency).toBe('HKD')
+    expect(valueH.inputs.currencyBasis.perShare).toMatchObject({ code: 'HKD', originalCode: 'CNY', fxToQuote: 1.1688 })
+    expect(valueH.inputs.currencyBasis.reporting.code).toBe('CNY')
+    expect(valueH.inputs.rate).toMatchObject({ currency: 'HKD', source: 'usd_proxy', proxy: 'USD' })
   })
 })

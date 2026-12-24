@@ -24,7 +24,7 @@ for(const q of quotes.securities){
  let stock,annual,options,forecast
  try{forecast=v3Forecast(pack,`${filingExchange}:${q.ticker}`,q.ticker,decisionAt,market,new Map(),{cik,exchange:filingExchange,security:{securityClass:'common-stock',securityPath:'ordinary-common',adrRatio:1}},null,(_cik,s,a,o)=>{stock=s;annual=a;options=o})}catch(e){rows.push({...base,status:'error',error:e.message});continue}
  if(!stock||!annual){rows.push({...base,status:'input-missing'});continue}
- const p=publishedValue(stock,annual,options); const ok=p.status==='ok'
+ const p=publishedValue(options.prepared, options); const ok=p.status==='ok'
  if(ok&&!probe) probe={keys:Object.keys(p.inputs||{}),band:p.band,mos:p.marginOfSafety, comparability:p.inputs?.comparability, sample:Object.fromEntries(Object.entries(p.inputs||{}).filter(([,v])=>v===null||['string','number','boolean'].includes(typeof v)).slice(0,80))}
  const inp={}; for(const [k,v] of Object.entries(p.inputs||{})) if(v===null||['string','number','boolean'].includes(typeof v)) inp[k]=v
  rows.push({...base,status:ok?'ok':'refused',v3:{status:forecast.status,value:forecast.value},v4:{status:p.status,value:p.value,comparability:ok?p.inputs?.comparability??null:null,pointEstimateAllowed:ok&&p.inputs?.pointEstimateAllowed===true,warnings:p.warnings,reasons:p.reasons},band:p.band?{low:p.band.low,mid:p.band.mid,high:p.band.high}:null,marginOfSafety:p.marginOfSafety??null,terminalShare:p.terminalShare??null,inputs:inp})

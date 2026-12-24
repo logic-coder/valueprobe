@@ -48,7 +48,7 @@ const rows = expanded.data.issuers.map((row) => {
         warnings: [], reasons: forecast.reasons, signal: false },
     }
   }
-  const published = publishedValue(stock, annual, options)
+  const published = publishedValue(options.prepared, options)
   const candidateOk = published.status === 'ok'
   const pointEstimateAllowed = candidateOk && published.inputs?.pointEstimateAllowed === true
   const comparability = candidateOk ? published.inputs?.comparability ?? null : null

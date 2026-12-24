@@ -27,6 +27,9 @@ export const BASELINE_SIGNAL_ARCHIVE = 'scripts/research/baseline-2026-12-20/fil
 export const CURRENT_V3_OUT = 'public/data/intrinsic/v3-current.json'
 export const CURRENT_V3_ROLE = 'current-snapshot-v3-comparator'
 export const CURRENT_V3_POLICY_HASH = '5c2a3859dd7605cbdce1076d1ed58e1f362f61bfed41c859fcfca83458c9a91b'
+// Byte digest of the historical d499203 comparator. It must not be regenerated
+// from the repaired currency evidence unless the owner supersedes the freeze.
+export const CURRENT_V3_SHA256 = 'bea6d5d8f9215714184afae082922527767a989895fcb36610d0a6b1375169f7'
 export const SIGNAL_MANIFEST_EXTRAS = ['intrinsic/v3-current.json', 'signals.json']
 
 const sha256 = (bytes) => createHash('sha256').update(bytes).digest('hex')

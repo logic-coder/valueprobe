@@ -1,0 +1,703 @@
+{
+  "schema": 1,
+  "kind": "v4-independent-review-repair-delta",
+  "date": "2026-12-24",
+  "reviewedCandidate": {
+    "commit": "08de3d51f4de34576b8f26ebafd71cc85c8871de",
+    "policyHash": "a745544d731a847b08d324454e1844da9b6c713748c08a270a9b7cf26986657d",
+    "artifactSha256": "a1856e6fe988e3fbdc74abc83d120dd1a3cb08b55db9875fac22d5b3c07d7615"
+  },
+  "final": {
+    "policyHash": "201cefad143bc74618bb4d738cb3556eb758215ba431c84290c302d7bfb23f4e",
+    "artifactSha256": "904e91a5ce7e9ecb00e1c5beb91b240f1b14ede72669099f70582f45e3306144"
+  },
+  "baseline": {
+    "commit": "d499203072a36026c26e70f010756ef5c2129cd0",
+    "policyHash": "bfd058cfcdb72883f7ce297910c5657b0a52046020f73c197431fffde7accda5",
+    "counts": {
+      "valued": 919,
+      "refused": 200,
+      "comparable": 190,
+      "scenario": 676,
+      "nonComparable": 53,
+      "pointEstimateAllowed": 190,
+      "officialMargin": 187
+    }
+  },
+  "priorCandidateCounts": {
+    "valued": 918,
+    "refused": 201,
+    "comparable": 190,
+    "scenario": 674,
+    "nonComparable": 54,
+    "pointEstimateAllowed": 190,
+    "officialMargin": 187
+  },
+  "finalCounts": {
+    "valued": 918,
+    "refused": 201,
+    "comparable": 190,
+    "scenario": 674,
+    "nonComparable": 54,
+    "pointEstimateAllowed": 190,
+    "officialMargin": 187
+  },
+  "candidateToFinal": {
+    "valueChanges": 35,
+    "statusChanges": 0,
+    "comparabilityChanges": 0,
+    "pointEstimateChanges": 0,
+    "marginChanges": 0,
+    "items": [
+      {
+        "symbol": "HKSE:02331",
+        "name": "李宁",
+        "before": {
+          "value": 8.03,
+          "reportingCurrency": "CNY",
+          "discountRate": 10,
+          "terminalGrowthRate": 3
+        },
+        "after": {
+          "value": 4.04,
+          "reportingCurrency": "CNY",
+          "valuationCurrency": "HKD",
+          "discountRate": 10.98,
+          "terminalGrowthRate": 4
+        },
+        "valuePct": -49.69
+      },
+      {
+        "symbol": "HKSE:00688",
+        "name": "中国海外发展",
+        "before": {
+          "value": 9.59,
+          "reportingCurrency": "CNY",
+          "discountRate": 10,
+          "terminalGrowthRate": 3
+        },
+        "after": {
+          "value": 5.29,
+          "reportingCurrency": "CNY",
+          "valuationCurrency": "HKD",
+          "discountRate": 10.98,
+          "terminalGrowthRate": 4
+        },
+        "valuePct": -44.84
+      },
+      {
+        "symbol": "HKSE:01024",
+        "name": "快手-W",
+        "before": {
+          "value": 6.15,
+          "reportingCurrency": "CNY",
+          "discountRate": 10,
+          "terminalGrowthRate": 3
+        },
+        "after": {
+          "value": 3.87,
+          "reportingCurrency": "CNY",
+          "valuationCurrency": "HKD",
+          "discountRate": 10.98,
+          "terminalGrowthRate": 4
+        },
+        "valuePct": -37.07
+      },
+      {
+        "symbol": "NYSE:BEKE",
+        "name": "KE Holdings Inc.",
+        "before": {
+          "value": 3.09,
+          "reportingCurrency": "CNY",
+          "discountRate": 10,
+          "terminalGrowthRate": 3
+        },
+        "after": {
+          "value": 2.03,
+          "reportingCurrency": "CNY",
+          "valuationCurrency": "USD",
+          "discountRate": 10.98,
+          "terminalGrowthRate": 4
+        },
+        "valuePct": -34.3
+      },
+      {
+        "symbol": "HKSE:02015",
+        "name": "理想汽车-W",
+        "before": {
+          "value": 21.88,
+          "reportingCurrency": "CNY",
+          "discountRate": 10,
+          "terminalGrowthRate": 3
+        },
+        "after": {
+          "value": 17.81,
+          "reportingCurrency": "CNY",
+          "valuationCurrency": "HKD",
+          "discountRate": 10.98,
+          "terminalGrowthRate": 4
+        },
+        "valuePct": -18.6
+      },
+      {
+        "symbol": "HKSE:06618",
+        "name": "京东健康",
+        "before": {
+          "value": 14.42,
+          "reportingCurrency": "CNY",
+          "discountRate": 10,
+          "terminalGrowthRate": 3
+        },
+        "after": {
+          "value": 11.85,
+          "reportingCurrency": "CNY",
+          "valuationCurrency": "HKD",
+          "discountRate": 10.98,
+          "terminalGrowthRate": 4
+        },
+        "valuePct": -17.82
+      },
+      {
+        "symbol": "HKSE:00941",
+        "name": "中国移动",
+        "before": {
+          "value": 68.22,
+          "reportingCurrency": "CNY",
+          "discountRate": 10,
+          "terminalGrowthRate": 3
+        },
+        "after": {
+          "value": 56.63,
+          "reportingCurrency": "CNY",
+          "valuationCurrency": "HKD",
+          "discountRate": 10.98,
+          "terminalGrowthRate": 4
+        },
+        "valuePct": -16.99
+      },
+      {
+        "symbol": "NYSE:TSM",
+        "name": "Taiwan Semiconductor Manufacturing Company Limited",
+        "before": {
+          "value": 176.91,
+          "reportingCurrency": "TWD",
+          "discountRate": 10,
+          "terminalGrowthRate": 4
+        },
+        "after": {
+          "value": 149.35,
+          "reportingCurrency": "TWD",
+          "valuationCurrency": "USD",
+          "discountRate": 10.98,
+          "terminalGrowthRate": 4
+        },
+        "valuePct": -15.58
+      },
+      {
+        "symbol": "HKSE:01177",
+        "name": "中国生物制药",
+        "before": {
+          "value": 1.6,
+          "reportingCurrency": "CNY",
+          "discountRate": 10,
+          "terminalGrowthRate": 3
+        },
+        "after": {
+          "value": 1.36,
+          "reportingCurrency": "CNY",
+          "valuationCurrency": "HKD",
+          "discountRate": 10.98,
+          "terminalGrowthRate": 4
+        },
+        "valuePct": -15
+      },
+      {
+        "symbol": "HKSE:00291",
+        "name": "华润啤酒",
+        "before": {
+          "value": 18.7,
+          "reportingCurrency": "CNY",
+          "discountRate": 10,
+          "terminalGrowthRate": 3
+        },
+        "after": {
+          "value": 16.09,
+          "reportingCurrency": "CNY",
+          "valuationCurrency": "HKD",
+          "discountRate": 10.98,
+          "terminalGrowthRate": 4
+        },
+        "valuePct": -13.96
+      },
+      {
+        "symbol": "HKSE:01109",
+        "name": "华润置地",
+        "before": {
+          "value": 41.82,
+          "reportingCurrency": "CNY",
+          "discountRate": 10,
+          "terminalGrowthRate": 3
+        },
+        "after": {
+          "value": 36.05,
+          "reportingCurrency": "CNY",
+          "valuationCurrency": "HKD",
+          "discountRate": 10.98,
+          "terminalGrowthRate": 4
+        },
+        "valuePct": -13.8
+      },
+      {
+        "symbol": "HKSE:01211",
+        "name": "比亚迪股份",
+        "before": {
+          "value": 77.57,
+          "reportingCurrency": "CNY",
+          "discountRate": 10,
+          "terminalGrowthRate": 3
+        },
+        "after": {
+          "value": 67.08,
+          "reportingCurrency": "CNY",
+          "valuationCurrency": "HKD",
+          "discountRate": 10.98,
+          "terminalGrowthRate": 4
+        },
+        "valuePct": -13.52
+      },
+      {
+        "symbol": "HKSE:09988",
+        "name": "阿里巴巴-W",
+        "before": {
+          "value": 64.8,
+          "reportingCurrency": "CNY",
+          "discountRate": 10,
+          "terminalGrowthRate": 3
+        },
+        "after": {
+          "value": 56.33,
+          "reportingCurrency": "CNY",
+          "valuationCurrency": "HKD",
+          "discountRate": 10.98,
+          "terminalGrowthRate": 4
+        },
+        "valuePct": -13.07
+      },
+      {
+        "symbol": "HKSE:02269",
+        "name": "药明生物",
+        "before": {
+          "value": 13.4,
+          "reportingCurrency": "CNY",
+          "discountRate": 10,
+          "terminalGrowthRate": 3
+        },
+        "after": {
+          "value": 11.65,
+          "reportingCurrency": "CNY",
+          "valuationCurrency": "HKD",
+          "discountRate": 10.98,
+          "terminalGrowthRate": 4
+        },
+        "valuePct": -13.06
+      },
+      {
+        "symbol": "HKSE:09618",
+        "name": "京东集团-SW",
+        "before": {
+          "value": 87.58,
+          "reportingCurrency": "CNY",
+          "discountRate": 10,
+          "terminalGrowthRate": 3
+        },
+        "after": {
+          "value": 76.18,
+          "reportingCurrency": "CNY",
+          "valuationCurrency": "HKD",
+          "discountRate": 10.98,
+          "terminalGrowthRate": 4
+        },
+        "valuePct": -13.02
+      },
+      {
+        "symbol": "HKSE:01810",
+        "name": "小米集团-W",
+        "before": {
+          "value": 19.31,
+          "reportingCurrency": "CNY",
+          "discountRate": 10,
+          "terminalGrowthRate": 3
+        },
+        "after": {
+          "value": 16.95,
+          "reportingCurrency": "CNY",
+          "valuationCurrency": "HKD",
+          "discountRate": 10.98,
+          "terminalGrowthRate": 4
+        },
+        "valuePct": -12.22
+      },
+      {
+        "symbol": "HKSE:02382",
+        "name": "舜宇光学科技",
+        "before": {
+          "value": 34.3,
+          "reportingCurrency": "CNY",
+          "discountRate": 10,
+          "terminalGrowthRate": 3
+        },
+        "after": {
+          "value": 30.34,
+          "reportingCurrency": "CNY",
+          "valuationCurrency": "HKD",
+          "discountRate": 10.98,
+          "terminalGrowthRate": 4
+        },
+        "valuePct": -11.55
+      },
+      {
+        "symbol": "HKSE:00700",
+        "name": "腾讯控股",
+        "before": {
+          "value": 309.53,
+          "reportingCurrency": "CNY",
+          "discountRate": 10,
+          "terminalGrowthRate": 3
+        },
+        "after": {
+          "value": 279.49,
+          "reportingCurrency": "CNY",
+          "valuationCurrency": "HKD",
+          "discountRate": 10.98,
+          "terminalGrowthRate": 4
+        },
+        "valuePct": -9.71
+      },
+      {
+        "symbol": "HKSE:02601",
+        "name": "中国太保",
+        "before": {
+          "value": 51.34,
+          "reportingCurrency": "CNY",
+          "discountRate": 10,
+          "terminalGrowthRate": 3
+        },
+        "after": {
+          "value": 46.61,
+          "reportingCurrency": "CNY",
+          "valuationCurrency": "HKD",
+          "discountRate": 10.98,
+          "terminalGrowthRate": 4
+        },
+        "valuePct": -9.21
+      },
+      {
+        "symbol": "HKSE:02020",
+        "name": "安踏体育",
+        "before": {
+          "value": 103.31,
+          "reportingCurrency": "CNY",
+          "discountRate": 10,
+          "terminalGrowthRate": 3
+        },
+        "after": {
+          "value": 94.4,
+          "reportingCurrency": "CNY",
+          "valuationCurrency": "HKD",
+          "discountRate": 10.98,
+          "terminalGrowthRate": 4
+        },
+        "valuePct": -8.62
+      },
+      {
+        "symbol": "HKSE:01801",
+        "name": "信达生物",
+        "before": {
+          "value": 1.41,
+          "reportingCurrency": "CNY",
+          "discountRate": 10,
+          "terminalGrowthRate": 3
+        },
+        "after": {
+          "value": 1.31,
+          "reportingCurrency": "CNY",
+          "valuationCurrency": "HKD",
+          "discountRate": 10.98,
+          "terminalGrowthRate": 4
+        },
+        "valuePct": -7.09
+      },
+      {
+        "symbol": "HKSE:00883",
+        "name": "中国海洋石油",
+        "before": {
+          "value": 62.92,
+          "reportingCurrency": "CNY",
+          "discountRate": 10,
+          "terminalGrowthRate": 3
+        },
+        "after": {
+          "value": 58.59,
+          "reportingCurrency": "CNY",
+          "valuationCurrency": "HKD",
+          "discountRate": 10.98,
+          "terminalGrowthRate": 4
+        },
+        "valuePct": -6.88
+      },
+      {
+        "symbol": "HKSE:09999",
+        "name": "网易",
+        "before": {
+          "value": 238.96,
+          "reportingCurrency": "CNY",
+          "discountRate": 10,
+          "terminalGrowthRate": 3
+        },
+        "after": {
+          "value": 223.44,
+          "reportingCurrency": "CNY",
+          "valuationCurrency": "HKD",
+          "discountRate": 10.98,
+          "terminalGrowthRate": 4
+        },
+        "valuePct": -6.49
+      },
+      {
+        "symbol": "HKSE:06862",
+        "name": "海底捞",
+        "before": {
+          "value": 15.02,
+          "reportingCurrency": "CNY",
+          "discountRate": 10,
+          "terminalGrowthRate": 3
+        },
+        "after": {
+          "value": 14.17,
+          "reportingCurrency": "CNY",
+          "valuationCurrency": "HKD",
+          "discountRate": 10.98,
+          "terminalGrowthRate": 4
+        },
+        "valuePct": -5.66
+      },
+      {
+        "symbol": "HKSE:00175",
+        "name": "吉利汽车",
+        "before": {
+          "value": 37.07,
+          "reportingCurrency": "CNY",
+          "discountRate": 10,
+          "terminalGrowthRate": 3
+        },
+        "after": {
+          "value": 34.99,
+          "reportingCurrency": "CNY",
+          "valuationCurrency": "HKD",
+          "discountRate": 10.98,
+          "terminalGrowthRate": 4
+        },
+        "valuePct": -5.61
+      },
+      {
+        "symbol": "NASDAQ:PDD",
+        "name": "PDD Holdings Inc.",
+        "before": {
+          "value": 110.41,
+          "reportingCurrency": "CNY",
+          "discountRate": 10,
+          "terminalGrowthRate": 3
+        },
+        "after": {
+          "value": 104.62,
+          "reportingCurrency": "CNY",
+          "valuationCurrency": "USD",
+          "discountRate": 10.98,
+          "terminalGrowthRate": 4
+        },
+        "valuePct": -5.24
+      },
+      {
+        "symbol": "HKSE:02628",
+        "name": "中国人寿",
+        "before": {
+          "value": 39.1,
+          "reportingCurrency": "CNY",
+          "discountRate": 10,
+          "terminalGrowthRate": 3
+        },
+        "after": {
+          "value": 37.27,
+          "reportingCurrency": "CNY",
+          "valuationCurrency": "HKD",
+          "discountRate": 10.98,
+          "terminalGrowthRate": 4
+        },
+        "valuePct": -4.68
+      },
+      {
+        "symbol": "HKSE:02318",
+        "name": "中国平安",
+        "before": {
+          "value": 71.02,
+          "reportingCurrency": "CNY",
+          "discountRate": 10,
+          "terminalGrowthRate": 3
+        },
+        "after": {
+          "value": 68.25,
+          "reportingCurrency": "CNY",
+          "valuationCurrency": "HKD",
+          "discountRate": 10.98,
+          "terminalGrowthRate": 4
+        },
+        "valuePct": -3.9
+      },
+      {
+        "symbol": "HKSE:01209",
+        "name": "华润万象生活",
+        "before": {
+          "value": 45.71,
+          "reportingCurrency": "CNY",
+          "discountRate": 10,
+          "terminalGrowthRate": 3
+        },
+        "after": {
+          "value": 43.93,
+          "reportingCurrency": "CNY",
+          "valuationCurrency": "HKD",
+          "discountRate": 10.98,
+          "terminalGrowthRate": 4
+        },
+        "valuePct": -3.89
+      },
+      {
+        "symbol": "HKSE:00939",
+        "name": "建设银行",
+        "before": {
+          "value": 16,
+          "reportingCurrency": "CNY",
+          "discountRate": 10,
+          "terminalGrowthRate": 3
+        },
+        "after": {
+          "value": 15.39,
+          "reportingCurrency": "CNY",
+          "valuationCurrency": "HKD",
+          "discountRate": 10.98,
+          "terminalGrowthRate": 4
+        },
+        "valuePct": -3.81
+      },
+      {
+        "symbol": "HKSE:03988",
+        "name": "中国银行",
+        "before": {
+          "value": 9.57,
+          "reportingCurrency": "CNY",
+          "discountRate": 10,
+          "terminalGrowthRate": 3
+        },
+        "after": {
+          "value": 9.21,
+          "reportingCurrency": "CNY",
+          "valuationCurrency": "HKD",
+          "discountRate": 10.98,
+          "terminalGrowthRate": 4
+        },
+        "valuePct": -3.76
+      },
+      {
+        "symbol": "HKSE:01398",
+        "name": "工商银行",
+        "before": {
+          "value": 12.54,
+          "reportingCurrency": "CNY",
+          "discountRate": 10,
+          "terminalGrowthRate": 3
+        },
+        "after": {
+          "value": 12.07,
+          "reportingCurrency": "CNY",
+          "valuationCurrency": "HKD",
+          "discountRate": 10.98,
+          "terminalGrowthRate": 4
+        },
+        "valuePct": -3.75
+      },
+      {
+        "symbol": "HKSE:01288",
+        "name": "农业银行",
+        "before": {
+          "value": 9.37,
+          "reportingCurrency": "CNY",
+          "discountRate": 10,
+          "terminalGrowthRate": 3
+        },
+        "after": {
+          "value": 9.02,
+          "reportingCurrency": "CNY",
+          "valuationCurrency": "HKD",
+          "discountRate": 10.98,
+          "terminalGrowthRate": 4
+        },
+        "valuePct": -3.74
+      },
+      {
+        "symbol": "HKSE:03328",
+        "name": "交通银行",
+        "before": {
+          "value": 14.74,
+          "reportingCurrency": "CNY",
+          "discountRate": 10,
+          "terminalGrowthRate": 3
+        },
+        "after": {
+          "value": 14.2,
+          "reportingCurrency": "CNY",
+          "valuationCurrency": "HKD",
+          "discountRate": 10.98,
+          "terminalGrowthRate": 4
+        },
+        "valuePct": -3.66
+      },
+      {
+        "symbol": "HKSE:01093",
+        "name": "石药集团",
+        "before": {
+          "value": 5.81,
+          "reportingCurrency": "CNY",
+          "discountRate": 10,
+          "terminalGrowthRate": 3
+        },
+        "after": {
+          "value": 5.65,
+          "reportingCurrency": "CNY",
+          "valuationCurrency": "HKD",
+          "discountRate": 10.98,
+          "terminalGrowthRate": 4
+        },
+        "valuePct": -2.75
+      }
+    ]
+  },
+  "finalCurrency": {
+    "reportingToValuation": {
+      "HKD→HKD": 6,
+      "USD→HKD": 5,
+      "CNY→HKD": 32,
+      "USD→USD": 824,
+      "CNY→USD": 2,
+      "TWD→USD": 1,
+      "CNY→CNY": 48
+    },
+    "evidenceStatus": {
+      "source-text-located": 31,
+      "screened-claim": 12,
+      "metadata-only": 875
+    },
+    "reportingDiffersFromValuation": 40,
+    "actualConverted": 43,
+    "withSourceText": 31
+  }
+}

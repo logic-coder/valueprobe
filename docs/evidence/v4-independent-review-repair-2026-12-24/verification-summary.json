@@ -1,0 +1,34 @@
+{
+  "date": "2026-12-24",
+  "kind": "v4-independent-review-repair-verification",
+  "files": {
+    "verifyLog": "verify.txt",
+    "e2eLog": "e2e.txt"
+  },
+  "verify": {
+    "command": "npm run verify",
+    "exitCode": 0,
+    "unitFiles": 123,
+    "unitTests": 1140,
+    "realTests": 17,
+    "signalCheck": "paused 0 current / 39 retained",
+    "v3Digest": "bea6d5d8f9215714184afae082922527767a989895fcb36610d0a6b1375169f7",
+    "dataGate": "all checks passed",
+    "smokePages": "passed"
+  },
+  "e2e": {
+    "command": "npm run test:e2e",
+    "exitCode": 0,
+    "total": 136,
+    "passed": 133,
+    "skipped": 3,
+    "newTest": "tests/e2e/dcf.spec.js:209 reports a funding-constrained reverse DCF as unsolved instead of a growth rate"
+  },
+  "audit": {
+    "command": "npm run audit:product:after",
+    "after": "after.json",
+    "centerMismatch": 0,
+    "bandMismatch": 0,
+    "legacyBundleRejected": true
+  }
+}

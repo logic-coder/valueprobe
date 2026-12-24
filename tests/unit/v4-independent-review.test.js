@@ -4,12 +4,13 @@ import { fundingConsistentOwnerBand, fundingConsistentOwnerEarnings, impliedOwne
 import { impliedResidualGrowth } from '../../src/lib/impliedResidualGrowth.js'
 import { quoteAllowsComparison, quoteComparisonAvailability } from '../../src/lib/comparisonEligibility.js'
 import { publishedValue } from '../../src/lib/policy.js'
-import { evaluateV4 } from '../../src/lib/valuationV4.js'
-import { standardizeStock, toStock, unitContextOf } from '../../src/lib/stockRecord.js'
+import { evaluateV4 as evaluateV4Raw } from '../../src/lib/valuationV4.js'
+import { syntheticPrepared } from './helpers/prepared.js'
+import { standardizeStock } from '../../src/lib/stockRecord.js'
 
 const artifact = JSON.parse(readFileSync('public/data/intrinsic/v4.json', 'utf8'))
 const read = (symbol) => JSON.parse(readFileSync('public/data/' + symbol.replace(':', '-') + '.json', 'utf8'))
-const valueOf = (raw, rates = artifact.rates) => publishedValue(toStock(raw), raw.financials?.annual, { rates, generatedAt: artifact.generatedAt })
+const valueOf = (raw, rates = artifact.rates) => publishedValue(standardizeStock(raw), { rates, generatedAt: artifact.generatedAt })
 const contour = (value) => ({ value: value.value, band: value.band, comparability: value.inputs.comparability, margin: value.marginOfSafety, cash: value.cash?.value ?? null, eps: value.inputs.eps, growth: value.inputs.growth, discount: value.inputs.discountRate })
 const perShare = (key) => key === 'tangible_book' || key.endsWith('_per_share') || /(^|_)eps($|_)/.test(key)
 const scalePerShare = (row, multiplier) => Object.fromEntries(Object.entries(row).map(([key, value]) => [key, typeof value === 'number' && perShare(key) ? value * multiplier : value]))
@@ -25,11 +26,12 @@ describe('independent review repair acceptance', () => {
         per_share_fx_to_quote: 1 / multiplier,
         financials: { ...raw.financials, annual: raw.financials.annual.map((row) => scalePerShare(row, multiplier)) },
       }
-      const { stock, annual, units } = standardizeStock(scaled)
+      const prepared = standardizeStock(scaled)
+      const { stock, units } = prepared
       expect(units.fxApplied).toBe(true)
       expect(units.originalPerShareCurrency).toBe('CNY')
       expect(stock.per_share_currency).toBe('USD')
-      const converted = publishedValue(stock, annual, { rates: artifact.rates, generatedAt: artifact.generatedAt })
+      const converted = publishedValue(prepared, { rates: artifact.rates, generatedAt: artifact.generatedAt })
       expect(contour(converted)).toEqual(contour(baseline))
       expect(converted.inputs.unitBasis).toMatchObject({ originalPerShareCurrency: 'CNY', perShareCurrency: 'USD', perShareToQuoteFx: 1 / multiplier })
     }
@@ -43,11 +45,11 @@ describe('independent review repair acceptance', () => {
     expect(normalized.units.perShareToQuoteFx).toBe(1)
     const std = standardizeStock({ ...tsm, per_share_currency: 'CNY', per_share_fx_to_quote: undefined })
     expect(std.units.issue).toBe('per-share-fx-missing')
-    const refused = publishedValue(std.stock, std.annual, { rates: artifact.rates, generatedAt: artifact.generatedAt })
+    const refused = publishedValue(std, { rates: artifact.rates, generatedAt: artifact.generatedAt })
     expect(refused.status).toBe('refused')
     expect(refused.reasons).toContain('UNIT_UNRECONCILED')
     expect(refused.marginOfSafety).toBeNull()
-    expect(unitContextOf(std.stock).issue).toBe('per-share-fx-missing')
+    expect(std.units.issue).toBe('per-share-fx-missing')
     // ADR-like split: five ordinary shares inside one quoted ADS, with the
     // ordinary-share amount in a different currency. The share ratio stays metadata
     // and the conversion back to the quote basis must not be applied twice.
@@ -55,7 +57,7 @@ describe('independent review repair acceptance', () => {
     const adrRaw = { ...scalePerShare(tsm, 5), per_share_currency: 'CNY', per_share_fx_to_quote: 0.2, financials: { ...tsm.financials, annual: tsm.financials.annual.map((row) => scalePerShare(row, 5)) } }
     const adr = standardizeStock(adrRaw)
     expect(adr.units.shareRatioToQuote).toBe(tsm.split_to_quote)
-    expect(contour(publishedValue(adr.stock, adr.annual, { rates: artifact.rates, generatedAt: artifact.generatedAt }))).toEqual(contour(tsmBase))
+    expect(contour(publishedValue(adr, { rates: artifact.rates, generatedAt: artifact.generatedAt }))).toEqual(contour(tsmBase))
     // A ten-for-one split-like per-share transformation is already covered above;
     // the 10x loop must still return the same contour.
   })
@@ -144,10 +146,11 @@ describe('independent review repair acceptance', () => {
     expect(moved.value).toBe(base.value)
   })
 
-  it('uses the reporting currency rate once, with yield, premium, floor and fallback visible', () => {
-    const raw = read('HKSE:00700')
+  it('uses the valuation currency rate once, with yield, premium, floor and fallback visible', () => {
+    const raw = read('SHSE:601398')
     const value = valueOf(raw)
     expect(value.inputs.reportingCurrency).toBe('CNY')
+    expect(value.inputs.valuationCurrency).toBe('CNY')
     expect(value.inputs.rate).toMatchObject({ currency: 'CNY', yieldPct: 1.5054, source: 'snapshot', proxy: null, equityPremium: 6, floorPct: 10, floorApplied: true })
     expect(value.inputs.discountRate).toBe(10)
     expect(value.warnings).toContain('DISCOUNT_FLOOR_APPLIED')
@@ -245,5 +248,5 @@ describe('independent review repair acceptance', () => {
 })
 
 function evaluateV4ForTest (annual, v3) {
-  return evaluateV4({ financial_institution: false, classification_basis: 'industry' }, annual, { v3 })
+  return evaluateV4Raw(syntheticPrepared({ financial_institution: false, classification_basis: 'industry' }, annual), { v3 })
 }

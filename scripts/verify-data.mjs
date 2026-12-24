@@ -11,7 +11,7 @@ import { standardizeStock } from '../src/lib/stockRecord.js'
 import { quoteUnitReconciliation } from '../src/lib/unreconciledUnits.js'
 import { ARTIFACT_PATH, MANIFEST_PATH, buildArtifacts, crossListingReview, policyHash, readRates, snapshotFiles } from './lib/policy-artifact.mjs'
 import { PUBLISH_PATH, isPublishReady, latestPeriod, matchesPublishHistory } from './lib/publish-gate.mjs'
-import { CURRENT_V3_OUT, SIGNAL_MANIFEST_EXTRAS, verifySignalPolicy } from './signal-policy.mjs'
+import { CURRENT_V3_OUT, CURRENT_V3_SHA256, SIGNAL_MANIFEST_EXTRAS, verifySignalPolicy } from './signal-policy.mjs'
 import { buildCurrentV3Artifact } from './lib/signal-batch.mjs'
 
 // Verify from the repository root even when npm runs the script from a workspace.
@@ -65,6 +65,12 @@ if (v3Control) {
   JSON.stringify(v3Control.artifact) === JSON.stringify(readJson(CURRENT_V3_OUT))
     ? ok('current v3 comparator reproducible', v3Control.artifact.policyHash.slice(0, 12) + '…')
     : fail('current v3 comparator reproducible', CURRENT_V3_OUT + ' is stale: run npm run intrinsic')
+}
+if (v3Control) {
+  const actual = createHash('sha256').update(readFileSync(resolve(root, CURRENT_V3_OUT))).digest('hex')
+  actual === CURRENT_V3_SHA256
+    ? ok('v3 historical digest pinned', actual.slice(0, 12) + '…')
+    : fail('v3 historical digest pinned', actual + ' != frozen d499203 ' + CURRENT_V3_SHA256)
 }
 const signalCheck = verifySignalPolicy(root)
 signalCheck.ok

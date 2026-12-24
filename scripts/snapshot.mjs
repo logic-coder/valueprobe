@@ -513,8 +513,14 @@ async function refresh (existing, baseline) {
             record = recordFrom(market, code, seed, pack, note)
             const hkCurrency = market === 'HKSE' ? hkCurrencyBySymbol.get('HKSE:' + code) : null
             if (record && hkCurrency) {
-              record.reporting_currency = hkCurrency.reportingCurrency
-              record.reporting_currency_source = hkCurrency.sourceUrl
+              // statement_currency is disclosure evidence for V4. Keep the older
+              // reporting_currency field untouched: v3-current is the frozen control.
+              const evidence = { ...hkCurrency }
+              record.statement_currency = evidence.reportingCurrency
+              delete evidence.reportingCurrency
+              delete evidence.symbol
+              delete evidence.name
+              record.statement_currency_evidence = evidence
             }
             if (prev?.eps_as_of && (!record.eps_as_of || record.eps_as_of < prev.eps_as_of)) {
               record = prev

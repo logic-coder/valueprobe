@@ -106,34 +106,86 @@ const CURRENCY_CODE = { '¥': 'CNY', '￥': 'CNY', '$': 'USD', 'HK$': 'HKD', '�
 const currencyCode = value => CURRENCY_CODE[value] || (/^[A-Z]{3}$/.test(value || '') ? value : null)
 const isPerShareField = key => key === 'tangible_book' || key.endsWith('_per_share') || /(^|_)eps($|_)/.test(key)
 
+export const PREPARED_STOCK_KIND = 'valueprobe-prepared-stock'
+export const PREPARED_STOCK_SCHEMA_VERSION = 1
+
+/** The only shape accepted by the valuation entry points. */
+export function isPreparedStock (value) {
+  return Boolean(value && typeof value === 'object' &&
+    value.kind === PREPARED_STOCK_KIND && value.schemaVersion === PREPARED_STOCK_SCHEMA_VERSION &&
+    value.stock && typeof value.stock === 'object' && Array.isArray(value.annual) &&
+    value.units && typeof value.units === 'object')
+}
+
+export function assertPreparedStock (value, caller = 'valuation') {
+  if (!isPreparedStock(value)) {
+    throw new TypeError(caller + ' requires the explicit { kind, schemaVersion, stock, annual, units } bundle returned by standardizeStock()')
+  }
+  return value
+}
+
 /**
  * Convert per-share fields once and return both the public stock record and the
  * annual series on the same basis. Never feed the original annual rows back
  * into valuation after this conversion: the stock base would be in quote units
  * while growth, book and cash history would still be in the filing units.
  */
+function currencyPathOf (raw, units) {
+  const provider = currencyCode(raw.fundamentals_currency)
+  if (provider) {
+    const fx = Number(raw.fx_to_quote)
+    const intermediateFx = Number(raw.per_share_fx_to_quote)
+    return {
+      sourceCurrency: provider,
+      sourceField: 'fundamentals_currency',
+      sourceToQuoteFx: Number.isFinite(fx) && fx > 0 ? fx : null,
+      fxField: 'fx_to_quote',
+      preStandardizationCurrency: currencyCode(raw.per_share_currency) || units.originalPerShareCurrency || null,
+      preStandardizationToQuoteFx: Number.isFinite(intermediateFx) ? intermediateFx : null,
+      stage: 'snapshot-provider',
+      appliedByStandardize: false,
+      source: 'snapshot-provider currency path (toHkQuoteCurrency)',
+      asOf: raw.as_of || null,
+      asOfIs: 'snapshot date; fx_to_quote carries no separate quote timestamp',
+    }
+  }
+  if (units.fxApplied) {
+    return {
+      sourceCurrency: units.originalPerShareCurrency || null,
+      sourceField: 'per_share_currency',
+      sourceToQuoteFx: units.perShareToQuoteFx ?? null,
+      fxField: 'per_share_fx_to_quote',
+      preStandardizationCurrency: units.originalPerShareCurrency || null,
+      preStandardizationToQuoteFx: units.perShareToQuoteFx ?? null,
+      stage: 'standardizeStock',
+      appliedByStandardize: true,
+      source: 'standardizeStock per-share conversion',
+      asOf: raw.as_of || null,
+    }
+  }
+  return {
+    sourceCurrency: units.perShareCurrency || units.originalPerShareCurrency || null,
+    sourceField: 'per_share_currency',
+    sourceToQuoteFx: 1,
+    fxField: null,
+    preStandardizationCurrency: units.perShareCurrency || units.originalPerShareCurrency || null,
+    preStandardizationToQuoteFx: units.perShareToQuoteFx ?? null,
+    stage: 'same-currency',
+    appliedByStandardize: false,
+    source: 'per-share amounts already in quote currency',
+    asOf: raw.as_of || null,
+  }
+}
+
 export function standardizeStock (raw, options = null) {
   if (!raw || typeof raw !== 'object') return null
   const prepared = convertPerShareToQuote(raw)
   const stock = normalizeStockRecord(prepared.raw, options)
-  // The bundle is the contract for valuation. The two non-enumerable fields are
-  // a compatibility view for old stock-only callers, never the source of truth.
   const units = { ...prepared.units, reportingCurrency: stock.reporting_currency || prepared.units.reportingCurrency, quoteCurrency: stock.currency ? currencyCode(stock.currency) || prepared.units.quoteCurrency : prepared.units.quoteCurrency }
-  Object.defineProperty(stock, '_unitContext', { value: units, enumerable: false, configurable: true })
-  Object.defineProperty(stock, '_standardizedAnnual', { value: prepared.annual, enumerable: false, configurable: true })
-  return { stock, annual: prepared.annual, units }
-}
-
-/** Annual rows that belong with a stock from the same standardizeStock() bundle. */
-export function standardizedAnnual (stock, supplied = null) {
-  if (Array.isArray(stock?._standardizedAnnual)) return stock._standardizedAnnual
-  if (Array.isArray(supplied)) return supplied
-  return Array.isArray(stock?.financials?.annual) ? stock.financials.annual : []
-}
-
-/** Compatibility view of the explicit bundle's unit record. */
-export function unitContextOf (stock) {
-  return stock?._unitContext ?? null
+  units.currencyPath = currencyPathOf(raw, units)
+  // The bundle is the complete input. No reference or hidden property carries
+  // the prepared annual or units alongside a bare stock object.
+  return { kind: PREPARED_STOCK_KIND, schemaVersion: PREPARED_STOCK_SCHEMA_VERSION, stock, annual: prepared.annual, units }
 }
 
 function convertPerShareToQuote (raw) {

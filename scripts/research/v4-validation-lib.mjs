@@ -1,6 +1,7 @@
 import { readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { evaluateV4, V4_POLICY } from '../../src/lib/valuationV4.js'
+import { PREPARED_STOCK_KIND, PREPARED_STOCK_SCHEMA_VERSION } from '../../src/lib/stockRecord.js'
 import { policyValue } from '../../src/lib/policy.js'
 import { entryAnnualRows, entryStockFromCompany, evaluateOfficialCompany, med, officialDiscountRate, officialHorizon, scorePublished } from './forecast-validation-lib.mjs'
 
@@ -206,8 +207,12 @@ export function buildV4Validation (study) {
     const roe = roeOf(company)
     const stock = entryStockFromCompany(company, study)
     const annual = entryAnnualRows(company, study)
+    const prepared = stock ? {
+      kind: PREPARED_STOCK_KIND, schemaVersion: PREPARED_STOCK_SCHEMA_VERSION, stock, annual,
+      units: { quoteCurrency: 'USD', perShareCurrency: 'USD', originalPerShareCurrency: 'USD', perShareToQuoteFx: 1 },
+    } : null
     const v3 = stock ? policyValue(stock, { rate: study.yieldPct, generatedAt: study.asOf }) : { status: 'refused', reasons: ['ENTRY_DATA_MISSING'] }
-    const v4 = evaluateV4(stock, annual, { v3, roe })
+    const v4 = prepared ? evaluateV4(prepared, { v3, roe }) : { status: 'refused', value: null, comparability: 'refused', pointEstimateAllowed: false, band: { low: null, high: null }, inputs: {} }
     const useV4 = v4.comparability === 'comparable' && v4.pointEstimateAllowed === true && Number.isFinite(v4.value)
     const hybrid = useV4 ? v4 : v3
     const base = official.bases.officialSelected

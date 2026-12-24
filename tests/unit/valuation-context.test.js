@@ -97,3 +97,26 @@ describe('ValuationContext W1 contract', () => {
     expect(source).toContain('buildSensitivityGridFromContext')
   })
 })
+
+describe('V4 writer single-path contract', () => {
+  it('has no parallel mid, band or cash kernel outside the canonical runner', () => {
+    const source = readFileSync('src/lib/valuationV4.js', 'utf8')
+    expect(source).not.toContain('function bandOf (')
+    expect(source).not.toContain('const earningsAt =')
+    expect(source).not.toContain('const cashAt =')
+    expect(source).not.toContain('fundingConsistentOwnerBand')
+    const pricedAt = source.indexOf('const priced = runValuation(pricedContext)')
+    expect(pricedAt).toBeGreaterThan(0)
+    expect(source.indexOf('const mid = priced.value')).toBeGreaterThan(pricedAt)
+    expect(source.indexOf('const band = priced.band')).toBeGreaterThan(pricedAt)
+    expect(source).toContain("if (priced.status !== 'ok' || !positive(priced.value))")
+    expect(source).toContain("if (cashPriced.status === 'ok' && positive(cashPriced.value)) alternative = cashPriced.value")
+    expect(source).not.toContain('report.currency')
+  })
+
+  it('uses the same returned value for headline, band midpoint and eligibility on every valued entry', () => {
+    for (const entry of valued) expect(entry.band.mid, entry.symbol).toBe(entry.value)
+    expect(valued.filter((entry) => entry.inputs.pointEstimateAllowed === true)
+      .every((entry) => entry.inputs.comparability === 'comparable')).toBe(true)
+  })
+})

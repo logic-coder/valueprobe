@@ -138,9 +138,7 @@ describe('named companies follow the stacked official rules', () => {
     expect(value.inputs.growth).toBeCloseTo(7.89, 2)
     expect(value.inputs.baseUpshift).toBe(false)
     expect(value.warnings).toContain(WARNING.CASH_MIDPOINT)
-    // Verified CNY reporting now makes v3 use the CNY required-return floor
-    // instead of the old quote-currency fallback. v4 remains 309.53.
-    expect(value.value).toBeCloseTo(365.62, 2)
+    expect(value.value).toBeCloseTo(312.35, 2)
     expect(value.band.mid).toBe(value.value)
     expect(value.band.low).toBeLessThanOrEqual(Math.min(value.cash.value, value.value))
     expect(value.band.high).toBeGreaterThanOrEqual(Math.max(value.cash.value, value.value))

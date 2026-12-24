@@ -31,6 +31,7 @@
 | [V4_MODEL_REPAIR_2026-12-23.md](V4_MODEL_REPAIR_2026-12-23.md) | v4 增长-派息恒等式、现金交叉核对与终值修复；上一轮前后对比 | 复核历史变更的人 |
 | [V4_PRODUCT_INTEGRATION_REPAIR_PLAN_2026-12-24.md](V4_PRODUCT_INTEGRATION_REPAIR_PLAN_2026-12-24.md) | 第二份独立评审后的修复实施方案（修订）：契约与路线分派、不变式、门禁、版本/证据治理及 W1–W5 验收 | 负责产品可靠性/数据契约修复的人 |
 | [V4_PRODUCT_INTEGRATION_REPAIR_RESULT_2026-12-24.md](V4_PRODUCT_INTEGRATION_REPAIR_RESULT_2026-12-24.md) | W1–W5 本地实施结果：前后计数、哈希、币种变更台账、验证与边界 | 复核本地候选的人 |
+| [V4_INDEPENDENT_REVIEW_REPAIR_RESULT_2026-12-24.md](V4_INDEPENDENT_REVIEW_REPAIR_RESULT_2026-12-24.md) | 独立复核发现的问题逐项修复：bundle 强约束、单一路径、实际估值币种、v3 恢复冻结、W5 e2e 与最终验证 | 复核最终候选的人 |
 | [V4_INDEPENDENT_REVIEW_REPAIR_2026-12-23.md](V4_INDEPENDENT_REVIEW_REPAIR_2026-12-23.md) | 4dc1f9a 独立评审修复：单位、回报率/折现率分离、再投资时点、共享内核、资格与现金证据 | 复核本轮模型修复的人 |
 | [APPROVAL_V4.md](APPROVAL_V4.md) | v4 独立复核与批准包：冻结哈希、要看的点、复现命令、签署方式 | 独立复核者 |
 | [FORECAST_VALIDATION.md](FORECAST_VALIDATION.md) | 维护者用的预测检验工具：怎么跑、历史研究跑数与官方口径跑数如何区分；n=4、不含终值的结果不能当作改官方口径的依据 | 复核或改官方口径的人 |

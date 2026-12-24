@@ -1,5 +1,7 @@
 # ValueProbe v4 产品一致性与数据契约修复：实施结果
 
+> **后续更正（2026-12-24）**：独立复核否决了这个候选（W4 边界、W1 重复计算、W3 金额/币种不一致、v3 门禁）。本文保留为被复核版本的原始记录，不应作为当前验收依据。修复后的候选见 [V4_INDEPENDENT_REVIEW_REPAIR_RESULT_2026-12-24.md](V4_INDEPENDENT_REVIEW_REPAIR_RESULT_2026-12-24.md)。`a745544d…` / `a1856e6f…` 是已被否决的候选，不再是当前候选。
+
 日期：2026-12-24。状态：本地候选，代码、工件和本地验证完成，**未推送、未部署**。
 
 方案：[V4_PRODUCT_INTEGRATION_REPAIR_PLAN_2026-12-24.md](V4_PRODUCT_INTEGRATION_REPAIR_PLAN_2026-12-24.md)。比较基线：`d499203072a36026c26e70f010756ef5c2129cd0`（已推送版本）。

@@ -14,7 +14,7 @@ const root = process.cwd()
 const v3 = process.argv.includes('--v3')
 let { artifact, manifest, problems } = v3
   // buildArtifacts passes (stock, annual, options); policyValue takes options as its second argument.
-  ? buildArtifacts({ root, policyVersion: POLICY_V1.version, valueAt: (stock, _annual, options) => policyValue(stock, options) })
+  ? buildArtifacts({ root, policyVersion: POLICY_V1.version, valueAt: (prepared, options) => policyValue(prepared.stock, { ...options, units: prepared.units }) })
   : buildArtifacts({ root })
 if (problems.length) throw new Error(problems.join('\n'))
 

@@ -11,9 +11,9 @@ import { blendOfficialBase, DCF_DEFAULTS, marginOfSafety, preferredEps, presentV
 import { evaluateV4, V4_POLICY } from './valuationV4'
 import { orderBy, REASON, REASON_ORDER, WARNING, WARNING_ORDER } from './reasons'
 import { quoteUnitUnreconciled, quoteUnitReconciliation } from './unreconciledUnits'
-import { unitContextOf } from './stockRecord'
+import { assertPreparedStock } from './stockRecord'
 import { quoteComparisonAvailability } from './comparisonEligibility'
-import { buildCurrencyBasis } from './currencyBasis'
+import { buildCurrencyBasis, normalizedUnitBasis } from './currencyBasis'
 import { FED_BANK_ROUTE_EVIDENCE } from '../config/industry'
 
 export const POLICY_VERSION = 'v4'
@@ -131,7 +131,7 @@ export const POLICY_V4 = deepFreeze({
     payout: 'funding-consistent-fade-when-missing',
     regimeTerminal: 'currency-terminal-through-fade',
     discountRounding: 'continuous-yield-plus-premium',
-    terminalGrowthByReportingCurrency: V4_POLICY.terminalGrowthByReportingCurrency,
+    terminalGrowthByValuationCurrency: V4_POLICY.terminalGrowthByValuationCurrency,
     earningsTrend: 'half-move-when-trend-and-five-year-agree',
     excessRoeDuration: 'ten-years-plus-up-to-five-with-consecutive-evidence',
     reinvestmentQuality: 'incremental-return-evidence-independent-of-cost-of-equity',
@@ -348,7 +348,7 @@ export function policyValue (stock, { rates = null, rate, generatedAt = null, un
   inputs.reportingCurrencySource = reportingCurrencySource(stock)
   inputs.perShareCurrency = stock.per_share_currency || null
   inputs.perShareFxToQuote = num(stock.per_share_fx_to_quote)
-  const unit = units ?? unitContextOf(stock)
+  const unit = units
   inputs.unitBasis = unit ? {
     quoteCurrency: unit.quoteCurrency || currency,
     reportingCurrency: unit.reportingCurrency || reportCurrency,
@@ -627,19 +627,15 @@ export function policyValue (stock, { rates = null, rate, generatedAt = null, un
  * the financial ROE-fade evidence.
  * Refusals keep the v3 reasons.
  */
-export function publishedValue (input, annualOrOptions = [], maybeOptions = null) {
-  // New contract: the explicit { stock, annual, units } bundle from one
-  // standardizeStock() call. The legacy (stock, annual, options) form stays for
-  // old research scripts that already hold a converted annual series.
-  const bundle = input && typeof input === 'object' && input.stock && Array.isArray(input.annual) && input.units ? input : null
-  const stock = bundle ? bundle.stock : input
-  const annual = bundle ? bundle.annual : annualOrOptions
-  const options = bundle ? (annualOrOptions || {}) : (maybeOptions || {})
-  const { rates = null, rate, generatedAt = null } = options
-  const units = bundle?.units ?? options.units ?? null
+export function publishedValue (prepared, options = {}) {
+  assertPreparedStock(prepared, 'publishedValue')
+  const { stock, units } = prepared
+  const { rates = null, rate, generatedAt = null } = options || {}
   const v3 = policyValue(stock, { rates, rate, generatedAt, units })
-  const v4 = evaluateV4(stock, annual, { v3, rates })
-  const warnings = [...v3.warnings]
+  const v4 = evaluateV4(prepared, { v3, rates })
+  // The v3 rate warning described the old reporting-currency lookup. V4 resolves
+  // its own rate in the standardized amount currency, so rebuild rate warnings.
+  const warnings = v3.warnings.filter((code) => ![WARNING.RATE_FALLBACK, WARNING.DISCOUNT_FLOOR_APPLIED, WARNING.DISCOUNT_CLAMPED].includes(code))
   const inputs = { ...v3.inputs }
   for (const code of v4.reasons) {
     if (code === 'V4_CASH_UNAVAILABLE') warnings.push(WARNING.CASH_UNAVAILABLE)
@@ -690,6 +686,8 @@ export function publishedValue (input, annualOrOptions = [], maybeOptions = null
   }
   inputs.reportingCurrency = v4.inputs.reportingCurrency
   inputs.reportingCurrencySource = v4.inputs.reportingCurrencySource
+  inputs.valuationCurrency = v4.inputs.valuationCurrency
+  inputs.valuationCurrencySource = v4.inputs.valuationCurrencySource
   const rateInfo = v4.rateEvidence
   if (rateInfo) {
     inputs.rate = {
@@ -772,7 +770,8 @@ export function publishedValue (input, annualOrOptions = [], maybeOptions = null
   }
   inputs.pointEstimateAllowed = v4.pointEstimateAllowed
   inputs.crossModelGapPct = v4.crossModelGapPct
-  inputs.currencyBasis = buildCurrencyBasis(stock, inputs)
+  inputs.unitBasis = normalizedUnitBasis(stock, inputs, units)
+  inputs.currencyBasis = buildCurrencyBasis(stock, inputs, units)
   const comparisonEntry = {
     ...v3,
     value: v4.value,

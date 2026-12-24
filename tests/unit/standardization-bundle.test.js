@@ -1,7 +1,7 @@
 import { readFileSync, readdirSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { publishedValue } from '../../src/lib/policy.js'
-import { standardizeStock, standardizedAnnual, toStock, unitContextOf } from '../../src/lib/stockRecord.js'
+import { standardizeStock, toStock } from '../../src/lib/stockRecord.js'
 
 const artifact = JSON.parse(readFileSync('public/data/intrinsic/v4.json', 'utf8'))
 const rawOf = (symbol) => JSON.parse(readFileSync('public/data/' + symbol.replace(':', '-') + '.json', 'utf8'))
@@ -23,24 +23,33 @@ const scaledMsft = (multiplier) => {
   }
 }
 const valueBundle = (bundle) => publishedValue(bundle, { rates: artifact.rates, generatedAt: artifact.generatedAt })
+const options = { rates: artifact.rates, generatedAt: artifact.generatedAt }
 
 describe('explicit standardized bundle (W4)', () => {
-  it('does not let a copied raw annual or a JSON round-trip change MSFT value or eligibility', () => {
+  it('rejects stock-only or legacy calls instead of reading hidden state', () => {
     const raw = scaledMsft(2)
-    const baseline = publishedValue(toStock(raw), raw.financials.annual, { rates: artifact.rates, generatedAt: artifact.generatedAt })
-    expect(contour(baseline)).toMatchObject({ value: 305.68, comparability: 'scenario', margin: null })
-    const stock = toStock(raw)
-    for (const annual of [raw.financials.annual.slice(), standardizedAnnual(stock).slice()]) {
-      expect(contour(publishedValue(stock, annual, { rates: artifact.rates, generatedAt: artifact.generatedAt }))).toEqual(contour(baseline))
-    }
     const prepared = standardizeStock(raw)
+    expect('_standardizedAnnual' in prepared.stock).toBe(false)
+    expect('_unitContext' in prepared.stock).toBe(false)
+    expect(() => publishedValue(toStock(raw), options)).toThrow(/explicit.*bundle/)
+    expect(() => publishedValue(structuredClone(toStock(raw)), options)).toThrow(/explicit.*bundle/)
+    expect(() => publishedValue(prepared.stock, raw.financials.annual.slice(), options)).toThrow(/explicit.*bundle/)
+    expect(() => publishedValue({ ...prepared, kind: 'stock' }, options)).toThrow(/explicit.*bundle/)
+    expect(Array.isArray(prepared.annual)).toBe(true)
+    expect(typeof prepared.units).toBe('object')
+  })
+
+  it('uses the annual rows carried by the bundle rather than an object reference', () => {
+    const raw = scaledMsft(2)
+    const prepared = standardizeStock(raw)
+    const baseline = valueBundle(prepared)
+    expect(contour(baseline)).toMatchObject({ value: 305.68, comparability: 'scenario', margin: null })
     const roundTrip = JSON.parse(JSON.stringify(prepared))
-    expect(roundTrip.stock).toEqual(prepared.stock)
-    expect(roundTrip.annual).toEqual(prepared.annual)
-    expect(roundTrip.units).toEqual(prepared.units)
     for (const bundle of [prepared, roundTrip, structuredClone(prepared), { ...roundTrip, annual: roundTrip.annual.slice() }]) {
       expect(contour(valueBundle(bundle))).toEqual(contour(baseline))
     }
+    const edited = { ...prepared, annual: prepared.annual.map((row) => ({ ...row, eps_without_nri: row.eps_without_nri * 10 })) }
+    expect(contour(valueBundle(edited)).value).not.toBe(baseline.value)
   })
 
   it('keeps equivalent per-share units identical and still refuses a missing conversion', () => {
@@ -51,15 +60,13 @@ describe('explicit standardized bundle (W4)', () => {
       expect(prepared.units.perShareToQuoteFx).toBe(1 / multiplier)
       expect(contour(valueBundle(prepared))).toEqual(contour(baseline))
     }
-    const raw = readFileSync('public/data/NYSE-TSM.json', 'utf8')
-    const tsm = JSON.parse(raw)
+    const tsm = rawOf('NYSE:TSM')
     const missing = standardizeStock({ ...tsm, per_share_currency: 'CNY', per_share_fx_to_quote: undefined })
     const value = valueBundle(missing)
     expect(value.status).toBe('refused')
     expect(value.reasons).toContain('UNIT_UNRECONCILED')
     expect(value.marginOfSafety).toBeNull()
     expect(missing.units.issue).toBe('per-share-fx-missing')
-    expect(unitContextOf(missing.stock).issue).toBe('per-share-fx-missing')
   })
 
   it('keeps all 1,119 snapshot values stable when rebuilt from the standard bundle', () => {
@@ -77,10 +84,13 @@ describe('explicit standardized bundle (W4)', () => {
     expect(mismatches).toBe(0)
   })
 
-  it('removes the WeakMap/identity dependency itself, not just one caller', () => {
+  it('removes the hidden state and old single-stock entry from the source', () => {
     const source = readFileSync('src/lib/stockRecord.js', 'utf8')
     expect(source).not.toContain('WeakMap')
     expect(source).not.toContain('UNIT_MEMORY')
-    expect(source).not.toMatch(/supplied\s*===\s*memory\.rawAnnual/)
+    expect(source).not.toContain('_standardizedAnnual')
+    expect(source).not.toContain('_unitContext')
+    expect(source).not.toContain('unitContextOf')
+    expect(source).not.toContain('standardizedAnnual')
   })
 })

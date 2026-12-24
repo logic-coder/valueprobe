@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { publishedValue } from '../../src/lib/policy.js'
-import { toStock } from '../../src/lib/stockRecord.js'
+import { standardizeStock } from '../../src/lib/stockRecord.js'
 
 const artifact = JSON.parse(readFileSync('public/data/intrinsic/v4.json', 'utf8'))
 const entries = Object.values(artifact.entries)
@@ -35,7 +35,7 @@ describe('refused published entries have no valuation result', () => {
     expect(baseline.metrics.refused.leakedSymbols).toContain('HKSE:03690')
     for (const symbol of baseline.metrics.refused.leakedSymbols) {
       const raw = snapshot(symbol)
-      const value = publishedValue(toStock(raw), raw.financials?.annual, { rates: artifact.rates, generatedAt: artifact.generatedAt })
+      const value = publishedValue(standardizeStock(raw), { rates: artifact.rates, generatedAt: artifact.generatedAt })
       expect(value.status, symbol).toBe('refused')
       for (const field of NUMERIC_VALUATION_FIELDS) expect(Number.isFinite(value[field]), symbol + ':' + field).toBe(false)
       expect(value.reasons.length, symbol).toBeGreaterThan(0)

@@ -216,15 +216,20 @@ describe('cross-listing report', () => {
     expect(icbc.valueHInA).toBeCloseTo(icbc.valueH / icbc.fxToA, 4)
   })
 
-  it('records the same required return for both listings once the CNY reporting currency is known', () => {
-    // Both listings discount the mainland reporting currency at the same
-    // continuous CN 10y yield plus the premium, so no rate gap is left to explain.
+  it('uses each listing’s standardized amount currency for the required return', () => {
+    // The A-share amount series is CNY and the H-share series is HKD after the
+    // recorded CNY→HKD conversion. Rates follow those actual currencies; they
+    // must not be forced equal merely because both issuers report in CNY.
     const valued = artifact.crossListing.filter((row) => row.valueA != null && row.valueH != null)
     expect(valued.length).toBeGreaterThan(0)
     for (const row of valued) {
       expect(row.bridge.discountRate.a, row.id).toBe(10)
-      expect(row.bridge.discountRate.h, row.id).toBe(10)
-      expect(row.bridge.discountRate.diffPp, row.id).toBe(0)
+      expect(row.bridge.discountRate.h, row.id).toBe(10.98)
+      expect(row.bridge.discountRate.diffPp, row.id).toBe(-0.98)
+      const a = artifact.entries[row.a]
+      const h = artifact.entries[row.h]
+      expect(a.inputs.valuationCurrency, row.id).toBe('CNY')
+      expect(h.inputs.valuationCurrency, row.id).toBe('HKD')
     }
   })
 })

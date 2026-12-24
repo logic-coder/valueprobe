@@ -179,7 +179,7 @@ for (const row of symbols) {
   const project = (rows, fields) => rows.map((item) => Object.fromEntries(Object.entries(fields).map(([key, value]) => [key, typeof value === 'function' ? value(item) : item[key]])))
   let forecast = null
   const capture = (cik, stock, annual, options) => {
-    try { publishedValues.set(cik, publishedValue(stock, annual, options)) } catch { publishedValues.set(cik, { status: 'refused', reasons: ['V4_RESEARCH_INPUT_MISSING'], warnings: [], inputs: { pointEstimateAllowed: false, comparability: 'non-comparable' } }) }
+    try { publishedValues.set(cik, publishedValue(options.prepared, options)) } catch { publishedValues.set(cik, { status: 'refused', reasons: ['V4_RESEARCH_INPUT_MISSING'], warnings: [], inputs: { pointEstimateAllowed: false, comparability: 'non-comparable' } }) }
   }
   const routeEvidence = routeProof
     ? { industryRoute: { financial: routeProof.financial } }

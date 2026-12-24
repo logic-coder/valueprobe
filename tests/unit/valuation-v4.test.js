@@ -2,10 +2,13 @@ import { describe, expect, it } from 'vitest'
 import { readFileSync } from 'node:fs'
 import { presentValue, residualIncomeValue } from '../../src/lib/dcf.js'
 import { POLICY_VERSION, publishedValue } from '../../src/lib/policy.js'
-import { toStock } from '../../src/lib/stockRecord.js'
-import { evaluateV4, fundingConsistentOwnerValue, payoutCoverage, routeEvidence, v4Summary, V4_POLICY } from '../../src/lib/valuationV4.js'
+import { standardizeStock } from '../../src/lib/stockRecord.js'
+import { evaluateV4 as evaluateV4Raw, fundingConsistentOwnerValue, payoutCoverage, routeEvidence, v4Summary, V4_POLICY } from '../../src/lib/valuationV4.js'
+import { syntheticPrepared } from './helpers/prepared.js'
 import { buildV4Report } from '../../scripts/research/v4-shadow-lib.mjs'
 import { buildV4Validation, relativeIntervalScore, summarizeV4Rows } from '../../scripts/research/v4-validation-lib.mjs'
+
+const evaluateV4 = (stock, annual, options, units = {}) => evaluateV4Raw(syntheticPrepared(stock, annual, units), options)
 
 const v3 = {
   status: 'ok', value: 30, price: 20,
@@ -68,14 +71,18 @@ describe('v4 shadow valuation', () => {
     expect(short.inputs.baseTrend).toBeNull()
   })
 
-  it('uses a continuous discount and the reporting currency terminal', () => {
-    const stock = { financial_institution: false, classification_basis: 'industry', exchange_: 'NASDAQ', currency: 'HK$', fundamentals_currency: 'CNY' }
+  it('uses the standardized amount currency for discount and terminal, not a reporting-currency label', () => {
+    const stock = { financial_institution: false, classification_basis: 'industry', exchange_: 'NASDAQ', currency: 'HK$', reporting_currency: 'CNY' }
     const rates = { USD: { value: 5.01, asOf: null, source: 'snapshot' }, CNY: { value: 1.5914, asOf: null, source: 'snapshot' } }
-    const cny = evaluateV4(stock, cashAnnual, { v3, rates })
+    const cny = evaluateV4(stock, cashAnnual, { v3, rates }, { perShareCurrency: 'CNY' })
+    expect(cny.inputs.valuationCurrency).toBe('CNY')
     expect(cny.inputs.reportingCurrency).toBe('CNY')
     expect(cny.inputs.discountRate).toBe(10)
     expect(cny.inputs.terminalGrowthRate).toBe(3)
-    const usd = evaluateV4({ ...stock, fundamentals_currency: 'USD' }, cashAnnual, { v3, rates })
+    const usd = evaluateV4(stock, cashAnnual, { v3, rates }, { perShareCurrency: 'USD' })
+    expect(usd.inputs.reportingCurrency).toBe('CNY')
+    expect(usd.inputs.valuationCurrency).toBe('USD')
+    expect(usd.rateEvidence.currency).toBe('USD')
     expect(usd.inputs.discountRate).toBe(11.01)
     expect(usd.inputs.terminalGrowthRate).toBe(4)
   })
@@ -375,7 +382,7 @@ describe('v4 base diagnostics and labels', () => {
   const rates = read('public/data/rates.json')
   const published = (symbol) => {
     const raw = read(`public/data/${symbol.replace(':', '-')}.json`)
-    return { raw, value: publishedValue(toStock(raw), raw.financials?.annual, { rates: { USD: { value: Number(rates.USD.value), asOf: rates.USD.as_of, source: 'snapshot' } }, generatedAt: '2026-12-06' }) }
+    return { raw, value: publishedValue(standardizeStock(raw), { rates: { USD: { value: Number(rates.USD.value), asOf: rates.USD.as_of, source: 'snapshot' } }, generatedAt: '2026-12-06' }) }
   }
 
   it('records the faded payer, cash median and cross-check distance separately', () => {

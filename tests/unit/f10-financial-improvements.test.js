@@ -1,5 +1,8 @@
 import { describe, expect, it } from 'vitest'
-import { evaluateV4 } from '../../src/lib/valuationV4.js'
+import { evaluateV4 as evaluateV4Raw } from '../../src/lib/valuationV4.js'
+import { syntheticPrepared } from './helpers/prepared.js'
+
+const evaluateV4 = (stock, annual, options, units = {}) => evaluateV4Raw(syntheticPrepared(stock, annual, units), options)
 
 // Helper: build a minimal v3 result matching the expected input shape.
 const v3Base = (overrides = {}) => ({
@@ -21,10 +24,9 @@ const v3Base = (overrides = {}) => ({
 })
 
 describe('F09: Cross-listing consistency', () => {
-  // Same issuer, same financials → same per-share value after FX conversion.
-  // The v4ReportingCurrency function ensures both listings use the same
-  // discount rate derived from the reporting currency, not the trading currency.
-  it('uses reporting currency (not trading currency) for discount rate', () => {
+  // Same issuer, same standardized currency → same per-share value. The reporting
+  // label and the listing venue do not change the currency of the amounts discounted.
+  it('uses standardized amount currency, not listing venue or reporting label', () => {
     // A mainland issuer listed in both Shanghai and Hong Kong reports in CNY.
     // Both listings should use the same CNY-based discount rate.
     const stockA = {
@@ -45,8 +47,8 @@ describe('F09: Cross-listing consistency', () => {
       { date: '2023-12', eps_without_nri: 2.4, revenue_per_share: 12, free_cash_flow_per_share: 2.4, book_value_per_share: 24 },
     ]
     const v3 = v3Base({ growth: 5, eps: 2.4, tangibleBook: 24, years: 10 })
-    const resultA = evaluateV4(stockA, annual, { v3 })
-    const resultH = evaluateV4(stockH, annual, { v3 })
+    const resultA = evaluateV4(stockA, annual, { v3 }, { perShareCurrency: 'CNY' })
+    const resultH = evaluateV4(stockH, annual, { v3 }, { perShareCurrency: 'CNY' })
     // Both should produce the same value because they share financials.
     expect(resultA.value).toBe(resultH.value)
     expect(resultA.status).toBe('ok')

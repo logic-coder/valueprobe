@@ -1,26 +1,28 @@
 # 公开口径 v4（public policy v4）
 
+> 2026-12-24 复核修复：v4 的折现率/终值改用实际标准化每股金额币种 `valuationCurrency`；报告币种只作披露，不等于被折现金额的币种。详见 [V4_INDEPENDENT_REVIEW_REPAIR_RESULT_2026-12-24.md](V4_INDEPENDENT_REVIEW_REPAIR_RESULT_2026-12-24.md)。
+>
 > 2026-12-23 独立评审修复：现行 v4 把单位标准化、下一年的再投资时点、由证据决定的新增资本回报、独立现金核对、最终才给公开边际和逐项折现率证据一起收口。此前 D76 的“序列化水平等效基数”搬到页面试算、按折现率切换 fundingRoe、部分代理路径用同一笔现金当作独立现金等做法已退役。下文如与 [CALCULATION.md](CALCULATION.md) 的 v4 现节或 [V4_INDEPENDENT_REVIEW_REPAIR_2026-12-23.md](V4_INDEPENDENT_REVIEW_REPAIR_2026-12-23.md) 冲突，以现节和代码为准。
 
-这份文档说明 `src/lib/policy.js` 里冻结的口径。**代码是唯一事实源**：参数、拒绝码和警告码都从该模块读取；本文的数字若与 `public/data/intrinsic/v4.json` 或 `src/lib/policy.js` 不一致，以代码与发布值文件为准。`public/data/intrinsic/v1.json`、`v2.json`、`v3.json` 是已冻结的发布值，保留复现。v3 的盈利基线与增速、折现仍是 v4 的内层基线；v4 按与增长一致的派息恒等式扣减再投资并把现金只作交叉核对，再给出可比性分级，**没有替换 v3 的公式**。v4 另加盈利趋势修正、金融机构超额 ROE 久期和按报告币种的终值。
+这份文档说明 `src/lib/policy.js` 里冻结的口径。**代码是唯一事实源**：参数、拒绝码和警告码都从该模块读取；本文的数字若与 `public/data/intrinsic/v4.json` 或 `src/lib/policy.js` 不一致，以代码与发布值文件为准。`public/data/intrinsic/v1.json`、`v2.json`、`v3.json` 是已冻结的发布值，保留复现。v3 的盈利基线与增速、折现仍是 v4 的内层基线；v4 按与增长一致的派息恒等式扣减再投资并把现金只作交叉核对，再给出可比性分级，**没有替换 v3 的公式**。v4 另加盈利趋势修正、金融机构超额 ROE 久期和按标准化每股币种的终值。
 
 v4 已按所有者批准的例外在 2026-12-07 上线为默认口径，仍属实验发布。`POLICY_VERSION` 为 v4 后应用程序读取 v4 工件；替换结论、未满足条件和回滚办法见 `RELEASE_V4.md`。v3 仍是研究冻结基线：`policyValue()` 与 `POLICY_V1` 保持 v3 语义，研究脚本按 `POLICY_V3_VERSION` 取版本标签。
 
 修改 `POLICY_V4`（含其共享的 `POLICY_V1` 块）或生产算法模块源码（`valuationV4.js`、`dcf.js`、`stockRecord.js`、`riskFree.js`、`comparisonEligibility.js`）会改变发布数字。必须同时更新 `revision` 修订字段（含增量回报、留存、对称现金、趋势修正、超额 ROE 久期、连续折现、按币种终值、零增速终值）、重算并更新对应的 `POLICY_V4_HASH` / `POLICY_V1_HASH`，再运行 `npm run intrinsic`；否则 `npm run verify:data` 会以 `policy hash pinned` 失败。拒绝码与警告码只增不改：新增用新代码，不复用、不重编号。
 
-本地 v4 发布候选修订以 `POLICY_V4.revision` 为准，包含增量回报与留存、对称现金权重、阈值、财年连续性、趋势与超额 ROE 久期、连续折现、按报告币种终值、金融机构路由证据、估值可比性、零增速终值和终值披露。v4 政策哈希 `bfd058cfcdb72883f7ce297910c5657b0a52046020f73c197431fffde7accda5`，内层 v3 基线哈希 `5c2a3859dd7605cbdce1076d1ed58e1f362f61bfed41c859fcfca83458c9a91b`。`calGr2fv` 与 v1 / v2 / v3 工件冻结。
+本地 v4 发布候选修订以 `POLICY_V4.revision` 为准，包含增量回报与留存、对称现金权重、阈值、财年连续性、趋势与超额 ROE 久期、连续折现、按标准化每股币种终值、金融机构路由证据、估值可比性、零增速终值和终值披露。v4 政策哈希 `201cefad143bc74618bb4d738cb3556eb758215ba431c84290c302d7bfb23f4e`，内层 v3 基线哈希 `5c2a3859dd7605cbdce1076d1ed58e1f362f61bfed41c859fcfca83458c9a91b`。`calGr2fv` 与 v1 / v2 / v3 工件冻结。
 
 ## 1. 口径参数
 
 | 参数 | 现行值（官方 v4） | 代码常量 |
 | --- | --- | --- |
 | 内层盈利基线 | `repeatable-earnings`：官方观察使用原始年度每股收益，不构造调整后每股收益。含重大非经营项目或质量未知的年份只按 0.25 降权，且不得用于确认台阶。默认用最多五年完整财年近因加权。最近两年都必须是干净年份并确认持续盈利台阶时，改用最近三年加权（`PERSISTENT_STEP_BASE`）。跨周期均值只作为研究诊断，不再作为正式基数，新工件也不再发出 `THROUGH_CYCLE_BASE`。美股年份只有明确的正面搜索证据（`quality_facts_searched === true`，或白名单字段存在）才能把 N 记为 0 并判为干净；标记缺失、null 或显式未搜索均为未知。非美股未搜白名单质量口径（C）是按上市地给出的显式例外（NYSE、NASDAQ、AMEX、NYSEARCA、BATS 视为美股；缺上市地不享受例外），缺标记或未搜仍可 N=0 并判干净、可确认台阶。没有干净正年份、但最新年度只是质量未知且同一财年、日期明确的现金为正时，非金融企业取该年每股收益与现金中位数的较低者（`BASE_CASH_CONFIRMED`），不再向上取中点；上一年度或日期缺失的现金不得用来清除质量拒绝。已确认非经营或金融机构仍拒绝。近十二个月盈利只展示，不作为正式基数。维护性资本开支按折旧摊销计（M≈D） | `POLICY_V1.basis` / `revision.earningsBase` |
-| 一般公司公开值 | 非金融按增长一致的派息恒等式：基准日 roe 来自 trend-adjusted 盈利基数 ÷ 有形账面，取水平 ROE 或更低的边际 ROE（`REINVESTMENT_QUALITY`）。逐年 `g_t` 从起点淡出到报告币种终值（货币 3%，USD/HKD 4%），可分配比例逐年重算为 `clamp(1 − g_t / fundingROE, 0, 1)`；不再把初始派息固定到永续。没有报告派息时使用该恒等式；不可用 ROE 或 g_t 高于 ROE 时走披露的 `0.1` 补丁回退。现金中位数只作交叉核对，不混入头条：对称差距 >50% 标 `MODEL_DISAGREEMENT`，现金低于盈利 25% 或港股 invest 宽口径标 `scenario`，不降级为点估。`baseKind` 取 `owner-earnings` / `earnings-proxy`。趋势修正同前，标 `BASE_TREND_ADJUSTED` | `POLICY_V4.revision.ownerModelPath` / `cashEvidence` / `earningsTrend` / `payout` / `cashFiscalCadence` |
+| 一般公司公开值 | 非金融按增长一致的派息恒等式：基准日 roe 来自 trend-adjusted 盈利基数 ÷ 有形账面，取水平 ROE 或更低的边际 ROE（`REINVESTMENT_QUALITY`）。逐年 `g_t` 从起点淡出到标准化每股币种终值（货币 3%，USD/HKD 4%），可分配比例逐年重算为 `clamp(1 − g_t / fundingROE, 0, 1)`；不再把初始派息固定到永续。没有报告派息时使用该恒等式；不可用 ROE 或 g_t 高于 ROE 时走披露的 `0.1` 补丁回退。现金中位数只作交叉核对，不混入头条：对称差距 >50% 标 `MODEL_DISAGREEMENT`，现金低于盈利 25% 或港股 invest 宽口径标 `scenario`，不降级为点估。`baseKind` 取 `owner-earnings` / `earnings-proxy`。趋势修正同前，标 `BASE_TREND_ADJUSTED` | `POLICY_V4.revision.ownerModelPath` / `cashEvidence` / `earningsTrend` / `payout` / `cashFiscalCadence` |
 | 一般公司折现模型 | `owner`：两期折现（`presentValue`），参数与内层基线相同 | `POLICY_V1.model.nonFinancial` |
 | 金融机构模型 | `residual`：剩余收益（`residualIncomeValue`）。美联储 2026 年压力测试名单中的已核实上市主体须同时满足证券代码、SEC 申报主体 CIK 和证据生效日期 | `POLICY_V1.model.financialInstitution` / `POLICY_V4.revision.financialRouteEvidence` |
 | 第一阶段年数 | `DCF_DEFAULTS.years` = 10 | `POLICY_V1.horizon.years` |
 | 第二阶段年数 | `DCF_DEFAULTS.yearsOfTerminalGrowth` = 10 | `horizon.yearsOfTerminalGrowth` |
-| 终值增速 | 按报告币种：人民币 3%，美元、港币及其他默认 4%；起始增速归零或体制不确定不把终值归零 | `horizon.terminalGrowthRate` / `POLICY_V4.revision.terminalGrowthByReportingCurrency` / `regimeTerminal` |
+| 终值增速 | 按标准化每股币种：人民币 3%，美元、港币及其他默认 4%；起始增速归零或体制不确定不把终值归零 | `horizon.terminalGrowthRate` / `POLICY_V4.revision.terminalGrowthByValuationCurrency` / `regimeTerminal` |
 | 历史增速窗口 | 两扇已披露干净窗口先经 0% 下限与 15% 上限，取较慢的一扇；再与留存硬上限 g* 取更慢者，作为发布起点。较快窗口不再进入区间。只有一扇窗时就用那一扇，仍受同一套上限约束 | `growth.windowYears` / `revision.officialGrowth` / `growth.retention` |
 | 承保增速上限 | `MAX_UNDERWRITTEN_GROWTH` = 15%（十年窗与五年单独窗口相同） | `growth.cap` |
 | 五年作为官方窗口 | 不再设 10% 硬上限；仍标 `SHORT_HISTORY`。不再因为官方窗是五年窗就把区间向 15% 加宽 | `growth.shortHistory` = `disclose-only` |
@@ -28,10 +30,10 @@ v4 已按所有者批准的例外在 2026-12-07 上线为默认口径，仍属�
 | 拆股清洗后最短年数 | `MIN_CLEAN_YEARS` = 4 | `growth.cleanYears` |
 | 负增长 | 起点 0%，标 `REGIME_UNCERTAIN`；v4 在体制不确定且起点已归零时把终值也留在 0%，不自动恢复。v3 内层仍淡出到默认终值 4% | `growth.negative` / `POLICY_V4.revision.regimeTerminal` |
 | 无窗口、基数为正 | `zero-start`：起点 0%，终值仍 4%，标注 `NO_WINDOW_ZERO_START` | `growth.missingWindow` |
-| 折现率规则 | 全市场同一条：报告币种十年期 + 6 个百分点，再套 10%–30%。v3 内层向上取整，v4 发表值不取整，只保留四位小数，避免 4.99% 与 5.01% 跳一档。不按个股定制 WACC、beta 或折现参数 | `discount.rule` / `revision.requiredReturn` / `POLICY_V4.revision.discountRounding` |
+| 折现率规则 | 全市场同一条：按标准化每股币种的十年期 + 6 个百分点，再套 10%–30%。v3 内层向上取整，v4 发表值不取整，只保留四位小数。HKD 十年期缺失时使用有明确标注的 USD 代理。不按个股定制 WACC、beta 或折现参数 | `discount.rule` / `revision.requiredReturn` / `POLICY_V4.revision.discountRounding` |
 | 股权风险溢价 | `EQUITY_PREMIUM` = 6 个百分点 | `discount.spread` |
 | 取整 | v3 内层 `ceil`；v4 发表值连续收益率加溢价，不取整 | `discount.rounding` / `POLICY_V4.revision.discountRounding` |
-| 利率币种 | `reporting`：跟随企业报告币种。显式 ISO `reporting_currency` 优先；A 股市场默认人民币；缺失时 v4 采用 `fundamentals_currency` 的 ISO 代码（已提交港股快照因此恢复人民币）；美国上市地不代表申报币种；其余回退报价币种。港币代理美元十年期；人民币不用美债。同一企业因输入（报告币种、报表）相同而得到同一折现，不是为某对上市组合写了特例 | `discount.currency` |
+| 利率币种 | v4 用标准化后实际被折现的每股金额币种 `inputs.valuationCurrency`（通常即报价币种；港股 per-share 已按记录的 CNY→HKD 汇率换为 HKD，即使报表币种是 CNY 或 USD）。`reporting` 只作披露，不再决定 rate 或 terminal。v3 历史基线保留旧的 reportingCurrency 回退逻辑。 | `discount.currency` / `inputs.valuationCurrency` |
 | 港币代理 | `USD`：港币用美元十年期作代理 | `discount.hkdProxy` |
 | 缺失利率 | `fallback`：照常出值，回退值 + `RATE_FALLBACK` | `discount.missing` |
 | 兜底折现率 | `FALLBACK_DISCOUNT_RATE` = 10%；要求回报下限 10% | `discount.fallback` / `discount.floor` |
@@ -47,7 +49,7 @@ v4 已按所有者批准的例外在 2026-12-07 上线为默认口径，仍属�
 
 实现细节都以代码为准：
 
-- 折现率：`yieldForStock()` 按 `reportingCurrency()` 取该企业报告币种的十年期（`src/lib/riskFree.js`）→ v3 内层 `policyDiscountRate()`（ceil+6，再套 10% 下限）；v4 发表值改为 `round4(yield + 6)`，夹到 10–30。取不到该币种利率时 `policyValue()` 用 10% 兜底并加 `RATE_FALLBACK`；v4 回退仍用 10%。港币报告币种代理美元十年期；人民币报告币种只用人民币利率，不用美债。公式全市场同一条，不为单只股票或某一对 A/H 上市写例外参数。
+- 折现率：v4 的 `v4RateEvidence` 先取 `inputs.currencyBasis.valuation.code`（由标准化 bundle 的 `unitBasis.perShareCurrency` 得出），再按该币种取十年期：HKD 无本币十年期时使用 USD 代理。取不到时 v4 仍以 10% 兜底并加 `RATE_FALLBACK`；v3 内层按自己旧的 `reportingCurrency()` 规则，二者不能互相代替。此前“按标准化每股币种选 rate/terminal 但不换算 HKD 每股金额”的做法已退役。
 - 增速：官方值在 `toStock()` 时用同一套 `windowGrowth()`（低谷年向前移，十年窗至少 7 年、五年窗至少 4 年）从年度序列重算，必要时先经过 `cleanGrowth` 后缀；重算失败时为空，不再回退到快照缓存。然后 `officialGrowth()`（`policyValue()`、`buildDefaults()` 与页面播种共用）：两扇窗口都存在时，先各自经过 0% 下限与 15% 上限，取较慢的一扇；再与可持续增速 g* = max(0, RR × ROE) 取更慢者作为发布起点（金融机构不走这条留存硬约束）。RR 为 1 减去最多八年、至少三年完整财年的平均派息率；现有快照的每股分红字段普遍为空，派息不可用时不编造派息率，RR 回退为 1（只保留 15% 帽，这是最松的上限）。v4 在这层之外另行推算留存率并标 `PAYOUT_DERIVED`。留存率不看水平 ROE 而看新资本回报：最近最多五个财年的新增每股盈利 / 新增每股账面值（至少四期，新增账面 ≥ 首期 5%，新增盈利 > 0，结果 2–100）低于要求回报时，用 `1 − 增速/增量回报`（下限 0.1）并标 `REINVESTMENT_QUALITY`；取不到增量回报或高于要求回报时用水平 ROE，研究回放仍用 v3 的 RR。v4 另在官方基数上叠加趋势修正：最近五个正当财年的对数线性斜率与五年窗口同向且至少 1% 时，向拟合末值移动一半并标 `BASE_TREND_ADJUSTED`；数据不足不动。ROE 用官方混合后基数除以最近一期每股有形账面；有形账面缺失、近零或为负时 g* 不可用，不强套。g* 绑定后标 `GROWTH_ABOVE_RETENTION`。只有一扇窗口（包括仅有五年历史）时就用那一扇，仍受同一套上限约束。五年单独窗口不再另设 10% 硬上限，只标 `SHORT_HISTORY`，也不再因此把区间向 15% 加宽。十年与五年窗口符号相反，或任一窗为负时，点估计用较慢的已裁剪窗口（负窗口为 0%），标 `REGIME_UNCERTAIN`，区间可含终值 0，但不再把未采用的更快窗口重新纳入。无窗但有报告盈利且基数为正时起点取 0%、终值仍 4%，标 `SHORT_HISTORY` 与 `NO_WINDOW_ZERO_START`。长窗口为负时起点 0%，标 `REGIME_UNCERTAIN`；v3 内层淡出到默认终值 4%，v4 发表值在体制不确定时终值也留 0%；旧码 `NEGATIVE_HISTORY_ZEROED` 与 `NEGATIVE_HISTORY_GROWTH` 保留定义以读取历史工件，新发布不再发出。一年增速只供对照。不设 5% 楼板。发布起点仍为 15% 时标 `CAPPED_GROWTH`；若窗口曾触到 15%、但起点已被 g* 收紧到 15% 以下，只保留留存警告。没有报告盈利、也无法形成窗口时仍为 `NO_GROWTH`（维萨因缺未加维度的摊薄每股收益走这条，不编造，也不再用现金冒充官方基数）。
 - 公开值由 `publishedValue()` 调用 v3 的 `policyValue()`，再交给 `evaluateV4()`。v3 拒绝时保留拒绝。对非金融公司，v4 逐年用 `g_t` 和 `fundingROE` 重算派息；现金路径只作交叉核对，不混入头条。v3 的中点不沿用。值与报价之比低于 0.1 时标 `non-comparable`。其余有值记录中，现金不足、路由未核验、双模型差距超过 50%、现金路径低于盈利 25% 或 `V4_CASH_BASIS_BROAD` 时标为 `scenario`；趋势修正与超额 ROE 只是有证据的调整，不降级。金融机构连续超过要求回报的财年数（最多十年）决定剩余收益淡出期，最多延长五年并标 `EXCESS_ROE_EXTENDED`。只有 `comparable` 的 `pointEstimateAllowed` 为 true。现金核对值和 v4 公开值相差至少 25% 时，额外披露 `CASH_DIVERGENCE`。继承的 `CASH_MIDPOINT` 提示 v3 基线采用过中点，此差异仍列入 v4 的估值区间。
 - 模型：`policyModel()` 只读归一化记录上的 `financial_institution` 标记；判定启发式在同一入口 `stockRecord.js` 的 `toStock()` 里执行一次（快照 provider、浏览器与发布值文件构建共用），所以页面与 artifact 不会对同一代码给出不同模型。内层区间仍由 `valueBand()` / `residualIncomeBand()` 生成（v3 语义），v4 外层的并集规则见上表。所有 `mid` 都等于公开点估计，必须落在区间内。

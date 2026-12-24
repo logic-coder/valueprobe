@@ -55,7 +55,7 @@ const rows = covers.data.securities.map((listing) => {
     return { ...base, status: 'input-missing', v3: { status: forecast.status, value: forecast.value, reasons: forecast.reasons, warnings: forecast.warnings },
       v4: { status: 'input-missing', value: null, comparability: null, pointEstimateAllowed: false, warnings: [], reasons: forecast.reasons, signal: false } }
   }
-  const published = publishedValue(stock, annual, options)
+  const published = publishedValue(options.prepared, options)
   const publishedOk = published.status === 'ok'
   const pointEstimateAllowed = publishedOk && published.inputs?.pointEstimateAllowed === true
   const v4Signal = pointEstimateAllowed && Number(price) > 0 && published.value > price
