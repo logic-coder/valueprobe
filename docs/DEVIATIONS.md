@@ -823,3 +823,7 @@ CASH_UNAVAILABLE 24条为三年FCF中位≤0（并非要求三年全正；`norma
 ### D97 · 2026-12-24 REIT/矿业 SIC 证据：point190，valued919，signals39
 
 新增5条 SIC-backed分类（AGNC/NLY mortgage-reit financial:true；BRX/FR equity reit financial:false，因trialOnly导致INDUSTRY_MODEL_PENDING拒绝；KGC SIC1040 mining false）。结果 point187→190、scenario681→676、valued921→919、refused198→200、ROUTE_UNVERIFIED15→10、single blocker292→287。新signals NLY/KGC：retained37→39，candidate39、v3only184。v4 hash54e3…, v3 bea6…, validation ead25…，policyHashbfd不变。未改阈值；trial-only REIT拒绝为已有规则。
+
+### D98 · 2026-12-24 第二份独立评审后的实施方案
+
+在 d499203 上确认新评审的4个P1和1个P2：敏感性调用漏传 ownerEarnings/fundingRoe；17条拒估继承 v3 margin；44条港股 reporting/unitBasis 币种冲突；单位标准化依赖 WeakMap 数组引用；反推未复验外部融资。按 P0→P1→P2 收敛到统一估值上下文、拒绝字段白名单、显式标准化、币种四层、融资约束复验，验收与停止条件见 [V4_PRODUCT_INTEGRATION_REPAIR_PLAN_2026-12-24.md](V4_PRODUCT_INTEGRATION_REPAIR_PLAN_2026-12-24.md)。本轮只是方案，不改模型或阈值。
