@@ -80,7 +80,7 @@ test.describe('mobile layout', () => {
   test('phone signals use compact expandable cards with touch and keyboard', async ({ page }) => {
     await page.goto('/#/signals')
     const cards = page.locator('.signals__card')
-    await expect(cards).toHaveCount(35, { timeout: 20000 })
+    await expect(cards).toHaveCount(39, { timeout: 20000 })
     await expect(page.locator('.signals__scroll')).toBeHidden()
     await expect(page.locator('.signals__cards')).toBeVisible()
     await assertNoRootOverflow(page, 390)
@@ -109,7 +109,7 @@ test.describe('mobile layout', () => {
     await assertNoRootOverflow(page, 390)
 
     await page.setViewportSize({ width: 320, height: 844 })
-    await expect(cards).toHaveCount(35)
+    await expect(cards).toHaveCount(39)
     await assertNoRootOverflow(page, 320)
     const cardBox = await cards.first().boundingBox()
     expect(cardBox.width).toBeLessThanOrEqual(296)
