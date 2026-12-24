@@ -3,6 +3,16 @@
 // they never decide the route on their own. Each row cites the filing that states
 // the business. Add a row only with a citable source.
 export const INDUSTRY_EVIDENCE = Object.freeze({
+  // SEC SIC 6798, FY2025 10-K: mortgage REIT (agency MBS / repo financing); interest-spread business, financial route.
+  'NASDAQ:AGNC': Object.freeze({ industry: 'mortgage-reit', financial: true, source: 'https://www.sec.gov/Archives/edgar/data/1423689/000142368926000043/agnc-20251231.htm' }),
+  // SEC SIC 6798, FY2025 10-K: mortgage REIT; interest-spread business, financial route.
+  'NYSE:NLY': Object.freeze({ industry: 'mortgage-reit', financial: true, source: 'https://www.sec.gov/Archives/edgar/data/1043219/000104321926000013/nly-20251231.htm' }),
+  // SEC SIC 6798, FY2025 10-K: equity REIT (operating real-estate owner).
+  'NYSE:BRX': Object.freeze({ industry: 'reit', financial: false, source: 'https://www.sec.gov/Archives/edgar/data/1581068/000158106826000007/brx-20251231.htm' }),
+  // SEC SIC 6798, FY2025 10-K: equity REIT (operating real-estate owner).
+  'NYSE:FR': Object.freeze({ industry: 'reit', financial: false, source: 'https://www.sec.gov/Archives/edgar/data/921825/000092182526000012/fr-20251231.htm' }),
+  // SEC SIC 1040 (Gold and Silver Ores), FY2025 40-F: operating gold miner, not a financial institution.
+  'NYSE:KGC': Object.freeze({ industry: 'mining', financial: false, source: 'https://www.sec.gov/Archives/edgar/data/701818/000110465926035268/kgc-20251231x40f.htm' }),
   // SEC SIC 6411 (Insurance Agents, Brokers & Service); 10-K 2026-02-27 0001823529-26-000060 primary document.
   'NASDAQ:ACT': Object.freeze({ industry: 'insurance', financial: true, source: 'https://www.sec.gov/Archives/edgar/data/1823529/000182352926000060/act-20251231.htm' }),
   // SEC SIC (blank) (asset-manager filing); 10-K 2026-02-04 0001287750-26-000006 primary document.

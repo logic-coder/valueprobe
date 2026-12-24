@@ -5,26 +5,26 @@
   "status": "read-only-replay",
   "artifact": {
     "path": "public/data/intrinsic/v4.json",
-    "generatedAt": "2026-12-23",
+    "generatedAt": "2026-12-24",
     "policyVersion": "v4",
     "policyHash": "bfd058cfcdb72883f7ce297910c5657b0a52046020f73c197431fffde7accda5",
-    "sha256": "ecafa5209c95e4d8ce69e739219199990bbcd7d5dfedada59484e937a52c6910"
+    "sha256": "54e3b11ef516e09c9d6754cdcab6d439018dd7a714e3c7a04d25772638fb9245"
   },
   "inputs": {
     "rates": "public/data/rates.json",
     "universe": 1119
   },
   "coverage": {
-    "valued": 921,
-    "refused": 198,
-    "refusalRate": 0.176944
+    "valued": 919,
+    "refused": 200,
+    "refusalRate": 0.178731
   },
   "recordedReasonCounts": {
     "NO_EPS": 3,
     "NON_POSITIVE_EPS": 67,
     "NON_POSITIVE_BASE": 37,
     "NO_GROWTH": 116,
-    "INDUSTRY_MODEL_PENDING": 3,
+    "INDUSTRY_MODEL_PENDING": 5,
     "UNSTABLE_BASE_REGIME": 13,
     "BASE_QUALITY_INSUFFICIENT": 11,
     "UNIT_UNRECONCILED": 43,
@@ -34,42 +34,42 @@
     {
       "id": "base-quality-insufficient",
       "count": 11,
-      "shareOfRefused": 0.0556
+      "shareOfRefused": 0.055
     },
     {
       "id": "eps-data-missing",
       "count": 3,
-      "shareOfRefused": 0.0152
+      "shareOfRefused": 0.015
     },
     {
       "id": "industry-model-pending",
-      "count": 3,
-      "shareOfRefused": 0.0152
+      "count": 5,
+      "shareOfRefused": 0.025
     },
     {
       "id": "non-positive-eps",
       "count": 67,
-      "shareOfRefused": 0.3384
+      "shareOfRefused": 0.335
     },
     {
       "id": "normalized-base-nonpositive",
       "count": 37,
-      "shareOfRefused": 0.1869
+      "shareOfRefused": 0.185
     },
     {
       "id": "other",
       "count": 21,
-      "shareOfRefused": 0.1061
+      "shareOfRefused": 0.105
     },
     {
       "id": "unit-unreconciled",
       "count": 43,
-      "shareOfRefused": 0.2172
+      "shareOfRefused": 0.215
     },
     {
       "id": "unstable-base-regime",
       "count": 13,
-      "shareOfRefused": 0.0657
+      "shareOfRefused": 0.065
     }
   ],
   "reasonCombinations": [
@@ -106,12 +106,12 @@
       "count": 6
     },
     {
-      "reasons": "NO_GROWTH+BASE_QUALITY_INSUFFICIENT",
-      "count": 4
+      "reasons": "INDUSTRY_MODEL_PENDING",
+      "count": 5
     },
     {
-      "reasons": "INDUSTRY_MODEL_PENDING",
-      "count": 3
+      "reasons": "NO_GROWTH+BASE_QUALITY_INSUFFICIENT",
+      "count": 4
     },
     {
       "reasons": "NON_POSITIVE_EPS",

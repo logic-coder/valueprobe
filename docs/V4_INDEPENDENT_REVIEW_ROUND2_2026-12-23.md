@@ -22,10 +22,10 @@
 ## 终态哈希与状态
 
 - policyHash：`bfd058cfcdb72883f7ce297910c5657b0a52046020f73c197431fffde7accda5`
-- v4 工件：`ecafa5209c95e4d8ce69e739219199990bbcd7d5dfedada59484e937a52c6910`
-- 验证报告：`5e60a0595924200c3f2f1ddcb289d39499a9571df6ad5dd2a08891881d3e259a`
+- v4 工件：`54e3b11ef516e09c9d6754cdcab6d439018dd7a714e3c7a04d25772638fb9245`
+- 验证报告：`ead25c26aca36e7b1e786b2b5196de3b01e26dbabd2080079c0bb279a304ead9`
 - protocolHash：`d8f9ebd3613b3588cf632433c4f37a11c07b96e2f7d95048da4ea5adf4261c7c`
-- release score：`2b60fefd722012226bb05181b55f86bfa1fef1599a14630233459ca8a090e841`；release panel：`b911b98556daf9f6bcd5114142f563a4adb6f20061067d8ee6f587e6eed13f1e`。
+- release score：`85f06f59823b16853546c6b83b95b51d2aa203f22ab88f6d77a2e757404402f8`；release panel：`31377cb72fc078b5f6b5f5264ac08d22a2eae184fde7d9e60d2e57fc94f5315c`。
 - 终态复跑：`npm test` 116 文件 / 1112 项通过，`npm run verify` exit 0，`npm run test:e2e` 130 passed / 3 skipped，`npm run test:e2e:upload` 7 passed，`npm run research:check` exit 0，`--check-claim` 输出 `independentReviewCompleted=true`、`empiricalGatesPassed=false`。
 - 验证报告仍 `status=blocked`，阻断项 `V4_RESEARCH_PRIMARY_MARGIN_NOT_MET`、`V4_RESEARCH_SAMPLE_INSUFFICIENT`；公开主张仍 `research-preview`；`--check-claim` 的 `independentReviewCompleted=true` 而 `empiricalGatesPassed=false`。
 

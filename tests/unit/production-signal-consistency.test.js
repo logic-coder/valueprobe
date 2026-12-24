@@ -58,7 +58,7 @@ describe('production signals match delivery and the independent rule', () => {
     const expected = Object.keys(v4).filter(independentlyEligible).sort()
     const actual = qualifiedRows.map((row) => row.symbol).sort()
     expect(actual).toEqual(expected)
-    expect(actual).toHaveLength(37)
+    expect(actual).toHaveLength(39)
     const legacy = new Set(baselineSignals.rows.map((row) => row.symbol))
     expect(expected.filter((symbol) => !legacy.has(symbol))).toEqual(['NASDAQ:BPOP', 'NASDAQ:CTSH', 'NYSE:ANF', 'NYSE:DKS', 'NYSE:DVN', 'NYSE:OKE', 'NYSE:OVV', 'SHSE:601857'])
     expect(signals.summary.signals).toBe(signals.state === 'paused' ? 0 : expected.length)
@@ -104,8 +104,8 @@ describe('production signals match delivery and the independent rule', () => {
         hidden += 1
       }
     }
-    expect(comparable).toBe(184)
-    expect(hidden).toBe(1119 - 184)
+    expect(comparable).toBe(187)
+    expect(hidden).toBe(1119 - 187)
   })
 
   it('pins the named samples from the remediation handoff', () => {

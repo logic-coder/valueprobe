@@ -83,8 +83,8 @@ bishop
 ## 工件与验证
 
 - policyHash：`bfd058cfcdb72883f7ce297910c5657b0a52046020f73c197431fffde7accda5`
-- v4 工件 SHA-256：`ecafa5209c95e4d8ce69e739219199990bbcd7d5dfedada59484e937a52c6910`
-- 验证报告 SHA-256：`5e60a0595924200c3f2f1ddcb289d39499a9571df6ad5dd2a08891881d3e259a`
+- v4 工件 SHA-256：`54e3b11ef516e09c9d6754cdcab6d439018dd7a714e3c7a04d25772638fb9245`
+- 验证报告 SHA-256：`ead25c26aca36e7b1e786b2b5196de3b01e26dbabd2080079c0bb279a304ead9`
 - publish batch：`d0b5b45f170b0e02ba3ef40f380f22bf2321dd58a677db046923c305b7090787`
 - 新前瞻登记：`scripts/research/v4-option3-v44-forward-shadow-ledger-2026-12-23-v3.json` 与 `...protocol-2026-12-23-v3.json`（旧 12-23 v2、12-21 v1 保留；`224` 个基线信号、`35` 个候选、`189` 个仅 V3）。`signals.json` 保持 paused，当前 rows 0、lastQualified 35。
 - 验证命令：`npm test` **116 文件 / 1112 项全过**；`npm run verify` 全链通过（lint、单测、17 项 real-company、signals:check、verify:data、static smoke）；`npm run test:e2e` **130 passed / 3 skipped**；`npm run test:e2e:upload` **7 passed**；`npm run research:v4:research:check`、`npm run research:check` 通过；`node ValueProbe-4dc1f9a-audit.js` exit 0（16 条重放一致）；`--check-claim` 为 research-preview。审计脚本保留旧的 `equivalentLevelBase` 对照公式，所以 `Default mismatch` 行仍会报旧式差异；现值验收以 `tests/unit/v4-independent-review.test.js` 的 15 项为准。

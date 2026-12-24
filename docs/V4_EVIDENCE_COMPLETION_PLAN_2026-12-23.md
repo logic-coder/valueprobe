@@ -122,3 +122,8 @@ NASDAQ:FANG 的 OCF fact 齐全（2023 5.92b、2024 6.413b、2025 8.758b），�
 为 22 家 SEC 可核的美国金融公司补 `INDUSTRY_EVIDENCE`（source：最新10-K/20-F primary document；SIC：6021/6022 银行、6311 life、6331/6351/6361/6411 insurance、6211 broker、6141 consumer-finance；ARCC 无SIC但10-K为BDC，按 asset-manager）。都设 `financial:true`（JXN/LNC/PRI life:true）。未纳入 SIC6798 REIT、KGC矿业和HK金融10家（需另核）。
 
 结果：**point 165→187（+22）**，scenario703→681，valued921不变；route_unverified 42→20（single37→15）。`v4.json` hash `ecafa520…`；policyHash 仍bfd。v3-current重算为31eb…但 baseline/候选等指标未变（223/215/188?）；signals.json由35条lastQualified变37（新 JXN、LNC），state仍paused/rows0；`pipeline`/ledger candidate35→37, v3only188→186。验证门仍blocked且关键数值不变。签署的review artifactHashes随之更新为panel b911…、score2b60…，validation 5e60…。
+
+
+### 第十七轮：REIT/矿业分类再加5条：AGNC/NLY/KGC回点、BRX/FR转trial-only
+
+按 SEC SIC6798 的10-K：AGNC、NLY 是 mortgage REIT（financial:true，继续 residual）；BRX、FR 是 equity REIT（按 O/WELL 先例 financial:false, industry=reit）；KGC 是 SIC1040 金矿（financial:false）。实际结果：AGNC、NLY、KGC 从 scenario→point；BRX、FR 因 industry=reit 被现有 `trialOnlyIndustries` 规则判 `INDUSTRY_MODEL_PENDING` 拒绝（valued 921→919、refused198→200，trial only 也计入 refused）。point187→190、scenario681→676；single blocker292→287，route-unverified15→10。retained signals37→39（新增 NLY、KGC）；v3only186→184，candidate39，baseline223/215不变。验证仍 blocked且关键数值不变。最终hash v4 54e3…、v3 bea6…、validation ead25…、score85f0…、panel31377…。

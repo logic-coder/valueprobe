@@ -99,34 +99,34 @@
   "sources": {
     "signals": {
       "file": "public/data/signals.json",
-      "sha256": "e0633ac5d71834ba73ea4fabe26336667c8d2e81bdbe5f9310dbac976733ba44"
+      "sha256": "43aa743da7f1de60f614ec5b1ff2ec3fba6b4fa8388cca44fa14dafc9c837028"
     },
     "v3Comparator": {
       "file": "public/data/intrinsic/v3-current.json",
-      "sha256": "31eb93c6bccbbedffcd527e25aba920edc19b9839451073226e1f095a3fbb0ea"
+      "sha256": "bea6d5d8f9215714184afae082922527767a989895fcb36610d0a6b1375169f7"
     },
     "v4": {
       "file": "public/data/intrinsic/v4.json",
-      "sha256": "ecafa5209c95e4d8ce69e739219199990bbcd7d5dfedada59484e937a52c6910"
+      "sha256": "54e3b11ef516e09c9d6754cdcab6d439018dd7a714e3c7a04d25772638fb9245"
     },
     "manifest": {
       "file": "public/data/manifest.json",
-      "sha256": "b7d4d76208e08e7ddd6da528a1c189d67560763918025bd8ded3a1e5f1a6e86d"
+      "sha256": "00b7802dd21cd02e18a985ea8df339aa163971997c029620c4b007cbf210da6b"
     },
     "publish": {
       "file": "public/data/publish.json",
-      "sha256": "571ac85d77c0fc43c7a4aa44d91b7da3cd16faaedf9cb8df42eaa55b86decf4f"
+      "sha256": "5a9da80fe53b364db620d540829102359662e0db8d81d6664bac553a187c875c"
     }
   },
   "summary": {
     "universe": 1119,
-    "valued": 921,
+    "valued": 919,
     "baselineSignals": 223,
     "baselineIssuerClusters": 215,
-    "candidateSignals": 37,
-    "candidateIssuerClusters": 37,
-    "v3OnlySignals": 186,
-    "candidatePointEstimateAllowed": 37,
+    "candidateSignals": 39,
+    "candidateIssuerClusters": 39,
+    "v3OnlySignals": 184,
+    "candidatePointEstimateAllowed": 39,
     "linkedCandidateIssuerGroups": [],
     "duplicateCandidateIssuerGroups": [],
     "awaitingOutcome": 223,
@@ -2858,14 +2858,14 @@
       "v3Value": 27.44,
       "v3Margin": 0.3294,
       "v4Value": 24.35,
-      "anchorValue": null,
-      "anchorSource": null,
-      "anchoredMargin": null,
-      "pointEstimateAllowed": false,
-      "comparability": "scenario",
+      "anchorValue": 24.35,
+      "anchorSource": "v4",
+      "anchoredMargin": 0.2444,
+      "pointEstimateAllowed": true,
+      "comparability": "comparable",
       "discountRatePct": 10.98,
       "baselineSignal": true,
-      "candidateSignal": false,
+      "candidateSignal": true,
       "issuerKey": "SYMBOL:NYSE:KGC",
       "outcomeStatus": "awaiting-maturity"
     },
@@ -3299,14 +3299,14 @@
       "v3Value": 21.1,
       "v3Margin": 0.1697,
       "v4Value": 20.84,
-      "anchorValue": null,
-      "anchorSource": null,
-      "anchoredMargin": null,
-      "pointEstimateAllowed": false,
-      "comparability": "scenario",
+      "anchorValue": 20.84,
+      "anchorSource": "v4",
+      "anchoredMargin": 0.1593,
+      "pointEstimateAllowed": true,
+      "comparability": "comparable",
       "discountRatePct": 10.98,
       "baselineSignal": true,
-      "candidateSignal": false,
+      "candidateSignal": true,
       "issuerKey": "SYMBOL:NYSE:NLY",
       "outcomeStatus": "awaiting-maturity"
     },
@@ -4844,6 +4844,6 @@
       "outcomeStatus": "awaiting-maturity"
     }
   ],
-  "batch": "30ace97119a42dd58c4e5b5d903df49c635706647cd60079ed5128954f53218a",
-  "previousBatch": "133002684fc001a391c5055c05bac20b75d81739202470f8fac632367b3eda77"
+  "batch": "4e1d384b49d234730f9f4123773228cacb9a63a0f910bbff54deacc3895d8b68",
+  "previousBatch": "30ace97119a42dd58c4e5b5d903df49c635706647cd60079ed5128954f53218a"
 }

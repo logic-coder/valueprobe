@@ -1,18 +1,18 @@
 {
   "schemaVersion": 1,
   "kind": "v4-evidence-gap-ledger",
-  "generatedAt": "2026-12-23",
+  "generatedAt": "2026-12-24",
   "sources": {
-    "artifactSha256": "ecafa5209c95e4d8ce69e739219199990bbcd7d5dfedada59484e937a52c6910",
-    "validationSha256": "7e7adc7cf8408fe73144d54bcaad12c645736f46bf66d6316947100da6737893",
+    "artifactSha256": "54e3b11ef516e09c9d6754cdcab6d439018dd7a714e3c7a04d25772638fb9245",
+    "validationSha256": "ead25c26aca36e7b1e786b2b5196de3b01e26dbabd2080079c0bb279a304ead9",
     "policyHash": "bfd058cfcdb72883f7ce297910c5657b0a52046020f73c197431fffde7accda5"
   },
   "summary": {
     "universe": 1119,
-    "valued": 921,
-    "pointEstimateAllowed": 187,
-    "nonPoint": 734,
-    "scenario": 681,
+    "valued": 919,
+    "pointEstimateAllowed": 190,
+    "nonPoint": 729,
+    "scenario": 676,
     "nonComparable": 53,
     "blockerCounts": {
       "FUNDING_ROE_LEVEL_ONLY": 314,
@@ -24,22 +24,22 @@
       "TINY_PRICED_BASE": 53,
       "CASH_BASIS_BROAD": 34,
       "GROWTH_EXCEEDS_FUNDING_ROE": 22,
-      "ROUTE_UNVERIFIED": 20
+      "ROUTE_UNVERIFIED": 15
     },
     "singleBlockerCounts": {
       "FUNDING_ROE_LEVEL_ONLY": 128,
       "PROXY_PATH": 44,
       "CASH_UNAVAILABLE": 44,
       "MODEL_DISAGREEMENT": 38,
-      "ROUTE_UNVERIFIED": 15,
       "CASH_SHORTFALL": 13,
+      "ROUTE_UNVERIFIED": 10,
       "CASH_BASIS_BROAD": 4,
       "GROWTH_EXCEEDS_FUNDING_ROE": 4,
       "TINY_PRICED_BASE": 2
     },
-    "singleBlocker": 292,
+    "singleBlocker": 287,
     "multiOrUnknownBlocker": 442,
-    "pointCeilingIfEverySingleBlockerIsResolved": 479
+    "pointCeilingIfEverySingleBlockerIsResolved": 477
   },
   "releaseSample": {
     "universe": 194,
@@ -48,7 +48,7 @@
     "reasons": {
       "MODEL_DISAGREEMENT": 52,
       "CASH_UNAVAILABLE": 12,
-      "ROUTE_UNVERIFIED": 23,
+      "ROUTE_UNVERIFIED": 22,
       "V4_RESEARCH_INPUT_MISSING": 43,
       "TINY_PRICED_BASE": 7,
       "V4_RESEARCH_NON_CONSECUTIVE_HISTORY": 17
@@ -485,13 +485,6 @@
       "comparability": "scenario",
       "blockers": [
         "FUNDING_ROE_LEVEL_ONLY"
-      ]
-    },
-    {
-      "symbol": "NASDAQ:AGNC",
-      "comparability": "scenario",
-      "blockers": [
-        "ROUTE_UNVERIFIED"
       ]
     },
     {
@@ -2457,13 +2450,6 @@
       ]
     },
     {
-      "symbol": "NYSE:BRX",
-      "comparability": "scenario",
-      "blockers": [
-        "ROUTE_UNVERIFIED"
-      ]
-    },
-    {
       "symbol": "NYSE:BSX",
       "comparability": "scenario",
       "blockers": [
@@ -3328,13 +3314,6 @@
       ]
     },
     {
-      "symbol": "NYSE:FR",
-      "comparability": "scenario",
-      "blockers": [
-        "ROUTE_UNVERIFIED"
-      ]
-    },
-    {
       "symbol": "NYSE:FRT",
       "comparability": "scenario",
       "blockers": [
@@ -3789,13 +3768,6 @@
       "blockers": [
         "ROUTE_UNVERIFIED",
         "MODEL_DISAGREEMENT"
-      ]
-    },
-    {
-      "symbol": "NYSE:KGC",
-      "comparability": "scenario",
-      "blockers": [
-        "ROUTE_UNVERIFIED"
       ]
     },
     {
@@ -4263,13 +4235,6 @@
       "comparability": "scenario",
       "blockers": [
         "FUNDING_ROE_LEVEL_ONLY"
-      ]
-    },
-    {
-      "symbol": "NYSE:NLY",
-      "comparability": "scenario",
-      "blockers": [
-        "ROUTE_UNVERIFIED"
       ]
     },
     {

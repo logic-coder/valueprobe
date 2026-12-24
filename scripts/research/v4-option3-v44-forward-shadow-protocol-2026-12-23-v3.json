@@ -6,7 +6,7 @@
   "registeredAt": "2026-12-23T06:48:01.854Z",
   "ledger": {
     "file": "scripts/research/v4-option3-v44-forward-shadow-ledger-2026-12-23-v3.json",
-    "sha256": "06a5990a3dc5eb6b8f727e0e512eb37ab73026322b2f93bbb3d89c5fa24c8b72",
+    "sha256": "b7ee48064c0da3a49e85ceb8dfee028d2e2c40fb1e0e5fc84c293fb9d3b86aaa",
     "rows": 224,
     "candidateSignals": 35,
     "baselineSignals": 224
@@ -22,25 +22,25 @@
   "entryAt": "2026-12-23",
   "cohort": {
     "name": "ValueProbe independent-review repair snapshot 2026-12-23 — V4.4 forward shadow",
-    "population": "Every baseline V3-positive signal on this snapshot (223), plus the whole current V4.4 active signal list (37, all a strict subset of baseline). 37 candidate issuer clusters, 215 baseline issuer clusters; 186 V3-only signals are retained in the union.",
-    "candidateSignals": 37,
-    "candidateIssuerClusters": 37,
+    "population": "Every baseline V3-positive signal on this snapshot (223), plus the whole current V4.4 active signal list (39, all a strict subset of baseline). 39 candidate issuer clusters, 215 baseline issuer clusters; 184 V3-only signals are retained in the union.",
+    "candidateSignals": 39,
+    "candidateIssuerClusters": 39,
     "baselineSignals": 223,
     "baselineIssuerClusters": 215,
-    "v3OnlySignals": 186,
-    "pointEstimateAllowedCandidateSignals": 37,
-    "cohortRule": "No outcome-based or after-the-fact filtering. All 223 baseline V3-positive rows remain, including the 186 filtered out by V4.4; no replacements or additions after registration. Snapshot is the model-repair batch 30ace97119a42dd58c4e5b5d903df49c635706647cd60079ed5128954f53218a.",
+    "v3OnlySignals": 184,
+    "pointEstimateAllowedCandidateSignals": 39,
+    "cohortRule": "No outcome-based or after-the-fact filtering. All 223 baseline V3-positive rows remain, including the 184 filtered out by V4.4; no replacements or additions after registration. Snapshot is the model-repair batch 4e1d384b49d234730f9f4123773228cacb9a63a0f910bbff54deacc3895d8b68.",
     "sourceSignals": {
       "file": "public/data/signals.json",
-      "sha256": "e0633ac5d71834ba73ea4fabe26336667c8d2e81bdbe5f9310dbac976733ba44"
+      "sha256": "43aa743da7f1de60f614ec5b1ff2ec3fba6b4fa8388cca44fa14dafc9c837028"
     },
     "sourceBaseline": {
       "file": "public/data/intrinsic/v3-current.json",
-      "sha256": "31eb93c6bccbbedffcd527e25aba920edc19b9839451073226e1f095a3fbb0ea"
+      "sha256": "bea6d5d8f9215714184afae082922527767a989895fcb36610d0a6b1375169f7"
     },
     "sourceV4": {
       "file": "public/data/intrinsic/v4.json",
-      "sha256": "ecafa5209c95e4d8ce69e739219199990bbcd7d5dfedada59484e937a52c6910"
+      "sha256": "54e3b11ef516e09c9d6754cdcab6d439018dd7a714e3c7a04d25772638fb9245"
     },
     "issuerClustering": "Use ledger issuerKey: v4.crossListing A/H pairs share ISSUER:<id>; all other symbols are singletons. 0 linked candidate issuer groups; no duplicate candidate issuer group at this snapshot."
   },
@@ -126,9 +126,9 @@
   "preReadGateInputs": {
     "universe": 1119,
     "quoteMatchedEntryRows": 1119,
-    "valued": 921,
-    "refused": 198,
-    "maximumRefusalRateObserved": 0.1769436997319035,
+    "valued": 919,
+    "refused": 200,
+    "maximumRefusalRateObserved": 0.17873100983020554,
     "maximumRefusalRatePasses": true,
     "comparisonCoverageSizingPasses": true,
     "minimumResolvedSignals": "pending outcomes",

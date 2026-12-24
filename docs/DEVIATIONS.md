@@ -819,3 +819,7 @@ CASH_UNAVAILABLE 24条为三年FCF中位≤0（并非要求三年全正；`norma
 ### D96 · 2026-12-23 22家美国金融公司补SEC SIC行业证据，point 165→187
 
 新增 INDUSTRY_EVIDENCE 22家（source latest 10-K, SIC categories; financial true；SIC6798/KGC/HK金融暂未纳）。v4 point165→187 (+22), scenario703→681, route_warnings42→20, single blocker314→292. 新signals JXN/LNC: lastQualified 35→37 (state paused, rows0), candidates35→37, baseline223/clusters215/v3only186 unchanged from previous. validation overlay hashes update; status remains blocked. 未改阈值。
+
+### D97 · 2026-12-24 REIT/矿业 SIC 证据：point190，valued919，signals39
+
+新增5条 SIC-backed分类（AGNC/NLY mortgage-reit financial:true；BRX/FR equity reit financial:false，因trialOnly导致INDUSTRY_MODEL_PENDING拒绝；KGC SIC1040 mining false）。结果 point187→190、scenario681→676、valued921→919、refused198→200、ROUTE_UNVERIFIED15→10、single blocker292→287。新signals NLY/KGC：retained37→39，candidate39、v3only184。v4 hash54e3…, v3 bea6…, validation ead25…，policyHashbfd不变。未改阈值；trial-only REIT拒绝为已有规则。

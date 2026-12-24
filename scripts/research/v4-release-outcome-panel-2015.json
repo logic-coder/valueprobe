@@ -1503997,7 +1503997,6 @@
           "warnings": [
             "SHORT_HISTORY",
             "NO_WINDOW_ZERO_START",
-            "CLASSIFICATION_UNVERIFIED",
             "NORMALIZED_EPS",
             "CASH_PERIOD_LAG"
           ],
@@ -1526146,9 +1526145,9 @@
           "epsBase": null,
           "growth": null,
           "discountRate": 10,
-          "model": "residual",
+          "model": "owner",
           "kernel": {
-            "model": "residual",
+            "model": "owner",
             "base": null,
             "growthPct": null,
             "discountRatePct": 10,
@@ -1526166,10 +1526165,12 @@
           "status": "refused",
           "reasons": [
             "NON_POSITIVE_BASE",
-            "NO_GROWTH"
+            "NO_GROWTH",
+            "INDUSTRY_MODEL_PENDING"
           ],
           "warnings": [
             "PRICE_MISSING",
+            "MODEL_CAVEAT",
             "CASH_PERIOD_LAG"
           ],
           "price": null,

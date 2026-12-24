@@ -178,8 +178,8 @@ describe('independent review repair acceptance', () => {
   })
 
   it('re-evaluates the old v3 cash veto in v4 and records coverage truthfully', () => {
-    expect(artifact.coverage.valued).toBe(921)
-    expect(artifact.coverage.refused).toBe(198)
+    expect(artifact.coverage.valued).toBe(919)
+    expect(artifact.coverage.refused).toBe(200)
     const cart = artifact.entries['NASDAQ:CART']
     expect(cart.status).toBe('ok')
     expect(cart.reasons).not.toContain('CASH_UNRECONCILED')

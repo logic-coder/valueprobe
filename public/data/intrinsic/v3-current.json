@@ -2,7 +2,7 @@
   "schema": 1,
   "policyVersion": "v3",
   "policyHash": "5c2a3859dd7605cbdce1076d1ed58e1f362f61bfed41c859fcfca83458c9a91b",
-  "generatedAt": "2026-12-23",
+  "generatedAt": "2026-12-24",
   "rates": {
     "asOf": "2026-12-21",
     "CNY": {
@@ -28,14 +28,14 @@
     "missing": []
   },
   "coverage": {
-    "valued": 898,
-    "refused": 221,
+    "valued": 896,
+    "refused": 223,
     "reasons": {
       "NO_EPS": 3,
       "NON_POSITIVE_EPS": 67,
       "NON_POSITIVE_BASE": 37,
       "NO_GROWTH": 116,
-      "INDUSTRY_MODEL_PENDING": 3,
+      "INDUSTRY_MODEL_PENDING": 5,
       "CASH_UNRECONCILED": 44,
       "UNSTABLE_BASE_REGIME": 13,
       "BASE_QUALITY_INSUFFICIENT": 11,
@@ -50,8 +50,7 @@
       "STALE_PRICE": 2,
       "STALE_DATA": 198,
       "EARNINGS_DATE_UNKNOWN": 6,
-      "CLASSIFICATION_UNVERIFIED": 3,
-      "MODEL_CAVEAT": 3,
+      "MODEL_CAVEAT": 5,
       "CASH_DIVERGENCE": 124,
       "CASH_MIDPOINT": 140,
       "NORMALIZED_EPS": 477,
@@ -69,8 +68,8 @@
       "BASE_CASH_CONFIRMED": 8
     },
     "models": {
-      "owner": 1022,
-      "residual": 97
+      "owner": 1024,
+      "residual": 95
     },
     "currencies": {
       "CNY": 50,
@@ -6132,7 +6131,6 @@
       "marginOfSafety": 10.59,
       "reasons": [],
       "warnings": [
-        "CLASSIFICATION_UNVERIFIED",
         "NORMALIZED_EPS",
         "REGIME_UNCERTAIN",
         "CASH_PERIOD_LAG"
@@ -6186,8 +6184,8 @@
           "source": "snapshot",
           "proxy": null
         },
-        "classification": "columns",
-        "industry": null,
+        "classification": "industry",
+        "industry": "mortgage-reit",
         "unitBasis": {
           "quoteCurrency": "USD",
           "reportingCurrency": "USD",
@@ -43693,25 +43691,23 @@
     "NYSE:BRX": {
       "symbol": "NYSE:BRX",
       "name": "Brixmor Property Group Inc.",
-      "status": "ok",
-      "value": 9.99,
-      "band": {
-        "low": 9.28,
-        "mid": 9.99,
-        "high": 10.83
-      },
+      "status": "refused",
+      "value": null,
+      "band": null,
       "terminalShare": null,
       "cash": null,
       "price": 29.46,
       "priceDate": "2026-12-18",
-      "marginOfSafety": -194.89,
-      "reasons": [],
+      "marginOfSafety": null,
+      "reasons": [
+        "INDUSTRY_MODEL_PENDING"
+      ],
       "warnings": [
-        "CLASSIFICATION_UNVERIFIED",
+        "MODEL_CAVEAT",
         "CASH_PERIOD_LAG"
       ],
       "inputs": {
-        "model": "residual",
+        "model": "owner",
         "basis": "repeatable-earnings",
         "eps": 1.1307,
         "epsLatest": 1.38,
@@ -43738,7 +43734,7 @@
         "growthCap": 15,
         "growth10": 3.59,
         "growth5": 24.98,
-        "sustainableGrowth": null,
+        "sustainableGrowth": 11.5647,
         "payoutRatio": null,
         "retentionBound": false,
         "regimeUncertain": false,
@@ -43759,8 +43755,8 @@
           "source": "snapshot",
           "proxy": null
         },
-        "classification": "columns",
-        "industry": null,
+        "classification": "industry",
+        "industry": "reit",
         "unitBasis": {
           "quoteCurrency": "USD",
           "reportingCurrency": "USD",
@@ -57339,26 +57335,24 @@
     "NYSE:FR": {
       "symbol": "NYSE:FR",
       "name": "FIRST INDUSTRIAL REALTY TRUST, INC.",
-      "status": "ok",
-      "value": 20.02,
-      "band": {
-        "low": 18.56,
-        "mid": 20.02,
-        "high": 21.7
-      },
+      "status": "refused",
+      "value": null,
+      "band": null,
       "terminalShare": null,
       "cash": null,
       "price": 55.32,
       "priceDate": "2026-12-18",
-      "marginOfSafety": -176.32,
-      "reasons": [],
+      "marginOfSafety": null,
+      "reasons": [
+        "INDUSTRY_MODEL_PENDING"
+      ],
       "warnings": [
         "STALE_DATA",
-        "CLASSIFICATION_UNVERIFIED",
+        "MODEL_CAVEAT",
         "CASH_PERIOD_LAG"
       ],
       "inputs": {
-        "model": "residual",
+        "model": "owner",
         "basis": "repeatable-earnings",
         "eps": 2.118,
         "epsLatest": 2.75,
@@ -57385,7 +57379,7 @@
         "growthCap": 15,
         "growth10": 6.62,
         "growth5": 4.1,
-        "sustainableGrowth": null,
+        "sustainableGrowth": 10.2926,
         "payoutRatio": null,
         "retentionBound": false,
         "regimeUncertain": false,
@@ -57406,8 +57400,8 @@
           "source": "snapshot",
           "proxy": null
         },
-        "classification": "columns",
-        "industry": null,
+        "classification": "industry",
+        "industry": "reit",
         "unitBasis": {
           "quoteCurrency": "USD",
           "reportingCurrency": "USD",
@@ -65144,8 +65138,8 @@
           "source": "snapshot",
           "proxy": null
         },
-        "classification": "none",
-        "industry": null,
+        "classification": "industry",
+        "industry": "mining",
         "unitBasis": {
           "quoteCurrency": "USD",
           "reportingCurrency": "USD",
@@ -72621,8 +72615,8 @@
           "source": "snapshot",
           "proxy": null
         },
-        "classification": "columns",
-        "industry": null,
+        "classification": "industry",
+        "industry": "mortgage-reit",
         "unitBasis": {
           "quoteCurrency": "USD",
           "reportingCurrency": "USD",

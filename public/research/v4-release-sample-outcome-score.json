@@ -17,7 +17,7 @@
     "status": "invalid",
     "reason": "v3 cashProxy was substituted for the genuine policyValue replay baseline"
   },
-  "panelSha256": "efdbf54436b06de550f6b82daf859766bb46e29a1724edde797bffd32db70470",
+  "panelSha256": "99ae79483b35dde1f702bd0a4bc4ef03999451a1c58fc693c2769d2c5ed640c4",
   "universe": 194,
   "v3Replay": {
     "comparable": 105,
@@ -3507,7 +3507,6 @@
       "v3Warnings": [
         "SHORT_HISTORY",
         "NO_WINDOW_ZERO_START",
-        "CLASSIFICATION_UNVERIFIED",
         "NORMALIZED_EPS",
         "CASH_PERIOD_LAG"
       ],
@@ -3564,14 +3563,12 @@
         "signal": false,
         "signalMargin": null,
         "signalResolved": false,
-        "comparability": "scenario",
+        "comparability": "comparable",
         "warnings": [
           "SHORT_HISTORY",
           "NO_WINDOW_ZERO_START",
-          "CLASSIFICATION_UNVERIFIED",
           "NORMALIZED_EPS",
           "CASH_PERIOD_LAG",
-          "ROUTE_UNVERIFIED",
           "DISCOUNT_FLOOR_APPLIED"
         ],
         "refusalReasons": []
@@ -18771,10 +18768,12 @@
       "v3Status": "refused",
       "v3Reasons": [
         "NON_POSITIVE_BASE",
-        "NO_GROWTH"
+        "NO_GROWTH",
+        "INDUSTRY_MODEL_PENDING"
       ],
       "v3Warnings": [
         "PRICE_MISSING",
+        "MODEL_CAVEAT",
         "CASH_PERIOD_LAG"
       ],
       "cashWeight": 0.5,
@@ -18835,11 +18834,13 @@
         "comparability": null,
         "warnings": [
           "PRICE_MISSING",
+          "MODEL_CAVEAT",
           "CASH_PERIOD_LAG"
         ],
         "refusalReasons": [
           "NON_POSITIVE_BASE",
-          "NO_GROWTH"
+          "NO_GROWTH",
+          "INDUSTRY_MODEL_PENDING"
         ]
       }
     },
@@ -29114,7 +29115,6 @@
       "v3Warnings": [
         "SHORT_HISTORY",
         "NO_WINDOW_ZERO_START",
-        "CLASSIFICATION_UNVERIFIED",
         "NORMALIZED_EPS",
         "CASH_PERIOD_LAG"
       ],
@@ -29186,7 +29186,6 @@
       "v3Warnings": [
         "SHORT_HISTORY",
         "NO_WINDOW_ZERO_START",
-        "CLASSIFICATION_UNVERIFIED",
         "NORMALIZED_EPS",
         "CASH_PERIOD_LAG"
       ],
@@ -29212,14 +29211,12 @@
       "signal": false,
       "signalMargin": null,
       "signalResolved": false,
-      "comparability": "scenario",
+      "comparability": "comparable",
       "warnings": [
         "SHORT_HISTORY",
         "NO_WINDOW_ZERO_START",
-        "CLASSIFICATION_UNVERIFIED",
         "NORMALIZED_EPS",
         "CASH_PERIOD_LAG",
-        "ROUTE_UNVERIFIED",
         "DISCOUNT_FLOOR_APPLIED"
       ],
       "refusalReasons": [],
@@ -54746,10 +54743,12 @@
       "v3Status": "refused",
       "v3Reasons": [
         "NON_POSITIVE_BASE",
-        "NO_GROWTH"
+        "NO_GROWTH",
+        "INDUSTRY_MODEL_PENDING"
       ],
       "v3Warnings": [
         "PRICE_MISSING",
+        "MODEL_CAVEAT",
         "CASH_PERIOD_LAG"
       ],
       "cashWeight": 0.5,
@@ -54814,10 +54813,12 @@
       "v3Status": "refused",
       "v3Reasons": [
         "NON_POSITIVE_BASE",
-        "NO_GROWTH"
+        "NO_GROWTH",
+        "INDUSTRY_MODEL_PENDING"
       ],
       "v3Warnings": [
         "PRICE_MISSING",
+        "MODEL_CAVEAT",
         "CASH_PERIOD_LAG"
       ],
       "cashWeight": 0.5,
@@ -54845,11 +54846,13 @@
       "comparability": null,
       "warnings": [
         "PRICE_MISSING",
+        "MODEL_CAVEAT",
         "CASH_PERIOD_LAG"
       ],
       "refusalReasons": [
         "NON_POSITIVE_BASE",
-        "NO_GROWTH"
+        "NO_GROWTH",
+        "INDUSTRY_MODEL_PENDING"
       ],
       "outcome": {
         "status": "unresolved",
