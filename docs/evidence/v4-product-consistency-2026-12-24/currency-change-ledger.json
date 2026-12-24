@@ -1,0 +1,346 @@
+{
+  "kind": "v4-currency-evidence-change-ledger",
+  "date": "2026-12-24",
+  "baselineArtifactSha256": "54e3b11ef516e09c9d6754cdcab6d439018dd7a714e3c7a04d25772638fb9245",
+  "artifactSha256": "a1856e6fe988e3fbdc74abc83d120dd1a3cb08b55db9875fac22d5b3c07d7615",
+  "policyHashBefore": "bfd058cfcdb72883f7ce297910c5657b0a52046020f73c197431fffde7accda5",
+  "policyHashAfter": "a745544d731a847b08d324454e1844da9b6c713748c08a270a9b7cf26986657d",
+  "countsBefore": {
+    "valued": 919,
+    "refused": 200,
+    "comparable": 190,
+    "scenario": 676,
+    "nonComparable": 53,
+    "pointEstimateAllowed": 190,
+    "officialMargin": 187
+  },
+  "countsAfter": {
+    "valued": 918,
+    "refused": 201,
+    "comparable": 190,
+    "scenario": 674,
+    "nonComparable": 54,
+    "pointEstimateAllowed": 190,
+    "officialMargin": 187
+  },
+  "valueChanged": 11,
+  "becameRefused": 1,
+  "changes": [
+    {
+      "symbol": "HKSE:00001",
+      "name": "长和",
+      "kind": "became-refused",
+      "before": {
+        "value": 13.98,
+        "discountRate": 10,
+        "terminalGrowthRate": 3,
+        "comparability": "scenario"
+      },
+      "after": {
+        "status": "refused",
+        "value": null,
+        "reasons": [
+          "V4_NO_POSITIVE_VALUE"
+        ]
+      },
+      "currencyBasis": null
+    },
+    {
+      "symbol": "HKSE:00002",
+      "name": "中电控股",
+      "kind": "value-changed",
+      "before": {
+        "value": 42.94,
+        "discountRate": 10,
+        "terminalGrowthRate": 3,
+        "comparability": "scenario",
+        "pointEstimateAllowed": false,
+        "marginOfSafety": null
+      },
+      "after": {
+        "value": 37.48,
+        "discountRate": 10.98,
+        "terminalGrowthRate": 4,
+        "comparability": "scenario",
+        "pointEstimateAllowed": false,
+        "marginOfSafety": null
+      },
+      "reportingCurrency": "HKD",
+      "unitBasisReportingCurrency": "HKD",
+      "currencyBasis": {
+        "reporting": "HKD",
+        "valuation": "HKD"
+      }
+    },
+    {
+      "symbol": "HKSE:00005",
+      "name": "汇丰控股",
+      "kind": "value-changed",
+      "before": {
+        "value": 97.83,
+        "discountRate": 10,
+        "terminalGrowthRate": 3,
+        "comparability": "scenario",
+        "pointEstimateAllowed": false,
+        "marginOfSafety": null
+      },
+      "after": {
+        "value": 92.61,
+        "discountRate": 10.98,
+        "terminalGrowthRate": 4,
+        "comparability": "scenario",
+        "pointEstimateAllowed": false,
+        "marginOfSafety": null
+      },
+      "reportingCurrency": "USD",
+      "unitBasisReportingCurrency": "USD",
+      "currencyBasis": {
+        "reporting": "USD",
+        "valuation": "USD"
+      }
+    },
+    {
+      "symbol": "HKSE:00016",
+      "name": "新鸿基地产",
+      "kind": "value-changed",
+      "before": {
+        "value": 28.14,
+        "discountRate": 10,
+        "terminalGrowthRate": 3,
+        "comparability": "scenario",
+        "pointEstimateAllowed": false,
+        "marginOfSafety": null
+      },
+      "after": {
+        "value": 5.96,
+        "discountRate": 10.98,
+        "terminalGrowthRate": 4,
+        "comparability": "non-comparable",
+        "pointEstimateAllowed": false,
+        "marginOfSafety": null
+      },
+      "reportingCurrency": "HKD",
+      "unitBasisReportingCurrency": "HKD",
+      "currencyBasis": {
+        "reporting": "HKD",
+        "valuation": "HKD"
+      }
+    },
+    {
+      "symbol": "HKSE:00027",
+      "name": "银河娱乐",
+      "kind": "value-changed",
+      "before": {
+        "value": 42.67,
+        "discountRate": 10,
+        "terminalGrowthRate": 3,
+        "comparability": "scenario",
+        "pointEstimateAllowed": false,
+        "marginOfSafety": null
+      },
+      "after": {
+        "value": 40.92,
+        "discountRate": 10.98,
+        "terminalGrowthRate": 4,
+        "comparability": "scenario",
+        "pointEstimateAllowed": false,
+        "marginOfSafety": null
+      },
+      "reportingCurrency": "HKD",
+      "unitBasisReportingCurrency": "HKD",
+      "currencyBasis": {
+        "reporting": "HKD",
+        "valuation": "HKD"
+      }
+    },
+    {
+      "symbol": "HKSE:00066",
+      "name": "港铁公司",
+      "kind": "value-changed",
+      "before": {
+        "value": 32.57,
+        "discountRate": 10,
+        "terminalGrowthRate": 3,
+        "comparability": "scenario",
+        "pointEstimateAllowed": false,
+        "marginOfSafety": null
+      },
+      "after": {
+        "value": 31.3,
+        "discountRate": 10.98,
+        "terminalGrowthRate": 4,
+        "comparability": "scenario",
+        "pointEstimateAllowed": false,
+        "marginOfSafety": null
+      },
+      "reportingCurrency": "HKD",
+      "unitBasisReportingCurrency": "HKD",
+      "currencyBasis": {
+        "reporting": "HKD",
+        "valuation": "HKD"
+      }
+    },
+    {
+      "symbol": "HKSE:00388",
+      "name": "香港交易所",
+      "kind": "value-changed",
+      "before": {
+        "value": 240.29,
+        "discountRate": 10,
+        "terminalGrowthRate": 3,
+        "comparability": "scenario",
+        "pointEstimateAllowed": false,
+        "marginOfSafety": null
+      },
+      "after": {
+        "value": 229.58,
+        "discountRate": 10.98,
+        "terminalGrowthRate": 4,
+        "comparability": "scenario",
+        "pointEstimateAllowed": false,
+        "marginOfSafety": null
+      },
+      "reportingCurrency": "HKD",
+      "unitBasisReportingCurrency": "HKD",
+      "currencyBasis": {
+        "reporting": "HKD",
+        "valuation": "HKD"
+      }
+    },
+    {
+      "symbol": "HKSE:00981",
+      "name": "中芯国际",
+      "kind": "value-changed",
+      "before": {
+        "value": 2.59,
+        "discountRate": 10,
+        "terminalGrowthRate": 3,
+        "comparability": "non-comparable",
+        "pointEstimateAllowed": false,
+        "marginOfSafety": null
+      },
+      "after": {
+        "value": 0.25,
+        "discountRate": 10.98,
+        "terminalGrowthRate": 4,
+        "comparability": "non-comparable",
+        "pointEstimateAllowed": false,
+        "marginOfSafety": null
+      },
+      "reportingCurrency": "USD",
+      "unitBasisReportingCurrency": "USD",
+      "currencyBasis": {
+        "reporting": "USD",
+        "valuation": "USD"
+      }
+    },
+    {
+      "symbol": "HKSE:01113",
+      "name": "长实集团",
+      "kind": "value-changed",
+      "before": {
+        "value": 17.3,
+        "discountRate": 10,
+        "terminalGrowthRate": 3,
+        "comparability": "scenario",
+        "pointEstimateAllowed": false,
+        "marginOfSafety": null
+      },
+      "after": {
+        "value": 5.64,
+        "discountRate": 10.98,
+        "terminalGrowthRate": 4,
+        "comparability": "scenario",
+        "pointEstimateAllowed": false,
+        "marginOfSafety": null
+      },
+      "reportingCurrency": "HKD",
+      "unitBasisReportingCurrency": "HKD",
+      "currencyBasis": {
+        "reporting": "HKD",
+        "valuation": "HKD"
+      }
+    },
+    {
+      "symbol": "HKSE:01299",
+      "name": "友邦保险",
+      "kind": "value-changed",
+      "before": {
+        "value": 36.99,
+        "discountRate": 10,
+        "terminalGrowthRate": 3,
+        "comparability": "scenario",
+        "pointEstimateAllowed": false,
+        "marginOfSafety": null
+      },
+      "after": {
+        "value": 35.41,
+        "discountRate": 10.98,
+        "terminalGrowthRate": 4,
+        "comparability": "scenario",
+        "pointEstimateAllowed": false,
+        "marginOfSafety": null
+      },
+      "reportingCurrency": "USD",
+      "unitBasisReportingCurrency": "USD",
+      "currencyBasis": {
+        "reporting": "USD",
+        "valuation": "USD"
+      }
+    },
+    {
+      "symbol": "HKSE:01347",
+      "name": "华虹宏力",
+      "kind": "value-changed",
+      "before": {
+        "value": 4.01,
+        "discountRate": 10,
+        "terminalGrowthRate": 3,
+        "comparability": "non-comparable",
+        "pointEstimateAllowed": false,
+        "marginOfSafety": null
+      },
+      "after": {
+        "value": 1.24,
+        "discountRate": 10.98,
+        "terminalGrowthRate": 4,
+        "comparability": "non-comparable",
+        "pointEstimateAllowed": false,
+        "marginOfSafety": null
+      },
+      "reportingCurrency": "USD",
+      "unitBasisReportingCurrency": "USD",
+      "currencyBasis": {
+        "reporting": "USD",
+        "valuation": "USD"
+      }
+    },
+    {
+      "symbol": "HKSE:01928",
+      "name": "金沙中国有限公司",
+      "kind": "value-changed",
+      "before": {
+        "value": 11.77,
+        "discountRate": 10,
+        "terminalGrowthRate": 3,
+        "comparability": "scenario",
+        "pointEstimateAllowed": false,
+        "marginOfSafety": null
+      },
+      "after": {
+        "value": 11.32,
+        "discountRate": 10.98,
+        "terminalGrowthRate": 4,
+        "comparability": "scenario",
+        "pointEstimateAllowed": false,
+        "marginOfSafety": null
+      },
+      "reportingCurrency": "USD",
+      "unitBasisReportingCurrency": "USD",
+      "currencyBasis": {
+        "reporting": "USD",
+        "valuation": "USD"
+      }
+    }
+  ]
+}

@@ -1,6 +1,7 @@
-// Sensitivity matrix around the current assumptions. Every cell uses the same
-// fading path as the headline, so the centre cell is that fair value.
-import { presentValue, residualIncomeValue, fundingConsistentOwnerEarnings } from './dcf'
+// Sensitivity matrix around the exact current assumptions. Every cell is a
+// valuation call through the shared context runner, so the centre is the
+// unmodified headline rather than a separately re-assembled formula.
+import { buildTrialContext, runValuation } from './valuationContext.js'
 
 export const SENS_STEPS = 2
 const DISCOUNT_RANGE = [0, 50]
@@ -8,8 +9,7 @@ const GROWTH_RANGE = [-20, 60]
 
 /**
  * Five values around the exact centre, one point apart. Neighbours outside the
- * range are dropped. The centre itself is kept when `keepCenter` is set, so a
- * growth rate the range does not cover still gets a column.
+ * range are dropped. The centre itself is kept even when outside the range.
  */
 function axis (center, [min, max], keepCenter) {
   const values = []
@@ -26,31 +26,40 @@ const exact = (value) => {
   return Number.isFinite(parsed) ? parsed : 0
 }
 
-/**
- * @returns {{discounts:number[], growths:number[], rows:(number|null)[][], center:{discountRate:number, growthRate:number}}}
- */
-export function buildSensitivityGrid ({
-  discountRate, growthRate, tbv, years, base, terminalGrowthRate, yearsOfTerminalGrowth, addToFairValue, residualIncome = false, fadeYears = null,
-  ownerEarnings = false, fundingRoe = null,
-}) {
-  const discountCenter = exact(discountRate)
-  const growthCenter = exact(growthRate)
+/** Context-only sensitivity grid; this is the path the calculator uses. */
+export function buildSensitivityGridFromContext (context) {
+  if (!context) return null
+  const discountCenter = exact(context.discountRate)
+  const growthCenter = exact(context.growth)
   const discounts = axis(discountCenter, DISCOUNT_RANGE, false)
   const growths = axis(growthCenter, GROWTH_RANGE, true)
-  const rows = discounts.map((dr) => growths.map((gr) => {
-    const fairValue = residualIncome
-      ? residualIncomeValue(tbv, base, dr, gr, terminalGrowthRate, years, fadeYears ?? years)?.fairValue
-      : ownerEarnings
-        ? fundingConsistentOwnerEarnings({ base, fundingRoe, growth: gr, terminalGrowthRate, discountRate: dr, years, yearsOfTerminalGrowth })?.fairValue
-        : presentValue(tbv, years, dr, gr, base, terminalGrowthRate, yearsOfTerminalGrowth, addToFairValue).fairValue
-    return Number.isFinite(fairValue) ? fairValue : null
+  const rows = discounts.map((discountRate) => growths.map((growth) => {
+    const result = runValuation(context, { discountRate, growth })
+    return result.status === 'ok' && Number.isFinite(result.value) ? result.value : null
   }))
-  return {
-    discounts,
-    growths,
-    rows,
-    center: { discountRate: discountCenter, growthRate: growthCenter },
+  return { discounts, growths, rows, center: { discountRate: discountCenter, growthRate: growthCenter } }
+}
+
+// Legacy shape from the old sensitivity tests. Translate it into the same
+// trial context and runner so the adapter cannot diverge in its centre value.
+function contextFromLegacy (input) {
+  const years = Number(input.years)
+  const common = {
+    symbol: null, base: Number(input.base), growth: Number(input.growthRate),
+    discountRate: Number(input.discountRate), terminalGrowthRate: Number(input.terminalGrowthRate),
+    years, yearsOfTerminalGrowth: Number(input.yearsOfTerminalGrowth),
+    tbv: Number(input.tbv ?? 0), addToFairValue: input.addToFairValue === true,
   }
+  if (input.residualIncome) return buildTrialContext({ ...common, valuationPath: 'residual-income', fadeYears: Number(input.fadeYears ?? years) })
+  if (input.ownerEarnings) return buildTrialContext({ ...common, valuationPath: 'owner-funding-consistent', fundingRoe: Number(input.fundingRoe) })
+  return buildTrialContext({ ...common, valuationPath: 'present-value' })
+}
+
+export function buildSensitivityGrid (input) {
+  if (input && typeof input === 'object' && input.schemaVersion === 1 && input.valuationBase !== undefined) {
+    return buildSensitivityGridFromContext(input)
+  }
+  return buildSensitivityGridFromContext(contextFromLegacy(input))
 }
 
 /** Bucket a fair value against the price for cell tinting. */

@@ -106,8 +106,6 @@ const CURRENCY_CODE = { '¥': 'CNY', '￥': 'CNY', '$': 'USD', 'HK$': 'HKD', '�
 const currencyCode = value => CURRENCY_CODE[value] || (/^[A-Z]{3}$/.test(value || '') ? value : null)
 const isPerShareField = key => key === 'tangible_book' || key.endsWith('_per_share') || /(^|_)eps($|_)/.test(key)
 
-const UNIT_MEMORY = new WeakMap()
-
 /**
  * Convert per-share fields once and return both the public stock record and the
  * annual series on the same basis. Never feed the original annual rows back
@@ -117,27 +115,25 @@ const UNIT_MEMORY = new WeakMap()
 export function standardizeStock (raw, options = null) {
   if (!raw || typeof raw !== 'object') return null
   const prepared = convertPerShareToQuote(raw)
-  const normalized = prepared.raw
-  const stock = normalizeStockRecord(normalized, options, prepared.rawAnnual)
-  // Attach the converted series to the stock object without changing its serialisable shape.
+  const stock = normalizeStockRecord(prepared.raw, options)
+  // The bundle is the contract for valuation. The two non-enumerable fields are
+  // a compatibility view for old stock-only callers, never the source of truth.
   const units = { ...prepared.units, reportingCurrency: stock.reporting_currency || prepared.units.reportingCurrency, quoteCurrency: stock.currency ? currencyCode(stock.currency) || prepared.units.quoteCurrency : prepared.units.quoteCurrency }
-  UNIT_MEMORY.set(stock, { units, annual: prepared.annual, rawAnnual: prepared.rawAnnual })
-  return { stock, annual: prepared.annual, units: prepared.units }
+  Object.defineProperty(stock, '_unitContext', { value: units, enumerable: false, configurable: true })
+  Object.defineProperty(stock, '_standardizedAnnual', { value: prepared.annual, enumerable: false, configurable: true })
+  return { stock, annual: prepared.annual, units }
 }
 
-/** Annual rows that belong with a stock returned by toStock(). */
+/** Annual rows that belong with a stock from the same standardizeStock() bundle. */
 export function standardizedAnnual (stock, supplied = null) {
-  const memory = stock ? UNIT_MEMORY.get(stock) : null
-  if (Array.isArray(supplied)) {
-    if (memory && supplied === memory.rawAnnual) return memory.annual
-    return supplied
-  }
-  return memory?.annual ?? (Array.isArray(stock?.financials?.annual) ? stock.financials.annual : [])
+  if (Array.isArray(stock?._standardizedAnnual)) return stock._standardizedAnnual
+  if (Array.isArray(supplied)) return supplied
+  return Array.isArray(stock?.financials?.annual) ? stock.financials.annual : []
 }
 
-/** The one conversion record for a normalized record. */
+/** Compatibility view of the explicit bundle's unit record. */
 export function unitContextOf (stock) {
-  return stock ? UNIT_MEMORY.get(stock)?.units ?? null : null
+  return stock?._unitContext ?? null
 }
 
 function convertPerShareToQuote (raw) {
@@ -195,7 +191,7 @@ function convertPerShareToQuote (raw) {
   }
 }
 
-function normalizeStockRecord (raw, options = null, rawAnnual = null) {
+function normalizeStockRecord (raw, options = null) {
   if (!raw || typeof raw !== 'object') return null
   const stock = { ...raw }
   const domestic = ['SHSE', 'SZSE', 'HKSE'].includes(raw.exchange_)
@@ -268,16 +264,6 @@ function normalizeStockRecord (raw, options = null, rawAnnual = null) {
   const gaps = dataGaps(raw.financials?.annual)
   if (gaps.length) stock.data_gaps = gaps
   stock._as_of = raw.as_of || stock._as_of || null
-  const units = {
-    source: 'normalized',
-    perShareCurrency: stock.per_share_currency || null,
-    perShareFxToQuote: stock.per_share_fx_to_quote ?? null,
-    reportingCurrency: stock.reporting_currency || null,
-    quoteCurrency: quoteCurrency || null,
-  }
-  Object.defineProperty(stock, '_unitContext', { value: units, enumerable: false, configurable: true })
-  // Kept in a WeakMap so the public stock shape stays byte-for-byte stable.
-  if (rawAnnual) UNIT_MEMORY.set(stock, { units, annual: raw.financials?.annual ?? [], rawAnnual })
   return stock
 }
 

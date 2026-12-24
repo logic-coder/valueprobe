@@ -141,7 +141,7 @@ describe('refusals name the missing fact instead of inventing one', () => {
   })
 })
 
-describe('HKSE listings value in HKD from the CNY reporting currency', () => {
+describe('HKSE listings use quote-currency values with evidence-backed reporting currencies', () => {
   for (const symbol of ['HKSE:00002', 'HKSE:00066']) {
     it(symbol + ' publishes a finite value', () => {
       const value = valueOf(symbol)
@@ -150,8 +150,11 @@ describe('HKSE listings value in HKD from the CNY reporting currency', () => {
       expect(value.value).toBeGreaterThan(0)
       expect(value.value).toBe(published(symbol).value)
       expect(value.inputs.currency).toBe('HKD')
-      expect(value.inputs.rate.proxy).toBeNull()
-      expect(value.inputs.discountRate).toBe(10)
+      expect(value.inputs.reportingCurrency).toBe('HKD')
+      expect(value.inputs.currencyBasis.reporting.code).toBe('HKD')
+      expect(value.inputs.rate.currency).toBe('HKD')
+      expect(value.inputs.rate.proxy).toBe('USD')
+      expect(value.inputs.discountRate).toBe(10.98)
     })
   }
 })
@@ -168,7 +171,9 @@ describe('a negative growth history is published with a default terminal and a r
     expect(value.status).toBe('ok')
     expect(value.value).toBeGreaterThan(0)
     expect(value.inputs.growth).toBe(0)
-    expect(value.inputs.terminalGrowthRate).toBe(3)
+    expect(value.inputs.terminalGrowthRate).toBe(published(symbol).inputs.terminalGrowthRate)
+    expect(value.inputs.terminalGrowthRate).toBeGreaterThan(0)
+    expect(value.inputs.terminalGrowthRate).toBeLessThanOrEqual(4)
     expect(value.warnings).toContain(WARNING.REGIME_UNCERTAIN)
     expect(value.warnings).not.toContain(WARNING.NEGATIVE_HISTORY_ZEROED)
     expect(value.warnings).not.toContain(WARNING.NEGATIVE_HISTORY_GROWTH)

@@ -238,8 +238,9 @@ export function impliedOwnerGrowth ({ base, fundingRoe, discountRate, price, ter
   const roe = Number(fundingRoe)
   if (!(Number(base) > 0) || !(roe > 0) || !(target > 0) || !Number.isFinite(Number(discountRate)) ||
     !Number.isFinite(Number(terminalGrowthRate))) return { status: 'invalid', growth: null }
-  const fairAt = (growth) => fundingConsistentOwnerEarnings({ base, fundingRoe: roe, growth,
-    terminalGrowthRate, discountRate, years, yearsOfTerminalGrowth })?.rawFairValue
+  const forwardAt = (growth) => fundingConsistentOwnerEarnings({ base, fundingRoe: roe, growth,
+    terminalGrowthRate, discountRate, years, yearsOfTerminalGrowth })
+  const fairAt = (growth) => forwardAt(growth)?.rawFairValue
   const samples = 160
   const values = []
   for (let i = 0; i <= samples; i++) {
@@ -281,8 +282,33 @@ export function impliedOwnerGrowth ({ base, fundingRoe, discountRate, price, ter
     }
   }
   if (!roots.length) return { status: 'unconverged', growth: null, ...range }
-  if (roots.length > 1) return { status: 'multiple', growth: null, roots: roots.map((x) => x.toFixed(2)), ...range }
-  const root = roots[0]
+  // A numerical root is not a valid answer unless the same forward path is
+  // self-funded. In particular growth below fundingRoe can still fail through
+  // a terminal-growth payout when terminalGrowthRate exceeds fundingRoe.
+  const feasible = []
+  const fundingRejected = []
+  for (const growth of roots) {
+    const forward = forwardAt(growth)
+    if (forward && forward.externalFunding === false) feasible.push(growth)
+    else fundingRejected.push({ growth, externalEquityPv: forward?.externalEquityPv ?? null })
+  }
+  if (!feasible.length) {
+    const candidates = fundingRejected.map((point) => ({
+      growth: point.growth.toFixed(2), externalEquityPv: point.externalEquityPv,
+    }))
+    return {
+      status: 'funding-required',
+      growth: null,
+      candidateGrowth: candidates[0]?.growth ?? null,
+      externalEquityPv: candidates[0]?.externalEquityPv ?? null,
+      candidates,
+      ...range,
+    }
+  }
+  if (feasible.length > 1) {
+    return { status: 'multiple', growth: null, roots: feasible.map((x) => x.toFixed(2)), ...range }
+  }
+  const root = feasible[0]
   const residual = Math.abs(fairAt(root) - target)
   if (!Number.isFinite(residual) || residual > Math.max(0.01, Math.abs(target) * 1e-8)) return { status: 'unconverged', growth: null, ...range }
   return { status: 'solved', growth: root.toFixed(2), boundary: root <= 1e-8 || root >= roe - 1e-8, ...range }

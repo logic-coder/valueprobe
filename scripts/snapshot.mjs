@@ -27,6 +27,8 @@ import { buildCurrentV3Artifact, buildSignalArtifactForBatch } from './lib/signa
 
 const here = dirname(fileURLToPath(import.meta.url))
 const root = resolve(here, '..')
+const hkCurrencyEvidence = JSON.parse(await readFile(resolve(root, 'docs/evidence/v4-product-consistency-2026-12-24/hk-reporting-currency-evidence.json'), 'utf8'))
+const hkCurrencyBySymbol = new Map(hkCurrencyEvidence.entries.map((entry) => [entry.symbol, entry]))
 const liveDir = resolve(root, DATA_DIR)
 const UA = 'valueprobe-snapshot/1.0 (open-source research; contact: logic159@163.com)'
 const SECID = { SHSE: '1', SZSE: '0', HKSE: '128', NASDAQ: '105', NYSE: '106', AMEX: '107' }
@@ -509,6 +511,11 @@ async function refresh (existing, baseline) {
             }
             if (!usable(pack)) throw new Error('no fundamentals')
             record = recordFrom(market, code, seed, pack, note)
+            const hkCurrency = market === 'HKSE' ? hkCurrencyBySymbol.get('HKSE:' + code) : null
+            if (record && hkCurrency) {
+              record.reporting_currency = hkCurrency.reportingCurrency
+              record.reporting_currency_source = hkCurrency.sourceUrl
+            }
             if (prev?.eps_as_of && (!record.eps_as_of || record.eps_as_of < prev.eps_as_of)) {
               record = prev
               throw new Error('latest filing is older than the saved filing')

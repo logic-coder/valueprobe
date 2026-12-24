@@ -21,14 +21,14 @@
       "policyVersion": "v3",
       "policyHash": "5c2a3859dd7605cbdce1076d1ed58e1f362f61bfed41c859fcfca83458c9a91b",
       "generatedAt": "2026-12-24",
-      "sha256": "bea6d5d8f9215714184afae082922527767a989895fcb36610d0a6b1375169f7"
+      "sha256": "0a861f32f9b72498a84899331cbb70a666afcd97557494f76dd40cfe0716d2f1"
     },
     "v4": {
       "file": "public/data/intrinsic/v4.json",
       "policyVersion": "v4",
-      "policyHash": "bfd058cfcdb72883f7ce297910c5657b0a52046020f73c197431fffde7accda5",
+      "policyHash": "a745544d731a847b08d324454e1844da9b6c713748c08a270a9b7cf26986657d",
       "generatedAt": "2026-12-24",
-      "sha256": "54e3b11ef516e09c9d6754cdcab6d439018dd7a714e3c7a04d25772638fb9245"
+      "sha256": "a1856e6fe988e3fbdc74abc83d120dd1a3cb08b55db9875fac22d5b3c07d7615"
     },
     "batch": {
       "sameGeneratedAt": true,
@@ -44,12 +44,12 @@
   },
   "summary": {
     "universe": 1119,
-    "valued": 878,
-    "v3Positive": 223,
+    "valued": 877,
+    "v3Positive": 225,
     "signals": 0,
     "pointEstimateAllowedSignals": 0,
     "bothArmsComparableSignals": 0,
-    "removedFromV3Positive": 184,
+    "removedFromV3Positive": 186,
     "legacyV43Signals": 138,
     "legacyPointEstimateAllowedSignals": 88,
     "removedFromLegacyV43": 107,
@@ -117,12 +117,12 @@
           "V3_MARGIN_BELOW_THRESHOLD": 2,
           "V3_STATUS_NOT_OK": 41,
           "V4_MARGIN_BELOW_THRESHOLD": 146,
-          "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED": 688,
-          "V4_MODEL_STATUS_NOT_OK": 200,
+          "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED": 687,
+          "V4_MODEL_STATUS_NOT_OK": 201,
           "V4_QUOTE_UNIT_UNVERIFIED": 3
         },
         "all": {
-          "V3_MARGIN_BELOW_THRESHOLD": 936,
+          "V3_MARGIN_BELOW_THRESHOLD": 934,
           "V3_PER_SHARE_UNIT_MISMATCH": 7,
           "V3_PUBLISHED_MARGIN_MISSING": 248,
           "V3_QUOTE_CASH_SCENARIO": 1,
@@ -132,14 +132,14 @@
           "V3_STATUS_NOT_OK": 223,
           "V3_VALUE_MISSING": 223,
           "V4_MARGIN_BELOW_THRESHOLD": 995,
-          "V4_MODEL_COMPARABILITY_NOT_COMPARABLE": 729,
+          "V4_MODEL_COMPARABILITY_NOT_COMPARABLE": 728,
           "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED": 929,
-          "V4_MODEL_STATUS_NOT_OK": 200,
-          "V4_MODEL_VALUE_MISSING": 200,
+          "V4_MODEL_STATUS_NOT_OK": 201,
+          "V4_MODEL_VALUE_MISSING": 201,
           "V4_PER_SHARE_UNIT_MISMATCH": 7,
-          "V4_PUBLISHED_MARGIN_MISSING": 915,
+          "V4_PUBLISHED_MARGIN_MISSING": 932,
           "V4_QUOTE_CASH_SCENARIO": 1,
-          "V4_QUOTE_HISTORICAL": 14,
+          "V4_QUOTE_HISTORICAL": 13,
           "V4_QUOTE_UNIT_UNVERIFIED": 10,
           "V4_RATE_DATE_MISSING": 7
         },
@@ -149,7 +149,7 @@
     "fallbackPolicy": {
       "version": "v3",
       "role": "gate-only-no-anchor-fallback",
-      "signalCount": 223
+      "signalCount": 225
     },
     "generatedAt": "2026-12-24",
     "sources": {
@@ -159,14 +159,14 @@
         "policyVersion": "v3",
         "policyHash": "5c2a3859dd7605cbdce1076d1ed58e1f362f61bfed41c859fcfca83458c9a91b",
         "generatedAt": "2026-12-24",
-        "sha256": "bea6d5d8f9215714184afae082922527767a989895fcb36610d0a6b1375169f7"
+        "sha256": "0a861f32f9b72498a84899331cbb70a666afcd97557494f76dd40cfe0716d2f1"
       },
       "v4": {
         "file": "public/data/intrinsic/v4.json",
         "policyVersion": "v4",
-        "policyHash": "bfd058cfcdb72883f7ce297910c5657b0a52046020f73c197431fffde7accda5",
+        "policyHash": "a745544d731a847b08d324454e1844da9b6c713748c08a270a9b7cf26986657d",
         "generatedAt": "2026-12-24",
-        "sha256": "54e3b11ef516e09c9d6754cdcab6d439018dd7a714e3c7a04d25772638fb9245"
+        "sha256": "a1856e6fe988e3fbdc74abc83d120dd1a3cb08b55db9875fac22d5b3c07d7615"
       },
       "batch": {
         "sameGeneratedAt": true,
@@ -182,12 +182,12 @@
     },
     "summary": {
       "universe": 1119,
-      "valued": 878,
-      "v3Positive": 223,
+      "valued": 877,
+      "v3Positive": 225,
       "signals": 39,
       "pointEstimateAllowedSignals": 39,
       "bothArmsComparableSignals": 39,
-      "removedFromV3Positive": 184,
+      "removedFromV3Positive": 186,
       "legacyV43Signals": 138,
       "legacyPointEstimateAllowedSignals": 88,
       "removedFromLegacyV43": 107,
@@ -198,10 +198,11 @@
       "removed": [
         {
           "symbol": "HKSE:00001",
-          "primaryReason": "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
+          "primaryReason": "V4_MODEL_STATUS_NOT_OK",
           "reasons": [
+            "V4_MODEL_STATUS_NOT_OK",
+            "V4_MODEL_VALUE_MISSING",
             "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
-            "V4_MODEL_COMPARABILITY_NOT_COMPARABLE",
             "V4_PUBLISHED_MARGIN_MISSING",
             "V4_MARGIN_BELOW_THRESHOLD"
           ]
@@ -1897,7 +1898,7 @@
         "comparability": "comparable"
       }
     ],
-    "sha256": "146f2a819cb71ab59d7ef92487ad6fe65677caabfa1ffce4e23888627059147f"
+    "sha256": "b2b3d8b41a0dfa49990a0ac2a14655858556354b5ce88e6e84526009a5a66940"
   },
   "rows": []
 }

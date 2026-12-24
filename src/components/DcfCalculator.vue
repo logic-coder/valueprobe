@@ -444,8 +444,8 @@ import { usePolicyStore } from '../store/policy'
 import { useDataStateStore } from '../store/dataState'
 import { readManual, writeManual } from '../lib/manual'
 import { adoptGrowth, officialGrowth, growthInputCeiling, clampGrowthInput, clampDiscountRate, clampTerminalGrowth, DISCOUNT_RATE_MIN, DISCOUNT_RATE_MAX, TERMINAL_GROWTH_MIN } from '../lib/assumptions'
-import { buildDefaults, impliedGrowth, impliedOwnerGrowth, marginOfSafety, presentValue, residualIncomeValue, valueBand, fundingConsistentOwnerEarnings } from '../lib/dcf'
-import { impliedResidualGrowth } from '../lib/impliedResidualGrowth'
+import { buildDefaults, marginOfSafety } from '../lib/dcf'
+import { buildPublishedContext, buildTrialContext, runReverse, runValuation, withOverrides } from '../lib/valuationContext'
 import { REASON } from '../lib/reasons'
 import { marginStress as calculateMarginStress, continuationStress } from '../lib/marginStress'
 import MarginStress from './dcf/MarginStress.vue'
@@ -468,7 +468,7 @@ import WaccDialog from './dcf/WaccDialog.vue'
 import SensitivityPanel from './SensitivityPanel.vue'
 import MultipleCheckPanel from './MultipleCheckPanel.vue'
 import PeerComparePanel from './PeerComparePanel.vue'
-import { buildSensitivityGrid } from '../lib/sensitivity'
+import { buildSensitivityGridFromContext } from '../lib/sensitivity'
 import { peersFor } from '../lib/peers'
 import { ERP_DEFAULT, buildUpRate } from '../lib/wacc'
 import { applyScenario } from '../lib/scenarios'
@@ -658,6 +658,7 @@ const reverseState = computed(() => {
   if ((residualIncome.value || fundingOwnerPath.value) && result.reverseStatus === 'flat') return 'reverse_no_unique'
   if ((residualIncome.value || fundingOwnerPath.value) && result.reverseStatus === 'multiple') return 'reverse_multiple_solutions'
   if ((residualIncome.value || fundingOwnerPath.value) && result.reverseStatus === 'unconverged') return 'reverse_unconverged'
+  if (fundingOwnerPath.value && result.reverseStatus === 'funding-required') return 'reverse_funding_required'
   return headline.value.reverseGrowthRate == null ? 'reverse_no_solution' : ''
 })
 const assumptionsHead = ref(null)
@@ -689,6 +690,65 @@ const result = reactive({
   marginOfSafety: null, addToFairValue: false, fairValue: null, fairLow: null, fairHigh: null,
   fadeYears: null, reverseStatus: '', reverseLow: null, reverseHigh: null, reverseRoe: null, effectiveTerminalGrowth: null,
 })
+const publishedValuationContext = computed(() => {
+  const entry = policyEntry.value
+  if (isManual.value || entry?.status !== 'ok') return null
+  const meta = policyStore.metadataOf(props.symbol) || {}
+  return buildPublishedContext(entry, { policyVersion: meta.policyVersion || null, policyHash: meta.policyHash || null })
+})
+const usesPublishedRoute = computed(() => {
+  const context = publishedValuationContext.value
+  if (!context || dcfBasedOn.value !== 'eps') return false
+  return context.valuationPath === 'residual-income' ? model.value === 'residual' : model.value === 'owner'
+})
+
+// The form is only an editing buffer. This function is the one adapter from its
+// fields to the shared context; no other branch prices the trial.
+const makeValuationContext = (growth) => {
+  if (growth === null || growth === undefined) return null
+  const base = Number(dcfBasedOn.value === 'eps' ? form.eps : form.freecashflow)
+  if (!(base > 0)) return null
+  const overrides = {
+    base,
+    growth: Number(growth),
+    discountRate: Number(form.discountRate),
+    terminalGrowthRate: Number(form.terminalGrowthRate),
+    years: Number(form.years),
+    yearsOfTerminalGrowth: Number(form.yearsOfTerminalGrowth),
+    tbv: finiteOrNull(result.tbv) ?? 0,
+    addToFairValue: Boolean(result.addToFairValue),
+  }
+  const fadeYears = finiteOrNull(result.fadeYears)
+  if (fadeYears !== null) overrides.fadeYears = fadeYears
+  if (usesPublishedRoute.value) return withOverrides(publishedValuationContext.value, overrides)
+  if (residualIncome.value) {
+    return buildTrialContext({ ...overrides, valuationPath: 'residual-income', fadeYears: fadeYears ?? Number(form.years) })
+  }
+  return buildTrialContext({ ...overrides, valuationPath: 'present-value' })
+}
+const currentValuationContext = computed(() =>
+  makeValuationContext(finiteOrNull(dcfBasedOn.value === 'eps' ? form.growthRate : form.freecashflowGrowthRate)),
+)
+
+const clearValuationResult = () => {
+  result.fairValue = null
+  result.fairLow = null
+  result.fairHigh = null
+  result.growthValue = null
+  result.terminalValue = null
+  result.finiteTerminalValue = null
+  result.continuationValue = null
+  result.marginOfSafety = 'n/a'
+}
+
+const applyReverse = (reverse) => {
+  result.reverseGrowthRate = reverse?.growth ?? null
+  result.reverseStatus = reverse?.status ?? ''
+  result.reverseLow = reverse?.low ?? null
+  result.reverseHigh = reverse?.high ?? null
+  result.reverseRoe = reverse?.roe ?? null
+}
+
 const publishedOfficial = computed(() => {
   const entry = policyEntry.value
   if (entry?.status !== 'ok') return null
@@ -863,14 +923,7 @@ const calculate = () => {
   const base = dcfBasedOn.value === 'eps' ? Number(form.eps) : Number(form.freecashflow)
   const growth = finiteOrNull(dcfBasedOn.value === 'eps' ? form.growthRate : form.freecashflowGrowthRate)
   if (!(base > 0)) {
-    result.fairValue = null
-    result.fairLow = null
-    result.fairHigh = null
-    result.growthValue = null
-    result.terminalValue = null
-    result.finiteTerminalValue = null
-    result.continuationValue = null
-    result.marginOfSafety = 'n/a'
+    clearValuationResult()
     result.reverseGrowthRate = null
     result.reverseStatus = 'invalid'
     result.reverseLow = null
@@ -879,125 +932,35 @@ const calculate = () => {
     return
   }
   if (growth === null) {
-    result.fairValue = null
-    result.fairLow = null
-    result.fairHigh = null
-    result.growthValue = null
-    result.terminalValue = null
-    result.finiteTerminalValue = null
-    result.continuationValue = null
-    result.marginOfSafety = 'n/a'
-    if (residualIncome.value) {
-      const reverse = impliedResidualGrowth(result.tbv, base, form.discountRate,
-        form.terminalGrowthRate, form.years, result.fadeYears ?? form.years, result.stockPrice)
-      result.reverseGrowthRate = reverse.growth
-      result.reverseStatus = reverse.status
-      result.reverseLow = reverse.low ?? null
-      result.reverseHigh = reverse.high ?? null
-      result.reverseRoe = reverse.roe ?? null
-    } else if (fundingOwnerPath.value) {
-      const reverse = impliedOwnerGrowth({ base, fundingRoe: Number(policyInputs.value.fundingRoe), discountRate: form.discountRate, price: result.stockPrice, terminalGrowthRate: form.terminalGrowthRate, years: form.years, yearsOfTerminalGrowth: form.yearsOfTerminalGrowth })
-      result.reverseGrowthRate = reverse.growth
-      result.reverseStatus = reverse.status
-      result.reverseLow = reverse.low ?? null
-      result.reverseHigh = reverse.high ?? null
-      result.reverseRoe = reverse.roe ?? null
-    } else {
-      result.reverseStatus = ''
-      result.reverseLow = null
-      result.reverseHigh = null
-      result.reverseRoe = null
-      result.reverseGrowthRate = impliedGrowth(
-        result.tbv, form.years, form.discountRate, base, result.stockPrice,
-        form.terminalGrowthRate, result.stockPrice, form.yearsOfTerminalGrowth, result.addToFairValue,
-      )
-    }
+    clearValuationResult()
+    applyReverse(runReverse(makeValuationContext(0), result.stockPrice))
     return
   }
-  const band = valueBand({
-    residual: residualIncome.value,
-    tbv: result.tbv,
-    base,
-    discountRate: form.discountRate,
-    growthRate: growth,
-    terminalGrowthRate: form.terminalGrowthRate,
-    years: form.years,
-    yearsOfTerminalGrowth: form.yearsOfTerminalGrowth,
-    addToFairValue: result.addToFairValue,
-    fadeYears: result.fadeYears,
-    ownerEarnings: fundingOwnerPath.value,
-    fundingRoe: Number(policyInputs.value?.fundingRoe) || null,
-  })
-  result.fairLow = band.low
-  result.fairHigh = band.high
-  if (residualIncome.value) {
-    result.fairValue = residualIncomeValue(result.tbv, base, form.discountRate, growth, form.terminalGrowthRate, form.years, result.fadeYears ?? form.years)?.fairValue ?? null
-    result.growthValue = null
-    result.terminalValue = null
-    result.finiteTerminalValue = null
-    result.continuationValue = null
-    result.marginOfSafety = quoteComparisonBlocked.value || result.fairValue == null ? 'n/a' : marginOfSafety(result.stockPrice, result.fairValue)
-    const reverse = impliedResidualGrowth(result.tbv, base, form.discountRate,
-      form.terminalGrowthRate, form.years, result.fadeYears ?? form.years, result.stockPrice)
-    result.reverseGrowthRate = reverse.growth
-    result.reverseStatus = reverse.status
-    result.reverseLow = reverse.low ?? null
-    result.reverseHigh = reverse.high ?? null
-    result.reverseRoe = reverse.roe ?? null
+  const context = currentValuationContext.value
+  const computedResult = runValuation(context)
+  if (!computedResult || computedResult.status !== 'ok') {
+    clearValuationResult()
+    applyReverse(runReverse(context, result.stockPrice))
     return
   }
-  if (fundingOwnerPath.value) {
-    const owner = fundingConsistentOwnerEarnings({ base, fundingRoe: Number(policyInputs.value.fundingRoe), growth, terminalGrowthRate: form.terminalGrowthRate, discountRate: form.discountRate, years: form.years, yearsOfTerminalGrowth: form.yearsOfTerminalGrowth })
-    result.fairValue = owner?.fairValue ?? null
-    result.growthValue = owner?.growthValue ?? null
-    result.terminalValue = owner?.terminalValue ?? null
-    result.finiteTerminalValue = owner?.finiteTerminalValue ?? null
-    result.continuationValue = owner?.continuationValue ?? null
-    result.effectiveTerminalGrowth = owner?.effectiveTerminalGrowth ?? null
-    result.marginOfSafety = result.fairValue == null || quoteComparisonBlocked.value ? 'n/a' : marginOfSafety(result.stockPrice, result.fairValue)
-    const reverse = impliedOwnerGrowth({ base, fundingRoe: Number(policyInputs.value.fundingRoe), discountRate: form.discountRate, price: result.stockPrice, terminalGrowthRate: form.terminalGrowthRate, years: form.years, yearsOfTerminalGrowth: form.yearsOfTerminalGrowth })
-    result.reverseGrowthRate = reverse.growth
-    result.reverseStatus = reverse.status
-    result.reverseLow = reverse.low ?? null
-    result.reverseHigh = reverse.high ?? null
-    result.reverseRoe = reverse.roe ?? null
-    return
-  }
-  result.reverseStatus = ''
-  result.reverseLow = null
-  result.reverseHigh = null
-  result.reverseRoe = null
-  const computedValues = presentValue(result.tbv, form.years, form.discountRate, growth, base, form.terminalGrowthRate, form.yearsOfTerminalGrowth, result.addToFairValue)
-  result.fairValue = computedValues.fairValue
-  result.growthValue = computedValues.growthValue
-  result.terminalValue = computedValues.terminalValue
-  result.finiteTerminalValue = computedValues.finiteTerminalValue
-  result.continuationValue = computedValues.continuationValue
-  result.effectiveTerminalGrowth = computedValues.effectiveTerminalGrowth
-  result.marginOfSafety = quoteComparisonBlocked.value ? 'n/a' : marginOfSafety(result.stockPrice, result.fairValue)
-  result.reverseGrowthRate = impliedGrowth(
-    result.tbv, form.years, form.discountRate, base, result.stockPrice,
-    form.terminalGrowthRate, result.stockPrice, form.yearsOfTerminalGrowth, result.addToFairValue,
-  )
+  result.fairValue = computedResult.value
+  result.fairLow = computedResult.band.low
+  result.fairHigh = computedResult.band.high
+  result.growthValue = computedResult.growthValue
+  result.terminalValue = computedResult.terminalValue
+  result.finiteTerminalValue = computedResult.finiteTerminalValue
+  result.continuationValue = computedResult.continuationValue
+  result.effectiveTerminalGrowth = computedResult.effectiveTerminalGrowth
+  result.marginOfSafety = quoteComparisonBlocked.value ? 'n/a' : marginOfSafety(result.stockPrice, computedResult.value)
+  applyReverse(runReverse(context, result.stockPrice))
 }
 
-// SENS: five by five neighbours of the current rate/growth pair, all through the kernel.
+// SENS: five by five neighbours of the exact current context; centre is no-override.
 const sensitivityGrid = computed(() => {
-  const growthRate = finiteOrNull(dcfBasedOn.value === 'eps' ? form.growthRate : form.freecashflowGrowthRate)
-  if (growthRate === null) return null
-  return buildSensitivityGrid({
-  discountRate: form.discountRate,
-  growthRate,
-  tbv: result.tbv,
-  years: form.years,
-  base: dcfBasedOn.value === 'eps' ? form.eps : form.freecashflow,
-  terminalGrowthRate: form.terminalGrowthRate,
-  yearsOfTerminalGrowth: form.yearsOfTerminalGrowth,
-  addToFairValue: result.addToFairValue,
-  residualIncome: residualIncome.value,
-  fadeYears: result.fadeYears,
-  })
+  const context = currentValuationContext.value
+  return context ? buildSensitivityGridFromContext(context) : null
 })
+
 const showSensitivity = computed(() => !loading.value && Boolean(sensitivityGrid.value))
 const diagnosticsSingleColumn = computed(() => !(stressRows.value || showProvenance.value) || !showSensitivity.value)
 

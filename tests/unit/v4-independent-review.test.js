@@ -80,12 +80,14 @@ describe('independent review repair acceptance', () => {
     expect(impliedOwnerGrowth({ base: 10, fundingRoe: 20, discountRate: 10, price: target * 100, terminalGrowthRate: 3, years: 10, yearsOfTerminalGrowth: 10 }).status).toBe('outside')
     expect(impliedOwnerGrowth({ base: 10, fundingRoe: 20, discountRate: 10, price: target, terminalGrowthRate: 3, years: 0, yearsOfTerminalGrowth: 0 }).status).toBe('flat')
     // A zero/negative intermediate fair value is a hole in the scan; it must not
-    // hide an earlier valid bracket. This low-ROE counterexample passed only in
-    // the first scan segment (g=0.025→1.72840, 0.05→1.55373; NaN after 0.275).
+    // hide an earlier numeric bracket: the first bracket is still found at
+    // g≈0.03 (g=0.025→1.72840, 0.05→1.55373; NaN after 0.275). W5 then rejects
+    // the root because terminal growth 1% is above funding ROE 0.5% and the
+    // forward path needs external equity. It must not become unconverged.
     const hole = impliedOwnerGrowth({ base: 1, fundingRoe: 0.5, discountRate: 20, terminalGrowthRate: 1, years: 20, yearsOfTerminalGrowth: 0, price: 1.7124775025 })
-    expect(hole.status).toBe('solved')
-    expect(Number(hole.growth)).toBeGreaterThan(0.025)
-    expect(Number(hole.growth)).toBeLessThan(0.05)
+    expect(hole.status).toBe('funding-required')
+    expect(Number(hole.candidateGrowth)).toBeGreaterThan(0.025)
+    expect(Number(hole.candidateGrowth)).toBeLessThan(0.05)
   })
 
   it('keeps funding ROE unchanged when the discount rate moves by one basis point across the old switch', () => {
@@ -178,8 +180,10 @@ describe('independent review repair acceptance', () => {
   })
 
   it('re-evaluates the old v3 cash veto in v4 and records coverage truthfully', () => {
-    expect(artifact.coverage.valued).toBe(919)
-    expect(artifact.coverage.refused).toBe(200)
+    // W3 evidence changed one HK scenario (HKSE:00001) to refused; the ledger
+    // follows the regenerated artifact rather than the pre-evidence baseline.
+    expect(artifact.coverage.valued).toBe(918)
+    expect(artifact.coverage.refused).toBe(201)
     const cart = artifact.entries['NASDAQ:CART']
     expect(cart.status).toBe('ok')
     expect(cart.reasons).not.toContain('CASH_UNRECONCILED')

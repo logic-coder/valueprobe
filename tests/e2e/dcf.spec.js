@@ -490,6 +490,39 @@ test('shows a sensitivity matrix around the current assumptions', async ({ page 
   await expect(page.locator('.sens__grid td.cell--good, .sens__grid td.cell--bad').first()).toBeVisible()
 })
 
+
+test('owner and cash-proxy sensitivity centres match the published headline after context unification', async ({ page }) => {
+  for (const symbol of ['NASDAQ:QCOM', 'NASDAQ:AVGO']) {
+    const entry = publishedEntry(symbol)
+    await page.goto('/#/stock/' + symbol + '/dcf')
+    await expect(page.locator(FAIR)).toContainText(entry.value.toFixed(2), { timeout: 20000 })
+    const center = page.locator('.sens__grid td.is-center')
+    await expect(center).toHaveCount(1)
+    await expect(center).toHaveText(await page.locator(FAIR).innerText())
+  }
+})
+
+test('the owner sensitivity centre moves with the trial and returns to the published value on reset', async ({ page }) => {
+  const entry = publishedEntry('NASDAQ:QCOM')
+  const value = page.locator(FAIR)
+  const center = page.locator('.sens__grid td.is-center')
+  await page.goto('/#/stock/NASDAQ:QCOM/dcf')
+  await expect(value).toContainText(entry.value.toFixed(2), { timeout: 20000 })
+  const published = await value.innerText()
+  await expect(center).toHaveText(published)
+  await page.getByTestId('field-discount').fill('12')
+  await page.getByTestId('field-discount').press('Tab')
+  const trialValue = page.getByTestId('dcf-trial-value')
+  await expect(trialValue).toBeVisible()
+  await expect(trialValue).not.toContainText(entry.value.toFixed(2))
+  await expect(center).toHaveText(await trialValue.innerText())
+  await page.getByTestId('field-discount').fill(String(entry.inputs.discountRate))
+  await page.getByTestId('field-discount').press('Tab')
+  await expect(trialValue).toHaveCount(0)
+  await expect(value).toContainText(entry.value.toFixed(2))
+  await expect(center).toHaveText(published)
+})
+
 test('the matrix follows a changed discount rate', async ({ page }) => {
   await page.locator('.input-section').first().fill('20')
   await page.locator('.input-section').first().blur()

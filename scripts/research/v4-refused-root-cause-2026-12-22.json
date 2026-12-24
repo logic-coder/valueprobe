@@ -7,17 +7,17 @@
     "path": "public/data/intrinsic/v4.json",
     "generatedAt": "2026-12-24",
     "policyVersion": "v4",
-    "policyHash": "bfd058cfcdb72883f7ce297910c5657b0a52046020f73c197431fffde7accda5",
-    "sha256": "54e3b11ef516e09c9d6754cdcab6d439018dd7a714e3c7a04d25772638fb9245"
+    "policyHash": "a745544d731a847b08d324454e1844da9b6c713748c08a270a9b7cf26986657d",
+    "sha256": "a1856e6fe988e3fbdc74abc83d120dd1a3cb08b55db9875fac22d5b3c07d7615"
   },
   "inputs": {
     "rates": "public/data/rates.json",
     "universe": 1119
   },
   "coverage": {
-    "valued": 919,
-    "refused": 200,
-    "refusalRate": 0.178731
+    "valued": 918,
+    "refused": 201,
+    "refusalRate": 0.179625
   },
   "recordedReasonCounts": {
     "NO_EPS": 3,
@@ -28,48 +28,48 @@
     "UNSTABLE_BASE_REGIME": 13,
     "BASE_QUALITY_INSUFFICIENT": 11,
     "UNIT_UNRECONCILED": 43,
-    "V4_NO_POSITIVE_VALUE": 21
+    "V4_NO_POSITIVE_VALUE": 22
   },
   "exclusiveRootCauses": [
     {
       "id": "base-quality-insufficient",
       "count": 11,
-      "shareOfRefused": 0.055
+      "shareOfRefused": 0.0547
     },
     {
       "id": "eps-data-missing",
       "count": 3,
-      "shareOfRefused": 0.015
+      "shareOfRefused": 0.0149
     },
     {
       "id": "industry-model-pending",
       "count": 5,
-      "shareOfRefused": 0.025
+      "shareOfRefused": 0.0249
     },
     {
       "id": "non-positive-eps",
       "count": 67,
-      "shareOfRefused": 0.335
+      "shareOfRefused": 0.3333
     },
     {
       "id": "normalized-base-nonpositive",
       "count": 37,
-      "shareOfRefused": 0.185
+      "shareOfRefused": 0.1841
     },
     {
       "id": "other",
-      "count": 21,
-      "shareOfRefused": 0.105
+      "count": 22,
+      "shareOfRefused": 0.1095
     },
     {
       "id": "unit-unreconciled",
       "count": 43,
-      "shareOfRefused": 0.215
+      "shareOfRefused": 0.2139
     },
     {
       "id": "unstable-base-regime",
       "count": 13,
-      "shareOfRefused": 0.065
+      "shareOfRefused": 0.0647
     }
   ],
   "reasonCombinations": [
@@ -87,7 +87,7 @@
     },
     {
       "reasons": "V4_NO_POSITIVE_VALUE",
-      "count": 21
+      "count": 22
     },
     {
       "reasons": "NO_GROWTH+UNIT_UNRECONCILED",

@@ -58,7 +58,7 @@ describe('post-result governance action', () => {
     expect(action.after.state).toBe('paused')
     expect(label.before.signalsSha256).toBe(refresh.after.signalsSha256)
     expect(label.after.signalsSha256).toBe(epsRecovery.before.signalsSha256)
-    expect(publish).toMatchObject({ status: 'rebuilt', batch: '4e1d384b49d234730f9f4123773228cacb9a63a0f910bbff54deacc3895d8b68', previousBatch: '30ace97119a42dd58c4e5b5d903df49c635706647cd60079ed5128954f53218a' })
+    expect(publish).toMatchObject({ status: 'rebuilt', batch: '9519c8a06bcd5c6a2e26b42c6b6cf58339e2868520c8eea6486af33fc93b66d6', previousBatch: '4e1d384b49d234730f9f4123773228cacb9a63a0f910bbff54deacc3895d8b68' })
     expect(publish.partial).toHaveLength(0)
     expect(verifySignalPolicy(process.cwd())).toMatchObject({ ok: true, state: 'paused' })
     expect(score.decision).toBe('retain-v3')

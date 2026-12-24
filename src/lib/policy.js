@@ -13,6 +13,7 @@ import { orderBy, REASON, REASON_ORDER, WARNING, WARNING_ORDER } from './reasons
 import { quoteUnitUnreconciled, quoteUnitReconciliation } from './unreconciledUnits'
 import { unitContextOf } from './stockRecord'
 import { quoteComparisonAvailability } from './comparisonEligibility'
+import { buildCurrencyBasis } from './currencyBasis'
 import { FED_BANK_ROUTE_EVIDENCE } from '../config/industry'
 
 export const POLICY_VERSION = 'v4'
@@ -325,7 +326,7 @@ const finish = (entry, reasons, warnings) => ({
  *   already-resolved ten-year yield (watchlist). generatedAt enables staleness checks.
  * @returns {object}
  */
-export function policyValue (stock, { rates = null, rate, generatedAt = null } = {}) {
+export function policyValue (stock, { rates = null, rate, generatedAt = null, units = null } = {}) {
   const reasons = []
   const warnings = []
   const inputs = emptyInputs()
@@ -347,7 +348,7 @@ export function policyValue (stock, { rates = null, rate, generatedAt = null } =
   inputs.reportingCurrencySource = reportingCurrencySource(stock)
   inputs.perShareCurrency = stock.per_share_currency || null
   inputs.perShareFxToQuote = num(stock.per_share_fx_to_quote)
-  const unit = unitContextOf(stock)
+  const unit = units ?? unitContextOf(stock)
   inputs.unitBasis = unit ? {
     quoteCurrency: unit.quoteCurrency || currency,
     reportingCurrency: unit.reportingCurrency || reportCurrency,
@@ -626,8 +627,17 @@ export function policyValue (stock, { rates = null, rate, generatedAt = null } =
  * the financial ROE-fade evidence.
  * Refusals keep the v3 reasons.
  */
-export function publishedValue (stock, annual = [], { rates = null, rate, generatedAt = null } = {}) {
-  const v3 = policyValue(stock, { rates, rate, generatedAt })
+export function publishedValue (input, annualOrOptions = [], maybeOptions = null) {
+  // New contract: the explicit { stock, annual, units } bundle from one
+  // standardizeStock() call. The legacy (stock, annual, options) form stays for
+  // old research scripts that already hold a converted annual series.
+  const bundle = input && typeof input === 'object' && input.stock && Array.isArray(input.annual) && input.units ? input : null
+  const stock = bundle ? bundle.stock : input
+  const annual = bundle ? bundle.annual : annualOrOptions
+  const options = bundle ? (annualOrOptions || {}) : (maybeOptions || {})
+  const { rates = null, rate, generatedAt = null } = options
+  const units = bundle?.units ?? options.units ?? null
+  const v3 = policyValue(stock, { rates, rate, generatedAt, units })
   const v4 = evaluateV4(stock, annual, { v3, rates })
   const warnings = [...v3.warnings]
   const inputs = { ...v3.inputs }
@@ -651,9 +661,26 @@ export function publishedValue (stock, annual = [], { rates = null, rate, genera
   if (v4.rateEvidence?.capApplied) warnings.push(WARNING.DISCOUNT_CLAMPED)
   if (['derived', 'cash-conversion', 'funding-consistent'].includes(v4.payout?.source)) warnings.push(WARNING.PAYOUT_DERIVED)
   if (v4.status !== 'ok') {
+    // A refusal is a whitelist, never a spread of the old v3 result. Otherwise a
+    // stale margin/band/cash from the previous model would survive a refusal.
     return {
-      ...v3, status: 'refused', value: null, band: null, terminalShare: null, cash: null,
-      reasons: orderBy(v4.reasons, REASON_ORDER), warnings: orderBy(warnings, WARNING_ORDER), inputs,
+      symbol: v3.symbol,
+      value: null,
+      band: null,
+      terminalShare: null,
+      cash: null,
+      price: v3.price,
+      priceDate: v3.priceDate,
+      marginOfSafety: null,
+      inputs,
+      asOf: v3.asOf,
+      earningsDate: v3.earningsDate,
+      earningsPeriod: v3.earningsPeriod,
+      earningsSource: v3.earningsSource,
+      ratesAsOf: v3.ratesAsOf,
+      status: 'refused',
+      reasons: orderBy(v4.reasons, REASON_ORDER),
+      warnings: orderBy(warnings, WARNING_ORDER),
     }
   }
   if (v4.cash) {
@@ -745,6 +772,7 @@ export function publishedValue (stock, annual = [], { rates = null, rate, genera
   }
   inputs.pointEstimateAllowed = v4.pointEstimateAllowed
   inputs.crossModelGapPct = v4.crossModelGapPct
+  inputs.currencyBasis = buildCurrencyBasis(stock, inputs)
   const comparisonEntry = {
     ...v3,
     value: v4.value,

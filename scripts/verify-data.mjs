@@ -7,7 +7,7 @@ import { readFileSync, readdirSync } from 'node:fs'
 import { resolve, join, extname } from 'node:path'
 import { POLICY_V1, POLICY_V4_HASH, publishedValue } from '../src/lib/policy.js'
 import { isKnownReason, isKnownWarning } from '../src/lib/reasons.js'
-import { toStock } from '../src/lib/stockRecord.js'
+import { standardizeStock } from '../src/lib/stockRecord.js'
 import { quoteUnitReconciliation } from '../src/lib/unreconciledUnits.js'
 import { ARTIFACT_PATH, MANIFEST_PATH, buildArtifacts, crossListingReview, policyHash, readRates, snapshotFiles } from './lib/policy-artifact.mjs'
 import { PUBLISH_PATH, isPublishReady, latestPeriod, matchesPublishHistory } from './lib/publish-gate.mjs'
@@ -183,7 +183,8 @@ let refusedInputsOk = true
 for (const name of snapshotFiles(root)) {
   const raw = readJson('public/data/' + name)
   const symbol = raw.exchange_ + ':' + raw.symbol
-  const unit = quoteUnitReconciliation(toStock(raw))
+  const prepared = standardizeStock(raw)
+  const unit = quoteUnitReconciliation(prepared.stock)
   if (!unit.metadataComplete) { unitsOk = false; fail('snapshot unit metadata ' + symbol, unit.reason) }
   const saved = artifact.entries[symbol]
   if (saved?.status === 'ok' && !unit.ok) { unitsOk = false; fail('published unit reconciliation ' + symbol, unit.reason) }
@@ -202,9 +203,9 @@ let missingQuoteDates = 0
 for (const name of snapshotFiles(root)) {
   const raw = readJson('public/data/' + name)
   const symbol = raw.exchange_ + ':' + raw.symbol
-  const stock = toStock(raw)
+  const prepared = standardizeStock(raw)
   const saved = artifact.entries[symbol]
-  const recomputed = publishedValue(stock, raw.financials?.annual, { rates: readRates(root).rates, generatedAt: artifact.generatedAt })
+  const recomputed = publishedValue(prepared, { rates: readRates(root).rates, generatedAt: artifact.generatedAt })
   if (!saved) continue
   if (saved.status !== recomputed.status) {
     growthOk = false
@@ -241,8 +242,8 @@ let sampleOk = true
 for (const symbol of ['SHSE:601398', 'NASDAQ:AAPL', 'NYSE:TSM']) {
   const name = symbol.replace(':', '-') + '.json'
   const raw = readJson('public/data/' + name)
-  const stock = toStock(raw)
-  const value = publishedValue(stock, raw.financials?.annual, { rates: readRates(root).rates, generatedAt: artifact.generatedAt })
+  const prepared = standardizeStock(raw)
+  const value = publishedValue(prepared, { rates: readRates(root).rates, generatedAt: artifact.generatedAt })
   const saved = artifact.entries[symbol]
   if (!saved || saved.value !== value.value || JSON.stringify(saved.reasons) !== JSON.stringify(value.reasons)) {
     sampleOk = false

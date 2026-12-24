@@ -6,7 +6,7 @@ import { parseSymbol } from '../../config/markets'
 import { Coverage } from '../coverage'
 import { notSupported } from '../errors'
 import { POLICY_V1 } from '../../lib/policy'
-import { toStock } from '../../lib/stockRecord'
+import { standardizeStock } from '../../lib/stockRecord'
 import { quoteUnitUnreconciled } from '../../lib/unreconciledUnits'
 
 const http = axios.create({ timeout: 15_000 })
@@ -74,7 +74,9 @@ export const snapshot = {
     const { market, code } = parseSymbol(symbol)
     const data = await this.load(symbol)
     // One cleaning path for the provider, the tests and the offline build.
-    const stock = toStock(data)
+    const prepared = standardizeStock(data)
+    const stock = prepared?.stock
+    if (!stock) throw notSupported('snapshot', 'unreadable snapshot for ' + symbol)
     stock.exchange_ = stock.exchange_ || market
     stock.symbol = stock.symbol || code
     stock._provider = 'snapshot'
@@ -83,7 +85,7 @@ export const snapshot = {
 
   async fetchHistory (symbol, indicator) {
     const data = await this.load(symbol)
-    if (quoteUnitUnreconciled(toStock(data))) throw notSupported('snapshot', 'unreconciled per-share units for ' + symbol)
+    if (quoteUnitUnreconciled(standardizeStock(data).stock)) throw notSupported('snapshot', 'unreconciled per-share units for ' + symbol)
     const series = data.history?.[indicator]
     const points = series?.data || series
     if (!Array.isArray(points)) throw notSupported('snapshot', 'indicator ' + indicator)
@@ -92,9 +94,11 @@ export const snapshot = {
 
   async fetchFinancials (symbol) {
     const data = await this.load(symbol)
-    if (quoteUnitUnreconciled(toStock(data))) throw notSupported('snapshot', 'unreconciled per-share units for ' + symbol)
+    const prepared = standardizeStock(data)
+    if (quoteUnitUnreconciled(prepared.stock)) throw notSupported('snapshot', 'unreconciled per-share units for ' + symbol)
     if (!data.financials?.annual) throw notSupported('snapshot', 'financials for ' + symbol)
-    return data.financials
+    // The annual series must be the standardized one from the same preparation.
+    return { ...data.financials, annual: prepared.annual }
   },
 
   async fetchQuote (symbol) {

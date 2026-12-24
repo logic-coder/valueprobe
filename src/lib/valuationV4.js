@@ -2,6 +2,7 @@ import { presentValue, residualIncomeValue, fundingConsistentOwnerEarnings, fund
 import { rateForCurrency } from './riskFree.js'
 import { officialGrowth, retentionCap } from './assumptions.js'
 import { standardizedAnnual } from './stockRecord.js'
+import { buildTrialContext, runValuation } from './valuationContext.js'
 
 export const V4_POLICY = Object.freeze({
   version: 'v4-shadow-12',
@@ -150,6 +151,10 @@ const codeOf = (currency) => CODE_BY_SYMBOL[currency] || (/^[A-Z]{3}$/.test(curr
 function v4ReportingCurrency (stock) {
   const explicit = codeOf(stock?.reporting_currency)
   if (explicit) return { currency: explicit, source: 'snapshot' }
+  // Hong Kong rows need an explicit, verified reporting-currency record. The
+  // quote unit, listing venue and a provider's normalized fundamentals currency
+  // are not substitutes for the audited statement currency.
+  if (stock?.exchange_ === 'HKSE') return { currency: null, source: 'missing' }
   if (A_SHARE_MARKETS.has(stock?.exchange_)) return { currency: 'CNY', source: 'market' }
   const fundamentals = codeOf(stock?.fundamentals_currency)
   if (fundamentals) return { currency: fundamentals, source: 'fundamentals' }
@@ -312,6 +317,14 @@ export function evaluateV4 (stock, annual = [], { v3, roe: roeOverride = null, r
     }
   }
   const report = v4ReportingCurrency(stock)
+  if (!report.currency && stock?.exchange_ === 'HKSE') {
+    return {
+      status: 'refused', value: null, band: { low: null, mid: null, high: null },
+      model: null, comparability: 'refused', pointEstimateAllowed: false, terminalShare: null, cash: null,
+      reasons: ['UNIT_UNRECONCILED'], payout: { ...payout, ratio: null, source: 'unavailable' }, route,
+      crossModelGapPct: null,
+    }
+  }
   const rateEvidence = v4RateEvidence(stock, inputs, rates)
   const r = rateEvidence.discountRate
   let g = finite(inputs.growth)
@@ -471,8 +484,30 @@ export function evaluateV4 (stock, annual = [], { v3, roe: roeOverride = null, r
   const firstYearDistributable = canFadePayout && primary ? round4(firstYearEarnings * payoutRate) : null
   const firstYearReinvestment = canFadePayout && primary ? round4(firstYearEarnings - firstYearDistributable) : null
   const valuationPath = financial ? 'residual-income' : canFadePayout ? 'owner-funding-consistent' : payoutSource === 'cash-conversion' ? 'cash-conversion-proxy' : payoutSource === 'reported' ? 'reported-payout-proxy' : payoutSource === 'unfunded-growth' ? 'unfunded-growth-proxy' : 'assumed-payout-proxy'
+  // The writer's final pricing call is the same runner every trial and grid cell
+  // uses. Up to here is evidence selection; from here the context is the contract.
+  const pricedContext = buildTrialContext({
+    valuationPath,
+    symbol: stock?.symbol ?? null,
+    base,
+    valuationBase: financial || canFadePayout ? base : reinvestedBase,
+    growth: g,
+    discountRate: r,
+    terminalGrowthRate: terminal,
+    years,
+    yearsOfTerminalGrowth: inputs.yearsOfTerminalGrowth,
+    tbv: book ?? 0,
+    fadeYears: financial ? fadeYears : null,
+    fundingRoe,
+    levelRoe,
+    payoutRatio: financial ? null : round4(payoutRate),
+    addToFairValue: false,
+    currency: report.currency,
+  })
+  const priced = runValuation(pricedContext)
+  if (priced.status !== 'ok') throw new Error('canonical V4 valuation could not be priced: ' + valuationPath)
   return {
-    status: 'ok', value: round2(mid), band, terminalShare, cash, model, comparability,
+    status: 'ok', value: priced.value, band: priced.band, terminalShare: priced.terminalShare ?? terminalShare, cash, model, comparability,
     pointEstimateAllowed: comparability === 'comparable', reasons,
     payout: { ...payout, ratio: financial ? null : round4(payoutRate), source: payoutSource, terminalRatio: financial ? null : round4(payoutTerminalRate) }, route,
     crossModelGapPct, diagnosticValue: round2(alternative), roe: levelRoe, cashBase, extendedBand, rateEvidence,

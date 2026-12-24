@@ -7,7 +7,7 @@ import { readFileSync, readdirSync, statSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { POLICY_VERSION, POLICY_V1, POLICY_V1_HASH, POLICY_V4, POLICY_V4_HASH, publishedValue } from '../../src/lib/policy.js'
 import { WARNING_ORDER, REASON_ORDER, REASON, isKnownReason, isKnownWarning } from '../../src/lib/reasons.js'
-import { toStock } from '../../src/lib/stockRecord.js'
+import { standardizeStock } from '../../src/lib/stockRecord.js'
 import { quoteUnitReconciliation } from '../../src/lib/unreconciledUnits.js'
 import { LISTING_GROUPS } from '../../src/data/listingGroups.js'
 
@@ -54,6 +54,8 @@ const sortedObject = (rows, order) => Object.fromEntries(order.filter((key) => r
 // to avoid a self-referential cycle.
 const ALGORITHM_MODULES = [
   'src/lib/valuationV4.js',
+  'src/lib/valuationContext.js',
+  'src/lib/currencyBasis.js',
   'src/lib/dcf.js',
   'src/lib/stockRecord.js',
   'src/lib/riskFree.js',
@@ -212,7 +214,8 @@ export function buildArtifacts ({ root = process.cwd(), dataDir = DATA_DIR, gene
   const counts = { valued: 0, refused: 0, reasons: {}, warnings: {}, models: {}, currencies: {} }
   for (const name of files) {
     const raw = readJson(root, dataDir + '/' + name)
-    const stock = toStock(raw)
+    const prepared = standardizeStock(raw)
+    const stock = prepared?.stock
     if (!stock) {
       problems.push('unreadable snapshot ' + name)
       continue
@@ -223,7 +226,7 @@ export function buildArtifacts ({ root = process.cwd(), dataDir = DATA_DIR, gene
     if (!Array.isArray(raw.financials?.annual)) problems.push('snapshot annual data missing: ' + name)
     const unit = quoteUnitReconciliation(stock)
     if (!unit.metadataComplete) problems.push('snapshot unit metadata incomplete: ' + symbol + ' (' + unit.reason + ')')
-    const value = valueAt(stock, raw.financials?.annual, { rates: rates.rates, generatedAt })
+    const value = valueAt(stock, prepared.annual, { rates: rates.rates, generatedAt, units: prepared.units })
     if (value.status === 'ok' && !unit.ok) problems.push('published value has unreconciled quote units: ' + symbol + ' (' + unit.reason + ')')
     entries[symbol] = entryOf(symbol, stock, value)
     if (value.status === 'ok') counts.valued++

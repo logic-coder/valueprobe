@@ -829,3 +829,7 @@ CASH_UNAVAILABLE 24条为三年FCF中位≤0（并非要求三年全正；`norma
 在 d499203 上确认新评审的4个P1和1个P2：敏感性调用漏传 ownerEarnings/fundingRoe；17条拒估继承 v3 margin；44条港股 reporting/unitBasis 币种冲突；单位标准化依赖 WeakMap 数组引用；反推未复验外部融资。按 P0→P1→P2 收敛到统一估值上下文、拒绝字段白名单、显式标准化、币种四层、融资约束复验，验收与停止条件见 [V4_PRODUCT_INTEGRATION_REPAIR_PLAN_2026-12-24.md](V4_PRODUCT_INTEGRATION_REPAIR_PLAN_2026-12-24.md)。本轮只是方案，不改模型或阈值。
 
 同日修订方案：补 `ValuationContext` / `PreparedStock` / overrides / 资格分层的契约与 I1–I8 不变量；按 `valuationPath` 给出六种路线分派（有值 919 中 owner 594、residual 80、cash-conversion 154、assumed-payout 91；839 条 `inputs.model=owner` 含 245 条代理，必须用 `reinvestedBase`）；补 W4→W3 依赖、G0–G5 门禁、policyHash 变化与研究证据不再适用的治理规则。仍未实施。
+
+### D99 · 2026-12-24 产品一致性与数据契约修复实施（本地候选）
+
+按修订版方案完成 W1–W5：`ValuationContext`/唯一 runner 接入官方 writer、DcfCalculator、敏感性和压力；refused 改白名单（17→0）；显式 `{stock, annual, units}` 标准化并移除 WeakMap；45 条 HK 报表币种证据写入 snapshot（原 44 条 valued 冲突→0，另含美团）；反推解回代正向 `externalFunding`，新增 funding-required 文案。候选 `policyHash=a745544d…`、`v4.json=a1856e6f…`：valued 919→918、refused 200→201、point 190、正式 margin 187；11 条 value 变化，HKSE:00001 因正确 HKD 口径变成 V4_NO_POSITIVE_VALUE，HKSE:00016 变 non-comparable。数据修正也使重建的 v3-current 有 33 条 value 变化（896 条 valued 不变）；与方案「v3 输出不变」的预设不同，已记入结果报告。signals 仍 paused / rows 0 / retained 39 同名单；研究验证未刷新，旧验证只绑定旧哈希。`npm run verify` 通过，未推送、未部署。完整结果见 [V4_PRODUCT_INTEGRATION_REPAIR_RESULT_2026-12-24.md](V4_PRODUCT_INTEGRATION_REPAIR_RESULT_2026-12-24.md)。
