@@ -4,6 +4,7 @@ import { officialGrowth, retentionCap } from './assumptions.js'
 import { assertPreparedStock } from './stockRecord.js'
 import { statementCurrencyOf, valuationCurrencyOf } from './currencyBasis.js'
 import { buildTrialContext, runValuation } from './valuationContext.js'
+import { ownerValueDrivers } from './valueDrivers.js'
 
 export const V4_POLICY = Object.freeze({
   version: 'v4-shadow-12',
@@ -456,6 +457,7 @@ export function evaluateV4 (prepared, { v3, roe: roeOverride = null, rates = nul
   const pointReasons = new Set(['V4_BASE_TREND_ADJUSTED', 'V4_EXCESS_ROE_EXTENDED', 'V4_REINVESTMENT_QUALITY'])
   const uncertain = reasons.some((reason) => !pointReasons.has(reason))
   const comparability = tiny ? 'non-comparable' : uncertain ? 'scenario' : 'comparable'
+  const valueDrivers = ownerValueDrivers(pricedContext, mid, v3.price)
   const fundingRoeScenarios = []
   if (canFadePayout) {
     const seen = new Set()
@@ -541,6 +543,7 @@ export function evaluateV4 (prepared, { v3, roe: roeOverride = null, rates = nul
       terminalGrowthCappedByFundingRoe,
       growthRequested,
       growthCappedByFundingRoe,
+      valueDrivers,
       years,
       yearsOfTerminalGrowth: inputs.yearsOfTerminalGrowth,
     },

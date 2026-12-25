@@ -4,7 +4,7 @@
 
 - 样本：项目覆盖的 **352 只 NASDAQ 快照**；按“发行人层级市值”从大到小取前 10。项目快照不存市值字段，因此用 `price × 股本` 作为**市值代理，仅用于选样本**。股本通常取 `ttm_net_income ÷ ttm_eps`；AVGO 的 TTM 净利润为空，改用最近年度 `operating_income ÷ operating_income_per_share`。
 - **同一发行人只计一次**：Alphabet 的两类股 `GOOGL` / `GOOG` 用 GOOGL 代表（若不按公司去重，GOOG 会占一个代码名额、把美光挤出前10）。
-- 估值：当前已提交的 ValueProbe v4 工件（`policyHash = a3c62d6e…`；`generatedAt 2026-12-24`）。快照 `as_of 2026-12-21`，报价日 `2026-12-18`。下方元数据中价格为美元；`value` 是每股 V4 内在价值，`band` 是同模型敏感性区间（不是统计置信区间）。
+- 估值：当前已提交的 ValueProbe v4 工件（`policyHash = 1c8686c4…`；`generatedAt 2026-12-24`）。快照 `as_of 2026-12-21`，报价日 `2026-12-18`。下方元数据中价格为美元；`value` 是每股 V4 内在价值，`band` 是同模型敏感性区间（不是统计置信区间）。
 - `值/价 = value ÷ price`；**不是**项目安全边际字段。项目的官方 `marginOfSafety` 只给 `comparable` 的 3 条；`scenario` / `non-comparable` 的 margin 为 null，不能把值当官方点估。
 
 ## 结果
@@ -39,6 +39,25 @@
 | 沃尔玛 | 7.2 | 41.5065 | 54.4% | `owner-funding-consistent` |
 | 美光科技 | 15 | 83.4241 | 57.5% | `owner-funding-consistent` |
 
+### 终值回报假设不是事实：两种路径并列
+
+主值 `terminalReturnScenarios[0]` 取 `maintain-excess-return`，即假设 fundingRoe 永远不向折现率收敛。仅此一点就能把价值抬高/压低数十个百分点，专业读者不该只看到一个 maintain 数；下表并列两种情景与 fundingRoe 的证据来源。
+
+| 公司 | 主值：维持超额回报 $ | 终值回报收敛到成本 $ | 收敛 vs 主值 | terminalShare | fundingRoe 来源 | fundingRoe 情景值范围 $ |
+|---|---:|---:|---:|---:|---|---:|
+| 苹果 | 148.4 | 115.29 | -22.3% | 54.8% | `level-roe-fallback` | 81.65–148.4 |
+| Alphabet | 149.52 | 115.29 | -22.9% | 61.5% | `level-roe-fallback` | 87.33–149.52 |
+| 英伟达 | 93.5 | 71.14 | -23.9% | 57.3% | `incremental-return` | 45.22–93.5 |
+| 微软 | 305.68 | 232.95 | -23.8% | 60.1% | `incremental-return` | 168.79–316.17 |
+| 亚马逊 | 91.86 | 74.3 | -19.1% | 65.2% | `incremental-return` | 61.92–91.86 |
+| 博通 | — | — | — | — | —（cash proxy） | — |
+| Meta | 448.09 | 340.36 | -24.0% | 59.6% | `incremental-return` | 241.84–448.09 |
+| 特斯拉 | 10.7 | 17.79 | +66.3% | 29.3% | `incremental-return` | 10.7–18.43 |
+| 沃尔玛 | 38.94 | 30.76 | -21.0% | 54.4% | `incremental-return` | 25.24–38.94 |
+| 美光科技 | 574.31 | 436.29 | -24.0% | 57.5% | `incremental-return` | 280.12–574.31 |
+
+注：9 家 owner 公司中，8 家的 converge-to-cost 比主值低 19.1–24.0%（唯一例外是 TSLA）。TSLA 的 converge 值 17.79 反而高于主值 10.70，因为当 fundingRoe 低于 r 时，这套“线性收敛到 r”会把回报往上推——它不是保守下行情景，不能当安全边际使用。AVGO 没有 terminalReturnScenarios（cash-conversion-proxy）。`fundingRoe` 的来源是 level-roe-fallback 还是 incremental-return 同样重要：AAPL/GOOGL 是 level-roe-fallback（标 FUNDING_ROE_LEVEL_ONLY 的 scenario），其余是 incremental-return；后者也不是严格的 ROIC。
+
 ## 资格与警示
 
 - 只有 **AMZN、META、WMT** 是 `comparable / pointEstimateAllowed=true`；它们官方 margin 分别为 **−187.81%**、**−59.00%**、**−212.74%**（负值 = 现价高于模型价值）。
@@ -58,10 +77,35 @@
 - **沃尔玛**（`NASDAQ:WMT`，comparable）：CASH_DIVERGENCE、PERSISTENT_STEP_BASE、CASH_PERIOD_LAG、PAYOUT_DERIVED、BASE_TREND_ADJUSTED
 - **美光科技**（`NASDAQ:MU`，scenario）：CAPPED_GROWTH、CASH_DIVERGENCE、NORMALIZED_EPS、MODEL_DISAGREEMENT、PAYOUT_DERIVED、CASH_SHORTFALL
 
+
+## 价值驱动与市场隐含预期（V4 内部诊断）
+
+这些字段完全来自同一 v4 上下文，不改变上面的 headline；它们回答“现有价值里有多少靠增长”和“现价隐含了什么”。定义：
+
+- **零增长反事实**：同一模型、同一折现率，只把起始与终值增长都设为 0。它等于 normalized EPS E0 ÷ r（payout=1），不是“floor”、不是清算价值、不等于通常口径的 PVGO；当模型价值低于它时（612 条 owner 中 130 条），说明模型假设的增长在毁价值，而不是“价值有下限”。
+- **增长贡献 / 增长占比**：V4 价值 − 零增长价值。负数（如 TSLA）表示在这个模型里，继续按 assumed fundingRoe 再投资会毁价值。
+- **现价隐含增速**：在模型内把起始增速调到让价值等于现价；`outside` 是双边状态：`side=above-high` 表示现价高于可行域上界（固定其他假设、只在起始增长 0..fundingRoe 的扫描域内无根；不等于必须提高ROE或增长），`side=below-low` 表示现价低于可行域下界（隐含起始增速为负）。全量 338 条 outside 中 297 条 above-high、41 条 below-low。
+- **现价隐含折现率**：保持同一条现金流路径、只反解折现率。它是“同一模型现金流路径在现价下的 IRR/折现率”代数诊断，**不是**风险调整后的预期收益率，也不代表公司特定 cost of equity。模型统一折现率 10.98% 是政策 hurdle = 4.98% 国债 + 6pp、10/30 夹逼，不是按公司风险定价；所以 7.143% 与 10.98% 的差只能读成“同一条 policy 现金流下反解出的折现率；低于 policy 10.98% 代表价格高于模型价值（估值压力/负安全垫），高于才是估值缓冲”，不是预期收益差。当解会落在模型“终值增速不能高于折现率 2 个百分点”的域外时显示“模型域内无解”，不编造数字。
+
+| 公司 | 零增长价值 $ | 增长贡献 $ | 增长占比 | 现价隐含增速 | 现价隐含折现率 |
+|---|---:|---:|---:|---:|---:|
+| 苹果 | 74.32 | 74.08 | 49.92% | 31.88% | 7.143% |
+| Alphabet | 75.94 | 73.58 | 49.21% | 现价高于可解上限 | 7.945% |
+| 英伟达 | 39.32 | 54.18 | 57.945% | 26.17% | 8.7467% |
+| 微软 | 146.77 | 158.91 | 51.99% | 26.65% | 8.9% |
+| 亚马逊 | 53.84 | 38.02 | 41.39% | 现价高于可解上限 | 6.758% |
+| 博通 | — | — | — | — | — |
+| Meta | 210.29 | 237.8 | 53.07% | 28.57% | 8.576% |
+| 特斯拉 | 18.43 | -7.73 | -72.24% | 现价高于可解上限 | 模型域内无解 |
+| 沃尔玛 | 23.55 | 15.39 | 39.52% | 40.26% | 6.289% |
+| 美光科技 | 243.58 | 330.73 | 57.59% | 24.22% | 9.088% |
+
+读法：AAPL 的 148.40 里 74.08（49.9%）来自增长；若以同模型反推，现价要求起始增速 31.88%（模型采用 9.87%），或在同现金流路径下把统一折现率降到 7.143%（模型政策折现率 10.98%）。这两条不是“市场必然错”，而是把现价隐含的预期摆出来。GOOGL、AMZN、TSLA 的现价超过模型可求解上限；TSLA 的增长贡献为负（−7.73），所以它的 10.70 更应读成“这个模型对它的资本回报率假设不成立”，而不是精确内在价值。
+
 ## 读法
 
 1. 这张表回答的是“当前项目数据与 v4 模型给出的数”，不是投资建议。前10没有一条显示 V4 价值高于现价。
 2. 不要按“值/价”给非 comparable 项排名：项目的正式筛选只接受 comparable + 官方 margin。高市值也不等于高资格：10条里7条被降为情景或不可比。
 3. 最大的分歧通常来自模型中“归一化 EPS / 现金交叉核对 / fundingRoe（新增资本回报）证据”的限制，不是本轮 funding-ROE cap 的残留错误。
 
-工件：`public/data/intrinsic/v4.json` SHA-256 `78806ddbbb59170e6eaaceab86cd5462c985c5c6e0ed750ead34fe9b4565e87c`；当前提交 `7307c84`。
+工件：`public/data/intrinsic/v4.json` SHA-256 `2ea227e53103e9c8c20b219a1d42659b03abddf4f7ded4955cc54a1c9b110b18`；本轮诊断升级基于前一个提交 `0758145`。

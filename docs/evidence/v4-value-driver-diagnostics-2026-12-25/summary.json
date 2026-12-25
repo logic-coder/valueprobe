@@ -1,0 +1,664 @@
+{
+  "schema": 1,
+  "generatedAt": "2026-12-24",
+  "policyHash": "1c8686c44ef81a7c2cce3449537026aefc04fc75a355e503b9863d1624121618",
+  "artifactSha256": "2ea227e577c51ce83fcfa79e7481a29f4842d03e0e74ffd10aca29b9739b8a16",
+  "manifestSha256": "ecd83be29a80dd9a4d49691a114e05c12a3c8d9019f1fe61ae88f63d5aa56dc6",
+  "signalsSha256": "57b66cd3fabacd51112287e0dcec6d7d716c1efad7fc607af193667527cc5cf9",
+  "publishBatch": "d35c5958f09c05d1e6a191c0d77472f24dded42aebb5d94f909d29c00a8f6e80",
+  "v3Sha256": "bea6d5d8f9215714184afae082922527767a989895fcb36610d0a6b1375169f7",
+  "coverage": {
+    "valued": 937,
+    "refused": 182,
+    "reasons": {
+      "NO_EPS": 3,
+      "NON_POSITIVE_EPS": 67,
+      "NON_POSITIVE_BASE": 37,
+      "NO_GROWTH": 116,
+      "INDUSTRY_MODEL_PENDING": 5,
+      "UNSTABLE_BASE_REGIME": 13,
+      "BASE_QUALITY_INSUFFICIENT": 11,
+      "UNIT_UNRECONCILED": 43,
+      "V4_NO_POSITIVE_VALUE": 3
+    },
+    "warnings": {
+      "CAPPED_GROWTH": 147,
+      "SHORT_HISTORY": 220,
+      "NO_WINDOW_ZERO_START": 144,
+      "GROWTH_ABOVE_RETENTION": 60,
+      "STALE_PRICE": 2,
+      "STALE_DATA": 198,
+      "EARNINGS_DATE_UNKNOWN": 6,
+      "MODEL_CAVEAT": 5,
+      "CASH_DIVERGENCE": 464,
+      "CASH_MIDPOINT": 140,
+      "NORMALIZED_EPS": 477,
+      "LIFE_BOOK_QUALITY": 6,
+      "OWNER_BASE_GAP": 20,
+      "REGIME_UNCERTAIN": 209,
+      "SPLIT_UNVERIFIED": 56,
+      "SHARE_BASIS_UNVERIFIED": 53,
+      "PERSISTENT_STEP_BASE": 295,
+      "TTM_NONOPERATING": 14,
+      "TTM_QUALITY_UNKNOWN": 18,
+      "CASH_PERIOD_LAG": 756,
+      "BASE_HISTORY_SHORT": 4,
+      "BASE_QUALITY_REDUCED": 75,
+      "BASE_CASH_CONFIRMED": 8,
+      "CASH_UNAVAILABLE": 124,
+      "ROUTE_UNVERIFIED": 16,
+      "MODEL_DISAGREEMENT": 255,
+      "TINY_PRICED_BASE": 67,
+      "PAYOUT_DERIVED": 769,
+      "BASE_TREND_ADJUSTED": 533,
+      "EXCESS_ROE_EXTENDED": 55,
+      "REINVESTMENT_QUALITY": 91,
+      "CASH_BASIS_BROAD": 35,
+      "FUNDING_ROE_LEVEL_ONLY": 328,
+      "GROWTH_EXCEEDS_FUNDING_ROE": 45,
+      "PROXY_PATH": 245,
+      "CASH_PROXY_UNINDEPENDENT": 154,
+      "CASH_SHORTFALL": 88,
+      "DISCOUNT_FLOOR_APPLIED": 49
+    },
+    "models": {
+      "owner": 1024,
+      "residual": 95
+    },
+    "currencies": {
+      "CNY": 50,
+      "USD": 1018,
+      "HKD": 51
+    }
+  },
+  "ownerValueDrivers": {
+    "count": 612,
+    "impliedDiscountRateStatus": {
+      "not-bracketed-in-model-domain": 173,
+      "solved": 439
+    },
+    "impliedGrowthStatus": {
+      "outside": 338,
+      "solved": 274
+    },
+    "impliedGrowthSide": {
+      "above-high": 297,
+      "below-low": 41
+    },
+    "zeroGrowth": 130,
+    "valueBelowZeroGrowth": 130
+  },
+  "top": {
+    "AAPL": {
+      "value": 148.4,
+      "price": 337.76,
+      "valueDrivers": {
+        "schemaVersion": 1,
+        "noGrowthValue": 74.32,
+        "growthValue": 74.08,
+        "growthSharePct": 49.92,
+        "impliedGrowthAtPrice": {
+          "status": "solved",
+          "growthPct": 31.88,
+          "boundary": false,
+          "low": 100.86,
+          "high": 8512.5,
+          "roe": 139.03,
+          "side": null
+        },
+        "impliedDiscountRateAtPrice": {
+          "status": "solved",
+          "pct": 7.143
+        }
+      },
+      "comparability": "scenario",
+      "fundingRoeSource": "level-roe-fallback",
+      "terminalReturnScenarios": [
+        {
+          "mode": "maintain-excess-return",
+          "terminalReturnPct": 139.0339,
+          "value": 148.4,
+          "externalFunding": false,
+          "externalEquityFundingPv": 0
+        },
+        {
+          "mode": "converge-to-cost",
+          "terminalReturnPct": 10.98,
+          "value": 115.29,
+          "externalFunding": false,
+          "externalEquityFundingPv": 0
+        }
+      ],
+      "fundingRoeScenarios": [
+        {
+          "label": "book-level",
+          "fundingRoe": 139.0339,
+          "value": 148.4,
+          "externalFunding": false,
+          "externalEquityFundingPv": 0
+        },
+        {
+          "label": "cost-of-equity",
+          "fundingRoe": 10.98,
+          "value": 81.65,
+          "externalFunding": false,
+          "externalEquityFundingPv": 0
+        }
+      ]
+    },
+    "GOOGL": {
+      "value": 149.52,
+      "price": 282.49,
+      "valueDrivers": {
+        "schemaVersion": 1,
+        "noGrowthValue": 75.94,
+        "growthValue": 73.58,
+        "growthSharePct": 49.21,
+        "impliedGrowthAtPrice": {
+          "status": "outside",
+          "growthPct": null,
+          "boundary": false,
+          "low": 93.28,
+          "high": 217.49,
+          "roe": 26.7,
+          "side": "above-high"
+        },
+        "impliedDiscountRateAtPrice": {
+          "status": "solved",
+          "pct": 7.9452
+        }
+      },
+      "comparability": "scenario",
+      "fundingRoeSource": "level-roe-fallback",
+      "terminalReturnScenarios": [
+        {
+          "mode": "maintain-excess-return",
+          "terminalReturnPct": 26.7027,
+          "value": 149.52,
+          "externalFunding": false,
+          "externalEquityFundingPv": 0
+        },
+        {
+          "mode": "converge-to-cost",
+          "terminalReturnPct": 10.98,
+          "value": 115.29,
+          "externalFunding": false,
+          "externalEquityFundingPv": 0
+        }
+      ],
+      "fundingRoeScenarios": [
+        {
+          "label": "book-level",
+          "fundingRoe": 26.7027,
+          "value": 149.52,
+          "externalFunding": false,
+          "externalEquityFundingPv": 0
+        },
+        {
+          "label": "cost-of-equity",
+          "fundingRoe": 10.98,
+          "value": 87.33,
+          "externalFunding": true,
+          "externalEquityFundingPv": 3.76
+        }
+      ]
+    },
+    "NVDA": {
+      "value": 93.5,
+      "price": 141.22,
+      "valueDrivers": {
+        "schemaVersion": 1,
+        "noGrowthValue": 39.32,
+        "growthValue": 54.18,
+        "growthSharePct": 57.95,
+        "impliedGrowthAtPrice": {
+          "status": "solved",
+          "growthPct": 26.17,
+          "boundary": false,
+          "low": 52.78,
+          "high": 1280.02,
+          "roe": 93.88,
+          "side": null
+        },
+        "impliedDiscountRateAtPrice": {
+          "status": "solved",
+          "pct": 8.7467
+        }
+      },
+      "comparability": "scenario",
+      "fundingRoeSource": "incremental-return",
+      "terminalReturnScenarios": [
+        {
+          "mode": "maintain-excess-return",
+          "terminalReturnPct": 93.8791,
+          "value": 93.5,
+          "externalFunding": false,
+          "externalEquityFundingPv": 0
+        },
+        {
+          "mode": "converge-to-cost",
+          "terminalReturnPct": 10.98,
+          "value": 71.14,
+          "externalFunding": false,
+          "externalEquityFundingPv": 0
+        }
+      ],
+      "fundingRoeScenarios": [
+        {
+          "label": "incremental",
+          "fundingRoe": 93.8791,
+          "value": 93.5,
+          "externalFunding": false,
+          "externalEquityFundingPv": 0
+        },
+        {
+          "label": "book-level",
+          "fundingRoe": 79.4783,
+          "value": 92.34,
+          "externalFunding": false,
+          "externalEquityFundingPv": 0
+        },
+        {
+          "label": "cost-of-equity",
+          "fundingRoe": 10.98,
+          "value": 45.22,
+          "externalFunding": true,
+          "externalEquityFundingPv": 1.95
+        }
+      ]
+    },
+    "MSFT": {
+      "value": 305.68,
+      "price": 452.15,
+      "valueDrivers": {
+        "schemaVersion": 1,
+        "noGrowthValue": 146.77,
+        "growthValue": 158.91,
+        "growthSharePct": 51.99,
+        "impliedGrowthAtPrice": {
+          "status": "solved",
+          "growthPct": 26.65,
+          "boundary": false,
+          "low": 184.94,
+          "high": 564.94,
+          "roe": 33.33,
+          "side": null
+        },
+        "impliedDiscountRateAtPrice": {
+          "status": "solved",
+          "pct": 8.902
+        }
+      },
+      "comparability": "scenario",
+      "fundingRoeSource": "incremental-return",
+      "terminalReturnScenarios": [
+        {
+          "mode": "maintain-excess-return",
+          "terminalReturnPct": 33.3308,
+          "value": 305.68,
+          "externalFunding": false,
+          "externalEquityFundingPv": 0
+        },
+        {
+          "mode": "converge-to-cost",
+          "terminalReturnPct": 10.98,
+          "value": 232.95,
+          "externalFunding": false,
+          "externalEquityFundingPv": 0
+        }
+      ],
+      "fundingRoeScenarios": [
+        {
+          "label": "incremental",
+          "fundingRoe": 33.3308,
+          "value": 305.68,
+          "externalFunding": false,
+          "externalEquityFundingPv": 0
+        },
+        {
+          "label": "book-level",
+          "fundingRoe": 39.4935,
+          "value": 316.17,
+          "externalFunding": false,
+          "externalEquityFundingPv": 0
+        },
+        {
+          "label": "cost-of-equity",
+          "fundingRoe": 10.98,
+          "value": 168.79,
+          "externalFunding": true,
+          "externalEquityFundingPv": 7.27
+        }
+      ]
+    },
+    "AMZN": {
+      "value": 91.86,
+      "price": 264.38,
+      "valueDrivers": {
+        "schemaVersion": 1,
+        "noGrowthValue": 53.84,
+        "growthValue": 38.02,
+        "growthSharePct": 41.39,
+        "impliedGrowthAtPrice": {
+          "status": "outside",
+          "growthPct": null,
+          "boundary": false,
+          "low": 62.19,
+          "high": 100.42,
+          "roe": 18.3,
+          "side": "above-high"
+        },
+        "impliedDiscountRateAtPrice": {
+          "status": "solved",
+          "pct": 6.7578
+        }
+      },
+      "comparability": "comparable",
+      "fundingRoeSource": "incremental-return",
+      "terminalReturnScenarios": [
+        {
+          "mode": "maintain-excess-return",
+          "terminalReturnPct": 18.2955,
+          "value": 91.86,
+          "externalFunding": false,
+          "externalEquityFundingPv": 0
+        },
+        {
+          "mode": "converge-to-cost",
+          "terminalReturnPct": 10.98,
+          "value": 74.3,
+          "externalFunding": false,
+          "externalEquityFundingPv": 0
+        }
+      ],
+      "fundingRoeScenarios": [
+        {
+          "label": "incremental",
+          "fundingRoe": 18.2955,
+          "value": 91.86,
+          "externalFunding": false,
+          "externalEquityFundingPv": 0
+        },
+        {
+          "label": "book-level",
+          "fundingRoe": 16.8544,
+          "value": 88.02,
+          "externalFunding": false,
+          "externalEquityFundingPv": 0
+        },
+        {
+          "label": "cost-of-equity",
+          "fundingRoe": 10.98,
+          "value": 61.92,
+          "externalFunding": true,
+          "externalEquityFundingPv": 2.67
+        }
+      ]
+    },
+    "AVGO": {
+      "value": 128.33,
+      "price": 391.05,
+      "valueDrivers": null,
+      "comparability": "scenario",
+      "fundingRoeSource": null,
+      "terminalReturnScenarios": [],
+      "fundingRoeScenarios": []
+    },
+    "META": {
+      "value": 448.09,
+      "price": 712.46,
+      "valueDrivers": {
+        "schemaVersion": 1,
+        "noGrowthValue": 210.29,
+        "growthValue": 237.8,
+        "growthSharePct": 53.07,
+        "impliedGrowthAtPrice": {
+          "status": "solved",
+          "growthPct": 28.57,
+          "boundary": false,
+          "low": 267.8,
+          "high": 954.09,
+          "roe": 37.25,
+          "side": null
+        },
+        "impliedDiscountRateAtPrice": {
+          "status": "solved",
+          "pct": 8.5761
+        }
+      },
+      "comparability": "comparable",
+      "fundingRoeSource": "incremental-return",
+      "terminalReturnScenarios": [
+        {
+          "mode": "maintain-excess-return",
+          "terminalReturnPct": 37.2454,
+          "value": 448.09,
+          "externalFunding": false,
+          "externalEquityFundingPv": 0
+        },
+        {
+          "mode": "converge-to-cost",
+          "terminalReturnPct": 10.98,
+          "value": 340.36,
+          "externalFunding": false,
+          "externalEquityFundingPv": 0
+        }
+      ],
+      "fundingRoeScenarios": [
+        {
+          "label": "incremental",
+          "fundingRoe": 37.2454,
+          "value": 448.09,
+          "externalFunding": false,
+          "externalEquityFundingPv": 0
+        },
+        {
+          "label": "book-level",
+          "fundingRoe": 31.3777,
+          "value": 431.97,
+          "externalFunding": false,
+          "externalEquityFundingPv": 0
+        },
+        {
+          "label": "cost-of-equity",
+          "fundingRoe": 10.98,
+          "value": 241.84,
+          "externalFunding": true,
+          "externalEquityFundingPv": 10.42
+        }
+      ]
+    },
+    "TSLA": {
+      "value": 10.7,
+      "price": 393.33,
+      "valueDrivers": {
+        "schemaVersion": 1,
+        "noGrowthValue": 18.43,
+        "growthValue": -7.73,
+        "growthSharePct": -72.24,
+        "impliedGrowthAtPrice": {
+          "status": "outside",
+          "growthPct": null,
+          "boundary": false,
+          "low": 6.04,
+          "high": 10.7,
+          "roe": 5.28,
+          "side": "above-high"
+        },
+        "impliedDiscountRateAtPrice": {
+          "status": "not-bracketed-in-model-domain",
+          "pct": null
+        }
+      },
+      "comparability": "non-comparable",
+      "fundingRoeSource": "incremental-return",
+      "terminalReturnScenarios": [
+        {
+          "mode": "maintain-excess-return",
+          "terminalReturnPct": 5.275,
+          "value": 10.7,
+          "externalFunding": false,
+          "externalEquityFundingPv": 0
+        },
+        {
+          "mode": "converge-to-cost",
+          "terminalReturnPct": 10.98,
+          "value": 17.79,
+          "externalFunding": false,
+          "externalEquityFundingPv": 0
+        }
+      ],
+      "fundingRoeScenarios": [
+        {
+          "label": "incremental",
+          "fundingRoe": 5.275,
+          "value": 10.7,
+          "externalFunding": false,
+          "externalEquityFundingPv": 0
+        },
+        {
+          "label": "book-level",
+          "fundingRoe": 8.7307,
+          "value": 16.59,
+          "externalFunding": false,
+          "externalEquityFundingPv": 0
+        },
+        {
+          "label": "cost-of-equity",
+          "fundingRoe": 10.98,
+          "value": 18.43,
+          "externalFunding": false,
+          "externalEquityFundingPv": 0
+        }
+      ]
+    },
+    "WMT": {
+      "value": 38.94,
+      "price": 121.78,
+      "valueDrivers": {
+        "schemaVersion": 1,
+        "noGrowthValue": 23.55,
+        "growthValue": 15.39,
+        "growthSharePct": 39.52,
+        "impliedGrowthAtPrice": {
+          "status": "solved",
+          "growthPct": 40.26,
+          "boundary": false,
+          "low": 30.26,
+          "high": 126.95,
+          "roe": 41.51,
+          "side": null
+        },
+        "impliedDiscountRateAtPrice": {
+          "status": "solved",
+          "pct": 6.2892
+        }
+      },
+      "comparability": "comparable",
+      "fundingRoeSource": "incremental-return",
+      "terminalReturnScenarios": [
+        {
+          "mode": "maintain-excess-return",
+          "terminalReturnPct": 41.5065,
+          "value": 38.94,
+          "externalFunding": false,
+          "externalEquityFundingPv": 0
+        },
+        {
+          "mode": "converge-to-cost",
+          "terminalReturnPct": 10.98,
+          "value": 30.76,
+          "externalFunding": false,
+          "externalEquityFundingPv": 0
+        }
+      ],
+      "fundingRoeScenarios": [
+        {
+          "label": "incremental",
+          "fundingRoe": 41.5065,
+          "value": 38.94,
+          "externalFunding": false,
+          "externalEquityFundingPv": 0
+        },
+        {
+          "label": "book-level",
+          "fundingRoe": 26.882,
+          "value": 36.26,
+          "externalFunding": false,
+          "externalEquityFundingPv": 0
+        },
+        {
+          "label": "cost-of-equity",
+          "fundingRoe": 10.98,
+          "value": 25.24,
+          "externalFunding": false,
+          "externalEquityFundingPv": 0
+        }
+      ]
+    },
+    "MU": {
+      "value": 574.31,
+      "price": 806.37,
+      "valueDrivers": {
+        "schemaVersion": 1,
+        "noGrowthValue": 243.58,
+        "growthValue": 330.73,
+        "growthSharePct": 57.59,
+        "impliedGrowthAtPrice": {
+          "status": "solved",
+          "growthPct": 24.22,
+          "boundary": false,
+          "low": 325.61,
+          "high": 5737.88,
+          "roe": 83.42,
+          "side": null
+        },
+        "impliedDiscountRateAtPrice": {
+          "status": "solved",
+          "pct": 9.088
+        }
+      },
+      "comparability": "scenario",
+      "fundingRoeSource": "incremental-return",
+      "terminalReturnScenarios": [
+        {
+          "mode": "maintain-excess-return",
+          "terminalReturnPct": 83.4241,
+          "value": 574.31,
+          "externalFunding": false,
+          "externalEquityFundingPv": 0
+        },
+        {
+          "mode": "converge-to-cost",
+          "terminalReturnPct": 10.98,
+          "value": 436.29,
+          "externalFunding": false,
+          "externalEquityFundingPv": 0
+        }
+      ],
+      "fundingRoeScenarios": [
+        {
+          "label": "incremental",
+          "fundingRoe": 83.4241,
+          "value": 574.31,
+          "externalFunding": false,
+          "externalEquityFundingPv": 0
+        },
+        {
+          "label": "book-level",
+          "fundingRoe": 22.2767,
+          "value": 451.92,
+          "externalFunding": false,
+          "externalEquityFundingPv": 0
+        },
+        {
+          "label": "cost-of-equity",
+          "fundingRoe": 10.98,
+          "value": 280.12,
+          "externalFunding": true,
+          "externalEquityFundingPv": 12.07
+        }
+      ]
+    }
+  }
+}

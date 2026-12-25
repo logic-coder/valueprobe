@@ -859,3 +859,13 @@ CASH_UNAVAILABLE 24条为三年FCF中位≤0（并非要求三年全正；`norma
 - `scripts/policy-values.mjs` 增 `--generated-at=`；以 2026-12-24 重放恢复 v3-current 字节 `bea6d5d8…`。最终 policyHash `a3c62d6e…`，v4 SHA `78806ddd…`，manifest `5b4a9021…`，signals `dcb88e3b…`，publish batch `6af3db7c…`；signals paused/rows0/retained39。旧研究验证仍 blocked、未刷新。
 - 正 margin 端：190 条 comparable 中 70 条 residual-income，其中25条 fundingRoe<r 的数值依赖 `residualIncomeValue` 的 ROE 向 r 上涨假设（如民生银行 fundingRoe4.9992%、r10，值10.74 对比 EPS/r≈6.56）。这是标准剩余收益的恢复假设、不是符号错；本轮未按阈值改它，已在新报告单独披露，若要改需另开模型政策并全量重放。
 - 完整报告 [V4_FUNDING_CONSISTENCY_REPAIR_RESULT_2026-12-25.md](V4_FUNDING_CONSISTENCY_REPAIR_RESULT_2026-12-25.md)；上一份报告已标历史。未推送、未部署。
+
+### D102 · 2026-12-25 价值驱动诊断、市场隐含预期与独立评审修订
+
+在不改 headline 的前提下，对 `owner-funding-consistent` 有值（612条）加 `inputs.valueDrivers`：零增长反事实 `noGrowthValue = E0/r`、`growthValue`、`growthSharePct`、`impliedGrowthAtPrice`（两边 outside，新增 `side`：above-high / below-low）、`impliedDiscountRateAtPrice`（同路径 IRR 等价物，非 cost of equity）。命名经评审后把 `impliedReturnAtPrice` 改为 `impliedDiscountRateAtPrice`，强调 10.98% 是 policy hurdle 而非风险定价；删掉 earnings-power floor 误称（zero-growth counterfactual），并说清 v4 尚未实现 Buffett 的 owner cash bridge。
+
+- 真实现象：AAPL 148.40 中零增长价值74.32、增长差额74.08（49.9%）；现价隐含起始增速31.88%（模型9.87%）或同路径折现率7.143%。全量 439 条 implied discount solved、173 条 not-bracketed-in-model-domain；338 条 outside 里297 above-high、41 below-low。
+- 自审抓到：初版把折现率搜索下界放在 terminal+0.01，但 runValuation 里 `gT=min(gTInput, r−2)` 会改路径。改为只在 `r≥terminal+2` 的保持域搜索、边界包含等号、上界自动翻倍至 runValuation 仍能返回正值（price=0.001 会在分币舍入处停，是披露的P2边界）、输出4位小数；全量439条 rounded pct 回代最大相对误差 0.000024（<0.1%）。初版 null noGrowth 会被 round 成 0 的 sentinel bug 已修。
+- 评审要求并已展示：top10 增加 maintain vs converge-to-cost 双情景（8/9 owner 的 converge 低19.1–24.0%，TSLA反之）、fundingRoeSource、fundingRoeScenarios区间；top10 显示 328/612 的 fundingRoe 是 level fallback 的事实。未改 headline，也未把 converge 设为默认。
+- 最终 policyHash `1c8686c44ef8…`，v4 SHA `2ea227e5…`，manifest `ecd83be2…`，signals `57b66cd3…`，publish batch `d35c5958…`；value/status/comparability/margin 0条变化（937/182/190/190/187）；v3 bea6d5d8…。tests/unit/value-drivers.test.js 7 tests；完整结果 [V4_VALUE_DRIVER_DIAGNOSTICS_2026-12-25.md](V4_VALUE_DRIVER_DIAGNOSTICS_2026-12-25.md)。
+- 仍开放：ownercash bridge (D&A / maintenance capex / WC / SBC)、真实ROIC/NOPAT模型、公司特定cost of equity——评审列为下一步。

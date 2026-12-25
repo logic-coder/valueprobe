@@ -1,3 +1,5 @@
+> **2026-12-25 后续：** 价值驱动诊断升级只新增诊断字段、不改任何 headline value；policyHash 与 v4 字节已更新为 [V4_VALUE_DRIVER_DIAGNOSTICS_2026-12-25.md](V4_VALUE_DRIVER_DIAGNOSTICS_2026-12-25.md) 记录的新值。
+
 # V4 所有者增长资金自洽修复（2026-12-25）
 
 状态：本地候选，**未推送、未部署**。本轮从会计恒等式出发修复上一轮复核暴露的终值符号异常，并补上中芯国际 A/H 的 v4 专用诊断。上一轮报告 [V4_INDEPENDENT_REVIEW_REPAIR_RESULT_2026-12-24.md](V4_INDEPENDENT_REVIEW_REPAIR_RESULT_2026-12-24.md) 的 918/201 等计数是本次修复前的历史结果。

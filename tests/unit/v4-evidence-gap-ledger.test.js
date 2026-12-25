@@ -23,7 +23,7 @@ describe('v4 evidence-gap ledger', () => {
   it('keeps the sample blocker counts next to the ledger and pins its source hashes', () => {
     expect(ledger.releaseSample).toMatchObject({ universe: 194, outputs: 134, blocked: 134 })
     expect(ledger.releaseSample.reasons.V4_RESEARCH_INPUT_MISSING).toBe(43)
-    expect(ledger.sources.policyHash).toBe('a3c62d6ec395149891ea8d8960f6d2b0c191df9124724e14f0083a19327f566b')
+    expect(ledger.sources.policyHash).toBe('1c8686c44ef81a7c2cce3449537026aefc04fc75a355e503b9863d1624121618')
     expect(ledger.sources.artifactSha256).toMatch(/^[0-9a-f]{64}$/)
     expect(ledger.sources.validationSha256).toMatch(/^[0-9a-f]{64}$/)
   })
