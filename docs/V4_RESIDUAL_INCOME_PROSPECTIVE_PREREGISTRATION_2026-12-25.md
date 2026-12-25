@@ -39,6 +39,10 @@
 - `promoted=false`、`publicClaim="research-preview"`；`claimEffect` 明说没有 claim 升级。即使将来所有门通过，也只能支持这个狭窄子模型的结果并交独立复核，不得声称全候选/全 1119 已验证。
 - 这是同一冻结 cohort 的模型路线子集，不是新的发行人或新期间样本；样本独立性仍来自所有结果年份在决策日之后。
 
+## 4.1 结果尚未发生，但 resolution margin 很紧
+
+预读只看输入，不能宣告 outcome 门通过。按照协议，9 个候选信号必须至少 **7 个 resolved**、最多 **2 个 unresolved**（9×0.25=2.25，向下取可容许2）；`minimumPaired` 20 的配对簇上限是 56 个 comparable（仍取决于 outcome）。当前信号按冻结 SIC：Financials 8 + Unclassified 1；阶段 3 要求至少一个 powered sector（有效候选信号≥5），Financials 必须至少 resolved 5 条才可能满足。该 headroom 已写入 coverage audit 的 `residualIncomeSubmodelScreen.outcomeResolutionHeadroom`，是可行性警告，不是 outcome 结果。
+
 ## 5. 复跑
 
 ```powershell

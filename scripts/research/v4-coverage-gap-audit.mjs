@@ -170,9 +170,28 @@ export function buildCoverageGapAudit () {
   const residualBaselineSignals = residualRows.filter((row) => row.baselineSignal).length
   const residualRefusalRate = Math.round((residualRows.length - residualCandidateOk) / residualRows.length * 10000) / 10000
   const residualOutputDifference = Math.round(((residualCandidateOk - residualBaselineOk) / residualRows.length) * 10000) / 10000
+  const residualSignalSectorCounts = {}
+  for (const row of residualRows.filter((item) => item.candidateSignal)) residualSignalSectorCounts[row.sector] = (residualSignalSectorCounts[row.sector] ?? 0) + 1
+  const residualMinResolved = Math.max(prospectiveProtocol.gates.minimumResolvedSignals, Math.ceil(residualCandidateSignals * (1 - prospectiveProtocol.gates.maximumUnresolvedShare)))
+  const residualMaxUnresolvedAllowed = Math.floor(residualCandidateSignals * prospectiveProtocol.gates.maximumUnresolvedShare)
   const residualSubmodelScreen = {
-    status: 'pre-read-screen-only-not-registered-as-a-submodel-protocol',
+    status: 'pre-registered-awaiting-outcomes',
+    registrationId: 'v4-residual-income-prospective-2026-12-25',
+    protocolFile: 'scripts/research/v4-residual-income-prospective-protocol-2026-12-25.json',
+    ledgerFile: 'scripts/research/v4-residual-income-prospective-ledger-2026-12-25.json',
     scopeRule: 'Rows in the frozen 1010 cohort whose v4 artifact has inputs.model === residual (the residual-income financial submodel); includes its refused rows.',
+    outcomeResolutionHeadroom: {
+      candidateSignals: residualCandidateSignals,
+      minimumResolvedSignals: prospectiveProtocol.gates.minimumResolvedSignals,
+      maximumUnresolvedShare: prospectiveProtocol.gates.maximumUnresolvedShare,
+      minResolvedOutcomesRequired: residualMinResolved,
+      maxUnresolvedSignalsAllowed: residualMaxUnresolvedAllowed,
+      candidateComparableUpperBoundOnPairedClusters: Math.min(residualCandidateComparable, residualBaselineComparable),
+      minimumPaired: prospectiveProtocol.gates.minimumPaired,
+      candidateSignalSectorCounts: residualSignalSectorCounts,
+      minimumSectorSignals: prospectiveProtocol.gates.minimumSectorSignals,
+      warning: 'Outcome-dependent feasibility only: 7 of 9 candidate signals must resolve and no more than 2 may be unresolved. Current signals are 8 Financials + 1 Unclassified; stage3 needs a powered subgroup (>=5 resolved signals). This is a tight margin, not a passed outcome gate.',
+    },
     universe: residualRows.length,
     candidateStatusOk: residualCandidateOk,
     baselineStatusOk: residualBaselineOk,
@@ -190,7 +209,7 @@ export function buildCoverageGapAudit () {
     baselineSignals: residualBaselineSignals,
     pendingOutcomeGates: ['minimumResolvedSignals', 'maximumUnresolvedShare', 'economicMargin', 'maximumMissedOpportunityRegression', 'minimumPaired', 'pairedNull', 'maximumSubgroupOverturnRegression', 'minimumSectorSignals'],
     preReadPasses: residualCandidateComparable >= residualBaselineComparable - residualAllowedLoss && residualRefusalRate <= maximumRefusalRateGate && residualOutputDifference >= -maximumCoverageLossGate,
-    caveat: 'Exploratory domain screen, not previously registered. It does not change the failed 1010-row preregistration or create a validated claim. A separate protocol must be frozen before any outcome read; no outcome has been read here.',
+    caveat: 'This screen started as exploratory; it is now separately pre-registered as v4-residual-income-prospective-2026-12-25. It does not change the failed 1010-row preregistration or create a validated claim; no outcome has been read.',
   }
   return {
     schemaVersion: 1,

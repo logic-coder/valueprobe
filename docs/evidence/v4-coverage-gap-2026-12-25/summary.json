@@ -146,8 +146,26 @@
     "caveat": "Ceteris-paribus pre-read screen only; does not recompute downstream growth caps or any outcome. The prior experiment rejected this route for no validation gain; this confirms it also cannot solve current coverage."
   },
   "residualIncomeSubmodelScreen": {
-    "status": "pre-read-screen-only-not-registered-as-a-submodel-protocol",
+    "status": "pre-registered-awaiting-outcomes",
+    "registrationId": "v4-residual-income-prospective-2026-12-25",
+    "protocolFile": "scripts/research/v4-residual-income-prospective-protocol-2026-12-25.json",
+    "ledgerFile": "scripts/research/v4-residual-income-prospective-ledger-2026-12-25.json",
     "scopeRule": "Rows in the frozen 1010 cohort whose v4 artifact has inputs.model === residual (the residual-income financial submodel); includes its refused rows.",
+    "outcomeResolutionHeadroom": {
+      "candidateSignals": 9,
+      "minimumResolvedSignals": 7,
+      "maximumUnresolvedShare": 0.25,
+      "minResolvedOutcomesRequired": 7,
+      "maxUnresolvedSignalsAllowed": 2,
+      "candidateComparableUpperBoundOnPairedClusters": 56,
+      "minimumPaired": 20,
+      "candidateSignalSectorCounts": {
+        "Financials": 8,
+        "Unclassified": 1
+      },
+      "minimumSectorSignals": 5,
+      "warning": "Outcome-dependent feasibility only: 7 of 9 candidate signals must resolve and no more than 2 may be unresolved. Current signals are 8 Financials + 1 Unclassified; stage3 needs a powered subgroup (>=5 resolved signals). This is a tight margin, not a passed outcome gate."
+    },
     "universe": 71,
     "candidateStatusOk": 56,
     "baselineStatusOk": 56,
@@ -174,7 +192,7 @@
       "minimumSectorSignals"
     ],
     "preReadPasses": true,
-    "caveat": "Exploratory domain screen, not previously registered. It does not change the failed 1010-row preregistration or create a validated claim. A separate protocol must be frozen before any outcome read; no outcome has been read here."
+    "caveat": "This screen started as exploratory; it is now separately pre-registered as v4-residual-income-prospective-2026-12-25. It does not change the failed 1010-row preregistration or create a validated claim; no outcome has been read."
   },
   "conclusion": {
     "singleBlockerPathSufficient": false,

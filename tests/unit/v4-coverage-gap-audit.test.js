@@ -72,7 +72,18 @@ describe('v4 comparison coverage-gap ceiling audit', () => {
 
   it('finds the residual-income financial submodel passes all observable pre-read gates but is not a claim', () => {
     const screen = buildCoverageGapAudit().residualIncomeSubmodelScreen
-    expect(screen.status).toBe('pre-read-screen-only-not-registered-as-a-submodel-protocol')
+    expect(screen.status).toBe('pre-registered-awaiting-outcomes')
+    expect(screen.registrationId).toBe('v4-residual-income-prospective-2026-12-25')
+    expect(screen.outcomeResolutionHeadroom).toMatchObject({
+      candidateSignals: 9,
+      minResolvedOutcomesRequired: 7,
+      maxUnresolvedSignalsAllowed: 2,
+      candidateComparableUpperBoundOnPairedClusters: 56,
+      minimumPaired: 20,
+      candidateSignalSectorCounts: { Financials: 8, Unclassified: 1 },
+      minimumSectorSignals: 5,
+    })
+    expect(screen.outcomeResolutionHeadroom.warning).toContain('7 of 9')
     expect(screen).toMatchObject({
       universe: 71,
       candidateStatusOk: 56,
@@ -91,6 +102,6 @@ describe('v4 comparison coverage-gap ceiling audit', () => {
       baselineSignals: 8,
       preReadPasses: true,
     })
-    expect(screen.caveat).toContain('not previously registered')
+    expect(screen.caveat).toContain('does not change the failed 1010-row')
   })
 })
