@@ -31,6 +31,7 @@
 | [V4_MODEL_REPAIR_2026-12-23.md](V4_MODEL_REPAIR_2026-12-23.md) | v4 增长-派息恒等式、现金交叉核对与终值修复；上一轮前后对比 | 复核历史变更的人 |
 | [V4_PRODUCT_INTEGRATION_REPAIR_PLAN_2026-12-24.md](V4_PRODUCT_INTEGRATION_REPAIR_PLAN_2026-12-24.md) | 第二份独立评审后的修复实施方案（修订）：契约与路线分派、不变式、门禁、版本/证据治理及 W1–W5 验收 | 负责产品可靠性/数据契约修复的人 |
 | [V4_PRODUCT_INTEGRATION_REPAIR_RESULT_2026-12-24.md](V4_PRODUCT_INTEGRATION_REPAIR_RESULT_2026-12-24.md) | W1–W5 本地实施结果：前后计数、哈希、币种变更台账、验证与边界 | 复核本地候选的人 |
+| [V4_COST_OF_EQUITY_DIAGNOSTIC_2026-12-25.md](V4_COST_OF_EQUITY_DIAGNOSTIC_2026-12-25.md) | 下一步：5年月度收益的 CAPM beta 与 V4 统一折现率对照；914条正 cost、377/537 高/低、总回报 ETF 稳健性 | 复核资本成本证据的人 |
 | [V4_OWNER_CASH_BRIDGE_2026-12-25.md](V4_OWNER_CASH_BRIDGE_2026-12-25.md) | 下一步：OCF 口径的三年 owner cash bridge、SBC/维护资本开支扣减、top10对比与461/151覆盖 | 复核现金流质量的人 |
 | [V4_VALUE_DRIVER_DIAGNOSTICS_2026-12-25.md](V4_VALUE_DRIVER_DIAGNOSTICS_2026-12-25.md) | 2026-12-25 内部专业内容升级：零增长价值、盈利增长占比、现价隐含增速/回报、边界自审与引用 | 复核估值专业度的人 |
 | [V4_FUNDING_CONSISTENCY_REPAIR_RESULT_2026-12-25.md](V4_FUNDING_CONSISTENCY_REPAIR_RESULT_2026-12-25.md) | 2026-12-25 第一性原理复核：fundingRoe 封顶修复负终值、SMIC A/H 诊断、正 margin 假设说明、最终哈希与验证 | 复核本轮模型修复的人 |

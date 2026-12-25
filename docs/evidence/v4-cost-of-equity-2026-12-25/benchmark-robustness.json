@@ -1,0 +1,7344 @@
+{
+  "schemaVersion": 1,
+  "role": "v4-cost-of-equity-beta-total-return-robustness",
+  "asOf": "2026-11-30",
+  "baseInputSha256": "9d3aa7cea1bb479e1f4a815cd99fd9c613beab1ae5d12045e7774003c19e7b00",
+  "totalReturnEtfInputSha256": "869431e2c102420eefc1ef73b2535ca1ba426faa2463e763df672ef8bc40b76d",
+  "note": "Sensitivity only: primary beta uses price-index benchmarks. This check swaps in adjusted-close total-return ETFs: SPY (US), 2800.HK (HK), 510300.SS (CN).",
+  "observations": 914,
+  "medianAbsBetaDifference": 0.0036,
+  "p95AbsBetaDifference": 0.0245,
+  "maxAbsBetaDifference": 0.1763,
+  "maxAbsDifferenceSymbol": "SHSE:688981",
+  "byCurrency": {
+    "USD": {
+      "observations": 820,
+      "medianAbsDifference": 0.0032,
+      "maxAbsDifference": 0.0271
+    },
+    "HKD": {
+      "observations": 45,
+      "medianAbsDifference": 0.0187,
+      "maxAbsDifference": 0.0598
+    },
+    "CNY": {
+      "observations": 49,
+      "medianAbsDifference": 0.0258,
+      "maxAbsDifference": 0.1763
+    }
+  },
+  "rows": [
+    {
+      "symbol": "HKSE:00001",
+      "benchmark": "2800.HK",
+      "observations": 60,
+      "betaIndex": 0.5897,
+      "betaTotalReturnEtf": 0.6014,
+      "difference": 0.0117
+    },
+    {
+      "symbol": "HKSE:00002",
+      "benchmark": "2800.HK",
+      "observations": 60,
+      "betaIndex": 0.2815,
+      "betaTotalReturnEtf": 0.2798,
+      "difference": -0.0017
+    },
+    {
+      "symbol": "HKSE:00005",
+      "benchmark": "2800.HK",
+      "observations": 60,
+      "betaIndex": 0.6519,
+      "betaTotalReturnEtf": 0.6699,
+      "difference": 0.018
+    },
+    {
+      "symbol": "HKSE:00016",
+      "benchmark": "2800.HK",
+      "observations": 60,
+      "betaIndex": 0.6631,
+      "betaTotalReturnEtf": 0.6738,
+      "difference": 0.0107
+    },
+    {
+      "symbol": "HKSE:00027",
+      "benchmark": "2800.HK",
+      "observations": 60,
+      "betaIndex": 0.9177,
+      "betaTotalReturnEtf": 0.9442,
+      "difference": 0.0265
+    },
+    {
+      "symbol": "HKSE:00066",
+      "benchmark": "2800.HK",
+      "observations": 60,
+      "betaIndex": 0.4814,
+      "betaTotalReturnEtf": 0.4909,
+      "difference": 0.0095
+    },
+    {
+      "symbol": "HKSE:00175",
+      "benchmark": "2800.HK",
+      "observations": 60,
+      "betaIndex": 1.3802,
+      "betaTotalReturnEtf": 1.4013,
+      "difference": 0.0211
+    },
+    {
+      "symbol": "HKSE:00291",
+      "benchmark": "2800.HK",
+      "observations": 60,
+      "betaIndex": 1.2488,
+      "betaTotalReturnEtf": 1.2644,
+      "difference": 0.0156
+    },
+    {
+      "symbol": "HKSE:00388",
+      "benchmark": "2800.HK",
+      "observations": 60,
+      "betaIndex": 1.3961,
+      "betaTotalReturnEtf": 1.4267,
+      "difference": 0.0306
+    },
+    {
+      "symbol": "HKSE:00688",
+      "benchmark": "2800.HK",
+      "observations": 60,
+      "betaIndex": 1.3059,
+      "betaTotalReturnEtf": 1.3308,
+      "difference": 0.0249
+    },
+    {
+      "symbol": "HKSE:00700",
+      "benchmark": "2800.HK",
+      "observations": 60,
+      "betaIndex": 1.273,
+      "betaTotalReturnEtf": 1.3,
+      "difference": 0.027
+    },
+    {
+      "symbol": "HKSE:00883",
+      "benchmark": "2800.HK",
+      "observations": 60,
+      "betaIndex": 0.3756,
+      "betaTotalReturnEtf": 0.3711,
+      "difference": -0.0045
+    },
+    {
+      "symbol": "HKSE:00939",
+      "benchmark": "2800.HK",
+      "observations": 60,
+      "betaIndex": 0.4672,
+      "betaTotalReturnEtf": 0.474,
+      "difference": 0.0068
+    },
+    {
+      "symbol": "HKSE:00941",
+      "benchmark": "2800.HK",
+      "observations": 60,
+      "betaIndex": 0.2716,
+      "betaTotalReturnEtf": 0.2749,
+      "difference": 0.0033
+    },
+    {
+      "symbol": "HKSE:00981",
+      "benchmark": "2800.HK",
+      "observations": 60,
+      "betaIndex": 0.6196,
+      "betaTotalReturnEtf": 0.6215,
+      "difference": 0.0019
+    },
+    {
+      "symbol": "HKSE:01024",
+      "benchmark": "2800.HK",
+      "observations": 60,
+      "betaIndex": 2.0754,
+      "betaTotalReturnEtf": 2.1352,
+      "difference": 0.0598
+    },
+    {
+      "symbol": "HKSE:01093",
+      "benchmark": "2800.HK",
+      "observations": 60,
+      "betaIndex": 0.7415,
+      "betaTotalReturnEtf": 0.7569,
+      "difference": 0.0154
+    },
+    {
+      "symbol": "HKSE:01109",
+      "benchmark": "2800.HK",
+      "observations": 60,
+      "betaIndex": 1.2599,
+      "betaTotalReturnEtf": 1.2823,
+      "difference": 0.0224
+    },
+    {
+      "symbol": "HKSE:01113",
+      "benchmark": "2800.HK",
+      "observations": 60,
+      "betaIndex": 0.5136,
+      "betaTotalReturnEtf": 0.5214,
+      "difference": 0.0078
+    },
+    {
+      "symbol": "HKSE:01177",
+      "benchmark": "2800.HK",
+      "observations": 60,
+      "betaIndex": 0.877,
+      "betaTotalReturnEtf": 0.9018,
+      "difference": 0.0248
+    },
+    {
+      "symbol": "HKSE:01209",
+      "benchmark": "2800.HK",
+      "observations": 60,
+      "betaIndex": 1.4672,
+      "betaTotalReturnEtf": 1.4873,
+      "difference": 0.0201
+    },
+    {
+      "symbol": "HKSE:01211",
+      "benchmark": "2800.HK",
+      "observations": 60,
+      "betaIndex": 1.013,
+      "betaTotalReturnEtf": 1.028,
+      "difference": 0.015
+    },
+    {
+      "symbol": "HKSE:01288",
+      "benchmark": "2800.HK",
+      "observations": 60,
+      "betaIndex": 0.4627,
+      "betaTotalReturnEtf": 0.4693,
+      "difference": 0.0066
+    },
+    {
+      "symbol": "HKSE:01299",
+      "benchmark": "2800.HK",
+      "observations": 60,
+      "betaIndex": 0.9932,
+      "betaTotalReturnEtf": 1.0089,
+      "difference": 0.0157
+    },
+    {
+      "symbol": "HKSE:01347",
+      "benchmark": "2800.HK",
+      "observations": 60,
+      "betaIndex": 1.3548,
+      "betaTotalReturnEtf": 1.3696,
+      "difference": 0.0148
+    },
+    {
+      "symbol": "HKSE:01398",
+      "benchmark": "2800.HK",
+      "observations": 60,
+      "betaIndex": 0.4607,
+      "betaTotalReturnEtf": 0.4663,
+      "difference": 0.0056
+    },
+    {
+      "symbol": "HKSE:01801",
+      "benchmark": "2800.HK",
+      "observations": 60,
+      "betaIndex": 0.8094,
+      "betaTotalReturnEtf": 0.8358,
+      "difference": 0.0264
+    },
+    {
+      "symbol": "HKSE:01810",
+      "benchmark": "2800.HK",
+      "observations": 60,
+      "betaIndex": 1.1039,
+      "betaTotalReturnEtf": 1.1343,
+      "difference": 0.0304
+    },
+    {
+      "symbol": "HKSE:01928",
+      "benchmark": "2800.HK",
+      "observations": 60,
+      "betaIndex": 1.2993,
+      "betaTotalReturnEtf": 1.329,
+      "difference": 0.0297
+    },
+    {
+      "symbol": "HKSE:02015",
+      "benchmark": "2800.HK",
+      "observations": 60,
+      "betaIndex": 1.6812,
+      "betaTotalReturnEtf": 1.7193,
+      "difference": 0.0381
+    },
+    {
+      "symbol": "HKSE:02020",
+      "benchmark": "2800.HK",
+      "observations": 60,
+      "betaIndex": 1.1063,
+      "betaTotalReturnEtf": 1.1211,
+      "difference": 0.0148
+    },
+    {
+      "symbol": "HKSE:02269",
+      "benchmark": "2800.HK",
+      "observations": 60,
+      "betaIndex": 1.616,
+      "betaTotalReturnEtf": 1.6665,
+      "difference": 0.0505
+    },
+    {
+      "symbol": "HKSE:02318",
+      "benchmark": "2800.HK",
+      "observations": 60,
+      "betaIndex": 1.4382,
+      "betaTotalReturnEtf": 1.4591,
+      "difference": 0.0209
+    },
+    {
+      "symbol": "HKSE:02331",
+      "benchmark": "2800.HK",
+      "observations": 60,
+      "betaIndex": 1.5556,
+      "betaTotalReturnEtf": 1.5801,
+      "difference": 0.0245
+    },
+    {
+      "symbol": "HKSE:02382",
+      "benchmark": "2800.HK",
+      "observations": 60,
+      "betaIndex": 1.2132,
+      "betaTotalReturnEtf": 1.2224,
+      "difference": 0.0092
+    },
+    {
+      "symbol": "HKSE:02601",
+      "benchmark": "2800.HK",
+      "observations": 60,
+      "betaIndex": 1.3016,
+      "betaTotalReturnEtf": 1.333,
+      "difference": 0.0314
+    },
+    {
+      "symbol": "HKSE:02628",
+      "benchmark": "2800.HK",
+      "observations": 60,
+      "betaIndex": 1.2718,
+      "betaTotalReturnEtf": 1.3003,
+      "difference": 0.0285
+    },
+    {
+      "symbol": "HKSE:03328",
+      "benchmark": "2800.HK",
+      "observations": 60,
+      "betaIndex": 0.4877,
+      "betaTotalReturnEtf": 0.4931,
+      "difference": 0.0054
+    },
+    {
+      "symbol": "HKSE:03690",
+      "benchmark": "2800.HK",
+      "observations": 60,
+      "betaIndex": 1.4548,
+      "betaTotalReturnEtf": 1.4932,
+      "difference": 0.0384
+    },
+    {
+      "symbol": "HKSE:03988",
+      "benchmark": "2800.HK",
+      "observations": 60,
+      "betaIndex": 0.3818,
+      "betaTotalReturnEtf": 0.3836,
+      "difference": 0.0018
+    },
+    {
+      "symbol": "HKSE:06618",
+      "benchmark": "2800.HK",
+      "observations": 60,
+      "betaIndex": 1.6309,
+      "betaTotalReturnEtf": 1.6659,
+      "difference": 0.035
+    },
+    {
+      "symbol": "HKSE:06862",
+      "benchmark": "2800.HK",
+      "observations": 60,
+      "betaIndex": 1.572,
+      "betaTotalReturnEtf": 1.5907,
+      "difference": 0.0187
+    },
+    {
+      "symbol": "HKSE:09618",
+      "benchmark": "2800.HK",
+      "observations": 60,
+      "betaIndex": 1.6668,
+      "betaTotalReturnEtf": 1.7069,
+      "difference": 0.0401
+    },
+    {
+      "symbol": "HKSE:09988",
+      "benchmark": "2800.HK",
+      "observations": 60,
+      "betaIndex": 1.763,
+      "betaTotalReturnEtf": 1.81,
+      "difference": 0.047
+    },
+    {
+      "symbol": "HKSE:09999",
+      "benchmark": "2800.HK",
+      "observations": 60,
+      "betaIndex": 0.8175,
+      "betaTotalReturnEtf": 0.8343,
+      "difference": 0.0168
+    },
+    {
+      "symbol": "NASDAQ:AAON",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.4498,
+      "betaTotalReturnEtf": 1.4375,
+      "difference": -0.0123
+    },
+    {
+      "symbol": "NASDAQ:AAPL",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.0705,
+      "betaTotalReturnEtf": 1.0688,
+      "difference": -0.0017
+    },
+    {
+      "symbol": "NASDAQ:ABNB",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.2284,
+      "betaTotalReturnEtf": 1.2168,
+      "difference": -0.0116
+    },
+    {
+      "symbol": "NASDAQ:ACGL",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.1888,
+      "betaTotalReturnEtf": 0.1869,
+      "difference": -0.0019
+    },
+    {
+      "symbol": "NASDAQ:ACT",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.4618,
+      "betaTotalReturnEtf": 0.4571,
+      "difference": -0.0047
+    },
+    {
+      "symbol": "NASDAQ:ADBE",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.3938,
+      "betaTotalReturnEtf": 1.3896,
+      "difference": -0.0042
+    },
+    {
+      "symbol": "NASDAQ:ADI",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.2992,
+      "betaTotalReturnEtf": 1.2966,
+      "difference": -0.0026
+    },
+    {
+      "symbol": "NASDAQ:ADP",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.7547,
+      "betaTotalReturnEtf": 0.7555,
+      "difference": 0.0008
+    },
+    {
+      "symbol": "NASDAQ:ADSK",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.2413,
+      "betaTotalReturnEtf": 1.235,
+      "difference": -0.0063
+    },
+    {
+      "symbol": "NASDAQ:AEIS",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.3644,
+      "betaTotalReturnEtf": 1.36,
+      "difference": -0.0044
+    },
+    {
+      "symbol": "NASDAQ:AEP",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.4477,
+      "betaTotalReturnEtf": 0.4451,
+      "difference": -0.0026
+    },
+    {
+      "symbol": "NASDAQ:AFRM",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 3.7168,
+      "betaTotalReturnEtf": 3.7146,
+      "difference": -0.0022
+    },
+    {
+      "symbol": "NASDAQ:AGNC",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.3797,
+      "betaTotalReturnEtf": 1.3774,
+      "difference": -0.0023
+    },
+    {
+      "symbol": "NASDAQ:AKAM",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.6501,
+      "betaTotalReturnEtf": 0.6509,
+      "difference": 0.0008
+    },
+    {
+      "symbol": "NASDAQ:ALGN",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.6833,
+      "betaTotalReturnEtf": 1.6762,
+      "difference": -0.0071
+    },
+    {
+      "symbol": "NASDAQ:AMAT",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.7102,
+      "betaTotalReturnEtf": 1.6983,
+      "difference": -0.0119
+    },
+    {
+      "symbol": "NASDAQ:AMD",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 2.5714,
+      "betaTotalReturnEtf": 2.5712,
+      "difference": -0.0002
+    },
+    {
+      "symbol": "NASDAQ:AMGN",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.4167,
+      "betaTotalReturnEtf": 0.4161,
+      "difference": -0.0006
+    },
+    {
+      "symbol": "NASDAQ:AMKR",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 2.4107,
+      "betaTotalReturnEtf": 2.4051,
+      "difference": -0.0056
+    },
+    {
+      "symbol": "NASDAQ:AMZN",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 2.1192,
+      "betaTotalReturnEtf": 2.1105,
+      "difference": -0.0087
+    },
+    {
+      "symbol": "NASDAQ:APA",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.3242,
+      "betaTotalReturnEtf": 0.3287,
+      "difference": 0.0045
+    },
+    {
+      "symbol": "NASDAQ:APP",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 2.211,
+      "betaTotalReturnEtf": 2.2126,
+      "difference": 0.0016
+    },
+    {
+      "symbol": "NASDAQ:APPF",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.8541,
+      "betaTotalReturnEtf": 0.8484,
+      "difference": -0.0057
+    },
+    {
+      "symbol": "NASDAQ:ARCC",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.6357,
+      "betaTotalReturnEtf": 0.6348,
+      "difference": -0.0009
+    },
+    {
+      "symbol": "NASDAQ:AVGO",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.4843,
+      "betaTotalReturnEtf": 1.4833,
+      "difference": -0.001
+    },
+    {
+      "symbol": "NASDAQ:AVT",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.1521,
+      "betaTotalReturnEtf": 1.1512,
+      "difference": -0.0009
+    },
+    {
+      "symbol": "NASDAQ:AXON",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.5054,
+      "betaTotalReturnEtf": 1.4964,
+      "difference": -0.009
+    },
+    {
+      "symbol": "NASDAQ:BIIB",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.0768,
+      "betaTotalReturnEtf": 0.077,
+      "difference": 0.0002
+    },
+    {
+      "symbol": "NASDAQ:BOKF",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.7913,
+      "betaTotalReturnEtf": 0.792,
+      "difference": 0.0007
+    },
+    {
+      "symbol": "NASDAQ:BPOP",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.6544,
+      "betaTotalReturnEtf": 0.6496,
+      "difference": -0.0048
+    },
+    {
+      "symbol": "NASDAQ:BRKR",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.2309,
+      "betaTotalReturnEtf": 1.2281,
+      "difference": -0.0028
+    },
+    {
+      "symbol": "NASDAQ:BSY",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.9403,
+      "betaTotalReturnEtf": 0.9366,
+      "difference": -0.0037
+    },
+    {
+      "symbol": "NASDAQ:BZ",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.5324,
+      "betaTotalReturnEtf": 0.5436,
+      "difference": 0.0112
+    },
+    {
+      "symbol": "NASDAQ:CART",
+      "benchmark": "SPY",
+      "observations": 38,
+      "betaIndex": 0.6766,
+      "betaTotalReturnEtf": 0.6495,
+      "difference": -0.0271
+    },
+    {
+      "symbol": "NASDAQ:CASY",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.5853,
+      "betaTotalReturnEtf": 0.5801,
+      "difference": -0.0052
+    },
+    {
+      "symbol": "NASDAQ:CBSH",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.6134,
+      "betaTotalReturnEtf": 0.612,
+      "difference": -0.0014
+    },
+    {
+      "symbol": "NASDAQ:CDNS",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.1135,
+      "betaTotalReturnEtf": 1.1107,
+      "difference": -0.0028
+    },
+    {
+      "symbol": "NASDAQ:CDW",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.8756,
+      "betaTotalReturnEtf": 0.8674,
+      "difference": -0.0082
+    },
+    {
+      "symbol": "NASDAQ:CEG",
+      "benchmark": "SPY",
+      "observations": 58,
+      "betaIndex": 1.1545,
+      "betaTotalReturnEtf": 1.1443,
+      "difference": -0.0102
+    },
+    {
+      "symbol": "NASDAQ:CELH",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.4674,
+      "betaTotalReturnEtf": 0.4804,
+      "difference": 0.013
+    },
+    {
+      "symbol": "NASDAQ:CG",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.8037,
+      "betaTotalReturnEtf": 1.7995,
+      "difference": -0.0042
+    },
+    {
+      "symbol": "NASDAQ:CGNX",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.4938,
+      "betaTotalReturnEtf": 1.4878,
+      "difference": -0.006
+    },
+    {
+      "symbol": "NASDAQ:CHDN",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.7803,
+      "betaTotalReturnEtf": 0.7794,
+      "difference": -0.0009
+    },
+    {
+      "symbol": "NASDAQ:CHKP",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.3799,
+      "betaTotalReturnEtf": 0.3785,
+      "difference": -0.0014
+    },
+    {
+      "symbol": "NASDAQ:CHRD",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.3981,
+      "betaTotalReturnEtf": 0.4073,
+      "difference": 0.0092
+    },
+    {
+      "symbol": "NASDAQ:CHRW",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.8856,
+      "betaTotalReturnEtf": 0.8888,
+      "difference": 0.0032
+    },
+    {
+      "symbol": "NASDAQ:CHTR",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.5966,
+      "betaTotalReturnEtf": 0.5988,
+      "difference": 0.0022
+    },
+    {
+      "symbol": "NASDAQ:CINF",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.4646,
+      "betaTotalReturnEtf": 0.4632,
+      "difference": -0.0014
+    },
+    {
+      "symbol": "NASDAQ:CMCSA",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.6599,
+      "betaTotalReturnEtf": 0.6623,
+      "difference": 0.0024
+    },
+    {
+      "symbol": "NASDAQ:CME",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.1684,
+      "betaTotalReturnEtf": 0.165,
+      "difference": -0.0034
+    },
+    {
+      "symbol": "NASDAQ:COIN",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 3.4058,
+      "betaTotalReturnEtf": 3.399,
+      "difference": -0.0068
+    },
+    {
+      "symbol": "NASDAQ:COLB",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.6968,
+      "betaTotalReturnEtf": 0.6973,
+      "difference": 0.0005
+    },
+    {
+      "symbol": "NASDAQ:COO",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.5258,
+      "betaTotalReturnEtf": 0.5297,
+      "difference": 0.0039
+    },
+    {
+      "symbol": "NASDAQ:CORT",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.6232,
+      "betaTotalReturnEtf": 0.6375,
+      "difference": 0.0143
+    },
+    {
+      "symbol": "NASDAQ:COST",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.8223,
+      "betaTotalReturnEtf": 0.8188,
+      "difference": -0.0035
+    },
+    {
+      "symbol": "NASDAQ:CPB",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.0059,
+      "betaTotalReturnEtf": 0.0072,
+      "difference": 0.0013
+    },
+    {
+      "symbol": "NASDAQ:CPRT",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.8625,
+      "betaTotalReturnEtf": 0.8591,
+      "difference": -0.0034
+    },
+    {
+      "symbol": "NASDAQ:CRDO",
+      "benchmark": "SPY",
+      "observations": 58,
+      "betaIndex": 3.3414,
+      "betaTotalReturnEtf": 3.3411,
+      "difference": -0.0003
+    },
+    {
+      "symbol": "NASDAQ:CROX",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.4569,
+      "betaTotalReturnEtf": 1.4496,
+      "difference": -0.0073
+    },
+    {
+      "symbol": "NASDAQ:CRUS",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.1949,
+      "betaTotalReturnEtf": 1.1958,
+      "difference": 0.0009
+    },
+    {
+      "symbol": "NASDAQ:CSCO",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.0133,
+      "betaTotalReturnEtf": 1.0145,
+      "difference": 0.0012
+    },
+    {
+      "symbol": "NASDAQ:CSGP",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.7309,
+      "betaTotalReturnEtf": 0.7325,
+      "difference": 0.0016
+    },
+    {
+      "symbol": "NASDAQ:CSX",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.1011,
+      "betaTotalReturnEtf": 1.0958,
+      "difference": -0.0053
+    },
+    {
+      "symbol": "NASDAQ:CTAS",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.7681,
+      "betaTotalReturnEtf": 0.7684,
+      "difference": 0.0003
+    },
+    {
+      "symbol": "NASDAQ:CTSH",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.8261,
+      "betaTotalReturnEtf": 0.8287,
+      "difference": 0.0026
+    },
+    {
+      "symbol": "NASDAQ:CVLT",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.9014,
+      "betaTotalReturnEtf": 0.8954,
+      "difference": -0.006
+    },
+    {
+      "symbol": "NASDAQ:DASH",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.9689,
+      "betaTotalReturnEtf": 1.9602,
+      "difference": -0.0087
+    },
+    {
+      "symbol": "NASDAQ:DDOG",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.5866,
+      "betaTotalReturnEtf": 1.5884,
+      "difference": 0.0018
+    },
+    {
+      "symbol": "NASDAQ:DLTR",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.6442,
+      "betaTotalReturnEtf": 0.6415,
+      "difference": -0.0027
+    },
+    {
+      "symbol": "NASDAQ:DOCU",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.793,
+      "betaTotalReturnEtf": 0.7905,
+      "difference": -0.0025
+    },
+    {
+      "symbol": "NASDAQ:DPZ",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.9138,
+      "betaTotalReturnEtf": 0.9164,
+      "difference": 0.0026
+    },
+    {
+      "symbol": "NASDAQ:DRS",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.3887,
+      "betaTotalReturnEtf": 0.384,
+      "difference": -0.0047
+    },
+    {
+      "symbol": "NASDAQ:DSGX",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.6388,
+      "betaTotalReturnEtf": 0.6397,
+      "difference": 0.0009
+    },
+    {
+      "symbol": "NASDAQ:DUOL",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.9611,
+      "betaTotalReturnEtf": 0.959,
+      "difference": -0.0021
+    },
+    {
+      "symbol": "NASDAQ:DXCM",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 2.0124,
+      "betaTotalReturnEtf": 2.005,
+      "difference": -0.0074
+    },
+    {
+      "symbol": "NASDAQ:EBAY",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.2944,
+      "betaTotalReturnEtf": 1.2887,
+      "difference": -0.0057
+    },
+    {
+      "symbol": "NASDAQ:ENSG",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.6452,
+      "betaTotalReturnEtf": 0.6431,
+      "difference": -0.0021
+    },
+    {
+      "symbol": "NASDAQ:ENTG",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.3965,
+      "betaTotalReturnEtf": 1.3894,
+      "difference": -0.0071
+    },
+    {
+      "symbol": "NASDAQ:EQIX",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.9654,
+      "betaTotalReturnEtf": 0.9609,
+      "difference": -0.0045
+    },
+    {
+      "symbol": "NASDAQ:ESLT",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.1177,
+      "betaTotalReturnEtf": 0.1221,
+      "difference": 0.0044
+    },
+    {
+      "symbol": "NASDAQ:EVRG",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.4609,
+      "betaTotalReturnEtf": 0.4597,
+      "difference": -0.0012
+    },
+    {
+      "symbol": "NASDAQ:EWBC",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.9905,
+      "betaTotalReturnEtf": 0.9836,
+      "difference": -0.0069
+    },
+    {
+      "symbol": "NASDAQ:EXC",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.3345,
+      "betaTotalReturnEtf": 0.3303,
+      "difference": -0.0042
+    },
+    {
+      "symbol": "NASDAQ:EXE",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.3831,
+      "betaTotalReturnEtf": 0.3846,
+      "difference": 0.0015
+    },
+    {
+      "symbol": "NASDAQ:EXEL",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.4317,
+      "betaTotalReturnEtf": 0.4292,
+      "difference": -0.0025
+    },
+    {
+      "symbol": "NASDAQ:EXLS",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.9998,
+      "betaTotalReturnEtf": 0.9973,
+      "difference": -0.0025
+    },
+    {
+      "symbol": "NASDAQ:EXPE",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.4224,
+      "betaTotalReturnEtf": 1.4197,
+      "difference": -0.0027
+    },
+    {
+      "symbol": "NASDAQ:FANG",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.5135,
+      "betaTotalReturnEtf": 0.5141,
+      "difference": 0.0006
+    },
+    {
+      "symbol": "NASDAQ:FAST",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.4226,
+      "betaTotalReturnEtf": 0.4197,
+      "difference": -0.0029
+    },
+    {
+      "symbol": "NASDAQ:FCFS",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.5607,
+      "betaTotalReturnEtf": 0.5579,
+      "difference": -0.0028
+    },
+    {
+      "symbol": "NASDAQ:FFIV",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.0853,
+      "betaTotalReturnEtf": 1.0852,
+      "difference": -0.0001
+    },
+    {
+      "symbol": "NASDAQ:FISV",
+      "benchmark": "SPY",
+      "observations": 41,
+      "betaIndex": 0.5979,
+      "betaTotalReturnEtf": 0.6006,
+      "difference": 0.0027
+    },
+    {
+      "symbol": "NASDAQ:FIVE",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.9333,
+      "betaTotalReturnEtf": 0.9279,
+      "difference": -0.0054
+    },
+    {
+      "symbol": "NASDAQ:FORM",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.2969,
+      "betaTotalReturnEtf": 1.2932,
+      "difference": -0.0037
+    },
+    {
+      "symbol": "NASDAQ:FRHC",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.7068,
+      "betaTotalReturnEtf": 0.7068,
+      "difference": 0
+    },
+    {
+      "symbol": "NASDAQ:FSLR",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.7442,
+      "betaTotalReturnEtf": 1.7537,
+      "difference": 0.0095
+    },
+    {
+      "symbol": "NASDAQ:FSV",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.8495,
+      "betaTotalReturnEtf": 0.845,
+      "difference": -0.0045
+    },
+    {
+      "symbol": "NASDAQ:FTDR",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.5618,
+      "betaTotalReturnEtf": 1.5469,
+      "difference": -0.0149
+    },
+    {
+      "symbol": "NASDAQ:FTNT",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.6167,
+      "betaTotalReturnEtf": 1.6058,
+      "difference": -0.0109
+    },
+    {
+      "symbol": "NASDAQ:FUTU",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.7034,
+      "betaTotalReturnEtf": 0.711,
+      "difference": 0.0076
+    },
+    {
+      "symbol": "NASDAQ:GEHC",
+      "benchmark": "SPY",
+      "observations": 47,
+      "betaIndex": 0.6823,
+      "betaTotalReturnEtf": 0.6731,
+      "difference": -0.0092
+    },
+    {
+      "symbol": "NASDAQ:GEN",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.213,
+      "betaTotalReturnEtf": 1.2117,
+      "difference": -0.0013
+    },
+    {
+      "symbol": "NASDAQ:GFS",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.8547,
+      "betaTotalReturnEtf": 1.8531,
+      "difference": -0.0016
+    },
+    {
+      "symbol": "NASDAQ:GLPI",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.6544,
+      "betaTotalReturnEtf": 0.6552,
+      "difference": 0.0008
+    },
+    {
+      "symbol": "NASDAQ:GM",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.4142,
+      "betaTotalReturnEtf": 1.4099,
+      "difference": -0.0043
+    },
+    {
+      "symbol": "NASDAQ:GOOG",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.4781,
+      "betaTotalReturnEtf": 0.4825,
+      "difference": 0.0044
+    },
+    {
+      "symbol": "NASDAQ:GOOGL",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.4917,
+      "betaTotalReturnEtf": 0.4962,
+      "difference": 0.0045
+    },
+    {
+      "symbol": "NASDAQ:HALO",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.9883,
+      "betaTotalReturnEtf": 0.9864,
+      "difference": -0.0019
+    },
+    {
+      "symbol": "NASDAQ:HAS",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.3803,
+      "betaTotalReturnEtf": 0.3787,
+      "difference": -0.0016
+    },
+    {
+      "symbol": "NASDAQ:HBAN",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.9862,
+      "betaTotalReturnEtf": 0.9833,
+      "difference": -0.0029
+    },
+    {
+      "symbol": "NASDAQ:HLT",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.0515,
+      "betaTotalReturnEtf": 1.0451,
+      "difference": -0.0064
+    },
+    {
+      "symbol": "NASDAQ:HOOD",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 2.5697,
+      "betaTotalReturnEtf": 2.5577,
+      "difference": -0.012
+    },
+    {
+      "symbol": "NASDAQ:HQY",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.2195,
+      "betaTotalReturnEtf": 0.2114,
+      "difference": -0.0081
+    },
+    {
+      "symbol": "NASDAQ:HSIC",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.843,
+      "betaTotalReturnEtf": 0.8402,
+      "difference": -0.0028
+    },
+    {
+      "symbol": "NASDAQ:HST",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.1014,
+      "betaTotalReturnEtf": 1.0969,
+      "difference": -0.0045
+    },
+    {
+      "symbol": "NASDAQ:HTHT",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.0475,
+      "betaTotalReturnEtf": 0.0444,
+      "difference": -0.0031
+    },
+    {
+      "symbol": "NASDAQ:HUT",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 6.1915,
+      "betaTotalReturnEtf": 6.1724,
+      "difference": -0.0191
+    },
+    {
+      "symbol": "NASDAQ:IBKR",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.0899,
+      "betaTotalReturnEtf": 1.08,
+      "difference": -0.0099
+    },
+    {
+      "symbol": "NASDAQ:IDCC",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.5392,
+      "betaTotalReturnEtf": 1.5391,
+      "difference": -0.0001
+    },
+    {
+      "symbol": "NASDAQ:IDXX",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.4193,
+      "betaTotalReturnEtf": 1.4177,
+      "difference": -0.0016
+    },
+    {
+      "symbol": "NASDAQ:IESC",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.8104,
+      "betaTotalReturnEtf": 1.8043,
+      "difference": -0.0061
+    },
+    {
+      "symbol": "NASDAQ:INCY",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.7766,
+      "betaTotalReturnEtf": 0.7715,
+      "difference": -0.0051
+    },
+    {
+      "symbol": "NASDAQ:INTU",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.9772,
+      "betaTotalReturnEtf": 0.9762,
+      "difference": -0.001
+    },
+    {
+      "symbol": "NASDAQ:ISRG",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.4256,
+      "betaTotalReturnEtf": 1.4222,
+      "difference": -0.0034
+    },
+    {
+      "symbol": "NASDAQ:JBHT",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.2277,
+      "betaTotalReturnEtf": 1.2238,
+      "difference": -0.0039
+    },
+    {
+      "symbol": "NASDAQ:JKHY",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.4968,
+      "betaTotalReturnEtf": 0.4953,
+      "difference": -0.0015
+    },
+    {
+      "symbol": "NASDAQ:KDP",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.3672,
+      "betaTotalReturnEtf": 0.3635,
+      "difference": -0.0037
+    },
+    {
+      "symbol": "NASDAQ:KLAC",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.7468,
+      "betaTotalReturnEtf": 1.745,
+      "difference": -0.0018
+    },
+    {
+      "symbol": "NASDAQ:KRYS",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.6328,
+      "betaTotalReturnEtf": 0.6325,
+      "difference": -0.0003
+    },
+    {
+      "symbol": "NASDAQ:LAMR",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.242,
+      "betaTotalReturnEtf": 1.2346,
+      "difference": -0.0074
+    },
+    {
+      "symbol": "NASDAQ:LECO",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.1987,
+      "betaTotalReturnEtf": 1.1927,
+      "difference": -0.006
+    },
+    {
+      "symbol": "NASDAQ:LFUS",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.494,
+      "betaTotalReturnEtf": 1.494,
+      "difference": 0
+    },
+    {
+      "symbol": "NASDAQ:LGND",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.0425,
+      "betaTotalReturnEtf": 1.0364,
+      "difference": -0.0061
+    },
+    {
+      "symbol": "NASDAQ:LIN",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.6638,
+      "betaTotalReturnEtf": 0.6599,
+      "difference": -0.0039
+    },
+    {
+      "symbol": "NASDAQ:LNT",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.4912,
+      "betaTotalReturnEtf": 0.4916,
+      "difference": 0.0004
+    },
+    {
+      "symbol": "NASDAQ:LNTH",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.0307,
+      "betaTotalReturnEtf": 0.0336,
+      "difference": 0.0029
+    },
+    {
+      "symbol": "NASDAQ:LPLA",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.5429,
+      "betaTotalReturnEtf": 0.5403,
+      "difference": -0.0026
+    },
+    {
+      "symbol": "NASDAQ:LRCX",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 2.1818,
+      "betaTotalReturnEtf": 2.1751,
+      "difference": -0.0067
+    },
+    {
+      "symbol": "NASDAQ:LSCC",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.8118,
+      "betaTotalReturnEtf": 1.8152,
+      "difference": 0.0034
+    },
+    {
+      "symbol": "NASDAQ:LULU",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.843,
+      "betaTotalReturnEtf": 0.8347,
+      "difference": -0.0083
+    },
+    {
+      "symbol": "NASDAQ:LYFT",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 2.0041,
+      "betaTotalReturnEtf": 1.9961,
+      "difference": -0.008
+    },
+    {
+      "symbol": "NASDAQ:MANH",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.8206,
+      "betaTotalReturnEtf": 0.8206,
+      "difference": 0
+    },
+    {
+      "symbol": "NASDAQ:MAR",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.111,
+      "betaTotalReturnEtf": 1.1034,
+      "difference": -0.0076
+    },
+    {
+      "symbol": "NASDAQ:MCHP",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.8967,
+      "betaTotalReturnEtf": 1.895,
+      "difference": -0.0017
+    },
+    {
+      "symbol": "NASDAQ:MDLZ",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.3419,
+      "betaTotalReturnEtf": 0.3407,
+      "difference": -0.0012
+    },
+    {
+      "symbol": "NASDAQ:MEDP",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.1291,
+      "betaTotalReturnEtf": 1.1284,
+      "difference": -0.0007
+    },
+    {
+      "symbol": "NASDAQ:MELI",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.3924,
+      "betaTotalReturnEtf": 1.3903,
+      "difference": -0.0021
+    },
+    {
+      "symbol": "NASDAQ:META",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.2582,
+      "betaTotalReturnEtf": 1.2538,
+      "difference": -0.0044
+    },
+    {
+      "symbol": "NASDAQ:MIDD",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.2497,
+      "betaTotalReturnEtf": 1.2399,
+      "difference": -0.0098
+    },
+    {
+      "symbol": "NASDAQ:MKSI",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 2.1213,
+      "betaTotalReturnEtf": 2.1174,
+      "difference": -0.0039
+    },
+    {
+      "symbol": "NASDAQ:MKTX",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.7912,
+      "betaTotalReturnEtf": 0.7965,
+      "difference": 0.0053
+    },
+    {
+      "symbol": "NASDAQ:MNST",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.3579,
+      "betaTotalReturnEtf": 0.3569,
+      "difference": -0.001
+    },
+    {
+      "symbol": "NASDAQ:MORN",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.8823,
+      "betaTotalReturnEtf": 0.8859,
+      "difference": 0.0036
+    },
+    {
+      "symbol": "NASDAQ:MPWR",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.6796,
+      "betaTotalReturnEtf": 1.6735,
+      "difference": -0.0061
+    },
+    {
+      "symbol": "NASDAQ:MRVL",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 2.3956,
+      "betaTotalReturnEtf": 2.3869,
+      "difference": -0.0087
+    },
+    {
+      "symbol": "NASDAQ:MSFT",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.0568,
+      "betaTotalReturnEtf": 1.0566,
+      "difference": -0.0002
+    },
+    {
+      "symbol": "NASDAQ:MTCH",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.4301,
+      "betaTotalReturnEtf": 1.4206,
+      "difference": -0.0095
+    },
+    {
+      "symbol": "NASDAQ:MTSI",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.8272,
+      "betaTotalReturnEtf": 1.8236,
+      "difference": -0.0036
+    },
+    {
+      "symbol": "NASDAQ:MU",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 2.4594,
+      "betaTotalReturnEtf": 2.4531,
+      "difference": -0.0063
+    },
+    {
+      "symbol": "NASDAQ:NBIX",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.2811,
+      "betaTotalReturnEtf": 0.2825,
+      "difference": 0.0014
+    },
+    {
+      "symbol": "NASDAQ:NDAQ",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.2236,
+      "betaTotalReturnEtf": 1.221,
+      "difference": -0.0026
+    },
+    {
+      "symbol": "NASDAQ:NDSN",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.9786,
+      "betaTotalReturnEtf": 0.9735,
+      "difference": -0.0051
+    },
+    {
+      "symbol": "NASDAQ:NFLX",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.6458,
+      "betaTotalReturnEtf": 1.6444,
+      "difference": -0.0014
+    },
+    {
+      "symbol": "NASDAQ:NTAP",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.5506,
+      "betaTotalReturnEtf": 1.549,
+      "difference": -0.0016
+    },
+    {
+      "symbol": "NASDAQ:NTES",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.6836,
+      "betaTotalReturnEtf": 0.6775,
+      "difference": -0.0061
+    },
+    {
+      "symbol": "NASDAQ:NTNX",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.8148,
+      "betaTotalReturnEtf": 0.8101,
+      "difference": -0.0047
+    },
+    {
+      "symbol": "NASDAQ:NTRS",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.2012,
+      "betaTotalReturnEtf": 1.1993,
+      "difference": -0.0019
+    },
+    {
+      "symbol": "NASDAQ:NVDA",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 2.0966,
+      "betaTotalReturnEtf": 2.1028,
+      "difference": 0.0062
+    },
+    {
+      "symbol": "NASDAQ:NWSA",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.0368,
+      "betaTotalReturnEtf": 1.0357,
+      "difference": -0.0011
+    },
+    {
+      "symbol": "NASDAQ:NXPI",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.8383,
+      "betaTotalReturnEtf": 1.8335,
+      "difference": -0.0048
+    },
+    {
+      "symbol": "NASDAQ:NXST",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.861,
+      "betaTotalReturnEtf": 0.858,
+      "difference": -0.003
+    },
+    {
+      "symbol": "NASDAQ:NXT",
+      "benchmark": "SPY",
+      "observations": 45,
+      "betaIndex": 1.9452,
+      "betaTotalReturnEtf": 1.954,
+      "difference": 0.0088
+    },
+    {
+      "symbol": "NASDAQ:ODFL",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.038,
+      "betaTotalReturnEtf": 1.031,
+      "difference": -0.007
+    },
+    {
+      "symbol": "NASDAQ:OKTA",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.7016,
+      "betaTotalReturnEtf": 0.7045,
+      "difference": 0.0029
+    },
+    {
+      "symbol": "NASDAQ:ON",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 2.142,
+      "betaTotalReturnEtf": 2.1442,
+      "difference": 0.0022
+    },
+    {
+      "symbol": "NASDAQ:ONB",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.8975,
+      "betaTotalReturnEtf": 0.8934,
+      "difference": -0.0041
+    },
+    {
+      "symbol": "NASDAQ:ORLY",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.2097,
+      "betaTotalReturnEtf": 0.2044,
+      "difference": -0.0053
+    },
+    {
+      "symbol": "NASDAQ:PAGP",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.5391,
+      "betaTotalReturnEtf": 0.5374,
+      "difference": -0.0017
+    },
+    {
+      "symbol": "NASDAQ:PANW",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.5763,
+      "betaTotalReturnEtf": 1.5695,
+      "difference": -0.0068
+    },
+    {
+      "symbol": "NASDAQ:PAYX",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.7764,
+      "betaTotalReturnEtf": 0.7782,
+      "difference": 0.0018
+    },
+    {
+      "symbol": "NASDAQ:PCAR",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.0274,
+      "betaTotalReturnEtf": 1.0237,
+      "difference": -0.0037
+    },
+    {
+      "symbol": "NASDAQ:PCTY",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.3878,
+      "betaTotalReturnEtf": 0.3849,
+      "difference": -0.0029
+    },
+    {
+      "symbol": "NASDAQ:PDD",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": -0.1144,
+      "betaTotalReturnEtf": -0.1036,
+      "difference": 0.0108
+    },
+    {
+      "symbol": "NASDAQ:PECO",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.5288,
+      "betaTotalReturnEtf": 0.5251,
+      "difference": -0.0037
+    },
+    {
+      "symbol": "NASDAQ:PEP",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.3044,
+      "betaTotalReturnEtf": 0.3049,
+      "difference": 0.0005
+    },
+    {
+      "symbol": "NASDAQ:PLTR",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.6361,
+      "betaTotalReturnEtf": 1.6315,
+      "difference": -0.0046
+    },
+    {
+      "symbol": "NASDAQ:PODD",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.0618,
+      "betaTotalReturnEtf": 1.0645,
+      "difference": 0.0027
+    },
+    {
+      "symbol": "NASDAQ:POOL",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.9052,
+      "betaTotalReturnEtf": 0.8995,
+      "difference": -0.0057
+    },
+    {
+      "symbol": "NASDAQ:POWL",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.3967,
+      "betaTotalReturnEtf": 0.399,
+      "difference": 0.0023
+    },
+    {
+      "symbol": "NASDAQ:PPC",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.3401,
+      "betaTotalReturnEtf": 0.3367,
+      "difference": -0.0034
+    },
+    {
+      "symbol": "NASDAQ:PTC",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.9009,
+      "betaTotalReturnEtf": 0.8978,
+      "difference": -0.0031
+    },
+    {
+      "symbol": "NASDAQ:PTGX",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.2241,
+      "betaTotalReturnEtf": 1.2252,
+      "difference": 0.0011
+    },
+    {
+      "symbol": "NASDAQ:PYPL",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.2814,
+      "betaTotalReturnEtf": 1.2758,
+      "difference": -0.0056
+    },
+    {
+      "symbol": "NASDAQ:QCOM",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.7276,
+      "betaTotalReturnEtf": 1.7229,
+      "difference": -0.0047
+    },
+    {
+      "symbol": "NASDAQ:QLYS",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.5603,
+      "betaTotalReturnEtf": 0.564,
+      "difference": 0.0037
+    },
+    {
+      "symbol": "NASDAQ:RDNT",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.3932,
+      "betaTotalReturnEtf": 1.3917,
+      "difference": -0.0015
+    },
+    {
+      "symbol": "NASDAQ:REG",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.8099,
+      "betaTotalReturnEtf": 0.8066,
+      "difference": -0.0033
+    },
+    {
+      "symbol": "NASDAQ:REGN",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.0826,
+      "betaTotalReturnEtf": 0.0835,
+      "difference": 0.0009
+    },
+    {
+      "symbol": "NASDAQ:RGEN",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.1093,
+      "betaTotalReturnEtf": 1.1055,
+      "difference": -0.0038
+    },
+    {
+      "symbol": "NASDAQ:RGLD",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.423,
+      "betaTotalReturnEtf": 0.423,
+      "difference": 0
+    },
+    {
+      "symbol": "NASDAQ:RMBS",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.9719,
+      "betaTotalReturnEtf": 1.9774,
+      "difference": 0.0055
+    },
+    {
+      "symbol": "NASDAQ:ROP",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.6435,
+      "betaTotalReturnEtf": 0.6418,
+      "difference": -0.0017
+    },
+    {
+      "symbol": "NASDAQ:ROST",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.8588,
+      "betaTotalReturnEtf": 0.8543,
+      "difference": -0.0045
+    },
+    {
+      "symbol": "NASDAQ:SAIA",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 2.0985,
+      "betaTotalReturnEtf": 2.0909,
+      "difference": -0.0076
+    },
+    {
+      "symbol": "NASDAQ:SAIC",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.269,
+      "betaTotalReturnEtf": 0.267,
+      "difference": -0.002
+    },
+    {
+      "symbol": "NASDAQ:SANM",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.7323,
+      "betaTotalReturnEtf": 1.7246,
+      "difference": -0.0077
+    },
+    {
+      "symbol": "NASDAQ:SBAC",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.9692,
+      "betaTotalReturnEtf": 0.9652,
+      "difference": -0.004
+    },
+    {
+      "symbol": "NASDAQ:SBUX",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.9808,
+      "betaTotalReturnEtf": 0.977,
+      "difference": -0.0038
+    },
+    {
+      "symbol": "NASDAQ:SEIC",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.951,
+      "betaTotalReturnEtf": 0.9507,
+      "difference": -0.0003
+    },
+    {
+      "symbol": "NASDAQ:SHOP",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 3.2653,
+      "betaTotalReturnEtf": 3.2566,
+      "difference": -0.0087
+    },
+    {
+      "symbol": "NASDAQ:SIGI",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.1898,
+      "betaTotalReturnEtf": 0.1912,
+      "difference": 0.0014
+    },
+    {
+      "symbol": "NASDAQ:SIRI",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.5459,
+      "betaTotalReturnEtf": 1.5194,
+      "difference": -0.0265
+    },
+    {
+      "symbol": "NASDAQ:SMCI",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 2.3691,
+      "betaTotalReturnEtf": 2.3696,
+      "difference": 0.0005
+    },
+    {
+      "symbol": "NASDAQ:SNPS",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.2002,
+      "betaTotalReturnEtf": 1.2034,
+      "difference": 0.0032
+    },
+    {
+      "symbol": "NASDAQ:SOFI",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 2.2819,
+      "betaTotalReturnEtf": 2.2776,
+      "difference": -0.0043
+    },
+    {
+      "symbol": "NASDAQ:SSNC",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.031,
+      "betaTotalReturnEtf": 1.03,
+      "difference": -0.001
+    },
+    {
+      "symbol": "NASDAQ:STLD",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.4756,
+      "betaTotalReturnEtf": 1.468,
+      "difference": -0.0076
+    },
+    {
+      "symbol": "NASDAQ:STRL",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 2.0313,
+      "betaTotalReturnEtf": 2.025,
+      "difference": -0.0063
+    },
+    {
+      "symbol": "NASDAQ:STX",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 2.2282,
+      "betaTotalReturnEtf": 2.2141,
+      "difference": -0.0141
+    },
+    {
+      "symbol": "NASDAQ:SWKS",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.4812,
+      "betaTotalReturnEtf": 1.4733,
+      "difference": -0.0079
+    },
+    {
+      "symbol": "NASDAQ:SYM",
+      "benchmark": "SPY",
+      "observations": 53,
+      "betaIndex": 2.6333,
+      "betaTotalReturnEtf": 2.6342,
+      "difference": 0.0009
+    },
+    {
+      "symbol": "NASDAQ:TECH",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.9299,
+      "betaTotalReturnEtf": 0.9323,
+      "difference": 0.0024
+    },
+    {
+      "symbol": "NASDAQ:TER",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.7769,
+      "betaTotalReturnEtf": 1.7765,
+      "difference": -0.0004
+    },
+    {
+      "symbol": "NASDAQ:TGTX",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.7574,
+      "betaTotalReturnEtf": 1.7596,
+      "difference": 0.0022
+    },
+    {
+      "symbol": "NASDAQ:TIGO",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.9397,
+      "betaTotalReturnEtf": 0.9316,
+      "difference": -0.0081
+    },
+    {
+      "symbol": "NASDAQ:TMUS",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.3491,
+      "betaTotalReturnEtf": 0.3537,
+      "difference": 0.0046
+    },
+    {
+      "symbol": "NASDAQ:TRI",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.7204,
+      "betaTotalReturnEtf": 0.7208,
+      "difference": 0.0004
+    },
+    {
+      "symbol": "NASDAQ:TROW",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.42,
+      "betaTotalReturnEtf": 1.4205,
+      "difference": 0.0005
+    },
+    {
+      "symbol": "NASDAQ:TSCO",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.6417,
+      "betaTotalReturnEtf": 0.6432,
+      "difference": 0.0015
+    },
+    {
+      "symbol": "NASDAQ:TSEM",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.0291,
+      "betaTotalReturnEtf": 1.0335,
+      "difference": 0.0044
+    },
+    {
+      "symbol": "NASDAQ:TSLA",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.9814,
+      "betaTotalReturnEtf": 1.9648,
+      "difference": -0.0166
+    },
+    {
+      "symbol": "NASDAQ:TTD",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.951,
+      "betaTotalReturnEtf": 0.9521,
+      "difference": 0.0011
+    },
+    {
+      "symbol": "NASDAQ:TTEK",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.7972,
+      "betaTotalReturnEtf": 0.7942,
+      "difference": -0.003
+    },
+    {
+      "symbol": "NASDAQ:TTMI",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 2.3083,
+      "betaTotalReturnEtf": 2.3078,
+      "difference": -0.0005
+    },
+    {
+      "symbol": "NASDAQ:TW",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.5383,
+      "betaTotalReturnEtf": 0.5392,
+      "difference": 0.0009
+    },
+    {
+      "symbol": "NASDAQ:TXN",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.3922,
+      "betaTotalReturnEtf": 1.3912,
+      "difference": -0.001
+    },
+    {
+      "symbol": "NASDAQ:TXRH",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.8026,
+      "betaTotalReturnEtf": 0.7978,
+      "difference": -0.0048
+    },
+    {
+      "symbol": "NASDAQ:UAL",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.3478,
+      "betaTotalReturnEtf": 1.3394,
+      "difference": -0.0084
+    },
+    {
+      "symbol": "NASDAQ:UBSI",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.7508,
+      "betaTotalReturnEtf": 0.7494,
+      "difference": -0.0014
+    },
+    {
+      "symbol": "NASDAQ:ULTA",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.8265,
+      "betaTotalReturnEtf": 0.8202,
+      "difference": -0.0063
+    },
+    {
+      "symbol": "NASDAQ:UMBF",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.856,
+      "betaTotalReturnEtf": 0.8533,
+      "difference": -0.0027
+    },
+    {
+      "symbol": "NASDAQ:URBN",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.2763,
+      "betaTotalReturnEtf": 1.2709,
+      "difference": -0.0054
+    },
+    {
+      "symbol": "NASDAQ:UTHR",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.5072,
+      "betaTotalReturnEtf": 0.5065,
+      "difference": -0.0007
+    },
+    {
+      "symbol": "NASDAQ:VCTR",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.0846,
+      "betaTotalReturnEtf": 1.083,
+      "difference": -0.0016
+    },
+    {
+      "symbol": "NASDAQ:VIAV",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.2978,
+      "betaTotalReturnEtf": 1.2899,
+      "difference": -0.0079
+    },
+    {
+      "symbol": "NASDAQ:VICR",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 2.5277,
+      "betaTotalReturnEtf": 2.5253,
+      "difference": -0.0024
+    },
+    {
+      "symbol": "NASDAQ:VLY",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.1017,
+      "betaTotalReturnEtf": 1.0959,
+      "difference": -0.0058
+    },
+    {
+      "symbol": "NASDAQ:VRSK",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.6487,
+      "betaTotalReturnEtf": 0.6504,
+      "difference": 0.0017
+    },
+    {
+      "symbol": "NASDAQ:VRSN",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.6457,
+      "betaTotalReturnEtf": 0.6472,
+      "difference": 0.0015
+    },
+    {
+      "symbol": "NASDAQ:VRTX",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.3087,
+      "betaTotalReturnEtf": 0.3036,
+      "difference": -0.0051
+    },
+    {
+      "symbol": "NASDAQ:WDAY",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.0306,
+      "betaTotalReturnEtf": 1.0277,
+      "difference": -0.0029
+    },
+    {
+      "symbol": "NASDAQ:WDC",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 2.3688,
+      "betaTotalReturnEtf": 2.358,
+      "difference": -0.0108
+    },
+    {
+      "symbol": "NASDAQ:WMT",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.2509,
+      "betaTotalReturnEtf": 0.2468,
+      "difference": -0.0041
+    },
+    {
+      "symbol": "NASDAQ:WTFC",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.8625,
+      "betaTotalReturnEtf": 0.8565,
+      "difference": -0.006
+    },
+    {
+      "symbol": "NASDAQ:WTW",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.3978,
+      "betaTotalReturnEtf": 0.396,
+      "difference": -0.0018
+    },
+    {
+      "symbol": "NASDAQ:WWD",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.8363,
+      "betaTotalReturnEtf": 0.8313,
+      "difference": -0.005
+    },
+    {
+      "symbol": "NASDAQ:WYNN",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.8769,
+      "betaTotalReturnEtf": 0.8729,
+      "difference": -0.004
+    },
+    {
+      "symbol": "NASDAQ:XEL",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.3389,
+      "betaTotalReturnEtf": 0.3374,
+      "difference": -0.0015
+    },
+    {
+      "symbol": "NASDAQ:ZBRA",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.6398,
+      "betaTotalReturnEtf": 1.633,
+      "difference": -0.0068
+    },
+    {
+      "symbol": "NASDAQ:ZION",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.8487,
+      "betaTotalReturnEtf": 0.8494,
+      "difference": 0.0007
+    },
+    {
+      "symbol": "NASDAQ:ZM",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.9978,
+      "betaTotalReturnEtf": 0.9957,
+      "difference": -0.0021
+    },
+    {
+      "symbol": "NYSE:A",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.2103,
+      "betaTotalReturnEtf": 1.2084,
+      "difference": -0.0019
+    },
+    {
+      "symbol": "NYSE:ABBV",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.1998,
+      "betaTotalReturnEtf": 0.1994,
+      "difference": -0.0004
+    },
+    {
+      "symbol": "NYSE:ABT",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.53,
+      "betaTotalReturnEtf": 0.5265,
+      "difference": -0.0035
+    },
+    {
+      "symbol": "NYSE:ACM",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.7875,
+      "betaTotalReturnEtf": 0.7872,
+      "difference": -0.0003
+    },
+    {
+      "symbol": "NYSE:ACN",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.0164,
+      "betaTotalReturnEtf": 1.0169,
+      "difference": 0.0005
+    },
+    {
+      "symbol": "NYSE:ADC",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.3643,
+      "betaTotalReturnEtf": 0.3636,
+      "difference": -0.0007
+    },
+    {
+      "symbol": "NYSE:ADM",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.6528,
+      "betaTotalReturnEtf": 0.6562,
+      "difference": 0.0034
+    },
+    {
+      "symbol": "NYSE:AEE",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.4093,
+      "betaTotalReturnEtf": 0.4066,
+      "difference": -0.0027
+    },
+    {
+      "symbol": "NYSE:AEM",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.6587,
+      "betaTotalReturnEtf": 0.6548,
+      "difference": -0.0039
+    },
+    {
+      "symbol": "NYSE:AES",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.9023,
+      "betaTotalReturnEtf": 0.9112,
+      "difference": 0.0089
+    },
+    {
+      "symbol": "NYSE:AFG",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.5142,
+      "betaTotalReturnEtf": 0.5122,
+      "difference": -0.002
+    },
+    {
+      "symbol": "NYSE:AFL",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.5396,
+      "betaTotalReturnEtf": 0.5388,
+      "difference": -0.0008
+    },
+    {
+      "symbol": "NYSE:AGCO",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.0926,
+      "betaTotalReturnEtf": 1.0844,
+      "difference": -0.0082
+    },
+    {
+      "symbol": "NYSE:AGI",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.6285,
+      "betaTotalReturnEtf": 0.6271,
+      "difference": -0.0014
+    },
+    {
+      "symbol": "NYSE:AIT",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.8593,
+      "betaTotalReturnEtf": 0.8534,
+      "difference": -0.0059
+    },
+    {
+      "symbol": "NYSE:AJG",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.4451,
+      "betaTotalReturnEtf": 0.4446,
+      "difference": -0.0005
+    },
+    {
+      "symbol": "NYSE:ALB",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.3684,
+      "betaTotalReturnEtf": 1.3707,
+      "difference": 0.0023
+    },
+    {
+      "symbol": "NYSE:ALC",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.8254,
+      "betaTotalReturnEtf": 0.8239,
+      "difference": -0.0015
+    },
+    {
+      "symbol": "NYSE:ALL",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.1129,
+      "betaTotalReturnEtf": 0.1109,
+      "difference": -0.002
+    },
+    {
+      "symbol": "NYSE:ALLE",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.8083,
+      "betaTotalReturnEtf": 0.8007,
+      "difference": -0.0076
+    },
+    {
+      "symbol": "NYSE:ALLY",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.1376,
+      "betaTotalReturnEtf": 1.1379,
+      "difference": 0.0003
+    },
+    {
+      "symbol": "NYSE:ALSN",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.0058,
+      "betaTotalReturnEtf": 0.9967,
+      "difference": -0.0091
+    },
+    {
+      "symbol": "NYSE:ALV",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.3461,
+      "betaTotalReturnEtf": 1.3431,
+      "difference": -0.003
+    },
+    {
+      "symbol": "NYSE:AM",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.6941,
+      "betaTotalReturnEtf": 0.69,
+      "difference": -0.0041
+    },
+    {
+      "symbol": "NYSE:AME",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.9693,
+      "betaTotalReturnEtf": 0.9652,
+      "difference": -0.0041
+    },
+    {
+      "symbol": "NYSE:AMG",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.0479,
+      "betaTotalReturnEtf": 1.0445,
+      "difference": -0.0034
+    },
+    {
+      "symbol": "NYSE:AMH",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.7468,
+      "betaTotalReturnEtf": 0.7468,
+      "difference": 0
+    },
+    {
+      "symbol": "NYSE:AMP",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.0978,
+      "betaTotalReturnEtf": 1.0965,
+      "difference": -0.0013
+    },
+    {
+      "symbol": "NYSE:AMT",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.835,
+      "betaTotalReturnEtf": 0.8351,
+      "difference": 0.0001
+    },
+    {
+      "symbol": "NYSE:AN",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.81,
+      "betaTotalReturnEtf": 0.8044,
+      "difference": -0.0056
+    },
+    {
+      "symbol": "NYSE:ANET",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.8346,
+      "betaTotalReturnEtf": 1.8322,
+      "difference": -0.0024
+    },
+    {
+      "symbol": "NYSE:ANF",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.9397,
+      "betaTotalReturnEtf": 0.9334,
+      "difference": -0.0063
+    },
+    {
+      "symbol": "NYSE:AON",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.5842,
+      "betaTotalReturnEtf": 0.5841,
+      "difference": -0.0001
+    },
+    {
+      "symbol": "NYSE:AOS",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.0089,
+      "betaTotalReturnEtf": 1.0022,
+      "difference": -0.0067
+    },
+    {
+      "symbol": "NYSE:APD",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.6598,
+      "betaTotalReturnEtf": 0.659,
+      "difference": -0.0008
+    },
+    {
+      "symbol": "NYSE:APH",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.2207,
+      "betaTotalReturnEtf": 1.2149,
+      "difference": -0.0058
+    },
+    {
+      "symbol": "NYSE:APTV",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.3254,
+      "betaTotalReturnEtf": 1.3242,
+      "difference": -0.0012
+    },
+    {
+      "symbol": "NYSE:AR",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.5198,
+      "betaTotalReturnEtf": 0.5178,
+      "difference": -0.002
+    },
+    {
+      "symbol": "NYSE:ARMK",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.1286,
+      "betaTotalReturnEtf": 1.1263,
+      "difference": -0.0023
+    },
+    {
+      "symbol": "NYSE:ARW",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.2496,
+      "betaTotalReturnEtf": 1.2449,
+      "difference": -0.0047
+    },
+    {
+      "symbol": "NYSE:ATI",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.0295,
+      "betaTotalReturnEtf": 1.0224,
+      "difference": -0.0071
+    },
+    {
+      "symbol": "NYSE:ATO",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.5465,
+      "betaTotalReturnEtf": 0.5453,
+      "difference": -0.0012
+    },
+    {
+      "symbol": "NYSE:ATR",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.3014,
+      "betaTotalReturnEtf": 0.2965,
+      "difference": -0.0049
+    },
+    {
+      "symbol": "NYSE:AVTR",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.9563,
+      "betaTotalReturnEtf": 0.9592,
+      "difference": 0.0029
+    },
+    {
+      "symbol": "NYSE:AVY",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.7528,
+      "betaTotalReturnEtf": 0.7493,
+      "difference": -0.0035
+    },
+    {
+      "symbol": "NYSE:AWI",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.0953,
+      "betaTotalReturnEtf": 1.0884,
+      "difference": -0.0069
+    },
+    {
+      "symbol": "NYSE:AWK",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.5182,
+      "betaTotalReturnEtf": 0.5218,
+      "difference": 0.0036
+    },
+    {
+      "symbol": "NYSE:AXP",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.0714,
+      "betaTotalReturnEtf": 1.0659,
+      "difference": -0.0055
+    },
+    {
+      "symbol": "NYSE:AXS",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.3792,
+      "betaTotalReturnEtf": 0.3802,
+      "difference": 0.001
+    },
+    {
+      "symbol": "NYSE:AYI",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.2333,
+      "betaTotalReturnEtf": 1.2252,
+      "difference": -0.0081
+    },
+    {
+      "symbol": "NYSE:AZO",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.3614,
+      "betaTotalReturnEtf": 0.3587,
+      "difference": -0.0027
+    },
+    {
+      "symbol": "NYSE:B",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.5263,
+      "betaTotalReturnEtf": 0.5247,
+      "difference": -0.0016
+    },
+    {
+      "symbol": "NYSE:BAC",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.1866,
+      "betaTotalReturnEtf": 1.1844,
+      "difference": -0.0022
+    },
+    {
+      "symbol": "NYSE:BAH",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.2846,
+      "betaTotalReturnEtf": 0.2804,
+      "difference": -0.0042
+    },
+    {
+      "symbol": "NYSE:BALL",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.9391,
+      "betaTotalReturnEtf": 0.9295,
+      "difference": -0.0096
+    },
+    {
+      "symbol": "NYSE:BBY",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.1674,
+      "betaTotalReturnEtf": 1.1622,
+      "difference": -0.0052
+    },
+    {
+      "symbol": "NYSE:BDX",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.2436,
+      "betaTotalReturnEtf": 0.2434,
+      "difference": -0.0002
+    },
+    {
+      "symbol": "NYSE:BEKE",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": -0.2562,
+      "betaTotalReturnEtf": -0.2525,
+      "difference": 0.0037
+    },
+    {
+      "symbol": "NYSE:BEN",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.5493,
+      "betaTotalReturnEtf": 1.5446,
+      "difference": -0.0047
+    },
+    {
+      "symbol": "NYSE:BF.B",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.3064,
+      "betaTotalReturnEtf": 0.3032,
+      "difference": -0.0032
+    },
+    {
+      "symbol": "NYSE:BG",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.6964,
+      "betaTotalReturnEtf": 0.6996,
+      "difference": 0.0032
+    },
+    {
+      "symbol": "NYSE:BJ",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.1671,
+      "betaTotalReturnEtf": 0.1684,
+      "difference": 0.0013
+    },
+    {
+      "symbol": "NYSE:BLDR",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.4444,
+      "betaTotalReturnEtf": 1.4407,
+      "difference": -0.0037
+    },
+    {
+      "symbol": "NYSE:BLK",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.361,
+      "betaTotalReturnEtf": 1.3597,
+      "difference": -0.0013
+    },
+    {
+      "symbol": "NYSE:BMY",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.1868,
+      "betaTotalReturnEtf": 0.1892,
+      "difference": 0.0024
+    },
+    {
+      "symbol": "NYSE:BNY",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.996,
+      "betaTotalReturnEtf": 0.9911,
+      "difference": -0.0049
+    },
+    {
+      "symbol": "NYSE:BOX",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.6279,
+      "betaTotalReturnEtf": 0.6222,
+      "difference": -0.0057
+    },
+    {
+      "symbol": "NYSE:BR",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.8762,
+      "betaTotalReturnEtf": 0.8773,
+      "difference": 0.0011
+    },
+    {
+      "symbol": "NYSE:BRK.B",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.5555,
+      "betaTotalReturnEtf": 0.5524,
+      "difference": -0.0031
+    },
+    {
+      "symbol": "NYSE:BRO",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.4826,
+      "betaTotalReturnEtf": 0.4835,
+      "difference": 0.0009
+    },
+    {
+      "symbol": "NYSE:BSX",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.5559,
+      "betaTotalReturnEtf": 0.5565,
+      "difference": 0.0006
+    },
+    {
+      "symbol": "NYSE:BUD",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.5183,
+      "betaTotalReturnEtf": 0.5147,
+      "difference": -0.0036
+    },
+    {
+      "symbol": "NYSE:BURL",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.491,
+      "betaTotalReturnEtf": 1.4962,
+      "difference": 0.0052
+    },
+    {
+      "symbol": "NYSE:BWA",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.1696,
+      "betaTotalReturnEtf": 1.1656,
+      "difference": -0.004
+    },
+    {
+      "symbol": "NYSE:BWXT",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.7507,
+      "betaTotalReturnEtf": 0.7443,
+      "difference": -0.0064
+    },
+    {
+      "symbol": "NYSE:BX",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.5047,
+      "betaTotalReturnEtf": 1.5025,
+      "difference": -0.0022
+    },
+    {
+      "symbol": "NYSE:BXP",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.0284,
+      "betaTotalReturnEtf": 1.0228,
+      "difference": -0.0056
+    },
+    {
+      "symbol": "NYSE:C",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.1589,
+      "betaTotalReturnEtf": 1.1521,
+      "difference": -0.0068
+    },
+    {
+      "symbol": "NYSE:CACI",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.5592,
+      "betaTotalReturnEtf": 0.5507,
+      "difference": -0.0085
+    },
+    {
+      "symbol": "NYSE:CAG",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": -0.0112,
+      "betaTotalReturnEtf": -0.0111,
+      "difference": 0.0001
+    },
+    {
+      "symbol": "NYSE:CAH",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.4845,
+      "betaTotalReturnEtf": 0.479,
+      "difference": -0.0055
+    },
+    {
+      "symbol": "NYSE:CAT",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.6537,
+      "betaTotalReturnEtf": 1.6465,
+      "difference": -0.0072
+    },
+    {
+      "symbol": "NYSE:CAVA",
+      "benchmark": "SPY",
+      "observations": 41,
+      "betaIndex": 1.7405,
+      "betaTotalReturnEtf": 1.716,
+      "difference": -0.0245
+    },
+    {
+      "symbol": "NYSE:CB",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.2748,
+      "betaTotalReturnEtf": 0.2738,
+      "difference": -0.001
+    },
+    {
+      "symbol": "NYSE:CBRE",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.1899,
+      "betaTotalReturnEtf": 1.1876,
+      "difference": -0.0023
+    },
+    {
+      "symbol": "NYSE:CCI",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.9084,
+      "betaTotalReturnEtf": 0.9077,
+      "difference": -0.0007
+    },
+    {
+      "symbol": "NYSE:CCK",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.526,
+      "betaTotalReturnEtf": 0.5202,
+      "difference": -0.0058
+    },
+    {
+      "symbol": "NYSE:CCL",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 2.4326,
+      "betaTotalReturnEtf": 2.4221,
+      "difference": -0.0105
+    },
+    {
+      "symbol": "NYSE:CDE",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.4375,
+      "betaTotalReturnEtf": 1.4346,
+      "difference": -0.0029
+    },
+    {
+      "symbol": "NYSE:CF",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.5523,
+      "betaTotalReturnEtf": 0.5525,
+      "difference": 0.0002
+    },
+    {
+      "symbol": "NYSE:CFG",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.0921,
+      "betaTotalReturnEtf": 1.0891,
+      "difference": -0.003
+    },
+    {
+      "symbol": "NYSE:CHD",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.4327,
+      "betaTotalReturnEtf": 0.4325,
+      "difference": -0.0002
+    },
+    {
+      "symbol": "NYSE:CHE",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.4801,
+      "betaTotalReturnEtf": 0.4802,
+      "difference": 0.0001
+    },
+    {
+      "symbol": "NYSE:CHT",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.2618,
+      "betaTotalReturnEtf": 0.2625,
+      "difference": 0.0007
+    },
+    {
+      "symbol": "NYSE:CHWY",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.3215,
+      "betaTotalReturnEtf": 1.3128,
+      "difference": -0.0087
+    },
+    {
+      "symbol": "NYSE:CI",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.2768,
+      "betaTotalReturnEtf": 0.2733,
+      "difference": -0.0035
+    },
+    {
+      "symbol": "NYSE:CIEN",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.3924,
+      "betaTotalReturnEtf": 1.3798,
+      "difference": -0.0126
+    },
+    {
+      "symbol": "NYSE:CL",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.2936,
+      "betaTotalReturnEtf": 0.2919,
+      "difference": -0.0017
+    },
+    {
+      "symbol": "NYSE:CLF",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 2.006,
+      "betaTotalReturnEtf": 2.0022,
+      "difference": -0.0038
+    },
+    {
+      "symbol": "NYSE:CLH",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.8613,
+      "betaTotalReturnEtf": 0.8581,
+      "difference": -0.0032
+    },
+    {
+      "symbol": "NYSE:CLS",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 2.1647,
+      "betaTotalReturnEtf": 2.1561,
+      "difference": -0.0086
+    },
+    {
+      "symbol": "NYSE:CLX",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.4795,
+      "betaTotalReturnEtf": 0.4732,
+      "difference": -0.0063
+    },
+    {
+      "symbol": "NYSE:CMC",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.5553,
+      "betaTotalReturnEtf": 1.5554,
+      "difference": 0.0001
+    },
+    {
+      "symbol": "NYSE:CMG",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.7044,
+      "betaTotalReturnEtf": 0.7093,
+      "difference": 0.0049
+    },
+    {
+      "symbol": "NYSE:CMI",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.2681,
+      "betaTotalReturnEtf": 1.2601,
+      "difference": -0.008
+    },
+    {
+      "symbol": "NYSE:CMS",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.2918,
+      "betaTotalReturnEtf": 0.2919,
+      "difference": 0.0001
+    },
+    {
+      "symbol": "NYSE:CNA",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.2217,
+      "betaTotalReturnEtf": 0.2203,
+      "difference": -0.0014
+    },
+    {
+      "symbol": "NYSE:CNC",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.0767,
+      "betaTotalReturnEtf": 1.0645,
+      "difference": -0.0122
+    },
+    {
+      "symbol": "NYSE:CNM",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.9019,
+      "betaTotalReturnEtf": 0.9002,
+      "difference": -0.0017
+    },
+    {
+      "symbol": "NYSE:CNP",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.4365,
+      "betaTotalReturnEtf": 0.4346,
+      "difference": -0.0019
+    },
+    {
+      "symbol": "NYSE:COF",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.1116,
+      "betaTotalReturnEtf": 1.1061,
+      "difference": -0.0055
+    },
+    {
+      "symbol": "NYSE:COP",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.2,
+      "betaTotalReturnEtf": 0.2028,
+      "difference": 0.0028
+    },
+    {
+      "symbol": "NYSE:COR",
+      "benchmark": "SPY",
+      "observations": 39,
+      "betaIndex": 0.1466,
+      "betaTotalReturnEtf": 0.1371,
+      "difference": -0.0095
+    },
+    {
+      "symbol": "NYSE:CPAY",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.8708,
+      "betaTotalReturnEtf": 0.8675,
+      "difference": -0.0033
+    },
+    {
+      "symbol": "NYSE:CPNG",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.0791,
+      "betaTotalReturnEtf": 1.0744,
+      "difference": -0.0047
+    },
+    {
+      "symbol": "NYSE:CPT",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.7648,
+      "betaTotalReturnEtf": 0.7641,
+      "difference": -0.0007
+    },
+    {
+      "symbol": "NYSE:CQP",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.3126,
+      "betaTotalReturnEtf": 0.3104,
+      "difference": -0.0022
+    },
+    {
+      "symbol": "NYSE:CR",
+      "benchmark": "SPY",
+      "observations": 43,
+      "betaIndex": 0.9302,
+      "betaTotalReturnEtf": 0.9207,
+      "difference": -0.0095
+    },
+    {
+      "symbol": "NYSE:CRH",
+      "benchmark": "SPY",
+      "observations": 38,
+      "betaIndex": 1.2557,
+      "betaTotalReturnEtf": 1.2399,
+      "difference": -0.0158
+    },
+    {
+      "symbol": "NYSE:CRL",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.334,
+      "betaTotalReturnEtf": 1.3338,
+      "difference": -0.0002
+    },
+    {
+      "symbol": "NYSE:CRM",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.2704,
+      "betaTotalReturnEtf": 1.2671,
+      "difference": -0.0033
+    },
+    {
+      "symbol": "NYSE:CRS",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.4184,
+      "betaTotalReturnEtf": 1.4151,
+      "difference": -0.0033
+    },
+    {
+      "symbol": "NYSE:CSL",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.7387,
+      "betaTotalReturnEtf": 0.7312,
+      "difference": -0.0075
+    },
+    {
+      "symbol": "NYSE:CTRE",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.7703,
+      "betaTotalReturnEtf": 0.7704,
+      "difference": 0.0001
+    },
+    {
+      "symbol": "NYSE:CUBE",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.9484,
+      "betaTotalReturnEtf": 0.9474,
+      "difference": -0.001
+    },
+    {
+      "symbol": "NYSE:CVS",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.6024,
+      "betaTotalReturnEtf": 0.597,
+      "difference": -0.0054
+    },
+    {
+      "symbol": "NYSE:CVX",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.4861,
+      "betaTotalReturnEtf": 0.492,
+      "difference": 0.0059
+    },
+    {
+      "symbol": "NYSE:CW",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.9407,
+      "betaTotalReturnEtf": 0.9389,
+      "difference": -0.0018
+    },
+    {
+      "symbol": "NYSE:CX",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.5875,
+      "betaTotalReturnEtf": 1.5841,
+      "difference": -0.0034
+    },
+    {
+      "symbol": "NYSE:DAL",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.3931,
+      "betaTotalReturnEtf": 1.3851,
+      "difference": -0.008
+    },
+    {
+      "symbol": "NYSE:DAR",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.0022,
+      "betaTotalReturnEtf": 1.0019,
+      "difference": -0.0003
+    },
+    {
+      "symbol": "NYSE:DCI",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.8656,
+      "betaTotalReturnEtf": 0.8635,
+      "difference": -0.0021
+    },
+    {
+      "symbol": "NYSE:DD",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.7357,
+      "betaTotalReturnEtf": 0.7279,
+      "difference": -0.0078
+    },
+    {
+      "symbol": "NYSE:DE",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.8965,
+      "betaTotalReturnEtf": 0.8869,
+      "difference": -0.0096
+    },
+    {
+      "symbol": "NYSE:DECK",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.0092,
+      "betaTotalReturnEtf": 1.0116,
+      "difference": 0.0024
+    },
+    {
+      "symbol": "NYSE:DELL",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.5086,
+      "betaTotalReturnEtf": 1.502,
+      "difference": -0.0066
+    },
+    {
+      "symbol": "NYSE:DG",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.1728,
+      "betaTotalReturnEtf": 0.1741,
+      "difference": 0.0013
+    },
+    {
+      "symbol": "NYSE:DGX",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.5264,
+      "betaTotalReturnEtf": 0.5249,
+      "difference": -0.0015
+    },
+    {
+      "symbol": "NYSE:DHI",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.3409,
+      "betaTotalReturnEtf": 1.3366,
+      "difference": -0.0043
+    },
+    {
+      "symbol": "NYSE:DHR",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.7962,
+      "betaTotalReturnEtf": 0.7978,
+      "difference": 0.0016
+    },
+    {
+      "symbol": "NYSE:DINO",
+      "benchmark": "SPY",
+      "observations": 56,
+      "betaIndex": 0.7471,
+      "betaTotalReturnEtf": 0.7538,
+      "difference": 0.0067
+    },
+    {
+      "symbol": "NYSE:DIS",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.3527,
+      "betaTotalReturnEtf": 1.3495,
+      "difference": -0.0032
+    },
+    {
+      "symbol": "NYSE:DKS",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.0671,
+      "betaTotalReturnEtf": 1.0634,
+      "difference": -0.0037
+    },
+    {
+      "symbol": "NYSE:DLR",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.0203,
+      "betaTotalReturnEtf": 1.0149,
+      "difference": -0.0054
+    },
+    {
+      "symbol": "NYSE:DOC",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.937,
+      "betaTotalReturnEtf": 0.9367,
+      "difference": -0.0003
+    },
+    {
+      "symbol": "NYSE:DOCN",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.7228,
+      "betaTotalReturnEtf": 1.7274,
+      "difference": 0.0046
+    },
+    {
+      "symbol": "NYSE:DOV",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.0868,
+      "betaTotalReturnEtf": 1.0815,
+      "difference": -0.0053
+    },
+    {
+      "symbol": "NYSE:DOW",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.4266,
+      "betaTotalReturnEtf": 0.4257,
+      "difference": -0.0009
+    },
+    {
+      "symbol": "NYSE:DRI",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.5923,
+      "betaTotalReturnEtf": 0.5896,
+      "difference": -0.0027
+    },
+    {
+      "symbol": "NYSE:DT",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.7948,
+      "betaTotalReturnEtf": 0.795,
+      "difference": 0.0002
+    },
+    {
+      "symbol": "NYSE:DTE",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.3474,
+      "betaTotalReturnEtf": 0.347,
+      "difference": -0.0004
+    },
+    {
+      "symbol": "NYSE:DTM",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.7545,
+      "betaTotalReturnEtf": 0.7491,
+      "difference": -0.0054
+    },
+    {
+      "symbol": "NYSE:DUK",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.2962,
+      "betaTotalReturnEtf": 0.296,
+      "difference": -0.0002
+    },
+    {
+      "symbol": "NYSE:DVA",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.8924,
+      "betaTotalReturnEtf": 0.8909,
+      "difference": -0.0015
+    },
+    {
+      "symbol": "NYSE:DVN",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.5276,
+      "betaTotalReturnEtf": 0.53,
+      "difference": 0.0024
+    },
+    {
+      "symbol": "NYSE:DY",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.6119,
+      "betaTotalReturnEtf": 1.6076,
+      "difference": -0.0043
+    },
+    {
+      "symbol": "NYSE:EAT",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.3435,
+      "betaTotalReturnEtf": 1.3385,
+      "difference": -0.005
+    },
+    {
+      "symbol": "NYSE:ECL",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.8411,
+      "betaTotalReturnEtf": 0.8349,
+      "difference": -0.0062
+    },
+    {
+      "symbol": "NYSE:ED",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.2161,
+      "betaTotalReturnEtf": 0.2162,
+      "difference": 0.0001
+    },
+    {
+      "symbol": "NYSE:EFX",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.2676,
+      "betaTotalReturnEtf": 1.2591,
+      "difference": -0.0085
+    },
+    {
+      "symbol": "NYSE:EG",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.2101,
+      "betaTotalReturnEtf": 0.2105,
+      "difference": 0.0004
+    },
+    {
+      "symbol": "NYSE:EGP",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.9496,
+      "betaTotalReturnEtf": 0.9478,
+      "difference": -0.0018
+    },
+    {
+      "symbol": "NYSE:EHC",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.6613,
+      "betaTotalReturnEtf": 0.6553,
+      "difference": -0.006
+    },
+    {
+      "symbol": "NYSE:EIX",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.5217,
+      "betaTotalReturnEtf": 0.5278,
+      "difference": 0.0061
+    },
+    {
+      "symbol": "NYSE:EL",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.192,
+      "betaTotalReturnEtf": 1.186,
+      "difference": -0.006
+    },
+    {
+      "symbol": "NYSE:ELF",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.5643,
+      "betaTotalReturnEtf": 1.5669,
+      "difference": 0.0026
+    },
+    {
+      "symbol": "NYSE:ELS",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.5794,
+      "betaTotalReturnEtf": 0.5765,
+      "difference": -0.0029
+    },
+    {
+      "symbol": "NYSE:ELV",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.6423,
+      "betaTotalReturnEtf": 0.6413,
+      "difference": -0.001
+    },
+    {
+      "symbol": "NYSE:EME",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.1667,
+      "betaTotalReturnEtf": 1.162,
+      "difference": -0.0047
+    },
+    {
+      "symbol": "NYSE:EMN",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.0926,
+      "betaTotalReturnEtf": 1.0928,
+      "difference": 0.0002
+    },
+    {
+      "symbol": "NYSE:EMR",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.2018,
+      "betaTotalReturnEtf": 1.1991,
+      "difference": -0.0027
+    },
+    {
+      "symbol": "NYSE:EOG",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.2991,
+      "betaTotalReturnEtf": 0.3012,
+      "difference": 0.0021
+    },
+    {
+      "symbol": "NYSE:EPAM",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.1893,
+      "betaTotalReturnEtf": 1.196,
+      "difference": 0.0067
+    },
+    {
+      "symbol": "NYSE:EPD",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.472,
+      "betaTotalReturnEtf": 0.4729,
+      "difference": 0.0009
+    },
+    {
+      "symbol": "NYSE:EPRT",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.7749,
+      "betaTotalReturnEtf": 0.7725,
+      "difference": -0.0024
+    },
+    {
+      "symbol": "NYSE:EQNR",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.1322,
+      "betaTotalReturnEtf": 0.1422,
+      "difference": 0.01
+    },
+    {
+      "symbol": "NYSE:EQT",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.6887,
+      "betaTotalReturnEtf": 0.6899,
+      "difference": 0.0012
+    },
+    {
+      "symbol": "NYSE:ES",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.6352,
+      "betaTotalReturnEtf": 0.633,
+      "difference": -0.0022
+    },
+    {
+      "symbol": "NYSE:ESE",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.0694,
+      "betaTotalReturnEtf": 1.0705,
+      "difference": 0.0011
+    },
+    {
+      "symbol": "NYSE:ESI",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.3003,
+      "betaTotalReturnEtf": 1.2958,
+      "difference": -0.0045
+    },
+    {
+      "symbol": "NYSE:ESS",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.6781,
+      "betaTotalReturnEtf": 0.6756,
+      "difference": -0.0025
+    },
+    {
+      "symbol": "NYSE:ETN",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.1655,
+      "betaTotalReturnEtf": 1.1602,
+      "difference": -0.0053
+    },
+    {
+      "symbol": "NYSE:ETR",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.5731,
+      "betaTotalReturnEtf": 0.5707,
+      "difference": -0.0024
+    },
+    {
+      "symbol": "NYSE:ETSY",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.7924,
+      "betaTotalReturnEtf": 1.7814,
+      "difference": -0.011
+    },
+    {
+      "symbol": "NYSE:EVR",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.4373,
+      "betaTotalReturnEtf": 1.4312,
+      "difference": -0.0061
+    },
+    {
+      "symbol": "NYSE:EW",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.7739,
+      "betaTotalReturnEtf": 0.772,
+      "difference": -0.0019
+    },
+    {
+      "symbol": "NYSE:EXPD",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.0573,
+      "betaTotalReturnEtf": 1.0586,
+      "difference": 0.0013
+    },
+    {
+      "symbol": "NYSE:EXR",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.0548,
+      "betaTotalReturnEtf": 1.0534,
+      "difference": -0.0014
+    },
+    {
+      "symbol": "NYSE:F",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.8824,
+      "betaTotalReturnEtf": 1.8761,
+      "difference": -0.0063
+    },
+    {
+      "symbol": "NYSE:FAF",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.2228,
+      "betaTotalReturnEtf": 1.2211,
+      "difference": -0.0017
+    },
+    {
+      "symbol": "NYSE:FBIN",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.274,
+      "betaTotalReturnEtf": 1.2625,
+      "difference": -0.0115
+    },
+    {
+      "symbol": "NYSE:FCN",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": -0.199,
+      "betaTotalReturnEtf": -0.1979,
+      "difference": 0.0011
+    },
+    {
+      "symbol": "NYSE:FCX",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.4237,
+      "betaTotalReturnEtf": 1.4281,
+      "difference": 0.0044
+    },
+    {
+      "symbol": "NYSE:FDS",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.6938,
+      "betaTotalReturnEtf": 0.6946,
+      "difference": 0.0008
+    },
+    {
+      "symbol": "NYSE:FDX",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.2972,
+      "betaTotalReturnEtf": 1.2977,
+      "difference": 0.0005
+    },
+    {
+      "symbol": "NYSE:FE",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.3703,
+      "betaTotalReturnEtf": 0.3677,
+      "difference": -0.0026
+    },
+    {
+      "symbol": "NYSE:FERG",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.0714,
+      "betaTotalReturnEtf": 1.068,
+      "difference": -0.0034
+    },
+    {
+      "symbol": "NYSE:FHN",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.6292,
+      "betaTotalReturnEtf": 0.6277,
+      "difference": -0.0015
+    },
+    {
+      "symbol": "NYSE:FICO",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.329,
+      "betaTotalReturnEtf": 1.3289,
+      "difference": -0.0001
+    },
+    {
+      "symbol": "NYSE:FIS",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.9333,
+      "betaTotalReturnEtf": 0.9275,
+      "difference": -0.0058
+    },
+    {
+      "symbol": "NYSE:FITB",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.9949,
+      "betaTotalReturnEtf": 0.992,
+      "difference": -0.0029
+    },
+    {
+      "symbol": "NYSE:FIX",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.6599,
+      "betaTotalReturnEtf": 1.6453,
+      "difference": -0.0146
+    },
+    {
+      "symbol": "NYSE:FLR",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.229,
+      "betaTotalReturnEtf": 1.2303,
+      "difference": 0.0013
+    },
+    {
+      "symbol": "NYSE:FLS",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.2459,
+      "betaTotalReturnEtf": 1.2395,
+      "difference": -0.0064
+    },
+    {
+      "symbol": "NYSE:FN",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.3594,
+      "betaTotalReturnEtf": 1.3582,
+      "difference": -0.0012
+    },
+    {
+      "symbol": "NYSE:FNB",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.9158,
+      "betaTotalReturnEtf": 0.913,
+      "difference": -0.0028
+    },
+    {
+      "symbol": "NYSE:FNF",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.9365,
+      "betaTotalReturnEtf": 0.9354,
+      "difference": -0.0011
+    },
+    {
+      "symbol": "NYSE:FNV",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.2884,
+      "betaTotalReturnEtf": 0.2841,
+      "difference": -0.0043
+    },
+    {
+      "symbol": "NYSE:FRT",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.9323,
+      "betaTotalReturnEtf": 0.9275,
+      "difference": -0.0048
+    },
+    {
+      "symbol": "NYSE:FSS",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.2012,
+      "betaTotalReturnEtf": 1.1951,
+      "difference": -0.0061
+    },
+    {
+      "symbol": "NYSE:FTV",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.9227,
+      "betaTotalReturnEtf": 0.9137,
+      "difference": -0.009
+    },
+    {
+      "symbol": "NYSE:G",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.4811,
+      "betaTotalReturnEtf": 0.4811,
+      "difference": 0
+    },
+    {
+      "symbol": "NYSE:GAP",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 2.0266,
+      "betaTotalReturnEtf": 2.0243,
+      "difference": -0.0023
+    },
+    {
+      "symbol": "NYSE:GATX",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.1825,
+      "betaTotalReturnEtf": 1.1822,
+      "difference": -0.0003
+    },
+    {
+      "symbol": "NYSE:GBCI",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.7782,
+      "betaTotalReturnEtf": 0.7772,
+      "difference": -0.001
+    },
+    {
+      "symbol": "NYSE:GD",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.305,
+      "betaTotalReturnEtf": 0.3046,
+      "difference": -0.0004
+    },
+    {
+      "symbol": "NYSE:GDDY",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.9735,
+      "betaTotalReturnEtf": 0.9748,
+      "difference": 0.0013
+    },
+    {
+      "symbol": "NYSE:GFI",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.7182,
+      "betaTotalReturnEtf": 0.7156,
+      "difference": -0.0026
+    },
+    {
+      "symbol": "NYSE:GGG",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.8567,
+      "betaTotalReturnEtf": 0.8563,
+      "difference": -0.0004
+    },
+    {
+      "symbol": "NYSE:GIL",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.1748,
+      "betaTotalReturnEtf": 1.1672,
+      "difference": -0.0076
+    },
+    {
+      "symbol": "NYSE:GIS",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": -0.0152,
+      "betaTotalReturnEtf": -0.0147,
+      "difference": 0.0005
+    },
+    {
+      "symbol": "NYSE:GL",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.4692,
+      "betaTotalReturnEtf": 0.4642,
+      "difference": -0.005
+    },
+    {
+      "symbol": "NYSE:GLW",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.2587,
+      "betaTotalReturnEtf": 1.2406,
+      "difference": -0.0181
+    },
+    {
+      "symbol": "NYSE:GME",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.0438,
+      "betaTotalReturnEtf": 1.0575,
+      "difference": 0.0137
+    },
+    {
+      "symbol": "NYSE:GMED",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.9621,
+      "betaTotalReturnEtf": 0.9614,
+      "difference": -0.0007
+    },
+    {
+      "symbol": "NYSE:GNRC",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.7838,
+      "betaTotalReturnEtf": 1.7788,
+      "difference": -0.005
+    },
+    {
+      "symbol": "NYSE:GPC",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.6461,
+      "betaTotalReturnEtf": 0.643,
+      "difference": -0.0031
+    },
+    {
+      "symbol": "NYSE:GPN",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.8128,
+      "betaTotalReturnEtf": 0.8098,
+      "difference": -0.003
+    },
+    {
+      "symbol": "NYSE:GRMN",
+      "benchmark": "SPY",
+      "observations": 59,
+      "betaIndex": 0.8809,
+      "betaTotalReturnEtf": 0.8841,
+      "difference": 0.0032
+    },
+    {
+      "symbol": "NYSE:GS",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.2847,
+      "betaTotalReturnEtf": 1.2833,
+      "difference": -0.0014
+    },
+    {
+      "symbol": "NYSE:GWRE",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.0165,
+      "betaTotalReturnEtf": 1.0093,
+      "difference": -0.0072
+    },
+    {
+      "symbol": "NYSE:GWW",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.9311,
+      "betaTotalReturnEtf": 0.9225,
+      "difference": -0.0086
+    },
+    {
+      "symbol": "NYSE:GXO",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.4697,
+      "betaTotalReturnEtf": 1.4661,
+      "difference": -0.0036
+    },
+    {
+      "symbol": "NYSE:H",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.3372,
+      "betaTotalReturnEtf": 1.3307,
+      "difference": -0.0065
+    },
+    {
+      "symbol": "NYSE:HAL",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.7785,
+      "betaTotalReturnEtf": 0.7789,
+      "difference": 0.0004
+    },
+    {
+      "symbol": "NYSE:HBM",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.6498,
+      "betaTotalReturnEtf": 1.6482,
+      "difference": -0.0016
+    },
+    {
+      "symbol": "NYSE:HCA",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.0791,
+      "betaTotalReturnEtf": 1.0727,
+      "difference": -0.0064
+    },
+    {
+      "symbol": "NYSE:HD",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.9069,
+      "betaTotalReturnEtf": 0.8997,
+      "difference": -0.0072
+    },
+    {
+      "symbol": "NYSE:HEI",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.0586,
+      "betaTotalReturnEtf": 1.0569,
+      "difference": -0.0017
+    },
+    {
+      "symbol": "NYSE:HIG",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.4519,
+      "betaTotalReturnEtf": 0.4491,
+      "difference": -0.0028
+    },
+    {
+      "symbol": "NYSE:HII",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.1635,
+      "betaTotalReturnEtf": 0.1588,
+      "difference": -0.0047
+    },
+    {
+      "symbol": "NYSE:HL",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.4534,
+      "betaTotalReturnEtf": 1.4503,
+      "difference": -0.0031
+    },
+    {
+      "symbol": "NYSE:HLI",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.9055,
+      "betaTotalReturnEtf": 0.898,
+      "difference": -0.0075
+    },
+    {
+      "symbol": "NYSE:HOMB",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.7347,
+      "betaTotalReturnEtf": 0.7333,
+      "difference": -0.0014
+    },
+    {
+      "symbol": "NYSE:HPE",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.5202,
+      "betaTotalReturnEtf": 1.5175,
+      "difference": -0.0027
+    },
+    {
+      "symbol": "NYSE:HPQ",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.1732,
+      "betaTotalReturnEtf": 1.1767,
+      "difference": 0.0035
+    },
+    {
+      "symbol": "NYSE:HRB",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.4491,
+      "betaTotalReturnEtf": 0.4497,
+      "difference": 0.0006
+    },
+    {
+      "symbol": "NYSE:HRL",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.2399,
+      "betaTotalReturnEtf": 0.2384,
+      "difference": -0.0015
+    },
+    {
+      "symbol": "NYSE:HSY",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.0421,
+      "betaTotalReturnEtf": 0.0431,
+      "difference": 0.001
+    },
+    {
+      "symbol": "NYSE:HUBB",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.8179,
+      "betaTotalReturnEtf": 0.8122,
+      "difference": -0.0057
+    },
+    {
+      "symbol": "NYSE:HUBS",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.1731,
+      "betaTotalReturnEtf": 1.1751,
+      "difference": 0.002
+    },
+    {
+      "symbol": "NYSE:HUM",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.6379,
+      "betaTotalReturnEtf": 0.6404,
+      "difference": 0.0025
+    },
+    {
+      "symbol": "NYSE:HWM",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.2534,
+      "betaTotalReturnEtf": 1.2494,
+      "difference": -0.004
+    },
+    {
+      "symbol": "NYSE:HXL",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.1533,
+      "betaTotalReturnEtf": 1.1507,
+      "difference": -0.0026
+    },
+    {
+      "symbol": "NYSE:IAG",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.3664,
+      "betaTotalReturnEtf": 1.3549,
+      "difference": -0.0115
+    },
+    {
+      "symbol": "NYSE:IBM",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.7769,
+      "betaTotalReturnEtf": 0.7737,
+      "difference": -0.0032
+    },
+    {
+      "symbol": "NYSE:IBP",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.6188,
+      "betaTotalReturnEtf": 1.6069,
+      "difference": -0.0119
+    },
+    {
+      "symbol": "NYSE:ICE",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.816,
+      "betaTotalReturnEtf": 0.8155,
+      "difference": -0.0005
+    },
+    {
+      "symbol": "NYSE:IDA",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.4735,
+      "betaTotalReturnEtf": 0.4734,
+      "difference": -0.0001
+    },
+    {
+      "symbol": "NYSE:IEX",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.94,
+      "betaTotalReturnEtf": 0.9336,
+      "difference": -0.0064
+    },
+    {
+      "symbol": "NYSE:INFY",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.8318,
+      "betaTotalReturnEtf": 0.8325,
+      "difference": 0.0007
+    },
+    {
+      "symbol": "NYSE:INGR",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.6395,
+      "betaTotalReturnEtf": 0.6412,
+      "difference": 0.0017
+    },
+    {
+      "symbol": "NYSE:INVH",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.7862,
+      "betaTotalReturnEtf": 0.7866,
+      "difference": 0.0004
+    },
+    {
+      "symbol": "NYSE:IP",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.9567,
+      "betaTotalReturnEtf": 0.9572,
+      "difference": 0.0005
+    },
+    {
+      "symbol": "NYSE:IQV",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.1671,
+      "betaTotalReturnEtf": 1.1678,
+      "difference": 0.0007
+    },
+    {
+      "symbol": "NYSE:IR",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.1239,
+      "betaTotalReturnEtf": 1.1186,
+      "difference": -0.0053
+    },
+    {
+      "symbol": "NYSE:IRM",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.2233,
+      "betaTotalReturnEtf": 1.2181,
+      "difference": -0.0052
+    },
+    {
+      "symbol": "NYSE:IT",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.9671,
+      "betaTotalReturnEtf": 0.9662,
+      "difference": -0.0009
+    },
+    {
+      "symbol": "NYSE:ITT",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.1967,
+      "betaTotalReturnEtf": 1.189,
+      "difference": -0.0077
+    },
+    {
+      "symbol": "NYSE:ITW",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.9245,
+      "betaTotalReturnEtf": 0.9191,
+      "difference": -0.0054
+    },
+    {
+      "symbol": "NYSE:J",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.6829,
+      "betaTotalReturnEtf": 0.6754,
+      "difference": -0.0075
+    },
+    {
+      "symbol": "NYSE:JBL",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.3658,
+      "betaTotalReturnEtf": 1.3594,
+      "difference": -0.0064
+    },
+    {
+      "symbol": "NYSE:JBTM",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.8824,
+      "betaTotalReturnEtf": 0.8796,
+      "difference": -0.0028
+    },
+    {
+      "symbol": "NYSE:JCI",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.2983,
+      "betaTotalReturnEtf": 1.2931,
+      "difference": -0.0052
+    },
+    {
+      "symbol": "NYSE:JEF",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.5108,
+      "betaTotalReturnEtf": 1.5114,
+      "difference": 0.0006
+    },
+    {
+      "symbol": "NYSE:JLL",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.2577,
+      "betaTotalReturnEtf": 1.255,
+      "difference": -0.0027
+    },
+    {
+      "symbol": "NYSE:JNJ",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.2045,
+      "betaTotalReturnEtf": 0.2019,
+      "difference": -0.0026
+    },
+    {
+      "symbol": "NYSE:JPM",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.0258,
+      "betaTotalReturnEtf": 1.023,
+      "difference": -0.0028
+    },
+    {
+      "symbol": "NYSE:JXN",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.3779,
+      "betaTotalReturnEtf": 1.3782,
+      "difference": 0.0003
+    },
+    {
+      "symbol": "NYSE:KB",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.0743,
+      "betaTotalReturnEtf": 1.066,
+      "difference": -0.0083
+    },
+    {
+      "symbol": "NYSE:KEX",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.8436,
+      "betaTotalReturnEtf": 0.844,
+      "difference": 0.0004
+    },
+    {
+      "symbol": "NYSE:KEY",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.0675,
+      "betaTotalReturnEtf": 1.0636,
+      "difference": -0.0039
+    },
+    {
+      "symbol": "NYSE:KEYS",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.2193,
+      "betaTotalReturnEtf": 1.2131,
+      "difference": -0.0062
+    },
+    {
+      "symbol": "NYSE:KGC",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.8379,
+      "betaTotalReturnEtf": 0.8344,
+      "difference": -0.0035
+    },
+    {
+      "symbol": "NYSE:KHC",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.0865,
+      "betaTotalReturnEtf": 0.0884,
+      "difference": 0.0019
+    },
+    {
+      "symbol": "NYSE:KIM",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.9055,
+      "betaTotalReturnEtf": 0.9013,
+      "difference": -0.0042
+    },
+    {
+      "symbol": "NYSE:KKR",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.6874,
+      "betaTotalReturnEtf": 1.6838,
+      "difference": -0.0036
+    },
+    {
+      "symbol": "NYSE:KMI",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.5894,
+      "betaTotalReturnEtf": 0.5891,
+      "difference": -0.0003
+    },
+    {
+      "symbol": "NYSE:KMX",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.2328,
+      "betaTotalReturnEtf": 1.2338,
+      "difference": 0.001
+    },
+    {
+      "symbol": "NYSE:KNSL",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.7751,
+      "betaTotalReturnEtf": 0.7749,
+      "difference": -0.0002
+    },
+    {
+      "symbol": "NYSE:KNX",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.1761,
+      "betaTotalReturnEtf": 1.1726,
+      "difference": -0.0035
+    },
+    {
+      "symbol": "NYSE:KO",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.2626,
+      "betaTotalReturnEtf": 0.26,
+      "difference": -0.0026
+    },
+    {
+      "symbol": "NYSE:KR",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.3536,
+      "betaTotalReturnEtf": 0.3541,
+      "difference": 0.0005
+    },
+    {
+      "symbol": "NYSE:L",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.4874,
+      "betaTotalReturnEtf": 0.4869,
+      "difference": -0.0005
+    },
+    {
+      "symbol": "NYSE:LAD",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.27,
+      "betaTotalReturnEtf": 1.2684,
+      "difference": -0.0016
+    },
+    {
+      "symbol": "NYSE:LDOS",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.5701,
+      "betaTotalReturnEtf": 0.5635,
+      "difference": -0.0066
+    },
+    {
+      "symbol": "NYSE:LEN",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.3809,
+      "betaTotalReturnEtf": 1.3776,
+      "difference": -0.0033
+    },
+    {
+      "symbol": "NYSE:LEVI",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.2526,
+      "betaTotalReturnEtf": 1.2435,
+      "difference": -0.0091
+    },
+    {
+      "symbol": "NYSE:LH",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.8162,
+      "betaTotalReturnEtf": 0.8089,
+      "difference": -0.0073
+    },
+    {
+      "symbol": "NYSE:LHX",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.4643,
+      "betaTotalReturnEtf": 0.4601,
+      "difference": -0.0042
+    },
+    {
+      "symbol": "NYSE:LII",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.1826,
+      "betaTotalReturnEtf": 1.1778,
+      "difference": -0.0048
+    },
+    {
+      "symbol": "NYSE:LLY",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.4018,
+      "betaTotalReturnEtf": 0.3966,
+      "difference": -0.0052
+    },
+    {
+      "symbol": "NYSE:LMT",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.0993,
+      "betaTotalReturnEtf": 0.0961,
+      "difference": -0.0032
+    },
+    {
+      "symbol": "NYSE:LNC",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.1222,
+      "betaTotalReturnEtf": 1.1199,
+      "difference": -0.0023
+    },
+    {
+      "symbol": "NYSE:LNG",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.031,
+      "betaTotalReturnEtf": 0.0297,
+      "difference": -0.0013
+    },
+    {
+      "symbol": "NYSE:LOW",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.7556,
+      "betaTotalReturnEtf": 0.7498,
+      "difference": -0.0058
+    },
+    {
+      "symbol": "NYSE:LTH",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.4519,
+      "betaTotalReturnEtf": 1.4448,
+      "difference": -0.0071
+    },
+    {
+      "symbol": "NYSE:LUV",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.1716,
+      "betaTotalReturnEtf": 1.1648,
+      "difference": -0.0068
+    },
+    {
+      "symbol": "NYSE:LVS",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.7292,
+      "betaTotalReturnEtf": 0.7251,
+      "difference": -0.0041
+    },
+    {
+      "symbol": "NYSE:LW",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.4809,
+      "betaTotalReturnEtf": 0.4811,
+      "difference": 0.0002
+    },
+    {
+      "symbol": "NYSE:LYB",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.3709,
+      "betaTotalReturnEtf": 0.3728,
+      "difference": 0.0019
+    },
+    {
+      "symbol": "NYSE:LYV",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.1345,
+      "betaTotalReturnEtf": 1.1302,
+      "difference": -0.0043
+    },
+    {
+      "symbol": "NYSE:M",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.4008,
+      "betaTotalReturnEtf": 1.393,
+      "difference": -0.0078
+    },
+    {
+      "symbol": "NYSE:MA",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.7515,
+      "betaTotalReturnEtf": 0.7467,
+      "difference": -0.0048
+    },
+    {
+      "symbol": "NYSE:MAA",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.6963,
+      "betaTotalReturnEtf": 0.6959,
+      "difference": -0.0004
+    },
+    {
+      "symbol": "NYSE:MAS",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.1725,
+      "betaTotalReturnEtf": 1.1618,
+      "difference": -0.0107
+    },
+    {
+      "symbol": "NYSE:MATX",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.3726,
+      "betaTotalReturnEtf": 1.3702,
+      "difference": -0.0024
+    },
+    {
+      "symbol": "NYSE:MCD",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.3995,
+      "betaTotalReturnEtf": 0.3961,
+      "difference": -0.0034
+    },
+    {
+      "symbol": "NYSE:MCK",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.2571,
+      "betaTotalReturnEtf": 0.2567,
+      "difference": -0.0004
+    },
+    {
+      "symbol": "NYSE:MCO",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.2913,
+      "betaTotalReturnEtf": 1.2889,
+      "difference": -0.0024
+    },
+    {
+      "symbol": "NYSE:MDT",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.5667,
+      "betaTotalReturnEtf": 0.5605,
+      "difference": -0.0062
+    },
+    {
+      "symbol": "NYSE:MET",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.7639,
+      "betaTotalReturnEtf": 0.7607,
+      "difference": -0.0032
+    },
+    {
+      "symbol": "NYSE:MGA",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.421,
+      "betaTotalReturnEtf": 1.4137,
+      "difference": -0.0073
+    },
+    {
+      "symbol": "NYSE:MGM",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.253,
+      "betaTotalReturnEtf": 1.2463,
+      "difference": -0.0067
+    },
+    {
+      "symbol": "NYSE:MGY",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.733,
+      "betaTotalReturnEtf": 0.7342,
+      "difference": 0.0012
+    },
+    {
+      "symbol": "NYSE:MHK",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.1377,
+      "betaTotalReturnEtf": 1.1291,
+      "difference": -0.0086
+    },
+    {
+      "symbol": "NYSE:MKC",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.652,
+      "betaTotalReturnEtf": 0.6488,
+      "difference": -0.0032
+    },
+    {
+      "symbol": "NYSE:MLI",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.1957,
+      "betaTotalReturnEtf": 1.1944,
+      "difference": -0.0013
+    },
+    {
+      "symbol": "NYSE:MLM",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.0153,
+      "betaTotalReturnEtf": 1.0077,
+      "difference": -0.0076
+    },
+    {
+      "symbol": "NYSE:MMM",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.0204,
+      "betaTotalReturnEtf": 1.0142,
+      "difference": -0.0062
+    },
+    {
+      "symbol": "NYSE:MO",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.4687,
+      "betaTotalReturnEtf": 0.4648,
+      "difference": -0.0039
+    },
+    {
+      "symbol": "NYSE:MOD",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.8038,
+      "betaTotalReturnEtf": 1.8049,
+      "difference": 0.0011
+    },
+    {
+      "symbol": "NYSE:MOG.A",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.0158,
+      "betaTotalReturnEtf": 1.0174,
+      "difference": 0.0016
+    },
+    {
+      "symbol": "NYSE:MP",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 2.1071,
+      "betaTotalReturnEtf": 2.104,
+      "difference": -0.0031
+    },
+    {
+      "symbol": "NYSE:MPC",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.5712,
+      "betaTotalReturnEtf": 0.5694,
+      "difference": -0.0018
+    },
+    {
+      "symbol": "NYSE:MRK",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.1398,
+      "betaTotalReturnEtf": 0.1348,
+      "difference": -0.005
+    },
+    {
+      "symbol": "NYSE:MRSH",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.4921,
+      "betaTotalReturnEtf": 0.4933,
+      "difference": 0.0012
+    },
+    {
+      "symbol": "NYSE:MS",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.2307,
+      "betaTotalReturnEtf": 1.2277,
+      "difference": -0.003
+    },
+    {
+      "symbol": "NYSE:MSA",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.8955,
+      "betaTotalReturnEtf": 0.8896,
+      "difference": -0.0059
+    },
+    {
+      "symbol": "NYSE:MSCI",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.1696,
+      "betaTotalReturnEtf": 1.1691,
+      "difference": -0.0005
+    },
+    {
+      "symbol": "NYSE:MSI",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.8244,
+      "betaTotalReturnEtf": 0.8233,
+      "difference": -0.0011
+    },
+    {
+      "symbol": "NYSE:MSM",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.8202,
+      "betaTotalReturnEtf": 0.8165,
+      "difference": -0.0037
+    },
+    {
+      "symbol": "NYSE:MT",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.4887,
+      "betaTotalReturnEtf": 1.4867,
+      "difference": -0.002
+    },
+    {
+      "symbol": "NYSE:MTB",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.6473,
+      "betaTotalReturnEtf": 0.6449,
+      "difference": -0.0024
+    },
+    {
+      "symbol": "NYSE:MTD",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.152,
+      "betaTotalReturnEtf": 1.1518,
+      "difference": -0.0002
+    },
+    {
+      "symbol": "NYSE:MTDR",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.9752,
+      "betaTotalReturnEtf": 0.9726,
+      "difference": -0.0026
+    },
+    {
+      "symbol": "NYSE:MTZ",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.9481,
+      "betaTotalReturnEtf": 1.9425,
+      "difference": -0.0056
+    },
+    {
+      "symbol": "NYSE:MUSA",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.3498,
+      "betaTotalReturnEtf": 0.3478,
+      "difference": -0.002
+    },
+    {
+      "symbol": "NYSE:NC",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.6038,
+      "betaTotalReturnEtf": 0.606,
+      "difference": 0.0022
+    },
+    {
+      "symbol": "NYSE:NEE",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.5876,
+      "betaTotalReturnEtf": 0.5926,
+      "difference": 0.005
+    },
+    {
+      "symbol": "NYSE:NEM",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.5747,
+      "betaTotalReturnEtf": 0.5723,
+      "difference": -0.0024
+    },
+    {
+      "symbol": "NYSE:NEU",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.6269,
+      "betaTotalReturnEtf": 0.6258,
+      "difference": -0.0011
+    },
+    {
+      "symbol": "NYSE:NFG",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.3896,
+      "betaTotalReturnEtf": 0.3904,
+      "difference": 0.0008
+    },
+    {
+      "symbol": "NYSE:NI",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.5292,
+      "betaTotalReturnEtf": 0.5288,
+      "difference": -0.0004
+    },
+    {
+      "symbol": "NYSE:NJR",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.4462,
+      "betaTotalReturnEtf": 0.4485,
+      "difference": 0.0023
+    },
+    {
+      "symbol": "NYSE:NKE",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.0315,
+      "betaTotalReturnEtf": 1.03,
+      "difference": -0.0015
+    },
+    {
+      "symbol": "NYSE:NLY",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": -0.4241,
+      "betaTotalReturnEtf": -0.4225,
+      "difference": 0.0016
+    },
+    {
+      "symbol": "NYSE:NNN",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.7418,
+      "betaTotalReturnEtf": 0.742,
+      "difference": 0.0002
+    },
+    {
+      "symbol": "NYSE:NOC",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": -0.1312,
+      "betaTotalReturnEtf": -0.1285,
+      "difference": 0.0027
+    },
+    {
+      "symbol": "NYSE:NOV",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.9743,
+      "betaTotalReturnEtf": 0.9754,
+      "difference": 0.0011
+    },
+    {
+      "symbol": "NYSE:NOW",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.0791,
+      "betaTotalReturnEtf": 1.075,
+      "difference": -0.0041
+    },
+    {
+      "symbol": "NYSE:NRG",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.1934,
+      "betaTotalReturnEtf": 1.1882,
+      "difference": -0.0052
+    },
+    {
+      "symbol": "NYSE:NSC",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.1794,
+      "betaTotalReturnEtf": 1.1747,
+      "difference": -0.0047
+    },
+    {
+      "symbol": "NYSE:NUE",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.8168,
+      "betaTotalReturnEtf": 1.8093,
+      "difference": -0.0075
+    },
+    {
+      "symbol": "NYSE:NVR",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.9314,
+      "betaTotalReturnEtf": 0.9285,
+      "difference": -0.0029
+    },
+    {
+      "symbol": "NYSE:NYT",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.8472,
+      "betaTotalReturnEtf": 0.8473,
+      "difference": 0.0001
+    },
+    {
+      "symbol": "NYSE:OC",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.2817,
+      "betaTotalReturnEtf": 1.2758,
+      "difference": -0.0059
+    },
+    {
+      "symbol": "NYSE:OGE",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.4612,
+      "betaTotalReturnEtf": 0.4615,
+      "difference": 0.0003
+    },
+    {
+      "symbol": "NYSE:OHI",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.544,
+      "betaTotalReturnEtf": 0.543,
+      "difference": -0.001
+    },
+    {
+      "symbol": "NYSE:OKE",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.7703,
+      "betaTotalReturnEtf": 0.7707,
+      "difference": 0.0004
+    },
+    {
+      "symbol": "NYSE:OMC",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.6916,
+      "betaTotalReturnEtf": 0.689,
+      "difference": -0.0026
+    },
+    {
+      "symbol": "NYSE:OMF",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.2389,
+      "betaTotalReturnEtf": 1.2347,
+      "difference": -0.0042
+    },
+    {
+      "symbol": "NYSE:ONTO",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.689,
+      "betaTotalReturnEtf": 1.6791,
+      "difference": -0.0099
+    },
+    {
+      "symbol": "NYSE:OR",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.7292,
+      "betaTotalReturnEtf": 0.7248,
+      "difference": -0.0044
+    },
+    {
+      "symbol": "NYSE:ORCL",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.8117,
+      "betaTotalReturnEtf": 1.8078,
+      "difference": -0.0039
+    },
+    {
+      "symbol": "NYSE:ORI",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.5128,
+      "betaTotalReturnEtf": 0.5125,
+      "difference": -0.0003
+    },
+    {
+      "symbol": "NYSE:OSK",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.2449,
+      "betaTotalReturnEtf": 1.2367,
+      "difference": -0.0082
+    },
+    {
+      "symbol": "NYSE:OTIS",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.8425,
+      "betaTotalReturnEtf": 0.8388,
+      "difference": -0.0037
+    },
+    {
+      "symbol": "NYSE:OUT",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.5263,
+      "betaTotalReturnEtf": 1.5146,
+      "difference": -0.0117
+    },
+    {
+      "symbol": "NYSE:OVV",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.611,
+      "betaTotalReturnEtf": 0.6112,
+      "difference": 0.0002
+    },
+    {
+      "symbol": "NYSE:OWL",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.2811,
+      "betaTotalReturnEtf": 1.2763,
+      "difference": -0.0048
+    },
+    {
+      "symbol": "NYSE:OXY",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.2006,
+      "betaTotalReturnEtf": 0.2068,
+      "difference": 0.0062
+    },
+    {
+      "symbol": "NYSE:P",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.4981,
+      "betaTotalReturnEtf": 1.4914,
+      "difference": -0.0067
+    },
+    {
+      "symbol": "NYSE:PAAS",
+      "benchmark": "SPY",
+      "observations": 43,
+      "betaIndex": 0.5107,
+      "betaTotalReturnEtf": 0.5172,
+      "difference": 0.0065
+    },
+    {
+      "symbol": "NYSE:PAG",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.8909,
+      "betaTotalReturnEtf": 0.8862,
+      "difference": -0.0047
+    },
+    {
+      "symbol": "NYSE:PAYC",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.7492,
+      "betaTotalReturnEtf": 0.7438,
+      "difference": -0.0054
+    },
+    {
+      "symbol": "NYSE:PB",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.646,
+      "betaTotalReturnEtf": 0.6441,
+      "difference": -0.0019
+    },
+    {
+      "symbol": "NYSE:PBF",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.2081,
+      "betaTotalReturnEtf": 0.211,
+      "difference": 0.0029
+    },
+    {
+      "symbol": "NYSE:PBR",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.4691,
+      "betaTotalReturnEtf": 0.4679,
+      "difference": -0.0012
+    },
+    {
+      "symbol": "NYSE:PCG",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.1473,
+      "betaTotalReturnEtf": 0.1495,
+      "difference": 0.0022
+    },
+    {
+      "symbol": "NYSE:PEG",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.4841,
+      "betaTotalReturnEtf": 0.4823,
+      "difference": -0.0018
+    },
+    {
+      "symbol": "NYSE:PEN",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.6797,
+      "betaTotalReturnEtf": 0.6801,
+      "difference": 0.0004
+    },
+    {
+      "symbol": "NYSE:PFE",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.3124,
+      "betaTotalReturnEtf": 0.316,
+      "difference": 0.0036
+    },
+    {
+      "symbol": "NYSE:PFGC",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.848,
+      "betaTotalReturnEtf": 0.8448,
+      "difference": -0.0032
+    },
+    {
+      "symbol": "NYSE:PG",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.3337,
+      "betaTotalReturnEtf": 0.331,
+      "difference": -0.0027
+    },
+    {
+      "symbol": "NYSE:PH",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.1256,
+      "betaTotalReturnEtf": 1.1159,
+      "difference": -0.0097
+    },
+    {
+      "symbol": "NYSE:PHM",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.1548,
+      "betaTotalReturnEtf": 1.1498,
+      "difference": -0.005
+    },
+    {
+      "symbol": "NYSE:PINS",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.9342,
+      "betaTotalReturnEtf": 0.9405,
+      "difference": 0.0063
+    },
+    {
+      "symbol": "NYSE:PJT",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.8776,
+      "betaTotalReturnEtf": 0.8769,
+      "difference": -0.0007
+    },
+    {
+      "symbol": "NYSE:PKG",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.773,
+      "betaTotalReturnEtf": 0.7691,
+      "difference": -0.0039
+    },
+    {
+      "symbol": "NYSE:PLD",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.2811,
+      "betaTotalReturnEtf": 1.2778,
+      "difference": -0.0033
+    },
+    {
+      "symbol": "NYSE:PM",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.3928,
+      "betaTotalReturnEtf": 0.3885,
+      "difference": -0.0043
+    },
+    {
+      "symbol": "NYSE:PNC",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.9075,
+      "betaTotalReturnEtf": 0.9055,
+      "difference": -0.002
+    },
+    {
+      "symbol": "NYSE:PNR",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.9694,
+      "betaTotalReturnEtf": 0.9622,
+      "difference": -0.0072
+    },
+    {
+      "symbol": "NYSE:PNW",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.4801,
+      "betaTotalReturnEtf": 0.4815,
+      "difference": 0.0014
+    },
+    {
+      "symbol": "NYSE:PPG",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.9602,
+      "betaTotalReturnEtf": 0.9557,
+      "difference": -0.0045
+    },
+    {
+      "symbol": "NYSE:PPL",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.5601,
+      "betaTotalReturnEtf": 0.5587,
+      "difference": -0.0014
+    },
+    {
+      "symbol": "NYSE:PR",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.6422,
+      "betaTotalReturnEtf": 0.6376,
+      "difference": -0.0046
+    },
+    {
+      "symbol": "NYSE:PRI",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.8184,
+      "betaTotalReturnEtf": 0.8139,
+      "difference": -0.0045
+    },
+    {
+      "symbol": "NYSE:PRMB",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.6516,
+      "betaTotalReturnEtf": 0.6515,
+      "difference": -0.0001
+    },
+    {
+      "symbol": "NYSE:PRU",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.8037,
+      "betaTotalReturnEtf": 0.8034,
+      "difference": -0.0003
+    },
+    {
+      "symbol": "NYSE:PSA",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.8511,
+      "betaTotalReturnEtf": 0.8475,
+      "difference": -0.0036
+    },
+    {
+      "symbol": "NYSE:PWR",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.2916,
+      "betaTotalReturnEtf": 1.2878,
+      "difference": -0.0038
+    },
+    {
+      "symbol": "NYSE:R",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.0235,
+      "betaTotalReturnEtf": 1.021,
+      "difference": -0.0025
+    },
+    {
+      "symbol": "NYSE:RBA",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.4464,
+      "betaTotalReturnEtf": 0.442,
+      "difference": -0.0044
+    },
+    {
+      "symbol": "NYSE:RBC",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.3289,
+      "betaTotalReturnEtf": 1.3262,
+      "difference": -0.0027
+    },
+    {
+      "symbol": "NYSE:RCL",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.8362,
+      "betaTotalReturnEtf": 1.8295,
+      "difference": -0.0067
+    },
+    {
+      "symbol": "NYSE:RDY",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": -0.0207,
+      "betaTotalReturnEtf": -0.0314,
+      "difference": -0.0107
+    },
+    {
+      "symbol": "NYSE:REXR",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.1321,
+      "betaTotalReturnEtf": 1.1337,
+      "difference": 0.0016
+    },
+    {
+      "symbol": "NYSE:RF",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.0202,
+      "betaTotalReturnEtf": 1.0174,
+      "difference": -0.0028
+    },
+    {
+      "symbol": "NYSE:RHP",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.2064,
+      "betaTotalReturnEtf": 1.2021,
+      "difference": -0.0043
+    },
+    {
+      "symbol": "NYSE:RJF",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.9227,
+      "betaTotalReturnEtf": 0.9183,
+      "difference": -0.0044
+    },
+    {
+      "symbol": "NYSE:RL",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.286,
+      "betaTotalReturnEtf": 1.2785,
+      "difference": -0.0075
+    },
+    {
+      "symbol": "NYSE:RLI",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.1685,
+      "betaTotalReturnEtf": 0.1742,
+      "difference": 0.0057
+    },
+    {
+      "symbol": "NYSE:RMD",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.7394,
+      "betaTotalReturnEtf": 0.7353,
+      "difference": -0.0041
+    },
+    {
+      "symbol": "NYSE:RNR",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.1273,
+      "betaTotalReturnEtf": 0.127,
+      "difference": -0.0003
+    },
+    {
+      "symbol": "NYSE:ROK",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.5288,
+      "betaTotalReturnEtf": 1.5229,
+      "difference": -0.0059
+    },
+    {
+      "symbol": "NYSE:ROL",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.6841,
+      "betaTotalReturnEtf": 0.6806,
+      "difference": -0.0035
+    },
+    {
+      "symbol": "NYSE:RPM",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.99,
+      "betaTotalReturnEtf": 0.9893,
+      "difference": -0.0007
+    },
+    {
+      "symbol": "NYSE:RRC",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.6456,
+      "betaTotalReturnEtf": 0.6436,
+      "difference": -0.002
+    },
+    {
+      "symbol": "NYSE:RRX",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.0695,
+      "betaTotalReturnEtf": 1.0588,
+      "difference": -0.0107
+    },
+    {
+      "symbol": "NYSE:RS",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.9598,
+      "betaTotalReturnEtf": 0.9574,
+      "difference": -0.0024
+    },
+    {
+      "symbol": "NYSE:RSG",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.3126,
+      "betaTotalReturnEtf": 0.3083,
+      "difference": -0.0043
+    },
+    {
+      "symbol": "NYSE:RTX",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.2856,
+      "betaTotalReturnEtf": 0.2835,
+      "difference": -0.0021
+    },
+    {
+      "symbol": "NYSE:RVTY",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.0792,
+      "betaTotalReturnEtf": 1.0796,
+      "difference": 0.0004
+    },
+    {
+      "symbol": "NYSE:RYAN",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.4908,
+      "betaTotalReturnEtf": 0.4921,
+      "difference": 0.0013
+    },
+    {
+      "symbol": "NYSE:RYN",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.8696,
+      "betaTotalReturnEtf": 0.8712,
+      "difference": 0.0016
+    },
+    {
+      "symbol": "NYSE:SCCO",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.1948,
+      "betaTotalReturnEtf": 1.1934,
+      "difference": -0.0014
+    },
+    {
+      "symbol": "NYSE:SCHW",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.7231,
+      "betaTotalReturnEtf": 0.7239,
+      "difference": 0.0008
+    },
+    {
+      "symbol": "NYSE:SCI",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.7815,
+      "betaTotalReturnEtf": 0.7831,
+      "difference": 0.0016
+    },
+    {
+      "symbol": "NYSE:SE",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.5566,
+      "betaTotalReturnEtf": 1.5513,
+      "difference": -0.0053
+    },
+    {
+      "symbol": "NYSE:SGI",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.2808,
+      "betaTotalReturnEtf": 1.2724,
+      "difference": -0.0084
+    },
+    {
+      "symbol": "NYSE:SHW",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.0125,
+      "betaTotalReturnEtf": 1.007,
+      "difference": -0.0055
+    },
+    {
+      "symbol": "NYSE:SLB",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.814,
+      "betaTotalReturnEtf": 0.8127,
+      "difference": -0.0013
+    },
+    {
+      "symbol": "NYSE:SM",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.8721,
+      "betaTotalReturnEtf": 0.8761,
+      "difference": 0.004
+    },
+    {
+      "symbol": "NYSE:SN",
+      "benchmark": "SPY",
+      "observations": 40,
+      "betaIndex": 1.0575,
+      "betaTotalReturnEtf": 1.0528,
+      "difference": -0.0047
+    },
+    {
+      "symbol": "NYSE:SNA",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.7367,
+      "betaTotalReturnEtf": 0.7332,
+      "difference": -0.0035
+    },
+    {
+      "symbol": "NYSE:SNX",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.4243,
+      "betaTotalReturnEtf": 1.4191,
+      "difference": -0.0052
+    },
+    {
+      "symbol": "NYSE:SO",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.2831,
+      "betaTotalReturnEtf": 0.2836,
+      "difference": 0.0005
+    },
+    {
+      "symbol": "NYSE:SPG",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.2666,
+      "betaTotalReturnEtf": 1.2603,
+      "difference": -0.0063
+    },
+    {
+      "symbol": "NYSE:SPGI",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.0237,
+      "betaTotalReturnEtf": 1.0231,
+      "difference": -0.0006
+    },
+    {
+      "symbol": "NYSE:SPXC",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.2726,
+      "betaTotalReturnEtf": 1.2728,
+      "difference": 0.0002
+    },
+    {
+      "symbol": "NYSE:SQM",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.1759,
+      "betaTotalReturnEtf": 1.179,
+      "difference": 0.0031
+    },
+    {
+      "symbol": "NYSE:SRE",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.6787,
+      "betaTotalReturnEtf": 0.6755,
+      "difference": -0.0032
+    },
+    {
+      "symbol": "NYSE:SSB",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.775,
+      "betaTotalReturnEtf": 0.7715,
+      "difference": -0.0035
+    },
+    {
+      "symbol": "NYSE:SSD",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.3391,
+      "betaTotalReturnEtf": 1.337,
+      "difference": -0.0021
+    },
+    {
+      "symbol": "NYSE:STAG",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.9077,
+      "betaTotalReturnEtf": 0.9077,
+      "difference": 0
+    },
+    {
+      "symbol": "NYSE:STE",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.8,
+      "betaTotalReturnEtf": 0.7977,
+      "difference": -0.0023
+    },
+    {
+      "symbol": "NYSE:STT",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.372,
+      "betaTotalReturnEtf": 1.3671,
+      "difference": -0.0049
+    },
+    {
+      "symbol": "NYSE:SUI",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.7137,
+      "betaTotalReturnEtf": 0.7111,
+      "difference": -0.0026
+    },
+    {
+      "symbol": "NYSE:SW",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.9744,
+      "betaTotalReturnEtf": 0.9715,
+      "difference": -0.0029
+    },
+    {
+      "symbol": "NYSE:SWK",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.1188,
+      "betaTotalReturnEtf": 1.1093,
+      "difference": -0.0095
+    },
+    {
+      "symbol": "NYSE:SWX",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.5443,
+      "betaTotalReturnEtf": 0.5411,
+      "difference": -0.0032
+    },
+    {
+      "symbol": "NYSE:SYF",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.4125,
+      "betaTotalReturnEtf": 1.4062,
+      "difference": -0.0063
+    },
+    {
+      "symbol": "NYSE:SYK",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.7254,
+      "betaTotalReturnEtf": 0.7214,
+      "difference": -0.004
+    },
+    {
+      "symbol": "NYSE:SYY",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.6465,
+      "betaTotalReturnEtf": 0.6422,
+      "difference": -0.0043
+    },
+    {
+      "symbol": "NYSE:T",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.4612,
+      "betaTotalReturnEtf": 0.4643,
+      "difference": 0.0031
+    },
+    {
+      "symbol": "NYSE:TAP",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.4542,
+      "betaTotalReturnEtf": 0.4558,
+      "difference": 0.0016
+    },
+    {
+      "symbol": "NYSE:TDG",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.9293,
+      "betaTotalReturnEtf": 0.9259,
+      "difference": -0.0034
+    },
+    {
+      "symbol": "NYSE:TDY",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.8733,
+      "betaTotalReturnEtf": 0.8699,
+      "difference": -0.0034
+    },
+    {
+      "symbol": "NYSE:TEL",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.1371,
+      "betaTotalReturnEtf": 1.1329,
+      "difference": -0.0042
+    },
+    {
+      "symbol": "NYSE:TEX",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.4271,
+      "betaTotalReturnEtf": 1.4172,
+      "difference": -0.0099
+    },
+    {
+      "symbol": "NYSE:TFC",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.8658,
+      "betaTotalReturnEtf": 0.8614,
+      "difference": -0.0044
+    },
+    {
+      "symbol": "NYSE:TFII",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.651,
+      "betaTotalReturnEtf": 1.6493,
+      "difference": -0.0017
+    },
+    {
+      "symbol": "NYSE:TFX",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.7525,
+      "betaTotalReturnEtf": 0.7516,
+      "difference": -0.0009
+    },
+    {
+      "symbol": "NYSE:TGT",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.8824,
+      "betaTotalReturnEtf": 0.8721,
+      "difference": -0.0103
+    },
+    {
+      "symbol": "NYSE:THC",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.185,
+      "betaTotalReturnEtf": 1.1784,
+      "difference": -0.0066
+    },
+    {
+      "symbol": "NYSE:THG",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.2413,
+      "betaTotalReturnEtf": 0.2384,
+      "difference": -0.0029
+    },
+    {
+      "symbol": "NYSE:TJX",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.5878,
+      "betaTotalReturnEtf": 0.5851,
+      "difference": -0.0027
+    },
+    {
+      "symbol": "NYSE:TKR",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.1823,
+      "betaTotalReturnEtf": 1.1723,
+      "difference": -0.01
+    },
+    {
+      "symbol": "NYSE:TLK",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.3914,
+      "betaTotalReturnEtf": 0.3894,
+      "difference": -0.002
+    },
+    {
+      "symbol": "NYSE:TMO",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.8402,
+      "betaTotalReturnEtf": 0.8409,
+      "difference": 0.0007
+    },
+    {
+      "symbol": "NYSE:TOL",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.2801,
+      "betaTotalReturnEtf": 1.2758,
+      "difference": -0.0043
+    },
+    {
+      "symbol": "NYSE:TOST",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.6609,
+      "betaTotalReturnEtf": 1.6566,
+      "difference": -0.0043
+    },
+    {
+      "symbol": "NYSE:TPL",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.5626,
+      "betaTotalReturnEtf": 0.5557,
+      "difference": -0.0069
+    },
+    {
+      "symbol": "NYSE:TPR",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.408,
+      "betaTotalReturnEtf": 1.4032,
+      "difference": -0.0048
+    },
+    {
+      "symbol": "NYSE:TRGP",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.7729,
+      "betaTotalReturnEtf": 0.7685,
+      "difference": -0.0044
+    },
+    {
+      "symbol": "NYSE:TRNO",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.9863,
+      "betaTotalReturnEtf": 0.9841,
+      "difference": -0.0022
+    },
+    {
+      "symbol": "NYSE:TRU",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.5369,
+      "betaTotalReturnEtf": 1.532,
+      "difference": -0.0049
+    },
+    {
+      "symbol": "NYSE:TRV",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.3918,
+      "betaTotalReturnEtf": 0.3883,
+      "difference": -0.0035
+    },
+    {
+      "symbol": "NYSE:TS",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.8424,
+      "betaTotalReturnEtf": 0.8408,
+      "difference": -0.0016
+    },
+    {
+      "symbol": "NYSE:TSM",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.4705,
+      "betaTotalReturnEtf": 1.461,
+      "difference": -0.0095
+    },
+    {
+      "symbol": "NYSE:TSN",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.3344,
+      "betaTotalReturnEtf": 0.333,
+      "difference": -0.0014
+    },
+    {
+      "symbol": "NYSE:TT",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.1838,
+      "betaTotalReturnEtf": 1.1767,
+      "difference": -0.0071
+    },
+    {
+      "symbol": "NYSE:TTC",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.6882,
+      "betaTotalReturnEtf": 0.6828,
+      "difference": -0.0054
+    },
+    {
+      "symbol": "NYSE:TXT",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.8803,
+      "betaTotalReturnEtf": 0.8766,
+      "difference": -0.0037
+    },
+    {
+      "symbol": "NYSE:TYL",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.7043,
+      "betaTotalReturnEtf": 0.7024,
+      "difference": -0.0019
+    },
+    {
+      "symbol": "NYSE:UBER",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.2916,
+      "betaTotalReturnEtf": 1.2847,
+      "difference": -0.0069
+    },
+    {
+      "symbol": "NYSE:UDR",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.676,
+      "betaTotalReturnEtf": 0.6744,
+      "difference": -0.0016
+    },
+    {
+      "symbol": "NYSE:UGI",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.9791,
+      "betaTotalReturnEtf": 0.979,
+      "difference": -0.0001
+    },
+    {
+      "symbol": "NYSE:UHAL",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.7005,
+      "betaTotalReturnEtf": 0.6948,
+      "difference": -0.0057
+    },
+    {
+      "symbol": "NYSE:UHS",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.0774,
+      "betaTotalReturnEtf": 1.0725,
+      "difference": -0.0049
+    },
+    {
+      "symbol": "NYSE:UI",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.2686,
+      "betaTotalReturnEtf": 1.2576,
+      "difference": -0.011
+    },
+    {
+      "symbol": "NYSE:UMC",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.7804,
+      "betaTotalReturnEtf": 1.7787,
+      "difference": -0.0017
+    },
+    {
+      "symbol": "NYSE:UNH",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.5577,
+      "betaTotalReturnEtf": 0.5589,
+      "difference": 0.0012
+    },
+    {
+      "symbol": "NYSE:UNM",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.2682,
+      "betaTotalReturnEtf": 0.2696,
+      "difference": 0.0014
+    },
+    {
+      "symbol": "NYSE:UNP",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.8416,
+      "betaTotalReturnEtf": 0.8374,
+      "difference": -0.0042
+    },
+    {
+      "symbol": "NYSE:UPS",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.9166,
+      "betaTotalReturnEtf": 0.917,
+      "difference": 0.0004
+    },
+    {
+      "symbol": "NYSE:URI",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.8188,
+      "betaTotalReturnEtf": 1.8027,
+      "difference": -0.0161
+    },
+    {
+      "symbol": "NYSE:USB",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.0179,
+      "betaTotalReturnEtf": 1.0133,
+      "difference": -0.0046
+    },
+    {
+      "symbol": "NYSE:USFD",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.827,
+      "betaTotalReturnEtf": 0.8197,
+      "difference": -0.0073
+    },
+    {
+      "symbol": "NYSE:VEEV",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.9232,
+      "betaTotalReturnEtf": 0.9126,
+      "difference": -0.0106
+    },
+    {
+      "symbol": "NYSE:VFC",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.4507,
+      "betaTotalReturnEtf": 1.4396,
+      "difference": -0.0111
+    },
+    {
+      "symbol": "NYSE:VICI",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.6434,
+      "betaTotalReturnEtf": 0.6421,
+      "difference": -0.0013
+    },
+    {
+      "symbol": "NYSE:VIPS",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.535,
+      "betaTotalReturnEtf": 0.54,
+      "difference": 0.005
+    },
+    {
+      "symbol": "NYSE:VIRT",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.6592,
+      "betaTotalReturnEtf": 0.6566,
+      "difference": -0.0026
+    },
+    {
+      "symbol": "NYSE:VLO",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.6076,
+      "betaTotalReturnEtf": 0.609,
+      "difference": 0.0014
+    },
+    {
+      "symbol": "NYSE:VLTO",
+      "benchmark": "SPY",
+      "observations": 37,
+      "betaIndex": 0.4328,
+      "betaTotalReturnEtf": 0.4314,
+      "difference": -0.0014
+    },
+    {
+      "symbol": "NYSE:VMC",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.973,
+      "betaTotalReturnEtf": 0.963,
+      "difference": -0.01
+    },
+    {
+      "symbol": "NYSE:VMI",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.3852,
+      "betaTotalReturnEtf": 1.3807,
+      "difference": -0.0045
+    },
+    {
+      "symbol": "NYSE:VNO",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.5945,
+      "betaTotalReturnEtf": 1.5839,
+      "difference": -0.0106
+    },
+    {
+      "symbol": "NYSE:VNT",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.0209,
+      "betaTotalReturnEtf": 1.0146,
+      "difference": -0.0063
+    },
+    {
+      "symbol": "NYSE:VOYA",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.8142,
+      "betaTotalReturnEtf": 0.8152,
+      "difference": 0.001
+    },
+    {
+      "symbol": "NYSE:VRT",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 2.1632,
+      "betaTotalReturnEtf": 2.1419,
+      "difference": -0.0213
+    },
+    {
+      "symbol": "NYSE:VST",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.3985,
+      "betaTotalReturnEtf": 1.3944,
+      "difference": -0.0041
+    },
+    {
+      "symbol": "NYSE:VSXY",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 2.0859,
+      "betaTotalReturnEtf": 2.0695,
+      "difference": -0.0164
+    },
+    {
+      "symbol": "NYSE:VZ",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.2382,
+      "betaTotalReturnEtf": 0.2386,
+      "difference": 0.0004
+    },
+    {
+      "symbol": "NYSE:WAB",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.9082,
+      "betaTotalReturnEtf": 0.9017,
+      "difference": -0.0065
+    },
+    {
+      "symbol": "NYSE:WAL",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.4247,
+      "betaTotalReturnEtf": 1.4217,
+      "difference": -0.003
+    },
+    {
+      "symbol": "NYSE:WAT",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.1298,
+      "betaTotalReturnEtf": 1.1297,
+      "difference": -0.0001
+    },
+    {
+      "symbol": "NYSE:WCC",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.5654,
+      "betaTotalReturnEtf": 1.5616,
+      "difference": -0.0038
+    },
+    {
+      "symbol": "NYSE:WCN",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.4192,
+      "betaTotalReturnEtf": 0.4157,
+      "difference": -0.0035
+    },
+    {
+      "symbol": "NYSE:WEC",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.4072,
+      "betaTotalReturnEtf": 0.4046,
+      "difference": -0.0026
+    },
+    {
+      "symbol": "NYSE:WEX",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.9084,
+      "betaTotalReturnEtf": 0.9087,
+      "difference": 0.0003
+    },
+    {
+      "symbol": "NYSE:WFC",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.9169,
+      "betaTotalReturnEtf": 0.9114,
+      "difference": -0.0055
+    },
+    {
+      "symbol": "NYSE:WH",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.6056,
+      "betaTotalReturnEtf": 0.6013,
+      "difference": -0.0043
+    },
+    {
+      "symbol": "NYSE:WIT",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.0466,
+      "betaTotalReturnEtf": 1.046,
+      "difference": -0.0006
+    },
+    {
+      "symbol": "NYSE:WLK",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.6669,
+      "betaTotalReturnEtf": 0.6671,
+      "difference": 0.0002
+    },
+    {
+      "symbol": "NYSE:WM",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.3669,
+      "betaTotalReturnEtf": 0.3621,
+      "difference": -0.0048
+    },
+    {
+      "symbol": "NYSE:WMB",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.6558,
+      "betaTotalReturnEtf": 0.6496,
+      "difference": -0.0062
+    },
+    {
+      "symbol": "NYSE:WMS",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.341,
+      "betaTotalReturnEtf": 1.3349,
+      "difference": -0.0061
+    },
+    {
+      "symbol": "NYSE:WPC",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.7452,
+      "betaTotalReturnEtf": 0.7452,
+      "difference": 0
+    },
+    {
+      "symbol": "NYSE:WPM",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.5217,
+      "betaTotalReturnEtf": 0.5195,
+      "difference": -0.0022
+    },
+    {
+      "symbol": "NYSE:WRB",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.1146,
+      "betaTotalReturnEtf": 0.1129,
+      "difference": -0.0017
+    },
+    {
+      "symbol": "NYSE:WSM",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.5277,
+      "betaTotalReturnEtf": 1.5211,
+      "difference": -0.0066
+    },
+    {
+      "symbol": "NYSE:WSO",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.0123,
+      "betaTotalReturnEtf": 1.0112,
+      "difference": -0.0011
+    },
+    {
+      "symbol": "NYSE:WST",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.1593,
+      "betaTotalReturnEtf": 1.154,
+      "difference": -0.0053
+    },
+    {
+      "symbol": "NYSE:WTRG",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.5822,
+      "betaTotalReturnEtf": 0.5847,
+      "difference": 0.0025
+    },
+    {
+      "symbol": "NYSE:WTS",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.1069,
+      "betaTotalReturnEtf": 1.1017,
+      "difference": -0.0052
+    },
+    {
+      "symbol": "NYSE:WY",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.9281,
+      "betaTotalReturnEtf": 0.9249,
+      "difference": -0.0032
+    },
+    {
+      "symbol": "NYSE:XPO",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.6937,
+      "betaTotalReturnEtf": 1.6827,
+      "difference": -0.011
+    },
+    {
+      "symbol": "NYSE:XYL",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.9677,
+      "betaTotalReturnEtf": 0.9643,
+      "difference": -0.0034
+    },
+    {
+      "symbol": "NYSE:XYZ",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 2.519,
+      "betaTotalReturnEtf": 2.5083,
+      "difference": -0.0107
+    },
+    {
+      "symbol": "NYSE:YPF",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.4169,
+      "betaTotalReturnEtf": 1.433,
+      "difference": 0.0161
+    },
+    {
+      "symbol": "NYSE:YUM",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.5024,
+      "betaTotalReturnEtf": 0.5005,
+      "difference": -0.0019
+    },
+    {
+      "symbol": "NYSE:ZBH",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.4148,
+      "betaTotalReturnEtf": 0.4141,
+      "difference": -0.0007
+    },
+    {
+      "symbol": "NYSE:ZTO",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": -0.1662,
+      "betaTotalReturnEtf": -0.165,
+      "difference": 0.0012
+    },
+    {
+      "symbol": "NYSE:ZTS",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 0.6576,
+      "betaTotalReturnEtf": 0.6574,
+      "difference": -0.0002
+    },
+    {
+      "symbol": "NYSE:ZWS",
+      "benchmark": "SPY",
+      "observations": 60,
+      "betaIndex": 1.0542,
+      "betaTotalReturnEtf": 1.0483,
+      "difference": -0.0059
+    },
+    {
+      "symbol": "SHSE:600000",
+      "benchmark": "510300.SS",
+      "observations": 60,
+      "betaIndex": 0.4042,
+      "betaTotalReturnEtf": 0.4226,
+      "difference": 0.0184
+    },
+    {
+      "symbol": "SHSE:600016",
+      "benchmark": "510300.SS",
+      "observations": 60,
+      "betaIndex": 0.312,
+      "betaTotalReturnEtf": 0.3378,
+      "difference": 0.0258
+    },
+    {
+      "symbol": "SHSE:600028",
+      "benchmark": "510300.SS",
+      "observations": 60,
+      "betaIndex": 0.0373,
+      "betaTotalReturnEtf": 0.0603,
+      "difference": 0.023
+    },
+    {
+      "symbol": "SHSE:600030",
+      "benchmark": "510300.SS",
+      "observations": 60,
+      "betaIndex": 1.3371,
+      "betaTotalReturnEtf": 1.2923,
+      "difference": -0.0448
+    },
+    {
+      "symbol": "SHSE:600036",
+      "benchmark": "510300.SS",
+      "observations": 60,
+      "betaIndex": 0.8605,
+      "betaTotalReturnEtf": 0.8238,
+      "difference": -0.0367
+    },
+    {
+      "symbol": "SHSE:600050",
+      "benchmark": "510300.SS",
+      "observations": 60,
+      "betaIndex": 0.7568,
+      "betaTotalReturnEtf": 0.7258,
+      "difference": -0.031
+    },
+    {
+      "symbol": "SHSE:600276",
+      "benchmark": "510300.SS",
+      "observations": 60,
+      "betaIndex": 0.7413,
+      "betaTotalReturnEtf": 0.7276,
+      "difference": -0.0137
+    },
+    {
+      "symbol": "SHSE:600309",
+      "benchmark": "510300.SS",
+      "observations": 60,
+      "betaIndex": 1.2587,
+      "betaTotalReturnEtf": 1.2205,
+      "difference": -0.0382
+    },
+    {
+      "symbol": "SHSE:600438",
+      "benchmark": "510300.SS",
+      "observations": 60,
+      "betaIndex": 1.0431,
+      "betaTotalReturnEtf": 0.9296,
+      "difference": -0.1135
+    },
+    {
+      "symbol": "SHSE:600519",
+      "benchmark": "510300.SS",
+      "observations": 60,
+      "betaIndex": 0.8503,
+      "betaTotalReturnEtf": 0.8352,
+      "difference": -0.0151
+    },
+    {
+      "symbol": "SHSE:600585",
+      "benchmark": "510300.SS",
+      "observations": 60,
+      "betaIndex": 0.7268,
+      "betaTotalReturnEtf": 0.7123,
+      "difference": -0.0145
+    },
+    {
+      "symbol": "SHSE:600887",
+      "benchmark": "510300.SS",
+      "observations": 60,
+      "betaIndex": 0.8544,
+      "betaTotalReturnEtf": 0.836,
+      "difference": -0.0184
+    },
+    {
+      "symbol": "SHSE:600900",
+      "benchmark": "510300.SS",
+      "observations": 60,
+      "betaIndex": 0.0026,
+      "betaTotalReturnEtf": 0.021,
+      "difference": 0.0184
+    },
+    {
+      "symbol": "SHSE:601012",
+      "benchmark": "510300.SS",
+      "observations": 60,
+      "betaIndex": 1.0766,
+      "betaTotalReturnEtf": 1.0093,
+      "difference": -0.0673
+    },
+    {
+      "symbol": "SHSE:601088",
+      "benchmark": "510300.SS",
+      "observations": 60,
+      "betaIndex": -0.0358,
+      "betaTotalReturnEtf": -0.0189,
+      "difference": 0.0169
+    },
+    {
+      "symbol": "SHSE:601166",
+      "benchmark": "510300.SS",
+      "observations": 60,
+      "betaIndex": 0.5059,
+      "betaTotalReturnEtf": 0.5045,
+      "difference": -0.0014
+    },
+    {
+      "symbol": "SHSE:601186",
+      "benchmark": "510300.SS",
+      "observations": 60,
+      "betaIndex": 0.3652,
+      "betaTotalReturnEtf": 0.3561,
+      "difference": -0.0091
+    },
+    {
+      "symbol": "SHSE:601225",
+      "benchmark": "510300.SS",
+      "observations": 60,
+      "betaIndex": 0.0733,
+      "betaTotalReturnEtf": 0.1085,
+      "difference": 0.0352
+    },
+    {
+      "symbol": "SHSE:601288",
+      "benchmark": "510300.SS",
+      "observations": 60,
+      "betaIndex": 0.1238,
+      "betaTotalReturnEtf": 0.136,
+      "difference": 0.0122
+    },
+    {
+      "symbol": "SHSE:601318",
+      "benchmark": "510300.SS",
+      "observations": 60,
+      "betaIndex": 1.16,
+      "betaTotalReturnEtf": 1.1222,
+      "difference": -0.0378
+    },
+    {
+      "symbol": "SHSE:601328",
+      "benchmark": "510300.SS",
+      "observations": 60,
+      "betaIndex": -0.1247,
+      "betaTotalReturnEtf": -0.0957,
+      "difference": 0.029
+    },
+    {
+      "symbol": "SHSE:601390",
+      "benchmark": "510300.SS",
+      "observations": 60,
+      "betaIndex": 0.3659,
+      "betaTotalReturnEtf": 0.3565,
+      "difference": -0.0094
+    },
+    {
+      "symbol": "SHSE:601398",
+      "benchmark": "510300.SS",
+      "observations": 60,
+      "betaIndex": -0.0531,
+      "betaTotalReturnEtf": -0.0288,
+      "difference": 0.0243
+    },
+    {
+      "symbol": "SHSE:601601",
+      "benchmark": "510300.SS",
+      "observations": 60,
+      "betaIndex": 1.1852,
+      "betaTotalReturnEtf": 1.1586,
+      "difference": -0.0266
+    },
+    {
+      "symbol": "SHSE:601628",
+      "benchmark": "510300.SS",
+      "observations": 60,
+      "betaIndex": 1.1488,
+      "betaTotalReturnEtf": 1.1161,
+      "difference": -0.0327
+    },
+    {
+      "symbol": "SHSE:601668",
+      "benchmark": "510300.SS",
+      "observations": 60,
+      "betaIndex": 0.3165,
+      "betaTotalReturnEtf": 0.325,
+      "difference": 0.0085
+    },
+    {
+      "symbol": "SHSE:601728",
+      "benchmark": "510300.SS",
+      "observations": 60,
+      "betaIndex": 0.2147,
+      "betaTotalReturnEtf": 0.2255,
+      "difference": 0.0108
+    },
+    {
+      "symbol": "SHSE:601800",
+      "benchmark": "510300.SS",
+      "observations": 60,
+      "betaIndex": 0.5246,
+      "betaTotalReturnEtf": 0.4877,
+      "difference": -0.0369
+    },
+    {
+      "symbol": "SHSE:601857",
+      "benchmark": "510300.SS",
+      "observations": 60,
+      "betaIndex": -0.0452,
+      "betaTotalReturnEtf": -0.0294,
+      "difference": 0.0158
+    },
+    {
+      "symbol": "SHSE:601899",
+      "benchmark": "510300.SS",
+      "observations": 60,
+      "betaIndex": 0.9035,
+      "betaTotalReturnEtf": 0.8474,
+      "difference": -0.0561
+    },
+    {
+      "symbol": "SHSE:601939",
+      "benchmark": "510300.SS",
+      "observations": 60,
+      "betaIndex": -0.0656,
+      "betaTotalReturnEtf": -0.0469,
+      "difference": 0.0187
+    },
+    {
+      "symbol": "SHSE:601988",
+      "benchmark": "510300.SS",
+      "observations": 60,
+      "betaIndex": -0.081,
+      "betaTotalReturnEtf": -0.0563,
+      "difference": 0.0247
+    },
+    {
+      "symbol": "SHSE:603259",
+      "benchmark": "510300.SS",
+      "observations": 60,
+      "betaIndex": 1.1974,
+      "betaTotalReturnEtf": 1.174,
+      "difference": -0.0234
+    },
+    {
+      "symbol": "SHSE:688111",
+      "benchmark": "510300.SS",
+      "observations": 60,
+      "betaIndex": 0.8679,
+      "betaTotalReturnEtf": 0.8559,
+      "difference": -0.012
+    },
+    {
+      "symbol": "SHSE:688981",
+      "benchmark": "510300.SS",
+      "observations": 60,
+      "betaIndex": 1.2464,
+      "betaTotalReturnEtf": 1.0701,
+      "difference": -0.1763
+    },
+    {
+      "symbol": "SZSE:000001",
+      "benchmark": "510300.SS",
+      "observations": 60,
+      "betaIndex": 0.961,
+      "betaTotalReturnEtf": 0.9221,
+      "difference": -0.0389
+    },
+    {
+      "symbol": "SZSE:000333",
+      "benchmark": "510300.SS",
+      "observations": 60,
+      "betaIndex": 0.9752,
+      "betaTotalReturnEtf": 0.9345,
+      "difference": -0.0407
+    },
+    {
+      "symbol": "SZSE:000568",
+      "benchmark": "510300.SS",
+      "observations": 60,
+      "betaIndex": 1.2805,
+      "betaTotalReturnEtf": 1.2212,
+      "difference": -0.0593
+    },
+    {
+      "symbol": "SZSE:000651",
+      "benchmark": "510300.SS",
+      "observations": 60,
+      "betaIndex": 0.7787,
+      "betaTotalReturnEtf": 0.7639,
+      "difference": -0.0148
+    },
+    {
+      "symbol": "SZSE:000725",
+      "benchmark": "510300.SS",
+      "observations": 60,
+      "betaIndex": 1.1643,
+      "betaTotalReturnEtf": 1.0593,
+      "difference": -0.105
+    },
+    {
+      "symbol": "SZSE:000858",
+      "benchmark": "510300.SS",
+      "observations": 60,
+      "betaIndex": 1.2516,
+      "betaTotalReturnEtf": 1.2187,
+      "difference": -0.0329
+    },
+    {
+      "symbol": "SZSE:002230",
+      "benchmark": "510300.SS",
+      "observations": 60,
+      "betaIndex": 1.1221,
+      "betaTotalReturnEtf": 1.0524,
+      "difference": -0.0697
+    },
+    {
+      "symbol": "SZSE:002415",
+      "benchmark": "510300.SS",
+      "observations": 60,
+      "betaIndex": 0.9563,
+      "betaTotalReturnEtf": 0.9119,
+      "difference": -0.0444
+    },
+    {
+      "symbol": "SZSE:002475",
+      "benchmark": "510300.SS",
+      "observations": 60,
+      "betaIndex": 1.2414,
+      "betaTotalReturnEtf": 1.1439,
+      "difference": -0.0975
+    },
+    {
+      "symbol": "SZSE:002594",
+      "benchmark": "510300.SS",
+      "observations": 60,
+      "betaIndex": 0.7412,
+      "betaTotalReturnEtf": 0.7316,
+      "difference": -0.0096
+    },
+    {
+      "symbol": "SZSE:300059",
+      "benchmark": "510300.SS",
+      "observations": 60,
+      "betaIndex": 2.1551,
+      "betaTotalReturnEtf": 2.0921,
+      "difference": -0.063
+    },
+    {
+      "symbol": "SZSE:300124",
+      "benchmark": "510300.SS",
+      "observations": 60,
+      "betaIndex": 1.1806,
+      "betaTotalReturnEtf": 1.1612,
+      "difference": -0.0194
+    },
+    {
+      "symbol": "SZSE:300750",
+      "benchmark": "510300.SS",
+      "observations": 60,
+      "betaIndex": 1.5184,
+      "betaTotalReturnEtf": 1.4594,
+      "difference": -0.059
+    },
+    {
+      "symbol": "SZSE:300760",
+      "benchmark": "510300.SS",
+      "observations": 60,
+      "betaIndex": 0.4725,
+      "betaTotalReturnEtf": 0.4738,
+      "difference": 0.0013
+    }
+  ]
+}

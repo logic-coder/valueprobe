@@ -1,5 +1,7 @@
 # 公开口径 v4（public policy v4）
 
+> 2026-12-25 CAPM beta diagnostic：新增 `inputs.costOfEquityDiagnostic`（5年60个月度收益 OLS beta、Blume adjusted beta、与现行 V4 discountRate 的机械对照），仅诊断、不改折现率或 headline。见 [V4_COST_OF_EQUITY_DIAGNOSTIC_2026-12-25.md](V4_COST_OF_EQUITY_DIAGNOSTIC_2026-12-25.md)。
+>
 > 2026-12-25 owner cash bridge：新增 `inputs.ownerCashBridge`（最近三年 OCF − D&A 维护资本开支代理 − SBC，平均），仅诊断、不改 headline。见 [V4_OWNER_CASH_BRIDGE_2026-12-25.md](V4_OWNER_CASH_BRIDGE_2026-12-25.md)。
 >
 > 2026-12-25 内部专业诊断：新增同上下文的价值驱动诊断（零增长价值、增长贡献、现价隐含增速、模型域内的现价隐含回报）；不改 headline value。见 [V4_VALUE_DRIVER_DIAGNOSTICS_2026-12-25.md](V4_VALUE_DRIVER_DIAGNOSTICS_2026-12-25.md)。
@@ -14,9 +16,9 @@
 
 v4 已按所有者批准的例外在 2026-12-07 上线为默认口径，仍属实验发布。`POLICY_VERSION` 为 v4 后应用程序读取 v4 工件；替换结论、未满足条件和回滚办法见 `RELEASE_V4.md`。v3 仍是研究冻结基线：`policyValue()` 与 `POLICY_V1` 保持 v3 语义，研究脚本按 `POLICY_V3_VERSION` 取版本标签。
 
-修改 `POLICY_V4`（含其共享的 `POLICY_V1` 块）或生产算法模块源码（`valuationV4.js`、`dcf.js`、`stockRecord.js`、`riskFree.js`、`comparisonEligibility.js`）会改变发布数字。必须同时更新 `revision` 修订字段（含增量回报、留存、对称现金、趋势修正、超额 ROE 久期、连续折现、按币种终值、零增速终值）、重算并更新对应的 `POLICY_V4_HASH` / `POLICY_V1_HASH`，再运行 `npm run intrinsic`；否则 `npm run verify:data` 会以 `policy hash pinned` 失败。拒绝码与警告码只增不改：新增用新代码，不复用、不重编号。
+修改 `POLICY_V4`（含其共享的 `POLICY_V1` 块）或生产算法模块源码（`valuationV4.js`、`costOfEquityDiagnostic.js`、`ownerCashBridge.js`、`valueDrivers.js`、`dcf.js`、`stockRecord.js`、`riskFree.js`、`comparisonEligibility.js`）会改变发布数字。必须同时更新 `revision` 修订字段（含增量回报、留存、对称现金、趋势修正、超额 ROE 久期、连续折现、按币种终值、零增速终值）、重算并更新对应的 `POLICY_V4_HASH` / `POLICY_V1_HASH`，再运行 `npm run intrinsic`；否则 `npm run verify:data` 会以 `policy hash pinned` 失败。拒绝码与警告码只增不改：新增用新代码，不复用、不重编号。
 
-本地 v4 发布候选修订以 `POLICY_V4.revision` 为准，包含增量回报与留存、对称现金权重、阈值、财年连续性、趋势与超额 ROE 久期、连续折现、按标准化每股币种终值、起始及终值增速的 fundingROE 自筹封顶、金融机构路由证据、估值可比性、零增速终值和终值披露。v4 政策哈希 `5701aa3c2f358f4e4dfbf8f41a98b19d2c4e4a78102e9fa5d0f6ff11981d198e`，内层 v3 基线哈希 `5c2a3859dd7605cbdce1076d1ed58e1f362f61bfed41c859fcfca83458c9a91b`。`calGr2fv` 与 v1 / v2 / v3 工件冻结。
+本地 v4 发布候选修订以 `POLICY_V4.revision` 为准，包含增量回报与留存、对称现金权重、阈值、财年连续性、趋势与超额 ROE 久期、连续折现、按标准化每股币种终值、起始及终值增速的 fundingROE 自筹封顶、金融机构路由证据、估值可比性、零增速终值和终值披露。v4 政策哈希 `864edbc85102c89f7de49af9cec9e0b260d7d75ccc75852c8593b6f2bad1de5f`，内层 v3 基线哈希 `5c2a3859dd7605cbdce1076d1ed58e1f362f61bfed41c859fcfca83458c9a91b`。`calGr2fv` 与 v1 / v2 / v3 工件冻结。
 
 ## 1. 口径参数
 
