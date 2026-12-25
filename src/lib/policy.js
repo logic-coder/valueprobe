@@ -140,7 +140,8 @@ export const POLICY_V4 = deepFreeze({
     unitStandardization: 'stock-and-annual-from-one-normalization',
     rateEvidence: 'one-yield-premium-floor-cap-resolution',
     terminalReturnScenarios: 'maintain-excess-return-or-converge-to-cost',
-    externalFunding: 'negative-distribution-pv-and-self-funded-cap',
+    externalFunding: 'self-funded-owner-path-capped-at-funding-roe',
+    ownerGrowthCap: 'both-stages-at-funding-roe',
     freshness: 'field-level-stale-fields-with-dates',
     reverse: 'bounded-scan-owner-and-residual',
     financialRouteEvidence: FED_BANK_ROUTE_EVIDENCE,
@@ -710,6 +711,10 @@ export function publishedValue (prepared, options = {}) {
   }
   inputs.discountRate = v4.inputs.discountRate
   inputs.terminalGrowthRate = v4.inputs.terminalGrowthRate
+  inputs.terminalGrowthRequested = v4.inputs.terminalGrowthRequested
+  inputs.terminalGrowthCappedByFundingRoe = v4.inputs.terminalGrowthCappedByFundingRoe
+  inputs.growthRequested = v4.inputs.growthRequested
+  inputs.growthCappedByFundingRoe = v4.inputs.growthCappedByFundingRoe
   inputs.model = v4.model === 'residual-income' ? POLICY_V1.model.financialInstitution : POLICY_V1.model.nonFinancial
   inputs.eps = v4.inputs.base
   inputs.growth = v4.growth.start

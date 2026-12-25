@@ -12,10 +12,14 @@ import { buildCurrentV3Artifact, buildSignalArtifactForBatch } from './lib/signa
 
 const root = process.cwd()
 const v3 = process.argv.includes('--v3')
+// A rerun can preserve the release date of the snapshot batch (needed for the
+// frozen v3 comparator); default remains today for normal rebuilds.
+const generatedAtArg = process.argv.find((arg) => arg.startsWith('--generated-at='))?.slice('--generated-at='.length) || undefined
+const dateOption = generatedAtArg ? { generatedAt: generatedAtArg } : {}
 let { artifact, manifest, problems } = v3
   // buildArtifacts passes (stock, annual, options); policyValue takes options as its second argument.
-  ? buildArtifacts({ root, policyVersion: POLICY_V1.version, valueAt: (prepared, options) => policyValue(prepared.stock, { ...options, units: prepared.units }) })
-  : buildArtifacts({ root })
+  ? buildArtifacts({ root, ...dateOption, policyVersion: POLICY_V1.version, valueAt: (prepared, options) => policyValue(prepared.stock, { ...options, units: prepared.units }) })
+  : buildArtifacts({ root, ...dateOption })
 if (problems.length) throw new Error(problems.join('\n'))
 
 const artifactPath = v3 ? DATA_DIR + '/intrinsic/' + POLICY_V1.version + '.json' : ARTIFACT_PATH

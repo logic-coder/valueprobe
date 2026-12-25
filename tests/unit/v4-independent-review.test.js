@@ -185,8 +185,8 @@ describe('independent review repair acceptance', () => {
   it('re-evaluates the old v3 cash veto in v4 and records coverage truthfully', () => {
     // W3 evidence changed one HK scenario (HKSE:00001) to refused; the ledger
     // follows the regenerated artifact rather than the pre-evidence baseline.
-    expect(artifact.coverage.valued).toBe(918)
-    expect(artifact.coverage.refused).toBe(201)
+    expect(artifact.coverage.valued).toBe(937)
+    expect(artifact.coverage.refused).toBe(182)
     const cart = artifact.entries['NASDAQ:CART']
     expect(cart.status).toBe('ok')
     expect(cart.reasons).not.toContain('CASH_UNRECONCILED')
@@ -219,16 +219,21 @@ describe('independent review repair acceptance', () => {
     }
   })
 
-  it('quantifies the external-equity gap and gives a self-funded growth cap alternative', () => {
+  it('keeps the raw unfunded counterfactual but the published owner path never needs external equity', () => {
     const gap = fundingConsistentOwnerEarnings({ base: 2, fundingRoe: 4, growth: 8, terminalGrowthRate: 2, discountRate: 10, years: 10, yearsOfTerminalGrowth: 5 })
     expect(gap.externalFunding).toBe(true)
     expect(gap.externalEquityPv).toBeGreaterThan(0)
     expect(gap.payoutStart).toBeCloseTo(-0.83333333, 8)
-    const funded = Object.values(artifact.entries).find((entry) => entry.inputs.externalFunding === true)
-    expect(funded.inputs.externalEquityFundingPv).toBeGreaterThan(0)
-    expect(funded.inputs.selfFundedScenario).not.toBeNull()
-    expect(funded.inputs.selfFundedScenario.growth).toBeLessThanOrEqual(funded.inputs.fundingRoe)
-    expect(funded.inputs.selfFundedScenario.terminalGrowthRate).toBeLessThanOrEqual(funded.inputs.fundingRoe)
+    const valued = Object.values(artifact.entries).filter((entry) => entry.status === 'ok')
+    for (const entry of valued) {
+      expect(entry.inputs.externalFunding, entry.symbol).toBe(false)
+      expect(entry.inputs.externalEquityFundingPv, entry.symbol).toBe(0)
+      if (entry.inputs.valuationPath !== 'owner-funding-consistent') continue
+      expect(entry.inputs.growth, entry.symbol).toBeLessThanOrEqual(entry.inputs.fundingRoe)
+      expect(entry.inputs.terminalGrowthRate, entry.symbol).toBeLessThanOrEqual(entry.inputs.fundingRoe)
+      if (entry.inputs.growthCappedByFundingRoe) expect(entry.inputs.growthRequested, entry.symbol).toBeGreaterThan(entry.inputs.fundingRoe)
+      if (entry.inputs.terminalGrowthCappedByFundingRoe) expect(entry.inputs.terminalGrowthRequested, entry.symbol).toBeGreaterThan(entry.inputs.fundingRoe)
+    }
   })
 
   it('scans residual-income reverse roots and exposes freshness by input field', () => {

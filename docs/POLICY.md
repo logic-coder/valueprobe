@@ -1,5 +1,7 @@
 # 公开口径 v4（public policy v4）
 
+> 2026-12-25 资金自洽修复：owner-funding-consistent 路径把起始增长和终值增速封顶到 fundingRoe；破除了 gT>ROE 造成的负永续与负终值。详见 [V4_FUNDING_CONSISTENCY_REPAIR_RESULT_2026-12-25.md](V4_FUNDING_CONSISTENCY_REPAIR_RESULT_2026-12-25.md)。
+>
 > 2026-12-24 复核修复：v4 的折现率/终值改用实际标准化每股金额币种 `valuationCurrency`；报告币种只作披露，不等于被折现金额的币种。详见 [V4_INDEPENDENT_REVIEW_REPAIR_RESULT_2026-12-24.md](V4_INDEPENDENT_REVIEW_REPAIR_RESULT_2026-12-24.md)。
 >
 > 2026-12-23 独立评审修复：现行 v4 把单位标准化、下一年的再投资时点、由证据决定的新增资本回报、独立现金核对、最终才给公开边际和逐项折现率证据一起收口。此前 D76 的“序列化水平等效基数”搬到页面试算、按折现率切换 fundingRoe、部分代理路径用同一笔现金当作独立现金等做法已退役。下文如与 [CALCULATION.md](CALCULATION.md) 的 v4 现节或 [V4_INDEPENDENT_REVIEW_REPAIR_2026-12-23.md](V4_INDEPENDENT_REVIEW_REPAIR_2026-12-23.md) 冲突，以现节和代码为准。
@@ -10,14 +12,14 @@ v4 已按所有者批准的例外在 2026-12-07 上线为默认口径，仍属�
 
 修改 `POLICY_V4`（含其共享的 `POLICY_V1` 块）或生产算法模块源码（`valuationV4.js`、`dcf.js`、`stockRecord.js`、`riskFree.js`、`comparisonEligibility.js`）会改变发布数字。必须同时更新 `revision` 修订字段（含增量回报、留存、对称现金、趋势修正、超额 ROE 久期、连续折现、按币种终值、零增速终值）、重算并更新对应的 `POLICY_V4_HASH` / `POLICY_V1_HASH`，再运行 `npm run intrinsic`；否则 `npm run verify:data` 会以 `policy hash pinned` 失败。拒绝码与警告码只增不改：新增用新代码，不复用、不重编号。
 
-本地 v4 发布候选修订以 `POLICY_V4.revision` 为准，包含增量回报与留存、对称现金权重、阈值、财年连续性、趋势与超额 ROE 久期、连续折现、按标准化每股币种终值、金融机构路由证据、估值可比性、零增速终值和终值披露。v4 政策哈希 `201cefad143bc74618bb4d738cb3556eb758215ba431c84290c302d7bfb23f4e`，内层 v3 基线哈希 `5c2a3859dd7605cbdce1076d1ed58e1f362f61bfed41c859fcfca83458c9a91b`。`calGr2fv` 与 v1 / v2 / v3 工件冻结。
+本地 v4 发布候选修订以 `POLICY_V4.revision` 为准，包含增量回报与留存、对称现金权重、阈值、财年连续性、趋势与超额 ROE 久期、连续折现、按标准化每股币种终值、起始及终值增速的 fundingROE 自筹封顶、金融机构路由证据、估值可比性、零增速终值和终值披露。v4 政策哈希 `a3c62d6ec395149891ea8d8960f6d2b0c191df9124724e14f0083a19327f566b`，内层 v3 基线哈希 `5c2a3859dd7605cbdce1076d1ed58e1f362f61bfed41c859fcfca83458c9a91b`。`calGr2fv` 与 v1 / v2 / v3 工件冻结。
 
 ## 1. 口径参数
 
 | 参数 | 现行值（官方 v4） | 代码常量 |
 | --- | --- | --- |
 | 内层盈利基线 | `repeatable-earnings`：官方观察使用原始年度每股收益，不构造调整后每股收益。含重大非经营项目或质量未知的年份只按 0.25 降权，且不得用于确认台阶。默认用最多五年完整财年近因加权。最近两年都必须是干净年份并确认持续盈利台阶时，改用最近三年加权（`PERSISTENT_STEP_BASE`）。跨周期均值只作为研究诊断，不再作为正式基数，新工件也不再发出 `THROUGH_CYCLE_BASE`。美股年份只有明确的正面搜索证据（`quality_facts_searched === true`，或白名单字段存在）才能把 N 记为 0 并判为干净；标记缺失、null 或显式未搜索均为未知。非美股未搜白名单质量口径（C）是按上市地给出的显式例外（NYSE、NASDAQ、AMEX、NYSEARCA、BATS 视为美股；缺上市地不享受例外），缺标记或未搜仍可 N=0 并判干净、可确认台阶。没有干净正年份、但最新年度只是质量未知且同一财年、日期明确的现金为正时，非金融企业取该年每股收益与现金中位数的较低者（`BASE_CASH_CONFIRMED`），不再向上取中点；上一年度或日期缺失的现金不得用来清除质量拒绝。已确认非经营或金融机构仍拒绝。近十二个月盈利只展示，不作为正式基数。维护性资本开支按折旧摊销计（M≈D） | `POLICY_V1.basis` / `revision.earningsBase` |
-| 一般公司公开值 | 非金融按增长一致的派息恒等式：基准日 roe 来自 trend-adjusted 盈利基数 ÷ 有形账面，取水平 ROE 或更低的边际 ROE（`REINVESTMENT_QUALITY`）。逐年 `g_t` 从起点淡出到标准化每股币种终值（货币 3%，USD/HKD 4%），可分配比例逐年重算为 `clamp(1 − g_t / fundingROE, 0, 1)`；不再把初始派息固定到永续。没有报告派息时使用该恒等式；不可用 ROE 或 g_t 高于 ROE 时走披露的 `0.1` 补丁回退。现金中位数只作交叉核对，不混入头条：对称差距 >50% 标 `MODEL_DISAGREEMENT`，现金低于盈利 25% 或港股 invest 宽口径标 `scenario`，不降级为点估。`baseKind` 取 `owner-earnings` / `earnings-proxy`。趋势修正同前，标 `BASE_TREND_ADJUSTED` | `POLICY_V4.revision.ownerModelPath` / `cashEvidence` / `earningsTrend` / `payout` / `cashFiscalCadence` |
+| 一般公司公开值 | 非金融按增长一致的派息恒等式：基准日 roe 来自 trend-adjusted 盈利基数 ÷ 有形账面，取水平 ROE 或更低的边际 ROE（`REINVESTMENT_QUALITY`）。逐年 `g_t` 从起点淡出到标准化每股币种终值（货币 3%，USD/HKD 4%），可分配比例按下一年的增长重算为 `1 − g_t / fundingROE`。公开 owner-funding-consistent 路径先把起始与终值增速封顶到 fundingROE（原值留在 `growthRequested` / `terminalGrowthRequested`，`GROWTH_EXCEEDS_FUNDING_ROE` 仍只作 scenario），所以实际 payout 在 [0,1]；不可用 fundingROE 时改走披露的 proxy 路径。现金中位数只作交叉核对，不混入头条：对称差距 >50% 标 `MODEL_DISAGREEMENT`，现金低于盈利 25% 或港股 invest 宽口径标 `scenario`，不降级为点估。`baseKind` 取 `owner-earnings` / `earnings-proxy`。趋势修正同前，标 `BASE_TREND_ADJUSTED` | `POLICY_V4.revision.ownerModelPath` / `cashEvidence` / `earningsTrend` / `payout` / `cashFiscalCadence` |
 | 一般公司折现模型 | `owner`：两期折现（`presentValue`），参数与内层基线相同 | `POLICY_V1.model.nonFinancial` |
 | 金融机构模型 | `residual`：剩余收益（`residualIncomeValue`）。美联储 2026 年压力测试名单中的已核实上市主体须同时满足证券代码、SEC 申报主体 CIK 和证据生效日期 | `POLICY_V1.model.financialInstitution` / `POLICY_V4.revision.financialRouteEvidence` |
 | 第一阶段年数 | `DCF_DEFAULTS.years` = 10 | `POLICY_V1.horizon.years` |

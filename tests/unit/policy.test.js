@@ -609,10 +609,16 @@ describe('the committed artifact is what the policy produces', () => {
   })
 
   it('reports the A/H cross-listing gap without editing values', () => {
-    expect(artifact.crossListing).toHaveLength(9)
+    expect(artifact.crossListing).toHaveLength(10)
     const byd = artifact.crossListing.find((row) => row.id === 'BYD')
     expect(byd.status).toBe('input-mismatch')
     expect(byd.valueDiffPct).toBeCloseTo(-69.47, 2)
+    const smic = artifact.crossListing.find((row) => row.id === 'SMIC')
+    expect(smic.status).toBe('input-mismatch')
+    expect(smic.valueDiffPct).toBeCloseTo(-42.79, 2)
+    expect(smic.reasons).toEqual(expect.arrayContaining(['EPS_BASIS', 'VALUE_GAP']))
+    expect(smic.aPointEstimateAllowed).toBe(false)
+    expect(smic.hPointEstimateAllowed).toBe(false)
   })
 })
 

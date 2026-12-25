@@ -3,28 +3,28 @@
   "kind": "v4-evidence-gap-ledger",
   "generatedAt": "2026-12-24",
   "sources": {
-    "artifactSha256": "904e91a5ce7e9ecb00e1c5beb91b240f1b14ede72669099f70582f45e3306144",
+    "artifactSha256": "78806ddbbb59170e6eaaceab86cd5462c985c5c6e0ed750ead34fe9b4565e87c",
     "validationSha256": "ead25c26aca36e7b1e786b2b5196de3b01e26dbabd2080079c0bb279a304ead9",
-    "policyHash": "201cefad143bc74618bb4d738cb3556eb758215ba431c84290c302d7bfb23f4e"
+    "policyHash": "a3c62d6ec395149891ea8d8960f6d2b0c191df9124724e14f0083a19327f566b"
   },
   "summary": {
     "universe": 1119,
-    "valued": 918,
+    "valued": 937,
     "pointEstimateAllowed": 190,
-    "nonPoint": 728,
-    "scenario": 674,
-    "nonComparable": 54,
+    "nonPoint": 747,
+    "scenario": 680,
+    "nonComparable": 67,
     "blockerCounts": {
-      "FUNDING_ROE_LEVEL_ONLY": 313,
+      "FUNDING_ROE_LEVEL_ONLY": 328,
+      "MODEL_DISAGREEMENT": 255,
       "PROXY_PATH": 245,
-      "MODEL_DISAGREEMENT": 243,
       "CASH_PROXY_UNINDEPENDENT": 154,
-      "CASH_UNAVAILABLE": 117,
+      "CASH_UNAVAILABLE": 124,
       "CASH_SHORTFALL": 88,
-      "TINY_PRICED_BASE": 54,
-      "CASH_BASIS_BROAD": 33,
-      "GROWTH_EXCEEDS_FUNDING_ROE": 26,
-      "ROUTE_UNVERIFIED": 15
+      "TINY_PRICED_BASE": 67,
+      "GROWTH_EXCEEDS_FUNDING_ROE": 45,
+      "CASH_BASIS_BROAD": 35,
+      "ROUTE_UNVERIFIED": 16
     },
     "singleBlockerCounts": {
       "FUNDING_ROE_LEVEL_ONLY": 128,
@@ -38,7 +38,7 @@
       "TINY_PRICED_BASE": 2
     },
     "singleBlocker": 287,
-    "multiOrUnknownBlocker": 441,
+    "multiOrUnknownBlocker": 460,
     "pointCeilingIfEverySingleBlockerIsResolved": 477
   },
   "releaseSample": {
@@ -56,6 +56,16 @@
   },
   "records": [
     {
+      "symbol": "HKSE:00001",
+      "comparability": "scenario",
+      "blockers": [
+        "MODEL_DISAGREEMENT",
+        "CASH_BASIS_BROAD",
+        "FUNDING_ROE_LEVEL_ONLY",
+        "GROWTH_EXCEEDS_FUNDING_ROE"
+      ]
+    },
+    {
       "symbol": "HKSE:00002",
       "comparability": "scenario",
       "blockers": [
@@ -72,10 +82,9 @@
     },
     {
       "symbol": "HKSE:00016",
-      "comparability": "non-comparable",
+      "comparability": "scenario",
       "blockers": [
         "MODEL_DISAGREEMENT",
-        "TINY_PRICED_BASE",
         "CASH_BASIS_BROAD",
         "FUNDING_ROE_LEVEL_ONLY",
         "GROWTH_EXCEEDS_FUNDING_ROE"
@@ -367,6 +376,17 @@
       ]
     },
     {
+      "symbol": "HKSE:03690",
+      "comparability": "non-comparable",
+      "blockers": [
+        "MODEL_DISAGREEMENT",
+        "TINY_PRICED_BASE",
+        "CASH_BASIS_BROAD",
+        "FUNDING_ROE_LEVEL_ONLY",
+        "GROWTH_EXCEEDS_FUNDING_ROE"
+      ]
+    },
+    {
       "symbol": "HKSE:03988",
       "comparability": "scenario",
       "blockers": [
@@ -467,6 +487,15 @@
       "comparability": "scenario",
       "blockers": [
         "PROXY_PATH"
+      ]
+    },
+    {
+      "symbol": "NASDAQ:AEIS",
+      "comparability": "non-comparable",
+      "blockers": [
+        "MODEL_DISAGREEMENT",
+        "TINY_PRICED_BASE",
+        "GROWTH_EXCEEDS_FUNDING_ROE"
       ]
     },
     {
@@ -1125,6 +1154,16 @@
       ]
     },
     {
+      "symbol": "NASDAQ:HUT",
+      "comparability": "non-comparable",
+      "blockers": [
+        "CASH_UNAVAILABLE",
+        "TINY_PRICED_BASE",
+        "FUNDING_ROE_LEVEL_ONLY",
+        "GROWTH_EXCEEDS_FUNDING_ROE"
+      ]
+    },
+    {
       "symbol": "NASDAQ:IDCC",
       "comparability": "scenario",
       "blockers": [
@@ -1365,6 +1404,15 @@
       ]
     },
     {
+      "symbol": "NASDAQ:NBIX",
+      "comparability": "non-comparable",
+      "blockers": [
+        "MODEL_DISAGREEMENT",
+        "TINY_PRICED_BASE",
+        "GROWTH_EXCEEDS_FUNDING_ROE"
+      ]
+    },
+    {
       "symbol": "NASDAQ:NDAQ",
       "comparability": "scenario",
       "blockers": [
@@ -1453,10 +1501,9 @@
     },
     {
       "symbol": "NASDAQ:ONB",
-      "comparability": "non-comparable",
+      "comparability": "scenario",
       "blockers": [
         "MODEL_DISAGREEMENT",
-        "TINY_PRICED_BASE",
         "GROWTH_EXCEEDS_FUNDING_ROE"
       ]
     },
@@ -1554,10 +1601,30 @@
       ]
     },
     {
+      "symbol": "NASDAQ:PTGX",
+      "comparability": "non-comparable",
+      "blockers": [
+        "MODEL_DISAGREEMENT",
+        "TINY_PRICED_BASE",
+        "FUNDING_ROE_LEVEL_ONLY",
+        "GROWTH_EXCEEDS_FUNDING_ROE"
+      ]
+    },
+    {
       "symbol": "NASDAQ:PYPL",
       "comparability": "scenario",
       "blockers": [
         "FUNDING_ROE_LEVEL_ONLY"
+      ]
+    },
+    {
+      "symbol": "NASDAQ:RDNT",
+      "comparability": "non-comparable",
+      "blockers": [
+        "MODEL_DISAGREEMENT",
+        "TINY_PRICED_BASE",
+        "FUNDING_ROE_LEVEL_ONLY",
+        "GROWTH_EXCEEDS_FUNDING_ROE"
       ]
     },
     {
@@ -1695,6 +1762,16 @@
       ]
     },
     {
+      "symbol": "NASDAQ:SOFI",
+      "comparability": "non-comparable",
+      "blockers": [
+        "CASH_UNAVAILABLE",
+        "TINY_PRICED_BASE",
+        "FUNDING_ROE_LEVEL_ONLY",
+        "GROWTH_EXCEEDS_FUNDING_ROE"
+      ]
+    },
+    {
       "symbol": "NASDAQ:SOLS",
       "comparability": "scenario",
       "blockers": [
@@ -1741,6 +1818,16 @@
       "blockers": [
         "MODEL_DISAGREEMENT",
         "FUNDING_ROE_LEVEL_ONLY"
+      ]
+    },
+    {
+      "symbol": "NASDAQ:SYM",
+      "comparability": "non-comparable",
+      "blockers": [
+        "CASH_UNAVAILABLE",
+        "TINY_PRICED_BASE",
+        "FUNDING_ROE_LEVEL_ONLY",
+        "GROWTH_EXCEEDS_FUNDING_ROE"
       ]
     },
     {
@@ -2079,6 +2166,16 @@
       "blockers": [
         "PROXY_PATH",
         "CASH_PROXY_UNINDEPENDENT"
+      ]
+    },
+    {
+      "symbol": "NYSE:ALB",
+      "comparability": "non-comparable",
+      "blockers": [
+        "CASH_UNAVAILABLE",
+        "TINY_PRICED_BASE",
+        "FUNDING_ROE_LEVEL_ONLY",
+        "GROWTH_EXCEEDS_FUNDING_ROE"
       ]
     },
     {
@@ -2451,6 +2548,17 @@
       "blockers": [
         "PROXY_PATH",
         "CASH_PROXY_UNINDEPENDENT"
+      ]
+    },
+    {
+      "symbol": "NYSE:BTG",
+      "comparability": "non-comparable",
+      "blockers": [
+        "CASH_UNAVAILABLE",
+        "ROUTE_UNVERIFIED",
+        "TINY_PRICED_BASE",
+        "FUNDING_ROE_LEVEL_ONLY",
+        "GROWTH_EXCEEDS_FUNDING_ROE"
       ]
     },
     {
@@ -2933,6 +3041,16 @@
       ]
     },
     {
+      "symbol": "NYSE:DOC",
+      "comparability": "non-comparable",
+      "blockers": [
+        "MODEL_DISAGREEMENT",
+        "TINY_PRICED_BASE",
+        "FUNDING_ROE_LEVEL_ONLY",
+        "GROWTH_EXCEEDS_FUNDING_ROE"
+      ]
+    },
+    {
       "symbol": "NYSE:DOCN",
       "comparability": "scenario",
       "blockers": [
@@ -3024,6 +3142,16 @@
       "comparability": "scenario",
       "blockers": [
         "CASH_UNAVAILABLE"
+      ]
+    },
+    {
+      "symbol": "NYSE:EDU",
+      "comparability": "non-comparable",
+      "blockers": [
+        "MODEL_DISAGREEMENT",
+        "TINY_PRICED_BASE",
+        "FUNDING_ROE_LEVEL_ONLY",
+        "GROWTH_EXCEEDS_FUNDING_ROE"
       ]
     },
     {
@@ -3196,6 +3324,16 @@
       "blockers": [
         "MODEL_DISAGREEMENT",
         "FUNDING_ROE_LEVEL_ONLY"
+      ]
+    },
+    {
+      "symbol": "NYSE:F",
+      "comparability": "non-comparable",
+      "blockers": [
+        "MODEL_DISAGREEMENT",
+        "TINY_PRICED_BASE",
+        "FUNDING_ROE_LEVEL_ONLY",
+        "GROWTH_EXCEEDS_FUNDING_ROE"
       ]
     },
     {
@@ -4101,6 +4239,16 @@
       ]
     },
     {
+      "symbol": "NYSE:MP",
+      "comparability": "non-comparable",
+      "blockers": [
+        "CASH_UNAVAILABLE",
+        "TINY_PRICED_BASE",
+        "FUNDING_ROE_LEVEL_ONLY",
+        "GROWTH_EXCEEDS_FUNDING_ROE"
+      ]
+    },
+    {
       "symbol": "NYSE:MPC",
       "comparability": "scenario",
       "blockers": [
@@ -4143,6 +4291,14 @@
       "blockers": [
         "PROXY_PATH",
         "CASH_PROXY_UNINDEPENDENT"
+      ]
+    },
+    {
+      "symbol": "NYSE:MSM",
+      "comparability": "scenario",
+      "blockers": [
+        "MODEL_DISAGREEMENT",
+        "GROWTH_EXCEEDS_FUNDING_ROE"
       ]
     },
     {
@@ -4519,10 +4675,9 @@
     },
     {
       "symbol": "NYSE:PNW",
-      "comparability": "non-comparable",
+      "comparability": "scenario",
       "blockers": [
         "CASH_UNAVAILABLE",
-        "TINY_PRICED_BASE",
         "GROWTH_EXCEEDS_FUNDING_ROE"
       ]
     },
@@ -4855,6 +5010,15 @@
       "comparability": "scenario",
       "blockers": [
         "FUNDING_ROE_LEVEL_ONLY"
+      ]
+    },
+    {
+      "symbol": "NYSE:SQM",
+      "comparability": "non-comparable",
+      "blockers": [
+        "MODEL_DISAGREEMENT",
+        "TINY_PRICED_BASE",
+        "GROWTH_EXCEEDS_FUNDING_ROE"
       ]
     },
     {
@@ -5204,10 +5368,9 @@
     },
     {
       "symbol": "NYSE:UNM",
-      "comparability": "non-comparable",
+      "comparability": "scenario",
       "blockers": [
         "MODEL_DISAGREEMENT",
-        "TINY_PRICED_BASE",
         "GROWTH_EXCEEDS_FUNDING_ROE"
       ]
     },
@@ -5394,6 +5557,16 @@
       "comparability": "scenario",
       "blockers": [
         "MODEL_DISAGREEMENT"
+      ]
+    },
+    {
+      "symbol": "NYSE:WLK",
+      "comparability": "non-comparable",
+      "blockers": [
+        "MODEL_DISAGREEMENT",
+        "TINY_PRICED_BASE",
+        "FUNDING_ROE_LEVEL_ONLY",
+        "GROWTH_EXCEEDS_FUNDING_ROE"
       ]
     },
     {
@@ -5672,6 +5845,16 @@
       "comparability": "scenario",
       "blockers": [
         "FUNDING_ROE_LEVEL_ONLY"
+      ]
+    },
+    {
+      "symbol": "SZSE:002230",
+      "comparability": "non-comparable",
+      "blockers": [
+        "CASH_UNAVAILABLE",
+        "TINY_PRICED_BASE",
+        "FUNDING_ROE_LEVEL_ONLY",
+        "GROWTH_EXCEEDS_FUNDING_ROE"
       ]
     },
     {

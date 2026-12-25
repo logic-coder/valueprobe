@@ -1,5 +1,7 @@
 # ValueProbe v4 独立复核问题修复结果（2026-12-24，复核后）
 
+> **历史报告**：本文的 918/201 等工件数字属于 2026-12-24 候选，已被 [V4_FUNDING_CONSISTENCY_REPAIR_RESULT_2026-12-25.md](V4_FUNDING_CONSISTENCY_REPAIR_RESULT_2026-12-25.md) 的 fundingRoe 增长封顶修复取代；哈希、计数与验证以新报告为准。
+
 状态：本地修复候选已完成，**未推送、未部署**。复核对象是独立评审否决的本地候选 `08de3d5`。本报告取代 [V4_PRODUCT_INTEGRATION_REPAIR_RESULT_2026-12-24.md](V4_PRODUCT_INTEGRATION_REPAIR_RESULT_2026-12-24.md) 的“完成”结论；该旧文件保留为被否决候选的原始记录。比较基线仍是已推送的 `d499203`。
 
 ## 1. 最终候选与结果

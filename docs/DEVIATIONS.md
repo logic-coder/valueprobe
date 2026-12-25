@@ -847,3 +847,15 @@ CASH_UNAVAILABLE 24条为三年FCF中位≤0（并非要求三年全正；`norma
 - W5 新增浏览器 e2e：HKSE:01113 改价 4.91 后原生状态为 `reverse_funding_required`、显示需要外部股权融资且不是百分比。
 - 最终候选 policyHash `201cefad…`，v4 SHA `904e91a5…`，manifest `0280db13…`，signals `1c01bb14…`，publish batch `a46bd142…`；valued 918/refused 201/point 190/margin 187，counts 与复核候选相同；与复核候选相比 35 条 value 变化（同币种口径修正），status/comparability/point/margin 不变。相对基线 46 条 value 变化、1 条 status 变化。
 - 验证：见 [V4_INDEPENDENT_REVIEW_REPAIR_RESULT_2026-12-24.md](V4_INDEPENDENT_REVIEW_REPAIR_RESULT_2026-12-24.md)。未推送、未部署；旧研究验证仍 blocked，仅绑定旧 hash。
+
+### D101 · 2026-12-25 第一性原理复核：owner 增长的两段都按 fundingRoe 自筹
+
+独立复核后又从恒等式 `g = ROE × retention`、`payout = 1 − g/fundingRoe` 重算：`V4_POLICY` 的 owner 路径原先把 `gT > fundingRoe` 当作可“外部股权融资”的永续，会让 `payoutTerminal<0`、终值为负、`terminalShare<0`。修复前 918 条有值中 13 条 terminalShare<0、3 条 >1、21 条 externalFunding=true；这正是中芯国际 H（0.25，终值 −514%）、新鸿基、长实、华虹等所谓异常估值的来源，而不是汇率标签。
+
+- `src/lib/valuationV4.js`：对 `canFadePayout` 的 owner 路径，估值前把起始增长和终值增速都封顶为 `fundingRoe`；保留 `growthRequested` / `terminalGrowthRequested` 与两个 capped 布尔，原假设继续触发 `V4_GROWTH_EXCEEDS_FUNDING_ROE`（仍只作 scenario）。不用折现率作阈值、不改 rates/门限/终值默认表。
+- `src/lib/dcf.js`：`g=fundingRoe` 时 payout 的浮点 −2e−16 归零，不再误置 externalFunding；`payoutTerminal` 使用已归一化的 terminalPayout。原始 owner 内核仍保留对更高外生增长假设的外部股权反例，供反推的 funding-required 判断；公开 writer 已无 externalFunding=true 的 valued。
+- 结果：valued 918→937、refused 201→182、comparable190→190、scenario674→680、non-comparable54→67、point190→190、正式 margin187→187（可点估/正式 margin 是同一 symbol 集合，margin 数值不变）；terminalShare 越界 16→0、externalFunding 21→0；26 条既有 value 变化、19 条 refused→valued（18 条终值封顶、1 条起始增速封顶），**没有新增 comparable**。中芯国际 H 0.25→2.18、新鸿基5.96→21.37、长实5.64→11.76、华虹1.24→2.77、李宁4.04→6.71。
+- v4-only `V4_LISTING_GROUPS` 加 SMIC A/H 诊断（不改 v3 的 9 组和字节）：valueA3.26、valueH2.18、valueHInA1.8652、gap−42.79%（修复前−93.44%）、reasons [EPS_BASIS, VALUE_GAP]、两侧均 nonpoint。剩余差来自 EPS 口径 13.13%（A 扣非基本 EPS、H diluted），账面差 −0.09%、增长都为0；不强行改数。cross-listing gap gate 只阻塞有点估的行，非点估差异继续公开诊断。
+- `scripts/policy-values.mjs` 增 `--generated-at=`；以 2026-12-24 重放恢复 v3-current 字节 `bea6d5d8…`。最终 policyHash `a3c62d6e…`，v4 SHA `78806ddd…`，manifest `5b4a9021…`，signals `dcb88e3b…`，publish batch `6af3db7c…`；signals paused/rows0/retained39。旧研究验证仍 blocked、未刷新。
+- 正 margin 端：190 条 comparable 中 70 条 residual-income，其中25条 fundingRoe<r 的数值依赖 `residualIncomeValue` 的 ROE 向 r 上涨假设（如民生银行 fundingRoe4.9992%、r10，值10.74 对比 EPS/r≈6.56）。这是标准剩余收益的恢复假设、不是符号错；本轮未按阈值改它，已在新报告单独披露，若要改需另开模型政策并全量重放。
+- 完整报告 [V4_FUNDING_CONSISTENCY_REPAIR_RESULT_2026-12-25.md](V4_FUNDING_CONSISTENCY_REPAIR_RESULT_2026-12-25.md)；上一份报告已标历史。未推送、未部署。

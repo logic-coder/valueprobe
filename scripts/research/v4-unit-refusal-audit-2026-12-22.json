@@ -5,8 +5,8 @@
   "artifact": {
     "path": "public/data/intrinsic/v4.json",
     "generatedAt": "2026-12-24",
-    "policyHash": "201cefad143bc74618bb4d738cb3556eb758215ba431c84290c302d7bfb23f4e",
-    "sha256": "904e91a5ce7e9ecb00e1c5beb91b240f1b14ede72669099f70582f45e3306144"
+    "policyHash": "a3c62d6ec395149891ea8d8960f6d2b0c191df9124724e14f0083a19327f566b",
+    "sha256": "78806ddbbb59170e6eaaceab86cd5462c985c5c6e0ed750ead34fe9b4565e87c"
   },
   "method": "Read-only refresh stage tmp-unit-audit with existing cache and rates=keep. shareRatio is quote-implied shares divided by the chosen filing share basis after refresh; no live snapshot was installed by this stage.",
   "summary": {
@@ -34,9 +34,9 @@
     ],
     "clearedFlagCounterfactual": {
       "total": 43,
-      "wouldBeValued": 18,
+      "wouldBeValued": 21,
       "wouldBePointEstimate": 1,
-      "wouldRemainOtherRefusal": 18,
+      "wouldRemainOtherRefusal": 15,
       "wouldRemainUnitRefused": 7
     },
     "clearedFlagCandidateSymbols": [
@@ -46,11 +46,14 @@
       "NASDAQ:KMB",
       "NASDAQ:SNDK",
       "NASDAQ:SUPN",
+      "NASDAQ:VNOM",
       "NYSE:BBUC",
+      "NYSE:CRCL",
       "NYSE:CVNA",
       "NYSE:EGO",
       "NYSE:EQX",
       "NYSE:HGTY",
+      "NYSE:HZN",
       "NYSE:KNTK",
       "NYSE:LB",
       "NYSE:QSR",
@@ -100,7 +103,7 @@
       "shareBasisError": "share basis needs verification (latest-annual-weighted-average)",
       "clearedFlagOutcome": "valued",
       "clearedFlagReasons": [],
-      "clearedFlagValue": 37.46,
+      "clearedFlagValue": 43.42,
       "comparability": "scenario",
       "pointEstimateAllowed": false
     },
@@ -143,7 +146,7 @@
       "shareBasisError": "share basis needs verification (latest-annual-weighted-average)",
       "clearedFlagOutcome": "valued",
       "clearedFlagReasons": [],
-      "clearedFlagValue": 38.47,
+      "clearedFlagValue": 45.14,
       "comparability": "scenario",
       "pointEstimateAllowed": false
     },
@@ -184,7 +187,7 @@
       "shareBasisError": "share basis needs verification (latest-annual-weighted-average)",
       "clearedFlagOutcome": "valued",
       "clearedFlagReasons": [],
-      "clearedFlagValue": 69.57,
+      "clearedFlagValue": 80.64,
       "comparability": "scenario",
       "pointEstimateAllowed": false
     },
@@ -227,7 +230,7 @@
       "shareBasisError": "share basis needs verification (latest-dei-cover)",
       "clearedFlagOutcome": "valued",
       "clearedFlagReasons": [],
-      "clearedFlagValue": 78.34,
+      "clearedFlagValue": 90.8,
       "comparability": "scenario",
       "pointEstimateAllowed": false
     },
@@ -336,7 +339,7 @@
       "shareBasisError": "share basis needs verification (latest-dei-cover)",
       "clearedFlagOutcome": "valued",
       "clearedFlagReasons": [],
-      "clearedFlagValue": 272.73,
+      "clearedFlagValue": 315.05,
       "comparability": "scenario",
       "pointEstimateAllowed": false
     },
@@ -357,7 +360,7 @@
       "shareBasisError": "share basis needs verification (latest-dei-cover)",
       "clearedFlagOutcome": "valued",
       "clearedFlagReasons": [],
-      "clearedFlagValue": 5.75,
+      "clearedFlagValue": 6.67,
       "comparability": "scenario",
       "pointEstimateAllowed": false
     },
@@ -440,10 +443,11 @@
       "shareRatioSource": "latest-annual-weighted-average",
       "shareRatioBand": "above-1.25",
       "shareBasisError": "share basis needs verification (latest-annual-weighted-average)",
-      "clearedFlagOutcome": "other-refusal",
-      "clearedFlagReasons": [
-        "V4_NO_POSITIVE_VALUE"
-      ]
+      "clearedFlagOutcome": "valued",
+      "clearedFlagReasons": [],
+      "clearedFlagValue": 4.43,
+      "comparability": "scenario",
+      "pointEstimateAllowed": false
     },
     {
       "symbol": "NYSE:AMX",
@@ -504,7 +508,7 @@
       "shareBasisError": "share basis needs verification (latest-dei-cover)",
       "clearedFlagOutcome": "valued",
       "clearedFlagReasons": [],
-      "clearedFlagValue": 25.56,
+      "clearedFlagValue": 29.62,
       "comparability": "scenario",
       "pointEstimateAllowed": false
     },
@@ -543,10 +547,11 @@
       "shareRatioSource": "latest-annual-weighted-average",
       "shareRatioBand": "above-1.25",
       "shareBasisError": "share basis needs verification (latest-annual-weighted-average)",
-      "clearedFlagOutcome": "other-refusal",
-      "clearedFlagReasons": [
-        "V4_NO_POSITIVE_VALUE"
-      ]
+      "clearedFlagOutcome": "valued",
+      "clearedFlagReasons": [],
+      "clearedFlagValue": 0.03,
+      "comparability": "non-comparable",
+      "pointEstimateAllowed": false
     },
     {
       "symbol": "NYSE:CVNA",
@@ -565,7 +570,7 @@
       "shareBasisError": "share basis needs verification (latest-annual-weighted-average)",
       "clearedFlagOutcome": "valued",
       "clearedFlagReasons": [],
-      "clearedFlagValue": 9.06,
+      "clearedFlagValue": 10.26,
       "comparability": "scenario",
       "pointEstimateAllowed": false
     },
@@ -586,7 +591,7 @@
       "shareBasisError": "share basis needs verification (latest-dei-cover)",
       "clearedFlagOutcome": "valued",
       "clearedFlagReasons": [],
-      "clearedFlagValue": 13.78,
+      "clearedFlagValue": 16.58,
       "comparability": "scenario",
       "pointEstimateAllowed": false
     },
@@ -607,7 +612,7 @@
       "shareBasisError": "share basis needs verification (latest-dei-cover)",
       "clearedFlagOutcome": "valued",
       "clearedFlagReasons": [],
-      "clearedFlagValue": 3.53,
+      "clearedFlagValue": 4.11,
       "comparability": "scenario",
       "pointEstimateAllowed": false
     },
@@ -650,7 +655,7 @@
       "shareBasisError": "share basis needs verification (latest-annual-weighted-average)",
       "clearedFlagOutcome": "valued",
       "clearedFlagReasons": [],
-      "clearedFlagValue": 212.11,
+      "clearedFlagValue": 245.77,
       "comparability": "scenario",
       "pointEstimateAllowed": false
     },
@@ -691,10 +696,11 @@
       "shareRatioSource": "latest-dei-cover",
       "shareRatioBand": "above-1.25",
       "shareBasisError": "share basis needs verification (latest-dei-cover)",
-      "clearedFlagOutcome": "other-refusal",
-      "clearedFlagReasons": [
-        "V4_NO_POSITIVE_VALUE"
-      ]
+      "clearedFlagOutcome": "valued",
+      "clearedFlagReasons": [],
+      "clearedFlagValue": 2.94,
+      "comparability": "non-comparable",
+      "pointEstimateAllowed": false
     },
     {
       "symbol": "NYSE:IX",
@@ -733,7 +739,7 @@
       "shareBasisError": "share basis needs verification (latest-annual-weighted-average)",
       "clearedFlagOutcome": "valued",
       "clearedFlagReasons": [],
-      "clearedFlagValue": 23.29,
+      "clearedFlagValue": 27,
       "comparability": "scenario",
       "pointEstimateAllowed": false
     },
@@ -754,7 +760,7 @@
       "shareBasisError": "share basis needs verification (latest-annual-weighted-average)",
       "clearedFlagOutcome": "valued",
       "clearedFlagReasons": [],
-      "clearedFlagValue": 3.05,
+      "clearedFlagValue": 3.41,
       "comparability": "non-comparable",
       "pointEstimateAllowed": false
     },
@@ -795,7 +801,7 @@
       "shareBasisError": "share basis needs verification (latest-annual-weighted-average)",
       "clearedFlagOutcome": "valued",
       "clearedFlagReasons": [],
-      "clearedFlagValue": 45.44,
+      "clearedFlagValue": 52.93,
       "comparability": "scenario",
       "pointEstimateAllowed": false
     },
@@ -816,7 +822,7 @@
       "shareBasisError": "share basis needs verification (latest-annual-weighted-average)",
       "clearedFlagOutcome": "valued",
       "clearedFlagReasons": [],
-      "clearedFlagValue": 4.77,
+      "clearedFlagValue": 4.96,
       "comparability": "scenario",
       "pointEstimateAllowed": false
     },
@@ -857,7 +863,7 @@
       "shareBasisError": "share basis needs verification (latest-annual-weighted-average)",
       "clearedFlagOutcome": "valued",
       "clearedFlagReasons": [],
-      "clearedFlagValue": 56.18,
+      "clearedFlagValue": 66.28,
       "comparability": "comparable",
       "pointEstimateAllowed": true
     },
@@ -900,7 +906,7 @@
       "shareBasisError": "share basis needs verification (latest-annual-weighted-average)",
       "clearedFlagOutcome": "valued",
       "clearedFlagReasons": [],
-      "clearedFlagValue": 13.46,
+      "clearedFlagValue": 15.6,
       "comparability": "non-comparable",
       "pointEstimateAllowed": false
     },
@@ -943,7 +949,7 @@
       "shareBasisError": "share basis needs verification (latest-dei-cover)",
       "clearedFlagOutcome": "valued",
       "clearedFlagReasons": [],
-      "clearedFlagValue": 22.7,
+      "clearedFlagValue": 26.36,
       "comparability": "scenario",
       "pointEstimateAllowed": false
     },

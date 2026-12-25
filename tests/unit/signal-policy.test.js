@@ -36,7 +36,7 @@ describe('production V4.4 comparable signal policy artifact', () => {
     expect(built.policy.version).toBe(SIGNAL_POLICY_VERSION)
     expect(built.policy.parent.version).toBe('v4.3-both-margin-10')
     expect(built.summary).toMatchObject({
-      universe: 1119, valued: 877, v3Positive: 223,
+      universe: 1119, valued: 893, v3Positive: 223,
       signals: 39, pointEstimateAllowedSignals: 39, bothArmsComparableSignals: 39,
       legacyV43Signals: 138, legacyPointEstimateAllowedSignals: 88,
       removedFromLegacyV43: 107, addedVsLegacyV43: 8,
@@ -53,9 +53,9 @@ describe('production V4.4 comparable signal policy artifact', () => {
     expect(primaryTotal).toBe(1119 - 39)
     expect(Object.values(primary).reduce((sum, count) => sum + count, 0)).toBe(primaryTotal)
     expect(primary).toMatchObject({
-      V3_STATUS_NOT_OK: 41,
-      V4_MODEL_STATUS_NOT_OK: 201,
-      V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED: 687,
+      V3_STATUS_NOT_OK: 44,
+      V4_MODEL_STATUS_NOT_OK: 182,
+      V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED: 703,
       V4_QUOTE_UNIT_UNVERIFIED: 3,
       V4_MARGIN_BELOW_THRESHOLD: 146,
     })
@@ -68,7 +68,7 @@ describe('production V4.4 comparable signal policy artifact', () => {
       expect(row.reasons.length).toBeGreaterThan(0)
     }
     expect(built.legacyAccounting.removed.filter((row) => row.primaryReason === 'V4_QUOTE_UNIT_UNVERIFIED')).toHaveLength(1)
-    expect(built.legacyAccounting.removed.filter((row) => row.primaryReason === 'V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED')).toHaveLength(103)
+    expect(built.legacyAccounting.removed.filter((row) => row.primaryReason === 'V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED')).toHaveLength(104)
     expect(built.legacyAccounting.removed.filter((row) => row.reasons.includes('V4_QUOTE_HISTORICAL'))).toHaveLength(2)
   })
 

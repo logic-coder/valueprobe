@@ -118,12 +118,16 @@ describe('v4 shadow valuation', () => {
     const faster = evaluateV4({ financial_institution: false, classification_basis: 'industry' }, annual, {
       v3: { ...v3, inputs: { ...v3.inputs, growth: 18 } },
     })
-    // 18% growth exceeds the 10% return. The next-year identity lets the payout
-    // turn negative: shareholders supply the funding gap, and the path is a scenario.
-    expect(faster.inputs.payoutRatio).toBeCloseTo(-0.6222, 4)
+    // 18% growth exceeds the 10% funding return. The owner path is self-funded,
+    // so the evidence is retained while the discounted growth is capped at ROE.
+    expect(faster.growth.start).toBe(10)
+    expect(faster.inputs.growthRequested).toBe(18)
+    expect(faster.inputs.growthCappedByFundingRoe).toBe(true)
+    expect(faster.inputs.payoutRatio).toBeCloseTo(0.0889, 4)
     expect(faster.comparability).toBe('scenario')
     expect(faster.reasons).toContain('V4_GROWTH_EXCEEDS_FUNDING_ROE')
-    expect(faster.value).toBe(fundingConsistentOwnerValue({ base: 2, fundingRoe: 10, growth: 18, terminalGrowthRate: 2, discountRate: 10, years: 10, yearsOfTerminalGrowth: 5 }).fairValue)
+    expect(faster.inputs.externalFunding).toBe(false)
+    expect(faster.value).toBe(fundingConsistentOwnerValue({ base: 2, fundingRoe: 10, growth: 10, terminalGrowthRate: 2, discountRate: 10, years: 10, yearsOfTerminalGrowth: 5 }).fairValue)
     const midpoint = evaluateV4({ financial_institution: false, classification_basis: 'industry' }, annual, {
       v3: { ...v3, inputs: { ...v3.inputs, eps: 5 } },
     })
@@ -212,10 +216,12 @@ describe('v4 shadow valuation', () => {
     }))
     const cut = evaluateV4(stock, annual, { v3 })
     expect(cut.reasons).toContain('V4_REINVESTMENT_QUALITY')
-    expect(cut.inputs).toMatchObject({ marginalRoe: 4, fundingRoe: 4 })
-    expect(cut.payout).toMatchObject({ ratio: -0.8333, source: 'funding-consistent' })
-    expect(cut.inputs).toMatchObject({ reinvestedBase: -1.6667 })
-    expect(cut.value).toBe(fundingConsistentOwnerValue({ base: 2, fundingRoe: 4, growth: 8, terminalGrowthRate: 2, discountRate: 10, years: 10, yearsOfTerminalGrowth: 5 }).fairValue)
+    expect(cut.inputs).toMatchObject({ marginalRoe: 4, fundingRoe: 4, growthRequested: 8, growthCappedByFundingRoe: true })
+    expect(cut.growth.start).toBe(4)
+    expect(cut.payout).toMatchObject({ ratio: 0.0556, source: 'funding-consistent' })
+    expect(cut.inputs).toMatchObject({ reinvestedBase: 0.1111 })
+    expect(cut.inputs.externalFunding).toBe(false)
+    expect(cut.value).toBe(fundingConsistentOwnerValue({ base: 2, fundingRoe: 4, growth: 4, terminalGrowthRate: 2, discountRate: 10, years: 10, yearsOfTerminalGrowth: 5 }).fairValue)
     // The empirical incremental return is used even when it is above the level ROE;
     // it is not selected by crossing the discount rate.
     const strong = annual.map((row, index) => ({ ...row, eps_without_nri: 1.9 + index * 0.13 }))

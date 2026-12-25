@@ -3,7 +3,7 @@ import { mkdirSync, mkdtempSync, readFileSync, readdirSync, writeFileSync } from
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { LISTING_GROUPS } from '../../src/data/listingGroups'
+import { LISTING_GROUPS, V4_LISTING_GROUPS } from '../../src/data/listingGroups'
 import { POLICY_V1_HASH, POLICY_V4_HASH, POLICY_VERSION } from '../../src/lib/policy'
 import { isKnownReason, isKnownWarning } from '../../src/lib/reasons'
 import { crossListingReview, readRates } from '../../scripts/lib/policy-artifact.mjs'
@@ -190,12 +190,14 @@ describe('snapshot rate domain', () => {
 })
 
 describe('cross-listing report', () => {
-  it('covers the nine curated pairs and flags the BYD input mismatch', () => {
+  it('covers the ten v4 diagnostic pairs and flags the BYD and SMIC input mismatches', () => {
     const rows = artifact.crossListing
-    expect(rows).toHaveLength(9)
-    expect(rows.map((row) => row.id)).toEqual(LISTING_GROUPS.map((group) => group.id))
+    expect(rows).toHaveLength(10)
+    expect(rows.map((row) => row.id)).toEqual(V4_LISTING_GROUPS.map((group) => group.id))
+    expect(rows.find((row) => row.id === 'SMIC')).toMatchObject({ status: 'input-mismatch', aPointEstimateAllowed: false, hPointEstimateAllowed: false })
+    expect(LISTING_GROUPS).toHaveLength(9)
     for (const row of rows) {
-      const group = LISTING_GROUPS.find((item) => item.id === row.id)
+      const group = V4_LISTING_GROUPS.find((item) => item.id === row.id)
       expect(row.a).toBe(group.a)
       expect(row.h).toBe(group.h)
       expect(['aligned', 'input-mismatch', 'not-valued']).toContain(row.status)
@@ -214,6 +216,9 @@ describe('cross-listing report', () => {
     expect(icbc.bridge.eps.diffPct).toBe(icbc.epsFxDiffPct)
     expect(icbc.reasons).toEqual([])
     expect(icbc.valueHInA).toBeCloseTo(icbc.valueH / icbc.fxToA, 4)
+    const smic = artifact.crossListing.find((row) => row.id === 'SMIC')
+    expect(smic.status).toBe('input-mismatch')
+    expect(smic.reasons).toEqual(expect.arrayContaining(['EPS_BASIS', 'VALUE_GAP']))
   })
 
   it('uses each listing’s standardized amount currency for the required return', () => {

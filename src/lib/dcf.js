@@ -167,7 +167,10 @@ export function fundingConsistentOwnerEarnings ({ base, fundingRoe, growth, term
   let externalFunding = false
   let externalEquityPv = 0
   const payoutAtNextGrowth = (next, period, rate) => {
-    const payout = 1 - (next * 100) / rate
+    const rawPayout = 1 - (next * 100) / rate
+    // At the exact self-funding boundary g=ROE, floating-point subtraction can
+    // leave -2e-16. That is zero payout, not external equity.
+    const payout = Math.abs(rawPayout) < 1e-12 ? 0 : rawPayout
     if (minimumPayout === null || payout < minimumPayout) minimumPayout = payout
     if (payout < 0) {
       externalFunding = true
@@ -191,16 +194,17 @@ export function fundingConsistentOwnerEarnings ({ base, fundingRoe, growth, term
   const terminalValue = finiteTerminalValue + continuing
   const value = growthValue + terminalValue
   if (!(value > 0)) return null
-  const firstPayout = n > 0
+  const rawFirstPayout = n > 0
     ? 1 - ((n > 1 ? gs[2] : gT) * 100) / returnAt(1)
     : 1 - (gT * 100) / terminalReturn
+  const firstPayout = Math.abs(rawFirstPayout) < 1e-12 ? 0 : rawFirstPayout
   return {
     fairValue: round2(value), rawFairValue: value,
     growthValue: round2(growthValue), terminalValue: round2(terminalValue),
     finiteTerminalValue: round2(finiteTerminalValue), continuationValue: round2(continuing), continuation: true,
     terminalShare: round4(terminalValue / value),
     payoutStart: firstPayout,
-    payoutTerminal: 1 - (gT * 100) / terminalReturn,
+    payoutTerminal: terminalPayout,
     terminalReturnPct: terminalReturn,
     terminalReturnMode,
     externalEquityPv: round2(externalEquityPv),

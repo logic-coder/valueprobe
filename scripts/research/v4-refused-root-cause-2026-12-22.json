@@ -7,17 +7,17 @@
     "path": "public/data/intrinsic/v4.json",
     "generatedAt": "2026-12-24",
     "policyVersion": "v4",
-    "policyHash": "201cefad143bc74618bb4d738cb3556eb758215ba431c84290c302d7bfb23f4e",
-    "sha256": "904e91a5ce7e9ecb00e1c5beb91b240f1b14ede72669099f70582f45e3306144"
+    "policyHash": "a3c62d6ec395149891ea8d8960f6d2b0c191df9124724e14f0083a19327f566b",
+    "sha256": "78806ddbbb59170e6eaaceab86cd5462c985c5c6e0ed750ead34fe9b4565e87c"
   },
   "inputs": {
     "rates": "public/data/rates.json",
     "universe": 1119
   },
   "coverage": {
-    "valued": 918,
-    "refused": 201,
-    "refusalRate": 0.179625
+    "valued": 937,
+    "refused": 182,
+    "refusalRate": 0.162645
   },
   "recordedReasonCounts": {
     "NO_EPS": 3,
@@ -28,48 +28,48 @@
     "UNSTABLE_BASE_REGIME": 13,
     "BASE_QUALITY_INSUFFICIENT": 11,
     "UNIT_UNRECONCILED": 43,
-    "V4_NO_POSITIVE_VALUE": 22
+    "V4_NO_POSITIVE_VALUE": 3
   },
   "exclusiveRootCauses": [
     {
       "id": "base-quality-insufficient",
       "count": 11,
-      "shareOfRefused": 0.0547
+      "shareOfRefused": 0.0604
     },
     {
       "id": "eps-data-missing",
       "count": 3,
-      "shareOfRefused": 0.0149
+      "shareOfRefused": 0.0165
     },
     {
       "id": "industry-model-pending",
       "count": 5,
-      "shareOfRefused": 0.0249
+      "shareOfRefused": 0.0275
     },
     {
       "id": "non-positive-eps",
       "count": 67,
-      "shareOfRefused": 0.3333
+      "shareOfRefused": 0.3681
     },
     {
       "id": "normalized-base-nonpositive",
       "count": 37,
-      "shareOfRefused": 0.1841
+      "shareOfRefused": 0.2033
     },
     {
       "id": "other",
-      "count": 22,
-      "shareOfRefused": 0.1095
+      "count": 3,
+      "shareOfRefused": 0.0165
     },
     {
       "id": "unit-unreconciled",
       "count": 43,
-      "shareOfRefused": 0.2139
+      "shareOfRefused": 0.2363
     },
     {
       "id": "unstable-base-regime",
       "count": 13,
-      "shareOfRefused": 0.0647
+      "shareOfRefused": 0.0714
     }
   ],
   "reasonCombinations": [
@@ -84,10 +84,6 @@
     {
       "reasons": "UNIT_UNRECONCILED",
       "count": 29
-    },
-    {
-      "reasons": "V4_NO_POSITIVE_VALUE",
-      "count": 22
     },
     {
       "reasons": "NO_GROWTH+UNIT_UNRECONCILED",
@@ -119,6 +115,10 @@
     },
     {
       "reasons": "NO_EPS+NO_GROWTH",
+      "count": 3
+    },
+    {
+      "reasons": "V4_NO_POSITIVE_VALUE",
       "count": 3
     }
   ],
@@ -441,9 +441,9 @@
       "note": "Clear only unit_unreconciled and recompute from the existing snapshot. Does not establish that the underlying share basis is correct.",
       "summary": {
         "total": 43,
-        "wouldBeValued": 18,
+        "wouldBeValued": 21,
         "wouldBePointEstimate": 1,
-        "wouldRemainOtherRefusal": 18,
+        "wouldRemainOtherRefusal": 15,
         "wouldRemainUnitRefused": 7
       },
       "rows": [
@@ -697,13 +697,14 @@
           "originalReasons": [
             "UNIT_UNRECONCILED"
           ],
-          "outcome": "other-refusal",
-          "reasons": [
-            "V4_NO_POSITIVE_VALUE"
-          ],
+          "outcome": "valued",
+          "reasons": [],
           "unitFlag": true,
           "perShareCurrency": "USD",
-          "quoteCurrency": "USD"
+          "quoteCurrency": "USD",
+          "value": 4.43,
+          "comparability": "scenario",
+          "pointEstimateAllowed": false
         },
         {
           "symbol": "NYSE:AMX",
@@ -765,13 +766,14 @@
           "originalReasons": [
             "UNIT_UNRECONCILED"
           ],
-          "outcome": "other-refusal",
-          "reasons": [
-            "V4_NO_POSITIVE_VALUE"
-          ],
+          "outcome": "valued",
+          "reasons": [],
           "unitFlag": true,
           "perShareCurrency": "USD",
-          "quoteCurrency": "USD"
+          "quoteCurrency": "USD",
+          "value": 0.03,
+          "comparability": "non-comparable",
+          "pointEstimateAllowed": false
         },
         {
           "symbol": "NYSE:CVNA",
@@ -864,13 +866,14 @@
           "originalReasons": [
             "UNIT_UNRECONCILED"
           ],
-          "outcome": "other-refusal",
-          "reasons": [
-            "V4_NO_POSITIVE_VALUE"
-          ],
+          "outcome": "valued",
+          "reasons": [],
           "unitFlag": true,
           "perShareCurrency": "USD",
-          "quoteCurrency": "USD"
+          "quoteCurrency": "USD",
+          "value": 2.94,
+          "comparability": "non-comparable",
+          "pointEstimateAllowed": false
         },
         {
           "symbol": "NYSE:IX",
@@ -1062,12 +1065,12 @@
         "testedCashConflictRows": 0,
         "untestedCashConflictRows": 0,
         "affected": {
-          "valuedToValued": 725,
+          "valuedToValued": 738,
           "valuedToRefused": 0,
           "refusedToValued": 0,
-          "unchanged": 163
+          "unchanged": 150
         },
-        "valueShiftOver10Pct": 663,
+        "valueShiftOver10Pct": 660,
         "cashConflictCleared": 0,
         "cashConflictClearedPointEstimate": 0,
         "cashConflictStillRefused": 0,

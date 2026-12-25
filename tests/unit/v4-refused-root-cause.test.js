@@ -10,7 +10,7 @@ describe('v4 refusal root-cause ledger', () => {
   it('has a mutually exclusive partition that sums to the published refused count', () => {
     const classes = Object.fromEntries(report.exclusiveRootCauses.map((row) => [row.id, row.count]))
     expect(Object.values(classes).reduce((total, count) => total + count, 0)).toBe(artifact.coverage.refused)
-    expect(classes).toMatchObject({ 'unit-unreconciled': 43, 'industry-model-pending': 5, other: 22 })
+    expect(classes).toMatchObject({ 'unit-unreconciled': 43, 'industry-model-pending': 5, other: 3 })
     expect(classes).not.toHaveProperty('cash-conflict')
     expect(classes['eps-data-missing'] + classes['normalized-base-nonpositive'] + classes['non-positive-eps'] + classes['unstable-base-regime'] + classes['base-quality-insufficient']).toBe(131)
   })
@@ -32,8 +32,8 @@ describe('v4 refusal root-cause ledger', () => {
   })
 
   it('keeps counterfactual probes labelled and internally consistent', () => {
-    expect(report.probes.unitFlagCleared.summary).toMatchObject({ total: 43, wouldBeValued: 18, wouldBePointEstimate: 1, wouldRemainOtherRefusal: 18, wouldRemainUnitRefused: 7 })
-    expect(report.probes.sbcAdjustedCash.summary).toMatchObject({ testedEntries: 888, testedCashConflictRows: 0, untestedCashConflictRows: 0, valueShiftOver10Pct: 663, cashConflictCleared: 0, cashConflictClearedPointEstimate: 0, cashConflictStillRefused: 0 })
+    expect(report.probes.unitFlagCleared.summary).toMatchObject({ total: 43, wouldBeValued: 21, wouldBePointEstimate: 1, wouldRemainOtherRefusal: 15, wouldRemainUnitRefused: 7 })
+    expect(report.probes.sbcAdjustedCash.summary).toMatchObject({ testedEntries: 888, testedCashConflictRows: 0, untestedCashConflictRows: 0, valueShiftOver10Pct: 660, cashConflictCleared: 0, cashConflictClearedPointEstimate: 0, cashConflictStillRefused: 0 })
   })
 
   it('pins the report to the exact v4 artifact bytes it describes', () => {

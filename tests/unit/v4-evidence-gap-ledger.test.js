@@ -7,9 +7,9 @@ describe('v4 evidence-gap ledger', () => {
   it('accounts for every valued record that is not a point estimate', () => {
     const s = ledger.summary
     expect(s.universe).toBe(1119)
-    expect(s.valued).toBe(918)
+    expect(s.valued).toBe(937)
     expect(s.pointEstimateAllowed).toBe(190)
-    expect(s.nonPoint).toBe(728)
+    expect(s.nonPoint).toBe(747)
     expect(s.scenario + s.nonComparable).toBe(s.nonPoint)
     expect(ledger.records).toHaveLength(s.nonPoint)
     expect(ledger.records.every((record) => record.blockers.length > 0)).toBe(true)
@@ -23,7 +23,7 @@ describe('v4 evidence-gap ledger', () => {
   it('keeps the sample blocker counts next to the ledger and pins its source hashes', () => {
     expect(ledger.releaseSample).toMatchObject({ universe: 194, outputs: 134, blocked: 134 })
     expect(ledger.releaseSample.reasons.V4_RESEARCH_INPUT_MISSING).toBe(43)
-    expect(ledger.sources.policyHash).toBe('201cefad143bc74618bb4d738cb3556eb758215ba431c84290c302d7bfb23f4e')
+    expect(ledger.sources.policyHash).toBe('a3c62d6ec395149891ea8d8960f6d2b0c191df9124724e14f0083a19327f566b')
     expect(ledger.sources.artifactSha256).toMatch(/^[0-9a-f]{64}$/)
     expect(ledger.sources.validationSha256).toMatch(/^[0-9a-f]{64}$/)
   })

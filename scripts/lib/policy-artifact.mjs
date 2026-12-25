@@ -9,7 +9,7 @@ import { POLICY_VERSION, POLICY_V1, POLICY_V1_HASH, POLICY_V4, POLICY_V4_HASH, p
 import { WARNING_ORDER, REASON_ORDER, REASON, isKnownReason, isKnownWarning } from '../../src/lib/reasons.js'
 import { standardizeStock } from '../../src/lib/stockRecord.js'
 import { quoteUnitReconciliation } from '../../src/lib/unreconciledUnits.js'
-import { LISTING_GROUPS } from '../../src/data/listingGroups.js'
+import { LISTING_GROUPS, V4_LISTING_GROUPS } from '../../src/data/listingGroups.js'
 
 export const DATA_DIR = 'public/data'
 export const ARTIFACT_PATH = 'public/data/intrinsic/' + POLICY_VERSION + '.json'
@@ -252,10 +252,20 @@ export function buildArtifacts ({ root = process.cwd(), dataDir = DATA_DIR, gene
   if (missing.length) problems.push('declared symbols without a snapshot: ' + missing.join(', '))
   if (extra.length) problems.push('snapshots outside the declared universe: ' + extra.join(', '))
 
-  const crossListing = crossListingOf(LISTING_GROUPS, sortedEntries, rawBySymbol)
+  const crossListing = crossListingOf(v4 ? V4_LISTING_GROUPS : LISTING_GROUPS, sortedEntries, rawBySymbol)
+  if (v4) {
+    for (const row of crossListing) {
+      row.aPointEstimateAllowed = sortedEntries[row.a]?.inputs?.pointEstimateAllowed === true
+      row.hPointEstimateAllowed = sortedEntries[row.h]?.inputs?.pointEstimateAllowed === true
+    }
+  }
   for (const row of crossListing) {
     const review = crossListingReview(row, generatedAt)
-    if (review.required && !review.allowed) {
+    // Review gates are about publishable point estimates. A gap on rows that
+    // are already scenario/non-comparable is a diagnostic finding, not a reason
+    // to block the whole artifact. It remains visible in crossListing.
+    const pointEstimate = row.aPointEstimateAllowed || row.hPointEstimateAllowed
+    if (review.required && !review.allowed && (!v4 || pointEstimate)) {
       problems.push('cross-listing value gap requires review: ' + row.id + ' (' + row.valueDiffPct + '%; ' + review.reason + ')')
     }
   }

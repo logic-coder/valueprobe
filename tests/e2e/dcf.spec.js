@@ -217,6 +217,10 @@ test('reports a funding-constrained reverse DCF as unsolved instead of a growth 
   // HKSE:01113 is scenario, so a small explicit trial edit exposes the trial-only reverse metric.
   await page.getByTestId('field-discount').fill('10.99')
   await page.getByTestId('field-discount').press('Tab')
+  // v4 caps the default terminal growth at the funding ROE (3.4529%). Raise the
+  // explicit trial back to 4% to reproduce a funding-constrained trial case.
+  await page.getByTestId('field-terminal-growth').fill('4')
+  await page.getByTestId('field-terminal-growth').press('Tab')
   await expect(page.getByTestId('assumption-state')).toHaveText('自定义')
   const reverse = page.getByTestId('reverse-growth')
   await expect(reverse).toHaveAttribute('data-state', 'reverse_funding_required')

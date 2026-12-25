@@ -8,6 +8,7 @@ import { resolve, join, extname } from 'node:path'
 import { POLICY_V1, POLICY_V4_HASH, publishedValue } from '../src/lib/policy.js'
 import { isKnownReason, isKnownWarning } from '../src/lib/reasons.js'
 import { standardizeStock } from '../src/lib/stockRecord.js'
+import { V4_LISTING_GROUPS } from '../src/data/listingGroups.js'
 import { quoteUnitReconciliation } from '../src/lib/unreconciledUnits.js'
 import { ARTIFACT_PATH, MANIFEST_PATH, buildArtifacts, crossListingReview, policyHash, readRates, snapshotFiles } from './lib/policy-artifact.mjs'
 import { PUBLISH_PATH, isPublishReady, latestPeriod, matchesPublishHistory } from './lib/publish-gate.mjs'
@@ -230,11 +231,13 @@ if (missingQuoteDates) {
 
 // Cross-listing report must cover every curated pair and be honest about mismatches.
 const groups = artifact.crossListing.map((row) => row.id)
-groups.length === 9 ? ok('cross-listing report', groups.length + ' pairs') : fail('cross-listing report', groups.length + ' pairs')
+groups.length === V4_LISTING_GROUPS.length ? ok('cross-listing report', groups.length + ' pairs') : fail('cross-listing report', groups.length + ' pairs')
 const mismatched = artifact.crossListing.filter((row) => row.status === 'input-mismatch').map((row) => row.id).sort()
 const unreviewedGaps = artifact.crossListing.filter((row) => {
   const review = crossListingReview(row, artifact.generatedAt)
-  return review.required && !review.allowed
+  const pointEstimate = artifact.entries[row.a]?.inputs?.pointEstimateAllowed === true ||
+    artifact.entries[row.h]?.inputs?.pointEstimateAllowed === true
+  return review.required && !review.allowed && pointEstimate
 })
 unreviewedGaps.length
   ? fail('cross-listing gap review', unreviewedGaps.map((row) => row.id + ' (' + row.valueDiffPct + '%)').join(', '))

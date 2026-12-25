@@ -313,9 +313,9 @@ export function evaluateV4 (prepared, { v3, roe: roeOverride = null, rates = nul
     ? officialGrowth({ growth10: inputs.growth10, growth5: inputs.growth5, hasPositiveBase: base > 0 && positive(inputs.epsLatest) !== null, sustainableGrowth, financial: false })
     : null
   if (growthEvidence && growthEvidence.adopted !== null) g = growthEvidence.adopted
-  const terminal = V4_POLICY.terminalGrowthByValuationCurrency[valuation.code] ?? finite(inputs.terminalGrowthRate)
+  const terminalRequested = V4_POLICY.terminalGrowthByValuationCurrency[valuation.code] ?? finite(inputs.terminalGrowthRate)
   const years = finite(inputs.years)
-  if (!r || g === null || !base || terminal === null || !years) {
+  if (!r || g === null || !base || terminalRequested === null || !years) {
     return {
       status: 'refused', value: null, band: { low: null, mid: null, high: null },
       model: null, comparability: 'refused', pointEstimateAllowed: false,
@@ -338,6 +338,21 @@ export function evaluateV4 (prepared, { v3, roe: roeOverride = null, rates = nul
   const reportedPayout = finite(inputs.payoutRatio)
   const payoutRatio = reportedPayout === null ? null : Math.min(1, Math.max(0, reportedPayout))
   const canFadePayout = !financial && payoutRatio === null && fundingRoe > 0
+  // A "funding-consistent" owner path cannot have negative distributable cash.
+  // The funding identity g = ROE * retention caps both growth stages at the
+  // return the evidence says new capital can earn. When the analyst's growth
+  // estimate is higher, keep it as evidence but do not use it in the self-funded
+  // valuation; it would be an unfunded-growth scenario that needs external equity.
+  const growthRequested = g
+  const growthCappedByFundingRoe = canFadePayout && growthRequested > fundingRoe
+  if (growthCappedByFundingRoe) g = fundingRoe
+  // The funding identity is D = E(1 - g/ROE): growth above ROE implies an
+  // unbounded equity contribution in the terminal state. A perpetuity cannot
+  // be "externally funded" forever, so cap the long-run growth at the return
+  // on new capital for the self-funded owner path. Keep the requested rate so
+  // the evidence can still say what was capped.
+  const terminalGrowthCappedByFundingRoe = canFadePayout && terminalRequested > fundingRoe
+  const terminal = terminalGrowthCappedByFundingRoe ? fundingRoe : terminalRequested
   let payoutSource = financial ? 'not-applicable' : null
   let payoutRate = financial ? 1 : payoutRatio
   let payoutTerminalRate = payoutRate
@@ -433,7 +448,7 @@ export function evaluateV4 (prepared, { v3, roe: roeOverride = null, rates = nul
   if (excessYears) reasons.push('V4_EXCESS_ROE_EXTENDED')
   if (qualityCut) reasons.push('V4_REINVESTMENT_QUALITY')
   if (canFadePayout && marginalRoe === null && providedRoe === null) reasons.push('V4_FUNDING_ROE_LEVEL_ONLY')
-  if (!financial && fundingRoe > 0 && Math.max(g, terminal) > fundingRoe) reasons.push('V4_GROWTH_EXCEEDS_FUNDING_ROE')
+  if (!financial && fundingRoe > 0 && Math.max(growthRequested, terminalRequested) > fundingRoe) reasons.push('V4_GROWTH_EXCEEDS_FUNDING_ROE')
   if (!financial && !canFadePayout) reasons.push('V4_PROXY_PATH')
   if (payoutSource === 'cash-conversion') reasons.push('V4_CASH_PROXY_UNINDEPENDENT')
   const cashShortfall = cashBase !== null && alternative !== null && alternative < mid * 0.75
@@ -458,10 +473,10 @@ export function evaluateV4 (prepared, { v3, roe: roeOverride = null, rates = nul
     { mode: 'maintain-excess-return', terminalReturnPct: round4(fundingRoe), value: round2(primary?.fairValue ?? null), externalFunding: Boolean(primary?.externalFunding), externalEquityFundingPv: primary?.externalEquityPv ?? 0 },
     { mode: 'converge-to-cost', terminalReturnPct: round4(r), value: round2(convergeOwner?.fairValue ?? null), externalFunding: Boolean(convergeOwner?.externalFunding), externalEquityFundingPv: convergeOwner?.externalEquityPv ?? 0 },
   ] : []
-  // Growth above the evidence-based funding return is not silently funded. The
-  // primary path allows negative distributions (new equity) and discloses the PV
-  // of the contribution. The alternative caps growth at the internally fundable
-  // rate; it is a diagnostic scenario, not a second headline.
+  // Both growth stages are capped at funding ROE above, so the published owner
+  // path has non-negative distributions and no external-equity contribution.
+  // selfFundedScenario stays as a null compatibility field; the raw kernel can
+  // still expose externalFunding when called with a higher growth assumption.
   let selfFundedScenario = null
   if (canFadePayout && primary?.externalFunding) {
     const selfGrowth = Math.min(g, fundingRoe)
@@ -522,6 +537,10 @@ export function evaluateV4 (prepared, { v3, roe: roeOverride = null, rates = nul
       valuationCurrencySource: valuation.source,
       discountRate: r,
       terminalGrowthRate: terminal,
+      terminalGrowthRequested: terminalRequested,
+      terminalGrowthCappedByFundingRoe,
+      growthRequested,
+      growthCappedByFundingRoe,
       years,
       yearsOfTerminalGrowth: inputs.yearsOfTerminalGrowth,
     },

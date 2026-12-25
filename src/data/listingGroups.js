@@ -12,3 +12,10 @@ export const LISTING_GROUPS = Object.freeze([
   Object.freeze({ id: 'BOC', name: '中国银行 / BOC', a: 'SHSE:601988', h: 'HKSE:03988' }),
   Object.freeze({ id: 'BOCOM', name: '交通银行 / BoCom', a: 'SHSE:601328', h: 'HKSE:03328' }),
 ])
+
+// V4-only diagnostic addition: v3-current includes crossListing, so its nine-group
+// report must remain byte-identical to the historical control.
+export const V4_LISTING_GROUPS = Object.freeze([
+  ...LISTING_GROUPS,
+  Object.freeze({ id: 'SMIC', name: '中芯国际 / SMIC', a: 'SHSE:688981', h: 'HKSE:00981' }),
+])

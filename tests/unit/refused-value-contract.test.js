@@ -29,17 +29,25 @@ describe('refused published entries have no valuation result', () => {
     }
   })
 
-  it('blocks the former 17 v3-margin leaks at their source', () => {
+  it('never reopens the former 17 v3-margin leaks as point estimates', () => {
     const baseline = JSON.parse(readFileSync('docs/evidence/v4-product-consistency-2026-12-24/baseline.json', 'utf8'))
     expect(baseline.metrics.refused.leakedMargin).toBe(17)
     expect(baseline.metrics.refused.leakedSymbols).toContain('HKSE:03690')
     for (const symbol of baseline.metrics.refused.leakedSymbols) {
       const raw = snapshot(symbol)
       const value = publishedValue(standardizeStock(raw), { rates: artifact.rates, generatedAt: artifact.generatedAt })
-      expect(value.status, symbol).toBe('refused')
-      for (const field of NUMERIC_VALUATION_FIELDS) expect(Number.isFinite(value[field]), symbol + ':' + field).toBe(false)
-      expect(value.reasons.length, symbol).toBeGreaterThan(0)
-      expect(value.inputs, symbol).toBeTruthy()
+      if (value.status === 'refused') {
+        for (const field of NUMERIC_VALUATION_FIELDS) expect(Number.isFinite(value[field]), symbol + ':' + field).toBe(false)
+        expect(value.reasons.length, symbol).toBeGreaterThan(0)
+        expect(value.inputs, symbol).toBeTruthy()
+        continue
+      }
+      // The self-funded growth cap can make a positive (but tiny) terminal
+      // value. These symbols must still never regain an official margin.
+      expect(value.inputs.pointEstimateAllowed, symbol).toBe(false)
+      expect(value.marginOfSafety, symbol).toBeNull()
+      expect(value.warnings, symbol).toContain('GROWTH_EXCEEDS_FUNDING_ROE')
+      expect(value.inputs.growthCappedByFundingRoe || value.inputs.terminalGrowthCappedByFundingRoe, symbol).toBe(true)
     }
   })
 })

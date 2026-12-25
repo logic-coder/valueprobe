@@ -18,9 +18,9 @@ describe('v4 unit-refusal audit', () => {
   })
 
   it('does not turn the 18 hypothetical values into installed coverage', () => {
-    expect(audit.summary.clearedFlagCounterfactual).toMatchObject({ wouldBeValued: 18, wouldBePointEstimate: 1, wouldRemainOtherRefusal: 18, wouldRemainUnitRefused: 7 })
-    expect(audit.summary.clearedFlagCandidateSymbols).toHaveLength(18)
-    expect(artifact.coverage).toMatchObject({ valued: 918, refused: 201 })
+    expect(audit.summary.clearedFlagCounterfactual).toMatchObject({ wouldBeValued: 21, wouldBePointEstimate: 1, wouldRemainOtherRefusal: 15, wouldRemainUnitRefused: 7 })
+    expect(audit.summary.clearedFlagCandidateSymbols).toHaveLength(21)
+    expect(artifact.coverage).toMatchObject({ valued: 937, refused: 182 })
   })
 
   it('pins the audit to the current v4 bytes', () => {
