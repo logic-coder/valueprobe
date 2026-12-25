@@ -86,6 +86,15 @@ describe('v4 comparison coverage-gap ceiling audit', () => {
       minimumSectorSignals: 5,
     })
     expect(screen.outcomeResolutionHeadroom.warning).toContain('7 of 9')
+    expect(screen.outcomeResolutionHeadroom.historicalFinancialOutcomeContext).toMatchObject({
+      role: 'consumed-2015-release-sample-development-context-only-not-new-validation',
+      issuers: 47,
+      resolved: 9,
+      unresolved: 38,
+      resolvedShare: 0.1915,
+      illustrativeProbabilityAtLeast7Of9IfIndependent: 0.000236,
+    })
+    expect(screen.outcomeResolutionHeadroom.historicalFinancialOutcomeContext.caveat).toContain('not a prediction')
     expect(screen).toMatchObject({
       universe: 71,
       candidateStatusOk: 56,

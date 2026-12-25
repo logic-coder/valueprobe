@@ -43,7 +43,11 @@
 
 预读只看输入，不能宣告 outcome 门通过。按照协议，9 个候选信号必须至少 **7 个 resolved**、最多 **2 个 unresolved**（9×0.25=2.25，向下取可容许2）；`minimumPaired` 20 的配对簇上限是 56 个 comparable（仍取决于 outcome）。当前信号按冻结 SIC：Financials 8 + Unclassified 1；阶段 3 要求至少一个 powered sector（有效候选信号≥5），Financials 必须至少 resolved 5 条才可能满足。该 headroom 已写入 coverage audit 的 `residualIncomeSubmodelScreen.outcomeResolutionHeadroom`，是可行性警告，不是 outcome 结果。
 
-## 4.2 独立评审与修订记录
+## 4.2 反向可行性证据：旧金融样本 outcome 大多 unresolved（非本样本新结果）
+
+用于 development 背景的旧 `public/research/v4-release-sample-outcome-score.json`（已消费的 2015 样本，**不是本轮 outcome，也不是对新 71 行的检验**）里，Financials 47 家只有 9 家 outcome resolved（19.15%）、38 家 unresolved，原因均为 `V4_RESEARCH_INPUT_MISSING` 和 `V4_RESEARCH_DATA_LINEAGE_MISSING`。如果把该历史比例仅作说明性独立二项参照，9 个候选信号至少 7 个 resolved 的概率约 0.000236；**这不是预测**，也不改变预注册或 gate。它只是很不利的可行性先验：金融公司的现金/lineage 输入历史上经常缺失，而本协议的 9 个信号只容许 2 个 unresolved。若 2036 年前无法补齐可归属现金流与证据链，`maximumUnresolvedShare`/`minimumResolvedSignals` 很可能先失败；不得把缺失填零或换 outcome 定义来挽救。
+
+## 4.3 独立评审与修订记录
 
 一个全新上下文、只读的 `prereg-reviewer` 给出 **CONCERNS**：数据成员、计数和门算术无 P0/P1 缺陷；唯一 P1 是确认性表述仍可能过头，P2 是从父级复制的 `audit.script` 和 issuer cluster 文案过时。修订均在未读 outcome 前完成：加 `confirmatory=false`、`inferenceClass=exploratory-post-hoc`、`inferenceWarning`、`selectionConditional=true`、明确的 claim 限制与 `amendedAt`；`audit.script` 指向本子模型脚本；cluster 文案改为 71 个不同 CIK 簇；成员构造改为先读冻结父 ledger 并逐行 deepEqual 父级子集（仅加 `v4InputModel` provenance）。**没有改 gate、成员、margin 或任何 outcome。** 原 protocol（`1a24225…`）保留在 git 历史；修订后 protocol `e3f611cd…` 与未变的 ledger `d6a1cc…`。
 

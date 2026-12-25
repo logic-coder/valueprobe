@@ -174,6 +174,17 @@ export function buildCoverageGapAudit () {
   for (const row of residualRows.filter((item) => item.candidateSignal)) residualSignalSectorCounts[row.sector] = (residualSignalSectorCounts[row.sector] ?? 0) + 1
   const residualMinResolved = Math.max(prospectiveProtocol.gates.minimumResolvedSignals, Math.ceil(residualCandidateSignals * (1 - prospectiveProtocol.gates.maximumUnresolvedShare)))
   const residualMaxUnresolvedAllowed = Math.floor(residualCandidateSignals * prospectiveProtocol.gates.maximumUnresolvedShare)
+  // Historical development context only: this is the already-consumed 2015
+  // release score, not a new outcome or a test of the 2026 submodel.
+  const oldReleaseScore = json('public/research/v4-release-sample-outcome-score.json')
+  const oldFinancial = oldReleaseScore.securities.filter((row) => row.industry === 'Financials')
+  const oldFinancialResolved = oldFinancial.filter((row) => row.outcome?.status === 'resolved').length
+  const oldFinancialUnresolved = oldFinancial.length - oldFinancialResolved
+  const oldFinancialUnresolvedReasons = {}
+  for (const row of oldFinancial.filter((item) => item.outcome?.status !== 'resolved')) for (const reason of row.outcome?.reasons ?? []) oldFinancialUnresolvedReasons[reason] = (oldFinancialUnresolvedReasons[reason] ?? 0) + 1
+  const oldFinancialResolutionRate = oldFinancialResolved / oldFinancial.length
+  let illustrativeAtLeast7Of9 = 0
+  for (let k = 7; k <= 9; k += 1) { let choose = 1; for (let i = 1; i <= k; i += 1) choose = choose * (10 - i) / i; illustrativeAtLeast7Of9 += choose * oldFinancialResolutionRate ** k * (1 - oldFinancialResolutionRate) ** (9 - k) }
   const residualSubmodelScreen = {
     status: 'pre-registered-exploratory-awaiting-outcomes',
     confirmatory: false,
@@ -193,6 +204,18 @@ export function buildCoverageGapAudit () {
       candidateSignalSectorCounts: residualSignalSectorCounts,
       minimumSectorSignals: prospectiveProtocol.gates.minimumSectorSignals,
       warning: 'Outcome-dependent feasibility only: 7 of 9 candidate signals must resolve and no more than 2 may be unresolved. Current signals are 8 Financials + 1 Unclassified; stage3 needs a powered subgroup (>=5 resolved signals). This is a tight margin, not a passed outcome gate.',
+      historicalFinancialOutcomeContext: {
+        source: 'public/research/v4-release-sample-outcome-score.json',
+        role: 'consumed-2015-release-sample-development-context-only-not-new-validation',
+        sector: 'Financials',
+        issuers: oldFinancial.length,
+        resolved: oldFinancialResolved,
+        unresolved: oldFinancialUnresolved,
+        resolvedShare: Math.round(oldFinancialResolutionRate * 10000) / 10000,
+        unresolvedReasons: sortObject(oldFinancialUnresolvedReasons),
+        illustrativeProbabilityAtLeast7Of9IfIndependent: Math.round(illustrativeAtLeast7Of9 * 1000000) / 1000000,
+        caveat: 'Different date and consumed sample; not a prediction and not evidence for the 2026 submodel outcomes. Shows adverse prior: financial-industry outcome rows were mostly unresolved because cash/lineage inputs are missing. The registered 9 signals need 7 resolved with at most 2 unresolved.',
+      },
     },
     universe: residualRows.length,
     candidateStatusOk: residualCandidateOk,
