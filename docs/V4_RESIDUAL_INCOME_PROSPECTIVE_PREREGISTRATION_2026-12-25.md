@@ -47,6 +47,8 @@
 
 一个全新上下文、只读的 `prereg-reviewer` 给出 **CONCERNS**：数据成员、计数和门算术无 P0/P1 缺陷；唯一 P1 是确认性表述仍可能过头，P2 是从父级复制的 `audit.script` 和 issuer cluster 文案过时。修订均在未读 outcome 前完成：加 `confirmatory=false`、`inferenceClass=exploratory-post-hoc`、`inferenceWarning`、`selectionConditional=true`、明确的 claim 限制与 `amendedAt`；`audit.script` 指向本子模型脚本；cluster 文案改为 71 个不同 CIK 簇；成员构造改为先读冻结父 ledger 并逐行 deepEqual 父级子集（仅加 `v4InputModel` provenance）。**没有改 gate、成员、margin 或任何 outcome。** 原 protocol（`1a24225…`）保留在 git 历史；修订后 protocol `e3f611cd…` 与未变的 ledger `d6a1cc…`。
 
+**复审 PASS。** 同一 `prereg-reviewer` 对提交 `6bd3b3e` 只读复审：worktree clean；ledger 字节与修订前相同（`d6a1ccbb…`）；protocol 为 `e3f611cd…` 且 priorProtocolSha256 正确；与 `255e1fd` 相比 gates、preReadGate、candidate、baseline、outcome、scope、ledger引用与protocol块完全同；无残留旧文案；确认 `confirmatory=false`、`inferenceClass` 与 claim 限制明确；成员读取与断言的新测试通过；`--check` exit0。**无剩余 P0/P1 concerns。**
+
 ## 5. 复跑
 
 ```powershell
