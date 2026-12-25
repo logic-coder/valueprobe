@@ -38,4 +38,22 @@ describe('v4 comparison coverage-gap ceiling audit', () => {
       reached: 738,
     }])
   })
+
+  it('screens the v3-anchored coverage fallback without treating it as a validated candidate', () => {
+    const screen = buildCoverageGapAudit().candidateLevelOptionScreen
+    expect(screen.status).toBe('screen-only-not-implemented-not-registered')
+    expect(screen.status).not.toContain('validated')
+    expect(screen).toMatchObject({
+      comparisonCount: 772,
+      comparisonCoverageDifference: 0,
+      preReadComparisonCoveragePasses: true,
+      candidateSignals: 150,
+      baselineSignals: 156,
+      rowsUsingV4: 164,
+      rowsUsingV3Fallback: 608,
+      addedSignalsVsBaseline: ['NYSE:SYF'],
+    })
+    expect(screen.removedSignalsVsBaseline).toHaveLength(7)
+    expect(screen.caveat).toContain('no outcome')
+  })
 })

@@ -903,6 +903,8 @@ CASH_UNAVAILABLE 24条为三年FCF中位≤0（并非要求三年全正；`norma
 
 新增 `scripts/research/v4-current-candidate-prospective.mjs`、ledger/protocol `scripts/research/v4-current-candidate-prospective-{ledger,protocol}-2026-12-25.json`、SEC SIC 证据 `scripts/research/v4-evidence/v4-current-candidate-prospective-sector-map-2026-12-25.json`、`tests/unit/v4-current-candidate-prospective.test.js`（3 tests）及 [报告](V4_CURRENT_CANDIDATE_PROSPECTIVE_PREREGISTRATION_2026-12-25.md)。命令：`npm run research:v4:prospective` / `npm run research:v4:prospective:check`；check 重建并逐字节核验，不联网、不读结果。
 
+同轮追加（D108）：v3-anchored coverage fallback 仅作算术 screen——comparisonCount 772=基准、候选信号150 vs 基准156、用 v4 164行/用 v3 608行，新增SYF并丢7个v3正信号；它只是未实现、未注册的候选身份改变，不是 symmetricBlend 覆盖修复或验证证据，不得写成已验证。
+
 ### D108 · 2026-12-25 比较覆盖缺口的 blocker 上限审计
 
 只读审计当前 `policyHash=dece54a8…`：v3 基准 comparisonCount 772，允许损失39，候选需733，当前164（缺口569）。671条 valued 非 comparisonCount；668条有v4比较阻断 warning，258条单 blocker、410条多 blocker、3条无v4 blocker但 v3 unit_unverified 致 margin null。全部单 blocker 清零最多414；即使590条非TINY、无v3 secondary的 blocker 全清，也只有754，只允许剩21条。因此逐项补单个数据缺口不足以过门，需候选级设计。进一步枚举9个非TINY blocker 类别，唯一最小清除集合为6类（CASH_PROXY_UNINDEPENDENT+CASH_SHORTFALL+CASH_UNAVAILABLE+FUNDING_ROE_LEVEL_ONLY+MODEL_DISAGREEMENT+PROXY_PATH），全清后算术上可达738。新增 `scripts/research/v4-coverage-gap-audit.mjs`、`docs/evidence/v4-coverage-gap-2026-12-25/summary.json` 及2 tests；不改模型、工件、门槛或旧验证。详见 [V4_COVERAGE_GAP_2026-12-25.md](V4_COVERAGE_GAP_2026-12-25.md)。

@@ -5,6 +5,7 @@
   "sources": {
     "ledger": "scripts/research/v4-current-candidate-prospective-ledger-2026-12-25.json",
     "ledgerSha256": "f42e3528cae5f2c70e0ab438561d5e6625f7ed55c16c7d42bc0b935b0d3ab1d0",
+    "v3Sha256": "bea6d5d8f9215714184afae082922527767a989895fcb36610d0a6b1375169f7",
     "v4Sha256": "b60cffabd277da66b97531d1b18713e73f6e6904d7fe66ae046e17ded4cb858a",
     "policyHash": "dece54a8c987e6477f6daa81b378b4dbf9b0eabe94a5bbbbe29d79f05256aa3d"
   },
@@ -108,6 +109,31 @@
       }
     ],
     "note": "Complete-class arithmetic lower bound, not a waiver proposal or feasibility claim. Several classes overlap on most rows; no outcome was read."
+  },
+  "candidateLevelOptionScreen": {
+    "id": "analytical-v3-anchored-coverage-fallback",
+    "status": "screen-only-not-implemented-not-registered",
+    "rule": "Use current v4.value only when current v4 comparisonCount permits it (status ok, pointEstimateAllowed, finite margin); otherwise use frozen v3.value. Candidate comparisons exist exactly where v3 comparison is valid.",
+    "comparisonCount": 772,
+    "comparisonCoverageDifference": 0,
+    "preReadComparisonCoveragePasses": true,
+    "candidateSignals": 150,
+    "baselineSignals": 156,
+    "rowsUsingV4": 164,
+    "rowsUsingV3Fallback": 608,
+    "addedSignalsVsBaseline": [
+      "NYSE:SYF"
+    ],
+    "removedSignalsVsBaseline": [
+      "NASDAQ:CRUS",
+      "NASDAQ:QCOM",
+      "NASDAQ:UBSI",
+      "NYSE:EQNR",
+      "NYSE:NEU",
+      "NYSE:PINS",
+      "NYSE:RS"
+    ],
+    "caveat": "Arithmetic pre-read screen only. It has no outcome, no registered protocol, no vote on suitability and no evidence of return superiority. Its coverage is achieved by using v3 for most rows, so it is a candidate-identity change, not an improvement of symmetricBlend coverage."
   },
   "conclusion": {
     "singleBlockerPathSufficient": false,

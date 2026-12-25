@@ -52,6 +52,12 @@ blocker 个数分布（针对上述 668 条）：**单 blocker 258、2 个 320�
 
 这是算术下界，不是豁免提议，也不等于六类都能被证据修复；它说明下一步要瞄准的是这六类共享的**候选资格机制**，而不是继续挑单个字段补洞。其余 7+ 个 blocker 类别以任意较小集合都无法到达 733。
 
+## 3.2 候选级退路算术：v3 锚定回退（仅 screen）
+
+如果允许换候选定义，另一种通过比较覆盖的办法是：当前 v4 的输出已满足比较资格（`pointEstimateAllowed` 且 finite margin）则使用 v4.value；否则用冻结 v3.value 作为候选。算术 screen：`comparisonCount`=772（与基准差0）、候选信号 150（基准 v3 信号156）、`rowsUsingV4`=164、`rowsUsingV3Fallback`=608；新增信号 NYSE:SYF，失去 7 个 v3 正信号（CRUS、QCOM、UBSI、EQNR、NEU、PINS、RS）。
+
+这不是已实现候选、不是注册，也不证明更优；它只是把 608/772 的数换回 v3，实质上改变了候选身份而不是修好 symmetricBlend 的覆盖。之前 Option3 的 anchoredCoverage 历史样本也并非稳定胜出（identity-corrected synthesis 9 个样本只有 2 个 lower95>0），不可当作可验证的胜利。若要走这条候选级路线，必须另立新 policyHash / 新预注册并在未见结果上接受一次检验，不能沿用这份已经预读失败的协议。
+
 ## 4. 已看到的下一层线索（尚未实现、尚未改 policy）
 
 - `FUNDING_ROE_LEVEL_ONLY` 的 297 条中，当前 `incrementalReturnOnEquity` 为 null 的原因包含：EPS 未增 50、增量 ROE 超出 2–100% 50、缺失年度字段 94、账面不增 69、年度不连续 23、投入不足 4、样本 <4 1（另有 6 条在重算口径下可用）。单一固定 6 年窗口造成的缺失与数据缺失同时存在，不能把「换窗口」当作已证实修复。

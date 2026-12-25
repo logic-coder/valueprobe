@@ -63,11 +63,45 @@ export function buildCoverageGapAudit () {
   }
   const minClearClassCount = Math.min(...clearSets.map((set) => set.classes.length))
   const minimalClearSets = clearSets.filter((set) => set.classes.length === minClearClassCount).sort((left, right) => right.gain - left.gain || left.classes.join().localeCompare(right.classes.join()))
+
+  // Analytical screen only: a v3-anchored coverage candidate would use the
+  // current v4 value where comparisonCount already permits it, and the frozen
+  // v3 value otherwise. This is not implemented and not a registered candidate.
+  const v3Text = read('public/data/intrinsic/v3-current.json')
+  const v3 = JSON.parse(v3Text)
+  const baselineSignalBySymbol = new Map(ledger.rows.map((row) => [row.symbol, row.baselineSignal]))
+  const anchored = candidates.map((row) => {
+    const v3Entry = v3.entries[row.symbol]
+    const v4Entry = artifact.entries[row.symbol]
+    const baselineComparable = v3Entry?.status === 'ok' && Number.isFinite(v3Entry.marginOfSafety)
+    const usesV4 = baselineComparable && row.comparisonCountEligible
+    const anchorValue = usesV4 ? v4Entry.value : v3Entry?.value
+    const price = v3Entry?.price
+    const margin = baselineComparable && Number.isFinite(anchorValue) && anchorValue > 0 && Number.isFinite(price) ? (anchorValue - price) / anchorValue : null
+    return { symbol: row.symbol, baselineComparable, usesV4, signal: margin !== null && margin > 0 }
+  })
+  const anchoredSignals = anchored.filter((row) => row.signal)
+  const anchoredComparisonCount = anchored.filter((row) => row.baselineComparable).length
+  const anchoredScreen = {
+    id: 'analytical-v3-anchored-coverage-fallback',
+    status: 'screen-only-not-implemented-not-registered',
+    rule: 'Use current v4.value only when current v4 comparisonCount permits it (status ok, pointEstimateAllowed, finite margin); otherwise use frozen v3.value. Candidate comparisons exist exactly where v3 comparison is valid.',
+    comparisonCount: anchoredComparisonCount,
+    comparisonCoverageDifference: anchoredComparisonCount - baseComparable,
+    preReadComparisonCoveragePasses: anchoredComparisonCount >= needed,
+    candidateSignals: anchoredSignals.length,
+    baselineSignals: ledger.summary.baselineSignals,
+    rowsUsingV4: anchored.filter((row) => row.usesV4).length,
+    rowsUsingV3Fallback: anchored.filter((row) => row.baselineComparable && !row.usesV4).length,
+    addedSignalsVsBaseline: anchoredSignals.filter((row) => baselineSignalBySymbol.get(row.symbol) !== true).map((row) => row.symbol),
+    removedSignalsVsBaseline: anchored.filter((row) => baselineSignalBySymbol.get(row.symbol) === true && !row.signal).map((row) => row.symbol),
+    caveat: 'Arithmetic pre-read screen only. It has no outcome, no registered protocol, no vote on suitability and no evidence of return superiority. Its coverage is achieved by using v3 for most rows, so it is a candidate-identity change, not an improvement of symmetricBlend coverage.',
+  }
   return {
     schemaVersion: 1,
     role: 'v4-comparison-coverage-gap-audit',
     generatedAt: '2026-12-25',
-    sources: { ledger: COVERAGE_LEDGER, ledgerSha256: sha(COVERAGE_LEDGER), v4Sha256: createHash('sha256').update(artifactText).digest('hex'), policyHash: artifact.policyHash },
+    sources: { ledger: COVERAGE_LEDGER, ledgerSha256: sha(COVERAGE_LEDGER), v3Sha256: createHash('sha256').update(v3Text).digest('hex'), v4Sha256: createHash('sha256').update(artifactText).digest('hex'), policyHash: artifact.policyHash },
     requirement: { baselineComparable: baseComparable, allowedLoss, requiredCandidateComparable: needed, currentCandidateComparable: current, shortfall: needed - current },
     nonComparableReasons: { valuedButNotComparisonCount: nonComparable.length, blockerCombinationDistribution: sortObject(blockerCombinations), blockerCounts: sortObject(blockerCounts), singleBlockerCounts: sortObject(singleBlockerCounts) },
     ceilings: {
@@ -80,6 +114,7 @@ export function buildCoverageGapAudit () {
       note: 'Arithmetic ceilings only. They assume the listed flags stop blocking with all other inputs and eligibility rules unchanged; no policy change is made by this audit.',
     },
     minimalBlockerClassClearSets: { universeExcludes: ['TINY_PRICED_BASE'], minClassCount: minClearClassCount, sets: minimalClearSets, note: 'Complete-class arithmetic lower bound, not a waiver proposal or feasibility claim. Several classes overlap on most rows; no outcome was read.' },
+    candidateLevelOptionScreen: anchoredScreen,
     conclusion: {
       singleBlockerPathSufficient: current + singleCleared >= needed,
       allNonTinyPathOnlyJustSufficient: current + allNonTinyCleared >= needed,
