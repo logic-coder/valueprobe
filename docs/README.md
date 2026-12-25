@@ -17,6 +17,7 @@
 | --- | --- | --- |
 | [V4_PROFESSIONAL_CONTENT_PROGRAM_CLOSEOUT_2026-12-25.md](V4_PROFESSIONAL_CONTENT_PROGRAM_CLOSEOUT_2026-12-25.md) | 2026-12-25 专业内容升级关闭审计：五层诊断、契约边界、最终工件/验证与未解决项 | 读整体交付与剩余风险的人 |
 | [V4_CURRENT_CANDIDATE_PROSPECTIVE_PREREGISTRATION_2026-12-25.md](V4_CURRENT_CANDIDATE_PROSPECTIVE_PREREGISTRATION_2026-12-25.md) | 当前候选的新前瞻预注册：1010 条未读结果样本，比较覆盖预读 −608（门限 −39），停止而非通过 | 复核发布边界的人 |
+| [V4_COVERAGE_GAP_2026-12-25.md](V4_COVERAGE_GAP_2026-12-25.md) | 比较覆盖缺口上限审计：单 blocker 全清最多 414；非 TINY 全清 754，须转出 96.4% 才到 733 | 评审候选设计的人 |
 | [POLICY.md](POLICY.md) | 公开口径 v3（线上 GitHub Pages 现行口径）：参数、拒绝/警告码、发布值文件与 manifest 结构、刷新与数据校验、覆盖清单替换 | 改发布值的人 |
 | [CALCULATION.md](CALCULATION.md) | 模型、度量口径与计算边界（含公开口径对计算的影响） | 改公式/度量的实现者 |
 | [DATA_SOURCES.md](DATA_SOURCES.md) | 数据源、传输模式、利率、快照与发布值生成 | 改数据层的实现者 |

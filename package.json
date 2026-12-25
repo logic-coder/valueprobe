@@ -68,6 +68,8 @@
     "research:v4:new-sample-outcome-preview": "vite-node --script scripts/research/v4-new-sample-outcome-preview.mjs",
     "research:v4:prospective": "node scripts/research/v4-current-candidate-prospective.mjs --write",
     "research:v4:prospective:check": "node scripts/research/v4-current-candidate-prospective.mjs --check",
+    "research:v4:coverage-audit": "node scripts/research/v4-coverage-gap-audit.mjs",
+    "research:v4:coverage-audit:check": "node scripts/research/v4-coverage-gap-audit.mjs --check",
     "research:v4:midcap-v4-entry": "vite-node --script scripts/research/v4-midcap-v4-entry-replay.mjs",
     "research:v4:midcap-outcome-preview": "vite-node --script scripts/research/v4-midcap-outcome-preview.mjs",
     "research:v4:freeze:check": "node scripts/research/verify-v4-diagnostic-freeze.mjs",

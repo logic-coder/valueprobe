@@ -1,0 +1,85 @@
+#!/usr/bin/env node
+// Read-only coverage-gap audit for the frozen 2026-12-25 prospective cohort.
+// It does not change eligibility, thresholds, the artifact, or any outcome.
+import { createHash } from 'node:crypto'
+import { readFileSync, writeFileSync } from 'node:fs'
+import { dirname, resolve } from 'node:path'
+import { fileURLToPath } from 'node:url'
+
+export const COVERAGE_AUDIT_OUT = 'docs/evidence/v4-coverage-gap-2026-12-25/summary.json'
+export const COVERAGE_LEDGER = 'scripts/research/v4-current-candidate-prospective-ledger-2026-12-25.json'
+const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..')
+const read = (relative) => readFileSync(resolve(ROOT, relative), 'utf8')
+const json = (relative) => JSON.parse(read(relative))
+const sha = (relative) => createHash('sha256').update(read(relative)).digest('hex')
+export const COMPARISON_BLOCKERS = Object.freeze(['CASH_UNAVAILABLE', 'ROUTE_UNVERIFIED', 'MODEL_DISAGREEMENT', 'CASH_BASIS_BROAD', 'TINY_PRICED_BASE', 'FUNDING_ROE_LEVEL_ONLY', 'GROWTH_EXCEEDS_FUNDING_ROE', 'PROXY_PATH', 'CASH_PROXY_UNINDEPENDENT', 'CASH_SHORTFALL'])
+
+export function buildCoverageGapAudit () {
+  const ledger = json(COVERAGE_LEDGER)
+  const artifactText = read('public/data/intrinsic/v4.json')
+  const artifact = JSON.parse(artifactText)
+  const candidates = ledger.rows.map((row) => {
+    const entry = artifact.entries[row.symbol]
+    if (!entry) throw Error('Missing current v4 entry for ' + row.symbol)
+    const blockers = (entry.warnings ?? []).filter((code) => COMPARISON_BLOCKERS.includes(code))
+    const comparisonCountEligible = entry.status === 'ok' && entry.inputs?.pointEstimateAllowed === true && Number.isFinite(entry.marginOfSafety)
+    return { symbol: row.symbol, status: entry.status, comparisonCountEligible, blockers, comparisonStatus: entry.comparisonStatus ?? null, tiny: blockers.includes('TINY_PRICED_BASE') }
+  })
+  const eligible = candidates.filter((row) => row.comparisonCountEligible)
+  const nonComparable = candidates.filter((row) => row.status === 'ok' && !row.comparisonCountEligible)
+  const blockerCounts = {}
+  const singleBlockerCounts = {}
+  const blockerCombinations = {}
+  for (const row of nonComparable) {
+    const block = [...row.blockers].sort()
+    for (const code of block) blockerCounts[code] = (blockerCounts[code] ?? 0) + 1
+    if (block.length === 1) singleBlockerCounts[block[0]] = (singleBlockerCounts[block[0]] ?? 0) + 1
+    const key = block.join('+') || '(none)'
+    blockerCombinations[key] = (blockerCombinations[key] ?? 0) + 1
+  }
+  const sortObject = (object) => Object.fromEntries(Object.entries(object).sort((left, right) => right[1] - left[1] || left[0].localeCompare(right[0])))
+  const baseComparable = ledger.summary.baselineComparable
+  const allowedLoss = ledger.summary.allowedComparisonLoss
+  const needed = baseComparable - allowedLoss
+  const current = eligible.length
+  // Counterfactual arithmetic only: if selected warning flags no longer blocked
+  // comparisonCount (everything else unchanged), how many rows could enter?
+  const singleCleared = nonComparable.filter((row) => row.blockers.length === 1 && !row.comparisonStatus && !row.tiny).length
+  const allNonTinyCleared = nonComparable.filter((row) => row.blockers.length > 0 && !row.comparisonStatus && !row.tiny).length
+  const secondaryBlocked = nonComparable.filter((row) => row.comparisonStatus !== null).length
+  const tinyBlocked = nonComparable.filter((row) => row.tiny).length
+  return {
+    schemaVersion: 1,
+    role: 'v4-comparison-coverage-gap-audit',
+    generatedAt: '2026-12-25',
+    sources: { ledger: COVERAGE_LEDGER, ledgerSha256: sha(COVERAGE_LEDGER), v4Sha256: createHash('sha256').update(artifactText).digest('hex'), policyHash: artifact.policyHash },
+    requirement: { baselineComparable: baseComparable, allowedLoss, requiredCandidateComparable: needed, currentCandidateComparable: current, shortfall: needed - current },
+    nonComparableReasons: { valuedButNotComparisonCount: nonComparable.length, blockerCombinationDistribution: sortObject(blockerCombinations), blockerCounts: sortObject(blockerCounts), singleBlockerCounts: sortObject(singleBlockerCounts) },
+    ceilings: {
+      afterEveryCurrentSingleBlockerIsCleared: current + singleCleared,
+      afterEveryNonTinyBlockedRowIsCleared: current + allNonTinyCleared,
+      tinyPricedBaseBlocked: tinyBlocked,
+      secondaryV3ComparisonStatusBlocked: secondaryBlocked,
+      maxFurtherRowsThatMayStayBlockedAndStillPass: current + allNonTinyCleared - needed,
+      rowsThatMustTurnComparableFromNonTinyBlockedPool: needed - current,
+      note: 'Arithmetic ceilings only. They assume the listed flags stop blocking with all other inputs and eligibility rules unchanged; no policy change is made by this audit.',
+    },
+    conclusion: {
+      singleBlockerPathSufficient: current + singleCleared >= needed,
+      allNonTinyPathOnlyJustSufficient: current + allNonTinyCleared >= needed,
+      implication: 'Fixing all single-blocker rows still leaves the candidate short. Reaching 733 requires clearing loophole-free evidence for at least the stated share of multi-blocker rows; this is a candidate-design issue, not a one-data-gap issue.',
+    },
+  }
+}
+
+if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
+  const audit = buildCoverageGapAudit()
+  const text = JSON.stringify(audit, null, 2) + '\n'
+  if (process.argv.includes('--check')) {
+    if (read(COVERAGE_AUDIT_OUT) !== text) throw Error('coverage-gap audit is stale; rerun without --check')
+    console.log(JSON.stringify({ ok: true, requirement: audit.requirement, ceilings: audit.ceilings }, null, 2))
+  } else {
+    writeFileSync(resolve(ROOT, COVERAGE_AUDIT_OUT), text)
+    console.log(JSON.stringify(audit, null, 2))
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "role": "v4-comparison-coverage-gap-audit",
+  "generatedAt": "2026-12-25",
+  "sources": {
+    "ledger": "scripts/research/v4-current-candidate-prospective-ledger-2026-12-25.json",
+    "ledgerSha256": "f42e3528cae5f2c70e0ab438561d5e6625f7ed55c16c7d42bc0b935b0d3ab1d0",
+    "v4Sha256": "b60cffabd277da66b97531d1b18713e73f6e6904d7fe66ae046e17ded4cb858a",
+    "policyHash": "dece54a8c987e6477f6daa81b378b4dbf9b0eabe94a5bbbbe29d79f05256aa3d"
+  },
+  "requirement": {
+    "baselineComparable": 772,
+    "allowedLoss": 39,
+    "requiredCandidateComparable": 733,
+    "currentCandidateComparable": 164,
+    "shortfall": 569
+  },
+  "nonComparableReasons": {
+    "valuedButNotComparisonCount": 671,
+    "blockerCombinationDistribution": {
+      "CASH_PROXY_UNINDEPENDENT+PROXY_PATH": 133,
+      "FUNDING_ROE_LEVEL_ONLY": 126,
+      "FUNDING_ROE_LEVEL_ONLY+MODEL_DISAGREEMENT": 57,
+      "PROXY_PATH": 43,
+      "CASH_UNAVAILABLE": 42,
+      "CASH_UNAVAILABLE+FUNDING_ROE_LEVEL_ONLY": 40,
+      "MODEL_DISAGREEMENT": 30,
+      "MODEL_DISAGREEMENT+PROXY_PATH": 24,
+      "CASH_PROXY_UNINDEPENDENT+MODEL_DISAGREEMENT+PROXY_PATH": 19,
+      "CASH_SHORTFALL+FUNDING_ROE_LEVEL_ONLY+MODEL_DISAGREEMENT": 19,
+      "CASH_SHORTFALL+MODEL_DISAGREEMENT": 17,
+      "CASH_SHORTFALL+FUNDING_ROE_LEVEL_ONLY": 14,
+      "CASH_SHORTFALL": 12,
+      "FUNDING_ROE_LEVEL_ONLY+MODEL_DISAGREEMENT+TINY_PRICED_BASE": 12,
+      "CASH_UNAVAILABLE+PROXY_PATH": 9,
+      "FUNDING_ROE_LEVEL_ONLY+GROWTH_EXCEEDS_FUNDING_ROE+MODEL_DISAGREEMENT+TINY_PRICED_BASE": 9,
+      "CASH_UNAVAILABLE+FUNDING_ROE_LEVEL_ONLY+GROWTH_EXCEEDS_FUNDING_ROE+TINY_PRICED_BASE": 8,
+      "MODEL_DISAGREEMENT+TINY_PRICED_BASE": 7,
+      "CASH_UNAVAILABLE+GROWTH_EXCEEDS_FUNDING_ROE": 5,
+      "GROWTH_EXCEEDS_FUNDING_ROE+MODEL_DISAGREEMENT": 5,
+      "MODEL_DISAGREEMENT+PROXY_PATH+TINY_PRICED_BASE": 5,
+      "CASH_UNAVAILABLE+FUNDING_ROE_LEVEL_ONLY+TINY_PRICED_BASE": 4,
+      "GROWTH_EXCEEDS_FUNDING_ROE+MODEL_DISAGREEMENT+TINY_PRICED_BASE": 4,
+      "(none)": 3,
+      "CASH_SHORTFALL+PROXY_PATH": 3,
+      "FUNDING_ROE_LEVEL_ONLY+TINY_PRICED_BASE": 3,
+      "GROWTH_EXCEEDS_FUNDING_ROE": 3,
+      "CASH_SHORTFALL+MODEL_DISAGREEMENT+PROXY_PATH": 2,
+      "CASH_UNAVAILABLE+PROXY_PATH+TINY_PRICED_BASE": 2,
+      "TINY_PRICED_BASE": 2,
+      "CASH_PROXY_UNINDEPENDENT+MODEL_DISAGREEMENT+PROXY_PATH+TINY_PRICED_BASE": 1,
+      "CASH_SHORTFALL+FUNDING_ROE_LEVEL_ONLY+MODEL_DISAGREEMENT+TINY_PRICED_BASE": 1,
+      "CASH_SHORTFALL+FUNDING_ROE_LEVEL_ONLY+ROUTE_UNVERIFIED": 1,
+      "CASH_SHORTFALL+GROWTH_EXCEEDS_FUNDING_ROE+MODEL_DISAGREEMENT": 1,
+      "CASH_UNAVAILABLE+FUNDING_ROE_LEVEL_ONLY+GROWTH_EXCEEDS_FUNDING_ROE+ROUTE_UNVERIFIED+TINY_PRICED_BASE": 1,
+      "CASH_UNAVAILABLE+TINY_PRICED_BASE": 1,
+      "FUNDING_ROE_LEVEL_ONLY+MODEL_DISAGREEMENT+ROUTE_UNVERIFIED+TINY_PRICED_BASE": 1,
+      "FUNDING_ROE_LEVEL_ONLY+ROUTE_UNVERIFIED": 1,
+      "MODEL_DISAGREEMENT+ROUTE_UNVERIFIED": 1
+    },
+    "blockerCounts": {
+      "FUNDING_ROE_LEVEL_ONLY": 297,
+      "PROXY_PATH": 241,
+      "MODEL_DISAGREEMENT": 215,
+      "CASH_PROXY_UNINDEPENDENT": 153,
+      "CASH_UNAVAILABLE": 112,
+      "CASH_SHORTFALL": 70,
+      "TINY_PRICED_BASE": 61,
+      "GROWTH_EXCEEDS_FUNDING_ROE": 36,
+      "ROUTE_UNVERIFIED": 5
+    },
+    "singleBlockerCounts": {
+      "FUNDING_ROE_LEVEL_ONLY": 126,
+      "PROXY_PATH": 43,
+      "CASH_UNAVAILABLE": 42,
+      "MODEL_DISAGREEMENT": 30,
+      "CASH_SHORTFALL": 12,
+      "GROWTH_EXCEEDS_FUNDING_ROE": 3,
+      "TINY_PRICED_BASE": 2
+    }
+  },
+  "ceilings": {
+    "afterEveryCurrentSingleBlockerIsCleared": 414,
+    "afterEveryNonTinyBlockedRowIsCleared": 754,
+    "tinyPricedBaseBlocked": 61,
+    "secondaryV3ComparisonStatusBlocked": 24,
+    "maxFurtherRowsThatMayStayBlockedAndStillPass": 21,
+    "rowsThatMustTurnComparableFromNonTinyBlockedPool": 569,
+    "note": "Arithmetic ceilings only. They assume the listed flags stop blocking with all other inputs and eligibility rules unchanged; no policy change is made by this audit."
+  },
+  "conclusion": {
+    "singleBlockerPathSufficient": false,
+    "allNonTinyPathOnlyJustSufficient": true,
+    "implication": "Fixing all single-blocker rows still leaves the candidate short. Reaching 733 requires clearing loophole-free evidence for at least the stated share of multi-blocker rows; this is a candidate-design issue, not a one-data-gap issue."
+  }
+}
