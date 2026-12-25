@@ -59,6 +59,7 @@ const ALGORITHM_MODULES = [
   'src/lib/ownerCashBridge.js',
   'src/lib/ownerCashCapexEnvelope.js',
   'src/lib/costOfEquityDiagnostic.js',
+  'src/lib/costOfEquityTriangulation.js',
   'src/lib/currencyBasis.js',
   'src/lib/dcf.js',
   'src/lib/stockRecord.js',

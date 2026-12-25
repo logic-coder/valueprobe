@@ -4,7 +4,7 @@
 
 - 样本：项目覆盖的 **352 只 NASDAQ 快照**；按“发行人层级市值”从大到小取前 10。项目快照不存市值字段，因此用 `price × 股本` 作为**市值代理，仅用于选样本**。股本通常取 `ttm_net_income ÷ ttm_eps`；AVGO 的 TTM 净利润为空，改用最近年度 `operating_income ÷ operating_income_per_share`。
 - **同一发行人只计一次**：Alphabet 的两类股 `GOOGL` / `GOOG` 用 GOOGL 代表（若不按公司去重，GOOG 会占一个代码名额、把美光挤出前10）。
-- 估值：当前已提交的 ValueProbe v4 工件（`policyHash = 260696c5…`；`generatedAt 2026-12-24`）。快照 `as_of 2026-12-21`，报价日 `2026-12-18`。下方元数据中价格为美元；`value` 是每股 V4 内在价值，`band` 是同模型敏感性区间（不是统计置信区间）。
+- 估值：当前已提交的 ValueProbe v4 工件（`policyHash = dece54a8…`；`generatedAt 2026-12-24`）。快照 `as_of 2026-12-21`，报价日 `2026-12-18`。下方元数据中价格为美元；`value` 是每股 V4 内在价值，`band` 是同模型敏感性区间（不是统计置信区间）。
 - `值/价 = value ÷ price`；**不是**项目安全边际字段。项目的官方 `marginOfSafety` 只给 `comparable` 的 3 条；`scenario` / `non-comparable` 的 margin 为 null，不能把值当官方点估。
 
 ## 结果
@@ -160,10 +160,29 @@ v4 对全部公司用同一个 policy discountRate（10.98%）。本轮新增一
 
 420 条 complete 中：294 条 residual 低于 E0、126 条高于（同一 420 条上桥是 256/164；73 条 above→below、35 条 below→above），45 条 residual 为负；中位 capex/D&A 1.2044，268 条 >1。注意 AAPL 的 capex<D&A，反使 residual 略高于上桥；这说明它是“总 capex 透镜”，不是上下界。GOOGL/MSFT/AMZN/META/MU 等高 capex 期的 reduction 仍可能投向了未来增长。详见 [V4_OWNER_CASH_CAPEX_ENVELOPE_2026-12-25.md](V4_OWNER_CASH_CAPEX_ENVELOPE_2026-12-25.md)。
 
+## Cost-of-equity triangulation（内部诊断，不改 headline）
+
+把同一 owner DCF context 的三条折现率线并排：V4 policy `discountRate`、上一轮 CAPM beta cost、valueDrivers 的 same-path `impliedDiscountRateAtPrice`。`impliedBetaAtPrice=(implied−riskFreePct)/equityRiskPremiumPct`（6pp）只是代数换算，**不是市场 beta、不是预期回报**。只在 owner 且 implied 有解且 CAPM cost>0 时算：**432/612 complete（70.59%；439 solved 的 98.41%）**，其余 180 条 null。
+
+| 公司 | V4 r % | CAPM cost % | implied discount % | implied−CAPM pp | implied beta | Blume beta |
+|---|---:|---:|---:|---:|---:|---:|
+| 苹果 | 10.98 | 11.2634 | 7.1430 | −4.1204 | 0.3605 | 1.0472 |
+| Alphabet | 10.98 | 8.9366 | 7.9452 | −0.9914 | 0.4942 | 0.6594 |
+| 英伟达 | 10.98 | 15.3883 | 8.7467 | −6.6416 | 0.6278 | 1.7347 |
+| 微软 | 10.98 | 11.2083 | 8.9020 | −2.3063 | 0.6537 | 1.0381 |
+| 亚马逊 | 10.98 | 15.4792 | 6.7578 | −8.7214 | 0.2963 | 1.7499 |
+| Meta | 10.98 | 12.0180 | 8.5761 | −3.4419 | 0.5993 | 1.1730 |
+| 特斯拉 | — | — | — | — | — | — |
+| 沃尔玛 | 10.98 | 7.9686 | 6.2892 | −1.6794 | 0.2182 | 0.4981 |
+| 美光 | 10.98 | 16.8468 | 9.0880 | −7.7588 | 0.6847 | 1.9778 |
+| 博通 | — | — | — | — | — | — |
+
+432 条中 **291 条 implied<CAPM、141 条 >、0 相等**；中位 implied 8.6207%、CAPM10.4273%、差约−1.50pp，中位 implied beta 0.6369 vs Blume0.9252；中位差绝对值 >1pp 349条，>2pp258条，>5pp84条。**不能读成“市场认为 beta 只有0.36”**：若接受 V4 现金流路径和6pp ERP，AAPL现价对应7.143%折现率/implied beta0.3605，而其CAPM beta1.0472；但也可能是市场增长假设或V4路径不同。这是同一模型的反解，不是独立证据；没有改 value/折现率。完整说明见 [V4_COST_OF_EQUITY_TRIANGULATION_2026-12-25.md](V4_COST_OF_EQUITY_TRIANGULATION_2026-12-25.md)。
+
 ## 读法
 
 1. 这张表回答的是“当前项目数据与 v4 模型给出的数”，不是投资建议。前10没有一条显示 V4 价值高于现价。
 2. 不要按“值/价”给非 comparable 项排名：项目的正式筛选只接受 comparable + 官方 margin。高市值也不等于高资格：10条里7条被降为情景或不可比。
 3. 最大的分歧通常来自模型中“归一化 EPS / 现金交叉核对 / fundingRoe（新增资本回报）证据”的限制，不是本轮 funding-ROE cap 的残留错误。
 
-工件：`public/data/intrinsic/v4.json` SHA-256 `093510048c321e69150cba414be4a92a972f8ad9f96a238524082c2ce622e7b6`；本轮 owner cash capex envelope 诊断基于上一提交 `6e3e67a`。
+工件：`public/data/intrinsic/v4.json` SHA-256 `b60cffab8c321e69150cba414be4a92a972f8ad9f96a238524082c2ce622e7b6`；本轮 owner cash capex envelope 诊断基于上一提交 `6e3e67a`。

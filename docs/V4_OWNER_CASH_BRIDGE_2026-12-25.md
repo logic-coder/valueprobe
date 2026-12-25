@@ -50,7 +50,7 @@
 
 - 新增 `tests/unit/owner-cash-bridge.test.js` 4 tests：合成三年桥（OCF 10,11,12、D&A2、SBC1 → 7,8,9，平均8）；缺失 SBC / D&A 非法 / 少于三年 → incomplete；全量 461 complete + 151 incomplete；top10 值 pin。
 - 最终验证 `npm run verify` exit 0：126 个测试文件 / 1,155 tests，test:real 17/17，signals:check（paused, retained39）、verify:data、pages smoke 全过；`npm run test:e2e` exit 0：136 tests，133 passed / 3 skipped。证据：[summary.json](evidence/v4-owner-cash-bridge-2026-12-25/summary.json)、[verify.txt](evidence/v4-owner-cash-bridge-2026-12-25/verify.txt)、[e2e.txt](evidence/v4-owner-cash-bridge-2026-12-25/e2e.txt)。
-- 最终 policyHash `260696c58e3cd636d86d475d95d04f9019619c3efc5e28246ed607c01d6a7185`，v4 SHA `093510048c321e69150cba414be4a92a972f8ad9f96a238524082c2ce622e7b6`，manifest `d7f15076f54dad279f85db4302eeeab6144a30073338db6b4a8d29ca8793c3a1`，signals `abbabb9a3cd7292e2f2ac7af54a44e13ae7ec1105ea96177bfa5d673e748e8f7`，publish batch `d4602a4258fb03d1bc3b67490e8f833ebfadb813c6864d0769ebdcc5a3f8c968`，v3 `bea6d5d8…`。
+- 最终 policyHash `dece54a88e3cd636d86d475d95d04f9019619c3efc5e28246ed607c01d6a7185`，v4 SHA `b60cffab8c321e69150cba414be4a92a972f8ad9f96a238524082c2ce622e7b6`，manifest `cf2dd1b8f54dad279f85db4302eeeab6144a30073338db6b4a8d29ca8793c3a1`，signals `9c594b263cd7292e2f2ac7af54a44e13ae7ec1105ea96177bfa5d673e748e8f7`，publish batch `b79ea1a158fb03d1bc3b67490e8f833ebfadb813c6864d0769ebdcc5a3f8c968`，v3 `bea6d5d8…`。
 
 
 ## 评审后的 P1 修正

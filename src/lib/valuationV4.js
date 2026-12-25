@@ -8,6 +8,7 @@ import { ownerValueDrivers } from './valueDrivers.js'
 import { ownerCashBridge } from './ownerCashBridge.js'
 import { ownerCashCapexEnvelope } from './ownerCashCapexEnvelope.js'
 import { costOfEquityDiagnostic } from './costOfEquityDiagnostic.js'
+import { costOfEquityTriangulation } from './costOfEquityTriangulation.js'
 import marketBetaEvidence from '../data/costEquityBetaEvidence.json'
 
 export const V4_POLICY = Object.freeze({
@@ -466,6 +467,7 @@ export function evaluateV4 (prepared, { v3, roe: roeOverride = null, rates = nul
   const ownerCashEnvelope = canFadePayout ? ownerCashCapexEnvelope(annual, ownerCash, base, v3.price) : null
   const betaEvidence = marketBetaEvidence.entries[`${stock.exchange_}:${stock.symbol}`] ?? null
   const costOfEquity = costOfEquityDiagnostic(betaEvidence, rateEvidence, V4_POLICY.equityPremium)
+  const costOfEquityTriangle = canFadePayout ? costOfEquityTriangulation(costOfEquity, valueDrivers?.impliedDiscountRateAtPrice) : null
   const fundingRoeScenarios = []
   if (canFadePayout) {
     const seen = new Set()
@@ -555,6 +557,7 @@ export function evaluateV4 (prepared, { v3, roe: roeOverride = null, rates = nul
       ownerCashBridge: ownerCash,
       ownerCashCapexEnvelope: ownerCashEnvelope,
       costOfEquityDiagnostic: costOfEquity,
+      costOfEquityTriangulation: costOfEquityTriangle,
       years,
       yearsOfTerminalGrowth: inputs.yearsOfTerminalGrowth,
     },

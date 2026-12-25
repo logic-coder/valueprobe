@@ -1,0 +1,219 @@
+{
+  "schema": 1,
+  "generatedAt": "2026-12-24",
+  "policyHash": "dece54a8c987e6477f6daa81b378b4dbf9b0eabe94a5bbbbe29d79f05256aa3d",
+  "artifactSha256": "b60cffabd277da66b97531d1b18713e73f6e6904d7fe66ae046e17ded4cb858a",
+  "manifestSha256": "cf2dd1b8f7ac0bca5b05c0725f93b01b78ed9460f76506a19839acce7c7466a1",
+  "signalsSha256": "9c594b26938317fe8da8d789e8bcf828fe62f8925fb7497d1e9a4f1faed782ee",
+  "publishBatch": "b79ea1a12dc0f91480a1b30d7d18833a65ff3a1bd4ffc879cfd5a1ead5bbe608",
+  "previousBatch": "d4602a4258fb03d1bc3b67490e8f833ebfadb813c6864d0769ebdcc5a3f8c968",
+  "v3Sha256": "bea6d5d8f9215714184afae082922527767a989895fcb36610d0a6b1375169f7",
+  "quantileRule": "linear interpolation on the sorted sample: position=(n-1)*p, lower + (upper-lower)*fraction; even-n median is the average of the two central values",
+  "coverage": {
+    "universe": 1119,
+    "valued": 937,
+    "ownerPath": 612,
+    "ownerImpliedSolved": 439,
+    "triangulationComplete": 432,
+    "completeOfOwnerPct": 70.5882,
+    "completeOfSolvedPct": 98.4055,
+    "completeOfValuedPct": 46.1046,
+    "completeOfUniversePct": 38.6059,
+    "ownerWithoutTriangulation": 180,
+    "comparable": 110,
+    "scenario": 322,
+    "nonComparable": 0,
+    "pointEstimateAllowed": 110,
+    "capmCostStatus": {
+      "complete": 426,
+      "partial": 6
+    },
+    "nonOwnerValuedWithoutTriangulation": 325
+  },
+  "missingTriangulation": {
+    "count": 180,
+    "impliedNotSolved": 173,
+    "capmInsufficientAfterSolved": 7,
+    "allPriceAboveValue": true,
+    "priceAbove2xValue": 175,
+    "medianPriceToValueMultiple": 6.7249,
+    "triMedianPriceToValueMultiple": 1.5162,
+    "capmCostStatus": {
+      "complete": 160,
+      "partial": 6,
+      "insufficient": 13,
+      "non-positive-beta": 1
+    }
+  },
+  "triangulation": {
+    "relation": {
+      "impliedBelowCapm": 291,
+      "impliedAboveCapm": 141,
+      "equal": 0
+    },
+    "impliedBetaBelowAdjustedBeta": 291,
+    "impliedBelowPolicy": 334,
+    "impliedAbovePolicy": 98,
+    "priceAboveImpliedValue": 334,
+    "priceBelowImpliedValue": 98,
+    "absDiffGt1Pp": 349,
+    "absDiffGt2Pp": 258,
+    "absDiffGt5Pp": 84,
+    "medians": {
+      "impliedDiscountRateAtPricePct": 8.6207,
+      "capmCostOfEquityPct": 10.4273,
+      "impliedMinusCapmPp": -1.4983,
+      "impliedBetaAtPrice": 0.6369,
+      "betaBlumeAdjusted": 0.9252
+    },
+    "distribution": {
+      "impliedDiscountRateAtPricePct": {
+        "0.05": 6.2137,
+        "0.25": 7.3886,
+        "0.5": 8.6207,
+        "0.75": 10.4966,
+        "0.95": 15.7424
+      },
+      "capmCostOfEquityPct": {
+        "0.05": 7.0841,
+        "0.25": 9.0264,
+        "0.5": 10.4273,
+        "0.75": 11.8806,
+        "0.95": 14.223
+      },
+      "impliedMinusCapmPp": {
+        "0.05": -6.5949,
+        "0.25": -3.419,
+        "0.5": -1.4983,
+        "0.75": 0.8211,
+        "0.95": 6.2356
+      },
+      "impliedBetaAtPrice": {
+        "0.05": 0.216,
+        "0.25": 0.4151,
+        "0.5": 0.6369,
+        "0.75": 0.976,
+        "0.95": 1.9408
+      },
+      "betaBlumeAdjusted": {
+        "0.05": 0.4642,
+        "0.25": 0.7066,
+        "0.5": 0.9252,
+        "0.75": 1.1653,
+        "0.95": 1.5449
+      }
+    },
+    "byCurrency": {
+      "HKD": {
+        "observations": 22,
+        "impliedBelowCapm": 11,
+        "impliedAboveCapm": 11,
+        "equal": 0,
+        "medianImpliedMinusCapmPp": -0.4381
+      },
+      "USD": {
+        "observations": 381,
+        "impliedBelowCapm": 272,
+        "impliedAboveCapm": 109,
+        "equal": 0,
+        "medianImpliedMinusCapmPp": -1.6794
+      },
+      "CNY": {
+        "observations": 29,
+        "impliedBelowCapm": 8,
+        "impliedAboveCapm": 21,
+        "equal": 0,
+        "medianImpliedMinusCapmPp": 2.8577
+      }
+    },
+    "fixedObservationGroup": [
+      {
+        "symbol": "NASDAQ:AAPL",
+        "policyDiscountRatePct": 10.98,
+        "capmCostOfEquityPct": 11.2634,
+        "impliedDiscountRateAtPricePct": 7.143,
+        "impliedMinusCapmPp": -4.1204,
+        "impliedBetaAtPrice": 0.3605,
+        "betaBlumeAdjusted": 1.0472
+      },
+      {
+        "symbol": "NASDAQ:GOOGL",
+        "policyDiscountRatePct": 10.98,
+        "capmCostOfEquityPct": 8.9366,
+        "impliedDiscountRateAtPricePct": 7.9452,
+        "impliedMinusCapmPp": -0.9914,
+        "impliedBetaAtPrice": 0.4942,
+        "betaBlumeAdjusted": 0.6594
+      },
+      {
+        "symbol": "NASDAQ:NVDA",
+        "policyDiscountRatePct": 10.98,
+        "capmCostOfEquityPct": 15.3883,
+        "impliedDiscountRateAtPricePct": 8.7467,
+        "impliedMinusCapmPp": -6.6416,
+        "impliedBetaAtPrice": 0.6278,
+        "betaBlumeAdjusted": 1.7347
+      },
+      {
+        "symbol": "NASDAQ:MSFT",
+        "policyDiscountRatePct": 10.98,
+        "capmCostOfEquityPct": 11.2083,
+        "impliedDiscountRateAtPricePct": 8.902,
+        "impliedMinusCapmPp": -2.3063,
+        "impliedBetaAtPrice": 0.6537,
+        "betaBlumeAdjusted": 1.0381
+      },
+      {
+        "symbol": "NASDAQ:AMZN",
+        "policyDiscountRatePct": 10.98,
+        "capmCostOfEquityPct": 15.4792,
+        "impliedDiscountRateAtPricePct": 6.7578,
+        "impliedMinusCapmPp": -8.7214,
+        "impliedBetaAtPrice": 0.2963,
+        "betaBlumeAdjusted": 1.7499
+      },
+      {
+        "symbol": "NASDAQ:META",
+        "policyDiscountRatePct": 10.98,
+        "capmCostOfEquityPct": 12.018,
+        "impliedDiscountRateAtPricePct": 8.5761,
+        "impliedMinusCapmPp": -3.4419,
+        "impliedBetaAtPrice": 0.5993,
+        "betaBlumeAdjusted": 1.173
+      },
+      {
+        "symbol": "NASDAQ:TSLA",
+        "status": "not-available"
+      },
+      {
+        "symbol": "NASDAQ:WMT",
+        "policyDiscountRatePct": 10.98,
+        "capmCostOfEquityPct": 7.9686,
+        "impliedDiscountRateAtPricePct": 6.2892,
+        "impliedMinusCapmPp": -1.6794,
+        "impliedBetaAtPrice": 0.2182,
+        "betaBlumeAdjusted": 0.4981
+      },
+      {
+        "symbol": "NASDAQ:MU",
+        "policyDiscountRatePct": 10.98,
+        "capmCostOfEquityPct": 16.8468,
+        "impliedDiscountRateAtPricePct": 9.088,
+        "impliedMinusCapmPp": -7.7588,
+        "impliedBetaAtPrice": 0.6847,
+        "betaBlumeAdjusted": 1.9778
+      },
+      {
+        "symbol": "NASDAQ:AVGO",
+        "status": "not-available"
+      }
+    ]
+  },
+  "unchangedHeadline": {
+    "valued": 937,
+    "refused": 182,
+    "comparable": 190,
+    "pointEstimateAllowed": 190,
+    "marginOfSafetyNonnull": 187
+  }
+}

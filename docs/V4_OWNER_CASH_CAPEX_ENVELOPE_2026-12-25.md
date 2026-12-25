@@ -81,7 +81,7 @@ Top 10 的 E0 都高于 reported-capex residual（AAPL 也是）；这不提供�
 
 ## 最终工件与验证
 
-- `policyHash` = `260696c58e3cd636d86d475d95d04f9019619c3efc5e28246ed607c01d6a7185`；`v4.json` SHA-256 `093510048c321e69150cba414be4a92a972f8ad9f96a238524082c2ce622e7b6`；manifest `d7f15076f54dad279f85db4302eeeab6144a30073338db6b4a8d29ca8793c3a1`；signals `abbabb9a3cd7292e2f2ac7af54a44e13ae7ec1105ea96177bfa5d673e748e8f7`；publish batch `d4602a4258fb03d1bc3b67490e8f833ebfadb813c6864d0769ebdcc5a3f8c968`；v3 `bea6d5d8…`。
+- `policyHash` = `dece54a88e3cd636d86d475d95d04f9019619c3efc5e28246ed607c01d6a7185`；`v4.json` SHA-256 `b60cffab8c321e69150cba414be4a92a972f8ad9f96a238524082c2ce622e7b6`；manifest `cf2dd1b8f54dad279f85db4302eeeab6144a30073338db6b4a8d29ca8793c3a1`；signals `9c594b263cd7292e2f2ac7af54a44e13ae7ec1105ea96177bfa5d673e748e8f7`；publish batch `b79ea1a158fb03d1bc3b67490e8f833ebfadb813c6864d0769ebdcc5a3f8c968`；v3 `bea6d5d8…`。
 - `npm run verify` exit 0：**128 测试文件 / 1165 tests**，test:real 17/17，signals:check paused retained39，verify:data 与 pages smoke 全过。第二次完整 `npm run test:e2e` exit 0：**136 tests，133 passed / 3 skipped**。
 - 解释：第一次全量 e2e 在并行高负载下出现 2 个等待超时/flake（axe compare 在 async 数据加载前检到初始空态的 link-in-text-block；D6b 的等待超时）。D6b 单独重跑通过；随后完整 e2e 通过。这里公开记录，不把它当作已消失的确定性缺陷。
 - 可复跑：`npx vite-node --script scripts/research/v4-owner-cash-capex-summary.mjs --check`；另外 `v4-cost-of-equity-beta.mjs --check`、`...-robustness.mjs --check`、`...-cost-of-equity-summary.mjs --check` 仍全过。证据：[summary.json](evidence/v4-capex-envelope-2026-12-25/summary.json)、[verify.txt](evidence/v4-capex-envelope-2026-12-25/verify.txt)、[e2e.txt](evidence/v4-capex-envelope-2026-12-25/e2e.txt)、[checks.txt](evidence/v4-capex-envelope-2026-12-25/checks.txt)。

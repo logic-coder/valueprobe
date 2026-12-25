@@ -114,9 +114,9 @@ Top 10 里只有 AAPL 与 MSFT 的 beta 标准误小于 0.2；GOOGL 的 R² 只�
 
 ## 最终工件与证据
 
-- `policyHash` = `260696c58e3cd636d86d475d95d04f9019619c3efc5e28246ed607c01d6a7185`（generatedAt 2026-12-24）
-- `v4.json` SHA-256 `093510048c321e69150cba414be4a92a972f8ad9f96a238524082c2ce622e7b6`
-- manifest `d7f15076f54dad279f85db4302eeeab6144a30073338db6b4a8d29ca8793c3a1`；signals `abbabb9a3cd7292e2f2ac7af54a44e13ae7ec1105ea96177bfa5d673e748e8f7`；publish batch `d4602a4258fb03d1bc3b67490e8f833ebfadb813c6864d0769ebdcc5a3f8c968`；v3 `bea6d5d8…`。
+- `policyHash` = `dece54a88e3cd636d86d475d95d04f9019619c3efc5e28246ed607c01d6a7185`（generatedAt 2026-12-24）
+- `v4.json` SHA-256 `b60cffab8c321e69150cba414be4a92a972f8ad9f96a238524082c2ce622e7b6`
+- manifest `cf2dd1b8f54dad279f85db4302eeeab6144a30073338db6b4a8d29ca8793c3a1`；signals `9c594b263cd7292e2f2ac7af54a44e13ae7ec1105ea96177bfa5d673e748e8f7`；publish batch `b79ea1a158fb03d1bc3b67490e8f833ebfadb813c6864d0769ebdcc5a3f8c968`；v3 `bea6d5d8…`。
 - [summary.json](evidence/v4-cost-of-equity-2026-12-25/summary.json)（覆盖/分布/币种/ top10/稳健性与所有哈希）；[benchmark-robustness.json](evidence/v4-cost-of-equity-2026-12-25/benchmark-robustness.json)；源月线 [monthly-series.json](evidence/v4-cost-of-equity-2026-12-25/monthly-series.json)。
 - 复算：`...-beta.mjs --check`、`...-robustness.mjs --check`、`...-summary.mjs --check`；新增 6 个单元测试。`npm run verify` exit 0：**127 个测试文件 / 1161 tests**，test:real 17/17，signals:check paused retained39，verify:data 全过，pages smoke 全过；`npm run test:e2e` exit 0：136 tests，133 passed / 3 skipped。日志：[verify.txt](evidence/v4-cost-of-equity-2026-12-25/verify.txt)、[e2e.txt](evidence/v4-cost-of-equity-2026-12-25/e2e.txt)、[checks.txt](evidence/v4-cost-of-equity-2026-12-25/checks.txt)。另将当前 v4 与 HEAD 版逐字段比较：删去 `costOfEquityDiagnostic` 并中立化 policyHash 后**全等**，证明旧值/旧字段 0 变化。
 

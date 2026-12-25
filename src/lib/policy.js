@@ -721,6 +721,7 @@ export function publishedValue (prepared, options = {}) {
   inputs.ownerCashBridge = v4.inputs.ownerCashBridge
   inputs.ownerCashCapexEnvelope = v4.inputs.ownerCashCapexEnvelope
   inputs.costOfEquityDiagnostic = v4.inputs.costOfEquityDiagnostic
+  inputs.costOfEquityTriangulation = v4.inputs.costOfEquityTriangulation
   inputs.model = v4.model === 'residual-income' ? POLICY_V1.model.financialInstitution : POLICY_V1.model.nonFinancial
   inputs.eps = v4.inputs.base
   inputs.growth = v4.growth.start
