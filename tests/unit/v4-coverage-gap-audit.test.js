@@ -23,12 +23,19 @@ describe('v4 comparison coverage-gap ceiling audit', () => {
   })
 
   it('shows that clearing all single blockers is arithmetically insufficient', () => {
-    const { ceilings, conclusion } = buildCoverageGapAudit()
+    const audit = buildCoverageGapAudit()
+    const { ceilings, conclusion } = audit
     expect(ceilings.afterEveryCurrentSingleBlockerIsCleared).toBe(414)
     expect(ceilings.afterEveryNonTinyBlockedRowIsCleared).toBe(754)
     expect(ceilings.tinyPricedBaseBlocked).toBe(61)
     expect(ceilings.secondaryV3ComparisonStatusBlocked).toBe(24)
     expect(conclusion.singleBlockerPathSufficient).toBe(false)
     expect(conclusion.allNonTinyPathOnlyJustSufficient).toBe(true)
+    expect(audit.minimalBlockerClassClearSets.minClassCount).toBe(6)
+    expect(audit.minimalBlockerClassClearSets.sets).toEqual([{
+      classes: ['CASH_PROXY_UNINDEPENDENT', 'CASH_SHORTFALL', 'CASH_UNAVAILABLE', 'FUNDING_ROE_LEVEL_ONLY', 'MODEL_DISAGREEMENT', 'PROXY_PATH'],
+      gain: 574,
+      reached: 738,
+    }])
   })
 })

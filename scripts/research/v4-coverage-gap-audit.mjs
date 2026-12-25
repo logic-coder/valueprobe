@@ -48,6 +48,21 @@ export function buildCoverageGapAudit () {
   const allNonTinyCleared = nonComparable.filter((row) => row.blockers.length > 0 && !row.comparisonStatus && !row.tiny).length
   const secondaryBlocked = nonComparable.filter((row) => row.comparisonStatus !== null).length
   const tinyBlocked = nonComparable.filter((row) => row.tiny).length
+  // Arithmetic search over the non-TINY blocker classes: which complete
+  // categories, if cleared, would add enough comparisonCount rows? TINY is
+  // excluded because it is a price/base fact, not something evidence filling
+  // can remove. This is not a proposal to waive any class.
+  const classUniverse = COMPARISON_BLOCKERS.filter((code) => code !== 'TINY_PRICED_BASE')
+  const classCandidates = nonComparable.filter((row) => row.blockers.length > 0 && !row.comparisonStatus && !row.tiny)
+  const clearSets = []
+  for (let mask = 0; mask < (1 << classUniverse.length); mask++) {
+    const cleared = new Set(classUniverse.filter((_, index) => (mask >> index) & 1))
+    const gain = classCandidates.filter((row) => row.blockers.every((code) => cleared.has(code))).length
+    if (current + gain < needed) continue
+    clearSets.push({ classes: [...cleared].sort(), gain, reached: current + gain })
+  }
+  const minClearClassCount = Math.min(...clearSets.map((set) => set.classes.length))
+  const minimalClearSets = clearSets.filter((set) => set.classes.length === minClearClassCount).sort((left, right) => right.gain - left.gain || left.classes.join().localeCompare(right.classes.join()))
   return {
     schemaVersion: 1,
     role: 'v4-comparison-coverage-gap-audit',
@@ -64,6 +79,7 @@ export function buildCoverageGapAudit () {
       rowsThatMustTurnComparableFromNonTinyBlockedPool: needed - current,
       note: 'Arithmetic ceilings only. They assume the listed flags stop blocking with all other inputs and eligibility rules unchanged; no policy change is made by this audit.',
     },
+    minimalBlockerClassClearSets: { universeExcludes: ['TINY_PRICED_BASE'], minClassCount: minClearClassCount, sets: minimalClearSets, note: 'Complete-class arithmetic lower bound, not a waiver proposal or feasibility claim. Several classes overlap on most rows; no outcome was read.' },
     conclusion: {
       singleBlockerPathSufficient: current + singleCleared >= needed,
       allNonTinyPathOnlyJustSufficient: current + allNonTinyCleared >= needed,

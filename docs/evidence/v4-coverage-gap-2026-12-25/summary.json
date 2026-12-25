@@ -88,6 +88,27 @@
     "rowsThatMustTurnComparableFromNonTinyBlockedPool": 569,
     "note": "Arithmetic ceilings only. They assume the listed flags stop blocking with all other inputs and eligibility rules unchanged; no policy change is made by this audit."
   },
+  "minimalBlockerClassClearSets": {
+    "universeExcludes": [
+      "TINY_PRICED_BASE"
+    ],
+    "minClassCount": 6,
+    "sets": [
+      {
+        "classes": [
+          "CASH_PROXY_UNINDEPENDENT",
+          "CASH_SHORTFALL",
+          "CASH_UNAVAILABLE",
+          "FUNDING_ROE_LEVEL_ONLY",
+          "MODEL_DISAGREEMENT",
+          "PROXY_PATH"
+        ],
+        "gain": 574,
+        "reached": 738
+      }
+    ],
+    "note": "Complete-class arithmetic lower bound, not a waiver proposal or feasibility claim. Several classes overlap on most rows; no outcome was read."
+  },
   "conclusion": {
     "singleBlockerPathSufficient": false,
     "allNonTinyPathOnlyJustSufficient": true,

@@ -46,6 +46,12 @@ blocker 个数分布（针对上述 668 条）：**单 blocker 258、2 个 320�
 
 **结论：比较覆盖缺口是候选设计层面的上限问题，而不是一个单点数据缺口。** 单 blocker 队列全部补完也不够；必须有一个候选层面的系统性变化，让多 blocker 同时不再成立，或在保持门禁不变的前提下换用能覆盖较多的候选定义。不能靠降低 733、改 cohort、重绑旧验证或把 scenario 重新标作 point。
 
+## 3.1 最小 blocker 类别集合（算术）
+
+对 9 个可想象的 v4 blocker 类别（先排除 TINY）枚举所有子集：达到 733 的最小类别数是 **6**。唯一的最小集合是 `CASH_PROXY_UNINDEPENDENT + CASH_SHORTFALL + CASH_UNAVAILABLE + FUNDING_ROE_LEVEL_ONLY + MODEL_DISAGREEMENT + PROXY_PATH`；假设这六类警告全部不再阻挡时，比较数可达 738（+574）。保留 `GROWTH_EXCEEDS_FUNDING_ROE`、`ROUTE_UNVERIFIED`、`CASH_BASIS_BROAD` 不解决也可以。
+
+这是算术下界，不是豁免提议，也不等于六类都能被证据修复；它说明下一步要瞄准的是这六类共享的**候选资格机制**，而不是继续挑单个字段补洞。其余 7+ 个 blocker 类别以任意较小集合都无法到达 733。
+
 ## 4. 已看到的下一层线索（尚未实现、尚未改 policy）
 
 - `FUNDING_ROE_LEVEL_ONLY` 的 297 条中，当前 `incrementalReturnOnEquity` 为 null 的原因包含：EPS 未增 50、增量 ROE 超出 2–100% 50、缺失年度字段 94、账面不增 69、年度不连续 23、投入不足 4、样本 <4 1（另有 6 条在重算口径下可用）。单一固定 6 年窗口造成的缺失与数据缺失同时存在，不能把「换窗口」当作已证实修复。
