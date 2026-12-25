@@ -1,6 +1,8 @@
 # V4 下一步：CAPM 成本率诊断（2026-12-25）
 
-状态：本地候选，待独立评审；未推送、未部署。仅内部诊断，不改变 `value` / `band` / 资格 / `marginOfSafety`，也不是新的折现率政策。
+状态：本地候选，已完成独立评审（P0=0，P1=0）；未推送、未部署。仅内部诊断，不改变 `value` / `band` / 资格 / `marginOfSafety`，也不是新的折现率政策。
+
+后续：[V4_OWNER_CASH_CAPEX_ENVELOPE_2026-12-25.md](V4_OWNER_CASH_CAPEX_ENVELOPE_2026-12-25.md)（用已报告总 capex 替代 D&A 代理的 reinvestment envelope）。
 
 ## 为什么做这一步
 
@@ -112,9 +114,9 @@ Top 10 里只有 AAPL 与 MSFT 的 beta 标准误小于 0.2；GOOGL 的 R² 只�
 
 ## 最终工件与证据
 
-- `policyHash` = `864edbc85102c89f7de49af9cec9e0b260d7d75ccc75852c8593b6f2bad1de5f`（generatedAt 2026-12-24）
-- `v4.json` SHA-256 `53bf051594696fa2abe549c061d6ae7dde52c8a299404515ec24a77a9207465e`
-- manifest `990d71f3f7de7a80d7496eff2c5ec0379f14650b0cf7af63af1ccfd955f73e97`；signals `b00f3672cd18f4ccda616bd8b398232e1b2aec9dc17bed51752eb9163a476589`；publish batch `164749d7266b99af16391357acaf6fe8bfbe79b510037ecb3cceb1b2f5a92f27`；v3 `bea6d5d8…`。
+- `policyHash` = `260696c58e3cd636d86d475d95d04f9019619c3efc5e28246ed607c01d6a7185`（generatedAt 2026-12-24）
+- `v4.json` SHA-256 `093510048c321e69150cba414be4a92a972f8ad9f96a238524082c2ce622e7b6`
+- manifest `d7f15076f54dad279f85db4302eeeab6144a30073338db6b4a8d29ca8793c3a1`；signals `abbabb9a3cd7292e2f2ac7af54a44e13ae7ec1105ea96177bfa5d673e748e8f7`；publish batch `d4602a4258fb03d1bc3b67490e8f833ebfadb813c6864d0769ebdcc5a3f8c968`；v3 `bea6d5d8…`。
 - [summary.json](evidence/v4-cost-of-equity-2026-12-25/summary.json)（覆盖/分布/币种/ top10/稳健性与所有哈希）；[benchmark-robustness.json](evidence/v4-cost-of-equity-2026-12-25/benchmark-robustness.json)；源月线 [monthly-series.json](evidence/v4-cost-of-equity-2026-12-25/monthly-series.json)。
 - 复算：`...-beta.mjs --check`、`...-robustness.mjs --check`、`...-summary.mjs --check`；新增 6 个单元测试。`npm run verify` exit 0：**127 个测试文件 / 1161 tests**，test:real 17/17，signals:check paused retained39，verify:data 全过，pages smoke 全过；`npm run test:e2e` exit 0：136 tests，133 passed / 3 skipped。日志：[verify.txt](evidence/v4-cost-of-equity-2026-12-25/verify.txt)、[e2e.txt](evidence/v4-cost-of-equity-2026-12-25/e2e.txt)、[checks.txt](evidence/v4-cost-of-equity-2026-12-25/checks.txt)。另将当前 v4 与 HEAD 版逐字段比较：删去 `costOfEquityDiagnostic` 并中立化 policyHash 后**全等**，证明旧值/旧字段 0 变化。
 

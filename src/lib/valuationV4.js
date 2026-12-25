@@ -6,6 +6,7 @@ import { statementCurrencyOf, valuationCurrencyOf } from './currencyBasis.js'
 import { buildTrialContext, runValuation } from './valuationContext.js'
 import { ownerValueDrivers } from './valueDrivers.js'
 import { ownerCashBridge } from './ownerCashBridge.js'
+import { ownerCashCapexEnvelope } from './ownerCashCapexEnvelope.js'
 import { costOfEquityDiagnostic } from './costOfEquityDiagnostic.js'
 import marketBetaEvidence from '../data/costEquityBetaEvidence.json'
 
@@ -462,6 +463,7 @@ export function evaluateV4 (prepared, { v3, roe: roeOverride = null, rates = nul
   const comparability = tiny ? 'non-comparable' : uncertain ? 'scenario' : 'comparable'
   const valueDrivers = ownerValueDrivers(pricedContext, mid, v3.price)
   const ownerCash = canFadePayout ? ownerCashBridge(annual, base, v3.price, v3.asOf ?? null) : null
+  const ownerCashEnvelope = canFadePayout ? ownerCashCapexEnvelope(annual, ownerCash, base, v3.price) : null
   const betaEvidence = marketBetaEvidence.entries[`${stock.exchange_}:${stock.symbol}`] ?? null
   const costOfEquity = costOfEquityDiagnostic(betaEvidence, rateEvidence, V4_POLICY.equityPremium)
   const fundingRoeScenarios = []
@@ -551,6 +553,7 @@ export function evaluateV4 (prepared, { v3, roe: roeOverride = null, rates = nul
       growthCappedByFundingRoe,
       valueDrivers,
       ownerCashBridge: ownerCash,
+      ownerCashCapexEnvelope: ownerCashEnvelope,
       costOfEquityDiagnostic: costOfEquity,
       years,
       yearsOfTerminalGrowth: inputs.yearsOfTerminalGrowth,

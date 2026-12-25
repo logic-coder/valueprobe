@@ -1,0 +1,211 @@
+{
+  "schema": 1,
+  "generatedAt": "2026-12-24",
+  "policyHash": "260696c58e3cd636d86d475d95d04f9019619c3efc5e28246ed607c01d6a7185",
+  "artifactSha256": "093510048c321e69150cba414be4a92a972f8ad9f96a238524082c2ce622e7b6",
+  "manifestSha256": "d7f15076f54dad279f85db4302eeeab6144a30073338db6b4a8d29ca8793c3a1",
+  "signalsSha256": "abbabb9a3cd7292e2f2ac7af54a44e13ae7ec1105ea96177bfa5d673e748e8f7",
+  "publishBatch": "d4602a4258fb03d1bc3b67490e8f833ebfadb813c6864d0769ebdcc5a3f8c968",
+  "previousBatch": "164749d7266b99af16391357acaf6fe8bfbe79b510037ecb3cceb1b2f5a92f27",
+  "v3Sha256": "bea6d5d8f9215714184afae082922527767a989895fcb36610d0a6b1375169f7",
+  "quantileRule": "linear interpolation on the sorted sample: position=(n-1)*p, lower + (upper-lower)*fraction; even-n median is the average of the two central values",
+  "coverage": {
+    "valued": 937,
+    "ownerPath": 612,
+    "bridgeComplete": 461,
+    "complete": 420,
+    "incompleteMissingCapex": 41,
+    "prerequisiteNull": 151,
+    "completeOfValuedPct": 44.8239,
+    "completeOfOwnerPct": 68.6275,
+    "completeOfBridgeCompletePct": 91.1063,
+    "missingCapexOfBridgeCompletePct": 8.8937,
+    "completeByExchange": {
+      "NASDAQ": 157,
+      "NYSE": 263
+    },
+    "incompleteMissingCapexByExchange": {
+      "NASDAQ": 18,
+      "NYSE": 23
+    },
+    "prerequisiteNullByExchange": {
+      "HKSE": 34,
+      "NASDAQ": 12,
+      "NYSE": 70,
+      "SHSE": 22,
+      "SZSE": 13
+    },
+    "allCompleteAreUsListed": true,
+    "nonUsOwnerPathWithEnvelope": 0,
+    "medianEarningsBase": {
+      "complete": 4.4189,
+      "incompleteMissingCapex": 3.4624,
+      "prerequisiteNull": 2.6507
+    },
+    "medianPrice": {
+      "complete": 123.105,
+      "incompleteMissingCapex": 73.14,
+      "prerequisiteNull": 50.11
+    }
+  },
+  "envelope": {
+    "ownerPath": 612,
+    "bridgeComplete": 461,
+    "complete": 420,
+    "incompleteMissingCapex": 41,
+    "prerequisiteNull": 151,
+    "belowEarningsBase": 294,
+    "aboveEarningsBase": 126,
+    "equalEarningsBase": 0,
+    "negativeResidual": 45,
+    "capexRatioGt1": 268,
+    "capexRatioGt2": 75,
+    "medianCapexToDepreciationAmortizationRatio": 1.2044,
+    "medianResidualVsEarningsBasePct": -18.5557,
+    "medianOwnerCashVsEarningsBasePctSame420": -7.0152,
+    "ownerBeforeTransitions": {
+      "belowEarningsBase": 256,
+      "aboveEarningsBase": 164
+    },
+    "transitions": {
+      "belowToBelow": 221,
+      "belowToAbove": 35,
+      "aboveToBelow": 73,
+      "aboveToAbove": 91
+    },
+    "maxAbsResidualIdentityError": 0.00010000000000331966,
+    "distribution": {
+      "capexToDepreciationAmortizationRatio": {
+        "0.05": 0.3313,
+        "0.25": 0.8418,
+        "0.5": 1.2044,
+        "0.75": 1.7268,
+        "0.95": 3.0934
+      },
+      "residualCashVsEarningsBasePct": {
+        "0.05": -186.8016,
+        "0.25": -45.3844,
+        "0.5": -18.5557,
+        "0.75": 6.4325,
+        "0.95": 115.866
+      }
+    },
+    "top10": [
+      {
+        "symbol": "NASDAQ:AAPL",
+        "ownerCashPerShare": 6.6582,
+        "capexPerShare": 0.6916,
+        "depreciationAmortizationPerShare": 0.8114,
+        "capexToDepreciationAmortizationRatio": 0.8524,
+        "residualCashPerShare": 6.7781,
+        "earningsBase": 8.1599,
+        "residualCashVsEarningsBasePct": -16.934,
+        "residualCashYieldAtPricePct": 2.0068
+      },
+      {
+        "symbol": "NASDAQ:GOOGL",
+        "ownerCashPerShare": 7.3328,
+        "capexPerShare": 4.7444,
+        "depreciationAmortizationPerShare": 1.2991,
+        "capexToDepreciationAmortizationRatio": 3.6521,
+        "residualCashPerShare": 3.8876,
+        "earningsBase": 8.338,
+        "residualCashVsEarningsBasePct": -53.3749,
+        "residualCashYieldAtPricePct": 1.3762
+      },
+      {
+        "symbol": "NASDAQ:NVDA",
+        "ownerCashPerShare": 2.3735,
+        "capexPerShare": 0.14,
+        "depreciationAmortizationPerShare": 0.062,
+        "capexToDepreciationAmortizationRatio": 2.2581,
+        "residualCashPerShare": 2.2955,
+        "earningsBase": 4.3171,
+        "residualCashVsEarningsBasePct": -46.8277,
+        "residualCashYieldAtPricePct": 1.6255
+      },
+      {
+        "symbol": "NASDAQ:MSFT",
+        "ownerCashPerShare": 14.7891,
+        "capexPerShare": 10.0531,
+        "depreciationAmortizationPerShare": 3.1948,
+        "capexToDepreciationAmortizationRatio": 3.1467,
+        "residualCashPerShare": 7.9308,
+        "earningsBase": 16.1157,
+        "residualCashVsEarningsBasePct": -50.7884,
+        "residualCashYieldAtPricePct": 1.754
+      },
+      {
+        "symbol": "NASDAQ:AMZN",
+        "ownerCashPerShare": 3.338,
+        "capexPerShare": 8.3141,
+        "depreciationAmortizationPerShare": 5.2119,
+        "capexToDepreciationAmortizationRatio": 1.5952,
+        "residualCashPerShare": 0.2358,
+        "earningsBase": 5.9117,
+        "residualCashVsEarningsBasePct": -96.0113,
+        "residualCashYieldAtPricePct": 0.0892
+      },
+      {
+        "symbol": "NASDAQ:AVGO",
+        "ownerCashPerShare": null,
+        "capexPerShare": null,
+        "depreciationAmortizationPerShare": null,
+        "capexToDepreciationAmortizationRatio": null,
+        "residualCashPerShare": null,
+        "earningsBase": 6.2805,
+        "residualCashVsEarningsBasePct": null,
+        "residualCashYieldAtPricePct": null
+      },
+      {
+        "symbol": "NASDAQ:META",
+        "ownerCashPerShare": 23.3022,
+        "capexPerShare": 17.2049,
+        "depreciationAmortizationPerShare": 5.8043,
+        "capexToDepreciationAmortizationRatio": 2.9642,
+        "residualCashPerShare": 11.9016,
+        "earningsBase": 23.09,
+        "residualCashVsEarningsBasePct": -48.4556,
+        "residualCashYieldAtPricePct": 1.6705
+      },
+      {
+        "symbol": "NASDAQ:TSLA",
+        "ownerCashPerShare": 2.2663,
+        "capexPerShare": 2.7376,
+        "depreciationAmortizationPerShare": 1.1863,
+        "capexToDepreciationAmortizationRatio": 2.3077,
+        "residualCashPerShare": 0.715,
+        "earningsBase": 2.0232,
+        "residualCashVsEarningsBasePct": -64.6599,
+        "residualCashYieldAtPricePct": 0.1818
+      },
+      {
+        "symbol": "NASDAQ:WMT",
+        "ownerCashPerShare": 2.7366,
+        "capexPerShare": 2.9352,
+        "depreciationAmortizationPerShare": 1.6126,
+        "capexToDepreciationAmortizationRatio": 1.8202,
+        "residualCashPerShare": 1.414,
+        "earningsBase": 2.5854,
+        "residualCashVsEarningsBasePct": -45.3083,
+        "residualCashYieldAtPricePct": 1.1611
+      },
+      {
+        "symbol": "NASDAQ:MU",
+        "ownerCashPerShare": 25.3901,
+        "capexPerShare": 16.1552,
+        "depreciationAmortizationPerShare": 7.5657,
+        "capexToDepreciationAmortizationRatio": 2.1353,
+        "residualCashPerShare": 16.8006,
+        "earningsBase": 26.7453,
+        "residualCashVsEarningsBasePct": -37.183,
+        "residualCashYieldAtPricePct": 2.0835
+      }
+    ]
+  },
+  "unchangedHeadline": {
+    "comparable": 190,
+    "pointEstimateAllowed": 190,
+    "marginOfSafetyNonnull": 187
+  }
+}

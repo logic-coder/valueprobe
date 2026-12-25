@@ -719,6 +719,7 @@ export function publishedValue (prepared, options = {}) {
   inputs.growthCappedByFundingRoe = v4.inputs.growthCappedByFundingRoe
   inputs.valueDrivers = v4.inputs.valueDrivers
   inputs.ownerCashBridge = v4.inputs.ownerCashBridge
+  inputs.ownerCashCapexEnvelope = v4.inputs.ownerCashCapexEnvelope
   inputs.costOfEquityDiagnostic = v4.inputs.costOfEquityDiagnostic
   inputs.model = v4.model === 'residual-income' ? POLICY_V1.model.financialInstitution : POLICY_V1.model.nonFinancial
   inputs.eps = v4.inputs.base
