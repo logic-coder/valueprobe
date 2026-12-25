@@ -56,6 +56,7 @@ const ALGORITHM_MODULES = [
   'src/lib/valuationV4.js',
   'src/lib/valuationContext.js',
   'src/lib/valueDrivers.js',
+  'src/lib/ownerCashBridge.js',
   'src/lib/currencyBasis.js',
   'src/lib/dcf.js',
   'src/lib/stockRecord.js',

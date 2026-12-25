@@ -5,6 +5,7 @@ import { assertPreparedStock } from './stockRecord.js'
 import { statementCurrencyOf, valuationCurrencyOf } from './currencyBasis.js'
 import { buildTrialContext, runValuation } from './valuationContext.js'
 import { ownerValueDrivers } from './valueDrivers.js'
+import { ownerCashBridge } from './ownerCashBridge.js'
 
 export const V4_POLICY = Object.freeze({
   version: 'v4-shadow-12',
@@ -458,6 +459,7 @@ export function evaluateV4 (prepared, { v3, roe: roeOverride = null, rates = nul
   const uncertain = reasons.some((reason) => !pointReasons.has(reason))
   const comparability = tiny ? 'non-comparable' : uncertain ? 'scenario' : 'comparable'
   const valueDrivers = ownerValueDrivers(pricedContext, mid, v3.price)
+  const ownerCash = canFadePayout ? ownerCashBridge(annual, base, v3.price, v3.asOf ?? null) : null
   const fundingRoeScenarios = []
   if (canFadePayout) {
     const seen = new Set()
@@ -544,6 +546,7 @@ export function evaluateV4 (prepared, { v3, roe: roeOverride = null, rates = nul
       growthRequested,
       growthCappedByFundingRoe,
       valueDrivers,
+      ownerCashBridge: ownerCash,
       years,
       yearsOfTerminalGrowth: inputs.yearsOfTerminalGrowth,
     },

@@ -1,0 +1,1425 @@
+
+> valueprobe@1.0.0 verify
+> npm run lint && npm run test && npm run test:real && npm run signals:check && npm run verify:data && npm run smoke:pages
+
+
+> valueprobe@1.0.0 lint
+> eslint .
+
+
+> valueprobe@1.0.0 test
+> vitest run
+
+
+ RUN  v2.1.9 D:/doc/AI/fairvalue
+
+ ✓ tests/unit/edgar-xbrl.test.js (51 tests) 36ms
+ ✓ tests/unit/policy.test.js (49 tests) 286ms
+ ✓ tests/unit/v4-ten-year-safety-margin.test.js (36 tests) 4866ms
+   ✓ ten-year cash safety-margin scoring > requires the registered seal before opening an independent final holdout 831ms
+   ✓ ten-year cash safety-margin scoring > matches every comparable development replay row and restores the reviewed positive signals 399ms
+   ✓ ten-year cash safety-margin scoring > scores a diagnostic only through the frozen-selection entry point 1607ms
+   ✓ ten-year cash safety-margin scoring > rejects diagnostic membership changes before scoring 825ms
+   ✓ ten-year cash safety-margin scoring > rejects altered diagnostic development training rows before scoring 630ms
+   ✓ ten-year cash safety-margin scoring > keeps the frozen diagnostic selection company-disjoint and the final holdout unscored 502ms
+ ✓ tests/unit/v4-research-validation.test.js (16 tests) 1040ms
+   ✓ v4 research panel adapter and walk-forward validation > keeps the fixed holdout unscored when its locked signal minimum is infeasible 445ms
+   ✓ v4 research panel adapter and walk-forward validation > blocks replacement when the sealed ten-year comparison is underpowered 499ms
+ ✓ tests/unit/valuationBase.test.js (42 tests) 14ms
+ ✓ tests/unit/v4-research-data-contract.test.js (24 tests) 456ms
+ ✓ tests/unit/valuation-v4.test.js (35 tests) 175ms
+ ✓ tests/unit/v4-independent-review.test.js (15 tests) 139ms
+ ✓ tests/unit/signal-policy.test.js (11 tests) 5162ms
+   ✓ production V4.4 comparable signal policy artifact > switches active and paused states with one shared CLI selector and is idempotent 3356ms
+   ✓ changes the production list when one v4 quote is tampered while the historical V4.3 replay stays fixed 502ms
+ ✓ tests/unit/dcf.test.js (46 tests) 25ms
+ ✓ tests/unit/real-companies-dynamic.test.js (27 tests) 101ms
+ ✓ tests/unit/snapshot-refresh.test.js (15 tests) 1337ms
+   ✓ incremental snapshot refresh > retries a transient 503 and does not retry a permanent 404 619ms
+   ✓ incremental snapshot refresh > bounds parallel supplier lanes when the refresh opts in 466ms
+ ✓ tests/unit/forecast-validation.test.js (8 tests) 35ms
+ ✓ tests/unit/dynamic-owner.test.js (15 tests) 7ms
+ ✓ tests/unit/eastmoney-statements.test.js (22 tests) 17ms
+ ✓ tests/unit/data-contract.test.js (15 tests) 456ms
+ ✓ tests/unit/registry.test.js (19 tests) 9ms
+ ✓ tests/unit/copy-policy.test.js (18 tests) 105ms
+ ✓ tests/unit/band.test.js (16 tests) 15ms
+ ✓ tests/unit/official-growth.test.js (20 tests) 9ms
+ ✓ tests/unit/real-companies.test.js (17 tests) 75ms
+ ✓ tests/unit/publish-gate.test.js (16 tests) 8ms
+ ✓ tests/unit/measure.test.js (28 tests) 8ms
+ ✓ tests/unit/valuation-delivery.test.js (6 tests) 2650ms
+   ✓ suppresses default margins for scenario and non-comparable values in both delivery views 345ms
+   ✓ suppresses unit_unverified margins even when the model allows a point estimate 327ms
+   ✓ binds the signal artifact to its release and refuses invalid or stale selections 1685ms
+ ✓ tests/unit/comparison-eligibility.test.js (16 tests) 7ms
+ ✓ tests/unit/pit-panel-2015.test.js (12 tests) 19ms
+ ✓ tests/unit/v4-market-inputs.test.js (14 tests) 16ms
+ ✓ tests/unit/v4-unit-time-reconciliation.test.js (11 tests) 78ms
+ ✓ tests/unit/v4-identity-audit.test.js (9 tests) 78ms
+ ✓ tests/unit/v4-go-readiness.test.js (9 tests) 1438ms
+   ✓ v4-go-readiness > current artifacts: ready=false with release sample failures and independent review recorded 465ms
+ ✓ tests/unit/official-base.test.js (14 tests) 20ms
+ ✓ tests/unit/financialInstitution.test.js (17 tests) 31ms
+ ✓ tests/unit/valuation-v4-research.test.js (13 tests) 8ms
+ ✓ tests/unit/value-drivers.test.js (7 tests) 61ms
+ ✓ tests/unit/sec-filing-fallback.test.js (6 tests) 7ms
+ ✓ tests/unit/assumptions.test.js (17 tests) 6ms
+ ✓ tests/unit/signal-batch.test.js (2 tests) 10646ms
+   ✓ staged snapshot signal batch > derives both arms, margins and the selected download from one changed quote batch 5499ms
+   ✓ staged snapshot signal batch > keeps the pause through a refresh, replaces its retained list, and restores byte-exactly 5146ms
+ ✓ tests/unit/valuation-context.test.js (8 tests) 337ms
+ ✓ tests/unit/v44-spy2011-one-shot.test.js (5 tests) 135ms
+ ✓ tests/unit/p3-consistency.test.js (9 tests) 37ms
+ ✓ tests/unit/incremental-return.test.js (14 tests) 13ms
+ ✓ tests/unit/stock-record.test.js (7 tests) 14ms
+ ✓ tests/unit/production-signal-consistency.test.js (4 tests) 189ms
+ ✓ tests/unit/v4-identity-rescore.test.js (5 tests) 14ms
+ ✓ tests/unit/riskFree.test.js (12 tests) 13ms
+ ✓ tests/unit/earnings-cash-paths.test.js (14 tests) 5ms
+ ✓ tests/unit/snapshot.test.js (11 tests) 11ms
+ ✓ tests/unit/currency-basis.test.js (4 tests) 148ms
+ ✓ tests/unit/standardization-bundle.test.js (5 tests) 1013ms
+   ✓ explicit standardized bundle (W4) > keeps all 1,119 snapshot values stable when rebuilt from the standard bundle 950ms
+ ✓ tests/unit/forward-shadow-ledger.test.js (5 tests) 56ms
+ ✓ tests/unit/unreconciled-units.test.js (7 tests) 33ms
+ ✓ tests/unit/owner-cash-bridge.test.js (4 tests) 30ms
+ ✓ tests/unit/quote-reverse.test.js (7 tests) 4ms
+ ✓ tests/unit/valuation-research.test.js (6 tests) 9ms
+ ✓ tests/unit/verified-earnings.test.js (9 tests) 12ms
+ ✓ tests/unit/release-claim.test.js (6 tests) 13ms
+ ✓ tests/unit/watchlistView.test.js (7 tests) 10ms
+ ✓ tests/unit/research-kernel.test.js (8 tests) 5ms
+ ✓ tests/unit/terminal.test.js (7 tests) 11ms
+ ✓ tests/unit/v4-route-proof.test.js (5 tests) 4ms
+ ✓ tests/unit/sensitivity.test.js (8 tests) 11ms
+ ✓ tests/unit/display.test.js (7 tests) 8ms
+ ✓ tests/unit/growth-input.test.js (7 tests) 3ms
+ ✓ tests/unit/circuit.test.js (8 tests) 4ms
+ ✓ tests/unit/v4-entry-claim-events.test.js (4 tests) 15ms
+ ✓ tests/unit/dcfStore.test.js (5 tests) 6ms
+ ✓ tests/unit/v4-funding-consistency.test.js (4 tests) 32ms
+ ✓ tests/unit/refused-value-contract.test.js (2 tests) 75ms
+ ✓ tests/unit/api.test.js (6 tests) 15ms
+ ✓ tests/unit/fx.test.js (6 tests) 7ms
+ ✓ tests/unit/v4-currency-replay.test.js (4 tests) 7ms
+ ✓ tests/unit/midcap-2013-v43-supplemental.test.js (3 tests) 3ms
+ ✓ tests/unit/v4-refused-root-cause.test.js (5 tests) 13ms
+ ✓ tests/unit/valuationCharts.test.js (6 tests) 4ms
+ ✓ tests/unit/trailing-eps-evidence.test.js (16 tests) 4ms
+ ✓ tests/unit/symbolInput.test.js (6 tests) 4ms
+ ✓ tests/unit/shareholder-claims.test.js (4 tests) 4ms
+ ✓ tests/unit/locale-usage.test.js (3 tests) 62ms
+ ✓ tests/unit/v4-entry-cash-transition.test.js (4 tests) 11ms
+ ✓ tests/unit/f10-financial-improvements.test.js (1 test) 20ms
+ ✓ tests/unit/v4-published-outcome.test.js (3 tests) 26ms
+ ✓ tests/unit/format.test.js (10 tests) 3ms
+ ✓ tests/unit/reverse-funding.test.js (3 tests) 11ms
+ ✓ tests/unit/multiples.test.js (7 tests) 3ms
+ ✓ tests/unit/v4-option3-v43-release-verify.test.js (3 tests) 26ms
+ ✓ tests/unit/v44-forward-shadow.test.js (2 tests) 5ms
+ ✓ tests/unit/v44-spy2011-exploratory.test.js (2 tests) 3ms
+ ✓ tests/unit/refusal-semantics.test.js (3 tests) 54ms
+ ✓ tests/unit/watchlist.test.js (5 tests) 5ms
+ ✓ tests/unit/chartBasis.test.js (3 tests) 3ms
+ ✓ tests/unit/limiter.test.js (5 tests) 3ms
+ ✓ tests/unit/v4-identity-corrected-synthesis.test.js (2 tests) 4ms
+ ✓ tests/unit/v4-unit-refusal-audit.test.js (3 tests) 12ms
+ ✓ tests/unit/transport.test.js (5 tests) 4ms
+ ✓ tests/unit/validate.test.js (6 tests) 3ms
+ ✓ tests/unit/kernel-parity.test.js (8 tests) 6ms
+ ✓ tests/unit/financials.test.js (4 tests) 3ms
+ ✓ tests/unit/v4-stage3-subgroup.test.js (4 tests) 3ms
+ ✓ tests/unit/dataState.test.js (5 tests) 8ms
+ ✓ tests/unit/v4-evidence-gap-ledger.test.js (2 tests) 4ms
+ ✓ tests/unit/v3-freeze-regression.test.js (3 tests) 517ms
+   ✓ v3 historical control (governance G2) > can still be rebuilt deterministically from the restored v3-facing snapshot fields 512ms
+ ✓ tests/unit/scenarios.test.js (6 tests) 3ms
+ ✓ tests/unit/upload-gate.test.js (3 tests) 2ms
+ ✓ tests/unit/v43-monitor.test.js (2 tests) 3ms
+ ✓ tests/unit/v43-structural-diagnosis.test.js (2 tests) 3ms
+ ✓ tests/unit/peers.test.js (5 tests) 4ms
+ ✓ tests/unit/arith.test.js (5 tests) 3ms
+ ✓ tests/unit/watchlistCsv.test.js (3 tests) 7ms
+ ✓ tests/unit/candidate-valuation.test.js (4 tests) 3ms
+ ✓ tests/unit/coverage.test.js (5 tests) 3ms
+ ✓ tests/unit/v43-power-robustness.test.js (2 tests) 3ms
+ ✓ tests/unit/eastmoney-secid.test.js (2 tests) 18ms
+ ✓ tests/unit/skip.test.js (3 tests) 3ms
+ ✓ tests/unit/recent.test.js (3 tests) 4ms
+ ✓ tests/unit/markets.test.js (4 tests) 4ms
+ ✓ tests/unit/storage.test.js (2 tests) 4ms
+ ✓ tests/unit/axis.test.js (4 tests) 2ms
+ ✓ tests/unit/wacc.test.js (4 tests) 2ms
+ ✓ tests/unit/compare.test.js (3 tests) 4ms
+ ✓ tests/unit/v4-source-facts.test.js (1 test) 5ms
+ ✓ tests/unit/preferences.test.js (2 tests) 4ms
+ ✓ tests/unit/compareList.test.js (2 tests) 4ms
+ ✓ tests/unit/cache.test.js (4 tests) 5ms
+ ✓ tests/unit/v43-evidence-audit.test.js (1 test) 373ms
+   ✓ V4.3 consolidated evidence audit > passes all sealed, rebuild, forward-shadow, monitor and cutover checks 372ms
+ ✓ tests/unit/trend.test.js (2 tests) 3ms
+ ✓ tests/unit/symbolPreference.test.js (1 test) 2ms
+
+ Test Files  126 passed (126)
+      Tests  1155 passed (1155)
+   Start at  12:51:50
+   Duration  155.84s (transform 1.48s, setup 0ms, collect 7.67s, tests 33.05s, environment 87.89s, prepare 6.98s)
+
+
+> valueprobe@1.0.0 test:real
+> vitest run tests/unit/real-companies.test.js
+
+
+ RUN  v2.1.9 D:/doc/AI/fairvalue
+
+ ✓ tests/unit/real-companies.test.js (17 tests) 99ms
+
+ Test Files  1 passed (1)
+      Tests  17 passed (17)
+   Start at  12:54:27
+   Duration  1.55s (transform 117ms, setup 0ms, collect 258ms, tests 99ms, environment 871ms, prepare 68ms)
+
+
+> valueprobe@1.0.0 signals:check
+> node scripts/signal-policy.mjs --check
+
+{"ok":true,"state":"paused","summary":{"universe":1119,"valued":893,"v3Positive":223,"signals":0,"pointEstimateAllowedSignals":0,"bothArmsComparableSignals":0,"removedFromV3Positive":184,"legacyV43Signals":138,"legacyPointEstimateAllowedSignals":88,"removedFromLegacyV43":107,"addedVsLegacyV43":8,"retainedSignals":39}}
+
+> valueprobe@1.0.0 verify:data
+> vite-node scripts/verify-data.mjs
+
+ok   UTF-8 validation — all text files valid
+ok   policy hash pinned — 5701aa3c2f35…
+ok   artifact reproducible — public/data/intrinsic/v4.json
+ok   current v3 comparator reproducible — 5c2a3859dd76…
+ok   v3 historical digest pinned — bea6d5d8f921…
+ok   selected signal policy — paused 0 current / 39 retained
+ok   artifact fresh — 2026-12-24 (1d)
+ok   publish state — rebuilt batch c4e27f582f35… mode intrinsic
+ok   publish upstream check — inherited 2026-12-22T09:04:41.069Z
+ok   rate CNY — 1.5054% 2026-12-18
+ok   rate USD — 4.98% 2026-12-18
+ok   rate HKD — 4.98% 2026-12-18 proxy USD
+ok   universe declared = committed — 1119 symbols
+ok   catalog matches files
+ok   artifact entries match files
+ok   artifact universe counts
+ok   manifest hashes — 1123 files
+ok   reason and warning codes known
+ok   entries carry inputs and a rate row
+ok   snapshot schema — 1119 files
+ok   snapshot quote units reconciled
+ok   refused unit inputs withheld
+ok   official growth matches toStock
+ok   cross-listing report — 10 pairs
+ok   cross-listing gap review — no unreviewed value gap over 25%
+     cross-listing input mismatches: BYD, PING_AN, SMIC
+ok   independent recompute — 601398, AAPL, TSM
+
+data gate: all checks passed
+
+> valueprobe@1.0.0 smoke:pages
+> node scripts/pages-smoke.mjs
+
+[smoke] building dist with VITE_BASE=/valueprobe/
+vite v5.4.21 building for production...
+transforming...
+✓ 232 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-V.json             1.05 kB │ gzip:   0.54 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-FIG.json           1.07 kB │ gzip:   0.55 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-SKYD.json          1.07 kB │ gzip:   0.56 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-MSTR.json        1.08 kB │ gzip:   0.56 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-NTSK.json        1.08 kB │ gzip:   0.56 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-SF.json            1.08 kB │ gzip:   0.56 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-CRWV.json        1.08 kB │ gzip:   0.56 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-GLXY.json        1.08 kB │ gzip:   0.57 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-TEM.json         1.08 kB │ gzip:   0.56 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-SITM.json        1.08 kB │ gzip:   0.56 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-ARES.json          1.08 kB │ gzip:   0.57 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-QSR.json           1.08 kB │ gzip:   0.56 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-NAVN.json        1.09 kB │ gzip:   0.56 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-HZN.json           1.09 kB │ gzip:   0.57 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-COKE.json        1.09 kB │ gzip:   0.56 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-HNGE.json          1.09 kB │ gzip:   0.57 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-DBX.json         1.09 kB │ gzip:   0.57 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-VMRK.json          1.09 kB │ gzip:   0.58 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-CHYM.json        1.10 kB │ gzip:   0.57 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-FOXA.json        1.10 kB │ gzip:   0.58 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-KMB.json         1.10 kB │ gzip:   0.57 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-SUPN.json        1.10 kB │ gzip:   0.58 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-FWONA.json       1.10 kB │ gzip:   0.58 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-SNDK.json        1.10 kB │ gzip:   0.58 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-HGTY.json          1.11 kB │ gzip:   0.57 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-KNTK.json          1.11 kB │ gzip:   0.58 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-TKO.json           1.11 kB │ gzip:   0.58 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-EQX.json           1.11 kB │ gzip:   0.59 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-BBUC.json          1.12 kB │ gzip:   0.58 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-CVNA.json          1.12 kB │ gzip:   0.59 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-IX.json            1.12 kB │ gzip:   0.59 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-RKT.json           1.12 kB │ gzip:   0.59 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-TCOM.json        1.13 kB │ gzip:   0.59 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-TPG.json         1.13 kB │ gzip:   0.59 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-CRCL.json          1.13 kB │ gzip:   0.60 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-WF.json            1.13 kB │ gzip:   0.59 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-VNOM.json        1.14 kB │ gzip:   0.60 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-EGO.json           1.14 kB │ gzip:   0.60 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-LB.json            1.14 kB │ gzip:   0.60 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-AMX.json           1.15 kB │ gzip:   0.60 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-BCH.json           1.15 kB │ gzip:   0.60 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-PKX.json           1.17 kB │ gzip:   0.61 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-SBS.json           1.18 kB │ gzip:   0.62 kB
+dist/data/valuation/af5f0daad59bba4fe12e/HKSE-09866.json         1.99 kB │ gzip:   0.92 kB
+dist/data/valuation/af5f0daad59bba4fe12e/HKSE-09868.json         1.99 kB │ gzip:   0.94 kB
+dist/data/valuation/af5f0daad59bba4fe12e/HKSE-06160.json         2.00 kB │ gzip:   0.96 kB
+dist/data/valuation/af5f0daad59bba4fe12e/HKSE-09626.json         2.01 kB │ gzip:   0.95 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-BEPC.json          2.01 kB │ gzip:   0.92 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-MPLX.json          2.01 kB │ gzip:   0.92 kB
+dist/data/valuation/af5f0daad59bba4fe12e/HKSE-00268.json         2.02 kB │ gzip:   0.98 kB
+dist/data/valuation/af5f0daad59bba4fe12e/HKSE-00960.json         2.04 kB │ gzip:   1.01 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-WMG.json         2.04 kB │ gzip:   0.94 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-VSAT.json        2.04 kB │ gzip:   0.94 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-MAC.json           2.04 kB │ gzip:   0.95 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-BMNR.json          2.05 kB │ gzip:   0.94 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-ADT.json           2.05 kB │ gzip:   0.95 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-IMVT.json        2.05 kB │ gzip:   0.95 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-XMTR.json        2.06 kB │ gzip:   0.95 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-TWLO.json          2.06 kB │ gzip:   0.96 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-ZS.json          2.06 kB │ gzip:   0.97 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-HR.json            2.06 kB │ gzip:   0.96 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-SYRE.json        2.06 kB │ gzip:   0.97 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-VTRS.json        2.06 kB │ gzip:   0.97 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-W.json             2.06 kB │ gzip:   0.97 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-RBRK.json          2.07 kB │ gzip:   0.95 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-PCVX.json        2.07 kB │ gzip:   0.97 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-RNG.json           2.07 kB │ gzip:   0.97 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-BLCO.json          2.07 kB │ gzip:   0.97 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-U.json             2.07 kB │ gzip:   0.98 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-IBRX.json        2.07 kB │ gzip:   0.96 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-QXO.json           2.07 kB │ gzip:   0.97 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-LITE.json        2.07 kB │ gzip:   0.97 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-DKNG.json        2.08 kB │ gzip:   0.98 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-APG.json           2.08 kB │ gzip:   0.97 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-KOD.json         2.08 kB │ gzip:   0.98 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-SMMT.json        2.08 kB │ gzip:   0.97 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-GKOS.json          2.08 kB │ gzip:   0.98 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-BBIO.json        2.08 kB │ gzip:   0.97 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-GTLB.json        2.08 kB │ gzip:   0.98 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-LINE.json        2.08 kB │ gzip:   0.98 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-SAIL.json        2.08 kB │ gzip:   0.97 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-S.json             2.08 kB │ gzip:   0.97 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-SJM.json           2.08 kB │ gzip:   0.98 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-SNOW.json          2.08 kB │ gzip:   0.98 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-RVMD.json        2.08 kB │ gzip:   0.97 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-FROG.json        2.08 kB │ gzip:   0.98 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-BA.json            2.08 kB │ gzip:   1.00 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-NET.json           2.08 kB │ gzip:   0.98 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-ARWR.json        2.08 kB │ gzip:   0.97 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-GSAT.json        2.08 kB │ gzip:   0.98 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-NTRA.json        2.08 kB │ gzip:   0.99 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-MRNA.json        2.08 kB │ gzip:   0.98 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-TXG.json         2.08 kB │ gzip:   0.98 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-ZG.json          2.08 kB │ gzip:   0.98 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-CZR.json         2.08 kB │ gzip:   0.99 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-RBLX.json          2.08 kB │ gzip:   0.99 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-CGON.json        2.09 kB │ gzip:   0.98 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-SRRK.json        2.09 kB │ gzip:   0.97 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-TTAN.json        2.09 kB │ gzip:   0.98 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-ELAN.json          2.09 kB │ gzip:   0.97 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-INSM.json        2.09 kB │ gzip:   0.98 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-RKLB.json        2.09 kB │ gzip:   0.98 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-IONQ.json          2.09 kB │ gzip:   0.98 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-RIOT.json        2.09 kB │ gzip:   0.98 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-VRNS.json        2.09 kB │ gzip:   0.99 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-AHR.json           2.09 kB │ gzip:   1.00 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-BEP.json           2.09 kB │ gzip:   0.98 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-KVYO.json          2.09 kB │ gzip:   0.98 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-PATH.json          2.09 kB │ gzip:   0.99 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-RDDT.json          2.09 kB │ gzip:   0.99 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-AUR.json         2.09 kB │ gzip:   0.98 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-GRAB.json        2.09 kB │ gzip:   0.97 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-PCOR.json          2.09 kB │ gzip:   0.99 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-CYTK.json        2.09 kB │ gzip:   0.99 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-PRAX.json        2.09 kB │ gzip:   0.98 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-IOT.json           2.09 kB │ gzip:   0.99 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-COMP.json          2.09 kB │ gzip:   0.99 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-ALAB.json        2.09 kB │ gzip:   0.99 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-AXSM.json        2.09 kB │ gzip:   0.99 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-KYMR.json        2.09 kB │ gzip:   0.99 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-SLAB.json        2.09 kB │ gzip:   0.98 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-SMTC.json        2.09 kB │ gzip:   0.98 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-GH.json          2.10 kB │ gzip:   0.99 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-RIVN.json        2.10 kB │ gzip:   0.99 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-BRX.json           2.10 kB │ gzip:   0.99 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-OSCR.json          2.10 kB │ gzip:   0.99 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-MDB.json         2.10 kB │ gzip:   0.99 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-MIRM.json        2.10 kB │ gzip:   1.00 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-TRMB.json        2.10 kB │ gzip:   1.01 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-BAX.json           2.10 kB │ gzip:   0.99 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-IFF.json           2.10 kB │ gzip:   1.00 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-MDGL.json        2.10 kB │ gzip:   0.98 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-TTWO.json        2.10 kB │ gzip:   0.99 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-TWST.json        2.10 kB │ gzip:   0.99 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-RYTM.json        2.10 kB │ gzip:   0.99 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-BE.json            2.10 kB │ gzip:   1.00 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-CRWD.json        2.10 kB │ gzip:   0.99 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-INTC.json        2.10 kB │ gzip:   1.00 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-TEAM.json        2.10 kB │ gzip:   0.99 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-MOS.json           2.11 kB │ gzip:   1.02 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-CARR.json          2.11 kB │ gzip:   1.02 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-D.json             2.11 kB │ gzip:   1.01 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-FR.json            2.11 kB │ gzip:   1.00 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-AMRX.json        2.11 kB │ gzip:   1.02 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-ORKA.json        2.11 kB │ gzip:   0.99 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-BIO.json           2.11 kB │ gzip:   1.04 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-AAL.json         2.12 kB │ gzip:   1.02 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-CRBG.json          2.12 kB │ gzip:   1.00 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-TEVA.json          2.12 kB │ gzip:   1.03 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-MSGK.json          2.12 kB │ gzip:   1.03 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-PSX.json           2.12 kB │ gzip:   1.02 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-SNAP.json          2.12 kB │ gzip:   1.01 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-ECHO.json        2.12 kB │ gzip:   1.02 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-APO.json           2.12 kB │ gzip:   1.03 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-ZETA.json          2.12 kB │ gzip:   1.01 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-ALNY.json        2.13 kB │ gzip:   1.02 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-EQH.json           2.13 kB │ gzip:   1.00 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-RGA.json           2.13 kB │ gzip:   1.02 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-ACI.json           2.13 kB │ gzip:   1.03 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-BKNG.json        2.13 kB │ gzip:   1.02 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-ARE.json           2.13 kB │ gzip:   1.00 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-O.json             2.13 kB │ gzip:   1.03 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-CWST.json        2.13 kB │ gzip:   1.04 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-MOH.json           2.13 kB │ gzip:   1.04 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-CBC.json         2.13 kB │ gzip:   1.01 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-BKR.json         2.14 kB │ gzip:   1.02 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-COHR.json          2.14 kB │ gzip:   1.04 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-AIG.json           2.14 kB │ gzip:   1.01 kB
+dist/data/valuation/af5f0daad59bba4fe12e/SZSE-002304.json        2.14 kB │ gzip:   1.07 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-PFG.json         2.14 kB │ gzip:   1.02 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-ILMN.json        2.14 kB │ gzip:   1.05 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-AA.json            2.15 kB │ gzip:   1.06 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-TXNM.json          2.15 kB │ gzip:   1.04 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-GE.json            2.15 kB │ gzip:   1.05 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-AIZ.json           2.15 kB │ gzip:   1.04 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-VTR.json           2.15 kB │ gzip:   1.05 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-GILD.json        2.16 kB │ gzip:   1.06 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-MKL.json           2.16 kB │ gzip:   1.06 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-PGR.json           2.16 kB │ gzip:   1.05 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-WELL.json          2.16 kB │ gzip:   1.07 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-BMRN.json        2.18 kB │ gzip:   1.07 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-FCNCA.json       2.19 kB │ gzip:   1.08 kB
+dist/index.html                                                  2.65 kB │ gzip:   1.46 kB
+dist/data/valuation/af5f0daad59bba4fe12e/SHSE-601166.json        4.74 kB │ gzip:   1.83 kB
+dist/data/valuation/af5f0daad59bba4fe12e/SHSE-601328.json        4.75 kB │ gzip:   1.84 kB
+dist/data/valuation/af5f0daad59bba4fe12e/SHSE-601288.json        4.82 kB │ gzip:   1.89 kB
+dist/data/valuation/af5f0daad59bba4fe12e/SHSE-601939.json        4.82 kB │ gzip:   1.89 kB
+dist/data/valuation/af5f0daad59bba4fe12e/SHSE-601988.json        4.82 kB │ gzip:   1.88 kB
+dist/data/valuation/af5f0daad59bba4fe12e/SHSE-601398.json        4.82 kB │ gzip:   1.89 kB
+dist/data/valuation/af5f0daad59bba4fe12e/SZSE-000001.json        4.82 kB │ gzip:   1.89 kB
+dist/data/valuation/af5f0daad59bba4fe12e/SHSE-600000.json        4.83 kB │ gzip:   1.92 kB
+dist/data/valuation/af5f0daad59bba4fe12e/SHSE-600036.json        4.84 kB │ gzip:   1.91 kB
+dist/data/valuation/af5f0daad59bba4fe12e/SHSE-601318.json        4.85 kB │ gzip:   1.92 kB
+dist/data/valuation/af5f0daad59bba4fe12e/SHSE-600016.json        4.85 kB │ gzip:   1.93 kB
+dist/data/valuation/af5f0daad59bba4fe12e/SHSE-601601.json        4.86 kB │ gzip:   1.94 kB
+dist/data/valuation/af5f0daad59bba4fe12e/SHSE-600030.json        4.87 kB │ gzip:   1.93 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-TFC.json           4.87 kB │ gzip:   1.84 kB
+dist/data/valuation/af5f0daad59bba4fe12e/SHSE-601628.json        4.88 kB │ gzip:   1.95 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-USB.json           4.88 kB │ gzip:   1.84 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-WAL.json           4.89 kB │ gzip:   1.85 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-KEY.json           4.89 kB │ gzip:   1.86 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-AGNC.json        4.89 kB │ gzip:   1.87 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-CFG.json           4.90 kB │ gzip:   1.85 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-ARCC.json        4.90 kB │ gzip:   1.84 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-C.json             4.90 kB │ gzip:   1.84 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-RF.json            4.90 kB │ gzip:   1.85 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-VLY.json         4.91 kB │ gzip:   1.85 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-OMF.json           4.91 kB │ gzip:   1.86 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-NLY.json           4.91 kB │ gzip:   1.88 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-ORI.json           4.92 kB │ gzip:   1.88 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-PNC.json           4.94 kB │ gzip:   1.88 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-LNC.json           4.94 kB │ gzip:   1.89 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-PRU.json           4.95 kB │ gzip:   1.91 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-RNR.json           4.96 kB │ gzip:   1.90 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-EG.json            4.96 kB │ gzip:   1.90 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-JXN.json           4.96 kB │ gzip:   1.90 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-GS.json            4.96 kB │ gzip:   1.89 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-FITB.json          4.96 kB │ gzip:   1.91 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-PNFP.json          4.97 kB │ gzip:   1.90 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-SYF.json           4.97 kB │ gzip:   1.92 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-ALL.json           4.97 kB │ gzip:   1.93 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-BAC.json           4.97 kB │ gzip:   1.90 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-ALLY.json          4.97 kB │ gzip:   1.93 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-FNB.json           4.98 kB │ gzip:   1.91 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-CB.json            4.98 kB │ gzip:   1.92 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-MTB.json           4.98 kB │ gzip:   1.93 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-AFL.json           4.99 kB │ gzip:   1.93 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-MS.json            4.99 kB │ gzip:   1.94 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-SSB.json           4.99 kB │ gzip:   1.94 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-ACT.json         4.99 kB │ gzip:   1.93 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-BOKF.json        4.99 kB │ gzip:   1.93 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-HOMB.json          4.99 kB │ gzip:   1.93 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-IBKR.json        4.99 kB │ gzip:   1.95 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-PB.json            4.99 kB │ gzip:   1.93 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-WFC.json           5.00 kB │ gzip:   1.94 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-CINF.json        5.00 kB │ gzip:   1.93 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-CBSH.json        5.00 kB │ gzip:   1.92 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-AXS.json           5.00 kB │ gzip:   1.94 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-JPM.json           5.01 kB │ gzip:   1.95 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-FNF.json           5.01 kB │ gzip:   1.95 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-UMBF.json        5.01 kB │ gzip:   1.96 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-NTRS.json        5.02 kB │ gzip:   1.95 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-HBAN.json        5.02 kB │ gzip:   1.93 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-TRV.json           5.02 kB │ gzip:   1.95 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-STT.json           5.03 kB │ gzip:   1.97 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-BNY.json           5.03 kB │ gzip:   1.97 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-ACGL.json        5.03 kB │ gzip:   1.97 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-COF.json           5.03 kB │ gzip:   1.99 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-SCHW.json          5.04 kB │ gzip:   1.98 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-PRI.json           5.04 kB │ gzip:   1.97 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-AXP.json           5.04 kB │ gzip:   1.98 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-MET.json           5.05 kB │ gzip:   1.97 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-HIG.json           5.05 kB │ gzip:   1.98 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-CI.json            5.11 kB │ gzip:   1.93 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-ROP.json         5.13 kB │ gzip:   1.94 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-LOAR.json          5.14 kB │ gzip:   1.94 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-ZWS.json           5.14 kB │ gzip:   1.96 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-OR.json            5.15 kB │ gzip:   1.93 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-AN.json            5.15 kB │ gzip:   1.96 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-FNV.json           5.16 kB │ gzip:   1.96 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-IRM.json           5.19 kB │ gzip:   1.99 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-ORCL.json          5.20 kB │ gzip:   2.01 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-WPM.json           5.21 kB │ gzip:   2.00 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-JBTM.json          5.24 kB │ gzip:   2.01 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-LPLA.json        5.25 kB │ gzip:   2.04 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-MAS.json           5.26 kB │ gzip:   2.01 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-MCHP.json        5.26 kB │ gzip:   2.02 kB
+dist/data/valuation/af5f0daad59bba4fe12e/HKSE-02318.json         5.27 kB │ gzip:   2.07 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-KDP.json         5.27 kB │ gzip:   2.01 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-FIS.json           5.28 kB │ gzip:   2.06 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-CHD.json           5.28 kB │ gzip:   2.05 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-LMT.json           5.28 kB │ gzip:   2.04 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-MKSI.json        5.28 kB │ gzip:   2.05 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-RAL.json           5.29 kB │ gzip:   2.02 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-PRMB.json          5.29 kB │ gzip:   2.05 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-EMR.json           5.29 kB │ gzip:   2.02 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-KHC.json           5.29 kB │ gzip:   2.02 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-IEX.json           5.30 kB │ gzip:   2.01 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-H.json             5.30 kB │ gzip:   2.03 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-RVTY.json          5.30 kB │ gzip:   2.04 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-GDDY.json          5.30 kB │ gzip:   2.03 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-DHR.json           5.30 kB │ gzip:   2.02 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-MMM.json           5.30 kB │ gzip:   2.05 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-GEN.json         5.30 kB │ gzip:   2.06 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-ETSY.json          5.30 kB │ gzip:   2.05 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-OWL.json           5.30 kB │ gzip:   2.04 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-TAP.json           5.30 kB │ gzip:   2.04 kB
+dist/data/valuation/af5f0daad59bba4fe12e/HKSE-03988.json         5.31 kB │ gzip:   2.09 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-Q.json             5.31 kB │ gzip:   2.05 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-CBRE.json          5.31 kB │ gzip:   2.02 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-HPE.json           5.31 kB │ gzip:   2.02 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-GIS.json           5.31 kB │ gzip:   2.04 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-GEHC.json        5.31 kB │ gzip:   2.08 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-J.json             5.31 kB │ gzip:   2.05 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-BOX.json           5.31 kB │ gzip:   2.04 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-FDXF.json          5.31 kB │ gzip:   2.04 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-ARMK.json          5.31 kB │ gzip:   2.02 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-HPQ.json           5.31 kB │ gzip:   2.05 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-SCI.json           5.31 kB │ gzip:   2.03 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-LHX.json           5.32 kB │ gzip:   2.07 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-AVTR.json          5.32 kB │ gzip:   2.05 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-HD.json            5.32 kB │ gzip:   2.03 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-TFX.json           5.32 kB │ gzip:   2.07 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-CAG.json           5.32 kB │ gzip:   2.05 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-CHDN.json        5.32 kB │ gzip:   2.07 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-PAGP.json        5.32 kB │ gzip:   2.04 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-HON.json         5.32 kB │ gzip:   2.01 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-EFX.json           5.32 kB │ gzip:   2.04 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-ADSK.json        5.33 kB │ gzip:   2.08 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-BDX.json           5.33 kB │ gzip:   2.10 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-CCI.json           5.33 kB │ gzip:   2.07 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-CROX.json        5.33 kB │ gzip:   2.06 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-HSIC.json        5.33 kB │ gzip:   2.04 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-DOCN.json          5.33 kB │ gzip:   2.07 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-CL.json            5.33 kB │ gzip:   2.08 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-EPD.json           5.33 kB │ gzip:   2.01 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-SGI.json           5.33 kB │ gzip:   2.04 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-WEX.json           5.33 kB │ gzip:   2.05 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-NRG.json           5.33 kB │ gzip:   2.04 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-HAS.json         5.33 kB │ gzip:   2.07 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-TRU.json           5.33 kB │ gzip:   2.06 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-SOLV.json          5.34 kB │ gzip:   2.06 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-BLK.json           5.34 kB │ gzip:   2.06 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-MO.json            5.34 kB │ gzip:   2.08 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-SARO.json          5.34 kB │ gzip:   2.06 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-SNPS.json        5.34 kB │ gzip:   2.08 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-RRX.json           5.34 kB │ gzip:   2.10 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-TMO.json           5.34 kB │ gzip:   2.04 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-MIDD.json        5.35 kB │ gzip:   2.06 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-PANW.json        5.35 kB │ gzip:   2.06 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-CCK.json           5.35 kB │ gzip:   2.07 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-OUT.json           5.35 kB │ gzip:   2.04 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-SBUX.json        5.35 kB │ gzip:   2.09 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-DGX.json           5.35 kB │ gzip:   2.08 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-JNJ.json           5.35 kB │ gzip:   2.05 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-OC.json            5.35 kB │ gzip:   2.07 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-RYAN.json          5.35 kB │ gzip:   2.06 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-AVY.json           5.35 kB │ gzip:   2.05 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-EL.json            5.35 kB │ gzip:   2.06 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-CPB.json         5.35 kB │ gzip:   2.09 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-RTX.json           5.35 kB │ gzip:   2.11 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-BLDR.json          5.35 kB │ gzip:   2.07 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-LYV.json           5.35 kB │ gzip:   2.08 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-AGI.json           5.36 kB │ gzip:   2.04 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-WYNN.json        5.36 kB │ gzip:   2.08 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-OMC.json           5.36 kB │ gzip:   2.08 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-FTV.json           5.36 kB │ gzip:   2.10 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-WH.json            5.36 kB │ gzip:   2.10 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-DPZ.json         5.36 kB │ gzip:   2.07 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-PG.json            5.36 kB │ gzip:   2.05 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-PAYX.json        5.37 kB │ gzip:   2.07 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-VST.json           5.37 kB │ gzip:   2.08 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-BTSG.json        5.37 kB │ gzip:   2.08 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-PNR.json           5.37 kB │ gzip:   2.07 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-USFD.json          5.37 kB │ gzip:   2.08 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-CSCO.json        5.37 kB │ gzip:   2.06 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-WTW.json         5.37 kB │ gzip:   2.08 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-NOC.json           5.37 kB │ gzip:   2.06 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-VFC.json           5.37 kB │ gzip:   2.06 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-FBIN.json          5.37 kB │ gzip:   2.12 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-BMY.json           5.37 kB │ gzip:   2.07 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-ELF.json           5.37 kB │ gzip:   2.11 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-ESI.json           5.37 kB │ gzip:   2.09 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-AME.json           5.37 kB │ gzip:   2.08 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-ENTG.json        5.38 kB │ gzip:   2.11 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-MDLZ.json        5.38 kB │ gzip:   2.11 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-JCI.json           5.38 kB │ gzip:   2.08 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-DELL.json          5.38 kB │ gzip:   2.08 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-VNT.json           5.38 kB │ gzip:   2.07 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-GPC.json           5.38 kB │ gzip:   2.12 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-LH.json            5.38 kB │ gzip:   2.12 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-CDW.json         5.38 kB │ gzip:   2.08 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-CQP.json           5.38 kB │ gzip:   2.06 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-PPG.json           5.38 kB │ gzip:   2.08 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-GXO.json           5.38 kB │ gzip:   2.12 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-HSY.json           5.39 kB │ gzip:   2.12 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-SIRI.json        5.39 kB │ gzip:   2.09 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-HQY.json         5.39 kB │ gzip:   2.09 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-FDS.json           5.39 kB │ gzip:   2.09 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-ITW.json           5.39 kB │ gzip:   2.08 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-ROK.json           5.39 kB │ gzip:   2.08 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-UNH.json           5.39 kB │ gzip:   2.11 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-MCD.json           5.39 kB │ gzip:   2.08 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-LIN.json         5.40 kB │ gzip:   2.09 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-VLTO.json          5.40 kB │ gzip:   2.09 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-CAH.json           5.40 kB │ gzip:   2.11 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-TEX.json           5.40 kB │ gzip:   2.08 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-PM.json            5.40 kB │ gzip:   2.09 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-NDSN.json        5.40 kB │ gzip:   2.09 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-TIGO.json        5.40 kB │ gzip:   2.10 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-VRSN.json        5.40 kB │ gzip:   2.09 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-JBL.json           5.40 kB │ gzip:   2.10 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-YUM.json           5.40 kB │ gzip:   2.09 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-NXPI.json        5.40 kB │ gzip:   2.10 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-TTEK.json        5.40 kB │ gzip:   2.10 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-HEI.json           5.40 kB │ gzip:   2.09 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-HUBB.json          5.40 kB │ gzip:   2.09 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-ABBV.json          5.40 kB │ gzip:   2.13 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-BRO.json           5.40 kB │ gzip:   2.10 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-ECL.json           5.40 kB │ gzip:   2.10 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-TPR.json           5.40 kB │ gzip:   2.10 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-MAR.json         5.41 kB │ gzip:   2.09 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-LOW.json           5.41 kB │ gzip:   2.11 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-WMS.json           5.41 kB │ gzip:   2.11 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-HRB.json           5.41 kB │ gzip:   2.08 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-IBM.json           5.41 kB │ gzip:   2.15 kB
+dist/data/valuation/af5f0daad59bba4fe12e/HKSE-01398.json         5.41 kB │ gzip:   2.08 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-AON.json           5.41 kB │ gzip:   2.09 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-ROL.json           5.41 kB │ gzip:   2.09 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-VRSK.json        5.41 kB │ gzip:   2.10 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-ADI.json         5.41 kB │ gzip:   2.10 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-FTDR.json        5.41 kB │ gzip:   2.11 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-NFLX.json        5.41 kB │ gzip:   2.11 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-ORLY.json        5.41 kB │ gzip:   2.15 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-ZTS.json           5.41 kB │ gzip:   2.08 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-SYK.json           5.42 kB │ gzip:   2.11 kB
+dist/data/valuation/af5f0daad59bba4fe12e/HKSE-03328.json         5.42 kB │ gzip:   2.16 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-ALLE.json          5.42 kB │ gzip:   2.10 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-ALSN.json          5.42 kB │ gzip:   2.10 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-MTD.json           5.42 kB │ gzip:   2.09 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-FSV.json         5.42 kB │ gzip:   2.11 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-ZBH.json           5.42 kB │ gzip:   2.12 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-OTIS.json          5.42 kB │ gzip:   2.09 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-HCA.json           5.42 kB │ gzip:   2.11 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-WM.json            5.42 kB │ gzip:   2.11 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-AVGO.json        5.42 kB │ gzip:   2.11 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-PTC.json         5.42 kB │ gzip:   2.10 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-CVS.json           5.42 kB │ gzip:   2.15 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-MDT.json           5.42 kB │ gzip:   2.12 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-NDAQ.json        5.42 kB │ gzip:   2.11 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-AZO.json           5.42 kB │ gzip:   2.09 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-CLX.json           5.42 kB │ gzip:   2.14 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-FISV.json        5.43 kB │ gzip:   2.12 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-MGM.json           5.43 kB │ gzip:   2.15 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-MKC.json           5.43 kB │ gzip:   2.10 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-VCTR.json        5.43 kB │ gzip:   2.13 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-CACI.json          5.43 kB │ gzip:   2.10 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-DY.json            5.43 kB │ gzip:   2.10 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-RBC.json           5.43 kB │ gzip:   2.11 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-ACM.json           5.43 kB │ gzip:   2.12 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-CSL.json           5.43 kB │ gzip:   2.11 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-RSG.json           5.43 kB │ gzip:   2.11 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-CVLT.json        5.43 kB │ gzip:   2.11 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-ZBRA.json        5.43 kB │ gzip:   2.15 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-LAMR.json        5.43 kB │ gzip:   2.12 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-ADBE.json        5.43 kB │ gzip:   2.12 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-CNM.json           5.43 kB │ gzip:   2.11 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-ETN.json           5.43 kB │ gzip:   2.10 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-IT.json            5.43 kB │ gzip:   2.11 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-AMGN.json        5.43 kB │ gzip:   2.11 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-BSY.json         5.43 kB │ gzip:   2.12 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-FICO.json          5.43 kB │ gzip:   2.10 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-ICE.json           5.43 kB │ gzip:   2.12 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-EXPE.json        5.44 kB │ gzip:   2.12 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-SPGI.json          5.44 kB │ gzip:   2.12 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-HALO.json        5.44 kB │ gzip:   2.13 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-PH.json            5.44 kB │ gzip:   2.11 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-NTAP.json        5.44 kB │ gzip:   2.13 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-TT.json            5.44 kB │ gzip:   2.11 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-WCN.json           5.44 kB │ gzip:   2.14 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-NXST.json        5.44 kB │ gzip:   2.16 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-BAH.json           5.44 kB │ gzip:   2.12 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-BR.json            5.44 kB │ gzip:   2.14 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-COR.json           5.44 kB │ gzip:   2.12 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-MSCI.json          5.44 kB │ gzip:   2.12 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-SHW.json           5.44 kB │ gzip:   2.10 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-SAIC.json        5.44 kB │ gzip:   2.13 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-MRSH.json          5.44 kB │ gzip:   2.11 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-BSX.json           5.44 kB │ gzip:   2.13 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-PFE.json           5.44 kB │ gzip:   2.14 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-WCC.json           5.44 kB │ gzip:   2.11 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-AJG.json           5.44 kB │ gzip:   2.14 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-MA.json            5.44 kB │ gzip:   2.10 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-MTCH.json        5.45 kB │ gzip:   2.12 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-LDOS.json          5.45 kB │ gzip:   2.13 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-CHTR.json        5.45 kB │ gzip:   2.14 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-MCO.json           5.45 kB │ gzip:   2.14 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-IBP.json           5.45 kB │ gzip:   2.12 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-TDG.json           5.45 kB │ gzip:   2.11 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-SYY.json           5.45 kB │ gzip:   2.09 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-IR.json            5.46 kB │ gzip:   2.14 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-PFGC.json          5.46 kB │ gzip:   2.14 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-CRM.json           5.46 kB │ gzip:   2.14 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-RBA.json           5.46 kB │ gzip:   2.14 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-CPAY.json          5.46 kB │ gzip:   2.14 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-MORN.json        5.46 kB │ gzip:   2.14 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-MSI.json           5.46 kB │ gzip:   2.15 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-IQV.json           5.46 kB │ gzip:   2.16 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-MCK.json           5.47 kB │ gzip:   2.15 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-WAB.json           5.47 kB │ gzip:   2.16 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-AMT.json           5.47 kB │ gzip:   2.14 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-SBAC.json        5.47 kB │ gzip:   2.15 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-HLT.json         5.47 kB │ gzip:   2.15 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-DVA.json           5.48 kB │ gzip:   2.15 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-THC.json           5.48 kB │ gzip:   2.15 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-SSNC.json        5.49 kB │ gzip:   2.18 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-MEDP.json        5.49 kB │ gzip:   2.17 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-STRL.json        5.52 kB │ gzip:   2.19 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-PWR.json           5.52 kB │ gzip:   2.19 kB
+dist/data/valuation/af5f0daad59bba4fe12e/HKSE-00939.json         5.52 kB │ gzip:   2.57 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-RDY.json           5.53 kB │ gzip:   2.16 kB
+dist/data/valuation/af5f0daad59bba4fe12e/HKSE-01288.json         5.54 kB │ gzip:   2.41 kB
+dist/data/valuation/af5f0daad59bba4fe12e/HKSE-02601.json         5.56 kB │ gzip:   2.63 kB
+dist/data/valuation/af5f0daad59bba4fe12e/HKSE-02628.json         5.58 kB │ gzip:   2.62 kB
+dist/data/valuation/af5f0daad59bba4fe12e/HKSE-00005.json         5.59 kB │ gzip:   2.26 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-BRK.B.json         5.62 kB │ gzip:   2.12 kB
+dist/data/valuation/af5f0daad59bba4fe12e/HKSE-01299.json         5.69 kB │ gzip:   2.29 kB
+dist/data/valuation/af5f0daad59bba4fe12e/HKSE-01093.json         5.76 kB │ gzip:   2.41 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-TTMI.json        6.56 kB │ gzip:   2.41 kB
+dist/data/valuation/af5f0daad59bba4fe12e/SHSE-601088.json        6.59 kB │ gzip:   2.32 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-DTE.json           6.60 kB │ gzip:   2.36 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-HAL.json           6.62 kB │ gzip:   2.35 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-FE.json            6.62 kB │ gzip:   2.38 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-SOBO.json          6.63 kB │ gzip:   2.35 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-DLR.json           6.64 kB │ gzip:   2.38 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-KGC.json           6.64 kB │ gzip:   2.35 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-DT.json            6.65 kB │ gzip:   2.44 kB
+dist/data/valuation/af5f0daad59bba4fe12e/SHSE-600438.json        6.65 kB │ gzip:   2.39 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-VOYA.json          6.67 kB │ gzip:   2.38 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-BTG.json           6.68 kB │ gzip:   2.38 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-VZ.json            6.69 kB │ gzip:   2.41 kB
+dist/data/valuation/af5f0daad59bba4fe12e/SHSE-601857.json        6.69 kB │ gzip:   2.39 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-BPOP.json        6.69 kB │ gzip:   2.40 kB
+dist/data/valuation/af5f0daad59bba4fe12e/SZSE-000651.json        6.70 kB │ gzip:   2.41 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-PCG.json           6.70 kB │ gzip:   2.40 kB
+dist/data/valuation/af5f0daad59bba4fe12e/SZSE-000333.json        6.70 kB │ gzip:   2.42 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-EXC.json         6.70 kB │ gzip:   2.43 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-PAYC.json          6.71 kB │ gzip:   2.48 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-MT.json            6.71 kB │ gzip:   2.33 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-CVX.json           6.72 kB │ gzip:   2.42 kB
+dist/data/valuation/af5f0daad59bba4fe12e/SHSE-688111.json        6.72 kB │ gzip:   2.45 kB
+dist/data/valuation/af5f0daad59bba4fe12e/SZSE-002475.json        6.72 kB │ gzip:   2.43 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-EQNR.json          6.73 kB │ gzip:   2.42 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-IAG.json           6.73 kB │ gzip:   2.37 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-SCCO.json          6.73 kB │ gzip:   2.41 kB
+dist/data/valuation/af5f0daad59bba4fe12e/SHSE-600309.json        6.73 kB │ gzip:   2.40 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-SUNB.json          6.73 kB │ gzip:   2.44 kB
+dist/data/valuation/af5f0daad59bba4fe12e/SZSE-300760.json        6.73 kB │ gzip:   2.46 kB
+dist/data/valuation/af5f0daad59bba4fe12e/SZSE-000568.json        6.75 kB │ gzip:   2.46 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-KKR.json           6.75 kB │ gzip:   2.47 kB
+dist/data/valuation/af5f0daad59bba4fe12e/SHSE-600519.json        6.75 kB │ gzip:   2.46 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-CMS.json           6.75 kB │ gzip:   2.39 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-UHAL.json          6.75 kB │ gzip:   2.45 kB
+dist/data/valuation/af5f0daad59bba4fe12e/SZSE-002230.json        6.76 kB │ gzip:   2.47 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-GIL.json           6.77 kB │ gzip:   2.43 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-FANG.json        6.77 kB │ gzip:   2.46 kB
+dist/data/valuation/af5f0daad59bba4fe12e/SHSE-601800.json        6.77 kB │ gzip:   2.45 kB
+dist/data/valuation/af5f0daad59bba4fe12e/SHSE-688981.json        6.77 kB │ gzip:   2.43 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-GEV.json           6.77 kB │ gzip:   2.50 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-TRI.json         6.78 kB │ gzip:   2.43 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-INFY.json          6.79 kB │ gzip:   2.38 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-EDU.json           6.80 kB │ gzip:   2.51 kB
+dist/data/valuation/af5f0daad59bba4fe12e/SHSE-601012.json        6.80 kB │ gzip:   2.46 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-IDA.json           6.80 kB │ gzip:   2.45 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-TS.json            6.80 kB │ gzip:   2.44 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-NEU.json           6.81 kB │ gzip:   2.48 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-SO.json            6.81 kB │ gzip:   2.44 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-TFII.json          6.81 kB │ gzip:   2.46 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-TLN.json         6.82 kB │ gzip:   2.47 kB
+dist/data/valuation/af5f0daad59bba4fe12e/SZSE-002594.json        6.82 kB │ gzip:   2.48 kB
+dist/data/valuation/af5f0daad59bba4fe12e/SHSE-601668.json        6.82 kB │ gzip:   2.49 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-CNP.json           6.82 kB │ gzip:   2.44 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-ODFL.json        6.83 kB │ gzip:   2.47 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-IP.json            6.83 kB │ gzip:   2.47 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-CSX.json         6.83 kB │ gzip:   2.43 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-AFG.json           6.84 kB │ gzip:   2.47 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-LEVI.json          6.84 kB │ gzip:   2.45 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-AVT.json         6.84 kB │ gzip:   2.48 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-TDY.json           6.84 kB │ gzip:   2.48 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-HBM.json           6.85 kB │ gzip:   2.47 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-AAON.json        6.85 kB │ gzip:   2.48 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-AGCO.json          6.85 kB │ gzip:   2.48 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-PKG.json           6.85 kB │ gzip:   2.47 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-AS.json            6.85 kB │ gzip:   2.46 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-YPF.json           6.85 kB │ gzip:   2.40 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-ITT.json           6.85 kB │ gzip:   2.50 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-QCOM.json        6.85 kB │ gzip:   2.48 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-SRE.json           6.86 kB │ gzip:   2.50 kB
+dist/data/valuation/af5f0daad59bba4fe12e/SZSE-000858.json        6.86 kB │ gzip:   2.51 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-LYFT.json        6.86 kB │ gzip:   2.49 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-PINS.json          6.86 kB │ gzip:   2.48 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-PBR.json           6.86 kB │ gzip:   2.40 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-ETR.json           6.86 kB │ gzip:   2.48 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-ABNB.json        6.86 kB │ gzip:   2.48 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-CX.json            6.87 kB │ gzip:   2.45 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-GME.json           6.87 kB │ gzip:   2.48 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-KMI.json           6.87 kB │ gzip:   2.53 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-SPG.json           6.87 kB │ gzip:   2.52 kB
+dist/data/valuation/af5f0daad59bba4fe12e/SHSE-601390.json        6.87 kB │ gzip:   2.53 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-R.json             6.87 kB │ gzip:   2.49 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-CLF.json           6.87 kB │ gzip:   2.49 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-KEX.json           6.87 kB │ gzip:   2.48 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-VG.json            6.87 kB │ gzip:   2.49 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-NNN.json           6.87 kB │ gzip:   2.50 kB
+dist/data/valuation/af5f0daad59bba4fe12e/SHSE-600585.json        6.87 kB │ gzip:   2.54 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-AMZN.json        6.88 kB │ gzip:   2.52 kB
+dist/data/valuation/af5f0daad59bba4fe12e/SHSE-601225.json        6.88 kB │ gzip:   2.47 kB
+dist/data/valuation/af5f0daad59bba4fe12e/SZSE-000725.json        6.88 kB │ gzip:   2.47 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-ADC.json           6.88 kB │ gzip:   2.50 kB
+dist/data/valuation/af5f0daad59bba4fe12e/SHSE-601186.json        6.88 kB │ gzip:   2.54 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-CHT.json           6.88 kB │ gzip:   2.47 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-PPL.json           6.88 kB │ gzip:   2.52 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-DOW.json           6.88 kB │ gzip:   2.50 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-JEF.json           6.89 kB │ gzip:   2.51 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-RRC.json           6.89 kB │ gzip:   2.47 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-APD.json           6.89 kB │ gzip:   2.52 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-ELV.json           6.89 kB │ gzip:   2.50 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-FLS.json           6.89 kB │ gzip:   2.50 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-ALV.json           6.89 kB │ gzip:   2.54 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-PACS.json          6.89 kB │ gzip:   2.48 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-VEEV.json          6.89 kB │ gzip:   2.50 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-RLI.json           6.89 kB │ gzip:   2.54 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-RGLD.json        6.89 kB │ gzip:   2.53 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-SYM.json         6.89 kB │ gzip:   2.50 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-SEIC.json        6.89 kB │ gzip:   2.51 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-JBHT.json        6.90 kB │ gzip:   2.53 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-WRB.json           6.90 kB │ gzip:   2.52 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-DKS.json           6.90 kB │ gzip:   2.53 kB
+dist/data/valuation/af5f0daad59bba4fe12e/SZSE-002415.json        6.90 kB │ gzip:   2.47 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-RMBS.json        6.90 kB │ gzip:   2.50 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-FAST.json        6.90 kB │ gzip:   2.47 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-KNX.json           6.90 kB │ gzip:   2.50 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-WST.json           6.90 kB │ gzip:   2.51 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-HUT.json         6.90 kB │ gzip:   2.50 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-KRYS.json        6.91 kB │ gzip:   2.51 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-AM.json            6.91 kB │ gzip:   2.52 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-APP.json         6.91 kB │ gzip:   2.51 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-DRS.json         6.91 kB │ gzip:   2.51 kB
+dist/data/valuation/af5f0daad59bba4fe12e/SZSE-300059.json        6.91 kB │ gzip:   2.49 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-DLTR.json        6.91 kB │ gzip:   2.52 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-HOOD.json        6.91 kB │ gzip:   2.52 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-UBSI.json        6.91 kB │ gzip:   2.51 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-NWSA.json        6.91 kB │ gzip:   2.51 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-COP.json           6.91 kB │ gzip:   2.46 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-OKE.json           6.91 kB │ gzip:   2.52 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-PSA.json           6.91 kB │ gzip:   2.46 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-VLO.json           6.92 kB │ gzip:   2.50 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-WPC.json           6.92 kB │ gzip:   2.54 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-BZ.json          6.92 kB │ gzip:   2.53 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-EVR.json           6.92 kB │ gzip:   2.52 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-VICR.json        6.92 kB │ gzip:   2.51 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-PLD.json           6.92 kB │ gzip:   2.46 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-RS.json            6.92 kB │ gzip:   2.53 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-URBN.json        6.92 kB │ gzip:   2.52 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-CTSH.json        6.92 kB │ gzip:   2.53 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-SM.json            6.92 kB │ gzip:   2.46 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-GFS.json         6.92 kB │ gzip:   2.46 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-PAG.json           6.92 kB │ gzip:   2.52 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-SSD.json           6.92 kB │ gzip:   2.54 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-EVRG.json        6.93 kB │ gzip:   2.47 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-EOG.json           6.93 kB │ gzip:   2.50 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-ELS.json           6.93 kB │ gzip:   2.53 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-GBCI.json          6.93 kB │ gzip:   2.53 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-KEYS.json          6.93 kB │ gzip:   2.54 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-PCAR.json        6.93 kB │ gzip:   2.53 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-BWXT.json          6.93 kB │ gzip:   2.54 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-DVN.json           6.93 kB │ gzip:   2.54 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-TGTX.json        6.93 kB │ gzip:   2.53 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-EME.json           6.93 kB │ gzip:   2.56 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-MOD.json           6.93 kB │ gzip:   2.52 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-MATX.json          6.93 kB │ gzip:   2.56 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-XYZ.json           6.93 kB │ gzip:   2.56 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-FRHC.json        6.93 kB │ gzip:   2.53 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-DTM.json           6.93 kB │ gzip:   2.54 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-RJF.json           6.94 kB │ gzip:   2.51 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-ESS.json           6.94 kB │ gzip:   2.55 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-TROW.json        6.94 kB │ gzip:   2.55 kB
+dist/data/valuation/af5f0daad59bba4fe12e/SHSE-600028.json        6.94 kB │ gzip:   2.51 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-EIX.json           6.94 kB │ gzip:   2.58 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-INCY.json        6.94 kB │ gzip:   2.48 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-GGG.json           6.94 kB │ gzip:   2.53 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-ANF.json           6.94 kB │ gzip:   2.55 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-MP.json            6.94 kB │ gzip:   2.52 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-FCN.json           6.94 kB │ gzip:   2.55 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-MLI.json           6.94 kB │ gzip:   2.53 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-UNP.json           6.94 kB │ gzip:   2.53 kB
+dist/data/valuation/af5f0daad59bba4fe12e/SHSE-600887.json        6.94 kB │ gzip:   2.50 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-WMT.json         6.95 kB │ gzip:   2.53 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-CMI.json           6.95 kB │ gzip:   2.53 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-INGR.json          6.95 kB │ gzip:   2.53 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-GRMN.json          6.95 kB │ gzip:   2.54 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-CRUS.json        6.95 kB │ gzip:   2.53 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-AMAT.json        6.95 kB │ gzip:   2.54 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-CTRE.json          6.95 kB │ gzip:   2.49 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-CHRD.json        6.95 kB │ gzip:   2.57 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-OVV.json           6.95 kB │ gzip:   2.56 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-IESC.json        6.95 kB │ gzip:   2.55 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-PODD.json        6.95 kB │ gzip:   2.56 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-CPRT.json        6.95 kB │ gzip:   2.53 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-CMC.json           6.95 kB │ gzip:   2.52 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-MELI.json        6.95 kB │ gzip:   2.53 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-DUK.json           6.95 kB │ gzip:   2.58 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-TXRH.json        6.96 kB │ gzip:   2.55 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-MGA.json           6.96 kB │ gzip:   2.51 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-MGY.json           6.96 kB │ gzip:   2.55 kB
+dist/data/valuation/af5f0daad59bba4fe12e/SHSE-600050.json        6.96 kB │ gzip:   2.51 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-A.json             6.96 kB │ gzip:   2.55 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-TRNO.json          6.96 kB │ gzip:   2.54 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-PAAS.json          6.96 kB │ gzip:   2.49 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-CMCSA.json       6.96 kB │ gzip:   2.57 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-SOFI.json        6.96 kB │ gzip:   2.54 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-NYT.json           6.96 kB │ gzip:   2.58 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-LUV.json           6.96 kB │ gzip:   2.57 kB
+dist/data/valuation/af5f0daad59bba4fe12e/SZSE-300124.json        6.96 kB │ gzip:   2.53 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-KIM.json           6.97 kB │ gzip:   2.57 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-LVS.json           6.97 kB │ gzip:   2.52 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-PEG.json           6.97 kB │ gzip:   2.48 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-VICI.json          6.97 kB │ gzip:   2.51 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-CEG.json         6.97 kB │ gzip:   2.58 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-CME.json         6.97 kB │ gzip:   2.53 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-DECK.json          6.97 kB │ gzip:   2.56 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-ES.json            6.97 kB │ gzip:   2.52 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-PDD.json         6.97 kB │ gzip:   2.52 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-AWK.json           6.97 kB │ gzip:   2.52 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-ESE.json           6.97 kB │ gzip:   2.55 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-VMC.json           6.97 kB │ gzip:   2.56 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-VMI.json           6.97 kB │ gzip:   2.54 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-WTRG.json          6.97 kB │ gzip:   2.50 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-ALB.json           6.97 kB │ gzip:   2.59 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-CF.json            6.97 kB │ gzip:   2.56 kB
+dist/data/valuation/af5f0daad59bba4fe12e/SHSE-600900.json        6.97 kB │ gzip:   2.52 kB
+dist/data/valuation/af5f0daad59bba4fe12e/SHSE-601728.json        6.97 kB │ gzip:   2.51 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-GMED.json          6.97 kB │ gzip:   2.56 kB
+dist/data/valuation/af5f0daad59bba4fe12e/SHSE-601899.json        6.97 kB │ gzip:   2.57 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-ROST.json        6.97 kB │ gzip:   2.55 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-CAT.json           6.97 kB │ gzip:   2.54 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-SWX.json           6.97 kB │ gzip:   2.52 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-JKHY.json        6.98 kB │ gzip:   2.55 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-PBF.json           6.98 kB │ gzip:   2.50 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-QLYS.json        6.98 kB │ gzip:   2.56 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-AIT.json           6.98 kB │ gzip:   2.57 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-T.json             6.98 kB │ gzip:   2.54 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-JLL.json           6.98 kB │ gzip:   2.51 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-RHP.json           6.98 kB │ gzip:   2.54 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-COO.json         6.98 kB │ gzip:   2.55 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-MNST.json        6.98 kB │ gzip:   2.54 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-TSM.json           6.98 kB │ gzip:   2.59 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-FSS.json           6.98 kB │ gzip:   2.59 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-TXT.json           6.98 kB │ gzip:   2.55 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-FIVE.json        6.98 kB │ gzip:   2.59 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-AMG.json           6.98 kB │ gzip:   2.56 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-UGI.json           6.98 kB │ gzip:   2.53 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-EWBC.json        6.99 kB │ gzip:   2.53 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-META.json        6.99 kB │ gzip:   2.58 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-NXT.json         6.99 kB │ gzip:   2.54 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-DXCM.json        6.99 kB │ gzip:   2.57 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-AES.json           6.99 kB │ gzip:   2.54 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-AMKR.json        6.99 kB │ gzip:   2.56 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-ATR.json           6.99 kB │ gzip:   2.57 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-CDE.json           6.99 kB │ gzip:   2.53 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-NJR.json           6.99 kB │ gzip:   2.51 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-TPL.json           6.99 kB │ gzip:   2.57 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-DAL.json           6.99 kB │ gzip:   2.55 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-GAP.json           6.99 kB │ gzip:   2.56 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-LTH.json           6.99 kB │ gzip:   2.50 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-UTHR.json        6.99 kB │ gzip:   2.56 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-WTFC.json        6.99 kB │ gzip:   2.56 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-AMRZ.json          6.99 kB │ gzip:   2.53 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-CUBE.json          6.99 kB │ gzip:   2.50 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-NEE.json           6.99 kB │ gzip:   2.52 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-WSO.json           6.99 kB │ gzip:   2.57 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-BX.json            6.99 kB │ gzip:   2.56 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-GWW.json           6.99 kB │ gzip:   2.58 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-RYN.json           6.99 kB │ gzip:   2.53 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-COST.json        6.99 kB │ gzip:   2.58 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-LRCX.json        6.99 kB │ gzip:   2.57 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-WTS.json           6.99 kB │ gzip:   2.60 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-POOL.json        7.00 kB │ gzip:   2.56 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-RMD.json           7.00 kB │ gzip:   2.57 kB
+dist/data/valuation/af5f0daad59bba4fe12e/SHSE-600276.json        7.00 kB │ gzip:   2.55 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-PCTY.json        7.00 kB │ gzip:   2.58 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-GATX.json          7.00 kB │ gzip:   2.53 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-CHRW.json        7.00 kB │ gzip:   2.57 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-ESLT.json        7.00 kB │ gzip:   2.57 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-LULU.json        7.00 kB │ gzip:   2.58 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-SFD.json         7.00 kB │ gzip:   2.60 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-DRI.json           7.00 kB │ gzip:   2.57 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-NI.json            7.00 kB │ gzip:   2.52 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-CG.json          7.00 kB │ gzip:   2.54 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-CASY.json        7.00 kB │ gzip:   2.59 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-UBER.json          7.00 kB │ gzip:   2.56 kB
+dist/data/valuation/af5f0daad59bba4fe12e/SHSE-603259.json        7.00 kB │ gzip:   2.58 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-UAL.json         7.01 kB │ gzip:   2.56 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-HTHT.json        7.01 kB │ gzip:   2.52 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-TW.json          7.01 kB │ gzip:   2.61 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-AMP.json           7.01 kB │ gzip:   2.61 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-FCFS.json        7.01 kB │ gzip:   2.59 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-MKTX.json        7.01 kB │ gzip:   2.59 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-PNW.json           7.01 kB │ gzip:   2.56 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-ATI.json           7.01 kB │ gzip:   2.58 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-EBAY.json        7.01 kB │ gzip:   2.55 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-HST.json         7.01 kB │ gzip:   2.56 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-ED.json            7.01 kB │ gzip:   2.55 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-REG.json         7.01 kB │ gzip:   2.54 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-CCL.json           7.01 kB │ gzip:   2.58 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-WAT.json           7.01 kB │ gzip:   2.56 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-IDXX.json        7.01 kB │ gzip:   2.59 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-FERG.json          7.01 kB │ gzip:   2.54 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-HII.json           7.01 kB │ gzip:   2.59 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-EXPD.json          7.02 kB │ gzip:   2.59 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-AEE.json           7.02 kB │ gzip:   2.54 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-EXR.json           7.02 kB │ gzip:   2.57 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-CSGP.json        7.02 kB │ gzip:   2.55 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-SNA.json           7.02 kB │ gzip:   2.56 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-NVR.json           7.02 kB │ gzip:   2.60 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-ULS.json           7.02 kB │ gzip:   2.54 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-ANET.json          7.02 kB │ gzip:   2.60 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-LNT.json         7.02 kB │ gzip:   2.54 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-UHS.json           7.02 kB │ gzip:   2.60 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-ONTO.json          7.02 kB │ gzip:   2.59 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-B.json             7.02 kB │ gzip:   2.54 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-EPRT.json          7.02 kB │ gzip:   2.54 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-XPO.json           7.02 kB │ gzip:   2.59 kB
+dist/data/valuation/af5f0daad59bba4fe12e/SZSE-300750.json        7.02 kB │ gzip:   2.59 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-XEL.json         7.03 kB │ gzip:   2.56 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-LNTH.json        7.03 kB │ gzip:   2.60 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-FSLR.json        7.03 kB │ gzip:   2.57 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-ENSG.json        7.03 kB │ gzip:   2.58 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-EMN.json           7.03 kB │ gzip:   2.58 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-FRT.json           7.03 kB │ gzip:   2.55 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-RPM.json           7.03 kB │ gzip:   2.57 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-AFRM.json        7.03 kB │ gzip:   2.58 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-LYB.json           7.03 kB │ gzip:   2.58 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-COLB.json        7.03 kB │ gzip:   2.55 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-SOLS.json        7.03 kB │ gzip:   2.55 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-AOS.json           7.03 kB │ gzip:   2.56 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-NOV.json           7.03 kB │ gzip:   2.58 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-LEN.json           7.03 kB │ gzip:   2.58 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-SPXC.json          7.03 kB │ gzip:   2.60 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-BRKR.json        7.03 kB │ gzip:   2.57 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-VRT.json           7.04 kB │ gzip:   2.61 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-DCI.json           7.04 kB │ gzip:   2.56 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-APA.json         7.04 kB │ gzip:   2.58 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-ZION.json        7.04 kB │ gzip:   2.60 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-CHE.json           7.04 kB │ gzip:   2.58 kB
+dist/data/valuation/af5f0daad59bba4fe12e/HKSE-06862.json         7.04 kB │ gzip:   2.55 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-CORT.json        7.04 kB │ gzip:   2.59 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-EQT.json           7.04 kB │ gzip:   2.59 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-CDNS.json        7.04 kB │ gzip:   2.60 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-ATO.json           7.04 kB │ gzip:   2.56 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-DAR.json           7.04 kB │ gzip:   2.60 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-VIRT.json          7.04 kB │ gzip:   2.61 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-UPS.json           7.04 kB │ gzip:   2.60 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-SNX.json           7.05 kB │ gzip:   2.61 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-CNC.json           7.05 kB │ gzip:   2.58 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-FDX.json           7.05 kB │ gzip:   2.57 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-OXY.json           7.05 kB │ gzip:   2.62 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-AEP.json         7.05 kB │ gzip:   2.58 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-NKE.json           7.05 kB │ gzip:   2.59 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-APPF.json        7.05 kB │ gzip:   2.61 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-DSGX.json        7.05 kB │ gzip:   2.60 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-TSN.json           7.05 kB │ gzip:   2.59 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-GLW.json           7.05 kB │ gzip:   2.59 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-HRL.json           7.05 kB │ gzip:   2.58 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-SW.json            7.05 kB │ gzip:   2.60 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-SMCI.json        7.05 kB │ gzip:   2.58 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-DD.json            7.05 kB │ gzip:   2.59 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-PECO.json        7.06 kB │ gzip:   2.56 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-INGM.json          7.06 kB │ gzip:   2.58 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-MTZ.json           7.06 kB │ gzip:   2.61 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-COIN.json        7.06 kB │ gzip:   2.57 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-EXE.json         7.06 kB │ gzip:   2.62 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-DIS.json           7.06 kB │ gzip:   2.61 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-LSCC.json        7.06 kB │ gzip:   2.61 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-CRH.json           7.06 kB │ gzip:   2.62 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-NEM.json           7.06 kB │ gzip:   2.62 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-FLR.json           7.06 kB │ gzip:   2.59 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-THG.json           7.06 kB │ gzip:   2.62 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-BWA.json           7.06 kB │ gzip:   2.63 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-EHC.json           7.06 kB │ gzip:   2.64 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-G.json             7.06 kB │ gzip:   2.60 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-OHI.json           7.06 kB │ gzip:   2.58 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-TGT.json           7.06 kB │ gzip:   2.61 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-PEP.json         7.06 kB │ gzip:   2.59 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-ABT.json           7.06 kB │ gzip:   2.62 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-AR.json            7.06 kB │ gzip:   2.61 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-CAVA.json          7.06 kB │ gzip:   2.59 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-AAPL.json        7.06 kB │ gzip:   2.59 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-SLB.json           7.06 kB │ gzip:   2.61 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-CR.json            7.07 kB │ gzip:   2.64 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-CART.json        7.07 kB │ gzip:   2.60 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-PR.json            7.07 kB │ gzip:   2.56 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-LECO.json        7.07 kB │ gzip:   2.61 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-GFI.json           7.07 kB │ gzip:   2.55 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-TEL.json           7.07 kB │ gzip:   2.61 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-CELH.json        7.07 kB │ gzip:   2.62 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-PYPL.json        7.07 kB │ gzip:   2.61 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-NC.json            7.07 kB │ gzip:   2.63 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-VIAV.json        7.07 kB │ gzip:   2.58 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-AYI.json           7.07 kB │ gzip:   2.60 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-BBY.json           7.07 kB │ gzip:   2.62 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-MLM.json           7.07 kB │ gzip:   2.64 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-XYL.json           7.07 kB │ gzip:   2.59 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-CTAS.json        7.07 kB │ gzip:   2.59 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-DUOL.json        7.07 kB │ gzip:   2.62 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-CPNG.json          7.07 kB │ gzip:   2.59 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-DHI.json           7.08 kB │ gzip:   2.59 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-FHN.json           7.08 kB │ gzip:   2.60 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-SWK.json           7.08 kB │ gzip:   2.64 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-DOV.json           7.08 kB │ gzip:   2.63 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-LNG.json           7.08 kB │ gzip:   2.61 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-DG.json            7.08 kB │ gzip:   2.64 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-AEM.json           7.08 kB │ gzip:   2.56 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-LGND.json        7.08 kB │ gzip:   2.62 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-RDNT.json        7.08 kB │ gzip:   2.59 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-KLAC.json        7.08 kB │ gzip:   2.61 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-F.json             7.08 kB │ gzip:   2.60 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-MSA.json           7.08 kB │ gzip:   2.62 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-RCL.json           7.08 kB │ gzip:   2.62 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-TOST.json          7.08 kB │ gzip:   2.60 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-ULTA.json        7.08 kB │ gzip:   2.63 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-ACN.json           7.08 kB │ gzip:   2.60 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-CLH.json           7.08 kB │ gzip:   2.64 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-OSK.json           7.08 kB │ gzip:   2.65 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-SUI.json           7.09 kB │ gzip:   2.63 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-BEN.json           7.09 kB │ gzip:   2.61 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-STE.json           7.09 kB │ gzip:   2.62 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-TTC.json           7.09 kB │ gzip:   2.55 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-CHWY.json          7.09 kB │ gzip:   2.61 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-CLS.json           7.09 kB │ gzip:   2.62 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-MAA.json           7.09 kB │ gzip:   2.63 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-TJX.json           7.09 kB │ gzip:   2.62 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-TER.json         7.09 kB │ gzip:   2.63 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-CMG.json           7.09 kB │ gzip:   2.62 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-DE.json            7.09 kB │ gzip:   2.64 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-KMX.json           7.09 kB │ gzip:   2.64 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-M.json             7.09 kB │ gzip:   2.63 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-WWD.json         7.09 kB │ gzip:   2.64 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-EXLS.json        7.09 kB │ gzip:   2.63 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-HXL.json           7.09 kB │ gzip:   2.64 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-LFUS.json        7.10 kB │ gzip:   2.63 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-MPWR.json        7.10 kB │ gzip:   2.66 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-CGNX.json        7.10 kB │ gzip:   2.63 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-UI.json            7.10 kB │ gzip:   2.62 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-ADM.json           7.10 kB │ gzip:   2.64 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-VNO.json           7.10 kB │ gzip:   2.64 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-FFIV.json        7.10 kB │ gzip:   2.61 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-MRK.json           7.10 kB │ gzip:   2.63 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-EXEL.json        7.10 kB │ gzip:   2.66 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-GD.json            7.10 kB │ gzip:   2.61 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-STX.json         7.10 kB │ gzip:   2.66 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-APH.json           7.10 kB │ gzip:   2.65 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-FTNT.json        7.10 kB │ gzip:   2.64 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-MUSA.json          7.10 kB │ gzip:   2.65 kB
+dist/data/valuation/af5f0daad59bba4fe12e/HKSE-02015.json         7.11 kB │ gzip:   2.53 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-WDAY.json        7.11 kB │ gzip:   2.63 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-EAT.json           7.11 kB │ gzip:   2.65 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-MRVL.json        7.11 kB │ gzip:   2.60 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-RGEN.json        7.11 kB │ gzip:   2.63 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-DOCU.json        7.11 kB │ gzip:   2.62 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-WDC.json         7.11 kB │ gzip:   2.68 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-GWRE.json          7.11 kB │ gzip:   2.65 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-WSM.json           7.11 kB │ gzip:   2.66 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-CHKP.json        7.11 kB │ gzip:   2.63 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-VIPS.json          7.11 kB │ gzip:   2.58 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-WLK.json           7.11 kB │ gzip:   2.64 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-APTV.json          7.11 kB │ gzip:   2.66 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-UDR.json           7.11 kB │ gzip:   2.63 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-ALGN.json        7.11 kB │ gzip:   2.67 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-DASH.json        7.12 kB │ gzip:   2.64 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-NTNX.json        7.12 kB │ gzip:   2.58 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-MHK.json           7.12 kB │ gzip:   2.66 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-FCX.json           7.12 kB │ gzip:   2.56 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-LW.json            7.12 kB │ gzip:   2.65 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-WIT.json           7.12 kB │ gzip:   2.45 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-MANH.json        7.12 kB │ gzip:   2.65 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-GM.json          7.12 kB │ gzip:   2.66 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-TRGP.json          7.12 kB │ gzip:   2.65 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-AKAM.json        7.12 kB │ gzip:   2.66 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-ALC.json           7.12 kB │ gzip:   2.57 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-BG.json            7.12 kB │ gzip:   2.67 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-RL.json            7.12 kB │ gzip:   2.67 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-ADP.json         7.12 kB │ gzip:   2.63 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-BXP.json           7.12 kB │ gzip:   2.64 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-CRDO.json        7.13 kB │ gzip:   2.65 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-BJ.json            7.13 kB │ gzip:   2.67 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-ZTO.json           7.13 kB │ gzip:   2.59 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-EPAM.json          7.13 kB │ gzip:   2.60 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-CW.json            7.13 kB │ gzip:   2.66 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-GL.json            7.13 kB │ gzip:   2.65 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-INTU.json        7.13 kB │ gzip:   2.67 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-GNRC.json          7.13 kB │ gzip:   2.66 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-DINO.json          7.13 kB │ gzip:   2.66 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-SQM.json           7.13 kB │ gzip:   2.61 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-CNA.json           7.13 kB │ gzip:   2.65 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-TKR.json           7.13 kB │ gzip:   2.59 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-WY.json            7.13 kB │ gzip:   2.65 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-GOOG.json        7.14 kB │ gzip:   2.68 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-WMB.json           7.14 kB │ gzip:   2.66 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-PTGX.json        7.14 kB │ gzip:   2.65 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-CPT.json           7.14 kB │ gzip:   2.61 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-GOOGL.json       7.14 kB │ gzip:   2.68 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-TXN.json         7.14 kB │ gzip:   2.67 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-GPN.json           7.14 kB │ gzip:   2.68 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-MPC.json           7.14 kB │ gzip:   2.67 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-PLTR.json        7.14 kB │ gzip:   2.63 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-CRL.json           7.14 kB │ gzip:   2.66 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-CRS.json           7.14 kB │ gzip:   2.62 kB
+dist/data/valuation/af5f0daad59bba4fe12e/HKSE-00027.json         7.14 kB │ gzip:   2.54 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-HL.json            7.14 kB │ gzip:   2.59 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-ON.json          7.14 kB │ gzip:   2.67 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-NSC.json           7.14 kB │ gzip:   2.59 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-OKTA.json        7.15 kB │ gzip:   2.65 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-TMUS.json        7.15 kB │ gzip:   2.67 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-KR.json            7.15 kB │ gzip:   2.68 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-BF.B.json          7.15 kB │ gzip:   2.64 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-HWM.json           7.15 kB │ gzip:   2.67 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-LII.json           7.15 kB │ gzip:   2.65 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-PPC.json         7.15 kB │ gzip:   2.69 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-FIX.json           7.15 kB │ gzip:   2.71 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-KB.json            7.15 kB │ gzip:   2.49 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-CIEN.json          7.15 kB │ gzip:   2.68 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-BALL.json          7.15 kB │ gzip:   2.67 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-SWKS.json        7.16 kB │ gzip:   2.68 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-DOC.json           7.16 kB │ gzip:   2.65 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-BEKE.json          7.16 kB │ gzip:   2.67 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-MTDR.json          7.16 kB │ gzip:   2.61 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-PJT.json           7.16 kB │ gzip:   2.66 kB
+dist/data/valuation/af5f0daad59bba4fe12e/HKSE-09618.json         7.16 kB │ gzip:   2.61 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-MU.json          7.16 kB │ gzip:   2.63 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-VSXY.json          7.16 kB │ gzip:   2.69 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-FORM.json        7.16 kB │ gzip:   2.67 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-URI.json           7.16 kB │ gzip:   2.69 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-AMH.json           7.17 kB │ gzip:   2.67 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-NTES.json        7.17 kB │ gzip:   2.61 kB
+dist/data/valuation/af5f0daad59bba4fe12e/HKSE-01347.json         7.17 kB │ gzip:   3.10 kB
+dist/data/valuation/af5f0daad59bba4fe12e/HKSE-02331.json         7.17 kB │ gzip:   2.59 kB
+dist/data/valuation/af5f0daad59bba4fe12e/HKSE-03690.json         7.17 kB │ gzip:   2.61 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-STLD.json        7.17 kB │ gzip:   2.63 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-LAD.json           7.17 kB │ gzip:   2.63 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-NUE.json           7.17 kB │ gzip:   2.63 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-UNM.json           7.17 kB │ gzip:   2.63 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-MSM.json           7.17 kB │ gzip:   2.63 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-AXON.json        7.18 kB │ gzip:   2.62 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-SE.json            7.18 kB │ gzip:   2.63 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-SN.json            7.18 kB │ gzip:   2.70 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-TLK.json           7.18 kB │ gzip:   2.51 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-VRTX.json        7.18 kB │ gzip:   2.64 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-BUD.json           7.18 kB │ gzip:   2.57 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-TYL.json           7.18 kB │ gzip:   2.70 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-BIIB.json        7.19 kB │ gzip:   2.69 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-STAG.json          7.19 kB │ gzip:   2.63 kB
+dist/data/valuation/af5f0daad59bba4fe12e/HKSE-00981.json         7.19 kB │ gzip:   2.70 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-FAF.json           7.19 kB │ gzip:   2.70 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-LLY.json           7.19 kB │ gzip:   2.71 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-HUM.json           7.19 kB │ gzip:   2.70 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-AWI.json           7.19 kB │ gzip:   2.72 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-P.json             7.19 kB │ gzip:   2.62 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-PEN.json           7.19 kB │ gzip:   2.64 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-MTSI.json        7.20 kB │ gzip:   2.65 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-GLPI.json        7.20 kB │ gzip:   2.64 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-TSCO.json        7.20 kB │ gzip:   2.63 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-FN.json            7.20 kB │ gzip:   2.66 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-ARW.json           7.20 kB │ gzip:   2.67 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-TOL.json           7.21 kB │ gzip:   2.63 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-SANM.json        7.21 kB │ gzip:   2.63 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-DDOG.json        7.21 kB │ gzip:   2.63 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-SHOP.json        7.21 kB │ gzip:   2.64 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-AEIS.json        7.21 kB │ gzip:   2.69 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-HUBS.json          7.21 kB │ gzip:   2.64 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-MOG.A.json         7.22 kB │ gzip:   2.68 kB
+dist/data/valuation/af5f0daad59bba4fe12e/HKSE-00883.json         7.22 kB │ gzip:   2.66 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-NFG.json           7.22 kB │ gzip:   2.65 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-INVH.json          7.22 kB │ gzip:   2.68 kB
+dist/data/valuation/af5f0daad59bba4fe12e/HKSE-00175.json         7.22 kB │ gzip:   2.64 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-BURL.json          7.22 kB │ gzip:   2.68 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-OGE.json           7.22 kB │ gzip:   2.66 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-HLI.json           7.23 kB │ gzip:   2.66 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-WEC.json           7.23 kB │ gzip:   2.65 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-POWL.json        7.23 kB │ gzip:   2.67 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-L.json             7.23 kB │ gzip:   2.65 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-NVDA.json        7.23 kB │ gzip:   2.68 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-IDCC.json        7.23 kB │ gzip:   2.66 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-SAIA.json        7.24 kB │ gzip:   2.67 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-EW.json            7.24 kB │ gzip:   2.68 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-KO.json            7.24 kB │ gzip:   2.67 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-UMC.json           7.24 kB │ gzip:   2.56 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-SIGI.json        7.24 kB │ gzip:   2.69 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-ONB.json         7.24 kB │ gzip:   2.66 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-EGP.json           7.25 kB │ gzip:   2.67 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-REGN.json        7.26 kB │ gzip:   2.70 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-ZM.json          7.26 kB │ gzip:   2.69 kB
+dist/data/valuation/af5f0daad59bba4fe12e/HKSE-00002.json         7.27 kB │ gzip:   3.12 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-AMD.json         7.27 kB │ gzip:   2.70 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-REXR.json          7.27 kB │ gzip:   2.67 kB
+dist/data/valuation/af5f0daad59bba4fe12e/HKSE-00388.json         7.27 kB │ gzip:   2.65 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-TSLA.json        7.27 kB │ gzip:   2.70 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-PHM.json           7.27 kB │ gzip:   2.70 kB
+dist/data/valuation/af5f0daad59bba4fe12e/HKSE-01113.json         7.27 kB │ gzip:   2.70 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-NOW.json           7.27 kB │ gzip:   2.70 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-TTD.json         7.27 kB │ gzip:   2.69 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-TSEM.json        7.28 kB │ gzip:   2.71 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-ISRG.json        7.28 kB │ gzip:   2.72 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-TECH.json        7.29 kB │ gzip:   2.63 kB
+dist/data/valuation/af5f0daad59bba4fe12e/HKSE-01928.json         7.29 kB │ gzip:   2.75 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-MSFT.json        7.30 kB │ gzip:   2.72 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-EQIX.json        7.30 kB │ gzip:   2.73 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NYSE-KNSL.json          7.30 kB │ gzip:   2.73 kB
+dist/data/valuation/af5f0daad59bba4fe12e/HKSE-01024.json         7.33 kB │ gzip:   2.72 kB
+dist/data/valuation/af5f0daad59bba4fe12e/HKSE-06618.json         7.34 kB │ gzip:   2.74 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-NBIX.json        7.34 kB │ gzip:   2.75 kB
+dist/data/valuation/af5f0daad59bba4fe12e/HKSE-02382.json         7.34 kB │ gzip:   2.80 kB
+dist/data/valuation/af5f0daad59bba4fe12e/NASDAQ-FUTU.json        7.35 kB │ gzip:   2.70 kB
+dist/data/valuation/af5f0daad59bba4fe12e/HKSE-01177.json         7.38 kB │ gzip:   2.81 kB
+dist/data/valuation/af5f0daad59bba4fe12e/HKSE-00941.json         7.39 kB │ gzip:   3.04 kB
+dist/data/valuation/af5f0daad59bba4fe12e/HKSE-00291.json         7.39 kB │ gzip:   2.74 kB
+dist/data/valuation/af5f0daad59bba4fe12e/HKSE-01801.json         7.40 kB │ gzip:   2.75 kB
+dist/data/valuation/af5f0daad59bba4fe12e/HKSE-01109.json         7.40 kB │ gzip:   2.83 kB
+dist/data/valuation/af5f0daad59bba4fe12e/HKSE-00016.json         7.41 kB │ gzip:   2.79 kB
+dist/data/valuation/af5f0daad59bba4fe12e/HKSE-00001.json         7.42 kB │ gzip:   2.83 kB
+dist/data/valuation/af5f0daad59bba4fe12e/HKSE-00688.json         7.43 kB │ gzip:   2.83 kB
+dist/data/valuation/af5f0daad59bba4fe12e/HKSE-00066.json         7.44 kB │ gzip:   3.06 kB
+dist/data/valuation/af5f0daad59bba4fe12e/HKSE-00700.json         7.45 kB │ gzip:   2.78 kB
+dist/data/valuation/af5f0daad59bba4fe12e/HKSE-09999.json         7.45 kB │ gzip:   2.77 kB
+dist/data/valuation/af5f0daad59bba4fe12e/HKSE-02020.json         7.46 kB │ gzip:   3.24 kB
+dist/data/valuation/af5f0daad59bba4fe12e/HKSE-01810.json         7.51 kB │ gzip:   2.82 kB
+dist/data/valuation/af5f0daad59bba4fe12e/HKSE-02269.json         7.57 kB │ gzip:   2.83 kB
+dist/data/valuation/af5f0daad59bba4fe12e/HKSE-01209.json         7.58 kB │ gzip:   2.90 kB
+dist/data/valuation/af5f0daad59bba4fe12e/HKSE-09988.json         7.62 kB │ gzip:   2.86 kB
+dist/data/valuation/af5f0daad59bba4fe12e/HKSE-01211.json         7.70 kB │ gzip:   3.27 kB
+dist/assets/source-sans-3-latin-600-normal-DeckBYAU.woff2       15.67 kB
+dist/assets/source-sans-3-latin-400-normal-DQi5PRDE.woff2       15.70 kB
+dist/assets/source-sans-3-latin-400-normal-RR2C27NP.woff        19.99 kB
+dist/assets/source-sans-3-latin-600-normal-Ck0n4g8U.woff        19.99 kB
+dist/data/valuation/meta.json                                   20.32 kB │ gzip:   5.65 kB
+dist/assets/source-serif-4-latin-600-normal-DouSKlru.woff2      21.53 kB
+dist/assets/source-serif-4-latin-700-normal-CGGdTIBe.woff2      21.72 kB
+dist/assets/source-serif-4-latin-600-normal-DeJomR3S.woff       25.72 kB
+dist/assets/source-serif-4-latin-700-normal-C30JPKlG.woff       25.81 kB
+dist/data/valuation/af5f0daad59bba4fe12e/signals.json           61.37 kB │ gzip:   5.77 kB
+dist/data/signals.json                                          61.37 kB │ gzip:   5.77 kB
+dist/assets/flUhRq6tzZclQEJ-Vdg-IuiaDsNcIhQ8tQ-D-x-0Q06.woff2  128.62 kB
+dist/assets/flUhRq6tzZclQEJ-Vdg-IuiaDsNa-OUIwM9U8.woff         175.41 kB
+dist/data/valuation/af5f0daad59bba4fe12e/summary.json          515.88 kB │ gzip:  58.79 kB
+dist/assets/StockNotFoundPage-OqGc-qCx.css                       0.29 kB │ gzip:   0.19 kB
+dist/assets/AboutPage-CpbxmTeQ.css                               0.32 kB │ gzip:   0.21 kB
+dist/assets/MethodPage-CxjC0L-1.css                              0.95 kB │ gzip:   0.39 kB
+dist/assets/SignalsPage-B8wd_l5B.css                             4.66 kB │ gzip:   1.13 kB
+dist/assets/StockDcfPage-BcKpOw3P.css                           11.68 kB │ gzip:   2.32 kB
+dist/assets/index-CzAwa1T6.css                                  52.30 kB │ gzip:  10.08 kB
+dist/assets/quasar-Dy_a4j99.css                                217.05 kB │ gzip:  37.20 kB
+dist/assets/_plugin-vue_export-helper-BCo6x5W8.js                0.09 kB │ gzip:   0.10 kB
+dist/assets/useUndoNotify-DM8tLm7o.js                            0.29 kB │ gzip:   0.23 kB
+dist/assets/useLocale-fGC4UrAN.js                                0.48 kB │ gzip:   0.31 kB
+dist/assets/recent-8KpqBFYt.js                                   0.58 kB │ gzip:   0.37 kB
+dist/assets/watchlistView-RmbCBq73.js                            1.24 kB │ gzip:   0.66 kB
+dist/assets/peers-BscVO6Bl.js                                    1.32 kB │ gzip:   0.61 kB
+dist/assets/StockNotFoundPage-CnrJYxgW.js                        1.43 kB │ gzip:   0.82 kB
+dist/assets/AboutPage-BuC6CQDb.js                                1.93 kB │ gzip:   0.71 kB
+dist/assets/HomePage-B-u7QaAg.js                                 3.69 kB │ gzip:   1.57 kB
+dist/assets/WatchlistPage-BiOMCbyp.js                            5.52 kB │ gzip:   2.18 kB
+dist/assets/ComparePage-nlJpjKj9.js                              5.63 kB │ gzip:   2.24 kB
+dist/assets/QuoteReversePage-Ds93p23h.js                         8.32 kB │ gzip:   2.63 kB
+dist/assets/SignalsPage-D1__nG7Z.js                              9.71 kB │ gzip:   3.04 kB
+dist/assets/MethodPage-XOsqKXEx.js                              10.27 kB │ gzip:   2.96 kB
+dist/assets/StockDcfPage-CYFfzKhD.js                            98.44 kB │ gzip:  27.51 kB
+dist/assets/quasar-eupbhUXT.js                                 286.69 kB │ gzip:  98.66 kB
+dist/assets/index-cgYtyJW1.js                                  367.19 kB │ gzip: 134.55 kB
+✓ built in 12.59s
+  ➜  Local:   http://127.0.0.1:4173/valueprobe/
+ok   index served — 200
+ok   assets use the base prefix
+ok   no same-origin /_api reference
+ok   hashed chunk served — 200
+ok   chunk is javascript
+ok   committed snapshot served — 200
+ok   snapshot carries as_of
+ok   intrinsic artifact served — 200
+ok   intrinsic artifact is the public policy — v4
+ok   publish state served — 200
+ok   publish state is not blocked — rebuilt
+ok   publish state belongs to this artifact
+ok   intrinsic artifact covers the public universe — 1119
+ok   valuation detail and summary share the same release
+ok   valuation detail preserves the published value
+ok   valuation summary covers the public universe
+ok   data manifest served — 200
+ok   manifest hash matches the artifact
+ok   HKSE-00002 snapshot served — 200
+ok   HKSE-00002 snapshot carries as_of
+ok   HKSE-00066 snapshot served — 200
+ok   HKSE-00066 snapshot carries as_of
+ok   favicon served
+ok   shell carries a noscript hint
+ok   service worker served
+ok   service worker caches the shell
+ok   manifest icons served
+ok   deep path falls back to the shell — 200
+ok   dist carries the 404 shell for Pages
+ok   manifest served
+ok   robots served
+ok   canonical is absolute
+ok   social image is absolute — https://example.test/valueprobe/og.png
+ok   social preview served
+[smoke] all static-host checks passed

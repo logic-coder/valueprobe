@@ -1,0 +1,456 @@
+{
+  "schema": 1,
+  "generatedAt": "2026-12-24",
+  "policyHash": "5701aa3c2f358f4e4dfbf8f41a98b19d2c4e4a78102e9fa5d0f6ff11981d198e",
+  "artifactSha256": "7264a725e50661daad1bd0ee8ea4598b9ce50dc6b0f53c729ba326e8e19b45e5",
+  "manifestSha256": "1845867a40dedf14ba6948c5438adeabc6f540296972020389edfe6d19718601",
+  "signalsSha256": "6445170d1a833aa9c04067ed26bb584faf677c9731889eb844f3c90d488e1bca",
+  "publishBatch": "c4e27f582f352d12a461d1ac5d6bb58bd55060b2f10db008fdfc001fed4d0581",
+  "v3Sha256": "bea6d5d8f9215714184afae082922527767a989895fcb36610d0a6b1375169f7",
+  "coverage": {
+    "valued": 937,
+    "refused": 182,
+    "reasons": {
+      "NO_EPS": 3,
+      "NON_POSITIVE_EPS": 67,
+      "NON_POSITIVE_BASE": 37,
+      "NO_GROWTH": 116,
+      "INDUSTRY_MODEL_PENDING": 5,
+      "UNSTABLE_BASE_REGIME": 13,
+      "BASE_QUALITY_INSUFFICIENT": 11,
+      "UNIT_UNRECONCILED": 43,
+      "V4_NO_POSITIVE_VALUE": 3
+    },
+    "warnings": {
+      "CAPPED_GROWTH": 147,
+      "SHORT_HISTORY": 220,
+      "NO_WINDOW_ZERO_START": 144,
+      "GROWTH_ABOVE_RETENTION": 60,
+      "STALE_PRICE": 2,
+      "STALE_DATA": 198,
+      "EARNINGS_DATE_UNKNOWN": 6,
+      "MODEL_CAVEAT": 5,
+      "CASH_DIVERGENCE": 464,
+      "CASH_MIDPOINT": 140,
+      "NORMALIZED_EPS": 477,
+      "LIFE_BOOK_QUALITY": 6,
+      "OWNER_BASE_GAP": 20,
+      "REGIME_UNCERTAIN": 209,
+      "SPLIT_UNVERIFIED": 56,
+      "SHARE_BASIS_UNVERIFIED": 53,
+      "PERSISTENT_STEP_BASE": 295,
+      "TTM_NONOPERATING": 14,
+      "TTM_QUALITY_UNKNOWN": 18,
+      "CASH_PERIOD_LAG": 756,
+      "BASE_HISTORY_SHORT": 4,
+      "BASE_QUALITY_REDUCED": 75,
+      "BASE_CASH_CONFIRMED": 8,
+      "CASH_UNAVAILABLE": 124,
+      "ROUTE_UNVERIFIED": 16,
+      "MODEL_DISAGREEMENT": 255,
+      "TINY_PRICED_BASE": 67,
+      "PAYOUT_DERIVED": 769,
+      "BASE_TREND_ADJUSTED": 533,
+      "EXCESS_ROE_EXTENDED": 55,
+      "REINVESTMENT_QUALITY": 91,
+      "CASH_BASIS_BROAD": 35,
+      "FUNDING_ROE_LEVEL_ONLY": 328,
+      "GROWTH_EXCEEDS_FUNDING_ROE": 45,
+      "PROXY_PATH": 245,
+      "CASH_PROXY_UNINDEPENDENT": 154,
+      "CASH_SHORTFALL": 88,
+      "DISCOUNT_FLOOR_APPLIED": 49
+    },
+    "models": {
+      "owner": 1024,
+      "residual": 95
+    },
+    "currencies": {
+      "CNY": 50,
+      "USD": 1018,
+      "HKD": 51
+    }
+  },
+  "ownerCashBridge": {
+    "owner": 612,
+    "complete": 461,
+    "incomplete": 151,
+    "belowEarningsBase": 278,
+    "aboveEarningsBase": 182,
+    "equalEarningsBase": 1,
+    "medianPct": -6.5868,
+    "negativeOwnerCash": 15
+  },
+  "top": {
+    "AAPL": {
+      "schemaVersion": 1,
+      "status": "complete",
+      "method": "owner-cash-from-cfo-less-da-maintenance-proxy-less-sbc",
+      "periods": [
+        {
+          "date": "2024-09",
+          "operatingCashFlowPerShare": 7.6748,
+          "depreciationAmortizationPerShare": 0.7428,
+          "sbcPerShare": 0.7586,
+          "ownerCashPerShare": 6.1734,
+          "missingFields": []
+        },
+        {
+          "date": "2025-09",
+          "operatingCashFlowPerShare": 7.4298,
+          "depreciationAmortizationPerShare": 0.7796,
+          "sbcPerShare": 0.8573,
+          "ownerCashPerShare": 5.7929,
+          "missingFields": []
+        },
+        {
+          "date": "2026-09",
+          "operatingCashFlowPerShare": 9.8569,
+          "depreciationAmortizationPerShare": 0.9119,
+          "sbcPerShare": 0.9367,
+          "ownerCashPerShare": 8.0083,
+          "missingFields": []
+        }
+      ],
+      "averageOfPeriods": {
+        "operatingCashFlowPerShare": 8.3205,
+        "depreciationAmortizationPerShare": 0.8114,
+        "sbcPerShare": 0.8509,
+        "ownerCashPerShare": 6.6582
+      },
+      "latestOwnerCashPerShare": 8.0083,
+      "earningsBase": 8.1599,
+      "ownerCashVsEarningsBasePct": -18.4034,
+      "ownerCashYieldAtPricePct": 1.9713
+    },
+    "GOOGL": {
+      "schemaVersion": 1,
+      "status": "complete",
+      "method": "owner-cash-from-cfo-less-da-maintenance-proxy-less-sbc",
+      "periods": [
+        {
+          "date": "2023-12",
+          "operatingCashFlowPerShare": 7.9976,
+          "depreciationAmortizationPerShare": 0.939,
+          "sbcPerShare": 1.7654,
+          "ownerCashPerShare": 5.2932,
+          "missingFields": []
+        },
+        {
+          "date": "2024-12",
+          "operatingCashFlowPerShare": 10.0666,
+          "depreciationAmortizationPerShare": 1.2301,
+          "sbcPerShare": 1.8306,
+          "ownerCashPerShare": 7.0059,
+          "missingFields": []
+        },
+        {
+          "date": "2025-12",
+          "operatingCashFlowPerShare": 13.4679,
+          "depreciationAmortizationPerShare": 1.7282,
+          "sbcPerShare": 2.0403,
+          "ownerCashPerShare": 9.6994,
+          "missingFields": []
+        }
+      ],
+      "averageOfPeriods": {
+        "operatingCashFlowPerShare": 10.5107,
+        "depreciationAmortizationPerShare": 1.2991,
+        "sbcPerShare": 1.8788,
+        "ownerCashPerShare": 7.3328
+      },
+      "latestOwnerCashPerShare": 9.6994,
+      "earningsBase": 8.338,
+      "ownerCashVsEarningsBasePct": -12.0556,
+      "ownerCashYieldAtPricePct": 2.5958
+    },
+    "NVDA": {
+      "schemaVersion": 1,
+      "status": "complete",
+      "method": "owner-cash-from-cfo-less-da-maintenance-proxy-less-sbc",
+      "periods": [
+        {
+          "date": "2024-01",
+          "operatingCashFlowPerShare": 1.1263,
+          "depreciationAmortizationPerShare": 0.0358,
+          "sbcPerShare": 0.1423,
+          "ownerCashPerShare": 0.9482,
+          "missingFields": []
+        },
+        {
+          "date": "2025-01",
+          "operatingCashFlowPerShare": 2.5838,
+          "depreciationAmortizationPerShare": 0.0524,
+          "sbcPerShare": 0.191,
+          "ownerCashPerShare": 2.3404,
+          "missingFields": []
+        },
+        {
+          "date": "2026-01",
+          "operatingCashFlowPerShare": 4.1902,
+          "depreciationAmortizationPerShare": 0.0979,
+          "sbcPerShare": 0.2605,
+          "ownerCashPerShare": 3.8318,
+          "missingFields": []
+        }
+      ],
+      "averageOfPeriods": {
+        "operatingCashFlowPerShare": 2.6334,
+        "depreciationAmortizationPerShare": 0.062,
+        "sbcPerShare": 0.1979,
+        "ownerCashPerShare": 2.3735
+      },
+      "latestOwnerCashPerShare": 3.8318,
+      "earningsBase": 4.3171,
+      "ownerCashVsEarningsBasePct": -45.021,
+      "ownerCashYieldAtPricePct": 1.6807
+    },
+    "MSFT": {
+      "schemaVersion": 1,
+      "status": "complete",
+      "method": "owner-cash-from-cfo-less-da-maintenance-proxy-less-sbc",
+      "periods": [
+        {
+          "date": "2024-06",
+          "operatingCashFlowPerShare": 15.872,
+          "depreciationAmortizationPerShare": 2.0351,
+          "sbcPerShare": 1.4371,
+          "ownerCashPerShare": 12.3998,
+          "missingFields": []
+        },
+        {
+          "date": "2025-06",
+          "operatingCashFlowPerShare": 18.2401,
+          "depreciationAmortizationPerShare": 2.9471,
+          "sbcPerShare": 1.604,
+          "ownerCashPerShare": 13.689,
+          "missingFields": []
+        },
+        {
+          "date": "2026-06",
+          "operatingCashFlowPerShare": 24.5451,
+          "depreciationAmortizationPerShare": 4.6022,
+          "sbcPerShare": 1.6644,
+          "ownerCashPerShare": 18.2785,
+          "missingFields": []
+        }
+      ],
+      "averageOfPeriods": {
+        "operatingCashFlowPerShare": 19.5524,
+        "depreciationAmortizationPerShare": 3.1948,
+        "sbcPerShare": 1.5685,
+        "ownerCashPerShare": 14.7891
+      },
+      "latestOwnerCashPerShare": 18.2785,
+      "earningsBase": 16.1157,
+      "ownerCashVsEarningsBasePct": -8.2317,
+      "ownerCashYieldAtPricePct": 3.2708
+    },
+    "AMZN": {
+      "schemaVersion": 1,
+      "status": "complete",
+      "method": "owner-cash-from-cfo-less-da-maintenance-proxy-less-sbc",
+      "periods": [
+        {
+          "date": "2023-12",
+          "operatingCashFlowPerShare": 8.0963,
+          "depreciationAmortizationPerShare": 4.6381,
+          "sbcPerShare": 2.2896,
+          "ownerCashPerShare": 1.1686,
+          "missingFields": []
+        },
+        {
+          "date": "2024-12",
+          "operatingCashFlowPerShare": 10.8084,
+          "depreciationAmortizationPerShare": 4.9244,
+          "sbcPerShare": 2.0531,
+          "ownerCashPerShare": 3.8309,
+          "missingFields": []
+        },
+        {
+          "date": "2025-12",
+          "operatingCashFlowPerShare": 12.8857,
+          "depreciationAmortizationPerShare": 6.0733,
+          "sbcPerShare": 1.798,
+          "ownerCashPerShare": 5.0144,
+          "missingFields": []
+        }
+      ],
+      "averageOfPeriods": {
+        "operatingCashFlowPerShare": 10.5968,
+        "depreciationAmortizationPerShare": 5.2119,
+        "sbcPerShare": 2.0469,
+        "ownerCashPerShare": 3.338
+      },
+      "latestOwnerCashPerShare": 5.0144,
+      "earningsBase": 5.9117,
+      "ownerCashVsEarningsBasePct": -43.5357,
+      "ownerCashYieldAtPricePct": 1.2626
+    },
+    "AVGO": null,
+    "META": {
+      "schemaVersion": 1,
+      "status": "complete",
+      "method": "owner-cash-from-cfo-less-da-maintenance-proxy-less-sbc",
+      "periods": [
+        {
+          "date": "2023-12",
+          "operatingCashFlowPerShare": 27.0494,
+          "depreciationAmortizationPerShare": 4.2518,
+          "sbcPerShare": 5.3355,
+          "ownerCashPerShare": 17.4621,
+          "missingFields": []
+        },
+        {
+          "date": "2024-12",
+          "operatingCashFlowPerShare": 34.938,
+          "depreciationAmortizationPerShare": 5.9288,
+          "sbcPerShare": 6.3849,
+          "ownerCashPerShare": 22.6243,
+          "missingFields": []
+        },
+        {
+          "date": "2025-12",
+          "operatingCashFlowPerShare": 44.9883,
+          "depreciationAmortizationPerShare": 7.2323,
+          "sbcPerShare": 7.9359,
+          "ownerCashPerShare": 29.8201,
+          "missingFields": []
+        }
+      ],
+      "averageOfPeriods": {
+        "operatingCashFlowPerShare": 35.6586,
+        "depreciationAmortizationPerShare": 5.8043,
+        "sbcPerShare": 6.5521,
+        "ownerCashPerShare": 23.3022
+      },
+      "latestOwnerCashPerShare": 29.8201,
+      "earningsBase": 23.09,
+      "ownerCashVsEarningsBasePct": 0.919,
+      "ownerCashYieldAtPricePct": 3.2707
+    },
+    "TSLA": {
+      "schemaVersion": 1,
+      "status": "complete",
+      "method": "owner-cash-from-cfo-less-da-maintenance-proxy-less-sbc",
+      "periods": [
+        {
+          "date": "2023-12",
+          "operatingCashFlowPerShare": 3.8037,
+          "depreciationAmortizationPerShare": 0.9555,
+          "sbcPerShare": 0.5199,
+          "ownerCashPerShare": 2.3283,
+          "missingFields": []
+        },
+        {
+          "date": "2024-12",
+          "operatingCashFlowPerShare": 4.2662,
+          "depreciationAmortizationPerShare": 1.1778,
+          "sbcPerShare": 0.5715,
+          "ownerCashPerShare": 2.5169,
+          "missingFields": []
+        },
+        {
+          "date": "2025-12",
+          "operatingCashFlowPerShare": 4.18,
+          "depreciationAmortizationPerShare": 1.4257,
+          "sbcPerShare": 0.8007,
+          "ownerCashPerShare": 1.9536,
+          "missingFields": []
+        }
+      ],
+      "averageOfPeriods": {
+        "operatingCashFlowPerShare": 4.0833,
+        "depreciationAmortizationPerShare": 1.1863,
+        "sbcPerShare": 0.6307,
+        "ownerCashPerShare": 2.2663
+      },
+      "latestOwnerCashPerShare": 1.9536,
+      "earningsBase": 2.0232,
+      "ownerCashVsEarningsBasePct": 12.0156,
+      "ownerCashYieldAtPricePct": 0.5762
+    },
+    "WMT": {
+      "schemaVersion": 1,
+      "status": "complete",
+      "method": "owner-cash-from-cfo-less-da-maintenance-proxy-less-sbc",
+      "periods": [
+        {
+          "date": "2024-01",
+          "operatingCashFlowPerShare": 4.4063,
+          "depreciationAmortizationPerShare": 1.4619,
+          "sbcPerShare": 0.2581,
+          "ownerCashPerShare": 2.6863,
+          "missingFields": []
+        },
+        {
+          "date": "2025-01",
+          "operatingCashFlowPerShare": 4.5097,
+          "depreciationAmortizationPerShare": 1.6054,
+          "sbcPerShare": 0.3427,
+          "ownerCashPerShare": 2.5616,
+          "missingFields": []
+        },
+        {
+          "date": "2026-01",
+          "operatingCashFlowPerShare": 5.1814,
+          "depreciationAmortizationPerShare": 1.7705,
+          "sbcPerShare": 0.4491,
+          "ownerCashPerShare": 2.9618,
+          "missingFields": []
+        }
+      ],
+      "averageOfPeriods": {
+        "operatingCashFlowPerShare": 4.6991,
+        "depreciationAmortizationPerShare": 1.6126,
+        "sbcPerShare": 0.35,
+        "ownerCashPerShare": 2.7366
+      },
+      "latestOwnerCashPerShare": 2.9618,
+      "earningsBase": 2.5854,
+      "ownerCashVsEarningsBasePct": 5.8482,
+      "ownerCashYieldAtPricePct": 2.2472
+    },
+    "MU": {
+      "schemaVersion": 1,
+      "status": "complete",
+      "method": "owner-cash-from-cfo-less-da-maintenance-proxy-less-sbc",
+      "periods": [
+        {
+          "date": "2024-08",
+          "operatingCashFlowPerShare": 7.6091,
+          "depreciationAmortizationPerShare": 6.9589,
+          "sbcPerShare": 0.7451,
+          "ownerCashPerShare": -0.0949,
+          "missingFields": []
+        },
+        {
+          "date": "2025-08",
+          "operatingCashFlowPerShare": 15.5778,
+          "depreciationAmortizationPerShare": 7.424,
+          "sbcPerShare": 0.864,
+          "ownerCashPerShare": 7.2898,
+          "missingFields": []
+        },
+        {
+          "date": "2026-09",
+          "operatingCashFlowPerShare": 78.4558,
+          "depreciationAmortizationPerShare": 8.3141,
+          "sbcPerShare": 1.1662,
+          "ownerCashPerShare": 68.9755,
+          "missingFields": []
+        }
+      ],
+      "averageOfPeriods": {
+        "operatingCashFlowPerShare": 33.8809,
+        "depreciationAmortizationPerShare": 7.5657,
+        "sbcPerShare": 0.9251,
+        "ownerCashPerShare": 25.3901
+      },
+      "latestOwnerCashPerShare": 68.9755,
+      "earningsBase": 26.7453,
+      "ownerCashVsEarningsBasePct": -5.0671,
+      "ownerCashYieldAtPricePct": 3.1487
+    }
+  }
+}

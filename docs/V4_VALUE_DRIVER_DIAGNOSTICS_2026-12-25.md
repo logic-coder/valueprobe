@@ -2,6 +2,8 @@
 
 状态：本地候选，未推送、未部署。页面不变；这一轮改的是内部估值上下文能回答的问题。
 
+后续一步：[V4_OWNER_CASH_BRIDGE_2026-12-25.md](V4_OWNER_CASH_BRIDGE_2026-12-25.md)（OCF-derived owner cash bridge 与全部证据）。
+
 ## 1. 审阅目标
 
 上一版价值驱动只有“模型给出一个 V4 价值和 ±2pp 的参数带”。对专业读者，缺三类基本追问：
@@ -57,8 +59,8 @@
 
 - 新增 `tests/unit/value-drivers.test.js`（7 个测试）：合成例的零增长反事实、增长差额、现价隐含增速/折现率、边界、双边 outside、全部439条 rounded 回代。全量 612 条 owner 有值都有合法诊断；非 owner 不伪造该字段。
 - 本轮只新增字段：value/status/comparability/margin **0 条变化**。still valued 937 / refused 182 / comparable190 / point190 / margin187；612 owner 有值里有 439 条 `impliedDiscountRateAtPrice=solved`，173 条 `not-bracketed-in-model-domain`；338 outside 中 297 above-high /41 below-low。
-- 上一轮的资金自洽字段未变、v3 仍 bea6d5d8…。评审后重建的最终 policyHash `1c8686c4fbb863ad5e6a70c27ded6d9c9cb1832d8325a179afffa000c1241b0c`，v4 SHA `2ea227e5…`，manifest `ecd83be2…`，signals `57b66cd3…`，publish batch `d35c5958…`。
-- 最终验证：`npm run verify` exit 0——eslint、125 个测试文件 / 1,151 tests、test:real 17/17、signals:check（paused, retained39）、verify:data 全通过、pages smoke 全通过；`npm run test:e2e` exit 0——136 tests，133 passed / 3 skipped。日志见 [verify.txt](evidence/v4-value-driver-diagnostics-2026-12-25/verify.txt) 与 [e2e.txt](evidence/v4-value-driver-diagnostics-2026-12-25/e2e.txt)，结构化摘要见 [summary.json](evidence/v4-value-driver-diagnostics-2026-12-25/summary.json)。
+- 上一轮的资金自洽字段未变、v3 仍 bea6d5d8…。评审后重建的最终 policyHash `5701aa3c2f358f4e4dfbf8f41a98b19d2c4e4a78102e9fa5d0f6ff11981d198e`，v4 SHA `7264a725…`，manifest `1845867a…`，signals `6445170d…`，publish batch `c4e27f58…`。
+- 最终验证：`npm run verify` exit 0——eslint、126 个测试文件 / 1,155 tests、test:real 17/17、signals:check（paused, retained39）、verify:data 全通过、pages smoke 全通过；`npm run test:e2e` exit 0——136 tests，133 passed / 3 skipped。日志见 [verify.txt](evidence/v4-value-driver-diagnostics-2026-12-25/verify.txt) 与 [e2e.txt](evidence/v4-value-driver-diagnostics-2026-12-25/e2e.txt)，结构化摘要见 [summary.json](evidence/v4-value-driver-diagnostics-2026-12-25/summary.json)。
 - 二轮独立复核最终签收：**P0=0，P1=0（已关闭）**。复核者确认 above-high 推断、折现率方向、growthShare 极值读法与 1e7 上界过度声称均已修正；剩余仅已披露 P2 边界（price=0.001 的分币舍入停止）与需要谨慎理解的差额措辞。报告主体可用（本地提交 eebccd2）。
 - 独立复核仍开放且未改：仍不是 Buffett owner-earnings 现金桥；ROIC/NOPAT、公司特定 cost of equity 尚未实现；本轮没有将它宣称为完整专业估值体系。
 
