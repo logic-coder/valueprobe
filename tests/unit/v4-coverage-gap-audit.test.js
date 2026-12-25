@@ -56,4 +56,17 @@ describe('v4 comparison coverage-gap ceiling audit', () => {
     expect(screen.removedSignalsVsBaseline).toHaveLength(7)
     expect(screen.caveat).toContain('no outcome')
   })
+
+  it('re-tests multi-window incremental ROE and rejects it as insufficient for coverage', () => {
+    const screen = buildCoverageGapAudit().multiWindowRoeOptionScreen
+    expect(screen.status).toBe('screen-only-not-implemented-not-registered')
+    expect(screen).toMatchObject({
+      flaggedRows: 297,
+      rowsWithAtLeastTwoValidWindows: 132,
+      immediateComparableGainIfOnlyFundingFlagIsCleared: 56,
+      candidateComparableAfter: 220,
+      stillShortOf733: 513,
+    })
+    expect(screen.caveat).toContain('does not recompute')
+  })
 })

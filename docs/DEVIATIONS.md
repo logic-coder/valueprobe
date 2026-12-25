@@ -903,7 +903,7 @@ CASH_UNAVAILABLE 24条为三年FCF中位≤0（并非要求三年全正；`norma
 
 新增 `scripts/research/v4-current-candidate-prospective.mjs`、ledger/protocol `scripts/research/v4-current-candidate-prospective-{ledger,protocol}-2026-12-25.json`、SEC SIC 证据 `scripts/research/v4-evidence/v4-current-candidate-prospective-sector-map-2026-12-25.json`、`tests/unit/v4-current-candidate-prospective.test.js`（3 tests）及 [报告](V4_CURRENT_CANDIDATE_PROSPECTIVE_PREREGISTRATION_2026-12-25.md)。命令：`npm run research:v4:prospective` / `npm run research:v4:prospective:check`；check 重建并逐字节核验，不联网、不读结果。
 
-同轮追加（D108）：v3-anchored coverage fallback 仅作算术 screen——comparisonCount 772=基准、候选信号150 vs 基准156、用 v4 164行/用 v3 608行，新增SYF并丢7个v3正信号；它只是未实现、未注册的候选身份改变，不是 symmetricBlend 覆盖修复或验证证据，不得写成已验证。
+同轮追加（D108）：v3-anchored coverage fallback 仅作算术 screen——comparisonCount 772=基准、候选信号150 vs 基准156、用 v4 164行/用 v3 608行，新增SYF并丢7个v3正信号；它只是未实现、未注册的候选身份改变，不是 symmetricBlend 覆盖修复或验证证据，不得写成已验证。另复测多窗口增量 ROE：297 条 FUNDING_ROE_LEVEL_ONLY 中 132 条有≥2个有效4–6年窗口，即使假定只清该 flag 也只 +56 到 220，仍差 513；不采纳。
 
 ### D108 · 2026-12-25 比较覆盖缺口的 blocker 上限审计
 

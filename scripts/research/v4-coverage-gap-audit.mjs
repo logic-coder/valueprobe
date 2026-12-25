@@ -14,6 +14,38 @@ const json = (relative) => JSON.parse(read(relative))
 const sha = (relative) => createHash('sha256').update(read(relative)).digest('hex')
 export const COMPARISON_BLOCKERS = Object.freeze(['CASH_UNAVAILABLE', 'ROUTE_UNVERIFIED', 'MODEL_DISAGREEMENT', 'CASH_BASIS_BROAD', 'TINY_PRICED_BASE', 'FUNDING_ROE_LEVEL_ONLY', 'GROWTH_EXCEEDS_FUNDING_ROE', 'PROXY_PATH', 'CASH_PROXY_UNINDEPENDENT', 'CASH_SHORTFALL'])
 
+
+function monthlyIndex (date) {
+  const match = /^(\d{4})-(0[1-9]|1[0-2])$/.exec(String(date))
+  return match ? Number(match[1]) * 12 + Number(match[2]) : null
+}
+function validIncrementalWindow (rows) {
+  if (rows.length < 4 || rows.length > 6) return null
+  for (let index = 1; index < rows.length; index += 1) {
+    const earlier = monthlyIndex(rows[index - 1].date)
+    const later = monthlyIndex(rows[index].date)
+    if (earlier === null || later === null || later - earlier < 11 || later - earlier > 13) return null
+  }
+  if (rows.some((row) => !(row.book_value_per_share > 0) || row.eps_without_nri === null || row.eps_without_nri === undefined)) return null
+  const first = rows[0]
+  const last = rows.at(-1)
+  const addedBook = last.book_value_per_share - first.book_value_per_share
+  const addedEps = last.eps_without_nri - first.eps_without_nri
+  if (!(addedBook > 0) || addedBook < first.book_value_per_share * 0.05 || !(addedEps > 0)) return null
+  const value = Math.round(addedEps / addedBook * 100 * 10000) / 10000
+  return value >= 2 && value <= 100 ? value : null
+}
+function multiWindowIncrementalRoe (annual) {
+  const rows = (Array.isArray(annual) ? annual : []).filter((row) => row?.date).sort((left, right) => left.date.localeCompare(right.date)).slice(-10)
+  const values = []
+  for (let length = 4; length <= 6; length += 1) {
+    for (let start = 0; start + length <= rows.length; start += 1) {
+      const value = validIncrementalWindow(rows.slice(start, start + length))
+      if (value !== null) values.push(value)
+    }
+  }
+  return values
+}
 export function buildCoverageGapAudit () {
   const ledger = json(COVERAGE_LEDGER)
   const artifactText = read('public/data/intrinsic/v4.json')
@@ -63,6 +95,30 @@ export function buildCoverageGapAudit () {
   }
   const minClearClassCount = Math.min(...clearSets.map((set) => set.classes.length))
   const minimalClearSets = clearSets.filter((set) => set.classes.length === minClearClassCount).sort((left, right) => right.gain - left.gain || left.classes.join().localeCompare(right.classes.join()))
+
+  // Prior experiment (docs/V4_EVIDENCE_COMPLETION_EXPERIMENT_2026-12-23.md)
+  // proposed using the mean of at least two valid 4-6-year historical windows
+  // when the latest six-year window yields no incremental ROE. Re-test that
+  // rejected candidate-level data change on today's frozen cohort (screen only).
+  const fundingFlagged = candidates.filter((row) => row.status === 'ok' && !row.comparisonCountEligible && row.blockers.includes('FUNDING_ROE_LEVEL_ONLY'))
+  const multiWindow = fundingFlagged.map((row) => {
+    const snapshot = json('public/data/' + row.symbol.replace(':', '-') + '.json')
+    const values = multiWindowIncrementalRoe(snapshot.financials?.annual)
+    const otherBlockers = row.blockers.filter((code) => code !== 'FUNDING_ROE_LEVEL_ONLY')
+    const wouldBecomeComparable = values.length >= 2 && otherBlockers.length === 0 && !row.comparisonStatus && !row.tiny
+    return { symbol: row.symbol, validWindows: values.length, wouldBecomeComparable }
+  })
+  const multiWindowGain = multiWindow.filter((row) => row.wouldBecomeComparable).length
+  const multiWindowRoeScreen = {
+    status: 'screen-only-not-implemented-not-registered',
+    rule: 'If current incremental ROE is null, accept mean of at least two valid consecutive 4-6-year windows over the last 10 fiscal rows; otherwise current rules unchanged.',
+    flaggedRows: fundingFlagged.length,
+    rowsWithAtLeastTwoValidWindows: multiWindow.filter((row) => row.validWindows >= 2).length,
+    immediateComparableGainIfOnlyFundingFlagIsCleared: multiWindowGain,
+    candidateComparableAfter: current + multiWindowGain,
+    stillShortOf733: Math.max(0, needed - current - multiWindowGain),
+    caveat: 'Ceteris-paribus pre-read screen only; does not recompute downstream growth caps or any outcome. The prior experiment rejected this route for no validation gain; this confirms it also cannot solve current coverage.',
+  }
 
   // Analytical screen only: a v3-anchored coverage candidate would use the
   // current v4 value where comparisonCount already permits it, and the frozen
@@ -115,6 +171,7 @@ export function buildCoverageGapAudit () {
     },
     minimalBlockerClassClearSets: { universeExcludes: ['TINY_PRICED_BASE'], minClassCount: minClearClassCount, sets: minimalClearSets, note: 'Complete-class arithmetic lower bound, not a waiver proposal or feasibility claim. Several classes overlap on most rows; no outcome was read.' },
     candidateLevelOptionScreen: anchoredScreen,
+    multiWindowRoeOptionScreen: multiWindowRoeScreen,
     conclusion: {
       singleBlockerPathSufficient: current + singleCleared >= needed,
       allNonTinyPathOnlyJustSufficient: current + allNonTinyCleared >= needed,

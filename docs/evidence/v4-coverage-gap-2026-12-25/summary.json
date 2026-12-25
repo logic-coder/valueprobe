@@ -135,6 +135,16 @@
     ],
     "caveat": "Arithmetic pre-read screen only. It has no outcome, no registered protocol, no vote on suitability and no evidence of return superiority. Its coverage is achieved by using v3 for most rows, so it is a candidate-identity change, not an improvement of symmetricBlend coverage."
   },
+  "multiWindowRoeOptionScreen": {
+    "status": "screen-only-not-implemented-not-registered",
+    "rule": "If current incremental ROE is null, accept mean of at least two valid consecutive 4-6-year windows over the last 10 fiscal rows; otherwise current rules unchanged.",
+    "flaggedRows": 297,
+    "rowsWithAtLeastTwoValidWindows": 132,
+    "immediateComparableGainIfOnlyFundingFlagIsCleared": 56,
+    "candidateComparableAfter": 220,
+    "stillShortOf733": 513,
+    "caveat": "Ceteris-paribus pre-read screen only; does not recompute downstream growth caps or any outcome. The prior experiment rejected this route for no validation gain; this confirms it also cannot solve current coverage."
+  },
   "conclusion": {
     "singleBlockerPathSufficient": false,
     "allNonTinyPathOnlyJustSufficient": true,

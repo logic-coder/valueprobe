@@ -58,6 +58,10 @@ blocker 个数分布（针对上述 668 条）：**单 blocker 258、2 个 320�
 
 这不是已实现候选、不是注册，也不证明更优；它只是把 608/772 的数换回 v3，实质上改变了候选身份而不是修好 symmetricBlend 的覆盖。之前 Option3 的 anchoredCoverage 历史样本也并非稳定胜出（identity-corrected synthesis 9 个样本只有 2 个 lower95>0），不可当作可验证的胜利。若要走这条候选级路线，必须另立新 policyHash / 新预注册并在未见结果上接受一次检验，不能沿用这份已经预读失败的协议。
 
+## 3.3 多窗口增量 ROE 复测（仍不够）
+
+复测此前未采纳的候选级证据办法（docs/V4_EVIDENCE_COMPLETION_EXPERIMENT_2026-12-23.md）：当前 incremental ROE 为空时，在最近 10 个年度窗口中取至少两个有效连续 4–6 年窗口的均值。登记 cohort 的 297 条 FUNDING_ROE_LEVEL_ONLY 中，132 条有至少两个有效窗口；即便假定只有这一 flag 被清除且不影响其它 blocker，立刻转 comparable 的只有 56 条（164→220），离 733 仍差 513。此 screen 不读取 outcome，不重算下游 growth cap，也不构成采纳；它再次说明 partial evidence 修补无法解决覆盖缺口。
+
 ## 4. 已看到的下一层线索（尚未实现、尚未改 policy）
 
 - `FUNDING_ROE_LEVEL_ONLY` 的 297 条中，当前 `incrementalReturnOnEquity` 为 null 的原因包含：EPS 未增 50、增量 ROE 超出 2–100% 50、缺失年度字段 94、账面不增 69、年度不连续 23、投入不足 4、样本 <4 1（另有 6 条在重算口径下可用）。单一固定 6 年窗口造成的缺失与数据缺失同时存在，不能把「换窗口」当作已证实修复。
