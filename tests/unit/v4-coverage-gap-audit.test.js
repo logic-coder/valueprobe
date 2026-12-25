@@ -72,7 +72,9 @@ describe('v4 comparison coverage-gap ceiling audit', () => {
 
   it('finds the residual-income financial submodel passes all observable pre-read gates but is not a claim', () => {
     const screen = buildCoverageGapAudit().residualIncomeSubmodelScreen
-    expect(screen.status).toBe('pre-registered-awaiting-outcomes')
+    expect(screen.status).toBe('pre-registered-exploratory-awaiting-outcomes')
+    expect(screen.confirmatory).toBe(false)
+    expect(screen.inferenceClass).toBe('exploratory-post-hoc')
     expect(screen.registrationId).toBe('v4-residual-income-prospective-2026-12-25')
     expect(screen.outcomeResolutionHeadroom).toMatchObject({
       candidateSignals: 9,

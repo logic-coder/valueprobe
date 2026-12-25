@@ -175,7 +175,9 @@ export function buildCoverageGapAudit () {
   const residualMinResolved = Math.max(prospectiveProtocol.gates.minimumResolvedSignals, Math.ceil(residualCandidateSignals * (1 - prospectiveProtocol.gates.maximumUnresolvedShare)))
   const residualMaxUnresolvedAllowed = Math.floor(residualCandidateSignals * prospectiveProtocol.gates.maximumUnresolvedShare)
   const residualSubmodelScreen = {
-    status: 'pre-registered-awaiting-outcomes',
+    status: 'pre-registered-exploratory-awaiting-outcomes',
+    confirmatory: false,
+    inferenceClass: 'exploratory-post-hoc',
     registrationId: 'v4-residual-income-prospective-2026-12-25',
     protocolFile: 'scripts/research/v4-residual-income-prospective-protocol-2026-12-25.json',
     ledgerFile: 'scripts/research/v4-residual-income-prospective-ledger-2026-12-25.json',

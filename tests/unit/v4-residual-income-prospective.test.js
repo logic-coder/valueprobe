@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { POLICY_V4_HASH } from '../../src/lib/policy-constants.js'
 import { v4ResearchProtocolHash } from '../../scripts/research/v4-research-protocol.mjs'
-import { checkSubmodel, SUBMODEL_LEDGER_PATH, SUBMODEL_PROTOCOL_PATH } from '../../scripts/research/v4-residual-income-prospective.mjs'
+import { buildSubmodelLedger, checkSubmodel, SUBMODEL_LEDGER_PATH, SUBMODEL_PROTOCOL_PATH } from '../../scripts/research/v4-residual-income-prospective.mjs'
 
 const read = (path) => JSON.parse(readFileSync(path, 'utf8'))
 const sha = (path) => createHash('sha256').update(readFileSync(path)).digest('hex')
@@ -16,6 +16,13 @@ describe('residual-income submodel prospective preregistration', () => {
     expect(ledger.scope.isSubgroupOf).toBe('v4-current-candidate-prospective-2026-12-25')
     expect(ledger.rows).toHaveLength(71)
     expect(ledger.rows.every((row) => row.v4InputModel === 'residual')).toBe(true)
+    const parent = read('scripts/research/v4-current-candidate-prospective-ledger-2026-12-25.json')
+    const artifact = read('public/data/intrinsic/v4.json')
+    const parentSubset = parent.rows.filter((row) => artifact.entries[row.symbol]?.inputs?.model === 'residual')
+    const stripped = JSON.parse(JSON.stringify(buildSubmodelLedger().rows))
+    for (const row of stripped) delete row.v4InputModel
+    expect(stripped).toEqual(parentSubset)
+    expect(stripped.map((row) => row.symbol)).toEqual(parentSubset.map((row) => row.symbol))
     expect(ledger.summary).toMatchObject({
       universe: 71, issuerClusters: 71, v4StatusOk: 56, v3StatusOk: 56, v4Refused: 15,
       candidateSignals: 9, baselineSignals: 8, unionSignals: 9,
@@ -31,11 +38,22 @@ describe('residual-income submodel prospective preregistration', () => {
 
   it('records post-hoc scope honestly and does not resurrect the failed full-cohort claim', () => {
     expect(protocol.registrationId).toBe('v4-residual-income-prospective-2026-12-25')
-    expect(protocol.status).toBe('pre-registered-awaiting-outcomes')
+    expect(protocol.status).toBe('pre-registered-exploratory-awaiting-outcomes')
+    expect(protocol.confirmatory).toBe(false)
+    expect(protocol.inferenceClass).toBe('exploratory-post-hoc')
+    expect(protocol.inferenceWarning).toContain('selection-conditional')
+    expect(protocol.amendedAt).toBe('2026-12-25T11:42:12.000Z')
+    expect(protocol.amendment.gatesUnchanged).toBe(true)
+    expect(protocol.amendment.membershipUnchanged).toBe(true)
     expect(protocol.preReadGate.passed).toBe(true)
     expect(protocol.preReadGate.blockers).toEqual([])
     expect(protocol.candidate.policySha256).toBe(POLICY_V4_HASH)
     expect(protocol.protocol.baseProtocolHash).toBe(v4ResearchProtocolHash())
+    expect(protocol.audit.script).toBe('scripts/research/v4-residual-income-prospective.mjs')
+    expect(protocol.estimand.clusters).toContain('71 distinct CIK issuer clusters')
+    expect(protocol.disclosure.selectionConditional).toBe(true)
+    expect(protocol.estimand.claimUpgrade).toContain('None from this selection-conditional')
+    expect(protocol.disclosure.claimUpgrade).toContain('not alpha-controlled confirmation')
     expect(protocol.ledger.sha256).toBe(sha(SUBMODEL_LEDGER_PATH))
     expect(protocol.ledger.rows).toBe(71)
     expect(protocol.claimEffect).toContain('No claim upgrade')
@@ -51,7 +69,7 @@ describe('residual-income submodel prospective preregistration', () => {
   })
 
   it('rebuilds byte-for-byte and keeps the original failed registration unchanged', () => {
-    expect(checkSubmodel()).toMatchObject({ ok: true, status: 'pre-registered-awaiting-outcomes' })
+    expect(checkSubmodel()).toMatchObject({ ok: true, status: 'pre-registered-exploratory-awaiting-outcomes' })
     const original = read('scripts/research/v4-current-candidate-prospective-protocol-2026-12-25.json')
     expect(original.status).toBe('pre-registered-pre-read-gate-failed')
     expect(original.preReadGate.passed).toBe(false)

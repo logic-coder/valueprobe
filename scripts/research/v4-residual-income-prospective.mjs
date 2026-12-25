@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Separate post-hoc submodel scope registration for the residual-income
 // financial arm. It does not rewrite the failed 1010-row registration.
+import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
 import { readFileSync, renameSync, writeFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
@@ -14,6 +15,7 @@ export const SUBMODEL_LEDGER_PATH = 'scripts/research/v4-residual-income-prospec
 export const SUBMODEL_PROTOCOL_PATH = 'scripts/research/v4-residual-income-prospective-protocol-2026-12-25.json'
 export const SUBMODEL_REGISTRATION_ID = 'v4-residual-income-prospective-2026-12-25'
 export const SUBMODEL_REGISTERED_AT = '2026-12-25T11:22:00.000Z'
+export const SUBMODEL_AMENDED_AT = '2026-12-25T11:42:12.000Z'
 
 const readText = (relative) => readFileSync(resolve(ROOT, relative), 'utf8')
 const readJson = (relative) => JSON.parse(readText(relative))
@@ -21,11 +23,15 @@ const sha256Text = (text) => createHash('sha256').update(text).digest('hex')
 const round4 = (value) => Math.round(value * 10000) / 10000
 
 export function buildSubmodelLedger () {
-  const base = buildLedger()
+  const base = readJson(PROSPECTIVE_LEDGER_PATH)
+  const rebuiltBase = buildLedger()
+  assert.deepEqual(rebuiltBase, base, 'frozen parent ledger no longer matches the live artifact rebuild')
   const artifact = readJson('public/data/intrinsic/v4.json')
-  const rows = base.rows
-    .filter((row) => artifact.entries[row.symbol]?.inputs?.model === 'residual')
-    .map((row) => ({ ...row, v4InputModel: 'residual' }))
+  const parentMembers = base.rows.filter((row) => artifact.entries[row.symbol]?.inputs?.model === 'residual')
+  const rows = parentMembers.map((row) => ({ ...row, v4InputModel: 'residual' }))
+  const strippedRows = JSON.parse(JSON.stringify(rows))
+  for (const row of strippedRows) delete row.v4InputModel
+  assert.deepEqual(strippedRows, parentMembers, 'submodel rows must be exact parent rows with only provenance added')
   const candidateSignals = rows.filter((row) => row.candidateSignal)
   const baselineSignals = rows.filter((row) => row.baselineSignal)
   const unionSignals = rows.filter((row) => row.candidateSignal || row.baselineSignal)
@@ -115,13 +121,28 @@ export function buildSubmodelProtocol (ledgerText) {
     role: 'v4-residual-income-submodel-prospective-preregistration',
     registrationId: SUBMODEL_REGISTRATION_ID,
     registeredAt: SUBMODEL_REGISTERED_AT,
+    amendedAt: SUBMODEL_AMENDED_AT,
+    status: 'pre-registered-exploratory-awaiting-outcomes',
+    confirmatory: false,
+    inferenceClass: 'exploratory-post-hoc',
+    inferenceWarning: 'The 71-row scope was selected after seeing the same cohort pre-read results and because it is a passing slice. The registered one-sided confidence gates are selection-conditional, not a fresh confirmatory alpha. This plan is not independent confirmation and cannot by itself produce a validated claim.',
+    amendment: {
+      at: SUBMODEL_AMENDED_AT,
+      reason: 'Independent read-only prereg-reviewer review before outcome read: clarify non-confirmatory post-hoc framing and remove stale parent-route text.',
+      outcomeReadAtAmendment: null,
+      priorProtocolSha256: '1a24225a9f86172a2d7df2ce5a943f93b283ac827c998f49637c268908698986',
+      priorLedgerSha256: 'd6a1ccbb2900451e6f1825fcb9381430625bcbf3d8315082333438ee4db47e42',
+      changed: ['status and explicit confirmatory:false / inferenceClass fields', 'fixed copied audit.script and issuer-cluster wording', 'clarified selection-conditional claim limits'],
+      gatesUnchanged: true,
+      membershipUnchanged: true,
+    },
     candidate: {
       ...baseProtocol.candidate,
       submodel: 'residual-income-financial',
     },
     ledger: { file: SUBMODEL_LEDGER_PATH, sha256: sha256Text(ledgerText), rows: ledger.rows.length },
     scope: ledger.scope,
-    claimEffect: 'No claim upgrade. This is an outcome-unseen residual-income submodel preregistration only; the original full-cohort registration remains pre-read-gate-failed and the public claim stays research-preview.',
+    claimEffect: 'No claim upgrade. This post-hoc exploratory submodel plan is outcome-unseen, selection-conditional and non-confirmatory; the original full-cohort registration remains pre-read-gate-failed and the public claim stays research-preview. No validated claim can follow absent a new untouched sample or selection-aware confirmatory design.',
     outcome: {
       ...baseProtocol.outcome,
       priceRule: 'the frozen unadjusted entry quote in the submodel ledger: v4.price and v4.priceDate (identical to v3.price and v3.priceDate for all 71 rows)',
@@ -145,16 +166,19 @@ export function buildSubmodelProtocol (ledgerText) {
       ...baseProtocol.estimand,
       primary: 'Within the residual-income financial submodel only: baseline v3 primaryRate minus candidate symmetricBlend primaryRate among outcome-resolved signals at the one mature read.',
       scope: 'Residual-income model route only; do not generalize to the full 1010-row or 1119-row candidate.',
+      clusters: 'issuer CIK; 71 rows are 71 distinct CIK issuer clusters; no dual-class duplicate in this scoped slice.',
+      claimUpgrade: 'None from this selection-conditional exploratory plan. Even if all gates pass, this supports only a post-hoc submodel analysis; a validated claim requires a new untouched sample or selection-aware confirmatory design and independent review.',
     },
     disclosure: {
       postHocScope: true,
       identifiedAfterFullCohortPreReadFailure: true,
       outcomeBlindAtRegistration: true,
       claimScope: 'residual-income-financial-submodel-only',
-      claimUpgrade: 'Even if all gates later pass, this only supports a separately scoped submodel result after fresh independent review; it is not a validated claim for the full candidate and does not alter publicClaim.',
+      claimUpgrade: 'Even if all gates later pass, this only supports a separately scoped exploratory result after fresh independent review; it is not a validated claim for the full candidate, is not alpha-controlled confirmation, and does not alter publicClaim.',
+      selectionConditional: true,
     },
     excludedClaims: ['full candidate validated', 'all 1119 securities validated', 'original 1010-row protocol passed'],
-    audit: { ...baseProtocol.audit, writeCommand: 'node scripts/research/v4-residual-income-prospective.mjs --write', checkCommand: 'node scripts/research/v4-residual-income-prospective.mjs --check' },
+    audit: { ...baseProtocol.audit, script: 'scripts/research/v4-residual-income-prospective.mjs', writeCommand: 'node scripts/research/v4-residual-income-prospective.mjs --write', checkCommand: 'node scripts/research/v4-residual-income-prospective.mjs --check' },
   }
 }
 
@@ -181,7 +205,9 @@ export function checkSubmodel () {
   if (protocol.candidate.policySha256 !== POLICY_V4_HASH) throw Error('Submodel protocol candidate policy hash is stale')
   if (protocol.protocol.baseProtocolHash !== v4ResearchProtocolHash()) throw Error('Submodel protocol base hash is stale')
   if (protocol.ledger.sha256 !== sha256Text(ledgerText)) throw Error('Submodel protocol ledger hash mismatch')
-  if (protocol.status !== 'pre-registered-awaiting-outcomes') throw Error('Submodel preregistration is not pre-read passing')
+  if (protocol.status !== 'pre-registered-exploratory-awaiting-outcomes') throw Error('Submodel preregistration is not in its exploratory pre-read-passing state')
+  if (protocol.confirmatory !== false || protocol.inferenceClass !== 'exploratory-post-hoc') throw Error('Submodel preregistration must stay explicitly non-confirmatory')
+  if (protocol.audit.script !== 'scripts/research/v4-residual-income-prospective.mjs') throw Error('Submodel audit script pointer is stale')
   return { ok: true, registrationId: SUBMODEL_REGISTRATION_ID, status: protocol.status, summary: JSON.parse(ledgerText).summary, preReadGate: protocol.preReadGate }
 }
 

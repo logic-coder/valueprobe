@@ -2,11 +2,11 @@
   "schemaVersion": 1,
   "role": "v4-residual-income-submodel-prospective-preregistration",
   "registrationId": "v4-residual-income-prospective-2026-12-25",
-  "status": "pre-registered-awaiting-outcomes",
+  "status": "pre-registered-exploratory-awaiting-outcomes",
   "promoted": false,
   "publicClaim": "research-preview",
   "supersedes": null,
-  "claimEffect": "No claim upgrade. This is an outcome-unseen residual-income submodel preregistration only; the original full-cohort registration remains pre-read-gate-failed and the public claim stays research-preview.",
+  "claimEffect": "No claim upgrade. This post-hoc exploratory submodel plan is outcome-unseen, selection-conditional and non-confirmatory; the original full-cohort registration remains pre-read-gate-failed and the public claim stays research-preview. No validated claim can follow absent a new untouched sample or selection-aware confirmatory design.",
   "registeredAt": "2026-12-25T11:22:00.000Z",
   "decisionAt": "2026-12-25",
   "candidate": {
@@ -87,11 +87,11 @@
     "primary": "Within the residual-income financial submodel only: baseline v3 primaryRate minus candidate symmetricBlend primaryRate among outcome-resolved signals at the one mature read.",
     "primaryDefinition": "overturned / (supported + overturned + continuation-dependent) among each model's outcome-resolved signals",
     "paired": "issuer-cluster bootstrap over rows where both arms are outcome-resolved; one-sided 95% lower bound must be >= 0 while point estimate must be > 0",
-    "clusters": "issuer CIK; the two Alphabet share classes share one issuer cluster",
+    "clusters": "issuer CIK; 71 rows are 71 distinct CIK issuer clusters; no dual-class duplicate in this scoped slice.",
     "bootstrapReplicates": 2000,
     "bootstrapSeed": 7795529,
     "oneSidedConfidence": 0.95,
-    "claimUpgrade": "Only after all gates pass may the sample be sent for a fresh independent review. This registration does not upgrade the public claim and does not change validated status.",
+    "claimUpgrade": "None from this selection-conditional exploratory plan. Even if all gates pass, this supports only a post-hoc submodel analysis; a validated claim requires a new untouched sample or selection-aware confirmatory design and independent review.",
     "scope": "Residual-income model route only; do not generalize to the full 1010-row or 1119-row candidate."
   },
   "gates": {
@@ -156,10 +156,28 @@
     "note": "All 71 residual-income model rows were selected from the frozen 1010-row ledger and all model inputs frozen from the 2026-12-24 artifacts before any 2026-12-25 decision-date outcome. No outcome has been read."
   },
   "audit": {
-    "script": "scripts/research/v4-current-candidate-prospective.mjs",
+    "script": "scripts/research/v4-residual-income-prospective.mjs",
     "writeCommand": "node scripts/research/v4-residual-income-prospective.mjs --write",
     "checkCommand": "node scripts/research/v4-residual-income-prospective.mjs --check",
     "sourceHashCheck": "Rebuild ledger and protocol from current artifacts and compare exact bytes; never re-fetch the network or outcomes."
+  },
+  "amendedAt": "2026-12-25T11:42:12.000Z",
+  "confirmatory": false,
+  "inferenceClass": "exploratory-post-hoc",
+  "inferenceWarning": "The 71-row scope was selected after seeing the same cohort pre-read results and because it is a passing slice. The registered one-sided confidence gates are selection-conditional, not a fresh confirmatory alpha. This plan is not independent confirmation and cannot by itself produce a validated claim.",
+  "amendment": {
+    "at": "2026-12-25T11:42:12.000Z",
+    "reason": "Independent read-only prereg-reviewer review before outcome read: clarify non-confirmatory post-hoc framing and remove stale parent-route text.",
+    "outcomeReadAtAmendment": null,
+    "priorProtocolSha256": "1a24225a9f86172a2d7df2ce5a943f93b283ac827c998f49637c268908698986",
+    "priorLedgerSha256": "d6a1ccbb2900451e6f1825fcb9381430625bcbf3d8315082333438ee4db47e42",
+    "changed": [
+      "status and explicit confirmatory:false / inferenceClass fields",
+      "fixed copied audit.script and issuer-cluster wording",
+      "clarified selection-conditional claim limits"
+    ],
+    "gatesUnchanged": true,
+    "membershipUnchanged": true
   },
   "scope": {
     "id": "residual-income-financial-submodel",
@@ -190,7 +208,8 @@
     "identifiedAfterFullCohortPreReadFailure": true,
     "outcomeBlindAtRegistration": true,
     "claimScope": "residual-income-financial-submodel-only",
-    "claimUpgrade": "Even if all gates later pass, this only supports a separately scoped submodel result after fresh independent review; it is not a validated claim for the full candidate and does not alter publicClaim."
+    "claimUpgrade": "Even if all gates later pass, this only supports a separately scoped exploratory result after fresh independent review; it is not a validated claim for the full candidate, is not alpha-controlled confirmation, and does not alter publicClaim.",
+    "selectionConditional": true
   },
   "excludedClaims": [
     "full candidate validated",
