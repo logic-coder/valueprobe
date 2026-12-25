@@ -59,7 +59,7 @@
 - 本轮只新增字段：value/status/comparability/margin **0 条变化**。still valued 937 / refused 182 / comparable190 / point190 / margin187；612 owner 有值里有 439 条 `impliedDiscountRateAtPrice=solved`，173 条 `not-bracketed-in-model-domain`；338 outside 中 297 above-high /41 below-low。
 - 上一轮的资金自洽字段未变、v3 仍 bea6d5d8…。评审后重建的最终 policyHash `1c8686c4fbb863ad5e6a70c27ded6d9c9cb1832d8325a179afffa000c1241b0c`，v4 SHA `2ea227e5…`，manifest `ecd83be2…`，signals `57b66cd3…`，publish batch `d35c5958…`。
 - 最终验证：`npm run verify` exit 0——eslint、125 个测试文件 / 1,151 tests、test:real 17/17、signals:check（paused, retained39）、verify:data 全通过、pages smoke 全通过；`npm run test:e2e` exit 0——136 tests，133 passed / 3 skipped。日志见 [verify.txt](evidence/v4-value-driver-diagnostics-2026-12-25/verify.txt) 与 [e2e.txt](evidence/v4-value-driver-diagnostics-2026-12-25/e2e.txt)，结构化摘要见 [summary.json](evidence/v4-value-driver-diagnostics-2026-12-25/summary.json)。
-- 二轮独立复核 verdict：**P0=0；数学主体验证通过；P1/P2为报告措辞与极端边界**。已按其指出修正 above-high 推断、折现率“安全垫”方向、growthShare 极值读法与 1e7 上界过度声称（price=0.001 会在分币舍入处提前停止，属已披露的 P2 诊断边界）。
+- 二轮独立复核最终签收：**P0=0，P1=0（已关闭）**。复核者确认 above-high 推断、折现率方向、growthShare 极值读法与 1e7 上界过度声称均已修正；剩余仅已披露 P2 边界（price=0.001 的分币舍入停止）与需要谨慎理解的差额措辞。报告主体可用（本地提交 eebccd2）。
 - 独立复核仍开放且未改：仍不是 Buffett owner-earnings 现金桥；ROIC/NOPAT、公司特定 cost of equity 尚未实现；本轮没有将它宣称为完整专业估值体系。
 
 ## 6. 参考链接（访问日期 2026-12-25）
