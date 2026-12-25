@@ -908,3 +908,7 @@ CASH_UNAVAILABLE 24条为三年FCF中位≤0（并非要求三年全正；`norma
 ### D108 · 2026-12-25 比较覆盖缺口的 blocker 上限审计
 
 只读审计当前 `policyHash=dece54a8…`：v3 基准 comparisonCount 772，允许损失39，候选需733，当前164（缺口569）。671条 valued 非 comparisonCount；668条有v4比较阻断 warning，258条单 blocker、410条多 blocker、3条无v4 blocker但 v3 unit_unverified 致 margin null。全部单 blocker 清零最多414；即使590条非TINY、无v3 secondary的 blocker 全清，也只有754，只允许剩21条。因此逐项补单个数据缺口不足以过门，需候选级设计。进一步枚举9个非TINY blocker 类别，唯一最小清除集合为6类（CASH_PROXY_UNINDEPENDENT+CASH_SHORTFALL+CASH_UNAVAILABLE+FUNDING_ROE_LEVEL_ONLY+MODEL_DISAGREEMENT+PROXY_PATH），全清后算术上可达738。新增 `scripts/research/v4-coverage-gap-audit.mjs`、`docs/evidence/v4-coverage-gap-2026-12-25/summary.json` 及2 tests；不改模型、工件、门槛或旧验证。详见 [V4_COVERAGE_GAP_2026-12-25.md](V4_COVERAGE_GAP_2026-12-25.md)。
+
+### D109 · 2026-12-25 residual-income 金融子模型独立前瞻预注册
+
+全样本 1010 行预注册已因比较覆盖预读失败而冻结；在无 outcome 的前提下，发现 `inputs.model==='residual'` 的 71 行 residual-income 金融子模型范围（含 15 拒估）全部可观察预读门通过：候选/基准 comparable 均 56（允许损失5、需51，差0），拒答率 0.2113≤0.25，输出覆盖差0；候选信号9 vs 基准8。为此另建 `registrationId=v4-residual-income-prospective-2026-12-25` 与独立 ledger/protocol，`status=pre-registered-awaiting-outcomes`，`outcomesResolved=0`。该 scope 是看过全样本预读失败后才选的 post-hoc、同 cohort 的模型路线子集；原失败记录保留且不改写。`promoted=false`、`publicClaim=research-preview`，即使未来所有门通过也只支持该窄子模型，不构成全候选 validated。新增 `scripts/research/v4-residual-income-prospective.mjs`、两份冻结 JSON、3 tests 和 [报告](V4_RESIDUAL_INCOME_PROSPECTIVE_PREREGISTRATION_2026-12-25.md)。

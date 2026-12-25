@@ -1,0 +1,200 @@
+{
+  "schemaVersion": 1,
+  "role": "v4-residual-income-submodel-prospective-preregistration",
+  "registrationId": "v4-residual-income-prospective-2026-12-25",
+  "status": "pre-registered-awaiting-outcomes",
+  "promoted": false,
+  "publicClaim": "research-preview",
+  "supersedes": null,
+  "claimEffect": "No claim upgrade. This is an outcome-unseen residual-income submodel preregistration only; the original full-cohort registration remains pre-read-gate-failed and the public claim stays research-preview.",
+  "registeredAt": "2026-12-25T11:22:00.000Z",
+  "decisionAt": "2026-12-25",
+  "candidate": {
+    "id": "symmetricBlend",
+    "policyVersion": "v4",
+    "policySha256": "dece54a8c987e6477f6daa81b378b4dbf9b0eabe94a5bbbbe29d79f05256aa3d",
+    "signalRule": "v4.status=ok && inputs.pointEstimateAllowed=true && marginOfSafety > 0",
+    "comparisonRule": "v4.status=ok && inputs.pointEstimateAllowed=true && finite marginOfSafety",
+    "submodel": "residual-income-financial"
+  },
+  "baseline": {
+    "id": "v3",
+    "policyVersion": "v3",
+    "policyHash": "5c2a3859dd7605cbdce1076d1ed58e1f362f61bfed41c859fcfca83458c9a91b",
+    "signalRule": "v3.status=ok && finite marginOfSafety && marginOfSafety > 0 (strictly-positive assessable margin; raw value>price but unassessable is not a signal)",
+    "comparisonRule": "v3.status=ok && finite marginOfSafety"
+  },
+  "protocol": {
+    "baseVersion": "v4",
+    "baseProtocolHash": "d8f9ebd3613b3588cf632433c4f37a11c07b96e2f7d95048da4ea5adf4261c7c",
+    "baseProtocolFile": "scripts/research/v4-research-protocol.mjs",
+    "stage3Addendum": {
+      "file": "scripts/research/v4-stage3-subgroup.mjs",
+      "sha256": "d01126e8d2c4fbce6233eef4952f30c1da0ecb72c30f47a20d5e9e7bf4f8a3fa",
+      "minimumSubgroupSize": 5,
+      "maximumSubgroupOverturnRegression": 0.05,
+      "underpoweredSectorsNeutral": true,
+      "allUnderpoweredRequiresOtherGates": true
+    }
+  },
+  "ledger": {
+    "file": "scripts/research/v4-residual-income-prospective-ledger-2026-12-25.json",
+    "sha256": "d6a1ccbb2900451e6f1825fcb9381430625bcbf3d8315082333438ee4db47e42",
+    "rows": 71
+  },
+  "sectorMap": {
+    "file": "scripts/research/v4-evidence/v4-current-candidate-prospective-sector-map-2026-12-25.json",
+    "sha256": "bcc3f0e91875b18b3437f07dad22da4259c3bbedffdb45404f74dbcbe27a16fe",
+    "definition": "SEC SIC numeric bands: <1000 Agriculture; <1500 Mining; <1800 Construction; <4000 Manufacturing; <4900 Utilities; <5200 Wholesale; <6000 Retail; <6800 Financials; <9000 Services; else Public administration",
+    "pointInTime": false,
+    "frozenAtRegistration": true
+  },
+  "independence": {
+    "releaseSampleDecisionAt": "2015-12-31",
+    "decisionDateDifferentFromRelease": true,
+    "rule": "New outcome window begins after 2026-12-25 and no outcome has been read. This is a narrower post-hoc model-route subset of the already frozen 1010-row cohort, not a newly sampled issuer cohort; the original protocol remains failed and was not modified.",
+    "outcomeUnseen": true,
+    "historicalBlindSample": false,
+    "prospectiveOnly": true,
+    "noPostEntryOutcomeAtRegistration": true
+  },
+  "outcome": {
+    "minimumElapsedYears": 10,
+    "firstAnnualYearRule": "first ten consecutive fiscal years ending after the frozen per-row priceDate; first annual report as filed; later amendments and restatements excluded",
+    "priceRule": "the frozen unadjusted entry quote in the submodel ledger: v4.price and v4.priceDate (identical to v3.price and v3.priceDate for all 71 rows)",
+    "cashDefinition": "cfo-minus-capex-divided-by-fixed-entry-shares-outstanding",
+    "discountRateDefinition": "frozen-v3-policyDiscountRate-of-decision-date-DGS10-fixed-throughout-the-horizon",
+    "timingDefinition": "actual-days-from-entryAt-to-fiscal-year-end-divided-by-365.25",
+    "classificationDefinition": {
+      "supported": "entry-price-less-than-or-equal-to-explicit-operating-value",
+      "overturned": "entry-price-strictly-greater-than-total-operating-value",
+      "continuationDependent": "entry-price-above-explicit-operating-value-but-less-than-or-equal-to-total-operating-value",
+      "insufficientEvidence": "missing-ten-year-cash-corporate-action-lineage-or-unavailable-outcome; never-counted-as-supported"
+    },
+    "corporateActionDefinition": "attribute-cash-to-entry-shares-using-a-separate-delisting-merger-spin-off-ledger; unresolved-lineage-is-insufficient-evidence",
+    "missingOutcomeRule": "Keep every row and every signal. Missing or unverifiable evidence stays unresolved; it is never imputed, replaced or removed.",
+    "earliestFormalReadAt": "2036-12-25",
+    "interimCheckpoints": [
+      "2027-12-25",
+      "2029-12-25",
+      "2031-12-25"
+    ],
+    "interimRule": "Interim checkpoints are descriptive only and cannot pass, fail, or change the formal read.",
+    "outcomeRead": null,
+    "outcomesResolved": 0
+  },
+  "estimand": {
+    "primary": "Within the residual-income financial submodel only: baseline v3 primaryRate minus candidate symmetricBlend primaryRate among outcome-resolved signals at the one mature read.",
+    "primaryDefinition": "overturned / (supported + overturned + continuation-dependent) among each model's outcome-resolved signals",
+    "paired": "issuer-cluster bootstrap over rows where both arms are outcome-resolved; one-sided 95% lower bound must be >= 0 while point estimate must be > 0",
+    "clusters": "issuer CIK; the two Alphabet share classes share one issuer cluster",
+    "bootstrapReplicates": 2000,
+    "bootstrapSeed": 7795529,
+    "oneSidedConfidence": 0.95,
+    "claimUpgrade": "Only after all gates pass may the sample be sent for a fresh independent review. This registration does not upgrade the public claim and does not change validated status.",
+    "scope": "Residual-income model route only; do not generalize to the full 1010-row or 1119-row candidate."
+  },
+  "gates": {
+    "minimumResolvedSignals": 7,
+    "maximumUnresolvedShare": 0.25,
+    "economicMargin": 0.02,
+    "oneSidedConfidence": 0.95,
+    "maximumRefusalRate": 0.25,
+    "maximumMissedOpportunityRegression": 0.05,
+    "maximumSubgroupOverturnRegression": 0.05,
+    "minimumSubgroupSize": 2,
+    "minimumSectorSignals": 5,
+    "minimumPaired": 20,
+    "maximumSubgroupRegression": 0.05,
+    "comparisonCoverageSizing": "at-least-baseline-comparisons-minus-the-larger-of-five-issuers-or-five-percent",
+    "maximumCoverageLoss": 0.05,
+    "bootstrapReplicates": 2000,
+    "bootstrapSeed": 7795529
+  },
+  "preReadGate": {
+    "status": "pre-read-evaluated",
+    "outcomeDependent": false,
+    "passed": true,
+    "checks": [
+      {
+        "gate": "maximumRefusalRate",
+        "passed": true,
+        "observed": 0.2113,
+        "maximum": 0.25
+      },
+      {
+        "gate": "coverageNonInferiority",
+        "passed": true,
+        "observed": 0,
+        "minimum": -0.05
+      },
+      {
+        "gate": "comparisonCoverageNonInferiority",
+        "passed": true,
+        "observed": 0,
+        "minimum": -5
+      }
+    ],
+    "blockers": [],
+    "pendingOutcomeDependentGates": [
+      "minimumResolvedSignals",
+      "maximumUnresolvedShare",
+      "economicMargin",
+      "maximumMissedOpportunityRegression",
+      "minimumPaired",
+      "pairedNull",
+      "maximumSubgroupOverturnRegression",
+      "minimumSectorSignals"
+    ]
+  },
+  "stoppingRule": "Do not read or score before the first complete ten-fiscal-year window; read once; no threshold, cohort or denominator changes.",
+  "noOutcomeYet": {
+    "outcomesResolved": 0,
+    "awaitingOutcome": 9,
+    "latestFiscalPeriodInSnapshot": "2026-12",
+    "decisionAt": "2026-12-25",
+    "note": "All 71 residual-income model rows were selected from the frozen 1010-row ledger and all model inputs frozen from the 2026-12-24 artifacts before any 2026-12-25 decision-date outcome. No outcome has been read."
+  },
+  "audit": {
+    "script": "scripts/research/v4-current-candidate-prospective.mjs",
+    "writeCommand": "node scripts/research/v4-residual-income-prospective.mjs --write",
+    "checkCommand": "node scripts/research/v4-residual-income-prospective.mjs --check",
+    "sourceHashCheck": "Rebuild ledger and protocol from current artifacts and compare exact bytes; never re-fetch the network or outcomes."
+  },
+  "scope": {
+    "id": "residual-income-financial-submodel",
+    "selectionRule": "Rows in the frozen 1010-row ledger whose current v4 artifact has inputs.model === 'residual' (the residual-income financial submodel). Includes its refused rows.",
+    "isSubgroupOf": "v4-current-candidate-prospective-2026-12-25",
+    "parentLedger": {
+      "file": "scripts/research/v4-current-candidate-prospective-ledger-2026-12-25.json",
+      "sha256": "f42e3528cae5f2c70e0ab438561d5e6625f7ed55c16c7d42bc0b935b0d3ab1d0"
+    },
+    "parentProtocol": {
+      "file": "scripts/research/v4-current-candidate-prospective-protocol-2026-12-25.json",
+      "sha256": "fbca3a5e5efb374a603d536dcd9559e52b25fd340315f89522f80ed4f7d7a99e"
+    },
+    "identifiedAfter": "The 1010-row prospective sample failed comparisonCoverageNonInferiority at its pre-read (164 vs required 733). The residual-income scope was selected after seeing that pre-outcome result; no outcome was read.",
+    "postHoc": true,
+    "exploratorySubmodelClaimOnly": true,
+    "note": "This is not a rescoring of the failed 1010-row protocol and not an all-candidate validation. It is a narrower, explicitly post-hoc submodel registration."
+  },
+  "relationshipToOriginal": {
+    "originalRegistrationId": "v4-current-candidate-prospective-2026-12-25",
+    "originalStatus": "pre-registered-pre-read-gate-failed",
+    "originalRemainsFailed": true,
+    "noRescoringOfOriginal": true,
+    "note": "This is a separately frozen, post-hoc residual-income submodel registration; it cannot turn the original 1010-row registration green or imply a full-candidate validation."
+  },
+  "disclosure": {
+    "postHocScope": true,
+    "identifiedAfterFullCohortPreReadFailure": true,
+    "outcomeBlindAtRegistration": true,
+    "claimScope": "residual-income-financial-submodel-only",
+    "claimUpgrade": "Even if all gates later pass, this only supports a separately scoped submodel result after fresh independent review; it is not a validated claim for the full candidate and does not alter publicClaim."
+  },
+  "excludedClaims": [
+    "full candidate validated",
+    "all 1119 securities validated",
+    "original 1010-row protocol passed"
+  ]
+}

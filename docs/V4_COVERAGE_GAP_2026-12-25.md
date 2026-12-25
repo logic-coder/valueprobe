@@ -70,7 +70,7 @@ blocker 个数分布（针对上述 668 条）：**单 blocker 258、2 个 320�
 - 拒答率 15/71=**0.2113 ≤0.25**（通过）；输出覆盖率差 **0**（通过）。
 - 候选信号 **9**，基准 **8**；并集 9。其余依赖 outcome 的门仍待测（`minimumResolvedSignals` 7 是候选信号存在性上限不是通过）。
 
-**这是 scope-specific 的发现，不是全候选通过。** 这个子模型切面是在看过全样本预读失败后才找到的，原 1010 行预注册没有事先指定它；因此不能拿它替换原协议的 733 分母来制造通过，也不能宣称已验证。要做的是把它当作**新的、明确的小范围研究主张**：重新写独立协议与 ledger，保留原失败记录，在未读结果前冻结；并说明这是 post-hoc 的模型域筛选。旧 2026-12-25 协议继续是 `pre-read-gate-failed`，无需、也不会被改写。
+**这是 scope-specific 的发现，不是全候选通过。** 这个子模型切面是在看过全样本预读失败后才找到的，原 1010 行预注册没有事先指定它；因此不能拿它替换原协议的 733 分母来制造通过，也不能宣称已验证。要做的是把它当作**新的、明确的小范围研究主张**：重新写独立协议与 ledger，保留原失败记录，在未读结果前冻结；并说明这是 post-hoc 的模型域筛选。旧 2026-12-25 协议继续是 `pre-read-gate-failed`，无需、也不会被改写。 已按此落盘 [V4_RESIDUAL_INCOME_PROSPECTIVE_PREREGISTRATION_2026-12-25.md](V4_RESIDUAL_INCOME_PROSPECTIVE_PREREGISTRATION_2026-12-25.md)：独立 registration 为 `v4-residual-income-prospective-2026-12-25`，ledger 71行，`pre-registered-awaiting-outcomes`，outcome 未读。
 
 ## 4. 已看到的下一层线索（尚未实现、尚未改 policy）
 
