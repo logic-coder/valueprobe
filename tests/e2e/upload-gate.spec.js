@@ -123,7 +123,8 @@ test('refused units never leak an automatic trial value', async ({ page }) => {
 })
 
 test('non-unit refusals keep verified inputs for an explicit trial', async ({ page }) => {
-  await page.goto('/valueprobe/#/stock/NASDAQ:AEIS/dcf')
+  // Current V4_NO_POSITIVE_VALUE refusal with verified positive EPS (AEIS became valued).
+  await page.goto('/valueprobe/#/stock/NYSE:AA/dcf')
   await expect(page.getByTestId('official-unavailable')).toContainText('暂无公开估值', { timeout: 30000 })
   await expect(page.getByTestId('dcf-fair-value')).toHaveText('n/a')
   await page.getByRole('button', { name: /每股收益.*点击修改/ }).click()
