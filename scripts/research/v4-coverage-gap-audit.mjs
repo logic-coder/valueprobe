@@ -153,6 +153,45 @@ export function buildCoverageGapAudit () {
     removedSignalsVsBaseline: anchored.filter((row) => baselineSignalBySymbol.get(row.symbol) === true && !row.signal).map((row) => row.symbol),
     caveat: 'Arithmetic pre-read screen only. It has no outcome, no registered protocol, no vote on suitability and no evidence of return superiority. Its coverage is achieved by using v3 for most rows, so it is a candidate-identity change, not an improvement of symmetricBlend coverage.',
   }
+  // A scope screen (not a redefinition of the frozen preregistration): the
+  // residual-income financial submodel may be evaluated as its own arm only
+  // after a separate pre-registration. These are pre-outcome counts from the
+  // frozen ledger and the current artifact.
+  const prospectiveProtocol = json('scripts/research/v4-current-candidate-prospective-protocol-2026-12-25.json')
+  const maximumRefusalRateGate = prospectiveProtocol.gates.maximumRefusalRate
+  const maximumCoverageLossGate = prospectiveProtocol.gates.maximumCoverageLoss
+  const residualRows = ledger.rows.filter((row) => artifact.entries[row.symbol].inputs?.model === 'residual')
+  const residualCandidateComparable = residualRows.filter((row) => row.candidateComparable).length
+  const residualBaselineComparable = residualRows.filter((row) => row.baselineComparable).length
+  const residualAllowedLoss = Math.max(5, Math.ceil(residualBaselineComparable * 0.05))
+  const residualCandidateOk = residualRows.filter((row) => row.v4Status === 'ok').length
+  const residualBaselineOk = residualRows.filter((row) => row.v3Status === 'ok').length
+  const residualCandidateSignals = residualRows.filter((row) => row.candidateSignal).length
+  const residualBaselineSignals = residualRows.filter((row) => row.baselineSignal).length
+  const residualRefusalRate = Math.round((residualRows.length - residualCandidateOk) / residualRows.length * 10000) / 10000
+  const residualOutputDifference = Math.round(((residualCandidateOk - residualBaselineOk) / residualRows.length) * 10000) / 10000
+  const residualSubmodelScreen = {
+    status: 'pre-read-screen-only-not-registered-as-a-submodel-protocol',
+    scopeRule: 'Rows in the frozen 1010 cohort whose v4 artifact has inputs.model === residual (the residual-income financial submodel); includes its refused rows.',
+    universe: residualRows.length,
+    candidateStatusOk: residualCandidateOk,
+    baselineStatusOk: residualBaselineOk,
+    candidateComparable: residualCandidateComparable,
+    baselineComparable: residualBaselineComparable,
+    allowedLoss: residualAllowedLoss,
+    requiredCandidateComparable: residualBaselineComparable - residualAllowedLoss,
+    comparisonCoverageDifference: residualCandidateComparable - residualBaselineComparable,
+    comparisonCoveragePasses: residualCandidateComparable >= residualBaselineComparable - residualAllowedLoss,
+    maximumRefusalRateObserved: residualRefusalRate,
+    maximumRefusalRatePasses: residualRefusalRate <= maximumRefusalRateGate,
+    coverageNonInferiorityObserved: residualOutputDifference,
+    coverageNonInferiorityPasses: residualOutputDifference >= -maximumCoverageLossGate,
+    candidateSignals: residualCandidateSignals,
+    baselineSignals: residualBaselineSignals,
+    pendingOutcomeGates: ['minimumResolvedSignals', 'maximumUnresolvedShare', 'economicMargin', 'maximumMissedOpportunityRegression', 'minimumPaired', 'pairedNull', 'maximumSubgroupOverturnRegression', 'minimumSectorSignals'],
+    preReadPasses: residualCandidateComparable >= residualBaselineComparable - residualAllowedLoss && residualRefusalRate <= maximumRefusalRateGate && residualOutputDifference >= -maximumCoverageLossGate,
+    caveat: 'Exploratory domain screen, not previously registered. It does not change the failed 1010-row preregistration or create a validated claim. A separate protocol must be frozen before any outcome read; no outcome has been read here.',
+  }
   return {
     schemaVersion: 1,
     role: 'v4-comparison-coverage-gap-audit',
@@ -172,6 +211,7 @@ export function buildCoverageGapAudit () {
     minimalBlockerClassClearSets: { universeExcludes: ['TINY_PRICED_BASE'], minClassCount: minClearClassCount, sets: minimalClearSets, note: 'Complete-class arithmetic lower bound, not a waiver proposal or feasibility claim. Several classes overlap on most rows; no outcome was read.' },
     candidateLevelOptionScreen: anchoredScreen,
     multiWindowRoeOptionScreen: multiWindowRoeScreen,
+    residualIncomeSubmodelScreen: residualSubmodelScreen,
     conclusion: {
       singleBlockerPathSufficient: current + singleCleared >= needed,
       allNonTinyPathOnlyJustSufficient: current + allNonTinyCleared >= needed,

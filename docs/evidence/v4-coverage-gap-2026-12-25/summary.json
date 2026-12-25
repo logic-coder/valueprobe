@@ -145,6 +145,37 @@
     "stillShortOf733": 513,
     "caveat": "Ceteris-paribus pre-read screen only; does not recompute downstream growth caps or any outcome. The prior experiment rejected this route for no validation gain; this confirms it also cannot solve current coverage."
   },
+  "residualIncomeSubmodelScreen": {
+    "status": "pre-read-screen-only-not-registered-as-a-submodel-protocol",
+    "scopeRule": "Rows in the frozen 1010 cohort whose v4 artifact has inputs.model === residual (the residual-income financial submodel); includes its refused rows.",
+    "universe": 71,
+    "candidateStatusOk": 56,
+    "baselineStatusOk": 56,
+    "candidateComparable": 56,
+    "baselineComparable": 56,
+    "allowedLoss": 5,
+    "requiredCandidateComparable": 51,
+    "comparisonCoverageDifference": 0,
+    "comparisonCoveragePasses": true,
+    "maximumRefusalRateObserved": 0.2113,
+    "maximumRefusalRatePasses": true,
+    "coverageNonInferiorityObserved": 0,
+    "coverageNonInferiorityPasses": true,
+    "candidateSignals": 9,
+    "baselineSignals": 8,
+    "pendingOutcomeGates": [
+      "minimumResolvedSignals",
+      "maximumUnresolvedShare",
+      "economicMargin",
+      "maximumMissedOpportunityRegression",
+      "minimumPaired",
+      "pairedNull",
+      "maximumSubgroupOverturnRegression",
+      "minimumSectorSignals"
+    ],
+    "preReadPasses": true,
+    "caveat": "Exploratory domain screen, not previously registered. It does not change the failed 1010-row preregistration or create a validated claim. A separate protocol must be frozen before any outcome read; no outcome has been read here."
+  },
   "conclusion": {
     "singleBlockerPathSufficient": false,
     "allNonTinyPathOnlyJustSufficient": true,

@@ -62,6 +62,16 @@ blocker 个数分布（针对上述 668 条）：**单 blocker 258、2 个 320�
 
 复测此前未采纳的候选级证据办法（docs/V4_EVIDENCE_COMPLETION_EXPERIMENT_2026-12-23.md）：当前 incremental ROE 为空时，在最近 10 个年度窗口中取至少两个有效连续 4–6 年窗口的均值。登记 cohort 的 297 条 FUNDING_ROE_LEVEL_ONLY 中，132 条有至少两个有效窗口；即便假定只有这一 flag 被清除且不影响其它 blocker，立刻转 comparable 的只有 56 条（164→220），离 733 仍差 513。此 screen 不读取 outcome，不重算下游 growth cap，也不构成采纳；它再次说明 partial evidence 修补无法解决覆盖缺口。
 
+## 3.4 另一条明确的不同 scope：residual-income 金融子模型预读可通过
+
+上面 164/733 的序列是全 1010 行 `symmetricBlend` 候选。把范围限制到 v4 artifact 的 **`inputs.model === residual`（residual-income 金融子模型）** 的 71 行（含它自己的 15 条拒估）后，读数完全不同：
+
+- 候选 `status=ok` 56、基准 `status=ok` 56；候选/基准 comparable 都是 **56**；允许损失 `max(5, ceil(56*5%))=5`，最低只需 51；差 **0**，比较覆盖通过。
+- 拒答率 15/71=**0.2113 ≤0.25**（通过）；输出覆盖率差 **0**（通过）。
+- 候选信号 **9**，基准 **8**；并集 9。其余依赖 outcome 的门仍待测（`minimumResolvedSignals` 7 是候选信号存在性上限不是通过）。
+
+**这是 scope-specific 的发现，不是全候选通过。** 这个子模型切面是在看过全样本预读失败后才找到的，原 1010 行预注册没有事先指定它；因此不能拿它替换原协议的 733 分母来制造通过，也不能宣称已验证。要做的是把它当作**新的、明确的小范围研究主张**：重新写独立协议与 ledger，保留原失败记录，在未读结果前冻结；并说明这是 post-hoc 的模型域筛选。旧 2026-12-25 协议继续是 `pre-read-gate-failed`，无需、也不会被改写。
+
 ## 4. 已看到的下一层线索（尚未实现、尚未改 policy）
 
 - `FUNDING_ROE_LEVEL_ONLY` 的 297 条中，当前 `incrementalReturnOnEquity` 为 null 的原因包含：EPS 未增 50、增量 ROE 超出 2–100% 50、缺失年度字段 94、账面不增 69、年度不连续 23、投入不足 4、样本 <4 1（另有 6 条在重算口径下可用）。单一固定 6 年窗口造成的缺失与数据缺失同时存在，不能把「换窗口」当作已证实修复。
