@@ -8,8 +8,8 @@
     "outcomeWindow": "not-an-outcome-window"
   },
   "source": {
-    "cashSourceCoverage": "docs/evidence/v4-residual-income-cash-source-coverage-2026-12-26.json",
-    "cashSourceCoverageSha256": "4057f29362a44ee0fabf75193f65700902ed0307033c3ac191a6b7f21c936966",
+    "hkReportedCashSourceCoverage": "docs/evidence/v4-residual-income-cash-source-coverage-2026-12-26.json",
+    "hkReportedCashSourceCoverageSha256": "4057f29362a44ee0fabf75193f65700902ed0307033c3ac191a6b7f21c936966",
     "shareCapitalCoverage": "docs/evidence/v4-residual-income-share-capital-coverage-2026-12-26.json",
     "shareCapitalCoverageSha256": "766303ec5ae95a9759d58d2843a5fc7a3299bd80985f3e5b1e89edc4a377b124",
     "v4": "public/data/intrinsic/v4.json",
@@ -19,23 +19,22 @@
     "candidateProtocol": "scripts/research/v4-residual-income-global-prospective-protocol-2026-12-26.json",
     "candidateProtocolSha256": "a568ab23234761a24a5e5e9f349cc75654717a701c26f93165db0448b8684ab2"
   },
-  "formula": "rawOcfPerShare = NETCASH_OPERATE / shareCapital * perShareToQuoteFx; rawCapexPerShare = abs(CONSTRUCT_LONG_ASSET or 购建固定资产) / shareCapital * perShareToQuoteFx; operatingCashFlowPerShare=round4(rawOcfPerShare); capexPerShare=round4(rawCapexPerShare); freeCashFlowPerShare=round4(rawOcfPerShare - rawCapexPerShare) using the unrounded numerator. Do not recompute FCF by subtracting the displayed rounded components (0.0001 can differ in some rows). Share capital is fixed at latest-pit decision-date A-share balance-sheet SHARE_CAPITAL; for HK same-issuer mapping via ledger issuerKey.",
+  "sourceChoice": "All 21 non-US candidate signals use a same-issuer A-share consolidated cash-flow statement: 13 A-share candidates directly, plus all 8 HK candidates via the frozen v4.crossListing issuerKey. This is consistent with share capital, which also comes from the same A-share issuer statements. HK-reported 购建固定资产 is validation-only and never mixed into derived HK series.",
+  "formula": "rawOcfPerShare = NETCASH_OPERATE / shareCapital * perShareToQuoteFx; rawCapexPerShare = abs(CONSTRUCT_LONG_ASSET) / shareCapital * perShareToQuoteFx; operatingCashFlowPerShare=round4(rawOcfPerShare); capexPerShare=round4(rawCapexPerShare); freeCashFlowPerShare=round4(rawOcfPerShare - rawCapexPerShare) using the unrounded numerator. Do not recompute FCF by subtracting the displayed rounded components (0.0001 can differ in some rows). Share capital is fixed at latest-pit decision-date A-share balance-sheet SHARE_CAPITAL. All non-US cash series use the same-issuer A-share statement.",
   "caveats": [
     "Raw provider-normalized statements, not yet verified against the original as-filed annual reports, restatements or corporate-action share lineage.",
     "Per-share values use current fixed entry share count, not historical weighted shares; that matches the pre-registered annualCash definition, not a claim of historical per-share restatement.",
     "Treasury shares are null/absent and were not deducted; preferred shares are excluded from SHARE_CAPITAL.",
-    "HK issuer share counts are mapped from the dual-listed A-share peer and need filing-level cross-check.",
-    "A/H same-issuer capex definitions diverge for HKSE:01398 vs SHSE:601398 (HK/A ratio 1.064-2.153) and HKSE:03328 vs SHSE:601328 (0.887-0.978) in every year. Only four of six complete HK pairs match on the fixed-asset capex line; see capexComparabilityWarnings. No parity is claimed for the diverging pairs.",
+    "HK issuer share counts and cash statement values are mapped from the dual-listed A-share peer and need filing-level cross-check.",
+    "Raw HK-reported 购建固定资产 differs from A-share CONSTRUCT_LONG_ASSET for HKSE:01398/SHSE:601398 (ratio 1.064-2.153) and HKSE:03328/SHSE:601328 (0.887-0.978) and is missing years for HKSE:02318/02628. Therefore the derived series does NOT use HK-reported capex at all: all eight HK candidate series use the same-issuer A-share statement for both OCF and capex; raw HK comparisons remain in hkRawComparisons/capexComparabilityWarnings.",
     "This file is not yet installed into public/data snapshot and no outcome has been read or scored."
   ],
   "summary": {
-    "candidateSignalsWithComplete2016to2025Cash": 19,
-    "symbolRows": 19,
-    "fiscalYearRows": 190,
-    "symbolsWithPerShareToQuoteFxNotOne": 6,
+    "candidateSignalsWithComplete2016to2025Cash": 21,
+    "symbolRows": 21,
+    "fiscalYearRows": 210,
+    "symbolsWithPerShareToQuoteFxNotOne": 8,
     "excludedCandidateSignals": [
-      "HKSE:02318",
-      "HKSE:02628",
       "NASDAQ:AGNC",
       "NASDAQ:ARCC",
       "NYSE:ALLY",
@@ -50,158 +49,685 @@
     "maximumUnresolvedShareGate": 0.25,
     "candidateSignals": 30,
     "requiredResolvedFor30SignalCohort": 23,
-    "candidateSignalsWithoutDerivedCashSeries": 11,
-    "minimumMoreResolvedNeeded": 4,
-    "dualListedPairsChecked": 6,
-    "dualListedPairsWithCapexDefinitionDifference": 2
+    "candidateSignalsWithoutDerivedCashSeries": 9,
+    "minimumMoreResolvedNeeded": 2,
+    "hkCandidatesUsingSameIssuerAShareSource": 8,
+    "hkRawComparisonsChecked": 8,
+    "hkRawComparisonsDifferingOnObservedCapex": 2,
+    "hkRawComparisonsWithMissingHYears": 2
   },
-  "capexComparabilityWarnings": [
+  "hkRawComparisons": [
     {
-      "hk": "HKSE:01398",
-      "a": "SHSE:601398",
-      "minRatio": 1.064,
-      "maxRatio": 2.153,
-      "field": "capex",
-      "status": "definition-divergence-needs-filing-cross-check",
+      "hk": "HKSE:00939",
+      "a": "SHSE:601939",
+      "overlapYears": 10,
+      "missingHYears": [],
+      "minRatio": 1,
+      "maxRatio": 1,
+      "differs": false,
       "ratios": [
         {
           "year": "2016",
-          "hkCapexCny": 39281000000,
+          "hkReportedCapexCny": 27742000000,
+          "aCapexCny": 27742000000,
+          "hkOverA": 1
+        },
+        {
+          "year": "2017",
+          "hkReportedCapexCny": 22263000000,
+          "aCapexCny": 22263000000,
+          "hkOverA": 1
+        },
+        {
+          "year": "2018",
+          "hkReportedCapexCny": 20783000000,
+          "aCapexCny": 20783000000,
+          "hkOverA": 1
+        },
+        {
+          "year": "2019",
+          "hkReportedCapexCny": 23234000000,
+          "aCapexCny": 23234000000,
+          "hkOverA": 1
+        },
+        {
+          "year": "2020",
+          "hkReportedCapexCny": 25743000000,
+          "aCapexCny": 25743000000,
+          "hkOverA": 1
+        },
+        {
+          "year": "2021",
+          "hkReportedCapexCny": 21235000000,
+          "aCapexCny": 21235000000,
+          "hkOverA": 1
+        },
+        {
+          "year": "2022",
+          "hkReportedCapexCny": 23751000000,
+          "aCapexCny": 23751000000,
+          "hkOverA": 1
+        },
+        {
+          "year": "2023",
+          "hkReportedCapexCny": 25093000000,
+          "aCapexCny": 25093000000,
+          "hkOverA": 1
+        },
+        {
+          "year": "2024",
+          "hkReportedCapexCny": 29172000000,
+          "aCapexCny": 29172000000,
+          "hkOverA": 1
+        },
+        {
+          "year": "2025",
+          "hkReportedCapexCny": 23564000000,
+          "aCapexCny": 23564000000,
+          "hkOverA": 1
+        }
+      ]
+    },
+    {
+      "hk": "HKSE:01288",
+      "a": "SHSE:601288",
+      "overlapYears": 10,
+      "missingHYears": [],
+      "minRatio": 1,
+      "maxRatio": 1,
+      "differs": false,
+      "ratios": [
+        {
+          "year": "2016",
+          "hkReportedCapexCny": 22637000000,
+          "aCapexCny": 22637000000,
+          "hkOverA": 1
+        },
+        {
+          "year": "2017",
+          "hkReportedCapexCny": 16011000000,
+          "aCapexCny": 16011000000,
+          "hkOverA": 1
+        },
+        {
+          "year": "2018",
+          "hkReportedCapexCny": 17048000000,
+          "aCapexCny": 17048000000,
+          "hkOverA": 1
+        },
+        {
+          "year": "2019",
+          "hkReportedCapexCny": 14110000000,
+          "aCapexCny": 14110000000,
+          "hkOverA": 1
+        },
+        {
+          "year": "2020",
+          "hkReportedCapexCny": 22844000000,
+          "aCapexCny": 22844000000,
+          "hkOverA": 1
+        },
+        {
+          "year": "2021",
+          "hkReportedCapexCny": 26033000000,
+          "aCapexCny": 26033000000,
+          "hkOverA": 1
+        },
+        {
+          "year": "2022",
+          "hkReportedCapexCny": 22092000000,
+          "aCapexCny": 22092000000,
+          "hkOverA": 1
+        },
+        {
+          "year": "2023",
+          "hkReportedCapexCny": 28827000000,
+          "aCapexCny": 28827000000,
+          "hkOverA": 1
+        },
+        {
+          "year": "2024",
+          "hkReportedCapexCny": 24223000000,
+          "aCapexCny": 24223000000,
+          "hkOverA": 1
+        },
+        {
+          "year": "2025",
+          "hkReportedCapexCny": 27348000000,
+          "aCapexCny": 27348000000,
+          "hkOverA": 1
+        }
+      ]
+    },
+    {
+      "hk": "HKSE:01398",
+      "a": "SHSE:601398",
+      "overlapYears": 10,
+      "missingHYears": [],
+      "minRatio": 1.064,
+      "maxRatio": 2.153,
+      "differs": true,
+      "ratios": [
+        {
+          "year": "2016",
+          "hkReportedCapexCny": 39281000000,
           "aCapexCny": 36915000000,
           "hkOverA": 1.064
         },
         {
           "year": "2017",
-          "hkCapexCny": 13096000000,
+          "hkReportedCapexCny": 13096000000,
           "aCapexCny": 6880000000,
           "hkOverA": 1.903
         },
         {
           "year": "2018",
-          "hkCapexCny": 60496000000,
+          "hkReportedCapexCny": 60496000000,
           "aCapexCny": 53024000000,
           "hkOverA": 1.141
         },
         {
           "year": "2019",
-          "hkCapexCny": 34159000000,
+          "hkReportedCapexCny": 34159000000,
           "aCapexCny": 26038000000,
           "hkOverA": 1.312
         },
         {
           "year": "2020",
-          "hkCapexCny": 38005000000,
+          "hkReportedCapexCny": 38005000000,
           "aCapexCny": 30995000000,
           "hkOverA": 1.226
         },
         {
           "year": "2021",
-          "hkCapexCny": 27584000000,
+          "hkReportedCapexCny": 27584000000,
           "aCapexCny": 21862000000,
           "hkOverA": 1.262
         },
         {
           "year": "2022",
-          "hkCapexCny": 23128000000,
+          "hkReportedCapexCny": 23128000000,
           "aCapexCny": 13713000000,
           "hkOverA": 1.687
         },
         {
           "year": "2023",
-          "hkCapexCny": 31201000000,
+          "hkReportedCapexCny": 31201000000,
           "aCapexCny": 14494000000,
           "hkOverA": 2.153
         },
         {
           "year": "2024",
-          "hkCapexCny": 43297000000,
+          "hkReportedCapexCny": 43297000000,
           "aCapexCny": 35585000000,
           "hkOverA": 1.217
         },
         {
           "year": "2025",
-          "hkCapexCny": 48979000000,
+          "hkReportedCapexCny": 48979000000,
           "aCapexCny": 38239000000,
           "hkOverA": 1.281
         }
       ]
     },
     {
-      "hk": "HKSE:03328",
-      "a": "SHSE:601328",
-      "minRatio": 0.887,
-      "maxRatio": 0.978,
-      "field": "capex",
-      "status": "definition-divergence-needs-filing-cross-check",
+      "hk": "HKSE:02318",
+      "a": "SHSE:601318",
+      "overlapYears": 5,
+      "missingHYears": [
+        "2016",
+        "2017",
+        "2018",
+        "2019",
+        "2020"
+      ],
+      "minRatio": 1,
+      "maxRatio": 1,
+      "differs": false,
+      "ratios": [
+        {
+          "year": "2021",
+          "hkReportedCapexCny": 12186000000,
+          "aCapexCny": 12186000000,
+          "hkOverA": 1
+        },
+        {
+          "year": "2022",
+          "hkReportedCapexCny": 8871000000,
+          "aCapexCny": 8871000000,
+          "hkOverA": 1
+        },
+        {
+          "year": "2023",
+          "hkReportedCapexCny": 7810000000,
+          "aCapexCny": 7810000000,
+          "hkOverA": 1
+        },
+        {
+          "year": "2024",
+          "hkReportedCapexCny": 6678000000,
+          "aCapexCny": 6678000000,
+          "hkOverA": 1
+        },
+        {
+          "year": "2025",
+          "hkReportedCapexCny": 8355000000,
+          "aCapexCny": 8355000000,
+          "hkOverA": 1
+        }
+      ]
+    },
+    {
+      "hk": "HKSE:02601",
+      "a": "SHSE:601601",
+      "overlapYears": 10,
+      "missingHYears": [],
+      "minRatio": 1,
+      "maxRatio": 1,
+      "differs": false,
       "ratios": [
         {
           "year": "2016",
-          "hkCapexCny": 34814000000,
+          "hkReportedCapexCny": 6079000000,
+          "aCapexCny": 6079000000,
+          "hkOverA": 1
+        },
+        {
+          "year": "2017",
+          "hkReportedCapexCny": 4218000000,
+          "aCapexCny": 4218000000,
+          "hkOverA": 1
+        },
+        {
+          "year": "2018",
+          "hkReportedCapexCny": 4177000000,
+          "aCapexCny": 4177000000,
+          "hkOverA": 1
+        },
+        {
+          "year": "2019",
+          "hkReportedCapexCny": 3475000000,
+          "aCapexCny": 3475000000,
+          "hkOverA": 1
+        },
+        {
+          "year": "2020",
+          "hkReportedCapexCny": 3628000000,
+          "aCapexCny": 3628000000,
+          "hkOverA": 1
+        },
+        {
+          "year": "2021",
+          "hkReportedCapexCny": 3688000000,
+          "aCapexCny": 3688000000,
+          "hkOverA": 1
+        },
+        {
+          "year": "2022",
+          "hkReportedCapexCny": 9097000000,
+          "aCapexCny": 9097000000,
+          "hkOverA": 1
+        },
+        {
+          "year": "2023",
+          "hkReportedCapexCny": 3988000000,
+          "aCapexCny": 3988000000,
+          "hkOverA": 1
+        },
+        {
+          "year": "2024",
+          "hkReportedCapexCny": 3878000000,
+          "aCapexCny": 3878000000,
+          "hkOverA": 1
+        },
+        {
+          "year": "2025",
+          "hkReportedCapexCny": 4284000000,
+          "aCapexCny": 4284000000,
+          "hkOverA": 1
+        }
+      ]
+    },
+    {
+      "hk": "HKSE:02628",
+      "a": "SHSE:601628",
+      "overlapYears": 4,
+      "missingHYears": [
+        "2017",
+        "2018",
+        "2020",
+        "2023",
+        "2024",
+        "2025"
+      ],
+      "minRatio": 1,
+      "maxRatio": 1,
+      "differs": false,
+      "ratios": [
+        {
+          "year": "2016",
+          "hkReportedCapexCny": 5310000000,
+          "aCapexCny": 5310000000,
+          "hkOverA": 1
+        },
+        {
+          "year": "2019",
+          "hkReportedCapexCny": 11415000000,
+          "aCapexCny": 11415000000,
+          "hkOverA": 1
+        },
+        {
+          "year": "2021",
+          "hkReportedCapexCny": 5583000000,
+          "aCapexCny": 5583000000,
+          "hkOverA": 1
+        },
+        {
+          "year": "2022",
+          "hkReportedCapexCny": 3076000000,
+          "aCapexCny": 3076000000,
+          "hkOverA": 1
+        }
+      ]
+    },
+    {
+      "hk": "HKSE:03328",
+      "a": "SHSE:601328",
+      "overlapYears": 10,
+      "missingHYears": [],
+      "minRatio": 0.887,
+      "maxRatio": 0.978,
+      "differs": true,
+      "ratios": [
+        {
+          "year": "2016",
+          "hkReportedCapexCny": 34814000000,
           "aCapexCny": 35584000000,
           "hkOverA": 0.978
         },
         {
           "year": "2017",
-          "hkCapexCny": 27736000000,
+          "hkReportedCapexCny": 27736000000,
           "aCapexCny": 29271000000,
           "hkOverA": 0.948
         },
         {
           "year": "2018",
-          "hkCapexCny": 30649000000,
+          "hkReportedCapexCny": 30649000000,
           "aCapexCny": 31343000000,
           "hkOverA": 0.978
         },
         {
           "year": "2019",
-          "hkCapexCny": 30554000000,
+          "hkReportedCapexCny": 30554000000,
           "aCapexCny": 32376000000,
           "hkOverA": 0.944
         },
         {
           "year": "2020",
-          "hkCapexCny": 21414000000,
+          "hkReportedCapexCny": 21414000000,
           "aCapexCny": 24149000000,
           "hkOverA": 0.887
         },
         {
           "year": "2021",
-          "hkCapexCny": 20480000000,
+          "hkReportedCapexCny": 20480000000,
           "aCapexCny": 22947000000,
           "hkOverA": 0.892
         },
         {
           "year": "2022",
-          "hkCapexCny": 29561000000,
+          "hkReportedCapexCny": 29561000000,
           "aCapexCny": 31655000000,
           "hkOverA": 0.934
         },
         {
           "year": "2023",
-          "hkCapexCny": 45141000000,
+          "hkReportedCapexCny": 45141000000,
           "aCapexCny": 47591000000,
           "hkOverA": 0.949
         },
         {
           "year": "2024",
-          "hkCapexCny": 40610000000,
+          "hkReportedCapexCny": 40610000000,
           "aCapexCny": 42175000000,
           "hkOverA": 0.963
         },
         {
           "year": "2025",
-          "hkCapexCny": 40490000000,
+          "hkReportedCapexCny": 40490000000,
           "aCapexCny": 43197000000,
           "hkOverA": 0.937
         }
       ]
+    },
+    {
+      "hk": "HKSE:03988",
+      "a": "SHSE:601988",
+      "overlapYears": 10,
+      "missingHYears": [],
+      "minRatio": 1,
+      "maxRatio": 1,
+      "differs": false,
+      "ratios": [
+        {
+          "year": "2016",
+          "hkReportedCapexCny": 34247000000,
+          "aCapexCny": 34247000000,
+          "hkOverA": 1
+        },
+        {
+          "year": "2017",
+          "hkReportedCapexCny": 46011000000,
+          "aCapexCny": 46011000000,
+          "hkOverA": 1
+        },
+        {
+          "year": "2018",
+          "hkReportedCapexCny": 42149000000,
+          "aCapexCny": 42149000000,
+          "hkOverA": 1
+        },
+        {
+          "year": "2019",
+          "hkReportedCapexCny": 39019000000,
+          "aCapexCny": 39019000000,
+          "hkOverA": 1
+        },
+        {
+          "year": "2020",
+          "hkReportedCapexCny": 39622000000,
+          "aCapexCny": 39622000000,
+          "hkOverA": 1
+        },
+        {
+          "year": "2021",
+          "hkReportedCapexCny": 30173000000,
+          "aCapexCny": 30173000000,
+          "hkOverA": 1
+        },
+        {
+          "year": "2022",
+          "hkReportedCapexCny": 27738000000,
+          "aCapexCny": 27738000000,
+          "hkOverA": 1
+        },
+        {
+          "year": "2023",
+          "hkReportedCapexCny": 29148000000,
+          "aCapexCny": 29148000000,
+          "hkOverA": 1
+        },
+        {
+          "year": "2024",
+          "hkReportedCapexCny": 27236000000,
+          "aCapexCny": 27236000000,
+          "hkOverA": 1
+        },
+        {
+          "year": "2025",
+          "hkReportedCapexCny": 51273000000,
+          "aCapexCny": 51273000000,
+          "hkOverA": 1
+        }
+      ]
+    }
+  ],
+  "capexComparabilityWarnings": [
+    {
+      "hk": "HKSE:01398",
+      "a": "SHSE:601398",
+      "overlapYears": 10,
+      "missingHYears": [],
+      "minRatio": 1.064,
+      "maxRatio": 2.153,
+      "differs": true,
+      "ratios": [
+        {
+          "year": "2016",
+          "hkReportedCapexCny": 39281000000,
+          "aCapexCny": 36915000000,
+          "hkOverA": 1.064
+        },
+        {
+          "year": "2017",
+          "hkReportedCapexCny": 13096000000,
+          "aCapexCny": 6880000000,
+          "hkOverA": 1.903
+        },
+        {
+          "year": "2018",
+          "hkReportedCapexCny": 60496000000,
+          "aCapexCny": 53024000000,
+          "hkOverA": 1.141
+        },
+        {
+          "year": "2019",
+          "hkReportedCapexCny": 34159000000,
+          "aCapexCny": 26038000000,
+          "hkOverA": 1.312
+        },
+        {
+          "year": "2020",
+          "hkReportedCapexCny": 38005000000,
+          "aCapexCny": 30995000000,
+          "hkOverA": 1.226
+        },
+        {
+          "year": "2021",
+          "hkReportedCapexCny": 27584000000,
+          "aCapexCny": 21862000000,
+          "hkOverA": 1.262
+        },
+        {
+          "year": "2022",
+          "hkReportedCapexCny": 23128000000,
+          "aCapexCny": 13713000000,
+          "hkOverA": 1.687
+        },
+        {
+          "year": "2023",
+          "hkReportedCapexCny": 31201000000,
+          "aCapexCny": 14494000000,
+          "hkOverA": 2.153
+        },
+        {
+          "year": "2024",
+          "hkReportedCapexCny": 43297000000,
+          "aCapexCny": 35585000000,
+          "hkOverA": 1.217
+        },
+        {
+          "year": "2025",
+          "hkReportedCapexCny": 48979000000,
+          "aCapexCny": 38239000000,
+          "hkOverA": 1.281
+        }
+      ],
+      "field": "capex",
+      "status": "raw-HK-reported-definition-diverges-from-A; derived-series-uses-A-statement-for-both-legs"
+    },
+    {
+      "hk": "HKSE:03328",
+      "a": "SHSE:601328",
+      "overlapYears": 10,
+      "missingHYears": [],
+      "minRatio": 0.887,
+      "maxRatio": 0.978,
+      "differs": true,
+      "ratios": [
+        {
+          "year": "2016",
+          "hkReportedCapexCny": 34814000000,
+          "aCapexCny": 35584000000,
+          "hkOverA": 0.978
+        },
+        {
+          "year": "2017",
+          "hkReportedCapexCny": 27736000000,
+          "aCapexCny": 29271000000,
+          "hkOverA": 0.948
+        },
+        {
+          "year": "2018",
+          "hkReportedCapexCny": 30649000000,
+          "aCapexCny": 31343000000,
+          "hkOverA": 0.978
+        },
+        {
+          "year": "2019",
+          "hkReportedCapexCny": 30554000000,
+          "aCapexCny": 32376000000,
+          "hkOverA": 0.944
+        },
+        {
+          "year": "2020",
+          "hkReportedCapexCny": 21414000000,
+          "aCapexCny": 24149000000,
+          "hkOverA": 0.887
+        },
+        {
+          "year": "2021",
+          "hkReportedCapexCny": 20480000000,
+          "aCapexCny": 22947000000,
+          "hkOverA": 0.892
+        },
+        {
+          "year": "2022",
+          "hkReportedCapexCny": 29561000000,
+          "aCapexCny": 31655000000,
+          "hkOverA": 0.934
+        },
+        {
+          "year": "2023",
+          "hkReportedCapexCny": 45141000000,
+          "aCapexCny": 47591000000,
+          "hkOverA": 0.949
+        },
+        {
+          "year": "2024",
+          "hkReportedCapexCny": 40610000000,
+          "aCapexCny": 42175000000,
+          "hkOverA": 0.963
+        },
+        {
+          "year": "2025",
+          "hkReportedCapexCny": 40490000000,
+          "aCapexCny": 43197000000,
+          "hkOverA": 0.937
+        }
+      ],
+      "field": "capex",
+      "status": "raw-HK-reported-definition-diverges-from-A; derived-series-uses-A-statement-for-both-legs"
     }
   ],
   "symbols": [
     "HKSE:00939",
     "HKSE:01288",
     "HKSE:01398",
+    "HKSE:02318",
     "HKSE:02601",
+    "HKSE:02628",
     "HKSE:03328",
     "HKSE:03988",
     "SHSE:600000",
@@ -222,6 +748,8 @@
     {
       "symbol": "HKSE:00939",
       "issuerKey": "XL:CCB",
+      "cashSourceSymbol": "SHSE:601939",
+      "cashSourceMapping": "same-issuer-A/H-crossListing-peer-A-share-statement",
       "shareCapitalSourceSymbol": "SHSE:601939",
       "shareCapital": 261600000000,
       "shareCapitalReportDate": "2026-09-30",
@@ -304,12 +832,15 @@
       ],
       "source": {
         "cashEvidence": "scripts/research/v4-evidence/v4-residual-income-akshare-cashflows-2026-12-26.json",
-        "researchPaper": "cashPerShare = raw annual statement amount / latest-pit entry share capital * frozen perShareToQuoteFx; both arms/common outcome uses fixed entry shares (not historical weighted shares)"
+        "cashStatementSymbol": "SHSE:601939",
+        "researcherNote": "All HK candidate derived values use the same-issuer A-share consolidated statement; H-share-reported 购建固定资产 is comparison-only and is not mixed into the series."
       }
     },
     {
       "symbol": "HKSE:01288",
       "issuerKey": "XL:ABC",
+      "cashSourceSymbol": "SHSE:601288",
+      "cashSourceMapping": "same-issuer-A/H-crossListing-peer-A-share-statement",
       "shareCapitalSourceSymbol": "SHSE:601288",
       "shareCapital": 349983000000,
       "shareCapitalReportDate": "2026-09-30",
@@ -392,12 +923,15 @@
       ],
       "source": {
         "cashEvidence": "scripts/research/v4-evidence/v4-residual-income-akshare-cashflows-2026-12-26.json",
-        "researchPaper": "cashPerShare = raw annual statement amount / latest-pit entry share capital * frozen perShareToQuoteFx; both arms/common outcome uses fixed entry shares (not historical weighted shares)"
+        "cashStatementSymbol": "SHSE:601288",
+        "researcherNote": "All HK candidate derived values use the same-issuer A-share consolidated statement; H-share-reported 购建固定资产 is comparison-only and is not mixed into the series."
       }
     },
     {
       "symbol": "HKSE:01398",
       "issuerKey": "XL:ICBC",
+      "cashSourceSymbol": "SHSE:601398",
+      "cashSourceMapping": "same-issuer-A/H-crossListing-peer-A-share-statement",
       "shareCapitalSourceSymbol": "SHSE:601398",
       "shareCapital": 356407000000,
       "shareCapitalReportDate": "2026-09-30",
@@ -411,81 +945,175 @@
           "date": "2016-12",
           "reportDate": "2016-12-31",
           "operatingCashFlowPerShare": 0.7845,
-          "capexPerShare": 0.1288,
-          "freeCashFlowPerShare": 0.6557
+          "capexPerShare": 0.1211,
+          "freeCashFlowPerShare": 0.6634
         },
         {
           "date": "2017-12",
           "reportDate": "2017-12-31",
           "operatingCashFlowPerShare": 2.528,
-          "capexPerShare": 0.0429,
-          "freeCashFlowPerShare": 2.485
+          "capexPerShare": 0.0226,
+          "freeCashFlowPerShare": 2.5054
         },
         {
           "date": "2018-12",
           "reportDate": "2018-12-31",
           "operatingCashFlowPerShare": 2.3747,
-          "capexPerShare": 0.1984,
-          "freeCashFlowPerShare": 2.1763
+          "capexPerShare": 0.1739,
+          "freeCashFlowPerShare": 2.2008
         },
         {
           "date": "2019-12",
           "reportDate": "2019-12-31",
           "operatingCashFlowPerShare": 1.5782,
-          "capexPerShare": 0.112,
-          "freeCashFlowPerShare": 1.4662
+          "capexPerShare": 0.0854,
+          "freeCashFlowPerShare": 1.4928
         },
         {
           "date": "2020-12",
           "reportDate": "2020-12-31",
           "operatingCashFlowPerShare": 5.108,
-          "capexPerShare": 0.1246,
-          "freeCashFlowPerShare": 4.9834
+          "capexPerShare": 0.1016,
+          "freeCashFlowPerShare": 5.0064
         },
         {
           "date": "2021-12",
           "reportDate": "2021-12-31",
           "operatingCashFlowPerShare": 1.1835,
-          "capexPerShare": 0.0905,
-          "freeCashFlowPerShare": 1.093
+          "capexPerShare": 0.0717,
+          "freeCashFlowPerShare": 1.1118
         },
         {
           "date": "2022-12",
           "reportDate": "2022-12-31",
           "operatingCashFlowPerShare": 4.6064,
-          "capexPerShare": 0.0758,
-          "freeCashFlowPerShare": 4.5306
+          "capexPerShare": 0.045,
+          "freeCashFlowPerShare": 4.5615
         },
         {
           "date": "2023-12",
           "reportDate": "2023-12-31",
           "operatingCashFlowPerShare": 4.6469,
-          "capexPerShare": 0.1023,
-          "freeCashFlowPerShare": 4.5446
+          "capexPerShare": 0.0475,
+          "freeCashFlowPerShare": 4.5994
         },
         {
           "date": "2024-12",
           "reportDate": "2024-12-31",
           "operatingCashFlowPerShare": 1.8994,
-          "capexPerShare": 0.142,
-          "freeCashFlowPerShare": 1.7574
+          "capexPerShare": 0.1167,
+          "freeCashFlowPerShare": 1.7827
         },
         {
           "date": "2025-12",
           "reportDate": "2025-12-31",
           "operatingCashFlowPerShare": 6.1998,
-          "capexPerShare": 0.1606,
-          "freeCashFlowPerShare": 6.0392
+          "capexPerShare": 0.1254,
+          "freeCashFlowPerShare": 6.0744
         }
       ],
       "source": {
         "cashEvidence": "scripts/research/v4-evidence/v4-residual-income-akshare-cashflows-2026-12-26.json",
-        "researchPaper": "cashPerShare = raw annual statement amount / latest-pit entry share capital * frozen perShareToQuoteFx; both arms/common outcome uses fixed entry shares (not historical weighted shares)"
+        "cashStatementSymbol": "SHSE:601398",
+        "researcherNote": "All HK candidate derived values use the same-issuer A-share consolidated statement; H-share-reported 购建固定资产 is comparison-only and is not mixed into the series."
+      }
+    },
+    {
+      "symbol": "HKSE:02318",
+      "issuerKey": "XL:PING_AN",
+      "cashSourceSymbol": "SHSE:601318",
+      "cashSourceMapping": "same-issuer-A/H-crossListing-peer-A-share-statement",
+      "shareCapitalSourceSymbol": "SHSE:601318",
+      "shareCapital": 18108000000,
+      "shareCapitalReportDate": "2026-09-30",
+      "shareCapitalNoticeDate": "2026-10-29",
+      "reportingCurrency": "CNY",
+      "perShareCurrency": "HKD",
+      "perShareToQuoteFx": 1.1688,
+      "candidateSignal": true,
+      "rows": [
+        {
+          "date": "2016-12",
+          "reportDate": "2016-12-31",
+          "operatingCashFlowPerShare": 14.7049,
+          "capexPerShare": 1.073,
+          "freeCashFlowPerShare": 13.6319
+        },
+        {
+          "date": "2017-12",
+          "reportDate": "2017-12-31",
+          "operatingCashFlowPerShare": 7.8283,
+          "capexPerShare": 1.243,
+          "freeCashFlowPerShare": 6.5854
+        },
+        {
+          "date": "2018-12",
+          "reportDate": "2018-12-31",
+          "operatingCashFlowPerShare": 13.3133,
+          "capexPerShare": 0.6883,
+          "freeCashFlowPerShare": 12.625
+        },
+        {
+          "date": "2019-12",
+          "reportDate": "2019-12-31",
+          "operatingCashFlowPerShare": 16.1007,
+          "capexPerShare": 0.7881,
+          "freeCashFlowPerShare": 15.3126
+        },
+        {
+          "date": "2020-12",
+          "reportDate": "2020-12-31",
+          "operatingCashFlowPerShare": 20.1432,
+          "capexPerShare": 0.6451,
+          "freeCashFlowPerShare": 19.4981
+        },
+        {
+          "date": "2021-12",
+          "reportDate": "2021-12-31",
+          "operatingCashFlowPerShare": 5.8166,
+          "capexPerShare": 0.7866,
+          "freeCashFlowPerShare": 5.0301
+        },
+        {
+          "date": "2022-12",
+          "reportDate": "2022-12-31",
+          "operatingCashFlowPerShare": 30.774,
+          "capexPerShare": 0.5726,
+          "freeCashFlowPerShare": 30.2014
+        },
+        {
+          "date": "2023-12",
+          "reportDate": "2023-12-31",
+          "operatingCashFlowPerShare": 23.2626,
+          "capexPerShare": 0.5041,
+          "freeCashFlowPerShare": 22.7585
+        },
+        {
+          "date": "2024-12",
+          "reportDate": "2024-12-31",
+          "operatingCashFlowPerShare": 24.6872,
+          "capexPerShare": 0.431,
+          "freeCashFlowPerShare": 24.2562
+        },
+        {
+          "date": "2025-12",
+          "reportDate": "2025-12-31",
+          "operatingCashFlowPerShare": 42.5121,
+          "capexPerShare": 0.5393,
+          "freeCashFlowPerShare": 41.9728
+        }
+      ],
+      "source": {
+        "cashEvidence": "scripts/research/v4-evidence/v4-residual-income-akshare-cashflows-2026-12-26.json",
+        "cashStatementSymbol": "SHSE:601318",
+        "researcherNote": "All HK candidate derived values use the same-issuer A-share consolidated statement; H-share-reported 购建固定资产 is comparison-only and is not mixed into the series."
       }
     },
     {
       "symbol": "HKSE:02601",
       "issuerKey": "XL:CPIC",
+      "cashSourceSymbol": "SHSE:601601",
+      "cashSourceMapping": "same-issuer-A/H-crossListing-peer-A-share-statement",
       "shareCapitalSourceSymbol": "SHSE:601601",
       "shareCapital": 9620000000,
       "shareCapitalReportDate": "2026-09-30",
@@ -498,16 +1126,16 @@
         {
           "date": "2016-12",
           "reportDate": "2016-12-31",
-          "operatingCashFlowPerShare": 7.6711,
+          "operatingCashFlowPerShare": 7.6709,
           "capexPerShare": 0.7386,
-          "freeCashFlowPerShare": 6.9325
+          "freeCashFlowPerShare": 6.9324
         },
         {
           "date": "2017-12",
           "reportDate": "2017-12-31",
-          "operatingCashFlowPerShare": 10.4547,
+          "operatingCashFlowPerShare": 10.4549,
           "capexPerShare": 0.5125,
-          "freeCashFlowPerShare": 9.9422
+          "freeCashFlowPerShare": 9.9425
         },
         {
           "date": "2018-12",
@@ -568,12 +1196,106 @@
       ],
       "source": {
         "cashEvidence": "scripts/research/v4-evidence/v4-residual-income-akshare-cashflows-2026-12-26.json",
-        "researchPaper": "cashPerShare = raw annual statement amount / latest-pit entry share capital * frozen perShareToQuoteFx; both arms/common outcome uses fixed entry shares (not historical weighted shares)"
+        "cashStatementSymbol": "SHSE:601601",
+        "researcherNote": "All HK candidate derived values use the same-issuer A-share consolidated statement; H-share-reported 购建固定资产 is comparison-only and is not mixed into the series."
+      }
+    },
+    {
+      "symbol": "HKSE:02628",
+      "issuerKey": "XL:CHINA_LIFE",
+      "cashSourceSymbol": "SHSE:601628",
+      "cashSourceMapping": "same-issuer-A/H-crossListing-peer-A-share-statement",
+      "shareCapitalSourceSymbol": "SHSE:601628",
+      "shareCapital": 28265000000,
+      "shareCapitalReportDate": "2026-09-30",
+      "shareCapitalNoticeDate": "2026-10-31",
+      "reportingCurrency": "CNY",
+      "perShareCurrency": "HKD",
+      "perShareToQuoteFx": 1.1688,
+      "candidateSignal": true,
+      "rows": [
+        {
+          "date": "2016-12",
+          "reportDate": "2016-12-31",
+          "operatingCashFlowPerShare": 3.6843,
+          "capexPerShare": 0.2196,
+          "freeCashFlowPerShare": 3.4648
+        },
+        {
+          "date": "2017-12",
+          "reportDate": "2017-12-31",
+          "operatingCashFlowPerShare": 8.3112,
+          "capexPerShare": 0.3978,
+          "freeCashFlowPerShare": 7.9135
+        },
+        {
+          "date": "2018-12",
+          "reportDate": "2018-12-31",
+          "operatingCashFlowPerShare": 6.1015,
+          "capexPerShare": 0.8083,
+          "freeCashFlowPerShare": 5.2932
+        },
+        {
+          "date": "2019-12",
+          "reportDate": "2019-12-31",
+          "operatingCashFlowPerShare": 11.8279,
+          "capexPerShare": 0.472,
+          "freeCashFlowPerShare": 11.3558
+        },
+        {
+          "date": "2020-12",
+          "reportDate": "2020-12-31",
+          "operatingCashFlowPerShare": 12.5716,
+          "capexPerShare": 0.3089,
+          "freeCashFlowPerShare": 12.2628
+        },
+        {
+          "date": "2021-12",
+          "reportDate": "2021-12-31",
+          "operatingCashFlowPerShare": 11.845,
+          "capexPerShare": 0.2309,
+          "freeCashFlowPerShare": 11.6141
+        },
+        {
+          "date": "2022-12",
+          "reportDate": "2022-12-31",
+          "operatingCashFlowPerShare": 14.278,
+          "capexPerShare": 0.1272,
+          "freeCashFlowPerShare": 14.1508
+        },
+        {
+          "date": "2023-12",
+          "reportDate": "2023-12-31",
+          "operatingCashFlowPerShare": 15.8941,
+          "capexPerShare": 0.1725,
+          "freeCashFlowPerShare": 15.7216
+        },
+        {
+          "date": "2024-12",
+          "reportDate": "2024-12-31",
+          "operatingCashFlowPerShare": 15.6637,
+          "capexPerShare": 0.1645,
+          "freeCashFlowPerShare": 15.4992
+        },
+        {
+          "date": "2025-12",
+          "reportDate": "2025-12-31",
+          "operatingCashFlowPerShare": 19.0186,
+          "capexPerShare": 0.1264,
+          "freeCashFlowPerShare": 18.8922
+        }
+      ],
+      "source": {
+        "cashEvidence": "scripts/research/v4-evidence/v4-residual-income-akshare-cashflows-2026-12-26.json",
+        "cashStatementSymbol": "SHSE:601628",
+        "researcherNote": "All HK candidate derived values use the same-issuer A-share consolidated statement; H-share-reported 购建固定资产 is comparison-only and is not mixed into the series."
       }
     },
     {
       "symbol": "HKSE:03328",
       "issuerKey": "XL:BOCOM",
+      "cashSourceSymbol": "SHSE:601328",
+      "cashSourceMapping": "same-issuer-A/H-crossListing-peer-A-share-statement",
       "shareCapitalSourceSymbol": "SHSE:601328",
       "shareCapital": 88364000000,
       "shareCapitalReportDate": "2026-09-30",
@@ -587,81 +1309,84 @@
           "date": "2016-12",
           "reportDate": "2016-12-31",
           "operatingCashFlowPerShare": 6.416,
-          "capexPerShare": 0.4605,
-          "freeCashFlowPerShare": 5.9555
+          "capexPerShare": 0.4707,
+          "freeCashFlowPerShare": 5.9453
         },
         {
           "date": "2017-12",
           "reportDate": "2017-12-31",
           "operatingCashFlowPerShare": 0.1419,
-          "capexPerShare": 0.3669,
-          "freeCashFlowPerShare": -0.225
+          "capexPerShare": 0.3872,
+          "freeCashFlowPerShare": -0.2453
         },
         {
           "date": "2018-12",
           "reportDate": "2018-12-31",
           "operatingCashFlowPerShare": 1.6387,
-          "capexPerShare": 0.4054,
-          "freeCashFlowPerShare": 1.2333
+          "capexPerShare": 0.4146,
+          "freeCashFlowPerShare": 1.2242
         },
         {
           "date": "2019-12",
           "reportDate": "2019-12-31",
           "operatingCashFlowPerShare": -1.0918,
-          "capexPerShare": 0.4041,
-          "freeCashFlowPerShare": -1.496
+          "capexPerShare": 0.4282,
+          "freeCashFlowPerShare": -1.5201
         },
         {
           "date": "2020-12",
           "reportDate": "2020-12-31",
           "operatingCashFlowPerShare": 1.9761,
-          "capexPerShare": 0.2832,
-          "freeCashFlowPerShare": 1.6929
+          "capexPerShare": 0.3194,
+          "freeCashFlowPerShare": 1.6567
         },
         {
           "date": "2021-12",
           "reportDate": "2021-12-31",
           "operatingCashFlowPerShare": -0.46,
-          "capexPerShare": 0.2709,
-          "freeCashFlowPerShare": -0.7309
+          "capexPerShare": 0.3035,
+          "freeCashFlowPerShare": -0.7635
         },
         {
           "date": "2022-12",
           "reportDate": "2022-12-31",
           "operatingCashFlowPerShare": 4.8705,
-          "capexPerShare": 0.391,
-          "freeCashFlowPerShare": 4.4795
+          "capexPerShare": 0.4187,
+          "freeCashFlowPerShare": 4.4518
         },
         {
           "date": "2023-12",
           "reportDate": "2023-12-31",
           "operatingCashFlowPerShare": 1.8164,
-          "capexPerShare": 0.5971,
-          "freeCashFlowPerShare": 1.2193
+          "capexPerShare": 0.6295,
+          "freeCashFlowPerShare": 1.1869
         },
         {
           "date": "2024-12",
           "reportDate": "2024-12-31",
           "operatingCashFlowPerShare": -0.7585,
-          "capexPerShare": 0.5372,
-          "freeCashFlowPerShare": -1.2957
+          "capexPerShare": 0.5579,
+          "freeCashFlowPerShare": -1.3164
         },
         {
           "date": "2025-12",
           "reportDate": "2025-12-31",
           "operatingCashFlowPerShare": 1.7518,
-          "capexPerShare": 0.5356,
-          "freeCashFlowPerShare": 1.2162
+          "capexPerShare": 0.5714,
+          "freeCashFlowPerShare": 1.1804
         }
       ],
       "source": {
         "cashEvidence": "scripts/research/v4-evidence/v4-residual-income-akshare-cashflows-2026-12-26.json",
-        "researchPaper": "cashPerShare = raw annual statement amount / latest-pit entry share capital * frozen perShareToQuoteFx; both arms/common outcome uses fixed entry shares (not historical weighted shares)"
+        "cashStatementSymbol": "SHSE:601328",
+        "researcherNote": "All HK candidate derived values use the same-issuer A-share consolidated statement; H-share-reported 购建固定资产 is comparison-only and is not mixed into the series."
       }
     },
     {
       "symbol": "HKSE:03988",
       "issuerKey": "XL:BOC",
+      "cashSourceSymbol": "SHSE:601988",
+      "cashSourceMapping": "same-issuer-A/H-crossListing-peer-A-share-statement",
       "shareCapitalSourceSymbol": "SHSE:601988",
       "shareCapital": 322212000000,
       "shareCapitalReportDate": "2026-09-30",
@@ -744,12 +1469,15 @@
       ],
       "source": {
         "cashEvidence": "scripts/research/v4-evidence/v4-residual-income-akshare-cashflows-2026-12-26.json",
-        "researchPaper": "cashPerShare = raw annual statement amount / latest-pit entry share capital * frozen perShareToQuoteFx; both arms/common outcome uses fixed entry shares (not historical weighted shares)"
+        "cashStatementSymbol": "SHSE:601988",
+        "researcherNote": "All HK candidate derived values use the same-issuer A-share consolidated statement; H-share-reported 购建固定资产 is comparison-only and is not mixed into the series."
       }
     },
     {
       "symbol": "SHSE:600000",
       "issuerKey": "SHSE:600000",
+      "cashSourceSymbol": "SHSE:600000",
+      "cashSourceMapping": "same-A-share-statement",
       "shareCapitalSourceSymbol": "SHSE:600000",
       "shareCapital": 33306000000,
       "shareCapitalReportDate": "2026-09-30",
@@ -832,12 +1560,15 @@
       ],
       "source": {
         "cashEvidence": "scripts/research/v4-evidence/v4-residual-income-akshare-cashflows-2026-12-26.json",
-        "researchPaper": "cashPerShare = raw annual statement amount / latest-pit entry share capital * frozen perShareToQuoteFx; both arms/common outcome uses fixed entry shares (not historical weighted shares)"
+        "cashStatementSymbol": "SHSE:600000",
+        "researcherNote": "All HK candidate derived values use the same-issuer A-share consolidated statement; H-share-reported 购建固定资产 is comparison-only and is not mixed into the series."
       }
     },
     {
       "symbol": "SHSE:600016",
       "issuerKey": "SHSE:600016",
+      "cashSourceSymbol": "SHSE:600016",
+      "cashSourceMapping": "same-A-share-statement",
       "shareCapitalSourceSymbol": "SHSE:600016",
       "shareCapital": 43782000000,
       "shareCapitalReportDate": "2026-09-30",
@@ -920,12 +1651,15 @@
       ],
       "source": {
         "cashEvidence": "scripts/research/v4-evidence/v4-residual-income-akshare-cashflows-2026-12-26.json",
-        "researchPaper": "cashPerShare = raw annual statement amount / latest-pit entry share capital * frozen perShareToQuoteFx; both arms/common outcome uses fixed entry shares (not historical weighted shares)"
+        "cashStatementSymbol": "SHSE:600016",
+        "researcherNote": "All HK candidate derived values use the same-issuer A-share consolidated statement; H-share-reported 购建固定资产 is comparison-only and is not mixed into the series."
       }
     },
     {
       "symbol": "SHSE:600036",
       "issuerKey": "SHSE:600036",
+      "cashSourceSymbol": "SHSE:600036",
+      "cashSourceMapping": "same-A-share-statement",
       "shareCapitalSourceSymbol": "SHSE:600036",
       "shareCapital": 25220000000,
       "shareCapitalReportDate": "2026-09-30",
@@ -1008,12 +1742,15 @@
       ],
       "source": {
         "cashEvidence": "scripts/research/v4-evidence/v4-residual-income-akshare-cashflows-2026-12-26.json",
-        "researchPaper": "cashPerShare = raw annual statement amount / latest-pit entry share capital * frozen perShareToQuoteFx; both arms/common outcome uses fixed entry shares (not historical weighted shares)"
+        "cashStatementSymbol": "SHSE:600036",
+        "researcherNote": "All HK candidate derived values use the same-issuer A-share consolidated statement; H-share-reported 购建固定资产 is comparison-only and is not mixed into the series."
       }
     },
     {
       "symbol": "SHSE:601166",
       "issuerKey": "SHSE:601166",
+      "cashSourceSymbol": "SHSE:601166",
+      "cashSourceMapping": "same-A-share-statement",
       "shareCapitalSourceSymbol": "SHSE:601166",
       "shareCapital": 21163000000,
       "shareCapitalReportDate": "2026-09-30",
@@ -1096,12 +1833,15 @@
       ],
       "source": {
         "cashEvidence": "scripts/research/v4-evidence/v4-residual-income-akshare-cashflows-2026-12-26.json",
-        "researchPaper": "cashPerShare = raw annual statement amount / latest-pit entry share capital * frozen perShareToQuoteFx; both arms/common outcome uses fixed entry shares (not historical weighted shares)"
+        "cashStatementSymbol": "SHSE:601166",
+        "researcherNote": "All HK candidate derived values use the same-issuer A-share consolidated statement; H-share-reported 购建固定资产 is comparison-only and is not mixed into the series."
       }
     },
     {
       "symbol": "SHSE:601288",
       "issuerKey": "XL:ABC",
+      "cashSourceSymbol": "SHSE:601288",
+      "cashSourceMapping": "same-A-share-statement",
       "shareCapitalSourceSymbol": "SHSE:601288",
       "shareCapital": 349983000000,
       "shareCapitalReportDate": "2026-09-30",
@@ -1184,12 +1924,15 @@
       ],
       "source": {
         "cashEvidence": "scripts/research/v4-evidence/v4-residual-income-akshare-cashflows-2026-12-26.json",
-        "researchPaper": "cashPerShare = raw annual statement amount / latest-pit entry share capital * frozen perShareToQuoteFx; both arms/common outcome uses fixed entry shares (not historical weighted shares)"
+        "cashStatementSymbol": "SHSE:601288",
+        "researcherNote": "All HK candidate derived values use the same-issuer A-share consolidated statement; H-share-reported 购建固定资产 is comparison-only and is not mixed into the series."
       }
     },
     {
       "symbol": "SHSE:601318",
       "issuerKey": "XL:PING_AN",
+      "cashSourceSymbol": "SHSE:601318",
+      "cashSourceMapping": "same-A-share-statement",
       "shareCapitalSourceSymbol": "SHSE:601318",
       "shareCapital": 18108000000,
       "shareCapitalReportDate": "2026-09-30",
@@ -1272,12 +2015,15 @@
       ],
       "source": {
         "cashEvidence": "scripts/research/v4-evidence/v4-residual-income-akshare-cashflows-2026-12-26.json",
-        "researchPaper": "cashPerShare = raw annual statement amount / latest-pit entry share capital * frozen perShareToQuoteFx; both arms/common outcome uses fixed entry shares (not historical weighted shares)"
+        "cashStatementSymbol": "SHSE:601318",
+        "researcherNote": "All HK candidate derived values use the same-issuer A-share consolidated statement; H-share-reported 购建固定资产 is comparison-only and is not mixed into the series."
       }
     },
     {
       "symbol": "SHSE:601328",
       "issuerKey": "XL:BOCOM",
+      "cashSourceSymbol": "SHSE:601328",
+      "cashSourceMapping": "same-A-share-statement",
       "shareCapitalSourceSymbol": "SHSE:601328",
       "shareCapital": 88364000000,
       "shareCapitalReportDate": "2026-09-30",
@@ -1360,12 +2106,15 @@
       ],
       "source": {
         "cashEvidence": "scripts/research/v4-evidence/v4-residual-income-akshare-cashflows-2026-12-26.json",
-        "researchPaper": "cashPerShare = raw annual statement amount / latest-pit entry share capital * frozen perShareToQuoteFx; both arms/common outcome uses fixed entry shares (not historical weighted shares)"
+        "cashStatementSymbol": "SHSE:601328",
+        "researcherNote": "All HK candidate derived values use the same-issuer A-share consolidated statement; H-share-reported 购建固定资产 is comparison-only and is not mixed into the series."
       }
     },
     {
       "symbol": "SHSE:601398",
       "issuerKey": "XL:ICBC",
+      "cashSourceSymbol": "SHSE:601398",
+      "cashSourceMapping": "same-A-share-statement",
       "shareCapitalSourceSymbol": "SHSE:601398",
       "shareCapital": 356407000000,
       "shareCapitalReportDate": "2026-09-30",
@@ -1448,12 +2197,15 @@
       ],
       "source": {
         "cashEvidence": "scripts/research/v4-evidence/v4-residual-income-akshare-cashflows-2026-12-26.json",
-        "researchPaper": "cashPerShare = raw annual statement amount / latest-pit entry share capital * frozen perShareToQuoteFx; both arms/common outcome uses fixed entry shares (not historical weighted shares)"
+        "cashStatementSymbol": "SHSE:601398",
+        "researcherNote": "All HK candidate derived values use the same-issuer A-share consolidated statement; H-share-reported 购建固定资产 is comparison-only and is not mixed into the series."
       }
     },
     {
       "symbol": "SHSE:601601",
       "issuerKey": "XL:CPIC",
+      "cashSourceSymbol": "SHSE:601601",
+      "cashSourceMapping": "same-A-share-statement",
       "shareCapitalSourceSymbol": "SHSE:601601",
       "shareCapital": 9620000000,
       "shareCapitalReportDate": "2026-09-30",
@@ -1536,12 +2288,15 @@
       ],
       "source": {
         "cashEvidence": "scripts/research/v4-evidence/v4-residual-income-akshare-cashflows-2026-12-26.json",
-        "researchPaper": "cashPerShare = raw annual statement amount / latest-pit entry share capital * frozen perShareToQuoteFx; both arms/common outcome uses fixed entry shares (not historical weighted shares)"
+        "cashStatementSymbol": "SHSE:601601",
+        "researcherNote": "All HK candidate derived values use the same-issuer A-share consolidated statement; H-share-reported 购建固定资产 is comparison-only and is not mixed into the series."
       }
     },
     {
       "symbol": "SHSE:601628",
       "issuerKey": "XL:CHINA_LIFE",
+      "cashSourceSymbol": "SHSE:601628",
+      "cashSourceMapping": "same-A-share-statement",
       "shareCapitalSourceSymbol": "SHSE:601628",
       "shareCapital": 28265000000,
       "shareCapitalReportDate": "2026-09-30",
@@ -1624,12 +2379,15 @@
       ],
       "source": {
         "cashEvidence": "scripts/research/v4-evidence/v4-residual-income-akshare-cashflows-2026-12-26.json",
-        "researchPaper": "cashPerShare = raw annual statement amount / latest-pit entry share capital * frozen perShareToQuoteFx; both arms/common outcome uses fixed entry shares (not historical weighted shares)"
+        "cashStatementSymbol": "SHSE:601628",
+        "researcherNote": "All HK candidate derived values use the same-issuer A-share consolidated statement; H-share-reported 购建固定资产 is comparison-only and is not mixed into the series."
       }
     },
     {
       "symbol": "SHSE:601939",
       "issuerKey": "XL:CCB",
+      "cashSourceSymbol": "SHSE:601939",
+      "cashSourceMapping": "same-A-share-statement",
       "shareCapitalSourceSymbol": "SHSE:601939",
       "shareCapital": 261600000000,
       "shareCapitalReportDate": "2026-09-30",
@@ -1712,12 +2470,15 @@
       ],
       "source": {
         "cashEvidence": "scripts/research/v4-evidence/v4-residual-income-akshare-cashflows-2026-12-26.json",
-        "researchPaper": "cashPerShare = raw annual statement amount / latest-pit entry share capital * frozen perShareToQuoteFx; both arms/common outcome uses fixed entry shares (not historical weighted shares)"
+        "cashStatementSymbol": "SHSE:601939",
+        "researcherNote": "All HK candidate derived values use the same-issuer A-share consolidated statement; H-share-reported 购建固定资产 is comparison-only and is not mixed into the series."
       }
     },
     {
       "symbol": "SHSE:601988",
       "issuerKey": "XL:BOC",
+      "cashSourceSymbol": "SHSE:601988",
+      "cashSourceMapping": "same-A-share-statement",
       "shareCapitalSourceSymbol": "SHSE:601988",
       "shareCapital": 322212000000,
       "shareCapitalReportDate": "2026-09-30",
@@ -1800,12 +2561,15 @@
       ],
       "source": {
         "cashEvidence": "scripts/research/v4-evidence/v4-residual-income-akshare-cashflows-2026-12-26.json",
-        "researchPaper": "cashPerShare = raw annual statement amount / latest-pit entry share capital * frozen perShareToQuoteFx; both arms/common outcome uses fixed entry shares (not historical weighted shares)"
+        "cashStatementSymbol": "SHSE:601988",
+        "researcherNote": "All HK candidate derived values use the same-issuer A-share consolidated statement; H-share-reported 购建固定资产 is comparison-only and is not mixed into the series."
       }
     },
     {
       "symbol": "SZSE:000001",
       "issuerKey": "SZSE:000001",
+      "cashSourceSymbol": "SZSE:000001",
+      "cashSourceMapping": "same-A-share-statement",
       "shareCapitalSourceSymbol": "SZSE:000001",
       "shareCapital": 19406000000,
       "shareCapitalReportDate": "2026-09-30",
@@ -1888,7 +2652,8 @@
       ],
       "source": {
         "cashEvidence": "scripts/research/v4-evidence/v4-residual-income-akshare-cashflows-2026-12-26.json",
-        "researchPaper": "cashPerShare = raw annual statement amount / latest-pit entry share capital * frozen perShareToQuoteFx; both arms/common outcome uses fixed entry shares (not historical weighted shares)"
+        "cashStatementSymbol": "SZSE:000001",
+        "researcherNote": "All HK candidate derived values use the same-issuer A-share consolidated statement; H-share-reported 购建固定资产 is comparison-only and is not mixed into the series."
       }
     }
   ]

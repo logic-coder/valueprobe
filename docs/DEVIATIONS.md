@@ -962,3 +962,7 @@ CASH_UNAVAILABLE 24条为三年FCF中位≤0（并非要求三年全正；`norma
 ### D119 · 2026-12-26 WAL FY2025 10-K 原文核对：capex 行确为 net purchase
 
 下载 FY2025 10-K（accession 0001628280-26-010336，wal-20251231.htm），p84 consolidated statements of cash flows investing activities 显示 `Purchase of premises, equipment, and other assets, net (114.3) (83.8) (114.3)`（2025/2024/2023，USD m），与 `PaymentsForProceedsFromProductiveAssets` 相符。全文搜索未见单独出售 premises 对价可供 gross-up。故 WAL provisional仍不计入19（仍19/30）；filingCheck 已加入 WAL facts evidence（SHA dcf0d9b4…）并将 provisional SHA 改为 e9ffdb42…。2 tests pass；不改snapshot/protocol，未读outcome。
+
+### D120 · 2026-12-26 round19：全部HK候选改用同一发行人A股报表，现金派生覆盖19→21
+
+复核原始HK vs A的capex：8对中6对10年可比（4 exact，2 divergent 01398/03328），另2对H缺年（02318缺2016-20只剩5年equal；02628缺6年只剩4年equal）。因此统一选择同一发行人A股合并现金流量表为**全部21个非US候选**的OCF/capex来源（13 A direct +8 HK通过crossListing issuerKey找A peer）；HK-reported购建固定资产仅保留作hkRawComparisons验证，不再混入派生series；share capital本来也来自同发行人A股balance sheet，FX仍用HK perShareToQuoteFx1.1688。重建 `cash-per-share` 证据 SHA3a3650f4：21 symbol、210 annual rows、8 HK fx !=1；excluded9 US；minimumMoreResolvedNeeded=2；49/210行显示舍入差0.0001。hkRawComparisons8、differing2、missingHYears2。WAL provisional summary改为动态：protocol counted21、若计provisional22、还差1。未写snapshot/protocol，未读outcome；等独立复核。

@@ -7,7 +7,7 @@ import { createHash } from 'node:crypto'
 import { readFileSync, writeFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { buildCashSourceCoverage, CASH_SOURCE_EVIDENCE_PATH, CASH_SOURCE_COVERAGE_PATH } from './v4-residual-income-cash-source-coverage.mjs'
+import { CASH_SOURCE_EVIDENCE_PATH, CASH_SOURCE_COVERAGE_PATH } from './v4-residual-income-cash-source-coverage.mjs'
 import { buildShareCapitalCoverage, SHARE_CAPITAL_COVERAGE_PATH } from './v4-residual-income-share-capital-coverage.mjs'
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..')
@@ -41,26 +41,45 @@ function byYear (raw) {
   return out
 }
 
+const isMainland = (symbol) => symbol.startsWith('SHSE:') || symbol.startsWith('SZSE:')
+const isUs = (symbol) => symbol.startsWith('NASDAQ:') || symbol.startsWith('NYSE:')
+
+// Same legal-issuer A-share filing is the cash source for every non-US candidate:
+// - 13 A-share candidates use their own statement
+// - all 8 HK candidates use the same-issuer A-share listing via v4.crossListing issuerKey
+// HK-reported 购建固定资产 is kept only as a validation comparison because it
+// diverges for two pairs and is missing years for two pairs.
 export function buildCashPerShare () {
-  const coverage = buildCashSourceCoverage()
   const shareCoverage = buildShareCapitalCoverage()
   const ledger = readJson(LEDGER_PATH)
   const protocol = readJson(PROTOCOL_PATH)
   const ledgerBySymbol = new Map(ledger.rows.map((row) => [row.symbol, row]))
   const v4 = readJson(V4_PATH)
   const rawEvidence = readJson(CASH_SOURCE_EVIDENCE_PATH)
-  const completeSignals = coverage.details.filter((row) => row.candidateSignal && row.complete2016to2025).map((row) => row.symbol)
+  const aPeerByIssuer = new Map(ledger.rows.filter((row) => row.candidateSignal && isMainland(row.symbol)).map((row) => [row.issuerKey, row.symbol]))
+  const sourceSymbolFor = (symbol) => isMainland(symbol) ? symbol : aPeerByIssuer.get(ledgerBySymbol.get(symbol)?.issuerKey) ?? null
+  const nonUsCandidates = ledger.rows.filter((row) => row.candidateSignal && !isUs(row.symbol)).map((row) => row.symbol)
+  const completeSignals = nonUsCandidates.filter((symbol) => {
+    const sourceSymbol = sourceSymbolFor(symbol)
+    if (!sourceSymbol || rawEvidence.rows[sourceSymbol]?.kind !== 'a-share') return false
+    const map = byYear(rawEvidence.rows[sourceSymbol])
+    return Array.from({ length: 10 }, (_, index) => String(2016 + index)).every((year) => map.has(year))
+  })
   const shareBySymbol = new Map(shareCoverage.details.map((row) => [row.symbol, row]))
   const records = []
   const symbols = []
   for (const symbol of completeSignals) {
+    const ledgerRow = ledgerBySymbol.get(symbol)
     const share = shareBySymbol.get(symbol)
     if (!share || !(share.shareCapital > 0)) throw Error('Missing share capital for ' + symbol)
     const units = v4.entries[symbol]?.inputs?.unitBasis
     if (!units || !(units.perShareToQuoteFx > 0)) throw Error('Missing per-share-to-quote FX for ' + symbol)
     const fx = Number(units.perShareToQuoteFx)
     if (!units.reportingCurrency || units.reportingCurrency !== 'CNY') throw Error('This derived dataset expects CNY statement amounts for ' + symbol)
-    const map = byYear(rawEvidence.rows[symbol])
+    const cashSourceSymbol = sourceSymbolFor(symbol)
+    const raw = rawEvidence.rows[cashSourceSymbol]
+    if (raw?.kind !== 'a-share') throw Error('Expected a same-issuer A-share statement for ' + symbol)
+    const map = byYear(raw)
     const entryRows = []
     for (let year = 2016; year <= 2025; year++) {
       const source = map.get(String(year))
@@ -74,7 +93,9 @@ export function buildCashPerShare () {
     symbols.push(symbol)
     records.push({
       symbol,
-      issuerKey: ledgerBySymbol.get(symbol)?.issuerKey ?? null,
+      issuerKey: ledgerRow?.issuerKey ?? null,
+      cashSourceSymbol,
+      cashSourceMapping: symbol === cashSourceSymbol ? 'same-A-share-statement' : 'same-issuer-A/H-crossListing-peer-A-share-statement',
       shareCapitalSourceSymbol: share.shareCapitalSourceSymbol,
       shareCapital: share.shareCapital,
       shareCapitalReportDate: share.reportDate,
@@ -86,29 +107,32 @@ export function buildCashPerShare () {
       rows: entryRows,
       source: {
         cashEvidence: CASH_SOURCE_EVIDENCE_PATH,
-        researchPaper: 'cashPerShare = raw annual statement amount / latest-pit entry share capital * frozen perShareToQuoteFx; both arms/common outcome uses fixed entry shares (not historical weighted shares)',
+        cashStatementSymbol: cashSourceSymbol,
+        researcherNote: 'All HK candidate derived values use the same-issuer A-share consolidated statement; H-share-reported 购建固定资产 is comparison-only and is not mixed into the series.',
       },
     })
   }
-  const capexComparabilityWarnings = []
-  const dualListedPairs = []
+  const hkRawComparisons = []
   for (const hk of records.filter((record) => record.perShareToQuoteFx !== 1)) {
     const peer = records.find((record) => record.symbol !== hk.symbol && record.issuerKey === hk.issuerKey && record.perShareToQuoteFx === 1)
     if (!peer) continue
     const hMap = byYear(rawEvidence.rows[hk.symbol])
     const aMap = byYear(rawEvidence.rows[peer.symbol])
     const ratios = []
+    const missingYears = []
     for (let year = 2016; year <= 2025; year++) {
-      const hkCapexCny = Math.abs(Number(hMap.get(String(year)).capex))
-      const aCapexCny = Math.abs(Number(aMap.get(String(year)).capex))
-      ratios.push({ year: String(year), hkCapexCny, aCapexCny, hkOverA: Math.round((hkCapexCny / aCapexCny) * 1000) / 1000 })
+      const h = hMap.get(String(year))
+      const a = aMap.get(String(year))
+      if (!h) { missingYears.push(String(year)); continue }
+      ratios.push({ year: String(year), hkReportedCapexCny: Math.abs(Number(h.capex)), aCapexCny: Math.abs(Number(a.capex)), hkOverA: Math.round((Math.abs(Number(h.capex)) / Math.abs(Number(a.capex))) * 1000) / 1000 })
     }
+    if (!ratios.length) continue
     const minRatio = Math.min(...ratios.map((row) => row.hkOverA))
     const maxRatio = Math.max(...ratios.map((row) => row.hkOverA))
-    const pair = { hk: hk.symbol, a: peer.symbol, minRatio, maxRatio }
-    dualListedPairs.push(pair)
-    if (minRatio < 0.9995 || maxRatio > 1.0005) capexComparabilityWarnings.push({ ...pair, field: 'capex', status: 'definition-divergence-needs-filing-cross-check', ratios })
+    const differs = ratios.some((row) => row.hkReportedCapexCny !== row.aCapexCny)
+    hkRawComparisons.push({ hk: hk.symbol, a: peer.symbol, overlapYears: ratios.length, missingHYears: missingYears, minRatio, maxRatio, differs, ratios })
   }
+  const capexComparabilityWarnings = hkRawComparisons.filter((row) => row.differs).map((row) => ({ ...row, field: 'capex', status: 'raw-HK-reported-definition-diverges-from-A; derived-series-uses-A-statement-for-both-legs' }))
   const candidateSignals = ledger.summary.candidateSignals
   const minimumResolvedSignalsGate = Number(protocol.gates.minimumResolvedSignals)
   const maximumUnresolvedShareGate = Number(protocol.gates.maximumUnresolvedShare)
@@ -120,8 +144,8 @@ export function buildCashPerShare () {
     status: 'derived-candidate-not-written-to-snapshot',
     windows: { sourceDepthAudit: '2016-2025', outcomeWindow: 'not-an-outcome-window' },
     source: {
-      cashSourceCoverage: CASH_SOURCE_COVERAGE_PATH,
-      cashSourceCoverageSha256: sha(readText(CASH_SOURCE_COVERAGE_PATH)),
+      hkReportedCashSourceCoverage: CASH_SOURCE_COVERAGE_PATH,
+      hkReportedCashSourceCoverageSha256: sha(readText(CASH_SOURCE_COVERAGE_PATH)),
       shareCapitalCoverage: SHARE_CAPITAL_COVERAGE_PATH,
       shareCapitalCoverageSha256: sha(readText(SHARE_CAPITAL_COVERAGE_PATH)),
       v4: V4_PATH,
@@ -131,13 +155,14 @@ export function buildCashPerShare () {
       candidateProtocol: PROTOCOL_PATH,
       candidateProtocolSha256: sha(readText(PROTOCOL_PATH)),
     },
-    formula: 'rawOcfPerShare = NETCASH_OPERATE / shareCapital * perShareToQuoteFx; rawCapexPerShare = abs(CONSTRUCT_LONG_ASSET or 购建固定资产) / shareCapital * perShareToQuoteFx; operatingCashFlowPerShare=round4(rawOcfPerShare); capexPerShare=round4(rawCapexPerShare); freeCashFlowPerShare=round4(rawOcfPerShare - rawCapexPerShare) using the unrounded numerator. Do not recompute FCF by subtracting the displayed rounded components (0.0001 can differ in some rows). Share capital is fixed at latest-pit decision-date A-share balance-sheet SHARE_CAPITAL; for HK same-issuer mapping via ledger issuerKey.',
+    sourceChoice: 'All 21 non-US candidate signals use a same-issuer A-share consolidated cash-flow statement: 13 A-share candidates directly, plus all 8 HK candidates via the frozen v4.crossListing issuerKey. This is consistent with share capital, which also comes from the same A-share issuer statements. HK-reported 购建固定资产 is validation-only and never mixed into derived HK series.',
+    formula: 'rawOcfPerShare = NETCASH_OPERATE / shareCapital * perShareToQuoteFx; rawCapexPerShare = abs(CONSTRUCT_LONG_ASSET) / shareCapital * perShareToQuoteFx; operatingCashFlowPerShare=round4(rawOcfPerShare); capexPerShare=round4(rawCapexPerShare); freeCashFlowPerShare=round4(rawOcfPerShare - rawCapexPerShare) using the unrounded numerator. Do not recompute FCF by subtracting the displayed rounded components (0.0001 can differ in some rows). Share capital is fixed at latest-pit decision-date A-share balance-sheet SHARE_CAPITAL. All non-US cash series use the same-issuer A-share statement.',
     caveats: [
       'Raw provider-normalized statements, not yet verified against the original as-filed annual reports, restatements or corporate-action share lineage.',
       'Per-share values use current fixed entry share count, not historical weighted shares; that matches the pre-registered annualCash definition, not a claim of historical per-share restatement.',
       'Treasury shares are null/absent and were not deducted; preferred shares are excluded from SHARE_CAPITAL.',
-      'HK issuer share counts are mapped from the dual-listed A-share peer and need filing-level cross-check.',
-      'A/H same-issuer capex definitions diverge for HKSE:01398 vs SHSE:601398 (HK/A ratio 1.064-2.153) and HKSE:03328 vs SHSE:601328 (0.887-0.978) in every year. Only four of six complete HK pairs match on the fixed-asset capex line; see capexComparabilityWarnings. No parity is claimed for the diverging pairs.',
+      'HK issuer share counts and cash statement values are mapped from the dual-listed A-share peer and need filing-level cross-check.',
+      'Raw HK-reported 购建固定资产 differs from A-share CONSTRUCT_LONG_ASSET for HKSE:01398/SHSE:601398 (ratio 1.064-2.153) and HKSE:03328/SHSE:601328 (0.887-0.978) and is missing years for HKSE:02318/02628. Therefore the derived series does NOT use HK-reported capex at all: all eight HK candidate series use the same-issuer A-share statement for both OCF and capex; raw HK comparisons remain in hkRawComparisons/capexComparabilityWarnings.',
       'This file is not yet installed into public/data snapshot and no outcome has been read or scored.'
     ],
     summary: {
@@ -152,9 +177,12 @@ export function buildCashPerShare () {
       requiredResolvedFor30SignalCohort,
       candidateSignalsWithoutDerivedCashSeries: candidateSignals - completeSignals.length,
       minimumMoreResolvedNeeded: Math.max(0, requiredResolvedFor30SignalCohort - completeSignals.length),
-      dualListedPairsChecked: dualListedPairs.length,
-      dualListedPairsWithCapexDefinitionDifference: capexComparabilityWarnings.length,
+      hkCandidatesUsingSameIssuerAShareSource: records.filter((record) => record.cashSourceMapping.includes('crossListing')).length,
+      hkRawComparisonsChecked: hkRawComparisons.length,
+      hkRawComparisonsDifferingOnObservedCapex: capexComparabilityWarnings.length,
+      hkRawComparisonsWithMissingHYears: hkRawComparisons.filter((row) => row.missingHYears.length > 0).length,
     },
+    hkRawComparisons,
     capexComparabilityWarnings,
     symbols,
     records,
@@ -169,6 +197,6 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
     console.log(JSON.stringify({ ok: true, summary: out.summary }, null, 2))
   } else {
     writeFileSync(resolve(ROOT, CASH_PER_SHARE_PATH), text)
-    console.log(JSON.stringify({ summary: out.summary, records: out.records.slice(0, 2) }, null, 2))
+    console.log(JSON.stringify({ summary: out.summary, first: out.records.slice(0, 2) }, null, 2))
   }
 }
