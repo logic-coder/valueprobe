@@ -984,3 +984,7 @@ CASH_UNAVAILABLE 24条为三年FCF中位≤0（并非要求三年全正；`norma
 ### D124 · capex-extension-reviewer 复审 PASS（c5475be）；PASS 后仅修 cosmetic
 
 复审 PASS：protocol sha feee0c6d… 的深diff确认只有 outcome.capexMapping/amendedAt/amendment2 changed；main evidence22seg/220rows，旧21 records byte-identical，excluded8含WAL，minimumMore1，outcomeResolved0/gatePassedfalse；ALLY citation fix确认；WAL rejected；hashes/--check/19 tests/141 files1199 tests全过。只需 cosmetic：ALLY builder header 'Not counted.' 和 'series22' 拼写。已修 header/prose并重生成 ALLY provisional → SHA b3cf82e77…（原52ed78ae…）、umbrella → SHA 0d13c75f…（原d9341e16…）；numeric values不变。报告hash更新。此为纯文本修正；仍需next data/outcome。
+
+### D125 · Round21 剩余7个非WAL US候选 capex 再查：无可引用金额，不零填
+
+复核通过后，对 remain7 (AGNC/ARCC/JXN/LNC/NLY/RNR/SYF) FY2025 10-K 原文再做关键词+投资活动行扫描：无可量化 capex；出现的 office equipment、capitalized software 摊销叙述、capital investments in subsidiaries/portfolio 都不是 capex。ARCC Item2 'we do not own any real estate or other physical properties materially important' 但这句话不是 capex=0 披露，按评审标准 absence≠zero。stockanalysis 对这些候选也没有 capex字段（ALLY唯一）。counted仍22/30，minimumMoreResolvedNeeded1；未改任何序列/阈值，未读outcome。

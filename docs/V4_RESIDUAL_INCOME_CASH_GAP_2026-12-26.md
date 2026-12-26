@@ -56,6 +56,11 @@
 - **舍入**：`operatingCashFlowPerShare=round4(rawOCF)`、`capexPerShare=round4(rawCapex)`，FCF 按 `round4(rawOCF−rawCapex)` 从未舍入分子一次取整；220行中有51行与“相减已显示的4位小数”相差0.0001。FX 用 `unitBasis.perShareToQuoteFx`：A股1，8家HK1.1688。
 - 当前overall aggregate: `candidateSignalsWithComplete2016to2025Cash=22`, `symbolRows=22`, `fiscalYearRows=220`, `candidateSignals=30`, `requiredResolvedFor30SignalCohort=23`, `candidateSignalsWithoutDerivedCashSeries=8`, `minimumMoreResolvedNeeded=1`, `baseTwentyOneCount=21`, `acceptedDefinitionExtensionCount=1`。**此 amendment 不改 thresholds、30-signal membership、discount-rate binding、timing、missing-outcome rule、confirmatory=false 或 inference class；2016–2025只作 source-depth audit，不是 outcome window，未读 outcome。**
 
+
+### Round-21 剩余 US 候选的 capex 再查（无新增 counted）
+
+独立复核 PASS 后，对仍未计入的7个非WAL US候选（AGNC、ARCC、JXN、LNC、NLY、RNR、SYF）的 FY2025 10-K 原文再做关键词与投资活动行检查：未找到可量化、可引用为 annual capex 的金额；出现的是办公室设备说明、资本化软件摊销的叙述、对子公司的 capital investment 等，均不是现金 capex。ARCC Item 2 虽称“we do not own any real estate or other physical properties materially important to our operation”并租办公室，但这**不是**明确的 capex=0 披露；依评审标准不把 absence of a line 当 zero，不填0。stockanalysis S&P 数据对这几家也没有有值的 capex 字段（ALLY 是唯一有值的候选）。故没有新增 counted series；仍 **22/30，minimumMoreResolvedNeeded=1**。
+
 ## 文件
 
 - 生成器：`scripts/research/v4-residual-income-cash-gap.mjs`
