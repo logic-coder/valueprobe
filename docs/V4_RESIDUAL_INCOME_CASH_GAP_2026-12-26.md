@@ -69,6 +69,15 @@ WAL 进一步推导（**provisional，不计入21**）：`docs/evidence/v4-resid
 - akshare `stock_financial_us_report_em(stock, symbol='现金流量表', indicator='年报')` 对全部9个美国候选返回年度表，但 capex-like `购建无形资产及其他资产`（部分还有 `购买固定资产`）的值只到 **2019**，2020–2025没有这些行的值；没有一家能补出完整2016–2025。除 WAL 已有 SEC `PaymentsForProceedsFromProductiveAssets`（net口径、未计入）外，没有新增可用美国序列。
 - 结论不变：当前可得来源不能补齐最后2个；counted派生覆盖仍21/30。
 
+
+### ALLY：operating-lease capex 的 provisional 扩展（仍不计入21）
+
+从 SEC companyfacts 找到 **NYSE:ALLY** 可构建2016–2025十年 first-filed 现金序列：OCF=`NetCashProvidedByUsedInOperatingActivities`，capex 2017–2025=`PaymentsToAcquireLeaseReceivables`（XBRL 描述是购入融资租赁应收款；FY2025 10-K investing 行的原文是 **Purchases of operating lease assets (4,275) / (3,460) / (2,759)**，对应2025/24/23，值为 USD m）。FY2016 的 capex 在 companyfacts 缺失，从 FY2016 原始10-K（accession0000040729-17-000067） investing 行恢复 **Purchases of operating lease assets 3,274**。最新 pre-decision DEI 股本300,017,687（2026-10-29，filed11-02，10-Q）固定使用；USD→USD，无FX换算。
+
+`docs/evidence/v4-residual-income-ally-cash-provisional-2026-12-26.json`（SHA `227282c2…`）给出10年行：FY2016 OCF/share15.2224、capex/share10.9127、FCF4.3097；FY2025 12.4293 /14.2492 /−1.8199。状态仍 `provisional-not-counted-not-installed`。
+
+**定义问题**：这是“购建经营租赁车辆” capex（长期经营资产），不是 generic PP&E `PaymentsToAcquirePropertyPlantAndEquipment`；列为 financial-specific capex definition extension，须独立评审并若接受要先在 outcome 前写进 protocol amendment。WAL 的 net productive-assets 口径同样只是 provisional。新增 umbrella `docs/evidence/v4-residual-income-cash-extensions-summary-2026-12-26.json`：**当前 counted21，2个 provisionals 都不计入；若两个都被接受则23/30（达到23只是 derived-series count，不是 outcome/validation）**。
+
 ## 文件
 
 - 生成器：`scripts/research/v4-residual-income-cash-gap.mjs`
@@ -78,6 +87,8 @@ WAL 进一步推导（**provisional，不计入21**）：`docs/evidence/v4-resid
 - 获取/覆盖审计：`scripts/research/v4-residual-income-cash-source-fetch.py`、`scripts/research/v4-residual-income-cash-source-coverage.mjs`、`docs/evidence/v4-residual-income-cash-source-coverage-2026-12-26.json`
 - 股数证据：`scripts/research/v4-residual-income-akshare-share-capital-fetch.py`、`scripts/research/v4-residual-income-share-capital-coverage.mjs`、`docs/evidence/v4-residual-income-share-capital-coverage-2026-12-26.json`
 - per-share 派生候选：`scripts/research/v4-residual-income-cash-per-share.mjs`、`docs/evidence/v4-residual-income-cash-per-share-2026-12-26.json`
+- ALLY provisional evidence：`scripts/research/v4-evidence/v4-residual-income-ally-sec-first-filed-cashfacts-2026-12-26.json`、`scripts/research/v4-residual-income-ally-cash-provisional.mjs`、`docs/evidence/v4-residual-income-ally-cash-provisional-2026-12-26.json`
+- extensions summary：`scripts/research/v4-residual-income-cash-extensions.mjs`、`docs/evidence/v4-residual-income-cash-extensions-summary-2026-12-26.json`
 - WAL provisional（未计入21）：`scripts/research/v4-residual-income-wal-cash-provisional.mjs`、`scripts/research/v4-evidence/v4-residual-income-wal-sec-first-filed-cashfacts-2026-12-26.json`（SHA `dcf0d9b4…`）、`docs/evidence/v4-residual-income-wal-cash-provisional-2026-12-26.json`（SHA `0f143ae0…`）
 
 复跑：`npm run research:v4:residual-income-cash-gap:check`；`npm run research:v4:residual-income-cash-source-coverage:check`；对应 unit tests。

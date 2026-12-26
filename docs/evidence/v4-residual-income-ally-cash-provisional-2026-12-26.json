@@ -1,0 +1,248 @@
+{
+  "schemaVersion": 1,
+  "role": "v4-residual-income-ally-cash-provisional-series",
+  "generatedAt": "2026-12-26",
+  "status": "provisional-not-counted-not-installed",
+  "countedInProtocolGradeCoverage": false,
+  "symbol": "NYSE:ALLY",
+  "cik": "0000040729",
+  "source": {
+    "evidence": "scripts/research/v4-evidence/v4-residual-income-ally-sec-first-filed-cashfacts-2026-12-26.json",
+    "evidenceSha256": "9ba40fdb1fc9ccacf1f56d9efe46f688ac4f7c0ce4d26a4ce811f70aed104545",
+    "v4": "public/data/intrinsic/v4.json",
+    "v4Sha256": "c41e9c7262e338cf7a69f5ceda9ae317dcde2ff8e22c345d934cf952ec58f967",
+    "ledger": "scripts/research/v4-residual-income-global-prospective-ledger-2026-12-26.json",
+    "ledgerSha256": "149fe78c22dac368b6389c5757000f91c9d94a24b02a42b0666cbca971663198",
+    "mainDerived": "docs/evidence/v4-residual-income-cash-per-share-2026-12-26.json",
+    "mainDerivedSha256": "3a3650f4ded2cee3665ad48fcc1ec99474c1bc7bd868ddd32b88c1ad8b9cace4"
+  },
+  "entryShares": {
+    "val": 300017687,
+    "end": "2026-10-29",
+    "filed": "2026-11-02",
+    "form": "10-Q",
+    "accn": "0000040729-26-000023"
+  },
+  "method": "For fiscal 2016-2025 use first-filed 10-K annual OCF from companyfacts; capex 2017-2025 from PaymentsToAcquireLeaseReceivables and FY2016 from the original 10-K investing line Purchases of operating lease assets. Divide both USD totals by fixed latest pre-decision DEI shares; FCF=round4(rawOCF/share-rawCapex/share).",
+  "definitionWarning": "ALLY capex here = cash purchases of operating lease assets (vehicle fleet), reported in the consolidated investing statement as Purchases of operating lease assets and XBRL-tagged PaymentsToAcquireLeaseReceivables. This is a financial-specific long-lived operating-asset capex extension, not generic PaymentsToAcquirePropertyPlantAndEquipment. It is not counted before independent review and protocol amendment.",
+  "filingCrossCheck": {
+    "statement": "Consolidated Statement of Cash Flows, investing activities",
+    "line2016": "Purchases of operating lease assets (3,274) for FY2016 in FY2016 10-K",
+    "line2025": "Purchases of operating lease assets (4,275) / (3,460) / (2,759) for FY2025/2024/2023 in FY2025 10-K",
+    "fy2016": {
+      "val": 3274000000,
+      "lineItem": "Purchases of operating lease assets",
+      "sourceAccession": "0000040729-17-000067",
+      "sourceDocument": "ally2016123110-k.htm",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/40729/000004072917000067/ally2016123110-k.htm",
+      "filed": "2017-02-27"
+    }
+  },
+  "rows": [
+    {
+      "date": "2016-12",
+      "reportDate": "2016-12-31",
+      "operatingCashFlowPerShare": 15.2224,
+      "capexPerShare": 10.9127,
+      "freeCashFlowPerShare": 4.3097,
+      "ocfFiling": {
+        "filed": "2017-02-27",
+        "accn": "0000040729-17-000067",
+        "form": "10-K"
+      },
+      "capexFiling": {
+        "filed": "2017-02-27",
+        "accn": "0000040729-17-000067",
+        "form": "10-K"
+      },
+      "capexSource": "original-10-K-investing-line",
+      "capexLineItem": "Purchases of operating lease assets"
+    },
+    {
+      "date": "2017-12",
+      "reportDate": "2017-12-31",
+      "operatingCashFlowPerShare": 13.5959,
+      "capexPerShare": 13.5059,
+      "freeCashFlowPerShare": 0.09,
+      "ocfFiling": {
+        "filed": "2018-02-21",
+        "accn": "0000040729-18-000035",
+        "form": "10-K"
+      },
+      "capexFiling": {
+        "filed": "2020-02-25",
+        "accn": "0000040729-20-000005",
+        "form": "10-K"
+      },
+      "capexSource": "companyfacts",
+      "capexLineItem": "Purchases of operating lease assets (XBRL PaymentsToAcquireLeaseReceivables)"
+    },
+    {
+      "date": "2018-12",
+      "reportDate": "2018-12-31",
+      "operatingCashFlowPerShare": 13.8325,
+      "capexPerShare": 12.3626,
+      "freeCashFlowPerShare": 1.4699,
+      "ocfFiling": {
+        "filed": "2019-02-20",
+        "accn": "0000040729-19-000010",
+        "form": "10-K"
+      },
+      "capexFiling": {
+        "filed": "2020-02-25",
+        "accn": "0000040729-20-000005",
+        "form": "10-K"
+      },
+      "capexSource": "companyfacts",
+      "capexLineItem": "Purchases of operating lease assets (XBRL PaymentsToAcquireLeaseReceivables)"
+    },
+    {
+      "date": "2019-12",
+      "reportDate": "2019-12-31",
+      "operatingCashFlowPerShare": 13.4992,
+      "capexPerShare": 13.4092,
+      "freeCashFlowPerShare": 0.09,
+      "ocfFiling": {
+        "filed": "2020-02-25",
+        "accn": "0000040729-20-000005",
+        "form": "10-K"
+      },
+      "capexFiling": {
+        "filed": "2020-02-25",
+        "accn": "0000040729-20-000005",
+        "form": "10-K"
+      },
+      "capexSource": "companyfacts",
+      "capexLineItem": "Purchases of operating lease assets (XBRL PaymentsToAcquireLeaseReceivables)"
+    },
+    {
+      "date": "2020-12",
+      "reportDate": "2020-12-31",
+      "operatingCashFlowPerShare": 12.4626,
+      "capexPerShare": 14.3992,
+      "freeCashFlowPerShare": -1.9366,
+      "ocfFiling": {
+        "filed": "2021-02-24",
+        "accn": "0000040729-21-000008",
+        "form": "10-K"
+      },
+      "capexFiling": {
+        "filed": "2021-02-24",
+        "accn": "0000040729-21-000008",
+        "form": "10-K"
+      },
+      "capexSource": "companyfacts",
+      "capexLineItem": "Purchases of operating lease assets (XBRL PaymentsToAcquireLeaseReceivables)"
+    },
+    {
+      "date": "2021-12",
+      "reportDate": "2021-12-31",
+      "operatingCashFlowPerShare": 13.4725,
+      "capexPerShare": 17.0657,
+      "freeCashFlowPerShare": -3.5931,
+      "ocfFiling": {
+        "filed": "2022-02-25",
+        "accn": "0000040729-22-000007",
+        "form": "10-K"
+      },
+      "capexFiling": {
+        "filed": "2022-02-25",
+        "accn": "0000040729-22-000007",
+        "form": "10-K"
+      },
+      "capexSource": "companyfacts",
+      "capexLineItem": "Purchases of operating lease assets (XBRL PaymentsToAcquireLeaseReceivables)"
+    },
+    {
+      "date": "2022-12",
+      "reportDate": "2022-12-31",
+      "operatingCashFlowPerShare": 20.8221,
+      "capexPerShare": 11.7726,
+      "freeCashFlowPerShare": 9.0495,
+      "ocfFiling": {
+        "filed": "2023-02-24",
+        "accn": "0000040729-23-000005",
+        "form": "10-K"
+      },
+      "capexFiling": {
+        "filed": "2023-02-24",
+        "accn": "0000040729-23-000005",
+        "form": "10-K"
+      },
+      "capexSource": "companyfacts",
+      "capexLineItem": "Purchases of operating lease assets (XBRL PaymentsToAcquireLeaseReceivables)"
+    },
+    {
+      "date": "2023-12",
+      "reportDate": "2023-12-31",
+      "operatingCashFlowPerShare": 15.5424,
+      "capexPerShare": 9.1961,
+      "freeCashFlowPerShare": 6.3463,
+      "ocfFiling": {
+        "filed": "2024-02-20",
+        "accn": "0000040729-24-000004",
+        "form": "10-K"
+      },
+      "capexFiling": {
+        "filed": "2024-02-20",
+        "accn": "0000040729-24-000004",
+        "form": "10-K"
+      },
+      "capexSource": "companyfacts",
+      "capexLineItem": "Purchases of operating lease assets (XBRL PaymentsToAcquireLeaseReceivables)"
+    },
+    {
+      "date": "2024-12",
+      "reportDate": "2024-12-31",
+      "operatingCashFlowPerShare": 15.0924,
+      "capexPerShare": 11.5327,
+      "freeCashFlowPerShare": 3.5598,
+      "ocfFiling": {
+        "filed": "2025-02-19",
+        "accn": "0000040729-25-000006",
+        "form": "10-K"
+      },
+      "capexFiling": {
+        "filed": "2025-02-19",
+        "accn": "0000040729-25-000006",
+        "form": "10-K"
+      },
+      "capexSource": "companyfacts",
+      "capexLineItem": "Purchases of operating lease assets (XBRL PaymentsToAcquireLeaseReceivables)"
+    },
+    {
+      "date": "2025-12",
+      "reportDate": "2025-12-31",
+      "operatingCashFlowPerShare": 12.4293,
+      "capexPerShare": 14.2492,
+      "freeCashFlowPerShare": -1.8199,
+      "ocfFiling": {
+        "filed": "2026-02-25",
+        "accn": "0000040729-26-000005",
+        "form": "10-K"
+      },
+      "capexFiling": {
+        "filed": "2026-02-25",
+        "accn": "0000040729-26-000005",
+        "form": "10-K"
+      },
+      "capexSource": "companyfacts",
+      "capexLineItem": "Purchases of operating lease assets (XBRL PaymentsToAcquireLeaseReceivables)"
+    }
+  ],
+  "summary": {
+    "fiscalYearRows": 10,
+    "countedInProtocolGrade": 21,
+    "candidateSignals": 30,
+    "candidateSignalsWithProvisionalSeries": 1,
+    "candidateSignalsAfterProvisionalIncluded": 22,
+    "requiredResolvedFor30SignalCohort": 23,
+    "minimumMoreResolvedIfCountedProvisional": 1
+  },
+  "limitations": [
+    "Not included in the counted per-share evidence or its counts; only a provisional extra lead.",
+    "Definition extension: operating lease assets (vehicle fleet) capex is not generic PP&E capex; it could be considered productive long-lived capital for a vehicle-finance company, but requires explicit pre-registration and independent review.",
+    "FY2016 capex is absent from companyfacts; recovered from original FY2016 10-K investing line (3,274m). Need confirm first-filed and no restatement.",
+    "No snapshot installation, ledger/protocol change, outcome read or score."
+  ]
+}

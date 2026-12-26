@@ -972,3 +972,7 @@ CASH_UNAVAILABLE 24条为三年FCF中位≤0（并非要求三年全正；`norma
 ### D121 · 2026-12-26 round20 其余US替代capex源无果；仍21/30并进入数据/时间阻塞
 
 对剩余9US：yfinance1.2.0对AGNC/ALLY/SYF sample的Ticker.cashflow为0×0空表；akshare `stock_financial_us_report_em(...,'现金流量表','年报')` 全9家有年度表，但capex-like `购建无形资产及其他资产`/`购买固定资产`只有2011–2019的值（2020–2025无值），无一家能补完整2016–25。只有WAL有SEC `PaymentsForProceedsFromProductiveAssets`但确为net口径、provisional未计入。counted覆盖仍21/30，离23还差2；outcome窗口为2026-12-25之后10个财年，当前无法观察到outcome。本goal的可见数据源/时间条件在最近多轮（17–20）持续未变，已尽可用的公开源且未放宽门禁；等待新数据源或未来outcome。
+
+### D122 · 用户要求继续自找数据源后：ALLY operating-lease capex provisional 使 potential 21→23
+
+用户明确“数据源你自己找…慢慢来”→goal resume成功(active/armed)。从 SEC companyfacts 取 ALLY first-filed OCF2016–25与 PaymentsToAcquireLeaseReceivables2017–25，FY2016 capex从原始10-K 0000040729-17-000067的一项 `Purchases of operating lease assets 3,274` 恢复；DEI shares=300,017,687 end2026-10-29 filed11-02；USD不变。新 ally provisional JSON SHA227282c2（2016 15.2224/10.9127/4.3097；2025 12.4293/14.2492/−1.8199），status provisional-not-counted。加上已存在WAL provisional，umbrella显示若两个定义扩展均获接受→23/30达到 required23，但当前counted仍21；两者均须独立评审且须先做 outcome 前 protocol capex mapping amendment。未改snapshot/protocol/outcome。

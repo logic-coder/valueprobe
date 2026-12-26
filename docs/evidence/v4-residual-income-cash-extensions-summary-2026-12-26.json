@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "role": "v4-residual-income-cash-extensions-summary",
+  "generatedAt": "2026-12-26",
+  "status": "provisional-definition-extensions-pending-independent-review",
+  "currentCounted": 21,
+  "requiredResolvedFor30SignalCohort": 23,
+  "countedExtensions": 0,
+  "provisionalExtensions": [
+    {
+      "symbol": "NYSE:WAL",
+      "status": "provisional-not-counted-not-installed",
+      "counted": false,
+      "evidence": "docs/evidence/v4-residual-income-wal-cash-provisional-2026-12-26.json",
+      "evidenceSha256": "0f143ae09b7b7334b41a22f840ad92c561022dead1f437ffdff693085871f258",
+      "definition": "SEC PaymentsForProceedsFromProductiveAssets: purchase of premises, equipment and other assets, net; original FY2025 10-K line confirms net."
+    },
+    {
+      "symbol": "NYSE:ALLY",
+      "status": "provisional-not-counted-not-installed",
+      "counted": false,
+      "evidence": "docs/evidence/v4-residual-income-ally-cash-provisional-2026-12-26.json",
+      "evidenceSha256": "227282c217123f274e06dcfa81a54ed99b54166f69ff411f2383fa29847ea360",
+      "definition": "SEC PaymentsToAcquireLeaseReceivables / filing line Purchases of operating lease assets: vehicle fleet capex, financial-specific long-lived operating asset definition extension; FY2016 from original 10-K."
+    }
+  ],
+  "ifBothProvisionalAccepted": {
+    "countedSeries": 23,
+    "requiredResolved": 23,
+    "meetsDerivedSeriesRequirement": true,
+    "stillNotAnOutcomeOrValidation": true
+  },
+  "note": "The 23 figure is only derived-series count if both provisional definition extensions were accepted after independent review. They are NOT currently counted; no gate is passed, no outcome read, no snapshot/protocol modification. Any acceptance requires pre-registration of the capex mapping before outcomes and independent review."
+}
