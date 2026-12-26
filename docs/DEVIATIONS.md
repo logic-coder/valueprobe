@@ -936,3 +936,7 @@ CASH_UNAVAILABLE 24条为三年FCF中位≤0（并非要求三年全正；`norma
 ### D114 · 2026-12-26 akshare 年度现金流 source fetch：非US 24家中20家十年OCF+capex完整
 
 用本机 akshare 1.17.31 对全部24家非US residual-income发行人拉取年度现金流并落盘 259KB evidence（0 errors）：A股 `stock_cash_flow_sheet_by_report_em` → REPORT_TYPE年报、NETCASH_OPERATE、CONSTRUCT_LONG_ASSET；HK `stock_financial_hk_report_em` → 经营业务现金净额、购建固定资产。2016–2025 深度覆盖：24家非US 20/24完整；21个非US候选信号19/21完整（SHSE12/12、SZSE1/1、HKSE6/8），即全30候选19 complete（US9仍无capex snapshot）。不完整候选：HKSE:02318缺2016–2020；HKSE:02628缺2017,2018,2020,2023,2024,2025。新增 fetch .py、coverage .mjs、evidence/coverage JSON、2 tests。**仍未**做 per-share/币种/as-filed/公司行动lineage，不改snapshot或protocol，不读outcome；不要宣称已补齐（19<23 minimumResolvedSignals）。
+
+### D115 · 2026-12-26 取到13家 A/H 候选发行人的最新股本，per-share 尚未做
+
+用 akshare `stock_balance_sheet_by_report_em` 对13个 A 股候选拉取最新公告（NOTICE_DATE<=2026-12-25）的 balance-sheet 股本：13/13为 REPORT_DATE 2026-09-30、股本正、0 missing。用 ledger issuerKey 将8个 HK 候选与其 A 股同一发行人配对；覆盖21/21非US候选信号（13 direct +8 HK peer）。股本证据 SHA-256 f5f162c3…。6家有独立 PREFERRED_SHARES 未加入；TREASURY_SHARES null/absent 无扣减；HK H-share filing 的股本口径仍待交叉核验。未做 OCF/capex / shares、币种、snapshot 写入。新增 fetch .py、coverage .mjs与summary JSON、2 tests。

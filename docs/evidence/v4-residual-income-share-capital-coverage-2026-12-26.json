@@ -1,0 +1,261 @@
+{
+  "schemaVersion": 1,
+  "role": "v4-residual-income-share-capital-coverage",
+  "generatedAt": "2026-12-26",
+  "decisionAt": "2026-12-25",
+  "source": {
+    "evidence": "scripts/research/v4-evidence/v4-residual-income-akshare-share-capital-2026-12-26.json",
+    "evidenceSha256": "f5f162c37a2db688074d010548d3314f350c044bbb8fcf1bb3e897f28afaece0",
+    "fetchedAt": "2026-12-26T02:56:09Z",
+    "akshare": "1.17.31",
+    "records": 13
+  },
+  "definition": {
+    "shareCapital": "Latest A-share balance-sheet SHARE_CAPITAL filed (NOTICE_DATE <= decisionAt), treated as common share count for the legal issuer. Preferred shares are separate and not added. TreasuryShares is null/absent in the fetched field and is not deducted.",
+    "hkMapping": "Eight HK candidates are dual-listed with A-share peers in the frozen v4.crossListing groups; the A-listed peer share capital is the issuer-level count. This mapping still needs source-level cross-validation against each H-share filing."
+  },
+  "summary": {
+    "shareCapitalSymbols": 13,
+    "nonUsCandidateSignals": 21,
+    "covered": 21,
+    "missing": 0,
+    "directAShare": 13,
+    "mappedHkPeer": 8,
+    "preferredSharesSeparateSymbols": 6,
+    "treasurySharesPresent": 0,
+    "usCandidatesOutOfScope": 9
+  },
+  "details": [
+    {
+      "symbol": "HKSE:00939",
+      "issuerKey": "XL:CCB",
+      "shareCapitalSourceSymbol": "SHSE:601939",
+      "mapping": "same-issuer-A/H-crossListing-peer",
+      "reportDate": "2026-09-30",
+      "noticeDate": "2026-10-31",
+      "shareCapital": 261600000000,
+      "preferredSharesSeparate": 59977000000,
+      "treasuryShares": null
+    },
+    {
+      "symbol": "HKSE:01288",
+      "issuerKey": "XL:ABC",
+      "shareCapitalSourceSymbol": "SHSE:601288",
+      "mapping": "same-issuer-A/H-crossListing-peer",
+      "reportDate": "2026-09-30",
+      "noticeDate": "2026-10-31",
+      "shareCapital": 349983000000,
+      "preferredSharesSeparate": 80000000000,
+      "treasuryShares": null
+    },
+    {
+      "symbol": "HKSE:01398",
+      "issuerKey": "XL:ICBC",
+      "shareCapitalSourceSymbol": "SHSE:601398",
+      "mapping": "same-issuer-A/H-crossListing-peer",
+      "reportDate": "2026-09-30",
+      "noticeDate": "2026-10-31",
+      "shareCapital": 356407000000,
+      "preferredSharesSeparate": 114927000000,
+      "treasuryShares": null
+    },
+    {
+      "symbol": "HKSE:02318",
+      "issuerKey": "XL:PING_AN",
+      "shareCapitalSourceSymbol": "SHSE:601318",
+      "mapping": "same-issuer-A/H-crossListing-peer",
+      "reportDate": "2026-09-30",
+      "noticeDate": "2026-10-29",
+      "shareCapital": 18108000000,
+      "preferredSharesSeparate": null,
+      "treasuryShares": null
+    },
+    {
+      "symbol": "HKSE:02601",
+      "issuerKey": "XL:CPIC",
+      "shareCapitalSourceSymbol": "SHSE:601601",
+      "mapping": "same-issuer-A/H-crossListing-peer",
+      "reportDate": "2026-09-30",
+      "noticeDate": "2026-10-29",
+      "shareCapital": 9620000000,
+      "preferredSharesSeparate": null,
+      "treasuryShares": null
+    },
+    {
+      "symbol": "HKSE:02628",
+      "issuerKey": "XL:CHINA_LIFE",
+      "shareCapitalSourceSymbol": "SHSE:601628",
+      "mapping": "same-issuer-A/H-crossListing-peer",
+      "reportDate": "2026-09-30",
+      "noticeDate": "2026-10-31",
+      "shareCapital": 28265000000,
+      "preferredSharesSeparate": null,
+      "treasuryShares": null
+    },
+    {
+      "symbol": "HKSE:03328",
+      "issuerKey": "XL:BOCOM",
+      "shareCapitalSourceSymbol": "SHSE:601328",
+      "mapping": "same-issuer-A/H-crossListing-peer",
+      "reportDate": "2026-09-30",
+      "noticeDate": "2026-10-31",
+      "shareCapital": 88364000000,
+      "preferredSharesSeparate": 44952000000,
+      "treasuryShares": null
+    },
+    {
+      "symbol": "HKSE:03988",
+      "issuerKey": "XL:BOC",
+      "shareCapitalSourceSymbol": "SHSE:601988",
+      "mapping": "same-issuer-A/H-crossListing-peer",
+      "reportDate": "2026-09-30",
+      "noticeDate": "2026-10-31",
+      "shareCapital": 322212000000,
+      "preferredSharesSeparate": 99969000000,
+      "treasuryShares": null
+    },
+    {
+      "symbol": "SHSE:600000",
+      "issuerKey": "SHSE:600000",
+      "shareCapitalSourceSymbol": "SHSE:600000",
+      "mapping": "same-A-share-listing",
+      "reportDate": "2026-09-30",
+      "noticeDate": "2026-10-31",
+      "shareCapital": 33306000000,
+      "preferredSharesSeparate": null,
+      "treasuryShares": null
+    },
+    {
+      "symbol": "SHSE:600016",
+      "issuerKey": "SHSE:600016",
+      "shareCapitalSourceSymbol": "SHSE:600016",
+      "mapping": "same-A-share-listing",
+      "reportDate": "2026-09-30",
+      "noticeDate": "2026-10-31",
+      "shareCapital": 43782000000,
+      "preferredSharesSeparate": 20000000000,
+      "treasuryShares": null
+    },
+    {
+      "symbol": "SHSE:600036",
+      "issuerKey": "SHSE:600036",
+      "shareCapitalSourceSymbol": "SHSE:600036",
+      "mapping": "same-A-share-listing",
+      "reportDate": "2026-09-30",
+      "noticeDate": "2026-10-31",
+      "shareCapital": 25220000000,
+      "preferredSharesSeparate": null,
+      "treasuryShares": null
+    },
+    {
+      "symbol": "SHSE:601166",
+      "issuerKey": "SHSE:601166",
+      "shareCapitalSourceSymbol": "SHSE:601166",
+      "mapping": "same-A-share-listing",
+      "reportDate": "2026-09-30",
+      "noticeDate": "2026-10-30",
+      "shareCapital": 21163000000,
+      "preferredSharesSeparate": null,
+      "treasuryShares": null
+    },
+    {
+      "symbol": "SHSE:601288",
+      "issuerKey": "XL:ABC",
+      "shareCapitalSourceSymbol": "SHSE:601288",
+      "mapping": "same-A-share-listing",
+      "reportDate": "2026-09-30",
+      "noticeDate": "2026-10-31",
+      "shareCapital": 349983000000,
+      "preferredSharesSeparate": 80000000000,
+      "treasuryShares": null
+    },
+    {
+      "symbol": "SHSE:601318",
+      "issuerKey": "XL:PING_AN",
+      "shareCapitalSourceSymbol": "SHSE:601318",
+      "mapping": "same-A-share-listing",
+      "reportDate": "2026-09-30",
+      "noticeDate": "2026-10-29",
+      "shareCapital": 18108000000,
+      "preferredSharesSeparate": null,
+      "treasuryShares": null
+    },
+    {
+      "symbol": "SHSE:601328",
+      "issuerKey": "XL:BOCOM",
+      "shareCapitalSourceSymbol": "SHSE:601328",
+      "mapping": "same-A-share-listing",
+      "reportDate": "2026-09-30",
+      "noticeDate": "2026-10-31",
+      "shareCapital": 88364000000,
+      "preferredSharesSeparate": 44952000000,
+      "treasuryShares": null
+    },
+    {
+      "symbol": "SHSE:601398",
+      "issuerKey": "XL:ICBC",
+      "shareCapitalSourceSymbol": "SHSE:601398",
+      "mapping": "same-A-share-listing",
+      "reportDate": "2026-09-30",
+      "noticeDate": "2026-10-31",
+      "shareCapital": 356407000000,
+      "preferredSharesSeparate": 114927000000,
+      "treasuryShares": null
+    },
+    {
+      "symbol": "SHSE:601601",
+      "issuerKey": "XL:CPIC",
+      "shareCapitalSourceSymbol": "SHSE:601601",
+      "mapping": "same-A-share-listing",
+      "reportDate": "2026-09-30",
+      "noticeDate": "2026-10-29",
+      "shareCapital": 9620000000,
+      "preferredSharesSeparate": null,
+      "treasuryShares": null
+    },
+    {
+      "symbol": "SHSE:601628",
+      "issuerKey": "XL:CHINA_LIFE",
+      "shareCapitalSourceSymbol": "SHSE:601628",
+      "mapping": "same-A-share-listing",
+      "reportDate": "2026-09-30",
+      "noticeDate": "2026-10-31",
+      "shareCapital": 28265000000,
+      "preferredSharesSeparate": null,
+      "treasuryShares": null
+    },
+    {
+      "symbol": "SHSE:601939",
+      "issuerKey": "XL:CCB",
+      "shareCapitalSourceSymbol": "SHSE:601939",
+      "mapping": "same-A-share-listing",
+      "reportDate": "2026-09-30",
+      "noticeDate": "2026-10-31",
+      "shareCapital": 261600000000,
+      "preferredSharesSeparate": 59977000000,
+      "treasuryShares": null
+    },
+    {
+      "symbol": "SHSE:601988",
+      "issuerKey": "XL:BOC",
+      "shareCapitalSourceSymbol": "SHSE:601988",
+      "mapping": "same-A-share-listing",
+      "reportDate": "2026-09-30",
+      "noticeDate": "2026-10-31",
+      "shareCapital": 322212000000,
+      "preferredSharesSeparate": 99969000000,
+      "treasuryShares": null
+    },
+    {
+      "symbol": "SZSE:000001",
+      "issuerKey": "SZSE:000001",
+      "shareCapitalSourceSymbol": "SZSE:000001",
+      "mapping": "same-A-share-listing",
+      "reportDate": "2026-09-30",
+      "noticeDate": "2026-10-24",
+      "shareCapital": 19406000000,
+      "preferredSharesSeparate": null,
+      "treasuryShares": null
+    }
+  ]
+}

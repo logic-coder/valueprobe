@@ -37,6 +37,14 @@
 
 结论：从“来源未知”前进到“已确认原始来源可覆盖19/30候选信号的十年 OCF+capex 深度”，但到 **23/30 候选 resolved** 的 outcome 门槛仍差至少4个；9个美国候选的 snapshot 仍无 capex。下一步须完成 per-share/lineage 转换与一致性校验，并处理2家HK和9家US的 capex 缺口；不能把上述 raw fetch 直接当 outcome 或覆盖门禁通过。
 
+## Share-capital step（per-share 前置，仍未做 per-share）
+
+用 akshare `stock_balance_sheet_by_report_em` 拉取13家 A 股候选的 balance-sheet 股本（evidence `scripts/research/v4-evidence/v4-residual-income-akshare-share-capital-2026-12-26.json`，SHA-256 `f5f162c3…`）。按 `NOTICE_DATE<=2026-12-25` 取最新一期：13/13均为 `REPORT_DATE=2026-09-30`、notice 在2026-10-24..31，股本为正，0 missing。
+
+- 13个 A 股候选直接取 `SHARE_CAPITAL`；8个 HK 候选通过冻结 ledger 的同一 `issuerKey` 与相应 A 股发行人配对（`v4.crossListing`），得到 **21/21 非US候选信号**都有股本来源（13 direct + 8 HK via A-share peer）。例：SHSE:600036 为25.22bn股；SHSE:601939与HKSE:00939同为26.16bn股。
+- 6家另有独立的 `PREFERRED_SHARES`，未把它们加入普通股；`TREASURY_SHARES` 全为 null/absent，没有扣减库存股——这是仍待确认的 caveat。
+- 还**没有**做 shareCapital 的 source-to-filing 交叉校验（尤其 HK 的 H-share filing 股本是否与 A 股同口径），没有做 OCF/capex ÷ shares、币种转换或写入 snapshot。故这只是 per-share 的前提进度，不是 outcome 数据。
+
 ## 文件
 
 - 生成器：`scripts/research/v4-residual-income-cash-gap.mjs`
@@ -44,5 +52,6 @@
 - 预注册 ledger：`scripts/research/v4-residual-income-global-prospective-ledger-2026-12-26.json`
 - 相关协议：`scripts/research/v4-residual-income-global-prospective-protocol-2026-12-26.json`
 - 获取/覆盖审计：`scripts/research/v4-residual-income-cash-source-fetch.py`、`scripts/research/v4-residual-income-cash-source-coverage.mjs`、`docs/evidence/v4-residual-income-cash-source-coverage-2026-12-26.json`
+- 股数证据：`scripts/research/v4-residual-income-akshare-share-capital-fetch.py`、`scripts/research/v4-residual-income-share-capital-coverage.mjs`、`docs/evidence/v4-residual-income-share-capital-coverage-2026-12-26.json`
 
 复跑：`npm run research:v4:residual-income-cash-gap:check`；`npm run research:v4:residual-income-cash-source-coverage:check`；对应 unit tests。
