@@ -926,3 +926,7 @@ CASH_UNAVAILABLE 24条为三年FCF中位≤0（并非要求三年全正；`norma
 ### D112 · 2026-12-26 全球 residual-income 预注册独立评审后的折扣率与 modelDomain 修订
 
 独立 prereg-reviewer-global 返回 CONCERNS（无 P0/数值门禁失败）。未读 outcome 前修订：ledger 95行加 `outcomeDiscountRatePct`（冻结 v3-current.inputs.discountRate；分布 CNY10:14、USD/HKD11:78、null3）并另存 `candidatePolicyDiscountRatePct`（v4自有率：10:14、11:12、10.98:66、null3），明确前者是唯一 outcome 贴现率、后者不用于 outcome；`outcome.discountRateDefinition` 改为 per-row frozen v3 rate，不再用 literal DGS10 文案。移除继承的 independence.releaseSampleDecisionAt/decisionDateDifferentFromRelease 和未用 gates.minimumSubgroupSize/maximumSubgroupRegression（实质阈值不变）；将 sector 的 Financials 改 modelDomain=residual-income-financial-model-domain（含 SIC2836 的 refused NASDAQ:IMVT，非行业分类）；注明覆盖门槛以行为单位；新增 outcome.constructFitLimitation。新 ledger 149fe78c…、protocol a568ab23…、sector de8239e6…，amendedAt 02:20:00Z，outcomeReadAt null；confirmatory=false。旧 hash 08cf4…/b52…/710… 为修订前。 复审 PASS（a9205b7）：reviewer 确认所有修正、hash、零错配、实质阈值与 membership 未变，无剩余 P0/P1。
+
+### D113 · 2026-12-26 Global residual-income 现金流/data-lineage缺口审计
+
+只读新 global residual-income 95行snapshot：OCF 71、capex_per_share37、FCF35、dividends0、book95。30个候选信号中仅9个有OCF（全为 US：NASDAQ2、NYSE7），**capex 0、FCF 0、dividends0、book30**；HKSE10行/8信号、SHSE13行/12信号、SZSE1行/1信号的OCF均0。协议的十年 CFO−capex outcome 因此不能从当前snapshot构造；不可把缺值当0、用EPS替代或删门禁。新增 `scripts/research/v4-residual-income-cash-gap.mjs`、evidence JSON、2 tests及 [报告](V4_RESIDUAL_INCOME_CASH_GAP_2026-12-26.md)。下一步必须接入可追溯 as-filed financial cash-flow 数据源并在未读 outcome 前重审计。不改预注册/阈值/claim。
