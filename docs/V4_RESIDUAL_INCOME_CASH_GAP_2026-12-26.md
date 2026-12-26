@@ -47,10 +47,11 @@
 
 ## Per-share derived candidate（还未写入 snapshot）
 
-`scripts/research/v4-residual-income-cash-per-share.mjs` 将现金流和冻结股本合成 `docs/evidence/v4-residual-income-cash-per-share-2026-12-26.json`（SHA-256 `191ad721…`，status `derived-candidate-not-written-to-snapshot`）：
+`scripts/research/v4-residual-income-cash-per-share.mjs` 将现金流和冻结股本合成 `docs/evidence/v4-residual-income-cash-per-share-2026-12-26.json`（**修订后** SHA-256 `2586a1ec…`，status `derived-candidate-not-written-to-snapshot`）：
 
-- `operatingCashFlowPerShare = OCF / latest-pit shareCapital × perShareToQuoteFx`；`capexPerShare = abs(capex) / shareCapital × perShareToQuoteFx`；`FCF/share = OCF/share − capex/share`。用 `unitBasis.perShareToQuoteFx`：A股为1，6家HK完整候选为1.1688（例如00939的 CNY 数值转 HKD）。
-- 对19/30个已有完整2016–2025现金流+股本的候选信号，得到10年×19 = **190个年度行**，全部 finite。例：SHSE:600036 FY2025 OCF/share 17.9008 CNY、capex/share 1.1158、FCF/share 16.785；HKSE:00939 FY2025 OCF/share 9.3881 HKD、capex/share 0.1053、FCF/share 9.2828；同一发行人的 SHSE:601939 为 8.0323 /0.0901 /7.9422 CNY（乘1.1688后与00939一致到4位）。
+- `rawOCF/share = OCF / latest-pit shareCapital × perShareToQuoteFx`；`rawCapex/share = abs(capex) / shareCapital × perShareToQuoteFx`；`operatingCashFlowPerShare=round4(rawOCF)`、`capexPerShare=round4(rawCapex)`，但 **FCF 独立按 `round4(rawOCF − rawCapex)` 从舍入前的分子一次取整**，不得用已显示的四位小数相减回推（40/190 行会差 0.0001）。FX 用 `unitBasis.perShareToQuoteFx`：A股为1，6家HK完整候选为1.1688（例如00939的 CNY 数值转 HKD）。
+- 对19/30个已有完整2016–2025现金流+股本的候选信号，得到10年×19 = **190个年度行**，全部 finite。例：SHSE:600036 FY2025 OCF/share 17.9008 CNY、capex/share 1.1158、**FCF/share 16.7849**；HKSE:00939 FY2025 OCF/share 9.3881 HKD、capex/share 0.1053、FCF/share 9.2828；同一发行人的 SHSE:601939 为 8.0323 /0.0901 /7.9422 CNY（乘1.1688后与00939一致到4位，仅此配对）。
+- **A/H 同发行人 capex 定义不一致**：6个完整HK/A配对中4个相等（00939/601939、01288/601288、02601/601601、03988/601988），但 **HKSE:01398 / SHSE:601398 的 capex 比率为1.064–2.153倍；HKSE:03328 / SHSE:601328为0.887–0.978倍**（全年，已写入 `capexComparabilityWarnings`）。同发行人股本匹配不等于两类报表的 capex 定义可比；这两个配对在 filing-level line-item 核清前不可作为 protocol-grade outcome。
 - 仍有 **11/30** 候选信号没有 derived cash series（2家HK +9家US），因此至少还要 **4** 个才能达到30信号需要23个 resolved 的门槛。
 - **未写入 snapshot**，未改 ledger/protocol/门禁；未做 original filing 逐期复核、as-filed 修订/公司行动 lineage、HK 股本 filing 交叉核验、库存股扣减；未读 outcome。它不是 outcome、也不是 validated evidence。
 

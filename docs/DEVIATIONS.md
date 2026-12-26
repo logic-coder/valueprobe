@@ -944,3 +944,7 @@ CASH_UNAVAILABLE 24条为三年FCF中位≤0（并非要求三年全正；`norma
 ### D116 · 2026-12-26 per-share derived candidate：19/30信号有十年OCF/capex/FCF，未写snapshot
 
 用冻结 latest-pit 股本和 `unitBasis.perShareToQuoteFx` 将 akshare 的年度总额转成报价币每股：`ocf/share = OCF/shareCapital×fx`, `capex/share=abs(capex)/shareCapital×fx`, `FCF/share=差`。19/30候选（13A+6HK）得190个2016–2025年度行，全部finite；6 HK fx=1.1688。例 600036 FY25 OCF17.9008/capex1.1158/FCF16.785 CNY，00939 OCF9.3881/capex0.1053/FCF9.2828 HKD，601939 CNY对应值一致（×1.1688）。仍11/30无derived cash series（2HK+9US），离23 resolved最低还差4。新增 script、evidence JSON（SHA191ad721…）、2 tests。状态derived-candidate-not-written-to-snapshot：未改ledger/protocol/snapshot/门禁，未做as-filed原表复核、公司行动、HK股本交叉核验或库存股扣减，未读outcome。
+
+### D117 · 2026-12-26 cash-derivation-reviewer CONCERNS 后修订 per-share 派生（尚未复审 PASS）
+
+独立 cash-derivation-reviewer 对4a6c510：数值、scope、FX方向、capitalsign、excluded列表通过，CONCERNS两点。① FCF 原先由已 round4 的 OCF−capex 得，40/190行与从原始分子一次舍入差0.0001；已改为 `round4(rawOcf−rawCapex)`。例600036 FY25 FCF 16.785→16.7849，SHA 191ad721→2586a1ec。② A/H同发行人capitalshare匹配但capex定义不全一致：6完整配对中01398/601398 ratio1.064–2.153、03328/601328 ratio0.887–0.978每一年的，写入 capexComparabilityWarnings；只有4对line-item相同，不能拿00939 parity外推。另把gate从protocol动态读并hash ledger/protocol进evidence。未写snapshot，未读outcome。

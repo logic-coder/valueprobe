@@ -13,14 +13,19 @@
     "shareCapitalCoverage": "docs/evidence/v4-residual-income-share-capital-coverage-2026-12-26.json",
     "shareCapitalCoverageSha256": "766303ec5ae95a9759d58d2843a5fc7a3299bd80985f3e5b1e89edc4a377b124",
     "v4": "public/data/intrinsic/v4.json",
-    "v4Sha256": "c41e9c7262e338cf7a69f5ceda9ae317dcde2ff8e22c345d934cf952ec58f967"
+    "v4Sha256": "c41e9c7262e338cf7a69f5ceda9ae317dcde2ff8e22c345d934cf952ec58f967",
+    "candidateLedger": "scripts/research/v4-residual-income-global-prospective-ledger-2026-12-26.json",
+    "candidateLedgerSha256": "149fe78c22dac368b6389c5757000f91c9d94a24b02a42b0666cbca971663198",
+    "candidateProtocol": "scripts/research/v4-residual-income-global-prospective-protocol-2026-12-26.json",
+    "candidateProtocolSha256": "a568ab23234761a24a5e5e9f349cc75654717a701c26f93165db0448b8684ab2"
   },
-  "formula": "operatingCashFlowPerShare = NETCASH_OPERATE / shareCapital * perShareToQuoteFx; capexPerShare = abs(CONSTRUCT_LONG_ASSET or 购建固定资产) / shareCapital * perShareToQuoteFx; freeCashFlowPerShare = operatingCashFlowPerShare - capexPerShare. Share capital is fixed at latest-pit decision-date A-share balance-sheet SHARE_CAPITAL; for HK same-issuer mapping via ledger issuerKey.",
+  "formula": "rawOcfPerShare = NETCASH_OPERATE / shareCapital * perShareToQuoteFx; rawCapexPerShare = abs(CONSTRUCT_LONG_ASSET or 购建固定资产) / shareCapital * perShareToQuoteFx; operatingCashFlowPerShare=round4(rawOcfPerShare); capexPerShare=round4(rawCapexPerShare); freeCashFlowPerShare=round4(rawOcfPerShare - rawCapexPerShare) using the unrounded numerator. Do not recompute FCF by subtracting the displayed rounded components (0.0001 can differ in some rows). Share capital is fixed at latest-pit decision-date A-share balance-sheet SHARE_CAPITAL; for HK same-issuer mapping via ledger issuerKey.",
   "caveats": [
     "Raw provider-normalized statements, not yet verified against the original as-filed annual reports, restatements or corporate-action share lineage.",
     "Per-share values use current fixed entry share count, not historical weighted shares; that matches the pre-registered annualCash definition, not a claim of historical per-share restatement.",
     "Treasury shares are null/absent and were not deducted; preferred shares are excluded from SHARE_CAPITAL.",
     "HK issuer share counts are mapped from the dual-listed A-share peer and need filing-level cross-check.",
+    "A/H same-issuer capex definitions diverge for HKSE:01398 vs SHSE:601398 (HK/A ratio 1.064-2.153) and HKSE:03328 vs SHSE:601328 (0.887-0.978) in every year. Only four of six complete HK pairs match on the fixed-asset capex line; see capexComparabilityWarnings. No parity is claimed for the diverging pairs.",
     "This file is not yet installed into public/data snapshot and no outcome has been read or scored."
   ],
   "summary": {
@@ -46,8 +51,152 @@
     "candidateSignals": 30,
     "requiredResolvedFor30SignalCohort": 23,
     "candidateSignalsWithoutDerivedCashSeries": 11,
-    "minimumMoreResolvedNeeded": 4
+    "minimumMoreResolvedNeeded": 4,
+    "dualListedPairsChecked": 6,
+    "dualListedPairsWithCapexDefinitionDifference": 2
   },
+  "capexComparabilityWarnings": [
+    {
+      "hk": "HKSE:01398",
+      "a": "SHSE:601398",
+      "minRatio": 1.064,
+      "maxRatio": 2.153,
+      "field": "capex",
+      "status": "definition-divergence-needs-filing-cross-check",
+      "ratios": [
+        {
+          "year": "2016",
+          "hkCapexCny": 39281000000,
+          "aCapexCny": 36915000000,
+          "hkOverA": 1.064
+        },
+        {
+          "year": "2017",
+          "hkCapexCny": 13096000000,
+          "aCapexCny": 6880000000,
+          "hkOverA": 1.903
+        },
+        {
+          "year": "2018",
+          "hkCapexCny": 60496000000,
+          "aCapexCny": 53024000000,
+          "hkOverA": 1.141
+        },
+        {
+          "year": "2019",
+          "hkCapexCny": 34159000000,
+          "aCapexCny": 26038000000,
+          "hkOverA": 1.312
+        },
+        {
+          "year": "2020",
+          "hkCapexCny": 38005000000,
+          "aCapexCny": 30995000000,
+          "hkOverA": 1.226
+        },
+        {
+          "year": "2021",
+          "hkCapexCny": 27584000000,
+          "aCapexCny": 21862000000,
+          "hkOverA": 1.262
+        },
+        {
+          "year": "2022",
+          "hkCapexCny": 23128000000,
+          "aCapexCny": 13713000000,
+          "hkOverA": 1.687
+        },
+        {
+          "year": "2023",
+          "hkCapexCny": 31201000000,
+          "aCapexCny": 14494000000,
+          "hkOverA": 2.153
+        },
+        {
+          "year": "2024",
+          "hkCapexCny": 43297000000,
+          "aCapexCny": 35585000000,
+          "hkOverA": 1.217
+        },
+        {
+          "year": "2025",
+          "hkCapexCny": 48979000000,
+          "aCapexCny": 38239000000,
+          "hkOverA": 1.281
+        }
+      ]
+    },
+    {
+      "hk": "HKSE:03328",
+      "a": "SHSE:601328",
+      "minRatio": 0.887,
+      "maxRatio": 0.978,
+      "field": "capex",
+      "status": "definition-divergence-needs-filing-cross-check",
+      "ratios": [
+        {
+          "year": "2016",
+          "hkCapexCny": 34814000000,
+          "aCapexCny": 35584000000,
+          "hkOverA": 0.978
+        },
+        {
+          "year": "2017",
+          "hkCapexCny": 27736000000,
+          "aCapexCny": 29271000000,
+          "hkOverA": 0.948
+        },
+        {
+          "year": "2018",
+          "hkCapexCny": 30649000000,
+          "aCapexCny": 31343000000,
+          "hkOverA": 0.978
+        },
+        {
+          "year": "2019",
+          "hkCapexCny": 30554000000,
+          "aCapexCny": 32376000000,
+          "hkOverA": 0.944
+        },
+        {
+          "year": "2020",
+          "hkCapexCny": 21414000000,
+          "aCapexCny": 24149000000,
+          "hkOverA": 0.887
+        },
+        {
+          "year": "2021",
+          "hkCapexCny": 20480000000,
+          "aCapexCny": 22947000000,
+          "hkOverA": 0.892
+        },
+        {
+          "year": "2022",
+          "hkCapexCny": 29561000000,
+          "aCapexCny": 31655000000,
+          "hkOverA": 0.934
+        },
+        {
+          "year": "2023",
+          "hkCapexCny": 45141000000,
+          "aCapexCny": 47591000000,
+          "hkOverA": 0.949
+        },
+        {
+          "year": "2024",
+          "hkCapexCny": 40610000000,
+          "aCapexCny": 42175000000,
+          "hkOverA": 0.963
+        },
+        {
+          "year": "2025",
+          "hkCapexCny": 40490000000,
+          "aCapexCny": 43197000000,
+          "hkOverA": 0.937
+        }
+      ]
+    }
+  ],
   "symbols": [
     "HKSE:00939",
     "HKSE:01288",
@@ -72,6 +221,7 @@
   "records": [
     {
       "symbol": "HKSE:00939",
+      "issuerKey": "XL:CCB",
       "shareCapitalSourceSymbol": "SHSE:601939",
       "shareCapital": 261600000000,
       "shareCapitalReportDate": "2026-09-30",
@@ -86,7 +236,7 @@
           "reportDate": "2016-12-31",
           "operatingCashFlowPerShare": 3.9431,
           "capexPerShare": 0.1239,
-          "freeCashFlowPerShare": 3.8192
+          "freeCashFlowPerShare": 3.8191
         },
         {
           "date": "2017-12",
@@ -159,6 +309,7 @@
     },
     {
       "symbol": "HKSE:01288",
+      "issuerKey": "XL:ABC",
       "shareCapitalSourceSymbol": "SHSE:601288",
       "shareCapital": 349983000000,
       "shareCapitalReportDate": "2026-09-30",
@@ -187,7 +338,7 @@
           "reportDate": "2018-12-31",
           "operatingCashFlowPerShare": 0.3538,
           "capexPerShare": 0.0569,
-          "freeCashFlowPerShare": 0.2969
+          "freeCashFlowPerShare": 0.2968
         },
         {
           "date": "2019-12",
@@ -215,7 +366,7 @@
           "reportDate": "2022-12-31",
           "operatingCashFlowPerShare": 4.4149,
           "capexPerShare": 0.0738,
-          "freeCashFlowPerShare": 4.3411
+          "freeCashFlowPerShare": 4.3412
         },
         {
           "date": "2023-12",
@@ -246,6 +397,7 @@
     },
     {
       "symbol": "HKSE:01398",
+      "issuerKey": "XL:ICBC",
       "shareCapitalSourceSymbol": "SHSE:601398",
       "shareCapital": 356407000000,
       "shareCapitalReportDate": "2026-09-30",
@@ -267,7 +419,7 @@
           "reportDate": "2017-12-31",
           "operatingCashFlowPerShare": 2.528,
           "capexPerShare": 0.0429,
-          "freeCashFlowPerShare": 2.4851
+          "freeCashFlowPerShare": 2.485
         },
         {
           "date": "2018-12",
@@ -333,6 +485,7 @@
     },
     {
       "symbol": "HKSE:02601",
+      "issuerKey": "XL:CPIC",
       "shareCapitalSourceSymbol": "SHSE:601601",
       "shareCapital": 9620000000,
       "shareCapitalReportDate": "2026-09-30",
@@ -389,7 +542,7 @@
           "reportDate": "2022-12-31",
           "operatingCashFlowPerShare": 18.0622,
           "capexPerShare": 1.1053,
-          "freeCashFlowPerShare": 16.9569
+          "freeCashFlowPerShare": 16.957
         },
         {
           "date": "2023-12",
@@ -420,6 +573,7 @@
     },
     {
       "symbol": "HKSE:03328",
+      "issuerKey": "XL:BOCOM",
       "shareCapitalSourceSymbol": "SHSE:601328",
       "shareCapital": 88364000000,
       "shareCapitalReportDate": "2026-09-30",
@@ -455,7 +609,7 @@
           "reportDate": "2019-12-31",
           "operatingCashFlowPerShare": -1.0918,
           "capexPerShare": 0.4041,
-          "freeCashFlowPerShare": -1.4959
+          "freeCashFlowPerShare": -1.496
         },
         {
           "date": "2020-12",
@@ -507,6 +661,7 @@
     },
     {
       "symbol": "HKSE:03988",
+      "issuerKey": "XL:BOC",
       "shareCapitalSourceSymbol": "SHSE:601988",
       "shareCapital": 322212000000,
       "shareCapitalReportDate": "2026-09-30",
@@ -542,7 +697,7 @@
           "reportDate": "2019-12-31",
           "operatingCashFlowPerShare": -1.7566,
           "capexPerShare": 0.1415,
-          "freeCashFlowPerShare": -1.8981
+          "freeCashFlowPerShare": -1.8982
         },
         {
           "date": "2020-12",
@@ -594,6 +749,7 @@
     },
     {
       "symbol": "SHSE:600000",
+      "issuerKey": "SHSE:600000",
       "shareCapitalSourceSymbol": "SHSE:600000",
       "shareCapital": 33306000000,
       "shareCapitalReportDate": "2026-09-30",
@@ -608,7 +764,7 @@
           "reportDate": "2016-12-31",
           "operatingCashFlowPerShare": -5.7645,
           "capexPerShare": 0.143,
-          "freeCashFlowPerShare": -5.9075
+          "freeCashFlowPerShare": -5.9076
         },
         {
           "date": "2017-12",
@@ -664,7 +820,7 @@
           "reportDate": "2024-12-31",
           "operatingCashFlowPerShare": -10.0178,
           "capexPerShare": 0.6043,
-          "freeCashFlowPerShare": -10.6221
+          "freeCashFlowPerShare": -10.6222
         },
         {
           "date": "2025-12",
@@ -681,6 +837,7 @@
     },
     {
       "symbol": "SHSE:600016",
+      "issuerKey": "SHSE:600016",
       "shareCapitalSourceSymbol": "SHSE:600016",
       "shareCapital": 43782000000,
       "shareCapitalReportDate": "2026-09-30",
@@ -709,7 +866,7 @@
           "reportDate": "2018-12-31",
           "operatingCashFlowPerShare": -9.0333,
           "capexPerShare": 0.1325,
-          "freeCashFlowPerShare": -9.1658
+          "freeCashFlowPerShare": -9.1659
         },
         {
           "date": "2019-12",
@@ -737,7 +894,7 @@
           "reportDate": "2022-12-31",
           "operatingCashFlowPerShare": 3.7977,
           "capexPerShare": 0.2447,
-          "freeCashFlowPerShare": 3.553
+          "freeCashFlowPerShare": 3.5531
         },
         {
           "date": "2023-12",
@@ -768,6 +925,7 @@
     },
     {
       "symbol": "SHSE:600036",
+      "issuerKey": "SHSE:600036",
       "shareCapitalSourceSymbol": "SHSE:600036",
       "shareCapital": 25220000000,
       "shareCapitalReportDate": "2026-09-30",
@@ -789,7 +947,7 @@
           "reportDate": "2017-12-31",
           "operatingCashFlowPerShare": -0.2244,
           "capexPerShare": 0.6477,
-          "freeCashFlowPerShare": -0.8721
+          "freeCashFlowPerShare": -0.8722
         },
         {
           "date": "2018-12",
@@ -845,7 +1003,7 @@
           "reportDate": "2025-12-31",
           "operatingCashFlowPerShare": 17.9008,
           "capexPerShare": 1.1158,
-          "freeCashFlowPerShare": 16.785
+          "freeCashFlowPerShare": 16.7849
         }
       ],
       "source": {
@@ -855,6 +1013,7 @@
     },
     {
       "symbol": "SHSE:601166",
+      "issuerKey": "SHSE:601166",
       "shareCapitalSourceSymbol": "SHSE:601166",
       "shareCapital": 21163000000,
       "shareCapitalReportDate": "2026-09-30",
@@ -897,7 +1056,7 @@
           "reportDate": "2020-12-31",
           "operatingCashFlowPerShare": -1.6174,
           "capexPerShare": 0.3112,
-          "freeCashFlowPerShare": -1.9286
+          "freeCashFlowPerShare": -1.9285
         },
         {
           "date": "2021-12",
@@ -911,7 +1070,7 @@
           "reportDate": "2022-12-31",
           "operatingCashFlowPerShare": -16.2825,
           "capexPerShare": 0.2795,
-          "freeCashFlowPerShare": -16.562
+          "freeCashFlowPerShare": -16.5621
         },
         {
           "date": "2023-12",
@@ -932,7 +1091,7 @@
           "reportDate": "2025-12-31",
           "operatingCashFlowPerShare": 30.8867,
           "capexPerShare": 0.6358,
-          "freeCashFlowPerShare": 30.2509
+          "freeCashFlowPerShare": 30.251
         }
       ],
       "source": {
@@ -942,6 +1101,7 @@
     },
     {
       "symbol": "SHSE:601288",
+      "issuerKey": "XL:ABC",
       "shareCapitalSourceSymbol": "SHSE:601288",
       "shareCapital": 349983000000,
       "shareCapitalReportDate": "2026-09-30",
@@ -956,14 +1116,14 @@
           "reportDate": "2016-12-31",
           "operatingCashFlowPerShare": 2.0457,
           "capexPerShare": 0.0647,
-          "freeCashFlowPerShare": 1.981
+          "freeCashFlowPerShare": 1.9811
         },
         {
           "date": "2017-12",
           "reportDate": "2017-12-31",
           "operatingCashFlowPerShare": 1.8099,
           "capexPerShare": 0.0457,
-          "freeCashFlowPerShare": 1.7642
+          "freeCashFlowPerShare": 1.7641
         },
         {
           "date": "2018-12",
@@ -991,7 +1151,7 @@
           "reportDate": "2021-12-31",
           "operatingCashFlowPerShare": 0.6846,
           "capexPerShare": 0.0744,
-          "freeCashFlowPerShare": 0.6102
+          "freeCashFlowPerShare": 0.6103
         },
         {
           "date": "2022-12",
@@ -1005,7 +1165,7 @@
           "reportDate": "2023-12-31",
           "operatingCashFlowPerShare": 5.2153,
           "capexPerShare": 0.0824,
-          "freeCashFlowPerShare": 5.1329
+          "freeCashFlowPerShare": 5.133
         },
         {
           "date": "2024-12",
@@ -1019,7 +1179,7 @@
           "reportDate": "2025-12-31",
           "operatingCashFlowPerShare": 6.0372,
           "capexPerShare": 0.0781,
-          "freeCashFlowPerShare": 5.9591
+          "freeCashFlowPerShare": 5.959
         }
       ],
       "source": {
@@ -1029,6 +1189,7 @@
     },
     {
       "symbol": "SHSE:601318",
+      "issuerKey": "XL:PING_AN",
       "shareCapitalSourceSymbol": "SHSE:601318",
       "shareCapital": 18108000000,
       "shareCapitalReportDate": "2026-09-30",
@@ -1057,7 +1218,7 @@
           "reportDate": "2018-12-31",
           "operatingCashFlowPerShare": 11.3905,
           "capexPerShare": 0.5889,
-          "freeCashFlowPerShare": 10.8016
+          "freeCashFlowPerShare": 10.8017
         },
         {
           "date": "2019-12",
@@ -1116,6 +1277,7 @@
     },
     {
       "symbol": "SHSE:601328",
+      "issuerKey": "XL:BOCOM",
       "shareCapitalSourceSymbol": "SHSE:601328",
       "shareCapital": 88364000000,
       "shareCapitalReportDate": "2026-09-30",
@@ -1193,7 +1355,7 @@
           "reportDate": "2025-12-31",
           "operatingCashFlowPerShare": 1.4988,
           "capexPerShare": 0.4889,
-          "freeCashFlowPerShare": 1.0099
+          "freeCashFlowPerShare": 1.01
         }
       ],
       "source": {
@@ -1203,6 +1365,7 @@
     },
     {
       "symbol": "SHSE:601398",
+      "issuerKey": "XL:ICBC",
       "shareCapitalSourceSymbol": "SHSE:601398",
       "shareCapital": 356407000000,
       "shareCapitalReportDate": "2026-09-30",
@@ -1245,14 +1408,14 @@
           "reportDate": "2020-12-31",
           "operatingCashFlowPerShare": 4.3703,
           "capexPerShare": 0.087,
-          "freeCashFlowPerShare": 4.2833
+          "freeCashFlowPerShare": 4.2834
         },
         {
           "date": "2021-12",
           "reportDate": "2021-12-31",
           "operatingCashFlowPerShare": 1.0126,
           "capexPerShare": 0.0613,
-          "freeCashFlowPerShare": 0.9513
+          "freeCashFlowPerShare": 0.9512
         },
         {
           "date": "2022-12",
@@ -1273,7 +1436,7 @@
           "reportDate": "2024-12-31",
           "operatingCashFlowPerShare": 1.6251,
           "capexPerShare": 0.0998,
-          "freeCashFlowPerShare": 1.5253
+          "freeCashFlowPerShare": 1.5252
         },
         {
           "date": "2025-12",
@@ -1290,6 +1453,7 @@
     },
     {
       "symbol": "SHSE:601601",
+      "issuerKey": "XL:CPIC",
       "shareCapitalSourceSymbol": "SHSE:601601",
       "shareCapital": 9620000000,
       "shareCapitalReportDate": "2026-09-30",
@@ -1332,14 +1496,14 @@
           "reportDate": "2020-12-31",
           "operatingCashFlowPerShare": 11.2332,
           "capexPerShare": 0.3771,
-          "freeCashFlowPerShare": 10.8561
+          "freeCashFlowPerShare": 10.856
         },
         {
           "date": "2021-12",
           "reportDate": "2021-12-31",
           "operatingCashFlowPerShare": 11.2689,
           "capexPerShare": 0.3834,
-          "freeCashFlowPerShare": 10.8855
+          "freeCashFlowPerShare": 10.8856
         },
         {
           "date": "2022-12",
@@ -1377,6 +1541,7 @@
     },
     {
       "symbol": "SHSE:601628",
+      "issuerKey": "XL:CHINA_LIFE",
       "shareCapitalSourceSymbol": "SHSE:601628",
       "shareCapital": 28265000000,
       "shareCapitalReportDate": "2026-09-30",
@@ -1391,7 +1556,7 @@
           "reportDate": "2016-12-31",
           "operatingCashFlowPerShare": 3.1522,
           "capexPerShare": 0.1879,
-          "freeCashFlowPerShare": 2.9643
+          "freeCashFlowPerShare": 2.9644
         },
         {
           "date": "2017-12",
@@ -1433,7 +1598,7 @@
           "reportDate": "2022-12-31",
           "operatingCashFlowPerShare": 12.216,
           "capexPerShare": 0.1088,
-          "freeCashFlowPerShare": 12.1072
+          "freeCashFlowPerShare": 12.1071
         },
         {
           "date": "2023-12",
@@ -1464,6 +1629,7 @@
     },
     {
       "symbol": "SHSE:601939",
+      "issuerKey": "XL:CCB",
       "shareCapitalSourceSymbol": "SHSE:601939",
       "shareCapital": 261600000000,
       "shareCapitalReportDate": "2026-09-30",
@@ -1478,7 +1644,7 @@
           "reportDate": "2016-12-31",
           "operatingCashFlowPerShare": 3.3736,
           "capexPerShare": 0.106,
-          "freeCashFlowPerShare": 3.2676
+          "freeCashFlowPerShare": 3.2675
         },
         {
           "date": "2017-12",
@@ -1492,7 +1658,7 @@
           "reportDate": "2018-12-31",
           "operatingCashFlowPerShare": 1.6964,
           "capexPerShare": 0.0794,
-          "freeCashFlowPerShare": 1.617
+          "freeCashFlowPerShare": 1.6169
         },
         {
           "date": "2019-12",
@@ -1551,6 +1717,7 @@
     },
     {
       "symbol": "SHSE:601988",
+      "issuerKey": "XL:BOC",
       "shareCapitalSourceSymbol": "SHSE:601988",
       "shareCapital": 322212000000,
       "shareCapitalReportDate": "2026-09-30",
@@ -1579,7 +1746,7 @@
           "reportDate": "2018-12-31",
           "operatingCashFlowPerShare": 2.0557,
           "capexPerShare": 0.1308,
-          "freeCashFlowPerShare": 1.9249
+          "freeCashFlowPerShare": 1.9248
         },
         {
           "date": "2019-12",
@@ -1593,14 +1760,14 @@
           "reportDate": "2020-12-31",
           "operatingCashFlowPerShare": 0.2266,
           "capexPerShare": 0.123,
-          "freeCashFlowPerShare": 0.1036
+          "freeCashFlowPerShare": 0.1037
         },
         {
           "date": "2021-12",
           "reportDate": "2021-12-31",
           "operatingCashFlowPerShare": 2.6171,
           "capexPerShare": 0.0936,
-          "freeCashFlowPerShare": 2.5235
+          "freeCashFlowPerShare": 2.5234
         },
         {
           "date": "2022-12",
@@ -1628,7 +1795,7 @@
           "reportDate": "2025-12-31",
           "operatingCashFlowPerShare": 2.5202,
           "capexPerShare": 0.1591,
-          "freeCashFlowPerShare": 2.3611
+          "freeCashFlowPerShare": 2.361
         }
       ],
       "source": {
@@ -1638,6 +1805,7 @@
     },
     {
       "symbol": "SZSE:000001",
+      "issuerKey": "SZSE:000001",
       "shareCapitalSourceSymbol": "SZSE:000001",
       "shareCapital": 19406000000,
       "shareCapitalReportDate": "2026-09-30",
@@ -1652,14 +1820,14 @@
           "reportDate": "2016-12-31",
           "operatingCashFlowPerShare": 0.5663,
           "capexPerShare": 0.1428,
-          "freeCashFlowPerShare": 0.4235
+          "freeCashFlowPerShare": 0.4234
         },
         {
           "date": "2017-12",
           "reportDate": "2017-12-31",
           "operatingCashFlowPerShare": -6.1208,
           "capexPerShare": 0.1452,
-          "freeCashFlowPerShare": -6.266
+          "freeCashFlowPerShare": -6.2659
         },
         {
           "date": "2018-12",
@@ -1701,14 +1869,14 @@
           "reportDate": "2023-12-31",
           "operatingCashFlowPerShare": 4.7646,
           "capexPerShare": 0.1595,
-          "freeCashFlowPerShare": 4.6051
+          "freeCashFlowPerShare": 4.605
         },
         {
           "date": "2024-12",
           "reportDate": "2024-12-31",
           "operatingCashFlowPerShare": 3.2637,
           "capexPerShare": 0.1231,
-          "freeCashFlowPerShare": 3.1406
+          "freeCashFlowPerShare": 3.1407
         },
         {
           "date": "2025-12",
