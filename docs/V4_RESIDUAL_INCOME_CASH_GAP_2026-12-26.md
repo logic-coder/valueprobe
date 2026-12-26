@@ -62,6 +62,13 @@ WAL 进一步推导（**provisional，不计入21**）：`docs/evidence/v4-resid
 
 **为什么不计入21→22**：SEC 描述该 tag 为 “net cash outflow or inflow from purchases, sales and disposals of property, plant and equipment and other productive assets, including intangibles”，可能已扣除处置收入，是**净**口径，不等同 A/H 的 gross `CONSTRUCT_LONG_ASSET` / `购建固定资产`。已查 FY2025 10-K 原文（accession 0001628280-26-010336，p84）投资活动表：**“Purchase of premises, equipment, and other assets, net (114.3) (83.8) (114.3)”**，确认 line item 明确为 net；全文搜索未见可还原 gross 的出售对价。故仍为 provisional 额外第22个，不改 `21/30` 的 counted 派生计数（即使算上也只到22，离23仍差1）。
 
+
+### 其余美国候选的替代源再查（round20）
+
+- `yfinance 1.2.0`：对 AGNC、ALLY、SYF 抽查 `Ticker.cashflow` 均返回空表（0×0），环境内不能作为 capex 来源；未据此推断其余公司的可用性。
+- akshare `stock_financial_us_report_em(stock, symbol='现金流量表', indicator='年报')` 对全部9个美国候选返回年度表，但 capex-like `购建无形资产及其他资产`（部分还有 `购买固定资产`）的值只到 **2019**，2020–2025没有这些行的值；没有一家能补出完整2016–2025。除 WAL 已有 SEC `PaymentsForProceedsFromProductiveAssets`（net口径、未计入）外，没有新增可用美国序列。
+- 结论不变：当前可得来源不能补齐最后2个；counted派生覆盖仍21/30。
+
 ## 文件
 
 - 生成器：`scripts/research/v4-residual-income-cash-gap.mjs`
