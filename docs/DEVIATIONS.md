@@ -940,3 +940,7 @@ CASH_UNAVAILABLE 24条为三年FCF中位≤0（并非要求三年全正；`norma
 ### D115 · 2026-12-26 取到13家 A/H 候选发行人的最新股本，per-share 尚未做
 
 用 akshare `stock_balance_sheet_by_report_em` 对13个 A 股候选拉取最新公告（NOTICE_DATE<=2026-12-25）的 balance-sheet 股本：13/13为 REPORT_DATE 2026-09-30、股本正、0 missing。用 ledger issuerKey 将8个 HK 候选与其 A 股同一发行人配对；覆盖21/21非US候选信号（13 direct +8 HK peer）。股本证据 SHA-256 f5f162c3…。6家有独立 PREFERRED_SHARES 未加入；TREASURY_SHARES null/absent 无扣减；HK H-share filing 的股本口径仍待交叉核验。未做 OCF/capex / shares、币种、snapshot 写入。新增 fetch .py、coverage .mjs与summary JSON、2 tests。
+
+### D116 · 2026-12-26 per-share derived candidate：19/30信号有十年OCF/capex/FCF，未写snapshot
+
+用冻结 latest-pit 股本和 `unitBasis.perShareToQuoteFx` 将 akshare 的年度总额转成报价币每股：`ocf/share = OCF/shareCapital×fx`, `capex/share=abs(capex)/shareCapital×fx`, `FCF/share=差`。19/30候选（13A+6HK）得190个2016–2025年度行，全部finite；6 HK fx=1.1688。例 600036 FY25 OCF17.9008/capex1.1158/FCF16.785 CNY，00939 OCF9.3881/capex0.1053/FCF9.2828 HKD，601939 CNY对应值一致（×1.1688）。仍11/30无derived cash series（2HK+9US），离23 resolved最低还差4。新增 script、evidence JSON（SHA191ad721…）、2 tests。状态derived-candidate-not-written-to-snapshot：未改ledger/protocol/snapshot/门禁，未做as-filed原表复核、公司行动、HK股本交叉核验或库存股扣减，未读outcome。

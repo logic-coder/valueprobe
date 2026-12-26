@@ -45,6 +45,15 @@
 - 6家另有独立的 `PREFERRED_SHARES`，未把它们加入普通股；`TREASURY_SHARES` 全为 null/absent，没有扣减库存股——这是仍待确认的 caveat。
 - 还**没有**做 shareCapital 的 source-to-filing 交叉校验（尤其 HK 的 H-share filing 股本是否与 A 股同口径），没有做 OCF/capex ÷ shares、币种转换或写入 snapshot。故这只是 per-share 的前提进度，不是 outcome 数据。
 
+## Per-share derived candidate（还未写入 snapshot）
+
+`scripts/research/v4-residual-income-cash-per-share.mjs` 将现金流和冻结股本合成 `docs/evidence/v4-residual-income-cash-per-share-2026-12-26.json`（SHA-256 `191ad721…`，status `derived-candidate-not-written-to-snapshot`）：
+
+- `operatingCashFlowPerShare = OCF / latest-pit shareCapital × perShareToQuoteFx`；`capexPerShare = abs(capex) / shareCapital × perShareToQuoteFx`；`FCF/share = OCF/share − capex/share`。用 `unitBasis.perShareToQuoteFx`：A股为1，6家HK完整候选为1.1688（例如00939的 CNY 数值转 HKD）。
+- 对19/30个已有完整2016–2025现金流+股本的候选信号，得到10年×19 = **190个年度行**，全部 finite。例：SHSE:600036 FY2025 OCF/share 17.9008 CNY、capex/share 1.1158、FCF/share 16.785；HKSE:00939 FY2025 OCF/share 9.3881 HKD、capex/share 0.1053、FCF/share 9.2828；同一发行人的 SHSE:601939 为 8.0323 /0.0901 /7.9422 CNY（乘1.1688后与00939一致到4位）。
+- 仍有 **11/30** 候选信号没有 derived cash series（2家HK +9家US），因此至少还要 **4** 个才能达到30信号需要23个 resolved 的门槛。
+- **未写入 snapshot**，未改 ledger/protocol/门禁；未做 original filing 逐期复核、as-filed 修订/公司行动 lineage、HK 股本 filing 交叉核验、库存股扣减；未读 outcome。它不是 outcome、也不是 validated evidence。
+
 ## 文件
 
 - 生成器：`scripts/research/v4-residual-income-cash-gap.mjs`
@@ -53,5 +62,6 @@
 - 相关协议：`scripts/research/v4-residual-income-global-prospective-protocol-2026-12-26.json`
 - 获取/覆盖审计：`scripts/research/v4-residual-income-cash-source-fetch.py`、`scripts/research/v4-residual-income-cash-source-coverage.mjs`、`docs/evidence/v4-residual-income-cash-source-coverage-2026-12-26.json`
 - 股数证据：`scripts/research/v4-residual-income-akshare-share-capital-fetch.py`、`scripts/research/v4-residual-income-share-capital-coverage.mjs`、`docs/evidence/v4-residual-income-share-capital-coverage-2026-12-26.json`
+- per-share 派生候选：`scripts/research/v4-residual-income-cash-per-share.mjs`、`docs/evidence/v4-residual-income-cash-per-share-2026-12-26.json`
 
 复跑：`npm run research:v4:residual-income-cash-gap:check`；`npm run research:v4:residual-income-cash-source-coverage:check`；对应 unit tests。

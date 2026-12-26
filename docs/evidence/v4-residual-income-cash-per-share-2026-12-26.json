@@ -1,0 +1,1727 @@
+{
+  "schemaVersion": 1,
+  "role": "v4-residual-income-cash-per-share-derived-candidate",
+  "generatedAt": "2026-12-26",
+  "status": "derived-candidate-not-written-to-snapshot",
+  "windows": {
+    "sourceDepthAudit": "2016-2025",
+    "outcomeWindow": "not-an-outcome-window"
+  },
+  "source": {
+    "cashSourceCoverage": "docs/evidence/v4-residual-income-cash-source-coverage-2026-12-26.json",
+    "cashSourceCoverageSha256": "4057f29362a44ee0fabf75193f65700902ed0307033c3ac191a6b7f21c936966",
+    "shareCapitalCoverage": "docs/evidence/v4-residual-income-share-capital-coverage-2026-12-26.json",
+    "shareCapitalCoverageSha256": "766303ec5ae95a9759d58d2843a5fc7a3299bd80985f3e5b1e89edc4a377b124",
+    "v4": "public/data/intrinsic/v4.json",
+    "v4Sha256": "c41e9c7262e338cf7a69f5ceda9ae317dcde2ff8e22c345d934cf952ec58f967"
+  },
+  "formula": "operatingCashFlowPerShare = NETCASH_OPERATE / shareCapital * perShareToQuoteFx; capexPerShare = abs(CONSTRUCT_LONG_ASSET or 购建固定资产) / shareCapital * perShareToQuoteFx; freeCashFlowPerShare = operatingCashFlowPerShare - capexPerShare. Share capital is fixed at latest-pit decision-date A-share balance-sheet SHARE_CAPITAL; for HK same-issuer mapping via ledger issuerKey.",
+  "caveats": [
+    "Raw provider-normalized statements, not yet verified against the original as-filed annual reports, restatements or corporate-action share lineage.",
+    "Per-share values use current fixed entry share count, not historical weighted shares; that matches the pre-registered annualCash definition, not a claim of historical per-share restatement.",
+    "Treasury shares are null/absent and were not deducted; preferred shares are excluded from SHARE_CAPITAL.",
+    "HK issuer share counts are mapped from the dual-listed A-share peer and need filing-level cross-check.",
+    "This file is not yet installed into public/data snapshot and no outcome has been read or scored."
+  ],
+  "summary": {
+    "candidateSignalsWithComplete2016to2025Cash": 19,
+    "symbolRows": 19,
+    "fiscalYearRows": 190,
+    "symbolsWithPerShareToQuoteFxNotOne": 6,
+    "excludedCandidateSignals": [
+      "HKSE:02318",
+      "HKSE:02628",
+      "NASDAQ:AGNC",
+      "NASDAQ:ARCC",
+      "NYSE:ALLY",
+      "NYSE:JXN",
+      "NYSE:LNC",
+      "NYSE:NLY",
+      "NYSE:RNR",
+      "NYSE:SYF",
+      "NYSE:WAL"
+    ],
+    "minimumResolvedSignalsGate": 7,
+    "maximumUnresolvedShareGate": 0.25,
+    "candidateSignals": 30,
+    "requiredResolvedFor30SignalCohort": 23,
+    "candidateSignalsWithoutDerivedCashSeries": 11,
+    "minimumMoreResolvedNeeded": 4
+  },
+  "symbols": [
+    "HKSE:00939",
+    "HKSE:01288",
+    "HKSE:01398",
+    "HKSE:02601",
+    "HKSE:03328",
+    "HKSE:03988",
+    "SHSE:600000",
+    "SHSE:600016",
+    "SHSE:600036",
+    "SHSE:601166",
+    "SHSE:601288",
+    "SHSE:601318",
+    "SHSE:601328",
+    "SHSE:601398",
+    "SHSE:601601",
+    "SHSE:601628",
+    "SHSE:601939",
+    "SHSE:601988",
+    "SZSE:000001"
+  ],
+  "records": [
+    {
+      "symbol": "HKSE:00939",
+      "shareCapitalSourceSymbol": "SHSE:601939",
+      "shareCapital": 261600000000,
+      "shareCapitalReportDate": "2026-09-30",
+      "shareCapitalNoticeDate": "2026-10-31",
+      "reportingCurrency": "CNY",
+      "perShareCurrency": "HKD",
+      "perShareToQuoteFx": 1.1688,
+      "candidateSignal": true,
+      "rows": [
+        {
+          "date": "2016-12",
+          "reportDate": "2016-12-31",
+          "operatingCashFlowPerShare": 3.9431,
+          "capexPerShare": 0.1239,
+          "freeCashFlowPerShare": 3.8192
+        },
+        {
+          "date": "2017-12",
+          "reportDate": "2017-12-31",
+          "operatingCashFlowPerShare": 0.3534,
+          "capexPerShare": 0.0995,
+          "freeCashFlowPerShare": 0.2539
+        },
+        {
+          "date": "2018-12",
+          "reportDate": "2018-12-31",
+          "operatingCashFlowPerShare": 1.9827,
+          "capexPerShare": 0.0929,
+          "freeCashFlowPerShare": 1.8898
+        },
+        {
+          "date": "2019-12",
+          "reportDate": "2019-12-31",
+          "operatingCashFlowPerShare": 2.5971,
+          "capexPerShare": 0.1038,
+          "freeCashFlowPerShare": 2.4933
+        },
+        {
+          "date": "2020-12",
+          "reportDate": "2020-12-31",
+          "operatingCashFlowPerShare": 2.5944,
+          "capexPerShare": 0.115,
+          "freeCashFlowPerShare": 2.4794
+        },
+        {
+          "date": "2021-12",
+          "reportDate": "2021-12-31",
+          "operatingCashFlowPerShare": 1.9512,
+          "capexPerShare": 0.0949,
+          "freeCashFlowPerShare": 1.8563
+        },
+        {
+          "date": "2022-12",
+          "reportDate": "2022-12-31",
+          "operatingCashFlowPerShare": 4.3715,
+          "capexPerShare": 0.1061,
+          "freeCashFlowPerShare": 4.2654
+        },
+        {
+          "date": "2023-12",
+          "reportDate": "2023-12-31",
+          "operatingCashFlowPerShare": 2.8722,
+          "capexPerShare": 0.1121,
+          "freeCashFlowPerShare": 2.7601
+        },
+        {
+          "date": "2024-12",
+          "reportDate": "2024-12-31",
+          "operatingCashFlowPerShare": 1.5102,
+          "capexPerShare": 0.1303,
+          "freeCashFlowPerShare": 1.3799
+        },
+        {
+          "date": "2025-12",
+          "reportDate": "2025-12-31",
+          "operatingCashFlowPerShare": 9.3881,
+          "capexPerShare": 0.1053,
+          "freeCashFlowPerShare": 9.2828
+        }
+      ],
+      "source": {
+        "cashEvidence": "scripts/research/v4-evidence/v4-residual-income-akshare-cashflows-2026-12-26.json",
+        "researchPaper": "cashPerShare = raw annual statement amount / latest-pit entry share capital * frozen perShareToQuoteFx; both arms/common outcome uses fixed entry shares (not historical weighted shares)"
+      }
+    },
+    {
+      "symbol": "HKSE:01288",
+      "shareCapitalSourceSymbol": "SHSE:601288",
+      "shareCapital": 349983000000,
+      "shareCapitalReportDate": "2026-09-30",
+      "shareCapitalNoticeDate": "2026-10-31",
+      "reportingCurrency": "CNY",
+      "perShareCurrency": "HKD",
+      "perShareToQuoteFx": 1.1688,
+      "candidateSignal": true,
+      "rows": [
+        {
+          "date": "2016-12",
+          "reportDate": "2016-12-31",
+          "operatingCashFlowPerShare": 2.3911,
+          "capexPerShare": 0.0756,
+          "freeCashFlowPerShare": 2.3155
+        },
+        {
+          "date": "2017-12",
+          "reportDate": "2017-12-31",
+          "operatingCashFlowPerShare": 2.1154,
+          "capexPerShare": 0.0535,
+          "freeCashFlowPerShare": 2.0619
+        },
+        {
+          "date": "2018-12",
+          "reportDate": "2018-12-31",
+          "operatingCashFlowPerShare": 0.3538,
+          "capexPerShare": 0.0569,
+          "freeCashFlowPerShare": 0.2969
+        },
+        {
+          "date": "2019-12",
+          "reportDate": "2019-12-31",
+          "operatingCashFlowPerShare": 1.1969,
+          "capexPerShare": 0.0471,
+          "freeCashFlowPerShare": 1.1498
+        },
+        {
+          "date": "2020-12",
+          "reportDate": "2020-12-31",
+          "operatingCashFlowPerShare": -0.2035,
+          "capexPerShare": 0.0763,
+          "freeCashFlowPerShare": -0.2798
+        },
+        {
+          "date": "2021-12",
+          "reportDate": "2021-12-31",
+          "operatingCashFlowPerShare": 0.8002,
+          "capexPerShare": 0.0869,
+          "freeCashFlowPerShare": 0.7133
+        },
+        {
+          "date": "2022-12",
+          "reportDate": "2022-12-31",
+          "operatingCashFlowPerShare": 4.4149,
+          "capexPerShare": 0.0738,
+          "freeCashFlowPerShare": 4.3411
+        },
+        {
+          "date": "2023-12",
+          "reportDate": "2023-12-31",
+          "operatingCashFlowPerShare": 6.0957,
+          "capexPerShare": 0.0963,
+          "freeCashFlowPerShare": 5.9994
+        },
+        {
+          "date": "2024-12",
+          "reportDate": "2024-12-31",
+          "operatingCashFlowPerShare": 4.5186,
+          "capexPerShare": 0.0809,
+          "freeCashFlowPerShare": 4.4377
+        },
+        {
+          "date": "2025-12",
+          "reportDate": "2025-12-31",
+          "operatingCashFlowPerShare": 7.0562,
+          "capexPerShare": 0.0913,
+          "freeCashFlowPerShare": 6.9649
+        }
+      ],
+      "source": {
+        "cashEvidence": "scripts/research/v4-evidence/v4-residual-income-akshare-cashflows-2026-12-26.json",
+        "researchPaper": "cashPerShare = raw annual statement amount / latest-pit entry share capital * frozen perShareToQuoteFx; both arms/common outcome uses fixed entry shares (not historical weighted shares)"
+      }
+    },
+    {
+      "symbol": "HKSE:01398",
+      "shareCapitalSourceSymbol": "SHSE:601398",
+      "shareCapital": 356407000000,
+      "shareCapitalReportDate": "2026-09-30",
+      "shareCapitalNoticeDate": "2026-10-31",
+      "reportingCurrency": "CNY",
+      "perShareCurrency": "HKD",
+      "perShareToQuoteFx": 1.1688,
+      "candidateSignal": true,
+      "rows": [
+        {
+          "date": "2016-12",
+          "reportDate": "2016-12-31",
+          "operatingCashFlowPerShare": 0.7845,
+          "capexPerShare": 0.1288,
+          "freeCashFlowPerShare": 0.6557
+        },
+        {
+          "date": "2017-12",
+          "reportDate": "2017-12-31",
+          "operatingCashFlowPerShare": 2.528,
+          "capexPerShare": 0.0429,
+          "freeCashFlowPerShare": 2.4851
+        },
+        {
+          "date": "2018-12",
+          "reportDate": "2018-12-31",
+          "operatingCashFlowPerShare": 2.3747,
+          "capexPerShare": 0.1984,
+          "freeCashFlowPerShare": 2.1763
+        },
+        {
+          "date": "2019-12",
+          "reportDate": "2019-12-31",
+          "operatingCashFlowPerShare": 1.5782,
+          "capexPerShare": 0.112,
+          "freeCashFlowPerShare": 1.4662
+        },
+        {
+          "date": "2020-12",
+          "reportDate": "2020-12-31",
+          "operatingCashFlowPerShare": 5.108,
+          "capexPerShare": 0.1246,
+          "freeCashFlowPerShare": 4.9834
+        },
+        {
+          "date": "2021-12",
+          "reportDate": "2021-12-31",
+          "operatingCashFlowPerShare": 1.1835,
+          "capexPerShare": 0.0905,
+          "freeCashFlowPerShare": 1.093
+        },
+        {
+          "date": "2022-12",
+          "reportDate": "2022-12-31",
+          "operatingCashFlowPerShare": 4.6064,
+          "capexPerShare": 0.0758,
+          "freeCashFlowPerShare": 4.5306
+        },
+        {
+          "date": "2023-12",
+          "reportDate": "2023-12-31",
+          "operatingCashFlowPerShare": 4.6469,
+          "capexPerShare": 0.1023,
+          "freeCashFlowPerShare": 4.5446
+        },
+        {
+          "date": "2024-12",
+          "reportDate": "2024-12-31",
+          "operatingCashFlowPerShare": 1.8994,
+          "capexPerShare": 0.142,
+          "freeCashFlowPerShare": 1.7574
+        },
+        {
+          "date": "2025-12",
+          "reportDate": "2025-12-31",
+          "operatingCashFlowPerShare": 6.1998,
+          "capexPerShare": 0.1606,
+          "freeCashFlowPerShare": 6.0392
+        }
+      ],
+      "source": {
+        "cashEvidence": "scripts/research/v4-evidence/v4-residual-income-akshare-cashflows-2026-12-26.json",
+        "researchPaper": "cashPerShare = raw annual statement amount / latest-pit entry share capital * frozen perShareToQuoteFx; both arms/common outcome uses fixed entry shares (not historical weighted shares)"
+      }
+    },
+    {
+      "symbol": "HKSE:02601",
+      "shareCapitalSourceSymbol": "SHSE:601601",
+      "shareCapital": 9620000000,
+      "shareCapitalReportDate": "2026-09-30",
+      "shareCapitalNoticeDate": "2026-10-29",
+      "reportingCurrency": "CNY",
+      "perShareCurrency": "HKD",
+      "perShareToQuoteFx": 1.1688,
+      "candidateSignal": true,
+      "rows": [
+        {
+          "date": "2016-12",
+          "reportDate": "2016-12-31",
+          "operatingCashFlowPerShare": 7.6711,
+          "capexPerShare": 0.7386,
+          "freeCashFlowPerShare": 6.9325
+        },
+        {
+          "date": "2017-12",
+          "reportDate": "2017-12-31",
+          "operatingCashFlowPerShare": 10.4547,
+          "capexPerShare": 0.5125,
+          "freeCashFlowPerShare": 9.9422
+        },
+        {
+          "date": "2018-12",
+          "reportDate": "2018-12-31",
+          "operatingCashFlowPerShare": 10.8678,
+          "capexPerShare": 0.5075,
+          "freeCashFlowPerShare": 10.3603
+        },
+        {
+          "date": "2019-12",
+          "reportDate": "2019-12-31",
+          "operatingCashFlowPerShare": 13.5827,
+          "capexPerShare": 0.4222,
+          "freeCashFlowPerShare": 13.1605
+        },
+        {
+          "date": "2020-12",
+          "reportDate": "2020-12-31",
+          "operatingCashFlowPerShare": 13.1293,
+          "capexPerShare": 0.4408,
+          "freeCashFlowPerShare": 12.6885
+        },
+        {
+          "date": "2021-12",
+          "reportDate": "2021-12-31",
+          "operatingCashFlowPerShare": 13.1711,
+          "capexPerShare": 0.4481,
+          "freeCashFlowPerShare": 12.723
+        },
+        {
+          "date": "2022-12",
+          "reportDate": "2022-12-31",
+          "operatingCashFlowPerShare": 18.0622,
+          "capexPerShare": 1.1053,
+          "freeCashFlowPerShare": 16.9569
+        },
+        {
+          "date": "2023-12",
+          "reportDate": "2023-12-31",
+          "operatingCashFlowPerShare": 16.7499,
+          "capexPerShare": 0.4845,
+          "freeCashFlowPerShare": 16.2654
+        },
+        {
+          "date": "2024-12",
+          "reportDate": "2024-12-31",
+          "operatingCashFlowPerShare": 18.7596,
+          "capexPerShare": 0.4712,
+          "freeCashFlowPerShare": 18.2884
+        },
+        {
+          "date": "2025-12",
+          "reportDate": "2025-12-31",
+          "operatingCashFlowPerShare": 23.7554,
+          "capexPerShare": 0.5205,
+          "freeCashFlowPerShare": 23.2349
+        }
+      ],
+      "source": {
+        "cashEvidence": "scripts/research/v4-evidence/v4-residual-income-akshare-cashflows-2026-12-26.json",
+        "researchPaper": "cashPerShare = raw annual statement amount / latest-pit entry share capital * frozen perShareToQuoteFx; both arms/common outcome uses fixed entry shares (not historical weighted shares)"
+      }
+    },
+    {
+      "symbol": "HKSE:03328",
+      "shareCapitalSourceSymbol": "SHSE:601328",
+      "shareCapital": 88364000000,
+      "shareCapitalReportDate": "2026-09-30",
+      "shareCapitalNoticeDate": "2026-10-31",
+      "reportingCurrency": "CNY",
+      "perShareCurrency": "HKD",
+      "perShareToQuoteFx": 1.1688,
+      "candidateSignal": true,
+      "rows": [
+        {
+          "date": "2016-12",
+          "reportDate": "2016-12-31",
+          "operatingCashFlowPerShare": 6.416,
+          "capexPerShare": 0.4605,
+          "freeCashFlowPerShare": 5.9555
+        },
+        {
+          "date": "2017-12",
+          "reportDate": "2017-12-31",
+          "operatingCashFlowPerShare": 0.1419,
+          "capexPerShare": 0.3669,
+          "freeCashFlowPerShare": -0.225
+        },
+        {
+          "date": "2018-12",
+          "reportDate": "2018-12-31",
+          "operatingCashFlowPerShare": 1.6387,
+          "capexPerShare": 0.4054,
+          "freeCashFlowPerShare": 1.2333
+        },
+        {
+          "date": "2019-12",
+          "reportDate": "2019-12-31",
+          "operatingCashFlowPerShare": -1.0918,
+          "capexPerShare": 0.4041,
+          "freeCashFlowPerShare": -1.4959
+        },
+        {
+          "date": "2020-12",
+          "reportDate": "2020-12-31",
+          "operatingCashFlowPerShare": 1.9761,
+          "capexPerShare": 0.2832,
+          "freeCashFlowPerShare": 1.6929
+        },
+        {
+          "date": "2021-12",
+          "reportDate": "2021-12-31",
+          "operatingCashFlowPerShare": -0.46,
+          "capexPerShare": 0.2709,
+          "freeCashFlowPerShare": -0.7309
+        },
+        {
+          "date": "2022-12",
+          "reportDate": "2022-12-31",
+          "operatingCashFlowPerShare": 4.8705,
+          "capexPerShare": 0.391,
+          "freeCashFlowPerShare": 4.4795
+        },
+        {
+          "date": "2023-12",
+          "reportDate": "2023-12-31",
+          "operatingCashFlowPerShare": 1.8164,
+          "capexPerShare": 0.5971,
+          "freeCashFlowPerShare": 1.2193
+        },
+        {
+          "date": "2024-12",
+          "reportDate": "2024-12-31",
+          "operatingCashFlowPerShare": -0.7585,
+          "capexPerShare": 0.5372,
+          "freeCashFlowPerShare": -1.2957
+        },
+        {
+          "date": "2025-12",
+          "reportDate": "2025-12-31",
+          "operatingCashFlowPerShare": 1.7518,
+          "capexPerShare": 0.5356,
+          "freeCashFlowPerShare": 1.2162
+        }
+      ],
+      "source": {
+        "cashEvidence": "scripts/research/v4-evidence/v4-residual-income-akshare-cashflows-2026-12-26.json",
+        "researchPaper": "cashPerShare = raw annual statement amount / latest-pit entry share capital * frozen perShareToQuoteFx; both arms/common outcome uses fixed entry shares (not historical weighted shares)"
+      }
+    },
+    {
+      "symbol": "HKSE:03988",
+      "shareCapitalSourceSymbol": "SHSE:601988",
+      "shareCapital": 322212000000,
+      "shareCapitalReportDate": "2026-09-30",
+      "shareCapitalNoticeDate": "2026-10-31",
+      "reportingCurrency": "CNY",
+      "perShareCurrency": "HKD",
+      "perShareToQuoteFx": 1.1688,
+      "candidateSignal": true,
+      "rows": [
+        {
+          "date": "2016-12",
+          "reportDate": "2016-12-31",
+          "operatingCashFlowPerShare": 0.6605,
+          "capexPerShare": 0.1242,
+          "freeCashFlowPerShare": 0.5363
+        },
+        {
+          "date": "2017-12",
+          "reportDate": "2017-12-31",
+          "operatingCashFlowPerShare": 1.4732,
+          "capexPerShare": 0.1669,
+          "freeCashFlowPerShare": 1.3063
+        },
+        {
+          "date": "2018-12",
+          "reportDate": "2018-12-31",
+          "operatingCashFlowPerShare": 2.4027,
+          "capexPerShare": 0.1529,
+          "freeCashFlowPerShare": 2.2498
+        },
+        {
+          "date": "2019-12",
+          "reportDate": "2019-12-31",
+          "operatingCashFlowPerShare": -1.7566,
+          "capexPerShare": 0.1415,
+          "freeCashFlowPerShare": -1.8981
+        },
+        {
+          "date": "2020-12",
+          "reportDate": "2020-12-31",
+          "operatingCashFlowPerShare": 0.2649,
+          "capexPerShare": 0.1437,
+          "freeCashFlowPerShare": 0.1212
+        },
+        {
+          "date": "2021-12",
+          "reportDate": "2021-12-31",
+          "operatingCashFlowPerShare": 3.0589,
+          "capexPerShare": 0.1095,
+          "freeCashFlowPerShare": 2.9494
+        },
+        {
+          "date": "2022-12",
+          "reportDate": "2022-12-31",
+          "operatingCashFlowPerShare": -0.0793,
+          "capexPerShare": 0.1006,
+          "freeCashFlowPerShare": -0.1799
+        },
+        {
+          "date": "2023-12",
+          "reportDate": "2023-12-31",
+          "operatingCashFlowPerShare": 2.9616,
+          "capexPerShare": 0.1057,
+          "freeCashFlowPerShare": 2.8559
+        },
+        {
+          "date": "2024-12",
+          "reportDate": "2024-12-31",
+          "operatingCashFlowPerShare": 1.9986,
+          "capexPerShare": 0.0988,
+          "freeCashFlowPerShare": 1.8998
+        },
+        {
+          "date": "2025-12",
+          "reportDate": "2025-12-31",
+          "operatingCashFlowPerShare": 2.9456,
+          "capexPerShare": 0.186,
+          "freeCashFlowPerShare": 2.7596
+        }
+      ],
+      "source": {
+        "cashEvidence": "scripts/research/v4-evidence/v4-residual-income-akshare-cashflows-2026-12-26.json",
+        "researchPaper": "cashPerShare = raw annual statement amount / latest-pit entry share capital * frozen perShareToQuoteFx; both arms/common outcome uses fixed entry shares (not historical weighted shares)"
+      }
+    },
+    {
+      "symbol": "SHSE:600000",
+      "shareCapitalSourceSymbol": "SHSE:600000",
+      "shareCapital": 33306000000,
+      "shareCapitalReportDate": "2026-09-30",
+      "shareCapitalNoticeDate": "2026-10-31",
+      "reportingCurrency": "CNY",
+      "perShareCurrency": "CNY",
+      "perShareToQuoteFx": 1,
+      "candidateSignal": true,
+      "rows": [
+        {
+          "date": "2016-12",
+          "reportDate": "2016-12-31",
+          "operatingCashFlowPerShare": -5.7645,
+          "capexPerShare": 0.143,
+          "freeCashFlowPerShare": -5.9075
+        },
+        {
+          "date": "2017-12",
+          "reportDate": "2017-12-31",
+          "operatingCashFlowPerShare": -4.2237,
+          "capexPerShare": 0.2531,
+          "freeCashFlowPerShare": -4.4768
+        },
+        {
+          "date": "2018-12",
+          "reportDate": "2018-12-31",
+          "operatingCashFlowPerShare": -10.1591,
+          "capexPerShare": 0.1782,
+          "freeCashFlowPerShare": -10.3373
+        },
+        {
+          "date": "2019-12",
+          "reportDate": "2019-12-31",
+          "operatingCashFlowPerShare": -2.0605,
+          "capexPerShare": 0.2651,
+          "freeCashFlowPerShare": -2.3256
+        },
+        {
+          "date": "2020-12",
+          "reportDate": "2020-12-31",
+          "operatingCashFlowPerShare": 3.7947,
+          "capexPerShare": 0.1739,
+          "freeCashFlowPerShare": 3.6208
+        },
+        {
+          "date": "2021-12",
+          "reportDate": "2021-12-31",
+          "operatingCashFlowPerShare": -7.7221,
+          "capexPerShare": 0.3388,
+          "freeCashFlowPerShare": -8.0609
+        },
+        {
+          "date": "2022-12",
+          "reportDate": "2022-12-31",
+          "operatingCashFlowPerShare": 10.962,
+          "capexPerShare": 0.2402,
+          "freeCashFlowPerShare": 10.7218
+        },
+        {
+          "date": "2023-12",
+          "reportDate": "2023-12-31",
+          "operatingCashFlowPerShare": 11.6615,
+          "capexPerShare": 0.3863,
+          "freeCashFlowPerShare": 11.2752
+        },
+        {
+          "date": "2024-12",
+          "reportDate": "2024-12-31",
+          "operatingCashFlowPerShare": -10.0178,
+          "capexPerShare": 0.6043,
+          "freeCashFlowPerShare": -10.6221
+        },
+        {
+          "date": "2025-12",
+          "reportDate": "2025-12-31",
+          "operatingCashFlowPerShare": 11.2843,
+          "capexPerShare": 0.6275,
+          "freeCashFlowPerShare": 10.6568
+        }
+      ],
+      "source": {
+        "cashEvidence": "scripts/research/v4-evidence/v4-residual-income-akshare-cashflows-2026-12-26.json",
+        "researchPaper": "cashPerShare = raw annual statement amount / latest-pit entry share capital * frozen perShareToQuoteFx; both arms/common outcome uses fixed entry shares (not historical weighted shares)"
+      }
+    },
+    {
+      "symbol": "SHSE:600016",
+      "shareCapitalSourceSymbol": "SHSE:600016",
+      "shareCapital": 43782000000,
+      "shareCapitalReportDate": "2026-09-30",
+      "shareCapitalNoticeDate": "2026-10-31",
+      "reportingCurrency": "CNY",
+      "perShareCurrency": "CNY",
+      "perShareToQuoteFx": 1,
+      "candidateSignal": true,
+      "rows": [
+        {
+          "date": "2016-12",
+          "reportDate": "2016-12-31",
+          "operatingCashFlowPerShare": 23.4995,
+          "capexPerShare": 0.244,
+          "freeCashFlowPerShare": 23.2555
+        },
+        {
+          "date": "2017-12",
+          "reportDate": "2017-12-31",
+          "operatingCashFlowPerShare": -5.8713,
+          "capexPerShare": 0.234,
+          "freeCashFlowPerShare": -6.1053
+        },
+        {
+          "date": "2018-12",
+          "reportDate": "2018-12-31",
+          "operatingCashFlowPerShare": -9.0333,
+          "capexPerShare": 0.1325,
+          "freeCashFlowPerShare": -9.1658
+        },
+        {
+          "date": "2019-12",
+          "reportDate": "2019-12-31",
+          "operatingCashFlowPerShare": -1.9398,
+          "capexPerShare": 0.1877,
+          "freeCashFlowPerShare": -2.1275
+        },
+        {
+          "date": "2020-12",
+          "reportDate": "2020-12-31",
+          "operatingCashFlowPerShare": -1.8821,
+          "capexPerShare": 0.1785,
+          "freeCashFlowPerShare": -2.0606
+        },
+        {
+          "date": "2021-12",
+          "reportDate": "2021-12-31",
+          "operatingCashFlowPerShare": 3.5498,
+          "capexPerShare": 0.2162,
+          "freeCashFlowPerShare": 3.3336
+        },
+        {
+          "date": "2022-12",
+          "reportDate": "2022-12-31",
+          "operatingCashFlowPerShare": 3.7977,
+          "capexPerShare": 0.2447,
+          "freeCashFlowPerShare": 3.553
+        },
+        {
+          "date": "2023-12",
+          "reportDate": "2023-12-31",
+          "operatingCashFlowPerShare": 1.6828,
+          "capexPerShare": 0.1982,
+          "freeCashFlowPerShare": 1.4846
+        },
+        {
+          "date": "2024-12",
+          "reportDate": "2024-12-31",
+          "operatingCashFlowPerShare": -5.2907,
+          "capexPerShare": 0.2217,
+          "freeCashFlowPerShare": -5.5124
+        },
+        {
+          "date": "2025-12",
+          "reportDate": "2025-12-31",
+          "operatingCashFlowPerShare": -3.5968,
+          "capexPerShare": 0.2124,
+          "freeCashFlowPerShare": -3.8092
+        }
+      ],
+      "source": {
+        "cashEvidence": "scripts/research/v4-evidence/v4-residual-income-akshare-cashflows-2026-12-26.json",
+        "researchPaper": "cashPerShare = raw annual statement amount / latest-pit entry share capital * frozen perShareToQuoteFx; both arms/common outcome uses fixed entry shares (not historical weighted shares)"
+      }
+    },
+    {
+      "symbol": "SHSE:600036",
+      "shareCapitalSourceSymbol": "SHSE:600036",
+      "shareCapital": 25220000000,
+      "shareCapitalReportDate": "2026-09-30",
+      "shareCapitalNoticeDate": "2026-10-31",
+      "reportingCurrency": "CNY",
+      "perShareCurrency": "CNY",
+      "perShareToQuoteFx": 1,
+      "candidateSignal": true,
+      "rows": [
+        {
+          "date": "2016-12",
+          "reportDate": "2016-12-31",
+          "operatingCashFlowPerShare": -4.7825,
+          "capexPerShare": 0.6941,
+          "freeCashFlowPerShare": -5.4766
+        },
+        {
+          "date": "2017-12",
+          "reportDate": "2017-12-31",
+          "operatingCashFlowPerShare": -0.2244,
+          "capexPerShare": 0.6477,
+          "freeCashFlowPerShare": -0.8721
+        },
+        {
+          "date": "2018-12",
+          "reportDate": "2018-12-31",
+          "operatingCashFlowPerShare": -1.4164,
+          "capexPerShare": 0.6936,
+          "freeCashFlowPerShare": -2.11
+        },
+        {
+          "date": "2019-12",
+          "reportDate": "2019-12-31",
+          "operatingCashFlowPerShare": 0.1757,
+          "capexPerShare": 0.9502,
+          "freeCashFlowPerShare": -0.7745
+        },
+        {
+          "date": "2020-12",
+          "reportDate": "2020-12-31",
+          "operatingCashFlowPerShare": 16.7061,
+          "capexPerShare": 0.7583,
+          "freeCashFlowPerShare": 15.9478
+        },
+        {
+          "date": "2021-12",
+          "reportDate": "2021-12-31",
+          "operatingCashFlowPerShare": 7.2184,
+          "capexPerShare": 0.958,
+          "freeCashFlowPerShare": 6.2604
+        },
+        {
+          "date": "2022-12",
+          "reportDate": "2022-12-31",
+          "operatingCashFlowPerShare": 22.6068,
+          "capexPerShare": 1.3835,
+          "freeCashFlowPerShare": 21.2233
+        },
+        {
+          "date": "2023-12",
+          "reportDate": "2023-12-31",
+          "operatingCashFlowPerShare": 14.1853,
+          "capexPerShare": 1.1959,
+          "freeCashFlowPerShare": 12.9894
+        },
+        {
+          "date": "2024-12",
+          "reportDate": "2024-12-31",
+          "operatingCashFlowPerShare": 17.7249,
+          "capexPerShare": 1.385,
+          "freeCashFlowPerShare": 16.3399
+        },
+        {
+          "date": "2025-12",
+          "reportDate": "2025-12-31",
+          "operatingCashFlowPerShare": 17.9008,
+          "capexPerShare": 1.1158,
+          "freeCashFlowPerShare": 16.785
+        }
+      ],
+      "source": {
+        "cashEvidence": "scripts/research/v4-evidence/v4-residual-income-akshare-cashflows-2026-12-26.json",
+        "researchPaper": "cashPerShare = raw annual statement amount / latest-pit entry share capital * frozen perShareToQuoteFx; both arms/common outcome uses fixed entry shares (not historical weighted shares)"
+      }
+    },
+    {
+      "symbol": "SHSE:601166",
+      "shareCapitalSourceSymbol": "SHSE:601166",
+      "shareCapital": 21163000000,
+      "shareCapitalReportDate": "2026-09-30",
+      "shareCapitalNoticeDate": "2026-10-30",
+      "reportingCurrency": "CNY",
+      "perShareCurrency": "CNY",
+      "perShareToQuoteFx": 1,
+      "candidateSignal": true,
+      "rows": [
+        {
+          "date": "2016-12",
+          "reportDate": "2016-12-31",
+          "operatingCashFlowPerShare": 9.593,
+          "capexPerShare": 0.3193,
+          "freeCashFlowPerShare": 9.2737
+        },
+        {
+          "date": "2017-12",
+          "reportDate": "2017-12-31",
+          "operatingCashFlowPerShare": -7.6852,
+          "capexPerShare": 0.3024,
+          "freeCashFlowPerShare": -7.9876
+        },
+        {
+          "date": "2018-12",
+          "reportDate": "2018-12-31",
+          "operatingCashFlowPerShare": -16.8265,
+          "capexPerShare": 0.3022,
+          "freeCashFlowPerShare": -17.1287
+        },
+        {
+          "date": "2019-12",
+          "reportDate": "2019-12-31",
+          "operatingCashFlowPerShare": -27.7848,
+          "capexPerShare": 0.2607,
+          "freeCashFlowPerShare": -28.0455
+        },
+        {
+          "date": "2020-12",
+          "reportDate": "2020-12-31",
+          "operatingCashFlowPerShare": -1.6174,
+          "capexPerShare": 0.3112,
+          "freeCashFlowPerShare": -1.9286
+        },
+        {
+          "date": "2021-12",
+          "reportDate": "2021-12-31",
+          "operatingCashFlowPerShare": -18.4176,
+          "capexPerShare": 0.2657,
+          "freeCashFlowPerShare": -18.6833
+        },
+        {
+          "date": "2022-12",
+          "reportDate": "2022-12-31",
+          "operatingCashFlowPerShare": -16.2825,
+          "capexPerShare": 0.2795,
+          "freeCashFlowPerShare": -16.562
+        },
+        {
+          "date": "2023-12",
+          "reportDate": "2023-12-31",
+          "operatingCashFlowPerShare": 20.4894,
+          "capexPerShare": 0.2319,
+          "freeCashFlowPerShare": 20.2575
+        },
+        {
+          "date": "2024-12",
+          "reportDate": "2024-12-31",
+          "operatingCashFlowPerShare": -11.211,
+          "capexPerShare": 0.2422,
+          "freeCashFlowPerShare": -11.4532
+        },
+        {
+          "date": "2025-12",
+          "reportDate": "2025-12-31",
+          "operatingCashFlowPerShare": 30.8867,
+          "capexPerShare": 0.6358,
+          "freeCashFlowPerShare": 30.2509
+        }
+      ],
+      "source": {
+        "cashEvidence": "scripts/research/v4-evidence/v4-residual-income-akshare-cashflows-2026-12-26.json",
+        "researchPaper": "cashPerShare = raw annual statement amount / latest-pit entry share capital * frozen perShareToQuoteFx; both arms/common outcome uses fixed entry shares (not historical weighted shares)"
+      }
+    },
+    {
+      "symbol": "SHSE:601288",
+      "shareCapitalSourceSymbol": "SHSE:601288",
+      "shareCapital": 349983000000,
+      "shareCapitalReportDate": "2026-09-30",
+      "shareCapitalNoticeDate": "2026-10-31",
+      "reportingCurrency": "CNY",
+      "perShareCurrency": "CNY",
+      "perShareToQuoteFx": 1,
+      "candidateSignal": true,
+      "rows": [
+        {
+          "date": "2016-12",
+          "reportDate": "2016-12-31",
+          "operatingCashFlowPerShare": 2.0457,
+          "capexPerShare": 0.0647,
+          "freeCashFlowPerShare": 1.981
+        },
+        {
+          "date": "2017-12",
+          "reportDate": "2017-12-31",
+          "operatingCashFlowPerShare": 1.8099,
+          "capexPerShare": 0.0457,
+          "freeCashFlowPerShare": 1.7642
+        },
+        {
+          "date": "2018-12",
+          "reportDate": "2018-12-31",
+          "operatingCashFlowPerShare": 0.3027,
+          "capexPerShare": 0.0487,
+          "freeCashFlowPerShare": 0.254
+        },
+        {
+          "date": "2019-12",
+          "reportDate": "2019-12-31",
+          "operatingCashFlowPerShare": 1.024,
+          "capexPerShare": 0.0403,
+          "freeCashFlowPerShare": 0.9837
+        },
+        {
+          "date": "2020-12",
+          "reportDate": "2020-12-31",
+          "operatingCashFlowPerShare": -0.1741,
+          "capexPerShare": 0.0653,
+          "freeCashFlowPerShare": -0.2394
+        },
+        {
+          "date": "2021-12",
+          "reportDate": "2021-12-31",
+          "operatingCashFlowPerShare": 0.6846,
+          "capexPerShare": 0.0744,
+          "freeCashFlowPerShare": 0.6102
+        },
+        {
+          "date": "2022-12",
+          "reportDate": "2022-12-31",
+          "operatingCashFlowPerShare": 3.7773,
+          "capexPerShare": 0.0631,
+          "freeCashFlowPerShare": 3.7142
+        },
+        {
+          "date": "2023-12",
+          "reportDate": "2023-12-31",
+          "operatingCashFlowPerShare": 5.2153,
+          "capexPerShare": 0.0824,
+          "freeCashFlowPerShare": 5.1329
+        },
+        {
+          "date": "2024-12",
+          "reportDate": "2024-12-31",
+          "operatingCashFlowPerShare": 3.866,
+          "capexPerShare": 0.0692,
+          "freeCashFlowPerShare": 3.7968
+        },
+        {
+          "date": "2025-12",
+          "reportDate": "2025-12-31",
+          "operatingCashFlowPerShare": 6.0372,
+          "capexPerShare": 0.0781,
+          "freeCashFlowPerShare": 5.9591
+        }
+      ],
+      "source": {
+        "cashEvidence": "scripts/research/v4-evidence/v4-residual-income-akshare-cashflows-2026-12-26.json",
+        "researchPaper": "cashPerShare = raw annual statement amount / latest-pit entry share capital * frozen perShareToQuoteFx; both arms/common outcome uses fixed entry shares (not historical weighted shares)"
+      }
+    },
+    {
+      "symbol": "SHSE:601318",
+      "shareCapitalSourceSymbol": "SHSE:601318",
+      "shareCapital": 18108000000,
+      "shareCapitalReportDate": "2026-09-30",
+      "shareCapitalNoticeDate": "2026-10-29",
+      "reportingCurrency": "CNY",
+      "perShareCurrency": "CNY",
+      "perShareToQuoteFx": 1,
+      "candidateSignal": true,
+      "rows": [
+        {
+          "date": "2016-12",
+          "reportDate": "2016-12-31",
+          "operatingCashFlowPerShare": 12.5812,
+          "capexPerShare": 0.918,
+          "freeCashFlowPerShare": 11.6632
+        },
+        {
+          "date": "2017-12",
+          "reportDate": "2017-12-31",
+          "operatingCashFlowPerShare": 6.6978,
+          "capexPerShare": 1.0635,
+          "freeCashFlowPerShare": 5.6343
+        },
+        {
+          "date": "2018-12",
+          "reportDate": "2018-12-31",
+          "operatingCashFlowPerShare": 11.3905,
+          "capexPerShare": 0.5889,
+          "freeCashFlowPerShare": 10.8016
+        },
+        {
+          "date": "2019-12",
+          "reportDate": "2019-12-31",
+          "operatingCashFlowPerShare": 13.7754,
+          "capexPerShare": 0.6743,
+          "freeCashFlowPerShare": 13.1011
+        },
+        {
+          "date": "2020-12",
+          "reportDate": "2020-12-31",
+          "operatingCashFlowPerShare": 17.2341,
+          "capexPerShare": 0.552,
+          "freeCashFlowPerShare": 16.6821
+        },
+        {
+          "date": "2021-12",
+          "reportDate": "2021-12-31",
+          "operatingCashFlowPerShare": 4.9766,
+          "capexPerShare": 0.673,
+          "freeCashFlowPerShare": 4.3036
+        },
+        {
+          "date": "2022-12",
+          "reportDate": "2022-12-31",
+          "operatingCashFlowPerShare": 26.3296,
+          "capexPerShare": 0.4899,
+          "freeCashFlowPerShare": 25.8397
+        },
+        {
+          "date": "2023-12",
+          "reportDate": "2023-12-31",
+          "operatingCashFlowPerShare": 19.903,
+          "capexPerShare": 0.4313,
+          "freeCashFlowPerShare": 19.4717
+        },
+        {
+          "date": "2024-12",
+          "reportDate": "2024-12-31",
+          "operatingCashFlowPerShare": 21.1218,
+          "capexPerShare": 0.3688,
+          "freeCashFlowPerShare": 20.753
+        },
+        {
+          "date": "2025-12",
+          "reportDate": "2025-12-31",
+          "operatingCashFlowPerShare": 36.3724,
+          "capexPerShare": 0.4614,
+          "freeCashFlowPerShare": 35.911
+        }
+      ],
+      "source": {
+        "cashEvidence": "scripts/research/v4-evidence/v4-residual-income-akshare-cashflows-2026-12-26.json",
+        "researchPaper": "cashPerShare = raw annual statement amount / latest-pit entry share capital * frozen perShareToQuoteFx; both arms/common outcome uses fixed entry shares (not historical weighted shares)"
+      }
+    },
+    {
+      "symbol": "SHSE:601328",
+      "shareCapitalSourceSymbol": "SHSE:601328",
+      "shareCapital": 88364000000,
+      "shareCapitalReportDate": "2026-09-30",
+      "shareCapitalNoticeDate": "2026-10-31",
+      "reportingCurrency": "CNY",
+      "perShareCurrency": "CNY",
+      "perShareToQuoteFx": 1,
+      "candidateSignal": true,
+      "rows": [
+        {
+          "date": "2016-12",
+          "reportDate": "2016-12-31",
+          "operatingCashFlowPerShare": 5.4894,
+          "capexPerShare": 0.4027,
+          "freeCashFlowPerShare": 5.0867
+        },
+        {
+          "date": "2017-12",
+          "reportDate": "2017-12-31",
+          "operatingCashFlowPerShare": 0.1214,
+          "capexPerShare": 0.3313,
+          "freeCashFlowPerShare": -0.2099
+        },
+        {
+          "date": "2018-12",
+          "reportDate": "2018-12-31",
+          "operatingCashFlowPerShare": 1.4021,
+          "capexPerShare": 0.3547,
+          "freeCashFlowPerShare": 1.0474
+        },
+        {
+          "date": "2019-12",
+          "reportDate": "2019-12-31",
+          "operatingCashFlowPerShare": -0.9341,
+          "capexPerShare": 0.3664,
+          "freeCashFlowPerShare": -1.3005
+        },
+        {
+          "date": "2020-12",
+          "reportDate": "2020-12-31",
+          "operatingCashFlowPerShare": 1.6907,
+          "capexPerShare": 0.2733,
+          "freeCashFlowPerShare": 1.4174
+        },
+        {
+          "date": "2021-12",
+          "reportDate": "2021-12-31",
+          "operatingCashFlowPerShare": -0.3935,
+          "capexPerShare": 0.2597,
+          "freeCashFlowPerShare": -0.6532
+        },
+        {
+          "date": "2022-12",
+          "reportDate": "2022-12-31",
+          "operatingCashFlowPerShare": 4.1671,
+          "capexPerShare": 0.3582,
+          "freeCashFlowPerShare": 3.8089
+        },
+        {
+          "date": "2023-12",
+          "reportDate": "2023-12-31",
+          "operatingCashFlowPerShare": 1.5541,
+          "capexPerShare": 0.5386,
+          "freeCashFlowPerShare": 1.0155
+        },
+        {
+          "date": "2024-12",
+          "reportDate": "2024-12-31",
+          "operatingCashFlowPerShare": -0.649,
+          "capexPerShare": 0.4773,
+          "freeCashFlowPerShare": -1.1263
+        },
+        {
+          "date": "2025-12",
+          "reportDate": "2025-12-31",
+          "operatingCashFlowPerShare": 1.4988,
+          "capexPerShare": 0.4889,
+          "freeCashFlowPerShare": 1.0099
+        }
+      ],
+      "source": {
+        "cashEvidence": "scripts/research/v4-evidence/v4-residual-income-akshare-cashflows-2026-12-26.json",
+        "researchPaper": "cashPerShare = raw annual statement amount / latest-pit entry share capital * frozen perShareToQuoteFx; both arms/common outcome uses fixed entry shares (not historical weighted shares)"
+      }
+    },
+    {
+      "symbol": "SHSE:601398",
+      "shareCapitalSourceSymbol": "SHSE:601398",
+      "shareCapital": 356407000000,
+      "shareCapitalReportDate": "2026-09-30",
+      "shareCapitalNoticeDate": "2026-10-31",
+      "reportingCurrency": "CNY",
+      "perShareCurrency": "CNY",
+      "perShareToQuoteFx": 1,
+      "candidateSignal": true,
+      "rows": [
+        {
+          "date": "2016-12",
+          "reportDate": "2016-12-31",
+          "operatingCashFlowPerShare": 0.6712,
+          "capexPerShare": 0.1036,
+          "freeCashFlowPerShare": 0.5676
+        },
+        {
+          "date": "2017-12",
+          "reportDate": "2017-12-31",
+          "operatingCashFlowPerShare": 2.1629,
+          "capexPerShare": 0.0193,
+          "freeCashFlowPerShare": 2.1436
+        },
+        {
+          "date": "2018-12",
+          "reportDate": "2018-12-31",
+          "operatingCashFlowPerShare": 2.0318,
+          "capexPerShare": 0.1488,
+          "freeCashFlowPerShare": 1.883
+        },
+        {
+          "date": "2019-12",
+          "reportDate": "2019-12-31",
+          "operatingCashFlowPerShare": 1.3503,
+          "capexPerShare": 0.0731,
+          "freeCashFlowPerShare": 1.2772
+        },
+        {
+          "date": "2020-12",
+          "reportDate": "2020-12-31",
+          "operatingCashFlowPerShare": 4.3703,
+          "capexPerShare": 0.087,
+          "freeCashFlowPerShare": 4.2833
+        },
+        {
+          "date": "2021-12",
+          "reportDate": "2021-12-31",
+          "operatingCashFlowPerShare": 1.0126,
+          "capexPerShare": 0.0613,
+          "freeCashFlowPerShare": 0.9513
+        },
+        {
+          "date": "2022-12",
+          "reportDate": "2022-12-31",
+          "operatingCashFlowPerShare": 3.9412,
+          "capexPerShare": 0.0385,
+          "freeCashFlowPerShare": 3.9027
+        },
+        {
+          "date": "2023-12",
+          "reportDate": "2023-12-31",
+          "operatingCashFlowPerShare": 3.9758,
+          "capexPerShare": 0.0407,
+          "freeCashFlowPerShare": 3.9351
+        },
+        {
+          "date": "2024-12",
+          "reportDate": "2024-12-31",
+          "operatingCashFlowPerShare": 1.6251,
+          "capexPerShare": 0.0998,
+          "freeCashFlowPerShare": 1.5253
+        },
+        {
+          "date": "2025-12",
+          "reportDate": "2025-12-31",
+          "operatingCashFlowPerShare": 5.3044,
+          "capexPerShare": 0.1073,
+          "freeCashFlowPerShare": 5.1971
+        }
+      ],
+      "source": {
+        "cashEvidence": "scripts/research/v4-evidence/v4-residual-income-akshare-cashflows-2026-12-26.json",
+        "researchPaper": "cashPerShare = raw annual statement amount / latest-pit entry share capital * frozen perShareToQuoteFx; both arms/common outcome uses fixed entry shares (not historical weighted shares)"
+      }
+    },
+    {
+      "symbol": "SHSE:601601",
+      "shareCapitalSourceSymbol": "SHSE:601601",
+      "shareCapital": 9620000000,
+      "shareCapitalReportDate": "2026-09-30",
+      "shareCapitalNoticeDate": "2026-10-29",
+      "reportingCurrency": "CNY",
+      "perShareCurrency": "CNY",
+      "perShareToQuoteFx": 1,
+      "candidateSignal": true,
+      "rows": [
+        {
+          "date": "2016-12",
+          "reportDate": "2016-12-31",
+          "operatingCashFlowPerShare": 6.5631,
+          "capexPerShare": 0.6319,
+          "freeCashFlowPerShare": 5.9312
+        },
+        {
+          "date": "2017-12",
+          "reportDate": "2017-12-31",
+          "operatingCashFlowPerShare": 8.945,
+          "capexPerShare": 0.4385,
+          "freeCashFlowPerShare": 8.5065
+        },
+        {
+          "date": "2018-12",
+          "reportDate": "2018-12-31",
+          "operatingCashFlowPerShare": 9.2982,
+          "capexPerShare": 0.4342,
+          "freeCashFlowPerShare": 8.864
+        },
+        {
+          "date": "2019-12",
+          "reportDate": "2019-12-31",
+          "operatingCashFlowPerShare": 11.6211,
+          "capexPerShare": 0.3612,
+          "freeCashFlowPerShare": 11.2599
+        },
+        {
+          "date": "2020-12",
+          "reportDate": "2020-12-31",
+          "operatingCashFlowPerShare": 11.2332,
+          "capexPerShare": 0.3771,
+          "freeCashFlowPerShare": 10.8561
+        },
+        {
+          "date": "2021-12",
+          "reportDate": "2021-12-31",
+          "operatingCashFlowPerShare": 11.2689,
+          "capexPerShare": 0.3834,
+          "freeCashFlowPerShare": 10.8855
+        },
+        {
+          "date": "2022-12",
+          "reportDate": "2022-12-31",
+          "operatingCashFlowPerShare": 15.4536,
+          "capexPerShare": 0.9456,
+          "freeCashFlowPerShare": 14.508
+        },
+        {
+          "date": "2023-12",
+          "reportDate": "2023-12-31",
+          "operatingCashFlowPerShare": 14.3309,
+          "capexPerShare": 0.4146,
+          "freeCashFlowPerShare": 13.9163
+        },
+        {
+          "date": "2024-12",
+          "reportDate": "2024-12-31",
+          "operatingCashFlowPerShare": 16.0503,
+          "capexPerShare": 0.4031,
+          "freeCashFlowPerShare": 15.6472
+        },
+        {
+          "date": "2025-12",
+          "reportDate": "2025-12-31",
+          "operatingCashFlowPerShare": 20.3246,
+          "capexPerShare": 0.4453,
+          "freeCashFlowPerShare": 19.8793
+        }
+      ],
+      "source": {
+        "cashEvidence": "scripts/research/v4-evidence/v4-residual-income-akshare-cashflows-2026-12-26.json",
+        "researchPaper": "cashPerShare = raw annual statement amount / latest-pit entry share capital * frozen perShareToQuoteFx; both arms/common outcome uses fixed entry shares (not historical weighted shares)"
+      }
+    },
+    {
+      "symbol": "SHSE:601628",
+      "shareCapitalSourceSymbol": "SHSE:601628",
+      "shareCapital": 28265000000,
+      "shareCapitalReportDate": "2026-09-30",
+      "shareCapitalNoticeDate": "2026-10-31",
+      "reportingCurrency": "CNY",
+      "perShareCurrency": "CNY",
+      "perShareToQuoteFx": 1,
+      "candidateSignal": true,
+      "rows": [
+        {
+          "date": "2016-12",
+          "reportDate": "2016-12-31",
+          "operatingCashFlowPerShare": 3.1522,
+          "capexPerShare": 0.1879,
+          "freeCashFlowPerShare": 2.9643
+        },
+        {
+          "date": "2017-12",
+          "reportDate": "2017-12-31",
+          "operatingCashFlowPerShare": 7.1109,
+          "capexPerShare": 0.3403,
+          "freeCashFlowPerShare": 6.7706
+        },
+        {
+          "date": "2018-12",
+          "reportDate": "2018-12-31",
+          "operatingCashFlowPerShare": 5.2203,
+          "capexPerShare": 0.6915,
+          "freeCashFlowPerShare": 4.5288
+        },
+        {
+          "date": "2019-12",
+          "reportDate": "2019-12-31",
+          "operatingCashFlowPerShare": 10.1197,
+          "capexPerShare": 0.4039,
+          "freeCashFlowPerShare": 9.7158
+        },
+        {
+          "date": "2020-12",
+          "reportDate": "2020-12-31",
+          "operatingCashFlowPerShare": 10.756,
+          "capexPerShare": 0.2642,
+          "freeCashFlowPerShare": 10.4918
+        },
+        {
+          "date": "2021-12",
+          "reportDate": "2021-12-31",
+          "operatingCashFlowPerShare": 10.1343,
+          "capexPerShare": 0.1975,
+          "freeCashFlowPerShare": 9.9368
+        },
+        {
+          "date": "2022-12",
+          "reportDate": "2022-12-31",
+          "operatingCashFlowPerShare": 12.216,
+          "capexPerShare": 0.1088,
+          "freeCashFlowPerShare": 12.1072
+        },
+        {
+          "date": "2023-12",
+          "reportDate": "2023-12-31",
+          "operatingCashFlowPerShare": 13.5987,
+          "capexPerShare": 0.1476,
+          "freeCashFlowPerShare": 13.4511
+        },
+        {
+          "date": "2024-12",
+          "reportDate": "2024-12-31",
+          "operatingCashFlowPerShare": 13.4016,
+          "capexPerShare": 0.1408,
+          "freeCashFlowPerShare": 13.2608
+        },
+        {
+          "date": "2025-12",
+          "reportDate": "2025-12-31",
+          "operatingCashFlowPerShare": 16.2719,
+          "capexPerShare": 0.1081,
+          "freeCashFlowPerShare": 16.1638
+        }
+      ],
+      "source": {
+        "cashEvidence": "scripts/research/v4-evidence/v4-residual-income-akshare-cashflows-2026-12-26.json",
+        "researchPaper": "cashPerShare = raw annual statement amount / latest-pit entry share capital * frozen perShareToQuoteFx; both arms/common outcome uses fixed entry shares (not historical weighted shares)"
+      }
+    },
+    {
+      "symbol": "SHSE:601939",
+      "shareCapitalSourceSymbol": "SHSE:601939",
+      "shareCapital": 261600000000,
+      "shareCapitalReportDate": "2026-09-30",
+      "shareCapitalNoticeDate": "2026-10-31",
+      "reportingCurrency": "CNY",
+      "perShareCurrency": "CNY",
+      "perShareToQuoteFx": 1,
+      "candidateSignal": true,
+      "rows": [
+        {
+          "date": "2016-12",
+          "reportDate": "2016-12-31",
+          "operatingCashFlowPerShare": 3.3736,
+          "capexPerShare": 0.106,
+          "freeCashFlowPerShare": 3.2676
+        },
+        {
+          "date": "2017-12",
+          "reportDate": "2017-12-31",
+          "operatingCashFlowPerShare": 0.3023,
+          "capexPerShare": 0.0851,
+          "freeCashFlowPerShare": 0.2172
+        },
+        {
+          "date": "2018-12",
+          "reportDate": "2018-12-31",
+          "operatingCashFlowPerShare": 1.6964,
+          "capexPerShare": 0.0794,
+          "freeCashFlowPerShare": 1.617
+        },
+        {
+          "date": "2019-12",
+          "reportDate": "2019-12-31",
+          "operatingCashFlowPerShare": 2.222,
+          "capexPerShare": 0.0888,
+          "freeCashFlowPerShare": 2.1332
+        },
+        {
+          "date": "2020-12",
+          "reportDate": "2020-12-31",
+          "operatingCashFlowPerShare": 2.2197,
+          "capexPerShare": 0.0984,
+          "freeCashFlowPerShare": 2.1213
+        },
+        {
+          "date": "2021-12",
+          "reportDate": "2021-12-31",
+          "operatingCashFlowPerShare": 1.6694,
+          "capexPerShare": 0.0812,
+          "freeCashFlowPerShare": 1.5882
+        },
+        {
+          "date": "2022-12",
+          "reportDate": "2022-12-31",
+          "operatingCashFlowPerShare": 3.7401,
+          "capexPerShare": 0.0908,
+          "freeCashFlowPerShare": 3.6493
+        },
+        {
+          "date": "2023-12",
+          "reportDate": "2023-12-31",
+          "operatingCashFlowPerShare": 2.4574,
+          "capexPerShare": 0.0959,
+          "freeCashFlowPerShare": 2.3615
+        },
+        {
+          "date": "2024-12",
+          "reportDate": "2024-12-31",
+          "operatingCashFlowPerShare": 1.2921,
+          "capexPerShare": 0.1115,
+          "freeCashFlowPerShare": 1.1806
+        },
+        {
+          "date": "2025-12",
+          "reportDate": "2025-12-31",
+          "operatingCashFlowPerShare": 8.0323,
+          "capexPerShare": 0.0901,
+          "freeCashFlowPerShare": 7.9422
+        }
+      ],
+      "source": {
+        "cashEvidence": "scripts/research/v4-evidence/v4-residual-income-akshare-cashflows-2026-12-26.json",
+        "researchPaper": "cashPerShare = raw annual statement amount / latest-pit entry share capital * frozen perShareToQuoteFx; both arms/common outcome uses fixed entry shares (not historical weighted shares)"
+      }
+    },
+    {
+      "symbol": "SHSE:601988",
+      "shareCapitalSourceSymbol": "SHSE:601988",
+      "shareCapital": 322212000000,
+      "shareCapitalReportDate": "2026-09-30",
+      "shareCapitalNoticeDate": "2026-10-31",
+      "reportingCurrency": "CNY",
+      "perShareCurrency": "CNY",
+      "perShareToQuoteFx": 1,
+      "candidateSignal": true,
+      "rows": [
+        {
+          "date": "2016-12",
+          "reportDate": "2016-12-31",
+          "operatingCashFlowPerShare": 0.5651,
+          "capexPerShare": 0.1063,
+          "freeCashFlowPerShare": 0.4588
+        },
+        {
+          "date": "2017-12",
+          "reportDate": "2017-12-31",
+          "operatingCashFlowPerShare": 1.2605,
+          "capexPerShare": 0.1428,
+          "freeCashFlowPerShare": 1.1177
+        },
+        {
+          "date": "2018-12",
+          "reportDate": "2018-12-31",
+          "operatingCashFlowPerShare": 2.0557,
+          "capexPerShare": 0.1308,
+          "freeCashFlowPerShare": 1.9249
+        },
+        {
+          "date": "2019-12",
+          "reportDate": "2019-12-31",
+          "operatingCashFlowPerShare": -1.5029,
+          "capexPerShare": 0.1211,
+          "freeCashFlowPerShare": -1.624
+        },
+        {
+          "date": "2020-12",
+          "reportDate": "2020-12-31",
+          "operatingCashFlowPerShare": 0.2266,
+          "capexPerShare": 0.123,
+          "freeCashFlowPerShare": 0.1036
+        },
+        {
+          "date": "2021-12",
+          "reportDate": "2021-12-31",
+          "operatingCashFlowPerShare": 2.6171,
+          "capexPerShare": 0.0936,
+          "freeCashFlowPerShare": 2.5235
+        },
+        {
+          "date": "2022-12",
+          "reportDate": "2022-12-31",
+          "operatingCashFlowPerShare": -0.0678,
+          "capexPerShare": 0.0861,
+          "freeCashFlowPerShare": -0.1539
+        },
+        {
+          "date": "2023-12",
+          "reportDate": "2023-12-31",
+          "operatingCashFlowPerShare": 2.5339,
+          "capexPerShare": 0.0905,
+          "freeCashFlowPerShare": 2.4434
+        },
+        {
+          "date": "2024-12",
+          "reportDate": "2024-12-31",
+          "operatingCashFlowPerShare": 1.7099,
+          "capexPerShare": 0.0845,
+          "freeCashFlowPerShare": 1.6254
+        },
+        {
+          "date": "2025-12",
+          "reportDate": "2025-12-31",
+          "operatingCashFlowPerShare": 2.5202,
+          "capexPerShare": 0.1591,
+          "freeCashFlowPerShare": 2.3611
+        }
+      ],
+      "source": {
+        "cashEvidence": "scripts/research/v4-evidence/v4-residual-income-akshare-cashflows-2026-12-26.json",
+        "researchPaper": "cashPerShare = raw annual statement amount / latest-pit entry share capital * frozen perShareToQuoteFx; both arms/common outcome uses fixed entry shares (not historical weighted shares)"
+      }
+    },
+    {
+      "symbol": "SZSE:000001",
+      "shareCapitalSourceSymbol": "SZSE:000001",
+      "shareCapital": 19406000000,
+      "shareCapitalReportDate": "2026-09-30",
+      "shareCapitalNoticeDate": "2026-10-24",
+      "reportingCurrency": "CNY",
+      "perShareCurrency": "CNY",
+      "perShareToQuoteFx": 1,
+      "candidateSignal": true,
+      "rows": [
+        {
+          "date": "2016-12",
+          "reportDate": "2016-12-31",
+          "operatingCashFlowPerShare": 0.5663,
+          "capexPerShare": 0.1428,
+          "freeCashFlowPerShare": 0.4235
+        },
+        {
+          "date": "2017-12",
+          "reportDate": "2017-12-31",
+          "operatingCashFlowPerShare": -6.1208,
+          "capexPerShare": 0.1452,
+          "freeCashFlowPerShare": -6.266
+        },
+        {
+          "date": "2018-12",
+          "reportDate": "2018-12-31",
+          "operatingCashFlowPerShare": -2.9539,
+          "capexPerShare": 0.238,
+          "freeCashFlowPerShare": -3.1919
+        },
+        {
+          "date": "2019-12",
+          "reportDate": "2019-12-31",
+          "operatingCashFlowPerShare": -2.0625,
+          "capexPerShare": 0.1831,
+          "freeCashFlowPerShare": -2.2456
+        },
+        {
+          "date": "2020-12",
+          "reportDate": "2020-12-31",
+          "operatingCashFlowPerShare": -0.8328,
+          "capexPerShare": 0.1798,
+          "freeCashFlowPerShare": -1.0126
+        },
+        {
+          "date": "2021-12",
+          "reportDate": "2021-12-31",
+          "operatingCashFlowPerShare": -9.9316,
+          "capexPerShare": 0.3408,
+          "freeCashFlowPerShare": -10.2724
+        },
+        {
+          "date": "2022-12",
+          "reportDate": "2022-12-31",
+          "operatingCashFlowPerShare": 6.9346,
+          "capexPerShare": 0.1826,
+          "freeCashFlowPerShare": 6.752
+        },
+        {
+          "date": "2023-12",
+          "reportDate": "2023-12-31",
+          "operatingCashFlowPerShare": 4.7646,
+          "capexPerShare": 0.1595,
+          "freeCashFlowPerShare": 4.6051
+        },
+        {
+          "date": "2024-12",
+          "reportDate": "2024-12-31",
+          "operatingCashFlowPerShare": 3.2637,
+          "capexPerShare": 0.1231,
+          "freeCashFlowPerShare": 3.1406
+        },
+        {
+          "date": "2025-12",
+          "reportDate": "2025-12-31",
+          "operatingCashFlowPerShare": 16.2763,
+          "capexPerShare": 0.1491,
+          "freeCashFlowPerShare": 16.1272
+        }
+      ],
+      "source": {
+        "cashEvidence": "scripts/research/v4-evidence/v4-residual-income-akshare-cashflows-2026-12-26.json",
+        "researchPaper": "cashPerShare = raw annual statement amount / latest-pit entry share capital * frozen perShareToQuoteFx; both arms/common outcome uses fixed entry shares (not historical weighted shares)"
+      }
+    }
+  ]
+}
