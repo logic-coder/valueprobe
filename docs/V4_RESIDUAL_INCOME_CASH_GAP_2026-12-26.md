@@ -55,6 +55,10 @@
 - 仍有 **11/30** 候选信号没有 derived cash series（2家HK +9家US），因此至少还要 **4** 个才能达到30信号需要23个 resolved 的门槛。
 - **未写入 snapshot**，未改 ledger/protocol/门禁；未做 original filing 逐期复核、as-filed 修订/公司行动 lineage、HK 股本 filing 交叉核验、库存股扣减；未读 outcome。它不是 outcome、也不是 validated evidence。
 
+### US SEC companyfacts 补查（未计入19）
+
+对9家美国候选按 CIK 重新扫描 SEC companyfacts（修正 camelCase 过滤后；没有保存/纳入派生数据）：只有 **NYSE:WAL** 匹配到现金流式 capex 概念 `PaymentsForProceedsFromProductiveAssets`（45个年度观测，最新 FY2025 为 USD114.3m，10-K）；其余8家无匹配的年度 cash capex 概念。NYSE:ALLY 只出现 `CapitalExpendituresIncurredButNotYetPaid`（最新值0），不是所需现金支出，不能当 capex。WAL 的这个线索尚未做 shares/fx/lineage 换算，所以**没有**计入19；下一轮需核对它是否可作为第20个候选的补齐来源，不能预先宣称。
+
 ## 文件
 
 - 生成器：`scripts/research/v4-residual-income-cash-gap.mjs`

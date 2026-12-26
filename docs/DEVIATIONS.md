@@ -948,3 +948,5 @@ CASH_UNAVAILABLE 24条为三年FCF中位≤0（并非要求三年全正；`norma
 ### D117 · 2026-12-26 cash-derivation-reviewer CONCERNS 后修订 per-share 派生（尚未复审 PASS）
 
 独立 cash-derivation-reviewer 对4a6c510：数值、scope、FX方向、capitalsign、excluded列表通过，CONCERNS两点。① FCF 原先由已 round4 的 OCF−capex 得，40/190行与从原始分子一次舍入差0.0001；已改为 `round4(rawOcf−rawCapex)`。例600036 FY25 FCF 16.785→16.7849，SHA 191ad721→2586a1ec。② A/H同发行人capitalshare匹配但capex定义不全一致：6完整配对中01398/601398 ratio1.064–2.153、03328/601328 ratio0.887–0.978每一年的，写入 capexComparabilityWarnings；只有4对line-item相同，不能拿00939 parity外推。另把gate从protocol动态读并hash ledger/protocol进evidence。未写snapshot，未读outcome。
+
+同轮 SEC companyfacts 补查（未纳入计数）：9家US候选仅 NYSE:WAL 有 `PaymentsForProceedsFromProductiveAssets`（45年度，FY2025 USD114.3m，10-K），其余8家无匹配年度cash capex；ALLY的 CapitalExpendituresIncurredButNotYetPaid 最新0不是现金支出、不可用。WAL待shares/fx/lineage换算，尚未计入19。
