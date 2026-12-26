@@ -930,3 +930,5 @@ CASH_UNAVAILABLE 24条为三年FCF中位≤0（并非要求三年全正；`norma
 ### D113 · 2026-12-26 Global residual-income 现金流/data-lineage缺口审计
 
 只读新 global residual-income 95行snapshot：OCF 71、capex_per_share37、FCF35、dividends0、book95。30个候选信号中仅9个有OCF（全为 US：NASDAQ2、NYSE7），**capex 0、FCF 0、dividends0、book30**；HKSE10行/8信号、SHSE13行/12信号、SZSE1行/1信号的OCF均0。协议的十年 CFO−capex outcome 因此不能从当前snapshot构造；不可把缺值当0、用EPS替代或删门禁。新增 `scripts/research/v4-residual-income-cash-gap.mjs`、evidence JSON、2 tests及 [报告](V4_RESIDUAL_INCOME_CASH_GAP_2026-12-26.md)。下一步必须接入可追溯 as-filed financial cash-flow 数据源并在未读 outcome 前重审计。不改预注册/阈值/claim。
+
+后续数据源探测（未写盘）：本机 akshare 1.17.31 的 A股 `stock_cash_flow_sheet_by_report_em('SH600036')` 有 FY 的 NETCASH_OPERATE 451.457bn 与 CONSTRUCT_LONG_ASSET 28.141bn；HK `stock_financial_hk_report_em('00939','现金流量表','年度')` 有 FY2025 经营业务现金净额 2,101.242bn 与 购建固定资产 -23.564bn。证明原始来源存在，但尚未做24家10年覆盖、每股换算/lineage 或写 snapshot；不能算已补齐。
