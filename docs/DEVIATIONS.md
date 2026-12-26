@@ -966,3 +966,5 @@ CASH_UNAVAILABLE 24条为三年FCF中位≤0（并非要求三年全正；`norma
 ### D120 · 2026-12-26 round19：全部HK候选改用同一发行人A股报表，现金派生覆盖19→21
 
 复核原始HK vs A的capex：8对中6对10年可比（4 exact，2 divergent 01398/03328），另2对H缺年（02318缺2016-20只剩5年equal；02628缺6年只剩4年equal）。因此统一选择同一发行人A股合并现金流量表为**全部21个非US候选**的OCF/capex来源（13 A direct +8 HK通过crossListing issuerKey找A peer）；HK-reported购建固定资产仅保留作hkRawComparisons验证，不再混入派生series；share capital本来也来自同发行人A股balance sheet，FX仍用HK perShareToQuoteFx1.1688。重建 `cash-per-share` 证据 SHA3a3650f4：21 symbol、210 annual rows、8 HK fx !=1；excluded9 US；minimumMoreResolvedNeeded=2；49/210行显示舍入差0.0001。hkRawComparisons8、differing2、missingHYears2。WAL provisional summary改为动态：protocol counted21、若计provisional22、还差1。未写snapshot/protocol，未读outcome；等独立复核。
+
+**复审补记（352b3d0 后）**：cash-derivation-reviewer 对A股统一源开头：CONCERNS仅一处当前文档hash过期——WAL provisional在352b3d0应为0f143ae0…（旧e9ffdb42是c244131时）；已更新 docs两处hash、测试标题的19→21。Numeric/source integrity全部通过。注：WAL JSON的 countedInProtocolGrade 字段数值21仅表示main derived-candidate series计数，不代表validated/protocol-grade状态。

@@ -5,7 +5,7 @@ import { buildWalCashProvisional, WAL_EVIDENCE_PATH, WAL_PROVISIONAL_PATH } from
 const read = (path) => JSON.parse(readFileSync(path, 'utf8'))
 
 describe('provisional WAL SEC first-filed cash series', () => {
-  it('derives a tenth-year source series but keeps it out of the protocol-grade 19', () => {
+  it('derives a tenth-year source series but keeps it out of the main derived 21', () => {
     const data = buildWalCashProvisional()
     expect(data.status).toBe('provisional-not-counted-not-installed')
     expect(data.countedInProtocolGradeCoverage).toBe(false)
