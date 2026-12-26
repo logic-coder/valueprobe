@@ -61,6 +61,11 @@
 
 独立复核 PASS 后，对仍未计入的7个非WAL US候选（AGNC、ARCC、JXN、LNC、NLY、RNR、SYF）的 FY2025 10-K 原文再做关键词与投资活动行检查：未找到可量化、可引用为 annual capex 的金额；出现的是办公室设备说明、资本化软件摊销的叙述、对子公司的 capital investment 等，均不是现金 capex。ARCC Item 2 虽称“we do not own any real estate or other physical properties materially important to our operation”并租办公室，但这**不是**明确的 capex=0 披露；依评审标准不把 absence of a line 当 zero，不填0。stockanalysis S&P 数据对这几家也没有有值的 capex 字段（ALLY 是唯一有值的候选）。故没有新增 counted series；仍 **22/30，minimumMoreResolvedNeeded=1**。
 
+
+### Round-22 SYF intangible additions lead（被独立评审拒绝）
+
+新发现 NYSE:SYF 的 `us-gaap:FinitelivedIntangibleAssetsAcquired1` 有2016–2025首报年度10-K值（USD m: 185,242,632,436,217,437,489,392,363,765）；但 FY2025 10-K Note7（印刷p134）原文是 “we recorded additions to intangible assets of $765 million, primarily related to capitalized software expenditures and intangible assets of $103 million related to the Versatile Credit acquisition”。它是 notes 的 accrual intangible additions，不是 cash-flow statement 的现金流出；至少103m来自收购的无形资产，且资本化软件部分没有单独可辩护金额；现金流只有 acquisitions net of cash161m 与  其他投资 activities852m，没有 capex 行。把它当 capex 会是 cfo − noncash mixed additions，不满足 cfo−capex。独立 capex-extension-reviewer 建议不 pursue、不建 provisional、不要作为第23条；继续计22。若未来有 issuer-disclosed actual cash paid for capitalized software (and any purchased intangibles) 2016–2025，才可在新 pre-outcome protocol amendment 下 reconsider。
+
 ## 文件
 
 - 生成器：`scripts/research/v4-residual-income-cash-gap.mjs`
