@@ -958,3 +958,7 @@ CASH_UNAVAILABLE 24条为三年FCF中位≤0（并非要求三年全正；`norma
 ### D118 · 2026-12-26 WAL provisional 第20个年度现金流序列（不计入19）
 
 从 SEC companyfacts first-filed annual 10-K取2016–2025：`NetCashProvidedByUsedInOperatingActivities` + `PaymentsForProceedsFromProductiveAssets`；每个FY取最早filed值（2018=11.313m而非重述1.9m），最新pre-decision DEI entryShares=107,550,076。新 `docs/evidence/v4-residual-income-wal-cash-provisional-2026-12-26.json` SHA4a6b53c3…，status `provisional-not-counted-not-installed`、countedInProtocolGradeCoverage=false：FY2025 OCF/share −24.9084、capex/share1.0628、FCF−25.9712（用总OCF/固定股本，不用snapshot的加权OCF/share）。该tag描述可能net of disposals，不等同A/H gross capex，未查原始10-K明细前不计入20；若计也只到20/30（离23还差3）。新增 evidence extraction JSON、provisional builder/test，未写snapshot/protocol、未读outcome。
+
+### D119 · 2026-12-26 WAL FY2025 10-K 原文核对：capex 行确为 net purchase
+
+下载 FY2025 10-K（accession 0001628280-26-010336，wal-20251231.htm），p84 consolidated statements of cash flows investing activities 显示 `Purchase of premises, equipment, and other assets, net (114.3) (83.8) (114.3)`（2025/2024/2023，USD m），与 `PaymentsForProceedsFromProductiveAssets` 相符。全文搜索未见单独出售 premises 对价可供 gross-up。故 WAL provisional仍不计入19（仍19/30）；filingCheck 已加入 WAL facts evidence（SHA dcf0d9b4…）并将 provisional SHA 改为 e9ffdb42…。2 tests pass；不改snapshot/protocol，未读outcome。

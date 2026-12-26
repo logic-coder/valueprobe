@@ -21,6 +21,8 @@ describe('provisional WAL SEC first-filed cash series', () => {
     const data = buildWalCashProvisional()
     expect(data.definitionWarning).toContain('Payments for (Proceeds from) Productive Assets')
     expect(data.definitionWarning).toContain('possibly a net-of-proceeds amount')
+    expect(data.filingCrossCheck).toMatchObject({ page: '84 (printed page)', lineItem: 'Purchase of premises, equipment, and other assets, net' })
+    expect(data.filingCrossCheck.lineValuesMillionsUSD).toEqual({ 2025: -114.3, 2024: -83.8, 2023: -114.3 })
     expect(data.limitations.join(' ')).toContain('Not included in the 19-candidate per-share evidence')
     expect(read(WAL_EVIDENCE_PATH).entryShares.val).toBe(107550076)
     expect(read(WAL_PROVISIONAL_PATH)).toEqual(data)

@@ -52,6 +52,7 @@ export function buildWalCashProvisional () {
     cik: evidence.cik,
     source: { evidence: WAL_EVIDENCE_PATH, evidenceSha256: sha(evidenceText), v4: V4_PATH, v4Sha256: sha(readText(V4_PATH)), ledger: LEDGER_PATH, ledgerSha256: sha(readText(LEDGER_PATH)) },
     entryShares: evidence.entryShares,
+    filingCrossCheck: evidence.filingCheck ?? null,
     method: 'For each fiscal year 2016-2025 use the first-filed 10-K annual-duration value for net cash from operating activities and PaymentsForProceedsFromProductiveAssets; divide totals by the fixed latest pre-decision EntityCommonStockSharesOutstanding. FCF is round4(rawOCF/share - rawCapex/share). This uses current entry shares, not historical weighted shares.',
     definitionWarning: 'The only matched capex concept is us-gaap:PaymentsForProceedsFromProductiveAssets, labeled Payments for (Proceeds from) Productive Assets. Its SEC description includes purchases, sales and disposals of property, plant and equipment and other productive assets including intangibles. It is possibly a net-of-proceeds amount and may not equal gross capex in the other candidates. Do not count it as protocol-grade comparable before checking the original filing line items or pre-registering a harmonized definition.',
     rows,
