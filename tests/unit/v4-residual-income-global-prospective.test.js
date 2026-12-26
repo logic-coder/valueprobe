@@ -1,0 +1,63 @@
+import { createHash } from 'node:crypto'
+import { readFileSync } from 'node:fs'
+import { describe, expect, it } from 'vitest'
+import { POLICY_V4_HASH } from '../../src/lib/policy-constants.js'
+import { v4ResearchProtocolHash } from '../../scripts/research/v4-research-protocol.mjs'
+import { checkGlobal, GLOBAL_LEDGER_PATH, GLOBAL_PROTOCOL_PATH } from '../../scripts/research/v4-residual-income-global-prospective.mjs'
+
+const read = (path) => JSON.parse(readFileSync(path, 'utf8'))
+const sha = (path) => createHash('sha256').update(readFileSync(path)).digest('hex')
+const ledger = read(GLOBAL_LEDGER_PATH)
+const protocol = read(GLOBAL_PROTOCOL_PATH)
+
+describe('global residual-income post-reform prospective preregistration', () => {
+  it('freezes all 95 global residual-income rows and now passes every observable pre-read gate', () => {
+    expect(ledger.rows).toHaveLength(95)
+    expect(ledger.rows.every((row) => row.v4InputModel === 'residual')).toBe(true)
+    expect(ledger.summary).toMatchObject({
+      universe: 95, issuerClusters: 87, v4StatusOk: 80, v4Refused: 15, v3StatusOk: 80, v3Refused: 15,
+      v4PointEstimateAllowed: 80, v4ComparabilityComparable: 80,
+      candidateSignals: 30, candidateSignalIssuerClusters: 22,
+      baselineSignals: 28, baselineSignalIssuerClusters: 21, unionSignals: 30,
+      candidateComparable: 80, baselineComparable: 80, allowedComparisonLoss: 5,
+      comparisonCoverageDifference: 0, candidateOutputRate: 0.8421, candidateRefusalRate: 0.1579,
+      outcomesResolved: 0,
+    })
+    expect(ledger.rows.find((row) => row.symbol === 'SHSE:601398').issuerKey).toBe(ledger.rows.find((row) => row.symbol === 'HKSE:01398').issuerKey)
+    expect(protocol.preReadGate).toMatchObject({ passed: true, blockers: [] })
+    expect(protocol.preReadGate.checks.every((row) => row.passed)).toBe(true)
+    expect(protocol.status).toBe('pre-registered-exploratory-awaiting-outcomes')
+    expect(protocol.confirmatory).toBe(false)
+    expect(protocol.inferenceClass).toBe('exploratory-post-hoc')
+    expect(protocol.candidate.policySha256).toBe(POLICY_V4_HASH)
+    expect(protocol.protocol.baseProtocolHash).toBe(v4ResearchProtocolHash())
+    expect(protocol.ledger.sha256).toBe(sha(GLOBAL_LEDGER_PATH))
+    expect(protocol.ledger.rows).toBe(95)
+    expect(protocol.promoted).toBe(false)
+    expect(protocol.publicClaim).toBe('research-preview')
+    expect(protocol.outcome.outcomeRead).toBeNull()
+  })
+
+  it('records that both old registrations are superseded and does not reuse their evidence as current', () => {
+    expect(ledger.scope.prior.priorPolicyHash).not.toBe(POLICY_V4_HASH)
+    expect(ledger.scope.prior.supersededByPolicyHash).toBe(POLICY_V4_HASH)
+    expect(protocol.relationshipToPrior.bothSupersededByPolicyHash).toBe(POLICY_V4_HASH)
+    expect(protocol.relationshipToPrior.noRescoringOfOldRegistrations).toBe(true)
+    const old = read('scripts/research/v4-current-candidate-prospective-protocol-2026-12-25.json')
+    const oldSub = read('scripts/research/v4-residual-income-prospective-protocol-2026-12-25.json')
+    expect(old.status).toBe('pre-registered-pre-read-gate-failed')
+    expect(oldSub.status).toBe('pre-registered-exploratory-awaiting-outcomes')
+    expect(oldSub.candidate.policySha256).not.toBe(POLICY_V4_HASH)
+    expect(ledger.scope.postHoc).toBe(true)
+    expect(protocol.disclosure.selectionConditional).toBe(true)
+    expect(protocol.disclosure.claimUpgrade).toContain('No immediate claim')
+  })
+
+  it('rebuilds byte-for-byte from the new policy artifact and stays non-confirmatory', () => {
+    expect(checkGlobal()).toMatchObject({ ok: true, status: 'pre-registered-exploratory-awaiting-outcomes' })
+    const artifact = read('public/data/intrinsic/v4.json')
+    expect(artifact.policyHash).toBe(POLICY_V4_HASH)
+    expect(artifact.coverage.valued).toBe(937)
+    expect(artifact.coverage.refused).toBe(182)
+  })
+})

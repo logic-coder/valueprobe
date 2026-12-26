@@ -22,7 +22,7 @@
 - 更新了受影响测试中的计数/hash（190→200、187→197、39→47 等）并新增 `tests/unit/v4-hk-financial-route-evidence.test.js`（3 tests）：证据仅10家、仅 v4 路由 verified、artifact 带 provenance、residual comparable 80/80、global residual signals 30。
 - 旧 1010 全样本预注册与 71 行 residual submodel 注册都绑定旧 policyHash `dece54a8…`，**被新政策 superseded，不可重绑**。它们仍作为历史记录；`--check` 返回 `supersededByPolicyHash` 而不删除/改写。
 - 旧验证报告保持 blocked；旧 `research validation` 仍只属于旧 hash。公开 claim 不变。
-- 本轮没有读取任何 2026-12-25 之后的 outcome；新 global residual-income 预注册需另行落盘。原 1010 样本的比较覆盖仍是 164 对 733，未受这些 HK 行影响；因此不能把本轮 HK 改革说成 full-candidate 覆盖问题已修复。
+- 本轮没有读取任何 2026-12-25 之后的 outcome；已另立 [全球 residual-income 预注册](V4_RESIDUAL_INCOME_GLOBAL_PROSPECTIVE_PREREGISTRATION_2026-12-26.md)。原 1010 样本的比较覆盖仍是 164 对 733，未受这些 HK 行影响；因此不能把本轮 HK 改革说成 full-candidate 覆盖问题已修复。
 
 ## 4. 复跑
 

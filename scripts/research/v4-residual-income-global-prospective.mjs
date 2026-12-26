@@ -1,0 +1,285 @@
+#!/usr/bin/env node
+// Global residual-income financial submodel prospective registration for the
+// post-reform policy. It does not modify the two superseded preregistrations.
+import { createHash } from 'node:crypto'
+import { readFileSync, renameSync, writeFileSync } from 'node:fs'
+import { dirname, resolve } from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { POLICY_V4_HASH } from '../../src/lib/policy-constants.js'
+import { v4ResearchProtocolHash } from './v4-research-protocol.mjs'
+import { buildProtocol, PROSPECTIVE_LEDGER_PATH } from './v4-current-candidate-prospective.mjs'
+
+const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..')
+export const GLOBAL_LEDGER_PATH = 'scripts/research/v4-residual-income-global-prospective-ledger-2026-12-26.json'
+export const GLOBAL_PROTOCOL_PATH = 'scripts/research/v4-residual-income-global-prospective-protocol-2026-12-26.json'
+export const GLOBAL_SECTOR_MAP_PATH = 'scripts/research/v4-residual-income-global-sector-map-2026-12-26.json'
+export const GLOBAL_REGISTRATION_ID = 'v4-residual-income-global-prospective-2026-12-26'
+export const GLOBAL_REGISTERED_AT = '2026-12-26T01:35:11.000Z'
+const V4_PATH = 'public/data/intrinsic/v4.json'
+const V3_PATH = 'public/data/intrinsic/v3-current.json'
+
+const readText = (p) => readFileSync(resolve(ROOT, p), 'utf8')
+const readJson = (p) => JSON.parse(readText(p))
+const sha256Text = (text) => createHash('sha256').update(text).digest('hex')
+const round4 = (v) => Math.round(v * 10000) / 10000
+const finite = (v) => typeof v === 'number' && Number.isFinite(v)
+
+export function buildGlobalSectorMap () {
+  const artifact = readJson(V4_PATH)
+  const entries = Object.values(artifact.entries)
+    .filter((entry) => entry.inputs?.model === 'residual')
+    .map((entry) => entry.symbol).sort()
+    .map((symbol) => ({ symbol, sector: 'Financials' }))
+  return {
+    schemaVersion: 1,
+    role: 'v4-residual-income-global-sector-map',
+    generatedAt: '2026-12-26',
+    definition: 'Single model-domain subgroup Financials for all residual-income financial institutions (inputs.model=residual). This is not an SEC SIC division join for non-US rows; stage3 is a single-domain test. Issuer clustering comes from v4.crossListing A/H groups for 8 dual-listed issuers.',
+    counts: { entries: entries.length, sectors: { Financials: entries.length } },
+    entries,
+  }
+}
+
+export function buildGlobalLedger () {
+  const v4Text = readText(V4_PATH)
+  const v3Text = readText(V3_PATH)
+  const v4 = JSON.parse(v4Text)
+  const v3 = JSON.parse(v3Text)
+  if (v4.policyHash !== POLICY_V4_HASH) throw Error('Global ledger requires current policyHash ' + POLICY_V4_HASH)
+  const old = readJson(PROSPECTIVE_LEDGER_PATH)
+  const oldBySymbol = new Map(old.rows.map((row) => [row.symbol, row]))
+  const selected = Object.values(v4.entries).filter((entry) => entry.inputs?.model === 'residual').sort((a, b) => a.symbol.localeCompare(b.symbol))
+  const cross = new Map()
+  for (const group of v4.crossListing ?? []) for (const symbol of [group.a, group.h]) if (v4.entries[symbol]?.inputs?.model === 'residual') cross.set(symbol, 'XL:' + group.id)
+  const rows = selected.map((entry) => {
+    const baseline = v3.entries[entry.symbol]
+    if (!baseline) throw Error('Missing baseline for ' + entry.symbol)
+    const oldRow = oldBySymbol.get(entry.symbol)
+    const candidatePoint = entry.inputs?.pointEstimateAllowed === true
+    const candidateMargin = finite(entry.marginOfSafety) ? entry.marginOfSafety : null
+    const baselineMargin = finite(baseline.marginOfSafety) ? baseline.marginOfSafety : null
+    const candidateComparable = entry.status === 'ok' && candidatePoint && candidateMargin !== null
+    const baselineComparable = baseline.status === 'ok' && baselineMargin !== null
+    const baselineValueAbovePriceSignal = baseline.status === 'ok' && Number.isFinite(baseline.value) && Number.isFinite(baseline.price) && baseline.value > baseline.price
+    return {
+      symbol: entry.symbol,
+      name: entry.name ?? null,
+      cik: oldRow?.cik ?? null,
+      issuerKey: cross.get(entry.symbol) ?? oldRow?.issuerKey ?? entry.symbol,
+      sector: 'Financials',
+      sic: oldRow?.sic ?? null,
+      price: entry.price,
+      priceDate: entry.priceDate,
+      v4Status: entry.status,
+      v4Value: finite(entry.value) ? entry.value : null,
+      v4MarginOfSafety: candidateMargin,
+      v4PointEstimateAllowed: candidatePoint,
+      v4Comparability: entry.inputs?.comparability ?? null,
+      v3Status: baseline.status,
+      v3Value: finite(baseline.value) ? baseline.value : null,
+      v3MarginOfSafety: baselineMargin,
+      v3Price: baseline.price,
+      v3PriceDate: baseline.priceDate,
+      candidateSignal: candidateComparable && candidateMargin > 0,
+      candidateComparable,
+      baselineSignal: baselineComparable && baselineMargin > 0,
+      baselineValueAbovePriceSignal,
+      baselineComparable,
+      v4InputModel: 'residual',
+      v4FinancialRouteEvidence: entry.inputs?.v4FinancialRouteEvidence ?? null,
+    }
+  })
+  const count = (predicate) => rows.filter(predicate).length
+  const candidateSignals = rows.filter((row) => row.candidateSignal)
+  const baselineSignals = rows.filter((row) => row.baselineSignal)
+  const unionSignals = rows.filter((row) => row.candidateSignal || row.baselineSignal)
+  const candidateComparable = count((row) => row.candidateComparable)
+  const baselineComparable = count((row) => row.baselineComparable)
+  const allowedComparisonLoss = Math.max(5, Math.ceil(baselineComparable * 0.05))
+  const summary = {
+    universe: rows.length,
+    issuerClusters: new Set(rows.map((row) => row.issuerKey)).size,
+    v4StatusOk: count((row) => row.v4Status === 'ok'),
+    v4Refused: count((row) => row.v4Status !== 'ok'),
+    v3StatusOk: count((row) => row.v3Status === 'ok'),
+    v3Refused: count((row) => row.v3Status !== 'ok'),
+    v4PointEstimateAllowed: count((row) => row.v4PointEstimateAllowed),
+    v4ComparabilityComparable: count((row) => row.v4Comparability === 'comparable'),
+    candidateSignals: candidateSignals.length,
+    candidateSignalIssuerClusters: new Set(candidateSignals.map((row) => row.issuerKey)).size,
+    baselineSignals: baselineSignals.length,
+    baselineSignalIssuerClusters: new Set(baselineSignals.map((row) => row.issuerKey)).size,
+    baselineValueAbovePriceSignals: count((row) => row.baselineValueAbovePriceSignal),
+    baselineSignalsNotAssessable: count((row) => row.baselineValueAbovePriceSignal && !row.baselineSignal),
+    unionSignals: unionSignals.length,
+    unionSignalIssuerClusters: new Set(unionSignals.map((row) => row.issuerKey)).size,
+    candidateComparable,
+    baselineComparable,
+    allowedComparisonLoss,
+    comparisonCoverageDifference: candidateComparable - baselineComparable,
+    candidateOutputRate: round4(count((row) => row.v4Status === 'ok') / rows.length),
+    baselineOutputRate: round4(count((row) => row.v3Status === 'ok') / rows.length),
+    candidateRefusalRate: round4(count((row) => row.v4Status !== 'ok') / rows.length),
+    baselineRefusalRate: round4(count((row) => row.v3Status !== 'ok') / rows.length),
+    pendingOutcomeSignals: unionSignals.length,
+    outcomesResolved: 0,
+    latestFiscalPeriodInSnapshot: old.summary.latestFiscalPeriodInSnapshot,
+  }
+  const sectorMapText = JSON.stringify(buildGlobalSectorMap(), null, 2) + '\n'
+  return {
+    schemaVersion: 1,
+    role: 'v4-residual-income-global-prospective-ledger',
+    registrationId: GLOBAL_REGISTRATION_ID,
+    status: 'frozen-before-outcomes',
+    registeredAt: GLOBAL_REGISTERED_AT,
+    decisionAt: old.decisionAt,
+    snapshotDate: old.snapshotDate,
+    scope: {
+      id: 'residual-income-financial-global',
+      selectionRule: "All current v4 artifact entries with inputs.model === 'residual' (95 rows, 80 valued/15 refused), no outcome-based filter.",
+      postHoc: true,
+      exploratorySubmodelClaimOnly: true,
+      prior: {
+        oldFullCohortRegistrationId: 'v4-current-candidate-prospective-2026-12-25',
+        oldResidualRegistrationId: 'v4-residual-income-prospective-2026-12-25',
+        priorPolicyHash: 'dece54a8c987e6477f6daa81b378b4dbf9b0eabe94a5bbbbe29d79f05256aa3d',
+        supersededByPolicyHash: POLICY_V4_HASH,
+        note: 'Both prior registrations bind old policyHash and are superseded; their outcome rows are not scored. This is a new global model-domain scope after the 2026-12-26 v4-only HK financial-route evidence reform.',
+      },
+      note: 'Post-hoc model-domain scope, not an untouched independent sample. One outcome window after 2026-12-25; no outcome read.',
+    },
+    candidate: {
+      id: 'symmetricBlend',
+      policyVersion: v4.policyVersion,
+      policySha256: v4.policyHash,
+      signalRule: 'v4.status=ok && inputs.pointEstimateAllowed=true && marginOfSafety > 0',
+      submodel: 'residual-income-global',
+    },
+    baseline: { id: 'v3', policyVersion: v3.policyVersion, policyHash: v3.policyHash, signalRule: baseSignalRule() },
+    sources: {
+      v4: { file: V4_PATH, sha256: sha256Text(v4Text), generatedAt: v4.generatedAt, policyHash: v4.policyHash },
+      v3: { file: V3_PATH, sha256: sha256Text(v3Text), generatedAt: v3.generatedAt, policyHash: v3.policyHash },
+      manifest: { file: 'public/data/manifest.json', sha256: sha256Text(readText('public/data/manifest.json')) },
+      signals: { file: 'public/data/signals.json', sha256: sha256Text(readText('public/data/signals.json')) },
+      sectorMap: { file: GLOBAL_SECTOR_MAP_PATH, sha256: sha256Text(sectorMapText) },
+      oldFullCohortLedger: { file: PROSPECTIVE_LEDGER_PATH, sha256: sha256Text(readText(PROSPECTIVE_LEDGER_PATH)) },
+    },
+    universe: {
+      source: V4_PATH,
+      selectionRule: "All rows whose current v4 artifact inputs.model === 'residual'. No exchange, outcome, margin-sign or return filter.",
+      includes: 'The full global residual-income model domain: 95 rows, 80 valued and 15 refused.',
+      size: rows.length,
+      issuerClusters: new Set(rows.map((row) => row.issuerKey)).size,
+      observedAt: old.snapshotDate,
+      decisionAt: old.decisionAt,
+      clockStart: old.decisionAt,
+    },
+    summary,
+    sectorCounts: { Financials: rows.length },
+    rows,
+  }
+}
+
+function baseSignalRule () {
+  return 'v3.status=ok && finite marginOfSafety && marginOfSafety > 0'
+}
+
+export function buildGlobalProtocol (ledgerText) {
+  const ledger = JSON.parse(ledgerText)
+  const base = buildProtocol(ledgerText)
+  return {
+    ...base,
+    role: 'v4-residual-income-global-prospective-preregistration',
+    registrationId: GLOBAL_REGISTRATION_ID,
+    registeredAt: GLOBAL_REGISTERED_AT,
+    status: 'pre-registered-exploratory-awaiting-outcomes',
+    confirmatory: false,
+    inferenceClass: 'exploratory-post-hoc',
+    inferenceWarning: 'The global residual-income scope is a post-hoc model-domain slice after an earlier pre-read failure and after an evidence-driven policy change. Selection-conditional gates are not a fresh confirmatory alpha; this plan cannot by itself produce a validated claim.',
+    claimEffect: 'No claim upgrade. This is an outcome-unseen post-hoc exploratory global residual-income registration; old registrations remain superseded; public claim stays research-preview.',
+    candidate: { ...base.candidate, submodel: 'residual-income-global' },
+    ledger: { file: GLOBAL_LEDGER_PATH, sha256: sha256Text(ledgerText), rows: ledger.rows.length },
+    scope: ledger.scope,
+    relationshipToPrior: {
+      oldFullCohortRegistrationId: 'v4-current-candidate-prospective-2026-12-25',
+      oldResidualRegistrationId: 'v4-residual-income-prospective-2026-12-25',
+      bothSupersededByPolicyHash: POLICY_V4_HASH,
+      noRescoringOfOldRegistrations: true,
+      priorLedgersUnchanged: true,
+    },
+    independence: {
+      ...base.independence,
+      rule: 'Outcome window begins after 2026-12-25 and no outcome has been read. This is a post-hoc global model-domain subset of the same 2026 snapshot after the 2026-12-26 HK route-evidence policy change; it is not a new untouched historical cohort.',
+    },
+    outcome: { ...base.outcome, priceRule: 'the frozen unadjusted entry quote in this 95-row ledger: v4.price and v4.priceDate (identical to v3.price and v3.priceDate for all 95 rows)' },
+    estimand: {
+      ...base.estimand,
+      primary: 'Within the global residual-income financial submodel only: baseline v3 primaryRate minus candidate symmetricBlend primaryRate among outcome-resolved signals at the one mature read.',
+      scope: 'Global residual-income model domain only; do not generalize to the full 1119-row candidate.',
+      clusters: 'issuer cluster: eight A/H cross-listed groups share issuerKey; otherwise one symbol per cluster. 95 rows collapse to 87 issuer clusters.',
+      claimUpgrade: 'None from this post-hoc exploratory plan. Even if all gates pass, it supports only this scoped analysis after fresh independent review; a validated claim needs new confirmatory evidence.',
+    },
+    disclosure: {
+      postHocScope: true,
+      selectedAfterPriorPreReadFailure: true,
+      outcomeBlindAtRegistration: true,
+      policyChangeBeforeRegistration: 'v4-only HK financial-route evidence changed policyHash to ' + POLICY_V4_HASH,
+      claimScope: 'residual-income-financial-global-submodel-only',
+      claimUpgrade: 'No immediate claim upgrade. This is selection-conditional exploratory evidence, not alpha-controlled confirmation; it does not alter publicClaim and cannot alone produce validated status.',
+      selectionConditional: true,
+    },
+    excludedClaims: ['full candidate validated', 'all 1119 securities validated', 'old preregistration passed', 'old 71-row residual scope passed'],
+    noOutcomeYet: { ...base.noOutcomeYet, awaitingOutcome: ledger.summary.unionSignals, note: 'All 95 global residual-income model rows were frozen from the 2026-12-24 artifact after the policy change before any 2026-12-25 outcome; no outcome has been read.' },
+    sectorMap: {
+      ...base.sectorMap,
+      file: GLOBAL_SECTOR_MAP_PATH,
+      definition: 'Single coarse Financials model domain for all 95 rows (inputs.model residual): not an SEC SIC division join for non-US rows; stage3 is a single-domain test.',
+      pointInTime: false,
+      frozenAtRegistration: true,
+    },
+    audit: { ...base.audit, script: 'scripts/research/v4-residual-income-global-prospective.mjs', writeCommand: 'node scripts/research/v4-residual-income-global-prospective.mjs --write', checkCommand: 'node scripts/research/v4-residual-income-global-prospective.mjs --check' },
+  }
+}
+
+export function writeGlobal () {
+  const ledger = buildGlobalLedger()
+  const ledgerText = JSON.stringify(ledger, null, 2) + '\n'
+  const protocol = buildGlobalProtocol(ledgerText)
+  const protocolText = JSON.stringify(protocol, null, 2) + '\n'
+  writeFileSync(resolve(ROOT, GLOBAL_SECTOR_MAP_PATH) + '.tmp', JSON.stringify(buildGlobalSectorMap(), null, 2) + '\n')
+  renameSync(resolve(ROOT, GLOBAL_SECTOR_MAP_PATH) + '.tmp', resolve(ROOT, GLOBAL_SECTOR_MAP_PATH))
+  writeFileSync(resolve(ROOT, GLOBAL_LEDGER_PATH) + '.tmp', ledgerText)
+  renameSync(resolve(ROOT, GLOBAL_LEDGER_PATH) + '.tmp', resolve(ROOT, GLOBAL_LEDGER_PATH))
+  writeFileSync(resolve(ROOT, GLOBAL_PROTOCOL_PATH) + '.tmp', protocolText)
+  renameSync(resolve(ROOT, GLOBAL_PROTOCOL_PATH) + '.tmp', resolve(ROOT, GLOBAL_PROTOCOL_PATH))
+  return { ledger, protocol }
+}
+
+export function checkGlobal () {
+  const ledgerText = readText(GLOBAL_LEDGER_PATH)
+  const protocolText = readText(GLOBAL_PROTOCOL_PATH)
+  const sectorText = readText(GLOBAL_SECTOR_MAP_PATH)
+  const ledger = JSON.parse(ledgerText)
+  const protocol = JSON.parse(protocolText)
+  if (ledgerText !== JSON.stringify(buildGlobalLedger(), null, 2) + '\n') throw Error('Global residual-income ledger differs from deterministic rebuild')
+  if (protocolText !== JSON.stringify(buildGlobalProtocol(ledgerText), null, 2) + '\n') throw Error('Global residual-income protocol differs from deterministic rebuild')
+  if (sectorText !== JSON.stringify(buildGlobalSectorMap(), null, 2) + '\n') throw Error('Global residual-income sector map differs from deterministic rebuild')
+  if (protocol.candidate.policySha256 !== POLICY_V4_HASH) throw Error('Global residual-income protocol candidate policy hash is stale')
+  if (protocol.protocol.baseProtocolHash !== v4ResearchProtocolHash()) throw Error('Global residual-income protocol base hash is stale')
+  if (protocol.ledger.sha256 !== sha256Text(ledgerText)) throw Error('Global residual-income protocol ledger hash mismatch')
+  if (protocol.status !== 'pre-registered-exploratory-awaiting-outcomes' || !protocol.preReadGate.passed) throw Error('Global residual-income preregistration is not pre-read passing')
+  if (protocol.confirmatory !== false || protocol.inferenceClass !== 'exploratory-post-hoc') throw Error('Global residual-income preregistration must stay explicitly non-confirmatory')
+  return { ok: true, registrationId: GLOBAL_REGISTRATION_ID, status: protocol.status, summary: ledger.summary, preReadGate: protocol.preReadGate }
+}
+
+if (process.argv[1] && process.argv[1].endsWith('v4-residual-income-global-prospective.mjs')) {
+  if (process.argv.includes('--write')) {
+    const { ledger, protocol } = writeGlobal()
+    console.log(JSON.stringify({ wrote: GLOBAL_LEDGER_PATH, protocol: GLOBAL_PROTOCOL_PATH, status: protocol.status, summary: ledger.summary, preReadGate: protocol.preReadGate }, null, 2))
+  } else if (process.argv.includes('--check')) {
+    console.log(JSON.stringify(checkGlobal(), null, 2))
+  } else {
+    console.error('Use --write or --check')
+    process.exitCode = 2
+  }
+}

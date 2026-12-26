@@ -1,0 +1,203 @@
+{
+  "schemaVersion": 1,
+  "role": "v4-residual-income-global-prospective-preregistration",
+  "registrationId": "v4-residual-income-global-prospective-2026-12-26",
+  "status": "pre-registered-exploratory-awaiting-outcomes",
+  "promoted": false,
+  "publicClaim": "research-preview",
+  "supersedes": null,
+  "claimEffect": "No claim upgrade. This is an outcome-unseen post-hoc exploratory global residual-income registration; old registrations remain superseded; public claim stays research-preview.",
+  "registeredAt": "2026-12-26T01:35:11.000Z",
+  "decisionAt": "2026-12-25",
+  "candidate": {
+    "id": "symmetricBlend",
+    "policyVersion": "v4",
+    "policySha256": "04c9ce7719231358738ca61b12d69c196af325e1617569d114110a711d528be4",
+    "signalRule": "v4.status=ok && inputs.pointEstimateAllowed=true && marginOfSafety > 0",
+    "comparisonRule": "v4.status=ok && inputs.pointEstimateAllowed=true && finite marginOfSafety",
+    "submodel": "residual-income-global"
+  },
+  "baseline": {
+    "id": "v3",
+    "policyVersion": "v3",
+    "policyHash": "5c2a3859dd7605cbdce1076d1ed58e1f362f61bfed41c859fcfca83458c9a91b",
+    "signalRule": "v3.status=ok && finite marginOfSafety && marginOfSafety > 0",
+    "comparisonRule": "v3.status=ok && finite marginOfSafety"
+  },
+  "protocol": {
+    "baseVersion": "v4",
+    "baseProtocolHash": "d8f9ebd3613b3588cf632433c4f37a11c07b96e2f7d95048da4ea5adf4261c7c",
+    "baseProtocolFile": "scripts/research/v4-research-protocol.mjs",
+    "stage3Addendum": {
+      "file": "scripts/research/v4-stage3-subgroup.mjs",
+      "sha256": "d01126e8d2c4fbce6233eef4952f30c1da0ecb72c30f47a20d5e9e7bf4f8a3fa",
+      "minimumSubgroupSize": 5,
+      "maximumSubgroupOverturnRegression": 0.05,
+      "underpoweredSectorsNeutral": true,
+      "allUnderpoweredRequiresOtherGates": true
+    }
+  },
+  "ledger": {
+    "file": "scripts/research/v4-residual-income-global-prospective-ledger-2026-12-26.json",
+    "sha256": "08cf4af6c6c6275eda06e34eaa036402fa299cf53a555d603e61a5914a953dc4",
+    "rows": 95
+  },
+  "sectorMap": {
+    "file": "scripts/research/v4-residual-income-global-sector-map-2026-12-26.json",
+    "sha256": "710ff4c42f5c1b19eb3278475d0b9991337abb6a028808f2a495d7790f883328",
+    "definition": "Single coarse Financials model domain for all 95 rows (inputs.model residual): not an SEC SIC division join for non-US rows; stage3 is a single-domain test.",
+    "pointInTime": false,
+    "frozenAtRegistration": true
+  },
+  "independence": {
+    "releaseSampleDecisionAt": "2015-12-31",
+    "decisionDateDifferentFromRelease": true,
+    "rule": "Outcome window begins after 2026-12-25 and no outcome has been read. This is a post-hoc global model-domain subset of the same 2026 snapshot after the 2026-12-26 HK route-evidence policy change; it is not a new untouched historical cohort.",
+    "outcomeUnseen": true,
+    "historicalBlindSample": false,
+    "prospectiveOnly": true,
+    "noPostEntryOutcomeAtRegistration": true
+  },
+  "outcome": {
+    "minimumElapsedYears": 10,
+    "firstAnnualYearRule": "first ten consecutive fiscal years ending after the frozen per-row priceDate; first annual report as filed; later amendments and restatements excluded",
+    "priceRule": "the frozen unadjusted entry quote in this 95-row ledger: v4.price and v4.priceDate (identical to v3.price and v3.priceDate for all 95 rows)",
+    "cashDefinition": "cfo-minus-capex-divided-by-fixed-entry-shares-outstanding",
+    "discountRateDefinition": "frozen-v3-policyDiscountRate-of-decision-date-DGS10-fixed-throughout-the-horizon",
+    "timingDefinition": "actual-days-from-entryAt-to-fiscal-year-end-divided-by-365.25",
+    "classificationDefinition": {
+      "supported": "entry-price-less-than-or-equal-to-explicit-operating-value",
+      "overturned": "entry-price-strictly-greater-than-total-operating-value",
+      "continuationDependent": "entry-price-above-explicit-operating-value-but-less-than-or-equal-to-total-operating-value",
+      "insufficientEvidence": "missing-ten-year-cash-corporate-action-lineage-or-unavailable-outcome; never-counted-as-supported"
+    },
+    "corporateActionDefinition": "attribute-cash-to-entry-shares-using-a-separate-delisting-merger-spin-off-ledger; unresolved-lineage-is-insufficient-evidence",
+    "missingOutcomeRule": "Keep every row and every signal. Missing or unverifiable evidence stays unresolved; it is never imputed, replaced or removed.",
+    "earliestFormalReadAt": "2036-12-25",
+    "interimCheckpoints": [
+      "2027-12-25",
+      "2029-12-25",
+      "2031-12-25"
+    ],
+    "interimRule": "Interim checkpoints are descriptive only and cannot pass, fail, or change the formal read.",
+    "outcomeRead": null,
+    "outcomesResolved": 0
+  },
+  "estimand": {
+    "primary": "Within the global residual-income financial submodel only: baseline v3 primaryRate minus candidate symmetricBlend primaryRate among outcome-resolved signals at the one mature read.",
+    "primaryDefinition": "overturned / (supported + overturned + continuation-dependent) among each model's outcome-resolved signals",
+    "paired": "issuer-cluster bootstrap over rows where both arms are outcome-resolved; one-sided 95% lower bound must be >= 0 while point estimate must be > 0",
+    "clusters": "issuer cluster: eight A/H cross-listed groups share issuerKey; otherwise one symbol per cluster. 95 rows collapse to 87 issuer clusters.",
+    "bootstrapReplicates": 2000,
+    "bootstrapSeed": 7795529,
+    "oneSidedConfidence": 0.95,
+    "claimUpgrade": "None from this post-hoc exploratory plan. Even if all gates pass, it supports only this scoped analysis after fresh independent review; a validated claim needs new confirmatory evidence.",
+    "scope": "Global residual-income model domain only; do not generalize to the full 1119-row candidate."
+  },
+  "gates": {
+    "minimumResolvedSignals": 7,
+    "maximumUnresolvedShare": 0.25,
+    "economicMargin": 0.02,
+    "oneSidedConfidence": 0.95,
+    "maximumRefusalRate": 0.25,
+    "maximumMissedOpportunityRegression": 0.05,
+    "maximumSubgroupOverturnRegression": 0.05,
+    "minimumSubgroupSize": 2,
+    "minimumSectorSignals": 5,
+    "minimumPaired": 20,
+    "maximumSubgroupRegression": 0.05,
+    "comparisonCoverageSizing": "at-least-baseline-comparisons-minus-the-larger-of-five-issuers-or-five-percent",
+    "maximumCoverageLoss": 0.05,
+    "bootstrapReplicates": 2000,
+    "bootstrapSeed": 7795529
+  },
+  "preReadGate": {
+    "status": "pre-read-evaluated",
+    "outcomeDependent": false,
+    "passed": true,
+    "checks": [
+      {
+        "gate": "maximumRefusalRate",
+        "passed": true,
+        "observed": 0.1579,
+        "maximum": 0.25
+      },
+      {
+        "gate": "coverageNonInferiority",
+        "passed": true,
+        "observed": 0,
+        "minimum": -0.05
+      },
+      {
+        "gate": "comparisonCoverageNonInferiority",
+        "passed": true,
+        "observed": 0,
+        "minimum": -5
+      }
+    ],
+    "blockers": [],
+    "pendingOutcomeDependentGates": [
+      "minimumResolvedSignals",
+      "maximumUnresolvedShare",
+      "economicMargin",
+      "maximumMissedOpportunityRegression",
+      "minimumPaired",
+      "pairedNull",
+      "maximumSubgroupOverturnRegression",
+      "minimumSectorSignals"
+    ]
+  },
+  "stoppingRule": "Do not read or score before the first complete ten-fiscal-year window; read once; no threshold, cohort or denominator changes.",
+  "noOutcomeYet": {
+    "outcomesResolved": 0,
+    "awaitingOutcome": 30,
+    "latestFiscalPeriodInSnapshot": "2026-12",
+    "decisionAt": "2026-12-25",
+    "note": "All 95 global residual-income model rows were frozen from the 2026-12-24 artifact after the policy change before any 2026-12-25 outcome; no outcome has been read."
+  },
+  "audit": {
+    "script": "scripts/research/v4-residual-income-global-prospective.mjs",
+    "writeCommand": "node scripts/research/v4-residual-income-global-prospective.mjs --write",
+    "checkCommand": "node scripts/research/v4-residual-income-global-prospective.mjs --check",
+    "sourceHashCheck": "Rebuild ledger and protocol from current artifacts and compare exact bytes; never re-fetch the network or outcomes."
+  },
+  "confirmatory": false,
+  "inferenceClass": "exploratory-post-hoc",
+  "inferenceWarning": "The global residual-income scope is a post-hoc model-domain slice after an earlier pre-read failure and after an evidence-driven policy change. Selection-conditional gates are not a fresh confirmatory alpha; this plan cannot by itself produce a validated claim.",
+  "scope": {
+    "id": "residual-income-financial-global",
+    "selectionRule": "All current v4 artifact entries with inputs.model === 'residual' (95 rows, 80 valued/15 refused), no outcome-based filter.",
+    "postHoc": true,
+    "exploratorySubmodelClaimOnly": true,
+    "prior": {
+      "oldFullCohortRegistrationId": "v4-current-candidate-prospective-2026-12-25",
+      "oldResidualRegistrationId": "v4-residual-income-prospective-2026-12-25",
+      "priorPolicyHash": "dece54a8c987e6477f6daa81b378b4dbf9b0eabe94a5bbbbe29d79f05256aa3d",
+      "supersededByPolicyHash": "04c9ce7719231358738ca61b12d69c196af325e1617569d114110a711d528be4",
+      "note": "Both prior registrations bind old policyHash and are superseded; their outcome rows are not scored. This is a new global model-domain scope after the 2026-12-26 v4-only HK financial-route evidence reform."
+    },
+    "note": "Post-hoc model-domain scope, not an untouched independent sample. One outcome window after 2026-12-25; no outcome read."
+  },
+  "relationshipToPrior": {
+    "oldFullCohortRegistrationId": "v4-current-candidate-prospective-2026-12-25",
+    "oldResidualRegistrationId": "v4-residual-income-prospective-2026-12-25",
+    "bothSupersededByPolicyHash": "04c9ce7719231358738ca61b12d69c196af325e1617569d114110a711d528be4",
+    "noRescoringOfOldRegistrations": true,
+    "priorLedgersUnchanged": true
+  },
+  "disclosure": {
+    "postHocScope": true,
+    "selectedAfterPriorPreReadFailure": true,
+    "outcomeBlindAtRegistration": true,
+    "policyChangeBeforeRegistration": "v4-only HK financial-route evidence changed policyHash to 04c9ce7719231358738ca61b12d69c196af325e1617569d114110a711d528be4",
+    "claimScope": "residual-income-financial-global-submodel-only",
+    "claimUpgrade": "No immediate claim upgrade. This is selection-conditional exploratory evidence, not alpha-controlled confirmation; it does not alter publicClaim and cannot alone produce validated status.",
+    "selectionConditional": true
+  },
+  "excludedClaims": [
+    "full candidate validated",
+    "all 1119 securities validated",
+    "old preregistration passed",
+    "old 71-row residual scope passed"
+  ]
+}
