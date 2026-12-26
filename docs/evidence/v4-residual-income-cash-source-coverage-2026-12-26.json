@@ -1,0 +1,261 @@
+{
+  "schemaVersion": 1,
+  "role": "v4-residual-income-cash-source-coverage",
+  "generatedAt": "2026-12-26",
+  "window": {
+    "from": "2016",
+    "to": "2025",
+    "purpose": "Source-depth audit only; this is not an outcome window and no outcome was read."
+  },
+  "source": {
+    "evidence": "scripts/research/v4-evidence/v4-residual-income-akshare-cashflows-2026-12-26.json",
+    "evidenceSha256": "1bbaad0a83f2f79529056964a15ed9fc4d0e81abae66590c11041b4afc1f0b24",
+    "akshare": "1.17.31",
+    "fetchedAt": "2026-12-26T02:40:05Z",
+    "fieldMappings": {
+      "aShare": "REPORT_TYPE=年报; NETCASH_OPERATE and CONSTRUCT_LONG_ASSET, both non-null by year",
+      "hk": "annual STD_ITEM_NAME 经营业务现金净额 and 购建固定资产, both non-null by year; raw capex sign retained"
+    },
+    "caveat": "Raw provider-normalized statement amounts, not yet adjusted for shares, currency, as-filed revisions, fiscal-calendar alignment or corporate actions. No snapshot write yet."
+  },
+  "summary": {
+    "nonUsRowsFetched": 24,
+    "fetchErrors": 0,
+    "complete2016to2025": 20,
+    "incomplete2016to2025": 4,
+    "candidateSignals": 21,
+    "candidateSignalsComplete2016to2025": 19,
+    "candidateSignalsIncomplete2016to2025": 2
+  },
+  "byExchange": {
+    "HKSE": {
+      "rows": 10,
+      "complete": 6,
+      "candidateSignals": 8,
+      "candidateSignalsComplete": 6
+    },
+    "SHSE": {
+      "rows": 13,
+      "complete": 13,
+      "candidateSignals": 12,
+      "candidateSignalsComplete": 12
+    },
+    "SZSE": {
+      "rows": 1,
+      "complete": 1,
+      "candidateSignals": 1,
+      "candidateSignalsComplete": 1
+    }
+  },
+  "details": [
+    {
+      "symbol": "HKSE:00005",
+      "kind": "hk",
+      "candidateSignal": false,
+      "complete2016to2025": false,
+      "missingYears": [
+        "2020"
+      ],
+      "recordCount": 52
+    },
+    {
+      "symbol": "HKSE:00939",
+      "kind": "hk",
+      "candidateSignal": true,
+      "complete2016to2025": true,
+      "missingYears": [],
+      "recordCount": 48
+    },
+    {
+      "symbol": "HKSE:01288",
+      "kind": "hk",
+      "candidateSignal": true,
+      "complete2016to2025": true,
+      "missingYears": [],
+      "recordCount": 38
+    },
+    {
+      "symbol": "HKSE:01299",
+      "kind": "hk",
+      "candidateSignal": false,
+      "complete2016to2025": false,
+      "missingYears": [
+        "2018"
+      ],
+      "recordCount": 36
+    },
+    {
+      "symbol": "HKSE:01398",
+      "kind": "hk",
+      "candidateSignal": true,
+      "complete2016to2025": true,
+      "missingYears": [],
+      "recordCount": 46
+    },
+    {
+      "symbol": "HKSE:02318",
+      "kind": "hk",
+      "candidateSignal": true,
+      "complete2016to2025": false,
+      "missingYears": [
+        "2016",
+        "2017",
+        "2018",
+        "2019",
+        "2020"
+      ],
+      "recordCount": 30
+    },
+    {
+      "symbol": "HKSE:02601",
+      "kind": "hk",
+      "candidateSignal": true,
+      "complete2016to2025": true,
+      "missingYears": [],
+      "recordCount": 40
+    },
+    {
+      "symbol": "HKSE:02628",
+      "kind": "hk",
+      "candidateSignal": true,
+      "complete2016to2025": false,
+      "missingYears": [
+        "2017",
+        "2018",
+        "2020",
+        "2023",
+        "2024",
+        "2025"
+      ],
+      "recordCount": 42
+    },
+    {
+      "symbol": "HKSE:03328",
+      "kind": "hk",
+      "candidateSignal": true,
+      "complete2016to2025": true,
+      "missingYears": [],
+      "recordCount": 48
+    },
+    {
+      "symbol": "HKSE:03988",
+      "kind": "hk",
+      "candidateSignal": true,
+      "complete2016to2025": true,
+      "missingYears": [],
+      "recordCount": 44
+    },
+    {
+      "symbol": "SHSE:600000",
+      "kind": "a-share",
+      "candidateSignal": true,
+      "complete2016to2025": true,
+      "missingYears": [],
+      "recordCount": 26
+    },
+    {
+      "symbol": "SHSE:600016",
+      "kind": "a-share",
+      "candidateSignal": true,
+      "complete2016to2025": true,
+      "missingYears": [],
+      "recordCount": 25
+    },
+    {
+      "symbol": "SHSE:600030",
+      "kind": "a-share",
+      "candidateSignal": false,
+      "complete2016to2025": true,
+      "missingYears": [],
+      "recordCount": 27
+    },
+    {
+      "symbol": "SHSE:600036",
+      "kind": "a-share",
+      "candidateSignal": true,
+      "complete2016to2025": true,
+      "missingYears": [],
+      "recordCount": 25
+    },
+    {
+      "symbol": "SHSE:601166",
+      "kind": "a-share",
+      "candidateSignal": true,
+      "complete2016to2025": true,
+      "missingYears": [],
+      "recordCount": 23
+    },
+    {
+      "symbol": "SHSE:601288",
+      "kind": "a-share",
+      "candidateSignal": true,
+      "complete2016to2025": true,
+      "missingYears": [],
+      "recordCount": 20
+    },
+    {
+      "symbol": "SHSE:601318",
+      "kind": "a-share",
+      "candidateSignal": true,
+      "complete2016to2025": true,
+      "missingYears": [],
+      "recordCount": 23
+    },
+    {
+      "symbol": "SHSE:601328",
+      "kind": "a-share",
+      "candidateSignal": true,
+      "complete2016to2025": true,
+      "missingYears": [],
+      "recordCount": 21
+    },
+    {
+      "symbol": "SHSE:601398",
+      "kind": "a-share",
+      "candidateSignal": true,
+      "complete2016to2025": true,
+      "missingYears": [],
+      "recordCount": 23
+    },
+    {
+      "symbol": "SHSE:601601",
+      "kind": "a-share",
+      "candidateSignal": true,
+      "complete2016to2025": true,
+      "missingYears": [],
+      "recordCount": 22
+    },
+    {
+      "symbol": "SHSE:601628",
+      "kind": "a-share",
+      "candidateSignal": true,
+      "complete2016to2025": true,
+      "missingYears": [],
+      "recordCount": 23
+    },
+    {
+      "symbol": "SHSE:601939",
+      "kind": "a-share",
+      "candidateSignal": true,
+      "complete2016to2025": true,
+      "missingYears": [],
+      "recordCount": 23
+    },
+    {
+      "symbol": "SHSE:601988",
+      "kind": "a-share",
+      "candidateSignal": true,
+      "complete2016to2025": true,
+      "missingYears": [],
+      "recordCount": 21
+    },
+    {
+      "symbol": "SZSE:000001",
+      "kind": "a-share",
+      "candidateSignal": true,
+      "complete2016to2025": true,
+      "missingYears": [],
+      "recordCount": 28
+    }
+  ]
+}

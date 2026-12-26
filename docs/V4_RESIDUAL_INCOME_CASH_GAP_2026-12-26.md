@@ -25,14 +25,17 @@
 3. 缺失的不只是 `capex` 字段；HK/A 的整个 OCF 序列也没进入 snapshot。因此下一步应新增/接入可追溯的 financial cash-flow 数据源（年度 as-filed CFO、capex、股数），然后在未读 outcome 前更新 snapshot/lineage 并重新审计；不能靠把缺失当0、用 EPS 代替现金流或删掉门禁。
 4. 在该数据补齐前，新 registration 仍只是 outcome-unseen、exploratory；`confirmatory=false`，不构成 validated claim。
 
-## 数据源探测（仍非补齐）
+## akshare 年度现金流 source fetch（仍非 snapshot 补齐）
 
-使用本机已装 `akshare 1.17.31`（仅探测、未写入 snapshot）确认：
+使用本机 `akshare 1.17.31` 对 **全部24家非US residual-income 发行人** 拉取并落盘年度现金流原始行（0 errors；evidence `scripts/research/v4-evidence/v4-residual-income-akshare-cashflows-2026-12-26.json`，SHA-256 `1bbaad0a…`；fetch script `scripts/research/v4-residual-income-cash-source-fetch.py`）。
 
-- A 股 `stock_cash_flow_sheet_by_report_em(symbol='SH600036')` 有 `REPORT_TYPE='年报'`，并返回 `NETCASH_OPERATE`、`CONSTRUCT_LONG_ASSET`。例：FY2025 `NETCASH_OPERATE=451,457,000,000`、`CONSTRUCT_LONG_ASSET=28,141,000,000`（原始合并报表金额，读取时仍须确认币种、股数与 as-filed 期限）。
-- HK `stock_financial_hk_report_em(stock='00939',symbol='现金流量表',indicator='年度')` 有年度 `经营业务现金净额`、`购建固定资产`。例：FY2025 `经营业务现金净额=2,101,242,000,000`、`购建固定资产=-23,564,000,000`（保留原符号；是否为 capex 及每股换算仍待核）。
+- A股：`stock_cash_flow_sheet_by_report_em(symbol=SH/SZ code)`，筛 `REPORT_TYPE='年报'`，读 `NETCASH_OPERATE`、`CONSTRUCT_LONG_ASSET`；例 SHSE:600036 FY2025 为 451,457,000,000 / 28,141,000,000 元。
+- HK：`stock_financial_hk_report_em(stock,symbol='现金流量表',indicator='年度')`，读 `经营业务现金净额`、`购建固定资产`；例 HKSE:00939 FY2025 为 2,101,242,000,000 / -23,564,000,000（保留原符号）。
+- **2016–2025 十年同时有 OCF 与 购建固定资产 的覆盖**：24家非US中 20/24 完整；21个非US候选信号中 **19/21** 完整（SHSE 12/12、SZSE 1/1、HKSE 6/8）。相对上一节 snapshot 的 0 个候选 FCF，这证明原始表状数据有实质覆盖——**但还不是 outcome、也不是 per-share 数据**。
+- 剩余不完整候选：`HKSE:02318` 缺 2016–2020；`HKSE:02628` 缺 2017、2018、2020、2023、2024、2025（均缺 `购建固定资产`，不是可随便当0）。另两家非候选 HK 也各缺一年。
+- 本窗口仅是**数据源深度审计**，不是 outcome window；没有 outcome 被读。该宽口径未包含“购建无形资产及其他资产”等项目，也未做股数换算、币种/单位、as-filed 修订与公司行动归属、抽样复核或写入 snapshot。
 
-这说明原始报表数据源存在，不能把上一节「snapshot 缺字段」误解成“完全无来源”；但到本轮为止**还未**证明 24 家非 US 均有 10 年一致、可比、可归属的 OCF/capex、股数序列，也还没有更新 snapshot 或用它生成 outcome。若要继续：写专用加载器/缓存，逐期保留 filing/form/日期/币种/单位与原始字段，按股数换每股且独立抽样复核；在未读 outcome 前单独冻结，不覆盖已注册 protocol 的口径。
+结论：从“来源未知”前进到“已确认原始来源可覆盖19/30候选信号的十年 OCF+capex 深度”，但到 **23/30 候选 resolved** 的 outcome 门槛仍差至少4个；9个美国候选的 snapshot 仍无 capex。下一步须完成 per-share/lineage 转换与一致性校验，并处理2家HK和9家US的 capex 缺口；不能把上述 raw fetch 直接当 outcome 或覆盖门禁通过。
 
 ## 文件
 
@@ -40,5 +43,6 @@
 - 摘要：`docs/evidence/v4-residual-income-cash-gap-2026-12-26.json`
 - 预注册 ledger：`scripts/research/v4-residual-income-global-prospective-ledger-2026-12-26.json`
 - 相关协议：`scripts/research/v4-residual-income-global-prospective-protocol-2026-12-26.json`
+- 获取/覆盖审计：`scripts/research/v4-residual-income-cash-source-fetch.py`、`scripts/research/v4-residual-income-cash-source-coverage.mjs`、`docs/evidence/v4-residual-income-cash-source-coverage-2026-12-26.json`
 
-复跑：`npm run research:v4:residual-income-cash-gap:check`；`npx vitest run tests/unit/v4-residual-income-cash-gap.test.js`。
+复跑：`npm run research:v4:residual-income-cash-gap:check`；`npm run research:v4:residual-income-cash-source-coverage:check`；对应 unit tests。
