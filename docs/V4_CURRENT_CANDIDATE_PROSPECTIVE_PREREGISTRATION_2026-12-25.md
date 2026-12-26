@@ -1,5 +1,7 @@
 # V4 当前候选：新的前瞻预注册样本（2026-12-25）
 
+> **2026-12-26 superseded：** v4-only HK financial-route evidence 改革将 policyHash 从 `dece54a8…` 改为 `04c9ce77…`。本文件仍是旧的 `dece…` 失败预注册，`checkProspective()` 返回 `supersededByPolicyHash`；不得对新政策重绑、重评分或宣称已验证。
+
 状态：**已冻结、结果未见、预读门失败；不是验证通过，也没有改变公开 claim。** 当前 `policyHash` 是 `dece54a8…`，而 `public/research/v4-research-validation.json` 仍绑定旧 `bfd058cf…`、仍为 `blocked`。本文件没有改写那份旧验证。
 
 ## 1. 为什么是新的前瞻样本

@@ -9,12 +9,16 @@ const read = (path) => JSON.parse(readFileSync(path, 'utf8'))
 const sha = (path) => createHash('sha256').update(readFileSync(path)).digest('hex')
 const ledger = read(PROSPECTIVE_LEDGER_PATH)
 const protocol = read(PROSPECTIVE_PROTOCOL_PATH)
+const FROZEN_POLICY_SHA256 = 'dece54a8c987e6477f6daa81b378b4dbf9b0eabe94a5bbbbe29d79f05256aa3d'
+const FROZEN_V4_SHA256 = 'b60cffabd277da66b97531d1b18713e73f6e6904d7fe66ae046e17ded4cb858a'
 
 describe('current candidate prospective preregistration', () => {
   it('freezes all SEC-CIK-linked US rows and the current candidate policy', () => {
-    expect(ledger.candidate.policySha256).toBe(POLICY_V4_HASH)
+    expect(ledger.candidate.policySha256).toBe(FROZEN_POLICY_SHA256)
+    expect(ledger.candidate.policySha256).not.toBe(POLICY_V4_HASH)
     expect(ledger.candidate.id).toBe('symmetricBlend')
-    expect(ledger.sources.v4.sha256).toBe(sha('public/data/intrinsic/v4.json'))
+    expect(ledger.sources.v4.sha256).toBe(FROZEN_V4_SHA256)
+    expect(ledger.sources.v4.sha256).not.toBe(sha('public/data/intrinsic/v4.json'))
     expect(ledger.sources.v3.sha256).toBe(sha('public/data/intrinsic/v3-current.json'))
     expect(ledger.summary).toMatchObject({
       universe: 1010,
@@ -47,7 +51,7 @@ describe('current candidate prospective preregistration', () => {
   })
 
   it('binds the frozen ledger to the current protocol and announces the pre-read blocker', () => {
-    expect(protocol.candidate.policySha256).toBe(POLICY_V4_HASH)
+    expect(protocol.candidate.policySha256).toBe(FROZEN_POLICY_SHA256)
     expect(protocol.protocol.baseProtocolHash).toBe(v4ResearchProtocolHash())
     expect(protocol.protocol.stage3Addendum.minimumSubgroupSize).toBe(5)
     expect(protocol.gates.minimumSectorSignals).toBe(5)
@@ -73,6 +77,8 @@ describe('current candidate prospective preregistration', () => {
     expect(result.ok).toBe(true)
     expect(result.registrationId).toBe('v4-current-candidate-prospective-2026-12-25')
     expect(result.status).toBe('pre-registered-pre-read-gate-failed')
+    expect(result.supersededByPolicyHash).toBe(POLICY_V4_HASH)
+    expect(result.recordedPolicySha256).toBe(FROZEN_POLICY_SHA256)
     const validation = read('public/research/v4-research-validation.json')
     expect(validation.releaseCandidatePolicySha256).not.toBe(POLICY_V4_HASH)
     expect(validation.status).toBe('blocked')

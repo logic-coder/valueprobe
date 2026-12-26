@@ -9,6 +9,7 @@ import { ownerCashBridge } from './ownerCashBridge.js'
 import { ownerCashCapexEnvelope } from './ownerCashCapexEnvelope.js'
 import { costOfEquityDiagnostic } from './costOfEquityDiagnostic.js'
 import { costOfEquityTriangulation } from './costOfEquityTriangulation.js'
+import { V4_FINANCIAL_ROUTE_EVIDENCE } from '../config/v4FinancialRouteEvidence.js'
 import marketBetaEvidence from '../data/costEquityBetaEvidence.json'
 
 export const V4_POLICY = Object.freeze({
@@ -108,19 +109,21 @@ export function payoutCoverage (annual = []) {
   }
 }
 
-export function routeEvidence (stock, annual = []) {
+export function routeEvidence (stock, annual = [], financialRouteEvidence = V4_FINANCIAL_ROUTE_EVIDENCE) {
   const rows = Array.isArray(annual) ? annual : []
   const has = (field) => rows.some((row) => finite(row?.[field]) !== null)
   const revenue = has('revenue_per_share')
   const operating = has('operating_income_per_share')
   const cash = has('free_cash_flow_per_share')
-  const basis = stock?.classification_basis || 'none'
-  const financial = stock?.financial_institution === true
+  const v4Evidence = stock?.exchange_ && stock?.symbol ? financialRouteEvidence[stock.exchange_ + ':' + stock.symbol] ?? null : null
+  const basis = v4Evidence ? 'industry' : (stock?.classification_basis || 'none')
+  const financial = stock?.financial_institution === true || v4Evidence?.financial === true
   const verifiedFinancial = basis === 'industry' || basis === 'ocf'
   const verifiedOwner = basis === 'industry' || (revenue && (operating || cash))
   return {
     financial,
     basis,
+    ...(v4Evidence ? { v4FinancialRouteEvidence: v4Evidence } : {}),
     confidence: (financial ? verifiedFinancial : verifiedOwner) ? 'verified' : 'unverified',
     accountingEvidence: { revenue, operatingIncome: operating, freeCashFlow: cash },
   }
@@ -547,6 +550,7 @@ export function evaluateV4 (prepared, { v3, roe: roeOverride = null, rates = nul
       reportingCurrencySource: statement.source,
       valuationCurrency: valuation.code,
       valuationCurrencySource: valuation.source,
+      ...(route.v4FinancialRouteEvidence ? { v4FinancialRouteEvidence: route.v4FinancialRouteEvidence } : {}),
       discountRate: r,
       terminalGrowthRate: terminal,
       terminalGrowthRequested: terminalRequested,

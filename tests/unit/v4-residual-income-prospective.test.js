@@ -9,6 +9,7 @@ const read = (path) => JSON.parse(readFileSync(path, 'utf8'))
 const sha = (path) => createHash('sha256').update(readFileSync(path)).digest('hex')
 const ledger = read(SUBMODEL_LEDGER_PATH)
 const protocol = read(SUBMODEL_PROTOCOL_PATH)
+const FROZEN_POLICY_SHA256 = 'dece54a8c987e6477f6daa81b378b4dbf9b0eabe94a5bbbbe29d79f05256aa3d'
 
 describe('residual-income submodel prospective preregistration', () => {
   it('freezes the 71-row residual-income model scope and passes all observable pre-read gates', () => {
@@ -47,7 +48,8 @@ describe('residual-income submodel prospective preregistration', () => {
     expect(protocol.amendment.membershipUnchanged).toBe(true)
     expect(protocol.preReadGate.passed).toBe(true)
     expect(protocol.preReadGate.blockers).toEqual([])
-    expect(protocol.candidate.policySha256).toBe(POLICY_V4_HASH)
+    expect(protocol.candidate.policySha256).toBe(FROZEN_POLICY_SHA256)
+    expect(protocol.candidate.policySha256).not.toBe(POLICY_V4_HASH)
     expect(protocol.protocol.baseProtocolHash).toBe(v4ResearchProtocolHash())
     expect(protocol.audit.script).toBe('scripts/research/v4-residual-income-prospective.mjs')
     expect(protocol.estimand.clusters).toContain('71 distinct CIK issuer clusters')
@@ -69,7 +71,8 @@ describe('residual-income submodel prospective preregistration', () => {
   })
 
   it('rebuilds byte-for-byte and keeps the original failed registration unchanged', () => {
-    expect(checkSubmodel()).toMatchObject({ ok: true, status: 'pre-registered-exploratory-awaiting-outcomes' })
+    const check = checkSubmodel()
+    expect(check).toMatchObject({ ok: true, status: 'pre-registered-exploratory-awaiting-outcomes', supersededByPolicyHash: POLICY_V4_HASH, recordedPolicySha256: FROZEN_POLICY_SHA256 })
     const original = read('scripts/research/v4-current-candidate-prospective-protocol-2026-12-25.json')
     expect(original.status).toBe('pre-registered-pre-read-gate-failed')
     expect(original.preReadGate.passed).toBe(false)

@@ -59,9 +59,9 @@ describe('CAPM beta cost-of-equity diagnostic', () => {
   it('covers every valued listing and leaves refused/headline results alone', () => {
     expect(valued).toHaveLength(937)
     expect(refused).toHaveLength(182)
-    expect(valued.filter((entry) => entry.inputs.comparability === 'comparable')).toHaveLength(190)
-    expect(valued.filter((entry) => entry.inputs.pointEstimateAllowed)).toHaveLength(190)
-    expect(valued.filter((entry) => entry.marginOfSafety !== null)).toHaveLength(187)
+    expect(valued.filter((entry) => entry.inputs.comparability === 'comparable')).toHaveLength(200)
+    expect(valued.filter((entry) => entry.inputs.pointEstimateAllowed)).toHaveLength(200)
+    expect(valued.filter((entry) => entry.marginOfSafety !== null)).toHaveLength(197)
     expect(valued.every((entry) => entry.inputs.costOfEquityDiagnostic)).toBe(true)
     expect(refused.every((entry) => !entry.inputs.costOfEquityDiagnostic)).toBe(true)
     const counts = {}

@@ -8,8 +8,8 @@ describe('v4 evidence-gap ledger', () => {
     const s = ledger.summary
     expect(s.universe).toBe(1119)
     expect(s.valued).toBe(937)
-    expect(s.pointEstimateAllowed).toBe(190)
-    expect(s.nonPoint).toBe(747)
+    expect(s.pointEstimateAllowed).toBe(200)
+    expect(s.nonPoint).toBe(737)
     expect(s.scenario + s.nonComparable).toBe(s.nonPoint)
     expect(ledger.records).toHaveLength(s.nonPoint)
     expect(ledger.records.every((record) => record.blockers.length > 0)).toBe(true)
@@ -17,13 +17,13 @@ describe('v4 evidence-gap ledger', () => {
     expect(Object.values(s.singleBlockerCounts).reduce((a, b) => a + b, 0)).toBe(s.singleBlocker)
     expect(s.pointCeilingIfEverySingleBlockerIsResolved).toBe(s.pointEstimateAllowed + s.singleBlocker)
     expect(s.singleBlockerCounts.FUNDING_ROE_LEVEL_ONLY).toBe(128)
-    expect(s.singleBlocker).toBe(287)
+    expect(s.singleBlocker).toBe(277)
   })
 
   it('keeps the sample blocker counts next to the ledger and pins its source hashes', () => {
     expect(ledger.releaseSample).toMatchObject({ universe: 194, outputs: 134, blocked: 134 })
     expect(ledger.releaseSample.reasons.V4_RESEARCH_INPUT_MISSING).toBe(43)
-    expect(ledger.sources.policyHash).toBe('dece54a8c987e6477f6daa81b378b4dbf9b0eabe94a5bbbbe29d79f05256aa3d')
+    expect(ledger.sources.policyHash).toBe('04c9ce7719231358738ca61b12d69c196af325e1617569d114110a711d528be4')
     expect(ledger.sources.artifactSha256).toMatch(/^[0-9a-f]{64}$/)
     expect(ledger.sources.validationSha256).toMatch(/^[0-9a-f]{64}$/)
   })

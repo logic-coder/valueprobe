@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "policyVersion": "v4",
-  "policyHash": "dece54a8c987e6477f6daa81b378b4dbf9b0eabe94a5bbbbe29d79f05256aa3d",
+  "policyHash": "04c9ce7719231358738ca61b12d69c196af325e1617569d114110a711d528be4",
   "generatedAt": "2026-12-24",
   "rates": {
     "asOf": "2026-12-21",
@@ -66,7 +66,7 @@
       "BASE_QUALITY_REDUCED": 75,
       "BASE_CASH_CONFIRMED": 8,
       "CASH_UNAVAILABLE": 124,
-      "ROUTE_UNVERIFIED": 16,
+      "ROUTE_UNVERIFIED": 6,
       "MODEL_DISAGREEMENT": 255,
       "TINY_PRICED_BASE": 67,
       "PAYOUT_DERIVED": 769,
@@ -128,7 +128,7 @@
       },
       "reasons": [],
       "aPointEstimateAllowed": true,
-      "hPointEstimateAllowed": false
+      "hPointEstimateAllowed": true
     },
     {
       "id": "PING_AN",
@@ -168,7 +168,7 @@
         "EPS_BASIS"
       ],
       "aPointEstimateAllowed": true,
-      "hPointEstimateAllowed": false
+      "hPointEstimateAllowed": true
     },
     {
       "id": "BYD",
@@ -248,7 +248,7 @@
       },
       "reasons": [],
       "aPointEstimateAllowed": true,
-      "hPointEstimateAllowed": false
+      "hPointEstimateAllowed": true
     },
     {
       "id": "CHINA_LIFE",
@@ -286,7 +286,7 @@
       },
       "reasons": [],
       "aPointEstimateAllowed": true,
-      "hPointEstimateAllowed": false
+      "hPointEstimateAllowed": true
     },
     {
       "id": "CPIC",
@@ -324,7 +324,7 @@
       },
       "reasons": [],
       "aPointEstimateAllowed": true,
-      "hPointEstimateAllowed": false
+      "hPointEstimateAllowed": true
     },
     {
       "id": "ABC",
@@ -362,7 +362,7 @@
       },
       "reasons": [],
       "aPointEstimateAllowed": true,
-      "hPointEstimateAllowed": false
+      "hPointEstimateAllowed": true
     },
     {
       "id": "BOC",
@@ -400,7 +400,7 @@
       },
       "reasons": [],
       "aPointEstimateAllowed": true,
-      "hPointEstimateAllowed": false
+      "hPointEstimateAllowed": true
     },
     {
       "id": "BOCOM",
@@ -438,7 +438,7 @@
       },
       "reasons": [],
       "aPointEstimateAllowed": true,
-      "hPointEstimateAllowed": false
+      "hPointEstimateAllowed": true
     },
     {
       "id": "SMIC",
@@ -1208,8 +1208,7 @@
       "cash": null,
       "price": 119.6,
       "priceDate": "2026-12-21",
-      "marginOfSafety": null,
-      "scenarioMarginOfSafety": -29.14,
+      "marginOfSafety": -29.14,
       "extendedBand": {
         "low": 79.31,
         "high": 103.84
@@ -1218,7 +1217,6 @@
       "warnings": [
         "NORMALIZED_EPS",
         "CASH_PERIOD_LAG",
-        "ROUTE_UNVERIFIED",
         "BASE_TREND_ADJUSTED",
         "EXCESS_ROE_EXTENDED"
       ],
@@ -1295,6 +1293,11 @@
         },
         "valuationCurrency": "HKD",
         "valuationCurrencySource": "standardized-per-share-currency",
+        "v4FinancialRouteEvidence": {
+          "industry": "bank",
+          "financial": true,
+          "source": "https://www.hsbc.com/investors/results-and-announcements/annual-report"
+        },
         "rateEvidence": {
           "currency": "HKD",
           "yieldPct": 4.98,
@@ -1375,7 +1378,7 @@
         "cashEvidence": "not-applicable",
         "externalFunding": false,
         "base": 10.3337,
-        "comparability": "scenario",
+        "comparability": "comparable",
         "freshness": {
           "generatedAt": "2026-12-24",
           "earningsDate": "2026-09-30",
@@ -1383,7 +1386,7 @@
           "ratesAsOf": "2026-12-18",
           "staleFields": []
         },
-        "pointEstimateAllowed": false,
+        "pointEstimateAllowed": true,
         "crossModelGapPct": null,
         "currencyBasis": {
           "schemaVersion": 2,
@@ -4813,8 +4816,7 @@
       "cash": null,
       "price": 10.07,
       "priceDate": "2026-12-21",
-      "marginOfSafety": null,
-      "scenarioMarginOfSafety": 34.57,
+      "marginOfSafety": 34.57,
       "extendedBand": {
         "low": 14.18,
         "high": 16.67
@@ -4822,7 +4824,6 @@
       "reasons": [],
       "warnings": [
         "CASH_PERIOD_LAG",
-        "ROUTE_UNVERIFIED",
         "BASE_TREND_ADJUSTED"
       ],
       "inputs": {
@@ -4898,6 +4899,11 @@
         },
         "valuationCurrency": "HKD",
         "valuationCurrencySource": "standardized-per-share-currency",
+        "v4FinancialRouteEvidence": {
+          "industry": "bank",
+          "financial": true,
+          "source": "http://ebank3.ccb.cn/chn/home/investor/summary/cwzy/index.shtml"
+        },
         "rateEvidence": {
           "currency": "HKD",
           "yieldPct": 4.98,
@@ -4978,7 +4984,7 @@
         "cashEvidence": "not-applicable",
         "externalFunding": false,
         "base": 1.5334,
-        "comparability": "scenario",
+        "comparability": "comparable",
         "freshness": {
           "generatedAt": "2026-12-24",
           "earningsDate": "2026-09-30",
@@ -4986,7 +4992,7 @@
           "ratesAsOf": "2026-12-18",
           "staleFields": []
         },
-        "pointEstimateAllowed": false,
+        "pointEstimateAllowed": true,
         "crossModelGapPct": null,
         "currencyBasis": {
           "schemaVersion": 2,
@@ -8275,8 +8281,7 @@
       "cash": null,
       "price": 6.7,
       "priceDate": "2026-12-21",
-      "marginOfSafety": null,
-      "scenarioMarginOfSafety": 25.72,
+      "marginOfSafety": 25.72,
       "extendedBand": {
         "low": 8.25,
         "high": 9.76
@@ -8284,7 +8289,6 @@
       "reasons": [],
       "warnings": [
         "CASH_PERIOD_LAG",
-        "ROUTE_UNVERIFIED",
         "BASE_TREND_ADJUSTED"
       ],
       "inputs": {
@@ -8360,6 +8364,11 @@
         },
         "valuationCurrency": "HKD",
         "valuationCurrencySource": "standardized-per-share-currency",
+        "v4FinancialRouteEvidence": {
+          "industry": "bank",
+          "financial": true,
+          "source": "https://www.abchina.com/cn/aboutabc/investor_relations/report/am/202603/P020260330775691624018.pdf"
+        },
         "rateEvidence": {
           "currency": "HKD",
           "yieldPct": 4.98,
@@ -8440,7 +8449,7 @@
         "cashEvidence": "not-applicable",
         "externalFunding": false,
         "base": 0.8901,
-        "comparability": "scenario",
+        "comparability": "comparable",
         "freshness": {
           "generatedAt": "2026-12-24",
           "earningsDate": "2026-09-30",
@@ -8448,7 +8457,7 @@
           "ratesAsOf": "2026-12-18",
           "staleFields": []
         },
-        "pointEstimateAllowed": false,
+        "pointEstimateAllowed": true,
         "crossModelGapPct": null,
         "currencyBasis": {
           "schemaVersion": 2,
@@ -8520,8 +8529,7 @@
       "cash": null,
       "price": 70.05,
       "priceDate": "2026-12-21",
-      "marginOfSafety": null,
-      "scenarioMarginOfSafety": -97.83,
+      "marginOfSafety": -97.83,
       "extendedBand": {
         "low": 31.62,
         "high": 39.17
@@ -8531,7 +8539,6 @@
         "STALE_DATA",
         "NORMALIZED_EPS",
         "CASH_PERIOD_LAG",
-        "ROUTE_UNVERIFIED",
         "BASE_TREND_ADJUSTED",
         "EXCESS_ROE_EXTENDED"
       ],
@@ -8608,6 +8615,11 @@
         },
         "valuationCurrency": "HKD",
         "valuationCurrencySource": "standardized-per-share-currency",
+        "v4FinancialRouteEvidence": {
+          "industry": "insurance",
+          "financial": true,
+          "source": "https://www.aia.com/content/dam/group-wise/en/docs/investor-relations/2025/AIA%20Co%20-%20Financial%20Statements%202025%20(signed).pdf"
+        },
         "rateEvidence": {
           "currency": "HKD",
           "yieldPct": 4.98,
@@ -8688,7 +8700,7 @@
         "cashEvidence": "not-applicable",
         "externalFunding": false,
         "base": 4.3319,
-        "comparability": "scenario",
+        "comparability": "comparable",
         "freshness": {
           "generatedAt": "2026-12-24",
           "earningsDate": "2026-06-30",
@@ -8698,7 +8710,7 @@
             "earnings"
           ]
         },
-        "pointEstimateAllowed": false,
+        "pointEstimateAllowed": true,
         "crossModelGapPct": null,
         "currencyBasis": {
           "schemaVersion": 2,
@@ -9108,8 +9120,7 @@
       "cash": null,
       "price": 7.71,
       "priceDate": "2026-12-21",
-      "marginOfSafety": null,
-      "scenarioMarginOfSafety": 36.12,
+      "marginOfSafety": 36.12,
       "extendedBand": {
         "low": 11.16,
         "high": 13.05
@@ -9117,7 +9128,6 @@
       "reasons": [],
       "warnings": [
         "CASH_PERIOD_LAG",
-        "ROUTE_UNVERIFIED",
         "BASE_TREND_ADJUSTED"
       ],
       "inputs": {
@@ -9193,6 +9203,11 @@
         },
         "valuationCurrency": "HKD",
         "valuationCurrencySource": "standardized-per-share-currency",
+        "v4FinancialRouteEvidence": {
+          "industry": "bank",
+          "financial": true,
+          "source": "https://icbc.com.cn/icbcltd/%e6%8a%95%e8%b5%84%e8%80%85%e5%85%b3%e7%b3%bb/%e6%8a%95%e8%b5%84%e4%bb%b7%e5%80%bc/%e6%88%91%e4%bb%ac%e7%9a%84%e6%88%90%e5%b0%b1/"
+        },
         "rateEvidence": {
           "currency": "HKD",
           "yieldPct": 4.98,
@@ -9273,7 +9288,7 @@
         "cashEvidence": "not-applicable",
         "externalFunding": false,
         "base": 1.158,
-        "comparability": "scenario",
+        "comparability": "comparable",
         "freshness": {
           "generatedAt": "2026-12-24",
           "earningsDate": "2026-09-30",
@@ -9281,7 +9296,7 @@
           "ratesAsOf": "2026-12-18",
           "staleFields": []
         },
-        "pointEstimateAllowed": false,
+        "pointEstimateAllowed": true,
         "crossModelGapPct": null,
         "currencyBasis": {
           "schemaVersion": 2,
@@ -11524,8 +11539,7 @@
       "cash": null,
       "price": 49.6,
       "priceDate": "2026-12-21",
-      "marginOfSafety": null,
-      "scenarioMarginOfSafety": 27.33,
+      "marginOfSafety": 27.33,
       "extendedBand": {
         "low": 63.1,
         "high": 74.47
@@ -11534,7 +11548,6 @@
       "warnings": [
         "REGIME_UNCERTAIN",
         "CASH_PERIOD_LAG",
-        "ROUTE_UNVERIFIED",
         "EXCESS_ROE_EXTENDED"
       ],
       "inputs": {
@@ -11610,6 +11623,11 @@
         },
         "valuationCurrency": "HKD",
         "valuationCurrencySource": "standardized-per-share-currency",
+        "v4FinancialRouteEvidence": {
+          "industry": "insurance",
+          "financial": true,
+          "source": "https://cnfin.com/announ/detail/index.html?dannoun=lcdetail&id=827890053131"
+        },
         "rateEvidence": {
           "currency": "HKD",
           "yieldPct": 4.98,
@@ -11686,7 +11704,7 @@
         "cashEvidence": "not-applicable",
         "externalFunding": false,
         "base": 7.6081,
-        "comparability": "scenario",
+        "comparability": "comparable",
         "freshness": {
           "generatedAt": "2026-12-24",
           "earningsDate": "2026-09-30",
@@ -11694,7 +11712,7 @@
           "ratesAsOf": "2026-12-18",
           "staleFields": []
         },
-        "pointEstimateAllowed": false,
+        "pointEstimateAllowed": true,
         "crossModelGapPct": null,
         "currencyBasis": {
           "schemaVersion": 2,
@@ -12495,8 +12513,7 @@
       "cash": null,
       "price": 26.06,
       "priceDate": "2026-12-21",
-      "marginOfSafety": null,
-      "scenarioMarginOfSafety": 44.09,
+      "marginOfSafety": 44.09,
       "extendedBand": {
         "low": 39.62,
         "high": 51.89
@@ -12505,7 +12522,6 @@
       "warnings": [
         "CAPPED_GROWTH",
         "CASH_PERIOD_LAG",
-        "ROUTE_UNVERIFIED",
         "BASE_TREND_ADJUSTED",
         "EXCESS_ROE_EXTENDED"
       ],
@@ -12582,6 +12598,11 @@
         },
         "valuationCurrency": "HKD",
         "valuationCurrencySource": "standardized-per-share-currency",
+        "v4FinancialRouteEvidence": {
+          "industry": "insurance",
+          "financial": true,
+          "source": "https://paper.cnstock.com/html/2026-03/27/content_2192460.htm"
+        },
         "rateEvidence": {
           "currency": "HKD",
           "yieldPct": 4.98,
@@ -12662,7 +12683,7 @@
         "cashEvidence": "not-applicable",
         "externalFunding": false,
         "base": 5.5819,
-        "comparability": "scenario",
+        "comparability": "comparable",
         "freshness": {
           "generatedAt": "2026-12-24",
           "earningsDate": "2026-09-30",
@@ -12670,7 +12691,7 @@
           "ratesAsOf": "2026-12-18",
           "staleFields": []
         },
-        "pointEstimateAllowed": false,
+        "pointEstimateAllowed": true,
         "crossModelGapPct": null,
         "currencyBasis": {
           "schemaVersion": 2,
@@ -12742,8 +12763,7 @@
       "cash": null,
       "price": 22.06,
       "priceDate": "2026-12-21",
-      "marginOfSafety": null,
-      "scenarioMarginOfSafety": 40.81,
+      "marginOfSafety": 40.81,
       "extendedBand": {
         "low": 29.86,
         "high": 41.4
@@ -12753,7 +12773,6 @@
         "CAPPED_GROWTH",
         "NORMALIZED_EPS",
         "CASH_PERIOD_LAG",
-        "ROUTE_UNVERIFIED",
         "BASE_TREND_ADJUSTED",
         "EXCESS_ROE_EXTENDED"
       ],
@@ -12830,6 +12849,12 @@
         },
         "valuationCurrency": "HKD",
         "valuationCurrencySource": "standardized-per-share-currency",
+        "v4FinancialRouteEvidence": {
+          "industry": "life-insurance",
+          "financial": true,
+          "reason": "life",
+          "source": "https://paper.cnstock.com/html/2026-03/26/content_2192246.htm"
+        },
         "rateEvidence": {
           "currency": "HKD",
           "yieldPct": 4.98,
@@ -12910,7 +12935,7 @@
         "cashEvidence": "not-applicable",
         "externalFunding": false,
         "base": 4.7926,
-        "comparability": "scenario",
+        "comparability": "comparable",
         "freshness": {
           "generatedAt": "2026-12-24",
           "earningsDate": "2026-09-30",
@@ -12918,7 +12943,7 @@
           "ratesAsOf": "2026-12-18",
           "staleFields": []
         },
-        "pointEstimateAllowed": false,
+        "pointEstimateAllowed": true,
         "crossModelGapPct": null,
         "currencyBasis": {
           "schemaVersion": 2,
@@ -12990,16 +13015,14 @@
       "cash": null,
       "price": 8.43,
       "priceDate": "2026-12-21",
-      "marginOfSafety": null,
-      "scenarioMarginOfSafety": 40.63,
+      "marginOfSafety": 40.63,
       "extendedBand": {
         "low": 13.19,
         "high": 15.33
       },
       "reasons": [],
       "warnings": [
-        "CASH_PERIOD_LAG",
-        "ROUTE_UNVERIFIED"
+        "CASH_PERIOD_LAG"
       ],
       "inputs": {
         "model": "residual",
@@ -13074,6 +13097,11 @@
         },
         "valuationCurrency": "HKD",
         "valuationCurrencySource": "standardized-per-share-currency",
+        "v4FinancialRouteEvidence": {
+          "industry": "bank",
+          "financial": true,
+          "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0327/2026032700674.pdf"
+        },
         "rateEvidence": {
           "currency": "HKD",
           "yieldPct": 4.98,
@@ -13150,7 +13178,7 @@
         "cashEvidence": "not-applicable",
         "externalFunding": false,
         "base": 1.3145,
-        "comparability": "scenario",
+        "comparability": "comparable",
         "freshness": {
           "generatedAt": "2026-12-24",
           "earningsDate": "2026-09-30",
@@ -13158,7 +13186,7 @@
           "ratesAsOf": "2026-12-18",
           "staleFields": []
         },
-        "pointEstimateAllowed": false,
+        "pointEstimateAllowed": true,
         "crossModelGapPct": null,
         "currencyBasis": {
           "schemaVersion": 2,
@@ -13576,8 +13604,7 @@
       "cash": null,
       "price": 5.85,
       "priceDate": "2026-12-21",
-      "marginOfSafety": null,
-      "scenarioMarginOfSafety": 36.48,
+      "marginOfSafety": 36.48,
       "extendedBand": {
         "low": 8.5,
         "high": 9.97
@@ -13585,7 +13612,6 @@
       "reasons": [],
       "warnings": [
         "CASH_PERIOD_LAG",
-        "ROUTE_UNVERIFIED",
         "BASE_TREND_ADJUSTED"
       ],
       "inputs": {
@@ -13661,6 +13687,11 @@
         },
         "valuationCurrency": "HKD",
         "valuationCurrencySource": "standardized-per-share-currency",
+        "v4FinancialRouteEvidence": {
+          "industry": "bank",
+          "financial": true,
+          "source": "https://www.bankofchina.com/big5/aboutboc/bi1/202603/t20260330_25657386.html"
+        },
         "rateEvidence": {
           "currency": "HKD",
           "yieldPct": 4.98,
@@ -13741,7 +13772,7 @@
         "cashEvidence": "not-applicable",
         "externalFunding": false,
         "base": 0.8706,
-        "comparability": "scenario",
+        "comparability": "comparable",
         "freshness": {
           "generatedAt": "2026-12-24",
           "earningsDate": "2026-09-30",
@@ -13749,7 +13780,7 @@
           "ratesAsOf": "2026-12-18",
           "staleFields": []
         },
-        "pointEstimateAllowed": false,
+        "pointEstimateAllowed": true,
         "crossModelGapPct": null,
         "currencyBasis": {
           "schemaVersion": 2,

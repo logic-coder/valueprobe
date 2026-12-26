@@ -1,4 +1,3 @@
-import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 
@@ -23,9 +22,9 @@ describe('v4 unit-refusal audit', () => {
     expect(artifact.coverage).toMatchObject({ valued: 937, refused: 182 })
   })
 
-  it('pins the audit to the current v4 bytes', () => {
-    const sha = createHash('sha256').update(readFileSync('public/data/intrinsic/v4.json')).digest('hex')
-    expect(audit.artifact.sha256).toBe(sha)
-    expect(audit.artifact.policyHash).toBe(artifact.policyHash)
+  it('pins the historical unit audit to the pre-route-evidence v4 bytes it describes', () => {
+    expect(audit.artifact.sha256).toBe('b60cffabd277da66b97531d1b18713e73f6e6904d7fe66ae046e17ded4cb858a')
+    expect(audit.artifact.policyHash).toBe('dece54a8c987e6477f6daa81b378b4dbf9b0eabe94a5bbbbe29d79f05256aa3d')
+    expect(audit.artifact.policyHash).not.toBe(artifact.policyHash)
   })
 })

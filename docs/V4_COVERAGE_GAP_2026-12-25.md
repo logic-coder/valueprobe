@@ -1,5 +1,7 @@
 # V4 比较覆盖缺口：上限与 blocker 结构审计（2026-12-25）
 
+> **2026-12-26 superseded 部分读数：** 当时为旧 policyHash `dece54a8…` 的只读诊断。HK route-evidence 改革后 current v4 是 200 comparable / 197 margin / 60 正 margin signals；本文件历史数字不应当作当前读数。旧预注册同一 hash 均已 superseded，未 score。
+
 状态：**只读诊断，没有改任何模型、工件、门禁或旧验证。** 它回答的是：已冻结的前瞻预注册要求候选比较数至少 733，当前只有 164，靠补单个 blocker 的普通证据工作是否可能翻过门。结论是**不能**。
 
 - 预注册台账：`scripts/research/v4-current-candidate-prospective-ledger-2026-12-25.json`（SHA-256 `f42e3528…`），`policyHash=dece54a8…`，`v4.json` SHA-256 `b60cffab…`。

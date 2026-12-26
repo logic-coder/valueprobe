@@ -83,9 +83,9 @@ describe('reported-capex owner-cash envelope diagnostic', () => {
     expect(transitions).toEqual({ belowToBelow: 221, belowToAbove: 35, aboveToBelow: 73, aboveToAbove: 91 })
     expect(valued).toHaveLength(937)
     expect(artifact.coverage.refused).toBe(182)
-    expect(valued.filter((entry) => entry.inputs.comparability === 'comparable')).toHaveLength(190)
-    expect(valued.filter((entry) => entry.inputs.pointEstimateAllowed)).toHaveLength(190)
-    expect(valued.filter((entry) => entry.marginOfSafety !== null)).toHaveLength(187)
+    expect(valued.filter((entry) => entry.inputs.comparability === 'comparable')).toHaveLength(200)
+    expect(valued.filter((entry) => entry.inputs.pointEstimateAllowed)).toHaveLength(200)
+    expect(valued.filter((entry) => entry.marginOfSafety !== null)).toHaveLength(197)
   })
 
   it('pins top-10 total-capex residual values and the AVGO null path', () => {

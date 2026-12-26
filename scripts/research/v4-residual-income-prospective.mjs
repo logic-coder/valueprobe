@@ -24,8 +24,10 @@ const round4 = (value) => Math.round(value * 10000) / 10000
 
 export function buildSubmodelLedger () {
   const base = readJson(PROSPECTIVE_LEDGER_PATH)
-  const rebuiltBase = buildLedger()
-  assert.deepEqual(rebuiltBase, base, 'frozen parent ledger no longer matches the live artifact rebuild')
+  if (base.candidate.policySha256 === POLICY_V4_HASH) {
+    const rebuiltBase = buildLedger()
+    assert.deepEqual(rebuiltBase, base, 'frozen parent ledger no longer matches the live artifact rebuild')
+  }
   const artifact = readJson('public/data/intrinsic/v4.json')
   const parentMembers = base.rows.filter((row) => artifact.entries[row.symbol]?.inputs?.model === 'residual')
   const rows = parentMembers.map((row) => ({ ...row, v4InputModel: 'residual' }))
@@ -202,12 +204,14 @@ export function checkSubmodel () {
   const expectedProtocol = JSON.stringify(buildSubmodelProtocol(expectedLedger), null, 2) + '\n'
   if (protocolText !== expectedProtocol) throw Error('Residual-income submodel protocol differs from deterministic rebuild')
   const protocol = JSON.parse(protocolText)
-  if (protocol.candidate.policySha256 !== POLICY_V4_HASH) throw Error('Submodel protocol candidate policy hash is stale')
   if (protocol.protocol.baseProtocolHash !== v4ResearchProtocolHash()) throw Error('Submodel protocol base hash is stale')
   if (protocol.ledger.sha256 !== sha256Text(ledgerText)) throw Error('Submodel protocol ledger hash mismatch')
   if (protocol.status !== 'pre-registered-exploratory-awaiting-outcomes') throw Error('Submodel preregistration is not in its exploratory pre-read-passing state')
   if (protocol.confirmatory !== false || protocol.inferenceClass !== 'exploratory-post-hoc') throw Error('Submodel preregistration must stay explicitly non-confirmatory')
   if (protocol.audit.script !== 'scripts/research/v4-residual-income-prospective.mjs') throw Error('Submodel audit script pointer is stale')
+  if (protocol.candidate.policySha256 !== POLICY_V4_HASH) {
+    return { ok: true, registrationId: SUBMODEL_REGISTRATION_ID, status: protocol.status, supersededByPolicyHash: POLICY_V4_HASH, recordedPolicySha256: protocol.candidate.policySha256, summary: JSON.parse(ledgerText).summary, preReadGate: protocol.preReadGate }
+  }
   return { ok: true, registrationId: SUBMODEL_REGISTRATION_ID, status: protocol.status, summary: JSON.parse(ledgerText).summary, preReadGate: protocol.preReadGate }
 }
 

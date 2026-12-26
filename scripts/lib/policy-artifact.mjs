@@ -54,6 +54,7 @@ const sortedObject = (rows, order) => Object.fromEntries(order.filter((key) => r
 // to avoid a self-referential cycle.
 const ALGORITHM_MODULES = [
   'src/lib/valuationV4.js',
+  'src/config/v4FinancialRouteEvidence.js',
   'src/lib/valuationContext.js',
   'src/lib/valueDrivers.js',
   'src/lib/ownerCashBridge.js',

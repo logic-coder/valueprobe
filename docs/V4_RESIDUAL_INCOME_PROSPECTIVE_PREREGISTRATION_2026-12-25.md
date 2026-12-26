@@ -1,5 +1,7 @@
 # V4 residual-income 金融子模型：post-hoc 前瞻探索性分析计划（2026-12-25，非确认）
 
+> **2026-12-26 superseded：** 新的 v4-only HK financial-route evidence 改革把 policyHash 改为 `04c9ce77…`。本 71 行注册绑定旧 `dece54a8…`，未 score、不可重绑；`checkSubmodel()` 返回 `supersededByPolicyHash`。下一步是 recut 全球 residual-income scope。
+
 状态：**已冻结、结果未见、可观察预读门通过；这是 post-hoc、selection-conditional 的探索性前瞻分析计划，不是确认性证据，不是全候选 validated。** 它没有改写已失败的 1010 行全样本预注册，也没有改变公开 claim（仍 `research-preview`）。`confirmatory=false`、`inferenceClass=exploratory-post-hoc`：不能从此计划推出经过 alpha 控制的确认或 claim 升级；若要 validated，需要新的未触碰样本或 selection-aware 确认设计。
 
 ## 1. 为什么单列子模型

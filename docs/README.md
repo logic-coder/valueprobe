@@ -19,6 +19,7 @@
 | [V4_CURRENT_CANDIDATE_PROSPECTIVE_PREREGISTRATION_2026-12-25.md](V4_CURRENT_CANDIDATE_PROSPECTIVE_PREREGISTRATION_2026-12-25.md) | 当前候选的新前瞻预注册：1010 条未读结果样本，比较覆盖预读 −608（门限 −39），停止而非通过 | 复核发布边界的人 |
 | [V4_COVERAGE_GAP_2026-12-25.md](V4_COVERAGE_GAP_2026-12-25.md) | 比较覆盖缺口上限审计：全样本 164/733 不可由数据修补；但 residual-income 金融子模型 71 行预读门通过，需另立子模型协议 | 评审候选设计的人 |
 | [V4_RESIDUAL_INCOME_PROSPECTIVE_PREREGISTRATION_2026-12-25.md](V4_RESIDUAL_INCOME_PROSPECTIVE_PREREGISTRATION_2026-12-25.md) | residual-income 金融子模型 post-hoc 探索性前瞻计划（非确认）：71 行、预读全过、未读结果；不代表全候选通过 | 复核窄范围验证的人 |
+| [V4_HK_FINANCIAL_ROUTE_EVIDENCE_2026-12-26.md](V4_HK_FINANCIAL_ROUTE_EVIDENCE_2026-12-26.md) | v4-only HK 金融路线证据改革：10 行走 residual-income 路径，comparable 190→200、residual comp70→80、signals22→30；旧预注册 superseded | 复核策略改动与重新预注册的人 |
 | [POLICY.md](POLICY.md) | 公开口径 v3（线上 GitHub Pages 现行口径）：参数、拒绝/警告码、发布值文件与 manifest 结构、刷新与数据校验、覆盖清单替换 | 改发布值的人 |
 | [CALCULATION.md](CALCULATION.md) | 模型、度量口径与计算边界（含公开口径对计算的影响） | 改公式/度量的实现者 |
 | [DATA_SOURCES.md](DATA_SOURCES.md) | 数据源、传输模式、利率、快照与发布值生成 | 改数据层的实现者 |

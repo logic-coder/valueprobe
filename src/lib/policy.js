@@ -691,6 +691,7 @@ export function publishedValue (prepared, options = {}) {
   inputs.reportingCurrencySource = v4.inputs.reportingCurrencySource
   inputs.valuationCurrency = v4.inputs.valuationCurrency
   inputs.valuationCurrencySource = v4.inputs.valuationCurrencySource
+  if (v4.inputs.v4FinancialRouteEvidence) inputs.v4FinancialRouteEvidence = v4.inputs.v4FinancialRouteEvidence
   const rateInfo = v4.rateEvidence
   if (rateInfo) {
     inputs.rate = {

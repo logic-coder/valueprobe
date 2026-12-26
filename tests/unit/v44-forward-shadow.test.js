@@ -6,18 +6,21 @@ const read = (p) => JSON.parse(readFileSync(p, 'utf8'))
 const sha = (p) => createHash('sha256').update(readFileSync(p)).digest('hex')
 const ledger = read('scripts/research/v4-option3-v44-forward-shadow-ledger-2026-12-23-v3.json')
 const protocol = read('scripts/research/v4-option3-v44-forward-shadow-protocol-2026-12-23-v3.json')
-const signals = read('public/data/signals.json')
-const qualifiedRows = signals.state === 'paused' ? signals.lastQualified.rows : signals.rows
 const v3 = read('public/data/intrinsic/v3-current.json')
+const currentSignals = read('public/data/signals.json')
 
 describe('V4.4 prospective forward shadow registration', () => {
-  it('freezes all 224 V3-positive signals and exactly the current 39 V4.4 candidates', () => {
+  it('freezes all 224 V3-positive signals and the historical 39 V4.4 candidates', () => {
     expect(ledger.policy.id).toBe('anchoredCoverageV4.4-comparableBothMargin10')
     expect(ledger.summary).toMatchObject({ baselineSignals: 223, baselineIssuerClusters: 215, candidateSignals: 39, candidateIssuerClusters: 39, v3OnlySignals: 184, awaitingOutcome: 223, resolvedOutcomes: 0 })
     expect(ledger.rows.filter((r) => r.baselineSignal)).toHaveLength(223)
     const candidates = ledger.rows.filter((r) => r.candidateSignal)
-    expect(candidates.map((r) => r.symbol).sort()).toEqual(qualifiedRows.map((r) => r.symbol).sort())
+    expect(candidates).toHaveLength(39)
     for (const row of candidates) expect(row.pointEstimateAllowed).toBe(true)
+    // The ledger is a historical registration, not a projection of today's rebuilt signals.
+    expect(ledger.sources.signals.sha256).not.toBe(sha('public/data/signals.json'))
+    expect(currentSignals.state).toBe('paused')
+    expect(currentSignals.summary.retainedSignals).toBe(47)
     expect(ledger.rows.every((r) => r.baselineSignal === (v3.entries[r.symbol].value > v3.entries[r.symbol].price))).toBe(true)
   })
   it('binds protocol to the ledger and has no outcome at registration', () => {

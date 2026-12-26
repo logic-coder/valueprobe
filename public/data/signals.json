@@ -26,9 +26,9 @@
     "v4": {
       "file": "public/data/intrinsic/v4.json",
       "policyVersion": "v4",
-      "policyHash": "dece54a8c987e6477f6daa81b378b4dbf9b0eabe94a5bbbbe29d79f05256aa3d",
+      "policyHash": "04c9ce7719231358738ca61b12d69c196af325e1617569d114110a711d528be4",
       "generatedAt": "2026-12-24",
-      "sha256": "b60cffabd277da66b97531d1b18713e73f6e6904d7fe66ae046e17ded4cb858a"
+      "sha256": "c41e9c7262e338cf7a69f5ceda9ae317dcde2ff8e22c345d934cf952ec58f967"
     },
     "batch": {
       "sameGeneratedAt": true,
@@ -49,12 +49,12 @@
     "signals": 0,
     "pointEstimateAllowedSignals": 0,
     "bothArmsComparableSignals": 0,
-    "removedFromV3Positive": 184,
+    "removedFromV3Positive": 176,
     "legacyV43Signals": 138,
     "legacyPointEstimateAllowedSignals": 88,
-    "removedFromLegacyV43": 107,
+    "removedFromLegacyV43": 99,
     "addedVsLegacyV43": 8,
-    "retainedSignals": 39
+    "retainedSignals": 47
   },
   "lastQualified": {
     "schemaVersion": 1,
@@ -112,12 +112,12 @@
         "V3_MARGIN_BELOW_THRESHOLD"
       ],
       "exclusions": {
-        "eligible": 39,
+        "eligible": 47,
         "primary": {
           "V3_MARGIN_BELOW_THRESHOLD": 2,
           "V3_STATUS_NOT_OK": 44,
-          "V4_MARGIN_BELOW_THRESHOLD": 146,
-          "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED": 703,
+          "V4_MARGIN_BELOW_THRESHOLD": 148,
+          "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED": 693,
           "V4_MODEL_STATUS_NOT_OK": 182,
           "V4_QUOTE_UNIT_UNVERIFIED": 3
         },
@@ -132,18 +132,18 @@
           "V3_STATUS_NOT_OK": 223,
           "V3_VALUE_MISSING": 223,
           "V4_MARGIN_BELOW_THRESHOLD": 995,
-          "V4_MODEL_COMPARABILITY_NOT_COMPARABLE": 747,
-          "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED": 929,
+          "V4_MODEL_COMPARABILITY_NOT_COMPARABLE": 737,
+          "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED": 919,
           "V4_MODEL_STATUS_NOT_OK": 182,
           "V4_MODEL_VALUE_MISSING": 182,
           "V4_PER_SHARE_UNIT_MISMATCH": 7,
-          "V4_PUBLISHED_MARGIN_MISSING": 932,
+          "V4_PUBLISHED_MARGIN_MISSING": 922,
           "V4_QUOTE_CASH_SCENARIO": 1,
           "V4_QUOTE_HISTORICAL": 14,
           "V4_QUOTE_UNIT_UNVERIFIED": 10,
           "V4_RATE_DATE_MISSING": 6
         },
-        "primaryTotal": 1080
+        "primaryTotal": 1072
       }
     },
     "fallbackPolicy": {
@@ -164,9 +164,9 @@
       "v4": {
         "file": "public/data/intrinsic/v4.json",
         "policyVersion": "v4",
-        "policyHash": "dece54a8c987e6477f6daa81b378b4dbf9b0eabe94a5bbbbe29d79f05256aa3d",
+        "policyHash": "04c9ce7719231358738ca61b12d69c196af325e1617569d114110a711d528be4",
         "generatedAt": "2026-12-24",
-        "sha256": "b60cffabd277da66b97531d1b18713e73f6e6904d7fe66ae046e17ded4cb858a"
+        "sha256": "c41e9c7262e338cf7a69f5ceda9ae317dcde2ff8e22c345d934cf952ec58f967"
       },
       "batch": {
         "sameGeneratedAt": true,
@@ -184,13 +184,13 @@
       "universe": 1119,
       "valued": 893,
       "v3Positive": 223,
-      "signals": 39,
-      "pointEstimateAllowedSignals": 39,
-      "bothArmsComparableSignals": 39,
-      "removedFromV3Positive": 184,
+      "signals": 47,
+      "pointEstimateAllowedSignals": 47,
+      "bothArmsComparableSignals": 47,
+      "removedFromV3Positive": 176,
       "legacyV43Signals": 138,
       "legacyPointEstimateAllowedSignals": 88,
-      "removedFromLegacyV43": 107,
+      "removedFromLegacyV43": 99,
       "addedVsLegacyV43": 8
     },
     "legacyAccounting": {
@@ -235,15 +235,6 @@
           ]
         },
         {
-          "symbol": "HKSE:00939",
-          "primaryReason": "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
-          "reasons": [
-            "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
-            "V4_MODEL_COMPARABILITY_NOT_COMPARABLE",
-            "V4_PUBLISHED_MARGIN_MISSING"
-          ]
-        },
-        {
           "symbol": "HKSE:01109",
           "primaryReason": "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
           "reasons": [
@@ -272,24 +263,6 @@
           ]
         },
         {
-          "symbol": "HKSE:01288",
-          "primaryReason": "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
-          "reasons": [
-            "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
-            "V4_MODEL_COMPARABILITY_NOT_COMPARABLE",
-            "V4_PUBLISHED_MARGIN_MISSING"
-          ]
-        },
-        {
-          "symbol": "HKSE:01398",
-          "primaryReason": "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
-          "reasons": [
-            "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
-            "V4_MODEL_COMPARABILITY_NOT_COMPARABLE",
-            "V4_PUBLISHED_MARGIN_MISSING"
-          ]
-        },
-        {
           "symbol": "HKSE:01928",
           "primaryReason": "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
           "reasons": [
@@ -308,15 +281,6 @@
           ]
         },
         {
-          "symbol": "HKSE:02318",
-          "primaryReason": "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
-          "reasons": [
-            "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
-            "V4_MODEL_COMPARABILITY_NOT_COMPARABLE",
-            "V4_PUBLISHED_MARGIN_MISSING"
-          ]
-        },
-        {
           "symbol": "HKSE:02331",
           "primaryReason": "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
           "reasons": [
@@ -324,42 +288,6 @@
             "V4_MODEL_COMPARABILITY_NOT_COMPARABLE",
             "V4_PUBLISHED_MARGIN_MISSING",
             "V4_MARGIN_BELOW_THRESHOLD"
-          ]
-        },
-        {
-          "symbol": "HKSE:02601",
-          "primaryReason": "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
-          "reasons": [
-            "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
-            "V4_MODEL_COMPARABILITY_NOT_COMPARABLE",
-            "V4_PUBLISHED_MARGIN_MISSING"
-          ]
-        },
-        {
-          "symbol": "HKSE:02628",
-          "primaryReason": "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
-          "reasons": [
-            "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
-            "V4_MODEL_COMPARABILITY_NOT_COMPARABLE",
-            "V4_PUBLISHED_MARGIN_MISSING"
-          ]
-        },
-        {
-          "symbol": "HKSE:03328",
-          "primaryReason": "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
-          "reasons": [
-            "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
-            "V4_MODEL_COMPARABILITY_NOT_COMPARABLE",
-            "V4_PUBLISHED_MARGIN_MISSING"
-          ]
-        },
-        {
-          "symbol": "HKSE:03988",
-          "primaryReason": "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
-          "reasons": [
-            "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
-            "V4_MODEL_COMPARABILITY_NOT_COMPARABLE",
-            "V4_PUBLISHED_MARGIN_MISSING"
           ]
         },
         {
@@ -1234,6 +1162,142 @@
     },
     "rows": [
       {
+        "symbol": "HKSE:00939",
+        "name": "建设银行",
+        "price": 10.07,
+        "priceDate": "2026-12-21",
+        "currency": "HKD",
+        "v3Value": 15.3,
+        "v3Margin": 0.3418,
+        "v4Value": 15.39,
+        "v4Margin": 0.3457,
+        "anchorValue": 15.39,
+        "anchorSource": "v4",
+        "anchoredMargin": 0.3457,
+        "marginOfSafetyPct": 34.57,
+        "pointEstimateAllowed": true,
+        "comparability": "comparable"
+      },
+      {
+        "symbol": "HKSE:01288",
+        "name": "农业银行",
+        "price": 6.7,
+        "priceDate": "2026-12-21",
+        "currency": "HKD",
+        "v3Value": 8.91,
+        "v3Margin": 0.248,
+        "v4Value": 9.02,
+        "v4Margin": 0.2572,
+        "anchorValue": 9.02,
+        "anchorSource": "v4",
+        "anchoredMargin": 0.2572,
+        "marginOfSafetyPct": 25.72,
+        "pointEstimateAllowed": true,
+        "comparability": "comparable"
+      },
+      {
+        "symbol": "HKSE:01398",
+        "name": "工商银行",
+        "price": 7.71,
+        "priceDate": "2026-12-21",
+        "currency": "HKD",
+        "v3Value": 12.03,
+        "v3Margin": 0.3591,
+        "v4Value": 12.07,
+        "v4Margin": 0.3612,
+        "anchorValue": 12.07,
+        "anchorSource": "v4",
+        "anchoredMargin": 0.3612,
+        "marginOfSafetyPct": 36.12,
+        "pointEstimateAllowed": true,
+        "comparability": "comparable"
+      },
+      {
+        "symbol": "HKSE:02318",
+        "name": "中国平安",
+        "price": 49.6,
+        "priceDate": "2026-12-21",
+        "currency": "HKD",
+        "v3Value": 68.1,
+        "v3Margin": 0.2717,
+        "v4Value": 68.25,
+        "v4Margin": 0.2733,
+        "anchorValue": 68.25,
+        "anchorSource": "v4",
+        "anchoredMargin": 0.2733,
+        "marginOfSafetyPct": 27.33,
+        "pointEstimateAllowed": true,
+        "comparability": "comparable"
+      },
+      {
+        "symbol": "HKSE:02601",
+        "name": "中国太保",
+        "price": 26.06,
+        "priceDate": "2026-12-21",
+        "currency": "HKD",
+        "v3Value": 43.2,
+        "v3Margin": 0.3968,
+        "v4Value": 46.61,
+        "v4Margin": 0.4409,
+        "anchorValue": 46.61,
+        "anchorSource": "v4",
+        "anchoredMargin": 0.4409,
+        "marginOfSafetyPct": 44.09,
+        "pointEstimateAllowed": true,
+        "comparability": "comparable"
+      },
+      {
+        "symbol": "HKSE:02628",
+        "name": "中国人寿",
+        "price": 22.06,
+        "priceDate": "2026-12-21",
+        "currency": "HKD",
+        "v3Value": 32.68,
+        "v3Margin": 0.325,
+        "v4Value": 37.27,
+        "v4Margin": 0.4081,
+        "anchorValue": 37.27,
+        "anchorSource": "v4",
+        "anchoredMargin": 0.4081,
+        "marginOfSafetyPct": 40.81,
+        "pointEstimateAllowed": true,
+        "comparability": "comparable"
+      },
+      {
+        "symbol": "HKSE:03328",
+        "name": "交通银行",
+        "price": 8.43,
+        "priceDate": "2026-12-21",
+        "currency": "HKD",
+        "v3Value": 14.19,
+        "v3Margin": 0.4059,
+        "v4Value": 14.2,
+        "v4Margin": 0.4063,
+        "anchorValue": 14.2,
+        "anchorSource": "v4",
+        "anchoredMargin": 0.4063,
+        "marginOfSafetyPct": 40.63,
+        "pointEstimateAllowed": true,
+        "comparability": "comparable"
+      },
+      {
+        "symbol": "HKSE:03988",
+        "name": "中国银行",
+        "price": 5.85,
+        "priceDate": "2026-12-21",
+        "currency": "HKD",
+        "v3Value": 9.17,
+        "v3Margin": 0.3621,
+        "v4Value": 9.21,
+        "v4Margin": 0.3648,
+        "anchorValue": 9.21,
+        "anchorSource": "v4",
+        "anchoredMargin": 0.3648,
+        "marginOfSafetyPct": 36.48,
+        "pointEstimateAllowed": true,
+        "comparability": "comparable"
+      },
+      {
         "symbol": "NASDAQ:BPOP",
         "name": "POPULAR, INC.",
         "price": 129.96,
@@ -1897,7 +1961,7 @@
         "comparability": "comparable"
       }
     ],
-    "sha256": "67b644eced5a400b3ddadd796bd291569820a48160ba598794e04b4987f49d52"
+    "sha256": "827a91f99354b7d324a08b6dbfcd8e05e8b9e650305a0765bb5b3eaa2f8a6f4c"
   },
   "rows": []
 }

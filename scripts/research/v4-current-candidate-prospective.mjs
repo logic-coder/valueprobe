@@ -316,6 +316,14 @@ export function writeProspective () {
 export function checkProspective () {
   const ledgerText = readText(PROSPECTIVE_LEDGER_PATH)
   const protocolText = readText(PROSPECTIVE_PROTOCOL_PATH)
+  const registered = JSON.parse(protocolText)
+  const registeredLedger = JSON.parse(ledgerText)
+  if (registered.ledger.sha256 !== sha256Text(ledgerText)) throw Error('Historical prospective ledger hash mismatch')
+  if (registered.candidate.policySha256 !== registeredLedger.candidate.policySha256) throw Error('Historical prospective peer hashes disagree')
+  if (registered.candidate.policySha256 !== POLICY_V4_HASH) {
+    if (registered.status !== 'pre-registered-pre-read-gate-failed') throw Error('Superseded prospective registration status changed')
+    return { ok: true, registrationId: PROSPECTIVE_REGISTRATION_ID, status: registered.status, supersededByPolicyHash: POLICY_V4_HASH, recordedPolicySha256: registered.candidate.policySha256, summary: registeredLedger.summary, preReadGate: registered.preReadGate }
+  }
   const expectedLedger = JSON.stringify(buildLedger(), null, 2) + '\n'
   if (ledgerText !== expectedLedger) throw Error('Prospective ledger differs from deterministic rebuild')
   const expectedProtocol = JSON.stringify(buildProtocol(expectedLedger), null, 2) + '\n'
