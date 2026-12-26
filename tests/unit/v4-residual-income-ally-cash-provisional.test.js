@@ -29,7 +29,7 @@ describe('provisional ALLY lease-capex cash series', () => {
     expect(data.definitionWarning).toContain('Accepted only by the 2026-12-26 protocol amendment2')
     expect(data.definitionWarning).toContain('not comparable to the base 21 series')
     expect(data.limitations.join(' ')).toContain('Definition extension')
-    expect(data.limitations.join(' ')).toContain('counted derived series22, still one short of 23')
+    expect(data.limitations.join(' ')).toContain('counted derived series 22, still one short of 23')
     expect(read(ALLY_EVIDENCE_PATH).entryShares.val).toBe(300017687)
     expect(read(ALLY_PROVISIONAL_PATH)).toEqual(data)
   })

@@ -33,7 +33,7 @@ export function buildCashExtensionSummary () {
     rejectedSensitivityOnly: [{ symbol: wal.symbol, status: wal.status, counted: false, evidence: WAL, evidenceSha256: sha(readText(WAL)), reason: 'PaymentsForProceedsFromProductiveAssets is net of sales/disposal proceeds; using it would be CFO - purchases + disposal proceeds, not CFO - gross capex. Not a valid primary cfo-minus-capex extension; sensitivity only.' }],
     remaining: { candidateSignalsWithoutDerivedCashSeries: main.summary.candidateSignalsWithoutDerivedCashSeries, derivedSeriesStillNeededFor23: main.summary.minimumMoreResolvedNeeded, outcomeResolved: 0, gatePassed: false, note: '23 is the minimum number of resolved outcomes required for 30 signals under maximumUnresolvedShare=0.25. 22 derived series is NOT 23 resolved outcomes and no gate is passed.' },
     protocol: { file: protocol, sha256: sha(readText(protocol)), amendmentAt: '2026-12-26T05:32:41.000Z', amendmentOutcomeReadAt: null },
-    note: 'counted derived series22 after protocol amendment2; one still missing. Confirmatory=false, thresholds/membership/discount unchanged, no outcome read, no snapshot installation, public claim research-preview.'
+    note: 'counted derived series 22 after protocol amendment2; one still missing. Confirmatory=false, thresholds/membership/discount unchanged, no outcome read, no snapshot installation, public claim research-preview.'
   }
 }
 

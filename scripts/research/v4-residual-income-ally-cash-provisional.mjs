@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Provisional ALLY financial cash series from SEC first-filed facts. The capex
 // is purchases of operating lease assets (vehicle fleet), a definition
-// extension rather than generic property/equipment capex. Not counted.
+// extension rather than generic property/equipment capex. Accepted after review.
 import { createHash } from 'node:crypto'
 import { readFileSync, writeFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
@@ -67,7 +67,7 @@ export function buildAllyCashProvisional () {
     rows,
     summary: { fiscalYearRows: rows.length, mainDerivedCountedSeries: protocolGradeCount, baseTwentyOneCount: protocolGradeCount - 1, acceptedDefinitionExtensionCount: 1, candidateSignals: mainDerived.summary.candidateSignals, requiredResolvedFor30SignalCohort: required, shortfallAfterAcceptance: Math.max(0, required - protocolGradeCount), outcomeResolved: 0 },
     limitations: [
-      'Now included in the main derived per-share evidence under protocol amendment2 (2026-12-26T05:32:41.000Z); counted derived series22, still one short of 23.',
+      'Now included in the main derived per-share evidence under protocol amendment2 (2026-12-26T05:32:41.000Z); counted derived series 22, still one short of 23.',
       'Definition extension: operating lease assets (vehicle fleet) capex is not generic PP&E capex; accepted as a post-hoc outcome-unseen financial-specific capex mapping for this one issuer only, not comparable to the base 21 series.',
       'FY2016 capex is absent from companyfacts; recovered from original FY2016 10-K investing line (3,274m); FY2017/FY2018 capex citations were corrected to their original 10-K filings; values unchanged.',
       'No snapshot installation, ledger change, outcome read or score; thresholds/membership/discount unchanged; confirmatory=false.'
