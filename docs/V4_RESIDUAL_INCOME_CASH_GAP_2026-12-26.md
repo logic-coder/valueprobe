@@ -57,7 +57,11 @@
 
 ### US SEC companyfacts 补查（未计入19）
 
-对9家美国候选按 CIK 重新扫描 SEC companyfacts（修正 camelCase 过滤后；没有保存/纳入派生数据）：只有 **NYSE:WAL** 匹配到现金流式 capex 概念 `PaymentsForProceedsFromProductiveAssets`（45个年度观测，最新 FY2025 为 USD114.3m，10-K）；其余8家无匹配的年度 cash capex 概念。NYSE:ALLY 只出现 `CapitalExpendituresIncurredButNotYetPaid`（最新值0），不是所需现金支出，不能当 capex。WAL 的这个线索尚未做 shares/fx/lineage 换算，所以**没有**计入19；下一轮需核对它是否可作为第20个候选的补齐来源，不能预先宣称。
+对9家美国候选按 CIK 重新扫描 SEC companyfacts：只有 **NYSE:WAL** 匹配到 capex 类似概念 `PaymentsForProceedsFromProductiveAssets`（USD）；其余8家无匹配的年度 cash capex 概念。NYSE:ALLY 只出现 `CapitalExpendituresIncurredButNotYetPaid`（最新值0），不是所需现金支出，不能当 capex。
+
+WAL 进一步看：该概念45条10-K事实含重复重述，按每个 FY 取最早 `filed` 的10-K值可得2016–2025全10年（FY2025 USD114.3m；FY2024 83.8m；FY2023 114.3m）。`dei.EntityCommonStockSharesOutstanding` 最新 pre-decision 为107,550,076股（end 2026-10-26, filed 2026-10-30），可试算 capex/share 与 snapshot 已有的十年 OCF/share 合并；例如FY2025 capex/share 1.0628、OCF/share −24.4648、算术FCF/share −25.5276。
+
+**但尚未计入19→20**：SEC 描述说该 tag 是 “net cash outflow or inflow from purchases, sales and disposals of property, plant and equipment and other productive assets, including intangibles”，即可能已扣除处置收入，是**净**口径，不等同 A/H 使用的 gross `CONSTRUCT_LONG_ASSET` / `购建固定资产`。需要查 WAL 原始10-K的 capex 明细是否可还原 gross，或明确新口径后经独立复核；在此之前只记为第20个候选的线索，不改变19/30计数。
 
 ## 文件
 

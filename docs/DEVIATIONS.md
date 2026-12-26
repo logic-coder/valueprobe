@@ -950,3 +950,7 @@ CASH_UNAVAILABLE 24条为三年FCF中位≤0（并非要求三年全正；`norma
 独立 cash-derivation-reviewer 对4a6c510：数值、scope、FX方向、capitalsign、excluded列表通过，CONCERNS两点。① FCF 原先由已 round4 的 OCF−capex 得，40/190行与从原始分子一次舍入差0.0001；已改为 `round4(rawOcf−rawCapex)`。例600036 FY25 FCF 16.785→16.7849，SHA 191ad721→2586a1ec。② A/H同发行人capitalshare匹配但capex定义不全一致：6完整配对中01398/601398 ratio1.064–2.153、03328/601328 ratio0.887–0.978每一年的，写入 capexComparabilityWarnings；只有4对line-item相同，不能拿00939 parity外推。另把gate从protocol动态读并hash ledger/protocol进evidence。未写snapshot，未读outcome。
 
 同轮 SEC companyfacts 补查（未纳入计数）：9家US候选仅 NYSE:WAL 有 `PaymentsForProceedsFromProductiveAssets`（45年度，FY2025 USD114.3m，10-K），其余8家无匹配年度cash capex；ALLY的 CapitalExpendituresIncurredButNotYetPaid 最新0不是现金支出、不可用。WAL待shares/fx/lineage换算，尚未计入19。
+
+**cash-derivation-reviewer 复审 PASS（a15f5c5）**：190行从原始金额复算0错配；40行确认只来自显示值相减的0.0001差；6对HK/A里2个warnings（01398/601398 1.064–2.153、03328/601328 .887–.978）及10年raw值齐，4对确实相等；gate常量与protocol一致、全部hash相符。无剩余发现。
+
+进一步 WAL SEC facts：45条10-K事实重复；取每个FY最早filed后可得2016–2025十年，FY2025 capex USD114.3m；最新pre-decision DEI shares=107,550,076（2026-10-26/filed10-30）。试算FY2025 capex/share1.0628、OCF/share−24.4648、FCF−25.5276；但 concept description 是 purchases,**sales and disposals** net，未确认是gross capex，**未计入20**；需查原始10-K明细或独立复核新口径。
