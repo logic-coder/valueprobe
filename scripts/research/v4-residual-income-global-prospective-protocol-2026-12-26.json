@@ -96,7 +96,59 @@
       },
       "source": "v3-current.inputs.discountRate for outcome; v4.inputs.discountRate stored separately"
     },
-    "constructFitLimitation": "The inherited ten-year safety-margin outcome uses first-as-filed CFO minus capex per fixed entry share. That is an owner-earnings style cash construct, not a residual-income bank/insurer earnings realization. It is frozen as the only outcome for this registration; it may be a weak fit and must not be redefined after outcomes are seen."
+    "constructFitLimitation": "The inherited ten-year safety-margin outcome uses first-as-filed CFO minus capex per fixed entry share. That is an owner-earnings style cash construct, not a residual-income bank/insurer earnings realization. It is frozen as the only outcome for this registration; it may be a weak fit and must not be redefined after outcomes are seen.",
+    "capexMapping": {
+      "version": "v4-residual-income-financial-capex-v2-ally-one-issuer",
+      "at": "2026-12-26T05:32:41.000Z",
+      "status": "post-hoc-outcome-unseen-financial-specific-definition-extension-one-issuer",
+      "included": [
+        "NYSE:ALLY"
+      ],
+      "baseTwentyOne": "The existing 21 non-US candidate derived series use same-issuer A-share gross CONSTRUCT_LONG_ASSET capex from the post-reform cash-per-share evidence and are unchanged by this amendment.",
+      "ally": {
+        "symbol": "NYSE:ALLY",
+        "capexDefinition": "cash purchases of operating lease assets (vehicle fleet): filing line Purchases of operating lease assets; us-gaap:PaymentsToAcquireLeaseReceivables",
+        "notGenericPropertyPlantEquipment": true,
+        "ocfConcept": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+        "firstFiledRule": "For each fiscal year 2016-2025 use the first-filed annual 10-K value. FY2016 capex is absent from companyfacts and is taken from the original FY2016 10-K investing line; FY2017 and FY2018 capex are taken from the original FY2017/FY2018 10-K filings, not the later FY2019 comparative fact.",
+        "specialCapexSources": {
+          "2016": "FY2016 10-K accession 0000040729-17-000067 filed 2017-02-27: Purchases of operating lease assets 3,274 USD m",
+          "2017": "FY2017 10-K accession 0000040729-18-000035 filed 2018-02-21: Purchases of operating lease assets 4,052 USD m",
+          "2018": "FY2018 10-K accession 0000040729-19-000010 filed 2019-02-20: Purchases of operating lease assets 3,709 USD m"
+        },
+        "entryShares": 300017687,
+        "entrySharesDate": "2026-10-29",
+        "entrySharesFiled": "2026-11-02",
+        "entrySharesSource": "dei:EntityCommonStockSharesOutstanding, latest pre-decision 10-Q accn 0000040729-26-000023",
+        "perShareCurrency": "USD",
+        "perShareToQuoteFx": 1,
+        "formula": "round4(rawOCF USD / fixed entryShares), round4(abs(rawCapex USD) / fixed entryShares), round4(rawOCF/entryShares - abs(rawCapex)/entryShares) from unrounded numerator; no zero fill/substitution",
+        "evidence": "docs/evidence/v4-residual-income-ally-cash-provisional-2026-12-26.json and scripts/research/v4-evidence/v4-residual-income-ally-sec-first-filed-cashfacts-2026-12-26.json"
+      },
+      "notComparableToBase": "ALLY capex includes cash purchases of operating-lease fleet vehicles, not generic property/equipment capex and not directly comparable to the 21 A/H CONSTRUCT_LONG_ASSET series. This is a post-hoc outcome-unseen definition extension for one issuer.",
+      "rejectedFromPrimary": {
+        "symbol": "NYSE:WAL",
+        "reason": "The only WAL capex-like amount is us-gaap:PaymentsForProceedsFromProductiveAssets, explicitly net of purchases, sales and disposals; using it would compute CFO - purchases + disposal proceeds, not CFO - gross capex. Keep as sensitivity only, not counted."
+      },
+      "derivedSeriesCountAfterAmendment": {
+        "counted": 22,
+        "requiredResolvedOutcomes": 23,
+        "shortfall": 1,
+        "gatePassed": false,
+        "outcomeResolved": 0
+      },
+      "unchanged": [
+        "thresholds",
+        "30-signal membership",
+        "discount-rate binding",
+        "timing",
+        "missing-outcome rule",
+        "confirmatory=false",
+        "inferenceClass=exploratory-post-hoc",
+        "publicClaim=research-preview"
+      ],
+      "outcomeWindowNote": "2016-2025 is only a source-depth audit, not the outcome window; the outcome window starts with the first fiscal year ending after the entry priceDate and no outcome has been read."
+    }
   },
   "estimand": {
     "primary": "Within the global residual-income financial submodel only: baseline v3 primaryRate minus candidate symmetricBlend primaryRate among outcome-resolved signals at the one mature read.",
@@ -177,7 +229,28 @@
   "confirmatory": false,
   "inferenceClass": "exploratory-post-hoc",
   "inferenceWarning": "The global residual-income scope is a post-hoc model-domain slice after an earlier pre-read failure and after an evidence-driven policy change. Selection-conditional gates are not a fresh confirmatory alpha; this plan cannot by itself produce a validated claim.",
-  "amendedAt": "2026-12-26T02:20:00.000Z",
+  "amendedAt": "2026-12-26T05:32:41.000Z",
+  "amendment2": {
+    "at": "2026-12-26T05:32:41.000Z",
+    "reason": "After independent capex-extension review: add one pre-outcome financial-specific capex definition mapping for ALLY operating-lease fleet assets; reject WAL net productive-asset proceeds from primary CFO-minus-capex; thresholds/membership/discount unchanged.",
+    "outcomeReadAtAmendment": null,
+    "addedDefinitionExtension": [
+      "NYSE:ALLY"
+    ],
+    "rejectedFromPrimaryCount": {
+      "symbol": "NYSE:WAL",
+      "reason": "PaymentsForProceedsFromProductiveAssets is net of sales/disposals proceeds, not gross cfo-minus-capex; sensitivity only."
+    },
+    "derivedCountBefore": 21,
+    "derivedCountAfter": 22,
+    "requiredResolvedFor30SignalCohort": 23,
+    "stillShortDerivedSeries": 1,
+    "gatePassedByAmendment": false,
+    "thresholdsUnchanged": true,
+    "membershipUnchanged": true,
+    "discountRateBindingUnchanged": true,
+    "inferenceClassUnchanged": true
+  },
   "amendment": {
     "at": "2026-12-26T02:20:00.000Z",
     "reason": "Independent prereg-reviewer review before outcome read: fixed inherited USD-only outcome discount-rate wording, removed stale independence/gate metadata, renamed Financials sector label to modelDomain and added construct-fit limitation.",

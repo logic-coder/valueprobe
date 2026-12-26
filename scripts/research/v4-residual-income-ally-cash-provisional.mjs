@@ -29,7 +29,7 @@ export function buildAllyCashProvisional () {
   const units = v4.entries[evidence.symbol]?.inputs?.unitBasis
   if (!units || units.reportingCurrency !== 'USD' || units.perShareCurrency !== 'USD' || units.perShareToQuoteFx !== 1) throw Error('ALLY is not USD-to-USD per-share unit basis')
   const shares = evidence.entryShares.val
-  const capexByYear = new Map(evidence.capex2017to2025.map((row) => [row.fiscalYear, { ...row, source: 'companyfacts' }]))
+  const capexByYear = new Map(evidence.capex2017to2025.map((row) => [row.fiscalYear, { ...row, source: row.source ?? 'companyfacts' }]))
   capexByYear.set('2016', { fiscalYear: '2016', val: evidence.capex2016Text.val, filed: evidence.capex2016Text.filed, accn: evidence.capex2016Text.sourceAccession, source: 'original-10-K-investing-line', lineItem: evidence.capex2016Text.lineItem })
   const rows = evidence.ocf.map((ocf) => {
     const capex = capexByYear.get(ocf.fiscalYear)
@@ -54,22 +54,23 @@ export function buildAllyCashProvisional () {
     schemaVersion: 1,
     role: 'v4-residual-income-ally-cash-provisional-series',
     generatedAt: '2026-12-26',
-    status: 'provisional-not-counted-not-installed',
-    countedInProtocolGradeCoverage: false,
+    status: 'accepted-into-main-derived-evidence-after-protocol-amendment',
+    countedInMainDerivedEvidence: true,
+    acceptedAt: '2026-12-26T05:32:41.000Z',
     symbol: evidence.symbol,
     cik: evidence.cik,
     source: { evidence: ALLY_EVIDENCE_PATH, evidenceSha256: sha(evidenceText), v4: V4_PATH, v4Sha256: sha(readText(V4_PATH)), ledger: LEDGER_PATH, ledgerSha256: sha(readText(LEDGER_PATH)), mainDerived: CASH_PER_SHARE_PATH, mainDerivedSha256: sha(readText(CASH_PER_SHARE_PATH)) },
     entryShares: evidence.entryShares,
-    method: 'For fiscal 2016-2025 use first-filed 10-K annual OCF from companyfacts; capex 2017-2025 from PaymentsToAcquireLeaseReceivables and FY2016 from the original 10-K investing line Purchases of operating lease assets. Divide both USD totals by fixed latest pre-decision DEI shares; FCF=round4(rawOCF/share-rawCapex/share).',
-    definitionWarning: 'ALLY capex here = cash purchases of operating lease assets (vehicle fleet), reported in the consolidated investing statement as Purchases of operating lease assets and XBRL-tagged PaymentsToAcquireLeaseReceivables. This is a financial-specific long-lived operating-asset capex extension, not generic PaymentsToAcquirePropertyPlantAndEquipment. It is not counted before independent review and protocol amendment.',
+    method: 'For fiscal 2016-2025 use first-filed 10-K annual OCF from companyfacts. Capex 2019-2025 uses first-filed PaymentsToAcquireLeaseReceivables; FY2016/2017/2018 are from the original FY2016/FY2017/FY2018 10-K investing line Purchases of operating lease assets (FY2017 and FY2018 were re-cited after review; values unchanged). Divide USD totals by fixed latest pre-decision DEI shares; FCF=round4(rawOCF/share-rawCapex/share).',
+    definitionWarning: 'ALLY capex here = cash purchases of operating lease assets (vehicle fleet), reported as Purchases of operating lease assets and XBRL-tagged PaymentsToAcquireLeaseReceivables. This is a post-hoc outcome-unseen financial-specific long-lived operating-asset capex extension for one issuer, not generic property/equipment capex. Accepted only by the 2026-12-26 protocol amendment2; not comparable to the base 21 series and has no outcome result.',
     filingCrossCheck: { statement: 'Consolidated Statement of Cash Flows, investing activities', line2016: 'Purchases of operating lease assets (3,274) for FY2016 in FY2016 10-K', line2025: 'Purchases of operating lease assets (4,275) / (3,460) / (2,759) for FY2025/2024/2023 in FY2025 10-K', fy2016: evidence.capex2016Text },
     rows,
-    summary: { fiscalYearRows: rows.length, countedInProtocolGrade: protocolGradeCount, candidateSignals: mainDerived.summary.candidateSignals, candidateSignalsWithProvisionalSeries: 1, candidateSignalsAfterProvisionalIncluded: protocolGradeCount + 1, requiredResolvedFor30SignalCohort: required, minimumMoreResolvedIfCountedProvisional: Math.max(0, required - protocolGradeCount - 1) },
+    summary: { fiscalYearRows: rows.length, mainDerivedCountedSeries: protocolGradeCount, baseTwentyOneCount: protocolGradeCount - 1, acceptedDefinitionExtensionCount: 1, candidateSignals: mainDerived.summary.candidateSignals, requiredResolvedFor30SignalCohort: required, shortfallAfterAcceptance: Math.max(0, required - protocolGradeCount), outcomeResolved: 0 },
     limitations: [
-      'Not included in the counted per-share evidence or its counts; only a provisional extra lead.',
-      'Definition extension: operating lease assets (vehicle fleet) capex is not generic PP&E capex; it could be considered productive long-lived capital for a vehicle-finance company, but requires explicit pre-registration and independent review.',
-      'FY2016 capex is absent from companyfacts; recovered from original FY2016 10-K investing line (3,274m). Need confirm first-filed and no restatement.',
-      'No snapshot installation, ledger/protocol change, outcome read or score.'
+      'Now included in the main derived per-share evidence under protocol amendment2 (2026-12-26T05:32:41.000Z); counted derived series22, still one short of 23.',
+      'Definition extension: operating lease assets (vehicle fleet) capex is not generic PP&E capex; accepted as a post-hoc outcome-unseen financial-specific capex mapping for this one issuer only, not comparable to the base 21 series.',
+      'FY2016 capex is absent from companyfacts; recovered from original FY2016 10-K investing line (3,274m); FY2017/FY2018 capex citations were corrected to their original 10-K filings; values unchanged.',
+      'No snapshot installation, ledger change, outcome read or score; thresholds/membership/discount unchanged; confirmatory=false.'
     ],
   }
 }

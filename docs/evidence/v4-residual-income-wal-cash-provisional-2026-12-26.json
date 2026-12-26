@@ -2,8 +2,10 @@
   "schemaVersion": 1,
   "role": "v4-residual-income-wal-cash-provisional-series",
   "generatedAt": "2026-12-26",
-  "status": "provisional-not-counted-not-installed",
+  "status": "sensitivity-only-rejected-from-primary-capex-count",
   "countedInProtocolGradeCoverage": false,
+  "countedInMainDerivedEvidence": false,
+  "disposition": "sensitivity-only-not-a-capex-extension",
   "symbol": "NYSE:WAL",
   "cik": "0001212545",
   "source": {
@@ -14,7 +16,7 @@
     "ledger": "scripts/research/v4-residual-income-global-prospective-ledger-2026-12-26.json",
     "ledgerSha256": "149fe78c22dac368b6389c5757000f91c9d94a24b02a42b0666cbca971663198",
     "mainDerived": "docs/evidence/v4-residual-income-cash-per-share-2026-12-26.json",
-    "mainDerivedSha256": "3a3650f4ded2cee3665ad48fcc1ec99474c1bc7bd868ddd32b88c1ad8b9cace4"
+    "mainDerivedSha256": "6e0aa35f8172bf6ae970104a68face040ca15879a6a03c2a0e5513c1638e1f68"
   },
   "entryShares": {
     "val": 107550076,
@@ -38,7 +40,7 @@
     "note": "FY2025 10-K consolidated statements of cash flows line is explicitly net. Full-text search found no separate proceeds-from-premises amount to gross it up, so the earlier definition warning remains."
   },
   "method": "For each fiscal year 2016-2025 use the first-filed 10-K annual-duration value for net cash from operating activities and PaymentsForProceedsFromProductiveAssets; divide totals by the fixed latest pre-decision EntityCommonStockSharesOutstanding. FCF is round4(rawOCF/share - rawCapex/share). This uses current entry shares, not historical weighted shares.",
-  "definitionWarning": "The only matched capex concept is us-gaap:PaymentsForProceedsFromProductiveAssets, labeled Payments for (Proceeds from) Productive Assets. Its SEC description includes purchases, sales and disposals of property, plant and equipment and other productive assets including intangibles. It is possibly a net-of-proceeds amount and may not equal gross capex in the other candidates. Do not count it as protocol-grade comparable before checking the original filing line items or pre-registering a harmonized definition.",
+  "definitionWarning": "REJECTED from the primary CFO-minus-capex count after independent review: the only matched capex concept is us-gaap:PaymentsForProceedsFromProductiveAssets, and the original FY2025 10-K line explicitly says Purchase of premises, equipment, and other assets, net. It is net of sales/disposal proceeds, so it computes CFO - purchases + disposal proceeds, not CFO - gross capex, and is not comparable to the 21 (and now 22) gross series. Retained as a sensitivity-only net productive-asset reinvestment construct.",
   "rows": [
     {
       "date": "2016-12",
@@ -213,17 +215,16 @@
   ],
   "summary": {
     "fiscalYearRows": 10,
-    "countedInProtocolGrade": 21,
+    "mainDerivedCountedSeries": 22,
     "candidateSignals": 30,
-    "candidateSignalsWithProvisionalSeries": 1,
-    "candidateSignalsAfterProvisionalIncluded": 22,
     "requiredResolvedFor30SignalCohort": 23,
-    "minimumMoreResolvedIfCountedProvisional": 1
+    "shortfallAfterRejection": 1,
+    "countedInMainDerivedEvidence": false
   },
   "limitations": [
-    "Not included in the protocol-grade per-share evidence or its counts; only a provisional extra lead.",
+    "NOT included in the counted per-share evidence: sensitivity-only after independent review rejected the net-of-proceeds construct.",
     "First-filed selection uses earliest filed 10-K for each exact Jan-Dec fiscal year; source facts 2016-2025 only used as source-depth audit.",
     "No snapshot installation, ledger/protocol change, outcome read or score.",
-    "Need validate that SEC PaymentsForProceedsFromProductiveAssets is acceptable capex for the pre-registered annualCash construct and reconcile wording net/gross."
+    "Rejected because PaymentsForProceedsFromProductiveAssets nets sales/disposal proceeds; acceptance would change cfo-minus-capex to cfo-minus-net-purchases. Could be reported separately as a net reinvestment sensitivity only."
   ]
 }

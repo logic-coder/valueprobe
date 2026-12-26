@@ -2,33 +2,42 @@
   "schemaVersion": 1,
   "role": "v4-residual-income-cash-extensions-summary",
   "generatedAt": "2026-12-26",
-  "status": "provisional-definition-extensions-pending-independent-review",
-  "currentCounted": 21,
+  "status": "ally-extension-accepted-after-review-and-amendment; wal-rejected-sensitivity-only",
+  "currentCounted": 22,
   "requiredResolvedFor30SignalCohort": 23,
-  "countedExtensions": 0,
-  "provisionalExtensions": [
-    {
-      "symbol": "NYSE:WAL",
-      "status": "provisional-not-counted-not-installed",
-      "counted": false,
-      "evidence": "docs/evidence/v4-residual-income-wal-cash-provisional-2026-12-26.json",
-      "evidenceSha256": "0f143ae09b7b7334b41a22f840ad92c561022dead1f437ffdff693085871f258",
-      "definition": "SEC PaymentsForProceedsFromProductiveAssets: purchase of premises, equipment and other assets, net; original FY2025 10-K line confirms net."
-    },
+  "baseTwentyOneCount": 21,
+  "countedExtensions": [
     {
       "symbol": "NYSE:ALLY",
-      "status": "provisional-not-counted-not-installed",
-      "counted": false,
+      "status": "accepted-into-main-derived-evidence-after-protocol-amendment",
+      "counted": true,
       "evidence": "docs/evidence/v4-residual-income-ally-cash-provisional-2026-12-26.json",
-      "evidenceSha256": "227282c217123f274e06dcfa81a54ed99b54166f69ff411f2383fa29847ea360",
-      "definition": "SEC PaymentsToAcquireLeaseReceivables / filing line Purchases of operating lease assets: vehicle fleet capex, financial-specific long-lived operating asset definition extension; FY2016 from original 10-K."
+      "evidenceSha256": "52ed78aea9707c32c72685d025625c1c5d8593eae82d6be8cf7c02270d68fe3d",
+      "definition": "cash purchases of operating lease assets (vehicle fleet); filing line Purchases of operating lease assets / us-gaap:PaymentsToAcquireLeaseReceivables. Accepted only under protocol amendment2 2026-12-26T05:32:41.000Z. Outcome-unseen post-hoc one-issuer definition extension; not generic PP&E."
     }
   ],
-  "ifBothProvisionalAccepted": {
-    "countedSeries": 23,
-    "requiredResolved": 23,
-    "meetsDerivedSeriesRequirement": true,
-    "stillNotAnOutcomeOrValidation": true
+  "rejectedSensitivityOnly": [
+    {
+      "symbol": "NYSE:WAL",
+      "status": "sensitivity-only-rejected-from-primary-capex-count",
+      "counted": false,
+      "evidence": "docs/evidence/v4-residual-income-wal-cash-provisional-2026-12-26.json",
+      "evidenceSha256": "76bc374e8db0d8fb91c76477901254e16a05369e7286ef7a20af471fb8ae45db",
+      "reason": "PaymentsForProceedsFromProductiveAssets is net of sales/disposal proceeds; using it would be CFO - purchases + disposal proceeds, not CFO - gross capex. Not a valid primary cfo-minus-capex extension; sensitivity only."
+    }
+  ],
+  "remaining": {
+    "candidateSignalsWithoutDerivedCashSeries": 8,
+    "derivedSeriesStillNeededFor23": 1,
+    "outcomeResolved": 0,
+    "gatePassed": false,
+    "note": "23 is the minimum number of resolved outcomes required for 30 signals under maximumUnresolvedShare=0.25. 22 derived series is NOT 23 resolved outcomes and no gate is passed."
   },
-  "note": "The 23 figure is only derived-series count if both provisional definition extensions were accepted after independent review. They are NOT currently counted; no gate is passed, no outcome read, no snapshot/protocol modification. Any acceptance requires pre-registration of the capex mapping before outcomes and independent review."
+  "protocol": {
+    "file": "scripts/research/v4-residual-income-global-prospective-protocol-2026-12-26.json",
+    "sha256": "feee0c6d9507e58ce159c1948e98095f2e4f7bd12e01db7b50a1ea59f0b8a847",
+    "amendmentAt": "2026-12-26T05:32:41.000Z",
+    "amendmentOutcomeReadAt": null
+  },
+  "note": "counted derived series22 after protocol amendment2; one still missing. Confirmatory=false, thresholds/membership/discount unchanged, no outcome read, no snapshot installation, public claim research-preview."
 }

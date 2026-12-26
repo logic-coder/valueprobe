@@ -21,7 +21,7 @@
 | [V4_RESIDUAL_INCOME_PROSPECTIVE_PREREGISTRATION_2026-12-25.md](V4_RESIDUAL_INCOME_PROSPECTIVE_PREREGISTRATION_2026-12-25.md) | residual-income 金融子模型 post-hoc 探索性前瞻计划（非确认）：71 行、预读全过、未读结果；不代表全候选通过 | 复核窄范围验证的人 |
 | [V4_HK_FINANCIAL_ROUTE_EVIDENCE_2026-12-26.md](V4_HK_FINANCIAL_ROUTE_EVIDENCE_2026-12-26.md) | v4-only HK 金融路线证据改革：10 行走 residual-income 路径，comparable 190→200、residual comp70→80、signals22→30；旧预注册 superseded | 复核策略改动与重新预注册的人 |
 | [V4_RESIDUAL_INCOME_GLOBAL_PROSPECTIVE_PREREGISTRATION_2026-12-26.md](V4_RESIDUAL_INCOME_GLOBAL_PROSPECTIVE_PREREGISTRATION_2026-12-26.md) | 新 policyHash 下全球 residual-income 探索性预注册：95行、comp80/80、30 vs28信号、预读过、未读结果、非确认 | 复核新预注册与验证资格的人 |
-| [V4_RESIDUAL_INCOME_CASH_GAP_2026-12-26.md](V4_RESIDUAL_INCOME_CASH_GAP_2026-12-26.md) | global residual-income 现金流缺口：30候选信号中仅9有OCF、0有capex/FCF；当前snapshot无法构造CFO−capex outcome | 规划金融数据源补齐的人 |
+| [V4_RESIDUAL_INCOME_CASH_GAP_2026-12-26.md](V4_RESIDUAL_INCOME_CASH_GAP_2026-12-26.md) | global residual-income 现金流与 lineage：经评审接受 ALLY operating-lease capex extension → counted derived series 22/30、220年度行；WAL net-of-proceeds rejected sensitivity only；尚未写snapshot/未读outcome | 复核金融现金流数据改革与下一步封锁的人 |
 | [POLICY.md](POLICY.md) | 公开口径 v3（线上 GitHub Pages 现行口径）：参数、拒绝/警告码、发布值文件与 manifest 结构、刷新与数据校验、覆盖清单替换 | 改发布值的人 |
 | [CALCULATION.md](CALCULATION.md) | 模型、度量口径与计算边界（含公开口径对计算的影响） | 改公式/度量的实现者 |
 | [DATA_SOURCES.md](DATA_SOURCES.md) | 数据源、传输模式、利率、快照与发布值生成 | 改数据层的实现者 |

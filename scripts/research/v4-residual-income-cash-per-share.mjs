@@ -9,6 +9,7 @@ import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { CASH_SOURCE_EVIDENCE_PATH, CASH_SOURCE_COVERAGE_PATH } from './v4-residual-income-cash-source-coverage.mjs'
 import { buildShareCapitalCoverage, SHARE_CAPITAL_COVERAGE_PATH } from './v4-residual-income-share-capital-coverage.mjs'
+import { buildAllyCashProvisional, ALLY_EVIDENCE_PATH, ALLY_PROVISIONAL_PATH } from './v4-residual-income-ally-cash-provisional.mjs'
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..')
 export const CASH_PER_SHARE_PATH = 'docs/evidence/v4-residual-income-cash-per-share-2026-12-26.json'
@@ -112,8 +113,36 @@ export function buildCashPerShare () {
       },
     })
   }
+  const allyData = buildAllyCashProvisional()
+  const allyLedgerRow = ledgerBySymbol.get('NYSE:ALLY')
+  const allyRecord = {
+    symbol: 'NYSE:ALLY',
+    issuerKey: allyLedgerRow?.issuerKey ?? null,
+    cashSourceSymbol: 'NYSE:ALLY',
+    cashSourceMapping: 'SEC-first-filed-companyfacts-ally-operating-lease-extension',
+    shareCapital: allyData.entryShares.val,
+    shareCapitalSourceSymbol: 'NYSE:ALLY',
+    shareCapitalReportDate: allyData.entryShares.end,
+    shareCapitalNoticeDate: allyData.entryShares.filed,
+    reportingCurrency: 'USD',
+    perShareCurrency: 'USD',
+    perShareToQuoteFx: 1,
+    candidateSignal: true,
+    rows: allyData.rows,
+    definitionExtension: {
+      version: 'v4-residual-income-financial-capex-v2-ally-one-issuer',
+      status: 'accepted-after-independent-review-and-protocol-amendment',
+      capexDefinition: 'cash purchases of operating lease assets (vehicle fleet); filing line Purchases of operating lease assets / us-gaap:PaymentsToAcquireLeaseReceivables',
+      notGenericPropertyPlantEquipment: true,
+      protocolAmendedAt: '2026-12-26T05:32:41.000Z',
+    },
+    source: { evidence: ALLY_EVIDENCE_PATH, provisional: ALLY_PROVISIONAL_PATH },
+  }
+  records.push(allyRecord)
+  symbols.push('NYSE:ALLY')
+  const countedSymbols = symbols
   const hkRawComparisons = []
-  for (const hk of records.filter((record) => record.perShareToQuoteFx !== 1)) {
+  for (const hk of records.filter((record) => record.perShareToQuoteFx !== 1 && record.definitionExtension === undefined)) {
     const peer = records.find((record) => record.symbol !== hk.symbol && record.issuerKey === hk.issuerKey && record.perShareToQuoteFx === 1)
     if (!peer) continue
     const hMap = byYear(rawEvidence.rows[hk.symbol])
@@ -154,8 +183,11 @@ export function buildCashPerShare () {
       candidateLedgerSha256: sha(readText(LEDGER_PATH)),
       candidateProtocol: PROTOCOL_PATH,
       candidateProtocolSha256: sha(readText(PROTOCOL_PATH)),
+      allyEvidence: ALLY_EVIDENCE_PATH,
+      allyEvidenceSha256: sha(readText(ALLY_EVIDENCE_PATH)),
     },
     sourceChoice: 'All 21 non-US candidate signals use a same-issuer A-share consolidated cash-flow statement: 13 A-share candidates directly, plus all 8 HK candidates via the frozen v4.crossListing issuerKey. This is consistent with share capital, which also comes from the same A-share issuer statements. HK-reported 购建固定资产 is validation-only and never mixed into derived HK series.',
+    definitionExtension: { version: 'v4-residual-income-financial-capex-v2-ally-one-issuer', protocolAmendedAt: '2026-12-26T05:32:41.000Z', included: ['NYSE:ALLY'], baseCounted: 21, countedAfterExtension: countedSymbols.length, requiredResolvedFor30SignalCohort, shortfall: Math.max(0, requiredResolvedFor30SignalCohort - countedSymbols.length), gatePassed: false, note: 'Post-hoc outcome-unseen one-issuer definition extension: ALLY operating-lease vehicle capex; not generic PP&E; base 21 unchanged; WAL net-of-proceeds excluded from primary count.' },
     formula: 'rawOcfPerShare = NETCASH_OPERATE / shareCapital * perShareToQuoteFx; rawCapexPerShare = abs(CONSTRUCT_LONG_ASSET) / shareCapital * perShareToQuoteFx; operatingCashFlowPerShare=round4(rawOcfPerShare); capexPerShare=round4(rawCapexPerShare); freeCashFlowPerShare=round4(rawOcfPerShare - rawCapexPerShare) using the unrounded numerator. Do not recompute FCF by subtracting the displayed rounded components (0.0001 can differ in some rows). Share capital is fixed at latest-pit decision-date A-share balance-sheet SHARE_CAPITAL. All non-US cash series use the same-issuer A-share statement.',
     caveats: [
       'Raw provider-normalized statements, not yet verified against the original as-filed annual reports, restatements or corporate-action share lineage.',
@@ -163,20 +195,24 @@ export function buildCashPerShare () {
       'Treasury shares are null/absent and were not deducted; preferred shares are excluded from SHARE_CAPITAL.',
       'HK issuer share counts and cash statement values are mapped from the dual-listed A-share peer and need filing-level cross-check.',
       'Raw HK-reported 购建固定资产 differs from A-share CONSTRUCT_LONG_ASSET for HKSE:01398/SHSE:601398 (ratio 1.064-2.153) and HKSE:03328/SHSE:601328 (0.887-0.978) and is missing years for HKSE:02318/02628. Therefore the derived series does NOT use HK-reported capex at all: all eight HK candidate series use the same-issuer A-share statement for both OCF and capex; raw HK comparisons remain in hkRawComparisons/capexComparabilityWarnings.',
+      'The 22nd series NYSE:ALLY is included only under the 2026-12-26 protocol amendment2: its capex is cash purchases of operating lease assets (vehicle fleet), not generic PP&E; it is a post-hoc, outcome-unseen one-issuer definition extension. WAL net-of-proceeds productive assets is rejected from primary count and retained as sensitivity only.',
       'This file is not yet installed into public/data snapshot and no outcome has been read or scored.'
     ],
     summary: {
-      candidateSignalsWithComplete2016to2025Cash: completeSignals.length,
+      candidateSignalsWithComplete2016to2025Cash: countedSymbols.length,
       symbolRows: records.length,
       fiscalYearRows: records.reduce((sum, record) => sum + record.rows.length, 0),
       symbolsWithPerShareToQuoteFxNotOne: records.filter((record) => record.perShareToQuoteFx !== 1).length,
-      excludedCandidateSignals: ledger.rows.filter((row) => row.candidateSignal && !completeSignals.includes(row.symbol)).map((row) => row.symbol),
+      excludedCandidateSignals: ledger.rows.filter((row) => row.candidateSignal && !countedSymbols.includes(row.symbol)).map((row) => row.symbol),
       minimumResolvedSignalsGate,
       maximumUnresolvedShareGate,
       candidateSignals,
       requiredResolvedFor30SignalCohort,
-      candidateSignalsWithoutDerivedCashSeries: candidateSignals - completeSignals.length,
-      minimumMoreResolvedNeeded: Math.max(0, requiredResolvedFor30SignalCohort - completeSignals.length),
+      candidateSignalsWithoutDerivedCashSeries: candidateSignals - countedSymbols.length,
+      minimumMoreResolvedNeeded: Math.max(0, requiredResolvedFor30SignalCohort - countedSymbols.length),
+      baseTwentyOneCount: 21,
+      acceptedDefinitionExtensionCount: countedSymbols.length - 21,
+      acceptedDefinitionExtensionSymbols: ['NYSE:ALLY'],
       hkCandidatesUsingSameIssuerAShareSource: records.filter((record) => record.cashSourceMapping.includes('crossListing')).length,
       hkRawComparisonsChecked: hkRawComparisons.length,
       hkRawComparisonsDifferingOnObservedCapex: capexComparabilityWarnings.length,

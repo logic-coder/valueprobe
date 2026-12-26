@@ -8,7 +8,7 @@
 - `registeredAt`：`2026-12-26T01:35:11.000Z`；`decisionAt=2026-12-25`
 - 候选：`symmetricBlend`（`policyVersion=v4`），`policySha256=04c9ce7719231358738ca61b12d69c196af325e1617569d114110a711d528be4`
 - ledger：`scripts/research/v4-residual-income-global-prospective-ledger-2026-12-26.json`，SHA-256 `149fe78c22dac368b6389c5757000f91c9d94a24b02a42b0666cbca971663198`
-- protocol：`scripts/research/v4-residual-income-global-prospective-protocol-2026-12-26.json`，SHA-256 `a568ab23234761a24a5e5e9f349cc75654717a701c26f93165db0448b8684ab2`
+- protocol：`scripts/research/v4-residual-income-global-prospective-protocol-2026-12-26.json`，SHA-256 `feee0c6d9507e58ce159c1948e98095f2e4f7bd12e01db7b50a1ea59f0b8a847`（含 2026-12-26T05:32:41Z amendment2；旧 hash a568ab23 为第一次修订）
 - sector map：`scripts/research/v4-residual-income-global-sector-map-2026-12-26.json`，SHA-256 `de8239e644d5e981fd0c5112988edc2640e4487baa54cd9216a8d1a45893d445`
 
 范围是当前 v4 artifact 中 **全部 `inputs.model === 'residual'`** 的 95 行（80 valued / 15 refused）：71 家美国、10 家 HK、14 家 A 股；其中候选信号来自 9 家美国、8 家 HK、13 家 A 股（合计30）。它不是按 outcome、margin 符号或回报筛选；但它是在先前全样本预读失败和 2026-12-26 policy 改变之后选择的 post-hoc 模型域，`confirmatory=false`、`inferenceClass=exploratory-post-hoc`。
@@ -44,6 +44,16 @@ P2：移除从父协议继承但无意义的 `independence.releaseSampleDecision
 `amendedAt=2026-12-26T02:20:00.000Z`，`outcomeReadAtAmendment=null`；ledger/protocol/sector 新 hash 为本页顶部三值，所有修改在未读 outcome 前完成。
 
 **复审 PASS（a9205b7）。** 同一 `prereg-reviewer-global` 只读复核确认：ledger/protocol/sector hash 与文档一致；95 行 `outcomeDiscountRatePct` 与 `v3-current` 零错配（10×14、11×78、null×3，null 为 refused TPG/BCH/RKT），`candidatePolicyDiscountRatePct` 与 v4 独立一致；移除字段确认不存在，实质阈值与 membership/预读门未变；modelDomain/NASDAQ:IMVT 说明、amendment/outcomeRead 状态均正确。**无剩余 P0/P1。**
+
+
+## 3.2 现金流 capex mapping amendment2（2026-12-26T05:32:41Z，未读 outcome）
+
+独立 `capex-extension-reviewer` 对 WAL/ALLY provisional 给 CONCERNS：ALLY 前两个 capex filing references 被错误标为 filed日期较晚 companyfacts fact（P1，已改回 FY2017/FY2018 原始10-K，数值不变）；WAL 的 `PaymentsForProceedsFromProductiveAssets` 是 net-of-proceeds，使用会变成 cfo−purchases+disposal proceeds，非 gross cfo−capex，**拒绝计入 primary**，仅敏感度。
+
+修订：protocol `outcome.capexMapping` 增加一条 **post-hoc、outcome-unseen、one-issuer** 的 financial-specific capex definition extension：仅 **NYSE:ALLY** 加入 counted derived series（operating-lease fleet vehicles 的 `Purchases of operating lease assets`，XBRL `PaymentsToAcquireLeaseReceivables`，2016–25 first-filed；FY2016 原10-K、FY2017 原10-K accn0000040729-18-000035、FY2018 原10-K accn0000040729-19-000010；固定 DEI股本300,017,687；USD→USD fx1）。**counted derived series 从21→22/30，still short1 of required23 outcome-resolved；outcomeResolved=0、gatePassed=false**。thresholds、30-signal membership、discount、timing、missing-outcome rule、confirmatory=false/inference class 均不变。2016–2025仍是 source-depth audit，不是 outcome window；未写 snapshot，未读 outcome，public claim research-preview。
+
+`amendedAt` 更新为 2026-12-26T05:32:41.000Z，`amendment2.outcomeReadAtAmendment=null`，保留首次 amendment 历史。protocol SHA 见页首 feee0c6d…；ledger仍 `149fe78c…`，v4/ledger membership未改。
+
 
 ## 4. 复跑
 

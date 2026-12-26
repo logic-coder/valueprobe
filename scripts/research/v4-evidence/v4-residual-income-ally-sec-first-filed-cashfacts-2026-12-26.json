@@ -14,7 +14,7 @@
     "capexLabel": "Payments to Acquire Lease Receivables",
     "capexDescription": "The cash outflow for the purchase of receivables arising from the lease of real estate, equipment or other fixed assets for a specified time in exchange for payment, usually in the form of rent."
   },
-  "method": "For each fiscal year 2016-2025 pick first-filed 10-K annual value. OCF from companyfacts. Capex 2017-2025 from PaymentsToAcquireLeaseReceivables; FY2016 capex from original 10-K investing line (XBRL absent in first-filed vintage). Entry shares latest pre-decision DEI EntityCommonStockSharesOutstanding.",
+  "method": "For fiscal 2016-2025 use first-filed 10-K annual OCF from companyfacts. Capex 2019-2025 from PaymentsToAcquireLeaseReceivables companyfacts (first filing). FY2016 from original FY2016 10-K investing line; FY2017 from original FY2017 10-K accession 0000040729-18-000035 (filed 2018-02-21); FY2018 from original FY2018 10-K accession 0000040729-19-000010 (filed 2019-02-20); FY2017/18 were mis-cited via the later FY2019 10-K companyfacts fact in the prior evidence; value same. Divide USD totals by fixed latest pre-decision DEI shares; FCF=round4(rawOCF/share - rawCapex/share).",
   "entryShares": {
     "val": 300017687,
     "end": "2026-10-29",
@@ -118,20 +118,36 @@
     {
       "fiscalYear": "2017",
       "val": 4052000000,
-      "filed": "2020-02-25",
-      "accn": "0000040729-20-000005",
+      "filed": "2018-02-21",
+      "accn": "0000040729-18-000035",
       "form": "10-K",
       "start": "2017-01-01",
-      "end": "2017-12-31"
+      "end": "2017-12-31",
+      "priorCompanyfactsFact": {
+        "filed": "2020-02-25",
+        "accn": "0000040729-20-000005"
+      },
+      "source": "original-10-K-investing-line",
+      "sourceDocument": "ally2017123110-k.htm",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/40729/000004072918000035/ally2017123110-k.htm",
+      "lineItem": "Purchases of operating lease assets"
     },
     {
       "fiscalYear": "2018",
       "val": 3709000000,
-      "filed": "2020-02-25",
-      "accn": "0000040729-20-000005",
+      "filed": "2019-02-20",
+      "accn": "0000040729-19-000010",
       "form": "10-K",
       "start": "2018-01-01",
-      "end": "2018-12-31"
+      "end": "2018-12-31",
+      "priorCompanyfactsFact": {
+        "filed": "2020-02-25",
+        "accn": "0000040729-20-000005"
+      },
+      "source": "original-10-K-investing-line",
+      "sourceDocument": "ally2018123110-k.htm",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/40729/000004072919000010/ally2018123110-k.htm",
+      "lineItem": "Purchases of operating lease assets"
     },
     {
       "fiscalYear": "2019",
@@ -204,5 +220,9 @@
     "sourceDocument": "ally2016123110-k.htm",
     "sourceUrl": "https://www.sec.gov/Archives/edgar/data/40729/000004072917000067/ally2016123110-k.htm",
     "filed": "2017-02-27"
+  },
+  "firstFiledFilingCorrections": {
+    "reason": "FY2017 and FY2018 capex values were first visible in companyfacts on the FY2019 10-K filed 2020-02-25 (comparative columns), not first-filed for those fiscal years. Re-cited to the original FY2017 and FY2018 10-K filings (same amounts) after independent review P1.",
+    "checkedOriginalFiling": true
   }
 }

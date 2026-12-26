@@ -2,19 +2,20 @@
   "schemaVersion": 1,
   "role": "v4-residual-income-ally-cash-provisional-series",
   "generatedAt": "2026-12-26",
-  "status": "provisional-not-counted-not-installed",
-  "countedInProtocolGradeCoverage": false,
+  "status": "accepted-into-main-derived-evidence-after-protocol-amendment",
+  "countedInMainDerivedEvidence": true,
+  "acceptedAt": "2026-12-26T05:32:41.000Z",
   "symbol": "NYSE:ALLY",
   "cik": "0000040729",
   "source": {
     "evidence": "scripts/research/v4-evidence/v4-residual-income-ally-sec-first-filed-cashfacts-2026-12-26.json",
-    "evidenceSha256": "9ba40fdb1fc9ccacf1f56d9efe46f688ac4f7c0ce4d26a4ce811f70aed104545",
+    "evidenceSha256": "e03848de0d11cf328bd041c56c3566eaa52125dcd53b33a2e5c658d2d0d6d040",
     "v4": "public/data/intrinsic/v4.json",
     "v4Sha256": "c41e9c7262e338cf7a69f5ceda9ae317dcde2ff8e22c345d934cf952ec58f967",
     "ledger": "scripts/research/v4-residual-income-global-prospective-ledger-2026-12-26.json",
     "ledgerSha256": "149fe78c22dac368b6389c5757000f91c9d94a24b02a42b0666cbca971663198",
     "mainDerived": "docs/evidence/v4-residual-income-cash-per-share-2026-12-26.json",
-    "mainDerivedSha256": "3a3650f4ded2cee3665ad48fcc1ec99474c1bc7bd868ddd32b88c1ad8b9cace4"
+    "mainDerivedSha256": "6e0aa35f8172bf6ae970104a68face040ca15879a6a03c2a0e5513c1638e1f68"
   },
   "entryShares": {
     "val": 300017687,
@@ -23,8 +24,8 @@
     "form": "10-Q",
     "accn": "0000040729-26-000023"
   },
-  "method": "For fiscal 2016-2025 use first-filed 10-K annual OCF from companyfacts; capex 2017-2025 from PaymentsToAcquireLeaseReceivables and FY2016 from the original 10-K investing line Purchases of operating lease assets. Divide both USD totals by fixed latest pre-decision DEI shares; FCF=round4(rawOCF/share-rawCapex/share).",
-  "definitionWarning": "ALLY capex here = cash purchases of operating lease assets (vehicle fleet), reported in the consolidated investing statement as Purchases of operating lease assets and XBRL-tagged PaymentsToAcquireLeaseReceivables. This is a financial-specific long-lived operating-asset capex extension, not generic PaymentsToAcquirePropertyPlantAndEquipment. It is not counted before independent review and protocol amendment.",
+  "method": "For fiscal 2016-2025 use first-filed 10-K annual OCF from companyfacts. Capex 2019-2025 uses first-filed PaymentsToAcquireLeaseReceivables; FY2016/2017/2018 are from the original FY2016/FY2017/FY2018 10-K investing line Purchases of operating lease assets (FY2017 and FY2018 were re-cited after review; values unchanged). Divide USD totals by fixed latest pre-decision DEI shares; FCF=round4(rawOCF/share-rawCapex/share).",
+  "definitionWarning": "ALLY capex here = cash purchases of operating lease assets (vehicle fleet), reported as Purchases of operating lease assets and XBRL-tagged PaymentsToAcquireLeaseReceivables. This is a post-hoc outcome-unseen financial-specific long-lived operating-asset capex extension for one issuer, not generic property/equipment capex. Accepted only by the 2026-12-26 protocol amendment2; not comparable to the base 21 series and has no outcome result.",
   "filingCrossCheck": {
     "statement": "Consolidated Statement of Cash Flows, investing activities",
     "line2016": "Purchases of operating lease assets (3,274) for FY2016 in FY2016 10-K",
@@ -70,12 +71,12 @@
         "form": "10-K"
       },
       "capexFiling": {
-        "filed": "2020-02-25",
-        "accn": "0000040729-20-000005",
+        "filed": "2018-02-21",
+        "accn": "0000040729-18-000035",
         "form": "10-K"
       },
-      "capexSource": "companyfacts",
-      "capexLineItem": "Purchases of operating lease assets (XBRL PaymentsToAcquireLeaseReceivables)"
+      "capexSource": "original-10-K-investing-line",
+      "capexLineItem": "Purchases of operating lease assets"
     },
     {
       "date": "2018-12",
@@ -89,12 +90,12 @@
         "form": "10-K"
       },
       "capexFiling": {
-        "filed": "2020-02-25",
-        "accn": "0000040729-20-000005",
+        "filed": "2019-02-20",
+        "accn": "0000040729-19-000010",
         "form": "10-K"
       },
-      "capexSource": "companyfacts",
-      "capexLineItem": "Purchases of operating lease assets (XBRL PaymentsToAcquireLeaseReceivables)"
+      "capexSource": "original-10-K-investing-line",
+      "capexLineItem": "Purchases of operating lease assets"
     },
     {
       "date": "2019-12",
@@ -232,17 +233,18 @@
   ],
   "summary": {
     "fiscalYearRows": 10,
-    "countedInProtocolGrade": 21,
+    "mainDerivedCountedSeries": 22,
+    "baseTwentyOneCount": 21,
+    "acceptedDefinitionExtensionCount": 1,
     "candidateSignals": 30,
-    "candidateSignalsWithProvisionalSeries": 1,
-    "candidateSignalsAfterProvisionalIncluded": 22,
     "requiredResolvedFor30SignalCohort": 23,
-    "minimumMoreResolvedIfCountedProvisional": 1
+    "shortfallAfterAcceptance": 1,
+    "outcomeResolved": 0
   },
   "limitations": [
-    "Not included in the counted per-share evidence or its counts; only a provisional extra lead.",
-    "Definition extension: operating lease assets (vehicle fleet) capex is not generic PP&E capex; it could be considered productive long-lived capital for a vehicle-finance company, but requires explicit pre-registration and independent review.",
-    "FY2016 capex is absent from companyfacts; recovered from original FY2016 10-K investing line (3,274m). Need confirm first-filed and no restatement.",
-    "No snapshot installation, ledger/protocol change, outcome read or score."
+    "Now included in the main derived per-share evidence under protocol amendment2 (2026-12-26T05:32:41.000Z); counted derived series22, still one short of 23.",
+    "Definition extension: operating lease assets (vehicle fleet) capex is not generic PP&E capex; accepted as a post-hoc outcome-unseen financial-specific capex mapping for this one issuer only, not comparable to the base 21 series.",
+    "FY2016 capex is absent from companyfacts; recovered from original FY2016 10-K investing line (3,274m); FY2017/FY2018 capex citations were corrected to their original 10-K filings; values unchanged.",
+    "No snapshot installation, ledger change, outcome read or score; thresholds/membership/discount unchanged; confirmatory=false."
   ]
 }
