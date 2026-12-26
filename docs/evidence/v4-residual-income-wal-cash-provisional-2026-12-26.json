@@ -1,0 +1,213 @@
+{
+  "schemaVersion": 1,
+  "role": "v4-residual-income-wal-cash-provisional-series",
+  "generatedAt": "2026-12-26",
+  "status": "provisional-not-counted-not-installed",
+  "countedInProtocolGradeCoverage": false,
+  "symbol": "NYSE:WAL",
+  "cik": "0001212545",
+  "source": {
+    "evidence": "scripts/research/v4-evidence/v4-residual-income-wal-sec-first-filed-cashfacts-2026-12-26.json",
+    "evidenceSha256": "21cfb235ce556cafcd34c738c35d33662e8bc3182beff2e4386cc62a269a9055",
+    "v4": "public/data/intrinsic/v4.json",
+    "v4Sha256": "c41e9c7262e338cf7a69f5ceda9ae317dcde2ff8e22c345d934cf952ec58f967",
+    "ledger": "scripts/research/v4-residual-income-global-prospective-ledger-2026-12-26.json",
+    "ledgerSha256": "149fe78c22dac368b6389c5757000f91c9d94a24b02a42b0666cbca971663198"
+  },
+  "entryShares": {
+    "val": 107550076,
+    "end": "2026-10-26",
+    "filed": "2026-10-30",
+    "form": "10-Q",
+    "accn": "0001628280-26-068599"
+  },
+  "method": "For each fiscal year 2016-2025 use the first-filed 10-K annual-duration value for net cash from operating activities and PaymentsForProceedsFromProductiveAssets; divide totals by the fixed latest pre-decision EntityCommonStockSharesOutstanding. FCF is round4(rawOCF/share - rawCapex/share). This uses current entry shares, not historical weighted shares.",
+  "definitionWarning": "The only matched capex concept is us-gaap:PaymentsForProceedsFromProductiveAssets, labeled Payments for (Proceeds from) Productive Assets. Its SEC description includes purchases, sales and disposals of property, plant and equipment and other productive assets including intangibles. It is possibly a net-of-proceeds amount and may not equal gross capex in the other candidates. Do not count it as protocol-grade comparable before checking the original filing line items or pre-registering a harmonized definition.",
+  "rows": [
+    {
+      "date": "2016-12",
+      "reportDate": "2016-12-31",
+      "operatingCashFlowPerShare": 2.6094,
+      "capexPerShare": 0.0983,
+      "freeCashFlowPerShare": 2.5111,
+      "ocfFiling": {
+        "filed": "2017-02-28",
+        "accn": "0001212545-17-000112",
+        "form": "10-K"
+      },
+      "capexFiling": {
+        "filed": "2017-02-28",
+        "accn": "0001212545-17-000112",
+        "form": "10-K"
+      }
+    },
+    {
+      "date": "2017-12",
+      "reportDate": "2017-12-31",
+      "operatingCashFlowPerShare": 3.5687,
+      "capexPerShare": 0.0824,
+      "freeCashFlowPerShare": 3.4863,
+      "ocfFiling": {
+        "filed": "2018-02-26",
+        "accn": "0001212545-18-000091",
+        "form": "10-K"
+      },
+      "capexFiling": {
+        "filed": "2018-02-26",
+        "accn": "0001212545-18-000091",
+        "form": "10-K"
+      }
+    },
+    {
+      "date": "2018-12",
+      "reportDate": "2018-12-31",
+      "operatingCashFlowPerShare": 5.03,
+      "capexPerShare": 0.1052,
+      "freeCashFlowPerShare": 4.9248,
+      "ocfFiling": {
+        "filed": "2019-03-01",
+        "accn": "0001212545-19-000066",
+        "form": "10-K"
+      },
+      "capexFiling": {
+        "filed": "2019-03-01",
+        "accn": "0001212545-19-000066",
+        "form": "10-K"
+      }
+    },
+    {
+      "date": "2019-12",
+      "reportDate": "2019-12-31",
+      "operatingCashFlowPerShare": 6.6738,
+      "capexPerShare": 0.3268,
+      "freeCashFlowPerShare": 6.347,
+      "ocfFiling": {
+        "filed": "2020-03-02",
+        "accn": "0001212545-20-000104",
+        "form": "10-K"
+      },
+      "capexFiling": {
+        "filed": "2020-03-02",
+        "accn": "0001212545-20-000104",
+        "form": "10-K"
+      }
+    },
+    {
+      "date": "2020-12",
+      "reportDate": "2020-12-31",
+      "operatingCashFlowPerShare": 6.2315,
+      "capexPerShare": 0.2492,
+      "freeCashFlowPerShare": 5.9823,
+      "ocfFiling": {
+        "filed": "2021-02-25",
+        "accn": "0001212545-21-000085",
+        "form": "10-K"
+      },
+      "capexFiling": {
+        "filed": "2021-02-25",
+        "accn": "0001212545-21-000085",
+        "form": "10-K"
+      }
+    },
+    {
+      "date": "2021-12",
+      "reportDate": "2021-12-31",
+      "operatingCashFlowPerShare": -24.6769,
+      "capexPerShare": 0.6453,
+      "freeCashFlowPerShare": -25.3222,
+      "ocfFiling": {
+        "filed": "2022-02-25",
+        "accn": "0001212545-22-000090",
+        "form": "10-K"
+      },
+      "capexFiling": {
+        "filed": "2022-02-25",
+        "accn": "0001212545-22-000090",
+        "form": "10-K"
+      }
+    },
+    {
+      "date": "2022-12",
+      "reportDate": "2022-12-31",
+      "operatingCashFlowPerShare": 20.8768,
+      "capexPerShare": 1.311,
+      "freeCashFlowPerShare": 19.5658,
+      "ocfFiling": {
+        "filed": "2023-02-23",
+        "accn": "0001212545-23-000093",
+        "form": "10-K"
+      },
+      "capexFiling": {
+        "filed": "2023-02-23",
+        "accn": "0001212545-23-000093",
+        "form": "10-K"
+      }
+    },
+    {
+      "date": "2023-12",
+      "reportDate": "2023-12-31",
+      "operatingCashFlowPerShare": -3.0553,
+      "capexPerShare": 1.0628,
+      "freeCashFlowPerShare": -4.1181,
+      "ocfFiling": {
+        "filed": "2024-02-28",
+        "accn": "0001212545-24-000092",
+        "form": "10-K"
+      },
+      "capexFiling": {
+        "filed": "2024-02-28",
+        "accn": "0001212545-24-000092",
+        "form": "10-K"
+      }
+    },
+    {
+      "date": "2024-12",
+      "reportDate": "2024-12-31",
+      "operatingCashFlowPerShare": -25.4951,
+      "capexPerShare": 0.7792,
+      "freeCashFlowPerShare": -26.2743,
+      "ocfFiling": {
+        "filed": "2025-02-25",
+        "accn": "0001212545-25-000090",
+        "form": "10-K"
+      },
+      "capexFiling": {
+        "filed": "2025-02-25",
+        "accn": "0001212545-25-000090",
+        "form": "10-K"
+      }
+    },
+    {
+      "date": "2025-12",
+      "reportDate": "2025-12-31",
+      "operatingCashFlowPerShare": -24.9084,
+      "capexPerShare": 1.0628,
+      "freeCashFlowPerShare": -25.9712,
+      "ocfFiling": {
+        "filed": "2026-02-23",
+        "accn": "0001628280-26-010336",
+        "form": "10-K"
+      },
+      "capexFiling": {
+        "filed": "2026-02-23",
+        "accn": "0001628280-26-010336",
+        "form": "10-K"
+      }
+    }
+  ],
+  "summary": {
+    "fiscalYearRows": 10,
+    "countedInProtocolGrade19": 19,
+    "candidateSignals": 30,
+    "candidateSignalsWithProvisionalSeries": 1,
+    "candidateSignalsAfterProvisionalIncluded": 20,
+    "requiredResolvedFor30SignalCohort": 23,
+    "minimumMoreResolvedIfCountedProvisional": 3
+  },
+  "limitations": [
+    "Not included in the 19-candidate per-share evidence or its counts; only a provisional twentieth lead.",
+    "First-filed selection uses earliest filed 10-K for each exact Jan-Dec fiscal year; source facts 2016-2025 only used as source-depth audit.",
+    "No snapshot installation, ledger/protocol change, outcome read or score.",
+    "Need validate that SEC PaymentsForProceedsFromProductiveAssets is acceptable capex for the pre-registered annualCash construct and reconcile wording net/gross."
+  ]
+}

@@ -954,3 +954,7 @@ CASH_UNAVAILABLE 24条为三年FCF中位≤0（并非要求三年全正；`norma
 **cash-derivation-reviewer 复审 PASS（a15f5c5）**：190行从原始金额复算0错配；40行确认只来自显示值相减的0.0001差；6对HK/A里2个warnings（01398/601398 1.064–2.153、03328/601328 .887–.978）及10年raw值齐，4对确实相等；gate常量与protocol一致、全部hash相符。无剩余发现。
 
 进一步 WAL SEC facts：45条10-K事实重复；取每个FY最早filed后可得2016–2025十年，FY2025 capex USD114.3m；最新pre-decision DEI shares=107,550,076（2026-10-26/filed10-30）。试算FY2025 capex/share1.0628、OCF/share−24.4648、FCF−25.5276；但 concept description 是 purchases,**sales and disposals** net，未确认是gross capex，**未计入20**；需查原始10-K明细或独立复核新口径。
+
+### D118 · 2026-12-26 WAL provisional 第20个年度现金流序列（不计入19）
+
+从 SEC companyfacts first-filed annual 10-K取2016–2025：`NetCashProvidedByUsedInOperatingActivities` + `PaymentsForProceedsFromProductiveAssets`；每个FY取最早filed值（2018=11.313m而非重述1.9m），最新pre-decision DEI entryShares=107,550,076。新 `docs/evidence/v4-residual-income-wal-cash-provisional-2026-12-26.json` SHA4a6b53c3…，status `provisional-not-counted-not-installed`、countedInProtocolGradeCoverage=false：FY2025 OCF/share −24.9084、capex/share1.0628、FCF−25.9712（用总OCF/固定股本，不用snapshot的加权OCF/share）。该tag描述可能net of disposals，不等同A/H gross capex，未查原始10-K明细前不计入20；若计也只到20/30（离23还差3）。新增 evidence extraction JSON、provisional builder/test，未写snapshot/protocol、未读outcome。

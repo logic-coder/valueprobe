@@ -59,9 +59,9 @@
 
 对9家美国候选按 CIK 重新扫描 SEC companyfacts：只有 **NYSE:WAL** 匹配到 capex 类似概念 `PaymentsForProceedsFromProductiveAssets`（USD）；其余8家无匹配的年度 cash capex 概念。NYSE:ALLY 只出现 `CapitalExpendituresIncurredButNotYetPaid`（最新值0），不是所需现金支出，不能当 capex。
 
-WAL 进一步看：该概念45条10-K事实含重复重述，按每个 FY 取最早 `filed` 的10-K值可得2016–2025全10年（FY2025 USD114.3m；FY2024 83.8m；FY2023 114.3m）。`dei.EntityCommonStockSharesOutstanding` 最新 pre-decision 为107,550,076股（end 2026-10-26, filed 2026-10-30），可试算 capex/share 与 snapshot 已有的十年 OCF/share 合并；例如FY2025 capex/share 1.0628、OCF/share −24.4648、算术FCF/share −25.5276。
+WAL 进一步推导（**provisional，不计入19**）：`docs/evidence/v4-residual-income-wal-cash-provisional-2026-12-26.json`（SHA-256 `4a6b53c3…`，status `provisional-not-counted-not-installed`，`countedInProtocolGradeCoverage=false`）从 SEC companyfacts 的 **first-filed annual 10-K** facts 取2016–2025全10年：OCF 用 `NetCashProvidedByUsedInOperatingActivities`，capex 用 `PaymentsForProceedsFromProductiveAssets`（同一 filing、选每个FY最早 filed 的值；2018取11.313m而不是后年重述的1.9m；横跨10年）。最新 pre-decision `EntityCommonStockSharesOutstanding`=107,550,076（end 2026-10-26, filed 2026-10-30）同时作为固定入场股本：FY2025 得 OCF/share **−24.9084**、capex/share **1.0628**、FCF/share **−25.9712**。此前本页草稿把 snapshot 的加权 OCF/share −24.4648 与固定股本 capex 混用，已废弃；现用总 OCF ÷ 固定 entryShares。
 
-**但尚未计入19→20**：SEC 描述说该 tag 是 “net cash outflow or inflow from purchases, sales and disposals of property, plant and equipment and other productive assets, including intangibles”，即可能已扣除处置收入，是**净**口径，不等同 A/H 使用的 gross `CONSTRUCT_LONG_ASSET` / `购建固定资产`。需要查 WAL 原始10-K的 capex 明细是否可还原 gross，或明确新口径后经独立复核；在此之前只记为第20个候选的线索，不改变19/30计数。
+**为什么不计入19→20**：SEC 描述该 tag 为 “net cash outflow or inflow from purchases, sales and disposals of property, plant and equipment and other productive assets, including intangibles”，可能已扣除处置收入，是**净**口径，不等同 A/H 的 gross `CONSTRUCT_LONG_ASSET` / `购建固定资产`。必须查 WAL 原始10-K的 capex 明细能否还原 gross，或先明确采用净口径并独立复核；否则这个 provisional 第20个只用于可行性，不改变 `19/30` 的 protocol-grade 计数（即使算上也只到20，离23仍差3）。
 
 ## 文件
 
@@ -72,5 +72,6 @@ WAL 进一步看：该概念45条10-K事实含重复重述，按每个 FY 取最
 - 获取/覆盖审计：`scripts/research/v4-residual-income-cash-source-fetch.py`、`scripts/research/v4-residual-income-cash-source-coverage.mjs`、`docs/evidence/v4-residual-income-cash-source-coverage-2026-12-26.json`
 - 股数证据：`scripts/research/v4-residual-income-akshare-share-capital-fetch.py`、`scripts/research/v4-residual-income-share-capital-coverage.mjs`、`docs/evidence/v4-residual-income-share-capital-coverage-2026-12-26.json`
 - per-share 派生候选：`scripts/research/v4-residual-income-cash-per-share.mjs`、`docs/evidence/v4-residual-income-cash-per-share-2026-12-26.json`
+- WAL provisional 第20个（未计入19）：`scripts/research/v4-residual-income-wal-cash-provisional.mjs`、`scripts/research/v4-evidence/v4-residual-income-wal-sec-first-filed-cashfacts-2026-12-26.json`、`docs/evidence/v4-residual-income-wal-cash-provisional-2026-12-26.json`
 
 复跑：`npm run research:v4:residual-income-cash-gap:check`；`npm run research:v4:residual-income-cash-source-coverage:check`；对应 unit tests。
