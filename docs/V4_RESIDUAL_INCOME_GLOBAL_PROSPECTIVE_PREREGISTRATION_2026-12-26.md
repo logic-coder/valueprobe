@@ -43,6 +43,8 @@ P2：移除从父协议继承但无意义的 `independence.releaseSampleDecision
 
 `amendedAt=2026-12-26T02:20:00.000Z`，`outcomeReadAtAmendment=null`；ledger/protocol/sector 新 hash 为本页顶部三值，所有修改在未读 outcome 前完成。
 
+**复审 PASS（a9205b7）。** 同一 `prereg-reviewer-global` 只读复核确认：ledger/protocol/sector hash 与文档一致；95 行 `outcomeDiscountRatePct` 与 `v3-current` 零错配（10×14、11×78、null×3，null 为 refused TPG/BCH/RKT），`candidatePolicyDiscountRatePct` 与 v4 独立一致；移除字段确认不存在，实质阈值与 membership/预读门未变；modelDomain/NASDAQ:IMVT 说明、amendment/outcomeRead 状态均正确。**无剩余 P0/P1。**
+
 ## 4. 复跑
 
 ```powershell
