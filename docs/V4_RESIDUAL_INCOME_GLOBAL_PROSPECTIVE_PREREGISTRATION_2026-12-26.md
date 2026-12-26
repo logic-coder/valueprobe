@@ -7,9 +7,9 @@
 - `registrationId`：`v4-residual-income-global-prospective-2026-12-26`
 - `registeredAt`：`2026-12-26T01:35:11.000Z`；`decisionAt=2026-12-25`
 - 候选：`symmetricBlend`（`policyVersion=v4`），`policySha256=04c9ce7719231358738ca61b12d69c196af325e1617569d114110a711d528be4`
-- ledger：`scripts/research/v4-residual-income-global-prospective-ledger-2026-12-26.json`，SHA-256 `08cf4af6c6c6275eda06e34eaa036402fa299cf53a555d603e61a5914a953dc4`
-- protocol：`scripts/research/v4-residual-income-global-prospective-protocol-2026-12-26.json`，SHA-256 `b52f9fb0fc609d13f6d93a00b4f517f254a6e19a5aa42dd1869019a696741934`
-- sector map：`scripts/research/v4-residual-income-global-sector-map-2026-12-26.json`，SHA-256 `710ff4c42f5c1b19eb3278475d0b9991337abb6a028808f2a495d7790f883328`
+- ledger：`scripts/research/v4-residual-income-global-prospective-ledger-2026-12-26.json`，SHA-256 `149fe78c22dac368b6389c5757000f91c9d94a24b02a42b0666cbca971663198`
+- protocol：`scripts/research/v4-residual-income-global-prospective-protocol-2026-12-26.json`，SHA-256 `a568ab23234761a24a5e5e9f349cc75654717a701c26f93165db0448b8684ab2`
+- sector map：`scripts/research/v4-residual-income-global-sector-map-2026-12-26.json`，SHA-256 `de8239e644d5e981fd0c5112988edc2640e4487baa54cd9216a8d1a45893d445`
 
 范围是当前 v4 artifact 中 **全部 `inputs.model === 'residual'`** 的 95 行（80 valued / 15 refused）：71 家美国、10 家 HK、14 家 A 股；其中候选信号来自 9 家美国、8 家 HK、13 家 A 股（合计30）。它不是按 outcome、margin 符号或回报筛选；但它是在先前全样本预读失败和 2026-12-26 policy 改变之后选择的 post-hoc 模型域，`confirmatory=false`、`inferenceClass=exploratory-post-hoc`。
 
@@ -31,9 +31,17 @@
 ## 3. 验证设计与限制
 
 - 沿用原 `v4-research-protocol` 的十年安全边际门禁和 stage3（minimumResolvedSignals 7、max unresolved share .25、economicMargin .02、one-sided .95、refusal .25、missed opportunity .05、subgroup .05、minimumPaired 20、bootstrap 2000/seed7795529、minimumSectorSignals5）。
-- 30 个候选信号：至少 **23 个 resolved**、最多 **7 个 unresolved**。`candidateComparable` 为80、发行人簇上限72。stage3 在本次协议中是一个 **Financials model-domain 单组** 检验（sector 由 `inputs.model=residual` 粗分，不是国际发行人的 SEC SIC join）；不能声称跨行业泛化。
+- 30 个候选信号：至少 **23 个 resolved**、最多 **7 个 unresolved**。`candidateComparable` 为80、发行人簇上限72。stage3 在本次协议中是一个 **modelDomain 单组** 检验（`residual-income-financial-model-domain`，由 `inputs.model=residual` 粗分，不是行业分类，也不是国际发行人的 SEC SIC join；包含 SIC2836 医药 NASDAQ:IMVT 拒估行）；不能声称跨行业泛化。比较覆盖的门槛单位是 **行**（80→75），不是发行人簇；簇口径72→67同样通过。
 - 旧 1010 失败预注册和旧 71 行 exploratory 预注册保留原文件并标 superseded；不能把它们重绑到新 hash，也不能拿它们的 outcome 当作本注册。
 - 这是同一 2026 snapshot 的 post-hoc 模型域，不是新的未触碰 historical cohort；所有 outcome 年份在 2026-12-25 之后。没有 outcome 被读。即便未来全部通过，也只支持这一狭窄的探索性结果，需新确认证据；`promoted=false`、`publicClaim=research-preview`，不能自动升级 claim。
+
+## 3.1 独立评审与修订（未读 outcome）
+
+独立 `prereg-reviewer-global` 返回 **CONCERNS**：无 P0/数值门禁缺陷。P1：沿用 USD-only 的 outcome discount 文案在 CNY 行上歧义；若误用 ~10.98 而非冻结 CNY 10.00 会改变分类。修订：每行新增 `outcomeDiscountRatePct`（取冻结 `v3-current.inputs.discountRate`，与两臂共同的 canonical v3 policyDiscountRate 一致：CNY 14 行为 10.00、USD/HKD 78 行为 11.00、3 拒估为 null）；另存 `candidatePolicyDiscountRatePct`（v4 自身费率，10.00/10.98/11 等）仅作审计，**不**用于 outcome。`discountRateDefinition` 不再说 literal DGS10。
+
+P2：移除从父协议继承但无意义的 `independence.releaseSampleDecisionAt` / `decisionDateDifferentFromRelease`；移除未用的 `gates.minimumSubgroupSize=2` / `maximumSubgroupRegression`（实质阈值未改，stage3 最小5保留）；把 `Financials` 改名为 `modelDomain=residual-income-financial-model-domain`，并注明包含 SIC2836 的 refused NASDAQ:IMVT；写明比较覆盖的门槛口径是行。另加 `outcome.constructFitLimitation`：10年 CFO−capex 是 owner-earnings式现金，未必适合银行/保险的 residual-income 实现，冻结为唯一 construct，不按结果事后改。
+
+`amendedAt=2026-12-26T02:20:00.000Z`，`outcomeReadAtAmendment=null`；ledger/protocol/sector 新 hash 为本页顶部三值，所有修改在未读 outcome 前完成。
 
 ## 4. 复跑
 

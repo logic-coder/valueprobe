@@ -2,393 +2,393 @@
   "schemaVersion": 1,
   "role": "v4-residual-income-global-sector-map",
   "generatedAt": "2026-12-26",
-  "definition": "Single model-domain subgroup Financials for all residual-income financial institutions (inputs.model=residual). This is not an SEC SIC division join for non-US rows; stage3 is a single-domain test. Issuer clustering comes from v4.crossListing A/H groups for 8 dual-listed issuers.",
+  "definition": "Single model-domain label residual-income-financial-model-domain for all rows with inputs.model=residual. This is NOT a sector classification or SEC SIC join: e.g. NASDAQ:IMVT is a refused biotechnology company (SIC 2836) included by the model route. Do not call this Financials or infer cross-industry validity; stage3 is a single-domain test. Issuer clustering uses v4.crossListing A/H groups for 8 dual-listed issuers.",
   "counts": {
     "entries": 95,
-    "sectors": {
-      "Financials": 95
+    "modelDomains": {
+      "residual-income-financial-model-domain": 95
     }
   },
   "entries": [
     {
       "symbol": "HKSE:00005",
-      "sector": "Financials"
+      "modelDomain": "residual-income-financial-model-domain"
     },
     {
       "symbol": "HKSE:00939",
-      "sector": "Financials"
+      "modelDomain": "residual-income-financial-model-domain"
     },
     {
       "symbol": "HKSE:01288",
-      "sector": "Financials"
+      "modelDomain": "residual-income-financial-model-domain"
     },
     {
       "symbol": "HKSE:01299",
-      "sector": "Financials"
+      "modelDomain": "residual-income-financial-model-domain"
     },
     {
       "symbol": "HKSE:01398",
-      "sector": "Financials"
+      "modelDomain": "residual-income-financial-model-domain"
     },
     {
       "symbol": "HKSE:02318",
-      "sector": "Financials"
+      "modelDomain": "residual-income-financial-model-domain"
     },
     {
       "symbol": "HKSE:02601",
-      "sector": "Financials"
+      "modelDomain": "residual-income-financial-model-domain"
     },
     {
       "symbol": "HKSE:02628",
-      "sector": "Financials"
+      "modelDomain": "residual-income-financial-model-domain"
     },
     {
       "symbol": "HKSE:03328",
-      "sector": "Financials"
+      "modelDomain": "residual-income-financial-model-domain"
     },
     {
       "symbol": "HKSE:03988",
-      "sector": "Financials"
+      "modelDomain": "residual-income-financial-model-domain"
     },
     {
       "symbol": "NASDAQ:ACGL",
-      "sector": "Financials"
+      "modelDomain": "residual-income-financial-model-domain"
     },
     {
       "symbol": "NASDAQ:ACT",
-      "sector": "Financials"
+      "modelDomain": "residual-income-financial-model-domain"
     },
     {
       "symbol": "NASDAQ:AGNC",
-      "sector": "Financials"
+      "modelDomain": "residual-income-financial-model-domain"
     },
     {
       "symbol": "NASDAQ:ARCC",
-      "sector": "Financials"
+      "modelDomain": "residual-income-financial-model-domain"
     },
     {
       "symbol": "NASDAQ:BOKF",
-      "sector": "Financials"
+      "modelDomain": "residual-income-financial-model-domain"
     },
     {
       "symbol": "NASDAQ:CBC",
-      "sector": "Financials"
+      "modelDomain": "residual-income-financial-model-domain"
     },
     {
       "symbol": "NASDAQ:CBSH",
-      "sector": "Financials"
+      "modelDomain": "residual-income-financial-model-domain"
     },
     {
       "symbol": "NASDAQ:CINF",
-      "sector": "Financials"
+      "modelDomain": "residual-income-financial-model-domain"
     },
     {
       "symbol": "NASDAQ:FCNCA",
-      "sector": "Financials"
+      "modelDomain": "residual-income-financial-model-domain"
     },
     {
       "symbol": "NASDAQ:HBAN",
-      "sector": "Financials"
+      "modelDomain": "residual-income-financial-model-domain"
     },
     {
       "symbol": "NASDAQ:IBKR",
-      "sector": "Financials"
+      "modelDomain": "residual-income-financial-model-domain"
     },
     {
       "symbol": "NASDAQ:IMVT",
-      "sector": "Financials"
+      "modelDomain": "residual-income-financial-model-domain"
     },
     {
       "symbol": "NASDAQ:NTRS",
-      "sector": "Financials"
+      "modelDomain": "residual-income-financial-model-domain"
     },
     {
       "symbol": "NASDAQ:PFG",
-      "sector": "Financials"
+      "modelDomain": "residual-income-financial-model-domain"
     },
     {
       "symbol": "NASDAQ:TPG",
-      "sector": "Financials"
+      "modelDomain": "residual-income-financial-model-domain"
     },
     {
       "symbol": "NASDAQ:UMBF",
-      "sector": "Financials"
+      "modelDomain": "residual-income-financial-model-domain"
     },
     {
       "symbol": "NASDAQ:VLY",
-      "sector": "Financials"
+      "modelDomain": "residual-income-financial-model-domain"
     },
     {
       "symbol": "NYSE:AFL",
-      "sector": "Financials"
+      "modelDomain": "residual-income-financial-model-domain"
     },
     {
       "symbol": "NYSE:AIG",
-      "sector": "Financials"
+      "modelDomain": "residual-income-financial-model-domain"
     },
     {
       "symbol": "NYSE:AIZ",
-      "sector": "Financials"
+      "modelDomain": "residual-income-financial-model-domain"
     },
     {
       "symbol": "NYSE:ALL",
-      "sector": "Financials"
+      "modelDomain": "residual-income-financial-model-domain"
     },
     {
       "symbol": "NYSE:ALLY",
-      "sector": "Financials"
+      "modelDomain": "residual-income-financial-model-domain"
     },
     {
       "symbol": "NYSE:APO",
-      "sector": "Financials"
+      "modelDomain": "residual-income-financial-model-domain"
     },
     {
       "symbol": "NYSE:ARE",
-      "sector": "Financials"
+      "modelDomain": "residual-income-financial-model-domain"
     },
     {
       "symbol": "NYSE:AXP",
-      "sector": "Financials"
+      "modelDomain": "residual-income-financial-model-domain"
     },
     {
       "symbol": "NYSE:AXS",
-      "sector": "Financials"
+      "modelDomain": "residual-income-financial-model-domain"
     },
     {
       "symbol": "NYSE:BAC",
-      "sector": "Financials"
+      "modelDomain": "residual-income-financial-model-domain"
     },
     {
       "symbol": "NYSE:BCH",
-      "sector": "Financials"
+      "modelDomain": "residual-income-financial-model-domain"
     },
     {
       "symbol": "NYSE:BNY",
-      "sector": "Financials"
+      "modelDomain": "residual-income-financial-model-domain"
     },
     {
       "symbol": "NYSE:C",
-      "sector": "Financials"
+      "modelDomain": "residual-income-financial-model-domain"
     },
     {
       "symbol": "NYSE:CB",
-      "sector": "Financials"
+      "modelDomain": "residual-income-financial-model-domain"
     },
     {
       "symbol": "NYSE:CFG",
-      "sector": "Financials"
+      "modelDomain": "residual-income-financial-model-domain"
     },
     {
       "symbol": "NYSE:COF",
-      "sector": "Financials"
+      "modelDomain": "residual-income-financial-model-domain"
     },
     {
       "symbol": "NYSE:CRBG",
-      "sector": "Financials"
+      "modelDomain": "residual-income-financial-model-domain"
     },
     {
       "symbol": "NYSE:EG",
-      "sector": "Financials"
+      "modelDomain": "residual-income-financial-model-domain"
     },
     {
       "symbol": "NYSE:EQH",
-      "sector": "Financials"
+      "modelDomain": "residual-income-financial-model-domain"
     },
     {
       "symbol": "NYSE:FITB",
-      "sector": "Financials"
+      "modelDomain": "residual-income-financial-model-domain"
     },
     {
       "symbol": "NYSE:FNB",
-      "sector": "Financials"
+      "modelDomain": "residual-income-financial-model-domain"
     },
     {
       "symbol": "NYSE:FNF",
-      "sector": "Financials"
+      "modelDomain": "residual-income-financial-model-domain"
     },
     {
       "symbol": "NYSE:GS",
-      "sector": "Financials"
+      "modelDomain": "residual-income-financial-model-domain"
     },
     {
       "symbol": "NYSE:HIG",
-      "sector": "Financials"
+      "modelDomain": "residual-income-financial-model-domain"
     },
     {
       "symbol": "NYSE:HOMB",
-      "sector": "Financials"
+      "modelDomain": "residual-income-financial-model-domain"
     },
     {
       "symbol": "NYSE:JPM",
-      "sector": "Financials"
+      "modelDomain": "residual-income-financial-model-domain"
     },
     {
       "symbol": "NYSE:JXN",
-      "sector": "Financials"
+      "modelDomain": "residual-income-financial-model-domain"
     },
     {
       "symbol": "NYSE:KEY",
-      "sector": "Financials"
+      "modelDomain": "residual-income-financial-model-domain"
     },
     {
       "symbol": "NYSE:LNC",
-      "sector": "Financials"
+      "modelDomain": "residual-income-financial-model-domain"
     },
     {
       "symbol": "NYSE:MAC",
-      "sector": "Financials"
+      "modelDomain": "residual-income-financial-model-domain"
     },
     {
       "symbol": "NYSE:MET",
-      "sector": "Financials"
+      "modelDomain": "residual-income-financial-model-domain"
     },
     {
       "symbol": "NYSE:MS",
-      "sector": "Financials"
+      "modelDomain": "residual-income-financial-model-domain"
     },
     {
       "symbol": "NYSE:MTB",
-      "sector": "Financials"
+      "modelDomain": "residual-income-financial-model-domain"
     },
     {
       "symbol": "NYSE:NLY",
-      "sector": "Financials"
+      "modelDomain": "residual-income-financial-model-domain"
     },
     {
       "symbol": "NYSE:OMF",
-      "sector": "Financials"
+      "modelDomain": "residual-income-financial-model-domain"
     },
     {
       "symbol": "NYSE:ORI",
-      "sector": "Financials"
+      "modelDomain": "residual-income-financial-model-domain"
     },
     {
       "symbol": "NYSE:PB",
-      "sector": "Financials"
+      "modelDomain": "residual-income-financial-model-domain"
     },
     {
       "symbol": "NYSE:PGR",
-      "sector": "Financials"
+      "modelDomain": "residual-income-financial-model-domain"
     },
     {
       "symbol": "NYSE:PNC",
-      "sector": "Financials"
+      "modelDomain": "residual-income-financial-model-domain"
     },
     {
       "symbol": "NYSE:PNFP",
-      "sector": "Financials"
+      "modelDomain": "residual-income-financial-model-domain"
     },
     {
       "symbol": "NYSE:PRI",
-      "sector": "Financials"
+      "modelDomain": "residual-income-financial-model-domain"
     },
     {
       "symbol": "NYSE:PRU",
-      "sector": "Financials"
+      "modelDomain": "residual-income-financial-model-domain"
     },
     {
       "symbol": "NYSE:RF",
-      "sector": "Financials"
+      "modelDomain": "residual-income-financial-model-domain"
     },
     {
       "symbol": "NYSE:RKT",
-      "sector": "Financials"
+      "modelDomain": "residual-income-financial-model-domain"
     },
     {
       "symbol": "NYSE:RNR",
-      "sector": "Financials"
+      "modelDomain": "residual-income-financial-model-domain"
     },
     {
       "symbol": "NYSE:SCHW",
-      "sector": "Financials"
+      "modelDomain": "residual-income-financial-model-domain"
     },
     {
       "symbol": "NYSE:SSB",
-      "sector": "Financials"
+      "modelDomain": "residual-income-financial-model-domain"
     },
     {
       "symbol": "NYSE:STT",
-      "sector": "Financials"
+      "modelDomain": "residual-income-financial-model-domain"
     },
     {
       "symbol": "NYSE:SYF",
-      "sector": "Financials"
+      "modelDomain": "residual-income-financial-model-domain"
     },
     {
       "symbol": "NYSE:TFC",
-      "sector": "Financials"
+      "modelDomain": "residual-income-financial-model-domain"
     },
     {
       "symbol": "NYSE:TRV",
-      "sector": "Financials"
+      "modelDomain": "residual-income-financial-model-domain"
     },
     {
       "symbol": "NYSE:USB",
-      "sector": "Financials"
+      "modelDomain": "residual-income-financial-model-domain"
     },
     {
       "symbol": "NYSE:WAL",
-      "sector": "Financials"
+      "modelDomain": "residual-income-financial-model-domain"
     },
     {
       "symbol": "NYSE:WFC",
-      "sector": "Financials"
+      "modelDomain": "residual-income-financial-model-domain"
     },
     {
       "symbol": "SHSE:600000",
-      "sector": "Financials"
+      "modelDomain": "residual-income-financial-model-domain"
     },
     {
       "symbol": "SHSE:600016",
-      "sector": "Financials"
+      "modelDomain": "residual-income-financial-model-domain"
     },
     {
       "symbol": "SHSE:600030",
-      "sector": "Financials"
+      "modelDomain": "residual-income-financial-model-domain"
     },
     {
       "symbol": "SHSE:600036",
-      "sector": "Financials"
+      "modelDomain": "residual-income-financial-model-domain"
     },
     {
       "symbol": "SHSE:601166",
-      "sector": "Financials"
+      "modelDomain": "residual-income-financial-model-domain"
     },
     {
       "symbol": "SHSE:601288",
-      "sector": "Financials"
+      "modelDomain": "residual-income-financial-model-domain"
     },
     {
       "symbol": "SHSE:601318",
-      "sector": "Financials"
+      "modelDomain": "residual-income-financial-model-domain"
     },
     {
       "symbol": "SHSE:601328",
-      "sector": "Financials"
+      "modelDomain": "residual-income-financial-model-domain"
     },
     {
       "symbol": "SHSE:601398",
-      "sector": "Financials"
+      "modelDomain": "residual-income-financial-model-domain"
     },
     {
       "symbol": "SHSE:601601",
-      "sector": "Financials"
+      "modelDomain": "residual-income-financial-model-domain"
     },
     {
       "symbol": "SHSE:601628",
-      "sector": "Financials"
+      "modelDomain": "residual-income-financial-model-domain"
     },
     {
       "symbol": "SHSE:601939",
-      "sector": "Financials"
+      "modelDomain": "residual-income-financial-model-domain"
     },
     {
       "symbol": "SHSE:601988",
-      "sector": "Financials"
+      "modelDomain": "residual-income-financial-model-domain"
     },
     {
       "symbol": "SZSE:000001",
-      "sector": "Financials"
+      "modelDomain": "residual-income-financial-model-domain"
     }
   ]
 }

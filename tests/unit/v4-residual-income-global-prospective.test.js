@@ -14,6 +14,11 @@ describe('global residual-income post-reform prospective preregistration', () =>
   it('freezes all 95 global residual-income rows and now passes every observable pre-read gate', () => {
     expect(ledger.rows).toHaveLength(95)
     expect(ledger.rows.every((row) => row.v4InputModel === 'residual')).toBe(true)
+    expect(ledger.rows.every((row) => row.modelDomain === 'residual-income-financial-model-domain')).toBe(true)
+    expect(ledger.rows.find((row) => row.symbol === 'NASDAQ:IMVT')).toMatchObject({ sector: 'Manufacturing', sic: 2836, modelDomain: 'residual-income-financial-model-domain' })
+    const counts = (field) => ledger.rows.reduce((out, row) => { const key = row[field] === null ? 'null' : String(row[field]); out[key] = (out[key] ?? 0) + 1; return out }, {})
+    expect(counts('outcomeDiscountRatePct')).toEqual({ 10: 14, 11: 78, null: 3 })
+    expect(counts('candidatePolicyDiscountRatePct')).toEqual({ 10: 14, 11: 12, 10.98: 66, null: 3 })
     expect(ledger.summary).toMatchObject({
       universe: 95, issuerClusters: 87, v4StatusOk: 80, v4Refused: 15, v3StatusOk: 80, v3Refused: 15,
       v4PointEstimateAllowed: 80, v4ComparabilityComparable: 80,
@@ -36,6 +41,18 @@ describe('global residual-income post-reform prospective preregistration', () =>
     expect(protocol.promoted).toBe(false)
     expect(protocol.publicClaim).toBe('research-preview')
     expect(protocol.outcome.outcomeRead).toBeNull()
+    expect(protocol.outcome.discountRateDefinition).toContain('outcomeDiscountRatePct')
+    expect(protocol.outcome.discountRateBinding).toMatchObject({ outcomeCounts: { 10: 14, 11: 78, null: 3 }, candidateCounts: { 10: 14, 11: 12, 10.98: 66, null: 3 } })
+    expect(protocol.outcome.constructFitLimitation).toContain('not a residual-income bank/insurer earnings realization')
+    expect(protocol.grouping).toMatchObject({ field: 'modelDomain', singleDomainOnly: true })
+    expect(protocol.gates).not.toHaveProperty('minimumSubgroupSize')
+    expect(protocol.gates).not.toHaveProperty('maximumSubgroupRegression')
+    expect(protocol.gates.minimumSectorSignals).toBe(5)
+    expect(protocol.independence).not.toHaveProperty('releaseSampleDecisionAt')
+    expect(protocol.independence).not.toHaveProperty('decisionDateDifferentFromRelease')
+    expect(protocol.amendedAt).toBe('2026-12-26T02:20:00.000Z')
+    expect(protocol.amendment.outcomeReadAtAmendment).toBeNull()
+    expect(protocol.amendment.substantiveGateThresholdsUnchanged).toBe(true)
   })
 
   it('records that both old registrations are superseded and does not reuse their evidence as current', () => {

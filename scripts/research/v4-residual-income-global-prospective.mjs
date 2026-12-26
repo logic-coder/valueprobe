@@ -29,13 +29,13 @@ export function buildGlobalSectorMap () {
   const entries = Object.values(artifact.entries)
     .filter((entry) => entry.inputs?.model === 'residual')
     .map((entry) => entry.symbol).sort()
-    .map((symbol) => ({ symbol, sector: 'Financials' }))
+    .map((symbol) => ({ symbol, modelDomain: 'residual-income-financial-model-domain' }))
   return {
     schemaVersion: 1,
     role: 'v4-residual-income-global-sector-map',
     generatedAt: '2026-12-26',
-    definition: 'Single model-domain subgroup Financials for all residual-income financial institutions (inputs.model=residual). This is not an SEC SIC division join for non-US rows; stage3 is a single-domain test. Issuer clustering comes from v4.crossListing A/H groups for 8 dual-listed issuers.',
-    counts: { entries: entries.length, sectors: { Financials: entries.length } },
+    definition: 'Single model-domain label residual-income-financial-model-domain for all rows with inputs.model=residual. This is NOT a sector classification or SEC SIC join: e.g. NASDAQ:IMVT is a refused biotechnology company (SIC 2836) included by the model route. Do not call this Financials or infer cross-industry validity; stage3 is a single-domain test. Issuer clustering uses v4.crossListing A/H groups for 8 dual-listed issuers.',
+    counts: { entries: entries.length, modelDomains: { 'residual-income-financial-model-domain': entries.length } },
     entries,
   }
 }
@@ -66,12 +66,16 @@ export function buildGlobalLedger () {
       name: entry.name ?? null,
       cik: oldRow?.cik ?? null,
       issuerKey: cross.get(entry.symbol) ?? oldRow?.issuerKey ?? entry.symbol,
-      sector: 'Financials',
+      sector: oldRow?.sector ?? null,
+      sectorSource: oldRow ? 'frozen-parent-us-sec-sic-division' : null,
+      modelDomain: 'residual-income-financial-model-domain',
       sic: oldRow?.sic ?? null,
       price: entry.price,
       priceDate: entry.priceDate,
       v4Status: entry.status,
       v4Value: finite(entry.value) ? entry.value : null,
+      outcomeDiscountRatePct: finite(baseline.inputs?.discountRate) ? baseline.inputs.discountRate : null,
+      candidatePolicyDiscountRatePct: finite(entry.inputs?.discountRate) ? entry.inputs.discountRate : null,
       v4MarginOfSafety: candidateMargin,
       v4PointEstimateAllowed: candidatePoint,
       v4Comparability: entry.inputs?.comparability ?? null,
@@ -175,7 +179,7 @@ export function buildGlobalLedger () {
       clockStart: old.decisionAt,
     },
     summary,
-    sectorCounts: { Financials: rows.length },
+    modelDomainCounts: { 'residual-income-financial-model-domain': rows.length },
     rows,
   }
 }
@@ -187,6 +191,13 @@ function baseSignalRule () {
 export function buildGlobalProtocol (ledgerText) {
   const ledger = JSON.parse(ledgerText)
   const base = buildProtocol(ledgerText)
+  const independence = { ...base.independence, rule: 'Outcome window begins after 2026-12-25 and no outcome has been read. This is a post-hoc global model-domain subset of the same 2026 snapshot after the 2026-12-26 HK route-evidence policy change; it is not a new untouched historical cohort.' }
+  delete independence.releaseSampleDecisionAt
+  delete independence.decisionDateDifferentFromRelease
+  const gates = { ...base.gates }
+  delete gates.minimumSubgroupSize
+  delete gates.maximumSubgroupRegression
+  const tally = (field) => ledger.rows.reduce((counts, row) => { const key = row[field] === null || row[field] === undefined ? 'null' : String(row[field]); counts[key] = (counts[key] ?? 0) + 1; return counts }, {})
   return {
     ...base,
     role: 'v4-residual-income-global-prospective-preregistration',
@@ -198,6 +209,17 @@ export function buildGlobalProtocol (ledgerText) {
     inferenceWarning: 'The global residual-income scope is a post-hoc model-domain slice after an earlier pre-read failure and after an evidence-driven policy change. Selection-conditional gates are not a fresh confirmatory alpha; this plan cannot by itself produce a validated claim.',
     claimEffect: 'No claim upgrade. This is an outcome-unseen post-hoc exploratory global residual-income registration; old registrations remain superseded; public claim stays research-preview.',
     candidate: { ...base.candidate, submodel: 'residual-income-global' },
+    amendedAt: '2026-12-26T02:20:00.000Z',
+    amendment: {
+      at: '2026-12-26T02:20:00.000Z',
+      reason: 'Independent prereg-reviewer review before outcome read: fixed inherited USD-only outcome discount-rate wording, removed stale independence/gate metadata, renamed Financials sector label to modelDomain and added construct-fit limitation.',
+      outcomeReadAtAmendment: null,
+      discountRateFix: 'Outcome rate now explicitly the per-row frozen v3-current.inputs.discountRate stored in outcomeDiscountRatePct; candidate v4 rate stored separately, not substituted.',
+      gatesUnchanged: false,
+      substantiveGateThresholdsUnchanged: true,
+      gateFieldChanges: ['removed unused inherited minimumSubgroupSize=2 and maximumSubgroupRegression from the scoped gate view; stage3 minimumSectorSignals=5 and all substantive thresholds unchanged'],
+      membershipUnchanged: true,
+    },
     ledger: { file: GLOBAL_LEDGER_PATH, sha256: sha256Text(ledgerText), rows: ledger.rows.length },
     scope: ledger.scope,
     relationshipToPrior: {
@@ -207,11 +229,16 @@ export function buildGlobalProtocol (ledgerText) {
       noRescoringOfOldRegistrations: true,
       priorLedgersUnchanged: true,
     },
-    independence: {
-      ...base.independence,
-      rule: 'Outcome window begins after 2026-12-25 and no outcome has been read. This is a post-hoc global model-domain subset of the same 2026 snapshot after the 2026-12-26 HK route-evidence policy change; it is not a new untouched historical cohort.',
+    independence,
+    gates,
+    grouping: { field: 'modelDomain', value: 'residual-income-financial-model-domain', singleDomainOnly: true, note: 'Not an SEC SIC sector classification; includes a refused non-financial biotechnology row. Stage3 is a single-domain test and cannot support cross-industry claims.' },
+    outcome: {
+      ...base.outcome,
+      priceRule: 'the frozen unadjusted entry quote in this 95-row ledger: v4.price and v4.priceDate (identical to v3.price and v3.priceDate for all 95 rows)',
+      discountRateDefinition: 'Frozen per-row outcome discount rate = v3-current.inputs.discountRate for the same security (the canonical frozen-v3 policyDiscountRate common to both arms, fixed across the ten-year horizon). It is not a literal DGS10 lookup: the frozen row values are stored in every ledger row as outcomeDiscountRatePct. Distribution: CNY 14 rows at 10.00 (CNY 1.5054% yield floored at 10%), USD/HKD 78 rows at 11.00, 3 refused rows null. Separately, the candidate own-v4 policy discountRate is stored as candidatePolicyDiscountRatePct for audit and is NOT the outcome discount rate.',
+      discountRateBinding: { outcomeField: 'outcomeDiscountRatePct', outcomeCounts: tally('outcomeDiscountRatePct'), candidateField: 'candidatePolicyDiscountRatePct', candidateCounts: tally('candidatePolicyDiscountRatePct'), source: 'v3-current.inputs.discountRate for outcome; v4.inputs.discountRate stored separately' },
+      constructFitLimitation: 'The inherited ten-year safety-margin outcome uses first-as-filed CFO minus capex per fixed entry share. That is an owner-earnings style cash construct, not a residual-income bank/insurer earnings realization. It is frozen as the only outcome for this registration; it may be a weak fit and must not be redefined after outcomes are seen.',
     },
-    outcome: { ...base.outcome, priceRule: 'the frozen unadjusted entry quote in this 95-row ledger: v4.price and v4.priceDate (identical to v3.price and v3.priceDate for all 95 rows)' },
     estimand: {
       ...base.estimand,
       primary: 'Within the global residual-income financial submodel only: baseline v3 primaryRate minus candidate symmetricBlend primaryRate among outcome-resolved signals at the one mature read.',
@@ -233,7 +260,7 @@ export function buildGlobalProtocol (ledgerText) {
     sectorMap: {
       ...base.sectorMap,
       file: GLOBAL_SECTOR_MAP_PATH,
-      definition: 'Single coarse Financials model domain for all 95 rows (inputs.model residual): not an SEC SIC division join for non-US rows; stage3 is a single-domain test.',
+      definition: 'Single model-domain label residual-income-financial-model-domain for all 95 rows (inputs.model residual), not an SEC SIC sector classification. Includes refused non-financial NASDAQ:IMVT (SIC2836). Stage3 is a single-domain test.',
       pointInTime: false,
       frozenAtRegistration: true,
     },
