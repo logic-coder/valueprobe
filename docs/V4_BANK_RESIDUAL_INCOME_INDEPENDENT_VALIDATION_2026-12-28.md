@@ -2,6 +2,8 @@
 
 状态：**pre-registered-awaiting-outcomes，未读 outcome，未运行结果验证**。本方案独立于既有十年探索性协议、30 个信号及其正式读取条件，不改变公开主张 `research-preview`，也不改动已完成的 23 条历史现金流序列（它们只进入维护状态）。
 
+> **2026-12-28 后续状态：该前瞻注册在读取任何 outcome 前被撤回，不再作为活跃依赖或证据使用。** 撤回原因是四项可由冻结输入直接证明的设计缺陷：H1 模型与基准恒等、10–15 年 fade 被压进 1–3 年窗口、模型 2025 起点/2027 标签与 FY2026 基线错位，以及为不提升 public claim 的 side test 等待多年。详见 [V4_BANK_DRIVER_VALIDATION_DESIGN_AUDIT_2026-12-28.md](V4_BANK_DRIVER_VALIDATION_DESIGN_AUDIT_2026-12-28.md) 与 `scripts/research/v4-bank-residual-income-validation-withdrawal-2026-12-28.json`；原始协议与 ledger 文件未改。
+
 ## 1. 结论：没有可立即运行的干净成熟历史样本
 
 仓库当前没有**从未用于开发或模型选择**的成熟银行历史样本。2016 final holdout 没有银行；唯一在 2017 年之后的 panel 是 2018 DIA holdout，但已经被 prior symmetricBlend holdout 消费，且只有 v3 forecasts；2015 development/release 样本含银行且已用于开发/验证。完整审计见 `docs/evidence/v4-bank-residual-income-validation-data-audit-2026-12-28.json`，下表见 §5。因此本次只完成**冻结前瞻方案 + 数据可得性审计**，没有伪造一次历史回测。

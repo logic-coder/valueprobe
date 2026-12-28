@@ -2,6 +2,8 @@
 
 状态：**预读工程就绪、outcome 仍未读取**。本文件不是验证结果，也不改变冻结的银行验证协议、ledger、评分器、十年协议、30 信号、公开主张或 23 条历史现金流序列。它关闭的是读取日之前能完成的工程依赖：FY2025 源字段审计的确定性复现，以及未来 first-filed 年报字段的 outcome 捕获前置。
 
+> **2026-12-28 后续状态：该银行前瞻注册已因设计缺陷撤回（outcomeRead=false、outcomesRead=0），不再需要为 2027–2029 packet 继续采集工程。** 本文件的源审计复现、捕获计划和预检工具仍作为可复用工件保留；撤回说明见 [V4_BANK_DRIVER_VALIDATION_DESIGN_AUDIT_2026-12-28.md](V4_BANK_DRIVER_VALIDATION_DESIGN_AUDIT_2026-12-28.md)。
+
 ## 1. 现在已关闭的依赖
 
 1. **源字段审计可复现**：原始 64 个来源文件（31 个 SEC companyfacts、33 个 A/H 年度报表缓存）的 SHA-256 已固化；FY2025 审计只依赖已提交的紧凑快照和构建器，`--check` 不要求未提交的 `tmp-*` 目录。
@@ -28,12 +30,12 @@
 ## 3. outcome 捕获前置
 
 - 工作清单：`scripts/research/v4-bank-residual-income-outcome-capture-plan-2026-12-28.json`
-  - `outcomeRead=false`、`pairedIssuersAchieved=0`、`outcomeRowsCaptured=0`；只记录 2026 baseline 与 2027–2029 年度的字段需求、来源缺口和读取日。
+  - **已标记 `status=withdrawn-before-outcome-read`**；`outcomeRead=false`、`pairedIssuersAchieved=0`、`outcomeRowsCaptured=0`。原字段需求、来源缺口和读取日仅留档，不再采集。
   - 42 个 issuer cluster，31 US / 10 A-share / 1 HK；41 个有冻结模型路径；NASDAQ:FCNCA 仍在分母中但 model-uncovered。
   - FY2025 参考审计中标准源五字段齐全 4/42，需附注/权益变动表 38/42；这是入场前参考，不是 outcome。
 - 预检器：`scripts/research/v4-bank-residual-income-outcome-capture.mjs`
-  - 现在只有 `--write-plan` / `--check-plan` 可用；任何 `--check-packet` / `--score-packet` 在 2028-05-01 前会在读取文件之前退出并报错。
-  - 读取日之后，每个提供的 baseline/year 行必须完整，且年份行必须在其自身读取日前可读（例如 FY2028 行在 2029-05-01 前会被拒绝）。
+  - 该注册已撤回；`--check-packet` / `--score-packet` 对已撤回 registration **无条件拒绝**，并在读取 packet 文件前退出。`--write-plan` / `--check-plan` 仍用于校验冻结工件和撤回状态。
+  - 以下逐字段规则是撤回前实现的采集预检逻辑，仅作为未来新 registration 的参考，不适用于本注册。原读取日/年份行校验仍保留在库函数中。
   - 每个金额必须有 `evidence[field]`，包含 `basis`（reported/derived）、与金额一致的 `value`、非空 `locator`；派生值还必须有 `formula` 和带数值的 `components`。
   - 每行来源除冻结评分器要求的 `firstFiled/accession/form/filed` 外，预检还要求非空 `firstFiledEvidence` 说明如何确认最早申报；这是采集前置的加强要求，不改变冻结评分器。
   - 该预检不写结果、不自动抓取 outcome，也不会替代冻结的 `scoreBankValidation`；通过后才由既有读取日守卫决定哪些 horizon 可评分。
@@ -42,14 +44,12 @@
 ```powershell
 npm run research:v4:bank-residual-income-outcome-capture
 npm run research:v4:bank-residual-income-outcome-capture:check
-# 2028-05-01 后，拿到手工/半自动提取并附证据的 packet 后：
-node scripts/research/v4-bank-residual-income-outcome-capture.mjs --check-packet <packet.json>
-node scripts/research/v4-bank-residual-income-outcome-capture.mjs --score-packet <packet.json>
+ # 注册已撤回；packet check/score 会被拒绝，不要对 FY2027–FY2029 采集或评分。
 ```
 
-## 4. 尚未读取的结果依赖
+## 4. 原计划的时间依赖（已随撤回失效）
 
-当前为 2026-12-28，FY2026 尚未结束，因此以下依赖不能在本日完成：
+以下是撤回前的原计划时间依赖，现在不再是待办；本次撤回未读取任何 outcome：
 
 - FY2026 年末 TCE baseline 与 FY2027–FY2029 的 first-filed 年度报告尚未存在；没有可用 outcome，不能开始评分。
 - 最早 1 年读取 **2028-05-01**（FY2027），2 年 **2029-05-01**，3 年 **2030-05-01**。

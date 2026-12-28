@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "role": "v4-bank-residual-income-validation-withdrawal",
+  "registrationId": "v4-bank-residual-income-validation-2026-12-28",
+  "withdrawnAt": "2026-12-28",
+  "status": "withdrawn-before-outcome-read-due-to-design-defects",
+  "outcomeRead": false,
+  "outcomesRead": 0,
+  "frozenProtocolUnchanged": true,
+  "reason": "Three design defects were established directly from the frozen protocol and ledger without reading any FY2027-FY2029 outcome: H1 model/benchmark identity, fade outside the 1-3 year window, and model-year/baseline misalignment. A fourth strategic finding is the calendar-wait dependency for a low-decision-value side test.",
+  "doNotReadOrScore": true,
+  "defectIds": [
+    "H1_BENCHMARK_TAUTOLOGY",
+    "FADE_OUTSIDE_SHORT_SCORING_HORIZON",
+    "MODEL_YEAR_BASELINE_MISALIGNMENT",
+    "CALENDAR_WAIT_AS_WORK"
+  ],
+  "designAudit": {
+    "file": "docs/evidence/v4-bank-driver-validation-design-audit-2026-12-28.json",
+    "sha256": "d8f2ae76d80ad4e3432c74065f6b0339f9d2800534cabd69d3b034bee92334f5"
+  },
+  "protocol": {
+    "file": "scripts/research/v4-bank-residual-income-validation-protocol-2026-12-28.json",
+    "sha256": "9c42b5c94de66dae7ed937b7f9f55a7243f754973e8bfe4bf1e4990f91da306b",
+    "status": "pre-registered-awaiting-outcomes",
+    "registeredAt": "2026-12-28T06:55:00.000Z"
+  },
+  "ledger": {
+    "file": "scripts/research/v4-bank-residual-income-validation-ledger-2026-12-28.json",
+    "sha256": "0a398ad38b160c7a80ca42eedae085d716d138bb009ed74d344d7ce3975b687f",
+    "listingRows": 47,
+    "issuerClusters": 42,
+    "modelCoveredListings": 46,
+    "modelCoveredIssuers": 41,
+    "horizonBaselineFiscalYear": "2026",
+    "firstPathFiscalYear": 2027
+  },
+  "replacementRegistration": null,
+  "note": "This sidecar withdraws the registration for evidence use. It does not edit, delete, rehash or rebind the frozen protocol or ledger. No outcome value from the registered window has been read, fetched or scored."
+}

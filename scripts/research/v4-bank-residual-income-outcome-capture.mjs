@@ -25,6 +25,7 @@ export const OUTCOME_PACKET_ROLE = 'v4-bank-residual-income-outcome-packet'
 export const CAPTURE_PLAN_ROLE = 'v4-bank-residual-income-outcome-capture-plan'
 export const CAPTURE_PLAN_PATH = 'scripts/research/v4-bank-residual-income-outcome-capture-plan-2026-12-28.json'
 export const CAPTURE_PLAN_DATE = '2026-12-28'
+export const BANK_VALIDATION_WITHDRAWAL_PATH = 'scripts/research/v4-bank-residual-income-validation-withdrawal-2026-12-28.json'
 export const OUTCOME_YEAR_FIELDS = Object.freeze(['netIncomeToCommon', 'tangibleCommonEquity', 'commonDividendsPaid', 'commonShareRepurchases', 'commonShareIssuance'])
 export const BASELINE_FIELDS = Object.freeze(['tangibleCommonEquity'])
 
@@ -64,8 +65,10 @@ export function assertOutcomeReadable (asOf) {
 export function buildCapturePlan () {
   const ledger = readJson(BANK_VALIDATION_LEDGER_PATH)
   const audit = readJson(SOURCE_AUDIT_PATH)
+  const withdrawal = readJson(BANK_VALIDATION_WITHDRAWAL_PATH)
   if (ledger.registrationId !== BANK_VALIDATION_REGISTRATION_ID) throw Error('Ledger registration mismatch')
   if (audit.role !== 'v4-bank-residual-income-outcome-source-audit' || audit.outcomeRead !== false) throw Error('Capture plan requires the FY2025 pre-entry source audit')
+  if (withdrawal.registrationId !== ledger.registrationId || withdrawal.doNotReadOrScore !== true) throw Error('Capture plan requires the matching withdrawal record')
   const snapshot = readSourceSnapshot()
   const auditBySymbol = new Map(audit.issuers.map((row) => [row.symbol, row]))
   const issuers = ledger.issuers.map((issuer) => {
@@ -96,23 +99,25 @@ export function buildCapturePlan () {
     pairedIssuersAchieved: 0,
     outcomeRowsCaptured: 0,
     outcomeRead: false,
-    status: 'pre-read-outcome-blind',
-    notYetAvailableReason: 'At the 2026-12-28 plan date FY2026 has not ended; the FY2026 baseline and FY2027-FY2029 outcomes do not yet exist as filed annual reports.',
+    status: 'withdrawn-before-outcome-read',
+    withdrawnReason: 'The registered bank driver validation was withdrawn before any outcome read because of design defects; do not collect or score this registration.',
   }
   const inputHashes = {
     ledger: { file: BANK_VALIDATION_LEDGER_PATH, sha256: sha256(readText(BANK_VALIDATION_LEDGER_PATH)) },
     protocol: { file: BANK_VALIDATION_PROTOCOL_PATH, sha256: sha256(readText(BANK_VALIDATION_PROTOCOL_PATH)) },
     sourceAudit: { file: SOURCE_AUDIT_PATH, sha256: sha256(readText(SOURCE_AUDIT_PATH)) },
     sourceSnapshot: { file: SOURCE_SNAPSHOT_PATH, contentSha256: sourceSnapshotContentSha256(snapshot) },
+    withdrawal: { file: BANK_VALIDATION_WITHDRAWAL_PATH, sha256: sha256(readText(BANK_VALIDATION_WITHDRAWAL_PATH)) },
   }
   return {
     schemaVersion: 1,
     role: CAPTURE_PLAN_ROLE,
     registrationId: ledger.registrationId,
     generatedAt: CAPTURE_PLAN_DATE,
-    status: 'pre-read-outcome-blind',
+    status: 'withdrawn-before-outcome-read',
     outcomeRead: false,
     publicClaimEffect: 'none',
+    withdrawal: { file: BANK_VALIDATION_WITHDRAWAL_PATH, sha256: inputHashes.withdrawal.sha256, status: withdrawal.status, withdrawnAt: withdrawal.withdrawnAt, doNotReadOrScore: true },
     outcomeWindow: {
       baselineFiscalYear: BANK_VALIDATION_BASELINE_YEAR,
       fiscalYears: [...BANK_VALIDATION_FISCAL_YEARS],
@@ -138,6 +143,7 @@ export function buildCapturePlan () {
       'FY2025 field status is a pre-entry source-readiness reference only, not a validation outcome.',
       'The frozen bank protocol, ledger, scoring rules, public claim and ten-year protocol are unchanged.',
       'The minimum 30 paired issuers is a future coverage gate, not a promise or a selection filter.',
+      'This registration is withdrawn before outcome read; do not use this plan to request, check or score outcomes.',
     ],
   }
 }
@@ -164,6 +170,7 @@ export function checkCapturePlan () {
   }
   if (jsonText(expected) !== jsonText(plan)) issues.push('capture plan differs from deterministic rebuild')
   if (plan.outcomeRead !== false || plan.summary?.outcomeRowsCaptured !== 0 || plan.summary?.pairedIssuersAchieved !== 0) issues.push('capture plan is not outcome-blind')
+  if (plan.status !== 'withdrawn-before-outcome-read' || plan.withdrawal?.doNotReadOrScore !== true) issues.push('capture plan is not marked withdrawn')
   if (plan.issuers?.length !== 42) issues.push('capture plan issuer count is not 42')
   return { ok: issues.length === 0, issues, plan }
 }
@@ -244,6 +251,19 @@ export function validateOutcomePacket (packet, { asOf, ledger = readJson(BANK_VA
   if (!packet || typeof packet !== 'object' || Array.isArray(packet)) {
     throw Error('Outcome packet must be a JSON object')
   }
+  const withdrawal = readJson(BANK_VALIDATION_WITHDRAWAL_PATH)
+  if (ledger.registrationId === withdrawal.registrationId && withdrawal.doNotReadOrScore === true) {
+    return {
+      ok: false,
+      role: OUTCOME_PACKET_ROLE,
+      registrationId: ledger.registrationId,
+      asOf: now.toISOString().slice(0, 10),
+      issues: ['withdrawn-registration-do-not-read-or-score'],
+      rowCounts: { baseline: 0, years: 0 },
+      coverage: null,
+      score: null,
+    }
+  }
   if (packet.schemaVersion !== 1) issues.push('packet:schemaVersion-must-be-1')
   if (packet.role !== OUTCOME_PACKET_ROLE) issues.push('packet:role-mismatch')
   if (packet.registrationId !== ledger.registrationId) issues.push('packet:registrationId-mismatch')
@@ -316,6 +336,8 @@ export function validateOutcomePacket (packet, { asOf, ledger = readJson(BANK_VA
 function runPacketCli (packetPath, scoreMode) {
   const today = new Date().toISOString().slice(0, 10)
   assertOutcomeReadable(today)
+  const withdrawal = readJson(BANK_VALIDATION_WITHDRAWAL_PATH)
+  if (withdrawal.doNotReadOrScore === true) throw Error('The bank driver validation registration was withdrawn before any outcome read; packet check/score is refused.')
   const packet = JSON.parse(readFileSync(resolve(ROOT, packetPath), 'utf8'))
   const result = validateOutcomePacket(packet, { asOf: today })
   if (!result.ok) {

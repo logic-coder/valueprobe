@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "role": "v4-bank-driver-validation-design-audit",
+  "auditDate": "2026-12-28",
+  "registrationId": "v4-bank-residual-income-validation-2026-12-28",
+  "outcomeRead": false,
+  "outcomesRead": 0,
+  "confirmationClaim": false,
+  "decision": "withdraw-before-outcome-read",
+  "protocol": {
+    "file": "scripts/research/v4-bank-residual-income-validation-protocol-2026-12-28.json",
+    "sha256": "9c42b5c94de66dae7ed937b7f9f55a7243f754973e8bfe4bf1e4990f91da306b",
+    "status": "pre-registered-awaiting-outcomes",
+    "registeredAt": "2026-12-28T06:55:00.000Z"
+  },
+  "ledger": {
+    "file": "scripts/research/v4-bank-residual-income-validation-ledger-2026-12-28.json",
+    "sha256": "0a398ad38b160c7a80ca42eedae085d716d138bb009ed74d344d7ce3975b687f",
+    "listingRows": 47,
+    "issuerClusters": 42,
+    "modelCoveredListings": 46,
+    "modelCoveredIssuers": 41,
+    "horizonBaselineFiscalYear": "2026",
+    "firstPathFiscalYear": 2027
+  },
+  "defects": [
+    {
+      "id": "H1_BENCHMARK_TAUTOLOGY",
+      "severity": "blocking",
+      "summary": "The 1-year model and the constant-driver benchmark are identical by construction.",
+      "proof": "For n>1, the fade weight w_1=(t-1)/(n-1)=0, so ROE_1=ROE_0 and k_1=k_0; the H=1 cumulative path is exactly the benchmark in every model-covered row.",
+      "evidence": {
+        "modelCoveredListings": 46,
+        "h1IdenticalListings": 46,
+        "allH1Identical": true
+      }
+    },
+    {
+      "id": "FADE_OUTSIDE_SHORT_SCORING_HORIZON",
+      "severity": "blocking",
+      "summary": "A 10-15 year fade is almost entirely outside a 1-3 year scoring window.",
+      "proof": "At H=3 only t=2 and t=3 have non-zero fade weights: 1/(n-1) and 2/(n-1). For residualFadeYears in 10..15 this reaches at most 0.222 within the frozen 3-year primary horizon; the first year is not a fade test at all.",
+      "evidence": {
+        "issuerPaths": 41,
+        "fadeYears": {
+          "min": 10,
+          "median": 13,
+          "max": 15
+        },
+        "maxFadeWeightAtH3": 0.222222,
+        "weightAtH1": 0,
+        "weightAtH2Max": 0.111111
+      }
+    },
+    {
+      "id": "MODEL_YEAR_BASELINE_MISALIGNMENT",
+      "severity": "blocking",
+      "summary": "The model path starts at the 2025 book and labels its first year FY2027, while outcomes use FY2026 TCE as the beginning baseline.",
+      "proof": "The residualIncomeValue loop applies year t=1 immediately after B0=inputs.tangibleBook (baseAsOf 2025-12-31 for the frozen rows). The frozen protocol labels model t=1 as FY2027 and uses reported FY2026 TCE as the outcome denominator. The model therefore skips the FY2026 growth year and compares a 2025-based path with a 2026-based actual horizon.",
+      "evidence": {
+        "declaredBaselineFiscalYear": "2026",
+        "baseYearDistribution": {
+          "2025": 41
+        },
+        "firstPathYearDistribution": {
+          "2027": 41
+        },
+        "rowsWithBaseYearNotBaselineMinusOne": 0,
+        "rowsWithFirstPathYearNotBaseline": 41,
+        "issuerRowsWhoseFirstBeginningBookEqualsInputBook": 41,
+        "issuerPaths": 41
+      }
+    },
+    {
+      "id": "CALENDAR_WAIT_AS_WORK",
+      "severity": "strategic",
+      "summary": "The design made future calendar availability the dependency instead of choosing a question that can be tested on independent evidence now.",
+      "rationale": "This is a strategic low-decision-value finding, not a fourth mathematical proof. The earliest read is 2028-05-01 and the 3-year primary result is 2030-05-01; even a favorable result is explicitly only a post-hoc exploratory driver diagnostic with no public-claim upgrade, and the structural checks above already show the short window is insensitive to the fade it proposes to test.",
+      "evidence": {
+        "earliestRead": "2028-05-01",
+        "primaryRead": "2030-05-01",
+        "primaryHorizonYears": 3,
+        "publicClaimEffect": "none",
+        "minimumPairedIssuers": 30,
+        "outcomeRead": false
+      }
+    }
+  ],
+  "recommendation": "Three blocking design defects and one strategic low-decision-value finding support withdrawing this registration before any outcome read. Do not read or score it. Retain the files unchanged as an audit record and, if this research question is pursued again, create a new registration with model-aligned fiscal years, a fade-sensitive horizon or fade redesign, and a power justification before looking at outcomes."
+}

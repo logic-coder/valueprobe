@@ -3,9 +3,16 @@
   "role": "v4-bank-residual-income-outcome-capture-plan",
   "registrationId": "v4-bank-residual-income-validation-2026-12-28",
   "generatedAt": "2026-12-28",
-  "status": "pre-read-outcome-blind",
+  "status": "withdrawn-before-outcome-read",
   "outcomeRead": false,
   "publicClaimEffect": "none",
+  "withdrawal": {
+    "file": "scripts/research/v4-bank-residual-income-validation-withdrawal-2026-12-28.json",
+    "sha256": "efeb4c495a17d176d6f8601a61afe76703859747cae3d225b10564034805c99f",
+    "status": "withdrawn-before-outcome-read-due-to-design-defects",
+    "withdrawnAt": "2026-12-28",
+    "doNotReadOrScore": true
+  },
   "outcomeWindow": {
     "baselineFiscalYear": "2026",
     "fiscalYears": [
@@ -61,6 +68,10 @@
     "sourceSnapshot": {
       "file": "scripts/research/v4-evidence/v4-bank-residual-income-source-snapshot-2025.json.gz",
       "contentSha256": "83d6fdfa59568135ff4ae3b5e3fc335ed7fc16fa25ac7aba85a5b3f9dee4bb06"
+    },
+    "withdrawal": {
+      "file": "scripts/research/v4-bank-residual-income-validation-withdrawal-2026-12-28.json",
+      "sha256": "efeb4c495a17d176d6f8601a61afe76703859747cae3d225b10564034805c99f"
     }
   },
   "summary": {
@@ -81,8 +92,8 @@
     "pairedIssuersAchieved": 0,
     "outcomeRowsCaptured": 0,
     "outcomeRead": false,
-    "status": "pre-read-outcome-blind",
-    "notYetAvailableReason": "At the 2026-12-28 plan date FY2026 has not ended; the FY2026 baseline and FY2027-FY2029 outcomes do not yet exist as filed annual reports."
+    "status": "withdrawn-before-outcome-read",
+    "withdrawnReason": "The registered bank driver validation was withdrawn before any outcome read because of design defects; do not collect or score this registration."
   },
   "issuers": [
     {
@@ -1061,6 +1072,7 @@
     "This plan contains no outcome amounts and does not read any outcome window.",
     "FY2025 field status is a pre-entry source-readiness reference only, not a validation outcome.",
     "The frozen bank protocol, ledger, scoring rules, public claim and ten-year protocol are unchanged.",
-    "The minimum 30 paired issuers is a future coverage gate, not a promise or a selection filter."
+    "The minimum 30 paired issuers is a future coverage gate, not a promise or a selection filter.",
+    "This registration is withdrawn before outcome read; do not use this plan to request, check or score outcomes."
   ]
 }

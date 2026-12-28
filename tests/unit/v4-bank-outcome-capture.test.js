@@ -14,6 +14,7 @@ import { BANK_VALIDATION_FISCAL_YEARS, BANK_VALIDATION_READ_DATES } from '../../
 
 const read = (path) => JSON.parse(readFileSync(path, 'utf8'))
 const ledger = read('scripts/research/v4-bank-residual-income-validation-ledger-2026-12-28.json')
+const syntheticLedger = { ...ledger, registrationId: 'v4-bank-capture-synthetic-test' }
 const packetPath = CAPTURE_PLAN_PATH
 const AS_OF = '2030-05-01'
 const FILING_DATES = { 2026: '2027-03-15', 2027: '2028-03-15', 2028: '2029-03-15', 2029: '2030-03-15' }
@@ -33,7 +34,7 @@ function source (year, index) {
 }
 
 function buildSyntheticPacket (issuerCount = 30) {
-  const selected = ledger.issuers.filter((issuer) => issuer.modelCovered).slice(0, issuerCount)
+  const selected = syntheticLedger.issuers.filter((issuer) => issuer.modelCovered).slice(0, issuerCount)
   const baseline = selected.map((issuer, index) => {
     const value = 100000 + index * 1000
     return {
@@ -70,7 +71,7 @@ function buildSyntheticPacket (issuerCount = 30) {
   return {
     schemaVersion: 1,
     role: OUTCOME_PACKET_ROLE,
-    registrationId: ledger.registrationId,
+    registrationId: syntheticLedger.registrationId,
     baselineYear: '2026',
     fiscalYears: [...BANK_VALIDATION_FISCAL_YEARS],
     baseline,
@@ -80,14 +81,21 @@ function buildSyntheticPacket (issuerCount = 30) {
 
 const clone = (value) => JSON.parse(JSON.stringify(value))
 const sha256File = (path) => createHash('sha256').update(readFileSync(path)).digest('hex')
+const validateTestPacket = (packet, { asOf = AS_OF } = {}) => validateOutcomePacket(packet, { asOf, ledger: syntheticLedger })
 
 describe('v4 bank residual-income outcome capture readiness', () => {
-  it('publishes an outcome-blind 42-issuer capture plan tied to the frozen ledger, protocol, audit and snapshot', () => {
+  it('publishes a withdrawn, outcome-blind 42-issuer capture plan tied to the frozen ledger, protocol, audit and snapshot', () => {
     const plan = read(packetPath)
     expect(plan.role).toBe('v4-bank-residual-income-outcome-capture-plan')
     expect(plan.registrationId).toBe(ledger.registrationId)
-    expect(plan.status).toBe('pre-read-outcome-blind')
+    expect(plan.status).toBe('withdrawn-before-outcome-read')
     expect(plan.outcomeRead).toBe(false)
+    expect(plan.withdrawal).toMatchObject({
+      file: 'scripts/research/v4-bank-residual-income-validation-withdrawal-2026-12-28.json',
+      status: 'withdrawn-before-outcome-read-due-to-design-defects',
+      doNotReadOrScore: true,
+    })
+    expect(plan.withdrawal.sha256).toBe(sha256File('scripts/research/v4-bank-residual-income-validation-withdrawal-2026-12-28.json'))
     expect(plan.summary).toMatchObject({
       listingRows: 47,
       issuerClusters: 42,
@@ -99,6 +107,7 @@ describe('v4 bank residual-income outcome capture readiness', () => {
       pairedIssuersAchieved: 0,
       outcomeRowsCaptured: 0,
       outcomeRead: false,
+      status: 'withdrawn-before-outcome-read',
     })
     expect(plan.issuers).toHaveLength(42)
     expect(plan.issuers.map((row) => row.issuer).sort()).toEqual(ledger.issuers.map((row) => row.canonicalSymbol).sort())
@@ -114,23 +123,41 @@ describe('v4 bank residual-income outcome capture readiness', () => {
     expect(plan.inputHashes.protocol.sha256).toBe(sha256File('scripts/research/v4-bank-residual-income-validation-protocol-2026-12-28.json'))
     expect(plan.inputHashes.sourceAudit.sha256).toBe(sha256File('docs/evidence/v4-bank-residual-income-outcome-source-audit-2025.json'))
     expect(plan.inputHashes.sourceSnapshot.contentSha256).toBe(sourceSnapshotContentSha256(readSourceSnapshot()))
+    expect(plan.inputHashes.withdrawal.sha256).toBe(sha256File('scripts/research/v4-bank-residual-income-validation-withdrawal-2026-12-28.json'))
     expect(checkCapturePlan()).toMatchObject({ ok: true, issues: [] })
   })
 
   it('refuses any packet read before 2028-05-01 and refuses future fiscal-year rows before their own read date', () => {
     const packet = buildSyntheticPacket(1)
     expect(() => assertOutcomeReadable('2028-04-30')).toThrow(/cannot be read before 2028-05-01/)
-    expect(() => validateOutcomePacket(packet, { asOf: '2026-12-28' })).toThrow(/cannot be read before 2028-05-01/)
+    expect(() => validateTestPacket(packet, { asOf: '2026-12-28' })).toThrow(/cannot be read before 2028-05-01/)
     expect(() => assertOutcomeReadable(AS_OF)).not.toThrow()
-    const early = validateOutcomePacket(packet, { asOf: '2028-05-01' })
+    const early = validateTestPacket(packet, { asOf: '2028-05-01' })
     expect(early.ok).toBe(false)
     expect(early.issues.some((issue) => issue.includes('future-outcome-row-before-read-date-2029-05-01'))).toBe(true)
     expect(early.issues.some((issue) => issue.includes('future-outcome-row-before-read-date-2030-05-01'))).toBe(true)
   })
 
+  it('refuses the withdrawn registration by effective ledger even when the packet registrationId is renamed or missing', () => {
+    const correct = buildSyntheticPacket()
+    correct.registrationId = ledger.registrationId
+    const missing = clone(correct)
+    delete missing.registrationId
+    const renamed = clone(correct)
+    renamed.registrationId = 'renamed-to-bypass-check'
+    for (const packet of [correct, missing, renamed]) {
+      const result = validateOutcomePacket(packet, { asOf: AS_OF, ledger })
+      expect(result.ok).toBe(false)
+      expect(result.issues).toEqual(['withdrawn-registration-do-not-read-or-score'])
+      expect(result.score).toBeNull()
+      expect(result.coverage).toBeNull()
+      expect(result.rowCounts).toEqual({ baseline: 0, years: 0 })
+    }
+  })
+
   it('accepts a complete synthetic 30-issuer packet and reaches the frozen scorer minimum with full evidence', () => {
     const packet = buildSyntheticPacket()
-    const result = validateOutcomePacket(packet, { asOf: AS_OF })
+    const result = validateTestPacket(packet, { asOf: AS_OF })
     expect(result.issues).toEqual([])
     expect(result.ok).toBe(true)
     expect(result.rowCounts).toEqual({ baseline: 30, years: 90 })
@@ -143,11 +170,11 @@ describe('v4 bank residual-income outcome capture readiness', () => {
     const packet = buildSyntheticPacket()
     const missingFirstFiled = clone(packet)
     delete missingFirstFiled.baseline[0].source.firstFiledEvidence
-    expect(validateOutcomePacket(missingFirstFiled, { asOf: AS_OF }).issues).toContain('baseline[0]:' + missingFirstFiled.baseline[0].issuer + ':missing-first-filed-evidence')
+    expect(validateTestPacket(missingFirstFiled, { asOf: AS_OF }).issues).toContain('baseline[0]:' + missingFirstFiled.baseline[0].issuer + ':missing-first-filed-evidence')
 
     const mismatch = clone(packet)
     mismatch.years[0].evidence.netIncomeToCommon.value += 1
-    expect(validateOutcomePacket(mismatch, { asOf: AS_OF }).issues).toContain('year[0]:' + mismatch.years[0].issuer + ':2027:netIncomeToCommon:evidence-value-mismatch')
+    expect(validateTestPacket(mismatch, { asOf: AS_OF }).issues).toContain('year[0]:' + mismatch.years[0].issuer + ':2027:netIncomeToCommon:evidence-value-mismatch')
 
     const missingFormula = clone(packet)
     missingFormula.years[0].evidence.tangibleCommonEquity = {
@@ -156,51 +183,51 @@ describe('v4 bank residual-income outcome capture readiness', () => {
       formula: '',
       components: [],
     }
-    const formulaIssues = validateOutcomePacket(missingFormula, { asOf: AS_OF }).issues
+    const formulaIssues = validateTestPacket(missingFormula, { asOf: AS_OF }).issues
     expect(formulaIssues.some((issue) => issue.endsWith(':tangibleCommonEquity:missing-evidence-formula'))).toBe(true)
     expect(formulaIssues.some((issue) => issue.endsWith(':tangibleCommonEquity:missing-evidence-components'))).toBe(true)
 
     const blank = clone(packet)
     blank.years[0].netIncomeToCommon = ''
-    expect(validateOutcomePacket(blank, { asOf: AS_OF }).issues.some((issue) => issue.endsWith(':netIncomeToCommon:invalid-or-blank-amount'))).toBe(true)
+    expect(validateTestPacket(blank, { asOf: AS_OF }).issues.some((issue) => issue.endsWith(':netIncomeToCommon:invalid-or-blank-amount'))).toBe(true)
 
     const boolean = clone(packet)
     boolean.years[0].commonShareRepurchases = true
-    expect(validateOutcomePacket(boolean, { asOf: AS_OF }).issues.some((issue) => issue.endsWith(':commonShareRepurchases:invalid-or-blank-amount'))).toBe(true)
+    expect(validateTestPacket(boolean, { asOf: AS_OF }).issues.some((issue) => issue.endsWith(':commonShareRepurchases:invalid-or-blank-amount'))).toBe(true)
 
     const array = clone(packet)
     array.years[0].commonDividendsPaid = [1000]
-    expect(validateOutcomePacket(array, { asOf: AS_OF }).issues.some((issue) => issue.endsWith(':commonDividendsPaid:invalid-or-blank-amount'))).toBe(true)
+    expect(validateTestPacket(array, { asOf: AS_OF }).issues.some((issue) => issue.endsWith(':commonDividendsPaid:invalid-or-blank-amount'))).toBe(true)
 
     const missingClaim = clone(packet)
     delete missingClaim.years[0].claim
-    expect(validateOutcomePacket(missingClaim, { asOf: AS_OF }).issues.some((issue) => issue.endsWith(':missing-claim-status'))).toBe(true)
+    expect(validateTestPacket(missingClaim, { asOf: AS_OF }).issues.some((issue) => issue.endsWith(':missing-claim-status'))).toBe(true)
 
     const missingEvidence = clone(packet)
     delete missingEvidence.years[0].evidence.commonShareIssuance
-    expect(validateOutcomePacket(missingEvidence, { asOf: AS_OF }).issues.some((issue) => issue.endsWith(':commonShareIssuance:missing-evidence'))).toBe(true)
+    expect(validateTestPacket(missingEvidence, { asOf: AS_OF }).issues.some((issue) => issue.endsWith(':commonShareIssuance:missing-evidence'))).toBe(true)
   })
 
   it('rejects duplicate, unknown, wrong-year and stale-before-filing rows instead of letting them count toward coverage', () => {
     const packet = buildSyntheticPacket()
     const duplicate = clone(packet)
     duplicate.years.push(clone(duplicate.years[0]))
-    expect(validateOutcomePacket(duplicate, { asOf: AS_OF }).issues.some((issue) => issue.includes(':duplicate-issuer-year'))).toBe(true)
+    expect(validateTestPacket(duplicate, { asOf: AS_OF }).issues.some((issue) => issue.includes(':duplicate-issuer-year'))).toBe(true)
 
     const unknown = clone(packet)
     unknown.years[0].issuer = 'NYSE:NOT-IN-LEDGER'
-    expect(validateOutcomePacket(unknown, { asOf: AS_OF }).issues.some((issue) => issue.includes(':unknown-or-noncanonical-issuer'))).toBe(true)
+    expect(validateTestPacket(unknown, { asOf: AS_OF }).issues.some((issue) => issue.includes(':unknown-or-noncanonical-issuer'))).toBe(true)
 
     const wrongYear = clone(packet)
     wrongYear.years[0].fiscalYear = '2026'
-    expect(validateOutcomePacket(wrongYear, { asOf: AS_OF }).issues.some((issue) => issue.includes(':wrong-fiscal-year'))).toBe(true)
+    expect(validateTestPacket(wrongYear, { asOf: AS_OF }).issues.some((issue) => issue.includes(':wrong-fiscal-year'))).toBe(true)
 
     const stale = clone(packet)
     stale.baseline[0].source.filed = '2026-12-31'
-    expect(validateOutcomePacket(stale, { asOf: AS_OF }).issues.some((issue) => issue.includes(':filed-before-period-end'))).toBe(true)
+    expect(validateTestPacket(stale, { asOf: AS_OF }).issues.some((issue) => issue.includes(':filed-before-period-end'))).toBe(true)
 
     const lateBaseline = clone(packet)
     lateBaseline.baseline[0].source.filed = '2028-05-02'
-    expect(validateOutcomePacket(lateBaseline, { asOf: AS_OF }).issues.some((issue) => issue.includes(':filed-after-read-date'))).toBe(true)
+    expect(validateTestPacket(lateBaseline, { asOf: AS_OF }).issues.some((issue) => issue.includes(':filed-after-read-date'))).toBe(true)
   })
 })

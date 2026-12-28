@@ -1,0 +1,1695 @@
+{
+  "schemaVersion": 1,
+  "role": "v4-bank-driver-historical-development-diagnostic",
+  "generatedAt": "2026-12-28",
+  "evidenceUse": "development-only",
+  "confirmatory": false,
+  "sampleIsConsumed": true,
+  "publicClaimEffect": "none",
+  "notForFrozenRegistration": true,
+  "frozenProspectiveOutcomeRead": false,
+  "historicalOutcomesUsed": true,
+  "sample": {
+    "cohortRows": 38,
+    "uniqueBanks": 24,
+    "cohorts": [
+      "midcap-400-2014",
+      "midcap-400-2015",
+      "spy-500-2015"
+    ],
+    "baseYearDistribution": {
+      "2012": 17,
+      "2014": 21
+    },
+    "selectionRule": "Rows with status=ok and inputs.model=residual in the three committed 2014/2015 v4 entry-feature files, CIK SIC 6020-6022 (SEC submissions), required v4 driver inputs present, baseAsOf on December 31, and companyfacts available. No outcome filter.",
+    "exclusions": {
+      "candidateRows": 58,
+      "nonBankSic": 18,
+      "invalidInputs": 0,
+      "missingBankFacts": 0,
+      "nonDecemberFiscalYearEnd": 2,
+      "selected": 38
+    },
+    "baseCoverage": {
+      "rows": 38,
+      "baseTceAvailableRows": 17,
+      "baseTceMissingRows": 21,
+      "basePositiveTceRows": 17,
+      "baseNetIncomeAvailableRows": 31,
+      "note": "Target metrics only begin from rows with a positive reported base-year TCE; the 38-row cohort is not the metric denominator."
+    },
+    "sourceSnapshot": {
+      "file": "scripts/research/v4-evidence/v4-bank-driver-historical-development-source-snapshot.json.gz",
+      "contentSha256": "3a4168515e64124226b3482e60f9a6a4b40d0e0cb4bfab0eaa1661b8467f7aa2"
+    }
+  },
+  "horizonAlignment": "Model and actual start from the same reported base fiscal year (baseAsOf). Horizon H uses the next H complete December fiscal years. This deliberately fixes the alignment defect identified in the frozen prospective protocol and is not a repair of that protocol.",
+  "modelMechanismChecks": {
+    "residualFadeYears": {
+      "min": 10,
+      "median": 12,
+      "max": 15
+    },
+    "fadeWeightAtH1": 0,
+    "rowsModelEqualsBenchmarkAtH1": 38,
+    "allRowsModelEqualsBenchmarkAtH1": true,
+    "fadeWeightAtH3Max": 0.222222
+  },
+  "metrics": {
+    "1": {
+      "earnings": {
+        "nRows": 17,
+        "nUniqueBanks": 13,
+        "modelMae": 3.291402,
+        "benchmarkMae": 3.291402,
+        "meanPairedImprovement": 0,
+        "medianPairedImprovement": 0,
+        "shareImproved": 0,
+        "modelBiasMean": -2.919164,
+        "benchmarkBiasMean": -2.919164,
+        "cases": [
+          {
+            "ticker": "ASBC",
+            "cik": 7789,
+            "cohort": "midcap-400-2014",
+            "baseYear": 2012,
+            "actual": 9.748017,
+            "model": 3.465653,
+            "benchmark": 3.465653
+          },
+          {
+            "ticker": "CATY",
+            "cik": 861842,
+            "cohort": "midcap-400-2014",
+            "baseYear": 2012,
+            "actual": 10.867572,
+            "model": 3.969186,
+            "benchmark": 3.969186
+          },
+          {
+            "ticker": "CFR",
+            "cik": 39263,
+            "cohort": "midcap-400-2014",
+            "baseYear": 2012,
+            "actual": 12.335564,
+            "model": 11.954484,
+            "benchmark": 11.954484
+          },
+          {
+            "ticker": "FNFG",
+            "cik": 1051741,
+            "cohort": "midcap-400-2014",
+            "baseYear": 2012,
+            "actual": 13.446685,
+            "model": 7.779493,
+            "benchmark": 7.779493
+          },
+          {
+            "ticker": "FMER",
+            "cik": 354869,
+            "cohort": "midcap-400-2014",
+            "baseYear": 2012,
+            "actual": 14.998664,
+            "model": 10.269989,
+            "benchmark": 10.269989
+          },
+          {
+            "ticker": "PB",
+            "cik": 1068851,
+            "cohort": "midcap-400-2014",
+            "baseYear": 2012,
+            "actual": 26.167873,
+            "model": 19.219719,
+            "benchmark": 19.219719
+          },
+          {
+            "ticker": "ASB",
+            "cik": 7789,
+            "cohort": "midcap-400-2015",
+            "baseYear": 2014,
+            "actual": 10.388158,
+            "model": 8.388761,
+            "benchmark": 8.388761
+          },
+          {
+            "ticker": "CBSH",
+            "cik": 22356,
+            "cohort": "midcap-400-2015",
+            "baseYear": 2014,
+            "actual": 12.492656,
+            "model": 11.149106,
+            "benchmark": 11.149106
+          },
+          {
+            "ticker": "FNFG",
+            "cik": 1051741,
+            "cohort": "midcap-400-2015",
+            "baseYear": 2014,
+            "actual": 8.254919,
+            "model": 8.370718,
+            "benchmark": 8.370718
+          },
+          {
+            "ticker": "FMER",
+            "cik": 354869,
+            "cohort": "midcap-400-2015",
+            "baseYear": 2014,
+            "actual": 11.541482,
+            "model": 10.621083,
+            "benchmark": 10.621083
+          },
+          {
+            "ticker": "PB",
+            "cik": 1068851,
+            "cohort": "midcap-400-2015",
+            "baseYear": 2014,
+            "actual": 21.853215,
+            "model": 20.539547,
+            "benchmark": 20.539547
+          },
+          {
+            "ticker": "SNV",
+            "cik": 18349,
+            "cohort": "midcap-400-2015",
+            "baseYear": 2014,
+            "actual": 7.46979,
+            "model": 8.127639,
+            "benchmark": 8.127639
+          },
+          {
+            "ticker": "VLY",
+            "cik": 714310,
+            "cohort": "midcap-400-2015",
+            "baseYear": 2014,
+            "actual": 7.942003,
+            "model": 10.332383,
+            "benchmark": 10.332383
+          },
+          {
+            "ticker": "BNY",
+            "cik": 1390777,
+            "cohort": "spy-500-2015",
+            "baseYear": 2014,
+            "actual": 21.990924,
+            "model": 13.745996,
+            "benchmark": 13.745996
+          },
+          {
+            "ticker": "FITB",
+            "cik": 35527,
+            "cohort": "spy-500-2015",
+            "baseYear": 2014,
+            "actual": 13.798045,
+            "model": 12.147192,
+            "benchmark": 12.147192
+          },
+          {
+            "ticker": "JPM",
+            "cik": 19617,
+            "cohort": "spy-500-2015",
+            "baseYear": 2014,
+            "actual": 13.782964,
+            "model": 10.28602,
+            "benchmark": 10.28602
+          },
+          {
+            "ticker": "RF",
+            "cik": 1281761,
+            "cohort": "spy-500-2015",
+            "baseYear": 2014,
+            "actual": 9.061195,
+            "model": 6.146977,
+            "benchmark": 6.146977
+          }
+        ]
+      },
+      "capitalGrowth": {
+        "nRows": 16,
+        "nUniqueBanks": 12,
+        "modelMae": 7.328894,
+        "benchmarkMae": 7.328894,
+        "meanPairedImprovement": 0,
+        "medianPairedImprovement": 0,
+        "shareImproved": 0,
+        "modelBiasMean": -4.965987,
+        "benchmarkBiasMean": -4.965987,
+        "cases": [
+          {
+            "ticker": "ASBC",
+            "cik": 7789,
+            "cohort": "midcap-400-2014",
+            "baseYear": 2012,
+            "actual": -3.026743,
+            "model": 0,
+            "benchmark": 0
+          },
+          {
+            "ticker": "CFR",
+            "cik": 39263,
+            "cohort": "midcap-400-2014",
+            "baseYear": 2012,
+            "actual": -2.515975,
+            "model": 2.48,
+            "benchmark": 2.48
+          },
+          {
+            "ticker": "FNFG",
+            "cik": 1051741,
+            "cohort": "midcap-400-2014",
+            "baseYear": 2012,
+            "actual": 7.16754,
+            "model": 0,
+            "benchmark": 0
+          },
+          {
+            "ticker": "FMER",
+            "cik": 354869,
+            "cohort": "midcap-400-2014",
+            "baseYear": 2012,
+            "actual": 51.030086,
+            "model": 0,
+            "benchmark": 0
+          },
+          {
+            "ticker": "PB",
+            "cik": 1068851,
+            "cohort": "midcap-400-2014",
+            "baseYear": 2012,
+            "actual": 26.851388,
+            "model": 14.79,
+            "benchmark": 14.79
+          },
+          {
+            "ticker": "ASB",
+            "cik": 7789,
+            "cohort": "midcap-400-2015",
+            "baseYear": 2014,
+            "actual": 4.977193,
+            "model": 0,
+            "benchmark": 0
+          },
+          {
+            "ticker": "CBSH",
+            "cik": 22356,
+            "cohort": "midcap-400-2015",
+            "baseYear": 2014,
+            "actual": 1.597714,
+            "model": 6.9,
+            "benchmark": 6.9
+          },
+          {
+            "ticker": "FNFG",
+            "cik": 1051741,
+            "cohort": "midcap-400-2015",
+            "baseYear": 2014,
+            "actual": 2.309666,
+            "model": 0,
+            "benchmark": 0
+          },
+          {
+            "ticker": "FMER",
+            "cik": 354869,
+            "cohort": "midcap-400-2015",
+            "baseYear": 2014,
+            "actual": 6.047605,
+            "model": 9.08,
+            "benchmark": 9.08
+          },
+          {
+            "ticker": "PB",
+            "cik": 1068851,
+            "cohort": "midcap-400-2015",
+            "baseYear": 2014,
+            "actual": 17.761693,
+            "model": 12.38,
+            "benchmark": 12.38
+          },
+          {
+            "ticker": "SNV",
+            "cik": 18349,
+            "cohort": "midcap-400-2015",
+            "baseYear": 2014,
+            "actual": -1.392773,
+            "model": 0,
+            "benchmark": 0
+          },
+          {
+            "ticker": "VLY",
+            "cik": 714310,
+            "cohort": "midcap-400-2015",
+            "baseYear": 2014,
+            "actual": 8.966235,
+            "model": 0,
+            "benchmark": 0
+          },
+          {
+            "ticker": "BNY",
+            "cik": 1390777,
+            "cohort": "spy-500-2015",
+            "baseYear": 2014,
+            "actual": 1.022834,
+            "model": 0,
+            "benchmark": 0
+          },
+          {
+            "ticker": "FITB",
+            "cik": 35527,
+            "cohort": "spy-500-2015",
+            "baseYear": 2014,
+            "actual": 1.820634,
+            "model": 0,
+            "benchmark": 0
+          },
+          {
+            "ticker": "JPM",
+            "cik": 19617,
+            "cohort": "spy-500-2015",
+            "baseYear": 2014,
+            "actual": 6.521779,
+            "model": 2.9,
+            "benchmark": 2.9
+          },
+          {
+            "ticker": "RF",
+            "cik": 1281761,
+            "cohort": "spy-500-2015",
+            "baseYear": 2014,
+            "actual": -1.153078,
+            "model": 0,
+            "benchmark": 0
+          }
+        ]
+      },
+      "distributions": {
+        "nRows": 7,
+        "nUniqueBanks": 7,
+        "modelMae": 2.577665,
+        "benchmarkMae": 2.577665,
+        "meanPairedImprovement": 0,
+        "medianPairedImprovement": 0,
+        "shareImproved": 0,
+        "modelBiasMean": -1.234972,
+        "benchmarkBiasMean": -1.234972,
+        "cases": [
+          {
+            "ticker": "CFR",
+            "cik": 39263,
+            "cohort": "midcap-400-2014",
+            "baseYear": 2012,
+            "actual": 10.438322,
+            "model": 9.474484,
+            "benchmark": 9.474484
+          },
+          {
+            "ticker": "FNFG",
+            "cik": 1051741,
+            "cohort": "midcap-400-2014",
+            "baseYear": 2012,
+            "actual": 5.683127,
+            "model": 7.779493,
+            "benchmark": 7.779493
+          },
+          {
+            "ticker": "CBSH",
+            "cik": 22356,
+            "cohort": "midcap-400-2015",
+            "baseYear": 2014,
+            "actual": 5.209466,
+            "model": 4.249106,
+            "benchmark": 4.249106
+          },
+          {
+            "ticker": "SNV",
+            "cik": 18349,
+            "cohort": "midcap-400-2015",
+            "baseYear": 2014,
+            "actual": 8.810168,
+            "model": 8.127639,
+            "benchmark": 8.127639
+          },
+          {
+            "ticker": "VLY",
+            "cik": 714310,
+            "cohort": "midcap-400-2015",
+            "baseYear": 2014,
+            "actual": 7.729323,
+            "model": 10.332383,
+            "benchmark": 10.332383
+          },
+          {
+            "ticker": "BNY",
+            "cik": 1390777,
+            "cohort": "spy-500-2015",
+            "baseYear": 2014,
+            "actual": 22.250234,
+            "model": 13.745996,
+            "benchmark": 13.745996
+          },
+          {
+            "ticker": "RF",
+            "cik": 1281761,
+            "cohort": "spy-500-2015",
+            "baseYear": 2014,
+            "actual": 8.380243,
+            "model": 6.146977,
+            "benchmark": 6.146977
+          }
+        ]
+      }
+    },
+    "2": {
+      "earnings": {
+        "nRows": 15,
+        "nUniqueBanks": 13,
+        "modelMae": 9.861653,
+        "benchmarkMae": 9.91582,
+        "meanPairedImprovement": 0.054167,
+        "medianPairedImprovement": -0.036931,
+        "shareImproved": 0.333333,
+        "modelBiasMean": -4.399084,
+        "benchmarkBiasMean": -4.401348,
+        "cases": [
+          {
+            "ticker": "ASBC",
+            "cik": 7789,
+            "cohort": "midcap-400-2014",
+            "baseYear": 2012,
+            "actual": 19.600825,
+            "model": 7.657345,
+            "benchmark": 6.931307
+          },
+          {
+            "ticker": "CATY",
+            "cik": 861842,
+            "cohort": "midcap-400-2014",
+            "baseYear": 2012,
+            "actual": 24.069617,
+            "model": 8.608463,
+            "benchmark": 7.938372
+          },
+          {
+            "ticker": "CFR",
+            "cik": 39263,
+            "cohort": "midcap-400-2014",
+            "baseYear": 2012,
+            "actual": 26.739996,
+            "model": 24.06237,
+            "benchmark": 24.205438
+          },
+          {
+            "ticker": "FNFG",
+            "cik": 1051741,
+            "cohort": "midcap-400-2014",
+            "baseYear": 2012,
+            "actual": -24.356259,
+            "model": 15.805709,
+            "benchmark": 15.558986
+          },
+          {
+            "ticker": "FMER",
+            "cik": 354869,
+            "cohort": "midcap-400-2014",
+            "baseYear": 2012,
+            "actual": 34.52258,
+            "model": 20.515434,
+            "benchmark": 20.539978
+          },
+          {
+            "ticker": "PB",
+            "cik": 1068851,
+            "cohort": "midcap-400-2014",
+            "baseYear": 2012,
+            "actual": 61.323558,
+            "model": 40.467933,
+            "benchmark": 41.282034
+          },
+          {
+            "ticker": "ASB",
+            "cik": 7789,
+            "cohort": "midcap-400-2015",
+            "baseYear": 2014,
+            "actual": 21.362688,
+            "model": 16.938646,
+            "benchmark": 16.777522
+          },
+          {
+            "ticker": "CBSH",
+            "cik": 22356,
+            "cohort": "midcap-400-2015",
+            "baseYear": 2014,
+            "actual": 25.557199,
+            "model": 22.979758,
+            "benchmark": 23.0675
+          },
+          {
+            "ticker": "PB",
+            "cik": 1068851,
+            "cohort": "midcap-400-2015",
+            "baseYear": 2014,
+            "actual": 42.777856,
+            "model": 42.775865,
+            "benchmark": 43.621889
+          },
+          {
+            "ticker": "SNV",
+            "cik": 18349,
+            "cohort": "midcap-400-2015",
+            "baseYear": 2014,
+            "actual": 15.656022,
+            "model": 16.463318,
+            "benchmark": 16.255278
+          },
+          {
+            "ticker": "VLY",
+            "cik": 714310,
+            "cohort": "midcap-400-2015",
+            "baseYear": 2014,
+            "actual": 20.835663,
+            "model": 20.627835,
+            "benchmark": 20.664766
+          },
+          {
+            "ticker": "BNY",
+            "cik": 1390777,
+            "cohort": "spy-500-2015",
+            "baseYear": 2014,
+            "actual": 46.661384,
+            "model": 27.224421,
+            "benchmark": 27.491992
+          },
+          {
+            "ticker": "FITB",
+            "cik": 35527,
+            "cohort": "spy-500-2015",
+            "baseYear": 2014,
+            "actual": 26.348618,
+            "model": 24.129216,
+            "benchmark": 24.294384
+          },
+          {
+            "ticker": "JPM",
+            "cik": 19617,
+            "cohort": "spy-500-2015",
+            "baseYear": 2014,
+            "actual": 27.674809,
+            "model": 20.849313,
+            "benchmark": 20.870335
+          },
+          {
+            "ticker": "RF",
+            "cik": 1281761,
+            "cohort": "spy-500-2015",
+            "baseYear": 2014,
+            "actual": 19.039404,
+            "model": 12.722068,
+            "benchmark": 12.293954
+          }
+        ]
+      },
+      "capitalGrowth": {
+        "nRows": 14,
+        "nUniqueBanks": 12,
+        "modelMae": 13.054765,
+        "benchmarkMae": 12.938222,
+        "meanPairedImprovement": -0.116543,
+        "medianPairedImprovement": 0,
+        "shareImproved": 0.285714,
+        "modelBiasMean": -9.865593,
+        "benchmarkBiasMean": -9.767794,
+        "cases": [
+          {
+            "ticker": "ASBC",
+            "cik": 7789,
+            "cohort": "midcap-400-2014",
+            "baseYear": 2012,
+            "actual": -7.383166,
+            "model": 0,
+            "benchmark": 0
+          },
+          {
+            "ticker": "CFR",
+            "cik": 39263,
+            "cohort": "midcap-400-2014",
+            "baseYear": 2012,
+            "actual": 8.913101,
+            "model": 5.158348,
+            "benchmark": 5.021504
+          },
+          {
+            "ticker": "FNFG",
+            "cik": 1051741,
+            "cohort": "midcap-400-2014",
+            "baseYear": 2012,
+            "actual": 18.635278,
+            "model": 0,
+            "benchmark": 0
+          },
+          {
+            "ticker": "FMER",
+            "cik": 354869,
+            "cohort": "midcap-400-2014",
+            "baseYear": 2012,
+            "actual": 63.008606,
+            "model": 0,
+            "benchmark": 0
+          },
+          {
+            "ticker": "PB",
+            "cik": 1068851,
+            "cohort": "midcap-400-2014",
+            "baseYear": 2012,
+            "actual": 55.033402,
+            "model": 30.536996,
+            "benchmark": 31.767441
+          },
+          {
+            "ticker": "ASB",
+            "cik": 7789,
+            "cohort": "midcap-400-2015",
+            "baseYear": 2014,
+            "actual": 11.485491,
+            "model": 0.341995,
+            "benchmark": 0
+          },
+          {
+            "ticker": "CBSH",
+            "cik": 22356,
+            "cohort": "midcap-400-2015",
+            "baseYear": 2014,
+            "actual": 8.157327,
+            "model": 14.036831,
+            "benchmark": 14.2761
+          },
+          {
+            "ticker": "PB",
+            "cik": 1068851,
+            "cohort": "midcap-400-2015",
+            "baseYear": 2014,
+            "actual": 29.274797,
+            "model": 25.460698,
+            "benchmark": 26.292644
+          },
+          {
+            "ticker": "SNV",
+            "cik": 18349,
+            "cohort": "midcap-400-2015",
+            "baseYear": 2014,
+            "actual": -6.012648,
+            "model": 0.370475,
+            "benchmark": 0
+          },
+          {
+            "ticker": "VLY",
+            "cik": 714310,
+            "cohort": "midcap-400-2015",
+            "baseYear": 2014,
+            "actual": 22.517323,
+            "model": 0,
+            "benchmark": 0
+          },
+          {
+            "ticker": "BNY",
+            "cik": 1390777,
+            "cohort": "spy-500-2015",
+            "baseYear": 2014,
+            "actual": 3.399842,
+            "model": 0,
+            "benchmark": 0
+          },
+          {
+            "ticker": "FITB",
+            "cik": 35527,
+            "cohort": "spy-500-2015",
+            "baseYear": 2014,
+            "actual": 4.930883,
+            "model": 0,
+            "benchmark": 0
+          },
+          {
+            "ticker": "JPM",
+            "cik": 19617,
+            "cohort": "spy-500-2015",
+            "baseYear": 2014,
+            "actual": 10.709079,
+            "model": 5.967255,
+            "benchmark": 5.8841
+          },
+          {
+            "ticker": "RF",
+            "cik": 1281761,
+            "cohort": "spy-500-2015",
+            "baseYear": 2014,
+            "actual": -2.678409,
+            "model": 0,
+            "benchmark": 0
+          }
+        ]
+      },
+      "distributions": {
+        "nRows": 5,
+        "nUniqueBanks": 5,
+        "modelMae": 8.656799,
+        "benchmarkMae": 8.719789,
+        "meanPairedImprovement": 0.06299,
+        "medianPairedImprovement": 0.036931,
+        "shareImproved": 0.6,
+        "modelBiasMean": -2.328151,
+        "benchmarkBiasMean": -2.264404,
+        "cases": [
+          {
+            "ticker": "CFR",
+            "cik": 39263,
+            "cohort": "midcap-400-2014",
+            "baseYear": 2012,
+            "actual": 15.747086,
+            "model": 18.904022,
+            "benchmark": 19.183934
+          },
+          {
+            "ticker": "SNV",
+            "cik": 18349,
+            "cohort": "midcap-400-2015",
+            "baseYear": 2014,
+            "actual": 19.792951,
+            "model": 16.092843,
+            "benchmark": 16.255278
+          },
+          {
+            "ticker": "VLY",
+            "cik": 714310,
+            "cohort": "midcap-400-2015",
+            "baseYear": 2014,
+            "actual": 7.963151,
+            "model": 20.627835,
+            "benchmark": 20.664766
+          },
+          {
+            "ticker": "BNY",
+            "cik": 1390777,
+            "cohort": "spy-500-2015",
+            "baseYear": 2014,
+            "actual": 44.932651,
+            "model": 27.224421,
+            "benchmark": 27.491992
+          },
+          {
+            "ticker": "RF",
+            "cik": 1281761,
+            "cohort": "spy-500-2015",
+            "baseYear": 2014,
+            "actual": 18.776103,
+            "model": 12.722068,
+            "benchmark": 12.293954
+          }
+        ]
+      }
+    },
+    "3": {
+      "earnings": {
+        "nRows": 15,
+        "nUniqueBanks": 13,
+        "modelMae": 14.77589,
+        "benchmarkMae": 14.992472,
+        "meanPairedImprovement": 0.216582,
+        "medianPairedImprovement": -0.073633,
+        "shareImproved": 0.4,
+        "modelBiasMean": -9.179348,
+        "benchmarkBiasMean": -9.134307,
+        "cases": [
+          {
+            "ticker": "ASBC",
+            "cik": 7789,
+            "cohort": "midcap-400-2014",
+            "baseYear": 2012,
+            "actual": 29.222008,
+            "model": 12.575076,
+            "benchmark": 10.39696
+          },
+          {
+            "ticker": "CATY",
+            "cik": 861842,
+            "cohort": "midcap-400-2014",
+            "baseYear": 2012,
+            "actual": 39.501439,
+            "model": 13.928777,
+            "benchmark": 11.907558
+          },
+          {
+            "ticker": "CFR",
+            "cik": 39263,
+            "cohort": "midcap-400-2014",
+            "baseYear": 2012,
+            "actual": 41.216527,
+            "model": 36.339893,
+            "benchmark": 36.760217
+          },
+          {
+            "ticker": "FNFG",
+            "cik": 1051741,
+            "cohort": "midcap-400-2014",
+            "baseYear": 2012,
+            "actual": -14.563013,
+            "model": 24.078647,
+            "benchmark": 23.338478
+          },
+          {
+            "ticker": "FMER",
+            "cik": 354869,
+            "cohort": "midcap-400-2014",
+            "baseYear": 2012,
+            "actual": 53.336189,
+            "model": 30.736334,
+            "benchmark": 30.809967
+          },
+          {
+            "ticker": "PB",
+            "cik": 1068851,
+            "cohort": "midcap-400-2014",
+            "baseYear": 2012,
+            "actual": 95.203341,
+            "model": 63.705216,
+            "benchmark": 66.607366
+          },
+          {
+            "ticker": "ASB",
+            "cik": 7789,
+            "cohort": "midcap-400-2015",
+            "baseYear": 2014,
+            "actual": 33.974242,
+            "model": 25.679446,
+            "benchmark": 25.166283
+          },
+          {
+            "ticker": "CBSH",
+            "cik": 22356,
+            "cohort": "midcap-400-2015",
+            "baseYear": 2014,
+            "actual": 40.77923,
+            "model": 35.506644,
+            "benchmark": 35.808263
+          },
+          {
+            "ticker": "PB",
+            "cik": 1068851,
+            "cohort": "midcap-400-2015",
+            "baseYear": 2014,
+            "actual": 63.527074,
+            "model": 66.655925,
+            "benchmark": 69.561826
+          },
+          {
+            "ticker": "SNV",
+            "cik": 18349,
+            "cohort": "midcap-400-2015",
+            "baseYear": 2014,
+            "actual": 24.835139,
+            "model": 25.03869,
+            "benchmark": 24.382917
+          },
+          {
+            "ticker": "VLY",
+            "cik": 714310,
+            "cohort": "midcap-400-2015",
+            "baseYear": 2014,
+            "actual": 33.048424,
+            "model": 30.886355,
+            "benchmark": 30.997149
+          },
+          {
+            "ticker": "BNY",
+            "cik": 1390777,
+            "cohort": "spy-500-2015",
+            "baseYear": 2014,
+            "actual": 74.861341,
+            "model": 40.435275,
+            "benchmark": 41.237989
+          },
+          {
+            "ticker": "FITB",
+            "cik": 35527,
+            "cohort": "spy-500-2015",
+            "baseYear": 2014,
+            "actual": 44.209373,
+            "model": 35.946071,
+            "benchmark": 36.441577
+          },
+          {
+            "ticker": "JPM",
+            "cik": 19617,
+            "cohort": "spy-500-2015",
+            "baseYear": 2014,
+            "actual": 41.556812,
+            "model": 31.705828,
+            "benchmark": 31.761595
+          },
+          {
+            "ticker": "RF",
+            "cik": 1281761,
+            "cohort": "spy-500-2015",
+            "baseYear": 2014,
+            "actual": 29.925549,
+            "model": 19.725273,
+            "benchmark": 18.440932
+          }
+        ]
+      },
+      "capitalGrowth": {
+        "nRows": 12,
+        "nUniqueBanks": 10,
+        "modelMae": 16.654254,
+        "benchmarkMae": 16.168044,
+        "meanPairedImprovement": -0.486209,
+        "medianPairedImprovement": 0,
+        "shareImproved": 0.25,
+        "modelBiasMean": -13.727848,
+        "benchmarkBiasMean": -13.303204,
+        "cases": [
+          {
+            "ticker": "ASBC",
+            "cik": 7789,
+            "cohort": "midcap-400-2014",
+            "baseYear": 2012,
+            "actual": -2.773448,
+            "model": 0,
+            "benchmark": 0
+          },
+          {
+            "ticker": "CFR",
+            "cik": 39263,
+            "cohort": "midcap-400-2014",
+            "baseYear": 2012,
+            "actual": 11.130329,
+            "model": 8.043077,
+            "benchmark": 7.626037
+          },
+          {
+            "ticker": "FNFG",
+            "cik": 1051741,
+            "cohort": "midcap-400-2014",
+            "baseYear": 2012,
+            "actual": 21.375357,
+            "model": 0,
+            "benchmark": 0
+          },
+          {
+            "ticker": "FMER",
+            "cik": 354869,
+            "cohort": "midcap-400-2014",
+            "baseYear": 2012,
+            "actual": 72.866723,
+            "model": 0,
+            "benchmark": 0
+          },
+          {
+            "ticker": "PB",
+            "cik": 1068851,
+            "cohort": "midcap-400-2014",
+            "baseYear": 2012,
+            "actual": 82.569959,
+            "model": 47.097572,
+            "benchmark": 51.255846
+          },
+          {
+            "ticker": "ASB",
+            "cik": 7789,
+            "cohort": "midcap-400-2015",
+            "baseYear": 2014,
+            "actual": 19.608103,
+            "model": 1.041259,
+            "benchmark": 0
+          },
+          {
+            "ticker": "CBSH",
+            "cik": 22356,
+            "cohort": "midcap-400-2015",
+            "baseYear": 2014,
+            "actual": 18.940255,
+            "model": 21.397812,
+            "benchmark": 22.161151
+          },
+          {
+            "ticker": "PB",
+            "cik": 1068851,
+            "cohort": "midcap-400-2015",
+            "baseYear": 2014,
+            "actual": 43.66732,
+            "model": 39.162525,
+            "benchmark": 41.927673
+          },
+          {
+            "ticker": "SNV",
+            "cik": 18349,
+            "cohort": "midcap-400-2015",
+            "baseYear": 2014,
+            "actual": -4.630326,
+            "model": 1.13273,
+            "benchmark": 0
+          },
+          {
+            "ticker": "BNY",
+            "cik": 1390777,
+            "cohort": "spy-500-2015",
+            "baseYear": 2014,
+            "actual": 20.535907,
+            "model": 0,
+            "benchmark": 0
+          },
+          {
+            "ticker": "FITB",
+            "cik": 35527,
+            "cohort": "spy-500-2015",
+            "baseYear": 2014,
+            "actual": 5.883345,
+            "model": 0,
+            "benchmark": 0
+          },
+          {
+            "ticker": "RF",
+            "cik": 1281761,
+            "cohort": "spy-500-2015",
+            "baseYear": 2014,
+            "actual": -6.564373,
+            "model": 0,
+            "benchmark": 0
+          }
+        ]
+      },
+      "distributions": {
+        "nRows": 5,
+        "nUniqueBanks": 5,
+        "modelMae": 12.495463,
+        "benchmarkMae": 12.686028,
+        "meanPairedImprovement": 0.190565,
+        "medianPairedImprovement": 0.110794,
+        "shareImproved": 0.6,
+        "modelBiasMean": -6.506378,
+        "benchmarkBiasMean": -6.31768,
+        "cases": [
+          {
+            "ticker": "CFR",
+            "cik": 39263,
+            "cohort": "midcap-400-2014",
+            "baseYear": 2012,
+            "actual": 27.410122,
+            "model": 28.296816,
+            "benchmark": 29.134179
+          },
+          {
+            "ticker": "SNV",
+            "cik": 18349,
+            "cohort": "midcap-400-2015",
+            "baseYear": 2014,
+            "actual": 27.624907,
+            "model": 23.90596,
+            "benchmark": 24.382917
+          },
+          {
+            "ticker": "VLY",
+            "cik": 714310,
+            "cohort": "midcap-400-2015",
+            "baseYear": 2014,
+            "actual": 16.800336,
+            "model": 30.886355,
+            "benchmark": 30.997149
+          },
+          {
+            "ticker": "BNY",
+            "cik": 1390777,
+            "cohort": "spy-500-2015",
+            "baseYear": 2014,
+            "actual": 70.525103,
+            "model": 40.435275,
+            "benchmark": 41.237989
+          },
+          {
+            "ticker": "RF",
+            "cik": 1281761,
+            "cohort": "spy-500-2015",
+            "baseYear": 2014,
+            "actual": 33.4211,
+            "model": 19.725273,
+            "benchmark": 18.440932
+          }
+        ]
+      }
+    },
+    "5": {
+      "earnings": {
+        "nRows": 13,
+        "nUniqueBanks": 11,
+        "modelMae": 28.205408,
+        "benchmarkMae": 29.319136,
+        "meanPairedImprovement": 1.113728,
+        "medianPairedImprovement": -0.134111,
+        "shareImproved": 0.461538,
+        "modelBiasMean": -27.348657,
+        "benchmarkBiasMean": -26.54081,
+        "cases": [
+          {
+            "ticker": "ASBC",
+            "cik": 7789,
+            "cohort": "midcap-400-2014",
+            "baseYear": 2012,
+            "actual": 51.066692,
+            "model": 24.588652,
+            "benchmark": 17.328267
+          },
+          {
+            "ticker": "CATY",
+            "cik": 861842,
+            "cohort": "midcap-400-2014",
+            "baseYear": 2012,
+            "actual": 73.135473,
+            "model": 26.696921,
+            "benchmark": 19.845931
+          },
+          {
+            "ticker": "CFR",
+            "cik": 39263,
+            "cohort": "midcap-400-2014",
+            "baseYear": 2012,
+            "actual": 76.026803,
+            "model": 61.469294,
+            "benchmark": 62.811571
+          },
+          {
+            "ticker": "PB",
+            "cik": 1068851,
+            "cohort": "midcap-400-2014",
+            "baseYear": 2012,
+            "actual": 159.811741,
+            "model": 115.764501,
+            "benchmark": 129.048855
+          },
+          {
+            "ticker": "ASB",
+            "cik": 7789,
+            "cohort": "midcap-400-2015",
+            "baseYear": 2014,
+            "actual": 70.353154,
+            "model": 43.868452,
+            "benchmark": 41.943806
+          },
+          {
+            "ticker": "CBSH",
+            "cik": 22356,
+            "cohort": "midcap-400-2015",
+            "baseYear": 2014,
+            "actual": 81.816867,
+            "model": 62.697894,
+            "benchmark": 63.987787
+          },
+          {
+            "ticker": "PB",
+            "cik": 1068851,
+            "cohort": "midcap-400-2015",
+            "baseYear": 2014,
+            "actual": 113.414242,
+            "model": 118.983121,
+            "benchmark": 131.473358
+          },
+          {
+            "ticker": "SNV",
+            "cik": 18349,
+            "cohort": "midcap-400-2015",
+            "baseYear": 2014,
+            "actual": 57.759783,
+            "model": 43.056609,
+            "benchmark": 40.638195
+          },
+          {
+            "ticker": "VLY",
+            "cik": 714310,
+            "cohort": "midcap-400-2015",
+            "baseYear": 2014,
+            "actual": 76.773741,
+            "model": 51.292601,
+            "benchmark": 51.661915
+          },
+          {
+            "ticker": "BNY",
+            "cik": 1390777,
+            "cohort": "spy-500-2015",
+            "baseYear": 2014,
+            "actual": 135.143701,
+            "model": 66.05427,
+            "benchmark": 68.729981
+          },
+          {
+            "ticker": "FITB",
+            "cik": 35527,
+            "cohort": "spy-500-2015",
+            "baseYear": 2014,
+            "actual": 82.451113,
+            "model": 59.084275,
+            "benchmark": 60.735961
+          },
+          {
+            "ticker": "JPM",
+            "cik": 19617,
+            "cohort": "spy-500-2015",
+            "baseYear": 2014,
+            "actual": 81.757226,
+            "model": 54.366703,
+            "benchmark": 54.500814
+          },
+          {
+            "ticker": "RF",
+            "cik": 1281761,
+            "cohort": "spy-500-2015",
+            "baseYear": 2014,
+            "actual": 58.961322,
+            "model": 35.016023,
+            "benchmark": 30.734886
+          }
+        ]
+      },
+      "capitalGrowth": {
+        "nRows": 10,
+        "nUniqueBanks": 8,
+        "modelMae": 22.992731,
+        "benchmarkMae": 20.797187,
+        "meanPairedImprovement": -2.195545,
+        "medianPairedImprovement": 0,
+        "shareImproved": 0.3,
+        "modelBiasMean": -21.214994,
+        "benchmarkBiasMean": -18.969696,
+        "cases": [
+          {
+            "ticker": "ASBC",
+            "cik": 7789,
+            "cohort": "midcap-400-2014",
+            "baseYear": 2012,
+            "actual": 10.777238,
+            "model": 0,
+            "benchmark": 0
+          },
+          {
+            "ticker": "CFR",
+            "cik": 39263,
+            "cohort": "midcap-400-2014",
+            "baseYear": 2012,
+            "actual": 33.062088,
+            "model": 14.467296,
+            "benchmark": 13.030483
+          },
+          {
+            "ticker": "PB",
+            "cik": 1068851,
+            "cohort": "midcap-400-2014",
+            "baseYear": 2012,
+            "actual": 122.732334,
+            "model": 81.953908,
+            "benchmark": 99.305957
+          },
+          {
+            "ticker": "ASB",
+            "cik": 7789,
+            "cohort": "midcap-400-2015",
+            "baseYear": 2014,
+            "actual": 37.682808,
+            "model": 3.59292,
+            "benchmark": 0
+          },
+          {
+            "ticker": "CBSH",
+            "cik": 22356,
+            "cohort": "midcap-400-2015",
+            "baseYear": 2014,
+            "actual": 39.352234,
+            "model": 36.732478,
+            "benchmark": 39.600999
+          },
+          {
+            "ticker": "PB",
+            "cik": 1068851,
+            "cohort": "midcap-400-2015",
+            "baseYear": 2014,
+            "actual": 102.850068,
+            "model": 68.03953,
+            "benchmark": 79.244211
+          },
+          {
+            "ticker": "SNV",
+            "cik": 18349,
+            "cohort": "midcap-400-2015",
+            "baseYear": 2014,
+            "actual": 31.367312,
+            "model": 3.942542,
+            "benchmark": 0
+          },
+          {
+            "ticker": "BNY",
+            "cik": 1390777,
+            "cohort": "spy-500-2015",
+            "baseYear": 2014,
+            "actual": 25.678888,
+            "model": 0,
+            "benchmark": 0
+          },
+          {
+            "ticker": "FITB",
+            "cik": 35527,
+            "cohort": "spy-500-2015",
+            "baseYear": 2014,
+            "actual": 26.264329,
+            "model": 0,
+            "benchmark": 0
+          },
+          {
+            "ticker": "RF",
+            "cik": 1281761,
+            "cohort": "spy-500-2015",
+            "baseYear": 2014,
+            "actual": -8.888687,
+            "model": 0,
+            "benchmark": 0
+          }
+        ]
+      },
+      "distributions": {
+        "nRows": 5,
+        "nUniqueBanks": 5,
+        "modelMae": 30.250819,
+        "benchmarkMae": 30.89676,
+        "meanPairedImprovement": 0.64594,
+        "medianPairedImprovement": 0.369314,
+        "shareImproved": 0.6,
+        "modelBiasMean": -22.781357,
+        "benchmarkBiasMean": -22.167936,
+        "cases": [
+          {
+            "ticker": "CFR",
+            "cik": 39263,
+            "cohort": "midcap-400-2014",
+            "baseYear": 2012,
+            "actual": 39.963316,
+            "model": 47.001998,
+            "benchmark": 49.781088
+          },
+          {
+            "ticker": "SNV",
+            "cik": 18349,
+            "cohort": "midcap-400-2015",
+            "baseYear": 2014,
+            "actual": 67.641464,
+            "model": 39.114066,
+            "benchmark": 40.638195
+          },
+          {
+            "ticker": "VLY",
+            "cik": 714310,
+            "cohort": "midcap-400-2015",
+            "baseYear": 2014,
+            "actual": 39.657628,
+            "model": 51.292601,
+            "benchmark": 51.661915
+          },
+          {
+            "ticker": "BNY",
+            "cik": 1390777,
+            "cohort": "spy-500-2015",
+            "baseYear": 2014,
+            "actual": 133.242095,
+            "model": 66.05427,
+            "benchmark": 68.729981
+          },
+          {
+            "ticker": "RF",
+            "cik": 1281761,
+            "cohort": "spy-500-2015",
+            "baseYear": 2014,
+            "actual": 71.881242,
+            "model": 35.016023,
+            "benchmark": 30.734886
+          }
+        ]
+      }
+    },
+    "10": {
+      "earnings": {
+        "nRows": 12,
+        "nUniqueBanks": 10,
+        "modelMae": 88.727618,
+        "benchmarkMae": 88.7978,
+        "meanPairedImprovement": 0.070181,
+        "medianPairedImprovement": 5.831921,
+        "shareImproved": 0.583333,
+        "modelBiasMean": -88.727618,
+        "benchmarkBiasMean": -77.914076,
+        "cases": [
+          {
+            "ticker": "ASBC",
+            "cik": 7789,
+            "cohort": "midcap-400-2014",
+            "baseYear": 2012,
+            "actual": 136.646602,
+            "model": 67.328267,
+            "benchmark": 34.656535
+          },
+          {
+            "ticker": "CATY",
+            "cik": 861842,
+            "cohort": "midcap-400-2014",
+            "baseYear": 2012,
+            "actual": 210.953396,
+            "model": 73.298371,
+            "benchmark": 39.691861
+          },
+          {
+            "ticker": "CFR",
+            "cik": 39263,
+            "cohort": "midcap-400-2014",
+            "baseYear": 2012,
+            "actual": 194.20261,
+            "model": 128.424056,
+            "benchmark": 133.807793
+          },
+          {
+            "ticker": "PB",
+            "cik": 1068851,
+            "cohort": "midcap-400-2014",
+            "baseYear": 2012,
+            "actual": 423.038928,
+            "model": 269.575176,
+            "benchmark": 386.250912
+          },
+          {
+            "ticker": "ASB",
+            "cik": 7789,
+            "cohort": "midcap-400-2015",
+            "baseYear": 2014,
+            "actual": 142.611313,
+            "model": 95.47862,
+            "benchmark": 83.887612
+          },
+          {
+            "ticker": "PB",
+            "cik": 1068851,
+            "cohort": "midcap-400-2015",
+            "baseYear": 2014,
+            "actual": 301.829398,
+            "model": 269.136732,
+            "benchmark": 367.131741
+          },
+          {
+            "ticker": "SNV",
+            "cik": 18349,
+            "cohort": "midcap-400-2015",
+            "baseYear": 2014,
+            "actual": 152.58003,
+            "model": 95.496365,
+            "benchmark": 81.27639
+          },
+          {
+            "ticker": "VLY",
+            "cik": 714310,
+            "cohort": "midcap-400-2015",
+            "baseYear": 2014,
+            "actual": 255.894421,
+            "model": 101.661915,
+            "benchmark": 103.32383
+          },
+          {
+            "ticker": "BNY",
+            "cik": 1390777,
+            "cohort": "spy-500-2015",
+            "baseYear": 2014,
+            "actual": 255.607578,
+            "model": 125.41926,
+            "benchmark": 137.459962
+          },
+          {
+            "ticker": "FITB",
+            "cik": 35527,
+            "cohort": "spy-500-2015",
+            "baseYear": 2014,
+            "actual": 172.462913,
+            "model": 114.039334,
+            "benchmark": 121.471922
+          },
+          {
+            "ticker": "JPM",
+            "cik": 19617,
+            "cohort": "spy-500-2015",
+            "baseYear": 2014,
+            "actual": 213.664856,
+            "model": 117.448919,
+            "benchmark": 117.376084
+          },
+          {
+            "ticker": "RF",
+            "cik": 1281761,
+            "cohort": "spy-500-2015",
+            "baseYear": 2014,
+            "actual": 143.281278,
+            "model": 80.734886,
+            "benchmark": 61.469772
+          }
+        ]
+      },
+      "capitalGrowth": {
+        "nRows": 9,
+        "nUniqueBanks": 7,
+        "modelMae": 41.063655,
+        "benchmarkMae": 27.545288,
+        "meanPairedImprovement": -13.518367,
+        "medianPairedImprovement": 0,
+        "shareImproved": 0.222222,
+        "modelBiasMean": -37.290587,
+        "benchmarkBiasMean": -19.501823,
+        "cases": [
+          {
+            "ticker": "ASBC",
+            "cik": 7789,
+            "cohort": "midcap-400-2014",
+            "baseYear": 2012,
+            "actual": 41.657536,
+            "model": 0,
+            "benchmark": 0
+          },
+          {
+            "ticker": "CFR",
+            "cik": 39263,
+            "cohort": "midcap-400-2014",
+            "baseYear": 2012,
+            "actual": 24.688098,
+            "model": 34.839229,
+            "benchmark": 27.758901
+          },
+          {
+            "ticker": "PB",
+            "cik": 1068851,
+            "cohort": "midcap-400-2014",
+            "baseYear": 2012,
+            "actual": 303.796149,
+            "model": 169.430498,
+            "benchmark": 297.228645
+          },
+          {
+            "ticker": "ASB",
+            "cik": 7789,
+            "cohort": "midcap-400-2015",
+            "baseYear": 2014,
+            "actual": 87.799451,
+            "model": 18.21433,
+            "benchmark": 0
+          },
+          {
+            "ticker": "PB",
+            "cik": 1068851,
+            "cohort": "midcap-400-2015",
+            "baseYear": 2014,
+            "actual": 194.987756,
+            "model": 143.204347,
+            "benchmark": 221.284873
+          },
+          {
+            "ticker": "SNV",
+            "cik": 18349,
+            "cohort": "midcap-400-2015",
+            "baseYear": 2014,
+            "actual": 43.909019,
+            "model": 20.485133,
+            "benchmark": 0
+          },
+          {
+            "ticker": "BNY",
+            "cik": 1390777,
+            "cohort": "spy-500-2015",
+            "baseYear": 2014,
+            "actual": 26.240726,
+            "model": 0,
+            "benchmark": 0
+          },
+          {
+            "ticker": "FITB",
+            "cik": 35527,
+            "cohort": "spy-500-2015",
+            "baseYear": 2014,
+            "actual": 5.537761,
+            "model": 0,
+            "benchmark": 0
+          },
+          {
+            "ticker": "RF",
+            "cik": 1281761,
+            "cohort": "spy-500-2015",
+            "baseYear": 2014,
+            "actual": -6.827674,
+            "model": 0,
+            "benchmark": 0
+          }
+        ]
+      },
+      "distributions": {
+        "nRows": 3,
+        "nUniqueBanks": 3,
+        "modelMae": 48.634281,
+        "benchmarkMae": 49.329374,
+        "meanPairedImprovement": 0.695093,
+        "medianPairedImprovement": 1.661915,
+        "shareImproved": 0.666667,
+        "modelBiasMean": -39.627354,
+        "benchmarkBiasMean": -30.905126,
+        "cases": [
+          {
+            "ticker": "CFR",
+            "cik": 39263,
+            "cohort": "midcap-400-2014",
+            "baseYear": 2012,
+            "actual": 92.230602,
+            "model": 93.584826,
+            "benchmark": 106.048892
+          },
+          {
+            "ticker": "VLY",
+            "cik": 714310,
+            "cohort": "midcap-400-2015",
+            "baseYear": 2014,
+            "actual": 89.505748,
+            "model": 101.661915,
+            "benchmark": 103.32383
+          },
+          {
+            "ticker": "BNY",
+            "cik": 1390777,
+            "cohort": "spy-500-2015",
+            "baseYear": 2014,
+            "actual": 257.811712,
+            "model": 125.41926,
+            "benchmark": 137.459962
+          }
+        ]
+      }
+    }
+  },
+  "limitations": [
+    "Development-only re-use of historical cohorts that were already consumed by v4 model development; not independent validation and not evidence for a public claim.",
+    "No outcome-registry selection was used; complete cases differ by horizon and target, and counts are small and clustered by bank.",
+    "Only a minority of the 38 cohort rows have a positive reported base-year TCE; the missing baseline is disclosed in sample.baseCoverage and is never zero-filled.",
+    "The diagnostic aligns base and horizon years to the model inputs explicitly; it does not modify or rescue the frozen prospective registration.",
+    "All outcomes are earlier than the registered FY2027-FY2029 window; no registered outcome was read."
+  ],
+  "conclusion": "The old register has low sensitivity for distinguishing fade from persistence over 1-3 years: H=1 is identical by construction and fade weights at H=3 are at most 2/(n-1). This consumed-sample diagnostic is descriptive only and supported withdrawing that design before any outcome read."
+}
