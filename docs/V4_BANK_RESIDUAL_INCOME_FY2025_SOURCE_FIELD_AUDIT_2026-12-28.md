@@ -18,13 +18,13 @@
 
 | 字段 | 美国 31 direct/derived/requires-note | A 股 10 direct/derived/requires-note | 汇丰 1 direct/derived/requires-note | 合计 42 direct/derived/requires-note |
 | --- | ---: | ---: | ---: | ---: |
-| 普通股净利润 | 29 / 1 / 1 | 0 / 0 / 10 | 0 / 0 / 1 | **29 / 1 / 12** |
+| 普通股净利润 | 29 / 1 / 1 | 0 / 0 / 10 | 1 / 0 / 0 | **30 / 1 / 11** |
 | 有形普通股权益（TCE） | 0 / 21 / 10 | 0 / 7 / 3 | 0 / 0 / 1 | **0 / 28 / 14** |
-| 普通股现金股利 | 18 / 0 / 13 | 0 / 0 / 10 | 0 / 0 / 1 | **18 / 0 / 24** |
+| 普通股现金股利 | 18 / 1 / 12 | 0 / 0 / 10 | 0 / 0 / 1 | **18 / 1 / 23** |
 | 普通股回购 | 28 / 0 / 3 | 0 / 0 / 10 | 1 / 0 / 0 | **29 / 0 / 13** |
-| 普通股发行 | 10 / 0 / 21 | 0 / 0 / 10 | 1 / 0 / 0 | **11 / 0 / 31** |
+| 普通股发行 | 9 / 5 / 17 | 0 / 0 / 10 | 1 / 0 / 0 | **10 / 5 / 27** |
 
-- **五个字段全部可由标准源直接/派生得到：仅 3/42 个发行人**（NYSE:BNY、NYSE:COF、NYSE:USB）；其余 **39/42 至少一个字段 requires-note**。
+- **五个字段全部可由标准源直接/派生得到：仅 4/42 个发行人**（NYSE:BNY、NYSE:COF、NYSE:MTB、NYSE:USB）；其余 **38/42 至少一个字段 requires-note**。
 - 标准源覆盖表明仅靠自动化的标准数据源远不足够；但协议本来就以 first-filed 年度报告为最终来源，所以这不是“验证不能做”，而是明确了必须提前完成的附注提取工作。
 
 ## 4. 分市场缺口
@@ -33,9 +33,9 @@
 
 - 普通股净利润：29 direct + 1 derived，CBSH 缺 preferred attribution 证据需附注。
 - TCE：21 derived，10 requires-note（BOKF、CBSH、NTRS、VLY、FNB、HOMB、PNC、SSB、STT、WFC）；主要缺 preferred carrying value、商誉/无形资产组合或零值证据。
-- 普通股现金股利：18 direct，13 requires-note（CBSH、FCNCA、UMBF、AXP、BAC、C、FITB、JPM、KEY、PB、SCHW、STT、WAL）；公司常只给 total dividends + 优先股股利/或仅宣告股利，需拆分实际普通股现金股利。
+- 普通股现金股利：18 direct + 1 derived（PB 因优先股在外为 0，可用 `PaymentsOfDividends` 直接归为普通股现金股利），12 requires-note（CBSH、FCNCA、UMBF、AXP、BAC、C、FITB、JPM、KEY、SCHW、STT、WAL）；公司常只给 total dividends + 优先股股利/或仅宣告股利，需拆分实际普通股现金股利。
 - 普通股回购：28 direct，HBAN、KEY、PNFP requires-note。
-- 普通股发行：10 direct，21 requires-note；缺标签不等于零，需从 10-K 现金/权益变动表确认。
+- 普通股发行：9 direct + 5 derived（MTB、NTRS、FITB、HOMB、SCHW 用 `ProceedsFromStockOptionsExercised` 等员工计划行），17 requires-note；PNFP 的 `ProceedsFromIssuanceOfCommonStock` 为负（−21,101,000），不计为直接可用，需先对账；缺标签不等于零，需从 10-K 现金/权益变动表确认。
 
 例：JPM 的 FY2025 TCE 可由 parent common equity − goodwill − intangibles 派生，但 `PaymentsOfDividends` 未直接拆分普通/优先现金股利，且无普通股发行现金标签，因此这两个字段 requires-note。
 
@@ -48,12 +48,13 @@
 
 ### 汇丰（1）
 
-- 2025 年源有 `股东应占溢利`、`归属于母公司股东权益`、`回购股份`、`发行股份`；但 2025 年源缺少优先股/其他权益工具分配、`其他权益工具`、`无形资产`、`商誉` 等所需项目，普通股净利润、TCE、普通股股利均 requires-note。需用 first-filed 20-F/港交所年报核对。
+- 2025 年源有 `股东应占溢利`（= 148,321,737,600 HKD；`除税后溢利` 162,583,172,800 = 股东应占溢利 148,321,737,600 + 永久资本证券持有人应占溢利 8,315,070,400 + 少数股东损益 5,946,364,800），因此普通股净利润为 **direct**，不能再减一次永久资本证券。
+- TCE 与普通股现金股利仍 requires-note：2025 年标准源缺 `其他权益工具`、`无形资产`、`商誉`，且 `已付股息(融资)` 未拆分优先/普通；需用 first-filed 20-F/港交所年报核对。普通股回购/发行为 direct。
 
 ## 5. 对冻结协议的影响
 
 - **不改变** outcome 定义、样本、最小 30 家、读取日或任何冻结协议；本次没有读取或评分任何 FY2027–FY2029 outcome。
-- 结论是执行风险：若只依赖标准数据源，42 个发行人只有 3 个五字段齐全；剩下 39 个需要 first-filed 年报/附注人工或半自动提取。按协议规定，如果附注也无法证实任一成分，该 horizon 仍必须 unresolved，不能零填。
+- 结论是执行风险：若只依赖标准数据源，42 个发行人只有 4 个五字段齐全；剩下 38 个需要 first-filed 年报/附注人工或半自动提取。按协议规定，如果附注也无法证实任一成分，该 horizon 仍必须 unresolved，不能零填。
 - 需要在 2028-05-01 第一次读取前完成 FY2026 基线 + 至少足够达到 30 个 paired 发行人的 FY2027–FY2029 outcome 提取；提取表必须保存申报 accession/form/filed、来源行和字段映射。
 - 建议的 pre-outcome 采集顺序：先按市场上表列出的缺失字段建提取模板；美国从 10-K 的 balance sheet/cash flow/equity statement 取；A 股从年报权益变动表、现金流量表补充资料和优先股/永续债附注取；汇丰用 20-F。所有“缺少该行”必须先从财报确认是否明确为零，再决定记为 0 或 unresolved。
 

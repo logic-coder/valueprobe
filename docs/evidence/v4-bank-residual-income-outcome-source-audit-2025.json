@@ -44,8 +44,8 @@
           },
           "commonDividends": {
             "direct": 18,
-            "derived": 0,
-            "requires-note": 13
+            "derived": 1,
+            "requires-note": 12
           },
           "commonRepurchases": {
             "direct": 28,
@@ -53,14 +53,15 @@
             "requires-note": 3
           },
           "commonIssuance": {
-            "direct": 10,
-            "derived": 0,
-            "requires-note": 21
+            "direct": 9,
+            "derived": 5,
+            "requires-note": 17
           }
         },
         "allFiveAvailable": [
           "NYSE:BNY",
           "NYSE:COF",
+          "NYSE:MTB",
           "NYSE:USB"
         ]
       },
@@ -99,9 +100,9 @@
         "issuers": 1,
         "counts": {
           "netIncomeToCommon": {
-            "direct": 0,
+            "direct": 1,
             "derived": 0,
-            "requires-note": 1
+            "requires-note": 0
           },
           "tangibleCommonEquity": {
             "direct": 0,
@@ -129,9 +130,9 @@
     },
     "totals": {
       "netIncomeToCommon": {
-        "direct": 29,
+        "direct": 30,
         "derived": 1,
-        "requires-note": 12
+        "requires-note": 11
       },
       "tangibleCommonEquity": {
         "direct": 0,
@@ -140,8 +141,8 @@
       },
       "commonDividends": {
         "direct": 18,
-        "derived": 0,
-        "requires-note": 24
+        "derived": 1,
+        "requires-note": 23
       },
       "commonRepurchases": {
         "direct": 29,
@@ -149,17 +150,18 @@
         "requires-note": 13
       },
       "commonIssuance": {
-        "direct": 11,
-        "derived": 0,
-        "requires-note": 31
+        "direct": 10,
+        "derived": 5,
+        "requires-note": 27
       }
     },
     "allFiveAvailable": [
       "NYSE:BNY",
       "NYSE:COF",
+      "NYSE:MTB",
       "NYSE:USB"
     ],
-    "manualExtractionRequired": 39
+    "manualExtractionRequired": 38
   },
   "issuers": [
     {
@@ -172,7 +174,7 @@
         "periodEnd": "2025-12-31"
       },
       "fieldStatus": {
-        "netIncomeToCommon": "requires-note",
+        "netIncomeToCommon": "direct",
         "tangibleCommonEquity": "requires-note",
         "commonDividends": "requires-note",
         "commonRepurchases": "direct",
@@ -180,11 +182,15 @@
       },
       "fields": {
         "netIncomeToCommon": {
-          "status": "requires-note",
-          "method": "profit attributable to shareholders exists but 2025 preferred/other equity attribution missing in feed",
+          "status": "direct",
+          "value": 148321737600,
+          "method": "股东应占溢利 (profit attributable to ordinary shareholders); 除税后溢利 = 股东应占溢利 + 永久资本证券持有人应占溢利 + 少数股东损益",
           "evidence": {
             "profitAttributable": 148321737600,
-            "preferredProfit": null
+            "perpetualCapitalProfit": 8315070400,
+            "nciProfit": 5946364800,
+            "profitForPeriod": 162583172800,
+            "identity": "profitForPeriod = profitAttributable + perpetualCapitalProfit + nciProfit"
           }
         },
         "tangibleCommonEquity": {
@@ -222,7 +228,6 @@
         }
       },
       "manualExtractionRequired": [
-        "netIncomeToCommon",
         "tangibleCommonEquity",
         "commonDividends"
       ]
@@ -328,7 +333,7 @@
         },
         "commonIssuance": {
           "status": "requires-note",
-          "method": "no common issuance cash tag; absence is not treated as zero",
+          "method": "no common issuance or employee-plan issuance cash tag; absence is not treated as zero",
           "evidence": null
         }
       },
@@ -433,7 +438,8 @@
               "filed": "2026-02-24",
               "accn": "0000022356-26-000069",
               "label": "Dividends, Common Stock, Cash"
-            }
+            },
+            "prefShares": null
           }
         },
         "commonRepurchases": {
@@ -450,7 +456,7 @@
         },
         "commonIssuance": {
           "status": "requires-note",
-          "method": "no common issuance cash tag; absence is not treated as zero",
+          "method": "no common issuance or employee-plan issuance cash tag; absence is not treated as zero",
           "evidence": null
         }
       },
@@ -555,7 +561,8 @@
               "label": "Payments of Dividends"
             },
             "prefPaid": null,
-            "divDeclared": null
+            "divDeclared": null,
+            "prefShares": null
           }
         },
         "commonRepurchases": {
@@ -572,7 +579,7 @@
         },
         "commonIssuance": {
           "status": "requires-note",
-          "method": "no common issuance cash tag; absence is not treated as zero",
+          "method": "no common issuance or employee-plan issuance cash tag; absence is not treated as zero",
           "evidence": null
         }
       },
@@ -693,7 +700,7 @@
         },
         "commonIssuance": {
           "status": "requires-note",
-          "method": "no common issuance cash tag; absence is not treated as zero",
+          "method": "no common issuance or employee-plan issuance cash tag; absence is not treated as zero",
           "evidence": null
         }
       },
@@ -717,7 +724,7 @@
         "tangibleCommonEquity": "requires-note",
         "commonDividends": "direct",
         "commonRepurchases": "direct",
-        "commonIssuance": "requires-note"
+        "commonIssuance": "derived"
       },
       "fields": {
         "netIncomeToCommon": {
@@ -795,14 +802,22 @@
           }
         },
         "commonIssuance": {
-          "status": "requires-note",
-          "method": "no common issuance cash tag; absence is not treated as zero",
-          "evidence": null
+          "status": "derived",
+          "value": 6400000,
+          "method": "employee-plan common issuance proceeds: ProceedsFromStockOptionsExercised",
+          "evidence": [
+            {
+              "name": "ProceedsFromStockOptionsExercised",
+              "val": 6400000,
+              "filed": "2026-02-24",
+              "accn": "0000073124-26-000016",
+              "label": "Proceeds from Stock Options Exercised"
+            }
+          ]
         }
       },
       "manualExtractionRequired": [
-        "tangibleCommonEquity",
-        "commonIssuance"
+        "tangibleCommonEquity"
       ]
     },
     {
@@ -908,7 +923,14 @@
               "label": "Payments of Dividends"
             },
             "prefPaid": null,
-            "divDeclared": null
+            "divDeclared": null,
+            "prefShares": {
+              "name": "PreferredStockSharesOutstanding",
+              "val": 30000,
+              "filed": "2026-02-26",
+              "accn": "0001193125-26-076496",
+              "label": "Preferred Stock, Shares Outstanding"
+            }
           }
         },
         "commonRepurchases": {
@@ -928,11 +950,14 @@
           "value": 235141000,
           "method": "ProceedsFromIssuanceOfCommonStock",
           "evidence": {
-            "name": "ProceedsFromIssuanceOfCommonStock",
-            "val": 235141000,
-            "filed": "2026-02-26",
-            "accn": "0001193125-26-076496",
-            "label": "Proceeds from Issuance of Common Stock"
+            "issuance": {
+              "name": "ProceedsFromIssuanceOfCommonStock",
+              "val": 235141000,
+              "filed": "2026-02-26",
+              "accn": "0001193125-26-076496",
+              "label": "Proceeds from Issuance of Common Stock"
+            },
+            "separateOptionFacts": []
           }
         }
       },
@@ -1044,11 +1069,14 @@
           "value": 17506000,
           "method": "ProceedsFromIssuanceOfCommonStock",
           "evidence": {
-            "name": "ProceedsFromIssuanceOfCommonStock",
-            "val": 17506000,
-            "filed": "2026-02-27",
-            "accn": "0000714310-26-000017",
-            "label": "Proceeds from Issuance of Common Stock"
+            "issuance": {
+              "name": "ProceedsFromIssuanceOfCommonStock",
+              "val": 17506000,
+              "filed": "2026-02-27",
+              "accn": "0000714310-26-000017",
+              "label": "Proceeds from Issuance of Common Stock"
+            },
+            "separateOptionFacts": []
           }
         }
       },
@@ -1164,7 +1192,7 @@
         },
         "commonIssuance": {
           "status": "requires-note",
-          "method": "no common issuance cash tag; absence is not treated as zero",
+          "method": "no common issuance or employee-plan issuance cash tag; absence is not treated as zero",
           "evidence": null
         }
       },
@@ -1274,6 +1302,13 @@
               "filed": "2026-02-06",
               "accn": "0000004962-26-000080",
               "label": "Dividends, Common Stock, Cash"
+            },
+            "prefShares": {
+              "name": "PreferredStockSharesOutstanding",
+              "val": 1600,
+              "filed": "2026-02-06",
+              "accn": "0000004962-26-000080",
+              "label": "Preferred Stock, Shares Outstanding"
             }
           }
         },
@@ -1294,11 +1329,14 @@
           "value": 57000000,
           "method": "ProceedsFromIssuanceOfCommonStock",
           "evidence": {
-            "name": "ProceedsFromIssuanceOfCommonStock",
-            "val": 57000000,
-            "filed": "2026-02-06",
-            "accn": "0000004962-26-000080",
-            "label": "Proceeds from Issuance of Common Stock"
+            "issuance": {
+              "name": "ProceedsFromIssuanceOfCommonStock",
+              "val": 57000000,
+              "filed": "2026-02-06",
+              "accn": "0000004962-26-000080",
+              "label": "Proceeds from Issuance of Common Stock"
+            },
+            "separateOptionFacts": []
           }
         }
       },
@@ -1400,6 +1438,13 @@
               "filed": "2026-02-25",
               "accn": "0000070858-26-000157",
               "label": "Dividends, Common Stock, Cash"
+            },
+            "prefShares": {
+              "name": "PreferredStockSharesOutstanding",
+              "val": 3991164,
+              "filed": "2026-02-25",
+              "accn": "0000070858-26-000157",
+              "label": "Preferred Stock, Shares Outstanding"
             }
           }
         },
@@ -1417,7 +1462,7 @@
         },
         "commonIssuance": {
           "status": "requires-note",
-          "method": "no common issuance cash tag; absence is not treated as zero",
+          "method": "no common issuance or employee-plan issuance cash tag; absence is not treated as zero",
           "evidence": null
         }
       },
@@ -1537,11 +1582,14 @@
           "value": 19000000,
           "method": "ProceedsFromIssuanceOfCommonStock",
           "evidence": {
-            "name": "ProceedsFromIssuanceOfCommonStock",
-            "val": 19000000,
-            "filed": "2026-02-25",
-            "accn": "0001390777-26-000033",
-            "label": "Proceeds from Issuance of Common Stock"
+            "issuance": {
+              "name": "ProceedsFromIssuanceOfCommonStock",
+              "val": 19000000,
+              "filed": "2026-02-25",
+              "accn": "0001390777-26-000033",
+              "label": "Proceeds from Issuance of Common Stock"
+            },
+            "separateOptionFacts": []
           }
         }
       },
@@ -1641,7 +1689,8 @@
               "label": "Payments of Dividends"
             },
             "prefPaid": null,
-            "divDeclared": null
+            "divDeclared": null,
+            "prefShares": null
           }
         },
         "commonRepurchases": {
@@ -1658,7 +1707,7 @@
         },
         "commonIssuance": {
           "status": "requires-note",
-          "method": "no common issuance cash tag; absence is not treated as zero",
+          "method": "no common issuance or employee-plan issuance cash tag; absence is not treated as zero",
           "evidence": null
         }
       },
@@ -1784,7 +1833,7 @@
         },
         "commonIssuance": {
           "status": "requires-note",
-          "method": "no common issuance cash tag; absence is not treated as zero",
+          "method": "no common issuance or employee-plan issuance cash tag; absence is not treated as zero",
           "evidence": null
         }
       },
@@ -1903,11 +1952,14 @@
           "value": 400000000,
           "method": "ProceedsFromIssuanceOfCommonStock",
           "evidence": {
-            "name": "ProceedsFromIssuanceOfCommonStock",
-            "val": 400000000,
-            "filed": "2026-02-19",
-            "accn": "0000927628-26-000024",
-            "label": "Proceeds from Issuance of Common Stock"
+            "issuance": {
+              "name": "ProceedsFromIssuanceOfCommonStock",
+              "val": 400000000,
+              "filed": "2026-02-19",
+              "accn": "0000927628-26-000024",
+              "label": "Proceeds from Issuance of Common Stock"
+            },
+            "separateOptionFacts": []
           }
         }
       },
@@ -1928,7 +1980,7 @@
         "tangibleCommonEquity": "derived",
         "commonDividends": "requires-note",
         "commonRepurchases": "direct",
-        "commonIssuance": "requires-note"
+        "commonIssuance": "derived"
       },
       "fields": {
         "netIncomeToCommon": {
@@ -2013,7 +2065,8 @@
               "filed": "2026-02-24",
               "accn": "0000035527-26-000124",
               "label": "Dividends, Common Stock, Cash"
-            }
+            },
+            "prefShares": null
           }
         },
         "commonRepurchases": {
@@ -2029,14 +2082,22 @@
           }
         },
         "commonIssuance": {
-          "status": "requires-note",
-          "method": "no common issuance cash tag; absence is not treated as zero",
-          "evidence": null
+          "status": "derived",
+          "value": 1000000,
+          "method": "employee-plan common issuance proceeds: ProceedsFromStockOptionsExercised",
+          "evidence": [
+            {
+              "name": "ProceedsFromStockOptionsExercised",
+              "val": 1000000,
+              "filed": "2026-02-24",
+              "accn": "0000035527-26-000124",
+              "label": "Proceeds from Stock Options Exercised"
+            }
+          ]
         }
       },
       "manualExtractionRequired": [
-        "commonDividends",
-        "commonIssuance"
+        "commonDividends"
       ]
     },
     {
@@ -2140,7 +2201,7 @@
         },
         "commonIssuance": {
           "status": "requires-note",
-          "method": "no common issuance cash tag; absence is not treated as zero",
+          "method": "no common issuance or employee-plan issuance cash tag; absence is not treated as zero",
           "evidence": null
         }
       },
@@ -2164,7 +2225,7 @@
         "tangibleCommonEquity": "requires-note",
         "commonDividends": "direct",
         "commonRepurchases": "direct",
-        "commonIssuance": "requires-note"
+        "commonIssuance": "derived"
       },
       "fields": {
         "netIncomeToCommon": {
@@ -2251,14 +2312,22 @@
           }
         },
         "commonIssuance": {
-          "status": "requires-note",
-          "method": "no common issuance cash tag; absence is not treated as zero",
-          "evidence": null
+          "status": "derived",
+          "value": 602000,
+          "method": "employee-plan common issuance proceeds: ProceedsFromStockOptionsExercised",
+          "evidence": [
+            {
+              "name": "ProceedsFromStockOptionsExercised",
+              "val": 602000,
+              "filed": "2026-02-27",
+              "accn": "0001331520-26-000051",
+              "label": "Proceeds from Stock Options Exercised"
+            }
+          ]
         }
       },
       "manualExtractionRequired": [
-        "tangibleCommonEquity",
-        "commonIssuance"
+        "tangibleCommonEquity"
       ]
     },
     {
@@ -2364,7 +2433,8 @@
               "label": "Payments of Dividends"
             },
             "prefPaid": null,
-            "divDeclared": null
+            "divDeclared": null,
+            "prefShares": null
           }
         },
         "commonRepurchases": {
@@ -2381,7 +2451,7 @@
         },
         "commonIssuance": {
           "status": "requires-note",
-          "method": "no common issuance cash tag; absence is not treated as zero",
+          "method": "no common issuance or employee-plan issuance cash tag; absence is not treated as zero",
           "evidence": null
         }
       },
@@ -2490,7 +2560,8 @@
               "filed": "2026-02-23",
               "accn": "0001628280-26-010546",
               "label": "Dividends, Common Stock, Cash"
-            }
+            },
+            "prefShares": null
           }
         },
         "commonRepurchases": {
@@ -2511,11 +2582,22 @@
           "value": 9000000,
           "method": "ProceedsFromIssuanceOfCommonStock",
           "evidence": {
-            "name": "ProceedsFromIssuanceOfCommonStock",
-            "val": 9000000,
-            "filed": "2026-02-23",
-            "accn": "0001628280-26-010546",
-            "label": "Proceeds from Issuance of Common Stock"
+            "issuance": {
+              "name": "ProceedsFromIssuanceOfCommonStock",
+              "val": 9000000,
+              "filed": "2026-02-23",
+              "accn": "0001628280-26-010546",
+              "label": "Proceeds from Issuance of Common Stock"
+            },
+            "separateOptionFacts": [
+              {
+                "name": "ProceedsFromStockOptionsExercised",
+                "val": 8000000,
+                "filed": "2026-02-23",
+                "accn": "0001628280-26-010546",
+                "label": "Proceeds from Stock Options Exercised"
+              }
+            ]
           }
         }
       },
@@ -2539,7 +2621,7 @@
         "tangibleCommonEquity": "derived",
         "commonDividends": "direct",
         "commonRepurchases": "direct",
-        "commonIssuance": "requires-note"
+        "commonIssuance": "derived"
       },
       "fields": {
         "netIncomeToCommon": {
@@ -2633,14 +2715,21 @@
           }
         },
         "commonIssuance": {
-          "status": "requires-note",
-          "method": "no common issuance cash tag; absence is not treated as zero",
-          "evidence": null
+          "status": "derived",
+          "value": 19000000,
+          "method": "employee-plan common issuance proceeds: ProceedsFromStockOptionsExercised",
+          "evidence": [
+            {
+              "name": "ProceedsFromStockOptionsExercised",
+              "val": 19000000,
+              "filed": "2026-02-18",
+              "accn": "0000036270-26-000010",
+              "label": "Proceeds from Stock Options Exercised"
+            }
+          ]
         }
       },
-      "manualExtractionRequired": [
-        "commonIssuance"
-      ]
+      "manualExtractionRequired": []
     },
     {
       "symbol": "NYSE:PB",
@@ -2655,7 +2744,7 @@
       "fieldStatus": {
         "netIncomeToCommon": "derived",
         "tangibleCommonEquity": "derived",
-        "commonDividends": "requires-note",
+        "commonDividends": "derived",
         "commonRepurchases": "direct",
         "commonIssuance": "requires-note"
       },
@@ -2736,8 +2825,9 @@
           }
         },
         "commonDividends": {
-          "status": "requires-note",
-          "method": "common dividends declared exists but cash paid attribution needs notes",
+          "status": "derived",
+          "value": 221437000,
+          "method": "PaymentsOfDividends; preferred shares outstanding reported zero",
           "evidence": {
             "divTotal": {
               "name": "PaymentsOfDividends",
@@ -2746,7 +2836,13 @@
               "accn": "0001193125-26-077437",
               "label": "Payments of Dividends"
             },
-            "prefPaid": null,
+            "prefShares": {
+              "name": "PreferredStockSharesOutstanding",
+              "val": 0,
+              "filed": "2026-02-26",
+              "accn": "0001193125-26-077437",
+              "label": "Preferred Stock, Shares Outstanding"
+            },
             "divDeclared": {
               "name": "DividendsCommonStockCash",
               "val": 221437000,
@@ -2770,12 +2866,11 @@
         },
         "commonIssuance": {
           "status": "requires-note",
-          "method": "no common issuance cash tag; absence is not treated as zero",
+          "method": "no common issuance or employee-plan issuance cash tag; absence is not treated as zero",
           "evidence": null
         }
       },
       "manualExtractionRequired": [
-        "commonDividends",
         "commonIssuance"
       ]
     },
@@ -2879,7 +2974,7 @@
         },
         "commonIssuance": {
           "status": "requires-note",
-          "method": "no common issuance cash tag; absence is not treated as zero",
+          "method": "no common issuance or employee-plan issuance cash tag; absence is not treated as zero",
           "evidence": null
         }
       },
@@ -2903,7 +2998,7 @@
         "tangibleCommonEquity": "derived",
         "commonDividends": "direct",
         "commonRepurchases": "requires-note",
-        "commonIssuance": "direct"
+        "commonIssuance": "requires-note"
       },
       "fields": {
         "netIncomeToCommon": {
@@ -2990,20 +3085,23 @@
           }
         },
         "commonIssuance": {
-          "status": "direct",
-          "value": -21101000,
-          "method": "ProceedsFromIssuanceOfCommonStock",
+          "status": "requires-note",
+          "method": "ProceedsFromIssuanceOfCommonStock is negative; sign and netting must be reconciled before use",
           "evidence": {
-            "name": "ProceedsFromIssuanceOfCommonStock",
-            "val": -21101000,
-            "filed": "2026-03-02",
-            "accn": "0002082866-26-000018",
-            "label": "Proceeds from Issuance of Common Stock"
+            "issuance": {
+              "name": "ProceedsFromIssuanceOfCommonStock",
+              "val": -21101000,
+              "filed": "2026-03-02",
+              "accn": "0002082866-26-000018",
+              "label": "Proceeds from Issuance of Common Stock"
+            },
+            "separateOptionFacts": []
           }
         }
       },
       "manualExtractionRequired": [
-        "commonRepurchases"
+        "commonRepurchases",
+        "commonIssuance"
       ]
     },
     {
@@ -3114,7 +3212,7 @@
         },
         "commonIssuance": {
           "status": "requires-note",
-          "method": "no common issuance cash tag; absence is not treated as zero",
+          "method": "no common issuance or employee-plan issuance cash tag; absence is not treated as zero",
           "evidence": null
         }
       },
@@ -3137,7 +3235,7 @@
         "tangibleCommonEquity": "derived",
         "commonDividends": "requires-note",
         "commonRepurchases": "direct",
-        "commonIssuance": "requires-note"
+        "commonIssuance": "derived"
       },
       "fields": {
         "netIncomeToCommon": {
@@ -3222,6 +3320,13 @@
               "filed": "2026-02-25",
               "accn": "0000316709-26-000009",
               "label": "Dividends, Common Stock, Cash"
+            },
+            "prefShares": {
+              "name": "PreferredStockSharesOutstanding",
+              "val": 1405205,
+              "filed": "2026-02-25",
+              "accn": "0000316709-26-000009",
+              "label": "Preferred Stock, Shares Outstanding"
             }
           }
         },
@@ -3238,14 +3343,22 @@
           }
         },
         "commonIssuance": {
-          "status": "requires-note",
-          "method": "no common issuance cash tag; absence is not treated as zero",
-          "evidence": null
+          "status": "derived",
+          "value": 156000000,
+          "method": "employee-plan common issuance proceeds: ProceedsFromStockOptionsExercised",
+          "evidence": [
+            {
+              "name": "ProceedsFromStockOptionsExercised",
+              "val": 156000000,
+              "filed": "2026-02-25",
+              "accn": "0000316709-26-000009",
+              "label": "Proceeds from Stock Options Exercised"
+            }
+          ]
         }
       },
       "manualExtractionRequired": [
-        "commonDividends",
-        "commonIssuance"
+        "commonDividends"
       ]
     },
     {
@@ -3352,11 +3465,22 @@
           "value": 5017000,
           "method": "ProceedsFromIssuanceOfCommonStock",
           "evidence": {
-            "name": "ProceedsFromIssuanceOfCommonStock",
-            "val": 5017000,
-            "filed": "2026-02-20",
-            "accn": "0001104659-26-017884",
-            "label": "Proceeds from Issuance of Common Stock"
+            "issuance": {
+              "name": "ProceedsFromIssuanceOfCommonStock",
+              "val": 5017000,
+              "filed": "2026-02-20",
+              "accn": "0001104659-26-017884",
+              "label": "Proceeds from Issuance of Common Stock"
+            },
+            "separateOptionFacts": [
+              {
+                "name": "ProceedsFromStockOptionsExercised",
+                "val": 472000,
+                "filed": "2026-02-20",
+                "accn": "0001104659-26-017884",
+                "label": "Proceeds from Stock Options Exercised"
+              }
+            ]
           }
         }
       },
@@ -3459,7 +3583,8 @@
               "filed": "2026-02-19",
               "accn": "0000093751-26-000124",
               "label": "Dividends, Common Stock, Cash"
-            }
+            },
+            "prefShares": null
           }
         },
         "commonRepurchases": {
@@ -3476,7 +3601,7 @@
         },
         "commonIssuance": {
           "status": "requires-note",
-          "method": "no common issuance cash tag; absence is not treated as zero",
+          "method": "no common issuance or employee-plan issuance cash tag; absence is not treated as zero",
           "evidence": null
         }
       },
@@ -3596,7 +3721,7 @@
         },
         "commonIssuance": {
           "status": "requires-note",
-          "method": "no common issuance cash tag; absence is not treated as zero",
+          "method": "no common issuance or employee-plan issuance cash tag; absence is not treated as zero",
           "evidence": null
         }
       },
@@ -3715,11 +3840,14 @@
           "value": 45000000,
           "method": "ProceedsFromIssuanceOfCommonStock",
           "evidence": {
-            "name": "ProceedsFromIssuanceOfCommonStock",
-            "val": 45000000,
-            "filed": "2026-02-23",
-            "accn": "0000036104-26-000011",
-            "label": "Proceeds from Issuance of Common Stock"
+            "issuance": {
+              "name": "ProceedsFromIssuanceOfCommonStock",
+              "val": 45000000,
+              "filed": "2026-02-23",
+              "accn": "0000036104-26-000011",
+              "label": "Proceeds from Issuance of Common Stock"
+            },
+            "separateOptionFacts": []
           }
         }
       },
@@ -3815,7 +3943,14 @@
           "evidence": {
             "divTotal": null,
             "prefPaid": null,
-            "divDeclared": null
+            "divDeclared": null,
+            "prefShares": {
+              "name": "PreferredStockSharesOutstanding",
+              "val": 30000,
+              "filed": "2026-02-23",
+              "accn": "0001628280-26-010336",
+              "label": "Preferred Stock, Shares Outstanding"
+            }
           }
         },
         "commonRepurchases": {
@@ -3835,11 +3970,14 @@
           "value": 0,
           "method": "ProceedsFromIssuanceOfCommonStock",
           "evidence": {
-            "name": "ProceedsFromIssuanceOfCommonStock",
-            "val": 0,
-            "filed": "2026-02-23",
-            "accn": "0001628280-26-010336",
-            "label": "Proceeds from Issuance of Common Stock"
+            "issuance": {
+              "name": "ProceedsFromIssuanceOfCommonStock",
+              "val": 0,
+              "filed": "2026-02-23",
+              "accn": "0001628280-26-010336",
+              "label": "Proceeds from Issuance of Common Stock"
+            },
+            "separateOptionFacts": []
           }
         }
       },
@@ -3947,7 +4085,7 @@
         },
         "commonIssuance": {
           "status": "requires-note",
-          "method": "no common issuance cash tag; absence is not treated as zero",
+          "method": "no common issuance or employee-plan issuance cash tag; absence is not treated as zero",
           "evidence": null
         }
       },

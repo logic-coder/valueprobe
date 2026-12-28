@@ -33,11 +33,11 @@ describe('FY2025 bank residual-income outcome source-field audit', () => {
 
   it('reports the frozen-field coverage counts and the 39 issuers needing annual-report notes', () => {
     const expected = {
-      netIncomeToCommon: { direct: 29, derived: 1, 'requires-note': 12 },
+      netIncomeToCommon: { direct: 30, derived: 1, 'requires-note': 11 },
       tangibleCommonEquity: { direct: 0, derived: 28, 'requires-note': 14 },
-      commonDividends: { direct: 18, derived: 0, 'requires-note': 24 },
+      commonDividends: { direct: 18, derived: 1, 'requires-note': 23 },
       commonRepurchases: { direct: 29, derived: 0, 'requires-note': 13 },
-      commonIssuance: { direct: 11, derived: 0, 'requires-note': 31 },
+      commonIssuance: { direct: 10, derived: 5, 'requires-note': 27 },
     }
     for (const field of fields) {
       const counts = { direct: 0, derived: 0, 'requires-note': 0 }
@@ -51,10 +51,10 @@ describe('FY2025 bank residual-income outcome source-field audit', () => {
       }
     }
     const allFive = audit.issuers.filter((issuer) => issuer.manualExtractionRequired.length === 0).map((issuer) => issuer.symbol).sort()
-    expect(allFive).toEqual(['NYSE:BNY', 'NYSE:COF', 'NYSE:USB'])
+    expect(allFive).toEqual(['NYSE:BNY', 'NYSE:COF', 'NYSE:MTB', 'NYSE:USB'])
     expect(audit.summary.allFiveAvailable.slice().sort()).toEqual(allFive)
-    expect(audit.summary.manualExtractionRequired).toBe(39)
-    expect(audit.summary.byMarket.US).toMatchObject({ issuers: 31, allFiveAvailable: ['NYSE:BNY', 'NYSE:COF', 'NYSE:USB'] })
+    expect(audit.summary.manualExtractionRequired).toBe(38)
+    expect(audit.summary.byMarket.US).toMatchObject({ issuers: 31, allFiveAvailable: ['NYSE:BNY', 'NYSE:COF', 'NYSE:MTB', 'NYSE:USB'] })
     expect(audit.summary.byMarket['A-share'].allFiveAvailable).toEqual([])
     expect(audit.summary.byMarket.HK.allFiveAvailable).toEqual([])
   })
@@ -73,7 +73,7 @@ describe('FY2025 bank residual-income outcome source-field audit', () => {
     expect(by.get('SHSE:600036').fieldStatus.commonDividends).toBe('requires-note')
     expect(by.get('SHSE:601398').fieldStatus.tangibleCommonEquity).toBe('requires-note')
     expect(by.get('HKSE:00005').fieldStatus).toMatchObject({
-      netIncomeToCommon: 'requires-note',
+      netIncomeToCommon: 'direct',
       tangibleCommonEquity: 'requires-note',
       commonDividends: 'requires-note',
       commonRepurchases: 'direct',
@@ -87,5 +87,41 @@ describe('FY2025 bank residual-income outcome source-field audit', () => {
         }
       }
     }
+  })
+
+  it('records source-specific regression facts for HSBC ordinary profit, MTB option proceeds, PNFP negative issuance and PB zero-preferred dividends', () => {
+    const by = new Map(audit.issuers.map((row) => [row.symbol, row]))
+    const hsbc = by.get('HKSE:00005').fields.netIncomeToCommon
+    expect(hsbc).toMatchObject({
+      status: 'direct',
+      value: 148321737600,
+    })
+    expect(hsbc.evidence).toMatchObject({
+      profitAttributable: 148321737600,
+      perpetualCapitalProfit: 8315070400,
+      nciProfit: 5946364800,
+      profitForPeriod: 162583172800,
+      identity: 'profitForPeriod = profitAttributable + perpetualCapitalProfit + nciProfit',
+    })
+    expect(hsbc.evidence.profitAttributable + hsbc.evidence.perpetualCapitalProfit + hsbc.evidence.nciProfit)
+      .toBe(hsbc.evidence.profitForPeriod)
+    const mtb = by.get('NYSE:MTB')
+    expect(mtb.manualExtractionRequired).toEqual([])
+    expect(mtb.fields.commonIssuance).toMatchObject({
+      status: 'derived',
+      value: 19000000,
+      method: 'employee-plan common issuance proceeds: ProceedsFromStockOptionsExercised',
+    })
+    expect(mtb.fields.commonIssuance.evidence[0]).toMatchObject({ name: 'ProceedsFromStockOptionsExercised', val: 19000000, filed: '2026-02-18' })
+    const pnfp = by.get('NYSE:PNFP').fields.commonIssuance
+    expect(pnfp.status).toBe('requires-note')
+    expect(pnfp).not.toHaveProperty('value')
+    expect(pnfp.evidence.issuance.val).toBeLessThan(0)
+    expect(pnfp.method).toContain('negative')
+    const pb = by.get('NYSE:PB').fields.commonDividends
+    expect(pb).toMatchObject({ status: 'derived', value: 221437000 })
+    expect(pb.evidence.prefShares.val).toBe(0)
+    expect(pb.evidence.divTotal.val).toBe(221437000)
+    expect(pb.method).toContain('preferred shares outstanding reported zero')
   })
 })
