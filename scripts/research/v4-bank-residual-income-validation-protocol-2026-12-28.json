@@ -1,0 +1,173 @@
+{
+  "schemaVersion": 1,
+  "role": "v4-bank-residual-income-fundamental-validation-protocol",
+  "registrationId": "v4-bank-residual-income-validation-2026-12-28",
+  "status": "pre-registered-awaiting-outcomes",
+  "registeredAt": "2026-12-28T06:55:00.000Z",
+  "registrationClass": "prospective-outcome-blind-bank-model-driver-validation",
+  "publicClaimEffect": "none",
+  "claimEffect": "No public-claim upgrade. This is a separate validation of v4 bank residual-income driver paths. It does not alter the frozen ten-year global residual-income protocol, its 30 signals, its formal read conditions, the research-preview public claim, or the 23 completed historical cash series.",
+  "independence": {
+    "outcomeUnseenAtRegistration": true,
+    "sampleSelectionOutcomeBlind": true,
+    "predictionInputsFrozenBeforeOutcomes": true,
+    "historicalOutcomesReusedForThisValidation": false,
+    "tenYearProtocolReused": false,
+    "independentReviewRequiredBeforeClaimUse": true,
+    "postHocBankModelScope": true
+  },
+  "existingFrozen": {
+    "tenYearProtocolFile": "scripts/research/v4-residual-income-global-prospective-protocol-2026-12-26.json",
+    "tenYearProtocolSha256": "9776e3b79910302d6c5112a56eed2899b26ea0e489fd6af572e8347b7801caeb",
+    "thirtySignalsUnchanged": true,
+    "formalReadConditionsUnchanged": true,
+    "publicClaim": "research-preview",
+    "historical23SeriesStatus": "maintenance-only",
+    "modifiedByThisProtocol": false
+  },
+  "sample": {
+    "ledgerFile": "scripts/research/v4-bank-residual-income-validation-ledger-2026-12-28.json",
+    "ledgerSha256": "0a398ad38b160c7a80ca42eedae085d716d138bb009ed74d344d7ce3975b687f",
+    "sourceArtifact": {
+      "file": "public/data/intrinsic/v4.json",
+      "sha256": "c41e9c7262e338cf7a69f5ceda9ae317dcde2ff8e22c345d934cf952ec58f967",
+      "generatedAt": "2026-12-24",
+      "policyHash": "04c9ce7719231358738ca61b12d69c196af325e1617569d114110a711d528be4"
+    },
+    "inclusionRule": "All rows in public/data/intrinsic/v4.json whose inputs.model is residual and whose bank route is v4 inputs.industry=bank, v4FinancialRouteEvidence.industry=bank, or an SHSE/SZSE issuer name containing 银行. No margin, outcome, or refusal filter.",
+    "listingRows": 47,
+    "issuerClusters": 42,
+    "duplicateListingRows": 5,
+    "modelCoveredListings": 46,
+    "modelCoveredIssuers": 41,
+    "refusedIssuers": [
+      "NASDAQ:FCNCA"
+    ],
+    "primaryUnit": "issuer cluster",
+    "canonicalListingRule": "A/H dual-listed banks use the A-share row as the canonical issuer row; the H-share row is kept only for duplicate-listing sensitivity analysis. HSBC uses its sole HK row.",
+    "listingLevelSensitivity": "The five duplicate H-share rows are retained with their own v4 paths for a separate 47-listing sensitivity table; they are not independent primary observations."
+  },
+  "horizon": {
+    "decisionAt": "2026-12-28",
+    "entryAt": "2026-12-28",
+    "predictionInputsFrozenAt": "2026-12-28T06:55:00.000Z",
+    "baselineFiscalYear": "2026",
+    "fiscalYears": [
+      "2027",
+      "2028",
+      "2029"
+    ],
+    "noStubScoring": "The 2026-12-28 to 2026-12-31 stub is not scored. The first three complete post-entry fiscal years are FY2027, FY2028 and FY2029; all 47 included listings have December fiscal year ends.",
+    "readDates": {
+      "1": "2028-05-01",
+      "2": "2029-05-01",
+      "3": "2030-05-01"
+    },
+    "earliestVerificationAt": "2028-05-01",
+    "primaryHorizonYears": 3,
+    "buildPathsFromFrozenV4": "Use each row ledger.inputs: base, tangibleBook, growth, discountRate, terminalGrowthRate, residualFadeYears. The ledger stores the resulting v4 path and the constant-driver benchmark path for every model-covered row."
+  },
+  "modelPath": {
+    "name": "v4 residual-income driver path (no valuation PV is used in this validation)",
+    "equations": [
+      "ROE0 = base / tangibleBook; r = discountRate/100; g = growth/100; gT = terminalGrowth/100; n = residualFadeYears.",
+      "gS = clamp(gT, 0, r-0.005); kS = clamp(gS/r, 0, 1); k0 = clamp(g/ROE0, 0, 1).",
+      "For t=1..3: w_t = 1 if n<=1 else (t-1)/(n-1); ROE_t = ROE0 + (r-ROE0)w_t; k_t = k0 + (kS-k0)w_t; E_t = B_{t-1} ROE_t; D_t = E_t(1-k_t); B_t = B_{t-1}(1+ROE_t k_t).",
+      "B0=tangibleBook; cumulative earnings = sum(E_t)/B0; cumulative capital growth = B_H/B0-1; cumulative distributions = sum(D_t)/B0; each in percent."
+    ],
+    "inputs": "Frozen v4 inputs.base (the final normalized/trend-adjusted earnings base), tangibleBook, growth, discountRate, terminalGrowthRate, residualFadeYears. The path mirrors the residualIncomeValue fade/retention loop, without adding present-value discounting.",
+    "fiscalYearMapping": "Path year t=1,2,3 maps to FY2027, FY2028, FY2029."
+  },
+  "outcomes": {
+    "baseline": "TCE_0 = first-filed FY2026 year-end tangible common equity (common equity attributable to parent common shareholders less goodwill and other intangible assets; NCI, preferred and other equity instruments excluded). Used only as the beginning denominator for FY2027 ratios; it is not a validation outcome.",
+    "commonEarnings": "E_t = net income attributable to common shareholders for FY t. Actual cumulative earnings % = 100 * sum(E_t, t=1..H) / TCE_0. Base of reported net income: net income attributable to parent minus preferred/other equity instrument distributions, or the explicitly reported net income to common line.",
+    "tangibleCapital": "B_t = tangible common equity at FY t year-end. Actual cumulative capital growth % = 100 * (B_H / B_0 - 1).",
+    "shareholderDistributions": "D_t = common cash dividends paid + cash common share repurchases - cash proceeds from common share issuance. Actual cumulative distribution % = 100 * sum(D_t, t=1..H) / TCE_0. Shares withheld for employee taxes are excluded when separately reported; preferred/other equity coupons and redemptions are excluded.",
+    "errorDirection": "Signed error = model cumulative % minus actual cumulative %. Absolute error uses the absolute value; the benchmark comparison uses benchmark absolute error minus model absolute error (positive means the model is better).",
+    "firstFiledRule": "Use the first annual report filed for each fiscal year. Later amendments, restatements and comparative-year revisions are excluded. Every baseline and year outcome row must carry source { firstFiled: true, accession, form, filed }; filed must be YYYY-MM-DD, after the fiscal-year end and no later than the horizon read date. Missing or non-first-filed source makes the row unresolved.",
+    "sourceEvidenceRequired": [
+      "source.firstFiled === true",
+      "source.accession non-empty",
+      "source.form non-empty",
+      "source.filed YYYY-MM-DD, after the fiscal-year end, no later than the horizon read date"
+    ],
+    "amountTypeRule": "Outcome amounts must be JSON numbers or trimmed non-empty numeric strings. Blank strings, booleans, arrays and objects are missing, never zero.",
+    "readDateGuard": "The scorer requires an asOf date (YYYY-MM-DD or ISO). It throws before 2028-05-01; a horizon whose read date is later than asOf is locked and not scored. Source filed dates after the horizon read date make that row unresolved. This is enforced by scoreBankValidation, not merely documented.",
+    "claimEvidenceRequired": "Every year row must carry claim { status: \"continuous\" } or claim { status: \"successor-resolved\", verified: true, attributionRatio: 1, evidence: non-empty }. Missing, unverified, non-1:1 or unexplained changes are unresolved.",
+    "missingRule": "Never impute, zero-fill or replace a missing outcome. Missing components make the affected horizon unresolved. Every frozen issuer stays in the coverage denominator.",
+    "corporateActionRule": "Splits do not change total-dollar outcomes; treat them through total amounts. A merger, delisting, spin-off or other change that removes/changes the entry issuer's common-share claim during the horizon is unresolved unless a separately documented 1:1 successor attribution is verified and represented by an explicit claim record; no substitution is assumed.",
+    "fiscalYearEndRule": "All current sample listings report December year ends. If an issuer changes fiscal year end before or during the horizon, affected annual outcomes are unresolved.",
+    "currencyRule": "Outcome ratios use reporting-currency amounts and reported TCE; model paths are dimensionless (percent) from per-share quantities. No FX conversion is required for the primary metrics.",
+    "dataSources": {
+      "US": "SEC EDGAR first-filed 10-K (XBRL): net income to common, parent common equity, preferred/other equity, goodwill, intangibles, common dividends, common share repurchases, common issuance.",
+      "HK": "HKEXnews first-filed annual report/results announcement; HSBC may use its first-filed 20-F. Use consolidated statements in the reporting currency.",
+      "AShare": "SSE/SZSE first-filed annual report and audited consolidated statements (balance sheet, income statement, cash-flow statement, statement of changes in equity)."
+    }
+  },
+  "benchmark": {
+    "label": "constant-driver persistence (no fade)",
+    "definition": "Use the same entry inputs, but hold ROE_t = ROE0 and retention_t = k0 constant for all t=1..3; apply the same B/E/D roll-forward as the model. This is a simple benchmark, not an alternative valuation model."
+  },
+  "metrics": {
+    "horizons": [
+      1,
+      2,
+      3
+    ],
+    "primaryHorizon": 3,
+    "errorUnit": "percentage points of beginning tangible common equity (or growth rate for the capital target)",
+    "errorStatistics": [
+      "median absolute error",
+      "mean absolute error",
+      "90th percentile absolute error",
+      "signed mean/median bias"
+    ],
+    "benchmarkComparison": "For each horizon and target, report paired absolute-error reduction = benchmark abs error minus model abs error; median and mean in percentage points; share of issuers improved; 95% percentile bootstrap CI for the median paired reduction.",
+    "bootstrap": {
+      "replicates": 2000,
+      "seed": 7795529
+    },
+    "worstDecile": "At each horizon and target, sort by model absolute error descending and average the top ceil(0.10*N) issuers; report the threshold, mean absolute error and issuer names/values. The benchmark worst decile is reported too for comparison.",
+    "noOutcomePeeking": "Do not read or score FY2027-FY2029 outcomes before their formal read dates. Report all horizons; the 3-year horizon is primary, while 1- and 2-year results are early-horizon diagnostics on their own complete cases.",
+    "readDateGuard": "scoreBankValidation(ledger, outcomes, { asOf }) throws before 2028-05-01, locks any horizon whose read date is later than asOf, and rejects rows whose source filing date is later than the horizon read date.",
+    "resultSchema": "byHorizon[H] and listingSensitivity.byHorizon[H] each contain coverage plus targets. Each target contains model, benchmark, biasSignedModel, biasSignedBenchmark, benchmarkImprovement and worstDecile; worstDecile contains the model top-decile fields plus worstDecile.benchmark for the benchmark top-decile fields."
+  },
+  "coverage": {
+    "universeDenominator": 42,
+    "minimumPairedIssuers": 30,
+    "usableDefinition": "An issuer is usable at horizon H if it has a frozen model path, a first-filed FY2026 TCE baseline, and complete first-filed FY2027..FY2027+H-1 outcomes for all three targets.",
+    "coverageMetrics": "Model coverage, outcome coverage, paired coverage, usable issuer share and unresolved-reason list for each horizon; report against 42 issuers and separately against 47 listing rows.",
+    "smallSampleRule": "If fewer than 30 issuers are paired at a horizon, report coverage and raw errors as descriptive only and do not conclude that the model beats the benchmark. No row is dropped to meet the minimum.",
+    "listingLevelSensitivity": "Use all 47 listing rows including the five duplicate H-share rows only as a sensitivity (listingSensitivity.byHorizon); not primary evidence. The primary denominator stays 42 issuers in byHorizon."
+  },
+  "questions": {
+    "whichBanksUsable": "coverage by horizon: usableIssuers and unusableIssuers with reasons; ledger lists all 47 rows and 42 issuers.",
+    "howMuchCoverage": "modelCovered, outcomeComplete and pairedComplete counts and shares out of the 42-issuer universe at each horizon.",
+    "betterThanSimpleBenchmark": "metrics at each horizon/target: median paired benchmark error reduction, share improved, bootstrap CI; model and benchmark error levels in percentage points.",
+    "worstDecile": "metrics at each horizon/target: top-decile issuer count, threshold, mean absolute error, and names/values; the same fields for the benchmark are under worstDecile.benchmark."
+  },
+  "scoringInputs": "The scorer takes the frozen ledger plus an outcomes object containing FY2026 baseline TCE and FY2027-FY2029 net income to common, year-end TCE, common dividends, repurchases, issuance, source/accession/filed/form on every baseline and year row, and explicit claim status on every year row. It requires asOf and never substitutes missing values.",
+  "limits": [
+    "This tests the bank residual-income driver path (ROE, capital growth, distributions) over 1-3 years; it does not test price returns or the ten-year safety-margin claim.",
+    "The 2016-2025 data are input/history for the frozen model; no 1-3 year outcome from a clean mature sample exists to run now.",
+    "The bank subset and bank route were chosen from the current v4 model universe; this is a post-hoc model-domain scope, though outcomes are future and unseen.",
+    "Results, even if favorable, do not upgrade the public claim; a separate confirmatory design and independent review remain required."
+  ],
+  "files": {
+    "ledger": "scripts/research/v4-bank-residual-income-validation-ledger-2026-12-28.json",
+    "dataAudit": "docs/evidence/v4-bank-residual-income-validation-data-audit-2026-12-28.json"
+  },
+  "hashes": {
+    "ledgerSha256": "0a398ad38b160c7a80ca42eedae085d716d138bb009ed74d344d7ce3975b687f",
+    "dataAuditSha256": "4abf52e110bcfc1e8b9f45073dc85b8214ff20fb52f1f0e5db0cedeb645460be",
+    "v4ArtifactSha256": "c41e9c7262e338cf7a69f5ceda9ae317dcde2ff8e22c345d934cf952ec58f967",
+    "tenYearProtocolSha256": "9776e3b79910302d6c5112a56eed2899b26ea0e489fd6af572e8347b7801caeb"
+  },
+  "execution": {
+    "outcomeRead": false,
+    "outcomesRead": 0,
+    "resultFile": null,
+    "historicalRunPerformed": false,
+    "reason": "No mature historical bank sample free of development/selection use exists in the repository audit set; prospective registration only."
+  }
+}

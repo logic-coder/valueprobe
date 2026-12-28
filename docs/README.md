@@ -21,6 +21,7 @@
 | [V4_RESIDUAL_INCOME_PROSPECTIVE_PREREGISTRATION_2026-12-25.md](V4_RESIDUAL_INCOME_PROSPECTIVE_PREREGISTRATION_2026-12-25.md) | residual-income 金融子模型 post-hoc 探索性前瞻计划（非确认）：71 行、预读全过、未读结果；不代表全候选通过 | 复核窄范围验证的人 |
 | [V4_HK_FINANCIAL_ROUTE_EVIDENCE_2026-12-26.md](V4_HK_FINANCIAL_ROUTE_EVIDENCE_2026-12-26.md) | v4-only HK 金融路线证据改革：10 行走 residual-income 路径，comparable 190→200、residual comp70→80、signals22→30；旧预注册 superseded | 复核策略改动与重新预注册的人 |
 | [V4_RESIDUAL_INCOME_GLOBAL_PROSPECTIVE_PREREGISTRATION_2026-12-26.md](V4_RESIDUAL_INCOME_GLOBAL_PROSPECTIVE_PREREGISTRATION_2026-12-26.md) | 新 policyHash 下全球 residual-income 探索性预注册：95行、comp80/80、30 vs28信号、预读过、未读结果、非确认；23/30 derived cash series（非outcome）、最早正式读取 2036-12-25，正式读取前 outcome-blind 守卫 | 复核新预注册与验证资格的人 |
+| [V4_BANK_RESIDUAL_INCOME_INDEPENDENT_VALIDATION_2026-12-28.md](V4_BANK_RESIDUAL_INCOME_INDEPENDENT_VALIDATION_2026-12-28.md) | v4 银行 residual-income 1–3 年普通股盈利/资本变化/股东分配独立验证：42 发行人簇、41 个有冻结模型路径；无可运行成熟干净历史样本，交付冻结前瞻协议 + 数据审计，最早 2028-05-01 可读，公开主张不变 | 复核银行模型验证设计的人 |
 | [V4_RESIDUAL_INCOME_CASH_GAP_2026-12-26.md](V4_RESIDUAL_INCOME_CASH_GAP_2026-12-26.md) | global residual-income 现金流与 lineage：经评审接受 ALLY operating-lease 与 NLY direct-MSR capex 两项 one-issuer extensions → counted derived series 23/30、230年度行；WAL net-of-proceeds rejected sensitivity only；尚未写snapshot/未读outcome | 复核金融现金流数据改革与下一步封锁的人 |
 | [POLICY.md](POLICY.md) | 公开口径 v3（线上 GitHub Pages 现行口径）：参数、拒绝/警告码、发布值文件与 manifest 结构、刷新与数据校验、覆盖清单替换 | 改发布值的人 |
 | [CALCULATION.md](CALCULATION.md) | 模型、度量口径与计算边界（含公开口径对计算的影响） | 改公式/度量的实现者 |
@@ -34,7 +35,7 @@
 | [RELEASE_V2.md](RELEASE_V2.md) | v2 相对冻结 v1 的发布决定、全量差异、审计证据与回滚 | 发布与复核 v2 的人 |
 | [RELEASE_V3.md](RELEASE_V3.md) | 官方 v3：相对冻结 v2 的发布决定、全量差异、审计证据与回滚 | 发布与复核 v3 的人 |
 | [RELEASE_V4.md](RELEASE_V4.md) | v4 实验发布层：全量差异、七年检验结果、已知缺口与回滚 | 发布与复核 v4 的人 |
-| [RELEASE_CLAIM_GATE.md](RELEASE_CLAIM_GATE.md) | 2026-12-22 发布主张门：工程可发布性、实证门禁、独立复核与公开主张的分层 | 改发布门或对外表述的人 |
+| [RELEASE_CLAIM_GATE.md](RELEASE_CLAIM_GATE.md) | 发布主张门：工程可发布性、实证门禁、独立复核与公开主张分层；2026-12-28 起 research-preview 在无当前政策匹配验证报告时可如实通过，validated 仍须同政策完整且全过证据 | 改发布门或对外表述的人 |
 | [V4_MODEL_REPAIR_2026-12-23.md](V4_MODEL_REPAIR_2026-12-23.md) | v4 增长-派息恒等式、现金交叉核对与终值修复；上一轮前后对比 | 复核历史变更的人 |
 | [V4_PRODUCT_INTEGRATION_REPAIR_PLAN_2026-12-24.md](V4_PRODUCT_INTEGRATION_REPAIR_PLAN_2026-12-24.md) | 第二份独立评审后的修复实施方案（修订）：契约与路线分派、不变式、门禁、版本/证据治理及 W1–W5 验收 | 负责产品可靠性/数据契约修复的人 |
 | [V4_PRODUCT_INTEGRATION_REPAIR_RESULT_2026-12-24.md](V4_PRODUCT_INTEGRATION_REPAIR_RESULT_2026-12-24.md) | W1–W5 本地实施结果：前后计数、哈希、币种变更台账、验证与边界 | 复核本地候选的人 |

@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 1,
+  "role": "v4-bank-residual-income-validation-data-audit",
+  "auditDate": "2026-12-28",
+  "source": {
+    "ledger": {
+      "file": "scripts/research/v4-bank-residual-income-validation-ledger-2026-12-28.json",
+      "sha256": "0a398ad38b160c7a80ca42eedae085d716d138bb009ed74d344d7ce3975b687f"
+    },
+    "v4Artifact": {
+      "file": "public/data/intrinsic/v4.json",
+      "sha256": "c41e9c7262e338cf7a69f5ceda9ae317dcde2ff8e22c345d934cf952ec58f967",
+      "generatedAt": "2026-12-24",
+      "policyHash": "04c9ce7719231358738ca61b12d69c196af325e1617569d114110a711d528be4"
+    }
+  },
+  "sampleAvailability": {
+    "listingRows": 47,
+    "issuerClusters": 42,
+    "modelCoveredListings": 46,
+    "modelCoveredIssuers": 41,
+    "refusedIssuers": [
+      "NASDAQ:FCNCA"
+    ],
+    "annualHistoryEnding2025": 47,
+    "annualHistoryMissing": [],
+    "note": "All counts are pre-outcome source availability only; they are not validation outcomes."
+  },
+  "historicalSampleAudit": {
+    "conclusion": "No mature historical bank sample that was never used for development or model selection exists in the repository audit set. The only post-2016 panel found by the research-artifact scan is the 2018 DIA holdout, which was already consumed and has v3 forecasts only; the 2016 final holdout has no banks.",
+    "repositorySearch": "Scanned scripts/research JSON artifacts for panel-like objects with at least five companies and decision/entry dates in 2017-2025; only scripts/research/v4-research-holdout-2018.json matched.",
+    "consumedPanels": [
+      {
+        "file": "scripts/research/v4-research-panel-2015.json",
+        "role": "v4 development panel",
+        "companies": 30,
+        "financialInstitutions": 5,
+        "currentUsBankOverlap": [
+          "AXP",
+          "JPM"
+        ],
+        "decisionDates": "2015",
+        "cleanForThisValidation": false,
+        "reason": "Used in v4 research development; bank rows are not an untouched sample."
+      },
+      {
+        "file": "scripts/research/v4-research-holdout-2018.json",
+        "role": "prior v4 research holdout",
+        "companies": 30,
+        "financialInstitutions": 5,
+        "currentUsBankOverlap": [
+          "AXP",
+          "JPM"
+        ],
+        "decisionDates": "2017-2018",
+        "cleanForThisValidation": false,
+        "reason": "Already consumed by the prior symmetricBlend holdout; panel carries v3 forecasts only and is not untouched."
+      },
+      {
+        "file": "scripts/research/v4-final-holdout-panel-2016.json",
+        "role": "2016 final-holdout panel",
+        "companies": 36,
+        "financialInstitutions": 0,
+        "currentUsBankOverlap": [],
+        "decisionDates": "2016-03-31",
+        "cleanForThisValidation": false,
+        "reason": "No bank rows; previously used final holdout with one-year outcomes scored; not a bank sample."
+      },
+      {
+        "file": "scripts/research/v4-diagnostic-panel-2016.json",
+        "role": "2016 diagnostic panel",
+        "companies": 36,
+        "financialInstitutions": 0,
+        "currentUsBankOverlap": [],
+        "decisionDates": "2016-03-31",
+        "cleanForThisValidation": false,
+        "reason": "No bank rows; used diagnostic panel."
+      },
+      {
+        "file": "scripts/research/v4-release-outcome-panel-2015.json",
+        "role": "2015 release-sample outcome panel",
+        "companies": 194,
+        "financialInstitutions": 47,
+        "currentUsBankOverlap": [
+          "ALLY",
+          "CFG"
+        ],
+        "decisionDates": "2015-12-31",
+        "cleanForThisValidation": false,
+        "reason": "Official release sample already scored; its financial rows were part of the used validation."
+      }
+    ],
+    "otherConsumedResearch": "SPY 2011-2016, midcap 2013-2014, 2015 select-sector, 2015 release sample and 2010-2015 issuer-cohort panels are documented as used in v4 development/validation; see docs/GO_OPTION3_FRESH_COHORT_NOTES_2026-12-18.md and docs/FORECAST_VALIDATION.md.",
+    "noNewHistoricalBackfill": true
+  },
+  "futureOutcomeAvailability": {
+    "baselineFiscalYear": "2026",
+    "outcomeFiscalYears": [
+      "2027",
+      "2028",
+      "2029"
+    ],
+    "firstPossibleOutcomeRead": "2028-05-01",
+    "fullThreeYearRead": "2030-05-01",
+    "readDates": {
+      "1": "2028-05-01",
+      "2": "2029-05-01",
+      "3": "2030-05-01"
+    },
+    "firstFiledOnly": true,
+    "sources": {
+      "US": "SEC EDGAR first-filed 10-K (XBRL/companyfacts; verify the statement lines in the filing).",
+      "HK": "HKEXnews first-filed annual report / results announcement; HSBC may use its first-filed 20-F.",
+      "AShare": "SSE/SZSE annual report and audited consolidated financial statements (CNINFO/issuer website)."
+    },
+    "note": "No FY2027-FY2029 outcome exists at registration; outcome coverage is later reported against the 42-issuer denominator, with missing items unresolved."
+  },
+  "requiredOutcomeFields": [
+    "net income attributable to common shareholders",
+    "tangible common equity (common equity attributable to parent less preferred/other equity and goodwill/intangibles)",
+    "common cash dividends paid",
+    "common share repurchases (cash)",
+    "common share issuance proceeds (cash)"
+  ],
+  "requiredProvenance": "Every baseline and year row requires source { firstFiled: true, accession, form, filed: YYYY-MM-DD }; filed must be after the fiscal-year end and no later than the horizon read date.",
+  "requiredClaimStatus": "Every year row requires claim { status: \"continuous\" } or a verified 1:1 successor-resolved claim with non-empty evidence; otherwise the outcome is unresolved.",
+  "entryRowsAuditNote": "Entry-input paths for all 46 model-covered listings are frozen in the ledger; the single refused bank (NASDAQ:FCNCA) stays in the 42-issuer universe and is reported as model-uncovered."
+}
