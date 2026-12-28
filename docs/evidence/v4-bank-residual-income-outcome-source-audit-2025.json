@@ -1,0 +1,4640 @@
+{
+  "schemaVersion": 1,
+  "role": "v4-bank-residual-income-outcome-source-audit",
+  "auditDate": "2026-12-28",
+  "period": "FY2025",
+  "purpose": "Pre-entry source-feed availability audit for the frozen bank residual-income validation. FY2025 only; no outcome window data read.",
+  "outcomeRead": false,
+  "registrationId": "v4-bank-residual-income-validation-2026-12-28",
+  "scope": {
+    "listings": 47,
+    "issuerClusters": 42,
+    "primaryIssuers": 42,
+    "modelCoveredIssuers": 41,
+    "canonical": "issuer cluster; A-share row canonical for the five A/H dual-listed banks; HSBC is HK-only"
+  },
+  "method": {
+    "US": "SEC companyfacts first-filed FY2025 10-K facts; chosen earliest filed 10-K fact for period 2025-12-31; direct tags and explicit fallback derivations recorded per field.",
+    "AShare": "akshare/Eastmoney annual balance sheet, income statement and cash-flow statement for FY2025; fields/line items recorded; not yet reconciled to exchange first-filed PDFs.",
+    "HK": "akshare/Eastmoney annual statements for HKSE:00005 FY2025; 2025 feed is partial; first-filed 20-F/HK annual report reconciliation required.",
+    "warning": "Feed availability is not the same as final outcome coverage. Fields marked requires-note are expected in first-filed annual reports/notes but need manual extraction and source verification before scoring."
+  },
+  "limitations": [
+    "This is an FY2025 pre-entry source availability audit, not a validation result.",
+    "No FY2027-FY2029 outcomes were requested, fetched, or scored.",
+    "Standardized feeds may omit zero-balance or differently tagged line items; requires-note is intentionally conservative.",
+    "A-share/HK feeds are convenience sources; the frozen protocol requires first-filed annual reports and provenance."
+  ],
+  "summary": {
+    "period": "FY2025",
+    "issuers": 42,
+    "byMarket": {
+      "US": {
+        "issuers": 31,
+        "counts": {
+          "netIncomeToCommon": {
+            "direct": 29,
+            "derived": 1,
+            "requires-note": 1
+          },
+          "tangibleCommonEquity": {
+            "direct": 0,
+            "derived": 21,
+            "requires-note": 10
+          },
+          "commonDividends": {
+            "direct": 18,
+            "derived": 0,
+            "requires-note": 13
+          },
+          "commonRepurchases": {
+            "direct": 28,
+            "derived": 0,
+            "requires-note": 3
+          },
+          "commonIssuance": {
+            "direct": 10,
+            "derived": 0,
+            "requires-note": 21
+          }
+        },
+        "allFiveAvailable": [
+          "NYSE:BNY",
+          "NYSE:COF",
+          "NYSE:USB"
+        ]
+      },
+      "A-share": {
+        "issuers": 10,
+        "counts": {
+          "netIncomeToCommon": {
+            "direct": 0,
+            "derived": 0,
+            "requires-note": 10
+          },
+          "tangibleCommonEquity": {
+            "direct": 0,
+            "derived": 7,
+            "requires-note": 3
+          },
+          "commonDividends": {
+            "direct": 0,
+            "derived": 0,
+            "requires-note": 10
+          },
+          "commonRepurchases": {
+            "direct": 0,
+            "derived": 0,
+            "requires-note": 10
+          },
+          "commonIssuance": {
+            "direct": 0,
+            "derived": 0,
+            "requires-note": 10
+          }
+        },
+        "allFiveAvailable": []
+      },
+      "HK": {
+        "issuers": 1,
+        "counts": {
+          "netIncomeToCommon": {
+            "direct": 0,
+            "derived": 0,
+            "requires-note": 1
+          },
+          "tangibleCommonEquity": {
+            "direct": 0,
+            "derived": 0,
+            "requires-note": 1
+          },
+          "commonDividends": {
+            "direct": 0,
+            "derived": 0,
+            "requires-note": 1
+          },
+          "commonRepurchases": {
+            "direct": 1,
+            "derived": 0,
+            "requires-note": 0
+          },
+          "commonIssuance": {
+            "direct": 1,
+            "derived": 0,
+            "requires-note": 0
+          }
+        },
+        "allFiveAvailable": []
+      }
+    },
+    "totals": {
+      "netIncomeToCommon": {
+        "direct": 29,
+        "derived": 1,
+        "requires-note": 12
+      },
+      "tangibleCommonEquity": {
+        "direct": 0,
+        "derived": 28,
+        "requires-note": 14
+      },
+      "commonDividends": {
+        "direct": 18,
+        "derived": 0,
+        "requires-note": 24
+      },
+      "commonRepurchases": {
+        "direct": 29,
+        "derived": 0,
+        "requires-note": 13
+      },
+      "commonIssuance": {
+        "direct": 11,
+        "derived": 0,
+        "requires-note": 31
+      }
+    },
+    "allFiveAvailable": [
+      "NYSE:BNY",
+      "NYSE:COF",
+      "NYSE:USB"
+    ],
+    "manualExtractionRequired": 39
+  },
+  "issuers": [
+    {
+      "symbol": "HKSE:00005",
+      "name": "汇丰控股",
+      "market": "HK",
+      "modelCovered": true,
+      "source": {
+        "provider": "Eastmoney annual statements via akshare",
+        "periodEnd": "2025-12-31"
+      },
+      "fieldStatus": {
+        "netIncomeToCommon": "requires-note",
+        "tangibleCommonEquity": "requires-note",
+        "commonDividends": "requires-note",
+        "commonRepurchases": "direct",
+        "commonIssuance": "direct"
+      },
+      "fields": {
+        "netIncomeToCommon": {
+          "status": "requires-note",
+          "method": "profit attributable to shareholders exists but 2025 preferred/other equity attribution missing in feed",
+          "evidence": {
+            "profitAttributable": 148321737600,
+            "preferredProfit": null
+          }
+        },
+        "tangibleCommonEquity": {
+          "status": "requires-note",
+          "method": "one or more TCE components absent in the 2025 HK standardized feed; use first-filed 20-F/HK annual report",
+          "evidence": {
+            "parentEquity": 1393283880000,
+            "otherEquity": null,
+            "goodwill": null,
+            "intangibles": null
+          }
+        },
+        "commonDividends": {
+          "status": "requires-note",
+          "method": "cash flow feed has 已付股息(融资) but no split between common and preferred/other equity; use first-filed annual report",
+          "evidence": {
+            "dividendsPaid": -94762281600
+          }
+        },
+        "commonRepurchases": {
+          "status": "direct",
+          "value": 89012723200,
+          "method": "回购股份",
+          "evidence": {
+            "repurchase": -89012723200
+          }
+        },
+        "commonIssuance": {
+          "status": "direct",
+          "value": 28789964800,
+          "method": "发行股份",
+          "evidence": {
+            "issuance": 28789964800
+          }
+        }
+      },
+      "manualExtractionRequired": [
+        "netIncomeToCommon",
+        "tangibleCommonEquity",
+        "commonDividends"
+      ]
+    },
+    {
+      "symbol": "NASDAQ:BOKF",
+      "name": "BOK FINANCIAL CORP",
+      "market": "US",
+      "modelCovered": true,
+      "source": {
+        "provider": "SEC companyfacts",
+        "cik": 875357,
+        "periodEnd": "2025-12-31"
+      },
+      "fieldStatus": {
+        "netIncomeToCommon": "direct",
+        "tangibleCommonEquity": "requires-note",
+        "commonDividends": "direct",
+        "commonRepurchases": "direct",
+        "commonIssuance": "requires-note"
+      },
+      "fields": {
+        "netIncomeToCommon": {
+          "status": "direct",
+          "value": 573981000,
+          "method": "NetIncomeLossAvailableToCommonStockholdersBasic",
+          "evidence": {
+            "name": "NetIncomeLossAvailableToCommonStockholdersBasic",
+            "val": 573981000,
+            "filed": "2026-02-18",
+            "accn": "0000875357-26-000013",
+            "label": "Net Income (Loss) Available to Common Stockholders, Basic"
+          }
+        },
+        "tangibleCommonEquity": {
+          "status": "requires-note",
+          "method": "TCE components incomplete",
+          "evidence": {
+            "commonEquity": {
+              "status": "requires-note",
+              "method": "StockholdersEquity or preferred equity unavailable",
+              "evidence": {
+                "se": {
+                  "name": "StockholdersEquity",
+                  "val": 5918646000,
+                  "filed": "2026-02-18",
+                  "accn": "0000875357-26-000013",
+                  "label": "Stockholders' Equity Attributable to Parent"
+                },
+                "preferredEquity": {
+                  "status": "requires-note",
+                  "method": "no preferred carrying-value tag and no zero-shares evidence",
+                  "evidence": {
+                    "prefShares": null
+                  }
+                }
+              }
+            },
+            "goodwill": {
+              "name": "Goodwill",
+              "val": 1044749000,
+              "filed": "2026-02-18",
+              "accn": "0000875357-26-000013",
+              "label": "Goodwill"
+            },
+            "intangibles": {
+              "status": "direct",
+              "value": 34752000,
+              "method": "IntangibleAssetsNetExcludingGoodwill",
+              "evidence": {
+                "name": "IntangibleAssetsNetExcludingGoodwill",
+                "val": 34752000,
+                "filed": "2026-02-18",
+                "accn": "0000875357-26-000013",
+                "label": "Intangible Assets, Net (Excluding Goodwill)"
+              }
+            }
+          }
+        },
+        "commonDividends": {
+          "status": "direct",
+          "value": 147504000,
+          "method": "PaymentsOfDividendsCommonStock",
+          "evidence": {
+            "name": "PaymentsOfDividendsCommonStock",
+            "val": 147504000,
+            "filed": "2026-02-18",
+            "accn": "0000875357-26-000013",
+            "label": "Payments of Ordinary Dividends, Common Stock"
+          }
+        },
+        "commonRepurchases": {
+          "status": "direct",
+          "value": 413208000,
+          "method": "PaymentsForRepurchaseOfCommonStock",
+          "evidence": {
+            "name": "PaymentsForRepurchaseOfCommonStock",
+            "val": 413208000,
+            "filed": "2026-02-18",
+            "accn": "0000875357-26-000013",
+            "label": "Payments for Repurchase of Common Stock"
+          }
+        },
+        "commonIssuance": {
+          "status": "requires-note",
+          "method": "no common issuance cash tag; absence is not treated as zero",
+          "evidence": null
+        }
+      },
+      "manualExtractionRequired": [
+        "tangibleCommonEquity",
+        "commonIssuance"
+      ]
+    },
+    {
+      "symbol": "NASDAQ:CBSH",
+      "name": "COMMERCE BANCSHARES, INC.",
+      "market": "US",
+      "modelCovered": true,
+      "source": {
+        "provider": "SEC companyfacts",
+        "cik": 22356,
+        "periodEnd": "2025-12-31"
+      },
+      "fieldStatus": {
+        "netIncomeToCommon": "requires-note",
+        "tangibleCommonEquity": "requires-note",
+        "commonDividends": "requires-note",
+        "commonRepurchases": "direct",
+        "commonIssuance": "requires-note"
+      },
+      "fields": {
+        "netIncomeToCommon": {
+          "status": "requires-note",
+          "method": "NetIncomeLoss available but preferred attribution needs notes",
+          "evidence": {
+            "niParent": {
+              "name": "NetIncomeLoss",
+              "val": 566251000,
+              "filed": "2026-02-24",
+              "accn": "0000022356-26-000069",
+              "label": "Net Income (Loss) Attributable to Parent"
+            },
+            "prefDiv": null,
+            "prefShares": null
+          }
+        },
+        "tangibleCommonEquity": {
+          "status": "requires-note",
+          "method": "TCE components incomplete",
+          "evidence": {
+            "commonEquity": {
+              "status": "requires-note",
+              "method": "StockholdersEquity or preferred equity unavailable",
+              "evidence": {
+                "se": {
+                  "name": "StockholdersEquity",
+                  "val": 3791371000,
+                  "filed": "2026-02-24",
+                  "accn": "0000022356-26-000069",
+                  "label": "Stockholders' Equity Attributable to Parent"
+                },
+                "preferredEquity": {
+                  "status": "requires-note",
+                  "method": "no preferred carrying-value tag and no zero-shares evidence",
+                  "evidence": {
+                    "prefShares": null
+                  }
+                }
+              }
+            },
+            "goodwill": {
+              "name": "Goodwill",
+              "val": 146539000,
+              "filed": "2026-02-24",
+              "accn": "0000022356-26-000069",
+              "label": "Goodwill"
+            },
+            "intangibles": {
+              "status": "direct",
+              "value": 13311000,
+              "method": "IntangibleAssetsNetExcludingGoodwill",
+              "evidence": {
+                "name": "IntangibleAssetsNetExcludingGoodwill",
+                "val": 13311000,
+                "filed": "2026-02-24",
+                "accn": "0000022356-26-000069",
+                "label": "Intangible Assets, Net (Excluding Goodwill)"
+              }
+            }
+          }
+        },
+        "commonDividends": {
+          "status": "requires-note",
+          "method": "common dividends declared exists but cash paid attribution needs notes",
+          "evidence": {
+            "divTotal": {
+              "name": "PaymentsOfDividends",
+              "val": 150237000,
+              "filed": "2026-02-24",
+              "accn": "0000022356-26-000069",
+              "label": "Payments of Dividends"
+            },
+            "prefPaid": null,
+            "divDeclared": {
+              "name": "DividendsCommonStockCash",
+              "val": 146596000,
+              "filed": "2026-02-24",
+              "accn": "0000022356-26-000069",
+              "label": "Dividends, Common Stock, Cash"
+            }
+          }
+        },
+        "commonRepurchases": {
+          "status": "direct",
+          "value": 207567000,
+          "method": "PaymentsForRepurchaseOfCommonStock",
+          "evidence": {
+            "name": "PaymentsForRepurchaseOfCommonStock",
+            "val": 207567000,
+            "filed": "2026-02-24",
+            "accn": "0000022356-26-000069",
+            "label": "Payments for Repurchase of Common Stock"
+          }
+        },
+        "commonIssuance": {
+          "status": "requires-note",
+          "method": "no common issuance cash tag; absence is not treated as zero",
+          "evidence": null
+        }
+      },
+      "manualExtractionRequired": [
+        "netIncomeToCommon",
+        "tangibleCommonEquity",
+        "commonDividends",
+        "commonIssuance"
+      ]
+    },
+    {
+      "symbol": "NASDAQ:FCNCA",
+      "name": "FIRST CITIZENS BANCSHARES INC /DE/",
+      "market": "US",
+      "modelCovered": false,
+      "source": {
+        "provider": "SEC companyfacts",
+        "cik": 798941,
+        "periodEnd": "2025-12-31"
+      },
+      "fieldStatus": {
+        "netIncomeToCommon": "direct",
+        "tangibleCommonEquity": "derived",
+        "commonDividends": "requires-note",
+        "commonRepurchases": "direct",
+        "commonIssuance": "requires-note"
+      },
+      "fields": {
+        "netIncomeToCommon": {
+          "status": "direct",
+          "value": 2149000000,
+          "method": "NetIncomeLossAvailableToCommonStockholdersBasic",
+          "evidence": {
+            "name": "NetIncomeLossAvailableToCommonStockholdersBasic",
+            "val": 2149000000,
+            "filed": "2026-02-24",
+            "accn": "0000798941-26-000015",
+            "label": "Net Income (Loss) Available to Common Stockholders, Basic"
+          }
+        },
+        "tangibleCommonEquity": {
+          "status": "derived",
+          "value": 20322000000,
+          "method": "parent common equity - goodwill - intangibles",
+          "evidence": {
+            "commonEquity": {
+              "status": "derived",
+              "value": 20863000000,
+              "method": "StockholdersEquity - preferred equity",
+              "evidence": {
+                "se": {
+                  "name": "StockholdersEquity",
+                  "val": 22238000000,
+                  "filed": "2026-02-24",
+                  "accn": "0000798941-26-000015",
+                  "label": "Stockholders' Equity Attributable to Parent"
+                },
+                "preferredEquity": {
+                  "status": "direct",
+                  "value": 1375000000,
+                  "method": "PreferredStockValue",
+                  "evidence": {
+                    "name": "PreferredStockValue",
+                    "val": 1375000000,
+                    "filed": "2026-02-24",
+                    "accn": "0000798941-26-000015",
+                    "label": "Preferred Stock, Value, Issued"
+                  }
+                }
+              }
+            },
+            "goodwill": {
+              "name": "Goodwill",
+              "val": 346000000,
+              "filed": "2026-02-24",
+              "accn": "0000798941-26-000015",
+              "label": "Goodwill"
+            },
+            "intangibles": {
+              "status": "direct",
+              "value": 195000000,
+              "method": "IntangibleAssetsNetExcludingGoodwill",
+              "evidence": {
+                "name": "IntangibleAssetsNetExcludingGoodwill",
+                "val": 195000000,
+                "filed": "2026-02-24",
+                "accn": "0000798941-26-000015",
+                "label": "Intangible Assets, Net (Excluding Goodwill)"
+              }
+            }
+          }
+        },
+        "commonDividends": {
+          "status": "requires-note",
+          "method": "total dividends exists but preferred split needs notes",
+          "evidence": {
+            "divTotal": {
+              "name": "PaymentsOfDividends",
+              "val": 161000000,
+              "filed": "2026-02-24",
+              "accn": "0000798941-26-000015",
+              "label": "Payments of Dividends"
+            },
+            "prefPaid": null,
+            "divDeclared": null
+          }
+        },
+        "commonRepurchases": {
+          "status": "direct",
+          "value": 3027000000,
+          "method": "PaymentsForRepurchaseOfCommonStock",
+          "evidence": {
+            "name": "PaymentsForRepurchaseOfCommonStock",
+            "val": 3027000000,
+            "filed": "2026-02-24",
+            "accn": "0000798941-26-000015",
+            "label": "Payments for Repurchase of Common Stock"
+          }
+        },
+        "commonIssuance": {
+          "status": "requires-note",
+          "method": "no common issuance cash tag; absence is not treated as zero",
+          "evidence": null
+        }
+      },
+      "manualExtractionRequired": [
+        "commonDividends",
+        "commonIssuance"
+      ]
+    },
+    {
+      "symbol": "NASDAQ:HBAN",
+      "name": "Huntington Bancshares Incorporated",
+      "market": "US",
+      "modelCovered": true,
+      "source": {
+        "provider": "SEC companyfacts",
+        "cik": 49196,
+        "periodEnd": "2025-12-31"
+      },
+      "fieldStatus": {
+        "netIncomeToCommon": "direct",
+        "tangibleCommonEquity": "derived",
+        "commonDividends": "direct",
+        "commonRepurchases": "requires-note",
+        "commonIssuance": "requires-note"
+      },
+      "fields": {
+        "netIncomeToCommon": {
+          "status": "direct",
+          "value": 2087000000,
+          "method": "NetIncomeLossAvailableToCommonStockholdersBasic",
+          "evidence": {
+            "name": "NetIncomeLossAvailableToCommonStockholdersBasic",
+            "val": 2087000000,
+            "filed": "2026-02-13",
+            "accn": "0000049196-26-000015",
+            "label": "Net Income (Loss) Available to Common Stockholders, Basic"
+          }
+        },
+        "tangibleCommonEquity": {
+          "status": "derived",
+          "value": 14717000000,
+          "method": "parent common equity - goodwill - intangibles",
+          "evidence": {
+            "commonEquity": {
+              "status": "derived",
+              "value": 21611000000,
+              "method": "StockholdersEquity - preferred equity",
+              "evidence": {
+                "se": {
+                  "name": "StockholdersEquity",
+                  "val": 24342000000,
+                  "filed": "2026-02-13",
+                  "accn": "0000049196-26-000015",
+                  "label": "Stockholders' Equity Attributable to Parent"
+                },
+                "preferredEquity": {
+                  "status": "direct",
+                  "value": 2731000000,
+                  "method": "PreferredStockValue",
+                  "evidence": {
+                    "name": "PreferredStockValue",
+                    "val": 2731000000,
+                    "filed": "2026-02-13",
+                    "accn": "0000049196-26-000015",
+                    "label": "Preferred Stock, Value, Issued"
+                  }
+                }
+              }
+            },
+            "goodwill": {
+              "name": "Goodwill",
+              "val": 5997000000,
+              "filed": "2026-02-13",
+              "accn": "0000049196-26-000015",
+              "label": "Goodwill"
+            },
+            "intangibles": {
+              "status": "derived",
+              "value": 897000000,
+              "method": "FiniteLivedIntangibleAssetsNet+OtherIntangibleAssetsNet",
+              "evidence": [
+                {
+                  "name": "FiniteLivedIntangibleAssetsNet",
+                  "val": 145000000,
+                  "filed": "2026-02-13",
+                  "accn": "0000049196-26-000015",
+                  "label": "Finite-Lived Intangible Assets, Net"
+                },
+                {
+                  "name": "OtherIntangibleAssetsNet",
+                  "val": 752000000,
+                  "filed": "2026-02-13",
+                  "accn": "0000049196-26-000015",
+                  "label": "Other Intangible Assets, Net"
+                }
+              ]
+            }
+          }
+        },
+        "commonDividends": {
+          "status": "direct",
+          "value": 908000000,
+          "method": "PaymentsOfDividendsCommonStock",
+          "evidence": {
+            "name": "PaymentsOfDividendsCommonStock",
+            "val": 908000000,
+            "filed": "2026-02-13",
+            "accn": "0000049196-26-000015",
+            "label": "Payments of Ordinary Dividends, Common Stock"
+          }
+        },
+        "commonRepurchases": {
+          "status": "requires-note",
+          "method": "no common repurchase cash tag",
+          "evidence": {
+            "stockRepurchased": null
+          }
+        },
+        "commonIssuance": {
+          "status": "requires-note",
+          "method": "no common issuance cash tag; absence is not treated as zero",
+          "evidence": null
+        }
+      },
+      "manualExtractionRequired": [
+        "commonRepurchases",
+        "commonIssuance"
+      ]
+    },
+    {
+      "symbol": "NASDAQ:NTRS",
+      "name": "NORTHERN TRUST CORP",
+      "market": "US",
+      "modelCovered": true,
+      "source": {
+        "provider": "SEC companyfacts",
+        "cik": 73124,
+        "periodEnd": "2025-12-31"
+      },
+      "fieldStatus": {
+        "netIncomeToCommon": "direct",
+        "tangibleCommonEquity": "requires-note",
+        "commonDividends": "direct",
+        "commonRepurchases": "direct",
+        "commonIssuance": "requires-note"
+      },
+      "fields": {
+        "netIncomeToCommon": {
+          "status": "direct",
+          "value": 1695100000,
+          "method": "NetIncomeLossAvailableToCommonStockholdersBasic",
+          "evidence": {
+            "name": "NetIncomeLossAvailableToCommonStockholdersBasic",
+            "val": 1695100000,
+            "filed": "2026-02-24",
+            "accn": "0000073124-26-000016",
+            "label": "Net Income (Loss) Available to Common Stockholders, Basic"
+          }
+        },
+        "tangibleCommonEquity": {
+          "status": "requires-note",
+          "method": "TCE components incomplete",
+          "evidence": {
+            "commonEquity": {
+              "status": "requires-note",
+              "method": "StockholdersEquity or preferred equity unavailable",
+              "evidence": {
+                "se": {
+                  "name": "StockholdersEquity",
+                  "val": 12957900000,
+                  "filed": "2026-02-24",
+                  "accn": "0000073124-26-000016",
+                  "label": "Stockholders' Equity Attributable to Parent"
+                },
+                "preferredEquity": {
+                  "status": "requires-note",
+                  "method": "no preferred carrying-value tag and no zero-shares evidence",
+                  "evidence": {
+                    "prefShares": null
+                  }
+                }
+              }
+            },
+            "goodwill": {
+              "name": "Goodwill",
+              "val": 712900000,
+              "filed": "2026-02-24",
+              "accn": "0000073124-26-000016",
+              "label": "Goodwill"
+            },
+            "intangibles": {
+              "status": "requires-note",
+              "method": "no intangibles tag and no explicit zero evidence",
+              "evidence": null
+            }
+          }
+        },
+        "commonDividends": {
+          "status": "direct",
+          "value": 591600000,
+          "method": "PaymentsOfDividendsCommonStock",
+          "evidence": {
+            "name": "PaymentsOfDividendsCommonStock",
+            "val": 591600000,
+            "filed": "2026-02-24",
+            "accn": "0000073124-26-000016",
+            "label": "Payments of Ordinary Dividends, Common Stock"
+          }
+        },
+        "commonRepurchases": {
+          "status": "direct",
+          "value": 1273500000,
+          "method": "PaymentsForRepurchaseOfCommonStock",
+          "evidence": {
+            "name": "PaymentsForRepurchaseOfCommonStock",
+            "val": 1273500000,
+            "filed": "2026-02-24",
+            "accn": "0000073124-26-000016",
+            "label": "Payments for Repurchase of Common Stock"
+          }
+        },
+        "commonIssuance": {
+          "status": "requires-note",
+          "method": "no common issuance cash tag; absence is not treated as zero",
+          "evidence": null
+        }
+      },
+      "manualExtractionRequired": [
+        "tangibleCommonEquity",
+        "commonIssuance"
+      ]
+    },
+    {
+      "symbol": "NASDAQ:UMBF",
+      "name": "UMB FINANCIAL CORP",
+      "market": "US",
+      "modelCovered": true,
+      "source": {
+        "provider": "SEC companyfacts",
+        "cik": 101382,
+        "periodEnd": "2025-12-31"
+      },
+      "fieldStatus": {
+        "netIncomeToCommon": "direct",
+        "tangibleCommonEquity": "derived",
+        "commonDividends": "requires-note",
+        "commonRepurchases": "direct",
+        "commonIssuance": "direct"
+      },
+      "fields": {
+        "netIncomeToCommon": {
+          "status": "direct",
+          "value": 684617000,
+          "method": "NetIncomeLossAvailableToCommonStockholdersBasic",
+          "evidence": {
+            "name": "NetIncomeLossAvailableToCommonStockholdersBasic",
+            "val": 684617000,
+            "filed": "2026-02-26",
+            "accn": "0001193125-26-076496",
+            "label": "Net Income (Loss) Available to Common Stockholders, Basic"
+          }
+        },
+        "tangibleCommonEquity": {
+          "status": "derived",
+          "value": 5072808000,
+          "method": "parent common equity - goodwill - intangibles",
+          "evidence": {
+            "commonEquity": {
+              "status": "derived",
+              "value": 7399502000,
+              "method": "StockholdersEquity - preferred equity",
+              "evidence": {
+                "se": {
+                  "name": "StockholdersEquity",
+                  "val": 7693568000,
+                  "filed": "2026-02-26",
+                  "accn": "0001193125-26-076496",
+                  "label": "Stockholders' Equity Attributable to Parent"
+                },
+                "preferredEquity": {
+                  "status": "direct",
+                  "value": 294066000,
+                  "method": "PreferredStockValue",
+                  "evidence": {
+                    "name": "PreferredStockValue",
+                    "val": 294066000,
+                    "filed": "2026-02-26",
+                    "accn": "0001193125-26-076496",
+                    "label": "Preferred Stock, Value, Issued"
+                  }
+                }
+              }
+            },
+            "goodwill": {
+              "name": "Goodwill",
+              "val": 1839825000,
+              "filed": "2026-02-26",
+              "accn": "0001193125-26-076496",
+              "label": "Goodwill"
+            },
+            "intangibles": {
+              "status": "derived",
+              "value": 486869000,
+              "method": "FiniteLivedIntangibleAssetsNet+IndefiniteLivedIntangibleAssetsExcludingGoodwill",
+              "evidence": [
+                {
+                  "name": "FiniteLivedIntangibleAssetsNet",
+                  "val": 486869000,
+                  "filed": "2026-02-26",
+                  "accn": "0001193125-26-076496",
+                  "label": "Finite-Lived Intangible Assets, Net"
+                },
+                {
+                  "name": "IndefiniteLivedIntangibleAssetsExcludingGoodwill",
+                  "val": 0,
+                  "filed": "2026-02-26",
+                  "accn": "0001193125-26-076496",
+                  "label": "Indefinite-lived Intangible Assets (Excluding Goodwill)"
+                }
+              ]
+            }
+          }
+        },
+        "commonDividends": {
+          "status": "requires-note",
+          "method": "total dividends exists but preferred split needs notes",
+          "evidence": {
+            "divTotal": {
+              "name": "PaymentsOfDividends",
+              "val": 135620000,
+              "filed": "2026-02-26",
+              "accn": "0001193125-26-076496",
+              "label": "Payments of Dividends"
+            },
+            "prefPaid": null,
+            "divDeclared": null
+          }
+        },
+        "commonRepurchases": {
+          "status": "direct",
+          "value": 17628000,
+          "method": "PaymentsForRepurchaseOfCommonStock",
+          "evidence": {
+            "name": "PaymentsForRepurchaseOfCommonStock",
+            "val": 17628000,
+            "filed": "2026-02-26",
+            "accn": "0001193125-26-076496",
+            "label": "Payments for Repurchase of Common Stock"
+          }
+        },
+        "commonIssuance": {
+          "status": "direct",
+          "value": 235141000,
+          "method": "ProceedsFromIssuanceOfCommonStock",
+          "evidence": {
+            "name": "ProceedsFromIssuanceOfCommonStock",
+            "val": 235141000,
+            "filed": "2026-02-26",
+            "accn": "0001193125-26-076496",
+            "label": "Proceeds from Issuance of Common Stock"
+          }
+        }
+      },
+      "manualExtractionRequired": [
+        "commonDividends"
+      ]
+    },
+    {
+      "symbol": "NASDAQ:VLY",
+      "name": "Valley National Bancorp",
+      "market": "US",
+      "modelCovered": true,
+      "source": {
+        "provider": "SEC companyfacts",
+        "cik": 714310,
+        "periodEnd": "2025-12-31"
+      },
+      "fieldStatus": {
+        "netIncomeToCommon": "direct",
+        "tangibleCommonEquity": "requires-note",
+        "commonDividends": "direct",
+        "commonRepurchases": "direct",
+        "commonIssuance": "direct"
+      },
+      "fields": {
+        "netIncomeToCommon": {
+          "status": "direct",
+          "value": 569002000,
+          "method": "NetIncomeLossAvailableToCommonStockholdersBasic",
+          "evidence": {
+            "name": "NetIncomeLossAvailableToCommonStockholdersBasic",
+            "val": 569002000,
+            "filed": "2026-02-27",
+            "accn": "0000714310-26-000017",
+            "label": "Net Income (Loss) Available to Common Stockholders, Basic"
+          }
+        },
+        "tangibleCommonEquity": {
+          "status": "requires-note",
+          "method": "TCE components incomplete",
+          "evidence": {
+            "commonEquity": {
+              "status": "requires-note",
+              "method": "StockholdersEquity or preferred equity unavailable",
+              "evidence": {
+                "se": {
+                  "name": "StockholdersEquity",
+                  "val": 7807698000,
+                  "filed": "2026-02-27",
+                  "accn": "0000714310-26-000017",
+                  "label": "Stockholders' Equity Attributable to Parent"
+                },
+                "preferredEquity": {
+                  "status": "requires-note",
+                  "method": "no preferred carrying-value tag and no zero-shares evidence",
+                  "evidence": {
+                    "prefShares": null
+                  }
+                }
+              }
+            },
+            "goodwill": {
+              "name": "Goodwill",
+              "val": 1868936000,
+              "filed": "2026-02-27",
+              "accn": "0000714310-26-000017",
+              "label": "Goodwill"
+            },
+            "intangibles": {
+              "status": "direct",
+              "value": 100875000,
+              "method": "IntangibleAssetsNetExcludingGoodwill",
+              "evidence": {
+                "name": "IntangibleAssetsNetExcludingGoodwill",
+                "val": 100875000,
+                "filed": "2026-02-27",
+                "accn": "0000714310-26-000017",
+                "label": "Intangible Assets, Net (Excluding Goodwill)"
+              }
+            }
+          }
+        },
+        "commonDividends": {
+          "status": "direct",
+          "value": 248885000,
+          "method": "PaymentsOfDividendsCommonStock",
+          "evidence": {
+            "name": "PaymentsOfDividendsCommonStock",
+            "val": 248885000,
+            "filed": "2026-02-27",
+            "accn": "0000714310-26-000017",
+            "label": "Payments of Ordinary Dividends, Common Stock"
+          }
+        },
+        "commonRepurchases": {
+          "status": "direct",
+          "value": 63001000,
+          "method": "PaymentsForRepurchaseOfCommonStock",
+          "evidence": {
+            "name": "PaymentsForRepurchaseOfCommonStock",
+            "val": 63001000,
+            "filed": "2026-02-27",
+            "accn": "0000714310-26-000017",
+            "label": "Payments for Repurchase of Common Stock"
+          }
+        },
+        "commonIssuance": {
+          "status": "direct",
+          "value": 17506000,
+          "method": "ProceedsFromIssuanceOfCommonStock",
+          "evidence": {
+            "name": "ProceedsFromIssuanceOfCommonStock",
+            "val": 17506000,
+            "filed": "2026-02-27",
+            "accn": "0000714310-26-000017",
+            "label": "Proceeds from Issuance of Common Stock"
+          }
+        }
+      },
+      "manualExtractionRequired": [
+        "tangibleCommonEquity"
+      ]
+    },
+    {
+      "symbol": "NYSE:ALLY",
+      "name": "Ally Financial Inc.",
+      "market": "US",
+      "modelCovered": true,
+      "source": {
+        "provider": "SEC companyfacts",
+        "cik": 40729,
+        "periodEnd": "2025-12-31"
+      },
+      "fieldStatus": {
+        "netIncomeToCommon": "direct",
+        "tangibleCommonEquity": "derived",
+        "commonDividends": "direct",
+        "commonRepurchases": "direct",
+        "commonIssuance": "requires-note"
+      },
+      "fields": {
+        "netIncomeToCommon": {
+          "status": "direct",
+          "value": 742000000,
+          "method": "NetIncomeLossAvailableToCommonStockholdersBasic",
+          "evidence": {
+            "name": "NetIncomeLossAvailableToCommonStockholdersBasic",
+            "val": 742000000,
+            "filed": "2026-02-25",
+            "accn": "0000040729-26-000005",
+            "label": "Net Income (Loss) Available to Common Stockholders, Basic"
+          }
+        },
+        "tangibleCommonEquity": {
+          "status": "derived",
+          "value": 12984000000,
+          "method": "parent common equity - goodwill - intangibles",
+          "evidence": {
+            "commonEquity": {
+              "status": "derived",
+              "value": 13174000000,
+              "method": "StockholdersEquity - preferred equity",
+              "evidence": {
+                "se": {
+                  "name": "StockholdersEquity",
+                  "val": 15498000000,
+                  "filed": "2026-02-25",
+                  "accn": "0000040729-26-000005",
+                  "label": "Stockholders' Equity Attributable to Parent"
+                },
+                "preferredEquity": {
+                  "status": "direct",
+                  "value": 2324000000,
+                  "method": "PreferredStockValue",
+                  "evidence": {
+                    "name": "PreferredStockValue",
+                    "val": 2324000000,
+                    "filed": "2026-02-25",
+                    "accn": "0000040729-26-000005",
+                    "label": "Preferred Stock, Value, Issued"
+                  }
+                }
+              }
+            },
+            "goodwill": {
+              "name": "Goodwill",
+              "val": 190000000,
+              "filed": "2026-02-25",
+              "accn": "0000040729-26-000005",
+              "label": "Goodwill"
+            },
+            "intangibles": {
+              "status": "direct",
+              "value": 0,
+              "method": "IntangibleAssetsNetExcludingGoodwill",
+              "evidence": {
+                "name": "IntangibleAssetsNetExcludingGoodwill",
+                "val": 0,
+                "filed": "2026-02-25",
+                "accn": "0000040729-26-000005",
+                "label": "Intangible Assets, Net (Excluding Goodwill)"
+              }
+            }
+          }
+        },
+        "commonDividends": {
+          "status": "direct",
+          "value": 379000000,
+          "method": "PaymentsOfDividendsCommonStock",
+          "evidence": {
+            "name": "PaymentsOfDividendsCommonStock",
+            "val": 379000000,
+            "filed": "2026-02-25",
+            "accn": "0000040729-26-000005",
+            "label": "Payments of Ordinary Dividends, Common Stock"
+          }
+        },
+        "commonRepurchases": {
+          "status": "direct",
+          "value": 59000000,
+          "method": "PaymentsForRepurchaseOfCommonStock",
+          "evidence": {
+            "name": "PaymentsForRepurchaseOfCommonStock",
+            "val": 59000000,
+            "filed": "2026-02-25",
+            "accn": "0000040729-26-000005",
+            "label": "Payments for Repurchase of Common Stock"
+          }
+        },
+        "commonIssuance": {
+          "status": "requires-note",
+          "method": "no common issuance cash tag; absence is not treated as zero",
+          "evidence": null
+        }
+      },
+      "manualExtractionRequired": [
+        "commonIssuance"
+      ]
+    },
+    {
+      "symbol": "NYSE:AXP",
+      "name": "AMERICAN EXPRESS CO",
+      "market": "US",
+      "modelCovered": true,
+      "source": {
+        "provider": "SEC companyfacts",
+        "cik": 4962,
+        "periodEnd": "2025-12-31"
+      },
+      "fieldStatus": {
+        "netIncomeToCommon": "direct",
+        "tangibleCommonEquity": "derived",
+        "commonDividends": "requires-note",
+        "commonRepurchases": "direct",
+        "commonIssuance": "direct"
+      },
+      "fields": {
+        "netIncomeToCommon": {
+          "status": "direct",
+          "value": 10775000000,
+          "method": "NetIncomeLossAvailableToCommonStockholdersBasic",
+          "evidence": {
+            "name": "NetIncomeLossAvailableToCommonStockholdersBasic",
+            "val": 10775000000,
+            "filed": "2026-02-06",
+            "accn": "0000004962-26-000080",
+            "label": "Net Income (Loss) Available to Common Stockholders, Basic"
+          }
+        },
+        "tangibleCommonEquity": {
+          "status": "derived",
+          "value": 28512000000,
+          "method": "parent common equity - goodwill - intangibles",
+          "evidence": {
+            "commonEquity": {
+              "status": "derived",
+              "value": 33474000000,
+              "method": "StockholdersEquity - preferred equity",
+              "evidence": {
+                "se": {
+                  "name": "StockholdersEquity",
+                  "val": 33474000000,
+                  "filed": "2026-02-06",
+                  "accn": "0000004962-26-000080",
+                  "label": "Stockholders' Equity Attributable to Parent"
+                },
+                "preferredEquity": {
+                  "status": "direct",
+                  "value": 0,
+                  "method": "PreferredStockValue",
+                  "evidence": {
+                    "name": "PreferredStockValue",
+                    "val": 0,
+                    "filed": "2026-02-06",
+                    "accn": "0000004962-26-000080",
+                    "label": "Preferred Stock, Value, Issued"
+                  }
+                }
+              }
+            },
+            "goodwill": {
+              "name": "Goodwill",
+              "val": 4872000000,
+              "filed": "2026-02-06",
+              "accn": "0000004962-26-000080",
+              "label": "Goodwill"
+            },
+            "intangibles": {
+              "status": "derived",
+              "value": 90000000,
+              "method": "FiniteLivedIntangibleAssetsNet",
+              "evidence": [
+                {
+                  "name": "FiniteLivedIntangibleAssetsNet",
+                  "val": 90000000,
+                  "filed": "2026-02-06",
+                  "accn": "0000004962-26-000080",
+                  "label": "Finite-Lived Intangible Assets, Net"
+                }
+              ]
+            }
+          }
+        },
+        "commonDividends": {
+          "status": "requires-note",
+          "method": "common dividends declared exists but cash paid attribution needs notes",
+          "evidence": {
+            "divTotal": {
+              "name": "PaymentsOfDividends",
+              "val": 2271000000,
+              "filed": "2026-02-06",
+              "accn": "0000004962-26-000080",
+              "label": "Payments of Dividends"
+            },
+            "prefPaid": null,
+            "divDeclared": {
+              "name": "DividendsCommonStockCash",
+              "val": 2286000000,
+              "filed": "2026-02-06",
+              "accn": "0000004962-26-000080",
+              "label": "Dividends, Common Stock, Cash"
+            }
+          }
+        },
+        "commonRepurchases": {
+          "status": "direct",
+          "value": 5814000000,
+          "method": "PaymentsForRepurchaseOfCommonStock",
+          "evidence": {
+            "name": "PaymentsForRepurchaseOfCommonStock",
+            "val": 5814000000,
+            "filed": "2026-02-06",
+            "accn": "0000004962-26-000080",
+            "label": "Payments for Repurchase of Common Stock"
+          }
+        },
+        "commonIssuance": {
+          "status": "direct",
+          "value": 57000000,
+          "method": "ProceedsFromIssuanceOfCommonStock",
+          "evidence": {
+            "name": "ProceedsFromIssuanceOfCommonStock",
+            "val": 57000000,
+            "filed": "2026-02-06",
+            "accn": "0000004962-26-000080",
+            "label": "Proceeds from Issuance of Common Stock"
+          }
+        }
+      },
+      "manualExtractionRequired": [
+        "commonDividends"
+      ]
+    },
+    {
+      "symbol": "NYSE:BAC",
+      "name": "BANK OF AMERICA CORP /DE/",
+      "market": "US",
+      "modelCovered": true,
+      "source": {
+        "provider": "SEC companyfacts",
+        "cik": 70858,
+        "periodEnd": "2025-12-31"
+      },
+      "fieldStatus": {
+        "netIncomeToCommon": "direct",
+        "tangibleCommonEquity": "derived",
+        "commonDividends": "requires-note",
+        "commonRepurchases": "direct",
+        "commonIssuance": "requires-note"
+      },
+      "fields": {
+        "netIncomeToCommon": {
+          "status": "direct",
+          "value": 29055000000,
+          "method": "NetIncomeLossAvailableToCommonStockholdersBasic",
+          "evidence": {
+            "name": "NetIncomeLossAvailableToCommonStockholdersBasic",
+            "val": 29055000000,
+            "filed": "2026-02-25",
+            "accn": "0000070858-26-000157",
+            "label": "Net Income (Loss) Available to Common Stockholders, Basic"
+          }
+        },
+        "tangibleCommonEquity": {
+          "status": "derived",
+          "value": 206430000000,
+          "method": "parent common equity - goodwill - intangibles",
+          "evidence": {
+            "commonEquity": {
+              "status": "derived",
+              "value": 277251000000,
+              "method": "StockholdersEquity - preferred equity",
+              "evidence": {
+                "se": {
+                  "name": "StockholdersEquity",
+                  "val": 303243000000,
+                  "filed": "2026-02-25",
+                  "accn": "0000070858-26-000157",
+                  "label": "Stockholders' Equity Attributable to Parent"
+                },
+                "preferredEquity": {
+                  "status": "direct",
+                  "value": 25992000000,
+                  "method": "PreferredStockIncludingAdditionalPaidInCapital",
+                  "evidence": {
+                    "name": "PreferredStockIncludingAdditionalPaidInCapital",
+                    "val": 25992000000,
+                    "filed": "2026-02-25",
+                    "accn": "0000070858-26-000157",
+                    "label": "Preferred Stock, Including Additional Paid in Capital"
+                  }
+                }
+              }
+            },
+            "goodwill": {
+              "name": "Goodwill",
+              "val": 69021000000,
+              "filed": "2026-02-25",
+              "accn": "0000070858-26-000157",
+              "label": "Goodwill"
+            },
+            "intangibles": {
+              "status": "direct",
+              "value": 1800000000,
+              "method": "IntangibleAssetsNetExcludingGoodwill",
+              "evidence": {
+                "name": "IntangibleAssetsNetExcludingGoodwill",
+                "val": 1800000000,
+                "filed": "2026-02-25",
+                "accn": "0000070858-26-000157",
+                "label": "Intangible Assets, Net (Excluding Goodwill)"
+              }
+            }
+          }
+        },
+        "commonDividends": {
+          "status": "requires-note",
+          "method": "common dividends declared exists but cash paid attribution needs notes",
+          "evidence": {
+            "divTotal": null,
+            "prefPaid": null,
+            "divDeclared": {
+              "name": "DividendsCommonStockCash",
+              "val": 8083000000,
+              "filed": "2026-02-25",
+              "accn": "0000070858-26-000157",
+              "label": "Dividends, Common Stock, Cash"
+            }
+          }
+        },
+        "commonRepurchases": {
+          "status": "direct",
+          "value": 21433000000,
+          "method": "PaymentsForRepurchaseOfCommonStock",
+          "evidence": {
+            "name": "PaymentsForRepurchaseOfCommonStock",
+            "val": 21433000000,
+            "filed": "2026-02-25",
+            "accn": "0000070858-26-000157",
+            "label": "Payments for Repurchase of Common Stock"
+          }
+        },
+        "commonIssuance": {
+          "status": "requires-note",
+          "method": "no common issuance cash tag; absence is not treated as zero",
+          "evidence": null
+        }
+      },
+      "manualExtractionRequired": [
+        "commonDividends",
+        "commonIssuance"
+      ]
+    },
+    {
+      "symbol": "NYSE:BNY",
+      "name": "Bank of New York Mellon Corp",
+      "market": "US",
+      "modelCovered": true,
+      "source": {
+        "provider": "SEC companyfacts",
+        "cik": 1390777,
+        "periodEnd": "2025-12-31"
+      },
+      "fieldStatus": {
+        "netIncomeToCommon": "direct",
+        "tangibleCommonEquity": "derived",
+        "commonDividends": "direct",
+        "commonRepurchases": "direct",
+        "commonIssuance": "direct"
+      },
+      "fields": {
+        "netIncomeToCommon": {
+          "status": "direct",
+          "value": 5306000000,
+          "method": "NetIncomeLossAvailableToCommonStockholdersBasic",
+          "evidence": {
+            "name": "NetIncomeLossAvailableToCommonStockholdersBasic",
+            "val": 5306000000,
+            "filed": "2026-02-25",
+            "accn": "0001390777-26-000033",
+            "label": "Net Income (Loss) Available to Common Stockholders, Basic"
+          }
+        },
+        "tangibleCommonEquity": {
+          "status": "derived",
+          "value": 19888000000,
+          "method": "parent common equity - goodwill - intangibles",
+          "evidence": {
+            "commonEquity": {
+              "status": "derived",
+              "value": 39477000000,
+              "method": "StockholdersEquity - preferred equity",
+              "evidence": {
+                "se": {
+                  "name": "StockholdersEquity",
+                  "val": 44313000000,
+                  "filed": "2026-02-25",
+                  "accn": "0001390777-26-000033",
+                  "label": "Stockholders' Equity Attributable to Parent"
+                },
+                "preferredEquity": {
+                  "status": "direct",
+                  "value": 4836000000,
+                  "method": "PreferredStockValue",
+                  "evidence": {
+                    "name": "PreferredStockValue",
+                    "val": 4836000000,
+                    "filed": "2026-02-25",
+                    "accn": "0001390777-26-000033",
+                    "label": "Preferred Stock, Value, Issued"
+                  }
+                }
+              }
+            },
+            "goodwill": {
+              "name": "Goodwill",
+              "val": 16767000000,
+              "filed": "2026-02-25",
+              "accn": "0001390777-26-000033",
+              "label": "Goodwill"
+            },
+            "intangibles": {
+              "status": "direct",
+              "value": 2822000000,
+              "method": "IntangibleAssetsNetExcludingGoodwill",
+              "evidence": {
+                "name": "IntangibleAssetsNetExcludingGoodwill",
+                "val": 2822000000,
+                "filed": "2026-02-25",
+                "accn": "0001390777-26-000033",
+                "label": "Intangible Assets, Net (Excluding Goodwill)"
+              }
+            }
+          }
+        },
+        "commonDividends": {
+          "status": "direct",
+          "value": 1447000000,
+          "method": "PaymentsOfDividendsCommonStock",
+          "evidence": {
+            "name": "PaymentsOfDividendsCommonStock",
+            "val": 1447000000,
+            "filed": "2026-02-25",
+            "accn": "0001390777-26-000033",
+            "label": "Payments of Ordinary Dividends, Common Stock"
+          }
+        },
+        "commonRepurchases": {
+          "status": "direct",
+          "value": 3535000000,
+          "method": "PaymentsForRepurchaseOfCommonStock",
+          "evidence": {
+            "name": "PaymentsForRepurchaseOfCommonStock",
+            "val": 3535000000,
+            "filed": "2026-02-25",
+            "accn": "0001390777-26-000033",
+            "label": "Payments for Repurchase of Common Stock"
+          }
+        },
+        "commonIssuance": {
+          "status": "direct",
+          "value": 19000000,
+          "method": "ProceedsFromIssuanceOfCommonStock",
+          "evidence": {
+            "name": "ProceedsFromIssuanceOfCommonStock",
+            "val": 19000000,
+            "filed": "2026-02-25",
+            "accn": "0001390777-26-000033",
+            "label": "Proceeds from Issuance of Common Stock"
+          }
+        }
+      },
+      "manualExtractionRequired": []
+    },
+    {
+      "symbol": "NYSE:C",
+      "name": "Citigroup Inc",
+      "market": "US",
+      "modelCovered": true,
+      "source": {
+        "provider": "SEC companyfacts",
+        "cik": 831001,
+        "periodEnd": "2025-12-31"
+      },
+      "fieldStatus": {
+        "netIncomeToCommon": "direct",
+        "tangibleCommonEquity": "derived",
+        "commonDividends": "requires-note",
+        "commonRepurchases": "direct",
+        "commonIssuance": "requires-note"
+      },
+      "fields": {
+        "netIncomeToCommon": {
+          "status": "direct",
+          "value": 13021000000,
+          "method": "NetIncomeLossAvailableToCommonStockholdersBasic",
+          "evidence": {
+            "name": "NetIncomeLossAvailableToCommonStockholdersBasic",
+            "val": 13021000000,
+            "filed": "2026-02-20",
+            "accn": "0000831001-26-000011",
+            "label": "Net Income (Loss) Available to Common Stockholders, Basic"
+          }
+        },
+        "tangibleCommonEquity": {
+          "status": "derived",
+          "value": 168859000000,
+          "method": "parent common equity - goodwill - intangibles",
+          "evidence": {
+            "commonEquity": {
+              "status": "derived",
+              "value": 192241000000,
+              "method": "StockholdersEquity - preferred equity",
+              "evidence": {
+                "se": {
+                  "name": "StockholdersEquity",
+                  "val": 212291000000,
+                  "filed": "2026-02-20",
+                  "accn": "0000831001-26-000011",
+                  "label": "Stockholders' Equity Attributable to Parent"
+                },
+                "preferredEquity": {
+                  "status": "direct",
+                  "value": 20050000000,
+                  "method": "PreferredStockValue",
+                  "evidence": {
+                    "name": "PreferredStockValue",
+                    "val": 20050000000,
+                    "filed": "2026-02-20",
+                    "accn": "0000831001-26-000011",
+                    "label": "Preferred Stock, Value, Issued"
+                  }
+                }
+              }
+            },
+            "goodwill": {
+              "name": "Goodwill",
+              "val": 19098000000,
+              "filed": "2026-02-20",
+              "accn": "0000831001-26-000011",
+              "label": "Goodwill"
+            },
+            "intangibles": {
+              "status": "direct",
+              "value": 4284000000,
+              "method": "IntangibleAssetsNetExcludingGoodwill",
+              "evidence": {
+                "name": "IntangibleAssetsNetExcludingGoodwill",
+                "val": 4284000000,
+                "filed": "2026-02-20",
+                "accn": "0000831001-26-000011",
+                "label": "Intangible Assets, Net (Excluding Goodwill)"
+              }
+            }
+          }
+        },
+        "commonDividends": {
+          "status": "requires-note",
+          "method": "total dividends exists but preferred split needs notes",
+          "evidence": {
+            "divTotal": {
+              "name": "PaymentsOfDividends",
+              "val": 5372000000,
+              "filed": "2026-02-20",
+              "accn": "0000831001-26-000011",
+              "label": "Payments of Dividends"
+            },
+            "prefPaid": null,
+            "divDeclared": null
+          }
+        },
+        "commonRepurchases": {
+          "status": "direct",
+          "value": 13250000000,
+          "method": "PaymentsForRepurchaseOfCommonStock",
+          "evidence": {
+            "name": "PaymentsForRepurchaseOfCommonStock",
+            "val": 13250000000,
+            "filed": "2026-02-20",
+            "accn": "0000831001-26-000011",
+            "label": "Payments for Repurchase of Common Stock"
+          }
+        },
+        "commonIssuance": {
+          "status": "requires-note",
+          "method": "no common issuance cash tag; absence is not treated as zero",
+          "evidence": null
+        }
+      },
+      "manualExtractionRequired": [
+        "commonDividends",
+        "commonIssuance"
+      ]
+    },
+    {
+      "symbol": "NYSE:CFG",
+      "name": "CITIZENS FINANCIAL GROUP INC/RI",
+      "market": "US",
+      "modelCovered": true,
+      "source": {
+        "provider": "SEC companyfacts",
+        "cik": 759944,
+        "periodEnd": "2025-12-31"
+      },
+      "fieldStatus": {
+        "netIncomeToCommon": "direct",
+        "tangibleCommonEquity": "derived",
+        "commonDividends": "direct",
+        "commonRepurchases": "direct",
+        "commonIssuance": "requires-note"
+      },
+      "fields": {
+        "netIncomeToCommon": {
+          "status": "direct",
+          "value": 1688000000,
+          "method": "NetIncomeLossAvailableToCommonStockholdersBasic",
+          "evidence": {
+            "name": "NetIncomeLossAvailableToCommonStockholdersBasic",
+            "val": 1688000000,
+            "filed": "2026-02-12",
+            "accn": "0000759944-26-000028",
+            "label": "Net Income (Loss) Available to Common Stockholders, Basic"
+          }
+        },
+        "tangibleCommonEquity": {
+          "status": "derived",
+          "value": 15789000000,
+          "method": "parent common equity - goodwill - intangibles",
+          "evidence": {
+            "commonEquity": {
+              "status": "derived",
+              "value": 24206000000,
+              "method": "StockholdersEquity - preferred equity",
+              "evidence": {
+                "se": {
+                  "name": "StockholdersEquity",
+                  "val": 26317000000,
+                  "filed": "2026-02-12",
+                  "accn": "0000759944-26-000028",
+                  "label": "Stockholders' Equity Attributable to Parent"
+                },
+                "preferredEquity": {
+                  "status": "direct",
+                  "value": 2111000000,
+                  "method": "PreferredStockValue",
+                  "evidence": {
+                    "name": "PreferredStockValue",
+                    "val": 2111000000,
+                    "filed": "2026-02-12",
+                    "accn": "0000759944-26-000028",
+                    "label": "Preferred Stock, Value, Issued"
+                  }
+                }
+              }
+            },
+            "goodwill": {
+              "name": "Goodwill",
+              "val": 8187000000,
+              "filed": "2026-02-12",
+              "accn": "0000759944-26-000028",
+              "label": "Goodwill"
+            },
+            "intangibles": {
+              "status": "derived",
+              "value": 230000000,
+              "method": "FiniteLivedIntangibleAssetsNet+OtherIntangibleAssetsNet",
+              "evidence": [
+                {
+                  "name": "FiniteLivedIntangibleAssetsNet",
+                  "val": 115000000,
+                  "filed": "2026-02-12",
+                  "accn": "0000759944-26-000028",
+                  "label": "Finite-Lived Intangible Assets, Net"
+                },
+                {
+                  "name": "OtherIntangibleAssetsNet",
+                  "val": 115000000,
+                  "filed": "2026-02-12",
+                  "accn": "0000759944-26-000028",
+                  "label": "Other Intangible Assets, Net"
+                }
+              ]
+            }
+          }
+        },
+        "commonDividends": {
+          "status": "direct",
+          "value": 755000000,
+          "method": "PaymentsOfDividendsCommonStock",
+          "evidence": {
+            "name": "PaymentsOfDividendsCommonStock",
+            "val": 755000000,
+            "filed": "2026-02-12",
+            "accn": "0000759944-26-000028",
+            "label": "Payments of Ordinary Dividends, Common Stock"
+          }
+        },
+        "commonRepurchases": {
+          "status": "direct",
+          "value": 600000000,
+          "method": "PaymentsForRepurchaseOfCommonStock",
+          "evidence": {
+            "name": "PaymentsForRepurchaseOfCommonStock",
+            "val": 600000000,
+            "filed": "2026-02-12",
+            "accn": "0000759944-26-000028",
+            "label": "Payments for Repurchase of Common Stock"
+          }
+        },
+        "commonIssuance": {
+          "status": "requires-note",
+          "method": "no common issuance cash tag; absence is not treated as zero",
+          "evidence": null
+        }
+      },
+      "manualExtractionRequired": [
+        "commonIssuance"
+      ]
+    },
+    {
+      "symbol": "NYSE:COF",
+      "name": "CAPITAL ONE FINANCIAL CORP",
+      "market": "US",
+      "modelCovered": true,
+      "source": {
+        "provider": "SEC companyfacts",
+        "cik": 927628,
+        "periodEnd": "2025-12-31"
+      },
+      "fieldStatus": {
+        "netIncomeToCommon": "direct",
+        "tangibleCommonEquity": "derived",
+        "commonDividends": "direct",
+        "commonRepurchases": "direct",
+        "commonIssuance": "direct"
+      },
+      "fields": {
+        "netIncomeToCommon": {
+          "status": "direct",
+          "value": 2181000000,
+          "method": "NetIncomeLossAvailableToCommonStockholdersBasic",
+          "evidence": {
+            "name": "NetIncomeLossAvailableToCommonStockholdersBasic",
+            "val": 2181000000,
+            "filed": "2026-02-19",
+            "accn": "0000927628-26-000024",
+            "label": "Net Income (Loss) Available to Common Stockholders, Basic"
+          }
+        },
+        "tangibleCommonEquity": {
+          "status": "derived",
+          "value": 68529000000,
+          "method": "parent common equity - goodwill - intangibles",
+          "evidence": {
+            "commonEquity": {
+              "status": "derived",
+              "value": 113616000000,
+              "method": "StockholdersEquity - preferred equity",
+              "evidence": {
+                "se": {
+                  "name": "StockholdersEquity",
+                  "val": 113616000000,
+                  "filed": "2026-02-19",
+                  "accn": "0000927628-26-000024",
+                  "label": "Stockholders' Equity Attributable to Parent"
+                },
+                "preferredEquity": {
+                  "status": "direct",
+                  "value": 0,
+                  "method": "PreferredStockValue",
+                  "evidence": {
+                    "name": "PreferredStockValue",
+                    "val": 0,
+                    "filed": "2026-02-19",
+                    "accn": "0000927628-26-000024",
+                    "label": "Preferred Stock, Value, Issued"
+                  }
+                }
+              }
+            },
+            "goodwill": {
+              "name": "Goodwill",
+              "val": 28509000000,
+              "filed": "2026-02-19",
+              "accn": "0000927628-26-000024",
+              "label": "Goodwill"
+            },
+            "intangibles": {
+              "status": "direct",
+              "value": 16578000000,
+              "method": "IntangibleAssetsNetExcludingGoodwill",
+              "evidence": {
+                "name": "IntangibleAssetsNetExcludingGoodwill",
+                "val": 16578000000,
+                "filed": "2026-02-19",
+                "accn": "0000927628-26-000024",
+                "label": "Intangible Assets, Net (Excluding Goodwill)"
+              }
+            }
+          }
+        },
+        "commonDividends": {
+          "status": "direct",
+          "value": 1516000000,
+          "method": "PaymentsOfDividendsCommonStock",
+          "evidence": {
+            "name": "PaymentsOfDividendsCommonStock",
+            "val": 1516000000,
+            "filed": "2026-02-19",
+            "accn": "0000927628-26-000024",
+            "label": "Payments of Ordinary Dividends, Common Stock"
+          }
+        },
+        "commonRepurchases": {
+          "status": "direct",
+          "value": 4099000000,
+          "method": "PaymentsForRepurchaseOfCommonStock",
+          "evidence": {
+            "name": "PaymentsForRepurchaseOfCommonStock",
+            "val": 4099000000,
+            "filed": "2026-02-19",
+            "accn": "0000927628-26-000024",
+            "label": "Payments for Repurchase of Common Stock"
+          }
+        },
+        "commonIssuance": {
+          "status": "direct",
+          "value": 400000000,
+          "method": "ProceedsFromIssuanceOfCommonStock",
+          "evidence": {
+            "name": "ProceedsFromIssuanceOfCommonStock",
+            "val": 400000000,
+            "filed": "2026-02-19",
+            "accn": "0000927628-26-000024",
+            "label": "Proceeds from Issuance of Common Stock"
+          }
+        }
+      },
+      "manualExtractionRequired": []
+    },
+    {
+      "symbol": "NYSE:FITB",
+      "name": "Fifth Third Bancorp",
+      "market": "US",
+      "modelCovered": true,
+      "source": {
+        "provider": "SEC companyfacts",
+        "cik": 35527,
+        "periodEnd": "2025-12-31"
+      },
+      "fieldStatus": {
+        "netIncomeToCommon": "direct",
+        "tangibleCommonEquity": "derived",
+        "commonDividends": "requires-note",
+        "commonRepurchases": "direct",
+        "commonIssuance": "requires-note"
+      },
+      "fields": {
+        "netIncomeToCommon": {
+          "status": "direct",
+          "value": 2376000000,
+          "method": "NetIncomeLossAvailableToCommonStockholdersBasic",
+          "evidence": {
+            "name": "NetIncomeLossAvailableToCommonStockholdersBasic",
+            "val": 2376000000,
+            "filed": "2026-02-24",
+            "accn": "0000035527-26-000124",
+            "label": "Net Income (Loss) Available to Common Stockholders, Basic"
+          }
+        },
+        "tangibleCommonEquity": {
+          "status": "derived",
+          "value": 14938000000,
+          "method": "parent common equity - goodwill - intangibles",
+          "evidence": {
+            "commonEquity": {
+              "status": "derived",
+              "value": 19954000000,
+              "method": "StockholdersEquity - preferred equity",
+              "evidence": {
+                "se": {
+                  "name": "StockholdersEquity",
+                  "val": 21724000000,
+                  "filed": "2026-02-24",
+                  "accn": "0000035527-26-000124",
+                  "label": "Stockholders' Equity Attributable to Parent"
+                },
+                "preferredEquity": {
+                  "status": "direct",
+                  "value": 1770000000,
+                  "method": "PreferredStockValue",
+                  "evidence": {
+                    "name": "PreferredStockValue",
+                    "val": 1770000000,
+                    "filed": "2026-02-24",
+                    "accn": "0000035527-26-000124",
+                    "label": "Preferred Stock, Value, Issued"
+                  }
+                }
+              }
+            },
+            "goodwill": {
+              "name": "Goodwill",
+              "val": 4947000000,
+              "filed": "2026-02-24",
+              "accn": "0000035527-26-000124",
+              "label": "Goodwill"
+            },
+            "intangibles": {
+              "status": "direct",
+              "value": 69000000,
+              "method": "IntangibleAssetsNetExcludingGoodwill",
+              "evidence": {
+                "name": "IntangibleAssetsNetExcludingGoodwill",
+                "val": 69000000,
+                "filed": "2026-02-24",
+                "accn": "0000035527-26-000124",
+                "label": "Intangible Assets, Net (Excluding Goodwill)"
+              }
+            }
+          }
+        },
+        "commonDividends": {
+          "status": "requires-note",
+          "method": "common dividends declared exists but cash paid attribution needs notes",
+          "evidence": {
+            "divTotal": {
+              "name": "PaymentsOfDividends",
+              "val": 1163000000,
+              "filed": "2026-02-24",
+              "accn": "0000035527-26-000124",
+              "label": "Payments of Dividends"
+            },
+            "prefPaid": null,
+            "divDeclared": {
+              "name": "DividendsCommonStockCash",
+              "val": 1038000000,
+              "filed": "2026-02-24",
+              "accn": "0000035527-26-000124",
+              "label": "Dividends, Common Stock, Cash"
+            }
+          }
+        },
+        "commonRepurchases": {
+          "status": "direct",
+          "value": 525000000,
+          "method": "PaymentsForRepurchaseOfCommonStock",
+          "evidence": {
+            "name": "PaymentsForRepurchaseOfCommonStock",
+            "val": 525000000,
+            "filed": "2026-02-24",
+            "accn": "0000035527-26-000124",
+            "label": "Payments for Repurchase of Common Stock"
+          }
+        },
+        "commonIssuance": {
+          "status": "requires-note",
+          "method": "no common issuance cash tag; absence is not treated as zero",
+          "evidence": null
+        }
+      },
+      "manualExtractionRequired": [
+        "commonDividends",
+        "commonIssuance"
+      ]
+    },
+    {
+      "symbol": "NYSE:FNB",
+      "name": "FNB CORP/PA/",
+      "market": "US",
+      "modelCovered": true,
+      "source": {
+        "provider": "SEC companyfacts",
+        "cik": 37808,
+        "periodEnd": "2025-12-31"
+      },
+      "fieldStatus": {
+        "netIncomeToCommon": "direct",
+        "tangibleCommonEquity": "requires-note",
+        "commonDividends": "direct",
+        "commonRepurchases": "direct",
+        "commonIssuance": "requires-note"
+      },
+      "fields": {
+        "netIncomeToCommon": {
+          "status": "direct",
+          "value": 565000000,
+          "method": "NetIncomeLossAvailableToCommonStockholdersBasic",
+          "evidence": {
+            "name": "NetIncomeLossAvailableToCommonStockholdersBasic",
+            "val": 565000000,
+            "filed": "2026-02-24",
+            "accn": "0000037808-26-000007",
+            "label": "Net Income (Loss) Available to Common Stockholders, Basic"
+          }
+        },
+        "tangibleCommonEquity": {
+          "status": "requires-note",
+          "method": "TCE components incomplete",
+          "evidence": {
+            "commonEquity": {
+              "status": "requires-note",
+              "method": "StockholdersEquity or preferred equity unavailable",
+              "evidence": {
+                "se": {
+                  "name": "StockholdersEquity",
+                  "val": 6759000000,
+                  "filed": "2026-02-24",
+                  "accn": "0000037808-26-000007",
+                  "label": "Stockholders' Equity Attributable to Parent"
+                },
+                "preferredEquity": {
+                  "status": "requires-note",
+                  "method": "no preferred carrying-value tag and no zero-shares evidence",
+                  "evidence": {
+                    "prefShares": null
+                  }
+                }
+              }
+            },
+            "goodwill": {
+              "name": "Goodwill",
+              "val": 2480000000,
+              "filed": "2026-02-24",
+              "accn": "0000037808-26-000007",
+              "label": "Goodwill"
+            },
+            "intangibles": {
+              "status": "direct",
+              "value": 36000000,
+              "method": "IntangibleAssetsNetExcludingGoodwill",
+              "evidence": {
+                "name": "IntangibleAssetsNetExcludingGoodwill",
+                "val": 36000000,
+                "filed": "2026-02-24",
+                "accn": "0000037808-26-000007",
+                "label": "Intangible Assets, Net (Excluding Goodwill)"
+              }
+            }
+          }
+        },
+        "commonDividends": {
+          "status": "direct",
+          "value": 174000000,
+          "method": "PaymentsOfDividendsCommonStock",
+          "evidence": {
+            "name": "PaymentsOfDividendsCommonStock",
+            "val": 174000000,
+            "filed": "2026-02-24",
+            "accn": "0000037808-26-000007",
+            "label": "Payments of Ordinary Dividends, Common Stock"
+          }
+        },
+        "commonRepurchases": {
+          "status": "direct",
+          "value": 50000000,
+          "method": "PaymentsForRepurchaseOfCommonStock",
+          "evidence": {
+            "name": "PaymentsForRepurchaseOfCommonStock",
+            "val": 50000000,
+            "filed": "2026-02-24",
+            "accn": "0000037808-26-000007",
+            "label": "Payments for Repurchase of Common Stock"
+          }
+        },
+        "commonIssuance": {
+          "status": "requires-note",
+          "method": "no common issuance cash tag; absence is not treated as zero",
+          "evidence": null
+        }
+      },
+      "manualExtractionRequired": [
+        "tangibleCommonEquity",
+        "commonIssuance"
+      ]
+    },
+    {
+      "symbol": "NYSE:HOMB",
+      "name": "HOME BANCSHARES, INC.",
+      "market": "US",
+      "modelCovered": true,
+      "source": {
+        "provider": "SEC companyfacts",
+        "cik": 1331520,
+        "periodEnd": "2025-12-31"
+      },
+      "fieldStatus": {
+        "netIncomeToCommon": "direct",
+        "tangibleCommonEquity": "requires-note",
+        "commonDividends": "direct",
+        "commonRepurchases": "direct",
+        "commonIssuance": "requires-note"
+      },
+      "fields": {
+        "netIncomeToCommon": {
+          "status": "direct",
+          "value": 475441000,
+          "method": "NetIncomeLossAvailableToCommonStockholdersBasic",
+          "evidence": {
+            "name": "NetIncomeLossAvailableToCommonStockholdersBasic",
+            "val": 475441000,
+            "filed": "2026-02-27",
+            "accn": "0001331520-26-000051",
+            "label": "Net Income (Loss) Available to Common Stockholders, Basic"
+          }
+        },
+        "tangibleCommonEquity": {
+          "status": "requires-note",
+          "method": "TCE components incomplete",
+          "evidence": {
+            "commonEquity": {
+              "status": "requires-note",
+              "method": "StockholdersEquity or preferred equity unavailable",
+              "evidence": {
+                "se": {
+                  "name": "StockholdersEquity",
+                  "val": 4296871000,
+                  "filed": "2026-02-27",
+                  "accn": "0001331520-26-000051",
+                  "label": "Stockholders' Equity Attributable to Parent"
+                },
+                "preferredEquity": {
+                  "status": "requires-note",
+                  "method": "no preferred carrying-value tag and no zero-shares evidence",
+                  "evidence": {
+                    "prefShares": null
+                  }
+                }
+              }
+            },
+            "goodwill": {
+              "name": "Goodwill",
+              "val": 1398253000,
+              "filed": "2026-02-27",
+              "accn": "0001331520-26-000051",
+              "label": "Goodwill"
+            },
+            "intangibles": {
+              "status": "derived",
+              "value": 32293000,
+              "method": "FiniteLivedIntangibleAssetsNet",
+              "evidence": [
+                {
+                  "name": "FiniteLivedIntangibleAssetsNet",
+                  "val": 32293000,
+                  "filed": "2026-02-27",
+                  "accn": "0001331520-26-000051",
+                  "label": "Finite-Lived Intangible Assets, Net"
+                }
+              ]
+            }
+          }
+        },
+        "commonDividends": {
+          "status": "direct",
+          "value": 158920000,
+          "method": "PaymentsOfDividendsCommonStock",
+          "evidence": {
+            "name": "PaymentsOfDividendsCommonStock",
+            "val": 158920000,
+            "filed": "2026-02-27",
+            "accn": "0001331520-26-000051",
+            "label": "Payments of Ordinary Dividends, Common Stock"
+          }
+        },
+        "commonRepurchases": {
+          "status": "direct",
+          "value": 82220000,
+          "method": "PaymentsForRepurchaseOfCommonStock",
+          "evidence": {
+            "name": "PaymentsForRepurchaseOfCommonStock",
+            "val": 82220000,
+            "filed": "2026-02-27",
+            "accn": "0001331520-26-000051",
+            "label": "Payments for Repurchase of Common Stock"
+          }
+        },
+        "commonIssuance": {
+          "status": "requires-note",
+          "method": "no common issuance cash tag; absence is not treated as zero",
+          "evidence": null
+        }
+      },
+      "manualExtractionRequired": [
+        "tangibleCommonEquity",
+        "commonIssuance"
+      ]
+    },
+    {
+      "symbol": "NYSE:JPM",
+      "name": "JPMORGAN CHASE & CO",
+      "market": "US",
+      "modelCovered": true,
+      "source": {
+        "provider": "SEC companyfacts",
+        "cik": 19617,
+        "periodEnd": "2025-12-31"
+      },
+      "fieldStatus": {
+        "netIncomeToCommon": "direct",
+        "tangibleCommonEquity": "derived",
+        "commonDividends": "requires-note",
+        "commonRepurchases": "direct",
+        "commonIssuance": "requires-note"
+      },
+      "fields": {
+        "netIncomeToCommon": {
+          "status": "direct",
+          "value": 55681000000,
+          "method": "NetIncomeLossAvailableToCommonStockholdersBasic",
+          "evidence": {
+            "name": "NetIncomeLossAvailableToCommonStockholdersBasic",
+            "val": 55681000000,
+            "filed": "2026-02-13",
+            "accn": "0001628280-26-008131",
+            "label": "Net Income (Loss) Available to Common Stockholders, Basic"
+          }
+        },
+        "tangibleCommonEquity": {
+          "status": "derived",
+          "value": 287062000000,
+          "method": "parent common equity - goodwill - intangibles",
+          "evidence": {
+            "commonEquity": {
+              "status": "derived",
+              "value": 342393000000,
+              "method": "StockholdersEquity - preferred equity",
+              "evidence": {
+                "se": {
+                  "name": "StockholdersEquity",
+                  "val": 362438000000,
+                  "filed": "2026-02-13",
+                  "accn": "0001628280-26-008131",
+                  "label": "Stockholders' Equity Attributable to Parent"
+                },
+                "preferredEquity": {
+                  "status": "direct",
+                  "value": 20045000000,
+                  "method": "PreferredStockIncludingAdditionalPaidInCapitalNetOfDiscount",
+                  "evidence": {
+                    "name": "PreferredStockIncludingAdditionalPaidInCapitalNetOfDiscount",
+                    "val": 20045000000,
+                    "filed": "2026-02-13",
+                    "accn": "0001628280-26-008131",
+                    "label": "Preferred Stock, Including Additional Paid in Capital, Net of Discount"
+                  }
+                }
+              }
+            },
+            "goodwill": {
+              "name": "Goodwill",
+              "val": 52731000000,
+              "filed": "2026-02-13",
+              "accn": "0001628280-26-008131",
+              "label": "Goodwill"
+            },
+            "intangibles": {
+              "status": "derived",
+              "value": 2600000000,
+              "method": "FiniteLivedIntangibleAssetsNet+IndefiniteLivedIntangibleAssetsExcludingGoodwill",
+              "evidence": [
+                {
+                  "name": "FiniteLivedIntangibleAssetsNet",
+                  "val": 1300000000,
+                  "filed": "2026-02-13",
+                  "accn": "0001628280-26-008131",
+                  "label": "Finite-Lived Intangible Assets, Net"
+                },
+                {
+                  "name": "IndefiniteLivedIntangibleAssetsExcludingGoodwill",
+                  "val": 1300000000,
+                  "filed": "2026-02-13",
+                  "accn": "0001628280-26-008131",
+                  "label": "Indefinite-lived Intangible Assets (Excluding Goodwill)"
+                }
+              ]
+            }
+          }
+        },
+        "commonDividends": {
+          "status": "requires-note",
+          "method": "total dividends exists but preferred split needs notes",
+          "evidence": {
+            "divTotal": {
+              "name": "PaymentsOfDividends",
+              "val": 16625000000,
+              "filed": "2026-02-13",
+              "accn": "0001628280-26-008131",
+              "label": "Payments of Dividends"
+            },
+            "prefPaid": null,
+            "divDeclared": null
+          }
+        },
+        "commonRepurchases": {
+          "status": "direct",
+          "value": 31591000000,
+          "method": "PaymentsForRepurchaseOfCommonStock",
+          "evidence": {
+            "name": "PaymentsForRepurchaseOfCommonStock",
+            "val": 31591000000,
+            "filed": "2026-02-13",
+            "accn": "0001628280-26-008131",
+            "label": "Payments for Repurchase of Common Stock"
+          }
+        },
+        "commonIssuance": {
+          "status": "requires-note",
+          "method": "no common issuance cash tag; absence is not treated as zero",
+          "evidence": null
+        }
+      },
+      "manualExtractionRequired": [
+        "commonDividends",
+        "commonIssuance"
+      ]
+    },
+    {
+      "symbol": "NYSE:KEY",
+      "name": "KeyCorp",
+      "market": "US",
+      "modelCovered": true,
+      "source": {
+        "provider": "SEC companyfacts",
+        "cik": 91576,
+        "periodEnd": "2025-12-31"
+      },
+      "fieldStatus": {
+        "netIncomeToCommon": "direct",
+        "tangibleCommonEquity": "derived",
+        "commonDividends": "requires-note",
+        "commonRepurchases": "requires-note",
+        "commonIssuance": "direct"
+      },
+      "fields": {
+        "netIncomeToCommon": {
+          "status": "direct",
+          "value": 1686000000,
+          "method": "NetIncomeLossAvailableToCommonStockholdersBasic",
+          "evidence": {
+            "name": "NetIncomeLossAvailableToCommonStockholdersBasic",
+            "val": 1686000000,
+            "filed": "2026-02-23",
+            "accn": "0001628280-26-010546",
+            "label": "Net Income (Loss) Available to Common Stockholders, Basic"
+          }
+        },
+        "tangibleCommonEquity": {
+          "status": "derived",
+          "value": 15121000000,
+          "method": "parent common equity - goodwill - intangibles",
+          "evidence": {
+            "commonEquity": {
+              "status": "derived",
+              "value": 17881000000,
+              "method": "StockholdersEquity - preferred equity",
+              "evidence": {
+                "se": {
+                  "name": "StockholdersEquity",
+                  "val": 20381000000,
+                  "filed": "2026-02-23",
+                  "accn": "0001628280-26-010546",
+                  "label": "Stockholders' Equity Attributable to Parent"
+                },
+                "preferredEquity": {
+                  "status": "direct",
+                  "value": 2500000000,
+                  "method": "PreferredStockValue",
+                  "evidence": {
+                    "name": "PreferredStockValue",
+                    "val": 2500000000,
+                    "filed": "2026-02-23",
+                    "accn": "0001628280-26-010546",
+                    "label": "Preferred Stock, Value, Issued"
+                  }
+                }
+              }
+            },
+            "goodwill": {
+              "name": "Goodwill",
+              "val": 2752000000,
+              "filed": "2026-02-23",
+              "accn": "0001628280-26-010546",
+              "label": "Goodwill"
+            },
+            "intangibles": {
+              "status": "direct",
+              "value": 8000000,
+              "method": "IntangibleAssetsNetExcludingGoodwill",
+              "evidence": {
+                "name": "IntangibleAssetsNetExcludingGoodwill",
+                "val": 8000000,
+                "filed": "2026-02-23",
+                "accn": "0001628280-26-010546",
+                "label": "Intangible Assets, Net (Excluding Goodwill)"
+              }
+            }
+          }
+        },
+        "commonDividends": {
+          "status": "requires-note",
+          "method": "common dividends declared exists but cash paid attribution needs notes",
+          "evidence": {
+            "divTotal": {
+              "name": "PaymentsOfDividends",
+              "val": 1054000000,
+              "filed": "2026-02-23",
+              "accn": "0001628280-26-010546",
+              "label": "Payments of Dividends"
+            },
+            "prefPaid": null,
+            "divDeclared": {
+              "name": "DividendsCommonStockCash",
+              "val": 911000000,
+              "filed": "2026-02-23",
+              "accn": "0001628280-26-010546",
+              "label": "Dividends, Common Stock, Cash"
+            }
+          }
+        },
+        "commonRepurchases": {
+          "status": "requires-note",
+          "method": "StockRepurchasedDuringPeriodValue exists but cash-payment/tax-withholding split needs notes",
+          "evidence": {
+            "stockRepurchased": {
+              "name": "StockRepurchasedDuringPeriodValue",
+              "val": 35000000,
+              "filed": "2026-02-23",
+              "accn": "0001628280-26-010546",
+              "label": "Stock Repurchased During Period, Value"
+            }
+          }
+        },
+        "commonIssuance": {
+          "status": "direct",
+          "value": 9000000,
+          "method": "ProceedsFromIssuanceOfCommonStock",
+          "evidence": {
+            "name": "ProceedsFromIssuanceOfCommonStock",
+            "val": 9000000,
+            "filed": "2026-02-23",
+            "accn": "0001628280-26-010546",
+            "label": "Proceeds from Issuance of Common Stock"
+          }
+        }
+      },
+      "manualExtractionRequired": [
+        "commonDividends",
+        "commonRepurchases"
+      ]
+    },
+    {
+      "symbol": "NYSE:MTB",
+      "name": "M&T BANK CORPORATION",
+      "market": "US",
+      "modelCovered": true,
+      "source": {
+        "provider": "SEC companyfacts",
+        "cik": 36270,
+        "periodEnd": "2025-12-31"
+      },
+      "fieldStatus": {
+        "netIncomeToCommon": "direct",
+        "tangibleCommonEquity": "derived",
+        "commonDividends": "direct",
+        "commonRepurchases": "direct",
+        "commonIssuance": "requires-note"
+      },
+      "fields": {
+        "netIncomeToCommon": {
+          "status": "direct",
+          "value": 2699000000,
+          "method": "NetIncomeLossAvailableToCommonStockholdersBasic",
+          "evidence": {
+            "name": "NetIncomeLossAvailableToCommonStockholdersBasic",
+            "val": 2699000000,
+            "filed": "2026-02-18",
+            "accn": "0000036270-26-000010",
+            "label": "Net Income (Loss) Available to Common Stockholders, Basic"
+          }
+        },
+        "tangibleCommonEquity": {
+          "status": "derived",
+          "value": 17814000000,
+          "method": "parent common equity - goodwill - intangibles",
+          "evidence": {
+            "commonEquity": {
+              "status": "derived",
+              "value": 26343000000,
+              "method": "StockholdersEquity - preferred equity",
+              "evidence": {
+                "se": {
+                  "name": "StockholdersEquity",
+                  "val": 29177000000,
+                  "filed": "2026-02-18",
+                  "accn": "0000036270-26-000010",
+                  "label": "Stockholders' Equity Attributable to Parent"
+                },
+                "preferredEquity": {
+                  "status": "direct",
+                  "value": 2834000000,
+                  "method": "PreferredStockValue",
+                  "evidence": {
+                    "name": "PreferredStockValue",
+                    "val": 2834000000,
+                    "filed": "2026-02-18",
+                    "accn": "0000036270-26-000010",
+                    "label": "Preferred Stock, Value, Issued"
+                  }
+                }
+              }
+            },
+            "goodwill": {
+              "name": "Goodwill",
+              "val": 8465000000,
+              "filed": "2026-02-18",
+              "accn": "0000036270-26-000010",
+              "label": "Goodwill"
+            },
+            "intangibles": {
+              "status": "derived",
+              "value": 64000000,
+              "method": "FiniteLivedIntangibleAssetsNet",
+              "evidence": [
+                {
+                  "name": "FiniteLivedIntangibleAssetsNet",
+                  "val": 64000000,
+                  "filed": "2026-02-18",
+                  "accn": "0000036270-26-000010",
+                  "label": "Finite-Lived Intangible Assets, Net"
+                }
+              ]
+            }
+          }
+        },
+        "commonDividends": {
+          "status": "direct",
+          "value": 899000000,
+          "method": "PaymentsOfDividendsCommonStock",
+          "evidence": {
+            "name": "PaymentsOfDividendsCommonStock",
+            "val": 899000000,
+            "filed": "2026-02-18",
+            "accn": "0000036270-26-000010",
+            "label": "Payments of Ordinary Dividends, Common Stock"
+          }
+        },
+        "commonRepurchases": {
+          "status": "direct",
+          "value": 2631000000,
+          "method": "PaymentsForRepurchaseOfCommonStock",
+          "evidence": {
+            "name": "PaymentsForRepurchaseOfCommonStock",
+            "val": 2631000000,
+            "filed": "2026-02-18",
+            "accn": "0000036270-26-000010",
+            "label": "Payments for Repurchase of Common Stock"
+          }
+        },
+        "commonIssuance": {
+          "status": "requires-note",
+          "method": "no common issuance cash tag; absence is not treated as zero",
+          "evidence": null
+        }
+      },
+      "manualExtractionRequired": [
+        "commonIssuance"
+      ]
+    },
+    {
+      "symbol": "NYSE:PB",
+      "name": "PROSPERITY BANCSHARES, INC.",
+      "market": "US",
+      "modelCovered": true,
+      "source": {
+        "provider": "SEC companyfacts",
+        "cik": 1068851,
+        "periodEnd": "2025-12-31"
+      },
+      "fieldStatus": {
+        "netIncomeToCommon": "derived",
+        "tangibleCommonEquity": "derived",
+        "commonDividends": "requires-note",
+        "commonRepurchases": "direct",
+        "commonIssuance": "requires-note"
+      },
+      "fields": {
+        "netIncomeToCommon": {
+          "status": "derived",
+          "value": 542843000,
+          "method": "NetIncomeLoss; preferred shares outstanding reported zero",
+          "evidence": {
+            "niParent": {
+              "name": "NetIncomeLoss",
+              "val": 542843000,
+              "filed": "2026-02-26",
+              "accn": "0001193125-26-077437",
+              "label": "Net Income (Loss) Attributable to Parent"
+            },
+            "prefShares": {
+              "name": "PreferredStockSharesOutstanding",
+              "val": 0,
+              "filed": "2026-02-26",
+              "accn": "0001193125-26-077437",
+              "label": "Preferred Stock, Shares Outstanding"
+            }
+          }
+        },
+        "tangibleCommonEquity": {
+          "status": "derived",
+          "value": 4061408000,
+          "method": "parent common equity - goodwill - intangibles",
+          "evidence": {
+            "commonEquity": {
+              "status": "derived",
+              "value": 7616140000,
+              "method": "StockholdersEquity - preferred equity",
+              "evidence": {
+                "se": {
+                  "name": "StockholdersEquity",
+                  "val": 7616140000,
+                  "filed": "2026-02-26",
+                  "accn": "0001193125-26-077437",
+                  "label": "Stockholders' Equity Attributable to Parent"
+                },
+                "preferredEquity": {
+                  "status": "derived",
+                  "value": 0,
+                  "method": "preferred shares outstanding reported zero",
+                  "evidence": {
+                    "name": "PreferredStockSharesOutstanding",
+                    "val": 0,
+                    "filed": "2026-02-26",
+                    "accn": "0001193125-26-077437",
+                    "label": "Preferred Stock, Shares Outstanding"
+                  }
+                }
+              }
+            },
+            "goodwill": {
+              "name": "Goodwill",
+              "val": 3503127000,
+              "filed": "2026-02-26",
+              "accn": "0001193125-26-077437",
+              "label": "Goodwill"
+            },
+            "intangibles": {
+              "status": "derived",
+              "value": 51605000,
+              "method": "FiniteLivedIntangibleAssetsNet",
+              "evidence": [
+                {
+                  "name": "FiniteLivedIntangibleAssetsNet",
+                  "val": 51605000,
+                  "filed": "2026-02-26",
+                  "accn": "0001193125-26-077437",
+                  "label": "Finite-Lived Intangible Assets, Net"
+                }
+              ]
+            }
+          }
+        },
+        "commonDividends": {
+          "status": "requires-note",
+          "method": "common dividends declared exists but cash paid attribution needs notes",
+          "evidence": {
+            "divTotal": {
+              "name": "PaymentsOfDividends",
+              "val": 221437000,
+              "filed": "2026-02-26",
+              "accn": "0001193125-26-077437",
+              "label": "Payments of Dividends"
+            },
+            "prefPaid": null,
+            "divDeclared": {
+              "name": "DividendsCommonStockCash",
+              "val": 221437000,
+              "filed": "2026-02-26",
+              "accn": "0001193125-26-077437",
+              "label": "Dividends, Common Stock, Cash"
+            }
+          }
+        },
+        "commonRepurchases": {
+          "status": "direct",
+          "value": 157191000,
+          "method": "PaymentsForRepurchaseOfCommonStock",
+          "evidence": {
+            "name": "PaymentsForRepurchaseOfCommonStock",
+            "val": 157191000,
+            "filed": "2026-02-26",
+            "accn": "0001193125-26-077437",
+            "label": "Payments for Repurchase of Common Stock"
+          }
+        },
+        "commonIssuance": {
+          "status": "requires-note",
+          "method": "no common issuance cash tag; absence is not treated as zero",
+          "evidence": null
+        }
+      },
+      "manualExtractionRequired": [
+        "commonDividends",
+        "commonIssuance"
+      ]
+    },
+    {
+      "symbol": "NYSE:PNC",
+      "name": "PNC Financial Services Group, Inc.",
+      "market": "US",
+      "modelCovered": true,
+      "source": {
+        "provider": "SEC companyfacts",
+        "cik": 713676,
+        "periodEnd": "2025-12-31"
+      },
+      "fieldStatus": {
+        "netIncomeToCommon": "direct",
+        "tangibleCommonEquity": "requires-note",
+        "commonDividends": "direct",
+        "commonRepurchases": "direct",
+        "commonIssuance": "requires-note"
+      },
+      "fields": {
+        "netIncomeToCommon": {
+          "status": "direct",
+          "value": 6576000000,
+          "method": "NetIncomeLossAvailableToCommonStockholdersBasic",
+          "evidence": {
+            "name": "NetIncomeLossAvailableToCommonStockholdersBasic",
+            "val": 6576000000,
+            "filed": "2026-02-20",
+            "accn": "0000713676-26-000020",
+            "label": "Net Income (Loss) Available to Common Stockholders, Basic"
+          }
+        },
+        "tangibleCommonEquity": {
+          "status": "requires-note",
+          "method": "TCE components incomplete",
+          "evidence": {
+            "commonEquity": {
+              "status": "derived",
+              "value": 60585000000,
+              "method": "StockholdersEquity - preferred equity",
+              "evidence": {
+                "se": {
+                  "name": "StockholdersEquity",
+                  "val": 60585000000,
+                  "filed": "2026-02-20",
+                  "accn": "0000713676-26-000020",
+                  "label": "Stockholders' Equity Attributable to Parent"
+                },
+                "preferredEquity": {
+                  "status": "direct",
+                  "value": 0,
+                  "method": "PreferredStockValue",
+                  "evidence": {
+                    "name": "PreferredStockValue",
+                    "val": 0,
+                    "filed": "2026-02-20",
+                    "accn": "0000713676-26-000020",
+                    "label": "Preferred Stock, Value, Issued"
+                  }
+                }
+              }
+            },
+            "goodwill": {
+              "name": "Goodwill",
+              "val": 10959000000,
+              "filed": "2026-02-20",
+              "accn": "0000713676-26-000020",
+              "label": "Goodwill"
+            },
+            "intangibles": {
+              "status": "requires-note",
+              "method": "no intangibles tag and no explicit zero evidence",
+              "evidence": null
+            }
+          }
+        },
+        "commonDividends": {
+          "status": "direct",
+          "value": 2635000000,
+          "method": "PaymentsOfDividendsCommonStock",
+          "evidence": {
+            "name": "PaymentsOfDividendsCommonStock",
+            "val": 2635000000,
+            "filed": "2026-02-20",
+            "accn": "0000713676-26-000020",
+            "label": "Payments of Ordinary Dividends, Common Stock"
+          }
+        },
+        "commonRepurchases": {
+          "status": "direct",
+          "value": 1338000000,
+          "method": "PaymentsForRepurchaseOfCommonStock",
+          "evidence": {
+            "name": "PaymentsForRepurchaseOfCommonStock",
+            "val": 1338000000,
+            "filed": "2026-02-20",
+            "accn": "0000713676-26-000020",
+            "label": "Payments for Repurchase of Common Stock"
+          }
+        },
+        "commonIssuance": {
+          "status": "requires-note",
+          "method": "no common issuance cash tag; absence is not treated as zero",
+          "evidence": null
+        }
+      },
+      "manualExtractionRequired": [
+        "tangibleCommonEquity",
+        "commonIssuance"
+      ]
+    },
+    {
+      "symbol": "NYSE:PNFP",
+      "name": "PINNACLE FINANCIAL PARTNERS, INC.",
+      "market": "US",
+      "modelCovered": true,
+      "source": {
+        "provider": "SEC companyfacts",
+        "cik": 2082866,
+        "periodEnd": "2025-12-31"
+      },
+      "fieldStatus": {
+        "netIncomeToCommon": "direct",
+        "tangibleCommonEquity": "derived",
+        "commonDividends": "direct",
+        "commonRepurchases": "requires-note",
+        "commonIssuance": "direct"
+      },
+      "fields": {
+        "netIncomeToCommon": {
+          "status": "direct",
+          "value": 626673000,
+          "method": "NetIncomeLossAvailableToCommonStockholdersBasic",
+          "evidence": {
+            "name": "NetIncomeLossAvailableToCommonStockholdersBasic",
+            "val": 626673000,
+            "filed": "2026-03-02",
+            "accn": "0002082866-26-000018",
+            "label": "Net Income (Loss) Available to Common Stockholders, Basic"
+          }
+        },
+        "tangibleCommonEquity": {
+          "status": "derived",
+          "value": 4947970000,
+          "method": "parent common equity - goodwill - intangibles",
+          "evidence": {
+            "commonEquity": {
+              "status": "derived",
+              "value": 6826589000,
+              "method": "StockholdersEquity - preferred equity",
+              "evidence": {
+                "se": {
+                  "name": "StockholdersEquity",
+                  "val": 7043715000,
+                  "filed": "2026-03-02",
+                  "accn": "0002082866-26-000018",
+                  "label": "Stockholders' Equity Attributable to Parent"
+                },
+                "preferredEquity": {
+                  "status": "direct",
+                  "value": 217126000,
+                  "method": "PreferredStockValueOutstanding",
+                  "evidence": {
+                    "name": "PreferredStockValueOutstanding",
+                    "val": 217126000,
+                    "filed": "2026-03-02",
+                    "accn": "0002082866-26-000018",
+                    "label": "Preferred Stock, Value, Outstanding"
+                  }
+                }
+              }
+            },
+            "goodwill": {
+              "name": "Goodwill",
+              "val": 1848904000,
+              "filed": "2026-03-02",
+              "accn": "0002082866-26-000018",
+              "label": "Goodwill"
+            },
+            "intangibles": {
+              "status": "direct",
+              "value": 29715000,
+              "method": "IntangibleAssetsNetExcludingGoodwill",
+              "evidence": {
+                "name": "IntangibleAssetsNetExcludingGoodwill",
+                "val": 29715000,
+                "filed": "2026-03-02",
+                "accn": "0002082866-26-000018",
+                "label": "Intangible Assets, Net (Excluding Goodwill)"
+              }
+            }
+          }
+        },
+        "commonDividends": {
+          "status": "direct",
+          "value": 74662000,
+          "method": "PaymentsOfDividendsCommonStock",
+          "evidence": {
+            "name": "PaymentsOfDividendsCommonStock",
+            "val": 74662000,
+            "filed": "2026-03-02",
+            "accn": "0002082866-26-000018",
+            "label": "Payments of Ordinary Dividends, Common Stock"
+          }
+        },
+        "commonRepurchases": {
+          "status": "requires-note",
+          "method": "no common repurchase cash tag",
+          "evidence": {
+            "stockRepurchased": null
+          }
+        },
+        "commonIssuance": {
+          "status": "direct",
+          "value": -21101000,
+          "method": "ProceedsFromIssuanceOfCommonStock",
+          "evidence": {
+            "name": "ProceedsFromIssuanceOfCommonStock",
+            "val": -21101000,
+            "filed": "2026-03-02",
+            "accn": "0002082866-26-000018",
+            "label": "Proceeds from Issuance of Common Stock"
+          }
+        }
+      },
+      "manualExtractionRequired": [
+        "commonRepurchases"
+      ]
+    },
+    {
+      "symbol": "NYSE:RF",
+      "name": "Regions Financial Corporation",
+      "market": "US",
+      "modelCovered": true,
+      "source": {
+        "provider": "SEC companyfacts",
+        "cik": 1281761,
+        "periodEnd": "2025-12-31"
+      },
+      "fieldStatus": {
+        "netIncomeToCommon": "direct",
+        "tangibleCommonEquity": "derived",
+        "commonDividends": "direct",
+        "commonRepurchases": "direct",
+        "commonIssuance": "requires-note"
+      },
+      "fields": {
+        "netIncomeToCommon": {
+          "status": "direct",
+          "value": 2061000000,
+          "method": "NetIncomeLossAvailableToCommonStockholdersBasic",
+          "evidence": {
+            "name": "NetIncomeLossAvailableToCommonStockholdersBasic",
+            "val": 2061000000,
+            "filed": "2026-02-24",
+            "accn": "0001281761-26-000019",
+            "label": "Net Income (Loss) Available to Common Stockholders, Basic"
+          }
+        },
+        "tangibleCommonEquity": {
+          "status": "derived",
+          "value": 11801000000,
+          "method": "parent common equity - goodwill - intangibles",
+          "evidence": {
+            "commonEquity": {
+              "status": "derived",
+              "value": 17674000000,
+              "method": "StockholdersEquity - preferred equity",
+              "evidence": {
+                "se": {
+                  "name": "StockholdersEquity",
+                  "val": 19043000000,
+                  "filed": "2026-02-24",
+                  "accn": "0001281761-26-000019",
+                  "label": "Stockholders' Equity Attributable to Parent"
+                },
+                "preferredEquity": {
+                  "status": "direct",
+                  "value": 1369000000,
+                  "method": "PreferredStockValueOutstanding",
+                  "evidence": {
+                    "name": "PreferredStockValueOutstanding",
+                    "val": 1369000000,
+                    "filed": "2026-02-24",
+                    "accn": "0001281761-26-000019",
+                    "label": "Preferred Stock, Value, Outstanding"
+                  }
+                }
+              }
+            },
+            "goodwill": {
+              "name": "Goodwill",
+              "val": 5733000000,
+              "filed": "2026-02-24",
+              "accn": "0001281761-26-000019",
+              "label": "Goodwill"
+            },
+            "intangibles": {
+              "status": "direct",
+              "value": 140000000,
+              "method": "IntangibleAssetsNetExcludingGoodwill",
+              "evidence": {
+                "name": "IntangibleAssetsNetExcludingGoodwill",
+                "val": 140000000,
+                "filed": "2026-02-24",
+                "accn": "0001281761-26-000019",
+                "label": "Intangible Assets, Net (Excluding Goodwill)"
+              }
+            }
+          }
+        },
+        "commonDividends": {
+          "status": "direct",
+          "value": 912000000,
+          "method": "PaymentsOfDividendsCommonStock",
+          "evidence": {
+            "name": "PaymentsOfDividendsCommonStock",
+            "val": 912000000,
+            "filed": "2026-02-24",
+            "accn": "0001281761-26-000019",
+            "label": "Payments of Ordinary Dividends, Common Stock"
+          }
+        },
+        "commonRepurchases": {
+          "status": "direct",
+          "value": 1067000000,
+          "method": "PaymentsForRepurchaseOfCommonStock",
+          "evidence": {
+            "name": "PaymentsForRepurchaseOfCommonStock",
+            "val": 1067000000,
+            "filed": "2026-02-24",
+            "accn": "0001281761-26-000019",
+            "label": "Payments for Repurchase of Common Stock"
+          }
+        },
+        "commonIssuance": {
+          "status": "requires-note",
+          "method": "no common issuance cash tag; absence is not treated as zero",
+          "evidence": null
+        }
+      },
+      "manualExtractionRequired": [
+        "commonIssuance"
+      ]
+    },
+    {
+      "symbol": "NYSE:SCHW",
+      "name": "SCHWAB CHARLES CORP",
+      "market": "US",
+      "modelCovered": true,
+      "source": {
+        "provider": "SEC companyfacts",
+        "cik": 316709,
+        "periodEnd": "2025-12-31"
+      },
+      "fieldStatus": {
+        "netIncomeToCommon": "direct",
+        "tangibleCommonEquity": "derived",
+        "commonDividends": "requires-note",
+        "commonRepurchases": "direct",
+        "commonIssuance": "requires-note"
+      },
+      "fields": {
+        "netIncomeToCommon": {
+          "status": "direct",
+          "value": 8417000000,
+          "method": "NetIncomeLossAvailableToCommonStockholdersBasic",
+          "evidence": {
+            "name": "NetIncomeLossAvailableToCommonStockholdersBasic",
+            "val": 8417000000,
+            "filed": "2026-02-25",
+            "accn": "0000316709-26-000009",
+            "label": "Net Income (Loss) Available to Common Stockholders, Basic"
+          }
+        },
+        "tangibleCommonEquity": {
+          "status": "derived",
+          "value": 23478000000,
+          "method": "parent common equity - goodwill - intangibles",
+          "evidence": {
+            "commonEquity": {
+              "status": "derived",
+              "value": 42662000000,
+              "method": "StockholdersEquity - preferred equity",
+              "evidence": {
+                "se": {
+                  "name": "StockholdersEquity",
+                  "val": 49425000000,
+                  "filed": "2026-02-25",
+                  "accn": "0000316709-26-000009",
+                  "label": "Stockholders' Equity Attributable to Parent"
+                },
+                "preferredEquity": {
+                  "status": "direct",
+                  "value": 6763000000,
+                  "method": "PreferredStockValue",
+                  "evidence": {
+                    "name": "PreferredStockValue",
+                    "val": 6763000000,
+                    "filed": "2026-02-25",
+                    "accn": "0000316709-26-000009",
+                    "label": "Preferred Stock, Value, Issued"
+                  }
+                }
+              }
+            },
+            "goodwill": {
+              "name": "Goodwill",
+              "val": 11951000000,
+              "filed": "2026-02-25",
+              "accn": "0000316709-26-000009",
+              "label": "Goodwill"
+            },
+            "intangibles": {
+              "status": "direct",
+              "value": 7233000000,
+              "method": "IntangibleAssetsNetExcludingGoodwill",
+              "evidence": {
+                "name": "IntangibleAssetsNetExcludingGoodwill",
+                "val": 7233000000,
+                "filed": "2026-02-25",
+                "accn": "0000316709-26-000009",
+                "label": "Intangible Assets, Net (Excluding Goodwill)"
+              }
+            }
+          }
+        },
+        "commonDividends": {
+          "status": "requires-note",
+          "method": "common dividends declared exists but cash paid attribution needs notes",
+          "evidence": {
+            "divTotal": {
+              "name": "PaymentsOfDividends",
+              "val": 2329000000,
+              "filed": "2026-02-25",
+              "accn": "0000316709-26-000009",
+              "label": "Payments of Dividends"
+            },
+            "prefPaid": null,
+            "divDeclared": {
+              "name": "DividendsCommonStockCash",
+              "val": 1958000000,
+              "filed": "2026-02-25",
+              "accn": "0000316709-26-000009",
+              "label": "Dividends, Common Stock, Cash"
+            }
+          }
+        },
+        "commonRepurchases": {
+          "status": "direct",
+          "value": 7346000000,
+          "method": "PaymentsForRepurchaseOfCommonStock",
+          "evidence": {
+            "name": "PaymentsForRepurchaseOfCommonStock",
+            "val": 7346000000,
+            "filed": "2026-02-25",
+            "accn": "0000316709-26-000009",
+            "label": "Payments for Repurchase of Common Stock"
+          }
+        },
+        "commonIssuance": {
+          "status": "requires-note",
+          "method": "no common issuance cash tag; absence is not treated as zero",
+          "evidence": null
+        }
+      },
+      "manualExtractionRequired": [
+        "commonDividends",
+        "commonIssuance"
+      ]
+    },
+    {
+      "symbol": "NYSE:SSB",
+      "name": "SOUTHSTATE BANK CORP",
+      "market": "US",
+      "modelCovered": true,
+      "source": {
+        "provider": "SEC companyfacts",
+        "cik": 764038,
+        "periodEnd": "2025-12-31"
+      },
+      "fieldStatus": {
+        "netIncomeToCommon": "direct",
+        "tangibleCommonEquity": "requires-note",
+        "commonDividends": "direct",
+        "commonRepurchases": "direct",
+        "commonIssuance": "direct"
+      },
+      "fields": {
+        "netIncomeToCommon": {
+          "status": "direct",
+          "value": 798667000,
+          "method": "NetIncomeLossAvailableToCommonStockholdersBasic",
+          "evidence": {
+            "name": "NetIncomeLossAvailableToCommonStockholdersBasic",
+            "val": 798667000,
+            "filed": "2026-02-20",
+            "accn": "0001104659-26-017884",
+            "label": "Net Income (Loss) Available to Common Stockholders, Basic"
+          }
+        },
+        "tangibleCommonEquity": {
+          "status": "requires-note",
+          "method": "TCE components incomplete",
+          "evidence": {
+            "commonEquity": {
+              "status": "requires-note",
+              "method": "StockholdersEquity or preferred equity unavailable",
+              "evidence": {
+                "se": {
+                  "name": "StockholdersEquity",
+                  "val": 9059108000,
+                  "filed": "2026-02-20",
+                  "accn": "0001104659-26-017884",
+                  "label": "Stockholders' Equity Attributable to Parent"
+                },
+                "preferredEquity": {
+                  "status": "requires-note",
+                  "method": "no preferred carrying-value tag and no zero-shares evidence",
+                  "evidence": {
+                    "prefShares": null
+                  }
+                }
+              }
+            },
+            "goodwill": {
+              "name": "Goodwill",
+              "val": 3094059000,
+              "filed": "2026-02-20",
+              "accn": "0001104659-26-017884",
+              "label": "Goodwill"
+            },
+            "intangibles": {
+              "status": "direct",
+              "value": 386326000,
+              "method": "IntangibleAssetsNetExcludingGoodwill",
+              "evidence": {
+                "name": "IntangibleAssetsNetExcludingGoodwill",
+                "val": 386326000,
+                "filed": "2026-02-20",
+                "accn": "0001104659-26-017884",
+                "label": "Intangible Assets, Net (Excluding Goodwill)"
+              }
+            }
+          }
+        },
+        "commonDividends": {
+          "status": "direct",
+          "value": 231303000,
+          "method": "PaymentsOfDividendsCommonStock",
+          "evidence": {
+            "name": "PaymentsOfDividendsCommonStock",
+            "val": 231303000,
+            "filed": "2026-02-20",
+            "accn": "0001104659-26-017884",
+            "label": "Payments of Ordinary Dividends, Common Stock"
+          }
+        },
+        "commonRepurchases": {
+          "status": "direct",
+          "value": 235820000,
+          "method": "PaymentsForRepurchaseOfCommonStock",
+          "evidence": {
+            "name": "PaymentsForRepurchaseOfCommonStock",
+            "val": 235820000,
+            "filed": "2026-02-20",
+            "accn": "0001104659-26-017884",
+            "label": "Payments for Repurchase of Common Stock"
+          }
+        },
+        "commonIssuance": {
+          "status": "direct",
+          "value": 5017000,
+          "method": "ProceedsFromIssuanceOfCommonStock",
+          "evidence": {
+            "name": "ProceedsFromIssuanceOfCommonStock",
+            "val": 5017000,
+            "filed": "2026-02-20",
+            "accn": "0001104659-26-017884",
+            "label": "Proceeds from Issuance of Common Stock"
+          }
+        }
+      },
+      "manualExtractionRequired": [
+        "tangibleCommonEquity"
+      ]
+    },
+    {
+      "symbol": "NYSE:STT",
+      "name": "STATE STREET CORPORATION",
+      "market": "US",
+      "modelCovered": true,
+      "source": {
+        "provider": "SEC companyfacts",
+        "cik": 93751,
+        "periodEnd": "2025-12-31"
+      },
+      "fieldStatus": {
+        "netIncomeToCommon": "direct",
+        "tangibleCommonEquity": "requires-note",
+        "commonDividends": "requires-note",
+        "commonRepurchases": "direct",
+        "commonIssuance": "requires-note"
+      },
+      "fields": {
+        "netIncomeToCommon": {
+          "status": "direct",
+          "value": 2717000000,
+          "method": "NetIncomeLossAvailableToCommonStockholdersBasic",
+          "evidence": {
+            "name": "NetIncomeLossAvailableToCommonStockholdersBasic",
+            "val": 2717000000,
+            "filed": "2026-02-19",
+            "accn": "0000093751-26-000124",
+            "label": "Net Income (Loss) Available to Common Stockholders, Basic"
+          }
+        },
+        "tangibleCommonEquity": {
+          "status": "requires-note",
+          "method": "TCE components incomplete",
+          "evidence": {
+            "commonEquity": {
+              "status": "requires-note",
+              "method": "StockholdersEquity or preferred equity unavailable",
+              "evidence": {
+                "se": {
+                  "name": "StockholdersEquity",
+                  "val": 27841000000,
+                  "filed": "2026-02-19",
+                  "accn": "0000093751-26-000124",
+                  "label": "Stockholders' Equity Attributable to Parent"
+                },
+                "preferredEquity": {
+                  "status": "requires-note",
+                  "method": "no preferred carrying-value tag and no zero-shares evidence",
+                  "evidence": {
+                    "prefShares": null
+                  }
+                }
+              }
+            },
+            "goodwill": {
+              "name": "Goodwill",
+              "val": 8159000000,
+              "filed": "2026-02-19",
+              "accn": "0000093751-26-000124",
+              "label": "Goodwill"
+            },
+            "intangibles": {
+              "status": "derived",
+              "value": 935000000,
+              "method": "FiniteLivedIntangibleAssetsNet",
+              "evidence": [
+                {
+                  "name": "FiniteLivedIntangibleAssetsNet",
+                  "val": 935000000,
+                  "filed": "2026-02-19",
+                  "accn": "0000093751-26-000124",
+                  "label": "Finite-Lived Intangible Assets, Net"
+                }
+              ]
+            }
+          }
+        },
+        "commonDividends": {
+          "status": "requires-note",
+          "method": "common dividends declared exists but cash paid attribution needs notes",
+          "evidence": {
+            "divTotal": {
+              "name": "PaymentsOfDividends",
+              "val": 1120000000,
+              "filed": "2026-02-19",
+              "accn": "0000093751-26-000124",
+              "label": "Payments of Dividends"
+            },
+            "prefPaid": null,
+            "divDeclared": {
+              "name": "DividendsCommonStockCash",
+              "val": 909000000,
+              "filed": "2026-02-19",
+              "accn": "0000093751-26-000124",
+              "label": "Dividends, Common Stock, Cash"
+            }
+          }
+        },
+        "commonRepurchases": {
+          "status": "direct",
+          "value": 1200000000,
+          "method": "PaymentsForRepurchaseOfCommonStock",
+          "evidence": {
+            "name": "PaymentsForRepurchaseOfCommonStock",
+            "val": 1200000000,
+            "filed": "2026-02-19",
+            "accn": "0000093751-26-000124",
+            "label": "Payments for Repurchase of Common Stock"
+          }
+        },
+        "commonIssuance": {
+          "status": "requires-note",
+          "method": "no common issuance cash tag; absence is not treated as zero",
+          "evidence": null
+        }
+      },
+      "manualExtractionRequired": [
+        "tangibleCommonEquity",
+        "commonDividends",
+        "commonIssuance"
+      ]
+    },
+    {
+      "symbol": "NYSE:TFC",
+      "name": "TRUIST FINANCIAL CORPORATION",
+      "market": "US",
+      "modelCovered": true,
+      "source": {
+        "provider": "SEC companyfacts",
+        "cik": 92230,
+        "periodEnd": "2025-12-31"
+      },
+      "fieldStatus": {
+        "netIncomeToCommon": "direct",
+        "tangibleCommonEquity": "derived",
+        "commonDividends": "direct",
+        "commonRepurchases": "direct",
+        "commonIssuance": "requires-note"
+      },
+      "fields": {
+        "netIncomeToCommon": {
+          "status": "direct",
+          "value": 4974000000,
+          "method": "NetIncomeLossAvailableToCommonStockholdersBasic",
+          "evidence": {
+            "name": "NetIncomeLossAvailableToCommonStockholdersBasic",
+            "val": 4974000000,
+            "filed": "2026-02-24",
+            "accn": "0000092230-26-000030",
+            "label": "Net Income (Loss) Available to Common Stockholders, Basic"
+          }
+        },
+        "tangibleCommonEquity": {
+          "status": "derived",
+          "value": 41892000000,
+          "method": "parent common equity - goodwill - intangibles",
+          "evidence": {
+            "commonEquity": {
+              "status": "derived",
+              "value": 60273000000,
+              "method": "StockholdersEquity - preferred equity",
+              "evidence": {
+                "se": {
+                  "name": "StockholdersEquity",
+                  "val": 65189000000,
+                  "filed": "2026-02-24",
+                  "accn": "0000092230-26-000030",
+                  "label": "Stockholders' Equity Attributable to Parent"
+                },
+                "preferredEquity": {
+                  "status": "direct",
+                  "value": 4916000000,
+                  "method": "PreferredStockIncludingAdditionalPaidInCapitalNetOfDiscount",
+                  "evidence": {
+                    "name": "PreferredStockIncludingAdditionalPaidInCapitalNetOfDiscount",
+                    "val": 4916000000,
+                    "filed": "2026-02-24",
+                    "accn": "0000092230-26-000030",
+                    "label": "Preferred Stock, Including Additional Paid in Capital, Net of Discount"
+                  }
+                }
+              }
+            },
+            "goodwill": {
+              "name": "Goodwill",
+              "val": 17125000000,
+              "filed": "2026-02-24",
+              "accn": "0000092230-26-000030",
+              "label": "Goodwill"
+            },
+            "intangibles": {
+              "status": "derived",
+              "value": 1256000000,
+              "method": "FiniteLivedIntangibleAssetsNet",
+              "evidence": [
+                {
+                  "name": "FiniteLivedIntangibleAssetsNet",
+                  "val": 1256000000,
+                  "filed": "2026-02-24",
+                  "accn": "0000092230-26-000030",
+                  "label": "Finite-Lived Intangible Assets, Net"
+                }
+              ]
+            }
+          }
+        },
+        "commonDividends": {
+          "status": "direct",
+          "value": 2672000000,
+          "method": "PaymentsOfDividendsCommonStock",
+          "evidence": {
+            "name": "PaymentsOfDividendsCommonStock",
+            "val": 2672000000,
+            "filed": "2026-02-24",
+            "accn": "0000092230-26-000030",
+            "label": "Payments of Ordinary Dividends, Common Stock"
+          }
+        },
+        "commonRepurchases": {
+          "status": "direct",
+          "value": 2500000000,
+          "method": "PaymentsForRepurchaseOfCommonStock",
+          "evidence": {
+            "name": "PaymentsForRepurchaseOfCommonStock",
+            "val": 2500000000,
+            "filed": "2026-02-24",
+            "accn": "0000092230-26-000030",
+            "label": "Payments for Repurchase of Common Stock"
+          }
+        },
+        "commonIssuance": {
+          "status": "requires-note",
+          "method": "no common issuance cash tag; absence is not treated as zero",
+          "evidence": null
+        }
+      },
+      "manualExtractionRequired": [
+        "commonIssuance"
+      ]
+    },
+    {
+      "symbol": "NYSE:USB",
+      "name": "US BANCORP \\DE\\",
+      "market": "US",
+      "modelCovered": true,
+      "source": {
+        "provider": "SEC companyfacts",
+        "cik": 36104,
+        "periodEnd": "2025-12-31"
+      },
+      "fieldStatus": {
+        "netIncomeToCommon": "direct",
+        "tangibleCommonEquity": "derived",
+        "commonDividends": "direct",
+        "commonRepurchases": "direct",
+        "commonIssuance": "direct"
+      },
+      "fields": {
+        "netIncomeToCommon": {
+          "status": "direct",
+          "value": 7194000000,
+          "method": "NetIncomeLossAvailableToCommonStockholdersBasic",
+          "evidence": {
+            "name": "NetIncomeLossAvailableToCommonStockholdersBasic",
+            "val": 7194000000,
+            "filed": "2026-02-23",
+            "accn": "0000036104-26-000011",
+            "label": "Net Income (Loss) Available to Common Stockholders, Basic"
+          }
+        },
+        "tangibleCommonEquity": {
+          "status": "derived",
+          "value": 40846000000,
+          "method": "parent common equity - goodwill - intangibles",
+          "evidence": {
+            "commonEquity": {
+              "status": "derived",
+              "value": 58385000000,
+              "method": "StockholdersEquity - preferred equity",
+              "evidence": {
+                "se": {
+                  "name": "StockholdersEquity",
+                  "val": 65193000000,
+                  "filed": "2026-02-23",
+                  "accn": "0000036104-26-000011",
+                  "label": "Stockholders' Equity Attributable to Parent"
+                },
+                "preferredEquity": {
+                  "status": "direct",
+                  "value": 6808000000,
+                  "method": "PreferredStockIncludingAdditionalPaidInCapitalNetOfDiscount",
+                  "evidence": {
+                    "name": "PreferredStockIncludingAdditionalPaidInCapitalNetOfDiscount",
+                    "val": 6808000000,
+                    "filed": "2026-02-23",
+                    "accn": "0000036104-26-000011",
+                    "label": "Preferred Stock, Including Additional Paid in Capital, Net of Discount"
+                  }
+                }
+              }
+            },
+            "goodwill": {
+              "name": "Goodwill",
+              "val": 12635000000,
+              "filed": "2026-02-23",
+              "accn": "0000036104-26-000011",
+              "label": "Goodwill"
+            },
+            "intangibles": {
+              "status": "direct",
+              "value": 4904000000,
+              "method": "IntangibleAssetsNetExcludingGoodwill",
+              "evidence": {
+                "name": "IntangibleAssetsNetExcludingGoodwill",
+                "val": 4904000000,
+                "filed": "2026-02-23",
+                "accn": "0000036104-26-000011",
+                "label": "Intangible Assets, Net (Excluding Goodwill)"
+              }
+            }
+          }
+        },
+        "commonDividends": {
+          "status": "direct",
+          "value": 3168000000,
+          "method": "PaymentsOfDividendsCommonStock",
+          "evidence": {
+            "name": "PaymentsOfDividendsCommonStock",
+            "val": 3168000000,
+            "filed": "2026-02-23",
+            "accn": "0000036104-26-000011",
+            "label": "Payments of Ordinary Dividends, Common Stock"
+          }
+        },
+        "commonRepurchases": {
+          "status": "direct",
+          "value": 489000000,
+          "method": "PaymentsForRepurchaseOfCommonStock",
+          "evidence": {
+            "name": "PaymentsForRepurchaseOfCommonStock",
+            "val": 489000000,
+            "filed": "2026-02-23",
+            "accn": "0000036104-26-000011",
+            "label": "Payments for Repurchase of Common Stock"
+          }
+        },
+        "commonIssuance": {
+          "status": "direct",
+          "value": 45000000,
+          "method": "ProceedsFromIssuanceOfCommonStock",
+          "evidence": {
+            "name": "ProceedsFromIssuanceOfCommonStock",
+            "val": 45000000,
+            "filed": "2026-02-23",
+            "accn": "0000036104-26-000011",
+            "label": "Proceeds from Issuance of Common Stock"
+          }
+        }
+      },
+      "manualExtractionRequired": []
+    },
+    {
+      "symbol": "NYSE:WAL",
+      "name": "WESTERN ALLIANCE BANCORPORATION",
+      "market": "US",
+      "modelCovered": true,
+      "source": {
+        "provider": "SEC companyfacts",
+        "cik": 1212545,
+        "periodEnd": "2025-12-31"
+      },
+      "fieldStatus": {
+        "netIncomeToCommon": "direct",
+        "tangibleCommonEquity": "derived",
+        "commonDividends": "requires-note",
+        "commonRepurchases": "direct",
+        "commonIssuance": "direct"
+      },
+      "fields": {
+        "netIncomeToCommon": {
+          "status": "direct",
+          "value": 956200000,
+          "method": "NetIncomeLossAvailableToCommonStockholdersBasic",
+          "evidence": {
+            "name": "NetIncomeLossAvailableToCommonStockholdersBasic",
+            "val": 956200000,
+            "filed": "2026-02-23",
+            "accn": "0001628280-26-010336",
+            "label": "Net Income (Loss) Available to Common Stockholders, Basic"
+          }
+        },
+        "tangibleCommonEquity": {
+          "status": "derived",
+          "value": 6709000000,
+          "method": "parent common equity - goodwill - intangibles",
+          "evidence": {
+            "commonEquity": {
+              "status": "derived",
+              "value": 7358000000,
+              "method": "StockholdersEquity - preferred equity",
+              "evidence": {
+                "se": {
+                  "name": "StockholdersEquity",
+                  "val": 7653000000,
+                  "filed": "2026-02-23",
+                  "accn": "0001628280-26-010336",
+                  "label": "Stockholders' Equity Attributable to Parent"
+                },
+                "preferredEquity": {
+                  "status": "direct",
+                  "value": 295000000,
+                  "method": "PreferredStockValue",
+                  "evidence": {
+                    "name": "PreferredStockValue",
+                    "val": 295000000,
+                    "filed": "2026-02-23",
+                    "accn": "0001628280-26-010336",
+                    "label": "Preferred Stock, Value, Issued"
+                  }
+                }
+              }
+            },
+            "goodwill": {
+              "name": "Goodwill",
+              "val": 527000000,
+              "filed": "2026-02-23",
+              "accn": "0001628280-26-010336",
+              "label": "Goodwill"
+            },
+            "intangibles": {
+              "status": "derived",
+              "value": 122000000,
+              "method": "FiniteLivedIntangibleAssetsNet",
+              "evidence": [
+                {
+                  "name": "FiniteLivedIntangibleAssetsNet",
+                  "val": 122000000,
+                  "filed": "2026-02-23",
+                  "accn": "0001628280-26-010336",
+                  "label": "Finite-Lived Intangible Assets, Net"
+                }
+              ]
+            }
+          }
+        },
+        "commonDividends": {
+          "status": "requires-note",
+          "method": "no common dividend cash tag",
+          "evidence": {
+            "divTotal": null,
+            "prefPaid": null,
+            "divDeclared": null
+          }
+        },
+        "commonRepurchases": {
+          "status": "direct",
+          "value": 68100000,
+          "method": "PaymentsForRepurchaseOfCommonStock",
+          "evidence": {
+            "name": "PaymentsForRepurchaseOfCommonStock",
+            "val": 68100000,
+            "filed": "2026-02-23",
+            "accn": "0001628280-26-010336",
+            "label": "Payments for Repurchase of Common Stock"
+          }
+        },
+        "commonIssuance": {
+          "status": "direct",
+          "value": 0,
+          "method": "ProceedsFromIssuanceOfCommonStock",
+          "evidence": {
+            "name": "ProceedsFromIssuanceOfCommonStock",
+            "val": 0,
+            "filed": "2026-02-23",
+            "accn": "0001628280-26-010336",
+            "label": "Proceeds from Issuance of Common Stock"
+          }
+        }
+      },
+      "manualExtractionRequired": [
+        "commonDividends"
+      ]
+    },
+    {
+      "symbol": "NYSE:WFC",
+      "name": "WELLS        FARGO & COMPANY/MN",
+      "market": "US",
+      "modelCovered": true,
+      "source": {
+        "provider": "SEC companyfacts",
+        "cik": 72971,
+        "periodEnd": "2025-12-31"
+      },
+      "fieldStatus": {
+        "netIncomeToCommon": "direct",
+        "tangibleCommonEquity": "requires-note",
+        "commonDividends": "direct",
+        "commonRepurchases": "direct",
+        "commonIssuance": "requires-note"
+      },
+      "fields": {
+        "netIncomeToCommon": {
+          "status": "direct",
+          "value": 20285000000,
+          "method": "NetIncomeLossAvailableToCommonStockholdersBasic",
+          "evidence": {
+            "name": "NetIncomeLossAvailableToCommonStockholdersBasic",
+            "val": 20285000000,
+            "filed": "2026-02-24",
+            "accn": "0000072971-26-000133",
+            "label": "Net Income (Loss) Available to Common Stockholders, Basic"
+          }
+        },
+        "tangibleCommonEquity": {
+          "status": "requires-note",
+          "method": "TCE components incomplete",
+          "evidence": {
+            "commonEquity": {
+              "status": "derived",
+              "value": 164509000000,
+              "method": "StockholdersEquity - preferred equity",
+              "evidence": {
+                "se": {
+                  "name": "StockholdersEquity",
+                  "val": 181117000000,
+                  "filed": "2026-02-24",
+                  "accn": "0000072971-26-000133",
+                  "label": "Stockholders' Equity Attributable to Parent"
+                },
+                "preferredEquity": {
+                  "status": "direct",
+                  "value": 16608000000,
+                  "method": "PreferredStockValue",
+                  "evidence": {
+                    "name": "PreferredStockValue",
+                    "val": 16608000000,
+                    "filed": "2026-02-24",
+                    "accn": "0000072971-26-000133",
+                    "label": "Preferred Stock, Value, Issued"
+                  }
+                }
+              }
+            },
+            "goodwill": {
+              "name": "Goodwill",
+              "val": 24967000000,
+              "filed": "2026-02-24",
+              "accn": "0000072971-26-000133",
+              "label": "Goodwill"
+            },
+            "intangibles": {
+              "status": "requires-note",
+              "method": "no intangibles tag and no explicit zero evidence",
+              "evidence": null
+            }
+          }
+        },
+        "commonDividends": {
+          "status": "direct",
+          "value": 5434000000,
+          "method": "PaymentsOfDividendsCommonStock",
+          "evidence": {
+            "name": "PaymentsOfDividendsCommonStock",
+            "val": 5434000000,
+            "filed": "2026-02-24",
+            "accn": "0000072971-26-000133",
+            "label": "Payments of Ordinary Dividends, Common Stock"
+          }
+        },
+        "commonRepurchases": {
+          "status": "direct",
+          "value": 17516000000,
+          "method": "PaymentsForRepurchaseOfCommonStock",
+          "evidence": {
+            "name": "PaymentsForRepurchaseOfCommonStock",
+            "val": 17516000000,
+            "filed": "2026-02-24",
+            "accn": "0000072971-26-000133",
+            "label": "Payments for Repurchase of Common Stock"
+          }
+        },
+        "commonIssuance": {
+          "status": "requires-note",
+          "method": "no common issuance cash tag; absence is not treated as zero",
+          "evidence": null
+        }
+      },
+      "manualExtractionRequired": [
+        "tangibleCommonEquity",
+        "commonIssuance"
+      ]
+    },
+    {
+      "symbol": "SHSE:600000",
+      "name": "浦发银行",
+      "market": "A-share",
+      "modelCovered": true,
+      "source": {
+        "provider": "Eastmoney annual statements via akshare",
+        "periodEnd": "2025-12-31",
+        "noticeDate": "2026-03-31 00:00:00"
+      },
+      "fieldStatus": {
+        "netIncomeToCommon": "requires-note",
+        "tangibleCommonEquity": "derived",
+        "commonDividends": "requires-note",
+        "commonRepurchases": "requires-note",
+        "commonIssuance": "requires-note"
+      },
+      "fields": {
+        "netIncomeToCommon": {
+          "status": "requires-note",
+          "method": "PARENT_NETPROFIT available but ordinary-common attribution requires other-equity-instrument distributions from notes",
+          "evidence": {
+            "parentNetProfit": 50017000000,
+            "netProfit": 50405000000,
+            "otherEquityTool": 79919000000
+          }
+        },
+        "tangibleCommonEquity": {
+          "status": "derived",
+          "value": 722427000000,
+          "method": "TOTAL_PARENT_EQUITY - OTHER_EQUITY_TOOL - GOODWILL - INTANGIBLE_ASSET",
+          "evidence": {
+            "totalParentEquity": 816914000000,
+            "otherEquityTool": 79919000000,
+            "goodwill": 5351000000,
+            "intangibleAssets": 9217000000
+          }
+        },
+        "commonDividends": {
+          "status": "requires-note",
+          "method": "annual feed has ASSIGN_DIVIDEND_PORFIT only (combined dividends/profit/interest distributions); common-cash-dividend split requires annual report/equity statement",
+          "evidence": {
+            "assignDividendProfit": 45376000000
+          }
+        },
+        "commonRepurchases": {
+          "status": "requires-note",
+          "method": "annual feed lacks a direct cash common-repurchase line; requires annual report/statement of changes in equity",
+          "evidence": {
+            "treasuryShares": null
+          }
+        },
+        "commonIssuance": {
+          "status": "requires-note",
+          "method": "annual feed lacks a direct common-share-issuance cash line; absence is not treated as zero",
+          "evidence": {
+            "receiveAddEquity": null,
+            "shareCapital": 33306000000
+          }
+        }
+      },
+      "manualExtractionRequired": [
+        "netIncomeToCommon",
+        "commonDividends",
+        "commonRepurchases",
+        "commonIssuance"
+      ]
+    },
+    {
+      "symbol": "SHSE:600016",
+      "name": "民生银行",
+      "market": "A-share",
+      "modelCovered": true,
+      "source": {
+        "provider": "Eastmoney annual statements via akshare",
+        "periodEnd": "2025-12-31",
+        "noticeDate": "2026-03-31 00:00:00"
+      },
+      "fieldStatus": {
+        "netIncomeToCommon": "requires-note",
+        "tangibleCommonEquity": "requires-note",
+        "commonDividends": "requires-note",
+        "commonRepurchases": "requires-note",
+        "commonIssuance": "requires-note"
+      },
+      "fields": {
+        "netIncomeToCommon": {
+          "status": "requires-note",
+          "method": "PARENT_NETPROFIT available but ordinary-common attribution requires other-equity-instrument distributions from notes",
+          "evidence": {
+            "parentNetProfit": 30563000000,
+            "netProfit": 30582000000,
+            "otherEquityTool": 125000000000
+          }
+        },
+        "tangibleCommonEquity": {
+          "status": "requires-note",
+          "method": "one or more TCE components absent in the annual standardized feed",
+          "evidence": {
+            "totalParentEquity": 689637000000,
+            "otherEquityTool": 125000000000,
+            "goodwill": null,
+            "intangibleAssets": 8811000000
+          }
+        },
+        "commonDividends": {
+          "status": "requires-note",
+          "method": "annual feed has ASSIGN_DIVIDEND_PORFIT only (combined dividends/profit/interest distributions); common-cash-dividend split requires annual report/equity statement",
+          "evidence": {
+            "assignDividendProfit": 16998000000
+          }
+        },
+        "commonRepurchases": {
+          "status": "requires-note",
+          "method": "annual feed lacks a direct cash common-repurchase line; requires annual report/statement of changes in equity",
+          "evidence": {
+            "treasuryShares": null
+          }
+        },
+        "commonIssuance": {
+          "status": "requires-note",
+          "method": "annual feed lacks a direct common-share-issuance cash line; absence is not treated as zero",
+          "evidence": {
+            "receiveAddEquity": null,
+            "shareCapital": 43782000000
+          }
+        }
+      },
+      "manualExtractionRequired": [
+        "netIncomeToCommon",
+        "tangibleCommonEquity",
+        "commonDividends",
+        "commonRepurchases",
+        "commonIssuance"
+      ]
+    },
+    {
+      "symbol": "SHSE:600036",
+      "name": "招商银行",
+      "market": "A-share",
+      "modelCovered": true,
+      "source": {
+        "provider": "Eastmoney annual statements via akshare",
+        "periodEnd": "2025-12-31",
+        "noticeDate": "2026-03-28 00:00:00"
+      },
+      "fieldStatus": {
+        "netIncomeToCommon": "requires-note",
+        "tangibleCommonEquity": "derived",
+        "commonDividends": "requires-note",
+        "commonRepurchases": "requires-note",
+        "commonIssuance": "requires-note"
+      },
+      "fields": {
+        "netIncomeToCommon": {
+          "status": "requires-note",
+          "method": "PARENT_NETPROFIT available but ordinary-common attribution requires other-equity-instrument distributions from notes",
+          "evidence": {
+            "parentNetProfit": 150181000000,
+            "netProfit": 151126000000,
+            "otherEquityTool": 177457000000
+          }
+        },
+        "tangibleCommonEquity": {
+          "status": "derived",
+          "value": 1079464000000,
+          "method": "TOTAL_PARENT_EQUITY - OTHER_EQUITY_TOOL - GOODWILL - INTANGIBLE_ASSET",
+          "evidence": {
+            "totalParentEquity": 1272875000000,
+            "otherEquityTool": 177457000000,
+            "goodwill": 9954000000,
+            "intangibleAssets": 6000000000
+          }
+        },
+        "commonDividends": {
+          "status": "requires-note",
+          "method": "annual feed has ASSIGN_DIVIDEND_PORFIT only (combined dividends/profit/interest distributions); common-cash-dividend split requires annual report/equity statement",
+          "evidence": {
+            "assignDividendProfit": 55445000000
+          }
+        },
+        "commonRepurchases": {
+          "status": "requires-note",
+          "method": "annual feed lacks a direct cash common-repurchase line; requires annual report/statement of changes in equity",
+          "evidence": {
+            "treasuryShares": null
+          }
+        },
+        "commonIssuance": {
+          "status": "requires-note",
+          "method": "annual feed lacks a direct common-share-issuance cash line; absence is not treated as zero",
+          "evidence": {
+            "receiveAddEquity": null,
+            "shareCapital": 25220000000
+          }
+        }
+      },
+      "manualExtractionRequired": [
+        "netIncomeToCommon",
+        "commonDividends",
+        "commonRepurchases",
+        "commonIssuance"
+      ]
+    },
+    {
+      "symbol": "SHSE:601166",
+      "name": "兴业银行",
+      "market": "A-share",
+      "modelCovered": true,
+      "source": {
+        "provider": "Eastmoney annual statements via akshare",
+        "periodEnd": "2025-12-31",
+        "noticeDate": "2026-03-27 00:00:00"
+      },
+      "fieldStatus": {
+        "netIncomeToCommon": "requires-note",
+        "tangibleCommonEquity": "derived",
+        "commonDividends": "requires-note",
+        "commonRepurchases": "requires-note",
+        "commonIssuance": "requires-note"
+      },
+      "fields": {
+        "netIncomeToCommon": {
+          "status": "requires-note",
+          "method": "PARENT_NETPROFIT available but ordinary-common attribution requires other-equity-instrument distributions from notes",
+          "evidence": {
+            "parentNetProfit": 77469000000,
+            "netProfit": 77854000000,
+            "otherEquityTool": 82612000000
+          }
+        },
+        "tangibleCommonEquity": {
+          "status": "derived",
+          "value": 817513000000,
+          "method": "TOTAL_PARENT_EQUITY - OTHER_EQUITY_TOOL - GOODWILL - INTANGIBLE_ASSET",
+          "evidence": {
+            "totalParentEquity": 901716000000,
+            "otherEquityTool": 82612000000,
+            "goodwill": 532000000,
+            "intangibleAssets": 1059000000
+          }
+        },
+        "commonDividends": {
+          "status": "requires-note",
+          "method": "annual feed has ASSIGN_DIVIDEND_PORFIT only (combined dividends/profit/interest distributions); common-cash-dividend split requires annual report/equity statement",
+          "evidence": {
+            "assignDividendProfit": 47291000000
+          }
+        },
+        "commonRepurchases": {
+          "status": "requires-note",
+          "method": "annual feed lacks a direct cash common-repurchase line; requires annual report/statement of changes in equity",
+          "evidence": {
+            "treasuryShares": null
+          }
+        },
+        "commonIssuance": {
+          "status": "requires-note",
+          "method": "annual feed lacks a direct common-share-issuance cash line; absence is not treated as zero",
+          "evidence": {
+            "receiveAddEquity": null,
+            "shareCapital": 21163000000
+          }
+        }
+      },
+      "manualExtractionRequired": [
+        "netIncomeToCommon",
+        "commonDividends",
+        "commonRepurchases",
+        "commonIssuance"
+      ]
+    },
+    {
+      "symbol": "SHSE:601288",
+      "name": "农业银行",
+      "market": "A-share",
+      "modelCovered": true,
+      "source": {
+        "provider": "Eastmoney annual statements via akshare",
+        "periodEnd": "2025-12-31",
+        "noticeDate": "2026-03-31 00:00:00"
+      },
+      "fieldStatus": {
+        "netIncomeToCommon": "requires-note",
+        "tangibleCommonEquity": "derived",
+        "commonDividends": "requires-note",
+        "commonRepurchases": "requires-note",
+        "commonIssuance": "requires-note"
+      },
+      "fields": {
+        "netIncomeToCommon": {
+          "status": "requires-note",
+          "method": "PARENT_NETPROFIT available but ordinary-common attribution requires other-equity-instrument distributions from notes",
+          "evidence": {
+            "parentNetProfit": 291041000000,
+            "netProfit": 292003000000,
+            "otherEquityTool": 470000000000
+          }
+        },
+        "tangibleCommonEquity": {
+          "status": "derived",
+          "value": 2727408000000,
+          "method": "TOTAL_PARENT_EQUITY - OTHER_EQUITY_TOOL - GOODWILL - INTANGIBLE_ASSET",
+          "evidence": {
+            "totalParentEquity": 3237182000000,
+            "otherEquityTool": 470000000000,
+            "goodwill": 10921000000,
+            "intangibleAssets": 28853000000
+          }
+        },
+        "commonDividends": {
+          "status": "requires-note",
+          "method": "annual feed has ASSIGN_DIVIDEND_PORFIT only (combined dividends/profit/interest distributions); common-cash-dividend split requires annual report/equity statement",
+          "evidence": {
+            "assignDividendProfit": 232861000000
+          }
+        },
+        "commonRepurchases": {
+          "status": "requires-note",
+          "method": "annual feed lacks a direct cash common-repurchase line; requires annual report/statement of changes in equity",
+          "evidence": {
+            "treasuryShares": null
+          }
+        },
+        "commonIssuance": {
+          "status": "requires-note",
+          "method": "annual feed lacks a direct common-share-issuance cash line; absence is not treated as zero",
+          "evidence": {
+            "receiveAddEquity": null,
+            "shareCapital": 349983000000
+          }
+        }
+      },
+      "manualExtractionRequired": [
+        "netIncomeToCommon",
+        "commonDividends",
+        "commonRepurchases",
+        "commonIssuance"
+      ]
+    },
+    {
+      "symbol": "SHSE:601328",
+      "name": "交通银行",
+      "market": "A-share",
+      "modelCovered": true,
+      "source": {
+        "provider": "Eastmoney annual statements via akshare",
+        "periodEnd": "2025-12-31",
+        "noticeDate": "2026-03-28 00:00:00"
+      },
+      "fieldStatus": {
+        "netIncomeToCommon": "requires-note",
+        "tangibleCommonEquity": "requires-note",
+        "commonDividends": "requires-note",
+        "commonRepurchases": "requires-note",
+        "commonIssuance": "requires-note"
+      },
+      "fields": {
+        "netIncomeToCommon": {
+          "status": "requires-note",
+          "method": "PARENT_NETPROFIT available but ordinary-common attribution requires other-equity-instrument distributions from notes",
+          "evidence": {
+            "parentNetProfit": 95622000000,
+            "netProfit": 96514000000,
+            "otherEquityTool": 126450000000
+          }
+        },
+        "tangibleCommonEquity": {
+          "status": "requires-note",
+          "method": "one or more TCE components absent in the annual standardized feed",
+          "evidence": {
+            "totalParentEquity": 1269232000000,
+            "otherEquityTool": 126450000000,
+            "goodwill": null,
+            "intangibleAssets": 4820000000
+          }
+        },
+        "commonDividends": {
+          "status": "requires-note",
+          "method": "annual feed has ASSIGN_DIVIDEND_PORFIT only (combined dividends/profit/interest distributions); common-cash-dividend split requires annual report/equity statement",
+          "evidence": {
+            "assignDividendProfit": 57404000000
+          }
+        },
+        "commonRepurchases": {
+          "status": "requires-note",
+          "method": "annual feed lacks a direct cash common-repurchase line; requires annual report/statement of changes in equity",
+          "evidence": {
+            "treasuryShares": null
+          }
+        },
+        "commonIssuance": {
+          "status": "requires-note",
+          "method": "annual feed lacks a direct common-share-issuance cash line; absence is not treated as zero",
+          "evidence": {
+            "receiveAddEquity": null,
+            "shareCapital": 88364000000
+          }
+        }
+      },
+      "manualExtractionRequired": [
+        "netIncomeToCommon",
+        "tangibleCommonEquity",
+        "commonDividends",
+        "commonRepurchases",
+        "commonIssuance"
+      ]
+    },
+    {
+      "symbol": "SHSE:601398",
+      "name": "工商银行",
+      "market": "A-share",
+      "modelCovered": true,
+      "source": {
+        "provider": "Eastmoney annual statements via akshare",
+        "periodEnd": "2025-12-31",
+        "noticeDate": "2026-03-28 00:00:00"
+      },
+      "fieldStatus": {
+        "netIncomeToCommon": "requires-note",
+        "tangibleCommonEquity": "requires-note",
+        "commonDividends": "requires-note",
+        "commonRepurchases": "requires-note",
+        "commonIssuance": "requires-note"
+      },
+      "fields": {
+        "netIncomeToCommon": {
+          "status": "requires-note",
+          "method": "PARENT_NETPROFIT available but ordinary-common attribution requires other-equity-instrument distributions from notes",
+          "evidence": {
+            "parentNetProfit": 368562000000,
+            "netProfit": 370766000000,
+            "otherEquityTool": 384657000000
+          }
+        },
+        "tangibleCommonEquity": {
+          "status": "requires-note",
+          "method": "one or more TCE components absent in the annual standardized feed",
+          "evidence": {
+            "totalParentEquity": 4244259000000,
+            "otherEquityTool": 384657000000,
+            "goodwill": null,
+            "intangibleAssets": null
+          }
+        },
+        "commonDividends": {
+          "status": "requires-note",
+          "method": "annual feed has ASSIGN_DIVIDEND_PORFIT only (combined dividends/profit/interest distributions); common-cash-dividend split requires annual report/equity statement",
+          "evidence": {
+            "assignDividendProfit": 190922000000
+          }
+        },
+        "commonRepurchases": {
+          "status": "requires-note",
+          "method": "annual feed lacks a direct cash common-repurchase line; requires annual report/statement of changes in equity",
+          "evidence": {
+            "treasuryShares": null
+          }
+        },
+        "commonIssuance": {
+          "status": "requires-note",
+          "method": "annual feed lacks a direct common-share-issuance cash line; absence is not treated as zero",
+          "evidence": {
+            "receiveAddEquity": null,
+            "shareCapital": 356407000000
+          }
+        }
+      },
+      "manualExtractionRequired": [
+        "netIncomeToCommon",
+        "tangibleCommonEquity",
+        "commonDividends",
+        "commonRepurchases",
+        "commonIssuance"
+      ]
+    },
+    {
+      "symbol": "SHSE:601939",
+      "name": "建设银行",
+      "market": "A-share",
+      "modelCovered": true,
+      "source": {
+        "provider": "Eastmoney annual statements via akshare",
+        "periodEnd": "2025-12-31",
+        "noticeDate": "2026-03-28 00:00:00"
+      },
+      "fieldStatus": {
+        "netIncomeToCommon": "requires-note",
+        "tangibleCommonEquity": "derived",
+        "commonDividends": "requires-note",
+        "commonRepurchases": "requires-note",
+        "commonIssuance": "requires-note"
+      },
+      "fields": {
+        "netIncomeToCommon": {
+          "status": "requires-note",
+          "method": "PARENT_NETPROFIT available but ordinary-common attribution requires other-equity-instrument distributions from notes",
+          "evidence": {
+            "parentNetProfit": 338906000000,
+            "netProfit": 339790000000,
+            "otherEquityTool": 199977000000
+          }
+        },
+        "tangibleCommonEquity": {
+          "status": "derived",
+          "value": 3455407000000,
+          "method": "TOTAL_PARENT_EQUITY - OTHER_EQUITY_TOOL - GOODWILL - INTANGIBLE_ASSET",
+          "evidence": {
+            "totalParentEquity": 3663411000000,
+            "otherEquityTool": 199977000000,
+            "goodwill": 2416000000,
+            "intangibleAssets": 5611000000
+          }
+        },
+        "commonDividends": {
+          "status": "requires-note",
+          "method": "annual feed has ASSIGN_DIVIDEND_PORFIT only (combined dividends/profit/interest distributions); common-cash-dividend split requires annual report/equity statement",
+          "evidence": {
+            "assignDividendProfit": 139274000000
+          }
+        },
+        "commonRepurchases": {
+          "status": "requires-note",
+          "method": "annual feed lacks a direct cash common-repurchase line; requires annual report/statement of changes in equity",
+          "evidence": {
+            "treasuryShares": null
+          }
+        },
+        "commonIssuance": {
+          "status": "requires-note",
+          "method": "annual feed lacks a direct common-share-issuance cash line; absence is not treated as zero",
+          "evidence": {
+            "receiveAddEquity": null,
+            "shareCapital": 261600000000
+          }
+        }
+      },
+      "manualExtractionRequired": [
+        "netIncomeToCommon",
+        "commonDividends",
+        "commonRepurchases",
+        "commonIssuance"
+      ]
+    },
+    {
+      "symbol": "SHSE:601988",
+      "name": "中国银行",
+      "market": "A-share",
+      "modelCovered": true,
+      "source": {
+        "provider": "Eastmoney annual statements via akshare",
+        "periodEnd": "2025-12-31",
+        "noticeDate": "2026-03-31 00:00:00"
+      },
+      "fieldStatus": {
+        "netIncomeToCommon": "requires-note",
+        "tangibleCommonEquity": "derived",
+        "commonDividends": "requires-note",
+        "commonRepurchases": "requires-note",
+        "commonIssuance": "requires-note"
+      },
+      "fields": {
+        "netIncomeToCommon": {
+          "status": "requires-note",
+          "method": "PARENT_NETPROFIT available but ordinary-common attribution requires other-equity-instrument distributions from notes",
+          "evidence": {
+            "parentNetProfit": 243021000000,
+            "netProfit": 257936000000,
+            "otherEquityTool": 369953000000
+          }
+        },
+        "tangibleCommonEquity": {
+          "status": "derived",
+          "value": 2658982000000,
+          "method": "TOTAL_PARENT_EQUITY - OTHER_EQUITY_TOOL - GOODWILL - INTANGIBLE_ASSET",
+          "evidence": {
+            "totalParentEquity": 3064044000000,
+            "otherEquityTool": 369953000000,
+            "goodwill": 2757000000,
+            "intangibleAssets": 32352000000
+          }
+        },
+        "commonDividends": {
+          "status": "requires-note",
+          "method": "annual feed has ASSIGN_DIVIDEND_PORFIT only (combined dividends/profit/interest distributions); common-cash-dividend split requires annual report/equity statement",
+          "evidence": {
+            "assignDividendProfit": 152121000000
+          }
+        },
+        "commonRepurchases": {
+          "status": "requires-note",
+          "method": "annual feed lacks a direct cash common-repurchase line; requires annual report/statement of changes in equity",
+          "evidence": {
+            "treasuryShares": null
+          }
+        },
+        "commonIssuance": {
+          "status": "requires-note",
+          "method": "annual feed lacks a direct common-share-issuance cash line; absence is not treated as zero",
+          "evidence": {
+            "receiveAddEquity": null,
+            "shareCapital": 322212000000
+          }
+        }
+      },
+      "manualExtractionRequired": [
+        "netIncomeToCommon",
+        "commonDividends",
+        "commonRepurchases",
+        "commonIssuance"
+      ]
+    },
+    {
+      "symbol": "SZSE:000001",
+      "name": "平安银行",
+      "market": "A-share",
+      "modelCovered": true,
+      "source": {
+        "provider": "Eastmoney annual statements via akshare",
+        "periodEnd": "2025-12-31",
+        "noticeDate": "2026-03-21 00:00:00"
+      },
+      "fieldStatus": {
+        "netIncomeToCommon": "requires-note",
+        "tangibleCommonEquity": "derived",
+        "commonDividends": "requires-note",
+        "commonRepurchases": "requires-note",
+        "commonIssuance": "requires-note"
+      },
+      "fields": {
+        "netIncomeToCommon": {
+          "status": "requires-note",
+          "method": "PARENT_NETPROFIT available but ordinary-common attribution requires other-equity-instrument distributions from notes",
+          "evidence": {
+            "parentNetProfit": 42633000000,
+            "netProfit": 42633000000,
+            "otherEquityTool": 99953000000
+          }
+        },
+        "tangibleCommonEquity": {
+          "status": "derived",
+          "value": 437903000000,
+          "method": "TOTAL_PARENT_EQUITY - OTHER_EQUITY_TOOL - GOODWILL - INTANGIBLE_ASSET",
+          "evidence": {
+            "totalParentEquity": 551184000000,
+            "otherEquityTool": 99953000000,
+            "goodwill": 7568000000,
+            "intangibleAssets": 5760000000
+          }
+        },
+        "commonDividends": {
+          "status": "requires-note",
+          "method": "annual feed has ASSIGN_DIVIDEND_PORFIT only (combined dividends/profit/interest distributions); common-cash-dividend split requires annual report/equity statement",
+          "evidence": {
+            "assignDividendProfit": 18506000000
+          }
+        },
+        "commonRepurchases": {
+          "status": "requires-note",
+          "method": "annual feed lacks a direct cash common-repurchase line; requires annual report/statement of changes in equity",
+          "evidence": {
+            "treasuryShares": null
+          }
+        },
+        "commonIssuance": {
+          "status": "requires-note",
+          "method": "annual feed lacks a direct common-share-issuance cash line; absence is not treated as zero",
+          "evidence": {
+            "receiveAddEquity": null,
+            "shareCapital": 19406000000
+          }
+        }
+      },
+      "manualExtractionRequired": [
+        "netIncomeToCommon",
+        "commonDividends",
+        "commonRepurchases",
+        "commonIssuance"
+      ]
+    }
+  ]
+}

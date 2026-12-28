@@ -63,6 +63,8 @@
 
 2026-12-28 的入口数据可得性：47/47 上市行的快照 annual 序列最后期间均为 2025-12；42 个发行人都在当前 v4 residual 银行样本内；模型输入完整的上市行为 46/47。以上只是 pre-outcome 数据覆盖，不是验证结果。
 
+后续 FY2025 源字段审计见 [V4_BANK_RESIDUAL_INCOME_FY2025_SOURCE_FIELD_AUDIT_2026-12-28.md](V4_BANK_RESIDUAL_INCOME_FY2025_SOURCE_FIELD_AUDIT_2026-12-28.md)：按 42 个发行人检查最新已完成年度报告（FY2025，入场前）在标准数据源中的字段可得性；只有 3/42 个发行人可由标准源直接/派生得到全部五个字段（BNY、COF、USB），39/42 至少一个字段需要从 first-filed 年报/附注/权益变动表提取。该审计不改变冻结协议、样本或读取日，也不是 outcome。
+
 ## 6. 未来结果如何回答四个问题
 
 评分器 `scoreBankValidation()` 和协议中的结果 schema 固定输出：

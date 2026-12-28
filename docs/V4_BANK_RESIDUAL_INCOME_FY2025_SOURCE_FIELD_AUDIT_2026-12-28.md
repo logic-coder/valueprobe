@@ -1,0 +1,66 @@
+# v4 银行 residual-income 1–3 年 outcome 的 FY2025 源字段可得性审计（2026-12-28）
+
+状态：**入场前数据源可得性审计**。它只检查 FY2025 已完成年度报告在公开标准数据源中的字段覆盖，不读取、不评分 FY2027–FY2029 outcome；不修改已冻结的银行验证协议、十年探索性协议、30 信号、公开主张或 23 条历史现金流序列。
+
+## 1. 目的
+
+冻结的银行验证协议要求 1–3 年普通股净利润、期初 TCE、TCE 增长、普通股现金股利、普通股回购和发行。未来三年结果必须来自 first-filed 年度报告。为提前识别采集风险和需要人工/附注提取的字段，本次用 42 个 canonical 发行人（31 美国、10 A 股、1 汇丰）最新已完成的 **FY2025** 做源字段审计。FY2025 在决策日 2026-12-28 之前，是入场前数据，不是验证 outcome。
+
+## 2. 方法与源
+
+- 美国 31 家：SEC companyfacts，按 2025-12-31 期间、2026 年首次提交的 10-K 选择最早 filed fact；优先直接标签，缺失时尝试明确披露的备选标签并标注 derived/requires-note。
+- A 股 10 家：akshare/Eastmoney 年度资产负债表、利润表、现金流量表（2025-12-31，年报公告日多为 2026-03-21/31）。
+- 汇丰（HKSE:00005）：akshare/Eastmoney 年度三表（2025-12-31）；该源 2025 资产负债表只返回部分项目。
+- 状态定义：`direct` = 源中明确列示；`derived` = 由明确列示的源项目按固定算式得到；`requires-note` = 标准源没有可直接归属于协议定义的项目，必须从 first-filed 年度报告附注/权益变动表/现金流量表取得并核对。`requires-note` 不等于数据不存在，更不等于零。
+- 审计对象为 42 个 issuer cluster；5 个 A/H 双重上市的 H 行与 A 行共享同一经济结果，不另作独立审计。
+
+## 3. 覆盖结果
+
+| 字段 | 美国 31 direct/derived/requires-note | A 股 10 direct/derived/requires-note | 汇丰 1 direct/derived/requires-note | 合计 42 direct/derived/requires-note |
+| --- | ---: | ---: | ---: | ---: |
+| 普通股净利润 | 29 / 1 / 1 | 0 / 0 / 10 | 0 / 0 / 1 | **29 / 1 / 12** |
+| 有形普通股权益（TCE） | 0 / 21 / 10 | 0 / 7 / 3 | 0 / 0 / 1 | **0 / 28 / 14** |
+| 普通股现金股利 | 18 / 0 / 13 | 0 / 0 / 10 | 0 / 0 / 1 | **18 / 0 / 24** |
+| 普通股回购 | 28 / 0 / 3 | 0 / 0 / 10 | 1 / 0 / 0 | **29 / 0 / 13** |
+| 普通股发行 | 10 / 0 / 21 | 0 / 0 / 10 | 1 / 0 / 0 | **11 / 0 / 31** |
+
+- **五个字段全部可由标准源直接/派生得到：仅 3/42 个发行人**（NYSE:BNY、NYSE:COF、NYSE:USB）；其余 **39/42 至少一个字段 requires-note**。
+- 标准源覆盖表明仅靠自动化的标准数据源远不足够；但协议本来就以 first-filed 年度报告为最终来源，所以这不是“验证不能做”，而是明确了必须提前完成的附注提取工作。
+
+## 4. 分市场缺口
+
+### 美国（31）
+
+- 普通股净利润：29 direct + 1 derived，CBSH 缺 preferred attribution 证据需附注。
+- TCE：21 derived，10 requires-note（BOKF、CBSH、NTRS、VLY、FNB、HOMB、PNC、SSB、STT、WFC）；主要缺 preferred carrying value、商誉/无形资产组合或零值证据。
+- 普通股现金股利：18 direct，13 requires-note（CBSH、FCNCA、UMBF、AXP、BAC、C、FITB、JPM、KEY、PB、SCHW、STT、WAL）；公司常只给 total dividends + 优先股股利/或仅宣告股利，需拆分实际普通股现金股利。
+- 普通股回购：28 direct，HBAN、KEY、PNFP requires-note。
+- 普通股发行：10 direct，21 requires-note；缺标签不等于零，需从 10-K 现金/权益变动表确认。
+
+例：JPM 的 FY2025 TCE 可由 parent common equity − goodwill − intangibles 派生，但 `PaymentsOfDividends` 未直接拆分普通/优先现金股利，且无普通股发行现金标签，因此这两个字段 requires-note。
+
+### A 股（10）
+
+- TCE 可由 `TOTAL_PARENT_EQUITY − OTHER_EQUITY_TOOL − GOODWILL − INTANGIBLE_ASSET` 得到的有 7 家；600016、601328、601398 的 GOODWILL/INTANGIBLE 标签缺失，requires-note。
+- 普通股净利润：`PARENT_NETPROFIT` 都有，但其他权益工具（优先股/永续债）持有者分配需从年报附注取得，全部 10 家 requires-note。
+- 普通股股利：年度源只有 `ASSIGN_DIVIDEND_PORFIT`（分配股利、利润或偿付利息的合并口径），无法分离普通股现金股利，10 家 requires-note。
+- 普通股回购、发行：标准年度三表无可用直接现金行，10 家 requires-note；`TREASURY_SHARES`、`RECEIVE_ADD_EQUITY` 多为空，不能填零。
+
+### 汇丰（1）
+
+- 2025 年源有 `股东应占溢利`、`归属于母公司股东权益`、`回购股份`、`发行股份`；但 2025 年源缺少优先股/其他权益工具分配、`其他权益工具`、`无形资产`、`商誉` 等所需项目，普通股净利润、TCE、普通股股利均 requires-note。需用 first-filed 20-F/港交所年报核对。
+
+## 5. 对冻结协议的影响
+
+- **不改变** outcome 定义、样本、最小 30 家、读取日或任何冻结协议；本次没有读取或评分任何 FY2027–FY2029 outcome。
+- 结论是执行风险：若只依赖标准数据源，42 个发行人只有 3 个五字段齐全；剩下 39 个需要 first-filed 年报/附注人工或半自动提取。按协议规定，如果附注也无法证实任一成分，该 horizon 仍必须 unresolved，不能零填。
+- 需要在 2028-05-01 第一次读取前完成 FY2026 基线 + 至少足够达到 30 个 paired 发行人的 FY2027–FY2029 outcome 提取；提取表必须保存申报 accession/form/filed、来源行和字段映射。
+- 建议的 pre-outcome 采集顺序：先按市场上表列出的缺失字段建提取模板；美国从 10-K 的 balance sheet/cash flow/equity statement 取；A 股从年报权益变动表、现金流量表补充资料和优先股/永续债附注取；汇丰用 20-F。所有“缺少该行”必须先从财报确认是否明确为零，再决定记为 0 或 unresolved。
+
+## 6. 文件
+
+- 审计 evidence：`docs/evidence/v4-bank-residual-income-outcome-source-audit-2025.json`（42 个发行人逐字段状态、方法、可用值/证据）
+- 冻结银行验证报告：`docs/V4_BANK_RESIDUAL_INCOME_INDEPENDENT_VALIDATION_2026-12-28.md`
+- 冻结协议：`scripts/research/v4-bank-residual-income-validation-protocol-2026-12-28.json`
+
+本审计不读取/评分结果期 outcome；当前没有“比简单基准好多少”或“最差一成有多差”的数值，最早仍为 2028-05-01。
