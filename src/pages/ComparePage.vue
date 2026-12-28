@@ -75,6 +75,7 @@
           </table>
         <p v-if="rows.length === 1" class="empty-state__next muted">{{ t('compare_one') }}</p>
         </div>
+        <p class="faint wl__note">{{ t('list_margin_note') }}</p>
         <p class="faint cmp__note">{{ t('compare_note') }}</p>
       </div>
     </section>

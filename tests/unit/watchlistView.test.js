@@ -68,3 +68,23 @@ it.each(['scenario', 'non-comparable'])('keeps %s estimates out of margin displa
     comparisonEligible: false,
   })
 })
+
+it('labels a refused entry as having no published value in list pages', () => {
+  const released = comparableEntry({
+    status: 'refused', value: null, marginOfSafety: null, price: 10, priceDate: null,
+    inputs: { currency: 'CNY', reportingCurrency: 'CNY', perShareCurrency: 'CNY', comparability: 'refused', pointEstimateAllowed: false },
+    reasons: ['NON_POSITIVE_BASE'],
+  })
+  const row = publishedRow({ name: 'X', currency: '¥' }, released, String)
+  expect(row).toMatchObject({ fairValue: null, mos: null, comparisonLabel: 'policy_refused_title', comparisonEligible: false, pointEstimateAllowed: false })
+})
+
+it('shows a cash-flow scenario value consistently and explains its missing margin label', () => {
+  const released = comparableEntry({
+    price: 10, priceDate: null, value: 12, marginOfSafety: null, scenarioMarginOfSafety: -20,
+    inputs: { currency: 'USD', reportingCurrency: 'USD', perShareCurrency: 'USD', comparability: 'scenario', pointEstimateAllowed: false },
+    comparisonStatus: 'cash_scenario',
+  })
+  const row = publishedRow({ name: 'X', currency: '$' }, released, String)
+  expect(row).toMatchObject({ fairValue: 12, mos: null, comparisonLabel: 'comparison_short_cash_scenario', comparisonEligible: false })
+})

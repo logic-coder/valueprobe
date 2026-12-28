@@ -72,6 +72,25 @@ describe('legal messages', () => {
     expect(legalMessages['en-us'].disc_estimate.toLowerCase()).toContain('not investment advice')
   })
 
+  it('keeps the caps and caveats when warnings and method copy are written more plainly', () => {
+    const zh = legalMessages['zh-hans']
+    const zhUi = JSON.parse(read('src/i18n/zh-Hans.json'))
+    expect(zh.warning_NO_WINDOW_ZERO_START).toContain('标准化每股币种的默认终值增速')
+    expect(zh.warning_NO_WINDOW_ZERO_START).toContain('人民币 3%，美元与港币 4%')
+    expect(zh.warning_NO_WINDOW_ZERO_START).toContain('0% 只用于起点')
+    expect(zh.warning_SHORT_HISTORY).toContain('15%')
+    expect(zh.warning_SHORT_HISTORY).toContain('五年窗口')
+    expect(zh.method_rule_growth).toContain('10% 上限')
+    expect(zh.method_rule_growth).toContain('负窗口按 0%')
+    expect(zh.method_rule_growth).toContain('一年增速只供对照，不进入发布值')
+    expect(zhUi.stress_owner_note).toContain('3 个百分点')
+    expect(zhUi.stress_owner_note).toContain('正数说明估值高于市价，负数说明低于市价')
+    expect(zhUi.stress_bank_note).toContain('1 个百分点')
+    expect(zhUi.signals_lead).toContain('v4 和 v3 都可比')
+    expect(zhUi.signals_lead).toContain('安全边际都达到 10%')
+    expect(zhUi.signals_lead).toContain('v3 回退值')
+  })
+
   it('describes the cash base and uncertain-growth terminal without overstating them', () => {
     const zh = legalMessages['zh-hans']
     const en = legalMessages['en-us']

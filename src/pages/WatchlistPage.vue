@@ -68,6 +68,7 @@
           </tbody>
         </table>
         <p v-if="store.symbols.length === 1" class="empty-state__next muted">{{ t('watchlist_one') }}</p>
+        <p class="faint wl__note">{{ t('list_margin_note') }}</p>
         </div>
       </div>
     </section>

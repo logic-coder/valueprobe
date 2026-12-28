@@ -29,12 +29,16 @@ export function publishedRow (row, entry, translate, unavailable = false) {
     quoteNote: status === 'dated' ? '' : translate('quote_' + status),
     pe: sameQuote ? row.pe : null,
     pb: sameQuote ? row.pb : null,
-    fairValue: entry.comparisonStatus === 'cash_scenario' ? null : entry.value,
+    fairValue: entry.value,
     mos: comparison.eligible ? entry.marginOfSafety : null,
     scenarioMarginOfSafety: comparison.eligible ? null : (entry.scenarioMarginOfSafety ?? null),
-    comparisonLabel: entry.inputs.comparability && entry.inputs.comparability !== 'comparable'
-      ? translate('comparability_' + entry.inputs.comparability.replace('-', '_'))
-      : entry.comparisonStatus ? translate('comparison_short_' + entry.comparisonStatus) : '',
+    comparisonLabel: entry.status !== 'ok' || !Number.isFinite(entry.value)
+      ? translate('policy_refused_title')
+      : entry.comparisonStatus
+        ? translate('comparison_short_' + entry.comparisonStatus)
+      : entry.inputs.comparability && entry.inputs.comparability !== 'comparable'
+        ? translate('comparability_' + entry.inputs.comparability.replace('-', '_'))
+        : '',
     pointEstimateAllowed: model.eligible,
     comparisonEligible: comparison.eligible,
     comparisonReasons: comparison.reasons,
