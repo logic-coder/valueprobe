@@ -108,13 +108,13 @@ export function buildReconciliation () {
     }
   })
   const changesWithImpact = FIRST_FILED_CHANGES.map((row) => ({ ...row }))
-  const oldH5Cases = oldDist
+  const oldH5DistributionCases = oldDiagnostic.metrics?.['5']?.distributions?.cases ?? []
   const summary = {
     fullWindowBanks: banks.length,
     mergerTargetBanks: MERGER_TARGETS.length,
     baseYear: 2014,
     horizonYear: 2019,
-    firstFilingFieldChanges: changesWithImpact.length,
+    firstFiledExampleCount: changesWithImpact.length,
     h5EarningsAndCapitalErrorsUnchangedForAuditedBanks: banks.every((bank) => (bank.oldDiagnostic.capitalActualPct === null || Math.abs(bank.oldDiagnostic.capitalActualPct - bank.totalCapitalGrowthPct) < 0.0001) && (bank.oldDiagnostic.earningsActualPct === null || Math.abs(bank.oldDiagnostic.earningsActualPct - bank.actualEarningsPct) < 0.0001)),
     oldH5DistributionCasesAmongAuditedBanks: banks.filter((bank) => bank.oldDiagnostic.distributionActualPct !== null).map((bank) => bank.symbol),
     correctedH5DistributionCasesAmongAuditedBanks: banks.filter((bank) => bank.actualDistributionsPct !== null).length,
@@ -122,7 +122,7 @@ export function buildReconciliation () {
     conventionShiftRangePp: [round(Math.min(...banks.map((bank) => bank.errorConventionShiftPp)), 4), round(Math.max(...banks.map((bank) => bank.errorConventionShiftPp)), 4)],
     inputBookMinusReportedRangePct: [round(Math.min(...banks.map((bank) => bank.inputMinusReportedBookPct)), 4), round(Math.max(...banks.map((bank) => bank.inputMinusReportedBookPct)), 4)],
     oldH5DistributionTotalAcross38: oldDiagnostic.metrics?.['5']?.distributions?.nRows ?? null,
-    oldH5DistributionMembers: oldH5Cases.size ? [...oldH5Cases.values()].map((row) => row.ticker + '@' + row.baseYear) : [],
+    oldH5DistributionMembers: oldH5DistributionCases.map((row) => row.ticker + '@' + row.baseYear),
   }
   return {
     schemaVersion: 1,
@@ -144,8 +144,10 @@ export function buildReconciliation () {
       'Development-only re-use of the 2014/2015 cohorts already consumed by v4 research; not independent and not evidence for a public claim.',
       'Sample is seven full 2014-2019 banks plus two merger-target exits, selected ex ante for normal operations, buybacks and M&A coverage; it is not a random sample.',
       'First-filed statement extraction requires field-by-field statement mapping; tags that exist only in later comparative columns are not substitutes. Cash-flow mapping choices are documented per bank and some items remain non-comparable.',
-      'Per-share TCE uses period-end common shares; CBSH is adjusted for its five 5% stock dividends (factor 1.05^5). Acquisitions are shown separately in the share bridge.',
+      'Per-share TCE uses cover-page common shares outstanding from the first-filed Form 10-K, not period-end weighted shares; CBSH is adjusted for its five 5% stock dividends (factor 1.05^5). Acquisitions are shown separately in the share bridge.',
       'No outcome from the withdrawn 2027-2029 window was read. The figures here are historical development reconciliations only.',
+      'Not every bank-year-field has per-field accession provenance. Most summarized amounts are hard-coded constants in the script; deterministic rebuild checks consistency with those constants, not complete source coverage.',
+      'firstFiledExamples lists five highlighted corrections, not every bank-year change. Per-bank cash-flow and acquisition notes describe mapping choices but are not a full field-by-year source ledger.',
     ],
   }
 }

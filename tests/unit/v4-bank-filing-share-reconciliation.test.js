@@ -33,7 +33,8 @@ describe('bank first-filed and per-share reconciliation', () => {
     expect(snv2016.impact).toContain('-0.4576pp')
     const snv2018 = reconciliation.firstFiledExamples.find((row) => row.symbol === 'SNV' && row.fiscalYear === 2018)
     expect(snv2018).toMatchObject({ oldValue: 2861397000, firstFiledValue: 2871272000 })
-    expect(reconciliation.summary.firstFilingFieldChanges).toBe(5)
+    expect(reconciliation.summary.firstFiledExampleCount).toBe(5)
+    expect(reconciliation.summary.oldH5DistributionMembers).toEqual(['CFR@2012', 'SNV@2014', 'VLY@2014', 'BNY@2014', 'RF@2014'])
   })
 
   it('reconciles shares, acquisitions, split factor and total/per-share growth for each bank', () => {
@@ -108,7 +109,9 @@ describe('entry-only bank design precheck', () => {
     expect(precheck.summary.h3.earningsPctOfBeginningBook.median).toBe(0.5782)
     expect(precheck.summary.h3.capitalGrowthPct.median).toBe(0.9)
     expect(precheck.summary.h10.earningsPctOfBeginningBook.median).toBe(16.1394)
-    expect(precheck.summary.preEntryRoeVolatilityPp).toMatchObject({ n: 41, median: 3.8228, p90: 9.9371 })
+    expect(precheck.summary.preEntryRoeVolatilityPp).toMatchObject({ n: 41, median: 3.82, p90: 9.9371 })
+    expect(precheck.method.noiseProxy).toContain('not treated as zero')
+    expect(precheck.method.noiseProxy).toContain('at least three usable annual observations')
     expect(precheck.summary.baseChoiceDifferencePp.latestFyEps.median).toBe(0.8743)
     expect(precheck.summary.baseChoiceDifferencePp.fiveYearMedianEps.median).toBe(0.7482)
     expect(precheck.summary.baseChoiceDifferencePp.trailingTwelveMonthsEps.median).toBe(2.146)

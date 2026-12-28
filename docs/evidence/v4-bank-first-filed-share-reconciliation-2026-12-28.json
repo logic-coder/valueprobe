@@ -14,7 +14,7 @@
     "mergerTargetBanks": 2,
     "baseYear": 2014,
     "horizonYear": 2019,
-    "firstFilingFieldChanges": 5,
+    "firstFiledExampleCount": 5,
     "h5EarningsAndCapitalErrorsUnchangedForAuditedBanks": true,
     "oldH5DistributionCasesAmongAuditedBanks": [
       "BNY",
@@ -36,6 +36,7 @@
     ],
     "oldH5DistributionTotalAcross38": 5,
     "oldH5DistributionMembers": [
+      "CFR@2012",
       "SNV@2014",
       "VLY@2014",
       "BNY@2014",
@@ -571,8 +572,10 @@
     "Development-only re-use of the 2014/2015 cohorts already consumed by v4 research; not independent and not evidence for a public claim.",
     "Sample is seven full 2014-2019 banks plus two merger-target exits, selected ex ante for normal operations, buybacks and M&A coverage; it is not a random sample.",
     "First-filed statement extraction requires field-by-field statement mapping; tags that exist only in later comparative columns are not substitutes. Cash-flow mapping choices are documented per bank and some items remain non-comparable.",
-    "Per-share TCE uses period-end common shares; CBSH is adjusted for its five 5% stock dividends (factor 1.05^5). Acquisitions are shown separately in the share bridge.",
-    "No outcome from the withdrawn 2027-2029 window was read. The figures here are historical development reconciliations only."
+    "Per-share TCE uses cover-page common shares outstanding from the first-filed Form 10-K, not period-end weighted shares; CBSH is adjusted for its five 5% stock dividends (factor 1.05^5). Acquisitions are shown separately in the share bridge.",
+    "No outcome from the withdrawn 2027-2029 window was read. The figures here are historical development reconciliations only.",
+    "Not every bank-year-field has per-field accession provenance. Most summarized amounts are hard-coded constants in the script; deterministic rebuild checks consistency with those constants, not complete source coverage.",
+    "firstFiledExamples lists five highlighted corrections, not every bank-year change. Per-bank cash-flow and acquisition notes describe mapping choices but are not a full field-by-year source ledger."
   ],
   "inputFingerprintSha256": "36298a20e354107fd5c8a1ec606152872fdd0656aa65422b9465524ef5c427b8"
 }

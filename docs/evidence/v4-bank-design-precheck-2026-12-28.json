@@ -10,8 +10,8 @@
   "method": {
     "entryInputs": "public/data/intrinsic/v4.json bank inputs at 2026-12-24/28; 41 model-covered primary issuers",
     "forecastDifference": "absolute difference between model and constant-driver benchmark cumulative forecasts, entry inputs only, horizons 1/2/3/5/10; percentage points of opening book equity",
-    "noiseProxy": "within-bank standard deviation of annual ROE (eps_without_nri / book_value_per_share) over up to six pre-entry annual observations from public snapshots; 41 banks",
-    "baseBenchmark": "absolute difference between v4 normalized base EPS and latest FY EPS / latest TTM EPS / five-year median annual EPS, divided by entry tangible book per share"
+    "noiseProxy": "within-bank standard deviation of annual ROE (eps_without_nri / book_value_per_share) over up to six pre-entry annual observations from public snapshots; years with null or non-numeric EPS or book value are skipped, not treated as zero; at least three usable annual observations are required; 41 banks",
+    "baseBenchmark": "absolute difference between v4 normalized base EPS and latest FY EPS / latest TTM EPS / five-year median annual EPS, divided by entry tangible book per share; an even-count median averages the two middle values"
   },
   "sample": {
     "verifiedFreshIndependentIssuers": 0,
@@ -797,8 +797,8 @@
     },
     "preEntryRoeVolatilityPp": {
       "n": 41,
-      "median": 3.8228,
-      "mean": 4.3143,
+      "median": 3.82,
+      "mean": 4.2255,
       "p90": 9.9371,
       "max": 16.7989
     },
@@ -841,7 +841,7 @@
   "limitations": [
     "Precheck uses entry inputs and pre-entry history only; no FY2027-FY2029 outcome was read.",
     "Forecast difference is mechanical model-vs-benchmark difference, not accuracy; accuracy requires outcomes and an independent sample.",
-    "The ROE-volatility proxy is not a full earnings-model noise model; it is a transparent pre-entry scale check.",
+    "The H3-vs-ROE comparison is a transparent pre-entry scale check, not a formal statistical power calculation; the binding blocker remains that no fresh independent sample exists.",
     "No fresh independent sample currently exists in the repository, so the pass/fail verdict is expected to be fail regardless of the mechanical metrics."
   ]
 }

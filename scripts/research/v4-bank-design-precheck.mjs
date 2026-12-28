@@ -19,6 +19,11 @@ const HORIZONS = [1, 2, 3, 5, 10]
 const TARGETS = ['earningsPctOfBeginningBook', 'capitalGrowthPct', 'distributionsPctOfBeginningBook']
 const readJson = (path) => JSON.parse(readFileSync(resolve(ROOT, path), 'utf8'))
 const round = (value, digits = 4) => Number.isFinite(value) ? Number(value.toFixed(digits)) : null
+const finiteNumber = (value) => {
+  if (value === null || value === undefined || value === '' || typeof value === 'boolean') return null
+  const number = Number(value)
+  return Number.isFinite(number) ? number : null
+}
 const quantile = (values, probability) => {
   const sorted = values.filter(Number.isFinite).slice().sort((a, b) => a - b)
   if (!sorted.length) return null
@@ -52,22 +57,28 @@ export function buildPrecheck () {
     const model = simulateDriverPath(inputs, 'model', 10)
     const benchmark = simulateDriverPath(inputs, 'benchmark', 10)
     for (const h of HORIZONS) for (const target of TARGETS) forecasts[String(h)][target].push(Math.abs(model[String(h)][target] - benchmark[String(h)][target]))
-    const book = Number(entry.inputs.tangibleBook)
-    if (Number.isFinite(Number(entry.inputs.latestFyEps))) baseLatest.push(Math.abs((Number(entry.inputs.base) - Number(entry.inputs.latestFyEps)) / book * 100))
-    if (Number.isFinite(Number(entry.inputs.epsLatest))) baseTtm.push(Math.abs((Number(entry.inputs.base) - Number(entry.inputs.epsLatest)) / book * 100))
+    const book = finiteNumber(entry.inputs.tangibleBook)
+    const latestFyEps = finiteNumber(entry.inputs.latestFyEps)
+    const latestTtmEps = finiteNumber(entry.inputs.epsLatest)
+    if (book > 0 && latestFyEps !== null) baseLatest.push(Math.abs((Number(entry.inputs.base) - latestFyEps) / book * 100))
+    if (book > 0 && latestTtmEps !== null) baseTtm.push(Math.abs((Number(entry.inputs.base) - latestTtmEps) / book * 100))
     const snapshotPath = 'public/data/' + row.symbol.replace(':', '-') + '.json'
     if (existsSync(resolve(ROOT, snapshotPath))) {
       const snapshot = readJson(snapshotPath)
-      const annual = (snapshot.financials?.annual ?? []).filter((year) => Number.isFinite(Number(year.eps_without_nri)) && Number.isFinite(Number(year.book_value_per_share)) && Number(year.book_value_per_share) > 0)
-      if (annual.length >= 4) {
-        const roes = annual.slice(-6).map((year) => 100 * Number(year.eps_without_nri) / Number(year.book_value_per_share))
+      const annual = (snapshot.financials?.annual ?? []).flatMap((year) => {
+        const eps = finiteNumber(year.eps_without_nri)
+        const bookValue = finiteNumber(year.book_value_per_share)
+        return eps !== null && bookValue !== null && bookValue > 0 ? [{ eps, bookValue }] : []
+      })
+      if (annual.length >= 3) {
+        const roes = annual.slice(-6).map((year) => 100 * year.eps / year.bookValue)
         const changes = roes.slice(1).map((value, index) => value - roes[index])
         const mean = changes.reduce((sum, value) => sum + value, 0) / changes.length
         const sd = Math.sqrt(changes.reduce((sum, value) => sum + (value - mean) ** 2, 0) / (changes.length - 1))
         roeVolatility.push(sd)
       }
-      const eps = annual.map((year) => Number(year.eps_without_nri)).slice(-5).sort((a, b) => a - b)
-      if (eps.length) baseMedian.push(Math.abs((Number(entry.inputs.base) - eps[Math.floor(eps.length / 2)]) / book * 100))
+      const eps = annual.map((year) => year.eps).slice(-5)
+      if (book > 0 && eps.length) baseMedian.push(Math.abs((Number(entry.inputs.base) - quantile(eps, 0.5)) / book * 100))
     }
   }
   const h3 = Object.fromEntries(TARGETS.map((target) => [target, summarize(forecasts['3'][target])]))
@@ -109,8 +120,8 @@ export function buildPrecheck () {
     method: {
       entryInputs: 'public/data/intrinsic/v4.json bank inputs at 2026-12-24/28; 41 model-covered primary issuers',
       forecastDifference: 'absolute difference between model and constant-driver benchmark cumulative forecasts, entry inputs only, horizons 1/2/3/5/10; percentage points of opening book equity',
-      noiseProxy: 'within-bank standard deviation of annual ROE (eps_without_nri / book_value_per_share) over up to six pre-entry annual observations from public snapshots; 41 banks',
-      baseBenchmark: 'absolute difference between v4 normalized base EPS and latest FY EPS / latest TTM EPS / five-year median annual EPS, divided by entry tangible book per share',
+      noiseProxy: 'within-bank standard deviation of annual ROE (eps_without_nri / book_value_per_share) over up to six pre-entry annual observations from public snapshots; years with null or non-numeric EPS or book value are skipped, not treated as zero; at least three usable annual observations are required; 41 banks',
+      baseBenchmark: 'absolute difference between v4 normalized base EPS and latest FY EPS / latest TTM EPS / five-year median annual EPS, divided by entry tangible book per share; an even-count median averages the two middle values',
     },
     sample: freshSample,
     forecastDifference: forecasts,
@@ -126,7 +137,7 @@ export function buildPrecheck () {
     limitations: [
       'Precheck uses entry inputs and pre-entry history only; no FY2027-FY2029 outcome was read.',
       'Forecast difference is mechanical model-vs-benchmark difference, not accuracy; accuracy requires outcomes and an independent sample.',
-      'The ROE-volatility proxy is not a full earnings-model noise model; it is a transparent pre-entry scale check.',
+      'The H3-vs-ROE comparison is a transparent pre-entry scale check, not a formal statistical power calculation; the binding blocker remains that no fresh independent sample exists.',
       'No fresh independent sample currently exists in the repository, so the pass/fail verdict is expected to be fail regardless of the mechanical metrics.',
     ],
   }
