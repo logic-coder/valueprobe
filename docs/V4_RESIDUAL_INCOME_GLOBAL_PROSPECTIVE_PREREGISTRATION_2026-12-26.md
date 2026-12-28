@@ -66,10 +66,20 @@ P2：移除从父协议继承但无意义的 `independence.releaseSampleDecision
 - `amendedAt=2026-12-28T01:34:17.000Z`、`amendment3.outcomeReadAtAmendment=null`。见页首protocol SHA 9776e3b7…；ledger仍149fe78c…；sector map/ledger不变。
 
 
+## 3.4 正式读取时间表与 outcome-blind 守卫（2026-12-28）
+
+- 协议最早正式读取日 `outcome.earliestFormalReadAt=2036-12-25`（日期门，不是 outcome gate）。`interimCheckpoints` 2027-12-25、2029-12-25、2031-12-25 均为 **descriptive only**，不能 pass/fail 或改变 formal read（`outcome.interimRule`）。
+- outcome window 为每行冻结 `priceDate` 之后连续十个财年。30个候选信号行（22个发行人簇）全部是12-31财年，priceDate 为2026-12-18（8行）/12-21（22行），所以这十个财年是 **FY2026–FY2035**：FY2026 是入场后的不完整财年，按继承的 base protocol 规则以 entryAt 之后 inclusive 实际天数 / 财年 inclusive 天数 prorate CFO 与 capex；之后 FY2027–FY2035 为完整财年。最后 FY2035 年报在2036年首次提交，和 `earliestFormalReadAt=2036-12-25` 一致。2016–2025 的230行只是 source-depth audit，不是 outcome。
+- 当前（asOf 2026-12-28）：`outcomeRead=null`、`outcomesResolved=0`、`gatePassed=false`、`publicClaim=research-preview`、`confirmatory=false`，距协议日期3650天。30信号门槛为 unresolvedShare≤0.25 且 minimumResolvedSignals≥7，即最多7 unresolved、至少23 resolved；当前已计入 derived series 恰为23，其余7个候选在现行 evidence 中没有计入的 capex series（WAL 已明确拒绝，其余6个未找到合规的 issuer-disclosed gross cash capex）。因此“零余量”是一个**条件性证据可行性警示**：假设这7个候选在 outcome 时没有新增合规 derived-capex evidence、且已计入的23条最终全部 resolved，则23条中任何一条再 unresolved 都会使 unresolvedShare 超过0.25。不是预注册事实，也不改变 gates；gate 仍按 outcome-resolved signals 计。
+- 新增 `scripts/research/v4-residual-income-global-formal-read-status.mjs` 与 `docs/evidence/v4-residual-income-global-formal-read-status-2026-12-28.json`（protocol SHA `9776e3b7…`，ledger SHA `149fe78c…`）：只读冻结协议、台账与时钟，不联网、不抓取/读取/评分任何 outcome；2036-12-25 之前（不含当日）`formalReadOpen=false`、`outcomeReadAllowedNow=false`、`mayPassFail=false`；interim 只标 `descriptiveOnly=true`。它提供 `assertGlobalFormalReadOpen` 与 `--require-open` 供未来 reader/scorer 调用，但本注册尚无 outcome scorer，因此当前是 **outcome-blind 状态 helper**，不宣称已接入读取路径成为强制门。新增3个 unit tests 与 `research:v4:residual-income-global-formal-read-status[:check]` 命令。它不改变任何门禁、预注册、阈值、snapshot 或 claim。
+
 ## 4. 复跑
 
 ```powershell
 npm run research:v4:residual-income-global-prospective
 npm run research:v4:residual-income-global-prospective:check
+npm run research:v4:residual-income-global-formal-read-status
+npm run research:v4:residual-income-global-formal-read-status:check
 npx vitest run tests/unit/v4-residual-income-global-prospective.test.js
+npx vitest run tests/unit/v4-residual-income-global-formal-read-status.test.js
 ```

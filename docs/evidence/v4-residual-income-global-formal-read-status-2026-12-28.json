@@ -1,0 +1,137 @@
+{
+  "schemaVersion": 1,
+  "role": "v4-residual-income-global-formal-read-status",
+  "asOf": "2026-12-28",
+  "registrationId": "v4-residual-income-global-prospective-2026-12-26",
+  "source": {
+    "protocol": {
+      "file": "scripts/research/v4-residual-income-global-prospective-protocol-2026-12-26.json",
+      "sha256": "9776e3b79910302d6c5112a56eed2899b26ea0e489fd6af572e8347b7801caeb"
+    },
+    "ledger": {
+      "file": "scripts/research/v4-residual-income-global-prospective-ledger-2026-12-26.json",
+      "sha256": "149fe78c22dac368b6389c5757000f91c9d94a24b02a42b0666cbca971663198"
+    }
+  },
+  "assessment": {
+    "registrationId": "v4-residual-income-global-prospective-2026-12-26",
+    "decisionAt": "2026-12-25",
+    "asOf": "2026-12-28T00:00:00.000Z",
+    "mode": "pre-interim-awaiting-outcomes",
+    "publicClaim": "research-preview",
+    "confirmatory": false,
+    "inferenceClass": "exploratory-post-hoc",
+    "outcomeUnseen": true,
+    "outcomeRead": null,
+    "outcomesResolved": 0,
+    "gatePassed": false,
+    "gateEvaluated": false,
+    "sourceDepthAudit": "2016-2025",
+    "minimumElapsedYears": 10,
+    "outcomeWindowRule": "first ten consecutive fiscal years ending after the frozen per-row priceDate; first annual report as filed; later amendments and restatements excluded",
+    "earliestFormalReadAt": "2036-12-25",
+    "dateGateReached": false,
+    "formalReadOpen": false,
+    "outcomeReadAllowedNow": false,
+    "mayPassFail": false,
+    "mayChangeFormalRead": false,
+    "interimDescriptiveReadAvailable": false,
+    "interimCheckpoints": [
+      {
+        "date": "2027-12-25",
+        "passed": false,
+        "descriptiveOnly": true
+      },
+      {
+        "date": "2029-12-25",
+        "passed": false,
+        "descriptiveOnly": true
+      },
+      {
+        "date": "2031-12-25",
+        "passed": false,
+        "descriptiveOnly": true
+      }
+    ],
+    "nextMilestone": {
+      "kind": "interim-descriptive",
+      "date": "2027-12-25"
+    },
+    "daysUntilFormalRead": 3650,
+    "candidateSignals": 30,
+    "pendingOutcomeSignals": 30,
+    "requiredResolvedSignals": 23,
+    "maxUnresolvedAllowed": 7,
+    "gateRules": {
+      "minimumResolvedSignals": 7,
+      "maximumUnresolvedShare": 0.25
+    },
+    "protocolChecks": [
+      {
+        "name": "registrationId matches the frozen global residual-income preregistration",
+        "passed": true
+      },
+      {
+        "name": "status remains awaiting outcomes",
+        "passed": true
+      },
+      {
+        "name": "registration stays non-confirmatory exploratory-post-hoc",
+        "passed": true
+      },
+      {
+        "name": "public claim stays research-preview",
+        "passed": true
+      },
+      {
+        "name": "outcome was unseen at registration",
+        "passed": true
+      },
+      {
+        "name": "no outcome has been read",
+        "passed": true
+      },
+      {
+        "name": "ten-year minimum and first-ten-fiscal-years rule are frozen",
+        "passed": true
+      },
+      {
+        "name": "earliest formal read date",
+        "passed": true
+      },
+      {
+        "name": "interim checkpoints are descriptive only",
+        "passed": true
+      },
+      {
+        "name": "unresolved-share and minimum-resolved gates",
+        "passed": true
+      },
+      {
+        "name": "ledger still has 95 rows and 30 candidate signals",
+        "passed": true
+      },
+      {
+        "name": "23 of 30 outcomes must resolve and at most 7 may remain unresolved",
+        "passed": true
+      },
+      {
+        "name": "ledger records no resolved outcomes",
+        "passed": true
+      },
+      {
+        "name": "no outcome recorded before the formal date",
+        "passed": true
+      }
+    ],
+    "guardChecksPassed": true,
+    "statusHelperOnly": true
+  },
+  "notes": [
+    "This is a status helper, not a scorer: it reads only the frozen protocol and ledger plus the clock, and it does not fetch, read, or score outcomes. No outcome scorer exists for this registration yet; future readers must call assertGlobalFormalReadOpen (or use --require-open) before reading outcomes.",
+    "Earliest formal read is date-gated at 2036-12-25. All 30 candidate signal rows (22 issuer clusters) use Dec-31 fiscal years, so the first ten consecutive fiscal years ending after the frozen priceDate are FY2026-FY2035; the first, incomplete FY2026 stub is prorated under the inherited base-protocol first-incomplete-fiscal-year rule. The final FY2035 annual reports are filed in 2036.",
+    "Interim checkpoints (2027-12-25, 2029-12-25, 2031-12-25) are descriptive only and cannot pass, fail, or change the formal read.",
+    "The 2016-2025 derived cash series are a source-depth audit, not outcome observations; 23 derived series is not 23 resolved outcomes. The zero-slack statement is conditional on no new compliant derived-capex evidence for the other 7 candidate signals and all 23 counted series eventually resolving.",
+    "The public claim remains research-preview and confirmatory=false; this status cannot upgrade either."
+  ]
+}
