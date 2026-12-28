@@ -192,7 +192,7 @@ npm run verify:data  # 数据与发布状态校验
 npm run verify:data -- --check-lineage  # 同时对照 Git 历史的前序摘要
 npm run audit:policy:diff                # 离线输出 v1 到 v2 的全量逐标的差异
 npm run refresh      # 暂存生成快照与估值，随后校验
-npm run verify       # lint → test → test:real → signals:check → verify:data → research:v4:prospective:check → research:v4:published-candidate:check-claim → research:v4:bank-residual-income-validation:check → smoke:pages
+npm run verify       # lint → test → test:real → signals:check → verify:data → research:v4:prospective:check → research:v4:published-candidate:check-claim → research:v4:bank-residual-income-validation:check → research:v4:bank-residual-income-source-audit:check → research:v4:bank-residual-income-outcome-capture:check → smoke:pages
 ```
 
 `npm run verify:data`（`scripts/verify-data.mjs`）逐项检查：

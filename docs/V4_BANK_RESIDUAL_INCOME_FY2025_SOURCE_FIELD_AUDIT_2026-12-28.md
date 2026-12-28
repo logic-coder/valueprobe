@@ -58,6 +58,20 @@
 - 需要在 2028-05-01 第一次读取前完成 FY2026 基线 + 至少足够达到 30 个 paired 发行人的 FY2027–FY2029 outcome 提取；提取表必须保存申报 accession/form/filed、来源行和字段映射。
 - 建议的 pre-outcome 采集顺序：先按市场上表列出的缺失字段建提取模板；美国从 10-K 的 balance sheet/cash flow/equity statement 取；A 股从年报权益变动表、现金流量表补充资料和优先股/永续债附注取；汇丰用 20-F。所有“缺少该行”必须先从财报确认是否明确为零，再决定记为 0 或 unresolved。
 
+### 5.1 可复现构建链
+
+- 已提交紧凑快照 `scripts/research/v4-evidence/v4-bank-residual-income-source-snapshot-2025.json.gz`：保留本审计实际使用的 FY2025 SEC 10-K facts 与 A/H 年度报表行；不包含 FY2026–FY2029 的 outcome 窗口。
+- 快照固化原始 64 个来源文件的 SHA-256（31 个 US companyfacts + 33 个 A/H 年度报表缓存）；获取脚本、构建器和 `--check` 已进入正式脚本目录，不再依赖未提交的 `tmp-*` 目录才能重建审计。
+- 构建/校验命令：
+
+```powershell
+node scripts/research/v4-bank-residual-income-source-audit.mjs --check
+node scripts/research/v4-bank-residual-income-source-audit.mjs --check --verify-raw
+```
+
+- 已使用原始缓存验证：`--check --verify-raw` 退出 0，64 个来源文件哈希、快照重建和审计重建全部一致。去除新增的 `sourceSnapshot` 元数据后，本版审计内容与 `559b1e6` 逐项一致；字段计数和结论未变。
+- outcome 采集前置（捕获工作清单、读取日守卫、逐字段证据与 first-filed 核验）见 [V4_BANK_RESIDUAL_INCOME_CAPTURE_READINESS_2026-12-28.md](V4_BANK_RESIDUAL_INCOME_CAPTURE_READINESS_2026-12-28.md)。
+
 ## 6. 文件
 
 - 审计 evidence：`docs/evidence/v4-bank-residual-income-outcome-source-audit-2025.json`（42 个发行人逐字段状态、方法、可用值/证据）

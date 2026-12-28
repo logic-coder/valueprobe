@@ -99,8 +99,13 @@
 - Data audit：`docs/evidence/v4-bank-residual-income-validation-data-audit-2026-12-28.json`
 - Builder/scorer：`scripts/research/v4-bank-residual-income-validation.mjs`
 - Tests：`tests/unit/v4-bank-residual-income-validation.test.js`
+- FY2025 源审计构建/复现：`scripts/research/v4-bank-residual-income-source-audit.mjs`；紧凑源快照 `scripts/research/v4-evidence/v4-bank-residual-income-source-snapshot-2025.json.gz`
+- outcome 捕获计划/预检：`scripts/research/v4-bank-residual-income-outcome-capture.mjs`、`scripts/research/v4-bank-residual-income-outcome-capture-plan-2026-12-28.json`
+- 采集前置报告：`docs/V4_BANK_RESIDUAL_INCOME_CAPTURE_READINESS_2026-12-28.md`
 
 ```powershell
 npm run research:v4:bank-residual-income-validation:check
+npm run research:v4:bank-residual-income-source-audit:check
+npm run research:v4:bank-residual-income-outcome-capture:check
 npx vitest run tests/unit/v4-bank-residual-income-validation.test.js
 ```

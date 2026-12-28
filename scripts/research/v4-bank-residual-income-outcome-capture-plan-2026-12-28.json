@@ -1,0 +1,1066 @@
+{
+  "schemaVersion": 1,
+  "role": "v4-bank-residual-income-outcome-capture-plan",
+  "registrationId": "v4-bank-residual-income-validation-2026-12-28",
+  "generatedAt": "2026-12-28",
+  "status": "pre-read-outcome-blind",
+  "outcomeRead": false,
+  "publicClaimEffect": "none",
+  "outcomeWindow": {
+    "baselineFiscalYear": "2026",
+    "fiscalYears": [
+      "2027",
+      "2028",
+      "2029"
+    ],
+    "readDates": {
+      "1": "2028-05-01",
+      "2": "2029-05-01",
+      "3": "2030-05-01"
+    },
+    "earliestVerificationAt": "2028-05-01",
+    "primaryHorizonYears": 3
+  },
+  "captureRules": {
+    "baselineFields": [
+      "tangibleCommonEquity"
+    ],
+    "yearFields": [
+      "netIncomeToCommon",
+      "tangibleCommonEquity",
+      "commonDividendsPaid",
+      "commonShareRepurchases",
+      "commonShareIssuance"
+    ],
+    "requiredSource": [
+      "firstFiled: true",
+      "accession",
+      "form",
+      "filed YYYY-MM-DD",
+      "firstFiledEvidence: non-empty verification note"
+    ],
+    "requiredClaim": "continuous or verified successor-resolved with ratio 1 and evidence",
+    "requiredEvidence": "Every supplied amount needs evidence[field] with basis reported|derived, value equal to the amount, locator, and a formula plus numeric components when derived.",
+    "amountRule": "JSON numbers or trimmed numeric strings; blanks, booleans, arrays, objects and missing fields are never treated as zero.",
+    "missingRule": "Omit unresolved rows/issuers; never impute. Coverage is computed by the frozen scorer against the 42-issuer denominator.",
+    "readDateRule": "No FY2027 row before 2028-05-01, no FY2028 row before 2029-05-01, no FY2029 row before 2030-05-01. A packet must carry evidence and first-filed verification before it is accepted."
+  },
+  "inputHashes": {
+    "ledger": {
+      "file": "scripts/research/v4-bank-residual-income-validation-ledger-2026-12-28.json",
+      "sha256": "0a398ad38b160c7a80ca42eedae085d716d138bb009ed74d344d7ce3975b687f"
+    },
+    "protocol": {
+      "file": "scripts/research/v4-bank-residual-income-validation-protocol-2026-12-28.json",
+      "sha256": "9c42b5c94de66dae7ed937b7f9f55a7243f754973e8bfe4bf1e4990f91da306b"
+    },
+    "sourceAudit": {
+      "file": "docs/evidence/v4-bank-residual-income-outcome-source-audit-2025.json",
+      "sha256": "86b9bcedc9532158acb43fb6a4bf6c180825f68b679ba9f086a04ea814daded8"
+    },
+    "sourceSnapshot": {
+      "file": "scripts/research/v4-evidence/v4-bank-residual-income-source-snapshot-2025.json.gz",
+      "contentSha256": "83d6fdfa59568135ff4ae3b5e3fc335ed7fc16fa25ac7aba85a5b3f9dee4bb06"
+    }
+  },
+  "summary": {
+    "listingRows": 47,
+    "issuerClusters": 42,
+    "modelCoveredIssuers": 41,
+    "modelUncoveredIssuers": [
+      "NASDAQ:FCNCA"
+    ],
+    "markets": {
+      "US": 31,
+      "A-share": 10,
+      "HK": 1
+    },
+    "fy2025ReferenceAllFiveAvailable": 4,
+    "fy2025ReferenceRequiresNote": 38,
+    "minimumPairedIssuers": 30,
+    "pairedIssuersAchieved": 0,
+    "outcomeRowsCaptured": 0,
+    "outcomeRead": false,
+    "status": "pre-read-outcome-blind",
+    "notYetAvailableReason": "At the 2026-12-28 plan date FY2026 has not ended; the FY2026 baseline and FY2027-FY2029 outcomes do not yet exist as filed annual reports."
+  },
+  "issuers": [
+    {
+      "issuer": "HKSE:00005",
+      "name": "汇丰控股",
+      "market": "HK",
+      "listingSymbols": [
+        "HKSE:00005"
+      ],
+      "modelCovered": true,
+      "fy2025Reference": {
+        "completeFromStandardSource": false,
+        "requiresNoteFields": [
+          "tangibleCommonEquity",
+          "commonDividends"
+        ],
+        "fieldStatus": {
+          "netIncomeToCommon": "direct",
+          "tangibleCommonEquity": "requires-note",
+          "commonDividends": "requires-note",
+          "commonRepurchases": "direct",
+          "commonIssuance": "direct"
+        }
+      }
+    },
+    {
+      "issuer": "NASDAQ:BOKF",
+      "name": "BOK FINANCIAL CORP",
+      "market": "US",
+      "listingSymbols": [
+        "NASDAQ:BOKF"
+      ],
+      "modelCovered": true,
+      "fy2025Reference": {
+        "completeFromStandardSource": false,
+        "requiresNoteFields": [
+          "tangibleCommonEquity",
+          "commonIssuance"
+        ],
+        "fieldStatus": {
+          "netIncomeToCommon": "direct",
+          "tangibleCommonEquity": "requires-note",
+          "commonDividends": "direct",
+          "commonRepurchases": "direct",
+          "commonIssuance": "requires-note"
+        }
+      }
+    },
+    {
+      "issuer": "NASDAQ:CBSH",
+      "name": "COMMERCE BANCSHARES, INC.",
+      "market": "US",
+      "listingSymbols": [
+        "NASDAQ:CBSH"
+      ],
+      "modelCovered": true,
+      "fy2025Reference": {
+        "completeFromStandardSource": false,
+        "requiresNoteFields": [
+          "netIncomeToCommon",
+          "tangibleCommonEquity",
+          "commonDividends",
+          "commonIssuance"
+        ],
+        "fieldStatus": {
+          "netIncomeToCommon": "requires-note",
+          "tangibleCommonEquity": "requires-note",
+          "commonDividends": "requires-note",
+          "commonRepurchases": "direct",
+          "commonIssuance": "requires-note"
+        }
+      }
+    },
+    {
+      "issuer": "NASDAQ:FCNCA",
+      "name": "FIRST CITIZENS BANCSHARES INC /DE/",
+      "market": "US",
+      "listingSymbols": [
+        "NASDAQ:FCNCA"
+      ],
+      "modelCovered": false,
+      "fy2025Reference": {
+        "completeFromStandardSource": false,
+        "requiresNoteFields": [
+          "commonDividends",
+          "commonIssuance"
+        ],
+        "fieldStatus": {
+          "netIncomeToCommon": "direct",
+          "tangibleCommonEquity": "derived",
+          "commonDividends": "requires-note",
+          "commonRepurchases": "direct",
+          "commonIssuance": "requires-note"
+        }
+      }
+    },
+    {
+      "issuer": "NASDAQ:HBAN",
+      "name": "Huntington Bancshares Incorporated",
+      "market": "US",
+      "listingSymbols": [
+        "NASDAQ:HBAN"
+      ],
+      "modelCovered": true,
+      "fy2025Reference": {
+        "completeFromStandardSource": false,
+        "requiresNoteFields": [
+          "commonRepurchases",
+          "commonIssuance"
+        ],
+        "fieldStatus": {
+          "netIncomeToCommon": "direct",
+          "tangibleCommonEquity": "derived",
+          "commonDividends": "direct",
+          "commonRepurchases": "requires-note",
+          "commonIssuance": "requires-note"
+        }
+      }
+    },
+    {
+      "issuer": "NASDAQ:NTRS",
+      "name": "NORTHERN TRUST CORP",
+      "market": "US",
+      "listingSymbols": [
+        "NASDAQ:NTRS"
+      ],
+      "modelCovered": true,
+      "fy2025Reference": {
+        "completeFromStandardSource": false,
+        "requiresNoteFields": [
+          "tangibleCommonEquity"
+        ],
+        "fieldStatus": {
+          "netIncomeToCommon": "direct",
+          "tangibleCommonEquity": "requires-note",
+          "commonDividends": "direct",
+          "commonRepurchases": "direct",
+          "commonIssuance": "derived"
+        }
+      }
+    },
+    {
+      "issuer": "NASDAQ:UMBF",
+      "name": "UMB FINANCIAL CORP",
+      "market": "US",
+      "listingSymbols": [
+        "NASDAQ:UMBF"
+      ],
+      "modelCovered": true,
+      "fy2025Reference": {
+        "completeFromStandardSource": false,
+        "requiresNoteFields": [
+          "commonDividends"
+        ],
+        "fieldStatus": {
+          "netIncomeToCommon": "direct",
+          "tangibleCommonEquity": "derived",
+          "commonDividends": "requires-note",
+          "commonRepurchases": "direct",
+          "commonIssuance": "direct"
+        }
+      }
+    },
+    {
+      "issuer": "NASDAQ:VLY",
+      "name": "Valley National Bancorp",
+      "market": "US",
+      "listingSymbols": [
+        "NASDAQ:VLY"
+      ],
+      "modelCovered": true,
+      "fy2025Reference": {
+        "completeFromStandardSource": false,
+        "requiresNoteFields": [
+          "tangibleCommonEquity"
+        ],
+        "fieldStatus": {
+          "netIncomeToCommon": "direct",
+          "tangibleCommonEquity": "requires-note",
+          "commonDividends": "direct",
+          "commonRepurchases": "direct",
+          "commonIssuance": "direct"
+        }
+      }
+    },
+    {
+      "issuer": "NYSE:ALLY",
+      "name": "Ally Financial Inc.",
+      "market": "US",
+      "listingSymbols": [
+        "NYSE:ALLY"
+      ],
+      "modelCovered": true,
+      "fy2025Reference": {
+        "completeFromStandardSource": false,
+        "requiresNoteFields": [
+          "commonIssuance"
+        ],
+        "fieldStatus": {
+          "netIncomeToCommon": "direct",
+          "tangibleCommonEquity": "derived",
+          "commonDividends": "direct",
+          "commonRepurchases": "direct",
+          "commonIssuance": "requires-note"
+        }
+      }
+    },
+    {
+      "issuer": "NYSE:AXP",
+      "name": "AMERICAN EXPRESS CO",
+      "market": "US",
+      "listingSymbols": [
+        "NYSE:AXP"
+      ],
+      "modelCovered": true,
+      "fy2025Reference": {
+        "completeFromStandardSource": false,
+        "requiresNoteFields": [
+          "commonDividends"
+        ],
+        "fieldStatus": {
+          "netIncomeToCommon": "direct",
+          "tangibleCommonEquity": "derived",
+          "commonDividends": "requires-note",
+          "commonRepurchases": "direct",
+          "commonIssuance": "direct"
+        }
+      }
+    },
+    {
+      "issuer": "NYSE:BAC",
+      "name": "BANK OF AMERICA CORP /DE/",
+      "market": "US",
+      "listingSymbols": [
+        "NYSE:BAC"
+      ],
+      "modelCovered": true,
+      "fy2025Reference": {
+        "completeFromStandardSource": false,
+        "requiresNoteFields": [
+          "commonDividends",
+          "commonIssuance"
+        ],
+        "fieldStatus": {
+          "netIncomeToCommon": "direct",
+          "tangibleCommonEquity": "derived",
+          "commonDividends": "requires-note",
+          "commonRepurchases": "direct",
+          "commonIssuance": "requires-note"
+        }
+      }
+    },
+    {
+      "issuer": "NYSE:BNY",
+      "name": "Bank of New York Mellon Corp",
+      "market": "US",
+      "listingSymbols": [
+        "NYSE:BNY"
+      ],
+      "modelCovered": true,
+      "fy2025Reference": {
+        "completeFromStandardSource": true,
+        "requiresNoteFields": [],
+        "fieldStatus": {
+          "netIncomeToCommon": "direct",
+          "tangibleCommonEquity": "derived",
+          "commonDividends": "direct",
+          "commonRepurchases": "direct",
+          "commonIssuance": "direct"
+        }
+      }
+    },
+    {
+      "issuer": "NYSE:C",
+      "name": "Citigroup Inc",
+      "market": "US",
+      "listingSymbols": [
+        "NYSE:C"
+      ],
+      "modelCovered": true,
+      "fy2025Reference": {
+        "completeFromStandardSource": false,
+        "requiresNoteFields": [
+          "commonDividends",
+          "commonIssuance"
+        ],
+        "fieldStatus": {
+          "netIncomeToCommon": "direct",
+          "tangibleCommonEquity": "derived",
+          "commonDividends": "requires-note",
+          "commonRepurchases": "direct",
+          "commonIssuance": "requires-note"
+        }
+      }
+    },
+    {
+      "issuer": "NYSE:CFG",
+      "name": "CITIZENS FINANCIAL GROUP INC/RI",
+      "market": "US",
+      "listingSymbols": [
+        "NYSE:CFG"
+      ],
+      "modelCovered": true,
+      "fy2025Reference": {
+        "completeFromStandardSource": false,
+        "requiresNoteFields": [
+          "commonIssuance"
+        ],
+        "fieldStatus": {
+          "netIncomeToCommon": "direct",
+          "tangibleCommonEquity": "derived",
+          "commonDividends": "direct",
+          "commonRepurchases": "direct",
+          "commonIssuance": "requires-note"
+        }
+      }
+    },
+    {
+      "issuer": "NYSE:COF",
+      "name": "CAPITAL ONE FINANCIAL CORP",
+      "market": "US",
+      "listingSymbols": [
+        "NYSE:COF"
+      ],
+      "modelCovered": true,
+      "fy2025Reference": {
+        "completeFromStandardSource": true,
+        "requiresNoteFields": [],
+        "fieldStatus": {
+          "netIncomeToCommon": "direct",
+          "tangibleCommonEquity": "derived",
+          "commonDividends": "direct",
+          "commonRepurchases": "direct",
+          "commonIssuance": "direct"
+        }
+      }
+    },
+    {
+      "issuer": "NYSE:FITB",
+      "name": "Fifth Third Bancorp",
+      "market": "US",
+      "listingSymbols": [
+        "NYSE:FITB"
+      ],
+      "modelCovered": true,
+      "fy2025Reference": {
+        "completeFromStandardSource": false,
+        "requiresNoteFields": [
+          "commonDividends"
+        ],
+        "fieldStatus": {
+          "netIncomeToCommon": "direct",
+          "tangibleCommonEquity": "derived",
+          "commonDividends": "requires-note",
+          "commonRepurchases": "direct",
+          "commonIssuance": "derived"
+        }
+      }
+    },
+    {
+      "issuer": "NYSE:FNB",
+      "name": "FNB CORP/PA/",
+      "market": "US",
+      "listingSymbols": [
+        "NYSE:FNB"
+      ],
+      "modelCovered": true,
+      "fy2025Reference": {
+        "completeFromStandardSource": false,
+        "requiresNoteFields": [
+          "tangibleCommonEquity",
+          "commonIssuance"
+        ],
+        "fieldStatus": {
+          "netIncomeToCommon": "direct",
+          "tangibleCommonEquity": "requires-note",
+          "commonDividends": "direct",
+          "commonRepurchases": "direct",
+          "commonIssuance": "requires-note"
+        }
+      }
+    },
+    {
+      "issuer": "NYSE:HOMB",
+      "name": "HOME BANCSHARES, INC.",
+      "market": "US",
+      "listingSymbols": [
+        "NYSE:HOMB"
+      ],
+      "modelCovered": true,
+      "fy2025Reference": {
+        "completeFromStandardSource": false,
+        "requiresNoteFields": [
+          "tangibleCommonEquity"
+        ],
+        "fieldStatus": {
+          "netIncomeToCommon": "direct",
+          "tangibleCommonEquity": "requires-note",
+          "commonDividends": "direct",
+          "commonRepurchases": "direct",
+          "commonIssuance": "derived"
+        }
+      }
+    },
+    {
+      "issuer": "NYSE:JPM",
+      "name": "JPMORGAN CHASE & CO",
+      "market": "US",
+      "listingSymbols": [
+        "NYSE:JPM"
+      ],
+      "modelCovered": true,
+      "fy2025Reference": {
+        "completeFromStandardSource": false,
+        "requiresNoteFields": [
+          "commonDividends",
+          "commonIssuance"
+        ],
+        "fieldStatus": {
+          "netIncomeToCommon": "direct",
+          "tangibleCommonEquity": "derived",
+          "commonDividends": "requires-note",
+          "commonRepurchases": "direct",
+          "commonIssuance": "requires-note"
+        }
+      }
+    },
+    {
+      "issuer": "NYSE:KEY",
+      "name": "KeyCorp",
+      "market": "US",
+      "listingSymbols": [
+        "NYSE:KEY"
+      ],
+      "modelCovered": true,
+      "fy2025Reference": {
+        "completeFromStandardSource": false,
+        "requiresNoteFields": [
+          "commonDividends",
+          "commonRepurchases"
+        ],
+        "fieldStatus": {
+          "netIncomeToCommon": "direct",
+          "tangibleCommonEquity": "derived",
+          "commonDividends": "requires-note",
+          "commonRepurchases": "requires-note",
+          "commonIssuance": "direct"
+        }
+      }
+    },
+    {
+      "issuer": "NYSE:MTB",
+      "name": "M&T BANK CORPORATION",
+      "market": "US",
+      "listingSymbols": [
+        "NYSE:MTB"
+      ],
+      "modelCovered": true,
+      "fy2025Reference": {
+        "completeFromStandardSource": true,
+        "requiresNoteFields": [],
+        "fieldStatus": {
+          "netIncomeToCommon": "direct",
+          "tangibleCommonEquity": "derived",
+          "commonDividends": "direct",
+          "commonRepurchases": "direct",
+          "commonIssuance": "derived"
+        }
+      }
+    },
+    {
+      "issuer": "NYSE:PB",
+      "name": "PROSPERITY BANCSHARES, INC.",
+      "market": "US",
+      "listingSymbols": [
+        "NYSE:PB"
+      ],
+      "modelCovered": true,
+      "fy2025Reference": {
+        "completeFromStandardSource": false,
+        "requiresNoteFields": [
+          "commonIssuance"
+        ],
+        "fieldStatus": {
+          "netIncomeToCommon": "derived",
+          "tangibleCommonEquity": "derived",
+          "commonDividends": "derived",
+          "commonRepurchases": "direct",
+          "commonIssuance": "requires-note"
+        }
+      }
+    },
+    {
+      "issuer": "NYSE:PNC",
+      "name": "PNC Financial Services Group, Inc.",
+      "market": "US",
+      "listingSymbols": [
+        "NYSE:PNC"
+      ],
+      "modelCovered": true,
+      "fy2025Reference": {
+        "completeFromStandardSource": false,
+        "requiresNoteFields": [
+          "tangibleCommonEquity",
+          "commonIssuance"
+        ],
+        "fieldStatus": {
+          "netIncomeToCommon": "direct",
+          "tangibleCommonEquity": "requires-note",
+          "commonDividends": "direct",
+          "commonRepurchases": "direct",
+          "commonIssuance": "requires-note"
+        }
+      }
+    },
+    {
+      "issuer": "NYSE:PNFP",
+      "name": "PINNACLE FINANCIAL PARTNERS, INC.",
+      "market": "US",
+      "listingSymbols": [
+        "NYSE:PNFP"
+      ],
+      "modelCovered": true,
+      "fy2025Reference": {
+        "completeFromStandardSource": false,
+        "requiresNoteFields": [
+          "commonRepurchases",
+          "commonIssuance"
+        ],
+        "fieldStatus": {
+          "netIncomeToCommon": "direct",
+          "tangibleCommonEquity": "derived",
+          "commonDividends": "direct",
+          "commonRepurchases": "requires-note",
+          "commonIssuance": "requires-note"
+        }
+      }
+    },
+    {
+      "issuer": "NYSE:RF",
+      "name": "Regions Financial Corporation",
+      "market": "US",
+      "listingSymbols": [
+        "NYSE:RF"
+      ],
+      "modelCovered": true,
+      "fy2025Reference": {
+        "completeFromStandardSource": false,
+        "requiresNoteFields": [
+          "commonIssuance"
+        ],
+        "fieldStatus": {
+          "netIncomeToCommon": "direct",
+          "tangibleCommonEquity": "derived",
+          "commonDividends": "direct",
+          "commonRepurchases": "direct",
+          "commonIssuance": "requires-note"
+        }
+      }
+    },
+    {
+      "issuer": "NYSE:SCHW",
+      "name": "SCHWAB CHARLES CORP",
+      "market": "US",
+      "listingSymbols": [
+        "NYSE:SCHW"
+      ],
+      "modelCovered": true,
+      "fy2025Reference": {
+        "completeFromStandardSource": false,
+        "requiresNoteFields": [
+          "commonDividends"
+        ],
+        "fieldStatus": {
+          "netIncomeToCommon": "direct",
+          "tangibleCommonEquity": "derived",
+          "commonDividends": "requires-note",
+          "commonRepurchases": "direct",
+          "commonIssuance": "derived"
+        }
+      }
+    },
+    {
+      "issuer": "NYSE:SSB",
+      "name": "SOUTHSTATE BANK CORP",
+      "market": "US",
+      "listingSymbols": [
+        "NYSE:SSB"
+      ],
+      "modelCovered": true,
+      "fy2025Reference": {
+        "completeFromStandardSource": false,
+        "requiresNoteFields": [
+          "tangibleCommonEquity"
+        ],
+        "fieldStatus": {
+          "netIncomeToCommon": "direct",
+          "tangibleCommonEquity": "requires-note",
+          "commonDividends": "direct",
+          "commonRepurchases": "direct",
+          "commonIssuance": "direct"
+        }
+      }
+    },
+    {
+      "issuer": "NYSE:STT",
+      "name": "STATE STREET CORPORATION",
+      "market": "US",
+      "listingSymbols": [
+        "NYSE:STT"
+      ],
+      "modelCovered": true,
+      "fy2025Reference": {
+        "completeFromStandardSource": false,
+        "requiresNoteFields": [
+          "tangibleCommonEquity",
+          "commonDividends",
+          "commonIssuance"
+        ],
+        "fieldStatus": {
+          "netIncomeToCommon": "direct",
+          "tangibleCommonEquity": "requires-note",
+          "commonDividends": "requires-note",
+          "commonRepurchases": "direct",
+          "commonIssuance": "requires-note"
+        }
+      }
+    },
+    {
+      "issuer": "NYSE:TFC",
+      "name": "TRUIST FINANCIAL CORPORATION",
+      "market": "US",
+      "listingSymbols": [
+        "NYSE:TFC"
+      ],
+      "modelCovered": true,
+      "fy2025Reference": {
+        "completeFromStandardSource": false,
+        "requiresNoteFields": [
+          "commonIssuance"
+        ],
+        "fieldStatus": {
+          "netIncomeToCommon": "direct",
+          "tangibleCommonEquity": "derived",
+          "commonDividends": "direct",
+          "commonRepurchases": "direct",
+          "commonIssuance": "requires-note"
+        }
+      }
+    },
+    {
+      "issuer": "NYSE:USB",
+      "name": "US BANCORP \\DE\\",
+      "market": "US",
+      "listingSymbols": [
+        "NYSE:USB"
+      ],
+      "modelCovered": true,
+      "fy2025Reference": {
+        "completeFromStandardSource": true,
+        "requiresNoteFields": [],
+        "fieldStatus": {
+          "netIncomeToCommon": "direct",
+          "tangibleCommonEquity": "derived",
+          "commonDividends": "direct",
+          "commonRepurchases": "direct",
+          "commonIssuance": "direct"
+        }
+      }
+    },
+    {
+      "issuer": "NYSE:WAL",
+      "name": "WESTERN ALLIANCE BANCORPORATION",
+      "market": "US",
+      "listingSymbols": [
+        "NYSE:WAL"
+      ],
+      "modelCovered": true,
+      "fy2025Reference": {
+        "completeFromStandardSource": false,
+        "requiresNoteFields": [
+          "commonDividends"
+        ],
+        "fieldStatus": {
+          "netIncomeToCommon": "direct",
+          "tangibleCommonEquity": "derived",
+          "commonDividends": "requires-note",
+          "commonRepurchases": "direct",
+          "commonIssuance": "direct"
+        }
+      }
+    },
+    {
+      "issuer": "NYSE:WFC",
+      "name": "WELLS        FARGO & COMPANY/MN",
+      "market": "US",
+      "listingSymbols": [
+        "NYSE:WFC"
+      ],
+      "modelCovered": true,
+      "fy2025Reference": {
+        "completeFromStandardSource": false,
+        "requiresNoteFields": [
+          "tangibleCommonEquity",
+          "commonIssuance"
+        ],
+        "fieldStatus": {
+          "netIncomeToCommon": "direct",
+          "tangibleCommonEquity": "requires-note",
+          "commonDividends": "direct",
+          "commonRepurchases": "direct",
+          "commonIssuance": "requires-note"
+        }
+      }
+    },
+    {
+      "issuer": "SHSE:600000",
+      "name": "浦发银行",
+      "market": "A-share",
+      "listingSymbols": [
+        "SHSE:600000"
+      ],
+      "modelCovered": true,
+      "fy2025Reference": {
+        "completeFromStandardSource": false,
+        "requiresNoteFields": [
+          "netIncomeToCommon",
+          "commonDividends",
+          "commonRepurchases",
+          "commonIssuance"
+        ],
+        "fieldStatus": {
+          "netIncomeToCommon": "requires-note",
+          "tangibleCommonEquity": "derived",
+          "commonDividends": "requires-note",
+          "commonRepurchases": "requires-note",
+          "commonIssuance": "requires-note"
+        }
+      }
+    },
+    {
+      "issuer": "SHSE:600016",
+      "name": "民生银行",
+      "market": "A-share",
+      "listingSymbols": [
+        "SHSE:600016"
+      ],
+      "modelCovered": true,
+      "fy2025Reference": {
+        "completeFromStandardSource": false,
+        "requiresNoteFields": [
+          "netIncomeToCommon",
+          "tangibleCommonEquity",
+          "commonDividends",
+          "commonRepurchases",
+          "commonIssuance"
+        ],
+        "fieldStatus": {
+          "netIncomeToCommon": "requires-note",
+          "tangibleCommonEquity": "requires-note",
+          "commonDividends": "requires-note",
+          "commonRepurchases": "requires-note",
+          "commonIssuance": "requires-note"
+        }
+      }
+    },
+    {
+      "issuer": "SHSE:600036",
+      "name": "招商银行",
+      "market": "A-share",
+      "listingSymbols": [
+        "SHSE:600036"
+      ],
+      "modelCovered": true,
+      "fy2025Reference": {
+        "completeFromStandardSource": false,
+        "requiresNoteFields": [
+          "netIncomeToCommon",
+          "commonDividends",
+          "commonRepurchases",
+          "commonIssuance"
+        ],
+        "fieldStatus": {
+          "netIncomeToCommon": "requires-note",
+          "tangibleCommonEquity": "derived",
+          "commonDividends": "requires-note",
+          "commonRepurchases": "requires-note",
+          "commonIssuance": "requires-note"
+        }
+      }
+    },
+    {
+      "issuer": "SHSE:601166",
+      "name": "兴业银行",
+      "market": "A-share",
+      "listingSymbols": [
+        "SHSE:601166"
+      ],
+      "modelCovered": true,
+      "fy2025Reference": {
+        "completeFromStandardSource": false,
+        "requiresNoteFields": [
+          "netIncomeToCommon",
+          "commonDividends",
+          "commonRepurchases",
+          "commonIssuance"
+        ],
+        "fieldStatus": {
+          "netIncomeToCommon": "requires-note",
+          "tangibleCommonEquity": "derived",
+          "commonDividends": "requires-note",
+          "commonRepurchases": "requires-note",
+          "commonIssuance": "requires-note"
+        }
+      }
+    },
+    {
+      "issuer": "SHSE:601288",
+      "name": "农业银行",
+      "market": "A-share",
+      "listingSymbols": [
+        "HKSE:01288",
+        "SHSE:601288"
+      ],
+      "modelCovered": true,
+      "fy2025Reference": {
+        "completeFromStandardSource": false,
+        "requiresNoteFields": [
+          "netIncomeToCommon",
+          "commonDividends",
+          "commonRepurchases",
+          "commonIssuance"
+        ],
+        "fieldStatus": {
+          "netIncomeToCommon": "requires-note",
+          "tangibleCommonEquity": "derived",
+          "commonDividends": "requires-note",
+          "commonRepurchases": "requires-note",
+          "commonIssuance": "requires-note"
+        }
+      }
+    },
+    {
+      "issuer": "SHSE:601328",
+      "name": "交通银行",
+      "market": "A-share",
+      "listingSymbols": [
+        "HKSE:03328",
+        "SHSE:601328"
+      ],
+      "modelCovered": true,
+      "fy2025Reference": {
+        "completeFromStandardSource": false,
+        "requiresNoteFields": [
+          "netIncomeToCommon",
+          "tangibleCommonEquity",
+          "commonDividends",
+          "commonRepurchases",
+          "commonIssuance"
+        ],
+        "fieldStatus": {
+          "netIncomeToCommon": "requires-note",
+          "tangibleCommonEquity": "requires-note",
+          "commonDividends": "requires-note",
+          "commonRepurchases": "requires-note",
+          "commonIssuance": "requires-note"
+        }
+      }
+    },
+    {
+      "issuer": "SHSE:601398",
+      "name": "工商银行",
+      "market": "A-share",
+      "listingSymbols": [
+        "HKSE:01398",
+        "SHSE:601398"
+      ],
+      "modelCovered": true,
+      "fy2025Reference": {
+        "completeFromStandardSource": false,
+        "requiresNoteFields": [
+          "netIncomeToCommon",
+          "tangibleCommonEquity",
+          "commonDividends",
+          "commonRepurchases",
+          "commonIssuance"
+        ],
+        "fieldStatus": {
+          "netIncomeToCommon": "requires-note",
+          "tangibleCommonEquity": "requires-note",
+          "commonDividends": "requires-note",
+          "commonRepurchases": "requires-note",
+          "commonIssuance": "requires-note"
+        }
+      }
+    },
+    {
+      "issuer": "SHSE:601939",
+      "name": "建设银行",
+      "market": "A-share",
+      "listingSymbols": [
+        "HKSE:00939",
+        "SHSE:601939"
+      ],
+      "modelCovered": true,
+      "fy2025Reference": {
+        "completeFromStandardSource": false,
+        "requiresNoteFields": [
+          "netIncomeToCommon",
+          "commonDividends",
+          "commonRepurchases",
+          "commonIssuance"
+        ],
+        "fieldStatus": {
+          "netIncomeToCommon": "requires-note",
+          "tangibleCommonEquity": "derived",
+          "commonDividends": "requires-note",
+          "commonRepurchases": "requires-note",
+          "commonIssuance": "requires-note"
+        }
+      }
+    },
+    {
+      "issuer": "SHSE:601988",
+      "name": "中国银行",
+      "market": "A-share",
+      "listingSymbols": [
+        "HKSE:03988",
+        "SHSE:601988"
+      ],
+      "modelCovered": true,
+      "fy2025Reference": {
+        "completeFromStandardSource": false,
+        "requiresNoteFields": [
+          "netIncomeToCommon",
+          "commonDividends",
+          "commonRepurchases",
+          "commonIssuance"
+        ],
+        "fieldStatus": {
+          "netIncomeToCommon": "requires-note",
+          "tangibleCommonEquity": "derived",
+          "commonDividends": "requires-note",
+          "commonRepurchases": "requires-note",
+          "commonIssuance": "requires-note"
+        }
+      }
+    },
+    {
+      "issuer": "SZSE:000001",
+      "name": "平安银行",
+      "market": "A-share",
+      "listingSymbols": [
+        "SZSE:000001"
+      ],
+      "modelCovered": true,
+      "fy2025Reference": {
+        "completeFromStandardSource": false,
+        "requiresNoteFields": [
+          "netIncomeToCommon",
+          "commonDividends",
+          "commonRepurchases",
+          "commonIssuance"
+        ],
+        "fieldStatus": {
+          "netIncomeToCommon": "requires-note",
+          "tangibleCommonEquity": "derived",
+          "commonDividends": "requires-note",
+          "commonRepurchases": "requires-note",
+          "commonIssuance": "requires-note"
+        }
+      }
+    }
+  ],
+  "guardrails": [
+    "This plan contains no outcome amounts and does not read any outcome window.",
+    "FY2025 field status is a pre-entry source-readiness reference only, not a validation outcome.",
+    "The frozen bank protocol, ledger, scoring rules, public claim and ten-year protocol are unchanged.",
+    "The minimum 30 paired issuers is a future coverage gate, not a promise or a selection filter."
+  ]
+}
