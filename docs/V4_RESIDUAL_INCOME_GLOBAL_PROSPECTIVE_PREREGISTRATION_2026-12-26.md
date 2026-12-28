@@ -8,7 +8,7 @@
 - `registeredAt`：`2026-12-26T01:35:11.000Z`；`decisionAt=2026-12-25`
 - 候选：`symmetricBlend`（`policyVersion=v4`），`policySha256=04c9ce7719231358738ca61b12d69c196af325e1617569d114110a711d528be4`
 - ledger：`scripts/research/v4-residual-income-global-prospective-ledger-2026-12-26.json`，SHA-256 `149fe78c22dac368b6389c5757000f91c9d94a24b02a42b0666cbca971663198`
-- protocol：`scripts/research/v4-residual-income-global-prospective-protocol-2026-12-26.json`，SHA-256 `feee0c6d9507e58ce159c1948e98095f2e4f7bd12e01db7b50a1ea59f0b8a847`（含 2026-12-26T05:32:41Z amendment2；旧 hash a568ab23 为第一次修订）
+- protocol：`scripts/research/v4-residual-income-global-prospective-protocol-2026-12-26.json`，SHA-256 `9776e3b79910302d6c5112a56eed2899b26ea0e489fd6af572e8347b7801caeb`（含 2026-12-28T01:34:17Z amendment3；旧 feee0c6d 为 amendment2，a568ab23 为第一次修订）
 - sector map：`scripts/research/v4-residual-income-global-sector-map-2026-12-26.json`，SHA-256 `de8239e644d5e981fd0c5112988edc2640e4487baa54cd9216a8d1a45893d445`
 
 范围是当前 v4 artifact 中 **全部 `inputs.model === 'residual'`** 的 95 行（80 valued / 15 refused）：71 家美国、10 家 HK、14 家 A 股；其中候选信号来自 9 家美国、8 家 HK、13 家 A 股（合计30）。它不是按 outcome、margin 符号或回报筛选；但它是在先前全样本预读失败和 2026-12-26 policy 改变之后选择的 post-hoc 模型域，`confirmatory=false`、`inferenceClass=exploratory-post-hoc`。
@@ -53,6 +53,17 @@ P2：移除从父协议继承但无意义的 `independence.releaseSampleDecision
 修订：protocol `outcome.capexMapping` 增加一条 **post-hoc、outcome-unseen、one-issuer** 的 financial-specific capex definition extension：仅 **NYSE:ALLY** 加入 counted derived series（operating-lease fleet vehicles 的 `Purchases of operating lease assets`，XBRL `PaymentsToAcquireLeaseReceivables`，2016–25 first-filed；FY2016 原10-K、FY2017 原10-K accn0000040729-18-000035、FY2018 原10-K accn0000040729-19-000010；固定 DEI股本300,017,687；USD→USD fx1）。**counted derived series 从21→22/30，still short1 of required23 outcome-resolved；outcomeResolved=0、gatePassed=false**。thresholds、30-signal membership、discount、timing、missing-outcome rule、confirmatory=false/inference class 均不变。2016–2025仍是 source-depth audit，不是 outcome window；未写 snapshot，未读 outcome，public claim research-preview。
 
 `amendedAt` 更新为 2026-12-26T05:32:41.000Z，`amendment2.outcomeReadAtAmendment=null`，保留首次 amendment 历史。protocol SHA 见页首 feee0c6d…；ledger仍 `149fe78c…`，v4/ledger membership未改。
+
+
+## 3.3 capex mapping amendment3：NLY direct-MSR 现金购买（2026-12-28T01:34:17Z，未读 outcome）
+
+独立 reviewer 对 NLY 线索初次回复 CONCERNS，列出必须先解决的事项；落实并复核后 **PASS on substance，无剩余 P0/P1**。amendment3 仅增加 `outcome.capexMapping.nly`：**NYSE:NLY** 的第23条 derived series，capex = **gross cash Payments on purchases of direct MSR**（`us-gaap:PaymentsToAcquireMortgageServicingRightsMSR`，2025/24/23 = USD882.834/863.117/396.806m），长寿命合约型 servicing operating asset，不是 generic PP&E；post-hoc、outcome-unseen、one-issuer extension。
+
+- **First-filed OCF discontinuity**：2016 为原FY2016 10-K continuing-operations tag 6,855.863m，2017为6,932.239m；后来FY2018/FY2019 10-K comparatives按ASU2016-15把这2016/17 restate为1,580.863m/1,632.239m。按 outcomeVersion 用 first-filed，明确2016–17与later years不可比。
+- **Scope**：direct-MSR-only，按现金投资支出，gross且sales proceeds分离不净额；**排除** FY2025 payments on purchases of interests in MSR 32.240m（另类资产/另行列；若含入FY2025 capex/share1.1205→1.1614、FCF−0.2411→−0.2820）、FY2025 noncash MSR Transfers28.072m、sales、以及FY2016 Hatteras与FY2018 MTGE business-combination中的MSR。FY2019/20 capex为reported zero，非缺失。
+- **Shares/fx/formula**：787,862,972股（DEI 2026-10-23，filed10-28，accn0001043219-26-000083），USD→USD fx1，round4(rawOCF/固定股数)、round4(abs(rawCapex)/固定股数)、FCF一次取整。FY2016 8.7018/0.2211/8.4808；FY2025 0.8795/1.1205/−0.2411。
+- **count**：derived series 22→23/30（230 annual rows），arithmetic threshold23；但 **outcomeResolved=0、gatePassed=false**，23 derived series不是23 outcome-resolved，更不是validated。thresholds、membership、discount binding、timing、missing-outcome rule、confirmatory=false、inference class均未改；2016–2025只是source-depth audit，不是outcome window。
+- `amendedAt=2026-12-28T01:34:17.000Z`、`amendment3.outcomeReadAtAmendment=null`。见页首protocol SHA 9776e3b7…；ledger仍149fe78c…；sector map/ledger不变。
 
 
 ## 4. 复跑

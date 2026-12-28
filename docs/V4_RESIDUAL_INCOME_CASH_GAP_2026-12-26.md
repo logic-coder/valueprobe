@@ -1,6 +1,6 @@
 # Global residual-income：现金与 data-lineage 缺口（2026-12-26）
 
-状态：**只读可行性审计**。它检查新 global residual-income 预注册所用的 95 行 snapshot 是否携带 outcome 需要的现金字段；不改门槛、不读 outcome。结果说明**原始 snapshot 的现金字段无法支持这么宽的金融样本**。后续现金数据改进和独立评审的最终状态见下方 per-share 块：**counted derived series 22/30，仍距23 required resolved outcomes 差1；未读 outcome、未写 snapshot、未 validated**。
+状态：**只读可行性审计**。它检查新 global residual-income 预注册所用的 95 行 snapshot 是否携带 outcome 需要的现金字段；不改门槛、不读 outcome。结果说明**原始 snapshot 的现金字段无法支持这么宽的金融样本**。后续现金数据改进和独立评审的最终状态见下方 per-share 块：**counted derived series 23/30（numeric series threshold met，但 outcomeResolved=0、gatePassed=false）；未读 outcome、未写 snapshot、未 validated**。
 
 ## 数字
 
@@ -45,38 +45,30 @@
 - 6家另有独立的 `PREFERRED_SHARES`，未把它们加入普通股；`TREASURY_SHARES` 全为 null/absent，没有扣减库存股——这是仍待确认的 caveat。
 - 还**没有**做 shareCapital 的 source-to-filing 交叉校验（尤其 HK 的 H-share filing 股本是否与 A 股同口径），没有做 OCF/capex ÷ shares、币种转换或写入 snapshot。故这只是 per-share 的前提进度，不是 outcome 数据。
 
-## Per-share derived candidate — final after capex-extension review
+## Per-share derived candidate — final after capex-extension reviews
 
-当前状态：**counted derived series 22/30；still one short of 23 required resolved outcomes；outcomeResolved=0；gatePassed=false；未写 snapshot；publicClaim=research-preview。** main evidence SHA-256 `6e0aa35f8172bf6ae970104a68face040ca15879a6a03c2a0e5513c1638e1f68`；protocol SHA `feee0c6d…`（amendment2 `2026-12-26T05:32:41.000Z`, outcomeReadAt null）。
+当前状态：**counted derived series 23/30；numeric threshold 23 reached only for derived series, NOT 23 resolved outcomes；outcomeResolved=0；gatePassed=false；未写 snapshot；publicClaim=research-preview。** main evidence SHA-256 `536257a9…`；protocol SHA `9776e3b7…`（amendment3 `2026-12-28T01:34:17.000Z`, outcomeReadAt null）。
 
-- 基础21个非US候选全部统一用同一发行人的 A 股合并现金流量表的 gross `CONSTRUCT_LONG_ASSET` 与 OCF；13个A股直接用自己，8个HK经冻结 `v4.crossListing` issuerKey 找同一发行人A股。HK 原始报告的 `购建固定资产` 只作验证；raw HK comparison显示 HKSE:01398/SHSE:601398 capex 比率1.064–2.153、HKSE:03328/SHSE:601328 0.887–0.978，HKSE:02318/02628 缺年；这些仍在 `hkRawComparisons`/`capexComparabilityWarnings`。base21来源切换已独立复核，数值/来源无缺陷；先前 stale hash 已修正。
-- **ALLY 是已接受的第22条**（protocol amendment2，review后）：capex 是 **Purchases of operating lease assets**（车辆车队，XBRL `PaymentsToAcquireLeaseReceivables`），不是 generic PP&E；这是 post-hoc、outcome-unseen 的 one-issuer financial-specific definition extension。OCF 用 `NetCashProvidedByUsedInOperatingActivities`；2019–2025 capex 用 first-filed companyfacts，FY2016 原10-K（accn0000040729-17-000067，3,274m）、FY2017 原10-K（accn0000040729-18-000035，4,052m）、FY2018 原10-K（accn0000040729-19-000010，3,709m）为 first-filed 原表，2017/18 的旧 companyfacts citation已按 review P1 修正（金额不变）。DEI 股本300,017,687（2026-10-29，filed11-02）；USD→USD fx1。FY2016 15.2224/10.9127/4.3097，FY2025 12.4293/14.2492/−1.8199（OCF/share、capex/share、FCF/share）。证据 SHA `b3cf82e7…`，status `accepted-into-main-derived-evidence-after-protocol-amendment`。
-- **WAL 被独立评审拒绝计入 primary**：其唯一 capex-like 值是 `PaymentsForProceedsFromProductiveAssets`，FY2025 10-K p84 原表写“Purchase of premises, equipment, and other assets, net”，是 net-of-proceeds，使用它会把 `cfo−capex` 变成 `cfo−purchases+disposal proceeds`，与 gross capex不一致。WAL保持 `sensitivity-only-rejected-from-primary-capex-count`，counted=false；status已改，不能当第23条。证据 SHA `76bc374e…`。它仅可作 net productive-asset reinvestment sensitivity。
-- 其他 US 候选未找到完整2016–25合规 capex：SEC companyfacts、akshare US（capex-like仅到2019）、yfinance（抽查空表）均失败；剩余 `candidateSignalsWithoutDerivedCashSeries=8`。因此 **counted21 base + ALLY = 22/30，minimumMoreResolvedNeeded=1**；离要求的23还差1，且23是 outcome-resolved 数，不是 derived series 数。
-- **舍入**：`operatingCashFlowPerShare=round4(rawOCF)`、`capexPerShare=round4(rawCapex)`，FCF 按 `round4(rawOCF−rawCapex)` 从未舍入分子一次取整；220行中有51行与“相减已显示的4位小数”相差0.0001。FX 用 `unitBasis.perShareToQuoteFx`：A股1，8家HK1.1688。
-- 当前overall aggregate: `candidateSignalsWithComplete2016to2025Cash=22`, `symbolRows=22`, `fiscalYearRows=220`, `candidateSignals=30`, `requiredResolvedFor30SignalCohort=23`, `candidateSignalsWithoutDerivedCashSeries=8`, `minimumMoreResolvedNeeded=1`, `baseTwentyOneCount=21`, `acceptedDefinitionExtensionCount=1`。**此 amendment 不改 thresholds、30-signal membership、discount-rate binding、timing、missing-outcome rule、confirmatory=false 或 inference class；2016–2025只作 source-depth audit，不是 outcome window，未读 outcome。**
-
-
-### Round-21 剩余 US 候选的 capex 再查（无新增 counted）
-
-独立复核 PASS 后，对仍未计入的7个非WAL US候选（AGNC、ARCC、JXN、LNC、NLY、RNR、SYF）的 FY2025 10-K 原文再做关键词与投资活动行检查：未找到可量化、可引用为 annual capex 的金额；出现的是办公室设备说明、资本化软件摊销的叙述、对子公司的 capital investment 等，均不是现金 capex。ARCC Item 2 虽称“we do not own any real estate or other physical properties materially important to our operation”并租办公室，但这**不是**明确的 capex=0 披露；依评审标准不把 absence of a line 当 zero，不填0。stockanalysis S&P 数据对这几家也没有有值的 capex 字段（ALLY 是唯一有值的候选）。故没有新增 counted series；仍 **22/30，minimumMoreResolvedNeeded=1**。
-
-
-### Round-22 SYF intangible additions lead（被独立评审拒绝）
-
-新发现 NYSE:SYF 的 `us-gaap:FinitelivedIntangibleAssetsAcquired1` 有2016–2025首报年度10-K值（USD m: 185,242,632,436,217,437,489,392,363,765）；但 FY2025 10-K Note7（印刷p134）原文是 “we recorded additions to intangible assets of $765 million, primarily related to capitalized software expenditures and intangible assets of $103 million related to the Versatile Credit acquisition”。它是 notes 的 accrual intangible additions，不是 cash-flow statement 的现金流出；至少103m来自收购的无形资产，且资本化软件部分没有单独可辩护金额；现金流只有 acquisitions net of cash161m 与  其他投资 activities852m，没有 capex 行。把它当 capex 会是 cfo − noncash mixed additions，不满足 cfo−capex。独立 capex-extension-reviewer 建议不 pursue、不建 provisional、不要作为第23条；继续计22。若未来有 issuer-disclosed actual cash paid for capitalized software (and any purchased intangibles) 2016–2025，才可在新 pre-outcome protocol amendment 下 reconsider。
+- 基础21个非US候选统一用同一发行人 A 股的合并现金流量表 gross `CONSTRUCT_LONG_ASSET` 与 OCF；13个A股直接用自己，8个HK经冻结 `v4.crossListing` issuerKey 找同一发行人A股。HK 原始报告的 `购建固定资产` 只作验证；`hkRawComparisons`显示 HKSE:01398/SHSE:601398 capex 比率1.064–2.153、HKSE:03328/SHSE:601328 0.887–0.978，HKSE:02318/02628 缺年；这些只是 raw comparison warnings，不在派生序列中使用HK口径。base21已复核。
+- **ALLY #22**（protocol amendment2，2026-12-26T05:32:41Z）：capex 为 **Purchases of operating lease assets**（车辆车队，XBRL `PaymentsToAcquireLeaseReceivables`），one-issuer financial-specific extension，非 generic PP&E。FY2016 原10-K accn0000040729-17-000067（3,274m）、FY2017 原10-K accn0000040729-18-000035（4,052m）、FY2018 原10-K accn0000040729-19-000010（3,709m）; DEI 300,017,687（2026-10-29）; USD/USD fx1。证据 SHA `25672c8d…`；原21+ALLY=22记录保留。
+- **NLY #23**（**fresh amendment3，2026-12-28T01:34:17Z，outcomeReadAt null**）：capex 为 **Payments on purchases of MSR**（`PaymentsToAcquireMortgageServicingRightsMSR`，gross cash investing outflow，direct MSR only），long-lived contractual servicing asset，one-issuer financial-specific extension，非 generic PP&E。第一手序列：OCF 2016 为原FY2016 10-K continuing-operations tag 6,855.863m、2017 6,932.239m；后续 FY2018/FY2019 10-K comparatives 将2016/17 restate 为1,580.863m/1,632.239m（ASU2016-15），本注册按 outcomeVersion 用 first-filed 且明确2016–17与later不可比。Capex first-filed values 2016 174.167m、2017 11.493m、2018 .381m、2019/2020 0、2021 473.035m、2022 1009.349m、2023 396.806m、2024 863.117m、2025 882.834m。entry shares 787,862,972（2026-10-23, filed10-28, accn0001043219-26-000083），USD/USD fx1。**direct-MSR-only排除** FY2025 `Payments on purchases of interests in MSR` 32.240m（另类资产/另行列；计入会使2025 capex/share1.1205→1.1614，FCF−0.2411→−0.2820）、FY2025 noncash Transfers28.072m、sales、以及2016 Hatteras、2018 MTGE business combination的MSR；scope明确。NLY provisional SHA `49f23783…`，evidence SHA `32c43069…`。
+- **WAL被拒**（not counted）：唯一 capex-like值为 net-of-proceeds `PaymentsForProceedsFromProductiveAssets`，FY2025 10-K p84明写Purchase of premises, equipment, and other assets, net，会把 cfo−capex 变成 cfo−purchases+disposal proceeds；`sensitivity-only-rejected-from-primary-capex-count`（SHA `d15e007b…`）。
+- 其余7个US候选仍无可用 issuer-disclosed gross cash capex。没有 zero-fill、租金、acquisition intangibles、MSR利息等替代。
+- **舍入**：`operatingCashFlowPerShare=round4(rawOCF)`、`capexPerShare=round4(rawCapex)`，FCF 按 `round4(rawOCF−rawCapex)` 从未舍入分子一次取整；230行中有55行与“相减已显示的4位小数”相差0.0001。FX：A股1，8家HK1.1688，US1。
+- final aggregate: `candidateSignalsWithComplete2016to2025Cash=23`, `symbolRows=23`, `fiscalYearRows=230`, `symbolsWithPerShareToQuoteFxNotOne=8`, `candidateSignals=30`, `requiredResolvedFor30SignalCohort=23`, `candidateSignalsWithoutDerivedCashSeries=7`, `minimumMoreResolvedNeeded=0`, `baseTwentyOneCount=21`, `acceptedDefinitionExtensionCount=2`。**23 derived series≠23 resolved outcomes；outcomeResolved=0、gatePassed=false。** amendment3 未改 thresholds、30-signal membership、discount-rate binding、timing、missing-outcome rule、confirmatory=false 或 inference class；2016–2025只作 source-depth audit，不是 outcome window，未读 outcome。
 
 ## 文件
 
 - 生成器：`scripts/research/v4-residual-income-cash-gap.mjs`
 - 摘要：`docs/evidence/v4-residual-income-cash-gap-2026-12-26.json`
 - 预注册 ledger：`scripts/research/v4-residual-income-global-prospective-ledger-2026-12-26.json`
-- 相关协议：`scripts/research/v4-residual-income-global-prospective-protocol-2026-12-26.json`（amended SHA `feee0c6d…`，含 outcome.capexMapping；amendment2 2026-12-26T05:32:41Z）
+- 相关协议：`scripts/research/v4-residual-income-global-prospective-protocol-2026-12-26.json`（amended SHA `9776e3b7…`，含 outcome.capexMapping；amendment3 2026-12-28T01:34:17Z，amendment2 2026-12-26T05:32:41Z）
 - 获取/覆盖审计：`scripts/research/v4-residual-income-cash-source-fetch.py`、`scripts/research/v4-residual-income-cash-source-coverage.mjs`、`docs/evidence/v4-residual-income-cash-source-coverage-2026-12-26.json`
 - 股数证据：`scripts/research/v4-residual-income-akshare-share-capital-fetch.py`、`scripts/research/v4-residual-income-share-capital-coverage.mjs`、`docs/evidence/v4-residual-income-share-capital-coverage-2026-12-26.json`
-- per-share 派生候选：`scripts/research/v4-residual-income-cash-per-share.mjs`、`docs/evidence/v4-residual-income-cash-per-share-2026-12-26.json`（SHA `6e0aa35f…`，22 series/220 rows）
-- ALLY accepted extension evidence：`scripts/research/v4-evidence/v4-residual-income-ally-sec-first-filed-cashfacts-2026-12-26.json`（SHA `e03848de…`）、`scripts/research/v4-residual-income-ally-cash-provisional.mjs`、`docs/evidence/v4-residual-income-ally-cash-provisional-2026-12-26.json`（SHA `b3cf82e7…`）
-- extensions summary：`scripts/research/v4-residual-income-cash-extensions.mjs`、`docs/evidence/v4-residual-income-cash-extensions-summary-2026-12-26.json`（SHA `0d13c75f…`）
-- WAL sensitivity-only（rejected）：`scripts/research/v4-residual-income-wal-cash-provisional.mjs`、`scripts/research/v4-evidence/v4-residual-income-wal-sec-first-filed-cashfacts-2026-12-26.json`（SHA `dcf0d9b4…`）、`docs/evidence/v4-residual-income-wal-cash-provisional-2026-12-26.json`（SHA `76bc374e…`）
+- per-share 派生候选：`scripts/research/v4-residual-income-cash-per-share.mjs`、`docs/evidence/v4-residual-income-cash-per-share-2026-12-26.json`（SHA `536257a9…`，23 series/230 rows）
+- ALLY accepted extension evidence：`scripts/research/v4-evidence/v4-residual-income-ally-sec-first-filed-cashfacts-2026-12-26.json`（SHA `e03848de…`）、`scripts/research/v4-residual-income-ally-cash-provisional.mjs`、`docs/evidence/v4-residual-income-ally-cash-provisional-2026-12-26.json`（SHA `25672c8d…`）
+- NLY accepted extension evidence：`scripts/research/v4-evidence/v4-residual-income-nly-sec-first-filed-cashfacts-2026-12-28.json`（SHA `32c43069…`）、`scripts/research/v4-residual-income-nly-cash-provisional.mjs`、`docs/evidence/v4-residual-income-nly-cash-provisional-2026-12-28.json`（SHA `49f23783…`）
+- extensions summary：`scripts/research/v4-residual-income-cash-extensions.mjs`、`docs/evidence/v4-residual-income-cash-extensions-summary-2026-12-26.json`（SHA `e3962380…`）
+- WAL sensitivity-only（rejected）：`scripts/research/v4-residual-income-wal-cash-provisional.mjs`、`scripts/research/v4-evidence/v4-residual-income-wal-sec-first-filed-cashfacts-2026-12-26.json`（SHA `dcf0d9b4…`）、`docs/evidence/v4-residual-income-wal-cash-provisional-2026-12-26.json`（SHA `d15e007b…`）
 
 复跑：`npm run research:v4:residual-income-cash-gap:check`；`npm run research:v4:residual-income-cash-source-coverage:check`；对应 unit tests。

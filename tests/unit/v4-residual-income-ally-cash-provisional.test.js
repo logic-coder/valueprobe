@@ -20,7 +20,7 @@ describe('provisional ALLY lease-capex cash series', () => {
     expect(data.rows.find((row) => row.date === '2017-12').capexSource).toBe('original-10-K-investing-line')
     expect(data.rows.find((row) => row.date === '2019-12').capexSource).toBe('companyfacts')
     expect(data.rows.at(-1).capexLineItem).toContain('PaymentsToAcquireLeaseReceivables')
-    expect(data.summary).toMatchObject({ mainDerivedCountedSeries: 22, baseTwentyOneCount: 21, acceptedDefinitionExtensionCount: 1, candidateSignals: 30, requiredResolvedFor30SignalCohort: 23, shortfallAfterAcceptance: 1, outcomeResolved: 0 })
+    expect(data.summary).toMatchObject({ mainDerivedCountedSeries: 23, baseTwentyOneCount: 21, acceptedDefinitionExtensionCount: 2, candidateSignals: 30, requiredResolvedFor30SignalCohort: 23, shortfallAfterAcceptance: 0, outcomeResolved: 0 })
   })
 
   it('flags ALLY capex as an operating-lease definition extension and not generic capex', () => {
@@ -29,7 +29,7 @@ describe('provisional ALLY lease-capex cash series', () => {
     expect(data.definitionWarning).toContain('Accepted only by the 2026-12-26 protocol amendment2')
     expect(data.definitionWarning).toContain('not comparable to the base 21 series')
     expect(data.limitations.join(' ')).toContain('Definition extension')
-    expect(data.limitations.join(' ')).toContain('counted derived series 22, still one short of 23')
+    expect(data.limitations.join(' ')).toContain('counted derived series 23; arithmetic requirement met; outcomeResolved=0')
     expect(read(ALLY_EVIDENCE_PATH).entryShares.val).toBe(300017687)
     expect(read(ALLY_PROVISIONAL_PATH)).toEqual(data)
   })

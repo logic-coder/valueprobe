@@ -98,11 +98,12 @@
     },
     "constructFitLimitation": "The inherited ten-year safety-margin outcome uses first-as-filed CFO minus capex per fixed entry share. That is an owner-earnings style cash construct, not a residual-income bank/insurer earnings realization. It is frozen as the only outcome for this registration; it may be a weak fit and must not be redefined after outcomes are seen.",
     "capexMapping": {
-      "version": "v4-residual-income-financial-capex-v2-ally-one-issuer",
-      "at": "2026-12-26T05:32:41.000Z",
-      "status": "post-hoc-outcome-unseen-financial-specific-definition-extension-one-issuer",
+      "version": "v4-residual-income-financial-capex-v3-ally-nly-one-issuer-extensions",
+      "at": "2026-12-28T01:34:17.000Z",
+      "status": "post-hoc-outcome-unseen-financial-specific-definition-extensions-two-one-issuers",
       "included": [
-        "NYSE:ALLY"
+        "NYSE:ALLY",
+        "NYSE:NLY"
       ],
       "baseTwentyOne": "The existing 21 non-US candidate derived series use same-issuer A-share gross CONSTRUCT_LONG_ASSET capex from the post-reform cash-per-share evidence and are unchanged by this amendment.",
       "ally": {
@@ -125,17 +126,63 @@
         "formula": "round4(rawOCF USD / fixed entryShares), round4(abs(rawCapex USD) / fixed entryShares), round4(rawOCF/entryShares - abs(rawCapex)/entryShares) from unrounded numerator; no zero fill/substitution",
         "evidence": "docs/evidence/v4-residual-income-ally-cash-provisional-2026-12-26.json and scripts/research/v4-evidence/v4-residual-income-ally-sec-first-filed-cashfacts-2026-12-26.json"
       },
-      "notComparableToBase": "ALLY capex includes cash purchases of operating-lease fleet vehicles, not generic property/equipment capex and not directly comparable to the 21 A/H CONSTRUCT_LONG_ASSET series. This is a post-hoc outcome-unseen definition extension for one issuer.",
+      "nly": {
+        "symbol": "NYSE:NLY",
+        "capexDefinition": "gross cash purchases of direct mortgage servicing rights (MSR): us-gaap:PaymentsToAcquireMortgageServicingRightsMSR; investing cash-flow caption Payments on purchases of MSR",
+        "notGenericPropertyPlantEquipment": true,
+        "longLivedOperatingAsset": "MSR is a long-lived contractual servicing asset in NLY Mortgage Servicing Rights segment (one of its reportable segments).",
+        "ocfConcepts": "FY2016 original 10-K: NetCashProvidedByUsedInOperatingActivitiesContinuingOperations; FY2017-2025: NetCashProvidedByUsedInOperatingActivities; first-filed annual values.",
+        "firstFiledOcfValuesMillionsUSD": {
+          "2016": 6855.863,
+          "2017": 6932.239,
+          "2018": 2622.018,
+          "2019": -1199.557,
+          "2020": 527.967,
+          "2021": 3076.839,
+          "2022": 5372.411,
+          "2023": 2367.203,
+          "2024": 3310.659,
+          "2025": 692.911
+        },
+        "firstFiledCapexValuesMillionsUSD": {
+          "2016": 174.167,
+          "2017": 11.493,
+          "2018": 0.381,
+          "2019": 0,
+          "2020": 0,
+          "2021": 473.035,
+          "2022": 1009.349,
+          "2023": 396.806,
+          "2024": 863.117,
+          "2025": 882.834
+        },
+        "ocfRestatementWarning": "FY2016/FY2017 first-filed OCF was 6,855.863 / 6,932.239 USDm (FY2016 original continuing-operations tag for 2016); later FY2018/FY2019 10-K comparatives restated those to 1,580.863 / 1,632.239 after ASU 2016-15 reclassification. This registration uses first-filed values per outcomeVersion and 2016/17 are not comparable to later years.",
+        "scopeIncluded": "gross cash purchases of direct MSR only; sales proceeds separate, not netted",
+        "scopeExcluded": [
+          "Payments on purchases of interests in MSR FY2025 32.24m: separate asset class and separate investing line, agreements for net servicing cash flows, not direct MSR/servicing right; direct-MSR-only definition excludes it (including it would raise FY2025 capex/share 1.1205→1.1614 and FCF -0.2411→-0.2820)",
+          "noncash MSR Transfers FY2025 28.072m; sales; and MSRs acquired via FY2016 Hatteras and FY2018 MTGE business combinations (corporate acquisitions)"
+        ],
+        "entryShares": 787862972,
+        "entrySharesDate": "2026-10-23",
+        "entrySharesFiled": "2026-10-28",
+        "entrySharesSource": "dei:EntityCommonStockSharesOutstanding, latest pre-decision 10-Q accn 0001043219-26-000083",
+        "perShareCurrency": "USD",
+        "perShareToQuoteFx": 1,
+        "formula": "round4(rawOCF USD / fixed entryShares), round4(abs(rawCapex USD) / fixed entryShares), round4(rawOCF/entryShares - abs(rawCapex)/entryShares) from unrounded numerator",
+        "evidence": "docs/evidence/v4-residual-income-nly-cash-provisional-2026-12-28.json and scripts/research/v4-evidence/v4-residual-income-nly-sec-first-filed-cashfacts-2026-12-28.json"
+      },
+      "notComparableToBase": "ALLY capex is operating-lease fleet purchases and NLY capex is direct MSR cash purchases, not generic property/equipment capex and not directly comparable to the 21 A/H CONSTRUCT_LONG_ASSET series. Both are post-hoc outcome-unseen one-issuer definition extensions.",
       "rejectedFromPrimary": {
         "symbol": "NYSE:WAL",
         "reason": "The only WAL capex-like amount is us-gaap:PaymentsForProceedsFromProductiveAssets, explicitly net of purchases, sales and disposals; using it would compute CFO - purchases + disposal proceeds, not CFO - gross capex. Keep as sensitivity only, not counted."
       },
       "derivedSeriesCountAfterAmendment": {
-        "counted": 22,
+        "counted": 23,
         "requiredResolvedOutcomes": 23,
-        "shortfall": 1,
+        "shortfall": 0,
         "gatePassed": false,
-        "outcomeResolved": 0
+        "outcomeResolved": 0,
+        "note": "23 derived series, not 23 outcome-resolved; no gate passes"
       },
       "unchanged": [
         "thresholds",
@@ -229,7 +276,25 @@
   "confirmatory": false,
   "inferenceClass": "exploratory-post-hoc",
   "inferenceWarning": "The global residual-income scope is a post-hoc model-domain slice after an earlier pre-read failure and after an evidence-driven policy change. Selection-conditional gates are not a fresh confirmatory alpha; this plan cannot by itself produce a validated claim.",
-  "amendedAt": "2026-12-26T05:32:41.000Z",
+  "amendedAt": "2026-12-28T01:34:17.000Z",
+  "amendment3": {
+    "at": "2026-12-28T01:34:17.000Z",
+    "reason": "After independent capex-extension review: add one pre-outcome one-issuer NLY direct-MSR cash-purchase definition extension as 23rd derived series; disclose first-filed 2016/17 OCF restatement discontinuity and scope exclusions; thresholds/membership/discount unchanged.",
+    "outcomeReadAtAmendment": null,
+    "addedDefinitionExtension": [
+      "NYSE:NLY"
+    ],
+    "derivedCountBefore": 22,
+    "derivedCountAfter": 23,
+    "requiredResolvedFor30SignalCohort": 23,
+    "derivedSeriesArithmeticMet": true,
+    "gatePassedByAmendment": false,
+    "outcomeResolved": 0,
+    "thresholdsUnchanged": true,
+    "membershipUnchanged": true,
+    "discountRateBindingUnchanged": true,
+    "inferenceClassUnchanged": true
+  },
   "amendment2": {
     "at": "2026-12-26T05:32:41.000Z",
     "reason": "After independent capex-extension review: add one pre-outcome financial-specific capex definition mapping for ALLY operating-lease fleet assets; reject WAL net productive-asset proceeds from primary CFO-minus-capex; thresholds/membership/discount unchanged.",

@@ -15,7 +15,7 @@
     "ledger": "scripts/research/v4-residual-income-global-prospective-ledger-2026-12-26.json",
     "ledgerSha256": "149fe78c22dac368b6389c5757000f91c9d94a24b02a42b0666cbca971663198",
     "mainDerived": "docs/evidence/v4-residual-income-cash-per-share-2026-12-26.json",
-    "mainDerivedSha256": "6e0aa35f8172bf6ae970104a68face040ca15879a6a03c2a0e5513c1638e1f68"
+    "mainDerivedSha256": "536257a9f078a65649cfb8e672e47ead9b46fe3989061342040a4fbc2addc51c"
   },
   "entryShares": {
     "val": 300017687,
@@ -233,16 +233,16 @@
   ],
   "summary": {
     "fiscalYearRows": 10,
-    "mainDerivedCountedSeries": 22,
+    "mainDerivedCountedSeries": 23,
     "baseTwentyOneCount": 21,
-    "acceptedDefinitionExtensionCount": 1,
+    "acceptedDefinitionExtensionCount": 2,
     "candidateSignals": 30,
     "requiredResolvedFor30SignalCohort": 23,
-    "shortfallAfterAcceptance": 1,
+    "shortfallAfterAcceptance": 0,
     "outcomeResolved": 0
   },
   "limitations": [
-    "Now included in the main derived per-share evidence under protocol amendment2 (2026-12-26T05:32:41.000Z); counted derived series 22, still one short of 23.",
+    "Now included in the main derived per-share evidence under protocol amendment2 (2026-12-26T05:32:41.000Z); counted derived series 23; arithmetic requirement met; outcomeResolved=0 and gatePassed=false.",
     "Definition extension: operating lease assets (vehicle fleet) capex is not generic PP&E capex; accepted as a post-hoc outcome-unseen financial-specific capex mapping for this one issuer only, not comparable to the base 21 series.",
     "FY2016 capex is absent from companyfacts; recovered from original FY2016 10-K investing line (3,274m); FY2017/FY2018 capex citations were corrected to their original 10-K filings; values unchanged.",
     "No snapshot installation, ledger change, outcome read or score; thresholds/membership/discount unchanged; confirmatory=false."

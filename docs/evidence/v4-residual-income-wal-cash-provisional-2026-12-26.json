@@ -16,7 +16,7 @@
     "ledger": "scripts/research/v4-residual-income-global-prospective-ledger-2026-12-26.json",
     "ledgerSha256": "149fe78c22dac368b6389c5757000f91c9d94a24b02a42b0666cbca971663198",
     "mainDerived": "docs/evidence/v4-residual-income-cash-per-share-2026-12-26.json",
-    "mainDerivedSha256": "6e0aa35f8172bf6ae970104a68face040ca15879a6a03c2a0e5513c1638e1f68"
+    "mainDerivedSha256": "536257a9f078a65649cfb8e672e47ead9b46fe3989061342040a4fbc2addc51c"
   },
   "entryShares": {
     "val": 107550076,
@@ -40,7 +40,7 @@
     "note": "FY2025 10-K consolidated statements of cash flows line is explicitly net. Full-text search found no separate proceeds-from-premises amount to gross it up, so the earlier definition warning remains."
   },
   "method": "For each fiscal year 2016-2025 use the first-filed 10-K annual-duration value for net cash from operating activities and PaymentsForProceedsFromProductiveAssets; divide totals by the fixed latest pre-decision EntityCommonStockSharesOutstanding. FCF is round4(rawOCF/share - rawCapex/share). This uses current entry shares, not historical weighted shares.",
-  "definitionWarning": "REJECTED from the primary CFO-minus-capex count after independent review: the only matched capex concept is us-gaap:PaymentsForProceedsFromProductiveAssets, and the original FY2025 10-K line explicitly says Purchase of premises, equipment, and other assets, net. It is net of sales/disposal proceeds, so it computes CFO - purchases + disposal proceeds, not CFO - gross capex, and is not comparable to the 21 (and now 22) gross series. Retained as a sensitivity-only net productive-asset reinvestment construct.",
+  "definitionWarning": "REJECTED from the primary CFO-minus-capex count after independent review: the only matched capex concept is us-gaap:PaymentsForProceedsFromProductiveAssets, and the original FY2025 10-K line explicitly says Purchase of premises, equipment, and other assets, net. It is net of sales/disposal proceeds, so it computes CFO - purchases + disposal proceeds, not CFO - gross capex, and is not comparable to the 23 counted gross series. Retained as a sensitivity-only net productive-asset reinvestment construct.",
   "rows": [
     {
       "date": "2016-12",
@@ -215,10 +215,10 @@
   ],
   "summary": {
     "fiscalYearRows": 10,
-    "mainDerivedCountedSeries": 22,
+    "mainDerivedCountedSeries": 23,
     "candidateSignals": 30,
     "requiredResolvedFor30SignalCohort": 23,
-    "shortfallAfterRejection": 1,
+    "shortfallAfterRejection": 0,
     "countedInMainDerivedEvidence": false
   },
   "limitations": [

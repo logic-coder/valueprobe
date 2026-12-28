@@ -992,3 +992,7 @@ CASH_UNAVAILABLE 24条为三年FCF中位≤0（并非要求三年全正；`norma
 ### D126 · Round22 SYF intangible additions不是capex：独立评审建议reject，仍22
 
 SYF companyfacts FinitelivedIntangibleAssetsAcquired1有2016–25十年 values 185..765m；但10-K Note7 p134说是additions to intangible assets混capitalized software与103m acquisition intangibles，非cash-flow现金额、无software split。capex-extension-reviewer：would fail cfo−capex，不建provisional/不计23。仅以issuer-disclosed actual cash paid for capitalized software and purchased intangibles 2016–25才可reconsider，并需 amendment。已记录，仍22/30，未改序列。
+
+### D127 · Round23 用户要求自找发行人披露的actual cash capex后：NLY direct-MSR cash purchases → amendment3 → PASS，derived23/30
+
+网上/SEC核对发现 NLY `PaymentstoAcquireMortgageServicingRightsMSR` 2016–25每年first-filed gross cash投资支出（2025 882.834m等），系其报告分部MSR长期经营资产。独立reviewer先CONCERNS：需(1)使用原2016/17 first-filed OCF6,855.863m/6,932.239m而非后ASU2016-15 restated1,580.863/1,632.239，并披露不可比；(2)处理另列FY2025 interests in MSR32.240m（定义direct-MSR-only并说明排除及另算FY25 capex/share1.1614/FCF−.2820）；(3)范围完整性：noncash Transfers28.072m、Hatteras2016/MTGE2018 business combinations MSR、sales均排除；FY2019/20 reported zero；(4) fresh amendment3 2026-12-28T01:34:17Z、outcomeReadAt null；(5)23 derived series≠23 resolved outcomes。均已落实→reviewer PASS on substance, no P0/P1。Protocol sha9776e3b7…；main per-share sha536257a9… 23series/230rows/excluded7/minMore0/extensions2(ALLY,NLY), outcomeResolved0/gatePassedfalse。NLY provisional49f23783…、evidence32c43069…；ALLY provisional25672c8d…；umbrella e3962380…；WAL d15e007b…。仍confirmatory=false，2016–25 source-depth only；未写snapshot/未读outcome。

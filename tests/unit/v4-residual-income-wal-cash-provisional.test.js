@@ -15,7 +15,7 @@ describe('provisional WAL SEC first-filed cash series', () => {
     expect(data.rows.find((row) => row.date === '2018-12')).toMatchObject({ operatingCashFlowPerShare: 5.03, capexPerShare: 0.1052, freeCashFlowPerShare: 4.9248 })
     expect(data.rows.find((row) => row.date === '2018-12').capexFiling.filed).toBe('2019-03-01')
     expect(data.rows.at(-1)).toMatchObject({ operatingCashFlowPerShare: -24.9084, capexPerShare: 1.0628, freeCashFlowPerShare: -25.9712 })
-    expect(data.summary).toMatchObject({ mainDerivedCountedSeries: 22, candidateSignals: 30, requiredResolvedFor30SignalCohort: 23, shortfallAfterRejection: 1, countedInMainDerivedEvidence: false })
+    expect(data.summary).toMatchObject({ mainDerivedCountedSeries: 23, candidateSignals: 30, requiredResolvedFor30SignalCohort: 23, shortfallAfterRejection: 0, countedInMainDerivedEvidence: false })
   })
 
   it('records the net-of-proceeds capex definition warning and does not install or score the series', () => {

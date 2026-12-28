@@ -17,23 +17,27 @@
     "candidateLedger": "scripts/research/v4-residual-income-global-prospective-ledger-2026-12-26.json",
     "candidateLedgerSha256": "149fe78c22dac368b6389c5757000f91c9d94a24b02a42b0666cbca971663198",
     "candidateProtocol": "scripts/research/v4-residual-income-global-prospective-protocol-2026-12-26.json",
-    "candidateProtocolSha256": "feee0c6d9507e58ce159c1948e98095f2e4f7bd12e01db7b50a1ea59f0b8a847",
+    "candidateProtocolSha256": "9776e3b79910302d6c5112a56eed2899b26ea0e489fd6af572e8347b7801caeb",
     "allyEvidence": "scripts/research/v4-evidence/v4-residual-income-ally-sec-first-filed-cashfacts-2026-12-26.json",
-    "allyEvidenceSha256": "e03848de0d11cf328bd041c56c3566eaa52125dcd53b33a2e5c658d2d0d6d040"
+    "allyEvidenceSha256": "e03848de0d11cf328bd041c56c3566eaa52125dcd53b33a2e5c658d2d0d6d040",
+    "nlyEvidence": "scripts/research/v4-evidence/v4-residual-income-nly-sec-first-filed-cashfacts-2026-12-28.json",
+    "nlyEvidenceSha256": "32c43069945d102a3413b768d2374777a0c78dece7ac79abd8fb86430510fc9d"
   },
   "sourceChoice": "All 21 non-US candidate signals use a same-issuer A-share consolidated cash-flow statement: 13 A-share candidates directly, plus all 8 HK candidates via the frozen v4.crossListing issuerKey. This is consistent with share capital, which also comes from the same A-share issuer statements. HK-reported 购建固定资产 is validation-only and never mixed into derived HK series.",
   "definitionExtension": {
-    "version": "v4-residual-income-financial-capex-v2-ally-one-issuer",
-    "protocolAmendedAt": "2026-12-26T05:32:41.000Z",
+    "version": "v4-residual-income-financial-capex-v3-ally-nly-one-issuer-extensions",
+    "protocolAmendedAt": "2026-12-28T01:34:17.000Z",
     "included": [
-      "NYSE:ALLY"
+      "NYSE:ALLY",
+      "NYSE:NLY"
     ],
     "baseCounted": 21,
-    "countedAfterExtension": 22,
+    "countedAfterExtension": 23,
     "requiredResolvedFor30SignalCohort": 23,
-    "shortfall": 1,
+    "shortfall": 0,
     "gatePassed": false,
-    "note": "Post-hoc outcome-unseen one-issuer definition extension: ALLY operating-lease vehicle capex; not generic PP&E; base 21 unchanged; WAL net-of-proceeds excluded from primary count."
+    "outcomeResolved": 0,
+    "note": "Post-hoc outcome-unseen one-issuer financial-specific definition extensions: ALLY operating-lease vehicle capex; NLY direct MSR cash purchases; not generic PP&E; base21 unchanged; WAL net-of-proceeds excluded from primary count."
   },
   "formula": "rawOcfPerShare = NETCASH_OPERATE / shareCapital * perShareToQuoteFx; rawCapexPerShare = abs(CONSTRUCT_LONG_ASSET) / shareCapital * perShareToQuoteFx; operatingCashFlowPerShare=round4(rawOcfPerShare); capexPerShare=round4(rawCapexPerShare); freeCashFlowPerShare=round4(rawOcfPerShare - rawCapexPerShare) using the unrounded numerator. Do not recompute FCF by subtracting the displayed rounded components (0.0001 can differ in some rows). Share capital is fixed at latest-pit decision-date A-share balance-sheet SHARE_CAPITAL. All non-US cash series use the same-issuer A-share statement.",
   "caveats": [
@@ -43,19 +47,19 @@
     "HK issuer share counts and cash statement values are mapped from the dual-listed A-share peer and need filing-level cross-check.",
     "Raw HK-reported 购建固定资产 differs from A-share CONSTRUCT_LONG_ASSET for HKSE:01398/SHSE:601398 (ratio 1.064-2.153) and HKSE:03328/SHSE:601328 (0.887-0.978) and is missing years for HKSE:02318/02628. Therefore the derived series does NOT use HK-reported capex at all: all eight HK candidate series use the same-issuer A-share statement for both OCF and capex; raw HK comparisons remain in hkRawComparisons/capexComparabilityWarnings.",
     "The 22nd series NYSE:ALLY is included only under the 2026-12-26 protocol amendment2: its capex is cash purchases of operating lease assets (vehicle fleet), not generic PP&E; it is a post-hoc, outcome-unseen one-issuer definition extension. WAL net-of-proceeds productive assets is rejected from primary count and retained as sensitivity only.",
+    "The 23rd series NYSE:NLY is included under protocol amendment3 (2026-12-28): capex is gross cash Payments on purchases of direct MSR (us-gaap:PaymentsToAcquireMortgageServicingRightsMSR); not generic PP&E; excludes interests-in-MSR, noncash transfers, sales and business-combination MSRs. First-filed 2016/2017 OCF is 6,855.863m/6,932.239m before later ASU 2016-15 restatement to1,580.863m/1,632.239m; first-filed rule is used and 2016-17 are not comparable to later years. This is a post-hoc outcome-unseen one-issuer definition extension, not a gate pass or outcome.",
     "This file is not yet installed into public/data snapshot and no outcome has been read or scored."
   ],
   "summary": {
-    "candidateSignalsWithComplete2016to2025Cash": 22,
-    "symbolRows": 22,
-    "fiscalYearRows": 220,
+    "candidateSignalsWithComplete2016to2025Cash": 23,
+    "symbolRows": 23,
+    "fiscalYearRows": 230,
     "symbolsWithPerShareToQuoteFxNotOne": 8,
     "excludedCandidateSignals": [
       "NASDAQ:AGNC",
       "NASDAQ:ARCC",
       "NYSE:JXN",
       "NYSE:LNC",
-      "NYSE:NLY",
       "NYSE:RNR",
       "NYSE:SYF",
       "NYSE:WAL"
@@ -64,12 +68,13 @@
     "maximumUnresolvedShareGate": 0.25,
     "candidateSignals": 30,
     "requiredResolvedFor30SignalCohort": 23,
-    "candidateSignalsWithoutDerivedCashSeries": 8,
-    "minimumMoreResolvedNeeded": 1,
+    "candidateSignalsWithoutDerivedCashSeries": 7,
+    "minimumMoreResolvedNeeded": 0,
     "baseTwentyOneCount": 21,
-    "acceptedDefinitionExtensionCount": 1,
+    "acceptedDefinitionExtensionCount": 2,
     "acceptedDefinitionExtensionSymbols": [
-      "NYSE:ALLY"
+      "NYSE:ALLY",
+      "NYSE:NLY"
     ],
     "hkCandidatesUsingSameIssuerAShareSource": 8,
     "hkRawComparisonsChecked": 8,
@@ -763,7 +768,8 @@
     "SHSE:601939",
     "SHSE:601988",
     "SZSE:000001",
-    "NYSE:ALLY"
+    "NYSE:ALLY",
+    "NYSE:NLY"
   ],
   "records": [
     {
@@ -2892,6 +2898,246 @@
       "source": {
         "evidence": "scripts/research/v4-evidence/v4-residual-income-ally-sec-first-filed-cashfacts-2026-12-26.json",
         "provisional": "docs/evidence/v4-residual-income-ally-cash-provisional-2026-12-26.json"
+      }
+    },
+    {
+      "symbol": "NYSE:NLY",
+      "issuerKey": "CIK0001043219",
+      "cashSourceSymbol": "NYSE:NLY",
+      "cashSourceMapping": "SEC-first-filed-nly-direct-MSR-cash-extension",
+      "shareCapital": 787862972,
+      "shareCapitalSourceSymbol": "NYSE:NLY",
+      "shareCapitalReportDate": "2026-10-23",
+      "shareCapitalNoticeDate": "2026-10-28",
+      "reportingCurrency": "USD",
+      "perShareCurrency": "USD",
+      "perShareToQuoteFx": 1,
+      "candidateSignal": true,
+      "rows": [
+        {
+          "date": "2016-12",
+          "reportDate": "2016-12-31",
+          "operatingCashFlowPerShare": 8.7018,
+          "capexPerShare": 0.2211,
+          "freeCashFlowPerShare": 8.4808,
+          "ocfFiling": {
+            "filed": "2017-02-23",
+            "accn": "0001157523-17-000612",
+            "form": "10-K",
+            "concept": "NetCashProvidedByUsedInOperatingActivitiesContinuingOperations"
+          },
+          "capexFiling": {
+            "filed": "2017-02-23",
+            "accn": "0001157523-17-000612",
+            "form": "10-K"
+          },
+          "capexLineItem": "Payments on purchases of MSR (gross investing cash outflow)"
+        },
+        {
+          "date": "2017-12",
+          "reportDate": "2017-12-31",
+          "operatingCashFlowPerShare": 8.7988,
+          "capexPerShare": 0.0146,
+          "freeCashFlowPerShare": 8.7842,
+          "ocfFiling": {
+            "filed": "2018-02-16",
+            "accn": "0001628280-18-001815",
+            "form": "10-K",
+            "concept": "NetCashProvidedByUsedInOperatingActivities"
+          },
+          "capexFiling": {
+            "filed": "2018-02-16",
+            "accn": "0001628280-18-001815",
+            "form": "10-K"
+          },
+          "capexLineItem": "Payments on purchases of MSR (gross investing cash outflow)"
+        },
+        {
+          "date": "2018-12",
+          "reportDate": "2018-12-31",
+          "operatingCashFlowPerShare": 3.328,
+          "capexPerShare": 0.0005,
+          "freeCashFlowPerShare": 3.3275,
+          "ocfFiling": {
+            "filed": "2019-02-15",
+            "accn": "0001628280-19-001442",
+            "form": "10-K",
+            "concept": "NetCashProvidedByUsedInOperatingActivities"
+          },
+          "capexFiling": {
+            "filed": "2019-02-15",
+            "accn": "0001628280-19-001442",
+            "form": "10-K"
+          },
+          "capexLineItem": "Payments on purchases of MSR (gross investing cash outflow)"
+        },
+        {
+          "date": "2019-12",
+          "reportDate": "2019-12-31",
+          "operatingCashFlowPerShare": -1.5225,
+          "capexPerShare": 0,
+          "freeCashFlowPerShare": -1.5225,
+          "ocfFiling": {
+            "filed": "2020-02-14",
+            "accn": "0001628280-20-001548",
+            "form": "10-K",
+            "concept": "NetCashProvidedByUsedInOperatingActivities"
+          },
+          "capexFiling": {
+            "filed": "2020-02-14",
+            "accn": "0001628280-20-001548",
+            "form": "10-K"
+          },
+          "capexLineItem": "Payments on purchases of MSR (gross investing cash outflow)"
+        },
+        {
+          "date": "2020-12",
+          "reportDate": "2020-12-31",
+          "operatingCashFlowPerShare": 0.6701,
+          "capexPerShare": 0,
+          "freeCashFlowPerShare": 0.6701,
+          "ocfFiling": {
+            "filed": "2021-02-19",
+            "accn": "0001628280-21-002510",
+            "form": "10-K",
+            "concept": "NetCashProvidedByUsedInOperatingActivities"
+          },
+          "capexFiling": {
+            "filed": "2021-02-19",
+            "accn": "0001628280-21-002510",
+            "form": "10-K"
+          },
+          "capexLineItem": "Payments on purchases of MSR (gross investing cash outflow)"
+        },
+        {
+          "date": "2021-12",
+          "reportDate": "2021-12-31",
+          "operatingCashFlowPerShare": 3.9053,
+          "capexPerShare": 0.6004,
+          "freeCashFlowPerShare": 3.3049,
+          "ocfFiling": {
+            "filed": "2022-02-18",
+            "accn": "0001628280-22-003099",
+            "form": "10-K",
+            "concept": "NetCashProvidedByUsedInOperatingActivities"
+          },
+          "capexFiling": {
+            "filed": "2022-02-18",
+            "accn": "0001628280-22-003099",
+            "form": "10-K"
+          },
+          "capexLineItem": "Payments on purchases of MSR (gross investing cash outflow)"
+        },
+        {
+          "date": "2022-12",
+          "reportDate": "2022-12-31",
+          "operatingCashFlowPerShare": 6.819,
+          "capexPerShare": 1.2811,
+          "freeCashFlowPerShare": 5.5378,
+          "ocfFiling": {
+            "filed": "2023-02-16",
+            "accn": "0001628280-23-003895",
+            "form": "10-K",
+            "concept": "NetCashProvidedByUsedInOperatingActivities"
+          },
+          "capexFiling": {
+            "filed": "2023-02-16",
+            "accn": "0001628280-23-003895",
+            "form": "10-K"
+          },
+          "capexLineItem": "Payments on purchases of MSR (gross investing cash outflow)"
+        },
+        {
+          "date": "2023-12",
+          "reportDate": "2023-12-31",
+          "operatingCashFlowPerShare": 3.0046,
+          "capexPerShare": 0.5036,
+          "freeCashFlowPerShare": 2.5009,
+          "ocfFiling": {
+            "filed": "2024-02-15",
+            "accn": "0001628280-24-005115",
+            "form": "10-K",
+            "concept": "NetCashProvidedByUsedInOperatingActivities"
+          },
+          "capexFiling": {
+            "filed": "2024-02-15",
+            "accn": "0001628280-24-005115",
+            "form": "10-K"
+          },
+          "capexLineItem": "Payments on purchases of MSR (gross investing cash outflow)"
+        },
+        {
+          "date": "2024-12",
+          "reportDate": "2024-12-31",
+          "operatingCashFlowPerShare": 4.2021,
+          "capexPerShare": 1.0955,
+          "freeCashFlowPerShare": 3.1066,
+          "ocfFiling": {
+            "filed": "2025-02-13",
+            "accn": "0001628280-25-005451",
+            "form": "10-K",
+            "concept": "NetCashProvidedByUsedInOperatingActivities"
+          },
+          "capexFiling": {
+            "filed": "2025-02-13",
+            "accn": "0001628280-25-005451",
+            "form": "10-K"
+          },
+          "capexLineItem": "Payments on purchases of MSR (gross investing cash outflow)"
+        },
+        {
+          "date": "2025-12",
+          "reportDate": "2025-12-31",
+          "operatingCashFlowPerShare": 0.8795,
+          "capexPerShare": 1.1205,
+          "freeCashFlowPerShare": -0.2411,
+          "ocfFiling": {
+            "filed": "2026-02-12",
+            "accn": "0001043219-26-000013",
+            "form": "10-K",
+            "concept": "NetCashProvidedByUsedInOperatingActivities"
+          },
+          "capexFiling": {
+            "filed": "2026-02-12",
+            "accn": "0001043219-26-000013",
+            "form": "10-K"
+          },
+          "capexLineItem": "Payments on purchases of MSR (gross investing cash outflow)"
+        }
+      ],
+      "ocfRestatementWarning": {
+        "2016": {
+          "firstFiled": 6855863000,
+          "restatedFiling2018": 1580863000,
+          "firstFiledAccn": "0001157523-17-000612"
+        },
+        "2017": {
+          "firstFiled": 6932239000,
+          "restatedFiling2018": 1632239000,
+          "firstFiledAccn": "0001628280-18-001815"
+        },
+        "explanation": "FY2018/FY2019 10-K comparatives restated OCF for 2016/2017 due to ASU 2016-15 reclassification of Arcola reverse-repo/repurchase cash flows; first-filed rule uses higher original values; 2016-17 not comparable to later years."
+      },
+      "scopeNotes": {
+        "interestsInMSR2025": 32240000,
+        "interestsInMSR2024": 0,
+        "interestsInMSR2023": 0,
+        "interestsInMSRNote": "Separate investing cash-flow line Payments on purchases of interests in MSR 32.24m in FY2025; interests in MSR are agreements to purchase net servicing cash flows (separate asset class, no servicing rights). Direct-MSR-only extension excludes interests in MSR; full amount is material ~$0.0409/share and disclosed.",
+        "nonCashTransfers2025": 28072000,
+        "nonCashTransfersNote": "MSR rollforward Transfers 28.072m FY2025 are noncash and excluded; Sales separately excluded. Purchases per rollforward 905.607m vs cash paid 882.834m due to purchase-price adjustments from early payoffs/defaults/unacceptable loans; extension uses actual cash paid line, not rollforward Purchases.",
+        "businessCombinations": "OUT by definition: FY2016 Hatteras Financial Corp. acquisition included an MSR portfolio, and FY2018 MTGE Investment Corp. acquisition included MSRs. These were business-combination consideration, not direct cash MSR purchases/capex; excluded here and disclosed. FY2025 10-K also has noncash MSR Transfers of 28.072m, also excluded.",
+        "interestsInMSRJustification": "Interests in MSR are a separate asset class and separate FY2025 investing line: contractual agreements to purchase all or a component of net servicing cash flows, not the direct MSR asset/servicing right. This one-issuer extension is deliberately direct-MSR-only; including the 32.24m would raise FY2025 capex/share from1.1205 to1.1614 and FCF from-0.2411 to-0.2820, but that broader construct is NOT used."
+      },
+      "definitionExtension": {
+        "version": "v4-residual-income-financial-capex-v3-ally-nly-one-issuer-extensions",
+        "status": "accepted-after-independent-review-and-protocol-amendment3",
+        "capexDefinition": "gross cash purchases of direct mortgage servicing rights (MSR); investing line Payments on purchases of MSR / us-gaap:PaymentsToAcquireMortgageServicingRightsMSR",
+        "notGenericPropertyPlantEquipment": true,
+        "protocolAmendedAt": "2026-12-28T01:34:17.000Z"
+      },
+      "source": {
+        "evidence": "scripts/research/v4-evidence/v4-residual-income-nly-sec-first-filed-cashfacts-2026-12-28.json",
+        "provisional": "docs/evidence/v4-residual-income-nly-cash-provisional-2026-12-28.json"
       }
     }
   ]

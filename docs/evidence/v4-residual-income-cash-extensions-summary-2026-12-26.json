@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "role": "v4-residual-income-cash-extensions-summary",
-  "generatedAt": "2026-12-26",
-  "status": "ally-extension-accepted-after-review-and-amendment; wal-rejected-sensitivity-only",
-  "currentCounted": 22,
+  "generatedAt": "2026-12-28",
+  "status": "ally-nly-one-issuer-extensions-accepted-after-review-amendment3; wal-rejected-sensitivity-only",
+  "currentCounted": 23,
   "requiredResolvedFor30SignalCohort": 23,
   "baseTwentyOneCount": 21,
   "countedExtensions": [
@@ -12,8 +12,16 @@
       "status": "accepted-into-main-derived-evidence-after-protocol-amendment",
       "counted": true,
       "evidence": "docs/evidence/v4-residual-income-ally-cash-provisional-2026-12-26.json",
-      "evidenceSha256": "b3cf82e77084c110d1b1a43a213c90bb54a26391e6f874ec6b72e3c76d294a7d",
-      "definition": "cash purchases of operating lease assets (vehicle fleet); filing line Purchases of operating lease assets / us-gaap:PaymentsToAcquireLeaseReceivables. Accepted only under protocol amendment2 2026-12-26T05:32:41.000Z. Outcome-unseen post-hoc one-issuer definition extension; not generic PP&E."
+      "evidenceSha256": "25672c8dc8fb153dbd350a3ae097930c9ae15e9c2f27a3a57322568ae04fbfbc",
+      "definition": "cash purchases of operating lease assets (vehicle fleet); filing line Purchases of operating lease assets / us-gaap:PaymentsToAcquireLeaseReceivables. Accepted under protocol amendment2 2026-12-26T05:32:41.000Z."
+    },
+    {
+      "symbol": "NYSE:NLY",
+      "status": "accepted-into-main-derived-evidence-after-protocol-amendment3",
+      "counted": true,
+      "evidence": "docs/evidence/v4-residual-income-nly-cash-provisional-2026-12-28.json",
+      "evidenceSha256": "49f2378368fbd58c4e34a7e26f7cd98bf01ffb9bf5a690037574ee3ecf4c99d9",
+      "definition": "gross cash purchases of direct mortgage servicing rights (MSR); Payments on purchases of MSR / us-gaap:PaymentsToAcquireMortgageServicingRightsMSR. Accepted under protocol amendment3 2026-12-28T01:34:17.000Z. Direct-MSR-only excludes interests in MSR; OCF restatement warning included."
     }
   ],
   "rejectedSensitivityOnly": [
@@ -22,22 +30,22 @@
       "status": "sensitivity-only-rejected-from-primary-capex-count",
       "counted": false,
       "evidence": "docs/evidence/v4-residual-income-wal-cash-provisional-2026-12-26.json",
-      "evidenceSha256": "76bc374e8db0d8fb91c76477901254e16a05369e7286ef7a20af471fb8ae45db",
+      "evidenceSha256": "d15e007b9fbf75acdcb10f46148ece2d19b5a9b4fe1df97192ad2944b0c695e3",
       "reason": "PaymentsForProceedsFromProductiveAssets is net of sales/disposal proceeds; using it would be CFO - purchases + disposal proceeds, not CFO - gross capex. Not a valid primary cfo-minus-capex extension; sensitivity only."
     }
   ],
   "remaining": {
-    "candidateSignalsWithoutDerivedCashSeries": 8,
-    "derivedSeriesStillNeededFor23": 1,
+    "candidateSignalsWithoutDerivedCashSeries": 7,
+    "derivedSeriesStillNeededFor23": 0,
     "outcomeResolved": 0,
     "gatePassed": false,
-    "note": "23 is the minimum number of resolved outcomes required for 30 signals under maximumUnresolvedShare=0.25. 22 derived series is NOT 23 resolved outcomes and no gate is passed."
+    "note": "23 derived series equals the minimum number of resolved outcomes required for 30 signals under maximumUnresolvedShare=0.25 arithmetically, but this is NOT 23 resolved outcomes and no gate is passed."
   },
   "protocol": {
     "file": "scripts/research/v4-residual-income-global-prospective-protocol-2026-12-26.json",
-    "sha256": "feee0c6d9507e58ce159c1948e98095f2e4f7bd12e01db7b50a1ea59f0b8a847",
-    "amendmentAt": "2026-12-26T05:32:41.000Z",
+    "sha256": "9776e3b79910302d6c5112a56eed2899b26ea0e489fd6af572e8347b7801caeb",
+    "amendmentAt": "2026-12-28T01:34:17.000Z",
     "amendmentOutcomeReadAt": null
   },
-  "note": "counted derived series 22 after protocol amendment2; one still missing. Confirmatory=false, thresholds/membership/discount unchanged, no outcome read, no snapshot installation, public claim research-preview."
+  "note": "counted derived series23 after protocol amendment3; still outcomeResolved=0 and gatePassed=false. Confirmatory=false, thresholds/membership/discount unchanged, no outcome read, no snapshot installation, public claim research-preview."
 }

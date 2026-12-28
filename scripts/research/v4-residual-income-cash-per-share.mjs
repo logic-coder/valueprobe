@@ -10,6 +10,7 @@ import { fileURLToPath } from 'node:url'
 import { CASH_SOURCE_EVIDENCE_PATH, CASH_SOURCE_COVERAGE_PATH } from './v4-residual-income-cash-source-coverage.mjs'
 import { buildShareCapitalCoverage, SHARE_CAPITAL_COVERAGE_PATH } from './v4-residual-income-share-capital-coverage.mjs'
 import { buildAllyCashProvisional, ALLY_EVIDENCE_PATH, ALLY_PROVISIONAL_PATH } from './v4-residual-income-ally-cash-provisional.mjs'
+import { buildNlyCashProvisional, NLY_EVIDENCE_PATH, NLY_PROVISIONAL_PATH } from './v4-residual-income-nly-cash-provisional.mjs'
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..')
 export const CASH_PER_SHARE_PATH = 'docs/evidence/v4-residual-income-cash-per-share-2026-12-26.json'
@@ -140,6 +141,35 @@ export function buildCashPerShare () {
   }
   records.push(allyRecord)
   symbols.push('NYSE:ALLY')
+  const nlyData = buildNlyCashProvisional()
+  const nlyLedgerRow = ledgerBySymbol.get('NYSE:NLY')
+  const nlyRecord = {
+    symbol: 'NYSE:NLY',
+    issuerKey: nlyLedgerRow?.issuerKey ?? null,
+    cashSourceSymbol: 'NYSE:NLY',
+    cashSourceMapping: 'SEC-first-filed-nly-direct-MSR-cash-extension',
+    shareCapital: nlyData.entryShares.val,
+    shareCapitalSourceSymbol: 'NYSE:NLY',
+    shareCapitalReportDate: nlyData.entryShares.end,
+    shareCapitalNoticeDate: nlyData.entryShares.filed,
+    reportingCurrency: 'USD',
+    perShareCurrency: 'USD',
+    perShareToQuoteFx: 1,
+    candidateSignal: true,
+    rows: nlyData.rows,
+    ocfRestatementWarning: nlyData.ocfRestatementWarning,
+    scopeNotes: nlyData.scopeNotes,
+    definitionExtension: {
+      version: 'v4-residual-income-financial-capex-v3-ally-nly-one-issuer-extensions',
+      status: 'accepted-after-independent-review-and-protocol-amendment3',
+      capexDefinition: 'gross cash purchases of direct mortgage servicing rights (MSR); investing line Payments on purchases of MSR / us-gaap:PaymentsToAcquireMortgageServicingRightsMSR',
+      notGenericPropertyPlantEquipment: true,
+      protocolAmendedAt: '2026-12-28T01:34:17.000Z',
+    },
+    source: { evidence: NLY_EVIDENCE_PATH, provisional: NLY_PROVISIONAL_PATH },
+  }
+  records.push(nlyRecord)
+  symbols.push('NYSE:NLY')
   const countedSymbols = symbols
   const hkRawComparisons = []
   for (const hk of records.filter((record) => record.perShareToQuoteFx !== 1 && record.definitionExtension === undefined)) {
@@ -185,9 +215,11 @@ export function buildCashPerShare () {
       candidateProtocolSha256: sha(readText(PROTOCOL_PATH)),
       allyEvidence: ALLY_EVIDENCE_PATH,
       allyEvidenceSha256: sha(readText(ALLY_EVIDENCE_PATH)),
+      nlyEvidence: NLY_EVIDENCE_PATH,
+      nlyEvidenceSha256: sha(readText(NLY_EVIDENCE_PATH)),
     },
     sourceChoice: 'All 21 non-US candidate signals use a same-issuer A-share consolidated cash-flow statement: 13 A-share candidates directly, plus all 8 HK candidates via the frozen v4.crossListing issuerKey. This is consistent with share capital, which also comes from the same A-share issuer statements. HK-reported 购建固定资产 is validation-only and never mixed into derived HK series.',
-    definitionExtension: { version: 'v4-residual-income-financial-capex-v2-ally-one-issuer', protocolAmendedAt: '2026-12-26T05:32:41.000Z', included: ['NYSE:ALLY'], baseCounted: 21, countedAfterExtension: countedSymbols.length, requiredResolvedFor30SignalCohort, shortfall: Math.max(0, requiredResolvedFor30SignalCohort - countedSymbols.length), gatePassed: false, note: 'Post-hoc outcome-unseen one-issuer definition extension: ALLY operating-lease vehicle capex; not generic PP&E; base 21 unchanged; WAL net-of-proceeds excluded from primary count.' },
+    definitionExtension: { version: 'v4-residual-income-financial-capex-v3-ally-nly-one-issuer-extensions', protocolAmendedAt: '2026-12-28T01:34:17.000Z', included: ['NYSE:ALLY', 'NYSE:NLY'], baseCounted: 21, countedAfterExtension: countedSymbols.length, requiredResolvedFor30SignalCohort, shortfall: Math.max(0, requiredResolvedFor30SignalCohort - countedSymbols.length), gatePassed: false, outcomeResolved: 0, note: 'Post-hoc outcome-unseen one-issuer financial-specific definition extensions: ALLY operating-lease vehicle capex; NLY direct MSR cash purchases; not generic PP&E; base21 unchanged; WAL net-of-proceeds excluded from primary count.' },
     formula: 'rawOcfPerShare = NETCASH_OPERATE / shareCapital * perShareToQuoteFx; rawCapexPerShare = abs(CONSTRUCT_LONG_ASSET) / shareCapital * perShareToQuoteFx; operatingCashFlowPerShare=round4(rawOcfPerShare); capexPerShare=round4(rawCapexPerShare); freeCashFlowPerShare=round4(rawOcfPerShare - rawCapexPerShare) using the unrounded numerator. Do not recompute FCF by subtracting the displayed rounded components (0.0001 can differ in some rows). Share capital is fixed at latest-pit decision-date A-share balance-sheet SHARE_CAPITAL. All non-US cash series use the same-issuer A-share statement.',
     caveats: [
       'Raw provider-normalized statements, not yet verified against the original as-filed annual reports, restatements or corporate-action share lineage.',
@@ -196,6 +228,7 @@ export function buildCashPerShare () {
       'HK issuer share counts and cash statement values are mapped from the dual-listed A-share peer and need filing-level cross-check.',
       'Raw HK-reported 购建固定资产 differs from A-share CONSTRUCT_LONG_ASSET for HKSE:01398/SHSE:601398 (ratio 1.064-2.153) and HKSE:03328/SHSE:601328 (0.887-0.978) and is missing years for HKSE:02318/02628. Therefore the derived series does NOT use HK-reported capex at all: all eight HK candidate series use the same-issuer A-share statement for both OCF and capex; raw HK comparisons remain in hkRawComparisons/capexComparabilityWarnings.',
       'The 22nd series NYSE:ALLY is included only under the 2026-12-26 protocol amendment2: its capex is cash purchases of operating lease assets (vehicle fleet), not generic PP&E; it is a post-hoc, outcome-unseen one-issuer definition extension. WAL net-of-proceeds productive assets is rejected from primary count and retained as sensitivity only.',
+      'The 23rd series NYSE:NLY is included under protocol amendment3 (2026-12-28): capex is gross cash Payments on purchases of direct MSR (us-gaap:PaymentsToAcquireMortgageServicingRightsMSR); not generic PP&E; excludes interests-in-MSR, noncash transfers, sales and business-combination MSRs. First-filed 2016/2017 OCF is 6,855.863m/6,932.239m before later ASU 2016-15 restatement to1,580.863m/1,632.239m; first-filed rule is used and 2016-17 are not comparable to later years. This is a post-hoc outcome-unseen one-issuer definition extension, not a gate pass or outcome.',
       'This file is not yet installed into public/data snapshot and no outcome has been read or scored.'
     ],
     summary: {
@@ -212,7 +245,7 @@ export function buildCashPerShare () {
       minimumMoreResolvedNeeded: Math.max(0, requiredResolvedFor30SignalCohort - countedSymbols.length),
       baseTwentyOneCount: 21,
       acceptedDefinitionExtensionCount: countedSymbols.length - 21,
-      acceptedDefinitionExtensionSymbols: ['NYSE:ALLY'],
+      acceptedDefinitionExtensionSymbols: records.filter((record) => record.definitionExtension).map((record) => record.symbol),
       hkCandidatesUsingSameIssuerAShareSource: records.filter((record) => record.cashSourceMapping.includes('crossListing')).length,
       hkRawComparisonsChecked: hkRawComparisons.length,
       hkRawComparisonsDifferingOnObservedCapex: capexComparabilityWarnings.length,
