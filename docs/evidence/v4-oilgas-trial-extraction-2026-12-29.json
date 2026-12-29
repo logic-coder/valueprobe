@@ -1,0 +1,478 @@
+{
+  "schemaVersion": 1,
+  "role": "v4-oilgas-trial-extraction",
+  "generatedAt": "2026-12-29",
+  "evidenceUse": "trial-collection-extraction",
+  "confirmatory": false,
+  "publicClaimEffect": "none",
+  "notValidation": true,
+  "futureOutcomeRead": false,
+  "purpose": "Public-source small-batch trial extraction for upstream oil and gas (EOG, DVN, FANG; FY2014 high / FY2016 low). Records production by product, pre-hedge realized price, hedge settlement gain/loss and total capex for each first-filed 10-K, with source, unit and caliber per value. Maintenance capex is categorised, not inferred. Diagnostic/trial only; no public valuation, policy or signal change.",
+  "identityVerification": {
+    "method": "SEC company_tickers.json ticker-to-CIK resolution, cross-checked against the submissions API entity name.",
+    "resolved": {
+      "EOG": {
+        "cik": "0000821189",
+        "entity": "EOG RESOURCES INC"
+      },
+      "DVN": {
+        "cik": "0001090012",
+        "entity": "DEVON ENERGY CORP/DE"
+      },
+      "FANG": {
+        "cik": "0001539838",
+        "entity": "Diamondback Energy, Inc."
+      }
+    },
+    "rejected": "CIK 1547903 resolves to NMI Holdings, Inc. (mortgage insurance), not Diamondback Energy; it was rejected before any extraction."
+  },
+  "yearSelection": {
+    "highPriceYear": 2014,
+    "lowPriceYear": 2016,
+    "rationale": "WTI annual average was roughly $93/bbl in 2014 (the pre-crash peak) and roughly $37/bbl in 2016 (the post-crash trough), bracketing the cycle for these three domestic E&P issuers. FY2020 (roughly $39/bbl, with the April 2020 negative front-month print) is noted as an alternative extreme low; FY2012/FY2013 as alternative highs."
+  },
+  "dataPoints": [
+    {
+      "key": "productionByProduct",
+      "label": "Production by product (oil, gas, NGL)",
+      "source": "first-filed 10-K MD&A / Item 1 wellhead volumes and prices, or supplemental disclosure",
+      "unitRequirement": "record volume unit (bbl/d, Mcf/d, Mboe/d or annual totals) and aggregation",
+      "caliber": "wellhead volumes; note whether net or gross and whether including NGL"
+    },
+    {
+      "key": "realizedPricePreHedge",
+      "label": "Pre-hedge average realized price",
+      "source": "first-filed 10-K MD&A realized-price tables",
+      "unitRequirement": "$/bbl (oil), $/Mcf (gas), $/bbl or $/gal (NGL)",
+      "caliber": "pre-hedge (excluding derivative settlements); record whether including or excluding oil/gas differentials"
+    },
+    {
+      "key": "hedgeSettlementPnl",
+      "label": "Hedge settlement gain/loss",
+      "source": "first-filed 10-K derivative/commodity note and MD&A",
+      "unitRequirement": "$ thousands or millions; period",
+      "caliber": "settled derivative gains/losses for the fiscal year; distinguish settled from unrealized"
+    },
+    {
+      "key": "totalCapex",
+      "label": "Total capital expenditures",
+      "source": "first-filed 10-K cash-flow statement / XBRL capex concepts",
+      "unitRequirement": "$ thousands or millions; period",
+      "caliber": "total cash capex; note whether it includes capitalized software or acquisitions"
+    }
+  ],
+  "maintenanceCapexPolicy": "Maintenance capex required to sustain production is recorded per issuer as company-disclosed, model-estimated (e.g., D&A proxy), or unavailable. It is never inferred silently.",
+  "extractionMethod": "XBRL capex and hedge income-statement values were taken from SEC companyfacts and pinned by tag, accession and fiscal year; production, pre-hedge price and cash-settlement values were extracted by targeted parsing of the first-filed 10-K HTML tables (Item 1 wellhead volumes and prices, Item 7 MD&A, derivative note, cash-flow statement). Full cross-format automation is future work; values are pinned with provenance here.",
+  "xbrlSourceVerification": {
+    "checked": true,
+    "issues": []
+  },
+  "records": [
+    {
+      "ticker": "EOG",
+      "cik": 821189,
+      "fiscalYear": 2014,
+      "filing": {
+        "accession": "0000821189-15-000010",
+        "filed": "2015-02-18",
+        "primaryDocument": "a2014123110-k.htm",
+        "url": "https://www.sec.gov/Archives/edgar/data/821189/000082118915000010/a2014123110-k.htm",
+        "sha256": "c955367168ae118eff652280b76705524b91c8ff8174883547e7d6eea9a0557d"
+      },
+      "productionByProduct": {
+        "status": "extracted",
+        "source": "Item 1 \"Wellhead Volumes and Prices\" and Item 7 MD&A production table (Total row)",
+        "values": {
+          "crudeOilAndCondensate": 288.9,
+          "ngl": 80.3,
+          "naturalGas": 1353,
+          "boe": 594.7,
+          "totalMMBoe": 217.1
+        },
+        "unit": "crude/NGL in MBbld (thousand barrels per day, daily); natural gas in MMcfd (daily); BOE in MBoed (daily) and MMBoe (annual)",
+        "caliber": "wellhead/net production as disclosed; BOE at 6:1 where stated"
+      },
+      "realizedPricePreHedge": {
+        "status": "extracted",
+        "source": "Item 1 \"Wellhead Volumes and Prices\" average prices table (Composite row); footnote (4): excludes the impact of financial commodity derivative instruments",
+        "values": {
+          "crudeOilPerBbl": 92.58,
+          "nglPerBbl": 31.91,
+          "naturalGasPerMcf": 3.88
+        },
+        "unit": "$/Bbl (crude, NGL), $/Mcf (gas); composite (all areas)",
+        "caliber": "pre-hedge average realized price (excludes derivative settlements)"
+      },
+      "hedgeSettlementPnl": {
+        "status": "extracted",
+        "source": "Consolidated Statements of Cash Flows, line \"Net Cash (Payments) Received from Settlements of Commodity Derivative Contracts\"",
+        "caliber": "net cash received from settlements of commodity derivative contracts (settled/realized), USD; EOG marks commodity derivatives to market through income, so this cash-flow line is the settlement figure",
+        "cashSettlement": 34007000,
+        "cashSettlementPerUnit": null,
+        "incomeStatementFigure": {
+          "tag": "UnrealizedGainLossOnDerivativesAndCommodityContracts (income-statement mark-to-market line)",
+          "value": 834273000,
+          "accession": "0000821189-15-000010",
+          "unit": "USD"
+        }
+      },
+      "totalCapex": {
+        "status": "extracted",
+        "caliber": "sum of PaymentsToAcquireOilAndGasPropertyAndEquipment and PaymentsToAcquireOtherPropertyPlantAndEquipment (gross cash capex); excludes business acquisitions",
+        "components": {
+          "oilAndGasPropertyAndEquipment": 7519667000,
+          "otherPropertyPlantAndEquipment": 727138000,
+          "oilAndGasTag": "PaymentsToAcquireOilAndGasPropertyAndEquipment",
+          "otherTag": "PaymentsToAcquireOtherPropertyPlantAndEquipment",
+          "accession": "0000821189-15-000010",
+          "total": 8246805000
+        }
+      },
+      "maintenanceCapex": {
+        "status": "not-company-disclosed",
+        "categorization": "unavailable-without-model",
+        "note": "none of the six first-filed 10-Ks disclose maintenance capital expenditure; the word \"maintenance\" appears only as income-statement operating expense. A maintenance-capex figure would require a model estimate (e.g., D&A proxy or decline-based capex to hold production flat) and is therefore recorded as unavailable-without-model, never inferred silently."
+      }
+    },
+    {
+      "ticker": "EOG",
+      "cik": 821189,
+      "fiscalYear": 2016,
+      "filing": {
+        "accession": "0000821189-17-000017",
+        "filed": "2017-02-27",
+        "primaryDocument": "a2016123110-k.htm",
+        "url": "https://www.sec.gov/Archives/edgar/data/821189/000082118917000017/a2016123110-k.htm",
+        "sha256": "749ff63b5998f956e5fab800d6b831c38fb37e2f4e1a5b7e1fa520f8c56fecea"
+      },
+      "productionByProduct": {
+        "status": "extracted",
+        "source": "Item 1 \"Wellhead Volumes and Prices\" and Item 7 MD&A production table (Total row)",
+        "values": {
+          "crudeOilAndCondensate": 103.4,
+          "ngl": 29.9,
+          "naturalGas": 430,
+          "boe": 205,
+          "totalMMBoe": null
+        },
+        "unit": "crude/NGL in MMBbl (million barrels, annual); natural gas in Bcf (annual); BOE in MMBoe (annual) — note EOG switched from daily (2014) to annual (2016) units",
+        "caliber": "wellhead/net production as disclosed; BOE at 6:1 where stated"
+      },
+      "realizedPricePreHedge": {
+        "status": "extracted",
+        "source": "Item 1 \"Wellhead Volumes and Prices\" average prices table (Composite row); footnote (4): excludes the impact of financial commodity derivative instruments",
+        "values": {
+          "crudeOilPerBbl": 41.76,
+          "nglPerBbl": 14.63,
+          "naturalGasPerMcf": 1.73
+        },
+        "unit": "$/Bbl (crude, NGL), $/Mcf (gas); composite (all areas)",
+        "caliber": "pre-hedge average realized price (excludes derivative settlements)"
+      },
+      "hedgeSettlementPnl": {
+        "status": "extracted",
+        "source": "Consolidated Statements of Cash Flows, line \"Net Cash (Payments) Received from Settlements of Commodity Derivative Contracts\"",
+        "caliber": "net cash (payments) received from settlements of commodity derivative contracts (settled/realized), USD",
+        "cashSettlement": -22219000,
+        "cashSettlementPerUnit": null,
+        "incomeStatementFigure": {
+          "tag": "UnrealizedGainLossOnDerivativesAndCommodityContracts (income-statement mark-to-market line)",
+          "value": -99608000,
+          "accession": "0000821189-17-000017",
+          "unit": "USD"
+        }
+      },
+      "totalCapex": {
+        "status": "extracted",
+        "caliber": "sum of PaymentsToAcquireOilAndGasPropertyAndEquipment and PaymentsToAcquireOtherPropertyPlantAndEquipment (gross cash capex); excludes business acquisitions",
+        "components": {
+          "oilAndGasPropertyAndEquipment": 2489756000,
+          "otherPropertyPlantAndEquipment": 93039000,
+          "oilAndGasTag": "PaymentsToAcquireOilAndGasPropertyAndEquipment",
+          "otherTag": "PaymentsToAcquireOtherPropertyPlantAndEquipment",
+          "accession": "0000821189-17-000017",
+          "total": 2582795000
+        }
+      },
+      "maintenanceCapex": {
+        "status": "not-company-disclosed",
+        "categorization": "unavailable-without-model",
+        "note": "none of the six first-filed 10-Ks disclose maintenance capital expenditure; the word \"maintenance\" appears only as income-statement operating expense. A maintenance-capex figure would require a model estimate (e.g., D&A proxy or decline-based capex to hold production flat) and is therefore recorded as unavailable-without-model, never inferred silently."
+      }
+    },
+    {
+      "ticker": "DVN",
+      "cik": 1090012,
+      "fiscalYear": 2014,
+      "filing": {
+        "accession": "0001193125-15-056497",
+        "filed": "2015-02-20",
+        "primaryDocument": "d859923d10k.htm",
+        "url": "https://www.sec.gov/Archives/edgar/data/1090012/000119312515056497/d859923d10k.htm",
+        "sha256": "c9c50b38fe430a89e57ca28000aadd0f2d7c388f792b035f744975d213d673a6"
+      },
+      "productionByProduct": {
+        "status": "extracted",
+        "source": "Item 7 MD&A production table (Total North America row), by product",
+        "values": {
+          "oil": 158,
+          "bitumen": 56,
+          "naturalGas": 1920,
+          "ngl": 139,
+          "totalBoe": 673
+        },
+        "unit": "oil/bitumen/NGL in MBbls/d (thousand barrels per day, daily); gas in MMcf/d (daily); total in MBoe/d (daily)",
+        "caliber": "wellhead/net production as disclosed; BOE at 6:1 where stated"
+      },
+      "realizedPricePreHedge": {
+        "status": "extracted",
+        "source": "Item 7 MD&A realized-price table, \"Realized price without hedges\" row (pre-hedge, by product)",
+        "values": {
+          "oilPerBbl": 82.47,
+          "bitumenPerBbl": 55.88,
+          "naturalGasPerMcf": 3.9,
+          "nglPerBbl": 24.89,
+          "boePerBoe": 40.33
+        },
+        "unit": "$/Bbl (oil, bitumen, NGL), $/Mcf (gas), $/Boe (combined)",
+        "caliber": "pre-hedge average realized price (excludes derivative settlements)"
+      },
+      "hedgeSettlementPnl": {
+        "status": "extracted",
+        "source": "Item 7 MD&A realized-price table, \"Cash settlements of hedges\" row (per-unit), plus income-statement hedging line",
+        "caliber": "per-unit cash settlements of hedges (realized gains/losses on settled commodity derivatives), $/unit; DVN also reports an income-statement \"gain (loss) on oil and gas hedging activity\" (XBRL) whose aggregate caliber requires the derivative note to reconcile",
+        "cashSettlement": null,
+        "cashSettlementPerUnit": {
+          "oilPerBbl": 1.56,
+          "naturalGasPerMcf": -0.05,
+          "nglPerBbl": 0.02,
+          "boePerBoe": 0.22
+        },
+        "incomeStatementFigure": {
+          "tag": "GainLossOnOilAndGasHedgingActivity",
+          "value": 1989000000,
+          "accession": "0001193125-15-056497",
+          "unit": "USD"
+        }
+      },
+      "totalCapex": {
+        "status": "extracted",
+        "caliber": "PaymentsToAcquireProductiveAssets (oil & gas capex, the broader of the two DVN tags); PaymentsToAcquirePropertyPlantAndEquipment is the narrower PP&E figure; DVN also reports a larger non-GAAP \"capitalized costs including acquisitions\" whose caliber needs the derivative/acquisition note to reconcile",
+        "components": {
+          "productiveAssets": 6988000000,
+          "propertyPlantAndEquipment": 6462000000,
+          "productiveAssetsTag": "PaymentsToAcquireProductiveAssets",
+          "ppAndETag": "PaymentsToAcquirePropertyPlantAndEquipment",
+          "accession": "0001193125-15-056497"
+        }
+      },
+      "maintenanceCapex": {
+        "status": "not-company-disclosed",
+        "categorization": "unavailable-without-model",
+        "note": "none of the six first-filed 10-Ks disclose maintenance capital expenditure; the word \"maintenance\" appears only as income-statement operating expense. A maintenance-capex figure would require a model estimate (e.g., D&A proxy or decline-based capex to hold production flat) and is therefore recorded as unavailable-without-model, never inferred silently."
+      }
+    },
+    {
+      "ticker": "DVN",
+      "cik": 1090012,
+      "fiscalYear": 2016,
+      "filing": {
+        "accession": "0001564590-17-001607",
+        "filed": "2017-02-15",
+        "primaryDocument": "dvn-10k_20161231.htm",
+        "url": "https://www.sec.gov/Archives/edgar/data/1090012/000156459017001607/dvn-10k_20161231.htm",
+        "sha256": "0109173996be44b0d36d4b4bef12ed1b49002f4d59daacd703339dcf5713c4c5"
+      },
+      "productionByProduct": {
+        "status": "extracted",
+        "source": "Item 7 MD&A production table (Total row), by product",
+        "values": {
+          "oil": 151,
+          "bitumen": 109,
+          "naturalGas": 1413,
+          "ngl": 116,
+          "totalBoe": 611
+        },
+        "unit": "oil/bitumen/NGL in MBbls/d (daily); gas in MMcf/d (daily); total in MBoe/d (daily)",
+        "caliber": "wellhead/net production as disclosed; BOE at 6:1 where stated"
+      },
+      "realizedPricePreHedge": {
+        "status": "extracted",
+        "source": "Item 7 MD&A realized-price table, \"Realized price without hedges\" row (pre-hedge, by product)",
+        "values": {
+          "oilPerBbl": 36.72,
+          "bitumenPerBbl": 19.82,
+          "naturalGasPerMcf": 1.84,
+          "nglPerBbl": 9.81,
+          "boePerBoe": 18.72
+        },
+        "unit": "$/Bbl (oil, bitumen, NGL), $/Mcf (gas), $/Boe (combined)",
+        "caliber": "pre-hedge average realized price (excludes derivative settlements)"
+      },
+      "hedgeSettlementPnl": {
+        "status": "extracted",
+        "source": "Item 7 MD&A realized-price table, \"Cash settlements of hedges\" row (per-unit), plus income-statement hedging line",
+        "caliber": "per-unit cash settlements of hedges (realized), $/unit; income-statement hedging line via XBRL flagged for caliber verification",
+        "cashSettlement": null,
+        "cashSettlementPerUnit": {
+          "oilPerBbl": -0.74,
+          "naturalGasPerMcf": 0.07,
+          "nglPerBbl": -0.11,
+          "boePerBoe": -0.05
+        },
+        "incomeStatementFigure": {
+          "tag": "GainLossOnOilAndGasHedgingActivity",
+          "value": -201000000,
+          "accession": "0001564590-17-001607",
+          "unit": "USD"
+        }
+      },
+      "totalCapex": {
+        "status": "extracted",
+        "caliber": "PaymentsToAcquireProductiveAssets (oil & gas capex, the broader of the two DVN tags); PaymentsToAcquirePropertyPlantAndEquipment is the narrower PP&E figure; DVN also reports a larger non-GAAP \"capitalized costs including acquisitions\" whose caliber needs the derivative/acquisition note to reconcile",
+        "components": {
+          "productiveAssets": 2330000000,
+          "propertyPlantAndEquipment": 1641000000,
+          "productiveAssetsTag": "PaymentsToAcquireProductiveAssets",
+          "ppAndETag": "PaymentsToAcquirePropertyPlantAndEquipment",
+          "accession": "0001564590-17-001607"
+        }
+      },
+      "maintenanceCapex": {
+        "status": "not-company-disclosed",
+        "categorization": "unavailable-without-model",
+        "note": "none of the six first-filed 10-Ks disclose maintenance capital expenditure; the word \"maintenance\" appears only as income-statement operating expense. A maintenance-capex figure would require a model estimate (e.g., D&A proxy or decline-based capex to hold production flat) and is therefore recorded as unavailable-without-model, never inferred silently."
+      }
+    },
+    {
+      "ticker": "FANG",
+      "cik": 1539838,
+      "fiscalYear": 2014,
+      "filing": {
+        "accession": "0001539838-15-000005",
+        "filed": "2015-02-20",
+        "primaryDocument": "a12311410-k.htm",
+        "url": "https://www.sec.gov/Archives/edgar/data/1539838/000153983815000005/a12311410-k.htm",
+        "sha256": "e38a10afccc15f4105ecb13210ce5d3cb2057ffe8c503bf5aa630205e9b3eb33"
+      },
+      "productionByProduct": {
+        "status": "extracted",
+        "source": "Item 7 MD&A / Item 1 production and average-price table (annual volumes and daily combined)",
+        "values": {
+          "oil": 5381576,
+          "naturalGas": 4345916,
+          "ngl": 1001991,
+          "combinedBoe": 7107886,
+          "dailyCombinedBoe": 19474
+        },
+        "unit": "oil/NGL in Bbl (annual), gas in Mcf (annual), combined in BOE (annual) and BOE/d (daily)",
+        "caliber": "wellhead/net production as disclosed; BOE at 6:1 where stated"
+      },
+      "realizedPricePreHedge": {
+        "status": "extracted",
+        "source": "Item 7 MD&A production table, \"Average Prices\" row (pre-hedge); a separate \"hedged\" price line is disclosed for later years",
+        "values": {
+          "oilPerBbl": 83.48,
+          "naturalGasPerMcf": 4.15,
+          "nglPerBbl": 28.39,
+          "combinedPerBoe": 69.74
+        },
+        "unit": "$/Bbl (oil, NGL), $/Mcf (gas), $/BOE (combined)",
+        "caliber": "pre-hedge average realized price (excludes derivative settlements)"
+      },
+      "hedgeSettlementPnl": {
+        "status": "extracted",
+        "source": "Item 7 MD&A: \"cash gain on settlement of derivative instruments\"",
+        "caliber": "cash gain on settlement of derivative instruments (settled/realized), USD; Diamondback does not designate commodity derivatives as hedges, so income also carries a fair-value change on open positions",
+        "cashSettlement": 10400000,
+        "cashSettlementPerUnit": null,
+        "incomeStatementFigure": {
+          "tag": "DerivativeInstrumentsNotDesignatedAsHedgingInstrumentsGainLossNet (fair-value component)",
+          "value": 117109000,
+          "accession": "0001539838-15-000005",
+          "unit": "USD"
+        }
+      },
+      "totalCapex": {
+        "status": "extracted",
+        "caliber": "company-disclosed total capital expenditures including leasehold acquisitions, drilling and infrastructure; the single XBRL tag PaymentsToAcquireOilAndGasProperty understates it because leasehold acquisitions are tagged separately (caliber gap flagged)",
+        "components": {
+          "disclosedTotal": 1403400000,
+          "xbrlOilAndGasProperty": 845826000,
+          "xbrlTag": "PaymentsToAcquireOilAndGasProperty",
+          "xbrlAccession": "0001539838-15-000005"
+        }
+      },
+      "maintenanceCapex": {
+        "status": "not-company-disclosed",
+        "categorization": "unavailable-without-model",
+        "note": "none of the six first-filed 10-Ks disclose maintenance capital expenditure; the word \"maintenance\" appears only as income-statement operating expense. A maintenance-capex figure would require a model estimate (e.g., D&A proxy or decline-based capex to hold production flat) and is therefore recorded as unavailable-without-model, never inferred silently."
+      }
+    },
+    {
+      "ticker": "FANG",
+      "cik": 1539838,
+      "fiscalYear": 2016,
+      "filing": {
+        "accession": "0001539838-17-000009",
+        "filed": "2017-02-15",
+        "primaryDocument": "diamondback201610-k.htm",
+        "url": "https://www.sec.gov/Archives/edgar/data/1539838/000153983817000009/diamondback201610-k.htm",
+        "sha256": "3fb62d53067d5c9af6e770be4dad5458978d896382b38d42682d800c5e8fb994"
+      },
+      "productionByProduct": {
+        "status": "extracted",
+        "source": "Item 7 MD&A / Item 1 production and average-price table (annual volumes and daily combined)",
+        "values": {
+          "oil": 11561921,
+          "naturalGas": 10728442,
+          "ngl": 2399441,
+          "combinedBoe": 15749436,
+          "dailyCombinedBoe": 43031
+        },
+        "unit": "oil/NGL in Bbl (annual), gas in Mcf (annual), combined in BOE (annual) and BOE/d (daily)",
+        "caliber": "wellhead/net production as disclosed; BOE at 6:1 where stated"
+      },
+      "realizedPricePreHedge": {
+        "status": "extracted",
+        "source": "Item 7 MD&A production table, \"Average Prices\" row (pre-hedge); separate \"Oil, hedged\" / \"Average price, hedged\" lines are post-hedge",
+        "values": {
+          "oilPerBbl": 40.7,
+          "naturalGasPerMcf": 2.1,
+          "nglPerBbl": 14.2,
+          "combinedPerBoe": 33.47
+        },
+        "unit": "$/Bbl (oil, NGL), $/Mcf (gas), $/BOE (combined)",
+        "caliber": "pre-hedge average realized price (excludes derivative settlements)"
+      },
+      "hedgeSettlementPnl": {
+        "status": "extracted",
+        "source": "Item 7 MD&A: \"cash gain on settlement of derivative instruments\"",
+        "caliber": "cash gain on settlement of derivative instruments (settled/realized), USD",
+        "cashSettlement": 1200000,
+        "cashSettlementPerUnit": null,
+        "incomeStatementFigure": {
+          "tag": "DerivativeInstrumentsNotDesignatedAsHedgingInstrumentsGainLossNet (fair-value component)",
+          "value": -25345000,
+          "accession": "0001539838-17-000009",
+          "unit": "USD"
+        }
+      },
+      "totalCapex": {
+        "status": "extracted",
+        "caliber": "company-disclosed total capital expenditures including leasehold acquisitions, drilling and infrastructure; the single XBRL tag PaymentsToAcquireOilAndGasProperty understates it because leasehold acquisitions are tagged separately (caliber gap flagged)",
+        "components": {
+          "disclosedTotal": 1180100000,
+          "xbrlOilAndGasProperty": 611280000,
+          "xbrlTag": "PaymentsToAcquireOilAndGasProperty",
+          "xbrlAccession": "0001539838-17-000009"
+        }
+      },
+      "maintenanceCapex": {
+        "status": "not-company-disclosed",
+        "categorization": "unavailable-without-model",
+        "note": "none of the six first-filed 10-Ks disclose maintenance capital expenditure; the word \"maintenance\" appears only as income-statement operating expense. A maintenance-capex figure would require a model estimate (e.g., D&A proxy or decline-based capex to hold production flat) and is therefore recorded as unavailable-without-model, never inferred silently."
+      }
+    }
+  ]
+}

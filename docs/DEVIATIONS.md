@@ -1151,3 +1151,13 @@ SYF companyfacts FinitelivedIntangibleAssetsAcquired1有2016–25十年 values 1
 **数据点与口径**：分品种产量、套保前实现售价、套保结算损益、总资本开支，逐项记录来源/单位/口径；维持产量所需资本开支单列为公司披露/模型估算/不可得，不静默推断。初步扫描 EOG FY2014：井口产量与价格在 Item 1 与 Item 7 MD&A，套保在附注 12 与 MD&A 价格敏感性段，总 capex 在现金流量表。
 
 **状态**：试采 setup 完成；四类数据点的完整提取与维持性资本开支归类在后续轮次继续，三家跑通后扩 COP、OXY 与完整周期；若公开来源有实质缺口再评估付费数据。公开来源、诊断性质，不改公开估值/policy/信号，不读取未来结果。未推送或部署。
+
+### D147 · 2026-12-29 上游油气试采四类数据点提取
+
+按用户 2026-12-29 指示完成 EOG/DVN/FANG × FY2014（高）/FY2016（低）共 6 份首份 10-K 的四类数据点提取。新增 `scripts/research/v4-oilgas-trial-extraction.mjs`、证据 `docs/evidence/v4-oilgas-trial-extraction-2026-12-29.json`、报告 `docs/V4_OILGAS_TRIAL_EXTRACTION_2026-12-29.md`、单测 `tests/unit/v4-oilgas-trial-extraction.test.js`（8 tests）、package 脚本 `research:v4:oilgas-trial-extraction(:check)` 与 docs/README 索引。
+
+**提取与口径**。资本开支与套保利润表值取自 SEC companyfacts，按 tag/accession/财年钉住并程序化复核（0 失配）；分品种产量、套保前实现售价、套保结算现金流取自 10-K HTML 表格定向解析。逐项记录来源/单位/口径。EOG 产量 2014→2016 由日度改年度（单位不可直接跨比）；DVN 单列沥青；套保前价格 EOG 脚注、DVN“without hedges”行、FANG“Average Prices”行均明确为套保前。
+
+**口径缺口（如实标注，不强行统一）**：FANG 单一 XBRL tag（2014 $845.8m）低估公司披露总 capex（$1,403.4m，含租权收购 $903.5m），因租权收购单独 tagging，取公司披露总额为准；DVN 两个 capex tag 口径不同（ProductiveAssets 较宽/PP&E 较窄），且其非 GAAP“capitalized costs including acquisitions”与单位套保结算表不能简单对账，需衍生品/收购附注定口径，已标记待核；EOG/FANG 商品衍生品不套用 hedge accounting，结算取已结算现金流并与利润表 mark-to-market 分开。
+
+**维持性资本开支**：六份 10-K 均未披露，一律归类 unavailable-without-model（需 D&A 代理或递减型 capex 模型估算），不静默推断。交叉核对：DVN 2014 总产量 673 MBoe/d 与 EOG 2014 油价 $92.58 在两份 10-K 间一致；FANG 2014 衍生品净额 $127.5m = 现金结算 $10.4m + 未实现 $117.1m。`npm run verify` 退出 0。三家跑通后扩 COP、OXY 与完整周期。诊断/试采，不改公开估值/policy/信号，不读取未来结果。未推送或部署。
