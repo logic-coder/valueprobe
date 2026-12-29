@@ -15,7 +15,8 @@ export const SAMPLE_PATH = 'scripts/research/v4-evidence/v4-software-sample-free
 export const SOURCE_PATH = 'scripts/research/v4-evidence/v4-software-first-filed-source-2026-12-29.json'
 export const EVIDENCE_PATH = 'docs/evidence/v4-software-first-filed-reconciliation-2026-12-29.json'
 export const EVIDENCE_ROLE = 'v4-software-first-filed-reconciliation'
-export const V4_PATH = 'public/data/intrinsic/v4.json'
+export const ARCHIVE_PATH = 'scripts/research/v4-evidence/v4-software-reconciliation-archive-2026-12-29.json'
+export const ARCHIVED_MODEL_FILE = 'public/data/intrinsic/v4.json'
 const TOLERANCE_PER_SHARE = 0.001
 const ALLOWED_REASONS = new Set(['V4_BASE_TREND_ADJUSTED', 'V4_EXCESS_ROE_EXTENDED', 'V4_REINVESTMENT_QUALITY'])
 const VARIANT_DEFINITIONS = [
@@ -28,8 +29,11 @@ const bytes = (path) => readFileSync(resolve(ROOT, path))
 const sha256 = (value) => createHash('sha256').update(value).digest('hex')
 const round4 = (value) => Number.isFinite(value) ? Math.round(value * 10000) / 10000 : null
 const round6 = (value) => Number.isFinite(value) ? Math.round(value * 1000000) / 1000000 : null
-const mean = (values) => values.reduce((total, value) => total + value, 0) / values.length
-const median = (values) => { const sorted = [...values].sort((a, b) => a - b); const middle = Math.floor(sorted.length / 2); return sorted.length % 2 ? sorted[middle] : (sorted[middle - 1] + sorted[middle]) / 2 }
+const finiteValues = (values) => values.filter((value) => Number.isFinite(value))
+const mean = (values) => { const rows = finiteValues(values); return rows.length ? rows.reduce((total, value) => total + value, 0) / rows.length : null }
+const median = (values) => { const rows = finiteValues(values); if (!rows.length) return null; const sorted = [...rows].sort((a, b) => a - b); const middle = Math.floor(sorted.length / 2); return sorted.length % 2 ? sorted[middle] : (sorted[middle - 1] + sorted[middle]) / 2 }
+const asFiniteNumber = (value) => { if (value === null || value === undefined || value === '') return null; const parsed = Number(value); return Number.isFinite(parsed) ? parsed : null }
+const factStatus = (value) => { const parsed = asFiniteNumber(value); return parsed === null ? 'fact-absent' : (parsed === 0 ? 'fact-zero' : 'fact-present') }
 const clone = (value) => JSON.parse(JSON.stringify(value))
 const asNumber = (entry) => entry && Number.isFinite(Number(entry.value)) ? Number(entry.value) : null
 const pickTag = (group, tag) => (group || []).find((entry) => entry.tag === tag) ?? null
@@ -41,6 +45,21 @@ const largest = (values) => { const numeric = values.filter((value) => Number.is
 const splitFactorFor = (source, ticker, reportDate) => source.corporateActions
   .filter((action) => action.ticker === ticker && action.type === 'common-stock-split' && reportDate < action.effectiveDate)
   .reduce((factor, action) => factor * action.ratio, 1)
+
+// Three-state provider comparison. A row only counts as matched when BOTH the
+// first-filed and provider values are finite numbers; missing on either side is
+// reported as missing, never as a zero difference. An explicit zero fact stays a
+// present value ('fact-zero'), distinct from an absent fact ('fact-absent').
+export function compareProviderField (firstFiledValue, providerValue) {
+  const firstFiled = asFiniteNumber(firstFiledValue)
+  const provider = asFiniteNumber(providerValue)
+  if (firstFiled === null && provider === null) return { status: 'missing-both', difference: null, withinTolerance: false }
+  if (firstFiled === null) return { status: 'missing-first-filed', difference: null, withinTolerance: false }
+  if (provider === null) return { status: 'missing-provider', difference: null, withinTolerance: false }
+  const difference = round6(firstFiled - provider)
+  const withinTolerance = Math.abs(difference) <= TOLERANCE_PER_SHARE
+  return { status: withinTolerance ? 'matched' : 'mismatched', difference, withinTolerance }
+}
 
 function evaluateRaw (raw, rates, generatedAt) {
   const prepared = standardizeStock(raw)
@@ -70,10 +89,7 @@ function packageVariant (outcome) {
   }
 }
 
-function buildCompany (sampleCompany, sourceCompany, source, officialEntry, rates, generatedAt) {
-  const snapshotBytes = bytes(sampleCompany.sourceSnapshot.file)
-  if (sha256(snapshotBytes) !== sampleCompany.sourceSnapshot.sha256) throw Error('Snapshot hash changed: ' + sampleCompany.sourceSnapshot.file)
-  const raw = JSON.parse(snapshotBytes)
+function buildCompany (sampleCompany, sourceCompany, source, officialEntry, raw, rates, generatedAt) {
   const rows = []
   for (const annual of sourceCompany.annuals) {
     const provider = (raw.financials?.annual || []).find((row) => String(row.date || '').slice(0, 7) === annual.reportDate.slice(0, 7))
@@ -87,33 +103,41 @@ function buildCompany (sampleCompany, sourceCompany, source, officialEntry, rate
     const endAdjusted = endFiled * factor
     const daCandidates = annual.facts.da.map((entry) => ({ tag: entry.tag, value: Number(entry.value) })).filter((entry) => Number.isFinite(entry.value))
     const selectedDa = largest(daCandidates.map((entry) => entry.value))
-    const sbc = pickFirstMoney(annual.facts.sbc)
-    const ocf = pickFirstMoney(annual.facts.ocf)
-    const capex = pickFirstMoney(annual.facts.capex)
-    const acquisition = annual.facts.acquisitions.length ? pickFirstMoney(annual.facts.acquisitions) : 0
+    const sbc = pickFirstValue(annual.facts.sbc)
+    const ocf = pickFirstValue(annual.facts.ocf)
+    const capex = pickFirstValue(annual.facts.capex)
+    const acquisition = annual.facts.acquisitions.length ? pickFirstValue(annual.facts.acquisitions) : 0
+    const acquisitionStatus = annual.facts.acquisitions.length === 0 ? 'disclosed-absent-treated-as-zero' : (acquisition === 0 ? 'explicit-zero' : 'present')
     const firstFiled = {
       ocf, capex, sbc, da: selectedDa, acquisition, dilutedFiled, dilutedAdjusted, endFiled, endAdjusted,
-      fcfPerShare: round4((ocf - capex) / dilutedAdjusted), sbcPerShare: round4(sbc / dilutedAdjusted),
-      daPerShare: round4(selectedDa / dilutedAdjusted), acquisitionPerShare: round4(acquisition / dilutedAdjusted),
-      fcfUsingEndShares: round4((ocf - capex) / endAdjusted),
+      fcfPerShare: ocf !== null && capex !== null ? round4((ocf - capex) / dilutedAdjusted) : null,
+      sbcPerShare: sbc !== null ? round4(sbc / dilutedAdjusted) : null,
+      daPerShare: selectedDa !== null ? round4(selectedDa / dilutedAdjusted) : null,
+      acquisitionPerShare: round4(acquisition / dilutedAdjusted),
+      fcfUsingEndShares: ocf !== null && capex !== null ? round4((ocf - capex) / endAdjusted) : null,
     }
-    const providerDiffs = {
-      fcf: round6((firstFiled.fcfPerShare ?? 0) - Number(provider.free_cash_flow_per_share)),
-      sbc: round6((firstFiled.sbcPerShare ?? 0) - Number(provider.share_based_comp_per_share)),
-      da: round6((firstFiled.daPerShare ?? 0) - Number(provider.depreciation_amortization_per_share)),
+    const firstFiledStatus = {
+      ocf: factStatus(ocf), capex: factStatus(capex), sbc: factStatus(sbc), da: factStatus(selectedDa),
+      acquisition: annual.facts.acquisitions.length === 0 ? 'fact-absent' : factStatus(acquisition),
     }
+    const providerComparison = {
+      fcf: compareProviderField(firstFiled.fcfPerShare, provider.free_cash_flow_per_share),
+      sbc: compareProviderField(firstFiled.sbcPerShare, provider.share_based_comp_per_share),
+      da: compareProviderField(firstFiled.daPerShare, provider.depreciation_amortization_per_share),
+    }
+    const providerWithinTolerance = providerComparison.fcf.status === 'matched' && providerComparison.sbc.status === 'matched' && providerComparison.da.status === 'matched'
     rows.push({
       fiscalYear: annual.fiscalYear, reportDate: annual.reportDate, periodStart: annual.periodStart, accession: annual.accession, filed: annual.filed,
       primaryDocumentUrl: annual.documents.primary.url, instanceDocumentUrl: annual.documents.instance.url,
       primaryDocumentSha256: annual.documents.primary.sha256, instanceDocumentSha256: annual.documents.instance.sha256,
-      splitFactor: factor, acquisitionCashLinePresent: annual.facts.acquisitions.length > 0, softwareTags: annual.softwareTags,
+      splitFactor: factor, acquisitionCashLinePresent: annual.facts.acquisitions.length > 0, acquisitionStatus, softwareTags: annual.softwareTags,
       provider: {
         eps: provider.eps_without_nri ?? null, freeCashFlowPerShare: provider.free_cash_flow_per_share ?? null,
         shareBasedCompPerShare: provider.share_based_comp_per_share ?? null, daPerShare: provider.depreciation_amortization_per_share ?? null,
         operatingCashFlowPerShare: provider.operating_cash_flow_per_share ?? null, capexPerShare: provider.capex_per_share ?? null,
       },
-      firstFiled, providerDiffs,
-      providerWithinTolerance: Math.abs(providerDiffs.fcf) <= TOLERANCE_PER_SHARE && Math.abs(providerDiffs.sbc) <= TOLERANCE_PER_SHARE && Math.abs(providerDiffs.da) <= TOLERANCE_PER_SHARE,
+      firstFiled, firstFiledStatus, providerComparison,
+      providerWithinTolerance,
     })
   }
 
@@ -132,7 +156,7 @@ function buildCompany (sampleCompany, sourceCompany, source, officialEntry, rate
     fundingRoePct: officialEntry.inputs?.fundingRoe ?? null, marginalRoePct: officialEntry.inputs?.marginalRoe ?? null,
     allowedReasons: v4Reasons.filter((reason) => ALLOWED_REASONS.has(reason)), blockingReasons: v4Reasons.filter((reason) => !ALLOWED_REASONS.has(reason)),
   }
-  return { raw, rows, baselineModel, baselinePackage, providerReconciliation: rows.map((row) => ({ reportDate: row.reportDate, providerDiffs: row.providerDiffs, providerWithinTolerance: row.providerWithinTolerance })) }
+  return { raw, rows, baselineModel, baselinePackage, providerReconciliation: rows.map((row) => ({ reportDate: row.reportDate, providerComparison: row.providerComparison, providerWithinTolerance: row.providerWithinTolerance })) }
 }
 
 function buildComparisonSummary (rows, sourceCompany, officialEntry) {
@@ -233,16 +257,19 @@ function buildCoverage (companies, variantKey) {
   }
 }
 
-export function buildEvidence () {
-  const sampleBytes = bytes(SAMPLE_PATH)
-  const sourceBytes = bytes(SOURCE_PATH)
+export function buildEvidence (options = {}) {
+  const sampleBytes = options.sampleBytes ?? bytes(SAMPLE_PATH)
+  const sourceBytes = options.sourceBytes ?? bytes(SOURCE_PATH)
+  const archiveBytes = options.archiveBytes ?? bytes(ARCHIVE_PATH)
   const sample = JSON.parse(sampleBytes)
   const source = JSON.parse(sourceBytes)
+  const archive = JSON.parse(archiveBytes)
   if (sha256(sampleBytes) !== source.sampleFreeze.sha256) throw Error('Software sample freeze differs from the hash pinned in the first-filed source')
-  const v4Bytes = bytes(V4_PATH)
-  if (sha256(v4Bytes) !== sample.v4File.sha256) throw Error('Current v4 artifact differs from the frozen software sample baseline')
-  const v4 = JSON.parse(v4Bytes)
-  if (v4.generatedAt !== sample.modelGeneratedAt) throw Error('v4 generation date differs from the frozen sample')
+  if (archive.sampleFreeze.sha256 !== sha256(sampleBytes)) throw Error('Reconciliation archive does not match the frozen software sample')
+  const model = archive.modelState
+  if (!model || model.sha256 !== sample.v4File.sha256) throw Error('Archived model state differs from the frozen software sample baseline')
+  if (model.generatedAt !== sample.modelGeneratedAt) throw Error('Archived model generation date differs from the frozen sample')
+  const v4 = { generatedAt: model.generatedAt, policyVersion: model.policyVersion, policyHash: model.policyHash, rates: model.rates, entries: model.entries }
   const companies = []
   const sourceMismatches = []
   for (const sampleCompany of sample.companies) {
@@ -254,7 +281,10 @@ export function buildEvidence () {
     }
     const officialEntry = v4.entries[sampleCompany.symbol]
     if (!officialEntry) throw Error('Missing official v4 entry: ' + sampleCompany.symbol)
-    const built = buildCompany(sampleCompany, sourceCompany, source, officialEntry, v4.rates, v4.generatedAt)
+    const archivedSnapshot = archive.snapshots[sampleCompany.sourceSnapshot.file]
+    if (!archivedSnapshot) throw Error('Missing archived snapshot: ' + sampleCompany.sourceSnapshot.file)
+    if (archivedSnapshot.sha256 !== sampleCompany.sourceSnapshot.sha256) throw Error('Archived snapshot hash differs from the frozen sample: ' + sampleCompany.sourceSnapshot.file)
+    const built = buildCompany(sampleCompany, sourceCompany, source, officialEntry, archivedSnapshot.content, v4.rates, v4.generatedAt)
     const comparison = buildComparisonSummary(built.rows, sourceCompany, officialEntry)
     comparison.flags.engineOwnerCashBridgeStatus = built.baselinePackage.ownerCashBridgeStatus
     comparison.flags.engineOwnerCashBridgeMissing = built.baselinePackage.ownerCashBridgeMissing
@@ -274,8 +304,12 @@ export function buildEvidence () {
   const variantKeys = ['baseline', ...VARIANT_DEFINITIONS.map((definition) => definition.key)]
   const coverageByVariant = Object.fromEntries(variantKeys.map((key) => [key, buildCoverage(companies, key)]))
   const firstFiledRows = companies.flatMap((company) => company.firstFiledRows.map((row) => ({ ticker: company.ticker, ...row })))
-  const countProviderMatches = (field) => firstFiledRows.filter((row) => Math.abs(row.providerDiffs[field]) <= TOLERANCE_PER_SHARE).length
-  const maxAbs = (field) => Math.max(...firstFiledRows.map((row) => Math.abs(row.providerDiffs[field])))
+  const countProviderMatches = (field) => firstFiledRows.filter((row) => row.providerComparison[field].status === 'matched').length
+  const matchedDifferences = (field) => firstFiledRows.filter((row) => row.providerComparison[field].status === 'matched').map((row) => Math.abs(row.providerComparison[field].difference))
+  const maxAbs = (field) => { const values = matchedDifferences(field); return values.length ? Math.max(...values) : null }
+  const providerRowsMatched = firstFiledRows.filter((row) => row.providerWithinTolerance).length
+  const providerRowsWithMissingFields = firstFiledRows.filter((row) => ['fcf', 'sbc', 'da'].some((field) => row.providerComparison[field].status.startsWith('missing-'))).length
+  const providerExplicitZeroDisclosures = firstFiledRows.flatMap((row) => ['ocf', 'capex', 'sbc', 'da', 'acquisition'].filter((field) => row.firstFiledStatus[field] === 'fact-zero').map((field) => ({ ticker: row.ticker, fiscalYear: row.fiscalYear, field })))
   const cashMedianMatches = companies.filter((company) => {
     const fcf = company.firstFiledRows.map((row) => row.provider.freeCashFlowPerShare)
     return Math.abs(median(fcf) - company.variants.baseline.cashBase) <= 0.0001
@@ -299,7 +333,7 @@ export function buildEvidence () {
       blockingReasons: company.variants.baseline.blockingReasons, allowedReasons: company.modelBaseline.allowedReasons,
       tangibleBookPerShare: company.modelBaseline.tangibleBookPerShare, fundingRoePct: company.modelBaseline.fundingRoePct,
     })),
-    providerReconciliation: 'All ' + firstFiledRows.length + ' first-filed annual rows reproduce provider FCF/share, SBC/share and D&A/share within ' + TOLERANCE_PER_SHARE + ' per share (the maximum absolute differences are $' + round6(maxAbs('fcf')) + ' for FCF, $' + round6(maxAbs('sbc')) + ' for SBC and $' + round6(maxAbs('da')) + ' for D&A). The largest difference (PAYC FY2023) comes from later 10-K filings rounding previously thousand-denominated amounts to millions; it is immaterial.',
+    providerReconciliation: 'Each first-filed annual row is compared field-by-field as matched / mismatched / missing-first-filed / missing-provider / missing-both; only rows where FCF, SBC and D&A are all matched count toward the tolerance totals. All ' + firstFiledRows.length + ' rows match within ' + TOLERANCE_PER_SHARE + ' per share (maximum absolute differences $' + round6(maxAbs('fcf')) + ' FCF, $' + round6(maxAbs('sbc')) + ' SBC, $' + round6(maxAbs('da')) + ' D&A). The largest difference (PAYC FY2023) comes from later 10-K filings rounding thousand-denominated amounts to millions; it is immaterial. Missing on either side is never counted as a zero difference.',
     sharedCashDefinition: 'All five issuers\' FCF series is OCF less capex, which adds back reported SBC while the owner earnings base expenses it. Subtracting first-filed SBC changes the point-estimate eligibility composition (baseline ' + coverageByVariant.baseline.pointEstimateAllowedTickers.join(', ') + '; SBC-only ' + coverageByVariant.sbcDeducted.pointEstimateAllowedTickers.join(', ') + ') but not the count of point-estimate-allowed issuers (' + coverageByVariant.sbcDeducted.pointEstimateAllowed + '/5).',
     negativeTangibleBook: 'ADBE, ADSK and CRM have negative tangible book and no positive funding ROE, so they cannot use the owner-funding-consistent path. Their current scenario status is structural (V4_PROXY_PATH), not a stale-data or extraction failure.',
     capitalization: 'No additional cash capex for capitalized software was identified in these five: ADSK says the amounts are immaterial, NOW expenses software development costs, ADBE and CRM disclose no separate software cash outflow, and PAYC includes capitalized software additions in property and equipment within the provider capex line.',
@@ -311,13 +345,18 @@ export function buildEvidence () {
     schemaVersion: 1, role: EVIDENCE_ROLE, generatedAt: '2026-12-29', evidenceUse: 'development-diagnostic-only', confirmatory: false, publicClaimEffect: 'none', notValidation: true, futureOutcomeRead: false,
     sampleFreeze: { file: SAMPLE_PATH, sha256: sha256(sampleBytes) },
     sourceData: { file: SOURCE_PATH, sha256: sha256(sourceBytes) },
-    modelState: { file: V4_PATH, sha256: sha256(v4Bytes), generatedAt: v4.generatedAt, policyVersion: v4.policyVersion, policyHash: v4.policyHash },
+    modelState: {
+      source: 'archive',
+      archive: { file: ARCHIVE_PATH, sha256: sha256(archiveBytes) },
+      archivedModel: { file: ARCHIVED_MODEL_FILE, sha256: model.sha256, generatedAt: model.generatedAt, policyVersion: model.policyVersion, policyHash: model.policyHash },
+      liveDataRead: false,
+    },
     method: {
       sampleRule: sample.sampleRule,
       filingRule: source.filingRule,
       providerRoundingNote: source.providerNote,
       splitAdjustment: source.corporateActions,
-      perShareReconciliation: 'First-filed OCF, capex, SBC, selected D&A, acquisitions, buybacks and share counts come from undimensioned annual contexts of each fiscal year\'s earliest-filed 10-K. Per-share first-filed values use the least-rounded diluted share count from the filing, multiplied by any later stock-split factor; provider values are the frozen v4 snapshot annual rows.',
+      perShareReconciliation: 'First-filed OCF, capex, SBC, selected D&A, acquisitions, buybacks and share counts come from undimensioned annual contexts of each fiscal year\'s earliest-filed 10-K. Per-share first-filed values use the least-rounded diluted share count from the filing, multiplied by any later stock-split factor; provider values are the archived v4 snapshot annual rows. The recompute reads the frozen reconciliation archive, not live public/data.',
       bridgeDefinitions: { ownerCashDaProxy: 'annual OCF/share - D&A/share - SBC/share; arithmetic 3-year mean, the same formula as src/lib/ownerCashBridge.js', capexEnvelope: 'annual OCF/share - capex/share - SBC/share; arithmetic 3-year mean, the same formula as src/lib/ownerCashCapexEnvelope.js', fcfAfterSbc: 'annual FCF/share - SBC/share', fcfAfterAcquisitions: 'annual FCF/share - net cash paid for business acquisitions/share' },
       variants: VARIANT_DEFINITIONS,
       capitalizedSoftwareVariant: 'No capitalized-software cash adjustment was run because no additional cash capex was identified for any of the five; gross disclosed capitalized-software additions at PAYC are already inside the provider property-and-equipment purchase line and include noncash SBC separately disclosed.',
@@ -328,6 +367,7 @@ export function buildEvidence () {
       baselineReplayMatches: companies.length,
       annualRows: firstFiledRows.length,
       providerFcfWithinTolerance: countProviderMatches('fcf'), providerSbcWithinTolerance: countProviderMatches('sbc'), providerDaWithinTolerance: countProviderMatches('da'),
+      providerRowsMatched, providerRowsWithMissingFields, providerExplicitZeroDisclosures,
       providerMaxAbsoluteDifferencePerShare: { fcf: round6(maxAbs('fcf')), sbc: round6(maxAbs('sbc')), da: round6(maxAbs('da')) },
       providerCashMedianMatches: cashMedianMatches, firstFiledFcfMedianMatches: firstFilingMedianMatches,
       sourceAccessionMismatches: sourceMismatches.length, documentHashesRecorded: documentHashCount,

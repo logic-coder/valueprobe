@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import { buildEvidence, checkEvidence, EVIDENCE_PATH, SAMPLE_PATH, SOURCE_PATH } from '../../scripts/research/v4-software-first-filed-reconciliation.mjs'
+import { buildEvidence, checkEvidence, compareProviderField, EVIDENCE_PATH, SAMPLE_PATH, SOURCE_PATH, ARCHIVE_PATH } from '../../scripts/research/v4-software-first-filed-reconciliation.mjs'
 
 const evidence = JSON.parse(readFileSync(EVIDENCE_PATH, 'utf8'))
 const source = JSON.parse(readFileSync(SOURCE_PATH, 'utf8'))
@@ -24,6 +24,12 @@ describe('v4 software first-filed reconciliation', () => {
     expect(evidence.sampleFreeze.sha256).toBe(sha(SAMPLE_PATH))
     expect(evidence.sourceData.sha256).toBe(sha(SOURCE_PATH))
     expect(evidence.sampleFreeze.sha256).toBe(source.sampleFreeze.sha256)
+    expect(evidence.modelState.source).toBe('archive')
+    expect(evidence.modelState.liveDataRead).toBe(false)
+    expect(evidence.modelState.archive.file).toBe(ARCHIVE_PATH)
+    expect(evidence.modelState.archive.sha256).toBe(sha(ARCHIVE_PATH))
+    expect(evidence.modelState.archivedModel.sha256).toBe(sample.v4File.sha256)
+    expect(evidence.modelState.archivedModel.generatedAt).toBe(sample.modelGeneratedAt)
     expect(evidence.companies.map((item) => item.variants.baseline.value)).toEqual([271.82, 63.45, 161.58, 35.32, 160.51])
     expect(evidence.companies.map((item) => item.variants.baseline.comparability)).toEqual(['scenario', 'scenario', 'scenario', 'scenario', 'comparable'])
     expect(evidence.companies.map((item) => item.variants.baseline.marginOfSafety)).toEqual([null, null, null, null, -51.39])
@@ -68,6 +74,21 @@ describe('v4 software first-filed reconciliation', () => {
     expect(company('NOW').firstFiledRows.map((row) => row.splitFactor)).toEqual([5, 5, 1])
     expect(company('NOW').comparison.shares.weightedDilutedAdjusted).toEqual([1027955000, 1042115000, 1046691000])
     expect(evidence.checks.acquisitionCashLineMissing).toEqual(['PAYC 2023', 'PAYC 2024', 'PAYC 2025'])
+    expect(evidence.checks.providerRowsMatched).toBe(15)
+    expect(evidence.checks.providerRowsWithMissingFields).toBe(0)
+    expect(evidence.checks.providerExplicitZeroDisclosures).toEqual([
+      { ticker: 'ADBE', fiscalYear: 2023, field: 'acquisition' },
+      { ticker: 'ADBE', fiscalYear: 2024, field: 'acquisition' },
+      { ticker: 'ADSK', fiscalYear: 2026, field: 'acquisition' },
+    ])
+    for (const item of evidence.companies) {
+      for (const row of item.firstFiledRows) {
+        expect(row.providerComparison.fcf.status, item.ticker + ' ' + row.reportDate).toBe('matched')
+        expect(row.providerComparison.sbc.status, item.ticker + ' ' + row.reportDate).toBe('matched')
+        expect(row.providerComparison.da.status, item.ticker + ' ' + row.reportDate).toBe('matched')
+      }
+    }
+    expect(company('PAYC').firstFiledRows.every((row) => row.acquisitionStatus === 'disclosed-absent-treated-as-zero' && row.firstFiledStatus.acquisition === 'fact-absent')).toBe(true)
   })
 
   it('accounts for net share changes and keeps capitalized software inside existing capex', () => {
@@ -112,6 +133,45 @@ describe('v4 software first-filed reconciliation', () => {
     expect(evidence.method.capitalizedSoftwareVariant).toContain('already inside the provider property-and-equipment purchase line')
     expect(evidence.findings.paycOneOff).toContain('$117.5m reversal')
     expect(evidence.limitations.join(' ')).toContain('No post-2026-12-24 filing')
+  })
+
+  it('distinguishes missing, explicit zero and matched values in provider comparison', () => {
+    expect(compareProviderField(5, 5)).toMatchObject({ status: 'matched', difference: 0, withinTolerance: true })
+    expect(compareProviderField(5, 5.0005)).toMatchObject({ status: 'matched', withinTolerance: true })
+    expect(compareProviderField(5, 5.002)).toMatchObject({ status: 'mismatched', withinTolerance: false })
+    expect(compareProviderField(0, 0)).toMatchObject({ status: 'matched', difference: 0, withinTolerance: true })
+    expect(compareProviderField(null, 5)).toMatchObject({ status: 'missing-first-filed', withinTolerance: false })
+    expect(compareProviderField(5, null)).toMatchObject({ status: 'missing-provider', withinTolerance: false })
+    expect(compareProviderField(null, null)).toMatchObject({ status: 'missing-both', withinTolerance: false })
+    expect(compareProviderField(undefined, undefined)).toMatchObject({ status: 'missing-both', withinTolerance: false })
+    expect(compareProviderField(0, null)).toMatchObject({ status: 'missing-provider', withinTolerance: false })
+  })
+
+  it('recomputes from the frozen archive and does not read live public data', () => {
+    const scriptSource = readFileSync('scripts/research/v4-software-first-filed-reconciliation.mjs', 'utf8')
+    expect(scriptSource).not.toMatch(/bytes\(\s*'public\/data/)
+    expect(scriptSource).not.toMatch(/readFileSync\(\s*resolve\(\s*ROOT,\s*'public\/data/)
+    expect(scriptSource).toContain("ARCHIVE_PATH = 'scripts/research/v4-evidence/v4-software-reconciliation-archive-2026-12-29.json'")
+    expect(evidence.modelState.liveDataRead).toBe(false)
+    expect(evidence.modelState.source).toBe('archive')
+  })
+
+  it('does not count a missing first-filed D&A field as a matched row', () => {
+    const mutated = JSON.parse(JSON.stringify(source))
+    const adbe = mutated.companies.find((item) => item.ticker === 'ADBE')
+    const fy2023 = adbe.annuals.find((item) => item.fiscalYear === 2023)
+    fy2023.facts.da = []
+    const result = buildEvidence({ sourceBytes: Buffer.from(JSON.stringify(mutated)) })
+    expect(result.checks.annualRows).toBe(15)
+    expect(result.checks.providerDaWithinTolerance).toBe(14)
+    expect(result.checks.providerFcfWithinTolerance).toBe(15)
+    expect(result.checks.providerSbcWithinTolerance).toBe(15)
+    expect(result.checks.providerRowsMatched).toBe(14)
+    expect(result.checks.providerRowsWithMissingFields).toBe(1)
+    const row = result.companies.find((item) => item.ticker === 'ADBE').firstFiledRows.find((item) => item.fiscalYear === 2023)
+    expect(row.providerComparison.da.status).toBe('missing-first-filed')
+    expect(row.firstFiledStatus.da).toBe('fact-absent')
+    expect(row.providerWithinTolerance).toBe(false)
   })
 
   it('rebuilds deterministically and passes its own check', () => {

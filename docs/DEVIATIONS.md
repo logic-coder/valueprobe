@@ -1097,3 +1097,13 @@ SYF companyfacts FinitelivedIntangibleAssetsAcquired1有2016–25十年 values 1
 **5. 决定。** 不建设软件专用模型、不改 policy/主值/区间/信号/公开主张，也不启动新验证。ADBE/ADSK/CRM 的 proxy 阻断来自负有形账面和缺失正 funding ROE，属跨行业的资产/回报锚点问题。最优先的共用修复候选是 **SBC 一致的现金交叉核对/cash-conversion payout**（把现有 owner-cash 逻辑覆盖到所有 owner 路径，固定股数口径，先在更广 universe 做影子并独立评审）；它不提高本样本的点估数量，且会降低 ADBE 主值、交换 NOW/PAYC 的资格，必须独立评审后才能动 headline。第二是**并购现金 envelope**（不自动进主值）；PAYC 负 SBC 保留逐家说明，仅改善诊断的缺失/一次性标签。长期回报收敛、十年公允价精度和恢复自动筛选仍需各自独立证据；本轮不进入上游油气，待软件结论和修复范围确认。
 
 **6. 验证。** `npm run verify` 退出 0：**153 test files / 1265 tests**，test:real **17/17**，lint、数据检查与静态 smoke 通过；新增 `tests/unit/v4-software-first-filed-reconciliation.test.js`（7 tests）。`npm run research:v4:software-first-filed:check` 退出 0。未推送或部署。
+
+### D141 · 2026-12-29 成熟软件对账验收修正：归档复算与缺失语义
+
+**1. 背景。** 验收复核 `333e020` 发现两项工程问题：(P1) 复算直接读实时 `public/data/intrinsic/v4.json` 与五家快照并要求哈希与历史批次一致，正常行情刷新（即使只改样本外公司报价 0.01 美元）会让全量单测失败；(P2) 缺失字段以 `?? 0` 参与差额，两边都缺时差额为 0 被判匹配（删除 ADBE FY2023 首报 D&A 与快照对应字段后仍报 15/15）。验收同时确认 15 份首报、30 个文档哈希、243 条原始数值核对通过，SBC 口径结论保留，暂不支持软件专用模型。
+
+**2. P1 修复：冻结归档复算。** 新增 `scripts/research/v4-evidence/v4-software-reconciliation-archive-2026-12-29.json`（SHA-256 `29b6e2b8c713a2519c946e9a070cae32867d5483aacad2a225b5132fcf914e1a`），内含五家公司原始快照全文、对应五条 v4 估值条目、利率、generatedAt/policyVersion/policyHash 与样本冻结哈希。`v4-software-first-filed-reconciliation.mjs` 改为只读该归档（不再读实时 V4_PATH 或快照），并校验归档与样本冻结、v4 哈希、各快照哈希一致；证据 `modelState` 改为 `{source:'archive', archive:{file,sha256}, archivedModel:{…}, liveDataRead:false}`。实时 `public/data` 变化不再影响历史复算。
+
+**3. P2 修复：缺失/明确为零/匹配分态。** 新增导出 `compareProviderField(firstFiled, provider)`，返回 matched / mismatched / missing-first-filed / missing-provider / missing-both；只有两边都是有效数值才计入匹配。每行新增 `firstFiledStatus`（fact-present / fact-zero / fact-absent）与 `providerComparison`；`providerWithinTolerance` 要求 FCF/SBC/D&A 三项全 matched。checks 新增 `providerRowsMatched`、`providerRowsWithMissingFields`、`providerExplicitZeroDisclosures`（ADBE FY2023/FY2024、ADSK FY2026 并购明确为零）。并购现金缺行继续按“已披露缺失按零处理”单独标记 `acquisitionStatus=disclosed-absent-treated-as-zero`（PAYC 三年），与明确为零区分。OCF/capex/SBC 缺失时每股值保持 null，不再以 0 参与差额。
+
+**4. 测试与验证。** 单测由 7 项增至 10 项：新增 compareProviderField 九种分态、归档来源不读实时数据（源码扫描 + modelState 断言）、删除 ADBE FY2023 D&A 后匹配数 15→14 且该行 missing-first-filed。`npm run verify` 退出 0：**153 test files / 1268 tests**，test:real **17/17**，lint、数据检查与静态 smoke 通过；`research:v4:software-first-filed:check` 退出 0。对账数值、敏感性结果与决定均未改变；未推送或部署。

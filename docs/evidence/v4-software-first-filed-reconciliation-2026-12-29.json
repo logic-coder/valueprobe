@@ -16,11 +16,19 @@
     "sha256": "3d3ad61e180039a8baa8175ec6dd143f757c0a8baa7cf2a7343b8e74f60ac970"
   },
   "modelState": {
-    "file": "public/data/intrinsic/v4.json",
-    "sha256": "c41e9c7262e338cf7a69f5ceda9ae317dcde2ff8e22c345d934cf952ec58f967",
-    "generatedAt": "2026-12-24",
-    "policyVersion": "v4",
-    "policyHash": "04c9ce7719231358738ca61b12d69c196af325e1617569d114110a711d528be4"
+    "source": "archive",
+    "archive": {
+      "file": "scripts/research/v4-evidence/v4-software-reconciliation-archive-2026-12-29.json",
+      "sha256": "29b6e2b8c713a2519c946e9a070cae32867d5483aacad2a225b5132fcf914e1a"
+    },
+    "archivedModel": {
+      "file": "public/data/intrinsic/v4.json",
+      "sha256": "c41e9c7262e338cf7a69f5ceda9ae317dcde2ff8e22c345d934cf952ec58f967",
+      "generatedAt": "2026-12-24",
+      "policyVersion": "v4",
+      "policyHash": "04c9ce7719231358738ca61b12d69c196af325e1617569d114110a711d528be4"
+    },
+    "liveDataRead": false
   },
   "method": {
     "sampleRule": "Five mature software candidates named by the user (ADBE, ADSK, CRM, NOW, PAYC; all v4 status ok). Fixed after this freeze; no substitution based on reconciliation results. For each issuer use the three most recent complete fiscal years with a 10-K filed on or before the v4 artifact date 2026-12-24; for a period with more than one 10-K, the earliest-filed one. TTM context is recorded from the frozen v4 snapshot but is not part of the first-filed annual comparison.",
@@ -37,7 +45,7 @@
         "source": "FY2025 10-K states a 5-for-1 stock split and retroactive adjustment of share and per-share amounts."
       }
     ],
-    "perShareReconciliation": "First-filed OCF, capex, SBC, selected D&A, acquisitions, buybacks and share counts come from undimensioned annual contexts of each fiscal year's earliest-filed 10-K. Per-share first-filed values use the least-rounded diluted share count from the filing, multiplied by any later stock-split factor; provider values are the frozen v4 snapshot annual rows.",
+    "perShareReconciliation": "First-filed OCF, capex, SBC, selected D&A, acquisitions, buybacks and share counts come from undimensioned annual contexts of each fiscal year's earliest-filed 10-K. Per-share first-filed values use the least-rounded diluted share count from the filing, multiplied by any later stock-split factor; provider values are the archived v4 snapshot annual rows. The recompute reads the frozen reconciliation archive, not live public/data.",
     "bridgeDefinitions": {
       "ownerCashDaProxy": "annual OCF/share - D&A/share - SBC/share; arithmetic 3-year mean, the same formula as src/lib/ownerCashBridge.js",
       "capexEnvelope": "annual OCF/share - capex/share - SBC/share; arithmetic 3-year mean, the same formula as src/lib/ownerCashCapexEnvelope.js",
@@ -94,6 +102,7 @@
           "instanceDocumentSha256": "f409e7b81cbd8afe874ab4116efd911b99fc61cdcbed685f5de39a5024ed5617",
           "splitFactor": 1,
           "acquisitionCashLinePresent": true,
+          "acquisitionStatus": "explicit-zero",
           "softwareTags": [],
           "provider": {
             "eps": 11.82,
@@ -119,10 +128,29 @@
             "acquisitionPerShare": 0,
             "fcfUsingEndShares": 15.2571
           },
-          "providerDiffs": {
-            "fcf": 0,
-            "sbc": 0,
-            "da": 0
+          "firstFiledStatus": {
+            "ocf": "fact-present",
+            "capex": "fact-present",
+            "sbc": "fact-present",
+            "da": "fact-present",
+            "acquisition": "fact-zero"
+          },
+          "providerComparison": {
+            "fcf": {
+              "status": "matched",
+              "difference": 0,
+              "withinTolerance": true
+            },
+            "sbc": {
+              "status": "matched",
+              "difference": 0,
+              "withinTolerance": true
+            },
+            "da": {
+              "status": "matched",
+              "difference": 0,
+              "withinTolerance": true
+            }
           },
           "providerWithinTolerance": true
         },
@@ -138,6 +166,7 @@
           "instanceDocumentSha256": "b6344e11404d0f5979d198489b171667cc9a487610cbada936c80a788fcffae9",
           "splitFactor": 1,
           "acquisitionCashLinePresent": true,
+          "acquisitionStatus": "explicit-zero",
           "softwareTags": [],
           "provider": {
             "eps": 12.36,
@@ -163,10 +192,29 @@
             "acquisitionPerShare": 0,
             "fcfUsingEndShares": 17.8526
           },
-          "providerDiffs": {
-            "fcf": 0,
-            "sbc": 0,
-            "da": 0
+          "firstFiledStatus": {
+            "ocf": "fact-present",
+            "capex": "fact-present",
+            "sbc": "fact-present",
+            "da": "fact-present",
+            "acquisition": "fact-zero"
+          },
+          "providerComparison": {
+            "fcf": {
+              "status": "matched",
+              "difference": 0,
+              "withinTolerance": true
+            },
+            "sbc": {
+              "status": "matched",
+              "difference": 0,
+              "withinTolerance": true
+            },
+            "da": {
+              "status": "matched",
+              "difference": 0,
+              "withinTolerance": true
+            }
           },
           "providerWithinTolerance": true
         },
@@ -182,6 +230,7 @@
           "instanceDocumentSha256": "880c19c219201e31741d7750d4f5e31665b8c9b69d46688796f429989810501f",
           "splitFactor": 1,
           "acquisitionCashLinePresent": true,
+          "acquisitionStatus": "present",
           "softwareTags": [],
           "provider": {
             "eps": 16.7,
@@ -207,10 +256,29 @@
             "acquisitionPerShare": 0.0398,
             "fcfUsingEndShares": 23.8547
           },
-          "providerDiffs": {
-            "fcf": 0,
-            "sbc": 0,
-            "da": 0
+          "firstFiledStatus": {
+            "ocf": "fact-present",
+            "capex": "fact-present",
+            "sbc": "fact-present",
+            "da": "fact-present",
+            "acquisition": "fact-present"
+          },
+          "providerComparison": {
+            "fcf": {
+              "status": "matched",
+              "difference": 0,
+              "withinTolerance": true
+            },
+            "sbc": {
+              "status": "matched",
+              "difference": 0,
+              "withinTolerance": true
+            },
+            "da": {
+              "status": "matched",
+              "difference": 0,
+              "withinTolerance": true
+            }
           },
           "providerWithinTolerance": true
         }
@@ -745,6 +813,7 @@
           "instanceDocumentSha256": "5280f7477f7c3fd44f542c571cd71dd9441e5d349aa396482178bae19c801cd3",
           "splitFactor": 1,
           "acquisitionCashLinePresent": true,
+          "acquisitionStatus": "present",
           "softwareTags": [],
           "provider": {
             "eps": 4.19,
@@ -770,10 +839,29 @@
             "acquisitionPerShare": 0.3241,
             "fcfUsingEndShares": 5.9907
           },
-          "providerDiffs": {
-            "fcf": 0,
-            "sbc": 0,
-            "da": 0
+          "firstFiledStatus": {
+            "ocf": "fact-present",
+            "capex": "fact-present",
+            "sbc": "fact-present",
+            "da": "fact-present",
+            "acquisition": "fact-present"
+          },
+          "providerComparison": {
+            "fcf": {
+              "status": "matched",
+              "difference": 0,
+              "withinTolerance": true
+            },
+            "sbc": {
+              "status": "matched",
+              "difference": 0,
+              "withinTolerance": true
+            },
+            "da": {
+              "status": "matched",
+              "difference": 0,
+              "withinTolerance": true
+            }
           },
           "providerWithinTolerance": true
         },
@@ -789,6 +877,7 @@
           "instanceDocumentSha256": "b04c99563bb473741ee71edb418d84232d86a2d78c85c4c8083ff1d218c2a13f",
           "splitFactor": 1,
           "acquisitionCashLinePresent": true,
+          "acquisitionStatus": "present",
           "softwareTags": [
             {
               "tag": "CapitalizedComputerSoftwareNet",
@@ -825,10 +914,29 @@
             "acquisitionPerShare": 3.8018,
             "fcfUsingEndShares": 7.3224
           },
-          "providerDiffs": {
-            "fcf": 0,
-            "sbc": 0,
-            "da": 0
+          "firstFiledStatus": {
+            "ocf": "fact-present",
+            "capex": "fact-present",
+            "sbc": "fact-present",
+            "da": "fact-present",
+            "acquisition": "fact-present"
+          },
+          "providerComparison": {
+            "fcf": {
+              "status": "matched",
+              "difference": 0,
+              "withinTolerance": true
+            },
+            "sbc": {
+              "status": "matched",
+              "difference": 0,
+              "withinTolerance": true
+            },
+            "da": {
+              "status": "matched",
+              "difference": 0,
+              "withinTolerance": true
+            }
           },
           "providerWithinTolerance": true
         },
@@ -844,6 +952,7 @@
           "instanceDocumentSha256": "087c1e5c72247ff8e648c1a296559ed61ebbef8f6f9ef780b7c75e356d4ad362",
           "splitFactor": 1,
           "acquisitionCashLinePresent": true,
+          "acquisitionStatus": "explicit-zero",
           "softwareTags": [
             {
               "tag": "CapitalizedComputerSoftwareGross",
@@ -880,10 +989,29 @@
             "acquisitionPerShare": 0,
             "fcfUsingEndShares": 11.3632
           },
-          "providerDiffs": {
-            "fcf": 0,
-            "sbc": 0,
-            "da": 0
+          "firstFiledStatus": {
+            "ocf": "fact-present",
+            "capex": "fact-present",
+            "sbc": "fact-present",
+            "da": "fact-present",
+            "acquisition": "fact-zero"
+          },
+          "providerComparison": {
+            "fcf": {
+              "status": "matched",
+              "difference": 0,
+              "withinTolerance": true
+            },
+            "sbc": {
+              "status": "matched",
+              "difference": 0,
+              "withinTolerance": true
+            },
+            "da": {
+              "status": "matched",
+              "difference": 0,
+              "withinTolerance": true
+            }
           },
           "providerWithinTolerance": true
         }
@@ -1394,6 +1522,7 @@
           "instanceDocumentSha256": "2c66d2fb50d302cae455ff205ca73ed3dac36b7ea824e5a9ba232475f77a295d",
           "splitFactor": 1,
           "acquisitionCashLinePresent": true,
+          "acquisitionStatus": "present",
           "softwareTags": [],
           "provider": {
             "eps": 4.2,
@@ -1419,10 +1548,29 @@
             "acquisitionPerShare": 0.0833,
             "fcfUsingEndShares": 9.7817
           },
-          "providerDiffs": {
-            "fcf": 0,
-            "sbc": 0,
-            "da": 0
+          "firstFiledStatus": {
+            "ocf": "fact-present",
+            "capex": "fact-present",
+            "sbc": "fact-present",
+            "da": "fact-present",
+            "acquisition": "fact-present"
+          },
+          "providerComparison": {
+            "fcf": {
+              "status": "matched",
+              "difference": 0,
+              "withinTolerance": true
+            },
+            "sbc": {
+              "status": "matched",
+              "difference": 0,
+              "withinTolerance": true
+            },
+            "da": {
+              "status": "matched",
+              "difference": 0,
+              "withinTolerance": true
+            }
           },
           "providerWithinTolerance": true
         },
@@ -1438,6 +1586,7 @@
           "instanceDocumentSha256": "519c39be1557314dd84c63d8d51b11e72e710ec96aabee2082aa79e2ae81e8c8",
           "splitFactor": 1,
           "acquisitionCashLinePresent": true,
+          "acquisitionStatus": "present",
           "softwareTags": [],
           "provider": {
             "eps": 6.36,
@@ -1463,10 +1612,29 @@
             "acquisitionPerShare": 2.807,
             "fcfUsingEndShares": 12.9252
           },
-          "providerDiffs": {
-            "fcf": 0,
-            "sbc": 0,
-            "da": 0
+          "firstFiledStatus": {
+            "ocf": "fact-present",
+            "capex": "fact-present",
+            "sbc": "fact-present",
+            "da": "fact-present",
+            "acquisition": "fact-present"
+          },
+          "providerComparison": {
+            "fcf": {
+              "status": "matched",
+              "difference": 0,
+              "withinTolerance": true
+            },
+            "sbc": {
+              "status": "matched",
+              "difference": 0,
+              "withinTolerance": true
+            },
+            "da": {
+              "status": "matched",
+              "difference": 0,
+              "withinTolerance": true
+            }
           },
           "providerWithinTolerance": true
         },
@@ -1482,6 +1650,7 @@
           "instanceDocumentSha256": "ad3ca1752bb082f9d6f8f4bad260a0c377b66bf1c13edafc08070933524e3d24",
           "splitFactor": 1,
           "acquisitionCashLinePresent": true,
+          "acquisitionStatus": "present",
           "softwareTags": [],
           "provider": {
             "eps": 7.8,
@@ -1507,10 +1676,29 @@
             "acquisitionPerShare": 9.6946,
             "fcfUsingEndShares": 15.5027
           },
-          "providerDiffs": {
-            "fcf": 0,
-            "sbc": 0,
-            "da": 0
+          "firstFiledStatus": {
+            "ocf": "fact-present",
+            "capex": "fact-present",
+            "sbc": "fact-present",
+            "da": "fact-present",
+            "acquisition": "fact-present"
+          },
+          "providerComparison": {
+            "fcf": {
+              "status": "matched",
+              "difference": 0,
+              "withinTolerance": true
+            },
+            "sbc": {
+              "status": "matched",
+              "difference": 0,
+              "withinTolerance": true
+            },
+            "da": {
+              "status": "matched",
+              "difference": 0,
+              "withinTolerance": true
+            }
           },
           "providerWithinTolerance": true
         }
@@ -2055,6 +2243,7 @@
           "instanceDocumentSha256": "d1566656aa8c9cbcf34d3a7cfedc123756c385c04a110db6365fab0a4de58d0b",
           "splitFactor": 5,
           "acquisitionCashLinePresent": true,
+          "acquisitionStatus": "present",
           "softwareTags": [],
           "provider": {
             "eps": 1.68,
@@ -2080,10 +2269,29 @@
             "acquisitionPerShare": 0.2743,
             "fcfUsingEndShares": 2.6416
           },
-          "providerDiffs": {
-            "fcf": 0,
-            "sbc": 0,
-            "da": 0
+          "firstFiledStatus": {
+            "ocf": "fact-present",
+            "capex": "fact-present",
+            "sbc": "fact-present",
+            "da": "fact-present",
+            "acquisition": "fact-present"
+          },
+          "providerComparison": {
+            "fcf": {
+              "status": "matched",
+              "difference": 0,
+              "withinTolerance": true
+            },
+            "sbc": {
+              "status": "matched",
+              "difference": 0,
+              "withinTolerance": true
+            },
+            "da": {
+              "status": "matched",
+              "difference": 0,
+              "withinTolerance": true
+            }
           },
           "providerWithinTolerance": true
         },
@@ -2099,6 +2307,7 @@
           "instanceDocumentSha256": "8bc2beb2aa866b49ad7724425cfd97d09bc6a24133f6f051a2783bc2094c1aef",
           "splitFactor": 5,
           "acquisitionCashLinePresent": true,
+          "acquisitionStatus": "present",
           "softwareTags": [],
           "provider": {
             "eps": 1.37,
@@ -2124,10 +2333,29 @@
             "acquisitionPerShare": 0.1084,
             "fcfUsingEndShares": 3.3077
           },
-          "providerDiffs": {
-            "fcf": 0,
-            "sbc": 0,
-            "da": 0
+          "firstFiledStatus": {
+            "ocf": "fact-present",
+            "capex": "fact-present",
+            "sbc": "fact-present",
+            "da": "fact-present",
+            "acquisition": "fact-present"
+          },
+          "providerComparison": {
+            "fcf": {
+              "status": "matched",
+              "difference": 0,
+              "withinTolerance": true
+            },
+            "sbc": {
+              "status": "matched",
+              "difference": 0,
+              "withinTolerance": true
+            },
+            "da": {
+              "status": "matched",
+              "difference": 0,
+              "withinTolerance": true
+            }
           },
           "providerWithinTolerance": true
         },
@@ -2143,6 +2371,7 @@
           "instanceDocumentSha256": "b67e8c17103e380fd12c4de581597b952c5dd186d03e22d6333b154a8d21e923",
           "splitFactor": 1,
           "acquisitionCashLinePresent": true,
+          "acquisitionStatus": "present",
           "softwareTags": [],
           "provider": {
             "eps": 1.67,
@@ -2168,10 +2397,29 @@
             "acquisitionPerShare": 1.0356,
             "fcfUsingEndShares": 4.3694
           },
-          "providerDiffs": {
-            "fcf": 0,
-            "sbc": 0,
-            "da": 0
+          "firstFiledStatus": {
+            "ocf": "fact-present",
+            "capex": "fact-present",
+            "sbc": "fact-present",
+            "da": "fact-present",
+            "acquisition": "fact-present"
+          },
+          "providerComparison": {
+            "fcf": {
+              "status": "matched",
+              "difference": 0,
+              "withinTolerance": true
+            },
+            "sbc": {
+              "status": "matched",
+              "difference": 0,
+              "withinTolerance": true
+            },
+            "da": {
+              "status": "matched",
+              "difference": 0,
+              "withinTolerance": true
+            }
           },
           "providerWithinTolerance": true
         }
@@ -2707,6 +2955,7 @@
           "instanceDocumentSha256": "5dfbe489c446e4144e3951d9715723c598a06b6e46c1bcb4e67c661372e5824d",
           "splitFactor": 1,
           "acquisitionCashLinePresent": false,
+          "acquisitionStatus": "disclosed-absent-treated-as-zero",
           "softwareTags": [
             {
               "tag": "CapitalizedComputerSoftwareAdditions",
@@ -2743,10 +2992,29 @@
             "acquisitionPerShare": 0,
             "fcfUsingEndShares": 5.1735
           },
-          "providerDiffs": {
-            "fcf": 0.0009,
-            "sbc": 0.0001,
-            "da": 0.0008
+          "firstFiledStatus": {
+            "ocf": "fact-present",
+            "capex": "fact-present",
+            "sbc": "fact-present",
+            "da": "fact-present",
+            "acquisition": "fact-absent"
+          },
+          "providerComparison": {
+            "fcf": {
+              "status": "matched",
+              "difference": 0.0009,
+              "withinTolerance": true
+            },
+            "sbc": {
+              "status": "matched",
+              "difference": 0.0001,
+              "withinTolerance": true
+            },
+            "da": {
+              "status": "matched",
+              "difference": 0.0008,
+              "withinTolerance": true
+            }
           },
           "providerWithinTolerance": true
         },
@@ -2762,6 +3030,7 @@
           "instanceDocumentSha256": "d1ccd13746f911be50cbeedbf43cac5bc8bd54fcc4832d2d51035e44059d9fa8",
           "splitFactor": 1,
           "acquisitionCashLinePresent": false,
+          "acquisitionStatus": "disclosed-absent-treated-as-zero",
           "softwareTags": [
             {
               "tag": "CapitalizedComputerSoftwareAdditions",
@@ -2798,10 +3067,29 @@
             "acquisitionPerShare": 0,
             "fcfUsingEndShares": 6.1002
           },
-          "providerDiffs": {
-            "fcf": 0,
-            "sbc": 0,
-            "da": 0
+          "firstFiledStatus": {
+            "ocf": "fact-present",
+            "capex": "fact-present",
+            "sbc": "fact-present",
+            "da": "fact-present",
+            "acquisition": "fact-absent"
+          },
+          "providerComparison": {
+            "fcf": {
+              "status": "matched",
+              "difference": 0,
+              "withinTolerance": true
+            },
+            "sbc": {
+              "status": "matched",
+              "difference": 0,
+              "withinTolerance": true
+            },
+            "da": {
+              "status": "matched",
+              "difference": 0,
+              "withinTolerance": true
+            }
           },
           "providerWithinTolerance": true
         },
@@ -2817,6 +3105,7 @@
           "instanceDocumentSha256": "f08ce0d3fc838cd6b63f5f33246958bfcd47f570c901f08258e1a61a370f26c3",
           "splitFactor": 1,
           "acquisitionCashLinePresent": false,
+          "acquisitionStatus": "disclosed-absent-treated-as-zero",
           "softwareTags": [
             {
               "tag": "CapitalizedComputerSoftwareAdditions",
@@ -2853,10 +3142,29 @@
             "acquisitionPerShare": 0,
             "fcfUsingEndShares": 7.4453
           },
-          "providerDiffs": {
-            "fcf": 0,
-            "sbc": 0,
-            "da": 0
+          "firstFiledStatus": {
+            "ocf": "fact-present",
+            "capex": "fact-present",
+            "sbc": "fact-present",
+            "da": "fact-present",
+            "acquisition": "fact-absent"
+          },
+          "providerComparison": {
+            "fcf": {
+              "status": "matched",
+              "difference": 0,
+              "withinTolerance": true
+            },
+            "sbc": {
+              "status": "matched",
+              "difference": 0,
+              "withinTolerance": true
+            },
+            "da": {
+              "status": "matched",
+              "difference": 0,
+              "withinTolerance": true
+            }
           },
           "providerWithinTolerance": true
         }
@@ -3372,6 +3680,25 @@
     "providerFcfWithinTolerance": 15,
     "providerSbcWithinTolerance": 15,
     "providerDaWithinTolerance": 15,
+    "providerRowsMatched": 15,
+    "providerRowsWithMissingFields": 0,
+    "providerExplicitZeroDisclosures": [
+      {
+        "ticker": "ADBE",
+        "fiscalYear": 2023,
+        "field": "acquisition"
+      },
+      {
+        "ticker": "ADBE",
+        "fiscalYear": 2024,
+        "field": "acquisition"
+      },
+      {
+        "ticker": "ADSK",
+        "fiscalYear": 2026,
+        "field": "acquisition"
+      }
+    ],
     "providerMaxAbsoluteDifferencePerShare": {
       "fcf": 0.0009,
       "sbc": 0.0001,
@@ -3628,7 +3955,7 @@
         "fundingRoePct": 29.7178
       }
     ],
-    "providerReconciliation": "All 15 first-filed annual rows reproduce provider FCF/share, SBC/share and D&A/share within 0.001 per share (the maximum absolute differences are $0.0009 for FCF, $0.0001 for SBC and $0.0008 for D&A). The largest difference (PAYC FY2023) comes from later 10-K filings rounding previously thousand-denominated amounts to millions; it is immaterial.",
+    "providerReconciliation": "Each first-filed annual row is compared field-by-field as matched / mismatched / missing-first-filed / missing-provider / missing-both; only rows where FCF, SBC and D&A are all matched count toward the tolerance totals. All 15 rows match within 0.001 per share (maximum absolute differences $0.0009 FCF, $0.0001 SBC, $0.0008 D&A). The largest difference (PAYC FY2023) comes from later 10-K filings rounding thousand-denominated amounts to millions; it is immaterial. Missing on either side is never counted as a zero difference.",
     "sharedCashDefinition": "All five issuers' FCF series is OCF less capex, which adds back reported SBC while the owner earnings base expenses it. Subtracting first-filed SBC changes the point-estimate eligibility composition (baseline PAYC; SBC-only NOW) but not the count of point-estimate-allowed issuers (1/5).",
     "negativeTangibleBook": "ADBE, ADSK and CRM have negative tangible book and no positive funding ROE, so they cannot use the owner-funding-consistent path. Their current scenario status is structural (V4_PROXY_PATH), not a stale-data or extraction failure.",
     "capitalization": "No additional cash capex for capitalized software was identified in these five: ADSK says the amounts are immaterial, NOW expenses software development costs, ADBE and CRM disclose no separate software cash outflow, and PAYC includes capitalized software additions in property and equipment within the provider capex line.",

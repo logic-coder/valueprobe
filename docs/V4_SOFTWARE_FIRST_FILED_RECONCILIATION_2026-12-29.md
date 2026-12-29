@@ -128,8 +128,18 @@
 
 ## 6. 工件、复算与边界
 
-- 样本冻结：[v4-software-sample-freeze-2026-12-29.json](../scripts/research/v4-evidence/v4-software-sample-freeze-2026-12-29.json)（SHA-256 `47530f9c…`）；首报来源：[v4-software-first-filed-source-2026-12-29.json](../scripts/research/v4-evidence/v4-software-first-filed-source-2026-12-29.json)（SHA-256 `3d3ad61e…`）；证据：[v4-software-first-filed-reconciliation-2026-12-29.json](evidence/v4-software-first-filed-reconciliation-2026-12-29.json)。
+- 样本冻结：[v4-software-sample-freeze-2026-12-29.json](../scripts/research/v4-evidence/v4-software-sample-freeze-2026-12-29.json)（SHA-256 `47530f9c…`）；首报来源：[v4-software-first-filed-source-2026-12-29.json](../scripts/research/v4-evidence/v4-software-first-filed-source-2026-12-29.json)（SHA-256 `3d3ad61e…`）；复算归档：[v4-software-reconciliation-archive-2026-12-29.json](../scripts/research/v4-evidence/v4-software-reconciliation-archive-2026-12-29.json)（SHA-256 `29b6e2b8…`，含五家原始快照全文、五条 v4 估值条目、利率与模型元数据）；证据：[v4-software-first-filed-reconciliation-2026-12-29.json](evidence/v4-software-first-filed-reconciliation-2026-12-29.json)。
 - 复算脚本：[v4-software-first-filed-reconciliation.mjs](../scripts/research/v4-software-first-filed-reconciliation.mjs)，`npm run research:v4:software-first-filed` 生成，`:check` 验证确定性重建；单测 [v4-software-first-filed-reconciliation.test.js](../tests/unit/v4-software-first-filed-reconciliation.test.js)。
+- 历史复算只读上述冻结归档，不读实时 `public/data`：日常行情或快照刷新不会改变本复算结果（验收 P1 修正）。差额判定按 matched / mismatched / missing-first-filed / missing-provider / missing-both 分态，只有两边都是有效数值才计入匹配；明确为零与缺失分开记录（验收 P2 修正）。
 - 15 份 10-K 的 primary/instance 文档 URL 和 SHA-256 均在首报来源中；本次审计未读取 post-2026-12-24 的申报。原始 SEC 文档未复制进仓库，但 accession、URL、哈希和提取值均已冻结。
 - 限制：这是五家目的性样本，不是随机样本或验证；只对最近三个完整财年的年度 10-K 进行首报核对，当前 v4 的 TTM 仅作基线背景，没有单独审计；SBC/并购/股数敏感性是口径诊断，不是已批准的经济处理；股数口径不包含未来稀释、期权存量或未来回购预测；PAYC reversal 使 SBC 不能当作经常性水平。
-- 验证：`npm run verify` 退出 0：**153 test files / 1265 tests**，test:real **17/17**，lint、数据检查与静态 smoke 通过；新增单测 7 个。`npm run research:v4:software-first-filed:check` 通过。未推送或部署，没有改动现有 v4 工件或信号文件。
+- 验证：`npm run verify` 退出 0：**153 test files / 1268 tests**，test:real **17/17**，lint、数据检查与静态 smoke 通过；本行业单测 10 个。`npm run research:v4:software-first-filed:check` 通过。未推送或部署，没有改动现有 v4 工件或信号文件。
+
+## 7. 验收修正（2026-12-29）
+
+验收复核发现两项工程问题，均已修复并通过回归测试；本修正不改变任何对账数值、敏感性结果或决定，只增强复算的确定性与缺失语义。
+
+1. **[P1] 历史复算不再依赖实时数据。** 旧复算直接读取实时更新的 `public/data/intrinsic/v4.json` 和五家公司快照并要求哈希与历史批次一致，正常行情刷新（即使只改样本外公司报价）会让全量单测失败。现新增冻结归档 `v4-software-reconciliation-archive-2026-12-29.json`，内含五家公司原始快照全文、对应五条 v4 估值条目、利率与模型元数据；复算只读该归档，证据 `modelState.liveDataRead=false`，实时数据变化不再影响历史结果。归档 SHA-256 `29b6e2b8…` 写入证据。
+2. **[P2] 缺失不再被算成零差异。** 旧逻辑把缺失字段以 `?? 0` 参与差额，两边都缺时差额为 0 并被判匹配。现按 matched / mismatched / missing-first-filed / missing-provider / missing-both 分态，只有两边都是有效数值才进入匹配计数；`firstFiledStatus` 区分 fact-present / fact-zero / fact-absent，并购现金缺行继续按“已披露缺失按零处理”单独标记（`acquisitionStatus=disclosed-absent-treated-as-zero`）。回归测试删除 ADBE FY2023 首报 D&A 后，匹配数由 15 降为 14，且该行判为 missing-first-filed。
+
+定向单测由 7 项增至 10 项（新增 compareProviderField 分态、归档来源不读实时数据、缺失字段不计匹配三项）。
