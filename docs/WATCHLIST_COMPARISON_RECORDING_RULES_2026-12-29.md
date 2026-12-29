@@ -1,6 +1,6 @@
 # 真实自选股对照试验 · 记录规则（v0.2 · 2026-12-29）
 
-状态：**v0.2，按用户 2026-12-29 四点意见修订，可开跑。** 名单定后先做一只练习（EOG）校准计时与记录格式，再开始正式对照。本文件是试验的记录规则，不是研究结论；不改任何已发布值/区间/资格/policy/信号，自动筛选保持暂停，公开主张维持 `research-preview`，付费数据暂缓，金融线维持维护。
+状态：**v0.2，保留为可选记录模板；12 只正式对照已暂停（2026-12-29 后续指示）。** 12 只名单与冻结证据保留为候选与页面回归材料：该样本来自项目覆盖示例，未经用户确认为真实自选；且简单估值表一侧与 ValueProbe 一侧的估值状态分布不同（简单侧：低于下沿 2、区间内 1、有值不可点估 1、拒估 2；ValueProbe 侧：区间内 1、高于上沿 2、情景 2、拒估 1），结果难以归因给工具。下一步等用户发来一只股票与真实问题后再做个股试用。本文件是记录模板，不是研究结论；不改任何已发布值/区间/资格/policy/信号，自动筛选保持暂停，公开主张维持 `research-preview`，付费数据暂缓，金融线维持维护。
 
 ## 0. 试验要验证的首要目标
 
@@ -14,7 +14,7 @@
 
 ## 1. 样本（12 只、6 对；已由助手从候选清单选定，见 [WATCHLIST_COMPARISON_SAMPLE_AND_FREEZE_2026-12-29.md](WATCHLIST_COMPARISON_SAMPLE_AND_FREEZE_2026-12-29.md)）
 
-- 从用户提供的候选清单（用户扫描 2026-12-24 v4 工件所得，视为自选池）中选定；若名单中有用户并未真正跟踪的名字，可在开跑前替换（替换即产生新冻结）。助手已按覆盖要求选定 12 只，名单与冻结见样本报告。
+- **准备材料，非正式试验**：名单由助手从用户候选清单（用户扫描 2026-12-24 v4 工件所得）中选定，但该样本来自项目覆盖示例、未经用户确认为真实自选；两侧估值状态分布不同（见状态行），正式对照已暂停。名单与冻结保留为候选与页面回归材料，见样本报告。
 - 覆盖分布建议：**前三组各 2 只、情景值 2 只、有值但不可点估 1 只、拒估 3 只**，共 12 只。
 - 拒估尽量选**不同原因**；若真实自选中拒估案例不足，可加少量补充样本，并在结果里**标明来源**。
 - 按**熟悉程度和取证难度**把 12 只配成 **6 对**。
@@ -87,8 +87,8 @@ EOG 的估值和判断过程此前已讨论过，用它把记录尺度统一。�
 以下口径修正**已对照原始申报核实**，并已于 2026-12-29 收录进油气试采提取证据与报告（[V4_OILGAS_TRIAL_EXTRACTION_2026-12-29.md](V4_OILGAS_TRIAL_EXTRACTION_2026-12-29.md)、[v4-oilgas-trial-extraction-2026-12-29.json](evidence/v4-oilgas-trial-extraction-2026-12-29.json)）；若选了这些公司，两种方法**从开跑第一分钟就使用同一份更正后的来源**；开跑后发现的新证据统一留到复盘。
 
 - **Devon（DVN）——资本开支与收购支出分列**：现金流量表已把「Capital expenditures」（2014 6,988m / 2016 2,330m）与「Acquisitions of property, equipment and businesses」（2014 6,462m / 2016 1,641m）**分列**；对应 XBRL `PaymentsToAcquireProductiveAssets` 与 `PaymentsToAcquirePropertyPlantAndEquipment`。二者**不得合并**；非 GAAP「capitalized costs, including acquisitions」（2014 13,559m）是二者之和口径，仅作对照。
-- **Devon（DVN）——套保结算与公允价值变动分开**：衍生品附注明确「cash settlements … represent realized gains or losses」，且「In addition to cash settlements, we also recognize fair value changes」。逐单位「Cash settlements of hedges」表是**已实现结算**；公允价值变动另计，两者分列。
-- **Diamondback（FANG）——租权收购与钻完井及基础设施分列**：MD&A 披露 2014 总 capex 约 $1,403.4m = **钻完井及基础设施 $498.3m + 租权/矿权收购 $903.5m**（2016 约 $1,180.1m）。单一 XBRL tag `PaymentsToAcquireOilAndGasProperty`（2014 $845.8m / 2016 $611.3m）**不等于任一分量**；租权收购应与钻完井及基础设施支出**分列**，不并入单一资本开支数。
+- **Devon（DVN）——套保结算与公允价值变动分列**：MD&A“Oil, Gas and NGL Derivatives”表（In millions）披露 **Total cash settlements：FY2014 +$55m、FY2016 −$11m**；**Total gains (losses) on fair value changes：+$1,934m、−$190m**；两项之和等于“Oil, gas and NGL derivatives”行 **+$1,989m、−$201m**（与利润表行/XBRL 一致）。该结算额为按期确认（recognized as components of revenues）金额，与实际收付时点可能不同；单位「Cash settlements of hedges」口径并列保留。
+- **Diamondback（FANG）——2014 capex 三项**：管理层披露 2014 总 capex 约 $1,403.4m 保留。MD&A“Investing Activities”摘要表（单位千美元）：Drilling, completion and infrastructure **$499,848** + Acquisition of leasehold interests **$845,826** + Acquisition of mineral interests **$57,689** = **$1,403,363 千美元 = $1,403.363m**，四舍五入与披露总额一致。单一 XBRL tag `PaymentsToAcquireOilAndGasProperty` 的 2014 $845.826m 即**租权收购**（2016 $611.280m 同）；此前 498.3 + 903.5 = 1,403.4（实际 1,401.8）的写法已删除；2016 约 $1,180.1m 保留披露总额、未按三项核对。
 - **软件三家负有形账面值走代理路径**：属「模型适用性」问题，留待对照结果决定是否限定用途。
 - **SBC 影子**（71 家估值下调、20 家失去 / 8 家恢复点估资格）：是否影响具体案例的判断，留待对照观察，不预设结论。
 

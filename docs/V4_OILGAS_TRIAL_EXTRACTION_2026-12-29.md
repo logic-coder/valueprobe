@@ -1,6 +1,6 @@
 # 上游油气公开数据小批量试采——四类数据点提取（2026-12-29）
 
-状态：**试采提取已完成（EOG / DVN / FANG × FY2014 高价年 / FY2016 低价年，共 6 份首份 10-K）。诊断/试采性质；不改公开估值、policy 或信号，不读取未来结果。** 三家跑通后再扩 COP、OXY 与完整周期。
+状态：**试采提取已完成（EOG / DVN / FANG × FY2014 高价年 / FY2016 低价年，共 6 份首份 10-K）；含 2026-12-29 修正（DVN 套保结算总额、FANG 2014 capex 三项，见 §7）。诊断/试采性质；不改公开估值、policy 或信号，不读取未来结果。** 三家跑通后再扩 COP、OXY 与完整周期。
 
 ## 1. 范围与方法
 
@@ -43,12 +43,12 @@ EOG 价格表脚注明确“**excludes the impact of financial commodity derivat
 | --- | --- | ---: | --- |
 | EOG 2014 | 结算净收现 | +$34.0m | 现金流量表“Net Cash Received from Settlements of Commodity Derivative Contracts” |
 | EOG 2016 | 结算净付现 | −$22.2m | 同上 |
-| DVN 2014 | 单位现金结算 | 油 +1.56、气 −0.05、NGL +0.02、Boe +0.22 $/单位 | MD&A“Cash settlements of hedges”行 |
-| DVN 2016 | 单位现金结算 | 油 −0.74、气 +0.07、NGL −0.11、Boe −0.05 $/单位 | 同上 |
+| DVN 2014 | 结算总额（Total cash settlements） | +$55m | Item 7 MD&A“Oil, Gas and NGL Derivatives”表（In millions） |
+| DVN 2016 | 结算总额（Total cash settlements） | −$11m | 同上 |
 | FANG 2014 | 结算现金 gain | +$10.4m | MD&A“cash gain on settlement of derivative instruments” |
 | FANG 2016 | 结算现金 gain | +$1.2m | 同上 |
 
-**口径注意**：EOG 与 FANG 的商品衍生品**不套用 hedge accounting**，利润表同时含未实现公允价值变动；上表取的是**已结算现金流**（EOG 现金流量表行、FANG MD&A 现金结算），与利润表 mark-to-market 分开记录。**DVN 套保口径已核实**：衍生品附注明确“Cash settlements … represent realized gains or losses”，且“In addition to cash settlements, we also recognize fair value changes on our oil, gas and NGL derivative instruments”，即**已实现现金结算与公允价值变动分列**；利润表“gain/loss on oil and gas hedging activity”（XBRL：2014 +$1,989m、2016 −$201m）是含公允价值变动的综合行，与单位“Cash settlements of hedges”表不是同一口径，已分开记录、仅作对照。剩余缺口：DVN **未披露结算总额美元数**（仅有单位结算），要汇总需用产量×单位结算自行推算并标注为推算。
+**口径注意**：EOG 与 FANG 的商品衍生品**不套用 hedge accounting**，利润表同时含未实现公允价值变动；上表取的是**已结算现金流**（EOG 现金流量表行、FANG MD&A 现金结算），与利润表 mark-to-market 分开记录。**DVN 套保总额已按首报核实**：两份 10-K 的 MD&A“Oil, Gas and NGL Derivatives”表（In millions）列 **Total cash settlements：FY2014 +$55m、FY2016 −$11m**；**Total gains (losses) on fair value changes：+$1,934m、−$190m**；两项之和等于“Oil, gas and NGL derivatives”行 **+$1,989m、−$201m**，且与利润表“gain (loss) on oil and gas hedging activity”（XBRL `GainLossOnOilAndGasHedgingActivity`）一致。**该结算额是“recognized as components of revenues”的按期确认金额，与实际收付时点的现金不一定同期**；公允价值变动与结算分列。此前“只披露单位结算、总额需乘产量推算”的说法已删除。DVN 另有按单位列示的“Cash settlements of hedges”（2014 油 +1.56、气 −0.05、NGL +0.02、Boe +0.22；2016 油 −0.74、气 +0.07、NGL −0.11、Boe −0.05 $/单位），作为单位口径并列保留。
 
 ### 2.4 总资本开支
 
@@ -58,13 +58,13 @@ EOG 价格表脚注明确“**excludes the impact of financial commodity derivat
 | EOG 2016 | 同上 | $2,489.8m + $93.0m = $2,582.8m |
 | DVN 2014 | 现金流量表**分列**：Capital expenditures / Acquisitions of property, equipment and businesses | $6,988m / $6,462m |
 | DVN 2016 | 同上 | $2,330m / $1,641m |
-| FANG 2014 | 公司披露总 capex，**拆为**钻完井及基础设施 + 租权/矿权收购 | $1,403.4m = $498.3m + $903.5m（单一 XBRL tag $845.8m） |
-| FANG 2016 | 公司披露总 capex | $1,180.1m（单一 XBRL tag $611.3m；未披露分拆） |
+| FANG 2014 | 管理层披露总 capex（保留）；MD&A 投资活动摘要表**三项**（千美元） | 披露约 $1,403.4m；$499,848 + $845,826 + $57,689 = $1,403,363 千美元 = $1,403.363m（单一 XBRL tag $845.826m＝租权收购） |
+| FANG 2016 | 公司披露总 capex（保留）；单一 tag 为租权收购 | $1,180.1m（单一 tag $611.280m = Acquisition of leasehold interests；2016 未按三项核对） |
 
 **口径决定与缺口**：
 - **EOG**：取两条现金开支线之和（O&G 物业及设备 + 其他 PP&E），不含业务收购。
 - **DVN（已核实，修正此前“较宽/较窄”的含糊说法）**：现金流量表把 **“Capital expenditures”**（XBRL `PaymentsToAcquireProductiveAssets`，2014 $6,988m / 2016 $2,330m）与 **“Acquisitions of property, equipment and businesses”**（XBRL `PaymentsToAcquirePropertyPlantAndEquipment`，2014 $6,462m / 2016 $1,641m）**分列**——前者是资本开支，后者是收购支出，**不得合并**。非 GAAP“capitalized costs, including acquisitions”（2014 $13,559m）是两者之和口径，仅作对照。
-- **FANG（已核实，拆分口径）**：公司披露 2014 总 capex 约 $1,403.4m = **钻完井及基础设施 $498.3m + 租权/矿权收购 $903.5m**；2016 总 capex 约 $1,180.1m（未披露分拆）。单一 XBRL tag `PaymentsToAcquireOilAndGasProperty`（2014 $845.8m / 2016 $611.3m）**不等于任一分量**；租权收购应与钻完井及基建支出**分列**。
+- **FANG（已核实，三项口径）**：2014 保留管理层披露总额 **约 $1,403.4m**。MD&A“Investing Activities”摘要表（原文：“Our investing activities for the years ended December 31, 2014, 2013 and 2012 are summarized in the following table”，**单位千美元**）列三项：**Drilling, completion and infrastructure $(499,848)**、**Acquisition of leasehold interests $(845,826)**、**Acquisition of mineral interests $(57,689)**，合计 **$1,403,363 千美元 = $1,403.363m**，四舍五入到一位小数即 **$1,403.4m**，与披露一致。单一 XBRL tag `PaymentsToAcquireOilAndGasProperty` 的 2014 $845.826m 即**租权收购**（Acquisition of leasehold interests）行，不是总额；2016 同表该 tag $611.280m 亦为租权收购。**此前由 MD&A 叙述句拼出的“$498.3m + $903.5m = $1,403.4m”不成立（实际合计 $1,401.8m），已删除**；2016 保留披露总额约 $1,180.1m，本轮不按三项核对。
 
 ## 3. 维持产量所需资本开支
 
@@ -75,17 +75,24 @@ EOG 价格表脚注明确“**excludes the impact of financial commodity derivat
 - DVN 2014 总产量 673 MBoe/d 同时出现在 2014 与 2016 两份 10-K，一致。
 - EOG 2014 复合油价 $92.58/Bbl 同时出现在 2014 与 2016 两份 10-K，一致。
 - FANG 2014 利润表衍生品净额 $127.5m = 现金结算 +$10.4m + 未实现公允价值变动 +$117.1m，与 XBRL 一致。
-- DVN 现金流量表“Capital expenditures”行与“Acquisitions …”行与 XBRL 两个 tag 一一对应（2014、2016 均核对）；DVN 衍生品附注区分已实现现金结算与公允价值变动（已核实）。
+- DVN 现金流量表“Capital expenditures”行与“Acquisitions …”行与 XBRL 两个 tag 一一对应（2014、2016 均核对）。
+- DVN MD&A 套保表对账：2014 **55 + 1,934 = 1,989**、2016 **−11 + (−190) = −201**，与利润表行及 XBRL `GainLossOnOilAndGasHedgingActivity` 一致。
+- FANG 2014 MD&A 三项：**499,848 + 845,826 + 57,689 = 1,403,363 千美元**，四舍五入到 $1,403.4m，与披露总额一致。
 - 全部资本开支与套保 XBRL 值已对 companyfacts 程序化复核（tag + accession + 财年 + 数值），0 失配。
 
 ## 5. 缺口与下一步
 
-- **公开来源可提取**：分品种产量、套保前实现售价、套保结算（EOG/FANG 现金流口径、DVN 单位口径）、总 capex（含口径缺口标注）——四类中前三类完整，capex 完整但 FANG/DVN 存在口径分歧需注明。
-- **实质缺口**：维持性资本开支无公司披露；DVN 未披露套保结算**总额美元数**（仅单位结算，汇总需推算并标注）；FANG 2016 未披露 capex 分拆（仅总额）；单一 XBRL tag 与公司披露分量不一致。这些是判断是否需要付费数据的依据。
-- **下一步**：扩 COP、OXY 与完整周期（含 FY2020 极端低点备选）；若决定做维持性 capex 估算或 DVN 结算汇总，需另立研究并冻结口径。另：DVN 与 FANG 口径修正已写入 [WATCHLIST_COMPARISON_RECORDING_RULES_2026-12-29.md](WATCHLIST_COMPARISON_RECORDING_RULES_2026-12-29.md) §8（已核实、待收录），对照试验两种方法从开跑起使用同一份更正来源。
+- **公开来源可提取**：分品种产量、套保前实现售价、套保结算（EOG/FANG 现金流口径；DVN 总额口径 + 单位口径）、总 capex（含口径说明）——四类中前三类完整，capex 完整但 FANG 2016 未按三项核对、单一 XBRL tag 为租权收购而非总额。
+- **实质缺口**：维持性资本开支无公司披露；FANG 2016 仍以披露总额为主、本轮未按三项核对；FANG 原表其他 capex 行（如 2014 的 purchase of other property and equipment $44.213m、equity investment 等）不在“总资本开支”三项之内，未并入；单一 XBRL tag 与公司披露总额不一致（FANG tag 为租权收购，非总额）。这些是判断是否需要付费数据的依据。
+- **下一步**：扩 COP、OXY 与完整周期（含 FY2020 极端低点备选）；若决定做维持性 capex 估算，需另立研究并冻结口径。另：12 只股票对照试验已暂停，v0.2 规则保留为可选记录模板，名单与冻结证据作为候选与页面回归材料保留（见样本报告状态）。
 
 ## 6. 边界
 
 - 目的性小样本（3 家 × 2 年），非随机样本或验证；只读取首份 10-K，未读 post-2026-12-24 申报或未来结果。
 - 数值为公开来源提取，未做调整；口径分歧如实标注，不强行统一。
 - 不采纳任何口径、不改已发布值/区间/资格/policy/信号、不恢复自动筛选。
+
+## 7. 修正记录（2026-12-29）
+
+1. **DVN 套保结算总额**：此前记录仅有单位现金结算，并称总额需乘产量推算。两份首报 MD&A“Oil, Gas and NGL Derivatives”表（In millions）实列 **Total cash settlements：FY2014 +$55m、FY2016 −$11m**；与当期公允价值变动 **+$1,934m、−$190m** 分列，相加得“Oil, gas and NGL derivatives”行 **+$1,989m、−$201m**（与 XBRL `GainLossOnOilAndGasHedgingActivity` 一致）。该结算额为**按期确认**（recognized as components of revenues）金额，实际收付时点可能不同。已删除“只披露单位结算、总额须乘产量推算”；单位口径并列保留。
+2. **FANG FY2014 资本开支**：此前写成 $498.3m + $903.5m = $1,403.4m，合计实际为 $1,401.8m，不成立。按 MD&A“Investing Activities”摘要表（千美元）三项：**Drilling, completion and infrastructure $499,848 + Acquisition of leasehold interests $845,826 + Acquisition of mineral interests $57,689 = $1,403,363 千美元 = $1,403.363m**，四舍五入即 $1,403.4m，与管理层披露总额一致。`PaymentsToAcquireOilAndGasProperty` $845.826m 标为**租权收购**（2016 年 $611.280m 同）。2016 仍保留披露总额约 $1,180.1m，未按三项核对。

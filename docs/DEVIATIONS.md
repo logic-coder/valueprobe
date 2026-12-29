@@ -1181,3 +1181,15 @@ SYF companyfacts FinitelivedIntangibleAssetsAcquired1有2016–25十年 values 1
 **配对与轮换**：按同行业/同取证难度配 6 对——P1 上游油气 DVN(简单)/COP(VP)、P2 半导体 AMD(简单)/QCOM(VP)、P3 银行 600036(简单)/JPM(VP)、P4 软件 SNOW(简单)/ADBE(VP)、P5 消费 600519(简单)/COST(VP)、P6 金融 V(简单)/FCNCA(VP)；各 6 只，先做哪只轮换（P1/P3/P5 先简单、P2/P4/P6 先 VP）；每只只做一次，10 分钟首轮截点。
 
 **冻结**：v4 工件（generatedAt 2026-12-24，SHA-256 钉住）、12 家快照 SHA-256 与报价日期（美股多为 2026-12-18、COP 2026-12-21、A 股 2026-12-21）、美股最新 10-K/10-Q（截至 2026-12-24，accession 见证据）、A 股快照年度与 TTM 来源、选样时已知的估值状态（作为已知信息）。练习例 EOG 不计入正式结果。规则 §1 措辞同步改为「样本由助手从候选清单选定」。`npm run verify` 退出 0；不改公开估值/policy/信号，自动筛选暂停，公开主张维持 `research-preview`；未读取未来结果；未推送或部署。
+
+### D150 · 2026-12-29 暂停 12 只对照试验；修正 DVN 套保结算总额与 FANG 2014 capex 口径
+
+按用户 2026-12-29 后续指示，本轮只做资料状态调整和已知错误修正。
+
+**1. 暂停 12 只正式对照。** v0.2 规则保留为可选记录模板；12 只名单与冻结证据保留为候选与页面回归材料。明确为准备材料：来自项目覆盖示例、未经用户确认为真实自选；简单估值表一侧与 ValueProbe 一侧的估值状态分布不同（简单侧：低于下沿 2、区间内 1、有值不可点估 1、拒估 2；ValueProbe 侧：区间内 1、高于上沿 2、情景 2、拒估 1），结果难以归因给工具。已更新 `docs/WATCHLIST_COMPARISON_RECORDING_RULES_2026-12-29.md`、`docs/WATCHLIST_COMPARISON_SAMPLE_AND_FREEZE_2026-12-29.md` 与 docs/README 索引的状态；EOG 练习同暂停。等用户发来一只股票与真实问题后再做个股试用。
+
+**2. DVN 套保结算总额（更正 D147/D148 的旧表述）。** 两份首报（FY2014 0001193125-15-056497、FY2016 0001564590-17-001607）的 Item 7 MD&A “Oil, Gas and NGL Derivatives” 表（In millions）列 Total cash settlements：**FY2014 +$55m、FY2016 −$11m**；与当期公允价值变动 Total gains (losses) on fair value changes **+$1,934m、−$190m** 分列；两项之和等于 “Oil, gas and NGL derivatives” 行 **+$1,989m、−$201m**，与利润表及 XBRL `GainLossOnOilAndGasHedgingActivity` 一致。该结算额为按期确认（recognized as components of revenues）金额，实际收付时点可能不同。删除“只披露单位结算、总额须乘产量推算”；单位 Cash settlements of hedges 口径并列保留；证据新增 cashSettlement、fairValueChange、settlementReconciliation 字段。
+
+**3. FANG FY2014 资本开支（更正）。** 保留管理层披露总额约 **$1,403.4m**；删除不成立的 $498.3m + $903.5m = $1,403.4m（合计实为 $1,401.8m）。按 Item 7 MD&A “Investing Activities” 摘要表（in thousands）三项：Drilling, completion and infrastructure **$499,848** + Acquisition of leasehold interests **$845,826** + Acquisition of mineral interests **$57,689** = **$1,403,363 thousand = $1,403.363m**，四舍五入与披露总额一致。单一 XBRL tag `PaymentsToAcquireOilAndGasProperty` 的 $845.826m 标为**租权收购**（2016 年 $611.280m 同）；2016 保留披露总额约 $1,180.1m，本轮未按三项核对。
+
+同步更新提取报告（§2.3/2.4/4/5/7）、证据 JSON、脚本与单测（9→11 项）；规则 §8 同步。`npm run research:v4:oilgas-trial-extraction:check` 通过（ok，6 records，xbrlChecked）；定向单测 11 项通过；`npm run verify` 退出 0（156 test files / 1291 tests，test:real 17/17）。不改公开估值/policy/信号；自动筛选暂停；公开主张维持 `research-preview`；未读取未来结果；未推送或部署。

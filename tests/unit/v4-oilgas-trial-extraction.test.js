@@ -52,13 +52,42 @@ describe('v4 oil and gas trial extraction', () => {
     }
   })
 
-  it('flags the FANG capex caliber gap and records the drilling-vs-leasehold split', () => {
+  it('reconciles FANG FY2014 capex to the disclosed total through the three investing-table items', () => {
     const fang2014 = record('FANG', 2014)
     expect(fang2014.totalCapex.components.disclosedTotal).toBe(1403400000)
+    expect(fang2014.totalCapex.components.drillingCompletionAndInfrastructure).toBe(499848000)
+    expect(fang2014.totalCapex.components.acquisitionOfLeaseholdInterests).toBe(845826000)
+    expect(fang2014.totalCapex.components.acquisitionOfMineralInterests).toBe(57689000)
+    expect(fang2014.totalCapex.components.componentsTotal).toBe(1403363000)
+    expect(fang2014.totalCapex.components.componentsRoundsToDisclosedTotal).toBe(true)
     expect(fang2014.totalCapex.components.xbrlOilAndGasProperty).toBe(845826000)
-    expect(fang2014.totalCapex.components.drillingAndInfrastructure).toBe(498300000)
-    expect(fang2014.totalCapex.components.leaseholdAndMineralRightsAcquisitions).toBe(903500000)
-    expect(fang2014.totalCapex.caliber).toContain('caliber gap')
+    expect(fang2014.totalCapex.components.xbrlTagCaliber).toContain('Acquisition of leasehold interests')
+    expect(fang2014.totalCapex.caliber).toContain('1,403.363')
+    expect(fang2014.totalCapex.caliber).not.toContain('equals neither component')
+    expect(fang2014.totalCapex.caliber).not.toContain('903.5')
+  })
+
+  it('marks the FANG single XBRL tag as leasehold acquisitions in both years', () => {
+    for (const year of [2014, 2016]) {
+      const r = record('FANG', year)
+      expect(r.totalCapex.components.xbrlTag).toBe('PaymentsToAcquireOilAndGasProperty')
+      expect(r.totalCapex.components.xbrlTagCaliber).toContain('Acquisition of leasehold interests')
+    }
+    expect(record('FANG', 2016).totalCapex.components.disclosedTotal).toBe(1180100000)
+    expect(record('FANG', 2016).totalCapex.components.drillingCompletionAndInfrastructure).toBeUndefined()
+  })
+
+  it('records DVN total cash settlements separately from fair value changes and reconciles to the income statement', () => {
+    const dvn2014 = record('DVN', 2014)
+    expect(dvn2014.hedgeSettlementPnl.cashSettlement).toBe(55000000)
+    expect(dvn2014.hedgeSettlementPnl.fairValueChange).toBe(1934000000)
+    expect(dvn2014.hedgeSettlementPnl.settlementReconciliation).toEqual({ cashSettlement: 55000000, fairValueChange: 1934000000, sum: 1989000000, incomeStatementValue: 1989000000, matches: true })
+    const dvn2016 = record('DVN', 2016)
+    expect(dvn2016.hedgeSettlementPnl.cashSettlement).toBe(-11000000)
+    expect(dvn2016.hedgeSettlementPnl.fairValueChange).toBe(-190000000)
+    expect(dvn2016.hedgeSettlementPnl.settlementReconciliation).toMatchObject({ sum: -201000000, incomeStatementValue: -201000000, matches: true })
+    expect(dvn2014.hedgeSettlementPnl.source).toContain('Total cash settlements')
+    expect(dvn2014.hedgeSettlementPnl.caliber).toContain('timing of actual cash receipts/payments can differ')
   })
 
   it('records DVN capital expenditures and acquisitions as separate lines', () => {

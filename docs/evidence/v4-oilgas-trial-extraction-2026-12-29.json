@@ -108,13 +108,15 @@
         "source": "Consolidated Statements of Cash Flows, line \"Net Cash (Payments) Received from Settlements of Commodity Derivative Contracts\"",
         "caliber": "net cash received from settlements of commodity derivative contracts (settled/realized), USD; EOG marks commodity derivatives to market through income, so this cash-flow line is the settlement figure",
         "cashSettlement": 34007000,
+        "fairValueChange": null,
         "cashSettlementPerUnit": null,
         "incomeStatementFigure": {
           "tag": "UnrealizedGainLossOnDerivativesAndCommodityContracts (income-statement mark-to-market line)",
           "value": 834273000,
           "accession": "0000821189-15-000010",
           "unit": "USD"
-        }
+        },
+        "settlementReconciliation": null
       },
       "totalCapex": {
         "status": "extracted",
@@ -174,13 +176,15 @@
         "source": "Consolidated Statements of Cash Flows, line \"Net Cash (Payments) Received from Settlements of Commodity Derivative Contracts\"",
         "caliber": "net cash (payments) received from settlements of commodity derivative contracts (settled/realized), USD",
         "cashSettlement": -22219000,
+        "fairValueChange": null,
         "cashSettlementPerUnit": null,
         "incomeStatementFigure": {
           "tag": "UnrealizedGainLossOnDerivativesAndCommodityContracts (income-statement mark-to-market line)",
           "value": -99608000,
           "accession": "0000821189-17-000017",
           "unit": "USD"
-        }
+        },
+        "settlementReconciliation": null
       },
       "totalCapex": {
         "status": "extracted",
@@ -239,9 +243,10 @@
       },
       "hedgeSettlementPnl": {
         "status": "extracted",
-        "source": "Item 7 MD&A realized-price table, \"Cash settlements of hedges\" row (per-unit), plus income-statement hedging line",
-        "caliber": "per-unit cash settlements of hedges = realized gains/losses on settled commodity derivatives, $/unit. DVN derivative note: \"Cash settlements ... represent realized gains or losses\"; fair-value changes on open oil/gas/NGL derivatives are recognized IN ADDITION to cash settlements, so settlement and fair-value change are recorded separately. The income-statement \"gain (loss) on oil and gas hedging activity\" (XBRL) is kept as a cross-check, not merged with the settlement figure.",
-        "cashSettlement": null,
+        "source": "Item 7 MD&A \"Oil, Gas and NGL Derivatives\" table (In millions): \"Total cash settlements\" row $55; \"Total gains (losses) on fair value changes\" row $1,934; sum \"Oil, gas and NGL derivatives\" $1,989 (agrees with the income-statement \"gain (loss) on oil and gas hedging activity\", XBRL GainLossOnOilAndGasHedgingActivity). Per-unit \"Cash settlements of hedges\" row in the realized-price table kept as a separate unit view.",
+        "caliber": "FY2014 \"Total cash settlements\" of $55 million is the amount recognized as a component of revenues in the period (MD&A \"Oil, Gas and NGL Derivatives\" table); fair-value changes on open derivatives of $1,934 million are presented separately. $55m + $1,934m = $1,989m equals the income-statement \"gain (loss) on oil and gas hedging activity\". This is the period-recognized settlement amount; the timing of actual cash receipts/payments can differ. Per-unit \"Cash settlements of hedges\" kept as a separate unit view.",
+        "cashSettlement": 55000000,
+        "fairValueChange": 1934000000,
         "cashSettlementPerUnit": {
           "oilPerBbl": 1.56,
           "naturalGasPerMcf": -0.05,
@@ -253,6 +258,13 @@
           "value": 1989000000,
           "accession": "0001193125-15-056497",
           "unit": "USD"
+        },
+        "settlementReconciliation": {
+          "cashSettlement": 55000000,
+          "fairValueChange": 1934000000,
+          "sum": 1989000000,
+          "incomeStatementValue": 1989000000,
+          "matches": true
         }
       },
       "totalCapex": {
@@ -313,9 +325,10 @@
       },
       "hedgeSettlementPnl": {
         "status": "extracted",
-        "source": "Item 7 MD&A realized-price table, \"Cash settlements of hedges\" row (per-unit), plus income-statement hedging line",
-        "caliber": "per-unit cash settlements of hedges = realized, $/unit; DVN derivative note separates cash settlements (realized) from fair-value changes on open derivatives, recorded separately; income-statement hedging line via XBRL kept as cross-check.",
-        "cashSettlement": null,
+        "source": "Item 7 MD&A \"Oil, Gas and NGL Derivatives\" table (In millions): \"Total cash settlements\" row $(11); \"Total gains (losses) on fair value changes\" row $(190); sum \"Oil, gas and NGL derivatives\" $(201) (agrees with the income-statement \"gain (loss) on oil and gas hedging activity\", XBRL GainLossOnOilAndGasHedgingActivity). Per-unit \"Cash settlements of hedges\" row in the realized-price table kept as a separate unit view.",
+        "caliber": "FY2016 \"Total cash settlements\" of $(11) million is the amount recognized as a component of revenues in the period; fair-value changes on open derivatives of $(190) million are presented separately. $(11)m + $(190)m = $(201)m equals the income-statement \"gain (loss) on oil and gas hedging activity\". Period-recognized settlement amount; timing of actual cash receipts/payments can differ. Per-unit view kept separately.",
+        "cashSettlement": -11000000,
+        "fairValueChange": -190000000,
         "cashSettlementPerUnit": {
           "oilPerBbl": -0.74,
           "naturalGasPerMcf": 0.07,
@@ -327,6 +340,13 @@
           "value": -201000000,
           "accession": "0001564590-17-001607",
           "unit": "USD"
+        },
+        "settlementReconciliation": {
+          "cashSettlement": -11000000,
+          "fairValueChange": -190000000,
+          "sum": -201000000,
+          "incomeStatementValue": -201000000,
+          "matches": true
         }
       },
       "totalCapex": {
@@ -389,25 +409,32 @@
         "source": "Item 7 MD&A: \"cash gain on settlement of derivative instruments\"",
         "caliber": "cash gain on settlement of derivative instruments (settled/realized), USD; Diamondback does not designate commodity derivatives as hedges, so income also carries a fair-value change on open positions",
         "cashSettlement": 10400000,
+        "fairValueChange": null,
         "cashSettlementPerUnit": null,
         "incomeStatementFigure": {
           "tag": "DerivativeInstrumentsNotDesignatedAsHedgingInstrumentsGainLossNet (fair-value component)",
           "value": 117109000,
           "accession": "0001539838-15-000005",
           "unit": "USD"
-        }
+        },
+        "settlementReconciliation": null
       },
       "totalCapex": {
         "status": "extracted",
-        "caliber": "company-disclosed total capital expenditures including leasehold acquisitions, drilling and infrastructure; MD&A splits it into drilling/infrastructure and leasehold/mineral acquisitions, recorded separately. The single XBRL tag PaymentsToAcquireOilAndGasProperty equals neither component (caliber gap flagged).",
+        "caliber": "company-disclosed total capital expenditures. FY2014: approximately $1,403.4 million, reconciled by the MD&A investing-activities summary table (in thousands) as Drilling, completion and infrastructure $499,848 + Acquisition of leasehold interests $845,826 + Acquisition of mineral interests $57,689 = $1,403,363 thousand = $1,403.363 million, which rounds to the disclosed total. The single XBRL tag PaymentsToAcquireOilAndGasProperty is the leasehold acquisition line ($845,826 thousand in FY2014; $611,280 thousand in FY2016), not the total. FY2016 disclosed total approximately $1,180.1 million is retained without a three-item split assertion.",
         "components": {
           "disclosedTotal": 1403400000,
           "xbrlOilAndGasProperty": 845826000,
           "xbrlTag": "PaymentsToAcquireOilAndGasProperty",
+          "xbrlTagCaliber": "PaymentsToAcquireOilAndGasProperty equals the \"Acquisition of leasehold interests\" line, $(845,826) thousand in FY2014",
           "xbrlAccession": "0001539838-15-000005",
-          "drillingAndInfrastructure": 498300000,
-          "leaseholdAndMineralRightsAcquisitions": 903500000,
-          "capexSplitSource": "Item 7 MD&A: \"aggregate capital expenditures for drilling and oil gas infrastructure were $498.3 million, and we spent an additional $903.5 million for leasehold and mineral rights acquisitions\""
+          "drillingCompletionAndInfrastructure": 499848000,
+          "acquisitionOfLeaseholdInterests": 845826000,
+          "acquisitionOfMineralInterests": 57689000,
+          "componentsTotal": 1403363000,
+          "componentsRoundsToDisclosedTotal": true,
+          "componentsSource": "Item 7 MD&A \"Investing Activities\" summary table (\"Our investing activities for the years ended December 31, 2014, 2013 and 2012 are summarized in the following table\"; in thousands): \"Drilling, completion and infrastructure\" $(499,848); \"Acquisition of leasehold interests\" $(845,826); \"Acquisition of mineral interests\" $(57,689). The three items total $1,403,363 thousand = $1,403.363 million, rounding to the disclosed approximately $1,403.4 million.",
+          "sourceUnits": "USD thousands in the MD&A table; converted to dollars in this evidence"
         }
       },
       "maintenanceCapex": {
@@ -457,21 +484,24 @@
         "source": "Item 7 MD&A: \"cash gain on settlement of derivative instruments\"",
         "caliber": "cash gain on settlement of derivative instruments (settled/realized), USD",
         "cashSettlement": 1200000,
+        "fairValueChange": null,
         "cashSettlementPerUnit": null,
         "incomeStatementFigure": {
           "tag": "DerivativeInstrumentsNotDesignatedAsHedgingInstrumentsGainLossNet (fair-value component)",
           "value": -25345000,
           "accession": "0001539838-17-000009",
           "unit": "USD"
-        }
+        },
+        "settlementReconciliation": null
       },
       "totalCapex": {
         "status": "extracted",
-        "caliber": "company-disclosed total capital expenditures including leasehold acquisitions, drilling and infrastructure; MD&A splits it into drilling/infrastructure and leasehold/mineral acquisitions, recorded separately. The single XBRL tag PaymentsToAcquireOilAndGasProperty equals neither component (caliber gap flagged).",
+        "caliber": "company-disclosed total capital expenditures. FY2014: approximately $1,403.4 million, reconciled by the MD&A investing-activities summary table (in thousands) as Drilling, completion and infrastructure $499,848 + Acquisition of leasehold interests $845,826 + Acquisition of mineral interests $57,689 = $1,403,363 thousand = $1,403.363 million, which rounds to the disclosed total. The single XBRL tag PaymentsToAcquireOilAndGasProperty is the leasehold acquisition line ($845,826 thousand in FY2014; $611,280 thousand in FY2016), not the total. FY2016 disclosed total approximately $1,180.1 million is retained without a three-item split assertion.",
         "components": {
           "disclosedTotal": 1180100000,
           "xbrlOilAndGasProperty": 611280000,
           "xbrlTag": "PaymentsToAcquireOilAndGasProperty",
+          "xbrlTagCaliber": "PaymentsToAcquireOilAndGasProperty equals the \"Acquisition of leasehold interests\" line, $(611,280) thousand in FY2016 (same MD&A investing-activities summary table)",
           "xbrlAccession": "0001539838-17-000009"
         }
       },
