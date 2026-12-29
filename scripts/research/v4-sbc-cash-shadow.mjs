@@ -51,6 +51,7 @@ function packageResult (published) {
     valuationPath: published.inputs?.valuationPath ?? null, payoutSource: published.inputs?.payoutSource ?? null,
     cashBase: published.inputs?.v4CashMedian ?? published.inputs?.cashMedian ?? null,
     cashAlternativeValue: published.cash?.value ?? null, crossModelGapPct: published.inputs?.crossModelGapPct ?? null,
+    payoutRatio: published.inputs?.payoutRatio ?? null, earningsBase: published.inputs?.earningsBase ?? null,
     warnings: published.warnings ?? [],
   }
 }
@@ -94,6 +95,37 @@ function compareResults (baseline, variant) {
   }
 }
 
+// Categorise a modified issuer whose cash result did not move. The dominant reason is
+// that the v4 cash base was already unavailable (null), so a deduction has nothing to
+// change; the remainder split into deductions falling outside the three-year cash
+// window and deductions that leave the three-year median unchanged.
+function categorizeNoEffect (raw, baseline) {
+  const rows = [...(raw.financials?.annual || [])].sort((a, b) => String(a.date).localeCompare(String(b.date)))
+  const cashRows = rows.filter((row) => asFinite(row.free_cash_flow_per_share) !== null).slice(-3)
+  const cashWindowHasNonZeroSbc = cashRows.some((row) => { const sbc = asFinite(row.share_based_comp_per_share); return sbc !== null && sbc !== 0 })
+  let category
+  if (baseline.cashBase === null) category = 'cash-base-unavailable'
+  else if (!cashWindowHasNonZeroSbc) category = 'outside-window'
+  else category = 'median-unchanged'
+  return { category, cashWindowHasNonZeroSbc, cashWindowYears: cashRows.map((row) => row.date) }
+}
+
+// Attribute the cash-after-SBC effect to the three places cashBase is consumed: the
+// cash cross-check, the cash-conversion payout ratio, and the cash-confirmed earnings
+// base. Payout applies only on the cash-conversion path; the earnings base only when
+// the base uses CASH_CONFIRMED_FALLBACK; the cross-check applies to every owner-path
+// issuer. A company whose value does not move is a clean cash-cross-check-only case.
+function mechanismAttribution (baseline, variant, valuationPath, changes, hasModification) {
+  if (!hasModification || !variant) return null
+  const payoutApplies = valuationPath === 'cash-conversion-proxy'
+  const earningsBaseApplies = (baseline.warnings || []).includes('BASE_CASH_CONFIRMED')
+  const payoutChanged = payoutApplies && baseline.payoutRatio !== variant.payoutRatio
+  const earningsBaseChanged = earningsBaseApplies && baseline.earningsBase !== variant.earningsBase
+  const crossCheckChanged = baseline.cashBase !== variant.cashBase || baseline.cashAlternativeValue !== variant.cashAlternativeValue || baseline.crossModelGapPct !== variant.crossModelGapPct
+  const valueMechanism = !changes.valueChanged ? null : payoutApplies ? 'payout-ratio' : earningsBaseApplies ? 'cash-constrained-earnings-base' : 'other'
+  return { payoutApplies, payoutChanged, earningsBaseApplies, earningsBaseChanged, crossCheckChanged, valueMechanism }
+}
+
 export function buildEvidence (options = {}) {
   const v4Bytes = options.v4Bytes ?? bytes(V4_PATH)
   const v4 = JSON.parse(v4Bytes)
@@ -103,11 +135,13 @@ export function buildEvidence (options = {}) {
     .filter(([, entry]) => entry.status === 'ok' && entry.inputs && entry.inputs.valuationPath && entry.inputs.valuationPath !== 'residual-income')
     .map(([symbol, entry]) => ({ symbol, entry }))
   const records = []
+  const snapshotHashes = {}
   let currencyMatches = 0; let currencyMismatches = 0; const currencyMismatchList = []
   for (const { symbol, entry } of universe) {
     const snapshotFile = 'public/data/' + symbol.replace(':', '-') + '.json'
+    let snapshotBytes
     let raw
-    try { raw = JSON.parse(bytes(snapshotFile).toString('utf8')) } catch { raw = null }
+    try { snapshotBytes = bytes(snapshotFile); raw = JSON.parse(snapshotBytes.toString('utf8')) } catch { raw = null }
     if (!raw) { currencyMismatches++; currencyMismatchList.push({ symbol, reason: 'snapshot-missing' }); continue }
     const artifactBaseline = packageArtifactEntry(entry)
     const baseline = packageResult(evaluate(raw, rates, generatedAt))
@@ -119,12 +153,16 @@ export function buildEvidence (options = {}) {
     const hasModification = variantInfo.modified > 0
     const variantResult = hasModification ? packageResult(evaluate(variantInfo.raw, rates, generatedAt)) : baseline
     const changes = hasModification ? compareResults(baseline, variantResult) : { valueChanged: false, bandChanged: false, comparabilityChanged: false, eligibilityChanged: false, marginChanged: false, cashChanged: false, modelDisagreementAdded: false, modelDisagreementRemoved: false, valueDeltaPct: null }
+    const noEffect = hasModification && !changes.valueChanged && !changes.bandChanged && !changes.comparabilityChanged && !changes.cashChanged && !changes.marginChanged
+    snapshotHashes[symbol] = sha256(snapshotBytes)
     records.push({
       symbol, valuationPath: baseline.valuationPath, payoutSource: baseline.payoutSource,
       sbcMaterialityRatio: materiality === null ? null : round4(materiality), sbcStratum: stratum,
       sbcYearsModified: variantInfo.modified, sbcYearsMissing: variantInfo.sbcMissing, negativeSbcYears: variantInfo.negativeSbc,
       currencyMatch,
       baseline, variant: hasModification ? variantResult : null, hasModification, changes,
+      noEffectCategory: noEffect ? categorizeNoEffect(raw, baseline) : null,
+      mechanism: mechanismAttribution(baseline, hasModification ? variantResult : null, baseline.valuationPath, changes, hasModification),
     })
   }
   const modified = records.filter((record) => record.hasModification)
@@ -168,9 +206,35 @@ export function buildEvidence (options = {}) {
   const valueChanged = modified.filter((record) => record.changes.valueChanged)
   const topValueDecreases = [...valueChanged].sort((a, b) => a.changes.valueDeltaPct - b.changes.valueDeltaPct).slice(0, 12).map((record) => ({ symbol: record.symbol, valuationPath: record.valuationPath, sbcStratum: record.sbcStratum, baselineValue: record.baseline.value, variantValue: record.variant.value, valueDeltaPct: record.changes.valueDeltaPct }))
   const topValueIncreases = [...valueChanged].sort((a, b) => b.changes.valueDeltaPct - a.changes.valueDeltaPct).slice(0, 12).map((record) => ({ symbol: record.symbol, valuationPath: record.valuationPath, sbcStratum: record.sbcStratum, baselineValue: record.baseline.value, variantValue: record.variant.value, valueDeltaPct: record.changes.valueDeltaPct }))
+  const noEffectRecords = modified.filter((record) => record.noEffectCategory !== null)
+  const noEffectCategorization = {
+    total: noEffectRecords.length,
+    headline: 'Cash result unchanged after the SBC deduction: value, band, comparability, eligibility, margin and cash base are all unchanged.',
+    cashBaseUnavailable: noEffectRecords.filter((record) => record.noEffectCategory.category === 'cash-base-unavailable').length,
+    outsideWindow: noEffectRecords.filter((record) => record.noEffectCategory.category === 'outside-window').length,
+    medianUnchanged: noEffectRecords.filter((record) => record.noEffectCategory.category === 'median-unchanged').length,
+    cashBaseUnavailableWithNonZeroSbcInCashWindow: noEffectRecords.filter((record) => record.noEffectCategory.category === 'cash-base-unavailable' && record.noEffectCategory.cashWindowHasNonZeroSbc).length,
+    note: 'cash-base-unavailable means the v4 cash base was already null before the deduction, so there was nothing for the deduction to change; it is not the same as the deduction falling outside the cash window. outside-window means a non-null cash base whose three most recent cash-flow years carry no non-zero SBC. median-unchanged means a non-null cash base with SBC in the window whose three-year median did not move.',
+  }
+  const withMechanism = modified.filter((record) => record.mechanism)
+  const mechanismSummary = {
+    note: 'Post-hoc attribution of the cash-after-SBC effect to the three places cashBase is consumed. Where several mechanisms apply to one company they are not fully separable from snapshot inputs alone; isolating a single mechanism for those would need engine-level diagnostic hooks. A company whose value does not move is a clean cash-cross-check-only case.',
+    payoutMechanismApplies: withMechanism.filter((record) => record.mechanism.payoutApplies).length,
+    payoutRatioChanged: withMechanism.filter((record) => record.mechanism.payoutChanged).length,
+    earningsBaseMechanismApplies: withMechanism.filter((record) => record.mechanism.earningsBaseApplies).length,
+    earningsBaseChanged: withMechanism.filter((record) => record.mechanism.earningsBaseChanged).length,
+    crossCheckChanged: withMechanism.filter((record) => record.mechanism.crossCheckChanged).length,
+    valueMechanismCounts: withMechanism.reduce((counts, record) => { const key = record.mechanism.valueMechanism || 'no-value-change'; counts[key] = (counts[key] || 0) + 1; return counts }, {}),
+  }
   const evidence = {
     schemaVersion: 1, role: EVIDENCE_ROLE, generatedAt: '2026-12-29', evidenceUse: 'diagnostic-shadow-only', confirmatory: false, publicClaimEffect: 'none', notValidation: true, futureOutcomeRead: false, changesPublishedValues: false,
     modelState: { file: V4_PATH, sha256: sha256(v4Bytes), generatedAt, policyVersion: v4.policyVersion, policyHash: v4.policyHash },
+    inputManifest: {
+      note: 'The shadow reads the committed v4 artifact and the committed public/data snapshots. This manifest pins the exact inputs for this run so a later snapshot refresh is detectable; regenerating after a refresh produces a new diagnostic rather than silently reusing these results.',
+      v4File: { file: V4_PATH, sha256: sha256(v4Bytes) },
+      snapshotCount: Object.keys(snapshotHashes).length,
+      snapshotSha256: snapshotHashes,
+    },
     method: {
       question: 'How would deducting reported share-based compensation from free cash flow (cash after SBC) change v4 owner-path values, bands and comparability eligibility across sectors, versus the published caliber that adds SBC back in FCF?',
       universe: 'All v4 status-ok entries whose valuationPath is not residual-income (owner-earnings path), evaluated against the frozen 2026-12-24 v4 artifact and committed snapshots.',
@@ -192,6 +256,7 @@ export function buildEvidence (options = {}) {
       valueDeltaPct: deltas.length ? { min: deltas[0], max: deltas[deltas.length - 1], median: deltas.length % 2 ? deltas[(deltas.length - 1) / 2] : (deltas[deltas.length / 2 - 1] + deltas[deltas.length / 2]) / 2, mean: round4(deltas.reduce((a, b) => a + b, 0) / deltas.length) } : null,
       eligibilityFlips: eligibleFlips,
       topValueDecreases, topValueIncreases,
+      noEffectCategorization, mechanismSummary,
     },
     records,
     decision: {

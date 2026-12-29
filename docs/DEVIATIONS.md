@@ -1127,3 +1127,15 @@ SYF companyfacts FinitelivedIntangibleAssetsAcquired1有2016–25十年 values 1
 ### D144 · 2026-12-29 软件对账 null 金额收尾（小修）
 
 验收复核 P1/P2 通过后发现同一缺失案例的下游问题：仍会算出每股股东现金、摘要仍写“15 行全部匹配”，且“首报记录保留标签但金额为 null”被当作“明确披露为零”。修复 `v4-software-first-filed-reconciliation.mjs`：`asNumber` 与 `daCandidates` 不再把 null 金额经 `Number(null)=0` 当成有效值——标签在、金额 null 判 `fact-absent`（并购另设 `label-present-amount-null`）；现金桥在所需组件缺失年份将 owner-cash / capex-envelope 均值置空并记录 `missingFirstFiledCoreFields`；摘要 `providerReconciliation` 改为按实际匹配计数动态生成，与对账表结论一致。五家冻结数据的数值与匹配结果不变（[271.82, 63.45, 161.58, 35.32, 160.51]、15 行全匹配）。单测增至 11 项（新增“标签在、金额 null”传递用例）。报告第 7 节已记录。`npm run verify` 退出 0（154 test files / 1274 tests，test:real 17/17）。未推送或部署。
+
+### D145 · 2026-12-29 SBC 影子提案前置：归因修正、三作用点分开、输入清单
+
+按用户 2026-12-29 反馈，提交独立评审前完成前置并补三作用点归因，均停在诊断阶段、不改公开估值。
+
+**1. 修正 86 家“现金结果未变”归因。** 此前报告笼统归为“扣减落在现金基数窗口外”。重新核对（证据 `aggregates.noEffectCategorization`）：**80 家现金基数原本不可用**（基线 cashBase 为 null，扣减无可改变；其中 **76 家近三年现金年度确有非零扣减**，现金基数仍为 null 是因 v4 现金基数的对齐/连续财年/中位数为正等条件未满足，并非扣减在窗口外）；**4 家确实落在窗口外**（ALV、ETN、RLI、RRC）；**2 家中位数未变**（SFD、SARO）。76 + 2 = 78 家近三年现金年度有非零扣减，与用户人工核对一致。
+
+**2. 三作用点分开归因。** 扣 SBC 只改 cashBase，但它在引擎里有三个消费点（证据 `aggregates.mechanismSummary` 与逐家 `mechanism`）：现金交叉核对（713 家适用、627 家变化；其中 642 家估值未变，为纯交叉核对效应）、派息比例（cash-conversion-proxy 148 家适用、69 家 payout 与估值同动）、现金约束盈利基数（CASH_CONFIRMED_FALLBACK 7 家适用、NWSA 与 MRK 2 家基数与估值同动）。估值变化归因：69 家派息、2 家盈利基数、642 家不变。多作用点并存的公司仅凭快照无法完全隔离，真正单作用点隔离变体需引擎级诊断钩子，列为下一步。缺失年度不扣减并计数、明确零值扣减零、负 SBC 冲回按原值扣减，分别处理。
+
+**3. 冻结输入。** 影子读取已提交 v4 工件与 `public/data` 快照；证据 `inputManifest` 钉住本次 v4 文件哈希与 857 家快照哈希，快照刷新可被检测，刷新后应重新生成得到新诊断。857 家快照全文约 30MB+ 不宜逐字节入库，以“已提交证据 + 输入清单”方式冻结。
+
+**4. 提案方向。** 用户认可立研究提案、暂不改公开估值；首版提案先评估“扣除 SBC 后的现金交叉核对”，把派息比例与现金约束盈利基数变化单列。报告 `V4_SBC_CASH_SHADOW_2026-12-29.md` 第 3.1、3.6、5、6 节已更新。`npm run verify` 退出 0（154 test files / 1274 tests，test:real 17/17）。未推送或部署。
