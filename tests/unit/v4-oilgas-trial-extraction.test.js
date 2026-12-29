@@ -52,11 +52,24 @@ describe('v4 oil and gas trial extraction', () => {
     }
   })
 
-  it('flags the FANG capex caliber gap (disclosed total exceeds the single XBRL tag)', () => {
+  it('flags the FANG capex caliber gap and records the drilling-vs-leasehold split', () => {
     const fang2014 = record('FANG', 2014)
     expect(fang2014.totalCapex.components.disclosedTotal).toBe(1403400000)
     expect(fang2014.totalCapex.components.xbrlOilAndGasProperty).toBe(845826000)
-    expect(fang2014.totalCapex.caliber).toContain('understates')
+    expect(fang2014.totalCapex.components.drillingAndInfrastructure).toBe(498300000)
+    expect(fang2014.totalCapex.components.leaseholdAndMineralRightsAcquisitions).toBe(903500000)
+    expect(fang2014.totalCapex.caliber).toContain('caliber gap')
+  })
+
+  it('records DVN capital expenditures and acquisitions as separate lines', () => {
+    const dvn2014 = record('DVN', 2014)
+    expect(dvn2014.totalCapex.components.capitalExpenditures).toBe(6988000000)
+    expect(dvn2014.totalCapex.components.acquisitionsOfPropertyEquipmentAndBusinesses).toBe(6462000000)
+    expect(dvn2014.totalCapex.components.capitalExpendituresCashFlowLine).toBe('Capital expenditures')
+    expect(dvn2014.totalCapex.components.acquisitionsCashFlowLine).toBe('Acquisitions of property, equipment and businesses')
+    const dvn2016 = record('DVN', 2016)
+    expect(dvn2016.totalCapex.components.capitalExpenditures).toBe(2330000000)
+    expect(dvn2016.totalCapex.components.acquisitionsOfPropertyEquipmentAndBusinesses).toBe(1641000000)
   })
 
   it('captures pre-hedge realized prices that bracket the cycle', () => {

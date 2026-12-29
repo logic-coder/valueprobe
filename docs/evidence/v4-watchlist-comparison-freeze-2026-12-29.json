@@ -1,0 +1,1192 @@
+{
+  "schemaVersion": 1,
+  "role": "v4-watchlist-comparison-freeze",
+  "generatedAt": "2026-12-29",
+  "evidenceUse": "watchlist-comparison-trial-freeze",
+  "confirmatory": false,
+  "notValidation": true,
+  "publicClaimEffect": "none",
+  "futureOutcomeRead": false,
+  "purpose": "Freeze the sample, pairing, quotes, snapshots, valuation artifact and filings-in-scope for the 12-stock (6-pair) single-person watchlist comparison trial defined in docs/WATCHLIST_COMPARISON_RECORDING_RULES_2026-12-29.md (v0.2). Sampling/known valuation state is recorded as known information. Diagnostic trial only; no public value, policy or signal changes.",
+  "protocol": {
+    "document": "docs/WATCHLIST_COMPARISON_RECORDING_RULES_2026-12-29.md",
+    "version": "v0.2",
+    "timeBudgetMinutes": 10,
+    "practiceStock": "EOG",
+    "practiceExcludedFromFormalResults": true,
+    "note": "Both methods receive the same quote dates and raw filings scope. DVN/FANG caliber corrections are already included and are used by both methods from minute one."
+  },
+  "selection": {
+    "basis": "Chosen by the assistant from the candidate list the user supplied (the user scanned the 2026-12-24 local v4 artifact). No separate personal watchlist file exists in the workspace, so the candidate list is treated as the watchlist pool; any name not actually followed should be replaced before starting.",
+    "coverageTargets": {
+      "comparable-below-low": 2,
+      "comparable-within-band": 2,
+      "comparable-above-high": 2,
+      "scenario": 2,
+      "non-comparable-value": 1,
+      "refused": 3
+    },
+    "coverageAchieved": {
+      "comparable-below-low": 2,
+      "scenario": 2,
+      "non-comparable-value": 1,
+      "comparable-within-band": 2,
+      "comparable-above-high": 2,
+      "refused": 3
+    },
+    "methodBalance": {
+      "simple": 6,
+      "valueProbe": 6,
+      "firstSimplePairs": [
+        "P1",
+        "P3",
+        "P5"
+      ],
+      "firstValueProbePairs": [
+        "P2",
+        "P4",
+        "P6"
+      ]
+    },
+    "knownInformationNote": "The valuationKnownAtSelection fields were visible to the sampler when choosing and are recorded as known information for the timing participant. The quote/filings scope is identical for both methods."
+  },
+  "frozenArtifacts": {
+    "v4": {
+      "path": "public/data/intrinsic/v4.json",
+      "sha256": "c41e9c7262e338cf7a69f5ceda9ae317dcde2ff8e22c345d934cf952ec58f967",
+      "generatedAt": "2026-12-24",
+      "schema": 1,
+      "policyVersion": "v4",
+      "policyHash": "04c9ce7719231358738ca61b12d69c196af325e1617569d114110a711d528be4",
+      "entries": 1119
+    },
+    "snapshots": {
+      "NYSE:DVN": {
+        "path": "public/data/NYSE-DVN.json",
+        "sha256": "8df7d2d638b1bf9b238cbebc122e357aecd8a6f56a7ead3e3e0fef4055ae1a6d",
+        "as_of": "2026-12-21",
+        "quote_as_of": "2026-12-18"
+      },
+      "NYSE:COP": {
+        "path": "public/data/NYSE-COP.json",
+        "sha256": "846d73a16fcbdc551c0c85a5487f8ea6850e5dabc6c6969da3f121caf9d842f6",
+        "as_of": "2026-12-22",
+        "quote_as_of": "2026-12-21"
+      },
+      "NASDAQ:AMD": {
+        "path": "public/data/NASDAQ-AMD.json",
+        "sha256": "ab06cfbca4e24ae05edc756ac22ff80114d25bb95277150201d854f60aa38bf6",
+        "as_of": "2026-12-21",
+        "quote_as_of": "2026-12-18"
+      },
+      "NASDAQ:QCOM": {
+        "path": "public/data/NASDAQ-QCOM.json",
+        "sha256": "a4afab77b5db578575008d224d19f845c9ad9a0bc79372946bb2bbd1a1b65b69",
+        "as_of": "2026-12-21",
+        "quote_as_of": "2026-12-18"
+      },
+      "SHSE:600036": {
+        "path": "public/data/SHSE-600036.json",
+        "sha256": "a55fd62f8d0583676275e4530387a60c9f73e0cfb70ce617a3b61fb3a4b6d95b",
+        "as_of": "2026-12-21",
+        "quote_as_of": "2026-12-21"
+      },
+      "NYSE:JPM": {
+        "path": "public/data/NYSE-JPM.json",
+        "sha256": "fce7754780d8f901cf4985a302d9547c8bbe75dba1d18f46df57f8eb268f3138",
+        "as_of": "2026-12-21",
+        "quote_as_of": "2026-12-18"
+      },
+      "NYSE:SNOW": {
+        "path": "public/data/NYSE-SNOW.json",
+        "sha256": "b68cb2bbb7a0145d8d41942a026d047ee0f4c8e2b8bdea584c29a8244c0ac89b",
+        "as_of": "2026-12-21",
+        "quote_as_of": "2026-12-18"
+      },
+      "NASDAQ:ADBE": {
+        "path": "public/data/NASDAQ-ADBE.json",
+        "sha256": "f5041e7f43abd557b90f71042dc066556e693267f9ace44e55aec1fc3860d501",
+        "as_of": "2026-12-21",
+        "quote_as_of": "2026-12-18"
+      },
+      "SHSE:600519": {
+        "path": "public/data/SHSE-600519.json",
+        "sha256": "0153473328a1c363ebb93394b9d27a7dd14da4f50a4e7b680845685a7adddf38",
+        "as_of": "2026-12-21",
+        "quote_as_of": "2026-12-21"
+      },
+      "NASDAQ:COST": {
+        "path": "public/data/NASDAQ-COST.json",
+        "sha256": "961c49056552c2e00fda7515dd0e321f1a1dd60c6c5aeca7daff511de22dc33e",
+        "as_of": "2026-12-21",
+        "quote_as_of": "2026-12-18"
+      },
+      "NYSE:V": {
+        "path": "public/data/NYSE-V.json",
+        "sha256": "676f760280aaf9e1e3fe2c83e23e367229d74bd6c303cded4f30d6676c5ccd6f",
+        "as_of": "2026-12-21",
+        "quote_as_of": "2026-12-18"
+      },
+      "NASDAQ:FCNCA": {
+        "path": "public/data/NASDAQ-FCNCA.json",
+        "sha256": "188e0618aeb8b7033084766e469b4769ebc393b3414e85a1d35ccb045379c8a0",
+        "as_of": "2026-12-21",
+        "quote_as_of": "2026-12-18"
+      }
+    }
+  },
+  "filingsScope": {
+    "rule": "US: latest 10-K and latest 10-Q filed on or before 2026-12-24 (SEC submissions API), plus the snapshot annual history (last three annual periods) and TTM as of the latest 10-Q. A-shares: snapshot annual history (last three annual periods) and TTM as of 2026-09-30 from the Eastmoney source recorded in the snapshot; no Chinese-language filings were fetched.",
+    "latestFilingsByStock": {
+      "NYSE:DVN": {
+        "source": "SEC submissions API (cached 2026-12-29, only filings on or before 2026-12-24)",
+        "tenK": {
+          "form": "10-K",
+          "filingDate": "2026-02-18",
+          "reportDate": "2025-12-31",
+          "accession": "0001193125-26-056485",
+          "primaryDocument": "dvn-20251231.htm",
+          "url": "https://www.sec.gov/Archives/edgar/data/1090012/000119312526056485/dvn-20251231.htm"
+        },
+        "tenQ": {
+          "form": "10-Q",
+          "filingDate": "2026-11-06",
+          "reportDate": "2026-09-30",
+          "accession": "0001193125-26-451216",
+          "primaryDocument": "dvn-20260930.htm",
+          "url": "https://www.sec.gov/Archives/edgar/data/1090012/000119312526451216/dvn-20260930.htm"
+        }
+      },
+      "NYSE:COP": {
+        "source": "SEC submissions API (cached 2026-12-29, only filings on or before 2026-12-24)",
+        "tenK": {
+          "form": "10-K",
+          "filingDate": "2026-02-17",
+          "reportDate": "2025-12-31",
+          "accession": "0001163165-26-000009",
+          "primaryDocument": "cop-20251231.htm",
+          "url": "https://www.sec.gov/Archives/edgar/data/1163165/000116316526000009/cop-20251231.htm"
+        },
+        "tenQ": {
+          "form": "10-Q",
+          "filingDate": "2026-11-05",
+          "reportDate": "2026-09-30",
+          "accession": "0001163165-26-000045",
+          "primaryDocument": "cop-20260930.htm",
+          "url": "https://www.sec.gov/Archives/edgar/data/1163165/000116316526000045/cop-20260930.htm"
+        }
+      },
+      "NASDAQ:AMD": {
+        "source": "SEC submissions API (cached 2026-12-29, only filings on or before 2026-12-24)",
+        "tenK": {
+          "form": "10-K",
+          "filingDate": "2026-02-04",
+          "reportDate": "2025-12-27",
+          "accession": "0000002488-26-000018",
+          "primaryDocument": "amd-20251227.htm",
+          "url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000018/amd-20251227.htm"
+        },
+        "tenQ": {
+          "form": "10-Q",
+          "filingDate": "2026-11-04",
+          "reportDate": "2026-09-26",
+          "accession": "0000002488-26-000191",
+          "primaryDocument": "amd-20260926.htm",
+          "url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000191/amd-20260926.htm"
+        }
+      },
+      "NASDAQ:QCOM": {
+        "source": "SEC submissions API (cached 2026-12-29, only filings on or before 2026-12-24)",
+        "tenK": {
+          "form": "10-K",
+          "filingDate": "2026-11-04",
+          "reportDate": "2026-09-27",
+          "accession": "0000804328-26-000128",
+          "primaryDocument": "qcom-20260927.htm",
+          "url": "https://www.sec.gov/Archives/edgar/data/804328/000080432826000128/qcom-20260927.htm"
+        },
+        "tenQ": {
+          "form": "10-Q",
+          "filingDate": "2026-07-29",
+          "reportDate": "2026-06-28",
+          "accession": "0000804328-26-000086",
+          "primaryDocument": "qcom-20260628.htm",
+          "url": "https://www.sec.gov/Archives/edgar/data/804328/000080432826000086/qcom-20260628.htm"
+        }
+      },
+      "SHSE:600036": null,
+      "NYSE:JPM": {
+        "source": "SEC submissions API (cached 2026-12-29, only filings on or before 2026-12-24)",
+        "tenK": {
+          "form": "10-K",
+          "filingDate": "2026-02-13",
+          "reportDate": "2025-12-31",
+          "accession": "0001628280-26-008131",
+          "primaryDocument": "jpm-20251231.htm",
+          "url": "https://www.sec.gov/Archives/edgar/data/19617/000162828026008131/jpm-20251231.htm"
+        },
+        "tenQ": {
+          "form": "10-Q",
+          "filingDate": "2026-11-03",
+          "reportDate": "2026-09-30",
+          "accession": "0001628280-26-069523",
+          "primaryDocument": "jpm-20260930.htm",
+          "url": "https://www.sec.gov/Archives/edgar/data/19617/000162828026069523/jpm-20260930.htm"
+        }
+      },
+      "NYSE:SNOW": {
+        "source": "SEC submissions API (cached 2026-12-29, only filings on or before 2026-12-24)",
+        "tenK": {
+          "form": "10-K",
+          "filingDate": "2026-03-20",
+          "reportDate": "2026-01-31",
+          "accession": "0001640147-26-000008",
+          "primaryDocument": "snow-20260131.htm",
+          "url": "https://www.sec.gov/Archives/edgar/data/1640147/000164014726000008/snow-20260131.htm"
+        },
+        "tenQ": {
+          "form": "10-Q",
+          "filingDate": "2026-12-04",
+          "reportDate": "2026-10-31",
+          "accession": "0001640147-26-000051",
+          "primaryDocument": "snow-20261031.htm",
+          "url": "https://www.sec.gov/Archives/edgar/data/1640147/000164014726000051/snow-20261031.htm"
+        }
+      },
+      "NASDAQ:ADBE": {
+        "source": "SEC submissions API (cached 2026-12-29, only filings on or before 2026-12-24)",
+        "tenK": {
+          "form": "10-K",
+          "filingDate": "2026-01-15",
+          "reportDate": "2025-11-28",
+          "accession": "0000796343-26-000003",
+          "primaryDocument": "adbe-20251128.htm",
+          "url": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000003/adbe-20251128.htm"
+        },
+        "tenQ": {
+          "form": "10-Q",
+          "filingDate": "2026-09-22",
+          "reportDate": "2026-08-28",
+          "accession": "0000796343-26-000156",
+          "primaryDocument": "adbe-20260828.htm",
+          "url": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000156/adbe-20260828.htm"
+        }
+      },
+      "SHSE:600519": null,
+      "NASDAQ:COST": {
+        "source": "SEC submissions API (cached 2026-12-29, only filings on or before 2026-12-24)",
+        "tenK": {
+          "form": "10-K",
+          "filingDate": "2026-10-07",
+          "reportDate": "2026-08-30",
+          "accession": "0000909832-26-000093",
+          "primaryDocument": "cost-20260830.htm",
+          "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000093/cost-20260830.htm"
+        },
+        "tenQ": {
+          "form": "10-Q",
+          "filingDate": "2026-12-16",
+          "reportDate": "2026-11-22",
+          "accession": "0000909832-26-000185",
+          "primaryDocument": "cost-20261122.htm",
+          "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000185/cost-20261122.htm"
+        }
+      },
+      "NYSE:V": {
+        "source": "SEC submissions API (cached 2026-12-29, only filings on or before 2026-12-24)",
+        "tenK": {
+          "form": "10-K",
+          "filingDate": "2026-11-05",
+          "reportDate": "2026-09-30",
+          "accession": "0001403161-26-000134",
+          "primaryDocument": "v-20260930.htm",
+          "url": "https://www.sec.gov/Archives/edgar/data/1403161/000140316126000134/v-20260930.htm"
+        },
+        "tenQ": {
+          "form": "10-Q",
+          "filingDate": "2026-07-29",
+          "reportDate": "2026-06-30",
+          "accession": "0001403161-26-000104",
+          "primaryDocument": "v-20260630.htm",
+          "url": "https://www.sec.gov/Archives/edgar/data/1403161/000140316126000104/v-20260630.htm"
+        }
+      },
+      "NASDAQ:FCNCA": {
+        "source": "SEC submissions API (cached 2026-12-29, only filings on or before 2026-12-24)",
+        "tenK": {
+          "form": "10-K",
+          "filingDate": "2026-02-24",
+          "reportDate": "2025-12-31",
+          "accession": "0000798941-26-000015",
+          "primaryDocument": "fcnca-20251231.htm",
+          "url": "https://www.sec.gov/Archives/edgar/data/798941/000079894126000015/fcnca-20251231.htm"
+        },
+        "tenQ": {
+          "form": "10-Q",
+          "filingDate": "2026-11-06",
+          "reportDate": "2026-09-30",
+          "accession": "0000798941-26-000044",
+          "primaryDocument": "fcnca-20260930.htm",
+          "url": "https://www.sec.gov/Archives/edgar/data/798941/000079894126000044/fcnca-20260930.htm"
+        }
+      }
+    }
+  },
+  "pairs": [
+    {
+      "pairId": "P1",
+      "theme": "US upstream oil & gas",
+      "rationale": "Both US upstream E&P: price, production and capex driven cash flows; evidence is the same 10-K production/realized-price/hedge/capex set. DVN uses the verified caliber corrections so both methods start from the same corrected source.",
+      "simpleMethod": "NYSE:DVN",
+      "valueProbe": "NYSE:COP",
+      "firstMethod": "simple"
+    },
+    {
+      "pairId": "P2",
+      "theme": "Semiconductors",
+      "rationale": "Both semiconductor designers: normalized EPS (QCOM), small base / model disagreement (AMD); similar evidence difficulty.",
+      "simpleMethod": "NASDAQ:AMD",
+      "valueProbe": "NASDAQ:QCOM",
+      "firstMethod": "valueProbe"
+    },
+    {
+      "pairId": "P3",
+      "theme": "Banks (residual income)",
+      "rationale": "Both banks valued on the residual-income path: one A-share, one large US bank.",
+      "simpleMethod": "SHSE:600036",
+      "valueProbe": "NYSE:JPM",
+      "firstMethod": "simple"
+    },
+    {
+      "pairId": "P4",
+      "theme": "Software (subscription, SBC-heavy)",
+      "rationale": "Both software: ADBE is a scenario value (cash-conversion proxy), SNOW is refused (negative EPS); similar evidence difficulty.",
+      "simpleMethod": "NYSE:SNOW",
+      "valueProbe": "NASDAQ:ADBE",
+      "firstMethod": "valueProbe"
+    },
+    {
+      "pairId": "P5",
+      "theme": "Consumer staples",
+      "rationale": "Both consumer staples leaders: one A-share liquor, one US warehouse retail; high-quality but different base/valuation.",
+      "simpleMethod": "SHSE:600519",
+      "valueProbe": "NASDAQ:COST",
+      "firstMethod": "simple"
+    },
+    {
+      "pairId": "P6",
+      "theme": "Financials (refused on data caliber)",
+      "rationale": "Both financials refused for data/caliber reasons: FCNCA base quality insufficient, V unit unreconciled.",
+      "simpleMethod": "NYSE:V",
+      "valueProbe": "NASDAQ:FCNCA",
+      "firstMethod": "valueProbe"
+    }
+  ],
+  "stocks": [
+    {
+      "symbol": "NYSE:DVN",
+      "ticker": "DVN",
+      "name": "DEVON ENERGY CORP/DE",
+      "pairId": "P1",
+      "method": "simple",
+      "order": "first",
+      "coverageGroup": "comparable-below-low",
+      "price": 40.93,
+      "priceDate": "2026-12-18",
+      "currency": "USD",
+      "snapshot": {
+        "path": "public/data/NYSE-DVN.json",
+        "sha256": "8df7d2d638b1bf9b238cbebc122e357aecd8a6f56a7ead3e3e0fef4055ae1a6d",
+        "as_of": "2026-12-21",
+        "quote_as_of": "2026-12-18",
+        "quote_source": "tencent-kline",
+        "eps_period": "TTM",
+        "eps_as_of": "2026-09-30",
+        "eps_source": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001090012.json",
+        "reporting_currency": "USD",
+        "predictability": 4
+      },
+      "annualPeriodsInSnapshot": [
+        "2023-12",
+        "2024-12",
+        "2025-12"
+      ],
+      "valuationKnownAtSelection": {
+        "status": "ok",
+        "value": 59.55,
+        "band": {
+          "low": 46.75,
+          "mid": 59.55,
+          "high": 89.45
+        },
+        "marginOfSafety": 31.27,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "valuationPath": "owner-funding-consistent",
+        "warnings": [
+          "REGIME_UNCERTAIN",
+          "CASH_PERIOD_LAG",
+          "PAYOUT_DERIVED",
+          "BASE_TREND_ADJUSTED"
+        ],
+        "reasons": [],
+        "asOf": "2026-12-21",
+        "earningsDate": "2026-09-30",
+        "ratesAsOf": "2026-12-18"
+      },
+      "latestFilings": {
+        "source": "SEC submissions API (cached 2026-12-29, only filings on or before 2026-12-24)",
+        "tenK": {
+          "form": "10-K",
+          "filingDate": "2026-02-18",
+          "reportDate": "2025-12-31",
+          "accession": "0001193125-26-056485",
+          "primaryDocument": "dvn-20251231.htm",
+          "url": "https://www.sec.gov/Archives/edgar/data/1090012/000119312526056485/dvn-20251231.htm"
+        },
+        "tenQ": {
+          "form": "10-Q",
+          "filingDate": "2026-11-06",
+          "reportDate": "2026-09-30",
+          "accession": "0001193125-26-451216",
+          "primaryDocument": "dvn-20260930.htm",
+          "url": "https://www.sec.gov/Archives/edgar/data/1090012/000119312526451216/dvn-20260930.htm"
+        }
+      }
+    },
+    {
+      "symbol": "NYSE:COP",
+      "ticker": "COP",
+      "name": "ConocoPhillips",
+      "pairId": "P1",
+      "method": "valueProbe",
+      "order": "second",
+      "coverageGroup": "scenario",
+      "price": 132.37,
+      "priceDate": "2026-12-21",
+      "currency": "USD",
+      "snapshot": {
+        "path": "public/data/NYSE-COP.json",
+        "sha256": "846d73a16fcbdc551c0c85a5487f8ea6850e5dabc6c6969da3f121caf9d842f6",
+        "as_of": "2026-12-22",
+        "quote_as_of": "2026-12-21",
+        "quote_source": "tencent-kline",
+        "eps_period": "TTM",
+        "eps_as_of": "2026-09-30",
+        "eps_source": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001163165.json",
+        "reporting_currency": "USD",
+        "predictability": 4
+      },
+      "annualPeriodsInSnapshot": [
+        "2023-12",
+        "2024-12",
+        "2025-12"
+      ],
+      "valuationKnownAtSelection": {
+        "status": "ok",
+        "value": 93.64,
+        "band": {
+          "low": 71.01,
+          "mid": 93.64,
+          "high": 140.11
+        },
+        "marginOfSafety": null,
+        "comparability": "scenario",
+        "pointEstimateAllowed": false,
+        "valuationPath": "owner-funding-consistent",
+        "warnings": [
+          "CASH_PERIOD_LAG",
+          "BASE_QUALITY_REDUCED",
+          "CASH_UNAVAILABLE",
+          "PAYOUT_DERIVED"
+        ],
+        "reasons": [],
+        "asOf": "2026-12-22",
+        "earningsDate": "2026-09-30",
+        "ratesAsOf": "2026-12-18"
+      },
+      "latestFilings": {
+        "source": "SEC submissions API (cached 2026-12-29, only filings on or before 2026-12-24)",
+        "tenK": {
+          "form": "10-K",
+          "filingDate": "2026-02-17",
+          "reportDate": "2025-12-31",
+          "accession": "0001163165-26-000009",
+          "primaryDocument": "cop-20251231.htm",
+          "url": "https://www.sec.gov/Archives/edgar/data/1163165/000116316526000009/cop-20251231.htm"
+        },
+        "tenQ": {
+          "form": "10-Q",
+          "filingDate": "2026-11-05",
+          "reportDate": "2026-09-30",
+          "accession": "0001163165-26-000045",
+          "primaryDocument": "cop-20260930.htm",
+          "url": "https://www.sec.gov/Archives/edgar/data/1163165/000116316526000045/cop-20260930.htm"
+        }
+      }
+    },
+    {
+      "symbol": "NASDAQ:AMD",
+      "ticker": "AMD",
+      "name": "ADVANCED MICRO DEVICES INC",
+      "pairId": "P2",
+      "method": "simple",
+      "order": "second",
+      "coverageGroup": "non-comparable-value",
+      "price": 512.84,
+      "priceDate": "2026-12-18",
+      "currency": "USD",
+      "snapshot": {
+        "path": "public/data/NASDAQ-AMD.json",
+        "sha256": "ab06cfbca4e24ae05edc756ac22ff80114d25bb95277150201d854f60aa38bf6",
+        "as_of": "2026-12-21",
+        "quote_as_of": "2026-12-18",
+        "quote_source": "tencent-kline",
+        "eps_period": "TTM",
+        "eps_as_of": "2026-09-26",
+        "eps_source": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000002488.json",
+        "reporting_currency": "USD",
+        "predictability": 4
+      },
+      "annualPeriodsInSnapshot": [
+        "2023-12",
+        "2024-12",
+        "2025-12"
+      ],
+      "valuationKnownAtSelection": {
+        "status": "ok",
+        "value": 8.88,
+        "band": {
+          "low": 6.75,
+          "mid": 8.88,
+          "high": 12.74
+        },
+        "marginOfSafety": null,
+        "comparability": "non-comparable",
+        "pointEstimateAllowed": false,
+        "valuationPath": "owner-funding-consistent",
+        "warnings": [
+          "CASH_DIVERGENCE",
+          "NORMALIZED_EPS",
+          "CASH_PERIOD_LAG",
+          "MODEL_DISAGREEMENT",
+          "TINY_PRICED_BASE",
+          "PAYOUT_DERIVED",
+          "BASE_TREND_ADJUSTED",
+          "REINVESTMENT_QUALITY"
+        ],
+        "reasons": [],
+        "asOf": "2026-12-21",
+        "earningsDate": "2026-09-26",
+        "ratesAsOf": "2026-12-18"
+      },
+      "latestFilings": {
+        "source": "SEC submissions API (cached 2026-12-29, only filings on or before 2026-12-24)",
+        "tenK": {
+          "form": "10-K",
+          "filingDate": "2026-02-04",
+          "reportDate": "2025-12-27",
+          "accession": "0000002488-26-000018",
+          "primaryDocument": "amd-20251227.htm",
+          "url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000018/amd-20251227.htm"
+        },
+        "tenQ": {
+          "form": "10-Q",
+          "filingDate": "2026-11-04",
+          "reportDate": "2026-09-26",
+          "accession": "0000002488-26-000191",
+          "primaryDocument": "amd-20260926.htm",
+          "url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000191/amd-20260926.htm"
+        }
+      }
+    },
+    {
+      "symbol": "NASDAQ:QCOM",
+      "ticker": "QCOM",
+      "name": "QUALCOMM INC/DE",
+      "pairId": "P2",
+      "method": "valueProbe",
+      "order": "first",
+      "coverageGroup": "comparable-within-band",
+      "price": 168.85,
+      "priceDate": "2026-12-18",
+      "currency": "USD",
+      "snapshot": {
+        "path": "public/data/NASDAQ-QCOM.json",
+        "sha256": "a4afab77b5db578575008d224d19f845c9ad9a0bc79372946bb2bbd1a1b65b69",
+        "as_of": "2026-12-21",
+        "quote_as_of": "2026-12-18",
+        "quote_source": "tencent-kline",
+        "eps_period": "FY",
+        "eps_as_of": "2026-09-27",
+        "eps_source": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000804328.json",
+        "reporting_currency": "USD",
+        "predictability": 5
+      },
+      "annualPeriodsInSnapshot": [
+        "2024-09",
+        "2025-09",
+        "2026-09"
+      ],
+      "valuationKnownAtSelection": {
+        "status": "ok",
+        "value": 152,
+        "band": {
+          "low": 108.82,
+          "mid": 152,
+          "high": 234.08
+        },
+        "marginOfSafety": -11.09,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "valuationPath": "owner-funding-consistent",
+        "warnings": [
+          "NORMALIZED_EPS",
+          "PAYOUT_DERIVED",
+          "REINVESTMENT_QUALITY"
+        ],
+        "reasons": [],
+        "asOf": "2026-12-21",
+        "earningsDate": "2026-09-27",
+        "ratesAsOf": "2026-12-18"
+      },
+      "latestFilings": {
+        "source": "SEC submissions API (cached 2026-12-29, only filings on or before 2026-12-24)",
+        "tenK": {
+          "form": "10-K",
+          "filingDate": "2026-11-04",
+          "reportDate": "2026-09-27",
+          "accession": "0000804328-26-000128",
+          "primaryDocument": "qcom-20260927.htm",
+          "url": "https://www.sec.gov/Archives/edgar/data/804328/000080432826000128/qcom-20260927.htm"
+        },
+        "tenQ": {
+          "form": "10-Q",
+          "filingDate": "2026-07-29",
+          "reportDate": "2026-06-28",
+          "accession": "0000804328-26-000086",
+          "primaryDocument": "qcom-20260628.htm",
+          "url": "https://www.sec.gov/Archives/edgar/data/804328/000080432826000086/qcom-20260628.htm"
+        }
+      }
+    },
+    {
+      "symbol": "SHSE:600036",
+      "ticker": "600036",
+      "name": "招商银行",
+      "pairId": "P3",
+      "method": "simple",
+      "order": "first",
+      "coverageGroup": "comparable-below-low",
+      "price": 42.52,
+      "priceDate": "2026-12-21",
+      "currency": "USD",
+      "snapshot": {
+        "path": "public/data/SHSE-600036.json",
+        "sha256": "a55fd62f8d0583676275e4530387a60c9f73e0cfb70ce617a3b61fb3a4b6d95b",
+        "as_of": "2026-12-21",
+        "quote_as_of": "2026-12-21",
+        "quote_source": "tencent-kline",
+        "eps_period": "TTM",
+        "eps_as_of": "2026-09-30",
+        "eps_source": "https://emweb.securities.eastmoney.com/PC_HSF10/NewFinanceAnalysis/ZYZBAjaxNew?code=SH600036&type=0",
+        "reporting_currency": "CNY",
+        "predictability": 5
+      },
+      "annualPeriodsInSnapshot": [
+        "2023-12",
+        "2024-12",
+        "2025-12"
+      ],
+      "valuationKnownAtSelection": {
+        "status": "ok",
+        "value": 53.23,
+        "band": {
+          "low": 47.4,
+          "mid": 53.23,
+          "high": 60.93
+        },
+        "marginOfSafety": 20.12,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "valuationPath": "residual-income",
+        "warnings": [
+          "CASH_PERIOD_LAG",
+          "BASE_TREND_ADJUSTED",
+          "EXCESS_ROE_EXTENDED",
+          "DISCOUNT_FLOOR_APPLIED"
+        ],
+        "reasons": [],
+        "asOf": "2026-12-21",
+        "earningsDate": "2026-09-30",
+        "ratesAsOf": "2026-12-18"
+      },
+      "latestFilings": null
+    },
+    {
+      "symbol": "NYSE:JPM",
+      "ticker": "JPM",
+      "name": "JPMORGAN CHASE & CO",
+      "pairId": "P3",
+      "method": "valueProbe",
+      "order": "second",
+      "coverageGroup": "comparable-above-high",
+      "price": 304.23,
+      "priceDate": "2026-12-18",
+      "currency": "USD",
+      "snapshot": {
+        "path": "public/data/NYSE-JPM.json",
+        "sha256": "fce7754780d8f901cf4985a302d9547c8bbe75dba1d18f46df57f8eb268f3138",
+        "as_of": "2026-12-21",
+        "quote_as_of": "2026-12-18",
+        "quote_source": "tencent-kline",
+        "eps_period": "TTM",
+        "eps_as_of": "2026-09-30",
+        "eps_source": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000019617.json",
+        "reporting_currency": "USD",
+        "predictability": 5
+      },
+      "annualPeriodsInSnapshot": [
+        "2023-12",
+        "2024-12",
+        "2025-12"
+      ],
+      "valuationKnownAtSelection": {
+        "status": "ok",
+        "value": 157.7,
+        "band": {
+          "low": 138.21,
+          "mid": 157.7,
+          "high": 181.34
+        },
+        "marginOfSafety": -92.92,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "valuationPath": "residual-income",
+        "warnings": [
+          "NORMALIZED_EPS",
+          "CASH_PERIOD_LAG",
+          "BASE_TREND_ADJUSTED",
+          "EXCESS_ROE_EXTENDED"
+        ],
+        "reasons": [],
+        "asOf": "2026-12-21",
+        "earningsDate": "2026-09-30",
+        "ratesAsOf": "2026-12-18"
+      },
+      "latestFilings": {
+        "source": "SEC submissions API (cached 2026-12-29, only filings on or before 2026-12-24)",
+        "tenK": {
+          "form": "10-K",
+          "filingDate": "2026-02-13",
+          "reportDate": "2025-12-31",
+          "accession": "0001628280-26-008131",
+          "primaryDocument": "jpm-20251231.htm",
+          "url": "https://www.sec.gov/Archives/edgar/data/19617/000162828026008131/jpm-20251231.htm"
+        },
+        "tenQ": {
+          "form": "10-Q",
+          "filingDate": "2026-11-03",
+          "reportDate": "2026-09-30",
+          "accession": "0001628280-26-069523",
+          "primaryDocument": "jpm-20260930.htm",
+          "url": "https://www.sec.gov/Archives/edgar/data/19617/000162828026069523/jpm-20260930.htm"
+        }
+      }
+    },
+    {
+      "symbol": "NYSE:SNOW",
+      "ticker": "SNOW",
+      "name": "SNOWFLAKE INC.",
+      "pairId": "P4",
+      "method": "simple",
+      "order": "second",
+      "coverageGroup": "refused",
+      "price": 294.88,
+      "priceDate": "2026-12-18",
+      "currency": "USD",
+      "snapshot": {
+        "path": "public/data/NYSE-SNOW.json",
+        "sha256": "b68cb2bbb7a0145d8d41942a026d047ee0f4c8e2b8bdea584c29a8244c0ac89b",
+        "as_of": "2026-12-21",
+        "quote_as_of": "2026-12-18",
+        "quote_source": "tencent-kline",
+        "eps_period": "TTM",
+        "eps_as_of": "2026-10-31",
+        "eps_source": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001640147.json",
+        "reporting_currency": "USD",
+        "predictability": 1
+      },
+      "annualPeriodsInSnapshot": [
+        "2024-01",
+        "2025-01",
+        "2026-01"
+      ],
+      "valuationKnownAtSelection": {
+        "status": "refused",
+        "value": null,
+        "band": null,
+        "marginOfSafety": null,
+        "warnings": [
+          "CASH_PERIOD_LAG"
+        ],
+        "reasons": [
+          "NON_POSITIVE_EPS",
+          "NO_GROWTH"
+        ],
+        "asOf": "2026-12-21",
+        "earningsDate": "2026-10-31",
+        "ratesAsOf": "2026-12-18"
+      },
+      "latestFilings": {
+        "source": "SEC submissions API (cached 2026-12-29, only filings on or before 2026-12-24)",
+        "tenK": {
+          "form": "10-K",
+          "filingDate": "2026-03-20",
+          "reportDate": "2026-01-31",
+          "accession": "0001640147-26-000008",
+          "primaryDocument": "snow-20260131.htm",
+          "url": "https://www.sec.gov/Archives/edgar/data/1640147/000164014726000008/snow-20260131.htm"
+        },
+        "tenQ": {
+          "form": "10-Q",
+          "filingDate": "2026-12-04",
+          "reportDate": "2026-10-31",
+          "accession": "0001640147-26-000051",
+          "primaryDocument": "snow-20261031.htm",
+          "url": "https://www.sec.gov/Archives/edgar/data/1640147/000164014726000051/snow-20261031.htm"
+        }
+      }
+    },
+    {
+      "symbol": "NASDAQ:ADBE",
+      "ticker": "ADBE",
+      "name": "ADOBE INC.",
+      "pairId": "P4",
+      "method": "valueProbe",
+      "order": "first",
+      "coverageGroup": "scenario",
+      "price": 205.09,
+      "priceDate": "2026-12-18",
+      "currency": "USD",
+      "snapshot": {
+        "path": "public/data/NASDAQ-ADBE.json",
+        "sha256": "f5041e7f43abd557b90f71042dc066556e693267f9ace44e55aec1fc3860d501",
+        "as_of": "2026-12-21",
+        "quote_as_of": "2026-12-18",
+        "quote_source": "tencent-kline",
+        "eps_period": "TTM",
+        "eps_as_of": "2026-08-28",
+        "eps_source": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000796343.json",
+        "reporting_currency": "USD",
+        "predictability": 5
+      },
+      "annualPeriodsInSnapshot": [
+        "2023-12",
+        "2024-11",
+        "2025-11"
+      ],
+      "valuationKnownAtSelection": {
+        "status": "ok",
+        "value": 271.82,
+        "band": {
+          "low": 193.99,
+          "mid": 271.82,
+          "high": 417.65
+        },
+        "marginOfSafety": null,
+        "comparability": "scenario",
+        "pointEstimateAllowed": false,
+        "valuationPath": "cash-conversion-proxy",
+        "warnings": [
+          "PERSISTENT_STEP_BASE",
+          "CASH_PERIOD_LAG",
+          "PAYOUT_DERIVED",
+          "BASE_TREND_ADJUSTED",
+          "PROXY_PATH",
+          "CASH_PROXY_UNINDEPENDENT"
+        ],
+        "reasons": [],
+        "asOf": "2026-12-21",
+        "earningsDate": "2026-08-28",
+        "ratesAsOf": "2026-12-18"
+      },
+      "latestFilings": {
+        "source": "SEC submissions API (cached 2026-12-29, only filings on or before 2026-12-24)",
+        "tenK": {
+          "form": "10-K",
+          "filingDate": "2026-01-15",
+          "reportDate": "2025-11-28",
+          "accession": "0000796343-26-000003",
+          "primaryDocument": "adbe-20251128.htm",
+          "url": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000003/adbe-20251128.htm"
+        },
+        "tenQ": {
+          "form": "10-Q",
+          "filingDate": "2026-09-22",
+          "reportDate": "2026-08-28",
+          "accession": "0000796343-26-000156",
+          "primaryDocument": "adbe-20260828.htm",
+          "url": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000156/adbe-20260828.htm"
+        }
+      }
+    },
+    {
+      "symbol": "SHSE:600519",
+      "ticker": "600519",
+      "name": "贵州茅台",
+      "pairId": "P5",
+      "method": "simple",
+      "order": "first",
+      "coverageGroup": "comparable-within-band",
+      "price": 1500.93,
+      "priceDate": "2026-12-21",
+      "currency": "USD",
+      "snapshot": {
+        "path": "public/data/SHSE-600519.json",
+        "sha256": "0153473328a1c363ebb93394b9d27a7dd14da4f50a4e7b680845685a7adddf38",
+        "as_of": "2026-12-21",
+        "quote_as_of": "2026-12-21",
+        "quote_source": "tencent-kline",
+        "eps_period": "TTM",
+        "eps_as_of": "2026-09-30",
+        "eps_source": "https://emweb.securities.eastmoney.com/PC_HSF10/NewFinanceAnalysis/ZYZBAjaxNew?code=SH600519&type=0",
+        "reporting_currency": "CNY",
+        "predictability": 5
+      },
+      "annualPeriodsInSnapshot": [
+        "2023-12",
+        "2024-12",
+        "2025-12"
+      ],
+      "valuationKnownAtSelection": {
+        "status": "ok",
+        "value": 1286.8,
+        "band": {
+          "low": 914.67,
+          "mid": 1286.8,
+          "high": 1996.21
+        },
+        "marginOfSafety": -16.64,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "valuationPath": "owner-funding-consistent",
+        "warnings": [
+          "PERSISTENT_STEP_BASE",
+          "CASH_PERIOD_LAG",
+          "PAYOUT_DERIVED",
+          "BASE_TREND_ADJUSTED",
+          "DISCOUNT_FLOOR_APPLIED"
+        ],
+        "reasons": [],
+        "asOf": "2026-12-21",
+        "earningsDate": "2026-09-30",
+        "ratesAsOf": "2026-12-18"
+      },
+      "latestFilings": null
+    },
+    {
+      "symbol": "NASDAQ:COST",
+      "ticker": "COST",
+      "name": "COSTCO WHOLESALE CORP /NEW",
+      "pairId": "P5",
+      "method": "valueProbe",
+      "order": "second",
+      "coverageGroup": "comparable-above-high",
+      "price": 1041.02,
+      "priceDate": "2026-12-18",
+      "currency": "USD",
+      "snapshot": {
+        "path": "public/data/NASDAQ-COST.json",
+        "sha256": "961c49056552c2e00fda7515dd0e321f1a1dd60c6c5aeca7daff511de22dc33e",
+        "as_of": "2026-12-21",
+        "quote_as_of": "2026-12-18",
+        "quote_source": "tencent-kline",
+        "eps_period": "TTM",
+        "eps_as_of": "2026-11-22",
+        "eps_source": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000909832.json",
+        "reporting_currency": "USD",
+        "predictability": 5
+      },
+      "annualPeriodsInSnapshot": [
+        "2024-09",
+        "2025-08",
+        "2026-08"
+      ],
+      "valuationKnownAtSelection": {
+        "status": "ok",
+        "value": 321.13,
+        "band": {
+          "low": 228.38,
+          "mid": 321.13,
+          "high": 501.47
+        },
+        "marginOfSafety": -224.17,
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "valuationPath": "owner-funding-consistent",
+        "warnings": [
+          "PERSISTENT_STEP_BASE",
+          "PAYOUT_DERIVED",
+          "BASE_TREND_ADJUSTED",
+          "REINVESTMENT_QUALITY"
+        ],
+        "reasons": [],
+        "asOf": "2026-12-21",
+        "earningsDate": "2026-11-22",
+        "ratesAsOf": "2026-12-18"
+      },
+      "latestFilings": {
+        "source": "SEC submissions API (cached 2026-12-29, only filings on or before 2026-12-24)",
+        "tenK": {
+          "form": "10-K",
+          "filingDate": "2026-10-07",
+          "reportDate": "2026-08-30",
+          "accession": "0000909832-26-000093",
+          "primaryDocument": "cost-20260830.htm",
+          "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000093/cost-20260830.htm"
+        },
+        "tenQ": {
+          "form": "10-Q",
+          "filingDate": "2026-12-16",
+          "reportDate": "2026-11-22",
+          "accession": "0000909832-26-000185",
+          "primaryDocument": "cost-20261122.htm",
+          "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000185/cost-20261122.htm"
+        }
+      }
+    },
+    {
+      "symbol": "NYSE:V",
+      "ticker": "V",
+      "name": "VISA INC.",
+      "pairId": "P6",
+      "method": "simple",
+      "order": "second",
+      "coverageGroup": "refused",
+      "price": 428.21,
+      "priceDate": "2026-12-18",
+      "currency": "USD",
+      "snapshot": {
+        "path": "public/data/NYSE-V.json",
+        "sha256": "676f760280aaf9e1e3fe2c83e23e367229d74bd6c303cded4f30d6676c5ccd6f",
+        "as_of": "2026-12-21",
+        "quote_as_of": "2026-12-18",
+        "quote_source": "tencent-kline",
+        "eps_period": "FY",
+        "eps_as_of": null,
+        "eps_source": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001403161.json",
+        "reporting_currency": "USD",
+        "predictability": 1
+      },
+      "annualPeriodsInSnapshot": [
+        "2024-12",
+        "2025-12",
+        "2026-12"
+      ],
+      "valuationKnownAtSelection": {
+        "status": "refused",
+        "value": null,
+        "band": null,
+        "marginOfSafety": null,
+        "warnings": [
+          "EARNINGS_DATE_UNKNOWN",
+          "SPLIT_UNVERIFIED",
+          "SHARE_BASIS_UNVERIFIED"
+        ],
+        "reasons": [
+          "NO_GROWTH",
+          "UNIT_UNRECONCILED"
+        ],
+        "asOf": "2026-12-21",
+        "earningsDate": null,
+        "ratesAsOf": "2026-12-18"
+      },
+      "latestFilings": {
+        "source": "SEC submissions API (cached 2026-12-29, only filings on or before 2026-12-24)",
+        "tenK": {
+          "form": "10-K",
+          "filingDate": "2026-11-05",
+          "reportDate": "2026-09-30",
+          "accession": "0001403161-26-000134",
+          "primaryDocument": "v-20260930.htm",
+          "url": "https://www.sec.gov/Archives/edgar/data/1403161/000140316126000134/v-20260930.htm"
+        },
+        "tenQ": {
+          "form": "10-Q",
+          "filingDate": "2026-07-29",
+          "reportDate": "2026-06-30",
+          "accession": "0001403161-26-000104",
+          "primaryDocument": "v-20260630.htm",
+          "url": "https://www.sec.gov/Archives/edgar/data/1403161/000140316126000104/v-20260630.htm"
+        }
+      }
+    },
+    {
+      "symbol": "NASDAQ:FCNCA",
+      "ticker": "FCNCA",
+      "name": "FIRST CITIZENS BANCSHARES INC /DE/",
+      "pairId": "P6",
+      "method": "valueProbe",
+      "order": "first",
+      "coverageGroup": "refused",
+      "price": 1963.01,
+      "priceDate": "2026-12-18",
+      "currency": "USD",
+      "snapshot": {
+        "path": "public/data/NASDAQ-FCNCA.json",
+        "sha256": "188e0618aeb8b7033084766e469b4769ebc393b3414e85a1d35ccb045379c8a0",
+        "as_of": "2026-12-21",
+        "quote_as_of": "2026-12-18",
+        "quote_source": "tencent-kline",
+        "eps_period": "TTM",
+        "eps_as_of": "2026-09-30",
+        "eps_source": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000798941.json",
+        "reporting_currency": "USD",
+        "predictability": 5
+      },
+      "annualPeriodsInSnapshot": [
+        "2023-12",
+        "2024-12",
+        "2025-12"
+      ],
+      "valuationKnownAtSelection": {
+        "status": "refused",
+        "value": null,
+        "band": null,
+        "marginOfSafety": null,
+        "warnings": [
+          "CAPPED_GROWTH",
+          "TTM_QUALITY_UNKNOWN",
+          "CASH_PERIOD_LAG",
+          "BASE_QUALITY_REDUCED"
+        ],
+        "reasons": [
+          "BASE_QUALITY_INSUFFICIENT"
+        ],
+        "asOf": "2026-12-21",
+        "earningsDate": "2026-09-30",
+        "ratesAsOf": "2026-12-18"
+      },
+      "latestFilings": {
+        "source": "SEC submissions API (cached 2026-12-29, only filings on or before 2026-12-24)",
+        "tenK": {
+          "form": "10-K",
+          "filingDate": "2026-02-24",
+          "reportDate": "2025-12-31",
+          "accession": "0000798941-26-000015",
+          "primaryDocument": "fcnca-20251231.htm",
+          "url": "https://www.sec.gov/Archives/edgar/data/798941/000079894126000015/fcnca-20251231.htm"
+        },
+        "tenQ": {
+          "form": "10-Q",
+          "filingDate": "2026-11-06",
+          "reportDate": "2026-09-30",
+          "accession": "0000798941-26-000044",
+          "primaryDocument": "fcnca-20260930.htm",
+          "url": "https://www.sec.gov/Archives/edgar/data/798941/000079894126000044/fcnca-20260930.htm"
+        }
+      }
+    }
+  ]
+}

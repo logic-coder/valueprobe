@@ -48,7 +48,7 @@ EOG 价格表脚注明确“**excludes the impact of financial commodity derivat
 | FANG 2014 | 结算现金 gain | +$10.4m | MD&A“cash gain on settlement of derivative instruments” |
 | FANG 2016 | 结算现金 gain | +$1.2m | 同上 |
 
-**口径注意**：EOG 与 FANG 的商品衍生品**不套用 hedge accounting**，利润表同时含未实现公允价值变动；上表取的是**已结算现金流**（EOG 现金流量表行、FANG MD&A 现金结算），与利润表 mark-to-market 分开记录。DVN 只披露**单位**现金结算，其利润表“gain/loss on oil and gas hedging activity”（XBRL：2014 +$1,989m、2016 −$201m）与单位结算表**不能简单对账**，需衍生品附注才能定口径——已标记待核。
+**口径注意**：EOG 与 FANG 的商品衍生品**不套用 hedge accounting**，利润表同时含未实现公允价值变动；上表取的是**已结算现金流**（EOG 现金流量表行、FANG MD&A 现金结算），与利润表 mark-to-market 分开记录。**DVN 套保口径已核实**：衍生品附注明确“Cash settlements … represent realized gains or losses”，且“In addition to cash settlements, we also recognize fair value changes on our oil, gas and NGL derivative instruments”，即**已实现现金结算与公允价值变动分列**；利润表“gain/loss on oil and gas hedging activity”（XBRL：2014 +$1,989m、2016 −$201m）是含公允价值变动的综合行，与单位“Cash settlements of hedges”表不是同一口径，已分开记录、仅作对照。剩余缺口：DVN **未披露结算总额美元数**（仅有单位结算），要汇总需用产量×单位结算自行推算并标注为推算。
 
 ### 2.4 总资本开支
 
@@ -56,15 +56,15 @@ EOG 价格表脚注明确“**excludes the impact of financial commodity derivat
 | --- | --- | ---: |
 | EOG 2014 | O&G 物业及设备 + 其他 PP&E | $7,519.7m + $727.1m = $8,246.8m |
 | EOG 2016 | 同上 | $2,489.8m + $93.0m = $2,582.8m |
-| DVN 2014 | PaymentsToAcquireProductiveAssets（较宽） | $6,988m（PP&E 较窄口径 $6,462m） |
-| DVN 2016 | 同上 | $2,330m（PP&E $1,641m） |
-| FANG 2014 | 公司披露总 capex（含租权收购） | $1,403.4m（单一 XBRL tag 仅 $845.8m） |
-| FANG 2016 | 公司披露总 capex（含租权收购） | $1,180.1m（单一 XBRL tag 仅 $611.3m） |
+| DVN 2014 | 现金流量表**分列**：Capital expenditures / Acquisitions of property, equipment and businesses | $6,988m / $6,462m |
+| DVN 2016 | 同上 | $2,330m / $1,641m |
+| FANG 2014 | 公司披露总 capex，**拆为**钻完井及基础设施 + 租权/矿权收购 | $1,403.4m = $498.3m + $903.5m（单一 XBRL tag $845.8m） |
+| FANG 2016 | 公司披露总 capex | $1,180.1m（单一 XBRL tag $611.3m；未披露分拆） |
 
 **口径决定与缺口**：
 - **EOG**：取两条现金开支线之和（O&G 物业及设备 + 其他 PP&E），不含业务收购。
-- **DVN**：两个 XBRL tag 口径不同（ProductiveAssets 较宽、PP&E 较窄），取 ProductiveAssets 为主并并列较窄值；DVN 另报更大的非 GAAP“capitalized costs including acquisitions”，其口径需收购/衍生品附注才能对账，已标记。
-- **FANG**：**单一 XBRL tag 低估公司披露总 capex**——公司明确“total capital expenditures, including leasehold acquisitions, drilling and infrastructure”2014 约 $1,403.4m（钻井/基建 $498.3m + 租权/矿权收购 $903.5m），而 `PaymentsToAcquireOilAndGasProperty` 仅 $845.8m，因租权收购单独 tagging。故 FANG 取**公司披露总额**为准，并如实记录单一 tag 缺口。
+- **DVN（已核实，修正此前“较宽/较窄”的含糊说法）**：现金流量表把 **“Capital expenditures”**（XBRL `PaymentsToAcquireProductiveAssets`，2014 $6,988m / 2016 $2,330m）与 **“Acquisitions of property, equipment and businesses”**（XBRL `PaymentsToAcquirePropertyPlantAndEquipment`，2014 $6,462m / 2016 $1,641m）**分列**——前者是资本开支，后者是收购支出，**不得合并**。非 GAAP“capitalized costs, including acquisitions”（2014 $13,559m）是两者之和口径，仅作对照。
+- **FANG（已核实，拆分口径）**：公司披露 2014 总 capex 约 $1,403.4m = **钻完井及基础设施 $498.3m + 租权/矿权收购 $903.5m**；2016 总 capex 约 $1,180.1m（未披露分拆）。单一 XBRL tag `PaymentsToAcquireOilAndGasProperty`（2014 $845.8m / 2016 $611.3m）**不等于任一分量**；租权收购应与钻完井及基建支出**分列**。
 
 ## 3. 维持产量所需资本开支
 
@@ -75,13 +75,14 @@ EOG 价格表脚注明确“**excludes the impact of financial commodity derivat
 - DVN 2014 总产量 673 MBoe/d 同时出现在 2014 与 2016 两份 10-K，一致。
 - EOG 2014 复合油价 $92.58/Bbl 同时出现在 2014 与 2016 两份 10-K，一致。
 - FANG 2014 利润表衍生品净额 $127.5m = 现金结算 +$10.4m + 未实现公允价值变动 +$117.1m，与 XBRL 一致。
+- DVN 现金流量表“Capital expenditures”行与“Acquisitions …”行与 XBRL 两个 tag 一一对应（2014、2016 均核对）；DVN 衍生品附注区分已实现现金结算与公允价值变动（已核实）。
 - 全部资本开支与套保 XBRL 值已对 companyfacts 程序化复核（tag + accession + 财年 + 数值），0 失配。
 
 ## 5. 缺口与下一步
 
 - **公开来源可提取**：分品种产量、套保前实现售价、套保结算（EOG/FANG 现金流口径、DVN 单位口径）、总 capex（含口径缺口标注）——四类中前三类完整，capex 完整但 FANG/DVN 存在口径分歧需注明。
-- **实质缺口**：维持性资本开支无公司披露；DVN 套保结算总额口径需衍生品附注；FANG capex 单一 tag 不完整。这些是判断是否需要付费数据的依据。
-- **下一步**：扩 COP、OXY 与完整周期（含 FY2020 极端低点备选）；若决定做维持性 capex 估算或 DVN 套保定口径，需另立研究并冻结口径。
+- **实质缺口**：维持性资本开支无公司披露；DVN 未披露套保结算**总额美元数**（仅单位结算，汇总需推算并标注）；FANG 2016 未披露 capex 分拆（仅总额）；单一 XBRL tag 与公司披露分量不一致。这些是判断是否需要付费数据的依据。
+- **下一步**：扩 COP、OXY 与完整周期（含 FY2020 极端低点备选）；若决定做维持性 capex 估算或 DVN 结算汇总，需另立研究并冻结口径。另：DVN 与 FANG 口径修正已写入 [WATCHLIST_COMPARISON_RECORDING_RULES_2026-12-29.md](WATCHLIST_COMPARISON_RECORDING_RULES_2026-12-29.md) §8（已核实、待收录），对照试验两种方法从开跑起使用同一份更正来源。
 
 ## 6. 边界
 

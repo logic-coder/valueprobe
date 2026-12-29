@@ -1161,3 +1161,23 @@ SYF companyfacts FinitelivedIntangibleAssetsAcquired1有2016–25十年 values 1
 **口径缺口（如实标注，不强行统一）**：FANG 单一 XBRL tag（2014 $845.8m）低估公司披露总 capex（$1,403.4m，含租权收购 $903.5m），因租权收购单独 tagging，取公司披露总额为准；DVN 两个 capex tag 口径不同（ProductiveAssets 较宽/PP&E 较窄），且其非 GAAP“capitalized costs including acquisitions”与单位套保结算表不能简单对账，需衍生品/收购附注定口径，已标记待核；EOG/FANG 商品衍生品不套用 hedge accounting，结算取已结算现金流并与利润表 mark-to-market 分开。
 
 **维持性资本开支**：六份 10-K 均未披露，一律归类 unavailable-without-model（需 D&A 代理或递减型 capex 模型估算），不静默推断。交叉核对：DVN 2014 总产量 673 MBoe/d 与 EOG 2014 油价 $92.58 在两份 10-K 间一致；FANG 2014 衍生品净额 $127.5m = 现金结算 $10.4m + 未实现 $117.1m。`npm run verify` 退出 0。三家跑通后扩 COP、OXY 与完整周期。诊断/试采，不改公开估值/policy/信号，不读取未来结果。未推送或部署。
+
+### D148 · 2026-12-29 对照试验记录规则 v0.2 与 DVN/FANG 口径已核实修正
+
+按用户 2026-12-29 下一阶段指示（首要目标改为帮助用户判断一只股票值不值得继续研究、并找出最可能改变判断的证据），新增 `docs/WATCHLIST_COMPARISON_RECORDING_RULES_2026-12-29.md`（v0.2，按用户四点意见修订：可计算翻转条件与证据触发条件分开记；EOG 留作练习例并统一为“当前先补证据”、$5.47 为中点与市价差额，维持性 capex 与油价临界点留空；单人主试验 12 只 6 对、每只只做一次；10 分钟为首轮截点、追加时间单列）。试验用的报价/财报/估值版本在开始前一次性冻结；正式样本由用户从真实自选定。
+
+**已核实、已收录的口径修正**（对照首份 10-K 原始披露，写入提取证据、报告与规则 §8）：
+- **DVN**：现金流量表把 “Capital expenditures”（`PaymentsToAcquireProductiveAssets`，2014 $6,988m / 2016 $2,330m）与 “Acquisitions of property, equipment and businesses”（`PaymentsToAcquirePropertyPlantAndEquipment`，2014 $6,462m / 2016 $1,641m）**分列**，不得合并；非 GAAP“capitalized costs, including acquisitions”（2014 $13,559m）为两者之和口径，仅作对照。衍生品附注明确现金结算为已实现损益、公允价值变动另计，分列记录；剩余缺口是 DVN 未披露结算总额美元数（仅单位结算）。
+- **FANG**：2014 总 capex 约 $1,403.4m = 钻完井及基础设施 $498.3m + 租权/矿权收购 $903.5m（2016 总 capex $1,180.1m、未披露分拆）；单一 XBRL tag（$845.8m / $611.3m）不等于任一分量，租权收购与钻完井及基建支出分列。
+
+提取脚本与证据已重建（XBRL 复核 0 失配），单测由 8 项增至 9 项（新增 DVN 分列断言、FANG 分拆断言）。公开估值/policy/信号不变；自动筛选暂停；公开主张维持 `research-preview`；未推送或部署。
+
+### D149 · 2026-12-29 对照试验 12 只样本与冻结清单
+
+按用户 2026-12-29 指示「正式样本由你从真实自选里定」，从用户候选清单（2026-12-24 v4 工件扫描所得）中选定 **12 只、6 对**样本并冻结，新增 `docs/evidence/v4-watchlist-comparison-freeze-2026-12-29.json`、报告 `docs/WATCHLIST_COMPARISON_SAMPLE_AND_FREEZE_2026-12-29.md`、单测 `tests/unit/v4-watchlist-comparison-freeze.test.js`（6 tests）与 docs/README 索引。工作区无单独个人自选文件，故以用户候选清单为自选池；若名单有并非真正跟踪者由用户开跑前替换。
+
+**覆盖**：可比市价低于下沿 2（DVN、600036）、区间内 2（QCOM、600519）、高于上沿 2（JPM、COST）、情景值 2（COP、ADBE）、有值不可点估 1（AMD）、拒估 3（SNOW 负 EPS、FCNCA 盈利基数不足、V 单位未对账，原因各异）。
+
+**配对与轮换**：按同行业/同取证难度配 6 对——P1 上游油气 DVN(简单)/COP(VP)、P2 半导体 AMD(简单)/QCOM(VP)、P3 银行 600036(简单)/JPM(VP)、P4 软件 SNOW(简单)/ADBE(VP)、P5 消费 600519(简单)/COST(VP)、P6 金融 V(简单)/FCNCA(VP)；各 6 只，先做哪只轮换（P1/P3/P5 先简单、P2/P4/P6 先 VP）；每只只做一次，10 分钟首轮截点。
+
+**冻结**：v4 工件（generatedAt 2026-12-24，SHA-256 钉住）、12 家快照 SHA-256 与报价日期（美股多为 2026-12-18、COP 2026-12-21、A 股 2026-12-21）、美股最新 10-K/10-Q（截至 2026-12-24，accession 见证据）、A 股快照年度与 TTM 来源、选样时已知的估值状态（作为已知信息）。练习例 EOG 不计入正式结果。规则 §1 措辞同步改为「样本由助手从候选清单选定」。`npm run verify` 退出 0；不改公开估值/policy/信号，自动筛选暂停，公开主张维持 `research-preview`；未读取未来结果；未推送或部署。

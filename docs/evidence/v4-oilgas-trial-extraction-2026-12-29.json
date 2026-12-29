@@ -240,7 +240,7 @@
       "hedgeSettlementPnl": {
         "status": "extracted",
         "source": "Item 7 MD&A realized-price table, \"Cash settlements of hedges\" row (per-unit), plus income-statement hedging line",
-        "caliber": "per-unit cash settlements of hedges (realized gains/losses on settled commodity derivatives), $/unit; DVN also reports an income-statement \"gain (loss) on oil and gas hedging activity\" (XBRL) whose aggregate caliber requires the derivative note to reconcile",
+        "caliber": "per-unit cash settlements of hedges = realized gains/losses on settled commodity derivatives, $/unit. DVN derivative note: \"Cash settlements ... represent realized gains or losses\"; fair-value changes on open oil/gas/NGL derivatives are recognized IN ADDITION to cash settlements, so settlement and fair-value change are recorded separately. The income-statement \"gain (loss) on oil and gas hedging activity\" (XBRL) is kept as a cross-check, not merged with the settlement figure.",
         "cashSettlement": null,
         "cashSettlementPerUnit": {
           "oilPerBbl": 1.56,
@@ -257,12 +257,14 @@
       },
       "totalCapex": {
         "status": "extracted",
-        "caliber": "PaymentsToAcquireProductiveAssets (oil & gas capex, the broader of the two DVN tags); PaymentsToAcquirePropertyPlantAndEquipment is the narrower PP&E figure; DVN also reports a larger non-GAAP \"capitalized costs including acquisitions\" whose caliber needs the derivative/acquisition note to reconcile",
+        "caliber": "DVN cash-flow statement lists \"Capital expenditures\" (XBRL PaymentsToAcquireProductiveAssets) and \"Acquisitions of property, equipment and businesses\" (XBRL PaymentsToAcquirePropertyPlantAndEquipment) as SEPARATE lines; recorded separately, not merged. The non-GAAP \"capitalized costs, including acquisitions\" is the sum-of-both caliber, kept only as a cross-check.",
         "components": {
-          "productiveAssets": 6988000000,
-          "propertyPlantAndEquipment": 6462000000,
-          "productiveAssetsTag": "PaymentsToAcquireProductiveAssets",
-          "ppAndETag": "PaymentsToAcquirePropertyPlantAndEquipment",
+          "capitalExpenditures": 6988000000,
+          "capitalExpendituresCashFlowLine": "Capital expenditures",
+          "capitalExpendituresTag": "PaymentsToAcquireProductiveAssets",
+          "acquisitionsOfPropertyEquipmentAndBusinesses": 6462000000,
+          "acquisitionsCashFlowLine": "Acquisitions of property, equipment and businesses",
+          "acquisitionsTag": "PaymentsToAcquirePropertyPlantAndEquipment",
           "accession": "0001193125-15-056497"
         }
       },
@@ -312,7 +314,7 @@
       "hedgeSettlementPnl": {
         "status": "extracted",
         "source": "Item 7 MD&A realized-price table, \"Cash settlements of hedges\" row (per-unit), plus income-statement hedging line",
-        "caliber": "per-unit cash settlements of hedges (realized), $/unit; income-statement hedging line via XBRL flagged for caliber verification",
+        "caliber": "per-unit cash settlements of hedges = realized, $/unit; DVN derivative note separates cash settlements (realized) from fair-value changes on open derivatives, recorded separately; income-statement hedging line via XBRL kept as cross-check.",
         "cashSettlement": null,
         "cashSettlementPerUnit": {
           "oilPerBbl": -0.74,
@@ -329,12 +331,14 @@
       },
       "totalCapex": {
         "status": "extracted",
-        "caliber": "PaymentsToAcquireProductiveAssets (oil & gas capex, the broader of the two DVN tags); PaymentsToAcquirePropertyPlantAndEquipment is the narrower PP&E figure; DVN also reports a larger non-GAAP \"capitalized costs including acquisitions\" whose caliber needs the derivative/acquisition note to reconcile",
+        "caliber": "DVN cash-flow statement lists \"Capital expenditures\" (XBRL PaymentsToAcquireProductiveAssets) and \"Acquisitions of property, equipment and businesses\" (XBRL PaymentsToAcquirePropertyPlantAndEquipment) as SEPARATE lines; recorded separately, not merged. The non-GAAP \"capitalized costs, including acquisitions\" is the sum-of-both caliber, kept only as a cross-check.",
         "components": {
-          "productiveAssets": 2330000000,
-          "propertyPlantAndEquipment": 1641000000,
-          "productiveAssetsTag": "PaymentsToAcquireProductiveAssets",
-          "ppAndETag": "PaymentsToAcquirePropertyPlantAndEquipment",
+          "capitalExpenditures": 2330000000,
+          "capitalExpendituresCashFlowLine": "Capital expenditures",
+          "capitalExpendituresTag": "PaymentsToAcquireProductiveAssets",
+          "acquisitionsOfPropertyEquipmentAndBusinesses": 1641000000,
+          "acquisitionsCashFlowLine": "Acquisitions of property, equipment and businesses",
+          "acquisitionsTag": "PaymentsToAcquirePropertyPlantAndEquipment",
           "accession": "0001564590-17-001607"
         }
       },
@@ -395,12 +399,15 @@
       },
       "totalCapex": {
         "status": "extracted",
-        "caliber": "company-disclosed total capital expenditures including leasehold acquisitions, drilling and infrastructure; the single XBRL tag PaymentsToAcquireOilAndGasProperty understates it because leasehold acquisitions are tagged separately (caliber gap flagged)",
+        "caliber": "company-disclosed total capital expenditures including leasehold acquisitions, drilling and infrastructure; MD&A splits it into drilling/infrastructure and leasehold/mineral acquisitions, recorded separately. The single XBRL tag PaymentsToAcquireOilAndGasProperty equals neither component (caliber gap flagged).",
         "components": {
           "disclosedTotal": 1403400000,
           "xbrlOilAndGasProperty": 845826000,
           "xbrlTag": "PaymentsToAcquireOilAndGasProperty",
-          "xbrlAccession": "0001539838-15-000005"
+          "xbrlAccession": "0001539838-15-000005",
+          "drillingAndInfrastructure": 498300000,
+          "leaseholdAndMineralRightsAcquisitions": 903500000,
+          "capexSplitSource": "Item 7 MD&A: \"aggregate capital expenditures for drilling and oil gas infrastructure were $498.3 million, and we spent an additional $903.5 million for leasehold and mineral rights acquisitions\""
         }
       },
       "maintenanceCapex": {
@@ -460,7 +467,7 @@
       },
       "totalCapex": {
         "status": "extracted",
-        "caliber": "company-disclosed total capital expenditures including leasehold acquisitions, drilling and infrastructure; the single XBRL tag PaymentsToAcquireOilAndGasProperty understates it because leasehold acquisitions are tagged separately (caliber gap flagged)",
+        "caliber": "company-disclosed total capital expenditures including leasehold acquisitions, drilling and infrastructure; MD&A splits it into drilling/infrastructure and leasehold/mineral acquisitions, recorded separately. The single XBRL tag PaymentsToAcquireOilAndGasProperty equals neither component (caliber gap flagged).",
         "components": {
           "disclosedTotal": 1180100000,
           "xbrlOilAndGasProperty": 611280000,

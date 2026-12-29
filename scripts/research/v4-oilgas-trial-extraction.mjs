@@ -26,13 +26,13 @@ const xbrl = {
   },
   DVN: {
     2014: {
-      capexProductiveAssets: { tag: 'PaymentsToAcquireProductiveAssets', value: 6988000000, accession: '0001193125-15-056497', unit: 'USD' },
-      capexPropertyPlantAndEquipment: { tag: 'PaymentsToAcquirePropertyPlantAndEquipment', value: 6462000000, accession: '0001193125-15-056497', unit: 'USD' },
+      capitalExpenditures: { tag: 'PaymentsToAcquireProductiveAssets', cashFlowLine: 'Capital expenditures', value: 6988000000, accession: '0001193125-15-056497', unit: 'USD' },
+      acquisitionsOfPropertyEquipmentAndBusinesses: { tag: 'PaymentsToAcquirePropertyPlantAndEquipment', cashFlowLine: 'Acquisitions of property, equipment and businesses', value: 6462000000, accession: '0001193125-15-056497', unit: 'USD' },
       hedgeIncomeStatement: { tag: 'GainLossOnOilAndGasHedgingActivity', value: 1989000000, accession: '0001193125-15-056497', unit: 'USD' },
     },
     2016: {
-      capexProductiveAssets: { tag: 'PaymentsToAcquireProductiveAssets', value: 2330000000, accession: '0001564590-17-001607', unit: 'USD' },
-      capexPropertyPlantAndEquipment: { tag: 'PaymentsToAcquirePropertyPlantAndEquipment', value: 1641000000, accession: '0001564590-17-001607', unit: 'USD' },
+      capitalExpenditures: { tag: 'PaymentsToAcquireProductiveAssets', cashFlowLine: 'Capital expenditures', value: 2330000000, accession: '0001564590-17-001607', unit: 'USD' },
+      acquisitionsOfPropertyEquipmentAndBusinesses: { tag: 'PaymentsToAcquirePropertyPlantAndEquipment', cashFlowLine: 'Acquisitions of property, equipment and businesses', value: 1641000000, accession: '0001564590-17-001607', unit: 'USD' },
       hedgeIncomeStatement: { tag: 'GainLossOnOilAndGasHedgingActivity', value: -201000000, accession: '0001564590-17-001607', unit: 'USD' },
     },
   },
@@ -86,7 +86,7 @@ const doc = {
       priceUnit: '$/Bbl (oil, bitumen, NGL), $/Mcf (gas), $/Boe (combined)',
       settlementSource: 'Item 7 MD&A realized-price table, "Cash settlements of hedges" row (per-unit), plus income-statement hedging line',
       cashSettlementPerUnit: { oilPerBbl: 1.56, naturalGasPerMcf: -0.05, nglPerBbl: 0.02, boePerBoe: 0.22 },
-      settlementCaliber: 'per-unit cash settlements of hedges (realized gains/losses on settled commodity derivatives), $/unit; DVN also reports an income-statement "gain (loss) on oil and gas hedging activity" (XBRL) whose aggregate caliber requires the derivative note to reconcile',
+      settlementCaliber: 'per-unit cash settlements of hedges = realized gains/losses on settled commodity derivatives, $/unit. DVN derivative note: "Cash settlements ... represent realized gains or losses"; fair-value changes on open oil/gas/NGL derivatives are recognized IN ADDITION to cash settlements, so settlement and fair-value change are recorded separately. The income-statement "gain (loss) on oil and gas hedging activity" (XBRL) is kept as a cross-check, not merged with the settlement figure.',
     },
     2016: {
       productionSource: 'Item 7 MD&A production table (Total row), by product',
@@ -97,7 +97,7 @@ const doc = {
       priceUnit: '$/Bbl (oil, bitumen, NGL), $/Mcf (gas), $/Boe (combined)',
       settlementSource: 'Item 7 MD&A realized-price table, "Cash settlements of hedges" row (per-unit), plus income-statement hedging line',
       cashSettlementPerUnit: { oilPerBbl: -0.74, naturalGasPerMcf: 0.07, nglPerBbl: -0.11, boePerBoe: -0.05 },
-      settlementCaliber: 'per-unit cash settlements of hedges (realized), $/unit; income-statement hedging line via XBRL flagged for caliber verification',
+      settlementCaliber: 'per-unit cash settlements of hedges = realized, $/unit; DVN derivative note separates cash settlements (realized) from fair-value changes on open derivatives, recorded separately; income-statement hedging line via XBRL kept as cross-check.',
     },
   },
   FANG: {
@@ -113,6 +113,8 @@ const doc = {
       settlementCaliber: 'cash gain on settlement of derivative instruments (settled/realized), USD; Diamondback does not designate commodity derivatives as hedges, so income also carries a fair-value change on open positions',
       disclosedTotalCapex: 1403400000,
       disclosedCapexSource: 'Item 7 MD&A: "total capital expenditures, including expenditures for leasehold acquisitions, drilling and infrastructure, were approximately $1,403.4 million" (drilling/infrastructure $498.3m + leasehold/mineral acquisitions $903.5m)',
+      capexSplit: { drillingAndInfrastructure: 498300000, leaseholdAndMineralRightsAcquisitions: 903500000 },
+      capexSplitSource: 'Item 7 MD&A: "aggregate capital expenditures for drilling and oil gas infrastructure were $498.3 million, and we spent an additional $903.5 million for leasehold and mineral rights acquisitions"',
     },
     2016: {
       productionSource: 'Item 7 MD&A / Item 1 production and average-price table (annual volumes and daily combined)',
@@ -167,17 +169,20 @@ function buildEvidence () {
     const totalCapex = {
       status: 'extracted',
       caliber: isFang
-        ? 'company-disclosed total capital expenditures including leasehold acquisitions, drilling and infrastructure; the single XBRL tag PaymentsToAcquireOilAndGasProperty understates it because leasehold acquisitions are tagged separately (caliber gap flagged)'
+        ? 'company-disclosed total capital expenditures including leasehold acquisitions, drilling and infrastructure; MD&A splits it into drilling/infrastructure and leasehold/mineral acquisitions, recorded separately. The single XBRL tag PaymentsToAcquireOilAndGasProperty equals neither component (caliber gap flagged).'
         : ticker === 'DVN'
-          ? 'PaymentsToAcquireProductiveAssets (oil & gas capex, the broader of the two DVN tags); PaymentsToAcquirePropertyPlantAndEquipment is the narrower PP&E figure; DVN also reports a larger non-GAAP "capitalized costs including acquisitions" whose caliber needs the derivative/acquisition note to reconcile'
+          ? 'DVN cash-flow statement lists "Capital expenditures" (XBRL PaymentsToAcquireProductiveAssets) and "Acquisitions of property, equipment and businesses" (XBRL PaymentsToAcquirePropertyPlantAndEquipment) as SEPARATE lines; recorded separately, not merged. The non-GAAP "capitalized costs, including acquisitions" is the sum-of-both caliber, kept only as a cross-check.'
           : 'sum of PaymentsToAcquireOilAndGasPropertyAndEquipment and PaymentsToAcquireOtherPropertyPlantAndEquipment (gross cash capex); excludes business acquisitions',
       components: isFang
         ? { disclosedTotal: x ? null : d.disclosedTotalCapex, xbrlOilAndGasProperty: x.capexOilAndGasProperty.value, xbrlTag: x.capexOilAndGasProperty.tag, xbrlAccession: x.capexOilAndGasProperty.accession }
         : ticker === 'DVN'
-          ? { productiveAssets: x.capexProductiveAssets.value, propertyPlantAndEquipment: x.capexPropertyPlantAndEquipment.value, productiveAssetsTag: x.capexProductiveAssets.tag, ppAndETag: x.capexPropertyPlantAndEquipment.tag, accession: x.capexProductiveAssets.accession }
+          ? { capitalExpenditures: x.capitalExpenditures.value, capitalExpendituresCashFlowLine: x.capitalExpenditures.cashFlowLine, capitalExpendituresTag: x.capitalExpenditures.tag, acquisitionsOfPropertyEquipmentAndBusinesses: x.acquisitionsOfPropertyEquipmentAndBusinesses.value, acquisitionsCashFlowLine: x.acquisitionsOfPropertyEquipmentAndBusinesses.cashFlowLine, acquisitionsTag: x.acquisitionsOfPropertyEquipmentAndBusinesses.tag, accession: x.capitalExpenditures.accession }
           : { oilAndGasPropertyAndEquipment: x.capexOilAndGasPropertyAndEquipment.value, otherPropertyPlantAndEquipment: x.capexOtherPropertyPlantAndEquipment.value, oilAndGasTag: x.capexOilAndGasPropertyAndEquipment.tag, otherTag: x.capexOtherPropertyPlantAndEquipment.tag, accession: x.capexOilAndGasPropertyAndEquipment.accession, total: x.capexOilAndGasPropertyAndEquipment.value + x.capexOtherPropertyPlantAndEquipment.value },
     }
-    if (isFang) totalCapex.components.disclosedTotal = d.disclosedTotalCapex
+    if (isFang) {
+      totalCapex.components.disclosedTotal = d.disclosedTotalCapex
+      if (d.capexSplit) { totalCapex.components.drillingAndInfrastructure = d.capexSplit.drillingAndInfrastructure; totalCapex.components.leaseholdAndMineralRightsAcquisitions = d.capexSplit.leaseholdAndMineralRightsAcquisitions; totalCapex.components.capexSplitSource = d.capexSplitSource }
+    }
     records.push({
       ticker, cik: filing.cik, fiscalYear,
       filing: { accession: filing.accession, filed: filing.filed, primaryDocument: filing.primaryDocument, url: filing.url, sha256: filing.sha256 },
