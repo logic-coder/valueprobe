@@ -1123,3 +1123,7 @@ SYF companyfacts FinitelivedIntangibleAssetsAcquired1有2016–25十年 values 1
 **重复计入规避。** 扣 SBC（现金成本口径）与预测未来稀释是捕捉同一股权激励成本的两种替代方式，不能叠加。本影子用“扣 SBC + 稳定稀释股数”，明确不另加未来稀释预测；v4 主值用已扣 SBC 费用的盈利基数，现金只作交叉核对，cash-confirmed 基数 `min(eps,cashBase)` 中 eps 已含 SBC，故不重复。若改用稀释口径须停止从现金扣 SBC。
 
 **决定。** 仅诊断影子：**不采纳口径、不改任何已发布值/区间/资格/policy/信号、不注册验证、不恢复自动筛选。** 下一步评审聚合与按路径变化，决定是否就扣 SBC 口径提正式提案；若提，需冻结影子并独立评审后才动 headline。`npm run verify` 退出 0（含本单测）；未推送或部署。
+
+### D144 · 2026-12-29 软件对账 null 金额收尾（小修）
+
+验收复核 P1/P2 通过后发现同一缺失案例的下游问题：仍会算出每股股东现金、摘要仍写“15 行全部匹配”，且“首报记录保留标签但金额为 null”被当作“明确披露为零”。修复 `v4-software-first-filed-reconciliation.mjs`：`asNumber` 与 `daCandidates` 不再把 null 金额经 `Number(null)=0` 当成有效值——标签在、金额 null 判 `fact-absent`（并购另设 `label-present-amount-null`）；现金桥在所需组件缺失年份将 owner-cash / capex-envelope 均值置空并记录 `missingFirstFiledCoreFields`；摘要 `providerReconciliation` 改为按实际匹配计数动态生成，与对账表结论一致。五家冻结数据的数值与匹配结果不变（[271.82, 63.45, 161.58, 35.32, 160.51]、15 行全匹配）。单测增至 11 项（新增“标签在、金额 null”传递用例）。报告第 7 节已记录。`npm run verify` 退出 0（154 test files / 1274 tests，test:real 17/17）。未推送或部署。

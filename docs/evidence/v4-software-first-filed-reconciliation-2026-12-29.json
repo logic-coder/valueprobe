@@ -369,7 +369,7 @@
         ]
       },
       "comparison": {
-        "basis": "First-filed absolute amounts divided by the least-rounded first-filed diluted share count, split-adjusted to the latest filing basis. Averages are arithmetic means of the three annual per-share observations; medians are three-year medians.",
+        "basis": "First-filed absolute amounts divided by the least-rounded first-filed diluted share count, split-adjusted to the latest filing basis. Averages are arithmetic means of the three annual per-share observations; medians are three-year medians. An owner-cash or capex-envelope average is withheld (null) when any year is missing a component it needs, so a missing first-filed value propagates instead of being averaged away.",
         "periods": [
           {
             "fiscalYear": 2023,
@@ -478,6 +478,7 @@
         "flags": {
           "negativeSbcInAnyFiscalYear": false,
           "negativeSbcYears": [],
+          "missingFirstFiledCoreFields": [],
           "engineOwnerCashBridgeStatus": null,
           "engineOwnerCashBridgeMissing": null
         },
@@ -1096,7 +1097,7 @@
         ]
       },
       "comparison": {
-        "basis": "First-filed absolute amounts divided by the least-rounded first-filed diluted share count, split-adjusted to the latest filing basis. Averages are arithmetic means of the three annual per-share observations; medians are three-year medians.",
+        "basis": "First-filed absolute amounts divided by the least-rounded first-filed diluted share count, split-adjusted to the latest filing basis. Averages are arithmetic means of the three annual per-share observations; medians are three-year medians. An owner-cash or capex-envelope average is withheld (null) when any year is missing a component it needs, so a missing first-filed value propagates instead of being averaged away.",
         "periods": [
           {
             "fiscalYear": 2024,
@@ -1205,6 +1206,7 @@
         "flags": {
           "negativeSbcInAnyFiscalYear": false,
           "negativeSbcYears": [],
+          "missingFirstFiledCoreFields": [],
           "engineOwnerCashBridgeStatus": null,
           "engineOwnerCashBridgeMissing": null
         },
@@ -1793,7 +1795,7 @@
         ]
       },
       "comparison": {
-        "basis": "First-filed absolute amounts divided by the least-rounded first-filed diluted share count, split-adjusted to the latest filing basis. Averages are arithmetic means of the three annual per-share observations; medians are three-year medians.",
+        "basis": "First-filed absolute amounts divided by the least-rounded first-filed diluted share count, split-adjusted to the latest filing basis. Averages are arithmetic means of the three annual per-share observations; medians are three-year medians. An owner-cash or capex-envelope average is withheld (null) when any year is missing a component it needs, so a missing first-filed value propagates instead of being averaged away.",
         "periods": [
           {
             "fiscalYear": 2024,
@@ -1902,6 +1904,7 @@
         "flags": {
           "negativeSbcInAnyFiscalYear": false,
           "negativeSbcYears": [],
+          "missingFirstFiledCoreFields": [],
           "engineOwnerCashBridgeStatus": null,
           "engineOwnerCashBridgeMissing": null
         },
@@ -2515,7 +2518,7 @@
         ]
       },
       "comparison": {
-        "basis": "First-filed absolute amounts divided by the least-rounded first-filed diluted share count, split-adjusted to the latest filing basis. Averages are arithmetic means of the three annual per-share observations; medians are three-year medians.",
+        "basis": "First-filed absolute amounts divided by the least-rounded first-filed diluted share count, split-adjusted to the latest filing basis. Averages are arithmetic means of the three annual per-share observations; medians are three-year medians. An owner-cash or capex-envelope average is withheld (null) when any year is missing a component it needs, so a missing first-filed value propagates instead of being averaged away.",
         "periods": [
           {
             "fiscalYear": 2023,
@@ -2624,6 +2627,7 @@
         "flags": {
           "negativeSbcInAnyFiscalYear": false,
           "negativeSbcYears": [],
+          "missingFirstFiledCoreFields": [],
           "engineOwnerCashBridgeStatus": "complete",
           "engineOwnerCashBridgeMissing": null
         },
@@ -3247,7 +3251,7 @@
         "blockingReasons": []
       },
       "comparison": {
-        "basis": "First-filed absolute amounts divided by the least-rounded first-filed diluted share count, split-adjusted to the latest filing basis. Averages are arithmetic means of the three annual per-share observations; medians are three-year medians.",
+        "basis": "First-filed absolute amounts divided by the least-rounded first-filed diluted share count, split-adjusted to the latest filing basis. Averages are arithmetic means of the three annual per-share observations; medians are three-year medians. An owner-cash or capex-envelope average is withheld (null) when any year is missing a component it needs, so a missing first-filed value propagates instead of being averaged away.",
         "periods": [
           {
             "fiscalYear": 2023,
@@ -3358,6 +3362,7 @@
           "negativeSbcYears": [
             2024
           ],
+          "missingFirstFiledCoreFields": [],
           "engineOwnerCashBridgeStatus": "incomplete",
           "engineOwnerCashBridgeMissing": [
             "share_based_comp_per_share"
@@ -3955,7 +3960,7 @@
         "fundingRoePct": 29.7178
       }
     ],
-    "providerReconciliation": "Each first-filed annual row is compared field-by-field as matched / mismatched / missing-first-filed / missing-provider / missing-both; only rows where FCF, SBC and D&A are all matched count toward the tolerance totals. All 15 rows match within 0.001 per share (maximum absolute differences $0.0009 FCF, $0.0001 SBC, $0.0008 D&A). The largest difference (PAYC FY2023) comes from later 10-K filings rounding thousand-denominated amounts to millions; it is immaterial. Missing on either side is never counted as a zero difference.",
+    "providerReconciliation": "Each first-filed annual row is compared field-by-field as matched / mismatched / missing-first-filed / missing-provider / missing-both; only rows where FCF, SBC and D&A are all matched count toward the tolerance totals. 15 of 15 rows match within 0.001 per share (maximum matched-row absolute differences $0.0009 FCF, $0.0001 SBC, $0.0008 D&A; the largest is PAYC FY2023, from later 10-K filings rounding thousand-denominated amounts to millions). Missing on either side is never counted as a zero difference.",
     "sharedCashDefinition": "All five issuers' FCF series is OCF less capex, which adds back reported SBC while the owner earnings base expenses it. Subtracting first-filed SBC changes the point-estimate eligibility composition (baseline PAYC; SBC-only NOW) but not the count of point-estimate-allowed issuers (1/5).",
     "negativeTangibleBook": "ADBE, ADSK and CRM have negative tangible book and no positive funding ROE, so they cannot use the owner-funding-consistent path. Their current scenario status is structural (V4_PROXY_PATH), not a stale-data or extraction failure.",
     "capitalization": "No additional cash capex for capitalized software was identified in these five: ADSK says the amounts are immaterial, NOW expenses software development costs, ADBE and CRM disclose no separate software cash outflow, and PAYC includes capitalized software additions in property and equipment within the provider capex line.",

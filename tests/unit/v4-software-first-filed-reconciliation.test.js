@@ -174,6 +174,25 @@ describe('v4 software first-filed reconciliation', () => {
     expect(row.providerWithinTolerance).toBe(false)
   })
 
+  it('treats a first-filed fact whose amount is null as absent, not explicitly zero, and propagates it', () => {
+    const mutated = JSON.parse(JSON.stringify(source))
+    const adbe = mutated.companies.find((item) => item.ticker === 'ADBE')
+    const fy2023 = adbe.annuals.find((item) => item.fiscalYear === 2023)
+    fy2023.facts.da = fy2023.facts.da.map((fact) => ({ ...fact, value: null }))
+    const result = buildEvidence({ sourceBytes: Buffer.from(JSON.stringify(mutated)) })
+    const adbeResult = result.companies.find((item) => item.ticker === 'ADBE')
+    const row = adbeResult.firstFiledRows.find((item) => item.fiscalYear === 2023)
+    expect(row.firstFiledStatus.da).toBe('fact-absent')
+    expect(row.firstFiled.da).toBeNull()
+    expect(row.providerComparison.da.status).toBe('missing-first-filed')
+    expect(row.providerWithinTolerance).toBe(false)
+    expect(adbeResult.comparison.flags.missingFirstFiledCoreFields).toContain('2023:da')
+    expect(adbeResult.comparison.averages.ownerCashDaProxyPerShare).toBeNull()
+    expect(result.checks.providerDaWithinTolerance).toBe(14)
+    expect(result.checks.providerRowsMatched).toBe(14)
+    expect(result.findings.providerReconciliation).toContain('14 of 15 rows match')
+  })
+
   it('rebuilds deterministically and passes its own check', () => {
     expect(checkEvidence()).toMatchObject({ ok: true, issues: [] })
     expect(buildEvidence()).toEqual(evidence)

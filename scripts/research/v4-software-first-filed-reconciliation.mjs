@@ -35,7 +35,7 @@ const median = (values) => { const rows = finiteValues(values); if (!rows.length
 const asFiniteNumber = (value) => { if (value === null || value === undefined || value === '') return null; const parsed = Number(value); return Number.isFinite(parsed) ? parsed : null }
 const factStatus = (value) => { const parsed = asFiniteNumber(value); return parsed === null ? 'fact-absent' : (parsed === 0 ? 'fact-zero' : 'fact-present') }
 const clone = (value) => JSON.parse(JSON.stringify(value))
-const asNumber = (entry) => entry && Number.isFinite(Number(entry.value)) ? Number(entry.value) : null
+const asNumber = (entry) => { if (!entry || entry.value === null || entry.value === undefined || entry.value === '') return null; const parsed = Number(entry.value); return Number.isFinite(parsed) ? parsed : null }
 const pickTag = (group, tag) => (group || []).find((entry) => entry.tag === tag) ?? null
 const pickFirstMoney = (group) => { const values = (group || []).map(asNumber).filter((value) => value !== null); return values.length ? values[0] : 0 }
 const pickFirstValue = (group) => { const values = (group || []).map(asNumber).filter((value) => value !== null); return values.length ? values[0] : null }
@@ -101,13 +101,14 @@ function buildCompany (sampleCompany, sourceCompany, source, officialEntry, raw,
     const treasury = pickFirstValue(annual.facts.treasuryShares)
     const endFiled = issued !== null && treasury !== null ? issued - treasury : leastRounded(annual.facts.endShares.map((entry) => Number(entry.value)))
     const endAdjusted = endFiled * factor
-    const daCandidates = annual.facts.da.map((entry) => ({ tag: entry.tag, value: Number(entry.value) })).filter((entry) => Number.isFinite(entry.value))
+    const daCandidates = annual.facts.da.map((entry) => ({ tag: entry.tag, value: asNumber(entry) })).filter((entry) => entry.value !== null)
     const selectedDa = largest(daCandidates.map((entry) => entry.value))
     const sbc = pickFirstValue(annual.facts.sbc)
     const ocf = pickFirstValue(annual.facts.ocf)
     const capex = pickFirstValue(annual.facts.capex)
-    const acquisition = annual.facts.acquisitions.length ? pickFirstValue(annual.facts.acquisitions) : 0
-    const acquisitionStatus = annual.facts.acquisitions.length === 0 ? 'disclosed-absent-treated-as-zero' : (acquisition === 0 ? 'explicit-zero' : 'present')
+    const acquisitionFiled = annual.facts.acquisitions.length ? pickFirstValue(annual.facts.acquisitions) : null
+    const acquisition = acquisitionFiled ?? 0
+    const acquisitionStatus = annual.facts.acquisitions.length === 0 ? 'disclosed-absent-treated-as-zero' : (acquisitionFiled === null ? 'label-present-amount-null' : (acquisition === 0 ? 'explicit-zero' : 'present'))
     const firstFiled = {
       ocf, capex, sbc, da: selectedDa, acquisition, dilutedFiled, dilutedAdjusted, endFiled, endAdjusted,
       fcfPerShare: ocf !== null && capex !== null ? round4((ocf - capex) / dilutedAdjusted) : null,
@@ -118,7 +119,7 @@ function buildCompany (sampleCompany, sourceCompany, source, officialEntry, raw,
     }
     const firstFiledStatus = {
       ocf: factStatus(ocf), capex: factStatus(capex), sbc: factStatus(sbc), da: factStatus(selectedDa),
-      acquisition: annual.facts.acquisitions.length === 0 ? 'fact-absent' : factStatus(acquisition),
+      acquisition: annual.facts.acquisitions.length === 0 ? 'fact-absent' : factStatus(acquisitionFiled),
     }
     const providerComparison = {
       fcf: compareProviderField(firstFiled.fcfPerShare, provider.free_cash_flow_per_share),
@@ -177,8 +178,11 @@ function buildComparisonSummary (rows, sourceCompany, officialEntry) {
   })
   const taxWithholding = sourceCompany.annuals.map((annual) => annual.facts.taxWithholding.length ? pickFirstMoney(annual.facts.taxWithholding) : null)
   const hasNegativeSbc = rows.some((row) => row.firstFiled.sbc < 0)
+  const coreFieldMissing = (fields) => rows.some((row) => fields.some((field) => row.firstFiled[field] === null))
+  const ownerCashIncomplete = coreFieldMissing(['ocf', 'da', 'sbc'])
+  const capexEnvelopeIncomplete = coreFieldMissing(['ocf', 'capex', 'sbc'])
   return {
-    basis: 'First-filed absolute amounts divided by the least-rounded first-filed diluted share count, split-adjusted to the latest filing basis. Averages are arithmetic means of the three annual per-share observations; medians are three-year medians.',
+    basis: 'First-filed absolute amounts divided by the least-rounded first-filed diluted share count, split-adjusted to the latest filing basis. Averages are arithmetic means of the three annual per-share observations; medians are three-year medians. An owner-cash or capex-envelope average is withheld (null) when any year is missing a component it needs, so a missing first-filed value propagates instead of being averaged away.',
     periods: rows.map((row, index) => ({
       fiscalYear: row.fiscalYear, reportDate: row.reportDate, providerFcfPerShare: row.provider.freeCashFlowPerShare,
       operatingCashFlowPerShare: round4(ocf[index]), capexPerShare: round4(capex[index]), sbcPerShare: round4(sbc[index]), daPerShare: round4(da[index]),
@@ -189,8 +193,8 @@ function buildComparisonSummary (rows, sourceCompany, officialEntry) {
     averages: {
       operatingCashFlowPerShare: round4(mean(ocf)), capexPerShare: round4(mean(capex)), sbcPerShare: round4(mean(sbc)), daPerShare: round4(mean(da)),
       acquisitionCashPerShare: round4(mean(acquisitions)), fcfPerShare: round4(mean(fcf)),
-      ownerCashDaProxyPerShare: hasNegativeSbc ? null : round4(mean(ownerCash)),
-      capexEnvelopePerShare: hasNegativeSbc ? null : round4(mean(capexEnvelope)),
+      ownerCashDaProxyPerShare: (hasNegativeSbc || ownerCashIncomplete) ? null : round4(mean(ownerCash)),
+      capexEnvelopePerShare: (hasNegativeSbc || capexEnvelopeIncomplete) ? null : round4(mean(capexEnvelope)),
       fcfAfterSbcPerShare: round4(mean(fcfAfterSbc)), fcfAfterAcquisitionsPerShare: round4(mean(fcfAfterAcquisitions)),
       fcfAfterSbcAndAcquisitionsPerShare: round4(mean(fcfAfterSbcAndAcquisitions)),
     },
@@ -213,7 +217,7 @@ function buildComparisonSummary (rows, sourceCompany, officialEntry) {
       weightedDilutedChangePct: round4(100 * (rows.at(-1).firstFiled.dilutedAdjusted / rows[0].firstFiled.dilutedAdjusted - 1)),
       latestPeriodEndVsWeightedDilutedPct: round4(100 * (rows.at(-1).firstFiled.endAdjusted / rows.at(-1).firstFiled.dilutedAdjusted - 1)),
     },
-    flags: { negativeSbcInAnyFiscalYear: hasNegativeSbc, negativeSbcYears: rows.filter((row) => row.firstFiled.sbc < 0).map((row) => row.fiscalYear), engineOwnerCashBridgeStatus: null },
+    flags: { negativeSbcInAnyFiscalYear: hasNegativeSbc, negativeSbcYears: rows.filter((row) => row.firstFiled.sbc < 0).map((row) => row.fiscalYear), missingFirstFiledCoreFields: rows.flatMap((row) => ['ocf', 'capex', 'sbc', 'da'].filter((field) => row.firstFiled[field] === null).map((field) => row.fiscalYear + ':' + field)), engineOwnerCashBridgeStatus: null },
     modelReference: { earningsBase: officialEntry.inputs?.earningsBase ?? null, v4CashBase: officialEntry.inputs?.cashMedian ?? null, tangibleBookPerShare: officialEntry.inputs?.tangibleBook ?? null, fundingRoePct: officialEntry.inputs?.fundingRoe ?? null, marginalRoePct: officialEntry.inputs?.marginalRoe ?? null },
   }
 }
@@ -333,7 +337,7 @@ export function buildEvidence (options = {}) {
       blockingReasons: company.variants.baseline.blockingReasons, allowedReasons: company.modelBaseline.allowedReasons,
       tangibleBookPerShare: company.modelBaseline.tangibleBookPerShare, fundingRoePct: company.modelBaseline.fundingRoePct,
     })),
-    providerReconciliation: 'Each first-filed annual row is compared field-by-field as matched / mismatched / missing-first-filed / missing-provider / missing-both; only rows where FCF, SBC and D&A are all matched count toward the tolerance totals. All ' + firstFiledRows.length + ' rows match within ' + TOLERANCE_PER_SHARE + ' per share (maximum absolute differences $' + round6(maxAbs('fcf')) + ' FCF, $' + round6(maxAbs('sbc')) + ' SBC, $' + round6(maxAbs('da')) + ' D&A). The largest difference (PAYC FY2023) comes from later 10-K filings rounding thousand-denominated amounts to millions; it is immaterial. Missing on either side is never counted as a zero difference.',
+    providerReconciliation: 'Each first-filed annual row is compared field-by-field as matched / mismatched / missing-first-filed / missing-provider / missing-both; only rows where FCF, SBC and D&A are all matched count toward the tolerance totals. ' + providerRowsMatched + ' of ' + firstFiledRows.length + ' rows match within ' + TOLERANCE_PER_SHARE + ' per share (maximum matched-row absolute differences $' + round6(maxAbs('fcf')) + ' FCF, $' + round6(maxAbs('sbc')) + ' SBC, $' + round6(maxAbs('da')) + ' D&A; the largest is PAYC FY2023, from later 10-K filings rounding thousand-denominated amounts to millions). Missing on either side is never counted as a zero difference.' + (providerRowsMatched === firstFiledRows.length ? '' : ' The ' + (firstFiledRows.length - providerRowsMatched) + ' unmatched rows have a missing or mismatched field, are excluded from the tolerance totals, and their owner-cash/capex-envelope averages are withheld.'),
     sharedCashDefinition: 'All five issuers\' FCF series is OCF less capex, which adds back reported SBC while the owner earnings base expenses it. Subtracting first-filed SBC changes the point-estimate eligibility composition (baseline ' + coverageByVariant.baseline.pointEstimateAllowedTickers.join(', ') + '; SBC-only ' + coverageByVariant.sbcDeducted.pointEstimateAllowedTickers.join(', ') + ') but not the count of point-estimate-allowed issuers (' + coverageByVariant.sbcDeducted.pointEstimateAllowed + '/5).',
     negativeTangibleBook: 'ADBE, ADSK and CRM have negative tangible book and no positive funding ROE, so they cannot use the owner-funding-consistent path. Their current scenario status is structural (V4_PROXY_PATH), not a stale-data or extraction failure.',
     capitalization: 'No additional cash capex for capitalized software was identified in these five: ADSK says the amounts are immaterial, NOW expenses software development costs, ADBE and CRM disclose no separate software cash outflow, and PAYC includes capitalized software additions in property and equipment within the provider capex line.',
