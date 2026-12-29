@@ -1193,3 +1193,15 @@ SYF companyfacts FinitelivedIntangibleAssetsAcquired1有2016–25十年 values 1
 **3. FANG FY2014 资本开支（更正）。** 保留管理层披露总额约 **$1,403.4m**；删除不成立的 $498.3m + $903.5m = $1,403.4m（合计实为 $1,401.8m）。按 Item 7 MD&A “Investing Activities” 摘要表（in thousands）三项：Drilling, completion and infrastructure **$499,848** + Acquisition of leasehold interests **$845,826** + Acquisition of mineral interests **$57,689** = **$1,403,363 thousand = $1,403.363m**，四舍五入与披露总额一致。单一 XBRL tag `PaymentsToAcquireOilAndGasProperty` 的 $845.826m 标为**租权收购**（2016 年 $611.280m 同）；2016 保留披露总额约 $1,180.1m，本轮未按三项核对。
 
 同步更新提取报告（§2.3/2.4/4/5/7）、证据 JSON、脚本与单测（9→11 项）；规则 §8 同步。`npm run research:v4:oilgas-trial-extraction:check` 通过（ok，6 records，xbrlChecked）；定向单测 11 项通过；`npm run verify` 退出 0（156 test files / 1291 tests，test:real 17/17）。不改公开估值/policy/信号；自动筛选暂停；公开主张维持 `research-preview`；未读取未来结果；未推送或部署。
+
+### D151 · 2026-12-29 个股试用首例：Alphabet「感觉过于低估」
+
+用户发来「谷歌」并给出疑问「感觉有些过于低估」。按 2026-12-29 约定做单例真实使用观察，新增 `docs/V4_SINGLE_STOCK_TRIAL_ALPHABET_2026-12-29.md` 与 docs/README 索引。未改任何代码、公开估值、policy 或信号；自动筛选暂停；公开主张维持 `research-preview`；未读取 2026-12-24 之后的申报或未来结果。
+
+**核对过程。** GOOGL v4 条目（generatedAt 2026-12-24，报价 2026-12-18）：value 149.52、band 105.55–218.66、extendedBand 105.55–230.49、price 282.49、scenario、pointEstimateAllowed=false；base 8.338、epsLatest(TTM) 19.15、latestFyEps 10.81；growth 15（政策上限）、growth10 25.57%、growth5 29.83%；discount 10.98%；CAPM 诊断 8.94%；impliedDiscountAtPrice 7.9452%。
+
+**原始披露核对。** Alphabet 10-Q（2026-09-30，0001652044-26-000084，2026-10-29）：2026 前九个月 OI&E +$127.478B（2025 同期 $26.604B），管理层称主要来自非上市股权投资（一家私人公司、SpaceX IPO 前）的未实现公允价值收益；9M 2026 收入 $357.269B（+23.6%）、经营利润 $121.042B（+30.0%）。FY2025 10-K（0001652044-26-000018，2026-02-05）：收入 $402.8B、经营利润 $129.039B、OI&E $29.787B、有效税率 16.78%、净利 $132.170B、摊薄 EPS $10.81、债/权益证券净收益 $24.620B；剔除 OI&E 后 EPS 约 $8.78，与 base 8.338 同量级。TTM 19.15 不能当可持续基数。
+
+**敏感度（同一引擎，其余不变）。** base 10.81→193.84；g 25.57→209.72；r 8.94→220.79；base 10.81+g 25.57→271.90；base 10.81+g 20+r 8.94→341.71；TTM 19.15→343.40。临界值：固定 g 15、r 10.98 需 base $15.75；固定 base 8.338、g 15 需折现 ≤7.945%；增长在允许自筹区间（≤26.70%）无解。研究动作：暂缓。
+
+**观察。** ValueProbe 把「感觉低估」化为两个可核假设；但本地 v4 工件未直接给「哪个输入最关键/到多少翻转」（base 15.75、增长无解、CAPM 对应值是我们用 `fundingConsistentOwnerEarnings` 自算）；也未显示 scenario 的具体原因。仅记录一次，不据此改产品；待同一障碍在多个案例出现再决定。纯文档变更；未推送或部署。
