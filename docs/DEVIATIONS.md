@@ -1111,3 +1111,15 @@ SYF companyfacts FinitelivedIntangibleAssetsAcquired1有2016–25十年 values 1
 ### D142 · 2026-12-29 上游油气样本与数据可用性盘点（停在诊断）
 
 按用户 2026-12-29 指示，软件线后续并行推进上游油气盘点。新增 `docs/V4_OILGAS_DATA_AVAILABILITY_INVENTORY_2026-12-29.md` 与 docs/README 索引。结论：当前 v4 工件与 watchlist 中可识别油气上游/综合公司 17 家，用户首批 EOG、DVN、COP、FANG、OXY 均为 `ok`，PSX 为 `refused`（CAPPED_GROWTH、MODEL_CAVEAT）不宜纳入首批。现有快照 `financials.annual`/`history` 只有财务报表字段（EPS、FCF、D&A、SBC、账面、OCF、capex 等），**缺产量、实现售价、套保与维持产量所需资本开支**；edgar-xbrl 已对油气单独使用 `PaymentsToAcquireOilAndGasPropertyAndEquipment` 并排除其他 capex 概念。仓库另有 2013–2015 已消费的证实储量/runoff 历史研究（proved-reserve-runoff），不能当新鲜样本。**决定：本轮停在盘点，不选定最终样本、不注册协议、不读取未来结果；跨周期油气现金流研究需先做运营数据采购并冻结首报口径。** 纯文档变更，无代码或测试改动；未推送或部署。
+
+### D143 · 2026-12-29 跨行业 SBC 现金口径影子评估（诊断，不改模型）
+
+按用户 2026-12-29 验收后指示，在比五家软件更广的样本上评估“扣 SBC 现金”口径。新增 `scripts/research/v4-sbc-cash-shadow.mjs`、证据 `docs/evidence/v4-sbc-cash-shadow-2026-12-29.json`、报告 `docs/V4_SBC_CASH_SHADOW_2026-12-29.md`、单测 `tests/unit/v4-sbc-cash-shadow.test.js`（5 tests，只读证据核对不变量，不在测试套件内重放全样本）、package 脚本 `research:v4:sbc-cash-shadow(:check)` 与 docs/README 索引。
+
+**范围与方法。** v4 工件（2026-12-24）中全部 `status=ok` 且非 residual-income 的所有者路径公司 **857 家**（跨行业）。对每一同时有 FCF 与 SBC 的年度设 `FCF=round4(FCF−SBC)`，股数不变；负 SBC 冲回按原值扣除。变体与同快照 fresh 基线比较，fresh 基线又与已发布工件做时效核对：**857 家基线重放全部一致（currency 0 失配）**。713 家至少一年可扣，其中 627 家扣减触及现金基数并产生下游影响，86 家落在现金基数窗口外、无影响（如实计数）。
+
+**结果。** 估值/区间变化 **71 家，全部下降、无上升**（最大 DY −40.88%、AVGO −28.12%、PTC −25.24%）；可比资格变化 **28 家**（20 家 comparable→scenario：AMZN、META、WMT、GME、PAYC、PINS、XYZ 等，因现金核对值新增 MODEL_DISAGREEMENT/CASH_SHORTFALL；8 家 scenario→comparable：NOW、VRTX、ZM、MTSI、EPAM、EVR、HLI、TTC，因现金核对值靠近盈利值移除分歧）；margin 变化 99 家；MODEL_DISAGREEMENT 新增 28、移除 53。按路径：cash-conversion-proxy 148 家中 69 家估值变化（payout 由 cashBase 推导），owner-funding-consistent 481 家中 2 家估值变化（NWSA、MRK，经 `CASH_CONFIRMED_FALLBACK` 的 `min(eps,cashBase)` 传导，属模型既有行为）、28 家资格变化，assumed-payout-proxy 84 家估值不变。估值变化**不与 SBC 大小成正比**：≥60% SBC/OCF 的 16 家估值变化为 0（多在所有者路径或 payout 被封顶）。
+
+**重复计入规避。** 扣 SBC（现金成本口径）与预测未来稀释是捕捉同一股权激励成本的两种替代方式，不能叠加。本影子用“扣 SBC + 稳定稀释股数”，明确不另加未来稀释预测；v4 主值用已扣 SBC 费用的盈利基数，现金只作交叉核对，cash-confirmed 基数 `min(eps,cashBase)` 中 eps 已含 SBC，故不重复。若改用稀释口径须停止从现金扣 SBC。
+
+**决定。** 仅诊断影子：**不采纳口径、不改任何已发布值/区间/资格/policy/信号、不注册验证、不恢复自动筛选。** 下一步评审聚合与按路径变化，决定是否就扣 SBC 口径提正式提案；若提，需冻结影子并独立评审后才动 headline。`npm run verify` 退出 0（含本单测）；未推送或部署。
