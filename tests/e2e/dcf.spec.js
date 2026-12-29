@@ -256,6 +256,19 @@ test('mobile trials preserve the published stress comparison and let readers rea
   expect(await page.evaluate(() => window.visualViewport.width)).toBe(390)
 })
 
+test('discount help follows the v4 policy for the real JPM record', async ({ page }) => {
+  await page.goto('/#/stock/NYSE:JPM/dcf')
+  await expect(page.getByTestId('dcf-fair-value')).toContainText('$', { timeout: 30000 })
+  await openAdvanced(page)
+  await expect(page.getByTestId('field-discount')).toHaveValue('10.98')
+  const help = page.locator('.dcf__field-label .a-popover', { hasText: '要求回报率' }).first()
+  await help.dispatchEvent('pointerenter', { pointerType: 'mouse' })
+  const card = page.locator('.a-popover__card').first()
+  await expect(card).toContainText('直接加 6 个百分点，不向上取整')
+  await expect(card).toContainText('不低于 10%，不高于 30%')
+  await expect(card).not.toContainText('向上取整后再加 6')
+})
+
 test('shows field help in a popover', async ({ page }) => {
   await openAdvanced(page)
   // dispatch rather than hover: the popover opens on mouseenter, and a real

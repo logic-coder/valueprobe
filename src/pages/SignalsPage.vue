@@ -39,7 +39,7 @@
             breakdown: exclusions.map((row) => row.label + ' ' + row.count).join(localeSeparator),
           }) }}</p>
           <p v-if="paused" class="signals__note signals__reference-note">{{ t('signals_reference_note', { date: referenceDate }) }}</p>
-          <p class="signals__note">{{ paused ? t('signals_evidence_note_paused') : t('signals_evidence_note') }}</p>
+          <p class="signals__note">{{ paused ? t('signals_evidence_note_paused', { count: rows.length }) : t('signals_evidence_note') }}</p>
           <p class="signals__links">
             <a :href="dataUrl" :download="paused ? 'signals-paused.json' : 'signals.json'">{{ paused ? t('signals_download_paused') : t('signals_download') }}</a>
             · <a href="#/method">{{ t('signals_method_link') }}</a>

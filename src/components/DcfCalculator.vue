@@ -85,7 +85,7 @@
                   <div class="dcf__field-label">
                     <a-popover placement="top">
                       <span>{{ t('work_discount') }} <q-icon class="text-grey-7" name="help" /></span>
-                      <template #content>{{ t('discount_rate_desc') }}</template>
+                      <template #content>{{ discountRateDescription }}</template>
                     </a-popover>
                   </div>
                 </div>
@@ -457,6 +457,7 @@ import { codeOf } from '../store/display'
 import { useLocale } from '../composables/useLocale'
 import { rateForCurrency, reportingCurrency } from '../lib/riskFree'
 import { quoteDateStatus } from '../lib/policy'
+import { discountRateDescriptionKey } from '../lib/discountCopy'
 import { quoteAllowsComparison } from '../lib/comparisonEligibility'
 import APopover from './APopover.vue'
 import EditableValue from './EditableValue.vue'
@@ -507,6 +508,7 @@ const rateNote = computed(() => {
   if (info.source === 'bundled' || info.source === 'snapshot') return 'rate_bundled_note'
   return null
 })
+const discountRateDescription = computed(() => t(discountRateDescriptionKey(policyStore.metadataOf(props.symbol)?.policyVersion)))
 const growthNote = computed(() => {
   const key = dcfBasedOn.value === 'eps' ? 'eps' : 'fcf'
   if (stock.value?.growth_refused?.[key] === 'short') return t('growth_refused_note')

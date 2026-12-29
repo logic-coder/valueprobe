@@ -118,6 +118,7 @@
     "research:check": "node scripts/research/v4-source-facts.mjs --restore && vite-node scripts/research/history.mjs -- --check && vite-node scripts/research/holdout.mjs -- --check && vite-node scripts/research/cash-path.mjs -- --check && vite-node scripts/research/forecast-validation.mjs -- --check && node scripts/research/actions.mjs --check && npm run research:v4:research:check",
     "icons": "node scripts/icons.mjs",
     "smoke:pages": "node scripts/pages-smoke.mjs",
+    "preflight:preview": "vite-node --script scripts/preview-release-preflight.mjs",
     "test:e2e:base": "node scripts/build-base.mjs && playwright test tests/e2e/base-path.spec.js",
     "test:e2e:upload": "node scripts/test-upload.mjs",
     "rehearse:pages": "node scripts/rehearse-pages.mjs",

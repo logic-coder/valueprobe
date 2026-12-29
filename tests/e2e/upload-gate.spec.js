@@ -146,3 +146,38 @@ test('the stock page has no serious axe violations', async ({ page }) => {
   const bad = violations.filter((item) => ['serious', 'critical'].includes(item.impact))
   expect(bad.map((item) => item.id + ' ' + (item.nodes[0]?.target || []).join(' '))).toEqual([])
 })
+
+test('the built v4 batch explains the direct-add discount rate for the JPM record', async ({ page }) => {
+  const meta = JSON.parse(readFileSync(resolve(DIST, 'data/valuation/meta.json'), 'utf8'))
+  expect(meta.policyVersion).toBe('v4')
+  const detail = JSON.parse(readFileSync(resolve(DIST, 'data/valuation', meta.release, 'NYSE-JPM.json'), 'utf8'))
+  const publishedRate = Number(detail.entry.inputs.discountRate)
+  await page.goto('/valueprobe/#/stock/NYSE:JPM/dcf')
+  await expect(page.getByTestId('dcf-fair-value')).not.toHaveText('n/a', { timeout: 30000 })
+  await page.getByTestId('advanced-assumptions').locator('summary').click()
+  const field = page.getByTestId('field-discount')
+  await expect(field).toBeVisible()
+  expect(Number(await field.inputValue())).toBeCloseTo(publishedRate, 4)
+  await page.locator('.dcf__field-label .a-popover', { hasText: '要求回报率' }).first().dispatchEvent('pointerenter', { pointerType: 'mouse' })
+  const card = page.locator('.a-popover__card').first()
+  await expect(card).toContainText('直接加 6 个百分点，不向上取整')
+  await expect(card).toContainText('不低于 10%，不高于 30%')
+})
+
+test('the built screening page matches its selected signal artifact', async ({ page }) => {
+  const meta = JSON.parse(readFileSync(resolve(DIST, 'data/valuation/meta.json'), 'utf8'))
+  const signals = JSON.parse(readFileSync(resolve(DIST, 'data/valuation', meta.release, 'signals.json'), 'utf8'))
+  await page.goto('/valueprobe/#/signals')
+  if (signals.state === 'paused') {
+    const referenceRows = signals.lastQualified.rows.length
+    await expect(page.getByRole('heading', { name: '筛选已暂停', exact: true })).toBeVisible({ timeout: 30000 })
+    await expect(page.locator('.signals__paused')).toContainText('当前筛选为 0 条')
+    await expect(page.locator('.signals__summary')).toContainText('上一批 V4.4 参考 ' + referenceRows + ' 条')
+    await expect(page.locator('.signals__note', { hasText: '旧 V4.4 结果' })).toContainText('下方 ' + referenceRows + ' 条')
+    await expect(page.locator('.signals__table tbody tr')).toHaveCount(referenceRows)
+  } else {
+    await expect(page.getByRole('heading', { name: 'V4.4 可比双边际 10% 信号', exact: true })).toBeVisible({ timeout: 30000 })
+    await expect(page.locator('.signals__summary')).toContainText('当前规则 ' + signals.rows.length + ' 条')
+    await expect(page.locator('.signals__table tbody tr')).toHaveCount(signals.rows.length)
+  }
+})

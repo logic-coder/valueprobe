@@ -1049,3 +1049,13 @@ SYF companyfacts FinitelivedIntangibleAssetsAcquired1有2016–25十年 values 1
 - **对账证据口径。** `firstFilingFieldChanges` 更名为 `firstFiledExampleCount`（5 条重点样例，不代表全部年度字段变更）；`oldH5DistributionMembers` 现列出 38 行中的全部 5 个案例（补 CFR@2012）；封面股数明确为首报 10-K 的 cover-page shares，不再写成 period-end 股数；证据限制项和报告第 8 节明确多数金额是脚本硬编码、没有逐字段逐年 accession 来源，确定性重建只能证明文件与脚本一致，不能替代完整原始申报审计。
 - **列表文案。** `list_margin_note` 再列出“历史估值/股份单位待确认”两类安全边际阻断，与四类带 comparisonStatus 的不可点估记录对齐；比较状态优先的标签规则未动，仍不显示假 margin 或排名变化。
 - **验证。** 定向 Vitest 3 files/31 tests 通过；定向 Playwright `watchlist/compare` **15 passed (28.5s)**；`npm run verify` 退出 0：**150 test files / 1250 tests**，test:real **17/17**，lint 与静态 smoke 通过。未改冻结银行协议/ledger/十年协议/30 信号/公开主张；未读 FY2027–FY2029 outcome；未 push/deploy。
+
+### D137 · 2026-12-29 研究预览验收：折现率说明按政策版本、暂停筛选条数与本批预检
+
+**1. 折现率说明。** `discount_rate_desc` 原来写的是 v3 的“向上取整后再加 6”，而当前 v4 `v4RateEvidence()` 是 `yield + 6` 后夹在 10%–30%。新增 `src/lib/discountCopy.js`，由交付元数据的 `policyVersion` 选择 `discount_rate_desc_v4` / `discount_rate_desc_v3`；参数弹窗优先使用当前发布记录的版本，缺失时回落到 `POLICY_VERSION`。同时也修正 `method_limit_body` 中英文里同一处旧规则，并删除未被渲染且过时的 `rate_live_note`。真实 JPM v4 记录的 `rate.yieldPct=4.98`、`equityPremium=6`、`discountRate=10.98`；旧取整路径会得到 11。新增 `tests/unit/discount-rate-copy.test.js`（2 tests）与 `tests/e2e/dcf.spec.js` 的真实 JPM 弹窗断言。
+
+**2. 暂停筛选展示。** `signals_evidence_note_paused` 原写死“下方 85 条”，当前 `lastQualified.rows` 为 47。现改为 `{count}`，`SignalsPage` 传入当前参考 `rows.length`，中英文同步；`tests/e2e/signals.spec.js` 与 `tests/e2e/upload-gate.spec.js` 断言页面显示 47 条而不是旧常量。
+
+**3. 本批本地预检。** 用 `/valueprobe/` 子路径、直接传输、站点 URL 构建拟发布 `dist/`。交付 release `99d122e118936ad21f00`，publish batch `892f23ab6f6a5ef6f2e34139eb8531d314fe3448eb45ae50a970b0e20045cd52`，数据日 2026-12-24；policy hash `04c9ce77…`；1119 条中 937 有值、182 拒估。新增 `scripts/preview-release-preflight.mjs` 与 npm `preflight:preview`，证据 `docs/evidence/v4-preview-release-preflight-2026-12-29.json`：详情/summary 的 value、margin、comparisonEligible 与 `publishedRow` 标签 1119 条全部一致，无 margin 泄露，无缺报价日或快照日期不一致。主展示状态：197 可比+边际、25 具体 comparisonStatus、652 情景、63 不可点估、182 拒估。报价日 12-21 146 条、12-18 971 条、12-01 1 条、12-02 1 条；相对批次日只有 TECH、AES 两条触发 STALE_PRICE，且与重新计算一致。暂停信号为 0 条当前 / 47 条参考，state/paused 与信号 SHA 一致。
+
+**4. 检查与决定。** 构建后上传门前置检查 **9 passed**（含 JPM 折现率、暂停筛选），`smoke:pages -- --built` 全部通过，四个定向 Playwright 套件 **60 passed (1.4m)**；`npm run verify` 退出 0：**151 test files / 1252 tests**，test:real **17/17**，lint 与静态 smoke 通过。公开主张仍是 `research-preview`，历史验证 `matchesCurrentPolicy=false`、`status=blocked`，`releaseAllowed=true` 只允许研究预览。验收日 2026-12-29 上，1119 条报价全部超过 7 天（最新 12-21，最早 12-01），因此本次**决定不推送、不部署**；等刷新报价后的新批次重新跑同一预检，或收到明确发布指令后再决定。报告见 `docs/V4_PREVIEW_ACCEPTANCE_2026-12-29.md`。
