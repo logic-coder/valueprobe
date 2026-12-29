@@ -1,0 +1,2628 @@
+{
+  "schemaVersion": 1,
+  "role": "v4-bank-design-precheck-frozen-inputs",
+  "frozenForPrecheckDate": "2026-12-28",
+  "capturedAt": "2026-12-29",
+  "evidenceUse": "design-precheck-only",
+  "note": "Frozen entry-time inputs for the 2026-12-28 historical design precheck. A future precheck must use a new dated snapshot; do not overwrite this file.",
+  "sourceFiles": {
+    "v4": "public/data/intrinsic/v4.json",
+    "ledger": "scripts/research/v4-bank-residual-income-validation-ledger-2026-12-28.json",
+    "historicalDiagnostic": "docs/evidence/v4-bank-driver-historical-development-diagnostic-2026-12-28.json"
+  },
+  "sourceHashes": {
+    "v4": "c41e9c7262e338cf7a69f5ceda9ae317dcde2ff8e22c345d934cf952ec58f967",
+    "ledger": "0a398ad38b160c7a80ca42eedae085d716d138bb009ed74d344d7ce3975b687f",
+    "historicalDiagnostic": "84b27a4e8bb790058a4b47e67767045a9bc55dbf6661d60284ccfdbea545b133",
+    "snapshots": {
+      "HKSE:00005": "06fe60d33a35c053d144eae27a667f5f94cf15befa5186b1e7742be247a7570d",
+      "NASDAQ:BOKF": "ccc9b304d5782a74bdff7ce034694c1e2e6cfbbb0e5d34c9099e08edecf45d5f",
+      "NASDAQ:CBSH": "06c7455a8192f907da99875f6a68750816633b1c6ef5dd16de1bb54607d2af7d",
+      "NASDAQ:HBAN": "ad55355105f5fb9b192059b8e8161abe475d5f4ca9b648ecb99705f8add1b5c8",
+      "NASDAQ:NTRS": "8ad746138af216c1b1ac22e20cf224d38798b0d22c72d6aeb6cfa0ffd7567481",
+      "NASDAQ:UMBF": "fc8cc7512bacd1cd6bc99648ce218808fd839cc61494e4d8675d41002bb22022",
+      "NASDAQ:VLY": "7c3ed12135c5364bce42de248a606fa1f527dfa8c133d0ef91686f49cfc10c22",
+      "NYSE:ALLY": "0c8130467639b10516a763609a710ea1b8db84434c27a77765ec95ca7cb459e3",
+      "NYSE:AXP": "39be2ac46206d81f1823be6194d2e7de75c45b082c2a2be026546a74e7a4b254",
+      "NYSE:BAC": "ec79b0b4f77368d332577b309401606b78c0e03ac6ec17e669d892222ec2f30b",
+      "NYSE:BNY": "0e683cedd79a798153d8b805ef8515ad72c7be5b485264c53d264f432d4d50ac",
+      "NYSE:C": "24a653595db5896d49fdd9300add505dfaf34b3fa27881444ed511daad0b795b",
+      "NYSE:CFG": "47b63b06a840f4cafba0c65555bc6feef35bec30848d746cf5a4e20e6422e254",
+      "NYSE:COF": "485999956f22e9521c1413d13b2538c9020555bbefab6aefd898f619175fa011",
+      "NYSE:FITB": "b3ca10b68e46282fab9d5938d470faac53e287608279c1f7b2741827bdd42992",
+      "NYSE:FNB": "350eb29812950c2295f8e0ac846e182a69c5c73b58c4675fff358e9f98fef371",
+      "NYSE:HOMB": "bd079fffded6bd382c359b3ff33806e8bb72c27214dea4388fb28a8a686ddb8a",
+      "NYSE:JPM": "fce7754780d8f901cf4985a302d9547c8bbe75dba1d18f46df57f8eb268f3138",
+      "NYSE:KEY": "c9f9483db79e82e0c902f08a9d70d791385bd86eefbc80670e01e273a3fe5464",
+      "NYSE:MTB": "ba9e4805f59c623664b588ea5d7d1a8a836393e13d1f0f6b9e40935a9fad632b",
+      "NYSE:PB": "86dddf6d46419e088dfe8970bca6fde2e6f4622bdf6f87b52c1f32577165bd7a",
+      "NYSE:PNC": "ae49dd5bf32e4269c6291a522b1dc9d09cd71c5dd597692836f58e51543dd63e",
+      "NYSE:PNFP": "0e355fff8adb9a26b02e1bb06962a9dd712a986584593f56fa999b2316cebc0f",
+      "NYSE:RF": "d0742e1f73effe0361419740a2ed52eeddcfc5d5a5f42d08d5c8f3fb93ea4521",
+      "NYSE:SCHW": "87e022fa220f4d44092ea12c35d1aaa75e40a3182a16ca26c655ace8c882b397",
+      "NYSE:SSB": "1b9eb79ab7219f43dfb3cedff1b4943df010c27dd2a02328ddcbf98b16966149",
+      "NYSE:STT": "72f12ad2f4db5838ee7728acc226bac256aba50c5f6ee76e9ce6cfad1d8aaff9",
+      "NYSE:TFC": "5e119409798370c1e48e56d2b3caa4915caa066f36e7e48552b1e87916a12130",
+      "NYSE:USB": "976480f1a48fbbf2c8a64e697abacfb5998ec9bb66989540725e4047e24ed9e5",
+      "NYSE:WAL": "c7ad34116f315220a60a28499421ac75813cdd7d0358c3bb3e640667aea95595",
+      "NYSE:WFC": "3021cac10bf7c9b9250ae861e89913670a77fe882e92021cf25d0536ee0b189a",
+      "SHSE:600000": "04173e1f0de296ecd3b60ac07e571d77a4ffb68498959164d9cc21e5375af55f",
+      "SHSE:600016": "923026dca471c8e3fef997731fdeca21d4e42c2ed6fcee1474a5f43c89967e41",
+      "SHSE:600036": "a55fd62f8d0583676275e4530387a60c9f73e0cfb70ce617a3b61fb3a4b6d95b",
+      "SHSE:601166": "98961fcb61c07d7757e7bb0085c0074f41dd6742556fba482e3b6810d948b970",
+      "SHSE:601288": "bacd761e9fa094109f7a28ca97a42f58f83ed12a9755e5d2f692a821743b1e43",
+      "SHSE:601328": "81c9934f6253dabe6e69844686b2d6809e2fdb947477e7421c97578ceff4bdb3",
+      "SHSE:601398": "80674eae1f70976d79693e95b29f99dbf123b58fe87af17bce8775f4f235aab4",
+      "SHSE:601939": "4bb4c8fbd963a47978f1eefdae4b8cc684a04dc0aec3083db6491056c921ec5d",
+      "SHSE:601988": "5332b57f585f1a38ac993c434bcaf00cbf4e0468dfbcb64a82cf5d7f9cb87e05",
+      "SZSE:000001": "b1e2a60026eb9fc1b56e7a8653c1abb845b5d48b2036d4fa308300e9bac63da2"
+    }
+  },
+  "inputs": [
+    {
+      "symbol": "HKSE:00005",
+      "inputs": {
+        "base": 10.3337,
+        "tangibleBook": 90.1435,
+        "growth": 13.16,
+        "discountRate": 10.98,
+        "terminalGrowthRate": 4,
+        "residualFadeYears": 13,
+        "latestFyEps": 9.8584,
+        "epsLatest": 12.1484
+      },
+      "annual": [
+        {
+          "date": "2016-12",
+          "eps_without_nri": 0.5676,
+          "book_value_per_share": 75.0236
+        },
+        {
+          "date": "2017-12",
+          "eps_without_nri": 3.6658,
+          "book_value_per_share": 75.0089
+        },
+        {
+          "date": "2018-12",
+          "eps_without_nri": 5.0537,
+          "book_value_per_share": 76.8564
+        },
+        {
+          "date": "2019-12",
+          "eps_without_nri": 2.4462,
+          "book_value_per_share": 77.7395
+        },
+        {
+          "date": "2020-12",
+          "eps_without_nri": 1.449,
+          "book_value_per_share": 77.5902
+        },
+        {
+          "date": "2021-12",
+          "eps_without_nri": 4.6201,
+          "book_value_per_share": 76.6033
+        },
+        {
+          "date": "2022-12",
+          "eps_without_nri": 5.8609,
+          "book_value_per_share": 79.8251
+        },
+        {
+          "date": "2023-12",
+          "eps_without_nri": 9.4372,
+          "book_value_per_share": 81.1167
+        },
+        {
+          "date": "2024-12",
+          "eps_without_nri": 10.4182,
+          "book_value_per_share": 81.4887
+        },
+        {
+          "date": "2025-12",
+          "eps_without_nri": 9.8584,
+          "book_value_per_share": 85.2537
+        }
+      ]
+    },
+    {
+      "symbol": "NASDAQ:BOKF",
+      "inputs": {
+        "base": 8.5027,
+        "tangibleBook": 77.3075,
+        "growth": 8.18,
+        "discountRate": 10.98,
+        "terminalGrowthRate": 4,
+        "residualFadeYears": 15,
+        "latestFyEps": 9.17,
+        "epsLatest": 11.04
+      },
+      "annual": [
+        {
+          "date": "2016-12",
+          "eps_without_nri": 3.53,
+          "book_value_per_share": 43.1434
+        },
+        {
+          "date": "2017-12",
+          "eps_without_nri": 5.11,
+          "book_value_per_share": 46.9437
+        },
+        {
+          "date": "2018-12",
+          "eps_without_nri": 6.63,
+          "book_value_per_share": 48.8872
+        },
+        {
+          "date": "2019-12",
+          "eps_without_nri": 7.03,
+          "book_value_per_share": 52.1246
+        },
+        {
+          "date": "2020-12",
+          "eps_without_nri": 6.19,
+          "book_value_per_share": 59.1321
+        },
+        {
+          "date": "2021-12",
+          "eps_without_nri": 8.95,
+          "book_value_per_share": 61.6938
+        },
+        {
+          "date": "2022-12",
+          "eps_without_nri": 7.68,
+          "book_value_per_share": 53.0625
+        },
+        {
+          "date": "2023-12",
+          "eps_without_nri": 8.02,
+          "book_value_per_share": 61.5475
+        },
+        {
+          "date": "2024-12",
+          "eps_without_nri": 8.14,
+          "book_value_per_share": 69.9571
+        },
+        {
+          "date": "2025-12",
+          "eps_without_nri": 9.17,
+          "book_value_per_share": 77.3075
+        }
+      ]
+    },
+    {
+      "symbol": "NASDAQ:CBSH",
+      "inputs": {
+        "base": 3.7421,
+        "tangibleBook": 25.8195,
+        "growth": 6.11,
+        "discountRate": 10.98,
+        "terminalGrowthRate": 4,
+        "residualFadeYears": 15,
+        "latestFyEps": 4.04,
+        "epsLatest": 4.04
+      },
+      "annual": [
+        {
+          "date": "2016-12",
+          "eps_without_nri": 2.37,
+          "book_value_per_share": 16.64
+        },
+        {
+          "date": "2017-12",
+          "eps_without_nri": 2.62,
+          "book_value_per_share": 18.1669
+        },
+        {
+          "date": "2018-12",
+          "eps_without_nri": 3.43,
+          "book_value_per_share": 19.7054
+        },
+        {
+          "date": "2019-12",
+          "eps_without_nri": 3.25,
+          "book_value_per_share": 21.1224
+        },
+        {
+          "date": "2020-12",
+          "eps_without_nri": 2.64,
+          "book_value_per_share": 22.9579
+        },
+        {
+          "date": "2021-12",
+          "eps_without_nri": 3.91,
+          "book_value_per_share": 23.2687
+        },
+        {
+          "date": "2022-12",
+          "eps_without_nri": 3.5,
+          "book_value_per_share": 16.4416
+        },
+        {
+          "date": "2023-12",
+          "eps_without_nri": 3.3,
+          "book_value_per_share": 19.8049
+        },
+        {
+          "date": "2024-12",
+          "eps_without_nri": 3.69,
+          "book_value_per_share": 22.4101
+        },
+        {
+          "date": "2025-12",
+          "eps_without_nri": 4.04,
+          "book_value_per_share": 25.8195
+        }
+      ]
+    },
+    {
+      "symbol": "NASDAQ:HBAN",
+      "inputs": {
+        "base": 1.3484,
+        "tangibleBook": 12.0943,
+        "growth": 7.92,
+        "discountRate": 10.98,
+        "terminalGrowthRate": 4,
+        "residualFadeYears": 14,
+        "latestFyEps": 1.39,
+        "epsLatest": 1.22
+      },
+      "annual": [
+        {
+          "date": "2016-12",
+          "eps_without_nri": 0.7,
+          "book_value_per_share": 8.6124
+        },
+        {
+          "date": "2017-12",
+          "eps_without_nri": 1,
+          "book_value_per_share": 7.4592
+        },
+        {
+          "date": "2018-12",
+          "eps_without_nri": 1.2,
+          "book_value_per_share": 7.9856
+        },
+        {
+          "date": "2019-12",
+          "eps_without_nri": 1.27,
+          "book_value_per_share": 9.0647
+        },
+        {
+          "date": "2020-12",
+          "eps_without_nri": 0.69,
+          "book_value_per_share": 10.4698
+        },
+        {
+          "date": "2021-12",
+          "eps_without_nri": 0.9,
+          "book_value_per_share": 10.6518
+        },
+        {
+          "date": "2022-12",
+          "eps_without_nri": 1.45,
+          "book_value_per_share": 8.166
+        },
+        {
+          "date": "2023-12",
+          "eps_without_nri": 1.24,
+          "book_value_per_share": 9.2976
+        },
+        {
+          "date": "2024-12",
+          "eps_without_nri": 1.22,
+          "book_value_per_share": 9.5385
+        },
+        {
+          "date": "2025-12",
+          "eps_without_nri": 1.39,
+          "book_value_per_share": 12.0943
+        }
+      ]
+    },
+    {
+      "symbol": "NASDAQ:NTRS",
+      "inputs": {
+        "base": 8.1831,
+        "tangibleBook": 63.6943,
+        "growth": 8.14,
+        "discountRate": 10.98,
+        "terminalGrowthRate": 4,
+        "residualFadeYears": 12,
+        "latestFyEps": 8.74,
+        "epsLatest": 9.55
+      },
+      "annual": [
+        {
+          "date": "2016-12",
+          "eps_without_nri": 4.32,
+          "book_value_per_share": 40.1883
+        },
+        {
+          "date": "2017-12",
+          "eps_without_nri": 4.92,
+          "book_value_per_share": 41.1453
+        },
+        {
+          "date": "2018-12",
+          "eps_without_nri": 6.64,
+          "book_value_per_share": 43.2112
+        },
+        {
+          "date": "2019-12",
+          "eps_without_nri": 6.63,
+          "book_value_per_share": 47.6041
+        },
+        {
+          "date": "2020-12",
+          "eps_without_nri": 5.46,
+          "book_value_per_share": 52.5391
+        },
+        {
+          "date": "2021-12",
+          "eps_without_nri": 7.14,
+          "book_value_per_share": 54.1438
+        },
+        {
+          "date": "2022-12",
+          "eps_without_nri": 6.14,
+          "book_value_per_share": 50.5977
+        },
+        {
+          "date": "2023-12",
+          "eps_without_nri": 5.08,
+          "book_value_per_share": 53.9381
+        },
+        {
+          "date": "2024-12",
+          "eps_without_nri": 9.77,
+          "book_value_per_share": 59.9073
+        },
+        {
+          "date": "2025-12",
+          "eps_without_nri": 8.74,
+          "book_value_per_share": 63.6943
+        }
+      ]
+    },
+    {
+      "symbol": "NASDAQ:UMBF",
+      "inputs": {
+        "base": 8.8738,
+        "tangibleBook": 73.2588,
+        "growth": 9.39,
+        "discountRate": 10.98,
+        "terminalGrowthRate": 4,
+        "residualFadeYears": 15,
+        "latestFyEps": 9.29,
+        "epsLatest": 13.22
+      },
+      "annual": [
+        {
+          "date": "2016-12",
+          "eps_without_nri": 3.22,
+          "book_value_per_share": 35.9399
+        },
+        {
+          "date": "2017-12",
+          "eps_without_nri": 4.96,
+          "book_value_per_share": 40.2328
+        },
+        {
+          "date": "2018-12",
+          "eps_without_nri": 3.93,
+          "book_value_per_share": 41.2
+        },
+        {
+          "date": "2019-12",
+          "eps_without_nri": 4.96,
+          "book_value_per_share": 49.1597
+        },
+        {
+          "date": "2020-12",
+          "eps_without_nri": 5.93,
+          "book_value_per_share": 58.4785
+        },
+        {
+          "date": "2021-12",
+          "eps_without_nri": 7.24,
+          "book_value_per_share": 61.2472
+        },
+        {
+          "date": "2022-12",
+          "eps_without_nri": 8.86,
+          "book_value_per_share": 49.254
+        },
+        {
+          "date": "2023-12",
+          "eps_without_nri": 7.18,
+          "book_value_per_share": 58.1817
+        },
+        {
+          "date": "2024-12",
+          "eps_without_nri": 8.99,
+          "book_value_per_share": 65.5518
+        },
+        {
+          "date": "2025-12",
+          "eps_without_nri": 9.29,
+          "book_value_per_share": 73.2588
+        }
+      ]
+    },
+    {
+      "symbol": "NASDAQ:VLY",
+      "inputs": {
+        "base": 0.9373,
+        "tangibleBook": 10.3539,
+        "growth": 1.66,
+        "discountRate": 10.98,
+        "terminalGrowthRate": 4,
+        "residualFadeYears": 10,
+        "latestFyEps": 1.01,
+        "epsLatest": 1.26
+      },
+      "annual": [
+        {
+          "date": "2016-12",
+          "eps_without_nri": 0.63,
+          "book_value_per_share": 6.4287
+        },
+        {
+          "date": "2017-12",
+          "eps_without_nri": 0.58,
+          "book_value_per_share": 6.7954
+        },
+        {
+          "date": "2018-12",
+          "eps_without_nri": 0.75,
+          "book_value_per_share": 6.579
+        },
+        {
+          "date": "2019-12",
+          "eps_without_nri": 0.87,
+          "book_value_per_share": 8.5964
+        },
+        {
+          "date": "2020-12",
+          "eps_without_nri": 0.93,
+          "book_value_per_share": 7.7503
+        },
+        {
+          "date": "2021-12",
+          "eps_without_nri": 1.12,
+          "book_value_per_share": 8.6695
+        },
+        {
+          "date": "2022-12",
+          "eps_without_nri": 1.14,
+          "book_value_per_share": 8.8853
+        },
+        {
+          "date": "2023-12",
+          "eps_without_nri": 0.95,
+          "book_value_per_share": 9.1746
+        },
+        {
+          "date": "2024-12",
+          "eps_without_nri": 0.69,
+          "book_value_per_share": 10.4973
+        },
+        {
+          "date": "2025-12",
+          "eps_without_nri": 1.01,
+          "book_value_per_share": 10.3539
+        }
+      ]
+    },
+    {
+      "symbol": "NYSE:ALLY",
+      "inputs": {
+        "base": 2.3754,
+        "tangibleBook": 48.9006,
+        "growth": 0,
+        "discountRate": 10.98,
+        "terminalGrowthRate": 4,
+        "residualFadeYears": 10,
+        "latestFyEps": 2.37,
+        "epsLatest": 4.37
+      },
+      "annual": [
+        {
+          "date": "2016-12",
+          "eps_without_nri": 2.15,
+          "book_value_per_share": 27.1205
+        },
+        {
+          "date": "2017-12",
+          "eps_without_nri": 2.04,
+          "book_value_per_share": 29.1073
+        },
+        {
+          "date": "2018-12",
+          "eps_without_nri": 2.95,
+          "book_value_per_share": 30.3241
+        },
+        {
+          "date": "2019-12",
+          "eps_without_nri": 4.34,
+          "book_value_per_share": 35.2913
+        },
+        {
+          "date": "2020-12",
+          "eps_without_nri": 2.88,
+          "book_value_per_share": 37.9474
+        },
+        {
+          "date": "2021-12",
+          "eps_without_nri": 8.22,
+          "book_value_per_share": 44.0851
+        },
+        {
+          "date": "2022-12",
+          "eps_without_nri": 5.03,
+          "book_value_per_share": 37.4699
+        },
+        {
+          "date": "2023-12",
+          "eps_without_nri": 2.77,
+          "book_value_per_share": 42.4763
+        },
+        {
+          "date": "2024-12",
+          "eps_without_nri": 1.8,
+          "book_value_per_share": 42.8746
+        },
+        {
+          "date": "2025-12",
+          "eps_without_nri": 2.37,
+          "book_value_per_share": 48.9006
+        }
+      ]
+    },
+    {
+      "symbol": "NYSE:AXP",
+      "inputs": {
+        "base": 14.1195,
+        "tangibleBook": 40.9655,
+        "growth": 10.04,
+        "discountRate": 10.98,
+        "terminalGrowthRate": 4,
+        "residualFadeYears": 15,
+        "latestFyEps": 15.38,
+        "epsLatest": 17.75
+      },
+      "annual": [
+        {
+          "date": "2019-12",
+          "eps_without_nri": 7.99,
+          "book_value_per_share": 23.4807
+        },
+        {
+          "date": "2020-12",
+          "eps_without_nri": 3.77,
+          "book_value_per_share": 23.4082
+        },
+        {
+          "date": "2021-12",
+          "eps_without_nri": 10.02,
+          "book_value_per_share": 23.0025
+        },
+        {
+          "date": "2022-12",
+          "eps_without_nri": 9.85,
+          "book_value_per_share": 27.6316
+        },
+        {
+          "date": "2023-12",
+          "eps_without_nri": 11.21,
+          "book_value_per_share": 32.7554
+        },
+        {
+          "date": "2024-12",
+          "eps_without_nri": 14.01,
+          "book_value_per_share": 36.4011
+        },
+        {
+          "date": "2025-12",
+          "eps_without_nri": 15.38,
+          "book_value_per_share": 40.9655
+        }
+      ]
+    },
+    {
+      "symbol": "NYSE:BAC",
+      "inputs": {
+        "base": 3.4164,
+        "tangibleBook": 30.2597,
+        "growth": 11,
+        "discountRate": 10.98,
+        "terminalGrowthRate": 4,
+        "residualFadeYears": 15,
+        "latestFyEps": 3.81,
+        "epsLatest": 3.81
+      },
+      "annual": [
+        {
+          "date": "2016-12",
+          "eps_without_nri": 1.49,
+          "book_value_per_share": 17.8717
+        },
+        {
+          "date": "2017-12",
+          "eps_without_nri": 1.56,
+          "book_value_per_share": 18.3881
+        },
+        {
+          "date": "2018-12",
+          "eps_without_nri": 2.61,
+          "book_value_per_share": 19.183
+        },
+        {
+          "date": "2019-12",
+          "eps_without_nri": 2.75,
+          "book_value_per_share": 20.7414
+        },
+        {
+          "date": "2020-12",
+          "eps_without_nri": 1.87,
+          "book_value_per_share": 22.9368
+        },
+        {
+          "date": "2021-12",
+          "eps_without_nri": 3.57,
+          "book_value_per_share": 23.2338
+        },
+        {
+          "date": "2022-12",
+          "eps_without_nri": 3.19,
+          "book_value_per_share": 24.7414
+        },
+        {
+          "date": "2023-12",
+          "eps_without_nri": 3.05,
+          "book_value_per_share": 27.1255
+        },
+        {
+          "date": "2024-12",
+          "eps_without_nri": 3.19,
+          "book_value_per_share": 28.0932
+        },
+        {
+          "date": "2025-12",
+          "eps_without_nri": 3.81,
+          "book_value_per_share": 30.2597
+        }
+      ]
+    },
+    {
+      "symbol": "NYSE:BNY",
+      "inputs": {
+        "base": 6.0406,
+        "tangibleBook": 35.0654,
+        "growth": 9.95,
+        "discountRate": 10.98,
+        "terminalGrowthRate": 4,
+        "residualFadeYears": 13,
+        "latestFyEps": 7.4,
+        "epsLatest": 9.03
+      },
+      "annual": [
+        {
+          "date": "2016-12",
+          "eps_without_nri": 3.15,
+          "book_value_per_share": 17.2712
+        },
+        {
+          "date": "2017-12",
+          "eps_without_nri": 3.72,
+          "book_value_per_share": 19.7945
+        },
+        {
+          "date": "2018-12",
+          "eps_without_nri": 4.04,
+          "book_value_per_share": 20.026
+        },
+        {
+          "date": "2019-12",
+          "eps_without_nri": 4.51,
+          "book_value_per_share": 22.3643
+        },
+        {
+          "date": "2020-12",
+          "eps_without_nri": 3.83,
+          "book_value_per_share": 28.4993
+        },
+        {
+          "date": "2021-12",
+          "eps_without_nri": 4.14,
+          "book_value_per_share": 26.4177
+        },
+        {
+          "date": "2022-12",
+          "eps_without_nri": 2.88,
+          "book_value_per_share": 26.4717
+        },
+        {
+          "date": "2023-12",
+          "eps_without_nri": 3.89,
+          "book_value_per_share": 27.5515
+        },
+        {
+          "date": "2024-12",
+          "eps_without_nri": 5.8,
+          "book_value_per_share": 29.7126
+        },
+        {
+          "date": "2025-12",
+          "eps_without_nri": 7.4,
+          "book_value_per_share": 35.0654
+        }
+      ]
+    },
+    {
+      "symbol": "NYSE:C",
+      "inputs": {
+        "base": 6.3313,
+        "tangibleBook": 101.671,
+        "growth": 4.46,
+        "discountRate": 10.98,
+        "terminalGrowthRate": 4,
+        "residualFadeYears": 10,
+        "latestFyEps": 6.99,
+        "epsLatest": 6.99
+      },
+      "annual": [
+        {
+          "date": "2016-12",
+          "eps_without_nri": 4.72,
+          "book_value_per_share": 69.0268
+        },
+        {
+          "date": "2017-12",
+          "eps_without_nri": -2.98,
+          "book_value_per_share": 64.5803
+        },
+        {
+          "date": "2018-12",
+          "eps_without_nri": 6.68,
+          "book_value_per_share": 68.0648
+        },
+        {
+          "date": "2019-12",
+          "eps_without_nri": 8.04,
+          "book_value_per_share": 73.72
+        },
+        {
+          "date": "2020-12",
+          "eps_without_nri": 4.72,
+          "book_value_per_share": 82.5588
+        },
+        {
+          "date": "2021-12",
+          "eps_without_nri": 10.14,
+          "book_value_per_share": 86.3072
+        },
+        {
+          "date": "2022-12",
+          "eps_without_nri": 7,
+          "book_value_per_share": 90.4745
+        },
+        {
+          "date": "2023-12",
+          "eps_without_nri": 4.04,
+          "book_value_per_share": 92.9195
+        },
+        {
+          "date": "2024-12",
+          "eps_without_nri": 5.94,
+          "book_value_per_share": 95.6507
+        },
+        {
+          "date": "2025-12",
+          "eps_without_nri": 6.99,
+          "book_value_per_share": 101.671
+        }
+      ]
+    },
+    {
+      "symbol": "NYSE:CFG",
+      "inputs": {
+        "base": 3.6113,
+        "tangibleBook": 41.2346,
+        "growth": 7.76,
+        "discountRate": 10.98,
+        "terminalGrowthRate": 4,
+        "residualFadeYears": 10,
+        "latestFyEps": 3.86,
+        "epsLatest": 4.95
+      },
+      "annual": [
+        {
+          "date": "2016-12",
+          "eps_without_nri": 1.97,
+          "book_value_per_share": 24.5662
+        },
+        {
+          "date": "2017-12",
+          "eps_without_nri": 3.25,
+          "book_value_per_share": 26.5662
+        },
+        {
+          "date": "2018-12",
+          "eps_without_nri": 3.52,
+          "book_value_per_share": 28.8554
+        },
+        {
+          "date": "2019-12",
+          "eps_without_nri": 3.81,
+          "book_value_per_share": 33.4409
+        },
+        {
+          "date": "2020-12",
+          "eps_without_nri": 2.22,
+          "book_value_per_share": 36.3534
+        },
+        {
+          "date": "2021-12",
+          "eps_without_nri": 5.16,
+          "book_value_per_share": 37.994
+        },
+        {
+          "date": "2022-12",
+          "eps_without_nri": 4.1,
+          "book_value_per_share": 32.0634
+        },
+        {
+          "date": "2023-12",
+          "eps_without_nri": 3.13,
+          "book_value_per_share": 33.5583
+        },
+        {
+          "date": "2024-12",
+          "eps_without_nri": 3.03,
+          "book_value_per_share": 35.1062
+        },
+        {
+          "date": "2025-12",
+          "eps_without_nri": 3.86,
+          "book_value_per_share": 41.2346
+        }
+      ]
+    },
+    {
+      "symbol": "NYSE:COF",
+      "inputs": {
+        "base": 8.1172,
+        "tangibleBook": 135.7972,
+        "growth": 0,
+        "discountRate": 10.98,
+        "terminalGrowthRate": 4,
+        "residualFadeYears": 10,
+        "latestFyEps": 4.03,
+        "epsLatest": 17.45
+      },
+      "annual": [
+        {
+          "date": "2016-12",
+          "eps_without_nri": 6.89,
+          "book_value_per_share": 64.7215
+        },
+        {
+          "date": "2017-12",
+          "eps_without_nri": 3.49,
+          "book_value_per_share": 69.1384
+        },
+        {
+          "date": "2018-12",
+          "eps_without_nri": 11.82,
+          "book_value_per_share": 76.3362
+        },
+        {
+          "date": "2019-12",
+          "eps_without_nri": 11.05,
+          "book_value_per_share": 91.9174
+        },
+        {
+          "date": "2020-12",
+          "eps_without_nri": 5.18,
+          "book_value_per_share": 99.0826
+        },
+        {
+          "date": "2021-12",
+          "eps_without_nri": 26.94,
+          "book_value_per_share": 103.8811
+        },
+        {
+          "date": "2022-12",
+          "eps_without_nri": 17.91,
+          "book_value_per_share": 95.7655
+        },
+        {
+          "date": "2023-12",
+          "eps_without_nri": 11.95,
+          "book_value_per_share": 111.4293
+        },
+        {
+          "date": "2024-12",
+          "eps_without_nri": 11.59,
+          "book_value_per_share": 118.6131
+        },
+        {
+          "date": "2025-12",
+          "eps_without_nri": 4.03,
+          "book_value_per_share": 135.7972
+        }
+      ]
+    },
+    {
+      "symbol": "NYSE:FITB",
+      "inputs": {
+        "base": 3.4161,
+        "tangibleBook": 24.8445,
+        "growth": 7.06,
+        "discountRate": 10.98,
+        "terminalGrowthRate": 4,
+        "residualFadeYears": 15,
+        "latestFyEps": 3.53,
+        "epsLatest": 2.98
+      },
+      "annual": [
+        {
+          "date": "2016-12",
+          "eps_without_nri": 1.91,
+          "book_value_per_share": 18.025
+        },
+        {
+          "date": "2017-12",
+          "eps_without_nri": 2.81,
+          "book_value_per_share": 18.534
+        },
+        {
+          "date": "2018-12",
+          "eps_without_nri": 3.06,
+          "book_value_per_share": 20.0324
+        },
+        {
+          "date": "2019-12",
+          "eps_without_nri": 3.33,
+          "book_value_per_share": 23.2618
+        },
+        {
+          "date": "2020-12",
+          "eps_without_nri": 1.83,
+          "book_value_per_share": 26.0012
+        },
+        {
+          "date": "2021-12",
+          "eps_without_nri": 3.73,
+          "book_value_per_share": 24.6626
+        },
+        {
+          "date": "2022-12",
+          "eps_without_nri": 3.35,
+          "book_value_per_share": 17.617
+        },
+        {
+          "date": "2023-12",
+          "eps_without_nri": 3.22,
+          "book_value_per_share": 20.5445
+        },
+        {
+          "date": "2024-12",
+          "eps_without_nri": 3.14,
+          "book_value_per_share": 21.2964
+        },
+        {
+          "date": "2025-12",
+          "eps_without_nri": 3.53,
+          "book_value_per_share": 24.8445
+        }
+      ]
+    },
+    {
+      "symbol": "NYSE:FNB",
+      "inputs": {
+        "base": 1.4102,
+        "tangibleBook": 11.7225,
+        "growth": 8.01,
+        "discountRate": 10.98,
+        "terminalGrowthRate": 4,
+        "residualFadeYears": 15,
+        "latestFyEps": 1.56,
+        "epsLatest": 1.7
+      },
+      "annual": [
+        {
+          "date": "2016-12",
+          "eps_without_nri": 0.78,
+          "book_value_per_share": 7.1531
+        },
+        {
+          "date": "2017-12",
+          "eps_without_nri": 0.63,
+          "book_value_per_share": 6.8058
+        },
+        {
+          "date": "2018-12",
+          "eps_without_nri": 1.12,
+          "book_value_per_share": 6.9835
+        },
+        {
+          "date": "2019-12",
+          "eps_without_nri": 1.16,
+          "book_value_per_share": 7.8329
+        },
+        {
+          "date": "2020-12",
+          "eps_without_nri": 0.85,
+          "book_value_per_share": 8.1201
+        },
+        {
+          "date": "2021-12",
+          "eps_without_nri": 1.23,
+          "book_value_per_share": 8.798
+        },
+        {
+          "date": "2022-12",
+          "eps_without_nri": 1.22,
+          "book_value_per_share": 8.7191
+        },
+        {
+          "date": "2023-12",
+          "eps_without_nri": 1.31,
+          "book_value_per_share": 9.6556
+        },
+        {
+          "date": "2024-12",
+          "eps_without_nri": 1.27,
+          "book_value_per_share": 10.4043
+        },
+        {
+          "date": "2025-12",
+          "eps_without_nri": 1.56,
+          "book_value_per_share": 11.7225
+        }
+      ]
+    },
+    {
+      "symbol": "NYSE:HOMB",
+      "inputs": {
+        "base": 2.1536,
+        "tangibleBook": 14.502,
+        "growth": 7.47,
+        "discountRate": 10.98,
+        "terminalGrowthRate": 4,
+        "residualFadeYears": 15,
+        "latestFyEps": 2.41,
+        "epsLatest": 2.45
+      },
+      "annual": [
+        {
+          "date": "2016-12",
+          "eps_without_nri": 1.26,
+          "book_value_per_share": 6.6177
+        },
+        {
+          "date": "2017-12",
+          "eps_without_nri": 0.89,
+          "book_value_per_share": 8.0975
+        },
+        {
+          "date": "2018-12",
+          "eps_without_nri": 1.73,
+          "book_value_per_share": 7.745
+        },
+        {
+          "date": "2019-12",
+          "eps_without_nri": 1.73,
+          "book_value_per_share": 9.0376
+        },
+        {
+          "date": "2020-12",
+          "eps_without_nri": 1.3,
+          "book_value_per_share": 9.6872
+        },
+        {
+          "date": "2021-12",
+          "eps_without_nri": 1.94,
+          "book_value_per_share": 10.7223
+        },
+        {
+          "date": "2022-12",
+          "eps_without_nri": 1.57,
+          "book_value_per_share": 10.6126
+        },
+        {
+          "date": "2023-12",
+          "eps_without_nri": 1.94,
+          "book_value_per_share": 11.56
+        },
+        {
+          "date": "2024-12",
+          "eps_without_nri": 2.01,
+          "book_value_per_share": 12.6079
+        },
+        {
+          "date": "2025-12",
+          "eps_without_nri": 2.41,
+          "book_value_per_share": 14.502
+        }
+      ]
+    },
+    {
+      "symbol": "NYSE:JPM",
+      "inputs": {
+        "base": 18.9771,
+        "tangibleBook": 110.8779,
+        "growth": 13.93,
+        "discountRate": 10.98,
+        "terminalGrowthRate": 4,
+        "residualFadeYears": 15,
+        "latestFyEps": 20.02,
+        "epsLatest": 23.84
+      },
+      "annual": [
+        {
+          "date": "2016-12",
+          "eps_without_nri": 6.19,
+          "book_value_per_share": 56.6886
+        },
+        {
+          "date": "2017-12",
+          "eps_without_nri": 6.31,
+          "book_value_per_share": 58.2045
+        },
+        {
+          "date": "2018-12",
+          "eps_without_nri": 9,
+          "book_value_per_share": 61.2314
+        },
+        {
+          "date": "2019-12",
+          "eps_without_nri": 10.72,
+          "book_value_per_share": 66.0931
+        },
+        {
+          "date": "2020-12",
+          "eps_without_nri": 8.88,
+          "book_value_per_share": 74.5307
+        },
+        {
+          "date": "2021-12",
+          "eps_without_nri": 15.36,
+          "book_value_per_share": 80.5564
+        },
+        {
+          "date": "2022-12",
+          "eps_without_nri": 12.09,
+          "book_value_per_share": 80.7956
+        },
+        {
+          "date": "2023-12",
+          "eps_without_nri": 16.23,
+          "book_value_per_share": 92.8422
+        },
+        {
+          "date": "2024-12",
+          "eps_without_nri": 19.75,
+          "book_value_per_share": 100.9007
+        },
+        {
+          "date": "2025-12",
+          "eps_without_nri": 20.02,
+          "book_value_per_share": 110.8779
+        }
+      ]
+    },
+    {
+      "symbol": "NYSE:KEY",
+      "inputs": {
+        "base": 1.03,
+        "tangibleBook": 15.9035,
+        "growth": 3.66,
+        "discountRate": 10.98,
+        "terminalGrowthRate": 4,
+        "residualFadeYears": 10,
+        "latestFyEps": 1.52,
+        "epsLatest": 1.82
+      },
+      "annual": [
+        {
+          "date": "2016-12",
+          "eps_without_nri": 0.8,
+          "book_value_per_share": 13.2227
+        },
+        {
+          "date": "2017-12",
+          "eps_without_nri": 1.13,
+          "book_value_per_share": 11.0868
+        },
+        {
+          "date": "2018-12",
+          "eps_without_nri": 1.71,
+          "book_value_per_share": 12.1013
+        },
+        {
+          "date": "2019-12",
+          "eps_without_nri": 1.62,
+          "book_value_per_share": 14.0892
+        },
+        {
+          "date": "2020-12",
+          "eps_without_nri": 1.27,
+          "book_value_per_share": 15.52
+        },
+        {
+          "date": "2021-12",
+          "eps_without_nri": 2.63,
+          "book_value_per_share": 15.2494
+        },
+        {
+          "date": "2022-12",
+          "eps_without_nri": 1.93,
+          "book_value_per_share": 11.3691
+        },
+        {
+          "date": "2023-12",
+          "eps_without_nri": 0.88,
+          "book_value_per_share": 12.6828
+        },
+        {
+          "date": "2024-12",
+          "eps_without_nri": -0.32,
+          "book_value_per_share": 16.2149
+        },
+        {
+          "date": "2025-12",
+          "eps_without_nri": 1.52,
+          "book_value_per_share": 15.9035
+        }
+      ]
+    },
+    {
+      "symbol": "NYSE:MTB",
+      "inputs": {
+        "base": 15.8184,
+        "tangibleBook": 130.0326,
+        "growth": 9.07,
+        "discountRate": 10.98,
+        "terminalGrowthRate": 4,
+        "residualFadeYears": 15,
+        "latestFyEps": 17,
+        "epsLatest": 19.14
+      },
+      "annual": [
+        {
+          "date": "2016-12",
+          "eps_without_nri": 7.78,
+          "book_value_per_share": 74.9876
+        },
+        {
+          "date": "2017-12",
+          "eps_without_nri": 8.7,
+          "book_value_per_share": 75.9491
+        },
+        {
+          "date": "2018-12",
+          "eps_without_nri": 12.74,
+          "book_value_per_share": 75.0603
+        },
+        {
+          "date": "2019-12",
+          "eps_without_nri": 13.75,
+          "book_value_per_share": 82.5103
+        },
+        {
+          "date": "2020-12",
+          "eps_without_nri": 9.94,
+          "book_value_per_share": 89.9717
+        },
+        {
+          "date": "2021-12",
+          "eps_without_nri": 13.8,
+          "book_value_per_share": 103.297
+        },
+        {
+          "date": "2022-12",
+          "eps_without_nri": 11.53,
+          "book_value_per_share": 101.3168
+        },
+        {
+          "date": "2023-12",
+          "eps_without_nri": 15.79,
+          "book_value_per_share": 109.849
+        },
+        {
+          "date": "2024-12",
+          "eps_without_nri": 14.64,
+          "book_value_per_share": 122.3292
+        },
+        {
+          "date": "2025-12",
+          "eps_without_nri": 17,
+          "book_value_per_share": 130.0326
+        }
+      ]
+    },
+    {
+      "symbol": "NYSE:PB",
+      "inputs": {
+        "base": 5.2881,
+        "tangibleBook": 42.789,
+        "growth": 0.14,
+        "discountRate": 10.98,
+        "terminalGrowthRate": 4,
+        "residualFadeYears": 15,
+        "latestFyEps": 5.72,
+        "epsLatest": 5.48
+      },
+      "annual": [
+        {
+          "date": "2016-12",
+          "eps_without_nri": 3.94,
+          "book_value_per_share": 24.3353
+        },
+        {
+          "date": "2017-12",
+          "eps_without_nri": 3.92,
+          "book_value_per_share": 27.1209
+        },
+        {
+          "date": "2018-12",
+          "eps_without_nri": 4.61,
+          "book_value_per_share": 30.3504
+        },
+        {
+          "date": "2019-12",
+          "eps_without_nri": 4.52,
+          "book_value_per_share": 36.189
+        },
+        {
+          "date": "2020-12",
+          "eps_without_nri": 5.68,
+          "book_value_per_share": 30.366
+        },
+        {
+          "date": "2021-12",
+          "eps_without_nri": 5.05,
+          "book_value_per_share": 33.8228
+        },
+        {
+          "date": "2022-12",
+          "eps_without_nri": 5.73,
+          "book_value_per_share": 37.2952
+        },
+        {
+          "date": "2023-12",
+          "eps_without_nri": 4.51,
+          "book_value_per_share": 38.9577
+        },
+        {
+          "date": "2024-12",
+          "eps_without_nri": 5.05,
+          "book_value_per_share": 40.7297
+        },
+        {
+          "date": "2025-12",
+          "eps_without_nri": 5.72,
+          "book_value_per_share": 42.789
+        }
+      ]
+    },
+    {
+      "symbol": "NYSE:PNC",
+      "inputs": {
+        "base": 14.4453,
+        "tangibleBook": 125.447,
+        "growth": 0,
+        "discountRate": 10.98,
+        "terminalGrowthRate": 4,
+        "residualFadeYears": 15,
+        "latestFyEps": 16.59,
+        "epsLatest": 18.78
+      },
+      "annual": [
+        {
+          "date": "2016-12",
+          "eps_without_nri": 7.3,
+          "book_value_per_share": 75.502
+        },
+        {
+          "date": "2017-12",
+          "eps_without_nri": 10.36,
+          "book_value_per_share": 79.037
+        },
+        {
+          "date": "2018-12",
+          "eps_without_nri": 10.71,
+          "book_value_per_share": 82.0255
+        },
+        {
+          "date": "2019-12",
+          "eps_without_nri": 11.39,
+          "book_value_per_share": 89.5313
+        },
+        {
+          "date": "2020-12",
+          "eps_without_nri": 16.96,
+          "book_value_per_share": 104.9368
+        },
+        {
+          "date": "2021-12",
+          "eps_without_nri": 12.7,
+          "book_value_per_share": 105.1878
+        },
+        {
+          "date": "2022-12",
+          "eps_without_nri": 13.85,
+          "book_value_per_share": 84.5267
+        },
+        {
+          "date": "2023-12",
+          "eps_without_nri": 12.79,
+          "book_value_per_share": 100.2718
+        },
+        {
+          "date": "2024-12",
+          "eps_without_nri": 13.74,
+          "book_value_per_share": 108.8425
+        },
+        {
+          "date": "2025-12",
+          "eps_without_nri": 16.59,
+          "book_value_per_share": 125.447
+        }
+      ]
+    },
+    {
+      "symbol": "NYSE:PNFP",
+      "inputs": {
+        "base": 7.2117,
+        "tangibleBook": 66.4846,
+        "growth": 0,
+        "discountRate": 10.98,
+        "terminalGrowthRate": 4,
+        "residualFadeYears": 11,
+        "latestFyEps": 8.07,
+        "epsLatest": 8.07
+      },
+      "annual": [
+        {
+          "date": "2023-12",
+          "eps_without_nri": 7.14,
+          "book_value_per_share": 78.7473
+        },
+        {
+          "date": "2024-12",
+          "eps_without_nri": 5.96,
+          "book_value_per_share": 59.1355
+        },
+        {
+          "date": "2025-12",
+          "eps_without_nri": 8.07,
+          "book_value_per_share": 66.4846
+        }
+      ]
+    },
+    {
+      "symbol": "NYSE:RF",
+      "inputs": {
+        "base": 2.1733,
+        "tangibleBook": 14.6987,
+        "growth": 11.41,
+        "discountRate": 10.98,
+        "terminalGrowthRate": 4,
+        "residualFadeYears": 15,
+        "latestFyEps": 2.3,
+        "epsLatest": 2.55
+      },
+      "annual": [
+        {
+          "date": "2016-12",
+          "eps_without_nri": 0.87,
+          "book_value_per_share": 9.1507
+        },
+        {
+          "date": "2017-12",
+          "eps_without_nri": 1,
+          "book_value_per_share": 9.2746
+        },
+        {
+          "date": "2018-12",
+          "eps_without_nri": 1.54,
+          "book_value_per_share": 9.2069
+        },
+        {
+          "date": "2019-12",
+          "eps_without_nri": 1.5,
+          "book_value_per_share": 11.3564
+        },
+        {
+          "date": "2020-12",
+          "eps_without_nri": 1.03,
+          "book_value_per_share": 13.3046
+        },
+        {
+          "date": "2021-12",
+          "eps_without_nri": 2.49,
+          "book_value_per_share": 12.7487
+        },
+        {
+          "date": "2022-12",
+          "eps_without_nri": 2.28,
+          "book_value_per_share": 10.5786
+        },
+        {
+          "date": "2023-12",
+          "eps_without_nri": 2.11,
+          "book_value_per_share": 12.2505
+        },
+        {
+          "date": "2024-12",
+          "eps_without_nri": 1.93,
+          "book_value_per_share": 13.0468
+        },
+        {
+          "date": "2025-12",
+          "eps_without_nri": 2.3,
+          "book_value_per_share": 14.6987
+        }
+      ]
+    },
+    {
+      "symbol": "NYSE:SCHW",
+      "inputs": {
+        "base": 3.6622,
+        "tangibleBook": 16.717,
+        "growth": 15,
+        "discountRate": 10.98,
+        "terminalGrowthRate": 4,
+        "residualFadeYears": 15,
+        "latestFyEps": 4.65,
+        "epsLatest": 5.85
+      },
+      "annual": [
+        {
+          "date": "2016-12",
+          "eps_without_nri": 1.31,
+          "book_value_per_share": 11.2819
+        },
+        {
+          "date": "2017-12",
+          "eps_without_nri": 1.61,
+          "book_value_per_share": 12.7051
+        },
+        {
+          "date": "2018-12",
+          "eps_without_nri": 2.45,
+          "book_value_per_share": 14.1741
+        },
+        {
+          "date": "2019-12",
+          "eps_without_nri": 2.67,
+          "book_value_per_share": 15.447
+        },
+        {
+          "date": "2020-12",
+          "eps_without_nri": 2.12,
+          "book_value_per_share": 23.7749
+        },
+        {
+          "date": "2021-12",
+          "eps_without_nri": 2.83,
+          "book_value_per_share": 18.4133
+        },
+        {
+          "date": "2022-12",
+          "eps_without_nri": 3.5,
+          "book_value_per_share": 8.378
+        },
+        {
+          "date": "2023-12",
+          "eps_without_nri": 2.54,
+          "book_value_per_share": 11.331
+        },
+        {
+          "date": "2024-12",
+          "eps_without_nri": 2.99,
+          "book_value_per_share": 15.6385
+        },
+        {
+          "date": "2025-12",
+          "eps_without_nri": 4.65,
+          "book_value_per_share": 16.717
+        }
+      ]
+    },
+    {
+      "symbol": "NYSE:SSB",
+      "inputs": {
+        "base": 7.2707,
+        "tangibleBook": 54.9633,
+        "growth": 7.28,
+        "discountRate": 10.98,
+        "terminalGrowthRate": 4,
+        "residualFadeYears": 15,
+        "latestFyEps": 7.87,
+        "epsLatest": 9.39
+      },
+      "annual": [
+        {
+          "date": "2016-12",
+          "eps_without_nri": 4.18,
+          "book_value_per_share": 31.2317
+        },
+        {
+          "date": "2017-12",
+          "eps_without_nri": 2.93,
+          "book_value_per_share": 41.2922
+        },
+        {
+          "date": "2018-12",
+          "eps_without_nri": 4.86,
+          "book_value_per_share": 35.3626
+        },
+        {
+          "date": "2019-12",
+          "eps_without_nri": 5.36,
+          "book_value_per_share": 37.9428
+        },
+        {
+          "date": "2020-12",
+          "eps_without_nri": 2.19,
+          "book_value_per_share": 53.0546
+        },
+        {
+          "date": "2021-12",
+          "eps_without_nri": 6.71,
+          "book_value_per_share": 43.6427
+        },
+        {
+          "date": "2022-12",
+          "eps_without_nri": 6.6,
+          "book_value_per_share": 40.3742
+        },
+        {
+          "date": "2023-12",
+          "eps_without_nri": 6.46,
+          "book_value_per_share": 46.041
+        },
+        {
+          "date": "2024-12",
+          "eps_without_nri": 6.97,
+          "book_value_per_share": 50.8175
+        },
+        {
+          "date": "2025-12",
+          "eps_without_nri": 7.87,
+          "book_value_per_share": 54.9633
+        }
+      ]
+    },
+    {
+      "symbol": "NYSE:STT",
+      "inputs": {
+        "base": 8.1705,
+        "tangibleBook": 64.8642,
+        "growth": 7.34,
+        "discountRate": 10.98,
+        "terminalGrowthRate": 4,
+        "residualFadeYears": 15,
+        "latestFyEps": 9.4,
+        "epsLatest": 12.24
+      },
+      "annual": [
+        {
+          "date": "2016-12",
+          "eps_without_nri": 4.97,
+          "book_value_per_share": 34.4088
+        },
+        {
+          "date": "2017-12",
+          "eps_without_nri": 5.19,
+          "book_value_per_share": 38.4916
+        },
+        {
+          "date": "2018-12",
+          "eps_without_nri": 6.39,
+          "book_value_per_share": 39.636
+        },
+        {
+          "date": "2019-12",
+          "eps_without_nri": 5.38,
+          "book_value_per_share": 39.728
+        },
+        {
+          "date": "2020-12",
+          "eps_without_nri": 6.32,
+          "book_value_per_share": 46.7368
+        },
+        {
+          "date": "2021-12",
+          "eps_without_nri": 7.19,
+          "book_value_per_share": 50.0779
+        },
+        {
+          "date": "2022-12",
+          "eps_without_nri": 7.19,
+          "book_value_per_share": 43.6412
+        },
+        {
+          "date": "2023-12",
+          "eps_without_nri": 5.58,
+          "book_value_per_share": 45.528
+        },
+        {
+          "date": "2024-12",
+          "eps_without_nri": 8.21,
+          "book_value_per_share": 54.7471
+        },
+        {
+          "date": "2025-12",
+          "eps_without_nri": 9.4,
+          "book_value_per_share": 64.8642
+        }
+      ]
+    },
+    {
+      "symbol": "NYSE:TFC",
+      "inputs": {
+        "base": 2.84,
+        "tangibleBook": 35.9315,
+        "growth": 4.4,
+        "discountRate": 10.98,
+        "terminalGrowthRate": 4,
+        "residualFadeYears": 10,
+        "latestFyEps": 3.82,
+        "epsLatest": 3.88
+      },
+      "annual": [
+        {
+          "date": "2016-12",
+          "eps_without_nri": 1.385,
+          "book_value_per_share": 11.9239
+        },
+        {
+          "date": "2017-12",
+          "eps_without_nri": 1.37,
+          "book_value_per_share": 11.9399
+        },
+        {
+          "date": "2018-12",
+          "eps_without_nri": 3.91,
+          "book_value_per_share": 12.5095
+        },
+        {
+          "date": "2019-12",
+          "eps_without_nri": 3.71,
+          "book_value_per_share": 24.0811
+        },
+        {
+          "date": "2020-12",
+          "eps_without_nri": 3.08,
+          "book_value_per_share": 32.0116
+        },
+        {
+          "date": "2021-12",
+          "eps_without_nri": 4.47,
+          "book_value_per_share": 29.4691
+        },
+        {
+          "date": "2022-12",
+          "eps_without_nri": 4.43,
+          "book_value_per_share": 25.1273
+        },
+        {
+          "date": "2023-12",
+          "eps_without_nri": -1.09,
+          "book_value_per_share": 30.172
+        },
+        {
+          "date": "2024-12",
+          "eps_without_nri": 3.36,
+          "book_value_per_share": 33.81
+        },
+        {
+          "date": "2025-12",
+          "eps_without_nri": 3.82,
+          "book_value_per_share": 35.9315
+        }
+      ]
+    },
+    {
+      "symbol": "NYSE:USB",
+      "inputs": {
+        "base": 4.0367,
+        "tangibleBook": 30.8806,
+        "growth": 4.02,
+        "discountRate": 10.98,
+        "terminalGrowthRate": 4,
+        "residualFadeYears": 15,
+        "latestFyEps": 4.62,
+        "epsLatest": 5.15
+      },
+      "annual": [
+        {
+          "date": "2016-12",
+          "eps_without_nri": 3.24,
+          "book_value_per_share": 20.4675
+        },
+        {
+          "date": "2017-12",
+          "eps_without_nri": 3.51,
+          "book_value_per_share": 21.9869
+        },
+        {
+          "date": "2018-12",
+          "eps_without_nri": 4.14,
+          "book_value_per_share": 23.746
+        },
+        {
+          "date": "2019-12",
+          "eps_without_nri": 4.16,
+          "book_value_per_share": 25.019
+        },
+        {
+          "date": "2020-12",
+          "eps_without_nri": 3.06,
+          "book_value_per_share": 27.1146
+        },
+        {
+          "date": "2021-12",
+          "eps_without_nri": 5.1,
+          "book_value_per_share": 27.7765
+        },
+        {
+          "date": "2022-12",
+          "eps_without_nri": 3.69,
+          "book_value_per_share": 21.2779
+        },
+        {
+          "date": "2023-12",
+          "eps_without_nri": 3.27,
+          "book_value_per_share": 24.1076
+        },
+        {
+          "date": "2024-12",
+          "eps_without_nri": 3.79,
+          "book_value_per_share": 26.2377
+        },
+        {
+          "date": "2025-12",
+          "eps_without_nri": 4.62,
+          "book_value_per_share": 30.8806
+        }
+      ]
+    },
+    {
+      "symbol": "NYSE:WAL",
+      "inputs": {
+        "base": 7.98,
+        "tangibleBook": 63.9635,
+        "growth": 11.61,
+        "discountRate": 10.98,
+        "terminalGrowthRate": 4,
+        "residualFadeYears": 15,
+        "latestFyEps": 8.73,
+        "epsLatest": 9.02
+      },
+      "annual": [
+        {
+          "date": "2016-12",
+          "eps_without_nri": 2.5,
+          "book_value_per_share": 15.3018
+        },
+        {
+          "date": "2017-12",
+          "eps_without_nri": 3.1,
+          "book_value_per_share": 18.3748
+        },
+        {
+          "date": "2018-12",
+          "eps_without_nri": 4.14,
+          "book_value_per_share": 21.9692
+        },
+        {
+          "date": "2019-12",
+          "eps_without_nri": 4.84,
+          "book_value_per_share": 26.3689
+        },
+        {
+          "date": "2020-12",
+          "eps_without_nri": 5.04,
+          "book_value_per_share": 30.999
+        },
+        {
+          "date": "2021-12",
+          "eps_without_nri": 8.67,
+          "book_value_per_share": 41.9032
+        },
+        {
+          "date": "2022-12",
+          "eps_without_nri": 9.7,
+          "book_value_per_share": 43.4572
+        },
+        {
+          "date": "2023-12",
+          "eps_without_nri": 6.54,
+          "book_value_per_share": 49.8562
+        },
+        {
+          "date": "2024-12",
+          "eps_without_nri": 7.09,
+          "book_value_per_share": 55.3339
+        },
+        {
+          "date": "2025-12",
+          "eps_without_nri": 8.73,
+          "book_value_per_share": 63.9635
+        }
+      ]
+    },
+    {
+      "symbol": "NYSE:WFC",
+      "inputs": {
+        "base": 5.5439,
+        "tangibleBook": 48.7527,
+        "growth": 5.13,
+        "discountRate": 10.98,
+        "terminalGrowthRate": 4,
+        "residualFadeYears": 13,
+        "latestFyEps": 6.26,
+        "epsLatest": 7.09
+      },
+      "annual": [
+        {
+          "date": "2016-12",
+          "eps_without_nri": 3.99,
+          "book_value_per_share": 33.2183
+        },
+        {
+          "date": "2017-12",
+          "eps_without_nri": 4.1,
+          "book_value_per_share": 35.5685
+        },
+        {
+          "date": "2018-12",
+          "eps_without_nri": 4.28,
+          "book_value_per_share": 34.8586
+        },
+        {
+          "date": "2019-12",
+          "eps_without_nri": 4.09,
+          "book_value_per_share": 36.0327
+        },
+        {
+          "date": "2020-12",
+          "eps_without_nri": 0.43,
+          "book_value_per_share": 37.9667
+        },
+        {
+          "date": "2021-12",
+          "eps_without_nri": 5.08,
+          "book_value_per_share": 39.8489
+        },
+        {
+          "date": "2022-12",
+          "eps_without_nri": 3.27,
+          "book_value_per_share": 40.5833
+        },
+        {
+          "date": "2023-12",
+          "eps_without_nri": 4.83,
+          "book_value_per_share": 43.6157
+        },
+        {
+          "date": "2024-12",
+          "eps_without_nri": 5.37,
+          "book_value_per_share": 44.9588
+        },
+        {
+          "date": "2025-12",
+          "eps_without_nri": 6.26,
+          "book_value_per_share": 48.7527
+        }
+      ]
+    },
+    {
+      "symbol": "SHSE:600000",
+      "inputs": {
+        "base": 1.3367,
+        "tangibleBook": 22.8,
+        "growth": 0,
+        "discountRate": 10,
+        "terminalGrowthRate": 3,
+        "residualFadeYears": 10,
+        "latestFyEps": 1.53,
+        "epsLatest": 1.41
+      },
+      "annual": [
+        {
+          "date": "2017-12",
+          "eps_without_nri": 1.83,
+          "book_value_per_share": 13.47
+        },
+        {
+          "date": "2018-12",
+          "eps_without_nri": 1.84,
+          "book_value_per_share": 15.05
+        },
+        {
+          "date": "2019-12",
+          "eps_without_nri": 1.9,
+          "book_value_per_share": 16.83
+        },
+        {
+          "date": "2020-12",
+          "eps_without_nri": 1.87,
+          "book_value_per_share": 18
+        },
+        {
+          "date": "2021-12",
+          "eps_without_nri": 1.61,
+          "book_value_per_share": 19.08
+        },
+        {
+          "date": "2022-12",
+          "eps_without_nri": 1.55,
+          "book_value_per_share": 20.03
+        },
+        {
+          "date": "2023-12",
+          "eps_without_nri": 0.97,
+          "book_value_per_share": 20.95
+        },
+        {
+          "date": "2024-12",
+          "eps_without_nri": 1.32,
+          "book_value_per_share": 22.36
+        },
+        {
+          "date": "2025-12",
+          "eps_without_nri": 1.53,
+          "book_value_per_share": 22.13
+        }
+      ]
+    },
+    {
+      "symbol": "SHSE:600016",
+      "inputs": {
+        "base": 0.6559,
+        "tangibleBook": 13.12,
+        "growth": 0,
+        "discountRate": 10,
+        "terminalGrowthRate": 3,
+        "residualFadeYears": 10,
+        "latestFyEps": 0.64,
+        "epsLatest": 0.53
+      },
+      "annual": [
+        {
+          "date": "2017-12",
+          "eps_without_nri": 1.12,
+          "book_value_per_share": 10.12
+        },
+        {
+          "date": "2018-12",
+          "eps_without_nri": 1.14,
+          "book_value_per_share": 9.37
+        },
+        {
+          "date": "2019-12",
+          "eps_without_nri": 1.21,
+          "book_value_per_share": 10.26
+        },
+        {
+          "date": "2020-12",
+          "eps_without_nri": 0.71,
+          "book_value_per_share": 10.5
+        },
+        {
+          "date": "2021-12",
+          "eps_without_nri": 0.71,
+          "book_value_per_share": 11.06
+        },
+        {
+          "date": "2022-12",
+          "eps_without_nri": 0.71,
+          "book_value_per_share": 11.53
+        },
+        {
+          "date": "2023-12",
+          "eps_without_nri": 0.72,
+          "book_value_per_share": 12.1
+        },
+        {
+          "date": "2024-12",
+          "eps_without_nri": 0.64,
+          "book_value_per_share": 12.51
+        },
+        {
+          "date": "2025-12",
+          "eps_without_nri": 0.64,
+          "book_value_per_share": 12.9
+        }
+      ]
+    },
+    {
+      "symbol": "SHSE:600036",
+      "inputs": {
+        "base": 5.7236,
+        "tangibleBook": 46.87,
+        "growth": 8.5,
+        "discountRate": 10,
+        "terminalGrowthRate": 3,
+        "residualFadeYears": 15,
+        "latestFyEps": 5.7,
+        "epsLatest": 5.84
+      },
+      "annual": [
+        {
+          "date": "2017-12",
+          "eps_without_nri": 2.77,
+          "book_value_per_share": 17.69
+        },
+        {
+          "date": "2018-12",
+          "eps_without_nri": 3.11,
+          "book_value_per_share": 20.07
+        },
+        {
+          "date": "2019-12",
+          "eps_without_nri": 3.59,
+          "book_value_per_share": 22.89
+        },
+        {
+          "date": "2020-12",
+          "eps_without_nri": 3.79,
+          "book_value_per_share": 25.36
+        },
+        {
+          "date": "2021-12",
+          "eps_without_nri": 4.59,
+          "book_value_per_share": 29.01
+        },
+        {
+          "date": "2022-12",
+          "eps_without_nri": 5.25,
+          "book_value_per_share": 32.71
+        },
+        {
+          "date": "2023-12",
+          "eps_without_nri": 5.61,
+          "book_value_per_share": 36.71
+        },
+        {
+          "date": "2024-12",
+          "eps_without_nri": 5.65,
+          "book_value_per_share": 41.46
+        },
+        {
+          "date": "2025-12",
+          "eps_without_nri": 5.7,
+          "book_value_per_share": 43.43
+        }
+      ]
+    },
+    {
+      "symbol": "SHSE:601166",
+      "inputs": {
+        "base": 3.5807,
+        "tangibleBook": 40.33,
+        "growth": 2.37,
+        "discountRate": 10,
+        "terminalGrowthRate": 3,
+        "residualFadeYears": 10,
+        "latestFyEps": 3.44,
+        "epsLatest": 3.36
+      },
+      "annual": [
+        {
+          "date": "2017-12",
+          "eps_without_nri": 2.69,
+          "book_value_per_share": 18.82
+        },
+        {
+          "date": "2018-12",
+          "eps_without_nri": 2.82,
+          "book_value_per_share": 21.18
+        },
+        {
+          "date": "2019-12",
+          "eps_without_nri": 3.08,
+          "book_value_per_share": 23.37
+        },
+        {
+          "date": "2020-12",
+          "eps_without_nri": 3.06,
+          "book_value_per_share": 25.5
+        },
+        {
+          "date": "2021-12",
+          "eps_without_nri": 3.75,
+          "book_value_per_share": 28.8
+        },
+        {
+          "date": "2022-12",
+          "eps_without_nri": 4.18,
+          "book_value_per_share": 31.79
+        },
+        {
+          "date": "2023-12",
+          "eps_without_nri": 3.48,
+          "book_value_per_share": 34.2
+        },
+        {
+          "date": "2024-12",
+          "eps_without_nri": 3.49,
+          "book_value_per_share": 36.88
+        },
+        {
+          "date": "2025-12",
+          "eps_without_nri": 3.44,
+          "book_value_per_share": 38.83
+        }
+      ]
+    },
+    {
+      "symbol": "SHSE:601288",
+      "inputs": {
+        "base": 0.7615,
+        "tangibleBook": 8.2765,
+        "growth": 3.77,
+        "discountRate": 10,
+        "terminalGrowthRate": 3,
+        "residualFadeYears": 10,
+        "latestFyEps": 0.78,
+        "epsLatest": 0.84
+      },
+      "annual": [
+        {
+          "date": "2017-12",
+          "eps_without_nri": 0.58,
+          "book_value_per_share": 4.15
+        },
+        {
+          "date": "2018-12",
+          "eps_without_nri": 0.59,
+          "book_value_per_share": 4.54
+        },
+        {
+          "date": "2019-12",
+          "eps_without_nri": 0.59,
+          "book_value_per_share": 5
+        },
+        {
+          "date": "2020-12",
+          "eps_without_nri": 0.59,
+          "book_value_per_share": 5.3857
+        },
+        {
+          "date": "2021-12",
+          "eps_without_nri": 0.65,
+          "book_value_per_share": 5.87
+        },
+        {
+          "date": "2022-12",
+          "eps_without_nri": 0.69,
+          "book_value_per_share": 6.37
+        },
+        {
+          "date": "2023-12",
+          "eps_without_nri": 0.72,
+          "book_value_per_share": 6.88
+        },
+        {
+          "date": "2024-12",
+          "eps_without_nri": 0.75,
+          "book_value_per_share": 7.4
+        },
+        {
+          "date": "2025-12",
+          "eps_without_nri": 0.78,
+          "book_value_per_share": 7.91
+        }
+      ]
+    },
+    {
+      "symbol": "SHSE:601328",
+      "inputs": {
+        "base": 1.1173,
+        "tangibleBook": 13.4385,
+        "growth": 1.96,
+        "discountRate": 10,
+        "terminalGrowthRate": 3,
+        "residualFadeYears": 10,
+        "latestFyEps": 1.08,
+        "epsLatest": 1.07
+      },
+      "annual": [
+        {
+          "date": "2017-12",
+          "eps_without_nri": 0.9,
+          "book_value_per_share": 8.23
+        },
+        {
+          "date": "2018-12",
+          "eps_without_nri": 0.95,
+          "book_value_per_share": 8.6
+        },
+        {
+          "date": "2019-12",
+          "eps_without_nri": 1,
+          "book_value_per_share": 9.34
+        },
+        {
+          "date": "2020-12",
+          "eps_without_nri": 0.98,
+          "book_value_per_share": 9.87
+        },
+        {
+          "date": "2021-12",
+          "eps_without_nri": 1.1,
+          "book_value_per_share": 10.64
+        },
+        {
+          "date": "2022-12",
+          "eps_without_nri": 1.12,
+          "book_value_per_share": 11.43
+        },
+        {
+          "date": "2023-12",
+          "eps_without_nri": 1.14,
+          "book_value_per_share": 12.3
+        },
+        {
+          "date": "2024-12",
+          "eps_without_nri": 1.15,
+          "book_value_per_share": 13.06
+        },
+        {
+          "date": "2025-12",
+          "eps_without_nri": 1.08,
+          "book_value_per_share": 12.93
+        }
+      ]
+    },
+    {
+      "symbol": "SHSE:601398",
+      "inputs": {
+        "base": 0.9888,
+        "tangibleBook": 11.2394,
+        "growth": 3.06,
+        "discountRate": 10,
+        "terminalGrowthRate": 3,
+        "residualFadeYears": 10,
+        "latestFyEps": 1,
+        "epsLatest": 1.05
+      },
+      "annual": [
+        {
+          "date": "2017-12",
+          "eps_without_nri": 0.78,
+          "book_value_per_share": 5.73
+        },
+        {
+          "date": "2018-12",
+          "eps_without_nri": 0.82,
+          "book_value_per_share": 6.3
+        },
+        {
+          "date": "2019-12",
+          "eps_without_nri": 0.86,
+          "book_value_per_share": 6.93
+        },
+        {
+          "date": "2020-12",
+          "eps_without_nri": 0.86,
+          "book_value_per_share": 7.48
+        },
+        {
+          "date": "2021-12",
+          "eps_without_nri": 0.94,
+          "book_value_per_share": 8.15
+        },
+        {
+          "date": "2022-12",
+          "eps_without_nri": 0.96,
+          "book_value_per_share": 8.81
+        },
+        {
+          "date": "2023-12",
+          "eps_without_nri": 0.97,
+          "book_value_per_share": 9.55
+        },
+        {
+          "date": "2024-12",
+          "eps_without_nri": 0.98,
+          "book_value_per_share": 10.23
+        },
+        {
+          "date": "2025-12",
+          "eps_without_nri": 1,
+          "book_value_per_share": 10.83
+        }
+      ]
+    },
+    {
+      "symbol": "SHSE:601939",
+      "inputs": {
+        "base": 1.312,
+        "tangibleBook": 14.051,
+        "growth": 3.86,
+        "discountRate": 10,
+        "terminalGrowthRate": 3,
+        "residualFadeYears": 10,
+        "latestFyEps": 1.3,
+        "epsLatest": 1.33
+      },
+      "annual": [
+        {
+          "date": "2017-12",
+          "eps_without_nri": 0.96,
+          "book_value_per_share": 6.86
+        },
+        {
+          "date": "2018-12",
+          "eps_without_nri": 1,
+          "book_value_per_share": 7.65
+        },
+        {
+          "date": "2019-12",
+          "eps_without_nri": 1.05,
+          "book_value_per_share": 8.39
+        },
+        {
+          "date": "2020-12",
+          "eps_without_nri": 1.07,
+          "book_value_per_share": 9.06
+        },
+        {
+          "date": "2021-12",
+          "eps_without_nri": 1.19,
+          "book_value_per_share": 9.95
+        },
+        {
+          "date": "2022-12",
+          "eps_without_nri": 1.28,
+          "book_value_per_share": 10.87
+        },
+        {
+          "date": "2023-12",
+          "eps_without_nri": 1.31,
+          "book_value_per_share": 11.8
+        },
+        {
+          "date": "2024-12",
+          "eps_without_nri": 1.31,
+          "book_value_per_share": 12.65
+        },
+        {
+          "date": "2025-12",
+          "eps_without_nri": 1.3,
+          "book_value_per_share": 13.24
+        }
+      ]
+    },
+    {
+      "symbol": "SHSE:601988",
+      "inputs": {
+        "base": 0.7428,
+        "tangibleBook": 8.6615,
+        "growth": 3.78,
+        "discountRate": 10,
+        "terminalGrowthRate": 3,
+        "residualFadeYears": 10,
+        "latestFyEps": 0.74,
+        "epsLatest": 0.74
+      },
+      "annual": [
+        {
+          "date": "2017-12",
+          "eps_without_nri": 0.55,
+          "book_value_per_share": 4.74
+        },
+        {
+          "date": "2018-12",
+          "eps_without_nri": 0.58,
+          "book_value_per_share": 5.14
+        },
+        {
+          "date": "2019-12",
+          "eps_without_nri": 0.61,
+          "book_value_per_share": 5.61
+        },
+        {
+          "date": "2020-12",
+          "eps_without_nri": 0.61,
+          "book_value_per_share": 5.98
+        },
+        {
+          "date": "2021-12",
+          "eps_without_nri": 0.7,
+          "book_value_per_share": 6.47
+        },
+        {
+          "date": "2022-12",
+          "eps_without_nri": 0.72,
+          "book_value_per_share": 6.99
+        },
+        {
+          "date": "2023-12",
+          "eps_without_nri": 0.73,
+          "book_value_per_share": 7.58
+        },
+        {
+          "date": "2024-12",
+          "eps_without_nri": 0.75,
+          "book_value_per_share": 8.18
+        },
+        {
+          "date": "2025-12",
+          "eps_without_nri": 0.74,
+          "book_value_per_share": 8.36
+        }
+      ]
+    },
+    {
+      "symbol": "SZSE:000001",
+      "inputs": {
+        "base": 2.1722,
+        "tangibleBook": 24.56,
+        "growth": 5.99,
+        "discountRate": 10,
+        "terminalGrowthRate": 3,
+        "residualFadeYears": 10,
+        "latestFyEps": 2.07,
+        "epsLatest": 2.14
+      },
+      "annual": [
+        {
+          "date": "2017-12",
+          "eps_without_nri": 1.3,
+          "book_value_per_share": 11.77
+        },
+        {
+          "date": "2018-12",
+          "eps_without_nri": 1.39,
+          "book_value_per_share": 12.82
+        },
+        {
+          "date": "2019-12",
+          "eps_without_nri": 1.53,
+          "book_value_per_share": 14.07
+        },
+        {
+          "date": "2020-12",
+          "eps_without_nri": 1.4,
+          "book_value_per_share": 15.16
+        },
+        {
+          "date": "2021-12",
+          "eps_without_nri": 1.72,
+          "book_value_per_share": 16.77
+        },
+        {
+          "date": "2022-12",
+          "eps_without_nri": 2.19,
+          "book_value_per_share": 18.8
+        },
+        {
+          "date": "2023-12",
+          "eps_without_nri": 2.25,
+          "book_value_per_share": 20.74
+        },
+        {
+          "date": "2024-12",
+          "eps_without_nri": 2.16,
+          "book_value_per_share": 21.89
+        },
+        {
+          "date": "2025-12",
+          "eps_without_nri": 2.07,
+          "book_value_per_share": 23.25
+        }
+      ]
+    }
+  ]
+}

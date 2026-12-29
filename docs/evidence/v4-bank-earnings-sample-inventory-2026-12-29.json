@@ -1,0 +1,600 @@
+{
+  "schemaVersion": 1,
+  "role": "v4-bank-earnings-fresh-sample-inventory",
+  "generatedAt": "2026-12-29",
+  "evidenceUse": "planning-inventory-only",
+  "confirmatory": false,
+  "publicClaimEffect": "none",
+  "notValidation": true,
+  "outcomeRead": false,
+  "dataScope": "Only committed entry-time metadata and the frozen pre-entry annual EPS/book history were used. No post-entry outcome, FY2027-FY2029 expected outcome, or refreshed public/data was read for this inventory.",
+  "hypothesis": {
+    "question": "Can normalized EPS beat last-FY EPS or the historical median at predicting the next complete fiscal year common earnings?",
+    "workingTargetDefinition": "Next complete fiscal year common EPS (net income attributable to common shareholders / common shares). The predictors are per-share, so this is the planning target. A total-dollar target would need a separate share forecast/conversion and design.",
+    "predictors": {
+      "normalized": "v4 normalized EPS",
+      "lastFy": "latest fiscal-year EPS",
+      "median": "median of the last five fiscal-year EPS values"
+    },
+    "baselines": [
+      "last fiscal-year EPS",
+      "five-year historical median EPS"
+    ],
+    "planningMmiPpOfOpeningBook": 0.5,
+    "mmiStatus": "planning assumption, not frozen as a gate",
+    "testPlan": {
+      "alpha": "one-sided 0.05",
+      "power": 0.8,
+      "pairedMetric": "absolute forecast error in common EPS divided by opening tangible book per share, in percentage points"
+    }
+  },
+  "whatThisDoesNotTest": {
+    "longRunReturnConvergence": "Needs a separate long-horizon total-return/realized-return design. A next-year EPS forecast result would not establish it.",
+    "tenYearFairValuePrecision": "Needs a separate complete ten-year valuation design with corporate actions and delisting coverage. This inventory does not estimate it.",
+    "restoringAutomaticScreening": "Signals remain paused. Restoration requires the separate pre-registered signal/qualification evidence and release decision, not this one-year earnings study."
+  },
+  "sampleInventory": {
+    "eligibleFreshMatureCohorts": 0,
+    "eligibleFreshMatureIssuers": 0,
+    "currentBankUniverse": {
+      "source": "scripts/research/v4-bank-residual-income-validation-ledger-2026-12-28.json",
+      "registrationId": "v4-bank-residual-income-validation-2026-12-28",
+      "generatedAt": "2026-12-28",
+      "issuerClusters": 42,
+      "modelCoveredIssuers": 41,
+      "listingRows": 47,
+      "modelCoveredListings": 46,
+      "duplicateListingRows": 5,
+      "maturity": "Not mature: entry is at the 2026-12-28 decision; the first complete post-entry fiscal year is FY2027. As of 2026-12-29 no such outcome exists.",
+      "freshness": "Withdrawn prospective registration; not scored.",
+      "eligible": false,
+      "reason": "Not mature. Also overlaps used issuers below and is below the planning n for a 0.50pp improvement against last FY.",
+      "currentUniverseOverlapWithHistoricalBankCohort": [
+        "BNY",
+        "CBSH",
+        "FITB",
+        "JPM",
+        "PB",
+        "RF",
+        "VLY"
+      ],
+      "currentUniverseOverlapWithBroadPanels": [
+        "AXP",
+        "JPM"
+      ],
+      "currentUniverseOverlapWith2015EntryFeatures": [
+        "AXP",
+        "BNY",
+        "CBSH",
+        "COF",
+        "FITB",
+        "JPM",
+        "PB",
+        "RF",
+        "STT",
+        "VLY"
+      ]
+    },
+    "historicalBankResidualCohort": {
+      "source": "scripts/research/v4-evidence/v4-bank-driver-historical-development-source-snapshot.json.gz",
+      "cohorts": [
+        "midcap-400-2014",
+        "midcap-400-2015",
+        "spy-500-2015"
+      ],
+      "issuers": 24,
+      "rows": 38,
+      "issuerTickers": [
+        "ASBC",
+        "BNY",
+        "BOH",
+        "BXS",
+        "CATY",
+        "CBSH",
+        "CFR",
+        "CYN",
+        "EWBC",
+        "FITB",
+        "FMER",
+        "FNFG",
+        "FULT",
+        "HBHC",
+        "IBOC",
+        "JPM",
+        "PB",
+        "RF",
+        "SIVB",
+        "SNV",
+        "TRMK",
+        "VLY",
+        "WABC",
+        "WBS"
+      ],
+      "maturity": "Mature at the historical diagnostic date.",
+      "freshness": "Consumed in v4 development and in the bank-driver historical diagnostic.",
+      "eligible": false,
+      "firstFiledBaseCoverage": {
+        "rows": 38,
+        "baseTceAvailableRows": 17,
+        "basePositiveTceRows": 17,
+        "baseNetIncomeAvailableRows": 31,
+        "note": "From the committed historical diagnostic. Target metrics start only from rows with positive base-year TCE."
+      }
+    },
+    "overlap": {
+      "matchingKey": "Ticker-level screening, not a registration-grade CIK/merger identity resolution.",
+      "currentUniverseWithHistoricalBankCohort": [
+        "BNY",
+        "CBSH",
+        "FITB",
+        "JPM",
+        "PB",
+        "RF",
+        "VLY"
+      ],
+      "bankSicCandidates2013to2015": 21,
+      "sicCandidatesInHistoricalBankCohort": [
+        "RF",
+        "BXS",
+        "CATY",
+        "CYN",
+        "CBSH",
+        "CFR",
+        "EWBC",
+        "PB",
+        "SIVB",
+        "TRMK",
+        "WABC"
+      ],
+      "sicCandidatesInCurrentUniverse": [
+        "HBAN",
+        "KEY",
+        "MTB",
+        "PNC",
+        "RF",
+        "NTRS",
+        "STT",
+        "COF",
+        "CBSH",
+        "PB"
+      ],
+      "sicCandidatesInBoth": [
+        "RF",
+        "CBSH",
+        "PB"
+      ],
+      "sicCandidatesInNeither": [
+        "BBT",
+        "CMA",
+        "STI"
+      ],
+      "note": "The 38-row historical financial-entry-sic roster is not a fresh 30-bank sample: 21 rows are SIC 6020-6022 bank names, of which 11 are in the consumed 24-bank residual cohort, 10 in the current universe, and 3 in neither."
+    },
+    "candidateFamilies": [
+      {
+        "name": "pit-panel-2006",
+        "file": "scripts/research/pit-panel-2006-issuer-cohort.json",
+        "asOf": "2006-12-29",
+        "issuers": 46,
+        "financialInstitutionFlagged": 0,
+        "currentUniverseOverlap": [
+          "AXP",
+          "JPM"
+        ],
+        "use": "consumed in v4 research or validation; not fresh"
+      },
+      {
+        "name": "pit-panel-2010",
+        "file": "scripts/research/pit-panel-2010-issuer-cohort.json",
+        "asOf": "2010-12-31",
+        "issuers": 46,
+        "financialInstitutionFlagged": 3,
+        "currentUniverseOverlap": [
+          "AXP",
+          "JPM"
+        ],
+        "use": "consumed in v4 research or validation; not fresh"
+      },
+      {
+        "name": "pit-panel-2011",
+        "file": "scripts/research/pit-panel-2011-issuer-cohort.json",
+        "asOf": "2011-12-30",
+        "issuers": 46,
+        "financialInstitutionFlagged": 4,
+        "currentUniverseOverlap": [
+          "AXP",
+          "JPM"
+        ],
+        "use": "consumed in v4 research or validation; not fresh"
+      },
+      {
+        "name": "pit-panel-2012",
+        "file": "scripts/research/pit-panel-2012-issuer-cohort.json",
+        "asOf": "2012-12-31",
+        "issuers": 46,
+        "financialInstitutionFlagged": 4,
+        "currentUniverseOverlap": [
+          "AXP",
+          "JPM"
+        ],
+        "use": "consumed in v4 research or validation; not fresh"
+      },
+      {
+        "name": "pit-panel-2013",
+        "file": "scripts/research/pit-panel-2013-issuer-cohort.json",
+        "asOf": "2013-12-31",
+        "issuers": 46,
+        "financialInstitutionFlagged": 4,
+        "currentUniverseOverlap": [
+          "AXP",
+          "JPM"
+        ],
+        "use": "consumed in v4 research or validation; not fresh"
+      },
+      {
+        "name": "pit-panel-2014",
+        "file": "scripts/research/pit-panel-2014-issuer-cohort.json",
+        "asOf": "2014-12-31",
+        "issuers": 46,
+        "financialInstitutionFlagged": 4,
+        "currentUniverseOverlap": [
+          "AXP",
+          "JPM"
+        ],
+        "use": "consumed in v4 research or validation; not fresh"
+      },
+      {
+        "name": "pit-panel-2015-expanded",
+        "file": "scripts/research/pit-panel-2015-expanded.json",
+        "asOf": "2015-10-30",
+        "issuers": 39,
+        "financialInstitutionFlagged": 5,
+        "currentUniverseOverlap": [
+          "AXP",
+          "JPM"
+        ],
+        "use": "consumed in v4 research or validation; not fresh"
+      },
+      {
+        "name": "v4-research-panel-2015",
+        "file": "scripts/research/v4-research-panel-2015.json",
+        "asOf": "2015-12-23",
+        "issuers": 30,
+        "financialInstitutionFlagged": 5,
+        "currentUniverseOverlap": [
+          "AXP",
+          "JPM"
+        ],
+        "use": "consumed in v4 research or validation; not fresh"
+      },
+      {
+        "name": "v4-final-holdout-2016",
+        "file": "scripts/research/v4-final-holdout-panel-2016.json",
+        "asOf": "2016-03-31",
+        "issuers": 36,
+        "financialInstitutionFlagged": 0,
+        "currentUniverseOverlap": [],
+        "use": "consumed in v4 research or validation; not fresh"
+      },
+      {
+        "name": "v4-diagnostic-2016",
+        "file": "scripts/research/v4-diagnostic-panel-2016.json",
+        "asOf": "2016-03-31",
+        "issuers": 36,
+        "financialInstitutionFlagged": 0,
+        "currentUniverseOverlap": [],
+        "use": "consumed in v4 research or validation; not fresh"
+      },
+      {
+        "name": "v4-research-holdout-2018",
+        "file": "scripts/research/v4-research-holdout-2018.json",
+        "asOf": "2018-12-18",
+        "issuers": 30,
+        "financialInstitutionFlagged": 5,
+        "currentUniverseOverlap": [
+          "AXP",
+          "JPM"
+        ],
+        "use": "consumed in v4 research or validation; not fresh"
+      },
+      {
+        "name": "midcap-400-2014",
+        "file": "scripts/research/v4-evidence/midcap-400-2014-v4-entry-features.json",
+        "decisionAt": "2014-01-30",
+        "rows": 225,
+        "residualModelRows": 26,
+        "currentUniverseOverlap": [
+          "CBSH",
+          "PB",
+          "VLY"
+        ],
+        "use": "consumed v4 entry features; the historical bank cohort is drawn from these rows"
+      },
+      {
+        "name": "midcap-400-2015",
+        "file": "scripts/research/v4-evidence/midcap-400-2015-v4-entry-features.json",
+        "decisionAt": "2016-01-25",
+        "rows": 235,
+        "residualModelRows": 22,
+        "currentUniverseOverlap": [
+          "CBSH",
+          "PB",
+          "VLY"
+        ],
+        "use": "consumed v4 entry features; the historical bank cohort is drawn from these rows"
+      },
+      {
+        "name": "spy-500-2015",
+        "file": "scripts/research/v4-evidence/spy-500-2015-v4-entry-features.json",
+        "decisionAt": "2015-12-01",
+        "rows": 229,
+        "residualModelRows": 15,
+        "currentUniverseOverlap": [
+          "AXP",
+          "BNY",
+          "COF",
+          "FITB",
+          "JPM",
+          "RF",
+          "STT"
+        ],
+        "use": "consumed v4 entry features; the historical bank cohort is drawn from these rows"
+      },
+      {
+        "name": "midcap-2016",
+        "source": "scripts/research/v4-evidence/midcap-400-v4-entry-replay-2016-partial.json",
+        "decisionAt": "2017-01-19",
+        "entryRows": 129,
+        "useStatus": "Already registered for V4.1 and used in the V4.4 feasibility/outcome-preview screen; not untouched.",
+        "eligible": false,
+        "reason": "Prior research/outcome-preview use; not a fresh cohort."
+      },
+      {
+        "name": "spy-2011-09-30",
+        "useStatus": "Used once in the V4.4 pre-registered one-shot test; not confirmed; consumed.",
+        "eligible": false
+      },
+      {
+        "name": "russell-1000-2015-release-sample",
+        "useStatus": "Locked and scored in the V4 release-sample validation; consumed.",
+        "eligible": false
+      },
+      {
+        "name": "2013-midcap-supplemental",
+        "useStatus": "Explicitly post-hoc/non-blind supplemental; consumed.",
+        "eligible": false
+      }
+    ],
+    "v4EntryFeatureUnion": {
+      "rows": 689,
+      "uniqueCiks": 547,
+      "use": "Consumed by v4 research; 24 residual-model bank issuers were selected from the historical cohort."
+    }
+  },
+  "firstFiledCoverage": {
+    "current42fy2025SourceAudit": {
+      "source": "docs/V4_BANK_RESIDUAL_INCOME_FY2025_SOURCE_FIELD_AUDIT_2026-12-28.md",
+      "issuers": 42,
+      "fields": {
+        "netIncomeToCommon": {
+          "direct": 30,
+          "derived": 1,
+          "requiresNote": 11
+        },
+        "tangibleCommonEquity": {
+          "direct": 0,
+          "derived": 28,
+          "requiresNote": 14
+        },
+        "commonDividendsPaid": {
+          "direct": 18,
+          "derived": 1,
+          "requiresNote": 23
+        },
+        "commonShareRepurchases": {
+          "direct": 29,
+          "derived": 0,
+          "requiresNote": 13
+        },
+        "commonShareIssuance": {
+          "direct": 10,
+          "derived": 5,
+          "requiresNote": 27
+        }
+      },
+      "allFiveStandardSourceComplete": 4,
+      "takeaway": "38 of 42 need at least one note-derived field. This is a data-acquisition cost, not evidence that a field is unavailable. The three-bank provenance report shows how to record the note source."
+    },
+    "threeBankMinimalProvenance": {
+      "source": "docs/evidence/v4-bank-first-filed-scoring-provenance-2026-12-29.json",
+      "banks": [
+        "NASDAQ:CBSH",
+        "NYSE:BNY",
+        "NYSE:PB"
+      ],
+      "scoreAmountRowsPerBank": 26,
+      "shareRowsPerBank": 6,
+      "allFiveScoreFieldsHaveFirstFiledSources": true,
+      "note": "Development-only on consumed banks; demonstrates first-filed source coverage, not fresh-sample coverage."
+    }
+  },
+  "sampleSizePlanning": {
+    "sourceFile": "scripts/research/v4-evidence/v4-bank-design-precheck-inputs-2026-12-28.json",
+    "inputSha256": "027e35b6344a29b574bd4fc1e11968aca0e4460887edd1c8e17b127ba0d65b05",
+    "proxy": "Recency-weighted five-year average of annual EPS with linear weights 1..5 at each bank's latest pseudo-entry. This is not the full v4 base: quality and trend adjustments are not applied.",
+    "pseudoBacktest": {
+      "bankCount": 40,
+      "excludedForFewerThanSixUsableYears": 1,
+      "targetDateDistribution": {
+        "2025-12": 40
+      },
+      "note": "Uses only pre-entry annual histories in the frozen 2026 input. Latest pseudo-entry predicts 2025 from 2020-2024. This is a working proxy, not a validation of the actual v4 normalized EPS and not a post-entry outcome test.",
+      "errorLevelsPp": {
+        "normalizedProxy": {
+          "n": 40,
+          "mean": 2.8472,
+          "median": 2.2643,
+          "sd": 2.868,
+          "p25": 0.9608,
+          "p75": 3.3458
+        },
+        "lastFy": {
+          "n": 40,
+          "mean": 2.2164,
+          "median": 1.7452,
+          "sd": 2.478,
+          "p25": 0.5164,
+          "p75": 2.7995
+        },
+        "median": {
+          "n": 40,
+          "mean": 2.881,
+          "median": 1.9308,
+          "sd": 3.2366,
+          "p25": 1.0947,
+          "p75": 3.2716
+        }
+      },
+      "pairedImprovementPp": {
+        "normalizedMinusLastFy": {
+          "n": 40,
+          "mean": -0.6308,
+          "median": -0.3486,
+          "sd": 2.1884,
+          "p25": -1.3324,
+          "p75": 0.0939
+        },
+        "normalizedMinusMedian": {
+          "n": 40,
+          "mean": 0.0338,
+          "median": 0.0163,
+          "sd": 1.0978,
+          "p25": -0.3004,
+          "p75": 0.2831
+        }
+      },
+      "weightSensitivityAtPlanningMmi": {
+        "equalWeightNormalized": {
+          "vsLastFy": {
+            "mean": -1.0615,
+            "sd": 2.93,
+            "requiredNOneSided05At0_5Pp": 213
+          },
+          "vsMedian": {
+            "mean": -0.3969,
+            "sd": 0.9022,
+            "requiredNOneSided05At0_5Pp": 21
+          }
+        }
+      }
+    },
+    "mmiReason": "0.50pp of opening tangible book per share is about 29% of the median last-FY absolute error (1.7452pp) in this proxy and below the 0.75-0.87pp median base-choice difference already in the design precheck. It is a planning assumption to be confirmed before any freeze.",
+    "requiredN80OneSided": {
+      "1": {
+        "vsLastFy": {
+          "oneSided05": 30,
+          "bonferroni025": 38
+        },
+        "vsMedian": {
+          "oneSided05": 8,
+          "bonferroni025": 10
+        }
+      },
+      "0.25": {
+        "vsLastFy": {
+          "oneSided05": 474,
+          "bonferroni025": 602
+        },
+        "vsMedian": {
+          "oneSided05": 120,
+          "bonferroni025": 152
+        }
+      },
+      "0.5": {
+        "vsLastFy": {
+          "oneSided05": 119,
+          "bonferroni025": 151
+        },
+        "vsMedian": {
+          "oneSided05": 30,
+          "bonferroni025": 38
+        }
+      },
+      "0.75": {
+        "vsLastFy": {
+          "oneSided05": 53,
+          "bonferroni025": 67
+        },
+        "vsMedian": {
+          "oneSided05": 14,
+          "bonferroni025": 17
+        }
+      },
+      "1.5": {
+        "vsLastFy": {
+          "oneSided05": 14,
+          "bonferroni025": 17
+        },
+        "vsMedian": {
+          "oneSided05": 4,
+          "bonferroni025": 5
+        }
+      }
+    },
+    "requiredNBonferroni025IfBothBaselines": {
+      "1": {
+        "vsLastFy": 38,
+        "vsMedian": 10
+      },
+      "0.25": {
+        "vsLastFy": 602,
+        "vsMedian": 152
+      },
+      "0.5": {
+        "vsLastFy": 151,
+        "vsMedian": 38
+      },
+      "0.75": {
+        "vsLastFy": 67,
+        "vsMedian": 17
+      },
+      "1.5": {
+        "vsLastFy": 17,
+        "vsMedian": 5
+      }
+    },
+    "currentSampleDetectableImprovementPp": {
+      "n41": {
+        "vsLastFy": 0.85,
+        "vsMedian": 0.43
+      },
+      "note": "At n=41 the proxy analysis can detect about 0.85pp against last FY or about 0.43pp against the median at 80% power, one-sided 5%."
+    },
+    "interpretation": "At the 0.50pp planning MMI, a last-FY comparison needs about 119 paired issuers (151 with a two-baseline Bonferroni correction). The median baseline alone needs about 30. The current 41 model-covered banks would not satisfy the last-FY requirement even if mature and fresh. The weighted normalized proxy did not outperform last FY on average (mean improvement -0.6308pp)."
+  },
+  "decision": {
+    "status": "stop-no-fresh-mature-independent-sample",
+    "eligibleFreshMatureIssuers": 0,
+    "freezeProtocol": false,
+    "score": false,
+    "restoreAutomaticScreening": false,
+    "summary": "Stop before protocol freezing and scoring. There is no eligible fresh mature bank cohort: the current universe is not mature and overlaps used issuers; historical cohorts are consumed; other known cohorts already had prior research/outcome-preview use. Under the planning proxy a 0.50pp improvement against last FY needs about 119 paired issuers, so a future source must be both fresh and large enough.",
+    "nextStep": "Source a new issuer-disjoint roster from a post-2018 decision date with complete first-filed FY+1 common earnings and shares. Freeze entry inputs before outcomes, then redo this inventory and power calculation before registering a protocol."
+  },
+  "limitations": [
+    "Repository-only inventory; no new external bank roster was acquired.",
+    "Ticker-level overlap is a screening, not registration-grade identity resolution.",
+    "Power inputs use a recency-weighted normalized EPS proxy and one pre-entry pseudo-year (typically 2024 to 2025), not actual post-entry outcomes.",
+    "The 0.50pp minimum meaningful improvement is a planning assumption, not a pre-registered gate.",
+    "No protocol, threshold, sample, public claim, signal state, or frozen verification was changed by this inventory."
+  ],
+  "sourceFiles": [
+    "docs/V4_V44_UNTOUCHED_COHORT_SCREEN_2026-12-21.md",
+    "docs/V4_V44_SPY2011_ONE_SHOT_RESULT_2026-12-22.md",
+    "docs/RELEASE_V4.md",
+    "docs/V4_BANK_DESIGN_PRECHECK_2026-12-28.md",
+    "docs/V4_BANK_RESIDUAL_INCOME_FY2025_SOURCE_FIELD_AUDIT_2026-12-28.md",
+    "docs/evidence/v4-bank-first-filed-scoring-provenance-2026-12-29.json",
+    "scripts/research/v4-evidence/v4-bank-design-precheck-inputs-2026-12-28.json"
+  ]
+}

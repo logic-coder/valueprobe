@@ -1,0 +1,825 @@
+{
+  "schemaVersion": 1,
+  "role": "v4-bank-first-filed-scoring-source-minimal",
+  "preparedAt": "2026-12-29",
+  "evidenceUse": "development-only",
+  "firstFilingRule": "For each issuer and fiscal year, use the earliest-filed Form 10-K for that fiscal year and fiscal year end; all components come from that accession. Later annual reports may repeat comparative columns, but those accessions are not used.",
+  "currency": "USD",
+  "scoreFields": [
+    "netIncomeToCommon",
+    "tangibleCommonEquity",
+    "commonDividendsPaid",
+    "commonShareRepurchases",
+    "commonShareIssuance",
+    "commonSharesOutstandingPeriodEnd"
+  ],
+  "banks": [
+    {
+      "symbol": "NASDAQ:CBSH",
+      "cik": 22356,
+      "name": "COMMERCE BANCSHARES, INC.",
+      "statementScale": 1000,
+      "statementUnit": "USD thousands",
+      "filings": {
+        "2014": {
+          "accession": "0000022356-15-000013",
+          "filed": "2015-02-24"
+        },
+        "2015": {
+          "accession": "0000022356-16-000058",
+          "filed": "2016-02-24"
+        },
+        "2016": {
+          "accession": "0000022356-17-000009",
+          "filed": "2017-02-23"
+        },
+        "2017": {
+          "accession": "0000022356-18-000015",
+          "filed": "2018-02-22"
+        },
+        "2018": {
+          "accession": "0000022356-19-000013",
+          "filed": "2019-02-21"
+        },
+        "2019": {
+          "accession": "0000022356-20-000009",
+          "filed": "2020-02-25"
+        }
+      },
+      "focus": [
+        "later annual-report comparative columns",
+        "stock dividends and share counts"
+      ],
+      "splitFactor": 1.2762815625000004,
+      "splitNote": "Five 5% stock dividends in 2015-2019 (1.05^5). Used only for a same-basis per-share growth comparison; period-end BVPS uses same-date actual shares without adjustment.",
+      "splitEvidence": "First-filed 10-Ks, statements of changes in stockholders equity / stock dividend notes; share issuance and treasury lines show the effect.",
+      "fields": {
+        "netIncomeToCommon": {
+          "tag": "us-gaap:NetIncomeLossAvailableToCommonStockholdersBasic",
+          "label": "Net Income (Loss) Available to Common Stockholders, Basic",
+          "statement": "Consolidated Statements of Income",
+          "periodType": "duration",
+          "formula": "valueUSD = reported common-stockholders net income × scaleToUSD",
+          "note": "Directly reported amount after preferred distributions.",
+          "values": {
+            "2015": 254730000,
+            "2016": 266391000,
+            "2017": 310383000,
+            "2018": 424542000,
+            "2019": 412231000
+          }
+        },
+        "tangibleCommonEquity": {
+          "periodType": "instant",
+          "formula": "valueUSD = stockholdersEquity − preferredStock − goodwill − intangibleAssetsNet; each component = reportedValue × scaleToUSD",
+          "components": [
+            {
+              "key": "stockholdersEquity",
+              "label": "Stockholders' Equity Attributable to Parent",
+              "tag": "us-gaap:StockholdersEquity",
+              "statement": "Consolidated Balance Sheets",
+              "sign": 1,
+              "values": {
+                "2014": 2330193000,
+                "2015": 2361990000,
+                "2016": 2495783000,
+                "2017": 2716560000,
+                "2018": 2931298000,
+                "2019": 3134684000
+              }
+            },
+            {
+              "key": "preferredStock",
+              "label": "Preferred Stock, Value, Outstanding",
+              "tag": "us-gaap:PreferredStockValueOutstanding",
+              "statement": "Consolidated Balance Sheets",
+              "sign": -1,
+              "values": {
+                "2014": 144784000,
+                "2015": 144784000,
+                "2016": 144784000,
+                "2017": 144784000,
+                "2018": 144784000,
+                "2019": 144784000
+              }
+            },
+            {
+              "key": "goodwill",
+              "label": "Goodwill",
+              "tag": "us-gaap:Goodwill",
+              "statement": "Consolidated Balance Sheets",
+              "sign": -1,
+              "values": {
+                "2014": 138921000,
+                "2015": 138921000,
+                "2016": 138921000,
+                "2017": 138921000,
+                "2018": 138921000,
+                "2019": 138921000
+              }
+            },
+            {
+              "key": "intangibleAssetsNet",
+              "label": "Intangible Assets, Net (Excluding Goodwill)",
+              "tag": "us-gaap:IntangibleAssetsNetExcludingGoodwill",
+              "statement": "Consolidated Balance Sheets",
+              "sign": -1,
+              "values": {
+                "2014": 7450000,
+                "2015": 6669000,
+                "2016": 6709000,
+                "2017": 7618000,
+                "2018": 8794000,
+                "2019": 9534000
+              }
+            }
+          ]
+        },
+        "commonDividendsPaid": {
+          "tag": "us-gaap:PaymentsOfDividendsCommonStock",
+          "label": "Payments of Ordinary Dividends, Common Stock",
+          "statement": "Consolidated Statements of Cash Flows",
+          "periodType": "duration",
+          "formula": "valueUSD = reported common cash dividends × scaleToUSD",
+          "values": {
+            "2015": 84961000,
+            "2016": 87070000,
+            "2017": 91619000,
+            "2018": 100238000,
+            "2019": 113466000
+          }
+        },
+        "commonShareRepurchases": {
+          "periodType": "duration",
+          "formula": "valueUSD = treasuryStockPurchases + acceleratedShareRepurchase when reported",
+          "components": [
+            {
+              "key": "treasuryStockPurchases",
+              "label": "Payments for Repurchase of Common Stock",
+              "tag": "us-gaap:PaymentsForRepurchaseOfCommonStock",
+              "statement": "Consolidated Statements of Cash Flows",
+              "sign": 1,
+              "values": {
+                "2015": 23176000,
+                "2016": 39381000,
+                "2017": 17771000,
+                "2018": 75231000,
+                "2019": 134904000
+              }
+            },
+            {
+              "key": "acceleratedShareRepurchase",
+              "label": "Accelerated share repurchase agreements",
+              "statement": "Consolidated Statements of Cash Flows",
+              "sourceType": "first-filed-filing-text",
+              "sign": 1,
+              "values": {
+                "2015": 100000000
+              },
+              "note": "FY2015 cash-flow financing line separate from treasury-stock purchases."
+            }
+          ]
+        },
+        "commonShareIssuance": {
+          "periodType": "duration",
+          "formula": "valueUSD = sum of positive gross issuance lines; negative net share-settlement/withholding lines are excluded",
+          "components": [
+            {
+              "key": "stockPlanIssuance",
+              "label": "Issuance of stock under equity compensation plans",
+              "statement": "Consolidated Statements of Cash Flows",
+              "sourceType": "first-filed-filing-text",
+              "positiveOnly": true,
+              "values": {
+                "2015": 1914000,
+                "2016": -6000,
+                "2017": -8000,
+                "2018": -10000,
+                "2019": -8000
+              },
+              "sourceByYear": {
+                "2015": {
+                  "note": "Positive FY2015 stock-plan issuance line; counted."
+                },
+                "2016": {
+                  "note": "First-filed line is −$6k (net share settlement/withholding); excluded from positive gross issuance."
+                },
+                "2017": {
+                  "note": "First-filed line is −$8k (net share settlement/withholding); excluded from positive gross issuance."
+                },
+                "2018": {
+                  "note": "First-filed line is −$10k (net share settlement/withholding); excluded from positive gross issuance."
+                },
+                "2019": {
+                  "note": "First-filed line is −$8k (net share settlement/withholding); excluded from positive gross issuance."
+                }
+              }
+            }
+          ]
+        }
+      },
+      "shares": {
+        "actual": {
+          "mode": "derived",
+          "formula": "common shares outstanding at the balance-sheet date = common shares issued − treasury shares",
+          "components": [
+            {
+              "key": "issuedShares",
+              "label": "Common stock, $5 par value — issued shares",
+              "statement": "Consolidated Balance Sheets",
+              "sign": 1,
+              "values": {
+                "2014": 96830977,
+                "2015": 97972433,
+                "2016": 102003046,
+                "2017": 107081397,
+                "2018": 111886450,
+                "2019": 112795605
+              },
+              "sourceByYear": {
+                "2018": {
+                  "note": "First-filed 2018 10-K balance sheet states 111,886,450 issued shares. The SEC companyfacts XBRL fact in the same accession returns 11,886,450; the filing text is used and the XBRL value is not."
+                }
+              }
+            },
+            {
+              "key": "treasuryShares",
+              "label": "Treasury stock — shares",
+              "statement": "Consolidated Balance Sheets",
+              "sign": -1,
+              "values": {
+                "2014": 367487,
+                "2015": 603003,
+                "2016": 364711,
+                "2017": 276968,
+                "2018": 555100,
+                "2019": 445952
+              }
+            }
+          ]
+        },
+        "cover": {
+          "tag": "dei:EntityCommonStockSharesOutstanding",
+          "label": "Entity Common Stock, Shares Outstanding",
+          "statement": "Form 10-K cover page",
+          "values": {
+            "2014": {
+              "value": 96443657,
+              "asOf": "2015-02-06"
+            },
+            "2015": {
+              "value": 96744198,
+              "asOf": "2016-02-09"
+            },
+            "2016": {
+              "value": 101616184,
+              "asOf": "2017-02-08"
+            },
+            "2017": {
+              "value": 106710134,
+              "asOf": "2018-02-09"
+            },
+            "2018": {
+              "value": 110901627,
+              "asOf": "2019-02-14"
+            },
+            "2019": {
+              "value": 112086942,
+              "asOf": "2020-02-14"
+            }
+          }
+        }
+      },
+      "comparativeExample": {
+        "field": "commonDividendsPaid",
+        "fiscalYear": 2015,
+        "firstFiledAccession": "0000022356-16-000058",
+        "laterAccession": "0000022356-17-000009",
+        "valueUSD": 84961000,
+        "note": "FY2015 common cash dividends also appear in the later annual-report comparative column; only the FY2015 first-filed accession is used."
+      },
+      "priorReference": {
+        "file": "docs/evidence/v4-bank-first-filed-share-reconciliation-2026-12-28.json",
+        "openingShares": 96443657,
+        "closingShares": 112086942,
+        "perShareCapitalGrowthPct": 53.0309,
+        "baseTangibleBookPerShare": 21.142272,
+        "repurchases5y": 390463000,
+        "actualDistributionsPct": 42.4663,
+        "inputTangibleBookPerShare": 23.5705
+      }
+    },
+    {
+      "symbol": "NYSE:BNY",
+      "cik": 1390777,
+      "name": "BANK OF NEW YORK MELLON CORP",
+      "statementScale": 1000000,
+      "statementUnit": "USD millions",
+      "filings": {
+        "2014": {
+          "accession": "0001628280-15-001194",
+          "filed": "2015-02-27"
+        },
+        "2015": {
+          "accession": "0001390777-16-000204",
+          "filed": "2016-02-26"
+        },
+        "2016": {
+          "accession": "0001390777-17-000065",
+          "filed": "2017-02-28"
+        },
+        "2017": {
+          "accession": "0001390777-18-000069",
+          "filed": "2018-02-28"
+        },
+        "2018": {
+          "accession": "0001390777-19-000050",
+          "filed": "2019-02-27"
+        },
+        "2019": {
+          "accession": "0001390777-20-000044",
+          "filed": "2020-02-27"
+        }
+      },
+      "focus": [
+        "repurchases and cash issuance"
+      ],
+      "splitFactor": 1,
+      "splitNote": "No stock split in the window.",
+      "fields": {
+        "netIncomeToCommon": {
+          "tag": "us-gaap:NetIncomeLossAvailableToCommonStockholdersBasic",
+          "label": "Net Income (Loss) Available to Common Stockholders, Basic",
+          "statement": "Consolidated Income Statement",
+          "periodType": "duration",
+          "formula": "valueUSD = reported common-stockholders net income × scaleToUSD",
+          "note": "Directly reported amount after preferred distributions.",
+          "values": {
+            "2015": 3053000000,
+            "2016": 3425000000,
+            "2017": 3915000000,
+            "2018": 4097000000,
+            "2019": 4272000000
+          }
+        },
+        "tangibleCommonEquity": {
+          "periodType": "instant",
+          "formula": "valueUSD = stockholdersEquity − preferredStock − goodwill − intangibleAssetsNet; each component = reportedValue × scaleToUSD",
+          "components": [
+            {
+              "key": "stockholdersEquity",
+              "label": "Stockholders' Equity Attributable to Parent",
+              "tag": "us-gaap:StockholdersEquity",
+              "statement": "Consolidated Balance Sheet",
+              "sign": 1,
+              "values": {
+                "2014": 37441000000,
+                "2015": 38037000000,
+                "2016": 38811000000,
+                "2017": 41251000000,
+                "2018": 40638000000,
+                "2019": 41483000000
+              }
+            },
+            {
+              "key": "preferredStock",
+              "label": "Preferred Stock, Value, Issued",
+              "tag": "us-gaap:PreferredStockValue",
+              "statement": "Consolidated Balance Sheet",
+              "sign": -1,
+              "values": {
+                "2014": 1562000000,
+                "2015": 2552000000,
+                "2016": 3542000000,
+                "2017": 3542000000,
+                "2018": 3542000000,
+                "2019": 3542000000
+              }
+            },
+            {
+              "key": "goodwill",
+              "label": "Goodwill",
+              "tag": "us-gaap:Goodwill",
+              "statement": "Consolidated Balance Sheet",
+              "sign": -1,
+              "values": {
+                "2014": 17869000000,
+                "2015": 17618000000,
+                "2016": 17316000000,
+                "2017": 17564000000,
+                "2018": 17350000000,
+                "2019": 17386000000
+              }
+            },
+            {
+              "key": "intangibleAssetsNet",
+              "label": "Intangible Assets, Net (Excluding Goodwill)",
+              "tag": "us-gaap:IntangibleAssetsNetExcludingGoodwill",
+              "statement": "Consolidated Balance Sheet",
+              "sign": -1,
+              "values": {
+                "2014": 4127000000,
+                "2015": 3842000000,
+                "2016": 3598000000,
+                "2017": 3411000000,
+                "2018": 3220000000,
+                "2019": 3107000000
+              }
+            }
+          ]
+        },
+        "commonDividendsPaid": {
+          "tag": "us-gaap:PaymentsOfDividendsCommonStock",
+          "label": "Payments of Ordinary Dividends, Common Stock",
+          "statement": "Consolidated Statements of Cash Flows",
+          "periodType": "duration",
+          "formula": "valueUSD = reported common cash dividends × scaleToUSD",
+          "values": {
+            "2015": 760000000,
+            "2016": 778000000,
+            "2017": 901000000,
+            "2018": 1052000000,
+            "2019": 1120000000
+          }
+        },
+        "commonShareRepurchases": {
+          "tag": "us-gaap:PaymentsForRepurchaseOfCommonStock",
+          "label": "Payments for Repurchase of Common Stock",
+          "statement": "Consolidated Statements of Cash Flows",
+          "periodType": "duration",
+          "formula": "valueUSD = reported cash common-share repurchases × scaleToUSD",
+          "values": {
+            "2015": 2355000000,
+            "2016": 2398000000,
+            "2017": 2686000000,
+            "2018": 3269000000,
+            "2019": 3327000000
+          }
+        },
+        "commonShareIssuance": {
+          "periodType": "duration",
+          "formula": "valueUSD = directIssuance + stockOptionExercises",
+          "components": [
+            {
+              "key": "directIssuance",
+              "label": "Proceeds from Issuance of Common Stock",
+              "tag": "us-gaap:ProceedsFromIssuanceOfCommonStock",
+              "statement": "Consolidated Statements of Cash Flows",
+              "sign": 1,
+              "values": {
+                "2015": 26000000,
+                "2016": 27000000,
+                "2017": 34000000,
+                "2018": 40000000,
+                "2019": 21000000
+              }
+            },
+            {
+              "key": "stockOptionExercises",
+              "label": "Proceeds from Stock Options Exercised",
+              "tag": "us-gaap:ProceedsFromStockOptionsExercised",
+              "statement": "Consolidated Statements of Cash Flows",
+              "sign": 1,
+              "values": {
+                "2015": 326000000,
+                "2016": 438000000,
+                "2017": 431000000,
+                "2018": 80000000,
+                "2019": 65000000
+              }
+            }
+          ]
+        }
+      },
+      "shares": {
+        "actual": {
+          "mode": "direct",
+          "tag": "us-gaap:CommonStockSharesOutstanding",
+          "label": "Common Stock, Shares, Outstanding",
+          "statement": "Consolidated Balance Sheet",
+          "formula": "value = CommonStockSharesOutstanding at 31 December",
+          "values": {
+            "2014": 1118227559,
+            "2015": 1085342985,
+            "2016": 1047488301,
+            "2017": 1013442445,
+            "2018": 960425669,
+            "2019": 900683038
+          }
+        },
+        "cover": {
+          "tag": "dei:EntityCommonStockSharesOutstanding",
+          "label": "Entity Common Stock, Shares Outstanding",
+          "statement": "Form 10-K cover page",
+          "values": {
+            "2014": {
+              "value": 1113892372,
+              "asOf": "2015-01-31"
+            },
+            "2015": {
+              "value": 1075800941,
+              "asOf": "2016-01-31"
+            },
+            "2016": {
+              "value": 1037455967,
+              "asOf": "2017-01-31"
+            },
+            "2017": {
+              "value": 1009749214,
+              "asOf": "2018-01-31"
+            },
+            "2018": {
+              "value": 954548741,
+              "asOf": "2019-01-31"
+            },
+            "2019": {
+              "value": 890210117,
+              "asOf": "2020-01-31"
+            }
+          }
+        }
+      },
+      "priorReference": {
+        "file": "docs/evidence/v4-bank-first-filed-share-reconciliation-2026-12-28.json",
+        "openingShares": 1113892372,
+        "closingShares": 890210117,
+        "perShareCapitalGrowthPct": 57.2581,
+        "baseTangibleBookPerShare": 12.463502,
+        "repurchases5y": 14035000000,
+        "actualDistributionsPct": 123.59,
+        "inputTangibleBookPerShare": 14.4864
+      }
+    },
+    {
+      "symbol": "NYSE:PB",
+      "cik": 1068851,
+      "name": "PROSPERITY BANCSHARES, INC.",
+      "statementScale": 1000,
+      "statementUnit": "USD thousands",
+      "filings": {
+        "2014": {
+          "accession": "0001437749-15-003837",
+          "filed": "2015-03-02"
+        },
+        "2015": {
+          "accession": "0001193125-16-485648",
+          "filed": "2016-02-29"
+        },
+        "2016": {
+          "accession": "0001564590-17-002903",
+          "filed": "2017-02-28"
+        },
+        "2017": {
+          "accession": "0001564590-18-003637",
+          "filed": "2018-02-28"
+        },
+        "2018": {
+          "accession": "0001564590-19-005001",
+          "filed": "2019-02-27"
+        },
+        "2019": {
+          "accession": "0001564590-20-007837",
+          "filed": "2020-02-28"
+        }
+      },
+      "focus": [
+        "stock-financed M&A"
+      ],
+      "splitFactor": 1,
+      "splitNote": "No stock split in the window.",
+      "fields": {
+        "netIncomeToCommon": {
+          "tag": "us-gaap:NetIncomeLoss",
+          "label": "Net Income (Loss) Attributable to Parent",
+          "statement": "Consolidated Statements of Income",
+          "periodType": "duration",
+          "formula": "valueUSD = net income attributable to parent × scaleToUSD",
+          "note": "No preferred stock outstanding in any year; net income attributable to parent equals common-stockholders net income.",
+          "values": {
+            "2015": 286646000,
+            "2016": 274466000,
+            "2017": 272165000,
+            "2018": 321812000,
+            "2019": 332552000
+          }
+        },
+        "tangibleCommonEquity": {
+          "periodType": "instant",
+          "formula": "valueUSD = stockholdersEquity − goodwill − intangibleAssetsNet; no preferred stock outstanding",
+          "components": [
+            {
+              "key": "stockholdersEquity",
+              "label": "Stockholders' Equity Attributable to Parent",
+              "tag": "us-gaap:StockholdersEquity",
+              "statement": "Consolidated Balance Sheets",
+              "sign": 1,
+              "values": {
+                "2014": 3244826000,
+                "2015": 3462910000,
+                "2016": 3642311000,
+                "2017": 3824154000,
+                "2018": 4052824000,
+                "2019": 5970835000
+              }
+            },
+            {
+              "key": "goodwill",
+              "label": "Goodwill",
+              "tag": "us-gaap:Goodwill",
+              "statement": "Consolidated Balance Sheets",
+              "sign": -1,
+              "values": {
+                "2014": 1874191000,
+                "2015": 1868827000,
+                "2016": 1900845000,
+                "2017": 1900845000,
+                "2018": 1900845000,
+                "2019": 3223671000
+              }
+            },
+            {
+              "key": "intangibleAssetsNet",
+              "label": "Finite-Lived Intangible Assets, Net",
+              "tag": "us-gaap:FiniteLivedIntangibleAssetsNet",
+              "statement": "Consolidated Balance Sheets",
+              "sign": -1,
+              "values": {
+                "2014": 58947000,
+                "2015": 49417000,
+                "2016": 45784000,
+                "2017": 38842000,
+                "2018": 32883000,
+                "2019": 86404000
+              }
+            }
+          ]
+        },
+        "commonDividendsPaid": {
+          "tag": "us-gaap:PaymentsOfDividends",
+          "label": "Payments of Dividends",
+          "statement": "Consolidated Statements of Cash Flows",
+          "periodType": "duration",
+          "formula": "valueUSD = reported cash dividends × scaleToUSD",
+          "note": "No preferred stock outstanding; total cash dividends equal common dividends.",
+          "values": {
+            "2015": 78258000,
+            "2016": 86226000,
+            "2017": 95888000,
+            "2018": 104053000,
+            "2019": 128900000
+          }
+        },
+        "commonShareRepurchases": {
+          "periodType": "duration",
+          "formula": "valueUSD = cash common-share repurchase line × scaleToUSD; zero when the complete financing section shows no repurchase or the line is explicitly zero",
+          "components": [
+            {
+              "key": "repurchaseOfCommonStock",
+              "label": "Repurchase of common stock",
+              "statement": "Consolidated Statements of Cash Flows",
+              "values": {
+                "2015": 0,
+                "2016": 51057000,
+                "2017": 0,
+                "2018": 0,
+                "2019": 94484000
+              },
+              "sourceByYear": {
+                "2015": {
+                  "sourceType": "first-filed-filing-absence",
+                  "note": "No Repurchase of common stock line in the first-filed FY2015 financing section; zero for this line after checking the complete financing section."
+                },
+                "2016": {
+                  "tag": "us-gaap:PaymentsForRepurchaseOfCommonStock",
+                  "sourceType": "sec-xbrl-fact",
+                  "note": "First-filed FY2016 cash flow line $(51,057)k."
+                },
+                "2017": {
+                  "sourceType": "first-filed-filing-text",
+                  "note": "First-filed FY2017 cash-flow line is explicitly zero."
+                },
+                "2018": {
+                  "sourceType": "first-filed-filing-text",
+                  "note": "First-filed FY2018 cash-flow line is explicitly zero."
+                },
+                "2019": {
+                  "tag": "us-gaap:PaymentsForRepurchaseOfCommonStock",
+                  "sourceType": "sec-xbrl-fact",
+                  "note": "First-filed FY2019 cash flow line $(94,484)k."
+                }
+              }
+            }
+          ]
+        },
+        "commonShareIssuance": {
+          "tag": "us-gaap:ProceedsFromStockOptionsExercised",
+          "label": "Proceeds from Stock Options Exercised",
+          "statement": "Consolidated Statements of Cash Flows",
+          "periodType": "duration",
+          "formula": "valueUSD = reported stock-option proceeds × scaleToUSD",
+          "values": {
+            "2015": 290000,
+            "2016": 778000,
+            "2017": 148000,
+            "2018": 0,
+            "2019": 0
+          }
+        }
+      },
+      "shares": {
+        "actual": {
+          "mode": "direct",
+          "tag": "us-gaap:CommonStockSharesOutstanding",
+          "label": "Common Stock, Shares, Outstanding",
+          "statement": "Consolidated Balance Sheets",
+          "formula": "value = CommonStockSharesOutstanding at 31 December",
+          "values": {
+            "2014": 69779565,
+            "2015": 70021673,
+            "2016": 69491012,
+            "2017": 69490910,
+            "2018": 69846825,
+            "2019": 94746019
+          }
+        },
+        "cover": {
+          "tag": "dei:EntityCommonStockSharesOutstanding",
+          "label": "Entity Common Stock, Shares Outstanding",
+          "statement": "Form 10-K cover page",
+          "values": {
+            "2014": {
+              "value": 70033040,
+              "asOf": "2015-02-18"
+            },
+            "2015": {
+              "value": 69873802,
+              "asOf": "2016-02-25"
+            },
+            "2016": {
+              "value": 69478062,
+              "asOf": "2017-02-23"
+            },
+            "2017": {
+              "value": 69831710,
+              "asOf": "2018-02-26"
+            },
+            "2018": {
+              "value": 69846825,
+              "asOf": "2019-02-22"
+            },
+            "2019": {
+              "value": 94743519,
+              "asOf": "2020-02-24"
+            }
+          }
+        },
+        "preferredControl": {
+          "tag": "us-gaap:PreferredStockSharesOutstanding",
+          "label": "Preferred Stock, Shares Outstanding",
+          "statement": "Consolidated Balance Sheets",
+          "values": {
+            "2014": 0,
+            "2015": 0,
+            "2016": 0,
+            "2017": 0,
+            "2018": 0,
+            "2019": 0
+          },
+          "note": "No preferred shares outstanding in any year."
+        }
+      },
+      "acquisition": {
+        "date": "2019-11-01",
+        "target": "LegacyTexas Financial Group, Inc.",
+        "sharesIssued": 26228148,
+        "considerationUSD": 1797944000,
+        "statement": "Consolidated Statements of Changes in Stockholders' Equity",
+        "lineLabel": "Common stock issued in connection with the acquisition of LegacyTexas Financial Group, Inc.",
+        "cashFlowLineLabel": "Stock issued in connection with the LegacyTexas Financial Group, Inc. merger",
+        "note": "Stock consideration is noncash: excluded from commonShareIssuance, included in year-end shares.",
+        "sourceAccordion": "FY2019 first-filed 10-K, Note 2 Business Combinations and statement of changes in stockholders equity / supplemental noncash activities.",
+        "shareRollForward": {
+          "opening": 69846825,
+          "acquisition": 26228148,
+          "restrictedStockAwardsNet": 144277,
+          "repurchase": -1473231,
+          "closing": 94746019,
+          "equation": "69,846,825 + 26,228,148 + 144,277 − 1,473,231 = 94,746,019"
+        },
+        "accession": "0001564590-20-007837",
+        "filed": "2020-02-28",
+        "filingIndexUrl": "https://www.sec.gov/Archives/edgar/data/1068851/000156459020007837/0001564590-20-007837-index.htm"
+      },
+      "priorReference": {
+        "file": "docs/evidence/v4-bank-first-filed-share-reconciliation-2026-12-28.json",
+        "openingShares": 70033040,
+        "closingShares": 94743519,
+        "perShareCapitalGrowthPct": 49.9438,
+        "baseTangibleBookPerShare": 18.72956,
+        "repurchases5y": 247655000,
+        "actualDistributionsPct": 56.3979,
+        "inputTangibleBookPerShare": 19.0345
+      }
+    }
+  ]
+}

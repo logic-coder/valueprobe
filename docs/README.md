@@ -28,6 +28,8 @@
 | [V4_BANK_DESIGN_PRECHECK_2026-12-28.md](V4_BANK_DESIGN_PRECHECK_2026-12-28.md) | 入场前设计预检：H1 模型=基准、H3 差异低于 ROE 噪声、基数差中位 0.75–0.87pp、无未使用独立样本；结论不注册新验证 | 决定是否开新验证的人 |
 | [V4_PREVIEW_RELEASE_PREFLIGHT_AND_UI_CONSISTENCY_2026-12-28.md](V4_PREVIEW_RELEASE_PREFLIGHT_AND_UI_CONSISTENCY_2026-12-28.md) | 研究预览发布预检（research-preview，releaseAllowed=true 但无匹配验证）+ 个股/自选/对比页可比、情景、拒估与安全边际条件核对及修复 | 复核研究预览发布文案与页面状态的人 |
 | [V4_PREVIEW_ACCEPTANCE_2026-12-29.md](V4_PREVIEW_ACCEPTANCE_2026-12-29.md) | 拟发布 v4 研究预览的本地验收：折现率说明按版本、暂停筛选参考条数、报价日期/状态一致性预检；内部通过但因验收日报价全部超过 7 天而暂缓推送 | 决定是否推送本批研究预览的人 |
+| [V4_BANK_FIRST_FILED_SCORING_PROVENANCE_2026-12-29.md](V4_BANK_FIRST_FILED_SCORING_PROVENANCE_2026-12-29.md) | CBSH/BNY/PB 五类银行评分字段与期末股数的首报来源、换算公式、同日期实际股数 BVPS；更正 PB 回购合计，并发现 CBSH XBRL 股数错位；冻结预检输入 | 扩展银行历史取数前复核来源与口径的人 |
+| [V4_BANK_EARNINGS_SAMPLE_INVENTORY_2026-12-29.md](V4_BANK_EARNINGS_SAMPLE_INVENTORY_2026-12-29.md) | 银行下一财年 EPS 预测的未使用成熟样本盘点与样本量：仓库内合格新样本 0；0.5pp MMI 对上一财年约需 119 家；结论是不冻结、不评分，当前信号仍暂停 | 决定是否开下一轮银行验证的人 |
 | [V4_BANK_DRIVER_VALIDATION_DESIGN_AUDIT_2026-12-28.md](V4_BANK_DRIVER_VALIDATION_DESIGN_AUDIT_2026-12-28.md) | 银行 driver 1–3 年验证设计审计：在 outcome 未读时撤回；H1 恒等、fade 权重过小、模型/结果年份错位、等待不值得；含已消费 cohort 的开发性诊断 | 复核验证设计、撤回边界与后续路线的人 |
 | [V4_RESIDUAL_INCOME_CASH_GAP_2026-12-26.md](V4_RESIDUAL_INCOME_CASH_GAP_2026-12-26.md) | global residual-income 现金流与 lineage：经评审接受 ALLY operating-lease 与 NLY direct-MSR capex 两项 one-issuer extensions → counted derived series 23/30、230年度行；WAL net-of-proceeds rejected sensitivity only；尚未写snapshot/未读outcome | 复核金融现金流数据改革与下一步封锁的人 |
 | [POLICY.md](POLICY.md) | 公开口径 v3（线上 GitHub Pages 现行口径）：参数、拒绝/警告码、发布值文件与 manifest 结构、刷新与数据校验、覆盖清单替换 | 改发布值的人 |

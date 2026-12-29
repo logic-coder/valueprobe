@@ -76,6 +76,8 @@ describe('bank first-filed and per-share reconciliation', () => {
     expect(bySymbol.get('RF').actualDistributionsPct).toBeCloseTo(71.8812, 4)
     expect(bySymbol.get('CBSH').issuance5y).toBe(1914000)
     expect(bySymbol.get('CBSH').actualDistributionsPct).toBeCloseTo(42.4663, 4)
+    expect(bySymbol.get('PB').repurchases5y).toBe(145541000)
+    expect(bySymbol.get('PB').actualDistributionsPct).toBeCloseTo(48.6129, 4)
   })
 
   it('rebuilds deterministically and passes its accounting checks', () => {
@@ -100,6 +102,9 @@ describe('entry-only bank design precheck', () => {
     expect(precheck.sample.verifiedFreshIndependentIssuers).toBe(0)
     expect(precheck.sample.eligibleFreshSamplesInRepository).toBe(0)
     expect(precheck).not.toHaveProperty('outcomeWindow')
+    expect(precheck.inputSnapshot).toMatchObject({ file: 'scripts/research/v4-evidence/v4-bank-design-precheck-inputs-2026-12-28.json', sha256: '027e35b6344a29b574bd4fc1e11968aca0e4460887edd1c8e17b127ba0d65b05', frozenForPrecheckDate: '2026-12-28', capturedAt: '2026-12-29' })
+    expect(precheck.method.entryInputs).toContain('Current public/data is not read')
+    expect(precheck.method.noiseProxy).toContain('frozen input snapshot')
   })
 
   it('reports the mechanical fade difference, entry-only noise, and earnings-base sensitivity', () => {

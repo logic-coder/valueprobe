@@ -10,7 +10,7 @@
 2. 这个差能否超过财报/经营的尺度噪声？
 3. 能取得多少未参与开发、且完整覆盖的独立发行人？
 
-数据：当前 42 个 v4 银行发行人簇中的 41 个有完整模型路径；对它们用冻结 v4 输入模拟 model 与 constant-driver benchmark 的 1/2/3/5/10 年累计预测（earnings、capital growth、distributions）。噪声代理是各银行入场前最多 6 个年度 `eps_without_nri / book_value_per_share` 的年度 ROE 变化标准差；缺失或非数值的 EPS/账面值跳过，不按 0 计，至少需要 3 个可用年度（PNFP 的 FY2022 EPS 为 null，用其 2023–2025 三年计算）。基数比较用当前 v4 normalized base 与 latest FY EPS、latest TTM EPS、最近 5 年年度 EPS 中位数之差（都除以期初 tangible book）；年度数为偶数时取中间两值的均值。
+数据：当前 42 个 v4 银行发行人簇中的 41 个有完整模型路径；对它们用冻结 v4 输入模拟 model 与 constant-driver benchmark 的 1/2/3/5/10 年累计预测（earnings、capital growth、distributions）。本轮把实际使用的 41 家入场输入和年度 EPS/每股账面序列冻结为 `scripts/research/v4-evidence/v4-bank-design-precheck-inputs-2026-12-28.json`（SHA-256 `027e35b6344a29b574bd4fc1e11968aca0e4460887edd1c8e17b127ba0d65b05`）；预检不再读取会随刷新变化的 `public/data`。噪声代理是各银行入场前最多 6 个年度 `eps_without_nri / book_value_per_share` 的年度 ROE 变化标准差；缺失或非数值的 EPS/账面值跳过，不按 0 计，至少需要 3 个可用年度（PNFP 的 FY2022 EPS 为 null，用其 2023–2025 三年计算）。基数比较用当前 v4 normalized base 与 latest FY EPS、latest TTM EPS、最近 5 年年度 EPS 中位数之差（都除以期初 tangible book）；年度数为偶数时取中间两值的均值。
 
 ## 2. 预测机制差异能有多大
 
@@ -90,6 +90,7 @@
 ## 7. 工件与复算
 
 - 预检证据：`docs/evidence/v4-bank-design-precheck-2026-12-28.json`
+- 冻结输入：`scripts/research/v4-evidence/v4-bank-design-precheck-inputs-2026-12-28.json`，SHA-256 `027e35b6344a29b574bd4fc1e11968aca0e4460887edd1c8e17b127ba0d65b05`；未来批次应使用新的带日期文件并另设校验哈希，不能覆盖这个文件。
 - 构建/检查：`node scripts/research/v4-bank-design-precheck.mjs --write` / `--check`
 - 对账报告：`docs/V4_BANK_FIRST_FILED_SHARE_RECONCILIATION_2026-12-28.md`
 - 被撤回协议：`docs/V4_BANK_DRIVER_VALIDATION_DESIGN_AUDIT_2026-12-28.md`；旧注册文件和 ledger 未改。

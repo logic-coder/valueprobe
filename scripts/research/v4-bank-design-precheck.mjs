@@ -3,7 +3,8 @@
 // frozen 2026-12-28 v4 entry inputs and pre-entry annual histories only. It does
 // not read the registered FY2027-FY2029 outcomes and does not register a new
 // protocol.
-import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs'
+import { createHash } from 'node:crypto'
+import { mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { simulateDriverPath } from './v4-bank-driver-historical-development-diagnostic.mjs'
@@ -13,7 +14,8 @@ export const PRECHECK_PATH = 'docs/evidence/v4-bank-design-precheck-2026-12-28.j
 export const PRECHECK_ROLE = 'v4-bank-design-precheck'
 export const PRECHECK_DATE = '2026-12-28'
 const LEDGER_PATH = 'scripts/research/v4-bank-residual-income-validation-ledger-2026-12-28.json'
-const V4_PATH = 'public/data/intrinsic/v4.json'
+const PRECHECK_INPUTS_PATH = 'scripts/research/v4-evidence/v4-bank-design-precheck-inputs-2026-12-28.json'
+const PRECHECK_INPUTS_SHA256 = '027e35b6344a29b574bd4fc1e11968aca0e4460887edd1c8e17b127ba0d65b05'
 const HISTORICAL_DIAGNOSTIC_PATH = 'docs/evidence/v4-bank-driver-historical-development-diagnostic-2026-12-28.json'
 const HORIZONS = [1, 2, 3, 5, 10]
 const TARGETS = ['earningsPctOfBeginningBook', 'capitalGrowthPct', 'distributionsPctOfBeginningBook']
@@ -37,18 +39,25 @@ const summarize = (values) => {
 }
 
 export function buildPrecheck () {
-  const ledger = readJson(LEDGER_PATH)
-  const v4 = readJson(V4_PATH)
-  const historical = readJson(HISTORICAL_DIAGNOSTIC_PATH)
+  const ledgerBytes = readFileSync(resolve(ROOT, LEDGER_PATH))
+  const ledger = JSON.parse(ledgerBytes)
+  const historicalBytes = readFileSync(resolve(ROOT, HISTORICAL_DIAGNOSTIC_PATH))
+  const historical = JSON.parse(historicalBytes)
+  const inputBytes = readFileSync(resolve(ROOT, PRECHECK_INPUTS_PATH))
+  const inputSha256 = createHash('sha256').update(inputBytes).digest('hex')
+  if (inputSha256 !== PRECHECK_INPUTS_SHA256) throw Error('Frozen precheck input hash mismatch')
+  const frozen = JSON.parse(inputBytes)
+  if (createHash('sha256').update(ledgerBytes).digest('hex') !== frozen.sourceHashes.ledger) throw Error('Ledger differs from the frozen precheck source hash')
+  if (createHash('sha256').update(historicalBytes).digest('hex') !== frozen.sourceHashes.historicalDiagnostic) throw Error('Historical diagnostic differs from the frozen precheck source hash')
   const primary = ledger.rows.filter((row) => row.primaryRow === true && row.modelCovered === true)
+  if (frozen.inputs.length !== primary.length || frozen.inputs.some((row) => !primary.some((source) => source.symbol === row.symbol))) throw Error('Frozen precheck inputs do not match the primary model-covered issuer set')
   const forecasts = Object.fromEntries(HORIZONS.map((h) => [String(h), Object.fromEntries(TARGETS.map((target) => [target, []]))]))
   const baseLatest = []
   const baseTtm = []
   const baseMedian = []
   const roeVolatility = []
-  for (const row of primary) {
-    const entry = v4.entries[row.symbol]
-    if (!entry) throw Error('Missing v4 entry ' + row.symbol)
+  for (const frozenRow of frozen.inputs) {
+    const entry = { inputs: frozenRow.inputs }
     const inputs = {
       base: entry.inputs.base, tangibleBook: entry.inputs.tangibleBook, growth: entry.inputs.growth,
       discountRate: entry.inputs.discountRate, terminalGrowthRate: entry.inputs.terminalGrowthRate,
@@ -62,24 +71,20 @@ export function buildPrecheck () {
     const latestTtmEps = finiteNumber(entry.inputs.epsLatest)
     if (book > 0 && latestFyEps !== null) baseLatest.push(Math.abs((Number(entry.inputs.base) - latestFyEps) / book * 100))
     if (book > 0 && latestTtmEps !== null) baseTtm.push(Math.abs((Number(entry.inputs.base) - latestTtmEps) / book * 100))
-    const snapshotPath = 'public/data/' + row.symbol.replace(':', '-') + '.json'
-    if (existsSync(resolve(ROOT, snapshotPath))) {
-      const snapshot = readJson(snapshotPath)
-      const annual = (snapshot.financials?.annual ?? []).flatMap((year) => {
-        const eps = finiteNumber(year.eps_without_nri)
-        const bookValue = finiteNumber(year.book_value_per_share)
-        return eps !== null && bookValue !== null && bookValue > 0 ? [{ eps, bookValue }] : []
-      })
-      if (annual.length >= 3) {
-        const roes = annual.slice(-6).map((year) => 100 * year.eps / year.bookValue)
-        const changes = roes.slice(1).map((value, index) => value - roes[index])
-        const mean = changes.reduce((sum, value) => sum + value, 0) / changes.length
-        const sd = Math.sqrt(changes.reduce((sum, value) => sum + (value - mean) ** 2, 0) / (changes.length - 1))
-        roeVolatility.push(sd)
-      }
-      const eps = annual.map((year) => year.eps).slice(-5)
-      if (book > 0 && eps.length) baseMedian.push(Math.abs((Number(entry.inputs.base) - quantile(eps, 0.5)) / book * 100))
+    const annual = (frozenRow.annual ?? []).flatMap((year) => {
+      const eps = finiteNumber(year.eps_without_nri)
+      const bookValue = finiteNumber(year.book_value_per_share)
+      return eps !== null && bookValue !== null && bookValue > 0 ? [{ eps, bookValue }] : []
+    })
+    if (annual.length >= 3) {
+      const roes = annual.slice(-6).map((year) => 100 * year.eps / year.bookValue)
+      const changes = roes.slice(1).map((value, index) => value - roes[index])
+      const mean = changes.reduce((sum, value) => sum + value, 0) / changes.length
+      const sd = Math.sqrt(changes.reduce((sum, value) => sum + (value - mean) ** 2, 0) / (changes.length - 1))
+      roeVolatility.push(sd)
     }
+    const eps = annual.map((year) => year.eps).slice(-5)
+    if (book > 0 && eps.length) baseMedian.push(Math.abs((Number(entry.inputs.base) - quantile(eps, 0.5)) / book * 100))
   }
   const h3 = Object.fromEntries(TARGETS.map((target) => [target, summarize(forecasts['3'][target])]))
   const h1 = Object.fromEntries(TARGETS.map((target) => [target, summarize(forecasts['1'][target])]))
@@ -117,10 +122,11 @@ export function buildPrecheck () {
     evidenceUse: 'design-precheck-only',
     confirmatory: false,
     publicClaimEffect: 'none',
+    inputSnapshot: { file: PRECHECK_INPUTS_PATH, sha256: inputSha256, frozenForPrecheckDate: frozen.frozenForPrecheckDate, capturedAt: frozen.capturedAt, sourceHashes: frozen.sourceHashes },
     method: {
-      entryInputs: 'public/data/intrinsic/v4.json bank inputs at 2026-12-24/28; 41 model-covered primary issuers',
+      entryInputs: 'Frozen input snapshot ' + PRECHECK_INPUTS_PATH + ' (SHA-256 ' + inputSha256 + ', captured ' + frozen.capturedAt + ' for precheck ' + PRECHECK_DATE + '); 41 model-covered primary issuers. Current public/data is not read.',
       forecastDifference: 'absolute difference between model and constant-driver benchmark cumulative forecasts, entry inputs only, horizons 1/2/3/5/10; percentage points of opening book equity',
-      noiseProxy: 'within-bank standard deviation of annual ROE (eps_without_nri / book_value_per_share) over up to six pre-entry annual observations from public snapshots; years with null or non-numeric EPS or book value are skipped, not treated as zero; at least three usable annual observations are required; 41 banks',
+      noiseProxy: 'within-bank standard deviation of annual ROE (eps_without_nri / book_value_per_share) over up to six pre-entry annual observations in the frozen input snapshot; years with null or non-numeric EPS or book value are skipped, not treated as zero; at least three usable annual observations are required; 41 banks',
       baseBenchmark: 'absolute difference between v4 normalized base EPS and latest FY EPS / latest TTM EPS / five-year median annual EPS, divided by entry tangible book per share; an even-count median averages the two middle values',
     },
     sample: freshSample,

@@ -419,11 +419,11 @@
       "tce1": 2660760000,
       "netIncome5y": 1487641000,
       "dividends5y": 493325000,
-      "repurchases5y": 247655000,
+      "repurchases5y": 145541000,
       "issuance5y": 1216000,
       "acquisitionShares": 26228148,
       "acquisitionNote": "LegacyTexas acquisition on 2019-11-01; 26,228,148 shares issued.",
-      "cashFlowNote": "repurchases5y includes first-filed cash-flow repurchases FY2016-FY2019; no repurchase line in FY2015 first filing (not counted). issuance5y is stock options exercised.",
+      "cashFlowNote": "repurchases5y = FY2016 $51,057k + FY2019 $94,484k = $145,541k. FY2015 first-filed financing activities has no repurchase line; FY2017/FY2018 lines are explicitly zero. The prior $247,655k aggregate was not supported by first-filed cash-flow lines and was corrected on 2026-12-29. issuance5y is stock options exercised.",
       "modelInputs": {
         "base": 3.9096,
         "tangibleBook": 19.0345,
@@ -449,7 +449,7 @@
       "actualEarningsPct": 113.4142,
       "modelDistributions5yPct": 50.9436,
       "benchmarkDistributions5yPct": 52.2291,
-      "actualDistributionsPct": 56.3979,
+      "actualDistributionsPct": 48.6129,
       "oldDiagnostic": {
         "capitalActualPct": 102.850068,
         "capitalErrorPp": -34.8105,
@@ -577,5 +577,5 @@
     "Not every bank-year-field has per-field accession provenance. Most summarized amounts are hard-coded constants in the script; deterministic rebuild checks consistency with those constants, not complete source coverage.",
     "firstFiledExamples lists five highlighted corrections, not every bank-year change. Per-bank cash-flow and acquisition notes describe mapping choices but are not a full field-by-year source ledger."
   ],
-  "inputFingerprintSha256": "36298a20e354107fd5c8a1ec606152872fdd0656aa65422b9465524ef5c427b8"
+  "inputFingerprintSha256": "44129ac566cac203be24d038f44c2937287261a51c15261bf35d15394a6b181e"
 }
