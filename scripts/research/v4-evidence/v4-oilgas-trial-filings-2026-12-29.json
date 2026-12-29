@@ -1,0 +1,145 @@
+{
+  "schemaVersion": 1,
+  "role": "v4-oilgas-trial-filings",
+  "generatedAt": "2026-12-29",
+  "evidenceUse": "trial-collection-setup",
+  "confirmatory": false,
+  "publicClaimEffect": "none",
+  "notValidation": true,
+  "futureOutcomeRead": false,
+  "purpose": "Public-source small-batch trial collection for upstream oil and gas, per the user 2026-12-29 direction. First batch EOG, DVN, FANG; each fiscal year takes one high-price year (FY2014) and one low-price year (FY2016). This file pins the identity-verified issuers and the first-filed 10-K targets; extraction of the four data points continues in subsequent work.",
+  "identityVerification": {
+    "method": "SEC company_tickers.json ticker-to-CIK resolution, cross-checked against the submissions API entity name.",
+    "resolved": {
+      "EOG": {
+        "cik": "0000821189",
+        "entity": "EOG RESOURCES INC"
+      },
+      "DVN": {
+        "cik": "0001090012",
+        "entity": "DEVON ENERGY CORP/DE"
+      },
+      "FANG": {
+        "cik": "0001539838",
+        "entity": "Diamondback Energy, Inc."
+      }
+    },
+    "rejected": "CIK 1547903 resolves to NMI Holdings, Inc. (mortgage insurance), not Diamondback Energy; it was rejected before any extraction."
+  },
+  "yearSelection": {
+    "highPriceYear": 2014,
+    "lowPriceYear": 2016,
+    "rationale": "WTI annual average was roughly $93/bbl in 2014 (the pre-crash peak) and roughly $37/bbl in 2016 (the post-crash trough), bracketing the cycle for these three domestic E&P issuers. FY2020 (roughly $39/bbl, with the April 2020 negative front-month print) is noted as an alternative extreme low; FY2012/FY2013 as alternative highs."
+  },
+  "dataPoints": [
+    {
+      "key": "productionByProduct",
+      "label": "Production by product (oil, gas, NGL)",
+      "source": "first-filed 10-K MD&A / Item 1 wellhead volumes and prices, or supplemental disclosure",
+      "unitRequirement": "record volume unit (bbl/d, Mcf/d, Mboe/d or annual totals) and aggregation",
+      "caliber": "wellhead volumes; note whether net or gross and whether including NGL"
+    },
+    {
+      "key": "realizedPricePreHedge",
+      "label": "Pre-hedge average realized price",
+      "source": "first-filed 10-K MD&A realized-price tables",
+      "unitRequirement": "$/bbl (oil), $/Mcf (gas), $/bbl or $/gal (NGL)",
+      "caliber": "pre-hedge (excluding derivative settlements); record whether including or excluding oil/gas differentials"
+    },
+    {
+      "key": "hedgeSettlementPnl",
+      "label": "Hedge settlement gain/loss",
+      "source": "first-filed 10-K derivative/commodity note and MD&A",
+      "unitRequirement": "$ thousands or millions; period",
+      "caliber": "settled derivative gains/losses for the fiscal year; distinguish settled from unrealized"
+    },
+    {
+      "key": "totalCapex",
+      "label": "Total capital expenditures",
+      "source": "first-filed 10-K cash-flow statement / XBRL capex concepts",
+      "unitRequirement": "$ thousands or millions; period",
+      "caliber": "total cash capex; note whether it includes capitalized software or acquisitions"
+    }
+  ],
+  "maintenanceCapexPolicy": "Maintenance capex required to sustain production is recorded per issuer as company-disclosed, model-estimated (e.g., D&A proxy), or unavailable. It is never inferred silently.",
+  "filings": [
+    {
+      "ticker": "EOG",
+      "cik": 821189,
+      "fiscalYear": 2014,
+      "accession": "0000821189-15-000010",
+      "filed": "2015-02-18",
+      "primaryDocument": "a2014123110-k.htm",
+      "url": "https://www.sec.gov/Archives/edgar/data/821189/000082118915000010/a2014123110-k.htm",
+      "bytes": 3924250,
+      "sha256": "c955367168ae118eff652280b76705524b91c8ff8174883547e7d6eea9a0557d",
+      "localFile": "tmp-oilgas-trial-2026-12-29/raw/10k/0000821189-15-000010/a2014123110-k.htm"
+    },
+    {
+      "ticker": "EOG",
+      "cik": 821189,
+      "fiscalYear": 2016,
+      "accession": "0000821189-17-000017",
+      "filed": "2017-02-27",
+      "primaryDocument": "a2016123110-k.htm",
+      "url": "https://www.sec.gov/Archives/edgar/data/821189/000082118917000017/a2016123110-k.htm",
+      "bytes": 3791405,
+      "sha256": "749ff63b5998f956e5fab800d6b831c38fb37e2f4e1a5b7e1fa520f8c56fecea",
+      "localFile": "tmp-oilgas-trial-2026-12-29/raw/10k/0000821189-17-000017/a2016123110-k.htm"
+    },
+    {
+      "ticker": "DVN",
+      "cik": 1090012,
+      "fiscalYear": 2014,
+      "accession": "0001193125-15-056497",
+      "filed": "2015-02-20",
+      "primaryDocument": "d859923d10k.htm",
+      "url": "https://www.sec.gov/Archives/edgar/data/1090012/000119312515056497/d859923d10k.htm",
+      "bytes": 2893288,
+      "sha256": "c9c50b38fe430a89e57ca28000aadd0f2d7c388f792b035f744975d213d673a6",
+      "localFile": "tmp-oilgas-trial-2026-12-29/raw/10k/0001193125-15-056497/d859923d10k.htm"
+    },
+    {
+      "ticker": "DVN",
+      "cik": 1090012,
+      "fiscalYear": 2016,
+      "accession": "0001564590-17-001607",
+      "filed": "2017-02-15",
+      "primaryDocument": "dvn-10k_20161231.htm",
+      "url": "https://www.sec.gov/Archives/edgar/data/1090012/000156459017001607/dvn-10k_20161231.htm",
+      "bytes": 10403577,
+      "sha256": "0109173996be44b0d36d4b4bef12ed1b49002f4d59daacd703339dcf5713c4c5",
+      "localFile": "tmp-oilgas-trial-2026-12-29/raw/10k/0001564590-17-001607/dvn-10k_20161231.htm"
+    },
+    {
+      "ticker": "FANG",
+      "cik": 1539838,
+      "fiscalYear": 2014,
+      "accession": "0001539838-15-000005",
+      "filed": "2015-02-20",
+      "primaryDocument": "a12311410-k.htm",
+      "url": "https://www.sec.gov/Archives/edgar/data/1539838/000153983815000005/a12311410-k.htm",
+      "bytes": 4118528,
+      "sha256": "e38a10afccc15f4105ecb13210ce5d3cb2057ffe8c503bf5aa630205e9b3eb33",
+      "localFile": "tmp-oilgas-trial-2026-12-29/raw/10k/0001539838-15-000005/a12311410-k.htm"
+    },
+    {
+      "ticker": "FANG",
+      "cik": 1539838,
+      "fiscalYear": 2016,
+      "accession": "0001539838-17-000009",
+      "filed": "2017-02-15",
+      "primaryDocument": "diamondback201610-k.htm",
+      "url": "https://www.sec.gov/Archives/edgar/data/1539838/000153983817000009/diamondback201610-k.htm",
+      "bytes": 4054038,
+      "sha256": "3fb62d53067d5c9af6e770be4dad5458978d896382b38d42682d800c5e8fb994",
+      "localFile": "tmp-oilgas-trial-2026-12-29/raw/10k/0001539838-17-000009/diamondback201610-k.htm"
+    }
+  ],
+  "nextSteps": [
+    "Extract the four data points for all six filings, recording source URL, accession, statement/table location, period, unit and caliber per value.",
+    "Categorise maintenance capex per issuer as company-disclosed, model-estimated or unavailable.",
+    "After EOG/DVN/FANG run through, extend to COP and OXY and the full cycle.",
+    "If public sources have material gaps, assess what paid data could fill them."
+  ]
+}

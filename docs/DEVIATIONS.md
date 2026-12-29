@@ -1139,3 +1139,15 @@ SYF companyfacts FinitelivedIntangibleAssetsAcquired1有2016–25十年 values 1
 **3. 冻结输入。** 影子读取已提交 v4 工件与 `public/data` 快照；证据 `inputManifest` 钉住本次 v4 文件哈希与 857 家快照哈希，快照刷新可被检测，刷新后应重新生成得到新诊断。857 家快照全文约 30MB+ 不宜逐字节入库，以“已提交证据 + 输入清单”方式冻结。
 
 **4. 提案方向。** 用户认可立研究提案、暂不改公开估值；首版提案先评估“扣除 SBC 后的现金交叉核对”，把派息比例与现金约束盈利基数变化单列。报告 `V4_SBC_CASH_SHADOW_2026-12-29.md` 第 3.1、3.6、5、6 节已更新。`npm run verify` 退出 0（154 test files / 1274 tests，test:real 17/17）。未推送或部署。
+
+### D146 · 2026-12-29 上游油气公开数据小批量试采 setup
+
+按用户 2026-12-29 指示启动上游油气公开数据小批量试采，先做 EOG、DVN、FANG。新增 `scripts/research/v4-evidence/v4-oilgas-trial-filings-2026-12-29.json`、报告 `docs/V4_OILGAS_TRIAL_COLLECTION_2026-12-29.md` 与 docs/README 索引。
+
+**身份核验（关键）**：用 SEC company_tickers.json 解析 ticker→CIK 并与 submissions 实体名交叉核对。EOG=821189（EOG RESOURCES INC）、DVN=1090012（DEVON ENERGY CORP/DE）、FANG=1539838（Diamondback Energy, Inc.）。**纠正一处错误**：最初假设的 FANG CIK 1547903 解析为 NMI Holdings, Inc.（房贷保险），非 Diamondback；在任何提取前拒绝并改用 1539838。
+
+**选年与目标**：FY2014（高，WTI 约 $93/桶）与 FY2016（低，约 $37/桶），FY2020 记为极端低点备选。每家取该财年最早提交的 10-K：EOG 0000821189-15-000010 / 0000821189-17-000017；DVN 0001193125-15-056497 / 0001564590-17-001607；FANG 0001539838-15-000005 / 0001539838-17-000009。六份主文档已抓取并记录完整 SHA-256（本机临时目录），accession/URL/哈希/提交日冻结入证据；原始 SEC 文档不入库。
+
+**数据点与口径**：分品种产量、套保前实现售价、套保结算损益、总资本开支，逐项记录来源/单位/口径；维持产量所需资本开支单列为公司披露/模型估算/不可得，不静默推断。初步扫描 EOG FY2014：井口产量与价格在 Item 1 与 Item 7 MD&A，套保在附注 12 与 MD&A 价格敏感性段，总 capex 在现金流量表。
+
+**状态**：试采 setup 完成；四类数据点的完整提取与维持性资本开支归类在后续轮次继续，三家跑通后扩 COP、OXY 与完整周期；若公开来源有实质缺口再评估付费数据。公开来源、诊断性质，不改公开估值/policy/信号，不读取未来结果。未推送或部署。
