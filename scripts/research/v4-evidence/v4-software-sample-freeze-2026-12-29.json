@@ -1,0 +1,603 @@
+{
+  "schemaVersion": 1,
+  "role": "v4-software-audit-sample-freeze",
+  "frozenAt": "2026-12-29",
+  "modelGeneratedAt": "2026-12-24",
+  "modelPolicyVersion": "v4",
+  "modelPolicyHash": "04c9ce7719231358738ca61b12d69c196af325e1617569d114110a711d528be4",
+  "filingCutoff": "2026-12-24",
+  "sampleRule": "Five mature software candidates named by the user (ADBE, ADSK, CRM, NOW, PAYC; all v4 status ok). Fixed after this freeze; no substitution based on reconciliation results. For each issuer use the three most recent complete fiscal years with a 10-K filed on or before the v4 artifact date 2026-12-24; for a period with more than one 10-K, the earliest-filed one. TTM context is recorded from the frozen v4 snapshot but is not part of the first-filed annual comparison.",
+  "evidenceUse": "development-diagnostic-only",
+  "confirmatory": false,
+  "publicClaimEffect": "none",
+  "futureOutcomeRead": false,
+  "v4File": {
+    "path": "public/data/intrinsic/v4.json",
+    "sha256": "c41e9c7262e338cf7a69f5ceda9ae317dcde2ff8e22c345d934cf952ec58f967"
+  },
+  "companies": [
+    {
+      "ticker": "ADBE",
+      "symbol": "NASDAQ:ADBE",
+      "cik": 796343,
+      "name": "ADOBE INC.",
+      "sourceSnapshot": {
+        "file": "public/data/NASDAQ-ADBE.json",
+        "sha256": "f5041e7f43abd557b90f71042dc066556e693267f9ace44e55aec1fc3860d501"
+      },
+      "annualPeriods": [
+        {
+          "reportDate": "2023-12-01",
+          "accession": "0000796343-24-000006",
+          "filed": "2024-01-17",
+          "primaryDocument": "adbe-20231201.htm",
+          "sourceUrl": "https://www.sec.gov/Archives/edgar/data/796343/000079634324000006/adbe-20231201.htm"
+        },
+        {
+          "reportDate": "2024-11-29",
+          "accession": "0000796343-25-000004",
+          "filed": "2025-01-13",
+          "primaryDocument": "adbe-20241129.htm",
+          "sourceUrl": "https://www.sec.gov/Archives/edgar/data/796343/000079634325000004/adbe-20241129.htm"
+        },
+        {
+          "reportDate": "2025-11-28",
+          "accession": "0000796343-26-000003",
+          "filed": "2026-01-15",
+          "primaryDocument": "adbe-20251128.htm",
+          "sourceUrl": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000003/adbe-20251128.htm"
+        }
+      ],
+      "latestTtmAsOf": "2026-08-28",
+      "latestEarningsPeriod": "TTM",
+      "modelBaseline": {
+        "status": "ok",
+        "value": 271.82,
+        "band": {
+          "low": 193.99,
+          "mid": 271.82,
+          "high": 417.65
+        },
+        "price": 205.09,
+        "priceDate": "2026-12-18",
+        "marginOfSafety": null,
+        "scenarioMarginOfSafety": 24.55,
+        "warnings": [
+          "PERSISTENT_STEP_BASE",
+          "CASH_PERIOD_LAG",
+          "PAYOUT_DERIVED",
+          "BASE_TREND_ADJUSTED",
+          "PROXY_PATH",
+          "CASH_PROXY_UNINDEPENDENT"
+        ],
+        "cash": {
+          "value": 319.99,
+          "base": 17.5072,
+          "gapPct": 17.7213,
+          "basis": null,
+          "independence": "same-observation"
+        },
+        "asOf": "2026-12-21",
+        "earningsPeriod": "TTM",
+        "inputs": {
+          "valuationPath": "cash-conversion-proxy",
+          "payoutSource": "cash-conversion",
+          "payoutRatio": 1,
+          "earningsBase": 14.8717,
+          "eps": 14.8717,
+          "cashMedian": 17.5072,
+          "cashModelBase": 17.5072,
+          "cashUplift": 2.6355,
+          "cashImpact": 48.17,
+          "cashEvidence": "same-observation-cash-proxy",
+          "crossModelGapPct": 16.2789,
+          "fundingRoe": null,
+          "marginalRoe": null,
+          "baseAsOf": "2025-11-30",
+          "cashAsOf": "2025-11-30",
+          "ttmAsOf": "2026-08-28",
+          "ownerCashBridge": null,
+          "ownerCashCapexEnvelope": null
+        }
+      }
+    },
+    {
+      "ticker": "ADSK",
+      "symbol": "NASDAQ:ADSK",
+      "cik": 769397,
+      "name": "AUTODESK, INC.",
+      "sourceSnapshot": {
+        "file": "public/data/NASDAQ-ADSK.json",
+        "sha256": "b620dd251c565f7a7b1730188c051a0651c50b4189958bd8aed7bbf2268295d6"
+      },
+      "annualPeriods": [
+        {
+          "reportDate": "2024-01-31",
+          "accession": "0000769397-24-000090",
+          "filed": "2024-06-10",
+          "primaryDocument": "adsk-20240131.htm",
+          "sourceUrl": "https://www.sec.gov/Archives/edgar/data/769397/000076939724000090/adsk-20240131.htm"
+        },
+        {
+          "reportDate": "2025-01-31",
+          "accession": "0000769397-25-000019",
+          "filed": "2025-03-06",
+          "primaryDocument": "adsk-20250131.htm",
+          "sourceUrl": "https://www.sec.gov/Archives/edgar/data/769397/000076939725000019/adsk-20250131.htm"
+        },
+        {
+          "reportDate": "2026-01-31",
+          "accession": "0000769397-26-000015",
+          "filed": "2026-03-03",
+          "primaryDocument": "adsk-20260131.htm",
+          "sourceUrl": "https://www.sec.gov/Archives/edgar/data/769397/000076939726000015/adsk-20260131.htm"
+        }
+      ],
+      "latestTtmAsOf": "2026-10-31",
+      "latestEarningsPeriod": "TTM",
+      "modelBaseline": {
+        "status": "ok",
+        "value": 63.45,
+        "band": {
+          "low": 49.66,
+          "mid": 63.45,
+          "high": 96.23
+        },
+        "price": 215.97,
+        "priceDate": "2026-12-21",
+        "marginOfSafety": null,
+        "scenarioMarginOfSafety": -240.38,
+        "warnings": [
+          "SHORT_HISTORY",
+          "CASH_DIVERGENCE",
+          "NORMALIZED_EPS",
+          "REGIME_UNCERTAIN",
+          "PERSISTENT_STEP_BASE",
+          "CASH_PERIOD_LAG",
+          "PROXY_PATH"
+        ],
+        "cash": {
+          "value": 91.27,
+          "base": 7.2212,
+          "gapPct": 43.8455,
+          "basis": null,
+          "independence": "independent"
+        },
+        "asOf": "2026-12-22",
+        "earningsPeriod": "TTM",
+        "inputs": {
+          "valuationPath": "assumed-payout-proxy",
+          "payoutSource": "assumed-full",
+          "payoutRatio": 1,
+          "earningsBase": 5.02,
+          "eps": 5.02,
+          "cashMedian": 7.2212,
+          "cashModelBase": 7.2212,
+          "cashUplift": 2.2012,
+          "cashImpact": 27.82,
+          "cashEvidence": "independent-cross-check",
+          "crossModelGapPct": 35.9617,
+          "fundingRoe": null,
+          "marginalRoe": null,
+          "baseAsOf": "2026-01-31",
+          "cashAsOf": "2026-01-31",
+          "ttmAsOf": "2026-10-31",
+          "ownerCashBridge": null,
+          "ownerCashCapexEnvelope": null
+        }
+      }
+    },
+    {
+      "ticker": "CRM",
+      "symbol": "NYSE:CRM",
+      "cik": 1108524,
+      "name": "Salesforce, Inc.",
+      "sourceSnapshot": {
+        "file": "public/data/NYSE-CRM.json",
+        "sha256": "888177c924b25ba4fea45ec7cfe9ce4579461f58ab84ccd263f4403f44ada833"
+      },
+      "annualPeriods": [
+        {
+          "reportDate": "2024-01-31",
+          "accession": "0001108524-24-000005",
+          "filed": "2024-03-06",
+          "primaryDocument": "crm-20240131.htm",
+          "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1108524/000110852424000005/crm-20240131.htm"
+        },
+        {
+          "reportDate": "2025-01-31",
+          "accession": "0001108524-25-000006",
+          "filed": "2025-03-05",
+          "primaryDocument": "crm-20250131.htm",
+          "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1108524/000110852425000006/crm-20250131.htm"
+        },
+        {
+          "reportDate": "2026-01-31",
+          "accession": "0001108524-26-000060",
+          "filed": "2026-03-02",
+          "primaryDocument": "crm-20260131.htm",
+          "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000060/crm-20260131.htm"
+        }
+      ],
+      "latestTtmAsOf": "2026-10-31",
+      "latestEarningsPeriod": "TTM",
+      "modelBaseline": {
+        "status": "ok",
+        "value": 161.58,
+        "band": {
+          "low": 114.86,
+          "mid": 161.58,
+          "high": 249.24
+        },
+        "price": 157.66,
+        "priceDate": "2026-12-18",
+        "marginOfSafety": null,
+        "scenarioMarginOfSafety": 2.43,
+        "warnings": [
+          "CASH_DIVERGENCE",
+          "CASH_MIDPOINT",
+          "PERSISTENT_STEP_BASE",
+          "CASH_PERIOD_LAG",
+          "PAYOUT_DERIVED",
+          "BASE_TREND_ADJUSTED",
+          "PROXY_PATH",
+          "CASH_PROXY_UNINDEPENDENT"
+        ],
+        "cash": {
+          "value": 264.86,
+          "base": 12.7659,
+          "gapPct": 63.9188,
+          "basis": null,
+          "independence": "same-observation"
+        },
+        "asOf": "2026-12-21",
+        "earningsPeriod": "TTM",
+        "inputs": {
+          "valuationPath": "cash-conversion-proxy",
+          "payoutSource": "cash-conversion",
+          "payoutRatio": 1,
+          "earningsBase": 7.788,
+          "eps": 7.788,
+          "cashMedian": 12.7659,
+          "cashModelBase": 12.7659,
+          "cashUplift": 4.9779,
+          "cashImpact": 103.28,
+          "cashEvidence": "same-observation-cash-proxy",
+          "crossModelGapPct": 48.4382,
+          "fundingRoe": null,
+          "marginalRoe": null,
+          "baseAsOf": "2026-01-31",
+          "cashAsOf": "2026-01-31",
+          "ttmAsOf": "2026-10-31",
+          "ownerCashBridge": null,
+          "ownerCashCapexEnvelope": null
+        }
+      }
+    },
+    {
+      "ticker": "NOW",
+      "symbol": "NYSE:NOW",
+      "cik": 1373715,
+      "name": "SERVICENOW, INC.",
+      "sourceSnapshot": {
+        "file": "public/data/NYSE-NOW.json",
+        "sha256": "83e828276a5241584f5538b2ab96eca187f22f13865d2e6caa84c80a9b8631e0"
+      },
+      "annualPeriods": [
+        {
+          "reportDate": "2023-12-31",
+          "accession": "0001373715-24-000030",
+          "filed": "2024-01-25",
+          "primaryDocument": "now-20231231.htm",
+          "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1373715/000137371524000030/now-20231231.htm"
+        },
+        {
+          "reportDate": "2024-12-31",
+          "accession": "0001373715-25-000010",
+          "filed": "2025-01-30",
+          "primaryDocument": "now-20241231.htm",
+          "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1373715/000137371525000010/now-20241231.htm"
+        },
+        {
+          "reportDate": "2025-12-31",
+          "accession": "0001373715-26-000007",
+          "filed": "2026-01-29",
+          "primaryDocument": "now-20251231.htm",
+          "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1373715/000137371526000007/now-20251231.htm"
+        }
+      ],
+      "latestTtmAsOf": "2025-12-31",
+      "latestEarningsPeriod": "FY",
+      "modelBaseline": {
+        "status": "ok",
+        "value": 35.32,
+        "band": {
+          "low": 24.94,
+          "mid": 35.32,
+          "high": 51.56
+        },
+        "price": 79.49,
+        "priceDate": "2026-12-18",
+        "marginOfSafety": null,
+        "scenarioMarginOfSafety": -125.06,
+        "warnings": [
+          "CAPPED_GROWTH",
+          "SHORT_HISTORY",
+          "STALE_DATA",
+          "CASH_DIVERGENCE",
+          "CASH_MIDPOINT",
+          "NORMALIZED_EPS",
+          "PERSISTENT_STEP_BASE",
+          "MODEL_DISAGREEMENT",
+          "PAYOUT_DERIVED",
+          "BASE_TREND_ADJUSTED"
+        ],
+        "cash": {
+          "value": 75.83,
+          "base": 3.277,
+          "gapPct": 114.6942,
+          "basis": null,
+          "independence": "independent"
+        },
+        "asOf": "2026-12-21",
+        "earningsPeriod": "FY",
+        "inputs": {
+          "valuationPath": "owner-funding-consistent",
+          "payoutSource": "funding-consistent",
+          "payoutRatio": 0.513,
+          "earningsBase": 1.9381,
+          "eps": 1.9381,
+          "cashMedian": 3.277,
+          "cashModelBase": 3.277,
+          "cashUplift": 1.3389,
+          "cashImpact": 40.51,
+          "cashEvidence": "independent-cross-check",
+          "crossModelGapPct": 72.8925,
+          "fundingRoe": 28.2892,
+          "marginalRoe": 28.2892,
+          "baseAsOf": "2025-12-31",
+          "cashAsOf": "2025-12-31",
+          "ttmAsOf": "2025-12-31",
+          "ownerCashBridge": {
+            "schemaVersion": 1,
+            "status": "complete",
+            "method": "owner-cash-from-cfo-less-da-maintenance-proxy-less-sbc",
+            "periods": [
+              {
+                "date": "2023-12",
+                "operatingCashFlowPerShare": 3.3056,
+                "depreciationAmortizationPerShare": 0.5467,
+                "sbcPerShare": 1.5604,
+                "ownerCashPerShare": 1.1985,
+                "missingFields": []
+              },
+              {
+                "date": "2024-12",
+                "operatingCashFlowPerShare": 4.0946,
+                "depreciationAmortizationPerShare": 0.5412,
+                "sbcPerShare": 1.6754,
+                "ownerCashPerShare": 1.878,
+                "missingFields": []
+              },
+              {
+                "date": "2025-12",
+                "operatingCashFlowPerShare": 5.2012,
+                "depreciationAmortizationPerShare": 0.7051,
+                "sbcPerShare": 1.8678,
+                "ownerCashPerShare": 2.6283,
+                "missingFields": []
+              }
+            ],
+            "averageOfPeriods": {
+              "operatingCashFlowPerShare": 4.2005,
+              "depreciationAmortizationPerShare": 0.5977,
+              "sbcPerShare": 1.7012,
+              "ownerCashPerShare": 1.9016
+            },
+            "latestOwnerCashPerShare": 2.6283,
+            "earningsBase": 1.9381,
+            "ownerCashVsEarningsBasePct": -1.8833,
+            "ownerCashYieldAtPricePct": 2.3923
+          },
+          "ownerCashCapexEnvelope": {
+            "schemaVersion": 1,
+            "status": "complete",
+            "method": "owner-cash-from-cfo-less-reported-capex-less-sbc-reinvestment-envelope",
+            "periods": [
+              {
+                "date": "2023-12",
+                "operatingCashFlowPerShare": 3.3056,
+                "depreciationAmortizationPerShare": 0.5467,
+                "capexPerShare": 0.6751,
+                "sbcPerShare": 1.5604,
+                "residualCashPerShare": 1.0701,
+                "missingFields": []
+              },
+              {
+                "date": "2024-12",
+                "operatingCashFlowPerShare": 4.0946,
+                "depreciationAmortizationPerShare": 0.5412,
+                "capexPerShare": 0.8176,
+                "sbcPerShare": 1.6754,
+                "residualCashPerShare": 1.6016,
+                "missingFields": []
+              },
+              {
+                "date": "2025-12",
+                "operatingCashFlowPerShare": 5.2012,
+                "depreciationAmortizationPerShare": 0.7051,
+                "capexPerShare": 0.8293,
+                "sbcPerShare": 1.8678,
+                "residualCashPerShare": 2.5041,
+                "missingFields": []
+              }
+            ],
+            "averageOfPeriods": {
+              "operatingCashFlowPerShare": 4.2005,
+              "depreciationAmortizationPerShare": 0.5977,
+              "capexPerShare": 0.774,
+              "sbcPerShare": 1.7012,
+              "residualCashPerShare": 1.7253
+            },
+            "latestResidualCashPerShare": 2.5041,
+            "capexToDepreciationAmortizationRatio": 1.295,
+            "capexExcessOverDepreciationAmortizationPerShare": 0.1763,
+            "earningsBase": 1.9381,
+            "residualCashVsEarningsBasePct": -10.9798,
+            "residualCashYieldAtPricePct": 2.1705
+          }
+        }
+      }
+    },
+    {
+      "ticker": "PAYC",
+      "symbol": "NYSE:PAYC",
+      "cik": 1590955,
+      "name": "Paycom Software, Inc.",
+      "sourceSnapshot": {
+        "file": "public/data/NYSE-PAYC.json",
+        "sha256": "29976bd8c20470d25d03310b337e00cff8ff4f2ab0d35baeda4f616b7883bd20"
+      },
+      "annualPeriods": [
+        {
+          "reportDate": "2023-12-31",
+          "accession": "0000950170-24-015863",
+          "filed": "2024-02-15",
+          "primaryDocument": "payc-20231231.htm",
+          "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1590955/000095017024015863/payc-20231231.htm"
+        },
+        {
+          "reportDate": "2024-12-31",
+          "accession": "0000950170-25-024136",
+          "filed": "2025-02-20",
+          "primaryDocument": "payc-20241231.htm",
+          "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1590955/000095017025024136/payc-20241231.htm"
+        },
+        {
+          "reportDate": "2025-12-31",
+          "accession": "0001193125-26-059372",
+          "filed": "2026-02-19",
+          "primaryDocument": "payc-20251231.htm",
+          "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1590955/000119312526059372/payc-20251231.htm"
+        }
+      ],
+      "latestTtmAsOf": "2026-09-30",
+      "latestEarningsPeriod": "TTM",
+      "modelBaseline": {
+        "status": "ok",
+        "value": 160.51,
+        "band": {
+          "low": 113.36,
+          "mid": 160.51,
+          "high": 234.01
+        },
+        "price": 243,
+        "priceDate": "2026-12-18",
+        "marginOfSafety": -51.39,
+        "scenarioMarginOfSafety": null,
+        "warnings": [
+          "CAPPED_GROWTH",
+          "PERSISTENT_STEP_BASE",
+          "CASH_PERIOD_LAG",
+          "PAYOUT_DERIVED",
+          "BASE_TREND_ADJUSTED"
+        ],
+        "cash": {
+          "value": 140.17,
+          "base": 6.0573,
+          "gapPct": -12.6721,
+          "basis": null,
+          "independence": "independent"
+        },
+        "asOf": "2026-12-21",
+        "earningsPeriod": "TTM",
+        "inputs": {
+          "valuationPath": "owner-funding-consistent",
+          "payoutSource": "funding-consistent",
+          "payoutRatio": 0.5364,
+          "earningsBase": 8.6947,
+          "eps": 8.6947,
+          "cashMedian": 6.0573,
+          "cashModelBase": 6.0573,
+          "cashUplift": -2.6374,
+          "cashImpact": -20.34,
+          "cashEvidence": "independent-cross-check",
+          "crossModelGapPct": 13.5293,
+          "fundingRoe": 29.7178,
+          "marginalRoe": 29.7178,
+          "baseAsOf": "2025-12-31",
+          "cashAsOf": "2025-12-31",
+          "ttmAsOf": "2026-09-30",
+          "ownerCashBridge": {
+            "schemaVersion": 1,
+            "status": "incomplete",
+            "periods": [
+              {
+                "date": "2023-12",
+                "operatingCashFlowPerShare": 8.3658,
+                "depreciationAmortizationPerShare": 1.9647,
+                "sbcPerShare": 2.2389,
+                "ownerCashPerShare": 4.1622,
+                "missingFields": []
+              },
+              {
+                "date": "2024-12",
+                "operatingCashFlowPerShare": 9.4838,
+                "depreciationAmortizationPerShare": 2.5917,
+                "sbcPerShare": -0.4068,
+                "ownerCashPerShare": null,
+                "missingFields": [
+                  "share_based_comp_per_share"
+                ]
+              },
+              {
+                "date": "2025-12",
+                "operatingCashFlowPerShare": 12.0982,
+                "depreciationAmortizationPerShare": 3.1417,
+                "sbcPerShare": 2.1153,
+                "ownerCashPerShare": 6.8412,
+                "missingFields": []
+              }
+            ],
+            "missingFields": [
+              "share_based_comp_per_share"
+            ]
+          },
+          "ownerCashCapexEnvelope": null
+        }
+      }
+    }
+  ],
+  "submissionSources": [
+    {
+      "ticker": "ADBE",
+      "cik": 796343,
+      "url": "https://data.sec.gov/submissions/CIK0000796343.json",
+      "sha256": "d48c60129ad20206ea1c209be17515acb4a20d8d0aba78785dab8a0ae92215f5"
+    },
+    {
+      "ticker": "ADSK",
+      "cik": 769397,
+      "url": "https://data.sec.gov/submissions/CIK0000769397.json",
+      "sha256": "56485458cdb5d24edad0357a3cc4216331d81bc438bb4521011a4e5761e203ac"
+    },
+    {
+      "ticker": "CRM",
+      "cik": 1108524,
+      "url": "https://data.sec.gov/submissions/CIK0001108524.json",
+      "sha256": "b877bcd6a25031f98dff83209d46b49e273fb02a937992ac8b43df9d35b8dfba"
+    },
+    {
+      "ticker": "NOW",
+      "cik": 1373715,
+      "url": "https://data.sec.gov/submissions/CIK0001373715.json",
+      "sha256": "ee2143e1981a7439b85e71bcb0ed74a1d5e7a9ecad1f7041b1a452b48fbe4f0f"
+    },
+    {
+      "ticker": "PAYC",
+      "cik": 1590955,
+      "url": "https://data.sec.gov/submissions/CIK0001590955.json",
+      "sha256": "e2e86ae8c459e81724aa196620d53b76bef2cc0ea347f69cc5df847e23b094fe"
+    }
+  ]
+}

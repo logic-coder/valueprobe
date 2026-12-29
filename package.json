@@ -89,6 +89,8 @@
     "research:v4:bank-design-precheck:check": "node scripts/research/v4-bank-design-precheck.mjs --check",
     "research:v4:bank-first-filed-provenance": "node scripts/research/v4-bank-first-filed-provenance.mjs --write",
     "research:v4:bank-first-filed-provenance:check": "node scripts/research/v4-bank-first-filed-provenance.mjs --check",
+    "research:v4:software-first-filed": "vite-node --script scripts/research/v4-software-first-filed-reconciliation.mjs --write",
+    "research:v4:software-first-filed:check": "vite-node --script scripts/research/v4-software-first-filed-reconciliation.mjs --check",
     "research:v4:residual-income-prospective": "node scripts/research/v4-residual-income-prospective.mjs --write",
     "research:v4:residual-income-prospective:check": "node scripts/research/v4-residual-income-prospective.mjs --check",
     "research:v4:residual-income-cash-gap": "node scripts/research/v4-residual-income-cash-gap.mjs",

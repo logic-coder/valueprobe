@@ -1,0 +1,3683 @@
+{
+  "schemaVersion": 1,
+  "role": "v4-software-first-filed-reconciliation",
+  "generatedAt": "2026-12-29",
+  "evidenceUse": "development-diagnostic-only",
+  "confirmatory": false,
+  "publicClaimEffect": "none",
+  "notValidation": true,
+  "futureOutcomeRead": false,
+  "sampleFreeze": {
+    "file": "scripts/research/v4-evidence/v4-software-sample-freeze-2026-12-29.json",
+    "sha256": "47530f9cc38e4a866d24859950bea083548d416aba39310d9d0b976430563828"
+  },
+  "sourceData": {
+    "file": "scripts/research/v4-evidence/v4-software-first-filed-source-2026-12-29.json",
+    "sha256": "3d3ad61e180039a8baa8175ec6dd143f757c0a8baa7cf2a7343b8e74f60ac970"
+  },
+  "modelState": {
+    "file": "public/data/intrinsic/v4.json",
+    "sha256": "c41e9c7262e338cf7a69f5ceda9ae317dcde2ff8e22c345d934cf952ec58f967",
+    "generatedAt": "2026-12-24",
+    "policyVersion": "v4",
+    "policyHash": "04c9ce7719231358738ca61b12d69c196af325e1617569d114110a711d528be4"
+  },
+  "method": {
+    "sampleRule": "Five mature software candidates named by the user (ADBE, ADSK, CRM, NOW, PAYC; all v4 status ok). Fixed after this freeze; no substitution based on reconciliation results. For each issuer use the three most recent complete fiscal years with a 10-K filed on or before the v4 artifact date 2026-12-24; for a period with more than one 10-K, the earliest-filed one. TTM context is recorded from the frozen v4 snapshot but is not part of the first-filed annual comparison.",
+    "filingRule": "For each of ADBE, ADSK, CRM, NOW and PAYC, use the three most recent complete fiscal years with a 10-K filed on or before 2026-12-24. For each fiscal year the earliest-filed 10-K for that report date is the first filing; no later comparative columns are used for the first-filed values. Annual values are selected from undimensioned annual contexts of that first filing.",
+    "providerRoundingNote": "Provider per-share values are rounded to four decimals. PAYC FY2023 provider values use rounded $485.0m OCF, $192.6m capex, $129.8m SBC and $113.9m D&A (the later 10-Ks round the first-filed FY2023 amounts, originally reported in thousands, to millions); the first-filed FY2023 values are $485.037m, $192.587m, $129.806m and $113.948m. The maximum provider-vs-first-filed per-share difference is $0.0009 for FCF and is immaterial to the model.",
+    "splitAdjustment": [
+      {
+        "ticker": "NOW",
+        "type": "common-stock-split",
+        "ratio": 5,
+        "recordDate": "2025-12-16",
+        "effectiveDate": "2025-12-17",
+        "sourceAccession": "0001373715-26-000007",
+        "source": "FY2025 10-K states a 5-for-1 stock split and retroactive adjustment of share and per-share amounts."
+      }
+    ],
+    "perShareReconciliation": "First-filed OCF, capex, SBC, selected D&A, acquisitions, buybacks and share counts come from undimensioned annual contexts of each fiscal year's earliest-filed 10-K. Per-share first-filed values use the least-rounded diluted share count from the filing, multiplied by any later stock-split factor; provider values are the frozen v4 snapshot annual rows.",
+    "bridgeDefinitions": {
+      "ownerCashDaProxy": "annual OCF/share - D&A/share - SBC/share; arithmetic 3-year mean, the same formula as src/lib/ownerCashBridge.js",
+      "capexEnvelope": "annual OCF/share - capex/share - SBC/share; arithmetic 3-year mean, the same formula as src/lib/ownerCashCapexEnvelope.js",
+      "fcfAfterSbc": "annual FCF/share - SBC/share",
+      "fcfAfterAcquisitions": "annual FCF/share - net cash paid for business acquisitions/share"
+    },
+    "variants": [
+      {
+        "key": "sbcDeducted",
+        "label": "Subtract reported SBC from FCF",
+        "description": "Subtract each year's first-filed share-based compensation per split-adjusted diluted share from the provider FCF per share; keep all other inputs, including diluted share counts, at the current model baseline."
+      },
+      {
+        "key": "acquisitionsDeducted",
+        "label": "Subtract cash acquisitions from FCF",
+        "description": "Subtract first-filed net cash paid for business acquisitions per split-adjusted diluted share from the provider FCF per share; treat an absent acquisition cash line as zero and flag it."
+      },
+      {
+        "key": "sbcAndAcquisitionsDeducted",
+        "label": "Subtract SBC and cash acquisitions",
+        "description": "Supplemental joint lens: subtract both SBC and net acquisition cash from the provider FCF per share; not a one-at-a-time attribution."
+      },
+      {
+        "key": "periodEndShareBasis",
+        "label": "Use period-end shares for FCF per share",
+        "description": "Recompute each year's FCF per share as first-filed (OCF - capex) divided by period-end common shares (split-adjusted), replacing the weighted-average diluted share denominator for that series only."
+      }
+    ],
+    "capitalizedSoftwareVariant": "No capitalized-software cash adjustment was run because no additional cash capex was identified for any of the five; gross disclosed capitalized-software additions at PAYC are already inside the provider property-and-equipment purchase line and include noncash SBC separately disclosed."
+  },
+  "scope": {
+    "sampleSize": 5,
+    "annualPeriods": 15,
+    "providerValueReplay": true,
+    "sector": "mature software",
+    "noPolicyOrSignalChange": true
+  },
+  "companies": [
+    {
+      "ticker": "ADBE",
+      "symbol": "NASDAQ:ADBE",
+      "name": "ADOBE INC.",
+      "cik": 796343,
+      "firstFiledRows": [
+        {
+          "fiscalYear": 2023,
+          "reportDate": "2023-12-01",
+          "periodStart": "2022-12-03",
+          "accession": "0000796343-24-000006",
+          "filed": "2024-01-17",
+          "primaryDocumentUrl": "https://www.sec.gov/Archives/edgar/data/796343/000079634324000006/adbe-20231201.htm",
+          "instanceDocumentUrl": "https://www.sec.gov/Archives/edgar/data/796343/000079634324000006/adbe-20231201_htm.xml",
+          "primaryDocumentSha256": "715fbcd1cdf238ff72d4fb6064b28b954ff2506409fadc2b93eeaaf61e85c970",
+          "instanceDocumentSha256": "f409e7b81cbd8afe874ab4116efd911b99fc61cdcbed685f5de39a5024ed5617",
+          "splitFactor": 1,
+          "acquisitionCashLinePresent": true,
+          "softwareTags": [],
+          "provider": {
+            "eps": 11.82,
+            "freeCashFlowPerShare": 15.1209,
+            "shareBasedCompPerShare": 3.7421,
+            "daPerShare": 1.8994,
+            "operatingCashFlowPerShare": 15.905,
+            "capexPerShare": 0.7841
+          },
+          "firstFiled": {
+            "ocf": 7302000000,
+            "capex": 360000000,
+            "sbc": 1718000000,
+            "da": 872000000,
+            "acquisition": 0,
+            "dilutedFiled": 459100000,
+            "dilutedAdjusted": 459100000,
+            "endFiled": 455000000,
+            "endAdjusted": 455000000,
+            "fcfPerShare": 15.1209,
+            "sbcPerShare": 3.7421,
+            "daPerShare": 1.8994,
+            "acquisitionPerShare": 0,
+            "fcfUsingEndShares": 15.2571
+          },
+          "providerDiffs": {
+            "fcf": 0,
+            "sbc": 0,
+            "da": 0
+          },
+          "providerWithinTolerance": true
+        },
+        {
+          "fiscalYear": 2024,
+          "reportDate": "2024-11-29",
+          "periodStart": "2023-12-02",
+          "accession": "0000796343-25-000004",
+          "filed": "2025-01-13",
+          "primaryDocumentUrl": "https://www.sec.gov/Archives/edgar/data/796343/000079634325000004/adbe-20241129.htm",
+          "instanceDocumentUrl": "https://www.sec.gov/Archives/edgar/data/796343/000079634325000004/adbe-20241129_htm.xml",
+          "primaryDocumentSha256": "ead7def5a5d61392e9607184b579a58d6d64691bd4b25032ec5e2cb254d8ce5a",
+          "instanceDocumentSha256": "b6344e11404d0f5979d198489b171667cc9a487610cbada936c80a788fcffae9",
+          "splitFactor": 1,
+          "acquisitionCashLinePresent": true,
+          "softwareTags": [],
+          "provider": {
+            "eps": 12.36,
+            "freeCashFlowPerShare": 17.5072,
+            "shareBasedCompPerShare": 4.0761,
+            "daPerShare": 1.9057,
+            "operatingCashFlowPerShare": 17.9142,
+            "capexPerShare": 0.4069
+          },
+          "firstFiled": {
+            "ocf": 8056000000,
+            "capex": 183000000,
+            "sbc": 1833000000,
+            "da": 857000000,
+            "acquisition": 0,
+            "dilutedFiled": 449700000,
+            "dilutedAdjusted": 449700000,
+            "endFiled": 441000000,
+            "endAdjusted": 441000000,
+            "fcfPerShare": 17.5072,
+            "sbcPerShare": 4.0761,
+            "daPerShare": 1.9057,
+            "acquisitionPerShare": 0,
+            "fcfUsingEndShares": 17.8526
+          },
+          "providerDiffs": {
+            "fcf": 0,
+            "sbc": 0,
+            "da": 0
+          },
+          "providerWithinTolerance": true
+        },
+        {
+          "fiscalYear": 2025,
+          "reportDate": "2025-11-28",
+          "periodStart": "2024-11-30",
+          "accession": "0000796343-26-000003",
+          "filed": "2026-01-15",
+          "primaryDocumentUrl": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000003/adbe-20251128.htm",
+          "instanceDocumentUrl": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000003/adbe-20251128_htm.xml",
+          "primaryDocumentSha256": "8b528da6a6ee9dde3f29bf8c211aed9f6fb59f758f35c4129ab994337ca5da1b",
+          "instanceDocumentSha256": "880c19c219201e31741d7750d4f5e31665b8c9b69d46688796f429989810501f",
+          "splitFactor": 1,
+          "acquisitionCashLinePresent": true,
+          "softwareTags": [],
+          "provider": {
+            "eps": 16.7,
+            "freeCashFlowPerShare": 23.0726,
+            "shareBasedCompPerShare": 4.548,
+            "daPerShare": 1.9157,
+            "operatingCashFlowPerShare": 23.4918,
+            "capexPerShare": 0.4192
+          },
+          "firstFiled": {
+            "ocf": 10031000000,
+            "capex": 179000000,
+            "sbc": 1942000000,
+            "da": 818000000,
+            "acquisition": 17000000,
+            "dilutedFiled": 427000000,
+            "dilutedAdjusted": 427000000,
+            "endFiled": 413000000,
+            "endAdjusted": 413000000,
+            "fcfPerShare": 23.0726,
+            "sbcPerShare": 4.548,
+            "daPerShare": 1.9157,
+            "acquisitionPerShare": 0.0398,
+            "fcfUsingEndShares": 23.8547
+          },
+          "providerDiffs": {
+            "fcf": 0,
+            "sbc": 0,
+            "da": 0
+          },
+          "providerWithinTolerance": true
+        }
+      ],
+      "modelBaseline": {
+        "official": {
+          "status": "ok",
+          "value": 271.82,
+          "band": {
+            "low": 193.99,
+            "mid": 271.82,
+            "high": 417.65
+          },
+          "price": 205.09,
+          "priceDate": "2026-12-18",
+          "marginOfSafety": null,
+          "scenarioMarginOfSafety": 24.55,
+          "warnings": [
+            "PERSISTENT_STEP_BASE",
+            "CASH_PERIOD_LAG",
+            "PAYOUT_DERIVED",
+            "BASE_TREND_ADJUSTED",
+            "PROXY_PATH",
+            "CASH_PROXY_UNINDEPENDENT"
+          ],
+          "cash": {
+            "value": 319.99,
+            "base": 17.5072,
+            "gapPct": 17.7213,
+            "basis": null,
+            "independence": "same-observation"
+          }
+        },
+        "replay": {
+          "status": "ok",
+          "value": 271.82,
+          "band": {
+            "low": 193.99,
+            "mid": 271.82,
+            "high": 417.65
+          },
+          "marginOfSafety": null,
+          "scenarioMarginOfSafety": 24.55,
+          "comparability": "scenario",
+          "pointEstimateAllowed": false,
+          "reasons": [
+            "V4_BASE_TREND_ADJUSTED",
+            "V4_PROXY_PATH",
+            "V4_CASH_PROXY_UNINDEPENDENT"
+          ],
+          "blockingReasons": [
+            "V4_PROXY_PATH",
+            "V4_CASH_PROXY_UNINDEPENDENT"
+          ],
+          "allowedReasons": [
+            "V4_BASE_TREND_ADJUSTED"
+          ],
+          "warnings": [
+            "PERSISTENT_STEP_BASE",
+            "CASH_PERIOD_LAG",
+            "PAYOUT_DERIVED",
+            "BASE_TREND_ADJUSTED",
+            "PROXY_PATH",
+            "CASH_PROXY_UNINDEPENDENT"
+          ],
+          "valuationPath": "cash-conversion-proxy",
+          "model": "earnings-proxy",
+          "payoutSource": "cash-conversion",
+          "payoutRatio": 1,
+          "cashBase": 17.5072,
+          "cashAlternativeValue": 319.99,
+          "cashGapPctOfValue": 17.7213,
+          "comparisonGapPct": 16.2789,
+          "cashEvidence": "same-observation-cash-proxy",
+          "ownerCashBridgeStatus": null,
+          "ownerCashBridgeMissing": null,
+          "ownerCashCapexEnvelopeStatus": null
+        },
+        "tangibleBookPerShare": -4.0492,
+        "fundingRoePct": null,
+        "marginalRoePct": null,
+        "allowedReasons": [
+          "V4_BASE_TREND_ADJUSTED"
+        ],
+        "blockingReasons": [
+          "V4_PROXY_PATH",
+          "V4_CASH_PROXY_UNINDEPENDENT"
+        ]
+      },
+      "comparison": {
+        "basis": "First-filed absolute amounts divided by the least-rounded first-filed diluted share count, split-adjusted to the latest filing basis. Averages are arithmetic means of the three annual per-share observations; medians are three-year medians.",
+        "periods": [
+          {
+            "fiscalYear": 2023,
+            "reportDate": "2023-12-01",
+            "providerFcfPerShare": 15.1209,
+            "operatingCashFlowPerShare": 15.905,
+            "capexPerShare": 0.7841,
+            "sbcPerShare": 3.7421,
+            "daPerShare": 1.8994,
+            "acquisitionCashPerShare": 0,
+            "fcfPerShare": 15.1209,
+            "ownerCashPerShare": 10.2636,
+            "capexEnvelopePerShare": 11.3788,
+            "fcfAfterSbcPerShare": 11.3788,
+            "fcfAfterAcquisitionsPerShare": 15.1209,
+            "fcfAfterSbcAndAcquisitionsPerShare": 11.3788
+          },
+          {
+            "fiscalYear": 2024,
+            "reportDate": "2024-11-29",
+            "providerFcfPerShare": 17.5072,
+            "operatingCashFlowPerShare": 17.9142,
+            "capexPerShare": 0.4069,
+            "sbcPerShare": 4.0761,
+            "daPerShare": 1.9057,
+            "acquisitionCashPerShare": 0,
+            "fcfPerShare": 17.5072,
+            "ownerCashPerShare": 11.9324,
+            "capexEnvelopePerShare": 13.4312,
+            "fcfAfterSbcPerShare": 13.4312,
+            "fcfAfterAcquisitionsPerShare": 17.5072,
+            "fcfAfterSbcAndAcquisitionsPerShare": 13.4312
+          },
+          {
+            "fiscalYear": 2025,
+            "reportDate": "2025-11-28",
+            "providerFcfPerShare": 23.0726,
+            "operatingCashFlowPerShare": 23.4918,
+            "capexPerShare": 0.4192,
+            "sbcPerShare": 4.548,
+            "daPerShare": 1.9157,
+            "acquisitionCashPerShare": 0.0398,
+            "fcfPerShare": 23.0726,
+            "ownerCashPerShare": 17.0281,
+            "capexEnvelopePerShare": 18.5246,
+            "fcfAfterSbcPerShare": 18.5246,
+            "fcfAfterAcquisitionsPerShare": 23.0328,
+            "fcfAfterSbcAndAcquisitionsPerShare": 18.4848
+          }
+        ],
+        "averages": {
+          "operatingCashFlowPerShare": 19.1037,
+          "capexPerShare": 0.5368,
+          "sbcPerShare": 4.1221,
+          "daPerShare": 1.9069,
+          "acquisitionCashPerShare": 0.0133,
+          "fcfPerShare": 18.5669,
+          "ownerCashDaProxyPerShare": 13.0747,
+          "capexEnvelopePerShare": 14.4449,
+          "fcfAfterSbcPerShare": 14.4449,
+          "fcfAfterAcquisitionsPerShare": 18.5536,
+          "fcfAfterSbcAndAcquisitionsPerShare": 14.4316
+        },
+        "medians": {
+          "fcfPerShare": 17.5072,
+          "fcfAfterSbcPerShare": 13.4312,
+          "fcfAfterAcquisitionsPerShare": 17.5072,
+          "fcfAfterSbcAndAcquisitionsPerShare": 13.4312
+        },
+        "totals": {
+          "operatingCashFlow": 25389000000,
+          "capex": 722000000,
+          "sbc": 5493000000,
+          "acquisitions": 17000000,
+          "buybacks": 25181000000,
+          "taxWithholding": 1741000000,
+          "taxWithholdingYearsPresent": 3,
+          "sbcAsPctOfOperatingCashFlow": 21.6354,
+          "buybacksAsPctOfOperatingCashFlow": 99.1807
+        },
+        "shares": {
+          "weightedDilutedFiled": [
+            459100000,
+            449700000,
+            427000000
+          ],
+          "weightedDilutedAdjusted": [
+            459100000,
+            449700000,
+            427000000
+          ],
+          "periodEndFiled": [
+            455000000,
+            441000000,
+            413000000
+          ],
+          "periodEndAdjusted": [
+            455000000,
+            441000000,
+            413000000
+          ],
+          "netOutstandingChangePct": -9.2308,
+          "weightedDilutedChangePct": -6.9919,
+          "latestPeriodEndVsWeightedDilutedPct": -3.2787
+        },
+        "flags": {
+          "negativeSbcInAnyFiscalYear": false,
+          "negativeSbcYears": [],
+          "engineOwnerCashBridgeStatus": null,
+          "engineOwnerCashBridgeMissing": null
+        },
+        "modelReference": {
+          "earningsBase": 14.8717,
+          "v4CashBase": 17.5072,
+          "tangibleBookPerShare": -4.0492,
+          "fundingRoePct": null,
+          "marginalRoePct": null
+        }
+      },
+      "variants": {
+        "baseline": {
+          "status": "ok",
+          "value": 271.82,
+          "band": {
+            "low": 193.99,
+            "mid": 271.82,
+            "high": 417.65
+          },
+          "marginOfSafety": null,
+          "scenarioMarginOfSafety": 24.55,
+          "comparability": "scenario",
+          "pointEstimateAllowed": false,
+          "reasons": [
+            "V4_BASE_TREND_ADJUSTED",
+            "V4_PROXY_PATH",
+            "V4_CASH_PROXY_UNINDEPENDENT"
+          ],
+          "blockingReasons": [
+            "V4_PROXY_PATH",
+            "V4_CASH_PROXY_UNINDEPENDENT"
+          ],
+          "allowedReasons": [
+            "V4_BASE_TREND_ADJUSTED"
+          ],
+          "warnings": [
+            "PERSISTENT_STEP_BASE",
+            "CASH_PERIOD_LAG",
+            "PAYOUT_DERIVED",
+            "BASE_TREND_ADJUSTED",
+            "PROXY_PATH",
+            "CASH_PROXY_UNINDEPENDENT"
+          ],
+          "valuationPath": "cash-conversion-proxy",
+          "model": "earnings-proxy",
+          "payoutSource": "cash-conversion",
+          "payoutRatio": 1,
+          "cashBase": 17.5072,
+          "cashAlternativeValue": 319.99,
+          "cashGapPctOfValue": 17.7213,
+          "comparisonGapPct": 16.2789,
+          "cashEvidence": "same-observation-cash-proxy",
+          "ownerCashBridgeStatus": null,
+          "ownerCashBridgeMissing": null,
+          "ownerCashCapexEnvelopeStatus": null,
+          "modifiedFcfPerShare": null
+        },
+        "sbcDeducted": {
+          "status": "ok",
+          "value": 245.49,
+          "band": {
+            "low": 175.2,
+            "mid": 245.49,
+            "high": 377.19
+          },
+          "marginOfSafety": null,
+          "scenarioMarginOfSafety": 16.46,
+          "comparability": "scenario",
+          "pointEstimateAllowed": false,
+          "reasons": [
+            "V4_BASE_TREND_ADJUSTED",
+            "V4_PROXY_PATH",
+            "V4_CASH_PROXY_UNINDEPENDENT"
+          ],
+          "blockingReasons": [
+            "V4_PROXY_PATH",
+            "V4_CASH_PROXY_UNINDEPENDENT"
+          ],
+          "allowedReasons": [
+            "V4_BASE_TREND_ADJUSTED"
+          ],
+          "warnings": [
+            "PERSISTENT_STEP_BASE",
+            "CASH_PERIOD_LAG",
+            "PAYOUT_DERIVED",
+            "BASE_TREND_ADJUSTED",
+            "PROXY_PATH",
+            "CASH_PROXY_UNINDEPENDENT"
+          ],
+          "valuationPath": "cash-conversion-proxy",
+          "model": "earnings-proxy",
+          "payoutSource": "cash-conversion",
+          "payoutRatio": 0.9031,
+          "cashBase": 13.4311,
+          "cashAlternativeValue": 245.49,
+          "cashGapPctOfValue": 0,
+          "comparisonGapPct": 0,
+          "cashEvidence": "same-observation-cash-proxy",
+          "ownerCashBridgeStatus": null,
+          "ownerCashBridgeMissing": null,
+          "ownerCashCapexEnvelopeStatus": null,
+          "modifiedFcfPerShare": [
+            {
+              "fiscalYear": 2023,
+              "reportDate": "2023-12-01",
+              "fcfPerShare": 11.3788
+            },
+            {
+              "fiscalYear": 2024,
+              "reportDate": "2024-11-29",
+              "fcfPerShare": 13.4311
+            },
+            {
+              "fiscalYear": 2025,
+              "reportDate": "2025-11-28",
+              "fcfPerShare": 18.5246
+            }
+          ]
+        },
+        "acquisitionsDeducted": {
+          "status": "ok",
+          "value": 271.82,
+          "band": {
+            "low": 193.99,
+            "mid": 271.82,
+            "high": 417.65
+          },
+          "marginOfSafety": null,
+          "scenarioMarginOfSafety": 24.55,
+          "comparability": "scenario",
+          "pointEstimateAllowed": false,
+          "reasons": [
+            "V4_BASE_TREND_ADJUSTED",
+            "V4_PROXY_PATH",
+            "V4_CASH_PROXY_UNINDEPENDENT"
+          ],
+          "blockingReasons": [
+            "V4_PROXY_PATH",
+            "V4_CASH_PROXY_UNINDEPENDENT"
+          ],
+          "allowedReasons": [
+            "V4_BASE_TREND_ADJUSTED"
+          ],
+          "warnings": [
+            "PERSISTENT_STEP_BASE",
+            "CASH_PERIOD_LAG",
+            "PAYOUT_DERIVED",
+            "BASE_TREND_ADJUSTED",
+            "PROXY_PATH",
+            "CASH_PROXY_UNINDEPENDENT"
+          ],
+          "valuationPath": "cash-conversion-proxy",
+          "model": "earnings-proxy",
+          "payoutSource": "cash-conversion",
+          "payoutRatio": 1,
+          "cashBase": 17.5072,
+          "cashAlternativeValue": 319.99,
+          "cashGapPctOfValue": 17.7213,
+          "comparisonGapPct": 16.2789,
+          "cashEvidence": "same-observation-cash-proxy",
+          "ownerCashBridgeStatus": null,
+          "ownerCashBridgeMissing": null,
+          "ownerCashCapexEnvelopeStatus": null,
+          "modifiedFcfPerShare": [
+            {
+              "fiscalYear": 2023,
+              "reportDate": "2023-12-01",
+              "fcfPerShare": 15.1209
+            },
+            {
+              "fiscalYear": 2024,
+              "reportDate": "2024-11-29",
+              "fcfPerShare": 17.5072
+            },
+            {
+              "fiscalYear": 2025,
+              "reportDate": "2025-11-28",
+              "fcfPerShare": 23.0328
+            }
+          ]
+        },
+        "sbcAndAcquisitionsDeducted": {
+          "status": "ok",
+          "value": 245.49,
+          "band": {
+            "low": 175.2,
+            "mid": 245.49,
+            "high": 377.19
+          },
+          "marginOfSafety": null,
+          "scenarioMarginOfSafety": 16.46,
+          "comparability": "scenario",
+          "pointEstimateAllowed": false,
+          "reasons": [
+            "V4_BASE_TREND_ADJUSTED",
+            "V4_PROXY_PATH",
+            "V4_CASH_PROXY_UNINDEPENDENT"
+          ],
+          "blockingReasons": [
+            "V4_PROXY_PATH",
+            "V4_CASH_PROXY_UNINDEPENDENT"
+          ],
+          "allowedReasons": [
+            "V4_BASE_TREND_ADJUSTED"
+          ],
+          "warnings": [
+            "PERSISTENT_STEP_BASE",
+            "CASH_PERIOD_LAG",
+            "PAYOUT_DERIVED",
+            "BASE_TREND_ADJUSTED",
+            "PROXY_PATH",
+            "CASH_PROXY_UNINDEPENDENT"
+          ],
+          "valuationPath": "cash-conversion-proxy",
+          "model": "earnings-proxy",
+          "payoutSource": "cash-conversion",
+          "payoutRatio": 0.9031,
+          "cashBase": 13.4311,
+          "cashAlternativeValue": 245.49,
+          "cashGapPctOfValue": 0,
+          "comparisonGapPct": 0,
+          "cashEvidence": "same-observation-cash-proxy",
+          "ownerCashBridgeStatus": null,
+          "ownerCashBridgeMissing": null,
+          "ownerCashCapexEnvelopeStatus": null,
+          "modifiedFcfPerShare": [
+            {
+              "fiscalYear": 2023,
+              "reportDate": "2023-12-01",
+              "fcfPerShare": 11.3788
+            },
+            {
+              "fiscalYear": 2024,
+              "reportDate": "2024-11-29",
+              "fcfPerShare": 13.4311
+            },
+            {
+              "fiscalYear": 2025,
+              "reportDate": "2025-11-28",
+              "fcfPerShare": 18.4848
+            }
+          ]
+        },
+        "periodEndShareBasis": {
+          "status": "ok",
+          "value": 271.82,
+          "band": {
+            "low": 193.99,
+            "mid": 271.82,
+            "high": 417.65
+          },
+          "marginOfSafety": null,
+          "scenarioMarginOfSafety": 24.55,
+          "comparability": "scenario",
+          "pointEstimateAllowed": false,
+          "reasons": [
+            "V4_BASE_TREND_ADJUSTED",
+            "V4_PROXY_PATH",
+            "V4_CASH_PROXY_UNINDEPENDENT"
+          ],
+          "blockingReasons": [
+            "V4_PROXY_PATH",
+            "V4_CASH_PROXY_UNINDEPENDENT"
+          ],
+          "allowedReasons": [
+            "V4_BASE_TREND_ADJUSTED"
+          ],
+          "warnings": [
+            "PERSISTENT_STEP_BASE",
+            "CASH_PERIOD_LAG",
+            "PAYOUT_DERIVED",
+            "BASE_TREND_ADJUSTED",
+            "PROXY_PATH",
+            "CASH_PROXY_UNINDEPENDENT"
+          ],
+          "valuationPath": "cash-conversion-proxy",
+          "model": "earnings-proxy",
+          "payoutSource": "cash-conversion",
+          "payoutRatio": 1,
+          "cashBase": 17.8526,
+          "cashAlternativeValue": 326.31,
+          "cashGapPctOfValue": 20.0464,
+          "comparisonGapPct": 18.2201,
+          "cashEvidence": "same-observation-cash-proxy",
+          "ownerCashBridgeStatus": null,
+          "ownerCashBridgeMissing": null,
+          "ownerCashCapexEnvelopeStatus": null,
+          "modifiedFcfPerShare": [
+            {
+              "fiscalYear": 2023,
+              "reportDate": "2023-12-01",
+              "fcfPerShare": 15.2571
+            },
+            {
+              "fiscalYear": 2024,
+              "reportDate": "2024-11-29",
+              "fcfPerShare": 17.8526
+            },
+            {
+              "fiscalYear": 2025,
+              "reportDate": "2025-11-28",
+              "fcfPerShare": 23.8547
+            }
+          ]
+        }
+      },
+      "capitalizedSoftware": {
+        "additionalCashCapexRequired": false,
+        "conclusion": "no-separate-cash-line-identified",
+        "evidence": "Keyword search of the three 10-Ks found no capitalized software / software development cost policy or cash-flow line; XBRL contains no software acquisition/development cash tag for these years.",
+        "documentedAdditions": []
+      },
+      "notes": [
+        "No separate capitalized-software cash outflow or capex add-back was identified in the three first-filed 10-Ks; cash capex is PaymentsToAcquirePropertyPlantAndEquipment. This is a no-separate-line finding, not proof that no internal software cost is capitalized inside that line."
+      ]
+    },
+    {
+      "ticker": "ADSK",
+      "symbol": "NASDAQ:ADSK",
+      "name": "AUTODESK, INC.",
+      "cik": 769397,
+      "firstFiledRows": [
+        {
+          "fiscalYear": 2024,
+          "reportDate": "2024-01-31",
+          "periodStart": "2023-02-01",
+          "accession": "0000769397-24-000090",
+          "filed": "2024-06-10",
+          "primaryDocumentUrl": "https://www.sec.gov/Archives/edgar/data/769397/000076939724000090/adsk-20240131.htm",
+          "instanceDocumentUrl": "https://www.sec.gov/Archives/edgar/data/769397/000076939724000090/adsk-20240131_htm.xml",
+          "primaryDocumentSha256": "379b09de29785f250f651bbb5ed96822e8925fb941ea2a8316c04cec9c91764b",
+          "instanceDocumentSha256": "5280f7477f7c3fd44f542c571cd71dd9441e5d349aa396482178bae19c801cd3",
+          "splitFactor": 1,
+          "acquisitionCashLinePresent": true,
+          "softwareTags": [],
+          "provider": {
+            "eps": 4.19,
+            "freeCashFlowPerShare": 5.9352,
+            "shareBasedCompPerShare": 3.2546,
+            "daPerShare": 0.6435,
+            "operatingCashFlowPerShare": 6.0787,
+            "capexPerShare": 0.1435
+          },
+          "firstFiled": {
+            "ocf": 1313000000,
+            "capex": 31000000,
+            "sbc": 703000000,
+            "da": 139000000,
+            "acquisition": 70000000,
+            "dilutedFiled": 216000000,
+            "dilutedAdjusted": 216000000,
+            "endFiled": 214000000,
+            "endAdjusted": 214000000,
+            "fcfPerShare": 5.9352,
+            "sbcPerShare": 3.2546,
+            "daPerShare": 0.6435,
+            "acquisitionPerShare": 0.3241,
+            "fcfUsingEndShares": 5.9907
+          },
+          "providerDiffs": {
+            "fcf": 0,
+            "sbc": 0,
+            "da": 0
+          },
+          "providerWithinTolerance": true
+        },
+        {
+          "fiscalYear": 2025,
+          "reportDate": "2025-01-31",
+          "periodStart": "2024-02-01",
+          "accession": "0000769397-25-000019",
+          "filed": "2025-03-06",
+          "primaryDocumentUrl": "https://www.sec.gov/Archives/edgar/data/769397/000076939725000019/adsk-20250131.htm",
+          "instanceDocumentUrl": "https://www.sec.gov/Archives/edgar/data/769397/000076939725000019/adsk-20250131_htm.xml",
+          "primaryDocumentSha256": "558e476f974d5ae4ff076da076f3bb0b69b3c26efb1ca113fa40e628831dc4df",
+          "instanceDocumentSha256": "b04c99563bb473741ee71edb418d84232d86a2d78c85c4c8083ff1d218c2a13f",
+          "splitFactor": 1,
+          "acquisitionCashLinePresent": true,
+          "softwareTags": [
+            {
+              "tag": "CapitalizedComputerSoftwareNet",
+              "value": 0,
+              "unit": "iso4217:USD"
+            },
+            {
+              "tag": "CapitalizedComputerSoftwareGross",
+              "value": 0,
+              "unit": "iso4217:USD"
+            }
+          ],
+          "provider": {
+            "eps": 5.12,
+            "freeCashFlowPerShare": 7.2212,
+            "shareBasedCompPerShare": 3.1475,
+            "daPerShare": 0.8295,
+            "operatingCashFlowPerShare": 7.4055,
+            "capexPerShare": 0.1843
+          },
+          "firstFiled": {
+            "ocf": 1607000000,
+            "capex": 40000000,
+            "sbc": 683000000,
+            "da": 180000000,
+            "acquisition": 825000000,
+            "dilutedFiled": 217000000,
+            "dilutedAdjusted": 217000000,
+            "endFiled": 214000000,
+            "endAdjusted": 214000000,
+            "fcfPerShare": 7.2212,
+            "sbcPerShare": 3.1475,
+            "daPerShare": 0.8295,
+            "acquisitionPerShare": 3.8018,
+            "fcfUsingEndShares": 7.3224
+          },
+          "providerDiffs": {
+            "fcf": 0,
+            "sbc": 0,
+            "da": 0
+          },
+          "providerWithinTolerance": true
+        },
+        {
+          "fiscalYear": 2026,
+          "reportDate": "2026-01-31",
+          "periodStart": "2025-02-01",
+          "accession": "0000769397-26-000015",
+          "filed": "2026-03-03",
+          "primaryDocumentUrl": "https://www.sec.gov/Archives/edgar/data/769397/000076939726000015/adsk-20260131.htm",
+          "instanceDocumentUrl": "https://www.sec.gov/Archives/edgar/data/769397/000076939726000015/adsk-20260131_htm.xml",
+          "primaryDocumentSha256": "18eebb91fa677ef908fbc174753c499f50e6fd278e1ca9d7e3f0f0ded6ecfdb8",
+          "instanceDocumentSha256": "087c1e5c72247ff8e648c1a296559ed61ebbef8f6f9ef780b7c75e356d4ad362",
+          "splitFactor": 1,
+          "acquisitionCashLinePresent": true,
+          "softwareTags": [
+            {
+              "tag": "CapitalizedComputerSoftwareGross",
+              "value": 0,
+              "unit": "iso4217:USD"
+            },
+            {
+              "tag": "CapitalizedComputerSoftwareGross",
+              "value": 0,
+              "unit": "iso4217:USD"
+            }
+          ],
+          "provider": {
+            "eps": 5.23,
+            "freeCashFlowPerShare": 11.2047,
+            "shareBasedCompPerShare": 3.6651,
+            "daPerShare": 0.907,
+            "operatingCashFlowPerShare": 11.4047,
+            "capexPerShare": 0.2
+          },
+          "firstFiled": {
+            "ocf": 2452000000,
+            "capex": 43000000,
+            "sbc": 788000000,
+            "da": 195000000,
+            "acquisition": 0,
+            "dilutedFiled": 215000000,
+            "dilutedAdjusted": 215000000,
+            "endFiled": 212000000,
+            "endAdjusted": 212000000,
+            "fcfPerShare": 11.2047,
+            "sbcPerShare": 3.6651,
+            "daPerShare": 0.907,
+            "acquisitionPerShare": 0,
+            "fcfUsingEndShares": 11.3632
+          },
+          "providerDiffs": {
+            "fcf": 0,
+            "sbc": 0,
+            "da": 0
+          },
+          "providerWithinTolerance": true
+        }
+      ],
+      "modelBaseline": {
+        "official": {
+          "status": "ok",
+          "value": 63.45,
+          "band": {
+            "low": 49.66,
+            "mid": 63.45,
+            "high": 96.23
+          },
+          "price": 215.97,
+          "priceDate": "2026-12-21",
+          "marginOfSafety": null,
+          "scenarioMarginOfSafety": -240.38,
+          "warnings": [
+            "SHORT_HISTORY",
+            "CASH_DIVERGENCE",
+            "NORMALIZED_EPS",
+            "REGIME_UNCERTAIN",
+            "PERSISTENT_STEP_BASE",
+            "CASH_PERIOD_LAG",
+            "PROXY_PATH"
+          ],
+          "cash": {
+            "value": 91.27,
+            "base": 7.2212,
+            "gapPct": 43.8455,
+            "basis": null,
+            "independence": "independent"
+          }
+        },
+        "replay": {
+          "status": "ok",
+          "value": 63.45,
+          "band": {
+            "low": 49.66,
+            "mid": 63.45,
+            "high": 96.23
+          },
+          "marginOfSafety": null,
+          "scenarioMarginOfSafety": -240.38,
+          "comparability": "scenario",
+          "pointEstimateAllowed": false,
+          "reasons": [
+            "V4_PROXY_PATH"
+          ],
+          "blockingReasons": [
+            "V4_PROXY_PATH"
+          ],
+          "allowedReasons": [],
+          "warnings": [
+            "SHORT_HISTORY",
+            "CASH_DIVERGENCE",
+            "NORMALIZED_EPS",
+            "REGIME_UNCERTAIN",
+            "PERSISTENT_STEP_BASE",
+            "CASH_PERIOD_LAG",
+            "PROXY_PATH"
+          ],
+          "valuationPath": "assumed-payout-proxy",
+          "model": "earnings-proxy",
+          "payoutSource": "assumed-full",
+          "payoutRatio": 1,
+          "cashBase": 7.2212,
+          "cashAlternativeValue": 91.27,
+          "cashGapPctOfValue": 43.8455,
+          "comparisonGapPct": 35.9617,
+          "cashEvidence": "independent-cross-check",
+          "ownerCashBridgeStatus": null,
+          "ownerCashBridgeMissing": null,
+          "ownerCashCapexEnvelopeStatus": null
+        },
+        "tangibleBookPerShare": -7.986,
+        "fundingRoePct": null,
+        "marginalRoePct": null,
+        "allowedReasons": [],
+        "blockingReasons": [
+          "V4_PROXY_PATH"
+        ]
+      },
+      "comparison": {
+        "basis": "First-filed absolute amounts divided by the least-rounded first-filed diluted share count, split-adjusted to the latest filing basis. Averages are arithmetic means of the three annual per-share observations; medians are three-year medians.",
+        "periods": [
+          {
+            "fiscalYear": 2024,
+            "reportDate": "2024-01-31",
+            "providerFcfPerShare": 5.9352,
+            "operatingCashFlowPerShare": 6.0787,
+            "capexPerShare": 0.1435,
+            "sbcPerShare": 3.2546,
+            "daPerShare": 0.6435,
+            "acquisitionCashPerShare": 0.3241,
+            "fcfPerShare": 5.9352,
+            "ownerCashPerShare": 2.1806,
+            "capexEnvelopePerShare": 2.6806,
+            "fcfAfterSbcPerShare": 2.6806,
+            "fcfAfterAcquisitionsPerShare": 5.6111,
+            "fcfAfterSbcAndAcquisitionsPerShare": 2.3565
+          },
+          {
+            "fiscalYear": 2025,
+            "reportDate": "2025-01-31",
+            "providerFcfPerShare": 7.2212,
+            "operatingCashFlowPerShare": 7.4055,
+            "capexPerShare": 0.1843,
+            "sbcPerShare": 3.1475,
+            "daPerShare": 0.8295,
+            "acquisitionCashPerShare": 3.8018,
+            "fcfPerShare": 7.2212,
+            "ownerCashPerShare": 3.4286,
+            "capexEnvelopePerShare": 4.0737,
+            "fcfAfterSbcPerShare": 4.0737,
+            "fcfAfterAcquisitionsPerShare": 3.4194,
+            "fcfAfterSbcAndAcquisitionsPerShare": 0.2719
+          },
+          {
+            "fiscalYear": 2026,
+            "reportDate": "2026-01-31",
+            "providerFcfPerShare": 11.2047,
+            "operatingCashFlowPerShare": 11.4047,
+            "capexPerShare": 0.2,
+            "sbcPerShare": 3.6651,
+            "daPerShare": 0.907,
+            "acquisitionCashPerShare": 0,
+            "fcfPerShare": 11.2047,
+            "ownerCashPerShare": 6.8326,
+            "capexEnvelopePerShare": 7.5395,
+            "fcfAfterSbcPerShare": 7.5395,
+            "fcfAfterAcquisitionsPerShare": 11.2047,
+            "fcfAfterSbcAndAcquisitionsPerShare": 7.5395
+          }
+        ],
+        "averages": {
+          "operatingCashFlowPerShare": 8.2963,
+          "capexPerShare": 0.176,
+          "sbcPerShare": 3.3557,
+          "daPerShare": 0.7933,
+          "acquisitionCashPerShare": 1.3753,
+          "fcfPerShare": 8.1203,
+          "ownerCashDaProxyPerShare": 4.1472,
+          "capexEnvelopePerShare": 4.7646,
+          "fcfAfterSbcPerShare": 4.7646,
+          "fcfAfterAcquisitionsPerShare": 6.745,
+          "fcfAfterSbcAndAcquisitionsPerShare": 3.3893
+        },
+        "medians": {
+          "fcfPerShare": 7.2212,
+          "fcfAfterSbcPerShare": 4.0737,
+          "fcfAfterAcquisitionsPerShare": 5.6111,
+          "fcfAfterSbcAndAcquisitionsPerShare": 2.3565
+        },
+        "totals": {
+          "operatingCashFlow": 5372000000,
+          "capex": 114000000,
+          "sbc": 2174000000,
+          "acquisitions": 895000000,
+          "buybacks": 3049000000,
+          "taxWithholding": 732000000,
+          "taxWithholdingYearsPresent": 3,
+          "sbcAsPctOfOperatingCashFlow": 40.4691,
+          "buybacksAsPctOfOperatingCashFlow": 56.7573
+        },
+        "shares": {
+          "weightedDilutedFiled": [
+            216000000,
+            217000000,
+            215000000
+          ],
+          "weightedDilutedAdjusted": [
+            216000000,
+            217000000,
+            215000000
+          ],
+          "periodEndFiled": [
+            214000000,
+            214000000,
+            212000000
+          ],
+          "periodEndAdjusted": [
+            214000000,
+            214000000,
+            212000000
+          ],
+          "netOutstandingChangePct": -0.9346,
+          "weightedDilutedChangePct": -0.463,
+          "latestPeriodEndVsWeightedDilutedPct": -1.3953
+        },
+        "flags": {
+          "negativeSbcInAnyFiscalYear": false,
+          "negativeSbcYears": [],
+          "engineOwnerCashBridgeStatus": null,
+          "engineOwnerCashBridgeMissing": null
+        },
+        "modelReference": {
+          "earningsBase": 5.02,
+          "v4CashBase": 7.2212,
+          "tangibleBookPerShare": -7.986,
+          "fundingRoePct": null,
+          "marginalRoePct": null
+        }
+      },
+      "variants": {
+        "baseline": {
+          "status": "ok",
+          "value": 63.45,
+          "band": {
+            "low": 49.66,
+            "mid": 63.45,
+            "high": 96.23
+          },
+          "marginOfSafety": null,
+          "scenarioMarginOfSafety": -240.38,
+          "comparability": "scenario",
+          "pointEstimateAllowed": false,
+          "reasons": [
+            "V4_PROXY_PATH"
+          ],
+          "blockingReasons": [
+            "V4_PROXY_PATH"
+          ],
+          "allowedReasons": [],
+          "warnings": [
+            "SHORT_HISTORY",
+            "CASH_DIVERGENCE",
+            "NORMALIZED_EPS",
+            "REGIME_UNCERTAIN",
+            "PERSISTENT_STEP_BASE",
+            "CASH_PERIOD_LAG",
+            "PROXY_PATH"
+          ],
+          "valuationPath": "assumed-payout-proxy",
+          "model": "earnings-proxy",
+          "payoutSource": "assumed-full",
+          "payoutRatio": 1,
+          "cashBase": 7.2212,
+          "cashAlternativeValue": 91.27,
+          "cashGapPctOfValue": 43.8455,
+          "comparisonGapPct": 35.9617,
+          "cashEvidence": "independent-cross-check",
+          "ownerCashBridgeStatus": null,
+          "ownerCashBridgeMissing": null,
+          "ownerCashCapexEnvelopeStatus": null,
+          "modifiedFcfPerShare": null
+        },
+        "sbcDeducted": {
+          "status": "ok",
+          "value": 63.45,
+          "band": {
+            "low": 49.66,
+            "mid": 63.45,
+            "high": 96.23
+          },
+          "marginOfSafety": null,
+          "scenarioMarginOfSafety": -240.38,
+          "comparability": "scenario",
+          "pointEstimateAllowed": false,
+          "reasons": [
+            "V4_PROXY_PATH"
+          ],
+          "blockingReasons": [
+            "V4_PROXY_PATH"
+          ],
+          "allowedReasons": [],
+          "warnings": [
+            "SHORT_HISTORY",
+            "NORMALIZED_EPS",
+            "REGIME_UNCERTAIN",
+            "PERSISTENT_STEP_BASE",
+            "PROXY_PATH"
+          ],
+          "valuationPath": "assumed-payout-proxy",
+          "model": "earnings-proxy",
+          "payoutSource": "assumed-full",
+          "payoutRatio": 1,
+          "cashBase": 4.0737,
+          "cashAlternativeValue": 51.49,
+          "cashGapPctOfValue": -18.8495,
+          "comparisonGapPct": 20.8109,
+          "cashEvidence": "independent-cross-check",
+          "ownerCashBridgeStatus": null,
+          "ownerCashBridgeMissing": null,
+          "ownerCashCapexEnvelopeStatus": null,
+          "modifiedFcfPerShare": [
+            {
+              "fiscalYear": 2024,
+              "reportDate": "2024-01-31",
+              "fcfPerShare": 2.6806
+            },
+            {
+              "fiscalYear": 2025,
+              "reportDate": "2025-01-31",
+              "fcfPerShare": 4.0737
+            },
+            {
+              "fiscalYear": 2026,
+              "reportDate": "2026-01-31",
+              "fcfPerShare": 7.5396
+            }
+          ]
+        },
+        "acquisitionsDeducted": {
+          "status": "ok",
+          "value": 63.45,
+          "band": {
+            "low": 49.66,
+            "mid": 63.45,
+            "high": 96.23
+          },
+          "marginOfSafety": null,
+          "scenarioMarginOfSafety": -240.38,
+          "comparability": "scenario",
+          "pointEstimateAllowed": false,
+          "reasons": [
+            "V4_PROXY_PATH"
+          ],
+          "blockingReasons": [
+            "V4_PROXY_PATH"
+          ],
+          "allowedReasons": [],
+          "warnings": [
+            "SHORT_HISTORY",
+            "NORMALIZED_EPS",
+            "REGIME_UNCERTAIN",
+            "PERSISTENT_STEP_BASE",
+            "CASH_PERIOD_LAG",
+            "PROXY_PATH"
+          ],
+          "valuationPath": "assumed-payout-proxy",
+          "model": "earnings-proxy",
+          "payoutSource": "assumed-full",
+          "payoutRatio": 1,
+          "cashBase": 5.6111,
+          "cashAlternativeValue": 70.92,
+          "cashGapPctOfValue": 11.773,
+          "comparisonGapPct": 11.1186,
+          "cashEvidence": "independent-cross-check",
+          "ownerCashBridgeStatus": null,
+          "ownerCashBridgeMissing": null,
+          "ownerCashCapexEnvelopeStatus": null,
+          "modifiedFcfPerShare": [
+            {
+              "fiscalYear": 2024,
+              "reportDate": "2024-01-31",
+              "fcfPerShare": 5.6111
+            },
+            {
+              "fiscalYear": 2025,
+              "reportDate": "2025-01-31",
+              "fcfPerShare": 3.4194
+            },
+            {
+              "fiscalYear": 2026,
+              "reportDate": "2026-01-31",
+              "fcfPerShare": 11.2047
+            }
+          ]
+        },
+        "sbcAndAcquisitionsDeducted": {
+          "status": "ok",
+          "value": 63.45,
+          "band": {
+            "low": 49.66,
+            "mid": 63.45,
+            "high": 96.23
+          },
+          "marginOfSafety": null,
+          "scenarioMarginOfSafety": -240.38,
+          "comparability": "scenario",
+          "pointEstimateAllowed": false,
+          "reasons": [
+            "V4_MODEL_DISAGREEMENT",
+            "V4_PROXY_PATH",
+            "V4_CASH_SHORTFALL"
+          ],
+          "blockingReasons": [
+            "V4_MODEL_DISAGREEMENT",
+            "V4_PROXY_PATH",
+            "V4_CASH_SHORTFALL"
+          ],
+          "allowedReasons": [],
+          "warnings": [
+            "SHORT_HISTORY",
+            "CASH_DIVERGENCE",
+            "NORMALIZED_EPS",
+            "REGIME_UNCERTAIN",
+            "PERSISTENT_STEP_BASE",
+            "MODEL_DISAGREEMENT",
+            "PROXY_PATH",
+            "CASH_SHORTFALL"
+          ],
+          "valuationPath": "assumed-payout-proxy",
+          "model": "earnings-proxy",
+          "payoutSource": "assumed-full",
+          "payoutRatio": 1,
+          "cashBase": 2.3565,
+          "cashAlternativeValue": 29.78,
+          "cashGapPctOfValue": -53.0654,
+          "comparisonGapPct": 72.23,
+          "cashEvidence": "independent-cross-check",
+          "ownerCashBridgeStatus": null,
+          "ownerCashBridgeMissing": null,
+          "ownerCashCapexEnvelopeStatus": null,
+          "modifiedFcfPerShare": [
+            {
+              "fiscalYear": 2024,
+              "reportDate": "2024-01-31",
+              "fcfPerShare": 2.3565
+            },
+            {
+              "fiscalYear": 2025,
+              "reportDate": "2025-01-31",
+              "fcfPerShare": 0.2719
+            },
+            {
+              "fiscalYear": 2026,
+              "reportDate": "2026-01-31",
+              "fcfPerShare": 7.5396
+            }
+          ]
+        },
+        "periodEndShareBasis": {
+          "status": "ok",
+          "value": 63.45,
+          "band": {
+            "low": 49.66,
+            "mid": 63.45,
+            "high": 96.23
+          },
+          "marginOfSafety": null,
+          "scenarioMarginOfSafety": -240.38,
+          "comparability": "scenario",
+          "pointEstimateAllowed": false,
+          "reasons": [
+            "V4_PROXY_PATH"
+          ],
+          "blockingReasons": [
+            "V4_PROXY_PATH"
+          ],
+          "allowedReasons": [],
+          "warnings": [
+            "SHORT_HISTORY",
+            "CASH_DIVERGENCE",
+            "NORMALIZED_EPS",
+            "REGIME_UNCERTAIN",
+            "PERSISTENT_STEP_BASE",
+            "CASH_PERIOD_LAG",
+            "PROXY_PATH"
+          ],
+          "valuationPath": "assumed-payout-proxy",
+          "model": "earnings-proxy",
+          "payoutSource": "assumed-full",
+          "payoutRatio": 1,
+          "cashBase": 7.3224,
+          "cashAlternativeValue": 92.55,
+          "cashGapPctOfValue": 45.8629,
+          "comparisonGapPct": 37.3077,
+          "cashEvidence": "independent-cross-check",
+          "ownerCashBridgeStatus": null,
+          "ownerCashBridgeMissing": null,
+          "ownerCashCapexEnvelopeStatus": null,
+          "modifiedFcfPerShare": [
+            {
+              "fiscalYear": 2024,
+              "reportDate": "2024-01-31",
+              "fcfPerShare": 5.9907
+            },
+            {
+              "fiscalYear": 2025,
+              "reportDate": "2025-01-31",
+              "fcfPerShare": 7.3224
+            },
+            {
+              "fiscalYear": 2026,
+              "reportDate": "2026-01-31",
+              "fcfPerShare": 11.3632
+            }
+          ]
+        }
+      },
+      "capitalizedSoftware": {
+        "additionalCashCapexRequired": false,
+        "conclusion": "explicitly-immaterial",
+        "evidence": "FY2026 10-K, accession 0000769397-26-000015; FY2024 10-K, accession 0000769397-24-000090.",
+        "documentedAdditions": []
+      },
+      "notes": [
+        "FY2026 10-K states no material capitalized software development costs and no material capitalized internal-use software development costs at January 31, 2026 and 2025. The XBRL CapitalizedComputerSoftwareGross and Net facts are zero in FY2025 and FY2026. The fiscal-2024 10-K states no material capitalized software development costs."
+      ]
+    },
+    {
+      "ticker": "CRM",
+      "symbol": "NYSE:CRM",
+      "name": "Salesforce, Inc.",
+      "cik": 1108524,
+      "firstFiledRows": [
+        {
+          "fiscalYear": 2024,
+          "reportDate": "2024-01-31",
+          "periodStart": "2023-02-01",
+          "accession": "0001108524-24-000005",
+          "filed": "2024-03-06",
+          "primaryDocumentUrl": "https://www.sec.gov/Archives/edgar/data/1108524/000110852424000005/crm-20240131.htm",
+          "instanceDocumentUrl": "https://www.sec.gov/Archives/edgar/data/1108524/000110852424000005/crm-20240131_htm.xml",
+          "primaryDocumentSha256": "0a43be8b1ff240da15c25f8c841e50464ce2dc3d74a67758ef0ef9216049eeb4",
+          "instanceDocumentSha256": "2c66d2fb50d302cae455ff205ca73ed3dac36b7ea824e5a9ba232475f77a295d",
+          "splitFactor": 1,
+          "acquisitionCashLinePresent": true,
+          "softwareTags": [],
+          "provider": {
+            "eps": 4.2,
+            "freeCashFlowPerShare": 9.6524,
+            "shareBasedCompPerShare": 2.8323,
+            "daPerShare": 4.0234,
+            "operatingCashFlowPerShare": 10.4004,
+            "capexPerShare": 0.748
+          },
+          "firstFiled": {
+            "ocf": 10234000000,
+            "capex": 736000000,
+            "sbc": 2787000000,
+            "da": 3959000000,
+            "acquisition": 82000000,
+            "dilutedFiled": 984000000,
+            "dilutedAdjusted": 984000000,
+            "endFiled": 971000000,
+            "endAdjusted": 971000000,
+            "fcfPerShare": 9.6524,
+            "sbcPerShare": 2.8323,
+            "daPerShare": 4.0234,
+            "acquisitionPerShare": 0.0833,
+            "fcfUsingEndShares": 9.7817
+          },
+          "providerDiffs": {
+            "fcf": 0,
+            "sbc": 0,
+            "da": 0
+          },
+          "providerWithinTolerance": true
+        },
+        {
+          "fiscalYear": 2025,
+          "reportDate": "2025-01-31",
+          "periodStart": "2024-02-01",
+          "accession": "0001108524-25-000006",
+          "filed": "2025-03-05",
+          "primaryDocumentUrl": "https://www.sec.gov/Archives/edgar/data/1108524/000110852425000006/crm-20250131.htm",
+          "instanceDocumentUrl": "https://www.sec.gov/Archives/edgar/data/1108524/000110852425000006/crm-20250131_htm.xml",
+          "primaryDocumentSha256": "3851e5467e29af087fe2b50473d026b1a1b4d42eff245c8caacafcaf9c19e4f8",
+          "instanceDocumentSha256": "519c39be1557314dd84c63d8d51b11e72e710ec96aabee2082aa79e2ae81e8c8",
+          "splitFactor": 1,
+          "acquisitionCashLinePresent": true,
+          "softwareTags": [],
+          "provider": {
+            "eps": 6.36,
+            "freeCashFlowPerShare": 12.7659,
+            "shareBasedCompPerShare": 3.268,
+            "daPerShare": 3.5698,
+            "operatingCashFlowPerShare": 13.4415,
+            "capexPerShare": 0.6756
+          },
+          "firstFiled": {
+            "ocf": 13092000000,
+            "capex": 658000000,
+            "sbc": 3183000000,
+            "da": 3477000000,
+            "acquisition": 2734000000,
+            "dilutedFiled": 974000000,
+            "dilutedAdjusted": 974000000,
+            "endFiled": 962000000,
+            "endAdjusted": 962000000,
+            "fcfPerShare": 12.7659,
+            "sbcPerShare": 3.268,
+            "daPerShare": 3.5698,
+            "acquisitionPerShare": 2.807,
+            "fcfUsingEndShares": 12.9252
+          },
+          "providerDiffs": {
+            "fcf": 0,
+            "sbc": 0,
+            "da": 0
+          },
+          "providerWithinTolerance": true
+        },
+        {
+          "fiscalYear": 2026,
+          "reportDate": "2026-01-31",
+          "periodStart": "2025-02-01",
+          "accession": "0001108524-26-000060",
+          "filed": "2026-03-02",
+          "primaryDocumentUrl": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000060/crm-20260131.htm",
+          "instanceDocumentUrl": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000060/crm-20260131_htm.xml",
+          "primaryDocumentSha256": "ae5a63c3bea76a0ede7be9b6569146cd9709ac9bb89af97ec51e6282fb655dce",
+          "instanceDocumentSha256": "ad3ca1752bb082f9d6f8f4bad260a0c377b66bf1c13edafc08070933524e3d24",
+          "splitFactor": 1,
+          "acquisitionCashLinePresent": true,
+          "softwareTags": [],
+          "provider": {
+            "eps": 7.8,
+            "freeCashFlowPerShare": 15.0649,
+            "shareBasedCompPerShare": 3.6705,
+            "daPerShare": 3.7981,
+            "operatingCashFlowPerShare": 15.6862,
+            "capexPerShare": 0.6213
+          },
+          "firstFiled": {
+            "ocf": 14996000000,
+            "capex": 594000000,
+            "sbc": 3509000000,
+            "da": 3631000000,
+            "acquisition": 9268000000,
+            "dilutedFiled": 956000000,
+            "dilutedAdjusted": 956000000,
+            "endFiled": 929000000,
+            "endAdjusted": 929000000,
+            "fcfPerShare": 15.0649,
+            "sbcPerShare": 3.6705,
+            "daPerShare": 3.7981,
+            "acquisitionPerShare": 9.6946,
+            "fcfUsingEndShares": 15.5027
+          },
+          "providerDiffs": {
+            "fcf": 0,
+            "sbc": 0,
+            "da": 0
+          },
+          "providerWithinTolerance": true
+        }
+      ],
+      "modelBaseline": {
+        "official": {
+          "status": "ok",
+          "value": 161.58,
+          "band": {
+            "low": 114.86,
+            "mid": 161.58,
+            "high": 249.24
+          },
+          "price": 157.66,
+          "priceDate": "2026-12-18",
+          "marginOfSafety": null,
+          "scenarioMarginOfSafety": 2.43,
+          "warnings": [
+            "CASH_DIVERGENCE",
+            "CASH_MIDPOINT",
+            "PERSISTENT_STEP_BASE",
+            "CASH_PERIOD_LAG",
+            "PAYOUT_DERIVED",
+            "BASE_TREND_ADJUSTED",
+            "PROXY_PATH",
+            "CASH_PROXY_UNINDEPENDENT"
+          ],
+          "cash": {
+            "value": 264.86,
+            "base": 12.7659,
+            "gapPct": 63.9188,
+            "basis": null,
+            "independence": "same-observation"
+          }
+        },
+        "replay": {
+          "status": "ok",
+          "value": 161.58,
+          "band": {
+            "low": 114.86,
+            "mid": 161.58,
+            "high": 249.24
+          },
+          "marginOfSafety": null,
+          "scenarioMarginOfSafety": 2.43,
+          "comparability": "scenario",
+          "pointEstimateAllowed": false,
+          "reasons": [
+            "V4_BASE_TREND_ADJUSTED",
+            "V4_PROXY_PATH",
+            "V4_CASH_PROXY_UNINDEPENDENT"
+          ],
+          "blockingReasons": [
+            "V4_PROXY_PATH",
+            "V4_CASH_PROXY_UNINDEPENDENT"
+          ],
+          "allowedReasons": [
+            "V4_BASE_TREND_ADJUSTED"
+          ],
+          "warnings": [
+            "CASH_DIVERGENCE",
+            "CASH_MIDPOINT",
+            "PERSISTENT_STEP_BASE",
+            "CASH_PERIOD_LAG",
+            "PAYOUT_DERIVED",
+            "BASE_TREND_ADJUSTED",
+            "PROXY_PATH",
+            "CASH_PROXY_UNINDEPENDENT"
+          ],
+          "valuationPath": "cash-conversion-proxy",
+          "model": "earnings-proxy",
+          "payoutSource": "cash-conversion",
+          "payoutRatio": 1,
+          "cashBase": 12.7659,
+          "cashAlternativeValue": 264.86,
+          "cashGapPctOfValue": 63.9188,
+          "comparisonGapPct": 48.4382,
+          "cashEvidence": "same-observation-cash-proxy",
+          "ownerCashBridgeStatus": null,
+          "ownerCashBridgeMissing": null,
+          "ownerCashCapexEnvelopeStatus": null
+        },
+        "tangibleBookPerShare": -5.8724,
+        "fundingRoePct": null,
+        "marginalRoePct": null,
+        "allowedReasons": [
+          "V4_BASE_TREND_ADJUSTED"
+        ],
+        "blockingReasons": [
+          "V4_PROXY_PATH",
+          "V4_CASH_PROXY_UNINDEPENDENT"
+        ]
+      },
+      "comparison": {
+        "basis": "First-filed absolute amounts divided by the least-rounded first-filed diluted share count, split-adjusted to the latest filing basis. Averages are arithmetic means of the three annual per-share observations; medians are three-year medians.",
+        "periods": [
+          {
+            "fiscalYear": 2024,
+            "reportDate": "2024-01-31",
+            "providerFcfPerShare": 9.6524,
+            "operatingCashFlowPerShare": 10.4004,
+            "capexPerShare": 0.748,
+            "sbcPerShare": 2.8323,
+            "daPerShare": 4.0234,
+            "acquisitionCashPerShare": 0.0833,
+            "fcfPerShare": 9.6524,
+            "ownerCashPerShare": 3.5447,
+            "capexEnvelopePerShare": 6.8201,
+            "fcfAfterSbcPerShare": 6.8201,
+            "fcfAfterAcquisitionsPerShare": 9.5691,
+            "fcfAfterSbcAndAcquisitionsPerShare": 6.7368
+          },
+          {
+            "fiscalYear": 2025,
+            "reportDate": "2025-01-31",
+            "providerFcfPerShare": 12.7659,
+            "operatingCashFlowPerShare": 13.4415,
+            "capexPerShare": 0.6756,
+            "sbcPerShare": 3.268,
+            "daPerShare": 3.5698,
+            "acquisitionCashPerShare": 2.807,
+            "fcfPerShare": 12.7659,
+            "ownerCashPerShare": 6.6037,
+            "capexEnvelopePerShare": 9.4979,
+            "fcfAfterSbcPerShare": 9.4979,
+            "fcfAfterAcquisitionsPerShare": 9.9589,
+            "fcfAfterSbcAndAcquisitionsPerShare": 6.691
+          },
+          {
+            "fiscalYear": 2026,
+            "reportDate": "2026-01-31",
+            "providerFcfPerShare": 15.0649,
+            "operatingCashFlowPerShare": 15.6862,
+            "capexPerShare": 0.6213,
+            "sbcPerShare": 3.6705,
+            "daPerShare": 3.7981,
+            "acquisitionCashPerShare": 9.6946,
+            "fcfPerShare": 15.0649,
+            "ownerCashPerShare": 8.2176,
+            "capexEnvelopePerShare": 11.3944,
+            "fcfAfterSbcPerShare": 11.3944,
+            "fcfAfterAcquisitionsPerShare": 5.3703,
+            "fcfAfterSbcAndAcquisitionsPerShare": 1.6998
+          }
+        ],
+        "averages": {
+          "operatingCashFlowPerShare": 13.176,
+          "capexPerShare": 0.6816,
+          "sbcPerShare": 3.2569,
+          "daPerShare": 3.7971,
+          "acquisitionCashPerShare": 4.195,
+          "fcfPerShare": 12.4944,
+          "ownerCashDaProxyPerShare": 6.122,
+          "capexEnvelopePerShare": 9.2375,
+          "fcfAfterSbcPerShare": 9.2375,
+          "fcfAfterAcquisitionsPerShare": 8.2994,
+          "fcfAfterSbcAndAcquisitionsPerShare": 5.0425
+        },
+        "medians": {
+          "fcfPerShare": 12.7659,
+          "fcfAfterSbcPerShare": 9.4979,
+          "fcfAfterAcquisitionsPerShare": 9.5691,
+          "fcfAfterSbcAndAcquisitionsPerShare": 6.691
+        },
+        "totals": {
+          "operatingCashFlow": 38322000000,
+          "capex": 1988000000,
+          "sbc": 9479000000,
+          "acquisitions": 12084000000,
+          "buybacks": 28045000000,
+          "taxWithholding": 351000000,
+          "taxWithholdingYearsPresent": 1,
+          "sbcAsPctOfOperatingCashFlow": 24.7351,
+          "buybacksAsPctOfOperatingCashFlow": 73.1825
+        },
+        "shares": {
+          "weightedDilutedFiled": [
+            984000000,
+            974000000,
+            956000000
+          ],
+          "weightedDilutedAdjusted": [
+            984000000,
+            974000000,
+            956000000
+          ],
+          "periodEndFiled": [
+            971000000,
+            962000000,
+            929000000
+          ],
+          "periodEndAdjusted": [
+            971000000,
+            962000000,
+            929000000
+          ],
+          "netOutstandingChangePct": -4.3254,
+          "weightedDilutedChangePct": -2.8455,
+          "latestPeriodEndVsWeightedDilutedPct": -2.8243
+        },
+        "flags": {
+          "negativeSbcInAnyFiscalYear": false,
+          "negativeSbcYears": [],
+          "engineOwnerCashBridgeStatus": null,
+          "engineOwnerCashBridgeMissing": null
+        },
+        "modelReference": {
+          "earningsBase": 7.788,
+          "v4CashBase": 12.7659,
+          "tangibleBookPerShare": -5.8724,
+          "fundingRoePct": null,
+          "marginalRoePct": null
+        }
+      },
+      "variants": {
+        "baseline": {
+          "status": "ok",
+          "value": 161.58,
+          "band": {
+            "low": 114.86,
+            "mid": 161.58,
+            "high": 249.24
+          },
+          "marginOfSafety": null,
+          "scenarioMarginOfSafety": 2.43,
+          "comparability": "scenario",
+          "pointEstimateAllowed": false,
+          "reasons": [
+            "V4_BASE_TREND_ADJUSTED",
+            "V4_PROXY_PATH",
+            "V4_CASH_PROXY_UNINDEPENDENT"
+          ],
+          "blockingReasons": [
+            "V4_PROXY_PATH",
+            "V4_CASH_PROXY_UNINDEPENDENT"
+          ],
+          "allowedReasons": [
+            "V4_BASE_TREND_ADJUSTED"
+          ],
+          "warnings": [
+            "CASH_DIVERGENCE",
+            "CASH_MIDPOINT",
+            "PERSISTENT_STEP_BASE",
+            "CASH_PERIOD_LAG",
+            "PAYOUT_DERIVED",
+            "BASE_TREND_ADJUSTED",
+            "PROXY_PATH",
+            "CASH_PROXY_UNINDEPENDENT"
+          ],
+          "valuationPath": "cash-conversion-proxy",
+          "model": "earnings-proxy",
+          "payoutSource": "cash-conversion",
+          "payoutRatio": 1,
+          "cashBase": 12.7659,
+          "cashAlternativeValue": 264.86,
+          "cashGapPctOfValue": 63.9188,
+          "comparisonGapPct": 48.4382,
+          "cashEvidence": "same-observation-cash-proxy",
+          "ownerCashBridgeStatus": null,
+          "ownerCashBridgeMissing": null,
+          "ownerCashCapexEnvelopeStatus": null,
+          "modifiedFcfPerShare": null
+        },
+        "sbcDeducted": {
+          "status": "ok",
+          "value": 161.58,
+          "band": {
+            "low": 114.86,
+            "mid": 161.58,
+            "high": 249.24
+          },
+          "marginOfSafety": null,
+          "scenarioMarginOfSafety": 2.43,
+          "comparability": "scenario",
+          "pointEstimateAllowed": false,
+          "reasons": [
+            "V4_BASE_TREND_ADJUSTED",
+            "V4_PROXY_PATH",
+            "V4_CASH_PROXY_UNINDEPENDENT"
+          ],
+          "blockingReasons": [
+            "V4_PROXY_PATH",
+            "V4_CASH_PROXY_UNINDEPENDENT"
+          ],
+          "allowedReasons": [
+            "V4_BASE_TREND_ADJUSTED"
+          ],
+          "warnings": [
+            "CASH_DIVERGENCE",
+            "NORMALIZED_EPS",
+            "PERSISTENT_STEP_BASE",
+            "CASH_PERIOD_LAG",
+            "PAYOUT_DERIVED",
+            "BASE_TREND_ADJUSTED",
+            "PROXY_PATH",
+            "CASH_PROXY_UNINDEPENDENT"
+          ],
+          "valuationPath": "cash-conversion-proxy",
+          "model": "earnings-proxy",
+          "payoutSource": "cash-conversion",
+          "payoutRatio": 1,
+          "cashBase": 9.4979,
+          "cashAlternativeValue": 197.06,
+          "cashGapPctOfValue": 21.9582,
+          "comparisonGapPct": 19.7859,
+          "cashEvidence": "same-observation-cash-proxy",
+          "ownerCashBridgeStatus": null,
+          "ownerCashBridgeMissing": null,
+          "ownerCashCapexEnvelopeStatus": null,
+          "modifiedFcfPerShare": [
+            {
+              "fiscalYear": 2024,
+              "reportDate": "2024-01-31",
+              "fcfPerShare": 6.8201
+            },
+            {
+              "fiscalYear": 2025,
+              "reportDate": "2025-01-31",
+              "fcfPerShare": 9.4979
+            },
+            {
+              "fiscalYear": 2026,
+              "reportDate": "2026-01-31",
+              "fcfPerShare": 11.3944
+            }
+          ]
+        },
+        "acquisitionsDeducted": {
+          "status": "ok",
+          "value": 161.58,
+          "band": {
+            "low": 114.86,
+            "mid": 161.58,
+            "high": 249.24
+          },
+          "marginOfSafety": null,
+          "scenarioMarginOfSafety": 2.43,
+          "comparability": "scenario",
+          "pointEstimateAllowed": false,
+          "reasons": [
+            "V4_BASE_TREND_ADJUSTED",
+            "V4_PROXY_PATH",
+            "V4_CASH_PROXY_UNINDEPENDENT"
+          ],
+          "blockingReasons": [
+            "V4_PROXY_PATH",
+            "V4_CASH_PROXY_UNINDEPENDENT"
+          ],
+          "allowedReasons": [
+            "V4_BASE_TREND_ADJUSTED"
+          ],
+          "warnings": [
+            "NORMALIZED_EPS",
+            "PERSISTENT_STEP_BASE",
+            "PAYOUT_DERIVED",
+            "BASE_TREND_ADJUSTED",
+            "PROXY_PATH",
+            "CASH_PROXY_UNINDEPENDENT"
+          ],
+          "valuationPath": "cash-conversion-proxy",
+          "model": "earnings-proxy",
+          "payoutSource": "cash-conversion",
+          "payoutRatio": 1,
+          "cashBase": 9.5691,
+          "cashAlternativeValue": 198.53,
+          "cashGapPctOfValue": 22.8679,
+          "comparisonGapPct": 20.5215,
+          "cashEvidence": "same-observation-cash-proxy",
+          "ownerCashBridgeStatus": null,
+          "ownerCashBridgeMissing": null,
+          "ownerCashCapexEnvelopeStatus": null,
+          "modifiedFcfPerShare": [
+            {
+              "fiscalYear": 2024,
+              "reportDate": "2024-01-31",
+              "fcfPerShare": 9.5691
+            },
+            {
+              "fiscalYear": 2025,
+              "reportDate": "2025-01-31",
+              "fcfPerShare": 9.9589
+            },
+            {
+              "fiscalYear": 2026,
+              "reportDate": "2026-01-31",
+              "fcfPerShare": 5.3703
+            }
+          ]
+        },
+        "sbcAndAcquisitionsDeducted": {
+          "status": "ok",
+          "value": 138.82,
+          "band": {
+            "low": 98.68,
+            "mid": 138.82,
+            "high": 214.13
+          },
+          "marginOfSafety": null,
+          "scenarioMarginOfSafety": -13.57,
+          "comparability": "scenario",
+          "pointEstimateAllowed": false,
+          "reasons": [
+            "V4_BASE_TREND_ADJUSTED",
+            "V4_PROXY_PATH",
+            "V4_CASH_PROXY_UNINDEPENDENT"
+          ],
+          "blockingReasons": [
+            "V4_PROXY_PATH",
+            "V4_CASH_PROXY_UNINDEPENDENT"
+          ],
+          "allowedReasons": [
+            "V4_BASE_TREND_ADJUSTED"
+          ],
+          "warnings": [
+            "NORMALIZED_EPS",
+            "PERSISTENT_STEP_BASE",
+            "PAYOUT_DERIVED",
+            "BASE_TREND_ADJUSTED",
+            "PROXY_PATH",
+            "CASH_PROXY_UNINDEPENDENT"
+          ],
+          "valuationPath": "cash-conversion-proxy",
+          "model": "earnings-proxy",
+          "payoutSource": "cash-conversion",
+          "payoutRatio": 0.8591,
+          "cashBase": 6.6909,
+          "cashAlternativeValue": 138.82,
+          "cashGapPctOfValue": 0,
+          "comparisonGapPct": 0,
+          "cashEvidence": "same-observation-cash-proxy",
+          "ownerCashBridgeStatus": null,
+          "ownerCashBridgeMissing": null,
+          "ownerCashCapexEnvelopeStatus": null,
+          "modifiedFcfPerShare": [
+            {
+              "fiscalYear": 2024,
+              "reportDate": "2024-01-31",
+              "fcfPerShare": 6.7368
+            },
+            {
+              "fiscalYear": 2025,
+              "reportDate": "2025-01-31",
+              "fcfPerShare": 6.6909
+            },
+            {
+              "fiscalYear": 2026,
+              "reportDate": "2026-01-31",
+              "fcfPerShare": 1.6998
+            }
+          ]
+        },
+        "periodEndShareBasis": {
+          "status": "ok",
+          "value": 161.58,
+          "band": {
+            "low": 114.86,
+            "mid": 161.58,
+            "high": 249.24
+          },
+          "marginOfSafety": null,
+          "scenarioMarginOfSafety": 2.43,
+          "comparability": "scenario",
+          "pointEstimateAllowed": false,
+          "reasons": [
+            "V4_BASE_TREND_ADJUSTED",
+            "V4_PROXY_PATH",
+            "V4_CASH_PROXY_UNINDEPENDENT"
+          ],
+          "blockingReasons": [
+            "V4_PROXY_PATH",
+            "V4_CASH_PROXY_UNINDEPENDENT"
+          ],
+          "allowedReasons": [
+            "V4_BASE_TREND_ADJUSTED"
+          ],
+          "warnings": [
+            "CASH_DIVERGENCE",
+            "CASH_MIDPOINT",
+            "PERSISTENT_STEP_BASE",
+            "CASH_PERIOD_LAG",
+            "PAYOUT_DERIVED",
+            "BASE_TREND_ADJUSTED",
+            "PROXY_PATH",
+            "CASH_PROXY_UNINDEPENDENT"
+          ],
+          "valuationPath": "cash-conversion-proxy",
+          "model": "earnings-proxy",
+          "payoutSource": "cash-conversion",
+          "payoutRatio": 1,
+          "cashBase": 12.9252,
+          "cashAlternativeValue": 268.16,
+          "cashGapPctOfValue": 65.9611,
+          "comparisonGapPct": 49.6021,
+          "cashEvidence": "same-observation-cash-proxy",
+          "ownerCashBridgeStatus": null,
+          "ownerCashBridgeMissing": null,
+          "ownerCashCapexEnvelopeStatus": null,
+          "modifiedFcfPerShare": [
+            {
+              "fiscalYear": 2024,
+              "reportDate": "2024-01-31",
+              "fcfPerShare": 9.7817
+            },
+            {
+              "fiscalYear": 2025,
+              "reportDate": "2025-01-31",
+              "fcfPerShare": 12.9252
+            },
+            {
+              "fiscalYear": 2026,
+              "reportDate": "2026-01-31",
+              "fcfPerShare": 15.5027
+            }
+          ]
+        }
+      },
+      "capitalizedSoftware": {
+        "additionalCashCapexRequired": false,
+        "conclusion": "no-separate-cash-line-identified",
+        "evidence": "Keyword search of the three 10-Ks found no capitalized software / software development cost policy or cash-flow line; XBRL contains no software acquisition/development cash tag for these years.",
+        "documentedAdditions": []
+      },
+      "notes": [
+        "No separate capitalized-software cash outflow or capex add-back was identified in the three first-filed 10-Ks; cash capex is PaymentsToAcquirePropertyPlantAndEquipment. This is a no-separate-line finding, not proof that no internal software cost is capitalized inside that line."
+      ]
+    },
+    {
+      "ticker": "NOW",
+      "symbol": "NYSE:NOW",
+      "name": "SERVICENOW, INC.",
+      "cik": 1373715,
+      "firstFiledRows": [
+        {
+          "fiscalYear": 2023,
+          "reportDate": "2023-12-31",
+          "periodStart": "2023-01-01",
+          "accession": "0001373715-24-000030",
+          "filed": "2024-01-25",
+          "primaryDocumentUrl": "https://www.sec.gov/Archives/edgar/data/1373715/000137371524000030/now-20231231.htm",
+          "instanceDocumentUrl": "https://www.sec.gov/Archives/edgar/data/1373715/000137371524000030/now-20231231_htm.xml",
+          "primaryDocumentSha256": "cc100a0bd94c078d2e39ade282de1e9859d0eccebd1388277e98d43161587fe4",
+          "instanceDocumentSha256": "d1566656aa8c9cbcf34d3a7cfedc123756c385c04a110db6365fab0a4de58d0b",
+          "splitFactor": 5,
+          "acquisitionCashLinePresent": true,
+          "softwareTags": [],
+          "provider": {
+            "eps": 1.68,
+            "freeCashFlowPerShare": 2.6305,
+            "shareBasedCompPerShare": 1.5604,
+            "daPerShare": 0.5467,
+            "operatingCashFlowPerShare": 3.3056,
+            "capexPerShare": 0.6751
+          },
+          "firstFiled": {
+            "ocf": 3398000000,
+            "capex": 694000000,
+            "sbc": 1604000000,
+            "da": 562000000,
+            "acquisition": 282000000,
+            "dilutedFiled": 205591000,
+            "dilutedAdjusted": 1027955000,
+            "endFiled": 204724000,
+            "endAdjusted": 1023620000,
+            "fcfPerShare": 2.6305,
+            "sbcPerShare": 1.5604,
+            "daPerShare": 0.5467,
+            "acquisitionPerShare": 0.2743,
+            "fcfUsingEndShares": 2.6416
+          },
+          "providerDiffs": {
+            "fcf": 0,
+            "sbc": 0,
+            "da": 0
+          },
+          "providerWithinTolerance": true
+        },
+        {
+          "fiscalYear": 2024,
+          "reportDate": "2024-12-31",
+          "periodStart": "2024-01-01",
+          "accession": "0001373715-25-000010",
+          "filed": "2025-01-30",
+          "primaryDocumentUrl": "https://www.sec.gov/Archives/edgar/data/1373715/000137371525000010/now-20241231.htm",
+          "instanceDocumentUrl": "https://www.sec.gov/Archives/edgar/data/1373715/000137371525000010/now-20241231_htm.xml",
+          "primaryDocumentSha256": "72cdd805b32d93067ec73a54283d7df93b173ea38f31a0815fd7880016fe47f8",
+          "instanceDocumentSha256": "8bc2beb2aa866b49ad7724425cfd97d09bc6a24133f6f051a2783bc2094c1aef",
+          "splitFactor": 5,
+          "acquisitionCashLinePresent": true,
+          "softwareTags": [],
+          "provider": {
+            "eps": 1.37,
+            "freeCashFlowPerShare": 3.277,
+            "shareBasedCompPerShare": 1.6754,
+            "daPerShare": 0.5412,
+            "operatingCashFlowPerShare": 4.0946,
+            "capexPerShare": 0.8176
+          },
+          "firstFiled": {
+            "ocf": 4267000000,
+            "capex": 852000000,
+            "sbc": 1746000000,
+            "da": 564000000,
+            "acquisition": 113000000,
+            "dilutedFiled": 208423000,
+            "dilutedAdjusted": 1042115000,
+            "endFiled": 206487000,
+            "endAdjusted": 1032435000,
+            "fcfPerShare": 3.277,
+            "sbcPerShare": 1.6754,
+            "daPerShare": 0.5412,
+            "acquisitionPerShare": 0.1084,
+            "fcfUsingEndShares": 3.3077
+          },
+          "providerDiffs": {
+            "fcf": 0,
+            "sbc": 0,
+            "da": 0
+          },
+          "providerWithinTolerance": true
+        },
+        {
+          "fiscalYear": 2025,
+          "reportDate": "2025-12-31",
+          "periodStart": "2025-01-01",
+          "accession": "0001373715-26-000007",
+          "filed": "2026-01-29",
+          "primaryDocumentUrl": "https://www.sec.gov/Archives/edgar/data/1373715/000137371526000007/now-20251231.htm",
+          "instanceDocumentUrl": "https://www.sec.gov/Archives/edgar/data/1373715/000137371526000007/now-20251231_htm.xml",
+          "primaryDocumentSha256": "6fca9bb623c8c88780c9cb5a76b1a91c250d3abaa9cecdf4d1363f09d6b0c260",
+          "instanceDocumentSha256": "b67e8c17103e380fd12c4de581597b952c5dd186d03e22d6333b154a8d21e923",
+          "splitFactor": 1,
+          "acquisitionCashLinePresent": true,
+          "softwareTags": [],
+          "provider": {
+            "eps": 1.67,
+            "freeCashFlowPerShare": 4.3719,
+            "shareBasedCompPerShare": 1.8678,
+            "daPerShare": 0.7051,
+            "operatingCashFlowPerShare": 5.2012,
+            "capexPerShare": 0.8293
+          },
+          "firstFiled": {
+            "ocf": 5444000000,
+            "capex": 868000000,
+            "sbc": 1955000000,
+            "da": 738000000,
+            "acquisition": 1084000000,
+            "dilutedFiled": 1046691000,
+            "dilutedAdjusted": 1046691000,
+            "endFiled": 1047278000,
+            "endAdjusted": 1047278000,
+            "fcfPerShare": 4.3719,
+            "sbcPerShare": 1.8678,
+            "daPerShare": 0.7051,
+            "acquisitionPerShare": 1.0356,
+            "fcfUsingEndShares": 4.3694
+          },
+          "providerDiffs": {
+            "fcf": 0,
+            "sbc": 0,
+            "da": 0
+          },
+          "providerWithinTolerance": true
+        }
+      ],
+      "modelBaseline": {
+        "official": {
+          "status": "ok",
+          "value": 35.32,
+          "band": {
+            "low": 24.94,
+            "mid": 35.32,
+            "high": 51.56
+          },
+          "price": 79.49,
+          "priceDate": "2026-12-18",
+          "marginOfSafety": null,
+          "scenarioMarginOfSafety": -125.06,
+          "warnings": [
+            "CAPPED_GROWTH",
+            "SHORT_HISTORY",
+            "STALE_DATA",
+            "CASH_DIVERGENCE",
+            "CASH_MIDPOINT",
+            "NORMALIZED_EPS",
+            "PERSISTENT_STEP_BASE",
+            "MODEL_DISAGREEMENT",
+            "PAYOUT_DERIVED",
+            "BASE_TREND_ADJUSTED"
+          ],
+          "cash": {
+            "value": 75.83,
+            "base": 3.277,
+            "gapPct": 114.6942,
+            "basis": null,
+            "independence": "independent"
+          }
+        },
+        "replay": {
+          "status": "ok",
+          "value": 35.32,
+          "band": {
+            "low": 24.94,
+            "mid": 35.32,
+            "high": 51.56
+          },
+          "marginOfSafety": null,
+          "scenarioMarginOfSafety": -125.06,
+          "comparability": "scenario",
+          "pointEstimateAllowed": false,
+          "reasons": [
+            "V4_MODEL_DISAGREEMENT",
+            "V4_BASE_TREND_ADJUSTED"
+          ],
+          "blockingReasons": [
+            "V4_MODEL_DISAGREEMENT"
+          ],
+          "allowedReasons": [
+            "V4_BASE_TREND_ADJUSTED"
+          ],
+          "warnings": [
+            "CAPPED_GROWTH",
+            "SHORT_HISTORY",
+            "STALE_DATA",
+            "CASH_DIVERGENCE",
+            "CASH_MIDPOINT",
+            "NORMALIZED_EPS",
+            "PERSISTENT_STEP_BASE",
+            "MODEL_DISAGREEMENT",
+            "PAYOUT_DERIVED",
+            "BASE_TREND_ADJUSTED"
+          ],
+          "valuationPath": "owner-funding-consistent",
+          "model": "owner-earnings",
+          "payoutSource": "funding-consistent",
+          "payoutRatio": 0.513,
+          "cashBase": 3.277,
+          "cashAlternativeValue": 75.83,
+          "cashGapPctOfValue": 114.6942,
+          "comparisonGapPct": 72.8925,
+          "cashEvidence": "independent-cross-check",
+          "ownerCashBridgeStatus": "complete",
+          "ownerCashBridgeMissing": null,
+          "ownerCashCapexEnvelopeStatus": "complete"
+        },
+        "tangibleBookPerShare": 7.8963,
+        "fundingRoePct": 28.2892,
+        "marginalRoePct": 28.2892,
+        "allowedReasons": [
+          "V4_BASE_TREND_ADJUSTED"
+        ],
+        "blockingReasons": [
+          "V4_MODEL_DISAGREEMENT"
+        ]
+      },
+      "comparison": {
+        "basis": "First-filed absolute amounts divided by the least-rounded first-filed diluted share count, split-adjusted to the latest filing basis. Averages are arithmetic means of the three annual per-share observations; medians are three-year medians.",
+        "periods": [
+          {
+            "fiscalYear": 2023,
+            "reportDate": "2023-12-31",
+            "providerFcfPerShare": 2.6305,
+            "operatingCashFlowPerShare": 3.3056,
+            "capexPerShare": 0.6751,
+            "sbcPerShare": 1.5604,
+            "daPerShare": 0.5467,
+            "acquisitionCashPerShare": 0.2743,
+            "fcfPerShare": 2.6305,
+            "ownerCashPerShare": 1.1985,
+            "capexEnvelopePerShare": 1.0701,
+            "fcfAfterSbcPerShare": 1.0701,
+            "fcfAfterAcquisitionsPerShare": 2.3561,
+            "fcfAfterSbcAndAcquisitionsPerShare": 0.7958
+          },
+          {
+            "fiscalYear": 2024,
+            "reportDate": "2024-12-31",
+            "providerFcfPerShare": 3.277,
+            "operatingCashFlowPerShare": 4.0946,
+            "capexPerShare": 0.8176,
+            "sbcPerShare": 1.6754,
+            "daPerShare": 0.5412,
+            "acquisitionCashPerShare": 0.1084,
+            "fcfPerShare": 3.277,
+            "ownerCashPerShare": 1.8779,
+            "capexEnvelopePerShare": 1.6016,
+            "fcfAfterSbcPerShare": 1.6016,
+            "fcfAfterAcquisitionsPerShare": 3.1686,
+            "fcfAfterSbcAndAcquisitionsPerShare": 1.4931
+          },
+          {
+            "fiscalYear": 2025,
+            "reportDate": "2025-12-31",
+            "providerFcfPerShare": 4.3719,
+            "operatingCashFlowPerShare": 5.2012,
+            "capexPerShare": 0.8293,
+            "sbcPerShare": 1.8678,
+            "daPerShare": 0.7051,
+            "acquisitionCashPerShare": 1.0356,
+            "fcfPerShare": 4.3719,
+            "ownerCashPerShare": 2.6283,
+            "capexEnvelopePerShare": 2.5041,
+            "fcfAfterSbcPerShare": 2.5041,
+            "fcfAfterAcquisitionsPerShare": 3.3362,
+            "fcfAfterSbcAndAcquisitionsPerShare": 1.4684
+          }
+        ],
+        "averages": {
+          "operatingCashFlowPerShare": 4.2004,
+          "capexPerShare": 0.774,
+          "sbcPerShare": 1.7012,
+          "daPerShare": 0.5977,
+          "acquisitionCashPerShare": 0.4728,
+          "fcfPerShare": 3.4264,
+          "ownerCashDaProxyPerShare": 1.9016,
+          "capexEnvelopePerShare": 1.7252,
+          "fcfAfterSbcPerShare": 1.7252,
+          "fcfAfterAcquisitionsPerShare": 2.9536,
+          "fcfAfterSbcAndAcquisitionsPerShare": 1.2524
+        },
+        "medians": {
+          "fcfPerShare": 3.277,
+          "fcfAfterSbcPerShare": 1.6016,
+          "fcfAfterAcquisitionsPerShare": 3.1686,
+          "fcfAfterSbcAndAcquisitionsPerShare": 1.4684
+        },
+        "totals": {
+          "operatingCashFlow": 13109000000,
+          "capex": 2414000000,
+          "sbc": 5305000000,
+          "acquisitions": 1479000000,
+          "buybacks": 3074000000,
+          "taxWithholding": 1929000000,
+          "taxWithholdingYearsPresent": 3,
+          "sbcAsPctOfOperatingCashFlow": 40.4684,
+          "buybacksAsPctOfOperatingCashFlow": 23.4495
+        },
+        "shares": {
+          "weightedDilutedFiled": [
+            205591000,
+            208423000,
+            1046691000
+          ],
+          "weightedDilutedAdjusted": [
+            1027955000,
+            1042115000,
+            1046691000
+          ],
+          "periodEndFiled": [
+            204724000,
+            206487000,
+            1047278000
+          ],
+          "periodEndAdjusted": [
+            1023620000,
+            1032435000,
+            1047278000
+          ],
+          "netOutstandingChangePct": 2.3112,
+          "weightedDilutedChangePct": 1.8226,
+          "latestPeriodEndVsWeightedDilutedPct": 0.0561
+        },
+        "flags": {
+          "negativeSbcInAnyFiscalYear": false,
+          "negativeSbcYears": [],
+          "engineOwnerCashBridgeStatus": "complete",
+          "engineOwnerCashBridgeMissing": null
+        },
+        "modelReference": {
+          "earningsBase": 1.9381,
+          "v4CashBase": 3.277,
+          "tangibleBookPerShare": 7.8963,
+          "fundingRoePct": 28.2892,
+          "marginalRoePct": 28.2892
+        }
+      },
+      "variants": {
+        "baseline": {
+          "status": "ok",
+          "value": 35.32,
+          "band": {
+            "low": 24.94,
+            "mid": 35.32,
+            "high": 51.56
+          },
+          "marginOfSafety": null,
+          "scenarioMarginOfSafety": -125.06,
+          "comparability": "scenario",
+          "pointEstimateAllowed": false,
+          "reasons": [
+            "V4_MODEL_DISAGREEMENT",
+            "V4_BASE_TREND_ADJUSTED"
+          ],
+          "blockingReasons": [
+            "V4_MODEL_DISAGREEMENT"
+          ],
+          "allowedReasons": [
+            "V4_BASE_TREND_ADJUSTED"
+          ],
+          "warnings": [
+            "CAPPED_GROWTH",
+            "SHORT_HISTORY",
+            "STALE_DATA",
+            "CASH_DIVERGENCE",
+            "CASH_MIDPOINT",
+            "NORMALIZED_EPS",
+            "PERSISTENT_STEP_BASE",
+            "MODEL_DISAGREEMENT",
+            "PAYOUT_DERIVED",
+            "BASE_TREND_ADJUSTED"
+          ],
+          "valuationPath": "owner-funding-consistent",
+          "model": "owner-earnings",
+          "payoutSource": "funding-consistent",
+          "payoutRatio": 0.513,
+          "cashBase": 3.277,
+          "cashAlternativeValue": 75.83,
+          "cashGapPctOfValue": 114.6942,
+          "comparisonGapPct": 72.8925,
+          "cashEvidence": "independent-cross-check",
+          "ownerCashBridgeStatus": "complete",
+          "ownerCashBridgeMissing": null,
+          "ownerCashCapexEnvelopeStatus": "complete",
+          "modifiedFcfPerShare": null
+        },
+        "sbcDeducted": {
+          "status": "ok",
+          "value": 35.32,
+          "band": {
+            "low": 24.94,
+            "mid": 35.32,
+            "high": 51.56
+          },
+          "marginOfSafety": -125.06,
+          "scenarioMarginOfSafety": null,
+          "comparability": "comparable",
+          "pointEstimateAllowed": true,
+          "reasons": [
+            "V4_BASE_TREND_ADJUSTED"
+          ],
+          "blockingReasons": [],
+          "allowedReasons": [
+            "V4_BASE_TREND_ADJUSTED"
+          ],
+          "warnings": [
+            "CAPPED_GROWTH",
+            "SHORT_HISTORY",
+            "STALE_DATA",
+            "PERSISTENT_STEP_BASE",
+            "PAYOUT_DERIVED",
+            "BASE_TREND_ADJUSTED"
+          ],
+          "valuationPath": "owner-funding-consistent",
+          "model": "owner-earnings",
+          "payoutSource": "funding-consistent",
+          "payoutRatio": 0.513,
+          "cashBase": 1.6016,
+          "cashAlternativeValue": 37.06,
+          "cashGapPctOfValue": 4.9264,
+          "comparisonGapPct": 4.808,
+          "cashEvidence": "independent-cross-check",
+          "ownerCashBridgeStatus": "complete",
+          "ownerCashBridgeMissing": null,
+          "ownerCashCapexEnvelopeStatus": "complete",
+          "modifiedFcfPerShare": [
+            {
+              "fiscalYear": 2023,
+              "reportDate": "2023-12-31",
+              "fcfPerShare": 1.0701
+            },
+            {
+              "fiscalYear": 2024,
+              "reportDate": "2024-12-31",
+              "fcfPerShare": 1.6016
+            },
+            {
+              "fiscalYear": 2025,
+              "reportDate": "2025-12-31",
+              "fcfPerShare": 2.5041
+            }
+          ]
+        },
+        "acquisitionsDeducted": {
+          "status": "ok",
+          "value": 35.32,
+          "band": {
+            "low": 24.94,
+            "mid": 35.32,
+            "high": 51.56
+          },
+          "marginOfSafety": null,
+          "scenarioMarginOfSafety": -125.06,
+          "comparability": "scenario",
+          "pointEstimateAllowed": false,
+          "reasons": [
+            "V4_MODEL_DISAGREEMENT",
+            "V4_BASE_TREND_ADJUSTED"
+          ],
+          "blockingReasons": [
+            "V4_MODEL_DISAGREEMENT"
+          ],
+          "allowedReasons": [
+            "V4_BASE_TREND_ADJUSTED"
+          ],
+          "warnings": [
+            "CAPPED_GROWTH",
+            "SHORT_HISTORY",
+            "STALE_DATA",
+            "CASH_DIVERGENCE",
+            "CASH_MIDPOINT",
+            "NORMALIZED_EPS",
+            "PERSISTENT_STEP_BASE",
+            "MODEL_DISAGREEMENT",
+            "PAYOUT_DERIVED",
+            "BASE_TREND_ADJUSTED"
+          ],
+          "valuationPath": "owner-funding-consistent",
+          "model": "owner-earnings",
+          "payoutSource": "funding-consistent",
+          "payoutRatio": 0.513,
+          "cashBase": 3.1686,
+          "cashAlternativeValue": 73.32,
+          "cashGapPctOfValue": 107.5878,
+          "comparisonGapPct": 69.9558,
+          "cashEvidence": "independent-cross-check",
+          "ownerCashBridgeStatus": "complete",
+          "ownerCashBridgeMissing": null,
+          "ownerCashCapexEnvelopeStatus": "complete",
+          "modifiedFcfPerShare": [
+            {
+              "fiscalYear": 2023,
+              "reportDate": "2023-12-31",
+              "fcfPerShare": 2.3562
+            },
+            {
+              "fiscalYear": 2024,
+              "reportDate": "2024-12-31",
+              "fcfPerShare": 3.1686
+            },
+            {
+              "fiscalYear": 2025,
+              "reportDate": "2025-12-31",
+              "fcfPerShare": 3.3363
+            }
+          ]
+        },
+        "sbcAndAcquisitionsDeducted": {
+          "status": "ok",
+          "value": 35.32,
+          "band": {
+            "low": 24.94,
+            "mid": 35.32,
+            "high": 51.56
+          },
+          "marginOfSafety": -125.06,
+          "scenarioMarginOfSafety": null,
+          "comparability": "comparable",
+          "pointEstimateAllowed": true,
+          "reasons": [
+            "V4_BASE_TREND_ADJUSTED"
+          ],
+          "blockingReasons": [],
+          "allowedReasons": [
+            "V4_BASE_TREND_ADJUSTED"
+          ],
+          "warnings": [
+            "CAPPED_GROWTH",
+            "SHORT_HISTORY",
+            "STALE_DATA",
+            "PERSISTENT_STEP_BASE",
+            "PAYOUT_DERIVED",
+            "BASE_TREND_ADJUSTED"
+          ],
+          "valuationPath": "owner-funding-consistent",
+          "model": "owner-earnings",
+          "payoutSource": "funding-consistent",
+          "payoutRatio": 0.513,
+          "cashBase": 1.4685,
+          "cashAlternativeValue": 33.98,
+          "cashGapPctOfValue": -3.7939,
+          "comparisonGapPct": 3.8672,
+          "cashEvidence": "independent-cross-check",
+          "ownerCashBridgeStatus": "complete",
+          "ownerCashBridgeMissing": null,
+          "ownerCashCapexEnvelopeStatus": "complete",
+          "modifiedFcfPerShare": [
+            {
+              "fiscalYear": 2023,
+              "reportDate": "2023-12-31",
+              "fcfPerShare": 0.7958
+            },
+            {
+              "fiscalYear": 2024,
+              "reportDate": "2024-12-31",
+              "fcfPerShare": 1.4932
+            },
+            {
+              "fiscalYear": 2025,
+              "reportDate": "2025-12-31",
+              "fcfPerShare": 1.4685
+            }
+          ]
+        },
+        "periodEndShareBasis": {
+          "status": "ok",
+          "value": 35.32,
+          "band": {
+            "low": 24.94,
+            "mid": 35.32,
+            "high": 51.56
+          },
+          "marginOfSafety": null,
+          "scenarioMarginOfSafety": -125.06,
+          "comparability": "scenario",
+          "pointEstimateAllowed": false,
+          "reasons": [
+            "V4_MODEL_DISAGREEMENT",
+            "V4_BASE_TREND_ADJUSTED"
+          ],
+          "blockingReasons": [
+            "V4_MODEL_DISAGREEMENT"
+          ],
+          "allowedReasons": [
+            "V4_BASE_TREND_ADJUSTED"
+          ],
+          "warnings": [
+            "CAPPED_GROWTH",
+            "SHORT_HISTORY",
+            "STALE_DATA",
+            "CASH_DIVERGENCE",
+            "CASH_MIDPOINT",
+            "NORMALIZED_EPS",
+            "PERSISTENT_STEP_BASE",
+            "MODEL_DISAGREEMENT",
+            "PAYOUT_DERIVED",
+            "BASE_TREND_ADJUSTED"
+          ],
+          "valuationPath": "owner-funding-consistent",
+          "model": "owner-earnings",
+          "payoutSource": "funding-consistent",
+          "payoutRatio": 0.513,
+          "cashBase": 3.3077,
+          "cashAlternativeValue": 76.54,
+          "cashGapPctOfValue": 116.7044,
+          "comparisonGapPct": 73.6993,
+          "cashEvidence": "independent-cross-check",
+          "ownerCashBridgeStatus": "complete",
+          "ownerCashBridgeMissing": null,
+          "ownerCashCapexEnvelopeStatus": "complete",
+          "modifiedFcfPerShare": [
+            {
+              "fiscalYear": 2023,
+              "reportDate": "2023-12-31",
+              "fcfPerShare": 2.6416
+            },
+            {
+              "fiscalYear": 2024,
+              "reportDate": "2024-12-31",
+              "fcfPerShare": 3.3077
+            },
+            {
+              "fiscalYear": 2025,
+              "reportDate": "2025-12-31",
+              "fcfPerShare": 4.3694
+            }
+          ]
+        }
+      },
+      "capitalizedSoftware": {
+        "additionalCashCapexRequired": false,
+        "conclusion": "software-development-costs-expensed",
+        "evidence": "FY2025 10-K, accession 0001373715-26-000007.",
+        "documentedAdditions": []
+      },
+      "notes": [
+        "5-for-1 common stock split effective December 17, 2025, record date December 16, 2025; FY2025 10-K share and per-share data are retroactively adjusted. First-filed FY2023 and FY2024 share counts in this source are pre-split and must be multiplied by 5 for comparison. The FY2025 10-K states that costs between technological feasibility and product release have not been material and all software development costs are charged to research and development expense."
+      ]
+    },
+    {
+      "ticker": "PAYC",
+      "symbol": "NYSE:PAYC",
+      "name": "Paycom Software, Inc.",
+      "cik": 1590955,
+      "firstFiledRows": [
+        {
+          "fiscalYear": 2023,
+          "reportDate": "2023-12-31",
+          "periodStart": "2023-01-01",
+          "accession": "0000950170-24-015863",
+          "filed": "2024-02-15",
+          "primaryDocumentUrl": "https://www.sec.gov/Archives/edgar/data/1590955/000095017024015863/payc-20231231.htm",
+          "instanceDocumentUrl": "https://www.sec.gov/Archives/edgar/data/1590955/000095017024015863/payc-20231231_htm.xml",
+          "primaryDocumentSha256": "ea96af363616af9e6364230f0c0460af351bf024fa0654d6e531a75ad0e1cd5c",
+          "instanceDocumentSha256": "5dfbe489c446e4144e3951d9715723c598a06b6e46c1bcb4e67c661372e5824d",
+          "splitFactor": 1,
+          "acquisitionCashLinePresent": false,
+          "softwareTags": [
+            {
+              "tag": "CapitalizedComputerSoftwareAdditions",
+              "value": 96700000,
+              "unit": "iso4217:USD"
+            },
+            {
+              "tag": "CapitalizedComputerSoftwareAdditions",
+              "value": 96700000,
+              "unit": "iso4217:USD"
+            }
+          ],
+          "provider": {
+            "eps": 5.88,
+            "freeCashFlowPerShare": 5.0436,
+            "shareBasedCompPerShare": 2.2389,
+            "daPerShare": 1.9647,
+            "operatingCashFlowPerShare": 8.3658,
+            "capexPerShare": 3.3222
+          },
+          "firstFiled": {
+            "ocf": 485037000,
+            "capex": 192587000,
+            "sbc": 129806000,
+            "da": 113948000,
+            "acquisition": 0,
+            "dilutedFiled": 57974000,
+            "dilutedAdjusted": 57974000,
+            "endFiled": 56528000,
+            "endAdjusted": 56528000,
+            "fcfPerShare": 5.0445,
+            "sbcPerShare": 2.239,
+            "daPerShare": 1.9655,
+            "acquisitionPerShare": 0,
+            "fcfUsingEndShares": 5.1735
+          },
+          "providerDiffs": {
+            "fcf": 0.0009,
+            "sbc": 0.0001,
+            "da": 0.0008
+          },
+          "providerWithinTolerance": true
+        },
+        {
+          "fiscalYear": 2024,
+          "reportDate": "2024-12-31",
+          "periodStart": "2024-01-01",
+          "accession": "0000950170-25-024136",
+          "filed": "2025-02-20",
+          "primaryDocumentUrl": "https://www.sec.gov/Archives/edgar/data/1590955/000095017025024136/payc-20241231.htm",
+          "instanceDocumentUrl": "https://www.sec.gov/Archives/edgar/data/1590955/000095017025024136/payc-20241231_htm.xml",
+          "primaryDocumentSha256": "060899196c8d640e633ae49993e2003fccdac96b6745558b1dc65c7ca77707c1",
+          "instanceDocumentSha256": "d1ccd13746f911be50cbeedbf43cac5bc8bd54fcc4832d2d51035e44059d9fa8",
+          "splitFactor": 1,
+          "acquisitionCashLinePresent": false,
+          "softwareTags": [
+            {
+              "tag": "CapitalizedComputerSoftwareAdditions",
+              "value": 125700000,
+              "unit": "iso4217:USD"
+            },
+            {
+              "tag": "CapitalizedComputerSoftwareAdditions",
+              "value": 125700000,
+              "unit": "iso4217:USD"
+            }
+          ],
+          "provider": {
+            "eps": 8.92,
+            "freeCashFlowPerShare": 6.0573,
+            "shareBasedCompPerShare": -0.4068,
+            "daPerShare": 2.5917,
+            "operatingCashFlowPerShare": 9.4838,
+            "capexPerShare": 3.4265
+          },
+          "firstFiled": {
+            "ocf": 533900000,
+            "capex": 192900000,
+            "sbc": -22900000,
+            "da": 145900000,
+            "acquisition": 0,
+            "dilutedFiled": 56296000,
+            "dilutedAdjusted": 56296000,
+            "endFiled": 55900000,
+            "endAdjusted": 55900000,
+            "fcfPerShare": 6.0573,
+            "sbcPerShare": -0.4068,
+            "daPerShare": 2.5917,
+            "acquisitionPerShare": 0,
+            "fcfUsingEndShares": 6.1002
+          },
+          "providerDiffs": {
+            "fcf": 0,
+            "sbc": 0,
+            "da": 0
+          },
+          "providerWithinTolerance": true
+        },
+        {
+          "fiscalYear": 2025,
+          "reportDate": "2025-12-31",
+          "periodStart": "2025-01-01",
+          "accession": "0001193125-26-059372",
+          "filed": "2026-02-19",
+          "primaryDocumentUrl": "https://www.sec.gov/Archives/edgar/data/1590955/000119312526059372/payc-20251231.htm",
+          "instanceDocumentUrl": "https://www.sec.gov/Archives/edgar/data/1590955/000119312526059372/payc-20251231_htm.xml",
+          "primaryDocumentSha256": "b0ed32bf59e25b3e0d30c93e7a7ab37d2c20addb198943ae484429d4d539191e",
+          "instanceDocumentSha256": "f08ce0d3fc838cd6b63f5f33246958bfcd47f570c901f08258e1a61a370f26c3",
+          "splitFactor": 1,
+          "acquisitionCashLinePresent": false,
+          "softwareTags": [
+            {
+              "tag": "CapitalizedComputerSoftwareAdditions",
+              "value": 152900000,
+              "unit": "iso4217:USD"
+            },
+            {
+              "tag": "CapitalizedComputerSoftwareAdditions",
+              "value": 152900000,
+              "unit": "iso4217:USD"
+            }
+          ],
+          "provider": {
+            "eps": 8.08,
+            "freeCashFlowPerShare": 7.2707,
+            "shareBasedCompPerShare": 2.1153,
+            "daPerShare": 3.1417,
+            "operatingCashFlowPerShare": 12.0982,
+            "capexPerShare": 4.8275
+          },
+          "firstFiled": {
+            "ocf": 678900000,
+            "capex": 270900000,
+            "sbc": 118700000,
+            "da": 176300000,
+            "acquisition": 0,
+            "dilutedFiled": 56116000,
+            "dilutedAdjusted": 56116000,
+            "endFiled": 54800000,
+            "endAdjusted": 54800000,
+            "fcfPerShare": 7.2707,
+            "sbcPerShare": 2.1153,
+            "daPerShare": 3.1417,
+            "acquisitionPerShare": 0,
+            "fcfUsingEndShares": 7.4453
+          },
+          "providerDiffs": {
+            "fcf": 0,
+            "sbc": 0,
+            "da": 0
+          },
+          "providerWithinTolerance": true
+        }
+      ],
+      "modelBaseline": {
+        "official": {
+          "status": "ok",
+          "value": 160.51,
+          "band": {
+            "low": 113.36,
+            "mid": 160.51,
+            "high": 234.01
+          },
+          "price": 243,
+          "priceDate": "2026-12-18",
+          "marginOfSafety": -51.39,
+          "scenarioMarginOfSafety": null,
+          "warnings": [
+            "CAPPED_GROWTH",
+            "PERSISTENT_STEP_BASE",
+            "CASH_PERIOD_LAG",
+            "PAYOUT_DERIVED",
+            "BASE_TREND_ADJUSTED"
+          ],
+          "cash": {
+            "value": 140.17,
+            "base": 6.0573,
+            "gapPct": -12.6721,
+            "basis": null,
+            "independence": "independent"
+          }
+        },
+        "replay": {
+          "status": "ok",
+          "value": 160.51,
+          "band": {
+            "low": 113.36,
+            "mid": 160.51,
+            "high": 234.01
+          },
+          "marginOfSafety": -51.39,
+          "scenarioMarginOfSafety": null,
+          "comparability": "comparable",
+          "pointEstimateAllowed": true,
+          "reasons": [
+            "V4_BASE_TREND_ADJUSTED"
+          ],
+          "blockingReasons": [],
+          "allowedReasons": [
+            "V4_BASE_TREND_ADJUSTED"
+          ],
+          "warnings": [
+            "CAPPED_GROWTH",
+            "PERSISTENT_STEP_BASE",
+            "CASH_PERIOD_LAG",
+            "PAYOUT_DERIVED",
+            "BASE_TREND_ADJUSTED"
+          ],
+          "valuationPath": "owner-funding-consistent",
+          "model": "owner-earnings",
+          "payoutSource": "funding-consistent",
+          "payoutRatio": 0.5364,
+          "cashBase": 6.0573,
+          "cashAlternativeValue": 140.17,
+          "cashGapPctOfValue": -12.6721,
+          "comparisonGapPct": 13.5293,
+          "cashEvidence": "independent-cross-check",
+          "ownerCashBridgeStatus": "incomplete",
+          "ownerCashBridgeMissing": [
+            "share_based_comp_per_share"
+          ],
+          "ownerCashCapexEnvelopeStatus": null
+        },
+        "tangibleBookPerShare": 29.2644,
+        "fundingRoePct": 29.7178,
+        "marginalRoePct": 29.7178,
+        "allowedReasons": [
+          "V4_BASE_TREND_ADJUSTED"
+        ],
+        "blockingReasons": []
+      },
+      "comparison": {
+        "basis": "First-filed absolute amounts divided by the least-rounded first-filed diluted share count, split-adjusted to the latest filing basis. Averages are arithmetic means of the three annual per-share observations; medians are three-year medians.",
+        "periods": [
+          {
+            "fiscalYear": 2023,
+            "reportDate": "2023-12-31",
+            "providerFcfPerShare": 5.0436,
+            "operatingCashFlowPerShare": 8.3665,
+            "capexPerShare": 3.322,
+            "sbcPerShare": 2.239,
+            "daPerShare": 1.9655,
+            "acquisitionCashPerShare": 0,
+            "fcfPerShare": 5.0445,
+            "ownerCashPerShare": 4.1619,
+            "capexEnvelopePerShare": 2.8055,
+            "fcfAfterSbcPerShare": 2.8055,
+            "fcfAfterAcquisitionsPerShare": 5.0445,
+            "fcfAfterSbcAndAcquisitionsPerShare": 2.8055
+          },
+          {
+            "fiscalYear": 2024,
+            "reportDate": "2024-12-31",
+            "providerFcfPerShare": 6.0573,
+            "operatingCashFlowPerShare": 9.4838,
+            "capexPerShare": 3.4265,
+            "sbcPerShare": -0.4068,
+            "daPerShare": 2.5917,
+            "acquisitionCashPerShare": 0,
+            "fcfPerShare": 6.0573,
+            "ownerCashPerShare": 7.2989,
+            "capexEnvelopePerShare": 6.464,
+            "fcfAfterSbcPerShare": 6.464,
+            "fcfAfterAcquisitionsPerShare": 6.0573,
+            "fcfAfterSbcAndAcquisitionsPerShare": 6.464
+          },
+          {
+            "fiscalYear": 2025,
+            "reportDate": "2025-12-31",
+            "providerFcfPerShare": 7.2707,
+            "operatingCashFlowPerShare": 12.0982,
+            "capexPerShare": 4.8275,
+            "sbcPerShare": 2.1153,
+            "daPerShare": 3.1417,
+            "acquisitionCashPerShare": 0,
+            "fcfPerShare": 7.2707,
+            "ownerCashPerShare": 6.8412,
+            "capexEnvelopePerShare": 5.1554,
+            "fcfAfterSbcPerShare": 5.1554,
+            "fcfAfterAcquisitionsPerShare": 7.2707,
+            "fcfAfterSbcAndAcquisitionsPerShare": 5.1554
+          }
+        ],
+        "averages": {
+          "operatingCashFlowPerShare": 9.9828,
+          "capexPerShare": 3.8587,
+          "sbcPerShare": 1.3158,
+          "daPerShare": 2.5663,
+          "acquisitionCashPerShare": 0,
+          "fcfPerShare": 6.1241,
+          "ownerCashDaProxyPerShare": null,
+          "capexEnvelopePerShare": null,
+          "fcfAfterSbcPerShare": 4.8083,
+          "fcfAfterAcquisitionsPerShare": 6.1241,
+          "fcfAfterSbcAndAcquisitionsPerShare": 4.8083
+        },
+        "medians": {
+          "fcfPerShare": 6.0573,
+          "fcfAfterSbcPerShare": 5.1554,
+          "fcfAfterAcquisitionsPerShare": 6.0573,
+          "fcfAfterSbcAndAcquisitionsPerShare": 5.1554
+        },
+        "totals": {
+          "operatingCashFlow": 1697837000,
+          "capex": 656387000,
+          "sbc": 225606000,
+          "acquisitions": 0,
+          "buybacks": 734918000,
+          "taxWithholding": 80127000,
+          "taxWithholdingYearsPresent": 3,
+          "sbcAsPctOfOperatingCashFlow": 13.2878,
+          "buybacksAsPctOfOperatingCashFlow": 43.2855
+        },
+        "shares": {
+          "weightedDilutedFiled": [
+            57974000,
+            56296000,
+            56116000
+          ],
+          "weightedDilutedAdjusted": [
+            57974000,
+            56296000,
+            56116000
+          ],
+          "periodEndFiled": [
+            56528000,
+            55900000,
+            54800000
+          ],
+          "periodEndAdjusted": [
+            56528000,
+            55900000,
+            54800000
+          ],
+          "netOutstandingChangePct": -3.0569,
+          "weightedDilutedChangePct": -3.2049,
+          "latestPeriodEndVsWeightedDilutedPct": -2.3451
+        },
+        "flags": {
+          "negativeSbcInAnyFiscalYear": true,
+          "negativeSbcYears": [
+            2024
+          ],
+          "engineOwnerCashBridgeStatus": "incomplete",
+          "engineOwnerCashBridgeMissing": [
+            "share_based_comp_per_share"
+          ]
+        },
+        "modelReference": {
+          "earningsBase": 8.6947,
+          "v4CashBase": 6.0573,
+          "tangibleBookPerShare": 29.2644,
+          "fundingRoePct": 29.7178,
+          "marginalRoePct": 29.7178
+        }
+      },
+      "variants": {
+        "baseline": {
+          "status": "ok",
+          "value": 160.51,
+          "band": {
+            "low": 113.36,
+            "mid": 160.51,
+            "high": 234.01
+          },
+          "marginOfSafety": -51.39,
+          "scenarioMarginOfSafety": null,
+          "comparability": "comparable",
+          "pointEstimateAllowed": true,
+          "reasons": [
+            "V4_BASE_TREND_ADJUSTED"
+          ],
+          "blockingReasons": [],
+          "allowedReasons": [
+            "V4_BASE_TREND_ADJUSTED"
+          ],
+          "warnings": [
+            "CAPPED_GROWTH",
+            "PERSISTENT_STEP_BASE",
+            "CASH_PERIOD_LAG",
+            "PAYOUT_DERIVED",
+            "BASE_TREND_ADJUSTED"
+          ],
+          "valuationPath": "owner-funding-consistent",
+          "model": "owner-earnings",
+          "payoutSource": "funding-consistent",
+          "payoutRatio": 0.5364,
+          "cashBase": 6.0573,
+          "cashAlternativeValue": 140.17,
+          "cashGapPctOfValue": -12.6721,
+          "comparisonGapPct": 13.5293,
+          "cashEvidence": "independent-cross-check",
+          "ownerCashBridgeStatus": "incomplete",
+          "ownerCashBridgeMissing": [
+            "share_based_comp_per_share"
+          ],
+          "ownerCashCapexEnvelopeStatus": null,
+          "modifiedFcfPerShare": null
+        },
+        "sbcDeducted": {
+          "status": "ok",
+          "value": 160.51,
+          "band": {
+            "low": 113.36,
+            "mid": 160.51,
+            "high": 234.01
+          },
+          "marginOfSafety": null,
+          "scenarioMarginOfSafety": -51.39,
+          "comparability": "scenario",
+          "pointEstimateAllowed": false,
+          "reasons": [
+            "V4_BASE_TREND_ADJUSTED",
+            "V4_CASH_SHORTFALL"
+          ],
+          "blockingReasons": [
+            "V4_CASH_SHORTFALL"
+          ],
+          "allowedReasons": [
+            "V4_BASE_TREND_ADJUSTED"
+          ],
+          "warnings": [
+            "CAPPED_GROWTH",
+            "CASH_DIVERGENCE",
+            "CASH_MIDPOINT",
+            "NORMALIZED_EPS",
+            "PERSISTENT_STEP_BASE",
+            "CASH_PERIOD_LAG",
+            "PAYOUT_DERIVED",
+            "BASE_TREND_ADJUSTED",
+            "CASH_SHORTFALL"
+          ],
+          "valuationPath": "owner-funding-consistent",
+          "model": "owner-earnings",
+          "payoutSource": "funding-consistent",
+          "payoutRatio": 0.5364,
+          "cashBase": 5.1554,
+          "cashAlternativeValue": 119.3,
+          "cashGapPctOfValue": -25.6744,
+          "comparisonGapPct": 29.4557,
+          "cashEvidence": "independent-cross-check",
+          "ownerCashBridgeStatus": "incomplete",
+          "ownerCashBridgeMissing": [
+            "share_based_comp_per_share"
+          ],
+          "ownerCashCapexEnvelopeStatus": null,
+          "modifiedFcfPerShare": [
+            {
+              "fiscalYear": 2023,
+              "reportDate": "2023-12-31",
+              "fcfPerShare": 2.8046
+            },
+            {
+              "fiscalYear": 2024,
+              "reportDate": "2024-12-31",
+              "fcfPerShare": 6.4641
+            },
+            {
+              "fiscalYear": 2025,
+              "reportDate": "2025-12-31",
+              "fcfPerShare": 5.1554
+            }
+          ]
+        },
+        "acquisitionsDeducted": {
+          "status": "ok",
+          "value": 160.51,
+          "band": {
+            "low": 113.36,
+            "mid": 160.51,
+            "high": 234.01
+          },
+          "marginOfSafety": -51.39,
+          "scenarioMarginOfSafety": null,
+          "comparability": "comparable",
+          "pointEstimateAllowed": true,
+          "reasons": [
+            "V4_BASE_TREND_ADJUSTED"
+          ],
+          "blockingReasons": [],
+          "allowedReasons": [
+            "V4_BASE_TREND_ADJUSTED"
+          ],
+          "warnings": [
+            "CAPPED_GROWTH",
+            "PERSISTENT_STEP_BASE",
+            "CASH_PERIOD_LAG",
+            "PAYOUT_DERIVED",
+            "BASE_TREND_ADJUSTED"
+          ],
+          "valuationPath": "owner-funding-consistent",
+          "model": "owner-earnings",
+          "payoutSource": "funding-consistent",
+          "payoutRatio": 0.5364,
+          "cashBase": 6.0573,
+          "cashAlternativeValue": 140.17,
+          "cashGapPctOfValue": -12.6721,
+          "comparisonGapPct": 13.5293,
+          "cashEvidence": "independent-cross-check",
+          "ownerCashBridgeStatus": "incomplete",
+          "ownerCashBridgeMissing": [
+            "share_based_comp_per_share"
+          ],
+          "ownerCashCapexEnvelopeStatus": null,
+          "modifiedFcfPerShare": [
+            {
+              "fiscalYear": 2023,
+              "reportDate": "2023-12-31",
+              "fcfPerShare": 5.0436
+            },
+            {
+              "fiscalYear": 2024,
+              "reportDate": "2024-12-31",
+              "fcfPerShare": 6.0573
+            },
+            {
+              "fiscalYear": 2025,
+              "reportDate": "2025-12-31",
+              "fcfPerShare": 7.2707
+            }
+          ]
+        },
+        "sbcAndAcquisitionsDeducted": {
+          "status": "ok",
+          "value": 160.51,
+          "band": {
+            "low": 113.36,
+            "mid": 160.51,
+            "high": 234.01
+          },
+          "marginOfSafety": null,
+          "scenarioMarginOfSafety": -51.39,
+          "comparability": "scenario",
+          "pointEstimateAllowed": false,
+          "reasons": [
+            "V4_BASE_TREND_ADJUSTED",
+            "V4_CASH_SHORTFALL"
+          ],
+          "blockingReasons": [
+            "V4_CASH_SHORTFALL"
+          ],
+          "allowedReasons": [
+            "V4_BASE_TREND_ADJUSTED"
+          ],
+          "warnings": [
+            "CAPPED_GROWTH",
+            "CASH_DIVERGENCE",
+            "CASH_MIDPOINT",
+            "NORMALIZED_EPS",
+            "PERSISTENT_STEP_BASE",
+            "CASH_PERIOD_LAG",
+            "PAYOUT_DERIVED",
+            "BASE_TREND_ADJUSTED",
+            "CASH_SHORTFALL"
+          ],
+          "valuationPath": "owner-funding-consistent",
+          "model": "owner-earnings",
+          "payoutSource": "funding-consistent",
+          "payoutRatio": 0.5364,
+          "cashBase": 5.1554,
+          "cashAlternativeValue": 119.3,
+          "cashGapPctOfValue": -25.6744,
+          "comparisonGapPct": 29.4557,
+          "cashEvidence": "independent-cross-check",
+          "ownerCashBridgeStatus": "incomplete",
+          "ownerCashBridgeMissing": [
+            "share_based_comp_per_share"
+          ],
+          "ownerCashCapexEnvelopeStatus": null,
+          "modifiedFcfPerShare": [
+            {
+              "fiscalYear": 2023,
+              "reportDate": "2023-12-31",
+              "fcfPerShare": 2.8046
+            },
+            {
+              "fiscalYear": 2024,
+              "reportDate": "2024-12-31",
+              "fcfPerShare": 6.4641
+            },
+            {
+              "fiscalYear": 2025,
+              "reportDate": "2025-12-31",
+              "fcfPerShare": 5.1554
+            }
+          ]
+        },
+        "periodEndShareBasis": {
+          "status": "ok",
+          "value": 160.51,
+          "band": {
+            "low": 113.36,
+            "mid": 160.51,
+            "high": 234.01
+          },
+          "marginOfSafety": -51.39,
+          "scenarioMarginOfSafety": null,
+          "comparability": "comparable",
+          "pointEstimateAllowed": true,
+          "reasons": [
+            "V4_BASE_TREND_ADJUSTED"
+          ],
+          "blockingReasons": [],
+          "allowedReasons": [
+            "V4_BASE_TREND_ADJUSTED"
+          ],
+          "warnings": [
+            "CAPPED_GROWTH",
+            "PERSISTENT_STEP_BASE",
+            "CASH_PERIOD_LAG",
+            "PAYOUT_DERIVED",
+            "BASE_TREND_ADJUSTED"
+          ],
+          "valuationPath": "owner-funding-consistent",
+          "model": "owner-earnings",
+          "payoutSource": "funding-consistent",
+          "payoutRatio": 0.5364,
+          "cashBase": 6.1002,
+          "cashAlternativeValue": 141.16,
+          "cashGapPctOfValue": -12.0553,
+          "comparisonGapPct": 12.8286,
+          "cashEvidence": "independent-cross-check",
+          "ownerCashBridgeStatus": "incomplete",
+          "ownerCashBridgeMissing": [
+            "share_based_comp_per_share"
+          ],
+          "ownerCashCapexEnvelopeStatus": null,
+          "modifiedFcfPerShare": [
+            {
+              "fiscalYear": 2023,
+              "reportDate": "2023-12-31",
+              "fcfPerShare": 5.1735
+            },
+            {
+              "fiscalYear": 2024,
+              "reportDate": "2024-12-31",
+              "fcfPerShare": 6.1002
+            },
+            {
+              "fiscalYear": 2025,
+              "reportDate": "2025-12-31",
+              "fcfPerShare": 7.4453
+            }
+          ]
+        }
+      },
+      "capitalizedSoftware": {
+        "additionalCashCapexRequired": false,
+        "conclusion": "included-in-provider-capex",
+        "evidence": "FY2024 10-K, accession 0000950170-25-024136; FY2025 10-K, accession 0001193125-26-059372; XBRL CapitalizedComputerSoftwareAdditions facts.",
+        "documentedAdditions": []
+      },
+      "notes": [
+        "FY2024 ShareBasedCompensation is -$22.9m in the first-filed FY2024 10-K and repeated as the FY2024 comparative in the FY2025 10-K. The FY2024 10-K explains a $117.5m reversal of previously recognized stock-based compensation upon forfeiture of 1.61m restricted shares on February 7, 2024; the negative SBC is a real disclosed one-off, not a provider extraction error. The ownerCashBridge rejects negative SBC and reports share_based_comp_per_share under missingFields although the value is present.",
+        "Capitalized software development costs (XBRL CapitalizedComputerSoftwareAdditions) were $96.7m / $125.7m / $152.9m for FY2023 / FY2024 / FY2025 and are included in property and equipment; the cash purchases of property and equipment line also includes cash capitalized-software spending. The noncash stock-based compensation for capitalized software is disclosed separately (e.g. FY2024 10-K).",
+        "No PaymentsToAcquireBusinessesNetOfCashAcquired facts or acquisition cash line were found in these three 10-Ks; acquisition cash is treated as zero only in the acquisition sensitivity and flagged in coverage checks."
+      ]
+    }
+  ],
+  "checks": {
+    "baselineReplayMatches": 5,
+    "annualRows": 15,
+    "providerFcfWithinTolerance": 15,
+    "providerSbcWithinTolerance": 15,
+    "providerDaWithinTolerance": 15,
+    "providerMaxAbsoluteDifferencePerShare": {
+      "fcf": 0.0009,
+      "sbc": 0.0001,
+      "da": 0.0008
+    },
+    "providerCashMedianMatches": 5,
+    "firstFiledFcfMedianMatches": 5,
+    "sourceAccessionMismatches": 0,
+    "documentHashesRecorded": 30,
+    "firstFiledFieldYears": {
+      "ocf": 15,
+      "capex": 15,
+      "sbc": 15,
+      "da": 15,
+      "dilutedShares": 15,
+      "periodEndShares": 15,
+      "buybacks": 15,
+      "acquisitions": 12
+    },
+    "acquisitionCashLineMissing": [
+      "PAYC 2023",
+      "PAYC 2024",
+      "PAYC 2025"
+    ],
+    "capitalizedSoftwareNoAdditionalCashCompanies": 5,
+    "valuationPathCounts": {
+      "cash-conversion-proxy": 2,
+      "assumed-payout-proxy": 1,
+      "owner-funding-consistent": 2
+    },
+    "baselineCoverage": {
+      "valued": 5,
+      "refused": 0,
+      "comparable": 1,
+      "scenario": 4,
+      "pointEstimateAllowed": 1,
+      "marginPresent": 1,
+      "ownerCashBridgeComplete": 1,
+      "ownerCashBridgeIncomplete": 1,
+      "ownerCashBridgeNotComputed": 3,
+      "pointEstimateAllowedTickers": [
+        "PAYC"
+      ],
+      "comparableTickers": [
+        "PAYC"
+      ],
+      "scenarioTickers": [
+        "ADBE",
+        "ADSK",
+        "CRM",
+        "NOW"
+      ],
+      "ownerCashBridgeCompleteTickers": [
+        "NOW"
+      ]
+    },
+    "coverageByVariant": {
+      "baseline": {
+        "valued": 5,
+        "refused": 0,
+        "comparable": 1,
+        "scenario": 4,
+        "pointEstimateAllowed": 1,
+        "marginPresent": 1,
+        "ownerCashBridgeComplete": 1,
+        "ownerCashBridgeIncomplete": 1,
+        "ownerCashBridgeNotComputed": 3,
+        "pointEstimateAllowedTickers": [
+          "PAYC"
+        ],
+        "comparableTickers": [
+          "PAYC"
+        ],
+        "scenarioTickers": [
+          "ADBE",
+          "ADSK",
+          "CRM",
+          "NOW"
+        ],
+        "ownerCashBridgeCompleteTickers": [
+          "NOW"
+        ]
+      },
+      "sbcDeducted": {
+        "valued": 5,
+        "refused": 0,
+        "comparable": 1,
+        "scenario": 4,
+        "pointEstimateAllowed": 1,
+        "marginPresent": 1,
+        "ownerCashBridgeComplete": 1,
+        "ownerCashBridgeIncomplete": 1,
+        "ownerCashBridgeNotComputed": 3,
+        "pointEstimateAllowedTickers": [
+          "NOW"
+        ],
+        "comparableTickers": [
+          "NOW"
+        ],
+        "scenarioTickers": [
+          "ADBE",
+          "ADSK",
+          "CRM",
+          "PAYC"
+        ],
+        "ownerCashBridgeCompleteTickers": [
+          "NOW"
+        ]
+      },
+      "acquisitionsDeducted": {
+        "valued": 5,
+        "refused": 0,
+        "comparable": 1,
+        "scenario": 4,
+        "pointEstimateAllowed": 1,
+        "marginPresent": 1,
+        "ownerCashBridgeComplete": 1,
+        "ownerCashBridgeIncomplete": 1,
+        "ownerCashBridgeNotComputed": 3,
+        "pointEstimateAllowedTickers": [
+          "PAYC"
+        ],
+        "comparableTickers": [
+          "PAYC"
+        ],
+        "scenarioTickers": [
+          "ADBE",
+          "ADSK",
+          "CRM",
+          "NOW"
+        ],
+        "ownerCashBridgeCompleteTickers": [
+          "NOW"
+        ]
+      },
+      "sbcAndAcquisitionsDeducted": {
+        "valued": 5,
+        "refused": 0,
+        "comparable": 1,
+        "scenario": 4,
+        "pointEstimateAllowed": 1,
+        "marginPresent": 1,
+        "ownerCashBridgeComplete": 1,
+        "ownerCashBridgeIncomplete": 1,
+        "ownerCashBridgeNotComputed": 3,
+        "pointEstimateAllowedTickers": [
+          "NOW"
+        ],
+        "comparableTickers": [
+          "NOW"
+        ],
+        "scenarioTickers": [
+          "ADBE",
+          "ADSK",
+          "CRM",
+          "PAYC"
+        ],
+        "ownerCashBridgeCompleteTickers": [
+          "NOW"
+        ]
+      },
+      "periodEndShareBasis": {
+        "valued": 5,
+        "refused": 0,
+        "comparable": 1,
+        "scenario": 4,
+        "pointEstimateAllowed": 1,
+        "marginPresent": 1,
+        "ownerCashBridgeComplete": 1,
+        "ownerCashBridgeIncomplete": 1,
+        "ownerCashBridgeNotComputed": 3,
+        "pointEstimateAllowedTickers": [
+          "PAYC"
+        ],
+        "comparableTickers": [
+          "PAYC"
+        ],
+        "scenarioTickers": [
+          "ADBE",
+          "ADSK",
+          "CRM",
+          "NOW"
+        ],
+        "ownerCashBridgeCompleteTickers": [
+          "NOW"
+        ]
+      }
+    },
+    "tolerancePerShare": 0.001
+  },
+  "findings": {
+    "classification": [
+      {
+        "ticker": "ADBE",
+        "path": "cash-conversion-proxy",
+        "status": "scenario",
+        "blockingReasons": [
+          "V4_PROXY_PATH",
+          "V4_CASH_PROXY_UNINDEPENDENT"
+        ],
+        "allowedReasons": [
+          "V4_BASE_TREND_ADJUSTED"
+        ],
+        "tangibleBookPerShare": -4.0492,
+        "fundingRoePct": null
+      },
+      {
+        "ticker": "ADSK",
+        "path": "assumed-payout-proxy",
+        "status": "scenario",
+        "blockingReasons": [
+          "V4_PROXY_PATH"
+        ],
+        "allowedReasons": [],
+        "tangibleBookPerShare": -7.986,
+        "fundingRoePct": null
+      },
+      {
+        "ticker": "CRM",
+        "path": "cash-conversion-proxy",
+        "status": "scenario",
+        "blockingReasons": [
+          "V4_PROXY_PATH",
+          "V4_CASH_PROXY_UNINDEPENDENT"
+        ],
+        "allowedReasons": [
+          "V4_BASE_TREND_ADJUSTED"
+        ],
+        "tangibleBookPerShare": -5.8724,
+        "fundingRoePct": null
+      },
+      {
+        "ticker": "NOW",
+        "path": "owner-funding-consistent",
+        "status": "scenario",
+        "blockingReasons": [
+          "V4_MODEL_DISAGREEMENT"
+        ],
+        "allowedReasons": [
+          "V4_BASE_TREND_ADJUSTED"
+        ],
+        "tangibleBookPerShare": 7.8963,
+        "fundingRoePct": 28.2892
+      },
+      {
+        "ticker": "PAYC",
+        "path": "owner-funding-consistent",
+        "status": "comparable",
+        "blockingReasons": [],
+        "allowedReasons": [
+          "V4_BASE_TREND_ADJUSTED"
+        ],
+        "tangibleBookPerShare": 29.2644,
+        "fundingRoePct": 29.7178
+      }
+    ],
+    "providerReconciliation": "All 15 first-filed annual rows reproduce provider FCF/share, SBC/share and D&A/share within 0.001 per share (the maximum absolute differences are $0.0009 for FCF, $0.0001 for SBC and $0.0008 for D&A). The largest difference (PAYC FY2023) comes from later 10-K filings rounding previously thousand-denominated amounts to millions; it is immaterial.",
+    "sharedCashDefinition": "All five issuers' FCF series is OCF less capex, which adds back reported SBC while the owner earnings base expenses it. Subtracting first-filed SBC changes the point-estimate eligibility composition (baseline PAYC; SBC-only NOW) but not the count of point-estimate-allowed issuers (1/5).",
+    "negativeTangibleBook": "ADBE, ADSK and CRM have negative tangible book and no positive funding ROE, so they cannot use the owner-funding-consistent path. Their current scenario status is structural (V4_PROXY_PATH), not a stale-data or extraction failure.",
+    "capitalization": "No additional cash capex for capitalized software was identified in these five: ADSK says the amounts are immaterial, NOW expenses software development costs, ADBE and CRM disclose no separate software cash outflow, and PAYC includes capitalized software additions in property and equipment within the provider capex line.",
+    "acquisitions": "Cash acquisitions are absent from provider FCF by the existing FCF definition. They are large for CRM (3-year total $12.084b), material for ADSK and NOW, and zero/not reported for PAYC. A single acquisition-only lever changes the cash cross-check but no headline value or point-estimate status in this sample; the joint SBC-plus-acquisition lens lowers CRM to $138.82.",
+    "shareBasis": "The period-end share basis changes cash bases by at most a few percent and changes no headline value or status (baseline point estimate: PAYC; period-end share basis: PAYC). Net outstanding shares over the three years change by ADBE -9.2308%, ADSK -0.9346%, CRM -4.3254%, NOW 2.3112%, PAYC -3.0569%. ServiceNow is the only net increase.",
+    "paycOneOff": "The negative FY2024 SBC at PAYC is first-filed and repeated in the FY2025 comparative; it reflects a $117.5m reversal on forfeiture of restricted stock. The existing owner-cash bridge rejects negative SBC and labels the field as missing; this is a real one-off disclosure, not a provider error."
+  },
+  "decision": {
+    "status": "diagnostic-complete-no-policy-change",
+    "implementHeadlineChangesNow": false,
+    "registerValidation": false,
+    "buildSoftwareSpecificModelNow": false,
+    "changeSignalState": false,
+    "rationale": "The sample establishes that the main blockers are (1) a shared SBC cash-versus-earnings definition issue that changes who passes the point-estimate gate, and (2) the negative-tangible-book funding-ROE gap that makes three of five firms fall to proxy paths. Neither is a simple software-only field repair. No current policy, signal, public claim or v4 value is changed.",
+    "sharedFixCandidates": [
+      {
+        "id": "SBC-consistency",
+        "priority": "first",
+        "scope": "All owner paths with material SBC; not software-only",
+        "proposal": "Make the cash cross-check and any cash-conversion payout use cash after SBC, matching the existing owner-cash diagnostic rather than raw FCF with SBC added back. Decide and document the share-count convention (weighted diluted is used in this test). Run as a shadow across a broader universe and obtain independent review before adoption.",
+        "sampleEffect": "Point-estimate count stays 1/5 but changes from PAYC to NOW; ADBE value 271.82 -> 245.49."
+      },
+      {
+        "id": "acquisition-cash-envelope",
+        "priority": "second",
+        "scope": "Owner paths with recurring or material M&A cash, including software and other sectors",
+        "proposal": "Expose an after-SBC-and-acquisitions cash envelope (and keep the existing capex envelope) rather than changing headline FCF automatically. Acquisitions are lumpy and may be growth investment.",
+        "sampleEffect": "Acquisition-only leaves all values and statuses unchanged in this sample; the joint SBC-plus-acquisition lens changes CRM from 161.58 to 138.82 while coverage counts stay 1/5."
+      },
+      {
+        "id": "negative-tangible-book-path",
+        "priority": "structural",
+        "scope": "Asset-light, intangible-heavy and buyback-heavy companies beyond software",
+        "proposal": "Do not create a software-only model yet. Define a separate research question for firms whose tangible book is negative or insufficient to anchor the funding-ROE owner path; test alternative capital/return measures before changing policy.",
+        "sampleEffect": "ADBE, ADSK and CRM remain scenario under every one-at-a-time cash definition; their blocking reason includes V4_PROXY_PATH."
+      }
+    ],
+    "issuerSpecific": [
+      "PAYC FY2024 negative SBC is a disclosed $117.5m reversal; preserve the fact and distinguish negative/one-off SBC from missing data in diagnostics. Do not let this one-off drive a shared policy change.",
+      "The capitalized-software hypothesis is not supported as a source of difference in these five; do not add a separate software capex add-back from this evidence."
+    ],
+    "nextStep": "Decide whether to authorize a separate shadow review of SBC-consistent cash cross-checks and acquisition envelopes. Do not freeze a software industry-specific model from five names. Keep the financial line in maintenance and automatic screening paused until separate evidence supports any change."
+  },
+  "limitations": [
+    "Five-name purposive sample; not random, not a validation, and not enough to establish software industry generalization.",
+    "Only the three most recent annual 10-Ks per issuer were reconciled. TTM/quarterly data are recorded as context but not audited separately; the current v4 uses TTM for four of the five entries.",
+    "The SBC and acquisition levers are definitional diagnostics, not claims that the adjusted cash series is the correct economic measure. Acquisition spending may be growth investment and one-off reversals need normalization.",
+    "The period-end share basis replaces the cash denominator only; it does not model future dilution, option overhang, or forward buybacks. EPS normalization and retained-earnings funding assumptions were not re-estimated.",
+    "Provider differences are small rounding effects; the first-filed source preserves the original reported amounts rather than later rounded comparatives.",
+    "No post-2026-12-24 filing, forecast, realization, validation outcome, or future expected result was used. No public claim, signal, policy, or v4 headline is changed by this evidence."
+  ]
+}

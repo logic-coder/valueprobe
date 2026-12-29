@@ -1,0 +1,2212 @@
+{
+  "schemaVersion": 1,
+  "role": "v4-software-first-filed-source",
+  "generatedAt": "2026-12-29",
+  "evidenceUse": "development-diagnostic-only",
+  "confirmatory": false,
+  "publicClaimEffect": "none",
+  "futureOutcomeRead": false,
+  "sampleFreeze": {
+    "file": "scripts/research/v4-evidence/v4-software-sample-freeze-2026-12-29.json",
+    "sha256": "47530f9cc38e4a866d24859950bea083548d416aba39310d9d0b976430563828"
+  },
+  "filingRule": "For each of ADBE, ADSK, CRM, NOW and PAYC, use the three most recent complete fiscal years with a 10-K filed on or before 2026-12-24. For each fiscal year the earliest-filed 10-K for that report date is the first filing; no later comparative columns are used for the first-filed values. Annual values are selected from undimensioned annual contexts of that first filing.",
+  "providerNote": "Provider per-share values are rounded to four decimals. PAYC FY2023 provider values use rounded $485.0m OCF, $192.6m capex, $129.8m SBC and $113.9m D&A (the later 10-Ks round the first-filed FY2023 amounts, originally reported in thousands, to millions); the first-filed FY2023 values are $485.037m, $192.587m, $129.806m and $113.948m. The maximum provider-vs-first-filed per-share difference is $0.0009 for FCF and is immaterial to the model.",
+  "corporateActions": [
+    {
+      "ticker": "NOW",
+      "type": "common-stock-split",
+      "ratio": 5,
+      "recordDate": "2025-12-16",
+      "effectiveDate": "2025-12-17",
+      "sourceAccession": "0001373715-26-000007",
+      "source": "FY2025 10-K states a 5-for-1 stock split and retroactive adjustment of share and per-share amounts."
+    }
+  ],
+  "sourceKinds": [
+    "SEC first-filed 10-K XBRL instance",
+    "SEC companyfacts API (for cross-check and identification)",
+    "SEC submissions API (for filing dates and primary documents)"
+  ],
+  "companies": [
+    {
+      "ticker": "ADBE",
+      "symbol": "NASDAQ:ADBE",
+      "name": "ADOBE INC.",
+      "cik": 796343,
+      "submissionSource": {
+        "url": "https://data.sec.gov/submissions/CIK0000796343.json",
+        "sha256": "d48c60129ad20206ea1c209be17515acb4a20d8d0aba78785dab8a0ae92215f5"
+      },
+      "companyFactsSource": {
+        "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000796343.json",
+        "sha256": "86a5689aa9aa7b0f9e95be21b48b0305376e014c8dbf3b8bb3b4b131f1b6a0c4"
+      },
+      "notes": [
+        "No separate capitalized-software cash outflow or capex add-back was identified in the three first-filed 10-Ks; cash capex is PaymentsToAcquirePropertyPlantAndEquipment. This is a no-separate-line finding, not proof that no internal software cost is capitalized inside that line."
+      ],
+      "capitalizedSoftware": {
+        "additionalCashCapexRequired": false,
+        "conclusion": "no-separate-cash-line-identified",
+        "evidence": "Keyword search of the three 10-Ks found no capitalized software / software development cost policy or cash-flow line; XBRL contains no software acquisition/development cash tag for these years.",
+        "documentedAdditions": []
+      },
+      "annuals": [
+        {
+          "fiscalYear": 2023,
+          "reportDate": "2023-12-01",
+          "periodStart": "2022-12-03",
+          "accession": "0000796343-24-000006",
+          "filed": "2024-01-17",
+          "documents": {
+            "primary": {
+              "file": "adbe-20231201.htm",
+              "url": "https://www.sec.gov/Archives/edgar/data/796343/000079634324000006/adbe-20231201.htm",
+              "sha256": "715fbcd1cdf238ff72d4fb6064b28b954ff2506409fadc2b93eeaaf61e85c970"
+            },
+            "instance": {
+              "file": "adbe-20231201_htm.xml",
+              "url": "https://www.sec.gov/Archives/edgar/data/796343/000079634324000006/adbe-20231201_htm.xml",
+              "sha256": "f409e7b81cbd8afe874ab4116efd911b99fc61cdcbed685f5de39a5024ed5617"
+            }
+          },
+          "facts": {
+            "ocf": [
+              {
+                "tag": "NetCashProvidedByUsedInOperatingActivities",
+                "value": 7302000000,
+                "unit": "iso4217:USD"
+              }
+            ],
+            "capex": [
+              {
+                "tag": "PaymentsToAcquirePropertyPlantAndEquipment",
+                "value": 360000000,
+                "unit": "iso4217:USD"
+              }
+            ],
+            "sbc": [
+              {
+                "tag": "ShareBasedCompensation",
+                "value": 1718000000,
+                "unit": "iso4217:USD"
+              },
+              {
+                "tag": "AllocatedShareBasedCompensationExpense",
+                "value": 1718000000,
+                "unit": "iso4217:USD"
+              }
+            ],
+            "da": [
+              {
+                "tag": "DepreciationDepletionAndAmortization",
+                "value": 872000000,
+                "unit": "iso4217:USD"
+              }
+            ],
+            "acquisitions": [
+              {
+                "tag": "PaymentsToAcquireBusinessesNetOfCashAcquired",
+                "value": 0,
+                "unit": "iso4217:USD"
+              }
+            ],
+            "buybackCash": [
+              {
+                "tag": "PaymentsForRepurchaseOfCommonStock",
+                "value": 4400000000,
+                "unit": "iso4217:USD"
+              },
+              {
+                "tag": "TreasuryStockValueAcquiredCostMethod",
+                "value": 4414000000,
+                "unit": "iso4217:USD"
+              }
+            ],
+            "issuanceCash": [],
+            "taxWithholding": [
+              {
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "value": 589000000,
+                "unit": "iso4217:USD"
+              }
+            ],
+            "dilutedShares": [
+              {
+                "tag": "WeightedAverageNumberOfDilutedSharesOutstanding",
+                "value": 459000000,
+                "unit": "shares"
+              },
+              {
+                "tag": "WeightedAverageNumberOfDilutedSharesOutstanding",
+                "value": 459100000,
+                "unit": "shares"
+              }
+            ],
+            "basicShares": [
+              {
+                "tag": "WeightedAverageNumberOfSharesOutstandingBasic",
+                "value": 457000000,
+                "unit": "shares"
+              },
+              {
+                "tag": "WeightedAverageNumberOfSharesOutstandingBasic",
+                "value": 457100000,
+                "unit": "shares"
+              }
+            ],
+            "endShares": [
+              {
+                "tag": "CommonStockSharesOutstanding",
+                "value": 455000000,
+                "unit": "shares"
+              }
+            ],
+            "issuedShares": [
+              {
+                "tag": "CommonStockSharesIssued",
+                "value": 601000000,
+                "unit": "shares"
+              }
+            ],
+            "treasuryShares": [
+              {
+                "tag": "TreasuryStockCommonShares",
+                "value": 146000000,
+                "unit": "shares"
+              }
+            ],
+            "buybackShares": [
+              {
+                "tag": "TreasuryStockSharesAcquired",
+                "value": 11500000,
+                "unit": "shares"
+              }
+            ],
+            "optionShares": [],
+            "acqShares": []
+          },
+          "softwareTags": [],
+          "notes": []
+        },
+        {
+          "fiscalYear": 2024,
+          "reportDate": "2024-11-29",
+          "periodStart": "2023-12-02",
+          "accession": "0000796343-25-000004",
+          "filed": "2025-01-13",
+          "documents": {
+            "primary": {
+              "file": "adbe-20241129.htm",
+              "url": "https://www.sec.gov/Archives/edgar/data/796343/000079634325000004/adbe-20241129.htm",
+              "sha256": "ead7def5a5d61392e9607184b579a58d6d64691bd4b25032ec5e2cb254d8ce5a"
+            },
+            "instance": {
+              "file": "adbe-20241129_htm.xml",
+              "url": "https://www.sec.gov/Archives/edgar/data/796343/000079634325000004/adbe-20241129_htm.xml",
+              "sha256": "b6344e11404d0f5979d198489b171667cc9a487610cbada936c80a788fcffae9"
+            }
+          },
+          "facts": {
+            "ocf": [
+              {
+                "tag": "NetCashProvidedByUsedInOperatingActivities",
+                "value": 8056000000,
+                "unit": "iso4217:USD"
+              }
+            ],
+            "capex": [
+              {
+                "tag": "PaymentsToAcquirePropertyPlantAndEquipment",
+                "value": 183000000,
+                "unit": "iso4217:USD"
+              }
+            ],
+            "sbc": [
+              {
+                "tag": "ShareBasedCompensation",
+                "value": 1833000000,
+                "unit": "iso4217:USD"
+              },
+              {
+                "tag": "AllocatedShareBasedCompensationExpense",
+                "value": 1833000000,
+                "unit": "iso4217:USD"
+              }
+            ],
+            "da": [
+              {
+                "tag": "DepreciationDepletionAndAmortization",
+                "value": 857000000,
+                "unit": "iso4217:USD"
+              }
+            ],
+            "acquisitions": [
+              {
+                "tag": "PaymentsToAcquireBusinessesNetOfCashAcquired",
+                "value": 0,
+                "unit": "iso4217:USD"
+              }
+            ],
+            "buybackCash": [
+              {
+                "tag": "PaymentsForRepurchaseOfCommonStock",
+                "value": 9500000000,
+                "unit": "iso4217:USD"
+              },
+              {
+                "tag": "TreasuryStockValueAcquiredCostMethod",
+                "value": 9574000000,
+                "unit": "iso4217:USD"
+              }
+            ],
+            "issuanceCash": [],
+            "taxWithholding": [
+              {
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "value": 677000000,
+                "unit": "iso4217:USD"
+              }
+            ],
+            "dilutedShares": [
+              {
+                "tag": "WeightedAverageNumberOfDilutedSharesOutstanding",
+                "value": 450000000,
+                "unit": "shares"
+              },
+              {
+                "tag": "WeightedAverageNumberOfDilutedSharesOutstanding",
+                "value": 449700000,
+                "unit": "shares"
+              }
+            ],
+            "basicShares": [
+              {
+                "tag": "WeightedAverageNumberOfSharesOutstandingBasic",
+                "value": 447000000,
+                "unit": "shares"
+              },
+              {
+                "tag": "WeightedAverageNumberOfSharesOutstandingBasic",
+                "value": 447100000,
+                "unit": "shares"
+              }
+            ],
+            "endShares": [
+              {
+                "tag": "CommonStockSharesOutstanding",
+                "value": 441000000,
+                "unit": "shares"
+              }
+            ],
+            "issuedShares": [
+              {
+                "tag": "CommonStockSharesIssued",
+                "value": 601000000,
+                "unit": "shares"
+              }
+            ],
+            "treasuryShares": [
+              {
+                "tag": "TreasuryStockCommonShares",
+                "value": 160000000,
+                "unit": "shares"
+              }
+            ],
+            "buybackShares": [
+              {
+                "tag": "TreasuryStockSharesAcquired",
+                "value": 17500000,
+                "unit": "shares"
+              }
+            ],
+            "optionShares": [],
+            "acqShares": []
+          },
+          "softwareTags": [],
+          "notes": []
+        },
+        {
+          "fiscalYear": 2025,
+          "reportDate": "2025-11-28",
+          "periodStart": "2024-11-30",
+          "accession": "0000796343-26-000003",
+          "filed": "2026-01-15",
+          "documents": {
+            "primary": {
+              "file": "adbe-20251128.htm",
+              "url": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000003/adbe-20251128.htm",
+              "sha256": "8b528da6a6ee9dde3f29bf8c211aed9f6fb59f758f35c4129ab994337ca5da1b"
+            },
+            "instance": {
+              "file": "adbe-20251128_htm.xml",
+              "url": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000003/adbe-20251128_htm.xml",
+              "sha256": "880c19c219201e31741d7750d4f5e31665b8c9b69d46688796f429989810501f"
+            }
+          },
+          "facts": {
+            "ocf": [
+              {
+                "tag": "NetCashProvidedByUsedInOperatingActivities",
+                "value": 10031000000,
+                "unit": "iso4217:USD"
+              }
+            ],
+            "capex": [
+              {
+                "tag": "PaymentsToAcquirePropertyPlantAndEquipment",
+                "value": 179000000,
+                "unit": "iso4217:USD"
+              }
+            ],
+            "sbc": [
+              {
+                "tag": "ShareBasedCompensation",
+                "value": 1942000000,
+                "unit": "iso4217:USD"
+              },
+              {
+                "tag": "AllocatedShareBasedCompensationExpense",
+                "value": 1942000000,
+                "unit": "iso4217:USD"
+              }
+            ],
+            "da": [
+              {
+                "tag": "DepreciationDepletionAndAmortization",
+                "value": 818000000,
+                "unit": "iso4217:USD"
+              }
+            ],
+            "acquisitions": [
+              {
+                "tag": "PaymentsToAcquireBusinessesNetOfCashAcquired",
+                "value": 17000000,
+                "unit": "iso4217:USD"
+              }
+            ],
+            "buybackCash": [
+              {
+                "tag": "PaymentsForRepurchaseOfCommonStock",
+                "value": 11281000000,
+                "unit": "iso4217:USD"
+              },
+              {
+                "tag": "TreasuryStockValueAcquiredCostMethod",
+                "value": 11386000000,
+                "unit": "iso4217:USD"
+              }
+            ],
+            "issuanceCash": [],
+            "taxWithholding": [
+              {
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "value": 475000000,
+                "unit": "iso4217:USD"
+              }
+            ],
+            "dilutedShares": [
+              {
+                "tag": "WeightedAverageNumberOfDilutedSharesOutstanding",
+                "value": 427000000,
+                "unit": "shares"
+              }
+            ],
+            "basicShares": [
+              {
+                "tag": "WeightedAverageNumberOfSharesOutstandingBasic",
+                "value": 426000000,
+                "unit": "shares"
+              },
+              {
+                "tag": "WeightedAverageNumberOfSharesOutstandingBasic",
+                "value": 426200000,
+                "unit": "shares"
+              }
+            ],
+            "endShares": [
+              {
+                "tag": "CommonStockSharesOutstanding",
+                "value": 413000000,
+                "unit": "shares"
+              }
+            ],
+            "issuedShares": [
+              {
+                "tag": "CommonStockSharesIssued",
+                "value": 601000000,
+                "unit": "shares"
+              }
+            ],
+            "treasuryShares": [
+              {
+                "tag": "TreasuryStockCommonShares",
+                "value": 188000000,
+                "unit": "shares"
+              }
+            ],
+            "buybackShares": [],
+            "optionShares": [],
+            "acqShares": []
+          },
+          "softwareTags": [],
+          "notes": []
+        }
+      ]
+    },
+    {
+      "ticker": "ADSK",
+      "symbol": "NASDAQ:ADSK",
+      "name": "AUTODESK, INC.",
+      "cik": 769397,
+      "submissionSource": {
+        "url": "https://data.sec.gov/submissions/CIK0000769397.json",
+        "sha256": "56485458cdb5d24edad0357a3cc4216331d81bc438bb4521011a4e5761e203ac"
+      },
+      "companyFactsSource": {
+        "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000769397.json",
+        "sha256": "5e5b795e1525b248f786ae433024d7f0cae9dc0437222ff2210be6a9a7a645c9"
+      },
+      "notes": [
+        "FY2026 10-K states no material capitalized software development costs and no material capitalized internal-use software development costs at January 31, 2026 and 2025. The XBRL CapitalizedComputerSoftwareGross and Net facts are zero in FY2025 and FY2026. The fiscal-2024 10-K states no material capitalized software development costs."
+      ],
+      "capitalizedSoftware": {
+        "additionalCashCapexRequired": false,
+        "conclusion": "explicitly-immaterial",
+        "evidence": "FY2026 10-K, accession 0000769397-26-000015; FY2024 10-K, accession 0000769397-24-000090.",
+        "documentedAdditions": []
+      },
+      "annuals": [
+        {
+          "fiscalYear": 2024,
+          "reportDate": "2024-01-31",
+          "periodStart": "2023-02-01",
+          "accession": "0000769397-24-000090",
+          "filed": "2024-06-10",
+          "documents": {
+            "primary": {
+              "file": "adsk-20240131.htm",
+              "url": "https://www.sec.gov/Archives/edgar/data/769397/000076939724000090/adsk-20240131.htm",
+              "sha256": "379b09de29785f250f651bbb5ed96822e8925fb941ea2a8316c04cec9c91764b"
+            },
+            "instance": {
+              "file": "adsk-20240131_htm.xml",
+              "url": "https://www.sec.gov/Archives/edgar/data/769397/000076939724000090/adsk-20240131_htm.xml",
+              "sha256": "5280f7477f7c3fd44f542c571cd71dd9441e5d349aa396482178bae19c801cd3"
+            }
+          },
+          "facts": {
+            "ocf": [
+              {
+                "tag": "NetCashProvidedByUsedInOperatingActivities",
+                "value": 1313000000,
+                "unit": "iso4217:USD"
+              }
+            ],
+            "capex": [
+              {
+                "tag": "PaymentsToAcquirePropertyPlantAndEquipment",
+                "value": 31000000,
+                "unit": "iso4217:USD"
+              }
+            ],
+            "sbc": [
+              {
+                "tag": "ShareBasedCompensation",
+                "value": 703000000,
+                "unit": "iso4217:USD"
+              },
+              {
+                "tag": "AllocatedShareBasedCompensationExpense",
+                "value": 703000000,
+                "unit": "iso4217:USD"
+              }
+            ],
+            "da": [
+              {
+                "tag": "DepreciationAndAmortization",
+                "value": 139000000,
+                "unit": "iso4217:USD"
+              }
+            ],
+            "acquisitions": [
+              {
+                "tag": "PaymentsToAcquireBusinessesNetOfCashAcquired",
+                "value": 70000000,
+                "unit": "iso4217:USD"
+              }
+            ],
+            "buybackCash": [
+              {
+                "tag": "PaymentsForRepurchaseOfCommonStock",
+                "value": 795000000,
+                "unit": "iso4217:USD"
+              },
+              {
+                "tag": "StockRepurchasedAndRetiredDuringPeriodValue",
+                "value": 795000000,
+                "unit": "iso4217:USD"
+              }
+            ],
+            "issuanceCash": [
+              {
+                "tag": "ProceedsFromIssuanceOfCommonStock",
+                "value": 130000000,
+                "unit": "iso4217:USD"
+              }
+            ],
+            "taxWithholding": [
+              {
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "value": 187000000,
+                "unit": "iso4217:USD"
+              }
+            ],
+            "dilutedShares": [
+              {
+                "tag": "WeightedAverageNumberOfDilutedSharesOutstanding",
+                "value": 216000000,
+                "unit": "shares"
+              }
+            ],
+            "basicShares": [
+              {
+                "tag": "WeightedAverageNumberOfSharesOutstandingBasic",
+                "value": 214000000,
+                "unit": "shares"
+              }
+            ],
+            "endShares": [
+              {
+                "tag": "CommonStockSharesOutstanding",
+                "value": 214000000,
+                "unit": "shares"
+              }
+            ],
+            "issuedShares": [
+              {
+                "tag": "CommonStockSharesIssued",
+                "value": 214000000,
+                "unit": "shares"
+              }
+            ],
+            "treasuryShares": [],
+            "buybackShares": [
+              {
+                "tag": "StockRepurchasedAndRetiredDuringPeriodShares",
+                "value": 4000000,
+                "unit": "shares"
+              }
+            ],
+            "optionShares": [],
+            "acqShares": [
+              {
+                "tag": "BusinessCombinationConsiderationTransferredEquityInterestsIssuedAndIssuable",
+                "value": 0,
+                "unit": "iso4217:USD"
+              }
+            ]
+          },
+          "softwareTags": [],
+          "notes": []
+        },
+        {
+          "fiscalYear": 2025,
+          "reportDate": "2025-01-31",
+          "periodStart": "2024-02-01",
+          "accession": "0000769397-25-000019",
+          "filed": "2025-03-06",
+          "documents": {
+            "primary": {
+              "file": "adsk-20250131.htm",
+              "url": "https://www.sec.gov/Archives/edgar/data/769397/000076939725000019/adsk-20250131.htm",
+              "sha256": "558e476f974d5ae4ff076da076f3bb0b69b3c26efb1ca113fa40e628831dc4df"
+            },
+            "instance": {
+              "file": "adsk-20250131_htm.xml",
+              "url": "https://www.sec.gov/Archives/edgar/data/769397/000076939725000019/adsk-20250131_htm.xml",
+              "sha256": "b04c99563bb473741ee71edb418d84232d86a2d78c85c4c8083ff1d218c2a13f"
+            }
+          },
+          "facts": {
+            "ocf": [
+              {
+                "tag": "NetCashProvidedByUsedInOperatingActivities",
+                "value": 1607000000,
+                "unit": "iso4217:USD"
+              }
+            ],
+            "capex": [
+              {
+                "tag": "PaymentsToAcquirePropertyPlantAndEquipment",
+                "value": 40000000,
+                "unit": "iso4217:USD"
+              }
+            ],
+            "sbc": [
+              {
+                "tag": "ShareBasedCompensation",
+                "value": 683000000,
+                "unit": "iso4217:USD"
+              },
+              {
+                "tag": "AllocatedShareBasedCompensationExpense",
+                "value": 686000000,
+                "unit": "iso4217:USD"
+              }
+            ],
+            "da": [
+              {
+                "tag": "DepreciationAndAmortization",
+                "value": 180000000,
+                "unit": "iso4217:USD"
+              }
+            ],
+            "acquisitions": [
+              {
+                "tag": "PaymentsToAcquireBusinessesNetOfCashAcquired",
+                "value": 825000000,
+                "unit": "iso4217:USD"
+              }
+            ],
+            "buybackCash": [
+              {
+                "tag": "PaymentsForRepurchaseOfCommonStock",
+                "value": 852000000,
+                "unit": "iso4217:USD"
+              },
+              {
+                "tag": "StockRepurchasedAndRetiredDuringPeriodValue",
+                "value": 858000000,
+                "unit": "iso4217:USD"
+              }
+            ],
+            "issuanceCash": [
+              {
+                "tag": "ProceedsFromIssuanceOfCommonStock",
+                "value": 121000000,
+                "unit": "iso4217:USD"
+              }
+            ],
+            "taxWithholding": [
+              {
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "value": 256000000,
+                "unit": "iso4217:USD"
+              }
+            ],
+            "dilutedShares": [
+              {
+                "tag": "WeightedAverageNumberOfDilutedSharesOutstanding",
+                "value": 217000000,
+                "unit": "shares"
+              }
+            ],
+            "basicShares": [
+              {
+                "tag": "WeightedAverageNumberOfSharesOutstandingBasic",
+                "value": 215000000,
+                "unit": "shares"
+              }
+            ],
+            "endShares": [
+              {
+                "tag": "CommonStockSharesOutstanding",
+                "value": 214000000,
+                "unit": "shares"
+              }
+            ],
+            "issuedShares": [
+              {
+                "tag": "CommonStockSharesIssued",
+                "value": 214000000,
+                "unit": "shares"
+              }
+            ],
+            "treasuryShares": [],
+            "buybackShares": [
+              {
+                "tag": "StockRepurchasedAndRetiredDuringPeriodShares",
+                "value": 3000000,
+                "unit": "shares"
+              }
+            ],
+            "optionShares": [],
+            "acqShares": [
+              {
+                "tag": "BusinessCombinationConsiderationTransferredEquityInterestsIssuedAndIssuable",
+                "value": 0,
+                "unit": "iso4217:USD"
+              }
+            ]
+          },
+          "softwareTags": [
+            {
+              "tag": "CapitalizedComputerSoftwareNet",
+              "value": 0,
+              "unit": "iso4217:USD"
+            },
+            {
+              "tag": "CapitalizedComputerSoftwareGross",
+              "value": 0,
+              "unit": "iso4217:USD"
+            }
+          ],
+          "notes": []
+        },
+        {
+          "fiscalYear": 2026,
+          "reportDate": "2026-01-31",
+          "periodStart": "2025-02-01",
+          "accession": "0000769397-26-000015",
+          "filed": "2026-03-03",
+          "documents": {
+            "primary": {
+              "file": "adsk-20260131.htm",
+              "url": "https://www.sec.gov/Archives/edgar/data/769397/000076939726000015/adsk-20260131.htm",
+              "sha256": "18eebb91fa677ef908fbc174753c499f50e6fd278e1ca9d7e3f0f0ded6ecfdb8"
+            },
+            "instance": {
+              "file": "adsk-20260131_htm.xml",
+              "url": "https://www.sec.gov/Archives/edgar/data/769397/000076939726000015/adsk-20260131_htm.xml",
+              "sha256": "087c1e5c72247ff8e648c1a296559ed61ebbef8f6f9ef780b7c75e356d4ad362"
+            }
+          },
+          "facts": {
+            "ocf": [
+              {
+                "tag": "NetCashProvidedByUsedInOperatingActivities",
+                "value": 2452000000,
+                "unit": "iso4217:USD"
+              }
+            ],
+            "capex": [
+              {
+                "tag": "PaymentsToAcquirePropertyPlantAndEquipment",
+                "value": 43000000,
+                "unit": "iso4217:USD"
+              }
+            ],
+            "sbc": [
+              {
+                "tag": "ShareBasedCompensation",
+                "value": 788000000,
+                "unit": "iso4217:USD"
+              },
+              {
+                "tag": "AllocatedShareBasedCompensationExpense",
+                "value": 788000000,
+                "unit": "iso4217:USD"
+              }
+            ],
+            "da": [
+              {
+                "tag": "DepreciationAndAmortization",
+                "value": 195000000,
+                "unit": "iso4217:USD"
+              }
+            ],
+            "acquisitions": [
+              {
+                "tag": "PaymentsToAcquireBusinessesNetOfCashAcquired",
+                "value": 0,
+                "unit": "iso4217:USD"
+              }
+            ],
+            "buybackCash": [
+              {
+                "tag": "PaymentsForRepurchaseOfCommonStock",
+                "value": 1402000000,
+                "unit": "iso4217:USD"
+              },
+              {
+                "tag": "StockRepurchasedAndRetiredDuringPeriodValue",
+                "value": 1403000000,
+                "unit": "iso4217:USD"
+              }
+            ],
+            "issuanceCash": [
+              {
+                "tag": "ProceedsFromIssuanceOfCommonStock",
+                "value": 137000000,
+                "unit": "iso4217:USD"
+              }
+            ],
+            "taxWithholding": [
+              {
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "value": 289000000,
+                "unit": "iso4217:USD"
+              }
+            ],
+            "dilutedShares": [
+              {
+                "tag": "WeightedAverageNumberOfDilutedSharesOutstanding",
+                "value": 215000000,
+                "unit": "shares"
+              }
+            ],
+            "basicShares": [
+              {
+                "tag": "WeightedAverageNumberOfSharesOutstandingBasic",
+                "value": 213000000,
+                "unit": "shares"
+              }
+            ],
+            "endShares": [
+              {
+                "tag": "CommonStockSharesOutstanding",
+                "value": 212000000,
+                "unit": "shares"
+              }
+            ],
+            "issuedShares": [
+              {
+                "tag": "CommonStockSharesIssued",
+                "value": 212000000,
+                "unit": "shares"
+              }
+            ],
+            "treasuryShares": [],
+            "buybackShares": [
+              {
+                "tag": "StockRepurchasedAndRetiredDuringPeriodShares",
+                "value": 5000000,
+                "unit": "shares"
+              }
+            ],
+            "optionShares": [],
+            "acqShares": []
+          },
+          "softwareTags": [
+            {
+              "tag": "CapitalizedComputerSoftwareGross",
+              "value": 0,
+              "unit": "iso4217:USD"
+            },
+            {
+              "tag": "CapitalizedComputerSoftwareGross",
+              "value": 0,
+              "unit": "iso4217:USD"
+            }
+          ],
+          "notes": []
+        }
+      ]
+    },
+    {
+      "ticker": "CRM",
+      "symbol": "NYSE:CRM",
+      "name": "Salesforce, Inc.",
+      "cik": 1108524,
+      "submissionSource": {
+        "url": "https://data.sec.gov/submissions/CIK0001108524.json",
+        "sha256": "b877bcd6a25031f98dff83209d46b49e273fb02a937992ac8b43df9d35b8dfba"
+      },
+      "companyFactsSource": {
+        "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001108524.json",
+        "sha256": "b3dcfe9190ea38765fe8752e5cf2a9727b1ee31e9586595521f09dde5fcc29e4"
+      },
+      "notes": [
+        "No separate capitalized-software cash outflow or capex add-back was identified in the three first-filed 10-Ks; cash capex is PaymentsToAcquirePropertyPlantAndEquipment. This is a no-separate-line finding, not proof that no internal software cost is capitalized inside that line."
+      ],
+      "capitalizedSoftware": {
+        "additionalCashCapexRequired": false,
+        "conclusion": "no-separate-cash-line-identified",
+        "evidence": "Keyword search of the three 10-Ks found no capitalized software / software development cost policy or cash-flow line; XBRL contains no software acquisition/development cash tag for these years.",
+        "documentedAdditions": []
+      },
+      "annuals": [
+        {
+          "fiscalYear": 2024,
+          "reportDate": "2024-01-31",
+          "periodStart": "2023-02-01",
+          "accession": "0001108524-24-000005",
+          "filed": "2024-03-06",
+          "documents": {
+            "primary": {
+              "file": "crm-20240131.htm",
+              "url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852424000005/crm-20240131.htm",
+              "sha256": "0a43be8b1ff240da15c25f8c841e50464ce2dc3d74a67758ef0ef9216049eeb4"
+            },
+            "instance": {
+              "file": "crm-20240131_htm.xml",
+              "url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852424000005/crm-20240131_htm.xml",
+              "sha256": "2c66d2fb50d302cae455ff205ca73ed3dac36b7ea824e5a9ba232475f77a295d"
+            }
+          },
+          "facts": {
+            "ocf": [
+              {
+                "tag": "NetCashProvidedByUsedInOperatingActivities",
+                "value": 10234000000,
+                "unit": "iso4217:USD"
+              }
+            ],
+            "capex": [
+              {
+                "tag": "PaymentsToAcquirePropertyPlantAndEquipment",
+                "value": 736000000,
+                "unit": "iso4217:USD"
+              }
+            ],
+            "sbc": [
+              {
+                "tag": "ShareBasedCompensation",
+                "value": 2787000000,
+                "unit": "iso4217:USD"
+              }
+            ],
+            "da": [
+              {
+                "tag": "DepreciationDepletionAndAmortization",
+                "value": 1100000000,
+                "unit": "iso4217:USD"
+              },
+              {
+                "tag": "DepreciationAndAmortization",
+                "value": 3959000000,
+                "unit": "iso4217:USD"
+              }
+            ],
+            "acquisitions": [
+              {
+                "tag": "PaymentsToAcquireBusinessesNetOfCashAcquired",
+                "value": 82000000,
+                "unit": "iso4217:USD"
+              }
+            ],
+            "buybackCash": [
+              {
+                "tag": "PaymentsForRepurchaseOfCommonStock",
+                "value": 7620000000,
+                "unit": "iso4217:USD"
+              },
+              {
+                "tag": "StockRepurchasedDuringPeriodValue",
+                "value": 7692000000,
+                "unit": "iso4217:USD"
+              }
+            ],
+            "issuanceCash": [
+              {
+                "tag": "ProceedsFromStockPlans",
+                "value": 1954000000,
+                "unit": "iso4217:USD"
+              }
+            ],
+            "taxWithholding": [],
+            "dilutedShares": [
+              {
+                "tag": "WeightedAverageNumberOfDilutedSharesOutstanding",
+                "value": 984000000,
+                "unit": "shares"
+              }
+            ],
+            "basicShares": [
+              {
+                "tag": "WeightedAverageNumberOfSharesOutstandingBasic",
+                "value": 974000000,
+                "unit": "shares"
+              }
+            ],
+            "endShares": [
+              {
+                "tag": "CommonStockSharesOutstanding",
+                "value": 971000000,
+                "unit": "shares"
+              }
+            ],
+            "issuedShares": [
+              {
+                "tag": "CommonStockSharesIssued",
+                "value": 1035000000,
+                "unit": "shares"
+              }
+            ],
+            "treasuryShares": [],
+            "buybackShares": [],
+            "optionShares": [
+              {
+                "tag": "StockIssuedDuringPeriodSharesStockOptionsExercised",
+                "value": 9000000,
+                "unit": "shares"
+              }
+            ],
+            "acqShares": []
+          },
+          "softwareTags": [],
+          "notes": []
+        },
+        {
+          "fiscalYear": 2025,
+          "reportDate": "2025-01-31",
+          "periodStart": "2024-02-01",
+          "accession": "0001108524-25-000006",
+          "filed": "2025-03-05",
+          "documents": {
+            "primary": {
+              "file": "crm-20250131.htm",
+              "url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852425000006/crm-20250131.htm",
+              "sha256": "3851e5467e29af087fe2b50473d026b1a1b4d42eff245c8caacafcaf9c19e4f8"
+            },
+            "instance": {
+              "file": "crm-20250131_htm.xml",
+              "url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852425000006/crm-20250131_htm.xml",
+              "sha256": "519c39be1557314dd84c63d8d51b11e72e710ec96aabee2082aa79e2ae81e8c8"
+            }
+          },
+          "facts": {
+            "ocf": [
+              {
+                "tag": "NetCashProvidedByUsedInOperatingActivities",
+                "value": 13092000000,
+                "unit": "iso4217:USD"
+              }
+            ],
+            "capex": [
+              {
+                "tag": "PaymentsToAcquirePropertyPlantAndEquipment",
+                "value": 658000000,
+                "unit": "iso4217:USD"
+              }
+            ],
+            "sbc": [
+              {
+                "tag": "ShareBasedCompensation",
+                "value": 3183000000,
+                "unit": "iso4217:USD"
+              }
+            ],
+            "da": [
+              {
+                "tag": "DepreciationDepletionAndAmortization",
+                "value": 1000000000,
+                "unit": "iso4217:USD"
+              },
+              {
+                "tag": "DepreciationAndAmortization",
+                "value": 3477000000,
+                "unit": "iso4217:USD"
+              }
+            ],
+            "acquisitions": [
+              {
+                "tag": "PaymentsToAcquireBusinessesNetOfCashAcquired",
+                "value": 2734000000,
+                "unit": "iso4217:USD"
+              }
+            ],
+            "buybackCash": [
+              {
+                "tag": "PaymentsForRepurchaseOfCommonStock",
+                "value": 7829000000,
+                "unit": "iso4217:USD"
+              },
+              {
+                "tag": "StockRepurchasedDuringPeriodValue",
+                "value": 7815000000,
+                "unit": "iso4217:USD"
+              }
+            ],
+            "issuanceCash": [
+              {
+                "tag": "ProceedsFromStockPlans",
+                "value": 1540000000,
+                "unit": "iso4217:USD"
+              }
+            ],
+            "taxWithholding": [],
+            "dilutedShares": [
+              {
+                "tag": "WeightedAverageNumberOfDilutedSharesOutstanding",
+                "value": 974000000,
+                "unit": "shares"
+              }
+            ],
+            "basicShares": [
+              {
+                "tag": "WeightedAverageNumberOfSharesOutstandingBasic",
+                "value": 962000000,
+                "unit": "shares"
+              }
+            ],
+            "endShares": [
+              {
+                "tag": "CommonStockSharesOutstanding",
+                "value": 962000000,
+                "unit": "shares"
+              }
+            ],
+            "issuedShares": [
+              {
+                "tag": "CommonStockSharesIssued",
+                "value": 1056000000,
+                "unit": "shares"
+              }
+            ],
+            "treasuryShares": [],
+            "buybackShares": [],
+            "optionShares": [
+              {
+                "tag": "StockIssuedDuringPeriodSharesStockOptionsExercised",
+                "value": 4000000,
+                "unit": "shares"
+              }
+            ],
+            "acqShares": []
+          },
+          "softwareTags": [],
+          "notes": []
+        },
+        {
+          "fiscalYear": 2026,
+          "reportDate": "2026-01-31",
+          "periodStart": "2025-02-01",
+          "accession": "0001108524-26-000060",
+          "filed": "2026-03-02",
+          "documents": {
+            "primary": {
+              "file": "crm-20260131.htm",
+              "url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000060/crm-20260131.htm",
+              "sha256": "ae5a63c3bea76a0ede7be9b6569146cd9709ac9bb89af97ec51e6282fb655dce"
+            },
+            "instance": {
+              "file": "crm-20260131_htm.xml",
+              "url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000060/crm-20260131_htm.xml",
+              "sha256": "ad3ca1752bb082f9d6f8f4bad260a0c377b66bf1c13edafc08070933524e3d24"
+            }
+          },
+          "facts": {
+            "ocf": [
+              {
+                "tag": "NetCashProvidedByUsedInOperatingActivities",
+                "value": 14996000000,
+                "unit": "iso4217:USD"
+              }
+            ],
+            "capex": [
+              {
+                "tag": "PaymentsToAcquirePropertyPlantAndEquipment",
+                "value": 594000000,
+                "unit": "iso4217:USD"
+              }
+            ],
+            "sbc": [
+              {
+                "tag": "ShareBasedCompensation",
+                "value": 3509000000,
+                "unit": "iso4217:USD"
+              }
+            ],
+            "da": [
+              {
+                "tag": "DepreciationDepletionAndAmortization",
+                "value": 1200000000,
+                "unit": "iso4217:USD"
+              },
+              {
+                "tag": "DepreciationAndAmortization",
+                "value": 3631000000,
+                "unit": "iso4217:USD"
+              }
+            ],
+            "acquisitions": [
+              {
+                "tag": "PaymentsToAcquireBusinessesNetOfCashAcquired",
+                "value": 9268000000,
+                "unit": "iso4217:USD"
+              }
+            ],
+            "buybackCash": [
+              {
+                "tag": "PaymentsForRepurchaseOfCommonStock",
+                "value": 12596000000,
+                "unit": "iso4217:USD"
+              },
+              {
+                "tag": "StockRepurchasedDuringPeriodValue",
+                "value": 12721000000,
+                "unit": "iso4217:USD"
+              }
+            ],
+            "issuanceCash": [
+              {
+                "tag": "ProceedsFromStockPlans",
+                "value": 1039000000,
+                "unit": "iso4217:USD"
+              }
+            ],
+            "taxWithholding": [
+              {
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "value": 351000000,
+                "unit": "iso4217:USD"
+              }
+            ],
+            "dilutedShares": [
+              {
+                "tag": "WeightedAverageNumberOfDilutedSharesOutstanding",
+                "value": 956000000,
+                "unit": "shares"
+              }
+            ],
+            "basicShares": [
+              {
+                "tag": "WeightedAverageNumberOfSharesOutstandingBasic",
+                "value": 950000000,
+                "unit": "shares"
+              }
+            ],
+            "endShares": [
+              {
+                "tag": "CommonStockSharesOutstanding",
+                "value": 929000000,
+                "unit": "shares"
+              }
+            ],
+            "issuedShares": [
+              {
+                "tag": "CommonStockSharesIssued",
+                "value": 1073000000,
+                "unit": "shares"
+              }
+            ],
+            "treasuryShares": [],
+            "buybackShares": [],
+            "optionShares": [
+              {
+                "tag": "StockIssuedDuringPeriodSharesStockOptionsExercised",
+                "value": 2000000,
+                "unit": "shares"
+              }
+            ],
+            "acqShares": []
+          },
+          "softwareTags": [],
+          "notes": []
+        }
+      ]
+    },
+    {
+      "ticker": "NOW",
+      "symbol": "NYSE:NOW",
+      "name": "SERVICENOW, INC.",
+      "cik": 1373715,
+      "submissionSource": {
+        "url": "https://data.sec.gov/submissions/CIK0001373715.json",
+        "sha256": "ee2143e1981a7439b85e71bcb0ed74a1d5e7a9ecad1f7041b1a452b48fbe4f0f"
+      },
+      "companyFactsSource": {
+        "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001373715.json",
+        "sha256": "427e2a9a58b944b34e0c7bb9560fdb7183de326e4fa9d880b5957e3025a0687e"
+      },
+      "notes": [
+        "5-for-1 common stock split effective December 17, 2025, record date December 16, 2025; FY2025 10-K share and per-share data are retroactively adjusted. First-filed FY2023 and FY2024 share counts in this source are pre-split and must be multiplied by 5 for comparison. The FY2025 10-K states that costs between technological feasibility and product release have not been material and all software development costs are charged to research and development expense."
+      ],
+      "capitalizedSoftware": {
+        "additionalCashCapexRequired": false,
+        "conclusion": "software-development-costs-expensed",
+        "evidence": "FY2025 10-K, accession 0001373715-26-000007.",
+        "documentedAdditions": []
+      },
+      "annuals": [
+        {
+          "fiscalYear": 2023,
+          "reportDate": "2023-12-31",
+          "periodStart": "2023-01-01",
+          "accession": "0001373715-24-000030",
+          "filed": "2024-01-25",
+          "documents": {
+            "primary": {
+              "file": "now-20231231.htm",
+              "url": "https://www.sec.gov/Archives/edgar/data/1373715/000137371524000030/now-20231231.htm",
+              "sha256": "cc100a0bd94c078d2e39ade282de1e9859d0eccebd1388277e98d43161587fe4"
+            },
+            "instance": {
+              "file": "now-20231231_htm.xml",
+              "url": "https://www.sec.gov/Archives/edgar/data/1373715/000137371524000030/now-20231231_htm.xml",
+              "sha256": "d1566656aa8c9cbcf34d3a7cfedc123756c385c04a110db6365fab0a4de58d0b"
+            }
+          },
+          "facts": {
+            "ocf": [
+              {
+                "tag": "NetCashProvidedByUsedInOperatingActivities",
+                "value": 3398000000,
+                "unit": "iso4217:USD"
+              }
+            ],
+            "capex": [
+              {
+                "tag": "PaymentsToAcquirePropertyPlantAndEquipment",
+                "value": 694000000,
+                "unit": "iso4217:USD"
+              }
+            ],
+            "sbc": [
+              {
+                "tag": "ShareBasedCompensation",
+                "value": 1604000000,
+                "unit": "iso4217:USD"
+              },
+              {
+                "tag": "AllocatedShareBasedCompensationExpense",
+                "value": 1604000000,
+                "unit": "iso4217:USD"
+              }
+            ],
+            "da": [
+              {
+                "tag": "DepreciationDepletionAndAmortization",
+                "value": 562000000,
+                "unit": "iso4217:USD"
+              }
+            ],
+            "acquisitions": [
+              {
+                "tag": "PaymentsToAcquireBusinessesNetOfCashAcquired",
+                "value": 282000000,
+                "unit": "iso4217:USD"
+              }
+            ],
+            "buybackCash": [
+              {
+                "tag": "PaymentsForRepurchaseOfCommonStock",
+                "value": 538000000,
+                "unit": "iso4217:USD"
+              },
+              {
+                "tag": "TreasuryStockValueAcquiredCostMethod",
+                "value": 538000000,
+                "unit": "iso4217:USD"
+              }
+            ],
+            "issuanceCash": [
+              {
+                "tag": "ProceedsFromStockPlans",
+                "value": 194000000,
+                "unit": "iso4217:USD"
+              }
+            ],
+            "taxWithholding": [
+              {
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "value": 459000000,
+                "unit": "iso4217:USD"
+              }
+            ],
+            "dilutedShares": [
+              {
+                "tag": "WeightedAverageNumberOfDilutedSharesOutstanding",
+                "value": 205591000,
+                "unit": "shares"
+              }
+            ],
+            "basicShares": [
+              {
+                "tag": "WeightedAverageNumberOfSharesOutstandingBasic",
+                "value": 204137000,
+                "unit": "shares"
+              }
+            ],
+            "endShares": [
+              {
+                "tag": "CommonStockSharesOutstanding",
+                "value": 204724000,
+                "unit": "shares"
+              },
+              {
+                "tag": "CommonStockSharesOutstanding",
+                "value": 204700000,
+                "unit": "shares"
+              }
+            ],
+            "issuedShares": [
+              {
+                "tag": "CommonStockSharesIssued",
+                "value": 205619000,
+                "unit": "shares"
+              }
+            ],
+            "treasuryShares": [
+              {
+                "tag": "TreasuryStockCommonShares",
+                "value": 895000,
+                "unit": "shares"
+              }
+            ],
+            "buybackShares": [
+              {
+                "tag": "TreasuryStockSharesAcquired",
+                "value": 900000,
+                "unit": "shares"
+              }
+            ],
+            "optionShares": [
+              {
+                "tag": "StockIssuedDuringPeriodSharesStockOptionsExercised",
+                "value": 32000,
+                "unit": "shares"
+              },
+              {
+                "tag": "StockIssuedDuringPeriodSharesNewIssues",
+                "value": 2700000,
+                "unit": "shares"
+              }
+            ],
+            "acqShares": []
+          },
+          "softwareTags": [],
+          "notes": []
+        },
+        {
+          "fiscalYear": 2024,
+          "reportDate": "2024-12-31",
+          "periodStart": "2024-01-01",
+          "accession": "0001373715-25-000010",
+          "filed": "2025-01-30",
+          "documents": {
+            "primary": {
+              "file": "now-20241231.htm",
+              "url": "https://www.sec.gov/Archives/edgar/data/1373715/000137371525000010/now-20241231.htm",
+              "sha256": "72cdd805b32d93067ec73a54283d7df93b173ea38f31a0815fd7880016fe47f8"
+            },
+            "instance": {
+              "file": "now-20241231_htm.xml",
+              "url": "https://www.sec.gov/Archives/edgar/data/1373715/000137371525000010/now-20241231_htm.xml",
+              "sha256": "8bc2beb2aa866b49ad7724425cfd97d09bc6a24133f6f051a2783bc2094c1aef"
+            }
+          },
+          "facts": {
+            "ocf": [
+              {
+                "tag": "NetCashProvidedByUsedInOperatingActivities",
+                "value": 4267000000,
+                "unit": "iso4217:USD"
+              }
+            ],
+            "capex": [
+              {
+                "tag": "PaymentsToAcquirePropertyPlantAndEquipment",
+                "value": 852000000,
+                "unit": "iso4217:USD"
+              }
+            ],
+            "sbc": [
+              {
+                "tag": "ShareBasedCompensation",
+                "value": 1746000000,
+                "unit": "iso4217:USD"
+              },
+              {
+                "tag": "AllocatedShareBasedCompensationExpense",
+                "value": 1746000000,
+                "unit": "iso4217:USD"
+              }
+            ],
+            "da": [
+              {
+                "tag": "DepreciationDepletionAndAmortization",
+                "value": 564000000,
+                "unit": "iso4217:USD"
+              }
+            ],
+            "acquisitions": [
+              {
+                "tag": "PaymentsToAcquireBusinessesNetOfCashAcquired",
+                "value": 113000000,
+                "unit": "iso4217:USD"
+              }
+            ],
+            "buybackCash": [
+              {
+                "tag": "PaymentsForRepurchaseOfCommonStock",
+                "value": 696000000,
+                "unit": "iso4217:USD"
+              },
+              {
+                "tag": "TreasuryStockValueAcquiredCostMethod",
+                "value": 696000000,
+                "unit": "iso4217:USD"
+              }
+            ],
+            "issuanceCash": [
+              {
+                "tag": "ProceedsFromStockPlans",
+                "value": 237000000,
+                "unit": "iso4217:USD"
+              }
+            ],
+            "taxWithholding": [
+              {
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "value": 700000000,
+                "unit": "iso4217:USD"
+              }
+            ],
+            "dilutedShares": [
+              {
+                "tag": "WeightedAverageNumberOfDilutedSharesOutstanding",
+                "value": 208423000,
+                "unit": "shares"
+              }
+            ],
+            "basicShares": [
+              {
+                "tag": "WeightedAverageNumberOfSharesOutstandingBasic",
+                "value": 205834000,
+                "unit": "shares"
+              }
+            ],
+            "endShares": [
+              {
+                "tag": "CommonStockSharesOutstanding",
+                "value": 206487000,
+                "unit": "shares"
+              },
+              {
+                "tag": "CommonStockSharesOutstanding",
+                "value": 206500000,
+                "unit": "shares"
+              }
+            ],
+            "issuedShares": [
+              {
+                "tag": "CommonStockSharesIssued",
+                "value": 208151000,
+                "unit": "shares"
+              }
+            ],
+            "treasuryShares": [
+              {
+                "tag": "TreasuryStockCommonShares",
+                "value": 1664000,
+                "unit": "shares"
+              }
+            ],
+            "buybackShares": [
+              {
+                "tag": "TreasuryStockSharesAcquired",
+                "value": 800000,
+                "unit": "shares"
+              }
+            ],
+            "optionShares": [
+              {
+                "tag": "StockIssuedDuringPeriodSharesStockOptionsExercised",
+                "value": 74000,
+                "unit": "shares"
+              },
+              {
+                "tag": "StockIssuedDuringPeriodSharesNewIssues",
+                "value": 2600000,
+                "unit": "shares"
+              }
+            ],
+            "acqShares": []
+          },
+          "softwareTags": [],
+          "notes": []
+        },
+        {
+          "fiscalYear": 2025,
+          "reportDate": "2025-12-31",
+          "periodStart": "2025-01-01",
+          "accession": "0001373715-26-000007",
+          "filed": "2026-01-29",
+          "documents": {
+            "primary": {
+              "file": "now-20251231.htm",
+              "url": "https://www.sec.gov/Archives/edgar/data/1373715/000137371526000007/now-20251231.htm",
+              "sha256": "6fca9bb623c8c88780c9cb5a76b1a91c250d3abaa9cecdf4d1363f09d6b0c260"
+            },
+            "instance": {
+              "file": "now-20251231_htm.xml",
+              "url": "https://www.sec.gov/Archives/edgar/data/1373715/000137371526000007/now-20251231_htm.xml",
+              "sha256": "b67e8c17103e380fd12c4de581597b952c5dd186d03e22d6333b154a8d21e923"
+            }
+          },
+          "facts": {
+            "ocf": [
+              {
+                "tag": "NetCashProvidedByUsedInOperatingActivities",
+                "value": 5444000000,
+                "unit": "iso4217:USD"
+              }
+            ],
+            "capex": [
+              {
+                "tag": "PaymentsToAcquirePropertyPlantAndEquipment",
+                "value": 868000000,
+                "unit": "iso4217:USD"
+              }
+            ],
+            "sbc": [
+              {
+                "tag": "ShareBasedCompensation",
+                "value": 1955000000,
+                "unit": "iso4217:USD"
+              },
+              {
+                "tag": "AllocatedShareBasedCompensationExpense",
+                "value": 1955000000,
+                "unit": "iso4217:USD"
+              }
+            ],
+            "da": [
+              {
+                "tag": "DepreciationDepletionAndAmortization",
+                "value": 738000000,
+                "unit": "iso4217:USD"
+              }
+            ],
+            "acquisitions": [
+              {
+                "tag": "PaymentsToAcquireBusinessesNetOfCashAcquired",
+                "value": 1084000000,
+                "unit": "iso4217:USD"
+              }
+            ],
+            "buybackCash": [
+              {
+                "tag": "PaymentsForRepurchaseOfCommonStock",
+                "value": 1840000000,
+                "unit": "iso4217:USD"
+              },
+              {
+                "tag": "TreasuryStockValueAcquiredCostMethod",
+                "value": 1840000000,
+                "unit": "iso4217:USD"
+              },
+              {
+                "tag": "TreasuryStockValueAcquiredCostMethod",
+                "value": 1800000000,
+                "unit": "iso4217:USD"
+              }
+            ],
+            "issuanceCash": [
+              {
+                "tag": "ProceedsFromStockPlans",
+                "value": 270000000,
+                "unit": "iso4217:USD"
+              }
+            ],
+            "taxWithholding": [
+              {
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "value": 770000000,
+                "unit": "iso4217:USD"
+              }
+            ],
+            "dilutedShares": [
+              {
+                "tag": "WeightedAverageNumberOfDilutedSharesOutstanding",
+                "value": 1046691000,
+                "unit": "shares"
+              }
+            ],
+            "basicShares": [
+              {
+                "tag": "WeightedAverageNumberOfSharesOutstandingBasic",
+                "value": 1036740000,
+                "unit": "shares"
+              }
+            ],
+            "endShares": [
+              {
+                "tag": "CommonStockSharesOutstanding",
+                "value": 1047278000,
+                "unit": "shares"
+              },
+              {
+                "tag": "CommonStockSharesOutstanding",
+                "value": 1047000000,
+                "unit": "shares"
+              }
+            ],
+            "issuedShares": [
+              {
+                "tag": "CommonStockSharesIssued",
+                "value": 1065776000,
+                "unit": "shares"
+              }
+            ],
+            "treasuryShares": [
+              {
+                "tag": "TreasuryStockCommonShares",
+                "value": 18498000,
+                "unit": "shares"
+              }
+            ],
+            "buybackShares": [
+              {
+                "tag": "TreasuryStockSharesAcquired",
+                "value": 10300000,
+                "unit": "shares"
+              }
+            ],
+            "optionShares": [
+              {
+                "tag": "StockIssuedDuringPeriodSharesStockOptionsExercised",
+                "value": 179000,
+                "unit": "shares"
+              },
+              {
+                "tag": "StockIssuedDuringPeriodSharesNewIssues",
+                "value": 11900000,
+                "unit": "shares"
+              }
+            ],
+            "acqShares": []
+          },
+          "softwareTags": [],
+          "notes": []
+        }
+      ]
+    },
+    {
+      "ticker": "PAYC",
+      "symbol": "NYSE:PAYC",
+      "name": "Paycom Software, Inc.",
+      "cik": 1590955,
+      "submissionSource": {
+        "url": "https://data.sec.gov/submissions/CIK0001590955.json",
+        "sha256": "e2e86ae8c459e81724aa196620d53b76bef2cc0ea347f69cc5df847e23b094fe"
+      },
+      "companyFactsSource": {
+        "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001590955.json",
+        "sha256": "1349735a7d6fd6b36ccdf1eec5766623d622b5c83742e9bc82121fbef10984cf"
+      },
+      "notes": [
+        "FY2024 ShareBasedCompensation is -$22.9m in the first-filed FY2024 10-K and repeated as the FY2024 comparative in the FY2025 10-K. The FY2024 10-K explains a $117.5m reversal of previously recognized stock-based compensation upon forfeiture of 1.61m restricted shares on February 7, 2024; the negative SBC is a real disclosed one-off, not a provider extraction error. The ownerCashBridge rejects negative SBC and reports share_based_comp_per_share under missingFields although the value is present.",
+        "Capitalized software development costs (XBRL CapitalizedComputerSoftwareAdditions) were $96.7m / $125.7m / $152.9m for FY2023 / FY2024 / FY2025 and are included in property and equipment; the cash purchases of property and equipment line also includes cash capitalized-software spending. The noncash stock-based compensation for capitalized software is disclosed separately (e.g. FY2024 10-K).",
+        "No PaymentsToAcquireBusinessesNetOfCashAcquired facts or acquisition cash line were found in these three 10-Ks; acquisition cash is treated as zero only in the acquisition sensitivity and flagged in coverage checks."
+      ],
+      "capitalizedSoftware": {
+        "additionalCashCapexRequired": false,
+        "conclusion": "included-in-provider-capex",
+        "evidence": "FY2024 10-K, accession 0000950170-25-024136; FY2025 10-K, accession 0001193125-26-059372; XBRL CapitalizedComputerSoftwareAdditions facts.",
+        "documentedAdditions": []
+      },
+      "annuals": [
+        {
+          "fiscalYear": 2023,
+          "reportDate": "2023-12-31",
+          "periodStart": "2023-01-01",
+          "accession": "0000950170-24-015863",
+          "filed": "2024-02-15",
+          "documents": {
+            "primary": {
+              "file": "payc-20231231.htm",
+              "url": "https://www.sec.gov/Archives/edgar/data/1590955/000095017024015863/payc-20231231.htm",
+              "sha256": "ea96af363616af9e6364230f0c0460af351bf024fa0654d6e531a75ad0e1cd5c"
+            },
+            "instance": {
+              "file": "payc-20231231_htm.xml",
+              "url": "https://www.sec.gov/Archives/edgar/data/1590955/000095017024015863/payc-20231231_htm.xml",
+              "sha256": "5dfbe489c446e4144e3951d9715723c598a06b6e46c1bcb4e67c661372e5824d"
+            }
+          },
+          "facts": {
+            "ocf": [
+              {
+                "tag": "NetCashProvidedByUsedInOperatingActivities",
+                "value": 485037000,
+                "unit": "iso4217:USD"
+              }
+            ],
+            "capex": [
+              {
+                "tag": "PaymentsToAcquirePropertyPlantAndEquipment",
+                "value": 192587000,
+                "unit": "iso4217:USD"
+              }
+            ],
+            "sbc": [
+              {
+                "tag": "ShareBasedCompensation",
+                "value": 129806000,
+                "unit": "iso4217:USD"
+              },
+              {
+                "tag": "AllocatedShareBasedCompensationExpense",
+                "value": 129806000,
+                "unit": "iso4217:USD"
+              }
+            ],
+            "da": [
+              {
+                "tag": "DepreciationDepletionAndAmortization",
+                "value": 113948000,
+                "unit": "iso4217:USD"
+              },
+              {
+                "tag": "DepreciationAndAmortization",
+                "value": 61357000,
+                "unit": "iso4217:USD"
+              }
+            ],
+            "acquisitions": [],
+            "buybackCash": [
+              {
+                "tag": "PaymentsForRepurchaseOfCommonStock",
+                "value": 286618000,
+                "unit": "iso4217:USD"
+              },
+              {
+                "tag": "TreasuryStockValueAcquiredCostMethod",
+                "value": 303121000,
+                "unit": "iso4217:USD"
+              }
+            ],
+            "issuanceCash": [],
+            "taxWithholding": [
+              {
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "value": 13927000,
+                "unit": "iso4217:USD"
+              }
+            ],
+            "dilutedShares": [
+              {
+                "tag": "WeightedAverageNumberOfDilutedSharesOutstanding",
+                "value": 57974000,
+                "unit": "shares"
+              }
+            ],
+            "basicShares": [
+              {
+                "tag": "WeightedAverageNumberOfSharesOutstandingBasic",
+                "value": 57707000,
+                "unit": "shares"
+              }
+            ],
+            "endShares": [
+              {
+                "tag": "CommonStockSharesOutstanding",
+                "value": 56528000,
+                "unit": "shares"
+              }
+            ],
+            "issuedShares": [
+              {
+                "tag": "CommonStockSharesIssued",
+                "value": 62675000,
+                "unit": "shares"
+              }
+            ],
+            "treasuryShares": [
+              {
+                "tag": "TreasuryStockCommonShares",
+                "value": 6147000,
+                "unit": "shares"
+              }
+            ],
+            "buybackShares": [],
+            "optionShares": [],
+            "acqShares": []
+          },
+          "softwareTags": [
+            {
+              "tag": "CapitalizedComputerSoftwareAdditions",
+              "value": 96700000,
+              "unit": "iso4217:USD"
+            },
+            {
+              "tag": "CapitalizedComputerSoftwareAdditions",
+              "value": 96700000,
+              "unit": "iso4217:USD"
+            }
+          ],
+          "notes": []
+        },
+        {
+          "fiscalYear": 2024,
+          "reportDate": "2024-12-31",
+          "periodStart": "2024-01-01",
+          "accession": "0000950170-25-024136",
+          "filed": "2025-02-20",
+          "documents": {
+            "primary": {
+              "file": "payc-20241231.htm",
+              "url": "https://www.sec.gov/Archives/edgar/data/1590955/000095017025024136/payc-20241231.htm",
+              "sha256": "060899196c8d640e633ae49993e2003fccdac96b6745558b1dc65c7ca77707c1"
+            },
+            "instance": {
+              "file": "payc-20241231_htm.xml",
+              "url": "https://www.sec.gov/Archives/edgar/data/1590955/000095017025024136/payc-20241231_htm.xml",
+              "sha256": "d1ccd13746f911be50cbeedbf43cac5bc8bd54fcc4832d2d51035e44059d9fa8"
+            }
+          },
+          "facts": {
+            "ocf": [
+              {
+                "tag": "NetCashProvidedByUsedInOperatingActivities",
+                "value": 533900000,
+                "unit": "iso4217:USD"
+              }
+            ],
+            "capex": [
+              {
+                "tag": "PaymentsToAcquirePropertyPlantAndEquipment",
+                "value": 192900000,
+                "unit": "iso4217:USD"
+              }
+            ],
+            "sbc": [
+              {
+                "tag": "ShareBasedCompensation",
+                "value": -22900000,
+                "unit": "iso4217:USD"
+              },
+              {
+                "tag": "AllocatedShareBasedCompensationExpense",
+                "value": -22900000,
+                "unit": "iso4217:USD"
+              }
+            ],
+            "da": [
+              {
+                "tag": "DepreciationDepletionAndAmortization",
+                "value": 145900000,
+                "unit": "iso4217:USD"
+              },
+              {
+                "tag": "DepreciationAndAmortization",
+                "value": 78700000,
+                "unit": "iso4217:USD"
+              }
+            ],
+            "acquisitions": [],
+            "buybackCash": [
+              {
+                "tag": "PaymentsForRepurchaseOfCommonStock",
+                "value": 122800000,
+                "unit": "iso4217:USD"
+              },
+              {
+                "tag": "TreasuryStockValueAcquiredCostMethod",
+                "value": 145400000,
+                "unit": "iso4217:USD"
+              }
+            ],
+            "issuanceCash": [],
+            "taxWithholding": [
+              {
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "value": 21700000,
+                "unit": "iso4217:USD"
+              }
+            ],
+            "dilutedShares": [
+              {
+                "tag": "WeightedAverageNumberOfDilutedSharesOutstanding",
+                "value": 56300000,
+                "unit": "shares"
+              },
+              {
+                "tag": "WeightedAverageNumberOfDilutedSharesOutstanding",
+                "value": 56296000,
+                "unit": "shares"
+              }
+            ],
+            "basicShares": [
+              {
+                "tag": "WeightedAverageNumberOfSharesOutstandingBasic",
+                "value": 56200000,
+                "unit": "shares"
+              },
+              {
+                "tag": "WeightedAverageNumberOfSharesOutstandingBasic",
+                "value": 56208000,
+                "unit": "shares"
+              }
+            ],
+            "endShares": [
+              {
+                "tag": "CommonStockSharesOutstanding",
+                "value": 55900000,
+                "unit": "shares"
+              }
+            ],
+            "issuedShares": [
+              {
+                "tag": "CommonStockSharesIssued",
+                "value": 63000000,
+                "unit": "shares"
+              }
+            ],
+            "treasuryShares": [
+              {
+                "tag": "TreasuryStockCommonShares",
+                "value": 7100000,
+                "unit": "shares"
+              }
+            ],
+            "buybackShares": [],
+            "optionShares": [],
+            "acqShares": []
+          },
+          "softwareTags": [
+            {
+              "tag": "CapitalizedComputerSoftwareAdditions",
+              "value": 125700000,
+              "unit": "iso4217:USD"
+            },
+            {
+              "tag": "CapitalizedComputerSoftwareAdditions",
+              "value": 125700000,
+              "unit": "iso4217:USD"
+            }
+          ],
+          "notes": [
+            "ShareBasedCompensation = -$22.9m; FY2024 10-K explains a $117.5m reversal on forfeiture of restricted stock."
+          ]
+        },
+        {
+          "fiscalYear": 2025,
+          "reportDate": "2025-12-31",
+          "periodStart": "2025-01-01",
+          "accession": "0001193125-26-059372",
+          "filed": "2026-02-19",
+          "documents": {
+            "primary": {
+              "file": "payc-20251231.htm",
+              "url": "https://www.sec.gov/Archives/edgar/data/1590955/000119312526059372/payc-20251231.htm",
+              "sha256": "b0ed32bf59e25b3e0d30c93e7a7ab37d2c20addb198943ae484429d4d539191e"
+            },
+            "instance": {
+              "file": "payc-20251231_htm.xml",
+              "url": "https://www.sec.gov/Archives/edgar/data/1590955/000119312526059372/payc-20251231_htm.xml",
+              "sha256": "f08ce0d3fc838cd6b63f5f33246958bfcd47f570c901f08258e1a61a370f26c3"
+            }
+          },
+          "facts": {
+            "ocf": [
+              {
+                "tag": "NetCashProvidedByUsedInOperatingActivities",
+                "value": 678900000,
+                "unit": "iso4217:USD"
+              }
+            ],
+            "capex": [
+              {
+                "tag": "PaymentsToAcquirePropertyPlantAndEquipment",
+                "value": 270900000,
+                "unit": "iso4217:USD"
+              }
+            ],
+            "sbc": [
+              {
+                "tag": "ShareBasedCompensation",
+                "value": 118700000,
+                "unit": "iso4217:USD"
+              },
+              {
+                "tag": "AllocatedShareBasedCompensationExpense",
+                "value": 118700000,
+                "unit": "iso4217:USD"
+              }
+            ],
+            "da": [
+              {
+                "tag": "DepreciationDepletionAndAmortization",
+                "value": 176300000,
+                "unit": "iso4217:USD"
+              },
+              {
+                "tag": "DepreciationAndAmortization",
+                "value": 93900000,
+                "unit": "iso4217:USD"
+              }
+            ],
+            "acquisitions": [],
+            "buybackCash": [
+              {
+                "tag": "PaymentsForRepurchaseOfCommonStock",
+                "value": 325500000,
+                "unit": "iso4217:USD"
+              }
+            ],
+            "issuanceCash": [
+              {
+                "tag": "ProceedsFromStockPlans",
+                "value": 5500000,
+                "unit": "iso4217:USD"
+              }
+            ],
+            "taxWithholding": [
+              {
+                "tag": "PaymentsRelatedToTaxWithholdingForShareBasedCompensation",
+                "value": 44500000,
+                "unit": "iso4217:USD"
+              }
+            ],
+            "dilutedShares": [
+              {
+                "tag": "WeightedAverageNumberOfDilutedSharesOutstanding",
+                "value": 56100000,
+                "unit": "shares"
+              },
+              {
+                "tag": "WeightedAverageNumberOfDilutedSharesOutstanding",
+                "value": 56116000,
+                "unit": "shares"
+              }
+            ],
+            "basicShares": [
+              {
+                "tag": "WeightedAverageNumberOfSharesOutstandingBasic",
+                "value": 55800000,
+                "unit": "shares"
+              },
+              {
+                "tag": "WeightedAverageNumberOfSharesOutstandingBasic",
+                "value": 55765000,
+                "unit": "shares"
+              }
+            ],
+            "endShares": [
+              {
+                "tag": "CommonStockSharesOutstanding",
+                "value": 54800000,
+                "unit": "shares"
+              }
+            ],
+            "issuedShares": [
+              {
+                "tag": "CommonStockSharesIssued",
+                "value": 63600000,
+                "unit": "shares"
+              }
+            ],
+            "treasuryShares": [
+              {
+                "tag": "TreasuryStockCommonShares",
+                "value": 8800000,
+                "unit": "shares"
+              }
+            ],
+            "buybackShares": [],
+            "optionShares": [],
+            "acqShares": []
+          },
+          "softwareTags": [
+            {
+              "tag": "CapitalizedComputerSoftwareAdditions",
+              "value": 152900000,
+              "unit": "iso4217:USD"
+            },
+            {
+              "tag": "CapitalizedComputerSoftwareAdditions",
+              "value": 152900000,
+              "unit": "iso4217:USD"
+            }
+          ],
+          "notes": []
+        }
+      ]
+    }
+  ]
+}
