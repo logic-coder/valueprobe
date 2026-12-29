@@ -27,7 +27,8 @@
 | [V4_BANK_FIRST_FILED_SHARE_RECONCILIATION_2026-12-28.md](V4_BANK_FIRST_FILED_SHARE_RECONCILIATION_2026-12-28.md) | 9 家历史银行的首次申报锁定与每股/总额口径对账：CBSH FY2013 实例、SNV TCE 修正、股数桥、回购/并购/拆股及模型误差翻转；开发性，不是验证 | 复核首报口径与银行历史误差来源的人 |
 | [V4_BANK_DESIGN_PRECHECK_2026-12-28.md](V4_BANK_DESIGN_PRECHECK_2026-12-28.md) | 入场前设计预检：H1 模型=基准、H3 差异低于 ROE 噪声、基数差中位 0.75–0.87pp、无未使用独立样本；结论不注册新验证 | 决定是否开新验证的人 |
 | [V4_PREVIEW_RELEASE_PREFLIGHT_AND_UI_CONSISTENCY_2026-12-28.md](V4_PREVIEW_RELEASE_PREFLIGHT_AND_UI_CONSISTENCY_2026-12-28.md) | 研究预览发布预检（research-preview，releaseAllowed=true 但无匹配验证）+ 个股/自选/对比页可比、情景、拒估与安全边际条件核对及修复 | 复核研究预览发布文案与页面状态的人 |
-| [V4_PREVIEW_ACCEPTANCE_2026-12-29.md](V4_PREVIEW_ACCEPTANCE_2026-12-29.md) | 拟发布 v4 研究预览的本地验收：折现率说明按版本、暂停筛选参考条数、报价日期/状态一致性预检；内部通过但因验收日报价全部超过 7 天而暂缓推送 | 决定是否推送本批研究预览的人 |
+| [V4_PREVIEW_ACCEPTANCE_2026-12-29.md](V4_PREVIEW_ACCEPTANCE_2026-12-29.md) | 拟发布 v4 研究预览首轮本地验收：折现率说明按版本、暂停筛选参考条数、报价日期/状态一致性预检；因首轮验收日报价全部超过 7 天暂缓推送，已被发布收尾批次替代（保留为历史） | 决定是否推送本批研究预览的人 |
+| [V4_PREVIEW_RELEASE_WRAPUP_2026-12-29.md](V4_PREVIEW_RELEASE_WRAPUP_2026-12-29.md) | v4 研究预览发布收尾：历史验证/2015 发布样本冻结回放、当前政策诊断另存；报价/利率刷新为新批次 `c99f1480…`、dist 预检、上传门与完整门禁；按 `research-preview` 替换线上，自动筛选保持暂停 | 复核本批发布收尾的人 |
 | [V4_BANK_FIRST_FILED_SCORING_PROVENANCE_2026-12-29.md](V4_BANK_FIRST_FILED_SCORING_PROVENANCE_2026-12-29.md) | CBSH/BNY/PB 五类银行评分字段与期末股数的首报来源、换算公式、同日期实际股数 BVPS；更正 PB 回购合计，并发现 CBSH XBRL 股数错位；冻结预检输入 | 扩展银行历史取数前复核来源与口径的人 |
 | [V4_BANK_EARNINGS_SAMPLE_INVENTORY_2026-12-29.md](V4_BANK_EARNINGS_SAMPLE_INVENTORY_2026-12-29.md) | 银行下一财年 EPS 预测的未使用成熟样本盘点与样本量：仓库内合格新样本 0；0.5pp MMI 对上一财年约需 119 家；结论是不冻结、不评分，当前信号仍暂停 | 决定是否开下一轮银行验证的人 |
 | [V4_SOFTWARE_FIRST_FILED_RECONCILIATION_2026-12-29.md](V4_SOFTWARE_FIRST_FILED_RECONCILIATION_2026-12-29.md) | 成熟软件五家首报对账：FCF/股权激励/股数/资本化软件/并购现金；解释可比值与情景值来源，单一口径敏感性显示 SBC 口径会换掉唯一可比公司但不增点估覆盖；不建议现在做软件专用模型 | 决定下一轮模型修复顺序的人 |

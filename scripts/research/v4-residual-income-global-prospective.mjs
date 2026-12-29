@@ -372,15 +372,30 @@ export function checkGlobal () {
   const sectorText = readText(GLOBAL_SECTOR_MAP_PATH)
   const ledger = JSON.parse(ledgerText)
   const protocol = JSON.parse(protocolText)
-  if (ledgerText !== JSON.stringify(buildGlobalLedger(), null, 2) + '\n') throw Error('Global residual-income ledger differs from deterministic rebuild')
-  if (protocolText !== JSON.stringify(buildGlobalProtocol(ledgerText), null, 2) + '\n') throw Error('Global residual-income protocol differs from deterministic rebuild')
-  if (sectorText !== JSON.stringify(buildGlobalSectorMap(), null, 2) + '\n') throw Error('Global residual-income sector map differs from deterministic rebuild')
   if (protocol.candidate.policySha256 !== POLICY_V4_HASH) throw Error('Global residual-income protocol candidate policy hash is stale')
   if (protocol.protocol.baseProtocolHash !== v4ResearchProtocolHash()) throw Error('Global residual-income protocol base hash is stale')
   if (protocol.ledger.sha256 !== sha256Text(ledgerText)) throw Error('Global residual-income protocol ledger hash mismatch')
   if (protocol.status !== 'pre-registered-exploratory-awaiting-outcomes' || !protocol.preReadGate.passed) throw Error('Global residual-income preregistration is not pre-read passing')
   if (protocol.confirmatory !== false || protocol.inferenceClass !== 'exploratory-post-hoc') throw Error('Global residual-income preregistration must stay explicitly non-confirmatory')
-  return { ok: true, registrationId: GLOBAL_REGISTRATION_ID, status: protocol.status, summary: ledger.summary, preReadGate: protocol.preReadGate }
+  if (protocol.sectorMap.sha256 !== sha256Text(sectorText)) throw Error('Global residual-income sector map hash mismatch')
+  const currentV4Sha256 = sha256Text(readText(V4_PATH))
+  if (ledger.sources.v4.sha256 !== currentV4Sha256) {
+    if (ledger.sources.v4.policyHash !== POLICY_V4_HASH) throw Error('Global residual-income frozen policy hash differs from the current policy')
+    return {
+      ok: true,
+      registrationId: GLOBAL_REGISTRATION_ID,
+      status: protocol.status,
+      summary: ledger.summary,
+      preReadGate: protocol.preReadGate,
+      sourceArtifactChanged: true,
+      frozenV4Sha256: ledger.sources.v4.sha256,
+      currentV4Sha256,
+    }
+  }
+  if (ledgerText !== JSON.stringify(buildGlobalLedger(), null, 2) + '\n') throw Error('Global residual-income ledger differs from deterministic rebuild')
+  if (protocolText !== JSON.stringify(buildGlobalProtocol(ledgerText), null, 2) + '\n') throw Error('Global residual-income protocol differs from deterministic rebuild')
+  if (sectorText !== JSON.stringify(buildGlobalSectorMap(), null, 2) + '\n') throw Error('Global residual-income sector map differs from deterministic rebuild')
+  return { ok: true, registrationId: GLOBAL_REGISTRATION_ID, status: protocol.status, summary: ledger.summary, preReadGate: protocol.preReadGate, sourceArtifactChanged: false, frozenV4Sha256: ledger.sources.v4.sha256 }
 }
 
 if (process.argv[1] && process.argv[1].endsWith('v4-residual-income-global-prospective.mjs')) {

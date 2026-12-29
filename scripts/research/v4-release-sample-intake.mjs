@@ -1,8 +1,13 @@
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
 import { readFileSync, writeFileSync } from 'node:fs'
-import { POLICY_V4_HASH } from '../../src/lib/policy.js'
-import { V4_POLICY } from '../../src/lib/valuationV4.js'
+
+// The 2015 release sample is frozen evidence from 2026-12-13. Its candidate
+// binding is the then-current v4-shadow-12 policy, not whichever policy the
+// working tree runs today. Keep these frozen so later policy changes do not
+// rewrite a sample that was sealed before outcomes.
+const FROZEN_RELEASE_SAMPLE_POLICY_VERSION = 'v4-shadow-12'
+const FROZEN_RELEASE_SAMPLE_POLICY_SHA256 = 'bfd058cfcdb72883f7ce297910c5657b0a52046020f73c197431fffde7accda5'
 
 const root = 'scripts/research/v4-evidence/'
 const registrationPath = 'scripts/research/v4-release-roster-registration-2015.json'
@@ -117,7 +122,7 @@ const report = {
   frozenAt: '2026-12-13',
   decisionAt: registration.decisionAt,
   fund: registration.fund,
-  candidate: { policyVersion: V4_POLICY.version, policySha256: POLICY_V4_HASH },
+  candidate: { policyVersion: FROZEN_RELEASE_SAMPLE_POLICY_VERSION, policySha256: FROZEN_RELEASE_SAMPLE_POLICY_SHA256 },
   rosterSha256: registration.rosterSha256,
   inputSha256,
   columns: ['rosterLine', 'cik', 'ticker', 'decision', 'reason', 'evidence'],

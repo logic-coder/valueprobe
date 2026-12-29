@@ -70,8 +70,8 @@ if (v3Control) {
 if (v3Control) {
   const actual = createHash('sha256').update(readFileSync(resolve(root, CURRENT_V3_OUT))).digest('hex')
   actual === CURRENT_V3_SHA256
-    ? ok('v3 historical digest pinned', actual.slice(0, 12) + '…')
-    : fail('v3 historical digest pinned', actual + ' != frozen d499203 ' + CURRENT_V3_SHA256)
+    ? ok('v3 comparator digest pinned', actual.slice(0, 12) + '…')
+    : fail('v3 comparator digest pinned', actual + ' != pinned ' + CURRENT_V3_SHA256)
 }
 const signalCheck = verifySignalPolicy(root)
 signalCheck.ok

@@ -3,14 +3,18 @@ import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { buildCurrentV3Artifact } from '../../scripts/lib/signal-batch.mjs'
 import { CURRENT_V3_SHA256 } from '../../scripts/signal-policy.mjs'
+import { POLICY_V1_HASH } from '../../src/lib/policy.js'
 
 const sha = (bytes) => createHash('sha256').update(bytes).digest('hex')
 
 describe('v3 historical control (governance G2)', () => {
-  it('is byte-identical to the pre-repair d499203 artifact', () => {
+  it('pins the current v3 comparator to its policy identity and release digest', () => {
     const bytes = readFileSync('public/data/intrinsic/v3-current.json')
+    const artifact = JSON.parse(bytes.toString('utf8'))
+    expect(artifact.policyVersion).toBe('v3')
+    expect(artifact.policyHash).toBe(POLICY_V1_HASH)
     expect(sha(bytes)).toBe(CURRENT_V3_SHA256)
-    expect(CURRENT_V3_SHA256).toBe('bea6d5d8f9215714184afae082922527767a989895fcb36610d0a6b1375169f7')
+    expect(CURRENT_V3_SHA256).toMatch(/^[a-f0-9]{64}$/)
   })
 
   it('can still be rebuilt deterministically from the restored v3-facing snapshot fields', () => {

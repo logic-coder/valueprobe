@@ -1,6 +1,13 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test } from '@playwright/test'
+import { readFileSync } from 'node:fs'
+import { resolve } from 'node:path'
+import { money } from '../../src/lib/format.js'
 import { mockApi } from './support/api-mock'
+
+const liveSignals = JSON.parse(readFileSync(resolve(process.cwd(), 'public/data/signals.json'), 'utf8'))
+const activeSignals = liveSignals.state === 'paused' ? liveSignals.lastQualified : liveSignals
+const referenceRows = activeSignals.rows
 
 const assertNoRootOverflow = async (page, width) => {
   const metrics = await page.evaluate(() => ({
@@ -80,16 +87,17 @@ test.describe('mobile layout', () => {
   test('phone signals use compact expandable cards with touch and keyboard', async ({ page }) => {
     await page.goto('/#/signals')
     const cards = page.locator('.signals__card')
-    await expect(cards).toHaveCount(39, { timeout: 20000 })
+    await expect(cards).toHaveCount(referenceRows.length, { timeout: 20000 })
     await expect(page.locator('.signals__scroll')).toBeHidden()
     await expect(page.locator('.signals__cards')).toBeVisible()
     await assertNoRootOverflow(page, 390)
     const first = cards.first()
-    await expect(first.locator('summary')).toContainText('POPULAR, INC.')
-    await expect(first).toContainText('NASDAQ:BPOP')
-    await expect(first.getByTestId('signal-card-margin')).toHaveText('31.7%')
-    await expect(first.getByTestId('signal-card-value')).toHaveText('$ 190.27')
-    await expect(first.getByTestId('signal-card-price')).toHaveText('$ 129.96')
+    const row = referenceRows[0]
+    await expect(first.locator('summary')).toContainText(row.name)
+    await expect(first).toContainText(row.symbol)
+    await expect(first.getByTestId('signal-card-margin')).toHaveText((row.anchoredMargin * 100).toFixed(1) + '%')
+    await expect(first.getByTestId('signal-card-value')).toHaveText(money(row.currency, row.anchorValue))
+    await expect(first.getByTestId('signal-card-price')).toHaveText(money(row.currency, row.price))
     await expect(first.locator('.signals__card-details')).toBeHidden()
     const summary = first.locator('summary')
     await summary.scrollIntoViewIfNeeded()
@@ -97,9 +105,9 @@ test.describe('mobile layout', () => {
     expect(box.height).toBeGreaterThanOrEqual(44)
     await page.touchscreen.tap(box.x + box.width / 2, box.y + box.height / 2)
     await expect(first).toHaveAttribute('open', '')
-    await expect(first).toContainText('$ 168.08 · 22.7%')
-    await expect(first).toContainText('2026-12-18 · USD')
-    await expect(first.locator('.signals__card-details a')).toHaveAttribute('href', '#/stock/NASDAQ:BPOP/dcf')
+    await expect(first).toContainText(money(row.currency, row.v3Value) + ' · ' + (row.v3Margin * 100).toFixed(1) + '%')
+    await expect(first).toContainText(row.priceDate + ' · ' + row.currency)
+    await expect(first.locator('.signals__card-details a')).toHaveAttribute('href', '#/stock/' + row.symbol + '/dcf')
     await summary.focus()
     await expect(summary).toBeFocused()
     await page.keyboard.press('Enter')
@@ -109,7 +117,7 @@ test.describe('mobile layout', () => {
     await assertNoRootOverflow(page, 390)
 
     await page.setViewportSize({ width: 320, height: 844 })
-    await expect(cards).toHaveCount(39)
+    await expect(cards).toHaveCount(referenceRows.length)
     await assertNoRootOverflow(page, 320)
     const cardBox = await cards.first().boundingBox()
     expect(cardBox.width).toBeLessThanOrEqual(296)

@@ -10,6 +10,7 @@ const ICBC_VALUE = ICBC.value.toFixed(2)
 const ICBC_USD = (ICBC.value * 0.14).toFixed(2)
 const ICBC_PRICE = ICBC.price.toFixed(2)
 const ICBC_EPS = ICBC.inputs.eps.toFixed(2)
+const AAPL = publishedEntry('NASDAQ:AAPL')
 
 test.beforeEach(async ({ page }) => {
   await mockApi(page)
@@ -63,7 +64,7 @@ test('D5: a fallback source is announced, not silently used', async ({ page }) =
 test('a US quote and EDGAR fundamentals meet on one page', async ({ page }) => {
   await page.goto('/#/stock/NASDAQ:AAPL/dcf')
   await expect(page.locator('.stock-head h1')).toHaveText('Apple Inc.', { timeout: 25000 })
-  await expect(page.locator('.dcf')).toContainText('$ 148.40')
+  await expect(page.locator('.dcf')).toContainText('$ ' + AAPL.value.toFixed(2))
 })
 
 test('D7: an unreachable source set says so instead of leaving a skeleton', async ({ page }) => {

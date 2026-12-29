@@ -55,7 +55,7 @@ describe('owner cash bridge diagnostic', () => {
     expect(aapl.averageOfPeriods.ownerCashPerShare).toBe(6.6582)
     expect(aapl.ownerCashVsEarningsBasePct).toBe(-18.4034)
     expect(aapl.earningsBase).toBe(8.1599)
-    expect(aapl.ownerCashYieldAtPricePct).toBe(1.9713)
+    expect(aapl.ownerCashYieldAtPricePct).toBeCloseTo(aapl.averageOfPeriods.ownerCashPerShare / artifact.entries['NASDAQ:AAPL'].price * 100, 3)
     expect(artifact.entries['NASDAQ:NVDA'].inputs.ownerCashBridge.ownerCashVsEarningsBasePct).toBe(-45.021)
     expect(artifact.entries['NASDAQ:AMZN'].inputs.ownerCashBridge.ownerCashVsEarningsBasePct).toBe(-43.5357)
     expect(artifact.entries['NASDAQ:TSLA'].inputs.ownerCashBridge.ownerCashVsEarningsBasePct).toBe(12.0156)

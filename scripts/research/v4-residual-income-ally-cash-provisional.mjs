@@ -11,6 +11,9 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..')
 export const ALLY_EVIDENCE_PATH = 'scripts/research/v4-evidence/v4-residual-income-ally-sec-first-filed-cashfacts-2026-12-26.json'
 export const ALLY_PROVISIONAL_PATH = 'docs/evidence/v4-residual-income-ally-cash-provisional-2026-12-26.json'
 const V4_PATH = 'public/data/intrinsic/v4.json'
+// The series was derived against the 2026-12-24 v4 artifact. Its source hashes
+// are frozen evidence, not pointers to the current publication batch.
+const FROZEN_V4_SHA256 = 'c41e9c7262e338cf7a69f5ceda9ae317dcde2ff8e22c345d934cf952ec58f967'
 const LEDGER_PATH = 'scripts/research/v4-residual-income-global-prospective-ledger-2026-12-26.json'
 const CASH_PER_SHARE_PATH = 'docs/evidence/v4-residual-income-cash-per-share-2026-12-26.json'
 const readText = (path) => readFileSync(resolve(ROOT, path), 'utf8')
@@ -59,7 +62,7 @@ export function buildAllyCashProvisional () {
     acceptedAt: '2026-12-26T05:32:41.000Z',
     symbol: evidence.symbol,
     cik: evidence.cik,
-    source: { evidence: ALLY_EVIDENCE_PATH, evidenceSha256: sha(evidenceText), v4: V4_PATH, v4Sha256: sha(readText(V4_PATH)), ledger: LEDGER_PATH, ledgerSha256: sha(readText(LEDGER_PATH)), mainDerived: CASH_PER_SHARE_PATH, mainDerivedSha256: sha(readText(CASH_PER_SHARE_PATH)) },
+    source: { evidence: ALLY_EVIDENCE_PATH, evidenceSha256: sha(evidenceText), v4: V4_PATH, v4Sha256: FROZEN_V4_SHA256, ledger: LEDGER_PATH, ledgerSha256: sha(readText(LEDGER_PATH)), mainDerived: CASH_PER_SHARE_PATH, mainDerivedSha256: sha(readText(CASH_PER_SHARE_PATH)) },
     entryShares: evidence.entryShares,
     method: 'For fiscal 2016-2025 use first-filed 10-K annual OCF from companyfacts. Capex 2019-2025 uses first-filed PaymentsToAcquireLeaseReceivables; FY2016/2017/2018 are from the original FY2016/FY2017/FY2018 10-K investing line Purchases of operating lease assets (FY2017 and FY2018 were re-cited after review; values unchanged). Divide USD totals by fixed latest pre-decision DEI shares; FCF=round4(rawOCF/share-rawCapex/share).',
     definitionWarning: 'ALLY capex here = cash purchases of operating lease assets (vehicle fleet), reported as Purchases of operating lease assets and XBRL-tagged PaymentsToAcquireLeaseReceivables. This is a post-hoc outcome-unseen financial-specific long-lived operating-asset capex extension for one issuer, not generic property/equipment capex. Accepted only by the 2026-12-26 protocol amendment2; not comparable to the base 21 series and has no outcome result.',

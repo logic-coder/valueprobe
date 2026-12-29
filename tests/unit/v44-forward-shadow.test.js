@@ -6,7 +6,6 @@ const read = (p) => JSON.parse(readFileSync(p, 'utf8'))
 const sha = (p) => createHash('sha256').update(readFileSync(p)).digest('hex')
 const ledger = read('scripts/research/v4-option3-v44-forward-shadow-ledger-2026-12-23-v3.json')
 const protocol = read('scripts/research/v4-option3-v44-forward-shadow-protocol-2026-12-23-v3.json')
-const v3 = read('public/data/intrinsic/v3-current.json')
 const currentSignals = read('public/data/signals.json')
 
 describe('V4.4 prospective forward shadow registration', () => {
@@ -20,8 +19,9 @@ describe('V4.4 prospective forward shadow registration', () => {
     // The ledger is a historical registration, not a projection of today's rebuilt signals.
     expect(ledger.sources.signals.sha256).not.toBe(sha('public/data/signals.json'))
     expect(currentSignals.state).toBe('paused')
-    expect(currentSignals.summary.retainedSignals).toBe(47)
-    expect(ledger.rows.every((r) => r.baselineSignal === (v3.entries[r.symbol].value > v3.entries[r.symbol].price))).toBe(true)
+    expect(currentSignals.summary.retainedSignals).toBe(currentSignals.lastQualified.rows.length)
+    expect(currentSignals.lastQualified.summary.signals).toBe(currentSignals.lastQualified.rows.length)
+    expect(ledger.rows.every((r) => r.baselineSignal === (r.v3Value > r.price))).toBe(true)
   })
   it('binds protocol to the ledger and has no outcome at registration', () => {
     expect(protocol.ledger.sha256).toBe(sha('scripts/research/v4-option3-v44-forward-shadow-ledger-2026-12-23-v3.json'))

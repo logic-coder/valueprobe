@@ -4,6 +4,7 @@ import { STOCK } from './support/pages/stock'
 
 const ICBC = publishedEntry('SHSE:601398')
 const ICBC_VALUE = ICBC.value.toFixed(2)
+const JPM = publishedEntry('NYSE:JPM')
 const FAIR = STOCK.fairValue
 const openAdvanced = page => page.getByTestId('advanced-assumptions').locator('summary').click()
 
@@ -190,7 +191,7 @@ test('switches between eps and free cash flow bases', async ({ page }) => {
 test('adds tangible book value to the fair value', async ({ page }) => {
   await openAdvanced(page)
   await page.getByRole('button', { name: '每股折现' }).click()
-  await expect(page.getByTestId('long-run-pe')).toContainText('8.72')
+  await expect(page.getByTestId('long-run-pe')).toContainText((Number(ICBC.price) / ICBC.inputs.eps).toFixed(2))
   await expect(page.getByTestId('long-run-note')).toContainText('不是内在价值')
   await page.locator('.q-checkbox').click()
   await page.waitForTimeout(400)
@@ -260,7 +261,7 @@ test('discount help follows the v4 policy for the real JPM record', async ({ pag
   await page.goto('/#/stock/NYSE:JPM/dcf')
   await expect(page.getByTestId('dcf-fair-value')).toContainText('$', { timeout: 30000 })
   await openAdvanced(page)
-  await expect(page.getByTestId('field-discount')).toHaveValue('10.98')
+  await expect(page.getByTestId('field-discount')).toHaveValue(String(JPM.inputs.discountRate))
   const help = page.locator('.dcf__field-label .a-popover', { hasText: '要求回报率' }).first()
   await help.dispatchEvent('pointerenter', { pointerType: 'mouse' })
   const card = page.locator('.a-popover__card').first()

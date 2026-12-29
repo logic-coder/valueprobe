@@ -1,7 +1,11 @@
 import { expect, test } from '@playwright/test'
-import { mockApi, snapshotFixture, indicatorFixture, financialFixture, publishedSnapshot } from './support/api-mock.js'
+import { mockApi, snapshotFixture, indicatorFixture, financialFixture, publishedSnapshot, publishedEntry } from './support/api-mock.js'
 
 const DCF = '/#/stock/SHSE:601398/dcf'
+const ICBC = publishedEntry('SHSE:601398')
+const ICBC_VALUE = ICBC.value.toFixed(2)
+const ICBC_PRICE = '¥ ' + ICBC.price.toFixed(2)
+const ICBC_MARGIN = ICBC.marginOfSafety.toFixed(2) + '%'
 
 async function openDcf (page) {
   await mockApi(page)
@@ -27,16 +31,18 @@ test('the default mobile page puts identity, margin and stress beside the charts
   const identity = page.getByTestId('dcf-identity')
   await expect(identity).toContainText('工商银行')
   await expect(identity).toContainText('SHSE:601398 · CNY')
-  await expect(page.getByTestId('dcf-quote-date')).toHaveText('报价日期 2026-12-21')
+  await expect(page.getByTestId('dcf-quote-date')).toHaveText('报价日期 ' + publishedSnapshot('SHSE:601398').quote_as_of)
   await expect(page.getByTestId('dcf-reference-price')).toHaveAttribute('data-state', 'available')
-  await expect(page.getByTestId('dcf-reference-price')).toHaveText('¥ 8.62')
-  await expect(page.getByTestId('dcf-fair-value')).toContainText('¥ 10.72')
-  await expect(page.getByTestId('dcf-margin-of-safety')).toContainText('19.59%')
-  await expect(page.getByTestId('reverse-growth')).toContainText('0%–8.80%')
-  await expect(page.getByTestId('reverse-growth')).toContainText('¥ 10.66–¥ 10.75')
-  await expect(page.getByTestId('conservative-margin')).toHaveText('9.93%')
+  await expect(page.getByTestId('dcf-reference-price')).toHaveText(ICBC_PRICE)
+  await expect(page.getByTestId('dcf-fair-value')).toContainText(ICBC_VALUE)
+  await expect(page.getByTestId('dcf-margin-of-safety')).toContainText(ICBC_MARGIN)
+  await expect(page.getByTestId('reverse-growth')).toHaveText(/\d+(?:\.\d+)?%–\d+(?:\.\d+)?%/)
+  await expect(page.getByTestId('reverse-growth')).toContainText('¥')
+  const conservativeMargin = (await page.getByTestId('conservative-margin').innerText()).trim()
+  expect(conservativeMargin).toMatch(/^\d+\.\d{2}%$/)
+  await expect(page.getByTestId('conservative-margin')).toHaveText(conservativeMargin)
   await expect(page.getByTestId('conservative-rule')).toHaveText('盈利计80%；要求回报率 10→11%；有形账面价值不变。')
-  await expect(page.getByTestId('conservative-crossing')).toHaveText('安全边际 19.59% → 9.93%，仍在 0 以上。')
+  await expect(page.getByTestId('conservative-crossing')).toHaveText(`安全边际 ${ICBC_MARGIN} → ${conservativeMargin}，仍在 0 以上。`)
 
   // The first screen at 390 by 844 still contains all four answers.
   for (const id of ['dcf-identity', 'reverse-growth', 'conservative-crossing']) {
@@ -46,9 +52,13 @@ test('the default mobile page puts identity, margin and stress beside the charts
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true)
 
   const bridge = page.getByTestId('valuation-bridge')
-  await expect(bridge.getByRole('img')).toHaveAttribute('aria-label', /参考价 ¥ 8\.62.*默认值 ¥ 10\.72.*生意只值八成 ¥ 9\.95.*更高 ¥ 9\.57/)
-  await expect(bridge.getByTestId('bridge-price')).toContainText('¥ 8.62')
-  await expect(bridge.getByTestId('bridge-default')).toContainText('¥ 10.72')
+  const bridgeLabel = await bridge.getByRole('img').getAttribute('aria-label')
+  expect(bridgeLabel).toContain('参考价 ' + ICBC_PRICE)
+  expect(bridgeLabel).toContain('默认值 ¥ ' + ICBC_VALUE)
+  expect(bridgeLabel).toContain('生意只值八成')
+  expect(bridgeLabel).toContain('更高')
+  await expect(bridge.getByTestId('bridge-price')).toContainText(ICBC_PRICE)
+  await expect(bridge.getByTestId('bridge-default')).toContainText('¥ ' + ICBC_VALUE)
   await expect(bridge.getByTestId('bridge-stress1')).toContainText('¥ 9.95')
   await expect(bridge.getByTestId('bridge-stress2')).toContainText('¥ 9.57')
   await expect(bridge.getByTestId('valuation-bridge-table')).not.toBeVisible()
@@ -145,7 +155,7 @@ test('chart request failure leaves the valuation usable and retry restores both 
   const cash = page.getByTestId('earnings-cash')
   await expect(cash.getByRole('alert')).toContainText('年度每股数据暂时无法取得')
   await expect(cash.getByRole('img')).toHaveCount(0)
-  await expect(page.getByTestId('dcf-margin-of-safety')).toContainText('19.59%')
+  await expect(page.getByTestId('dcf-margin-of-safety')).toContainText(ICBC_MARGIN)
 
   withhold = false
   await cash.getByRole('button', { name: '重试图表数据' }).click()

@@ -1217,3 +1217,29 @@ SYF companyfacts FinitelivedIntangibleAssetsAcquired1有2016–25十年 values 1
 - 明确 **26.70% 再投资回报来自账面 ROE 代理**（`level-roe-fallback`，FUNDING_ROE_LEVEL_ONLY），对新增资本能赚多少缺直接证据。
 
 已更新 `docs/V4_SINGLE_STOCK_TRIAL_ALPHABET_2026-12-29.md`（§2.1、§2.3 表、新增 §2.4、§3、§5 复核修订）与 docs/README 描述。原始披露数字已按 Alphabet 10-Q（2026-09-30）复核。纯文档变更；不改公开估值/policy/信号；自动筛选暂停；公开主张维持 `research-preview`；未推送或部署。
+
+### D153 · 2026-12-29 历史研究证据按冻结输入复算，当前政策结果另存
+
+`npm run research:check` 在本轮暴露了连续的版本绑定问题：旧验证报告绑定 `bfd058cf`，工作树却按当前 `04c9ce77` 重算；修复验证报告后，下游 `v4-release-sample-intake --check` 和 `v4-release-outcome-panel --check` 也要求用当前政策重建旧证据。处理原则是**历史证据不改写、当前政策结果另存、旧研究预注册不改写**。
+
+**1. 验证报告冻结回放。** 新增 `scripts/research/v4-research-validation-history.mjs`、冻结回放证据 `scripts/research/v4-evidence/v4-research-validation-frozen-policy-bfd058cf.json`（SHA-256 `8235795bff37f298c6ce26ad315092b7c870c9bc8f9221e84eb065ee85b49e4d`）和当前政策诊断 `docs/evidence/v4-research-validation-current-policy-diagnostic-2026-12-29.json`。冻结证据从旧报告 `public/research/v4-research-validation.json`（SHA-256 `ead25c26aca36e7b1e786b2b5196de3b01e26dbabd2080079c0bb279a304ead9`，policy `bfd058cf`）的 36 个最终 holdout 行提取旧政策发布值；旧代码 `c12bfaf` 的独立工作树复算核对 YHOO 3.54、WDC 10.73 与报告一致（AVGO 在旧报告为 refused 且无发布值，属正常）。历史报告现在只用冻结发布值 + `bfd058cf` 重放；`buildV4ResearchValidation` 接受显式 `releaseCandidatePolicySha256`，不再隐式绑定当前常量。新增 `--diagnostic` / `--diagnostic-check`：当前政策 `04c9ce77` 下的重建写入诊断，记录旧报告/冻结证据 SHA-256、当前报告仍 `blocked`（`V4_RESEARCH_PRIMARY_MARGIN_NOT_MET`、`V4_RESEARCH_SAMPLE_INSUFFICIENT`）以及 holdout 仅 4 个值叶差（YHOO `fairValue/modelValue` 3.54→3.58；WDC 10.73→15.26）；诊断`evidenceUse=diagnostic-only`、`confirmatory=false`、`notValidation=true`、`publicClaimEffect=none`。两份校验均接入 `research:v4:research(:check)`；新增 `tests/unit/v4-research-validation-version-binding.test.js`（5 tests）。
+
+**2. 2015 发布样本与结果评分。** `v4-release-sample-intake.mjs` 原来把冻结于 2026-12-13 的 2015 Russell 1000 样本写成当前 `POLICY_V4_HASH`，现固定为当时候选 `v4-shadow-12` / `bfd058cf`，样本 JSON 未改。`v4-release-outcome-panel.mjs` 的标准评分原来用当前 `publishedValue` 重建旧样本，现新增冻结证据 `scripts/research/v4-evidence/v4-release-sample-2015-frozen-published-values-bfd058cf.json`（194 个旧政策发布值：134 出值、60 拒估、0 quoteComparable；SHA-256 `752a7c578daa8f7ddda0cb28816d71a93abb2c7b546a338ff6e5e23f7a812c83`），并校验其来源样本、面板和 score 文件哈希；标准评分只用这份旧政策发布值。新增 `tests/unit/v4-release-sample-version-binding.test.js`（3 tests）。`--evidence-repair` 是另一条历史路径，不在本次 `research:check` 链中，未改写其证据。
+
+**3. 其他预注册与临时现金证据。** 2026-12-24 的 v4 工件（`c41e9c72…`）被多条研究预注册与临时现金序列引用；本批报价刷新后公开工件变为 `6474bbf7…`。为避免改写历史证据：ALLY/NLY/WAL 临时现金序列与 cash-per-share 产出器的来源 v4 哈希固定为 `c41e9c72…`；`v4-residual-income-global-prospective.mjs` 的 `checkGlobal` 在检测到当前 v4 工件哈希不同于注册记录时，只验证已冻结的 ledger/protocol/sector-map 哈希、政策与状态，不再用当前报价重建，并返回 `sourceArtifactChanged: true`、`frozenV4Sha256`；`v4-current-candidate-prospective` 的旧 v3 comparator 哈希、`v44-forward-shadow` 的基线信号和 `v4-refused-root-cause` 的 2026-12-24 工件哈希均由历史文件自身冻结核对。没有改写这些历史证据 JSON，也未读取任何新 outcome。
+
+**4. 结果。** 上述修复后 `npm run research:check` 退出 0；验证报告仍绑定 `bfd058cf` 且旧哈希未变，当前政策诊断单独存在；2015 发布样本与标准结果评分继续绑定 `bfd058cf`。公共政策、阈值、`research-preview` 公开主张和暂停筛选均未变。
+
+### D154 · 2026-12-29 二次报价/利率刷新与发布收尾批次
+
+按用户 2026-12-29 指示，不直接推送旧的 `main`，先补齐两个发布阻塞点，再按现有 `research-preview` 定位替换线上。本批不改公开估值口径、不恢复自动筛选，不等待 Alphabet、SBC、油气研究。
+
+**批次与报价。** `npm run snapshot -- --mode=quotes` 刷新全量 1119 条快照与利率（默认 8 workers 起步较慢，按文档改为 24 workers 并用 `--resume=1 --stage=... --install=1` 续跑完成）。新批 `generatedAt=2026-12-29`、`mode=quotes`、`publish.status=ok`、`batch=c99f1480f3046715f38349378596d53f7444b1719675019c1c31e6680f82dd03`、`previousBatch=892f23ab…`、`upstreamCheckedAt=2026-12-29T12:23:02.074Z`；`universe={declared:1119,snapshots:1119,missing:[]}`，v4 工件 **937 有值 / 182 拒估**，policy 仍为 `04c9ce77…`。利率：CNY **1.5313%**（2026-12-29）、USD **5.04%**（2026-12-28），HKD 使用 USD 代理。报价日期为 2026-12-29 101 条、2026-12-28 1013 条、2026-12-23/24/18/12-01/12-02 各 1 条，无缺失；至 2026-12-29 仍有 **3 条超过 7 天**：NASDAQ:TECH（2026-12-01）、NYSE:AES（2026-12-02）、NASDAQ:MKTX（2026-12-18），均保留真实日期与 `STALE_PRICE` 警告。旧批 1119 条全部超龄的系统性问题已解除；未修改 7 天阈值或用无日期报价填洞。
+
+**构建与预检。** 以 `VITE_BASE=/valueprobe/`、`VITE_SITE_URL=https://logic-coder.github.io/valueprobe/`、`VITE_TRANSPORT=direct` 重建 dist，release `b59882d90bf5068834b4`；[预检证据](evidence/v4-preview-release-preflight-refreshed-2026-12-29.json) `ok=true`、`issues=[]`：工件 SHA-256 `6474bbf7…`，197 条可比点估计显示安全边际，653 条情景值，182 条拒估，62 条不可点估，25 条带具体 comparisonStatus；暂停筛选当前 0、参考 42（`pausedAt=2026-12-23T06:34:11.768Z`，meta 状态与哈希一致）。
+
+**测试修复。** 将写死 JPM 利率的测试改为用 `V4_POLICY` 和真实发布条目验证连续相加规则（单测）及发布值动态比对（e2e/upload gate）；写死 47/39 等筛选参考条数的测试改为独立扫描、summary/rows/legacy 守恒、暂停引用列表和批次内实际数据的一致性；相关信号目标符号改为从当前参考列表动态选择。报价/利率刷新暴露出的其他当前批次数值锚点（AAPL/FUTU/VICI/ICBC 等价格与派生指标）改为从规则或已发布条目计算，并保留历史研究证据的冻结来源（见 D153）。当前 v3 比较器摘要随新批次变为 `a261d12a45d7021498106acf6b622f9dd64338a3525143a5a312145566e8a0fa`；`verify-data` 的措辞改为“v3 comparator digest pinned”，测试验证政策身份和当前摘要，不再要求旧字节。
+
+**门禁结果。** `npm run verify` 退出 0：lint、**158 files / 1299 tests**、`test:real` **17/17**、`signals:check`（paused，0 当前 / 42 参考）、`verify:data`、prospective/claim/bank 检查、静态 smoke 全过。`npm run research:check` 退出 0；`research:kernel` 8/8、`research:cash-path -- --check` 通过；`verify:data -- --check-lineage` 全部通过；`research:v4:prospective:check` 通过；`research:v4:published-candidate:check-claim` 为 `releaseAllowed=true`、`research-preview`、当前政策仍无匹配验证；`npm run smoke:pages -- --built` 全过；`npm run test:e2e:upload` **9 passed**；全量 Playwright **134 passed / 3 skipped**（3 个为 base-path 专用场景），`npm run rehearse:pages` 两轮共 6 项全过，`npm run audit:contrast` 38 个采样全过。
+
+**决定。** 门禁通过，按用户授权以现有 `research-preview` 定位推送 `main` 并由 Pages 工作流替换线上；自动筛选保持暂停，公开主张、政策、阈值与研究预注册均不变，未读取新 outcome。发布收尾材料见 [V4_PREVIEW_RELEASE_WRAPUP_2026-12-29.md](V4_PREVIEW_RELEASE_WRAPUP_2026-12-29.md)。

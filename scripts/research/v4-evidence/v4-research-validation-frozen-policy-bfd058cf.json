@@ -1,0 +1,721 @@
+{
+  "schemaVersion": 1,
+  "role": "v4-research-validation-frozen-policy-replay",
+  "policySha256": "bfd058cfcdb72883f7ce297910c5657b0a52046020f73c197431fffde7accda5",
+  "sourceReport": {
+    "path": "public/research/v4-research-validation.json",
+    "sha256": "ead25c26aca36e7b1e786b2b5196de3b01e26dbabd2080079c0bb279a304ead9",
+    "releaseCandidatePolicySha256": "bfd058cfcdb72883f7ce297910c5657b0a52046020f73c197431fffde7accda5"
+  },
+  "provenance": "Published-value replay for the sealed final holdout under the frozen bfd058cf policy. Extracted from the committed historical report finalHoldout.tenYearSafetyMargin.securities rows; verified by re-running the old policy code at commit c12bfaf (policy hash bfd058cf): YHOO 3.54 and WDC 10.73 match the report. This file is the version binding for the historical report replay; do not rewrite it when the current policy changes.",
+  "note": "Do not merge with current-policy diagnostics. Current policy values are recorded separately.",
+  "values": {
+    "6951": {
+      "ticker": "AMAT",
+      "status": "ok",
+      "value": 10.18,
+      "marginOfSafety": null,
+      "inputs": {
+        "pointEstimateAllowed": false,
+        "comparability": "scenario"
+      },
+      "warnings": [
+        "STALE_DATA",
+        "REGIME_UNCERTAIN",
+        "PERSISTENT_STEP_BASE",
+        "PAYOUT_DERIVED",
+        "BASE_TREND_ADJUSTED",
+        "FUNDING_ROE_LEVEL_ONLY",
+        "DISCOUNT_FLOOR_APPLIED"
+      ],
+      "reasons": []
+    },
+    "7084": {
+      "ticker": "ADM",
+      "status": "ok",
+      "value": 29.87,
+      "marginOfSafety": null,
+      "inputs": {
+        "pointEstimateAllowed": false,
+        "comparability": "scenario"
+      },
+      "warnings": [
+        "CASH_DIVERGENCE",
+        "CASH_MIDPOINT",
+        "NORMALIZED_EPS",
+        "REGIME_UNCERTAIN",
+        "MODEL_DISAGREEMENT",
+        "PAYOUT_DERIVED",
+        "FUNDING_ROE_LEVEL_ONLY",
+        "DISCOUNT_FLOOR_APPLIED"
+      ],
+      "reasons": []
+    },
+    "21665": {
+      "ticker": "CL",
+      "status": "ok",
+      "value": 28.7,
+      "marginOfSafety": null,
+      "inputs": {
+        "pointEstimateAllowed": false,
+        "comparability": "scenario"
+      },
+      "warnings": [
+        "CASH_DIVERGENCE",
+        "NORMALIZED_EPS",
+        "REGIME_UNCERTAIN",
+        "BASE_TREND_ADJUSTED",
+        "PROXY_PATH",
+        "DISCOUNT_FLOOR_APPLIED"
+      ],
+      "reasons": []
+    },
+    "32604": {
+      "ticker": "EMR",
+      "status": "ok",
+      "value": 61.21,
+      "marginOfSafety": null,
+      "inputs": {
+        "pointEstimateAllowed": false,
+        "comparability": "scenario"
+      },
+      "warnings": [
+        "CASH_DIVERGENCE",
+        "PAYOUT_DERIVED",
+        "BASE_TREND_ADJUSTED",
+        "PROXY_PATH",
+        "CASH_PROXY_UNINDEPENDENT",
+        "DISCOUNT_FLOOR_APPLIED"
+      ],
+      "reasons": []
+    },
+    "48465": {
+      "ticker": "HORMEL",
+      "status": "ok",
+      "value": 50.28,
+      "marginOfSafety": null,
+      "inputs": {
+        "pointEstimateAllowed": false,
+        "comparability": "scenario"
+      },
+      "warnings": [
+        "STALE_DATA",
+        "PERSISTENT_STEP_BASE",
+        "PAYOUT_DERIVED",
+        "BASE_TREND_ADJUSTED",
+        "FUNDING_ROE_LEVEL_ONLY",
+        "DISCOUNT_FLOOR_APPLIED"
+      ],
+      "reasons": []
+    },
+    "52988": {
+      "ticker": "J",
+      "status": "ok",
+      "value": 36.21,
+      "marginOfSafety": null,
+      "inputs": {
+        "pointEstimateAllowed": false,
+        "comparability": "scenario"
+      },
+      "warnings": [
+        "PRICE_MISSING",
+        "CASH_DIVERGENCE",
+        "NORMALIZED_EPS",
+        "PAYOUT_DERIVED",
+        "FUNDING_ROE_LEVEL_ONLY",
+        "DISCOUNT_FLOOR_APPLIED"
+      ],
+      "reasons": []
+    },
+    "55067": {
+      "ticker": "K",
+      "status": "ok",
+      "value": 29.31,
+      "marginOfSafety": null,
+      "inputs": {
+        "pointEstimateAllowed": false,
+        "comparability": "scenario"
+      },
+      "warnings": [
+        "CASH_DIVERGENCE",
+        "CASH_MIDPOINT",
+        "NORMALIZED_EPS",
+        "REGIME_UNCERTAIN",
+        "PROXY_PATH",
+        "DISCOUNT_FLOOR_APPLIED"
+      ],
+      "reasons": []
+    },
+    "55785": {
+      "ticker": "KMB",
+      "status": "ok",
+      "value": 54.21,
+      "marginOfSafety": null,
+      "inputs": {
+        "pointEstimateAllowed": false,
+        "comparability": "scenario"
+      },
+      "warnings": [
+        "CASH_DIVERGENCE",
+        "NORMALIZED_EPS",
+        "REGIME_UNCERTAIN",
+        "BASE_TREND_ADJUSTED",
+        "PROXY_PATH",
+        "DISCOUNT_FLOOR_APPLIED"
+      ],
+      "reasons": []
+    },
+    "56873": {
+      "ticker": "KR",
+      "status": "ok",
+      "value": 57.13,
+      "marginOfSafety": null,
+      "inputs": {
+        "pointEstimateAllowed": false,
+        "comparability": "scenario"
+      },
+      "warnings": [
+        "CAPPED_GROWTH",
+        "CASH_DIVERGENCE",
+        "PERSISTENT_STEP_BASE",
+        "PAYOUT_DERIVED",
+        "BASE_TREND_ADJUSTED",
+        "FUNDING_ROE_LEVEL_ONLY",
+        "CASH_SHORTFALL",
+        "DISCOUNT_FLOOR_APPLIED"
+      ],
+      "reasons": []
+    },
+    "78814": {
+      "ticker": "PBI",
+      "status": "ok",
+      "value": 28.58,
+      "marginOfSafety": null,
+      "inputs": {
+        "pointEstimateAllowed": false,
+        "comparability": "scenario"
+      },
+      "warnings": [
+        "CASH_DIVERGENCE",
+        "PAYOUT_DERIVED",
+        "PROXY_PATH",
+        "CASH_PROXY_UNINDEPENDENT",
+        "DISCOUNT_FLOOR_APPLIED"
+      ],
+      "reasons": []
+    },
+    "91419": {
+      "ticker": "SJM",
+      "status": "ok",
+      "value": 62.9,
+      "marginOfSafety": null,
+      "inputs": {
+        "pointEstimateAllowed": false,
+        "comparability": "scenario"
+      },
+      "warnings": [
+        "SHORT_HISTORY",
+        "NORMALIZED_EPS",
+        "REGIME_UNCERTAIN",
+        "CASH_PERIOD_LAG",
+        "BASE_TREND_ADJUSTED",
+        "PROXY_PATH",
+        "DISCOUNT_FLOOR_APPLIED"
+      ],
+      "reasons": []
+    },
+    "91440": {
+      "ticker": "SNA",
+      "status": "ok",
+      "value": 109.04,
+      "marginOfSafety": null,
+      "inputs": {
+        "pointEstimateAllowed": false,
+        "comparability": "scenario"
+      },
+      "warnings": [
+        "PAYOUT_DERIVED",
+        "FUNDING_ROE_LEVEL_ONLY",
+        "DISCOUNT_FLOOR_APPLIED"
+      ],
+      "reasons": []
+    },
+    "96021": {
+      "ticker": "SYY",
+      "status": "ok",
+      "value": 17.97,
+      "marginOfSafety": null,
+      "inputs": {
+        "pointEstimateAllowed": false,
+        "comparability": "scenario"
+      },
+      "warnings": [
+        "CASH_DIVERGENCE",
+        "REGIME_UNCERTAIN",
+        "PAYOUT_DERIVED",
+        "BASE_TREND_ADJUSTED",
+        "FUNDING_ROE_LEVEL_ONLY",
+        "DISCOUNT_FLOOR_APPLIED"
+      ],
+      "reasons": []
+    },
+    "97476": {
+      "ticker": "TXN",
+      "status": "ok",
+      "value": 39.32,
+      "marginOfSafety": null,
+      "inputs": {
+        "pointEstimateAllowed": false,
+        "comparability": "scenario"
+      },
+      "warnings": [
+        "CASH_DIVERGENCE",
+        "PERSISTENT_STEP_BASE",
+        "PAYOUT_DERIVED",
+        "BASE_TREND_ADJUSTED",
+        "FUNDING_ROE_LEVEL_ONLY",
+        "DISCOUNT_FLOOR_APPLIED"
+      ],
+      "reasons": []
+    },
+    "106040": {
+      "ticker": "WDC",
+      "status": "ok",
+      "value": 10.73,
+      "marginOfSafety": null,
+      "inputs": {
+        "pointEstimateAllowed": false,
+        "comparability": "scenario"
+      },
+      "warnings": [
+        "CASH_DIVERGENCE",
+        "PERSISTENT_STEP_BASE",
+        "MODEL_DISAGREEMENT",
+        "PAYOUT_DERIVED",
+        "BASE_TREND_ADJUSTED",
+        "REINVESTMENT_QUALITY",
+        "GROWTH_EXCEEDS_FUNDING_ROE",
+        "DISCOUNT_FLOOR_APPLIED"
+      ],
+      "reasons": []
+    },
+    "217346": {
+      "ticker": "TXT",
+      "status": "ok",
+      "value": 22.09,
+      "marginOfSafety": null,
+      "inputs": {
+        "pointEstimateAllowed": false,
+        "comparability": "scenario"
+      },
+      "warnings": [
+        "CASH_DIVERGENCE",
+        "MODEL_DISAGREEMENT",
+        "PAYOUT_DERIVED",
+        "FUNDING_ROE_LEVEL_ONLY",
+        "DISCOUNT_FLOOR_APPLIED"
+      ],
+      "reasons": []
+    },
+    "315213": {
+      "ticker": "RHI",
+      "status": "ok",
+      "value": 47.22,
+      "marginOfSafety": null,
+      "inputs": {
+        "pointEstimateAllowed": false,
+        "comparability": "scenario"
+      },
+      "warnings": [
+        "PERSISTENT_STEP_BASE",
+        "PAYOUT_DERIVED",
+        "BASE_TREND_ADJUSTED",
+        "FUNDING_ROE_LEVEL_ONLY",
+        "DISCOUNT_FLOOR_APPLIED"
+      ],
+      "reasons": []
+    },
+    "319201": {
+      "ticker": "KLAC",
+      "status": "ok",
+      "value": 79.16,
+      "marginOfSafety": null,
+      "inputs": {
+        "pointEstimateAllowed": false,
+        "comparability": "scenario"
+      },
+      "warnings": [
+        "SHORT_HISTORY",
+        "CASH_DIVERGENCE",
+        "CASH_PERIOD_LAG",
+        "PAYOUT_DERIVED",
+        "FUNDING_ROE_LEVEL_ONLY",
+        "DISCOUNT_FLOOR_APPLIED"
+      ],
+      "reasons": []
+    },
+    "707549": {
+      "ticker": "LRCX",
+      "status": "ok",
+      "value": 47.29,
+      "marginOfSafety": null,
+      "inputs": {
+        "pointEstimateAllowed": false,
+        "comparability": "comparable"
+      },
+      "warnings": [
+        "SHORT_HISTORY",
+        "CASH_DIVERGENCE",
+        "NORMALIZED_EPS",
+        "PERSISTENT_STEP_BASE",
+        "PAYOUT_DERIVED",
+        "DISCOUNT_FLOOR_APPLIED"
+      ],
+      "reasons": []
+    },
+    "728535": {
+      "ticker": "JBHT",
+      "status": "ok",
+      "value": 72.68,
+      "marginOfSafety": null,
+      "inputs": {
+        "pointEstimateAllowed": false,
+        "comparability": "scenario"
+      },
+      "warnings": [
+        "CASH_DIVERGENCE",
+        "PERSISTENT_STEP_BASE",
+        "MODEL_DISAGREEMENT",
+        "PAYOUT_DERIVED",
+        "BASE_TREND_ADJUSTED",
+        "REINVESTMENT_QUALITY",
+        "CASH_SHORTFALL",
+        "DISCOUNT_FLOOR_APPLIED"
+      ],
+      "reasons": []
+    },
+    "791907": {
+      "ticker": "LLTC",
+      "status": "ok",
+      "value": 18.04,
+      "marginOfSafety": null,
+      "inputs": {
+        "pointEstimateAllowed": false,
+        "comparability": "scenario"
+      },
+      "warnings": [
+        "SHORT_HISTORY",
+        "CASH_DIVERGENCE",
+        "CASH_PERIOD_LAG",
+        "MODEL_DISAGREEMENT",
+        "PAYOUT_DERIVED",
+        "REINVESTMENT_QUALITY",
+        "DISCOUNT_FLOOR_APPLIED"
+      ],
+      "reasons": []
+    },
+    "816761": {
+      "ticker": "TDC",
+      "status": "ok",
+      "value": 13.49,
+      "marginOfSafety": null,
+      "inputs": {
+        "pointEstimateAllowed": false,
+        "comparability": "scenario"
+      },
+      "warnings": [
+        "SHORT_HISTORY",
+        "NO_WINDOW_ZERO_START",
+        "CASH_DIVERGENCE",
+        "CASH_MIDPOINT",
+        "NORMALIZED_EPS",
+        "MODEL_DISAGREEMENT",
+        "PAYOUT_DERIVED",
+        "FUNDING_ROE_LEVEL_ONLY",
+        "DISCOUNT_FLOOR_APPLIED"
+      ],
+      "reasons": []
+    },
+    "823768": {
+      "ticker": "WM",
+      "status": "ok",
+      "value": 25,
+      "marginOfSafety": null,
+      "inputs": {
+        "pointEstimateAllowed": false,
+        "comparability": "scenario"
+      },
+      "warnings": [
+        "CASH_DIVERGENCE",
+        "REGIME_UNCERTAIN",
+        "PROXY_PATH",
+        "DISCOUNT_FLOOR_APPLIED"
+      ],
+      "reasons": []
+    },
+    "833444": {
+      "ticker": "TYC",
+      "status": "ok",
+      "value": 27.1,
+      "marginOfSafety": null,
+      "inputs": {
+        "pointEstimateAllowed": false,
+        "comparability": "scenario"
+      },
+      "warnings": [
+        "CASH_DIVERGENCE",
+        "CASH_MIDPOINT",
+        "NORMALIZED_EPS",
+        "REGIME_UNCERTAIN",
+        "MODEL_DISAGREEMENT",
+        "BASE_TREND_ADJUSTED",
+        "PROXY_PATH",
+        "CASH_SHORTFALL",
+        "DISCOUNT_FLOOR_APPLIED"
+      ],
+      "reasons": []
+    },
+    "865752": {
+      "ticker": "MNST",
+      "status": "ok",
+      "value": 22.72,
+      "marginOfSafety": null,
+      "inputs": {
+        "pointEstimateAllowed": false,
+        "comparability": "scenario"
+      },
+      "warnings": [
+        "SHORT_HISTORY",
+        "NO_WINDOW_ZERO_START",
+        "STALE_DATA",
+        "PAYOUT_DERIVED",
+        "FUNDING_ROE_LEVEL_ONLY",
+        "DISCOUNT_FLOOR_APPLIED"
+      ],
+      "reasons": []
+    },
+    "1001250": {
+      "ticker": "EL",
+      "status": "ok",
+      "value": 72.77,
+      "marginOfSafety": null,
+      "inputs": {
+        "pointEstimateAllowed": false,
+        "comparability": "scenario"
+      },
+      "warnings": [
+        "CAPPED_GROWTH",
+        "SHORT_HISTORY",
+        "PERSISTENT_STEP_BASE",
+        "CASH_PERIOD_LAG",
+        "PAYOUT_DERIVED",
+        "BASE_TREND_ADJUSTED",
+        "FUNDING_ROE_LEVEL_ONLY",
+        "DISCOUNT_FLOOR_APPLIED"
+      ],
+      "reasons": []
+    },
+    "1011006": {
+      "ticker": "YHOO",
+      "status": "ok",
+      "value": 3.54,
+      "marginOfSafety": null,
+      "inputs": {
+        "pointEstimateAllowed": false,
+        "comparability": "non-comparable"
+      },
+      "warnings": [
+        "SHORT_HISTORY",
+        "NO_WINDOW_ZERO_START",
+        "CASH_DIVERGENCE",
+        "NORMALIZED_EPS",
+        "MODEL_DISAGREEMENT",
+        "TINY_PRICED_BASE",
+        "PAYOUT_DERIVED",
+        "FUNDING_ROE_LEVEL_ONLY",
+        "GROWTH_EXCEEDS_FUNDING_ROE",
+        "DISCOUNT_FLOOR_APPLIED"
+      ],
+      "reasons": []
+    },
+    "1067701": {
+      "ticker": "URI",
+      "status": "ok",
+      "value": 166.43,
+      "marginOfSafety": null,
+      "inputs": {
+        "pointEstimateAllowed": false,
+        "comparability": "scenario"
+      },
+      "warnings": [
+        "CAPPED_GROWTH",
+        "SHORT_HISTORY",
+        "CASH_DIVERGENCE",
+        "CASH_MIDPOINT",
+        "NORMALIZED_EPS",
+        "PERSISTENT_STEP_BASE",
+        "MODEL_DISAGREEMENT",
+        "PAYOUT_DERIVED",
+        "BASE_TREND_ADJUSTED",
+        "PROXY_PATH",
+        "CASH_PROXY_UNINDEPENDENT",
+        "DISCOUNT_FLOOR_APPLIED"
+      ],
+      "reasons": []
+    },
+    "1124198": {
+      "ticker": "FLR",
+      "status": "ok",
+      "value": 44.44,
+      "marginOfSafety": null,
+      "inputs": {
+        "pointEstimateAllowed": false,
+        "comparability": "comparable"
+      },
+      "warnings": [
+        "REGIME_UNCERTAIN",
+        "PAYOUT_DERIVED",
+        "DISCOUNT_FLOOR_APPLIED"
+      ],
+      "reasons": []
+    },
+    "1413329": {
+      "ticker": "PM",
+      "status": "ok",
+      "value": 72.35,
+      "marginOfSafety": null,
+      "inputs": {
+        "pointEstimateAllowed": false,
+        "comparability": "scenario"
+      },
+      "warnings": [
+        "PAYOUT_DERIVED",
+        "PROXY_PATH",
+        "CASH_PROXY_UNINDEPENDENT",
+        "DISCOUNT_FLOOR_APPLIED"
+      ],
+      "reasons": []
+    },
+    "1442145": {
+      "ticker": "VRSK",
+      "status": "ok",
+      "value": 56.89,
+      "marginOfSafety": null,
+      "inputs": {
+        "pointEstimateAllowed": false,
+        "comparability": "scenario"
+      },
+      "warnings": [
+        "CAPPED_GROWTH",
+        "SHORT_HISTORY",
+        "PERSISTENT_STEP_BASE",
+        "PAYOUT_DERIVED",
+        "BASE_TREND_ADJUSTED",
+        "PROXY_PATH",
+        "CASH_PROXY_UNINDEPENDENT",
+        "DISCOUNT_FLOOR_APPLIED"
+      ],
+      "reasons": []
+    },
+    "1633917": {
+      "ticker": "PYPL",
+      "status": "ok",
+      "value": 7.36,
+      "marginOfSafety": null,
+      "inputs": {
+        "pointEstimateAllowed": false,
+        "comparability": "scenario"
+      },
+      "warnings": [
+        "SHORT_HISTORY",
+        "NO_WINDOW_ZERO_START",
+        "CASH_DIVERGENCE",
+        "CASH_MIDPOINT",
+        "MODEL_DISAGREEMENT",
+        "PAYOUT_DERIVED",
+        "FUNDING_ROE_LEVEL_ONLY",
+        "DISCOUNT_FLOOR_APPLIED"
+      ],
+      "reasons": []
+    },
+    "1637459": {
+      "ticker": "KHC",
+      "status": "ok",
+      "value": 0.27,
+      "marginOfSafety": null,
+      "inputs": {
+        "pointEstimateAllowed": false,
+        "comparability": "non-comparable"
+      },
+      "warnings": [
+        "SHORT_HISTORY",
+        "NO_WINDOW_ZERO_START",
+        "NORMALIZED_EPS",
+        "OWNER_BASE_GAP",
+        "CASH_UNAVAILABLE",
+        "ROUTE_UNVERIFIED",
+        "TINY_PRICED_BASE",
+        "PROXY_PATH",
+        "DISCOUNT_FLOOR_APPLIED"
+      ],
+      "reasons": []
+    },
+    "1645590": {
+      "ticker": "HPE",
+      "status": "ok",
+      "value": 15.75,
+      "marginOfSafety": null,
+      "inputs": {
+        "pointEstimateAllowed": false,
+        "comparability": "scenario"
+      },
+      "warnings": [
+        "SHORT_HISTORY",
+        "NO_WINDOW_ZERO_START",
+        "STALE_DATA",
+        "CASH_DIVERGENCE",
+        "CASH_MIDPOINT",
+        "MODEL_DISAGREEMENT",
+        "PAYOUT_DERIVED",
+        "FUNDING_ROE_LEVEL_ONLY",
+        "DISCOUNT_FLOOR_APPLIED"
+      ],
+      "reasons": []
+    },
+    "1652044": {
+      "ticker": "GOOG",
+      "status": "ok",
+      "value": 220.25,
+      "marginOfSafety": null,
+      "inputs": {
+        "pointEstimateAllowed": false,
+        "comparability": "scenario"
+      },
+      "warnings": [
+        "SHORT_HISTORY",
+        "NO_WINDOW_ZERO_START",
+        "STALE_DATA",
+        "OWNER_BASE_GAP",
+        "BASE_HISTORY_SHORT",
+        "PAYOUT_DERIVED",
+        "FUNDING_ROE_LEVEL_ONLY",
+        "DISCOUNT_FLOOR_APPLIED"
+      ],
+      "reasons": []
+    },
+    "1730168": {
+      "ticker": "AVGO",
+      "status": "refused",
+      "value": null,
+      "marginOfSafety": null,
+      "inputs": {
+        "pointEstimateAllowed": false,
+        "comparability": null
+      },
+      "warnings": [],
+      "reasons": [
+        "V4_RESEARCH_INPUT_MISSING"
+      ]
+    }
+  }
+}

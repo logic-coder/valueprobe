@@ -1,10 +1,10 @@
-import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 
 const read = (path) => JSON.parse(readFileSync(path, 'utf8'))
 const report = read('scripts/research/v4-refused-root-cause-2026-12-22.json')
 const artifact = read('public/data/intrinsic/v4.json')
+const FROZEN_ARTIFACT_SHA256 = 'c41e9c7262e338cf7a69f5ceda9ae317dcde2ff8e22c345d934cf952ec58f967'
 
 describe('v4 refusal root-cause ledger', () => {
   it('has a mutually exclusive partition that sums to the published refused count', () => {
@@ -36,9 +36,8 @@ describe('v4 refusal root-cause ledger', () => {
     expect(report.probes.sbcAdjustedCash.summary).toMatchObject({ testedEntries: 888, testedCashConflictRows: 0, untestedCashConflictRows: 0, valueShiftOver10Pct: 660, cashConflictCleared: 0, cashConflictClearedPointEstimate: 0, cashConflictStillRefused: 0 })
   })
 
-  it('pins the report to the exact v4 artifact bytes it describes', () => {
-    const actual = createHash('sha256').update(readFileSync('public/data/intrinsic/v4.json')).digest('hex')
-    expect(report.artifact.sha256).toBe(actual)
+  it('keeps the report pinned to the 2026-12-24 v4 artifact it describes', () => {
+    expect(report.artifact.sha256).toBe(FROZEN_ARTIFACT_SHA256)
     expect(report.artifact.policyHash).toBe(artifact.policyHash)
   })
 })

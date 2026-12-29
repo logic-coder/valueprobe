@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { discountRateDescriptionKey } from '../../src/lib/discountCopy'
+import { V4_POLICY } from '../../src/lib/valuationV4'
 
 const json = (path) => JSON.parse(readFileSync(path, 'utf8'))
 const v4 = json('public/data/intrinsic/v4.json')
@@ -13,11 +14,15 @@ describe('discount-rate help follows the policy that produced the entry', () => 
     const jpm = v4.entries['NYSE:JPM']
     expect(jpm.status).toBe('ok')
     const rate = jpm.inputs.rate
-    expect(rate.yieldPct).toBe(4.98)
-    expect(rate.equityPremium).toBe(6)
-    expect(jpm.inputs.discountRate).toBeCloseTo(10.98, 6)
-    expect(rate.requiredReturnPct).toBeCloseTo(10.98, 6)
-    expect(Math.ceil(rate.yieldPct) + rate.equityPremium).toBe(11)
+    expect(Number.isFinite(rate.yieldPct)).toBe(true)
+    expect(rate.equityPremium).toBe(V4_POLICY.equityPremium)
+    const requiredReturn = rate.yieldPct + rate.equityPremium
+    const expectedDiscount = Math.max(V4_POLICY.discountFloor, Math.min(V4_POLICY.discountMax, requiredReturn))
+    expect(rate.requiredReturnPct).toBeCloseTo(requiredReturn, 4)
+    expect(jpm.inputs.discountRate).toBeCloseTo(expectedDiscount, 4)
+    const continuous = (yieldPct) => Math.max(V4_POLICY.discountFloor, Math.min(V4_POLICY.discountMax, yieldPct + V4_POLICY.equityPremium))
+    expect(continuous(4.2)).toBeCloseTo(10.2, 6)
+    expect(continuous(4.2)).not.toBe(Math.ceil(4.2) + V4_POLICY.equityPremium)
     expect(discountRateDescriptionKey(v4.policyVersion)).toBe('discount_rate_desc_v4')
     expect(discountRateDescriptionKey('v3')).toBe('discount_rate_desc_v3')
     expect(discountRateDescriptionKey(undefined)).toBe('discount_rate_desc_v4')

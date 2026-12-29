@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { PRODUCTION_SIGNAL_RULE } from '../../src/lib/comparisonEligibility.js'
+import { isPublishReady, releaseDigest } from '../../scripts/lib/publish-gate.mjs'
 import { verifySignalPolicy } from '../../scripts/signal-policy.mjs'
 const read = (p) => JSON.parse(readFileSync(p, 'utf8'))
 const sha = (p) => createHash('sha256').update(readFileSync(p)).digest('hex')
@@ -44,21 +45,25 @@ describe('SPY 2011 untouched V4.4 one-shot pre-registration and result', () => {
 describe('post-result governance action', () => {
   const signals = read('public/data/signals.json')
   const publish = read('public/data/publish.json')
+  const artifact = read('public/data/intrinsic/v4.json')
+  const manifest = read('public/data/manifest.json')
   const action = read('scripts/research/v4-v44-spy2011-post-result-action-2026-12-22.json')
   const refresh = read('scripts/research/v4-v44-unit-refresh-sweep-2026-12-22.json')
   const label = read('scripts/research/v4-refused-label-correction-2026-12-22.json')
   const epsRecovery = read('scripts/research/v4-v44-eps-recovery-2026-12-22.json')
-  it('keeps screening paused after the route-evidence rebuild and exposes the rebuilt 47-signal reference list', () => {
+  it('keeps screening paused after the route-evidence rebuild and exposes the rebuilt last-qualified reference list', () => {
     expect(signals.state).toBe('paused')
     expect(signals.policy.id).toBe('screeningPaused-noQualifiedRule')
-    expect(signals.summary).toMatchObject({ signals: 0, retainedSignals: 47 })
+    expect(signals.summary).toMatchObject({ signals: 0 })
+    expect(signals.summary.retainedSignals).toBe(signals.lastQualified.rows.length)
     expect(signals.lastQualified.state).toBe('active')
-    expect(signals.lastQualified.rows).toHaveLength(47)
-    expect(signals.lastQualified.rows.some((row) => row.symbol === 'NASDAQ:BPOP')).toBe(true)
+    expect(signals.lastQualified.rows).toHaveLength(signals.lastQualified.summary.signals)
     expect(action.after.state).toBe('paused')
     expect(label.before.signalsSha256).toBe(refresh.after.signalsSha256)
     expect(label.after.signalsSha256).toBe(epsRecovery.before.signalsSha256)
-    expect(publish).toMatchObject({ status: 'rebuilt', batch: '892f23ab6f6a5ef6f2e34139eb8531d314fe3448eb45ae50a970b0e20045cd52', previousBatch: 'b79ea1a12dc0f91480a1b30d7d18833a65ff3a1bd4ffc879cfd5a1ead5bbe608' })
+    expect(publish.status).not.toBe('blocked')
+    expect(publish.batch).toBe(releaseDigest(artifact, manifest))
+    expect(isPublishReady(publish, artifact, manifest)).toBe(true)
     expect(publish.partial).toHaveLength(0)
     expect(verifySignalPolicy(process.cwd())).toMatchObject({ ok: true, state: 'paused' })
     expect(score.decision).toBe('retain-v3')

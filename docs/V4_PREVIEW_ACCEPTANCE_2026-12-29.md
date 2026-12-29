@@ -2,6 +2,8 @@
 
 状态：**本地验收完成，公开主张仍是 `research-preview`；未推送、未部署。** 内部一致性通过，但按验收日的日期，本批 1119 条报价全部超过 7 天，因此决定暂缓推送。
 
+> 后续更新（2026-12-29 晚）：报价/利率刷新后的二次验收与发布收尾见 [V4_PREVIEW_RELEASE_WRAPUP_2026-12-29.md](V4_PREVIEW_RELEASE_WRAPUP_2026-12-29.md)。本记录的“本次不推送”是首轮验收决定，已被该发布收尾批次替代；本文件保留为历史记录。
+
 ## 1. 验收对象
 
 - 用 `VITE_BASE=/valueprobe/`、`VITE_TRANSPORT=direct` 和 `VITE_SITE_URL=https://logic-coder.github.io/valueprobe/` 构建拟发布 `dist/`。

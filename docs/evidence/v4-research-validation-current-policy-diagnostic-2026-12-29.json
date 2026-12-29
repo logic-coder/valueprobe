@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "role": "v4-research-validation-current-policy-diagnostic",
+  "generatedAt": "2026-12-29",
+  "evidenceUse": "diagnostic-only",
+  "confirmatory": false,
+  "notValidation": true,
+  "publicClaimEffect": "none",
+  "currentPolicySha256": "04c9ce7719231358738ca61b12d69c196af325e1617569d114110a711d528be4",
+  "historicalReport": {
+    "path": "public/research/v4-research-validation.json",
+    "sha256": "ead25c26aca36e7b1e786b2b5196de3b01e26dbabd2080079c0bb279a304ead9",
+    "policySha256": "bfd058cfcdb72883f7ce297910c5657b0a52046020f73c197431fffde7accda5"
+  },
+  "frozenPolicyReplay": {
+    "path": "scripts/research/v4-evidence/v4-research-validation-frozen-policy-bfd058cf.json",
+    "sha256": "8235795bff37f298c6ce26ad315092b7c870c9bc8f9221e84eb065ee85b49e4d",
+    "policySha256": "bfd058cfcdb72883f7ce297910c5657b0a52046020f73c197431fffde7accda5"
+  },
+  "currentReport": {
+    "status": "blocked",
+    "promoted": false,
+    "blockers": [
+      "V4_RESEARCH_PRIMARY_MARGIN_NOT_MET",
+      "V4_RESEARCH_SAMPLE_INSUFFICIENT"
+    ]
+  },
+  "changedHoldoutValues": [
+    {
+      "cik": 1011006,
+      "ticker": "YHOO",
+      "field": "symmetricBlend.fairValue",
+      "historical": 3.54,
+      "current": 3.58
+    },
+    {
+      "cik": 1011006,
+      "ticker": "YHOO",
+      "field": "symmetricBlend.modelValue",
+      "historical": 3.54,
+      "current": 3.58
+    },
+    {
+      "cik": 106040,
+      "ticker": "WDC",
+      "field": "symmetricBlend.fairValue",
+      "historical": 10.73,
+      "current": 15.26
+    },
+    {
+      "cik": 106040,
+      "ticker": "WDC",
+      "field": "symmetricBlend.modelValue",
+      "historical": 10.73,
+      "current": 15.26
+    }
+  ],
+  "changedHoldoutValueCount": 4,
+  "note": "Diagnostic only. It rescored the sealed holdout with the current working-tree policy to show what would change if the historical report were recomputed today. The committed historical report remains bound to its frozen policy and is replayed with the frozen values; this file is not a validation result, is not release evidence, and must not replace or be merged into the historical report."
+}

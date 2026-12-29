@@ -12,6 +12,9 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..')
 export const NLY_EVIDENCE_PATH = 'scripts/research/v4-evidence/v4-residual-income-nly-sec-first-filed-cashfacts-2026-12-28.json'
 export const NLY_PROVISIONAL_PATH = 'docs/evidence/v4-residual-income-nly-cash-provisional-2026-12-28.json'
 const V4_PATH = 'public/data/intrinsic/v4.json'
+// The series was derived against the 2026-12-24 v4 artifact. Its source hashes
+// are frozen evidence, not pointers to the current publication batch.
+const FROZEN_V4_SHA256 = 'c41e9c7262e338cf7a69f5ceda9ae317dcde2ff8e22c345d934cf952ec58f967'
 const LEDGER_PATH = 'scripts/research/v4-residual-income-global-prospective-ledger-2026-12-26.json'
 const CASH_PER_SHARE_PATH = 'docs/evidence/v4-residual-income-cash-per-share-2026-12-26.json'
 const readText = (path) => readFileSync(resolve(ROOT, path), 'utf8')
@@ -57,7 +60,7 @@ export function buildNlyCashProvisional () {
     acceptedAt: '2026-12-28T01:34:17.000Z',
     symbol: evidence.symbol,
     cik: evidence.cik,
-    source: { evidence: NLY_EVIDENCE_PATH, evidenceSha256: sha(evidenceText), v4: V4_PATH, v4Sha256: sha(readText(V4_PATH)), ledger: LEDGER_PATH, ledgerSha256: sha(readText(LEDGER_PATH)), mainDerived: CASH_PER_SHARE_PATH, mainDerivedSha256: sha(readText(CASH_PER_SHARE_PATH)) },
+    source: { evidence: NLY_EVIDENCE_PATH, evidenceSha256: sha(evidenceText), v4: V4_PATH, v4Sha256: FROZEN_V4_SHA256, ledger: LEDGER_PATH, ledgerSha256: sha(readText(LEDGER_PATH)), mainDerived: CASH_PER_SHARE_PATH, mainDerivedSha256: sha(readText(CASH_PER_SHARE_PATH)) },
     entryShares: evidence.entryShares,
     method: 'For fiscal 2016-2025 use the first-filed 10-K annual operating cash flow and direct MSR purchase cash outflow. FY2016 OCF is the original NetCashProvidedByUsedInOperatingActivitiesContinuingOperations value; FY2017-2025 from NetCashProvidedByUsedInOperatingActivities. Capex = us-gaap:PaymentsToAcquireMortgageServicingRightsMSR (gross cash paid). Divide both USD totals by fixed latest pre-decision DEI shares; FCF=round4(rawOCF/share-rawCapex/share).',
     definitionWarning: 'NLY capex here = gross cash purchases of direct mortgage servicing rights (MSR), reported in investing activities as Payments on purchases of MSR. MSR is a long-lived contractual operating asset in NLY reporting segment; it is not generic property/equipment capex. This is a post-hoc outcome-unseen one-issuer definition extension, not comparable to the base21/ALLY series. Direct-MSR-only: does NOT include the separate FY2025 $32.24m Payments on purchases of interests in MSR or noncash Transfers/Sales.',

@@ -8,7 +8,8 @@ const read = (path) => JSON.parse(readFileSync(root + '/' + path, 'utf8'))
 const v3 = read('public/data/intrinsic/v3-current.json').entries
 const v4 = read('public/data/intrinsic/v4.json').entries
 const signals = read('public/data/signals.json')
-const qualifiedRows = signals.state === 'paused' ? signals.lastQualified.rows : signals.rows
+const qualifiedArtifact = signals.state === 'paused' ? signals.lastQualified : signals
+const qualifiedRows = qualifiedArtifact.rows
 const baselineSignals = read('scripts/research/baseline-2026-12-20/files/public/data/signals.json')
 
 // Independent implementation of the production rule (not calling the shared
@@ -58,9 +59,13 @@ describe('production signals match delivery and the independent rule', () => {
     const expected = Object.keys(v4).filter(independentlyEligible).sort()
     const actual = qualifiedRows.map((row) => row.symbol).sort()
     expect(actual).toEqual(expected)
-    expect(actual).toHaveLength(47)
     const legacy = new Set(baselineSignals.rows.map((row) => row.symbol))
-    expect(expected.filter((symbol) => !legacy.has(symbol))).toEqual(['NASDAQ:BPOP', 'NASDAQ:CTSH', 'NYSE:ANF', 'NYSE:DKS', 'NYSE:DVN', 'NYSE:OKE', 'NYSE:OVV', 'SHSE:601857'])
+    const current = new Set(expected)
+    const added = expected.filter((symbol) => !legacy.has(symbol))
+    const removed = [...legacy].filter((symbol) => !current.has(symbol)).sort()
+    expect([...qualifiedArtifact.legacyAccounting.added].sort()).toEqual(added)
+    expect(qualifiedArtifact.legacyAccounting.removed.map((row) => row.symbol).sort()).toEqual(removed)
+    expect(qualifiedArtifact.summary.signals).toBe(expected.length)
     expect(signals.summary.signals).toBe(signals.state === 'paused' ? 0 : expected.length)
     expect(signals.summary.retainedSignals ?? expected.length).toBe(expected.length)
   })
@@ -104,8 +109,8 @@ describe('production signals match delivery and the independent rule', () => {
         hidden += 1
       }
     }
-    expect(comparable).toBe(197)
-    expect(hidden).toBe(1119 - 197)
+    expect(comparable + hidden).toBe(Object.keys(summary).length)
+    expect(Object.keys(summary).sort()).toEqual(Object.keys(v4).sort())
   })
 
   it('pins the named samples from the remediation handoff', () => {

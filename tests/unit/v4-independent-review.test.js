@@ -151,7 +151,7 @@ describe('independent review repair acceptance', () => {
     const value = valueOf(raw)
     expect(value.inputs.reportingCurrency).toBe('CNY')
     expect(value.inputs.valuationCurrency).toBe('CNY')
-    expect(value.inputs.rate).toMatchObject({ currency: 'CNY', yieldPct: 1.5054, source: 'snapshot', proxy: null, equityPremium: 6, floorPct: 10, floorApplied: true })
+    expect(value.inputs.rate).toMatchObject({ currency: 'CNY', yieldPct: artifact.rates.CNY.value, source: 'snapshot', proxy: null, equityPremium: 6, floorPct: 10, floorApplied: true })
     expect(value.inputs.discountRate).toBe(10)
     expect(value.warnings).toContain('DISCOUNT_FLOOR_APPLIED')
     const missing = valueOf(raw, { ...artifact.rates, CNY: null })

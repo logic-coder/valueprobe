@@ -570,7 +570,7 @@ export function validateV4ResearchArtifact (report) {
   return { valid: issues.length === 0, issues: [...new Set(issues)] }
 }
 
-export function buildV4ResearchValidation (panel, { riskBudget = null, holdoutPanel = null, scoreTenYearHoldout = null } = {}) {
+export function buildV4ResearchValidation (panel, { riskBudget = null, holdoutPanel = null, scoreTenYearHoldout = null, releaseCandidatePolicySha256 = POLICY_V4_HASH } = {}) {
   const contract = validateV4ResearchPanel(panel)
   const base = {
     schemaVersion: V4_RESEARCH_ARTIFACT_SCHEMA_VERSION,
@@ -578,7 +578,7 @@ export function buildV4ResearchValidation (panel, { riskBudget = null, holdoutPa
     policyVersion: V4_RESEARCH_POLICY.version,
     protocolVersion: V4_RESEARCH_PROTOCOL.version,
     protocolHash: v4ResearchProtocolHash(),
-    releaseCandidatePolicySha256: POLICY_V4_HASH,
+    releaseCandidatePolicySha256,
     officialBaseline: V4_RESEARCH_PROTOCOL.officialBaseline,
     release: V4_RESEARCH_PROTOCOL.release,
     promoted: false,

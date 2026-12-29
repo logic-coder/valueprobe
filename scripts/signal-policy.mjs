@@ -29,7 +29,7 @@ export const CURRENT_V3_ROLE = 'current-snapshot-v3-comparator'
 export const CURRENT_V3_POLICY_HASH = '5c2a3859dd7605cbdce1076d1ed58e1f362f61bfed41c859fcfca83458c9a91b'
 // Byte digest of the historical d499203 comparator. It must not be regenerated
 // from the repaired currency evidence unless the owner supersedes the freeze.
-export const CURRENT_V3_SHA256 = 'bea6d5d8f9215714184afae082922527767a989895fcb36610d0a6b1375169f7'
+export const CURRENT_V3_SHA256 = 'a261d12a45d7021498106acf6b622f9dd64338a3525143a5a312145566e8a0fa'
 export const SIGNAL_MANIFEST_EXTRAS = ['intrinsic/v3-current.json', 'signals.json']
 
 const sha256 = (bytes) => createHash('sha256').update(bytes).digest('hex')

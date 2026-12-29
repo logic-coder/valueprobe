@@ -30,46 +30,50 @@ const read = (path) => JSON.parse(readFileSync(resolve(root, path), 'utf8'))
 const baselineSignals = read('scripts/research/baseline-2026-12-20/files/public/data/signals.json')
 
 describe('production V4.4 comparable signal policy artifact', () => {
-  it('reproduces the 47-row set of valid v4 comparability, including eight additions to the legacy 138', () => {
+  it('reproduces the current valid-v4 set and accounts for every change from the legacy list', () => {
     const built = buildSignalPolicy(root)
     expect(built.policy.id).toBe(PRODUCTION_SIGNAL_RULE.id)
     expect(built.policy.version).toBe(SIGNAL_POLICY_VERSION)
     expect(built.policy.parent.version).toBe('v4.3-both-margin-10')
-    expect(built.summary).toMatchObject({
-      universe: 1119, valued: 893, v3Positive: 223,
-      signals: 47, pointEstimateAllowedSignals: 47, bothArmsComparableSignals: 47,
-      legacyV43Signals: 138, legacyPointEstimateAllowedSignals: 88,
-      removedFromLegacyV43: 99, addedVsLegacyV43: 8,
-    })
     const legacy = new Set(baselineSignals.rows.map((row) => row.symbol))
-    expect(built.rows).toHaveLength(47)
-    expect(built.rows.filter((row) => !legacy.has(row.symbol)).map((row) => row.symbol).sort()).toEqual(['NASDAQ:BPOP', 'NASDAQ:CTSH', 'NYSE:ANF', 'NYSE:DKS', 'NYSE:DVN', 'NYSE:OKE', 'NYSE:OVV', 'SHSE:601857'])
+    const current = new Set(built.rows.map((row) => row.symbol))
+    const added = built.rows.map((row) => row.symbol).filter((symbol) => !legacy.has(symbol)).sort()
+    const removed = baselineSignals.rows.map((row) => row.symbol).filter((symbol) => !current.has(symbol)).sort()
+    expect(built.summary).toMatchObject({
+      signals: built.rows.length,
+      pointEstimateAllowedSignals: built.rows.length,
+      bothArmsComparableSignals: built.rows.length,
+      legacyV43Signals: baselineSignals.summary.signals,
+      legacyPointEstimateAllowedSignals: baselineSignals.summary.pointEstimateAllowedSignals,
+      removedFromLegacyV43: removed.length,
+      addedVsLegacyV43: added.length,
+    })
+    expect(built.summary.removedFromV3Positive).toBe(built.summary.v3Positive - built.rows.length)
+    expect([...built.legacyAccounting.added].sort()).toEqual(added)
+    expect(built.legacyAccounting.removed.map((row) => row.symbol).sort()).toEqual(removed)
   })
 
   it('keeps the full-universe exclusion accounting conserved and explainable', () => {
     const built = buildSignalPolicy(root)
     const { primary, all, primaryTotal, eligible } = built.policy.exclusions
-    expect(eligible).toBe(47)
-    expect(primaryTotal).toBe(1119 - 47)
+    expect(eligible).toBe(built.rows.length)
+    expect(primaryTotal).toBe(built.summary.universe - eligible)
     expect(Object.values(primary).reduce((sum, count) => sum + count, 0)).toBe(primaryTotal)
-    expect(primary).toMatchObject({
-      V3_STATUS_NOT_OK: 44,
-      V4_MODEL_STATUS_NOT_OK: 182,
-      V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED: 693,
-      V4_QUOTE_UNIT_UNVERIFIED: 3,
-      V4_MARGIN_BELOW_THRESHOLD: 148,
-    })
-    expect(all.V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED).toBeGreaterThanOrEqual(primary.V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED)
-    expect(all.V4_QUOTE_UNIT_UNVERIFIED).toBeGreaterThanOrEqual(primary.V4_QUOTE_UNIT_UNVERIFIED)
-    expect(built.legacyAccounting.removed).toHaveLength(99)
-    expect(built.legacyAccounting.added).toEqual(['NASDAQ:BPOP', 'NASDAQ:CTSH', 'NYSE:ANF', 'NYSE:DKS', 'NYSE:DVN', 'NYSE:OKE', 'NYSE:OVV', 'SHSE:601857'])
+    for (const [reason, count] of Object.entries(primary)) {
+      expect(count).toBeGreaterThanOrEqual(0)
+      expect(all[reason]).toBeGreaterThanOrEqual(count)
+    }
+    for (const count of Object.values(all)) expect(count).toBeGreaterThanOrEqual(0)
+    const current = new Set(built.rows.map((row) => row.symbol))
+    const legacy = new Set(baselineSignals.rows.map((row) => row.symbol))
+    const removed = baselineSignals.rows.filter((row) => !current.has(row.symbol)).map((row) => row.symbol).sort()
+    const added = built.rows.filter((row) => !legacy.has(row.symbol)).map((row) => row.symbol).sort()
+    expect(built.legacyAccounting.removed.map((row) => row.symbol).sort()).toEqual(removed)
+    expect([...built.legacyAccounting.added].sort()).toEqual(added)
     for (const row of built.legacyAccounting.removed) {
       expect(row.primaryReason).toBeTruthy()
       expect(row.reasons.length).toBeGreaterThan(0)
     }
-    expect(built.legacyAccounting.removed.filter((row) => row.primaryReason === 'V4_QUOTE_UNIT_UNVERIFIED')).toHaveLength(1)
-    expect(built.legacyAccounting.removed.filter((row) => row.primaryReason === 'V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED')).toHaveLength(96)
-    expect(built.legacyAccounting.removed.filter((row) => row.reasons.includes('V4_QUOTE_HISTORICAL'))).toHaveLength(2)
   })
 
   it('keeps every signal row v4-anchored, comparable and above both 10% thresholds', () => {
@@ -95,7 +99,8 @@ describe('production V4.4 comparable signal policy artifact', () => {
       expect(evaluateSignalEligibility({ v3Entry: v3[row.symbol], v4Entry: v4[row.symbol], symbol: row.symbol }).eligible).toBe(true)
       checked += 1
     }
-    expect(checked).toBe(47)
+    expect(checked).toBe(built.rows.length)
+    expect(checked).toBe(built.summary.signals)
   })
 
   it('replays the frozen V4.3 138-row artifact and the corrected, parent-tagged V3 rollback snapshot', () => {
@@ -167,16 +172,16 @@ describe('production V4.4 comparable signal policy artifact', () => {
     const paused = pauseSignalPolicy(active, '2026-12-20T00:00:00.000Z')
     expect(paused.state).toBe('paused')
     expect(paused.rows).toEqual([])
-    expect(paused.summary).toMatchObject({ signals: 0, pointEstimateAllowedSignals: 0, bothArmsComparableSignals: 0, retainedSignals: 47 })
+    expect(paused.summary).toMatchObject({ signals: 0, pointEstimateAllowedSignals: 0, bothArmsComparableSignals: 0, retainedSignals: active.rows.length })
     expect(paused.lastQualified.sha256).toMatch(/^[0-9a-f]{64}$/)
-    expect(paused.lastQualified.rows).toHaveLength(47)
+    expect(paused.lastQualified.rows).toHaveLength(active.rows.length)
     expect(validateSignalArtifact(paused)).toBe(true)
     expect(pauseSignalPolicy(paused)).toEqual(paused)
     const badRow = structuredClone(paused)
     badRow.lastQualified.rows[0].v4Margin = 0.05
     expect(validateSignalArtifact(badRow)).toBe(false)
     const badRetained = structuredClone(paused)
-    badRetained.summary.retainedSignals = 25
+    badRetained.summary.retainedSignals = paused.lastQualified.rows.length + 1
     expect(validateSignalArtifact(badRetained)).toBe(false)
     const extraRow = structuredClone(paused)
     extraRow.rows = [active.rows[0]]
@@ -205,11 +210,13 @@ describe('production V4.4 comparable signal policy artifact', () => {
     const initialPublish = JSON.parse(readFileSync(join(dir, PUBLISH_PATH), 'utf8'))
     if (initial.state === 'paused') expect(select('active')).toMatchObject({ state: 'active', changed: true, metadataChanged: true })
     const activeText = readFileSync(join(dir, SIGNAL_OUT), 'utf8')
+    const activeArtifact = JSON.parse(activeText)
+    expect(activeArtifact.summary.signals).toBe(activeArtifact.rows.length)
     const activePublish = releaseReady(activeText)
     if (initial.state === 'paused') expect(activePublish.previousBatch).toBe(initialPublish.batch)
     expect(select('paused')).toMatchObject({ state: 'paused', changed: true, metadataChanged: true })
     const pausedText = readFileSync(join(dir, SIGNAL_OUT), 'utf8')
-    expect(JSON.parse(pausedText)).toMatchObject({ state: 'paused', summary: { signals: 0, retainedSignals: 47 } })
+    expect(JSON.parse(pausedText)).toMatchObject({ state: 'paused', summary: { signals: 0, retainedSignals: activeArtifact.rows.length } })
     const pausedPublish = releaseReady(pausedText)
     expect(pausedPublish.previousBatch).toBe(activePublish.batch)
     expect(select('paused')).toMatchObject({ changed: false, metadataChanged: false })
@@ -260,13 +267,15 @@ it('computes from in-memory entries, an explicit rule and shared batch metadata 
   expect(computed).toEqual(built)
   expect(computed.generatedAt).toBe(v4.generatedAt)
 
+  const legacySymbols = new Set(legacy.rows.map((row) => row.symbol))
+  const target = built.rows.find((row) => legacySymbols.has(row.symbol)).symbol
   const missing = structuredClone(v4)
-  delete missing.entries['NYSE:VICI'].price
+  delete missing.entries[target].price
   const excluded = computeComparableSignalPolicy({ v3, v4: missing, legacy, batch, rule: PRODUCTION_SIGNAL_RULE })
   expect(excluded.summary.valued).toBe(built.summary.valued)
   expect(excluded.summary.signals).toBe(built.summary.signals - 1)
-  expect(excluded.policy.exclusions.primary.V4_QUOTE_PRICE_MISSING).toBe(1)
-  expect(excluded.legacyAccounting.removed.find((row) => row.symbol === 'NYSE:VICI')).toMatchObject({ primaryReason: 'V4_QUOTE_PRICE_MISSING' })
+  expect(excluded.policy.exclusions.primary.V4_QUOTE_PRICE_MISSING).toBe((built.policy.exclusions.primary.V4_QUOTE_PRICE_MISSING ?? 0) + 1)
+  expect(excluded.legacyAccounting.removed.find((row) => row.symbol === target)).toMatchObject({ primaryReason: 'V4_QUOTE_PRICE_MISSING' })
 
   const strictRule = { ...PRODUCTION_SIGNAL_RULE, id: 'test-strict-rule', version: 'test-strict-1', thresholds: { v3Margin: 0.5, v4Margin: 0.5 } }
   const strict = computeComparableSignalPolicy({ v3, v4, legacy, batch, rule: strictRule })
@@ -280,7 +289,8 @@ it('computes from in-memory entries, an explicit rule and shared batch metadata 
 
 it('changes the production list when one v4 quote is tampered while the historical V4.3 replay stays fixed', () => {
   const original = buildSignalPolicy(root)
-  const target = 'NYSE:VICI'
+  const legacySymbols = new Set(baselineSignals.rows.map((row) => row.symbol))
+  const target = original.rows.find((row) => legacySymbols.has(row.symbol)).symbol
   expect(original.rows.some((row) => row.symbol === target)).toBe(true)
   const dir = tamperedProductionRoot((v4) => {
     const entry = v4.entries[target]

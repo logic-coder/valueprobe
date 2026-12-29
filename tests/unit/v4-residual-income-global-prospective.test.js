@@ -84,8 +84,11 @@ describe('global residual-income post-reform prospective preregistration', () =>
     expect(protocol.disclosure.claimUpgrade).toContain('No immediate claim')
   })
 
-  it('rebuilds byte-for-byte from the new policy artifact and stays non-confirmatory', () => {
-    expect(checkGlobal()).toMatchObject({ ok: true, status: 'pre-registered-exploratory-awaiting-outcomes' })
+  it('keeps the frozen registration when the live artifact refreshes and stays non-confirmatory', () => {
+    const result = checkGlobal()
+    expect(result).toMatchObject({ ok: true, status: 'pre-registered-exploratory-awaiting-outcomes', sourceArtifactChanged: true })
+    expect(result.frozenV4Sha256).toBe(ledger.sources.v4.sha256)
+    expect(result.frozenV4Sha256).not.toBe(sha('public/data/intrinsic/v4.json'))
     const artifact = read('public/data/intrinsic/v4.json')
     expect(artifact.policyHash).toBe(POLICY_V4_HASH)
     expect(artifact.coverage.valued).toBe(937)

@@ -43,7 +43,7 @@ describe('explicit standardized bundle (W4)', () => {
     const raw = scaledMsft(2)
     const prepared = standardizeStock(raw)
     const baseline = valueBundle(prepared)
-    expect(contour(baseline)).toMatchObject({ value: 305.68, comparability: 'scenario', margin: null })
+    expect(contour(baseline)).toMatchObject({ comparability: 'scenario', margin: null })
     const roundTrip = JSON.parse(JSON.stringify(prepared))
     for (const bundle of [prepared, roundTrip, structuredClone(prepared), { ...roundTrip, annual: roundTrip.annual.slice() }]) {
       expect(contour(valueBundle(bundle))).toEqual(contour(baseline))

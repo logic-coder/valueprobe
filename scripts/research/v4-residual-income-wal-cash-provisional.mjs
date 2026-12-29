@@ -11,6 +11,9 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..')
 export const WAL_EVIDENCE_PATH = 'scripts/research/v4-evidence/v4-residual-income-wal-sec-first-filed-cashfacts-2026-12-26.json'
 export const WAL_PROVISIONAL_PATH = 'docs/evidence/v4-residual-income-wal-cash-provisional-2026-12-26.json'
 const V4_PATH = 'public/data/intrinsic/v4.json'
+// The series was derived against the 2026-12-24 v4 artifact. Its source hashes
+// are frozen evidence, not pointers to the current publication batch.
+const FROZEN_V4_SHA256 = 'c41e9c7262e338cf7a69f5ceda9ae317dcde2ff8e22c345d934cf952ec58f967'
 const LEDGER_PATH = 'scripts/research/v4-residual-income-global-prospective-ledger-2026-12-26.json'
 const CASH_PER_SHARE_PATH = 'docs/evidence/v4-residual-income-cash-per-share-2026-12-26.json'
 const readText = (path) => readFileSync(resolve(ROOT, path), 'utf8')
@@ -57,7 +60,7 @@ export function buildWalCashProvisional () {
     disposition: 'sensitivity-only-not-a-capex-extension',
     symbol: evidence.symbol,
     cik: evidence.cik,
-    source: { evidence: WAL_EVIDENCE_PATH, evidenceSha256: sha(evidenceText), v4: V4_PATH, v4Sha256: sha(readText(V4_PATH)), ledger: LEDGER_PATH, ledgerSha256: sha(readText(LEDGER_PATH)), mainDerived: CASH_PER_SHARE_PATH, mainDerivedSha256: sha(readText(CASH_PER_SHARE_PATH)) },
+    source: { evidence: WAL_EVIDENCE_PATH, evidenceSha256: sha(evidenceText), v4: V4_PATH, v4Sha256: FROZEN_V4_SHA256, ledger: LEDGER_PATH, ledgerSha256: sha(readText(LEDGER_PATH)), mainDerived: CASH_PER_SHARE_PATH, mainDerivedSha256: sha(readText(CASH_PER_SHARE_PATH)) },
     entryShares: evidence.entryShares,
     filingCrossCheck: evidence.filingCheck ?? null,
     method: 'For each fiscal year 2016-2025 use the first-filed 10-K annual-duration value for net cash from operating activities and PaymentsForProceedsFromProductiveAssets; divide totals by the fixed latest pre-decision EntityCommonStockSharesOutstanding. FCF is round4(rawOCF/share - rawCapex/share). This uses current entry shares, not historical weighted shares.',

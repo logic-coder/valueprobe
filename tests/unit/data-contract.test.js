@@ -214,7 +214,7 @@ describe('cross-listing report', () => {
     const icbc = artifact.crossListing.find((row) => row.id === 'ICBC')
     expect(icbc.status).toBe('aligned')
     expect(icbc.bridge.eps.diffPct).toBe(icbc.epsFxDiffPct)
-    expect(icbc.reasons).toEqual([])
+    expect(icbc.reasons).toEqual(Math.abs(icbc.bridge.discountRate.diffPp) >= 1 ? ['RATE_CURRENCY'] : [])
     expect(icbc.valueHInA).toBeCloseTo(icbc.valueH / icbc.fxToA, 4)
     const smic = artifact.crossListing.find((row) => row.id === 'SMIC')
     expect(smic.status).toBe('input-mismatch')
@@ -228,11 +228,11 @@ describe('cross-listing report', () => {
     const valued = artifact.crossListing.filter((row) => row.valueA != null && row.valueH != null)
     expect(valued.length).toBeGreaterThan(0)
     for (const row of valued) {
-      expect(row.bridge.discountRate.a, row.id).toBe(10)
-      expect(row.bridge.discountRate.h, row.id).toBe(10.98)
-      expect(row.bridge.discountRate.diffPp, row.id).toBe(-0.98)
       const a = artifact.entries[row.a]
       const h = artifact.entries[row.h]
+      expect(row.bridge.discountRate.a, row.id).toBe(a.inputs.discountRate)
+      expect(row.bridge.discountRate.h, row.id).toBe(h.inputs.discountRate)
+      expect(row.bridge.discountRate.diffPp, row.id).toBeCloseTo(a.inputs.discountRate - h.inputs.discountRate, 4)
       expect(a.inputs.valuationCurrency, row.id).toBe('CNY')
       expect(h.inputs.valuationCurrency, row.id).toBe('HKD')
     }

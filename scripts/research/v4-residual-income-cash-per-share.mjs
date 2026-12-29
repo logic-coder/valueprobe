@@ -15,6 +15,9 @@ import { buildNlyCashProvisional, NLY_EVIDENCE_PATH, NLY_PROVISIONAL_PATH } from
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..')
 export const CASH_PER_SHARE_PATH = 'docs/evidence/v4-residual-income-cash-per-share-2026-12-26.json'
 const V4_PATH = 'public/data/intrinsic/v4.json'
+// Derived per-share series are frozen to the 2026-12-24 v4 artifact, not to the
+// current publication batch that later quote refreshes install.
+const FROZEN_V4_SHA256 = 'c41e9c7262e338cf7a69f5ceda9ae317dcde2ff8e22c345d934cf952ec58f967'
 const LEDGER_PATH = 'scripts/research/v4-residual-income-global-prospective-ledger-2026-12-26.json'
 const PROTOCOL_PATH = 'scripts/research/v4-residual-income-global-prospective-protocol-2026-12-26.json'
 const readText = (path) => readFileSync(resolve(ROOT, path), 'utf8')
@@ -208,7 +211,7 @@ export function buildCashPerShare () {
       shareCapitalCoverage: SHARE_CAPITAL_COVERAGE_PATH,
       shareCapitalCoverageSha256: sha(readText(SHARE_CAPITAL_COVERAGE_PATH)),
       v4: V4_PATH,
-      v4Sha256: sha(readText(V4_PATH)),
+      v4Sha256: FROZEN_V4_SHA256,
       candidateLedger: LEDGER_PATH,
       candidateLedgerSha256: sha(readText(LEDGER_PATH)),
       candidateProtocol: PROTOCOL_PATH,

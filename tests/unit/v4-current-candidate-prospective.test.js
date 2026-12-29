@@ -11,6 +11,7 @@ const ledger = read(PROSPECTIVE_LEDGER_PATH)
 const protocol = read(PROSPECTIVE_PROTOCOL_PATH)
 const FROZEN_POLICY_SHA256 = 'dece54a8c987e6477f6daa81b378b4dbf9b0eabe94a5bbbbe29d79f05256aa3d'
 const FROZEN_V4_SHA256 = 'b60cffabd277da66b97531d1b18713e73f6e6904d7fe66ae046e17ded4cb858a'
+const FROZEN_V3_SHA256 = 'bea6d5d8f9215714184afae082922527767a989895fcb36610d0a6b1375169f7'
 
 describe('current candidate prospective preregistration', () => {
   it('freezes all SEC-CIK-linked US rows and the current candidate policy', () => {
@@ -19,7 +20,8 @@ describe('current candidate prospective preregistration', () => {
     expect(ledger.candidate.id).toBe('symmetricBlend')
     expect(ledger.sources.v4.sha256).toBe(FROZEN_V4_SHA256)
     expect(ledger.sources.v4.sha256).not.toBe(sha('public/data/intrinsic/v4.json'))
-    expect(ledger.sources.v3.sha256).toBe(sha('public/data/intrinsic/v3-current.json'))
+    expect(ledger.sources.v3.sha256).toBe(FROZEN_V3_SHA256)
+    expect(ledger.sources.v3.sha256).not.toBe(sha('public/data/intrinsic/v3-current.json'))
     expect(ledger.summary).toMatchObject({
       universe: 1010,
       issuerClusters: 1009,
@@ -72,7 +74,7 @@ describe('current candidate prospective preregistration', () => {
     expect(protocol.preReadGate.checks.find((row) => row.gate === 'maximumRefusalRate').passed).toBe(true)
   })
 
-  it('rebuilds byte-for-byte from current artifacts and stays claim-neutral', () => {
+  it('returns the superseded registration without rebuilding it from current artifacts', () => {
     const result = checkProspective()
     expect(result.ok).toBe(true)
     expect(result.registrationId).toBe('v4-current-candidate-prospective-2026-12-25')

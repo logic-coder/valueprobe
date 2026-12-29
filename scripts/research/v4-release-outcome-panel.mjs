@@ -13,6 +13,8 @@ import { diagnosticEffectivenessGates, scoreSafetyMargin } from './v4-ten-year-s
 // panel contract: the sample was sealed before outcomes, the panel is frozen
 // here, and the same ten-year safety scorer is applied with validateContract off.
 const root = process.cwd()
+const FROZEN_RELEASE_SAMPLE_POLICY_SHA256 = 'bfd058cfcdb72883f7ce297910c5657b0a52046020f73c197431fffde7accda5'
+const FROZEN_RELEASE_SAMPLE_VALUES_FILE = 'scripts/research/v4-evidence/v4-release-sample-2015-frozen-published-values-bfd058cf.json'
 // Outcome facts are committed as shards because one gzip exceeds V8's string limit.
 const factsShards = ['a', 'b', 'c', 'd'].map((part) => `scripts/research/v4-evidence/spdr-russell-1000-outcome-facts-2025-${part}.json.gz`)
 const factsByCik = new Map()
@@ -46,6 +48,22 @@ const writeJson = (path, value) => {
   const temporary = `${path}.tmp`
   writeFileSync(temporary, `${JSON.stringify(value, null, 2)}\n`)
   renameSync(temporary, path)
+}
+function readFrozenReleaseSampleValues () {
+  const frozen = readJson(FROZEN_RELEASE_SAMPLE_VALUES_FILE)
+  if (frozen.role !== 'v4-release-sample-frozen-published-values-bfd058cf') throw new Error('Unexpected frozen release-sample values role')
+  if (frozen.policySha256 !== FROZEN_RELEASE_SAMPLE_POLICY_SHA256) throw new Error('Frozen release-sample policy binding changed')
+  for (const source of [frozen.sourceScore, frozen.sourcePanel, frozen.sample]) {
+    if (source.sha256 !== hash(readFileSync(resolve(root, source.path)))) throw new Error(`Frozen release-sample source differs: ${source.path}`)
+  }
+  return new Map(Object.entries(frozen.values).map(([cik, value]) => [Number(cik), {
+    status: value.status,
+    value: value.value,
+    marginOfSafety: value.marginOfSafety,
+    inputs: value.inputs,
+    warnings: value.warnings,
+    reasons: value.reasons,
+  }]))
 }
 const round = (value) => Number.isFinite(value) ? Math.round(value * 10000) / 10000 : null
 const sectorFor = (sic) => sic === null ? 'Unclassified' : sic < 1000 ? 'Agriculture' : sic < 1500 ? 'Mining' : sic < 1800 ? 'Construction' : sic < 4000 ? 'Manufacturing' : sic < 4900 ? 'Utilities' : sic < 5200 ? 'Wholesale' : sic < 6000 ? 'Retail' : sic < 6800 ? 'Financials' : sic < 9000 ? 'Services' : 'Public administration'
@@ -224,7 +242,12 @@ const panel = {
   ...(repairEvidence ? { evidenceRepair: 'available-to-common EPS; component capex; split-adjusted entry shares; decoupled outcome eligibility; statement-proved SIC industry route' } : {}),
   market, counts, companies,
 }
-const report = scoreSafetyMargin(panel, [], { validateContract: false, finalHoldout: true, publishedValues, decoupleEligibility: repairEvidence })
+// The standard release-sample score is frozen under bfd058cf. Replaying it with
+// current-policy published values would silently rewrite that historical
+// evidence, so use the frozen value map. The evidence-repair variant is a
+// separate legacy path and is not part of this replay.
+const scoringPublishedValues = repairEvidence ? publishedValues : readFrozenReleaseSampleValues()
+const report = scoreSafetyMargin(panel, [], { validateContract: false, finalHoldout: true, publishedValues: scoringPublishedValues, decoupleEligibility: repairEvidence })
 const gates = diagnosticEffectivenessGates(report, { candidateId: 'symmetricBlend', compareLeaveOneOutWithBaseline: true })
 const sizeGate = gates.checks.find((row) => row.gate === 'minimumPaired')
 Object.assign(report, { role: 'release-sample-outcome-score', sampleFile, panelFile, rateFile, outcomeFactsShards, capturedAt: '2026-12-13',
