@@ -1376,3 +1376,17 @@ SYF companyfacts FinitelivedIntangibleAssetsAcquired1有2016–25十年 values 1
 - **阶段计数**：sourceReviewed=8、sourcePending=0、complete=4、completeWithDateDisclosure=3、bookCompleteTangiblePending=1、incomplete=0、pointEstimateReady=3（JXN、LNC、NLY）。剩余 gap 为 WAL 的 `PARENT_TOTAL_NCI_RECONCILIATION_MISMATCH`，以及 RNR 的 redeemable NCI placement、goodwill/intangibles NCI 分摊、EPS 参与股分配，共 5 个 reason 计数。
 
 **验证。** `npm run verify` 退出 0（170 个文件 / 1387 项测试；test:real 17/17；数据门、信号门、claim 与 bank 系列检查、smoke 均通过）；`npm run research:check` 退出 0（432 证据文件、issues:0）；B1 与 B2 第一至第三阶段影子复算均通过；新增 7 项第三阶段测试。公开批次、政策哈希、929 有值 / 190 拒估 / 8 条撤下及暂停信号未变；未改 UI，未重跑 Playwright/上传门禁。
+
+### D164 · 2026-12-30 优先队列非美国 21 条 B1/B2 数据契约缺口盘点
+
+持续目标中的非美国优先队列盘点。只读取仓库现有证据，未抓取新的原始年报、未重算估值；公开政策、数值、撤下名单和信号状态未改，未推送。
+
+- **范围**：优先队列非美国挂牌 24 条，按 `equity-bridge-pending` 选取 21 条（HKSE 8、SHSE 12、SZSE 1），对应 13 家发行主体（8 组 A/H 双上市共 16 条挂牌，另 5 家 A 股独有银行）；行业提示为 15 条银行挂牌、6 条保险挂牌。另 3 条非美国 `no-machine-route-flag`（SHSE:601857、SZSE:000568、SZSE:000651）不在范围。
+- **B1**：8 条港股有 V4 金融路由证据（5 条 issuer/filing primary、3 条 media secondary）；8 条 A 股 peer 只能经冻结 v4.crossListing 的 issuerKey 关联到同一发行人的港股证据；5 家 A 股独有银行没有任何路由证据。全部 21 条没有 US8 式的原始业务/模型证据记录。当前 v4 仍把 21 条都列为 comparable/residual-income，但只有 8 条港股带 `inputs.v4FinancialRouteEvidence`，本盘点未改其公开状态。
+- **B2**：21/21 没有契约可用的 reviewed components；公共记录只有每股 `tangible_book`、年度 `book_value_per_share`、`ttm_eps`（21/21）。10 家 A 股银行发行主体（覆盖 15 条银行挂牌，含 5 组 A/H）有 FY2025 原始便利源余额快照，但该协议已撤回，不能用作 B2 或估值证据；6 条保险挂牌没有对应余额快照。
+- **原始字段可用性（15 条银行挂牌，非 B2 ready）**：parent equity 15、total equity 15、NCI 14、share capital 15、other equity tool 15、preferred shares 13、perpetual bond 14、treasury shares 0、goodwill 10、intangibles 13；利润快照有 parent net profit / basic EPS / diluted EPS 各 15，但没有加权平均股数。null 不等于零。
+- **股本/优先股**：13 个 A 股 source 的 FY2025 `SHARE_CAPITAL` 按发行主体映射覆盖 21 条挂牌，普通股数数值与 2026-09-30 覆盖一致；`SHARE_CAPITAL` 是 CNY 金额行，现有覆盖把它当普通股数，仍需面值/总股数来源核对。FY2025 `PREFERRED_SHARES` 有 13 条挂牌非空，选中 2026-09-30 覆盖只有 11 条；该列是金额而非已核股数。8 条港股的股数通过 A 股 peer 映射，仍需与 H 股申报交叉核对；全部挂牌 treasury shares 为 null/缺失。
+- **全局契约缺口**：缺少非美国 CAS/IFRS 来源适配器与会计标准映射；缺 NCI 对 goodwill/intangibles 的分摊；EPS 分子与加权股数、期末精确普通股、库存股、报告币种发行主体证据均有缺口。详细 21 条台账：`docs/evidence/v4-priority-nonus21-b1-b2-gap-inventory-2026-12-30.json`；说明：`docs/V4_PRIORITY_NONUS21_B1_B2_GAP_INVENTORY_2026-12-30.md`。
+- **目标状态**：持续目标要求的美国 8 条 B1/B2 证据、机器影子桥与缺口清单，以及本次非美国 21 条 B1/B2 数据契约缺口盘点均已完成；B2 的实际来源补齐仍需后续协议和原始年报工作，不在本轮恢复为估值。
+
+**验证。** `npm run verify` 退出 0（171 个文件 / 1394 项测试；test:real 17/17；数据门、信号门、claim 与 bank 系列检查、smoke 均通过）；`npm run research:check` 退出 0（432 证据文件、issues:0）；非美国 21 条台账 `--check` 通过；新增 7 项盘点测试。公开批次、政策哈希、929 有值 / 190 拒估 / 8 条撤下及暂停信号未变；未改 UI，未重跑 Playwright/上传门禁。

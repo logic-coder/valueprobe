@@ -1,0 +1,3650 @@
+{
+  "schemaVersion": 1,
+  "role": "valueprobe-v4-priority-nonus21-b1-b2-gap-inventory",
+  "generatedAt": "2026-12-30",
+  "decisionDate": "2026-12-30",
+  "status": "inventory-only",
+  "inventoryOnly": true,
+  "candidateOnly": true,
+  "writesPublicArtifact": false,
+  "publicValuesChanged": false,
+  "policyHashAtReview": "04c9ce7719231358738ca61b12d69c196af325e1617569d114110a711d528be4",
+  "publicBatchAtReview": "571bc30409ea82b41c732bbc27dc598534b3248faf6bb2a4382236b3b0960538",
+  "selection": {
+    "predicate": "routeReviewClass === 'equity-bridge-pending' and market in HKSE/SHSE/SZSE",
+    "nonUsPriorityListings": 24,
+    "selectedListings": 21,
+    "excludedNonUsListings": [
+      {
+        "symbol": "SHSE:601857",
+        "name": "中国石油",
+        "market": "SHSE",
+        "routeReviewClass": "no-machine-route-flag",
+        "flags": [
+          "SNAPSHOT_DATA_GAPS"
+        ]
+      },
+      {
+        "symbol": "SZSE:000568",
+        "name": "泸州老窖",
+        "market": "SZSE",
+        "routeReviewClass": "no-machine-route-flag",
+        "flags": [
+          "SNAPSHOT_DATA_GAPS"
+        ]
+      },
+      {
+        "symbol": "SZSE:000651",
+        "name": "格力电器",
+        "market": "SZSE",
+        "routeReviewClass": "no-machine-route-flag",
+        "flags": [
+          "SNAPSHOT_DATA_GAPS"
+        ]
+      }
+    ]
+  },
+  "publicFingerprint": {
+    "policyHash": "04c9ce7719231358738ca61b12d69c196af325e1617569d114110a711d528be4",
+    "publishBatch": "571bc30409ea82b41c732bbc27dc598534b3248faf6bb2a4382236b3b0960538",
+    "coverage": {
+      "valued": 929,
+      "refused": 190,
+      "knownFactIssueWithheld": 8
+    }
+  },
+  "sources": [
+    {
+      "file": "docs/evidence/v4-priority-review-60-2026-12-30.json",
+      "role": "priority-queue input; selects the 21 non-US equity-bridge-pending listings",
+      "sha256": "8873473147c8e805ff3f36a890e37d14610b454f83b4d662bea27280f8b78b3d"
+    },
+    {
+      "file": "docs/evidence/v4-residual-income-share-capital-coverage-2026-12-26.json",
+      "role": "issuer-level share coverage and A/H issuer mapping (latest interim)",
+      "sha256": "766303ec5ae95a9759d58d2843a5fc7a3299bd80985f3e5b1e89edc4a377b124"
+    },
+    {
+      "file": "scripts/research/v4-evidence/v4-residual-income-akshare-share-capital-2026-12-26.json",
+      "role": "FY2025 A-share raw SHARE_CAPITAL rows",
+      "sha256": "f5f162c37a2db688074d010548d3314f350c044bbb8fcf1bb3e897f28afaece0"
+    },
+    {
+      "file": "scripts/research/v4-evidence/v4-bank-residual-income-source-snapshot-2025.json.gz",
+      "role": "withdrawn-protocol raw A-share bank statements; inventory-only, not B2 evidence",
+      "sha256": "d84bb23fa185502d49f2323a574d66c113bb2135fcbec1cc1e3c897c0bafb7e9"
+    },
+    {
+      "file": "docs/evidence/v4-product-consistency-2026-12-24/hk-reporting-currency-evidence.json",
+      "role": "HK issuer statement-currency evidence and source tier",
+      "sha256": "6936c09ccde523925c9597a5dd8c4e39a668bd1959dc0139043c68f9a79b732d"
+    },
+    {
+      "file": "public/data/intrinsic/v4.json",
+      "role": "current public v4 artifact, read-only context",
+      "sha256": "7e15e7675829961073f392b2ecd5cc5762eb3f1eeb426921dd05c9ac4fee1fa1"
+    }
+  ],
+  "summary": {
+    "listings": 21,
+    "issuers": 13,
+    "marketCounts": {
+      "HKSE": 8,
+      "SHSE": 12,
+      "SZSE": 1
+    },
+    "industryFamilyCounts": {
+      "bank": 15,
+      "insurance": 6
+    },
+    "industryHintCounts": {
+      "bank": 15,
+      "insurance": 4,
+      "life-insurance": 2
+    },
+    "listingRoleCounts": {
+      "A-listing-of-A/H-issuer": 8,
+      "A-only-listing": 5,
+      "H-listing-of-A/H-issuer": 8
+    },
+    "b1": {
+      "routeEvidenceAccess": {
+        "direct": 8,
+        "missing": 5,
+        "same-issuer-HK-peer": 8
+      },
+      "routeEvidenceSourceTier": {
+        "primary": 10,
+        "secondary": 6
+      },
+      "primarySourceBusinessEvidencePresent": 0,
+      "routeEvidenceObjectPresentInCurrentV4": 8
+    },
+    "b2": {
+      "contractReadyListings": 0,
+      "publicPerShareAvailability": {
+        "tangibleBook": 21,
+        "annualBookValuePerShare": 21,
+        "ttmEps": 21,
+        "annualHistory": 21
+      },
+      "fy2025ShareCapitalListings": 21,
+      "fy2025PreferredSharesAmountListings": 13,
+      "fy2025TreasurySharesNonnullListings": 0,
+      "latestCoveragePreferredSharesListings": 11,
+      "ordinaryShareCapitalEqualsLatestCoverageListings": 21,
+      "bankSourceSnapshotListings": 15,
+      "bankSourceSnapshotIssuers": 10,
+      "insuranceWithoutBankSourceSnapshotListings": 6,
+      "bankRawBalanceFieldsAvailableListings": {
+        "parentEquity": 15,
+        "totalEquity": 15,
+        "noncontrollingInterest": 14,
+        "shareCapital": 15,
+        "otherEquityTool": 15,
+        "preferredShares": 13,
+        "perpetualBond": 14,
+        "treasuryShares": 0,
+        "goodwill": 10,
+        "intangibles": 13
+      },
+      "bankRawProfitFieldsAvailableListings": {
+        "parentNetProfit": 15,
+        "basicEps": 15,
+        "dilutedEps": 15,
+        "weightedAverageShares": 0
+      },
+      "statementCurrencyEvidenceAccess": {
+        "direct": 8,
+        "missing": 5,
+        "same-issuer-HK-peer": 8
+      },
+      "statementCurrencyEvidenceSourceTier": {
+        "primary": 10,
+        "secondary": 6
+      }
+    },
+    "currentV4Comparability": {
+      "comparable": 21
+    },
+    "b1GapCounts": {
+      "B1_DIRECT_SYMBOL_ROUTE_EVIDENCE_MISSING": 13,
+      "B1_ISSUER_ROUTE_EVIDENCE_MISSING": 5,
+      "B1_PRIMARY_SOURCE_BUSINESS_EVIDENCE_MISSING": 21,
+      "B1_ROUTE_EVIDENCE_SECONDARY_SOURCE": 6
+    },
+    "b2GapCounts": {
+      "B2_ACCOUNTING_STANDARD_MAPPING_MISSING": 21,
+      "B2_BANK_RAW_BALANCE_ONLY": 15,
+      "B2_EPS_NUMERATOR_AND_WEIGHTED_SHARES_MISSING": 21,
+      "B2_FIRST_FILED_ANNUAL_REPORT_COMPONENT_EVIDENCE_MISSING": 21,
+      "B2_GOODWILL_COMPONENT_MISSING": 21,
+      "B2_HK_SHARE_COUNT_REQUIRES_H_FILING_CROSSCHECK": 8,
+      "B2_INSURANCE_NO_RAW_BALANCE_SNAPSHOT": 6,
+      "B2_INTANGIBLES_COMPONENT_MISSING": 21,
+      "B2_NCI_ALLOCATION_OF_GOODWILL_INTANGIBLES_MISSING": 21,
+      "B2_NON_US_COMPONENT_ADAPTER_MISSING": 21,
+      "B2_NONCONTROLLING_INTEREST_COMPONENT_MISSING": 21,
+      "B2_OTHER_EQUITY_INSTRUMENTS_SCOPE_POLICY_MISSING": 15,
+      "B2_PARENT_EQUITY_COMPONENT_MISSING": 21,
+      "B2_PERIOD_END_COMMON_SHARE_COUNT_MISSING": 21,
+      "B2_PREFERRED_SHARES_AMOUNT_UNIT_UNVERIFIED": 13,
+      "B2_PREFERRED_STOCK_COMPONENT_MISSING": 21,
+      "B2_REDEEMABLE_NCI_OR_TEMPORARY_EQUITY_MISSING": 21,
+      "B2_SHARE_CAPITAL_AMOUNT_UNIT_UNVERIFIED": 21,
+      "B2_STATEMENT_CURRENCY_EVIDENCE_DIRECT_SYMBOL_MISSING": 13,
+      "B2_STATEMENT_CURRENCY_EVIDENCE_ISSUER_MISSING": 5,
+      "B2_STATEMENT_CURRENCY_EVIDENCE_SECONDARY": 6,
+      "B2_TOTAL_EQUITY_COMPONENT_MISSING": 21,
+      "B2_TREASURY_SHARE_TREATMENT_MISSING": 21
+    }
+  },
+  "globalGaps": [
+    {
+      "id": "B1_NO_SOURCE_REVIEWED_NON_US_BUSINESS_EVIDENCE_RECORD",
+      "listings": 21,
+      "note": "The B1 US8-style primary-source business/model evidence record is absent for all 21; V4 route evidence is a separate industry-level source map."
+    },
+    {
+      "id": "B1_ROUTE_EVIDENCE_KEYED_BY_SYMBOL_NOT_ISSUER",
+      "listings": 13,
+      "note": "Eight A-share listings can reach their issuer route evidence only through the HK peer and the frozen v4.crossListing issuer mapping; five A-only banks have no route evidence."
+    },
+    {
+      "id": "B2_NO_NON_US_STATEMENT_ADAPTER",
+      "listings": 21,
+      "note": "The candidate equity bridge only reads SEC companyfacts / US-GAAP tags; no CAS or IFRS non-US source adapter is implemented."
+    },
+    {
+      "id": "B2_RAW_BANK_SOURCE_IS_WITHDRAWN_PROTOCOL_ONLY",
+      "listings": 15,
+      "note": "Ten A-share bank issuers have raw FY2025 convenience-feed statements that cover 15 bank listings, but the bank protocol is withdrawn; the fields are inventory-only and cannot be used as B2 or valuation evidence."
+    },
+    {
+      "id": "B2_SHARE_CAPITAL_AMOUNT_USED_AS_COUNT",
+      "listings": 21,
+      "note": "Existing issuer-level share coverage uses the CNY SHARE_CAPITAL balance-sheet amount as common share count; no source excerpt verifies par value, share classes, or treasury shares."
+    },
+    {
+      "id": "B2_CURRENT_V4_COMPARABILITY_IS_NOT_EVIDENCE",
+      "listings": 21,
+      "note": "Current v4 marks all 21 comparable and residual-income, but only the eight HK listings carry the v4FinancialRouteEvidence input; the inventory does not change any public status."
+    }
+  ],
+  "notes": [
+    "Inventory of existing repository artifacts only; no new filings were fetched and no valuation was rerun.",
+    "B1 gaps refer to source-reviewed issuer/business evidence. The existing HK V4 financial-route evidence is an industry-level source map and is counted separately; it can be reached from an A-share peer only through the frozen A/H issuer mapping.",
+    "B2 gaps describe contract-ready reviewed evidence. Raw fields under existingRawEvidence are not B2 evidence. Ten A-share bank issuers share a withdrawn-protocol convenience-feed snapshot that covers 15 listings; the six insurance listings have no equivalent balance-sheet snapshot.",
+    "The issuer share-capital coverage selects 2026-09-30 statements and treats the CNY SHARE_CAPITAL amount as the issuer common share count. Raw FY2025 rows are included for every A-share issuer; ordinary share capital is unchanged from FY2025 to the selected interim for all 21 listings. Preferred-share amounts are monetary balances; SHSE:600036 and SZSE:000001 have FY2025 preferred values but no value in the selected interim coverage row. Treasury shares are null or absent throughout.",
+    "All current v4 entries for the 21 listings are comparable and residual-income, but only the eight HK listings carry an inputs.v4FinancialRouteEvidence object. This inventory changes no public status or value."
+  ],
+  "sourcesScope": "Current repository evidence only; no new first-filed annual reports were fetched for this inventory and no valuation was rerun.",
+  "listings": [
+    {
+      "symbol": "HKSE:00939",
+      "name": "建设银行",
+      "market": "HKSE",
+      "issuerKey": "XL:CCB",
+      "issuerListings": [
+        "HKSE:00939",
+        "SHSE:601939"
+      ],
+      "pairedSymbol": "SHSE:601939",
+      "listingRole": "H-listing-of-A/H-issuer",
+      "industryHint": "bank",
+      "industryFamily": "bank",
+      "industryHintSource": "v4-financial-route-evidence",
+      "baseline": {
+        "status": "ok",
+        "valuationPath": "residual-income",
+        "model": "residual",
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "CASH_PERIOD_LAG",
+          "BASE_TREND_ADJUSTED"
+        ]
+      },
+      "flags": [
+        "EQUITY_BRIDGE_NOT_VERIFIED",
+        "SNAPSHOT_DATA_GAPS"
+      ],
+      "snapshotDataGaps": [
+        "free_cash_flow_per_share",
+        "operating_cash_flow_per_share"
+      ],
+      "queueSource": "baseline-positive-margin-58",
+      "referenceMember": true,
+      "currentV4": {
+        "status": "ok",
+        "comparability": "comparable",
+        "model": "residual",
+        "routeEvidencePresent": true,
+        "warnings": [
+          "CASH_PERIOD_LAG",
+          "BASE_TREND_ADJUSTED"
+        ]
+      },
+      "b1": {
+        "routeEvidenceAccess": "direct",
+        "routeEvidenceSymbol": "HKSE:00939",
+        "routeEvidence": {
+          "industry": "bank",
+          "financial": true,
+          "source": "http://ebank3.ccb.cn/chn/home/investor/summary/cwzy/index.shtml",
+          "sourceSymbol": "HKSE:00939",
+          "sourceTier": "primary"
+        },
+        "routeEvidenceSourceTier": "primary",
+        "primarySourceBusinessEvidencePresent": false,
+        "gaps": [
+          "B1_PRIMARY_SOURCE_BUSINESS_EVIDENCE_MISSING"
+        ]
+      },
+      "b2": {
+        "contractReady": false,
+        "publicPerShareRecord": {
+          "file": "public/data/HKSE-00939.json",
+          "sha256": "8d0ede66e013d4bacde6f6cf5dd2fac4567a1c65df0f010caef18006ab544adc",
+          "annualPeriods": 10,
+          "latestAnnualPeriod": "2025-12",
+          "tangibleBookAvailable": true,
+          "annualBookValuePerShareAvailable": true,
+          "ttmEpsAvailable": true,
+          "perShareCurrency": "HKD",
+          "reportingCurrencyFromPublic": "CNY"
+        },
+        "currencyEvidence": {
+          "access": "direct",
+          "sourceSymbol": "HKSE:00939",
+          "reportingCurrency": "CNY",
+          "sourceTier": "primary",
+          "sourceUrl": "http://ebank3.ccb.cn/chn/home/investor/summary/cwzy/index.shtml",
+          "directSymbolEvidencePresent": true
+        },
+        "existingRawEvidence": {
+          "shareCapitalCoverage": {
+            "sourceSymbol": "SHSE:601939",
+            "mapping": "same-issuer-A/H-crossListing-peer",
+            "issuerKey": "XL:CCB",
+            "reportDate": "2026-09-30",
+            "noticeDate": "2026-10-31",
+            "shareCapital": 261600000000,
+            "preferredSharesSeparate": 59977000000,
+            "treasuryShares": null,
+            "shareCapitalUnitNote": "Existing coverage treats the CNY SHARE_CAPITAL amount as the issuer common share count; this inventory records that treatment but does not independently verify it.",
+            "preferredSharesUnitNote": "When present the value matches the CNY PREFERRED_SHARES balance-sheet amount; it is not a verified share count."
+          },
+          "fy2025ShareCapital": {
+            "sourceSymbol": "SHSE:601939",
+            "mapping": "same-issuer-A/H-crossListing-peer",
+            "reportDate": "2025-12-31",
+            "noticeDate": "2026-03-28",
+            "reportType": "年报",
+            "shareCapitalAmount": 261600000000,
+            "preferredSharesAmount": 59977000000,
+            "preferredSharesPayable": null,
+            "shareCapitalUnitNote": "SHARE_CAPITAL is a balance-sheet currency amount, not a count; the existing coverage treats it as the count of ordinary shares.",
+            "preferredSharesUnitNote": "PREFERRED_SHARES is a balance-sheet currency amount where present, not a verified share count.",
+            "shareCapitalEqualsCoverage": true,
+            "treasurySharesFieldPresent": true,
+            "treasuryShares": null,
+            "preferredSharesFieldPresent": true,
+            "usableForB2": false
+          },
+          "bankSourceSnapshot": {
+            "present": true,
+            "sourceSymbol": "SHSE:601939",
+            "mapping": "same-issuer-A/H-crossListing-peer",
+            "periodEnd": "2025-12-31",
+            "noticeDate": "2026-03-28",
+            "rawOrgType": "银行",
+            "balanceFields": {
+              "parentEquity": 3663411000000,
+              "totalEquity": 3686077000000,
+              "noncontrollingInterest": 22666000000,
+              "shareCapital": 261600000000,
+              "otherEquityTool": 199977000000,
+              "preferredShares": 59977000000,
+              "perpetualBond": 140000000000,
+              "treasuryShares": null,
+              "goodwill": 2416000000,
+              "intangibles": 5611000000
+            },
+            "nullBalanceFields": [
+              "treasuryShares"
+            ],
+            "profitFields": {
+              "parentNetProfit": 338906000000,
+              "basicEps": 1.3,
+              "dilutedEps": 1.3,
+              "weightedAverageShares": null,
+              "weightedAverageSharesFieldPresent": false
+            },
+            "usableForB2": false,
+            "reason": "Raw A-share bank snapshot from the withdrawn bank-driver protocol and an Eastmoney convenience feed; not first-filed, not source-excerpted, and not usable as B2 evidence or for valuation."
+          }
+        },
+        "gaps": [
+          "B2_ACCOUNTING_STANDARD_MAPPING_MISSING",
+          "B2_BANK_RAW_BALANCE_ONLY",
+          "B2_EPS_NUMERATOR_AND_WEIGHTED_SHARES_MISSING",
+          "B2_FIRST_FILED_ANNUAL_REPORT_COMPONENT_EVIDENCE_MISSING",
+          "B2_GOODWILL_COMPONENT_MISSING",
+          "B2_HK_SHARE_COUNT_REQUIRES_H_FILING_CROSSCHECK",
+          "B2_INTANGIBLES_COMPONENT_MISSING",
+          "B2_NCI_ALLOCATION_OF_GOODWILL_INTANGIBLES_MISSING",
+          "B2_NONCONTROLLING_INTEREST_COMPONENT_MISSING",
+          "B2_NON_US_COMPONENT_ADAPTER_MISSING",
+          "B2_OTHER_EQUITY_INSTRUMENTS_SCOPE_POLICY_MISSING",
+          "B2_PARENT_EQUITY_COMPONENT_MISSING",
+          "B2_PERIOD_END_COMMON_SHARE_COUNT_MISSING",
+          "B2_PREFERRED_SHARES_AMOUNT_UNIT_UNVERIFIED",
+          "B2_PREFERRED_STOCK_COMPONENT_MISSING",
+          "B2_REDEEMABLE_NCI_OR_TEMPORARY_EQUITY_MISSING",
+          "B2_SHARE_CAPITAL_AMOUNT_UNIT_UNVERIFIED",
+          "B2_TOTAL_EQUITY_COMPONENT_MISSING",
+          "B2_TREASURY_SHARE_TREATMENT_MISSING"
+        ]
+      }
+    },
+    {
+      "symbol": "HKSE:01288",
+      "name": "农业银行",
+      "market": "HKSE",
+      "issuerKey": "XL:ABC",
+      "issuerListings": [
+        "HKSE:01288",
+        "SHSE:601288"
+      ],
+      "pairedSymbol": "SHSE:601288",
+      "listingRole": "H-listing-of-A/H-issuer",
+      "industryHint": "bank",
+      "industryFamily": "bank",
+      "industryHintSource": "v4-financial-route-evidence",
+      "baseline": {
+        "status": "ok",
+        "valuationPath": "residual-income",
+        "model": "residual",
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "CASH_PERIOD_LAG",
+          "BASE_TREND_ADJUSTED"
+        ]
+      },
+      "flags": [
+        "EQUITY_BRIDGE_NOT_VERIFIED",
+        "SNAPSHOT_DATA_GAPS"
+      ],
+      "snapshotDataGaps": [
+        "free_cash_flow_per_share",
+        "operating_cash_flow_per_share"
+      ],
+      "queueSource": "baseline-positive-margin-58",
+      "referenceMember": true,
+      "currentV4": {
+        "status": "ok",
+        "comparability": "comparable",
+        "model": "residual",
+        "routeEvidencePresent": true,
+        "warnings": [
+          "CASH_PERIOD_LAG",
+          "BASE_TREND_ADJUSTED"
+        ]
+      },
+      "b1": {
+        "routeEvidenceAccess": "direct",
+        "routeEvidenceSymbol": "HKSE:01288",
+        "routeEvidence": {
+          "industry": "bank",
+          "financial": true,
+          "source": "https://www.abchina.com/cn/aboutabc/investor_relations/report/am/202603/P020260330775691624018.pdf",
+          "sourceSymbol": "HKSE:01288",
+          "sourceTier": "primary"
+        },
+        "routeEvidenceSourceTier": "primary",
+        "primarySourceBusinessEvidencePresent": false,
+        "gaps": [
+          "B1_PRIMARY_SOURCE_BUSINESS_EVIDENCE_MISSING"
+        ]
+      },
+      "b2": {
+        "contractReady": false,
+        "publicPerShareRecord": {
+          "file": "public/data/HKSE-01288.json",
+          "sha256": "75eba51b56dabe30a44b37bddd6eee996803ff0690a7568e34a3f58ef7fdd3c3",
+          "annualPeriods": 10,
+          "latestAnnualPeriod": "2025-12",
+          "tangibleBookAvailable": true,
+          "annualBookValuePerShareAvailable": true,
+          "ttmEpsAvailable": true,
+          "perShareCurrency": "HKD",
+          "reportingCurrencyFromPublic": "CNY"
+        },
+        "currencyEvidence": {
+          "access": "direct",
+          "sourceSymbol": "HKSE:01288",
+          "reportingCurrency": "CNY",
+          "sourceTier": "primary",
+          "sourceUrl": "https://www.abchina.com/cn/aboutabc/investor_relations/report/am/202603/P020260330775691624018.pdf",
+          "directSymbolEvidencePresent": true
+        },
+        "existingRawEvidence": {
+          "shareCapitalCoverage": {
+            "sourceSymbol": "SHSE:601288",
+            "mapping": "same-issuer-A/H-crossListing-peer",
+            "issuerKey": "XL:ABC",
+            "reportDate": "2026-09-30",
+            "noticeDate": "2026-10-31",
+            "shareCapital": 349983000000,
+            "preferredSharesSeparate": 80000000000,
+            "treasuryShares": null,
+            "shareCapitalUnitNote": "Existing coverage treats the CNY SHARE_CAPITAL amount as the issuer common share count; this inventory records that treatment but does not independently verify it.",
+            "preferredSharesUnitNote": "When present the value matches the CNY PREFERRED_SHARES balance-sheet amount; it is not a verified share count."
+          },
+          "fy2025ShareCapital": {
+            "sourceSymbol": "SHSE:601288",
+            "mapping": "same-issuer-A/H-crossListing-peer",
+            "reportDate": "2025-12-31",
+            "noticeDate": "2026-03-31",
+            "reportType": "年报",
+            "shareCapitalAmount": 349983000000,
+            "preferredSharesAmount": 80000000000,
+            "preferredSharesPayable": null,
+            "shareCapitalUnitNote": "SHARE_CAPITAL is a balance-sheet currency amount, not a count; the existing coverage treats it as the count of ordinary shares.",
+            "preferredSharesUnitNote": "PREFERRED_SHARES is a balance-sheet currency amount where present, not a verified share count.",
+            "shareCapitalEqualsCoverage": true,
+            "treasurySharesFieldPresent": true,
+            "treasuryShares": null,
+            "preferredSharesFieldPresent": true,
+            "usableForB2": false
+          },
+          "bankSourceSnapshot": {
+            "present": true,
+            "sourceSymbol": "SHSE:601288",
+            "mapping": "same-issuer-A/H-crossListing-peer",
+            "periodEnd": "2025-12-31",
+            "noticeDate": "2026-03-31",
+            "rawOrgType": "银行",
+            "balanceFields": {
+              "parentEquity": 3237182000000,
+              "totalEquity": 3243371000000,
+              "noncontrollingInterest": 6189000000,
+              "shareCapital": 349983000000,
+              "otherEquityTool": 470000000000,
+              "preferredShares": 80000000000,
+              "perpetualBond": 390000000000,
+              "treasuryShares": null,
+              "goodwill": 10921000000,
+              "intangibles": 28853000000
+            },
+            "nullBalanceFields": [
+              "treasuryShares"
+            ],
+            "profitFields": {
+              "parentNetProfit": 291041000000,
+              "basicEps": 0.78,
+              "dilutedEps": 0.78,
+              "weightedAverageShares": null,
+              "weightedAverageSharesFieldPresent": false
+            },
+            "usableForB2": false,
+            "reason": "Raw A-share bank snapshot from the withdrawn bank-driver protocol and an Eastmoney convenience feed; not first-filed, not source-excerpted, and not usable as B2 evidence or for valuation."
+          }
+        },
+        "gaps": [
+          "B2_ACCOUNTING_STANDARD_MAPPING_MISSING",
+          "B2_BANK_RAW_BALANCE_ONLY",
+          "B2_EPS_NUMERATOR_AND_WEIGHTED_SHARES_MISSING",
+          "B2_FIRST_FILED_ANNUAL_REPORT_COMPONENT_EVIDENCE_MISSING",
+          "B2_GOODWILL_COMPONENT_MISSING",
+          "B2_HK_SHARE_COUNT_REQUIRES_H_FILING_CROSSCHECK",
+          "B2_INTANGIBLES_COMPONENT_MISSING",
+          "B2_NCI_ALLOCATION_OF_GOODWILL_INTANGIBLES_MISSING",
+          "B2_NONCONTROLLING_INTEREST_COMPONENT_MISSING",
+          "B2_NON_US_COMPONENT_ADAPTER_MISSING",
+          "B2_OTHER_EQUITY_INSTRUMENTS_SCOPE_POLICY_MISSING",
+          "B2_PARENT_EQUITY_COMPONENT_MISSING",
+          "B2_PERIOD_END_COMMON_SHARE_COUNT_MISSING",
+          "B2_PREFERRED_SHARES_AMOUNT_UNIT_UNVERIFIED",
+          "B2_PREFERRED_STOCK_COMPONENT_MISSING",
+          "B2_REDEEMABLE_NCI_OR_TEMPORARY_EQUITY_MISSING",
+          "B2_SHARE_CAPITAL_AMOUNT_UNIT_UNVERIFIED",
+          "B2_TOTAL_EQUITY_COMPONENT_MISSING",
+          "B2_TREASURY_SHARE_TREATMENT_MISSING"
+        ]
+      }
+    },
+    {
+      "symbol": "HKSE:01398",
+      "name": "工商银行",
+      "market": "HKSE",
+      "issuerKey": "XL:ICBC",
+      "issuerListings": [
+        "HKSE:01398",
+        "SHSE:601398"
+      ],
+      "pairedSymbol": "SHSE:601398",
+      "listingRole": "H-listing-of-A/H-issuer",
+      "industryHint": "bank",
+      "industryFamily": "bank",
+      "industryHintSource": "v4-financial-route-evidence",
+      "baseline": {
+        "status": "ok",
+        "valuationPath": "residual-income",
+        "model": "residual",
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "CASH_PERIOD_LAG",
+          "BASE_TREND_ADJUSTED"
+        ]
+      },
+      "flags": [
+        "EQUITY_BRIDGE_NOT_VERIFIED",
+        "SNAPSHOT_DATA_GAPS"
+      ],
+      "snapshotDataGaps": [
+        "free_cash_flow_per_share",
+        "operating_cash_flow_per_share"
+      ],
+      "queueSource": "baseline-positive-margin-58",
+      "referenceMember": true,
+      "currentV4": {
+        "status": "ok",
+        "comparability": "comparable",
+        "model": "residual",
+        "routeEvidencePresent": true,
+        "warnings": [
+          "CASH_PERIOD_LAG",
+          "BASE_TREND_ADJUSTED"
+        ]
+      },
+      "b1": {
+        "routeEvidenceAccess": "direct",
+        "routeEvidenceSymbol": "HKSE:01398",
+        "routeEvidence": {
+          "industry": "bank",
+          "financial": true,
+          "source": "https://icbc.com.cn/icbcltd/%e6%8a%95%e8%b5%84%e8%80%85%e5%85%b3%e7%b3%bb/%e6%8a%95%e8%b5%84%e4%bb%b7%e5%80%bc/%e6%88%91%e4%bb%ac%e7%9a%84%e6%88%90%e5%b0%b1/",
+          "sourceSymbol": "HKSE:01398",
+          "sourceTier": "primary"
+        },
+        "routeEvidenceSourceTier": "primary",
+        "primarySourceBusinessEvidencePresent": false,
+        "gaps": [
+          "B1_PRIMARY_SOURCE_BUSINESS_EVIDENCE_MISSING"
+        ]
+      },
+      "b2": {
+        "contractReady": false,
+        "publicPerShareRecord": {
+          "file": "public/data/HKSE-01398.json",
+          "sha256": "cb729602937d0dc02950410c42380980f44d8ee936812bd13f6b7d4388f3cf60",
+          "annualPeriods": 10,
+          "latestAnnualPeriod": "2025-12",
+          "tangibleBookAvailable": true,
+          "annualBookValuePerShareAvailable": true,
+          "ttmEpsAvailable": true,
+          "perShareCurrency": "HKD",
+          "reportingCurrencyFromPublic": "CNY"
+        },
+        "currencyEvidence": {
+          "access": "direct",
+          "sourceSymbol": "HKSE:01398",
+          "reportingCurrency": "CNY",
+          "sourceTier": "primary",
+          "sourceUrl": "https://icbc.com.cn/icbcltd/%e6%8a%95%e8%b5%84%e8%80%85%e5%85%b3%e7%b3%bb/%e6%8a%95%e8%b5%84%e4%bb%b7%e5%80%bc/%e6%88%91%e4%bb%ac%e7%9a%84%e6%88%90%e5%b0%b1/",
+          "directSymbolEvidencePresent": true
+        },
+        "existingRawEvidence": {
+          "shareCapitalCoverage": {
+            "sourceSymbol": "SHSE:601398",
+            "mapping": "same-issuer-A/H-crossListing-peer",
+            "issuerKey": "XL:ICBC",
+            "reportDate": "2026-09-30",
+            "noticeDate": "2026-10-31",
+            "shareCapital": 356407000000,
+            "preferredSharesSeparate": 114927000000,
+            "treasuryShares": null,
+            "shareCapitalUnitNote": "Existing coverage treats the CNY SHARE_CAPITAL amount as the issuer common share count; this inventory records that treatment but does not independently verify it.",
+            "preferredSharesUnitNote": "When present the value matches the CNY PREFERRED_SHARES balance-sheet amount; it is not a verified share count."
+          },
+          "fy2025ShareCapital": {
+            "sourceSymbol": "SHSE:601398",
+            "mapping": "same-issuer-A/H-crossListing-peer",
+            "reportDate": "2025-12-31",
+            "noticeDate": "2026-03-28",
+            "reportType": "年报",
+            "shareCapitalAmount": 356407000000,
+            "preferredSharesAmount": 114927000000,
+            "preferredSharesPayable": null,
+            "shareCapitalUnitNote": "SHARE_CAPITAL is a balance-sheet currency amount, not a count; the existing coverage treats it as the count of ordinary shares.",
+            "preferredSharesUnitNote": "PREFERRED_SHARES is a balance-sheet currency amount where present, not a verified share count.",
+            "shareCapitalEqualsCoverage": true,
+            "treasurySharesFieldPresent": true,
+            "treasuryShares": null,
+            "preferredSharesFieldPresent": true,
+            "usableForB2": false
+          },
+          "bankSourceSnapshot": {
+            "present": true,
+            "sourceSymbol": "SHSE:601398",
+            "mapping": "same-issuer-A/H-crossListing-peer",
+            "periodEnd": "2025-12-31",
+            "noticeDate": "2026-03-28",
+            "rawOrgType": "银行",
+            "balanceFields": {
+              "parentEquity": 4244259000000,
+              "totalEquity": 4272024000000,
+              "noncontrollingInterest": 27765000000,
+              "shareCapital": 356407000000,
+              "otherEquityTool": 384657000000,
+              "preferredShares": 114927000000,
+              "perpetualBond": 269730000000,
+              "treasuryShares": null,
+              "goodwill": null,
+              "intangibles": null
+            },
+            "nullBalanceFields": [
+              "treasuryShares",
+              "goodwill",
+              "intangibles"
+            ],
+            "profitFields": {
+              "parentNetProfit": 368562000000,
+              "basicEps": 1,
+              "dilutedEps": 1,
+              "weightedAverageShares": null,
+              "weightedAverageSharesFieldPresent": false
+            },
+            "usableForB2": false,
+            "reason": "Raw A-share bank snapshot from the withdrawn bank-driver protocol and an Eastmoney convenience feed; not first-filed, not source-excerpted, and not usable as B2 evidence or for valuation."
+          }
+        },
+        "gaps": [
+          "B2_ACCOUNTING_STANDARD_MAPPING_MISSING",
+          "B2_BANK_RAW_BALANCE_ONLY",
+          "B2_EPS_NUMERATOR_AND_WEIGHTED_SHARES_MISSING",
+          "B2_FIRST_FILED_ANNUAL_REPORT_COMPONENT_EVIDENCE_MISSING",
+          "B2_GOODWILL_COMPONENT_MISSING",
+          "B2_HK_SHARE_COUNT_REQUIRES_H_FILING_CROSSCHECK",
+          "B2_INTANGIBLES_COMPONENT_MISSING",
+          "B2_NCI_ALLOCATION_OF_GOODWILL_INTANGIBLES_MISSING",
+          "B2_NONCONTROLLING_INTEREST_COMPONENT_MISSING",
+          "B2_NON_US_COMPONENT_ADAPTER_MISSING",
+          "B2_OTHER_EQUITY_INSTRUMENTS_SCOPE_POLICY_MISSING",
+          "B2_PARENT_EQUITY_COMPONENT_MISSING",
+          "B2_PERIOD_END_COMMON_SHARE_COUNT_MISSING",
+          "B2_PREFERRED_SHARES_AMOUNT_UNIT_UNVERIFIED",
+          "B2_PREFERRED_STOCK_COMPONENT_MISSING",
+          "B2_REDEEMABLE_NCI_OR_TEMPORARY_EQUITY_MISSING",
+          "B2_SHARE_CAPITAL_AMOUNT_UNIT_UNVERIFIED",
+          "B2_TOTAL_EQUITY_COMPONENT_MISSING",
+          "B2_TREASURY_SHARE_TREATMENT_MISSING"
+        ]
+      }
+    },
+    {
+      "symbol": "HKSE:02318",
+      "name": "中国平安",
+      "market": "HKSE",
+      "issuerKey": "XL:PING_AN",
+      "issuerListings": [
+        "HKSE:02318",
+        "SHSE:601318"
+      ],
+      "pairedSymbol": "SHSE:601318",
+      "listingRole": "H-listing-of-A/H-issuer",
+      "industryHint": "insurance",
+      "industryFamily": "insurance",
+      "industryHintSource": "v4-financial-route-evidence",
+      "baseline": {
+        "status": "ok",
+        "valuationPath": "residual-income",
+        "model": "residual",
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "REGIME_UNCERTAIN",
+          "CASH_PERIOD_LAG",
+          "EXCESS_ROE_EXTENDED"
+        ]
+      },
+      "flags": [
+        "EQUITY_BRIDGE_NOT_VERIFIED",
+        "SNAPSHOT_DATA_GAPS"
+      ],
+      "snapshotDataGaps": [
+        "free_cash_flow_per_share",
+        "operating_cash_flow_per_share"
+      ],
+      "queueSource": "baseline-positive-margin-58",
+      "referenceMember": true,
+      "currentV4": {
+        "status": "ok",
+        "comparability": "comparable",
+        "model": "residual",
+        "routeEvidencePresent": true,
+        "warnings": [
+          "REGIME_UNCERTAIN",
+          "CASH_PERIOD_LAG",
+          "EXCESS_ROE_EXTENDED"
+        ]
+      },
+      "b1": {
+        "routeEvidenceAccess": "direct",
+        "routeEvidenceSymbol": "HKSE:02318",
+        "routeEvidence": {
+          "industry": "insurance",
+          "financial": true,
+          "source": "https://cnfin.com/announ/detail/index.html?dannoun=lcdetail&id=827890053131",
+          "sourceSymbol": "HKSE:02318",
+          "sourceTier": "secondary"
+        },
+        "routeEvidenceSourceTier": "secondary",
+        "primarySourceBusinessEvidencePresent": false,
+        "gaps": [
+          "B1_PRIMARY_SOURCE_BUSINESS_EVIDENCE_MISSING",
+          "B1_ROUTE_EVIDENCE_SECONDARY_SOURCE"
+        ]
+      },
+      "b2": {
+        "contractReady": false,
+        "publicPerShareRecord": {
+          "file": "public/data/HKSE-02318.json",
+          "sha256": "bc47e460bb3f07c96a4128d1565a5b31bd6801c20c710d24c3df7878d6e08a6f",
+          "annualPeriods": 10,
+          "latestAnnualPeriod": "2025-12",
+          "tangibleBookAvailable": true,
+          "annualBookValuePerShareAvailable": true,
+          "ttmEpsAvailable": true,
+          "perShareCurrency": "HKD",
+          "reportingCurrencyFromPublic": "CNY"
+        },
+        "currencyEvidence": {
+          "access": "direct",
+          "sourceSymbol": "HKSE:02318",
+          "reportingCurrency": "CNY",
+          "sourceTier": "secondary",
+          "sourceUrl": "https://cnfin.com/announ/detail/index.html?dannoun=lcdetail&id=827890053131",
+          "directSymbolEvidencePresent": true
+        },
+        "existingRawEvidence": {
+          "shareCapitalCoverage": {
+            "sourceSymbol": "SHSE:601318",
+            "mapping": "same-issuer-A/H-crossListing-peer",
+            "issuerKey": "XL:PING_AN",
+            "reportDate": "2026-09-30",
+            "noticeDate": "2026-10-29",
+            "shareCapital": 18108000000,
+            "preferredSharesSeparate": null,
+            "treasuryShares": null,
+            "shareCapitalUnitNote": "Existing coverage treats the CNY SHARE_CAPITAL amount as the issuer common share count; this inventory records that treatment but does not independently verify it.",
+            "preferredSharesUnitNote": "When present the value matches the CNY PREFERRED_SHARES balance-sheet amount; it is not a verified share count."
+          },
+          "fy2025ShareCapital": {
+            "sourceSymbol": "SHSE:601318",
+            "mapping": "same-issuer-A/H-crossListing-peer",
+            "reportDate": "2025-12-31",
+            "noticeDate": "2026-03-27",
+            "reportType": "年报",
+            "shareCapitalAmount": 18108000000,
+            "preferredSharesAmount": null,
+            "preferredSharesPayable": null,
+            "shareCapitalUnitNote": "SHARE_CAPITAL is a balance-sheet currency amount, not a count; the existing coverage treats it as the count of ordinary shares.",
+            "preferredSharesUnitNote": "PREFERRED_SHARES is a balance-sheet currency amount where present, not a verified share count.",
+            "shareCapitalEqualsCoverage": true,
+            "treasurySharesFieldPresent": false,
+            "treasuryShares": null,
+            "preferredSharesFieldPresent": true,
+            "usableForB2": false
+          },
+          "bankSourceSnapshot": null
+        },
+        "gaps": [
+          "B2_ACCOUNTING_STANDARD_MAPPING_MISSING",
+          "B2_EPS_NUMERATOR_AND_WEIGHTED_SHARES_MISSING",
+          "B2_FIRST_FILED_ANNUAL_REPORT_COMPONENT_EVIDENCE_MISSING",
+          "B2_GOODWILL_COMPONENT_MISSING",
+          "B2_HK_SHARE_COUNT_REQUIRES_H_FILING_CROSSCHECK",
+          "B2_INSURANCE_NO_RAW_BALANCE_SNAPSHOT",
+          "B2_INTANGIBLES_COMPONENT_MISSING",
+          "B2_NCI_ALLOCATION_OF_GOODWILL_INTANGIBLES_MISSING",
+          "B2_NONCONTROLLING_INTEREST_COMPONENT_MISSING",
+          "B2_NON_US_COMPONENT_ADAPTER_MISSING",
+          "B2_PARENT_EQUITY_COMPONENT_MISSING",
+          "B2_PERIOD_END_COMMON_SHARE_COUNT_MISSING",
+          "B2_PREFERRED_STOCK_COMPONENT_MISSING",
+          "B2_REDEEMABLE_NCI_OR_TEMPORARY_EQUITY_MISSING",
+          "B2_SHARE_CAPITAL_AMOUNT_UNIT_UNVERIFIED",
+          "B2_STATEMENT_CURRENCY_EVIDENCE_SECONDARY",
+          "B2_TOTAL_EQUITY_COMPONENT_MISSING",
+          "B2_TREASURY_SHARE_TREATMENT_MISSING"
+        ]
+      }
+    },
+    {
+      "symbol": "HKSE:02601",
+      "name": "中国太保",
+      "market": "HKSE",
+      "issuerKey": "XL:CPIC",
+      "issuerListings": [
+        "HKSE:02601",
+        "SHSE:601601"
+      ],
+      "pairedSymbol": "SHSE:601601",
+      "listingRole": "H-listing-of-A/H-issuer",
+      "industryHint": "insurance",
+      "industryFamily": "insurance",
+      "industryHintSource": "v4-financial-route-evidence",
+      "baseline": {
+        "status": "ok",
+        "valuationPath": "residual-income",
+        "model": "residual",
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "CAPPED_GROWTH",
+          "CASH_PERIOD_LAG",
+          "BASE_TREND_ADJUSTED",
+          "EXCESS_ROE_EXTENDED"
+        ]
+      },
+      "flags": [
+        "EQUITY_BRIDGE_NOT_VERIFIED",
+        "SNAPSHOT_DATA_GAPS"
+      ],
+      "snapshotDataGaps": [
+        "free_cash_flow_per_share",
+        "operating_cash_flow_per_share"
+      ],
+      "queueSource": "baseline-positive-margin-58",
+      "referenceMember": true,
+      "currentV4": {
+        "status": "ok",
+        "comparability": "comparable",
+        "model": "residual",
+        "routeEvidencePresent": true,
+        "warnings": [
+          "CAPPED_GROWTH",
+          "CASH_PERIOD_LAG",
+          "BASE_TREND_ADJUSTED",
+          "EXCESS_ROE_EXTENDED"
+        ]
+      },
+      "b1": {
+        "routeEvidenceAccess": "direct",
+        "routeEvidenceSymbol": "HKSE:02601",
+        "routeEvidence": {
+          "industry": "insurance",
+          "financial": true,
+          "source": "https://paper.cnstock.com/html/2026-03/27/content_2192460.htm",
+          "sourceSymbol": "HKSE:02601",
+          "sourceTier": "secondary"
+        },
+        "routeEvidenceSourceTier": "secondary",
+        "primarySourceBusinessEvidencePresent": false,
+        "gaps": [
+          "B1_PRIMARY_SOURCE_BUSINESS_EVIDENCE_MISSING",
+          "B1_ROUTE_EVIDENCE_SECONDARY_SOURCE"
+        ]
+      },
+      "b2": {
+        "contractReady": false,
+        "publicPerShareRecord": {
+          "file": "public/data/HKSE-02601.json",
+          "sha256": "e97e1635f80cfd79d66195eda7d1e5e88c27676792b7141d7154b8e11c948067",
+          "annualPeriods": 10,
+          "latestAnnualPeriod": "2025-12",
+          "tangibleBookAvailable": true,
+          "annualBookValuePerShareAvailable": true,
+          "ttmEpsAvailable": true,
+          "perShareCurrency": "HKD",
+          "reportingCurrencyFromPublic": "CNY"
+        },
+        "currencyEvidence": {
+          "access": "direct",
+          "sourceSymbol": "HKSE:02601",
+          "reportingCurrency": "CNY",
+          "sourceTier": "secondary",
+          "sourceUrl": "https://paper.cnstock.com/html/2026-03/27/content_2192460.htm",
+          "directSymbolEvidencePresent": true
+        },
+        "existingRawEvidence": {
+          "shareCapitalCoverage": {
+            "sourceSymbol": "SHSE:601601",
+            "mapping": "same-issuer-A/H-crossListing-peer",
+            "issuerKey": "XL:CPIC",
+            "reportDate": "2026-09-30",
+            "noticeDate": "2026-10-29",
+            "shareCapital": 9620000000,
+            "preferredSharesSeparate": null,
+            "treasuryShares": null,
+            "shareCapitalUnitNote": "Existing coverage treats the CNY SHARE_CAPITAL amount as the issuer common share count; this inventory records that treatment but does not independently verify it.",
+            "preferredSharesUnitNote": "When present the value matches the CNY PREFERRED_SHARES balance-sheet amount; it is not a verified share count."
+          },
+          "fy2025ShareCapital": {
+            "sourceSymbol": "SHSE:601601",
+            "mapping": "same-issuer-A/H-crossListing-peer",
+            "reportDate": "2025-12-31",
+            "noticeDate": "2026-03-27",
+            "reportType": "年报",
+            "shareCapitalAmount": 9620000000,
+            "preferredSharesAmount": null,
+            "preferredSharesPayable": null,
+            "shareCapitalUnitNote": "SHARE_CAPITAL is a balance-sheet currency amount, not a count; the existing coverage treats it as the count of ordinary shares.",
+            "preferredSharesUnitNote": "PREFERRED_SHARES is a balance-sheet currency amount where present, not a verified share count.",
+            "shareCapitalEqualsCoverage": true,
+            "treasurySharesFieldPresent": false,
+            "treasuryShares": null,
+            "preferredSharesFieldPresent": true,
+            "usableForB2": false
+          },
+          "bankSourceSnapshot": null
+        },
+        "gaps": [
+          "B2_ACCOUNTING_STANDARD_MAPPING_MISSING",
+          "B2_EPS_NUMERATOR_AND_WEIGHTED_SHARES_MISSING",
+          "B2_FIRST_FILED_ANNUAL_REPORT_COMPONENT_EVIDENCE_MISSING",
+          "B2_GOODWILL_COMPONENT_MISSING",
+          "B2_HK_SHARE_COUNT_REQUIRES_H_FILING_CROSSCHECK",
+          "B2_INSURANCE_NO_RAW_BALANCE_SNAPSHOT",
+          "B2_INTANGIBLES_COMPONENT_MISSING",
+          "B2_NCI_ALLOCATION_OF_GOODWILL_INTANGIBLES_MISSING",
+          "B2_NONCONTROLLING_INTEREST_COMPONENT_MISSING",
+          "B2_NON_US_COMPONENT_ADAPTER_MISSING",
+          "B2_PARENT_EQUITY_COMPONENT_MISSING",
+          "B2_PERIOD_END_COMMON_SHARE_COUNT_MISSING",
+          "B2_PREFERRED_STOCK_COMPONENT_MISSING",
+          "B2_REDEEMABLE_NCI_OR_TEMPORARY_EQUITY_MISSING",
+          "B2_SHARE_CAPITAL_AMOUNT_UNIT_UNVERIFIED",
+          "B2_STATEMENT_CURRENCY_EVIDENCE_SECONDARY",
+          "B2_TOTAL_EQUITY_COMPONENT_MISSING",
+          "B2_TREASURY_SHARE_TREATMENT_MISSING"
+        ]
+      }
+    },
+    {
+      "symbol": "HKSE:02628",
+      "name": "中国人寿",
+      "market": "HKSE",
+      "issuerKey": "XL:CHINA_LIFE",
+      "issuerListings": [
+        "HKSE:02628",
+        "SHSE:601628"
+      ],
+      "pairedSymbol": "SHSE:601628",
+      "listingRole": "H-listing-of-A/H-issuer",
+      "industryHint": "life-insurance",
+      "industryFamily": "insurance",
+      "industryHintSource": "v4-financial-route-evidence",
+      "baseline": {
+        "status": "ok",
+        "valuationPath": "residual-income",
+        "model": "residual",
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "CAPPED_GROWTH",
+          "NORMALIZED_EPS",
+          "CASH_PERIOD_LAG",
+          "BASE_TREND_ADJUSTED",
+          "EXCESS_ROE_EXTENDED"
+        ]
+      },
+      "flags": [
+        "EQUITY_BRIDGE_NOT_VERIFIED",
+        "SNAPSHOT_DATA_GAPS"
+      ],
+      "snapshotDataGaps": [
+        "free_cash_flow_per_share",
+        "operating_cash_flow_per_share"
+      ],
+      "queueSource": "baseline-positive-margin-58",
+      "referenceMember": true,
+      "currentV4": {
+        "status": "ok",
+        "comparability": "comparable",
+        "model": "residual",
+        "routeEvidencePresent": true,
+        "warnings": [
+          "CAPPED_GROWTH",
+          "NORMALIZED_EPS",
+          "CASH_PERIOD_LAG",
+          "BASE_TREND_ADJUSTED",
+          "EXCESS_ROE_EXTENDED"
+        ]
+      },
+      "b1": {
+        "routeEvidenceAccess": "direct",
+        "routeEvidenceSymbol": "HKSE:02628",
+        "routeEvidence": {
+          "industry": "life-insurance",
+          "financial": true,
+          "reason": "life",
+          "source": "https://paper.cnstock.com/html/2026-03/26/content_2192246.htm",
+          "sourceSymbol": "HKSE:02628",
+          "sourceTier": "secondary"
+        },
+        "routeEvidenceSourceTier": "secondary",
+        "primarySourceBusinessEvidencePresent": false,
+        "gaps": [
+          "B1_PRIMARY_SOURCE_BUSINESS_EVIDENCE_MISSING",
+          "B1_ROUTE_EVIDENCE_SECONDARY_SOURCE"
+        ]
+      },
+      "b2": {
+        "contractReady": false,
+        "publicPerShareRecord": {
+          "file": "public/data/HKSE-02628.json",
+          "sha256": "d53729692c8425be6ce3c3188e76b623fbaf6dc9f1218bbb33e444d1b7dee7b9",
+          "annualPeriods": 10,
+          "latestAnnualPeriod": "2025-12",
+          "tangibleBookAvailable": true,
+          "annualBookValuePerShareAvailable": true,
+          "ttmEpsAvailable": true,
+          "perShareCurrency": "HKD",
+          "reportingCurrencyFromPublic": "CNY"
+        },
+        "currencyEvidence": {
+          "access": "direct",
+          "sourceSymbol": "HKSE:02628",
+          "reportingCurrency": "CNY",
+          "sourceTier": "secondary",
+          "sourceUrl": "https://paper.cnstock.com/html/2026-03/26/content_2192246.htm",
+          "directSymbolEvidencePresent": true
+        },
+        "existingRawEvidence": {
+          "shareCapitalCoverage": {
+            "sourceSymbol": "SHSE:601628",
+            "mapping": "same-issuer-A/H-crossListing-peer",
+            "issuerKey": "XL:CHINA_LIFE",
+            "reportDate": "2026-09-30",
+            "noticeDate": "2026-10-31",
+            "shareCapital": 28265000000,
+            "preferredSharesSeparate": null,
+            "treasuryShares": null,
+            "shareCapitalUnitNote": "Existing coverage treats the CNY SHARE_CAPITAL amount as the issuer common share count; this inventory records that treatment but does not independently verify it.",
+            "preferredSharesUnitNote": "When present the value matches the CNY PREFERRED_SHARES balance-sheet amount; it is not a verified share count."
+          },
+          "fy2025ShareCapital": {
+            "sourceSymbol": "SHSE:601628",
+            "mapping": "same-issuer-A/H-crossListing-peer",
+            "reportDate": "2025-12-31",
+            "noticeDate": "2026-03-26",
+            "reportType": "年报",
+            "shareCapitalAmount": 28265000000,
+            "preferredSharesAmount": null,
+            "preferredSharesPayable": null,
+            "shareCapitalUnitNote": "SHARE_CAPITAL is a balance-sheet currency amount, not a count; the existing coverage treats it as the count of ordinary shares.",
+            "preferredSharesUnitNote": "PREFERRED_SHARES is a balance-sheet currency amount where present, not a verified share count.",
+            "shareCapitalEqualsCoverage": true,
+            "treasurySharesFieldPresent": false,
+            "treasuryShares": null,
+            "preferredSharesFieldPresent": true,
+            "usableForB2": false
+          },
+          "bankSourceSnapshot": null
+        },
+        "gaps": [
+          "B2_ACCOUNTING_STANDARD_MAPPING_MISSING",
+          "B2_EPS_NUMERATOR_AND_WEIGHTED_SHARES_MISSING",
+          "B2_FIRST_FILED_ANNUAL_REPORT_COMPONENT_EVIDENCE_MISSING",
+          "B2_GOODWILL_COMPONENT_MISSING",
+          "B2_HK_SHARE_COUNT_REQUIRES_H_FILING_CROSSCHECK",
+          "B2_INSURANCE_NO_RAW_BALANCE_SNAPSHOT",
+          "B2_INTANGIBLES_COMPONENT_MISSING",
+          "B2_NCI_ALLOCATION_OF_GOODWILL_INTANGIBLES_MISSING",
+          "B2_NONCONTROLLING_INTEREST_COMPONENT_MISSING",
+          "B2_NON_US_COMPONENT_ADAPTER_MISSING",
+          "B2_PARENT_EQUITY_COMPONENT_MISSING",
+          "B2_PERIOD_END_COMMON_SHARE_COUNT_MISSING",
+          "B2_PREFERRED_STOCK_COMPONENT_MISSING",
+          "B2_REDEEMABLE_NCI_OR_TEMPORARY_EQUITY_MISSING",
+          "B2_SHARE_CAPITAL_AMOUNT_UNIT_UNVERIFIED",
+          "B2_STATEMENT_CURRENCY_EVIDENCE_SECONDARY",
+          "B2_TOTAL_EQUITY_COMPONENT_MISSING",
+          "B2_TREASURY_SHARE_TREATMENT_MISSING"
+        ]
+      }
+    },
+    {
+      "symbol": "HKSE:03328",
+      "name": "交通银行",
+      "market": "HKSE",
+      "issuerKey": "XL:BOCOM",
+      "issuerListings": [
+        "HKSE:03328",
+        "SHSE:601328"
+      ],
+      "pairedSymbol": "SHSE:601328",
+      "listingRole": "H-listing-of-A/H-issuer",
+      "industryHint": "bank",
+      "industryFamily": "bank",
+      "industryHintSource": "v4-financial-route-evidence",
+      "baseline": {
+        "status": "ok",
+        "valuationPath": "residual-income",
+        "model": "residual",
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "CASH_PERIOD_LAG"
+        ]
+      },
+      "flags": [
+        "EQUITY_BRIDGE_NOT_VERIFIED",
+        "SNAPSHOT_DATA_GAPS"
+      ],
+      "snapshotDataGaps": [
+        "free_cash_flow_per_share",
+        "operating_cash_flow_per_share"
+      ],
+      "queueSource": "baseline-positive-margin-58",
+      "referenceMember": true,
+      "currentV4": {
+        "status": "ok",
+        "comparability": "comparable",
+        "model": "residual",
+        "routeEvidencePresent": true,
+        "warnings": [
+          "CASH_PERIOD_LAG"
+        ]
+      },
+      "b1": {
+        "routeEvidenceAccess": "direct",
+        "routeEvidenceSymbol": "HKSE:03328",
+        "routeEvidence": {
+          "industry": "bank",
+          "financial": true,
+          "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0327/2026032700674.pdf",
+          "sourceSymbol": "HKSE:03328",
+          "sourceTier": "primary"
+        },
+        "routeEvidenceSourceTier": "primary",
+        "primarySourceBusinessEvidencePresent": false,
+        "gaps": [
+          "B1_PRIMARY_SOURCE_BUSINESS_EVIDENCE_MISSING"
+        ]
+      },
+      "b2": {
+        "contractReady": false,
+        "publicPerShareRecord": {
+          "file": "public/data/HKSE-03328.json",
+          "sha256": "2cee5ca5d141b3446f28cb17987c00a28b5eb9d6fcb96f704f361190f315f466",
+          "annualPeriods": 10,
+          "latestAnnualPeriod": "2025-12",
+          "tangibleBookAvailable": true,
+          "annualBookValuePerShareAvailable": true,
+          "ttmEpsAvailable": true,
+          "perShareCurrency": "HKD",
+          "reportingCurrencyFromPublic": "CNY"
+        },
+        "currencyEvidence": {
+          "access": "direct",
+          "sourceSymbol": "HKSE:03328",
+          "reportingCurrency": "CNY",
+          "sourceTier": "primary",
+          "sourceUrl": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0327/2026032700674.pdf",
+          "directSymbolEvidencePresent": true
+        },
+        "existingRawEvidence": {
+          "shareCapitalCoverage": {
+            "sourceSymbol": "SHSE:601328",
+            "mapping": "same-issuer-A/H-crossListing-peer",
+            "issuerKey": "XL:BOCOM",
+            "reportDate": "2026-09-30",
+            "noticeDate": "2026-10-31",
+            "shareCapital": 88364000000,
+            "preferredSharesSeparate": 44952000000,
+            "treasuryShares": null,
+            "shareCapitalUnitNote": "Existing coverage treats the CNY SHARE_CAPITAL amount as the issuer common share count; this inventory records that treatment but does not independently verify it.",
+            "preferredSharesUnitNote": "When present the value matches the CNY PREFERRED_SHARES balance-sheet amount; it is not a verified share count."
+          },
+          "fy2025ShareCapital": {
+            "sourceSymbol": "SHSE:601328",
+            "mapping": "same-issuer-A/H-crossListing-peer",
+            "reportDate": "2025-12-31",
+            "noticeDate": "2026-03-28",
+            "reportType": "年报",
+            "shareCapitalAmount": 88364000000,
+            "preferredSharesAmount": 44952000000,
+            "preferredSharesPayable": null,
+            "shareCapitalUnitNote": "SHARE_CAPITAL is a balance-sheet currency amount, not a count; the existing coverage treats it as the count of ordinary shares.",
+            "preferredSharesUnitNote": "PREFERRED_SHARES is a balance-sheet currency amount where present, not a verified share count.",
+            "shareCapitalEqualsCoverage": true,
+            "treasurySharesFieldPresent": true,
+            "treasuryShares": null,
+            "preferredSharesFieldPresent": true,
+            "usableForB2": false
+          },
+          "bankSourceSnapshot": {
+            "present": true,
+            "sourceSymbol": "SHSE:601328",
+            "mapping": "same-issuer-A/H-crossListing-peer",
+            "periodEnd": "2025-12-31",
+            "noticeDate": "2026-03-28",
+            "rawOrgType": "银行",
+            "balanceFields": {
+              "parentEquity": 1269232000000,
+              "totalEquity": 1280282000000,
+              "noncontrollingInterest": 11050000000,
+              "shareCapital": 88364000000,
+              "otherEquityTool": 126450000000,
+              "preferredShares": 44952000000,
+              "perpetualBond": 81498000000,
+              "treasuryShares": null,
+              "goodwill": null,
+              "intangibles": 4820000000
+            },
+            "nullBalanceFields": [
+              "treasuryShares",
+              "goodwill"
+            ],
+            "profitFields": {
+              "parentNetProfit": 95622000000,
+              "basicEps": 1.08,
+              "dilutedEps": 1.08,
+              "weightedAverageShares": null,
+              "weightedAverageSharesFieldPresent": false
+            },
+            "usableForB2": false,
+            "reason": "Raw A-share bank snapshot from the withdrawn bank-driver protocol and an Eastmoney convenience feed; not first-filed, not source-excerpted, and not usable as B2 evidence or for valuation."
+          }
+        },
+        "gaps": [
+          "B2_ACCOUNTING_STANDARD_MAPPING_MISSING",
+          "B2_BANK_RAW_BALANCE_ONLY",
+          "B2_EPS_NUMERATOR_AND_WEIGHTED_SHARES_MISSING",
+          "B2_FIRST_FILED_ANNUAL_REPORT_COMPONENT_EVIDENCE_MISSING",
+          "B2_GOODWILL_COMPONENT_MISSING",
+          "B2_HK_SHARE_COUNT_REQUIRES_H_FILING_CROSSCHECK",
+          "B2_INTANGIBLES_COMPONENT_MISSING",
+          "B2_NCI_ALLOCATION_OF_GOODWILL_INTANGIBLES_MISSING",
+          "B2_NONCONTROLLING_INTEREST_COMPONENT_MISSING",
+          "B2_NON_US_COMPONENT_ADAPTER_MISSING",
+          "B2_OTHER_EQUITY_INSTRUMENTS_SCOPE_POLICY_MISSING",
+          "B2_PARENT_EQUITY_COMPONENT_MISSING",
+          "B2_PERIOD_END_COMMON_SHARE_COUNT_MISSING",
+          "B2_PREFERRED_SHARES_AMOUNT_UNIT_UNVERIFIED",
+          "B2_PREFERRED_STOCK_COMPONENT_MISSING",
+          "B2_REDEEMABLE_NCI_OR_TEMPORARY_EQUITY_MISSING",
+          "B2_SHARE_CAPITAL_AMOUNT_UNIT_UNVERIFIED",
+          "B2_TOTAL_EQUITY_COMPONENT_MISSING",
+          "B2_TREASURY_SHARE_TREATMENT_MISSING"
+        ]
+      }
+    },
+    {
+      "symbol": "HKSE:03988",
+      "name": "中国银行",
+      "market": "HKSE",
+      "issuerKey": "XL:BOC",
+      "issuerListings": [
+        "HKSE:03988",
+        "SHSE:601988"
+      ],
+      "pairedSymbol": "SHSE:601988",
+      "listingRole": "H-listing-of-A/H-issuer",
+      "industryHint": "bank",
+      "industryFamily": "bank",
+      "industryHintSource": "v4-financial-route-evidence",
+      "baseline": {
+        "status": "ok",
+        "valuationPath": "residual-income",
+        "model": "residual",
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "CASH_PERIOD_LAG",
+          "BASE_TREND_ADJUSTED"
+        ]
+      },
+      "flags": [
+        "EQUITY_BRIDGE_NOT_VERIFIED",
+        "SNAPSHOT_DATA_GAPS"
+      ],
+      "snapshotDataGaps": [
+        "free_cash_flow_per_share",
+        "operating_cash_flow_per_share"
+      ],
+      "queueSource": "baseline-positive-margin-58",
+      "referenceMember": true,
+      "currentV4": {
+        "status": "ok",
+        "comparability": "comparable",
+        "model": "residual",
+        "routeEvidencePresent": true,
+        "warnings": [
+          "CASH_PERIOD_LAG",
+          "BASE_TREND_ADJUSTED"
+        ]
+      },
+      "b1": {
+        "routeEvidenceAccess": "direct",
+        "routeEvidenceSymbol": "HKSE:03988",
+        "routeEvidence": {
+          "industry": "bank",
+          "financial": true,
+          "source": "https://www.bankofchina.com/big5/aboutboc/bi1/202603/t20260330_25657386.html",
+          "sourceSymbol": "HKSE:03988",
+          "sourceTier": "primary"
+        },
+        "routeEvidenceSourceTier": "primary",
+        "primarySourceBusinessEvidencePresent": false,
+        "gaps": [
+          "B1_PRIMARY_SOURCE_BUSINESS_EVIDENCE_MISSING"
+        ]
+      },
+      "b2": {
+        "contractReady": false,
+        "publicPerShareRecord": {
+          "file": "public/data/HKSE-03988.json",
+          "sha256": "3d202a0dec02f7ddfd670c03bb8523379af1ef6aefc800c9432ec4374dc5cbb6",
+          "annualPeriods": 10,
+          "latestAnnualPeriod": "2025-12",
+          "tangibleBookAvailable": true,
+          "annualBookValuePerShareAvailable": true,
+          "ttmEpsAvailable": true,
+          "perShareCurrency": "HKD",
+          "reportingCurrencyFromPublic": "CNY"
+        },
+        "currencyEvidence": {
+          "access": "direct",
+          "sourceSymbol": "HKSE:03988",
+          "reportingCurrency": "CNY",
+          "sourceTier": "primary",
+          "sourceUrl": "https://www.bankofchina.com/big5/aboutboc/bi1/202603/t20260330_25657386.html",
+          "directSymbolEvidencePresent": true
+        },
+        "existingRawEvidence": {
+          "shareCapitalCoverage": {
+            "sourceSymbol": "SHSE:601988",
+            "mapping": "same-issuer-A/H-crossListing-peer",
+            "issuerKey": "XL:BOC",
+            "reportDate": "2026-09-30",
+            "noticeDate": "2026-10-31",
+            "shareCapital": 322212000000,
+            "preferredSharesSeparate": 99969000000,
+            "treasuryShares": null,
+            "shareCapitalUnitNote": "Existing coverage treats the CNY SHARE_CAPITAL amount as the issuer common share count; this inventory records that treatment but does not independently verify it.",
+            "preferredSharesUnitNote": "When present the value matches the CNY PREFERRED_SHARES balance-sheet amount; it is not a verified share count."
+          },
+          "fy2025ShareCapital": {
+            "sourceSymbol": "SHSE:601988",
+            "mapping": "same-issuer-A/H-crossListing-peer",
+            "reportDate": "2025-12-31",
+            "noticeDate": "2026-03-31",
+            "reportType": "年报",
+            "shareCapitalAmount": 322212000000,
+            "preferredSharesAmount": 99969000000,
+            "preferredSharesPayable": null,
+            "shareCapitalUnitNote": "SHARE_CAPITAL is a balance-sheet currency amount, not a count; the existing coverage treats it as the count of ordinary shares.",
+            "preferredSharesUnitNote": "PREFERRED_SHARES is a balance-sheet currency amount where present, not a verified share count.",
+            "shareCapitalEqualsCoverage": true,
+            "treasurySharesFieldPresent": true,
+            "treasuryShares": null,
+            "preferredSharesFieldPresent": true,
+            "usableForB2": false
+          },
+          "bankSourceSnapshot": {
+            "present": true,
+            "sourceSymbol": "SHSE:601988",
+            "mapping": "same-issuer-A/H-crossListing-peer",
+            "periodEnd": "2025-12-31",
+            "noticeDate": "2026-03-31",
+            "rawOrgType": "银行",
+            "balanceFields": {
+              "parentEquity": 3064044000000,
+              "totalEquity": 3208124000000,
+              "noncontrollingInterest": 144080000000,
+              "shareCapital": 322212000000,
+              "otherEquityTool": 369953000000,
+              "preferredShares": 99969000000,
+              "perpetualBond": 269984000000,
+              "treasuryShares": null,
+              "goodwill": 2757000000,
+              "intangibles": 32352000000
+            },
+            "nullBalanceFields": [
+              "treasuryShares"
+            ],
+            "profitFields": {
+              "parentNetProfit": 243021000000,
+              "basicEps": 0.74,
+              "dilutedEps": 0.74,
+              "weightedAverageShares": null,
+              "weightedAverageSharesFieldPresent": false
+            },
+            "usableForB2": false,
+            "reason": "Raw A-share bank snapshot from the withdrawn bank-driver protocol and an Eastmoney convenience feed; not first-filed, not source-excerpted, and not usable as B2 evidence or for valuation."
+          }
+        },
+        "gaps": [
+          "B2_ACCOUNTING_STANDARD_MAPPING_MISSING",
+          "B2_BANK_RAW_BALANCE_ONLY",
+          "B2_EPS_NUMERATOR_AND_WEIGHTED_SHARES_MISSING",
+          "B2_FIRST_FILED_ANNUAL_REPORT_COMPONENT_EVIDENCE_MISSING",
+          "B2_GOODWILL_COMPONENT_MISSING",
+          "B2_HK_SHARE_COUNT_REQUIRES_H_FILING_CROSSCHECK",
+          "B2_INTANGIBLES_COMPONENT_MISSING",
+          "B2_NCI_ALLOCATION_OF_GOODWILL_INTANGIBLES_MISSING",
+          "B2_NONCONTROLLING_INTEREST_COMPONENT_MISSING",
+          "B2_NON_US_COMPONENT_ADAPTER_MISSING",
+          "B2_OTHER_EQUITY_INSTRUMENTS_SCOPE_POLICY_MISSING",
+          "B2_PARENT_EQUITY_COMPONENT_MISSING",
+          "B2_PERIOD_END_COMMON_SHARE_COUNT_MISSING",
+          "B2_PREFERRED_SHARES_AMOUNT_UNIT_UNVERIFIED",
+          "B2_PREFERRED_STOCK_COMPONENT_MISSING",
+          "B2_REDEEMABLE_NCI_OR_TEMPORARY_EQUITY_MISSING",
+          "B2_SHARE_CAPITAL_AMOUNT_UNIT_UNVERIFIED",
+          "B2_TOTAL_EQUITY_COMPONENT_MISSING",
+          "B2_TREASURY_SHARE_TREATMENT_MISSING"
+        ]
+      }
+    },
+    {
+      "symbol": "SHSE:600000",
+      "name": "浦发银行",
+      "market": "SHSE",
+      "issuerKey": "SHSE:600000",
+      "issuerListings": [
+        "SHSE:600000"
+      ],
+      "pairedSymbol": null,
+      "listingRole": "A-only-listing",
+      "industryHint": "bank",
+      "industryFamily": "bank",
+      "industryHintSource": "withdrawn-bank-source-snapshot-ORG_TYPE",
+      "baseline": {
+        "status": "ok",
+        "valuationPath": "residual-income",
+        "model": "residual",
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "REGIME_UNCERTAIN",
+          "CASH_PERIOD_LAG",
+          "BASE_TREND_ADJUSTED",
+          "DISCOUNT_FLOOR_APPLIED"
+        ]
+      },
+      "flags": [
+        "EQUITY_BRIDGE_NOT_VERIFIED",
+        "SNAPSHOT_DATA_GAPS"
+      ],
+      "snapshotDataGaps": [
+        "free_cash_flow_per_share",
+        "operating_income_per_share",
+        "operating_cash_flow_per_share"
+      ],
+      "queueSource": "baseline-positive-margin-58",
+      "referenceMember": true,
+      "currentV4": {
+        "status": "ok",
+        "comparability": "comparable",
+        "model": "residual",
+        "routeEvidencePresent": false,
+        "warnings": [
+          "REGIME_UNCERTAIN",
+          "CASH_PERIOD_LAG",
+          "BASE_TREND_ADJUSTED",
+          "DISCOUNT_FLOOR_APPLIED"
+        ]
+      },
+      "b1": {
+        "routeEvidenceAccess": "missing",
+        "routeEvidenceSymbol": null,
+        "routeEvidence": null,
+        "routeEvidenceSourceTier": null,
+        "primarySourceBusinessEvidencePresent": false,
+        "gaps": [
+          "B1_DIRECT_SYMBOL_ROUTE_EVIDENCE_MISSING",
+          "B1_ISSUER_ROUTE_EVIDENCE_MISSING",
+          "B1_PRIMARY_SOURCE_BUSINESS_EVIDENCE_MISSING"
+        ]
+      },
+      "b2": {
+        "contractReady": false,
+        "publicPerShareRecord": {
+          "file": "public/data/SHSE-600000.json",
+          "sha256": "36ed7327eed8ca5b99a8ecccfd40f2bfccf789c6314fb06b29527b488487d3aa",
+          "annualPeriods": 9,
+          "latestAnnualPeriod": "2025-12",
+          "tangibleBookAvailable": true,
+          "annualBookValuePerShareAvailable": true,
+          "ttmEpsAvailable": true,
+          "perShareCurrency": "CNY",
+          "reportingCurrencyFromPublic": "CNY"
+        },
+        "currencyEvidence": {
+          "access": "missing",
+          "sourceSymbol": null,
+          "reportingCurrency": "CNY",
+          "sourceTier": null,
+          "sourceUrl": null,
+          "directSymbolEvidencePresent": false
+        },
+        "existingRawEvidence": {
+          "shareCapitalCoverage": {
+            "sourceSymbol": "SHSE:600000",
+            "mapping": "same-A-share-listing",
+            "issuerKey": "SHSE:600000",
+            "reportDate": "2026-09-30",
+            "noticeDate": "2026-10-31",
+            "shareCapital": 33306000000,
+            "preferredSharesSeparate": null,
+            "treasuryShares": null,
+            "shareCapitalUnitNote": "Existing coverage treats the CNY SHARE_CAPITAL amount as the issuer common share count; this inventory records that treatment but does not independently verify it.",
+            "preferredSharesUnitNote": "When present the value matches the CNY PREFERRED_SHARES balance-sheet amount; it is not a verified share count."
+          },
+          "fy2025ShareCapital": {
+            "sourceSymbol": "SHSE:600000",
+            "mapping": "same-A-share-listing",
+            "reportDate": "2025-12-31",
+            "noticeDate": "2026-03-31",
+            "reportType": "年报",
+            "shareCapitalAmount": 33306000000,
+            "preferredSharesAmount": null,
+            "preferredSharesPayable": null,
+            "shareCapitalUnitNote": "SHARE_CAPITAL is a balance-sheet currency amount, not a count; the existing coverage treats it as the count of ordinary shares.",
+            "preferredSharesUnitNote": "PREFERRED_SHARES is a balance-sheet currency amount where present, not a verified share count.",
+            "shareCapitalEqualsCoverage": true,
+            "treasurySharesFieldPresent": true,
+            "treasuryShares": null,
+            "preferredSharesFieldPresent": true,
+            "usableForB2": false
+          },
+          "bankSourceSnapshot": {
+            "present": true,
+            "sourceSymbol": "SHSE:600000",
+            "mapping": "same-A-share-listing",
+            "periodEnd": "2025-12-31",
+            "noticeDate": "2026-03-31",
+            "rawOrgType": "银行",
+            "balanceFields": {
+              "parentEquity": 816914000000,
+              "totalEquity": 824430000000,
+              "noncontrollingInterest": 7516000000,
+              "shareCapital": 33306000000,
+              "otherEquityTool": 79919000000,
+              "preferredShares": null,
+              "perpetualBond": null,
+              "treasuryShares": null,
+              "goodwill": 5351000000,
+              "intangibles": 9217000000
+            },
+            "nullBalanceFields": [
+              "preferredShares",
+              "perpetualBond",
+              "treasuryShares"
+            ],
+            "profitFields": {
+              "parentNetProfit": 50017000000,
+              "basicEps": 1.52,
+              "dilutedEps": 1.42,
+              "weightedAverageShares": null,
+              "weightedAverageSharesFieldPresent": false
+            },
+            "usableForB2": false,
+            "reason": "Raw A-share bank snapshot from the withdrawn bank-driver protocol and an Eastmoney convenience feed; not first-filed, not source-excerpted, and not usable as B2 evidence or for valuation."
+          }
+        },
+        "gaps": [
+          "B2_ACCOUNTING_STANDARD_MAPPING_MISSING",
+          "B2_BANK_RAW_BALANCE_ONLY",
+          "B2_EPS_NUMERATOR_AND_WEIGHTED_SHARES_MISSING",
+          "B2_FIRST_FILED_ANNUAL_REPORT_COMPONENT_EVIDENCE_MISSING",
+          "B2_GOODWILL_COMPONENT_MISSING",
+          "B2_INTANGIBLES_COMPONENT_MISSING",
+          "B2_NCI_ALLOCATION_OF_GOODWILL_INTANGIBLES_MISSING",
+          "B2_NONCONTROLLING_INTEREST_COMPONENT_MISSING",
+          "B2_NON_US_COMPONENT_ADAPTER_MISSING",
+          "B2_OTHER_EQUITY_INSTRUMENTS_SCOPE_POLICY_MISSING",
+          "B2_PARENT_EQUITY_COMPONENT_MISSING",
+          "B2_PERIOD_END_COMMON_SHARE_COUNT_MISSING",
+          "B2_PREFERRED_STOCK_COMPONENT_MISSING",
+          "B2_REDEEMABLE_NCI_OR_TEMPORARY_EQUITY_MISSING",
+          "B2_SHARE_CAPITAL_AMOUNT_UNIT_UNVERIFIED",
+          "B2_STATEMENT_CURRENCY_EVIDENCE_DIRECT_SYMBOL_MISSING",
+          "B2_STATEMENT_CURRENCY_EVIDENCE_ISSUER_MISSING",
+          "B2_TOTAL_EQUITY_COMPONENT_MISSING",
+          "B2_TREASURY_SHARE_TREATMENT_MISSING"
+        ]
+      }
+    },
+    {
+      "symbol": "SHSE:600016",
+      "name": "民生银行",
+      "market": "SHSE",
+      "issuerKey": "SHSE:600016",
+      "issuerListings": [
+        "SHSE:600016"
+      ],
+      "pairedSymbol": null,
+      "listingRole": "A-only-listing",
+      "industryHint": "bank",
+      "industryFamily": "bank",
+      "industryHintSource": "withdrawn-bank-source-snapshot-ORG_TYPE",
+      "baseline": {
+        "status": "ok",
+        "valuationPath": "residual-income",
+        "model": "residual",
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "NORMALIZED_EPS",
+          "REGIME_UNCERTAIN",
+          "CASH_PERIOD_LAG",
+          "BASE_TREND_ADJUSTED",
+          "DISCOUNT_FLOOR_APPLIED"
+        ]
+      },
+      "flags": [
+        "EQUITY_BRIDGE_NOT_VERIFIED",
+        "SNAPSHOT_DATA_GAPS"
+      ],
+      "snapshotDataGaps": [
+        "free_cash_flow_per_share",
+        "operating_income_per_share",
+        "operating_cash_flow_per_share"
+      ],
+      "queueSource": "baseline-positive-margin-58",
+      "referenceMember": true,
+      "currentV4": {
+        "status": "ok",
+        "comparability": "comparable",
+        "model": "residual",
+        "routeEvidencePresent": false,
+        "warnings": [
+          "NORMALIZED_EPS",
+          "REGIME_UNCERTAIN",
+          "CASH_PERIOD_LAG",
+          "BASE_TREND_ADJUSTED",
+          "DISCOUNT_FLOOR_APPLIED"
+        ]
+      },
+      "b1": {
+        "routeEvidenceAccess": "missing",
+        "routeEvidenceSymbol": null,
+        "routeEvidence": null,
+        "routeEvidenceSourceTier": null,
+        "primarySourceBusinessEvidencePresent": false,
+        "gaps": [
+          "B1_DIRECT_SYMBOL_ROUTE_EVIDENCE_MISSING",
+          "B1_ISSUER_ROUTE_EVIDENCE_MISSING",
+          "B1_PRIMARY_SOURCE_BUSINESS_EVIDENCE_MISSING"
+        ]
+      },
+      "b2": {
+        "contractReady": false,
+        "publicPerShareRecord": {
+          "file": "public/data/SHSE-600016.json",
+          "sha256": "6d8babe0ae06b925178740082c1edc5bfda172fe2e57eb466119b850ba237278",
+          "annualPeriods": 9,
+          "latestAnnualPeriod": "2025-12",
+          "tangibleBookAvailable": true,
+          "annualBookValuePerShareAvailable": true,
+          "ttmEpsAvailable": true,
+          "perShareCurrency": "CNY",
+          "reportingCurrencyFromPublic": "CNY"
+        },
+        "currencyEvidence": {
+          "access": "missing",
+          "sourceSymbol": null,
+          "reportingCurrency": "CNY",
+          "sourceTier": null,
+          "sourceUrl": null,
+          "directSymbolEvidencePresent": false
+        },
+        "existingRawEvidence": {
+          "shareCapitalCoverage": {
+            "sourceSymbol": "SHSE:600016",
+            "mapping": "same-A-share-listing",
+            "issuerKey": "SHSE:600016",
+            "reportDate": "2026-09-30",
+            "noticeDate": "2026-10-31",
+            "shareCapital": 43782000000,
+            "preferredSharesSeparate": 20000000000,
+            "treasuryShares": null,
+            "shareCapitalUnitNote": "Existing coverage treats the CNY SHARE_CAPITAL amount as the issuer common share count; this inventory records that treatment but does not independently verify it.",
+            "preferredSharesUnitNote": "When present the value matches the CNY PREFERRED_SHARES balance-sheet amount; it is not a verified share count."
+          },
+          "fy2025ShareCapital": {
+            "sourceSymbol": "SHSE:600016",
+            "mapping": "same-A-share-listing",
+            "reportDate": "2025-12-31",
+            "noticeDate": "2026-03-31",
+            "reportType": "年报",
+            "shareCapitalAmount": 43782000000,
+            "preferredSharesAmount": 20000000000,
+            "preferredSharesPayable": null,
+            "shareCapitalUnitNote": "SHARE_CAPITAL is a balance-sheet currency amount, not a count; the existing coverage treats it as the count of ordinary shares.",
+            "preferredSharesUnitNote": "PREFERRED_SHARES is a balance-sheet currency amount where present, not a verified share count.",
+            "shareCapitalEqualsCoverage": true,
+            "treasurySharesFieldPresent": true,
+            "treasuryShares": null,
+            "preferredSharesFieldPresent": true,
+            "usableForB2": false
+          },
+          "bankSourceSnapshot": {
+            "present": true,
+            "sourceSymbol": "SHSE:600016",
+            "mapping": "same-A-share-listing",
+            "periodEnd": "2025-12-31",
+            "noticeDate": "2026-03-31",
+            "rawOrgType": "银行",
+            "balanceFields": {
+              "parentEquity": 689637000000,
+              "totalEquity": 703197000000,
+              "noncontrollingInterest": 13560000000,
+              "shareCapital": 43782000000,
+              "otherEquityTool": 125000000000,
+              "preferredShares": 20000000000,
+              "perpetualBond": 105000000000,
+              "treasuryShares": null,
+              "goodwill": null,
+              "intangibles": 8811000000
+            },
+            "nullBalanceFields": [
+              "treasuryShares",
+              "goodwill"
+            ],
+            "profitFields": {
+              "parentNetProfit": 30563000000,
+              "basicEps": 0.63,
+              "dilutedEps": 0.63,
+              "weightedAverageShares": null,
+              "weightedAverageSharesFieldPresent": false
+            },
+            "usableForB2": false,
+            "reason": "Raw A-share bank snapshot from the withdrawn bank-driver protocol and an Eastmoney convenience feed; not first-filed, not source-excerpted, and not usable as B2 evidence or for valuation."
+          }
+        },
+        "gaps": [
+          "B2_ACCOUNTING_STANDARD_MAPPING_MISSING",
+          "B2_BANK_RAW_BALANCE_ONLY",
+          "B2_EPS_NUMERATOR_AND_WEIGHTED_SHARES_MISSING",
+          "B2_FIRST_FILED_ANNUAL_REPORT_COMPONENT_EVIDENCE_MISSING",
+          "B2_GOODWILL_COMPONENT_MISSING",
+          "B2_INTANGIBLES_COMPONENT_MISSING",
+          "B2_NCI_ALLOCATION_OF_GOODWILL_INTANGIBLES_MISSING",
+          "B2_NONCONTROLLING_INTEREST_COMPONENT_MISSING",
+          "B2_NON_US_COMPONENT_ADAPTER_MISSING",
+          "B2_OTHER_EQUITY_INSTRUMENTS_SCOPE_POLICY_MISSING",
+          "B2_PARENT_EQUITY_COMPONENT_MISSING",
+          "B2_PERIOD_END_COMMON_SHARE_COUNT_MISSING",
+          "B2_PREFERRED_SHARES_AMOUNT_UNIT_UNVERIFIED",
+          "B2_PREFERRED_STOCK_COMPONENT_MISSING",
+          "B2_REDEEMABLE_NCI_OR_TEMPORARY_EQUITY_MISSING",
+          "B2_SHARE_CAPITAL_AMOUNT_UNIT_UNVERIFIED",
+          "B2_STATEMENT_CURRENCY_EVIDENCE_DIRECT_SYMBOL_MISSING",
+          "B2_STATEMENT_CURRENCY_EVIDENCE_ISSUER_MISSING",
+          "B2_TOTAL_EQUITY_COMPONENT_MISSING",
+          "B2_TREASURY_SHARE_TREATMENT_MISSING"
+        ]
+      }
+    },
+    {
+      "symbol": "SHSE:600036",
+      "name": "招商银行",
+      "market": "SHSE",
+      "issuerKey": "SHSE:600036",
+      "issuerListings": [
+        "SHSE:600036"
+      ],
+      "pairedSymbol": null,
+      "listingRole": "A-only-listing",
+      "industryHint": "bank",
+      "industryFamily": "bank",
+      "industryHintSource": "withdrawn-bank-source-snapshot-ORG_TYPE",
+      "baseline": {
+        "status": "ok",
+        "valuationPath": "residual-income",
+        "model": "residual",
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "CASH_PERIOD_LAG",
+          "BASE_TREND_ADJUSTED",
+          "EXCESS_ROE_EXTENDED",
+          "DISCOUNT_FLOOR_APPLIED"
+        ]
+      },
+      "flags": [
+        "EQUITY_BRIDGE_NOT_VERIFIED",
+        "SNAPSHOT_DATA_GAPS"
+      ],
+      "snapshotDataGaps": [
+        "free_cash_flow_per_share",
+        "operating_income_per_share",
+        "operating_cash_flow_per_share"
+      ],
+      "queueSource": "baseline-positive-margin-58",
+      "referenceMember": true,
+      "currentV4": {
+        "status": "ok",
+        "comparability": "comparable",
+        "model": "residual",
+        "routeEvidencePresent": false,
+        "warnings": [
+          "CASH_PERIOD_LAG",
+          "BASE_TREND_ADJUSTED",
+          "EXCESS_ROE_EXTENDED",
+          "DISCOUNT_FLOOR_APPLIED"
+        ]
+      },
+      "b1": {
+        "routeEvidenceAccess": "missing",
+        "routeEvidenceSymbol": null,
+        "routeEvidence": null,
+        "routeEvidenceSourceTier": null,
+        "primarySourceBusinessEvidencePresent": false,
+        "gaps": [
+          "B1_DIRECT_SYMBOL_ROUTE_EVIDENCE_MISSING",
+          "B1_ISSUER_ROUTE_EVIDENCE_MISSING",
+          "B1_PRIMARY_SOURCE_BUSINESS_EVIDENCE_MISSING"
+        ]
+      },
+      "b2": {
+        "contractReady": false,
+        "publicPerShareRecord": {
+          "file": "public/data/SHSE-600036.json",
+          "sha256": "3b62dda9fc32102bd6b7647282ac39c2d6ced332df091fc32c4b72b74bb121a6",
+          "annualPeriods": 9,
+          "latestAnnualPeriod": "2025-12",
+          "tangibleBookAvailable": true,
+          "annualBookValuePerShareAvailable": true,
+          "ttmEpsAvailable": true,
+          "perShareCurrency": "CNY",
+          "reportingCurrencyFromPublic": "CNY"
+        },
+        "currencyEvidence": {
+          "access": "missing",
+          "sourceSymbol": null,
+          "reportingCurrency": "CNY",
+          "sourceTier": null,
+          "sourceUrl": null,
+          "directSymbolEvidencePresent": false
+        },
+        "existingRawEvidence": {
+          "shareCapitalCoverage": {
+            "sourceSymbol": "SHSE:600036",
+            "mapping": "same-A-share-listing",
+            "issuerKey": "SHSE:600036",
+            "reportDate": "2026-09-30",
+            "noticeDate": "2026-10-31",
+            "shareCapital": 25220000000,
+            "preferredSharesSeparate": null,
+            "treasuryShares": null,
+            "shareCapitalUnitNote": "Existing coverage treats the CNY SHARE_CAPITAL amount as the issuer common share count; this inventory records that treatment but does not independently verify it.",
+            "preferredSharesUnitNote": "When present the value matches the CNY PREFERRED_SHARES balance-sheet amount; it is not a verified share count."
+          },
+          "fy2025ShareCapital": {
+            "sourceSymbol": "SHSE:600036",
+            "mapping": "same-A-share-listing",
+            "reportDate": "2025-12-31",
+            "noticeDate": "2026-03-28",
+            "reportType": "年报",
+            "shareCapitalAmount": 25220000000,
+            "preferredSharesAmount": 27468000000,
+            "preferredSharesPayable": null,
+            "shareCapitalUnitNote": "SHARE_CAPITAL is a balance-sheet currency amount, not a count; the existing coverage treats it as the count of ordinary shares.",
+            "preferredSharesUnitNote": "PREFERRED_SHARES is a balance-sheet currency amount where present, not a verified share count.",
+            "shareCapitalEqualsCoverage": true,
+            "treasurySharesFieldPresent": true,
+            "treasuryShares": null,
+            "preferredSharesFieldPresent": true,
+            "usableForB2": false
+          },
+          "bankSourceSnapshot": {
+            "present": true,
+            "sourceSymbol": "SHSE:600036",
+            "mapping": "same-A-share-listing",
+            "periodEnd": "2025-12-31",
+            "noticeDate": "2026-03-28",
+            "rawOrgType": "银行",
+            "balanceFields": {
+              "parentEquity": 1272875000000,
+              "totalEquity": 1280899000000,
+              "noncontrollingInterest": 8024000000,
+              "shareCapital": 25220000000,
+              "otherEquityTool": 177457000000,
+              "preferredShares": 27468000000,
+              "perpetualBond": 149989000000,
+              "treasuryShares": null,
+              "goodwill": 9954000000,
+              "intangibles": 6000000000
+            },
+            "nullBalanceFields": [
+              "treasuryShares"
+            ],
+            "profitFields": {
+              "parentNetProfit": 150181000000,
+              "basicEps": 5.7,
+              "dilutedEps": 5.7,
+              "weightedAverageShares": null,
+              "weightedAverageSharesFieldPresent": false
+            },
+            "usableForB2": false,
+            "reason": "Raw A-share bank snapshot from the withdrawn bank-driver protocol and an Eastmoney convenience feed; not first-filed, not source-excerpted, and not usable as B2 evidence or for valuation."
+          }
+        },
+        "gaps": [
+          "B2_ACCOUNTING_STANDARD_MAPPING_MISSING",
+          "B2_BANK_RAW_BALANCE_ONLY",
+          "B2_EPS_NUMERATOR_AND_WEIGHTED_SHARES_MISSING",
+          "B2_FIRST_FILED_ANNUAL_REPORT_COMPONENT_EVIDENCE_MISSING",
+          "B2_GOODWILL_COMPONENT_MISSING",
+          "B2_INTANGIBLES_COMPONENT_MISSING",
+          "B2_NCI_ALLOCATION_OF_GOODWILL_INTANGIBLES_MISSING",
+          "B2_NONCONTROLLING_INTEREST_COMPONENT_MISSING",
+          "B2_NON_US_COMPONENT_ADAPTER_MISSING",
+          "B2_OTHER_EQUITY_INSTRUMENTS_SCOPE_POLICY_MISSING",
+          "B2_PARENT_EQUITY_COMPONENT_MISSING",
+          "B2_PERIOD_END_COMMON_SHARE_COUNT_MISSING",
+          "B2_PREFERRED_SHARES_AMOUNT_UNIT_UNVERIFIED",
+          "B2_PREFERRED_STOCK_COMPONENT_MISSING",
+          "B2_REDEEMABLE_NCI_OR_TEMPORARY_EQUITY_MISSING",
+          "B2_SHARE_CAPITAL_AMOUNT_UNIT_UNVERIFIED",
+          "B2_STATEMENT_CURRENCY_EVIDENCE_DIRECT_SYMBOL_MISSING",
+          "B2_STATEMENT_CURRENCY_EVIDENCE_ISSUER_MISSING",
+          "B2_TOTAL_EQUITY_COMPONENT_MISSING",
+          "B2_TREASURY_SHARE_TREATMENT_MISSING"
+        ]
+      }
+    },
+    {
+      "symbol": "SHSE:601166",
+      "name": "兴业银行",
+      "market": "SHSE",
+      "issuerKey": "SHSE:601166",
+      "issuerListings": [
+        "SHSE:601166"
+      ],
+      "pairedSymbol": null,
+      "listingRole": "A-only-listing",
+      "industryHint": "bank",
+      "industryFamily": "bank",
+      "industryHintSource": "withdrawn-bank-source-snapshot-ORG_TYPE",
+      "baseline": {
+        "status": "ok",
+        "valuationPath": "residual-income",
+        "model": "residual",
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "CASH_PERIOD_LAG",
+          "DISCOUNT_FLOOR_APPLIED"
+        ]
+      },
+      "flags": [
+        "EQUITY_BRIDGE_NOT_VERIFIED",
+        "SNAPSHOT_DATA_GAPS"
+      ],
+      "snapshotDataGaps": [
+        "free_cash_flow_per_share",
+        "operating_income_per_share",
+        "operating_cash_flow_per_share"
+      ],
+      "queueSource": "baseline-positive-margin-58",
+      "referenceMember": true,
+      "currentV4": {
+        "status": "ok",
+        "comparability": "comparable",
+        "model": "residual",
+        "routeEvidencePresent": false,
+        "warnings": [
+          "CASH_PERIOD_LAG",
+          "DISCOUNT_FLOOR_APPLIED"
+        ]
+      },
+      "b1": {
+        "routeEvidenceAccess": "missing",
+        "routeEvidenceSymbol": null,
+        "routeEvidence": null,
+        "routeEvidenceSourceTier": null,
+        "primarySourceBusinessEvidencePresent": false,
+        "gaps": [
+          "B1_DIRECT_SYMBOL_ROUTE_EVIDENCE_MISSING",
+          "B1_ISSUER_ROUTE_EVIDENCE_MISSING",
+          "B1_PRIMARY_SOURCE_BUSINESS_EVIDENCE_MISSING"
+        ]
+      },
+      "b2": {
+        "contractReady": false,
+        "publicPerShareRecord": {
+          "file": "public/data/SHSE-601166.json",
+          "sha256": "13cc1e0d7c7cbf2ab19368ec1c0c4d8ae59277035791340a0a1eadd6fa69614c",
+          "annualPeriods": 9,
+          "latestAnnualPeriod": "2025-12",
+          "tangibleBookAvailable": true,
+          "annualBookValuePerShareAvailable": true,
+          "ttmEpsAvailable": true,
+          "perShareCurrency": "CNY",
+          "reportingCurrencyFromPublic": "CNY"
+        },
+        "currencyEvidence": {
+          "access": "missing",
+          "sourceSymbol": null,
+          "reportingCurrency": "CNY",
+          "sourceTier": null,
+          "sourceUrl": null,
+          "directSymbolEvidencePresent": false
+        },
+        "existingRawEvidence": {
+          "shareCapitalCoverage": {
+            "sourceSymbol": "SHSE:601166",
+            "mapping": "same-A-share-listing",
+            "issuerKey": "SHSE:601166",
+            "reportDate": "2026-09-30",
+            "noticeDate": "2026-10-30",
+            "shareCapital": 21163000000,
+            "preferredSharesSeparate": null,
+            "treasuryShares": null,
+            "shareCapitalUnitNote": "Existing coverage treats the CNY SHARE_CAPITAL amount as the issuer common share count; this inventory records that treatment but does not independently verify it.",
+            "preferredSharesUnitNote": "When present the value matches the CNY PREFERRED_SHARES balance-sheet amount; it is not a verified share count."
+          },
+          "fy2025ShareCapital": {
+            "sourceSymbol": "SHSE:601166",
+            "mapping": "same-A-share-listing",
+            "reportDate": "2025-12-31",
+            "noticeDate": "2026-03-27",
+            "reportType": "年报",
+            "shareCapitalAmount": 21163000000,
+            "preferredSharesAmount": null,
+            "preferredSharesPayable": null,
+            "shareCapitalUnitNote": "SHARE_CAPITAL is a balance-sheet currency amount, not a count; the existing coverage treats it as the count of ordinary shares.",
+            "preferredSharesUnitNote": "PREFERRED_SHARES is a balance-sheet currency amount where present, not a verified share count.",
+            "shareCapitalEqualsCoverage": true,
+            "treasurySharesFieldPresent": true,
+            "treasuryShares": null,
+            "preferredSharesFieldPresent": true,
+            "usableForB2": false
+          },
+          "bankSourceSnapshot": {
+            "present": true,
+            "sourceSymbol": "SHSE:601166",
+            "mapping": "same-A-share-listing",
+            "periodEnd": "2025-12-31",
+            "noticeDate": "2026-03-27",
+            "rawOrgType": "银行",
+            "balanceFields": {
+              "parentEquity": 901716000000,
+              "totalEquity": 913646000000,
+              "noncontrollingInterest": 11930000000,
+              "shareCapital": 21163000000,
+              "otherEquityTool": 82612000000,
+              "preferredShares": null,
+              "perpetualBond": 80000000000,
+              "treasuryShares": null,
+              "goodwill": 532000000,
+              "intangibles": 1059000000
+            },
+            "nullBalanceFields": [
+              "preferredShares",
+              "treasuryShares"
+            ],
+            "profitFields": {
+              "parentNetProfit": 77469000000,
+              "basicEps": 3.46,
+              "dilutedEps": 3.21,
+              "weightedAverageShares": null,
+              "weightedAverageSharesFieldPresent": false
+            },
+            "usableForB2": false,
+            "reason": "Raw A-share bank snapshot from the withdrawn bank-driver protocol and an Eastmoney convenience feed; not first-filed, not source-excerpted, and not usable as B2 evidence or for valuation."
+          }
+        },
+        "gaps": [
+          "B2_ACCOUNTING_STANDARD_MAPPING_MISSING",
+          "B2_BANK_RAW_BALANCE_ONLY",
+          "B2_EPS_NUMERATOR_AND_WEIGHTED_SHARES_MISSING",
+          "B2_FIRST_FILED_ANNUAL_REPORT_COMPONENT_EVIDENCE_MISSING",
+          "B2_GOODWILL_COMPONENT_MISSING",
+          "B2_INTANGIBLES_COMPONENT_MISSING",
+          "B2_NCI_ALLOCATION_OF_GOODWILL_INTANGIBLES_MISSING",
+          "B2_NONCONTROLLING_INTEREST_COMPONENT_MISSING",
+          "B2_NON_US_COMPONENT_ADAPTER_MISSING",
+          "B2_OTHER_EQUITY_INSTRUMENTS_SCOPE_POLICY_MISSING",
+          "B2_PARENT_EQUITY_COMPONENT_MISSING",
+          "B2_PERIOD_END_COMMON_SHARE_COUNT_MISSING",
+          "B2_PREFERRED_STOCK_COMPONENT_MISSING",
+          "B2_REDEEMABLE_NCI_OR_TEMPORARY_EQUITY_MISSING",
+          "B2_SHARE_CAPITAL_AMOUNT_UNIT_UNVERIFIED",
+          "B2_STATEMENT_CURRENCY_EVIDENCE_DIRECT_SYMBOL_MISSING",
+          "B2_STATEMENT_CURRENCY_EVIDENCE_ISSUER_MISSING",
+          "B2_TOTAL_EQUITY_COMPONENT_MISSING",
+          "B2_TREASURY_SHARE_TREATMENT_MISSING"
+        ]
+      }
+    },
+    {
+      "symbol": "SHSE:601288",
+      "name": "农业银行",
+      "market": "SHSE",
+      "issuerKey": "XL:ABC",
+      "issuerListings": [
+        "HKSE:01288",
+        "SHSE:601288"
+      ],
+      "pairedSymbol": "HKSE:01288",
+      "listingRole": "A-listing-of-A/H-issuer",
+      "industryHint": "bank",
+      "industryFamily": "bank",
+      "industryHintSource": "v4-financial-route-evidence",
+      "baseline": {
+        "status": "ok",
+        "valuationPath": "residual-income",
+        "model": "residual",
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "CASH_PERIOD_LAG",
+          "BASE_TREND_ADJUSTED",
+          "DISCOUNT_FLOOR_APPLIED"
+        ]
+      },
+      "flags": [
+        "EQUITY_BRIDGE_NOT_VERIFIED",
+        "SNAPSHOT_DATA_GAPS"
+      ],
+      "snapshotDataGaps": [
+        "free_cash_flow_per_share",
+        "operating_income_per_share",
+        "operating_cash_flow_per_share"
+      ],
+      "queueSource": "baseline-positive-margin-58",
+      "referenceMember": false,
+      "currentV4": {
+        "status": "ok",
+        "comparability": "comparable",
+        "model": "residual",
+        "routeEvidencePresent": false,
+        "warnings": [
+          "CASH_PERIOD_LAG",
+          "BASE_TREND_ADJUSTED",
+          "DISCOUNT_FLOOR_APPLIED"
+        ]
+      },
+      "b1": {
+        "routeEvidenceAccess": "same-issuer-HK-peer",
+        "routeEvidenceSymbol": "HKSE:01288",
+        "routeEvidence": {
+          "industry": "bank",
+          "financial": true,
+          "source": "https://www.abchina.com/cn/aboutabc/investor_relations/report/am/202603/P020260330775691624018.pdf",
+          "sourceSymbol": "HKSE:01288",
+          "sourceTier": "primary"
+        },
+        "routeEvidenceSourceTier": "primary",
+        "primarySourceBusinessEvidencePresent": false,
+        "gaps": [
+          "B1_DIRECT_SYMBOL_ROUTE_EVIDENCE_MISSING",
+          "B1_PRIMARY_SOURCE_BUSINESS_EVIDENCE_MISSING"
+        ]
+      },
+      "b2": {
+        "contractReady": false,
+        "publicPerShareRecord": {
+          "file": "public/data/SHSE-601288.json",
+          "sha256": "1207cb85cf99fbc9c2d983fa102bde3e18c347fcfd77cfa16ee262e2fe52b328",
+          "annualPeriods": 9,
+          "latestAnnualPeriod": "2025-12",
+          "tangibleBookAvailable": true,
+          "annualBookValuePerShareAvailable": true,
+          "ttmEpsAvailable": true,
+          "perShareCurrency": "CNY",
+          "reportingCurrencyFromPublic": "CNY"
+        },
+        "currencyEvidence": {
+          "access": "same-issuer-HK-peer",
+          "sourceSymbol": "HKSE:01288",
+          "reportingCurrency": "CNY",
+          "sourceTier": "primary",
+          "sourceUrl": "https://www.abchina.com/cn/aboutabc/investor_relations/report/am/202603/P020260330775691624018.pdf",
+          "directSymbolEvidencePresent": false
+        },
+        "existingRawEvidence": {
+          "shareCapitalCoverage": {
+            "sourceSymbol": "SHSE:601288",
+            "mapping": "same-A-share-listing",
+            "issuerKey": "XL:ABC",
+            "reportDate": "2026-09-30",
+            "noticeDate": "2026-10-31",
+            "shareCapital": 349983000000,
+            "preferredSharesSeparate": 80000000000,
+            "treasuryShares": null,
+            "shareCapitalUnitNote": "Existing coverage treats the CNY SHARE_CAPITAL amount as the issuer common share count; this inventory records that treatment but does not independently verify it.",
+            "preferredSharesUnitNote": "When present the value matches the CNY PREFERRED_SHARES balance-sheet amount; it is not a verified share count."
+          },
+          "fy2025ShareCapital": {
+            "sourceSymbol": "SHSE:601288",
+            "mapping": "same-A-share-listing",
+            "reportDate": "2025-12-31",
+            "noticeDate": "2026-03-31",
+            "reportType": "年报",
+            "shareCapitalAmount": 349983000000,
+            "preferredSharesAmount": 80000000000,
+            "preferredSharesPayable": null,
+            "shareCapitalUnitNote": "SHARE_CAPITAL is a balance-sheet currency amount, not a count; the existing coverage treats it as the count of ordinary shares.",
+            "preferredSharesUnitNote": "PREFERRED_SHARES is a balance-sheet currency amount where present, not a verified share count.",
+            "shareCapitalEqualsCoverage": true,
+            "treasurySharesFieldPresent": true,
+            "treasuryShares": null,
+            "preferredSharesFieldPresent": true,
+            "usableForB2": false
+          },
+          "bankSourceSnapshot": {
+            "present": true,
+            "sourceSymbol": "SHSE:601288",
+            "mapping": "same-A-share-listing",
+            "periodEnd": "2025-12-31",
+            "noticeDate": "2026-03-31",
+            "rawOrgType": "银行",
+            "balanceFields": {
+              "parentEquity": 3237182000000,
+              "totalEquity": 3243371000000,
+              "noncontrollingInterest": 6189000000,
+              "shareCapital": 349983000000,
+              "otherEquityTool": 470000000000,
+              "preferredShares": 80000000000,
+              "perpetualBond": 390000000000,
+              "treasuryShares": null,
+              "goodwill": 10921000000,
+              "intangibles": 28853000000
+            },
+            "nullBalanceFields": [
+              "treasuryShares"
+            ],
+            "profitFields": {
+              "parentNetProfit": 291041000000,
+              "basicEps": 0.78,
+              "dilutedEps": 0.78,
+              "weightedAverageShares": null,
+              "weightedAverageSharesFieldPresent": false
+            },
+            "usableForB2": false,
+            "reason": "Raw A-share bank snapshot from the withdrawn bank-driver protocol and an Eastmoney convenience feed; not first-filed, not source-excerpted, and not usable as B2 evidence or for valuation."
+          }
+        },
+        "gaps": [
+          "B2_ACCOUNTING_STANDARD_MAPPING_MISSING",
+          "B2_BANK_RAW_BALANCE_ONLY",
+          "B2_EPS_NUMERATOR_AND_WEIGHTED_SHARES_MISSING",
+          "B2_FIRST_FILED_ANNUAL_REPORT_COMPONENT_EVIDENCE_MISSING",
+          "B2_GOODWILL_COMPONENT_MISSING",
+          "B2_INTANGIBLES_COMPONENT_MISSING",
+          "B2_NCI_ALLOCATION_OF_GOODWILL_INTANGIBLES_MISSING",
+          "B2_NONCONTROLLING_INTEREST_COMPONENT_MISSING",
+          "B2_NON_US_COMPONENT_ADAPTER_MISSING",
+          "B2_OTHER_EQUITY_INSTRUMENTS_SCOPE_POLICY_MISSING",
+          "B2_PARENT_EQUITY_COMPONENT_MISSING",
+          "B2_PERIOD_END_COMMON_SHARE_COUNT_MISSING",
+          "B2_PREFERRED_SHARES_AMOUNT_UNIT_UNVERIFIED",
+          "B2_PREFERRED_STOCK_COMPONENT_MISSING",
+          "B2_REDEEMABLE_NCI_OR_TEMPORARY_EQUITY_MISSING",
+          "B2_SHARE_CAPITAL_AMOUNT_UNIT_UNVERIFIED",
+          "B2_STATEMENT_CURRENCY_EVIDENCE_DIRECT_SYMBOL_MISSING",
+          "B2_TOTAL_EQUITY_COMPONENT_MISSING",
+          "B2_TREASURY_SHARE_TREATMENT_MISSING"
+        ]
+      }
+    },
+    {
+      "symbol": "SHSE:601318",
+      "name": "中国平安",
+      "market": "SHSE",
+      "issuerKey": "XL:PING_AN",
+      "issuerListings": [
+        "HKSE:02318",
+        "SHSE:601318"
+      ],
+      "pairedSymbol": "HKSE:02318",
+      "listingRole": "A-listing-of-A/H-issuer",
+      "industryHint": "insurance",
+      "industryFamily": "insurance",
+      "industryHintSource": "v4-financial-route-evidence",
+      "baseline": {
+        "status": "ok",
+        "valuationPath": "residual-income",
+        "model": "residual",
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "CASH_PERIOD_LAG",
+          "BASE_TREND_ADJUSTED",
+          "EXCESS_ROE_EXTENDED",
+          "DISCOUNT_FLOOR_APPLIED"
+        ]
+      },
+      "flags": [
+        "EQUITY_BRIDGE_NOT_VERIFIED",
+        "SNAPSHOT_DATA_GAPS"
+      ],
+      "snapshotDataGaps": [
+        "free_cash_flow_per_share",
+        "operating_income_per_share",
+        "operating_cash_flow_per_share"
+      ],
+      "queueSource": "baseline-positive-margin-58",
+      "referenceMember": false,
+      "currentV4": {
+        "status": "ok",
+        "comparability": "comparable",
+        "model": "residual",
+        "routeEvidencePresent": false,
+        "warnings": [
+          "CASH_PERIOD_LAG",
+          "BASE_TREND_ADJUSTED",
+          "EXCESS_ROE_EXTENDED",
+          "DISCOUNT_FLOOR_APPLIED"
+        ]
+      },
+      "b1": {
+        "routeEvidenceAccess": "same-issuer-HK-peer",
+        "routeEvidenceSymbol": "HKSE:02318",
+        "routeEvidence": {
+          "industry": "insurance",
+          "financial": true,
+          "source": "https://cnfin.com/announ/detail/index.html?dannoun=lcdetail&id=827890053131",
+          "sourceSymbol": "HKSE:02318",
+          "sourceTier": "secondary"
+        },
+        "routeEvidenceSourceTier": "secondary",
+        "primarySourceBusinessEvidencePresent": false,
+        "gaps": [
+          "B1_DIRECT_SYMBOL_ROUTE_EVIDENCE_MISSING",
+          "B1_PRIMARY_SOURCE_BUSINESS_EVIDENCE_MISSING",
+          "B1_ROUTE_EVIDENCE_SECONDARY_SOURCE"
+        ]
+      },
+      "b2": {
+        "contractReady": false,
+        "publicPerShareRecord": {
+          "file": "public/data/SHSE-601318.json",
+          "sha256": "a366a889ad5c88d5b8f2c7c39563a9744dcee66e7868dc51dc09f66a0ed7269a",
+          "annualPeriods": 9,
+          "latestAnnualPeriod": "2025-12",
+          "tangibleBookAvailable": true,
+          "annualBookValuePerShareAvailable": true,
+          "ttmEpsAvailable": true,
+          "perShareCurrency": "CNY",
+          "reportingCurrencyFromPublic": "CNY"
+        },
+        "currencyEvidence": {
+          "access": "same-issuer-HK-peer",
+          "sourceSymbol": "HKSE:02318",
+          "reportingCurrency": "CNY",
+          "sourceTier": "secondary",
+          "sourceUrl": "https://cnfin.com/announ/detail/index.html?dannoun=lcdetail&id=827890053131",
+          "directSymbolEvidencePresent": false
+        },
+        "existingRawEvidence": {
+          "shareCapitalCoverage": {
+            "sourceSymbol": "SHSE:601318",
+            "mapping": "same-A-share-listing",
+            "issuerKey": "XL:PING_AN",
+            "reportDate": "2026-09-30",
+            "noticeDate": "2026-10-29",
+            "shareCapital": 18108000000,
+            "preferredSharesSeparate": null,
+            "treasuryShares": null,
+            "shareCapitalUnitNote": "Existing coverage treats the CNY SHARE_CAPITAL amount as the issuer common share count; this inventory records that treatment but does not independently verify it.",
+            "preferredSharesUnitNote": "When present the value matches the CNY PREFERRED_SHARES balance-sheet amount; it is not a verified share count."
+          },
+          "fy2025ShareCapital": {
+            "sourceSymbol": "SHSE:601318",
+            "mapping": "same-A-share-listing",
+            "reportDate": "2025-12-31",
+            "noticeDate": "2026-03-27",
+            "reportType": "年报",
+            "shareCapitalAmount": 18108000000,
+            "preferredSharesAmount": null,
+            "preferredSharesPayable": null,
+            "shareCapitalUnitNote": "SHARE_CAPITAL is a balance-sheet currency amount, not a count; the existing coverage treats it as the count of ordinary shares.",
+            "preferredSharesUnitNote": "PREFERRED_SHARES is a balance-sheet currency amount where present, not a verified share count.",
+            "shareCapitalEqualsCoverage": true,
+            "treasurySharesFieldPresent": false,
+            "treasuryShares": null,
+            "preferredSharesFieldPresent": true,
+            "usableForB2": false
+          },
+          "bankSourceSnapshot": null
+        },
+        "gaps": [
+          "B2_ACCOUNTING_STANDARD_MAPPING_MISSING",
+          "B2_EPS_NUMERATOR_AND_WEIGHTED_SHARES_MISSING",
+          "B2_FIRST_FILED_ANNUAL_REPORT_COMPONENT_EVIDENCE_MISSING",
+          "B2_GOODWILL_COMPONENT_MISSING",
+          "B2_INSURANCE_NO_RAW_BALANCE_SNAPSHOT",
+          "B2_INTANGIBLES_COMPONENT_MISSING",
+          "B2_NCI_ALLOCATION_OF_GOODWILL_INTANGIBLES_MISSING",
+          "B2_NONCONTROLLING_INTEREST_COMPONENT_MISSING",
+          "B2_NON_US_COMPONENT_ADAPTER_MISSING",
+          "B2_PARENT_EQUITY_COMPONENT_MISSING",
+          "B2_PERIOD_END_COMMON_SHARE_COUNT_MISSING",
+          "B2_PREFERRED_STOCK_COMPONENT_MISSING",
+          "B2_REDEEMABLE_NCI_OR_TEMPORARY_EQUITY_MISSING",
+          "B2_SHARE_CAPITAL_AMOUNT_UNIT_UNVERIFIED",
+          "B2_STATEMENT_CURRENCY_EVIDENCE_DIRECT_SYMBOL_MISSING",
+          "B2_STATEMENT_CURRENCY_EVIDENCE_SECONDARY",
+          "B2_TOTAL_EQUITY_COMPONENT_MISSING",
+          "B2_TREASURY_SHARE_TREATMENT_MISSING"
+        ]
+      }
+    },
+    {
+      "symbol": "SHSE:601328",
+      "name": "交通银行",
+      "market": "SHSE",
+      "issuerKey": "XL:BOCOM",
+      "issuerListings": [
+        "HKSE:03328",
+        "SHSE:601328"
+      ],
+      "pairedSymbol": "HKSE:03328",
+      "listingRole": "A-listing-of-A/H-issuer",
+      "industryHint": "bank",
+      "industryFamily": "bank",
+      "industryHintSource": "v4-financial-route-evidence",
+      "baseline": {
+        "status": "ok",
+        "valuationPath": "residual-income",
+        "model": "residual",
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "CASH_PERIOD_LAG",
+          "DISCOUNT_FLOOR_APPLIED"
+        ]
+      },
+      "flags": [
+        "EQUITY_BRIDGE_NOT_VERIFIED",
+        "SNAPSHOT_DATA_GAPS"
+      ],
+      "snapshotDataGaps": [
+        "free_cash_flow_per_share",
+        "operating_income_per_share",
+        "operating_cash_flow_per_share"
+      ],
+      "queueSource": "baseline-positive-margin-58",
+      "referenceMember": true,
+      "currentV4": {
+        "status": "ok",
+        "comparability": "comparable",
+        "model": "residual",
+        "routeEvidencePresent": false,
+        "warnings": [
+          "CASH_PERIOD_LAG",
+          "DISCOUNT_FLOOR_APPLIED"
+        ]
+      },
+      "b1": {
+        "routeEvidenceAccess": "same-issuer-HK-peer",
+        "routeEvidenceSymbol": "HKSE:03328",
+        "routeEvidence": {
+          "industry": "bank",
+          "financial": true,
+          "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0327/2026032700674.pdf",
+          "sourceSymbol": "HKSE:03328",
+          "sourceTier": "primary"
+        },
+        "routeEvidenceSourceTier": "primary",
+        "primarySourceBusinessEvidencePresent": false,
+        "gaps": [
+          "B1_DIRECT_SYMBOL_ROUTE_EVIDENCE_MISSING",
+          "B1_PRIMARY_SOURCE_BUSINESS_EVIDENCE_MISSING"
+        ]
+      },
+      "b2": {
+        "contractReady": false,
+        "publicPerShareRecord": {
+          "file": "public/data/SHSE-601328.json",
+          "sha256": "a68e5ce869306f95cc71856f31bb20ffed65a8f95abc20245a3f271cbd4cd28e",
+          "annualPeriods": 9,
+          "latestAnnualPeriod": "2025-12",
+          "tangibleBookAvailable": true,
+          "annualBookValuePerShareAvailable": true,
+          "ttmEpsAvailable": true,
+          "perShareCurrency": "CNY",
+          "reportingCurrencyFromPublic": "CNY"
+        },
+        "currencyEvidence": {
+          "access": "same-issuer-HK-peer",
+          "sourceSymbol": "HKSE:03328",
+          "reportingCurrency": "CNY",
+          "sourceTier": "primary",
+          "sourceUrl": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0327/2026032700674.pdf",
+          "directSymbolEvidencePresent": false
+        },
+        "existingRawEvidence": {
+          "shareCapitalCoverage": {
+            "sourceSymbol": "SHSE:601328",
+            "mapping": "same-A-share-listing",
+            "issuerKey": "XL:BOCOM",
+            "reportDate": "2026-09-30",
+            "noticeDate": "2026-10-31",
+            "shareCapital": 88364000000,
+            "preferredSharesSeparate": 44952000000,
+            "treasuryShares": null,
+            "shareCapitalUnitNote": "Existing coverage treats the CNY SHARE_CAPITAL amount as the issuer common share count; this inventory records that treatment but does not independently verify it.",
+            "preferredSharesUnitNote": "When present the value matches the CNY PREFERRED_SHARES balance-sheet amount; it is not a verified share count."
+          },
+          "fy2025ShareCapital": {
+            "sourceSymbol": "SHSE:601328",
+            "mapping": "same-A-share-listing",
+            "reportDate": "2025-12-31",
+            "noticeDate": "2026-03-28",
+            "reportType": "年报",
+            "shareCapitalAmount": 88364000000,
+            "preferredSharesAmount": 44952000000,
+            "preferredSharesPayable": null,
+            "shareCapitalUnitNote": "SHARE_CAPITAL is a balance-sheet currency amount, not a count; the existing coverage treats it as the count of ordinary shares.",
+            "preferredSharesUnitNote": "PREFERRED_SHARES is a balance-sheet currency amount where present, not a verified share count.",
+            "shareCapitalEqualsCoverage": true,
+            "treasurySharesFieldPresent": true,
+            "treasuryShares": null,
+            "preferredSharesFieldPresent": true,
+            "usableForB2": false
+          },
+          "bankSourceSnapshot": {
+            "present": true,
+            "sourceSymbol": "SHSE:601328",
+            "mapping": "same-A-share-listing",
+            "periodEnd": "2025-12-31",
+            "noticeDate": "2026-03-28",
+            "rawOrgType": "银行",
+            "balanceFields": {
+              "parentEquity": 1269232000000,
+              "totalEquity": 1280282000000,
+              "noncontrollingInterest": 11050000000,
+              "shareCapital": 88364000000,
+              "otherEquityTool": 126450000000,
+              "preferredShares": 44952000000,
+              "perpetualBond": 81498000000,
+              "treasuryShares": null,
+              "goodwill": null,
+              "intangibles": 4820000000
+            },
+            "nullBalanceFields": [
+              "treasuryShares",
+              "goodwill"
+            ],
+            "profitFields": {
+              "parentNetProfit": 95622000000,
+              "basicEps": 1.08,
+              "dilutedEps": 1.08,
+              "weightedAverageShares": null,
+              "weightedAverageSharesFieldPresent": false
+            },
+            "usableForB2": false,
+            "reason": "Raw A-share bank snapshot from the withdrawn bank-driver protocol and an Eastmoney convenience feed; not first-filed, not source-excerpted, and not usable as B2 evidence or for valuation."
+          }
+        },
+        "gaps": [
+          "B2_ACCOUNTING_STANDARD_MAPPING_MISSING",
+          "B2_BANK_RAW_BALANCE_ONLY",
+          "B2_EPS_NUMERATOR_AND_WEIGHTED_SHARES_MISSING",
+          "B2_FIRST_FILED_ANNUAL_REPORT_COMPONENT_EVIDENCE_MISSING",
+          "B2_GOODWILL_COMPONENT_MISSING",
+          "B2_INTANGIBLES_COMPONENT_MISSING",
+          "B2_NCI_ALLOCATION_OF_GOODWILL_INTANGIBLES_MISSING",
+          "B2_NONCONTROLLING_INTEREST_COMPONENT_MISSING",
+          "B2_NON_US_COMPONENT_ADAPTER_MISSING",
+          "B2_OTHER_EQUITY_INSTRUMENTS_SCOPE_POLICY_MISSING",
+          "B2_PARENT_EQUITY_COMPONENT_MISSING",
+          "B2_PERIOD_END_COMMON_SHARE_COUNT_MISSING",
+          "B2_PREFERRED_SHARES_AMOUNT_UNIT_UNVERIFIED",
+          "B2_PREFERRED_STOCK_COMPONENT_MISSING",
+          "B2_REDEEMABLE_NCI_OR_TEMPORARY_EQUITY_MISSING",
+          "B2_SHARE_CAPITAL_AMOUNT_UNIT_UNVERIFIED",
+          "B2_STATEMENT_CURRENCY_EVIDENCE_DIRECT_SYMBOL_MISSING",
+          "B2_TOTAL_EQUITY_COMPONENT_MISSING",
+          "B2_TREASURY_SHARE_TREATMENT_MISSING"
+        ]
+      }
+    },
+    {
+      "symbol": "SHSE:601398",
+      "name": "工商银行",
+      "market": "SHSE",
+      "issuerKey": "XL:ICBC",
+      "issuerListings": [
+        "HKSE:01398",
+        "SHSE:601398"
+      ],
+      "pairedSymbol": "HKSE:01398",
+      "listingRole": "A-listing-of-A/H-issuer",
+      "industryHint": "bank",
+      "industryFamily": "bank",
+      "industryHintSource": "v4-financial-route-evidence",
+      "baseline": {
+        "status": "ok",
+        "valuationPath": "residual-income",
+        "model": "residual",
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "CASH_PERIOD_LAG",
+          "BASE_TREND_ADJUSTED",
+          "DISCOUNT_FLOOR_APPLIED"
+        ]
+      },
+      "flags": [
+        "EQUITY_BRIDGE_NOT_VERIFIED",
+        "SNAPSHOT_DATA_GAPS"
+      ],
+      "snapshotDataGaps": [
+        "free_cash_flow_per_share",
+        "operating_income_per_share",
+        "operating_cash_flow_per_share"
+      ],
+      "queueSource": "baseline-positive-margin-58",
+      "referenceMember": true,
+      "currentV4": {
+        "status": "ok",
+        "comparability": "comparable",
+        "model": "residual",
+        "routeEvidencePresent": false,
+        "warnings": [
+          "CASH_PERIOD_LAG",
+          "BASE_TREND_ADJUSTED",
+          "DISCOUNT_FLOOR_APPLIED"
+        ]
+      },
+      "b1": {
+        "routeEvidenceAccess": "same-issuer-HK-peer",
+        "routeEvidenceSymbol": "HKSE:01398",
+        "routeEvidence": {
+          "industry": "bank",
+          "financial": true,
+          "source": "https://icbc.com.cn/icbcltd/%e6%8a%95%e8%b5%84%e8%80%85%e5%85%b3%e7%b3%bb/%e6%8a%95%e8%b5%84%e4%bb%b7%e5%80%bc/%e6%88%91%e4%bb%ac%e7%9a%84%e6%88%90%e5%b0%b1/",
+          "sourceSymbol": "HKSE:01398",
+          "sourceTier": "primary"
+        },
+        "routeEvidenceSourceTier": "primary",
+        "primarySourceBusinessEvidencePresent": false,
+        "gaps": [
+          "B1_DIRECT_SYMBOL_ROUTE_EVIDENCE_MISSING",
+          "B1_PRIMARY_SOURCE_BUSINESS_EVIDENCE_MISSING"
+        ]
+      },
+      "b2": {
+        "contractReady": false,
+        "publicPerShareRecord": {
+          "file": "public/data/SHSE-601398.json",
+          "sha256": "9610599197d7c3573475213d6596f29cade0961f6e06e6c548278320742e225b",
+          "annualPeriods": 9,
+          "latestAnnualPeriod": "2025-12",
+          "tangibleBookAvailable": true,
+          "annualBookValuePerShareAvailable": true,
+          "ttmEpsAvailable": true,
+          "perShareCurrency": "CNY",
+          "reportingCurrencyFromPublic": "CNY"
+        },
+        "currencyEvidence": {
+          "access": "same-issuer-HK-peer",
+          "sourceSymbol": "HKSE:01398",
+          "reportingCurrency": "CNY",
+          "sourceTier": "primary",
+          "sourceUrl": "https://icbc.com.cn/icbcltd/%e6%8a%95%e8%b5%84%e8%80%85%e5%85%b3%e7%b3%bb/%e6%8a%95%e8%b5%84%e4%bb%b7%e5%80%bc/%e6%88%91%e4%bb%ac%e7%9a%84%e6%88%90%e5%b0%b1/",
+          "directSymbolEvidencePresent": false
+        },
+        "existingRawEvidence": {
+          "shareCapitalCoverage": {
+            "sourceSymbol": "SHSE:601398",
+            "mapping": "same-A-share-listing",
+            "issuerKey": "XL:ICBC",
+            "reportDate": "2026-09-30",
+            "noticeDate": "2026-10-31",
+            "shareCapital": 356407000000,
+            "preferredSharesSeparate": 114927000000,
+            "treasuryShares": null,
+            "shareCapitalUnitNote": "Existing coverage treats the CNY SHARE_CAPITAL amount as the issuer common share count; this inventory records that treatment but does not independently verify it.",
+            "preferredSharesUnitNote": "When present the value matches the CNY PREFERRED_SHARES balance-sheet amount; it is not a verified share count."
+          },
+          "fy2025ShareCapital": {
+            "sourceSymbol": "SHSE:601398",
+            "mapping": "same-A-share-listing",
+            "reportDate": "2025-12-31",
+            "noticeDate": "2026-03-28",
+            "reportType": "年报",
+            "shareCapitalAmount": 356407000000,
+            "preferredSharesAmount": 114927000000,
+            "preferredSharesPayable": null,
+            "shareCapitalUnitNote": "SHARE_CAPITAL is a balance-sheet currency amount, not a count; the existing coverage treats it as the count of ordinary shares.",
+            "preferredSharesUnitNote": "PREFERRED_SHARES is a balance-sheet currency amount where present, not a verified share count.",
+            "shareCapitalEqualsCoverage": true,
+            "treasurySharesFieldPresent": true,
+            "treasuryShares": null,
+            "preferredSharesFieldPresent": true,
+            "usableForB2": false
+          },
+          "bankSourceSnapshot": {
+            "present": true,
+            "sourceSymbol": "SHSE:601398",
+            "mapping": "same-A-share-listing",
+            "periodEnd": "2025-12-31",
+            "noticeDate": "2026-03-28",
+            "rawOrgType": "银行",
+            "balanceFields": {
+              "parentEquity": 4244259000000,
+              "totalEquity": 4272024000000,
+              "noncontrollingInterest": 27765000000,
+              "shareCapital": 356407000000,
+              "otherEquityTool": 384657000000,
+              "preferredShares": 114927000000,
+              "perpetualBond": 269730000000,
+              "treasuryShares": null,
+              "goodwill": null,
+              "intangibles": null
+            },
+            "nullBalanceFields": [
+              "treasuryShares",
+              "goodwill",
+              "intangibles"
+            ],
+            "profitFields": {
+              "parentNetProfit": 368562000000,
+              "basicEps": 1,
+              "dilutedEps": 1,
+              "weightedAverageShares": null,
+              "weightedAverageSharesFieldPresent": false
+            },
+            "usableForB2": false,
+            "reason": "Raw A-share bank snapshot from the withdrawn bank-driver protocol and an Eastmoney convenience feed; not first-filed, not source-excerpted, and not usable as B2 evidence or for valuation."
+          }
+        },
+        "gaps": [
+          "B2_ACCOUNTING_STANDARD_MAPPING_MISSING",
+          "B2_BANK_RAW_BALANCE_ONLY",
+          "B2_EPS_NUMERATOR_AND_WEIGHTED_SHARES_MISSING",
+          "B2_FIRST_FILED_ANNUAL_REPORT_COMPONENT_EVIDENCE_MISSING",
+          "B2_GOODWILL_COMPONENT_MISSING",
+          "B2_INTANGIBLES_COMPONENT_MISSING",
+          "B2_NCI_ALLOCATION_OF_GOODWILL_INTANGIBLES_MISSING",
+          "B2_NONCONTROLLING_INTEREST_COMPONENT_MISSING",
+          "B2_NON_US_COMPONENT_ADAPTER_MISSING",
+          "B2_OTHER_EQUITY_INSTRUMENTS_SCOPE_POLICY_MISSING",
+          "B2_PARENT_EQUITY_COMPONENT_MISSING",
+          "B2_PERIOD_END_COMMON_SHARE_COUNT_MISSING",
+          "B2_PREFERRED_SHARES_AMOUNT_UNIT_UNVERIFIED",
+          "B2_PREFERRED_STOCK_COMPONENT_MISSING",
+          "B2_REDEEMABLE_NCI_OR_TEMPORARY_EQUITY_MISSING",
+          "B2_SHARE_CAPITAL_AMOUNT_UNIT_UNVERIFIED",
+          "B2_STATEMENT_CURRENCY_EVIDENCE_DIRECT_SYMBOL_MISSING",
+          "B2_TOTAL_EQUITY_COMPONENT_MISSING",
+          "B2_TREASURY_SHARE_TREATMENT_MISSING"
+        ]
+      }
+    },
+    {
+      "symbol": "SHSE:601601",
+      "name": "中国太保",
+      "market": "SHSE",
+      "issuerKey": "XL:CPIC",
+      "issuerListings": [
+        "HKSE:02601",
+        "SHSE:601601"
+      ],
+      "pairedSymbol": "HKSE:02601",
+      "listingRole": "A-listing-of-A/H-issuer",
+      "industryHint": "insurance",
+      "industryFamily": "insurance",
+      "industryHintSource": "v4-financial-route-evidence",
+      "baseline": {
+        "status": "ok",
+        "valuationPath": "residual-income",
+        "model": "residual",
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "CAPPED_GROWTH",
+          "CASH_PERIOD_LAG",
+          "BASE_TREND_ADJUSTED",
+          "EXCESS_ROE_EXTENDED",
+          "DISCOUNT_FLOOR_APPLIED"
+        ]
+      },
+      "flags": [
+        "EQUITY_BRIDGE_NOT_VERIFIED",
+        "SNAPSHOT_DATA_GAPS"
+      ],
+      "snapshotDataGaps": [
+        "free_cash_flow_per_share",
+        "operating_income_per_share",
+        "operating_cash_flow_per_share"
+      ],
+      "queueSource": "baseline-positive-margin-58",
+      "referenceMember": true,
+      "currentV4": {
+        "status": "ok",
+        "comparability": "comparable",
+        "model": "residual",
+        "routeEvidencePresent": false,
+        "warnings": [
+          "CAPPED_GROWTH",
+          "CASH_PERIOD_LAG",
+          "BASE_TREND_ADJUSTED",
+          "EXCESS_ROE_EXTENDED",
+          "DISCOUNT_FLOOR_APPLIED"
+        ]
+      },
+      "b1": {
+        "routeEvidenceAccess": "same-issuer-HK-peer",
+        "routeEvidenceSymbol": "HKSE:02601",
+        "routeEvidence": {
+          "industry": "insurance",
+          "financial": true,
+          "source": "https://paper.cnstock.com/html/2026-03/27/content_2192460.htm",
+          "sourceSymbol": "HKSE:02601",
+          "sourceTier": "secondary"
+        },
+        "routeEvidenceSourceTier": "secondary",
+        "primarySourceBusinessEvidencePresent": false,
+        "gaps": [
+          "B1_DIRECT_SYMBOL_ROUTE_EVIDENCE_MISSING",
+          "B1_PRIMARY_SOURCE_BUSINESS_EVIDENCE_MISSING",
+          "B1_ROUTE_EVIDENCE_SECONDARY_SOURCE"
+        ]
+      },
+      "b2": {
+        "contractReady": false,
+        "publicPerShareRecord": {
+          "file": "public/data/SHSE-601601.json",
+          "sha256": "40301786e81dbdb0183e7fea5799575988cefb851716eae0bf41e64932cad617",
+          "annualPeriods": 9,
+          "latestAnnualPeriod": "2025-12",
+          "tangibleBookAvailable": true,
+          "annualBookValuePerShareAvailable": true,
+          "ttmEpsAvailable": true,
+          "perShareCurrency": "CNY",
+          "reportingCurrencyFromPublic": "CNY"
+        },
+        "currencyEvidence": {
+          "access": "same-issuer-HK-peer",
+          "sourceSymbol": "HKSE:02601",
+          "reportingCurrency": "CNY",
+          "sourceTier": "secondary",
+          "sourceUrl": "https://paper.cnstock.com/html/2026-03/27/content_2192460.htm",
+          "directSymbolEvidencePresent": false
+        },
+        "existingRawEvidence": {
+          "shareCapitalCoverage": {
+            "sourceSymbol": "SHSE:601601",
+            "mapping": "same-A-share-listing",
+            "issuerKey": "XL:CPIC",
+            "reportDate": "2026-09-30",
+            "noticeDate": "2026-10-29",
+            "shareCapital": 9620000000,
+            "preferredSharesSeparate": null,
+            "treasuryShares": null,
+            "shareCapitalUnitNote": "Existing coverage treats the CNY SHARE_CAPITAL amount as the issuer common share count; this inventory records that treatment but does not independently verify it.",
+            "preferredSharesUnitNote": "When present the value matches the CNY PREFERRED_SHARES balance-sheet amount; it is not a verified share count."
+          },
+          "fy2025ShareCapital": {
+            "sourceSymbol": "SHSE:601601",
+            "mapping": "same-A-share-listing",
+            "reportDate": "2025-12-31",
+            "noticeDate": "2026-03-27",
+            "reportType": "年报",
+            "shareCapitalAmount": 9620000000,
+            "preferredSharesAmount": null,
+            "preferredSharesPayable": null,
+            "shareCapitalUnitNote": "SHARE_CAPITAL is a balance-sheet currency amount, not a count; the existing coverage treats it as the count of ordinary shares.",
+            "preferredSharesUnitNote": "PREFERRED_SHARES is a balance-sheet currency amount where present, not a verified share count.",
+            "shareCapitalEqualsCoverage": true,
+            "treasurySharesFieldPresent": false,
+            "treasuryShares": null,
+            "preferredSharesFieldPresent": true,
+            "usableForB2": false
+          },
+          "bankSourceSnapshot": null
+        },
+        "gaps": [
+          "B2_ACCOUNTING_STANDARD_MAPPING_MISSING",
+          "B2_EPS_NUMERATOR_AND_WEIGHTED_SHARES_MISSING",
+          "B2_FIRST_FILED_ANNUAL_REPORT_COMPONENT_EVIDENCE_MISSING",
+          "B2_GOODWILL_COMPONENT_MISSING",
+          "B2_INSURANCE_NO_RAW_BALANCE_SNAPSHOT",
+          "B2_INTANGIBLES_COMPONENT_MISSING",
+          "B2_NCI_ALLOCATION_OF_GOODWILL_INTANGIBLES_MISSING",
+          "B2_NONCONTROLLING_INTEREST_COMPONENT_MISSING",
+          "B2_NON_US_COMPONENT_ADAPTER_MISSING",
+          "B2_PARENT_EQUITY_COMPONENT_MISSING",
+          "B2_PERIOD_END_COMMON_SHARE_COUNT_MISSING",
+          "B2_PREFERRED_STOCK_COMPONENT_MISSING",
+          "B2_REDEEMABLE_NCI_OR_TEMPORARY_EQUITY_MISSING",
+          "B2_SHARE_CAPITAL_AMOUNT_UNIT_UNVERIFIED",
+          "B2_STATEMENT_CURRENCY_EVIDENCE_DIRECT_SYMBOL_MISSING",
+          "B2_STATEMENT_CURRENCY_EVIDENCE_SECONDARY",
+          "B2_TOTAL_EQUITY_COMPONENT_MISSING",
+          "B2_TREASURY_SHARE_TREATMENT_MISSING"
+        ]
+      }
+    },
+    {
+      "symbol": "SHSE:601628",
+      "name": "中国人寿",
+      "market": "SHSE",
+      "issuerKey": "XL:CHINA_LIFE",
+      "issuerListings": [
+        "HKSE:02628",
+        "SHSE:601628"
+      ],
+      "pairedSymbol": "HKSE:02628",
+      "listingRole": "A-listing-of-A/H-issuer",
+      "industryHint": "life-insurance",
+      "industryFamily": "insurance",
+      "industryHintSource": "v4-financial-route-evidence",
+      "baseline": {
+        "status": "ok",
+        "valuationPath": "residual-income",
+        "model": "residual",
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "CAPPED_GROWTH",
+          "NORMALIZED_EPS",
+          "CASH_PERIOD_LAG",
+          "BASE_TREND_ADJUSTED",
+          "EXCESS_ROE_EXTENDED",
+          "DISCOUNT_FLOOR_APPLIED"
+        ]
+      },
+      "flags": [
+        "EQUITY_BRIDGE_NOT_VERIFIED",
+        "SNAPSHOT_DATA_GAPS"
+      ],
+      "snapshotDataGaps": [
+        "free_cash_flow_per_share",
+        "operating_income_per_share",
+        "operating_cash_flow_per_share"
+      ],
+      "queueSource": "baseline-positive-margin-58",
+      "referenceMember": false,
+      "currentV4": {
+        "status": "ok",
+        "comparability": "comparable",
+        "model": "residual",
+        "routeEvidencePresent": false,
+        "warnings": [
+          "CAPPED_GROWTH",
+          "NORMALIZED_EPS",
+          "CASH_PERIOD_LAG",
+          "BASE_TREND_ADJUSTED",
+          "EXCESS_ROE_EXTENDED",
+          "DISCOUNT_FLOOR_APPLIED"
+        ]
+      },
+      "b1": {
+        "routeEvidenceAccess": "same-issuer-HK-peer",
+        "routeEvidenceSymbol": "HKSE:02628",
+        "routeEvidence": {
+          "industry": "life-insurance",
+          "financial": true,
+          "reason": "life",
+          "source": "https://paper.cnstock.com/html/2026-03/26/content_2192246.htm",
+          "sourceSymbol": "HKSE:02628",
+          "sourceTier": "secondary"
+        },
+        "routeEvidenceSourceTier": "secondary",
+        "primarySourceBusinessEvidencePresent": false,
+        "gaps": [
+          "B1_DIRECT_SYMBOL_ROUTE_EVIDENCE_MISSING",
+          "B1_PRIMARY_SOURCE_BUSINESS_EVIDENCE_MISSING",
+          "B1_ROUTE_EVIDENCE_SECONDARY_SOURCE"
+        ]
+      },
+      "b2": {
+        "contractReady": false,
+        "publicPerShareRecord": {
+          "file": "public/data/SHSE-601628.json",
+          "sha256": "0079931fc1b4ee2624b949ece1f92d5f23ecbc15b9a5e6a13cbd15724a2940d6",
+          "annualPeriods": 9,
+          "latestAnnualPeriod": "2025-12",
+          "tangibleBookAvailable": true,
+          "annualBookValuePerShareAvailable": true,
+          "ttmEpsAvailable": true,
+          "perShareCurrency": "CNY",
+          "reportingCurrencyFromPublic": "CNY"
+        },
+        "currencyEvidence": {
+          "access": "same-issuer-HK-peer",
+          "sourceSymbol": "HKSE:02628",
+          "reportingCurrency": "CNY",
+          "sourceTier": "secondary",
+          "sourceUrl": "https://paper.cnstock.com/html/2026-03/26/content_2192246.htm",
+          "directSymbolEvidencePresent": false
+        },
+        "existingRawEvidence": {
+          "shareCapitalCoverage": {
+            "sourceSymbol": "SHSE:601628",
+            "mapping": "same-A-share-listing",
+            "issuerKey": "XL:CHINA_LIFE",
+            "reportDate": "2026-09-30",
+            "noticeDate": "2026-10-31",
+            "shareCapital": 28265000000,
+            "preferredSharesSeparate": null,
+            "treasuryShares": null,
+            "shareCapitalUnitNote": "Existing coverage treats the CNY SHARE_CAPITAL amount as the issuer common share count; this inventory records that treatment but does not independently verify it.",
+            "preferredSharesUnitNote": "When present the value matches the CNY PREFERRED_SHARES balance-sheet amount; it is not a verified share count."
+          },
+          "fy2025ShareCapital": {
+            "sourceSymbol": "SHSE:601628",
+            "mapping": "same-A-share-listing",
+            "reportDate": "2025-12-31",
+            "noticeDate": "2026-03-26",
+            "reportType": "年报",
+            "shareCapitalAmount": 28265000000,
+            "preferredSharesAmount": null,
+            "preferredSharesPayable": null,
+            "shareCapitalUnitNote": "SHARE_CAPITAL is a balance-sheet currency amount, not a count; the existing coverage treats it as the count of ordinary shares.",
+            "preferredSharesUnitNote": "PREFERRED_SHARES is a balance-sheet currency amount where present, not a verified share count.",
+            "shareCapitalEqualsCoverage": true,
+            "treasurySharesFieldPresent": false,
+            "treasuryShares": null,
+            "preferredSharesFieldPresent": true,
+            "usableForB2": false
+          },
+          "bankSourceSnapshot": null
+        },
+        "gaps": [
+          "B2_ACCOUNTING_STANDARD_MAPPING_MISSING",
+          "B2_EPS_NUMERATOR_AND_WEIGHTED_SHARES_MISSING",
+          "B2_FIRST_FILED_ANNUAL_REPORT_COMPONENT_EVIDENCE_MISSING",
+          "B2_GOODWILL_COMPONENT_MISSING",
+          "B2_INSURANCE_NO_RAW_BALANCE_SNAPSHOT",
+          "B2_INTANGIBLES_COMPONENT_MISSING",
+          "B2_NCI_ALLOCATION_OF_GOODWILL_INTANGIBLES_MISSING",
+          "B2_NONCONTROLLING_INTEREST_COMPONENT_MISSING",
+          "B2_NON_US_COMPONENT_ADAPTER_MISSING",
+          "B2_PARENT_EQUITY_COMPONENT_MISSING",
+          "B2_PERIOD_END_COMMON_SHARE_COUNT_MISSING",
+          "B2_PREFERRED_STOCK_COMPONENT_MISSING",
+          "B2_REDEEMABLE_NCI_OR_TEMPORARY_EQUITY_MISSING",
+          "B2_SHARE_CAPITAL_AMOUNT_UNIT_UNVERIFIED",
+          "B2_STATEMENT_CURRENCY_EVIDENCE_DIRECT_SYMBOL_MISSING",
+          "B2_STATEMENT_CURRENCY_EVIDENCE_SECONDARY",
+          "B2_TOTAL_EQUITY_COMPONENT_MISSING",
+          "B2_TREASURY_SHARE_TREATMENT_MISSING"
+        ]
+      }
+    },
+    {
+      "symbol": "SHSE:601939",
+      "name": "建设银行",
+      "market": "SHSE",
+      "issuerKey": "XL:CCB",
+      "issuerListings": [
+        "HKSE:00939",
+        "SHSE:601939"
+      ],
+      "pairedSymbol": "HKSE:00939",
+      "listingRole": "A-listing-of-A/H-issuer",
+      "industryHint": "bank",
+      "industryFamily": "bank",
+      "industryHintSource": "v4-financial-route-evidence",
+      "baseline": {
+        "status": "ok",
+        "valuationPath": "residual-income",
+        "model": "residual",
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "CASH_PERIOD_LAG",
+          "BASE_TREND_ADJUSTED",
+          "DISCOUNT_FLOOR_APPLIED"
+        ]
+      },
+      "flags": [
+        "EQUITY_BRIDGE_NOT_VERIFIED",
+        "SNAPSHOT_DATA_GAPS"
+      ],
+      "snapshotDataGaps": [
+        "free_cash_flow_per_share",
+        "operating_income_per_share",
+        "operating_cash_flow_per_share"
+      ],
+      "queueSource": "baseline-positive-margin-58",
+      "referenceMember": true,
+      "currentV4": {
+        "status": "ok",
+        "comparability": "comparable",
+        "model": "residual",
+        "routeEvidencePresent": false,
+        "warnings": [
+          "CASH_PERIOD_LAG",
+          "BASE_TREND_ADJUSTED",
+          "DISCOUNT_FLOOR_APPLIED"
+        ]
+      },
+      "b1": {
+        "routeEvidenceAccess": "same-issuer-HK-peer",
+        "routeEvidenceSymbol": "HKSE:00939",
+        "routeEvidence": {
+          "industry": "bank",
+          "financial": true,
+          "source": "http://ebank3.ccb.cn/chn/home/investor/summary/cwzy/index.shtml",
+          "sourceSymbol": "HKSE:00939",
+          "sourceTier": "primary"
+        },
+        "routeEvidenceSourceTier": "primary",
+        "primarySourceBusinessEvidencePresent": false,
+        "gaps": [
+          "B1_DIRECT_SYMBOL_ROUTE_EVIDENCE_MISSING",
+          "B1_PRIMARY_SOURCE_BUSINESS_EVIDENCE_MISSING"
+        ]
+      },
+      "b2": {
+        "contractReady": false,
+        "publicPerShareRecord": {
+          "file": "public/data/SHSE-601939.json",
+          "sha256": "3558300b09bf0ce9ab95c099751112531369cf10375eeebca782e49954cc716d",
+          "annualPeriods": 9,
+          "latestAnnualPeriod": "2025-12",
+          "tangibleBookAvailable": true,
+          "annualBookValuePerShareAvailable": true,
+          "ttmEpsAvailable": true,
+          "perShareCurrency": "CNY",
+          "reportingCurrencyFromPublic": "CNY"
+        },
+        "currencyEvidence": {
+          "access": "same-issuer-HK-peer",
+          "sourceSymbol": "HKSE:00939",
+          "reportingCurrency": "CNY",
+          "sourceTier": "primary",
+          "sourceUrl": "http://ebank3.ccb.cn/chn/home/investor/summary/cwzy/index.shtml",
+          "directSymbolEvidencePresent": false
+        },
+        "existingRawEvidence": {
+          "shareCapitalCoverage": {
+            "sourceSymbol": "SHSE:601939",
+            "mapping": "same-A-share-listing",
+            "issuerKey": "XL:CCB",
+            "reportDate": "2026-09-30",
+            "noticeDate": "2026-10-31",
+            "shareCapital": 261600000000,
+            "preferredSharesSeparate": 59977000000,
+            "treasuryShares": null,
+            "shareCapitalUnitNote": "Existing coverage treats the CNY SHARE_CAPITAL amount as the issuer common share count; this inventory records that treatment but does not independently verify it.",
+            "preferredSharesUnitNote": "When present the value matches the CNY PREFERRED_SHARES balance-sheet amount; it is not a verified share count."
+          },
+          "fy2025ShareCapital": {
+            "sourceSymbol": "SHSE:601939",
+            "mapping": "same-A-share-listing",
+            "reportDate": "2025-12-31",
+            "noticeDate": "2026-03-28",
+            "reportType": "年报",
+            "shareCapitalAmount": 261600000000,
+            "preferredSharesAmount": 59977000000,
+            "preferredSharesPayable": null,
+            "shareCapitalUnitNote": "SHARE_CAPITAL is a balance-sheet currency amount, not a count; the existing coverage treats it as the count of ordinary shares.",
+            "preferredSharesUnitNote": "PREFERRED_SHARES is a balance-sheet currency amount where present, not a verified share count.",
+            "shareCapitalEqualsCoverage": true,
+            "treasurySharesFieldPresent": true,
+            "treasuryShares": null,
+            "preferredSharesFieldPresent": true,
+            "usableForB2": false
+          },
+          "bankSourceSnapshot": {
+            "present": true,
+            "sourceSymbol": "SHSE:601939",
+            "mapping": "same-A-share-listing",
+            "periodEnd": "2025-12-31",
+            "noticeDate": "2026-03-28",
+            "rawOrgType": "银行",
+            "balanceFields": {
+              "parentEquity": 3663411000000,
+              "totalEquity": 3686077000000,
+              "noncontrollingInterest": 22666000000,
+              "shareCapital": 261600000000,
+              "otherEquityTool": 199977000000,
+              "preferredShares": 59977000000,
+              "perpetualBond": 140000000000,
+              "treasuryShares": null,
+              "goodwill": 2416000000,
+              "intangibles": 5611000000
+            },
+            "nullBalanceFields": [
+              "treasuryShares"
+            ],
+            "profitFields": {
+              "parentNetProfit": 338906000000,
+              "basicEps": 1.3,
+              "dilutedEps": 1.3,
+              "weightedAverageShares": null,
+              "weightedAverageSharesFieldPresent": false
+            },
+            "usableForB2": false,
+            "reason": "Raw A-share bank snapshot from the withdrawn bank-driver protocol and an Eastmoney convenience feed; not first-filed, not source-excerpted, and not usable as B2 evidence or for valuation."
+          }
+        },
+        "gaps": [
+          "B2_ACCOUNTING_STANDARD_MAPPING_MISSING",
+          "B2_BANK_RAW_BALANCE_ONLY",
+          "B2_EPS_NUMERATOR_AND_WEIGHTED_SHARES_MISSING",
+          "B2_FIRST_FILED_ANNUAL_REPORT_COMPONENT_EVIDENCE_MISSING",
+          "B2_GOODWILL_COMPONENT_MISSING",
+          "B2_INTANGIBLES_COMPONENT_MISSING",
+          "B2_NCI_ALLOCATION_OF_GOODWILL_INTANGIBLES_MISSING",
+          "B2_NONCONTROLLING_INTEREST_COMPONENT_MISSING",
+          "B2_NON_US_COMPONENT_ADAPTER_MISSING",
+          "B2_OTHER_EQUITY_INSTRUMENTS_SCOPE_POLICY_MISSING",
+          "B2_PARENT_EQUITY_COMPONENT_MISSING",
+          "B2_PERIOD_END_COMMON_SHARE_COUNT_MISSING",
+          "B2_PREFERRED_SHARES_AMOUNT_UNIT_UNVERIFIED",
+          "B2_PREFERRED_STOCK_COMPONENT_MISSING",
+          "B2_REDEEMABLE_NCI_OR_TEMPORARY_EQUITY_MISSING",
+          "B2_SHARE_CAPITAL_AMOUNT_UNIT_UNVERIFIED",
+          "B2_STATEMENT_CURRENCY_EVIDENCE_DIRECT_SYMBOL_MISSING",
+          "B2_TOTAL_EQUITY_COMPONENT_MISSING",
+          "B2_TREASURY_SHARE_TREATMENT_MISSING"
+        ]
+      }
+    },
+    {
+      "symbol": "SHSE:601988",
+      "name": "中国银行",
+      "market": "SHSE",
+      "issuerKey": "XL:BOC",
+      "issuerListings": [
+        "HKSE:03988",
+        "SHSE:601988"
+      ],
+      "pairedSymbol": "HKSE:03988",
+      "listingRole": "A-listing-of-A/H-issuer",
+      "industryHint": "bank",
+      "industryFamily": "bank",
+      "industryHintSource": "v4-financial-route-evidence",
+      "baseline": {
+        "status": "ok",
+        "valuationPath": "residual-income",
+        "model": "residual",
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "CASH_PERIOD_LAG",
+          "BASE_TREND_ADJUSTED",
+          "DISCOUNT_FLOOR_APPLIED"
+        ]
+      },
+      "flags": [
+        "EQUITY_BRIDGE_NOT_VERIFIED",
+        "SNAPSHOT_DATA_GAPS"
+      ],
+      "snapshotDataGaps": [
+        "free_cash_flow_per_share",
+        "operating_income_per_share",
+        "operating_cash_flow_per_share"
+      ],
+      "queueSource": "baseline-positive-margin-58",
+      "referenceMember": true,
+      "currentV4": {
+        "status": "ok",
+        "comparability": "comparable",
+        "model": "residual",
+        "routeEvidencePresent": false,
+        "warnings": [
+          "CASH_PERIOD_LAG",
+          "BASE_TREND_ADJUSTED",
+          "DISCOUNT_FLOOR_APPLIED"
+        ]
+      },
+      "b1": {
+        "routeEvidenceAccess": "same-issuer-HK-peer",
+        "routeEvidenceSymbol": "HKSE:03988",
+        "routeEvidence": {
+          "industry": "bank",
+          "financial": true,
+          "source": "https://www.bankofchina.com/big5/aboutboc/bi1/202603/t20260330_25657386.html",
+          "sourceSymbol": "HKSE:03988",
+          "sourceTier": "primary"
+        },
+        "routeEvidenceSourceTier": "primary",
+        "primarySourceBusinessEvidencePresent": false,
+        "gaps": [
+          "B1_DIRECT_SYMBOL_ROUTE_EVIDENCE_MISSING",
+          "B1_PRIMARY_SOURCE_BUSINESS_EVIDENCE_MISSING"
+        ]
+      },
+      "b2": {
+        "contractReady": false,
+        "publicPerShareRecord": {
+          "file": "public/data/SHSE-601988.json",
+          "sha256": "7b6027122191fccebd4004afabc0c20abd484138ed7fa9b6272617d36f090a40",
+          "annualPeriods": 9,
+          "latestAnnualPeriod": "2025-12",
+          "tangibleBookAvailable": true,
+          "annualBookValuePerShareAvailable": true,
+          "ttmEpsAvailable": true,
+          "perShareCurrency": "CNY",
+          "reportingCurrencyFromPublic": "CNY"
+        },
+        "currencyEvidence": {
+          "access": "same-issuer-HK-peer",
+          "sourceSymbol": "HKSE:03988",
+          "reportingCurrency": "CNY",
+          "sourceTier": "primary",
+          "sourceUrl": "https://www.bankofchina.com/big5/aboutboc/bi1/202603/t20260330_25657386.html",
+          "directSymbolEvidencePresent": false
+        },
+        "existingRawEvidence": {
+          "shareCapitalCoverage": {
+            "sourceSymbol": "SHSE:601988",
+            "mapping": "same-A-share-listing",
+            "issuerKey": "XL:BOC",
+            "reportDate": "2026-09-30",
+            "noticeDate": "2026-10-31",
+            "shareCapital": 322212000000,
+            "preferredSharesSeparate": 99969000000,
+            "treasuryShares": null,
+            "shareCapitalUnitNote": "Existing coverage treats the CNY SHARE_CAPITAL amount as the issuer common share count; this inventory records that treatment but does not independently verify it.",
+            "preferredSharesUnitNote": "When present the value matches the CNY PREFERRED_SHARES balance-sheet amount; it is not a verified share count."
+          },
+          "fy2025ShareCapital": {
+            "sourceSymbol": "SHSE:601988",
+            "mapping": "same-A-share-listing",
+            "reportDate": "2025-12-31",
+            "noticeDate": "2026-03-31",
+            "reportType": "年报",
+            "shareCapitalAmount": 322212000000,
+            "preferredSharesAmount": 99969000000,
+            "preferredSharesPayable": null,
+            "shareCapitalUnitNote": "SHARE_CAPITAL is a balance-sheet currency amount, not a count; the existing coverage treats it as the count of ordinary shares.",
+            "preferredSharesUnitNote": "PREFERRED_SHARES is a balance-sheet currency amount where present, not a verified share count.",
+            "shareCapitalEqualsCoverage": true,
+            "treasurySharesFieldPresent": true,
+            "treasuryShares": null,
+            "preferredSharesFieldPresent": true,
+            "usableForB2": false
+          },
+          "bankSourceSnapshot": {
+            "present": true,
+            "sourceSymbol": "SHSE:601988",
+            "mapping": "same-A-share-listing",
+            "periodEnd": "2025-12-31",
+            "noticeDate": "2026-03-31",
+            "rawOrgType": "银行",
+            "balanceFields": {
+              "parentEquity": 3064044000000,
+              "totalEquity": 3208124000000,
+              "noncontrollingInterest": 144080000000,
+              "shareCapital": 322212000000,
+              "otherEquityTool": 369953000000,
+              "preferredShares": 99969000000,
+              "perpetualBond": 269984000000,
+              "treasuryShares": null,
+              "goodwill": 2757000000,
+              "intangibles": 32352000000
+            },
+            "nullBalanceFields": [
+              "treasuryShares"
+            ],
+            "profitFields": {
+              "parentNetProfit": 243021000000,
+              "basicEps": 0.74,
+              "dilutedEps": 0.74,
+              "weightedAverageShares": null,
+              "weightedAverageSharesFieldPresent": false
+            },
+            "usableForB2": false,
+            "reason": "Raw A-share bank snapshot from the withdrawn bank-driver protocol and an Eastmoney convenience feed; not first-filed, not source-excerpted, and not usable as B2 evidence or for valuation."
+          }
+        },
+        "gaps": [
+          "B2_ACCOUNTING_STANDARD_MAPPING_MISSING",
+          "B2_BANK_RAW_BALANCE_ONLY",
+          "B2_EPS_NUMERATOR_AND_WEIGHTED_SHARES_MISSING",
+          "B2_FIRST_FILED_ANNUAL_REPORT_COMPONENT_EVIDENCE_MISSING",
+          "B2_GOODWILL_COMPONENT_MISSING",
+          "B2_INTANGIBLES_COMPONENT_MISSING",
+          "B2_NCI_ALLOCATION_OF_GOODWILL_INTANGIBLES_MISSING",
+          "B2_NONCONTROLLING_INTEREST_COMPONENT_MISSING",
+          "B2_NON_US_COMPONENT_ADAPTER_MISSING",
+          "B2_OTHER_EQUITY_INSTRUMENTS_SCOPE_POLICY_MISSING",
+          "B2_PARENT_EQUITY_COMPONENT_MISSING",
+          "B2_PERIOD_END_COMMON_SHARE_COUNT_MISSING",
+          "B2_PREFERRED_SHARES_AMOUNT_UNIT_UNVERIFIED",
+          "B2_PREFERRED_STOCK_COMPONENT_MISSING",
+          "B2_REDEEMABLE_NCI_OR_TEMPORARY_EQUITY_MISSING",
+          "B2_SHARE_CAPITAL_AMOUNT_UNIT_UNVERIFIED",
+          "B2_STATEMENT_CURRENCY_EVIDENCE_DIRECT_SYMBOL_MISSING",
+          "B2_TOTAL_EQUITY_COMPONENT_MISSING",
+          "B2_TREASURY_SHARE_TREATMENT_MISSING"
+        ]
+      }
+    },
+    {
+      "symbol": "SZSE:000001",
+      "name": "平安银行",
+      "market": "SZSE",
+      "issuerKey": "SZSE:000001",
+      "issuerListings": [
+        "SZSE:000001"
+      ],
+      "pairedSymbol": null,
+      "listingRole": "A-only-listing",
+      "industryHint": "bank",
+      "industryFamily": "bank",
+      "industryHintSource": "withdrawn-bank-source-snapshot-ORG_TYPE",
+      "baseline": {
+        "status": "ok",
+        "valuationPath": "residual-income",
+        "model": "residual",
+        "comparability": "comparable",
+        "pointEstimateAllowed": true,
+        "warnings": [
+          "CASH_PERIOD_LAG",
+          "BASE_TREND_ADJUSTED",
+          "DISCOUNT_FLOOR_APPLIED"
+        ]
+      },
+      "flags": [
+        "EQUITY_BRIDGE_NOT_VERIFIED",
+        "SNAPSHOT_DATA_GAPS"
+      ],
+      "snapshotDataGaps": [
+        "free_cash_flow_per_share",
+        "operating_income_per_share",
+        "operating_cash_flow_per_share"
+      ],
+      "queueSource": "baseline-positive-margin-58",
+      "referenceMember": true,
+      "currentV4": {
+        "status": "ok",
+        "comparability": "comparable",
+        "model": "residual",
+        "routeEvidencePresent": false,
+        "warnings": [
+          "CASH_PERIOD_LAG",
+          "BASE_TREND_ADJUSTED",
+          "DISCOUNT_FLOOR_APPLIED"
+        ]
+      },
+      "b1": {
+        "routeEvidenceAccess": "missing",
+        "routeEvidenceSymbol": null,
+        "routeEvidence": null,
+        "routeEvidenceSourceTier": null,
+        "primarySourceBusinessEvidencePresent": false,
+        "gaps": [
+          "B1_DIRECT_SYMBOL_ROUTE_EVIDENCE_MISSING",
+          "B1_ISSUER_ROUTE_EVIDENCE_MISSING",
+          "B1_PRIMARY_SOURCE_BUSINESS_EVIDENCE_MISSING"
+        ]
+      },
+      "b2": {
+        "contractReady": false,
+        "publicPerShareRecord": {
+          "file": "public/data/SZSE-000001.json",
+          "sha256": "15f97c6785cdc745fbb419a260c13bc6df995ae4f464d607cdacad8dd03e5f53",
+          "annualPeriods": 9,
+          "latestAnnualPeriod": "2025-12",
+          "tangibleBookAvailable": true,
+          "annualBookValuePerShareAvailable": true,
+          "ttmEpsAvailable": true,
+          "perShareCurrency": "CNY",
+          "reportingCurrencyFromPublic": "CNY"
+        },
+        "currencyEvidence": {
+          "access": "missing",
+          "sourceSymbol": null,
+          "reportingCurrency": "CNY",
+          "sourceTier": null,
+          "sourceUrl": null,
+          "directSymbolEvidencePresent": false
+        },
+        "existingRawEvidence": {
+          "shareCapitalCoverage": {
+            "sourceSymbol": "SZSE:000001",
+            "mapping": "same-A-share-listing",
+            "issuerKey": "SZSE:000001",
+            "reportDate": "2026-09-30",
+            "noticeDate": "2026-10-24",
+            "shareCapital": 19406000000,
+            "preferredSharesSeparate": null,
+            "treasuryShares": null,
+            "shareCapitalUnitNote": "Existing coverage treats the CNY SHARE_CAPITAL amount as the issuer common share count; this inventory records that treatment but does not independently verify it.",
+            "preferredSharesUnitNote": "When present the value matches the CNY PREFERRED_SHARES balance-sheet amount; it is not a verified share count."
+          },
+          "fy2025ShareCapital": {
+            "sourceSymbol": "SZSE:000001",
+            "mapping": "same-A-share-listing",
+            "reportDate": "2025-12-31",
+            "noticeDate": "2026-03-21",
+            "reportType": "年报",
+            "shareCapitalAmount": 19406000000,
+            "preferredSharesAmount": 19953000000,
+            "preferredSharesPayable": null,
+            "shareCapitalUnitNote": "SHARE_CAPITAL is a balance-sheet currency amount, not a count; the existing coverage treats it as the count of ordinary shares.",
+            "preferredSharesUnitNote": "PREFERRED_SHARES is a balance-sheet currency amount where present, not a verified share count.",
+            "shareCapitalEqualsCoverage": true,
+            "treasurySharesFieldPresent": true,
+            "treasuryShares": null,
+            "preferredSharesFieldPresent": true,
+            "usableForB2": false
+          },
+          "bankSourceSnapshot": {
+            "present": true,
+            "sourceSymbol": "SZSE:000001",
+            "mapping": "same-A-share-listing",
+            "periodEnd": "2025-12-31",
+            "noticeDate": "2026-03-21",
+            "rawOrgType": "银行",
+            "balanceFields": {
+              "parentEquity": 551184000000,
+              "totalEquity": 551184000000,
+              "noncontrollingInterest": null,
+              "shareCapital": 19406000000,
+              "otherEquityTool": 99953000000,
+              "preferredShares": 19953000000,
+              "perpetualBond": 80000000000,
+              "treasuryShares": null,
+              "goodwill": 7568000000,
+              "intangibles": 5760000000
+            },
+            "nullBalanceFields": [
+              "noncontrollingInterest",
+              "treasuryShares"
+            ],
+            "profitFields": {
+              "parentNetProfit": 42633000000,
+              "basicEps": 2.07,
+              "dilutedEps": 2.07,
+              "weightedAverageShares": null,
+              "weightedAverageSharesFieldPresent": false
+            },
+            "usableForB2": false,
+            "reason": "Raw A-share bank snapshot from the withdrawn bank-driver protocol and an Eastmoney convenience feed; not first-filed, not source-excerpted, and not usable as B2 evidence or for valuation."
+          }
+        },
+        "gaps": [
+          "B2_ACCOUNTING_STANDARD_MAPPING_MISSING",
+          "B2_BANK_RAW_BALANCE_ONLY",
+          "B2_EPS_NUMERATOR_AND_WEIGHTED_SHARES_MISSING",
+          "B2_FIRST_FILED_ANNUAL_REPORT_COMPONENT_EVIDENCE_MISSING",
+          "B2_GOODWILL_COMPONENT_MISSING",
+          "B2_INTANGIBLES_COMPONENT_MISSING",
+          "B2_NCI_ALLOCATION_OF_GOODWILL_INTANGIBLES_MISSING",
+          "B2_NONCONTROLLING_INTEREST_COMPONENT_MISSING",
+          "B2_NON_US_COMPONENT_ADAPTER_MISSING",
+          "B2_OTHER_EQUITY_INSTRUMENTS_SCOPE_POLICY_MISSING",
+          "B2_PARENT_EQUITY_COMPONENT_MISSING",
+          "B2_PERIOD_END_COMMON_SHARE_COUNT_MISSING",
+          "B2_PREFERRED_SHARES_AMOUNT_UNIT_UNVERIFIED",
+          "B2_PREFERRED_STOCK_COMPONENT_MISSING",
+          "B2_REDEEMABLE_NCI_OR_TEMPORARY_EQUITY_MISSING",
+          "B2_SHARE_CAPITAL_AMOUNT_UNIT_UNVERIFIED",
+          "B2_STATEMENT_CURRENCY_EVIDENCE_DIRECT_SYMBOL_MISSING",
+          "B2_STATEMENT_CURRENCY_EVIDENCE_ISSUER_MISSING",
+          "B2_TOTAL_EQUITY_COMPONENT_MISSING",
+          "B2_TREASURY_SHARE_TREATMENT_MISSING"
+        ]
+      }
+    }
+  ]
+}
