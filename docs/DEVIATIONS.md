@@ -1299,3 +1299,20 @@ SYF companyfacts FinitelivedIntangibleAssetsAcquired1有2016–25十年 values 1
 **影子台账与验证。** [v4-b1-b2-shadow-2026-12-30.json](evidence/v4-b1-b2-shadow-2026-12-30.json) 记录 B1 11 条、身份控制 4 条和 B2 5 条 residual 候选；B2 0 条 `pointEstimateReady`。新增测试 **3 个文件 / 30 项**。`npm run verify` 退出 0（**164 个文件 / 1349 项测试**；test:real 17/17；数据门、信号门、prospective/claim/bank 检查、smoke 均通过）；`npm run research:check` 退出 0（432 证据文件、issues:0）；B1/B2 影子复算与语义扫描复算均通过。政策哈希仍 `04c9ce77…`，批次仍 `571bc304…`，公开覆盖仍 929/190/8，信号暂停、当前 0 / 参考 39；工件/ manifest / signals 指纹为 `7e15e767…` / `47124dc3…` / `17d0264d…`。**本批未改 UI 或公开数据，未重跑 Playwright/上传门禁；上一批结果仍为 139 passed / 3 skipped、upload gate 10/10。**
 
 **边界与下一步。** 激活需要新政策版本、接入 EDGAR/标准化/估值并独立复核，不能直接导入当前 v4。银行优先补 WTFC 优先股、BPOP/RJF 的 NCI 与商誉/无形资产归属、UBSI 无形资产/NCI 证据；IBKR 需补无形资产 NCI 分摊和同一经济口径的全经济流量分母。剩余 95 条基线 residual-income 与 29 条优先队列权益桥待核，BEP/SYY/AES/TECH 身份仍待核。记录见 [V4_B1_B2_CANDIDATE_2026-12-30.md](V4_B1_B2_CANDIDATE_2026-12-30.md)。
+
+### D158 · 2026-12-30 B2 银行权益与同期股数补证（候选影子更新）
+
+在 B1/B2 候选实现之后，用四家银行的 10-K 原文补齐 B2 待核组件，并复核 IBKR 无形资产 NCI 归属。仍为候选/影子层：**未接入 hashed v4、未改公开工件或政策哈希、未解除任何 KNOWN_FACT_ISSUE_WITHHELD、未恢复撤下估值、未推送未部署。** 前一轮台账保留不改；新台账见 [v4-b1-b2-shadow-bank-evidence-2026-12-30.json](evidence/v4-b1-b2-shadow-bank-evidence-2026-12-30.json)。
+
+**新增证据。** [equity-bridge-components-2026-12-30.json](../scripts/research/v4-evidence/equity-bridge-components-2026-12-30.json) 收录 10-K 原文摘录、候选组件和校验：
+- BPOP：10-K Table 12 从 Total stockholders’ equity 6,249,079 千美元扣除优先股 22,143、商誉 789,954、其他无形资产 5,076，得到有形普通股权益 5,431,906 千美元；期末普通股 65,719,385 股，公司披露有形账面/股 $82.65。权益部分无 NCI 行，companyfacts 无 MinorityInterest 标签。
+- WTFC：Series F 优先股 425,000 千美元；无 NCI 行、10-K 无 NCI 披露。商誉 797,960 + 其他收购相关无形资产 97,999 = 895,959；期末实际普通股 66,974,913 股（67,062,182 发行 − 87,269 库存）。公司非 GAAP 对账给出有形普通股权益 5,937,756 千美元、有形账面/股 $88.66。
+- UBSI：无已发行优先股、无 NCI；Note E 核心存款无形资产净额 32,267 千美元（137,929 毛利 − 105,662 累计摊销）；商誉 2,018,848 千美元。财年末实际普通股 139,880,247 股（150,856,999 发行 − 10,976,752 库存），替代后来 2026-01-31 封面日 139,419,485 股。
+- RJF：NCI 76 百万美元，其中收购 GreensLedge 多数权益增加 40 百万美元；GreensLedge 收购确认商誉 133 百万美元、可辨认无形资产 31 百万美元。10-K 未披露 NCI 在商誉/无形资产中的份额，保留待核。
+- IBKR：首报母公司权益 5,363 百万美元、NCI 15,109 百万美元、无形资产净额 52 百万美元；10-K 未披露无形资产 NCI 归属，保留待核。
+
+**候选结果。** B2 5 条 residual 候选变为 3 条 complete（BPOP、WTFC、UBSI）、2 条 `book-complete-tangible-pending`（RJF、IBKR），0 条 incomplete；3 条 B2 候选 `pointEstimateReady=true`。所有条目 `usedForPublication=false`，B1 计数仍为 8 条 verified-route / 3 条 pending-model。上述结果只表示 B2 候选输入完整，不表示已发布或已独立复核。
+
+**验证与边界。** 新增 [v4-b2-bank-equity-evidence.test.js](../tests/unit/v4-b2-bank-equity-evidence.test.js)（9 项）；`npm run verify` 退出 0（165 个文件 / 1358 项测试；test:real 17/17；数据门、信号门、prospective/claim/bank 检查、smoke 均通过）；`npm run research:check` 退出 0（432 证据文件、issues:0）；新旧 B1/B2 影子复算与语义扫描复算均通过。政策哈希仍 `04c9ce77…`、批次仍 `571bc304…`、公开覆盖仍 929/190/8、信号暂停（当前 0 / 参考 39）。本批未改 UI，未重跑 Playwright/上传门禁。
+
+**下一步。** 仍需新政策版本与独立复核后才能激活；先解决 RJF（GreensLedge NCI 商誉/无形资产分摊）和 IBKR（无形资产 NCI 归属、全经济流量分母），再处理 ELV/VICI/ELS 的 B1 模型与其余 95 条 residual-income 权益桥。记录见 [V4_B2_BANK_EQUITY_EVIDENCE_2026-12-30.md](V4_B2_BANK_EQUITY_EVIDENCE_2026-12-30.md)。

@@ -1,0 +1,582 @@
+{
+  "schemaVersion": 1,
+  "role": "valueprobe-equity-bridge-reviewed-components",
+  "reviewedAt": "2026-12-30",
+  "reviewStatus": "candidate-primary-source-reviewed",
+  "currency": "USD",
+  "notes": [
+    "All candidate values that came from 10-K text were converted from thousands to USD except share counts.",
+    "NCI absence for BPOP, WTFC and UBSI is based on the absence of an NCI line in the audited consolidated balance sheet and the absence of NCI disclosures/amounts in the reviewed 10-K; it is recorded as reported-absent rather than missing.",
+    "RJF and IBKR retain pending tangible-book status because no NCI allocation of goodwill/intangible assets is disclosed in the reviewed 10-Ks."
+  ],
+  "entries": [
+    {
+      "symbol": "NASDAQ:BPOP",
+      "issuer": "Popular, Inc.",
+      "cik": "0000763901",
+      "periodEnd": "2025-12-31",
+      "form": "10-K",
+      "accession": "0001193125-26-085756",
+      "filedAt": "2026-03-02",
+      "url": "https://www.sec.gov/Archives/edgar/data/763901/000119312526085756/d17859d10k.htm",
+      "reviewStatus": "candidate-primary-source-reviewed",
+      "components": {
+        "preferredStock": {
+          "status": "reported",
+          "value": 22143000,
+          "unit": "USD",
+          "scope": "parent",
+          "source": {
+            "type": "sec-filing",
+            "symbol": "NASDAQ:BPOP",
+            "issuer": "Popular, Inc.",
+            "cik": "0000763901",
+            "periodEnd": "2025-12-31",
+            "form": "10-K",
+            "accession": "0001193125-26-085756",
+            "filedAt": "2026-03-02",
+            "url": "https://www.sec.gov/Archives/edgar/data/763901/000119312526085756/d17859d10k.htm",
+            "location": "Consolidated Statements of Financial Condition — stockholders’ equity",
+            "excerpt": "Preferred stock 22,143 22,143 Common stock 1,049 1,048 Surplus 4,924,296 4,908,693 Retained earnings 5,206,497 4,570,957 Treasury stock – at cost (2,722,819) (2,228,535) Accumulated other comprehensive loss, net of tax (1,182,087) (1,661,240) Total stockholders’ equity 6,249,079 5,613,066 Total liabilities and stockholders’ equity $ 75,348,267 $ 73,045,383",
+            "note": "Preferred stock includes 2003 Series A Preferred Stock; the balance is in stockholders’ equity."
+          }
+        },
+        "noncontrollingInterest": {
+          "status": "reported-absent",
+          "value": 0,
+          "unit": "USD",
+          "scope": "parent",
+          "source": {
+            "type": "sec-filing",
+            "symbol": "NASDAQ:BPOP",
+            "issuer": "Popular, Inc.",
+            "cik": "0000763901",
+            "periodEnd": "2025-12-31",
+            "form": "10-K",
+            "accession": "0001193125-26-085756",
+            "filedAt": "2026-03-02",
+            "url": "https://www.sec.gov/Archives/edgar/data/763901/000119312526085756/d17859d10k.htm",
+            "location": "Consolidated Statements of Financial Condition — stockholders’ equity",
+            "excerpt": "Preferred stock 22,143 22,143 Common stock 1,049 1,048 Surplus 4,924,296 4,908,693 Retained earnings 5,206,497 4,570,957 Treasury stock – at cost (2,722,819) (2,228,535) Accumulated other comprehensive loss, net of tax (1,182,087) (1,661,240) Total stockholders’ equity 6,249,079 5,613,066 Total liabilities and stockholders’ equity $ 75,348,267 $ 73,045,383",
+            "note": "No noncontrolling interest line is presented. The audited balance sheet runs from preferred/common stock to Total stockholders’ equity without a separate NCI balance. No MinorityInterest XBRL fact is tagged."
+          }
+        }
+      },
+      "shareEvidence": {
+        "basis": "period-end-outstanding",
+        "asOf": "2025-12-31",
+        "periodEnd": "2025-12-31",
+        "exact": true,
+        "classes": [
+          {
+            "name": "Common stock",
+            "shares": 65719385,
+            "economicRights": "common"
+          }
+        ],
+        "source": {
+          "type": "sec-filing",
+          "symbol": "NASDAQ:BPOP",
+          "issuer": "Popular, Inc.",
+          "cik": "0000763901",
+          "periodEnd": "2025-12-31",
+          "form": "10-K",
+          "accession": "0001193125-26-085756",
+          "filedAt": "2026-03-02",
+          "url": "https://www.sec.gov/Archives/edgar/data/763901/000119312526085756/d17859d10k.htm",
+          "location": "MD&A Table 12 — Reconciliation of Tangible Common Equity and Tangible Assets",
+          "excerpt": "Table 12 - Reconciliation of Tangible Common Equity and Tangible Assets At December 31, (In thousands, except share or per share information) 2025 2024 Total stockholders’ equity $ 6,249,079 $ 5,613,066 Less: Preferred stock (22,143) (22,143) Less: Goodwill (789,954) (802,954) Less: Other intangibles (5,076) (6,826) Total tangible common equity $ 5,431,906 $ 4,781,143 Total assets $ 75,348,267 $ 73,045,383 Less: Goodwill (789,954) (802,954) Less: Other intangibles (5,076) (6,826) Total tangible assets $ 74,553,237 $ 72,235,603 Tangible common equity to tangible assets 7.29 % 6.62 % Common shares outstanding at end of period 65,719,385 70,141,291 Tangible book value per common share $ 82.65 $ 68.16",
+          "note": "Common shares outstanding at end of period 65,719,385 at December 31, 2025."
+        }
+      },
+      "reviewNotes": [
+        "Company non-GAAP reconciliation starts from GAAP Total stockholders’ equity of $6,249,079 thousand and deducts preferred stock $22,143 thousand, goodwill $789,954 thousand and other intangibles $5,076 thousand to reach total tangible common equity of $5,431,906 thousand.",
+        "The same Table 12 reports 65,719,385 common shares outstanding at period end and tangible book value per common share of $82.65."
+      ],
+      "validation": {
+        "method": "company-reported-tangible-common-equity",
+        "expectedParentCommonEquity": 6226936000,
+        "expectedParentCommonBookPerShare": 94.7504,
+        "expectedTangibleCommonEquity": 5431906000,
+        "expectedTangibleBookPerShare": 82.65,
+        "expectedSharesOutstanding": 65719385,
+        "source": {
+          "type": "sec-filing",
+          "symbol": "NASDAQ:BPOP",
+          "issuer": "Popular, Inc.",
+          "cik": "0000763901",
+          "periodEnd": "2025-12-31",
+          "form": "10-K",
+          "accession": "0001193125-26-085756",
+          "filedAt": "2026-03-02",
+          "url": "https://www.sec.gov/Archives/edgar/data/763901/000119312526085756/d17859d10k.htm",
+          "location": "MD&A Table 12 — Reconciliation of Tangible Common Equity and Tangible Assets",
+          "excerpt": "Table 12 - Reconciliation of Tangible Common Equity and Tangible Assets At December 31, (In thousands, except share or per share information) 2025 2024 Total stockholders’ equity $ 6,249,079 $ 5,613,066 Less: Preferred stock (22,143) (22,143) Less: Goodwill (789,954) (802,954) Less: Other intangibles (5,076) (6,826) Total tangible common equity $ 5,431,906 $ 4,781,143 Total assets $ 75,348,267 $ 73,045,383 Less: Goodwill (789,954) (802,954) Less: Other intangibles (5,076) (6,826) Total tangible assets $ 74,553,237 $ 72,235,603 Tangible common equity to tangible assets 7.29 % 6.62 % Common shares outstanding at end of period 65,719,385 70,141,291 Tangible book value per common share $ 82.65 $ 68.16"
+        }
+      },
+      "sources": [
+        {
+          "type": "sec-filing",
+          "symbol": "NASDAQ:BPOP",
+          "issuer": "Popular, Inc.",
+          "cik": "0000763901",
+          "periodEnd": "2025-12-31",
+          "form": "10-K",
+          "accession": "0001193125-26-085756",
+          "filedAt": "2026-03-02",
+          "url": "https://www.sec.gov/Archives/edgar/data/763901/000119312526085756/d17859d10k.htm",
+          "location": "Consolidated Statements of Financial Condition — stockholders’ equity",
+          "excerpt": "Preferred stock 22,143 22,143 Common stock 1,049 1,048 Surplus 4,924,296 4,908,693 Retained earnings 5,206,497 4,570,957 Treasury stock – at cost (2,722,819) (2,228,535) Accumulated other comprehensive loss, net of tax (1,182,087) (1,661,240) Total stockholders’ equity 6,249,079 5,613,066 Total liabilities and stockholders’ equity $ 75,348,267 $ 73,045,383"
+        },
+        {
+          "type": "sec-filing",
+          "symbol": "NASDAQ:BPOP",
+          "issuer": "Popular, Inc.",
+          "cik": "0000763901",
+          "periodEnd": "2025-12-31",
+          "form": "10-K",
+          "accession": "0001193125-26-085756",
+          "filedAt": "2026-03-02",
+          "url": "https://www.sec.gov/Archives/edgar/data/763901/000119312526085756/d17859d10k.htm",
+          "location": "MD&A Table 12 — Reconciliation of Tangible Common Equity and Tangible Assets",
+          "excerpt": "Table 12 - Reconciliation of Tangible Common Equity and Tangible Assets At December 31, (In thousands, except share or per share information) 2025 2024 Total stockholders’ equity $ 6,249,079 $ 5,613,066 Less: Preferred stock (22,143) (22,143) Less: Goodwill (789,954) (802,954) Less: Other intangibles (5,076) (6,826) Total tangible common equity $ 5,431,906 $ 4,781,143 Total assets $ 75,348,267 $ 73,045,383 Less: Goodwill (789,954) (802,954) Less: Other intangibles (5,076) (6,826) Total tangible assets $ 74,553,237 $ 72,235,603 Tangible common equity to tangible assets 7.29 % 6.62 % Common shares outstanding at end of period 65,719,385 70,141,291 Tangible book value per common share $ 82.65 $ 68.16"
+        }
+      ],
+      "openQuestions": []
+    },
+    {
+      "symbol": "NASDAQ:WTFC",
+      "issuer": "Wintrust Financial Corporation",
+      "cik": "0001015328",
+      "periodEnd": "2025-12-31",
+      "form": "10-K",
+      "accession": "0001015328-26-000007",
+      "filedAt": "2026-02-26",
+      "url": "https://www.sec.gov/Archives/edgar/data/1015328/000101532826000007/wtfc-20251231.htm",
+      "reviewStatus": "candidate-primary-source-reviewed",
+      "components": {
+        "preferredStock": {
+          "status": "reported",
+          "value": 425000000,
+          "unit": "USD",
+          "scope": "parent",
+          "source": {
+            "type": "sec-filing",
+            "symbol": "NASDAQ:WTFC",
+            "issuer": "Wintrust Financial Corporation",
+            "cik": "0001015328",
+            "periodEnd": "2025-12-31",
+            "form": "10-K",
+            "accession": "0001015328-26-000007",
+            "filedAt": "2026-02-26",
+            "url": "https://www.sec.gov/Archives/edgar/data/1015328/000101532826000007/wtfc-20251231.htm",
+            "location": "Consolidated Statements of Financial Condition — shareholders’ equity",
+            "excerpt": "Series F - $ 25,000 liquidation value; 17,000 shares issued and outstanding at December 31, 2025 and no shares issued and outstanding at December 31, 2024 425,000 — Common stock, no par value; $ 1.00 stated value; 100,000,000 shares authorized at December 31, 2025 and December 31, 2024; 67,062,182 shares issued at December 31, 2025 and 66,560,182 shares issued at December 31, 2024 67,062 66,560 Surplus 2,534,024 2,482,561 Treasury stock, at cost, 87,269 shares at December 31, 2025 and 64,955 shares at December 31, 2024 ( 9,156 ) ( 6,153 ) Retained earnings 4,537,539 3,897,164 Accumulated other comprehensive loss ( 295,754 ) ( 508,335 ) Total shareholders’ equity 7,258,715 6,344,297 Total liabilities and shareholders’ equity $ 71,142,046 $ 64,879,668",
+            "note": "Series F preferred stock: 17,000 shares issued and outstanding at December 31, 2025, stated at $425,000 thousand."
+          }
+        },
+        "noncontrollingInterest": {
+          "status": "reported-absent",
+          "value": 0,
+          "unit": "USD",
+          "scope": "parent",
+          "source": {
+            "type": "sec-filing",
+            "symbol": "NASDAQ:WTFC",
+            "issuer": "Wintrust Financial Corporation",
+            "cik": "0001015328",
+            "periodEnd": "2025-12-31",
+            "form": "10-K",
+            "accession": "0001015328-26-000007",
+            "filedAt": "2026-02-26",
+            "url": "https://www.sec.gov/Archives/edgar/data/1015328/000101532826000007/wtfc-20251231.htm",
+            "location": "Consolidated Statements of Financial Condition — shareholders’ equity",
+            "excerpt": "Series F - $ 25,000 liquidation value; 17,000 shares issued and outstanding at December 31, 2025 and no shares issued and outstanding at December 31, 2024 425,000 — Common stock, no par value; $ 1.00 stated value; 100,000,000 shares authorized at December 31, 2025 and December 31, 2024; 67,062,182 shares issued at December 31, 2025 and 66,560,182 shares issued at December 31, 2024 67,062 66,560 Surplus 2,534,024 2,482,561 Treasury stock, at cost, 87,269 shares at December 31, 2025 and 64,955 shares at December 31, 2024 ( 9,156 ) ( 6,153 ) Retained earnings 4,537,539 3,897,164 Accumulated other comprehensive loss ( 295,754 ) ( 508,335 ) Total shareholders’ equity 7,258,715 6,344,297 Total liabilities and shareholders’ equity $ 71,142,046 $ 64,879,668",
+            "note": "No noncontrolling interest line is presented; the balance sheet reports Total shareholders’ equity. No noncontrolling interest disclosure appears in the 10-K. No MinorityInterest XBRL fact is tagged."
+          }
+        }
+      },
+      "shareEvidence": {
+        "basis": "period-end-outstanding",
+        "asOf": "2025-12-31",
+        "periodEnd": "2025-12-31",
+        "exact": true,
+        "classes": [
+          {
+            "name": "Common stock",
+            "shares": 66974913,
+            "economicRights": "common"
+          }
+        ],
+        "source": {
+          "type": "sec-filing",
+          "symbol": "NASDAQ:WTFC",
+          "issuer": "Wintrust Financial Corporation",
+          "cik": "0001015328",
+          "periodEnd": "2025-12-31",
+          "form": "10-K",
+          "accession": "0001015328-26-000007",
+          "filedAt": "2026-02-26",
+          "url": "https://www.sec.gov/Archives/edgar/data/1015328/000101532826000007/wtfc-20251231.htm",
+          "location": "Consolidated Statements of Financial Condition — shareholders’ equity",
+          "excerpt": "Series F - $ 25,000 liquidation value; 17,000 shares issued and outstanding at December 31, 2025 and no shares issued and outstanding at December 31, 2024 425,000 — Common stock, no par value; $ 1.00 stated value; 100,000,000 shares authorized at December 31, 2025 and December 31, 2024; 67,062,182 shares issued at December 31, 2025 and 66,560,182 shares issued at December 31, 2024 67,062 66,560 Surplus 2,534,024 2,482,561 Treasury stock, at cost, 87,269 shares at December 31, 2025 and 64,955 shares at December 31, 2024 ( 9,156 ) ( 6,153 ) Retained earnings 4,537,539 3,897,164 Accumulated other comprehensive loss ( 295,754 ) ( 508,335 ) Total shareholders’ equity 7,258,715 6,344,297 Total liabilities and shareholders’ equity $ 71,142,046 $ 64,879,668",
+          "note": "67,062,182 shares issued less 87,269 treasury shares = 66,974,913 shares outstanding at December 31, 2025."
+        }
+      },
+      "reviewNotes": [
+        "Company non-GAAP reconciliation reports GAAP total shareholders’ equity $7,258,715 thousand, less non-convertible preferred stock $425,000 thousand and acquisition-related intangible assets $895,959 thousand, for total tangible common shareholders’ equity $5,937,756 thousand.",
+        "The same reconciliation reports actual common shares outstanding of 66,975 thousand (rounded) and tangible book value per common share of $88.66. Goodwill $797,960 thousand plus other acquisition-related intangible assets $97,999 thousand equals $895,959 thousand."
+      ],
+      "validation": {
+        "method": "company-reported-tangible-common-equity",
+        "expectedParentCommonEquity": 6833715000,
+        "expectedParentCommonBookPerShare": 102.034,
+        "expectedTangibleCommonEquity": 5937756000,
+        "expectedTangibleBookPerShare": 88.66,
+        "expectedActualSharesRoundedThousands": 66975,
+        "source": {
+          "type": "sec-filing",
+          "symbol": "NASDAQ:WTFC",
+          "issuer": "Wintrust Financial Corporation",
+          "cik": "0001015328",
+          "periodEnd": "2025-12-31",
+          "form": "10-K",
+          "accession": "0001015328-26-000007",
+          "filedAt": "2026-02-26",
+          "url": "https://www.sec.gov/Archives/edgar/data/1015328/000101532826000007/wtfc-20251231.htm",
+          "location": "MD&A Non-GAAP reconciliation",
+          "excerpt": "Reconciliation of Non-GAAP Tangible Common Equity Ratio: Total shareholders’ equity (GAAP) $ 7,258,715 $ 6,344,297 $ 5,399,526 Less: Non-convertible preferred stock (GAAP) (425,000) (412,500) (412,500) Less: Acquisition-related intangible assets (GAAP) (895,959) (918,632) (679,561) (I) Total tangible common shareholders’ equity (non-GAAP) $ 5,937,756 $ 5,013,165 $ 4,307,465 (J) Total assets (GAAP) $ 71,142,046 $ 64,879,668 $ 56,259,934 Less: Acquisition-related intangible assets (GAAP) (895,959) (918,632) (679,561) (K) Total tangible assets (non-GAAP) $ 70,246,087 $ 63,961,036 $ 55,580,373 Common equity to assets ratio (GAAP) (L/J) 9.6 % 9.1 % 8.9 % Tangible common equity ratio (non-GAAP) (I/K) 8.5 7.8 7.7 Reconciliation of Non-GAAP Tangible Book Value per Common Share: Total shareholders’ equity (GAAP) $ 7,258,715 $ 6,344,297 $ 5,399,526 Less: Non-convertible preferred stock (GAAP) (425,000) (412,500) (412,500) (L) Total common equity $ 6,833,715 $ 5,931,797 $ 4,987,026 (M) Actual common shares outstanding 66,975 66,495 61,244 Book value per common share (L/M) $ 102.03 $ 89.21 $ 81.43 Tangible book value per common share (Non-GAAP) (I/M) 88.66 75.39 70.33"
+        }
+      },
+      "sources": [
+        {
+          "type": "sec-filing",
+          "symbol": "NASDAQ:WTFC",
+          "issuer": "Wintrust Financial Corporation",
+          "cik": "0001015328",
+          "periodEnd": "2025-12-31",
+          "form": "10-K",
+          "accession": "0001015328-26-000007",
+          "filedAt": "2026-02-26",
+          "url": "https://www.sec.gov/Archives/edgar/data/1015328/000101532826000007/wtfc-20251231.htm",
+          "location": "Consolidated Statements of Financial Condition — shareholders’ equity",
+          "excerpt": "Series F - $ 25,000 liquidation value; 17,000 shares issued and outstanding at December 31, 2025 and no shares issued and outstanding at December 31, 2024 425,000 — Common stock, no par value; $ 1.00 stated value; 100,000,000 shares authorized at December 31, 2025 and December 31, 2024; 67,062,182 shares issued at December 31, 2025 and 66,560,182 shares issued at December 31, 2024 67,062 66,560 Surplus 2,534,024 2,482,561 Treasury stock, at cost, 87,269 shares at December 31, 2025 and 64,955 shares at December 31, 2024 ( 9,156 ) ( 6,153 ) Retained earnings 4,537,539 3,897,164 Accumulated other comprehensive loss ( 295,754 ) ( 508,335 ) Total shareholders’ equity 7,258,715 6,344,297 Total liabilities and shareholders’ equity $ 71,142,046 $ 64,879,668"
+        },
+        {
+          "type": "sec-filing",
+          "symbol": "NASDAQ:WTFC",
+          "issuer": "Wintrust Financial Corporation",
+          "cik": "0001015328",
+          "periodEnd": "2025-12-31",
+          "form": "10-K",
+          "accession": "0001015328-26-000007",
+          "filedAt": "2026-02-26",
+          "url": "https://www.sec.gov/Archives/edgar/data/1015328/000101532826000007/wtfc-20251231.htm",
+          "location": "MD&A Non-GAAP reconciliation",
+          "excerpt": "Reconciliation of Non-GAAP Tangible Common Equity Ratio: Total shareholders’ equity (GAAP) $ 7,258,715 $ 6,344,297 $ 5,399,526 Less: Non-convertible preferred stock (GAAP) (425,000) (412,500) (412,500) Less: Acquisition-related intangible assets (GAAP) (895,959) (918,632) (679,561) (I) Total tangible common shareholders’ equity (non-GAAP) $ 5,937,756 $ 5,013,165 $ 4,307,465 (J) Total assets (GAAP) $ 71,142,046 $ 64,879,668 $ 56,259,934 Less: Acquisition-related intangible assets (GAAP) (895,959) (918,632) (679,561) (K) Total tangible assets (non-GAAP) $ 70,246,087 $ 63,961,036 $ 55,580,373 Common equity to assets ratio (GAAP) (L/J) 9.6 % 9.1 % 8.9 % Tangible common equity ratio (non-GAAP) (I/K) 8.5 7.8 7.7 Reconciliation of Non-GAAP Tangible Book Value per Common Share: Total shareholders’ equity (GAAP) $ 7,258,715 $ 6,344,297 $ 5,399,526 Less: Non-convertible preferred stock (GAAP) (425,000) (412,500) (412,500) (L) Total common equity $ 6,833,715 $ 5,931,797 $ 4,987,026 (M) Actual common shares outstanding 66,975 66,495 61,244 Book value per common share (L/M) $ 102.03 $ 89.21 $ 81.43 Tangible book value per common share (Non-GAAP) (I/M) 88.66 75.39 70.33"
+        }
+      ],
+      "openQuestions": []
+    },
+    {
+      "symbol": "NYSE:RJF",
+      "issuer": "Raymond James Financial, Inc.",
+      "cik": "0000720005",
+      "periodEnd": "2026-09-30",
+      "form": "10-K",
+      "accession": "0000720005-26-000086",
+      "filedAt": "2026-11-24",
+      "url": "https://www.sec.gov/Archives/edgar/data/720005/000072000526000086/rjf-20260930.htm",
+      "reviewStatus": "candidate-primary-source-reviewed-pending-nci-allocation",
+      "components": {},
+      "shareEvidence": null,
+      "reviewNotes": [
+        "Balance sheet at September 30, 2026: preferred stock 0, NCI 76 million, total shareholders’ equity 13,204 million; equity attributable to RJF 13,128 million.",
+        "NCI rollforward: balance beginning 1 million, increase from acquisition of majority interest in GreensLedge Holdings LLC 40 million, other net changes 35 million, balance end 76 million.",
+        "GreensLedge acquisition recognized 133 million of goodwill and 31 million of identifiable intangible assets. The reviewed 10-K does not disclose the NCI share of that goodwill or those intangible assets, nor a parent-scope allocation.",
+        "The company’s non-GAAP tangible common equity definition deducts goodwill and identifiable intangible assets net of related deferred tax liabilities from total common equity attributable to RJF. That company metric is not used here as proof of NCI attribution."
+      ],
+      "validation": null,
+      "sources": [
+        {
+          "type": "sec-filing",
+          "symbol": "NYSE:RJF",
+          "issuer": "Raymond James Financial, Inc.",
+          "cik": "0000720005",
+          "periodEnd": "2026-09-30",
+          "form": "10-K",
+          "accession": "0000720005-26-000086",
+          "filedAt": "2026-11-24",
+          "url": "https://www.sec.gov/Archives/edgar/data/720005/000072000526000086/rjf-20260930.htm",
+          "location": "Consolidated Balance Sheets — shareholders’ equity",
+          "excerpt": "Shareholders’ equity Preferred stock — 79 Common stock; $ .01 par value; 650,000,000 shares authorized; 250,084,168 shares issued and 192,009,147 shares outstanding as of September 30, 2026; 250,084,168 shares issued and 198,139,594 shares outstanding as of September 30, 2025 3 3 Additional paid-in capital 3,225 3,235 Retained earnings 15,538 13,604 Treasury stock, at cost; 58,075,021 and 51,944,574 common shares as of September 30, 2026 and 2025, respectively ( 5,137 ) ( 4,022 ) Accumulated other comprehensive loss ( 501 ) ( 396 ) Total equity attributable to Raymond James Financial, Inc. 13,128 12,503 Noncontrolling interests 76 1 Total shareholders’ equity 13,204 12,504 Total liabilities and shareholders’ equity $ 94,430 $ 88,230"
+        },
+        {
+          "type": "sec-filing",
+          "symbol": "NYSE:RJF",
+          "issuer": "Raymond James Financial, Inc.",
+          "cik": "0000720005",
+          "periodEnd": "2026-09-30",
+          "form": "10-K",
+          "accession": "0000720005-26-000086",
+          "filedAt": "2026-11-24",
+          "url": "https://www.sec.gov/Archives/edgar/data/720005/000072000526000086/rjf-20260930.htm",
+          "location": "Consolidated Statements of Changes in Equity — noncontrolling interests",
+          "excerpt": "Noncontrolling interests: Balance beginning of year $ 1 $ ( 6 ) $ ( 27 ) Increase from acquisition of majority interest in GreensLedge Holdings LLC 40 — — Other net changes in noncontrolling interests 35 7 21 Balance end of year 76 1 ( 6 ) Total shareholders’ equity $ 13,204 $ 12,504 $ 11,667"
+        },
+        {
+          "type": "sec-filing",
+          "symbol": "NYSE:RJF",
+          "issuer": "Raymond James Financial, Inc.",
+          "cik": "0000720005",
+          "periodEnd": "2026-09-30",
+          "form": "10-K",
+          "accession": "0000720005-26-000086",
+          "filedAt": "2026-11-24",
+          "url": "https://www.sec.gov/Archives/edgar/data/720005/000072000526000086/rjf-20260930.htm",
+          "location": "Note 3 — Acquisitions (GreensLedge)",
+          "excerpt": "During the year ended September 30, 2026, we completed our acquisition of a majority stake in GreensLedge Holdings LLC (“GreensLedge”), a boutique investment bank specializing in structured products advisory and placement services. The acquisition was funded using cash on hand as of the acquisition date. GreensLedge’s results of operations have been included in our Capital Markets segment prospectively beginning March 1, 2026. The GreensLedge acquisition resulted in the recognition of $ 133 million of goodwill and $ 31 million of identifiable intangible assets. Goodwill recognized in the acquisition primarily represents expected synergies from combining GreensLedge with our existing businesses and is deductible for tax purposes over 15 years. The identifiable intangible assets acquired primarily consist of customer relationships and have a weighted-average useful life of seven years ."
+        }
+      ],
+      "openQuestions": [
+        "NCI share of GreensLedge goodwill ($133 million) and identifiable intangible assets ($31 million) at September 30, 2026."
+      ]
+    },
+    {
+      "symbol": "NASDAQ:UBSI",
+      "issuer": "United Bankshares, Inc.",
+      "cik": "0000729986",
+      "periodEnd": "2025-12-31",
+      "form": "10-K",
+      "accession": "0001193125-26-081470",
+      "filedAt": "2026-02-27",
+      "url": "https://www.sec.gov/Archives/edgar/data/729986/000119312526081470/d90970d10k.htm",
+      "reviewStatus": "candidate-primary-source-reviewed",
+      "components": {
+        "preferredStock": {
+          "status": "reported-zero",
+          "value": 0,
+          "unit": "USD",
+          "scope": "parent",
+          "source": {
+            "type": "sec-filing",
+            "symbol": "NASDAQ:UBSI",
+            "issuer": "United Bankshares, Inc.",
+            "cik": "0000729986",
+            "periodEnd": "2025-12-31",
+            "form": "10-K",
+            "accession": "0001193125-26-081470",
+            "filedAt": "2026-02-27",
+            "url": "https://www.sec.gov/Archives/edgar/data/729986/000119312526081470/d90970d10k.htm",
+            "location": "Part I Business — preferred stock authorization",
+            "excerpt": "Currently, no shares of preferred stock have been issued.",
+            "note": "No preferred shares issued; companyfacts PreferredStockValue is 0 for the period."
+          }
+        },
+        "noncontrollingInterest": {
+          "status": "reported-absent",
+          "value": 0,
+          "unit": "USD",
+          "scope": "parent",
+          "source": {
+            "type": "sec-filing",
+            "symbol": "NASDAQ:UBSI",
+            "issuer": "United Bankshares, Inc.",
+            "cik": "0000729986",
+            "periodEnd": "2025-12-31",
+            "form": "10-K",
+            "accession": "0001193125-26-081470",
+            "filedAt": "2026-02-27",
+            "url": "https://www.sec.gov/Archives/edgar/data/729986/000119312526081470/d90970d10k.htm",
+            "location": "Consolidated Balance Sheets — shareholders’ equity",
+            "excerpt": "Shareholders’ Equity Preferred stock, $ 1.00 par value; Authorized- 50,000,000 shares, no ne issued 0 0 Common stock, $ 2.50 par value; Authorized- 200,000,000 shares; issued- 150,856,999 and 142,694,816 at December 31, 2025 and December 31, 2024, respectively, including 10,976,752 and 7,348,188 shares in treasury at December 31, 2025 and December 31, 2024, respectively 377,142 356,737 Surplus 3,468,869 3,196,154 Retained earnings 2,170,327 1,917,726 Accumulated other comprehensive loss ( 138,927 ) ( 223,903 ) Treasury stock, at cost ( 381,428 ) ( 253,491 ) TOTAL SHAREHOLDERS’ EQUITY 5,495,983 4,993,223 TOTAL LIABILITIES AND SHAREHOLDERS’ EQUITY $ 33,660,281 $ 30,023,545",
+            "note": "No noncontrolling interest line is presented; the balance sheet reports Total shareholders’ equity. No noncontrolling interest disclosure appears in the 10-K. No MinorityInterest XBRL fact is tagged."
+          }
+        },
+        "intangibles": {
+          "status": "reported",
+          "value": 32267000,
+          "unit": "USD",
+          "scope": "parent",
+          "source": {
+            "type": "sec-filing",
+            "symbol": "NASDAQ:UBSI",
+            "issuer": "United Bankshares, Inc.",
+            "cik": "0000729986",
+            "periodEnd": "2025-12-31",
+            "form": "10-K",
+            "accession": "0001193125-26-081470",
+            "filedAt": "2026-02-27",
+            "url": "https://www.sec.gov/Archives/edgar/data/729986/000119312526081470/d90970d10k.htm",
+            "location": "Note E — Intangible Assets",
+            "excerpt": "The following is a summary of intangible assets subject to amortization and those not subject to amortization: December 31, 2025 Community Banking Total (In thousands) Gross Carrying Amount Accumulated Amortization Gross Carrying Amount Accumulated Amortization Amortized intangible assets: Core deposit intangible assets $ 137,929 ($ 105,662 ) $ 137,929 ($ 105,662 ) Goodwill not subject to amortization $ 2,018,848 $ 2,018,848",
+            "note": "Core deposit intangible assets: gross $137,929 thousand less accumulated amortization $105,662 thousand = $32,267 thousand net. Goodwill is $2,018,848 thousand and is separately tagged and deducted; no other amortized intangible classes are listed."
+          }
+        }
+      },
+      "shareEvidence": {
+        "basis": "period-end-outstanding",
+        "asOf": "2025-12-31",
+        "periodEnd": "2025-12-31",
+        "exact": true,
+        "classes": [
+          {
+            "name": "Common stock",
+            "shares": 139880247,
+            "economicRights": "common"
+          }
+        ],
+        "source": {
+          "type": "sec-filing",
+          "symbol": "NASDAQ:UBSI",
+          "issuer": "United Bankshares, Inc.",
+          "cik": "0000729986",
+          "periodEnd": "2025-12-31",
+          "form": "10-K",
+          "accession": "0001193125-26-081470",
+          "filedAt": "2026-02-27",
+          "url": "https://www.sec.gov/Archives/edgar/data/729986/000119312526081470/d90970d10k.htm",
+          "location": "Consolidated Balance Sheets — shareholders’ equity",
+          "excerpt": "Shareholders’ Equity Preferred stock, $ 1.00 par value; Authorized- 50,000,000 shares, no ne issued 0 0 Common stock, $ 2.50 par value; Authorized- 200,000,000 shares; issued- 150,856,999 and 142,694,816 at December 31, 2025 and December 31, 2024, respectively, including 10,976,752 and 7,348,188 shares in treasury at December 31, 2025 and December 31, 2024, respectively 377,142 356,737 Surplus 3,468,869 3,196,154 Retained earnings 2,170,327 1,917,726 Accumulated other comprehensive loss ( 138,927 ) ( 223,903 ) Treasury stock, at cost ( 381,428 ) ( 253,491 ) TOTAL SHAREHOLDERS’ EQUITY 5,495,983 4,993,223 TOTAL LIABILITIES AND SHAREHOLDERS’ EQUITY $ 33,660,281 $ 30,023,545",
+          "note": "150,856,999 shares issued less 10,976,752 treasury shares = 139,880,247 shares outstanding at December 31, 2025. This is the period-end count; the later cover count was 139,419,485 at 2026-01-31."
+        }
+      },
+      "reviewNotes": [
+        "Derived total common equity: $5,495,983 thousand parent equity less goodwill $2,018,848 thousand and core deposit intangibles $32,267 thousand = $3,444,868 thousand.",
+        "Period-end common shares 139,880,247 at December 31, 2025 are used instead of the 2026-01-31 cover count 139,419,485. Both the period-end count and cover count come from the same 10-K; the balance sheet gives the same-date count required by the B2 contract.",
+        "No separate mezzanine or temporary equity line, preferred shares outstanding, or NCI is presented in the 10-K."
+      ],
+      "validation": {
+        "method": "derived-from-period-end-10-K-components",
+        "expectedParentCommonEquity": 5495983000,
+        "expectedParentCommonBookPerShare": 39.2906,
+        "expectedTangibleCommonEquity": 3444868000,
+        "expectedTangibleBookPerShare": 24.6273,
+        "expectedSharesOutstanding": 139880247,
+        "source": {
+          "type": "sec-filing",
+          "symbol": "NASDAQ:UBSI",
+          "issuer": "United Bankshares, Inc.",
+          "cik": "0000729986",
+          "periodEnd": "2025-12-31",
+          "form": "10-K",
+          "accession": "0001193125-26-081470",
+          "filedAt": "2026-02-27",
+          "url": "https://www.sec.gov/Archives/edgar/data/729986/000119312526081470/d90970d10k.htm",
+          "location": "Consolidated Balance Sheets and Note E — Intangible Assets",
+          "excerpt": "Shareholders’ Equity Preferred stock, $ 1.00 par value; Authorized- 50,000,000 shares, no ne issued 0 0 Common stock, $ 2.50 par value; Authorized- 200,000,000 shares; issued- 150,856,999 and 142,694,816 at December 31, 2025 and December 31, 2024, respectively, including 10,976,752 and 7,348,188 shares in treasury at December 31, 2025 and December 31, 2024, respectively 377,142 356,737 Surplus 3,468,869 3,196,154 Retained earnings 2,170,327 1,917,726 Accumulated other comprehensive loss ( 138,927 ) ( 223,903 ) Treasury stock, at cost ( 381,428 ) ( 253,491 ) TOTAL SHAREHOLDERS’ EQUITY 5,495,983 4,993,223 TOTAL LIABILITIES AND SHAREHOLDERS’ EQUITY $ 33,660,281 $ 30,023,545 ... The following is a summary of intangible assets subject to amortization and those not subject to amortization: December 31, 2025 Community Banking Total (In thousands) Gross Carrying Amount Accumulated Amortization Gross Carrying Amount Accumulated Amortization Amortized intangible assets: Core deposit intangible assets $ 137,929 ($ 105,662 ) $ 137,929 ($ 105,662 ) Goodwill not subject to amortization $ 2,018,848 $ 2,018,848"
+        }
+      },
+      "sources": [
+        {
+          "type": "sec-filing",
+          "symbol": "NASDAQ:UBSI",
+          "issuer": "United Bankshares, Inc.",
+          "cik": "0000729986",
+          "periodEnd": "2025-12-31",
+          "form": "10-K",
+          "accession": "0001193125-26-081470",
+          "filedAt": "2026-02-27",
+          "url": "https://www.sec.gov/Archives/edgar/data/729986/000119312526081470/d90970d10k.htm",
+          "location": "Consolidated Balance Sheets — shareholders’ equity",
+          "excerpt": "Shareholders’ Equity Preferred stock, $ 1.00 par value; Authorized- 50,000,000 shares, no ne issued 0 0 Common stock, $ 2.50 par value; Authorized- 200,000,000 shares; issued- 150,856,999 and 142,694,816 at December 31, 2025 and December 31, 2024, respectively, including 10,976,752 and 7,348,188 shares in treasury at December 31, 2025 and December 31, 2024, respectively 377,142 356,737 Surplus 3,468,869 3,196,154 Retained earnings 2,170,327 1,917,726 Accumulated other comprehensive loss ( 138,927 ) ( 223,903 ) Treasury stock, at cost ( 381,428 ) ( 253,491 ) TOTAL SHAREHOLDERS’ EQUITY 5,495,983 4,993,223 TOTAL LIABILITIES AND SHAREHOLDERS’ EQUITY $ 33,660,281 $ 30,023,545"
+        },
+        {
+          "type": "sec-filing",
+          "symbol": "NASDAQ:UBSI",
+          "issuer": "United Bankshares, Inc.",
+          "cik": "0000729986",
+          "periodEnd": "2025-12-31",
+          "form": "10-K",
+          "accession": "0001193125-26-081470",
+          "filedAt": "2026-02-27",
+          "url": "https://www.sec.gov/Archives/edgar/data/729986/000119312526081470/d90970d10k.htm",
+          "location": "Shareholders’ equity note — preferred stock",
+          "excerpt": "Currently, no shares of preferred stock have been issued."
+        },
+        {
+          "type": "sec-filing",
+          "symbol": "NASDAQ:UBSI",
+          "issuer": "United Bankshares, Inc.",
+          "cik": "0000729986",
+          "periodEnd": "2025-12-31",
+          "form": "10-K",
+          "accession": "0001193125-26-081470",
+          "filedAt": "2026-02-27",
+          "url": "https://www.sec.gov/Archives/edgar/data/729986/000119312526081470/d90970d10k.htm",
+          "location": "Note E — Intangible Assets",
+          "excerpt": "The following is a summary of intangible assets subject to amortization and those not subject to amortization: December 31, 2025 Community Banking Total (In thousands) Gross Carrying Amount Accumulated Amortization Gross Carrying Amount Accumulated Amortization Amortized intangible assets: Core deposit intangible assets $ 137,929 ($ 105,662 ) $ 137,929 ($ 105,662 ) Goodwill not subject to amortization $ 2,018,848 $ 2,018,848"
+        }
+      ],
+      "openQuestions": []
+    }
+  ],
+  "ibkrReview": {
+    "symbol": "NASDAQ:IBKR",
+    "issuer": "Interactive Brokers Group, Inc.",
+    "cik": "0001381197",
+    "periodEnd": "2025-12-31",
+    "form": "10-K",
+    "accession": "0001381197-26-000062",
+    "filedAt": "2026-02-27",
+    "url": "https://www.sec.gov/Archives/edgar/data/1381197/000138119726000062/ibkr-20251231.htm",
+    "reviewStatus": "candidate-primary-source-reviewed-pending-nci-allocation",
+    "allocationReview": {
+      "intangibleAssetsNet": 52000000,
+      "totalEquityIncludingNci": 20472000000,
+      "parentEquity": 5363000000,
+      "noncontrollingInterests": 15109000000,
+      "disclosedNciAllocationOfIntangibles": null,
+      "status": "pending-nci-intangible-allocation"
+    },
+    "reviewNotes": [
+      "Balance sheet reports parent equity 5,363 million, NCI 15,109 million and total equity 20,472 million; the intangible assets note reports net intangible assets of 52 million.",
+      "The reviewed 10-K does not disclose the parent/NCI allocation of the 52 million consolidated intangible assets; the 172,967-unit difference between period-end parent LLC units and later cover-date common shares is not a same-date reconciliation.",
+      "Preferred stock is authorized but no shares are issued or outstanding; no goodwill is reported."
+    ],
+    "sources": [
+      {
+        "type": "sec-filing",
+        "symbol": "NASDAQ:IBKR",
+        "issuer": "Interactive Brokers Group, Inc.",
+        "cik": "0001381197",
+        "periodEnd": "2025-12-31",
+        "form": "10-K",
+        "accession": "0001381197-26-000062",
+        "filedAt": "2026-02-27",
+        "url": "https://www.sec.gov/Archives/edgar/data/1381197/000138119726000062/ibkr-20251231.htm",
+        "location": "Consolidated Statements of Financial Condition — equity",
+        "excerpt": "Total stockholders’ equity 5,363 4,280 Noncontrolling interests 15,109 12,317 Total equity 20,472 16,597 Total liabilities and equity $ 203,240 $ 150,142"
+      },
+      {
+        "type": "sec-filing",
+        "symbol": "NASDAQ:IBKR",
+        "issuer": "Interactive Brokers Group, Inc.",
+        "cik": "0001381197",
+        "periodEnd": "2025-12-31",
+        "form": "10-K",
+        "accession": "0001381197-26-000062",
+        "filedAt": "2026-02-27",
+        "url": "https://www.sec.gov/Archives/edgar/data/1381197/000138119726000062/ibkr-20251231.htm",
+        "location": "Shareholders’ equity note — preferred stock",
+        "excerpt": "Preferred stock 10,000 - - 10,000 - -"
+      },
+      {
+        "type": "sec-filing",
+        "symbol": "NASDAQ:IBKR",
+        "issuer": "Interactive Brokers Group, Inc.",
+        "cik": "0001381197",
+        "periodEnd": "2025-12-31",
+        "form": "10-K",
+        "accession": "0001381197-26-000062",
+        "filedAt": "2026-02-27",
+        "url": "https://www.sec.gov/Archives/edgar/data/1381197/000138119726000062/ibkr-20251231.htm",
+        "location": "Property, Equipment and Intangible Assets note",
+        "excerpt": "Internally developed software 94 88 Other intangible assets 4 4 Less - accumulated amortization ( 46 ) ( 44 ) Intangible assets, net 52 48"
+      }
+    ],
+    "openQuestions": [
+      "Parent-scope allocation of the 52 million consolidated intangible assets; paired weighted-average total LLC units for full-economic flow presentation."
+    ]
+  }
+}

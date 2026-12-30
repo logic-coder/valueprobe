@@ -1,5 +1,7 @@
 # V4 B1/B2 候选实现与影子诊断（2026-12-30）
 
+> 后续（2026-12-30）：B2 银行证据补证已更新 BPOP、WTFC、UBSI 的候选组件与同期股数，RJF、IBKR 仍待核；本页“四家银行均未决”和旧影子台账中的 0 条 B2 ready 为前一轮状态。见 [V4_B2_BANK_EQUITY_EVIDENCE_2026-12-30.md](V4_B2_BANK_EQUITY_EVIDENCE_2026-12-30.md)。
+
 状态：**B1/B2 候选层已在本地实现并验证，未推送、未部署。** 公开主张仍为 `research-preview`，自动筛选继续暂停（当前 0 / 参考 39）；公开批次仍为 `571bc30409ea82b41c732bbc27dc598534b3248faf6bb2a4382236b3b0960538`（929 有值 / 190 拒估 / 8 条 `KNOWN_FACT_ISSUE_WITHHELD`），政策哈希仍为 `04c9ce7719231358738ca61b12d69c196af325e1617569d114110a711d528be4`。**本批没有接入当前 hashed v4 模块，没有改写公开工件，也没有恢复任何已撤下金额。**
 
 依据：[专业估值工具改进实施方案](VALUEPROBE_PROFESSIONAL_IMPROVEMENT_PLAN.md) §4.1–§4.2。范围是四家银行、ELV、VICI/ELS、IBKR、CME/TW/TPL 及身份/筛查负控制。
@@ -121,4 +123,3 @@ npm run research:v4:b1-b2-shadow:check
 - `npm run research:check` 退出 **0**（432 个证据文件、`issues:0`）；`npm run research:v4:b1-b2-shadow:check` 和 `npm run research:v4:semantic-scan:check` 均通过。
 - 公开指纹保持不变：批次 `571bc304…`，工件 SHA-256 `7e15e767…`，manifest `47124dc3…`，signals `17d0264d…`；政策哈希仍 `04c9ce77…`；929 有值 / 190 拒估 / 8 条撤下；信号暂停、当前 0 / 参考 39。
 - 本批没有改动 UI 或公开工件，没有重跑 Playwright/上传门禁；上一批已记录完整浏览器结果 139 passed / 3 skipped 与 upload gate 10/10。
-

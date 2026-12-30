@@ -19,6 +19,7 @@
 | [V4_PROFESSIONAL_ISOLATION_BATCH_2026-12-30.md](V4_PROFESSIONAL_ISOLATION_BATCH_2026-12-30.md) | 专业改进首轮隔离批次：冻结 36c005f9 基线，五例 SEC 证据与撤下规则，主区间/现金文案，参考表 42→39，回归与本地发布预检；不推送不部署 | 复核首轮隔离与本地预检的人 |
 | [V4_PRIORITY_REVIEW_AND_RISK_SCAN_2026-12-30.md](V4_PRIORITY_REVIEW_AND_RISK_SCAN_2026-12-30.md) | 60 条优先队列与 1,119 条全量语义扫描：SEC 主体/SIC 索引、ELV/VICI/ELS 新增撤下、身份变化与保留决定；当前 8 条撤下、929 有值/190 拒估 | 复核优先队列、主体映射与下一轮 B1/B2 的人 |
 | [V4_B1_B2_CANDIDATE_2026-12-30.md](V4_B1_B2_CANDIDATE_2026-12-30.md) | B1/B2 候选实现：11 条发行人/业务/模型证据、IBKR 首报权益桥与五类反例、四家银行影子结果；未接入政策、公开数值不变 | 复核 B1 证据、B2 权益桥与影子台账的人 |
+| [V4_B2_BANK_EQUITY_EVIDENCE_2026-12-30.md](V4_B2_BANK_EQUITY_EVIDENCE_2026-12-30.md) | B2 银行补证：BPOP/WTFC/UBSI 的优先股、NCI、无形资产与期末股数来源；RJF/IBKR 仍待 NCI 分摊，新增 3 条 B2 候选可出值但未发布 | 复核银行权益桥、原表证据和下一轮政策版本的人 |
 | [V4_PROFESSIONAL_CONTENT_PROGRAM_CLOSEOUT_2026-12-25.md](V4_PROFESSIONAL_CONTENT_PROGRAM_CLOSEOUT_2026-12-25.md) | 2026-12-25 专业内容升级关闭审计：五层诊断、契约边界、最终工件/验证与未解决项 | 读整体交付与剩余风险的人 |
 | [V4_CURRENT_CANDIDATE_PROSPECTIVE_PREREGISTRATION_2026-12-25.md](V4_CURRENT_CANDIDATE_PROSPECTIVE_PREREGISTRATION_2026-12-25.md) | 当前候选的新前瞻预注册：1010 条未读结果样本，比较覆盖预读 −608（门限 −39），停止而非通过 | 复核发布边界的人 |
 | [V4_COVERAGE_GAP_2026-12-25.md](V4_COVERAGE_GAP_2026-12-25.md) | 比较覆盖缺口上限审计：全样本 164/733 不可由数据修补；但 residual-income 金融子模型 71 行预读门通过，需另立子模型协议 | 评审候选设计的人 |
