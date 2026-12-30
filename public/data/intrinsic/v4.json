@@ -28,8 +28,8 @@
     "missing": []
   },
   "coverage": {
-    "valued": 932,
-    "refused": 187,
+    "valued": 929,
+    "refused": 190,
     "reasons": {
       "NO_EPS": 3,
       "NON_POSITIVE_EPS": 67,
@@ -40,7 +40,7 @@
       "BASE_QUALITY_INSUFFICIENT": 11,
       "UNIT_UNRECONCILED": 43,
       "V4_NO_POSITIVE_VALUE": 3,
-      "KNOWN_FACT_ISSUE_WITHHELD": 5
+      "KNOWN_FACT_ISSUE_WITHHELD": 8
     },
     "warnings": {
       "CAPPED_GROWTH": 146,
@@ -51,7 +51,7 @@
       "STALE_DATA": 204,
       "EARNINGS_DATE_UNKNOWN": 6,
       "MODEL_CAVEAT": 5,
-      "CASH_DIVERGENCE": 462,
+      "CASH_DIVERGENCE": 461,
       "CASH_MIDPOINT": 139,
       "NORMALIZED_EPS": 475,
       "LIFE_BOOK_QUALITY": 6,
@@ -59,10 +59,10 @@
       "REGIME_UNCERTAIN": 209,
       "SPLIT_UNVERIFIED": 56,
       "SHARE_BASIS_UNVERIFIED": 53,
-      "PERSISTENT_STEP_BASE": 295,
+      "PERSISTENT_STEP_BASE": 293,
       "TTM_NONOPERATING": 14,
       "TTM_QUALITY_UNKNOWN": 18,
-      "CASH_PERIOD_LAG": 752,
+      "CASH_PERIOD_LAG": 749,
       "BASE_HISTORY_SHORT": 4,
       "BASE_QUALITY_REDUCED": 75,
       "BASE_CASH_CONFIRMED": 8,
@@ -70,10 +70,10 @@
       "ROUTE_UNVERIFIED": 6,
       "MODEL_DISAGREEMENT": 255,
       "TINY_PRICED_BASE": 66,
-      "PAYOUT_DERIVED": 765,
-      "BASE_TREND_ADJUSTED": 529,
+      "PAYOUT_DERIVED": 762,
+      "BASE_TREND_ADJUSTED": 527,
       "EXCESS_ROE_EXTENDED": 55,
-      "REINVESTMENT_QUALITY": 91,
+      "REINVESTMENT_QUALITY": 90,
       "CASH_BASIS_BROAD": 35,
       "FUNDING_ROE_LEVEL_ONLY": 328,
       "GROWTH_EXCEEDS_FUNDING_ROE": 45,
@@ -83,9 +83,9 @@
       "DISCOUNT_FLOOR_APPLIED": 49
     },
     "models": {
-      "owner": 1020,
+      "owner": 1017,
       "residual": 94,
-      "withheld": 5
+      "withheld": 8
     },
     "currencies": {
       "CNY": 50,
@@ -175260,78 +175260,27 @@
     "NYSE:ELS": {
       "symbol": "NYSE:ELS",
       "name": "EQUITY LIFESTYLE PROPERTIES, INC.",
-      "status": "ok",
-      "value": 30.72,
-      "band": {
-        "low": 22.17,
-        "mid": 30.72,
-        "high": 46.94
-      },
-      "terminalShare": 0.5518,
-      "cash": {
-        "value": 29.66,
-        "base": 1.6693,
-        "gapPct": -3.4505,
-        "basis": null,
-        "independence": "independent"
-      },
+      "status": "refused",
+      "value": null,
+      "band": null,
+      "terminalShare": null,
+      "cash": null,
       "price": 63.78,
       "priceDate": "2026-12-28",
-      "marginOfSafety": -107.62,
-      "extendedBand": {
-        "low": 22.17,
-        "high": 46.94
-      },
-      "reasons": [],
-      "warnings": [
-        "PERSISTENT_STEP_BASE",
-        "CASH_PERIOD_LAG",
-        "PAYOUT_DERIVED",
-        "BASE_TREND_ADJUSTED"
+      "marginOfSafety": null,
+      "reasons": [
+        "KNOWN_FACT_ISSUE_WITHHELD"
       ],
+      "warnings": [],
       "inputs": {
-        "model": "owner",
-        "basis": "repeatable-earnings",
-        "eps": 1.9988,
-        "epsLatest": 2.02,
-        "epsNormalized": 1.83,
-        "cashMedian": 1.6693,
-        "latestFyEps": 2.01,
-        "latestFyFcf": 1.6693,
-        "baseUpshift": false,
-        "baseMethod": "persistent-step",
-        "baseAsOf": "2025-12-31",
-        "cashAsOf": "2025-12-31",
-        "ttmAsOf": "2026-09-30",
-        "ttmQuality": "clean",
-        "capexToOcf": 0.41512210504186964,
-        "capexToRevenue": 0.1548252205161712,
-        "maintenanceCapexMethod": "da-proxy",
-        "daPerShare": 1.0439,
-        "maintenanceCapexProxy": 1.0439,
-        "sbcPerShare": 0.0362,
-        "ownerBaseGap": false,
-        "baseKind": "owner-earnings",
-        "growth": 8.56,
-        "growthWindow": "10y",
-        "growthCap": 15,
-        "growth10": 8.56,
-        "growth5": 9.97,
-        "sustainableGrowth": 22.7366,
-        "payoutRatio": 0.7796,
-        "retentionBound": false,
-        "regimeUncertain": false,
-        "discountRate": 11.04,
+        "model": "withheld",
+        "currency": "USD",
         "reportingCurrency": "USD",
         "reportingCurrencySource": "us-gaap:NetCashProvidedByUsedInOperatingActivities:USD:2025-12-31:0001628280-26-008722",
         "perShareCurrency": "USD",
         "perShareFxToQuote": null,
-        "terminalGrowthRate": 4,
-        "years": 10,
-        "yearsOfTerminalGrowth": 10,
-        "tangibleBook": 8.7911,
-        "addToFairValue": false,
-        "currency": "USD",
+        "pointEstimateAllowed": false,
+        "comparability": "withheld",
         "rate": {
           "value": 5.04,
           "asOf": "2026-12-28",
@@ -175348,21 +175297,6 @@
           "fallbackApplied": false,
           "fallbackReason": null
         },
-        "classification": "none",
-        "industry": null,
-        "unitBasis": {
-          "quoteCurrency": "USD",
-          "reportingCurrency": "USD",
-          "originalPerShareCurrency": "USD",
-          "perShareCurrency": "USD",
-          "perShareToQuoteFx": 1,
-          "shareBasisToQuote": null,
-          "reconciliation": "reconciled",
-          "valuationCurrency": "USD"
-        },
-        "cashModelBase": 1.6693,
-        "valuationCurrency": "USD",
-        "valuationCurrencySource": "standardized-per-share-currency",
         "rateEvidence": {
           "currency": "USD",
           "yieldPct": 5.04,
@@ -175379,236 +175313,16 @@
           "fallbackApplied": false,
           "fallbackReason": null
         },
-        "terminalGrowthRequested": 4,
-        "terminalGrowthCappedByFundingRoe": false,
-        "growthRequested": 8.56,
-        "growthCappedByFundingRoe": false,
-        "valueDrivers": {
-          "schemaVersion": 1,
-          "noGrowthValue": 18.11,
-          "growthValue": 12.61,
-          "growthSharePct": 41.05,
-          "impliedGrowthAtPrice": {
-            "status": "solved",
-            "growthPct": 30.03,
-            "boundary": false,
-            "low": 22.95,
-            "high": 79.33,
-            "roe": 36.54,
-            "side": null
-          },
-          "impliedDiscountRateAtPrice": {
-            "status": "solved",
-            "pct": 7.4868
-          }
+        "unitBasis": {
+          "quoteCurrency": "USD",
+          "reportingCurrency": "USD",
+          "originalPerShareCurrency": "USD",
+          "perShareCurrency": "USD",
+          "perShareToQuoteFx": 1,
+          "shareBasisToQuote": null,
+          "reconciliation": "reconciled",
+          "valuationCurrency": "USD"
         },
-        "ownerCashBridge": {
-          "schemaVersion": 1,
-          "status": "complete",
-          "method": "owner-cash-from-cfo-less-da-maintenance-proxy-less-sbc",
-          "periods": [
-            {
-              "date": "2023-12",
-              "operatingCashFlowPerShare": 2.8041,
-              "depreciationAmortizationPerShare": 1.0425,
-              "sbcPerShare": 0.0913,
-              "ownerCashPerShare": 1.6703,
-              "missingFields": []
-            },
-            {
-              "date": "2024-12",
-              "operatingCashFlowPerShare": 3.0346,
-              "depreciationAmortizationPerShare": 1.0368,
-              "sbcPerShare": 0.0477,
-              "ownerCashPerShare": 1.9501,
-              "missingFields": []
-            },
-            {
-              "date": "2025-12",
-              "operatingCashFlowPerShare": 2.8541,
-              "depreciationAmortizationPerShare": 1.0439,
-              "sbcPerShare": 0.0362,
-              "ownerCashPerShare": 1.774,
-              "missingFields": []
-            }
-          ],
-          "averageOfPeriods": {
-            "operatingCashFlowPerShare": 2.8976,
-            "depreciationAmortizationPerShare": 1.0411,
-            "sbcPerShare": 0.0584,
-            "ownerCashPerShare": 1.7981
-          },
-          "latestOwnerCashPerShare": 1.774,
-          "earningsBase": 1.9988,
-          "ownerCashVsEarningsBasePct": -10.041,
-          "ownerCashYieldAtPricePct": 2.8192
-        },
-        "ownerCashCapexEnvelope": {
-          "schemaVersion": 1,
-          "status": "complete",
-          "method": "owner-cash-from-cfo-less-reported-capex-less-sbc-reinvestment-envelope",
-          "periods": [
-            {
-              "date": "2023-12",
-              "operatingCashFlowPerShare": 2.8041,
-              "depreciationAmortizationPerShare": 1.0425,
-              "capexPerShare": 1.6225,
-              "sbcPerShare": 0.0913,
-              "residualCashPerShare": 1.0903,
-              "missingFields": []
-            },
-            {
-              "date": "2024-12",
-              "operatingCashFlowPerShare": 3.0346,
-              "depreciationAmortizationPerShare": 1.0368,
-              "capexPerShare": 1.227,
-              "sbcPerShare": 0.0477,
-              "residualCashPerShare": 1.7599,
-              "missingFields": []
-            },
-            {
-              "date": "2025-12",
-              "operatingCashFlowPerShare": 2.8541,
-              "depreciationAmortizationPerShare": 1.0439,
-              "capexPerShare": 1.1848,
-              "sbcPerShare": 0.0362,
-              "residualCashPerShare": 1.6331,
-              "missingFields": []
-            }
-          ],
-          "averageOfPeriods": {
-            "operatingCashFlowPerShare": 2.8976,
-            "depreciationAmortizationPerShare": 1.0411,
-            "capexPerShare": 1.3448,
-            "sbcPerShare": 0.0584,
-            "residualCashPerShare": 1.4944
-          },
-          "latestResidualCashPerShare": 1.6331,
-          "capexToDepreciationAmortizationRatio": 1.2917,
-          "capexExcessOverDepreciationAmortizationPerShare": 0.3037,
-          "earningsBase": 1.9988,
-          "residualCashVsEarningsBasePct": -25.2351,
-          "residualCashYieldAtPricePct": 2.3431
-        },
-        "costOfEquityDiagnostic": {
-          "schemaVersion": 1,
-          "method": "capm-5y-monthly-ols-blume-adjusted",
-          "benchmarkName": "S&P 500",
-          "benchmarkSymbol": "us.INX",
-          "observations": 60,
-          "firstReturnMonth": "2021-12",
-          "lastReturnMonth": "2026-11",
-          "betaObserved": 0.5794,
-          "betaStandardError": 0.1219,
-          "rSquared": 0.2802,
-          "betaBlumeAdjusted": 0.7182,
-          "riskFreePct": 5.04,
-          "equityRiskPremiumPct": 6,
-          "policyDiscountRatePct": 11.04,
-          "status": "complete",
-          "costOfEquityPct": 9.3492,
-          "costOfEquityAtObservedBetaPct": 8.5164,
-          "costOfEquityMinusPolicyPp": -1.6908
-        },
-        "costOfEquityTriangulation": {
-          "schemaVersion": 1,
-          "status": "complete",
-          "method": "same-context-cost-of-capital-triangulation",
-          "riskFreePct": 5.04,
-          "equityRiskPremiumPct": 6,
-          "policyDiscountRatePct": 11.04,
-          "capmCostOfEquityPct": 9.3492,
-          "impliedDiscountRateAtPricePct": 7.4868,
-          "impliedMinusPolicyPp": -3.5532,
-          "impliedMinusCapmPp": -1.8624,
-          "impliedBetaAtPrice": 0.4078,
-          "betaBlumeAdjusted": 0.7182,
-          "betaObserved": 0.5794,
-          "relation": "implied-below-capm"
-        },
-        "v3Base": 1.94,
-        "earningsSideBase": 1.9988,
-        "earningsBase": 1.9988,
-        "v4CashMedian": 1.6693,
-        "cashLead": false,
-        "cashUplift": -0.3295,
-        "cashImpact": -1.06,
-        "cashRelation": "below-earnings",
-        "reinvestedBase": 1.5583,
-        "payoutTerminalRatio": 0.8905,
-        "payoutSource": "funding-consistent",
-        "baseSource": "funding-consistent-owner-earnings",
-        "officialEarningsBase": 1.94,
-        "baseTrend": {
-          "direction": "growing",
-          "slopePct": 9.286,
-          "fittedBase": 2.0575
-        },
-        "excessRoeYears": null,
-        "residualFadeYears": null,
-        "marginalRoe": 36.5385,
-        "fundingRoe": 36.5385,
-        "fundingRoeSource": "incremental-return",
-        "fundingRoeScenarios": [
-          {
-            "label": "incremental",
-            "fundingRoe": 36.5385,
-            "value": 30.72,
-            "externalFunding": false,
-            "externalEquityFundingPv": 0
-          },
-          {
-            "label": "book-level",
-            "fundingRoe": 22.7366,
-            "value": 27.81,
-            "externalFunding": false,
-            "externalEquityFundingPv": 0
-          },
-          {
-            "label": "cost-of-equity",
-            "fundingRoe": 11.04,
-            "value": 19.65,
-            "externalFunding": false,
-            "externalEquityFundingPv": 0
-          }
-        ],
-        "terminalReturnScenarios": [
-          {
-            "mode": "maintain-excess-return",
-            "terminalReturnPct": 36.5385,
-            "value": 30.72,
-            "externalFunding": false,
-            "externalEquityFundingPv": 0
-          },
-          {
-            "mode": "converge-to-cost",
-            "terminalReturnPct": 11.04,
-            "value": 24.25,
-            "externalFunding": false,
-            "externalEquityFundingPv": 0
-          }
-        ],
-        "selfFundedScenario": null,
-        "externalEquityFundingPv": 0,
-        "levelRoe": 22.7366,
-        "qualityCut": false,
-        "firstYearEarnings": 2.1699,
-        "firstYearDistributable": 1.6916,
-        "firstYearReinvestment": 0.4783,
-        "valuationPath": "owner-funding-consistent",
-        "cashEvidence": "independent-cross-check",
-        "externalFunding": false,
-        "base": 1.9988,
-        "comparability": "comparable",
-        "freshness": {
-          "generatedAt": "2026-12-29",
-          "earningsDate": "2026-09-30",
-          "quoteDate": "2026-12-28",
-          "ratesAsOf": "2026-12-28",
-          "staleFields": []
-        },
-        "pointEstimateAllowed": true,
-        "crossModelGapPct": 3.5111,
         "currencyBasis": {
           "schemaVersion": 2,
           "reporting": {
@@ -175658,6 +175372,63 @@
           }
         }
       },
+      "withheld": {
+        "issueId": "ELS-MODEL-2026-12-30",
+        "category": "model-applicability",
+        "status": "withheld",
+        "messageKey": "withheld_reit_model",
+        "reasonCode": "KNOWN_FACT_ISSUE_WITHHELD",
+        "discoveredAt": "2026-12-30",
+        "affectedFields": [
+          "value",
+          "band",
+          "extendedBand",
+          "cash",
+          "terminalShare",
+          "marginOfSafety",
+          "scenarioMarginOfSafety",
+          "inputs.tangibleBook",
+          "inputs.eps",
+          "inputs.base",
+          "inputs.growth",
+          "inputs.growthRequested",
+          "inputs.discountRate",
+          "inputs.valuationPath",
+          "inputs.fundingRoe",
+          "inputs.fundingRoeScenarios",
+          "inputs.levelRoe",
+          "inputs.valueDrivers",
+          "inputs.ownerCashBridge",
+          "inputs.ownerCashCapexEnvelope",
+          "inputs.costOfEquityDiagnostic",
+          "inputs.costOfEquityTriangulation",
+          "inputs.pointEstimateAllowed",
+          "inputs.comparability",
+          "shareBasis",
+          "trialDefaults",
+          "stress",
+          "reverse",
+          "sensitivity",
+          "charts",
+          "history",
+          "quote_reverse",
+          "pe",
+          "pb"
+        ],
+        "evidence": [
+          {
+            "label": "SEC Form 10-K, fiscal year ended 2025-12-31 (filed 2026-02-18)",
+            "url": "https://www.sec.gov/Archives/edgar/data/895417/000162828026008722/els-20251231.htm",
+            "filedAt": "0001628280-26-008722"
+          },
+          {
+            "label": "SEC submissions: SIC 6798 Real Estate Investment Trusts",
+            "url": "https://data.sec.gov/submissions/CIK0000895417.json",
+            "filedAt": null
+          }
+        ],
+        "pending": "Add primary-source REIT industry evidence and decide the applicable REIT model; keep the old ordinary-company point estimate withdrawn until that decision and independent recomputation."
+      },
       "asOf": "2026-12-21",
       "earningsDate": "2026-09-30",
       "earningsPeriod": "TTM",
@@ -175667,77 +175438,27 @@
     "NYSE:ELV": {
       "symbol": "NYSE:ELV",
       "name": "Elevance Health, Inc.",
-      "status": "ok",
-      "value": 390.52,
-      "band": {
-        "low": 281.69,
-        "mid": 390.52,
-        "high": 594.97
-      },
-      "terminalShare": 0.5359,
-      "cash": {
-        "value": 325.96,
-        "base": 19.5449,
-        "gapPct": -16.5318,
-        "basis": null,
-        "independence": "independent"
-      },
+      "status": "refused",
+      "value": null,
+      "band": null,
+      "terminalShare": null,
+      "cash": null,
       "price": 390.14,
       "priceDate": "2026-12-28",
-      "marginOfSafety": 0.1,
-      "extendedBand": {
-        "low": 272.17,
-        "high": 594.97
-      },
-      "reasons": [],
-      "warnings": [
-        "CASH_PERIOD_LAG",
-        "PAYOUT_DERIVED",
-        "REINVESTMENT_QUALITY"
+      "marginOfSafety": null,
+      "reasons": [
+        "KNOWN_FACT_ISSUE_WITHHELD"
       ],
+      "warnings": [],
       "inputs": {
-        "model": "owner",
-        "basis": "repeatable-earnings",
-        "eps": 25.196,
-        "epsLatest": 23.55,
-        "epsNormalized": 25.196,
-        "cashMedian": 19.5449,
-        "latestFyEps": 25.21,
-        "latestFyFcf": 14.1318,
-        "baseUpshift": false,
-        "baseMethod": "weighted",
-        "baseAsOf": "2025-12-31",
-        "cashAsOf": "2025-12-31",
-        "ttmAsOf": "2026-09-30",
-        "ttmQuality": "clean",
-        "capexToOcf": 0.2601384249709433,
-        "capexToRevenue": 0.0056044822322641,
-        "maintenanceCapexMethod": "da-proxy",
-        "daPerShare": 0.4185,
-        "maintenanceCapexProxy": 0.4185,
-        "sbcPerShare": 1.2289,
-        "ownerBaseGap": false,
-        "baseKind": "owner-earnings",
-        "growth": 6.99,
-        "growthWindow": "5y",
-        "growthCap": 15,
-        "growth10": 11.84,
-        "growth5": 6.99,
-        "sustainableGrowth": 130.4526,
-        "payoutRatio": 0.8983,
-        "retentionBound": false,
-        "regimeUncertain": false,
-        "discountRate": 11.04,
+        "model": "withheld",
+        "currency": "USD",
         "reportingCurrency": "USD",
         "reportingCurrencySource": "us-gaap:NetCashProvidedByUsedInOperatingActivities:USD:2025-12-31:0001156039-26-000013",
         "perShareCurrency": "USD",
         "perShareFxToQuote": null,
-        "terminalGrowthRate": 4,
-        "years": 10,
-        "yearsOfTerminalGrowth": 10,
-        "tangibleBook": 19.3143,
-        "addToFairValue": false,
-        "currency": "USD",
+        "pointEstimateAllowed": false,
+        "comparability": "withheld",
         "rate": {
           "value": 5.04,
           "asOf": "2026-12-28",
@@ -175754,21 +175475,6 @@
           "fallbackApplied": false,
           "fallbackReason": null
         },
-        "classification": "none",
-        "industry": null,
-        "unitBasis": {
-          "quoteCurrency": "USD",
-          "reportingCurrency": "USD",
-          "originalPerShareCurrency": "USD",
-          "perShareCurrency": "USD",
-          "perShareToQuoteFx": 1,
-          "shareBasisToQuote": null,
-          "reconciliation": "reconciled",
-          "valuationCurrency": "USD"
-        },
-        "cashModelBase": 19.5449,
-        "valuationCurrency": "USD",
-        "valuationCurrencySource": "standardized-per-share-currency",
         "rateEvidence": {
           "currency": "USD",
           "yieldPct": 5.04,
@@ -175785,232 +175491,16 @@
           "fallbackApplied": false,
           "fallbackReason": null
         },
-        "terminalGrowthRequested": 4,
-        "terminalGrowthCappedByFundingRoe": false,
-        "growthRequested": 6.99,
-        "growthCappedByFundingRoe": false,
-        "valueDrivers": {
-          "schemaVersion": 1,
-          "noGrowthValue": 228.22,
-          "growthValue": 162.3,
-          "growthSharePct": 41.56,
-          "impliedGrowthAtPrice": {
-            "status": "solved",
-            "growthPct": 6.96,
-            "boundary": false,
-            "low": 301.04,
-            "high": 2956.53,
-            "roe": 65.46,
-            "side": null
-          },
-          "impliedDiscountRateAtPrice": {
-            "status": "solved",
-            "pct": 11.0468
-          }
+        "unitBasis": {
+          "quoteCurrency": "USD",
+          "reportingCurrency": "USD",
+          "originalPerShareCurrency": "USD",
+          "perShareCurrency": "USD",
+          "perShareToQuoteFx": 1,
+          "shareBasisToQuote": null,
+          "reconciliation": "reconciled",
+          "valuationCurrency": "USD"
         },
-        "ownerCashBridge": {
-          "schemaVersion": 1,
-          "status": "complete",
-          "method": "owner-cash-from-cfo-less-da-maintenance-proxy-less-sbc",
-          "periods": [
-            {
-              "date": "2023-12",
-              "operatingCashFlowPerShare": 33.9553,
-              "depreciationAmortizationPerShare": 0.4507,
-              "sbcPerShare": 1.2174,
-              "ownerCashPerShare": 32.2872,
-              "missingFields": []
-            },
-            {
-              "date": "2024-12",
-              "operatingCashFlowPerShare": 24.9377,
-              "depreciationAmortizationPerShare": 0.4508,
-              "sbcPerShare": 0.8201,
-              "ownerCashPerShare": 23.6668,
-              "missingFields": []
-            },
-            {
-              "date": "2025-12",
-              "operatingCashFlowPerShare": 19.1006,
-              "depreciationAmortizationPerShare": 0.4185,
-              "sbcPerShare": 1.2289,
-              "ownerCashPerShare": 17.4532,
-              "missingFields": []
-            }
-          ],
-          "averageOfPeriods": {
-            "operatingCashFlowPerShare": 25.9979,
-            "depreciationAmortizationPerShare": 0.44,
-            "sbcPerShare": 1.0888,
-            "ownerCashPerShare": 24.4691
-          },
-          "latestOwnerCashPerShare": 17.4532,
-          "earningsBase": 25.196,
-          "ownerCashVsEarningsBasePct": -2.885,
-          "ownerCashYieldAtPricePct": 6.2719
-        },
-        "ownerCashCapexEnvelope": {
-          "schemaVersion": 1,
-          "status": "complete",
-          "method": "owner-cash-from-cfo-less-reported-capex-less-sbc-reinvestment-envelope",
-          "periods": [
-            {
-              "date": "2023-12",
-              "operatingCashFlowPerShare": 33.9553,
-              "depreciationAmortizationPerShare": 0.4507,
-              "capexPerShare": 5.4591,
-              "sbcPerShare": 1.2174,
-              "residualCashPerShare": 27.2788,
-              "missingFields": []
-            },
-            {
-              "date": "2024-12",
-              "operatingCashFlowPerShare": 24.9377,
-              "depreciationAmortizationPerShare": 0.4508,
-              "capexPerShare": 5.3929,
-              "sbcPerShare": 0.8201,
-              "residualCashPerShare": 18.7247,
-              "missingFields": []
-            },
-            {
-              "date": "2025-12",
-              "operatingCashFlowPerShare": 19.1006,
-              "depreciationAmortizationPerShare": 0.4185,
-              "capexPerShare": 4.9688,
-              "sbcPerShare": 1.2289,
-              "residualCashPerShare": 12.9029,
-              "missingFields": []
-            }
-          ],
-          "averageOfPeriods": {
-            "operatingCashFlowPerShare": 25.9979,
-            "depreciationAmortizationPerShare": 0.44,
-            "capexPerShare": 5.2736,
-            "sbcPerShare": 1.0888,
-            "residualCashPerShare": 19.6355
-          },
-          "latestResidualCashPerShare": 12.9029,
-          "capexToDepreciationAmortizationRatio": 11.9855,
-          "capexExcessOverDepreciationAmortizationPerShare": 4.8336,
-          "earningsBase": 25.196,
-          "residualCashVsEarningsBasePct": -22.069,
-          "residualCashYieldAtPricePct": 5.0329
-        },
-        "costOfEquityDiagnostic": {
-          "schemaVersion": 1,
-          "method": "capm-5y-monthly-ols-blume-adjusted",
-          "benchmarkName": "S&P 500",
-          "benchmarkSymbol": "us.INX",
-          "observations": 60,
-          "firstReturnMonth": "2021-12",
-          "lastReturnMonth": "2026-11",
-          "betaObserved": 0.6423,
-          "betaStandardError": 0.2267,
-          "rSquared": 0.1216,
-          "betaBlumeAdjusted": 0.7603,
-          "riskFreePct": 5.04,
-          "equityRiskPremiumPct": 6,
-          "policyDiscountRatePct": 11.04,
-          "status": "complete",
-          "costOfEquityPct": 9.602,
-          "costOfEquityAtObservedBetaPct": 8.8938,
-          "costOfEquityMinusPolicyPp": -1.438
-        },
-        "costOfEquityTriangulation": {
-          "schemaVersion": 1,
-          "status": "complete",
-          "method": "same-context-cost-of-capital-triangulation",
-          "riskFreePct": 5.04,
-          "equityRiskPremiumPct": 6,
-          "policyDiscountRatePct": 11.04,
-          "capmCostOfEquityPct": 9.602,
-          "impliedDiscountRateAtPricePct": 11.0468,
-          "impliedMinusPolicyPp": 0.0068,
-          "impliedMinusCapmPp": 1.4448,
-          "impliedBetaAtPrice": 1.0011,
-          "betaBlumeAdjusted": 0.7603,
-          "betaObserved": 0.6423,
-          "relation": "implied-above-capm"
-        },
-        "v3Base": 25.196,
-        "earningsSideBase": 25.196,
-        "earningsBase": 25.196,
-        "v4CashMedian": 19.5449,
-        "cashLead": false,
-        "cashUplift": -5.6511,
-        "cashImpact": -64.56,
-        "cashRelation": "below-earnings",
-        "reinvestedBase": 22.6335,
-        "payoutTerminalRatio": 0.9389,
-        "payoutSource": "funding-consistent",
-        "baseSource": "funding-consistent-owner-earnings",
-        "officialEarningsBase": 25.196,
-        "baseTrend": null,
-        "excessRoeYears": null,
-        "residualFadeYears": null,
-        "marginalRoe": 65.4624,
-        "fundingRoe": 65.4624,
-        "fundingRoeSource": "incremental-return",
-        "fundingRoeScenarios": [
-          {
-            "label": "incremental",
-            "fundingRoe": 65.4624,
-            "value": 390.52,
-            "externalFunding": false,
-            "externalEquityFundingPv": 0
-          },
-          {
-            "label": "book-level",
-            "fundingRoe": 130.4526,
-            "value": 405.31,
-            "externalFunding": false,
-            "externalEquityFundingPv": 0
-          },
-          {
-            "label": "cost-of-equity",
-            "fundingRoe": 11.04,
-            "value": 244.18,
-            "externalFunding": false,
-            "externalEquityFundingPv": 0
-          }
-        ],
-        "terminalReturnScenarios": [
-          {
-            "mode": "maintain-excess-return",
-            "terminalReturnPct": 65.4624,
-            "value": 390.52,
-            "externalFunding": false,
-            "externalEquityFundingPv": 0
-          },
-          {
-            "mode": "converge-to-cost",
-            "terminalReturnPct": 11.04,
-            "value": 306.94,
-            "externalFunding": false,
-            "externalEquityFundingPv": 0
-          }
-        ],
-        "selfFundedScenario": null,
-        "externalEquityFundingPv": 0,
-        "levelRoe": 130.4526,
-        "qualityCut": true,
-        "firstYearEarnings": 26.9572,
-        "firstYearDistributable": 24.2155,
-        "firstYearReinvestment": 2.7417,
-        "valuationPath": "owner-funding-consistent",
-        "cashEvidence": "independent-cross-check",
-        "externalFunding": false,
-        "base": 25.196,
-        "comparability": "comparable",
-        "freshness": {
-          "generatedAt": "2026-12-29",
-          "earningsDate": "2026-09-30",
-          "quoteDate": "2026-12-28",
-          "ratesAsOf": "2026-12-28",
-          "staleFields": []
-        },
-        "pointEstimateAllowed": true,
-        "crossModelGapPct": 18.0214,
         "currencyBasis": {
           "schemaVersion": 2,
           "reporting": {
@@ -176059,6 +175549,63 @@
             "formula": "unitBasis.perShareCurrency (the currency of the standardized annual rows actually discounted)"
           }
         }
+      },
+      "withheld": {
+        "issueId": "ELV-ROUTE-2026-12-30",
+        "category": "routing",
+        "status": "withheld",
+        "messageKey": "withheld_route_insurance",
+        "reasonCode": "KNOWN_FACT_ISSUE_WITHHELD",
+        "discoveredAt": "2026-12-30",
+        "affectedFields": [
+          "value",
+          "band",
+          "extendedBand",
+          "cash",
+          "terminalShare",
+          "marginOfSafety",
+          "scenarioMarginOfSafety",
+          "inputs.tangibleBook",
+          "inputs.eps",
+          "inputs.base",
+          "inputs.growth",
+          "inputs.growthRequested",
+          "inputs.discountRate",
+          "inputs.valuationPath",
+          "inputs.fundingRoe",
+          "inputs.fundingRoeScenarios",
+          "inputs.levelRoe",
+          "inputs.valueDrivers",
+          "inputs.ownerCashBridge",
+          "inputs.ownerCashCapexEnvelope",
+          "inputs.costOfEquityDiagnostic",
+          "inputs.costOfEquityTriangulation",
+          "inputs.pointEstimateAllowed",
+          "inputs.comparability",
+          "shareBasis",
+          "trialDefaults",
+          "stress",
+          "reverse",
+          "sensitivity",
+          "charts",
+          "history",
+          "quote_reverse",
+          "pe",
+          "pb"
+        ],
+        "evidence": [
+          {
+            "label": "SEC Form 10-K, fiscal year ended 2025-12-31 (filed 2026-02-06)",
+            "url": "https://www.sec.gov/Archives/edgar/data/1156039/000115603926000013/elv-20251231.htm",
+            "filedAt": "0001156039-26-000013"
+          },
+          {
+            "label": "SEC submissions: SIC 6324 Hospital & Medical Service Plans",
+            "url": "https://data.sec.gov/submissions/CIK0001156039.json",
+            "filedAt": null
+          }
+        ],
+        "pending": "Confirm whether the health-insurance carrier business is covered by the residual-income financial route, then rebuild with primary-source inputs and independently recompute before any value is restored."
       },
       "asOf": "2026-12-21",
       "earningsDate": "2026-09-30",
@@ -299467,79 +299014,27 @@
     "NYSE:VICI": {
       "symbol": "NYSE:VICI",
       "name": "VICI Properties Inc.",
-      "status": "ok",
-      "value": 26.37,
-      "band": {
-        "low": 19.74,
-        "mid": 26.37,
-        "high": 39.97
-      },
-      "terminalShare": 0.6109,
-      "cash": {
-        "value": 39.87,
-        "base": 2.2659,
-        "gapPct": 51.1945,
-        "basis": null,
-        "independence": "independent"
-      },
+      "status": "refused",
+      "value": null,
+      "band": null,
+      "terminalShare": null,
+      "cash": null,
       "price": 24.25,
       "priceDate": "2026-12-28",
-      "marginOfSafety": 8.04,
-      "extendedBand": {
-        "low": 19.74,
-        "high": 56.64
-      },
-      "reasons": [],
-      "warnings": [
-        "CASH_DIVERGENCE",
-        "PERSISTENT_STEP_BASE",
-        "CASH_PERIOD_LAG",
-        "PAYOUT_DERIVED",
-        "BASE_TREND_ADJUSTED"
+      "marginOfSafety": null,
+      "reasons": [
+        "KNOWN_FACT_ISSUE_WITHHELD"
       ],
+      "warnings": [],
       "inputs": {
-        "model": "owner",
-        "basis": "repeatable-earnings",
-        "eps": 2.6708,
-        "epsLatest": 2.16,
-        "epsNormalized": 2.3333,
-        "cashMedian": 2.2659,
-        "latestFyEps": 2.61,
-        "latestFyFcf": 2.3607,
-        "baseUpshift": false,
-        "baseMethod": "persistent-step",
-        "baseAsOf": "2025-12-31",
-        "cashAsOf": "2025-12-31",
-        "ttmAsOf": "2026-09-30",
-        "ttmQuality": "clean",
-        "capexToOcf": 0.0005504043354926119,
-        "capexToRevenue": 0.0003448458804180593,
-        "maintenanceCapexMethod": "da-proxy",
-        "daPerShare": 0.0034,
-        "maintenanceCapexProxy": 0.0034,
-        "sbcPerShare": 0.0152,
-        "ownerBaseGap": false,
-        "baseKind": "owner-earnings",
-        "growth": 8.32,
-        "growthWindow": "5y",
-        "growthCap": 15,
-        "growth10": 8.98,
-        "growth5": 8.32,
-        "sustainableGrowth": 10.2104,
-        "payoutRatio": 0.2955,
-        "retentionBound": false,
-        "regimeUncertain": false,
-        "discountRate": 11.04,
+        "model": "withheld",
+        "currency": "USD",
         "reportingCurrency": "USD",
         "reportingCurrencySource": "us-gaap:NetCashProvidedByUsedInOperatingActivities:USD:2025-12-31:0001705696-26-000034",
         "perShareCurrency": "USD",
         "perShareFxToQuote": null,
-        "terminalGrowthRate": 4,
-        "years": 10,
-        "yearsOfTerminalGrowth": 10,
-        "tangibleBook": 26.1577,
-        "addToFairValue": false,
-        "currency": "USD",
+        "pointEstimateAllowed": false,
+        "comparability": "withheld",
         "rate": {
           "value": 5.04,
           "asOf": "2026-12-28",
@@ -299556,21 +299051,6 @@
           "fallbackApplied": false,
           "fallbackReason": null
         },
-        "classification": "none",
-        "industry": null,
-        "unitBasis": {
-          "quoteCurrency": "USD",
-          "reportingCurrency": "USD",
-          "originalPerShareCurrency": "USD",
-          "perShareCurrency": "USD",
-          "perShareToQuoteFx": 1,
-          "shareBasisToQuote": null,
-          "reconciliation": "reconciled",
-          "valuationCurrency": "USD"
-        },
-        "cashModelBase": 2.2659,
-        "valuationCurrency": "USD",
-        "valuationCurrencySource": "standardized-per-share-currency",
         "rateEvidence": {
           "currency": "USD",
           "yieldPct": 5.04,
@@ -299587,236 +299067,16 @@
           "fallbackApplied": false,
           "fallbackReason": null
         },
-        "terminalGrowthRequested": 4,
-        "terminalGrowthCappedByFundingRoe": false,
-        "growthRequested": 8.32,
-        "growthCappedByFundingRoe": false,
-        "valueDrivers": {
-          "schemaVersion": 1,
-          "noGrowthValue": 24.19,
-          "growthValue": 2.18,
-          "growthSharePct": 8.27,
-          "impliedGrowthAtPrice": {
-            "status": "outside",
-            "growthPct": null,
-            "boundary": false,
-            "low": 24.27,
-            "high": 27.09,
-            "roe": 11.13,
-            "side": "below-low"
-          },
-          "impliedDiscountRateAtPrice": {
-            "status": "solved",
-            "pct": 11.5742
-          }
+        "unitBasis": {
+          "quoteCurrency": "USD",
+          "reportingCurrency": "USD",
+          "originalPerShareCurrency": "USD",
+          "perShareCurrency": "USD",
+          "perShareToQuoteFx": 1,
+          "shareBasisToQuote": null,
+          "reconciliation": "reconciled",
+          "valuationCurrency": "USD"
         },
-        "ownerCashBridge": {
-          "schemaVersion": 1,
-          "status": "complete",
-          "method": "owner-cash-from-cfo-less-da-maintenance-proxy-less-sbc",
-          "periods": [
-            {
-              "date": "2023-12",
-              "operatingCashFlowPerShare": 2.1471,
-              "depreciationAmortizationPerShare": 0.0042,
-              "sbcPerShare": 0.0153,
-              "ownerCashPerShare": 2.1276,
-              "missingFields": []
-            },
-            {
-              "date": "2024-12",
-              "operatingCashFlowPerShare": 2.2731,
-              "depreciationAmortizationPerShare": 0.0039,
-              "sbcPerShare": 0.0167,
-              "ownerCashPerShare": 2.2525,
-              "missingFields": []
-            },
-            {
-              "date": "2025-12",
-              "operatingCashFlowPerShare": 2.3619,
-              "depreciationAmortizationPerShare": 0.0034,
-              "sbcPerShare": 0.0152,
-              "ownerCashPerShare": 2.3433,
-              "missingFields": []
-            }
-          ],
-          "averageOfPeriods": {
-            "operatingCashFlowPerShare": 2.2607,
-            "depreciationAmortizationPerShare": 0.0038,
-            "sbcPerShare": 0.0157,
-            "ownerCashPerShare": 2.2411
-          },
-          "latestOwnerCashPerShare": 2.3433,
-          "earningsBase": 2.6708,
-          "ownerCashVsEarningsBasePct": -16.0888,
-          "ownerCashYieldAtPricePct": 9.2416
-        },
-        "ownerCashCapexEnvelope": {
-          "schemaVersion": 1,
-          "status": "complete",
-          "method": "owner-cash-from-cfo-less-reported-capex-less-sbc-reinvestment-envelope",
-          "periods": [
-            {
-              "date": "2023-12",
-              "operatingCashFlowPerShare": 2.1471,
-              "depreciationAmortizationPerShare": 0.0042,
-              "capexPerShare": 0.004,
-              "sbcPerShare": 0.0153,
-              "residualCashPerShare": 2.1278,
-              "missingFields": []
-            },
-            {
-              "date": "2024-12",
-              "operatingCashFlowPerShare": 2.2731,
-              "depreciationAmortizationPerShare": 0.0039,
-              "capexPerShare": 0.0072,
-              "sbcPerShare": 0.0167,
-              "residualCashPerShare": 2.2492,
-              "missingFields": []
-            },
-            {
-              "date": "2025-12",
-              "operatingCashFlowPerShare": 2.3619,
-              "depreciationAmortizationPerShare": 0.0034,
-              "capexPerShare": 0.0013,
-              "sbcPerShare": 0.0152,
-              "residualCashPerShare": 2.3454,
-              "missingFields": []
-            }
-          ],
-          "averageOfPeriods": {
-            "operatingCashFlowPerShare": 2.2607,
-            "depreciationAmortizationPerShare": 0.0038,
-            "capexPerShare": 0.0042,
-            "sbcPerShare": 0.0157,
-            "residualCashPerShare": 2.2408
-          },
-          "latestResidualCashPerShare": 2.3454,
-          "capexToDepreciationAmortizationRatio": 1.1053,
-          "capexExcessOverDepreciationAmortizationPerShare": 0.0004,
-          "earningsBase": 2.6708,
-          "residualCashVsEarningsBasePct": -16.1,
-          "residualCashYieldAtPricePct": 9.2404
-        },
-        "costOfEquityDiagnostic": {
-          "schemaVersion": 1,
-          "method": "capm-5y-monthly-ols-blume-adjusted",
-          "benchmarkName": "S&P 500",
-          "benchmarkSymbol": "us.INX",
-          "observations": 60,
-          "firstReturnMonth": "2021-12",
-          "lastReturnMonth": "2026-11",
-          "betaObserved": 0.6434,
-          "betaStandardError": 0.1414,
-          "rSquared": 0.2629,
-          "betaBlumeAdjusted": 0.7611,
-          "riskFreePct": 5.04,
-          "equityRiskPremiumPct": 6,
-          "policyDiscountRatePct": 11.04,
-          "status": "complete",
-          "costOfEquityPct": 9.6065,
-          "costOfEquityAtObservedBetaPct": 8.9004,
-          "costOfEquityMinusPolicyPp": -1.4335
-        },
-        "costOfEquityTriangulation": {
-          "schemaVersion": 1,
-          "status": "complete",
-          "method": "same-context-cost-of-capital-triangulation",
-          "riskFreePct": 5.04,
-          "equityRiskPremiumPct": 6,
-          "policyDiscountRatePct": 11.04,
-          "capmCostOfEquityPct": 9.6065,
-          "impliedDiscountRateAtPricePct": 11.5742,
-          "impliedMinusPolicyPp": 0.5342,
-          "impliedMinusCapmPp": 1.9677,
-          "impliedBetaAtPrice": 1.089,
-          "betaBlumeAdjusted": 0.7611,
-          "betaObserved": 0.6434,
-          "relation": "implied-above-capm"
-        },
-        "v3Base": 2.57,
-        "earningsSideBase": 2.6708,
-        "earningsBase": 2.6708,
-        "v4CashMedian": 2.2659,
-        "cashLead": false,
-        "cashUplift": -0.4049,
-        "cashImpact": 13.5,
-        "cashRelation": "below-earnings",
-        "reinvestedBase": 0.7892,
-        "payoutTerminalRatio": 0.6406,
-        "payoutSource": "funding-consistent",
-        "baseSource": "funding-consistent-owner-earnings",
-        "officialEarningsBase": 2.57,
-        "baseTrend": {
-          "direction": "growing",
-          "slopePct": 14.8906,
-          "fittedBase": 2.7715
-        },
-        "excessRoeYears": null,
-        "residualFadeYears": null,
-        "marginalRoe": 11.1282,
-        "fundingRoe": 11.1282,
-        "fundingRoeSource": "incremental-return",
-        "fundingRoeScenarios": [
-          {
-            "label": "incremental",
-            "fundingRoe": 11.1282,
-            "value": 26.37,
-            "externalFunding": false,
-            "externalEquityFundingPv": 0
-          },
-          {
-            "label": "book-level",
-            "fundingRoe": 10.2104,
-            "value": 24.52,
-            "externalFunding": false,
-            "externalEquityFundingPv": 0
-          },
-          {
-            "label": "cost-of-equity",
-            "fundingRoe": 11.04,
-            "value": 26.2,
-            "externalFunding": false,
-            "externalEquityFundingPv": 0
-          }
-        ],
-        "terminalReturnScenarios": [
-          {
-            "mode": "maintain-excess-return",
-            "terminalReturnPct": 11.1282,
-            "value": 26.37,
-            "externalFunding": false,
-            "externalEquityFundingPv": 0
-          },
-          {
-            "mode": "converge-to-cost",
-            "terminalReturnPct": 11.04,
-            "value": 26.26,
-            "externalFunding": false,
-            "externalEquityFundingPv": 0
-          }
-        ],
-        "selfFundedScenario": null,
-        "externalEquityFundingPv": 0,
-        "levelRoe": 10.2104,
-        "qualityCut": false,
-        "firstYearEarnings": 2.893,
-        "firstYearDistributable": 0.8548,
-        "firstYearReinvestment": 2.0382,
-        "valuationPath": "owner-funding-consistent",
-        "cashEvidence": "independent-cross-check",
-        "externalFunding": false,
-        "base": 2.6708,
-        "comparability": "comparable",
-        "freshness": {
-          "generatedAt": "2026-12-29",
-          "earningsDate": "2026-09-30",
-          "quoteDate": "2026-12-28",
-          "ratesAsOf": "2026-12-28",
-          "staleFields": []
-        },
-        "pointEstimateAllowed": true,
-        "crossModelGapPct": 40.7609,
         "currencyBasis": {
           "schemaVersion": 2,
           "reporting": {
@@ -299865,6 +299125,63 @@
             "formula": "unitBasis.perShareCurrency (the currency of the standardized annual rows actually discounted)"
           }
         }
+      },
+      "withheld": {
+        "issueId": "VICI-MODEL-2026-12-30",
+        "category": "model-applicability",
+        "status": "withheld",
+        "messageKey": "withheld_reit_model",
+        "reasonCode": "KNOWN_FACT_ISSUE_WITHHELD",
+        "discoveredAt": "2026-12-30",
+        "affectedFields": [
+          "value",
+          "band",
+          "extendedBand",
+          "cash",
+          "terminalShare",
+          "marginOfSafety",
+          "scenarioMarginOfSafety",
+          "inputs.tangibleBook",
+          "inputs.eps",
+          "inputs.base",
+          "inputs.growth",
+          "inputs.growthRequested",
+          "inputs.discountRate",
+          "inputs.valuationPath",
+          "inputs.fundingRoe",
+          "inputs.fundingRoeScenarios",
+          "inputs.levelRoe",
+          "inputs.valueDrivers",
+          "inputs.ownerCashBridge",
+          "inputs.ownerCashCapexEnvelope",
+          "inputs.costOfEquityDiagnostic",
+          "inputs.costOfEquityTriangulation",
+          "inputs.pointEstimateAllowed",
+          "inputs.comparability",
+          "shareBasis",
+          "trialDefaults",
+          "stress",
+          "reverse",
+          "sensitivity",
+          "charts",
+          "history",
+          "quote_reverse",
+          "pe",
+          "pb"
+        ],
+        "evidence": [
+          {
+            "label": "SEC Form 10-K, fiscal year ended 2025-12-31 (filed 2026-02-25)",
+            "url": "https://www.sec.gov/Archives/edgar/data/1705696/000170569626000034/vici-20251231.htm",
+            "filedAt": "0001705696-26-000034"
+          },
+          {
+            "label": "SEC submissions: SIC 6798 Real Estate Investment Trusts",
+            "url": "https://data.sec.gov/submissions/CIK0001705696.json",
+            "filedAt": null
+          }
+        ],
+        "pending": "Add primary-source REIT industry evidence and decide the applicable REIT model; keep the old ordinary-company point estimate withdrawn until that decision and independent recomputation."
       },
       "asOf": "2026-12-21",
       "earningsDate": "2026-09-30",

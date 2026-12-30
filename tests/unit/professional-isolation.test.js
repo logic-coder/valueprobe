@@ -55,6 +55,9 @@ describe('frozen 2026-12-29 baseline', () => {
       'NYSE:RJF': 'owner-funding-consistent',
       'NASDAQ:UBSI': 'owner-funding-consistent',
       'NASDAQ:IBKR': 'residual-income',
+      'NYSE:ELV': 'owner-funding-consistent',
+      'NYSE:VICI': 'owner-funding-consistent',
+      'NYSE:ELS': 'owner-funding-consistent',
     }
     for (const symbol of KNOWN_FACT_ISSUE_SYMBOLS) {
       const raw = readJson(archive + '/files/public/data/' + symbol.replace(':', '-') + '.json')
@@ -152,7 +155,7 @@ describe('publication withholding gate', () => {
     expect(maskWithheldFinancials({ annual: [] }, 'NASDAQ:AAPL')).toEqual({ annual: [] })
   })
 
-  it('publishes five safe records and no reference rows for them', () => {
+  it('publishes safe records and no reference rows for them', () => {
     let valued = 0
     let refused = 0
     let withheld = 0
@@ -172,11 +175,11 @@ describe('publication withholding gate', () => {
         expect(entry.scenarioMarginOfSafety).toBeUndefined()
       }
     }
-    expect(withheld).toBe(5)
+    expect(withheld).toBe(KNOWN_FACT_ISSUE_SYMBOLS.length)
     expect(currentV4.coverage.valued).toBe(valued)
     expect(currentV4.coverage.refused).toBe(refused)
-    expect(currentV4.coverage.reasons.KNOWN_FACT_ISSUE_WITHHELD).toBe(5)
-    expect(currentV4.coverage.models.withheld).toBe(5)
+    expect(currentV4.coverage.reasons.KNOWN_FACT_ISSUE_WITHHELD).toBe(KNOWN_FACT_ISSUE_SYMBOLS.length)
+    expect(currentV4.coverage.models.withheld).toBe(KNOWN_FACT_ISSUE_SYMBOLS.length)
     expect(currentSignals.state).toBe('paused')
     expect(currentSignals.rows).toEqual([])
     expect(currentSignals.reference).toMatchObject({ kind: 'recomputed-reference', notApprovalRecord: true })
@@ -221,13 +224,13 @@ describe('version-aware range and cash copy', () => {
 
 describe('known issue registry', () => {
   it('keeps the required evidence fields for every withheld security', () => {
-    expect(KNOWN_FACT_ISSUE_SYMBOLS).toEqual(['NASDAQ:BPOP', 'NASDAQ:WTFC', 'NYSE:RJF', 'NASDAQ:UBSI', 'NASDAQ:IBKR'])
+    expect(KNOWN_FACT_ISSUE_SYMBOLS).toEqual(['NASDAQ:BPOP', 'NASDAQ:WTFC', 'NYSE:RJF', 'NASDAQ:UBSI', 'NASDAQ:IBKR', 'NYSE:ELV', 'NYSE:VICI', 'NYSE:ELS'])
     for (const symbol of KNOWN_FACT_ISSUE_SYMBOLS) {
       const issue = KNOWN_FACT_ISSUES[symbol]
       expect(issue.symbol).toBe(symbol)
-      expect(['routing', 'equity-scope']).toContain(issue.category)
-      expect(issue.status).toBe('withheld-pending-source-rebuild')
-      expect(issue.discoveredAt).toBe('2026-12-29')
+      expect(['routing', 'equity-scope', 'model-applicability']).toContain(issue.category)
+      expect(['withheld-pending-source-rebuild', 'withheld-pending-model-evidence']).toContain(issue.status)
+      expect(['2026-12-29', '2026-12-30']).toContain(issue.discoveredAt)
       expect(issue.affectedFields.length).toBeGreaterThan(10)
       expect(issue.relatedListings.length).toBeGreaterThan(0)
       expect(issue.evidence.length).toBeGreaterThanOrEqual(2)

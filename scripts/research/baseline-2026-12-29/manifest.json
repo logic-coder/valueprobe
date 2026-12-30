@@ -139,11 +139,32 @@
       "gitBlob": "555585eb110358f8f2860ba9f01e5455c4f6a779"
     },
     {
+      "path": "public/data/NYSE-ELS.json",
+      "role": "frozen-known-issue-snapshot-input",
+      "sha256": "61ea774ba788807ecef0497bf332ade25427ba93fe4de1a4d5bdc2217bb89134",
+      "bytes": 22067,
+      "gitBlob": "be7828330ce31be6c6af5f1fa7eb40fcdfa31907"
+    },
+    {
+      "path": "public/data/NYSE-ELV.json",
+      "role": "frozen-known-issue-snapshot-input",
+      "sha256": "2a2f09252f4ee415e88f576fdd5d392f2f0ae45d7d84197946bf6cdb182567af",
+      "bytes": 23451,
+      "gitBlob": "4f32b8fd46eeab7c3c55ee00ce63d656830d4ec7"
+    },
+    {
       "path": "public/data/NYSE-RJF.json",
       "role": "frozen-known-issue-snapshot-input",
       "sha256": "9837ddd5c59c491ccab44bcb0ebf80dcc19d1f75a0c771a1d123022301691ab6",
       "bytes": 21594,
       "gitBlob": "3ba690ad33e862f3cfc345fe8088af335d3c4c94"
+    },
+    {
+      "path": "public/data/NYSE-VICI.json",
+      "role": "frozen-known-issue-snapshot-input",
+      "sha256": "326fe28cc2c8ca71daac47afd08ecda88320cf208a4ba1106e2d4c527f01408a",
+      "bytes": 13111,
+      "gitBlob": "e23621e9e9e4e24bb81c22e3597db85f3f1f23e1"
     },
     {
       "path": "public/data/publish.json",
@@ -174,5 +195,7 @@
       "sha256": "1d6a393ed1b19511b3e820654c134429259aba852e1365acf2f8cb51085b182c",
       "bytes": 83001
     }
-  ]
+  ],
+  "extendedAt": "2026-12-30",
+  "extensionNote": "Added baseline snapshot inputs for the second review findings ELV, VICI and ELS from the same baseline commit; the original captured files and excerpts are unchanged."
 }

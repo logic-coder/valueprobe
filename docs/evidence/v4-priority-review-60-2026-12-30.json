@@ -1,0 +1,4374 @@
+{
+  "schemaVersion": 1,
+  "role": "valueprobe-priority-review-queue",
+  "generatedAt": "2026-12-30",
+  "baselineCommit": "36c005f99b4d1c8361860bbb29ee95a6f62715f6",
+  "baselineBatch": "c99f1480f3046715f38349378596d53f7444b1719675019c1c31e6680f82dd03",
+  "scope": "58 baseline positive-margin entries plus UBSI and IBKR. Machine screen of SEC identity/SIC and publication route; primary-source review is marked per row. This is not an independent valuation review and does not restore a value.",
+  "counts": {
+    "total": 60,
+    "positive": 58,
+    "added": 2,
+    "referenceMembers": 42,
+    "classes": {
+      "equity-bridge-pending": 29,
+      "no-machine-route-flag": 24,
+      "withheld-known-issue": 7
+    },
+    "priorities": {
+      "high": 7,
+      "low": 24,
+      "medium": 29
+    }
+  },
+  "rows": [
+    {
+      "symbol": "HKSE:00939",
+      "name": "建设银行",
+      "market": "HKSE",
+      "knownIssueId": null,
+      "baseline": {
+        "status": "ok",
+        "value": 15.36,
+        "marginOfSafety": 31.58,
+        "pointEstimateAllowed": true,
+        "valuationPath": "residual-income",
+        "model": "residual",
+        "comparability": "comparable",
+        "currency": "HKD",
+        "warnings": [
+          "CASH_PERIOD_LAG",
+          "BASE_TREND_ADJUSTED"
+        ],
+        "reasons": []
+      },
+      "current": {
+        "status": "ok",
+        "withheldIssueId": null
+      },
+      "sec": null,
+      "industryEvidence": {
+        "industry": "bank",
+        "financial": true,
+        "source": "http://ebank3.ccb.cn/chn/home/investor/summary/cwzy/index.shtml"
+      },
+      "sicCategories": [],
+      "flags": [
+        "EQUITY_BRIDGE_NOT_VERIFIED",
+        "SNAPSHOT_DATA_GAPS"
+      ],
+      "dataGaps": [
+        "free_cash_flow_per_share",
+        "operating_cash_flow_per_share"
+      ],
+      "routeReviewClass": "equity-bridge-pending",
+      "reviewPriority": "medium",
+      "queueSource": "baseline-positive-margin-58",
+      "referenceMember": true,
+      "currentDisposition": null,
+      "reviewLevel": "machine-screened",
+      "reviewStatus": "no-new-route-flag-in-machine-screen",
+      "baselinePressure": {
+        "discountRatePct": 11.04,
+        "growthPct": 3.92,
+        "terminalGrowthPct": 4,
+        "years": 10,
+        "yearsOfTerminalGrowth": 10,
+        "fundingRoePct": 9.337
+      },
+      "perShareBasis": {
+        "currency": "HKD",
+        "reportingCurrency": "CNY",
+        "eps": 1.5334,
+        "tangibleBook": 16.4228,
+        "epsSource": null,
+        "unitReconciled": true
+      },
+      "evidenceUrls": [
+        "http://ebank3.ccb.cn/chn/home/investor/summary/cwzy/index.shtml"
+      ]
+    },
+    {
+      "symbol": "HKSE:01288",
+      "name": "农业银行",
+      "market": "HKSE",
+      "knownIssueId": null,
+      "baseline": {
+        "status": "ok",
+        "value": 8.99,
+        "marginOfSafety": 21.91,
+        "pointEstimateAllowed": true,
+        "valuationPath": "residual-income",
+        "model": "residual",
+        "comparability": "comparable",
+        "currency": "HKD",
+        "warnings": [
+          "CASH_PERIOD_LAG",
+          "BASE_TREND_ADJUSTED"
+        ],
+        "reasons": []
+      },
+      "current": {
+        "status": "ok",
+        "withheldIssueId": null
+      },
+      "sec": null,
+      "industryEvidence": {
+        "industry": "bank",
+        "financial": true,
+        "source": "https://www.abchina.com/cn/aboutabc/investor_relations/report/am/202603/P020260330775691624018.pdf"
+      },
+      "sicCategories": [],
+      "flags": [
+        "EQUITY_BRIDGE_NOT_VERIFIED",
+        "SNAPSHOT_DATA_GAPS"
+      ],
+      "dataGaps": [
+        "free_cash_flow_per_share",
+        "operating_cash_flow_per_share"
+      ],
+      "routeReviewClass": "equity-bridge-pending",
+      "reviewPriority": "medium",
+      "queueSource": "baseline-positive-margin-58",
+      "referenceMember": true,
+      "currentDisposition": null,
+      "reviewLevel": "machine-screened",
+      "reviewStatus": "no-new-route-flag-in-machine-screen",
+      "baselinePressure": {
+        "discountRatePct": 11.04,
+        "growthPct": 3.96,
+        "terminalGrowthPct": 4,
+        "years": 10,
+        "yearsOfTerminalGrowth": 10,
+        "fundingRoePct": 9.2013
+      },
+      "perShareBasis": {
+        "currency": "HKD",
+        "reportingCurrency": "CNY",
+        "eps": 0.8901,
+        "tangibleBook": 9.6736,
+        "epsSource": null,
+        "unitReconciled": true
+      },
+      "evidenceUrls": [
+        "https://www.abchina.com/cn/aboutabc/investor_relations/report/am/202603/P020260330775691624018.pdf"
+      ]
+    },
+    {
+      "symbol": "HKSE:01398",
+      "name": "工商银行",
+      "market": "HKSE",
+      "knownIssueId": null,
+      "baseline": {
+        "status": "ok",
+        "value": 12.04,
+        "marginOfSafety": 33.47,
+        "pointEstimateAllowed": true,
+        "valuationPath": "residual-income",
+        "model": "residual",
+        "comparability": "comparable",
+        "currency": "HKD",
+        "warnings": [
+          "CASH_PERIOD_LAG",
+          "BASE_TREND_ADJUSTED"
+        ],
+        "reasons": []
+      },
+      "current": {
+        "status": "ok",
+        "withheldIssueId": null
+      },
+      "sec": null,
+      "industryEvidence": {
+        "industry": "bank",
+        "financial": true,
+        "source": "https://icbc.com.cn/icbcltd/%e6%8a%95%e8%b5%84%e8%80%85%e5%85%b3%e7%b3%bb/%e6%8a%95%e8%b5%84%e4%bb%b7%e5%80%bc/%e6%88%91%e4%bb%ac%e7%9a%84%e6%88%90%e5%b0%b1/"
+      },
+      "sicCategories": [],
+      "flags": [
+        "EQUITY_BRIDGE_NOT_VERIFIED",
+        "SNAPSHOT_DATA_GAPS"
+      ],
+      "dataGaps": [
+        "free_cash_flow_per_share",
+        "operating_cash_flow_per_share"
+      ],
+      "routeReviewClass": "equity-bridge-pending",
+      "reviewPriority": "medium",
+      "queueSource": "baseline-positive-margin-58",
+      "referenceMember": true,
+      "currentDisposition": null,
+      "reviewLevel": "machine-screened",
+      "reviewStatus": "no-new-route-flag-in-machine-screen",
+      "baselinePressure": {
+        "discountRatePct": 11.04,
+        "growthPct": 2.95,
+        "terminalGrowthPct": 4,
+        "years": 10,
+        "yearsOfTerminalGrowth": 10,
+        "fundingRoePct": 8.8151
+      },
+      "perShareBasis": {
+        "currency": "HKD",
+        "reportingCurrency": "CNY",
+        "eps": 1.158,
+        "tangibleBook": 13.1366,
+        "epsSource": null,
+        "unitReconciled": true
+      },
+      "evidenceUrls": [
+        "https://icbc.com.cn/icbcltd/%e6%8a%95%e8%b5%84%e8%80%85%e5%85%b3%e7%b3%bb/%e6%8a%95%e8%b5%84%e4%bb%b7%e5%80%bc/%e6%88%91%e4%bb%ac%e7%9a%84%e6%88%90%e5%b0%b1/"
+      ]
+    },
+    {
+      "symbol": "HKSE:02318",
+      "name": "中国平安",
+      "market": "HKSE",
+      "knownIssueId": null,
+      "baseline": {
+        "status": "ok",
+        "value": 68.08,
+        "marginOfSafety": 23.84,
+        "pointEstimateAllowed": true,
+        "valuationPath": "residual-income",
+        "model": "residual",
+        "comparability": "comparable",
+        "currency": "HKD",
+        "warnings": [
+          "REGIME_UNCERTAIN",
+          "CASH_PERIOD_LAG",
+          "EXCESS_ROE_EXTENDED"
+        ],
+        "reasons": []
+      },
+      "current": {
+        "status": "ok",
+        "withheldIssueId": null
+      },
+      "sec": null,
+      "industryEvidence": {
+        "industry": "insurance",
+        "financial": true,
+        "source": "https://cnfin.com/announ/detail/index.html?dannoun=lcdetail&id=827890053131"
+      },
+      "sicCategories": [],
+      "flags": [
+        "EQUITY_BRIDGE_NOT_VERIFIED",
+        "SNAPSHOT_DATA_GAPS"
+      ],
+      "dataGaps": [
+        "free_cash_flow_per_share",
+        "operating_cash_flow_per_share"
+      ],
+      "routeReviewClass": "equity-bridge-pending",
+      "reviewPriority": "medium",
+      "queueSource": "baseline-positive-margin-58",
+      "referenceMember": true,
+      "currentDisposition": null,
+      "reviewLevel": "machine-screened",
+      "reviewStatus": "no-new-route-flag-in-machine-screen",
+      "baselinePressure": {
+        "discountRatePct": 11.04,
+        "growthPct": 0,
+        "terminalGrowthPct": 4,
+        "years": 10,
+        "yearsOfTerminalGrowth": 10,
+        "fundingRoePct": 11.2861
+      },
+      "perShareBasis": {
+        "currency": "HKD",
+        "reportingCurrency": "CNY",
+        "eps": 7.6081,
+        "tangibleBook": 67.411,
+        "epsSource": null,
+        "unitReconciled": true
+      },
+      "evidenceUrls": [
+        "https://cnfin.com/announ/detail/index.html?dannoun=lcdetail&id=827890053131"
+      ]
+    },
+    {
+      "symbol": "HKSE:02601",
+      "name": "中国太保",
+      "market": "HKSE",
+      "knownIssueId": null,
+      "baseline": {
+        "status": "ok",
+        "value": 46.46,
+        "marginOfSafety": 41.8,
+        "pointEstimateAllowed": true,
+        "valuationPath": "residual-income",
+        "model": "residual",
+        "comparability": "comparable",
+        "currency": "HKD",
+        "warnings": [
+          "CAPPED_GROWTH",
+          "CASH_PERIOD_LAG",
+          "BASE_TREND_ADJUSTED",
+          "EXCESS_ROE_EXTENDED"
+        ],
+        "reasons": []
+      },
+      "current": {
+        "status": "ok",
+        "withheldIssueId": null
+      },
+      "sec": null,
+      "industryEvidence": {
+        "industry": "insurance",
+        "financial": true,
+        "source": "https://paper.cnstock.com/html/2026-03/27/content_2192460.htm"
+      },
+      "sicCategories": [],
+      "flags": [
+        "EQUITY_BRIDGE_NOT_VERIFIED",
+        "SNAPSHOT_DATA_GAPS"
+      ],
+      "dataGaps": [
+        "free_cash_flow_per_share",
+        "operating_cash_flow_per_share"
+      ],
+      "routeReviewClass": "equity-bridge-pending",
+      "reviewPriority": "medium",
+      "queueSource": "baseline-positive-margin-58",
+      "referenceMember": true,
+      "currentDisposition": null,
+      "reviewLevel": "machine-screened",
+      "reviewStatus": "no-new-route-flag-in-machine-screen",
+      "baselinePressure": {
+        "discountRatePct": 11.04,
+        "growthPct": 15,
+        "terminalGrowthPct": 4,
+        "years": 10,
+        "yearsOfTerminalGrowth": 10,
+        "fundingRoePct": 13.9164
+      },
+      "perShareBasis": {
+        "currency": "HKD",
+        "reportingCurrency": "CNY",
+        "eps": 5.5819,
+        "tangibleBook": 40.1103,
+        "epsSource": null,
+        "unitReconciled": true
+      },
+      "evidenceUrls": [
+        "https://paper.cnstock.com/html/2026-03/27/content_2192460.htm"
+      ]
+    },
+    {
+      "symbol": "HKSE:02628",
+      "name": "中国人寿",
+      "market": "HKSE",
+      "knownIssueId": null,
+      "baseline": {
+        "status": "ok",
+        "value": 37.16,
+        "marginOfSafety": 37.67,
+        "pointEstimateAllowed": true,
+        "valuationPath": "residual-income",
+        "model": "residual",
+        "comparability": "comparable",
+        "currency": "HKD",
+        "warnings": [
+          "CAPPED_GROWTH",
+          "NORMALIZED_EPS",
+          "CASH_PERIOD_LAG",
+          "BASE_TREND_ADJUSTED",
+          "EXCESS_ROE_EXTENDED"
+        ],
+        "reasons": []
+      },
+      "current": {
+        "status": "ok",
+        "withheldIssueId": null
+      },
+      "sec": null,
+      "industryEvidence": {
+        "industry": "life-insurance",
+        "financial": true,
+        "reason": "life",
+        "source": "https://paper.cnstock.com/html/2026-03/26/content_2192246.htm"
+      },
+      "sicCategories": [],
+      "flags": [
+        "EQUITY_BRIDGE_NOT_VERIFIED",
+        "SNAPSHOT_DATA_GAPS"
+      ],
+      "dataGaps": [
+        "free_cash_flow_per_share",
+        "operating_cash_flow_per_share"
+      ],
+      "routeReviewClass": "equity-bridge-pending",
+      "reviewPriority": "medium",
+      "queueSource": "baseline-positive-margin-58",
+      "referenceMember": true,
+      "currentDisposition": null,
+      "reviewLevel": "machine-screened",
+      "reviewStatus": "no-new-route-flag-in-machine-screen",
+      "baselinePressure": {
+        "discountRatePct": 11.04,
+        "growthPct": 15,
+        "terminalGrowthPct": 4,
+        "years": 10,
+        "yearsOfTerminalGrowth": 10,
+        "fundingRoePct": 17.7811
+      },
+      "perShareBasis": {
+        "currency": "HKD",
+        "reportingCurrency": "CNY",
+        "eps": 4.7926,
+        "tangibleBook": 26.9533,
+        "epsSource": null,
+        "unitReconciled": true
+      },
+      "evidenceUrls": [
+        "https://paper.cnstock.com/html/2026-03/26/content_2192246.htm"
+      ]
+    },
+    {
+      "symbol": "HKSE:03328",
+      "name": "交通银行",
+      "market": "HKSE",
+      "knownIssueId": null,
+      "baseline": {
+        "status": "ok",
+        "value": 14.17,
+        "marginOfSafety": 37.9,
+        "pointEstimateAllowed": true,
+        "valuationPath": "residual-income",
+        "model": "residual",
+        "comparability": "comparable",
+        "currency": "HKD",
+        "warnings": [
+          "CASH_PERIOD_LAG"
+        ],
+        "reasons": []
+      },
+      "current": {
+        "status": "ok",
+        "withheldIssueId": null
+      },
+      "sec": null,
+      "industryEvidence": {
+        "industry": "bank",
+        "financial": true,
+        "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0327/2026032700674.pdf"
+      },
+      "sicCategories": [],
+      "flags": [
+        "EQUITY_BRIDGE_NOT_VERIFIED",
+        "SNAPSHOT_DATA_GAPS"
+      ],
+      "dataGaps": [
+        "free_cash_flow_per_share",
+        "operating_cash_flow_per_share"
+      ],
+      "routeReviewClass": "equity-bridge-pending",
+      "reviewPriority": "medium",
+      "queueSource": "baseline-positive-margin-58",
+      "referenceMember": true,
+      "currentDisposition": null,
+      "reviewLevel": "machine-screened",
+      "reviewStatus": "no-new-route-flag-in-machine-screen",
+      "baselinePressure": {
+        "discountRatePct": 11.04,
+        "growthPct": 1.76,
+        "terminalGrowthPct": 4,
+        "years": 10,
+        "yearsOfTerminalGrowth": 10,
+        "fundingRoePct": 8.3689
+      },
+      "perShareBasis": {
+        "currency": "HKD",
+        "reportingCurrency": "CNY",
+        "eps": 1.3145,
+        "tangibleBook": 15.7069,
+        "epsSource": null,
+        "unitReconciled": true
+      },
+      "evidenceUrls": [
+        "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0327/2026032700674.pdf"
+      ]
+    },
+    {
+      "symbol": "HKSE:03988",
+      "name": "中国银行",
+      "market": "HKSE",
+      "knownIssueId": null,
+      "baseline": {
+        "status": "ok",
+        "value": 9.19,
+        "marginOfSafety": 33.41,
+        "pointEstimateAllowed": true,
+        "valuationPath": "residual-income",
+        "model": "residual",
+        "comparability": "comparable",
+        "currency": "HKD",
+        "warnings": [
+          "CASH_PERIOD_LAG",
+          "BASE_TREND_ADJUSTED"
+        ],
+        "reasons": []
+      },
+      "current": {
+        "status": "ok",
+        "withheldIssueId": null
+      },
+      "sec": null,
+      "industryEvidence": {
+        "industry": "bank",
+        "financial": true,
+        "source": "https://www.bankofchina.com/big5/aboutboc/bi1/202603/t20260330_25657386.html"
+      },
+      "sicCategories": [],
+      "flags": [
+        "EQUITY_BRIDGE_NOT_VERIFIED",
+        "SNAPSHOT_DATA_GAPS"
+      ],
+      "dataGaps": [
+        "free_cash_flow_per_share",
+        "operating_cash_flow_per_share"
+      ],
+      "routeReviewClass": "equity-bridge-pending",
+      "reviewPriority": "medium",
+      "queueSource": "baseline-positive-margin-58",
+      "referenceMember": true,
+      "currentDisposition": null,
+      "reviewLevel": "machine-screened",
+      "reviewStatus": "no-new-route-flag-in-machine-screen",
+      "baselinePressure": {
+        "discountRatePct": 11.04,
+        "growthPct": 3.56,
+        "terminalGrowthPct": 4,
+        "years": 10,
+        "yearsOfTerminalGrowth": 10,
+        "fundingRoePct": 8.5997
+      },
+      "perShareBasis": {
+        "currency": "HKD",
+        "reportingCurrency": "CNY",
+        "eps": 0.8706,
+        "tangibleBook": 10.1236,
+        "epsSource": null,
+        "unitReconciled": true
+      },
+      "evidenceUrls": [
+        "https://www.bankofchina.com/big5/aboutboc/bi1/202603/t20260330_25657386.html"
+      ]
+    },
+    {
+      "symbol": "NASDAQ:AGNC",
+      "name": "AGNC INVESTMENT CORP.",
+      "market": "NASDAQ",
+      "knownIssueId": null,
+      "baseline": {
+        "status": "ok",
+        "value": 8.68,
+        "marginOfSafety": 6.34,
+        "pointEstimateAllowed": true,
+        "valuationPath": "residual-income",
+        "model": "residual",
+        "comparability": "comparable",
+        "currency": "USD",
+        "warnings": [
+          "NORMALIZED_EPS",
+          "REGIME_UNCERTAIN",
+          "CASH_PERIOD_LAG",
+          "EXCESS_ROE_EXTENDED"
+        ],
+        "reasons": []
+      },
+      "current": {
+        "status": "ok",
+        "withheldIssueId": null
+      },
+      "sec": {
+        "cik": "0001423689",
+        "secName": "AGNC Investment Corp.",
+        "sic": "6798",
+        "sicDescription": "Real Estate Investment Trusts",
+        "snapshotIssuerCik": "0001423689",
+        "recentFilingCount": 1003,
+        "latestAnnual": {
+          "form": "10-K",
+          "filed": "2026-02-23",
+          "accession": "0001423689-26-000043",
+          "url": "https://www.sec.gov/Archives/edgar/data/1423689/000142368926000043/agnc-20251231.htm"
+        },
+        "identitySourceUrl": "https://data.sec.gov/submissions/CIK0001423689.json"
+      },
+      "industryEvidence": {
+        "industry": "mortgage-reit",
+        "financial": true,
+        "source": "https://www.sec.gov/Archives/edgar/data/1423689/000142368926000043/agnc-20251231.htm"
+      },
+      "sicCategories": [
+        "reit"
+      ],
+      "flags": [
+        "EQUITY_BRIDGE_NOT_VERIFIED",
+        "SNAPSHOT_DATA_GAPS"
+      ],
+      "dataGaps": [
+        "free_cash_flow_per_share",
+        "revenue_per_share",
+        "operating_income_per_share"
+      ],
+      "routeReviewClass": "equity-bridge-pending",
+      "reviewPriority": "medium",
+      "queueSource": "baseline-positive-margin-58",
+      "referenceMember": false,
+      "currentDisposition": null,
+      "reviewLevel": "machine-screened",
+      "reviewStatus": "no-new-route-flag-in-machine-screen",
+      "baselinePressure": {
+        "discountRatePct": 11.04,
+        "growthPct": 0,
+        "terminalGrowthPct": 4,
+        "years": 10,
+        "yearsOfTerminalGrowth": 10,
+        "fundingRoePct": 4.3822
+      },
+      "perShareBasis": {
+        "currency": "USD",
+        "reportingCurrency": "USD",
+        "eps": 0.508,
+        "tangibleBook": 11.5923,
+        "epsSource": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001423689.json",
+        "unitReconciled": true
+      },
+      "evidenceUrls": [
+        "https://data.sec.gov/submissions/CIK0001423689.json",
+        "https://www.sec.gov/Archives/edgar/data/1423689/000142368926000043/agnc-20251231.htm"
+      ]
+    },
+    {
+      "symbol": "NASDAQ:ARCC",
+      "name": "ARES CAPITAL CORP",
+      "market": "NASDAQ",
+      "knownIssueId": null,
+      "baseline": {
+        "status": "ok",
+        "value": 19.54,
+        "marginOfSafety": 5.83,
+        "pointEstimateAllowed": true,
+        "valuationPath": "residual-income",
+        "model": "residual",
+        "comparability": "comparable",
+        "currency": "USD",
+        "warnings": [
+          "SHORT_HISTORY",
+          "NORMALIZED_EPS",
+          "CASH_PERIOD_LAG"
+        ],
+        "reasons": []
+      },
+      "current": {
+        "status": "ok",
+        "withheldIssueId": null
+      },
+      "sec": {
+        "cik": "0001287750",
+        "secName": "ARES CAPITAL CORP",
+        "sic": null,
+        "sicDescription": null,
+        "snapshotIssuerCik": "0001287750",
+        "recentFilingCount": 1000,
+        "latestAnnual": {
+          "form": "10-K/A",
+          "filed": "2026-03-23",
+          "accession": "0001628280-26-020560",
+          "url": "https://www.sec.gov/Archives/edgar/data/1287750/000162828026020560/arcc-20251231.htm"
+        },
+        "identitySourceUrl": "https://data.sec.gov/submissions/CIK0001287750.json"
+      },
+      "industryEvidence": {
+        "industry": "financial",
+        "financial": true,
+        "source": "https://www.sec.gov/Archives/edgar/data/1287750/000128775026000006/arcc-20251231.htm"
+      },
+      "sicCategories": [],
+      "flags": [
+        "EQUITY_BRIDGE_NOT_VERIFIED",
+        "SEC_SIC_MISSING",
+        "SIC_MISSING",
+        "SIC_MISSING_RESIDUAL_ROUTE",
+        "SNAPSHOT_DATA_GAPS"
+      ],
+      "dataGaps": [
+        "free_cash_flow_per_share",
+        "revenue_per_share",
+        "operating_income_per_share"
+      ],
+      "routeReviewClass": "equity-bridge-pending",
+      "reviewPriority": "medium",
+      "queueSource": "baseline-positive-margin-58",
+      "referenceMember": false,
+      "currentDisposition": null,
+      "reviewLevel": "machine-screened",
+      "reviewStatus": "no-new-route-flag-in-machine-screen",
+      "baselinePressure": {
+        "discountRatePct": 11.04,
+        "growthPct": 10.29,
+        "terminalGrowthPct": 4,
+        "years": 10,
+        "yearsOfTerminalGrowth": 10,
+        "fundingRoePct": 9.9656
+      },
+      "perShareBasis": {
+        "currency": "USD",
+        "reportingCurrency": "USD",
+        "eps": 2.0413,
+        "tangibleBook": 20.4835,
+        "epsSource": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001287750.json",
+        "unitReconciled": true
+      },
+      "evidenceUrls": [
+        "https://data.sec.gov/submissions/CIK0001287750.json",
+        "https://www.sec.gov/Archives/edgar/data/1287750/000128775026000006/arcc-20251231.htm",
+        "https://www.sec.gov/Archives/edgar/data/1287750/000162828026020560/arcc-20251231.htm"
+      ]
+    },
+    {
+      "symbol": "NASDAQ:BPOP",
+      "name": "POPULAR, INC.",
+      "market": "NASDAQ",
+      "knownIssueId": "BPOP-ROUTE-2026-12-29",
+      "baseline": {
+        "status": "ok",
+        "value": 188.49,
+        "marginOfSafety": 30.26,
+        "pointEstimateAllowed": true,
+        "valuationPath": "owner-funding-consistent",
+        "model": "owner",
+        "comparability": "comparable",
+        "currency": "USD",
+        "warnings": [
+          "GROWTH_ABOVE_RETENTION",
+          "CASH_MIDPOINT",
+          "NORMALIZED_EPS",
+          "CASH_PERIOD_LAG",
+          "PAYOUT_DERIVED"
+        ],
+        "reasons": []
+      },
+      "current": {
+        "status": "refused",
+        "withheldIssueId": "BPOP-ROUTE-2026-12-29"
+      },
+      "sec": {
+        "cik": "0000763901",
+        "secName": "POPULAR, INC.",
+        "sic": "6022",
+        "sicDescription": "State Commercial Banks",
+        "snapshotIssuerCik": "0000763901",
+        "recentFilingCount": 1000,
+        "latestAnnual": {
+          "form": "10-K",
+          "filed": "2026-03-02",
+          "accession": "0001193125-26-085756",
+          "url": "https://www.sec.gov/Archives/edgar/data/763901/000119312526085756/d17859d10k.htm"
+        },
+        "identitySourceUrl": "https://data.sec.gov/submissions/CIK0000763901.json"
+      },
+      "industryEvidence": null,
+      "sicCategories": [
+        "bank-credit"
+      ],
+      "flags": [
+        "KNOWN_FACT_ISSUE",
+        "SIC_BANK_CREDIT_OWNER_ROUTE",
+        "SNAPSHOT_DATA_GAPS"
+      ],
+      "dataGaps": [
+        "revenue_per_share",
+        "operating_income_per_share"
+      ],
+      "routeReviewClass": "withheld-known-issue",
+      "reviewPriority": "high",
+      "queueSource": "baseline-positive-margin-58",
+      "referenceMember": true,
+      "currentDisposition": "withheld-known-issue",
+      "reviewLevel": "primary-source-registered",
+      "reviewStatus": "routing: withheld-pending-source-rebuild",
+      "baselinePressure": {
+        "discountRatePct": 11.04,
+        "growthPct": 13.1422,
+        "terminalGrowthPct": 4,
+        "years": 10,
+        "yearsOfTerminalGrowth": 10,
+        "fundingRoePct": 34.5476
+      },
+      "perShareBasis": {
+        "currency": "USD",
+        "reportingCurrency": "USD",
+        "eps": 10.6013,
+        "tangibleBook": 80.6659,
+        "epsSource": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000763901.json",
+        "unitReconciled": true
+      },
+      "evidenceUrls": [
+        "https://data.sec.gov/submissions/CIK0000763901.json",
+        "https://www.sec.gov/Archives/edgar/data/763901/000076390126000025/bpop-20260930.htm",
+        "https://www.sec.gov/Archives/edgar/data/763901/000119312526085756/d17859d10k.htm"
+      ]
+    },
+    {
+      "symbol": "NASDAQ:CMCSA",
+      "name": "COMCAST CORP",
+      "market": "NASDAQ",
+      "knownIssueId": null,
+      "baseline": {
+        "status": "ok",
+        "value": 93.99,
+        "marginOfSafety": 70.71,
+        "pointEstimateAllowed": true,
+        "valuationPath": "owner-funding-consistent",
+        "model": "owner",
+        "comparability": "comparable",
+        "currency": "USD",
+        "warnings": [
+          "NORMALIZED_EPS",
+          "PERSISTENT_STEP_BASE",
+          "CASH_PERIOD_LAG",
+          "PAYOUT_DERIVED",
+          "BASE_TREND_ADJUSTED"
+        ],
+        "reasons": []
+      },
+      "current": {
+        "status": "ok",
+        "withheldIssueId": null
+      },
+      "sec": {
+        "cik": "0001166691",
+        "secName": "COMCAST CORP",
+        "sic": "4841",
+        "sicDescription": "Cable & Other Pay Television Services",
+        "snapshotIssuerCik": "0001166691",
+        "recentFilingCount": 1003,
+        "latestAnnual": {
+          "form": "10-K",
+          "filed": "2026-02-03",
+          "accession": "0001628280-26-004994",
+          "url": "https://www.sec.gov/Archives/edgar/data/1166691/000162828026004994/cmcsa-20251231.htm"
+        },
+        "identitySourceUrl": "https://data.sec.gov/submissions/CIK0001166691.json"
+      },
+      "industryEvidence": null,
+      "sicCategories": [],
+      "flags": [],
+      "dataGaps": [],
+      "routeReviewClass": "no-machine-route-flag",
+      "reviewPriority": "low",
+      "queueSource": "baseline-positive-margin-58",
+      "referenceMember": true,
+      "currentDisposition": null,
+      "reviewLevel": "machine-screened",
+      "reviewStatus": "no-new-route-flag-in-machine-screen",
+      "baselinePressure": {
+        "discountRatePct": 11.04,
+        "growthPct": 13.1,
+        "terminalGrowthPct": 4,
+        "years": 10,
+        "yearsOfTerminalGrowth": 10,
+        "fundingRoePct": 61.4406
+      },
+      "perShareBasis": {
+        "currency": "USD",
+        "reportingCurrency": "USD",
+        "eps": 4.8703,
+        "tangibleBook": 9.6115,
+        "epsSource": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001166691.json",
+        "unitReconciled": true
+      },
+      "evidenceUrls": [
+        "https://data.sec.gov/submissions/CIK0001166691.json",
+        "https://www.sec.gov/Archives/edgar/data/1166691/000162828026004994/cmcsa-20251231.htm"
+      ]
+    },
+    {
+      "symbol": "NASDAQ:CTSH",
+      "name": "COGNIZANT TECHNOLOGY SOLUTIONS CORPORATION",
+      "market": "NASDAQ",
+      "knownIssueId": null,
+      "baseline": {
+        "status": "ok",
+        "value": 66.47,
+        "marginOfSafety": 8.14,
+        "pointEstimateAllowed": true,
+        "valuationPath": "owner-funding-consistent",
+        "model": "owner",
+        "comparability": "comparable",
+        "currency": "USD",
+        "warnings": [
+          "CASH_PERIOD_LAG",
+          "PAYOUT_DERIVED",
+          "BASE_TREND_ADJUSTED"
+        ],
+        "reasons": []
+      },
+      "current": {
+        "status": "ok",
+        "withheldIssueId": null
+      },
+      "sec": {
+        "cik": "0001058290",
+        "secName": "COGNIZANT TECHNOLOGY SOLUTIONS CORP",
+        "sic": "7371",
+        "sicDescription": "Services-Computer Programming Services",
+        "snapshotIssuerCik": "0001058290",
+        "recentFilingCount": 1002,
+        "latestAnnual": {
+          "form": "10-K",
+          "filed": "2026-02-12",
+          "accession": "0001058290-26-000008",
+          "url": "https://www.sec.gov/Archives/edgar/data/1058290/000105829026000008/ctsh-20251231.htm"
+        },
+        "identitySourceUrl": "https://data.sec.gov/submissions/CIK0001058290.json"
+      },
+      "industryEvidence": null,
+      "sicCategories": [],
+      "flags": [],
+      "dataGaps": [],
+      "routeReviewClass": "no-machine-route-flag",
+      "reviewPriority": "low",
+      "queueSource": "baseline-positive-margin-58",
+      "referenceMember": false,
+      "currentDisposition": null,
+      "reviewLevel": "machine-screened",
+      "reviewStatus": "no-new-route-flag-in-machine-screen",
+      "baselinePressure": {
+        "discountRatePct": 11.04,
+        "growthPct": 6.67,
+        "terminalGrowthPct": 4,
+        "years": 10,
+        "yearsOfTerminalGrowth": 10,
+        "fundingRoePct": 44.4256
+      },
+      "perShareBasis": {
+        "currency": "USD",
+        "reportingCurrency": "USD",
+        "eps": 4.499,
+        "tangibleBook": 13.2761,
+        "epsSource": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001058290.json",
+        "unitReconciled": true
+      },
+      "evidenceUrls": [
+        "https://data.sec.gov/submissions/CIK0001058290.json",
+        "https://www.sec.gov/Archives/edgar/data/1058290/000105829026000008/ctsh-20251231.htm"
+      ]
+    },
+    {
+      "symbol": "NASDAQ:IESC",
+      "name": "IES Holdings, Inc.",
+      "market": "NASDAQ",
+      "knownIssueId": null,
+      "baseline": {
+        "status": "ok",
+        "value": 258.14,
+        "marginOfSafety": 32.1,
+        "pointEstimateAllowed": true,
+        "valuationPath": "owner-funding-consistent",
+        "model": "owner",
+        "comparability": "comparable",
+        "currency": "USD",
+        "warnings": [
+          "CAPPED_GROWTH",
+          "PERSISTENT_STEP_BASE",
+          "PAYOUT_DERIVED",
+          "BASE_TREND_ADJUSTED"
+        ],
+        "reasons": []
+      },
+      "current": {
+        "status": "ok",
+        "withheldIssueId": null
+      },
+      "sec": {
+        "cik": "0001048268",
+        "secName": "IES Holdings, Inc.",
+        "sic": "1731",
+        "sicDescription": "Electrical Work",
+        "snapshotIssuerCik": "0001048268",
+        "recentFilingCount": 1000,
+        "latestAnnual": {
+          "form": "10-K/A",
+          "filed": "2026-12-17",
+          "accession": "0001048268-26-000215",
+          "url": "https://www.sec.gov/Archives/edgar/data/1048268/000104826826000215/iesc-20260930.htm"
+        },
+        "identitySourceUrl": "https://data.sec.gov/submissions/CIK0001048268.json"
+      },
+      "industryEvidence": null,
+      "sicCategories": [],
+      "flags": [],
+      "dataGaps": [],
+      "routeReviewClass": "no-machine-route-flag",
+      "reviewPriority": "low",
+      "queueSource": "baseline-positive-margin-58",
+      "referenceMember": true,
+      "currentDisposition": null,
+      "reviewLevel": "machine-screened",
+      "reviewStatus": "no-new-route-flag-in-machine-screen",
+      "baselinePressure": {
+        "discountRatePct": 11.04,
+        "growthPct": 15,
+        "terminalGrowthPct": 4,
+        "years": 10,
+        "yearsOfTerminalGrowth": 10,
+        "fundingRoePct": 51.9719
+      },
+      "perShareBasis": {
+        "currency": "USD",
+        "reportingCurrency": "USD",
+        "eps": 12.7333,
+        "tangibleBook": 30.4091,
+        "epsSource": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001048268.json",
+        "unitReconciled": true
+      },
+      "evidenceUrls": [
+        "https://data.sec.gov/submissions/CIK0001048268.json",
+        "https://www.sec.gov/Archives/edgar/data/1048268/000104826826000215/iesc-20260930.htm"
+      ]
+    },
+    {
+      "symbol": "NASDAQ:LULU",
+      "name": "lululemon athletica inc.",
+      "market": "NASDAQ",
+      "knownIssueId": null,
+      "baseline": {
+        "status": "ok",
+        "value": 275.06,
+        "marginOfSafety": 63.98,
+        "pointEstimateAllowed": true,
+        "valuationPath": "owner-funding-consistent",
+        "model": "owner",
+        "comparability": "comparable",
+        "currency": "USD",
+        "warnings": [
+          "CAPPED_GROWTH",
+          "PERSISTENT_STEP_BASE",
+          "CASH_PERIOD_LAG",
+          "PAYOUT_DERIVED",
+          "BASE_TREND_ADJUSTED"
+        ],
+        "reasons": []
+      },
+      "current": {
+        "status": "ok",
+        "withheldIssueId": null
+      },
+      "sec": {
+        "cik": "0001397187",
+        "secName": "lululemon athletica inc.",
+        "sic": "2300",
+        "sicDescription": "Apparel & Other Finishd Prods of  Fabrics & Similar Matl",
+        "snapshotIssuerCik": "0001397187",
+        "recentFilingCount": 1001,
+        "latestAnnual": {
+          "form": "10-K",
+          "filed": "2026-03-17",
+          "accession": "0001397187-26-000020",
+          "url": "https://www.sec.gov/Archives/edgar/data/1397187/000139718726000020/lulu-20260201.htm"
+        },
+        "identitySourceUrl": "https://data.sec.gov/submissions/CIK0001397187.json"
+      },
+      "industryEvidence": null,
+      "sicCategories": [],
+      "flags": [],
+      "dataGaps": [],
+      "routeReviewClass": "no-machine-route-flag",
+      "reviewPriority": "low",
+      "queueSource": "baseline-positive-margin-58",
+      "referenceMember": true,
+      "currentDisposition": null,
+      "reviewLevel": "machine-screened",
+      "reviewStatus": "no-new-route-flag-in-machine-screen",
+      "baselinePressure": {
+        "discountRatePct": 11.04,
+        "growthPct": 15,
+        "terminalGrowthPct": 4,
+        "years": 10,
+        "yearsOfTerminalGrowth": 10,
+        "fundingRoePct": 36.3721
+      },
+      "perShareBasis": {
+        "currency": "USD",
+        "reportingCurrency": "USD",
+        "eps": 14.3765,
+        "tangibleBook": 40.0666,
+        "epsSource": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001397187.json",
+        "unitReconciled": true
+      },
+      "evidenceUrls": [
+        "https://data.sec.gov/submissions/CIK0001397187.json",
+        "https://www.sec.gov/Archives/edgar/data/1397187/000139718726000020/lulu-20260201.htm"
+      ]
+    },
+    {
+      "symbol": "NASDAQ:PCAR",
+      "name": "PACCAR Inc",
+      "market": "NASDAQ",
+      "knownIssueId": null,
+      "baseline": {
+        "status": "ok",
+        "value": 112.09,
+        "marginOfSafety": 4.13,
+        "pointEstimateAllowed": true,
+        "valuationPath": "owner-funding-consistent",
+        "model": "owner",
+        "comparability": "comparable",
+        "currency": "USD",
+        "warnings": [
+          "CASH_DIVERGENCE",
+          "CASH_PERIOD_LAG",
+          "PAYOUT_DERIVED",
+          "BASE_TREND_ADJUSTED"
+        ],
+        "reasons": []
+      },
+      "current": {
+        "status": "ok",
+        "withheldIssueId": null
+      },
+      "sec": {
+        "cik": "0000075362",
+        "secName": "PACCAR INC",
+        "sic": "3711",
+        "sicDescription": "Motor Vehicles & Passenger Car Bodies",
+        "snapshotIssuerCik": "0000075362",
+        "recentFilingCount": 1000,
+        "latestAnnual": {
+          "form": "10-K",
+          "filed": "2026-02-18",
+          "accession": "0001193125-26-057025",
+          "url": "https://www.sec.gov/Archives/edgar/data/75362/000119312526057025/pcar-20251231.htm"
+        },
+        "identitySourceUrl": "https://data.sec.gov/submissions/CIK0000075362.json"
+      },
+      "industryEvidence": null,
+      "sicCategories": [],
+      "flags": [
+        "SNAPSHOT_DATA_GAPS"
+      ],
+      "dataGaps": [
+        "operating_income_per_share"
+      ],
+      "routeReviewClass": "no-machine-route-flag",
+      "reviewPriority": "low",
+      "queueSource": "baseline-positive-margin-58",
+      "referenceMember": false,
+      "currentDisposition": null,
+      "reviewLevel": "machine-screened",
+      "reviewStatus": "no-new-route-flag-in-machine-screen",
+      "baselinePressure": {
+        "discountRatePct": 11.04,
+        "growthPct": 12.52,
+        "terminalGrowthPct": 4,
+        "years": 10,
+        "yearsOfTerminalGrowth": 10,
+        "fundingRoePct": 31.5403
+      },
+      "perShareBasis": {
+        "currency": "USD",
+        "reportingCurrency": "USD",
+        "eps": 6.5601,
+        "tangibleBook": 36.3512,
+        "epsSource": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000075362.json",
+        "unitReconciled": true
+      },
+      "evidenceUrls": [
+        "https://data.sec.gov/submissions/CIK0000075362.json",
+        "https://www.sec.gov/Archives/edgar/data/75362/000119312526057025/pcar-20251231.htm"
+      ]
+    },
+    {
+      "symbol": "NASDAQ:URBN",
+      "name": "Urban Outfitters, Inc.",
+      "market": "NASDAQ",
+      "knownIssueId": null,
+      "baseline": {
+        "status": "ok",
+        "value": 75.59,
+        "marginOfSafety": 9.42,
+        "pointEstimateAllowed": true,
+        "valuationPath": "owner-funding-consistent",
+        "model": "owner",
+        "comparability": "comparable",
+        "currency": "USD",
+        "warnings": [
+          "NORMALIZED_EPS",
+          "PERSISTENT_STEP_BASE",
+          "PAYOUT_DERIVED",
+          "BASE_TREND_ADJUSTED"
+        ],
+        "reasons": []
+      },
+      "current": {
+        "status": "ok",
+        "withheldIssueId": null
+      },
+      "sec": {
+        "cik": "0000912615",
+        "secName": "URBAN OUTFITTERS INC",
+        "sic": "5651",
+        "sicDescription": "Retail-Family Clothing Stores",
+        "snapshotIssuerCik": "0000912615",
+        "recentFilingCount": 1000,
+        "latestAnnual": {
+          "form": "10-K",
+          "filed": "2026-04-01",
+          "accession": "0001193125-26-137916",
+          "url": "https://www.sec.gov/Archives/edgar/data/912615/000119312526137916/urbn-20260131.htm"
+        },
+        "identitySourceUrl": "https://data.sec.gov/submissions/CIK0000912615.json"
+      },
+      "industryEvidence": null,
+      "sicCategories": [],
+      "flags": [],
+      "dataGaps": [],
+      "routeReviewClass": "no-machine-route-flag",
+      "reviewPriority": "low",
+      "queueSource": "baseline-positive-margin-58",
+      "referenceMember": false,
+      "currentDisposition": null,
+      "reviewLevel": "machine-screened",
+      "reviewStatus": "no-new-route-flag-in-machine-screen",
+      "baselinePressure": {
+        "discountRatePct": 11.04,
+        "growthPct": 11.76,
+        "terminalGrowthPct": 4,
+        "years": 10,
+        "yearsOfTerminalGrowth": 10,
+        "fundingRoePct": 30.2335
+      },
+      "perShareBasis": {
+        "currency": "USD",
+        "reportingCurrency": "USD",
+        "eps": 4.5787,
+        "tangibleBook": 30.6648,
+        "epsSource": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000912615.json",
+        "unitReconciled": true
+      },
+      "evidenceUrls": [
+        "https://data.sec.gov/submissions/CIK0000912615.json",
+        "https://www.sec.gov/Archives/edgar/data/912615/000119312526137916/urbn-20260131.htm"
+      ]
+    },
+    {
+      "symbol": "NASDAQ:WTFC",
+      "name": "WINTRUST FINANCIAL CORP",
+      "market": "NASDAQ",
+      "knownIssueId": "WTFC-ROUTE-2026-12-29",
+      "baseline": {
+        "status": "ok",
+        "value": 154.55,
+        "marginOfSafety": 15.04,
+        "pointEstimateAllowed": true,
+        "valuationPath": "owner-funding-consistent",
+        "model": "owner",
+        "comparability": "comparable",
+        "currency": "USD",
+        "warnings": [
+          "GROWTH_ABOVE_RETENTION",
+          "CASH_DIVERGENCE",
+          "CASH_PERIOD_LAG",
+          "PAYOUT_DERIVED",
+          "BASE_TREND_ADJUSTED"
+        ],
+        "reasons": []
+      },
+      "current": {
+        "status": "refused",
+        "withheldIssueId": "WTFC-ROUTE-2026-12-29"
+      },
+      "sec": {
+        "cik": "0001015328",
+        "secName": "WINTRUST FINANCIAL CORP",
+        "sic": "6022",
+        "sicDescription": "State Commercial Banks",
+        "snapshotIssuerCik": "0001015328",
+        "recentFilingCount": 1000,
+        "latestAnnual": {
+          "form": "10-K",
+          "filed": "2026-02-26",
+          "accession": "0001015328-26-000007",
+          "url": "https://www.sec.gov/Archives/edgar/data/1015328/000101532826000007/wtfc-20251231.htm"
+        },
+        "identitySourceUrl": "https://data.sec.gov/submissions/CIK0001015328.json"
+      },
+      "industryEvidence": null,
+      "sicCategories": [
+        "bank-credit"
+      ],
+      "flags": [
+        "KNOWN_FACT_ISSUE",
+        "SIC_BANK_CREDIT_OWNER_ROUTE",
+        "SNAPSHOT_DATA_GAPS"
+      ],
+      "dataGaps": [
+        "operating_income_per_share"
+      ],
+      "routeReviewClass": "withheld-known-issue",
+      "reviewPriority": "high",
+      "queueSource": "baseline-positive-margin-58",
+      "referenceMember": true,
+      "currentDisposition": "withheld-known-issue",
+      "reviewLevel": "primary-source-registered",
+      "reviewStatus": "routing: withheld-pending-source-rebuild",
+      "baselinePressure": {
+        "discountRatePct": 11.04,
+        "growthPct": 11.4793,
+        "terminalGrowthPct": 4,
+        "years": 10,
+        "yearsOfTerminalGrowth": 10,
+        "fundingRoePct": 19.4646
+      },
+      "perShareBasis": {
+        "currency": "USD",
+        "reportingCurrency": "USD",
+        "eps": 10.7579,
+        "tangibleBook": 93.716,
+        "epsSource": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001015328.json",
+        "unitReconciled": true
+      },
+      "evidenceUrls": [
+        "https://data.sec.gov/submissions/CIK0001015328.json",
+        "https://www.sec.gov/Archives/edgar/data/1015328/000101532826000007/wtfc-20251231.htm"
+      ]
+    },
+    {
+      "symbol": "NYSE:AGCO",
+      "name": "AGCO CORP /DE",
+      "market": "NYSE",
+      "knownIssueId": null,
+      "baseline": {
+        "status": "ok",
+        "value": 132.62,
+        "marginOfSafety": 25.03,
+        "pointEstimateAllowed": true,
+        "valuationPath": "owner-funding-consistent",
+        "model": "owner",
+        "comparability": "comparable",
+        "currency": "USD",
+        "warnings": [
+          "NORMALIZED_EPS",
+          "CASH_PERIOD_LAG",
+          "PAYOUT_DERIVED"
+        ],
+        "reasons": []
+      },
+      "current": {
+        "status": "ok",
+        "withheldIssueId": null
+      },
+      "sec": {
+        "cik": "0000880266",
+        "secName": "AGCO CORP /DE",
+        "sic": "3523",
+        "sicDescription": "Farm Machinery & Equipment",
+        "snapshotIssuerCik": "0000880266",
+        "recentFilingCount": 1000,
+        "latestAnnual": {
+          "form": "10-K",
+          "filed": "2026-02-13",
+          "accession": "0000880266-26-000010",
+          "url": "https://www.sec.gov/Archives/edgar/data/880266/000088026626000010/agco-20251231.htm"
+        },
+        "identitySourceUrl": "https://data.sec.gov/submissions/CIK0000880266.json"
+      },
+      "industryEvidence": null,
+      "sicCategories": [],
+      "flags": [],
+      "dataGaps": [],
+      "routeReviewClass": "no-machine-route-flag",
+      "reviewPriority": "low",
+      "queueSource": "baseline-positive-margin-58",
+      "referenceMember": true,
+      "currentDisposition": null,
+      "reviewLevel": "machine-screened",
+      "reviewStatus": "no-new-route-flag-in-machine-screen",
+      "baselinePressure": {
+        "discountRatePct": 11.04,
+        "growthPct": 11.53,
+        "terminalGrowthPct": 4,
+        "years": 10,
+        "yearsOfTerminalGrowth": 10,
+        "fundingRoePct": 65.819
+      },
+      "perShareBasis": {
+        "currency": "USD",
+        "reportingCurrency": "USD",
+        "eps": 7.2313,
+        "tangibleBook": 22.8416,
+        "epsSource": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000880266.json",
+        "unitReconciled": true
+      },
+      "evidenceUrls": [
+        "https://data.sec.gov/submissions/CIK0000880266.json",
+        "https://www.sec.gov/Archives/edgar/data/880266/000088026626000010/agco-20251231.htm"
+      ]
+    },
+    {
+      "symbol": "NYSE:ANF",
+      "name": "Abercrombie & Fitch Co.",
+      "market": "NYSE",
+      "knownIssueId": null,
+      "baseline": {
+        "status": "ok",
+        "value": 226.86,
+        "marginOfSafety": 14.91,
+        "pointEstimateAllowed": true,
+        "valuationPath": "owner-funding-consistent",
+        "model": "owner",
+        "comparability": "comparable",
+        "currency": "USD",
+        "warnings": [
+          "CAPPED_GROWTH",
+          "PERSISTENT_STEP_BASE",
+          "PAYOUT_DERIVED",
+          "BASE_TREND_ADJUSTED"
+        ],
+        "reasons": []
+      },
+      "current": {
+        "status": "ok",
+        "withheldIssueId": null
+      },
+      "sec": {
+        "cik": "0001018840",
+        "secName": "ABERCROMBIE & FITCH CO /DE/",
+        "sic": "5651",
+        "sicDescription": "Retail-Family Clothing Stores",
+        "snapshotIssuerCik": "0001018840",
+        "recentFilingCount": 1002,
+        "latestAnnual": {
+          "form": "10-K",
+          "filed": "2026-03-26",
+          "accession": "0001018840-26-000012",
+          "url": "https://www.sec.gov/Archives/edgar/data/1018840/000101884026000012/anf-20260131.htm"
+        },
+        "identitySourceUrl": "https://data.sec.gov/submissions/CIK0001018840.json"
+      },
+      "industryEvidence": null,
+      "sicCategories": [],
+      "flags": [],
+      "dataGaps": [],
+      "routeReviewClass": "no-machine-route-flag",
+      "reviewPriority": "low",
+      "queueSource": "baseline-positive-margin-58",
+      "referenceMember": false,
+      "currentDisposition": null,
+      "reviewLevel": "machine-screened",
+      "reviewStatus": "no-new-route-flag-in-machine-screen",
+      "baselinePressure": {
+        "discountRatePct": 11.04,
+        "growthPct": 15,
+        "terminalGrowthPct": 4,
+        "years": 10,
+        "yearsOfTerminalGrowth": 10,
+        "fundingRoePct": 87.7971
+      },
+      "perShareBasis": {
+        "currency": "USD",
+        "reportingCurrency": "USD",
+        "eps": 10.6218,
+        "tangibleBook": 28.9606,
+        "epsSource": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001018840.json",
+        "unitReconciled": true
+      },
+      "evidenceUrls": [
+        "https://data.sec.gov/submissions/CIK0001018840.json",
+        "https://www.sec.gov/Archives/edgar/data/1018840/000101884026000012/anf-20260131.htm"
+      ]
+    },
+    {
+      "symbol": "NYSE:CF",
+      "name": "CF INDUSTRIES HOLDINGS, INC.",
+      "market": "NYSE",
+      "knownIssueId": null,
+      "baseline": {
+        "status": "ok",
+        "value": 160.2,
+        "marginOfSafety": 30.36,
+        "pointEstimateAllowed": true,
+        "valuationPath": "owner-funding-consistent",
+        "model": "owner",
+        "comparability": "comparable",
+        "currency": "USD",
+        "warnings": [
+          "CASH_DIVERGENCE",
+          "NORMALIZED_EPS",
+          "CASH_PERIOD_LAG",
+          "PAYOUT_DERIVED",
+          "BASE_TREND_ADJUSTED"
+        ],
+        "reasons": []
+      },
+      "current": {
+        "status": "ok",
+        "withheldIssueId": null
+      },
+      "sec": {
+        "cik": "0001324404",
+        "secName": "CF Industries Holdings, Inc.",
+        "sic": "2870",
+        "sicDescription": "Agricultural Chemicals",
+        "snapshotIssuerCik": "0001324404",
+        "recentFilingCount": 1001,
+        "latestAnnual": {
+          "form": "10-K",
+          "filed": "2026-02-25",
+          "accession": "0001324404-26-000007",
+          "url": "https://www.sec.gov/Archives/edgar/data/1324404/000132440426000007/cf-20251231.htm"
+        },
+        "identitySourceUrl": "https://data.sec.gov/submissions/CIK0001324404.json"
+      },
+      "industryEvidence": null,
+      "sicCategories": [],
+      "flags": [],
+      "dataGaps": [],
+      "routeReviewClass": "no-machine-route-flag",
+      "reviewPriority": "low",
+      "queueSource": "baseline-positive-margin-58",
+      "referenceMember": true,
+      "currentDisposition": null,
+      "reviewLevel": "machine-screened",
+      "reviewStatus": "no-new-route-flag-in-machine-screen",
+      "baselinePressure": {
+        "discountRatePct": 11.04,
+        "growthPct": 11.72,
+        "terminalGrowthPct": 4,
+        "years": 10,
+        "yearsOfTerminalGrowth": 10,
+        "fundingRoePct": 49.5796
+      },
+      "perShareBasis": {
+        "currency": "USD",
+        "reportingCurrency": "USD",
+        "eps": 8.9412,
+        "tangibleBook": 29.6486,
+        "epsSource": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001324404.json",
+        "unitReconciled": true
+      },
+      "evidenceUrls": [
+        "https://data.sec.gov/submissions/CIK0001324404.json",
+        "https://www.sec.gov/Archives/edgar/data/1324404/000132440426000007/cf-20251231.htm"
+      ]
+    },
+    {
+      "symbol": "NYSE:DECK",
+      "name": "DECKERS OUTDOOR CORP",
+      "market": "NYSE",
+      "knownIssueId": null,
+      "baseline": {
+        "status": "ok",
+        "value": 141.7,
+        "marginOfSafety": 47.13,
+        "pointEstimateAllowed": true,
+        "valuationPath": "owner-funding-consistent",
+        "model": "owner",
+        "comparability": "comparable",
+        "currency": "USD",
+        "warnings": [
+          "CAPPED_GROWTH",
+          "PERSISTENT_STEP_BASE",
+          "CASH_PERIOD_LAG",
+          "PAYOUT_DERIVED",
+          "BASE_TREND_ADJUSTED"
+        ],
+        "reasons": []
+      },
+      "current": {
+        "status": "ok",
+        "withheldIssueId": null
+      },
+      "sec": {
+        "cik": "0000910521",
+        "secName": "DECKERS OUTDOOR CORP",
+        "sic": "3021",
+        "sicDescription": "Rubber & Plastics Footwear",
+        "snapshotIssuerCik": "0000910521",
+        "recentFilingCount": 1000,
+        "latestAnnual": {
+          "form": "10-K",
+          "filed": "2026-05-22",
+          "accession": "0001628280-26-037664",
+          "url": "https://www.sec.gov/Archives/edgar/data/910521/000162828026037664/deck-20260331.htm"
+        },
+        "identitySourceUrl": "https://data.sec.gov/submissions/CIK0000910521.json"
+      },
+      "industryEvidence": null,
+      "sicCategories": [],
+      "flags": [],
+      "dataGaps": [],
+      "routeReviewClass": "no-machine-route-flag",
+      "reviewPriority": "low",
+      "queueSource": "baseline-positive-margin-58",
+      "referenceMember": true,
+      "currentDisposition": null,
+      "reviewLevel": "machine-screened",
+      "reviewStatus": "no-new-route-flag-in-machine-screen",
+      "baselinePressure": {
+        "discountRatePct": 11.04,
+        "growthPct": 15,
+        "terminalGrowthPct": 4,
+        "years": 10,
+        "yearsOfTerminalGrowth": 10,
+        "fundingRoePct": 60.3692
+      },
+      "perShareBasis": {
+        "currency": "USD",
+        "reportingCurrency": "USD",
+        "eps": 6.8645,
+        "tangibleBook": 16.9405,
+        "epsSource": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000910521.json",
+        "unitReconciled": true
+      },
+      "evidenceUrls": [
+        "https://data.sec.gov/submissions/CIK0000910521.json",
+        "https://www.sec.gov/Archives/edgar/data/910521/000162828026037664/deck-20260331.htm"
+      ]
+    },
+    {
+      "symbol": "NYSE:DKS",
+      "name": "DICK’S SPORTING GOODS, INC.",
+      "market": "NYSE",
+      "knownIssueId": null,
+      "baseline": {
+        "status": "ok",
+        "value": 164.24,
+        "marginOfSafety": 23.54,
+        "pointEstimateAllowed": true,
+        "valuationPath": "owner-funding-consistent",
+        "model": "owner",
+        "comparability": "comparable",
+        "currency": "USD",
+        "warnings": [
+          "CASH_MIDPOINT",
+          "CASH_PERIOD_LAG",
+          "PAYOUT_DERIVED",
+          "REINVESTMENT_QUALITY"
+        ],
+        "reasons": []
+      },
+      "current": {
+        "status": "ok",
+        "withheldIssueId": null
+      },
+      "sec": {
+        "cik": "0001089063",
+        "secName": "DICK'S SPORTING GOODS, INC.",
+        "sic": "5940",
+        "sicDescription": "Retail-Miscellaneous Shopping Goods Stores",
+        "snapshotIssuerCik": "0001089063",
+        "recentFilingCount": 1001,
+        "latestAnnual": {
+          "form": "10-K",
+          "filed": "2026-03-27",
+          "accession": "0001089063-26-000007",
+          "url": "https://www.sec.gov/Archives/edgar/data/1089063/000108906326000007/dks-20260131.htm"
+        },
+        "identitySourceUrl": "https://data.sec.gov/submissions/CIK0001089063.json"
+      },
+      "industryEvidence": null,
+      "sicCategories": [],
+      "flags": [],
+      "dataGaps": [],
+      "routeReviewClass": "no-machine-route-flag",
+      "reviewPriority": "low",
+      "queueSource": "baseline-positive-margin-58",
+      "referenceMember": true,
+      "currentDisposition": null,
+      "reviewLevel": "machine-screened",
+      "reviewStatus": "no-new-route-flag-in-machine-screen",
+      "baselinePressure": {
+        "discountRatePct": 11.04,
+        "growthPct": 11.75,
+        "terminalGrowthPct": 4,
+        "years": 10,
+        "yearsOfTerminalGrowth": 10,
+        "fundingRoePct": 17.5153
+      },
+      "perShareBasis": {
+        "currency": "USD",
+        "reportingCurrency": "USD",
+        "eps": 11.868,
+        "tangibleBook": 45.8928,
+        "epsSource": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001089063.json",
+        "unitReconciled": true
+      },
+      "evidenceUrls": [
+        "https://data.sec.gov/submissions/CIK0001089063.json",
+        "https://www.sec.gov/Archives/edgar/data/1089063/000108906326000007/dks-20260131.htm"
+      ]
+    },
+    {
+      "symbol": "NYSE:DVN",
+      "name": "DEVON ENERGY CORP/DE",
+      "market": "NYSE",
+      "knownIssueId": null,
+      "baseline": {
+        "status": "ok",
+        "value": 59.06,
+        "marginOfSafety": 26.5,
+        "pointEstimateAllowed": true,
+        "valuationPath": "owner-funding-consistent",
+        "model": "owner",
+        "comparability": "comparable",
+        "currency": "USD",
+        "warnings": [
+          "REGIME_UNCERTAIN",
+          "CASH_PERIOD_LAG",
+          "PAYOUT_DERIVED",
+          "BASE_TREND_ADJUSTED"
+        ],
+        "reasons": []
+      },
+      "current": {
+        "status": "ok",
+        "withheldIssueId": null
+      },
+      "sec": {
+        "cik": "0001090012",
+        "secName": "DEVON ENERGY CORP/DE",
+        "sic": "1311",
+        "sicDescription": "Crude Petroleum & Natural Gas",
+        "snapshotIssuerCik": "0001090012",
+        "recentFilingCount": 1000,
+        "latestAnnual": {
+          "form": "10-K/A",
+          "filed": "2026-04-21",
+          "accession": "0001104659-26-046005",
+          "url": "https://www.sec.gov/Archives/edgar/data/1090012/000110465926046005/tmb-20251231x10ka.htm"
+        },
+        "identitySourceUrl": "https://data.sec.gov/submissions/CIK0001090012.json"
+      },
+      "industryEvidence": null,
+      "sicCategories": [],
+      "flags": [
+        "SNAPSHOT_DATA_GAPS"
+      ],
+      "dataGaps": [
+        "operating_income_per_share"
+      ],
+      "routeReviewClass": "no-machine-route-flag",
+      "reviewPriority": "low",
+      "queueSource": "baseline-positive-margin-58",
+      "referenceMember": true,
+      "currentDisposition": null,
+      "reviewLevel": "machine-screened",
+      "reviewStatus": "no-new-route-flag-in-machine-screen",
+      "baselinePressure": {
+        "discountRatePct": 11.04,
+        "growthPct": 0,
+        "terminalGrowthPct": 4,
+        "years": 10,
+        "yearsOfTerminalGrowth": 10,
+        "fundingRoePct": 65.1449
+      },
+      "perShareBasis": {
+        "currency": "USD",
+        "reportingCurrency": "USD",
+        "eps": 4.944,
+        "tangibleBook": 23.3412,
+        "epsSource": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001090012.json",
+        "unitReconciled": true
+      },
+      "evidenceUrls": [
+        "https://data.sec.gov/submissions/CIK0001090012.json",
+        "https://www.sec.gov/Archives/edgar/data/1090012/000110465926046005/tmb-20251231x10ka.htm"
+      ]
+    },
+    {
+      "symbol": "NYSE:ELV",
+      "name": "Elevance Health, Inc.",
+      "market": "NYSE",
+      "knownIssueId": "ELV-ROUTE-2026-12-30",
+      "baseline": {
+        "status": "ok",
+        "value": 390.52,
+        "marginOfSafety": 0.1,
+        "pointEstimateAllowed": true,
+        "valuationPath": "owner-funding-consistent",
+        "model": "owner",
+        "comparability": "comparable",
+        "currency": "USD",
+        "warnings": [
+          "CASH_PERIOD_LAG",
+          "PAYOUT_DERIVED",
+          "REINVESTMENT_QUALITY"
+        ],
+        "reasons": []
+      },
+      "current": {
+        "status": "refused",
+        "withheldIssueId": "ELV-ROUTE-2026-12-30"
+      },
+      "sec": {
+        "cik": "0001156039",
+        "secName": "Elevance Health, Inc.",
+        "sic": "6324",
+        "sicDescription": "Hospital & Medical Service Plans",
+        "snapshotIssuerCik": "0001156039",
+        "recentFilingCount": 1000,
+        "latestAnnual": {
+          "form": "10-K",
+          "filed": "2026-02-06",
+          "accession": "0001156039-26-000013",
+          "url": "https://www.sec.gov/Archives/edgar/data/1156039/000115603926000013/elv-20251231.htm"
+        },
+        "identitySourceUrl": "https://data.sec.gov/submissions/CIK0001156039.json"
+      },
+      "industryEvidence": null,
+      "sicCategories": [
+        "insurance-carrier"
+      ],
+      "flags": [
+        "KNOWN_FACT_ISSUE",
+        "SIC_INSURANCE_CARRIER_OWNER_ROUTE"
+      ],
+      "dataGaps": [],
+      "routeReviewClass": "withheld-known-issue",
+      "reviewPriority": "high",
+      "queueSource": "baseline-positive-margin-58",
+      "referenceMember": false,
+      "currentDisposition": "withheld-known-issue",
+      "reviewLevel": "primary-source-registered",
+      "reviewStatus": "routing: withheld-pending-source-rebuild",
+      "baselinePressure": {
+        "discountRatePct": 11.04,
+        "growthPct": 6.99,
+        "terminalGrowthPct": 4,
+        "years": 10,
+        "yearsOfTerminalGrowth": 10,
+        "fundingRoePct": 65.4624
+      },
+      "perShareBasis": {
+        "currency": "USD",
+        "reportingCurrency": "USD",
+        "eps": 25.196,
+        "tangibleBook": 19.3143,
+        "epsSource": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001156039.json",
+        "unitReconciled": true
+      },
+      "evidenceUrls": [
+        "https://data.sec.gov/submissions/CIK0001156039.json",
+        "https://www.sec.gov/Archives/edgar/data/1156039/000115603926000013/elv-20251231.htm"
+      ]
+    },
+    {
+      "symbol": "NYSE:INGR",
+      "name": "INGREDION INCORPORATED",
+      "market": "NYSE",
+      "knownIssueId": null,
+      "baseline": {
+        "status": "ok",
+        "value": 162.82,
+        "marginOfSafety": 46.28,
+        "pointEstimateAllowed": true,
+        "valuationPath": "owner-funding-consistent",
+        "model": "owner",
+        "comparability": "comparable",
+        "currency": "USD",
+        "warnings": [
+          "CASH_PERIOD_LAG",
+          "PAYOUT_DERIVED",
+          "BASE_TREND_ADJUSTED"
+        ],
+        "reasons": []
+      },
+      "current": {
+        "status": "ok",
+        "withheldIssueId": null
+      },
+      "sec": {
+        "cik": "0001046257",
+        "secName": "Ingredion Inc",
+        "sic": "2040",
+        "sicDescription": "Grain Mill Products",
+        "snapshotIssuerCik": "0001046257",
+        "recentFilingCount": 1004,
+        "latestAnnual": {
+          "form": "10-K",
+          "filed": "2026-02-17",
+          "accession": "0001628280-26-008603",
+          "url": "https://www.sec.gov/Archives/edgar/data/1046257/000162828026008603/ingr-20251231.htm"
+        },
+        "identitySourceUrl": "https://data.sec.gov/submissions/CIK0001046257.json"
+      },
+      "industryEvidence": null,
+      "sicCategories": [],
+      "flags": [],
+      "dataGaps": [],
+      "routeReviewClass": "no-machine-route-flag",
+      "reviewPriority": "low",
+      "queueSource": "baseline-positive-margin-58",
+      "referenceMember": true,
+      "currentDisposition": null,
+      "reviewLevel": "machine-screened",
+      "reviewStatus": "no-new-route-flag-in-machine-screen",
+      "baselinePressure": {
+        "discountRatePct": 11.04,
+        "growthPct": 6.12,
+        "terminalGrowthPct": 4,
+        "years": 10,
+        "yearsOfTerminalGrowth": 10,
+        "fundingRoePct": 26.9842
+      },
+      "perShareBasis": {
+        "currency": "USD",
+        "reportingCurrency": "USD",
+        "eps": 12.1084,
+        "tangibleBook": 46.089,
+        "epsSource": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001046257.json",
+        "unitReconciled": true
+      },
+      "evidenceUrls": [
+        "https://data.sec.gov/submissions/CIK0001046257.json",
+        "https://www.sec.gov/Archives/edgar/data/1046257/000162828026008603/ingr-20251231.htm"
+      ]
+    },
+    {
+      "symbol": "NYSE:JXN",
+      "name": "Jackson Financial Inc.",
+      "market": "NYSE",
+      "knownIssueId": null,
+      "baseline": {
+        "status": "ok",
+        "value": 148.39,
+        "marginOfSafety": 23.22,
+        "pointEstimateAllowed": true,
+        "valuationPath": "residual-income",
+        "model": "residual",
+        "comparability": "comparable",
+        "currency": "USD",
+        "warnings": [
+          "SHORT_HISTORY",
+          "NO_WINDOW_ZERO_START",
+          "NORMALIZED_EPS",
+          "LIFE_BOOK_QUALITY",
+          "CASH_PERIOD_LAG"
+        ],
+        "reasons": []
+      },
+      "current": {
+        "status": "ok",
+        "withheldIssueId": null
+      },
+      "sec": {
+        "cik": "0001822993",
+        "secName": "Jackson Financial Inc.",
+        "sic": "6311",
+        "sicDescription": "Life Insurance",
+        "snapshotIssuerCik": "0001822993",
+        "recentFilingCount": 863,
+        "latestAnnual": {
+          "form": "10-K",
+          "filed": "2026-02-24",
+          "accession": "0001822993-26-000022",
+          "url": "https://www.sec.gov/Archives/edgar/data/1822993/000182299326000022/jxn-20251231.htm"
+        },
+        "identitySourceUrl": "https://data.sec.gov/submissions/CIK0001822993.json"
+      },
+      "industryEvidence": {
+        "industry": "life-insurance",
+        "financial": true,
+        "life": true,
+        "source": "https://www.sec.gov/Archives/edgar/data/1822993/000182299326000022/jxn-20251231.htm"
+      },
+      "sicCategories": [
+        "insurance-carrier"
+      ],
+      "flags": [
+        "EQUITY_BRIDGE_NOT_VERIFIED",
+        "SNAPSHOT_DATA_GAPS"
+      ],
+      "dataGaps": [
+        "free_cash_flow_per_share",
+        "operating_income_per_share"
+      ],
+      "routeReviewClass": "equity-bridge-pending",
+      "reviewPriority": "medium",
+      "queueSource": "baseline-positive-margin-58",
+      "referenceMember": true,
+      "currentDisposition": null,
+      "reviewLevel": "machine-screened",
+      "reviewStatus": "no-new-route-flag-in-machine-screen",
+      "baselinePressure": {
+        "discountRatePct": 11.04,
+        "growthPct": 0,
+        "terminalGrowthPct": 4,
+        "years": 10,
+        "yearsOfTerminalGrowth": 10,
+        "fundingRoePct": 11.6422
+      },
+      "perShareBasis": {
+        "currency": "USD",
+        "reportingCurrency": "USD",
+        "eps": 16.914,
+        "tangibleBook": 145.2812,
+        "epsSource": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001822993.json",
+        "unitReconciled": true
+      },
+      "evidenceUrls": [
+        "https://data.sec.gov/submissions/CIK0001822993.json",
+        "https://www.sec.gov/Archives/edgar/data/1822993/000182299326000022/jxn-20251231.htm"
+      ]
+    },
+    {
+      "symbol": "NYSE:KGC",
+      "name": "KINROSS GOLD CORP",
+      "market": "NYSE",
+      "knownIssueId": null,
+      "baseline": {
+        "status": "ok",
+        "value": 24.13,
+        "marginOfSafety": 23.21,
+        "pointEstimateAllowed": true,
+        "valuationPath": "owner-funding-consistent",
+        "model": "owner",
+        "comparability": "comparable",
+        "currency": "USD",
+        "warnings": [
+          "STALE_DATA",
+          "NORMALIZED_EPS",
+          "PERSISTENT_STEP_BASE",
+          "PAYOUT_DERIVED"
+        ],
+        "reasons": []
+      },
+      "current": {
+        "status": "ok",
+        "withheldIssueId": null
+      },
+      "sec": {
+        "cik": "0000701818",
+        "secName": "KINROSS GOLD CORP",
+        "sic": "1040",
+        "sicDescription": "Gold and Silver Ores",
+        "snapshotIssuerCik": "0000701818",
+        "recentFilingCount": 1000,
+        "latestAnnual": {
+          "form": "40-F",
+          "filed": "2026-03-26",
+          "accession": "0001104659-26-035268",
+          "url": "https://www.sec.gov/Archives/edgar/data/701818/000110465926035268/kgc-20251231x40f.htm"
+        },
+        "identitySourceUrl": "https://data.sec.gov/submissions/CIK0000701818.json"
+      },
+      "industryEvidence": {
+        "industry": "mining",
+        "financial": false,
+        "source": "https://www.sec.gov/Archives/edgar/data/701818/000110465926035268/kgc-20251231x40f.htm"
+      },
+      "sicCategories": [],
+      "flags": [
+        "SNAPSHOT_DATA_GAPS"
+      ],
+      "dataGaps": [
+        "revenue_per_share"
+      ],
+      "routeReviewClass": "no-machine-route-flag",
+      "reviewPriority": "low",
+      "queueSource": "baseline-positive-margin-58",
+      "referenceMember": true,
+      "currentDisposition": null,
+      "reviewLevel": "machine-screened",
+      "reviewStatus": "no-new-route-flag-in-machine-screen",
+      "baselinePressure": {
+        "discountRatePct": 11.04,
+        "growthPct": 12.97,
+        "terminalGrowthPct": 4,
+        "years": 10,
+        "yearsOfTerminalGrowth": 10,
+        "fundingRoePct": 49.4252
+      },
+      "perShareBasis": {
+        "currency": "USD",
+        "reportingCurrency": "USD",
+        "eps": 1.2883,
+        "tangibleBook": 7.0031,
+        "epsSource": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000701818.json",
+        "unitReconciled": true
+      },
+      "evidenceUrls": [
+        "https://data.sec.gov/submissions/CIK0000701818.json",
+        "https://www.sec.gov/Archives/edgar/data/701818/000110465926035268/kgc-20251231x40f.htm"
+      ]
+    },
+    {
+      "symbol": "NYSE:LNC",
+      "name": "LINCOLN NATIONAL CORPORATION",
+      "market": "NYSE",
+      "knownIssueId": null,
+      "baseline": {
+        "status": "ok",
+        "value": 62.73,
+        "marginOfSafety": 36.31,
+        "pointEstimateAllowed": true,
+        "valuationPath": "residual-income",
+        "model": "residual",
+        "comparability": "comparable",
+        "currency": "USD",
+        "warnings": [
+          "NORMALIZED_EPS",
+          "LIFE_BOOK_QUALITY",
+          "CASH_PERIOD_LAG",
+          "EXCESS_ROE_EXTENDED"
+        ],
+        "reasons": []
+      },
+      "current": {
+        "status": "ok",
+        "withheldIssueId": null
+      },
+      "sec": {
+        "cik": "0000059558",
+        "secName": "LINCOLN NATIONAL CORP",
+        "sic": "6311",
+        "sicDescription": "Life Insurance",
+        "snapshotIssuerCik": "0000059558",
+        "recentFilingCount": 1003,
+        "latestAnnual": {
+          "form": "10-K",
+          "filed": "2026-02-19",
+          "accession": "0000059558-26-000016",
+          "url": "https://www.sec.gov/Archives/edgar/data/59558/000005955826000016/lnc-20251231.htm"
+        },
+        "identitySourceUrl": "https://data.sec.gov/submissions/CIK0000059558.json"
+      },
+      "industryEvidence": {
+        "industry": "life-insurance",
+        "financial": true,
+        "life": true,
+        "source": "https://www.sec.gov/Archives/edgar/data/59558/000005955826000016/lnc-20251231.htm"
+      },
+      "sicCategories": [
+        "insurance-carrier"
+      ],
+      "flags": [
+        "EQUITY_BRIDGE_NOT_VERIFIED",
+        "SNAPSHOT_DATA_GAPS"
+      ],
+      "dataGaps": [
+        "free_cash_flow_per_share",
+        "operating_income_per_share"
+      ],
+      "routeReviewClass": "equity-bridge-pending",
+      "reviewPriority": "medium",
+      "queueSource": "baseline-positive-margin-58",
+      "referenceMember": true,
+      "currentDisposition": null,
+      "reviewLevel": "machine-screened",
+      "reviewStatus": "no-new-route-flag-in-machine-screen",
+      "baselinePressure": {
+        "discountRatePct": 11.04,
+        "growthPct": 1.65,
+        "terminalGrowthPct": 4,
+        "years": 10,
+        "yearsOfTerminalGrowth": 10,
+        "fundingRoePct": 15.699
+      },
+      "perShareBasis": {
+        "currency": "USD",
+        "reportingCurrency": "USD",
+        "eps": 8.2367,
+        "tangibleBook": 52.4664,
+        "epsSource": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000059558.json",
+        "unitReconciled": true
+      },
+      "evidenceUrls": [
+        "https://data.sec.gov/submissions/CIK0000059558.json",
+        "https://www.sec.gov/Archives/edgar/data/59558/000005955826000016/lnc-20251231.htm"
+      ]
+    },
+    {
+      "symbol": "NYSE:MATX",
+      "name": "Matson, Inc.",
+      "market": "NYSE",
+      "knownIssueId": null,
+      "baseline": {
+        "status": "ok",
+        "value": 209.32,
+        "marginOfSafety": 5.68,
+        "pointEstimateAllowed": true,
+        "valuationPath": "owner-funding-consistent",
+        "model": "owner",
+        "comparability": "comparable",
+        "currency": "USD",
+        "warnings": [
+          "CAPPED_GROWTH",
+          "CASH_MIDPOINT",
+          "NORMALIZED_EPS",
+          "CASH_PERIOD_LAG",
+          "PAYOUT_DERIVED",
+          "REINVESTMENT_QUALITY"
+        ],
+        "reasons": []
+      },
+      "current": {
+        "status": "ok",
+        "withheldIssueId": null
+      },
+      "sec": {
+        "cik": "0000003453",
+        "secName": "Matson, Inc.",
+        "sic": "4400",
+        "sicDescription": "Water Transportation",
+        "snapshotIssuerCik": "0000003453",
+        "recentFilingCount": 1000,
+        "latestAnnual": {
+          "form": "10-K",
+          "filed": "2026-02-27",
+          "accession": "0001104659-26-020944",
+          "url": "https://www.sec.gov/Archives/edgar/data/3453/000110465926020944/matx-20251231x10k.htm"
+        },
+        "identitySourceUrl": "https://data.sec.gov/submissions/CIK0000003453.json"
+      },
+      "industryEvidence": null,
+      "sicCategories": [],
+      "flags": [],
+      "dataGaps": [],
+      "routeReviewClass": "no-machine-route-flag",
+      "reviewPriority": "low",
+      "queueSource": "baseline-positive-margin-58",
+      "referenceMember": false,
+      "currentDisposition": null,
+      "reviewLevel": "machine-screened",
+      "reviewStatus": "no-new-route-flag-in-machine-screen",
+      "baselinePressure": {
+        "discountRatePct": 11.04,
+        "growthPct": 15,
+        "terminalGrowthPct": 4,
+        "years": 10,
+        "yearsOfTerminalGrowth": 10,
+        "fundingRoePct": 15.3548
+      },
+      "perShareBasis": {
+        "currency": "USD",
+        "reportingCurrency": "USD",
+        "eps": 15.0227,
+        "tangibleBook": 71.7981,
+        "epsSource": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000003453.json",
+        "unitReconciled": true
+      },
+      "evidenceUrls": [
+        "https://data.sec.gov/submissions/CIK0000003453.json",
+        "https://www.sec.gov/Archives/edgar/data/3453/000110465926020944/matx-20251231x10k.htm"
+      ]
+    },
+    {
+      "symbol": "NYSE:MLI",
+      "name": "MUELLER INDUSTRIES, INC",
+      "market": "NYSE",
+      "knownIssueId": null,
+      "baseline": {
+        "status": "ok",
+        "value": 112.82,
+        "marginOfSafety": 53.14,
+        "pointEstimateAllowed": true,
+        "valuationPath": "owner-funding-consistent",
+        "model": "owner",
+        "comparability": "comparable",
+        "currency": "USD",
+        "warnings": [
+          "CAPPED_GROWTH",
+          "STALE_DATA",
+          "PAYOUT_DERIVED",
+          "BASE_TREND_ADJUSTED"
+        ],
+        "reasons": []
+      },
+      "current": {
+        "status": "ok",
+        "withheldIssueId": null
+      },
+      "sec": {
+        "cik": "0000089439",
+        "secName": "MUELLER INDUSTRIES INC",
+        "sic": "3350",
+        "sicDescription": "Rolling Drawing & Extruding of  Nonferrous Metals",
+        "snapshotIssuerCik": "0000089439",
+        "recentFilingCount": 1003,
+        "latestAnnual": {
+          "form": "10-K",
+          "filed": "2026-02-25",
+          "accession": "0000089439-26-000008",
+          "url": "https://www.sec.gov/Archives/edgar/data/89439/000008943926000008/mli-20251227.htm"
+        },
+        "identitySourceUrl": "https://data.sec.gov/submissions/CIK0000089439.json"
+      },
+      "industryEvidence": null,
+      "sicCategories": [],
+      "flags": [],
+      "dataGaps": [],
+      "routeReviewClass": "no-machine-route-flag",
+      "reviewPriority": "low",
+      "queueSource": "baseline-positive-margin-58",
+      "referenceMember": true,
+      "currentDisposition": null,
+      "reviewLevel": "machine-screened",
+      "reviewStatus": "no-new-route-flag-in-machine-screen",
+      "baselinePressure": {
+        "discountRatePct": 11.04,
+        "growthPct": 15,
+        "terminalGrowthPct": 4,
+        "years": 10,
+        "yearsOfTerminalGrowth": 10,
+        "fundingRoePct": 29.8781
+      },
+      "perShareBasis": {
+        "currency": "USD",
+        "reportingCurrency": "USD",
+        "eps": 6.1626,
+        "tangibleBook": 23.5416,
+        "epsSource": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000089439.json",
+        "unitReconciled": true
+      },
+      "evidenceUrls": [
+        "https://data.sec.gov/submissions/CIK0000089439.json",
+        "https://www.sec.gov/Archives/edgar/data/89439/000008943926000008/mli-20251227.htm"
+      ]
+    },
+    {
+      "symbol": "NYSE:NLY",
+      "name": "ANNALY CAPITAL MANAGEMENT INC",
+      "market": "NYSE",
+      "knownIssueId": null,
+      "baseline": {
+        "status": "ok",
+        "value": 20.79,
+        "marginOfSafety": 13.23,
+        "pointEstimateAllowed": true,
+        "valuationPath": "residual-income",
+        "model": "residual",
+        "comparability": "comparable",
+        "currency": "USD",
+        "warnings": [
+          "REGIME_UNCERTAIN",
+          "CASH_PERIOD_LAG",
+          "EXCESS_ROE_EXTENDED"
+        ],
+        "reasons": []
+      },
+      "current": {
+        "status": "ok",
+        "withheldIssueId": null
+      },
+      "sec": {
+        "cik": "0001043219",
+        "secName": "ANNALY CAPITAL MANAGEMENT INC",
+        "sic": "6798",
+        "sicDescription": "Real Estate Investment Trusts",
+        "snapshotIssuerCik": "0001043219",
+        "recentFilingCount": 1000,
+        "latestAnnual": {
+          "form": "10-K",
+          "filed": "2026-02-12",
+          "accession": "0001043219-26-000013",
+          "url": "https://www.sec.gov/Archives/edgar/data/1043219/000104321926000013/nly-20251231.htm"
+        },
+        "identitySourceUrl": "https://data.sec.gov/submissions/CIK0001043219.json"
+      },
+      "industryEvidence": {
+        "industry": "mortgage-reit",
+        "financial": true,
+        "source": "https://www.sec.gov/Archives/edgar/data/1043219/000104321926000013/nly-20251231.htm"
+      },
+      "sicCategories": [
+        "reit"
+      ],
+      "flags": [
+        "EQUITY_BRIDGE_NOT_VERIFIED",
+        "SNAPSHOT_DATA_GAPS"
+      ],
+      "dataGaps": [
+        "free_cash_flow_per_share",
+        "revenue_per_share",
+        "operating_income_per_share"
+      ],
+      "routeReviewClass": "equity-bridge-pending",
+      "reviewPriority": "medium",
+      "queueSource": "baseline-positive-margin-58",
+      "referenceMember": true,
+      "currentDisposition": null,
+      "reviewLevel": "machine-screened",
+      "reviewStatus": "no-new-route-flag-in-machine-screen",
+      "baselinePressure": {
+        "discountRatePct": 11.04,
+        "growthPct": 0,
+        "terminalGrowthPct": 4,
+        "years": 10,
+        "yearsOfTerminalGrowth": 10,
+        "fundingRoePct": 6.5045
+      },
+      "perShareBasis": {
+        "currency": "USD",
+        "reportingCurrency": "USD",
+        "eps": 1.632,
+        "tangibleBook": 25.0904,
+        "epsSource": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001043219.json",
+        "unitReconciled": true
+      },
+      "evidenceUrls": [
+        "https://data.sec.gov/submissions/CIK0001043219.json",
+        "https://www.sec.gov/Archives/edgar/data/1043219/000104321926000013/nly-20251231.htm"
+      ]
+    },
+    {
+      "symbol": "NYSE:NVR",
+      "name": "NVR, Inc.",
+      "market": "NYSE",
+      "knownIssueId": null,
+      "baseline": {
+        "status": "ok",
+        "value": 9059.8,
+        "marginOfSafety": 46.52,
+        "pointEstimateAllowed": true,
+        "valuationPath": "owner-funding-consistent",
+        "model": "owner",
+        "comparability": "comparable",
+        "currency": "USD",
+        "warnings": [
+          "NORMALIZED_EPS",
+          "CASH_PERIOD_LAG",
+          "PAYOUT_DERIVED",
+          "BASE_TREND_ADJUSTED"
+        ],
+        "reasons": []
+      },
+      "current": {
+        "status": "ok",
+        "withheldIssueId": null
+      },
+      "sec": {
+        "cik": "0000906163",
+        "secName": "NVR INC",
+        "sic": "1531",
+        "sicDescription": "Operative Builders",
+        "snapshotIssuerCik": "0000906163",
+        "recentFilingCount": 1004,
+        "latestAnnual": {
+          "form": "10-K",
+          "filed": "2026-02-11",
+          "accession": "0000906163-26-000018",
+          "url": "https://www.sec.gov/Archives/edgar/data/906163/000090616326000018/nvr-20251231.htm"
+        },
+        "identitySourceUrl": "https://data.sec.gov/submissions/CIK0000906163.json"
+      },
+      "industryEvidence": null,
+      "sicCategories": [],
+      "flags": [
+        "SNAPSHOT_DATA_GAPS"
+      ],
+      "dataGaps": [
+        "operating_income_per_share"
+      ],
+      "routeReviewClass": "no-machine-route-flag",
+      "reviewPriority": "low",
+      "queueSource": "baseline-positive-margin-58",
+      "referenceMember": true,
+      "currentDisposition": null,
+      "reviewLevel": "machine-screened",
+      "reviewStatus": "no-new-route-flag-in-machine-screen",
+      "baselinePressure": {
+        "discountRatePct": 11.04,
+        "growthPct": 13.66,
+        "terminalGrowthPct": 4,
+        "years": 10,
+        "yearsOfTerminalGrowth": 10,
+        "fundingRoePct": 44.1984
+      },
+      "perShareBasis": {
+        "currency": "USD",
+        "reportingCurrency": "USD",
+        "eps": 479.5216,
+        "tangibleBook": 1259.2829,
+        "epsSource": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000906163.json",
+        "unitReconciled": true
+      },
+      "evidenceUrls": [
+        "https://data.sec.gov/submissions/CIK0000906163.json",
+        "https://www.sec.gov/Archives/edgar/data/906163/000090616326000018/nvr-20251231.htm"
+      ]
+    },
+    {
+      "symbol": "NYSE:OKE",
+      "name": "ONEOK, Inc.",
+      "market": "NYSE",
+      "knownIssueId": null,
+      "baseline": {
+        "status": "ok",
+        "value": 112.33,
+        "marginOfSafety": 15.81,
+        "pointEstimateAllowed": true,
+        "valuationPath": "owner-funding-consistent",
+        "model": "owner",
+        "comparability": "comparable",
+        "currency": "USD",
+        "warnings": [
+          "PERSISTENT_STEP_BASE",
+          "PAYOUT_DERIVED",
+          "BASE_TREND_ADJUSTED"
+        ],
+        "reasons": []
+      },
+      "current": {
+        "status": "ok",
+        "withheldIssueId": null
+      },
+      "sec": {
+        "cik": "0001039684",
+        "secName": "ONEOK INC /NEW/",
+        "sic": "4923",
+        "sicDescription": "Natural Gas Transmisison & Distribution",
+        "snapshotIssuerCik": "0001039684",
+        "recentFilingCount": 1011,
+        "latestAnnual": {
+          "form": "10-K",
+          "filed": "2026-02-24",
+          "accession": "0001039684-26-000006",
+          "url": "https://www.sec.gov/Archives/edgar/data/1039684/000103968426000006/oke-20251231.htm"
+        },
+        "identitySourceUrl": "https://data.sec.gov/submissions/CIK0001039684.json"
+      },
+      "industryEvidence": null,
+      "sicCategories": [],
+      "flags": [],
+      "dataGaps": [],
+      "routeReviewClass": "no-machine-route-flag",
+      "reviewPriority": "low",
+      "queueSource": "baseline-positive-margin-58",
+      "referenceMember": false,
+      "currentDisposition": null,
+      "reviewLevel": "machine-screened",
+      "reviewStatus": "no-new-route-flag-in-machine-screen",
+      "baselinePressure": {
+        "discountRatePct": 11.04,
+        "growthPct": 14.05,
+        "terminalGrowthPct": 4,
+        "years": 10,
+        "yearsOfTerminalGrowth": 10,
+        "fundingRoePct": 63.0209
+      },
+      "perShareBasis": {
+        "currency": "USD",
+        "reportingCurrency": "USD",
+        "eps": 5.6077,
+        "tangibleBook": 18.5493,
+        "epsSource": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001039684.json",
+        "unitReconciled": true
+      },
+      "evidenceUrls": [
+        "https://data.sec.gov/submissions/CIK0001039684.json",
+        "https://www.sec.gov/Archives/edgar/data/1039684/000103968426000006/oke-20251231.htm"
+      ]
+    },
+    {
+      "symbol": "NYSE:OVV",
+      "name": "Ovintiv Inc.",
+      "market": "NYSE",
+      "knownIssueId": null,
+      "baseline": {
+        "status": "ok",
+        "value": 69.51,
+        "marginOfSafety": 16.2,
+        "pointEstimateAllowed": true,
+        "valuationPath": "owner-funding-consistent",
+        "model": "owner",
+        "comparability": "comparable",
+        "currency": "USD",
+        "warnings": [
+          "NORMALIZED_EPS",
+          "REGIME_UNCERTAIN",
+          "CASH_PERIOD_LAG",
+          "PAYOUT_DERIVED",
+          "BASE_TREND_ADJUSTED"
+        ],
+        "reasons": []
+      },
+      "current": {
+        "status": "ok",
+        "withheldIssueId": null
+      },
+      "sec": {
+        "cik": "0001792580",
+        "secName": "Ovintiv Inc.",
+        "sic": "1311",
+        "sicDescription": "Crude Petroleum & Natural Gas",
+        "snapshotIssuerCik": "0001792580",
+        "recentFilingCount": 910,
+        "latestAnnual": {
+          "form": "10-K",
+          "filed": "2026-02-23",
+          "accession": "0001193125-26-064309",
+          "url": "https://www.sec.gov/Archives/edgar/data/1792580/000119312526064309/ovv-20251231.htm"
+        },
+        "identitySourceUrl": "https://data.sec.gov/submissions/CIK0001792580.json"
+      },
+      "industryEvidence": null,
+      "sicCategories": [],
+      "flags": [],
+      "dataGaps": [],
+      "routeReviewClass": "no-machine-route-flag",
+      "reviewPriority": "low",
+      "queueSource": "baseline-positive-margin-58",
+      "referenceMember": true,
+      "currentDisposition": null,
+      "reviewLevel": "machine-screened",
+      "reviewStatus": "no-new-route-flag-in-machine-screen",
+      "baselinePressure": {
+        "discountRatePct": 11.04,
+        "growthPct": 0,
+        "terminalGrowthPct": 4,
+        "years": 10,
+        "yearsOfTerminalGrowth": 10,
+        "fundingRoePct": 99.0422
+      },
+      "perShareBasis": {
+        "currency": "USD",
+        "reportingCurrency": "USD",
+        "eps": 5.7226,
+        "tangibleBook": 33.1883,
+        "epsSource": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001792580.json",
+        "unitReconciled": true
+      },
+      "evidenceUrls": [
+        "https://data.sec.gov/submissions/CIK0001792580.json",
+        "https://www.sec.gov/Archives/edgar/data/1792580/000119312526064309/ovv-20251231.htm"
+      ]
+    },
+    {
+      "symbol": "NYSE:PAG",
+      "name": "Penske Automotive Group, Inc.",
+      "market": "NYSE",
+      "knownIssueId": null,
+      "baseline": {
+        "status": "ok",
+        "value": 264.59,
+        "marginOfSafety": 18.89,
+        "pointEstimateAllowed": true,
+        "valuationPath": "owner-funding-consistent",
+        "model": "owner",
+        "comparability": "comparable",
+        "currency": "USD",
+        "warnings": [
+          "CAPPED_GROWTH",
+          "STALE_DATA",
+          "CASH_DIVERGENCE",
+          "PAYOUT_DERIVED",
+          "REINVESTMENT_QUALITY"
+        ],
+        "reasons": []
+      },
+      "current": {
+        "status": "ok",
+        "withheldIssueId": null
+      },
+      "sec": {
+        "cik": "0001019849",
+        "secName": "PENSKE AUTOMOTIVE GROUP, INC.",
+        "sic": "5500",
+        "sicDescription": "Retail-Auto Dealers & Gasoline Stations",
+        "snapshotIssuerCik": "0001019849",
+        "recentFilingCount": 1003,
+        "latestAnnual": {
+          "form": "10-K",
+          "filed": "2026-02-27",
+          "accession": "0001628280-26-012830",
+          "url": "https://www.sec.gov/Archives/edgar/data/1019849/000162828026012830/pag-20251231.htm"
+        },
+        "identitySourceUrl": "https://data.sec.gov/submissions/CIK0001019849.json"
+      },
+      "industryEvidence": null,
+      "sicCategories": [],
+      "flags": [],
+      "dataGaps": [],
+      "routeReviewClass": "no-machine-route-flag",
+      "reviewPriority": "low",
+      "queueSource": "baseline-positive-margin-58",
+      "referenceMember": true,
+      "currentDisposition": null,
+      "reviewLevel": "machine-screened",
+      "reviewStatus": "no-new-route-flag-in-machine-screen",
+      "baselinePressure": {
+        "discountRatePct": 11.04,
+        "growthPct": 15,
+        "terminalGrowthPct": 4,
+        "years": 10,
+        "yearsOfTerminalGrowth": 10,
+        "fundingRoePct": 24.4953
+      },
+      "perShareBasis": {
+        "currency": "USD",
+        "reportingCurrency": "USD",
+        "eps": 15.302,
+        "tangibleBook": 47.5113,
+        "epsSource": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001019849.json",
+        "unitReconciled": true
+      },
+      "evidenceUrls": [
+        "https://data.sec.gov/submissions/CIK0001019849.json",
+        "https://www.sec.gov/Archives/edgar/data/1019849/000162828026012830/pag-20251231.htm"
+      ]
+    },
+    {
+      "symbol": "NYSE:RJF",
+      "name": "RAYMOND JAMES FINANCIAL, INC.",
+      "market": "NYSE",
+      "knownIssueId": "RJF-ROUTE-2026-12-29",
+      "baseline": {
+        "status": "ok",
+        "value": 181.9,
+        "marginOfSafety": 15.22,
+        "pointEstimateAllowed": true,
+        "valuationPath": "owner-funding-consistent",
+        "model": "owner",
+        "comparability": "comparable",
+        "currency": "USD",
+        "warnings": [
+          "PAYOUT_DERIVED",
+          "BASE_TREND_ADJUSTED"
+        ],
+        "reasons": []
+      },
+      "current": {
+        "status": "refused",
+        "withheldIssueId": "RJF-ROUTE-2026-12-29"
+      },
+      "sec": {
+        "cik": "0000720005",
+        "secName": "RAYMOND JAMES FINANCIAL INC",
+        "sic": "6211",
+        "sicDescription": "Security Brokers, Dealers & Flotation Companies",
+        "snapshotIssuerCik": "0000720005",
+        "recentFilingCount": 1004,
+        "latestAnnual": {
+          "form": "10-K",
+          "filed": "2026-11-24",
+          "accession": "0000720005-26-000086",
+          "url": "https://www.sec.gov/Archives/edgar/data/720005/000072000526000086/rjf-20260930.htm"
+        },
+        "identitySourceUrl": "https://data.sec.gov/submissions/CIK0000720005.json"
+      },
+      "industryEvidence": null,
+      "sicCategories": [
+        "broker-asset-manager"
+      ],
+      "flags": [
+        "KNOWN_FACT_ISSUE",
+        "SIC_BROKER_ASSET_MANAGER_OWNER_ROUTE",
+        "SNAPSHOT_DATA_GAPS"
+      ],
+      "dataGaps": [
+        "operating_income_per_share"
+      ],
+      "routeReviewClass": "withheld-known-issue",
+      "reviewPriority": "high",
+      "queueSource": "baseline-positive-margin-58",
+      "referenceMember": true,
+      "currentDisposition": "withheld-known-issue",
+      "reviewLevel": "primary-source-registered",
+      "reviewStatus": "routing: withheld-pending-source-rebuild",
+      "baselinePressure": {
+        "discountRatePct": 11.04,
+        "growthPct": 11.9,
+        "terminalGrowthPct": 4,
+        "years": 10,
+        "yearsOfTerminalGrowth": 10,
+        "fundingRoePct": 28.7731
+      },
+      "perShareBasis": {
+        "currency": "USD",
+        "reportingCurrency": "USD",
+        "eps": 11.0935,
+        "tangibleBook": 53.4594,
+        "epsSource": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000720005.json",
+        "unitReconciled": true
+      },
+      "evidenceUrls": [
+        "https://data.sec.gov/submissions/CIK0000720005.json",
+        "https://www.sec.gov/Archives/edgar/data/720005/000072000526000086/rjf-20260930.htm"
+      ]
+    },
+    {
+      "symbol": "NYSE:RNR",
+      "name": "RENAISSANCERE HOLDINGS LTD",
+      "market": "NYSE",
+      "knownIssueId": null,
+      "baseline": {
+        "status": "ok",
+        "value": 356.83,
+        "marginOfSafety": 7.13,
+        "pointEstimateAllowed": true,
+        "valuationPath": "residual-income",
+        "model": "residual",
+        "comparability": "comparable",
+        "currency": "USD",
+        "warnings": [
+          "CAPPED_GROWTH",
+          "STALE_DATA",
+          "BASE_QUALITY_REDUCED",
+          "EXCESS_ROE_EXTENDED"
+        ],
+        "reasons": []
+      },
+      "current": {
+        "status": "ok",
+        "withheldIssueId": null
+      },
+      "sec": {
+        "cik": "0000913144",
+        "secName": "RENAISSANCERE HOLDINGS LTD",
+        "sic": "6331",
+        "sicDescription": "Fire, Marine & Casualty Insurance",
+        "snapshotIssuerCik": "0000913144",
+        "recentFilingCount": 1002,
+        "latestAnnual": {
+          "form": "10-K",
+          "filed": "2026-02-11",
+          "accession": "0000913144-26-000012",
+          "url": "https://www.sec.gov/Archives/edgar/data/913144/000091314426000012/rnr-20251231.htm"
+        },
+        "identitySourceUrl": "https://data.sec.gov/submissions/CIK0000913144.json"
+      },
+      "industryEvidence": {
+        "industry": "insurance",
+        "financial": true,
+        "source": "https://www.sec.gov/Archives/edgar/data/913144/000091314426000012/rnr-20251231.htm"
+      },
+      "sicCategories": [
+        "insurance-carrier"
+      ],
+      "flags": [
+        "EQUITY_BRIDGE_NOT_VERIFIED",
+        "SNAPSHOT_DATA_GAPS"
+      ],
+      "dataGaps": [
+        "free_cash_flow_per_share",
+        "operating_income_per_share"
+      ],
+      "routeReviewClass": "equity-bridge-pending",
+      "reviewPriority": "medium",
+      "queueSource": "baseline-positive-margin-58",
+      "referenceMember": false,
+      "currentDisposition": null,
+      "reviewLevel": "machine-screened",
+      "reviewStatus": "no-new-route-flag-in-machine-screen",
+      "baselinePressure": {
+        "discountRatePct": 11.04,
+        "growthPct": 15,
+        "terminalGrowthPct": 4,
+        "years": 10,
+        "yearsOfTerminalGrowth": 10,
+        "fundingRoePct": 18.7659
+      },
+      "perShareBasis": {
+        "currency": "USD",
+        "reportingCurrency": "USD",
+        "eps": 45.5227,
+        "tangibleBook": 242.5816,
+        "epsSource": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000913144.json",
+        "unitReconciled": true
+      },
+      "evidenceUrls": [
+        "https://data.sec.gov/submissions/CIK0000913144.json",
+        "https://www.sec.gov/Archives/edgar/data/913144/000091314426000012/rnr-20251231.htm"
+      ]
+    },
+    {
+      "symbol": "NYSE:SYF",
+      "name": "SYNCHRONY FINANCIAL",
+      "market": "NYSE",
+      "knownIssueId": null,
+      "baseline": {
+        "status": "ok",
+        "value": 64.93,
+        "marginOfSafety": 1.77,
+        "pointEstimateAllowed": true,
+        "valuationPath": "residual-income",
+        "model": "residual",
+        "comparability": "comparable",
+        "currency": "USD",
+        "warnings": [
+          "CASH_PERIOD_LAG",
+          "BASE_TREND_ADJUSTED",
+          "EXCESS_ROE_EXTENDED"
+        ],
+        "reasons": []
+      },
+      "current": {
+        "status": "ok",
+        "withheldIssueId": null
+      },
+      "sec": {
+        "cik": "0001601712",
+        "secName": "Synchrony Financial",
+        "sic": "6199",
+        "sicDescription": "Finance Services",
+        "snapshotIssuerCik": "0001601712",
+        "recentFilingCount": 1004,
+        "latestAnnual": {
+          "form": "10-K",
+          "filed": "2026-02-06",
+          "accession": "0001601712-26-000006",
+          "url": "https://www.sec.gov/Archives/edgar/data/1601712/000160171226000006/syf-20251231.htm"
+        },
+        "identitySourceUrl": "https://data.sec.gov/submissions/CIK0001601712.json"
+      },
+      "industryEvidence": {
+        "industry": "consumer-finance",
+        "financial": true,
+        "source": "https://www.sec.gov/Archives/edgar/data/1601712/000160171226000006/syf-20251231.htm"
+      },
+      "sicCategories": [
+        "bank-credit"
+      ],
+      "flags": [
+        "EQUITY_BRIDGE_NOT_VERIFIED",
+        "SNAPSHOT_DATA_GAPS"
+      ],
+      "dataGaps": [
+        "free_cash_flow_per_share",
+        "revenue_per_share",
+        "operating_income_per_share"
+      ],
+      "routeReviewClass": "equity-bridge-pending",
+      "reviewPriority": "medium",
+      "queueSource": "baseline-positive-margin-58",
+      "referenceMember": false,
+      "currentDisposition": null,
+      "reviewLevel": "machine-screened",
+      "reviewStatus": "no-new-route-flag-in-machine-screen",
+      "baselinePressure": {
+        "discountRatePct": 11.04,
+        "growthPct": 14.66,
+        "terminalGrowthPct": 4,
+        "years": 10,
+        "yearsOfTerminalGrowth": 10,
+        "fundingRoePct": 21.2743
+      },
+      "perShareBasis": {
+        "currency": "USD",
+        "reportingCurrency": "USD",
+        "eps": 8.05,
+        "tangibleBook": 37.839,
+        "epsSource": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001601712.json",
+        "unitReconciled": true
+      },
+      "evidenceUrls": [
+        "https://data.sec.gov/submissions/CIK0001601712.json",
+        "https://www.sec.gov/Archives/edgar/data/1601712/000160171226000006/syf-20251231.htm"
+      ]
+    },
+    {
+      "symbol": "NYSE:UHS",
+      "name": "UNIVERSAL HEALTH SERVICES, INC.",
+      "market": "NYSE",
+      "knownIssueId": null,
+      "baseline": {
+        "status": "ok",
+        "value": 378.88,
+        "marginOfSafety": 47.63,
+        "pointEstimateAllowed": true,
+        "valuationPath": "owner-funding-consistent",
+        "model": "owner",
+        "comparability": "comparable",
+        "currency": "USD",
+        "warnings": [
+          "CASH_DIVERGENCE",
+          "PERSISTENT_STEP_BASE",
+          "CASH_PERIOD_LAG",
+          "PAYOUT_DERIVED",
+          "BASE_TREND_ADJUSTED"
+        ],
+        "reasons": []
+      },
+      "current": {
+        "status": "ok",
+        "withheldIssueId": null
+      },
+      "sec": {
+        "cik": "0000352915",
+        "secName": "UNIVERSAL HEALTH SERVICES INC",
+        "sic": "8062",
+        "sicDescription": "Services-General Medical & Surgical Hospitals, NEC",
+        "snapshotIssuerCik": "0000352915",
+        "recentFilingCount": 1000,
+        "latestAnnual": {
+          "form": "10-K",
+          "filed": "2026-02-25",
+          "accession": "0001193125-26-071676",
+          "url": "https://www.sec.gov/Archives/edgar/data/352915/000119312526071676/uhs-20251231.htm"
+        },
+        "identitySourceUrl": "https://data.sec.gov/submissions/CIK0000352915.json"
+      },
+      "industryEvidence": null,
+      "sicCategories": [],
+      "flags": [],
+      "dataGaps": [],
+      "routeReviewClass": "no-machine-route-flag",
+      "reviewPriority": "low",
+      "queueSource": "baseline-positive-margin-58",
+      "referenceMember": true,
+      "currentDisposition": null,
+      "reviewLevel": "machine-screened",
+      "reviewStatus": "no-new-route-flag-in-machine-screen",
+      "baselinePressure": {
+        "discountRatePct": 11.04,
+        "growthPct": 13.93,
+        "terminalGrowthPct": 4,
+        "years": 10,
+        "yearsOfTerminalGrowth": 10,
+        "fundingRoePct": 54.3064
+      },
+      "perShareBasis": {
+        "currency": "USD",
+        "reportingCurrency": "USD",
+        "eps": 19.3145,
+        "tangibleBook": 50.7694,
+        "epsSource": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000352915.json",
+        "unitReconciled": true
+      },
+      "evidenceUrls": [
+        "https://data.sec.gov/submissions/CIK0000352915.json",
+        "https://www.sec.gov/Archives/edgar/data/352915/000119312526071676/uhs-20251231.htm"
+      ]
+    },
+    {
+      "symbol": "NYSE:VICI",
+      "name": "VICI Properties Inc.",
+      "market": "NYSE",
+      "knownIssueId": "VICI-MODEL-2026-12-30",
+      "baseline": {
+        "status": "ok",
+        "value": 26.37,
+        "marginOfSafety": 8.04,
+        "pointEstimateAllowed": true,
+        "valuationPath": "owner-funding-consistent",
+        "model": "owner",
+        "comparability": "comparable",
+        "currency": "USD",
+        "warnings": [
+          "CASH_DIVERGENCE",
+          "PERSISTENT_STEP_BASE",
+          "CASH_PERIOD_LAG",
+          "PAYOUT_DERIVED",
+          "BASE_TREND_ADJUSTED"
+        ],
+        "reasons": []
+      },
+      "current": {
+        "status": "refused",
+        "withheldIssueId": "VICI-MODEL-2026-12-30"
+      },
+      "sec": {
+        "cik": "0001705696",
+        "secName": "VICI PROPERTIES INC.",
+        "sic": "6798",
+        "sicDescription": "Real Estate Investment Trusts",
+        "snapshotIssuerCik": "0001705696",
+        "recentFilingCount": 794,
+        "latestAnnual": {
+          "form": "10-K",
+          "filed": "2026-02-25",
+          "accession": "0001705696-26-000034",
+          "url": "https://www.sec.gov/Archives/edgar/data/1705696/000170569626000034/vici-20251231.htm"
+        },
+        "identitySourceUrl": "https://data.sec.gov/submissions/CIK0001705696.json"
+      },
+      "industryEvidence": null,
+      "sicCategories": [
+        "reit"
+      ],
+      "flags": [
+        "KNOWN_FACT_ISSUE",
+        "SIC_REIT_OWNER_ROUTE",
+        "SNAPSHOT_DATA_GAPS"
+      ],
+      "dataGaps": [
+        "operating_income_per_share"
+      ],
+      "routeReviewClass": "withheld-known-issue",
+      "reviewPriority": "high",
+      "queueSource": "baseline-positive-margin-58",
+      "referenceMember": false,
+      "currentDisposition": "withheld-known-issue",
+      "reviewLevel": "primary-source-registered",
+      "reviewStatus": "model-applicability: withheld-pending-model-evidence",
+      "baselinePressure": {
+        "discountRatePct": 11.04,
+        "growthPct": 8.32,
+        "terminalGrowthPct": 4,
+        "years": 10,
+        "yearsOfTerminalGrowth": 10,
+        "fundingRoePct": 11.1282
+      },
+      "perShareBasis": {
+        "currency": "USD",
+        "reportingCurrency": "USD",
+        "eps": 2.6708,
+        "tangibleBook": 26.1577,
+        "epsSource": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001705696.json",
+        "unitReconciled": true
+      },
+      "evidenceUrls": [
+        "https://data.sec.gov/submissions/CIK0001705696.json",
+        "https://www.sec.gov/Archives/edgar/data/1705696/000170569626000034/vici-20251231.htm"
+      ]
+    },
+    {
+      "symbol": "NYSE:WAL",
+      "name": "WESTERN ALLIANCE BANCORPORATION",
+      "market": "NYSE",
+      "knownIssueId": null,
+      "baseline": {
+        "status": "ok",
+        "value": 69.9,
+        "marginOfSafety": 8.64,
+        "pointEstimateAllowed": true,
+        "valuationPath": "residual-income",
+        "model": "residual",
+        "comparability": "comparable",
+        "currency": "USD",
+        "warnings": [
+          "CASH_PERIOD_LAG",
+          "EXCESS_ROE_EXTENDED"
+        ],
+        "reasons": []
+      },
+      "current": {
+        "status": "ok",
+        "withheldIssueId": null
+      },
+      "sec": {
+        "cik": "0001212545",
+        "secName": "WESTERN ALLIANCE BANCORPORATION",
+        "sic": "6022",
+        "sicDescription": "State Commercial Banks",
+        "snapshotIssuerCik": "0001212545",
+        "recentFilingCount": 1001,
+        "latestAnnual": {
+          "form": "10-K",
+          "filed": "2026-02-23",
+          "accession": "0001628280-26-010336",
+          "url": "https://www.sec.gov/Archives/edgar/data/1212545/000162828026010336/wal-20251231.htm"
+        },
+        "identitySourceUrl": "https://data.sec.gov/submissions/CIK0001212545.json"
+      },
+      "industryEvidence": {
+        "industry": "bank",
+        "financial": true,
+        "source": "https://www.sec.gov/Archives/edgar/data/1212545/000162828026010336/wal-20251231.htm"
+      },
+      "sicCategories": [
+        "bank-credit"
+      ],
+      "flags": [
+        "EQUITY_BRIDGE_NOT_VERIFIED",
+        "SNAPSHOT_DATA_GAPS"
+      ],
+      "dataGaps": [
+        "free_cash_flow_per_share",
+        "operating_income_per_share"
+      ],
+      "routeReviewClass": "equity-bridge-pending",
+      "reviewPriority": "medium",
+      "queueSource": "baseline-positive-margin-58",
+      "referenceMember": false,
+      "currentDisposition": null,
+      "reviewLevel": "machine-screened",
+      "reviewStatus": "no-new-route-flag-in-machine-screen",
+      "baselinePressure": {
+        "discountRatePct": 11.04,
+        "growthPct": 11.61,
+        "terminalGrowthPct": 4,
+        "years": 10,
+        "yearsOfTerminalGrowth": 10,
+        "fundingRoePct": 12.4759
+      },
+      "perShareBasis": {
+        "currency": "USD",
+        "reportingCurrency": "USD",
+        "eps": 7.98,
+        "tangibleBook": 63.9635,
+        "epsSource": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001212545.json",
+        "unitReconciled": true
+      },
+      "evidenceUrls": [
+        "https://data.sec.gov/submissions/CIK0001212545.json",
+        "https://www.sec.gov/Archives/edgar/data/1212545/000162828026010336/wal-20251231.htm"
+      ]
+    },
+    {
+      "symbol": "SHSE:600000",
+      "name": "浦发银行",
+      "market": "SHSE",
+      "knownIssueId": null,
+      "baseline": {
+        "status": "ok",
+        "value": 19.37,
+        "marginOfSafety": 41.3,
+        "pointEstimateAllowed": true,
+        "valuationPath": "residual-income",
+        "model": "residual",
+        "comparability": "comparable",
+        "currency": "CNY",
+        "warnings": [
+          "REGIME_UNCERTAIN",
+          "CASH_PERIOD_LAG",
+          "BASE_TREND_ADJUSTED",
+          "DISCOUNT_FLOOR_APPLIED"
+        ],
+        "reasons": []
+      },
+      "current": {
+        "status": "ok",
+        "withheldIssueId": null
+      },
+      "sec": null,
+      "industryEvidence": null,
+      "sicCategories": [],
+      "flags": [
+        "EQUITY_BRIDGE_NOT_VERIFIED",
+        "SNAPSHOT_DATA_GAPS"
+      ],
+      "dataGaps": [
+        "free_cash_flow_per_share",
+        "operating_income_per_share",
+        "operating_cash_flow_per_share"
+      ],
+      "routeReviewClass": "equity-bridge-pending",
+      "reviewPriority": "medium",
+      "queueSource": "baseline-positive-margin-58",
+      "referenceMember": true,
+      "currentDisposition": null,
+      "reviewLevel": "machine-screened",
+      "reviewStatus": "no-new-route-flag-in-machine-screen",
+      "baselinePressure": {
+        "discountRatePct": 10,
+        "growthPct": 0,
+        "terminalGrowthPct": 3,
+        "years": 10,
+        "yearsOfTerminalGrowth": 10,
+        "fundingRoePct": 5.8627
+      },
+      "perShareBasis": {
+        "currency": "CNY",
+        "reportingCurrency": "CNY",
+        "eps": 1.3367,
+        "tangibleBook": 22.8,
+        "epsSource": "https://emweb.securities.eastmoney.com/PC_HSF10/NewFinanceAnalysis/ZYZBAjaxNew?code=SH600000&type=0",
+        "unitReconciled": true
+      },
+      "evidenceUrls": []
+    },
+    {
+      "symbol": "SHSE:600016",
+      "name": "民生银行",
+      "market": "SHSE",
+      "knownIssueId": null,
+      "baseline": {
+        "status": "ok",
+        "value": 10.74,
+        "marginOfSafety": 67.23,
+        "pointEstimateAllowed": true,
+        "valuationPath": "residual-income",
+        "model": "residual",
+        "comparability": "comparable",
+        "currency": "CNY",
+        "warnings": [
+          "NORMALIZED_EPS",
+          "REGIME_UNCERTAIN",
+          "CASH_PERIOD_LAG",
+          "BASE_TREND_ADJUSTED",
+          "DISCOUNT_FLOOR_APPLIED"
+        ],
+        "reasons": []
+      },
+      "current": {
+        "status": "ok",
+        "withheldIssueId": null
+      },
+      "sec": null,
+      "industryEvidence": null,
+      "sicCategories": [],
+      "flags": [
+        "EQUITY_BRIDGE_NOT_VERIFIED",
+        "SNAPSHOT_DATA_GAPS"
+      ],
+      "dataGaps": [
+        "free_cash_flow_per_share",
+        "operating_income_per_share",
+        "operating_cash_flow_per_share"
+      ],
+      "routeReviewClass": "equity-bridge-pending",
+      "reviewPriority": "medium",
+      "queueSource": "baseline-positive-margin-58",
+      "referenceMember": true,
+      "currentDisposition": null,
+      "reviewLevel": "machine-screened",
+      "reviewStatus": "no-new-route-flag-in-machine-screen",
+      "baselinePressure": {
+        "discountRatePct": 10,
+        "growthPct": 0,
+        "terminalGrowthPct": 3,
+        "years": 10,
+        "yearsOfTerminalGrowth": 10,
+        "fundingRoePct": 4.9992
+      },
+      "perShareBasis": {
+        "currency": "CNY",
+        "reportingCurrency": "CNY",
+        "eps": 0.6559,
+        "tangibleBook": 13.12,
+        "epsSource": "https://emweb.securities.eastmoney.com/PC_HSF10/NewFinanceAnalysis/ZYZBAjaxNew?code=SH600016&type=0",
+        "unitReconciled": true
+      },
+      "evidenceUrls": []
+    },
+    {
+      "symbol": "SHSE:600036",
+      "name": "招商银行",
+      "market": "SHSE",
+      "knownIssueId": null,
+      "baseline": {
+        "status": "ok",
+        "value": 53.23,
+        "marginOfSafety": 15.93,
+        "pointEstimateAllowed": true,
+        "valuationPath": "residual-income",
+        "model": "residual",
+        "comparability": "comparable",
+        "currency": "CNY",
+        "warnings": [
+          "CASH_PERIOD_LAG",
+          "BASE_TREND_ADJUSTED",
+          "EXCESS_ROE_EXTENDED",
+          "DISCOUNT_FLOOR_APPLIED"
+        ],
+        "reasons": []
+      },
+      "current": {
+        "status": "ok",
+        "withheldIssueId": null
+      },
+      "sec": null,
+      "industryEvidence": null,
+      "sicCategories": [],
+      "flags": [
+        "EQUITY_BRIDGE_NOT_VERIFIED",
+        "SNAPSHOT_DATA_GAPS"
+      ],
+      "dataGaps": [
+        "free_cash_flow_per_share",
+        "operating_income_per_share",
+        "operating_cash_flow_per_share"
+      ],
+      "routeReviewClass": "equity-bridge-pending",
+      "reviewPriority": "medium",
+      "queueSource": "baseline-positive-margin-58",
+      "referenceMember": true,
+      "currentDisposition": null,
+      "reviewLevel": "machine-screened",
+      "reviewStatus": "no-new-route-flag-in-machine-screen",
+      "baselinePressure": {
+        "discountRatePct": 10,
+        "growthPct": 8.5,
+        "terminalGrowthPct": 3,
+        "years": 10,
+        "yearsOfTerminalGrowth": 10,
+        "fundingRoePct": 12.2116
+      },
+      "perShareBasis": {
+        "currency": "CNY",
+        "reportingCurrency": "CNY",
+        "eps": 5.7236,
+        "tangibleBook": 46.87,
+        "epsSource": "https://emweb.securities.eastmoney.com/PC_HSF10/NewFinanceAnalysis/ZYZBAjaxNew?code=SH600036&type=0",
+        "unitReconciled": true
+      },
+      "evidenceUrls": []
+    },
+    {
+      "symbol": "SHSE:601166",
+      "name": "兴业银行",
+      "market": "SHSE",
+      "knownIssueId": null,
+      "baseline": {
+        "status": "ok",
+        "value": 38.61,
+        "marginOfSafety": 47.84,
+        "pointEstimateAllowed": true,
+        "valuationPath": "residual-income",
+        "model": "residual",
+        "comparability": "comparable",
+        "currency": "CNY",
+        "warnings": [
+          "CASH_PERIOD_LAG",
+          "DISCOUNT_FLOOR_APPLIED"
+        ],
+        "reasons": []
+      },
+      "current": {
+        "status": "ok",
+        "withheldIssueId": null
+      },
+      "sec": null,
+      "industryEvidence": null,
+      "sicCategories": [],
+      "flags": [
+        "EQUITY_BRIDGE_NOT_VERIFIED",
+        "SNAPSHOT_DATA_GAPS"
+      ],
+      "dataGaps": [
+        "free_cash_flow_per_share",
+        "operating_income_per_share",
+        "operating_cash_flow_per_share"
+      ],
+      "routeReviewClass": "equity-bridge-pending",
+      "reviewPriority": "medium",
+      "queueSource": "baseline-positive-margin-58",
+      "referenceMember": true,
+      "currentDisposition": null,
+      "reviewLevel": "machine-screened",
+      "reviewStatus": "no-new-route-flag-in-machine-screen",
+      "baselinePressure": {
+        "discountRatePct": 10,
+        "growthPct": 2.37,
+        "terminalGrowthPct": 3,
+        "years": 10,
+        "yearsOfTerminalGrowth": 10,
+        "fundingRoePct": 8.8785
+      },
+      "perShareBasis": {
+        "currency": "CNY",
+        "reportingCurrency": "CNY",
+        "eps": 3.5807,
+        "tangibleBook": 40.33,
+        "epsSource": "https://emweb.securities.eastmoney.com/PC_HSF10/NewFinanceAnalysis/ZYZBAjaxNew?code=SH601166&type=0",
+        "unitReconciled": true
+      },
+      "evidenceUrls": []
+    },
+    {
+      "symbol": "SHSE:601288",
+      "name": "农业银行",
+      "market": "SHSE",
+      "knownIssueId": null,
+      "baseline": {
+        "status": "ok",
+        "value": 8.02,
+        "marginOfSafety": 3.49,
+        "pointEstimateAllowed": true,
+        "valuationPath": "residual-income",
+        "model": "residual",
+        "comparability": "comparable",
+        "currency": "CNY",
+        "warnings": [
+          "CASH_PERIOD_LAG",
+          "BASE_TREND_ADJUSTED",
+          "DISCOUNT_FLOOR_APPLIED"
+        ],
+        "reasons": []
+      },
+      "current": {
+        "status": "ok",
+        "withheldIssueId": null
+      },
+      "sec": null,
+      "industryEvidence": null,
+      "sicCategories": [],
+      "flags": [
+        "EQUITY_BRIDGE_NOT_VERIFIED",
+        "SNAPSHOT_DATA_GAPS"
+      ],
+      "dataGaps": [
+        "free_cash_flow_per_share",
+        "operating_income_per_share",
+        "operating_cash_flow_per_share"
+      ],
+      "routeReviewClass": "equity-bridge-pending",
+      "reviewPriority": "medium",
+      "queueSource": "baseline-positive-margin-58",
+      "referenceMember": false,
+      "currentDisposition": null,
+      "reviewLevel": "machine-screened",
+      "reviewStatus": "no-new-route-flag-in-machine-screen",
+      "baselinePressure": {
+        "discountRatePct": 10,
+        "growthPct": 3.77,
+        "terminalGrowthPct": 3,
+        "years": 10,
+        "yearsOfTerminalGrowth": 10,
+        "fundingRoePct": 9.2007
+      },
+      "perShareBasis": {
+        "currency": "CNY",
+        "reportingCurrency": "CNY",
+        "eps": 0.7615,
+        "tangibleBook": 8.2765,
+        "epsSource": "https://emweb.securities.eastmoney.com/PC_HSF10/NewFinanceAnalysis/ZYZBAjaxNew?code=SH601288&type=0",
+        "unitReconciled": true
+      },
+      "evidenceUrls": []
+    },
+    {
+      "symbol": "SHSE:601318",
+      "name": "中国平安",
+      "market": "SHSE",
+      "knownIssueId": null,
+      "baseline": {
+        "status": "ok",
+        "value": 62.79,
+        "marginOfSafety": 11.88,
+        "pointEstimateAllowed": true,
+        "valuationPath": "residual-income",
+        "model": "residual",
+        "comparability": "comparable",
+        "currency": "CNY",
+        "warnings": [
+          "CASH_PERIOD_LAG",
+          "BASE_TREND_ADJUSTED",
+          "EXCESS_ROE_EXTENDED",
+          "DISCOUNT_FLOOR_APPLIED"
+        ],
+        "reasons": []
+      },
+      "current": {
+        "status": "ok",
+        "withheldIssueId": null
+      },
+      "sec": null,
+      "industryEvidence": null,
+      "sicCategories": [],
+      "flags": [
+        "EQUITY_BRIDGE_NOT_VERIFIED",
+        "SNAPSHOT_DATA_GAPS"
+      ],
+      "dataGaps": [
+        "free_cash_flow_per_share",
+        "operating_income_per_share",
+        "operating_cash_flow_per_share"
+      ],
+      "routeReviewClass": "equity-bridge-pending",
+      "reviewPriority": "medium",
+      "queueSource": "baseline-positive-margin-58",
+      "referenceMember": false,
+      "currentDisposition": null,
+      "reviewLevel": "machine-screened",
+      "reviewStatus": "no-new-route-flag-in-machine-screen",
+      "baselinePressure": {
+        "discountRatePct": 10,
+        "growthPct": 0.17,
+        "terminalGrowthPct": 3,
+        "years": 10,
+        "yearsOfTerminalGrowth": 10,
+        "fundingRoePct": 12.1205
+      },
+      "perShareBasis": {
+        "currency": "CNY",
+        "reportingCurrency": "CNY",
+        "eps": 6.9904,
+        "tangibleBook": 57.6743,
+        "epsSource": "https://emweb.securities.eastmoney.com/PC_HSF10/NewFinanceAnalysis/ZYZBAjaxNew?code=SH601318&type=0",
+        "unitReconciled": true
+      },
+      "evidenceUrls": []
+    },
+    {
+      "symbol": "SHSE:601328",
+      "name": "交通银行",
+      "market": "SHSE",
+      "knownIssueId": null,
+      "baseline": {
+        "status": "ok",
+        "value": 12.58,
+        "marginOfSafety": 28.93,
+        "pointEstimateAllowed": true,
+        "valuationPath": "residual-income",
+        "model": "residual",
+        "comparability": "comparable",
+        "currency": "CNY",
+        "warnings": [
+          "CASH_PERIOD_LAG",
+          "DISCOUNT_FLOOR_APPLIED"
+        ],
+        "reasons": []
+      },
+      "current": {
+        "status": "ok",
+        "withheldIssueId": null
+      },
+      "sec": null,
+      "industryEvidence": null,
+      "sicCategories": [],
+      "flags": [
+        "EQUITY_BRIDGE_NOT_VERIFIED",
+        "SNAPSHOT_DATA_GAPS"
+      ],
+      "dataGaps": [
+        "free_cash_flow_per_share",
+        "operating_income_per_share",
+        "operating_cash_flow_per_share"
+      ],
+      "routeReviewClass": "equity-bridge-pending",
+      "reviewPriority": "medium",
+      "queueSource": "baseline-positive-margin-58",
+      "referenceMember": true,
+      "currentDisposition": null,
+      "reviewLevel": "machine-screened",
+      "reviewStatus": "no-new-route-flag-in-machine-screen",
+      "baselinePressure": {
+        "discountRatePct": 10,
+        "growthPct": 1.96,
+        "terminalGrowthPct": 3,
+        "years": 10,
+        "yearsOfTerminalGrowth": 10,
+        "fundingRoePct": 8.3142
+      },
+      "perShareBasis": {
+        "currency": "CNY",
+        "reportingCurrency": "CNY",
+        "eps": 1.1173,
+        "tangibleBook": 13.4385,
+        "epsSource": "https://emweb.securities.eastmoney.com/PC_HSF10/NewFinanceAnalysis/ZYZBAjaxNew?code=SH601328&type=0",
+        "unitReconciled": true
+      },
+      "evidenceUrls": []
+    },
+    {
+      "symbol": "SHSE:601398",
+      "name": "工商银行",
+      "market": "SHSE",
+      "knownIssueId": null,
+      "baseline": {
+        "status": "ok",
+        "value": 10.72,
+        "marginOfSafety": 16.7,
+        "pointEstimateAllowed": true,
+        "valuationPath": "residual-income",
+        "model": "residual",
+        "comparability": "comparable",
+        "currency": "CNY",
+        "warnings": [
+          "CASH_PERIOD_LAG",
+          "BASE_TREND_ADJUSTED",
+          "DISCOUNT_FLOOR_APPLIED"
+        ],
+        "reasons": []
+      },
+      "current": {
+        "status": "ok",
+        "withheldIssueId": null
+      },
+      "sec": null,
+      "industryEvidence": null,
+      "sicCategories": [],
+      "flags": [
+        "EQUITY_BRIDGE_NOT_VERIFIED",
+        "SNAPSHOT_DATA_GAPS"
+      ],
+      "dataGaps": [
+        "free_cash_flow_per_share",
+        "operating_income_per_share",
+        "operating_cash_flow_per_share"
+      ],
+      "routeReviewClass": "equity-bridge-pending",
+      "reviewPriority": "medium",
+      "queueSource": "baseline-positive-margin-58",
+      "referenceMember": true,
+      "currentDisposition": null,
+      "reviewLevel": "machine-screened",
+      "reviewStatus": "no-new-route-flag-in-machine-screen",
+      "baselinePressure": {
+        "discountRatePct": 10,
+        "growthPct": 3.06,
+        "terminalGrowthPct": 3,
+        "years": 10,
+        "yearsOfTerminalGrowth": 10,
+        "fundingRoePct": 8.7976
+      },
+      "perShareBasis": {
+        "currency": "CNY",
+        "reportingCurrency": "CNY",
+        "eps": 0.9888,
+        "tangibleBook": 11.2394,
+        "epsSource": "https://emweb.securities.eastmoney.com/PC_HSF10/NewFinanceAnalysis/ZYZBAjaxNew?code=SH601398&type=0",
+        "unitReconciled": true
+      },
+      "evidenceUrls": []
+    },
+    {
+      "symbol": "SHSE:601601",
+      "name": "中国太保",
+      "market": "SHSE",
+      "knownIssueId": null,
+      "baseline": {
+        "status": "ok",
+        "value": 43.56,
+        "marginOfSafety": 26.58,
+        "pointEstimateAllowed": true,
+        "valuationPath": "residual-income",
+        "model": "residual",
+        "comparability": "comparable",
+        "currency": "CNY",
+        "warnings": [
+          "CAPPED_GROWTH",
+          "CASH_PERIOD_LAG",
+          "BASE_TREND_ADJUSTED",
+          "EXCESS_ROE_EXTENDED",
+          "DISCOUNT_FLOOR_APPLIED"
+        ],
+        "reasons": []
+      },
+      "current": {
+        "status": "ok",
+        "withheldIssueId": null
+      },
+      "sec": null,
+      "industryEvidence": null,
+      "sicCategories": [],
+      "flags": [
+        "EQUITY_BRIDGE_NOT_VERIFIED",
+        "SNAPSHOT_DATA_GAPS"
+      ],
+      "dataGaps": [
+        "free_cash_flow_per_share",
+        "operating_income_per_share",
+        "operating_cash_flow_per_share"
+      ],
+      "routeReviewClass": "equity-bridge-pending",
+      "reviewPriority": "medium",
+      "queueSource": "baseline-positive-margin-58",
+      "referenceMember": true,
+      "currentDisposition": null,
+      "reviewLevel": "machine-screened",
+      "reviewStatus": "no-new-route-flag-in-machine-screen",
+      "baselinePressure": {
+        "discountRatePct": 10,
+        "growthPct": 15,
+        "terminalGrowthPct": 3,
+        "years": 10,
+        "yearsOfTerminalGrowth": 10,
+        "fundingRoePct": 13.7776
+      },
+      "perShareBasis": {
+        "currency": "CNY",
+        "reportingCurrency": "CNY",
+        "eps": 4.7283,
+        "tangibleBook": 34.3187,
+        "epsSource": "https://emweb.securities.eastmoney.com/PC_HSF10/NewFinanceAnalysis/ZYZBAjaxNew?code=SH601601&type=0",
+        "unitReconciled": true
+      },
+      "evidenceUrls": []
+    },
+    {
+      "symbol": "SHSE:601628",
+      "name": "中国人寿",
+      "market": "SHSE",
+      "knownIssueId": null,
+      "baseline": {
+        "status": "ok",
+        "value": 36.78,
+        "marginOfSafety": 6.5,
+        "pointEstimateAllowed": true,
+        "valuationPath": "residual-income",
+        "model": "residual",
+        "comparability": "comparable",
+        "currency": "CNY",
+        "warnings": [
+          "CAPPED_GROWTH",
+          "NORMALIZED_EPS",
+          "CASH_PERIOD_LAG",
+          "BASE_TREND_ADJUSTED",
+          "EXCESS_ROE_EXTENDED",
+          "DISCOUNT_FLOOR_APPLIED"
+        ],
+        "reasons": []
+      },
+      "current": {
+        "status": "ok",
+        "withheldIssueId": null
+      },
+      "sec": null,
+      "industryEvidence": null,
+      "sicCategories": [],
+      "flags": [
+        "EQUITY_BRIDGE_NOT_VERIFIED",
+        "SNAPSHOT_DATA_GAPS"
+      ],
+      "dataGaps": [
+        "free_cash_flow_per_share",
+        "operating_income_per_share",
+        "operating_cash_flow_per_share"
+      ],
+      "routeReviewClass": "equity-bridge-pending",
+      "reviewPriority": "medium",
+      "queueSource": "baseline-positive-margin-58",
+      "referenceMember": false,
+      "currentDisposition": null,
+      "reviewLevel": "machine-screened",
+      "reviewStatus": "no-new-route-flag-in-machine-screen",
+      "baselinePressure": {
+        "discountRatePct": 10,
+        "growthPct": 15,
+        "terminalGrowthPct": 3,
+        "years": 10,
+        "yearsOfTerminalGrowth": 10,
+        "fundingRoePct": 18.1119
+      },
+      "perShareBasis": {
+        "currency": "CNY",
+        "reportingCurrency": "CNY",
+        "eps": 4.1767,
+        "tangibleBook": 23.0605,
+        "epsSource": "https://emweb.securities.eastmoney.com/PC_HSF10/NewFinanceAnalysis/ZYZBAjaxNew?code=SH601628&type=0",
+        "unitReconciled": true
+      },
+      "evidenceUrls": []
+    },
+    {
+      "symbol": "SHSE:601857",
+      "name": "中国石油",
+      "market": "SHSE",
+      "knownIssueId": null,
+      "baseline": {
+        "status": "ok",
+        "value": 15.89,
+        "marginOfSafety": 19.45,
+        "pointEstimateAllowed": true,
+        "valuationPath": "owner-funding-consistent",
+        "model": "owner",
+        "comparability": "comparable",
+        "currency": "CNY",
+        "warnings": [
+          "GROWTH_ABOVE_RETENTION",
+          "CASH_PERIOD_LAG",
+          "PAYOUT_DERIVED",
+          "BASE_TREND_ADJUSTED",
+          "DISCOUNT_FLOOR_APPLIED"
+        ],
+        "reasons": []
+      },
+      "current": {
+        "status": "ok",
+        "withheldIssueId": null
+      },
+      "sec": null,
+      "industryEvidence": null,
+      "sicCategories": [],
+      "flags": [
+        "SNAPSHOT_DATA_GAPS"
+      ],
+      "dataGaps": [
+        "operating_cash_flow_per_share"
+      ],
+      "routeReviewClass": "no-machine-route-flag",
+      "reviewPriority": "low",
+      "queueSource": "baseline-positive-margin-58",
+      "referenceMember": true,
+      "currentDisposition": null,
+      "reviewLevel": "machine-screened",
+      "reviewStatus": "no-new-route-flag-in-machine-screen",
+      "baselinePressure": {
+        "discountRatePct": 10,
+        "growthPct": 10.2293,
+        "terminalGrowthPct": 3,
+        "years": 10,
+        "yearsOfTerminalGrowth": 10,
+        "fundingRoePct": 37.529
+      },
+      "perShareBasis": {
+        "currency": "CNY",
+        "reportingCurrency": "CNY",
+        "eps": 0.9123,
+        "tangibleBook": 8.9185,
+        "epsSource": "https://emweb.securities.eastmoney.com/PC_HSF10/NewFinanceAnalysis/ZYZBAjaxNew?code=SH601857&type=0",
+        "unitReconciled": true
+      },
+      "evidenceUrls": []
+    },
+    {
+      "symbol": "SHSE:601939",
+      "name": "建设银行",
+      "market": "SHSE",
+      "knownIssueId": null,
+      "baseline": {
+        "status": "ok",
+        "value": 13.69,
+        "marginOfSafety": 14.24,
+        "pointEstimateAllowed": true,
+        "valuationPath": "residual-income",
+        "model": "residual",
+        "comparability": "comparable",
+        "currency": "CNY",
+        "warnings": [
+          "CASH_PERIOD_LAG",
+          "BASE_TREND_ADJUSTED",
+          "DISCOUNT_FLOOR_APPLIED"
+        ],
+        "reasons": []
+      },
+      "current": {
+        "status": "ok",
+        "withheldIssueId": null
+      },
+      "sec": null,
+      "industryEvidence": null,
+      "sicCategories": [],
+      "flags": [
+        "EQUITY_BRIDGE_NOT_VERIFIED",
+        "SNAPSHOT_DATA_GAPS"
+      ],
+      "dataGaps": [
+        "free_cash_flow_per_share",
+        "operating_income_per_share",
+        "operating_cash_flow_per_share"
+      ],
+      "routeReviewClass": "equity-bridge-pending",
+      "reviewPriority": "medium",
+      "queueSource": "baseline-positive-margin-58",
+      "referenceMember": true,
+      "currentDisposition": null,
+      "reviewLevel": "machine-screened",
+      "reviewStatus": "no-new-route-flag-in-machine-screen",
+      "baselinePressure": {
+        "discountRatePct": 10,
+        "growthPct": 3.86,
+        "terminalGrowthPct": 3,
+        "years": 10,
+        "yearsOfTerminalGrowth": 10,
+        "fundingRoePct": 9.3374
+      },
+      "perShareBasis": {
+        "currency": "CNY",
+        "reportingCurrency": "CNY",
+        "eps": 1.312,
+        "tangibleBook": 14.051,
+        "epsSource": "https://emweb.securities.eastmoney.com/PC_HSF10/NewFinanceAnalysis/ZYZBAjaxNew?code=SH601939&type=0",
+        "unitReconciled": true
+      },
+      "evidenceUrls": []
+    },
+    {
+      "symbol": "SHSE:601988",
+      "name": "中国银行",
+      "market": "SHSE",
+      "knownIssueId": null,
+      "baseline": {
+        "status": "ok",
+        "value": 8.18,
+        "marginOfSafety": 14.79,
+        "pointEstimateAllowed": true,
+        "valuationPath": "residual-income",
+        "model": "residual",
+        "comparability": "comparable",
+        "currency": "CNY",
+        "warnings": [
+          "CASH_PERIOD_LAG",
+          "BASE_TREND_ADJUSTED",
+          "DISCOUNT_FLOOR_APPLIED"
+        ],
+        "reasons": []
+      },
+      "current": {
+        "status": "ok",
+        "withheldIssueId": null
+      },
+      "sec": null,
+      "industryEvidence": null,
+      "sicCategories": [],
+      "flags": [
+        "EQUITY_BRIDGE_NOT_VERIFIED",
+        "SNAPSHOT_DATA_GAPS"
+      ],
+      "dataGaps": [
+        "free_cash_flow_per_share",
+        "operating_income_per_share",
+        "operating_cash_flow_per_share"
+      ],
+      "routeReviewClass": "equity-bridge-pending",
+      "reviewPriority": "medium",
+      "queueSource": "baseline-positive-margin-58",
+      "referenceMember": true,
+      "currentDisposition": null,
+      "reviewLevel": "machine-screened",
+      "reviewStatus": "no-new-route-flag-in-machine-screen",
+      "baselinePressure": {
+        "discountRatePct": 10,
+        "growthPct": 3.78,
+        "terminalGrowthPct": 3,
+        "years": 10,
+        "yearsOfTerminalGrowth": 10,
+        "fundingRoePct": 8.5759
+      },
+      "perShareBasis": {
+        "currency": "CNY",
+        "reportingCurrency": "CNY",
+        "eps": 0.7428,
+        "tangibleBook": 8.6615,
+        "epsSource": "https://emweb.securities.eastmoney.com/PC_HSF10/NewFinanceAnalysis/ZYZBAjaxNew?code=SH601988&type=0",
+        "unitReconciled": true
+      },
+      "evidenceUrls": []
+    },
+    {
+      "symbol": "SZSE:000001",
+      "name": "平安银行",
+      "market": "SZSE",
+      "knownIssueId": null,
+      "baseline": {
+        "status": "ok",
+        "value": 23.4,
+        "marginOfSafety": 48.12,
+        "pointEstimateAllowed": true,
+        "valuationPath": "residual-income",
+        "model": "residual",
+        "comparability": "comparable",
+        "currency": "CNY",
+        "warnings": [
+          "CASH_PERIOD_LAG",
+          "BASE_TREND_ADJUSTED",
+          "DISCOUNT_FLOOR_APPLIED"
+        ],
+        "reasons": []
+      },
+      "current": {
+        "status": "ok",
+        "withheldIssueId": null
+      },
+      "sec": null,
+      "industryEvidence": null,
+      "sicCategories": [],
+      "flags": [
+        "EQUITY_BRIDGE_NOT_VERIFIED",
+        "SNAPSHOT_DATA_GAPS"
+      ],
+      "dataGaps": [
+        "free_cash_flow_per_share",
+        "operating_income_per_share",
+        "operating_cash_flow_per_share"
+      ],
+      "routeReviewClass": "equity-bridge-pending",
+      "reviewPriority": "medium",
+      "queueSource": "baseline-positive-margin-58",
+      "referenceMember": true,
+      "currentDisposition": null,
+      "reviewLevel": "machine-screened",
+      "reviewStatus": "no-new-route-flag-in-machine-screen",
+      "baselinePressure": {
+        "discountRatePct": 10,
+        "growthPct": 5.99,
+        "terminalGrowthPct": 3,
+        "years": 10,
+        "yearsOfTerminalGrowth": 10,
+        "fundingRoePct": 8.8445
+      },
+      "perShareBasis": {
+        "currency": "CNY",
+        "reportingCurrency": "CNY",
+        "eps": 2.1722,
+        "tangibleBook": 24.56,
+        "epsSource": "https://emweb.securities.eastmoney.com/PC_HSF10/NewFinanceAnalysis/ZYZBAjaxNew?code=SZ000001&type=0",
+        "unitReconciled": true
+      },
+      "evidenceUrls": []
+    },
+    {
+      "symbol": "SZSE:000568",
+      "name": "泸州老窖",
+      "market": "SZSE",
+      "knownIssueId": null,
+      "baseline": {
+        "status": "ok",
+        "value": 132.1,
+        "marginOfSafety": 30.94,
+        "pointEstimateAllowed": true,
+        "valuationPath": "owner-funding-consistent",
+        "model": "owner",
+        "comparability": "comparable",
+        "currency": "CNY",
+        "warnings": [
+          "CASH_DIVERGENCE",
+          "NORMALIZED_EPS",
+          "CASH_PERIOD_LAG",
+          "PAYOUT_DERIVED",
+          "BASE_TREND_ADJUSTED",
+          "REINVESTMENT_QUALITY",
+          "DISCOUNT_FLOOR_APPLIED"
+        ],
+        "reasons": []
+      },
+      "current": {
+        "status": "ok",
+        "withheldIssueId": null
+      },
+      "sec": null,
+      "industryEvidence": null,
+      "sicCategories": [],
+      "flags": [
+        "SNAPSHOT_DATA_GAPS"
+      ],
+      "dataGaps": [
+        "operating_cash_flow_per_share"
+      ],
+      "routeReviewClass": "no-machine-route-flag",
+      "reviewPriority": "low",
+      "queueSource": "baseline-positive-margin-58",
+      "referenceMember": true,
+      "currentDisposition": null,
+      "reviewLevel": "machine-screened",
+      "reviewStatus": "no-new-route-flag-in-machine-screen",
+      "baselinePressure": {
+        "discountRatePct": 10,
+        "growthPct": 12.32,
+        "terminalGrowthPct": 3,
+        "years": 10,
+        "yearsOfTerminalGrowth": 10,
+        "fundingRoePct": 17.8234
+      },
+      "perShareBasis": {
+        "currency": "CNY",
+        "reportingCurrency": "CNY",
+        "eps": 8.4037,
+        "tangibleBook": 31.968,
+        "epsSource": "https://emweb.securities.eastmoney.com/PC_HSF10/NewFinanceAnalysis/ZYZBAjaxNew?code=SZ000568&type=0",
+        "unitReconciled": true
+      },
+      "evidenceUrls": []
+    },
+    {
+      "symbol": "SZSE:000651",
+      "name": "格力电器",
+      "market": "SZSE",
+      "knownIssueId": null,
+      "baseline": {
+        "status": "ok",
+        "value": 68.95,
+        "marginOfSafety": 42.42,
+        "pointEstimateAllowed": true,
+        "valuationPath": "owner-funding-consistent",
+        "model": "owner",
+        "comparability": "comparable",
+        "currency": "CNY",
+        "warnings": [
+          "CASH_DIVERGENCE",
+          "CASH_PERIOD_LAG",
+          "PAYOUT_DERIVED",
+          "BASE_TREND_ADJUSTED",
+          "DISCOUNT_FLOOR_APPLIED"
+        ],
+        "reasons": []
+      },
+      "current": {
+        "status": "ok",
+        "withheldIssueId": null
+      },
+      "sec": null,
+      "industryEvidence": null,
+      "sicCategories": [],
+      "flags": [
+        "SNAPSHOT_DATA_GAPS"
+      ],
+      "dataGaps": [
+        "operating_cash_flow_per_share"
+      ],
+      "routeReviewClass": "no-machine-route-flag",
+      "reviewPriority": "low",
+      "queueSource": "baseline-positive-margin-58",
+      "referenceMember": true,
+      "currentDisposition": null,
+      "reviewLevel": "machine-screened",
+      "reviewStatus": "no-new-route-flag-in-machine-screen",
+      "baselinePressure": {
+        "discountRatePct": 10,
+        "growthPct": 4.38,
+        "terminalGrowthPct": 3,
+        "years": 10,
+        "yearsOfTerminalGrowth": 10,
+        "fundingRoePct": 22.7401
+      },
+      "perShareBasis": {
+        "currency": "CNY",
+        "reportingCurrency": "CNY",
+        "eps": 5.1786,
+        "tangibleBook": 26.8656,
+        "epsSource": "https://emweb.securities.eastmoney.com/PC_HSF10/NewFinanceAnalysis/ZYZBAjaxNew?code=SZ000651&type=0",
+        "unitReconciled": true
+      },
+      "evidenceUrls": []
+    },
+    {
+      "symbol": "NASDAQ:UBSI",
+      "name": "UNITED BANKSHARES INC/WV",
+      "market": "NASDAQ",
+      "knownIssueId": "UBSI-ROUTE-2026-12-29",
+      "baseline": {
+        "status": "ok",
+        "value": 38.35,
+        "marginOfSafety": -8.63,
+        "pointEstimateAllowed": true,
+        "valuationPath": "owner-funding-consistent",
+        "model": "owner",
+        "comparability": "comparable",
+        "currency": "USD",
+        "warnings": [
+          "CASH_DIVERGENCE",
+          "CASH_PERIOD_LAG",
+          "PAYOUT_DERIVED",
+          "BASE_TREND_ADJUSTED"
+        ],
+        "reasons": []
+      },
+      "current": {
+        "status": "refused",
+        "withheldIssueId": "UBSI-ROUTE-2026-12-29"
+      },
+      "sec": {
+        "cik": "0000729986",
+        "secName": "UNITED BANKSHARES INC/WV",
+        "sic": "6022",
+        "sicDescription": "State Commercial Banks",
+        "snapshotIssuerCik": "0000729986",
+        "recentFilingCount": 1000,
+        "latestAnnual": {
+          "form": "10-K",
+          "filed": "2026-02-27",
+          "accession": "0001193125-26-081470",
+          "url": "https://www.sec.gov/Archives/edgar/data/729986/000119312526081470/d90970d10k.htm"
+        },
+        "identitySourceUrl": "https://data.sec.gov/submissions/CIK0000729986.json"
+      },
+      "industryEvidence": null,
+      "sicCategories": [
+        "bank-credit"
+      ],
+      "flags": [
+        "KNOWN_FACT_ISSUE",
+        "SIC_BANK_CREDIT_OWNER_ROUTE",
+        "SNAPSHOT_DATA_GAPS"
+      ],
+      "dataGaps": [
+        "revenue_per_share",
+        "operating_income_per_share"
+      ],
+      "routeReviewClass": "withheld-known-issue",
+      "reviewPriority": "high",
+      "queueSource": "added-negative-margin",
+      "referenceMember": false,
+      "currentDisposition": "withheld-known-issue",
+      "reviewLevel": "primary-source-registered",
+      "reviewStatus": "routing: withheld-pending-source-rebuild",
+      "baselinePressure": {
+        "discountRatePct": 11.04,
+        "growthPct": 5.67,
+        "terminalGrowthPct": 4,
+        "years": 10,
+        "yearsOfTerminalGrowth": 10,
+        "fundingRoePct": 23.5606
+      },
+      "perShareBasis": {
+        "currency": "USD",
+        "reportingCurrency": "USD",
+        "eps": 2.9761,
+        "tangibleBook": 24.5167,
+        "epsSource": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000729986.json",
+        "unitReconciled": true
+      },
+      "evidenceUrls": [
+        "https://data.sec.gov/submissions/CIK0000729986.json",
+        "https://www.sec.gov/Archives/edgar/data/729986/000119312526081470/d90970d10k.htm"
+      ]
+    },
+    {
+      "symbol": "NASDAQ:IBKR",
+      "name": "INTERACTIVE BROKERS GROUP, INC.",
+      "market": "NASDAQ",
+      "knownIssueId": "IBKR-EQUITY-2026-12-29",
+      "baseline": {
+        "status": "ok",
+        "value": 33.88,
+        "marginOfSafety": -141.5,
+        "pointEstimateAllowed": true,
+        "valuationPath": "residual-income",
+        "model": "residual",
+        "comparability": "comparable",
+        "currency": "USD",
+        "warnings": [
+          "CAPPED_GROWTH",
+          "NORMALIZED_EPS",
+          "CASH_PERIOD_LAG",
+          "BASE_TREND_ADJUSTED"
+        ],
+        "reasons": []
+      },
+      "current": {
+        "status": "refused",
+        "withheldIssueId": "IBKR-EQUITY-2026-12-29"
+      },
+      "sec": {
+        "cik": "0001381197",
+        "secName": "Interactive Brokers Group, Inc.",
+        "sic": "6211",
+        "sicDescription": "Security Brokers, Dealers & Flotation Companies",
+        "snapshotIssuerCik": "0001381197",
+        "recentFilingCount": 1001,
+        "latestAnnual": {
+          "form": "10-K/A",
+          "filed": "2026-03-31",
+          "accession": "0001381197-26-000072",
+          "url": "https://www.sec.gov/Archives/edgar/data/1381197/000138119726000072/ibkr-20251231.htm"
+        },
+        "identitySourceUrl": "https://data.sec.gov/submissions/CIK0001381197.json"
+      },
+      "industryEvidence": {
+        "industry": "broker",
+        "financial": true,
+        "source": "https://www.sec.gov/Archives/edgar/data/1381197/000138119726000062/ibkr-20251231.htm"
+      },
+      "sicCategories": [
+        "broker-asset-manager"
+      ],
+      "flags": [
+        "EQUITY_BRIDGE_NOT_VERIFIED",
+        "KNOWN_FACT_ISSUE",
+        "SNAPSHOT_DATA_GAPS"
+      ],
+      "dataGaps": [
+        "free_cash_flow_per_share",
+        "operating_income_per_share"
+      ],
+      "routeReviewClass": "withheld-known-issue",
+      "reviewPriority": "high",
+      "queueSource": "added-negative-margin",
+      "referenceMember": false,
+      "currentDisposition": "withheld-known-issue",
+      "reviewLevel": "primary-source-registered",
+      "reviewStatus": "equity-scope: withheld-pending-source-rebuild",
+      "baselinePressure": {
+        "discountRatePct": 11.04,
+        "growthPct": 15,
+        "terminalGrowthPct": 4,
+        "years": 10,
+        "yearsOfTerminalGrowth": 10,
+        "fundingRoePct": 4.2521
+      },
+      "perShareBasis": {
+        "currency": "USD",
+        "reportingCurrency": "USD",
+        "eps": 1.9562,
+        "tangibleBook": 46.0055,
+        "epsSource": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001381197.json",
+        "unitReconciled": true
+      },
+      "evidenceUrls": [
+        "https://data.sec.gov/submissions/CIK0001381197.json",
+        "https://www.sec.gov/Archives/edgar/data/1381197/000138119726000062/ibkr-20251231.htm",
+        "https://www.sec.gov/Archives/edgar/data/1381197/000138119726000072/ibkr-20251231.htm"
+      ]
+    }
+  ]
+}

@@ -28,7 +28,7 @@
       "policyVersion": "v4",
       "policyHash": "04c9ce7719231358738ca61b12d69c196af325e1617569d114110a711d528be4",
       "generatedAt": "2026-12-29",
-      "sha256": "9986b8dd10fd77a3b3c931fa9a11091d827092aa9724df1eda38658dc54a8e2c"
+      "sha256": "7e15e7675829961073f392b2ecd5cc5762eb3f1eeb426921dd05c9ac4fee1fa1"
     },
     "batch": {
       "sameGeneratedAt": true,
@@ -44,7 +44,7 @@
   },
   "summary": {
     "universe": 1119,
-    "valued": 888,
+    "valued": 885,
     "v3Positive": 172,
     "signals": 0,
     "pointEstimateAllowedSignals": 0,
@@ -64,7 +64,7 @@
     "notApprovalRecord": true,
     "sources": {
       "v3Sha256": "a261d12a45d7021498106acf6b622f9dd64338a3525143a5a312145566e8a0fa",
-      "v4Sha256": "9986b8dd10fd77a3b3c931fa9a11091d827092aa9724df1eda38658dc54a8e2c"
+      "v4Sha256": "7e15e7675829961073f392b2ecd5cc5762eb3f1eeb426921dd05c9ac4fee1fa1"
     },
     "note": "Rows in lastQualified are recomputed by the stated active rule on this source batch. They are not the pre-pause approved list and not current signals."
   },
@@ -128,9 +128,9 @@
         "primary": {
           "V3_MARGIN_BELOW_THRESHOLD": 3,
           "V3_STATUS_NOT_OK": 44,
-          "V4_MARGIN_BELOW_THRESHOLD": 150,
+          "V4_MARGIN_BELOW_THRESHOLD": 147,
           "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED": 693,
-          "V4_MODEL_STATUS_NOT_OK": 187,
+          "V4_MODEL_STATUS_NOT_OK": 190,
           "V4_QUOTE_UNIT_UNVERIFIED": 3
         },
         "all": {
@@ -144,12 +144,12 @@
           "V3_STATUS_NOT_OK": 223,
           "V3_VALUE_MISSING": 223,
           "V4_MARGIN_BELOW_THRESHOLD": 1009,
-          "V4_MODEL_COMPARABILITY_NOT_COMPARABLE": 742,
-          "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED": 924,
-          "V4_MODEL_STATUS_NOT_OK": 187,
-          "V4_MODEL_VALUE_MISSING": 187,
+          "V4_MODEL_COMPARABILITY_NOT_COMPARABLE": 745,
+          "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED": 927,
+          "V4_MODEL_STATUS_NOT_OK": 190,
+          "V4_MODEL_VALUE_MISSING": 190,
           "V4_PER_SHARE_UNIT_MISMATCH": 7,
-          "V4_PUBLISHED_MARGIN_MISSING": 927,
+          "V4_PUBLISHED_MARGIN_MISSING": 930,
           "V4_QUOTE_CASH_SCENARIO": 1,
           "V4_QUOTE_HISTORICAL": 14,
           "V4_QUOTE_UNIT_UNVERIFIED": 10,
@@ -178,7 +178,7 @@
         "policyVersion": "v4",
         "policyHash": "04c9ce7719231358738ca61b12d69c196af325e1617569d114110a711d528be4",
         "generatedAt": "2026-12-29",
-        "sha256": "9986b8dd10fd77a3b3c931fa9a11091d827092aa9724df1eda38658dc54a8e2c"
+        "sha256": "7e15e7675829961073f392b2ecd5cc5762eb3f1eeb426921dd05c9ac4fee1fa1"
       },
       "batch": {
         "sameGeneratedAt": true,
@@ -194,7 +194,7 @@
     },
     "summary": {
       "universe": 1119,
-      "valued": 888,
+      "valued": 885,
       "v3Positive": 172,
       "signals": 39,
       "pointEstimateAllowedSignals": 39,
@@ -1104,8 +1104,13 @@
         },
         {
           "symbol": "NYSE:VICI",
-          "primaryReason": "V4_MARGIN_BELOW_THRESHOLD",
+          "primaryReason": "V4_MODEL_STATUS_NOT_OK",
           "reasons": [
+            "V4_MODEL_STATUS_NOT_OK",
+            "V4_MODEL_VALUE_MISSING",
+            "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
+            "V4_MODEL_COMPARABILITY_NOT_COMPARABLE",
+            "V4_PUBLISHED_MARGIN_MISSING",
             "V4_MARGIN_BELOW_THRESHOLD"
           ]
         },
@@ -1893,7 +1898,7 @@
         "comparability": "comparable"
       }
     ],
-    "sha256": "1370fbfed6d4bbfa35411fd368457017b559ff02e0854f0e8504d91aa70382e0"
+    "sha256": "b53653e7805b820d59f8de5890a849586079dab4790e6bf9cb2dd4f459e0b193"
   },
   "rows": []
 }

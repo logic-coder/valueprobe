@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs'
+import { KNOWN_FACT_ISSUES } from '../../src/config/knownFactIssues.js'
 import { describe, expect, it } from 'vitest'
 import { alignedMonthlyReturnPairs, betaStatistics, costOfEquityDiagnostic } from '../../src/lib/costOfEquityDiagnostic.js'
 
@@ -115,7 +116,7 @@ describe('CAPM beta cost-of-equity diagnostic', () => {
     const withheld = Object.values(currentArtifact.entries).filter((entry) => entry.withheld)
     expect(currentValued).toHaveLength(currentArtifact.coverage.valued)
     expect(currentValued.every((entry) => entry.inputs.costOfEquityDiagnostic)).toBe(true)
-    expect(withheld.length).toBe(5)
+    expect(withheld.length).toBe(Object.keys(KNOWN_FACT_ISSUES).length)
     expect(withheld.every((entry) => !entry.inputs.costOfEquityDiagnostic)).toBe(true)
     expect(currentArtifact.entries['NASDAQ:AAPL'].inputs.costOfEquityDiagnostic)
       .toEqual(artifact.entries['NASDAQ:AAPL'].inputs.costOfEquityDiagnostic)

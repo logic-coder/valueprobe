@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs'
+import { KNOWN_FACT_ISSUES } from '../../src/config/knownFactIssues.js'
 import { describe, expect, it } from 'vitest'
 import { costOfEquityTriangulation } from '../../src/lib/costOfEquityTriangulation.js'
 
@@ -77,7 +78,7 @@ describe('cost-of-equity triangulation diagnostic', () => {
       if (entry.inputs.valuationPath !== 'owner-funding-consistent') expect(entry.inputs.costOfEquityTriangulation ?? null).toBeNull()
     }
     const withheld = Object.values(currentArtifact.entries).filter((entry) => entry.withheld)
-    expect(withheld).toHaveLength(5)
+    expect(withheld).toHaveLength(Object.keys(KNOWN_FACT_ISSUES).length)
     expect(withheld.every((entry) => !entry.inputs.costOfEquityTriangulation && !entry.inputs.costOfEquityDiagnostic)).toBe(true)
     expect(currentArtifact.entries['NASDAQ:AAPL'].inputs.costOfEquityTriangulation)
       .toEqual(artifact.entries['NASDAQ:AAPL'].inputs.costOfEquityTriangulation)

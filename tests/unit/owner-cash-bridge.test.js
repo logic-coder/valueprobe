@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs'
+import { KNOWN_FACT_ISSUES } from '../../src/config/knownFactIssues.js'
 import { describe, expect, it } from 'vitest'
 import { ownerCashBridge } from '../../src/lib/ownerCashBridge.js'
 
@@ -71,7 +72,7 @@ describe('owner cash bridge diagnostic', () => {
     const currentOwner = currentValued.filter((entry) => entry.inputs.valuationPath === 'owner-funding-consistent')
     expect(currentOwner.every((entry) => entry.inputs.ownerCashBridge?.schemaVersion === 1)).toBe(true)
     const withheld = Object.values(currentArtifact.entries).filter((entry) => entry.withheld)
-    expect(withheld).toHaveLength(5)
+    expect(withheld).toHaveLength(Object.keys(KNOWN_FACT_ISSUES).length)
     expect(withheld.every((entry) => !entry.inputs.ownerCashBridge)).toBe(true)
   })
 })

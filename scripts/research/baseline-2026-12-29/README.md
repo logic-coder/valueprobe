@@ -11,6 +11,8 @@
 
 `manifest.json` 保存每个文件在基线提交中的精确字节长度、SHA-256 与 Git blob 标识。`files/` 按原相对路径保存：v4 工件、当前 v3 比较器、暂停信号工件、manifest、publish 与 rates，以及五条已知问题证券的原始快照输入。
 
+2026-12-30 的优先队列复核又发现 ELV（健康保险承保）、VICI 与 ELS（股权型 REIT）存在同类模型适用性问题；同一基线提交中的这三条原始快照输入已追加到本归档，manifest 记有 `extendedAt` / `extensionNote`。原有文件、摘录与字节未改。
+
 `known-issue-and-reference-excerpt.json` 保存五条旧条目、42 条旧参考行和批次身份，用于逐条复现和审计。它不替代完整工件。
 
 验证：`npx vitest run tests/unit/professional-isolation.test.js` 会逐文件核对长度与 SHA-256，并复现基线中的四个普通企业路径、IBKR 合并权益口径和 42 条参考名单。

@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs'
+import { KNOWN_FACT_ISSUES } from '../../src/config/knownFactIssues.js'
 import { describe, expect, it } from 'vitest'
 import { ownerCashBridge } from '../../src/lib/ownerCashBridge.js'
 import { ownerCashCapexEnvelope } from '../../src/lib/ownerCashCapexEnvelope.js'
@@ -115,7 +116,7 @@ describe('reported-capex owner-cash envelope diagnostic', () => {
     expect(currentValued).toHaveLength(currentArtifact.coverage.valued)
     expect(currentValued.every((entry) => entry.inputs.valuationPath !== 'owner-funding-consistent' || entry.inputs.ownerCashCapexEnvelope !== undefined)).toBe(true)
     const withheld = Object.values(currentArtifact.entries).filter((entry) => entry.withheld)
-    expect(withheld).toHaveLength(5)
+    expect(withheld).toHaveLength(Object.keys(KNOWN_FACT_ISSUES).length)
     expect(withheld.every((entry) => !entry.inputs.ownerCashCapexEnvelope)).toBe(true)
   })
 })

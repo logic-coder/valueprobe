@@ -1265,3 +1265,25 @@ SYF companyfacts FinitelivedIntangibleAssetsAcquired1有2016–25十年 values 1
 **门禁。** `npm run verify` 退出 0：lint、**160 files / 1314 tests**、`test:real` 17/17、`signals:check`、`verify:data`、prospective/claim/bank 检查与静态 smoke 全过。`npm run research:check` 退出 0（证据审计 `issues:0`）；`research:kernel` 8/8；`research:cash-path -- --check` 通过；`verify:data -- --check-lineage` 通过。`npm run test:e2e:upload` **10/10**；全量 Playwright **139 passed / 3 skipped**（其中 2 个子路径/离线场景以 `PW_BASE=1 PW_DIST=1` 单独运行 **2 passed**，1 个为需 `rehearse:pages` 的快照 variant）；最终预检 [v4-publication-isolation-preflight-2026-12-30.json](evidence/v4-publication-isolation-preflight-2026-12-30.json) `ok=true`、`issues=[]`：release `7e07a3e2c2d7bc297b32`，1,119 个 detail/summary 行，eligible 192、scenario 653、nonComparable 62、comparisonStatus 25、refused 187；暂停信号 0 当前 / 39 参考。
 
 **边界。** 五条仍保持撤下，**没有恢复**任何受影响估值；B1/B2 的源表重建、输入变化、影响范围和独立复算，以及 58 条（含 UBSI/IBKR）逐条复核与全量 1,119 条主体/路由/权益扫描，均留待后续批次。未读取新 outcome，未改公开主张/阈值/自动筛选。首轮验收记录见 [V4_PROFESSIONAL_ISOLATION_BATCH_2026-12-30.md](V4_PROFESSIONAL_ISOLATION_BATCH_2026-12-30.md)。
+
+### D156 · 2026-12-30 优先队列复核与全量语义风险扫描
+
+按方案 §11 后续交办，从 58 条正边际加 UBSI、IBKR 组成 60 条优先队列，并输出 1,119 条主体、路由与权益风险机器扫描。仍为本地续作：**未推送、未部署；公开主张 `research-preview`、自动筛选暂停；模型代码、阈值和政策哈希未改**。
+
+**来源与方法。** 建立并提交 [SEC 美国主体/SIC 索引](../scripts/research/v4-evidence/sec-us-identity-index-2026-12-30.json)：1,018 条美国条目中 1,016 条映射到 1,015 个 SEC CIK，1,014 条有最新年度申报；NASDAQ:TECH 与 NYSE:AES 无当前 SEC ticker 映射。来源为 SEC company_tickers 与 submissions，SIC 仅作筛查/定位线索，业务与模型适用性另读相应 10-K。全量扫描脚本 [v4-semantic-risk-scan.mjs](../scripts/research/v4-semantic-risk-scan.mjs) 及两个 npm check 命令可复算输出：[优先队列 60 条](evidence/v4-priority-review-60-2026-12-30.json)、[全量扫描 1,119 条](evidence/v4-semantic-risk-scan-1119-2026-12-30.json)。
+
+**新增撤下。** 优先队列/全量扫描发现并把三条新证券加入同一 `KNOWN_FACT_ISSUES` 规则：
+- **ELV**（Elevance Health）：2025 10-K 确认是美国最大健康保险公司之一、收入来自风险保费与管理费，SIC 6324；旧条目却用普通企业 `owner-funding-consistent` 模型给出 $390.52、+0.10% 的可比点估计。
+- **VICI**（VICI Properties）：2025 10-K 确认是 REIT，持有 93 处体验式物业并长期 triple-net 出租，SIC 6798；旧条目用普通企业模型给出 $26.37、+8.04%。
+- **ELS**（Equity LifeStyle Properties）：2025 10-K 确认自 1993 税年选择按 REIT 纳税，SIC 6798；旧条目用普通企业模型给出 $30.72、−107.62%。
+三条均登记 SEC 原表链接、摘录、影响字段和待核事项，公开原因分别为 `KNOWN_FACT_ISSUE_WITHHELD`；当前撤下 8 条、有值 929、拒估 190（此前 932/187）。同一基线提交中的 ELV/VICI/ELS 原始快照输入追加进 2026-12-29 冻结归档（manifest 标 `extendedAt`；原文件/摘录未改）。
+
+**保留判断。** 对全量扫描中仍带正式点估计的金融宽口径 SIC 条目逐一看最新 10-K：CME（衍生品市场/清算）、Tradeweb（电子交易市场平台）、TPL（土地与油气特许权）的主营业务不是银行、保险承保或券商资产负债表业务，保留 `owner-funding-consistent`；SIC 6200/6792 只作线索。NYSE:MOD 为 SEC 名称变更（CIK 不变）；NYSE:VFC 的名称差异是标点/缩写假阳性，已修正归一化。
+
+**主体身份待核（未当作已清理）。** NYSE:BEP 快照 `eps_source` CIK 0001533232 与当前 ticker 映射 CIK 0002154631（Brookfield Renewable Partners Inc.）不同；NYSE:SYY 快照 CIK 0000096021（Sysco Corporation）与当前 ticker 映射的 Sysco Holdings Corp CIK 0002134688 不同；两者均已标 `SEC_ISSUER_CIK_CHANGED`，基线分别拒估/无点估计。NASDAQ:TECH、NYSE:AES 的旧 CIK 于 2026-12-14 提交 15-12G/15-15D，当前 SEC ticker 表无映射；基线 `pointEstimateAllowed=false` 且报价较旧，保留为历史报价、列为身份待核。
+
+**扫描暴露与下一步。** 全量 1,119 条中 200 条属于金融相关 SIC；124 条仍走普通企业路线，其中只有 CME、TW、TPL 三条仍为正式点估计（均非正边际）；高风险行 15 = 已撤下 8 + 保留复核 3 + 身份待核 4；高风险且正边际 5 条（BPOP、WTFC、ELV、RJF、VICI）全部撤下。95 条基线 residual-income 条目仍标 `EQUITY_BRIDGE_NOT_VERIFIED`（优先队列 29 条），B2 的 SEC XBRL 权益/优先权益/期末股数桥尚未实现；其余 124 条金融 SIC 候选也未逐条完成 B1 原表复核。**这不是对 1,119 条人工清账，也不产生任何恢复估值的授权。**
+
+**批次与门禁。** 新批次 `571bc30409ea82b41c732bbc27dc598534b3248faf6bb2a4382236b3b0960538`（previousBatch `1840ef63…`，generatedAt 2026-12-29，rebuilt/intrinsic）；工件 SHA-256 `7e15e767…`，manifest `47124dc3…`，signals `17d0264d…`；政策哈希仍 `04c9ce77…`，v3 比较器摘要 `a261d12a…`，信号当前 0 / 参考 39。`npm run verify` 退出 0（lint；**161 files / 1319 tests**；test:real 17/17；signals:check；verify:data；prospective/claim/bank 检查；smoke）。`npm run research:check` 退出 0（432 证据文件、issues:0）；research:kernel 8/8；research:cash-path --check 通过；verify:data --check-lineage 通过；semantic-scan:check 通过。`npm run test:e2e:upload` 10/10；全量 Playwright **139 passed / 3 skipped**；最终预检 [v4-priority-review-preflight-2026-12-30.json](evidence/v4-priority-review-preflight-2026-12-30.json) `ok=true`、`issues=[]`：release `329011a89b26e949f3ff`，1,119 detail/summary，eligible 189、scenario 653、nonComparable 62、comparisonStatus 25、refused 190；暂停信号元数据哈希一致。
+
+**边界。** 不改模型政策/阈值/预注册，不改公开主张或自动筛选，不推送不部署。下一步按方案做 B1 业务/适用模型证据与政策版本化、B2 权益桥，再处理剩余金融 SIC、BEP/SYY/TECH/AES 等身份待核，以及 BEP/SYY/TECH/AES 等身份待核条目的期间有效主体核对。记录见 [V4_PRIORITY_REVIEW_AND_RISK_SCAN_2026-12-30.md](V4_PRIORITY_REVIEW_AND_RISK_SCAN_2026-12-30.md)。

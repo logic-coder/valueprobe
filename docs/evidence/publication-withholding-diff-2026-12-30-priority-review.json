@@ -1,0 +1,686 @@
+{
+  "schemaVersion": 1,
+  "role": "valueprobe-publication-isolation-diff-priority-review",
+  "generatedAt": "2026-12-30",
+  "baseline": {
+    "commit": "36c005f99b4d1c8361860bbb29ee95a6f62715f6",
+    "batch": "c99f1480f3046715f38349378596d53f7444b1719675019c1c31e6680f82dd03",
+    "policyHash": "04c9ce7719231358738ca61b12d69c196af325e1617569d114110a711d528be4",
+    "artifactSha256": "6474bbf7a129ba3f4633e75375bf8632495954e04e50a1b0d33017d333995677",
+    "coverage": {
+      "valued": 937,
+      "refused": 182,
+      "reasons": {
+        "NO_EPS": 3,
+        "NON_POSITIVE_EPS": 67,
+        "NON_POSITIVE_BASE": 37,
+        "NO_GROWTH": 116,
+        "INDUSTRY_MODEL_PENDING": 5,
+        "UNSTABLE_BASE_REGIME": 13,
+        "BASE_QUALITY_INSUFFICIENT": 11,
+        "UNIT_UNRECONCILED": 43,
+        "V4_NO_POSITIVE_VALUE": 3
+      },
+      "warnings": {
+        "CAPPED_GROWTH": 147,
+        "SHORT_HISTORY": 220,
+        "NO_WINDOW_ZERO_START": 144,
+        "GROWTH_ABOVE_RETENTION": 60,
+        "STALE_PRICE": 3,
+        "STALE_DATA": 204,
+        "EARNINGS_DATE_UNKNOWN": 6,
+        "MODEL_CAVEAT": 5,
+        "CASH_DIVERGENCE": 464,
+        "CASH_MIDPOINT": 140,
+        "NORMALIZED_EPS": 477,
+        "LIFE_BOOK_QUALITY": 6,
+        "OWNER_BASE_GAP": 20,
+        "REGIME_UNCERTAIN": 209,
+        "SPLIT_UNVERIFIED": 56,
+        "SHARE_BASIS_UNVERIFIED": 53,
+        "PERSISTENT_STEP_BASE": 295,
+        "TTM_NONOPERATING": 14,
+        "TTM_QUALITY_UNKNOWN": 18,
+        "CASH_PERIOD_LAG": 756,
+        "BASE_HISTORY_SHORT": 4,
+        "BASE_QUALITY_REDUCED": 75,
+        "BASE_CASH_CONFIRMED": 8,
+        "CASH_UNAVAILABLE": 124,
+        "ROUTE_UNVERIFIED": 6,
+        "MODEL_DISAGREEMENT": 255,
+        "TINY_PRICED_BASE": 66,
+        "PAYOUT_DERIVED": 769,
+        "BASE_TREND_ADJUSTED": 533,
+        "EXCESS_ROE_EXTENDED": 55,
+        "REINVESTMENT_QUALITY": 91,
+        "CASH_BASIS_BROAD": 35,
+        "FUNDING_ROE_LEVEL_ONLY": 328,
+        "GROWTH_EXCEEDS_FUNDING_ROE": 45,
+        "PROXY_PATH": 245,
+        "CASH_PROXY_UNINDEPENDENT": 154,
+        "CASH_SHORTFALL": 88,
+        "DISCOUNT_FLOOR_APPLIED": 49
+      },
+      "models": {
+        "owner": 1024,
+        "residual": 95
+      },
+      "currencies": {
+        "CNY": 50,
+        "USD": 1018,
+        "HKD": 51
+      }
+    },
+    "signals": {
+      "state": "paused",
+      "current": 0,
+      "referenceRows": 42
+    }
+  },
+  "firstBatch": {
+    "commit": "462afa44b131565a6fd3ba73d7eb59c1f0c825a8",
+    "batch": "1840ef63a65ad4b6140a7a1b44fcc1de8c70c40ef7f1ced31030839198dbfca2",
+    "generatedAt": "2026-12-29",
+    "artifactSha256": "9986b8dd10fd77a3b3c931fa9a11091d827092aa9724df1eda38658dc54a8e2c",
+    "coverage": {
+      "valued": 932,
+      "refused": 187,
+      "reasons": {
+        "NO_EPS": 3,
+        "NON_POSITIVE_EPS": 67,
+        "NON_POSITIVE_BASE": 37,
+        "NO_GROWTH": 116,
+        "INDUSTRY_MODEL_PENDING": 5,
+        "UNSTABLE_BASE_REGIME": 13,
+        "BASE_QUALITY_INSUFFICIENT": 11,
+        "UNIT_UNRECONCILED": 43,
+        "V4_NO_POSITIVE_VALUE": 3,
+        "KNOWN_FACT_ISSUE_WITHHELD": 5
+      },
+      "warnings": {
+        "CAPPED_GROWTH": 146,
+        "SHORT_HISTORY": 220,
+        "NO_WINDOW_ZERO_START": 144,
+        "GROWTH_ABOVE_RETENTION": 58,
+        "STALE_PRICE": 3,
+        "STALE_DATA": 204,
+        "EARNINGS_DATE_UNKNOWN": 6,
+        "MODEL_CAVEAT": 5,
+        "CASH_DIVERGENCE": 462,
+        "CASH_MIDPOINT": 139,
+        "NORMALIZED_EPS": 475,
+        "LIFE_BOOK_QUALITY": 6,
+        "OWNER_BASE_GAP": 20,
+        "REGIME_UNCERTAIN": 209,
+        "SPLIT_UNVERIFIED": 56,
+        "SHARE_BASIS_UNVERIFIED": 53,
+        "PERSISTENT_STEP_BASE": 295,
+        "TTM_NONOPERATING": 14,
+        "TTM_QUALITY_UNKNOWN": 18,
+        "CASH_PERIOD_LAG": 752,
+        "BASE_HISTORY_SHORT": 4,
+        "BASE_QUALITY_REDUCED": 75,
+        "BASE_CASH_CONFIRMED": 8,
+        "CASH_UNAVAILABLE": 124,
+        "ROUTE_UNVERIFIED": 6,
+        "MODEL_DISAGREEMENT": 255,
+        "TINY_PRICED_BASE": 66,
+        "PAYOUT_DERIVED": 765,
+        "BASE_TREND_ADJUSTED": 529,
+        "EXCESS_ROE_EXTENDED": 55,
+        "REINVESTMENT_QUALITY": 91,
+        "CASH_BASIS_BROAD": 35,
+        "FUNDING_ROE_LEVEL_ONLY": 328,
+        "GROWTH_EXCEEDS_FUNDING_ROE": 45,
+        "PROXY_PATH": 245,
+        "CASH_PROXY_UNINDEPENDENT": 154,
+        "CASH_SHORTFALL": 88,
+        "DISCOUNT_FLOOR_APPLIED": 49
+      },
+      "models": {
+        "owner": 1020,
+        "residual": 94,
+        "withheld": 5
+      },
+      "currencies": {
+        "CNY": 50,
+        "USD": 1018,
+        "HKD": 51
+      }
+    },
+    "signals": {
+      "state": "paused",
+      "current": 0,
+      "referenceRows": 39
+    }
+  },
+  "current": {
+    "batch": "571bc30409ea82b41c732bbc27dc598534b3248faf6bb2a4382236b3b0960538",
+    "previousBatch": "1840ef63a65ad4b6140a7a1b44fcc1de8c70c40ef7f1ced31030839198dbfca2",
+    "publishStatus": "rebuilt",
+    "generatedAt": "2026-12-29",
+    "artifactSha256": "7e15e7675829961073f392b2ecd5cc5762eb3f1eeb426921dd05c9ac4fee1fa1",
+    "manifestSha256": "47124dc3bcfd4c1c0e7a75ffe3bfa3bca6f24b9dba3d3b2e208781968b0d832d",
+    "policyHash": "04c9ce7719231358738ca61b12d69c196af325e1617569d114110a711d528be4",
+    "coverage": {
+      "valued": 929,
+      "refused": 190,
+      "reasons": {
+        "NO_EPS": 3,
+        "NON_POSITIVE_EPS": 67,
+        "NON_POSITIVE_BASE": 37,
+        "NO_GROWTH": 116,
+        "INDUSTRY_MODEL_PENDING": 5,
+        "UNSTABLE_BASE_REGIME": 13,
+        "BASE_QUALITY_INSUFFICIENT": 11,
+        "UNIT_UNRECONCILED": 43,
+        "V4_NO_POSITIVE_VALUE": 3,
+        "KNOWN_FACT_ISSUE_WITHHELD": 8
+      },
+      "warnings": {
+        "CAPPED_GROWTH": 146,
+        "SHORT_HISTORY": 220,
+        "NO_WINDOW_ZERO_START": 144,
+        "GROWTH_ABOVE_RETENTION": 58,
+        "STALE_PRICE": 3,
+        "STALE_DATA": 204,
+        "EARNINGS_DATE_UNKNOWN": 6,
+        "MODEL_CAVEAT": 5,
+        "CASH_DIVERGENCE": 461,
+        "CASH_MIDPOINT": 139,
+        "NORMALIZED_EPS": 475,
+        "LIFE_BOOK_QUALITY": 6,
+        "OWNER_BASE_GAP": 20,
+        "REGIME_UNCERTAIN": 209,
+        "SPLIT_UNVERIFIED": 56,
+        "SHARE_BASIS_UNVERIFIED": 53,
+        "PERSISTENT_STEP_BASE": 293,
+        "TTM_NONOPERATING": 14,
+        "TTM_QUALITY_UNKNOWN": 18,
+        "CASH_PERIOD_LAG": 749,
+        "BASE_HISTORY_SHORT": 4,
+        "BASE_QUALITY_REDUCED": 75,
+        "BASE_CASH_CONFIRMED": 8,
+        "CASH_UNAVAILABLE": 124,
+        "ROUTE_UNVERIFIED": 6,
+        "MODEL_DISAGREEMENT": 255,
+        "TINY_PRICED_BASE": 66,
+        "PAYOUT_DERIVED": 762,
+        "BASE_TREND_ADJUSTED": 527,
+        "EXCESS_ROE_EXTENDED": 55,
+        "REINVESTMENT_QUALITY": 90,
+        "CASH_BASIS_BROAD": 35,
+        "FUNDING_ROE_LEVEL_ONLY": 328,
+        "GROWTH_EXCEEDS_FUNDING_ROE": 45,
+        "PROXY_PATH": 245,
+        "CASH_PROXY_UNINDEPENDENT": 154,
+        "CASH_SHORTFALL": 88,
+        "DISCOUNT_FLOOR_APPLIED": 49
+      },
+      "models": {
+        "owner": 1017,
+        "residual": 94,
+        "withheld": 8
+      },
+      "currencies": {
+        "CNY": 50,
+        "USD": 1018,
+        "HKD": 51
+      }
+    },
+    "signals": {
+      "state": "paused",
+      "current": 0,
+      "referenceRows": 39,
+      "referenceKind": "recomputed-reference"
+    }
+  },
+  "policyChanged": false,
+  "sourceSnapshotsChanged": false,
+  "incrementalChangedFromFirstBatch": 3,
+  "changedFromFirstBatch": [
+    "NYSE:ELS",
+    "NYSE:ELV",
+    "NYSE:VICI"
+  ],
+  "cumulativeChangedFromBaseline": 8,
+  "cumulativeChangedSymbols": [
+    "NASDAQ:BPOP",
+    "NASDAQ:IBKR",
+    "NASDAQ:UBSI",
+    "NASDAQ:WTFC",
+    "NYSE:ELS",
+    "NYSE:ELV",
+    "NYSE:RJF",
+    "NYSE:VICI"
+  ],
+  "changedEntries": {
+    "NASDAQ:BPOP": {
+      "baseline": {
+        "status": "ok",
+        "value": 188.49,
+        "marginOfSafety": 30.26,
+        "band": {
+          "low": 134.21,
+          "mid": 188.49,
+          "high": 290.55
+        },
+        "reasons": [],
+        "withheldIssueId": null,
+        "inputs": {
+          "model": "owner",
+          "currency": "USD",
+          "pointEstimateAllowed": true,
+          "comparability": "comparable"
+        }
+      },
+      "firstBatch": {
+        "status": "refused",
+        "value": null,
+        "marginOfSafety": null,
+        "band": null,
+        "reasons": [
+          "KNOWN_FACT_ISSUE_WITHHELD"
+        ],
+        "withheldIssueId": "BPOP-ROUTE-2026-12-29",
+        "inputs": {
+          "model": "withheld",
+          "currency": "USD",
+          "pointEstimateAllowed": false,
+          "comparability": "withheld"
+        }
+      },
+      "current": {
+        "status": "refused",
+        "value": null,
+        "marginOfSafety": null,
+        "band": null,
+        "reasons": [
+          "KNOWN_FACT_ISSUE_WITHHELD"
+        ],
+        "withheldIssueId": "BPOP-ROUTE-2026-12-29",
+        "inputs": {
+          "model": "withheld",
+          "currency": "USD",
+          "pointEstimateAllowed": false,
+          "comparability": "withheld"
+        }
+      }
+    },
+    "NASDAQ:IBKR": {
+      "baseline": {
+        "status": "ok",
+        "value": 33.88,
+        "marginOfSafety": -141.5,
+        "band": {
+          "low": 31.16,
+          "mid": 33.88,
+          "high": 36.95
+        },
+        "reasons": [],
+        "withheldIssueId": null,
+        "inputs": {
+          "model": "residual",
+          "currency": "USD",
+          "pointEstimateAllowed": true,
+          "comparability": "comparable"
+        }
+      },
+      "firstBatch": {
+        "status": "refused",
+        "value": null,
+        "marginOfSafety": null,
+        "band": null,
+        "reasons": [
+          "KNOWN_FACT_ISSUE_WITHHELD"
+        ],
+        "withheldIssueId": "IBKR-EQUITY-2026-12-29",
+        "inputs": {
+          "model": "withheld",
+          "currency": "USD",
+          "pointEstimateAllowed": false,
+          "comparability": "withheld"
+        }
+      },
+      "current": {
+        "status": "refused",
+        "value": null,
+        "marginOfSafety": null,
+        "band": null,
+        "reasons": [
+          "KNOWN_FACT_ISSUE_WITHHELD"
+        ],
+        "withheldIssueId": "IBKR-EQUITY-2026-12-29",
+        "inputs": {
+          "model": "withheld",
+          "currency": "USD",
+          "pointEstimateAllowed": false,
+          "comparability": "withheld"
+        }
+      }
+    },
+    "NASDAQ:UBSI": {
+      "baseline": {
+        "status": "ok",
+        "value": 38.35,
+        "marginOfSafety": -8.63,
+        "band": {
+          "low": 28.19,
+          "mid": 38.35,
+          "high": 57.8
+        },
+        "reasons": [],
+        "withheldIssueId": null,
+        "inputs": {
+          "model": "owner",
+          "currency": "USD",
+          "pointEstimateAllowed": true,
+          "comparability": "comparable"
+        }
+      },
+      "firstBatch": {
+        "status": "refused",
+        "value": null,
+        "marginOfSafety": null,
+        "band": null,
+        "reasons": [
+          "KNOWN_FACT_ISSUE_WITHHELD"
+        ],
+        "withheldIssueId": "UBSI-ROUTE-2026-12-29",
+        "inputs": {
+          "model": "withheld",
+          "currency": "USD",
+          "pointEstimateAllowed": false,
+          "comparability": "withheld"
+        }
+      },
+      "current": {
+        "status": "refused",
+        "value": null,
+        "marginOfSafety": null,
+        "band": null,
+        "reasons": [
+          "KNOWN_FACT_ISSUE_WITHHELD"
+        ],
+        "withheldIssueId": "UBSI-ROUTE-2026-12-29",
+        "inputs": {
+          "model": "withheld",
+          "currency": "USD",
+          "pointEstimateAllowed": false,
+          "comparability": "withheld"
+        }
+      }
+    },
+    "NASDAQ:WTFC": {
+      "baseline": {
+        "status": "ok",
+        "value": 154.55,
+        "marginOfSafety": 15.04,
+        "band": {
+          "low": 111.04,
+          "mid": 154.55,
+          "high": 239.32
+        },
+        "reasons": [],
+        "withheldIssueId": null,
+        "inputs": {
+          "model": "owner",
+          "currency": "USD",
+          "pointEstimateAllowed": true,
+          "comparability": "comparable"
+        }
+      },
+      "firstBatch": {
+        "status": "refused",
+        "value": null,
+        "marginOfSafety": null,
+        "band": null,
+        "reasons": [
+          "KNOWN_FACT_ISSUE_WITHHELD"
+        ],
+        "withheldIssueId": "WTFC-ROUTE-2026-12-29",
+        "inputs": {
+          "model": "withheld",
+          "currency": "USD",
+          "pointEstimateAllowed": false,
+          "comparability": "withheld"
+        }
+      },
+      "current": {
+        "status": "refused",
+        "value": null,
+        "marginOfSafety": null,
+        "band": null,
+        "reasons": [
+          "KNOWN_FACT_ISSUE_WITHHELD"
+        ],
+        "withheldIssueId": "WTFC-ROUTE-2026-12-29",
+        "inputs": {
+          "model": "withheld",
+          "currency": "USD",
+          "pointEstimateAllowed": false,
+          "comparability": "withheld"
+        }
+      }
+    },
+    "NYSE:ELS": {
+      "baseline": {
+        "status": "ok",
+        "value": 30.72,
+        "marginOfSafety": -107.62,
+        "band": {
+          "low": 22.17,
+          "mid": 30.72,
+          "high": 46.94
+        },
+        "reasons": [],
+        "withheldIssueId": null,
+        "inputs": {
+          "model": "owner",
+          "currency": "USD",
+          "pointEstimateAllowed": true,
+          "comparability": "comparable"
+        }
+      },
+      "firstBatch": {
+        "status": "ok",
+        "value": 30.72,
+        "marginOfSafety": -107.62,
+        "band": {
+          "low": 22.17,
+          "mid": 30.72,
+          "high": 46.94
+        },
+        "reasons": [],
+        "withheldIssueId": null,
+        "inputs": {
+          "model": "owner",
+          "currency": "USD",
+          "pointEstimateAllowed": true,
+          "comparability": "comparable"
+        }
+      },
+      "current": {
+        "status": "refused",
+        "value": null,
+        "marginOfSafety": null,
+        "band": null,
+        "reasons": [
+          "KNOWN_FACT_ISSUE_WITHHELD"
+        ],
+        "withheldIssueId": "ELS-MODEL-2026-12-30",
+        "inputs": {
+          "model": "withheld",
+          "currency": "USD",
+          "pointEstimateAllowed": false,
+          "comparability": "withheld"
+        }
+      }
+    },
+    "NYSE:ELV": {
+      "baseline": {
+        "status": "ok",
+        "value": 390.52,
+        "marginOfSafety": 0.1,
+        "band": {
+          "low": 281.69,
+          "mid": 390.52,
+          "high": 594.97
+        },
+        "reasons": [],
+        "withheldIssueId": null,
+        "inputs": {
+          "model": "owner",
+          "currency": "USD",
+          "pointEstimateAllowed": true,
+          "comparability": "comparable"
+        }
+      },
+      "firstBatch": {
+        "status": "ok",
+        "value": 390.52,
+        "marginOfSafety": 0.1,
+        "band": {
+          "low": 281.69,
+          "mid": 390.52,
+          "high": 594.97
+        },
+        "reasons": [],
+        "withheldIssueId": null,
+        "inputs": {
+          "model": "owner",
+          "currency": "USD",
+          "pointEstimateAllowed": true,
+          "comparability": "comparable"
+        }
+      },
+      "current": {
+        "status": "refused",
+        "value": null,
+        "marginOfSafety": null,
+        "band": null,
+        "reasons": [
+          "KNOWN_FACT_ISSUE_WITHHELD"
+        ],
+        "withheldIssueId": "ELV-ROUTE-2026-12-30",
+        "inputs": {
+          "model": "withheld",
+          "currency": "USD",
+          "pointEstimateAllowed": false,
+          "comparability": "withheld"
+        }
+      }
+    },
+    "NYSE:RJF": {
+      "baseline": {
+        "status": "ok",
+        "value": 181.9,
+        "marginOfSafety": 15.22,
+        "band": {
+          "low": 130.1,
+          "mid": 181.9,
+          "high": 281.16
+        },
+        "reasons": [],
+        "withheldIssueId": null,
+        "inputs": {
+          "model": "owner",
+          "currency": "USD",
+          "pointEstimateAllowed": true,
+          "comparability": "comparable"
+        }
+      },
+      "firstBatch": {
+        "status": "refused",
+        "value": null,
+        "marginOfSafety": null,
+        "band": null,
+        "reasons": [
+          "KNOWN_FACT_ISSUE_WITHHELD"
+        ],
+        "withheldIssueId": "RJF-ROUTE-2026-12-29",
+        "inputs": {
+          "model": "withheld",
+          "currency": "USD",
+          "pointEstimateAllowed": false,
+          "comparability": "withheld"
+        }
+      },
+      "current": {
+        "status": "refused",
+        "value": null,
+        "marginOfSafety": null,
+        "band": null,
+        "reasons": [
+          "KNOWN_FACT_ISSUE_WITHHELD"
+        ],
+        "withheldIssueId": "RJF-ROUTE-2026-12-29",
+        "inputs": {
+          "model": "withheld",
+          "currency": "USD",
+          "pointEstimateAllowed": false,
+          "comparability": "withheld"
+        }
+      }
+    },
+    "NYSE:VICI": {
+      "baseline": {
+        "status": "ok",
+        "value": 26.37,
+        "marginOfSafety": 8.04,
+        "band": {
+          "low": 19.74,
+          "mid": 26.37,
+          "high": 39.97
+        },
+        "reasons": [],
+        "withheldIssueId": null,
+        "inputs": {
+          "model": "owner",
+          "currency": "USD",
+          "pointEstimateAllowed": true,
+          "comparability": "comparable"
+        }
+      },
+      "firstBatch": {
+        "status": "ok",
+        "value": 26.37,
+        "marginOfSafety": 8.04,
+        "band": {
+          "low": 19.74,
+          "mid": 26.37,
+          "high": 39.97
+        },
+        "reasons": [],
+        "withheldIssueId": null,
+        "inputs": {
+          "model": "owner",
+          "currency": "USD",
+          "pointEstimateAllowed": true,
+          "comparability": "comparable"
+        }
+      },
+      "current": {
+        "status": "refused",
+        "value": null,
+        "marginOfSafety": null,
+        "band": null,
+        "reasons": [
+          "KNOWN_FACT_ISSUE_WITHHELD"
+        ],
+        "withheldIssueId": "VICI-MODEL-2026-12-30",
+        "inputs": {
+          "model": "withheld",
+          "currency": "USD",
+          "pointEstimateAllowed": false,
+          "comparability": "withheld"
+        }
+      }
+    }
+  },
+  "artifactSha256": {
+    "baseline": "6474bbf7a129ba3f4633e75375bf8632495954e04e50a1b0d33017d333995677",
+    "firstBatch": "9986b8dd10fd77a3b3c931fa9a11091d827092aa9724df1eda38658dc54a8e2c",
+    "current": "7e15e7675829961073f392b2ecd5cc5762eb3f1eeb426921dd05c9ac4fee1fa1"
+  }
+}

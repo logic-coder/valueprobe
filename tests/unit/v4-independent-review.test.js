@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
+import { KNOWN_FACT_ISSUES } from '../../src/config/knownFactIssues.js'
 import { fundingConsistentOwnerBand, fundingConsistentOwnerEarnings, impliedOwnerGrowth, presentValue, residualIncomeValue } from '../../src/lib/dcf.js'
 import { impliedResidualGrowth } from '../../src/lib/impliedResidualGrowth.js'
 import { quoteAllowsComparison, quoteComparisonAvailability } from '../../src/lib/comparisonEligibility.js'
@@ -191,7 +192,7 @@ describe('independent review repair acceptance', () => {
     const valued = entries.filter((entry) => entry.status === 'ok').length
     expect(artifact.coverage.valued).toBe(valued)
     expect(artifact.coverage.refused).toBe(entries.length - valued)
-    expect(artifact.coverage.reasons.KNOWN_FACT_ISSUE_WITHHELD).toBe(5)
+    expect(artifact.coverage.reasons.KNOWN_FACT_ISSUE_WITHHELD).toBe(Object.keys(KNOWN_FACT_ISSUES).length)
     const cart = artifact.entries['NASDAQ:CART']
     expect(cart.status).toBe('ok')
     expect(cart.reasons).not.toContain('CASH_UNRECONCILED')

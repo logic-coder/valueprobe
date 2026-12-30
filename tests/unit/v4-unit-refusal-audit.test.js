@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
+import { KNOWN_FACT_ISSUES } from '../../src/config/knownFactIssues.js'
 
 const read = (path) => JSON.parse(readFileSync(path, 'utf8'))
 const audit = read('scripts/research/v4-unit-refusal-audit-2026-12-22.json')
@@ -23,7 +24,7 @@ describe('v4 unit-refusal audit', () => {
     const valued = entries.filter((entry) => entry.status === 'ok').length
     expect(artifact.coverage.valued).toBe(valued)
     expect(artifact.coverage.refused).toBe(entries.length - valued)
-    expect(artifact.coverage.reasons.KNOWN_FACT_ISSUE_WITHHELD).toBe(5)
+    expect(artifact.coverage.reasons.KNOWN_FACT_ISSUE_WITHHELD).toBe(Object.keys(KNOWN_FACT_ISSUES).length)
   })
 
   it('pins the historical unit audit to the pre-route-evidence v4 bytes it describes', () => {
