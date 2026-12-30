@@ -3,3 +3,5 @@
 # produced a whole-file diff that buried the real change.
 * text=auto eol=lf
 *.png binary
+# gzip snapshots are binary data and must never be line-ending normalized.
+*.gz binary

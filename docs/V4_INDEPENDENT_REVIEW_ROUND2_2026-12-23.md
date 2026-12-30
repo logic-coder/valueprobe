@@ -4,7 +4,7 @@
 
 - 复核对象：本地 `659167c` 起的未提交修复工作树；修复收敛后的 policyHash `bfd058cfcdb72883f7ce297910c5657b0a52046020f73c197431fffde7accda5`。
 - 复核者：DSH fresh-context read-only reviewer 子上下文（`audit-retry` 首轮、`audit-final` 终验）。它们没有参与实现代码的写入；不是人类外部审计机构，也不构成第三方鉴证。
-- 原始要求：[ValueProbe-4dc1f9a-评审与实施建议.md](../ValueProbe-4dc1f9a-评审与实施建议.md)；首轮修复记录：[V4_INDEPENDENT_REVIEW_REPAIR_2026-12-23.md](V4_INDEPENDENT_REVIEW_REPAIR_2026-12-23.md)。
+- 原始要求：[ValueProbe-4dc1f9a-评审与实施建议.md](ValueProbe-4dc1f9a-评审与实施建议.md)；首轮修复记录：[V4_INDEPENDENT_REVIEW_REPAIR_2026-12-23.md](V4_INDEPENDENT_REVIEW_REPAIR_2026-12-23.md)。
 
 ## 独立复核找到且已修复的两项
 
