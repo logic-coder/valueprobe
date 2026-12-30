@@ -1,0 +1,927 @@
+{
+  "schemaVersion": 1,
+  "role": "valueprobe-equity-bridge-source-facts",
+  "generatedAt": "2026-12-30",
+  "symbol": "NASDAQ:IBKR",
+  "issuer": "Interactive Brokers Group, Inc.",
+  "cik": "0001381197",
+  "currency": "USD",
+  "source": {
+    "companyfactsUrl": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001381197.json",
+    "companyfactsSha256": "5e3c6758eb1d568ae48f9b0b246d6f04011f33538347ebc6ab130ba3bccf8492",
+    "factsSlice": "us-gaap annual facts with period end on or after 2023-12-31; dei rows filed on or after 2025-01-01",
+    "fetchedAt": "2026-12-30",
+    "firstFiledPolicy": "original 10-K filed 2026-02-27; 10-K/A filed 2026-03-31 is an Item 9A control-opinion date correction only"
+  },
+  "filings": {
+    "original10K": {
+      "form": "10-K",
+      "accession": "0001381197-26-000062",
+      "filedAt": "2026-02-27",
+      "periodEnd": "2025-12-31",
+      "url": "https://www.sec.gov/Archives/edgar/data/1381197/000138119726000062/ibkr-20251231.htm",
+      "role": "first-filed annual report",
+      "note": "Contains the FY2025 financial statements and the four-for-one split disclosure."
+    },
+    "amendment10KA": {
+      "form": "10-K/A",
+      "accession": "0001381197-26-000072",
+      "filedAt": "2026-03-31",
+      "periodEnd": "2025-12-31",
+      "url": "https://www.sec.gov/Archives/edgar/data/1381197/000138119726000072/ibkr-20251231.htm",
+      "role": "controls-only amendment",
+      "note": "Explanatory Note: filed solely for the purpose of correcting a clerical error under Item 9A Controls and Procedures; the opinion date of the financial statements was incorrectly disclosed as February 26, 2026; correct date is February 27, 2026."
+    }
+  },
+  "companyfacts": {
+    "cik": 1381197,
+    "entityName": "INTERACTIVE BROKERS GROUP, INC.",
+    "facts": {
+      "us-gaap": {
+        "StockholdersEquity": {
+          "label": "Stockholders' Equity Attributable to Parent",
+          "units": {
+            "USD": [
+              {
+                "end": "2023-12-31",
+                "val": 3584000000,
+                "accn": "0001381197-24-000083",
+                "fy": 2023,
+                "fp": "FY",
+                "form": "10-K",
+                "filed": "2024-02-27"
+              },
+              {
+                "end": "2023-12-31",
+                "val": 3584000000,
+                "accn": "0001381197-25-000036",
+                "fy": 2024,
+                "fp": "FY",
+                "form": "10-K",
+                "filed": "2025-02-27",
+                "frame": "CY2023Q4I"
+              },
+              {
+                "end": "2024-12-31",
+                "val": 4280000000,
+                "accn": "0001381197-25-000036",
+                "fy": 2024,
+                "fp": "FY",
+                "form": "10-K",
+                "filed": "2025-02-27"
+              },
+              {
+                "end": "2024-12-31",
+                "val": 4280000000,
+                "accn": "0001381197-26-000062",
+                "fy": 2025,
+                "fp": "FY",
+                "form": "10-K",
+                "filed": "2026-02-27",
+                "frame": "CY2024Q4I"
+              },
+              {
+                "end": "2025-12-31",
+                "val": 5363000000,
+                "accn": "0001381197-26-000062",
+                "fy": 2025,
+                "fp": "FY",
+                "form": "10-K",
+                "filed": "2026-02-27"
+              }
+            ]
+          }
+        },
+        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest": {
+          "label": "Stockholders' Equity, Including Portion Attributable to Noncontrolling Interest",
+          "units": {
+            "USD": [
+              {
+                "end": "2023-12-31",
+                "val": 14067000000,
+                "accn": "0001381197-24-000083",
+                "fy": 2023,
+                "fp": "FY",
+                "form": "10-K",
+                "filed": "2024-02-27"
+              },
+              {
+                "end": "2023-12-31",
+                "val": 14067000000,
+                "accn": "0001381197-25-000036",
+                "fy": 2024,
+                "fp": "FY",
+                "form": "10-K",
+                "filed": "2025-02-27"
+              },
+              {
+                "end": "2023-12-31",
+                "val": 14067000000,
+                "accn": "0001381197-26-000062",
+                "fy": 2025,
+                "fp": "FY",
+                "form": "10-K",
+                "filed": "2026-02-27",
+                "frame": "CY2023Q4I"
+              },
+              {
+                "end": "2024-12-31",
+                "val": 16597000000,
+                "accn": "0001381197-25-000036",
+                "fy": 2024,
+                "fp": "FY",
+                "form": "10-K",
+                "filed": "2025-02-27"
+              },
+              {
+                "end": "2024-12-31",
+                "val": 16597000000,
+                "accn": "0001381197-26-000062",
+                "fy": 2025,
+                "fp": "FY",
+                "form": "10-K",
+                "filed": "2026-02-27"
+              },
+              {
+                "end": "2025-12-31",
+                "val": 20472000000,
+                "accn": "0001381197-26-000062",
+                "fy": 2025,
+                "fp": "FY",
+                "form": "10-K",
+                "filed": "2026-02-27"
+              }
+            ]
+          }
+        },
+        "MinorityInterest": {
+          "label": "Stockholders' Equity Attributable to Noncontrolling Interest",
+          "units": {
+            "USD": [
+              {
+                "end": "2023-12-31",
+                "val": 10483000000,
+                "accn": "0001381197-24-000083",
+                "fy": 2023,
+                "fp": "FY",
+                "form": "10-K",
+                "filed": "2024-02-27"
+              },
+              {
+                "end": "2023-12-31",
+                "val": 10483000000,
+                "accn": "0001381197-25-000036",
+                "fy": 2024,
+                "fp": "FY",
+                "form": "10-K",
+                "filed": "2025-02-27",
+                "frame": "CY2023Q4I"
+              },
+              {
+                "end": "2024-12-31",
+                "val": 12317000000,
+                "accn": "0001381197-25-000036",
+                "fy": 2024,
+                "fp": "FY",
+                "form": "10-K",
+                "filed": "2025-02-27"
+              },
+              {
+                "end": "2024-12-31",
+                "val": 12317000000,
+                "accn": "0001381197-26-000062",
+                "fy": 2025,
+                "fp": "FY",
+                "form": "10-K",
+                "filed": "2026-02-27",
+                "frame": "CY2024Q4I"
+              },
+              {
+                "end": "2025-12-31",
+                "val": 15109000000,
+                "accn": "0001381197-26-000062",
+                "fy": 2025,
+                "fp": "FY",
+                "form": "10-K",
+                "filed": "2026-02-27"
+              }
+            ]
+          }
+        },
+        "FiniteLivedIntangibleAssetsNet": {
+          "label": "Finite-Lived Intangible Assets, Net",
+          "units": {
+            "USD": [
+              {
+                "end": "2023-12-31",
+                "val": 43000000,
+                "accn": "0001381197-24-000083",
+                "fy": 2023,
+                "fp": "FY",
+                "form": "10-K",
+                "filed": "2024-02-27"
+              },
+              {
+                "end": "2023-12-31",
+                "val": 43000000,
+                "accn": "0001381197-25-000036",
+                "fy": 2024,
+                "fp": "FY",
+                "form": "10-K",
+                "filed": "2025-02-27",
+                "frame": "CY2023Q4I"
+              },
+              {
+                "end": "2024-12-31",
+                "val": 48000000,
+                "accn": "0001381197-25-000036",
+                "fy": 2024,
+                "fp": "FY",
+                "form": "10-K",
+                "filed": "2025-02-27"
+              },
+              {
+                "end": "2024-12-31",
+                "val": 48000000,
+                "accn": "0001381197-26-000062",
+                "fy": 2025,
+                "fp": "FY",
+                "form": "10-K",
+                "filed": "2026-02-27",
+                "frame": "CY2024Q4I"
+              },
+              {
+                "end": "2025-12-31",
+                "val": 52000000,
+                "accn": "0001381197-26-000062",
+                "fy": 2025,
+                "fp": "FY",
+                "form": "10-K",
+                "filed": "2026-02-27",
+                "frame": "CY2025Q4I"
+              }
+            ]
+          }
+        },
+        "FiniteLivedIntangibleAssetsGross": {
+          "label": "Finite-Lived Intangible Assets, Gross",
+          "units": {
+            "USD": [
+              {
+                "end": "2023-12-31",
+                "val": 4000000,
+                "accn": "0001381197-24-000083",
+                "fy": 2023,
+                "fp": "FY",
+                "form": "10-K",
+                "filed": "2024-02-27"
+              },
+              {
+                "end": "2023-12-31",
+                "val": 4000000,
+                "accn": "0001381197-25-000036",
+                "fy": 2024,
+                "fp": "FY",
+                "form": "10-K",
+                "filed": "2025-02-27",
+                "frame": "CY2023Q4I"
+              },
+              {
+                "end": "2024-12-31",
+                "val": 4000000,
+                "accn": "0001381197-25-000036",
+                "fy": 2024,
+                "fp": "FY",
+                "form": "10-K",
+                "filed": "2025-02-27"
+              },
+              {
+                "end": "2024-12-31",
+                "val": 4000000,
+                "accn": "0001381197-26-000062",
+                "fy": 2025,
+                "fp": "FY",
+                "form": "10-K",
+                "filed": "2026-02-27",
+                "frame": "CY2024Q4I"
+              },
+              {
+                "end": "2025-12-31",
+                "val": 4000000,
+                "accn": "0001381197-26-000062",
+                "fy": 2025,
+                "fp": "FY",
+                "form": "10-K",
+                "filed": "2026-02-27",
+                "frame": "CY2025Q4I"
+              }
+            ]
+          }
+        },
+        "WeightedAverageNumberOfSharesOutstandingBasic": {
+          "label": "Weighted Average Number of Shares Outstanding, Basic",
+          "units": {
+            "shares": [
+              {
+                "start": "2023-01-01",
+                "end": "2023-12-31",
+                "val": 104965050,
+                "accn": "0001381197-24-000083",
+                "fy": 2023,
+                "fp": "FY",
+                "form": "10-K",
+                "filed": "2024-02-27"
+              },
+              {
+                "start": "2023-01-01",
+                "end": "2023-12-31",
+                "val": 104965050,
+                "accn": "0001381197-25-000036",
+                "fy": 2024,
+                "fp": "FY",
+                "form": "10-K",
+                "filed": "2025-02-27"
+              },
+              {
+                "start": "2023-01-01",
+                "end": "2023-12-31",
+                "val": 419860200,
+                "accn": "0001381197-26-000062",
+                "fy": 2025,
+                "fp": "FY",
+                "form": "10-K",
+                "filed": "2026-02-27",
+                "frame": "CY2023"
+              },
+              {
+                "start": "2024-01-01",
+                "end": "2024-12-31",
+                "val": 108112199,
+                "accn": "0001381197-25-000036",
+                "fy": 2024,
+                "fp": "FY",
+                "form": "10-K",
+                "filed": "2025-02-27"
+              },
+              {
+                "start": "2024-01-01",
+                "end": "2024-12-31",
+                "val": 432448796,
+                "accn": "0001381197-26-000062",
+                "fy": 2025,
+                "fp": "FY",
+                "form": "10-K",
+                "filed": "2026-02-27",
+                "frame": "CY2024"
+              },
+              {
+                "start": "2025-01-01",
+                "end": "2025-12-31",
+                "val": 440931909,
+                "accn": "0001381197-26-000062",
+                "fy": 2025,
+                "fp": "FY",
+                "form": "10-K",
+                "filed": "2026-02-27",
+                "frame": "CY2025"
+              }
+            ]
+          }
+        },
+        "WeightedAverageNumberOfDilutedSharesOutstanding": {
+          "label": "Weighted Average Number of Shares Outstanding, Diluted",
+          "units": {
+            "shares": [
+              {
+                "start": "2023-01-01",
+                "end": "2023-12-31",
+                "val": 105846877,
+                "accn": "0001381197-24-000083",
+                "fy": 2023,
+                "fp": "FY",
+                "form": "10-K",
+                "filed": "2024-02-27"
+              },
+              {
+                "start": "2023-01-01",
+                "end": "2023-12-31",
+                "val": 105846877,
+                "accn": "0001381197-25-000036",
+                "fy": 2024,
+                "fp": "FY",
+                "form": "10-K",
+                "filed": "2025-02-27"
+              },
+              {
+                "start": "2023-01-01",
+                "end": "2023-12-31",
+                "val": 423387508,
+                "accn": "0001381197-26-000062",
+                "fy": 2025,
+                "fp": "FY",
+                "form": "10-K",
+                "filed": "2026-02-27",
+                "frame": "CY2023"
+              },
+              {
+                "start": "2024-01-01",
+                "end": "2024-12-31",
+                "val": 109002938,
+                "accn": "0001381197-25-000036",
+                "fy": 2024,
+                "fp": "FY",
+                "form": "10-K",
+                "filed": "2025-02-27"
+              },
+              {
+                "start": "2024-01-01",
+                "end": "2024-12-31",
+                "val": 436011752,
+                "accn": "0001381197-26-000062",
+                "fy": 2025,
+                "fp": "FY",
+                "form": "10-K",
+                "filed": "2026-02-27",
+                "frame": "CY2024"
+              },
+              {
+                "start": "2025-01-01",
+                "end": "2025-12-31",
+                "val": 443859546,
+                "accn": "0001381197-26-000062",
+                "fy": 2025,
+                "fp": "FY",
+                "form": "10-K",
+                "filed": "2026-02-27",
+                "frame": "CY2025"
+              }
+            ]
+          }
+        },
+        "EarningsPerShareBasic": {
+          "label": "Earnings Per Share, Basic",
+          "units": {
+            "USD/shares": [
+              {
+                "start": "2023-01-01",
+                "end": "2023-12-31",
+                "val": 5.72,
+                "accn": "0001381197-24-000083",
+                "fy": 2023,
+                "fp": "FY",
+                "form": "10-K",
+                "filed": "2024-02-27"
+              },
+              {
+                "start": "2023-01-01",
+                "end": "2023-12-31",
+                "val": 5.72,
+                "accn": "0001381197-25-000036",
+                "fy": 2024,
+                "fp": "FY",
+                "form": "10-K",
+                "filed": "2025-02-27"
+              },
+              {
+                "start": "2023-01-01",
+                "end": "2023-12-31",
+                "val": 1.43,
+                "accn": "0001381197-26-000062",
+                "fy": 2025,
+                "fp": "FY",
+                "form": "10-K",
+                "filed": "2026-02-27",
+                "frame": "CY2023"
+              },
+              {
+                "start": "2024-01-01",
+                "end": "2024-12-31",
+                "val": 6.99,
+                "accn": "0001381197-25-000036",
+                "fy": 2024,
+                "fp": "FY",
+                "form": "10-K",
+                "filed": "2025-02-27"
+              },
+              {
+                "start": "2024-01-01",
+                "end": "2024-12-31",
+                "val": 1.75,
+                "accn": "0001381197-26-000062",
+                "fy": 2025,
+                "fp": "FY",
+                "form": "10-K",
+                "filed": "2026-02-27",
+                "frame": "CY2024"
+              },
+              {
+                "start": "2025-01-01",
+                "end": "2025-12-31",
+                "val": 2.23,
+                "accn": "0001381197-26-000062",
+                "fy": 2025,
+                "fp": "FY",
+                "form": "10-K",
+                "filed": "2026-02-27",
+                "frame": "CY2025"
+              }
+            ]
+          }
+        },
+        "EarningsPerShareDiluted": {
+          "label": "Earnings Per Share, Diluted",
+          "units": {
+            "USD/shares": [
+              {
+                "start": "2023-01-01",
+                "end": "2023-12-31",
+                "val": 5.67,
+                "accn": "0001381197-24-000083",
+                "fy": 2023,
+                "fp": "FY",
+                "form": "10-K",
+                "filed": "2024-02-27"
+              },
+              {
+                "start": "2023-01-01",
+                "end": "2023-12-31",
+                "val": 5.67,
+                "accn": "0001381197-25-000036",
+                "fy": 2024,
+                "fp": "FY",
+                "form": "10-K",
+                "filed": "2025-02-27"
+              },
+              {
+                "start": "2023-01-01",
+                "end": "2023-12-31",
+                "val": 1.42,
+                "accn": "0001381197-26-000062",
+                "fy": 2025,
+                "fp": "FY",
+                "form": "10-K",
+                "filed": "2026-02-27",
+                "frame": "CY2023"
+              },
+              {
+                "start": "2024-01-01",
+                "end": "2024-12-31",
+                "val": 6.93,
+                "accn": "0001381197-25-000036",
+                "fy": 2024,
+                "fp": "FY",
+                "form": "10-K",
+                "filed": "2025-02-27"
+              },
+              {
+                "start": "2024-01-01",
+                "end": "2024-12-31",
+                "val": 1.73,
+                "accn": "0001381197-26-000062",
+                "fy": 2025,
+                "fp": "FY",
+                "form": "10-K",
+                "filed": "2026-02-27",
+                "frame": "CY2024"
+              },
+              {
+                "start": "2025-01-01",
+                "end": "2025-12-31",
+                "val": 2.22,
+                "accn": "0001381197-26-000062",
+                "fy": 2025,
+                "fp": "FY",
+                "form": "10-K",
+                "filed": "2026-02-27",
+                "frame": "CY2025"
+              }
+            ]
+          }
+        },
+        "NetIncomeLossAvailableToCommonStockholdersBasic": {
+          "label": "Net Income (Loss) Available to Common Stockholders, Basic",
+          "units": {
+            "USD": [
+              {
+                "start": "2023-01-01",
+                "end": "2023-12-31",
+                "val": 600000000,
+                "accn": "0001381197-24-000083",
+                "fy": 2023,
+                "fp": "FY",
+                "form": "10-K",
+                "filed": "2024-02-27"
+              },
+              {
+                "start": "2023-01-01",
+                "end": "2023-12-31",
+                "val": 600000000,
+                "accn": "0001381197-25-000036",
+                "fy": 2024,
+                "fp": "FY",
+                "form": "10-K",
+                "filed": "2025-02-27"
+              },
+              {
+                "start": "2023-01-01",
+                "end": "2023-12-31",
+                "val": 600000000,
+                "accn": "0001381197-26-000062",
+                "fy": 2025,
+                "fp": "FY",
+                "form": "10-K",
+                "filed": "2026-02-27",
+                "frame": "CY2023"
+              },
+              {
+                "start": "2024-01-01",
+                "end": "2024-12-31",
+                "val": 755000000,
+                "accn": "0001381197-25-000036",
+                "fy": 2024,
+                "fp": "FY",
+                "form": "10-K",
+                "filed": "2025-02-27"
+              },
+              {
+                "start": "2024-01-01",
+                "end": "2024-12-31",
+                "val": 755000000,
+                "accn": "0001381197-26-000062",
+                "fy": 2025,
+                "fp": "FY",
+                "form": "10-K",
+                "filed": "2026-02-27",
+                "frame": "CY2024"
+              },
+              {
+                "start": "2025-01-01",
+                "end": "2025-12-31",
+                "val": 984000000,
+                "accn": "0001381197-26-000062",
+                "fy": 2025,
+                "fp": "FY",
+                "form": "10-K",
+                "filed": "2026-02-27",
+                "frame": "CY2025"
+              }
+            ]
+          }
+        },
+        "NetIncomeLossAvailableToCommonStockholdersDiluted": {
+          "label": "Net Income (Loss) Available to Common Stockholders, Diluted",
+          "units": {
+            "USD": [
+              {
+                "start": "2023-01-01",
+                "end": "2023-12-31",
+                "val": 600000000,
+                "accn": "0001381197-24-000083",
+                "fy": 2023,
+                "fp": "FY",
+                "form": "10-K",
+                "filed": "2024-02-27"
+              },
+              {
+                "start": "2023-01-01",
+                "end": "2023-12-31",
+                "val": 600000000,
+                "accn": "0001381197-25-000036",
+                "fy": 2024,
+                "fp": "FY",
+                "form": "10-K",
+                "filed": "2025-02-27"
+              },
+              {
+                "start": "2023-01-01",
+                "end": "2023-12-31",
+                "val": 600000000,
+                "accn": "0001381197-26-000062",
+                "fy": 2025,
+                "fp": "FY",
+                "form": "10-K",
+                "filed": "2026-02-27",
+                "frame": "CY2023"
+              },
+              {
+                "start": "2024-01-01",
+                "end": "2024-12-31",
+                "val": 755000000,
+                "accn": "0001381197-25-000036",
+                "fy": 2024,
+                "fp": "FY",
+                "form": "10-K",
+                "filed": "2025-02-27"
+              },
+              {
+                "start": "2024-01-01",
+                "end": "2024-12-31",
+                "val": 755000000,
+                "accn": "0001381197-26-000062",
+                "fy": 2025,
+                "fp": "FY",
+                "form": "10-K",
+                "filed": "2026-02-27",
+                "frame": "CY2024"
+              },
+              {
+                "start": "2025-01-01",
+                "end": "2025-12-31",
+                "val": 984000000,
+                "accn": "0001381197-26-000062",
+                "fy": 2025,
+                "fp": "FY",
+                "form": "10-K",
+                "filed": "2026-02-27",
+                "frame": "CY2025"
+              }
+            ]
+          }
+        }
+      },
+      "dei": {}
+    }
+  },
+  "shareEvidence": {
+    "symbol": "NASDAQ:IBKR",
+    "asOf": "2026-02-23",
+    "periodEnd": "2025-12-31",
+    "exact": true,
+    "classes": [
+      {
+        "name": "Class A common stock",
+        "shares": 445439458,
+        "economicRights": "common",
+        "votingRights": "voting",
+        "parValue": 0.01
+      },
+      {
+        "name": "Class B common stock",
+        "shares": 400,
+        "economicRights": "common",
+        "votingRights": "voting rights in proportion to IBG LLC ownership interests",
+        "parValue": 0.01
+      }
+    ],
+    "source": {
+      "type": "sec-filing",
+      "form": "10-K",
+      "accession": "0001381197-26-000062",
+      "filedAt": "2026-02-27",
+      "url": "https://www.sec.gov/Archives/edgar/data/1381197/000138119726000062/ibkr-20251231.htm",
+      "location": "cover page",
+      "excerpt": "As of February 23, 2026, there were 445,439,458 shares of the issuer’s Class A common stock, par value $0.01 per share, outstanding and 400 shares of the issuer’s Class B common stock, par value $0.01 per share, outstanding."
+    },
+    "note": "Cover-date outstanding shares, after the June 2025 four-for-one split; later than the 2025-12-31 balance-sheet date by 54 days. Weighted-average EPS shares are a different series and are never used as the book-value denominator.",
+    "basis": "cover-date-outstanding",
+    "split": {
+      "factor": 4,
+      "recordDate": "2025-06-16",
+      "shareCountBasis": "post-split",
+      "note": "The 10-K cover count is already post-split. The 2026 10-K retroactively adjusted prior-period shares, per-share amounts and stock incentive awards. Do not multiply this count by four again.",
+      "source": {
+        "form": "10-K",
+        "accession": "0001381197-26-000062",
+        "filedAt": "2026-02-27",
+        "url": "https://www.sec.gov/Archives/edgar/data/1381197/000138119726000062/ibkr-20251231.htm",
+        "excerpt": "On April 15, 2025, the Company announced its intention to effect a four-for-one forward split ... Each holder of record of common stock as of the close of market on June 16, 2025, received three additional shares of common stock. All prior period shares, per share amounts and stock incentive awards presented herein have been retroactively adjusted to reflect the stock split."
+      }
+    }
+  },
+  "components": {
+    "preferredStock": {
+      "status": "reported-absent",
+      "value": 0,
+      "scope": "parent",
+      "source": {
+        "type": "sec-filing",
+        "form": "10-K",
+        "accession": "0001381197-26-000062",
+        "filedAt": "2026-02-27",
+        "url": "https://www.sec.gov/Archives/edgar/data/1381197/000138119726000062/ibkr-20251231.htm",
+        "location": "consolidated statements of financial condition and notes",
+        "excerpt": "No preferred stock line or preferred stock balance appears in the consolidated statements of financial condition; the Company reports Class A and Class B common stock. No PreferredStockValue fact is tagged for the period."
+      }
+    },
+    "goodwill": {
+      "status": "reported-absent",
+      "value": 0,
+      "scope": "parent",
+      "source": {
+        "type": "sec-filing",
+        "form": "10-K",
+        "accession": "0001381197-26-000062",
+        "filedAt": "2026-02-27",
+        "url": "https://www.sec.gov/Archives/edgar/data/1381197/000138119726000062/ibkr-20251231.htm",
+        "location": "consolidated statements of financial condition and intangible asset note",
+        "excerpt": "No goodwill line or goodwill balance appears in the consolidated statements of financial condition; the intangible asset table lists internally developed software and other intangible assets, net, with no goodwill. No Goodwill fact is tagged for the period."
+      }
+    },
+    "intangibles": {
+      "scope": "consolidated",
+      "note": "Companyfacts tags FiniteLivedIntangibleAssetsNet = $52 million for 2025-12-31. The 10-K table reports internally developed software $94 million + other intangible assets $4 million - accumulated amortization $46 million = intangible assets, net $52 million. This is a consolidated amount; no parent/NCI allocation is disclosed in the reviewed sources.",
+      "source": {
+        "type": "sec-filing",
+        "form": "10-K",
+        "accession": "0001381197-26-000062",
+        "filedAt": "2026-02-27",
+        "url": "https://www.sec.gov/Archives/edgar/data/1381197/000138119726000062/ibkr-20251231.htm",
+        "location": "Intangible Assets note",
+        "excerpt": "Internally developed software 94, other intangible assets 4, less accumulated amortization (46), intangible assets, net 52 (in millions) at December 31, 2025."
+      }
+    }
+  },
+  "evidence": {
+    "business": {
+      "form": "10-K",
+      "accession": "0001381197-26-000062",
+      "filedAt": "2026-02-27",
+      "url": "https://www.sec.gov/Archives/edgar/data/1381197/000138119726000062/ibkr-20251231.htm",
+      "excerpt": "our position as a leading global automated brokerage platform serving individual and institutional customers worldwide",
+      "note": "Broker-dealer / electronic brokerage business; financial-company residual-income route candidate. Not a bank lender."
+    },
+    "split": {
+      "form": "10-K",
+      "accession": "0001381197-26-000062",
+      "filedAt": "2026-02-27",
+      "url": "https://www.sec.gov/Archives/edgar/data/1381197/000138119726000062/ibkr-20251231.htm",
+      "excerpt": "On April 15, 2025, the Company announced its intention to effect a four-for-one forward split of its common stock in the form of a stock dividend. ... Each holder of record of common stock as of the close of market on June 16, 2025, received three additional shares of common stock. All prior period shares, per share amounts and stock incentive awards presented herein have been retroactively adjusted to reflect the stock split.",
+      "note": "The 2026 10-K reports FY2023 and FY2024 weighted-average shares and EPS after retroactive 4-for-1 adjustment, while the 2024 and 2025 10-K filings show pre-split values. A common split basis must be chosen and applied exactly once."
+    },
+    "equity": {
+      "form": "10-K",
+      "accession": "0001381197-26-000062",
+      "filedAt": "2026-02-27",
+      "url": "https://www.sec.gov/Archives/edgar/data/1381197/000138119726000062/ibkr-20251231.htm",
+      "excerpt": "Total stockholders’ equity 5,363 4,280; Noncontrolling interests 15,109 12,317; Total equity 20,472 16,597 (in millions) at December 31, 2025 and 2024.",
+      "note": "Parent stockholders’ equity excludes $15,109 million of NCI; total equity including NCI is not the parent common book."
+    },
+    "exchangeAndNci": {
+      "form": "10-K",
+      "accession": "0001381197-26-000062",
+      "filedAt": "2026-02-27",
+      "url": "https://www.sec.gov/Archives/edgar/data/1381197/000138119726000062/ibkr-20251231.htm",
+      "excerpt": "IBG, Inc. holds approximately 26.3% of the membership interests of IBG LLC; the remaining approximately 73.7% are held by Holdings. The IBG LLC membership interests held by Holdings will be subject to purchase by us over time ... The Exchange Agreement ... provides that the Company may facilitate the redemption by Holdings of interests held by its members through the issuance of shares ... From 2011 through 2025, the Company issued 165,613,780 shares of common stock ... to Holdings in exchange for an equivalent number of shares of member interests in IBG LLC.",
+      "note": "IBG LLC total membership interests at 2025-12-31: 1,696,350,241 (IBG, Inc. 445,612,825; Holdings 1,250,737,416). Holdings’ units are NCI, not outstanding common stock. Total LLC units and the parent-held membership-interest count are not the book-value denominator."
+    },
+    "epsReconciliation": {
+      "form": "10-K",
+      "accession": "0001381197-26-000062",
+      "filedAt": "2026-02-27",
+      "url": "https://www.sec.gov/Archives/edgar/data/1381197/000138119726000062/ibkr-20251231.htm",
+      "excerpt": "Net income available for common stockholders $984 million; basic weighted-average shares 440,931,909; diluted 443,859,546; basic EPS $2.23; diluted EPS $2.22 (FY2025).",
+      "note": "EPS numerator is the parent/common amount after NCI; EPS denominator is weighted-average basic/diluted shares. Neither is the balance-sheet equity numerator or the period-end common-share denominator."
+    },
+    "staleShareTags": {
+      "note": "Companyfacts CommonStockSharesOutstanding only has 2014 and 2015 values; dei EntityCommonStockSharesOutstanding only has a 2011 value. Neither is usable for FY2025. The cover-page count is sourced separately from the 10-K."
+    }
+  },
+  "preview": {
+    "parentCommonBookPerShare": 12.0398,
+    "parentTangibleBookPerShareIfAllConsolidatedIntangiblesAreParentScope": 11.923,
+    "parentTangibleBookPerShareScopeRangeLow": 11.923,
+    "parentTangibleBookPerShareScopeRangeHigh": 12.0398,
+    "status": "book-complete-tangible-pending",
+    "note": "Diagnostic preview only; the parent NCI share of the $52 million consolidated intangibles is not disclosed and the share count is 54 days after period end."
+  },
+  "llcReconciliation": {
+    "asOf": "2025-12-31",
+    "ibgIncMembershipInterests": 445612825,
+    "holdingsMembershipInterests": 1250737416,
+    "totalMembershipInterests": 1696350241,
+    "ibgIncOwnershipPct": 26.3,
+    "holdingsOwnershipPct": 73.7,
+    "outstandingClassACommonShares": 445439458,
+    "outstandingClassBCommonShares": 400,
+    "outstandingCompanyCommonShares": 445439858,
+    "parentMembershipInterestsMinusOutstandingCommonShares": 172967,
+    "totalMembershipInterestsMinusHoldingsUnitsAndOutstandingCommonShares": 172967,
+    "status": "cross-date-comparison-not-a-same-date-reconciliation",
+    "note": "IBG, Inc. holds 445,612,825 IBG LLC membership interests at 2025-12-31 while 445,439,858 Class A and Class B common shares were outstanding at the 2026-02-23 cover date. Holdings holds 1,250,737,416 units at 2025-12-31. The 172,967 difference compares period-end units with a later cover-date share count; it is not a same-date reconciliation and must not be added to any denominator.",
+    "source": {
+      "form": "10-K",
+      "accession": "0001381197-26-000062",
+      "filedAt": "2026-02-27",
+      "url": "https://www.sec.gov/Archives/edgar/data/1381197/000138119726000062/ibkr-20251231.htm",
+      "location": "IBG LLC ownership table and cover page"
+    }
+  },
+  "consolidatedFlowEvidence": {
+    "periodEnd": "2025-12-31",
+    "consolidatedNetIncome": 4357000000,
+    "netIncomeAttributableToNoncontrollingInterests": 3373000000,
+    "netIncomeAvailableForCommonStockholders": 984000000,
+    "netIncomeAvailableForCommonStockholdersBasic": 984000000,
+    "netIncomeAvailableForCommonStockholdersDiluted": 984000000,
+    "weightedAverageBasicShares": 440931909,
+    "weightedAverageDilutedShares": 443859546,
+    "note": "Parent-common EPS pairs use the $984 million common numerator and 440,931,909 basic / 443,859,546 diluted weighted-average shares. Consolidated net income is $4,357 million and NCI net income is $3,373 million. No paired weighted-average total IBG LLC units / total-member earnings denominator is disclosed in the reviewed sources.",
+    "source": {
+      "form": "10-K",
+      "accession": "0001381197-26-000062",
+      "filedAt": "2026-02-27",
+      "url": "https://www.sec.gov/Archives/edgar/data/1381197/000138119726000062/ibkr-20251231.htm",
+      "location": "consolidated statements of comprehensive income and earnings per share note"
+    }
+  }
+}
