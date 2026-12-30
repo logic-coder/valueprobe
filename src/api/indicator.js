@@ -3,6 +3,8 @@ import { resolve } from './degrade'
 import { useDataStateStore } from '../store/dataState'
 import viewFixture from '../data/bundled/view_1983.json'
 import { TTL } from './client'
+import { maskWithheldChart } from '../lib/publicationWithholdings'
+import { isKnownFactIssue } from '../config/knownFactIssues'
 
 const clone = (value) => JSON.parse(JSON.stringify(value))
 
@@ -14,8 +16,10 @@ export async function getView () {
 export async function getIndicatorData (symbol, indicator) {
   const source = useDataStateStore()
   if (source.stateOf(symbol) === 'manual') return []
-  return resolve(symbol, 'chart:' + indicator, async () => {
+  if (isKnownFactIssue(symbol)) return []
+  const value = await resolve(symbol, 'chart:' + indicator, async () => {
     const { value } = await registry.fetchHistory(symbol, indicator)
     return value
   }, TTL.chart)
+  return maskWithheldChart(value, symbol)
 }

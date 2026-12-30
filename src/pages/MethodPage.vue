@@ -258,7 +258,8 @@ const glossaryRows = computed(() => glossaryKeys.map((key) => ({
 })))
 
 const reasonRows = computed(() => REASON_CODES.map((code) => ({ code, meaning: t('reason_' + code) })))
-const warningRows = computed(() => WARNING_CODES.map((code) => ({ code, meaning: t('warning_' + code) })))
+const warningKey = (code) => code === 'CASH_MIDPOINT' && POLICY_VERSION === 'v4' ? 'warning_CASH_MIDPOINT_v4' : 'warning_' + code
+const warningRows = computed(() => WARNING_CODES.map((code) => ({ code, meaning: t(warningKey(code)) })))
 
 // Summary metadata comes from the same release as the individual values.
 const artifact = ref(null)

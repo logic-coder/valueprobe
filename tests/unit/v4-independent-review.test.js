@@ -185,8 +185,13 @@ describe('independent review repair acceptance', () => {
   it('re-evaluates the old v3 cash veto in v4 and records coverage truthfully', () => {
     // W3 evidence changed one HK scenario (HKSE:00001) to refused; the ledger
     // follows the regenerated artifact rather than the pre-evidence baseline.
-    expect(artifact.coverage.valued).toBe(937)
-    expect(artifact.coverage.refused).toBe(182)
+    // The 2026-12-29 isolation batch withdrew five confirmed fact-issue rows;
+    // the coverage ledger must still equal the current entries exactly.
+    const entries = Object.values(artifact.entries)
+    const valued = entries.filter((entry) => entry.status === 'ok').length
+    expect(artifact.coverage.valued).toBe(valued)
+    expect(artifact.coverage.refused).toBe(entries.length - valued)
+    expect(artifact.coverage.reasons.KNOWN_FACT_ISSUE_WITHHELD).toBe(5)
     const cart = artifact.entries['NASDAQ:CART']
     expect(cart.status).toBe('ok')
     expect(cart.reasons).not.toContain('CASH_UNRECONCILED')

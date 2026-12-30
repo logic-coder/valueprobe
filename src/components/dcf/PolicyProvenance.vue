@@ -40,7 +40,7 @@
         capexToRevenue: formatRatio(entry.inputs.capexToRevenue),
       }) }}
     </p>
-    <p>{{ t('valuation_band_note', { spread: entry.inputs.bandSpread ?? 2 }) }}</p>
+    <p>{{ t(policyVersion === 'v4' ? 'valuation_band_note' : 'valuation_band_note_v3', { spread: entry.inputs.bandSpread ?? 2 }) }}</p>
     <p v-if="entry.terminalShare != null">
       {{ t('valuation_later_share', { share: percent(entry.terminalShare * 100) }) }}
     </p>
@@ -48,7 +48,7 @@
       <a :href="entry.earningsSource" target="_blank" rel="noreferrer">{{ t('valuation_filing') }}</a>
     </p>
     <ul v-if="warnings.length">
-      <li v-for="code in warnings" :key="code">{{ t('warning_' + code) }}</li>
+      <li v-for="code in warnings" :key="code">{{ t(warningKey(code)) }}</li>
     </ul>
     <p><a href="#/method">{{ t('disc_policy_link') }}</a></p>
   </details>
@@ -66,6 +66,7 @@ const props = defineProps({
   earningsLabel: { type: String, default: '' },
   quoteLabel: { type: String, default: '' },
   shareBasisLabel: { type: String, default: '' },
+  policyVersion: { type: String, default: '' },
   showExplanation: { type: Boolean, default: false },
 })
 const { t } = useI18n()
@@ -88,4 +89,5 @@ const ttmNote = computed(() => {
 const warnings = computed(() => (props.entry.warnings || []).filter((code) => ![
   'PRICE_MISSING', 'QUOTE_DATE_UNKNOWN', 'STALE_PRICE', 'EARNINGS_DATE_UNKNOWN',
 ].includes(code)))
+const warningKey = (code) => code === 'CASH_MIDPOINT' && props.policyVersion === 'v4' ? 'warning_CASH_MIDPOINT_v4' : 'warning_' + code
 </script>

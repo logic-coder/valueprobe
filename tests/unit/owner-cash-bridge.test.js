@@ -2,7 +2,10 @@ import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { ownerCashBridge } from '../../src/lib/ownerCashBridge.js'
 
-const artifact = JSON.parse(readFileSync('public/data/intrinsic/v4.json', 'utf8'))
+// Diagnostic counts are compared on the frozen 2026-12-29 baseline; the
+// current artifact is checked for publication-withholding safety below.
+const artifact = JSON.parse(readFileSync('scripts/research/baseline-2026-12-29/files/public/data/intrinsic/v4.json', 'utf8'))
+const currentArtifact = JSON.parse(readFileSync('public/data/intrinsic/v4.json', 'utf8'))
 const valued = Object.values(artifact.entries).filter((entry) => entry.status === 'ok')
 const owner = valued.filter((entry) => entry.inputs.valuationPath === 'owner-funding-consistent')
 
@@ -60,5 +63,15 @@ describe('owner cash bridge diagnostic', () => {
     expect(artifact.entries['NASDAQ:AMZN'].inputs.ownerCashBridge.ownerCashVsEarningsBasePct).toBe(-43.5357)
     expect(artifact.entries['NASDAQ:TSLA'].inputs.ownerCashBridge.ownerCashVsEarningsBasePct).toBe(12.0156)
     expect(artifact.entries['NASDAQ:AVGO'].inputs.ownerCashBridge).toBeNull()
+  })
+
+  it('keeps the bridge off current withheld records and on current owner values', () => {
+    const currentValued = Object.values(currentArtifact.entries).filter((entry) => entry.status === 'ok')
+    expect(currentValued).toHaveLength(currentArtifact.coverage.valued)
+    const currentOwner = currentValued.filter((entry) => entry.inputs.valuationPath === 'owner-funding-consistent')
+    expect(currentOwner.every((entry) => entry.inputs.ownerCashBridge?.schemaVersion === 1)).toBe(true)
+    const withheld = Object.values(currentArtifact.entries).filter((entry) => entry.withheld)
+    expect(withheld).toHaveLength(5)
+    expect(withheld.every((entry) => !entry.inputs.ownerCashBridge)).toBe(true)
   })
 })

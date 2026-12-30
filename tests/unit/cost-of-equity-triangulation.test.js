@@ -2,7 +2,10 @@ import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { costOfEquityTriangulation } from '../../src/lib/costOfEquityTriangulation.js'
 
-const artifact = JSON.parse(readFileSync('public/data/intrinsic/v4.json', 'utf8'))
+// The summary evidence is frozen to the 2026-12-29 baseline; current coverage
+// is checked separately below so withholding does not rewrite old evidence.
+const artifact = JSON.parse(readFileSync('scripts/research/baseline-2026-12-29/files/public/data/intrinsic/v4.json', 'utf8'))
+const currentArtifact = JSON.parse(readFileSync('public/data/intrinsic/v4.json', 'utf8'))
 const valued = Object.values(artifact.entries).filter((entry) => entry.status === 'ok')
 const owner = valued.filter((entry) => entry.inputs.valuationPath === 'owner-funding-consistent')
 const withTri = owner.filter((entry) => entry.inputs.costOfEquityTriangulation)
@@ -65,5 +68,18 @@ describe('cost-of-equity triangulation diagnostic', () => {
   it('keeps the frozen summary medians and headline counts', () => {
     expect(summary.triangulation.medians).toEqual({ impliedDiscountRateAtPricePct: 8.6207, capmCostOfEquityPct: 10.4273, impliedMinusCapmPp: -1.4983, impliedBetaAtPrice: 0.6369, betaBlumeAdjusted: 0.9252 })
     expect(summary.unchangedHeadline).toEqual({ valued: 937, refused: 182, comparable: 190, pointEstimateAllowed: 190, marginOfSafetyNonnull: 187 })
+  })
+
+  it('does not attach triangulation to current withheld records', () => {
+    const currentValued = Object.values(currentArtifact.entries).filter((entry) => entry.status === 'ok')
+    expect(currentValued).toHaveLength(currentArtifact.coverage.valued)
+    for (const entry of currentValued) {
+      if (entry.inputs.valuationPath !== 'owner-funding-consistent') expect(entry.inputs.costOfEquityTriangulation ?? null).toBeNull()
+    }
+    const withheld = Object.values(currentArtifact.entries).filter((entry) => entry.withheld)
+    expect(withheld).toHaveLength(5)
+    expect(withheld.every((entry) => !entry.inputs.costOfEquityTriangulation && !entry.inputs.costOfEquityDiagnostic)).toBe(true)
+    expect(currentArtifact.entries['NASDAQ:AAPL'].inputs.costOfEquityTriangulation)
+      .toEqual(artifact.entries['NASDAQ:AAPL'].inputs.costOfEquityTriangulation)
   })
 })

@@ -372,6 +372,18 @@ export function pauseSignalPolicy (active, pausedAt = new Date().toISOString()) 
       bothArmsComparableSignals: 0,
       retainedSignals: active.rows.length,
     },
+    reference: {
+      kind: 'recomputed-reference',
+      rule: active.policy.id,
+      ruleVersion: active.policy.version,
+      generatedAt: active.generatedAt,
+      notApprovalRecord: true,
+      sources: {
+        v3Sha256: active.sources?.v3?.sha256 ?? null,
+        v4Sha256: active.sources?.v4?.sha256 ?? null,
+      },
+      note: 'Rows in lastQualified are recomputed by the stated active rule on this source batch. They are not the pre-pause approved list and not current signals.',
+    },
     lastQualified: { ...active, sha256: signalArtifactSha256(active) },
     rows: [],
   }

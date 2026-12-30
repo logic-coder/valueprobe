@@ -19,7 +19,12 @@ describe('residual-income submodel prospective preregistration', () => {
     expect(ledger.rows.every((row) => row.v4InputModel === 'residual')).toBe(true)
     const parent = read('scripts/research/v4-current-candidate-prospective-ledger-2026-12-25.json')
     const artifact = read('public/data/intrinsic/v4.json')
-    const parentSubset = parent.rows.filter((row) => artifact.entries[row.symbol]?.inputs?.model === 'residual')
+    const registered = new Set(ledger.rows.map((row) => row.symbol))
+    const parentSubset = parent.rows.filter((row) => {
+      const entry = artifact.entries[row.symbol]
+      return entry?.withheld ? registered.has(row.symbol) : entry?.inputs?.model === 'residual'
+    })
+    expect(ledger.rows.filter((row) => artifact.entries[row.symbol]?.withheld).map((row) => row.symbol)).toEqual(['NASDAQ:IBKR'])
     const stripped = JSON.parse(JSON.stringify(buildSubmodelLedger().rows))
     for (const row of stripped) delete row.v4InputModel
     expect(stripped).toEqual(parentSubset)

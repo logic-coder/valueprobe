@@ -10,6 +10,7 @@ import { WARNING_ORDER, REASON_ORDER, REASON, isKnownReason, isKnownWarning } fr
 import { standardizeStock } from '../../src/lib/stockRecord.js'
 import { quoteUnitReconciliation } from '../../src/lib/unreconciledUnits.js'
 import { LISTING_GROUPS, V4_LISTING_GROUPS } from '../../src/data/listingGroups.js'
+import { withholdPublishedValue } from '../../src/lib/publicationWithholdings.js'
 
 export const DATA_DIR = 'public/data'
 export const ARTIFACT_PATH = 'public/data/intrinsic/' + POLICY_VERSION + '.json'
@@ -133,6 +134,7 @@ const entryOf = (symbol, stock, value) => {
     reasons: value.reasons,
     warnings: value.warnings,
     inputs,
+    ...(value.withheld ? { withheld: value.withheld } : {}),
     asOf: value.asOf,
     earningsDate: value.earningsDate,
     earningsPeriod: value.earningsPeriod,
@@ -232,8 +234,15 @@ export function buildArtifacts ({ root = process.cwd(), dataDir = DATA_DIR, gene
     if (!Array.isArray(raw.financials?.annual)) problems.push('snapshot annual data missing: ' + name)
     const unit = quoteUnitReconciliation(stock)
     if (!unit.metadataComplete) problems.push('snapshot unit metadata incomplete: ' + symbol + ' (' + unit.reason + ')')
-    const value = valueAt(prepared, { rates: rates.rates, generatedAt })
+    const computed = valueAt(prepared, { rates: rates.rates, generatedAt })
+    // Publication isolation is a v4-only decision layered on top of the
+    // unchanged model result. The current v3 comparator and historical replays
+    // keep their original recomputation semantics.
+    const value = v4 ? withholdPublishedValue(computed, symbol) : computed
     if (value.status === 'ok' && !unit.ok) problems.push('published value has unreconciled quote units: ' + symbol + ' (' + unit.reason + ')')
+    if (value.withheld && (value.value !== null || value.band || value.cash || value.marginOfSafety !== null || value.extendedBand || value.scenarioMarginOfSafety !== undefined)) {
+      problems.push('withheld value still carries a derived amount: ' + symbol)
+    }
     entries[symbol] = entryOf(symbol, stock, value)
     if (value.status === 'ok') counts.valued++
     else counts.refused++

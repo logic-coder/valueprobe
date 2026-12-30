@@ -4,6 +4,7 @@ import { resolve } from 'node:path'
 import { peerRow } from '../../src/lib/peers.js'
 import { parseSymbol } from '../../src/config/markets.js'
 import { modelAllowsComparison, quoteAllowsComparison } from '../../src/lib/comparisonEligibility.js'
+import { withholdPublishedEntry } from '../../src/lib/publicationWithholdings.js'
 import { validateSignalArtifact } from '../../src/lib/signalPolicyArtifact.js'
 import { verifySignalPolicy } from '../signal-policy.mjs'
 
@@ -36,12 +37,15 @@ export function policyDelivery (root = process.cwd()) {
     // good as the fields the detail carries, so both are built here, together.
     const summaries = {}
     const details = {}
-    for (const [symbol, entry] of Object.entries(entries)) {
+    for (const [symbol, artifactEntry] of Object.entries(entries)) {
+      // The artifact is already gated; applying the same rule here also covers
+      // an older release body that predates the issue register.
+      const entry = withholdPublishedEntry(artifactEntry, symbol)
       const file = symbol.replace(':', '-') + '.json'
       const stock = JSON.parse(readFileSync(resolve(root, 'public/data', file), 'utf8'))
       const ratios = peerRow(stock, symbol)
       const { name, status, value, price, priceDate, marginOfSafety, comparisonStatus, reasons, asOf, inputs: { currency } } = entry
-      const sameSnapshot = !comparisonStatus && ratios.price === price && stock.as_of === asOf
+      const sameSnapshot = !entry.withheld && !comparisonStatus && ratios.price === price && stock.as_of === asOf
       // One shared rule decides quote comparability for list, detail and the app.
       const comparison = quoteAllowsComparison(entry, {
         price: ratios.price,
@@ -54,7 +58,8 @@ export function policyDelivery (root = process.cwd()) {
       const row = { name, status, value, price, priceDate, marginOfSafety: margin, scenarioMarginOfSafety: comparison.eligible ? null : (entry.scenarioMarginOfSafety ?? null), comparisonStatus,
         comparisonEligible: comparison.eligible, comparisonReasons: comparison.reasons, reasons, asOf,
         inputs: { currency, pointEstimateAllowed: model.eligible, comparability: entry.inputs.comparability ?? null },
-        pe: sameSnapshot ? ratios.pe : null, pb: sameSnapshot ? ratios.pb : null }
+        pe: sameSnapshot ? ratios.pe : null, pb: sameSnapshot ? ratios.pb : null,
+        ...(entry.withheld ? { withheld: entry.withheld } : {}) }
       summaries[symbol] = row
       details[symbol] = { ...entry, marginOfSafety: margin, comparisonEligible: comparison.eligible,
         comparisonReasons: comparison.reasons,

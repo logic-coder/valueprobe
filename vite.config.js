@@ -1,10 +1,12 @@
-import { copyFileSync } from 'node:fs'
+import { copyFileSync, existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { defineConfig } from 'vite'
 import vue from '@vitejs/plugin-vue'
 import { policyDelivery } from './scripts/lib/policy-delivery.mjs'
 import { DEV_PORT, PREVIEW_PORT } from './scripts/lib/ports.mjs'
+import { KNOWN_FACT_ISSUE_SYMBOLS, isKnownFactIssue } from './src/config/knownFactIssues.js'
+import { maskWithheldStock } from './src/lib/publicationWithholdings.js'
 
 const here = fileURLToPath(new URL('.', import.meta.url))
 // Pages answers unknown paths with 404.html; the app is hash-routed, so the shell is
@@ -17,6 +19,49 @@ const pagesFallback = () => ({
     copyFileSync(resolve(out, 'index.html'), resolve(out, '404.html'))
   },
 })
+
+// Published snapshots are calculation inputs for the current page. A confirmed
+// fact error must not leak the old trial seeds or chart history through the
+// static snapshot file, even though the raw source snapshot stays in the repo
+// for a source-verified rebuild. The dev server and the built dist use the same
+// shared mask; the client API applies it again to any cached/other-provider body.
+const SNAPSHOT_FILE = /^([A-Z]{2,})-(.+\.json)$/
+const symbolOfSnapshot = (name) => {
+  const match = SNAPSHOT_FILE.exec(name)
+  return match ? match[1] + ':' + match[2].slice(0, -5) : null
+}
+const publicationSnapshotIsolation = () => {
+  let build = false
+  return {
+    name: 'publication-snapshot-isolation',
+    configResolved (config) { build = config.command === 'build' },
+    configureServer (server) {
+      server.middlewares.use((req, res, next) => {
+        const path = (req.url || '').split('?')[0]
+        const mount = server.config.base + 'data/'
+        if (!path.startsWith(mount)) return next()
+        const name = path.slice(mount.length)
+        const symbol = symbolOfSnapshot(name)
+        if (!symbol || !isKnownFactIssue(symbol)) return next()
+        const file = resolve(here, 'public/data', name)
+        if (!existsSync(file)) return next()
+        res.statusCode = 200
+        res.setHeader('Content-Type', 'application/json')
+        res.end(JSON.stringify(maskWithheldStock(JSON.parse(readFileSync(file, 'utf8')), symbol)))
+      })
+    },
+    closeBundle () {
+      if (!build) return
+      const out = resolve(here, 'dist/data')
+      for (const symbol of KNOWN_FACT_ISSUE_SYMBOLS) {
+        const target = resolve(out, symbol.replace(':', '-') + '.json')
+        if (!existsSync(target)) continue
+        const masked = maskWithheldStock(JSON.parse(readFileSync(target, 'utf8')), symbol)
+        writeFileSync(target, JSON.stringify(masked, null, 2) + '\n')
+      }
+    },
+  }
+}
 
 // Canonical/OG URLs need an absolute origin on a static host; VITE_SITE_URL carries it
 // from the deploy workflow, and the base path is a working fallback for local/forks.
@@ -98,7 +143,7 @@ const proxy = {
 export default defineConfig({
   // GitHub Pages project sites live under /<repo>/; VITE_BASE carries that.
   base: process.env.VITE_BASE || '/',
-  plugins: [vue({ template: { compilerOptions: { isCustomElement: (tag) => tag === 'font' } } }), pagesFallback(), siteUrl(), policyDelivery()],
+  plugins: [vue({ template: { compilerOptions: { isCustomElement: (tag) => tag === 'font' } } }), pagesFallback(), siteUrl(), policyDelivery(), publicationSnapshotIsolation()],
   esbuild: false,
   server: { host: '127.0.0.1', port: DEV_PORT, proxy },
   preview: { host: '127.0.0.1', port: PREVIEW_PORT, proxy },

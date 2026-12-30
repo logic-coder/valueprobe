@@ -1243,3 +1243,25 @@ SYF companyfacts FinitelivedIntangibleAssetsAcquired1有2016–25十年 values 1
 **门禁结果。** `npm run verify` 退出 0：lint、**158 files / 1299 tests**、`test:real` **17/17**、`signals:check`（paused，0 当前 / 42 参考）、`verify:data`、prospective/claim/bank 检查、静态 smoke 全过。`npm run research:check` 退出 0；`research:kernel` 8/8、`research:cash-path -- --check` 通过；`verify:data -- --check-lineage` 全部通过；`research:v4:prospective:check` 通过；`research:v4:published-candidate:check-claim` 为 `releaseAllowed=true`、`research-preview`、当前政策仍无匹配验证；`npm run smoke:pages -- --built` 全过；`npm run test:e2e:upload` **9 passed**；全量 Playwright **134 passed / 3 skipped**（3 个为 base-path 专用场景），`npm run rehearse:pages` 两轮共 6 项全过，`npm run audit:contrast` 38 个采样全过。
 
 **决定。** 门禁通过，按用户授权以现有 `research-preview` 定位推送 `main` 并由 Pages 工作流替换线上；自动筛选保持暂停，公开主张、政策、阈值与研究预注册均不变，未读取新 outcome。发布收尾材料见 [V4_PREVIEW_RELEASE_WRAPUP_2026-12-29.md](V4_PREVIEW_RELEASE_WRAPUP_2026-12-29.md)。
+
+### D155 · 2026-12-30 专业改进首轮：发布前隔离已确认事实错误
+
+按 [ValueProbe 专业估值工具改进实施方案](VALUEPROBE_PROFESSIONAL_IMPROVEMENT_PLAN.md) §3.1、§4.3、§5.1 与 §11 的首轮交办，执行 M0 发布前隔离并完成本地预检。**本批是本地验收：未推送、未部署；公开主张仍为 `research-preview`，自动筛选仍为暂停（当前 0 条）。** 模型代码、阈值、政策常量、研究预注册与已验证主张均未改。
+
+**冻结基线。** 按提交 `36c005f9` 的原始字节建立 [baseline-2026-12-29](../scripts/research/baseline-2026-12-29/README.md)：v4 工件、当前 v3 比较器、暂停信号、manifest、publish、rates 和五条问题证券的快照输入；批次 `c99f1480…`、政策哈希 `04c9ce77…`、1,119 条（有值 937 / 拒估 182），暂停参考 42 条。参考清单按基线当时规则重算，不是暂停前批准名单；证据见[问题登记](evidence/known-fact-issue-register-2026-12-30.json) 与[新旧差异](evidence/publication-withholding-diff-2026-12-30.json)。
+
+**五条问题记录。** BPOP、WTFC、RJF、UBSI 为银行控股/证券经纪业务，基线却走普通企业 `owner-funding-consistent` 路径（金额分别 $188.49、$154.55、$181.90、$38.35）；IBKR 已走剩余收益，但旧每股有形账面 $46.01 混入合并权益中的非控股权益（2025 10-K：母公司权益 $5,363m、非控股权益 $15,109m、合计 $20,472m，百万美元；Class A 期末 445,439,458 股）。每条记录含 SEC 链接、原文摘录、影响字段、发现日、关联证券、待核事项；IBKR 的反例只用于定位范围，不把 $11.97/$14.93 当修正目标。
+
+**隔离规则。** 新增 `src/config/knownFactIssues.js` 与 `src/lib/publicationWithholdings.js`，一个共享函数层用于发布出口、交付视图和客户端；原因码 `KNOWN_FACT_ISSUE_WITHHELD` 不是模型拒绝原因。`policy-artifact.mjs` 在 v4 工件入口应用：`status=refused`、`inputs.model=withheld`，清空 value/band/extendedBand/cash/margin/情景边际/compareStatus，输入白名单只保留币种、报价与单位/费率来源；`policy-delivery.mjs` 的明细与摘要同样门控并撤下 pe/pb。Vite 插件在 dev 和 dist 截断五条快照的财务/图表/试算字段（保留报价、证券信息与 `quote_as_of`），仓库原始快照仍可供后续按原表重建。
+
+**客户端与缓存。** 策略 API 在明细/摘要读取后再次应用同一规则；股票、财务和图表 API 在 `resolve()` 之后掩码，缓存回退也不能绕过；被撤下记录的试算默认值全部留空，保留报价，完全由用户填写的试算仍可计算；详情加载失败可页内重试并重新核对发布元数据。2026-12-24 的旧 release body、旧缓存与旧图表均不能恢复 BPOP 的 $188.49 或旧输入。
+
+**参考表与文案。** 暂停信号参考表从 42 条重算为 **39 条**，移除 BPOP/WTFC/RJF；UBSI/IBKR 原本不在参考表。暂停信号加入 `reference.kind='recomputed-reference'`、`notApprovalRecord=true`；中英文页面改称「按当前批次重算的参考清单」，不再称「上一批 V4.4 结果」。v4 主区间文案改为同一模型的折现率×起始增速四组合范围（非概率/置信区间），明确现金只作单独对照；保留 v3 旧说明与 v3 `CASH_MIDPOINT` 解释，新增 v4 的 `warning_CASH_MIDPOINT_v4`；情景说明不再归因于现金口径变化。
+
+**研究历史绑定。** 没有改写历史证据 JSON、预注册或 outcome。为让历史测试继续核对原版本：cost-of-equity/capex/owner-cash 与 HK 路线、coverage-gap audit 的单测固定到 2026-12-29 基线；coverage-gap audit 增加显式 artifact/v3 文本入口；residual-income 子模型预注册在公开条目被 `withheld` 隐藏模型时使用已冻结的 71 行成员关系；当前工件的覆盖和撤下一致性另测。旧 v3 比较器继续按原规则生成，作为信号比较臂/研究对照，不作为五条证券的页面估值。
+
+**批次差异。** 新批次 `1840ef63a65ad4b6140a7a1b44fcc1de8c70c40ef7f1ced31030839198dbfca2`（`previousBatch=c99f1480…`，`generatedAt=2026-12-29`，`publish.status=rebuilt`，`mode=intrinsic`）；有值 937→**932**、拒估 182→**187**、`KNOWN_FACT_ISSUE_WITHHELD=5`；只改五条工件条目；政策哈希仍 `04c9ce77…`，当前 v3 比较器摘要仍 `a261d12a…`。工件 SHA-256 `9986b8dd…`，manifest `65f629fb…`，signals `30f749a3…`。
+
+**门禁。** `npm run verify` 退出 0：lint、**160 files / 1314 tests**、`test:real` 17/17、`signals:check`、`verify:data`、prospective/claim/bank 检查与静态 smoke 全过。`npm run research:check` 退出 0（证据审计 `issues:0`）；`research:kernel` 8/8；`research:cash-path -- --check` 通过；`verify:data -- --check-lineage` 通过。`npm run test:e2e:upload` **10/10**；全量 Playwright **139 passed / 3 skipped**（其中 2 个子路径/离线场景以 `PW_BASE=1 PW_DIST=1` 单独运行 **2 passed**，1 个为需 `rehearse:pages` 的快照 variant）；最终预检 [v4-publication-isolation-preflight-2026-12-30.json](evidence/v4-publication-isolation-preflight-2026-12-30.json) `ok=true`、`issues=[]`：release `7e07a3e2c2d7bc297b32`，1,119 个 detail/summary 行，eligible 192、scenario 653、nonComparable 62、comparisonStatus 25、refused 187；暂停信号 0 当前 / 39 参考。
+
+**边界。** 五条仍保持撤下，**没有恢复**任何受影响估值；B1/B2 的源表重建、输入变化、影响范围和独立复算，以及 58 条（含 UBSI/IBKR）逐条复核与全量 1,119 条主体/路由/权益扫描，均留待后续批次。未读取新 outcome，未改公开主张/阈值/自动筛选。首轮验收记录见 [V4_PROFESSIONAL_ISOLATION_BATCH_2026-12-30.md](V4_PROFESSIONAL_ISOLATION_BATCH_2026-12-30.md)。

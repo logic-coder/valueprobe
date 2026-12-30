@@ -1,0 +1,462 @@
+{
+  "schemaVersion": 1,
+  "role": "valueprobe-publication-isolation-diff",
+  "baselineCommit": "36c005f99b4d1c8361860bbb29ee95a6f62715f6",
+  "baselineBatch": "c99f1480f3046715f38349378596d53f7444b1719675019c1c31e6680f82dd03",
+  "currentBatch": "1840ef63a65ad4b6140a7a1b44fcc1de8c70c40ef7f1ced31030839198dbfca2",
+  "generatedAt": "2026-12-29",
+  "publishStatus": "rebuilt",
+  "policyVersion": "v4",
+  "policyHashBefore": "04c9ce7719231358738ca61b12d69c196af325e1617569d114110a711d528be4",
+  "policyHashAfter": "04c9ce7719231358738ca61b12d69c196af325e1617569d114110a711d528be4",
+  "policyChanged": false,
+  "sourceSnapshotsChanged": false,
+  "scope": "Only publication withholding and reference-list relabelling. No model, threshold, policy or source snapshot value changed in this step.",
+  "changedEntryCount": 5,
+  "changedEntries": [
+    {
+      "symbol": "NASDAQ:BPOP",
+      "before": {
+        "status": "ok",
+        "value": 188.49,
+        "band": {
+          "low": 134.21,
+          "mid": 188.49,
+          "high": 290.55
+        },
+        "extendedBand": {
+          "low": 82.95,
+          "high": 290.55
+        },
+        "cash": {
+          "value": 142.1,
+          "base": 6.6661,
+          "gapPct": -24.6114,
+          "basis": null,
+          "independence": "independent"
+        },
+        "marginOfSafety": 30.26,
+        "scenarioMarginOfSafety": null,
+        "comparisonStatus": null,
+        "reasons": [],
+        "inputs": {
+          "model": "owner",
+          "currency": "USD",
+          "pointEstimateAllowed": true,
+          "comparability": "comparable",
+          "valuationPath": "owner-funding-consistent",
+          "eps": 10.6013,
+          "growth": 13.1422,
+          "discountRate": 11.04,
+          "tangibleBook": 80.6659
+        }
+      },
+      "after": {
+        "status": "refused",
+        "value": null,
+        "band": null,
+        "extendedBand": null,
+        "cash": null,
+        "marginOfSafety": null,
+        "scenarioMarginOfSafety": null,
+        "comparisonStatus": null,
+        "reasons": [
+          "KNOWN_FACT_ISSUE_WITHHELD"
+        ],
+        "inputs": {
+          "model": "withheld",
+          "currency": "USD",
+          "pointEstimateAllowed": false,
+          "comparability": "withheld"
+        }
+      }
+    },
+    {
+      "symbol": "NASDAQ:IBKR",
+      "before": {
+        "status": "ok",
+        "value": 33.88,
+        "band": {
+          "low": 31.16,
+          "mid": 33.88,
+          "high": 36.95
+        },
+        "extendedBand": {
+          "low": 29.09,
+          "high": 36.95
+        },
+        "cash": null,
+        "marginOfSafety": -141.5,
+        "scenarioMarginOfSafety": null,
+        "comparisonStatus": null,
+        "reasons": [],
+        "inputs": {
+          "model": "residual",
+          "currency": "USD",
+          "pointEstimateAllowed": true,
+          "comparability": "comparable",
+          "valuationPath": "residual-income",
+          "eps": 1.9562,
+          "growth": 15,
+          "discountRate": 11.04,
+          "tangibleBook": 46.0055
+        }
+      },
+      "after": {
+        "status": "refused",
+        "value": null,
+        "band": null,
+        "extendedBand": null,
+        "cash": null,
+        "marginOfSafety": null,
+        "scenarioMarginOfSafety": null,
+        "comparisonStatus": null,
+        "reasons": [
+          "KNOWN_FACT_ISSUE_WITHHELD"
+        ],
+        "inputs": {
+          "model": "withheld",
+          "currency": "USD",
+          "pointEstimateAllowed": false,
+          "comparability": "withheld"
+        }
+      }
+    },
+    {
+      "symbol": "NASDAQ:UBSI",
+      "before": {
+        "status": "ok",
+        "value": 38.35,
+        "band": {
+          "low": 28.19,
+          "mid": 38.35,
+          "high": 57.8
+        },
+        "extendedBand": {
+          "low": 28.19,
+          "high": 59.07
+        },
+        "cash": {
+          "value": 50.67,
+          "base": 3.2045,
+          "gapPct": 32.1252,
+          "basis": null,
+          "independence": "independent"
+        },
+        "marginOfSafety": -8.63,
+        "scenarioMarginOfSafety": null,
+        "comparisonStatus": null,
+        "reasons": [],
+        "inputs": {
+          "model": "owner",
+          "currency": "USD",
+          "pointEstimateAllowed": true,
+          "comparability": "comparable",
+          "valuationPath": "owner-funding-consistent",
+          "eps": 2.9761,
+          "growth": 5.67,
+          "discountRate": 11.04,
+          "tangibleBook": 24.5167
+        }
+      },
+      "after": {
+        "status": "refused",
+        "value": null,
+        "band": null,
+        "extendedBand": null,
+        "cash": null,
+        "marginOfSafety": null,
+        "scenarioMarginOfSafety": null,
+        "comparisonStatus": null,
+        "reasons": [
+          "KNOWN_FACT_ISSUE_WITHHELD"
+        ],
+        "inputs": {
+          "model": "withheld",
+          "currency": "USD",
+          "pointEstimateAllowed": false,
+          "comparability": "withheld"
+        }
+      }
+    },
+    {
+      "symbol": "NASDAQ:WTFC",
+      "before": {
+        "status": "ok",
+        "value": 154.55,
+        "band": {
+          "low": 111.04,
+          "mid": 154.55,
+          "high": 239.32
+        },
+        "extendedBand": {
+          "low": 111.04,
+          "high": 239.32
+        },
+        "cash": {
+          "value": 224.38,
+          "base": 11.2418,
+          "gapPct": 45.1828,
+          "basis": null,
+          "independence": "independent"
+        },
+        "marginOfSafety": 15.04,
+        "scenarioMarginOfSafety": null,
+        "comparisonStatus": null,
+        "reasons": [],
+        "inputs": {
+          "model": "owner",
+          "currency": "USD",
+          "pointEstimateAllowed": true,
+          "comparability": "comparable",
+          "valuationPath": "owner-funding-consistent",
+          "eps": 10.7579,
+          "growth": 11.4793,
+          "discountRate": 11.04,
+          "tangibleBook": 93.716
+        }
+      },
+      "after": {
+        "status": "refused",
+        "value": null,
+        "band": null,
+        "extendedBand": null,
+        "cash": null,
+        "marginOfSafety": null,
+        "scenarioMarginOfSafety": null,
+        "comparisonStatus": null,
+        "reasons": [
+          "KNOWN_FACT_ISSUE_WITHHELD"
+        ],
+        "inputs": {
+          "model": "withheld",
+          "currency": "USD",
+          "pointEstimateAllowed": false,
+          "comparability": "withheld"
+        }
+      }
+    },
+    {
+      "symbol": "NYSE:RJF",
+      "before": {
+        "status": "ok",
+        "value": 181.9,
+        "band": {
+          "low": 130.1,
+          "mid": 181.9,
+          "high": 281.16
+        },
+        "extendedBand": {
+          "low": 130.1,
+          "high": 281.16
+        },
+        "cash": {
+          "value": 220.64,
+          "base": 10.8712,
+          "gapPct": 21.2974,
+          "basis": null,
+          "independence": "independent"
+        },
+        "marginOfSafety": 15.22,
+        "scenarioMarginOfSafety": null,
+        "comparisonStatus": null,
+        "reasons": [],
+        "inputs": {
+          "model": "owner",
+          "currency": "USD",
+          "pointEstimateAllowed": true,
+          "comparability": "comparable",
+          "valuationPath": "owner-funding-consistent",
+          "eps": 11.0935,
+          "growth": 11.9,
+          "discountRate": 11.04,
+          "tangibleBook": 53.4594
+        }
+      },
+      "after": {
+        "status": "refused",
+        "value": null,
+        "band": null,
+        "extendedBand": null,
+        "cash": null,
+        "marginOfSafety": null,
+        "scenarioMarginOfSafety": null,
+        "comparisonStatus": null,
+        "reasons": [
+          "KNOWN_FACT_ISSUE_WITHHELD"
+        ],
+        "inputs": {
+          "model": "withheld",
+          "currency": "USD",
+          "pointEstimateAllowed": false,
+          "comparability": "withheld"
+        }
+      }
+    }
+  ],
+  "unchangedEntries": 1114,
+  "coverage": {
+    "before": {
+      "valued": 937,
+      "refused": 182,
+      "reasons": {
+        "NO_EPS": 3,
+        "NON_POSITIVE_EPS": 67,
+        "NON_POSITIVE_BASE": 37,
+        "NO_GROWTH": 116,
+        "INDUSTRY_MODEL_PENDING": 5,
+        "UNSTABLE_BASE_REGIME": 13,
+        "BASE_QUALITY_INSUFFICIENT": 11,
+        "UNIT_UNRECONCILED": 43,
+        "V4_NO_POSITIVE_VALUE": 3
+      },
+      "warnings": {
+        "CAPPED_GROWTH": 147,
+        "SHORT_HISTORY": 220,
+        "NO_WINDOW_ZERO_START": 144,
+        "GROWTH_ABOVE_RETENTION": 60,
+        "STALE_PRICE": 3,
+        "STALE_DATA": 204,
+        "EARNINGS_DATE_UNKNOWN": 6,
+        "MODEL_CAVEAT": 5,
+        "CASH_DIVERGENCE": 464,
+        "CASH_MIDPOINT": 140,
+        "NORMALIZED_EPS": 477,
+        "LIFE_BOOK_QUALITY": 6,
+        "OWNER_BASE_GAP": 20,
+        "REGIME_UNCERTAIN": 209,
+        "SPLIT_UNVERIFIED": 56,
+        "SHARE_BASIS_UNVERIFIED": 53,
+        "PERSISTENT_STEP_BASE": 295,
+        "TTM_NONOPERATING": 14,
+        "TTM_QUALITY_UNKNOWN": 18,
+        "CASH_PERIOD_LAG": 756,
+        "BASE_HISTORY_SHORT": 4,
+        "BASE_QUALITY_REDUCED": 75,
+        "BASE_CASH_CONFIRMED": 8,
+        "CASH_UNAVAILABLE": 124,
+        "ROUTE_UNVERIFIED": 6,
+        "MODEL_DISAGREEMENT": 255,
+        "TINY_PRICED_BASE": 66,
+        "PAYOUT_DERIVED": 769,
+        "BASE_TREND_ADJUSTED": 533,
+        "EXCESS_ROE_EXTENDED": 55,
+        "REINVESTMENT_QUALITY": 91,
+        "CASH_BASIS_BROAD": 35,
+        "FUNDING_ROE_LEVEL_ONLY": 328,
+        "GROWTH_EXCEEDS_FUNDING_ROE": 45,
+        "PROXY_PATH": 245,
+        "CASH_PROXY_UNINDEPENDENT": 154,
+        "CASH_SHORTFALL": 88,
+        "DISCOUNT_FLOOR_APPLIED": 49
+      },
+      "models": {
+        "owner": 1024,
+        "residual": 95
+      },
+      "currencies": {
+        "CNY": 50,
+        "USD": 1018,
+        "HKD": 51
+      }
+    },
+    "after": {
+      "valued": 932,
+      "refused": 187,
+      "reasons": {
+        "NO_EPS": 3,
+        "NON_POSITIVE_EPS": 67,
+        "NON_POSITIVE_BASE": 37,
+        "NO_GROWTH": 116,
+        "INDUSTRY_MODEL_PENDING": 5,
+        "UNSTABLE_BASE_REGIME": 13,
+        "BASE_QUALITY_INSUFFICIENT": 11,
+        "UNIT_UNRECONCILED": 43,
+        "V4_NO_POSITIVE_VALUE": 3,
+        "KNOWN_FACT_ISSUE_WITHHELD": 5
+      },
+      "warnings": {
+        "CAPPED_GROWTH": 146,
+        "SHORT_HISTORY": 220,
+        "NO_WINDOW_ZERO_START": 144,
+        "GROWTH_ABOVE_RETENTION": 58,
+        "STALE_PRICE": 3,
+        "STALE_DATA": 204,
+        "EARNINGS_DATE_UNKNOWN": 6,
+        "MODEL_CAVEAT": 5,
+        "CASH_DIVERGENCE": 462,
+        "CASH_MIDPOINT": 139,
+        "NORMALIZED_EPS": 475,
+        "LIFE_BOOK_QUALITY": 6,
+        "OWNER_BASE_GAP": 20,
+        "REGIME_UNCERTAIN": 209,
+        "SPLIT_UNVERIFIED": 56,
+        "SHARE_BASIS_UNVERIFIED": 53,
+        "PERSISTENT_STEP_BASE": 295,
+        "TTM_NONOPERATING": 14,
+        "TTM_QUALITY_UNKNOWN": 18,
+        "CASH_PERIOD_LAG": 752,
+        "BASE_HISTORY_SHORT": 4,
+        "BASE_QUALITY_REDUCED": 75,
+        "BASE_CASH_CONFIRMED": 8,
+        "CASH_UNAVAILABLE": 124,
+        "ROUTE_UNVERIFIED": 6,
+        "MODEL_DISAGREEMENT": 255,
+        "TINY_PRICED_BASE": 66,
+        "PAYOUT_DERIVED": 765,
+        "BASE_TREND_ADJUSTED": 529,
+        "EXCESS_ROE_EXTENDED": 55,
+        "REINVESTMENT_QUALITY": 91,
+        "CASH_BASIS_BROAD": 35,
+        "FUNDING_ROE_LEVEL_ONLY": 328,
+        "GROWTH_EXCEEDS_FUNDING_ROE": 45,
+        "PROXY_PATH": 245,
+        "CASH_PROXY_UNINDEPENDENT": 154,
+        "CASH_SHORTFALL": 88,
+        "DISCOUNT_FLOOR_APPLIED": 49
+      },
+      "models": {
+        "owner": 1020,
+        "residual": 94,
+        "withheld": 5
+      },
+      "currencies": {
+        "CNY": 50,
+        "USD": 1018,
+        "HKD": 51
+      }
+    }
+  },
+  "reference": {
+    "before": {
+      "state": "paused",
+      "current": 0,
+      "referenceRows": 42,
+      "generatedAt": "2026-12-29"
+    },
+    "after": {
+      "state": "paused",
+      "current": 0,
+      "referenceRows": 39,
+      "generatedAt": "2026-12-29",
+      "kind": "recomputed-reference"
+    },
+    "removedSymbols": [
+      "NASDAQ:BPOP",
+      "NASDAQ:WTFC",
+      "NYSE:RJF"
+    ],
+    "meaning": "Both rows counts are recomputed references from their own batch, not the pre-pause approved list."
+  },
+  "changedArtifactFiles": [
+    "public/data/intrinsic/v4.json",
+    "public/data/manifest.json",
+    "public/data/publish.json",
+    "public/data/signals.json"
+  ],
+  "artifactSha256": {
+    "before": "6474bbf7a129ba3f4633e75375bf8632495954e04e50a1b0d33017d333995677",
+    "after": "9986b8dd10fd77a3b3c931fa9a11091d827092aa9724df1eda38658dc54a8e2c"
+  },
+  "policyUnchanged": true
+}

@@ -8,6 +8,7 @@ import { notSupported } from '../errors'
 import { POLICY_V1 } from '../../lib/policy'
 import { standardizeStock } from '../../lib/stockRecord'
 import { quoteUnitUnreconciled } from '../../lib/unreconciledUnits'
+import { maskWithheldChart, maskWithheldFinancials, maskWithheldStock } from '../../lib/publicationWithholdings'
 
 const http = axios.create({ timeout: 15_000 })
 const inFlight = new Map()
@@ -80,7 +81,7 @@ export const snapshot = {
     stock.exchange_ = stock.exchange_ || market
     stock.symbol = stock.symbol || code
     stock._provider = 'snapshot'
-    return stock
+    return maskWithheldStock(stock, stock.exchange_ + ':' + stock.symbol)
   },
 
   async fetchHistory (symbol, indicator) {
@@ -89,7 +90,7 @@ export const snapshot = {
     const series = data.history?.[indicator]
     const points = series?.data || series
     if (!Array.isArray(points)) throw notSupported('snapshot', 'indicator ' + indicator)
-    return points
+    return maskWithheldChart(points, symbol)
   },
 
   async fetchFinancials (symbol) {
@@ -98,7 +99,7 @@ export const snapshot = {
     if (quoteUnitUnreconciled(prepared.stock)) throw notSupported('snapshot', 'unreconciled per-share units for ' + symbol)
     if (!data.financials?.annual) throw notSupported('snapshot', 'financials for ' + symbol)
     // The annual series must be the standardized one from the same preparation.
-    return { ...data.financials, annual: prepared.annual }
+    return maskWithheldFinancials({ ...data.financials, annual: prepared.annual }, symbol)
   },
 
   async fetchQuote (symbol) {

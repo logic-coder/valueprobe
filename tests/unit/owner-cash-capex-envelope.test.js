@@ -3,7 +3,10 @@ import { describe, expect, it } from 'vitest'
 import { ownerCashBridge } from '../../src/lib/ownerCashBridge.js'
 import { ownerCashCapexEnvelope } from '../../src/lib/ownerCashCapexEnvelope.js'
 
-const artifact = JSON.parse(readFileSync('public/data/intrinsic/v4.json', 'utf8'))
+// Counts and summary are pinned to the frozen 2026-12-29 baseline. Current
+// withheld records are checked separately so old evidence is not rewritten.
+const artifact = JSON.parse(readFileSync('scripts/research/baseline-2026-12-29/files/public/data/intrinsic/v4.json', 'utf8'))
+const currentArtifact = JSON.parse(readFileSync('public/data/intrinsic/v4.json', 'utf8'))
 const valued = Object.values(artifact.entries).filter((entry) => entry.status === 'ok')
 const owner = valued.filter((entry) => entry.inputs.valuationPath === 'owner-funding-consistent')
 const envelopes = owner.map((entry) => entry.inputs.ownerCashCapexEnvelope)
@@ -105,5 +108,14 @@ describe('reported-capex owner-cash envelope diagnostic', () => {
     expect(artifact.entries['NASDAQ:WMT'].inputs.ownerCashCapexEnvelope.averageOfPeriods.residualCashPerShare).toBe(1.414)
     expect(artifact.entries['NASDAQ:MU'].inputs.ownerCashCapexEnvelope.averageOfPeriods.residualCashPerShare).toBe(16.8006)
     expect(artifact.entries['NASDAQ:AVGO'].inputs.ownerCashCapexEnvelope).toBeNull()
+  })
+
+  it('keeps the envelope off current withheld records and every other current path', () => {
+    const currentValued = Object.values(currentArtifact.entries).filter((entry) => entry.status === 'ok')
+    expect(currentValued).toHaveLength(currentArtifact.coverage.valued)
+    expect(currentValued.every((entry) => entry.inputs.valuationPath !== 'owner-funding-consistent' || entry.inputs.ownerCashCapexEnvelope !== undefined)).toBe(true)
+    const withheld = Object.values(currentArtifact.entries).filter((entry) => entry.withheld)
+    expect(withheld).toHaveLength(5)
+    expect(withheld.every((entry) => !entry.inputs.ownerCashCapexEnvelope)).toBe(true)
   })
 })

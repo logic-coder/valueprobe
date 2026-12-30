@@ -43,6 +43,7 @@ import { useQuasar } from 'quasar'
 import { useRoute } from 'vue-router'
 import { parseSymbol } from '../config/markets'
 import { modelAllowsComparison } from '../lib/comparisonEligibility'
+import { invalidatePolicyMetadata } from '../api/policy'
 import { addRecent } from '../lib/recent'
 import { useStockStore } from '../store/stock'
 import { useDcfStore } from '../store/dcf'
@@ -69,7 +70,7 @@ const isManual = computed(() => sourceStore.stateOf(symbol.value) === 'manual')
 // quote require", so the reverse entry stays reachable from its stock page.
 const quoteReverseHint = computed(() => {
   const entry = policyStore.entryOf(symbol.value)
-  if (!entry) return false
+  if (!entry || entry.withheld) return false
   return !modelAllowsComparison(entry).eligible
 })
 const settled = ref(false)
@@ -110,6 +111,7 @@ const reload = async () => {
   if (retrying.value) return
   retrying.value = true
   try {
+    invalidatePolicyMetadata()
     await load()
   } finally {
     retrying.value = false

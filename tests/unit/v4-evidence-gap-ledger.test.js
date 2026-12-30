@@ -1,5 +1,10 @@
 import { describe, expect, it } from 'vitest'
+import { readFileSync } from 'node:fs'
 import { buildEvidenceGapLedger } from '../../scripts/research/v4-evidence-gap-ledger.mjs'
+
+const artifact = JSON.parse(readFileSync('public/data/intrinsic/v4.json', 'utf8'))
+const valued = Object.values(artifact.entries).filter((entry) => entry.status === 'ok')
+const point = valued.filter((entry) => entry.inputs.pointEstimateAllowed === true)
 
 describe('v4 evidence-gap ledger', () => {
   const ledger = buildEvidenceGapLedger()
@@ -7,9 +12,10 @@ describe('v4 evidence-gap ledger', () => {
   it('accounts for every valued record that is not a point estimate', () => {
     const s = ledger.summary
     expect(s.universe).toBe(1119)
-    expect(s.valued).toBe(937)
-    expect(s.pointEstimateAllowed).toBe(200)
-    expect(s.nonPoint).toBe(737)
+    expect(s.valued).toBe(valued.length)
+    expect(s.valued).toBe(artifact.coverage.valued)
+    expect(s.pointEstimateAllowed).toBe(point.length)
+    expect(s.nonPoint).toBe(valued.length - point.length)
     expect(s.scenario + s.nonComparable).toBe(s.nonPoint)
     expect(ledger.records).toHaveLength(s.nonPoint)
     expect(ledger.records.every((record) => record.blockers.length > 0)).toBe(true)

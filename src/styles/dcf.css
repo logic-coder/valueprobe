@@ -60,6 +60,18 @@
   padding: 8px 10px;
   margin-bottom: 8px;
 }
+.dcf__withheld {
+  font-size: 13px;
+  line-height: 1.55;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  margin-bottom: 10px;
+}
+.dcf__withheld p { margin: 0 0 6px; }
+.dcf__withheld ul { margin: 4px 0 8px; padding-inline-start: 18px; }
+.dcf__withheld li { margin: 2px 0; }
 /* One short, staggered entrance for the three elements that carry the answer.
    Opacity/transform only, never visibility: Playwright's toBeVisible() must not
    race the animation, and a reduced-motion user gets the final state at once. */

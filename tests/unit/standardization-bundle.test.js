@@ -2,6 +2,7 @@ import { readFileSync, readdirSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { publishedValue } from '../../src/lib/policy.js'
 import { standardizeStock, toStock } from '../../src/lib/stockRecord.js'
+import { withholdPublishedValue } from '../../src/lib/publicationWithholdings.js'
 
 const artifact = JSON.parse(readFileSync('public/data/intrinsic/v4.json', 'utf8'))
 const rawOf = (symbol) => JSON.parse(readFileSync('public/data/' + symbol.replace(':', '-') + '.json', 'utf8'))
@@ -76,7 +77,7 @@ describe('explicit standardized bundle (W4)', () => {
     for (const name of names) {
       const raw = JSON.parse(readFileSync('public/data/' + name, 'utf8'))
       const bundle = standardizeStock(raw)
-      const value = valueBundle(bundle)
+      const value = withholdPublishedValue(valueBundle(bundle), raw.exchange_ + ':' + raw.symbol)
       const saved = artifact.entries[raw.exchange_ + ':' + raw.symbol]
       if (!saved || value.status !== saved.status || value.value !== saved.value || JSON.stringify(value.band) !== JSON.stringify(saved.band)) mismatches++
       if (saved?.status === 'ok' && contour(value).margin !== contour(saved).margin) mismatches++

@@ -24,7 +24,7 @@
               v3: artifact.summary.v3Positive,
               legacy: artifact.summary.legacyV43Signals,
               signals: artifact.summary.signals,
-              retained: artifact.summary.retainedSignals,
+              retained: rows.length,
             })
             : t('signals_summary', {
               universe: artifact.summary.universe,
@@ -121,6 +121,7 @@ import { computed, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { getSignalArtifact, SIGNAL_DATA_URL, signalArtifactUrl } from '../api/signals'
 import { money } from '../lib/format'
+import { isKnownFactIssue } from '../config/knownFactIssues'
 
 const { t, locale } = useI18n()
 const artifact = ref(null)
@@ -129,7 +130,10 @@ const dataUrl = computed(() => signalArtifactUrl.value || SIGNAL_DATA_URL)
 const paused = computed(() => artifact.value?.state === 'paused')
 const baseArtifact = computed(() => (paused.value ? artifact.value.lastQualified : artifact.value))
 const referenceDate = computed(() => baseArtifact.value?.generatedAt || artifact.value?.generatedAt || '')
-const rows = computed(() => baseArtifact.value?.rows || [])
+// A reference body cached from before a withhold must not resurrect a known
+// issue row. The rebuilt artifact has already removed these rows; this gate also
+// covers an older release body read by a newer client.
+const rows = computed(() => (baseArtifact.value?.rows || []).filter((row) => !isKnownFactIssue(row.symbol)))
 const sortKey = ref('')
 const sortDescending = ref(true)
 const sortedRows = computed(() => {

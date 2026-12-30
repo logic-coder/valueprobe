@@ -15,6 +15,8 @@
 
 | 文档 | 内容 | 主要读者 |
 | --- | --- | --- |
+| [VALUEPROBE_PROFESSIONAL_IMPROVEMENT_PLAN.md](VALUEPROBE_PROFESSIONAL_IMPROVEMENT_PLAN.md) | 线上 v4 专业评审实施方案：事实纠错、估值解释、港股资本开支、银行风险情景、独立验证与发布验收 | 负责产品、工程、财务复核和发布的人 |
+| [V4_PROFESSIONAL_ISOLATION_BATCH_2026-12-30.md](V4_PROFESSIONAL_ISOLATION_BATCH_2026-12-30.md) | 专业改进首轮隔离批次：冻结 36c005f9 基线，五例 SEC 证据与撤下规则，主区间/现金文案，参考表 42→39，回归与本地发布预检；不推送不部署 | 复核首轮隔离与本地预检的人 |
 | [V4_PROFESSIONAL_CONTENT_PROGRAM_CLOSEOUT_2026-12-25.md](V4_PROFESSIONAL_CONTENT_PROGRAM_CLOSEOUT_2026-12-25.md) | 2026-12-25 专业内容升级关闭审计：五层诊断、契约边界、最终工件/验证与未解决项 | 读整体交付与剩余风险的人 |
 | [V4_CURRENT_CANDIDATE_PROSPECTIVE_PREREGISTRATION_2026-12-25.md](V4_CURRENT_CANDIDATE_PROSPECTIVE_PREREGISTRATION_2026-12-25.md) | 当前候选的新前瞻预注册：1010 条未读结果样本，比较覆盖预读 −608（门限 −39），停止而非通过 | 复核发布边界的人 |
 | [V4_COVERAGE_GAP_2026-12-25.md](V4_COVERAGE_GAP_2026-12-25.md) | 比较覆盖缺口上限审计：全样本 164/733 不可由数据修补；但 residual-income 金融子模型 71 行预读门通过，需另立子模型协议 | 评审候选设计的人 |

@@ -91,7 +91,9 @@ describe('global residual-income post-reform prospective preregistration', () =>
     expect(result.frozenV4Sha256).not.toBe(sha('public/data/intrinsic/v4.json'))
     const artifact = read('public/data/intrinsic/v4.json')
     expect(artifact.policyHash).toBe(POLICY_V4_HASH)
-    expect(artifact.coverage.valued).toBe(937)
-    expect(artifact.coverage.refused).toBe(182)
+    const entries = Object.values(artifact.entries)
+    const valued = entries.filter((entry) => entry.status === 'ok').length
+    expect(artifact.coverage.valued).toBe(valued)
+    expect(artifact.coverage.refused).toBe(entries.length - valued)
   })
 })

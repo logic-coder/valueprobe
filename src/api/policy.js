@@ -1,5 +1,6 @@
 import { parseSymbol } from '../config/markets'
 import { POLICY_VERSION } from '../lib/policy'
+import { withholdPublishedEntry } from '../lib/publicationWithholdings'
 
 const base = import.meta.env.BASE_URL + 'data/valuation/'
 const pending = new Map()
@@ -57,6 +58,10 @@ export async function getSignalArtifactRelease (validate) {
 // different policies. Never reload underneath the reader: an unsaved trial would
 // be lost. Announce the mismatch once and let the reader reload when convenient.
 const announcedMismatch = new Set()
+/** Force the next read to revalidate release metadata after a failure or reconnect. */
+export function invalidatePolicyMetadata () {
+  pending.delete('meta.json')
+}
 function compatibleMeta (meta) {
   if (!meta || meta.missing) return null
   if (meta.policyVersion === POLICY_VERSION) return meta
@@ -79,14 +84,17 @@ export async function getPolicyEntry (symbol) {
   return withRelease(async meta => {
     if (!meta.symbols.includes(parsed.symbol)) return { entry: null, meta }
     const body = await read(meta.release + '/' + name, body => body?.release === meta.release && body.entry?.symbol === parsed.symbol)
-    return body?.missing ? body : body ? { entry: body.entry, meta } : null
+    if (!body || body.missing) return body
+    return { entry: withholdPublishedEntry(body.entry, parsed.symbol), meta }
   })
 }
 
 export async function getPolicySummary () {
   const body = await withRelease(meta => read(meta.release + '/summary.json',
     body => body?.release === meta.release && body.entries && typeof body.entries === 'object' && !Array.isArray(body.entries)))
-  return body?.entries ?? null
+  if (!body?.entries) return null
+  const entries = Object.fromEntries(Object.entries(body.entries).map(([symbol, entry]) => [symbol, withholdPublishedEntry(entry, symbol)]))
+  return entries
 }
 
 async function withRelease (load) {

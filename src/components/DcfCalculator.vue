@@ -11,9 +11,22 @@
           <div class="dcf__band-col">
           <div v-if="!resultLoading && publicationNotice" class="dcf__official-note" data-testid="official-unavailable">
             {{ publicationNotice }}
+            <button v-if="policyStore.errorOf(props.symbol)" type="button" class="wl__tool" @click="emit('reload')">
+              {{ t('retry') }}
+            </button>
             <button v-if="industryTrialOnly && !trialActive && basisReady" type="button" class="wl__tool" @click="markNonScenarioEdited">
               {{ t('valuation_start_trial') }}
             </button>
+          </div>
+          <div v-if="!resultLoading && withheldNotice" class="dcf__withheld" data-testid="withheld-issue">
+            <p><strong>{{ t(withheldNotice.messageKey) }}</strong></p>
+            <p class="faint">{{ t('withheld_source_note', { issueId: withheldNotice.issueId }) }}</p>
+            <ul>
+              <li v-for="item in withheldNotice.evidence" :key="item.url">
+                <a :href="item.url" target="_blank" rel="noreferrer">{{ item.label }}</a>
+              </li>
+            </ul>
+            <p class="faint">{{ t('withheld_manual_note') }}</p>
           </div>
           <dcf-result-bar
             :loading="resultLoading"
@@ -167,7 +180,7 @@
             </div>
 
 
-            <scenario-bar :keys="scenarioKeys" :active="activeScenario" @pick="setScenario" @reset="resetScenario" />
+            <scenario-bar v-if="!withheldNotice" :keys="scenarioKeys" :active="activeScenario" @pick="setScenario" @reset="resetScenario" />
             <div v-if="!loading && stock.predictability != null && stock.predictability <= 1" class="dcf__warn">
               <q-icon name="error" size="15px" />
               <span>{{ t('dcf_low_predictability_warning') }}</span>
@@ -388,6 +401,7 @@
                 :earnings-label="earningsDateLabel"
                 :quote-label="quoteDateLabel"
                 :share-basis-label="shareBasisLabel"
+                :policy-version="policyStore.metadataOf(props.symbol)?.policyVersion || ''"
                 :show-explanation="showPublished"
               />
             </div>
@@ -447,11 +461,12 @@ import { adoptGrowth, officialGrowth, growthInputCeiling, clampGrowthInput, clam
 import { buildDefaults, marginOfSafety } from '../lib/dcf'
 import { buildPublishedContext, buildTrialContext, runReverse, runValuation, withOverrides } from '../lib/valuationContext'
 import { REASON } from '../lib/reasons'
+import { isKnownFactIssue } from '../config/knownFactIssues'
 import { marginStress as calculateMarginStress, continuationStress } from '../lib/marginStress'
 import MarginStress from './dcf/MarginStress.vue'
 import AssumptionTrack from './dcf/AssumptionTrack.vue'
 import { firmFreeCashFlow, suggestedModel, VALUATION_MODELS } from '../lib/valuationModel'
-import { money, percent } from '../lib/format'
+import { money, parseAmount, percent } from '../lib/format'
 import { useMoney } from '../composables/useMoney'
 import { codeOf } from '../store/display'
 import { useLocale } from '../composables/useLocale'
@@ -510,6 +525,7 @@ const rateNote = computed(() => {
 })
 const discountRateDescription = computed(() => t(discountRateDescriptionKey(policyStore.metadataOf(props.symbol)?.policyVersion)))
 const growthNote = computed(() => {
+  if (withheldNotice.value) return ''
   const key = dcfBasedOn.value === 'eps' ? 'eps' : 'fcf'
   if (stock.value?.growth_refused?.[key] === 'short') return t('growth_refused_note')
   const span = stock.value?.growth_window?.[dcfBasedOn.value === 'eps' ? 'eps' : 'fcf']
@@ -581,9 +597,10 @@ const officialComparisonEnabled = computed(() => !isManual.value && entryCompari
 const showProvenance = computed(() => !resultLoading.value && policyEntry.value && !isManual.value)
 const policyInputs = computed(() => {
   const entry = policyEntry.value
-  if (!entry?.inputs || entry.reasons.includes(REASON.UNIT_UNRECONCILED)) return null
+  if (entry?.withheld || !entry?.inputs || entry.reasons.includes(REASON.UNIT_UNRECONCILED)) return null
   return entry.inputs
 })
+const withheldNotice = computed(() => policyEntry.value?.withheld || null)
 const fundingOwnerPath = computed(() => model.value === 'owner' && dcfBasedOn.value === 'eps' && policyInputs.value?.valuationPath === 'owner-funding-consistent' && Number(policyInputs.value?.fundingRoe) > 0)
 const nonScenarioEdited = ref(false)
 const activeScenario = ref('base')
@@ -622,6 +639,7 @@ const publicationNotice = computed(() => {
   if (isManual.value) return ''
   if (policyStore.errorOf(props.symbol)) return t('official_load_failed')
   if (!policyEntry.value) return t('official_outside')
+  if (policyEntry.value.withheld) return t('withheld_title')
   return policyEntry.value.status === 'ok' ? '' : t('official_unavailable', { reason: officialReason.value })
 })
 const priceStatus = computed(() => quoteDateStatus(policyEntry.value?.price, policyEntry.value?.priceDate))
@@ -853,7 +871,14 @@ const openPeer = (symbol) => router.push('/stock/' + symbol + '/dcf')
 const initData = async () => {
   seeding = true
   if (!isManual.value) await dcfStore.loadRates()
-  const defaults = buildDefaults(isManual.value ? null : indicator.value, stock.value, freecashflow.value)
+  const blankForWithheld = !isManual.value && isKnownFactIssue(props.symbol)
+  const withheldQuote = policyEntry.value?.price ?? parseAmount(stock.value?.price)
+  const defaults = blankForWithheld
+    ? {
+        dcfForm: { eps: null, freecashflow: null, years: null, growthRate: null, freecashflowGrowthRate: null, terminalGrowthRate: null, yearsOfTerminalGrowth: null, discountRate: null },
+        dcfResultForm: { tbv: null, stockPrice: withheldQuote == null ? '' : String(withheldQuote) },
+      }
+    : buildDefaults(isManual.value ? null : indicator.value, stock.value, freecashflow.value)
   const manual = isManual.value ? readManual(props.symbol) : null
   Object.assign(form, defaults.dcfForm, manual ? {
     eps: manual.eps !== '' ? Number(manual.eps) : defaults.dcfForm.eps,

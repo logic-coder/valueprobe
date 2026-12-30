@@ -35,6 +35,8 @@ export function validatePausedSignalArtifact (body) {
   const last = body.lastQualified
   if (!last || typeof last.sha256 !== 'string' || !/^[0-9a-f]{64}$/.test(last.sha256)) return false
   if (!validateActiveSignalArtifact(last)) return false
+  if (body.reference?.kind !== 'recomputed-reference' || body.reference?.notApprovalRecord !== true) return false
+  if (body.reference?.generatedAt !== last.generatedAt) return false
   if (body.summary.retainedSignals !== last.rows.length) return false
   for (const [key, value] of Object.entries(last.summary)) {
     const retained = ['signals', 'pointEstimateAllowedSignals', 'bothArmsComparableSignals'].includes(key) ? 0 : value

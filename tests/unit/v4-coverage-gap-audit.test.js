@@ -1,12 +1,22 @@
+import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { buildCoverageGapAudit } from '../../scripts/research/v4-coverage-gap-audit.mjs'
 
+// The exact screens and the 2026-12-25 summary belong to the frozen baseline.
+// Use its artifact bytes so publication withholding does not rewrite the
+// historical screen or force the evidence to track today's publication state.
+const baselineText = (path) => readFileSync('scripts/research/baseline-2026-12-29/files/' + path, 'utf8')
+const audit = () => buildCoverageGapAudit({
+  artifactText: baselineText('public/data/intrinsic/v4.json'),
+  v3Text: baselineText('public/data/intrinsic/v3-current.json'),
+})
+
 describe('v4 comparison coverage-gap ceiling audit', () => {
   it('reproduces the frozen gate requirement and current shortfall', () => {
-    const audit = buildCoverageGapAudit()
-    expect(audit.requirement).toMatchObject({ baselineComparable: 772, allowedLoss: 39, requiredCandidateComparable: 733 })
-    expect(audit.requirement.shortfall).toBe(audit.requirement.requiredCandidateComparable - audit.requirement.currentCandidateComparable)
-    const reasons = audit.nonComparableReasons
+    const result = audit()
+    expect(result.requirement).toMatchObject({ baselineComparable: 772, allowedLoss: 39, requiredCandidateComparable: 733 })
+    expect(result.requirement.shortfall).toBe(result.requirement.requiredCandidateComparable - result.requirement.currentCandidateComparable)
+    const reasons = result.nonComparableReasons
     expect(reasons.valuedButNotComparisonCount).toBeGreaterThan(0)
     expect(Object.values(reasons.blockerCombinationDistribution).reduce((sum, count) => sum + count, 0)).toBe(reasons.valuedButNotComparisonCount)
     expect(Object.values(reasons.singleBlockerCounts).reduce((sum, count) => sum + count, 0)).toBeLessThanOrEqual(reasons.valuedButNotComparisonCount)
@@ -14,8 +24,8 @@ describe('v4 comparison coverage-gap ceiling audit', () => {
   })
 
   it('shows that clearing all single blockers is arithmetically insufficient', () => {
-    const audit = buildCoverageGapAudit()
-    const { ceilings, conclusion, requirement, minimalBlockerClassClearSets } = audit
+    const result = audit()
+    const { ceilings, conclusion, requirement, minimalBlockerClassClearSets } = result
     expect(ceilings.afterEveryCurrentSingleBlockerIsCleared).toBeLessThan(requirement.requiredCandidateComparable)
     expect(ceilings.afterEveryNonTinyBlockedRowIsCleared).toBeGreaterThanOrEqual(requirement.requiredCandidateComparable)
     expect(ceilings.tinyPricedBaseBlocked).toBeGreaterThanOrEqual(0)
@@ -35,7 +45,7 @@ describe('v4 comparison coverage-gap ceiling audit', () => {
   })
 
   it('screens the v3-anchored coverage fallback without treating it as a validated candidate', () => {
-    const screen = buildCoverageGapAudit().candidateLevelOptionScreen
+    const screen = audit().candidateLevelOptionScreen
     expect(screen.status).toBe('screen-only-not-implemented-not-registered')
     expect(screen.status).not.toContain('validated')
     expect(screen).toMatchObject({
@@ -52,7 +62,7 @@ describe('v4 comparison coverage-gap ceiling audit', () => {
   })
 
   it('re-tests multi-window incremental ROE and rejects it as insufficient for coverage', () => {
-    const screen = buildCoverageGapAudit().multiWindowRoeOptionScreen
+    const screen = audit().multiWindowRoeOptionScreen
     expect(screen.status).toBe('screen-only-not-implemented-not-registered')
     expect(screen).toMatchObject({
       flaggedRows: 297,
@@ -65,7 +75,7 @@ describe('v4 comparison coverage-gap ceiling audit', () => {
   })
 
   it('finds the residual-income financial submodel passes all observable pre-read gates but is not a claim', () => {
-    const screen = buildCoverageGapAudit().residualIncomeSubmodelScreen
+    const screen = audit().residualIncomeSubmodelScreen
     expect(screen.status).toBe('pre-registered-exploratory-awaiting-outcomes')
     expect(screen.confirmatory).toBe(false)
     expect(screen.inferenceClass).toBe('exploratory-post-hoc')

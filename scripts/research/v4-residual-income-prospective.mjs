@@ -29,7 +29,16 @@ export function buildSubmodelLedger () {
     assert.deepEqual(rebuiltBase, base, 'frozen parent ledger no longer matches the live artifact rebuild')
   }
   const artifact = readJson('public/data/intrinsic/v4.json')
-  const parentMembers = base.rows.filter((row) => artifact.entries[row.symbol]?.inputs?.model === 'residual')
+  // Publication withholding removes inputs.model from a known-fact-issue entry.
+  // The frozen registration still names those rows, so use its membership only
+  // for withheld symbols; the historical 71-row scope must replay unchanged.
+  let registeredSymbols = new Set()
+  try { registeredSymbols = new Set(readJson(SUBMODEL_LEDGER_PATH).rows.map((row) => row.symbol)) } catch { /* first write */ }
+  const parentMembers = base.rows.filter((row) => {
+    const entry = artifact.entries[row.symbol]
+    if (entry?.withheld) return registeredSymbols.has(row.symbol)
+    return entry?.inputs?.model === 'residual'
+  })
   const rows = parentMembers.map((row) => ({ ...row, v4InputModel: 'residual' }))
   const strippedRows = JSON.parse(JSON.stringify(rows))
   for (const row of strippedRows) delete row.v4InputModel

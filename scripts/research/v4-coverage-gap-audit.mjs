@@ -46,9 +46,8 @@ function multiWindowIncrementalRoe (annual) {
   }
   return values
 }
-export function buildCoverageGapAudit () {
+export function buildCoverageGapAudit ({ artifactText = read('public/data/intrinsic/v4.json'), v3Text = read('public/data/intrinsic/v3-current.json') } = {}) {
   const ledger = json(COVERAGE_LEDGER)
-  const artifactText = read('public/data/intrinsic/v4.json')
   const artifact = JSON.parse(artifactText)
   const candidates = ledger.rows.map((row) => {
     const entry = artifact.entries[row.symbol]
@@ -123,7 +122,6 @@ export function buildCoverageGapAudit () {
   // Analytical screen only: a v3-anchored coverage candidate would use the
   // current v4 value where comparisonCount already permits it, and the frozen
   // v3 value otherwise. This is not implemented and not a registered candidate.
-  const v3Text = read('public/data/intrinsic/v3-current.json')
   const v3 = JSON.parse(v3Text)
   const baselineSignalBySymbol = new Map(ledger.rows.map((row) => [row.symbol, row.baselineSignal]))
   const anchored = candidates.map((row) => {

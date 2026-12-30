@@ -35,6 +35,10 @@ export const REASON = Object.freeze({
   V4_PROXY_PATH: 'V4_PROXY_PATH',
   V4_CASH_PROXY_UNINDEPENDENT: 'V4_CASH_PROXY_UNINDEPENDENT',
   V4_CASH_SHORTFALL: 'V4_CASH_SHORTFALL',
+  // A confirmed fact or scope error withdrew this publication record. The
+  // reason is a publication action, not a model result; see withheld on the
+  // entry and the issue register for the source and pending rebuild.
+  KNOWN_FACT_ISSUE_WITHHELD: 'KNOWN_FACT_ISSUE_WITHHELD',
 })
 
 export const WARNING = Object.freeze({

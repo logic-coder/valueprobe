@@ -28,7 +28,7 @@
       "policyVersion": "v4",
       "policyHash": "04c9ce7719231358738ca61b12d69c196af325e1617569d114110a711d528be4",
       "generatedAt": "2026-12-29",
-      "sha256": "6474bbf7a129ba3f4633e75375bf8632495954e04e50a1b0d33017d333995677"
+      "sha256": "9986b8dd10fd77a3b3c931fa9a11091d827092aa9724df1eda38658dc54a8e2c"
     },
     "batch": {
       "sameGeneratedAt": true,
@@ -44,17 +44,29 @@
   },
   "summary": {
     "universe": 1119,
-    "valued": 893,
+    "valued": 888,
     "v3Positive": 172,
     "signals": 0,
     "pointEstimateAllowedSignals": 0,
     "bothArmsComparableSignals": 0,
-    "removedFromV3Positive": 130,
+    "removedFromV3Positive": 133,
     "legacyV43Signals": 138,
     "legacyPointEstimateAllowedSignals": 88,
-    "removedFromLegacyV43": 101,
-    "addedVsLegacyV43": 5,
-    "retainedSignals": 42
+    "removedFromLegacyV43": 103,
+    "addedVsLegacyV43": 4,
+    "retainedSignals": 39
+  },
+  "reference": {
+    "kind": "recomputed-reference",
+    "rule": "anchoredCoverageV4.4-comparableBothMargin10",
+    "ruleVersion": "v4.4-comparable-both-margin-10",
+    "generatedAt": "2026-12-29",
+    "notApprovalRecord": true,
+    "sources": {
+      "v3Sha256": "a261d12a45d7021498106acf6b622f9dd64338a3525143a5a312145566e8a0fa",
+      "v4Sha256": "9986b8dd10fd77a3b3c931fa9a11091d827092aa9724df1eda38658dc54a8e2c"
+    },
+    "note": "Rows in lastQualified are recomputed by the stated active rule on this source batch. They are not the pre-pause approved list and not current signals."
   },
   "lastQualified": {
     "schemaVersion": 1,
@@ -112,13 +124,13 @@
         "V3_MARGIN_BELOW_THRESHOLD"
       ],
       "exclusions": {
-        "eligible": 42,
+        "eligible": 39,
         "primary": {
           "V3_MARGIN_BELOW_THRESHOLD": 3,
           "V3_STATUS_NOT_OK": 44,
-          "V4_MARGIN_BELOW_THRESHOLD": 152,
+          "V4_MARGIN_BELOW_THRESHOLD": 150,
           "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED": 693,
-          "V4_MODEL_STATUS_NOT_OK": 182,
+          "V4_MODEL_STATUS_NOT_OK": 187,
           "V4_QUOTE_UNIT_UNVERIFIED": 3
         },
         "all": {
@@ -131,19 +143,19 @@
           "V3_RATE_DATE_MISSING": 7,
           "V3_STATUS_NOT_OK": 223,
           "V3_VALUE_MISSING": 223,
-          "V4_MARGIN_BELOW_THRESHOLD": 1006,
-          "V4_MODEL_COMPARABILITY_NOT_COMPARABLE": 737,
-          "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED": 919,
-          "V4_MODEL_STATUS_NOT_OK": 182,
-          "V4_MODEL_VALUE_MISSING": 182,
+          "V4_MARGIN_BELOW_THRESHOLD": 1009,
+          "V4_MODEL_COMPARABILITY_NOT_COMPARABLE": 742,
+          "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED": 924,
+          "V4_MODEL_STATUS_NOT_OK": 187,
+          "V4_MODEL_VALUE_MISSING": 187,
           "V4_PER_SHARE_UNIT_MISMATCH": 7,
-          "V4_PUBLISHED_MARGIN_MISSING": 922,
+          "V4_PUBLISHED_MARGIN_MISSING": 927,
           "V4_QUOTE_CASH_SCENARIO": 1,
           "V4_QUOTE_HISTORICAL": 14,
           "V4_QUOTE_UNIT_UNVERIFIED": 10,
           "V4_RATE_DATE_MISSING": 6
         },
-        "primaryTotal": 1077
+        "primaryTotal": 1080
       }
     },
     "fallbackPolicy": {
@@ -166,7 +178,7 @@
         "policyVersion": "v4",
         "policyHash": "04c9ce7719231358738ca61b12d69c196af325e1617569d114110a711d528be4",
         "generatedAt": "2026-12-29",
-        "sha256": "6474bbf7a129ba3f4633e75375bf8632495954e04e50a1b0d33017d333995677"
+        "sha256": "9986b8dd10fd77a3b3c931fa9a11091d827092aa9724df1eda38658dc54a8e2c"
       },
       "batch": {
         "sameGeneratedAt": true,
@@ -182,16 +194,16 @@
     },
     "summary": {
       "universe": 1119,
-      "valued": 893,
+      "valued": 888,
       "v3Positive": 172,
-      "signals": 42,
-      "pointEstimateAllowedSignals": 42,
-      "bothArmsComparableSignals": 42,
-      "removedFromV3Positive": 130,
+      "signals": 39,
+      "pointEstimateAllowedSignals": 39,
+      "bothArmsComparableSignals": 39,
+      "removedFromV3Positive": 133,
       "legacyV43Signals": 138,
       "legacyPointEstimateAllowedSignals": 88,
-      "removedFromLegacyV43": 101,
-      "addedVsLegacyV43": 5
+      "removedFromLegacyV43": 103,
+      "addedVsLegacyV43": 4
     },
     "legacyAccounting": {
       "source": "scripts/research/baseline-2026-12-20/files/public/data/signals.json",
@@ -551,6 +563,18 @@
           "symbol": "NASDAQ:TTD",
           "primaryReason": "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
           "reasons": [
+            "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
+            "V4_MODEL_COMPARABILITY_NOT_COMPARABLE",
+            "V4_PUBLISHED_MARGIN_MISSING",
+            "V4_MARGIN_BELOW_THRESHOLD"
+          ]
+        },
+        {
+          "symbol": "NASDAQ:WTFC",
+          "primaryReason": "V4_MODEL_STATUS_NOT_OK",
+          "reasons": [
+            "V4_MODEL_STATUS_NOT_OK",
+            "V4_MODEL_VALUE_MISSING",
             "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
             "V4_MODEL_COMPARABILITY_NOT_COMPARABLE",
             "V4_PUBLISHED_MARGIN_MISSING",
@@ -967,6 +991,18 @@
           ]
         },
         {
+          "symbol": "NYSE:RJF",
+          "primaryReason": "V4_MODEL_STATUS_NOT_OK",
+          "reasons": [
+            "V4_MODEL_STATUS_NOT_OK",
+            "V4_MODEL_VALUE_MISSING",
+            "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
+            "V4_MODEL_COMPARABILITY_NOT_COMPARABLE",
+            "V4_PUBLISHED_MARGIN_MISSING",
+            "V4_MARGIN_BELOW_THRESHOLD"
+          ]
+        },
+        {
           "symbol": "NYSE:RLI",
           "primaryReason": "V4_MODEL_POINT_ESTIMATE_NOT_ALLOWED",
           "reasons": [
@@ -1186,7 +1222,6 @@
         }
       ],
       "added": [
-        "NASDAQ:BPOP",
         "NYSE:DKS",
         "NYSE:DVN",
         "NYSE:OVV",
@@ -1331,23 +1366,6 @@
         "comparability": "comparable"
       },
       {
-        "symbol": "NASDAQ:BPOP",
-        "name": "POPULAR, INC.",
-        "price": 131.46,
-        "priceDate": "2026-12-28",
-        "currency": "USD",
-        "v3Value": 146.29,
-        "v3Margin": 0.1014,
-        "v4Value": 188.49,
-        "v4Margin": 0.3026,
-        "anchorValue": 188.49,
-        "anchorSource": "v4",
-        "anchoredMargin": 0.3026,
-        "marginOfSafetyPct": 30.26,
-        "pointEstimateAllowed": true,
-        "comparability": "comparable"
-      },
-      {
         "symbol": "NASDAQ:CMCSA",
         "name": "COMCAST CORP",
         "price": 27.53,
@@ -1395,23 +1413,6 @@
         "anchorSource": "v4",
         "anchoredMargin": 0.6398,
         "marginOfSafetyPct": 63.98,
-        "pointEstimateAllowed": true,
-        "comparability": "comparable"
-      },
-      {
-        "symbol": "NASDAQ:WTFC",
-        "name": "WINTRUST FINANCIAL CORP",
-        "price": 131.3,
-        "priceDate": "2026-12-28",
-        "currency": "USD",
-        "v3Value": 170.18,
-        "v3Margin": 0.2285,
-        "v4Value": 154.55,
-        "v4Margin": 0.1504,
-        "anchorValue": 154.55,
-        "anchorSource": "v4",
-        "anchoredMargin": 0.1504,
-        "marginOfSafetyPct": 15.04,
         "pointEstimateAllowed": true,
         "comparability": "comparable"
       },
@@ -1654,23 +1655,6 @@
         "comparability": "comparable"
       },
       {
-        "symbol": "NYSE:RJF",
-        "name": "RAYMOND JAMES FINANCIAL, INC.",
-        "price": 154.22,
-        "priceDate": "2026-12-28",
-        "currency": "USD",
-        "v3Value": 180.81,
-        "v3Margin": 0.1471,
-        "v4Value": 181.9,
-        "v4Margin": 0.1522,
-        "anchorValue": 181.9,
-        "anchorSource": "v4",
-        "anchoredMargin": 0.1522,
-        "marginOfSafetyPct": 15.22,
-        "pointEstimateAllowed": true,
-        "comparability": "comparable"
-      },
-      {
         "symbol": "NYSE:UHS",
         "name": "UNIVERSAL HEALTH SERVICES, INC.",
         "price": 198.41,
@@ -1909,7 +1893,7 @@
         "comparability": "comparable"
       }
     ],
-    "sha256": "78aa57aaac85e8c67c4a85097c364476cd89a27c92baa86a3622391af9080927"
+    "sha256": "1370fbfed6d4bbfa35411fd368457017b559ff02e0854f0e8504d91aa70382e0"
   },
   "rows": []
 }

@@ -42,7 +42,8 @@ describe('v4-only HK financial-route evidence', () => {
   })
 
   it('expands residual-income comparison coverage from 70 to 80 while freezing v3 bytes', () => {
-    const artifact = read('public/data/intrinsic/v4.json')
+    // The 70 -> 80 comparison claim is frozen to the 2026-12-29 baseline.
+    const artifact = read('scripts/research/baseline-2026-12-29/files/public/data/intrinsic/v4.json')
     const residual = Object.values(artifact.entries).filter((entry) => entry.inputs?.model === 'residual')
     const comparable = residual.filter((entry) => entry.status === 'ok' && entry.inputs.pointEstimateAllowed && Number.isFinite(entry.marginOfSafety))
     const signals = residual.filter((entry) => entry.marginOfSafety > 0)
@@ -52,5 +53,9 @@ describe('v4-only HK financial-route evidence', () => {
     expect(signals.every((entry) => comparable.includes(entry))).toBe(true)
     expect(artifact.coverage).toMatchObject({ valued: 937, refused: 182 })
     expect(artifact.policyHash).toBe('04c9ce7719231358738ca61b12d69c196af325e1617569d114110a711d528be4')
+    const current = read('public/data/intrinsic/v4.json')
+    const currentResidual = Object.values(current.entries).filter((entry) => entry.inputs?.model === 'residual')
+    expect(currentResidual).toHaveLength(current.coverage.models.residual)
+    expect(current.entries['NASDAQ:IBKR'].withheld).toBeTruthy()
   })
 })

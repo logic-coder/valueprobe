@@ -172,12 +172,37 @@ test('the built screening page matches its selected signal artifact', async ({ p
     const referenceRows = signals.lastQualified.rows.length
     await expect(page.getByRole('heading', { name: '筛选已暂停', exact: true })).toBeVisible({ timeout: 30000 })
     await expect(page.locator('.signals__paused')).toContainText('当前筛选为 0 条')
-    await expect(page.locator('.signals__summary')).toContainText('上一批 V4.4 参考 ' + referenceRows + ' 条')
-    await expect(page.locator('.signals__note', { hasText: '旧 V4.4 结果' })).toContainText('下方 ' + referenceRows + ' 条')
+    await expect(page.locator('.signals__summary')).toContainText('按当前批次重算的 V4.4 参考 ' + referenceRows + ' 条')
+    await expect(page.locator('.signals__note', { hasText: '按当前批次重算的参考条目' })).toContainText('下方 ' + referenceRows + ' 条')
     await expect(page.locator('.signals__table tbody tr')).toHaveCount(referenceRows)
   } else {
     await expect(page.getByRole('heading', { name: 'V4.4 可比双边际 10% 信号', exact: true })).toBeVisible({ timeout: 30000 })
     await expect(page.locator('.signals__summary')).toContainText('当前规则 ' + signals.rows.length + ' 条')
     await expect(page.locator('.signals__table tbody tr')).toHaveCount(signals.rows.length)
   }
+})
+
+test('the built dist removes withheld trial seeds and the old BPOP value', async ({ page }) => {
+  const snapshotResponse = await page.request.get(BASE + 'data/NASDAQ-BPOP.json')
+  expect(snapshotResponse.ok()).toBe(true)
+  const snapshot = await snapshotResponse.json()
+  expect(snapshot.price).toBeTruthy()
+  expect(snapshot.ttm_eps).toBeUndefined()
+  expect(snapshot.tangible_book).toBeUndefined()
+  expect(snapshot.financials).toBeUndefined()
+  expect(snapshot.publicationWithheld).toMatchObject({ issueId: 'BPOP-ROUTE-2026-12-29' })
+  const meta = await (await page.request.get(BASE + 'data/valuation/meta.json')).json()
+  const detail = await (await page.request.get(BASE + 'data/valuation/' + meta.release + '/NASDAQ-BPOP.json')).json()
+  expect(detail.entry).toMatchObject({
+    status: 'refused', value: null, marginOfSafety: null,
+    withheld: { issueId: 'BPOP-ROUTE-2026-12-29' },
+  })
+  expect(detail.entry.inputs.eps).toBeUndefined()
+  expect(detail.entry.inputs.tangibleBook).toBeUndefined()
+  await page.route('**/data/NASDAQ-BPOP.json', (route) => route.fulfill({ json: snapshot }))
+  await page.goto('/valueprobe/#/stock/NASDAQ:BPOP/dcf')
+  await expect(page.getByTestId('withheld-issue')).toContainText('银行控股公司', { timeout: 30000 })
+  await expect(page.getByTestId('dcf-fair-value')).toHaveText('n/a')
+  await expect(page.getByTestId('field-discount')).toHaveValue('')
+  expect(await page.locator('body').innerText()).not.toContain('188.49')
 })

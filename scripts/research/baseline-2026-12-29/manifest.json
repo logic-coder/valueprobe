@@ -1,0 +1,178 @@
+{
+  "schemaVersion": 1,
+  "id": "valueprobe-production-baseline-2026-12-29",
+  "baselineCommit": "36c005f99b4d1c8361860bbb29ee95a6f62715f6",
+  "baselineDate": "2026-12-29",
+  "capturedAt": "2026-12-30",
+  "note": "Frozen production identity captured before the professional-improvement isolation batch. Files are the exact committed bytes at baselineCommit; they are read-only evidence, not current production data.",
+  "batch": "c99f1480f3046715f38349378596d53f7444b1719675019c1c31e6680f82dd03",
+  "previousBatch": "892f23ab6f6a5ef6f2e34139eb8531d314fe3448eb45ae50a970b0e20045cd52",
+  "policyVersion": "v4",
+  "policyHash": "04c9ce7719231358738ca61b12d69c196af325e1617569d114110a711d528be4",
+  "universe": {
+    "declared": 1119,
+    "snapshots": 1119,
+    "missing": []
+  },
+  "coverage": {
+    "valued": 937,
+    "refused": 182,
+    "reasons": {
+      "NO_EPS": 3,
+      "NON_POSITIVE_EPS": 67,
+      "NON_POSITIVE_BASE": 37,
+      "NO_GROWTH": 116,
+      "INDUSTRY_MODEL_PENDING": 5,
+      "UNSTABLE_BASE_REGIME": 13,
+      "BASE_QUALITY_INSUFFICIENT": 11,
+      "UNIT_UNRECONCILED": 43,
+      "V4_NO_POSITIVE_VALUE": 3
+    },
+    "warnings": {
+      "CAPPED_GROWTH": 147,
+      "SHORT_HISTORY": 220,
+      "NO_WINDOW_ZERO_START": 144,
+      "GROWTH_ABOVE_RETENTION": 60,
+      "STALE_PRICE": 3,
+      "STALE_DATA": 204,
+      "EARNINGS_DATE_UNKNOWN": 6,
+      "MODEL_CAVEAT": 5,
+      "CASH_DIVERGENCE": 464,
+      "CASH_MIDPOINT": 140,
+      "NORMALIZED_EPS": 477,
+      "LIFE_BOOK_QUALITY": 6,
+      "OWNER_BASE_GAP": 20,
+      "REGIME_UNCERTAIN": 209,
+      "SPLIT_UNVERIFIED": 56,
+      "SHARE_BASIS_UNVERIFIED": 53,
+      "PERSISTENT_STEP_BASE": 295,
+      "TTM_NONOPERATING": 14,
+      "TTM_QUALITY_UNKNOWN": 18,
+      "CASH_PERIOD_LAG": 756,
+      "BASE_HISTORY_SHORT": 4,
+      "BASE_QUALITY_REDUCED": 75,
+      "BASE_CASH_CONFIRMED": 8,
+      "CASH_UNAVAILABLE": 124,
+      "ROUTE_UNVERIFIED": 6,
+      "MODEL_DISAGREEMENT": 255,
+      "TINY_PRICED_BASE": 66,
+      "PAYOUT_DERIVED": 769,
+      "BASE_TREND_ADJUSTED": 533,
+      "EXCESS_ROE_EXTENDED": 55,
+      "REINVESTMENT_QUALITY": 91,
+      "CASH_BASIS_BROAD": 35,
+      "FUNDING_ROE_LEVEL_ONLY": 328,
+      "GROWTH_EXCEEDS_FUNDING_ROE": 45,
+      "PROXY_PATH": 245,
+      "CASH_PROXY_UNINDEPENDENT": 154,
+      "CASH_SHORTFALL": 88,
+      "DISCOUNT_FLOOR_APPLIED": 49
+    },
+    "models": {
+      "owner": 1024,
+      "residual": 95
+    },
+    "currencies": {
+      "CNY": 50,
+      "USD": 1018,
+      "HKD": 51
+    }
+  },
+  "signals": {
+    "state": "paused",
+    "activeRows": 0,
+    "retainedSignals": 42,
+    "pausedAt": "2026-12-23T06:34:11.768Z",
+    "generatedAt": "2026-12-29",
+    "lastQualifiedGeneratedAt": "2026-12-29",
+    "lastQualifiedRows": 42,
+    "lastQualifiedSha256": "78aa57aaac85e8c67c4a85097c364476cd89a27c92baa86a3622391af9080927"
+  },
+  "files": [
+    {
+      "path": "public/data/intrinsic/v3-current.json",
+      "role": "frozen-current-v3-comparator",
+      "sha256": "a261d12a45d7021498106acf6b622f9dd64338a3525143a5a312145566e8a0fa",
+      "bytes": 2887753,
+      "gitBlob": "4dbe20682219cd4196ee2dd6bd71c5122df4f56a"
+    },
+    {
+      "path": "public/data/intrinsic/v4.json",
+      "role": "frozen-v4-artifact",
+      "sha256": "6474bbf7a129ba3f4633e75375bf8632495954e04e50a1b0d33017d333995677",
+      "bytes": 11006186,
+      "gitBlob": "00f2fbd740808ffbda2c4bdd48598b524bb1426f"
+    },
+    {
+      "path": "public/data/manifest.json",
+      "role": "frozen-data-manifest",
+      "sha256": "a6b5c6fb3f35c6864a0a381fc09d8766e106159156e9ee32ca9dca671560a1f9",
+      "bytes": 169156,
+      "gitBlob": "7e0b6fde580d9aa9dd24bc4766bcb029d639ff95"
+    },
+    {
+      "path": "public/data/NASDAQ-BPOP.json",
+      "role": "frozen-known-issue-snapshot-input",
+      "sha256": "aaf459be6a3a8b88771ddf51e96a2ebedeea0655cd815acadc07661f522ead23",
+      "bytes": 15387,
+      "gitBlob": "5e90bfa0da6de2fe25fd2f2bd7fb1924083377b2"
+    },
+    {
+      "path": "public/data/NASDAQ-IBKR.json",
+      "role": "frozen-known-issue-snapshot-input",
+      "sha256": "a88059d5890f8af0308d3748154e7a75889979126a796fb062f2baa638be1457",
+      "bytes": 18917,
+      "gitBlob": "a16c1088d891f98240a99222bb716984ef30f50e"
+    },
+    {
+      "path": "public/data/NASDAQ-UBSI.json",
+      "role": "frozen-known-issue-snapshot-input",
+      "sha256": "9ecfcc3e5d55f58eb3bfa12eb85693b6dfc2893d2b4e79d59d0e2e261d0ad181",
+      "bytes": 13682,
+      "gitBlob": "b929661ab4c5996e90756dd8a84db388ce1084e5"
+    },
+    {
+      "path": "public/data/NASDAQ-WTFC.json",
+      "role": "frozen-known-issue-snapshot-input",
+      "sha256": "132dc3f0338aab7bcb8a83c57617236469c5df0aa3d1fa42339958caefea83c8",
+      "bytes": 13922,
+      "gitBlob": "555585eb110358f8f2860ba9f01e5455c4f6a779"
+    },
+    {
+      "path": "public/data/NYSE-RJF.json",
+      "role": "frozen-known-issue-snapshot-input",
+      "sha256": "9837ddd5c59c491ccab44bcb0ebf80dcc19d1f75a0c771a1d123022301691ab6",
+      "bytes": 21594,
+      "gitBlob": "3ba690ad33e862f3cfc345fe8088af335d3c4c94"
+    },
+    {
+      "path": "public/data/publish.json",
+      "role": "frozen-publish-state",
+      "sha256": "ac05f3b657bbded2f758cc9bbc78f0397cc34af56dc7d40ad279a1bd7268f922",
+      "bytes": 508,
+      "gitBlob": "641582924a43ea056e21c49e8064e11b020a9f80"
+    },
+    {
+      "path": "public/data/rates.json",
+      "role": "frozen-rates",
+      "sha256": "5ba5969af3bee81423ab60689a373aff5c9bb9fcfe5f550e177ba8f45decfacf",
+      "bytes": 192,
+      "gitBlob": "9a856811f8b656491658dceb7b4eeb6d7f1b7aad"
+    },
+    {
+      "path": "public/data/signals.json",
+      "role": "frozen-paused-signals-artifact",
+      "sha256": "36918c258a84ad7510dc81b7848ffebab0f2526dd715384582d9042986e9cec2",
+      "bytes": 61540,
+      "gitBlob": "9d69f688c59310785202245342adfff27f81caa7"
+    }
+  ],
+  "excerpts": [
+    {
+      "path": "scripts/research/baseline-2026-12-29/known-issue-and-reference-excerpt.json",
+      "role": "known-issue-entries-and-42-reference-rows",
+      "sha256": "1d6a393ed1b19511b3e820654c134429259aba852e1365acf2f8cb51085b182c",
+      "bytes": 83001
+    }
+  ]
+}

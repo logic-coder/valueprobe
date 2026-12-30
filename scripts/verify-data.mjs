@@ -10,6 +10,7 @@ import { isKnownReason, isKnownWarning } from '../src/lib/reasons.js'
 import { standardizeStock } from '../src/lib/stockRecord.js'
 import { V4_LISTING_GROUPS } from '../src/data/listingGroups.js'
 import { quoteUnitReconciliation } from '../src/lib/unreconciledUnits.js'
+import { withholdPublishedValue } from '../src/lib/publicationWithholdings.js'
 import { ARTIFACT_PATH, MANIFEST_PATH, buildArtifacts, crossListingReview, policyHash, readRates, snapshotFiles } from './lib/policy-artifact.mjs'
 import { PUBLISH_PATH, isPublishReady, latestPeriod, matchesPublishHistory } from './lib/publish-gate.mjs'
 import { CURRENT_V3_OUT, CURRENT_V3_SHA256, SIGNAL_MANIFEST_EXTRAS, verifySignalPolicy } from './signal-policy.mjs'
@@ -195,6 +196,17 @@ for (const name of snapshotFiles(root)) {
   if (!unit.metadataComplete) { unitsOk = false; fail('snapshot unit metadata ' + symbol, unit.reason) }
   const saved = artifact.entries[symbol]
   if (saved?.status === 'ok' && !unit.ok) { unitsOk = false; fail('published unit reconciliation ' + symbol, unit.reason) }
+  if (saved?.withheld) {
+    if (saved.status !== 'refused' || saved.value !== null || saved.band !== null || saved.cash !== null || saved.terminalShare !== null || saved.marginOfSafety !== null) {
+      fail('withheld entry ' + symbol, 'derived amount or band still published')
+    }
+    if (saved.extendedBand != null || saved.scenarioMarginOfSafety != null || saved.comparisonStatus != null) {
+      fail('withheld entry ' + symbol, 'diagnostic or comparison field still published')
+    }
+    if (['eps', 'base', 'epsLatest', 'epsNormalized', 'cashMedian', 'growth', 'growth10', 'growthRequested', 'discountRate', 'tangibleBook', 'valuationPath', 'fundingRoe', 'levelRoe', 'valueDrivers', 'ownerCashBridge', 'ownerCashCapexEnvelope'].some((key) => saved.inputs?.[key] != null)) {
+      fail('withheld entry ' + symbol, 'executable valuation input still published')
+    }
+  }
   if (saved?.reasons.includes('UNIT_UNRECONCILED') && ['eps', 'epsLatest', 'epsNormalized', 'cashMedian', 'latestFyEps', 'growth', 'growth10', 'tangibleBook']
     .some((key) => saved.inputs?.[key] != null)) {
     refusedInputsOk = false
@@ -212,7 +224,9 @@ for (const name of snapshotFiles(root)) {
   const symbol = raw.exchange_ + ':' + raw.symbol
   const prepared = standardizeStock(raw)
   const saved = artifact.entries[symbol]
-  const recomputed = publishedValue(prepared, { rates: readRates(root).rates, generatedAt: artifact.generatedAt })
+  const recomputed = withholdPublishedValue(
+    publishedValue(prepared, { rates: readRates(root).rates, generatedAt: artifact.generatedAt }), symbol,
+  )
   if (!saved) continue
   if (saved.status !== recomputed.status) {
     growthOk = false

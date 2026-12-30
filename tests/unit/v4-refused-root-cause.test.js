@@ -9,7 +9,9 @@ const FROZEN_ARTIFACT_SHA256 = 'c41e9c7262e338cf7a69f5ceda9ae317dcde2ff8e22c345d
 describe('v4 refusal root-cause ledger', () => {
   it('has a mutually exclusive partition that sums to the published refused count', () => {
     const classes = Object.fromEntries(report.exclusiveRootCauses.map((row) => [row.id, row.count]))
-    expect(Object.values(classes).reduce((total, count) => total + count, 0)).toBe(artifact.coverage.refused)
+    const reportTotal = Object.values(classes).reduce((total, count) => total + count, 0)
+    const withheld = artifact.coverage.reasons.KNOWN_FACT_ISSUE_WITHHELD ?? 0
+    expect(reportTotal + withheld).toBe(artifact.coverage.refused)
     expect(classes).toMatchObject({ 'unit-unreconciled': 43, 'industry-model-pending': 5, other: 3 })
     expect(classes).not.toHaveProperty('cash-conflict')
     expect(classes['eps-data-missing'] + classes['normalized-base-nonpositive'] + classes['non-positive-eps'] + classes['unstable-base-regime'] + classes['base-quality-insufficient']).toBe(131)

@@ -136,7 +136,14 @@ describe('entries', () => {
       expect(entry.inputs.rate.value).toBeGreaterThan(0)
       expect(typeof entry.inputs.rate.source).toBe('string')
       expect(entry.ratesAsOf).toBe(entry.inputs.rate.asOf)
-      expect(['owner', 'residual']).toContain(entry.inputs.model)
+      expect(['owner', 'residual', 'withheld']).toContain(entry.inputs.model)
+      if (entry.withheld) {
+        expect(entry.status).toBe('refused')
+        expect(entry.inputs.model).toBe('withheld')
+        expect(entry.reasons).toContain('KNOWN_FACT_ISSUE_WITHHELD')
+      } else {
+        expect(['owner', 'residual']).toContain(entry.inputs.model)
+      }
       expect(['CNY', 'USD', 'HKD']).toContain(entry.inputs.currency)
       expect(Array.isArray(entry.reasons)).toBe(true)
       expect(Array.isArray(entry.warnings)).toBe(true)

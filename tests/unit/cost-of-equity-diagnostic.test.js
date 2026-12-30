@@ -2,7 +2,11 @@ import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { alignedMonthlyReturnPairs, betaStatistics, costOfEquityDiagnostic } from '../../src/lib/costOfEquityDiagnostic.js'
 
-const artifact = JSON.parse(readFileSync('public/data/intrinsic/v4.json', 'utf8'))
+// The pinned distribution and summary evidence were generated on the frozen
+// 2026-12-29 baseline. Keep that comparison frozen; the current artifact is
+// checked separately for the withholding batch.
+const artifact = JSON.parse(readFileSync('scripts/research/baseline-2026-12-29/files/public/data/intrinsic/v4.json', 'utf8'))
+const currentArtifact = JSON.parse(readFileSync('public/data/intrinsic/v4.json', 'utf8'))
 const valued = Object.values(artifact.entries).filter((entry) => entry.status === 'ok')
 const refused = Object.values(artifact.entries).filter((entry) => entry.status === 'refused')
 const diagnostics = valued.map((entry) => entry.inputs.costOfEquityDiagnostic)
@@ -104,5 +108,16 @@ describe('CAPM beta cost-of-equity diagnostic', () => {
     expect(artifact.entries['NASDAQ:WMT'].inputs.costOfEquityDiagnostic.betaStandardError).toBe(0.3091)
     expect(artifact.entries['NYSE:EDU'].inputs.costOfEquityDiagnostic).toMatchObject({ status: 'non-positive-beta', betaObserved: -7.8293, costOfEquityPct: null })
     expect(artifact.entries['NYSE:BTG'].inputs.costOfEquityDiagnostic).toMatchObject({ status: 'insufficient', observations: 0 })
+  })
+
+  it('keeps current publication coverage truthful when known-issue rows are withheld', () => {
+    const currentValued = Object.values(currentArtifact.entries).filter((entry) => entry.status === 'ok')
+    const withheld = Object.values(currentArtifact.entries).filter((entry) => entry.withheld)
+    expect(currentValued).toHaveLength(currentArtifact.coverage.valued)
+    expect(currentValued.every((entry) => entry.inputs.costOfEquityDiagnostic)).toBe(true)
+    expect(withheld.length).toBe(5)
+    expect(withheld.every((entry) => !entry.inputs.costOfEquityDiagnostic)).toBe(true)
+    expect(currentArtifact.entries['NASDAQ:AAPL'].inputs.costOfEquityDiagnostic)
+      .toEqual(artifact.entries['NASDAQ:AAPL'].inputs.costOfEquityDiagnostic)
   })
 })
