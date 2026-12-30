@@ -1364,3 +1364,15 @@ SYF companyfacts FinitelivedIntangibleAssetsAcquired1有2016–25十年 values 1
 证据：[priority-us8-agnc-equity-components-2026-12-30.json](../scripts/research/v4-evidence/priority-us8-agnc-equity-components-2026-12-30.json)；影子台账：[v4-priority-us8-b2-components-stage2-shadow-2026-12-30.json](evidence/v4-priority-us8-b2-components-stage2-shadow-2026-12-30.json)；测试：[v4-priority-us8-b2-components-stage2-shadow.test.js](../tests/unit/v4-priority-us8-b2-components-stage2-shadow.test.js)（5 项）；记录：[V4_PRIORITY_US8_B2_COMPONENTS_STAGE2_2026-12-30.md](V4_PRIORITY_US8_B2_COMPONENTS_STAGE2_2026-12-30.md)。
 
 **验证。** `npm run verify` 退出 0（169 个文件 / 1380 项测试；test:real 17/17；数据门、信号门、prospective/claim/bank 检查、smoke 均通过）；`npm run research:check` 退出 0（432 证据文件、issues:0）；第二阶段与第一阶段影子复算均通过。未改 UI，未重跑 Playwright/上传门禁。
+
+### D163 · 2026-12-30 优先队列美国 8 条 B2 组件第三阶段（LNC / NLY / RNR / WAL）
+
+持续目标中的 B2 来源组件阶段。8 条美国优先标的的原始 10-K 来源复核全部完成；公开政策、公开数值、撤下名单和信号状态未改，未推送。
+
+- **LNC**：优先股 Series C/D 各 493 百万美元、合计 986 百万美元；无 NCI；商誉净额 1,144 百万美元（gross 1,744 减累计减值 600）；Note 8 specifically identifiable intangibles gross 712 减累计摊销 301 = 净额 411 百万美元；期末 190,051,477 股。候选桥给出普通股权益 9,920 百万美元、普通账面 52.1964 美元/股、有形普通股权益 8,365 百万美元、有形账面 44.0144 美元/股；状态 complete、pointEstimateReady=true。DAC/VOBA/DSI 12,827 百万美元为单列保险资产，未按 B2 契约扣除，列为政策问题。
+- **NLY**：优先股 1,802,480 千美元；NCI 69,139 千美元；总权益 16,159,911 千美元；无 goodwill；assembled-workforce 无形资产 6,726 千美元，由 Company 在 2020 年 management internalization 中确认并视为母公司层面；期末 706,972,452 股。候选桥给出普通股权益 14,288,292 千美元、普通账面 20.2105 美元/股、有形普通股权益 14,281,566 千美元、有形账面 20.2010 美元/股；状态 complete、pointEstimateReady=true。
+- **RNR**：可赎回 NCI 7,602,092 千美元列在股东权益之外（DaVinci、Medici、Vermeer、Fontana）；优先股 750 百万美元；普通股权益 10,858,657 千美元、普通账面 247.0036 美元/股；Note 4 合并 goodwill 300,534 千美元、other intangibles net 332,553 千美元，合计 633,087 千美元；类别明细表的 332,736 千美元还包含 183 千美元 equity-method intangibles，不等于合并资产负债表行。Note 13 basic/diluted EPS 56.23/56.03 在扣除参与普通股股东分配 42,424 千美元后可对账。当前桥不能消费 redeemable NCI placement 或 EPS 参与股分配，且 10-K 未披露合并 goodwill/intangibles 对可赎回 NCI 持有人的分摊；仍为 book-complete-tangible-pending、pointEstimateReady=false。
+- **WAL**：权益变动表显示优先股 294.5 百万美元、NCI 293.3 百万美元、总权益 7,945.9 百万美元（资产负债表取整为 295/293/7,946）；期初已发行 112,491,068 股减库存股 2,981,687 股，期末精确 109,509,381 股；goodwill 527 百万美元、无形资产净额 122 百万美元（gross 178 减累计摊销 56），公司 TCE 表在扣除 NCI 后仍扣全部 649 百万美元，本候选据此把 NCI 对 goodwill/intangibles 的份额记为零。桥给出普通股权益 7,358 百万美元、普通账面 67.1906 美元/股、有形普通股权益 6,709 百万美元、有形账面 61.2642 美元/股，状态 complete、pointEstimateReady=false；唯一缺口是 XBRL parent 7,653,000 千美元 + NCI 293,000 千美元对 total 7,945,900 千美元的 100 千美元舍入差。
+- **阶段计数**：sourceReviewed=8、sourcePending=0、complete=4、completeWithDateDisclosure=3、bookCompleteTangiblePending=1、incomplete=0、pointEstimateReady=3（JXN、LNC、NLY）。剩余 gap 为 WAL 的 `PARENT_TOTAL_NCI_RECONCILIATION_MISMATCH`，以及 RNR 的 redeemable NCI placement、goodwill/intangibles NCI 分摊、EPS 参与股分配，共 5 个 reason 计数。
+
+**验证。** `npm run verify` 退出 0（170 个文件 / 1387 项测试；test:real 17/17；数据门、信号门、claim 与 bank 系列检查、smoke 均通过）；`npm run research:check` 退出 0（432 证据文件、issues:0）；B1 与 B2 第一至第三阶段影子复算均通过；新增 7 项第三阶段测试。公开批次、政策哈希、929 有值 / 190 拒估 / 8 条撤下及暂停信号未变；未改 UI，未重跑 Playwright/上传门禁。

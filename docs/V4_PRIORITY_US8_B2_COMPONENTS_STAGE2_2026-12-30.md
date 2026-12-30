@@ -1,5 +1,7 @@
 # V4 优先队列美国 8 条 B2 组件（第二阶段：AGNC）（2026-12-30）
 
+> 后续（2026-12-30，第三阶段）：LNC、NLY、RNR、WAL 已补入来源组件，8 条美国标的全部完成 B2 来源复核；最新进度与剩余契约缺口见 [V4_PRIORITY_US8_B2_COMPONENTS_STAGE3_2026-12-30.md](V4_PRIORITY_US8_B2_COMPONENTS_STAGE3_2026-12-30.md)。
+
 状态：**持续目标中的候选阶段记录。** AGNC 已补入原始 10-K 的 B2 组件；8 条美国标的中已有 4 条来源复核完成、4 条仍待核。JXN 仍是唯一候选 `pointEstimateReady=true`；ARCC、SYF、AGNC 均因使用晚于期末的精确封面股数而保持 `complete-with-date-disclosure` / 点估关闭。公开批次、政策哈希、公开数值、撤下名单和暂停信号均未改变；未推送、未部署。
 
 前序：[B2 第一组件阶段](V4_PRIORITY_US8_B2_COMPONENTS_2026-12-30.md)、[B1 候选复核](V4_PRIORITY_US8_B1_REVIEW_2026-12-30.md)。前序台账保留不改。
