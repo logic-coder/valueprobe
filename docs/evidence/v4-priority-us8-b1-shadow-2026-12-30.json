@@ -1,0 +1,630 @@
+{
+  "schemaVersion": 1,
+  "role": "valueprobe-v4-priority-us8-b1-shadow",
+  "generatedAt": "2026-12-30",
+  "status": "candidate-shadow-only",
+  "candidateOnly": true,
+  "writesPublicArtifact": false,
+  "policyHashAtReview": "04c9ce7719231358738ca61b12d69c196af325e1617569d114110a711d528be4",
+  "publicBatchAtReview": "571bc30409ea82b41c732bbc27dc598534b3248faf6bb2a4382236b3b0960538",
+  "publicValuesChanged": false,
+  "counts": {
+    "records": 8,
+    "verifiedRoutes": 8,
+    "pendingModels": 0,
+    "unresolved": 0
+  },
+  "relatedB2MachinePass": {
+    "file": "docs/evidence/v4-priority-us8-b2-shadow-2026-12-30.json",
+    "sha256": "3911154f8f1b5254f3b1550d696f825528c243e1f80cc328b951f2b60aabcfac",
+    "counts": {
+      "names": 8,
+      "pointEstimateReady": 0,
+      "complete": 0,
+      "bookCompleteTangiblePending": 6,
+      "incomplete": 2
+    }
+  },
+  "notes": [
+    "B1 candidate records for the eight US priority residual-income names use original 10-K business excerpts and the existing INDUSTRY_EVIDENCE model classifications.",
+    "All eight are candidate verified-route / residual-income in this pass. This does not activate publication and does not resolve any B2 data gap.",
+    "ARCC has no SIC in SEC submissions; its BDC status is taken from the original 10-K. JXN and LNC retain the existing life-insurance book-quality caution.",
+    "Public artifact, policy hash, withholding rules and signal state are unchanged."
+  ],
+  "entries": [
+    {
+      "symbol": "NASDAQ:AGNC",
+      "issuer": "AGNC Investment Corp.",
+      "cik": "0001423689",
+      "ticker": "AGNC",
+      "usedForPublication": false,
+      "screening": {
+        "sic": "6798",
+        "sicDescription": "Real Estate Investment Trusts",
+        "category": "reit",
+        "usedForDecision": false
+      },
+      "priorIndustryEvidence": {
+        "industry": "mortgage-reit",
+        "financial": true,
+        "life": false,
+        "source": "https://www.sec.gov/Archives/edgar/data/1423689/000142368926000043/agnc-20251231.htm",
+        "evidenceRef": "src/config/industry.js",
+        "reviewRefs": [
+          "docs/V4_EVIDENCE_COMPLETION_PLAN_2026-12-23.md",
+          "docs/RELEASE_V3.md"
+        ]
+      },
+      "business": {
+        "category": "mortgage-reit",
+        "financial": true,
+        "description": "Mortgage REIT investing primarily in Agency residential mortgage-backed securities on a leveraged basis; REIT taxation; funding through borrowings including repurchase agreements."
+      },
+      "model": {
+        "route": "residual-income",
+        "applicability": "verified",
+        "rationale": "Mortgage REIT with an interest-spread investment business; existing INDUSTRY_EVIDENCE classifies it as mortgage-reit/financial and the prior REIT evidence review continued residual-income."
+      },
+      "filingSelectionNote": "Latest annual 10-K filed by the issuer.",
+      "decision": "verified-route",
+      "resolved": true,
+      "route": "residual-income",
+      "financial": true,
+      "modelApplicability": "verified",
+      "reasons": [],
+      "identity": {
+        "status": "matched",
+        "currentCik": "0001423689",
+        "snapshotCik": "0001423689",
+        "currentName": "AGNC Investment Corp.",
+        "snapshotName": "AGNC INVESTMENT CORP.",
+        "currentTicker": "AGNC"
+      },
+      "evidence": {
+        "recordId": "B1-AGNC-2026-12-30",
+        "at": "2026-02-23",
+        "tier": "primary-regulatory",
+        "sources": [
+          {
+            "type": "sec-filing",
+            "form": "10-K",
+            "filedAt": "2026-02-23",
+            "periodEnd": "2025-12-31",
+            "accession": "0001423689-26-000043",
+            "url": "https://www.sec.gov/Archives/edgar/data/1423689/000142368926000043/agnc-20251231.htm"
+          },
+          {
+            "type": "sec-submissions",
+            "form": null,
+            "filedAt": null,
+            "periodEnd": null,
+            "accession": null,
+            "url": "https://data.sec.gov/submissions/CIK0001423689.json"
+          }
+        ]
+      },
+      "conflicts": []
+    },
+    {
+      "symbol": "NASDAQ:ARCC",
+      "issuer": "ARES CAPITAL CORP",
+      "cik": "0001287750",
+      "ticker": "ARCC",
+      "usedForPublication": false,
+      "screening": {
+        "sic": null,
+        "sicDescription": null,
+        "category": null,
+        "usedForDecision": false
+      },
+      "priorIndustryEvidence": {
+        "industry": "financial",
+        "financial": true,
+        "life": false,
+        "source": "https://www.sec.gov/Archives/edgar/data/1287750/000128775026000006/arcc-20251231.htm",
+        "evidenceRef": "src/config/industry.js",
+        "reviewRefs": [
+          "docs/V4_EVIDENCE_COMPLETION_PLAN_2026-12-23.md",
+          "docs/RELEASE_V3.md"
+        ]
+      },
+      "business": {
+        "category": "business-development-company",
+        "financial": true,
+        "description": "Closed-end, non-diversified management investment company electing BDC status under the Investment Company Act of 1940; specialty finance and private credit investor."
+      },
+      "model": {
+        "route": "residual-income",
+        "applicability": "verified",
+        "rationale": "Closed-end BDC / management investment company; existing INDUSTRY_EVIDENCE classifies it as financial (asset-manager-like), and the existing financial-institution route is residual-income."
+      },
+      "filingSelectionNote": "Original 10-K filed 2026-02-04 is used for first-filed business evidence; the later 10-K/A is not used as first-filed evidence.",
+      "decision": "verified-route",
+      "resolved": true,
+      "route": "residual-income",
+      "financial": true,
+      "modelApplicability": "verified",
+      "reasons": [],
+      "identity": {
+        "status": "matched",
+        "currentCik": "0001287750",
+        "snapshotCik": "0001287750",
+        "currentName": "ARES CAPITAL CORP",
+        "snapshotName": "ARES CAPITAL CORP",
+        "currentTicker": "ARCC"
+      },
+      "evidence": {
+        "recordId": "B1-ARCC-2026-12-30",
+        "at": "2026-02-04",
+        "tier": "primary-regulatory",
+        "sources": [
+          {
+            "type": "sec-filing",
+            "form": "10-K",
+            "filedAt": "2026-02-04",
+            "periodEnd": "2025-12-31",
+            "accession": "0001287750-26-000006",
+            "url": "https://www.sec.gov/Archives/edgar/data/1287750/000128775026000006/arcc-20251231.htm"
+          }
+        ]
+      },
+      "conflicts": []
+    },
+    {
+      "symbol": "NYSE:JXN",
+      "issuer": "Jackson Financial Inc.",
+      "cik": "0001822993",
+      "ticker": "JXN",
+      "usedForPublication": false,
+      "screening": {
+        "sic": "6311",
+        "sicDescription": "Life Insurance",
+        "category": "insurance-carrier",
+        "usedForDecision": false
+      },
+      "priorIndustryEvidence": {
+        "industry": "life-insurance",
+        "financial": true,
+        "life": true,
+        "source": "https://www.sec.gov/Archives/edgar/data/1822993/000182299326000022/jxn-20251231.htm",
+        "evidenceRef": "src/config/industry.js",
+        "reviewRefs": [
+          "docs/V4_EVIDENCE_COMPLETION_PLAN_2026-12-23.md",
+          "docs/RELEASE_V3.md"
+        ]
+      },
+      "business": {
+        "category": "life-insurance-holding-company",
+        "financial": true,
+        "description": "Financial services company focused on U.S. retirement; segments include Retail Annuities, Institutional Products and Closed Life and Annuity Blocks."
+      },
+      "model": {
+        "route": "residual-income",
+        "applicability": "verified",
+        "rationale": "Life insurer; existing INDUSTRY_EVIDENCE classifies it as life-insurance/financial with life=true, and the existing financial route applies residual-income with the LIFE_BOOK_QUALITY caution."
+      },
+      "filingSelectionNote": "Latest annual 10-K filed by the issuer.",
+      "decision": "verified-route",
+      "resolved": true,
+      "route": "residual-income",
+      "financial": true,
+      "modelApplicability": "verified",
+      "reasons": [],
+      "identity": {
+        "status": "matched",
+        "currentCik": "0001822993",
+        "snapshotCik": "0001822993",
+        "currentName": "Jackson Financial Inc.",
+        "snapshotName": "Jackson Financial Inc.",
+        "currentTicker": "JXN"
+      },
+      "evidence": {
+        "recordId": "B1-JXN-2026-12-30",
+        "at": "2026-02-24",
+        "tier": "primary-regulatory",
+        "sources": [
+          {
+            "type": "sec-filing",
+            "form": "10-K",
+            "filedAt": "2026-02-24",
+            "periodEnd": "2025-12-31",
+            "accession": "0001822993-26-000022",
+            "url": "https://www.sec.gov/Archives/edgar/data/1822993/000182299326000022/jxn-20251231.htm"
+          },
+          {
+            "type": "sec-submissions",
+            "form": null,
+            "filedAt": null,
+            "periodEnd": null,
+            "accession": null,
+            "url": "https://data.sec.gov/submissions/CIK0001822993.json"
+          }
+        ]
+      },
+      "conflicts": []
+    },
+    {
+      "symbol": "NYSE:LNC",
+      "issuer": "LINCOLN NATIONAL CORP",
+      "cik": "0000059558",
+      "ticker": "LNC",
+      "usedForPublication": false,
+      "screening": {
+        "sic": "6311",
+        "sicDescription": "Life Insurance",
+        "category": "insurance-carrier",
+        "usedForDecision": false
+      },
+      "priorIndustryEvidence": {
+        "industry": "life-insurance",
+        "financial": true,
+        "life": true,
+        "source": "https://www.sec.gov/Archives/edgar/data/59558/000005955826000016/lnc-20251231.htm",
+        "evidenceRef": "src/config/industry.js",
+        "reviewRefs": [
+          "docs/V4_EVIDENCE_COMPLETION_PLAN_2026-12-23.md",
+          "docs/RELEASE_V3.md"
+        ]
+      },
+      "business": {
+        "category": "life-and-annuity-insurance",
+        "financial": true,
+        "description": "Holding company operating insurance and retirement businesses; sells annuities, life insurance, group protection and retirement plan products through subsidiaries."
+      },
+      "model": {
+        "route": "residual-income",
+        "applicability": "verified",
+        "rationale": "Life and annuity insurer; existing INDUSTRY_EVIDENCE classifies it as life-insurance/financial with life=true, and the existing financial route applies residual-income with the LIFE_BOOK_QUALITY caution."
+      },
+      "filingSelectionNote": "Latest annual 10-K filed by the issuer.",
+      "decision": "verified-route",
+      "resolved": true,
+      "route": "residual-income",
+      "financial": true,
+      "modelApplicability": "verified",
+      "reasons": [],
+      "identity": {
+        "status": "matched",
+        "currentCik": "0000059558",
+        "snapshotCik": "0000059558",
+        "currentName": "LINCOLN NATIONAL CORP",
+        "snapshotName": "LINCOLN NATIONAL CORPORATION",
+        "currentTicker": "LNC"
+      },
+      "evidence": {
+        "recordId": "B1-LNC-2026-12-30",
+        "at": "2026-02-19",
+        "tier": "primary-regulatory",
+        "sources": [
+          {
+            "type": "sec-filing",
+            "form": "10-K",
+            "filedAt": "2026-02-19",
+            "periodEnd": "2025-12-31",
+            "accession": "0000059558-26-000016",
+            "url": "https://www.sec.gov/Archives/edgar/data/59558/000005955826000016/lnc-20251231.htm"
+          },
+          {
+            "type": "sec-submissions",
+            "form": null,
+            "filedAt": null,
+            "periodEnd": null,
+            "accession": null,
+            "url": "https://data.sec.gov/submissions/CIK0000059558.json"
+          }
+        ]
+      },
+      "conflicts": []
+    },
+    {
+      "symbol": "NYSE:NLY",
+      "issuer": "ANNALY CAPITAL MANAGEMENT INC",
+      "cik": "0001043219",
+      "ticker": "NLY",
+      "usedForPublication": false,
+      "screening": {
+        "sic": "6798",
+        "sicDescription": "Real Estate Investment Trusts",
+        "category": "reit",
+        "usedForDecision": false
+      },
+      "priorIndustryEvidence": {
+        "industry": "mortgage-reit",
+        "financial": true,
+        "life": false,
+        "source": "https://www.sec.gov/Archives/edgar/data/1043219/000104321926000013/nly-20251231.htm",
+        "evidenceRef": "src/config/industry.js",
+        "reviewRefs": [
+          "docs/V4_EVIDENCE_COMPLETION_PLAN_2026-12-23.md",
+          "docs/RELEASE_V3.md"
+        ]
+      },
+      "business": {
+        "category": "mortgage-reit",
+        "financial": true,
+        "description": "Internally managed mortgage REIT investing across residential mortgage finance with capital and borrowed funds to earn the spread between asset yield and borrowing/hedging cost."
+      },
+      "model": {
+        "route": "residual-income",
+        "applicability": "verified",
+        "rationale": "Mortgage REIT with an interest-spread investment business; existing INDUSTRY_EVIDENCE classifies it as mortgage-reit/financial and the prior REIT evidence review continued residual-income."
+      },
+      "filingSelectionNote": "Latest annual 10-K filed by the issuer.",
+      "decision": "verified-route",
+      "resolved": true,
+      "route": "residual-income",
+      "financial": true,
+      "modelApplicability": "verified",
+      "reasons": [],
+      "identity": {
+        "status": "matched",
+        "currentCik": "0001043219",
+        "snapshotCik": "0001043219",
+        "currentName": "ANNALY CAPITAL MANAGEMENT INC",
+        "snapshotName": "ANNALY CAPITAL MANAGEMENT INC",
+        "currentTicker": "NLY"
+      },
+      "evidence": {
+        "recordId": "B1-NLY-2026-12-30",
+        "at": "2026-02-12",
+        "tier": "primary-regulatory",
+        "sources": [
+          {
+            "type": "sec-filing",
+            "form": "10-K",
+            "filedAt": "2026-02-12",
+            "periodEnd": "2025-12-31",
+            "accession": "0001043219-26-000013",
+            "url": "https://www.sec.gov/Archives/edgar/data/1043219/000104321926000013/nly-20251231.htm"
+          },
+          {
+            "type": "sec-submissions",
+            "form": null,
+            "filedAt": null,
+            "periodEnd": null,
+            "accession": null,
+            "url": "https://data.sec.gov/submissions/CIK0001043219.json"
+          }
+        ]
+      },
+      "conflicts": []
+    },
+    {
+      "symbol": "NYSE:RNR",
+      "issuer": "RENAISSANCERE HOLDINGS LTD",
+      "cik": "0000913144",
+      "ticker": "RNR",
+      "usedForPublication": false,
+      "screening": {
+        "sic": "6331",
+        "sicDescription": "Fire, Marine & Casualty Insurance",
+        "category": "insurance-carrier",
+        "usedForDecision": false
+      },
+      "priorIndustryEvidence": {
+        "industry": "insurance",
+        "financial": true,
+        "life": false,
+        "source": "https://www.sec.gov/Archives/edgar/data/913144/000091314426000012/rnr-20251231.htm",
+        "evidenceRef": "src/config/industry.js",
+        "reviewRefs": [
+          "docs/V4_EVIDENCE_COMPLETION_PLAN_2026-12-23.md",
+          "docs/RELEASE_V3.md"
+        ]
+      },
+      "business": {
+        "category": "reinsurance",
+        "financial": true,
+        "description": "Global provider of property, casualty and specialty reinsurance and other insurance solutions, principally through intermediaries."
+      },
+      "model": {
+        "route": "residual-income",
+        "applicability": "verified",
+        "rationale": "Insurance/reinsurance carrier; existing INDUSTRY_EVIDENCE classifies it as insurance/financial, and the existing financial-institution route is residual-income."
+      },
+      "filingSelectionNote": "Latest annual 10-K filed by the issuer.",
+      "decision": "verified-route",
+      "resolved": true,
+      "route": "residual-income",
+      "financial": true,
+      "modelApplicability": "verified",
+      "reasons": [],
+      "identity": {
+        "status": "matched",
+        "currentCik": "0000913144",
+        "snapshotCik": "0000913144",
+        "currentName": "RENAISSANCERE HOLDINGS LTD",
+        "snapshotName": "RENAISSANCERE HOLDINGS LTD",
+        "currentTicker": "RNR"
+      },
+      "evidence": {
+        "recordId": "B1-RNR-2026-12-30",
+        "at": "2026-02-11",
+        "tier": "primary-regulatory",
+        "sources": [
+          {
+            "type": "sec-filing",
+            "form": "10-K",
+            "filedAt": "2026-02-11",
+            "periodEnd": "2025-12-31",
+            "accession": "0000913144-26-000012",
+            "url": "https://www.sec.gov/Archives/edgar/data/913144/000091314426000012/rnr-20251231.htm"
+          },
+          {
+            "type": "sec-submissions",
+            "form": null,
+            "filedAt": null,
+            "periodEnd": null,
+            "accession": null,
+            "url": "https://data.sec.gov/submissions/CIK0000913144.json"
+          }
+        ]
+      },
+      "conflicts": []
+    },
+    {
+      "symbol": "NYSE:SYF",
+      "issuer": "Synchrony Financial",
+      "cik": "0001601712",
+      "ticker": "SYF",
+      "usedForPublication": false,
+      "screening": {
+        "sic": "6199",
+        "sicDescription": "Finance Services",
+        "category": "bank-credit",
+        "usedForDecision": false
+      },
+      "priorIndustryEvidence": {
+        "industry": "consumer-finance",
+        "financial": true,
+        "life": false,
+        "source": "https://www.sec.gov/Archives/edgar/data/1601712/000160171226000006/syf-20251231.htm",
+        "evidenceRef": "src/config/industry.js",
+        "reviewRefs": [
+          "docs/V4_EVIDENCE_COMPLETION_PLAN_2026-12-23.md",
+          "docs/RELEASE_V3.md"
+        ]
+      },
+      "business": {
+        "category": "consumer-finance-company",
+        "financial": true,
+        "description": "Consumer financial services company and savings and loan/financial holding company; Synchrony Bank is its federally chartered savings association subsidiary."
+      },
+      "model": {
+        "route": "residual-income",
+        "applicability": "verified",
+        "rationale": "Consumer-finance holding company with a bank subsidiary; existing INDUSTRY_EVIDENCE classifies it as consumer-finance/financial, and the existing financial-institution route is residual-income."
+      },
+      "filingSelectionNote": "Latest annual 10-K filed by the issuer.",
+      "decision": "verified-route",
+      "resolved": true,
+      "route": "residual-income",
+      "financial": true,
+      "modelApplicability": "verified",
+      "reasons": [],
+      "identity": {
+        "status": "matched",
+        "currentCik": "0001601712",
+        "snapshotCik": "0001601712",
+        "currentName": "Synchrony Financial",
+        "snapshotName": "SYNCHRONY FINANCIAL",
+        "currentTicker": "SYF"
+      },
+      "evidence": {
+        "recordId": "B1-SYF-2026-12-30",
+        "at": "2026-02-06",
+        "tier": "primary-regulatory",
+        "sources": [
+          {
+            "type": "sec-filing",
+            "form": "10-K",
+            "filedAt": "2026-02-06",
+            "periodEnd": "2025-12-31",
+            "accession": "0001601712-26-000006",
+            "url": "https://www.sec.gov/Archives/edgar/data/1601712/000160171226000006/syf-20251231.htm"
+          },
+          {
+            "type": "sec-submissions",
+            "form": null,
+            "filedAt": null,
+            "periodEnd": null,
+            "accession": null,
+            "url": "https://data.sec.gov/submissions/CIK0001601712.json"
+          }
+        ]
+      },
+      "conflicts": []
+    },
+    {
+      "symbol": "NYSE:WAL",
+      "issuer": "WESTERN ALLIANCE BANCORPORATION",
+      "cik": "0001212545",
+      "ticker": "WAL",
+      "usedForPublication": false,
+      "screening": {
+        "sic": "6022",
+        "sicDescription": "State Commercial Banks",
+        "category": "bank-credit",
+        "usedForDecision": false
+      },
+      "priorIndustryEvidence": {
+        "industry": "bank",
+        "financial": true,
+        "life": false,
+        "source": "https://www.sec.gov/Archives/edgar/data/1212545/000162828026010336/wal-20251231.htm",
+        "evidenceRef": "src/config/industry.js",
+        "reviewRefs": [
+          "docs/V4_EVIDENCE_COMPLETION_PLAN_2026-12-23.md",
+          "docs/RELEASE_V3.md"
+        ]
+      },
+      "business": {
+        "category": "bank-holding-company",
+        "financial": true,
+        "description": "Bank holding company providing customized loan, deposit and treasury management services through wholly-owned banking subsidiary Western Alliance Bank (WAB)."
+      },
+      "model": {
+        "route": "residual-income",
+        "applicability": "verified",
+        "rationale": "Bank holding company; existing INDUSTRY_EVIDENCE classifies it as bank/financial, and the existing financial-institution route is residual-income."
+      },
+      "filingSelectionNote": "Latest annual 10-K filed by the issuer.",
+      "decision": "verified-route",
+      "resolved": true,
+      "route": "residual-income",
+      "financial": true,
+      "modelApplicability": "verified",
+      "reasons": [],
+      "identity": {
+        "status": "matched",
+        "currentCik": "0001212545",
+        "snapshotCik": "0001212545",
+        "currentName": "WESTERN ALLIANCE BANCORPORATION",
+        "snapshotName": "WESTERN ALLIANCE BANCORPORATION",
+        "currentTicker": "WAL"
+      },
+      "evidence": {
+        "recordId": "B1-WAL-2026-12-30",
+        "at": "2026-02-23",
+        "tier": "primary-regulatory",
+        "sources": [
+          {
+            "type": "sec-filing",
+            "form": "10-K",
+            "filedAt": "2026-02-23",
+            "periodEnd": "2025-12-31",
+            "accession": "0001628280-26-010336",
+            "url": "https://www.sec.gov/Archives/edgar/data/1212545/000162828026010336/wal-20251231.htm"
+          },
+          {
+            "type": "sec-submissions",
+            "form": null,
+            "filedAt": null,
+            "periodEnd": null,
+            "accession": null,
+            "url": "https://data.sec.gov/submissions/CIK0001212545.json"
+          }
+        ]
+      },
+      "conflicts": []
+    }
+  ],
+  "sources": [
+    {
+      "file": "scripts/research/v4-evidence/priority-us8-issuer-route-evidence-2026-12-30.json",
+      "sha256": "8f8fc68505146780acc768a8e7febf1c704fda373dcdaa91c718c2c17f335d90"
+    },
+    {
+      "file": "docs/evidence/v4-semantic-risk-scan-1119-2026-12-30.json",
+      "sha256": "ed5437008023bfee44fc3ddf447f6908a9304ef28c8ac1e39ea9472fd7c85fc4"
+    },
+    {
+      "file": "docs/evidence/v4-priority-us8-b2-shadow-2026-12-30.json",
+      "sha256": "3911154f8f1b5254f3b1550d696f825528c243e1f80cc328b951f2b60aabcfac"
+    },
+    {
+      "file": "src/config/industry.js",
+      "sha256": "d043d650e5228865600ad01262b9ba4ee0390dca24f908f2680ae6ce7c552486"
+    }
+  ]
+}

@@ -1328,3 +1328,13 @@ SYF companyfacts FinitelivedIntangibleAssetsAcquired1有2016–25十年 values 1
 **交付。** 机器台账 [v4-priority-us8-b2-shadow-2026-12-30.json](evidence/v4-priority-us8-b2-shadow-2026-12-30.json)，脚本 `research:v4:priority-us8-b2-shadow` / `:check`，新增 [v4-priority-us8-b2-shadow.test.js](../tests/unit/v4-priority-us8-b2-shadow.test.js)（6 项）。下一轮继续做这 8 条的 B1 发行人/业务/模型原文证据和 B2 原始 10-K 组件对账；之后再盘点 21 条非美国挂牌数据契约。无公开工件、政策哈希、信号或撤下名单变化。
 
 **验证。** `npm run verify` 退出 0（166 个文件 / 1364 项测试；test:real 17/17；数据门、信号门、prospective/claim/bank 检查、smoke 均通过）；`npm run research:check` 退出 0（432 证据文件、issues:0）；US8/银行/旧 B1/B2 影子复算均通过。未改 UI，未重跑 Playwright/上传门禁。记录见 [V4_PRIORITY_US8_B2_MACHINE_PASS_2026-12-30.md](V4_PRIORITY_US8_B2_MACHINE_PASS_2026-12-30.md)。
+
+### D160 · 2026-12-30 优先队列美国 8 条 B1 候选复核
+
+持续目标中的 B1 阶段记录。8 家美国 residual-income 标的（AGNC、ARCC、JXN、LNC、NLY、RNR、SYF、WAL）以各自原始 10-K 的业务摘录，对照既有 [INDUSTRY_EVIDENCE](../src/config/industry.js) 与第十六、十七轮行业证据决定复核；全部解析为 `verified-route` / `residual-income` / financial=true，无身份或证据冲突。
+
+具体背景：AGNC、NLY 为 mortgage REIT（financial=true，继续 residual；不是 equity REIT 的 trial-only 处理）；ARCC 的 SEC submissions 没有 SIC，但原始 10-K 明确其为 closed-end management investment company 与 BDC，既有证据列为 financial；JXN、LNC 为 life-insurance（life=true），保留 `LIFE_BOOK_QUALITY` 警示；RNR 为 insurance/reinsurance；SYF 为 consumer-finance；WAL 为 bank。所有来源与摘录在 [priority-us8-issuer-route-evidence-2026-12-30.json](../scripts/research/v4-evidence/priority-us8-issuer-route-evidence-2026-12-30.json)，12 个摘录片段均已与 10-K 核对。
+
+新增 B1 影子台账 [v4-priority-us8-b1-shadow-2026-12-30.json](evidence/v4-priority-us8-b1-shadow-2026-12-30.json)（8 条 verified、0 条 pending）与测试 [v4-priority-us8-b1-shadow.test.js](../tests/unit/v4-priority-us8-b1-shadow.test.js)（5 项）。这不改变 B2 机器 pass 的 0/8 可点估、6 条有形待核、2 条不完整，也不解除任何公开资格限制。B1 核验与 B2 缺口分别记录，目标继续保持进行中。
+
+**验证。** `npm run verify` 退出 0（167 个文件 / 1369 项测试；test:real 17/17；数据门、信号门、prospective/claim/bank 检查、smoke 均通过）；`npm run research:check` 退出 0（432 证据文件、issues:0）；US8 B1/B2 影子复算均通过。政策哈希仍 `04c9ce77…`、批次仍 `571bc304…`、公开覆盖仍 929/190/8、信号暂停（当前 0 / 参考 39）；未改 UI，未重跑 Playwright/上传门禁。记录见 [V4_PRIORITY_US8_B1_REVIEW_2026-12-30.md](V4_PRIORITY_US8_B1_REVIEW_2026-12-30.md)。

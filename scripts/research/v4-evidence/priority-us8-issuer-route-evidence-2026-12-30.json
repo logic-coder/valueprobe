@@ -1,0 +1,392 @@
+{
+  "schemaVersion": 1,
+  "role": "valueprobe-priority-us8-issuer-route-evidence",
+  "reviewedAt": "2026-12-30",
+  "reviewStatus": "candidate-primary-source-reviewed",
+  "notes": [
+    "B1 candidate records for the eight US names in the priority residual-income queue. Business descriptions come from the original 10-K; model applicability is consistent with the existing INDUSTRY_EVIDENCE rows and prior reviewed policy decisions.",
+    "SIC is included only as a screening lead where SEC submissions provides one. ARCC has no SIC in SEC submissions; its BDC status is taken from the 10-K.",
+    "These records do not change the public policy or artifact; activation would require a new policy version and review."
+  ],
+  "records": [
+    {
+      "id": "B1-AGNC-2026-12-30",
+      "symbol": "NASDAQ:AGNC",
+      "issuer": "AGNC Investment Corp.",
+      "cik": "0001423689",
+      "ticker": "AGNC",
+      "business": {
+        "category": "mortgage-reit",
+        "financial": true,
+        "description": "Mortgage REIT investing primarily in Agency residential mortgage-backed securities on a leveraged basis; REIT taxation; funding through borrowings including repurchase agreements."
+      },
+      "model": {
+        "route": "residual-income",
+        "applicability": "verified",
+        "rationale": "Mortgage REIT with an interest-spread investment business; existing INDUSTRY_EVIDENCE classifies it as mortgage-reit/financial and the prior REIT evidence review continued residual-income."
+      },
+      "priorIndustryEvidence": {
+        "industry": "mortgage-reit",
+        "financial": true,
+        "life": false,
+        "source": "https://www.sec.gov/Archives/edgar/data/1423689/000142368926000043/agnc-20251231.htm",
+        "evidenceRef": "src/config/industry.js",
+        "reviewRefs": [
+          "docs/V4_EVIDENCE_COMPLETION_PLAN_2026-12-23.md",
+          "docs/RELEASE_V3.md"
+        ]
+      },
+      "sources": [
+        {
+          "type": "sec-filing",
+          "form": "10-K",
+          "periodEnd": "2025-12-31",
+          "filedAt": "2026-02-23",
+          "accession": "0001423689-26-000043",
+          "url": "https://www.sec.gov/Archives/edgar/data/1423689/000142368926000043/agnc-20251231.htm",
+          "excerpt": "We are a leading provider of private capital to the U.S. housing market, enhancing liquidity in the residential real estate mortgage markets and, in turn, facilitating home ownership in the U.S. We invest primarily in Agency residential mortgage-backed securities (\"Agency RMBS\") on a leveraged basis. ... We operate to qualify to be taxed as a real estate investment trust (\"REIT\") under the Internal Revenue Code of 1986, as amended"
+        },
+        {
+          "type": "sec-submissions",
+          "url": "https://data.sec.gov/submissions/CIK0001423689.json",
+          "excerpt": "SIC 6798 Real Estate Investment Trusts"
+        }
+      ],
+      "availableAt": "2026-02-23",
+      "reviewedAt": "2026-12-30",
+      "reviewStatus": "candidate-primary-source-reviewed",
+      "filingSelectionNote": "Latest annual 10-K filed by the issuer."
+    },
+    {
+      "id": "B1-ARCC-2026-12-30",
+      "symbol": "NASDAQ:ARCC",
+      "issuer": "ARES CAPITAL CORP",
+      "cik": "0001287750",
+      "ticker": "ARCC",
+      "business": {
+        "category": "business-development-company",
+        "financial": true,
+        "description": "Closed-end, non-diversified management investment company electing BDC status under the Investment Company Act of 1940; specialty finance and private credit investor."
+      },
+      "model": {
+        "route": "residual-income",
+        "applicability": "verified",
+        "rationale": "Closed-end BDC / management investment company; existing INDUSTRY_EVIDENCE classifies it as financial (asset-manager-like), and the existing financial-institution route is residual-income."
+      },
+      "priorIndustryEvidence": {
+        "industry": "financial",
+        "financial": true,
+        "life": false,
+        "source": "https://www.sec.gov/Archives/edgar/data/1287750/000128775026000006/arcc-20251231.htm",
+        "evidenceRef": "src/config/industry.js",
+        "reviewRefs": [
+          "docs/V4_EVIDENCE_COMPLETION_PLAN_2026-12-23.md",
+          "docs/RELEASE_V3.md"
+        ]
+      },
+      "sources": [
+        {
+          "type": "sec-filing",
+          "form": "10-K",
+          "periodEnd": "2025-12-31",
+          "filedAt": "2026-02-04",
+          "accession": "0001287750-26-000006",
+          "url": "https://www.sec.gov/Archives/edgar/data/1287750/000128775026000006/arcc-20251231.htm",
+          "excerpt": "Ares Capital Corporation, a Maryland corporation (together with its subsidiaries, where applicable, “Ares Capital” or the “Company,” which may also be referred to as “we,” “us” or “our”), is a specialty finance company that is a closed-end, non-diversified management investment company. We have elected to be regulated as a business development company (“BDC”) under the Investment Company Act of 1940"
+        }
+      ],
+      "availableAt": "2026-02-04",
+      "reviewedAt": "2026-12-30",
+      "reviewStatus": "candidate-primary-source-reviewed",
+      "filingSelectionNote": "Original 10-K filed 2026-02-04 is used for first-filed business evidence; the later 10-K/A is not used as first-filed evidence."
+    },
+    {
+      "id": "B1-JXN-2026-12-30",
+      "symbol": "NYSE:JXN",
+      "issuer": "Jackson Financial Inc.",
+      "cik": "0001822993",
+      "ticker": "JXN",
+      "business": {
+        "category": "life-insurance-holding-company",
+        "financial": true,
+        "description": "Financial services company focused on U.S. retirement; segments include Retail Annuities, Institutional Products and Closed Life and Annuity Blocks."
+      },
+      "model": {
+        "route": "residual-income",
+        "applicability": "verified",
+        "rationale": "Life insurer; existing INDUSTRY_EVIDENCE classifies it as life-insurance/financial with life=true, and the existing financial route applies residual-income with the LIFE_BOOK_QUALITY caution."
+      },
+      "priorIndustryEvidence": {
+        "industry": "life-insurance",
+        "financial": true,
+        "life": true,
+        "source": "https://www.sec.gov/Archives/edgar/data/1822993/000182299326000022/jxn-20251231.htm",
+        "evidenceRef": "src/config/industry.js",
+        "reviewRefs": [
+          "docs/V4_EVIDENCE_COMPLETION_PLAN_2026-12-23.md",
+          "docs/RELEASE_V3.md"
+        ]
+      },
+      "sources": [
+        {
+          "type": "sec-filing",
+          "form": "10-K",
+          "periodEnd": "2025-12-31",
+          "filedAt": "2026-02-24",
+          "accession": "0001822993-26-000022",
+          "url": "https://www.sec.gov/Archives/edgar/data/1822993/000182299326000022/jxn-20251231.htm",
+          "excerpt": "Jackson Financial Inc. (“Jackson Financial” or “JFI”) is a financial services company focused on helping Americans in the United States (“U.S.”) secure their financial futures. ... We manage our business through three reportable segments: Retail Annuities Institutional Products Closed Life and Annuity Blocks"
+        },
+        {
+          "type": "sec-submissions",
+          "url": "https://data.sec.gov/submissions/CIK0001822993.json",
+          "excerpt": "SIC 6311 Life Insurance"
+        }
+      ],
+      "availableAt": "2026-02-24",
+      "reviewedAt": "2026-12-30",
+      "reviewStatus": "candidate-primary-source-reviewed",
+      "filingSelectionNote": "Latest annual 10-K filed by the issuer."
+    },
+    {
+      "id": "B1-LNC-2026-12-30",
+      "symbol": "NYSE:LNC",
+      "issuer": "LINCOLN NATIONAL CORP",
+      "cik": "0000059558",
+      "ticker": "LNC",
+      "business": {
+        "category": "life-and-annuity-insurance",
+        "financial": true,
+        "description": "Holding company operating insurance and retirement businesses; sells annuities, life insurance, group protection and retirement plan products through subsidiaries."
+      },
+      "model": {
+        "route": "residual-income",
+        "applicability": "verified",
+        "rationale": "Life and annuity insurer; existing INDUSTRY_EVIDENCE classifies it as life-insurance/financial with life=true, and the existing financial route applies residual-income with the LIFE_BOOK_QUALITY caution."
+      },
+      "priorIndustryEvidence": {
+        "industry": "life-insurance",
+        "financial": true,
+        "life": true,
+        "source": "https://www.sec.gov/Archives/edgar/data/59558/000005955826000016/lnc-20251231.htm",
+        "evidenceRef": "src/config/industry.js",
+        "reviewRefs": [
+          "docs/V4_EVIDENCE_COMPLETION_PLAN_2026-12-23.md",
+          "docs/RELEASE_V3.md"
+        ]
+      },
+      "sources": [
+        {
+          "type": "sec-filing",
+          "form": "10-K",
+          "periodEnd": "2025-12-31",
+          "filedAt": "2026-02-19",
+          "accession": "0000059558-26-000016",
+          "url": "https://www.sec.gov/Archives/edgar/data/59558/000005955826000016/lnc-20251231.htm",
+          "excerpt": "Lincoln National Corporation (“LNC,” which also may be referred to as “Lincoln,” “we,” “our” or “us”) is a holding company that operates multiple insurance and retirement businesses through subsidiary companies. Through our business segments, we sell a wide range of wealth accumulation, wealth protection, group protection and retirement income products and solutions."
+        },
+        {
+          "type": "sec-submissions",
+          "url": "https://data.sec.gov/submissions/CIK0000059558.json",
+          "excerpt": "SIC 6311 Life Insurance"
+        }
+      ],
+      "availableAt": "2026-02-19",
+      "reviewedAt": "2026-12-30",
+      "reviewStatus": "candidate-primary-source-reviewed",
+      "filingSelectionNote": "Latest annual 10-K filed by the issuer."
+    },
+    {
+      "id": "B1-NLY-2026-12-30",
+      "symbol": "NYSE:NLY",
+      "issuer": "ANNALY CAPITAL MANAGEMENT INC",
+      "cik": "0001043219",
+      "ticker": "NLY",
+      "business": {
+        "category": "mortgage-reit",
+        "financial": true,
+        "description": "Internally managed mortgage REIT investing across residential mortgage finance with capital and borrowed funds to earn the spread between asset yield and borrowing/hedging cost."
+      },
+      "model": {
+        "route": "residual-income",
+        "applicability": "verified",
+        "rationale": "Mortgage REIT with an interest-spread investment business; existing INDUSTRY_EVIDENCE classifies it as mortgage-reit/financial and the prior REIT evidence review continued residual-income."
+      },
+      "priorIndustryEvidence": {
+        "industry": "mortgage-reit",
+        "financial": true,
+        "life": false,
+        "source": "https://www.sec.gov/Archives/edgar/data/1043219/000104321926000013/nly-20251231.htm",
+        "evidenceRef": "src/config/industry.js",
+        "reviewRefs": [
+          "docs/V4_EVIDENCE_COMPLETION_PLAN_2026-12-23.md",
+          "docs/RELEASE_V3.md"
+        ]
+      },
+      "sources": [
+        {
+          "type": "sec-filing",
+          "form": "10-K",
+          "periodEnd": "2025-12-31",
+          "filedAt": "2026-02-12",
+          "accession": "0001043219-26-000013",
+          "url": "https://www.sec.gov/Archives/edgar/data/1043219/000104321926000013/nly-20251231.htm",
+          "excerpt": "We are a leading diversified capital manager with investment strategies across residential mortgage finance. ... We are an internally-managed Maryland corporation founded in 1997 that has elected to be taxed as a real estate investment trust (“REIT”). Our common stock is listed on the New York Stock Exchange under the symbol “NLY.” We use our capital coupled with borrowed funds to invest primarily in real estate related investments, earning the spread between the yield on our assets and the cost of our borrowings and hedging activities."
+        },
+        {
+          "type": "sec-submissions",
+          "url": "https://data.sec.gov/submissions/CIK0001043219.json",
+          "excerpt": "SIC 6798 Real Estate Investment Trusts"
+        }
+      ],
+      "availableAt": "2026-02-12",
+      "reviewedAt": "2026-12-30",
+      "reviewStatus": "candidate-primary-source-reviewed",
+      "filingSelectionNote": "Latest annual 10-K filed by the issuer."
+    },
+    {
+      "id": "B1-RNR-2026-12-30",
+      "symbol": "NYSE:RNR",
+      "issuer": "RENAISSANCERE HOLDINGS LTD",
+      "cik": "0000913144",
+      "ticker": "RNR",
+      "business": {
+        "category": "reinsurance",
+        "financial": true,
+        "description": "Global provider of property, casualty and specialty reinsurance and other insurance solutions, principally through intermediaries."
+      },
+      "model": {
+        "route": "residual-income",
+        "applicability": "verified",
+        "rationale": "Insurance/reinsurance carrier; existing INDUSTRY_EVIDENCE classifies it as insurance/financial, and the existing financial-institution route is residual-income."
+      },
+      "priorIndustryEvidence": {
+        "industry": "insurance",
+        "financial": true,
+        "life": false,
+        "source": "https://www.sec.gov/Archives/edgar/data/913144/000091314426000012/rnr-20251231.htm",
+        "evidenceRef": "src/config/industry.js",
+        "reviewRefs": [
+          "docs/V4_EVIDENCE_COMPLETION_PLAN_2026-12-23.md",
+          "docs/RELEASE_V3.md"
+        ]
+      },
+      "sources": [
+        {
+          "type": "sec-filing",
+          "form": "10-K",
+          "periodEnd": "2025-12-31",
+          "filedAt": "2026-02-11",
+          "accession": "0000913144-26-000012",
+          "url": "https://www.sec.gov/Archives/edgar/data/913144/000091314426000012/rnr-20251231.htm",
+          "excerpt": "RenaissanceRe is a global provider of reinsurance and insurance. We provide property, casualty and specialty reinsurance and certain insurance solutions to customers, principally through intermediaries."
+        },
+        {
+          "type": "sec-submissions",
+          "url": "https://data.sec.gov/submissions/CIK0000913144.json",
+          "excerpt": "SIC 6331 Fire, Marine & Casualty Insurance"
+        }
+      ],
+      "availableAt": "2026-02-11",
+      "reviewedAt": "2026-12-30",
+      "reviewStatus": "candidate-primary-source-reviewed",
+      "filingSelectionNote": "Latest annual 10-K filed by the issuer."
+    },
+    {
+      "id": "B1-SYF-2026-12-30",
+      "symbol": "NYSE:SYF",
+      "issuer": "Synchrony Financial",
+      "cik": "0001601712",
+      "ticker": "SYF",
+      "business": {
+        "category": "consumer-finance-company",
+        "financial": true,
+        "description": "Consumer financial services company and savings and loan/financial holding company; Synchrony Bank is its federally chartered savings association subsidiary."
+      },
+      "model": {
+        "route": "residual-income",
+        "applicability": "verified",
+        "rationale": "Consumer-finance holding company with a bank subsidiary; existing INDUSTRY_EVIDENCE classifies it as consumer-finance/financial, and the existing financial-institution route is residual-income."
+      },
+      "priorIndustryEvidence": {
+        "industry": "consumer-finance",
+        "financial": true,
+        "life": false,
+        "source": "https://www.sec.gov/Archives/edgar/data/1601712/000160171226000006/syf-20251231.htm",
+        "evidenceRef": "src/config/industry.js",
+        "reviewRefs": [
+          "docs/V4_EVIDENCE_COMPLETION_PLAN_2026-12-23.md",
+          "docs/RELEASE_V3.md"
+        ]
+      },
+      "sources": [
+        {
+          "type": "sec-filing",
+          "form": "10-K",
+          "periodEnd": "2025-12-31",
+          "filedAt": "2026-02-06",
+          "accession": "0001601712-26-000006",
+          "url": "https://www.sec.gov/Archives/edgar/data/1601712/000160171226000006/syf-20251231.htm",
+          "excerpt": "We are a premier consumer financial services company delivering one of the industry's most complete digitally-enabled product suites. ... As a savings and loan holding company and financial holding company, Synchrony is subject to regulation, supervision and examination by the Federal Reserve Board."
+        },
+        {
+          "type": "sec-submissions",
+          "url": "https://data.sec.gov/submissions/CIK0001601712.json",
+          "excerpt": "SIC 6199 Finance Services"
+        }
+      ],
+      "availableAt": "2026-02-06",
+      "reviewedAt": "2026-12-30",
+      "reviewStatus": "candidate-primary-source-reviewed",
+      "filingSelectionNote": "Latest annual 10-K filed by the issuer."
+    },
+    {
+      "id": "B1-WAL-2026-12-30",
+      "symbol": "NYSE:WAL",
+      "issuer": "WESTERN ALLIANCE BANCORPORATION",
+      "cik": "0001212545",
+      "ticker": "WAL",
+      "business": {
+        "category": "bank-holding-company",
+        "financial": true,
+        "description": "Bank holding company providing customized loan, deposit and treasury management services through wholly-owned banking subsidiary Western Alliance Bank (WAB)."
+      },
+      "model": {
+        "route": "residual-income",
+        "applicability": "verified",
+        "rationale": "Bank holding company; existing INDUSTRY_EVIDENCE classifies it as bank/financial, and the existing financial-institution route is residual-income."
+      },
+      "priorIndustryEvidence": {
+        "industry": "bank",
+        "financial": true,
+        "life": false,
+        "source": "https://www.sec.gov/Archives/edgar/data/1212545/000162828026010336/wal-20251231.htm",
+        "evidenceRef": "src/config/industry.js",
+        "reviewRefs": [
+          "docs/V4_EVIDENCE_COMPLETION_PLAN_2026-12-23.md",
+          "docs/RELEASE_V3.md"
+        ]
+      },
+      "sources": [
+        {
+          "type": "sec-filing",
+          "form": "10-K",
+          "periodEnd": "2025-12-31",
+          "filedAt": "2026-02-23",
+          "accession": "0001628280-26-010336",
+          "url": "https://www.sec.gov/Archives/edgar/data/1212545/000162828026010336/wal-20251231.htm",
+          "excerpt": "WAL is a bank holding company headquartered in Phoenix, Arizona, incorporated under the laws of the state of Delaware. WAL provides a full spectrum of customized loan, deposit, and treasury management capabilities, including funds transfer and other digital payment offerings through its wholly-owned banking subsidiary, WAB."
+        },
+        {
+          "type": "sec-submissions",
+          "url": "https://data.sec.gov/submissions/CIK0001212545.json",
+          "excerpt": "SIC 6022 State Commercial Banks"
+        }
+      ],
+      "availableAt": "2026-02-23",
+      "reviewedAt": "2026-12-30",
+      "reviewStatus": "candidate-primary-source-reviewed",
+      "filingSelectionNote": "Latest annual 10-K filed by the issuer."
+    }
+  ]
+}

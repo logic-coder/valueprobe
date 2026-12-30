@@ -1,5 +1,7 @@
 # V4 优先队列美国 8 条 B2 机器首轮覆盖（2026-12-30）
 
+> 后续（2026-12-30）：B1 候选复核已完成，这 8 条按原始 10-K 与既有 INDUSTRY_EVIDENCE 均为 `verified-route` / residual-income；本页的 B1 pending 为上一阶段状态，B2 缺口未变。见 [V4_PRIORITY_US8_B1_REVIEW_2026-12-30.md](V4_PRIORITY_US8_B1_REVIEW_2026-12-30.md)。
+
 状态：**这是持续目标中的首轮机器覆盖，不是完成态。** B1 原文复核尚待进行；B2 只使用首报 companyfacts 中的可选标签，没有人工组件 overlay。公开批次、政策哈希、公开数值和暂停信号均未改变；本批不恢复撤下估值，不推送、不部署。
 
 当前目标：继续推进 M1/P0-B 优先队列权益桥覆盖。优先队列 60 条中有 29 条 residual-income 待补 B2：8 条美国挂牌、21 条港股或 A 股挂牌。本轮先做 8 条美国挂牌的 B1/B2 起点。
@@ -64,4 +66,3 @@ B1 状态：全部 8 条均为 `pending-primary-source-review`。SIC 和现有�
 - 本批新增 **6 项**测试；`npm run research:check` 退出 **0**（432 个证据文件、`issues:0`）；`npm run research:v4:priority-us8-b2-shadow:check`、B1/B2 银行证据影子检查和旧 B1/B2 影子检查均通过。
 - 公开指纹保持不变：批次 `571bc304…`，工件 SHA-256 `7e15e767…`，manifest `47124dc3…`，signals `17d0264d…`；政策哈希仍 `04c9ce77…`；929 有值 / 190 拒估 / 8 条撤下；信号暂停（当前 0 / 参考 39）。
 - 本轮未改 UI 或公开数据，未重跑 Playwright/上传门禁。
-
