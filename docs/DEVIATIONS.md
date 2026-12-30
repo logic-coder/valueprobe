@@ -1351,3 +1351,16 @@ SYF companyfacts FinitelivedIntangibleAssetsAcquired1有2016–25十年 values 1
 本轮输入与记录：[priority-us8-equity-components-2026-12-30.json](../scripts/research/v4-evidence/priority-us8-equity-components-2026-12-30.json)、[v4-priority-us8-b2-components-shadow-2026-12-30.json](evidence/v4-priority-us8-b2-components-shadow-2026-12-30.json)、[V4_PRIORITY_US8_B2_COMPONENTS_2026-12-30.md](V4_PRIORITY_US8_B2_COMPONENTS_2026-12-30.md)、测试 [v4-priority-us8-b2-components-shadow.test.js](../tests/unit/v4-priority-us8-b2-components-shadow.test.js)（6 项）。
 
 **验证。** `npm run verify` 退出 0（168 个文件 / 1375 项测试；test:real 17/17；数据门、信号门、prospective/claim/bank 检查、smoke 均通过）；`npm run research:check` 退出 0（432 证据文件、issues:0）；B2 组件影子与旧 B2 机器台账复算均通过。公开批次/政策哈希/覆盖/信号均未变；本轮未改 UI，未重跑 Playwright/上传门禁。
+
+### D162 · 2026-12-30 优先队列美国 8 条 B2 组件第二阶段（AGNC）
+
+持续目标中的下一阶段。用 AGNC 原始 10-K 补 B2 组件，上一阶段台账保留不改。仍未改公开政策、公开数值、撤下名单或信号状态，未推送。
+
+- 合并资产负债表：Total stockholders’ equity `$12,393` 百万美元；Goodwill `$526` 百万美元；没有 NCI 行、没有无形资产行。
+- 优先股 GAAP 账面价值 `$1,968` 百万美元，aggregate liquidation preference `$2,033` 百万美元。公司自己的 net book value per common share `$9.35` / tangible `$8.88` 使用清算优先权与期末约 1,107.6 百万股（报表按 0.1 百万取整）；本候选使用优先股账面价值，并以 2026-01-31 封面精确 1,108,770,670 股计算：普通账面 `$9.4023`、有形账面 `$8.9279`。优先股应扣账面价值还是清算优先权保持为 open policy question，未在本轮作最终政策选择。
+- 候选桥：状态 `complete-with-date-disclosure`、`pointEstimateReady=false`（封面股数晚于期末）。当前 8 条美国标的中 sourceReviewed 4、sourcePending 4、complete 1、completeWithDateDisclosure 3、bookCompleteTangiblePending 3、incomplete 1、pointEstimateReady 1。
+- 仍待核：LNC（优先股/无形资产/NCI）、NLY（商誉/NCI 分摊）、RNR（可赎回 NCI/商誉/无形资产/EPS）、WAL（100,000 美元取整差异/NCI 分摊/封面股数）。
+
+证据：[priority-us8-agnc-equity-components-2026-12-30.json](../scripts/research/v4-evidence/priority-us8-agnc-equity-components-2026-12-30.json)；影子台账：[v4-priority-us8-b2-components-stage2-shadow-2026-12-30.json](evidence/v4-priority-us8-b2-components-stage2-shadow-2026-12-30.json)；测试：[v4-priority-us8-b2-components-stage2-shadow.test.js](../tests/unit/v4-priority-us8-b2-components-stage2-shadow.test.js)（5 项）；记录：[V4_PRIORITY_US8_B2_COMPONENTS_STAGE2_2026-12-30.md](V4_PRIORITY_US8_B2_COMPONENTS_STAGE2_2026-12-30.md)。
+
+**验证。** `npm run verify` 退出 0（169 个文件 / 1380 项测试；test:real 17/17；数据门、信号门、prospective/claim/bank 检查、smoke 均通过）；`npm run research:check` 退出 0（432 证据文件、issues:0）；第二阶段与第一阶段影子复算均通过。未改 UI，未重跑 Playwright/上传门禁。

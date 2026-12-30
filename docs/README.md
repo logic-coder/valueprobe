@@ -23,6 +23,7 @@
 | [V4_PRIORITY_US8_B2_MACHINE_PASS_2026-12-30.md](V4_PRIORITY_US8_B2_MACHINE_PASS_2026-12-30.md) | 优先队列 8 条美国 residual-income 标的的 B2 机器首轮：0 条可点估、6 条有形待核、2 条不完整；B1 原文复核与缺口原表后续进行 | 继续处理 B2 缺口与 B1 发行人业务证据的人 |
 | [V4_PRIORITY_US8_B1_REVIEW_2026-12-30.md](V4_PRIORITY_US8_B1_REVIEW_2026-12-30.md) | 优先队列美国 8 条 B1 候选复核：原始 10-K 业务证据与既有行业证据一致，8 条 verified residual-income；B2 缺口仍开放 | 复核 B1 业务/模型证据和 B2 下一步的人 |
 | [V4_PRIORITY_US8_B2_COMPONENTS_2026-12-30.md](V4_PRIORITY_US8_B2_COMPONENTS_2026-12-30.md) | B2 来源组件推进：ARCC、JXN、SYF 已按原文 10-K 补组件；JXN 候选 complete，ARCC/SYF 受封面股数日期限制；其余 5 家待核 | 复核 B2 组件、点估候选边界和下一轮对账的人 |
+| [V4_PRIORITY_US8_B2_COMPONENTS_STAGE2_2026-12-30.md](V4_PRIORITY_US8_B2_COMPONENTS_STAGE2_2026-12-30.md) | B2 来源组件第二阶段：AGNC 补入优先股/商誉/无 NCI/无无形资产与封面股数；保留账面与清算优先权口径问题，8 条中 4 条已复核 | 继续核对剩余 LNC、NLY、RNR、WAL 的人 |
 | [V4_PROFESSIONAL_CONTENT_PROGRAM_CLOSEOUT_2026-12-25.md](V4_PROFESSIONAL_CONTENT_PROGRAM_CLOSEOUT_2026-12-25.md) | 2026-12-25 专业内容升级关闭审计：五层诊断、契约边界、最终工件/验证与未解决项 | 读整体交付与剩余风险的人 |
 | [V4_CURRENT_CANDIDATE_PROSPECTIVE_PREREGISTRATION_2026-12-25.md](V4_CURRENT_CANDIDATE_PROSPECTIVE_PREREGISTRATION_2026-12-25.md) | 当前候选的新前瞻预注册：1010 条未读结果样本，比较覆盖预读 −608（门限 −39），停止而非通过 | 复核发布边界的人 |
 | [V4_COVERAGE_GAP_2026-12-25.md](V4_COVERAGE_GAP_2026-12-25.md) | 比较覆盖缺口上限审计：全样本 164/733 不可由数据修补；但 residual-income 金融子模型 71 行预读门通过，需另立子模型协议 | 评审候选设计的人 |
