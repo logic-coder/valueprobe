@@ -1338,3 +1338,16 @@ SYF companyfacts FinitelivedIntangibleAssetsAcquired1有2016–25十年 values 1
 新增 B1 影子台账 [v4-priority-us8-b1-shadow-2026-12-30.json](evidence/v4-priority-us8-b1-shadow-2026-12-30.json)（8 条 verified、0 条 pending）与测试 [v4-priority-us8-b1-shadow.test.js](../tests/unit/v4-priority-us8-b1-shadow.test.js)（5 项）。这不改变 B2 机器 pass 的 0/8 可点估、6 条有形待核、2 条不完整，也不解除任何公开资格限制。B1 核验与 B2 缺口分别记录，目标继续保持进行中。
 
 **验证。** `npm run verify` 退出 0（167 个文件 / 1369 项测试；test:real 17/17；数据门、信号门、prospective/claim/bank 检查、smoke 均通过）；`npm run research:check` 退出 0（432 证据文件、issues:0）；US8 B1/B2 影子复算均通过。政策哈希仍 `04c9ce77…`、批次仍 `571bc304…`、公开覆盖仍 929/190/8、信号暂停（当前 0 / 参考 39）；未改 UI，未重跑 Playwright/上传门禁。记录见 [V4_PRIORITY_US8_B1_REVIEW_2026-12-30.md](V4_PRIORITY_US8_B1_REVIEW_2026-12-30.md)。
+
+### D161 · 2026-12-30 优先队列美国 8 条 B2 组件推进（ARCC / JXN / SYF）
+
+持续目标中的 B2 来源组件阶段。用原始 10-K 为 ARCC、JXN、SYF 补组件；B1 的 8 条 verified-route 结论不变。仍未改公开政策、公开数值、撤下名单或信号状态，未推送。
+
+- **JXN**：优先股 533 百万美元、NCI 389 百万美元、Total shareholders’ equity 9,953 百万美元、Total equity 10,342 百万美元；合并资产负债表没有 goodwill 或 intangible assets 行；期末普通股 66,825,632 股（精确）。候选桥给出母公司普通股权益 9,420 百万美元、普通账面和有形账面均为 140.9639 美元/股，B2 状态 complete、候选 `pointEstimateReady=true`。
+- **ARCC**：合并资产负债表没有优先股、NCI、goodwill 或无形资产；Total stockholders’ equity 14,318 百万美元，公司 Net asset value per share 19.94 美元；期末股数按百万列示（718 百万），使用 10-K 封面 2026-01-29 的精确 718,022,845 股。B2 状态 complete-with-date-disclosure，普通账面和有形账面 19.9409 美元/股，候选 `pointEstimateReady=false`。
+- **SYF**：优先股 1,222 百万美元、商誉 1,363 百万美元、无形资产 1,255 百万美元、无 NCI；普通股权益 15,544 百万美元、有形普通股权益 12,926 百万美元；使用 10-K 封面 2026-01-30 的精确 347,596,279 股（资产负债表为 347 百万取整）。B2 状态 complete-with-date-disclosure，普通账面 44.7185、有形账面 37.1868 美元/股，候选 `pointEstimateReady=false`。
+- 剩余 AGNC、LNC、NLY、RNR、WAL 仍待原始 10-K 组件与对账；公开比较不得利用这些候选值，激活仍需新政策版本与独立复核。
+
+本轮输入与记录：[priority-us8-equity-components-2026-12-30.json](../scripts/research/v4-evidence/priority-us8-equity-components-2026-12-30.json)、[v4-priority-us8-b2-components-shadow-2026-12-30.json](evidence/v4-priority-us8-b2-components-shadow-2026-12-30.json)、[V4_PRIORITY_US8_B2_COMPONENTS_2026-12-30.md](V4_PRIORITY_US8_B2_COMPONENTS_2026-12-30.md)、测试 [v4-priority-us8-b2-components-shadow.test.js](../tests/unit/v4-priority-us8-b2-components-shadow.test.js)（6 项）。
+
+**验证。** `npm run verify` 退出 0（168 个文件 / 1375 项测试；test:real 17/17；数据门、信号门、prospective/claim/bank 检查、smoke 均通过）；`npm run research:check` 退出 0（432 证据文件、issues:0）；B2 组件影子与旧 B2 机器台账复算均通过。公开批次/政策哈希/覆盖/信号均未变；本轮未改 UI，未重跑 Playwright/上传门禁。
