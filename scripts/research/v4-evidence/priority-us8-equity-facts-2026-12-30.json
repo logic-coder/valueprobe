@@ -1,0 +1,3380 @@
+{
+  "schemaVersion": 1,
+  "role": "valueprobe-priority-us8-equity-source-facts",
+  "generatedAt": "2026-12-30",
+  "decisionDate": "2026-12-30",
+  "entries": [
+    {
+      "symbol": "NASDAQ:AGNC",
+      "ticker": "AGNC",
+      "cik": "0001423689",
+      "issuer": "AGNC INVESTMENT CORP.",
+      "currency": "USD",
+      "source": {
+        "companyfactsUrl": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001423689.json",
+        "companyfactsSha256": "ace02570a35d1017205a697e31e52976b2b527a2ad4819e22efc31b5918fabda",
+        "fetchedAt": "2026-12-30",
+        "selection": "us-gaap 10-K/10-K/A rows with end on or after 2024-01-01 and filed on or before 2026-12-30; dei cover-share rows from 10-K/10-K/A filings from 2024 onward"
+      },
+      "companyfacts": {
+        "cik": 1423689,
+        "entityName": "AGNC INVESTMENT CORP.",
+        "facts": {
+          "us-gaap": {
+            "StockholdersEquity": {
+              "label": "Stockholders' Equity Attributable to Parent",
+              "units": {
+                "USD": [
+                  {
+                    "end": "2024-12-31",
+                    "val": 9762000000,
+                    "accn": "0001423689-25-000007",
+                    "fy": 2024,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2025-02-21"
+                  },
+                  {
+                    "end": "2024-12-31",
+                    "val": 9762000000,
+                    "accn": "0001423689-26-000043",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-23"
+                  },
+                  {
+                    "end": "2025-12-31",
+                    "val": 12393000000,
+                    "accn": "0001423689-26-000043",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-23"
+                  }
+                ]
+              }
+            },
+            "PreferredStockValue": {
+              "label": "Preferred Stock, Value, Issued",
+              "units": {
+                "USD": [
+                  {
+                    "end": "2024-12-31",
+                    "val": 1634000000,
+                    "accn": "0001423689-25-000007",
+                    "fy": 2024,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2025-02-21"
+                  },
+                  {
+                    "end": "2024-12-31",
+                    "val": 1634000000,
+                    "accn": "0001423689-26-000043",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-23",
+                    "frame": "CY2024Q4I"
+                  },
+                  {
+                    "end": "2025-12-31",
+                    "val": 1968000000,
+                    "accn": "0001423689-26-000043",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-23"
+                  }
+                ]
+              }
+            },
+            "Goodwill": {
+              "label": "Goodwill",
+              "units": {
+                "USD": [
+                  {
+                    "end": "2024-12-31",
+                    "val": 526000000,
+                    "accn": "0001423689-25-000007",
+                    "fy": 2024,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2025-02-21",
+                    "frame": "CY2024Q4I"
+                  },
+                  {
+                    "end": "2025-12-31",
+                    "val": 526000000,
+                    "accn": "0001423689-26-000043",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-23",
+                    "frame": "CY2025Q4I"
+                  }
+                ]
+              }
+            },
+            "CommonStockSharesOutstanding": {
+              "label": "Common Stock, Shares, Outstanding",
+              "units": {
+                "shares": [
+                  {
+                    "end": "2024-12-31",
+                    "val": 897400000,
+                    "accn": "0001423689-25-000007",
+                    "fy": 2024,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2025-02-21"
+                  },
+                  {
+                    "end": "2024-12-31",
+                    "val": 897400000,
+                    "accn": "0001423689-26-000043",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-23",
+                    "frame": "CY2024Q4I"
+                  },
+                  {
+                    "end": "2025-12-31",
+                    "val": 1107600000,
+                    "accn": "0001423689-26-000043",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-23"
+                  }
+                ]
+              }
+            },
+            "WeightedAverageNumberOfSharesOutstandingBasic": {
+              "label": "Weighted Average Number of Shares Outstanding, Basic",
+              "units": {
+                "shares": [
+                  {
+                    "start": "2024-01-01",
+                    "end": "2024-12-31",
+                    "val": 783400000,
+                    "accn": "0001423689-25-000007",
+                    "fy": 2024,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2025-02-21"
+                  },
+                  {
+                    "start": "2024-01-01",
+                    "end": "2024-12-31",
+                    "val": 783400000,
+                    "accn": "0001423689-26-000043",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-23",
+                    "frame": "CY2024"
+                  },
+                  {
+                    "start": "2025-01-01",
+                    "end": "2025-12-31",
+                    "val": 1020000000,
+                    "accn": "0001423689-26-000043",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-23",
+                    "frame": "CY2025"
+                  }
+                ]
+              }
+            },
+            "WeightedAverageNumberOfDilutedSharesOutstanding": {
+              "label": "Weighted Average Number of Shares Outstanding, Diluted",
+              "units": {
+                "shares": [
+                  {
+                    "start": "2024-01-01",
+                    "end": "2024-12-31",
+                    "val": 786000000,
+                    "accn": "0001423689-25-000007",
+                    "fy": 2024,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2025-02-21"
+                  },
+                  {
+                    "start": "2024-01-01",
+                    "end": "2024-12-31",
+                    "val": 786000000,
+                    "accn": "0001423689-26-000043",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-23",
+                    "frame": "CY2024"
+                  },
+                  {
+                    "start": "2025-01-01",
+                    "end": "2025-12-31",
+                    "val": 1023700000,
+                    "accn": "0001423689-26-000043",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-23",
+                    "frame": "CY2025"
+                  }
+                ]
+              }
+            },
+            "EarningsPerShareBasic": {
+              "label": "Earnings Per Share, Basic",
+              "units": {
+                "USD/shares": [
+                  {
+                    "start": "2024-01-01",
+                    "end": "2024-12-31",
+                    "val": 0.93,
+                    "accn": "0001423689-25-000007",
+                    "fy": 2024,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2025-02-21"
+                  },
+                  {
+                    "start": "2024-01-01",
+                    "end": "2024-12-31",
+                    "val": 0.93,
+                    "accn": "0001423689-26-000043",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-23",
+                    "frame": "CY2024"
+                  },
+                  {
+                    "start": "2025-01-01",
+                    "end": "2025-12-31",
+                    "val": 1.48,
+                    "accn": "0001423689-26-000043",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-23",
+                    "frame": "CY2025"
+                  }
+                ]
+              }
+            },
+            "EarningsPerShareDiluted": {
+              "label": "Earnings Per Share, Diluted",
+              "units": {
+                "USD/shares": [
+                  {
+                    "start": "2024-01-01",
+                    "end": "2024-12-31",
+                    "val": 0.93,
+                    "accn": "0001423689-25-000007",
+                    "fy": 2024,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2025-02-21"
+                  },
+                  {
+                    "start": "2024-01-01",
+                    "end": "2024-12-31",
+                    "val": 0.93,
+                    "accn": "0001423689-26-000043",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-23",
+                    "frame": "CY2024"
+                  },
+                  {
+                    "start": "2025-01-01",
+                    "end": "2025-12-31",
+                    "val": 1.47,
+                    "accn": "0001423689-26-000043",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-23",
+                    "frame": "CY2025"
+                  }
+                ]
+              }
+            },
+            "NetIncomeLossAvailableToCommonStockholdersBasic": {
+              "label": "Net Income (Loss) Available to Common Stockholders, Basic",
+              "units": {
+                "USD": [
+                  {
+                    "start": "2024-01-01",
+                    "end": "2024-12-31",
+                    "val": 731000000,
+                    "accn": "0001423689-25-000007",
+                    "fy": 2024,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2025-02-21"
+                  },
+                  {
+                    "start": "2024-01-01",
+                    "end": "2024-12-31",
+                    "val": 731000000,
+                    "accn": "0001423689-26-000043",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-23",
+                    "frame": "CY2024"
+                  },
+                  {
+                    "start": "2025-01-01",
+                    "end": "2025-12-31",
+                    "val": 1509000000,
+                    "accn": "0001423689-26-000043",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-23",
+                    "frame": "CY2025"
+                  }
+                ]
+              }
+            }
+          },
+          "dei": {
+            "EntityCommonStockSharesOutstanding": {
+              "label": "Entity Common Stock, Shares Outstanding",
+              "units": {
+                "shares": [
+                  {
+                    "end": "2024-01-31",
+                    "val": 695015141,
+                    "accn": "0001423689-24-000005",
+                    "fy": 2023,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2024-02-22",
+                    "frame": "CY2023Q4I"
+                  },
+                  {
+                    "end": "2025-01-31",
+                    "val": 900421216,
+                    "accn": "0001423689-25-000007",
+                    "fy": 2024,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2025-02-21",
+                    "frame": "CY2024Q4I"
+                  },
+                  {
+                    "end": "2026-01-31",
+                    "val": 1108770670,
+                    "accn": "0001423689-26-000043",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-23",
+                    "frame": "CY2025Q4I"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "symbol": "NASDAQ:ARCC",
+      "ticker": "ARCC",
+      "cik": "0001287750",
+      "issuer": "ARES CAPITAL CORP",
+      "currency": "USD",
+      "source": {
+        "companyfactsUrl": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001287750.json",
+        "companyfactsSha256": "4f5ec9f8e9dabb99818f7825fa8701428579424a26dfc71aea958fff78505ec7",
+        "fetchedAt": "2026-12-30",
+        "selection": "us-gaap 10-K/10-K/A rows with end on or after 2024-01-01 and filed on or before 2026-12-30; dei cover-share rows from 10-K/10-K/A filings from 2024 onward"
+      },
+      "companyfacts": {
+        "cik": "0001287750",
+        "entityName": "ARES CAPITAL CORP",
+        "facts": {
+          "us-gaap": {
+            "StockholdersEquity": {
+              "label": "Stockholders' Equity Attributable to Parent",
+              "units": {
+                "USD": [
+                  {
+                    "end": "2024-12-31",
+                    "val": 13355000000,
+                    "accn": "0001287750-25-000007",
+                    "fy": 2024,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2025-02-05"
+                  },
+                  {
+                    "end": "2024-12-31",
+                    "val": 13355000000,
+                    "accn": "0001287750-26-000006",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-04"
+                  },
+                  {
+                    "end": "2025-12-31",
+                    "val": 14318000000,
+                    "accn": "0001287750-26-000006",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-04"
+                  }
+                ]
+              }
+            },
+            "CommonStockSharesOutstanding": {
+              "label": "Common Stock, Shares, Outstanding",
+              "units": {
+                "shares": [
+                  {
+                    "end": "2024-12-31",
+                    "val": 672000000,
+                    "accn": "0001287750-25-000007",
+                    "fy": 2024,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2025-02-05"
+                  },
+                  {
+                    "end": "2024-12-31",
+                    "val": 672000000,
+                    "accn": "0001287750-26-000006",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-04",
+                    "frame": "CY2024Q4I"
+                  },
+                  {
+                    "end": "2025-12-31",
+                    "val": 718000000,
+                    "accn": "0001287750-26-000006",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-04"
+                  }
+                ]
+              }
+            },
+            "WeightedAverageNumberOfSharesOutstandingBasic": {
+              "label": "Weighted Average Number of Shares Outstanding, Basic",
+              "units": {
+                "shares": [
+                  {
+                    "start": "2024-01-01",
+                    "end": "2024-12-31",
+                    "val": 624000000,
+                    "accn": "0001287750-25-000007",
+                    "fy": 2024,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2025-02-05"
+                  },
+                  {
+                    "start": "2024-01-01",
+                    "end": "2024-12-31",
+                    "val": 624000000,
+                    "accn": "0001287750-26-000006",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-04",
+                    "frame": "CY2024"
+                  },
+                  {
+                    "start": "2025-01-01",
+                    "end": "2025-12-31",
+                    "val": 699000000,
+                    "accn": "0001287750-26-000006",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-04",
+                    "frame": "CY2025"
+                  }
+                ]
+              }
+            },
+            "WeightedAverageNumberOfDilutedSharesOutstanding": {
+              "label": "Weighted Average Number of Shares Outstanding, Diluted",
+              "units": {
+                "shares": [
+                  {
+                    "start": "2024-01-01",
+                    "end": "2024-12-31",
+                    "val": 624000000,
+                    "accn": "0001287750-25-000007",
+                    "fy": 2024,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2025-02-05"
+                  },
+                  {
+                    "start": "2024-01-01",
+                    "end": "2024-12-31",
+                    "val": 624000000,
+                    "accn": "0001287750-26-000006",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-04",
+                    "frame": "CY2024"
+                  },
+                  {
+                    "start": "2025-01-01",
+                    "end": "2025-12-31",
+                    "val": 699000000,
+                    "accn": "0001287750-26-000006",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-04",
+                    "frame": "CY2025"
+                  }
+                ]
+              }
+            },
+            "EarningsPerShareBasic": {
+              "label": "Earnings Per Share, Basic",
+              "units": {
+                "USD/shares": [
+                  {
+                    "start": "2024-01-01",
+                    "end": "2024-12-31",
+                    "val": 2.44,
+                    "accn": "0001287750-25-000007",
+                    "fy": 2024,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2025-02-05"
+                  },
+                  {
+                    "start": "2024-01-01",
+                    "end": "2024-12-31",
+                    "val": 2.44,
+                    "accn": "0001287750-26-000006",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-04",
+                    "frame": "CY2024"
+                  },
+                  {
+                    "start": "2025-01-01",
+                    "end": "2025-12-31",
+                    "val": 1.86,
+                    "accn": "0001287750-26-000006",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-04",
+                    "frame": "CY2025"
+                  }
+                ]
+              }
+            },
+            "EarningsPerShareDiluted": {
+              "label": "Earnings Per Share, Diluted",
+              "units": {
+                "USD/shares": [
+                  {
+                    "start": "2024-01-01",
+                    "end": "2024-12-31",
+                    "val": 2.44,
+                    "accn": "0001287750-25-000007",
+                    "fy": 2024,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2025-02-05"
+                  },
+                  {
+                    "start": "2024-01-01",
+                    "end": "2024-12-31",
+                    "val": 2.44,
+                    "accn": "0001287750-26-000006",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-04",
+                    "frame": "CY2024"
+                  },
+                  {
+                    "start": "2025-01-01",
+                    "end": "2025-12-31",
+                    "val": 1.86,
+                    "accn": "0001287750-26-000006",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-04",
+                    "frame": "CY2025"
+                  }
+                ]
+              }
+            },
+            "NetIncomeLossAvailableToCommonStockholdersDiluted": {
+              "label": "Net Income (Loss) Available to Common Stockholders, Diluted",
+              "units": {
+                "USD": [
+                  {
+                    "start": "2024-01-01",
+                    "end": "2024-12-31",
+                    "val": 1522000000,
+                    "accn": "0001287750-25-000007",
+                    "fy": 2024,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2025-02-05"
+                  },
+                  {
+                    "start": "2024-01-01",
+                    "end": "2024-12-31",
+                    "val": 1522000000,
+                    "accn": "0001287750-26-000006",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-04",
+                    "frame": "CY2024"
+                  },
+                  {
+                    "start": "2025-01-01",
+                    "end": "2025-12-31",
+                    "val": 1299000000,
+                    "accn": "0001287750-26-000006",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-04",
+                    "frame": "CY2025"
+                  }
+                ]
+              }
+            }
+          },
+          "dei": {
+            "EntityCommonStockSharesOutstanding": {
+              "label": "Entity Common Stock, Shares Outstanding",
+              "units": {
+                "shares": [
+                  {
+                    "end": "2024-02-01",
+                    "val": 582311109,
+                    "accn": "0001287750-24-000011",
+                    "fy": 2023,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2024-02-07",
+                    "frame": "CY2023Q4I"
+                  },
+                  {
+                    "end": "2024-03-20",
+                    "val": 606777220,
+                    "accn": "0001287750-24-000014",
+                    "fy": 2023,
+                    "fp": "FY",
+                    "form": "10-K/A",
+                    "filed": "2024-03-22",
+                    "frame": "CY2024Q1I"
+                  },
+                  {
+                    "end": "2025-01-28",
+                    "val": 671481609,
+                    "accn": "0001287750-25-000007",
+                    "fy": 2024,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2025-02-05",
+                    "frame": "CY2024Q4I"
+                  },
+                  {
+                    "end": "2025-03-20",
+                    "val": 684478489,
+                    "accn": "0001287750-25-000012",
+                    "fy": 2024,
+                    "fp": "FY",
+                    "form": "10-K/A",
+                    "filed": "2025-03-24",
+                    "frame": "CY2025Q1I"
+                  },
+                  {
+                    "end": "2026-01-29",
+                    "val": 718022845,
+                    "accn": "0001287750-26-000006",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-04",
+                    "frame": "CY2025Q4I"
+                  },
+                  {
+                    "end": "2026-03-20",
+                    "val": 718022845,
+                    "accn": "0001628280-26-020560",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K/A",
+                    "filed": "2026-03-23",
+                    "frame": "CY2026Q1I"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "symbol": "NYSE:JXN",
+      "ticker": "JXN",
+      "cik": "0001822993",
+      "issuer": "Jackson Financial Inc.",
+      "currency": "USD",
+      "source": {
+        "companyfactsUrl": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001822993.json",
+        "companyfactsSha256": "3fb7fac2bdfce6475a65c0a3ca2a09774cbcbf1abc9e5f2f6b44e04736e9cf79",
+        "fetchedAt": "2026-12-30",
+        "selection": "us-gaap 10-K/10-K/A rows with end on or after 2024-01-01 and filed on or before 2026-12-30; dei cover-share rows from 10-K/10-K/A filings from 2024 onward"
+      },
+      "companyfacts": {
+        "cik": 1822993,
+        "entityName": "Jackson Financial Inc.",
+        "facts": {
+          "us-gaap": {
+            "StockholdersEquity": {
+              "label": "Stockholders' Equity Attributable to Parent",
+              "units": {
+                "USD": [
+                  {
+                    "end": "2024-12-31",
+                    "val": 9764000000,
+                    "accn": "0001822993-25-000011",
+                    "fy": 2024,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2025-02-26"
+                  },
+                  {
+                    "end": "2024-12-31",
+                    "val": 9764000000,
+                    "accn": "0001822993-26-000022",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-24",
+                    "frame": "CY2024Q4I"
+                  },
+                  {
+                    "end": "2025-12-31",
+                    "val": 9953000000,
+                    "accn": "0001822993-26-000022",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-24"
+                  }
+                ]
+              }
+            },
+            "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest": {
+              "label": "Stockholders' Equity, Including Portion Attributable to Noncontrolling Interest",
+              "units": {
+                "USD": [
+                  {
+                    "end": "2024-12-31",
+                    "val": 9982000000,
+                    "accn": "0001822993-25-000011",
+                    "fy": 2024,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2025-02-26"
+                  },
+                  {
+                    "end": "2024-12-31",
+                    "val": 9982000000,
+                    "accn": "0001822993-26-000022",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-24"
+                  },
+                  {
+                    "end": "2025-12-31",
+                    "val": 10342000000,
+                    "accn": "0001822993-26-000022",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-24"
+                  }
+                ]
+              }
+            },
+            "MinorityInterest": {
+              "label": "Stockholders' Equity Attributable to Noncontrolling Interest",
+              "units": {
+                "USD": [
+                  {
+                    "end": "2024-12-31",
+                    "val": 218000000,
+                    "accn": "0001822993-25-000011",
+                    "fy": 2024,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2025-02-26"
+                  },
+                  {
+                    "end": "2024-12-31",
+                    "val": 218000000,
+                    "accn": "0001822993-26-000022",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-24",
+                    "frame": "CY2024Q4I"
+                  },
+                  {
+                    "end": "2025-12-31",
+                    "val": 389000000,
+                    "accn": "0001822993-26-000022",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-24"
+                  }
+                ]
+              }
+            },
+            "PreferredStockValue": {
+              "label": "Preferred Stock, Value, Issued",
+              "units": {
+                "USD": [
+                  {
+                    "end": "2024-12-31",
+                    "val": 533000000,
+                    "accn": "0001822993-25-000011",
+                    "fy": 2024,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2025-02-26"
+                  },
+                  {
+                    "end": "2024-12-31",
+                    "val": 533000000,
+                    "accn": "0001822993-26-000022",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-24",
+                    "frame": "CY2024Q4I"
+                  },
+                  {
+                    "end": "2025-12-31",
+                    "val": 533000000,
+                    "accn": "0001822993-26-000022",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-24"
+                  }
+                ]
+              }
+            },
+            "CommonStockSharesOutstanding": {
+              "label": "Common Stock, Shares, Outstanding",
+              "units": {
+                "shares": [
+                  {
+                    "end": "2024-12-31",
+                    "val": 73380643,
+                    "accn": "0001822993-25-000011",
+                    "fy": 2024,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2025-02-26"
+                  },
+                  {
+                    "end": "2024-12-31",
+                    "val": 73380643,
+                    "accn": "0001822993-26-000022",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-24",
+                    "frame": "CY2024Q4I"
+                  },
+                  {
+                    "end": "2025-12-31",
+                    "val": 66825632,
+                    "accn": "0001822993-26-000022",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-24"
+                  }
+                ]
+              }
+            },
+            "WeightedAverageNumberOfSharesOutstandingBasic": {
+              "label": "Weighted Average Number of Shares Outstanding, Basic",
+              "units": {
+                "shares": [
+                  {
+                    "start": "2024-01-01",
+                    "end": "2024-12-31",
+                    "val": 76049665,
+                    "accn": "0001822993-25-000011",
+                    "fy": 2024,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2025-02-26"
+                  },
+                  {
+                    "start": "2024-01-01",
+                    "end": "2024-12-31",
+                    "val": 76049665,
+                    "accn": "0001822993-26-000022",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-24",
+                    "frame": "CY2024"
+                  },
+                  {
+                    "start": "2025-01-01",
+                    "end": "2025-12-31",
+                    "val": 70978898,
+                    "accn": "0001822993-26-000022",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-24",
+                    "frame": "CY2025"
+                  }
+                ]
+              }
+            },
+            "WeightedAverageNumberOfDilutedSharesOutstanding": {
+              "label": "Weighted Average Number of Shares Outstanding, Diluted",
+              "units": {
+                "shares": [
+                  {
+                    "start": "2024-01-01",
+                    "end": "2024-12-31",
+                    "val": 76809387,
+                    "accn": "0001822993-25-000011",
+                    "fy": 2024,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2025-02-26"
+                  },
+                  {
+                    "start": "2024-01-01",
+                    "end": "2024-12-31",
+                    "val": 76809387,
+                    "accn": "0001822993-26-000022",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-24",
+                    "frame": "CY2024"
+                  },
+                  {
+                    "start": "2025-01-01",
+                    "end": "2025-12-31",
+                    "val": 71186069,
+                    "accn": "0001822993-26-000022",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-24",
+                    "frame": "CY2025"
+                  }
+                ]
+              }
+            },
+            "EarningsPerShareBasic": {
+              "label": "Earnings Per Share, Basic",
+              "units": {
+                "USD/shares": [
+                  {
+                    "start": "2024-01-01",
+                    "end": "2024-12-31",
+                    "val": 11.86,
+                    "accn": "0001822993-25-000011",
+                    "fy": 2024,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2025-02-26"
+                  },
+                  {
+                    "start": "2024-01-01",
+                    "end": "2024-12-31",
+                    "val": 11.86,
+                    "accn": "0001822993-26-000022",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-24",
+                    "frame": "CY2024"
+                  },
+                  {
+                    "start": "2025-01-01",
+                    "end": "2025-12-31",
+                    "val": -0.24,
+                    "accn": "0001822993-26-000022",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-24",
+                    "frame": "CY2025"
+                  }
+                ]
+              }
+            },
+            "EarningsPerShareDiluted": {
+              "label": "Earnings Per Share, Diluted",
+              "units": {
+                "USD/shares": [
+                  {
+                    "start": "2024-01-01",
+                    "end": "2024-12-31",
+                    "val": 11.74,
+                    "accn": "0001822993-25-000011",
+                    "fy": 2024,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2025-02-26"
+                  },
+                  {
+                    "start": "2024-01-01",
+                    "end": "2024-12-31",
+                    "val": 11.74,
+                    "accn": "0001822993-26-000022",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-24",
+                    "frame": "CY2024"
+                  },
+                  {
+                    "start": "2025-01-01",
+                    "end": "2025-12-31",
+                    "val": -0.24,
+                    "accn": "0001822993-26-000022",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-24",
+                    "frame": "CY2025"
+                  }
+                ]
+              }
+            },
+            "NetIncomeLossAvailableToCommonStockholdersBasic": {
+              "label": "Net Income (Loss) Available to Common Stockholders, Basic",
+              "units": {
+                "USD": [
+                  {
+                    "start": "2024-01-01",
+                    "end": "2024-12-31",
+                    "val": 902000000,
+                    "accn": "0001822993-25-000011",
+                    "fy": 2024,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2025-02-26"
+                  },
+                  {
+                    "start": "2024-01-01",
+                    "end": "2024-12-31",
+                    "val": 902000000,
+                    "accn": "0001822993-26-000022",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-24",
+                    "frame": "CY2024"
+                  },
+                  {
+                    "start": "2025-01-01",
+                    "end": "2025-12-31",
+                    "val": -17000000,
+                    "accn": "0001822993-26-000022",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-24",
+                    "frame": "CY2025"
+                  }
+                ]
+              }
+            },
+            "NetIncomeLossAvailableToCommonStockholdersDiluted": {
+              "label": "Net Income (Loss) Available to Common Stockholders, Diluted",
+              "units": {
+                "USD": [
+                  {
+                    "start": "2024-01-01",
+                    "end": "2024-12-31",
+                    "val": 902000000,
+                    "accn": "0001822993-25-000011",
+                    "fy": 2024,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2025-02-26"
+                  },
+                  {
+                    "start": "2024-01-01",
+                    "end": "2024-12-31",
+                    "val": 902000000,
+                    "accn": "0001822993-26-000022",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-24",
+                    "frame": "CY2024"
+                  },
+                  {
+                    "start": "2025-01-01",
+                    "end": "2025-12-31",
+                    "val": -17000000,
+                    "accn": "0001822993-26-000022",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-24",
+                    "frame": "CY2025"
+                  }
+                ]
+              }
+            }
+          },
+          "dei": {
+            "EntityCommonStockSharesOutstanding": {
+              "label": "Entity Common Stock, Shares Outstanding",
+              "units": {
+                "shares": [
+                  {
+                    "end": "2024-02-20",
+                    "val": 77412271,
+                    "accn": "0001822993-24-000009",
+                    "fy": 2023,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2024-02-28"
+                  },
+                  {
+                    "end": "2025-02-18",
+                    "val": 72646287,
+                    "accn": "0001822993-25-000011",
+                    "fy": 2024,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2025-02-26"
+                  },
+                  {
+                    "end": "2026-02-18",
+                    "val": 70681886,
+                    "accn": "0001822993-26-000022",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-24"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "symbol": "NYSE:LNC",
+      "ticker": "LNC",
+      "cik": "0000059558",
+      "issuer": "LINCOLN NATIONAL CORPORATION",
+      "currency": "USD",
+      "source": {
+        "companyfactsUrl": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000059558.json",
+        "companyfactsSha256": "ae2e12bff5c4c92835b182572ac9cfe63f0f0f543a392827cfe021c7be81affb",
+        "fetchedAt": "2026-12-30",
+        "selection": "us-gaap 10-K/10-K/A rows with end on or after 2024-01-01 and filed on or before 2026-12-30; dei cover-share rows from 10-K/10-K/A filings from 2024 onward"
+      },
+      "companyfacts": {
+        "cik": 59558,
+        "entityName": "LINCOLN NATIONAL CORPORATION",
+        "facts": {
+          "us-gaap": {
+            "StockholdersEquity": {
+              "label": "Stockholders' Equity Attributable to Parent",
+              "units": {
+                "USD": [
+                  {
+                    "end": "2024-12-31",
+                    "val": 8269000000,
+                    "accn": "0000059558-25-000023",
+                    "fy": 2024,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2025-02-21"
+                  },
+                  {
+                    "end": "2024-12-31",
+                    "val": 8269000000,
+                    "accn": "0000059558-26-000016",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-19",
+                    "frame": "CY2024Q4I"
+                  },
+                  {
+                    "end": "2025-12-31",
+                    "val": 10906000000,
+                    "accn": "0000059558-26-000016",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-19"
+                  }
+                ]
+              }
+            },
+            "Goodwill": {
+              "label": "Goodwill",
+              "units": {
+                "USD": [
+                  {
+                    "end": "2024-12-31",
+                    "val": 1144000000,
+                    "accn": "0000059558-25-000023",
+                    "fy": 2024,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2025-02-21"
+                  },
+                  {
+                    "end": "2024-12-31",
+                    "val": 1144000000,
+                    "accn": "0000059558-26-000016",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-19",
+                    "frame": "CY2024Q4I"
+                  },
+                  {
+                    "end": "2025-12-31",
+                    "val": 1144000000,
+                    "accn": "0000059558-26-000016",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-19"
+                  }
+                ]
+              }
+            },
+            "CommonStockSharesOutstanding": {
+              "label": "Common Stock, Shares, Outstanding",
+              "units": {
+                "shares": [
+                  {
+                    "end": "2024-12-31",
+                    "val": 170380646,
+                    "accn": "0000059558-25-000023",
+                    "fy": 2024,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2025-02-21"
+                  },
+                  {
+                    "end": "2024-12-31",
+                    "val": 170380646,
+                    "accn": "0000059558-26-000016",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-19"
+                  },
+                  {
+                    "end": "2025-12-31",
+                    "val": 190051477,
+                    "accn": "0000059558-26-000016",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-19"
+                  }
+                ]
+              }
+            },
+            "WeightedAverageNumberOfSharesOutstandingBasic": {
+              "label": "Weighted Average Number of Shares Outstanding, Basic",
+              "units": {
+                "shares": [
+                  {
+                    "start": "2024-01-01",
+                    "end": "2024-12-31",
+                    "val": 170597104,
+                    "accn": "0000059558-25-000023",
+                    "fy": 2024,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2025-02-21"
+                  },
+                  {
+                    "start": "2024-01-01",
+                    "end": "2024-12-31",
+                    "val": 170597104,
+                    "accn": "0000059558-26-000016",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-19",
+                    "frame": "CY2024"
+                  },
+                  {
+                    "start": "2025-01-01",
+                    "end": "2025-12-31",
+                    "val": 182674725,
+                    "accn": "0000059558-26-000016",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-19",
+                    "frame": "CY2025"
+                  }
+                ]
+              }
+            },
+            "WeightedAverageNumberOfDilutedSharesOutstanding": {
+              "label": "Weighted Average Number of Shares Outstanding, Diluted",
+              "units": {
+                "shares": [
+                  {
+                    "start": "2024-01-01",
+                    "end": "2024-12-31",
+                    "val": 173080425,
+                    "accn": "0000059558-25-000023",
+                    "fy": 2024,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2025-02-21"
+                  },
+                  {
+                    "start": "2024-01-01",
+                    "end": "2024-12-31",
+                    "val": 173080425,
+                    "accn": "0000059558-26-000016",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-19",
+                    "frame": "CY2024"
+                  },
+                  {
+                    "start": "2025-01-01",
+                    "end": "2025-12-31",
+                    "val": 186062087,
+                    "accn": "0000059558-26-000016",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-19",
+                    "frame": "CY2025"
+                  }
+                ]
+              }
+            },
+            "EarningsPerShareBasic": {
+              "label": "Earnings Per Share, Basic",
+              "units": {
+                "USD/shares": [
+                  {
+                    "start": "2024-01-01",
+                    "end": "2024-12-31",
+                    "val": 18.66,
+                    "accn": "0000059558-25-000023",
+                    "fy": 2024,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2025-02-21"
+                  },
+                  {
+                    "start": "2024-01-01",
+                    "end": "2024-12-31",
+                    "val": 18.66,
+                    "accn": "0000059558-26-000016",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-19",
+                    "frame": "CY2024"
+                  },
+                  {
+                    "start": "2025-01-01",
+                    "end": "2025-12-31",
+                    "val": 5.94,
+                    "accn": "0000059558-26-000016",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-19",
+                    "frame": "CY2025"
+                  }
+                ]
+              }
+            },
+            "EarningsPerShareDiluted": {
+              "label": "Earnings Per Share, Diluted",
+              "units": {
+                "USD/shares": [
+                  {
+                    "start": "2024-01-01",
+                    "end": "2024-12-31",
+                    "val": 18.41,
+                    "accn": "0000059558-25-000023",
+                    "fy": 2024,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2025-02-21"
+                  },
+                  {
+                    "start": "2024-01-01",
+                    "end": "2024-12-31",
+                    "val": 18.41,
+                    "accn": "0000059558-26-000016",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-19",
+                    "frame": "CY2024"
+                  },
+                  {
+                    "start": "2025-01-01",
+                    "end": "2025-12-31",
+                    "val": 5.83,
+                    "accn": "0000059558-26-000016",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-19",
+                    "frame": "CY2025"
+                  }
+                ]
+              }
+            },
+            "NetIncomeLossAvailableToCommonStockholdersBasic": {
+              "label": "Net Income (Loss) Available to Common Stockholders, Basic",
+              "units": {
+                "USD": [
+                  {
+                    "start": "2024-01-01",
+                    "end": "2024-12-31",
+                    "val": 3184000000,
+                    "accn": "0000059558-25-000023",
+                    "fy": 2024,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2025-02-21"
+                  },
+                  {
+                    "start": "2024-01-01",
+                    "end": "2024-12-31",
+                    "val": 3184000000,
+                    "accn": "0000059558-26-000016",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-19",
+                    "frame": "CY2024"
+                  },
+                  {
+                    "start": "2025-01-01",
+                    "end": "2025-12-31",
+                    "val": 1086000000,
+                    "accn": "0000059558-26-000016",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-19",
+                    "frame": "CY2025"
+                  }
+                ]
+              }
+            },
+            "NetIncomeLossAvailableToCommonStockholdersDiluted": {
+              "label": "Net Income (Loss) Available to Common Stockholders, Diluted",
+              "units": {
+                "USD": [
+                  {
+                    "start": "2024-01-01",
+                    "end": "2024-12-31",
+                    "val": 3187000000,
+                    "accn": "0000059558-25-000023",
+                    "fy": 2024,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2025-02-21"
+                  },
+                  {
+                    "start": "2024-01-01",
+                    "end": "2024-12-31",
+                    "val": 3187000000,
+                    "accn": "0000059558-26-000016",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-19",
+                    "frame": "CY2024"
+                  },
+                  {
+                    "start": "2025-01-01",
+                    "end": "2025-12-31",
+                    "val": 1086000000,
+                    "accn": "0000059558-26-000016",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-19",
+                    "frame": "CY2025"
+                  }
+                ]
+              }
+            }
+          },
+          "dei": {
+            "EntityCommonStockSharesOutstanding": {
+              "label": "Entity Common Stock, Shares Outstanding",
+              "units": {
+                "shares": [
+                  {
+                    "end": "2024-02-16",
+                    "val": 169668780,
+                    "accn": "0000059558-24-000013",
+                    "fy": 2023,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2024-02-22"
+                  },
+                  {
+                    "end": "2025-02-13",
+                    "val": 170403822,
+                    "accn": "0000059558-25-000023",
+                    "fy": 2024,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2025-02-21",
+                    "frame": "CY2024Q4I"
+                  },
+                  {
+                    "end": "2026-02-12",
+                    "val": 190090406,
+                    "accn": "0000059558-26-000016",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-19",
+                    "frame": "CY2025Q4I"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "symbol": "NYSE:NLY",
+      "ticker": "NLY",
+      "cik": "0001043219",
+      "issuer": "ANNALY CAPITAL MANAGEMENT INC",
+      "currency": "USD",
+      "source": {
+        "companyfactsUrl": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001043219.json",
+        "companyfactsSha256": "ff60294aec901c97e386b080cd397cf1c2822af961d599ff813db62c141a68c4",
+        "fetchedAt": "2026-12-30",
+        "selection": "us-gaap 10-K/10-K/A rows with end on or after 2024-01-01 and filed on or before 2026-12-30; dei cover-share rows from 10-K/10-K/A filings from 2024 onward"
+      },
+      "companyfacts": {
+        "cik": 1043219,
+        "entityName": "ANNALY CAPITAL MANAGEMENT INC",
+        "facts": {
+          "us-gaap": {
+            "StockholdersEquity": {
+              "label": "Stockholders' Equity Attributable to Parent",
+              "units": {
+                "USD": [
+                  {
+                    "end": "2024-12-31",
+                    "val": 12609241000,
+                    "accn": "0001628280-25-005451",
+                    "fy": 2024,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2025-02-13"
+                  },
+                  {
+                    "end": "2024-12-31",
+                    "val": 12609241000,
+                    "accn": "0001043219-26-000013",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-12",
+                    "frame": "CY2024Q4I"
+                  },
+                  {
+                    "end": "2025-12-31",
+                    "val": 16090772000,
+                    "accn": "0001043219-26-000013",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-12"
+                  }
+                ]
+              }
+            },
+            "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest": {
+              "label": "Stockholders' Equity, Including Portion Attributable to Noncontrolling Interest",
+              "units": {
+                "USD": [
+                  {
+                    "end": "2024-12-31",
+                    "val": 12696952000,
+                    "accn": "0001628280-25-005451",
+                    "fy": 2024,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2025-02-13"
+                  },
+                  {
+                    "end": "2024-12-31",
+                    "val": 12696952000,
+                    "accn": "0001043219-26-000013",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-12",
+                    "frame": "CY2024Q4I"
+                  },
+                  {
+                    "end": "2025-12-31",
+                    "val": 16159911000,
+                    "accn": "0001043219-26-000013",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-12"
+                  }
+                ]
+              }
+            },
+            "MinorityInterest": {
+              "label": "Stockholders' Equity Attributable to Noncontrolling Interest",
+              "units": {
+                "USD": [
+                  {
+                    "end": "2024-12-31",
+                    "val": 87711000,
+                    "accn": "0001628280-25-005451",
+                    "fy": 2024,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2025-02-13"
+                  },
+                  {
+                    "end": "2024-12-31",
+                    "val": 87711000,
+                    "accn": "0001043219-26-000013",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-12",
+                    "frame": "CY2024Q4I"
+                  },
+                  {
+                    "end": "2025-12-31",
+                    "val": 69139000,
+                    "accn": "0001043219-26-000013",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-12"
+                  }
+                ]
+              }
+            },
+            "PreferredStockValue": {
+              "label": "Preferred Stock, Value, Issued",
+              "units": {
+                "USD": [
+                  {
+                    "end": "2024-12-31",
+                    "val": 1536569000,
+                    "accn": "0001628280-25-005451",
+                    "fy": 2024,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2025-02-13"
+                  },
+                  {
+                    "end": "2024-12-31",
+                    "val": 1536569000,
+                    "accn": "0001043219-26-000013",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-12",
+                    "frame": "CY2024Q4I"
+                  },
+                  {
+                    "end": "2025-12-31",
+                    "val": 1802480000,
+                    "accn": "0001043219-26-000013",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-12"
+                  }
+                ]
+              }
+            },
+            "IntangibleAssetsNetExcludingGoodwill": {
+              "label": "Intangible Assets, Net (Excluding Goodwill)",
+              "units": {
+                "USD": [
+                  {
+                    "end": "2024-12-31",
+                    "val": 9416000,
+                    "accn": "0001628280-25-005451",
+                    "fy": 2024,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2025-02-13"
+                  },
+                  {
+                    "end": "2024-12-31",
+                    "val": 9416000,
+                    "accn": "0001043219-26-000013",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-12",
+                    "frame": "CY2024Q4I"
+                  },
+                  {
+                    "end": "2025-12-31",
+                    "val": 6726000,
+                    "accn": "0001043219-26-000013",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-12"
+                  }
+                ]
+              }
+            },
+            "CommonStockSharesOutstanding": {
+              "label": "Common Stock, Shares, Outstanding",
+              "units": {
+                "shares": [
+                  {
+                    "end": "2024-12-31",
+                    "val": 578357118,
+                    "accn": "0001628280-25-005451",
+                    "fy": 2024,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2025-02-13"
+                  },
+                  {
+                    "end": "2024-12-31",
+                    "val": 578357118,
+                    "accn": "0001043219-26-000013",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-12",
+                    "frame": "CY2024Q4I"
+                  },
+                  {
+                    "end": "2025-12-31",
+                    "val": 706972452,
+                    "accn": "0001043219-26-000013",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-12"
+                  }
+                ]
+              }
+            },
+            "WeightedAverageNumberOfSharesOutstandingBasic": {
+              "label": "Weighted Average Number of Shares Outstanding, Basic",
+              "units": {
+                "shares": [
+                  {
+                    "start": "2024-01-01",
+                    "end": "2024-12-31",
+                    "val": 521737554,
+                    "accn": "0001628280-25-005451",
+                    "fy": 2024,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2025-02-13"
+                  },
+                  {
+                    "start": "2024-01-01",
+                    "end": "2024-12-31",
+                    "val": 521737554,
+                    "accn": "0001043219-26-000013",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-12",
+                    "frame": "CY2024"
+                  },
+                  {
+                    "start": "2025-01-01",
+                    "end": "2025-12-31",
+                    "val": 639513399,
+                    "accn": "0001043219-26-000013",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-12",
+                    "frame": "CY2025"
+                  }
+                ]
+              }
+            },
+            "WeightedAverageNumberOfDilutedSharesOutstanding": {
+              "label": "Weighted Average Number of Shares Outstanding, Diluted",
+              "units": {
+                "shares": [
+                  {
+                    "start": "2024-01-01",
+                    "end": "2024-12-31",
+                    "val": 522747610,
+                    "accn": "0001628280-25-005451",
+                    "fy": 2024,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2025-02-13"
+                  },
+                  {
+                    "start": "2024-01-01",
+                    "end": "2024-12-31",
+                    "val": 522747610,
+                    "accn": "0001043219-26-000013",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-12",
+                    "frame": "CY2024"
+                  },
+                  {
+                    "start": "2025-01-01",
+                    "end": "2025-12-31",
+                    "val": 641042741,
+                    "accn": "0001043219-26-000013",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-12",
+                    "frame": "CY2025"
+                  }
+                ]
+              }
+            },
+            "EarningsPerShareBasic": {
+              "label": "Earnings Per Share, Basic",
+              "units": {
+                "USD/shares": [
+                  {
+                    "start": "2024-01-01",
+                    "end": "2024-12-31",
+                    "val": 1.62,
+                    "accn": "0001628280-25-005451",
+                    "fy": 2024,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2025-02-13"
+                  },
+                  {
+                    "start": "2024-01-01",
+                    "end": "2024-12-31",
+                    "val": 1.62,
+                    "accn": "0001043219-26-000013",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-12",
+                    "frame": "CY2024"
+                  },
+                  {
+                    "start": "2025-01-01",
+                    "end": "2025-12-31",
+                    "val": 2.92,
+                    "accn": "0001043219-26-000013",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-12",
+                    "frame": "CY2025"
+                  }
+                ]
+              }
+            },
+            "EarningsPerShareDiluted": {
+              "label": "Earnings Per Share, Diluted",
+              "units": {
+                "USD/shares": [
+                  {
+                    "start": "2024-01-01",
+                    "end": "2024-12-31",
+                    "val": 1.62,
+                    "accn": "0001628280-25-005451",
+                    "fy": 2024,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2025-02-13"
+                  },
+                  {
+                    "start": "2024-01-01",
+                    "end": "2024-12-31",
+                    "val": 1.62,
+                    "accn": "0001043219-26-000013",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-12",
+                    "frame": "CY2024"
+                  },
+                  {
+                    "start": "2025-01-01",
+                    "end": "2025-12-31",
+                    "val": 2.92,
+                    "accn": "0001043219-26-000013",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-12",
+                    "frame": "CY2025"
+                  }
+                ]
+              }
+            },
+            "NetIncomeLossAvailableToCommonStockholdersBasic": {
+              "label": "Net Income (Loss) Available to Common Stockholders, Basic",
+              "units": {
+                "USD": [
+                  {
+                    "start": "2024-01-01",
+                    "end": "2024-12-31",
+                    "val": 847355000,
+                    "accn": "0001628280-25-005451",
+                    "fy": 2024,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2025-02-13"
+                  },
+                  {
+                    "start": "2024-01-01",
+                    "end": "2024-12-31",
+                    "val": 847355000,
+                    "accn": "0001043219-26-000013",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-12",
+                    "frame": "CY2024"
+                  },
+                  {
+                    "start": "2025-01-01",
+                    "end": "2025-12-31",
+                    "val": 1869331000,
+                    "accn": "0001043219-26-000013",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-12",
+                    "frame": "CY2025"
+                  }
+                ]
+              }
+            }
+          },
+          "dei": {
+            "EntityCommonStockSharesOutstanding": {
+              "label": "Entity Common Stock, Shares Outstanding",
+              "units": {
+                "shares": [
+                  {
+                    "end": "2024-01-31",
+                    "val": 500080287,
+                    "accn": "0001628280-24-005115",
+                    "fy": 2023,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2024-02-15",
+                    "frame": "CY2023Q4I"
+                  },
+                  {
+                    "end": "2025-01-31",
+                    "val": 578357904,
+                    "accn": "0001628280-25-005451",
+                    "fy": 2024,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2025-02-13",
+                    "frame": "CY2024Q4I"
+                  },
+                  {
+                    "end": "2026-01-30",
+                    "val": 718386976,
+                    "accn": "0001043219-26-000013",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-12",
+                    "frame": "CY2025Q4I"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "symbol": "NYSE:RNR",
+      "ticker": "RNR",
+      "cik": "0000913144",
+      "issuer": "RENAISSANCERE HOLDINGS LTD",
+      "currency": "USD",
+      "source": {
+        "companyfactsUrl": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000913144.json",
+        "companyfactsSha256": "cef4ab80ff3383a2a1ece5022fea9a8d73f7edfff3eb5252ada7af1967c4a4c0",
+        "fetchedAt": "2026-12-30",
+        "selection": "us-gaap 10-K/10-K/A rows with end on or after 2024-01-01 and filed on or before 2026-12-30; dei cover-share rows from 10-K/10-K/A filings from 2024 onward"
+      },
+      "companyfacts": {
+        "cik": 913144,
+        "entityName": "RENAISSANCERE HOLDINGS LTD",
+        "facts": {
+          "us-gaap": {
+            "StockholdersEquity": {
+              "label": "Stockholders' Equity Attributable to Parent",
+              "units": {
+                "USD": [
+                  {
+                    "end": "2024-12-31",
+                    "val": 10574012000,
+                    "accn": "0000913144-25-000009",
+                    "fy": 2024,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2025-02-12"
+                  },
+                  {
+                    "end": "2024-12-31",
+                    "val": 10574012000,
+                    "accn": "0000913144-26-000012",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-11",
+                    "frame": "CY2024Q4I"
+                  },
+                  {
+                    "end": "2025-12-31",
+                    "val": 11608657000,
+                    "accn": "0000913144-26-000012",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-11"
+                  }
+                ]
+              }
+            },
+            "PreferredStockValue": {
+              "label": "Preferred Stock, Value, Issued",
+              "units": {
+                "USD": [
+                  {
+                    "end": "2024-12-31",
+                    "val": 750000000,
+                    "accn": "0000913144-25-000009",
+                    "fy": 2024,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2025-02-12"
+                  },
+                  {
+                    "end": "2024-12-31",
+                    "val": 750000000,
+                    "accn": "0000913144-26-000012",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-11",
+                    "frame": "CY2024Q4I"
+                  },
+                  {
+                    "end": "2025-12-31",
+                    "val": 750000000,
+                    "accn": "0000913144-26-000012",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-11"
+                  }
+                ]
+              }
+            },
+            "IntangibleAssetsNetExcludingGoodwill": {
+              "label": "Intangible Assets, Net (Excluding Goodwill)",
+              "units": {
+                "USD": [
+                  {
+                    "end": "2024-12-31",
+                    "val": 403832000,
+                    "accn": "0000913144-25-000009",
+                    "fy": 2024,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2025-02-12"
+                  },
+                  {
+                    "end": "2024-12-31",
+                    "val": 403832000,
+                    "accn": "0000913144-26-000012",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-11",
+                    "frame": "CY2024Q4I"
+                  },
+                  {
+                    "end": "2025-12-31",
+                    "val": 332736000,
+                    "accn": "0000913144-26-000012",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-11",
+                    "frame": "CY2025Q4I"
+                  }
+                ]
+              }
+            },
+            "CommonStockSharesOutstanding": {
+              "label": "Common Stock, Shares, Outstanding",
+              "units": {
+                "shares": [
+                  {
+                    "end": "2024-12-31",
+                    "val": 50180987,
+                    "accn": "0000913144-25-000009",
+                    "fy": 2024,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2025-02-12"
+                  },
+                  {
+                    "end": "2024-12-31",
+                    "val": 50180987,
+                    "accn": "0000913144-26-000012",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-11",
+                    "frame": "CY2024Q4I"
+                  },
+                  {
+                    "end": "2025-12-31",
+                    "val": 43961539,
+                    "accn": "0000913144-26-000012",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-11"
+                  }
+                ]
+              }
+            },
+            "WeightedAverageNumberOfSharesOutstandingBasic": {
+              "label": "Weighted Average Number of Shares Outstanding, Basic",
+              "units": {
+                "shares": [
+                  {
+                    "start": "2024-01-01",
+                    "end": "2024-12-31",
+                    "val": 51186000,
+                    "accn": "0000913144-25-000009",
+                    "fy": 2024,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2025-02-12"
+                  },
+                  {
+                    "start": "2024-01-01",
+                    "end": "2024-12-31",
+                    "val": 51186000,
+                    "accn": "0000913144-26-000012",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-11",
+                    "frame": "CY2024"
+                  },
+                  {
+                    "start": "2025-01-01",
+                    "end": "2025-12-31",
+                    "val": 46316000,
+                    "accn": "0000913144-26-000012",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-11",
+                    "frame": "CY2025"
+                  }
+                ]
+              }
+            },
+            "WeightedAverageNumberOfDilutedSharesOutstanding": {
+              "label": "Weighted Average Number of Shares Outstanding, Diluted",
+              "units": {
+                "shares": [
+                  {
+                    "start": "2024-01-01",
+                    "end": "2024-12-31",
+                    "val": 51339000,
+                    "accn": "0000913144-25-000009",
+                    "fy": 2024,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2025-02-12"
+                  },
+                  {
+                    "start": "2024-01-01",
+                    "end": "2024-12-31",
+                    "val": 51339000,
+                    "accn": "0000913144-26-000012",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-11",
+                    "frame": "CY2024"
+                  },
+                  {
+                    "start": "2025-01-01",
+                    "end": "2025-12-31",
+                    "val": 46483000,
+                    "accn": "0000913144-26-000012",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-11",
+                    "frame": "CY2025"
+                  }
+                ]
+              }
+            },
+            "EarningsPerShareBasic": {
+              "label": "Earnings Per Share, Basic",
+              "units": {
+                "USD/shares": [
+                  {
+                    "start": "2024-01-01",
+                    "end": "2024-12-31",
+                    "val": 35.31,
+                    "accn": "0000913144-25-000009",
+                    "fy": 2024,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2025-02-12"
+                  },
+                  {
+                    "start": "2024-01-01",
+                    "end": "2024-12-31",
+                    "val": 35.31,
+                    "accn": "0000913144-26-000012",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-11",
+                    "frame": "CY2024"
+                  },
+                  {
+                    "start": "2025-01-01",
+                    "end": "2025-12-31",
+                    "val": 56.23,
+                    "accn": "0000913144-26-000012",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-11",
+                    "frame": "CY2025"
+                  }
+                ]
+              }
+            },
+            "EarningsPerShareDiluted": {
+              "label": "Earnings Per Share, Diluted",
+              "units": {
+                "USD/shares": [
+                  {
+                    "start": "2024-01-01",
+                    "end": "2024-12-31",
+                    "val": 35.21,
+                    "accn": "0000913144-25-000009",
+                    "fy": 2024,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2025-02-12"
+                  },
+                  {
+                    "start": "2024-01-01",
+                    "end": "2024-12-31",
+                    "val": 35.21,
+                    "accn": "0000913144-26-000012",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-11",
+                    "frame": "CY2024"
+                  },
+                  {
+                    "start": "2025-01-01",
+                    "end": "2025-12-31",
+                    "val": 56.03,
+                    "accn": "0000913144-26-000012",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-11",
+                    "frame": "CY2025"
+                  }
+                ]
+              }
+            },
+            "NetIncomeLossAvailableToCommonStockholdersBasic": {
+              "label": "Net Income (Loss) Available to Common Stockholders, Basic",
+              "units": {
+                "USD": [
+                  {
+                    "start": "2024-01-01",
+                    "end": "2024-12-31",
+                    "val": 1834985000,
+                    "accn": "0000913144-25-000009",
+                    "fy": 2024,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2025-02-12"
+                  },
+                  {
+                    "start": "2024-01-01",
+                    "end": "2024-12-31",
+                    "val": 1834985000,
+                    "accn": "0000913144-26-000012",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-11",
+                    "frame": "CY2024"
+                  },
+                  {
+                    "start": "2025-01-01",
+                    "end": "2025-12-31",
+                    "val": 2646959000,
+                    "accn": "0000913144-26-000012",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-11",
+                    "frame": "CY2025"
+                  }
+                ]
+              }
+            },
+            "RedeemableNoncontrollingInterestEquityCarryingAmount": {
+              "label": "Redeemable Noncontrolling Interest, Equity, Carrying Amount",
+              "units": {
+                "USD": [
+                  {
+                    "end": "2024-12-31",
+                    "val": 6977749000,
+                    "accn": "0000913144-25-000009",
+                    "fy": 2024,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2025-02-12"
+                  },
+                  {
+                    "end": "2024-12-31",
+                    "val": 6977749000,
+                    "accn": "0000913144-26-000012",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-11",
+                    "frame": "CY2024Q4I"
+                  },
+                  {
+                    "end": "2025-12-31",
+                    "val": 7602092000,
+                    "accn": "0000913144-26-000012",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-11"
+                  }
+                ]
+              }
+            }
+          },
+          "dei": {
+            "EntityCommonStockSharesOutstanding": {
+              "label": "Entity Common Stock, Shares Outstanding",
+              "units": {
+                "shares": [
+                  {
+                    "end": "2024-02-14",
+                    "val": 52694415,
+                    "accn": "0000913144-24-000019",
+                    "fy": 2023,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2024-02-21",
+                    "frame": "CY2023Q4I"
+                  },
+                  {
+                    "end": "2025-02-07",
+                    "val": 49251139,
+                    "accn": "0000913144-25-000009",
+                    "fy": 2024,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2025-02-12",
+                    "frame": "CY2024Q4I"
+                  },
+                  {
+                    "end": "2026-02-06",
+                    "val": 43488908,
+                    "accn": "0000913144-26-000012",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-11",
+                    "frame": "CY2025Q4I"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "symbol": "NYSE:SYF",
+      "ticker": "SYF",
+      "cik": "0001601712",
+      "issuer": "SYNCHRONY FINANCIAL",
+      "currency": "USD",
+      "source": {
+        "companyfactsUrl": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001601712.json",
+        "companyfactsSha256": "b56b3494241ae4242ec00997634ea336e3012880022e4205bfd5f265e7718dfb",
+        "fetchedAt": "2026-12-30",
+        "selection": "us-gaap 10-K/10-K/A rows with end on or after 2024-01-01 and filed on or before 2026-12-30; dei cover-share rows from 10-K/10-K/A filings from 2024 onward"
+      },
+      "companyfacts": {
+        "cik": 1601712,
+        "entityName": "SYNCHRONY FINANCIAL",
+        "facts": {
+          "us-gaap": {
+            "StockholdersEquity": {
+              "label": "Stockholders' Equity Attributable to Parent",
+              "units": {
+                "USD": [
+                  {
+                    "end": "2024-12-31",
+                    "val": 16580000000,
+                    "accn": "0001601712-25-000044",
+                    "fy": 2024,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2025-02-07"
+                  },
+                  {
+                    "end": "2024-12-31",
+                    "val": 16580000000,
+                    "accn": "0001601712-26-000006",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-06"
+                  },
+                  {
+                    "end": "2025-12-31",
+                    "val": 16766000000,
+                    "accn": "0001601712-26-000006",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-06"
+                  }
+                ]
+              }
+            },
+            "PreferredStockValue": {
+              "label": "Preferred Stock, Value, Issued",
+              "units": {
+                "USD": [
+                  {
+                    "end": "2024-12-31",
+                    "val": 1222000000,
+                    "accn": "0001601712-25-000044",
+                    "fy": 2024,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2025-02-07"
+                  },
+                  {
+                    "end": "2024-12-31",
+                    "val": 1222000000,
+                    "accn": "0001601712-26-000006",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-06",
+                    "frame": "CY2024Q4I"
+                  },
+                  {
+                    "end": "2025-12-31",
+                    "val": 1222000000,
+                    "accn": "0001601712-26-000006",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-06"
+                  }
+                ]
+              }
+            },
+            "Goodwill": {
+              "label": "Goodwill",
+              "units": {
+                "USD": [
+                  {
+                    "end": "2024-12-31",
+                    "val": 1274000000,
+                    "accn": "0001601712-25-000044",
+                    "fy": 2024,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2025-02-07"
+                  },
+                  {
+                    "end": "2024-12-31",
+                    "val": 1274000000,
+                    "accn": "0001601712-26-000006",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-06",
+                    "frame": "CY2024Q4I"
+                  },
+                  {
+                    "end": "2025-12-31",
+                    "val": 1363000000,
+                    "accn": "0001601712-26-000006",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-06"
+                  }
+                ]
+              }
+            },
+            "FiniteLivedIntangibleAssetsNet": {
+              "label": "Finite-Lived Intangible Assets, Net",
+              "units": {
+                "USD": [
+                  {
+                    "end": "2024-12-31",
+                    "val": 854000000,
+                    "accn": "0001601712-25-000044",
+                    "fy": 2024,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2025-02-07"
+                  },
+                  {
+                    "end": "2024-12-31",
+                    "val": 854000000,
+                    "accn": "0001601712-26-000006",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-06",
+                    "frame": "CY2024Q4I"
+                  },
+                  {
+                    "end": "2025-12-31",
+                    "val": 1255000000,
+                    "accn": "0001601712-26-000006",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-06"
+                  }
+                ]
+              }
+            },
+            "CommonStockSharesOutstanding": {
+              "label": "Common Stock, Shares, Outstanding",
+              "units": {
+                "shares": [
+                  {
+                    "end": "2024-12-31",
+                    "val": 388261077,
+                    "accn": "0001601712-25-000044",
+                    "fy": 2024,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2025-02-07"
+                  },
+                  {
+                    "end": "2024-12-31",
+                    "val": 388000000,
+                    "accn": "0001601712-26-000006",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-06",
+                    "frame": "CY2024Q4I"
+                  },
+                  {
+                    "end": "2025-12-31",
+                    "val": 347000000,
+                    "accn": "0001601712-26-000006",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-06"
+                  }
+                ]
+              }
+            },
+            "WeightedAverageNumberOfSharesOutstandingBasic": {
+              "label": "Weighted Average Number of Shares Outstanding, Basic",
+              "units": {
+                "shares": [
+                  {
+                    "start": "2024-01-01",
+                    "end": "2024-12-31",
+                    "val": 396500000,
+                    "accn": "0001601712-25-000044",
+                    "fy": 2024,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2025-02-07"
+                  },
+                  {
+                    "start": "2024-01-01",
+                    "end": "2024-12-31",
+                    "val": 396500000,
+                    "accn": "0001601712-26-000006",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-06",
+                    "frame": "CY2024"
+                  },
+                  {
+                    "start": "2025-01-01",
+                    "end": "2025-12-31",
+                    "val": 369900000,
+                    "accn": "0001601712-26-000006",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-06",
+                    "frame": "CY2025"
+                  }
+                ]
+              }
+            },
+            "WeightedAverageNumberOfDilutedSharesOutstanding": {
+              "label": "Weighted Average Number of Shares Outstanding, Diluted",
+              "units": {
+                "shares": [
+                  {
+                    "start": "2024-01-01",
+                    "end": "2024-12-31",
+                    "val": 400600000,
+                    "accn": "0001601712-25-000044",
+                    "fy": 2024,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2025-02-07"
+                  },
+                  {
+                    "start": "2024-01-01",
+                    "end": "2024-12-31",
+                    "val": 400600000,
+                    "accn": "0001601712-26-000006",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-06",
+                    "frame": "CY2024"
+                  },
+                  {
+                    "start": "2025-01-01",
+                    "end": "2025-12-31",
+                    "val": 373900000,
+                    "accn": "0001601712-26-000006",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-06",
+                    "frame": "CY2025"
+                  }
+                ]
+              }
+            },
+            "EarningsPerShareBasic": {
+              "label": "Earnings Per Share, Basic",
+              "units": {
+                "USD/shares": [
+                  {
+                    "start": "2024-01-01",
+                    "end": "2024-12-31",
+                    "val": 8.64,
+                    "accn": "0001601712-25-000044",
+                    "fy": 2024,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2025-02-07"
+                  },
+                  {
+                    "start": "2024-01-01",
+                    "end": "2024-12-31",
+                    "val": 8.64,
+                    "accn": "0001601712-26-000006",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-06",
+                    "frame": "CY2024"
+                  },
+                  {
+                    "start": "2025-01-01",
+                    "end": "2025-12-31",
+                    "val": 9.38,
+                    "accn": "0001601712-26-000006",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-06",
+                    "frame": "CY2025"
+                  }
+                ]
+              }
+            },
+            "EarningsPerShareDiluted": {
+              "label": "Earnings Per Share, Diluted",
+              "units": {
+                "USD/shares": [
+                  {
+                    "start": "2024-01-01",
+                    "end": "2024-12-31",
+                    "val": 8.55,
+                    "accn": "0001601712-25-000044",
+                    "fy": 2024,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2025-02-07"
+                  },
+                  {
+                    "start": "2024-01-01",
+                    "end": "2024-12-31",
+                    "val": 8.55,
+                    "accn": "0001601712-26-000006",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-06",
+                    "frame": "CY2024"
+                  },
+                  {
+                    "start": "2025-01-01",
+                    "end": "2025-12-31",
+                    "val": 9.28,
+                    "accn": "0001601712-26-000006",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-06",
+                    "frame": "CY2025"
+                  }
+                ]
+              }
+            },
+            "NetIncomeLossAvailableToCommonStockholdersBasic": {
+              "label": "Net Income (Loss) Available to Common Stockholders, Basic",
+              "units": {
+                "USD": [
+                  {
+                    "start": "2024-01-01",
+                    "end": "2024-12-31",
+                    "val": 3427000000,
+                    "accn": "0001601712-25-000044",
+                    "fy": 2024,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2025-02-07"
+                  },
+                  {
+                    "start": "2024-01-01",
+                    "end": "2024-12-31",
+                    "val": 3427000000,
+                    "accn": "0001601712-26-000006",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-06",
+                    "frame": "CY2024"
+                  },
+                  {
+                    "start": "2025-01-01",
+                    "end": "2025-12-31",
+                    "val": 3469000000,
+                    "accn": "0001601712-26-000006",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-06",
+                    "frame": "CY2025"
+                  }
+                ]
+              }
+            }
+          },
+          "dei": {
+            "EntityCommonStockSharesOutstanding": {
+              "label": "Entity Common Stock, Shares Outstanding",
+              "units": {
+                "shares": [
+                  {
+                    "end": "2024-02-02",
+                    "val": 406843602,
+                    "accn": "0001601712-24-000047",
+                    "fy": 2023,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2024-02-08",
+                    "frame": "CY2023Q4I"
+                  },
+                  {
+                    "end": "2025-01-31",
+                    "val": 388749489,
+                    "accn": "0001601712-25-000044",
+                    "fy": 2024,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2025-02-07",
+                    "frame": "CY2024Q4I"
+                  },
+                  {
+                    "end": "2026-01-30",
+                    "val": 347596279,
+                    "accn": "0001601712-26-000006",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-06",
+                    "frame": "CY2025Q4I"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "symbol": "NYSE:WAL",
+      "ticker": "WAL",
+      "cik": "0001212545",
+      "issuer": "WESTERN ALLIANCE BANCORPORATION",
+      "currency": "USD",
+      "source": {
+        "companyfactsUrl": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001212545.json",
+        "companyfactsSha256": "fbb466c6b4e141636c962938846004b8598ad94196dee34d35b89e15080e404d",
+        "fetchedAt": "2026-12-30",
+        "selection": "us-gaap 10-K/10-K/A rows with end on or after 2024-01-01 and filed on or before 2026-12-30; dei cover-share rows from 10-K/10-K/A filings from 2024 onward"
+      },
+      "companyfacts": {
+        "cik": 1212545,
+        "entityName": "WESTERN ALLIANCE BANCORPORATION",
+        "facts": {
+          "us-gaap": {
+            "StockholdersEquity": {
+              "label": "Stockholders' Equity Attributable to Parent",
+              "units": {
+                "USD": [
+                  {
+                    "end": "2024-12-31",
+                    "val": 6707500000,
+                    "accn": "0001212545-25-000090",
+                    "fy": 2024,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2025-02-25"
+                  },
+                  {
+                    "end": "2024-12-31",
+                    "val": 6707000000,
+                    "accn": "0001628280-26-010336",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-23",
+                    "frame": "CY2024Q4I"
+                  },
+                  {
+                    "end": "2025-12-31",
+                    "val": 7653000000,
+                    "accn": "0001628280-26-010336",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-23"
+                  }
+                ]
+              }
+            },
+            "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest": {
+              "label": "Stockholders' Equity, Including Portion Attributable to Noncontrolling Interest",
+              "units": {
+                "USD": [
+                  {
+                    "end": "2024-12-31",
+                    "val": 6707500000,
+                    "accn": "0001628280-26-010336",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-23"
+                  },
+                  {
+                    "end": "2025-12-31",
+                    "val": 7945900000,
+                    "accn": "0001628280-26-010336",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-23"
+                  }
+                ]
+              }
+            },
+            "MinorityInterest": {
+              "label": "Stockholders' Equity Attributable to Noncontrolling Interest",
+              "units": {
+                "USD": [
+                  {
+                    "end": "2024-12-31",
+                    "val": 0,
+                    "accn": "0001628280-26-010336",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-23",
+                    "frame": "CY2024Q4I"
+                  },
+                  {
+                    "end": "2025-12-31",
+                    "val": 293000000,
+                    "accn": "0001628280-26-010336",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-23"
+                  }
+                ]
+              }
+            },
+            "PreferredStockValue": {
+              "label": "Preferred Stock, Value, Issued",
+              "units": {
+                "USD": [
+                  {
+                    "end": "2024-12-31",
+                    "val": 295000000,
+                    "accn": "0001212545-25-000090",
+                    "fy": 2024,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2025-02-25"
+                  },
+                  {
+                    "end": "2024-12-31",
+                    "val": 295000000,
+                    "accn": "0001628280-26-010336",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-23",
+                    "frame": "CY2024Q4I"
+                  },
+                  {
+                    "end": "2025-12-31",
+                    "val": 295000000,
+                    "accn": "0001628280-26-010336",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-23"
+                  }
+                ]
+              }
+            },
+            "Goodwill": {
+              "label": "Goodwill",
+              "units": {
+                "USD": [
+                  {
+                    "end": "2024-12-31",
+                    "val": 527000000,
+                    "accn": "0001212545-25-000090",
+                    "fy": 2024,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2025-02-25"
+                  },
+                  {
+                    "end": "2024-12-31",
+                    "val": 527000000,
+                    "accn": "0001628280-26-010336",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-23",
+                    "frame": "CY2024Q4I"
+                  },
+                  {
+                    "end": "2025-12-31",
+                    "val": 527000000,
+                    "accn": "0001628280-26-010336",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-23",
+                    "frame": "CY2025Q4I"
+                  }
+                ]
+              }
+            },
+            "FiniteLivedIntangibleAssetsNet": {
+              "label": "Finite-Lived Intangible Assets, Net",
+              "units": {
+                "USD": [
+                  {
+                    "end": "2024-12-31",
+                    "val": 132000000,
+                    "accn": "0001212545-25-000090",
+                    "fy": 2024,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2025-02-25"
+                  },
+                  {
+                    "end": "2024-12-31",
+                    "val": 132000000,
+                    "accn": "0001628280-26-010336",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-23",
+                    "frame": "CY2024Q4I"
+                  },
+                  {
+                    "end": "2025-12-31",
+                    "val": 122000000,
+                    "accn": "0001628280-26-010336",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-23",
+                    "frame": "CY2025Q4I"
+                  }
+                ]
+              }
+            },
+            "WeightedAverageNumberOfSharesOutstandingBasic": {
+              "label": "Weighted Average Number of Shares Outstanding, Basic",
+              "units": {
+                "shares": [
+                  {
+                    "start": "2024-01-01",
+                    "end": "2024-12-31",
+                    "val": 108600000,
+                    "accn": "0001212545-25-000090",
+                    "fy": 2024,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2025-02-25"
+                  },
+                  {
+                    "start": "2024-01-01",
+                    "end": "2024-12-31",
+                    "val": 108600000,
+                    "accn": "0001628280-26-010336",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-23",
+                    "frame": "CY2024"
+                  },
+                  {
+                    "start": "2025-01-01",
+                    "end": "2025-12-31",
+                    "val": 108800000,
+                    "accn": "0001628280-26-010336",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-23",
+                    "frame": "CY2025"
+                  }
+                ]
+              }
+            },
+            "WeightedAverageNumberOfDilutedSharesOutstanding": {
+              "label": "Weighted Average Number of Shares Outstanding, Diluted",
+              "units": {
+                "shares": [
+                  {
+                    "start": "2024-01-01",
+                    "end": "2024-12-31",
+                    "val": 109300000,
+                    "accn": "0001212545-25-000090",
+                    "fy": 2024,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2025-02-25"
+                  },
+                  {
+                    "start": "2024-01-01",
+                    "end": "2024-12-31",
+                    "val": 109300000,
+                    "accn": "0001628280-26-010336",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-23",
+                    "frame": "CY2024"
+                  },
+                  {
+                    "start": "2025-01-01",
+                    "end": "2025-12-31",
+                    "val": 109500000,
+                    "accn": "0001628280-26-010336",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-23",
+                    "frame": "CY2025"
+                  }
+                ]
+              }
+            },
+            "EarningsPerShareBasic": {
+              "label": "Earnings Per Share, Basic",
+              "units": {
+                "USD/shares": [
+                  {
+                    "start": "2024-01-01",
+                    "end": "2024-12-31",
+                    "val": 7.14,
+                    "accn": "0001212545-25-000090",
+                    "fy": 2024,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2025-02-25"
+                  },
+                  {
+                    "start": "2024-01-01",
+                    "end": "2024-12-31",
+                    "val": 7.14,
+                    "accn": "0001628280-26-010336",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-23",
+                    "frame": "CY2024"
+                  },
+                  {
+                    "start": "2025-01-01",
+                    "end": "2025-12-31",
+                    "val": 8.79,
+                    "accn": "0001628280-26-010336",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-23",
+                    "frame": "CY2025"
+                  }
+                ]
+              }
+            },
+            "EarningsPerShareDiluted": {
+              "label": "Earnings Per Share, Diluted",
+              "units": {
+                "USD/shares": [
+                  {
+                    "start": "2024-01-01",
+                    "end": "2024-12-31",
+                    "val": 7.09,
+                    "accn": "0001212545-25-000090",
+                    "fy": 2024,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2025-02-25"
+                  },
+                  {
+                    "start": "2024-01-01",
+                    "end": "2024-12-31",
+                    "val": 7.09,
+                    "accn": "0001628280-26-010336",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-23",
+                    "frame": "CY2024"
+                  },
+                  {
+                    "start": "2025-01-01",
+                    "end": "2025-12-31",
+                    "val": 8.73,
+                    "accn": "0001628280-26-010336",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-23",
+                    "frame": "CY2025"
+                  }
+                ]
+              }
+            },
+            "NetIncomeLossAvailableToCommonStockholdersBasic": {
+              "label": "Net Income (Loss) Available to Common Stockholders, Basic",
+              "units": {
+                "USD": [
+                  {
+                    "start": "2024-01-01",
+                    "end": "2024-12-31",
+                    "val": 774900000,
+                    "accn": "0001212545-25-000090",
+                    "fy": 2024,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2025-02-25"
+                  },
+                  {
+                    "start": "2024-01-01",
+                    "end": "2024-12-31",
+                    "val": 774900000,
+                    "accn": "0001628280-26-010336",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-23",
+                    "frame": "CY2024"
+                  },
+                  {
+                    "start": "2025-01-01",
+                    "end": "2025-12-31",
+                    "val": 956200000,
+                    "accn": "0001628280-26-010336",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-23",
+                    "frame": "CY2025"
+                  }
+                ]
+              }
+            }
+          },
+          "dei": {
+            "EntityCommonStockSharesOutstanding": {
+              "label": "Entity Common Stock, Shares Outstanding",
+              "units": {
+                "shares": [
+                  {
+                    "end": "2024-02-21",
+                    "val": 110180344,
+                    "accn": "0001212545-24-000092",
+                    "fy": 2023,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2024-02-28"
+                  },
+                  {
+                    "end": "2025-02-18",
+                    "val": 110454292,
+                    "accn": "0001212545-25-000090",
+                    "fy": 2024,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2025-02-25"
+                  },
+                  {
+                    "end": "2026-02-18",
+                    "val": 109879137,
+                    "accn": "0001628280-26-010336",
+                    "fy": 2025,
+                    "fp": "FY",
+                    "form": "10-K",
+                    "filed": "2026-02-23"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

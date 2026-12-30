@@ -1316,3 +1316,15 @@ SYF companyfacts FinitelivedIntangibleAssetsAcquired1有2016–25十年 values 1
 **验证与边界。** 新增 [v4-b2-bank-equity-evidence.test.js](../tests/unit/v4-b2-bank-equity-evidence.test.js)（9 项）；`npm run verify` 退出 0（165 个文件 / 1358 项测试；test:real 17/17；数据门、信号门、prospective/claim/bank 检查、smoke 均通过）；`npm run research:check` 退出 0（432 证据文件、issues:0）；新旧 B1/B2 影子复算与语义扫描复算均通过。政策哈希仍 `04c9ce77…`、批次仍 `571bc304…`、公开覆盖仍 929/190/8、信号暂停（当前 0 / 参考 39）。本批未改 UI，未重跑 Playwright/上传门禁。
 
 **下一步。** 仍需新政策版本与独立复核后才能激活；先解决 RJF（GreensLedge NCI 商誉/无形资产分摊）和 IBKR（无形资产 NCI 归属、全经济流量分母），再处理 ELV/VICI/ELS 的 B1 模型与其余 95 条 residual-income 权益桥。记录见 [V4_B2_BANK_EQUITY_EVIDENCE_2026-12-30.md](V4_B2_BANK_EQUITY_EVIDENCE_2026-12-30.md)。
+
+### D159 · 2026-12-30 优先队列 8 条美国标的 B2 机器首轮（持续目标启动）
+
+用户要求建立目标并持续推进。目标定为 M1/P0-B 的剩余优先队列覆盖：先处理 8 条美国 residual-income 标的，再盘点 21 条非美国挂牌的 B1/B2 缺口；保持公开政策/数值不变、不恢复撤下估值、不推送。本轮只完成第一阶段机器 pass，目标保持进行中。
+
+**范围与输入。** AGNC、ARCC、JXN、LNC、NLY、RNR、SYF、WAL 的 SEC companyfacts（2026-12-30 抓取，来自各自最新 10-K/10-K/A 中 2024 年以后相关标签）保存为 [priority-us8-equity-facts-2026-12-30.json](../scripts/research/v4-evidence/priority-us8-equity-facts-2026-12-30.json)；用现有 B2 权益桥运行首轮机器诊断，没有任何人工组件 overlay。B1 全部标记 `pending-primary-source-review`，SIC/当前公开 route 只作筛查背景。
+
+**结果。** 8 条中 0 条 `pointEstimateReady`：6 条 `book-complete-tangible-pending`（AGNC、JXN、NLY、RNR、SYF、WAL），2 条 incomplete（ARCC、LNC）。缺口为商誉缺项 4 条、商誉 NCI 分摊未核实 4 条、无形资产缺项 4 条、无形资产 NCI 分摊未核实 4 条、优先股证据缺项 2 条；RNR 另有可赎回 NCI 展示位置与 EPS 基本/稀释差异，WAL 有母公司+NCI 与合并权益相差 100,000 美元及封面日股数问题。所有公司均不点估、不写回公开工件。
+
+**交付。** 机器台账 [v4-priority-us8-b2-shadow-2026-12-30.json](evidence/v4-priority-us8-b2-shadow-2026-12-30.json)，脚本 `research:v4:priority-us8-b2-shadow` / `:check`，新增 [v4-priority-us8-b2-shadow.test.js](../tests/unit/v4-priority-us8-b2-shadow.test.js)（6 项）。下一轮继续做这 8 条的 B1 发行人/业务/模型原文证据和 B2 原始 10-K 组件对账；之后再盘点 21 条非美国挂牌数据契约。无公开工件、政策哈希、信号或撤下名单变化。
+
+**验证。** `npm run verify` 退出 0（166 个文件 / 1364 项测试；test:real 17/17；数据门、信号门、prospective/claim/bank 检查、smoke 均通过）；`npm run research:check` 退出 0（432 证据文件、issues:0）；US8/银行/旧 B1/B2 影子复算均通过。未改 UI，未重跑 Playwright/上传门禁。记录见 [V4_PRIORITY_US8_B2_MACHINE_PASS_2026-12-30.md](V4_PRIORITY_US8_B2_MACHINE_PASS_2026-12-30.md)。

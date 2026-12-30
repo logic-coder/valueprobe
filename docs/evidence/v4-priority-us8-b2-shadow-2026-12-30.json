@@ -1,0 +1,3081 @@
+{
+  "schemaVersion": 1,
+  "role": "valueprobe-v4-priority-us8-b2-machine-shadow",
+  "generatedAt": "2026-12-30",
+  "status": "candidate-shadow-only-machine-pass",
+  "candidateOnly": true,
+  "writesPublicArtifact": false,
+  "policyHashAtReview": "04c9ce7719231358738ca61b12d69c196af325e1617569d114110a711d528be4",
+  "publicBatchAtReview": "571bc30409ea82b41c732bbc27dc598534b3248faf6bb2a4382236b3b0960538",
+  "publicValuesChanged": false,
+  "notes": [
+    "First-pass B2 machine coverage for the eight US names in the 29-name priority residual-income queue. B1 source review is still pending for all eight.",
+    "No hand-reviewed component overrides are applied in this pass. Missing facts remain pending; no zero is inferred.",
+    "All entries are shadow diagnostics and usedForPublication=false. Public artifact, policy hash, withholding rules and signal state are unchanged.",
+    "RJF and IBKR from the prior B1/B2 batches are not part of this eight-name machine pass."
+  ],
+  "counts": {
+    "names": 8,
+    "pointEstimateReady": 0,
+    "complete": 0,
+    "bookCompleteTangiblePending": 6,
+    "incomplete": 2
+  },
+  "reasonCounts": {
+    "EPS_DILUTED_RECONCILIATION_MISMATCH": 1,
+    "GOODWILL_EVIDENCE_MISSING": 4,
+    "GOODWILL_NCI_ALLOCATION_UNVERIFIED": 4,
+    "INTANGIBLES_EVIDENCE_MISSING": 4,
+    "INTANGIBLES_NCI_ALLOCATION_UNVERIFIED": 4,
+    "PARENT_TOTAL_NCI_RECONCILIATION_MISMATCH": 1,
+    "PREFERRED_EQUITY_EVIDENCE_MISSING": 2,
+    "REDEEMABLENONCONTROLLINGINTEREST_CLAIM_PLACEMENT_UNVERIFIED": 1
+  },
+  "entries": [
+    {
+      "symbol": "NASDAQ:AGNC",
+      "issuer": "AGNC INVESTMENT CORP.",
+      "cik": "0001423689",
+      "usedForPublication": false,
+      "baseline": {
+        "value": 8.68,
+        "marginOfSafety": 6.34,
+        "valuationPath": "residual-income",
+        "pointEstimateAllowed": true,
+        "currency": "USD"
+      },
+      "screening": {
+        "sic": "6798",
+        "sicDescription": "Real Estate Investment Trusts",
+        "flags": [
+          "EQUITY_BRIDGE_NOT_VERIFIED",
+          "SNAPSHOT_DATA_GAPS"
+        ],
+        "reviewPriority": "medium"
+      },
+      "annualDocumentFromScan": {
+        "form": "10-K",
+        "filed": "2026-02-23",
+        "accession": "0001423689-26-000043",
+        "url": "https://www.sec.gov/Archives/edgar/data/1423689/000142368926000043/agnc-20251231.htm"
+      },
+      "b1ReviewStatus": "pending-primary-source-review",
+      "b2MachineBridge": {
+        "schemaVersion": 1,
+        "scope": "parent-common-stockholders",
+        "reviewStatus": "candidate-shadow",
+        "periodEnd": "2025-12-31",
+        "decisionDate": "2026-12-30",
+        "currency": "USD",
+        "issuer": "AGNC INVESTMENT CORP.",
+        "symbol": "NASDAQ:AGNC",
+        "cik": "0001423689",
+        "status": "book-complete-tangible-pending",
+        "bookStatus": "complete",
+        "tangibleStatus": "pending-source-scope",
+        "pointEstimateReady": false,
+        "parentEquity": 12393000000,
+        "parentEquityBasis": "reported-parent-equity",
+        "totalEquity": null,
+        "noncontrollingInterest": null,
+        "preferredStock": 1968000000,
+        "parentCommonEquity": 10425000000,
+        "parentCommonBookPerShare": 9.4122,
+        "parentCommonBookPerShareRaw": 9.412242686890574,
+        "parentTangibleCommonEquity": null,
+        "parentTangibleBookPerShare": null,
+        "parentTangibleBookPerShareRaw": null,
+        "formulas": {
+          "parentCommonEquity": "parentEquity - preferredStock",
+          "reconciliation": "totalEquity - parentEquity - noncontrollingInterest",
+          "parentTangibleCommonEquity": null,
+          "parentCommonBookPerShare": "parentCommonEquity / shares.count",
+          "parentTangibleBookPerShare": null
+        },
+        "intangibleDeduction": null,
+        "goodwillDeduction": null,
+        "otherClaimsStatus": "none",
+        "unitIssues": [],
+        "factIssues": [],
+        "reconciliation": null,
+        "shares": {
+          "asOf": "2025-12-31",
+          "periodEnd": "2025-12-31",
+          "classes": [
+            {
+              "name": "common",
+              "shares": 1107600000,
+              "economicRights": "common",
+              "source": null
+            }
+          ],
+          "excludedPreferredClasses": [],
+          "basis": "period-end-outstanding",
+          "source": {
+            "accession": "0001423689-26-000043",
+            "filedAt": "2026-02-23",
+            "form": "10-K"
+          },
+          "status": "exact",
+          "count": 1107600000,
+          "sourceCount": 1107600000,
+          "split": null,
+          "periodMatched": true,
+          "dateAfterPeriodEnd": false,
+          "dateBeforePeriodEnd": false
+        },
+        "tangibleRange": null,
+        "eps": {
+          "commonNetIncome": 1509000000,
+          "commonNetIncomeDiluted": 1509000000,
+          "dilutedNumeratorSource": "basic-fallback",
+          "weightedAverageBasicShares": 1020000000,
+          "weightedAverageDilutedShares": 1023700000,
+          "reportedBasicEps": 1.48,
+          "reportedDilutedEps": 1.47,
+          "calculatedBasicEps": 1.4794,
+          "calculatedDilutedEps": 1.4741,
+          "checks": {
+            "basic": {
+              "status": "reconciled",
+              "numerator": 1509000000,
+              "denominator": 1020000000,
+              "reported": 1.48,
+              "calculated": 1.4794,
+              "calculatedRaw": 1.4794117647058824,
+              "difference": 0.0006,
+              "tolerance": 0.015
+            },
+            "diluted": {
+              "status": "reconciled",
+              "numerator": 1509000000,
+              "denominator": 1023700000,
+              "reported": 1.47,
+              "calculated": 1.4741,
+              "calculatedRaw": 1.4740646673830224,
+              "difference": 0.0041,
+              "tolerance": 0.015
+            }
+          },
+          "epsFactConflict": false,
+          "status": "reconciled"
+        },
+        "reasons": [
+          "GOODWILL_NCI_ALLOCATION_UNVERIFIED",
+          "INTANGIBLES_EVIDENCE_MISSING"
+        ],
+        "sources": {
+          "parentEquity": {
+            "type": "sec-filing",
+            "form": "10-K",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-02-23",
+            "accession": "0001423689-26-000043",
+            "tag": "StockholdersEquity",
+            "unit": "USD",
+            "url": "https://www.sec.gov/Archives/edgar/data/1423689/000142368926000043/0001423689-26-000043-index.htm"
+          },
+          "totalEquity": null,
+          "nci": null,
+          "preferredStock": {
+            "type": "sec-filing",
+            "form": "10-K",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-02-23",
+            "accession": "0001423689-26-000043",
+            "tag": "PreferredStockValue",
+            "unit": "USD",
+            "url": "https://www.sec.gov/Archives/edgar/data/1423689/000142368926000043/0001423689-26-000043-index.htm"
+          },
+          "goodwill": {
+            "type": "sec-filing",
+            "form": "10-K",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-02-23",
+            "accession": "0001423689-26-000043",
+            "tag": "Goodwill",
+            "unit": "USD",
+            "url": "https://www.sec.gov/Archives/edgar/data/1423689/000142368926000043/0001423689-26-000043-index.htm"
+          },
+          "intangibles": null,
+          "shares": {
+            "accession": "0001423689-26-000043",
+            "filedAt": "2026-02-23",
+            "form": "10-K"
+          }
+        },
+        "facts": {
+          "periodEnd": "2025-12-31",
+          "parentEquity": {
+            "value": 12393000000,
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-02-23",
+            "accession": "0001423689-26-000043",
+            "form": "10-K",
+            "tag": "StockholdersEquity",
+            "unit": "USD",
+            "source": {
+              "type": "sec-filing",
+              "form": "10-K",
+              "periodEnd": "2025-12-31",
+              "filedAt": "2026-02-23",
+              "accession": "0001423689-26-000043",
+              "tag": "StockholdersEquity",
+              "unit": "USD",
+              "url": "https://www.sec.gov/Archives/edgar/data/1423689/000142368926000043/0001423689-26-000043-index.htm"
+            }
+          },
+          "totalEquity": null,
+          "nci": null,
+          "preferredStock": {
+            "value": 1968000000,
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-02-23",
+            "accession": "0001423689-26-000043",
+            "form": "10-K",
+            "tag": "PreferredStockValue",
+            "unit": "USD",
+            "source": {
+              "type": "sec-filing",
+              "form": "10-K",
+              "periodEnd": "2025-12-31",
+              "filedAt": "2026-02-23",
+              "accession": "0001423689-26-000043",
+              "tag": "PreferredStockValue",
+              "unit": "USD",
+              "url": "https://www.sec.gov/Archives/edgar/data/1423689/000142368926000043/0001423689-26-000043-index.htm"
+            }
+          },
+          "goodwill": {
+            "value": 526000000,
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-02-23",
+            "accession": "0001423689-26-000043",
+            "form": "10-K",
+            "tag": "Goodwill",
+            "unit": "USD",
+            "source": {
+              "type": "sec-filing",
+              "form": "10-K",
+              "periodEnd": "2025-12-31",
+              "filedAt": "2026-02-23",
+              "accession": "0001423689-26-000043",
+              "tag": "Goodwill",
+              "unit": "USD",
+              "url": "https://www.sec.gov/Archives/edgar/data/1423689/000142368926000043/0001423689-26-000043-index.htm"
+            }
+          },
+          "intangibles": null,
+          "shares": {
+            "classes": [
+              {
+                "name": "common",
+                "shares": 1107600000,
+                "economicRights": "common"
+              }
+            ],
+            "basis": "period-end-outstanding",
+            "asOf": "2025-12-31",
+            "periodEnd": "2025-12-31",
+            "exact": true,
+            "source": {
+              "accession": "0001423689-26-000043",
+              "filedAt": "2026-02-23",
+              "form": "10-K"
+            }
+          },
+          "netIncome": {
+            "value": 1509000000,
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-02-23",
+            "accession": "0001423689-26-000043",
+            "form": "10-K",
+            "tag": "NetIncomeLossAvailableToCommonStockholdersBasic",
+            "unit": "USD",
+            "source": {
+              "type": "sec-filing",
+              "form": "10-K",
+              "periodEnd": "2025-12-31",
+              "filedAt": "2026-02-23",
+              "accession": "0001423689-26-000043",
+              "tag": "NetIncomeLossAvailableToCommonStockholdersBasic",
+              "unit": "USD",
+              "url": "https://www.sec.gov/Archives/edgar/data/1423689/000142368926000043/0001423689-26-000043-index.htm"
+            }
+          },
+          "netIncomeDiluted": null,
+          "basicShares": {
+            "value": 1020000000,
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-02-23",
+            "accession": "0001423689-26-000043",
+            "form": "10-K",
+            "tag": "WeightedAverageNumberOfSharesOutstandingBasic",
+            "unit": "shares",
+            "source": {
+              "type": "sec-filing",
+              "form": "10-K",
+              "periodEnd": "2025-12-31",
+              "filedAt": "2026-02-23",
+              "accession": "0001423689-26-000043",
+              "tag": "WeightedAverageNumberOfSharesOutstandingBasic",
+              "unit": "shares",
+              "url": "https://www.sec.gov/Archives/edgar/data/1423689/000142368926000043/0001423689-26-000043-index.htm"
+            }
+          },
+          "basicEps": {
+            "value": 1.48,
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-02-23",
+            "accession": "0001423689-26-000043",
+            "form": "10-K",
+            "tag": "EarningsPerShareBasic",
+            "unit": "USD/shares",
+            "source": {
+              "type": "sec-filing",
+              "form": "10-K",
+              "periodEnd": "2025-12-31",
+              "filedAt": "2026-02-23",
+              "accession": "0001423689-26-000043",
+              "tag": "EarningsPerShareBasic",
+              "unit": "USD/shares",
+              "url": "https://www.sec.gov/Archives/edgar/data/1423689/000142368926000043/0001423689-26-000043-index.htm"
+            }
+          },
+          "dilutedShares": {
+            "value": 1023700000,
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-02-23",
+            "accession": "0001423689-26-000043",
+            "form": "10-K",
+            "tag": "WeightedAverageNumberOfDilutedSharesOutstanding",
+            "unit": "shares",
+            "source": {
+              "type": "sec-filing",
+              "form": "10-K",
+              "periodEnd": "2025-12-31",
+              "filedAt": "2026-02-23",
+              "accession": "0001423689-26-000043",
+              "tag": "WeightedAverageNumberOfDilutedSharesOutstanding",
+              "unit": "shares",
+              "url": "https://www.sec.gov/Archives/edgar/data/1423689/000142368926000043/0001423689-26-000043-index.htm"
+            }
+          },
+          "dilutedEps": {
+            "value": 1.47,
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-02-23",
+            "accession": "0001423689-26-000043",
+            "form": "10-K",
+            "tag": "EarningsPerShareDiluted",
+            "unit": "USD/shares",
+            "source": {
+              "type": "sec-filing",
+              "form": "10-K",
+              "periodEnd": "2025-12-31",
+              "filedAt": "2026-02-23",
+              "accession": "0001423689-26-000043",
+              "tag": "EarningsPerShareDiluted",
+              "unit": "USD/shares",
+              "url": "https://www.sec.gov/Archives/edgar/data/1423689/000142368926000043/0001423689-26-000043-index.htm"
+            }
+          }
+        }
+      },
+      "gapReasons": [
+        "GOODWILL_NCI_ALLOCATION_UNVERIFIED",
+        "INTANGIBLES_EVIDENCE_MISSING"
+      ],
+      "factIssues": []
+    },
+    {
+      "symbol": "NASDAQ:ARCC",
+      "issuer": "ARES CAPITAL CORP",
+      "cik": "0001287750",
+      "usedForPublication": false,
+      "baseline": {
+        "value": 19.54,
+        "marginOfSafety": 5.83,
+        "valuationPath": "residual-income",
+        "pointEstimateAllowed": true,
+        "currency": "USD"
+      },
+      "screening": {
+        "sic": null,
+        "sicDescription": null,
+        "flags": [
+          "EQUITY_BRIDGE_NOT_VERIFIED",
+          "SEC_SIC_MISSING",
+          "SIC_MISSING",
+          "SIC_MISSING_RESIDUAL_ROUTE",
+          "SNAPSHOT_DATA_GAPS"
+        ],
+        "reviewPriority": "medium"
+      },
+      "annualDocumentFromScan": {
+        "form": "10-K/A",
+        "filed": "2026-03-23",
+        "accession": "0001628280-26-020560",
+        "url": "https://www.sec.gov/Archives/edgar/data/1287750/000162828026020560/arcc-20251231.htm"
+      },
+      "b1ReviewStatus": "pending-primary-source-review",
+      "b2MachineBridge": {
+        "schemaVersion": 1,
+        "scope": "parent-common-stockholders",
+        "reviewStatus": "candidate-shadow",
+        "periodEnd": "2025-12-31",
+        "decisionDate": "2026-12-30",
+        "currency": "USD",
+        "issuer": "ARES CAPITAL CORP",
+        "symbol": "NASDAQ:ARCC",
+        "cik": "0001287750",
+        "status": "incomplete",
+        "bookStatus": "incomplete",
+        "tangibleStatus": "pending-source-scope",
+        "pointEstimateReady": false,
+        "parentEquity": 14318000000,
+        "parentEquityBasis": "reported-parent-equity",
+        "totalEquity": null,
+        "noncontrollingInterest": null,
+        "preferredStock": null,
+        "parentCommonEquity": null,
+        "parentCommonBookPerShare": null,
+        "parentCommonBookPerShareRaw": null,
+        "parentTangibleCommonEquity": null,
+        "parentTangibleBookPerShare": null,
+        "parentTangibleBookPerShareRaw": null,
+        "formulas": {
+          "parentCommonEquity": null,
+          "reconciliation": "totalEquity - parentEquity - noncontrollingInterest",
+          "parentTangibleCommonEquity": null,
+          "parentCommonBookPerShare": null,
+          "parentTangibleBookPerShare": null
+        },
+        "intangibleDeduction": null,
+        "goodwillDeduction": null,
+        "otherClaimsStatus": "none",
+        "unitIssues": [],
+        "factIssues": [],
+        "reconciliation": null,
+        "shares": {
+          "asOf": "2025-12-31",
+          "periodEnd": "2025-12-31",
+          "classes": [
+            {
+              "name": "common",
+              "shares": 718000000,
+              "economicRights": "common",
+              "source": null
+            }
+          ],
+          "excludedPreferredClasses": [],
+          "basis": "period-end-outstanding",
+          "source": {
+            "accession": "0001287750-26-000006",
+            "filedAt": "2026-02-04",
+            "form": "10-K"
+          },
+          "status": "exact",
+          "count": 718000000,
+          "sourceCount": 718000000,
+          "split": null,
+          "periodMatched": true,
+          "dateAfterPeriodEnd": false,
+          "dateBeforePeriodEnd": false
+        },
+        "tangibleRange": null,
+        "eps": {
+          "commonNetIncome": null,
+          "commonNetIncomeDiluted": 1299000000,
+          "dilutedNumeratorSource": "reported-diluted",
+          "weightedAverageBasicShares": 699000000,
+          "weightedAverageDilutedShares": 699000000,
+          "reportedBasicEps": 1.86,
+          "reportedDilutedEps": 1.86,
+          "calculatedBasicEps": null,
+          "calculatedDilutedEps": 1.8584,
+          "checks": {
+            "basic": {
+              "status": "incomplete",
+              "numerator": null,
+              "denominator": 699000000,
+              "reported": 1.86,
+              "calculated": null,
+              "difference": null,
+              "tolerance": null
+            },
+            "diluted": {
+              "status": "reconciled",
+              "numerator": 1299000000,
+              "denominator": 699000000,
+              "reported": 1.86,
+              "calculated": 1.8584,
+              "calculatedRaw": 1.8583690987124464,
+              "difference": 0.0016,
+              "tolerance": 0.015
+            }
+          },
+          "epsFactConflict": false,
+          "status": "reconciled"
+        },
+        "reasons": [
+          "PREFERRED_EQUITY_EVIDENCE_MISSING",
+          "GOODWILL_EVIDENCE_MISSING",
+          "INTANGIBLES_EVIDENCE_MISSING"
+        ],
+        "sources": {
+          "parentEquity": {
+            "type": "sec-filing",
+            "form": "10-K",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-02-04",
+            "accession": "0001287750-26-000006",
+            "tag": "StockholdersEquity",
+            "unit": "USD",
+            "url": "https://www.sec.gov/Archives/edgar/data/1287750/000128775026000006/0001287750-26-000006-index.htm"
+          },
+          "totalEquity": null,
+          "nci": null,
+          "preferredStock": null,
+          "goodwill": null,
+          "intangibles": null,
+          "shares": {
+            "accession": "0001287750-26-000006",
+            "filedAt": "2026-02-04",
+            "form": "10-K"
+          }
+        },
+        "facts": {
+          "periodEnd": "2025-12-31",
+          "parentEquity": {
+            "value": 14318000000,
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-02-04",
+            "accession": "0001287750-26-000006",
+            "form": "10-K",
+            "tag": "StockholdersEquity",
+            "unit": "USD",
+            "source": {
+              "type": "sec-filing",
+              "form": "10-K",
+              "periodEnd": "2025-12-31",
+              "filedAt": "2026-02-04",
+              "accession": "0001287750-26-000006",
+              "tag": "StockholdersEquity",
+              "unit": "USD",
+              "url": "https://www.sec.gov/Archives/edgar/data/1287750/000128775026000006/0001287750-26-000006-index.htm"
+            }
+          },
+          "totalEquity": null,
+          "nci": null,
+          "preferredStock": null,
+          "goodwill": null,
+          "intangibles": null,
+          "shares": {
+            "classes": [
+              {
+                "name": "common",
+                "shares": 718000000,
+                "economicRights": "common"
+              }
+            ],
+            "basis": "period-end-outstanding",
+            "asOf": "2025-12-31",
+            "periodEnd": "2025-12-31",
+            "exact": true,
+            "source": {
+              "accession": "0001287750-26-000006",
+              "filedAt": "2026-02-04",
+              "form": "10-K"
+            }
+          },
+          "netIncome": null,
+          "netIncomeDiluted": {
+            "value": 1299000000,
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-02-04",
+            "accession": "0001287750-26-000006",
+            "form": "10-K",
+            "tag": "NetIncomeLossAvailableToCommonStockholdersDiluted",
+            "unit": "USD",
+            "source": {
+              "type": "sec-filing",
+              "form": "10-K",
+              "periodEnd": "2025-12-31",
+              "filedAt": "2026-02-04",
+              "accession": "0001287750-26-000006",
+              "tag": "NetIncomeLossAvailableToCommonStockholdersDiluted",
+              "unit": "USD",
+              "url": "https://www.sec.gov/Archives/edgar/data/1287750/000128775026000006/0001287750-26-000006-index.htm"
+            }
+          },
+          "basicShares": {
+            "value": 699000000,
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-02-04",
+            "accession": "0001287750-26-000006",
+            "form": "10-K",
+            "tag": "WeightedAverageNumberOfSharesOutstandingBasic",
+            "unit": "shares",
+            "source": {
+              "type": "sec-filing",
+              "form": "10-K",
+              "periodEnd": "2025-12-31",
+              "filedAt": "2026-02-04",
+              "accession": "0001287750-26-000006",
+              "tag": "WeightedAverageNumberOfSharesOutstandingBasic",
+              "unit": "shares",
+              "url": "https://www.sec.gov/Archives/edgar/data/1287750/000128775026000006/0001287750-26-000006-index.htm"
+            }
+          },
+          "basicEps": {
+            "value": 1.86,
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-02-04",
+            "accession": "0001287750-26-000006",
+            "form": "10-K",
+            "tag": "EarningsPerShareBasic",
+            "unit": "USD/shares",
+            "source": {
+              "type": "sec-filing",
+              "form": "10-K",
+              "periodEnd": "2025-12-31",
+              "filedAt": "2026-02-04",
+              "accession": "0001287750-26-000006",
+              "tag": "EarningsPerShareBasic",
+              "unit": "USD/shares",
+              "url": "https://www.sec.gov/Archives/edgar/data/1287750/000128775026000006/0001287750-26-000006-index.htm"
+            }
+          },
+          "dilutedShares": {
+            "value": 699000000,
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-02-04",
+            "accession": "0001287750-26-000006",
+            "form": "10-K",
+            "tag": "WeightedAverageNumberOfDilutedSharesOutstanding",
+            "unit": "shares",
+            "source": {
+              "type": "sec-filing",
+              "form": "10-K",
+              "periodEnd": "2025-12-31",
+              "filedAt": "2026-02-04",
+              "accession": "0001287750-26-000006",
+              "tag": "WeightedAverageNumberOfDilutedSharesOutstanding",
+              "unit": "shares",
+              "url": "https://www.sec.gov/Archives/edgar/data/1287750/000128775026000006/0001287750-26-000006-index.htm"
+            }
+          },
+          "dilutedEps": {
+            "value": 1.86,
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-02-04",
+            "accession": "0001287750-26-000006",
+            "form": "10-K",
+            "tag": "EarningsPerShareDiluted",
+            "unit": "USD/shares",
+            "source": {
+              "type": "sec-filing",
+              "form": "10-K",
+              "periodEnd": "2025-12-31",
+              "filedAt": "2026-02-04",
+              "accession": "0001287750-26-000006",
+              "tag": "EarningsPerShareDiluted",
+              "unit": "USD/shares",
+              "url": "https://www.sec.gov/Archives/edgar/data/1287750/000128775026000006/0001287750-26-000006-index.htm"
+            }
+          }
+        }
+      },
+      "gapReasons": [
+        "PREFERRED_EQUITY_EVIDENCE_MISSING",
+        "GOODWILL_EVIDENCE_MISSING",
+        "INTANGIBLES_EVIDENCE_MISSING"
+      ],
+      "factIssues": []
+    },
+    {
+      "symbol": "NYSE:JXN",
+      "issuer": "Jackson Financial Inc.",
+      "cik": "0001822993",
+      "usedForPublication": false,
+      "baseline": {
+        "value": 148.39,
+        "marginOfSafety": 23.22,
+        "valuationPath": "residual-income",
+        "pointEstimateAllowed": true,
+        "currency": "USD"
+      },
+      "screening": {
+        "sic": "6311",
+        "sicDescription": "Life Insurance",
+        "flags": [
+          "EQUITY_BRIDGE_NOT_VERIFIED",
+          "SNAPSHOT_DATA_GAPS"
+        ],
+        "reviewPriority": "medium"
+      },
+      "annualDocumentFromScan": {
+        "form": "10-K",
+        "filed": "2026-02-24",
+        "accession": "0001822993-26-000022",
+        "url": "https://www.sec.gov/Archives/edgar/data/1822993/000182299326000022/jxn-20251231.htm"
+      },
+      "b1ReviewStatus": "pending-primary-source-review",
+      "b2MachineBridge": {
+        "schemaVersion": 1,
+        "scope": "parent-common-stockholders",
+        "reviewStatus": "candidate-shadow",
+        "periodEnd": "2025-12-31",
+        "decisionDate": "2026-12-30",
+        "currency": "USD",
+        "issuer": "Jackson Financial Inc.",
+        "symbol": "NYSE:JXN",
+        "cik": "0001822993",
+        "status": "book-complete-tangible-pending",
+        "bookStatus": "complete",
+        "tangibleStatus": "pending-source-scope",
+        "pointEstimateReady": false,
+        "parentEquity": 9953000000,
+        "parentEquityBasis": "reported-parent-equity",
+        "totalEquity": 10342000000,
+        "noncontrollingInterest": 389000000,
+        "preferredStock": 533000000,
+        "parentCommonEquity": 9420000000,
+        "parentCommonBookPerShare": 140.9639,
+        "parentCommonBookPerShareRaw": 140.96387446062613,
+        "parentTangibleCommonEquity": null,
+        "parentTangibleBookPerShare": null,
+        "parentTangibleBookPerShareRaw": null,
+        "formulas": {
+          "parentCommonEquity": "parentEquity - preferredStock",
+          "reconciliation": "totalEquity - parentEquity - noncontrollingInterest",
+          "parentTangibleCommonEquity": null,
+          "parentCommonBookPerShare": "parentCommonEquity / shares.count",
+          "parentTangibleBookPerShare": null
+        },
+        "intangibleDeduction": null,
+        "goodwillDeduction": null,
+        "otherClaimsStatus": "none",
+        "unitIssues": [],
+        "factIssues": [],
+        "reconciliation": {
+          "totalEquity": 10342000000,
+          "parentEquity": 9953000000,
+          "noncontrollingInterest": 389000000,
+          "difference": 0,
+          "status": "reconciled"
+        },
+        "shares": {
+          "asOf": "2025-12-31",
+          "periodEnd": "2025-12-31",
+          "classes": [
+            {
+              "name": "common",
+              "shares": 66825632,
+              "economicRights": "common",
+              "source": null
+            }
+          ],
+          "excludedPreferredClasses": [],
+          "basis": "period-end-outstanding",
+          "source": {
+            "accession": "0001822993-26-000022",
+            "filedAt": "2026-02-24",
+            "form": "10-K"
+          },
+          "status": "exact",
+          "count": 66825632,
+          "sourceCount": 66825632,
+          "split": null,
+          "periodMatched": true,
+          "dateAfterPeriodEnd": false,
+          "dateBeforePeriodEnd": false
+        },
+        "tangibleRange": null,
+        "eps": {
+          "commonNetIncome": -17000000,
+          "commonNetIncomeDiluted": -17000000,
+          "dilutedNumeratorSource": "reported-diluted",
+          "weightedAverageBasicShares": 70978898,
+          "weightedAverageDilutedShares": 71186069,
+          "reportedBasicEps": -0.24,
+          "reportedDilutedEps": -0.24,
+          "calculatedBasicEps": -0.2395,
+          "calculatedDilutedEps": -0.2388,
+          "checks": {
+            "basic": {
+              "status": "reconciled",
+              "numerator": -17000000,
+              "denominator": 70978898,
+              "reported": -0.24,
+              "calculated": -0.2395,
+              "calculatedRaw": -0.23950780413637868,
+              "difference": 0.0005,
+              "tolerance": 0.015
+            },
+            "diluted": {
+              "status": "reconciled",
+              "numerator": -17000000,
+              "denominator": 71186069,
+              "reported": -0.24,
+              "calculated": -0.2388,
+              "calculatedRaw": -0.23881077068604534,
+              "difference": 0.0012,
+              "tolerance": 0.015
+            }
+          },
+          "epsFactConflict": false,
+          "status": "reconciled"
+        },
+        "reasons": [
+          "GOODWILL_EVIDENCE_MISSING",
+          "INTANGIBLES_EVIDENCE_MISSING"
+        ],
+        "sources": {
+          "parentEquity": {
+            "type": "sec-filing",
+            "form": "10-K",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-02-24",
+            "accession": "0001822993-26-000022",
+            "tag": "StockholdersEquity",
+            "unit": "USD",
+            "url": "https://www.sec.gov/Archives/edgar/data/1822993/000182299326000022/0001822993-26-000022-index.htm"
+          },
+          "totalEquity": {
+            "type": "sec-filing",
+            "form": "10-K",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-02-24",
+            "accession": "0001822993-26-000022",
+            "tag": "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest",
+            "unit": "USD",
+            "url": "https://www.sec.gov/Archives/edgar/data/1822993/000182299326000022/0001822993-26-000022-index.htm"
+          },
+          "nci": {
+            "type": "sec-filing",
+            "form": "10-K",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-02-24",
+            "accession": "0001822993-26-000022",
+            "tag": "MinorityInterest",
+            "unit": "USD",
+            "url": "https://www.sec.gov/Archives/edgar/data/1822993/000182299326000022/0001822993-26-000022-index.htm"
+          },
+          "preferredStock": {
+            "type": "sec-filing",
+            "form": "10-K",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-02-24",
+            "accession": "0001822993-26-000022",
+            "tag": "PreferredStockValue",
+            "unit": "USD",
+            "url": "https://www.sec.gov/Archives/edgar/data/1822993/000182299326000022/0001822993-26-000022-index.htm"
+          },
+          "goodwill": null,
+          "intangibles": null,
+          "shares": {
+            "accession": "0001822993-26-000022",
+            "filedAt": "2026-02-24",
+            "form": "10-K"
+          }
+        },
+        "facts": {
+          "periodEnd": "2025-12-31",
+          "parentEquity": {
+            "value": 9953000000,
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-02-24",
+            "accession": "0001822993-26-000022",
+            "form": "10-K",
+            "tag": "StockholdersEquity",
+            "unit": "USD",
+            "source": {
+              "type": "sec-filing",
+              "form": "10-K",
+              "periodEnd": "2025-12-31",
+              "filedAt": "2026-02-24",
+              "accession": "0001822993-26-000022",
+              "tag": "StockholdersEquity",
+              "unit": "USD",
+              "url": "https://www.sec.gov/Archives/edgar/data/1822993/000182299326000022/0001822993-26-000022-index.htm"
+            }
+          },
+          "totalEquity": {
+            "value": 10342000000,
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-02-24",
+            "accession": "0001822993-26-000022",
+            "form": "10-K",
+            "tag": "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest",
+            "unit": "USD",
+            "source": {
+              "type": "sec-filing",
+              "form": "10-K",
+              "periodEnd": "2025-12-31",
+              "filedAt": "2026-02-24",
+              "accession": "0001822993-26-000022",
+              "tag": "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest",
+              "unit": "USD",
+              "url": "https://www.sec.gov/Archives/edgar/data/1822993/000182299326000022/0001822993-26-000022-index.htm"
+            }
+          },
+          "nci": {
+            "value": 389000000,
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-02-24",
+            "accession": "0001822993-26-000022",
+            "form": "10-K",
+            "tag": "MinorityInterest",
+            "unit": "USD",
+            "source": {
+              "type": "sec-filing",
+              "form": "10-K",
+              "periodEnd": "2025-12-31",
+              "filedAt": "2026-02-24",
+              "accession": "0001822993-26-000022",
+              "tag": "MinorityInterest",
+              "unit": "USD",
+              "url": "https://www.sec.gov/Archives/edgar/data/1822993/000182299326000022/0001822993-26-000022-index.htm"
+            }
+          },
+          "preferredStock": {
+            "value": 533000000,
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-02-24",
+            "accession": "0001822993-26-000022",
+            "form": "10-K",
+            "tag": "PreferredStockValue",
+            "unit": "USD",
+            "source": {
+              "type": "sec-filing",
+              "form": "10-K",
+              "periodEnd": "2025-12-31",
+              "filedAt": "2026-02-24",
+              "accession": "0001822993-26-000022",
+              "tag": "PreferredStockValue",
+              "unit": "USD",
+              "url": "https://www.sec.gov/Archives/edgar/data/1822993/000182299326000022/0001822993-26-000022-index.htm"
+            }
+          },
+          "goodwill": null,
+          "intangibles": null,
+          "shares": {
+            "classes": [
+              {
+                "name": "common",
+                "shares": 66825632,
+                "economicRights": "common"
+              }
+            ],
+            "basis": "period-end-outstanding",
+            "asOf": "2025-12-31",
+            "periodEnd": "2025-12-31",
+            "exact": true,
+            "source": {
+              "accession": "0001822993-26-000022",
+              "filedAt": "2026-02-24",
+              "form": "10-K"
+            }
+          },
+          "netIncome": {
+            "value": -17000000,
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-02-24",
+            "accession": "0001822993-26-000022",
+            "form": "10-K",
+            "tag": "NetIncomeLossAvailableToCommonStockholdersBasic",
+            "unit": "USD",
+            "source": {
+              "type": "sec-filing",
+              "form": "10-K",
+              "periodEnd": "2025-12-31",
+              "filedAt": "2026-02-24",
+              "accession": "0001822993-26-000022",
+              "tag": "NetIncomeLossAvailableToCommonStockholdersBasic",
+              "unit": "USD",
+              "url": "https://www.sec.gov/Archives/edgar/data/1822993/000182299326000022/0001822993-26-000022-index.htm"
+            }
+          },
+          "netIncomeDiluted": {
+            "value": -17000000,
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-02-24",
+            "accession": "0001822993-26-000022",
+            "form": "10-K",
+            "tag": "NetIncomeLossAvailableToCommonStockholdersDiluted",
+            "unit": "USD",
+            "source": {
+              "type": "sec-filing",
+              "form": "10-K",
+              "periodEnd": "2025-12-31",
+              "filedAt": "2026-02-24",
+              "accession": "0001822993-26-000022",
+              "tag": "NetIncomeLossAvailableToCommonStockholdersDiluted",
+              "unit": "USD",
+              "url": "https://www.sec.gov/Archives/edgar/data/1822993/000182299326000022/0001822993-26-000022-index.htm"
+            }
+          },
+          "basicShares": {
+            "value": 70978898,
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-02-24",
+            "accession": "0001822993-26-000022",
+            "form": "10-K",
+            "tag": "WeightedAverageNumberOfSharesOutstandingBasic",
+            "unit": "shares",
+            "source": {
+              "type": "sec-filing",
+              "form": "10-K",
+              "periodEnd": "2025-12-31",
+              "filedAt": "2026-02-24",
+              "accession": "0001822993-26-000022",
+              "tag": "WeightedAverageNumberOfSharesOutstandingBasic",
+              "unit": "shares",
+              "url": "https://www.sec.gov/Archives/edgar/data/1822993/000182299326000022/0001822993-26-000022-index.htm"
+            }
+          },
+          "basicEps": {
+            "value": -0.24,
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-02-24",
+            "accession": "0001822993-26-000022",
+            "form": "10-K",
+            "tag": "EarningsPerShareBasic",
+            "unit": "USD/shares",
+            "source": {
+              "type": "sec-filing",
+              "form": "10-K",
+              "periodEnd": "2025-12-31",
+              "filedAt": "2026-02-24",
+              "accession": "0001822993-26-000022",
+              "tag": "EarningsPerShareBasic",
+              "unit": "USD/shares",
+              "url": "https://www.sec.gov/Archives/edgar/data/1822993/000182299326000022/0001822993-26-000022-index.htm"
+            }
+          },
+          "dilutedShares": {
+            "value": 71186069,
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-02-24",
+            "accession": "0001822993-26-000022",
+            "form": "10-K",
+            "tag": "WeightedAverageNumberOfDilutedSharesOutstanding",
+            "unit": "shares",
+            "source": {
+              "type": "sec-filing",
+              "form": "10-K",
+              "periodEnd": "2025-12-31",
+              "filedAt": "2026-02-24",
+              "accession": "0001822993-26-000022",
+              "tag": "WeightedAverageNumberOfDilutedSharesOutstanding",
+              "unit": "shares",
+              "url": "https://www.sec.gov/Archives/edgar/data/1822993/000182299326000022/0001822993-26-000022-index.htm"
+            }
+          },
+          "dilutedEps": {
+            "value": -0.24,
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-02-24",
+            "accession": "0001822993-26-000022",
+            "form": "10-K",
+            "tag": "EarningsPerShareDiluted",
+            "unit": "USD/shares",
+            "source": {
+              "type": "sec-filing",
+              "form": "10-K",
+              "periodEnd": "2025-12-31",
+              "filedAt": "2026-02-24",
+              "accession": "0001822993-26-000022",
+              "tag": "EarningsPerShareDiluted",
+              "unit": "USD/shares",
+              "url": "https://www.sec.gov/Archives/edgar/data/1822993/000182299326000022/0001822993-26-000022-index.htm"
+            }
+          }
+        }
+      },
+      "gapReasons": [
+        "GOODWILL_EVIDENCE_MISSING",
+        "INTANGIBLES_EVIDENCE_MISSING"
+      ],
+      "factIssues": []
+    },
+    {
+      "symbol": "NYSE:LNC",
+      "issuer": "LINCOLN NATIONAL CORPORATION",
+      "cik": "0000059558",
+      "usedForPublication": false,
+      "baseline": {
+        "value": 62.73,
+        "marginOfSafety": 36.31,
+        "valuationPath": "residual-income",
+        "pointEstimateAllowed": true,
+        "currency": "USD"
+      },
+      "screening": {
+        "sic": "6311",
+        "sicDescription": "Life Insurance",
+        "flags": [
+          "EQUITY_BRIDGE_NOT_VERIFIED",
+          "SNAPSHOT_DATA_GAPS"
+        ],
+        "reviewPriority": "medium"
+      },
+      "annualDocumentFromScan": {
+        "form": "10-K",
+        "filed": "2026-02-19",
+        "accession": "0000059558-26-000016",
+        "url": "https://www.sec.gov/Archives/edgar/data/59558/000005955826000016/lnc-20251231.htm"
+      },
+      "b1ReviewStatus": "pending-primary-source-review",
+      "b2MachineBridge": {
+        "schemaVersion": 1,
+        "scope": "parent-common-stockholders",
+        "reviewStatus": "candidate-shadow",
+        "periodEnd": "2025-12-31",
+        "decisionDate": "2026-12-30",
+        "currency": "USD",
+        "issuer": "LINCOLN NATIONAL CORPORATION",
+        "symbol": "NYSE:LNC",
+        "cik": "0000059558",
+        "status": "incomplete",
+        "bookStatus": "incomplete",
+        "tangibleStatus": "pending-source-scope",
+        "pointEstimateReady": false,
+        "parentEquity": 10906000000,
+        "parentEquityBasis": "reported-parent-equity",
+        "totalEquity": null,
+        "noncontrollingInterest": null,
+        "preferredStock": null,
+        "parentCommonEquity": null,
+        "parentCommonBookPerShare": null,
+        "parentCommonBookPerShareRaw": null,
+        "parentTangibleCommonEquity": null,
+        "parentTangibleBookPerShare": null,
+        "parentTangibleBookPerShareRaw": null,
+        "formulas": {
+          "parentCommonEquity": null,
+          "reconciliation": "totalEquity - parentEquity - noncontrollingInterest",
+          "parentTangibleCommonEquity": null,
+          "parentCommonBookPerShare": null,
+          "parentTangibleBookPerShare": null
+        },
+        "intangibleDeduction": null,
+        "goodwillDeduction": null,
+        "otherClaimsStatus": "none",
+        "unitIssues": [],
+        "factIssues": [],
+        "reconciliation": null,
+        "shares": {
+          "asOf": "2025-12-31",
+          "periodEnd": "2025-12-31",
+          "classes": [
+            {
+              "name": "common",
+              "shares": 190051477,
+              "economicRights": "common",
+              "source": null
+            }
+          ],
+          "excludedPreferredClasses": [],
+          "basis": "period-end-outstanding",
+          "source": {
+            "accession": "0000059558-26-000016",
+            "filedAt": "2026-02-19",
+            "form": "10-K"
+          },
+          "status": "exact",
+          "count": 190051477,
+          "sourceCount": 190051477,
+          "split": null,
+          "periodMatched": true,
+          "dateAfterPeriodEnd": false,
+          "dateBeforePeriodEnd": false
+        },
+        "tangibleRange": null,
+        "eps": {
+          "commonNetIncome": 1086000000,
+          "commonNetIncomeDiluted": 1086000000,
+          "dilutedNumeratorSource": "reported-diluted",
+          "weightedAverageBasicShares": 182674725,
+          "weightedAverageDilutedShares": 186062087,
+          "reportedBasicEps": 5.94,
+          "reportedDilutedEps": 5.83,
+          "calculatedBasicEps": 5.945,
+          "calculatedDilutedEps": 5.8368,
+          "checks": {
+            "basic": {
+              "status": "reconciled",
+              "numerator": 1086000000,
+              "denominator": 182674725,
+              "reported": 5.94,
+              "calculated": 5.945,
+              "calculatedRaw": 5.944993211294009,
+              "difference": 0.005,
+              "tolerance": 0.0297
+            },
+            "diluted": {
+              "status": "reconciled",
+              "numerator": 1086000000,
+              "denominator": 186062087,
+              "reported": 5.83,
+              "calculated": 5.8368,
+              "calculatedRaw": 5.8367613602012325,
+              "difference": 0.0068,
+              "tolerance": 0.0292
+            }
+          },
+          "epsFactConflict": false,
+          "status": "reconciled"
+        },
+        "reasons": [
+          "PREFERRED_EQUITY_EVIDENCE_MISSING",
+          "GOODWILL_NCI_ALLOCATION_UNVERIFIED",
+          "INTANGIBLES_EVIDENCE_MISSING"
+        ],
+        "sources": {
+          "parentEquity": {
+            "type": "sec-filing",
+            "form": "10-K",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-02-19",
+            "accession": "0000059558-26-000016",
+            "tag": "StockholdersEquity",
+            "unit": "USD",
+            "url": "https://www.sec.gov/Archives/edgar/data/59558/000005955826000016/0000059558-26-000016-index.htm"
+          },
+          "totalEquity": null,
+          "nci": null,
+          "preferredStock": null,
+          "goodwill": {
+            "type": "sec-filing",
+            "form": "10-K",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-02-19",
+            "accession": "0000059558-26-000016",
+            "tag": "Goodwill",
+            "unit": "USD",
+            "url": "https://www.sec.gov/Archives/edgar/data/59558/000005955826000016/0000059558-26-000016-index.htm"
+          },
+          "intangibles": null,
+          "shares": {
+            "accession": "0000059558-26-000016",
+            "filedAt": "2026-02-19",
+            "form": "10-K"
+          }
+        },
+        "facts": {
+          "periodEnd": "2025-12-31",
+          "parentEquity": {
+            "value": 10906000000,
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-02-19",
+            "accession": "0000059558-26-000016",
+            "form": "10-K",
+            "tag": "StockholdersEquity",
+            "unit": "USD",
+            "source": {
+              "type": "sec-filing",
+              "form": "10-K",
+              "periodEnd": "2025-12-31",
+              "filedAt": "2026-02-19",
+              "accession": "0000059558-26-000016",
+              "tag": "StockholdersEquity",
+              "unit": "USD",
+              "url": "https://www.sec.gov/Archives/edgar/data/59558/000005955826000016/0000059558-26-000016-index.htm"
+            }
+          },
+          "totalEquity": null,
+          "nci": null,
+          "preferredStock": null,
+          "goodwill": {
+            "value": 1144000000,
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-02-19",
+            "accession": "0000059558-26-000016",
+            "form": "10-K",
+            "tag": "Goodwill",
+            "unit": "USD",
+            "source": {
+              "type": "sec-filing",
+              "form": "10-K",
+              "periodEnd": "2025-12-31",
+              "filedAt": "2026-02-19",
+              "accession": "0000059558-26-000016",
+              "tag": "Goodwill",
+              "unit": "USD",
+              "url": "https://www.sec.gov/Archives/edgar/data/59558/000005955826000016/0000059558-26-000016-index.htm"
+            }
+          },
+          "intangibles": null,
+          "shares": {
+            "classes": [
+              {
+                "name": "common",
+                "shares": 190051477,
+                "economicRights": "common"
+              }
+            ],
+            "basis": "period-end-outstanding",
+            "asOf": "2025-12-31",
+            "periodEnd": "2025-12-31",
+            "exact": true,
+            "source": {
+              "accession": "0000059558-26-000016",
+              "filedAt": "2026-02-19",
+              "form": "10-K"
+            }
+          },
+          "netIncome": {
+            "value": 1086000000,
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-02-19",
+            "accession": "0000059558-26-000016",
+            "form": "10-K",
+            "tag": "NetIncomeLossAvailableToCommonStockholdersBasic",
+            "unit": "USD",
+            "source": {
+              "type": "sec-filing",
+              "form": "10-K",
+              "periodEnd": "2025-12-31",
+              "filedAt": "2026-02-19",
+              "accession": "0000059558-26-000016",
+              "tag": "NetIncomeLossAvailableToCommonStockholdersBasic",
+              "unit": "USD",
+              "url": "https://www.sec.gov/Archives/edgar/data/59558/000005955826000016/0000059558-26-000016-index.htm"
+            }
+          },
+          "netIncomeDiluted": {
+            "value": 1086000000,
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-02-19",
+            "accession": "0000059558-26-000016",
+            "form": "10-K",
+            "tag": "NetIncomeLossAvailableToCommonStockholdersDiluted",
+            "unit": "USD",
+            "source": {
+              "type": "sec-filing",
+              "form": "10-K",
+              "periodEnd": "2025-12-31",
+              "filedAt": "2026-02-19",
+              "accession": "0000059558-26-000016",
+              "tag": "NetIncomeLossAvailableToCommonStockholdersDiluted",
+              "unit": "USD",
+              "url": "https://www.sec.gov/Archives/edgar/data/59558/000005955826000016/0000059558-26-000016-index.htm"
+            }
+          },
+          "basicShares": {
+            "value": 182674725,
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-02-19",
+            "accession": "0000059558-26-000016",
+            "form": "10-K",
+            "tag": "WeightedAverageNumberOfSharesOutstandingBasic",
+            "unit": "shares",
+            "source": {
+              "type": "sec-filing",
+              "form": "10-K",
+              "periodEnd": "2025-12-31",
+              "filedAt": "2026-02-19",
+              "accession": "0000059558-26-000016",
+              "tag": "WeightedAverageNumberOfSharesOutstandingBasic",
+              "unit": "shares",
+              "url": "https://www.sec.gov/Archives/edgar/data/59558/000005955826000016/0000059558-26-000016-index.htm"
+            }
+          },
+          "basicEps": {
+            "value": 5.94,
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-02-19",
+            "accession": "0000059558-26-000016",
+            "form": "10-K",
+            "tag": "EarningsPerShareBasic",
+            "unit": "USD/shares",
+            "source": {
+              "type": "sec-filing",
+              "form": "10-K",
+              "periodEnd": "2025-12-31",
+              "filedAt": "2026-02-19",
+              "accession": "0000059558-26-000016",
+              "tag": "EarningsPerShareBasic",
+              "unit": "USD/shares",
+              "url": "https://www.sec.gov/Archives/edgar/data/59558/000005955826000016/0000059558-26-000016-index.htm"
+            }
+          },
+          "dilutedShares": {
+            "value": 186062087,
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-02-19",
+            "accession": "0000059558-26-000016",
+            "form": "10-K",
+            "tag": "WeightedAverageNumberOfDilutedSharesOutstanding",
+            "unit": "shares",
+            "source": {
+              "type": "sec-filing",
+              "form": "10-K",
+              "periodEnd": "2025-12-31",
+              "filedAt": "2026-02-19",
+              "accession": "0000059558-26-000016",
+              "tag": "WeightedAverageNumberOfDilutedSharesOutstanding",
+              "unit": "shares",
+              "url": "https://www.sec.gov/Archives/edgar/data/59558/000005955826000016/0000059558-26-000016-index.htm"
+            }
+          },
+          "dilutedEps": {
+            "value": 5.83,
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-02-19",
+            "accession": "0000059558-26-000016",
+            "form": "10-K",
+            "tag": "EarningsPerShareDiluted",
+            "unit": "USD/shares",
+            "source": {
+              "type": "sec-filing",
+              "form": "10-K",
+              "periodEnd": "2025-12-31",
+              "filedAt": "2026-02-19",
+              "accession": "0000059558-26-000016",
+              "tag": "EarningsPerShareDiluted",
+              "unit": "USD/shares",
+              "url": "https://www.sec.gov/Archives/edgar/data/59558/000005955826000016/0000059558-26-000016-index.htm"
+            }
+          }
+        }
+      },
+      "gapReasons": [
+        "PREFERRED_EQUITY_EVIDENCE_MISSING",
+        "GOODWILL_NCI_ALLOCATION_UNVERIFIED",
+        "INTANGIBLES_EVIDENCE_MISSING"
+      ],
+      "factIssues": []
+    },
+    {
+      "symbol": "NYSE:NLY",
+      "issuer": "ANNALY CAPITAL MANAGEMENT INC",
+      "cik": "0001043219",
+      "usedForPublication": false,
+      "baseline": {
+        "value": 20.79,
+        "marginOfSafety": 13.23,
+        "valuationPath": "residual-income",
+        "pointEstimateAllowed": true,
+        "currency": "USD"
+      },
+      "screening": {
+        "sic": "6798",
+        "sicDescription": "Real Estate Investment Trusts",
+        "flags": [
+          "EQUITY_BRIDGE_NOT_VERIFIED",
+          "SNAPSHOT_DATA_GAPS"
+        ],
+        "reviewPriority": "medium"
+      },
+      "annualDocumentFromScan": {
+        "form": "10-K",
+        "filed": "2026-02-12",
+        "accession": "0001043219-26-000013",
+        "url": "https://www.sec.gov/Archives/edgar/data/1043219/000104321926000013/nly-20251231.htm"
+      },
+      "b1ReviewStatus": "pending-primary-source-review",
+      "b2MachineBridge": {
+        "schemaVersion": 1,
+        "scope": "parent-common-stockholders",
+        "reviewStatus": "candidate-shadow",
+        "periodEnd": "2025-12-31",
+        "decisionDate": "2026-12-30",
+        "currency": "USD",
+        "issuer": "ANNALY CAPITAL MANAGEMENT INC",
+        "symbol": "NYSE:NLY",
+        "cik": "0001043219",
+        "status": "book-complete-tangible-pending",
+        "bookStatus": "complete",
+        "tangibleStatus": "pending-source-scope",
+        "pointEstimateReady": false,
+        "parentEquity": 16090772000,
+        "parentEquityBasis": "reported-parent-equity",
+        "totalEquity": 16159911000,
+        "noncontrollingInterest": 69139000,
+        "preferredStock": 1802480000,
+        "parentCommonEquity": 14288292000,
+        "parentCommonBookPerShare": 20.2105,
+        "parentCommonBookPerShareRaw": 20.21053572820119,
+        "parentTangibleCommonEquity": null,
+        "parentTangibleBookPerShare": null,
+        "parentTangibleBookPerShareRaw": null,
+        "formulas": {
+          "parentCommonEquity": "parentEquity - preferredStock",
+          "reconciliation": "totalEquity - parentEquity - noncontrollingInterest",
+          "parentTangibleCommonEquity": null,
+          "parentCommonBookPerShare": "parentCommonEquity / shares.count",
+          "parentTangibleBookPerShare": null
+        },
+        "intangibleDeduction": null,
+        "goodwillDeduction": null,
+        "otherClaimsStatus": "none",
+        "unitIssues": [],
+        "factIssues": [],
+        "reconciliation": {
+          "totalEquity": 16159911000,
+          "parentEquity": 16090772000,
+          "noncontrollingInterest": 69139000,
+          "difference": 0,
+          "status": "reconciled"
+        },
+        "shares": {
+          "asOf": "2025-12-31",
+          "periodEnd": "2025-12-31",
+          "classes": [
+            {
+              "name": "common",
+              "shares": 706972452,
+              "economicRights": "common",
+              "source": null
+            }
+          ],
+          "excludedPreferredClasses": [],
+          "basis": "period-end-outstanding",
+          "source": {
+            "accession": "0001043219-26-000013",
+            "filedAt": "2026-02-12",
+            "form": "10-K"
+          },
+          "status": "exact",
+          "count": 706972452,
+          "sourceCount": 706972452,
+          "split": null,
+          "periodMatched": true,
+          "dateAfterPeriodEnd": false,
+          "dateBeforePeriodEnd": false
+        },
+        "tangibleRange": {
+          "lowPerShare": 20.201,
+          "highPerShare": 20.2105,
+          "basis": "parent share of consolidated intangibles lies between zero and the disclosed total; diagnostic bound only"
+        },
+        "eps": {
+          "commonNetIncome": 1869331000,
+          "commonNetIncomeDiluted": 1869331000,
+          "dilutedNumeratorSource": "basic-fallback",
+          "weightedAverageBasicShares": 639513399,
+          "weightedAverageDilutedShares": 641042741,
+          "reportedBasicEps": 2.92,
+          "reportedDilutedEps": 2.92,
+          "calculatedBasicEps": 2.9231,
+          "calculatedDilutedEps": 2.9161,
+          "checks": {
+            "basic": {
+              "status": "reconciled",
+              "numerator": 1869331000,
+              "denominator": 639513399,
+              "reported": 2.92,
+              "calculated": 2.9231,
+              "calculatedRaw": 2.9230521251361616,
+              "difference": 0.0031,
+              "tolerance": 0.015
+            },
+            "diluted": {
+              "status": "reconciled",
+              "numerator": 1869331000,
+              "denominator": 641042741,
+              "reported": 2.92,
+              "calculated": 2.9161,
+              "calculatedRaw": 2.9160785708046886,
+              "difference": 0.0039,
+              "tolerance": 0.015
+            }
+          },
+          "epsFactConflict": false,
+          "status": "reconciled"
+        },
+        "reasons": [
+          "GOODWILL_EVIDENCE_MISSING",
+          "INTANGIBLES_NCI_ALLOCATION_UNVERIFIED"
+        ],
+        "sources": {
+          "parentEquity": {
+            "type": "sec-filing",
+            "form": "10-K",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-02-12",
+            "accession": "0001043219-26-000013",
+            "tag": "StockholdersEquity",
+            "unit": "USD",
+            "url": "https://www.sec.gov/Archives/edgar/data/1043219/000104321926000013/0001043219-26-000013-index.htm"
+          },
+          "totalEquity": {
+            "type": "sec-filing",
+            "form": "10-K",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-02-12",
+            "accession": "0001043219-26-000013",
+            "tag": "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest",
+            "unit": "USD",
+            "url": "https://www.sec.gov/Archives/edgar/data/1043219/000104321926000013/0001043219-26-000013-index.htm"
+          },
+          "nci": {
+            "type": "sec-filing",
+            "form": "10-K",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-02-12",
+            "accession": "0001043219-26-000013",
+            "tag": "MinorityInterest",
+            "unit": "USD",
+            "url": "https://www.sec.gov/Archives/edgar/data/1043219/000104321926000013/0001043219-26-000013-index.htm"
+          },
+          "preferredStock": {
+            "type": "sec-filing",
+            "form": "10-K",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-02-12",
+            "accession": "0001043219-26-000013",
+            "tag": "PreferredStockValue",
+            "unit": "USD",
+            "url": "https://www.sec.gov/Archives/edgar/data/1043219/000104321926000013/0001043219-26-000013-index.htm"
+          },
+          "goodwill": null,
+          "intangibles": {
+            "type": "sec-filing",
+            "form": "10-K",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-02-12",
+            "accession": "0001043219-26-000013",
+            "tag": "IntangibleAssetsNetExcludingGoodwill",
+            "unit": "USD",
+            "url": "https://www.sec.gov/Archives/edgar/data/1043219/000104321926000013/0001043219-26-000013-index.htm"
+          },
+          "shares": {
+            "accession": "0001043219-26-000013",
+            "filedAt": "2026-02-12",
+            "form": "10-K"
+          }
+        },
+        "facts": {
+          "periodEnd": "2025-12-31",
+          "parentEquity": {
+            "value": 16090772000,
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-02-12",
+            "accession": "0001043219-26-000013",
+            "form": "10-K",
+            "tag": "StockholdersEquity",
+            "unit": "USD",
+            "source": {
+              "type": "sec-filing",
+              "form": "10-K",
+              "periodEnd": "2025-12-31",
+              "filedAt": "2026-02-12",
+              "accession": "0001043219-26-000013",
+              "tag": "StockholdersEquity",
+              "unit": "USD",
+              "url": "https://www.sec.gov/Archives/edgar/data/1043219/000104321926000013/0001043219-26-000013-index.htm"
+            }
+          },
+          "totalEquity": {
+            "value": 16159911000,
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-02-12",
+            "accession": "0001043219-26-000013",
+            "form": "10-K",
+            "tag": "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest",
+            "unit": "USD",
+            "source": {
+              "type": "sec-filing",
+              "form": "10-K",
+              "periodEnd": "2025-12-31",
+              "filedAt": "2026-02-12",
+              "accession": "0001043219-26-000013",
+              "tag": "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest",
+              "unit": "USD",
+              "url": "https://www.sec.gov/Archives/edgar/data/1043219/000104321926000013/0001043219-26-000013-index.htm"
+            }
+          },
+          "nci": {
+            "value": 69139000,
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-02-12",
+            "accession": "0001043219-26-000013",
+            "form": "10-K",
+            "tag": "MinorityInterest",
+            "unit": "USD",
+            "source": {
+              "type": "sec-filing",
+              "form": "10-K",
+              "periodEnd": "2025-12-31",
+              "filedAt": "2026-02-12",
+              "accession": "0001043219-26-000013",
+              "tag": "MinorityInterest",
+              "unit": "USD",
+              "url": "https://www.sec.gov/Archives/edgar/data/1043219/000104321926000013/0001043219-26-000013-index.htm"
+            }
+          },
+          "preferredStock": {
+            "value": 1802480000,
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-02-12",
+            "accession": "0001043219-26-000013",
+            "form": "10-K",
+            "tag": "PreferredStockValue",
+            "unit": "USD",
+            "source": {
+              "type": "sec-filing",
+              "form": "10-K",
+              "periodEnd": "2025-12-31",
+              "filedAt": "2026-02-12",
+              "accession": "0001043219-26-000013",
+              "tag": "PreferredStockValue",
+              "unit": "USD",
+              "url": "https://www.sec.gov/Archives/edgar/data/1043219/000104321926000013/0001043219-26-000013-index.htm"
+            }
+          },
+          "goodwill": null,
+          "intangibles": {
+            "value": 6726000,
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-02-12",
+            "accession": "0001043219-26-000013",
+            "form": "10-K",
+            "tag": "IntangibleAssetsNetExcludingGoodwill",
+            "unit": "USD",
+            "source": {
+              "type": "sec-filing",
+              "form": "10-K",
+              "periodEnd": "2025-12-31",
+              "filedAt": "2026-02-12",
+              "accession": "0001043219-26-000013",
+              "tag": "IntangibleAssetsNetExcludingGoodwill",
+              "unit": "USD",
+              "url": "https://www.sec.gov/Archives/edgar/data/1043219/000104321926000013/0001043219-26-000013-index.htm"
+            }
+          },
+          "shares": {
+            "classes": [
+              {
+                "name": "common",
+                "shares": 706972452,
+                "economicRights": "common"
+              }
+            ],
+            "basis": "period-end-outstanding",
+            "asOf": "2025-12-31",
+            "periodEnd": "2025-12-31",
+            "exact": true,
+            "source": {
+              "accession": "0001043219-26-000013",
+              "filedAt": "2026-02-12",
+              "form": "10-K"
+            }
+          },
+          "netIncome": {
+            "value": 1869331000,
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-02-12",
+            "accession": "0001043219-26-000013",
+            "form": "10-K",
+            "tag": "NetIncomeLossAvailableToCommonStockholdersBasic",
+            "unit": "USD",
+            "source": {
+              "type": "sec-filing",
+              "form": "10-K",
+              "periodEnd": "2025-12-31",
+              "filedAt": "2026-02-12",
+              "accession": "0001043219-26-000013",
+              "tag": "NetIncomeLossAvailableToCommonStockholdersBasic",
+              "unit": "USD",
+              "url": "https://www.sec.gov/Archives/edgar/data/1043219/000104321926000013/0001043219-26-000013-index.htm"
+            }
+          },
+          "netIncomeDiluted": null,
+          "basicShares": {
+            "value": 639513399,
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-02-12",
+            "accession": "0001043219-26-000013",
+            "form": "10-K",
+            "tag": "WeightedAverageNumberOfSharesOutstandingBasic",
+            "unit": "shares",
+            "source": {
+              "type": "sec-filing",
+              "form": "10-K",
+              "periodEnd": "2025-12-31",
+              "filedAt": "2026-02-12",
+              "accession": "0001043219-26-000013",
+              "tag": "WeightedAverageNumberOfSharesOutstandingBasic",
+              "unit": "shares",
+              "url": "https://www.sec.gov/Archives/edgar/data/1043219/000104321926000013/0001043219-26-000013-index.htm"
+            }
+          },
+          "basicEps": {
+            "value": 2.92,
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-02-12",
+            "accession": "0001043219-26-000013",
+            "form": "10-K",
+            "tag": "EarningsPerShareBasic",
+            "unit": "USD/shares",
+            "source": {
+              "type": "sec-filing",
+              "form": "10-K",
+              "periodEnd": "2025-12-31",
+              "filedAt": "2026-02-12",
+              "accession": "0001043219-26-000013",
+              "tag": "EarningsPerShareBasic",
+              "unit": "USD/shares",
+              "url": "https://www.sec.gov/Archives/edgar/data/1043219/000104321926000013/0001043219-26-000013-index.htm"
+            }
+          },
+          "dilutedShares": {
+            "value": 641042741,
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-02-12",
+            "accession": "0001043219-26-000013",
+            "form": "10-K",
+            "tag": "WeightedAverageNumberOfDilutedSharesOutstanding",
+            "unit": "shares",
+            "source": {
+              "type": "sec-filing",
+              "form": "10-K",
+              "periodEnd": "2025-12-31",
+              "filedAt": "2026-02-12",
+              "accession": "0001043219-26-000013",
+              "tag": "WeightedAverageNumberOfDilutedSharesOutstanding",
+              "unit": "shares",
+              "url": "https://www.sec.gov/Archives/edgar/data/1043219/000104321926000013/0001043219-26-000013-index.htm"
+            }
+          },
+          "dilutedEps": {
+            "value": 2.92,
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-02-12",
+            "accession": "0001043219-26-000013",
+            "form": "10-K",
+            "tag": "EarningsPerShareDiluted",
+            "unit": "USD/shares",
+            "source": {
+              "type": "sec-filing",
+              "form": "10-K",
+              "periodEnd": "2025-12-31",
+              "filedAt": "2026-02-12",
+              "accession": "0001043219-26-000013",
+              "tag": "EarningsPerShareDiluted",
+              "unit": "USD/shares",
+              "url": "https://www.sec.gov/Archives/edgar/data/1043219/000104321926000013/0001043219-26-000013-index.htm"
+            }
+          }
+        }
+      },
+      "gapReasons": [
+        "GOODWILL_EVIDENCE_MISSING",
+        "INTANGIBLES_NCI_ALLOCATION_UNVERIFIED"
+      ],
+      "factIssues": []
+    },
+    {
+      "symbol": "NYSE:RNR",
+      "issuer": "RENAISSANCERE HOLDINGS LTD",
+      "cik": "0000913144",
+      "usedForPublication": false,
+      "baseline": {
+        "value": 356.83,
+        "marginOfSafety": 7.13,
+        "valuationPath": "residual-income",
+        "pointEstimateAllowed": true,
+        "currency": "USD"
+      },
+      "screening": {
+        "sic": "6331",
+        "sicDescription": "Fire, Marine & Casualty Insurance",
+        "flags": [
+          "EQUITY_BRIDGE_NOT_VERIFIED",
+          "SNAPSHOT_DATA_GAPS"
+        ],
+        "reviewPriority": "medium"
+      },
+      "annualDocumentFromScan": {
+        "form": "10-K",
+        "filed": "2026-02-11",
+        "accession": "0000913144-26-000012",
+        "url": "https://www.sec.gov/Archives/edgar/data/913144/000091314426000012/rnr-20251231.htm"
+      },
+      "b1ReviewStatus": "pending-primary-source-review",
+      "b2MachineBridge": {
+        "schemaVersion": 1,
+        "scope": "parent-common-stockholders",
+        "reviewStatus": "candidate-shadow",
+        "periodEnd": "2025-12-31",
+        "decisionDate": "2026-12-30",
+        "currency": "USD",
+        "issuer": "RENAISSANCERE HOLDINGS LTD",
+        "symbol": "NYSE:RNR",
+        "cik": "0000913144",
+        "status": "book-complete-tangible-pending",
+        "bookStatus": "complete",
+        "tangibleStatus": "pending-source-scope",
+        "pointEstimateReady": false,
+        "parentEquity": 11608657000,
+        "parentEquityBasis": "reported-parent-equity",
+        "totalEquity": null,
+        "noncontrollingInterest": null,
+        "preferredStock": 750000000,
+        "parentCommonEquity": 10858657000,
+        "parentCommonBookPerShare": 247.0036,
+        "parentCommonBookPerShareRaw": 247.0035682781715,
+        "parentTangibleCommonEquity": null,
+        "parentTangibleBookPerShare": null,
+        "parentTangibleBookPerShareRaw": null,
+        "formulas": {
+          "parentCommonEquity": "parentEquity - preferredStock",
+          "reconciliation": "totalEquity - parentEquity - noncontrollingInterest",
+          "parentTangibleCommonEquity": null,
+          "parentCommonBookPerShare": "parentCommonEquity / shares.count",
+          "parentTangibleBookPerShare": null
+        },
+        "intangibleDeduction": null,
+        "goodwillDeduction": null,
+        "otherClaimsStatus": "unplaced",
+        "unitIssues": [],
+        "factIssues": [],
+        "reconciliation": null,
+        "shares": {
+          "asOf": "2025-12-31",
+          "periodEnd": "2025-12-31",
+          "classes": [
+            {
+              "name": "common",
+              "shares": 43961539,
+              "economicRights": "common",
+              "source": null
+            }
+          ],
+          "excludedPreferredClasses": [],
+          "basis": "period-end-outstanding",
+          "source": {
+            "accession": "0000913144-26-000012",
+            "filedAt": "2026-02-11",
+            "form": "10-K"
+          },
+          "status": "exact",
+          "count": 43961539,
+          "sourceCount": 43961539,
+          "split": null,
+          "periodMatched": true,
+          "dateAfterPeriodEnd": false,
+          "dateBeforePeriodEnd": false
+        },
+        "tangibleRange": {
+          "lowPerShare": 239.4348,
+          "highPerShare": 247.0036,
+          "basis": "parent share of consolidated intangibles lies between zero and the disclosed total; diagnostic bound only"
+        },
+        "eps": {
+          "commonNetIncome": 2646959000,
+          "commonNetIncomeDiluted": 2646959000,
+          "dilutedNumeratorSource": "basic-fallback",
+          "weightedAverageBasicShares": 46316000,
+          "weightedAverageDilutedShares": 46483000,
+          "reportedBasicEps": 56.23,
+          "reportedDilutedEps": 56.03,
+          "calculatedBasicEps": 57.15,
+          "calculatedDilutedEps": 56.9447,
+          "checks": {
+            "basic": {
+              "status": "mismatch",
+              "numerator": 2646959000,
+              "denominator": 46316000,
+              "reported": 56.23,
+              "calculated": 57.15,
+              "calculatedRaw": 57.14999136367562,
+              "difference": 0.92,
+              "tolerance": 0.2812
+            },
+            "diluted": {
+              "status": "mismatch",
+              "numerator": 2646959000,
+              "denominator": 46483000,
+              "reported": 56.03,
+              "calculated": 56.9447,
+              "calculatedRaw": 56.944667943118986,
+              "difference": 0.9147,
+              "tolerance": 0.2802
+            }
+          },
+          "epsFactConflict": false,
+          "status": "mismatch"
+        },
+        "reasons": [
+          "REDEEMABLENONCONTROLLINGINTEREST_CLAIM_PLACEMENT_UNVERIFIED",
+          "GOODWILL_EVIDENCE_MISSING",
+          "INTANGIBLES_NCI_ALLOCATION_UNVERIFIED",
+          "EPS_DILUTED_RECONCILIATION_MISMATCH"
+        ],
+        "sources": {
+          "parentEquity": {
+            "type": "sec-filing",
+            "form": "10-K",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-02-11",
+            "accession": "0000913144-26-000012",
+            "tag": "StockholdersEquity",
+            "unit": "USD",
+            "url": "https://www.sec.gov/Archives/edgar/data/913144/000091314426000012/0000913144-26-000012-index.htm"
+          },
+          "totalEquity": null,
+          "nci": null,
+          "preferredStock": {
+            "type": "sec-filing",
+            "form": "10-K",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-02-11",
+            "accession": "0000913144-26-000012",
+            "tag": "PreferredStockValue",
+            "unit": "USD",
+            "url": "https://www.sec.gov/Archives/edgar/data/913144/000091314426000012/0000913144-26-000012-index.htm"
+          },
+          "goodwill": null,
+          "intangibles": {
+            "type": "sec-filing",
+            "form": "10-K",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-02-11",
+            "accession": "0000913144-26-000012",
+            "tag": "IntangibleAssetsNetExcludingGoodwill",
+            "unit": "USD",
+            "url": "https://www.sec.gov/Archives/edgar/data/913144/000091314426000012/0000913144-26-000012-index.htm"
+          },
+          "shares": {
+            "accession": "0000913144-26-000012",
+            "filedAt": "2026-02-11",
+            "form": "10-K"
+          }
+        },
+        "facts": {
+          "periodEnd": "2025-12-31",
+          "parentEquity": {
+            "value": 11608657000,
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-02-11",
+            "accession": "0000913144-26-000012",
+            "form": "10-K",
+            "tag": "StockholdersEquity",
+            "unit": "USD",
+            "source": {
+              "type": "sec-filing",
+              "form": "10-K",
+              "periodEnd": "2025-12-31",
+              "filedAt": "2026-02-11",
+              "accession": "0000913144-26-000012",
+              "tag": "StockholdersEquity",
+              "unit": "USD",
+              "url": "https://www.sec.gov/Archives/edgar/data/913144/000091314426000012/0000913144-26-000012-index.htm"
+            }
+          },
+          "totalEquity": null,
+          "nci": null,
+          "preferredStock": {
+            "value": 750000000,
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-02-11",
+            "accession": "0000913144-26-000012",
+            "form": "10-K",
+            "tag": "PreferredStockValue",
+            "unit": "USD",
+            "source": {
+              "type": "sec-filing",
+              "form": "10-K",
+              "periodEnd": "2025-12-31",
+              "filedAt": "2026-02-11",
+              "accession": "0000913144-26-000012",
+              "tag": "PreferredStockValue",
+              "unit": "USD",
+              "url": "https://www.sec.gov/Archives/edgar/data/913144/000091314426000012/0000913144-26-000012-index.htm"
+            }
+          },
+          "goodwill": null,
+          "intangibles": {
+            "value": 332736000,
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-02-11",
+            "accession": "0000913144-26-000012",
+            "form": "10-K",
+            "tag": "IntangibleAssetsNetExcludingGoodwill",
+            "unit": "USD",
+            "source": {
+              "type": "sec-filing",
+              "form": "10-K",
+              "periodEnd": "2025-12-31",
+              "filedAt": "2026-02-11",
+              "accession": "0000913144-26-000012",
+              "tag": "IntangibleAssetsNetExcludingGoodwill",
+              "unit": "USD",
+              "url": "https://www.sec.gov/Archives/edgar/data/913144/000091314426000012/0000913144-26-000012-index.htm"
+            }
+          },
+          "shares": {
+            "classes": [
+              {
+                "name": "common",
+                "shares": 43961539,
+                "economicRights": "common"
+              }
+            ],
+            "basis": "period-end-outstanding",
+            "asOf": "2025-12-31",
+            "periodEnd": "2025-12-31",
+            "exact": true,
+            "source": {
+              "accession": "0000913144-26-000012",
+              "filedAt": "2026-02-11",
+              "form": "10-K"
+            }
+          },
+          "netIncome": {
+            "value": 2646959000,
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-02-11",
+            "accession": "0000913144-26-000012",
+            "form": "10-K",
+            "tag": "NetIncomeLossAvailableToCommonStockholdersBasic",
+            "unit": "USD",
+            "source": {
+              "type": "sec-filing",
+              "form": "10-K",
+              "periodEnd": "2025-12-31",
+              "filedAt": "2026-02-11",
+              "accession": "0000913144-26-000012",
+              "tag": "NetIncomeLossAvailableToCommonStockholdersBasic",
+              "unit": "USD",
+              "url": "https://www.sec.gov/Archives/edgar/data/913144/000091314426000012/0000913144-26-000012-index.htm"
+            }
+          },
+          "netIncomeDiluted": null,
+          "basicShares": {
+            "value": 46316000,
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-02-11",
+            "accession": "0000913144-26-000012",
+            "form": "10-K",
+            "tag": "WeightedAverageNumberOfSharesOutstandingBasic",
+            "unit": "shares",
+            "source": {
+              "type": "sec-filing",
+              "form": "10-K",
+              "periodEnd": "2025-12-31",
+              "filedAt": "2026-02-11",
+              "accession": "0000913144-26-000012",
+              "tag": "WeightedAverageNumberOfSharesOutstandingBasic",
+              "unit": "shares",
+              "url": "https://www.sec.gov/Archives/edgar/data/913144/000091314426000012/0000913144-26-000012-index.htm"
+            }
+          },
+          "basicEps": {
+            "value": 56.23,
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-02-11",
+            "accession": "0000913144-26-000012",
+            "form": "10-K",
+            "tag": "EarningsPerShareBasic",
+            "unit": "USD/shares",
+            "source": {
+              "type": "sec-filing",
+              "form": "10-K",
+              "periodEnd": "2025-12-31",
+              "filedAt": "2026-02-11",
+              "accession": "0000913144-26-000012",
+              "tag": "EarningsPerShareBasic",
+              "unit": "USD/shares",
+              "url": "https://www.sec.gov/Archives/edgar/data/913144/000091314426000012/0000913144-26-000012-index.htm"
+            }
+          },
+          "dilutedShares": {
+            "value": 46483000,
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-02-11",
+            "accession": "0000913144-26-000012",
+            "form": "10-K",
+            "tag": "WeightedAverageNumberOfDilutedSharesOutstanding",
+            "unit": "shares",
+            "source": {
+              "type": "sec-filing",
+              "form": "10-K",
+              "periodEnd": "2025-12-31",
+              "filedAt": "2026-02-11",
+              "accession": "0000913144-26-000012",
+              "tag": "WeightedAverageNumberOfDilutedSharesOutstanding",
+              "unit": "shares",
+              "url": "https://www.sec.gov/Archives/edgar/data/913144/000091314426000012/0000913144-26-000012-index.htm"
+            }
+          },
+          "dilutedEps": {
+            "value": 56.03,
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-02-11",
+            "accession": "0000913144-26-000012",
+            "form": "10-K",
+            "tag": "EarningsPerShareDiluted",
+            "unit": "USD/shares",
+            "source": {
+              "type": "sec-filing",
+              "form": "10-K",
+              "periodEnd": "2025-12-31",
+              "filedAt": "2026-02-11",
+              "accession": "0000913144-26-000012",
+              "tag": "EarningsPerShareDiluted",
+              "unit": "USD/shares",
+              "url": "https://www.sec.gov/Archives/edgar/data/913144/000091314426000012/0000913144-26-000012-index.htm"
+            }
+          }
+        }
+      },
+      "gapReasons": [
+        "REDEEMABLENONCONTROLLINGINTEREST_CLAIM_PLACEMENT_UNVERIFIED",
+        "GOODWILL_EVIDENCE_MISSING",
+        "INTANGIBLES_NCI_ALLOCATION_UNVERIFIED",
+        "EPS_DILUTED_RECONCILIATION_MISMATCH"
+      ],
+      "factIssues": []
+    },
+    {
+      "symbol": "NYSE:SYF",
+      "issuer": "SYNCHRONY FINANCIAL",
+      "cik": "0001601712",
+      "usedForPublication": false,
+      "baseline": {
+        "value": 64.93,
+        "marginOfSafety": 1.77,
+        "valuationPath": "residual-income",
+        "pointEstimateAllowed": true,
+        "currency": "USD"
+      },
+      "screening": {
+        "sic": "6199",
+        "sicDescription": "Finance Services",
+        "flags": [
+          "EQUITY_BRIDGE_NOT_VERIFIED",
+          "SNAPSHOT_DATA_GAPS"
+        ],
+        "reviewPriority": "medium"
+      },
+      "annualDocumentFromScan": {
+        "form": "10-K",
+        "filed": "2026-02-06",
+        "accession": "0001601712-26-000006",
+        "url": "https://www.sec.gov/Archives/edgar/data/1601712/000160171226000006/syf-20251231.htm"
+      },
+      "b1ReviewStatus": "pending-primary-source-review",
+      "b2MachineBridge": {
+        "schemaVersion": 1,
+        "scope": "parent-common-stockholders",
+        "reviewStatus": "candidate-shadow",
+        "periodEnd": "2025-12-31",
+        "decisionDate": "2026-12-30",
+        "currency": "USD",
+        "issuer": "SYNCHRONY FINANCIAL",
+        "symbol": "NYSE:SYF",
+        "cik": "0001601712",
+        "status": "book-complete-tangible-pending",
+        "bookStatus": "complete",
+        "tangibleStatus": "pending-source-scope",
+        "pointEstimateReady": false,
+        "parentEquity": 16766000000,
+        "parentEquityBasis": "reported-parent-equity",
+        "totalEquity": null,
+        "noncontrollingInterest": null,
+        "preferredStock": 1222000000,
+        "parentCommonEquity": 15544000000,
+        "parentCommonBookPerShare": 44.7954,
+        "parentCommonBookPerShareRaw": 44.79538904899135,
+        "parentTangibleCommonEquity": null,
+        "parentTangibleBookPerShare": null,
+        "parentTangibleBookPerShareRaw": null,
+        "formulas": {
+          "parentCommonEquity": "parentEquity - preferredStock",
+          "reconciliation": "totalEquity - parentEquity - noncontrollingInterest",
+          "parentTangibleCommonEquity": null,
+          "parentCommonBookPerShare": "parentCommonEquity / shares.count",
+          "parentTangibleBookPerShare": null
+        },
+        "intangibleDeduction": null,
+        "goodwillDeduction": null,
+        "otherClaimsStatus": "none",
+        "unitIssues": [],
+        "factIssues": [],
+        "reconciliation": null,
+        "shares": {
+          "asOf": "2025-12-31",
+          "periodEnd": "2025-12-31",
+          "classes": [
+            {
+              "name": "common",
+              "shares": 347000000,
+              "economicRights": "common",
+              "source": null
+            }
+          ],
+          "excludedPreferredClasses": [],
+          "basis": "period-end-outstanding",
+          "source": {
+            "accession": "0001601712-26-000006",
+            "filedAt": "2026-02-06",
+            "form": "10-K"
+          },
+          "status": "exact",
+          "count": 347000000,
+          "sourceCount": 347000000,
+          "split": null,
+          "periodMatched": true,
+          "dateAfterPeriodEnd": false,
+          "dateBeforePeriodEnd": false
+        },
+        "tangibleRange": null,
+        "eps": {
+          "commonNetIncome": 3469000000,
+          "commonNetIncomeDiluted": 3469000000,
+          "dilutedNumeratorSource": "basic-fallback",
+          "weightedAverageBasicShares": 369900000,
+          "weightedAverageDilutedShares": 373900000,
+          "reportedBasicEps": 9.38,
+          "reportedDilutedEps": 9.28,
+          "calculatedBasicEps": 9.3782,
+          "calculatedDilutedEps": 9.2779,
+          "checks": {
+            "basic": {
+              "status": "reconciled",
+              "numerator": 3469000000,
+              "denominator": 369900000,
+              "reported": 9.38,
+              "calculated": 9.3782,
+              "calculatedRaw": 9.378210327115436,
+              "difference": 0.0018,
+              "tolerance": 0.0469
+            },
+            "diluted": {
+              "status": "reconciled",
+              "numerator": 3469000000,
+              "denominator": 373900000,
+              "reported": 9.28,
+              "calculated": 9.2779,
+              "calculatedRaw": 9.27788178657395,
+              "difference": 0.0021,
+              "tolerance": 0.0464
+            }
+          },
+          "epsFactConflict": false,
+          "status": "reconciled"
+        },
+        "reasons": [
+          "GOODWILL_NCI_ALLOCATION_UNVERIFIED",
+          "INTANGIBLES_NCI_ALLOCATION_UNVERIFIED"
+        ],
+        "sources": {
+          "parentEquity": {
+            "type": "sec-filing",
+            "form": "10-K",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-02-06",
+            "accession": "0001601712-26-000006",
+            "tag": "StockholdersEquity",
+            "unit": "USD",
+            "url": "https://www.sec.gov/Archives/edgar/data/1601712/000160171226000006/0001601712-26-000006-index.htm"
+          },
+          "totalEquity": null,
+          "nci": null,
+          "preferredStock": {
+            "type": "sec-filing",
+            "form": "10-K",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-02-06",
+            "accession": "0001601712-26-000006",
+            "tag": "PreferredStockValue",
+            "unit": "USD",
+            "url": "https://www.sec.gov/Archives/edgar/data/1601712/000160171226000006/0001601712-26-000006-index.htm"
+          },
+          "goodwill": {
+            "type": "sec-filing",
+            "form": "10-K",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-02-06",
+            "accession": "0001601712-26-000006",
+            "tag": "Goodwill",
+            "unit": "USD",
+            "url": "https://www.sec.gov/Archives/edgar/data/1601712/000160171226000006/0001601712-26-000006-index.htm"
+          },
+          "intangibles": {
+            "type": "sec-filing",
+            "form": "10-K",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-02-06",
+            "accession": "0001601712-26-000006",
+            "tag": "FiniteLivedIntangibleAssetsNet",
+            "unit": "USD",
+            "url": "https://www.sec.gov/Archives/edgar/data/1601712/000160171226000006/0001601712-26-000006-index.htm"
+          },
+          "shares": {
+            "accession": "0001601712-26-000006",
+            "filedAt": "2026-02-06",
+            "form": "10-K"
+          }
+        },
+        "facts": {
+          "periodEnd": "2025-12-31",
+          "parentEquity": {
+            "value": 16766000000,
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-02-06",
+            "accession": "0001601712-26-000006",
+            "form": "10-K",
+            "tag": "StockholdersEquity",
+            "unit": "USD",
+            "source": {
+              "type": "sec-filing",
+              "form": "10-K",
+              "periodEnd": "2025-12-31",
+              "filedAt": "2026-02-06",
+              "accession": "0001601712-26-000006",
+              "tag": "StockholdersEquity",
+              "unit": "USD",
+              "url": "https://www.sec.gov/Archives/edgar/data/1601712/000160171226000006/0001601712-26-000006-index.htm"
+            }
+          },
+          "totalEquity": null,
+          "nci": null,
+          "preferredStock": {
+            "value": 1222000000,
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-02-06",
+            "accession": "0001601712-26-000006",
+            "form": "10-K",
+            "tag": "PreferredStockValue",
+            "unit": "USD",
+            "source": {
+              "type": "sec-filing",
+              "form": "10-K",
+              "periodEnd": "2025-12-31",
+              "filedAt": "2026-02-06",
+              "accession": "0001601712-26-000006",
+              "tag": "PreferredStockValue",
+              "unit": "USD",
+              "url": "https://www.sec.gov/Archives/edgar/data/1601712/000160171226000006/0001601712-26-000006-index.htm"
+            }
+          },
+          "goodwill": {
+            "value": 1363000000,
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-02-06",
+            "accession": "0001601712-26-000006",
+            "form": "10-K",
+            "tag": "Goodwill",
+            "unit": "USD",
+            "source": {
+              "type": "sec-filing",
+              "form": "10-K",
+              "periodEnd": "2025-12-31",
+              "filedAt": "2026-02-06",
+              "accession": "0001601712-26-000006",
+              "tag": "Goodwill",
+              "unit": "USD",
+              "url": "https://www.sec.gov/Archives/edgar/data/1601712/000160171226000006/0001601712-26-000006-index.htm"
+            }
+          },
+          "intangibles": {
+            "value": 1255000000,
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-02-06",
+            "accession": "0001601712-26-000006",
+            "form": "10-K",
+            "tag": "FiniteLivedIntangibleAssetsNet",
+            "unit": "USD",
+            "source": {
+              "type": "sec-filing",
+              "form": "10-K",
+              "periodEnd": "2025-12-31",
+              "filedAt": "2026-02-06",
+              "accession": "0001601712-26-000006",
+              "tag": "FiniteLivedIntangibleAssetsNet",
+              "unit": "USD",
+              "url": "https://www.sec.gov/Archives/edgar/data/1601712/000160171226000006/0001601712-26-000006-index.htm"
+            }
+          },
+          "shares": {
+            "classes": [
+              {
+                "name": "common",
+                "shares": 347000000,
+                "economicRights": "common"
+              }
+            ],
+            "basis": "period-end-outstanding",
+            "asOf": "2025-12-31",
+            "periodEnd": "2025-12-31",
+            "exact": true,
+            "source": {
+              "accession": "0001601712-26-000006",
+              "filedAt": "2026-02-06",
+              "form": "10-K"
+            }
+          },
+          "netIncome": {
+            "value": 3469000000,
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-02-06",
+            "accession": "0001601712-26-000006",
+            "form": "10-K",
+            "tag": "NetIncomeLossAvailableToCommonStockholdersBasic",
+            "unit": "USD",
+            "source": {
+              "type": "sec-filing",
+              "form": "10-K",
+              "periodEnd": "2025-12-31",
+              "filedAt": "2026-02-06",
+              "accession": "0001601712-26-000006",
+              "tag": "NetIncomeLossAvailableToCommonStockholdersBasic",
+              "unit": "USD",
+              "url": "https://www.sec.gov/Archives/edgar/data/1601712/000160171226000006/0001601712-26-000006-index.htm"
+            }
+          },
+          "netIncomeDiluted": null,
+          "basicShares": {
+            "value": 369900000,
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-02-06",
+            "accession": "0001601712-26-000006",
+            "form": "10-K",
+            "tag": "WeightedAverageNumberOfSharesOutstandingBasic",
+            "unit": "shares",
+            "source": {
+              "type": "sec-filing",
+              "form": "10-K",
+              "periodEnd": "2025-12-31",
+              "filedAt": "2026-02-06",
+              "accession": "0001601712-26-000006",
+              "tag": "WeightedAverageNumberOfSharesOutstandingBasic",
+              "unit": "shares",
+              "url": "https://www.sec.gov/Archives/edgar/data/1601712/000160171226000006/0001601712-26-000006-index.htm"
+            }
+          },
+          "basicEps": {
+            "value": 9.38,
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-02-06",
+            "accession": "0001601712-26-000006",
+            "form": "10-K",
+            "tag": "EarningsPerShareBasic",
+            "unit": "USD/shares",
+            "source": {
+              "type": "sec-filing",
+              "form": "10-K",
+              "periodEnd": "2025-12-31",
+              "filedAt": "2026-02-06",
+              "accession": "0001601712-26-000006",
+              "tag": "EarningsPerShareBasic",
+              "unit": "USD/shares",
+              "url": "https://www.sec.gov/Archives/edgar/data/1601712/000160171226000006/0001601712-26-000006-index.htm"
+            }
+          },
+          "dilutedShares": {
+            "value": 373900000,
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-02-06",
+            "accession": "0001601712-26-000006",
+            "form": "10-K",
+            "tag": "WeightedAverageNumberOfDilutedSharesOutstanding",
+            "unit": "shares",
+            "source": {
+              "type": "sec-filing",
+              "form": "10-K",
+              "periodEnd": "2025-12-31",
+              "filedAt": "2026-02-06",
+              "accession": "0001601712-26-000006",
+              "tag": "WeightedAverageNumberOfDilutedSharesOutstanding",
+              "unit": "shares",
+              "url": "https://www.sec.gov/Archives/edgar/data/1601712/000160171226000006/0001601712-26-000006-index.htm"
+            }
+          },
+          "dilutedEps": {
+            "value": 9.28,
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-02-06",
+            "accession": "0001601712-26-000006",
+            "form": "10-K",
+            "tag": "EarningsPerShareDiluted",
+            "unit": "USD/shares",
+            "source": {
+              "type": "sec-filing",
+              "form": "10-K",
+              "periodEnd": "2025-12-31",
+              "filedAt": "2026-02-06",
+              "accession": "0001601712-26-000006",
+              "tag": "EarningsPerShareDiluted",
+              "unit": "USD/shares",
+              "url": "https://www.sec.gov/Archives/edgar/data/1601712/000160171226000006/0001601712-26-000006-index.htm"
+            }
+          }
+        }
+      },
+      "gapReasons": [
+        "GOODWILL_NCI_ALLOCATION_UNVERIFIED",
+        "INTANGIBLES_NCI_ALLOCATION_UNVERIFIED"
+      ],
+      "factIssues": []
+    },
+    {
+      "symbol": "NYSE:WAL",
+      "issuer": "WESTERN ALLIANCE BANCORPORATION",
+      "cik": "0001212545",
+      "usedForPublication": false,
+      "baseline": {
+        "value": 69.9,
+        "marginOfSafety": 8.64,
+        "valuationPath": "residual-income",
+        "pointEstimateAllowed": true,
+        "currency": "USD"
+      },
+      "screening": {
+        "sic": "6022",
+        "sicDescription": "State Commercial Banks",
+        "flags": [
+          "EQUITY_BRIDGE_NOT_VERIFIED",
+          "SNAPSHOT_DATA_GAPS"
+        ],
+        "reviewPriority": "medium"
+      },
+      "annualDocumentFromScan": {
+        "form": "10-K",
+        "filed": "2026-02-23",
+        "accession": "0001628280-26-010336",
+        "url": "https://www.sec.gov/Archives/edgar/data/1212545/000162828026010336/wal-20251231.htm"
+      },
+      "b1ReviewStatus": "pending-primary-source-review",
+      "b2MachineBridge": {
+        "schemaVersion": 1,
+        "scope": "parent-common-stockholders",
+        "reviewStatus": "candidate-shadow",
+        "periodEnd": "2025-12-31",
+        "decisionDate": "2026-12-30",
+        "currency": "USD",
+        "issuer": "WESTERN ALLIANCE BANCORPORATION",
+        "symbol": "NYSE:WAL",
+        "cik": "0001212545",
+        "status": "book-complete-tangible-pending",
+        "bookStatus": "complete-with-date-disclosure",
+        "tangibleStatus": "pending-source-scope",
+        "pointEstimateReady": false,
+        "parentEquity": 7653000000,
+        "parentEquityBasis": "reported-parent-equity",
+        "totalEquity": 7945900000,
+        "noncontrollingInterest": 293000000,
+        "preferredStock": 295000000,
+        "parentCommonEquity": 7358000000,
+        "parentCommonBookPerShare": 66.9645,
+        "parentCommonBookPerShareRaw": 66.96448662497231,
+        "parentTangibleCommonEquity": null,
+        "parentTangibleBookPerShare": null,
+        "parentTangibleBookPerShareRaw": null,
+        "formulas": {
+          "parentCommonEquity": "parentEquity - preferredStock",
+          "reconciliation": "totalEquity - parentEquity - noncontrollingInterest",
+          "parentTangibleCommonEquity": null,
+          "parentCommonBookPerShare": "parentCommonEquity / shares.count",
+          "parentTangibleBookPerShare": null
+        },
+        "intangibleDeduction": null,
+        "goodwillDeduction": null,
+        "otherClaimsStatus": "none",
+        "unitIssues": [],
+        "factIssues": [],
+        "reconciliation": {
+          "totalEquity": 7945900000,
+          "parentEquity": 7653000000,
+          "noncontrollingInterest": 293000000,
+          "difference": -100000,
+          "status": "mismatch"
+        },
+        "shares": {
+          "asOf": "2026-02-18",
+          "periodEnd": "2025-12-31",
+          "classes": [
+            {
+              "name": "common",
+              "shares": 109879137,
+              "economicRights": "common",
+              "source": null
+            }
+          ],
+          "excludedPreferredClasses": [],
+          "basis": "cover-date-outstanding",
+          "source": {
+            "accession": "0001628280-26-010336",
+            "filedAt": "2026-02-23",
+            "form": "10-K"
+          },
+          "status": "exact",
+          "count": 109879137,
+          "sourceCount": 109879137,
+          "split": null,
+          "periodMatched": false,
+          "dateAfterPeriodEnd": true,
+          "dateBeforePeriodEnd": false
+        },
+        "tangibleRange": null,
+        "eps": {
+          "commonNetIncome": 956200000,
+          "commonNetIncomeDiluted": 956200000,
+          "dilutedNumeratorSource": "basic-fallback",
+          "weightedAverageBasicShares": 108800000,
+          "weightedAverageDilutedShares": 109500000,
+          "reportedBasicEps": 8.79,
+          "reportedDilutedEps": 8.73,
+          "calculatedBasicEps": 8.7886,
+          "calculatedDilutedEps": 8.7324,
+          "checks": {
+            "basic": {
+              "status": "reconciled",
+              "numerator": 956200000,
+              "denominator": 108800000,
+              "reported": 8.79,
+              "calculated": 8.7886,
+              "calculatedRaw": 8.788602941176471,
+              "difference": 0.0014,
+              "tolerance": 0.0439
+            },
+            "diluted": {
+              "status": "reconciled",
+              "numerator": 956200000,
+              "denominator": 109500000,
+              "reported": 8.73,
+              "calculated": 8.7324,
+              "calculatedRaw": 8.732420091324201,
+              "difference": 0.0024,
+              "tolerance": 0.0437
+            }
+          },
+          "epsFactConflict": false,
+          "status": "reconciled"
+        },
+        "reasons": [
+          "PARENT_TOTAL_NCI_RECONCILIATION_MISMATCH",
+          "GOODWILL_NCI_ALLOCATION_UNVERIFIED",
+          "INTANGIBLES_NCI_ALLOCATION_UNVERIFIED"
+        ],
+        "sources": {
+          "parentEquity": {
+            "type": "sec-filing",
+            "form": "10-K",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-02-23",
+            "accession": "0001628280-26-010336",
+            "tag": "StockholdersEquity",
+            "unit": "USD",
+            "url": "https://www.sec.gov/Archives/edgar/data/1212545/000162828026010336/0001628280-26-010336-index.htm"
+          },
+          "totalEquity": {
+            "type": "sec-filing",
+            "form": "10-K",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-02-23",
+            "accession": "0001628280-26-010336",
+            "tag": "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest",
+            "unit": "USD",
+            "url": "https://www.sec.gov/Archives/edgar/data/1212545/000162828026010336/0001628280-26-010336-index.htm"
+          },
+          "nci": {
+            "type": "sec-filing",
+            "form": "10-K",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-02-23",
+            "accession": "0001628280-26-010336",
+            "tag": "MinorityInterest",
+            "unit": "USD",
+            "url": "https://www.sec.gov/Archives/edgar/data/1212545/000162828026010336/0001628280-26-010336-index.htm"
+          },
+          "preferredStock": {
+            "type": "sec-filing",
+            "form": "10-K",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-02-23",
+            "accession": "0001628280-26-010336",
+            "tag": "PreferredStockValue",
+            "unit": "USD",
+            "url": "https://www.sec.gov/Archives/edgar/data/1212545/000162828026010336/0001628280-26-010336-index.htm"
+          },
+          "goodwill": {
+            "type": "sec-filing",
+            "form": "10-K",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-02-23",
+            "accession": "0001628280-26-010336",
+            "tag": "Goodwill",
+            "unit": "USD",
+            "url": "https://www.sec.gov/Archives/edgar/data/1212545/000162828026010336/0001628280-26-010336-index.htm"
+          },
+          "intangibles": {
+            "type": "sec-filing",
+            "form": "10-K",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-02-23",
+            "accession": "0001628280-26-010336",
+            "tag": "FiniteLivedIntangibleAssetsNet",
+            "unit": "USD",
+            "url": "https://www.sec.gov/Archives/edgar/data/1212545/000162828026010336/0001628280-26-010336-index.htm"
+          },
+          "shares": {
+            "accession": "0001628280-26-010336",
+            "filedAt": "2026-02-23",
+            "form": "10-K"
+          }
+        },
+        "facts": {
+          "periodEnd": "2025-12-31",
+          "parentEquity": {
+            "value": 7653000000,
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-02-23",
+            "accession": "0001628280-26-010336",
+            "form": "10-K",
+            "tag": "StockholdersEquity",
+            "unit": "USD",
+            "source": {
+              "type": "sec-filing",
+              "form": "10-K",
+              "periodEnd": "2025-12-31",
+              "filedAt": "2026-02-23",
+              "accession": "0001628280-26-010336",
+              "tag": "StockholdersEquity",
+              "unit": "USD",
+              "url": "https://www.sec.gov/Archives/edgar/data/1212545/000162828026010336/0001628280-26-010336-index.htm"
+            }
+          },
+          "totalEquity": {
+            "value": 7945900000,
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-02-23",
+            "accession": "0001628280-26-010336",
+            "form": "10-K",
+            "tag": "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest",
+            "unit": "USD",
+            "source": {
+              "type": "sec-filing",
+              "form": "10-K",
+              "periodEnd": "2025-12-31",
+              "filedAt": "2026-02-23",
+              "accession": "0001628280-26-010336",
+              "tag": "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest",
+              "unit": "USD",
+              "url": "https://www.sec.gov/Archives/edgar/data/1212545/000162828026010336/0001628280-26-010336-index.htm"
+            }
+          },
+          "nci": {
+            "value": 293000000,
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-02-23",
+            "accession": "0001628280-26-010336",
+            "form": "10-K",
+            "tag": "MinorityInterest",
+            "unit": "USD",
+            "source": {
+              "type": "sec-filing",
+              "form": "10-K",
+              "periodEnd": "2025-12-31",
+              "filedAt": "2026-02-23",
+              "accession": "0001628280-26-010336",
+              "tag": "MinorityInterest",
+              "unit": "USD",
+              "url": "https://www.sec.gov/Archives/edgar/data/1212545/000162828026010336/0001628280-26-010336-index.htm"
+            }
+          },
+          "preferredStock": {
+            "value": 295000000,
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-02-23",
+            "accession": "0001628280-26-010336",
+            "form": "10-K",
+            "tag": "PreferredStockValue",
+            "unit": "USD",
+            "source": {
+              "type": "sec-filing",
+              "form": "10-K",
+              "periodEnd": "2025-12-31",
+              "filedAt": "2026-02-23",
+              "accession": "0001628280-26-010336",
+              "tag": "PreferredStockValue",
+              "unit": "USD",
+              "url": "https://www.sec.gov/Archives/edgar/data/1212545/000162828026010336/0001628280-26-010336-index.htm"
+            }
+          },
+          "goodwill": {
+            "value": 527000000,
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-02-23",
+            "accession": "0001628280-26-010336",
+            "form": "10-K",
+            "tag": "Goodwill",
+            "unit": "USD",
+            "source": {
+              "type": "sec-filing",
+              "form": "10-K",
+              "periodEnd": "2025-12-31",
+              "filedAt": "2026-02-23",
+              "accession": "0001628280-26-010336",
+              "tag": "Goodwill",
+              "unit": "USD",
+              "url": "https://www.sec.gov/Archives/edgar/data/1212545/000162828026010336/0001628280-26-010336-index.htm"
+            }
+          },
+          "intangibles": {
+            "value": 122000000,
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-02-23",
+            "accession": "0001628280-26-010336",
+            "form": "10-K",
+            "tag": "FiniteLivedIntangibleAssetsNet",
+            "unit": "USD",
+            "source": {
+              "type": "sec-filing",
+              "form": "10-K",
+              "periodEnd": "2025-12-31",
+              "filedAt": "2026-02-23",
+              "accession": "0001628280-26-010336",
+              "tag": "FiniteLivedIntangibleAssetsNet",
+              "unit": "USD",
+              "url": "https://www.sec.gov/Archives/edgar/data/1212545/000162828026010336/0001628280-26-010336-index.htm"
+            }
+          },
+          "shares": {
+            "classes": [
+              {
+                "name": "common",
+                "shares": 109879137,
+                "economicRights": "common"
+              }
+            ],
+            "basis": "cover-date-outstanding",
+            "asOf": "2026-02-18",
+            "periodEnd": "2025-12-31",
+            "exact": true,
+            "source": {
+              "accession": "0001628280-26-010336",
+              "filedAt": "2026-02-23",
+              "form": "10-K"
+            }
+          },
+          "netIncome": {
+            "value": 956200000,
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-02-23",
+            "accession": "0001628280-26-010336",
+            "form": "10-K",
+            "tag": "NetIncomeLossAvailableToCommonStockholdersBasic",
+            "unit": "USD",
+            "source": {
+              "type": "sec-filing",
+              "form": "10-K",
+              "periodEnd": "2025-12-31",
+              "filedAt": "2026-02-23",
+              "accession": "0001628280-26-010336",
+              "tag": "NetIncomeLossAvailableToCommonStockholdersBasic",
+              "unit": "USD",
+              "url": "https://www.sec.gov/Archives/edgar/data/1212545/000162828026010336/0001628280-26-010336-index.htm"
+            }
+          },
+          "netIncomeDiluted": null,
+          "basicShares": {
+            "value": 108800000,
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-02-23",
+            "accession": "0001628280-26-010336",
+            "form": "10-K",
+            "tag": "WeightedAverageNumberOfSharesOutstandingBasic",
+            "unit": "shares",
+            "source": {
+              "type": "sec-filing",
+              "form": "10-K",
+              "periodEnd": "2025-12-31",
+              "filedAt": "2026-02-23",
+              "accession": "0001628280-26-010336",
+              "tag": "WeightedAverageNumberOfSharesOutstandingBasic",
+              "unit": "shares",
+              "url": "https://www.sec.gov/Archives/edgar/data/1212545/000162828026010336/0001628280-26-010336-index.htm"
+            }
+          },
+          "basicEps": {
+            "value": 8.79,
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-02-23",
+            "accession": "0001628280-26-010336",
+            "form": "10-K",
+            "tag": "EarningsPerShareBasic",
+            "unit": "USD/shares",
+            "source": {
+              "type": "sec-filing",
+              "form": "10-K",
+              "periodEnd": "2025-12-31",
+              "filedAt": "2026-02-23",
+              "accession": "0001628280-26-010336",
+              "tag": "EarningsPerShareBasic",
+              "unit": "USD/shares",
+              "url": "https://www.sec.gov/Archives/edgar/data/1212545/000162828026010336/0001628280-26-010336-index.htm"
+            }
+          },
+          "dilutedShares": {
+            "value": 109500000,
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-02-23",
+            "accession": "0001628280-26-010336",
+            "form": "10-K",
+            "tag": "WeightedAverageNumberOfDilutedSharesOutstanding",
+            "unit": "shares",
+            "source": {
+              "type": "sec-filing",
+              "form": "10-K",
+              "periodEnd": "2025-12-31",
+              "filedAt": "2026-02-23",
+              "accession": "0001628280-26-010336",
+              "tag": "WeightedAverageNumberOfDilutedSharesOutstanding",
+              "unit": "shares",
+              "url": "https://www.sec.gov/Archives/edgar/data/1212545/000162828026010336/0001628280-26-010336-index.htm"
+            }
+          },
+          "dilutedEps": {
+            "value": 8.73,
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-02-23",
+            "accession": "0001628280-26-010336",
+            "form": "10-K",
+            "tag": "EarningsPerShareDiluted",
+            "unit": "USD/shares",
+            "source": {
+              "type": "sec-filing",
+              "form": "10-K",
+              "periodEnd": "2025-12-31",
+              "filedAt": "2026-02-23",
+              "accession": "0001628280-26-010336",
+              "tag": "EarningsPerShareDiluted",
+              "unit": "USD/shares",
+              "url": "https://www.sec.gov/Archives/edgar/data/1212545/000162828026010336/0001628280-26-010336-index.htm"
+            }
+          }
+        }
+      },
+      "gapReasons": [
+        "PARENT_TOTAL_NCI_RECONCILIATION_MISMATCH",
+        "GOODWILL_NCI_ALLOCATION_UNVERIFIED",
+        "INTANGIBLES_NCI_ALLOCATION_UNVERIFIED"
+      ],
+      "factIssues": []
+    }
+  ],
+  "nextReview": [
+    "B1: issuer/business/model source evidence for mortgage REITs, BDC, life and non-life insurance, consumer finance and bank names.",
+    "B2: source-level preferred stock, NCI, goodwill/intangible, redeemable NCI, share count and EPS reconciliation evidence.",
+    "Any data gap must be resolved from the original 10-K, not inferred from the missing XBRL fact."
+  ],
+  "sources": [
+    {
+      "file": "docs/evidence/v4-semantic-risk-scan-1119-2026-12-30.json",
+      "sha256": "ed5437008023bfee44fc3ddf447f6908a9304ef28c8ac1e39ea9472fd7c85fc4"
+    },
+    {
+      "file": "scripts/research/v4-evidence/priority-us8-equity-facts-2026-12-30.json",
+      "sha256": "be4182f1a68c3dd09b193a3f6004914e77ae814f7ba6e5679ec45b4e775a8bd3"
+    }
+  ]
+}
