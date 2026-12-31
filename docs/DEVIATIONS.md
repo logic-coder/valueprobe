@@ -1594,3 +1594,21 @@ SYF companyfacts FinitelivedIntangibleAssetsAcquired1有2016–25十年 values 1
 **验证。** `npm run verify` 退出 0（`verify:core → verify:research → smoke:pages`；183 个文件 / 1477 项测试，test:real 17/17，测试阶段 Duration 54.09 秒；lint、信号门、数据门、prospective/claim/bank 检查与 smoke 均通过）；`npm run research:check` 退出 0（432 证据文件、issues:0；源事实归档 104 个文件、解压字节 412,964,277、清单 SHA-256 `7808c0e063639e2da69694b110e88df1afd328f4462a65e12994bba9545a2f7c`）；阶段 9 影子与 24 条基线台账复算均通过，新增 7 项阶段 9 测试。公开批次、政策哈希、929 有值 / 190 拒估 / 8 条撤下、paused/当前 0 行信号未变；未改 `public/` 或 UI，未推送、未部署。
 
 证据：[priority-nonus-b2-pilot-boc-2026-12-31.json](../scripts/research/v4-evidence/priority-nonus-b2-pilot-boc-2026-12-31.json)；当前批次影子：[v4-priority-nonus-b2-pilots-stage9-shadow-2026-12-31.json](evidence/v4-priority-nonus-b2-pilots-stage9-shadow-2026-12-31.json)；说明：[V4_PRIORITY_NONUS_B2_PILOTS_STAGE9_2026-12-31.md](V4_PRIORITY_NONUS_B2_PILOTS_STAGE9_2026-12-31.md)。
+
+### D178 · 2026-12-31 非美国 B2 阶段 10：第五个 A/H 发行人建设银行加入当前批次
+
+持续目标中的非美国 B2 阶段。保留阶段 1–9 的九家发行人记录，并新增第五个 A/H 发行人建设银行（HKSE:00939 / SHSE:601939）；只读取 CNINFO 年报与既有只读工件，未改公开政策、公开数值、撤下名单或信号，未推送。
+
+- **当前批次**：10 个发行人级条目 / 15 条挂牌，来源复核 10/10；Ping An Bank 保持 `complete`、`pointEstimateReady=true`；Minsheng Bank、Industrial Bank、Pudong Bank、China Merchants Bank、Agricultural Bank、交通银行、工商银行、中国银行与建设银行均为 `book-complete-tangible-pending`、`pointEstimateReady=false`。阶段 9 影子保持字节不变。
+- **A/H 共享证据**：建设银行一份 FY2025 A 股年报（公告 `1225046718`）提供发行人级 CNY 证据，同时覆盖 HKSE:00939 与 SHSE:601939；两条挂牌共享同一桥结果，并按挂牌分别计入覆盖统计。
+- **建设银行账面结果**：归属于本行股东权益 3,663,411 百万元；其他权益工具 199,977 百万元（优先股 59,977 + 永续债 140,000）；普通股权益 3,463,434 百万元，普通账面 13.2394 元/股（披露 13.24）；少数股东权益 22,666 百万元，权益对账 3,686,077 − 3,663,411 − 22,666 = 0；期末普通股 261,600,381,459 股（A 股 21,183,061,579 + H 股 240,417,319,880），2025 年 6 月向财政部发行 11,589,403,973 股 A 股。
+- **建设银行 EPS**：归属于本行股东净利润 338,906 百万元，减其他权益工具持有者净利润 5,420，普通股净利润 333,486 百万元；加权平均普通股 256,107 百万股；基本/稀释 EPS 年报均披露 1.30，桥计算均 1.3021，已对账；优先股转股触发事件未发生，对 EPS 无影响。
+- **建设银行 NCI 缺口**：商誉集团净额 2,416 百万元（母行 0）、报告无形资产集团净额 5,611 百万元（母行 4,565；集团软件 5,374 + 其他 237）；年报未披露商誉或无形资产对 NCI 持有人的分摊，桥保留两个缺口；未计算有形普通股权益，不将 NCI 份额设为零。
+- **单独列示的土地使用权**：集团 11,548 百万元、母行 11,036 百万元，在资产负债表单列，不包含于“无形资产”5,611 百万元；阶段 10 影子以 `separatelyPresentedLandUseRights` 独立输出，不进入桥的 `intangibles` 槽位；是否纳入有形普通股权益扣除仍待政策复核。
+- **覆盖计数**：24 条范围中 B2 适用 21 条挂牌 / 13 家发行人，基线 contract-ready 为 0；阶段 10 已有 10 家发行人 / 15 条挂牌进入候选批次，6 条挂牌 / 3 家发行人尚未试点；按 pointEstimateReady 口径仍有 20 条 / 12 家没有候选可出值（含九家待分摊发行人）。
+- **公开字段**：建设银行 A 股公开 2026-09 TTM 为账面 14.051 元、EPS 1.33 元，2025 年度账面 13.24、EPS 1.30；H 股公开字段以 HKD 计（TTM 账面 16.4228、EPS 1.5896；2025 年度账面 15.4742、EPS 1.5194）。两条挂牌只读分列，不混用为 CNY 桥证据。
+- **美国 RNR**：未改美国 8 条 B1/B2 或影子；RNR 10-K 仍未披露可赎回 NCI 对商誉/无形资产的分摊，保持 `book-complete-tangible-pending`、`pointEstimateReady=false`。
+
+**验证。** `npm run verify` 退出 0（`verify:core → verify:research → smoke:pages`；184 个文件 / 1484 项测试，test:real 17/17，测试阶段 Duration 54.28 秒；lint、信号门、数据门、prospective/claim/bank 检查与 smoke 均通过）；`npm run research:check` 退出 0（432 证据文件、issues:0；源事实归档 104 个文件、解压字节 412,964,277、清单 SHA-256 `7808c0e063639e2da69694b110e88df1afd328f4462a65e12994bba9545a2f7c`）；阶段 10 影子与 24 条基线台账复算均通过，新增 7 项阶段 10 测试。公开批次、政策哈希、929 有值 / 190 拒估 / 8 条撤下、paused/当前 0 行信号未变；未改 `public/` 或 UI，未推送、未部署。
+
+证据：[priority-nonus-b2-pilot-ccb-2026-12-31.json](../scripts/research/v4-evidence/priority-nonus-b2-pilot-ccb-2026-12-31.json)；当前批次影子：[v4-priority-nonus-b2-pilots-stage10-shadow-2026-12-31.json](evidence/v4-priority-nonus-b2-pilots-stage10-shadow-2026-12-31.json)；说明：[V4_PRIORITY_NONUS_B2_PILOTS_STAGE10_2026-12-31.md](V4_PRIORITY_NONUS_B2_PILOTS_STAGE10_2026-12-31.md)。

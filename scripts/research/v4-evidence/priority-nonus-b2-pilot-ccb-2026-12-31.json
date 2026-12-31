@@ -1,0 +1,683 @@
+{
+  "schemaVersion": 1,
+  "role": "valueprobe-priority-nonus-b2-pilot-ccb-equity-components",
+  "reviewedAt": "2026-12-31",
+  "reviewStatus": "candidate-primary-source-reviewed",
+  "notes": [
+    "Tenth single-issuer non-US B2 source pilot for issuer XL:CCB, covering HKSE:00939 and SHSE:601939, sourced from the original FY2025 Chinese annual report filed on CNINFO.",
+    "Amounts are in CNY base units for bridge inputs; the annual report presents statement amounts in RMB millions. Statement-derived values are multiplied by 1,000,000.",
+    "Candidate-only; no public policy, artifact, withholding or signal change."
+  ],
+  "entries": [
+    {
+      "symbol": "SHSE:601939",
+      "issuer": "中国建设银行股份有限公司",
+      "issuerKey": "XL:CCB",
+      "aShareCode": "601939",
+      "hShareCode": "00939",
+      "listingSymbols": [
+        "HKSE:00939",
+        "SHSE:601939"
+      ],
+      "b1RecordId": "B1-601939-2026-12-31",
+      "periodEnd": "2025-12-31",
+      "form": "annual-report",
+      "announcementId": "1225046718",
+      "filedAt": "2026-03-28",
+      "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225046718.PDF",
+      "pdfSha256": "a3192d55b8bfe822458244f888fa89ef168750f7de3e60b8f04688178fbeac54",
+      "pageCount": 368,
+      "currency": "CNY",
+      "reviewedAt": "2026-12-31",
+      "reviewStatus": "candidate-primary-source-reviewed",
+      "components": {
+        "parentEquity": {
+          "status": "reported",
+          "value": 3663411000000,
+          "unit": "CNY",
+          "scope": "parent",
+          "basis": "reported-attributable-to-parent",
+          "source": {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "建设银行2025年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-28",
+            "announcementId": "1225046718",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225046718.PDF",
+            "pdfSha256": "a3192d55b8bfe822458244f888fa89ef168750f7de3e60b8f04688178fbeac54",
+            "page": 186,
+            "location": "合并及银行资产负债表（续）— 股东权益",
+            "excerpt": "股东权益： 股本 34 261,600 250,011 261,600 250,011 其他权益工具 35 优先股 59,977 59,977 59,977 59,977 永续债 140,000 100,000 140,000 100,000 资本公积 36 229,113 135,736 228,179 134,802 其他综合收益 37 20,566 57,901 27,876 64,560 盈余公积 38 434,687 402,196 434,687 402,196 一般风险准备 39 587,051 534,591 573,292 522,757 未分配利润 40 1,930,417 1,781,715 1,845,046 1,708,688 归属于本行股东权益合计 3,663,411 3,322,127 3,570,657 3,242,991 少数股东权益 22,666 21,838 – – 股东权益合计 3,686,077 3,343,965 3,570,657 3,242,991"
+          },
+          "crossCheckSource": {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "建设银行2025年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-28",
+            "announcementId": "1225046718",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225046718.PDF",
+            "pdfSha256": "a3192d55b8bfe822458244f888fa89ef168750f7de3e60b8f04688178fbeac54",
+            "page": 14,
+            "location": "财务摘要 — 归属于本行股东权益、每股收益及每股净资产",
+            "excerpt": "归属于本行股东的净利润 338,906 335,577 0.99 332,653 324,727 302,513 归属于本行普通股股东的净利润 333,486 328,469 1.53 327,543 320,189 297,975 扣除非经常性损益后归属于本行股东的净利润2 338,783 335,323 1.03 332,291 324,569 302,694 经营活动产生的现金流量净额 2,101,242 338,023 521.63 642,850 978,419 436,718 于12月31日 资产总额 45,631,818 40,571,149 12.47 38,324,826 34,600,711 30,253,979 发放贷款和垫款净额 26,926,790 25,040,400 7.53 23,083,377 20,493,042 18,170,492 负债总额 41,945,741 37,227,184 12.68 35,152,752 31,724,467 27,639,857 吸收存款 30,835,574 28,713,870 7.39 27,654,011 25,020,807 22,378,814 股东权益 3,686,077 3,343,965 10.23 3,172,074 2,876,244 2,614,122 归属于本行股东权益 3,663,411 3,322,127 10.27 3,150,145 2,855,450 2,588,231 股本 261,600 250,011 4.64 250,011 250,011 250,011 核心一级资本净额3 3,464,852 3,165,549 9.46 2,944,386 2,706,459 2,475,462 其他一级资本净额3 198,931 158,875 25.21 200,088 140,074 100,066 二级资本净额3 999,643 978,839 2.13 876,187 793,905 676,754 资本净额3 4,663,426 4,303,263 8.37 4,020,661 3,640,438 3,252,282 风险加权资产3 23,685,171 21,854,590 8.38 22,395,908 19,767,834 18,215,893 每股计（人民币元） 基本和稀释每股收益4 1.30 1.31 (0.76) 1.31 1.28 1.19 扣除非经常性损益后的基本和稀释每股收益2 1.30 1.31 (0.76) 1.31 1.28 1.19 归属于本行普通股股东的每股净资产 13.24 12.65 4.66 11.80 10.86 9.95"
+          },
+          "note": "Equity attributable to the bank shareholders is CNY 3,663,411m; total equity includes NCI of CNY 22,666m."
+        },
+        "totalEquity": {
+          "status": "reported",
+          "value": 3686077000000,
+          "unit": "CNY",
+          "scope": "consolidated",
+          "basis": "reported-shareholders-equity",
+          "source": {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "建设银行2025年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-28",
+            "announcementId": "1225046718",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225046718.PDF",
+            "pdfSha256": "a3192d55b8bfe822458244f888fa89ef168750f7de3e60b8f04688178fbeac54",
+            "page": 186,
+            "location": "合并及银行资产负债表（续）— 股东权益",
+            "excerpt": "股东权益： 股本 34 261,600 250,011 261,600 250,011 其他权益工具 35 优先股 59,977 59,977 59,977 59,977 永续债 140,000 100,000 140,000 100,000 资本公积 36 229,113 135,736 228,179 134,802 其他综合收益 37 20,566 57,901 27,876 64,560 盈余公积 38 434,687 402,196 434,687 402,196 一般风险准备 39 587,051 534,591 573,292 522,757 未分配利润 40 1,930,417 1,781,715 1,845,046 1,708,688 归属于本行股东权益合计 3,663,411 3,322,127 3,570,657 3,242,991 少数股东权益 22,666 21,838 – – 股东权益合计 3,686,077 3,343,965 3,570,657 3,242,991"
+          },
+          "note": "Consolidated shareholders equity is CNY 3,686,077m."
+        },
+        "noncontrollingInterest": {
+          "status": "reported",
+          "value": 22666000000,
+          "unit": "CNY",
+          "scope": "consolidated",
+          "basis": "reported-aggregate-nci",
+          "source": {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "建设银行2025年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-28",
+            "announcementId": "1225046718",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225046718.PDF",
+            "pdfSha256": "a3192d55b8bfe822458244f888fa89ef168750f7de3e60b8f04688178fbeac54",
+            "page": 186,
+            "location": "合并及银行资产负债表（续）— 股东权益",
+            "excerpt": "股东权益： 股本 34 261,600 250,011 261,600 250,011 其他权益工具 35 优先股 59,977 59,977 59,977 59,977 永续债 140,000 100,000 140,000 100,000 资本公积 36 229,113 135,736 228,179 134,802 其他综合收益 37 20,566 57,901 27,876 64,560 盈余公积 38 434,687 402,196 434,687 402,196 一般风险准备 39 587,051 534,591 573,292 522,757 未分配利润 40 1,930,417 1,781,715 1,845,046 1,708,688 归属于本行股东权益合计 3,663,411 3,322,127 3,570,657 3,242,991 少数股东权益 22,666 21,838 – – 股东权益合计 3,686,077 3,343,965 3,570,657 3,242,991"
+          },
+          "detailSource": {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "建设银行2025年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-28",
+            "announcementId": "1225046718",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225046718.PDF",
+            "pdfSha256": "a3192d55b8bfe822458244f888fa89ef168750f7de3e60b8f04688178fbeac54",
+            "page": 189,
+            "location": "合并股东权益变动表 — 2025年度",
+            "excerpt": "合并股东权益变动表 2025年度（除特别注明外，以人民币百万元列示） 中国建设银行股份有限公司 \\ 2025年度报告 187 归属于本行股东权益 其他权益工具 资本 公积 其他综 合收益 盈余 公积 一般风 险准备 未分配 利润 少数股 东权益 股东权 益合计 股本 优先股 永续债 2025年1月1日 250,011 59,977 100,000 135,736 57,901 402,196 534,591 1,781,715 21,838 3,343,965 本年增减变动金额 11,589 – 40,000 93,377 (37,335) 32,491 52,460 148,702 828 342,112 （一）净利润 – – – – – – – 338,906 884 339,790 （二）其他综合收益 – – – – (37,231) – – – 450 (36,781) 上述（一）和（二）小计 – – – – (37,231) – – 338,906 1,334 303,009 （三）股东投入和减少资本 1. 股东投入资本 11,589 – – 93,380 – – – – 59 105,028 2. 其他权益工具持有者投入资本 – – 40,000 (3) – – – – – 39,997 3. 增加子公司 – – – – – – – – 141 141 4. 减少子公司 – – – – – – – – (485) (485) （四）利润分配 1. 提取盈余公积 – – – – – 32,491 – (32,491) – – 2. 提取一般风险准备 – – – – – – 52,290 (52,290) – – 3. 对普通股股东的分配 – – – – – – – (100,107) – (100,107) 4. 对其他权益工具持有者的分配 – – – – – – – (5,420) – (5,420) 5. 对少数股东的分配 – – – – – – – – (221) (221) （五）所有者权益内部结转 1. 其他综合收益结转留存收益 – – – – (104) – – 104 – – （六）其他 – – – – – – 170 – – 170 2025年12月31日 261,600 59,977 140,000 229,113 20,566 434,687 587,051 1,930,417 22,666 3,686,077"
+          },
+          "subsidiarySource": {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "建设银行2025年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-28",
+            "announcementId": "1225046718",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225046718.PDF",
+            "pdfSha256": "a3192d55b8bfe822458244f888fa89ef168750f7de3e60b8f04688178fbeac54",
+            "page": 238,
+            "location": "财务报表附注 — 13 长期股权投资（子公司少数股东权益说明）",
+            "excerpt": "建信信托 中国安徽 人民币105亿元 有限责任公司 信托 67% – 67% 投资并购 建信人寿 中国上海 人民币71.20亿元 股份有限公司 保险 51% – 51% 投资并购 建信消费金融 中国北京 人民币72亿元 有限责任公司 消费金融 83.33% – 83.33% 发起设立 建行欧洲 卢森堡 欧元5.50亿元 有限责任公司 商业银行 100% – 100% 发起设立 建行印尼 印度尼西亚雅加达 印度尼西亚卢比 37,919.73亿元 股份有限公司 商业银行 60% – 60% 投资并购 建信养老金 中国北京 人民币23亿元 有限责任公司 养老金管理 70% – 70% 发起设立 中德住房储蓄银行 中国天津 人民币20亿元 有限责任公司 住房储蓄 75.10% – 75.10% 发起设立 建行马来西亚 马来西亚吉隆坡 林吉特8.23亿元 有限责任公司 商业银行 100% – 100% 发起设立 建行新西兰 新西兰奥克兰 新西兰元1.99亿元 有限责任公司 商业银行 100% – 100% 发起设立 建行俄罗斯 俄罗斯莫斯科 卢布42亿元 有限责任公司 商业银行 100% – 100% 发起设立 金泉 英属维尔京群岛 美元5万元 有限责任公司 投资 100% – 100% 投资并购 建信基金 中国北京 人民币2亿元 有限责任公司 基金管理 65% – 65% 发起设立 建行国际 中国香港 港元1元 有限责任公司 投资 100% – 100% 发起设立 建银国际（控股）有限公司 （“建银国际”） 中国香港 美元6.01亿元 有限责任公司 投资 – 100% 100% 投资并购 中国建设银行（亚洲）股份 有限公司（“建行亚洲”） 中国香港 港元65.11亿元 人民币176亿元 股份有限公司 商业银行 – 100% 100% 投资并购 (c) 于2025年12月31日，本集团子公司少数股东权益金额不重大。"
+          },
+          "note": "NCI is CNY 22,666m at 2025-12-31, up from 21,838m; the 2025 equity statement shows NCI profit of 884m and other movements. Note 13 states subsidiary NCI is not material. The annual report does not disclose the NCI share of goodwill or intangibles."
+        },
+        "preferredStock": {
+          "status": "reported",
+          "value": 199977000000,
+          "unit": "CNY",
+          "scope": "parent",
+          "basis": "other-equity-instruments",
+          "composition": [
+            {
+              "name": "优先股",
+              "value": 59977000000
+            },
+            {
+              "name": "永续债",
+              "value": 140000000000
+            }
+          ],
+          "source": {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "建设银行2025年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-28",
+            "announcementId": "1225046718",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225046718.PDF",
+            "pdfSha256": "a3192d55b8bfe822458244f888fa89ef168750f7de3e60b8f04688178fbeac54",
+            "page": 186,
+            "location": "合并及银行资产负债表（续）— 股东权益",
+            "excerpt": "股东权益： 股本 34 261,600 250,011 261,600 250,011 其他权益工具 35 优先股 59,977 59,977 59,977 59,977 永续债 140,000 100,000 140,000 100,000 资本公积 36 229,113 135,736 228,179 134,802 其他综合收益 37 20,566 57,901 27,876 64,560 盈余公积 38 434,687 402,196 434,687 402,196 一般风险准备 39 587,051 534,591 573,292 522,757 未分配利润 40 1,930,417 1,781,715 1,845,046 1,708,688 归属于本行股东权益合计 3,663,411 3,322,127 3,570,657 3,242,991 少数股东权益 22,666 21,838 – – 股东权益合计 3,686,077 3,343,965 3,570,657 3,242,991"
+          },
+          "detailSource": {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "建设银行2025年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-28",
+            "announcementId": "1225046718",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225046718.PDF",
+            "pdfSha256": "a3192d55b8bfe822458244f888fa89ef168750f7de3e60b8f04688178fbeac54",
+            "page": 276,
+            "location": "财务报表附注 — 35 其他权益工具（续）",
+            "excerpt": "(c) 发行在外的优先股变动情况表 2025年1月1日 本年增加／（减少） 2025年12月31日 发行在外的金融工具 数量 （百万股） 账面价值 数量 （百万股） 账面价值 数量 （百万股） 账面价值 2017年境内优先股 600 59,977 – – 600 59,977 合计 600 59,977 – – 600 59,977 (2) 永续债 (a) 年末发行在外的永续债情况表 发行在外的金融工具 发行时间 会计分类 年末适用 利息率 发行价格 数量 （百万张） 币种 金额 到期日 赎回／ 减记情况 2022年无固定期限资本债券 2022年 8月29日 权益工具 3.20% 100元／张 400 人民币 40,000 永久存续 无 2023年无固定期限资本债券 （第一期） 2023年 7月14日 权益工具 3.29% 100元／张 300 人民币 30,000 永久存续 无 2023年无固定期限资本债券 （第二期） 2023年 9月22日 权益工具 3.37% 100元／张 300 人民币 30,000 永久存续 无 2025年无固定期限资本债券 （第一期） 2025年 5月15日 权益工具 1.99% 100元／张 400 人民币 40,000 永久存续 无 账面价值 140,000"
+          },
+          "summarySource": {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "建设银行2025年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-28",
+            "announcementId": "1225046718",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225046718.PDF",
+            "pdfSha256": "a3192d55b8bfe822458244f888fa89ef168750f7de3e60b8f04688178fbeac54",
+            "page": 41,
+            "location": "管理层讨论与分析 — 股东权益",
+            "excerpt": "股本 261,600 250,011 其他权益工具 199,977 159,977 优先股 59,977 59,977 永续债 140,000 100,000 资本公积 229,113 135,736 其他综合收益 20,566 57,901 盈余公积 434,687 402,196 一般风险准备 587,051 534,591 未分配利润 1,930,417 1,781,715 归属于本行股东权益 3,663,411 3,322,127 少数股东权益 22,666 21,838 股东权益总额 3,686,077 3,343,965"
+          },
+          "note": "Other equity instruments total CNY 199,977m: preference shares 59,977 and perpetual capital bonds 140,000. Note 35 shows 600m domestic preference shares carrying 59,977 and four perpetual bond series totaling 140,000. Both are equity-classified and deducted in the bank common-equity and EPS presentation."
+        },
+        "goodwill": {
+          "status": "reported",
+          "value": 2416000000,
+          "unit": "CNY",
+          "scope": "consolidated",
+          "basis": "reported-consolidated-nci-allocation-not-disclosed",
+          "source": {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "建设银行2025年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-28",
+            "announcementId": "1225046718",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225046718.PDF",
+            "pdfSha256": "a3192d55b8bfe822458244f888fa89ef168750f7de3e60b8f04688178fbeac54",
+            "page": 246,
+            "location": "财务报表附注 — 19 商誉",
+            "excerpt": "19 商誉 (1) 本集团的商誉主要来自于收购建行亚洲、建行印尼带来的协同效应。商誉的增减变动情况如下： 2025年 2024年 年初余额 2,522 2,456 因收购增加 38 28 减值准备计提（附注22） (4) (4) 汇率变动影响及其他 (140) 42 年末余额 2,416 2,522 (2) 包含商誉的资产组的减值测试 本集团依据会计政策计算含有商誉的资产组的可收回金额。在估计资产组的未来现金流量现值时，本集团采用 了经管理层批准的财务预测为基础编制的预计未来现金流量预测，平均增长率符合行业报告内所载的预测，折 现率反映与相关分部有关的特定风险。在估计公允价值减去处置费用后的净额时，本集团以资产组的净资产为 基础进行估计。 于2025年12月31日，本集团的商誉减值准备余额为人民币0.40亿元（2024年12月31日：人民币0.39亿元）。"
+          },
+          "balanceSheetSource": {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "建设银行2025年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-28",
+            "announcementId": "1225046718",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225046718.PDF",
+            "pdfSha256": "a3192d55b8bfe822458244f888fa89ef168750f7de3e60b8f04688178fbeac54",
+            "page": 185,
+            "location": "合并及银行资产负债表 — 土地使用权、无形资产与商誉",
+            "excerpt": "土地使用权 17 11,548 12,417 11,036 11,552 无形资产 18 5,611 5,830 4,565 4,610 商誉 19 2,416 2,522 – –"
+          },
+          "note": "Goodwill net is CNY 2,416m (2024: 2,522m); the parent bank reports nil goodwill. Note 19 says goodwill mainly arose from the acquisitions of CCB Asia and CCB Indonesia; the 2025 movement includes acquisitions 38m, impairment 4m and FX/other -140m. The annual report does not disclose the NCI share of goodwill."
+        },
+        "intangibles": {
+          "status": "reported",
+          "value": 5611000000,
+          "unit": "CNY",
+          "scope": "consolidated",
+          "basis": "reported-consolidated-nci-allocation-not-disclosed",
+          "source": {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "建设银行2025年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-28",
+            "announcementId": "1225046718",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225046718.PDF",
+            "pdfSha256": "a3192d55b8bfe822458244f888fa89ef168750f7de3e60b8f04688178fbeac54",
+            "page": 244,
+            "location": "财务报表附注 — 18 无形资产（集团）",
+            "excerpt": "18 无形资产 本集团 软件 其他 合计 成本／评估值 2025年1月1日 22,471 600 23,071 本年增加 1,985 8 1,993 其他变动 (400) (1) (401) 2025年12月31日 24,056 607 24,663 累计摊销 2025年1月1日 (16,902) (330) (17,232) 本年摊销 (2,074) (28) (2,102) 其他变动 294 – 294 2025年12月31日 (18,682) (358) (19,040) 减值准备（附注22） 2025年1月1日 – (9) (9) 本年计提 – (3) (3) 其他变动 – – – 2025年12月31日 – (12) (12) 账面价值 2025年1月1日 5,569 261 5,830 2025年12月31日 5,374 237 5,611"
+          },
+          "bankSource": {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "建设银行2025年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-28",
+            "announcementId": "1225046718",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225046718.PDF",
+            "pdfSha256": "a3192d55b8bfe822458244f888fa89ef168750f7de3e60b8f04688178fbeac54",
+            "page": 245,
+            "location": "财务报表附注 — 18 无形资产（母行）",
+            "excerpt": "18 无形资产（续） 本行 软件 其他 合计 成本／评估值 2025年1月1日 18,946 140 19,086 本年增加 1,796 – 1,796 其他变动 (226) – (226) 2025年12月31日 20,516 140 20,656 累计摊销 2025年1月1日 (14,377) (92) (14,469) 本年摊销 (1,831) (7) (1,838) 其他变动 223 – 223 2025年12月31日 (15,985) (99) (16,084) 减值准备（附注22） 2025年1月1日 – (7) (7) 本年计提 – – – 其他变动 – – – 2025年12月31日 – (7) (7) 账面价值 2025年1月1日 4,569 41 4,610 2025年12月31日 4,531 34 4,565"
+          },
+          "balanceSheetSource": {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "建设银行2025年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-28",
+            "announcementId": "1225046718",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225046718.PDF",
+            "pdfSha256": "a3192d55b8bfe822458244f888fa89ef168750f7de3e60b8f04688178fbeac54",
+            "page": 185,
+            "location": "合并及银行资产负债表 — 土地使用权、无形资产与商誉",
+            "excerpt": "土地使用权 17 11,548 12,417 11,036 11,552 无形资产 18 5,611 5,830 4,565 4,610 商誉 19 2,416 2,522 – –"
+          },
+          "note": "Reported intangible assets net are CNY 5,611m at group (software 5,374; other 237) and CNY 4,565m at the bank (software 4,531; other 34). The annual report does not disclose the NCI share. Land-use rights are presented separately and are not included in this intangible-assets component."
+        },
+        "landUseRights": {
+          "status": "reported",
+          "value": 11548000000,
+          "bankValue": 11036000000,
+          "unit": "CNY",
+          "scope": "consolidated",
+          "basis": "separately-presented-land-use-rights-not-mapped-to-intangibles",
+          "source": {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "建设银行2025年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-28",
+            "announcementId": "1225046718",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225046718.PDF",
+            "pdfSha256": "a3192d55b8bfe822458244f888fa89ef168750f7de3e60b8f04688178fbeac54",
+            "page": 185,
+            "location": "合并及银行资产负债表 — 土地使用权、无形资产与商誉",
+            "excerpt": "土地使用权 17 11,548 12,417 11,036 11,552 无形资产 18 5,611 5,830 4,565 4,610 商誉 19 2,416 2,522 – –"
+          },
+          "detailSource": {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "建设银行2025年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-28",
+            "announcementId": "1225046718",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225046718.PDF",
+            "pdfSha256": "a3192d55b8bfe822458244f888fa89ef168750f7de3e60b8f04688178fbeac54",
+            "page": 243,
+            "location": "财务报表附注 — 17 土地使用权",
+            "excerpt": "17 土地使用权 本集团 本行 2025年 2024年 2025年 2024年 成本／评估值 年初余额 22,870 22,903 21,835 21,886 本年增加 33 1 33 1 其他变动 (545) (34) (117) (52) 年末余额 22,358 22,870 21,751 21,835 累计摊销 年初余额 (10,320) (9,859) (10,150) (9,709) 本年摊销 (499) (519) (495) (502) 其他变动 141 58 62 61 年末余额 (10,678) (10,320) (10,583) (10,150) 减值准备（附注22） 年初余额 (133) (133) (133) (133) 其他变动 1 – 1 – 年末余额 (132) (133) (132) (133) 账面价值 年初余额 12,417 12,911 11,552 12,044 年末余额 11,548 12,417 11,036 11,552"
+          },
+          "note": "Land-use rights are a separate balance-sheet line: CNY 11,548m group (2024: 12,417m) and CNY 11,036m at the bank (2024: 11,552m), with the movement in note 17. The bridge does not consume this component. Whether separately presented land-use rights should be deducted in tangible common equity is an open policy question."
+        },
+        "redeemableNoncontrollingInterest": {
+          "status": "reported-absent",
+          "value": 0,
+          "unit": "CNY",
+          "scope": "consolidated",
+          "basis": "absent-no-separate-redeemable-nci-line",
+          "source": {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "建设银行2025年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-28",
+            "announcementId": "1225046718",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225046718.PDF",
+            "pdfSha256": "a3192d55b8bfe822458244f888fa89ef168750f7de3e60b8f04688178fbeac54",
+            "page": 186,
+            "location": "合并及银行资产负债表（续）— 股东权益",
+            "excerpt": "股东权益： 股本 34 261,600 250,011 261,600 250,011 其他权益工具 35 优先股 59,977 59,977 59,977 59,977 永续债 140,000 100,000 140,000 100,000 资本公积 36 229,113 135,736 228,179 134,802 其他综合收益 37 20,566 57,901 27,876 64,560 盈余公积 38 434,687 402,196 434,687 402,196 一般风险准备 39 587,051 534,591 573,292 522,757 未分配利润 40 1,930,417 1,781,715 1,845,046 1,708,688 归属于本行股东权益合计 3,663,411 3,322,127 3,570,657 3,242,991 少数股东权益 22,666 21,838 – – 股东权益合计 3,686,077 3,343,965 3,570,657 3,242,991"
+          },
+          "note": "No redeemable NCI or mezzanine equity is presented."
+        }
+      },
+      "shareEvidence": {
+        "basis": "period-end-outstanding",
+        "asOf": "2025-12-31",
+        "periodEnd": "2025-12-31",
+        "exact": true,
+        "classes": [
+          {
+            "name": "人民币普通股（A股）",
+            "shares": 21183061579,
+            "economicRights": "common"
+          },
+          {
+            "name": "境外上市外资股（H股）",
+            "shares": 240417319880,
+            "economicRights": "common"
+          }
+        ],
+        "source": {
+          "type": "cninfo-annual-report",
+          "form": "annual-report",
+          "documentTitle": "建设银行2025年度报告",
+          "periodEnd": "2025-12-31",
+          "filedAt": "2026-03-28",
+          "announcementId": "1225046718",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225046718.PDF",
+          "pdfSha256": "a3192d55b8bfe822458244f888fa89ef168750f7de3e60b8f04688178fbeac54",
+          "page": 167,
+          "location": "董事会报告 — 股本及公众持股量、股份的买卖和赎回",
+          "excerpt": "股本及公众持股量 截至本报告刊发前及根据已公开资料，本行共发行普 通股股份261,600,381,459股（H股240,417,319,880股，A股 21,183,061,579股），符合有关法律法规、上市地上市 规则公众持股量的有关规定。 股份的买卖和赎回 报告期内，本行及其子公司均未购买、出售或赎回本 行的任何股份（包括出售库存股份）。截至报告期末， 本行及其子公司并未持有本行的库存股份。"
+        },
+        "crossCheckSource": {
+          "type": "cninfo-annual-report",
+          "form": "annual-report",
+          "documentTitle": "建设银行2025年度报告",
+          "periodEnd": "2025-12-31",
+          "filedAt": "2026-03-28",
+          "announcementId": "1225046718",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225046718.PDF",
+          "pdfSha256": "a3192d55b8bfe822458244f888fa89ef168750f7de3e60b8f04688178fbeac54",
+          "page": 159,
+          "location": "股份变动及股东情况 — 普通股股份变动情况表及证券发行",
+          "excerpt": "一、 有限售条件股份 1. 国家持股1 – – +11,589,403,973 – – – +11,589,403,973 11,589,403,973 4.43 二、 无限售条件股份 1. 人民币普通股 9,593,657,606 3.84 – – – – – 9,593,657,606 3.67 2. 境外上市的外资股 95,231,418,499 38.09 – – – – – 95,231,418,499 36.40 3. 其他2 145,185,901,381 58.07 – – – – – 145,185,901,381 55.50 三、 股份总数 250,010,977,486 100.00 +11,589,403,973 – – – +11,589,403,973 261,600,381,459 100.00 1. 本行向财政部发行的A股股份限售期为自2025年6月24日取得股权日起五年。 2. 本行发起人汇金公司、国家电网、长江电力、宝武钢铁集团持有的无限售条件H股股份。 证券发行与上市 为持续服务实体经济高质量发展，进一步增强风险抵补能力，有序实现总损失吸收能力达标，根据中国证监会 2025年6月出具的《关于同意中国建设银行股份有限公司向特定对象发行股票注册的批复》（证监许可〔2025〕1305 号），本行于2025年6月完成向特定对象发行A股股票11,589,403,973股，每股面值为人民币1.00元，发行价格为 人民币9.06元／股（签署认购协议最近一个交易日即2025年3月28日A股收盘价为人民币8.52元／股），发行对象 为财政部，募集资金总额为人民币105,000,000,000元，扣除与发行有关的费用后，实际募集资金净额为人民币 104,968,973,850.49元。该次发行募集资金已严格遵循募集说明书披露的资金用途，全部用于补充本行核心一级 资本。上述股份变动后本行总股本、净资产有所增加，对每股收益、每股净资产产生摊薄影响。"
+        },
+        "note": "Ordinary A and H shares total 261,600,381,459: 21,183,061,579 A shares plus 240,417,319,880 H shares. The A shares include the 11,589,403,973 restricted shares issued to the Ministry of Finance in June 2025 at CNY 9.06 per share (gross proceeds CNY 105,000m, net CNY 104,968,973,850.49; five-year lock-up). The balance at 2024-12-31 was 250,010,977,486 shares."
+      },
+      "treasuryShares": {
+        "status": "reported-absent",
+        "value": 0,
+        "unit": "shares",
+        "basis": "reported-no-purchases-sales-or-redemptions-and-no-treasury-shares-held",
+        "sources": [
+          {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "建设银行2025年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-28",
+            "announcementId": "1225046718",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225046718.PDF",
+            "pdfSha256": "a3192d55b8bfe822458244f888fa89ef168750f7de3e60b8f04688178fbeac54",
+            "page": 167,
+            "location": "董事会报告 — 股本及公众持股量、股份的买卖和赎回",
+            "excerpt": "股本及公众持股量 截至本报告刊发前及根据已公开资料，本行共发行普 通股股份261,600,381,459股（H股240,417,319,880股，A股 21,183,061,579股），符合有关法律法规、上市地上市 规则公众持股量的有关规定。 股份的买卖和赎回 报告期内，本行及其子公司均未购买、出售或赎回本 行的任何股份（包括出售库存股份）。截至报告期末， 本行及其子公司并未持有本行的库存股份。"
+          },
+          {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "建设银行2025年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-28",
+            "announcementId": "1225046718",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225046718.PDF",
+            "pdfSha256": "a3192d55b8bfe822458244f888fa89ef168750f7de3e60b8f04688178fbeac54",
+            "page": 186,
+            "location": "合并及银行资产负债表（续）— 股东权益",
+            "excerpt": "股东权益： 股本 34 261,600 250,011 261,600 250,011 其他权益工具 35 优先股 59,977 59,977 59,977 59,977 永续债 140,000 100,000 140,000 100,000 资本公积 36 229,113 135,736 228,179 134,802 其他综合收益 37 20,566 57,901 27,876 64,560 盈余公积 38 434,687 402,196 434,687 402,196 一般风险准备 39 587,051 534,591 573,292 522,757 未分配利润 40 1,930,417 1,781,715 1,845,046 1,708,688 归属于本行股东权益合计 3,663,411 3,322,127 3,570,657 3,242,991 少数股东权益 22,666 21,838 – – 股东权益合计 3,686,077 3,343,965 3,570,657 3,242,991"
+          }
+        ],
+        "note": "The bank states that during 2025 the bank and its subsidiaries did not purchase, sell or redeem any of its shares (including selling treasury shares) and held no treasury shares at period-end."
+      },
+      "epsEvidence": {
+        "commonNetIncome": 333486000000,
+        "commonNetIncomeDiluted": 333486000000,
+        "weightedAverageBasicShares": 256107000000,
+        "weightedAverageDilutedShares": 256107000000,
+        "reportedBasicEps": 1.3,
+        "reportedDilutedEps": 1.3,
+        "grossNetIncomeAttributableToParent": 338906000000,
+        "otherEquityHolderNetIncome": 5420000000,
+        "basis": "basic-and-diluted-as-reported",
+        "source": {
+          "type": "cninfo-annual-report",
+          "form": "annual-report",
+          "documentTitle": "建设银行2025年度报告",
+          "periodEnd": "2025-12-31",
+          "filedAt": "2026-03-28",
+          "announcementId": "1225046718",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225046718.PDF",
+          "pdfSha256": "a3192d55b8bfe822458244f888fa89ef168750f7de3e60b8f04688178fbeac54",
+          "page": 290,
+          "location": "财务报表附注 — 53 每股收益及净资产收益率",
+          "excerpt": "归属于本行股东的净利润 338,906 335,577 减：归属于本行其他权益工具持有者的净利润 (5,420) (7,108) 归属于本行普通股股东的净利润 333,486 328,469 加权平均普通股股数（百万股） 256,107 250,011 归属于本行普通股股东的基本和稀释每股收益（人民币元） 1.30 1.31"
+        },
+        "grossSource": {
+          "type": "cninfo-annual-report",
+          "form": "annual-report",
+          "documentTitle": "建设银行2025年度报告",
+          "periodEnd": "2025-12-31",
+          "filedAt": "2026-03-28",
+          "announcementId": "1225046718",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225046718.PDF",
+          "pdfSha256": "a3192d55b8bfe822458244f888fa89ef168750f7de3e60b8f04688178fbeac54",
+          "page": 189,
+          "location": "合并股东权益变动表 — 2025年度",
+          "excerpt": "合并股东权益变动表 2025年度（除特别注明外，以人民币百万元列示） 中国建设银行股份有限公司 \\ 2025年度报告 187 归属于本行股东权益 其他权益工具 资本 公积 其他综 合收益 盈余 公积 一般风 险准备 未分配 利润 少数股 东权益 股东权 益合计 股本 优先股 永续债 2025年1月1日 250,011 59,977 100,000 135,736 57,901 402,196 534,591 1,781,715 21,838 3,343,965 本年增减变动金额 11,589 – 40,000 93,377 (37,335) 32,491 52,460 148,702 828 342,112 （一）净利润 – – – – – – – 338,906 884 339,790 （二）其他综合收益 – – – – (37,231) – – – 450 (36,781) 上述（一）和（二）小计 – – – – (37,231) – – 338,906 1,334 303,009 （三）股东投入和减少资本 1. 股东投入资本 11,589 – – 93,380 – – – – 59 105,028 2. 其他权益工具持有者投入资本 – – 40,000 (3) – – – – – 39,997 3. 增加子公司 – – – – – – – – 141 141 4. 减少子公司 – – – – – – – – (485) (485) （四）利润分配 1. 提取盈余公积 – – – – – 32,491 – (32,491) – – 2. 提取一般风险准备 – – – – – – 52,290 (52,290) – – 3. 对普通股股东的分配 – – – – – – – (100,107) – (100,107) 4. 对其他权益工具持有者的分配 – – – – – – – (5,420) – (5,420) 5. 对少数股东的分配 – – – – – – – – (221) (221) （五）所有者权益内部结转 1. 其他综合收益结转留存收益 – – – – (104) – – 104 – – （六）其他 – – – – – – 170 – – 170 2025年12月31日 261,600 59,977 140,000 229,113 20,566 434,687 587,051 1,930,417 22,666 3,686,077"
+        },
+        "note": "Net income attributable to the bank is CNY 338,906m; subtracting net income attributable to other equity holders of 5,420m gives CNY 333,486m to ordinary shareholders. Weighted average ordinary shares are 256,107m and basic/diluted EPS are both 1.30. The report states preference-share conversion triggers did not occur and had no effect on basic or diluted EPS."
+      },
+      "validation": {
+        "expectedParentEquity": 3663411000000,
+        "expectedTotalEquity": 3686077000000,
+        "expectedNoncontrollingInterest": 22666000000,
+        "expectedPreferredStock": 199977000000,
+        "expectedPreferredShares": 59977000000,
+        "expectedPerpetualBonds": 140000000000,
+        "expectedParentCommonEquity": 3463434000000,
+        "expectedGoodwill": 2416000000,
+        "expectedIntangibles": 5611000000,
+        "expectedLandUseRights": 11548000000,
+        "expectedLandUseRightsBank": 11036000000,
+        "expectedGoodwillDeduction": null,
+        "expectedIntangibleDeduction": null,
+        "expectedParentTangibleCommonEquity": null,
+        "expectedPeriodEndShares": 261600381459,
+        "expectedWeightedAverageBasicShares": 256107000000,
+        "expectedWeightedAverageDilutedShares": 256107000000,
+        "expectedCommonNetIncome": 333486000000,
+        "expectedCommonNetIncomeDiluted": 333486000000,
+        "expectedBasicEps": 1.3,
+        "expectedDilutedEps": 1.3,
+        "reportedCommonBookPerShare": 13.24,
+        "expectedPointEstimateReady": false,
+        "expectedBridgeStatus": "book-complete-tangible-pending",
+        "expectedGapReasons": [
+          "GOODWILL_NCI_ALLOCATION_UNVERIFIED",
+          "INTANGIBLES_NCI_ALLOCATION_UNVERIFIED"
+        ]
+      },
+      "reviewNotes": [
+        "This is the tenth non-US B2 issuer-level source pilot and the fifth A/H issuer. One FY2025 A-share annual report covers HKSE:00939 and SHSE:601939.",
+        "Other equity instruments total CNY 199,977m and are all prior claims: preference shares 59,977 and perpetual capital bonds 140,000. The bank attributes CNY 3,463,434m of equity to ordinary shareholders; 3,663,411 - 199,977 = 3,463,434.",
+        "NCI is CNY 22,666m, up from CNY 21,838m; the bank describes subsidiary NCI as not material. Goodwill is CNY 2,416m at group and nil at the bank; reported intangibles are CNY 5,611m at group and CNY 4,565m at the bank. The annual report does not disclose the NCI share of goodwill or intangibles.",
+        "The bank separately presents land-use rights of CNY 11,548m at group and CNY 11,036m at the bank. The bridge intangibles slot uses only the reported intangible-assets line of 5,611m and excludes land-use rights; whether they should be deducted in tangible common equity remains an open policy question.",
+        "The 2025 ordinary shares are 261,600,381,459 (A shares 21,183,061,579; H shares 240,417,319,880) after the June 2025 issuance of 11,589,403,973 A shares to the Ministry of Finance. Weighted average shares for EPS are 256,107m because the issuance is time-weighted.",
+        "The bank reports that it and its subsidiaries did not purchase, sell or redeem any of its shares (including selling treasury shares) during 2025 and held no treasury shares at period-end. Public A- and H-share per-share fields are read-only comparisons and are not used as B2 evidence."
+      ],
+      "openPolicyQuestions": [
+        "Mapping preference shares and perpetual bonds to the preferredStock prior-claim slot",
+        "Treatment of separately presented land-use rights (CNY 11,548m group; CNY 11,036m at the bank) in tangible equity",
+        "Treatment of reported intangible assets in tangible equity"
+      ],
+      "openSourceGaps": [
+        "NCI share of goodwill is not disclosed.",
+        "NCI share of consolidated intangible assets is not disclosed.",
+        "NCI share of separately presented land-use rights is not disclosed."
+      ],
+      "sources": [
+        {
+          "type": "cninfo-annual-report",
+          "form": "annual-report",
+          "documentTitle": "建设银行2025年度报告",
+          "periodEnd": "2025-12-31",
+          "filedAt": "2026-03-28",
+          "announcementId": "1225046718",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225046718.PDF",
+          "pdfSha256": "a3192d55b8bfe822458244f888fa89ef168750f7de3e60b8f04688178fbeac54",
+          "page": 14,
+          "location": "财务摘要 — 归属于本行股东权益、每股收益及每股净资产",
+          "excerpt": "归属于本行股东的净利润 338,906 335,577 0.99 332,653 324,727 302,513 归属于本行普通股股东的净利润 333,486 328,469 1.53 327,543 320,189 297,975 扣除非经常性损益后归属于本行股东的净利润2 338,783 335,323 1.03 332,291 324,569 302,694 经营活动产生的现金流量净额 2,101,242 338,023 521.63 642,850 978,419 436,718 于12月31日 资产总额 45,631,818 40,571,149 12.47 38,324,826 34,600,711 30,253,979 发放贷款和垫款净额 26,926,790 25,040,400 7.53 23,083,377 20,493,042 18,170,492 负债总额 41,945,741 37,227,184 12.68 35,152,752 31,724,467 27,639,857 吸收存款 30,835,574 28,713,870 7.39 27,654,011 25,020,807 22,378,814 股东权益 3,686,077 3,343,965 10.23 3,172,074 2,876,244 2,614,122 归属于本行股东权益 3,663,411 3,322,127 10.27 3,150,145 2,855,450 2,588,231 股本 261,600 250,011 4.64 250,011 250,011 250,011 核心一级资本净额3 3,464,852 3,165,549 9.46 2,944,386 2,706,459 2,475,462 其他一级资本净额3 198,931 158,875 25.21 200,088 140,074 100,066 二级资本净额3 999,643 978,839 2.13 876,187 793,905 676,754 资本净额3 4,663,426 4,303,263 8.37 4,020,661 3,640,438 3,252,282 风险加权资产3 23,685,171 21,854,590 8.38 22,395,908 19,767,834 18,215,893 每股计（人民币元） 基本和稀释每股收益4 1.30 1.31 (0.76) 1.31 1.28 1.19 扣除非经常性损益后的基本和稀释每股收益2 1.30 1.31 (0.76) 1.31 1.28 1.19 归属于本行普通股股东的每股净资产 13.24 12.65 4.66 11.80 10.86 9.95"
+        },
+        {
+          "type": "cninfo-annual-report",
+          "form": "annual-report",
+          "documentTitle": "建设银行2025年度报告",
+          "periodEnd": "2025-12-31",
+          "filedAt": "2026-03-28",
+          "announcementId": "1225046718",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225046718.PDF",
+          "pdfSha256": "a3192d55b8bfe822458244f888fa89ef168750f7de3e60b8f04688178fbeac54",
+          "page": 41,
+          "location": "管理层讨论与分析 — 股东权益",
+          "excerpt": "股本 261,600 250,011 其他权益工具 199,977 159,977 优先股 59,977 59,977 永续债 140,000 100,000 资本公积 229,113 135,736 其他综合收益 20,566 57,901 盈余公积 434,687 402,196 一般风险准备 587,051 534,591 未分配利润 1,930,417 1,781,715 归属于本行股东权益 3,663,411 3,322,127 少数股东权益 22,666 21,838 股东权益总额 3,686,077 3,343,965"
+        },
+        {
+          "type": "cninfo-annual-report",
+          "form": "annual-report",
+          "documentTitle": "建设银行2025年度报告",
+          "periodEnd": "2025-12-31",
+          "filedAt": "2026-03-28",
+          "announcementId": "1225046718",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225046718.PDF",
+          "pdfSha256": "a3192d55b8bfe822458244f888fa89ef168750f7de3e60b8f04688178fbeac54",
+          "page": 159,
+          "location": "股份变动及股东情况 — 普通股股份变动情况表及证券发行",
+          "excerpt": "一、 有限售条件股份 1. 国家持股1 – – +11,589,403,973 – – – +11,589,403,973 11,589,403,973 4.43 二、 无限售条件股份 1. 人民币普通股 9,593,657,606 3.84 – – – – – 9,593,657,606 3.67 2. 境外上市的外资股 95,231,418,499 38.09 – – – – – 95,231,418,499 36.40 3. 其他2 145,185,901,381 58.07 – – – – – 145,185,901,381 55.50 三、 股份总数 250,010,977,486 100.00 +11,589,403,973 – – – +11,589,403,973 261,600,381,459 100.00 1. 本行向财政部发行的A股股份限售期为自2025年6月24日取得股权日起五年。 2. 本行发起人汇金公司、国家电网、长江电力、宝武钢铁集团持有的无限售条件H股股份。 证券发行与上市 为持续服务实体经济高质量发展，进一步增强风险抵补能力，有序实现总损失吸收能力达标，根据中国证监会 2025年6月出具的《关于同意中国建设银行股份有限公司向特定对象发行股票注册的批复》（证监许可〔2025〕1305 号），本行于2025年6月完成向特定对象发行A股股票11,589,403,973股，每股面值为人民币1.00元，发行价格为 人民币9.06元／股（签署认购协议最近一个交易日即2025年3月28日A股收盘价为人民币8.52元／股），发行对象 为财政部，募集资金总额为人民币105,000,000,000元，扣除与发行有关的费用后，实际募集资金净额为人民币 104,968,973,850.49元。该次发行募集资金已严格遵循募集说明书披露的资金用途，全部用于补充本行核心一级 资本。上述股份变动后本行总股本、净资产有所增加，对每股收益、每股净资产产生摊薄影响。"
+        },
+        {
+          "type": "cninfo-annual-report",
+          "form": "annual-report",
+          "documentTitle": "建设银行2025年度报告",
+          "periodEnd": "2025-12-31",
+          "filedAt": "2026-03-28",
+          "announcementId": "1225046718",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225046718.PDF",
+          "pdfSha256": "a3192d55b8bfe822458244f888fa89ef168750f7de3e60b8f04688178fbeac54",
+          "page": 167,
+          "location": "董事会报告 — 股本及公众持股量、股份的买卖和赎回",
+          "excerpt": "股本及公众持股量 截至本报告刊发前及根据已公开资料，本行共发行普 通股股份261,600,381,459股（H股240,417,319,880股，A股 21,183,061,579股），符合有关法律法规、上市地上市 规则公众持股量的有关规定。 股份的买卖和赎回 报告期内，本行及其子公司均未购买、出售或赎回本 行的任何股份（包括出售库存股份）。截至报告期末， 本行及其子公司并未持有本行的库存股份。"
+        },
+        {
+          "type": "cninfo-annual-report",
+          "form": "annual-report",
+          "documentTitle": "建设银行2025年度报告",
+          "periodEnd": "2025-12-31",
+          "filedAt": "2026-03-28",
+          "announcementId": "1225046718",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225046718.PDF",
+          "pdfSha256": "a3192d55b8bfe822458244f888fa89ef168750f7de3e60b8f04688178fbeac54",
+          "page": 185,
+          "location": "合并及银行资产负债表 — 土地使用权、无形资产与商誉",
+          "excerpt": "土地使用权 17 11,548 12,417 11,036 11,552 无形资产 18 5,611 5,830 4,565 4,610 商誉 19 2,416 2,522 – –"
+        },
+        {
+          "type": "cninfo-annual-report",
+          "form": "annual-report",
+          "documentTitle": "建设银行2025年度报告",
+          "periodEnd": "2025-12-31",
+          "filedAt": "2026-03-28",
+          "announcementId": "1225046718",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225046718.PDF",
+          "pdfSha256": "a3192d55b8bfe822458244f888fa89ef168750f7de3e60b8f04688178fbeac54",
+          "page": 186,
+          "location": "合并及银行资产负债表（续）— 股东权益",
+          "excerpt": "股东权益： 股本 34 261,600 250,011 261,600 250,011 其他权益工具 35 优先股 59,977 59,977 59,977 59,977 永续债 140,000 100,000 140,000 100,000 资本公积 36 229,113 135,736 228,179 134,802 其他综合收益 37 20,566 57,901 27,876 64,560 盈余公积 38 434,687 402,196 434,687 402,196 一般风险准备 39 587,051 534,591 573,292 522,757 未分配利润 40 1,930,417 1,781,715 1,845,046 1,708,688 归属于本行股东权益合计 3,663,411 3,322,127 3,570,657 3,242,991 少数股东权益 22,666 21,838 – – 股东权益合计 3,686,077 3,343,965 3,570,657 3,242,991"
+        },
+        {
+          "type": "cninfo-annual-report",
+          "form": "annual-report",
+          "documentTitle": "建设银行2025年度报告",
+          "periodEnd": "2025-12-31",
+          "filedAt": "2026-03-28",
+          "announcementId": "1225046718",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225046718.PDF",
+          "pdfSha256": "a3192d55b8bfe822458244f888fa89ef168750f7de3e60b8f04688178fbeac54",
+          "page": 189,
+          "location": "合并股东权益变动表 — 2025年度",
+          "excerpt": "合并股东权益变动表 2025年度（除特别注明外，以人民币百万元列示） 中国建设银行股份有限公司 \\ 2025年度报告 187 归属于本行股东权益 其他权益工具 资本 公积 其他综 合收益 盈余 公积 一般风 险准备 未分配 利润 少数股 东权益 股东权 益合计 股本 优先股 永续债 2025年1月1日 250,011 59,977 100,000 135,736 57,901 402,196 534,591 1,781,715 21,838 3,343,965 本年增减变动金额 11,589 – 40,000 93,377 (37,335) 32,491 52,460 148,702 828 342,112 （一）净利润 – – – – – – – 338,906 884 339,790 （二）其他综合收益 – – – – (37,231) – – – 450 (36,781) 上述（一）和（二）小计 – – – – (37,231) – – 338,906 1,334 303,009 （三）股东投入和减少资本 1. 股东投入资本 11,589 – – 93,380 – – – – 59 105,028 2. 其他权益工具持有者投入资本 – – 40,000 (3) – – – – – 39,997 3. 增加子公司 – – – – – – – – 141 141 4. 减少子公司 – – – – – – – – (485) (485) （四）利润分配 1. 提取盈余公积 – – – – – 32,491 – (32,491) – – 2. 提取一般风险准备 – – – – – – 52,290 (52,290) – – 3. 对普通股股东的分配 – – – – – – – (100,107) – (100,107) 4. 对其他权益工具持有者的分配 – – – – – – – (5,420) – (5,420) 5. 对少数股东的分配 – – – – – – – – (221) (221) （五）所有者权益内部结转 1. 其他综合收益结转留存收益 – – – – (104) – – 104 – – （六）其他 – – – – – – 170 – – 170 2025年12月31日 261,600 59,977 140,000 229,113 20,566 434,687 587,051 1,930,417 22,666 3,686,077"
+        },
+        {
+          "type": "cninfo-annual-report",
+          "form": "annual-report",
+          "documentTitle": "建设银行2025年度报告",
+          "periodEnd": "2025-12-31",
+          "filedAt": "2026-03-28",
+          "announcementId": "1225046718",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225046718.PDF",
+          "pdfSha256": "a3192d55b8bfe822458244f888fa89ef168750f7de3e60b8f04688178fbeac54",
+          "page": 238,
+          "location": "财务报表附注 — 13 长期股权投资（子公司少数股东权益说明）",
+          "excerpt": "建信信托 中国安徽 人民币105亿元 有限责任公司 信托 67% – 67% 投资并购 建信人寿 中国上海 人民币71.20亿元 股份有限公司 保险 51% – 51% 投资并购 建信消费金融 中国北京 人民币72亿元 有限责任公司 消费金融 83.33% – 83.33% 发起设立 建行欧洲 卢森堡 欧元5.50亿元 有限责任公司 商业银行 100% – 100% 发起设立 建行印尼 印度尼西亚雅加达 印度尼西亚卢比 37,919.73亿元 股份有限公司 商业银行 60% – 60% 投资并购 建信养老金 中国北京 人民币23亿元 有限责任公司 养老金管理 70% – 70% 发起设立 中德住房储蓄银行 中国天津 人民币20亿元 有限责任公司 住房储蓄 75.10% – 75.10% 发起设立 建行马来西亚 马来西亚吉隆坡 林吉特8.23亿元 有限责任公司 商业银行 100% – 100% 发起设立 建行新西兰 新西兰奥克兰 新西兰元1.99亿元 有限责任公司 商业银行 100% – 100% 发起设立 建行俄罗斯 俄罗斯莫斯科 卢布42亿元 有限责任公司 商业银行 100% – 100% 发起设立 金泉 英属维尔京群岛 美元5万元 有限责任公司 投资 100% – 100% 投资并购 建信基金 中国北京 人民币2亿元 有限责任公司 基金管理 65% – 65% 发起设立 建行国际 中国香港 港元1元 有限责任公司 投资 100% – 100% 发起设立 建银国际（控股）有限公司 （“建银国际”） 中国香港 美元6.01亿元 有限责任公司 投资 – 100% 100% 投资并购 中国建设银行（亚洲）股份 有限公司（“建行亚洲”） 中国香港 港元65.11亿元 人民币176亿元 股份有限公司 商业银行 – 100% 100% 投资并购 (c) 于2025年12月31日，本集团子公司少数股东权益金额不重大。"
+        },
+        {
+          "type": "cninfo-annual-report",
+          "form": "annual-report",
+          "documentTitle": "建设银行2025年度报告",
+          "periodEnd": "2025-12-31",
+          "filedAt": "2026-03-28",
+          "announcementId": "1225046718",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225046718.PDF",
+          "pdfSha256": "a3192d55b8bfe822458244f888fa89ef168750f7de3e60b8f04688178fbeac54",
+          "page": 243,
+          "location": "财务报表附注 — 17 土地使用权",
+          "excerpt": "17 土地使用权 本集团 本行 2025年 2024年 2025年 2024年 成本／评估值 年初余额 22,870 22,903 21,835 21,886 本年增加 33 1 33 1 其他变动 (545) (34) (117) (52) 年末余额 22,358 22,870 21,751 21,835 累计摊销 年初余额 (10,320) (9,859) (10,150) (9,709) 本年摊销 (499) (519) (495) (502) 其他变动 141 58 62 61 年末余额 (10,678) (10,320) (10,583) (10,150) 减值准备（附注22） 年初余额 (133) (133) (133) (133) 其他变动 1 – 1 – 年末余额 (132) (133) (132) (133) 账面价值 年初余额 12,417 12,911 11,552 12,044 年末余额 11,548 12,417 11,036 11,552"
+        },
+        {
+          "type": "cninfo-annual-report",
+          "form": "annual-report",
+          "documentTitle": "建设银行2025年度报告",
+          "periodEnd": "2025-12-31",
+          "filedAt": "2026-03-28",
+          "announcementId": "1225046718",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225046718.PDF",
+          "pdfSha256": "a3192d55b8bfe822458244f888fa89ef168750f7de3e60b8f04688178fbeac54",
+          "page": 244,
+          "location": "财务报表附注 — 18 无形资产（集团）",
+          "excerpt": "18 无形资产 本集团 软件 其他 合计 成本／评估值 2025年1月1日 22,471 600 23,071 本年增加 1,985 8 1,993 其他变动 (400) (1) (401) 2025年12月31日 24,056 607 24,663 累计摊销 2025年1月1日 (16,902) (330) (17,232) 本年摊销 (2,074) (28) (2,102) 其他变动 294 – 294 2025年12月31日 (18,682) (358) (19,040) 减值准备（附注22） 2025年1月1日 – (9) (9) 本年计提 – (3) (3) 其他变动 – – – 2025年12月31日 – (12) (12) 账面价值 2025年1月1日 5,569 261 5,830 2025年12月31日 5,374 237 5,611"
+        },
+        {
+          "type": "cninfo-annual-report",
+          "form": "annual-report",
+          "documentTitle": "建设银行2025年度报告",
+          "periodEnd": "2025-12-31",
+          "filedAt": "2026-03-28",
+          "announcementId": "1225046718",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225046718.PDF",
+          "pdfSha256": "a3192d55b8bfe822458244f888fa89ef168750f7de3e60b8f04688178fbeac54",
+          "page": 245,
+          "location": "财务报表附注 — 18 无形资产（母行）",
+          "excerpt": "18 无形资产（续） 本行 软件 其他 合计 成本／评估值 2025年1月1日 18,946 140 19,086 本年增加 1,796 – 1,796 其他变动 (226) – (226) 2025年12月31日 20,516 140 20,656 累计摊销 2025年1月1日 (14,377) (92) (14,469) 本年摊销 (1,831) (7) (1,838) 其他变动 223 – 223 2025年12月31日 (15,985) (99) (16,084) 减值准备（附注22） 2025年1月1日 – (7) (7) 本年计提 – – – 其他变动 – – – 2025年12月31日 – (7) (7) 账面价值 2025年1月1日 4,569 41 4,610 2025年12月31日 4,531 34 4,565"
+        },
+        {
+          "type": "cninfo-annual-report",
+          "form": "annual-report",
+          "documentTitle": "建设银行2025年度报告",
+          "periodEnd": "2025-12-31",
+          "filedAt": "2026-03-28",
+          "announcementId": "1225046718",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225046718.PDF",
+          "pdfSha256": "a3192d55b8bfe822458244f888fa89ef168750f7de3e60b8f04688178fbeac54",
+          "page": 246,
+          "location": "财务报表附注 — 19 商誉",
+          "excerpt": "19 商誉 (1) 本集团的商誉主要来自于收购建行亚洲、建行印尼带来的协同效应。商誉的增减变动情况如下： 2025年 2024年 年初余额 2,522 2,456 因收购增加 38 28 减值准备计提（附注22） (4) (4) 汇率变动影响及其他 (140) 42 年末余额 2,416 2,522 (2) 包含商誉的资产组的减值测试 本集团依据会计政策计算含有商誉的资产组的可收回金额。在估计资产组的未来现金流量现值时，本集团采用 了经管理层批准的财务预测为基础编制的预计未来现金流量预测，平均增长率符合行业报告内所载的预测，折 现率反映与相关分部有关的特定风险。在估计公允价值减去处置费用后的净额时，本集团以资产组的净资产为 基础进行估计。 于2025年12月31日，本集团的商誉减值准备余额为人民币0.40亿元（2024年12月31日：人民币0.39亿元）。"
+        },
+        {
+          "type": "cninfo-annual-report",
+          "form": "annual-report",
+          "documentTitle": "建设银行2025年度报告",
+          "periodEnd": "2025-12-31",
+          "filedAt": "2026-03-28",
+          "announcementId": "1225046718",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225046718.PDF",
+          "pdfSha256": "a3192d55b8bfe822458244f888fa89ef168750f7de3e60b8f04688178fbeac54",
+          "page": 276,
+          "location": "财务报表附注 — 35 其他权益工具（续）",
+          "excerpt": "(c) 发行在外的优先股变动情况表 2025年1月1日 本年增加／（减少） 2025年12月31日 发行在外的金融工具 数量 （百万股） 账面价值 数量 （百万股） 账面价值 数量 （百万股） 账面价值 2017年境内优先股 600 59,977 – – 600 59,977 合计 600 59,977 – – 600 59,977 (2) 永续债 (a) 年末发行在外的永续债情况表 发行在外的金融工具 发行时间 会计分类 年末适用 利息率 发行价格 数量 （百万张） 币种 金额 到期日 赎回／ 减记情况 2022年无固定期限资本债券 2022年 8月29日 权益工具 3.20% 100元／张 400 人民币 40,000 永久存续 无 2023年无固定期限资本债券 （第一期） 2023年 7月14日 权益工具 3.29% 100元／张 300 人民币 30,000 永久存续 无 2023年无固定期限资本债券 （第二期） 2023年 9月22日 权益工具 3.37% 100元／张 300 人民币 30,000 永久存续 无 2025年无固定期限资本债券 （第一期） 2025年 5月15日 权益工具 1.99% 100元／张 400 人民币 40,000 永久存续 无 账面价值 140,000"
+        },
+        {
+          "type": "cninfo-annual-report",
+          "form": "annual-report",
+          "documentTitle": "建设银行2025年度报告",
+          "periodEnd": "2025-12-31",
+          "filedAt": "2026-03-28",
+          "announcementId": "1225046718",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225046718.PDF",
+          "pdfSha256": "a3192d55b8bfe822458244f888fa89ef168750f7de3e60b8f04688178fbeac54",
+          "page": 290,
+          "location": "财务报表附注 — 53 每股收益及净资产收益率",
+          "excerpt": "归属于本行股东的净利润 338,906 335,577 减：归属于本行其他权益工具持有者的净利润 (5,420) (7,108) 归属于本行普通股股东的净利润 333,486 328,469 加权平均普通股股数（百万股） 256,107 250,011 归属于本行普通股股东的基本和稀释每股收益（人民币元） 1.30 1.31"
+        }
+      ]
+    }
+  ]
+}
