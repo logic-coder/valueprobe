@@ -1507,3 +1507,20 @@ SYF companyfacts FinitelivedIntangibleAssetsAcquired1有2016–25十年 values 1
 **验证。** `npm run verify` 退出 0（`verify:core → verify:research → smoke:pages`；178 个文件 / 1442 项测试，test:real 17/17，测试阶段 Duration 55.43 秒；lint、信号门、数据门、prospective/claim/bank 检查与 smoke 均通过）；`npm run research:check` 退出 0（432 证据文件、issues:0；源事实归档 104 个文件、解压字节 412,964,277、清单 SHA-256 `7808c0e063639e2da69694b110e88df1afd328f4462a65e12994bba9545a2f7c`）；阶段 4 影子与 24 条基线台账复算均通过，新增 7 项阶段 4 测试。公开批次、政策哈希、929 有值 / 190 拒估 / 8 条撤下、paused/当前 0 行信号未变；未改 `public/` 或 UI，未推送、未部署。
 
 证据：[priority-nonus-b2-pilot-pudong-bank-2026-12-31.json](../scripts/research/v4-evidence/priority-nonus-b2-pilot-pudong-bank-2026-12-31.json)；当前批次影子：[v4-priority-nonus-b2-pilots-stage4-shadow-2026-12-31.json](evidence/v4-priority-nonus-b2-pilots-stage4-shadow-2026-12-31.json)；说明：[V4_PRIORITY_NONUS_B2_PILOTS_STAGE4_2026-12-31.md](V4_PRIORITY_NONUS_B2_PILOTS_STAGE4_2026-12-31.md)。
+
+### D173 · 2026-12-31 非美国 B2 阶段 5：招商银行加入当前批次
+
+持续目标中的非美国 B2 阶段。保留阶段 1–4 的 Ping An Bank、Minsheng Bank、Industrial Bank、Pudong Bank 记录，并新增招商银行（SHSE:600036）的发行人级原始来源；只读取 CNINFO 年报与既有只读工件，未改公开政策、公开数值、撤下名单或信号，未推送。
+
+- **当前批次**：5 家发行人 / 5 条挂牌，来源复核 5/5；Ping An Bank 保持 `complete`、`pointEstimateReady=true`；Minsheng Bank、Industrial Bank、Pudong Bank、China Merchants Bank 均为 `book-complete-tangible-pending`、`pointEstimateReady=false`。阶段 4 影子保持字节不变。
+- **招商银行账面结果**：归属于本行股东权益 1,272,875 百万元；其他权益工具 177,457 百万元（优先股 27,468 + 永续债 149,989）；归属于本行普通股股东的权益 1,095,418 百万元，普通账面 43.4348 元/股（披露 43.43）；少数股东权益 8,024 百万元，权益对账 1,280,899 − 1,272,875 − 8,024 = 0；期末普通股 25,219,845,601 股（A 股 20,628,944,429 + H 股 4,590,901,172）。
+- **招商银行 EPS**：归属于本行股东净利润 150,181 百万元，减优先股股东净利润 996、永续债投资者净利润 5,311，普通股净利润 143,874 百万元；加权平均普通股 25,220 百万股；基本/稀释 EPS 年报均披露 5.70，桥计算均 5.7048，已对账。
+- **招商银行 NCI 缺口**：商誉净额 9,954 百万元（原值 10,533 − 减值 579；招商永隆银行 10,177 + 招商基金 355 + 招银网络科技 1）；无形资产合并 6,000 百万元、本行 5,043 百万元（子公司差额 957）。年报未披露商誉或无形资产对 NCI 持有人的分摊，桥保留两个缺口；未计算有形普通股权益，不将 NCI 份额设为零。年报称没有重要少数股东权益子公司，但合并 NCI 8,024 百万元不为零。
+- **覆盖计数**：24 条范围中 B2 适用 21 条挂牌 / 13 家发行人，基线 contract-ready 为 0；阶段 5 已有 5 条挂牌 / 5 家发行人进入候选批次，16 条挂牌 / 8 家发行人尚未试点（均为 A/H 银行与保险发行人）；按 pointEstimateReady 口径仍有 20 条 / 12 家没有候选可出值（含四家待分摊发行人）。
+- **其他权益工具口径**：招商银行全部其他权益工具（优先股 + 永续债）作为普通股优先索取权，普通股权益=1,272,875−177,457=1,095,418，与年报口径一致。无形资产含土地使用权、软件及核心存款，扣除口径仍需政策复核。
+- **公开字段**：招商银行公开 2026-09 TTM 为账面 46.87、EPS 5.84；公开年度 2025 `eps_without_nri=5.70`、账面 43.43，与年报基本 EPS 5.70 一致；仍只作只读对照，不作为 FY2025 B2 证据。
+- **美国 RNR**：未改美国 8 条 B1/B2 或影子；RNR 10-K 仍未披露可赎回 NCI 对商誉/无形资产的分摊，保持 `book-complete-tangible-pending`、`pointEstimateReady=false`。
+
+**验证。** `npm run verify` 退出 0（`verify:core → verify:research → smoke:pages`；179 个文件 / 1449 项测试，test:real 17/17，测试阶段 Duration 55.23 秒；lint、信号门、数据门、prospective/claim/bank 检查与 smoke 均通过）；`npm run research:check` 退出 0（432 证据文件、issues:0；源事实归档 104 个文件、解压字节 412,964,277、清单 SHA-256 `7808c0e063639e2da69694b110e88df1afd328f4462a65e12994bba9545a2f7c`）；阶段 5 影子与 24 条基线台账复算均通过，新增 7 项阶段 5 测试。公开批次、政策哈希、929 有值 / 190 拒估 / 8 条撤下、paused/当前 0 行信号未变；未改 `public/` 或 UI，未推送、未部署。
+
+证据：[priority-nonus-b2-pilot-cmb-2026-12-31.json](../scripts/research/v4-evidence/priority-nonus-b2-pilot-cmb-2026-12-31.json)；当前批次影子：[v4-priority-nonus-b2-pilots-stage5-shadow-2026-12-31.json](evidence/v4-priority-nonus-b2-pilots-stage5-shadow-2026-12-31.json)；说明：[V4_PRIORITY_NONUS_B2_PILOTS_STAGE5_2026-12-31.md](V4_PRIORITY_NONUS_B2_PILOTS_STAGE5_2026-12-31.md)。

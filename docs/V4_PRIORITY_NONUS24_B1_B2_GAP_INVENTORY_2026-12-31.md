@@ -4,7 +4,7 @@
 
 机器可读当前台账：[v4-priority-nonus24-b1-b2-gap-inventory-2026-12-31.json](evidence/v4-priority-nonus24-b1-b2-gap-inventory-2026-12-31.json)；脚本：[v4-priority-nonus24-b1-b2-gap-inventory.mjs](../scripts/research/v4-priority-nonus24-b1-b2-gap-inventory.mjs)；测试：[v4-priority-nonus24-b1-b2-gap-inventory.test.js](../tests/unit/v4-priority-nonus24-b1-b2-gap-inventory.test.js)。
 
-后续阶段（2026-12-31）：已为全部 24 条挂牌补充发行人级 B1 原始证据与候选影子，24/24 候选 `verified-route`；见 [非美国 24 条 B1 原始证据与候选路由影子](V4_PRIORITY_NONUS24_B1_EVIDENCE_2026-12-31.md)。非美国 B2 首个发行人级试点（SZSE:000001 平安银行）见 [非美国 B2 试点报告](V4_PRIORITY_NONUS_B2_PILOT_PING_AN_BANK_2026-12-31.md)；阶段 2 新增民生银行（SHSE:600016），见 [非美国 B2 阶段 2 报告](V4_PRIORITY_NONUS_B2_PILOTS_STAGE2_2026-12-31.md)；阶段 3 新增兴业银行（SHSE:601166），见 [非美国 B2 阶段 3 报告](V4_PRIORITY_NONUS_B2_PILOTS_STAGE3_2026-12-31.md)；当前阶段 4 新增浦发银行（SHSE:600000），见 [非美国 B2 阶段 4 报告](V4_PRIORITY_NONUS_B2_PILOTS_STAGE4_2026-12-31.md)。本文件保留为 B1 之前的范围与缺口基线；B2 结果以阶段报告与本文件基线分别说明。
+后续阶段（2026-12-31）：已为全部 24 条挂牌补充发行人级 B1 原始证据与候选影子，24/24 候选 `verified-route`；见 [非美国 24 条 B1 原始证据与候选路由影子](V4_PRIORITY_NONUS24_B1_EVIDENCE_2026-12-31.md)。非美国 B2 首个发行人级试点（SZSE:000001 平安银行）见 [非美国 B2 试点报告](V4_PRIORITY_NONUS_B2_PILOT_PING_AN_BANK_2026-12-31.md)；阶段 2 新增民生银行（SHSE:600016），见 [非美国 B2 阶段 2 报告](V4_PRIORITY_NONUS_B2_PILOTS_STAGE2_2026-12-31.md)；阶段 3 新增兴业银行（SHSE:601166），见 [非美国 B2 阶段 3 报告](V4_PRIORITY_NONUS_B2_PILOTS_STAGE3_2026-12-31.md)；阶段 4 新增浦发银行（SHSE:600000），见 [非美国 B2 阶段 4 报告](V4_PRIORITY_NONUS_B2_PILOTS_STAGE4_2026-12-31.md)；当前阶段 5 新增招商银行（SHSE:600036），见 [非美国 B2 阶段 5 报告](V4_PRIORITY_NONUS_B2_PILOTS_STAGE5_2026-12-31.md)。本文件保留为 B1 之前的范围与缺口基线；B2 结果以阶段报告与本文件基线分别说明。
 
 ## 1. 范围变化
 

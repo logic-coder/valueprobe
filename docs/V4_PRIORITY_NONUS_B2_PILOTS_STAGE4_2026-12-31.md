@@ -4,6 +4,8 @@
 
 当前批次影子：[v4-priority-nonus-b2-pilots-stage4-shadow-2026-12-31.json](evidence/v4-priority-nonus-b2-pilots-stage4-shadow-2026-12-31.json)；脚本：[v4-priority-nonus-b2-pilots-stage4-shadow.mjs](../scripts/research/v4-priority-nonus-b2-pilots-stage4-shadow.mjs)；测试：[v4-priority-nonus-b2-pilots-stage4-shadow.test.js](../tests/unit/v4-priority-nonus-b2-pilots-stage4-shadow.test.js)；浦发银行原始证据：[priority-nonus-b2-pilot-pudong-bank-2026-12-31.json](../scripts/research/v4-evidence/priority-nonus-b2-pilot-pudong-bank-2026-12-31.json)。
 
+后续阶段：当前 B2 批次已进入 [阶段 5](V4_PRIORITY_NONUS_B2_PILOTS_STAGE5_2026-12-31.md)，新增招商银行；本文件保留为阶段 4 历史批次记录，Ping An Bank、Minsheng Bank、Industrial Bank、Pudong Bank 数值不变。
+
 ## 1. 阶段结果
 
 - **当前批次**：4 家发行人 / 4 条挂牌，来源复核 4/4；Ping An Bank 保持 `complete`、`pointEstimateReady=true`；Minsheng Bank 保持 `book-complete-tangible-pending`（一项无形资产 NCI 缺口）；Industrial Bank 与新增浦发银行均为 `book-complete-tangible-pending`、`pointEstimateReady=false`，各有商誉与无形资产两个 NCI 缺口。

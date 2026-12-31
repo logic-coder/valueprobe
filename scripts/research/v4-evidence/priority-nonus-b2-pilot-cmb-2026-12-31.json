@@ -1,0 +1,551 @@
+{
+  "schemaVersion": 1,
+  "role": "valueprobe-priority-nonus-b2-pilot-cmb-equity-components",
+  "reviewedAt": "2026-12-31",
+  "reviewStatus": "candidate-primary-source-reviewed",
+  "notes": [
+    "Fifth single-issuer non-US B2 source pilot for SHSE:600036, sourced from the original FY2025 Chinese annual report filed on CNINFO.",
+    "Amounts are in CNY base units for bridge inputs; the annual report presents statement amounts in RMB millions. Statement-derived values are multiplied by 1,000,000.",
+    "Candidate-only; no public policy, artifact, withholding or signal change."
+  ],
+  "entries": [
+    {
+      "symbol": "SHSE:600036",
+      "issuer": "招商银行股份有限公司",
+      "issuerKey": "SHSE:600036",
+      "aShareCode": "600036",
+      "listingSymbols": [
+        "SHSE:600036"
+      ],
+      "b1RecordId": "B1-600036-2026-12-31",
+      "periodEnd": "2025-12-31",
+      "form": "annual-report",
+      "announcementId": "1225047590",
+      "filedAt": "2026-03-28",
+      "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225047590.PDF",
+      "pdfSha256": "abe612a273468072b176dd51ea460c1e1596f8ca729cbc6db3fa28ba9a57ea79",
+      "pageCount": 350,
+      "currency": "CNY",
+      "reviewedAt": "2026-12-31",
+      "reviewStatus": "candidate-primary-source-reviewed",
+      "components": {
+        "parentEquity": {
+          "status": "reported",
+          "value": 1272875000000,
+          "unit": "CNY",
+          "scope": "parent",
+          "basis": "reported-attributable-to-parent",
+          "source": {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "招商银行股份有限公司2025年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-28",
+            "announcementId": "1225047590",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225047590.PDF",
+            "pdfSha256": "abe612a273468072b176dd51ea460c1e1596f8ca729cbc6db3fa28ba9a57ea79",
+            "page": 128,
+            "location": "合并资产负债表（续）— 股东权益",
+            "excerpt": "股东权益 股本 35 25,220 25,220 其他权益工具 177,457 180,446 其中：优先股 36(a) 27,468 27,468 永续债 36(b) 149,989 152,978 资本公积 37 65,409 65,429 其他综合收益 38 25,230 43,257 盈余公积 39 136,270 122,652 一般风险准备 40 163,481 154,932 未分配利润 41(c) 679,808 634,078 其中：建议分配利润 41(b) 25,296 50,440 归属于本行股东权益合计 1,272,875 1,226,014 少数股东权益 8,024 7,461 其中：普通股少数股东权益 8,024 7,461 股东权益合计 1,280,899 1,233,475 "
+          },
+          "crossCheckSource": {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "招商银行股份有限公司2025年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-28",
+            "announcementId": "1225047590",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225047590.PDF",
+            "pdfSha256": "abe612a273468072b176dd51ea460c1e1596f8ca729cbc6db3fa28ba9a57ea79",
+            "page": 15,
+            "location": "第二章 会计数据和财务指标摘要 — 归属于本行股东权益及每股净资产",
+            "excerpt": "归属于本行股东权益 1,272,875 1,226,014 3.82 1,076,370 归属于本行普通股股东的每股净资产（人民币元）(1) 43.43 41.46 4.75 36.71"
+          },
+          "note": "Equity attributable to the bank is CNY 1,272,875m; total equity includes NCI of CNY 8,024m."
+        },
+        "totalEquity": {
+          "status": "reported",
+          "value": 1280899000000,
+          "unit": "CNY",
+          "scope": "consolidated",
+          "basis": "reported-shareholders-equity",
+          "source": {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "招商银行股份有限公司2025年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-28",
+            "announcementId": "1225047590",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225047590.PDF",
+            "pdfSha256": "abe612a273468072b176dd51ea460c1e1596f8ca729cbc6db3fa28ba9a57ea79",
+            "page": 128,
+            "location": "合并资产负债表（续）— 股东权益",
+            "excerpt": "股东权益 股本 35 25,220 25,220 其他权益工具 177,457 180,446 其中：优先股 36(a) 27,468 27,468 永续债 36(b) 149,989 152,978 资本公积 37 65,409 65,429 其他综合收益 38 25,230 43,257 盈余公积 39 136,270 122,652 一般风险准备 40 163,481 154,932 未分配利润 41(c) 679,808 634,078 其中：建议分配利润 41(b) 25,296 50,440 归属于本行股东权益合计 1,272,875 1,226,014 少数股东权益 8,024 7,461 其中：普通股少数股东权益 8,024 7,461 股东权益合计 1,280,899 1,233,475 "
+          },
+          "note": "Consolidated shareholders equity is CNY 1,280,899m."
+        },
+        "noncontrollingInterest": {
+          "status": "reported",
+          "value": 8024000000,
+          "unit": "CNY",
+          "scope": "consolidated",
+          "basis": "reported-aggregate-nci",
+          "source": {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "招商银行股份有限公司2025年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-28",
+            "announcementId": "1225047590",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225047590.PDF",
+            "pdfSha256": "abe612a273468072b176dd51ea460c1e1596f8ca729cbc6db3fa28ba9a57ea79",
+            "page": 128,
+            "location": "合并资产负债表（续）— 股东权益",
+            "excerpt": "股东权益 股本 35 25,220 25,220 其他权益工具 177,457 180,446 其中：优先股 36(a) 27,468 27,468 永续债 36(b) 149,989 152,978 资本公积 37 65,409 65,429 其他综合收益 38 25,230 43,257 盈余公积 39 136,270 122,652 一般风险准备 40 163,481 154,932 未分配利润 41(c) 679,808 634,078 其中：建议分配利润 41(b) 25,296 50,440 归属于本行股东权益合计 1,272,875 1,226,014 少数股东权益 8,024 7,461 其中：普通股少数股东权益 8,024 7,461 股东权益合计 1,280,899 1,233,475 "
+          },
+          "detailSource": {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "招商银行股份有限公司2025年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-28",
+            "announcementId": "1225047590",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225047590.PDF",
+            "pdfSha256": "abe612a273468072b176dd51ea460c1e1596f8ca729cbc6db3fa28ba9a57ea79",
+            "page": 331,
+            "location": "财务报表附注 — 62. 少数股东权益",
+            "excerpt": "62. 少数股东权益 少数股东权益是指本集团子公司权益中不由本集团占有的部分。本集团在报告期内没有拥有重要少数股东权益的 子公司。 "
+          },
+          "ownershipSource": {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "招商银行股份有限公司2025年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-28",
+            "announcementId": "1225047590",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225047590.PDF",
+            "pdfSha256": "abe612a273468072b176dd51ea460c1e1596f8ca729cbc6db3fa28ba9a57ea79",
+            "page": 211,
+            "location": "财务报表附注 — 20. 商誉",
+            "excerpt": "20. 商誉 2024年 12月31日 本年增加 本年减少 2025年 12月31日 招商永隆银行（注(i)） 10,177 – – 10,177 招商基金（注(ii)） 355 – – 355 招银网络科技（注(iii)） 1 – – 1 合计 10,533 – – 10,533 减：减值准备－招商永隆银行 (579) – – (579) 净额 9,954 – – 9,954 注： (i) 于2008年9月30日本行取得招商永隆银行53.12%的股权。于购买日，招商永隆银行可辨认净资产的公允价值为人民币12,898百万元， 其中本行占人民币6,851百万元，其低于合并成本的差额人民币10,177百万元确认为商誉。招商永隆银行详细信息参见附注14(a)。 (ii) 于2013年11月28日本行取得招商基金55.00%的股权。于购买日，招商基金可辩认净资产的公允价值为人民币752百万元，其中本行 占人民币414百万元，其低于合并成本人民币769百万元的差额人民币355百万元确认为商誉。招商基金详细信息参见附注14(a)。 (iii) 招银国际于2015年4月1日取得招银网络科技（深圳）有限公司(“招银网络科技”)100%的股权。于购买日，招银网络科技的可辨认净资 产为人民币3百万元，其低于合并成本的差额人民币1百万元确认为商誉。 "
+          },
+          "note": "NCI is CNY 8,024m, all ordinary-share NCI. The annual report states there are no subsidiaries with important NCI and does not disclose the NCI share of goodwill or intangibles."
+        },
+        "preferredStock": {
+          "status": "reported",
+          "value": 177457000000,
+          "unit": "CNY",
+          "scope": "parent",
+          "basis": "other-equity-instruments",
+          "composition": [
+            {
+              "name": "优先股",
+              "value": 27468000000
+            },
+            {
+              "name": "永续债",
+              "value": 149989000000
+            }
+          ],
+          "source": {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "招商银行股份有限公司2025年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-28",
+            "announcementId": "1225047590",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225047590.PDF",
+            "pdfSha256": "abe612a273468072b176dd51ea460c1e1596f8ca729cbc6db3fa28ba9a57ea79",
+            "page": 128,
+            "location": "合并资产负债表（续）— 股东权益",
+            "excerpt": "股东权益 股本 35 25,220 25,220 其他权益工具 177,457 180,446 其中：优先股 36(a) 27,468 27,468 永续债 36(b) 149,989 152,978 资本公积 37 65,409 65,429 其他综合收益 38 25,230 43,257 盈余公积 39 136,270 122,652 一般风险准备 40 163,481 154,932 未分配利润 41(c) 679,808 634,078 其中：建议分配利润 41(b) 25,296 50,440 归属于本行股东权益合计 1,272,875 1,226,014 少数股东权益 8,024 7,461 其中：普通股少数股东权益 8,024 7,461 股东权益合计 1,280,899 1,233,475 "
+          },
+          "detailSource": {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "招商银行股份有限公司2025年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-28",
+            "announcementId": "1225047590",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225047590.PDF",
+            "pdfSha256": "abe612a273468072b176dd51ea460c1e1596f8ca729cbc6db3fa28ba9a57ea79",
+            "page": 238,
+            "location": "财务报表附注 — 36. 其他权益工具（权益归属）",
+            "excerpt": "36. 其他权益工具（续） (c) 归属于权益工具持有者的相关信息 2025年 2024年 归属于本行股东的权益 1,272,875 1,226,014 －归属于本行普通股持有者的权益 1,095,418 1,045,568 －归属于本行其他权益持有者的权益 177,457 180,446 其中：净利润 6,307 5,581 综合收益总额 6,307 5,581 当期已分配股息／分派利息 (6,307) (5,581) 累积未分配股利 – – 归属于少数股东的权益 8,024 7,461 －归属于普通股少数股东的权益 8,024 7,461 "
+          },
+          "note": "Other equity instruments total CNY 177,457m: preference shares 27,468 and perpetual capital bonds 149,989. The bank attributes equity of CNY 1,095,418m to ordinary shareholders and CNY 177,457m to other equity holders; all are prior claims in this candidate bridge."
+        },
+        "goodwill": {
+          "status": "reported",
+          "value": 9954000000,
+          "unit": "CNY",
+          "scope": "consolidated",
+          "basis": "goodwill-of-subsidiaries-nci-allocation-not-disclosed",
+          "source": {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "招商银行股份有限公司2025年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-28",
+            "announcementId": "1225047590",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225047590.PDF",
+            "pdfSha256": "abe612a273468072b176dd51ea460c1e1596f8ca729cbc6db3fa28ba9a57ea79",
+            "page": 211,
+            "location": "财务报表附注 — 20. 商誉",
+            "excerpt": "20. 商誉 2024年 12月31日 本年增加 本年减少 2025年 12月31日 招商永隆银行（注(i)） 10,177 – – 10,177 招商基金（注(ii)） 355 – – 355 招银网络科技（注(iii)） 1 – – 1 合计 10,533 – – 10,533 减：减值准备－招商永隆银行 (579) – – (579) 净额 9,954 – – 9,954 注： (i) 于2008年9月30日本行取得招商永隆银行53.12%的股权。于购买日，招商永隆银行可辨认净资产的公允价值为人民币12,898百万元， 其中本行占人民币6,851百万元，其低于合并成本的差额人民币10,177百万元确认为商誉。招商永隆银行详细信息参见附注14(a)。 (ii) 于2013年11月28日本行取得招商基金55.00%的股权。于购买日，招商基金可辩认净资产的公允价值为人民币752百万元，其中本行 占人民币414百万元，其低于合并成本人民币769百万元的差额人民币355百万元确认为商誉。招商基金详细信息参见附注14(a)。 (iii) 招银国际于2015年4月1日取得招银网络科技（深圳）有限公司(“招银网络科技”)100%的股权。于购买日，招银网络科技的可辨认净资 产为人民币3百万元，其低于合并成本的差额人民币1百万元确认为商誉。 "
+          },
+          "note": "Goodwill net of CNY 9,954m (gross 10,533 less impairment 579) comprises China Merchants Wing Lung Bank 10,177, China Merchants Fund 355 and CMB Network Technology 1. The acquisition notes disclose 53.12% and 55% initial ownership; the annual report does not disclose the NCI share of current goodwill."
+        },
+        "intangibles": {
+          "status": "reported",
+          "value": 6000000000,
+          "unit": "CNY",
+          "scope": "consolidated",
+          "basis": "reported-consolidated-nci-allocation-not-disclosed",
+          "source": {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "招商银行股份有限公司2025年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-28",
+            "announcementId": "1225047590",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225047590.PDF",
+            "pdfSha256": "abe612a273468072b176dd51ea460c1e1596f8ca729cbc6db3fa28ba9a57ea79",
+            "page": 209,
+            "location": "财务报表附注 — 19. 无形资产（本集团）",
+            "excerpt": "19. 无形资产 本集团 土地使用权 软件及其他 核心存款 合计 成本／评估值： 2025年1月1日 5,947 10,753 1,246 17,946 本年购入 56 191 – 247 出售／报废 – (44) – (44) 汇率变动 (11) (8) (56) (75) 2025年12月31日 5,992 10,892 1,190 18,074 累计摊销： 2025年1月1日 1,737 9,041 720 11,498 本年摊销（附注49） 183 399 42 624 出售／报废 – (44) – (44) 汇率变动 (6) (8) (32) (46) 2025年12月31日 1,914 9,388 730 12,032 减值准备： 2025年1月1日 – 42 – 42 2025年12月31日 – 42 – 42 账面净值： 2025年12月31日 4,078 1,462 460 6,000 2025年1月1日 4,210 1,670 526 6,406 本集团 土地使用权 软件及其他 核心存款 合计 成本／评估值： 2024年1月1日 6,002 10,577 1,203 17,782 本年购入 – 194 – 194 出售／报废 (61) (22) – (83) 汇率变动 6 4 43 53 2024年12月31日 5,947 10,753 1,246 17,946 累计摊销： 2024年1月1日 1,557 8,418 653 10,628 本年摊销（附注49） 182 636 44 862 出售／报废 (2) (20) – (22) 汇率变动 – 7 23 30 2024年12月31日 1,737 9,041 720 11,498 减值准备： 2024年1月1日 59 – – 59 本年计提 – 42 – 42 出售／报废 (59) – – (59) 2024年12月31日 – 42 – 42 账面净值： 2024年12月31日 4,210 1,670 526 6,406 2024年1月1日 4,386 2,159 550 7,095"
+          },
+          "parentSource": {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "招商银行股份有限公司2025年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-28",
+            "announcementId": "1225047590",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225047590.PDF",
+            "pdfSha256": "abe612a273468072b176dd51ea460c1e1596f8ca729cbc6db3fa28ba9a57ea79",
+            "page": 210,
+            "location": "财务报表附注 — 19. 无形资产（本行）",
+            "excerpt": "19. 无形资产（续） 本行 土地使用权 软件及其他 合计 成本： 2025年1月1日 5,763 9,816 15,579 本年购入 56 61 117 出售／报废 – (39) (39) 汇率变动 – (4) (4) 2025年12月31日 5,819 9,834 15,653 累计摊销： 2025年1月1日 1,676 8,524 10,200 本年摊销（附注49） 179 274 453 出售／报废 – (39) (39) 汇率变动 – (4) (4) 2025年12月31日 1,855 8,755 10,610 账面净值： 2025年12月31日 3,964 1,079 5,043 2025年1月1日 4,087 1,292 5,379 本行 土地使用权 软件及其他 合计 成本： 2024年1月1日 5,763 9,751 15,514 本年购入 – 77 77 出售／报废 – (14) (14) 汇率变动 – 2 2 2024年12月31日 5,763 9,816 15,579 累计摊销： 2024年1月1日 1,498 8,031 9,529 本年摊销（附注49） 178 504 682 出售／报废 – (14) (14) 汇率变动 – 3 3 2024年12月31日 1,676 8,524 10,200 账面净值： 2024年12月31日 4,087 1,292 5,379 2024年1月1日 4,265 1,720 5,985"
+          },
+          "balanceSheetSource": {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "招商银行股份有限公司2025年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-28",
+            "announcementId": "1225047590",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225047590.PDF",
+            "pdfSha256": "abe612a273468072b176dd51ea460c1e1596f8ca729cbc6db3fa28ba9a57ea79",
+            "page": 127,
+            "location": "合并资产负债表 — 无形及商誉资产",
+            "excerpt": "无形资产 19 6,000 6,406 商誉 20 9,954 9,954"
+          },
+          "note": "Consolidated intangible assets are CNY 6,000m versus CNY 5,043m at the bank, leaving CNY 957m in subsidiaries. Group intangibles comprise land-use rights 4,078, software/other 1,462 and core-deposit intangibles 460; the annual report does not disclose the NCI share."
+        },
+        "redeemableNoncontrollingInterest": {
+          "status": "reported-absent",
+          "value": 0,
+          "unit": "CNY",
+          "scope": "consolidated",
+          "basis": "absent-no-separate-redeemable-nci-line",
+          "source": {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "招商银行股份有限公司2025年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-28",
+            "announcementId": "1225047590",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225047590.PDF",
+            "pdfSha256": "abe612a273468072b176dd51ea460c1e1596f8ca729cbc6db3fa28ba9a57ea79",
+            "page": 128,
+            "location": "合并资产负债表（续）— 股东权益",
+            "excerpt": "股东权益 股本 35 25,220 25,220 其他权益工具 177,457 180,446 其中：优先股 36(a) 27,468 27,468 永续债 36(b) 149,989 152,978 资本公积 37 65,409 65,429 其他综合收益 38 25,230 43,257 盈余公积 39 136,270 122,652 一般风险准备 40 163,481 154,932 未分配利润 41(c) 679,808 634,078 其中：建议分配利润 41(b) 25,296 50,440 归属于本行股东权益合计 1,272,875 1,226,014 少数股东权益 8,024 7,461 其中：普通股少数股东权益 8,024 7,461 股东权益合计 1,280,899 1,233,475 "
+          },
+          "note": "No redeemable NCI or mezzanine equity is presented."
+        }
+      },
+      "shareEvidence": {
+        "basis": "period-end-outstanding",
+        "asOf": "2025-12-31",
+        "periodEnd": "2025-12-31",
+        "exact": true,
+        "classes": [
+          {
+            "name": "人民币普通股（A股）",
+            "shares": 20628944429,
+            "economicRights": "common"
+          },
+          {
+            "name": "境外上市外资股（H股）",
+            "shares": 4590901172,
+            "economicRights": "common"
+          }
+        ],
+        "source": {
+          "type": "cninfo-annual-report",
+          "form": "annual-report",
+          "documentTitle": "招商银行股份有限公司2025年度报告",
+          "periodEnd": "2025-12-31",
+          "filedAt": "2026-03-28",
+          "announcementId": "1225047590",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225047590.PDF",
+          "pdfSha256": "abe612a273468072b176dd51ea460c1e1596f8ca729cbc6db3fa28ba9a57ea79",
+          "page": 114,
+          "location": "第七章 股份变动及股东情况 — 股份变动情况表",
+          "excerpt": "股份变动及股东情况 股份变动及股东情况 7.1 报告期内本公司普通股股份变动情况 2024年12月31日 报告期内 变动数量 2025年12月31日 数量（股） 比例(%) （股） 数量（股） 比例(%) 1. 有限售条件股份 – – – – – 2. 无限售条件股份 25,219,845,601 100.00 – 25,219,845,601 100.00 (1) 人民币普通股（A股） 20,628,944,429 81.80 – 20,628,944,429 81.80 (2) 境内上市外资股 – – – – – (3) 境外上市外资股（H股） 4,590,901,172 18.20 – 4,590,901,172 18.20 (4) 其他 – – – – – 3. 股份总数 25,219,845,601 100.00 – 25,219,845,601 100.00 "
+        },
+        "note": "Ordinary A and H shares total 25,219,845,601: 20,628,944,429 A shares plus 4,590,901,172 H shares."
+      },
+      "treasuryShares": {
+        "status": "reported-absent",
+        "value": 0,
+        "unit": "shares",
+        "basis": "reported-no-inventory-shares",
+        "sources": [
+          {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "招商银行股份有限公司2025年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-28",
+            "announcementId": "1225047590",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225047590.PDF",
+            "pdfSha256": "abe612a273468072b176dd51ea460c1e1596f8ca729cbc6db3fa28ba9a57ea79",
+            "page": 108,
+            "location": "第六章 重要事项 — 买卖或回购本公司上市证券",
+            "excerpt": "6.5 买卖或回购本公司上市证券 报告期内，本公司及子公司均未购买、出售或回购本公司任何上市证券（包括库存股份）。 截至报告期末，本公司无库存股份。"
+          },
+          {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "招商银行股份有限公司2025年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-28",
+            "announcementId": "1225047590",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225047590.PDF",
+            "pdfSha256": "abe612a273468072b176dd51ea460c1e1596f8ca729cbc6db3fa28ba9a57ea79",
+            "page": 128,
+            "location": "合并资产负债表（续）— 股东权益",
+            "excerpt": "股东权益 股本 35 25,220 25,220 其他权益工具 177,457 180,446 其中：优先股 36(a) 27,468 27,468 永续债 36(b) 149,989 152,978 资本公积 37 65,409 65,429 其他综合收益 38 25,230 43,257 盈余公积 39 136,270 122,652 一般风险准备 40 163,481 154,932 未分配利润 41(c) 679,808 634,078 其中：建议分配利润 41(b) 25,296 50,440 归属于本行股东权益合计 1,272,875 1,226,014 少数股东权益 8,024 7,461 其中：普通股少数股东权益 8,024 7,461 股东权益合计 1,280,899 1,233,475 "
+          }
+        ],
+        "note": "The bank states it did not purchase, sell or repurchase any listed securities (including inventory shares) during 2025 and had no inventory shares at period-end."
+      },
+      "epsEvidence": {
+        "commonNetIncome": 143874000000,
+        "commonNetIncomeDiluted": 143874000000,
+        "weightedAverageBasicShares": 25220000000,
+        "weightedAverageDilutedShares": 25220000000,
+        "reportedBasicEps": 5.7,
+        "reportedDilutedEps": 5.7,
+        "grossNetIncomeAttributableToParent": 150181000000,
+        "preferredShareholderNetIncome": 996000000,
+        "perpetualBondInvestorNetIncome": 5311000000,
+        "basis": "basic-and-diluted-as-reported",
+        "source": {
+          "type": "cninfo-annual-report",
+          "form": "annual-report",
+          "documentTitle": "招商银行股份有限公司2025年度报告",
+          "periodEnd": "2025-12-31",
+          "filedAt": "2026-03-28",
+          "announcementId": "1225047590",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225047590.PDF",
+          "pdfSha256": "abe612a273468072b176dd51ea460c1e1596f8ca729cbc6db3fa28ba9a57ea79",
+          "page": 249,
+          "location": "财务报表附注 — 53. 每股收益及净资产收益率",
+          "excerpt": "53. 每股收益及净资产收益率 本集团按照证监会的《公开发行证券的公司信息披露编报规则第9号—— 净资产收益率和每股收益的计算及披 露》 （2010年修订）计算的每股收益及净资产收益率如下： 附注 2025年 2024年 归属于本行股东的净利润 150,181 148,391 减：归属于本行优先股股东的净利润 (996) (996) 归属于本行永续债投资者的净利润 (5,311) (4,585) 归属于本行普通股股东的净利润 143,874 142,810 减：影响本行普通股股东净利润的非经常性损益 64 (174) (380) 扣除非经常性损益后归属于本行普通股股东的净利润 143,700 142,430 每股收益： 加权平均普通股股本数（百万股） 25,220 25,220 归属于本行普通股股东的基本和稀释每股收益（人民币元） 5.70 5.66 扣除非经常性损益后归属于本行普通股股东的 基本和稀释每股收益（人民币元） 5.70 5.65 净资产收益率： 归属于本行普通股股东的加权平均净资产 1,070,493 985,746 归属于本行普通股股东的加权平均净资产收益率(%) 13.44 14.49 扣除非经常性损益后归属于本行普通股股东的 加权平均净资产收益率(%) 13.42 14.45 本行于2017年发行了非累积型优先股，于2020年、2021年、2023年、2024年及2025年分别发行了非累积型的 永续债。计算普通股每股收益、净资产收益率时，归属于本行股东的净利润中已扣除当期宣告发放的优先股股利 及永续债利息。 优先股的转股特征使得本行存在或有可能发行普通股。截至2025年12月31日及2024年12月31日止年度，转股 的触发事件并未发生，优先股的转股特征对2025年度及2024年度基本及稀释每股收益的计算没有影响。 本行发行的非累积型永续债不存在转股条款。"
+        },
+        "note": "Net income attributable to the bank is CNY 150,181m; subtracting preference shareholder net income of 996 and perpetual bond investor net income of 5,311 gives CNY 143,874m to ordinary shareholders. Weighted average ordinary shares are 25,220m and basic/diluted EPS are both 5.70."
+      },
+      "validation": {
+        "expectedParentEquity": 1272875000000,
+        "expectedTotalEquity": 1280899000000,
+        "expectedNoncontrollingInterest": 8024000000,
+        "expectedPreferredStock": 177457000000,
+        "expectedPreferredShares": 27468000000,
+        "expectedPerpetualBonds": 149989000000,
+        "expectedParentCommonEquity": 1095418000000,
+        "expectedGoodwill": 9954000000,
+        "expectedIntangibles": 6000000000,
+        "expectedGoodwillDeduction": null,
+        "expectedIntangibleDeduction": null,
+        "expectedParentTangibleCommonEquity": null,
+        "expectedPeriodEndShares": 25219845601,
+        "expectedWeightedAverageBasicShares": 25220000000,
+        "expectedWeightedAverageDilutedShares": 25220000000,
+        "expectedCommonNetIncome": 143874000000,
+        "expectedCommonNetIncomeDiluted": 143874000000,
+        "expectedBasicEps": 5.7,
+        "expectedDilutedEps": 5.7,
+        "reportedCommonBookPerShare": 43.43,
+        "expectedPointEstimateReady": false,
+        "expectedBridgeStatus": "book-complete-tangible-pending",
+        "expectedGapReasons": [
+          "GOODWILL_NCI_ALLOCATION_UNVERIFIED",
+          "INTANGIBLES_NCI_ALLOCATION_UNVERIFIED"
+        ]
+      },
+      "reviewNotes": [
+        "This is the fifth non-US B2 issuer-level source pilot. It covers SHSE:600036 (China Merchants Bank), an A-share-only residual-income listing in the 24-listing three-market scope and the last A-share-only bank in that scope.",
+        "Other equity instruments total CNY 177,457m and are all prior claims: preference shares 27,468 and perpetual capital bonds 149,989. The bank itself attributes CNY 1,095,418m of equity to ordinary shareholders and CNY 177,457m to other equity holders; 1,272,875 - 177,457 = 1,095,418.",
+        "NCI is CNY 8,024m, all ordinary-share NCI. The annual report states no subsidiary has important NCI, which is not a zero allocation. Goodwill is CNY 9,954m net and intangibles are CNY 6,000m consolidated versus CNY 5,043m at the bank; the annual report does not disclose the NCI share of either, so both deductions remain pending.",
+        "Goodwill components are China Merchants Wing Lung Bank 10,177m, China Merchants Fund 355m and CMB Network Technology 1m, less impairment 579m. The acquisition notes disclose initial stakes of 53.12% and 55%; no current NCI allocation is disclosed.",
+        "The annual report is the A-share annual report and includes both A and H ordinary shares. All financial statement sources use the group financial statements; the parent column is used only where explicitly labelled."
+      ],
+      "openPolicyQuestions": [
+        "Mapping preference shares and perpetual bonds to the preferredStock prior-claim slot",
+        "Treatment of intangible assets (including land-use rights and core-deposit intangibles) in tangible equity"
+      ],
+      "openSourceGaps": [
+        "NCI share of goodwill from subsidiaries including China Merchants Fund is not disclosed.",
+        "NCI share of consolidated intangible assets is not disclosed."
+      ],
+      "sources": [
+        {
+          "type": "cninfo-annual-report",
+          "form": "annual-report",
+          "documentTitle": "招商银行股份有限公司2025年度报告",
+          "periodEnd": "2025-12-31",
+          "filedAt": "2026-03-28",
+          "announcementId": "1225047590",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225047590.PDF",
+          "pdfSha256": "abe612a273468072b176dd51ea460c1e1596f8ca729cbc6db3fa28ba9a57ea79",
+          "page": 15,
+          "location": "第二章 会计数据和财务指标摘要 — 归属于本行股东权益及每股净资产",
+          "excerpt": "归属于本行股东权益 1,272,875 1,226,014 3.82 1,076,370 归属于本行普通股股东的每股净资产（人民币元）(1) 43.43 41.46 4.75 36.71"
+        },
+        {
+          "type": "cninfo-annual-report",
+          "form": "annual-report",
+          "documentTitle": "招商银行股份有限公司2025年度报告",
+          "periodEnd": "2025-12-31",
+          "filedAt": "2026-03-28",
+          "announcementId": "1225047590",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225047590.PDF",
+          "pdfSha256": "abe612a273468072b176dd51ea460c1e1596f8ca729cbc6db3fa28ba9a57ea79",
+          "page": 108,
+          "location": "第六章 重要事项 — 买卖或回购本公司上市证券",
+          "excerpt": "6.5 买卖或回购本公司上市证券 报告期内，本公司及子公司均未购买、出售或回购本公司任何上市证券（包括库存股份）。 截至报告期末，本公司无库存股份。"
+        },
+        {
+          "type": "cninfo-annual-report",
+          "form": "annual-report",
+          "documentTitle": "招商银行股份有限公司2025年度报告",
+          "periodEnd": "2025-12-31",
+          "filedAt": "2026-03-28",
+          "announcementId": "1225047590",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225047590.PDF",
+          "pdfSha256": "abe612a273468072b176dd51ea460c1e1596f8ca729cbc6db3fa28ba9a57ea79",
+          "page": 114,
+          "location": "第七章 股份变动及股东情况 — 股份变动情况表",
+          "excerpt": "股份变动及股东情况 股份变动及股东情况 7.1 报告期内本公司普通股股份变动情况 2024年12月31日 报告期内 变动数量 2025年12月31日 数量（股） 比例(%) （股） 数量（股） 比例(%) 1. 有限售条件股份 – – – – – 2. 无限售条件股份 25,219,845,601 100.00 – 25,219,845,601 100.00 (1) 人民币普通股（A股） 20,628,944,429 81.80 – 20,628,944,429 81.80 (2) 境内上市外资股 – – – – – (3) 境外上市外资股（H股） 4,590,901,172 18.20 – 4,590,901,172 18.20 (4) 其他 – – – – – 3. 股份总数 25,219,845,601 100.00 – 25,219,845,601 100.00 "
+        },
+        {
+          "type": "cninfo-annual-report",
+          "form": "annual-report",
+          "documentTitle": "招商银行股份有限公司2025年度报告",
+          "periodEnd": "2025-12-31",
+          "filedAt": "2026-03-28",
+          "announcementId": "1225047590",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225047590.PDF",
+          "pdfSha256": "abe612a273468072b176dd51ea460c1e1596f8ca729cbc6db3fa28ba9a57ea79",
+          "page": 127,
+          "location": "合并资产负债表 — 无形及商誉资产",
+          "excerpt": "无形资产 19 6,000 6,406 商誉 20 9,954 9,954"
+        },
+        {
+          "type": "cninfo-annual-report",
+          "form": "annual-report",
+          "documentTitle": "招商银行股份有限公司2025年度报告",
+          "periodEnd": "2025-12-31",
+          "filedAt": "2026-03-28",
+          "announcementId": "1225047590",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225047590.PDF",
+          "pdfSha256": "abe612a273468072b176dd51ea460c1e1596f8ca729cbc6db3fa28ba9a57ea79",
+          "page": 128,
+          "location": "合并资产负债表（续）— 股东权益",
+          "excerpt": "股东权益 股本 35 25,220 25,220 其他权益工具 177,457 180,446 其中：优先股 36(a) 27,468 27,468 永续债 36(b) 149,989 152,978 资本公积 37 65,409 65,429 其他综合收益 38 25,230 43,257 盈余公积 39 136,270 122,652 一般风险准备 40 163,481 154,932 未分配利润 41(c) 679,808 634,078 其中：建议分配利润 41(b) 25,296 50,440 归属于本行股东权益合计 1,272,875 1,226,014 少数股东权益 8,024 7,461 其中：普通股少数股东权益 8,024 7,461 股东权益合计 1,280,899 1,233,475 "
+        },
+        {
+          "type": "cninfo-annual-report",
+          "form": "annual-report",
+          "documentTitle": "招商银行股份有限公司2025年度报告",
+          "periodEnd": "2025-12-31",
+          "filedAt": "2026-03-28",
+          "announcementId": "1225047590",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225047590.PDF",
+          "pdfSha256": "abe612a273468072b176dd51ea460c1e1596f8ca729cbc6db3fa28ba9a57ea79",
+          "page": 209,
+          "location": "财务报表附注 — 19. 无形资产（本集团）",
+          "excerpt": "19. 无形资产 本集团 土地使用权 软件及其他 核心存款 合计 成本／评估值： 2025年1月1日 5,947 10,753 1,246 17,946 本年购入 56 191 – 247 出售／报废 – (44) – (44) 汇率变动 (11) (8) (56) (75) 2025年12月31日 5,992 10,892 1,190 18,074 累计摊销： 2025年1月1日 1,737 9,041 720 11,498 本年摊销（附注49） 183 399 42 624 出售／报废 – (44) – (44) 汇率变动 (6) (8) (32) (46) 2025年12月31日 1,914 9,388 730 12,032 减值准备： 2025年1月1日 – 42 – 42 2025年12月31日 – 42 – 42 账面净值： 2025年12月31日 4,078 1,462 460 6,000 2025年1月1日 4,210 1,670 526 6,406 本集团 土地使用权 软件及其他 核心存款 合计 成本／评估值： 2024年1月1日 6,002 10,577 1,203 17,782 本年购入 – 194 – 194 出售／报废 (61) (22) – (83) 汇率变动 6 4 43 53 2024年12月31日 5,947 10,753 1,246 17,946 累计摊销： 2024年1月1日 1,557 8,418 653 10,628 本年摊销（附注49） 182 636 44 862 出售／报废 (2) (20) – (22) 汇率变动 – 7 23 30 2024年12月31日 1,737 9,041 720 11,498 减值准备： 2024年1月1日 59 – – 59 本年计提 – 42 – 42 出售／报废 (59) – – (59) 2024年12月31日 – 42 – 42 账面净值： 2024年12月31日 4,210 1,670 526 6,406 2024年1月1日 4,386 2,159 550 7,095"
+        },
+        {
+          "type": "cninfo-annual-report",
+          "form": "annual-report",
+          "documentTitle": "招商银行股份有限公司2025年度报告",
+          "periodEnd": "2025-12-31",
+          "filedAt": "2026-03-28",
+          "announcementId": "1225047590",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225047590.PDF",
+          "pdfSha256": "abe612a273468072b176dd51ea460c1e1596f8ca729cbc6db3fa28ba9a57ea79",
+          "page": 210,
+          "location": "财务报表附注 — 19. 无形资产（本行）",
+          "excerpt": "19. 无形资产（续） 本行 土地使用权 软件及其他 合计 成本： 2025年1月1日 5,763 9,816 15,579 本年购入 56 61 117 出售／报废 – (39) (39) 汇率变动 – (4) (4) 2025年12月31日 5,819 9,834 15,653 累计摊销： 2025年1月1日 1,676 8,524 10,200 本年摊销（附注49） 179 274 453 出售／报废 – (39) (39) 汇率变动 – (4) (4) 2025年12月31日 1,855 8,755 10,610 账面净值： 2025年12月31日 3,964 1,079 5,043 2025年1月1日 4,087 1,292 5,379 本行 土地使用权 软件及其他 合计 成本： 2024年1月1日 5,763 9,751 15,514 本年购入 – 77 77 出售／报废 – (14) (14) 汇率变动 – 2 2 2024年12月31日 5,763 9,816 15,579 累计摊销： 2024年1月1日 1,498 8,031 9,529 本年摊销（附注49） 178 504 682 出售／报废 – (14) (14) 汇率变动 – 3 3 2024年12月31日 1,676 8,524 10,200 账面净值： 2024年12月31日 4,087 1,292 5,379 2024年1月1日 4,265 1,720 5,985"
+        },
+        {
+          "type": "cninfo-annual-report",
+          "form": "annual-report",
+          "documentTitle": "招商银行股份有限公司2025年度报告",
+          "periodEnd": "2025-12-31",
+          "filedAt": "2026-03-28",
+          "announcementId": "1225047590",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225047590.PDF",
+          "pdfSha256": "abe612a273468072b176dd51ea460c1e1596f8ca729cbc6db3fa28ba9a57ea79",
+          "page": 211,
+          "location": "财务报表附注 — 20. 商誉",
+          "excerpt": "20. 商誉 2024年 12月31日 本年增加 本年减少 2025年 12月31日 招商永隆银行（注(i)） 10,177 – – 10,177 招商基金（注(ii)） 355 – – 355 招银网络科技（注(iii)） 1 – – 1 合计 10,533 – – 10,533 减：减值准备－招商永隆银行 (579) – – (579) 净额 9,954 – – 9,954 注： (i) 于2008年9月30日本行取得招商永隆银行53.12%的股权。于购买日，招商永隆银行可辨认净资产的公允价值为人民币12,898百万元， 其中本行占人民币6,851百万元，其低于合并成本的差额人民币10,177百万元确认为商誉。招商永隆银行详细信息参见附注14(a)。 (ii) 于2013年11月28日本行取得招商基金55.00%的股权。于购买日，招商基金可辩认净资产的公允价值为人民币752百万元，其中本行 占人民币414百万元，其低于合并成本人民币769百万元的差额人民币355百万元确认为商誉。招商基金详细信息参见附注14(a)。 (iii) 招银国际于2015年4月1日取得招银网络科技（深圳）有限公司(“招银网络科技”)100%的股权。于购买日，招银网络科技的可辨认净资 产为人民币3百万元，其低于合并成本的差额人民币1百万元确认为商誉。 "
+        },
+        {
+          "type": "cninfo-annual-report",
+          "form": "annual-report",
+          "documentTitle": "招商银行股份有限公司2025年度报告",
+          "periodEnd": "2025-12-31",
+          "filedAt": "2026-03-28",
+          "announcementId": "1225047590",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225047590.PDF",
+          "pdfSha256": "abe612a273468072b176dd51ea460c1e1596f8ca729cbc6db3fa28ba9a57ea79",
+          "page": 238,
+          "location": "财务报表附注 — 36. 其他权益工具（权益归属）",
+          "excerpt": "36. 其他权益工具（续） (c) 归属于权益工具持有者的相关信息 2025年 2024年 归属于本行股东的权益 1,272,875 1,226,014 －归属于本行普通股持有者的权益 1,095,418 1,045,568 －归属于本行其他权益持有者的权益 177,457 180,446 其中：净利润 6,307 5,581 综合收益总额 6,307 5,581 当期已分配股息／分派利息 (6,307) (5,581) 累积未分配股利 – – 归属于少数股东的权益 8,024 7,461 －归属于普通股少数股东的权益 8,024 7,461 "
+        },
+        {
+          "type": "cninfo-annual-report",
+          "form": "annual-report",
+          "documentTitle": "招商银行股份有限公司2025年度报告",
+          "periodEnd": "2025-12-31",
+          "filedAt": "2026-03-28",
+          "announcementId": "1225047590",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225047590.PDF",
+          "pdfSha256": "abe612a273468072b176dd51ea460c1e1596f8ca729cbc6db3fa28ba9a57ea79",
+          "page": 249,
+          "location": "财务报表附注 — 53. 每股收益及净资产收益率",
+          "excerpt": "53. 每股收益及净资产收益率 本集团按照证监会的《公开发行证券的公司信息披露编报规则第9号—— 净资产收益率和每股收益的计算及披 露》 （2010年修订）计算的每股收益及净资产收益率如下： 附注 2025年 2024年 归属于本行股东的净利润 150,181 148,391 减：归属于本行优先股股东的净利润 (996) (996) 归属于本行永续债投资者的净利润 (5,311) (4,585) 归属于本行普通股股东的净利润 143,874 142,810 减：影响本行普通股股东净利润的非经常性损益 64 (174) (380) 扣除非经常性损益后归属于本行普通股股东的净利润 143,700 142,430 每股收益： 加权平均普通股股本数（百万股） 25,220 25,220 归属于本行普通股股东的基本和稀释每股收益（人民币元） 5.70 5.66 扣除非经常性损益后归属于本行普通股股东的 基本和稀释每股收益（人民币元） 5.70 5.65 净资产收益率： 归属于本行普通股股东的加权平均净资产 1,070,493 985,746 归属于本行普通股股东的加权平均净资产收益率(%) 13.44 14.49 扣除非经常性损益后归属于本行普通股股东的 加权平均净资产收益率(%) 13.42 14.45 本行于2017年发行了非累积型优先股，于2020年、2021年、2023年、2024年及2025年分别发行了非累积型的 永续债。计算普通股每股收益、净资产收益率时，归属于本行股东的净利润中已扣除当期宣告发放的优先股股利 及永续债利息。 优先股的转股特征使得本行存在或有可能发行普通股。截至2025年12月31日及2024年12月31日止年度，转股 的触发事件并未发生，优先股的转股特征对2025年度及2024年度基本及稀释每股收益的计算没有影响。 本行发行的非累积型永续债不存在转股条款。"
+        },
+        {
+          "type": "cninfo-annual-report",
+          "form": "annual-report",
+          "documentTitle": "招商银行股份有限公司2025年度报告",
+          "periodEnd": "2025-12-31",
+          "filedAt": "2026-03-28",
+          "announcementId": "1225047590",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225047590.PDF",
+          "pdfSha256": "abe612a273468072b176dd51ea460c1e1596f8ca729cbc6db3fa28ba9a57ea79",
+          "page": 331,
+          "location": "财务报表附注 — 62. 少数股东权益",
+          "excerpt": "62. 少数股东权益 少数股东权益是指本集团子公司权益中不由本集团占有的部分。本集团在报告期内没有拥有重要少数股东权益的 子公司。 "
+        }
+      ]
+    }
+  ]
+}
