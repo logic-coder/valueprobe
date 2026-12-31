@@ -1,0 +1,540 @@
+{
+  "schemaVersion": 1,
+  "role": "valueprobe-priority-nonus-b2-pilot-bocom-equity-components",
+  "reviewedAt": "2026-12-31",
+  "reviewStatus": "candidate-primary-source-reviewed",
+  "notes": [
+    "Seventh single-issuer non-US B2 source pilot for issuer XL:BOCOM, covering HKSE:03328 and SHSE:601328, sourced from the original FY2025 Chinese annual report filed on CNINFO.",
+    "Amounts are in CNY base units for bridge inputs; the annual report presents statement amounts in RMB millions. Statement-derived values are multiplied by 1,000,000.",
+    "Candidate-only; no public policy, artifact, withholding or signal change."
+  ],
+  "entries": [
+    {
+      "symbol": "SHSE:601328",
+      "issuer": "交通银行股份有限公司",
+      "issuerKey": "XL:BOCOM",
+      "aShareCode": "601328",
+      "hShareCode": "03328",
+      "listingSymbols": [
+        "HKSE:03328",
+        "SHSE:601328"
+      ],
+      "b1RecordId": "B1-601328-2026-12-31",
+      "periodEnd": "2025-12-31",
+      "form": "annual-report",
+      "announcementId": "1225047367",
+      "filedAt": "2026-03-28",
+      "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225047367.PDF",
+      "pdfSha256": "df52361e0a40791e9a37634437700b168eb2f76a2db41fe70b6d17099a549963",
+      "pageCount": 362,
+      "currency": "CNY",
+      "reviewedAt": "2026-12-31",
+      "reviewStatus": "candidate-primary-source-reviewed",
+      "components": {
+        "parentEquity": {
+          "status": "reported",
+          "value": 1269232000000,
+          "unit": "CNY",
+          "scope": "parent",
+          "basis": "reported-attributable-to-parent",
+          "source": {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "交通银行2025年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-28",
+            "announcementId": "1225047367",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225047367.PDF",
+            "pdfSha256": "df52361e0a40791e9a37634437700b168eb2f76a2db41fe70b6d17099a549963",
+            "page": 144,
+            "location": "合并资产负债表和资产负债表（续）— 股东权益",
+            "excerpt": "股东权益 股本 六、29 88,364 74,263 88,364 74,263 其他权益工具 六、30 126,450 174,796 126,450 174,796 其中：优先股 44,952 44,952 44,952 44,952 永续债 81,498 129,844 81,498 129,844 资本公积 六、31 215,762 111,420 215,522 111,218 其他综合收益 六、48 9,938 15,827 7,400 11,569 盈余公积 六、32 255,545 246,559 248,736 240,832 一般风险准备 六、33 187,601 173,176 174,147 160,337 未分配利润 六、35 385,572 348,265 305,784 282,060 归属于母公司股东权益合计 1,269,232 1,144,306 1,166,403 1,055,075 --------------- --------------- --------------- --------------- 归属于普通股少数股东的 权益 8,350 7,706 - - 归属于少数股东其他权益 工具持有者的权益 2,700 3,585 - - 归属于少数股东权益合计 六、34 11,050 11,291 - - --------------- --------------- --------------- --------------- 股东权益合计 1,280,282 1,155,597 1,166,403 1,055,075 --------------- --------------- --------------- --------------- 负债及股东权益总计 15,548,388 14,900,717 14,578,462 13,960,550 "
+          },
+          "note": "Equity attributable to the parent is CNY 1,269,232m; total equity includes NCI of CNY 11,050m."
+        },
+        "totalEquity": {
+          "status": "reported",
+          "value": 1280282000000,
+          "unit": "CNY",
+          "scope": "consolidated",
+          "basis": "reported-shareholders-equity",
+          "source": {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "交通银行2025年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-28",
+            "announcementId": "1225047367",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225047367.PDF",
+            "pdfSha256": "df52361e0a40791e9a37634437700b168eb2f76a2db41fe70b6d17099a549963",
+            "page": 144,
+            "location": "合并资产负债表和资产负债表（续）— 股东权益",
+            "excerpt": "股东权益 股本 六、29 88,364 74,263 88,364 74,263 其他权益工具 六、30 126,450 174,796 126,450 174,796 其中：优先股 44,952 44,952 44,952 44,952 永续债 81,498 129,844 81,498 129,844 资本公积 六、31 215,762 111,420 215,522 111,218 其他综合收益 六、48 9,938 15,827 7,400 11,569 盈余公积 六、32 255,545 246,559 248,736 240,832 一般风险准备 六、33 187,601 173,176 174,147 160,337 未分配利润 六、35 385,572 348,265 305,784 282,060 归属于母公司股东权益合计 1,269,232 1,144,306 1,166,403 1,055,075 --------------- --------------- --------------- --------------- 归属于普通股少数股东的 权益 8,350 7,706 - - 归属于少数股东其他权益 工具持有者的权益 2,700 3,585 - - 归属于少数股东权益合计 六、34 11,050 11,291 - - --------------- --------------- --------------- --------------- 股东权益合计 1,280,282 1,155,597 1,166,403 1,055,075 --------------- --------------- --------------- --------------- 负债及股东权益总计 15,548,388 14,900,717 14,578,462 13,960,550 "
+          },
+          "note": "Consolidated shareholders equity is CNY 1,280,282m."
+        },
+        "noncontrollingInterest": {
+          "status": "reported",
+          "value": 11050000000,
+          "unit": "CNY",
+          "scope": "consolidated",
+          "basis": "reported-aggregate-nci",
+          "source": {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "交通银行2025年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-28",
+            "announcementId": "1225047367",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225047367.PDF",
+            "pdfSha256": "df52361e0a40791e9a37634437700b168eb2f76a2db41fe70b6d17099a549963",
+            "page": 144,
+            "location": "合并资产负债表和资产负债表（续）— 股东权益",
+            "excerpt": "股东权益 股本 六、29 88,364 74,263 88,364 74,263 其他权益工具 六、30 126,450 174,796 126,450 174,796 其中：优先股 44,952 44,952 44,952 44,952 永续债 81,498 129,844 81,498 129,844 资本公积 六、31 215,762 111,420 215,522 111,218 其他综合收益 六、48 9,938 15,827 7,400 11,569 盈余公积 六、32 255,545 246,559 248,736 240,832 一般风险准备 六、33 187,601 173,176 174,147 160,337 未分配利润 六、35 385,572 348,265 305,784 282,060 归属于母公司股东权益合计 1,269,232 1,144,306 1,166,403 1,055,075 --------------- --------------- --------------- --------------- 归属于普通股少数股东的 权益 8,350 7,706 - - 归属于少数股东其他权益 工具持有者的权益 2,700 3,585 - - 归属于少数股东权益合计 六、34 11,050 11,291 - - --------------- --------------- --------------- --------------- 股东权益合计 1,280,282 1,155,597 1,166,403 1,055,075 --------------- --------------- --------------- --------------- 负债及股东权益总计 15,548,388 14,900,717 14,578,462 13,960,550 "
+          },
+          "detailSource": {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "交通银行2025年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-28",
+            "announcementId": "1225047367",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225047367.PDF",
+            "pdfSha256": "df52361e0a40791e9a37634437700b168eb2f76a2db41fe70b6d17099a549963",
+            "page": 266,
+            "location": "财务报表附注 — 34 少数股东权益",
+            "excerpt": "34 少数股东权益 少数股东权益中包含归属于少数股东的普通股股东权益和其他权益工具持有者权益。于2025 年12 月31 日，其他权益工具持有者的权益折合人民币共计2,700 百万元。该其他权益工具为 本集团下属交银人寿保险有限公司于2025 年2 月21 日发行的无固定期限资本债券。 发行日 2025 年2 月21 日 账面金额 人民币2,700 百万元 票面年利率 2.20% 付息频率 每年一次 在行使赎回权后发行人的综合偿付能力充足率不低于100％的情况下，经报中国人民银行和国 家金融监督管理总局备案后，发行人自发行之日起5 年后，有权于每年付息日 (含发行之日后 第5 年付息日) 按面值全部或部分赎回本期债券。因此本集团认定其在会计分类上可界定为权 益工具。 "
+          },
+          "note": "NCI is CNY 11,050m: ordinary-share NCI 8,350m plus NCI other equity instruments 2,700m issued by Bank of Communications Life Insurance. The annual report does not disclose the NCI share of goodwill or intangibles."
+        },
+        "preferredStock": {
+          "status": "reported",
+          "value": 126450000000,
+          "unit": "CNY",
+          "scope": "parent",
+          "basis": "other-equity-instruments",
+          "composition": [
+            {
+              "name": "优先股",
+              "value": 44952000000
+            },
+            {
+              "name": "永续债",
+              "value": 81498000000
+            }
+          ],
+          "source": {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "交通银行2025年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-28",
+            "announcementId": "1225047367",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225047367.PDF",
+            "pdfSha256": "df52361e0a40791e9a37634437700b168eb2f76a2db41fe70b6d17099a549963",
+            "page": 144,
+            "location": "合并资产负债表和资产负债表（续）— 股东权益",
+            "excerpt": "股东权益 股本 六、29 88,364 74,263 88,364 74,263 其他权益工具 六、30 126,450 174,796 126,450 174,796 其中：优先股 44,952 44,952 44,952 44,952 永续债 81,498 129,844 81,498 129,844 资本公积 六、31 215,762 111,420 215,522 111,218 其他综合收益 六、48 9,938 15,827 7,400 11,569 盈余公积 六、32 255,545 246,559 248,736 240,832 一般风险准备 六、33 187,601 173,176 174,147 160,337 未分配利润 六、35 385,572 348,265 305,784 282,060 归属于母公司股东权益合计 1,269,232 1,144,306 1,166,403 1,055,075 --------------- --------------- --------------- --------------- 归属于普通股少数股东的 权益 8,350 7,706 - - 归属于少数股东其他权益 工具持有者的权益 2,700 3,585 - - 归属于少数股东权益合计 六、34 11,050 11,291 - - --------------- --------------- --------------- --------------- 股东权益合计 1,280,282 1,155,597 1,166,403 1,055,075 --------------- --------------- --------------- --------------- 负债及股东权益总计 15,548,388 14,900,717 14,578,462 13,960,550 "
+          },
+          "detailSource": {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "交通银行2025年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-28",
+            "announcementId": "1225047367",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225047367.PDF",
+            "pdfSha256": "df52361e0a40791e9a37634437700b168eb2f76a2db41fe70b6d17099a549963",
+            "page": 257,
+            "location": "财务报表附注 — 30 其他权益工具（优先股）",
+            "excerpt": "30 其他权益工具 (1) 优先股 (a) 年末发行在外的优先股情况表 本集团及本行 发行时间 会计分类 股息率 发行价格 数量 原币 折合人民币 到期日 转股条件 转换情况 % (股) (百万元) (百万元) 境内优先股 人民币优先股 2016 年9 月2 日 权益工具 4.07 100 元 / 股 450,000,000 45,000 45,000 无 强制转股 未发生转换 减：发行费用 (48) 账面价值 44,952"
+          },
+          "note": "Other equity instruments total CNY 126,450m: preference shares 44,952 and perpetual capital bonds 81,498. Both are equity-classified and deducted in the bank common-equity and EPS presentation."
+        },
+        "goodwill": {
+          "status": "reported",
+          "value": 407000000,
+          "unit": "CNY",
+          "scope": "consolidated",
+          "basis": "goodwill-of-subsidiaries-nci-allocation-not-disclosed",
+          "source": {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "交通银行2025年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-28",
+            "announcementId": "1225047367",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225047367.PDF",
+            "pdfSha256": "df52361e0a40791e9a37634437700b168eb2f76a2db41fe70b6d17099a549963",
+            "page": 232,
+            "location": "财务报表附注 — 16 其他资产（商誉）",
+            "excerpt": "(5) 商誉 本集团 2025 年 年初余额 本年增加 本年减少 汇率影响 年末余额 交银国际信托有限公司 200 - - - 200 交银人寿保险有限公司 122 - - - 122 交通银行 (巴西) 股份有限公司 77 - - 8 85 合计 399 - - 8 407 2024 年 年初余额 本年增加 本年减少 汇率影响 年末余额 交银国际信托有限公司 200 - - - 200 交银人寿保险有限公司 122 - - - 122 交通银行 (巴西) 股份有限公司 93 - - (16) 77 合计 415"
+          },
+          "ownershipSource": {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "交通银行2025年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-28",
+            "announcementId": "1225047367",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225047367.PDF",
+            "pdfSha256": "df52361e0a40791e9a37634437700b168eb2f76a2db41fe70b6d17099a549963",
+            "page": 233,
+            "location": "财务报表附注 — 商誉收购背景",
+            "excerpt": "本集团于2007 年9 月收购湖北省国际信托投资有限公司 (收购后该公司更名为交银国际信托有 限公司)，出资人民币1,220 百万元取得其85%的股权。购买日，本集团将合并成本与本集团 按股权比例享有该公司可辨认净资产之公允价值的差额确认为商誉，计人民币200 百万元。 本集团于2010 年1 月收购中保康联人寿保险有限公司 (收购后该公司更名为交银人寿保险有限 公司)，出资人民币196 百万元取得其51%的股权。购买日，本集团将合并成本与本集团按股 权比例享有该公司可辨认净资产之公允价值的差额确认为商誉，计人民币122 百万元。 本集团于2016 年11 月通过交银巴西控股有限公司收购交通银行 (巴西) 股份有限公司，取得 其80%的股权。购买日，本集团将合并成本与本集团按股权比例享有该公司可辨认净资产之公 允价值的差额确认为商誉，年末折人民币85 百万元。 "
+          },
+          "note": "Goodwill is CNY 407m: Bank of Communications International Trust 200 (85% held), Bank of Communications Life 122, and Bank of Communications Brazil 85 (80% held). The annual report does not disclose the NCI share of goodwill."
+        },
+        "intangibles": {
+          "status": "reported",
+          "value": 4820000000,
+          "unit": "CNY",
+          "scope": "consolidated",
+          "basis": "reported-consolidated-nci-allocation-not-disclosed",
+          "source": {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "交通银行2025年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-28",
+            "announcementId": "1225047367",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225047367.PDF",
+            "pdfSha256": "df52361e0a40791e9a37634437700b168eb2f76a2db41fe70b6d17099a549963",
+            "page": 223,
+            "location": "财务报表附注 — 14 无形资产（本集团）",
+            "excerpt": "14 无形资产 本集团 计算机软件 土地使用权 及其他 合计 账面原值 2025 年1 月1 日 7,226 2,915 10,141 本年增加 - 购置 592 8 600 - 研发 173 - 173 本年减少 (23) (31) (54) 2025 年12 月31 日 7,968 2,892 10,860 -------------------- -------------------- -------------------- 累计摊销 2025 年1 月1 日 (4,332) (968) (5,300) 本年计提 (688) (85) (773) 本年减少 12 21 33 2025 年12 月31 日 (5,008) (1,032) (6,040) -------------------- -------------------- -------------------- 账面价值 2025 年1 月1 日 2,894 1,947 4,841 2025 年12 月31 日 2,960 1,860 4,820"
+          },
+          "balanceSheetSource": {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "交通银行2025年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-28",
+            "announcementId": "1225047367",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225047367.PDF",
+            "pdfSha256": "df52361e0a40791e9a37634437700b168eb2f76a2db41fe70b6d17099a549963",
+            "page": 142,
+            "location": "合并资产负债表和资产负债表 — 资产",
+            "excerpt": "无形资产 六、14 4,820 4,841 4,379 4,441 "
+          },
+          "note": "Consolidated intangible assets are CNY 4,820m (software 2,960; land-use rights and other 1,860) and the bank amount on the face of the balance sheet is CNY 4,379m. The annual report does not disclose the NCI share."
+        },
+        "redeemableNoncontrollingInterest": {
+          "status": "reported-absent",
+          "value": 0,
+          "unit": "CNY",
+          "scope": "consolidated",
+          "basis": "absent-no-separate-redeemable-nci-line",
+          "source": {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "交通银行2025年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-28",
+            "announcementId": "1225047367",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225047367.PDF",
+            "pdfSha256": "df52361e0a40791e9a37634437700b168eb2f76a2db41fe70b6d17099a549963",
+            "page": 144,
+            "location": "合并资产负债表和资产负债表（续）— 股东权益",
+            "excerpt": "股东权益 股本 六、29 88,364 74,263 88,364 74,263 其他权益工具 六、30 126,450 174,796 126,450 174,796 其中：优先股 44,952 44,952 44,952 44,952 永续债 81,498 129,844 81,498 129,844 资本公积 六、31 215,762 111,420 215,522 111,218 其他综合收益 六、48 9,938 15,827 7,400 11,569 盈余公积 六、32 255,545 246,559 248,736 240,832 一般风险准备 六、33 187,601 173,176 174,147 160,337 未分配利润 六、35 385,572 348,265 305,784 282,060 归属于母公司股东权益合计 1,269,232 1,144,306 1,166,403 1,055,075 --------------- --------------- --------------- --------------- 归属于普通股少数股东的 权益 8,350 7,706 - - 归属于少数股东其他权益 工具持有者的权益 2,700 3,585 - - 归属于少数股东权益合计 六、34 11,050 11,291 - - --------------- --------------- --------------- --------------- 股东权益合计 1,280,282 1,155,597 1,166,403 1,055,075 --------------- --------------- --------------- --------------- 负债及股东权益总计 15,548,388 14,900,717 14,578,462 13,960,550 "
+          },
+          "note": "No redeemable NCI or mezzanine equity is presented."
+        }
+      },
+      "shareEvidence": {
+        "basis": "period-end-outstanding",
+        "asOf": "2025-12-31",
+        "periodEnd": "2025-12-31",
+        "exact": true,
+        "classes": [
+          {
+            "name": "人民币普通股（A股）",
+            "shares": 53351921593,
+            "economicRights": "common"
+          },
+          {
+            "name": "境外上市外资股（H股）",
+            "shares": 35011862630,
+            "economicRights": "common"
+          }
+        ],
+        "source": {
+          "type": "cninfo-annual-report",
+          "form": "annual-report",
+          "documentTitle": "交通银行2025年度报告",
+          "periodEnd": "2025-12-31",
+          "filedAt": "2026-03-28",
+          "announcementId": "1225047367",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225047367.PDF",
+          "pdfSha256": "df52361e0a40791e9a37634437700b168eb2f76a2db41fe70b6d17099a549963",
+          "page": 65,
+          "location": "股份变动及股东情况 — 普通股股份变动表",
+          "excerpt": "报告期末，本行普通股股份总数88,363,784,223股，其中：A股股份53,351,921,593股，占 比60.38%；H股股份35,011,862,630股，占比39.62%。本行普通股股份中有31,833,482,023股股 份为有限售条件股份。 2025 年12 月31 日 报告期内增减 2024 年12 月31 日 数量（股） 比例(%) 数量（股） 比例(%) 一、有限售条件股 份 31,833,482,023 36.03 31,833,482,023 - - 1.国家持股 30,942,772,271 35.02 30,942,772,271 - - 2.国有法人持股 890,709,752 1.01 890,709,752 - - 3.其他内资持股 - - - 4.外资持股 - - - 二、无限售条件股 份 56,530,302,200 63.97 -17,732,424,445 74,262,726,645 100.00 1.人民币普通股 26,072,439,569 29.51 -13,178,424,446 39,250,864,015 52.85 2.境内上市的外 资股 - - - - 3.境外上市的外 资股 30,457,862,631 34.47 -4,553,999,999 35,011,862,630 47.15 三、股份总数 88,363,784,223 100.00 14,101,057,578 74,262,726,645 100.00 "
+        },
+        "note": "Ordinary A and H shares total 88,363,784,223: 53,351,921,593 A shares plus 35,011,862,630 H shares. The 2025 placement issued 14,101,057,578 A shares."
+      },
+      "treasuryShares": {
+        "status": "reported-absent",
+        "value": 0,
+        "unit": "shares",
+        "basis": "reported-no-inventory-shares",
+        "sources": [
+          {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "交通银行2025年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-28",
+            "announcementId": "1225047367",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225047367.PDF",
+            "pdfSha256": "df52361e0a40791e9a37634437700b168eb2f76a2db41fe70b6d17099a549963",
+            "page": 72,
+            "location": "证券发行、上市、买卖与赎回/兑付情况",
+            "excerpt": "四、证券发行、上市、买卖与赎回/兑付情况 报告期内，本行未发行根据《公开发行证券的公司信息披露内容与格式准则第2 号—年度 报告的内容与格式》《公司信用类债券信息披露管理办法》的规定需予以披露的公司债券；本 行及附属公司概无买卖或赎回本行任何上市证券（含库存股份）。报告期末，本行未持有任何 库存股份。 近三年，本行未发行优先股。报告期内，本行未发生优先股赎回或转换。 本行无内部职工股。 "
+          },
+          {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "交通银行2025年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-28",
+            "announcementId": "1225047367",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225047367.PDF",
+            "pdfSha256": "df52361e0a40791e9a37634437700b168eb2f76a2db41fe70b6d17099a549963",
+            "page": 144,
+            "location": "合并资产负债表和资产负债表（续）— 股东权益",
+            "excerpt": "股东权益 股本 六、29 88,364 74,263 88,364 74,263 其他权益工具 六、30 126,450 174,796 126,450 174,796 其中：优先股 44,952 44,952 44,952 44,952 永续债 81,498 129,844 81,498 129,844 资本公积 六、31 215,762 111,420 215,522 111,218 其他综合收益 六、48 9,938 15,827 7,400 11,569 盈余公积 六、32 255,545 246,559 248,736 240,832 一般风险准备 六、33 187,601 173,176 174,147 160,337 未分配利润 六、35 385,572 348,265 305,784 282,060 归属于母公司股东权益合计 1,269,232 1,144,306 1,166,403 1,055,075 --------------- --------------- --------------- --------------- 归属于普通股少数股东的 权益 8,350 7,706 - - 归属于少数股东其他权益 工具持有者的权益 2,700 3,585 - - 归属于少数股东权益合计 六、34 11,050 11,291 - - --------------- --------------- --------------- --------------- 股东权益合计 1,280,282 1,155,597 1,166,403 1,055,075 --------------- --------------- --------------- --------------- 负债及股东权益总计 15,548,388 14,900,717 14,578,462 13,960,550 "
+          }
+        ],
+        "note": "The bank states it neither bought nor sold or redeemed any listed shares (including inventory shares) during 2025 and held no inventory shares at period-end."
+      },
+      "epsEvidence": {
+        "commonNetIncome": 88920000000,
+        "commonNetIncomeDiluted": 88920000000,
+        "weightedAverageBasicShares": 82028000000,
+        "weightedAverageDilutedShares": 82028000000,
+        "reportedBasicEps": 1.08,
+        "reportedDilutedEps": 1.08,
+        "grossNetIncomeAttributableToParent": 95622000000,
+        "preferenceDividends": 1832000000,
+        "perpetualBondInterest": 4870000000,
+        "basis": "basic-and-diluted-as-reported",
+        "source": {
+          "type": "cninfo-annual-report",
+          "form": "annual-report",
+          "documentTitle": "交通银行2025年度报告",
+          "periodEnd": "2025-12-31",
+          "filedAt": "2026-03-28",
+          "announcementId": "1225047367",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225047367.PDF",
+          "pdfSha256": "df52361e0a40791e9a37634437700b168eb2f76a2db41fe70b6d17099a549963",
+          "page": 278,
+          "location": "财务报表附注 — 49 每股收益",
+          "excerpt": "49 每股收益 计算基本每股收益时，归属于普通股股东的当年净利润为： 本集团 2025 年 2024 年 归属于母公司股东的净利润 95,622 93,586 减：当年已分配优先股股利 (1,832) (1,832) 当年已分配永续债债息 (4,870) (5,632) 归属于母公司普通股股东的净利润 88,920 86,122 其中：归属于持续经营的净利润 88,920 86,122 归属于终止经营的净利润 - - 计算基本每股收益时，分母为发行在外普通股加权平均数，计算过程如下： 本集团 2025 年 2024 年 年初发行在外的普通股股数 (百万股) 74,263 74,263 加：本年发行的普通股加权平均数 (百万股) 7,765 - 年末发行在外的普通股加权平均数 (百万股) 82,028 74,263 注：普通股加权平均数时间权数的已发行时间和报告期时间按天数计算。 每股收益： 本集团 2025 年 2024 年 按归属于母公司普通股股东的净利润计算： 基本每股收益 1.08 1.16 稀释每股收益 1.08 1.16"
+        },
+        "note": "Net income attributable to the parent is CNY 95,622m; subtracting preference dividends of 1,832 and perpetual bond interest of 4,870 gives CNY 88,920m to ordinary shareholders. Weighted average ordinary shares are 82,028m after time-weighting the 2025 A-share placement, and basic/diluted EPS are both 1.08."
+      },
+      "validation": {
+        "expectedParentEquity": 1269232000000,
+        "expectedTotalEquity": 1280282000000,
+        "expectedNoncontrollingInterest": 11050000000,
+        "expectedPreferredStock": 126450000000,
+        "expectedPreferredShares": 44952000000,
+        "expectedPerpetualBonds": 81498000000,
+        "expectedParentCommonEquity": 1142782000000,
+        "expectedGoodwill": 407000000,
+        "expectedIntangibles": 4820000000,
+        "expectedGoodwillDeduction": null,
+        "expectedIntangibleDeduction": null,
+        "expectedParentTangibleCommonEquity": null,
+        "expectedPeriodEndShares": 88363784223,
+        "expectedWeightedAverageBasicShares": 82028000000,
+        "expectedWeightedAverageDilutedShares": 82028000000,
+        "expectedCommonNetIncome": 88920000000,
+        "expectedCommonNetIncomeDiluted": 88920000000,
+        "expectedBasicEps": 1.08,
+        "expectedDilutedEps": 1.08,
+        "reportedCommonBookPerShare": 12.93,
+        "expectedPointEstimateReady": false,
+        "expectedBridgeStatus": "book-complete-tangible-pending",
+        "expectedGapReasons": [
+          "GOODWILL_NCI_ALLOCATION_UNVERIFIED",
+          "INTANGIBLES_NCI_ALLOCATION_UNVERIFIED"
+        ]
+      },
+      "reviewNotes": [
+        "This is the seventh non-US B2 issuer-level source pilot and the second A/H issuer. One FY2025 A-share annual report covers HKSE:03328 and SHSE:601328.",
+        "Other equity instruments total CNY 126,450m and are all prior claims: preference shares 44,952 and perpetual capital bonds 81,498. The bank attributes CNY 1,142,782m of equity to ordinary shareholders and CNY 126,450m to other equity holders; 1,269,232 - 126,450 = 1,142,782.",
+        "NCI is CNY 11,050m and includes ordinary-share NCI of 8,350m and NCI other equity instruments of 2,700m issued by Bank of Communications Life Insurance. Goodwill is CNY 407m; intangibles are CNY 4,820m group and CNY 4,379m bank. The annual report does not disclose the NCI share of goodwill or intangibles; the statement that subsidiary NCI are all not material does not make the aggregate zero.",
+        "The 2025 A-share placement issued 14,101,057,578 shares, increasing period-end ordinary shares to 88,363,784,223; the weighted average used for EPS is 82,028m shares. The annual report reports basic and diluted EPS of 1.08.",
+        "The bank reports no purchases, sales or redemptions of listed shares and no inventory shares. A and H public per-share fields are read-only comparisons and are not used as B2 evidence."
+      ],
+      "openPolicyQuestions": [
+        "Mapping preference shares and perpetual bonds to the preferredStock prior-claim slot",
+        "Treatment of intangible assets (including land-use rights) in tangible equity"
+      ],
+      "openSourceGaps": [
+        "NCI share of goodwill from 85%-held Bank of Communications International Trust, subsidiary life insurance and Brazil operations is not disclosed.",
+        "NCI share of consolidated intangible assets is not disclosed."
+      ],
+      "sources": [
+        {
+          "type": "cninfo-annual-report",
+          "form": "annual-report",
+          "documentTitle": "交通银行2025年度报告",
+          "periodEnd": "2025-12-31",
+          "filedAt": "2026-03-28",
+          "announcementId": "1225047367",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225047367.PDF",
+          "pdfSha256": "df52361e0a40791e9a37634437700b168eb2f76a2db41fe70b6d17099a549963",
+          "page": 12,
+          "location": "每股数据 — 每股收益与每股净资产",
+          "excerpt": "基本及稀释每股收益 4 1.08 1.16 (6.90) 1.15 扣除非经常性损益后的基本每股收益 1，4 1.08 1.15 (6.09) 1.14 每股净资产（归属于母公司普通股股东） 5 12.93 13.06"
+        },
+        {
+          "type": "cninfo-annual-report",
+          "form": "annual-report",
+          "documentTitle": "交通银行2025年度报告",
+          "periodEnd": "2025-12-31",
+          "filedAt": "2026-03-28",
+          "announcementId": "1225047367",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225047367.PDF",
+          "pdfSha256": "df52361e0a40791e9a37634437700b168eb2f76a2db41fe70b6d17099a549963",
+          "page": 65,
+          "location": "股份变动及股东情况 — 普通股股份变动表",
+          "excerpt": "报告期末，本行普通股股份总数88,363,784,223股，其中：A股股份53,351,921,593股，占 比60.38%；H股股份35,011,862,630股，占比39.62%。本行普通股股份中有31,833,482,023股股 份为有限售条件股份。 2025 年12 月31 日 报告期内增减 2024 年12 月31 日 数量（股） 比例(%) 数量（股） 比例(%) 一、有限售条件股 份 31,833,482,023 36.03 31,833,482,023 - - 1.国家持股 30,942,772,271 35.02 30,942,772,271 - - 2.国有法人持股 890,709,752 1.01 890,709,752 - - 3.其他内资持股 - - - 4.外资持股 - - - 二、无限售条件股 份 56,530,302,200 63.97 -17,732,424,445 74,262,726,645 100.00 1.人民币普通股 26,072,439,569 29.51 -13,178,424,446 39,250,864,015 52.85 2.境内上市的外 资股 - - - - 3.境外上市的外 资股 30,457,862,631 34.47 -4,553,999,999 35,011,862,630 47.15 三、股份总数 88,363,784,223 100.00 14,101,057,578 74,262,726,645 100.00 "
+        },
+        {
+          "type": "cninfo-annual-report",
+          "form": "annual-report",
+          "documentTitle": "交通银行2025年度报告",
+          "periodEnd": "2025-12-31",
+          "filedAt": "2026-03-28",
+          "announcementId": "1225047367",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225047367.PDF",
+          "pdfSha256": "df52361e0a40791e9a37634437700b168eb2f76a2db41fe70b6d17099a549963",
+          "page": 72,
+          "location": "证券发行、上市、买卖与赎回/兑付情况",
+          "excerpt": "四、证券发行、上市、买卖与赎回/兑付情况 报告期内，本行未发行根据《公开发行证券的公司信息披露内容与格式准则第2 号—年度 报告的内容与格式》《公司信用类债券信息披露管理办法》的规定需予以披露的公司债券；本 行及附属公司概无买卖或赎回本行任何上市证券（含库存股份）。报告期末，本行未持有任何 库存股份。 近三年，本行未发行优先股。报告期内，本行未发生优先股赎回或转换。 本行无内部职工股。 "
+        },
+        {
+          "type": "cninfo-annual-report",
+          "form": "annual-report",
+          "documentTitle": "交通银行2025年度报告",
+          "periodEnd": "2025-12-31",
+          "filedAt": "2026-03-28",
+          "announcementId": "1225047367",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225047367.PDF",
+          "pdfSha256": "df52361e0a40791e9a37634437700b168eb2f76a2db41fe70b6d17099a549963",
+          "page": 142,
+          "location": "合并资产负债表和资产负债表 — 资产",
+          "excerpt": "无形资产 六、14 4,820 4,841 4,379 4,441 "
+        },
+        {
+          "type": "cninfo-annual-report",
+          "form": "annual-report",
+          "documentTitle": "交通银行2025年度报告",
+          "periodEnd": "2025-12-31",
+          "filedAt": "2026-03-28",
+          "announcementId": "1225047367",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225047367.PDF",
+          "pdfSha256": "df52361e0a40791e9a37634437700b168eb2f76a2db41fe70b6d17099a549963",
+          "page": 144,
+          "location": "合并资产负债表和资产负债表（续）— 股东权益",
+          "excerpt": "股东权益 股本 六、29 88,364 74,263 88,364 74,263 其他权益工具 六、30 126,450 174,796 126,450 174,796 其中：优先股 44,952 44,952 44,952 44,952 永续债 81,498 129,844 81,498 129,844 资本公积 六、31 215,762 111,420 215,522 111,218 其他综合收益 六、48 9,938 15,827 7,400 11,569 盈余公积 六、32 255,545 246,559 248,736 240,832 一般风险准备 六、33 187,601 173,176 174,147 160,337 未分配利润 六、35 385,572 348,265 305,784 282,060 归属于母公司股东权益合计 1,269,232 1,144,306 1,166,403 1,055,075 --------------- --------------- --------------- --------------- 归属于普通股少数股东的 权益 8,350 7,706 - - 归属于少数股东其他权益 工具持有者的权益 2,700 3,585 - - 归属于少数股东权益合计 六、34 11,050 11,291 - - --------------- --------------- --------------- --------------- 股东权益合计 1,280,282 1,155,597 1,166,403 1,055,075 --------------- --------------- --------------- --------------- 负债及股东权益总计 15,548,388 14,900,717 14,578,462 13,960,550 "
+        },
+        {
+          "type": "cninfo-annual-report",
+          "form": "annual-report",
+          "documentTitle": "交通银行2025年度报告",
+          "periodEnd": "2025-12-31",
+          "filedAt": "2026-03-28",
+          "announcementId": "1225047367",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225047367.PDF",
+          "pdfSha256": "df52361e0a40791e9a37634437700b168eb2f76a2db41fe70b6d17099a549963",
+          "page": 216,
+          "location": "财务报表附注 — 主要子公司及少数股东权益说明",
+          "excerpt": "(a) 主要子公司 持股比例 (%) 子公司名称 注册资本 公司性质 主要经营地 注册地 业务性质 直接 间接 取得方式 交银金融租赁有限责任公司 人民币20,000,000,000 有限责任公司 中国上海 中国内地 金融租赁 100.00 - 设立 交银国际信托有限公司 人民币5,764,705,882 有限责任公司 中国上海 中国内地 信托投资 85.00 - 投资 交银施罗德基金管理有限公司 人民币200,000,000 有限责任公司 中国上海 中国内地 基金管理 65.00 - 设立 交银理财有限责任公司 人民币8,000,000,000 有限责任公司 中国上海 中国内地 发行理财产品及 理财顾问和咨询 100.00 - 设立 交银人寿保险有限公司 人民币5,100,000,000 有限责任公司 中国上海 中国内地 人寿保险 62.50 - 投资 交银金融资产投资有限公司 人民币15,000,000,000 有限责任公司 中国上海 中国内地 债转股 100.00 - 设立 交银国际控股有限公司 港元2,734,392,000 境外法人 中国香港 中国香港 证券买卖 及股票经纪 73.14 - 设立 中国交银保险有限公司 港元400,000,000 境外法人 中国香港 中国香港 承保综合险 及再保险 100.00 - 设立 浙江安吉交银村镇银行股份有限 公司 人民币180,000,000 股份有限公司 中国浙江 中国内地 商业银行 51.00 - 设立 新疆石河子交银村镇银行股份有 限公司 人民币150,000,000 股份有限公司 中国新疆 中国内地 商业银行 51.00 - 设立 交通银行 (香港) 有限公司 港元45,000,000,000 境外法人 中国香港 中国香港 商业银行 100.00 - 设立 交通银行 (卢森堡) 有限公司 欧元350,000,000 境外法人 卢森堡 卢森堡 商业银行 100.00 - 设立 交银巴西控股有限公司 雷亚尔700,000,000 境外法人 巴西里约热内卢 巴西 投资 100.00 - 设立 于2025 年12 月31 日，本行持有子公司的表决权比例与股权比例相同。 (b) 存在重要少数股东权益的子公司 于2025 年12 月31 日，本集团子公司的少数股东权益均不重大。"
+        },
+        {
+          "type": "cninfo-annual-report",
+          "form": "annual-report",
+          "documentTitle": "交通银行2025年度报告",
+          "periodEnd": "2025-12-31",
+          "filedAt": "2026-03-28",
+          "announcementId": "1225047367",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225047367.PDF",
+          "pdfSha256": "df52361e0a40791e9a37634437700b168eb2f76a2db41fe70b6d17099a549963",
+          "page": 223,
+          "location": "财务报表附注 — 14 无形资产（本集团）",
+          "excerpt": "14 无形资产 本集团 计算机软件 土地使用权 及其他 合计 账面原值 2025 年1 月1 日 7,226 2,915 10,141 本年增加 - 购置 592 8 600 - 研发 173 - 173 本年减少 (23) (31) (54) 2025 年12 月31 日 7,968 2,892 10,860 -------------------- -------------------- -------------------- 累计摊销 2025 年1 月1 日 (4,332) (968) (5,300) 本年计提 (688) (85) (773) 本年减少 12 21 33 2025 年12 月31 日 (5,008) (1,032) (6,040) -------------------- -------------------- -------------------- 账面价值 2025 年1 月1 日 2,894 1,947 4,841 2025 年12 月31 日 2,960 1,860 4,820"
+        },
+        {
+          "type": "cninfo-annual-report",
+          "form": "annual-report",
+          "documentTitle": "交通银行2025年度报告",
+          "periodEnd": "2025-12-31",
+          "filedAt": "2026-03-28",
+          "announcementId": "1225047367",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225047367.PDF",
+          "pdfSha256": "df52361e0a40791e9a37634437700b168eb2f76a2db41fe70b6d17099a549963",
+          "page": 232,
+          "location": "财务报表附注 — 16 其他资产（商誉）",
+          "excerpt": "(5) 商誉 本集团 2025 年 年初余额 本年增加 本年减少 汇率影响 年末余额 交银国际信托有限公司 200 - - - 200 交银人寿保险有限公司 122 - - - 122 交通银行 (巴西) 股份有限公司 77 - - 8 85 合计 399 - - 8 407 2024 年 年初余额 本年增加 本年减少 汇率影响 年末余额 交银国际信托有限公司 200 - - - 200 交银人寿保险有限公司 122 - - - 122 交通银行 (巴西) 股份有限公司 93 - - (16) 77 合计 415"
+        },
+        {
+          "type": "cninfo-annual-report",
+          "form": "annual-report",
+          "documentTitle": "交通银行2025年度报告",
+          "periodEnd": "2025-12-31",
+          "filedAt": "2026-03-28",
+          "announcementId": "1225047367",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225047367.PDF",
+          "pdfSha256": "df52361e0a40791e9a37634437700b168eb2f76a2db41fe70b6d17099a549963",
+          "page": 233,
+          "location": "财务报表附注 — 商誉收购背景",
+          "excerpt": "本集团于2007 年9 月收购湖北省国际信托投资有限公司 (收购后该公司更名为交银国际信托有 限公司)，出资人民币1,220 百万元取得其85%的股权。购买日，本集团将合并成本与本集团 按股权比例享有该公司可辨认净资产之公允价值的差额确认为商誉，计人民币200 百万元。 本集团于2010 年1 月收购中保康联人寿保险有限公司 (收购后该公司更名为交银人寿保险有限 公司)，出资人民币196 百万元取得其51%的股权。购买日，本集团将合并成本与本集团按股 权比例享有该公司可辨认净资产之公允价值的差额确认为商誉，计人民币122 百万元。 本集团于2016 年11 月通过交银巴西控股有限公司收购交通银行 (巴西) 股份有限公司，取得 其80%的股权。购买日，本集团将合并成本与本集团按股权比例享有该公司可辨认净资产之公 允价值的差额确认为商誉，年末折人民币85 百万元。 "
+        },
+        {
+          "type": "cninfo-annual-report",
+          "form": "annual-report",
+          "documentTitle": "交通银行2025年度报告",
+          "periodEnd": "2025-12-31",
+          "filedAt": "2026-03-28",
+          "announcementId": "1225047367",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225047367.PDF",
+          "pdfSha256": "df52361e0a40791e9a37634437700b168eb2f76a2db41fe70b6d17099a549963",
+          "page": 257,
+          "location": "财务报表附注 — 30 其他权益工具（优先股）",
+          "excerpt": "30 其他权益工具 (1) 优先股 (a) 年末发行在外的优先股情况表 本集团及本行 发行时间 会计分类 股息率 发行价格 数量 原币 折合人民币 到期日 转股条件 转换情况 % (股) (百万元) (百万元) 境内优先股 人民币优先股 2016 年9 月2 日 权益工具 4.07 100 元 / 股 450,000,000 45,000 45,000 无 强制转股 未发生转换 减：发行费用 (48) 账面价值 44,952"
+        },
+        {
+          "type": "cninfo-annual-report",
+          "form": "annual-report",
+          "documentTitle": "交通银行2025年度报告",
+          "periodEnd": "2025-12-31",
+          "filedAt": "2026-03-28",
+          "announcementId": "1225047367",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225047367.PDF",
+          "pdfSha256": "df52361e0a40791e9a37634437700b168eb2f76a2db41fe70b6d17099a549963",
+          "page": 266,
+          "location": "财务报表附注 — 34 少数股东权益",
+          "excerpt": "34 少数股东权益 少数股东权益中包含归属于少数股东的普通股股东权益和其他权益工具持有者权益。于2025 年12 月31 日，其他权益工具持有者的权益折合人民币共计2,700 百万元。该其他权益工具为 本集团下属交银人寿保险有限公司于2025 年2 月21 日发行的无固定期限资本债券。 发行日 2025 年2 月21 日 账面金额 人民币2,700 百万元 票面年利率 2.20% 付息频率 每年一次 在行使赎回权后发行人的综合偿付能力充足率不低于100％的情况下，经报中国人民银行和国 家金融监督管理总局备案后，发行人自发行之日起5 年后，有权于每年付息日 (含发行之日后 第5 年付息日) 按面值全部或部分赎回本期债券。因此本集团认定其在会计分类上可界定为权 益工具。 "
+        },
+        {
+          "type": "cninfo-annual-report",
+          "form": "annual-report",
+          "documentTitle": "交通银行2025年度报告",
+          "periodEnd": "2025-12-31",
+          "filedAt": "2026-03-28",
+          "announcementId": "1225047367",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225047367.PDF",
+          "pdfSha256": "df52361e0a40791e9a37634437700b168eb2f76a2db41fe70b6d17099a549963",
+          "page": 278,
+          "location": "财务报表附注 — 49 每股收益",
+          "excerpt": "49 每股收益 计算基本每股收益时，归属于普通股股东的当年净利润为： 本集团 2025 年 2024 年 归属于母公司股东的净利润 95,622 93,586 减：当年已分配优先股股利 (1,832) (1,832) 当年已分配永续债债息 (4,870) (5,632) 归属于母公司普通股股东的净利润 88,920 86,122 其中：归属于持续经营的净利润 88,920 86,122 归属于终止经营的净利润 - - 计算基本每股收益时，分母为发行在外普通股加权平均数，计算过程如下： 本集团 2025 年 2024 年 年初发行在外的普通股股数 (百万股) 74,263 74,263 加：本年发行的普通股加权平均数 (百万股) 7,765 - 年末发行在外的普通股加权平均数 (百万股) 82,028 74,263 注：普通股加权平均数时间权数的已发行时间和报告期时间按天数计算。 每股收益： 本集团 2025 年 2024 年 按归属于母公司普通股股东的净利润计算： 基本每股收益 1.08 1.16 稀释每股收益 1.08 1.16"
+        }
+      ]
+    }
+  ]
+}

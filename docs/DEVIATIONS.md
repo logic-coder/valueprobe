@@ -1542,3 +1542,21 @@ SYF companyfacts FinitelivedIntangibleAssetsAcquired1有2016–25十年 values 1
 **验证。** `npm run verify` 退出 0（`verify:core → verify:research → smoke:pages`；180 个文件 / 1456 项测试，test:real 17/17，测试阶段 Duration 54.50 秒；lint、信号门、数据门、prospective/claim/bank 检查与 smoke 均通过）；`npm run research:check` 退出 0（432 证据文件、issues:0；源事实归档 104 个文件、解压字节 412,964,277、清单 SHA-256 `7808c0e063639e2da69694b110e88df1afd328f4462a65e12994bba9545a2f7c`）；阶段 6 影子与 24 条基线台账复算均通过，新增 7 项阶段 6 测试。公开批次、政策哈希、929 有值 / 190 拒估 / 8 条撤下、paused/当前 0 行信号未变；未改 `public/` 或 UI，未推送、未部署。
 
 证据：[priority-nonus-b2-pilot-abc-2026-12-31.json](../scripts/research/v4-evidence/priority-nonus-b2-pilot-abc-2026-12-31.json)；当前批次影子：[v4-priority-nonus-b2-pilots-stage6-shadow-2026-12-31.json](evidence/v4-priority-nonus-b2-pilots-stage6-shadow-2026-12-31.json)；说明：[V4_PRIORITY_NONUS_B2_PILOTS_STAGE6_2026-12-31.md](V4_PRIORITY_NONUS_B2_PILOTS_STAGE6_2026-12-31.md)。
+
+### D175 · 2026-12-31 非美国 B2 阶段 7：第二个 A/H 发行人交通银行加入当前批次
+
+持续目标中的非美国 B2 阶段。保留阶段 1–6 的六家发行人记录，并新增第二个 A/H 发行人交通银行（HKSE:03328 / SHSE:601328）；只读取 CNINFO 年报与既有只读工件，未改公开政策、公开数值、撤下名单或信号，未推送。
+
+- **当前批次**：7 个发行人级条目 / 9 条挂牌，来源复核 7/7；Ping An Bank 保持 `complete`、`pointEstimateReady=true`；Minsheng Bank、Industrial Bank、Pudong Bank、China Merchants Bank、Agricultural Bank 与交通银行均为 `book-complete-tangible-pending`、`pointEstimateReady=false`。阶段 6 影子保持字节不变。
+- **A/H 共享证据**：交通银行一份 FY2025 A 股年报（公告 `1225047367`）提供发行人级 CNY 证据，同时覆盖 HKSE:03328 与 SHSE:601328；两条挂牌共享同一桥结果，并按挂牌分别计入覆盖统计。
+- **交通银行账面结果**：归属于母公司股东权益 1,269,232 百万元；其他权益工具 126,450 百万元（优先股 44,952 + 永续债 81,498）；普通股权益 1,142,782 百万元，普通账面 12.9327 元/股（披露 12.93）；少数股东权益 11,050 百万元（普通股 NCI 8,350 + NCI 其他权益工具 2,700，后者为交银人寿发行永续债），权益对账 1,280,282 − 1,269,232 − 11,050 = 0；期末普通股 88,363,784,223 股（A 股 53,351,921,593 + H 股 35,011,862,630）。
+- **交通银行 EPS**：归属于母公司股东净利润 95,622 百万元，减优先股股利 1,832、永续债利息 4,870，普通股净利润 88,920 百万元；加权平均普通股 82,028 百万股（2025 年 A 股增发 14,101,057,578 股按时间加权），基本/稀释 EPS 年报均披露 1.08，桥计算均 1.084，已对账。
+- **交通银行 NCI 缺口**：商誉 407 百万元来自 85% 持股的交银国际信托、交银人寿及 80% 持股的交通银行（巴西）；无形资产合并 4,820 百万元、母行 4,379 百万元。年报未披露商誉或无形资产对 NCI 持有人的分摊，桥保留两个缺口；未计算有形普通股权益，不将 NCI 份额设为零。
+- **覆盖计数**：24 条范围中 B2 适用 21 条挂牌 / 13 家发行人，基线 contract-ready 为 0；阶段 7 已有 7 家发行人 / 9 条挂牌进入候选批次，12 条挂牌 / 6 家发行人尚未试点；按 pointEstimateReady 口径仍有 20 条 / 12 家没有候选可出值（含六家待分摊发行人）。
+- **公开字段**：交通银行 A 股公开 2026-09 TTM 为账面 13.4385 元、EPS 1.07 元，2025 年度账面 12.93、EPS 1.08；H 股公开字段以 HKD 计（TTM 账面 15.7069、EPS 1.3212；2025 年度账面 15.1157、EPS 1.2623）。两条挂牌只读分列，不混用为 CNY 桥证据。
+- **其他权益工具**：交通银行全部其他权益工具作为普通股优先索取权；NCI 中含 2,700 百万元其他权益工具，桥仍以 NCI 总额 11,050 对账。无形资产扣除与非美国 CAS 适配器仍需政策复核。
+- **美国 RNR**：未改美国 8 条 B1/B2 或影子；RNR 10-K 仍未披露可赎回 NCI 对商誉/无形资产的分摊，保持 `book-complete-tangible-pending`、`pointEstimateReady=false`。
+
+**验证。** `npm run verify` 退出 0（`verify:core → verify:research → smoke:pages`；181 个文件 / 1463 项测试，test:real 17/17，测试阶段 Duration 56.81 秒；lint、信号门、数据门、prospective/claim/bank 检查与 smoke 均通过）；`npm run research:check` 退出 0（432 证据文件、issues:0；源事实归档 104 个文件、解压字节 412,964,277、清单 SHA-256 `7808c0e063639e2da69694b110e88df1afd328f4462a65e12994bba9545a2f7c`）；阶段 7 影子与 24 条基线台账复算均通过，新增 7 项阶段 7 测试。公开批次、政策哈希、929 有值 / 190 拒估 / 8 条撤下、paused/当前 0 行信号未变；未改 `public/` 或 UI，未推送、未部署。
+
+证据：[priority-nonus-b2-pilot-bocom-2026-12-31.json](../scripts/research/v4-evidence/priority-nonus-b2-pilot-bocom-2026-12-31.json)；当前批次影子：[v4-priority-nonus-b2-pilots-stage7-shadow-2026-12-31.json](evidence/v4-priority-nonus-b2-pilots-stage7-shadow-2026-12-31.json)；说明：[V4_PRIORITY_NONUS_B2_PILOTS_STAGE7_2026-12-31.md](V4_PRIORITY_NONUS_B2_PILOTS_STAGE7_2026-12-31.md)。
