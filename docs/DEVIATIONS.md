@@ -1649,3 +1649,23 @@ SYF companyfacts FinitelivedIntangibleAssetsAcquired1有2016–25十年 values 1
 **验证。** `npm run verify` 退出 0（`verify:core → verify:research → smoke:pages`；186 个文件 / 1498 项测试，test:real 17/17，测试阶段 Duration 56.57 秒；lint、信号门、数据门、prospective/claim/bank 检查与 smoke 均通过）；`npm run research:check` 退出 0（432 证据文件、issues:0；源事实归档 104 个文件、解压字节 412,964,277、清单 SHA-256 `7808c0e063639e2da69694b110e88df1afd328f4462a65e12994bba9545a2f7c`）；阶段 12 影子与 24 条基线台账复算均通过，新增 7 项阶段 12 测试。公开批次、政策哈希、929 有值 / 190 拒估 / 8 条撤下、paused/当前 0 行信号未变；未改 `public/` 或 UI，未推送、未部署。
 
 证据：[priority-nonus-b2-pilot-cpic-2026-12-31.json](../scripts/research/v4-evidence/priority-nonus-b2-pilot-cpic-2026-12-31.json)；当前批次影子：[v4-priority-nonus-b2-pilots-stage12-shadow-2026-12-31.json](evidence/v4-priority-nonus-b2-pilots-stage12-shadow-2026-12-31.json)；说明：[V4_PRIORITY_NONUS_B2_PILOTS_STAGE12_2026-12-31.md](V4_PRIORITY_NONUS_B2_PILOTS_STAGE12_2026-12-31.md)。
+
+### D181 · 2026-12-31 非美国 B2 阶段 13：最后一个 A/H 发行人中国平安加入，B2 适用范围候选来源覆盖完成
+
+持续目标中的非美国 B2 阶段。保留阶段 1–12 的十二家发行人记录，并新增第八个 A/H 发行人中国平安（HKSE:02318 / SHSE:601318）；至此 B2 适用的 13 家发行人 / 21 条挂牌全部进入候选来源批次（另 3 条 owner 为 B1-only、B2 不适用）。只读取 CNINFO 年报与既有只读工件，未改公开政策、公开数值、撤下名单或信号，未推送。
+
+- **当前批次**：13 个发行人级条目 / 21 条挂牌，来源复核 13/13；Ping An Bank 保持 `complete`、`pointEstimateReady=true`；Minsheng Bank、Industrial Bank、Pudong Bank、China Merchants Bank、Agricultural Bank、交通银行、工商银行、中国银行、建设银行、中国人寿、中国太保与中国平安均为 `book-complete-tangible-pending`、`pointEstimateReady=false`。阶段 12 影子保持字节不变。
+- **A/H 共享证据**：中国平安一份 FY2025 A 股年报（公告 `1225038263`）提供发行人级 CNY 证据，同时覆盖 HKSE:02318 与 SHSE:601318；两条挂牌共享同一桥结果，并按挂牌分别计入覆盖统计。
+- **中国平安账面结果**：归属于母公司股东权益 1,000,419 百万元，合并股东权益 1,415,988 百万元，少数股东权益 415,569 百万元；母公司无其他权益工具，普通股权益 1,000,419 百万元，普通账面 55.2484 元/股（披露 55.25）；权益对账 1,415,988 − 1,000,419 − 415,569 = 0。
+- **中国平安股份与 EPS**：期末普通股 18,107,641,995 股（A 股 10,660,065,083 + H 股 7,447,576,912），2025 年 9 月回购股份注销导致减少 102,592,612 股 A 股；归母净利润 134,778 百万元；基本 EPS 7.68（17,556 百万股，桥计算 7.6770），稀释 EPS 7.44（18,107 百万股，加回核心人员持股计划与长期服务计划合计 551 百万股，桥计算 7.4434），均已对账。
+- **可转债**：2024 年 35 亿美元 0.875% 可转债（2029 年到期，调整后转换价 40.49 港元，潜在 674,923,437 股 H 股）与 2025 年 117.65 亿港元零息可转债（2030 年到期，调整后转换价 54.00 港元，潜在 217,870,370 股 H 股）均未转换；2025 年因反稀释不计入稀释 EPS。合计潜在 H 股 892,793,807 股，若全部转换总股本为 19,000,435,802 股；明细保留在 `epsEvidence` 与影子中。
+- **库存股**：期末为 0；年初 5,001 百万元，年内减少 5,001 至 0，对应注销 102,592,612 股回购 A 股。董事会报告称年内未购买、出售或赎回上市证券，也未出售库存股。
+- **中国平安 NCI 缺口**：NCI 415,569 百万元；附注 41 说明平安寿险、平安融资租赁、平安证券的 NCI 主要为永续债，但未量化永续债在 NCI 中的完整金额；2025 年权益变动表显示子公司发行/赎回其他权益工具增加 39,816 百万元。商誉集团净额 38,130 百万元（母公司 0），无形资产集团净额 22,196 百万元（母公司 6 百万元）；年报未披露 NCI 对商誉/无形资产的分摊，桥保留两个缺口；未计算有形普通股权益，不将 NCI 份额设为零。
+- **机器影子增强**：阶段 13 校验并输出 `nciOtherEquityInstrumentsStatus: reported-qualitative-not-quantified`，金额字段保持 null，避免把未量化永续债当作零。
+- **覆盖计数**：24 条范围中 B2 适用 21 条挂牌 / 13 家发行人，基线 contract-ready 为 0；阶段 13 候选批次 13 家发行人 / 21 条挂牌，未试点 B2 挂牌和发行人均为 0；按 pointEstimateReady 口径仍只有 1 条 / 1 家候选可出值，20 条 / 12 家没有候选可出值（十二家待分摊发行人）。
+- **公开字段**：中国平安 A 股公开字段（`eps_without_nri`）2026-09 TTM 为账面 57.6743 元、EPS 5.74 元，2025 年度账面 55.25、EPS 8.19；公开年度 EPS 8.19 与年报基本 EPS 7.68 属不同口径，候选桥使用年报基本 7.68 与稀释 7.44。H 股公开字段以 HKD 计（TTM 账面 67.411、EPS 6.3622；2025 年度账面 64.5743、EPS 8.6959）。两条挂牌只读分列，不混用为 CNY 桥证据。
+- **美国 RNR**：未改美国 8 条 B1/B2 或影子；RNR 10-K 仍未披露可赎回 NCI 对商誉/无形资产的分摊，保持 `book-complete-tangible-pending`、`pointEstimateReady=false`。
+
+**验证。** `npm run verify` 退出 0（`verify:core → verify:research → smoke:pages`；187 个文件 / 1505 项测试，test:real 17/17，测试阶段 Duration 56.67 秒；lint、信号门、数据门、prospective/claim/bank 检查与 smoke 均通过）；`npm run research:check` 退出 0（432 证据文件、issues:0；源事实归档 104 个文件、解压字节 412,964,277、清单 SHA-256 `7808c0e063639e2da69694b110e88df1afd328f4462a65e12994bba9545a2f7c`）；阶段 13 影子与 24 条基线台账复算均通过，新增 7 项阶段 13 测试。公开批次、政策哈希、929 有值 / 190 拒估 / 8 条撤下、paused/当前 0 行信号未变；未改 `public/` 或 UI，未推送、未部署。
+
+证据：[priority-nonus-b2-pilot-ping-an-2026-12-31.json](../scripts/research/v4-evidence/priority-nonus-b2-pilot-ping-an-2026-12-31.json)；当前批次影子：[v4-priority-nonus-b2-pilots-stage13-shadow-2026-12-31.json](evidence/v4-priority-nonus-b2-pilots-stage13-shadow-2026-12-31.json)；说明：[V4_PRIORITY_NONUS_B2_PILOTS_STAGE13_2026-12-31.md](V4_PRIORITY_NONUS_B2_PILOTS_STAGE13_2026-12-31.md)。
