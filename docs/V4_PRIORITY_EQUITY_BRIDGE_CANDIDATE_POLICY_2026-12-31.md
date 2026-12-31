@@ -6,6 +6,8 @@
 
 基线来源缺口登记册：[v4-priority-equity-gap-closure-register-2026-12-31.json](evidence/v4-priority-equity-gap-closure-register-2026-12-31.json)；基线报告：[优先队列权益桥剩余契约缺口统一登记册](V4_PRIORITY_EQUITY_GAP_CLOSURE_REGISTER_2026-12-31.md)。
 
+后续来源关闭：RNR 已由 [美国 B2 第五阶段](V4_PRIORITY_US8_B2_COMPONENTS_STAGE5_2026-12-31.md) 的公司 8-K 补充材料关闭全部两项缺口；本候选政策情景保留为阶段 4 时点基线快照，其中 RNR 不再是 open-gap。
+
 ## 1. 候选政策决定
 
 | 议题 | 候选政策 0.1 的决定 | 适用与效果 |

@@ -1704,3 +1704,19 @@ SYF companyfacts FinitelivedIntangibleAssetsAcquired1有2016–25十年 values 1
 **验证。** `npm run verify` 退出 0（`verify:core → verify:research → smoke:pages`；189 个文件 / 1518 项测试，test:real 17/17，测试阶段 Duration 65.76 秒；lint、信号门、数据门、prospective/claim/bank 检查与 smoke 均通过）；`npm run research:check` 退出 0（432 证据文件、issues:0；源事实归档 104 个文件、解压字节 412,964,277、清单 SHA-256 `7808c0e063639e2da69694b110e88df1afd328f4462a65e12994bba9545a2f7c`）；候选政策情景复算与阶段 1–13 历史影子测试均通过。公开批次、政策哈希、929 有值 / 190 拒估 / 8 条撤下、paused/当前 0 行信号未变；未改 `public/` 或 UI，未推送、未部署。
 
 证据：[v4-priority-equity-bridge-policy-candidate-2026-12-31.json](evidence/v4-priority-equity-bridge-policy-candidate-2026-12-31.json)；候选政策模块：[equityBridgePolicyCandidate.js](../src/lib/equityBridgePolicyCandidate.js)；说明：[V4_PRIORITY_EQUITY_BRIDGE_CANDIDATE_POLICY_2026-12-31.md](V4_PRIORITY_EQUITY_BRIDGE_CANDIDATE_POLICY_2026-12-31.md)。
+
+### D184 · 2026-12-31 美国 B2 阶段 5：RNR 商誉与无形资产 NCI 分摊由公司 8-K 补充材料关闭
+
+持续目标中的美国 8 条 B2 组件阶段。仅新增 RNR 来源复核并更新 RNR；阶段 1–4 及非美国阶段历史台账保持字节不变；未改公开政策、公开数值、撤下名单或信号，未推送。
+
+- **新增来源**：RNR Q4 2025 Financial Supplement（Form 8-K Exhibit 99.2，accession `0000913144-26-000003`，2026-02-03）的 Tangible Book Value Per Common Share 调节表：每股账面价值 $247.00，减收购相关商誉及其他无形资产 $14.40、其他商誉及无形资产 $0.21、收购相关购买会计调整 $2.29，得到有形每股账面价值 $230.10。
+- **金额勾稽**：脚注 (1) 列示 2025-12-31 收购相关商誉及其他无形资产 **$633.1m**（Validus $408.0m、TMR $25.0m、Platinum $200.1m），与 10-K 合并商誉及无形资产 **$633,087 thousand** 一致；$14.40 × 43,961,539 股 ≈ $633.0m。
+- **NCI 份额为 0 的依据**：调节起点为归属于 RenaissanceRe 的普通股权益（已扣优先股）；可赎回 NCI $7,602,092 thousand 位于股东权益之外。公司仍从普通股权益扣除全部合并商誉及无形资产，支持 `nciShareOfGoodwill=0` 与 `nciShareOfIntangibles=0`。
+- **RNR 结果**：商誉扣减 $300,534 thousand、无形资产扣减 $332,553 thousand；有形普通股权益 **$10,225,570 thousand**、有形账面 **$232.6026/股**；普通账面 $247.0036/股；EPS 基本 $56.23 / 稀释 $56.03 对账；可赎回 NCI 保持 `outside-parent-equity` placement。状态变为 **`complete`、`pointEstimateReady=true`**；`gapReasons=[]`，bridge reasons 仅留非阻断 placement 记录。
+- **与公司非 GAAP 指标的差异**：公司有形每股账面价值 $230.10 还扣除了 $8.9m 权益法商誉/无形资产以及收购相关购买会计调整（未摊销 VOBA/收购成本、准备金公允价值调整等，约 $100.8m）；这些不在本桥的 goodwill/intangibles 输入，故本桥有形账面 $232.6026/股高于公司指标约 $2.50/股。
+- **美国 8 条计数**：`complete` 5（JXN、LNC、NLY、WAL、RNR）、`complete-with-date-disclosure` 3（AGNC、ARCC、SYF）、`book-complete-tangible-pending` 0、`incomplete` 0、候选 `pointEstimateReady` 5；商誉/无形资产 NCI 缺口均为 0。
+- **跨队列边界**：非美国 12 家待分摊发行人仍保持 `book-complete-tangible-pending`；既有跨队列缺口登记册和候选政策 0.1 情景均为阶段 4 时点快照，写有 RNR open；需在后续阶段刷新以反映 RNR 关闭。
+
+**验证。** `npm run verify` 退出 0（`verify:core → verify:research → smoke:pages`；190 个文件 / 1524 项测试，test:real 17/17，测试阶段 Duration 73.17 秒；lint、信号门、数据门、prospective/claim/bank 检查与 smoke 均通过）；`npm run research:check` 退出 0（432 证据文件、issues:0；源事实归档 104 个文件、解压字节 412,964,277、清单 SHA-256 `7808c0e063639e2da69694b110e88df1afd328f4462a65e12994bba9545a2f7c`）；阶段 5 影子复算与阶段 1–4 历史影子测试均通过。公开批次、政策哈希、929 有值 / 190 拒估 / 8 条撤下、paused/当前 0 行信号未变；未改 `public/` 或 UI，未推送、未部署。
+
+证据：[priority-us8-stage5-equity-components-2026-12-31.json](../scripts/research/v4-evidence/priority-us8-stage5-equity-components-2026-12-31.json)；当前批次影子：[v4-priority-us8-b2-components-stage5-shadow-2026-12-31.json](evidence/v4-priority-us8-b2-components-stage5-shadow-2026-12-31.json)；说明：[V4_PRIORITY_US8_B2_COMPONENTS_STAGE5_2026-12-31.md](V4_PRIORITY_US8_B2_COMPONENTS_STAGE5_2026-12-31.md)。

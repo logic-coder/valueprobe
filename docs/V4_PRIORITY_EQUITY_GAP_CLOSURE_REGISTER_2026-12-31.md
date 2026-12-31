@@ -6,6 +6,8 @@
 
 前序：[美国 8 条 B2 组件第四阶段](V4_PRIORITY_US8_B2_COMPONENTS_STAGE4_2026-12-31.md)、[非美国 B2 第十三阶段](V4_PRIORITY_NONUS_B2_PILOTS_STAGE13_2026-12-31.md)。本登记册不改变任何历史阶段记录或字节。
 
+后续来源关闭：RNR 的商誉/无形资产 NCI 缺口已由 [美国 B2 第五阶段](V4_PRIORITY_US8_B2_COMPONENTS_STAGE5_2026-12-31.md) 的公司 8-K 补充材料关闭。本登记册保留为阶段 4 时点快照；跨队列刷新版本将把 RNR 从 open-gap 主体中移除。
+
 候选政策情景（另立、不改公开 v4）：[候选政策 0.1](V4_PRIORITY_EQUITY_BRIDGE_CANDIDATE_POLICY_2026-12-31.md) 在 CAS 商誉 NCI 零份额规则下关闭了 10 项非美国商誉缺口原因，但无形资产 NCI 分摊仍未决定，故本登记册的 13 个 open-gap 主体与无形资产缺口仍然有效。
 
 ## 1. 登记范围与当前状态
