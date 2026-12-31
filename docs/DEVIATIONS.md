@@ -1414,3 +1414,18 @@ SYF companyfacts FinitelivedIntangibleAssetsAcquired1有2016–25十年 values 1
 - **边界**：当前 v4 仍将 24 条全部列为 comparable，但只有 8 条港股带 `inputs.v4FinancialRouteEvidence`；本盘点不改公开路由、数值或信号。
 
 **验证。** `npm run verify` 退出 0（173 个文件 / 1408 项测试；test:real 17/17；数据门、信号门、claim/bank 系列检查、smoke 均通过）；`npm run research:check` 退出 0（432 证据文件、issues:0）；旧 21 条与当前 24 条台账复算均通过；新增 6 项 24 条范围测试。公开批次、政策哈希、929 有值 / 190 拒估 / 8 条撤下和 paused/0 信号未变；未改 UI，未重跑 Playwright/上传门禁。
+
+### D167 · 2026-12-31 优先队列非美国 24 条 B1 原始证据与候选路由影子
+
+持续目标中的非美国 B1 阶段。为三地市场全部 24 条优先挂牌补齐发行人级 B1 原始业务与模型路由证据，并新增候选影子台账；公开政策、数值、撤下名单、信号状态与既有公开路由对象均未改变，未推送。
+
+- **来源**：16 家发行人各一份 FY2025 正式中文年报，均来自 CNINFO；逐条保存公告 ID、URL、PDF SHA-256、页、章节、原文摘录和公告日期。A/H 双上市发行人使用同一份 A 股年报作为发行人级业务证据，8 组 A/H 共 16 条挂牌共享 8 条发行人记录；5 家 A 股独有银行及 3 条 A 股独有 owner 挂牌各自 1 份。中国银行采用正式 A 股年报公告 `1225058470`，不是 H 股公告。
+- **日期复核**：临时元数据按 UTC 转换，导致 8 条 A/H 年报的公告日比 CNINFO 正式公告页面早一天；最终证据改为直接取 CNINFO `finalpage` 公告日（北京时间），`availableAt` 与 `filedAt` 一致。该错误未进入已提交文件。
+- **候选结果**：24 条全部 `verified-route`；21 条财务业务为 `residual-income`（15 条银行、6 条保险），3 条 owner 为 `owner-funding-consistent`（SHSE:601857、SZSE:000568、SZSE:000651），pending/unresolved 为 0。现有公开 v4 仍只有 8 条港股带 `inputs.v4FinancialRouteEvidence`（5 primary、3 secondary）；新影子不写入公开 artifact。
+- **B2 边界**：B2 仍为 21 条适用、3 条不适用、适用中 0 条 contract-ready；影子条目不包含 B2 桥，不解析任何 B2 缺口。24 条缺口台账保留为 B1 之前的基线；已撤回银行协议快照未被用作证据。
+- **影子解析器**：非美国检查在 `v4-priority-nonus24-b1-shadow.mjs` 内单独实现，不复用依赖 SEC CIK/ticker 的 `resolveIssuerRoute`。校验发行人/挂牌映射、CNINFO 主要来源、FY2025、公告 ID 与 URL、PDF SHA-256、页和摘录、可用日期、`business.financial` 与模型路线、公开 v4 `valuationPath` 与已有路由对象一致性。
+- **美国 8 条**：美国 B1/B2 及既有阶段影子保持不变，仍在目标范围内；截至本轮候选可出值仍为 4 条（JXN、LNC、NLY、WAL），RNR 仍待商誉/无形资产 NCI 分摊。
+
+**验证。** `npm run verify` 退出 0（174 个文件 / 1415 项测试；test:real 17/17；数据门、信号门、prospective/claim/bank 检查、smoke 均通过）；`npm run research:check` 退出 0（432 证据文件、issues:0；源事实归档 104 个文件、解压字节 412,964,277、清单 SHA-256 `7808c0e063639e2da69694b110e88df1afd328f4462a65e12994bba9545a2f7c`）；24 条缺口台账与 B1 影子复算均通过，新增 7 项影子测试。公开批次、政策哈希、929 有值 / 190 拒估 / 8 条撤下和 paused/当前 0 行信号未变；未改 `public/` 或 UI，未推送、未部署。
+
+影子：[v4-priority-nonus24-b1-shadow-2026-12-31.json](evidence/v4-priority-nonus24-b1-shadow-2026-12-31.json)；原始证据：[priority-nonus-b1-issuer-route-evidence-2026-12-31.json](../scripts/research/v4-evidence/priority-nonus-b1-issuer-route-evidence-2026-12-31.json)；说明：[V4_PRIORITY_NONUS24_B1_EVIDENCE_2026-12-31.md](V4_PRIORITY_NONUS24_B1_EVIDENCE_2026-12-31.md)。

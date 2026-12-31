@@ -4,6 +4,8 @@
 
 机器可读当前台账：[v4-priority-nonus24-b1-b2-gap-inventory-2026-12-31.json](evidence/v4-priority-nonus24-b1-b2-gap-inventory-2026-12-31.json)；脚本：[v4-priority-nonus24-b1-b2-gap-inventory.mjs](../scripts/research/v4-priority-nonus24-b1-b2-gap-inventory.mjs)；测试：[v4-priority-nonus24-b1-b2-gap-inventory.test.js](../tests/unit/v4-priority-nonus24-b1-b2-gap-inventory.test.js)。
 
+后续阶段（2026-12-31）：已为全部 24 条挂牌补充发行人级 B1 原始证据与候选影子，24/24 候选 `verified-route`；见 [非美国 24 条 B1 原始证据与候选路由影子](V4_PRIORITY_NONUS24_B1_EVIDENCE_2026-12-31.md)。本文件保留为 B1 之前的范围与缺口基线；其中 B2 边界仍为当前口径。
+
 ## 1. 范围变化
 
 优先队列中非美国挂牌共 24 条，原 21 条台账只覆盖 `equity-bridge-pending` 子集，未纳入的 SHSE:601857（中国石油）、SZSE:000568（泸州老窖）、SZSE:000651（格力电器）同样是三地优先挂牌，现在全部纳入。当前计数：**24 条挂牌、16 家发行主体**；HKSE 8、SHSE 13、SZSE 3；其中 8 组 A/H 双上市共 16 条，A 股独有 8 条。

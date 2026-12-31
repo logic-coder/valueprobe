@@ -1,0 +1,726 @@
+{
+  "schemaVersion": 1,
+  "role": "valueprobe-priority-nonus-b1-issuer-route-evidence",
+  "reviewedAt": "2026-12-31",
+  "reviewStatus": "candidate-primary-source-reviewed",
+  "notes": [
+    "B1 candidate records for the 24 three-market priority listings, sourced from the original FY2025 Chinese annual reports published on CNINFO.",
+    "Sixteen issuer records cover 24 listings; A/H dual-listed issuers share one issuer-level record based on the A-share annual report and the frozen v4.crossListing issuer mapping.",
+    "Banks and insurers are financial=true with residual-income; the three added owner-model listings are financial=false with owner-funding-consistent. No public policy or artifact is changed."
+  ],
+  "records": [
+    {
+      "id": "B1-601857-2026-12-31",
+      "issuerKey": "SHSE:601857",
+      "issuer": "中国石油天然气股份有限公司",
+      "symbols": [
+        "SHSE:601857"
+      ],
+      "aShareCode": "601857",
+      "hShareCode": null,
+      "market": "SHSE",
+      "business": {
+        "category": "oil-gas-integration",
+        "financial": false,
+        "description": "Integrated oil and gas producer spanning upstream exploration and production, refining and chemicals, marketing, and natural gas transport and sales."
+      },
+      "model": {
+        "route": "owner-funding-consistent",
+        "applicability": "verified",
+        "rationale": "Primary FY2025 annual report describes a non-financial operating business; financial=false; the current v4 owner-funding-consistent route is consistent."
+      },
+      "priorIndustryEvidence": null,
+      "sources": [
+        {
+          "type": "cninfo-annual-report",
+          "form": "annual-report",
+          "documentTitle": "中国石油天然气股份有限公司2025年年报",
+          "periodEnd": "2025-12-31",
+          "filedAt": "2026-03-30",
+          "announcementId": "1225049376",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-03-30/1225049376.PDF",
+          "pdfSha256": "840b15aa4dc38745a6b86a3656063e6a73081ce87407acb0ca93554f4e836e65",
+          "page": 4,
+          "location": "公司基本情况简介",
+          "excerpt": "本集团是中国油气行业占主导地位的最大的油气生产和销售商，是中国销售 收入最大的公司之一，也是世界最大的石油公司之一。本集团主要业务包括：原 油及天然气的勘探、开发、生产、输送和销售及新能源业务；原油及石油产品的 炼制，基本及衍生化工产品、其他化工产品的生产和销售及新材料业务；炼油产 品和非油品的销售以及贸易业务；天然气的输送及销售业务。"
+        }
+      ],
+      "availableAt": "2026-03-30",
+      "reviewedAt": "2026-12-31",
+      "reviewStatus": "candidate-primary-source-reviewed",
+      "filingSelectionNote": "First-filed full Chinese FY2025 annual report available in CNINFO; summary and English versions are excluded."
+    },
+    {
+      "id": "B1-000568-2026-12-31",
+      "issuerKey": "SZSE:000568",
+      "issuer": "泸州老窖股份有限公司",
+      "symbols": [
+        "SZSE:000568"
+      ],
+      "aShareCode": "000568",
+      "hShareCode": null,
+      "market": "SZSE",
+      "business": {
+        "category": "distilled-liquor",
+        "financial": false,
+        "description": "Distilled liquor producer and seller in the baijiu segment, with the Guojiao 1573 and Luzhou Laojiao brands."
+      },
+      "model": {
+        "route": "owner-funding-consistent",
+        "applicability": "verified",
+        "rationale": "Primary FY2025 annual report describes a non-financial operating business; financial=false; the current v4 owner-funding-consistent route is consistent."
+      },
+      "priorIndustryEvidence": null,
+      "sources": [
+        {
+          "type": "cninfo-annual-report",
+          "form": "annual-report",
+          "documentTitle": "2025年年度报告",
+          "periodEnd": "2025-12-31",
+          "filedAt": "2026-04-29",
+          "announcementId": "1225240660",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-04-29/1225240660.PDF",
+          "pdfSha256": "7a2e321f049401fd34dfbf8c22964e804d16f077ece9382791cb2b2ce0c74676",
+          "page": 10,
+          "location": "管理层讨论与分析 — 行业与主要业务",
+          "excerpt": "公司属酒、饮料和精制茶制造业中的白酒细分行业，具备食品经营许可证3 张，以专业化白酒产品设计、生产、销 售为主要经营模式，主营“国窖1573”“泸州老窖”等系列白酒，主要综合指标位于白酒行业前列。"
+        }
+      ],
+      "availableAt": "2026-04-29",
+      "reviewedAt": "2026-12-31",
+      "reviewStatus": "candidate-primary-source-reviewed",
+      "filingSelectionNote": "First-filed full Chinese FY2025 annual report available in CNINFO; summary and English versions are excluded."
+    },
+    {
+      "id": "B1-000651-2026-12-31",
+      "issuerKey": "SZSE:000651",
+      "issuer": "珠海格力电器股份有限公司",
+      "symbols": [
+        "SZSE:000651"
+      ],
+      "aShareCode": "000651",
+      "hShareCode": null,
+      "market": "SZSE",
+      "business": {
+        "category": "home-appliances",
+        "financial": false,
+        "description": "Manufacturer and seller of consumer electric appliances and components."
+      },
+      "model": {
+        "route": "owner-funding-consistent",
+        "applicability": "verified",
+        "rationale": "Primary FY2025 annual report describes a non-financial operating business; financial=false; the current v4 owner-funding-consistent route is consistent."
+      },
+      "priorIndustryEvidence": null,
+      "sources": [
+        {
+          "type": "cninfo-annual-report",
+          "form": "annual-report",
+          "documentTitle": "2025年年度报告",
+          "periodEnd": "2025-12-31",
+          "filedAt": "2026-04-29",
+          "announcementId": "1225250396",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-04-29/1225250396.PDF",
+          "pdfSha256": "7cc972f2d199e2ec3797cc5da479e8268afa59b77875770de3bcd3648242fb8c",
+          "page": 99,
+          "location": "重要会计政策及会计估计 — 业务性质",
+          "excerpt": "本公司及各子公司主要从事消费电器及其配件的生产及销售。"
+        }
+      ],
+      "availableAt": "2026-04-29",
+      "reviewedAt": "2026-12-31",
+      "reviewStatus": "candidate-primary-source-reviewed",
+      "filingSelectionNote": "First-filed full Chinese FY2025 annual report available in CNINFO; summary and English versions are excluded."
+    },
+    {
+      "id": "B1-600000-2026-12-31",
+      "issuerKey": "SHSE:600000",
+      "issuer": "上海浦东发展银行股份有限公司",
+      "symbols": [
+        "SHSE:600000"
+      ],
+      "aShareCode": "600000",
+      "hShareCode": null,
+      "market": "SHSE",
+      "business": {
+        "category": "bank",
+        "financial": true,
+        "description": "Joint-stock commercial bank providing banking services, fund custody and fund distribution."
+      },
+      "model": {
+        "route": "residual-income",
+        "applicability": "verified",
+        "rationale": "Primary FY2025 annual report describes a commercial banking business; financial=true; the current v4 residual-income financial route is consistent."
+      },
+      "priorIndustryEvidence": null,
+      "sources": [
+        {
+          "type": "cninfo-annual-report",
+          "form": "annual-report",
+          "documentTitle": "上海浦东发展银行股份有限公司2025年年度报告",
+          "periodEnd": "2025-12-31",
+          "filedAt": "2026-03-31",
+          "announcementId": "1225062336",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225062336.PDF",
+          "pdfSha256": "e4d1cff0461c0ef24d26551ca68e31ad323a1b3eadd8a3c03f00feada364de22",
+          "page": 22,
+          "location": "公司简介 — 经营范围",
+          "excerpt": "经营范围 银行业务；证券投资基金托管；公募证券投资基金销售；经批准的其它业务。"
+        }
+      ],
+      "availableAt": "2026-03-31",
+      "reviewedAt": "2026-12-31",
+      "reviewStatus": "candidate-primary-source-reviewed",
+      "filingSelectionNote": "First-filed full Chinese FY2025 annual report available in CNINFO; summary and English versions are excluded."
+    },
+    {
+      "id": "B1-600016-2026-12-31",
+      "issuerKey": "SHSE:600016",
+      "issuer": "中国民生银行股份有限公司",
+      "symbols": [
+        "SHSE:600016"
+      ],
+      "aShareCode": "600016",
+      "hShareCode": null,
+      "market": "SHSE",
+      "business": {
+        "category": "bank",
+        "financial": true,
+        "description": "National joint-stock commercial bank; annual report reviews corporate banking, retail and financial-market operations."
+      },
+      "model": {
+        "route": "residual-income",
+        "applicability": "verified",
+        "rationale": "Primary FY2025 annual report describes a commercial banking business; financial=true; the current v4 residual-income financial route is consistent."
+      },
+      "priorIndustryEvidence": null,
+      "sources": [
+        {
+          "type": "cninfo-annual-report",
+          "form": "annual-report",
+          "documentTitle": "中国民生银行2025年年度报告",
+          "periodEnd": "2025-12-31",
+          "filedAt": "2026-03-31",
+          "announcementId": "1225062867",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225062867.PDF",
+          "pdfSha256": "86691c8a6c47b4b2bd918017cdf5227996a2bad71a972dd089630de192ae3e57",
+          "page": 13,
+          "location": "公司简介 — 发展战略与业务概要",
+          "excerpt": "本行于1996年在北京正式成立，是中国第一家主要由民营企业发起设立的全国性股份制商业银行。"
+        }
+      ],
+      "availableAt": "2026-03-31",
+      "reviewedAt": "2026-12-31",
+      "reviewStatus": "candidate-primary-source-reviewed",
+      "filingSelectionNote": "First-filed full Chinese FY2025 annual report available in CNINFO; summary and English versions are excluded."
+    },
+    {
+      "id": "B1-600036-2026-12-31",
+      "issuerKey": "SHSE:600036",
+      "issuer": "招商银行股份有限公司",
+      "symbols": [
+        "SHSE:600036"
+      ],
+      "aShareCode": "600036",
+      "hShareCode": null,
+      "market": "SHSE",
+      "business": {
+        "category": "bank",
+        "financial": true,
+        "description": "Commercial bank providing banking and related financial services."
+      },
+      "model": {
+        "route": "residual-income",
+        "applicability": "verified",
+        "rationale": "Primary FY2025 annual report describes a commercial banking business; financial=true; the current v4 residual-income financial route is consistent."
+      },
+      "priorIndustryEvidence": null,
+      "sources": [
+        {
+          "type": "cninfo-annual-report",
+          "form": "annual-report",
+          "documentTitle": "招商银行股份有限公司2025年度报告",
+          "periodEnd": "2025-12-31",
+          "filedAt": "2026-03-28",
+          "announcementId": "1225047590",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225047590.PDF",
+          "pdfSha256": "abe612a273468072b176dd51ea460c1e1596f8ca729cbc6db3fa28ba9a57ea79",
+          "page": 108,
+          "location": "重要事项 — 主要业务",
+          "excerpt": "6.1 主要业务 本公司从事银行业及相关金融服务。"
+        }
+      ],
+      "availableAt": "2026-03-28",
+      "reviewedAt": "2026-12-31",
+      "reviewStatus": "candidate-primary-source-reviewed",
+      "filingSelectionNote": "First-filed full Chinese FY2025 annual report available in CNINFO; summary and English versions are excluded."
+    },
+    {
+      "id": "B1-601166-2026-12-31",
+      "issuerKey": "SHSE:601166",
+      "issuer": "兴业银行股份有限公司",
+      "symbols": [
+        "SHSE:601166"
+      ],
+      "aShareCode": "601166",
+      "hShareCode": null,
+      "market": "SHSE",
+      "business": {
+        "category": "bank",
+        "financial": true,
+        "description": "National joint-stock commercial bank; deposit taking, lending, domestic and international settlement, treasury, cards, custody and other banking business."
+      },
+      "model": {
+        "route": "residual-income",
+        "applicability": "verified",
+        "rationale": "Primary FY2025 annual report describes a commercial banking business; financial=true; the current v4 residual-income financial route is consistent."
+      },
+      "priorIndustryEvidence": null,
+      "sources": [
+        {
+          "type": "cninfo-annual-report",
+          "form": "annual-report",
+          "documentTitle": "兴业银行2025年年度报告",
+          "periodEnd": "2025-12-31",
+          "filedAt": "2026-03-27",
+          "announcementId": "1225039240",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-03-27/1225039240.PDF",
+          "pdfSha256": "8ad7c2264a38441715cafd485a9214f0c180bc1eb037837bb0403013fadd586c",
+          "page": 201,
+          "location": "财务报表附注 — 一、基本情况",
+          "excerpt": "本银行的经营范围包括：吸收公众存款；发放短期、中期 和长期贷款；办理国内外结算；办理票据承兑与贴现；发 行金融债券；代理发行、代理兑付、承销政府债券；买卖 政府债券、金融债券；代理发行股票以外的有价证券；买 卖、代理买卖股票以外的有价证券；资产托管业务；从事 同业拆借；买卖、代理买卖外汇；结汇、售汇业务；从事 银行卡业务；提供信用证服务及担保；代理收付款项及代 理保险业务；提供保管箱服务；财务顾问、资信调查、咨 询、见证业务；经中国银行保险监督管理委员会批准的其 他业务；保险兼业代理业务；黄金及其制品进出口；公募 证券投资基金销售；证券投资基金托管。"
+        }
+      ],
+      "availableAt": "2026-03-27",
+      "reviewedAt": "2026-12-31",
+      "reviewStatus": "candidate-primary-source-reviewed",
+      "filingSelectionNote": "First-filed full Chinese FY2025 annual report available in CNINFO; summary and English versions are excluded."
+    },
+    {
+      "id": "B1-000001-2026-12-31",
+      "issuerKey": "SZSE:000001",
+      "issuer": "平安银行股份有限公司",
+      "symbols": [
+        "SZSE:000001"
+      ],
+      "aShareCode": "000001",
+      "hShareCode": null,
+      "market": "SZSE",
+      "business": {
+        "category": "bank",
+        "financial": true,
+        "description": "National joint-stock commercial bank providing deposit taking, lending, settlement and other commercial banking services."
+      },
+      "model": {
+        "route": "residual-income",
+        "applicability": "verified",
+        "rationale": "Primary FY2025 annual report describes a commercial banking business; financial=true; the current v4 residual-income financial route is consistent."
+      },
+      "priorIndustryEvidence": null,
+      "sources": [
+        {
+          "type": "cninfo-annual-report",
+          "form": "annual-report",
+          "documentTitle": "2025年年度报告",
+          "periodEnd": "2025-12-31",
+          "filedAt": "2026-03-21",
+          "announcementId": "1225022887",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-03-21/1225022887.PDF",
+          "pdfSha256": "2273565ecbe1b32536631fd4a019a4f4a990f4c793cfd5b70eae90d44d3ff16c",
+          "page": 11,
+          "location": "报告期内公司从事的主要业务",
+          "excerpt": "本行是中国内地首家公开上市的全国性股份制商业银行。经过多年发展，本行已逐渐成长为一 家公司治理规范、网点覆盖广泛、产品服务齐全、风险管控有效的全国性股份制商业银行。同时， 本行着力打造独特竞争力，在科技赋能、零售业务、综合金融等领域形成了较为鲜明的经营特色。 本行经有关监管机构批准，经营下列各项商业银行业务："
+        }
+      ],
+      "availableAt": "2026-03-21",
+      "reviewedAt": "2026-12-31",
+      "reviewStatus": "candidate-primary-source-reviewed",
+      "filingSelectionNote": "First-filed full Chinese FY2025 annual report available in CNINFO; summary and English versions are excluded."
+    },
+    {
+      "id": "B1-601288-2026-12-31",
+      "issuerKey": "XL:ABC",
+      "issuer": "中国农业银行股份有限公司",
+      "symbols": [
+        "HKSE:01288",
+        "SHSE:601288"
+      ],
+      "aShareCode": "601288",
+      "hShareCode": "01288",
+      "market": "SHSE",
+      "business": {
+        "category": "bank",
+        "financial": true,
+        "description": "Provides banking and related financial services."
+      },
+      "model": {
+        "route": "residual-income",
+        "applicability": "verified",
+        "rationale": "Primary FY2025 annual report describes a commercial banking business; financial=true; the current v4 residual-income financial route is consistent."
+      },
+      "priorIndustryEvidence": {
+        "industry": "bank",
+        "financial": true,
+        "source": "https://www.abchina.com/cn/aboutabc/investor_relations/report/am/202603/P020260330775691624018.pdf",
+        "sourceTier": "primary",
+        "evidenceRef": "src/config/v4FinancialRouteEvidence.js"
+      },
+      "sources": [
+        {
+          "type": "cninfo-annual-report",
+          "form": "annual-report",
+          "documentTitle": "农业银行2025年度报告",
+          "periodEnd": "2025-12-31",
+          "filedAt": "2026-03-31",
+          "announcementId": "1225056196",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225056196.PDF",
+          "pdfSha256": "9353f9a05d9cdf19cabef785e4c633fbd29ab63e7933dcd3c472ca02bc691d83",
+          "page": 127,
+          "location": "董事会报告 — 主要业务及业务审视",
+          "excerpt": "本行主要业务为提供银行及相关金融服务，本行业务经营情况及遵循香港《公司条例》 附表5 进行的业务审视载列于“讨论与分析”、“可持续发展信息”、“公司治理报告”、“重要 事项”、“财务报表附注”及本“董事会报告”等相关章节。"
+        }
+      ],
+      "availableAt": "2026-03-31",
+      "reviewedAt": "2026-12-31",
+      "reviewStatus": "candidate-primary-source-reviewed",
+      "filingSelectionNote": "First-filed full Chinese FY2025 annual report available in CNINFO; summary and English versions are excluded."
+    },
+    {
+      "id": "B1-601328-2026-12-31",
+      "issuerKey": "XL:BOCOM",
+      "issuer": "交通银行股份有限公司",
+      "symbols": [
+        "HKSE:03328",
+        "SHSE:601328"
+      ],
+      "aShareCode": "601328",
+      "hShareCode": "03328",
+      "market": "SHSE",
+      "business": {
+        "category": "bank",
+        "financial": true,
+        "description": "Banking and related financial services."
+      },
+      "model": {
+        "route": "residual-income",
+        "applicability": "verified",
+        "rationale": "Primary FY2025 annual report describes a commercial banking business; financial=true; the current v4 residual-income financial route is consistent."
+      },
+      "priorIndustryEvidence": {
+        "industry": "bank",
+        "financial": true,
+        "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0327/2026032700674.pdf",
+        "sourceTier": "primary",
+        "evidenceRef": "src/config/v4FinancialRouteEvidence.js"
+      },
+      "sources": [
+        {
+          "type": "cninfo-annual-report",
+          "form": "annual-report",
+          "documentTitle": "交通银行2025年度报告",
+          "periodEnd": "2025-12-31",
+          "filedAt": "2026-03-28",
+          "announcementId": "1225047367",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225047367.PDF",
+          "pdfSha256": "df52361e0a40791e9a37634437700b168eb2f76a2db41fe70b6d17099a549963",
+          "page": 103,
+          "location": "董事会报告 — 一、主要业务",
+          "excerpt": "一、主要业务 本集团主要业务为提供银行及相关金融服务。"
+        }
+      ],
+      "availableAt": "2026-03-28",
+      "reviewedAt": "2026-12-31",
+      "reviewStatus": "candidate-primary-source-reviewed",
+      "filingSelectionNote": "First-filed full Chinese FY2025 annual report available in CNINFO; summary and English versions are excluded."
+    },
+    {
+      "id": "B1-601398-2026-12-31",
+      "issuerKey": "XL:ICBC",
+      "issuer": "中国工商银行股份有限公司",
+      "symbols": [
+        "HKSE:01398",
+        "SHSE:601398"
+      ],
+      "aShareCode": "601398",
+      "hShareCode": "01398",
+      "market": "SHSE",
+      "business": {
+        "category": "bank",
+        "financial": true,
+        "description": "Corporate banking, personal banking, treasury and investment banking, plus asset management, trust, leasing, insurance and other financial services."
+      },
+      "model": {
+        "route": "residual-income",
+        "applicability": "verified",
+        "rationale": "Primary FY2025 annual report describes a commercial banking business; financial=true; the current v4 residual-income financial route is consistent."
+      },
+      "priorIndustryEvidence": {
+        "industry": "bank",
+        "financial": true,
+        "source": "https://icbc.com.cn/icbcltd/%e6%8a%95%e8%b5%84%e8%80%85%e5%85%b3%e7%b3%bb/%e6%8a%95%e8%b5%84%e4%bb%b7%e5%80%bc/%e6%88%91%e4%bb%ac%e7%9a%84%e6%88%90%e5%b0%b1/",
+        "sourceTier": "primary",
+        "evidenceRef": "src/config/v4FinancialRouteEvidence.js"
+      },
+      "sources": [
+        {
+          "type": "cninfo-annual-report",
+          "form": "annual-report",
+          "documentTitle": "工商银行2025年度报告",
+          "periodEnd": "2025-12-31",
+          "filedAt": "2026-03-28",
+          "announcementId": "1225047240",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225047240.PDF",
+          "pdfSha256": "e2edab73032f143aad881f612382bc613c8b96b424bb197b125d64a0ef23c78b",
+          "page": 213,
+          "location": "财务报表附注 — 公司基本情况",
+          "excerpt": "本行及所属各子公司（以下统称“本集团”）的主要经营范围包括公司金融业务，个人金 融业务，资金业务和投资银行业务，并提供资产管理、信托、金融租赁、保险及其他金 融服务。"
+        }
+      ],
+      "availableAt": "2026-03-28",
+      "reviewedAt": "2026-12-31",
+      "reviewStatus": "candidate-primary-source-reviewed",
+      "filingSelectionNote": "First-filed full Chinese FY2025 annual report available in CNINFO; summary and English versions are excluded."
+    },
+    {
+      "id": "B1-601939-2026-12-31",
+      "issuerKey": "XL:CCB",
+      "issuer": "中国建设银行股份有限公司",
+      "symbols": [
+        "HKSE:00939",
+        "SHSE:601939"
+      ],
+      "aShareCode": "601939",
+      "hShareCode": "00939",
+      "market": "SHSE",
+      "business": {
+        "category": "bank",
+        "financial": true,
+        "description": "Banking group with corporate banking, personal banking, treasury/asset management and other business segments."
+      },
+      "model": {
+        "route": "residual-income",
+        "applicability": "verified",
+        "rationale": "Primary FY2025 annual report describes a commercial banking business; financial=true; the current v4 residual-income financial route is consistent."
+      },
+      "priorIndustryEvidence": {
+        "industry": "bank",
+        "financial": true,
+        "source": "http://ebank3.ccb.cn/chn/home/investor/summary/cwzy/index.shtml",
+        "sourceTier": "primary",
+        "evidenceRef": "src/config/v4FinancialRouteEvidence.js"
+      },
+      "sources": [
+        {
+          "type": "cninfo-annual-report",
+          "form": "annual-report",
+          "documentTitle": "建设银行2025年度报告",
+          "periodEnd": "2025-12-31",
+          "filedAt": "2026-03-28",
+          "announcementId": "1225046718",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225046718.PDF",
+          "pdfSha256": "a3192d55b8bfe822458244f888fa89ef168750f7de3e60b8f04688178fbeac54",
+          "page": 46,
+          "location": "管理层讨论与分析 — 主要业务",
+          "excerpt": "本集团的主要业务板块有公司金融业务、个人金融业务、资金资管业务和 包括境外业务在内的其他业务。"
+        }
+      ],
+      "availableAt": "2026-03-28",
+      "reviewedAt": "2026-12-31",
+      "reviewStatus": "candidate-primary-source-reviewed",
+      "filingSelectionNote": "First-filed full Chinese FY2025 annual report available in CNINFO; summary and English versions are excluded."
+    },
+    {
+      "id": "B1-601988-2026-12-31",
+      "issuerKey": "XL:BOC",
+      "issuer": "中国银行股份有限公司",
+      "symbols": [
+        "HKSE:03988",
+        "SHSE:601988"
+      ],
+      "aShareCode": "601988",
+      "hShareCode": "03988",
+      "market": "SHSE",
+      "business": {
+        "category": "bank",
+        "financial": true,
+        "description": "Large commercial bank centred on corporate, personal and financial-market banking, with investment banking, insurance, asset management and other financial services."
+      },
+      "model": {
+        "route": "residual-income",
+        "applicability": "verified",
+        "rationale": "Primary FY2025 annual report describes a commercial banking business; financial=true; the current v4 residual-income financial route is consistent."
+      },
+      "priorIndustryEvidence": {
+        "industry": "bank",
+        "financial": true,
+        "source": "https://www.bankofchina.com/big5/aboutboc/bi1/202603/t20260330_25657386.html",
+        "sourceTier": "primary",
+        "evidenceRef": "src/config/v4FinancialRouteEvidence.js"
+      },
+      "sources": [
+        {
+          "type": "cninfo-annual-report",
+          "form": "annual-report",
+          "documentTitle": "中国银行股份有限公司2025年年度报告",
+          "periodEnd": "2025-12-31",
+          "filedAt": "2026-03-31",
+          "announcementId": "1225058470",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225058470.PDF",
+          "pdfSha256": "e29e520cdbc46aa3e9502506bfe8d085bbe98fc5a2aaa5ce22fe73a92f5455ae",
+          "page": 2,
+          "location": "公司简介",
+          "excerpt": "中国银行始终坚持以客户为 中心的发展理念，形成了以公司金融、个人金融和金融市场等商业银行业务为主体，涵盖投 资银行、直接投资、证券、保险、基金、飞机租赁、资产管理、金融科技、金融租赁等多个 领域的综合金融服务体系，为超840 万公司客户和超5.5 亿个人客户提供“一点接入、全球 响应、综合服务”的金融解决方案。"
+        }
+      ],
+      "availableAt": "2026-03-31",
+      "reviewedAt": "2026-12-31",
+      "reviewStatus": "candidate-primary-source-reviewed",
+      "filingSelectionNote": "First-filed full Chinese FY2025 annual report available in CNINFO; summary and English versions are excluded."
+    },
+    {
+      "id": "B1-601318-2026-12-31",
+      "issuerKey": "XL:PING_AN",
+      "issuer": "中国平安保险（集团）股份有限公司",
+      "symbols": [
+        "HKSE:02318",
+        "SHSE:601318"
+      ],
+      "aShareCode": "601318",
+      "hShareCode": "02318",
+      "market": "SHSE",
+      "business": {
+        "category": "insurance",
+        "financial": true,
+        "description": "Insurance-led integrated financial group providing insurance, banking, asset management and financial-enablement services."
+      },
+      "model": {
+        "route": "residual-income",
+        "applicability": "verified",
+        "rationale": "Primary FY2025 annual report describes insurance underwriting and related financial services; financial=true; the current v4 residual-income financial route is consistent."
+      },
+      "priorIndustryEvidence": {
+        "industry": "insurance",
+        "financial": true,
+        "source": "https://cnfin.com/announ/detail/index.html?dannoun=lcdetail&id=827890053131",
+        "sourceTier": "secondary",
+        "evidenceRef": "src/config/v4FinancialRouteEvidence.js"
+      },
+      "sources": [
+        {
+          "type": "cninfo-annual-report",
+          "form": "annual-report",
+          "documentTitle": "中国平安2025年年度报告",
+          "periodEnd": "2025-12-31",
+          "filedAt": "2026-03-27",
+          "announcementId": "1225038263",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-03-27/1225038263.PDF",
+          "pdfSha256": "860c455bbad9be59d3d1bf64bf683733feb79157212532df44b91d49a0b03c2a",
+          "page": 159,
+          "location": "董事会报告和重要事项 — 主要业务",
+          "excerpt": "本公司及子公司（本集团）的主要业务包括提供多元化的金融产品及服务，主要着力于开展保险、银行、资产管理及金融赋能 业务。2025年，本集团的主要业务性质并无重大变动。"
+        }
+      ],
+      "availableAt": "2026-03-27",
+      "reviewedAt": "2026-12-31",
+      "reviewStatus": "candidate-primary-source-reviewed",
+      "filingSelectionNote": "First-filed full Chinese FY2025 annual report available in CNINFO; summary and English versions are excluded."
+    },
+    {
+      "id": "B1-601601-2026-12-31",
+      "issuerKey": "XL:CPIC",
+      "issuer": "中国太平洋保险（集团）股份有限公司",
+      "symbols": [
+        "HKSE:02601",
+        "SHSE:601601"
+      ],
+      "aShareCode": "601601",
+      "hShareCode": "02601",
+      "market": "SHSE",
+      "business": {
+        "category": "insurance",
+        "financial": true,
+        "description": "Insurance group providing life, property, health and pension insurance plus asset management through subsidiaries."
+      },
+      "model": {
+        "route": "residual-income",
+        "applicability": "verified",
+        "rationale": "Primary FY2025 annual report describes insurance underwriting and related financial services; financial=true; the current v4 residual-income financial route is consistent."
+      },
+      "priorIndustryEvidence": {
+        "industry": "insurance",
+        "financial": true,
+        "source": "https://paper.cnstock.com/html/2026-03/27/content_2192460.htm",
+        "sourceTier": "secondary",
+        "evidenceRef": "src/config/v4FinancialRouteEvidence.js"
+      },
+      "sources": [
+        {
+          "type": "cninfo-annual-report",
+          "form": "annual-report",
+          "documentTitle": "中国太保2025年年度报告",
+          "periodEnd": "2025-12-31",
+          "filedAt": "2026-03-27",
+          "announcementId": "1225035569",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-03-27/1225035569.PDF",
+          "pdfSha256": "3787b6a6ec1bf480be2092e7bae156bd0f1d1b7f9f28bd9226d038951c788dee",
+          "page": 35,
+          "location": "经营业绩回顾与分析 — 一、主要业务",
+          "excerpt": "公司通过旗下子公司提供各类风险保障、财富规划以及资产管理等产品和服务。公司主要通过太保寿险为客户提供人身保 险产品和服务；通过太保产险、太平洋安信农险为客户提供财产保险产品和服务；通过太平洋健康险为客户提供健康险产 品及健康管理服务；通过太保资产开展保险资金运用以及第三方资产管理业务；通过长江养老开展养老金融服务及相关资 产管理业务；通过太保资本开展私募基金管理业务及相关咨询服务；通过国联安基金开展公募基金管理业务；通过太保科 技提供市场化科技赋能支持和服务。"
+        }
+      ],
+      "availableAt": "2026-03-27",
+      "reviewedAt": "2026-12-31",
+      "reviewStatus": "candidate-primary-source-reviewed",
+      "filingSelectionNote": "First-filed full Chinese FY2025 annual report available in CNINFO; summary and English versions are excluded."
+    },
+    {
+      "id": "B1-601628-2026-12-31",
+      "issuerKey": "XL:CHINA_LIFE",
+      "issuer": "中国人寿保险股份有限公司",
+      "symbols": [
+        "HKSE:02628",
+        "SHSE:601628"
+      ],
+      "aShareCode": "601628",
+      "hShareCode": "02628",
+      "market": "SHSE",
+      "business": {
+        "category": "life-insurance",
+        "financial": true,
+        "description": "Leading life insurer providing individual and group life, accident and health insurance products."
+      },
+      "model": {
+        "route": "residual-income",
+        "applicability": "verified",
+        "rationale": "Primary FY2025 annual report describes insurance underwriting and related financial services; financial=true; the current v4 residual-income financial route is consistent."
+      },
+      "priorIndustryEvidence": {
+        "industry": "life-insurance",
+        "financial": true,
+        "reason": "life",
+        "source": "https://paper.cnstock.com/html/2026-03/26/content_2192246.htm",
+        "sourceTier": "secondary",
+        "evidenceRef": "src/config/v4FinancialRouteEvidence.js"
+      },
+      "sources": [
+        {
+          "type": "cninfo-annual-report",
+          "form": "annual-report",
+          "documentTitle": "中国人寿2025年年度报告",
+          "periodEnd": "2025-12-31",
+          "filedAt": "2026-03-26",
+          "announcementId": "1225030448",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-03-26/1225030448.PDF",
+          "pdfSha256": "575a833fd7b83ad3568483273645236eddb751a92ab89f7e1c09105d92cedb27",
+          "page": 41,
+          "location": "董事会报告 — 主要业务",
+          "excerpt": "本公司是中国领先的人寿保险公司，拥有由保险营销员、 团险销售人员以及专业和兼业代理机构组成的广泛的分销网 络，提供个人人寿保险、团体人寿保险、意外险和健康险 等产品与服务。本公司是中国最大的机构投资者之一，并通 过控股的资产管理子公司成为中国最大的保险资产管理者之 一。本公司亦控股养老保险子公司。"
+        }
+      ],
+      "availableAt": "2026-03-26",
+      "reviewedAt": "2026-12-31",
+      "reviewStatus": "candidate-primary-source-reviewed",
+      "filingSelectionNote": "First-filed full Chinese FY2025 annual report available in CNINFO; summary and English versions are excluded."
+    }
+  ]
+}
