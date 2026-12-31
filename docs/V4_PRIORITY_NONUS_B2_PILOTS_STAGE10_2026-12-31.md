@@ -4,6 +4,8 @@
 
 当前批次影子：[v4-priority-nonus-b2-pilots-stage10-shadow-2026-12-31.json](evidence/v4-priority-nonus-b2-pilots-stage10-shadow-2026-12-31.json)；脚本：[v4-priority-nonus-b2-pilots-stage10-shadow.mjs](../scripts/research/v4-priority-nonus-b2-pilots-stage10-shadow.mjs)；测试：[v4-priority-nonus-b2-pilots-stage10-shadow.test.js](../tests/unit/v4-priority-nonus-b2-pilots-stage10-shadow.test.js)；建设银行原始证据：[priority-nonus-b2-pilot-ccb-2026-12-31.json](../scripts/research/v4-evidence/priority-nonus-b2-pilot-ccb-2026-12-31.json)。
 
+后续阶段：当前 B2 批次已进入 [阶段 11](V4_PRIORITY_NONUS_B2_PILOTS_STAGE11_2026-12-31.md)，新增第六个 A/H 发行人中国人寿；本文件保留为阶段 10 历史批次记录，十家发行人数值不变。
+
 ## 1. 阶段结果
 
 - **当前批次**：10 个发行人级条目 / 15 条挂牌，来源复核 10/10；Ping An Bank 保持 `complete`、`pointEstimateReady=true`；Minsheng Bank、Industrial Bank、Pudong Bank、China Merchants Bank、Agricultural Bank、交通银行、工商银行、中国银行与新增建设银行均为 `book-complete-tangible-pending`、`pointEstimateReady=false`。

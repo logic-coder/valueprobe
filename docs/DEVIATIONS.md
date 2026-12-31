@@ -1612,3 +1612,21 @@ SYF companyfacts FinitelivedIntangibleAssetsAcquired1有2016–25十年 values 1
 **验证。** `npm run verify` 退出 0（`verify:core → verify:research → smoke:pages`；184 个文件 / 1484 项测试，test:real 17/17，测试阶段 Duration 54.28 秒；lint、信号门、数据门、prospective/claim/bank 检查与 smoke 均通过）；`npm run research:check` 退出 0（432 证据文件、issues:0；源事实归档 104 个文件、解压字节 412,964,277、清单 SHA-256 `7808c0e063639e2da69694b110e88df1afd328f4462a65e12994bba9545a2f7c`）；阶段 10 影子与 24 条基线台账复算均通过，新增 7 项阶段 10 测试。公开批次、政策哈希、929 有值 / 190 拒估 / 8 条撤下、paused/当前 0 行信号未变；未改 `public/` 或 UI，未推送、未部署。
 
 证据：[priority-nonus-b2-pilot-ccb-2026-12-31.json](../scripts/research/v4-evidence/priority-nonus-b2-pilot-ccb-2026-12-31.json)；当前批次影子：[v4-priority-nonus-b2-pilots-stage10-shadow-2026-12-31.json](evidence/v4-priority-nonus-b2-pilots-stage10-shadow-2026-12-31.json)；说明：[V4_PRIORITY_NONUS_B2_PILOTS_STAGE10_2026-12-31.md](V4_PRIORITY_NONUS_B2_PILOTS_STAGE10_2026-12-31.md)。
+
+### D179 · 2026-12-31 非美国 B2 阶段 11：第六个 A/H 发行人中国人寿加入当前批次
+
+持续目标中的非美国 B2 阶段。保留阶段 1–10 的十家发行人记录，并新增第六个 A/H 发行人中国人寿（HKSE:02628 / SHSE:601628）；只读取 CNINFO 年报与既有只读工件，未改公开政策、公开数值、撤下名单或信号，未推送。
+
+- **当前批次**：11 个发行人级条目 / 17 条挂牌，来源复核 11/11；Ping An Bank 保持 `complete`、`pointEstimateReady=true`；Minsheng Bank、Industrial Bank、Pudong Bank、China Merchants Bank、Agricultural Bank、交通银行、工商银行、中国银行、建设银行与中国人寿均为 `book-complete-tangible-pending`、`pointEstimateReady=false`。阶段 10 影子保持字节不变。
+- **A/H 共享证据**：中国人寿一份 FY2025 A 股年报（公告 `1225030448`）提供发行人级 CNY 证据，同时覆盖 HKSE:02628 与 SHSE:601628；两条挂牌共享同一桥结果，并按挂牌分别计入覆盖统计。
+- **中国人寿账面结果**：归属于母公司股东的股东权益 595,205 百万元，合并股东权益 608,393 百万元，少数股东权益 13,188 百万元；合并及公司资产负债表均无其他权益工具，商誉亦不存在；普通股权益 595,205 百万元，普通账面 21.0582 元/股（披露 21.06）；权益对账 608,393 − 595,205 − 13,188 = 0。
+- **中国人寿股份与 EPS**：已发行普通股 28,264,705,000 股，年内无变动；附注 26 仅按百万元列示 A 股 20,824m、H 股 7,441m，不推断精确 A/H 拆分。归属于母公司股东的净利润 154,078 百万元，等于普通股净利润；加权平均普通股 28,265 百万股；基本/稀释 EPS 年报均披露 5.45，桥计算均 5.4512，已对账。
+- **中国人寿单项缺口**：商誉与其他权益工具均按 reported-absent 处理（桥扣减为 0）；无形资产集团净额 8,090 百万元（土地使用权 7,376 + 其他 714），公司数 6,768 百万元；年报未披露 NCI 分摊，桥仅保留 `INTANGIBLES_NCI_ALLOCATION_UNVERIFIED`；未计算有形普通股权益，不将 NCI 份额设为零。桥输出的 tangibleRange（低 20.772、高 21.0582 元/股）仅为诊断区间，不是点估计。
+- **机器影子增强**：阶段 11 脚本在验证与 `componentMapping` 中新增 preferredStockStatus、goodwillStatus、intangiblesStatus，明确区分 reported-absent 与零分摊。
+- **覆盖计数**：24 条范围中 B2 适用 21 条挂牌 / 13 家发行人，基线 contract-ready 为 0；阶段 11 已有 11 家发行人 / 17 条挂牌进入候选批次，4 条挂牌 / 2 家发行人尚未试点；按 pointEstimateReady 口径仍有 20 条 / 12 家没有候选可出值（含十家待分摊发行人）。
+- **公开字段**：中国人寿 A 股公开字段（`eps_without_nri`）2026-09 TTM 为账面 23.0605 元、EPS 2.68 元，2025 年度账面 21.06、EPS 5.46；公开年度 EPS 5.46 与年报基本 EPS 5.45 属不同口径，候选桥使用年报 5.45。H 股公开字段以 HKD 计（TTM 账面 26.9533、EPS 3.1305；2025 年度账面 24.6128、EPS 6.37）。两条挂牌只读分列，不混用为 CNY 桥证据。
+- **美国 RNR**：未改美国 8 条 B1/B2 或影子；RNR 10-K 仍未披露可赎回 NCI 对商誉/无形资产的分摊，保持 `book-complete-tangible-pending`、`pointEstimateReady=false`。
+
+**验证。** `npm run verify` 退出 0（`verify:core → verify:research → smoke:pages`；185 个文件 / 1491 项测试，test:real 17/17，测试阶段 Duration 55.31 秒；lint、信号门、数据门、prospective/claim/bank 检查与 smoke 均通过）；`npm run research:check` 退出 0（432 证据文件、issues:0；源事实归档 104 个文件、解压字节 412,964,277、清单 SHA-256 `7808c0e063639e2da69694b110e88df1afd328f4462a65e12994bba9545a2f7c`）；阶段 11 影子与 24 条基线台账复算均通过，新增 7 项阶段 11 测试。公开批次、政策哈希、929 有值 / 190 拒估 / 8 条撤下、paused/当前 0 行信号未变；未改 `public/` 或 UI，未推送、未部署。
+
+证据：[priority-nonus-b2-pilot-china-life-2026-12-31.json](../scripts/research/v4-evidence/priority-nonus-b2-pilot-china-life-2026-12-31.json)；当前批次影子：[v4-priority-nonus-b2-pilots-stage11-shadow-2026-12-31.json](evidence/v4-priority-nonus-b2-pilots-stage11-shadow-2026-12-31.json)；说明：[V4_PRIORITY_NONUS_B2_PILOTS_STAGE11_2026-12-31.md](V4_PRIORITY_NONUS_B2_PILOTS_STAGE11_2026-12-31.md)。
