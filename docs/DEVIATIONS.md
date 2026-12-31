@@ -1429,3 +1429,17 @@ SYF companyfacts FinitelivedIntangibleAssetsAcquired1有2016–25十年 values 1
 **验证。** `npm run verify` 退出 0（174 个文件 / 1415 项测试；test:real 17/17；数据门、信号门、prospective/claim/bank 检查、smoke 均通过）；`npm run research:check` 退出 0（432 证据文件、issues:0；源事实归档 104 个文件、解压字节 412,964,277、清单 SHA-256 `7808c0e063639e2da69694b110e88df1afd328f4462a65e12994bba9545a2f7c`）；24 条缺口台账与 B1 影子复算均通过，新增 7 项影子测试。公开批次、政策哈希、929 有值 / 190 拒估 / 8 条撤下和 paused/当前 0 行信号未变；未改 `public/` 或 UI，未推送、未部署。
 
 影子：[v4-priority-nonus24-b1-shadow-2026-12-31.json](evidence/v4-priority-nonus24-b1-shadow-2026-12-31.json)；原始证据：[priority-nonus-b1-issuer-route-evidence-2026-12-31.json](../scripts/research/v4-evidence/priority-nonus-b1-issuer-route-evidence-2026-12-31.json)；说明：[V4_PRIORITY_NONUS24_B1_EVIDENCE_2026-12-31.md](V4_PRIORITY_NONUS24_B1_EVIDENCE_2026-12-31.md)。
+
+### D168 · 2026-12-31 工程评审后续：删除无引用临时模块、拆分 verify 与 Vitest forks 并发试验
+
+处理此前工程评审中可直接执行的低风险项。未改核心估值模型、公开政策、公开数值或 B1/B2 证据；未推送、未部署。
+
+- **删除临时模块**：工作区中的 `src/lib/tmp-marginStressOld.js`（3,037 字节，被 `.gitignore` 的 `tmp-*` 规则忽略、未被 Git 跟踪）在删除前全仓检索无引用，现已移除；该删除不会出现在 Git 提交中。
+- **verify 分层**：原 13 步 `verify` 拆为 `verify:core`（`lint → test → test:real → signals:check → verify:data`）和 `verify:research`（原有 7 项 `research:v4:*` 检查）；`verify` 聚合两者后再执行 `smoke:pages`。步骤集合与原顺序不变。`README.md`、`docs/POLICY.md` 与 `copy-policy` / `release-claim-entry` 测试同步改为展开 wrapper，继续锁住完整 13 步及 claim check 的接入。两个子链只用于定位失败，不是发布门禁，也不替代独立的 `npm run research:check`。
+- **Vitest 并发实验**：原 `fileParallelism: false`（默认 threads）全量测试约 246 秒，并在本机外部负载下出现过一次 `snapshot-refresh` 重命名 EPERM。临时以 CLI `--pool=forks --fileParallelism` 运行 3 次，均 **174 个文件 / 1415 项测试**通过（60.81、87.84、98.76 秒）。据此在 `vite.config.js` 采用 `pool: 'forks'` 与 `fileParallelism: true`；`--no-file-parallelism` 保留为受限 Windows 主机的显式回退。配置切换后的完整 `verify` 作为第 4 次验证，结果见下。
+- **仍未做（不声称完成）**：研究脚本共享 `--write/--check` 框架；`evaluateV4` / `dcf.js` 拆分与 characterization tests（须绑定新 policy 版本、重建冻结工件和独立复核）；comparison coverage 的逐条归因；`.gz` / 大 JSON 迁移与离线恢复清单演练。`policy.js` 导入 `valuationV4.js`，后者不导入前者，仍是单向调用加 `prepared` 隐式契约，并非循环依赖；本轮没有做核心重构。
+- **目标关系**：持久 B1/B2 目标保持 active；本工程提交不改变公开批次、政策哈希、撤下名单或暂停信号，也未推送。
+
+**验证。** `npm run verify` 退出 0（`verify:core → verify:research → smoke:pages`）：**174 个文件 / 1415 项测试**，测试阶段 Duration 84.79 秒，为改用 forks 并启用文件并行后的第 4 次全量通过；`test:real` 17/17；lint、信号门、数据门、7 项研究检查与 smoke 均通过。`npm run research:check` 退出 0（432 证据文件、issues:0；源事实归档 104 个文件、解压字节 412,964,277、清单 SHA-256 `7808c0e063639e2da69694b110e88df1afd328f4462a65e12994bba9545a2f7c`）。两项针对性单测 26/26 通过。公开目录、政策哈希与 B1/B2 工件未改；未推送。
+
+位置：`package.json`、`vite.config.js`、`README.md`、`docs/POLICY.md`、`tests/unit/copy-policy.test.js`、`tests/unit/release-claim-entry.test.js`；删除：`src/lib/tmp-marginStressOld.js`。

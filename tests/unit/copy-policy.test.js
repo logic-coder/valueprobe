@@ -115,12 +115,21 @@ describe('legal messages', () => {
 })
 
 describe('README gates', () => {
-  it('documents the same verify chain as package.json', () => {
+  it('documents the same split verify chain as package.json', () => {
     const pkg = JSON.parse(read('package.json'))
-    const steps = [...pkg.scripts.verify.matchAll(/npm run ([\w:-]+)/g)].map((match) => match[1])
+    const expand = (name) => [...pkg.scripts[name].matchAll(/npm run ([\w:-]+)/g)]
+      .map((match) => match[1])
+      .flatMap((step) => ['verify:core', 'verify:research'].includes(step) ? expand(step) : [step])
+    const core = [...pkg.scripts['verify:core'].matchAll(/npm run ([\w:-]+)/g)].map((match) => match[1])
+    const research = [...pkg.scripts['verify:research'].matchAll(/npm run ([\w:-]+)/g)].map((match) => match[1])
+    const steps = expand('verify')
+    expect(core).toEqual(['lint', 'test', 'test:real', 'signals:check', 'verify:data'])
+    expect(research).toEqual(['research:v4:prospective:check', 'research:v4:published-candidate:check-claim', 'research:v4:bank-residual-income-validation:check', 'research:v4:bank-residual-income-source-audit:check', 'research:v4:bank-residual-income-outcome-capture:check', 'research:v4:bank-driver-design-audit:check', 'research:v4:bank-driver-historical-development:check'])
+    expect(steps).toEqual([...core, ...research, 'smoke:pages'])
     expect(steps).toEqual(['lint', 'test', 'test:real', 'signals:check', 'verify:data', 'research:v4:prospective:check', 'research:v4:published-candidate:check-claim', 'research:v4:bank-residual-income-validation:check', 'research:v4:bank-residual-income-source-audit:check', 'research:v4:bank-residual-income-outcome-capture:check', 'research:v4:bank-driver-design-audit:check', 'research:v4:bank-driver-historical-development:check', 'smoke:pages'])
+    expect(pkg.scripts.verify).toBe('npm run verify:core && npm run verify:research && npm run smoke:pages')
     const readme = read('README.md')
-    expect(readme).toContain(steps.join(' → '))
+    expect(readme).toContain('npm run verify:core → npm run verify:research → smoke:pages')
     let cursor = -1
     for (const step of steps) {
       const at = readme.indexOf(step, cursor + 1)

@@ -192,8 +192,12 @@ npm run verify:data  # 数据与发布状态校验
 npm run verify:data -- --check-lineage  # 同时对照 Git 历史的前序摘要
 npm run audit:policy:diff                # 离线输出 v1 到 v2 的全量逐标的差异
 npm run refresh      # 暂存生成快照与估值，随后校验
-npm run verify       # lint → test → test:real → signals:check → verify:data → research:v4:prospective:check → research:v4:published-candidate:check-claim → research:v4:bank-residual-income-validation:check → research:v4:bank-residual-income-source-audit:check → research:v4:bank-residual-income-outcome-capture:check → research:v4:bank-driver-design-audit:check → research:v4:bank-driver-historical-development:check → smoke:pages
+npm run verify:core      # lint → test → test:real → signals:check → verify:data
+npm run verify:research  # seven included research checks; not npm run research:check
+npm run verify           # verify:core → verify:research → smoke:pages; full release gate
 ```
+
+`verify:core` 与 `verify:research` 只用于定位失败，不是独立的发布或研究可复现性绿灯。完整 `verify` 仍执行原来的 13 个步骤和顺序；`npm run research:check` 仍需单独运行，不能被 `verify:research` 取代。
 
 `npm run verify:data`（`scripts/verify-data.mjs`）逐项检查：
 

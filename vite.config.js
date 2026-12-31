@@ -165,9 +165,11 @@ export default defineConfig({
   test: {
     environment: 'jsdom',
     include: ['tests/unit/**/*.test.js'],
-    // Windows EPERM in parallel mode is a known Vitest/jsdom issue when
-    // concurrent test files create and tear down temp directories.
-    // Disabling file parallelism eliminates the race entirely.
-    fileParallelism: false,
+    // Tests create and tear down temp directories under Windows/jsdom. The
+    // threads pool intermittently hit EPERM; fork workers with file parallelism
+    // passed repeated full-suite runs (2026-12-31: 3/3, 174 files / 1415 tests).
+    // Use --no-file-parallelism as the explicit fallback on a constrained host.
+    pool: 'forks',
+    fileParallelism: true,
   },
 })
