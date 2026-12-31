@@ -1686,3 +1686,21 @@ SYF companyfacts FinitelivedIntangibleAssetsAcquired1有2016–25十年 values 1
 **验证。** `npm run verify` 退出 0（`verify:core → verify:research → smoke:pages`；188 个文件 / 1511 项测试，test:real 17/17，测试阶段 Duration 52.19 秒；lint、信号门、数据门、prospective/claim/bank 检查与 smoke 均通过）；`npm run research:check` 退出 0（432 证据文件、issues:0；源事实归档 104 个文件、解压字节 412,964,277、清单 SHA-256 `7808c0e063639e2da69694b110e88df1afd328f4462a65e12994bba9545a2f7c`）；统一登记册复算与阶段 1–13 历史影子测试均通过。公开批次、政策哈希、929 有值 / 190 拒估 / 8 条撤下、paused/当前 0 行信号未变；未改 `public/` 或 UI，未推送、未部署。
 
 证据：[v4-priority-equity-gap-closure-register-2026-12-31.json](evidence/v4-priority-equity-gap-closure-register-2026-12-31.json)；负向检索审计：[v4-priority-equity-gap-search-audit-2026-12-31.json](evidence/v4-priority-equity-gap-search-audit-2026-12-31.json)；说明：[V4_PRIORITY_EQUITY_GAP_CLOSURE_REGISTER_2026-12-31.md](V4_PRIORITY_EQUITY_GAP_CLOSURE_REGISTER_2026-12-31.md)。
+
+### D183 · 2026-12-31 候选政策 0.1：CAS 商誉 NCI 零份额，无形资产 NCI 仍未决定
+
+用户选择选项 2 授权准备候选政策版本后，新增候选权益桥政策 `equity-bridge-candidate-policy-0.1`、机器情景、7 项测试与说明。候选政策只被新情景脚本引用，没有接入 hashed v4 或公开数据路径；未改公开政策、公开数值、撤下名单或信号，未推送。
+
+- **CAS 商誉 NCI 规则**：依据 CAS 20 及 CAS 8 应用指南，合并报表商誉不包括归属于少数股东的商誉；对采用 CAS、存在报告商誉和报告 NCI 的非美国发行人，将 `nciShareOfGoodwill` 设为 0。此项关闭兴业银行、浦发银行、招商银行、农业银行、交通银行、工商银行、中国银行、建设银行、中国太保、中国平安共 **10 项商誉缺口原因**。
+- **未产生新的可点估发行人**：这 10 家仍都缺无形资产 NCI 分摊，仍为 `book-complete-tangible-pending`、`pointEstimateReady=false`；非美国 B2 仍只有平安银行可点估。
+- **无形资产 NCI 未作分摊决定**：未采用 NCI/总权益或其他代理公式；12 家非美国发行人与 RNR 的无形资产缺口保持 open。因此合并 B2 仍为 21 家 / 29 条挂牌、`complete` 5、日期披露 3、待分摊 13、候选可点估 5；open-gap 主体 13 家不变。
+- **缺口计数变化**：商誉 NCI 缺口原因 11 → **1**（仅 RNR）；无形资产缺口 13 不变；单缺口主体 2 → **12**（全部为待分摊无形资产），双缺口主体 11 → **1**（RNR）。
+- **单独列示土地使用权**：按候选政策，建设银行集团土地使用权 11,548 百万元加入报告无形资产 5,611 百万元，政策输入为 17,159 百万元；商誉扣减变为 2,416 百万元，无形资产 NCI 缺口仍 open。
+- **NCI 内其他权益工具**：继续留在 NCI，不重分类为母公司优先股；中国太保 NCI 内永续债 20,134 百万元和中国平安的定性披露均保留在 NCI。
+- **股数/BPS/EPS**：普通账面使用期末股数，基本/稀释 EPS 使用年报披露值；中国太保 5.56/5.54 与中国平安 7.68/7.44 的候选计算不变。
+- **RNR 与其他美国条目**：RNR 为 US GAAP，不应用 CAS 商誉规则，商誉与无形资产两项缺口保持；其余美国条目状态不变（JXN/LNC/NLY/WAL 可点估，AGNC/ARCC/SYF 日期披露不可点估）。
+- **仍需决定或取得来源**：`nciShareOfIntangibles` 的明确分摊方法/披露；RNR 的可赎回 NCI 商誉与无形资产分摊。若用户授权明确的公式，可作为候选政策 0.2 追加，不覆盖 0.1。
+
+**验证。** `npm run verify` 退出 0（`verify:core → verify:research → smoke:pages`；189 个文件 / 1518 项测试，test:real 17/17，测试阶段 Duration 65.76 秒；lint、信号门、数据门、prospective/claim/bank 检查与 smoke 均通过）；`npm run research:check` 退出 0（432 证据文件、issues:0；源事实归档 104 个文件、解压字节 412,964,277、清单 SHA-256 `7808c0e063639e2da69694b110e88df1afd328f4462a65e12994bba9545a2f7c`）；候选政策情景复算与阶段 1–13 历史影子测试均通过。公开批次、政策哈希、929 有值 / 190 拒估 / 8 条撤下、paused/当前 0 行信号未变；未改 `public/` 或 UI，未推送、未部署。
+
+证据：[v4-priority-equity-bridge-policy-candidate-2026-12-31.json](evidence/v4-priority-equity-bridge-policy-candidate-2026-12-31.json)；候选政策模块：[equityBridgePolicyCandidate.js](../src/lib/equityBridgePolicyCandidate.js)；说明：[V4_PRIORITY_EQUITY_BRIDGE_CANDIDATE_POLICY_2026-12-31.md](V4_PRIORITY_EQUITY_BRIDGE_CANDIDATE_POLICY_2026-12-31.md)。

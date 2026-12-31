@@ -1,0 +1,1712 @@
+{
+  "schemaVersion": 1,
+  "role": "valueprobe-v4-priority-equity-bridge-policy-candidate",
+  "generatedAt": "2026-12-31",
+  "status": "candidate-policy-scenario-only",
+  "candidateOnly": true,
+  "writesPublicArtifact": false,
+  "publicValuesChanged": false,
+  "policyVersion": "equity-bridge-candidate-policy-0.1",
+  "policyDecisions": [
+    "CAS_GOODWILL_NCI_SHARE_ZERO",
+    "NCI_OTHER_EQUITY_INSTRUMENTS_REMAIN_IN_NCI",
+    "BOOK_VALUE_PER_SHARE_USES_PERIOD_END_SHARES",
+    "EPS_USES_REPORTED_BASIC_AND_DILUTED_SHARES",
+    "SEPARATELY_PRESENTED_LAND_USE_RIGHTS_ADDED_TO_INTANGIBLES"
+  ],
+  "policyRules": {
+    "accountingBasis": "CNINFO A-share annual reports prepared under CAS",
+    "goodwillNciShare": {
+      "rule": "Under CAS, consolidated goodwill excludes goodwill attributable to NCI holders; set nciShareOfGoodwill to zero for CAS issuers with reported consolidated goodwill and reported NCI.",
+      "appliesTo": "CAS",
+      "status": "adopted",
+      "basis": [
+        "CAS 20 Business Combinations: goodwill is the excess of the business-combination cost over the acquirer share of the fair value of the acquiree identifiable net assets.",
+        "CAS 8 Asset Impairment application guidance, cited by the Shaanxi tax authority: goodwill reflected in consolidated financial statements excludes goodwill attributable to subsidiary NCI holders."
+      ],
+      "sourceUrls": [
+        "https://www.asc.net.cn/Learning/RegulationContent.aspx?RegulationID=9558D13B-6E32-4070-A3D7-E5458F703D25",
+        "http://wlnsrxt.shaanxi.chinatax.gov.cn:88/detail?id=960896000000000"
+      ]
+    },
+    "intangiblesNciShare": {
+      "rule": "No policy allocation method is adopted. The bridge continues to require nciShareOfIntangibles from an explicit primary-source disclosure or a separately approved policy.",
+      "status": "unresolved"
+    },
+    "nciOtherEquityInstruments": {
+      "rule": "Perpetual bonds and other equity instruments included in NCI remain within total NCI and are not reclassified as parent preferred stock or deducted from parent common equity.",
+      "status": "adopted"
+    },
+    "shareCounts": {
+      "rule": "Book value per share uses period-end ordinary shares. Basic and diluted EPS use reported weighted-average shares and reported dilutive adjustments. Potential shares from employee plans or convertibles are not treated as outstanding ordinary shares for book value.",
+      "status": "adopted"
+    },
+    "separatelyPresentedLandUseRights": {
+      "rule": "Separately presented land-use rights are added to the intangibles input for tangible-common-equity purposes, aligning them with issuers whose reported intangible assets already include land-use rights.",
+      "status": "adopted"
+    },
+    "usGaap": {
+      "rule": "No CAS goodwill override is applied to US issuers. RNR redeemable NCI allocation gaps remain open.",
+      "status": "retained-gap"
+    }
+  },
+  "policyHashAtReview": "04c9ce7719231358738ca61b12d69c196af325e1617569d114110a711d528be4",
+  "publicBatchAtReview": "571bc30409ea82b41c732bbc27dc598534b3248faf6bb2a4382236b3b0960538",
+  "publicFingerprintAtReview": {
+    "policyHash": "04c9ce7719231358738ca61b12d69c196af325e1617569d114110a711d528be4",
+    "publishBatch": "571bc30409ea82b41c732bbc27dc598534b3248faf6bb2a4382236b3b0960538",
+    "coverage": {
+      "valued": 929,
+      "refused": 190,
+      "knownFactIssueWithheld": 8
+    },
+    "signals": {
+      "state": "paused",
+      "currentRows": 0,
+      "referenceRows": 39,
+      "notApprovalRecord": true
+    }
+  },
+  "scope": {
+    "base": {
+      "us8B2": {
+        "issuers": 8,
+        "listings": 8,
+        "sourceReviewed": 8,
+        "complete": 4,
+        "completeWithDateDisclosure": 3,
+        "bookCompleteTangiblePending": 1,
+        "incomplete": 0,
+        "pointEstimateReady": 4,
+        "withGapReasons": 1,
+        "singleGap": 0,
+        "doubleGap": 1,
+        "withoutGapReasonsButNotPointReady": 3
+      },
+      "nonUsB2": {
+        "issuers": 13,
+        "listings": 21,
+        "sourceReviewed": 13,
+        "complete": 1,
+        "completeWithDateDisclosure": 0,
+        "bookCompleteTangiblePending": 12,
+        "incomplete": 0,
+        "pointEstimateReady": 1,
+        "withGapReasons": 12,
+        "singleGap": 2,
+        "doubleGap": 10,
+        "withoutGapReasonsButNotPointReady": 0
+      },
+      "combinedB2": {
+        "issuers": 21,
+        "listings": 29,
+        "sourceReviewed": 21,
+        "complete": 5,
+        "completeWithDateDisclosure": 3,
+        "bookCompleteTangiblePending": 13,
+        "incomplete": 0,
+        "pointEstimateReady": 5,
+        "withGapReasons": 13,
+        "singleGap": 2,
+        "doubleGap": 11,
+        "withoutGapReasonsButNotPointReady": 3
+      },
+      "openGapEntries": 13,
+      "gapReasonCounts": {
+        "GOODWILL_NCI_ALLOCATION_UNVERIFIED": 11,
+        "INTANGIBLES_NCI_ALLOCATION_UNVERIFIED": 13
+      }
+    },
+    "policy": {
+      "us8B2": {
+        "issuers": 8,
+        "listings": 8,
+        "complete": 4,
+        "completeWithDateDisclosure": 3,
+        "bookCompleteTangiblePending": 1,
+        "incomplete": 0,
+        "pointEstimateReady": 4,
+        "withGapReasons": 1,
+        "singleGap": 0,
+        "doubleGap": 1
+      },
+      "nonUsB2": {
+        "issuers": 13,
+        "listings": 21,
+        "complete": 1,
+        "completeWithDateDisclosure": 0,
+        "bookCompleteTangiblePending": 12,
+        "incomplete": 0,
+        "pointEstimateReady": 1,
+        "withGapReasons": 12,
+        "singleGap": 12,
+        "doubleGap": 0
+      },
+      "combinedB2": {
+        "issuers": 21,
+        "listings": 29,
+        "complete": 5,
+        "completeWithDateDisclosure": 3,
+        "bookCompleteTangiblePending": 13,
+        "incomplete": 0,
+        "pointEstimateReady": 5,
+        "withGapReasons": 13,
+        "singleGap": 12,
+        "doubleGap": 1
+      },
+      "openGapEntries": 13,
+      "gapReasonCounts": {
+        "GOODWILL_NCI_ALLOCATION_UNVERIFIED": 1,
+        "INTANGIBLES_NCI_ALLOCATION_UNVERIFIED": 13
+      },
+      "singleGapSymbols": [
+        "SHSE:600016",
+        "SHSE:601166",
+        "SHSE:600000",
+        "SHSE:600036",
+        "SHSE:601288",
+        "SHSE:601328",
+        "SHSE:601398",
+        "SHSE:601988",
+        "SHSE:601939",
+        "SHSE:601628",
+        "SHSE:601601",
+        "SHSE:601318"
+      ],
+      "doubleGapSymbols": [
+        "NYSE:RNR"
+      ]
+    },
+    "transition": {
+      "goodwillGapsClosed": 10,
+      "goodwillGapsClosedSymbols": [
+        "SHSE:601166",
+        "SHSE:600000",
+        "SHSE:600036",
+        "SHSE:601288",
+        "SHSE:601328",
+        "SHSE:601398",
+        "SHSE:601988",
+        "SHSE:601939",
+        "SHSE:601601",
+        "SHSE:601318"
+      ],
+      "goodwillGapRemainingSymbols": [
+        "NYSE:RNR"
+      ],
+      "intangibleGapRemainingSymbols": [
+        "NYSE:RNR",
+        "SHSE:600016",
+        "SHSE:601166",
+        "SHSE:600000",
+        "SHSE:600036",
+        "SHSE:601288",
+        "SHSE:601328",
+        "SHSE:601398",
+        "SHSE:601988",
+        "SHSE:601939",
+        "SHSE:601628",
+        "SHSE:601601",
+        "SHSE:601318"
+      ],
+      "newlyPointEstimateReadySymbols": [],
+      "policyAdjustedIntangibles": [
+        {
+          "symbol": "SHSE:601939",
+          "addition": 11548000000,
+          "valueBefore": 5611000000,
+          "valueAfter": 17159000000
+        }
+      ]
+    }
+  },
+  "entries": [
+    {
+      "queue": "us8",
+      "symbol": "NASDAQ:AGNC",
+      "issuer": "AGNC INVESTMENT CORP.",
+      "cik": "0001423689",
+      "listingSymbols": [
+        "NASDAQ:AGNC"
+      ],
+      "listingCount": 1,
+      "accountingBasis": "US GAAP",
+      "policyApplied": false,
+      "policyVersion": "equity-bridge-candidate-policy-0.1",
+      "baseBridgeStatus": "complete-with-date-disclosure",
+      "basePointEstimateReady": false,
+      "baseGapReasons": [],
+      "policyBridgeStatus": "complete-with-date-disclosure",
+      "policyPointEstimateReady": false,
+      "policyGapReasons": [],
+      "policyDecisionsApplied": [],
+      "policyUnresolvedItems": [],
+      "policyNciShareOfGoodwill": null,
+      "policyNciShareOfIntangibles": null,
+      "policyNciOtherEquityInstruments": null,
+      "policyBridge": {
+        "status": "complete-with-date-disclosure",
+        "bookStatus": "complete-with-date-disclosure",
+        "tangibleStatus": "complete",
+        "pointEstimateReady": false,
+        "parentEquity": 12393000000,
+        "totalEquity": null,
+        "noncontrollingInterest": 0,
+        "preferredStock": 1968000000,
+        "parentCommonEquity": 10425000000,
+        "parentCommonBookPerShare": 9.4023,
+        "goodwillDeduction": 526000000,
+        "intangibleDeduction": 0,
+        "parentTangibleCommonEquity": 9899000000,
+        "reconciliation": null,
+        "sharesCount": 1108770670,
+        "sharesStatus": "exact",
+        "epsStatus": "reconciled",
+        "epsBasic": 1.4794,
+        "epsDiluted": 1.4741,
+        "reasons": []
+      }
+    },
+    {
+      "queue": "us8",
+      "symbol": "NASDAQ:ARCC",
+      "issuer": "ARES CAPITAL CORP",
+      "cik": "0001287750",
+      "listingSymbols": [
+        "NASDAQ:ARCC"
+      ],
+      "listingCount": 1,
+      "accountingBasis": "US GAAP",
+      "policyApplied": false,
+      "policyVersion": "equity-bridge-candidate-policy-0.1",
+      "baseBridgeStatus": "complete-with-date-disclosure",
+      "basePointEstimateReady": false,
+      "baseGapReasons": [],
+      "policyBridgeStatus": "complete-with-date-disclosure",
+      "policyPointEstimateReady": false,
+      "policyGapReasons": [],
+      "policyDecisionsApplied": [],
+      "policyUnresolvedItems": [],
+      "policyNciShareOfGoodwill": null,
+      "policyNciShareOfIntangibles": null,
+      "policyNciOtherEquityInstruments": null,
+      "policyBridge": {
+        "status": "complete-with-date-disclosure",
+        "bookStatus": "complete-with-date-disclosure",
+        "tangibleStatus": "complete",
+        "pointEstimateReady": false,
+        "parentEquity": 14318000000,
+        "totalEquity": null,
+        "noncontrollingInterest": 0,
+        "preferredStock": 0,
+        "parentCommonEquity": 14318000000,
+        "parentCommonBookPerShare": 19.9409,
+        "goodwillDeduction": 0,
+        "intangibleDeduction": 0,
+        "parentTangibleCommonEquity": 14318000000,
+        "reconciliation": null,
+        "sharesCount": 718022845,
+        "sharesStatus": "exact",
+        "epsStatus": "reconciled",
+        "epsBasic": null,
+        "epsDiluted": 1.8584,
+        "reasons": []
+      }
+    },
+    {
+      "queue": "us8",
+      "symbol": "NYSE:JXN",
+      "issuer": "Jackson Financial Inc.",
+      "cik": "0001822993",
+      "listingSymbols": [
+        "NYSE:JXN"
+      ],
+      "listingCount": 1,
+      "accountingBasis": "US GAAP",
+      "policyApplied": false,
+      "policyVersion": "equity-bridge-candidate-policy-0.1",
+      "baseBridgeStatus": "complete",
+      "basePointEstimateReady": true,
+      "baseGapReasons": [],
+      "policyBridgeStatus": "complete",
+      "policyPointEstimateReady": true,
+      "policyGapReasons": [],
+      "policyDecisionsApplied": [],
+      "policyUnresolvedItems": [],
+      "policyNciShareOfGoodwill": null,
+      "policyNciShareOfIntangibles": null,
+      "policyNciOtherEquityInstruments": null,
+      "policyBridge": {
+        "status": "complete",
+        "bookStatus": "complete",
+        "tangibleStatus": "complete",
+        "pointEstimateReady": true,
+        "parentEquity": 9953000000,
+        "totalEquity": 10342000000,
+        "noncontrollingInterest": 389000000,
+        "preferredStock": 533000000,
+        "parentCommonEquity": 9420000000,
+        "parentCommonBookPerShare": 140.9639,
+        "goodwillDeduction": 0,
+        "intangibleDeduction": 0,
+        "parentTangibleCommonEquity": 9420000000,
+        "reconciliation": {
+          "totalEquity": 10342000000,
+          "parentEquity": 9953000000,
+          "noncontrollingInterest": 389000000,
+          "difference": 0,
+          "status": "reconciled"
+        },
+        "sharesCount": 66825632,
+        "sharesStatus": "exact",
+        "epsStatus": "reconciled",
+        "epsBasic": -0.2395,
+        "epsDiluted": -0.2388,
+        "reasons": []
+      }
+    },
+    {
+      "queue": "us8",
+      "symbol": "NYSE:LNC",
+      "issuer": "LINCOLN NATIONAL CORPORATION",
+      "cik": "0000059558",
+      "listingSymbols": [
+        "NYSE:LNC"
+      ],
+      "listingCount": 1,
+      "accountingBasis": "US GAAP",
+      "policyApplied": false,
+      "policyVersion": "equity-bridge-candidate-policy-0.1",
+      "baseBridgeStatus": "complete",
+      "basePointEstimateReady": true,
+      "baseGapReasons": [],
+      "policyBridgeStatus": "complete",
+      "policyPointEstimateReady": true,
+      "policyGapReasons": [],
+      "policyDecisionsApplied": [],
+      "policyUnresolvedItems": [],
+      "policyNciShareOfGoodwill": null,
+      "policyNciShareOfIntangibles": null,
+      "policyNciOtherEquityInstruments": null,
+      "policyBridge": {
+        "status": "complete",
+        "bookStatus": "complete",
+        "tangibleStatus": "complete",
+        "pointEstimateReady": true,
+        "parentEquity": 10906000000,
+        "totalEquity": null,
+        "noncontrollingInterest": 0,
+        "preferredStock": 986000000,
+        "parentCommonEquity": 9920000000,
+        "parentCommonBookPerShare": 52.1964,
+        "goodwillDeduction": 1144000000,
+        "intangibleDeduction": 411000000,
+        "parentTangibleCommonEquity": 8365000000,
+        "reconciliation": null,
+        "sharesCount": 190051477,
+        "sharesStatus": "exact",
+        "epsStatus": "reconciled",
+        "epsBasic": 5.945,
+        "epsDiluted": 5.8368,
+        "reasons": []
+      }
+    },
+    {
+      "queue": "us8",
+      "symbol": "NYSE:NLY",
+      "issuer": "ANNALY CAPITAL MANAGEMENT INC",
+      "cik": "0001043219",
+      "listingSymbols": [
+        "NYSE:NLY"
+      ],
+      "listingCount": 1,
+      "accountingBasis": "US GAAP",
+      "policyApplied": false,
+      "policyVersion": "equity-bridge-candidate-policy-0.1",
+      "baseBridgeStatus": "complete",
+      "basePointEstimateReady": true,
+      "baseGapReasons": [],
+      "policyBridgeStatus": "complete",
+      "policyPointEstimateReady": true,
+      "policyGapReasons": [],
+      "policyDecisionsApplied": [],
+      "policyUnresolvedItems": [],
+      "policyNciShareOfGoodwill": null,
+      "policyNciShareOfIntangibles": null,
+      "policyNciOtherEquityInstruments": null,
+      "policyBridge": {
+        "status": "complete",
+        "bookStatus": "complete",
+        "tangibleStatus": "complete",
+        "pointEstimateReady": true,
+        "parentEquity": 16090772000,
+        "totalEquity": 16159911000,
+        "noncontrollingInterest": 69139000,
+        "preferredStock": 1802480000,
+        "parentCommonEquity": 14288292000,
+        "parentCommonBookPerShare": 20.2105,
+        "goodwillDeduction": 0,
+        "intangibleDeduction": 6726000,
+        "parentTangibleCommonEquity": 14281566000,
+        "reconciliation": {
+          "totalEquity": 16159911000,
+          "parentEquity": 16090772000,
+          "noncontrollingInterest": 69139000,
+          "difference": 0,
+          "status": "reconciled"
+        },
+        "sharesCount": 706972452,
+        "sharesStatus": "exact",
+        "epsStatus": "reconciled",
+        "epsBasic": 2.9231,
+        "epsDiluted": 2.9161,
+        "reasons": []
+      }
+    },
+    {
+      "queue": "us8",
+      "symbol": "NYSE:RNR",
+      "issuer": "RENAISSANCERE HOLDINGS LTD",
+      "cik": "0000913144",
+      "listingSymbols": [
+        "NYSE:RNR"
+      ],
+      "listingCount": 1,
+      "accountingBasis": "US GAAP",
+      "policyApplied": false,
+      "policyVersion": "equity-bridge-candidate-policy-0.1",
+      "baseBridgeStatus": "book-complete-tangible-pending",
+      "basePointEstimateReady": false,
+      "baseGapReasons": [
+        "GOODWILL_NCI_ALLOCATION_UNVERIFIED",
+        "INTANGIBLES_NCI_ALLOCATION_UNVERIFIED"
+      ],
+      "policyBridgeStatus": "book-complete-tangible-pending",
+      "policyPointEstimateReady": false,
+      "policyGapReasons": [
+        "GOODWILL_NCI_ALLOCATION_UNVERIFIED",
+        "INTANGIBLES_NCI_ALLOCATION_UNVERIFIED"
+      ],
+      "policyDecisionsApplied": [],
+      "policyUnresolvedItems": [
+        "INTANGIBLES_NCI_ALLOCATION_POLICY_UNRESOLVED",
+        "US_GAAP_REDEEMABLE_NCI_GOODWILL_ALLOCATION_UNRESOLVED",
+        "US_GAAP_REDEEMABLE_NCI_INTANGIBLES_ALLOCATION_UNRESOLVED"
+      ],
+      "policyNciShareOfGoodwill": null,
+      "policyNciShareOfIntangibles": null,
+      "policyNciOtherEquityInstruments": null,
+      "policyBridge": {
+        "status": "book-complete-tangible-pending",
+        "bookStatus": "complete",
+        "tangibleStatus": "pending-source-scope",
+        "pointEstimateReady": false,
+        "parentEquity": 11608657000,
+        "totalEquity": null,
+        "noncontrollingInterest": null,
+        "preferredStock": 750000000,
+        "parentCommonEquity": 10858657000,
+        "parentCommonBookPerShare": 247.0036,
+        "goodwillDeduction": null,
+        "intangibleDeduction": null,
+        "parentTangibleCommonEquity": null,
+        "reconciliation": null,
+        "sharesCount": 43961539,
+        "sharesStatus": "exact",
+        "epsStatus": "reconciled",
+        "epsBasic": 56.234,
+        "epsDiluted": 56.032,
+        "reasons": [
+          "REDEEMABLENONCONTROLLINGINTEREST_CLAIM_PLACEMENT_RECORDED",
+          "GOODWILL_NCI_ALLOCATION_UNVERIFIED",
+          "INTANGIBLES_NCI_ALLOCATION_UNVERIFIED"
+        ]
+      }
+    },
+    {
+      "queue": "us8",
+      "symbol": "NYSE:SYF",
+      "issuer": "SYNCHRONY FINANCIAL",
+      "cik": "0001601712",
+      "listingSymbols": [
+        "NYSE:SYF"
+      ],
+      "listingCount": 1,
+      "accountingBasis": "US GAAP",
+      "policyApplied": false,
+      "policyVersion": "equity-bridge-candidate-policy-0.1",
+      "baseBridgeStatus": "complete-with-date-disclosure",
+      "basePointEstimateReady": false,
+      "baseGapReasons": [],
+      "policyBridgeStatus": "complete-with-date-disclosure",
+      "policyPointEstimateReady": false,
+      "policyGapReasons": [],
+      "policyDecisionsApplied": [],
+      "policyUnresolvedItems": [],
+      "policyNciShareOfGoodwill": null,
+      "policyNciShareOfIntangibles": null,
+      "policyNciOtherEquityInstruments": null,
+      "policyBridge": {
+        "status": "complete-with-date-disclosure",
+        "bookStatus": "complete-with-date-disclosure",
+        "tangibleStatus": "complete",
+        "pointEstimateReady": false,
+        "parentEquity": 16766000000,
+        "totalEquity": null,
+        "noncontrollingInterest": 0,
+        "preferredStock": 1222000000,
+        "parentCommonEquity": 15544000000,
+        "parentCommonBookPerShare": 44.7185,
+        "goodwillDeduction": 1363000000,
+        "intangibleDeduction": 1255000000,
+        "parentTangibleCommonEquity": 12926000000,
+        "reconciliation": null,
+        "sharesCount": 347596279,
+        "sharesStatus": "exact",
+        "epsStatus": "reconciled",
+        "epsBasic": 9.3782,
+        "epsDiluted": 9.2779,
+        "reasons": []
+      }
+    },
+    {
+      "queue": "us8",
+      "symbol": "NYSE:WAL",
+      "issuer": "WESTERN ALLIANCE BANCORPORATION",
+      "cik": "0001212545",
+      "listingSymbols": [
+        "NYSE:WAL"
+      ],
+      "listingCount": 1,
+      "accountingBasis": "US GAAP",
+      "policyApplied": false,
+      "policyVersion": "equity-bridge-candidate-policy-0.1",
+      "baseBridgeStatus": "complete",
+      "basePointEstimateReady": true,
+      "baseGapReasons": [],
+      "policyBridgeStatus": "complete",
+      "policyPointEstimateReady": true,
+      "policyGapReasons": [],
+      "policyDecisionsApplied": [],
+      "policyUnresolvedItems": [],
+      "policyNciShareOfGoodwill": null,
+      "policyNciShareOfIntangibles": null,
+      "policyNciOtherEquityInstruments": null,
+      "policyBridge": {
+        "status": "complete",
+        "bookStatus": "complete",
+        "tangibleStatus": "complete",
+        "pointEstimateReady": true,
+        "parentEquity": 7652600000,
+        "totalEquity": 7945900000,
+        "noncontrollingInterest": 293300000,
+        "preferredStock": 294500000,
+        "parentCommonEquity": 7358100000,
+        "parentCommonBookPerShare": 67.1915,
+        "goodwillDeduction": 527000000,
+        "intangibleDeduction": 122000000,
+        "parentTangibleCommonEquity": 6709100000,
+        "reconciliation": {
+          "totalEquity": 7945900000,
+          "parentEquity": 7652600000,
+          "noncontrollingInterest": 293300000,
+          "difference": 0,
+          "status": "reconciled"
+        },
+        "sharesCount": 109509381,
+        "sharesStatus": "exact",
+        "epsStatus": "reconciled",
+        "epsBasic": 8.7886,
+        "epsDiluted": 8.7324,
+        "reasons": []
+      }
+    },
+    {
+      "queue": "nonUsB2",
+      "symbol": "SZSE:000001",
+      "issuer": "平安银行股份有限公司",
+      "issuerKey": "SZSE:000001",
+      "listingSymbols": [
+        "SZSE:000001"
+      ],
+      "listingCount": 1,
+      "accountingBasis": "CAS",
+      "policyApplied": true,
+      "policyVersion": "equity-bridge-candidate-policy-0.1",
+      "sourceEvidenceFile": "scripts/research/v4-evidence/priority-nonus-b2-pilot-ping-an-bank-2026-12-31.json",
+      "baseBridgeStatus": "complete",
+      "basePointEstimateReady": true,
+      "baseGapReasons": [],
+      "policyBridgeStatus": "complete",
+      "policyPointEstimateReady": true,
+      "policyGapReasons": [],
+      "policyNciShareOfGoodwill": null,
+      "policyNciShareOfIntangibles": null,
+      "policyIntangibleInput": {
+        "value": 5760000000,
+        "baseValue": 5760000000,
+        "addition": 0,
+        "basis": "reported-consolidated-no-nci"
+      },
+      "policyNciOtherEquityInstruments": {
+        "value": null,
+        "status": null,
+        "residualAfterOtherEquityInstruments": null
+      },
+      "policyDecisionsApplied": [
+        "NCI_OTHER_EQUITY_INSTRUMENTS_REMAIN_IN_NCI",
+        "BOOK_VALUE_PER_SHARE_USES_PERIOD_END_SHARES",
+        "EPS_USES_REPORTED_BASIC_AND_DILUTED_SHARES"
+      ],
+      "policyUnresolvedItems": [],
+      "policyBridge": {
+        "status": "complete",
+        "bookStatus": "complete",
+        "tangibleStatus": "complete",
+        "pointEstimateReady": true,
+        "parentEquity": 551184000000,
+        "totalEquity": 551184000000,
+        "noncontrollingInterest": 0,
+        "preferredStock": 99953000000,
+        "parentCommonEquity": 451231000000,
+        "parentCommonBookPerShare": 23.2522,
+        "goodwillDeduction": 7568000000,
+        "intangibleDeduction": 5760000000,
+        "parentTangibleCommonEquity": 437903000000,
+        "reconciliation": {
+          "totalEquity": 551184000000,
+          "parentEquity": 551184000000,
+          "noncontrollingInterest": 0,
+          "difference": 0,
+          "status": "reconciled"
+        },
+        "sharesCount": 19405918198,
+        "sharesStatus": "exact",
+        "epsStatus": "reconciled",
+        "epsBasic": 2.0671,
+        "epsDiluted": 2.0671,
+        "reasons": []
+      }
+    },
+    {
+      "queue": "nonUsB2",
+      "symbol": "SHSE:600016",
+      "issuer": "中国民生银行股份有限公司",
+      "issuerKey": "SHSE:600016",
+      "listingSymbols": [
+        "SHSE:600016"
+      ],
+      "listingCount": 1,
+      "accountingBasis": "CAS",
+      "policyApplied": true,
+      "policyVersion": "equity-bridge-candidate-policy-0.1",
+      "sourceEvidenceFile": "scripts/research/v4-evidence/priority-nonus-b2-pilot-minsheng-bank-2026-12-31.json",
+      "baseBridgeStatus": "book-complete-tangible-pending",
+      "basePointEstimateReady": false,
+      "baseGapReasons": [
+        "INTANGIBLES_NCI_ALLOCATION_UNVERIFIED"
+      ],
+      "policyBridgeStatus": "book-complete-tangible-pending",
+      "policyPointEstimateReady": false,
+      "policyGapReasons": [
+        "INTANGIBLES_NCI_ALLOCATION_UNVERIFIED"
+      ],
+      "policyNciShareOfGoodwill": 0,
+      "policyNciShareOfIntangibles": null,
+      "policyIntangibleInput": {
+        "value": 8811000000,
+        "baseValue": 8811000000,
+        "addition": 0,
+        "basis": "reported-consolidated-nci-allocation-not-disclosed"
+      },
+      "policyNciOtherEquityInstruments": {
+        "value": null,
+        "status": null,
+        "residualAfterOtherEquityInstruments": null
+      },
+      "policyDecisionsApplied": [
+        "CAS_GOODWILL_NCI_SHARE_ZERO",
+        "NCI_OTHER_EQUITY_INSTRUMENTS_REMAIN_IN_NCI",
+        "BOOK_VALUE_PER_SHARE_USES_PERIOD_END_SHARES",
+        "EPS_USES_REPORTED_BASIC_AND_DILUTED_SHARES"
+      ],
+      "policyUnresolvedItems": [
+        "INTANGIBLES_NCI_ALLOCATION_POLICY_UNRESOLVED"
+      ],
+      "policyBridge": {
+        "status": "book-complete-tangible-pending",
+        "bookStatus": "complete",
+        "tangibleStatus": "pending-source-scope",
+        "pointEstimateReady": false,
+        "parentEquity": 689637000000,
+        "totalEquity": 703197000000,
+        "noncontrollingInterest": 13560000000,
+        "preferredStock": 125000000000,
+        "parentCommonEquity": 564637000000,
+        "parentCommonBookPerShare": 12.8964,
+        "goodwillDeduction": 208000000,
+        "intangibleDeduction": null,
+        "parentTangibleCommonEquity": null,
+        "reconciliation": {
+          "totalEquity": 703197000000,
+          "parentEquity": 689637000000,
+          "noncontrollingInterest": 13560000000,
+          "difference": 0,
+          "status": "reconciled"
+        },
+        "sharesCount": 43782418502,
+        "sharesStatus": "exact",
+        "epsStatus": "reconciled",
+        "epsBasic": 0.627,
+        "epsDiluted": 0.627,
+        "reasons": [
+          "INTANGIBLES_NCI_ALLOCATION_UNVERIFIED"
+        ]
+      }
+    },
+    {
+      "queue": "nonUsB2",
+      "symbol": "SHSE:601166",
+      "issuer": "兴业银行股份有限公司",
+      "issuerKey": "SHSE:601166",
+      "listingSymbols": [
+        "SHSE:601166"
+      ],
+      "listingCount": 1,
+      "accountingBasis": "CAS",
+      "policyApplied": true,
+      "policyVersion": "equity-bridge-candidate-policy-0.1",
+      "sourceEvidenceFile": "scripts/research/v4-evidence/priority-nonus-b2-pilot-xingye-bank-2026-12-31.json",
+      "baseBridgeStatus": "book-complete-tangible-pending",
+      "basePointEstimateReady": false,
+      "baseGapReasons": [
+        "GOODWILL_NCI_ALLOCATION_UNVERIFIED",
+        "INTANGIBLES_NCI_ALLOCATION_UNVERIFIED"
+      ],
+      "policyBridgeStatus": "book-complete-tangible-pending",
+      "policyPointEstimateReady": false,
+      "policyGapReasons": [
+        "INTANGIBLES_NCI_ALLOCATION_UNVERIFIED"
+      ],
+      "policyNciShareOfGoodwill": 0,
+      "policyNciShareOfIntangibles": null,
+      "policyIntangibleInput": {
+        "value": 1059000000,
+        "baseValue": 1059000000,
+        "addition": 0,
+        "basis": "reported-consolidated-nci-allocation-not-disclosed"
+      },
+      "policyNciOtherEquityInstruments": {
+        "value": null,
+        "status": null,
+        "residualAfterOtherEquityInstruments": null
+      },
+      "policyDecisionsApplied": [
+        "CAS_GOODWILL_NCI_SHARE_ZERO",
+        "NCI_OTHER_EQUITY_INSTRUMENTS_REMAIN_IN_NCI",
+        "BOOK_VALUE_PER_SHARE_USES_PERIOD_END_SHARES",
+        "EPS_USES_REPORTED_BASIC_AND_DILUTED_SHARES"
+      ],
+      "policyUnresolvedItems": [
+        "INTANGIBLES_NCI_ALLOCATION_POLICY_UNRESOLVED"
+      ],
+      "policyBridge": {
+        "status": "book-complete-tangible-pending",
+        "bookStatus": "complete",
+        "tangibleStatus": "pending-source-scope",
+        "pointEstimateReady": false,
+        "parentEquity": 901716000000,
+        "totalEquity": 913646000000,
+        "noncontrollingInterest": 11930000000,
+        "preferredStock": 80000000000,
+        "parentCommonEquity": 821716000000,
+        "parentCommonBookPerShare": 38.8282,
+        "goodwillDeduction": 532000000,
+        "intangibleDeduction": null,
+        "parentTangibleCommonEquity": null,
+        "reconciliation": {
+          "totalEquity": 913646000000,
+          "parentEquity": 901716000000,
+          "noncontrollingInterest": 11930000000,
+          "difference": 0,
+          "status": "reconciled"
+        },
+        "sharesCount": 21162855196,
+        "sharesStatus": "exact",
+        "epsStatus": "reconciled",
+        "epsBasic": 3.4635,
+        "epsDiluted": 3.2112,
+        "reasons": [
+          "INTANGIBLES_NCI_ALLOCATION_UNVERIFIED"
+        ]
+      }
+    },
+    {
+      "queue": "nonUsB2",
+      "symbol": "SHSE:600000",
+      "issuer": "上海浦东发展银行股份有限公司",
+      "issuerKey": "SHSE:600000",
+      "listingSymbols": [
+        "SHSE:600000"
+      ],
+      "listingCount": 1,
+      "accountingBasis": "CAS",
+      "policyApplied": true,
+      "policyVersion": "equity-bridge-candidate-policy-0.1",
+      "sourceEvidenceFile": "scripts/research/v4-evidence/priority-nonus-b2-pilot-pudong-bank-2026-12-31.json",
+      "baseBridgeStatus": "book-complete-tangible-pending",
+      "basePointEstimateReady": false,
+      "baseGapReasons": [
+        "GOODWILL_NCI_ALLOCATION_UNVERIFIED",
+        "INTANGIBLES_NCI_ALLOCATION_UNVERIFIED"
+      ],
+      "policyBridgeStatus": "book-complete-tangible-pending",
+      "policyPointEstimateReady": false,
+      "policyGapReasons": [
+        "INTANGIBLES_NCI_ALLOCATION_UNVERIFIED"
+      ],
+      "policyNciShareOfGoodwill": 0,
+      "policyNciShareOfIntangibles": null,
+      "policyIntangibleInput": {
+        "value": 9217000000,
+        "baseValue": 9217000000,
+        "addition": 0,
+        "basis": "reported-consolidated-nci-allocation-not-disclosed"
+      },
+      "policyNciOtherEquityInstruments": {
+        "value": null,
+        "status": null,
+        "residualAfterOtherEquityInstruments": null
+      },
+      "policyDecisionsApplied": [
+        "CAS_GOODWILL_NCI_SHARE_ZERO",
+        "NCI_OTHER_EQUITY_INSTRUMENTS_REMAIN_IN_NCI",
+        "BOOK_VALUE_PER_SHARE_USES_PERIOD_END_SHARES",
+        "EPS_USES_REPORTED_BASIC_AND_DILUTED_SHARES"
+      ],
+      "policyUnresolvedItems": [
+        "INTANGIBLES_NCI_ALLOCATION_POLICY_UNRESOLVED"
+      ],
+      "policyBridge": {
+        "status": "book-complete-tangible-pending",
+        "bookStatus": "complete",
+        "tangibleStatus": "pending-source-scope",
+        "pointEstimateReady": false,
+        "parentEquity": 816914000000,
+        "totalEquity": 824430000000,
+        "noncontrollingInterest": 7516000000,
+        "preferredStock": 79919000000,
+        "parentCommonEquity": 736995000000,
+        "parentCommonBookPerShare": 22.1281,
+        "goodwillDeduction": 5351000000,
+        "intangibleDeduction": null,
+        "parentTangibleCommonEquity": null,
+        "reconciliation": {
+          "totalEquity": 824430000000,
+          "parentEquity": 816914000000,
+          "noncontrollingInterest": 7516000000,
+          "difference": 0,
+          "status": "reconciled"
+        },
+        "sharesCount": 33305838300,
+        "sharesStatus": "exact",
+        "epsStatus": "reconciled",
+        "epsBasic": 1.5213,
+        "epsDiluted": 1.4218,
+        "reasons": [
+          "INTANGIBLES_NCI_ALLOCATION_UNVERIFIED"
+        ]
+      }
+    },
+    {
+      "queue": "nonUsB2",
+      "symbol": "SHSE:600036",
+      "issuer": "招商银行股份有限公司",
+      "issuerKey": "SHSE:600036",
+      "listingSymbols": [
+        "SHSE:600036"
+      ],
+      "listingCount": 1,
+      "accountingBasis": "CAS",
+      "policyApplied": true,
+      "policyVersion": "equity-bridge-candidate-policy-0.1",
+      "sourceEvidenceFile": "scripts/research/v4-evidence/priority-nonus-b2-pilot-cmb-2026-12-31.json",
+      "baseBridgeStatus": "book-complete-tangible-pending",
+      "basePointEstimateReady": false,
+      "baseGapReasons": [
+        "GOODWILL_NCI_ALLOCATION_UNVERIFIED",
+        "INTANGIBLES_NCI_ALLOCATION_UNVERIFIED"
+      ],
+      "policyBridgeStatus": "book-complete-tangible-pending",
+      "policyPointEstimateReady": false,
+      "policyGapReasons": [
+        "INTANGIBLES_NCI_ALLOCATION_UNVERIFIED"
+      ],
+      "policyNciShareOfGoodwill": 0,
+      "policyNciShareOfIntangibles": null,
+      "policyIntangibleInput": {
+        "value": 6000000000,
+        "baseValue": 6000000000,
+        "addition": 0,
+        "basis": "reported-consolidated-nci-allocation-not-disclosed"
+      },
+      "policyNciOtherEquityInstruments": {
+        "value": null,
+        "status": null,
+        "residualAfterOtherEquityInstruments": null
+      },
+      "policyDecisionsApplied": [
+        "CAS_GOODWILL_NCI_SHARE_ZERO",
+        "NCI_OTHER_EQUITY_INSTRUMENTS_REMAIN_IN_NCI",
+        "BOOK_VALUE_PER_SHARE_USES_PERIOD_END_SHARES",
+        "EPS_USES_REPORTED_BASIC_AND_DILUTED_SHARES"
+      ],
+      "policyUnresolvedItems": [
+        "INTANGIBLES_NCI_ALLOCATION_POLICY_UNRESOLVED"
+      ],
+      "policyBridge": {
+        "status": "book-complete-tangible-pending",
+        "bookStatus": "complete",
+        "tangibleStatus": "pending-source-scope",
+        "pointEstimateReady": false,
+        "parentEquity": 1272875000000,
+        "totalEquity": 1280899000000,
+        "noncontrollingInterest": 8024000000,
+        "preferredStock": 177457000000,
+        "parentCommonEquity": 1095418000000,
+        "parentCommonBookPerShare": 43.4348,
+        "goodwillDeduction": 9954000000,
+        "intangibleDeduction": null,
+        "parentTangibleCommonEquity": null,
+        "reconciliation": {
+          "totalEquity": 1280899000000,
+          "parentEquity": 1272875000000,
+          "noncontrollingInterest": 8024000000,
+          "difference": 0,
+          "status": "reconciled"
+        },
+        "sharesCount": 25219845601,
+        "sharesStatus": "exact",
+        "epsStatus": "reconciled",
+        "epsBasic": 5.7048,
+        "epsDiluted": 5.7048,
+        "reasons": [
+          "INTANGIBLES_NCI_ALLOCATION_UNVERIFIED"
+        ]
+      }
+    },
+    {
+      "queue": "nonUsB2",
+      "symbol": "SHSE:601288",
+      "issuer": "中国农业银行股份有限公司",
+      "issuerKey": "XL:ABC",
+      "listingSymbols": [
+        "HKSE:01288",
+        "SHSE:601288"
+      ],
+      "listingCount": 2,
+      "accountingBasis": "CAS",
+      "policyApplied": true,
+      "policyVersion": "equity-bridge-candidate-policy-0.1",
+      "sourceEvidenceFile": "scripts/research/v4-evidence/priority-nonus-b2-pilot-abc-2026-12-31.json",
+      "baseBridgeStatus": "book-complete-tangible-pending",
+      "basePointEstimateReady": false,
+      "baseGapReasons": [
+        "GOODWILL_NCI_ALLOCATION_UNVERIFIED",
+        "INTANGIBLES_NCI_ALLOCATION_UNVERIFIED"
+      ],
+      "policyBridgeStatus": "book-complete-tangible-pending",
+      "policyPointEstimateReady": false,
+      "policyGapReasons": [
+        "INTANGIBLES_NCI_ALLOCATION_UNVERIFIED"
+      ],
+      "policyNciShareOfGoodwill": 0,
+      "policyNciShareOfIntangibles": null,
+      "policyIntangibleInput": {
+        "value": 28853000000,
+        "baseValue": 28853000000,
+        "addition": 0,
+        "basis": "reported-consolidated-nci-allocation-not-disclosed"
+      },
+      "policyNciOtherEquityInstruments": {
+        "value": null,
+        "status": null,
+        "residualAfterOtherEquityInstruments": null
+      },
+      "policyDecisionsApplied": [
+        "CAS_GOODWILL_NCI_SHARE_ZERO",
+        "NCI_OTHER_EQUITY_INSTRUMENTS_REMAIN_IN_NCI",
+        "BOOK_VALUE_PER_SHARE_USES_PERIOD_END_SHARES",
+        "EPS_USES_REPORTED_BASIC_AND_DILUTED_SHARES"
+      ],
+      "policyUnresolvedItems": [
+        "INTANGIBLES_NCI_ALLOCATION_POLICY_UNRESOLVED"
+      ],
+      "policyBridge": {
+        "status": "book-complete-tangible-pending",
+        "bookStatus": "complete",
+        "tangibleStatus": "pending-source-scope",
+        "pointEstimateReady": false,
+        "parentEquity": 3237182000000,
+        "totalEquity": 3243371000000,
+        "noncontrollingInterest": 6189000000,
+        "preferredStock": 470000000000,
+        "parentCommonEquity": 2767182000000,
+        "parentCommonBookPerShare": 7.9066,
+        "goodwillDeduction": 10921000000,
+        "intangibleDeduction": null,
+        "parentTangibleCommonEquity": null,
+        "reconciliation": {
+          "totalEquity": 3243371000000,
+          "parentEquity": 3237182000000,
+          "noncontrollingInterest": 6189000000,
+          "difference": 0,
+          "status": "reconciled"
+        },
+        "sharesCount": 349983033873,
+        "sharesStatus": "exact",
+        "epsStatus": "reconciled",
+        "epsBasic": 0.7828,
+        "epsDiluted": 0.7828,
+        "reasons": [
+          "INTANGIBLES_NCI_ALLOCATION_UNVERIFIED"
+        ]
+      }
+    },
+    {
+      "queue": "nonUsB2",
+      "symbol": "SHSE:601328",
+      "issuer": "交通银行股份有限公司",
+      "issuerKey": "XL:BOCOM",
+      "listingSymbols": [
+        "HKSE:03328",
+        "SHSE:601328"
+      ],
+      "listingCount": 2,
+      "accountingBasis": "CAS",
+      "policyApplied": true,
+      "policyVersion": "equity-bridge-candidate-policy-0.1",
+      "sourceEvidenceFile": "scripts/research/v4-evidence/priority-nonus-b2-pilot-bocom-2026-12-31.json",
+      "baseBridgeStatus": "book-complete-tangible-pending",
+      "basePointEstimateReady": false,
+      "baseGapReasons": [
+        "GOODWILL_NCI_ALLOCATION_UNVERIFIED",
+        "INTANGIBLES_NCI_ALLOCATION_UNVERIFIED"
+      ],
+      "policyBridgeStatus": "book-complete-tangible-pending",
+      "policyPointEstimateReady": false,
+      "policyGapReasons": [
+        "INTANGIBLES_NCI_ALLOCATION_UNVERIFIED"
+      ],
+      "policyNciShareOfGoodwill": 0,
+      "policyNciShareOfIntangibles": null,
+      "policyIntangibleInput": {
+        "value": 4820000000,
+        "baseValue": 4820000000,
+        "addition": 0,
+        "basis": "reported-consolidated-nci-allocation-not-disclosed"
+      },
+      "policyNciOtherEquityInstruments": {
+        "value": null,
+        "status": null,
+        "residualAfterOtherEquityInstruments": null
+      },
+      "policyDecisionsApplied": [
+        "CAS_GOODWILL_NCI_SHARE_ZERO",
+        "NCI_OTHER_EQUITY_INSTRUMENTS_REMAIN_IN_NCI",
+        "BOOK_VALUE_PER_SHARE_USES_PERIOD_END_SHARES",
+        "EPS_USES_REPORTED_BASIC_AND_DILUTED_SHARES"
+      ],
+      "policyUnresolvedItems": [
+        "INTANGIBLES_NCI_ALLOCATION_POLICY_UNRESOLVED"
+      ],
+      "policyBridge": {
+        "status": "book-complete-tangible-pending",
+        "bookStatus": "complete",
+        "tangibleStatus": "pending-source-scope",
+        "pointEstimateReady": false,
+        "parentEquity": 1269232000000,
+        "totalEquity": 1280282000000,
+        "noncontrollingInterest": 11050000000,
+        "preferredStock": 126450000000,
+        "parentCommonEquity": 1142782000000,
+        "parentCommonBookPerShare": 12.9327,
+        "goodwillDeduction": 407000000,
+        "intangibleDeduction": null,
+        "parentTangibleCommonEquity": null,
+        "reconciliation": {
+          "totalEquity": 1280282000000,
+          "parentEquity": 1269232000000,
+          "noncontrollingInterest": 11050000000,
+          "difference": 0,
+          "status": "reconciled"
+        },
+        "sharesCount": 88363784223,
+        "sharesStatus": "exact",
+        "epsStatus": "reconciled",
+        "epsBasic": 1.084,
+        "epsDiluted": 1.084,
+        "reasons": [
+          "INTANGIBLES_NCI_ALLOCATION_UNVERIFIED"
+        ]
+      }
+    },
+    {
+      "queue": "nonUsB2",
+      "symbol": "SHSE:601398",
+      "issuer": "中国工商银行股份有限公司",
+      "issuerKey": "XL:ICBC",
+      "listingSymbols": [
+        "HKSE:01398",
+        "SHSE:601398"
+      ],
+      "listingCount": 2,
+      "accountingBasis": "CAS",
+      "policyApplied": true,
+      "policyVersion": "equity-bridge-candidate-policy-0.1",
+      "sourceEvidenceFile": "scripts/research/v4-evidence/priority-nonus-b2-pilot-icbc-2026-12-31.json",
+      "baseBridgeStatus": "book-complete-tangible-pending",
+      "basePointEstimateReady": false,
+      "baseGapReasons": [
+        "GOODWILL_NCI_ALLOCATION_UNVERIFIED",
+        "INTANGIBLES_NCI_ALLOCATION_UNVERIFIED"
+      ],
+      "policyBridgeStatus": "book-complete-tangible-pending",
+      "policyPointEstimateReady": false,
+      "policyGapReasons": [
+        "INTANGIBLES_NCI_ALLOCATION_UNVERIFIED"
+      ],
+      "policyNciShareOfGoodwill": 0,
+      "policyNciShareOfIntangibles": null,
+      "policyIntangibleInput": {
+        "value": 24749000000,
+        "baseValue": 24749000000,
+        "addition": 0,
+        "basis": "reported-consolidated-nci-allocation-not-disclosed"
+      },
+      "policyNciOtherEquityInstruments": {
+        "value": null,
+        "status": null,
+        "residualAfterOtherEquityInstruments": null
+      },
+      "policyDecisionsApplied": [
+        "CAS_GOODWILL_NCI_SHARE_ZERO",
+        "NCI_OTHER_EQUITY_INSTRUMENTS_REMAIN_IN_NCI",
+        "BOOK_VALUE_PER_SHARE_USES_PERIOD_END_SHARES",
+        "EPS_USES_REPORTED_BASIC_AND_DILUTED_SHARES"
+      ],
+      "policyUnresolvedItems": [
+        "INTANGIBLES_NCI_ALLOCATION_POLICY_UNRESOLVED"
+      ],
+      "policyBridge": {
+        "status": "book-complete-tangible-pending",
+        "bookStatus": "complete",
+        "tangibleStatus": "pending-source-scope",
+        "pointEstimateReady": false,
+        "parentEquity": 4244259000000,
+        "totalEquity": 4272024000000,
+        "noncontrollingInterest": 27765000000,
+        "preferredStock": 384657000000,
+        "parentCommonEquity": 3859602000000,
+        "parentCommonBookPerShare": 10.8292,
+        "goodwillDeduction": 18862000000,
+        "intangibleDeduction": null,
+        "parentTangibleCommonEquity": null,
+        "reconciliation": {
+          "totalEquity": 4272024000000,
+          "parentEquity": 4244259000000,
+          "noncontrollingInterest": 27765000000,
+          "difference": 0,
+          "status": "reconciled"
+        },
+        "sharesCount": 356406257089,
+        "sharesStatus": "exact",
+        "epsStatus": "reconciled",
+        "epsBasic": 1.0011,
+        "epsDiluted": 1.0011,
+        "reasons": [
+          "INTANGIBLES_NCI_ALLOCATION_UNVERIFIED"
+        ]
+      }
+    },
+    {
+      "queue": "nonUsB2",
+      "symbol": "SHSE:601988",
+      "issuer": "中国银行股份有限公司",
+      "issuerKey": "XL:BOC",
+      "listingSymbols": [
+        "HKSE:03988",
+        "SHSE:601988"
+      ],
+      "listingCount": 2,
+      "accountingBasis": "CAS",
+      "policyApplied": true,
+      "policyVersion": "equity-bridge-candidate-policy-0.1",
+      "sourceEvidenceFile": "scripts/research/v4-evidence/priority-nonus-b2-pilot-boc-2026-12-31.json",
+      "baseBridgeStatus": "book-complete-tangible-pending",
+      "basePointEstimateReady": false,
+      "baseGapReasons": [
+        "GOODWILL_NCI_ALLOCATION_UNVERIFIED",
+        "INTANGIBLES_NCI_ALLOCATION_UNVERIFIED"
+      ],
+      "policyBridgeStatus": "book-complete-tangible-pending",
+      "policyPointEstimateReady": false,
+      "policyGapReasons": [
+        "INTANGIBLES_NCI_ALLOCATION_UNVERIFIED"
+      ],
+      "policyNciShareOfGoodwill": 0,
+      "policyNciShareOfIntangibles": null,
+      "policyIntangibleInput": {
+        "value": 32352000000,
+        "baseValue": 32352000000,
+        "addition": 0,
+        "basis": "reported-consolidated-nci-allocation-not-disclosed"
+      },
+      "policyNciOtherEquityInstruments": {
+        "value": null,
+        "status": null,
+        "residualAfterOtherEquityInstruments": null
+      },
+      "policyDecisionsApplied": [
+        "CAS_GOODWILL_NCI_SHARE_ZERO",
+        "NCI_OTHER_EQUITY_INSTRUMENTS_REMAIN_IN_NCI",
+        "BOOK_VALUE_PER_SHARE_USES_PERIOD_END_SHARES",
+        "EPS_USES_REPORTED_BASIC_AND_DILUTED_SHARES"
+      ],
+      "policyUnresolvedItems": [
+        "INTANGIBLES_NCI_ALLOCATION_POLICY_UNRESOLVED"
+      ],
+      "policyBridge": {
+        "status": "book-complete-tangible-pending",
+        "bookStatus": "complete",
+        "tangibleStatus": "pending-source-scope",
+        "pointEstimateReady": false,
+        "parentEquity": 3064044000000,
+        "totalEquity": 3208124000000,
+        "noncontrollingInterest": 144080000000,
+        "preferredStock": 369953000000,
+        "parentCommonEquity": 2694091000000,
+        "parentCommonBookPerShare": 8.3612,
+        "goodwillDeduction": 2757000000,
+        "intangibleDeduction": null,
+        "parentTangibleCommonEquity": null,
+        "reconciliation": {
+          "totalEquity": 3208124000000,
+          "parentEquity": 3064044000000,
+          "noncontrollingInterest": 144080000000,
+          "difference": 0,
+          "status": "reconciled"
+        },
+        "sharesCount": 322212411814,
+        "sharesStatus": "exact",
+        "epsStatus": "reconciled",
+        "epsBasic": 0.7406,
+        "epsDiluted": 0.7406,
+        "reasons": [
+          "INTANGIBLES_NCI_ALLOCATION_UNVERIFIED"
+        ]
+      }
+    },
+    {
+      "queue": "nonUsB2",
+      "symbol": "SHSE:601939",
+      "issuer": "中国建设银行股份有限公司",
+      "issuerKey": "XL:CCB",
+      "listingSymbols": [
+        "HKSE:00939",
+        "SHSE:601939"
+      ],
+      "listingCount": 2,
+      "accountingBasis": "CAS",
+      "policyApplied": true,
+      "policyVersion": "equity-bridge-candidate-policy-0.1",
+      "sourceEvidenceFile": "scripts/research/v4-evidence/priority-nonus-b2-pilot-ccb-2026-12-31.json",
+      "baseBridgeStatus": "book-complete-tangible-pending",
+      "basePointEstimateReady": false,
+      "baseGapReasons": [
+        "GOODWILL_NCI_ALLOCATION_UNVERIFIED",
+        "INTANGIBLES_NCI_ALLOCATION_UNVERIFIED"
+      ],
+      "policyBridgeStatus": "book-complete-tangible-pending",
+      "policyPointEstimateReady": false,
+      "policyGapReasons": [
+        "INTANGIBLES_NCI_ALLOCATION_UNVERIFIED"
+      ],
+      "policyNciShareOfGoodwill": 0,
+      "policyNciShareOfIntangibles": null,
+      "policyIntangibleInput": {
+        "value": 17159000000,
+        "baseValue": 5611000000,
+        "addition": 11548000000,
+        "basis": "reported-consolidated-nci-allocation-not-disclosed+separately-presented-land-use-rights"
+      },
+      "policyNciOtherEquityInstruments": {
+        "value": null,
+        "status": null,
+        "residualAfterOtherEquityInstruments": null
+      },
+      "policyDecisionsApplied": [
+        "CAS_GOODWILL_NCI_SHARE_ZERO",
+        "NCI_OTHER_EQUITY_INSTRUMENTS_REMAIN_IN_NCI",
+        "BOOK_VALUE_PER_SHARE_USES_PERIOD_END_SHARES",
+        "EPS_USES_REPORTED_BASIC_AND_DILUTED_SHARES",
+        "SEPARATELY_PRESENTED_LAND_USE_RIGHTS_ADDED_TO_INTANGIBLES"
+      ],
+      "policyUnresolvedItems": [
+        "INTANGIBLES_NCI_ALLOCATION_POLICY_UNRESOLVED"
+      ],
+      "policyBridge": {
+        "status": "book-complete-tangible-pending",
+        "bookStatus": "complete",
+        "tangibleStatus": "pending-source-scope",
+        "pointEstimateReady": false,
+        "parentEquity": 3663411000000,
+        "totalEquity": 3686077000000,
+        "noncontrollingInterest": 22666000000,
+        "preferredStock": 199977000000,
+        "parentCommonEquity": 3463434000000,
+        "parentCommonBookPerShare": 13.2394,
+        "goodwillDeduction": 2416000000,
+        "intangibleDeduction": null,
+        "parentTangibleCommonEquity": null,
+        "reconciliation": {
+          "totalEquity": 3686077000000,
+          "parentEquity": 3663411000000,
+          "noncontrollingInterest": 22666000000,
+          "difference": 0,
+          "status": "reconciled"
+        },
+        "sharesCount": 261600381459,
+        "sharesStatus": "exact",
+        "epsStatus": "reconciled",
+        "epsBasic": 1.3021,
+        "epsDiluted": 1.3021,
+        "reasons": [
+          "INTANGIBLES_NCI_ALLOCATION_UNVERIFIED"
+        ]
+      }
+    },
+    {
+      "queue": "nonUsB2",
+      "symbol": "SHSE:601628",
+      "issuer": "中国人寿保险股份有限公司",
+      "issuerKey": "XL:CHINA_LIFE",
+      "listingSymbols": [
+        "HKSE:02628",
+        "SHSE:601628"
+      ],
+      "listingCount": 2,
+      "accountingBasis": "CAS",
+      "policyApplied": true,
+      "policyVersion": "equity-bridge-candidate-policy-0.1",
+      "sourceEvidenceFile": "scripts/research/v4-evidence/priority-nonus-b2-pilot-china-life-2026-12-31.json",
+      "baseBridgeStatus": "book-complete-tangible-pending",
+      "basePointEstimateReady": false,
+      "baseGapReasons": [
+        "INTANGIBLES_NCI_ALLOCATION_UNVERIFIED"
+      ],
+      "policyBridgeStatus": "book-complete-tangible-pending",
+      "policyPointEstimateReady": false,
+      "policyGapReasons": [
+        "INTANGIBLES_NCI_ALLOCATION_UNVERIFIED"
+      ],
+      "policyNciShareOfGoodwill": null,
+      "policyNciShareOfIntangibles": null,
+      "policyIntangibleInput": {
+        "value": 8090000000,
+        "baseValue": 8090000000,
+        "addition": 0,
+        "basis": "reported-consolidated-nci-allocation-not-disclosed"
+      },
+      "policyNciOtherEquityInstruments": {
+        "value": null,
+        "status": null,
+        "residualAfterOtherEquityInstruments": null
+      },
+      "policyDecisionsApplied": [
+        "NCI_OTHER_EQUITY_INSTRUMENTS_REMAIN_IN_NCI",
+        "BOOK_VALUE_PER_SHARE_USES_PERIOD_END_SHARES",
+        "EPS_USES_REPORTED_BASIC_AND_DILUTED_SHARES"
+      ],
+      "policyUnresolvedItems": [
+        "INTANGIBLES_NCI_ALLOCATION_POLICY_UNRESOLVED"
+      ],
+      "policyBridge": {
+        "status": "book-complete-tangible-pending",
+        "bookStatus": "complete",
+        "tangibleStatus": "pending-source-scope",
+        "pointEstimateReady": false,
+        "parentEquity": 595205000000,
+        "totalEquity": 608393000000,
+        "noncontrollingInterest": 13188000000,
+        "preferredStock": 0,
+        "parentCommonEquity": 595205000000,
+        "parentCommonBookPerShare": 21.0582,
+        "goodwillDeduction": 0,
+        "intangibleDeduction": null,
+        "parentTangibleCommonEquity": null,
+        "reconciliation": {
+          "totalEquity": 608393000000,
+          "parentEquity": 595205000000,
+          "noncontrollingInterest": 13188000000,
+          "difference": 0,
+          "status": "reconciled"
+        },
+        "sharesCount": 28264705000,
+        "sharesStatus": "exact",
+        "epsStatus": "reconciled",
+        "epsBasic": 5.4512,
+        "epsDiluted": 5.4512,
+        "reasons": [
+          "INTANGIBLES_NCI_ALLOCATION_UNVERIFIED"
+        ]
+      }
+    },
+    {
+      "queue": "nonUsB2",
+      "symbol": "SHSE:601601",
+      "issuer": "中国太平洋保险（集团）股份有限公司",
+      "issuerKey": "XL:CPIC",
+      "listingSymbols": [
+        "HKSE:02601",
+        "SHSE:601601"
+      ],
+      "listingCount": 2,
+      "accountingBasis": "CAS",
+      "policyApplied": true,
+      "policyVersion": "equity-bridge-candidate-policy-0.1",
+      "sourceEvidenceFile": "scripts/research/v4-evidence/priority-nonus-b2-pilot-cpic-2026-12-31.json",
+      "baseBridgeStatus": "book-complete-tangible-pending",
+      "basePointEstimateReady": false,
+      "baseGapReasons": [
+        "GOODWILL_NCI_ALLOCATION_UNVERIFIED",
+        "INTANGIBLES_NCI_ALLOCATION_UNVERIFIED"
+      ],
+      "policyBridgeStatus": "book-complete-tangible-pending",
+      "policyPointEstimateReady": false,
+      "policyGapReasons": [
+        "INTANGIBLES_NCI_ALLOCATION_UNVERIFIED"
+      ],
+      "policyNciShareOfGoodwill": 0,
+      "policyNciShareOfIntangibles": null,
+      "policyIntangibleInput": {
+        "value": 7257000000,
+        "baseValue": 7257000000,
+        "addition": 0,
+        "basis": "reported-consolidated-nci-allocation-not-disclosed"
+      },
+      "policyNciOtherEquityInstruments": {
+        "value": 20134000000,
+        "status": null,
+        "residualAfterOtherEquityInstruments": 11947000000
+      },
+      "policyDecisionsApplied": [
+        "CAS_GOODWILL_NCI_SHARE_ZERO",
+        "NCI_OTHER_EQUITY_INSTRUMENTS_REMAIN_IN_NCI",
+        "BOOK_VALUE_PER_SHARE_USES_PERIOD_END_SHARES",
+        "EPS_USES_REPORTED_BASIC_AND_DILUTED_SHARES"
+      ],
+      "policyUnresolvedItems": [
+        "INTANGIBLES_NCI_ALLOCATION_POLICY_UNRESOLVED"
+      ],
+      "policyBridge": {
+        "status": "book-complete-tangible-pending",
+        "bookStatus": "complete",
+        "tangibleStatus": "pending-source-scope",
+        "pointEstimateReady": false,
+        "parentEquity": 302143000000,
+        "totalEquity": 334224000000,
+        "noncontrollingInterest": 32081000000,
+        "preferredStock": 0,
+        "parentCommonEquity": 302143000000,
+        "parentCommonBookPerShare": 31.4067,
+        "goodwillDeduction": 1357000000,
+        "intangibleDeduction": null,
+        "parentTangibleCommonEquity": null,
+        "reconciliation": {
+          "totalEquity": 334224000000,
+          "parentEquity": 302143000000,
+          "noncontrollingInterest": 32081000000,
+          "difference": 0,
+          "status": "reconciled"
+        },
+        "sharesCount": 9620341455,
+        "sharesStatus": "exact",
+        "epsStatus": "reconciled",
+        "epsBasic": 5.5619,
+        "epsDiluted": 5.5379,
+        "reasons": [
+          "INTANGIBLES_NCI_ALLOCATION_UNVERIFIED"
+        ]
+      }
+    },
+    {
+      "queue": "nonUsB2",
+      "symbol": "SHSE:601318",
+      "issuer": "中国平安保险（集团）股份有限公司",
+      "issuerKey": "XL:PING_AN",
+      "listingSymbols": [
+        "HKSE:02318",
+        "SHSE:601318"
+      ],
+      "listingCount": 2,
+      "accountingBasis": "CAS",
+      "policyApplied": true,
+      "policyVersion": "equity-bridge-candidate-policy-0.1",
+      "sourceEvidenceFile": "scripts/research/v4-evidence/priority-nonus-b2-pilot-ping-an-2026-12-31.json",
+      "baseBridgeStatus": "book-complete-tangible-pending",
+      "basePointEstimateReady": false,
+      "baseGapReasons": [
+        "GOODWILL_NCI_ALLOCATION_UNVERIFIED",
+        "INTANGIBLES_NCI_ALLOCATION_UNVERIFIED"
+      ],
+      "policyBridgeStatus": "book-complete-tangible-pending",
+      "policyPointEstimateReady": false,
+      "policyGapReasons": [
+        "INTANGIBLES_NCI_ALLOCATION_UNVERIFIED"
+      ],
+      "policyNciShareOfGoodwill": 0,
+      "policyNciShareOfIntangibles": null,
+      "policyIntangibleInput": {
+        "value": 22196000000,
+        "baseValue": 22196000000,
+        "addition": 0,
+        "basis": "reported-consolidated-nci-allocation-not-disclosed"
+      },
+      "policyNciOtherEquityInstruments": {
+        "value": null,
+        "status": "reported-qualitative-not-quantified",
+        "residualAfterOtherEquityInstruments": null
+      },
+      "policyDecisionsApplied": [
+        "CAS_GOODWILL_NCI_SHARE_ZERO",
+        "NCI_OTHER_EQUITY_INSTRUMENTS_REMAIN_IN_NCI",
+        "BOOK_VALUE_PER_SHARE_USES_PERIOD_END_SHARES",
+        "EPS_USES_REPORTED_BASIC_AND_DILUTED_SHARES"
+      ],
+      "policyUnresolvedItems": [
+        "INTANGIBLES_NCI_ALLOCATION_POLICY_UNRESOLVED"
+      ],
+      "policyBridge": {
+        "status": "book-complete-tangible-pending",
+        "bookStatus": "complete",
+        "tangibleStatus": "pending-source-scope",
+        "pointEstimateReady": false,
+        "parentEquity": 1000419000000,
+        "totalEquity": 1415988000000,
+        "noncontrollingInterest": 415569000000,
+        "preferredStock": 0,
+        "parentCommonEquity": 1000419000000,
+        "parentCommonBookPerShare": 55.2484,
+        "goodwillDeduction": 38130000000,
+        "intangibleDeduction": null,
+        "parentTangibleCommonEquity": null,
+        "reconciliation": {
+          "totalEquity": 1415988000000,
+          "parentEquity": 1000419000000,
+          "noncontrollingInterest": 415569000000,
+          "difference": 0,
+          "status": "reconciled"
+        },
+        "sharesCount": 18107641995,
+        "sharesStatus": "exact",
+        "epsStatus": "reconciled",
+        "epsBasic": 7.677,
+        "epsDiluted": 7.4434,
+        "reasons": [
+          "INTANGIBLES_NCI_ALLOCATION_UNVERIFIED"
+        ]
+      }
+    }
+  ],
+  "notes": [
+    "Candidate-only policy scenario; it does not activate the bridge, change hashed v4 policy, public values, withholding or signals.",
+    "CAS goodwill NCI share is set to zero for CAS issuers with reported goodwill and NCI; this removes their goodwill gap reason but does not produce new point estimates because intangible NCI allocations remain unresolved.",
+    "No policy allocation method has been adopted for nciShareOfIntangibles; all twelve pending non-US issuers and RNR still have an intangibles gap.",
+    "RNR is a US GAAP issuer; its goodwill and intangibles NCI allocation gaps remain unchanged.",
+    "Separately presented land-use rights are added to CCB intangibles input for policy-scenario purposes; this is a deduction, not an NCI allocation.",
+    "NCI other equity instruments remain within NCI and are not treated as parent preferred stock; book value uses period-end shares and EPS uses reported basic/diluted weighted averages."
+  ],
+  "sources": [
+    {
+      "file": "docs/evidence/v4-priority-us8-b2-components-stage4-shadow-2026-12-31.json",
+      "sha256": "a1f49a4581969d0a9408c263133847460c0d0c98ab220925e4aeb83167b6ca2a"
+    },
+    {
+      "file": "docs/evidence/v4-priority-nonus-b2-pilots-stage13-shadow-2026-12-31.json",
+      "sha256": "cfccd6acf2a41e2bcc645fee40b7d0faf1999330137a455e81d5e636ce9a90c0"
+    },
+    {
+      "file": "docs/evidence/v4-priority-equity-gap-closure-register-2026-12-31.json",
+      "sha256": "a82f01286475d88c5fa193eb0b2bf237f9d6b0e95c33d61445b2217f1225fe4d"
+    },
+    {
+      "file": "scripts/research/v4-evidence/priority-nonus-b2-pilot-ping-an-bank-2026-12-31.json",
+      "sha256": "c56423ee7207d842fbe0fc279c5261075a1d64724f0f6bae32949e3ab5c81063"
+    },
+    {
+      "file": "scripts/research/v4-evidence/priority-nonus-b2-pilot-minsheng-bank-2026-12-31.json",
+      "sha256": "8bfb6a67839407b9625a6f6f47e3d102bfd5e75fb6e1c0840768331625a2c4a9"
+    },
+    {
+      "file": "scripts/research/v4-evidence/priority-nonus-b2-pilot-xingye-bank-2026-12-31.json",
+      "sha256": "e5310053db0ee902120d203ee563cdd4948f9ba34f0a0de8eab7195de7ba8c4b"
+    },
+    {
+      "file": "scripts/research/v4-evidence/priority-nonus-b2-pilot-pudong-bank-2026-12-31.json",
+      "sha256": "1d4822b9dbec61cff50f8f4bbdf1945858f821c15c7512b06b9e77c8817f402a"
+    },
+    {
+      "file": "scripts/research/v4-evidence/priority-nonus-b2-pilot-cmb-2026-12-31.json",
+      "sha256": "843952e2ba8546cf8d3ec8b9aad68c8dcc4c22b3f1cd770fb9dbfc10788f878b"
+    },
+    {
+      "file": "scripts/research/v4-evidence/priority-nonus-b2-pilot-abc-2026-12-31.json",
+      "sha256": "60199b2fe50415af350da3534d1ff2854f2a1489580f80929a833a1c291670cd"
+    },
+    {
+      "file": "scripts/research/v4-evidence/priority-nonus-b2-pilot-bocom-2026-12-31.json",
+      "sha256": "a7310abb63f3d1c971ac5bd728a4759aaa8805d2275d8ee11909b9da935ae7fb"
+    },
+    {
+      "file": "scripts/research/v4-evidence/priority-nonus-b2-pilot-icbc-2026-12-31.json",
+      "sha256": "d9dd7396ecf896d269b185b8908d38a060cfb0329ddce7821f3fd7bf3e968874"
+    },
+    {
+      "file": "scripts/research/v4-evidence/priority-nonus-b2-pilot-boc-2026-12-31.json",
+      "sha256": "f2a61add206136f9e8849f8cd509522441af7f3316d70c57c92c32e658f51d7a"
+    },
+    {
+      "file": "scripts/research/v4-evidence/priority-nonus-b2-pilot-ccb-2026-12-31.json",
+      "sha256": "e5cdd45357ffbad05cb6167e8a05859c9a0ccd61312c457d38415f30777f0715"
+    },
+    {
+      "file": "scripts/research/v4-evidence/priority-nonus-b2-pilot-china-life-2026-12-31.json",
+      "sha256": "ae12ba43abb72fc15974f31563866a52946372d39d3e9cba5d1bd5162ef22bdf"
+    },
+    {
+      "file": "scripts/research/v4-evidence/priority-nonus-b2-pilot-cpic-2026-12-31.json",
+      "sha256": "184bb46671b998a63c0ba55275891693693a0d5875b0af34f4cb2cbfd967c856"
+    },
+    {
+      "file": "scripts/research/v4-evidence/priority-nonus-b2-pilot-ping-an-2026-12-31.json",
+      "sha256": "e0300506baca64a60c690bf72242e8fdc9540b28f0769de6e1cec06dadf72ee2"
+    },
+    {
+      "file": "src/lib/equityBridgePolicyCandidate.js",
+      "sha256": "f60d454398878f10261f2512e22bcb712b0fb2029d749a7d15f7214dabb694c1"
+    },
+    {
+      "file": "public/data/intrinsic/v4.json",
+      "sha256": "7e15e7675829961073f392b2ecd5cc5762eb3f1eeb426921dd05c9ac4fee1fa1"
+    },
+    {
+      "file": "public/data/publish.json",
+      "sha256": "611adf343fe275a2a32ce7393e2a177a96ad94ee19758728735306cf0bdadfcf"
+    },
+    {
+      "file": "public/data/signals.json",
+      "sha256": "17d0264d6a83b80bc60b1be09886f09028bb7a64c2bfa6e1ca93b651a494d18b"
+    }
+  ]
+}
