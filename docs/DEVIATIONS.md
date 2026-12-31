@@ -1473,3 +1473,20 @@ SYF companyfacts FinitelivedIntangibleAssetsAcquired1有2016–25十年 values 1
 **验证。** `npm run verify` 退出 0（`verify:core → verify:research → smoke:pages`；176 个文件 / 1428 项测试，test:real 17/17，测试阶段 Duration 66.68 秒；lint、信号门、数据门、prospective/claim/bank 检查与 smoke 均通过）；`npm run research:check` 退出 0（432 证据文件、issues:0；源事实归档 104 个文件、解压字节 412,964,277、清单 SHA-256 `7808c0e063639e2da69694b110e88df1afd328f4462a65e12994bba9545a2f7c`）；阶段 2 影子与 24 条基线台账复算均通过，新增 7 项阶段 2 测试。公开批次、政策哈希、929 有值 / 190 拒估 / 8 条撤下、paused/当前 0 行信号未变；未改 `public/` 或 UI，未推送、未部署。
 
 证据：[priority-nonus-b2-pilot-minsheng-bank-2026-12-31.json](../scripts/research/v4-evidence/priority-nonus-b2-pilot-minsheng-bank-2026-12-31.json)；当前批次影子：[v4-priority-nonus-b2-pilots-stage2-shadow-2026-12-31.json](evidence/v4-priority-nonus-b2-pilots-stage2-shadow-2026-12-31.json)；说明：[V4_PRIORITY_NONUS_B2_PILOTS_STAGE2_2026-12-31.md](V4_PRIORITY_NONUS_B2_PILOTS_STAGE2_2026-12-31.md)。
+
+### D171 · 2026-12-31 非美国 B2 阶段 3：兴业银行加入当前批次
+
+持续目标中的非美国 B2 阶段。保留阶段 1 Ping An Bank 与阶段 2 Minsheng Bank 记录，并新增兴业银行（SHSE:601166）的发行人级原始来源；只读取 CNINFO 年报与既有只读工件，未改公开政策、公开数值、撤下名单或信号，未推送。
+
+- **当前批次**：3 家发行人 / 3 条挂牌，来源复核 3/3；Ping An Bank 保持 `complete`、`pointEstimateReady=true`；Minsheng Bank 保持 `book-complete-tangible-pending`（`INTANGIBLES_NCI_ALLOCATION_UNVERIFIED`）；Xingye Bank 为 `book-complete-tangible-pending`、`pointEstimateReady=false`，缺口为 `GOODWILL_NCI_ALLOCATION_UNVERIFIED` 与 `INTANGIBLES_NCI_ALLOCATION_UNVERIFIED`。阶段 2 影子保持字节不变。
+- **兴业银行账面结果**：归属于母公司股东权益 901,716 百万元；其他权益工具 82,612 百万元（优先股 0、永续债 80,000、可转换债券权益成分 2,612）；桥 `preferredStock` 只扣永续债 80,000 百万元，可转债权益成分留在普通股权益中，普通股权益 821,716 百万元、普通账面 38.8282 元/股（披露 38.83）；少数股东权益 11,930 百万元，权益对账 913,646 − 901,716 − 11,930 = 0；期末普通股 21,162,855,196 股。
+- **兴业银行 EPS**：普通股净利润 72,736 百万元（77,469 − 优先股股东净利润 2,597 − 永续债净利润 2,136），基本加权平均股数 21,001 百万股，基本 EPS 披露 3.46、桥计算 3.4635；稀释净利润 73,924 百万元（加回可转债税后利息 1,188），稀释加权平均股数 23,021 百万股，稀释 EPS 披露 3.21、桥计算 3.2112；基本和稀释均对账。
+- **兴业银行 NCI 缺口**：商誉 532 百万元来自 73% 持股的兴业国际信托（2015 年增持兴业期货）；无形资产合并 1,059 百万元、母公司 927 百万元（子公司差额 132 百万元）。年报未披露商誉或无形资产对 NCI 持有人的分摊，桥保留两个缺口；未计算有形普通股权益，不将 NCI 份额设为零。
+- **覆盖计数**：24 条范围中 B2 适用 21 条挂牌 / 13 家发行人，基线 contract-ready 为 0；阶段 3 已有 3 条挂牌 / 3 家发行人进入候选批次，18 条挂牌 / 10 家发行人尚未试点；按 pointEstimateReady 口径仍有 20 条 / 12 家没有候选可出值（含民生银行、兴业银行的待分摊）。
+- **政策边界**：`preferredStock` 槽位只承载永续债/优先股等普通股优先索取权，可转债权益成分不自动按优先索取权扣除。无形资产（含可能的土地使用权）是否作为有形权益扣除项、其他权益工具映射和非美国 CAS 适配器仍需政策复核，不能直接激活。
+- **公开字段**：兴业银行公开 2026-09 TTM 为账面 40.33、EPS 3.36；公开年度 2025 `eps_without_nri=3.44`（非经常性调整口径），年报基本/稀释 EPS 为 3.46/3.21，账面 38.83。本候选只用年报原始基本/稀释 EPS。
+- **美国 RNR**：未改美国 8 条 B1/B2 或影子；RNR 10-K 仍未披露可赎回 NCI 对商誉/无形资产的分摊，保持 `book-complete-tangible-pending`、`pointEstimateReady=false`。
+
+**验证。** `npm run verify` 退出 0（`verify:core → verify:research → smoke:pages`；177 个文件 / 1435 项测试，test:real 17/17，测试阶段 Duration 60.29 秒；lint、信号门、数据门、prospective/claim/bank 检查与 smoke 均通过）；`npm run research:check` 退出 0（432 证据文件、issues:0；源事实归档 104 个文件、解压字节 412,964,277、清单 SHA-256 `7808c0e063639e2da69694b110e88df1afd328f4462a65e12994bba9545a2f7c`）；阶段 3 影子与 24 条基线台账复算均通过，新增 7 项阶段 3 测试。公开批次、政策哈希、929 有值 / 190 拒估 / 8 条撤下、paused/当前 0 行信号未变；未改 `public/` 或 UI，未推送、未部署。
+
+证据：[priority-nonus-b2-pilot-xingye-bank-2026-12-31.json](../scripts/research/v4-evidence/priority-nonus-b2-pilot-xingye-bank-2026-12-31.json)；当前批次影子：[v4-priority-nonus-b2-pilots-stage3-shadow-2026-12-31.json](evidence/v4-priority-nonus-b2-pilots-stage3-shadow-2026-12-31.json)；说明：[V4_PRIORITY_NONUS_B2_PILOTS_STAGE3_2026-12-31.md](V4_PRIORITY_NONUS_B2_PILOTS_STAGE3_2026-12-31.md)。

@@ -1,0 +1,527 @@
+{
+  "schemaVersion": 1,
+  "role": "valueprobe-priority-nonus-b2-pilot-xingye-bank-equity-components",
+  "reviewedAt": "2026-12-31",
+  "reviewStatus": "candidate-primary-source-reviewed",
+  "notes": [
+    "Third single-issuer non-US B2 source pilot for SHSE:601166, sourced from the original FY2025 Chinese annual report filed on CNINFO.",
+    "Amounts are in CNY base units for bridge inputs; the annual report presents statement amounts in RMB millions. Statement-derived values are multiplied by 1,000,000.",
+    "Candidate-only; no public policy, artifact, withholding or signal change."
+  ],
+  "entries": [
+    {
+      "symbol": "SHSE:601166",
+      "issuer": "兴业银行股份有限公司",
+      "issuerKey": "SHSE:601166",
+      "aShareCode": "601166",
+      "listingSymbols": [
+        "SHSE:601166"
+      ],
+      "b1RecordId": "B1-601166-2026-12-31",
+      "periodEnd": "2025-12-31",
+      "form": "annual-report",
+      "announcementId": "1225039240",
+      "filedAt": "2026-03-27",
+      "url": "https://static.cninfo.com.cn/finalpage/2026-03-27/1225039240.PDF",
+      "pdfSha256": "8ad7c2264a38441715cafd485a9214f0c180bc1eb037837bb0403013fadd586c",
+      "pageCount": 348,
+      "currency": "CNY",
+      "reviewedAt": "2026-12-31",
+      "reviewStatus": "candidate-primary-source-reviewed",
+      "components": {
+        "parentEquity": {
+          "status": "reported",
+          "value": 901716000000,
+          "unit": "CNY",
+          "scope": "parent",
+          "basis": "reported-attributable-to-parent",
+          "source": {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "兴业银行2025年年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-27",
+            "announcementId": "1225039240",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-27/1225039240.PDF",
+            "pdfSha256": "8ad7c2264a38441715cafd485a9214f0c180bc1eb037837bb0403013fadd586c",
+            "page": 190,
+            "location": "合并及银行资产负债表（续）— 股东权益",
+            "excerpt": "股东权益 股本 27 21,163 20,774 21,163 20,774 其他权益工具 28 82,612 118,960 82,612 118,960 其中：优先股 – 55,842 – 55,842 永续债 80,000 59,960 80,000 59,960 可转换债券权益成分 2,612 3,158 2,612 3,158 资本公积 29 82,440 74,733 82,798 75,085 其他综合收益 41 3,521 5,561 3,343 5,295 盈余公积 30 10,878 10,684 10,878 10,684 一般风险准备 31 134,490 125,365 123,514 115,054 未分配利润 32 566,612 525,831 522,703 487,115 归属于母公司股东权益合计 901,716 881,908 847,011 832,967 少数股东权益 11,930 11,703 – – 股东权益合计 913,646 893,611 847,011 832,967 负债和股东权益总计 11,094,256 10,507,898 10,779,940 10,211,035 "
+          },
+          "crossCheckSource": {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "兴业银行2025年年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-27",
+            "announcementId": "1225039240",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-27/1225039240.PDF",
+            "pdfSha256": "8ad7c2264a38441715cafd485a9214f0c180bc1eb037837bb0403013fadd586c",
+            "page": 30,
+            "location": "主要会计数据和财务指标 — 归属于母公司普通股股东的所有者权益",
+            "excerpt": "归属于母公司股东权益 901,716 881,908 2.25 796,224 归属于母公司普通股股东的所有者权益 821,716 766,106 7.26 710,422 每股计（人民币元） 归属于母公司普通股股东的每股净资产 38.83 36.88 5.29 34.20"
+          },
+          "note": "Equity attributable to owners of the parent is CNY 901,716m; total equity includes NCI of CNY 11,930m."
+        },
+        "totalEquity": {
+          "status": "reported",
+          "value": 913646000000,
+          "unit": "CNY",
+          "scope": "consolidated",
+          "basis": "reported-shareholders-equity",
+          "source": {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "兴业银行2025年年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-27",
+            "announcementId": "1225039240",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-27/1225039240.PDF",
+            "pdfSha256": "8ad7c2264a38441715cafd485a9214f0c180bc1eb037837bb0403013fadd586c",
+            "page": 190,
+            "location": "合并及银行资产负债表（续）— 股东权益",
+            "excerpt": "股东权益 股本 27 21,163 20,774 21,163 20,774 其他权益工具 28 82,612 118,960 82,612 118,960 其中：优先股 – 55,842 – 55,842 永续债 80,000 59,960 80,000 59,960 可转换债券权益成分 2,612 3,158 2,612 3,158 资本公积 29 82,440 74,733 82,798 75,085 其他综合收益 41 3,521 5,561 3,343 5,295 盈余公积 30 10,878 10,684 10,878 10,684 一般风险准备 31 134,490 125,365 123,514 115,054 未分配利润 32 566,612 525,831 522,703 487,115 归属于母公司股东权益合计 901,716 881,908 847,011 832,967 少数股东权益 11,930 11,703 – – 股东权益合计 913,646 893,611 847,011 832,967 负债和股东权益总计 11,094,256 10,507,898 10,779,940 10,211,035 "
+          },
+          "crossCheckSource": {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "兴业银行2025年年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-27",
+            "announcementId": "1225039240",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-27/1225039240.PDF",
+            "pdfSha256": "8ad7c2264a38441715cafd485a9214f0c180bc1eb037837bb0403013fadd586c",
+            "page": 197,
+            "location": "合并股东权益变动表 — 2025年度",
+            "excerpt": "合并股东权益变动表 2025年度 （除特别注明外，金额单位为人民币百万元） 附注七 归属于母公司股东权益 少数股东权益股东权益合计 股本 其他权益工具 资本公积 其他综合收益 盈余公积 一般风险准备 未分配利润 一、 2025年1月1日余额 20,774 118,960 74,733 5,561 10,684 125,365 525,831 11,703 893,611 二、 本年增减变动金额 （一） 净利润 – – – – – – 77,469 385 77,854 （二） 其他综合收益 41 – – – (2,243) – – – – (2,243) 上述（一）和（二）小计 – – – (2,243) – – 77,469 385 75,611 （三） 股东投入和减少资本 389 (36,348) 7,706 – – – – (14) (28,267) 1. 股东减少资本 – – (2) – – – – (18) (20) 2. 可转换公司债券转增权益 28 389 (546) 9,099 – – – – – 8,942 3. 发行永续债 28 – 50,000 (18) – – – – 2,000 51,982 4. 赎回永续债 28 – (29,960) (44) – – – – (1,996) (32,000) 5. 赎回优先股 28 – (55,842) (1,329) – – – – – (57,171) （四） 利润分配 – – – – 194 9,125 (36,485) (144) (27,310) 1. 提取盈余公积 30 – – – – 194 – (194) – – 2. 提取一般风险准备 31 – – – – – 9,125 (9,125) – – 3. 普通股股利分配 32 – – – – – – (22,433) (70) (22,503) 4. 优先股股息分配 32 – – – – – – (2,597) – (2,597) 5. 永续债利息分配 32 – – – – – – (2,136) (74) (2,210) （五） 其他 – – 1 203 – – (203) – 1 1. 其他综合收益结转留存收益 41 – – – 203 – – (203) – – 2. 权益法被动稀释 9 – – 1 – – – – – 1 三、 2025年12月31日余额 21,163 82,612 82,440 3,521 10,878 134,490 566,612 11,930 913,646 "
+          },
+          "note": "Consolidated shareholders equity is CNY 913,646m."
+        },
+        "noncontrollingInterest": {
+          "status": "reported",
+          "value": 11930000000,
+          "unit": "CNY",
+          "scope": "consolidated",
+          "basis": "reported-aggregate-nci",
+          "source": {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "兴业银行2025年年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-27",
+            "announcementId": "1225039240",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-27/1225039240.PDF",
+            "pdfSha256": "8ad7c2264a38441715cafd485a9214f0c180bc1eb037837bb0403013fadd586c",
+            "page": 190,
+            "location": "合并及银行资产负债表（续）— 股东权益",
+            "excerpt": "股东权益 股本 27 21,163 20,774 21,163 20,774 其他权益工具 28 82,612 118,960 82,612 118,960 其中：优先股 – 55,842 – 55,842 永续债 80,000 59,960 80,000 59,960 可转换债券权益成分 2,612 3,158 2,612 3,158 资本公积 29 82,440 74,733 82,798 75,085 其他综合收益 41 3,521 5,561 3,343 5,295 盈余公积 30 10,878 10,684 10,878 10,684 一般风险准备 31 134,490 125,365 123,514 115,054 未分配利润 32 566,612 525,831 522,703 487,115 归属于母公司股东权益合计 901,716 881,908 847,011 832,967 少数股东权益 11,930 11,703 – – 股东权益合计 913,646 893,611 847,011 832,967 负债和股东权益总计 11,094,256 10,507,898 10,779,940 10,211,035 "
+          },
+          "detailSource": {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "兴业银行2025年年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-27",
+            "announcementId": "1225039240",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-27/1225039240.PDF",
+            "pdfSha256": "8ad7c2264a38441715cafd485a9214f0c180bc1eb037837bb0403013fadd586c",
+            "page": 197,
+            "location": "合并股东权益变动表 — 2025年度",
+            "excerpt": "合并股东权益变动表 2025年度 （除特别注明外，金额单位为人民币百万元） 附注七 归属于母公司股东权益 少数股东权益股东权益合计 股本 其他权益工具 资本公积 其他综合收益 盈余公积 一般风险准备 未分配利润 一、 2025年1月1日余额 20,774 118,960 74,733 5,561 10,684 125,365 525,831 11,703 893,611 二、 本年增减变动金额 （一） 净利润 – – – – – – 77,469 385 77,854 （二） 其他综合收益 41 – – – (2,243) – – – – (2,243) 上述（一）和（二）小计 – – – (2,243) – – 77,469 385 75,611 （三） 股东投入和减少资本 389 (36,348) 7,706 – – – – (14) (28,267) 1. 股东减少资本 – – (2) – – – – (18) (20) 2. 可转换公司债券转增权益 28 389 (546) 9,099 – – – – – 8,942 3. 发行永续债 28 – 50,000 (18) – – – – 2,000 51,982 4. 赎回永续债 28 – (29,960) (44) – – – – (1,996) (32,000) 5. 赎回优先股 28 – (55,842) (1,329) – – – – – (57,171) （四） 利润分配 – – – – 194 9,125 (36,485) (144) (27,310) 1. 提取盈余公积 30 – – – – 194 – (194) – – 2. 提取一般风险准备 31 – – – – – 9,125 (9,125) – – 3. 普通股股利分配 32 – – – – – – (22,433) (70) (22,503) 4. 优先股股息分配 32 – – – – – – (2,597) – (2,597) 5. 永续债利息分配 32 – – – – – – (2,136) (74) (2,210) （五） 其他 – – 1 203 – – (203) – 1 1. 其他综合收益结转留存收益 41 – – – 203 – – (203) – – 2. 权益法被动稀释 9 – – 1 – – – – – 1 三、 2025年12月31日余额 21,163 82,612 82,440 3,521 10,878 134,490 566,612 11,930 913,646 "
+          },
+          "ownershipSource": {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "兴业银行2025年年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-27",
+            "announcementId": "1225039240",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-27/1225039240.PDF",
+            "pdfSha256": "8ad7c2264a38441715cafd485a9214f0c180bc1eb037837bb0403013fadd586c",
+            "page": 222,
+            "location": "七 财务报表附注 — 六、合并范围及主要子公司持股比例",
+            "excerpt": "主要子公司名称 主要经营地/ 注册地 业务性质 注册资本 持股比例 (%) (或类似权益比例) 人民币百万元 2025年12月31日2024年12月31日 兴业金融租赁有限责任公司 天津 金融租赁 9,000 100 100 兴业国际信托有限公司 福州 信托业务 10,000 73 73 "
+          },
+          "note": "Aggregate NCI is CNY 11,930m. The group consolidates Industrial Bank International Trust (73% held); the annual report does not disclose the NCI share of goodwill or intangible assets."
+        },
+        "preferredStock": {
+          "status": "reported",
+          "value": 80000000000,
+          "unit": "CNY",
+          "scope": "parent",
+          "basis": "perpetual-only-prior-claim",
+          "composition": [
+            {
+              "name": "优先股",
+              "value": 0
+            },
+            {
+              "name": "永续债",
+              "value": 80000000000
+            }
+          ],
+          "excludedFromPreferredClaim": [
+            {
+              "name": "可转换债券权益成分",
+              "value": 2612000000
+            }
+          ],
+          "source": {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "兴业银行2025年年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-27",
+            "announcementId": "1225039240",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-27/1225039240.PDF",
+            "pdfSha256": "8ad7c2264a38441715cafd485a9214f0c180bc1eb037837bb0403013fadd586c",
+            "page": 190,
+            "location": "合并及银行资产负债表（续）— 股东权益",
+            "excerpt": "股东权益 股本 27 21,163 20,774 21,163 20,774 其他权益工具 28 82,612 118,960 82,612 118,960 其中：优先股 – 55,842 – 55,842 永续债 80,000 59,960 80,000 59,960 可转换债券权益成分 2,612 3,158 2,612 3,158 资本公积 29 82,440 74,733 82,798 75,085 其他综合收益 41 3,521 5,561 3,343 5,295 盈余公积 30 10,878 10,684 10,878 10,684 一般风险准备 31 134,490 125,365 123,514 115,054 未分配利润 32 566,612 525,831 522,703 487,115 归属于母公司股东权益合计 901,716 881,908 847,011 832,967 少数股东权益 11,930 11,703 – – 股东权益合计 913,646 893,611 847,011 832,967 负债和股东权益总计 11,094,256 10,507,898 10,779,940 10,211,035 "
+          },
+          "detailSource": {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "兴业银行2025年年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-27",
+            "announcementId": "1225039240",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-27/1225039240.PDF",
+            "pdfSha256": "8ad7c2264a38441715cafd485a9214f0c180bc1eb037837bb0403013fadd586c",
+            "page": 270,
+            "location": "七 财务报表附注 — 28. 其他权益工具",
+            "excerpt": "28. 其他权益工具 注 本集团及本银行 2025年 12月31日 2024年 12月31日 可转换公司债券权益成分 28.1 2,612 3,158 优先股 28.2 – 55,842 永续债 28.3 80,000 59,960 合计 82,612 118,960 28.1 截至2025年12月31日，本银行发行的可转换公司债券权益成分为人民币26.12亿元（2024年：人民币31.58亿元），具 体信息参见附注七、24(10)。 "
+          },
+          "note": "Other equity instruments total CNY 82,612m: perpetual capital bonds 80,000, preference shares 0 after redemption, and convertible bond equity component 2,612. The bank reports common equity attributable to parent of CNY 821,716m = 901,716 parent equity - 80,000 perpetual, so the convertible bond equity component remains in common shareholders equity and is not mapped to the prior-claim preferredStock slot."
+        },
+        "goodwill": {
+          "status": "reported",
+          "value": 532000000,
+          "unit": "CNY",
+          "scope": "consolidated",
+          "basis": "goodwill-of-majority-owned-subsidiary",
+          "source": {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "兴业银行2025年年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-27",
+            "announcementId": "1225039240",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-27/1225039240.PDF",
+            "pdfSha256": "8ad7c2264a38441715cafd485a9214f0c180bc1eb037837bb0403013fadd586c",
+            "page": 253,
+            "location": "七 财务报表附注 — 13. 商誉",
+            "excerpt": "13. 商誉 兴业国际信托有限公司 本集团 2025年 1月1日 本年增加 本年减少 2025年 12月31日 账面原值 532 – – 532 减值准备 – – – – 账面价值 532 – – 532 商誉来自于本集团2011年2月收购兴业国际信托有限公司，以及兴业国际信托有限公司2015年3月增持兴业期货有限公司。 "
+          },
+          "ownershipSource": {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "兴业银行2025年年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-27",
+            "announcementId": "1225039240",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-27/1225039240.PDF",
+            "pdfSha256": "8ad7c2264a38441715cafd485a9214f0c180bc1eb037837bb0403013fadd586c",
+            "page": 222,
+            "location": "七 财务报表附注 — 六、合并范围及主要子公司持股比例",
+            "excerpt": "主要子公司名称 主要经营地/ 注册地 业务性质 注册资本 持股比例 (%) (或类似权益比例) 人民币百万元 2025年12月31日2024年12月31日 兴业金融租赁有限责任公司 天津 金融租赁 9,000 100 100 兴业国际信托有限公司 福州 信托业务 10,000 73 73 "
+          },
+          "note": "Goodwill of CNY 532m comes from the acquisition of Industrial Bank International Trust (73% held) and its increase in Industrial Bank Futures. The annual report does not state the NCI share of this goodwill."
+        },
+        "intangibles": {
+          "status": "reported",
+          "value": 1059000000,
+          "unit": "CNY",
+          "scope": "consolidated",
+          "basis": "reported-consolidated-nci-allocation-not-disclosed",
+          "source": {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "兴业银行2025年年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-27",
+            "announcementId": "1225039240",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-27/1225039240.PDF",
+            "pdfSha256": "8ad7c2264a38441715cafd485a9214f0c180bc1eb037837bb0403013fadd586c",
+            "page": 188,
+            "location": "合并及银行资产负债表 — 无形资产与商誉",
+            "excerpt": "无形资产 1,059 1,122 927 1,006 商誉 13 532 532 – –"
+          },
+          "note": "Consolidated intangible assets are CNY 1,059m versus CNY 927m at the bank, leaving CNY 132m in subsidiaries; the annual report does not disclose the NCI share."
+        },
+        "redeemableNoncontrollingInterest": {
+          "status": "reported-absent",
+          "value": 0,
+          "unit": "CNY",
+          "scope": "consolidated",
+          "basis": "absent-no-separate-redeemable-nci-line",
+          "source": {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "兴业银行2025年年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-27",
+            "announcementId": "1225039240",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-27/1225039240.PDF",
+            "pdfSha256": "8ad7c2264a38441715cafd485a9214f0c180bc1eb037837bb0403013fadd586c",
+            "page": 190,
+            "location": "合并及银行资产负债表（续）— 股东权益",
+            "excerpt": "股东权益 股本 27 21,163 20,774 21,163 20,774 其他权益工具 28 82,612 118,960 82,612 118,960 其中：优先股 – 55,842 – 55,842 永续债 80,000 59,960 80,000 59,960 可转换债券权益成分 2,612 3,158 2,612 3,158 资本公积 29 82,440 74,733 82,798 75,085 其他综合收益 41 3,521 5,561 3,343 5,295 盈余公积 30 10,878 10,684 10,878 10,684 一般风险准备 31 134,490 125,365 123,514 115,054 未分配利润 32 566,612 525,831 522,703 487,115 归属于母公司股东权益合计 901,716 881,908 847,011 832,967 少数股东权益 11,930 11,703 – – 股东权益合计 913,646 893,611 847,011 832,967 负债和股东权益总计 11,094,256 10,507,898 10,779,940 10,211,035 "
+          },
+          "note": "No redeemable NCI or mezzanine equity is presented."
+        }
+      },
+      "shareEvidence": {
+        "basis": "period-end-outstanding",
+        "asOf": "2025-12-31",
+        "periodEnd": "2025-12-31",
+        "exact": true,
+        "classes": [
+          {
+            "name": "人民币普通股（A股）",
+            "shares": 21162855196,
+            "economicRights": "common"
+          }
+        ],
+        "source": {
+          "type": "cninfo-annual-report",
+          "form": "annual-report",
+          "documentTitle": "兴业银行2025年年度报告",
+          "periodEnd": "2025-12-31",
+          "filedAt": "2026-03-27",
+          "announcementId": "1225039240",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-03-27/1225039240.PDF",
+          "pdfSha256": "8ad7c2264a38441715cafd485a9214f0c180bc1eb037837bb0403013fadd586c",
+          "page": 169,
+          "location": "第六章 股份变动及股东情况 — 股份变动情况表",
+          "excerpt": "二、无限售条件流通股份 20,774,308,106 100 – 388,547,090 21,162,855,196 100 三、股份总数 20,774,308,106 100 – 388,547,090 21,162,855,196 100 "
+        },
+        "note": "Year-end ordinary shares total 21,162,855,196, after 388,547,090 shares issued on conversion of the A-share convertible bond during 2025."
+      },
+      "treasuryShares": {
+        "status": "reported-absent",
+        "value": 0,
+        "unit": "shares",
+        "basis": "no-treasury-share-line",
+        "sources": [
+          {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "兴业银行2025年年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-27",
+            "announcementId": "1225039240",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-27/1225039240.PDF",
+            "pdfSha256": "8ad7c2264a38441715cafd485a9214f0c180bc1eb037837bb0403013fadd586c",
+            "page": 169,
+            "location": "第六章 股份变动及股东情况 — 股份变动情况表",
+            "excerpt": "二、无限售条件流通股份 20,774,308,106 100 – 388,547,090 21,162,855,196 100 三、股份总数 20,774,308,106 100 – 388,547,090 21,162,855,196 100 "
+          },
+          {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "兴业银行2025年年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-27",
+            "announcementId": "1225039240",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-27/1225039240.PDF",
+            "pdfSha256": "8ad7c2264a38441715cafd485a9214f0c180bc1eb037837bb0403013fadd586c",
+            "page": 190,
+            "location": "合并及银行资产负债表（续）— 股东权益",
+            "excerpt": "股东权益 股本 27 21,163 20,774 21,163 20,774 其他权益工具 28 82,612 118,960 82,612 118,960 其中：优先股 – 55,842 – 55,842 永续债 80,000 59,960 80,000 59,960 可转换债券权益成分 2,612 3,158 2,612 3,158 资本公积 29 82,440 74,733 82,798 75,085 其他综合收益 41 3,521 5,561 3,343 5,295 盈余公积 30 10,878 10,684 10,878 10,684 一般风险准备 31 134,490 125,365 123,514 115,054 未分配利润 32 566,612 525,831 522,703 487,115 归属于母公司股东权益合计 901,716 881,908 847,011 832,967 少数股东权益 11,930 11,703 – – 股东权益合计 913,646 893,611 847,011 832,967 负债和股东权益总计 11,094,256 10,507,898 10,779,940 10,211,035 "
+          }
+        ],
+        "note": "The consolidated balance sheet has no treasury-share line; the share table reports total shares equal to unrestricted shares."
+      },
+      "epsEvidence": {
+        "commonNetIncome": 72736000000,
+        "commonNetIncomeDiluted": 73924000000,
+        "weightedAverageBasicShares": 21001000000,
+        "weightedAverageDilutedShares": 23021000000,
+        "reportedBasicEps": 3.46,
+        "reportedDilutedEps": 3.21,
+        "grossNetIncomeAttributableToParent": 77469000000,
+        "preferredShareholderNetIncome": 2597000000,
+        "perpetualBondNetIncome": 2136000000,
+        "convertibleBondInterestAddBack": 1188000000,
+        "basis": "basic-and-diluted-as-reported",
+        "source": {
+          "type": "cninfo-annual-report",
+          "form": "annual-report",
+          "documentTitle": "兴业银行2025年年度报告",
+          "periodEnd": "2025-12-31",
+          "filedAt": "2026-03-27",
+          "announcementId": "1225039240",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-03-27/1225039240.PDF",
+          "pdfSha256": "8ad7c2264a38441715cafd485a9214f0c180bc1eb037837bb0403013fadd586c",
+          "page": 281,
+          "location": "七 财务报表附注 — 42. 每股收益",
+          "excerpt": "42. 每股收益 42.1 基本每股收益 本集团 2025年 2024年 归属于母公司股东当期净利润 77,469 77,205 减：归属于母公司优先股股东的当期净利润 (2,597) (2,793) 减：归属于母公司永续债的当期净利润 (2,136) (1,419) 归属于普通股股东的当期净利润 72,736 72,993 发行在外普通股的加权平均数（百万股） 21,001 20,774 基本每股收益（人民币元） 3.46 3.51 本集团在计算每股收益时，归属于普通股股东的当期净利润未包含本期已宣告发放的优先股股息和永续债利息。 42.2 稀释每股收益 本集团 2025年 2024年 归属于普通股股东的当期净利润 72,736 72,993 加：本年度可转换公司债券的利息费用（税后） 1,188 1,300 本年度用于计算稀释每股收益的净利润 73,924 74,293 发行在外普通股的加权平均数（百万股） 21,001 20,774 加：假定可转换公司债券全部转换为普通股的加权平均数（百万股） 2,020 2,247 用以计算稀释每股收益的当年发行在外普通股的加权平均数（百万股） 23,021 23,021 稀释每股收益（人民币元） 3.21 3.23 "
+        },
+        "note": "Basic common net income is CNY 72,736m (77,469 - preference net income 2,597 - perpetual bond net income 2,136) over 21,001m weighted shares. Diluted net income adds back after-tax convertible bond interest of CNY 1,188m to reach 73,924m over 23,021m weighted shares. Basic and diluted reported EPS are 3.46 and 3.21."
+      },
+      "validation": {
+        "expectedParentEquity": 901716000000,
+        "expectedTotalEquity": 913646000000,
+        "expectedNoncontrollingInterest": 11930000000,
+        "expectedPreferredStock": 80000000000,
+        "expectedPreferredShares": 0,
+        "expectedPerpetualBonds": 80000000000,
+        "expectedParentCommonEquity": 821716000000,
+        "expectedGoodwill": 532000000,
+        "expectedIntangibles": 1059000000,
+        "expectedGoodwillDeduction": null,
+        "expectedIntangibleDeduction": null,
+        "expectedParentTangibleCommonEquity": null,
+        "expectedPeriodEndShares": 21162855196,
+        "expectedWeightedAverageBasicShares": 21001000000,
+        "expectedWeightedAverageDilutedShares": 23021000000,
+        "expectedCommonNetIncome": 72736000000,
+        "expectedCommonNetIncomeDiluted": 73924000000,
+        "expectedBasicEps": 3.46,
+        "expectedDilutedEps": 3.21,
+        "reportedCommonBookPerShare": 38.83,
+        "expectedPointEstimateReady": false,
+        "expectedBridgeStatus": "book-complete-tangible-pending",
+        "expectedGapReasons": [
+          "GOODWILL_NCI_ALLOCATION_UNVERIFIED",
+          "INTANGIBLES_NCI_ALLOCATION_UNVERIFIED"
+        ]
+      },
+      "reviewNotes": [
+        "This is the third non-US B2 issuer-level source pilot. It covers SHSE:601166 (Industrial Bank Co., Ltd.), an A-share-only residual-income listing in the 24-listing three-market scope.",
+        "Other equity instruments total CNY 82,612m: perpetual capital bonds 80,000, preference shares 0 after all preference shares were redeemed in 2025, and convertible bond equity component 2,612. The bridge preferredStock prior-claim slot carries only the 80,000 perpetual capital bonds; the convertible bond equity component is left in common equity consistently with the bank common-equity and basic EPS presentation. This mapping requires policy review.",
+        "NCI is CNY 11,930m. Goodwill of CNY 532m comes from the 73%-held Industrial Bank International Trust; consolidated intangibles of CNY 1,059m vs parent CNY 927m leave CNY 132m in subsidiaries. The annual report does not disclose the NCI share of either goodwill or intangibles, so both deductions remain pending.",
+        "The annual report does not present a separate intangible-asset footnote table on the inspected pages; the consolidated and parent amounts are taken from the face of the balance sheet. Fixed amortisation policies are disclosed in the accounting policy notes.",
+        "No public artifact or policy is changed. Public per-share fields are later TTM coverage and are not used as FY2025 B2 evidence."
+      ],
+      "openPolicyQuestions": [
+        "Mapping perpetual capital bonds to the preferredStock prior-claim slot while leaving the convertible bond equity component in common equity",
+        "Treatment of intangible assets (including land-use rights where present) in tangible equity"
+      ],
+      "openSourceGaps": [
+        "NCI share of goodwill from the 73%-held Industrial Bank International Trust is not disclosed.",
+        "NCI share of consolidated intangible assets is not disclosed."
+      ],
+      "sources": [
+        {
+          "type": "cninfo-annual-report",
+          "form": "annual-report",
+          "documentTitle": "兴业银行2025年年度报告",
+          "periodEnd": "2025-12-31",
+          "filedAt": "2026-03-27",
+          "announcementId": "1225039240",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-03-27/1225039240.PDF",
+          "pdfSha256": "8ad7c2264a38441715cafd485a9214f0c180bc1eb037837bb0403013fadd586c",
+          "page": 30,
+          "location": "主要会计数据和财务指标 — 归属于母公司普通股股东的所有者权益",
+          "excerpt": "归属于母公司股东权益 901,716 881,908 2.25 796,224 归属于母公司普通股股东的所有者权益 821,716 766,106 7.26 710,422 每股计（人民币元） 归属于母公司普通股股东的每股净资产 38.83 36.88 5.29 34.20"
+        },
+        {
+          "type": "cninfo-annual-report",
+          "form": "annual-report",
+          "documentTitle": "兴业银行2025年年度报告",
+          "periodEnd": "2025-12-31",
+          "filedAt": "2026-03-27",
+          "announcementId": "1225039240",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-03-27/1225039240.PDF",
+          "pdfSha256": "8ad7c2264a38441715cafd485a9214f0c180bc1eb037837bb0403013fadd586c",
+          "page": 169,
+          "location": "第六章 股份变动及股东情况 — 股份变动情况表",
+          "excerpt": "二、无限售条件流通股份 20,774,308,106 100 – 388,547,090 21,162,855,196 100 三、股份总数 20,774,308,106 100 – 388,547,090 21,162,855,196 100 "
+        },
+        {
+          "type": "cninfo-annual-report",
+          "form": "annual-report",
+          "documentTitle": "兴业银行2025年年度报告",
+          "periodEnd": "2025-12-31",
+          "filedAt": "2026-03-27",
+          "announcementId": "1225039240",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-03-27/1225039240.PDF",
+          "pdfSha256": "8ad7c2264a38441715cafd485a9214f0c180bc1eb037837bb0403013fadd586c",
+          "page": 188,
+          "location": "合并及银行资产负债表 — 无形资产与商誉",
+          "excerpt": "无形资产 1,059 1,122 927 1,006 商誉 13 532 532 – –"
+        },
+        {
+          "type": "cninfo-annual-report",
+          "form": "annual-report",
+          "documentTitle": "兴业银行2025年年度报告",
+          "periodEnd": "2025-12-31",
+          "filedAt": "2026-03-27",
+          "announcementId": "1225039240",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-03-27/1225039240.PDF",
+          "pdfSha256": "8ad7c2264a38441715cafd485a9214f0c180bc1eb037837bb0403013fadd586c",
+          "page": 190,
+          "location": "合并及银行资产负债表（续）— 股东权益",
+          "excerpt": "股东权益 股本 27 21,163 20,774 21,163 20,774 其他权益工具 28 82,612 118,960 82,612 118,960 其中：优先股 – 55,842 – 55,842 永续债 80,000 59,960 80,000 59,960 可转换债券权益成分 2,612 3,158 2,612 3,158 资本公积 29 82,440 74,733 82,798 75,085 其他综合收益 41 3,521 5,561 3,343 5,295 盈余公积 30 10,878 10,684 10,878 10,684 一般风险准备 31 134,490 125,365 123,514 115,054 未分配利润 32 566,612 525,831 522,703 487,115 归属于母公司股东权益合计 901,716 881,908 847,011 832,967 少数股东权益 11,930 11,703 – – 股东权益合计 913,646 893,611 847,011 832,967 负债和股东权益总计 11,094,256 10,507,898 10,779,940 10,211,035 "
+        },
+        {
+          "type": "cninfo-annual-report",
+          "form": "annual-report",
+          "documentTitle": "兴业银行2025年年度报告",
+          "periodEnd": "2025-12-31",
+          "filedAt": "2026-03-27",
+          "announcementId": "1225039240",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-03-27/1225039240.PDF",
+          "pdfSha256": "8ad7c2264a38441715cafd485a9214f0c180bc1eb037837bb0403013fadd586c",
+          "page": 197,
+          "location": "合并股东权益变动表 — 2025年度",
+          "excerpt": "合并股东权益变动表 2025年度 （除特别注明外，金额单位为人民币百万元） 附注七 归属于母公司股东权益 少数股东权益股东权益合计 股本 其他权益工具 资本公积 其他综合收益 盈余公积 一般风险准备 未分配利润 一、 2025年1月1日余额 20,774 118,960 74,733 5,561 10,684 125,365 525,831 11,703 893,611 二、 本年增减变动金额 （一） 净利润 – – – – – – 77,469 385 77,854 （二） 其他综合收益 41 – – – (2,243) – – – – (2,243) 上述（一）和（二）小计 – – – (2,243) – – 77,469 385 75,611 （三） 股东投入和减少资本 389 (36,348) 7,706 – – – – (14) (28,267) 1. 股东减少资本 – – (2) – – – – (18) (20) 2. 可转换公司债券转增权益 28 389 (546) 9,099 – – – – – 8,942 3. 发行永续债 28 – 50,000 (18) – – – – 2,000 51,982 4. 赎回永续债 28 – (29,960) (44) – – – – (1,996) (32,000) 5. 赎回优先股 28 – (55,842) (1,329) – – – – – (57,171) （四） 利润分配 – – – – 194 9,125 (36,485) (144) (27,310) 1. 提取盈余公积 30 – – – – 194 – (194) – – 2. 提取一般风险准备 31 – – – – – 9,125 (9,125) – – 3. 普通股股利分配 32 – – – – – – (22,433) (70) (22,503) 4. 优先股股息分配 32 – – – – – – (2,597) – (2,597) 5. 永续债利息分配 32 – – – – – – (2,136) (74) (2,210) （五） 其他 – – 1 203 – – (203) – 1 1. 其他综合收益结转留存收益 41 – – – 203 – – (203) – – 2. 权益法被动稀释 9 – – 1 – – – – – 1 三、 2025年12月31日余额 21,163 82,612 82,440 3,521 10,878 134,490 566,612 11,930 913,646 "
+        },
+        {
+          "type": "cninfo-annual-report",
+          "form": "annual-report",
+          "documentTitle": "兴业银行2025年年度报告",
+          "periodEnd": "2025-12-31",
+          "filedAt": "2026-03-27",
+          "announcementId": "1225039240",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-03-27/1225039240.PDF",
+          "pdfSha256": "8ad7c2264a38441715cafd485a9214f0c180bc1eb037837bb0403013fadd586c",
+          "page": 222,
+          "location": "七 财务报表附注 — 六、合并范围及主要子公司持股比例",
+          "excerpt": "主要子公司名称 主要经营地/ 注册地 业务性质 注册资本 持股比例 (%) (或类似权益比例) 人民币百万元 2025年12月31日2024年12月31日 兴业金融租赁有限责任公司 天津 金融租赁 9,000 100 100 兴业国际信托有限公司 福州 信托业务 10,000 73 73 "
+        },
+        {
+          "type": "cninfo-annual-report",
+          "form": "annual-report",
+          "documentTitle": "兴业银行2025年年度报告",
+          "periodEnd": "2025-12-31",
+          "filedAt": "2026-03-27",
+          "announcementId": "1225039240",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-03-27/1225039240.PDF",
+          "pdfSha256": "8ad7c2264a38441715cafd485a9214f0c180bc1eb037837bb0403013fadd586c",
+          "page": 253,
+          "location": "七 财务报表附注 — 13. 商誉",
+          "excerpt": "13. 商誉 兴业国际信托有限公司 本集团 2025年 1月1日 本年增加 本年减少 2025年 12月31日 账面原值 532 – – 532 减值准备 – – – – 账面价值 532 – – 532 商誉来自于本集团2011年2月收购兴业国际信托有限公司，以及兴业国际信托有限公司2015年3月增持兴业期货有限公司。 "
+        },
+        {
+          "type": "cninfo-annual-report",
+          "form": "annual-report",
+          "documentTitle": "兴业银行2025年年度报告",
+          "periodEnd": "2025-12-31",
+          "filedAt": "2026-03-27",
+          "announcementId": "1225039240",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-03-27/1225039240.PDF",
+          "pdfSha256": "8ad7c2264a38441715cafd485a9214f0c180bc1eb037837bb0403013fadd586c",
+          "page": 270,
+          "location": "七 财务报表附注 — 28. 其他权益工具",
+          "excerpt": "28. 其他权益工具 注 本集团及本银行 2025年 12月31日 2024年 12月31日 可转换公司债券权益成分 28.1 2,612 3,158 优先股 28.2 – 55,842 永续债 28.3 80,000 59,960 合计 82,612 118,960 28.1 截至2025年12月31日，本银行发行的可转换公司债券权益成分为人民币26.12亿元（2024年：人民币31.58亿元），具 体信息参见附注七、24(10)。 "
+        },
+        {
+          "type": "cninfo-annual-report",
+          "form": "annual-report",
+          "documentTitle": "兴业银行2025年年度报告",
+          "periodEnd": "2025-12-31",
+          "filedAt": "2026-03-27",
+          "announcementId": "1225039240",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-03-27/1225039240.PDF",
+          "pdfSha256": "8ad7c2264a38441715cafd485a9214f0c180bc1eb037837bb0403013fadd586c",
+          "page": 281,
+          "location": "七 财务报表附注 — 42. 每股收益",
+          "excerpt": "42. 每股收益 42.1 基本每股收益 本集团 2025年 2024年 归属于母公司股东当期净利润 77,469 77,205 减：归属于母公司优先股股东的当期净利润 (2,597) (2,793) 减：归属于母公司永续债的当期净利润 (2,136) (1,419) 归属于普通股股东的当期净利润 72,736 72,993 发行在外普通股的加权平均数（百万股） 21,001 20,774 基本每股收益（人民币元） 3.46 3.51 本集团在计算每股收益时，归属于普通股股东的当期净利润未包含本期已宣告发放的优先股股息和永续债利息。 42.2 稀释每股收益 本集团 2025年 2024年 归属于普通股股东的当期净利润 72,736 72,993 加：本年度可转换公司债券的利息费用（税后） 1,188 1,300 本年度用于计算稀释每股收益的净利润 73,924 74,293 发行在外普通股的加权平均数（百万股） 21,001 20,774 加：假定可转换公司债券全部转换为普通股的加权平均数（百万股） 2,020 2,247 用以计算稀释每股收益的当年发行在外普通股的加权平均数（百万股） 23,021 23,021 稀释每股收益（人民币元） 3.21 3.23 "
+        }
+      ]
+    }
+  ]
+}
