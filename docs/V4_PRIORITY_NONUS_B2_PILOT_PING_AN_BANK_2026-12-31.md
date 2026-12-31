@@ -4,6 +4,8 @@
 
 机器影子：[v4-priority-nonus-b2-pilot-ping-an-bank-shadow-2026-12-31.json](evidence/v4-priority-nonus-b2-pilot-ping-an-bank-shadow-2026-12-31.json)；原始证据：[priority-nonus-b2-pilot-ping-an-bank-2026-12-31.json](../scripts/research/v4-evidence/priority-nonus-b2-pilot-ping-an-bank-2026-12-31.json)；脚本：[v4-priority-nonus-b2-pilot-ping-an-bank-shadow.mjs](../scripts/research/v4-priority-nonus-b2-pilot-ping-an-bank-shadow.mjs)；测试：[v4-priority-nonus-b2-pilot-ping-an-bank-shadow.test.js](../tests/unit/v4-priority-nonus-b2-pilot-ping-an-bank-shadow.test.js)。
 
+后续阶段：当前 B2 批次已进入 [阶段 2](V4_PRIORITY_NONUS_B2_PILOTS_STAGE2_2026-12-31.md)，并新增民生银行；本文件保留为首个试点历史记录，Ping An Bank 的候选桥数值不变。
+
 ## 1. 结果
 
 - **范围**：本次仅完成 SZSE:000001 平安银行 1 条挂牌、1 家发行人；它是 24 条三地市场范围中 21 条 B2 适用 residual-income 挂牌之一。当前 24 条缺口台账仍保留其 B2 基线记录：21 条适用、13 家发行人、0 条 contract-ready；试点后仍有 **20 条挂牌 / 12 家发行人**没有完成候选 B2。

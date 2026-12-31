@@ -1,0 +1,622 @@
+{
+  "schemaVersion": 1,
+  "role": "valueprobe-priority-nonus-b2-pilot-minsheng-bank-equity-components",
+  "reviewedAt": "2026-12-31",
+  "reviewStatus": "candidate-primary-source-reviewed",
+  "notes": [
+    "Second single-issuer non-US B2 source pilot for SHSE:600016, sourced from the original FY2025 Chinese annual report filed on CNINFO.",
+    "Amounts are in CNY base units for bridge inputs; the annual report presents statement amounts in RMB millions. Statement-derived values are multiplied by 1,000,000.",
+    "Candidate-only; no public policy, artifact, withholding or signal change."
+  ],
+  "entries": [
+    {
+      "symbol": "SHSE:600016",
+      "issuer": "中国民生银行股份有限公司",
+      "issuerKey": "SHSE:600016",
+      "aShareCode": "600016",
+      "listingSymbols": [
+        "SHSE:600016"
+      ],
+      "b1RecordId": "B1-600016-2026-12-31",
+      "periodEnd": "2025-12-31",
+      "form": "annual-report",
+      "announcementId": "1225062867",
+      "filedAt": "2026-03-31",
+      "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225062867.PDF",
+      "pdfSha256": "86691c8a6c47b4b2bd918017cdf5227996a2bad71a972dd089630de192ae3e57",
+      "pageCount": 305,
+      "currency": "CNY",
+      "reviewedAt": "2026-12-31",
+      "reviewStatus": "candidate-primary-source-reviewed",
+      "components": {
+        "parentEquity": {
+          "status": "reported",
+          "value": 689637000000,
+          "unit": "CNY",
+          "scope": "parent",
+          "basis": "reported-attributable-to-parent",
+          "source": {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "中国民生银行2025年年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-31",
+            "announcementId": "1225062867",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225062867.PDF",
+            "pdfSha256": "86691c8a6c47b4b2bd918017cdf5227996a2bad71a972dd089630de192ae3e57",
+            "page": 121,
+            "location": "合并及银行资产负债表 — 股东权益",
+            "excerpt": "股东权益 股本 28 43,782 43,782 43,782 43,782 其他权益工具 125,000 95,000 125,000 95,000 其中：优先股 29 20,000 20,000 20,000 20,000 永续债 30 105,000 75,000 105,000 75,000 资本公积 32 58,141 58,087 57,543 57,498 其他综合收益 47 5,245 7,192 4,531 6,665 盈余公积 33 64,829 61,888 64,829 61,888 一般风险准备 33 101,642 99,279 97,059 95,009 未分配利润 33 290,998 277,631 282,341 269,662 归属于本行股东权益合计 689,637 642,859 675,085 629,504 少数股东权益 34 13,560 13,709 – – 股东权益合计 703,197 656,568 675,085 629,504 负债和股东权益总计 7,832,567 7,814,969 7,593,974 7,571,013 后附财务报表附注为本财务报表的组成部分。 "
+          },
+          "crossCheckSource": {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "中国民生银行2025年年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-31",
+            "announcementId": "1225062867",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225062867.PDF",
+            "pdfSha256": "86691c8a6c47b4b2bd918017cdf5227996a2bad71a972dd089630de192ae3e57",
+            "page": 16,
+            "location": "第二章 会计数据和财务指标摘要 — 规模指标",
+            "excerpt": "归属于本行股东权益总额 689,637 642,859 7.28 624,602 归属于本行普通股股东权益总额 564,637 547,859 3.06 529,602 归属于本行普通股股东的每股净资产 （人民币元） 12.90 12.51 3.12 12.10"
+          },
+          "note": "Owners of the parent have equity of CNY 689,637m; consolidated equity is CNY 703,197m including NCI of CNY 13,560m."
+        },
+        "totalEquity": {
+          "status": "reported",
+          "value": 703197000000,
+          "unit": "CNY",
+          "scope": "consolidated",
+          "basis": "reported-shareholders-equity",
+          "source": {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "中国民生银行2025年年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-31",
+            "announcementId": "1225062867",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225062867.PDF",
+            "pdfSha256": "86691c8a6c47b4b2bd918017cdf5227996a2bad71a972dd089630de192ae3e57",
+            "page": 121,
+            "location": "合并及银行资产负债表 — 股东权益",
+            "excerpt": "股东权益 股本 28 43,782 43,782 43,782 43,782 其他权益工具 125,000 95,000 125,000 95,000 其中：优先股 29 20,000 20,000 20,000 20,000 永续债 30 105,000 75,000 105,000 75,000 资本公积 32 58,141 58,087 57,543 57,498 其他综合收益 47 5,245 7,192 4,531 6,665 盈余公积 33 64,829 61,888 64,829 61,888 一般风险准备 33 101,642 99,279 97,059 95,009 未分配利润 33 290,998 277,631 282,341 269,662 归属于本行股东权益合计 689,637 642,859 675,085 629,504 少数股东权益 34 13,560 13,709 – – 股东权益合计 703,197 656,568 675,085 629,504 负债和股东权益总计 7,832,567 7,814,969 7,593,974 7,571,013 后附财务报表附注为本财务报表的组成部分。 "
+          },
+          "crossCheckSource": {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "中国民生银行2025年年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-31",
+            "announcementId": "1225062867",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225062867.PDF",
+            "pdfSha256": "86691c8a6c47b4b2bd918017cdf5227996a2bad71a972dd089630de192ae3e57",
+            "page": 38,
+            "location": "第三章 管理层讨论与分析 — 股东权益",
+            "excerpt": "股本 43,782 43,782 – 其他权益工具 125,000 95,000 31.58 其中：优先股 20,000 20,000 – 永续债 105,000 75,000 40.00 资本公积 58,141 58,087 0.09 其他综合收益 5,245 7,192 -27.07 盈余公积 64,829 61,888 4.75 一般风险准备 101,642 99,279 2.38 未分配利润 290,998 277,631 4.81 归属于本行股东权益总额 689,637 642,859 7.28 少数股东权益 13,560 13,709 -1.09 合计 703,197 656,568 7.10"
+          },
+          "note": "Consolidated shareholders equity includes attributable-to-parent equity and NCI."
+        },
+        "noncontrollingInterest": {
+          "status": "reported",
+          "value": 13560000000,
+          "unit": "CNY",
+          "scope": "consolidated",
+          "basis": "reported-aggregate-nci",
+          "source": {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "中国民生银行2025年年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-31",
+            "announcementId": "1225062867",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225062867.PDF",
+            "pdfSha256": "86691c8a6c47b4b2bd918017cdf5227996a2bad71a972dd089630de192ae3e57",
+            "page": 121,
+            "location": "合并及银行资产负债表 — 股东权益",
+            "excerpt": "股东权益 股本 28 43,782 43,782 43,782 43,782 其他权益工具 125,000 95,000 125,000 95,000 其中：优先股 29 20,000 20,000 20,000 20,000 永续债 30 105,000 75,000 105,000 75,000 资本公积 32 58,141 58,087 57,543 57,498 其他综合收益 47 5,245 7,192 4,531 6,665 盈余公积 33 64,829 61,888 64,829 61,888 一般风险准备 33 101,642 99,279 97,059 95,009 未分配利润 33 290,998 277,631 282,341 269,662 归属于本行股东权益合计 689,637 642,859 675,085 629,504 少数股东权益 34 13,560 13,709 – – 股东权益合计 703,197 656,568 675,085 629,504 负债和股东权益总计 7,832,567 7,814,969 7,593,974 7,571,013 后附财务报表附注为本财务报表的组成部分。 "
+          },
+          "detailSource": {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "中国民生银行2025年年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-31",
+            "announcementId": "1225062867",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225062867.PDF",
+            "pdfSha256": "86691c8a6c47b4b2bd918017cdf5227996a2bad71a972dd089630de192ae3e57",
+            "page": 216,
+            "location": "八 财务报表主要项目附注 — 34 少数股东权益",
+            "excerpt": "34 少数股东权益 于2025年12月31日，归属于各子公司少数股东的权益为人民币135.60亿元（2024年12月31日：人民 币137.09亿元）。 "
+          },
+          "note": "Aggregate NCI is CNY 13,560m. Note 34 discloses only the aggregate balance; it does not allocate consolidated intangibles to NCI holders."
+        },
+        "preferredStock": {
+          "status": "reported",
+          "value": 125000000000,
+          "unit": "CNY",
+          "scope": "parent",
+          "basis": "other-equity-instruments",
+          "composition": [
+            {
+              "name": "优先股",
+              "value": 20000000000
+            },
+            {
+              "name": "永续债",
+              "value": 105000000000
+            }
+          ],
+          "source": {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "中国民生银行2025年年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-31",
+            "announcementId": "1225062867",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225062867.PDF",
+            "pdfSha256": "86691c8a6c47b4b2bd918017cdf5227996a2bad71a972dd089630de192ae3e57",
+            "page": 121,
+            "location": "合并及银行资产负债表 — 股东权益",
+            "excerpt": "股东权益 股本 28 43,782 43,782 43,782 43,782 其他权益工具 125,000 95,000 125,000 95,000 其中：优先股 29 20,000 20,000 20,000 20,000 永续债 30 105,000 75,000 105,000 75,000 资本公积 32 58,141 58,087 57,543 57,498 其他综合收益 47 5,245 7,192 4,531 6,665 盈余公积 33 64,829 61,888 64,829 61,888 一般风险准备 33 101,642 99,279 97,059 95,009 未分配利润 33 290,998 277,631 282,341 269,662 归属于本行股东权益合计 689,637 642,859 675,085 629,504 少数股东权益 34 13,560 13,709 – – 股东权益合计 703,197 656,568 675,085 629,504 负债和股东权益总计 7,832,567 7,814,969 7,593,974 7,571,013 后附财务报表附注为本财务报表的组成部分。 "
+          },
+          "classificationSource": {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "中国民生银行2025年年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-31",
+            "announcementId": "1225062867",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225062867.PDF",
+            "pdfSha256": "86691c8a6c47b4b2bd918017cdf5227996a2bad71a972dd089630de192ae3e57",
+            "page": 214,
+            "location": "八 财务报表主要项目附注 — 30.3 永续债变动及权益分类",
+            "excerpt": "30.3 发行在外永续债变动情况表 永续债 2025年1月1日 本年变动 2025年12月31日 数量 （百万张） 发行金额 数量 （百万股） 发行金额/ （赎回金额） 数量 （百万股） 发行金额 2021年第一期无固定期限资本债券 300 30,000 – – 300 30,000 2022年第一期无固定期限资本债券 50 5,000 – – 50 5,000 2024年第一期无固定期限资本债券 300 30,000 – – 300 30,000 2024年第二期无固定期限资本债券 100 10,000 – – 100 10,000 2025年第一期无固定期限资本债券 – – 300 30,000 300 30,000 合计 75,000 30,000 105,000 永续债 2024年1月1日 本年变动 2024年12月31日 数量 （百万张） 发行金额 数量 （百万股） 发行金额/ （赎回金额） 数量 （百万股） 发行金额 2019年无固定期限资本债券 400 40,000 (400) (40,000) – – 2021年第一期无固定期限资本债券 300 30,000 – – 300 30,000 2022年第一期无固定期限资本债券 50 5,000 – – 50 5,000 2024年第一期无固定期限资本债券 – – 300 30,000 300 30,000 2024年第二期无固定期限资本债券 – – 100 10,000 100 10,000 合计 75,000 – 75,000 31 归属于权益工具持有者的相关信息 本行发行的优先股及永续债分类为权益工具，列示于合并资产负债表股东权益中。依据原银保监会相关 规定，本行发行的优先股及永续债符合合格其他一级资本工具的标准。 "
+          },
+          "preferenceSource": {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "中国民生银行2025年年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-31",
+            "announcementId": "1225062867",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225062867.PDF",
+            "pdfSha256": "86691c8a6c47b4b2bd918017cdf5227996a2bad71a972dd089630de192ae3e57",
+            "page": 212,
+            "location": "八 财务报表主要项目附注 — 29.3 发行在外的优先股变动情况表",
+            "excerpt": "29.3 发行在外的优先股变动情况表 发行在外金融工具 2025年1月1日 本年变动 2025年12月31日 数量 （百万股） 账面价值 数量 （百万股） 账面价值 数量 （百万股） 账面价值 境内优先股 200 20,000 – – 200 20,000 发行在外金融工具 2024年1月1日 本年变动 2024年12月31日 数量 （百万股） 账面价值 数量 （百万股） 账面价值 数量 （百万股） 账面价值 境内优先股 200 20,000 – – 200 20,000 "
+          },
+          "perpetualSource": {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "中国民生银行2025年年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-31",
+            "announcementId": "1225062867",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225062867.PDF",
+            "pdfSha256": "86691c8a6c47b4b2bd918017cdf5227996a2bad71a972dd089630de192ae3e57",
+            "page": 214,
+            "location": "八 财务报表主要项目附注 — 30.3 永续债变动及权益分类",
+            "excerpt": "30.3 发行在外永续债变动情况表 永续债 2025年1月1日 本年变动 2025年12月31日 数量 （百万张） 发行金额 数量 （百万股） 发行金额/ （赎回金额） 数量 （百万股） 发行金额 2021年第一期无固定期限资本债券 300 30,000 – – 300 30,000 2022年第一期无固定期限资本债券 50 5,000 – – 50 5,000 2024年第一期无固定期限资本债券 300 30,000 – – 300 30,000 2024年第二期无固定期限资本债券 100 10,000 – – 100 10,000 2025年第一期无固定期限资本债券 – – 300 30,000 300 30,000 合计 75,000 30,000 105,000 永续债 2024年1月1日 本年变动 2024年12月31日 数量 （百万张） 发行金额 数量 （百万股） 发行金额/ （赎回金额） 数量 （百万股） 发行金额 2019年无固定期限资本债券 400 40,000 (400) (40,000) – – 2021年第一期无固定期限资本债券 300 30,000 – – 300 30,000 2022年第一期无固定期限资本债券 50 5,000 – – 50 5,000 2024年第一期无固定期限资本债券 – – 300 30,000 300 30,000 2024年第二期无固定期限资本债券 – – 100 10,000 100 10,000 合计 75,000 – 75,000 31 归属于权益工具持有者的相关信息 本行发行的优先股及永续债分类为权益工具，列示于合并资产负债表股东权益中。依据原银保监会相关 规定，本行发行的优先股及永续债符合合格其他一级资本工具的标准。 "
+          },
+          "note": "The bridge preferredStock slot carries all other equity instruments: preference shares 20,000 and perpetual capital bonds 105,000. Both are classified as equity instruments and deducted in the bank common-equity and EPS presentation."
+        },
+        "goodwill": {
+          "status": "reported",
+          "value": 208000000,
+          "unit": "CNY",
+          "scope": "parent",
+          "basis": "goodwill-of-wholly-owned-subsidiary",
+          "source": {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "中国民生银行2025年年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-31",
+            "announcementId": "1225062867",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225062867.PDF",
+            "pdfSha256": "86691c8a6c47b4b2bd918017cdf5227996a2bad71a972dd089630de192ae3e57",
+            "page": 197,
+            "location": "八 财务报表主要项目附注 — 15 其他资产（商誉）",
+            "excerpt": "(5) 本集团商誉主要来自子公司民银国际，分析如下： 2025年 2024年 年初余额 213 208 汇率变动 (5) 5 年末余额 208 213 于2025年12月31日及2024年12月31日，本集团未对商誉计提减值准备。 "
+          },
+          "ownershipSource": {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "中国民生银行2025年年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-31",
+            "announcementId": "1225062867",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225062867.PDF",
+            "pdfSha256": "86691c8a6c47b4b2bd918017cdf5227996a2bad71a972dd089630de192ae3e57",
+            "page": 156,
+            "location": "七 合并财务报表 — 直接控制的子公司基本情况",
+            "excerpt": "1.2 本行直接控制的子公司的基本情况 子公司名称 注 注册地/ 主要经营地 注册资本 业务性质 本行持有 股份比例 本行持有 表决权比例 民生金租 天津市 人民币50.95亿元 租赁业务 54.96% 54.96% 民银国际 中国香港 港币42.07亿元 投资银行 100.00% 100.00% 民生基金 广东省 人民币3亿元 基金管理 63.33% 63.33% 民生理财 北京市 人民币50亿元 理财业务 100.00% 100.00% 彭州村镇银行 (i) 四川省 人民币5,500万元 商业银行 36.36% 36.36% 慈溪村镇银行 浙江省 人民币1.89亿元 商业银行 64.68% 64.68% 松江村镇银行 (i) 上海市 人民币1.5亿元 商业银行 35.00% 35.00% 綦江村镇银行 (ii) 重庆市 人民币6,157万元 商业银行 48.73% 51.27% 潼南村镇银行 (i)(iii) 重庆市 人民币5,000万元 商业银行 55.00% 55.00% 梅河口村镇银行 (iv) 吉林省 人民币1.93亿元 商业银行 99.06% 99.06% 资阳村镇银行 四川省 人民币2.11亿元 商业银行 81.41% 81.41% 江夏村镇银行 湖北省 人民币8,600万元 商业银行 51.00% 51.00% 长垣村镇银行 河南省 人民币5,000万元 商业银行 51.00% 51.00% 宜都村镇银行 湖北省 人民币5,240万元 商业银行 51.00% 51.00% "
+          },
+          "balanceSheetSource": {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "中国民生银行2025年年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-31",
+            "announcementId": "1225062867",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225062867.PDF",
+            "pdfSha256": "86691c8a6c47b4b2bd918017cdf5227996a2bad71a972dd089630de192ae3e57",
+            "page": 195,
+            "location": "八 财务报表主要项目附注 — 15 其他资产",
+            "excerpt": "15 其他资产 本集团 本行 2025年 12月31日 2024年 12月31日 2025年 12月31日 2024年 12月31日 应收利息 (1) 12,309 10,970 12,275 10,968 应收待结算及清算款项 9,261 2,610 7,587 1,838 预付租赁资产购置款 (2) 7,359 6,491 – – 其他应收债权及垫款 6,230 5,552 1,962 1,930 投资性房地产 4,671 2,820 – – 抵债资产 (3) 4,408 4,941 783 1,192 长期待摊费用 (4) 2,677 2,977 1,897 1,970 应收手续费及佣金收入 2,527 3,328 2,018 2,953 预付款项 2,105 2,691 1,439 1,915 应收诉讼费 1,217 1,419 1,164 1,365 研发工程 1,099 1,512 1,099 1,512 继续涉入资产 999 999 999 999 应收经营租赁租金 560 85 – – 商誉 (5) 208 213 – – 其他 5,162 4,611 3,348 2,688 小计 60,792 51,219 34,571 29,330 减：减值准备 抵债资产 (625) (800) (428) (566) 其他 (4,104) (4,427) (3,292) (3,605) 合计 56,063 45,992 30,851 25,159 "
+          },
+          "note": "Goodwill is CNY 208m, mainly from the wholly-owned subsidiary Minsheng Shangyin International Holdings (100.00% held); no NCI share is therefore applicable to this goodwill."
+        },
+        "intangibles": {
+          "status": "reported",
+          "value": 8811000000,
+          "unit": "CNY",
+          "scope": "consolidated",
+          "basis": "reported-consolidated-nci-allocation-not-disclosed",
+          "source": {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "中国民生银行2025年年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-31",
+            "announcementId": "1225062867",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225062867.PDF",
+            "pdfSha256": "86691c8a6c47b4b2bd918017cdf5227996a2bad71a972dd089630de192ae3e57",
+            "page": 187,
+            "location": "八 财务报表主要项目附注 — 12 无形资产",
+            "excerpt": "12 无形资产 本集团 土地使用权 软件及其他 合计 原值 2024年1月1日 4,646 9,114 13,760 本年增加 70 3,522 3,592 本年减少 (28) (2) (30) 2024年12月31日 4,688 12,634 17,322 本年增加 32 2,682 2,714 本年减少 (148) (133) (281) 2025年12月31日 4,572 15,183 19,755 累计摊销 2024年1月1日 (1,511) (6,384) (7,895) 本年增加 (110) (1,300) (1,410) 本年减少 – 12 12 2024年12月31日 (1,621) (7,672) (9,293) 本年增加 (124) (1,677) (1,801) 本年减少 39 111 150 2025年12月31日 (1,706) (9,238) (10,944) 账面价值 2025年12月31日 2,866 5,945 8,811 2024年12月31日 3,067 4,962 8,029 "
+          },
+          "balanceSheetSource": {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "中国民生银行2025年年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-31",
+            "announcementId": "1225062867",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225062867.PDF",
+            "pdfSha256": "86691c8a6c47b4b2bd918017cdf5227996a2bad71a972dd089630de192ae3e57",
+            "page": 119,
+            "location": "合并及银行资产负债表 — 资产",
+            "excerpt": "无形资产 12 8,811 8,029 8,154 7,317 "
+          },
+          "note": "Consolidated intangible assets are CNY 8,811m versus CNY 8,154m at the parent, leaving CNY 657m in subsidiaries. Note 34 does not disclose the NCI share of intangibles."
+        },
+        "redeemableNoncontrollingInterest": {
+          "status": "reported-absent",
+          "value": 0,
+          "unit": "CNY",
+          "scope": "consolidated",
+          "basis": "absent-no-separate-redeemable-nci-line",
+          "source": {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "中国民生银行2025年年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-31",
+            "announcementId": "1225062867",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225062867.PDF",
+            "pdfSha256": "86691c8a6c47b4b2bd918017cdf5227996a2bad71a972dd089630de192ae3e57",
+            "page": 121,
+            "location": "合并及银行资产负债表 — 股东权益",
+            "excerpt": "股东权益 股本 28 43,782 43,782 43,782 43,782 其他权益工具 125,000 95,000 125,000 95,000 其中：优先股 29 20,000 20,000 20,000 20,000 永续债 30 105,000 75,000 105,000 75,000 资本公积 32 58,141 58,087 57,543 57,498 其他综合收益 47 5,245 7,192 4,531 6,665 盈余公积 33 64,829 61,888 64,829 61,888 一般风险准备 33 101,642 99,279 97,059 95,009 未分配利润 33 290,998 277,631 282,341 269,662 归属于本行股东权益合计 689,637 642,859 675,085 629,504 少数股东权益 34 13,560 13,709 – – 股东权益合计 703,197 656,568 675,085 629,504 负债和股东权益总计 7,832,567 7,814,969 7,593,974 7,571,013 后附财务报表附注为本财务报表的组成部分。 "
+          },
+          "note": "No redeemable NCI or mezzanine equity is presented."
+        }
+      },
+      "shareEvidence": {
+        "basis": "period-end-outstanding",
+        "asOf": "2025-12-31",
+        "periodEnd": "2025-12-31",
+        "exact": true,
+        "classes": [
+          {
+            "name": "人民币普通股（A股）",
+            "shares": 35462123213,
+            "economicRights": "common"
+          },
+          {
+            "name": "境外上市外资股（H股）",
+            "shares": 8320295289,
+            "economicRights": "common"
+          }
+        ],
+        "source": {
+          "type": "cninfo-annual-report",
+          "form": "annual-report",
+          "documentTitle": "中国民生银行2025年年度报告",
+          "periodEnd": "2025-12-31",
+          "filedAt": "2026-03-31",
+          "announcementId": "1225062867",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225062867.PDF",
+          "pdfSha256": "86691c8a6c47b4b2bd918017cdf5227996a2bad71a972dd089630de192ae3e57",
+          "page": 54,
+          "location": "第四章 股份变动及股东情况 — 普通股股份变动情况",
+          "excerpt": "一、有限售条件股份 – – – – – 二、无限售条件股份 43,782,418,502 100.00 – 43,782,418,502 100.00 1、人民币普通股 35,462,123,213 81.00 – 35,462,123,213 81.00 2、境内上市外资股 – – – – – 3、境外上市外资股 8,320,295,289 19.00 – 8,320,295,289 19.00 4、其他 – – – – – 三、普通股股份总数 43,782,418,502 100.00 – 43,782,418,502 100.00 "
+        },
+        "note": "Ordinary A and H shares total 43,782,418,502 (35,462,123,213 A shares plus 8,320,295,289 H shares)."
+      },
+      "treasuryShares": {
+        "status": "reported-absent",
+        "value": 0,
+        "unit": "shares",
+        "basis": "no-treasury-share-line",
+        "sources": [
+          {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "中国民生银行2025年年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-31",
+            "announcementId": "1225062867",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225062867.PDF",
+            "pdfSha256": "86691c8a6c47b4b2bd918017cdf5227996a2bad71a972dd089630de192ae3e57",
+            "page": 107,
+            "location": "董事会报告 — 证券回购情况",
+            "excerpt": "除本报告披露外，本集团在截至2025年12月31日止的12个月内没有出售本行的任何证券，也没有购回或赎回 本行的任何证券（包括出售库存股份）。 "
+          },
+          {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "中国民生银行2025年年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-31",
+            "announcementId": "1225062867",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225062867.PDF",
+            "pdfSha256": "86691c8a6c47b4b2bd918017cdf5227996a2bad71a972dd089630de192ae3e57",
+            "page": 121,
+            "location": "合并及银行资产负债表 — 股东权益",
+            "excerpt": "股东权益 股本 28 43,782 43,782 43,782 43,782 其他权益工具 125,000 95,000 125,000 95,000 其中：优先股 29 20,000 20,000 20,000 20,000 永续债 30 105,000 75,000 105,000 75,000 资本公积 32 58,141 58,087 57,543 57,498 其他综合收益 47 5,245 7,192 4,531 6,665 盈余公积 33 64,829 61,888 64,829 61,888 一般风险准备 33 101,642 99,279 97,059 95,009 未分配利润 33 290,998 277,631 282,341 269,662 归属于本行股东权益合计 689,637 642,859 675,085 629,504 少数股东权益 34 13,560 13,709 – – 股东权益合计 703,197 656,568 675,085 629,504 负债和股东权益总计 7,832,567 7,814,969 7,593,974 7,571,013 后附财务报表附注为本财务报表的组成部分。 "
+          }
+        ],
+        "note": "The consolidated balance sheet has no treasury-share line and the annual report states the bank did not repurchase or redeem its securities during the 12 months ended 2025-12-31, including inventory shares."
+      },
+      "epsEvidence": {
+        "commonNetIncome": 27451000000,
+        "commonNetIncomeDiluted": 27451000000,
+        "weightedAverageBasicShares": 43782000000,
+        "weightedAverageDilutedShares": 43782000000,
+        "reportedBasicEps": 0.63,
+        "reportedDilutedEps": 0.63,
+        "grossNetIncomeAttributableToParent": 30563000000,
+        "otherEquityHolderNetIncome": 3112000000,
+        "basis": "net-income-attributable-to-ordinary-shareholders",
+        "source": {
+          "type": "cninfo-annual-report",
+          "form": "annual-report",
+          "documentTitle": "中国民生银行2025年年度报告",
+          "periodEnd": "2025-12-31",
+          "filedAt": "2026-03-31",
+          "announcementId": "1225062867",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225062867.PDF",
+          "pdfSha256": "86691c8a6c47b4b2bd918017cdf5227996a2bad71a972dd089630de192ae3e57",
+          "page": 225,
+          "location": "八 财务报表主要项目附注 — 48 每股收益",
+          "excerpt": "48 每股收益 基本每股收益以归属于本行普通股股东的净利润除以本行发行在外普通股的加权平均数计算。稀释每股 收益以调整后归属于本行普通股股东的净利润除以调整后的本行发行在外普通股加权平均数计算。 2019年度、2021年度、2022年度及2024年度和2025年度，本行发行了非累积优先股和非累积永续 债，其具体条款分别于附注六、29优先股和附注六、30永续债中予以披露。 优先股的转股特征使得本行存在或有可能发行普通股。于2025年12月31日及2024年12月31日，转股 的触发事件并未发生，优先股的转股特征对2025年度及2024年度基本及稀释每股收益的计算没有影响。 2025年 2024年 归属于本行股东的净利润 30,563 32,296 减：归属于本行其他权益持有者的净利润 (3,112) (4,316) 归属于本行普通股股东的净利润 27,451 27,980 发行在外普通股的加权平均数（百万股） 43,782 43,782 基本/ 稀释每股收益（人民币元） 0.63 0.64 "
+        },
+        "note": "Basic and diluted calculation starts from net income attributable to parent of CNY 30,563m, deducts net income attributable to other equity holders of CNY 3,112m, leaving CNY 27,451m for ordinary shareholders; weighted average shares are 43,782m and reported basic/diluted EPS are 0.63."
+      },
+      "validation": {
+        "expectedParentEquity": 689637000000,
+        "expectedTotalEquity": 703197000000,
+        "expectedNoncontrollingInterest": 13560000000,
+        "expectedPreferredStock": 125000000000,
+        "expectedPreferredShares": 20000000000,
+        "expectedPerpetualBonds": 105000000000,
+        "expectedParentCommonEquity": 564637000000,
+        "expectedGoodwill": 208000000,
+        "expectedIntangibles": 8811000000,
+        "expectedParentTangibleCommonEquity": null,
+        "expectedPeriodEndShares": 43782418502,
+        "expectedWeightedAverageShares": 43782000000,
+        "expectedCommonNetIncome": 27451000000,
+        "expectedBasicEps": 0.63,
+        "expectedDilutedEps": 0.63,
+        "reportedCommonBookPerShare": 12.9,
+        "expectedPointEstimateReady": false,
+        "expectedBridgeStatus": "book-complete-tangible-pending",
+        "expectedGapReasons": [
+          "INTANGIBLES_NCI_ALLOCATION_UNVERIFIED"
+        ]
+      },
+      "reviewNotes": [
+        "This is the second non-US B2 issuer-level source pilot. It covers SHSE:600016 (China Minsheng Banking Corp., Ltd.), an A-share-only residual-income listing in the 24-listing three-market scope.",
+        "The group has NCI of CNY 13,560m. Goodwill of CNY 208m comes mainly from the 100%-owned subsidiary Minsheng Shangyin International, so goodwill is treated as parent-scope. The group does not disclose how consolidated intangible assets of CNY 8,811m are allocated to NCI holders; the parent amount is CNY 8,154m and the CNY 657m subsidiary difference is not allocated in the annual report.",
+        "Other equity instruments (preference shares CNY 20,000m and perpetual capital bonds CNY 105,000m) are mapped to the bridge preferredStock prior-claim slot, following the bank classification and its own common-equity/EPS presentation. This mapping remains a policy review item for non-US CAS.",
+        "Intangibles are taken as the total consolidated intangible-asset line, including land-use rights CNY 2,866m and software/other CNY 5,945m. Whether land-use rights belong in a tangible-equity deduction remains an open policy question.",
+        "No public artifact or policy is changed. Public per-share fields are later TTM coverage and are not used as FY2025 B2 evidence."
+      ],
+      "openPolicyQuestions": [
+        "Mapping all other equity instruments to the preferredStock bridge slot",
+        "Whether land-use rights are included in the tangible-equity deduction"
+      ],
+      "openSourceGaps": [
+        "NCI share of consolidated intangible assets is not disclosed; the bridge therefore leaves tangible common equity pending."
+      ],
+      "sources": [
+        {
+          "type": "cninfo-annual-report",
+          "form": "annual-report",
+          "documentTitle": "中国民生银行2025年年度报告",
+          "periodEnd": "2025-12-31",
+          "filedAt": "2026-03-31",
+          "announcementId": "1225062867",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225062867.PDF",
+          "pdfSha256": "86691c8a6c47b4b2bd918017cdf5227996a2bad71a972dd089630de192ae3e57",
+          "page": 16,
+          "location": "第二章 会计数据和财务指标摘要 — 规模指标",
+          "excerpt": "归属于本行股东权益总额 689,637 642,859 7.28 624,602 归属于本行普通股股东权益总额 564,637 547,859 3.06 529,602 归属于本行普通股股东的每股净资产 （人民币元） 12.90 12.51 3.12 12.10"
+        },
+        {
+          "type": "cninfo-annual-report",
+          "form": "annual-report",
+          "documentTitle": "中国民生银行2025年年度报告",
+          "periodEnd": "2025-12-31",
+          "filedAt": "2026-03-31",
+          "announcementId": "1225062867",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225062867.PDF",
+          "pdfSha256": "86691c8a6c47b4b2bd918017cdf5227996a2bad71a972dd089630de192ae3e57",
+          "page": 38,
+          "location": "第三章 管理层讨论与分析 — 股东权益",
+          "excerpt": "股本 43,782 43,782 – 其他权益工具 125,000 95,000 31.58 其中：优先股 20,000 20,000 – 永续债 105,000 75,000 40.00 资本公积 58,141 58,087 0.09 其他综合收益 5,245 7,192 -27.07 盈余公积 64,829 61,888 4.75 一般风险准备 101,642 99,279 2.38 未分配利润 290,998 277,631 4.81 归属于本行股东权益总额 689,637 642,859 7.28 少数股东权益 13,560 13,709 -1.09 合计 703,197 656,568 7.10"
+        },
+        {
+          "type": "cninfo-annual-report",
+          "form": "annual-report",
+          "documentTitle": "中国民生银行2025年年度报告",
+          "periodEnd": "2025-12-31",
+          "filedAt": "2026-03-31",
+          "announcementId": "1225062867",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225062867.PDF",
+          "pdfSha256": "86691c8a6c47b4b2bd918017cdf5227996a2bad71a972dd089630de192ae3e57",
+          "page": 54,
+          "location": "第四章 股份变动及股东情况 — 普通股股份变动情况",
+          "excerpt": "一、有限售条件股份 – – – – – 二、无限售条件股份 43,782,418,502 100.00 – 43,782,418,502 100.00 1、人民币普通股 35,462,123,213 81.00 – 35,462,123,213 81.00 2、境内上市外资股 – – – – – 3、境外上市外资股 8,320,295,289 19.00 – 8,320,295,289 19.00 4、其他 – – – – – 三、普通股股份总数 43,782,418,502 100.00 – 43,782,418,502 100.00 "
+        },
+        {
+          "type": "cninfo-annual-report",
+          "form": "annual-report",
+          "documentTitle": "中国民生银行2025年年度报告",
+          "periodEnd": "2025-12-31",
+          "filedAt": "2026-03-31",
+          "announcementId": "1225062867",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225062867.PDF",
+          "pdfSha256": "86691c8a6c47b4b2bd918017cdf5227996a2bad71a972dd089630de192ae3e57",
+          "page": 107,
+          "location": "董事会报告 — 证券回购情况",
+          "excerpt": "除本报告披露外，本集团在截至2025年12月31日止的12个月内没有出售本行的任何证券，也没有购回或赎回 本行的任何证券（包括出售库存股份）。 "
+        },
+        {
+          "type": "cninfo-annual-report",
+          "form": "annual-report",
+          "documentTitle": "中国民生银行2025年年度报告",
+          "periodEnd": "2025-12-31",
+          "filedAt": "2026-03-31",
+          "announcementId": "1225062867",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225062867.PDF",
+          "pdfSha256": "86691c8a6c47b4b2bd918017cdf5227996a2bad71a972dd089630de192ae3e57",
+          "page": 119,
+          "location": "合并及银行资产负债表 — 资产",
+          "excerpt": "无形资产 12 8,811 8,029 8,154 7,317 "
+        },
+        {
+          "type": "cninfo-annual-report",
+          "form": "annual-report",
+          "documentTitle": "中国民生银行2025年年度报告",
+          "periodEnd": "2025-12-31",
+          "filedAt": "2026-03-31",
+          "announcementId": "1225062867",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225062867.PDF",
+          "pdfSha256": "86691c8a6c47b4b2bd918017cdf5227996a2bad71a972dd089630de192ae3e57",
+          "page": 121,
+          "location": "合并及银行资产负债表 — 股东权益",
+          "excerpt": "股东权益 股本 28 43,782 43,782 43,782 43,782 其他权益工具 125,000 95,000 125,000 95,000 其中：优先股 29 20,000 20,000 20,000 20,000 永续债 30 105,000 75,000 105,000 75,000 资本公积 32 58,141 58,087 57,543 57,498 其他综合收益 47 5,245 7,192 4,531 6,665 盈余公积 33 64,829 61,888 64,829 61,888 一般风险准备 33 101,642 99,279 97,059 95,009 未分配利润 33 290,998 277,631 282,341 269,662 归属于本行股东权益合计 689,637 642,859 675,085 629,504 少数股东权益 34 13,560 13,709 – – 股东权益合计 703,197 656,568 675,085 629,504 负债和股东权益总计 7,832,567 7,814,969 7,593,974 7,571,013 后附财务报表附注为本财务报表的组成部分。 "
+        },
+        {
+          "type": "cninfo-annual-report",
+          "form": "annual-report",
+          "documentTitle": "中国民生银行2025年年度报告",
+          "periodEnd": "2025-12-31",
+          "filedAt": "2026-03-31",
+          "announcementId": "1225062867",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225062867.PDF",
+          "pdfSha256": "86691c8a6c47b4b2bd918017cdf5227996a2bad71a972dd089630de192ae3e57",
+          "page": 156,
+          "location": "七 合并财务报表 — 直接控制的子公司基本情况",
+          "excerpt": "1.2 本行直接控制的子公司的基本情况 子公司名称 注 注册地/ 主要经营地 注册资本 业务性质 本行持有 股份比例 本行持有 表决权比例 民生金租 天津市 人民币50.95亿元 租赁业务 54.96% 54.96% 民银国际 中国香港 港币42.07亿元 投资银行 100.00% 100.00% 民生基金 广东省 人民币3亿元 基金管理 63.33% 63.33% 民生理财 北京市 人民币50亿元 理财业务 100.00% 100.00% 彭州村镇银行 (i) 四川省 人民币5,500万元 商业银行 36.36% 36.36% 慈溪村镇银行 浙江省 人民币1.89亿元 商业银行 64.68% 64.68% 松江村镇银行 (i) 上海市 人民币1.5亿元 商业银行 35.00% 35.00% 綦江村镇银行 (ii) 重庆市 人民币6,157万元 商业银行 48.73% 51.27% 潼南村镇银行 (i)(iii) 重庆市 人民币5,000万元 商业银行 55.00% 55.00% 梅河口村镇银行 (iv) 吉林省 人民币1.93亿元 商业银行 99.06% 99.06% 资阳村镇银行 四川省 人民币2.11亿元 商业银行 81.41% 81.41% 江夏村镇银行 湖北省 人民币8,600万元 商业银行 51.00% 51.00% 长垣村镇银行 河南省 人民币5,000万元 商业银行 51.00% 51.00% 宜都村镇银行 湖北省 人民币5,240万元 商业银行 51.00% 51.00% "
+        },
+        {
+          "type": "cninfo-annual-report",
+          "form": "annual-report",
+          "documentTitle": "中国民生银行2025年年度报告",
+          "periodEnd": "2025-12-31",
+          "filedAt": "2026-03-31",
+          "announcementId": "1225062867",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225062867.PDF",
+          "pdfSha256": "86691c8a6c47b4b2bd918017cdf5227996a2bad71a972dd089630de192ae3e57",
+          "page": 187,
+          "location": "八 财务报表主要项目附注 — 12 无形资产",
+          "excerpt": "12 无形资产 本集团 土地使用权 软件及其他 合计 原值 2024年1月1日 4,646 9,114 13,760 本年增加 70 3,522 3,592 本年减少 (28) (2) (30) 2024年12月31日 4,688 12,634 17,322 本年增加 32 2,682 2,714 本年减少 (148) (133) (281) 2025年12月31日 4,572 15,183 19,755 累计摊销 2024年1月1日 (1,511) (6,384) (7,895) 本年增加 (110) (1,300) (1,410) 本年减少 – 12 12 2024年12月31日 (1,621) (7,672) (9,293) 本年增加 (124) (1,677) (1,801) 本年减少 39 111 150 2025年12月31日 (1,706) (9,238) (10,944) 账面价值 2025年12月31日 2,866 5,945 8,811 2024年12月31日 3,067 4,962 8,029 "
+        },
+        {
+          "type": "cninfo-annual-report",
+          "form": "annual-report",
+          "documentTitle": "中国民生银行2025年年度报告",
+          "periodEnd": "2025-12-31",
+          "filedAt": "2026-03-31",
+          "announcementId": "1225062867",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225062867.PDF",
+          "pdfSha256": "86691c8a6c47b4b2bd918017cdf5227996a2bad71a972dd089630de192ae3e57",
+          "page": 195,
+          "location": "八 财务报表主要项目附注 — 15 其他资产",
+          "excerpt": "15 其他资产 本集团 本行 2025年 12月31日 2024年 12月31日 2025年 12月31日 2024年 12月31日 应收利息 (1) 12,309 10,970 12,275 10,968 应收待结算及清算款项 9,261 2,610 7,587 1,838 预付租赁资产购置款 (2) 7,359 6,491 – – 其他应收债权及垫款 6,230 5,552 1,962 1,930 投资性房地产 4,671 2,820 – – 抵债资产 (3) 4,408 4,941 783 1,192 长期待摊费用 (4) 2,677 2,977 1,897 1,970 应收手续费及佣金收入 2,527 3,328 2,018 2,953 预付款项 2,105 2,691 1,439 1,915 应收诉讼费 1,217 1,419 1,164 1,365 研发工程 1,099 1,512 1,099 1,512 继续涉入资产 999 999 999 999 应收经营租赁租金 560 85 – – 商誉 (5) 208 213 – – 其他 5,162 4,611 3,348 2,688 小计 60,792 51,219 34,571 29,330 减：减值准备 抵债资产 (625) (800) (428) (566) 其他 (4,104) (4,427) (3,292) (3,605) 合计 56,063 45,992 30,851 25,159 "
+        },
+        {
+          "type": "cninfo-annual-report",
+          "form": "annual-report",
+          "documentTitle": "中国民生银行2025年年度报告",
+          "periodEnd": "2025-12-31",
+          "filedAt": "2026-03-31",
+          "announcementId": "1225062867",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225062867.PDF",
+          "pdfSha256": "86691c8a6c47b4b2bd918017cdf5227996a2bad71a972dd089630de192ae3e57",
+          "page": 197,
+          "location": "八 财务报表主要项目附注 — 15 其他资产（商誉）",
+          "excerpt": "(5) 本集团商誉主要来自子公司民银国际，分析如下： 2025年 2024年 年初余额 213 208 汇率变动 (5) 5 年末余额 208 213 于2025年12月31日及2024年12月31日，本集团未对商誉计提减值准备。 "
+        },
+        {
+          "type": "cninfo-annual-report",
+          "form": "annual-report",
+          "documentTitle": "中国民生银行2025年年度报告",
+          "periodEnd": "2025-12-31",
+          "filedAt": "2026-03-31",
+          "announcementId": "1225062867",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225062867.PDF",
+          "pdfSha256": "86691c8a6c47b4b2bd918017cdf5227996a2bad71a972dd089630de192ae3e57",
+          "page": 212,
+          "location": "八 财务报表主要项目附注 — 29.3 发行在外的优先股变动情况表",
+          "excerpt": "29.3 发行在外的优先股变动情况表 发行在外金融工具 2025年1月1日 本年变动 2025年12月31日 数量 （百万股） 账面价值 数量 （百万股） 账面价值 数量 （百万股） 账面价值 境内优先股 200 20,000 – – 200 20,000 发行在外金融工具 2024年1月1日 本年变动 2024年12月31日 数量 （百万股） 账面价值 数量 （百万股） 账面价值 数量 （百万股） 账面价值 境内优先股 200 20,000 – – 200 20,000 "
+        },
+        {
+          "type": "cninfo-annual-report",
+          "form": "annual-report",
+          "documentTitle": "中国民生银行2025年年度报告",
+          "periodEnd": "2025-12-31",
+          "filedAt": "2026-03-31",
+          "announcementId": "1225062867",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225062867.PDF",
+          "pdfSha256": "86691c8a6c47b4b2bd918017cdf5227996a2bad71a972dd089630de192ae3e57",
+          "page": 214,
+          "location": "八 财务报表主要项目附注 — 30.3 永续债变动及权益分类",
+          "excerpt": "30.3 发行在外永续债变动情况表 永续债 2025年1月1日 本年变动 2025年12月31日 数量 （百万张） 发行金额 数量 （百万股） 发行金额/ （赎回金额） 数量 （百万股） 发行金额 2021年第一期无固定期限资本债券 300 30,000 – – 300 30,000 2022年第一期无固定期限资本债券 50 5,000 – – 50 5,000 2024年第一期无固定期限资本债券 300 30,000 – – 300 30,000 2024年第二期无固定期限资本债券 100 10,000 – – 100 10,000 2025年第一期无固定期限资本债券 – – 300 30,000 300 30,000 合计 75,000 30,000 105,000 永续债 2024年1月1日 本年变动 2024年12月31日 数量 （百万张） 发行金额 数量 （百万股） 发行金额/ （赎回金额） 数量 （百万股） 发行金额 2019年无固定期限资本债券 400 40,000 (400) (40,000) – – 2021年第一期无固定期限资本债券 300 30,000 – – 300 30,000 2022年第一期无固定期限资本债券 50 5,000 – – 50 5,000 2024年第一期无固定期限资本债券 – – 300 30,000 300 30,000 2024年第二期无固定期限资本债券 – – 100 10,000 100 10,000 合计 75,000 – 75,000 31 归属于权益工具持有者的相关信息 本行发行的优先股及永续债分类为权益工具，列示于合并资产负债表股东权益中。依据原银保监会相关 规定，本行发行的优先股及永续债符合合格其他一级资本工具的标准。 "
+        },
+        {
+          "type": "cninfo-annual-report",
+          "form": "annual-report",
+          "documentTitle": "中国民生银行2025年年度报告",
+          "periodEnd": "2025-12-31",
+          "filedAt": "2026-03-31",
+          "announcementId": "1225062867",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225062867.PDF",
+          "pdfSha256": "86691c8a6c47b4b2bd918017cdf5227996a2bad71a972dd089630de192ae3e57",
+          "page": 216,
+          "location": "八 财务报表主要项目附注 — 34 少数股东权益",
+          "excerpt": "34 少数股东权益 于2025年12月31日，归属于各子公司少数股东的权益为人民币135.60亿元（2024年12月31日：人民 币137.09亿元）。 "
+        },
+        {
+          "type": "cninfo-annual-report",
+          "form": "annual-report",
+          "documentTitle": "中国民生银行2025年年度报告",
+          "periodEnd": "2025-12-31",
+          "filedAt": "2026-03-31",
+          "announcementId": "1225062867",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225062867.PDF",
+          "pdfSha256": "86691c8a6c47b4b2bd918017cdf5227996a2bad71a972dd089630de192ae3e57",
+          "page": 225,
+          "location": "八 财务报表主要项目附注 — 48 每股收益",
+          "excerpt": "48 每股收益 基本每股收益以归属于本行普通股股东的净利润除以本行发行在外普通股的加权平均数计算。稀释每股 收益以调整后归属于本行普通股股东的净利润除以调整后的本行发行在外普通股加权平均数计算。 2019年度、2021年度、2022年度及2024年度和2025年度，本行发行了非累积优先股和非累积永续 债，其具体条款分别于附注六、29优先股和附注六、30永续债中予以披露。 优先股的转股特征使得本行存在或有可能发行普通股。于2025年12月31日及2024年12月31日，转股 的触发事件并未发生，优先股的转股特征对2025年度及2024年度基本及稀释每股收益的计算没有影响。 2025年 2024年 归属于本行股东的净利润 30,563 32,296 减：归属于本行其他权益持有者的净利润 (3,112) (4,316) 归属于本行普通股股东的净利润 27,451 27,980 发行在外普通股的加权平均数（百万股） 43,782 43,782 基本/ 稀释每股收益（人民币元） 0.63 0.64 "
+        }
+      ]
+    }
+  ]
+}

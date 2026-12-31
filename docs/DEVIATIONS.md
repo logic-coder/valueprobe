@@ -1457,3 +1457,19 @@ SYF companyfacts FinitelivedIntangibleAssetsAcquired1有2016–25十年 values 1
 **验证。** `npm run verify` 退出 0（`verify:core → verify:research → smoke:pages`；175 个文件 / 1421 项测试，test:real 17/17，测试阶段 Duration 68.28 秒；lint、信号门、数据门、prospective/claim/bank 检查与 smoke 均通过）；`npm run research:check` 退出 0（432 证据文件、issues:0；源事实归档 104 个文件、解压字节 412,964,277、清单 SHA-256 `7808c0e063639e2da69694b110e88df1afd328f4462a65e12994bba9545a2f7c`）；B2 试点影子与 24 条基线台账复算均通过，新增 6 项 B2 试点测试。公开批次、政策哈希、929 有值 / 190 拒估 / 8 条撤下、paused/当前 0 行信号未变；未改 `public/` 或 UI，未推送、未部署。
 
 证据：[priority-nonus-b2-pilot-ping-an-bank-2026-12-31.json](../scripts/research/v4-evidence/priority-nonus-b2-pilot-ping-an-bank-2026-12-31.json)；影子：[v4-priority-nonus-b2-pilot-ping-an-bank-shadow-2026-12-31.json](evidence/v4-priority-nonus-b2-pilot-ping-an-bank-shadow-2026-12-31.json)；说明：[V4_PRIORITY_NONUS_B2_PILOT_PING_AN_BANK_2026-12-31.md](V4_PRIORITY_NONUS_B2_PILOT_PING_AN_BANK_2026-12-31.md)。
+
+### D170 · 2026-12-31 非美国 B2 阶段 2：民生银行加入当前批次，Ping An 保持候选完整
+
+持续目标中的非美国 B2 阶段。保留阶段 1 的 Ping An Bank 记录，并新增民生银行（SHSE:600016）的发行人级原始来源；只读取 CNINFO 年报与既有只读工件，未改公开政策、公开数值、撤下名单或信号，未推送。
+
+- **美国 RNR**：继续保留原缺口。本轮未改美国 8 条 B1/B2 或影子；RNR 2025 10-K 没有披露商誉/无形资产对可赎回 NCI 的分摊，保持 `book-complete-tangible-pending`、`pointEstimateReady=false`。
+- **阶段 2 当前批次**：2 家发行人 / 2 条挂牌，来源复核 2/2；Ping An Bank 保持 `complete`、`pointEstimateReady=true`；Minsheng Bank 为 `book-complete-tangible-pending`、`pointEstimateReady=false`，唯一桥缺口为 `INTANGIBLES_NCI_ALLOCATION_UNVERIFIED`。阶段 1 的 Ping An 影子文件保留且字节不变。
+- **民生银行账面结果**：归属于本行股东权益 689,637 百万元；其他权益工具 125,000 百万元（优先股 20,000 + 永续债 105,000），普通股权益 564,637 百万元，普通账面 12.8964 元/股（披露 12.90）；少数股东权益 13,560 百万元，权益对账 703,197 − 689,637 − 13,560 = 0；商誉 208 百万元来自全资子公司民银国际（100.00%），按母公司范围扣除；无形资产合并 8,811 百万元、母公司 8,154 百万元，NCI 对无形资产的分摊未披露，故有形权益保持待补。
+- **民生银行 EPS**：归属于普通股股东净利润 27,451 百万元（30,563 − 其他权益持有者净利润 3,112）；加权平均普通股 43,782 百万股；基本/稀释 EPS 披露 0.63、桥计算 0.6270，已对账。
+- **覆盖计数**：24 条范围中 B2 适用 21 条挂牌 / 13 家发行人，基线 contract-ready 为 0；阶段 2 已有 2 条挂牌 / 2 家发行人进入候选批次，19 条挂牌 / 11 家发行人尚未试点。按 pointEstimateReady 口径仍有 20 条 / 12 家没有候选可出值（含民生银行的待分摊）。
+- **公开字段口径**：民生银行公开年度 `eps_without_nri=0.64` 为不含非经常性项目口径，年报基本/稀释 EPS 为 0.63；本候选只用年报原始基本/稀释 EPS。公开 2026-09 TTM 与 FY2025 年报值只读分列，不作 B2 证据。
+- **政策边界**：`preferredStock` 槽位承载全部 CAS 其他权益工具；`intangibles` 为合并无形资产总额（含土地使用权）；NCI 对无形资产的分摊未披露时绝不设为零。上述映射仍需政策复核才能激活。
+
+**验证。** `npm run verify` 退出 0（`verify:core → verify:research → smoke:pages`；176 个文件 / 1428 项测试，test:real 17/17，测试阶段 Duration 66.68 秒；lint、信号门、数据门、prospective/claim/bank 检查与 smoke 均通过）；`npm run research:check` 退出 0（432 证据文件、issues:0；源事实归档 104 个文件、解压字节 412,964,277、清单 SHA-256 `7808c0e063639e2da69694b110e88df1afd328f4462a65e12994bba9545a2f7c`）；阶段 2 影子与 24 条基线台账复算均通过，新增 7 项阶段 2 测试。公开批次、政策哈希、929 有值 / 190 拒估 / 8 条撤下、paused/当前 0 行信号未变；未改 `public/` 或 UI，未推送、未部署。
+
+证据：[priority-nonus-b2-pilot-minsheng-bank-2026-12-31.json](../scripts/research/v4-evidence/priority-nonus-b2-pilot-minsheng-bank-2026-12-31.json)；当前批次影子：[v4-priority-nonus-b2-pilots-stage2-shadow-2026-12-31.json](evidence/v4-priority-nonus-b2-pilots-stage2-shadow-2026-12-31.json)；说明：[V4_PRIORITY_NONUS_B2_PILOTS_STAGE2_2026-12-31.md](V4_PRIORITY_NONUS_B2_PILOTS_STAGE2_2026-12-31.md)。
