@@ -1,0 +1,604 @@
+{
+  "schemaVersion": 1,
+  "role": "valueprobe-priority-nonus-b2-pilot-boc-equity-components",
+  "reviewedAt": "2026-12-31",
+  "reviewStatus": "candidate-primary-source-reviewed",
+  "notes": [
+    "Ninth single-issuer non-US B2 source pilot for issuer XL:BOC, covering HKSE:03988 and SHSE:601988, sourced from the original FY2025 Chinese annual report filed on CNINFO.",
+    "Amounts are in CNY base units for bridge inputs; the annual report presents statement amounts in RMB millions. Statement-derived values are multiplied by 1,000,000.",
+    "Candidate-only; no public policy, artifact, withholding or signal change."
+  ],
+  "entries": [
+    {
+      "symbol": "SHSE:601988",
+      "issuer": "中国银行股份有限公司",
+      "issuerKey": "XL:BOC",
+      "aShareCode": "601988",
+      "hShareCode": "03988",
+      "listingSymbols": [
+        "HKSE:03988",
+        "SHSE:601988"
+      ],
+      "b1RecordId": "B1-601988-2026-12-31",
+      "periodEnd": "2025-12-31",
+      "form": "annual-report",
+      "announcementId": "1225058470",
+      "filedAt": "2026-03-31",
+      "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225058470.PDF",
+      "pdfSha256": "e29e520cdbc46aa3e9502506bfe8d085bbe98fc5a2aaa5ce22fe73a92f5455ae",
+      "pageCount": 360,
+      "currency": "CNY",
+      "reviewedAt": "2026-12-31",
+      "reviewStatus": "candidate-primary-source-reviewed",
+      "components": {
+        "parentEquity": {
+          "status": "reported",
+          "value": 3064044000000,
+          "unit": "CNY",
+          "scope": "parent",
+          "basis": "reported-attributable-to-parent",
+          "source": {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "中国银行股份有限公司2025年年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-31",
+            "announcementId": "1225058470",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225058470.PDF",
+            "pdfSha256": "e29e520cdbc46aa3e9502506bfe8d085bbe98fc5a2aaa5ce22fe73a92f5455ae",
+            "page": 122,
+            "location": "合并及母公司资产负债表（续）— 所有者权益",
+            "excerpt": "所有者权益 股本 七、31.1 322,212 294,388 322,212 294,388 其他权益工具 七、31.2 369,953 409,513 369,953 409,513 —优先股 99,969 119,550 99,969 119,550 —永续债 269,984 289,963 269,984 289,963 资本公积 七、31.3 272,304 135,768 268,783 132,329 其他综合收益 七、45 59,834 95,268 53,479 82,858 盈余公积 七、32.1 302,179 279,006 292,341 270,736 一般风险准备 七、32.2 455,118 414,638 442,233 401,271 未分配利润 七、32 1,282,444 1,187,650 975,755 908,045 归属于母公司所有者权益合计 3,064,044 2,816,231 2,724,756 2,499,140 少数股东权益 七、33 144,080 136,733 - - 所有者权益合计 3,208,124 2,952,964 2,724,756 2,499,140"
+          },
+          "crossCheckSource": {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "中国银行股份有限公司2025年年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-31",
+            "announcementId": "1225058470",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225058470.PDF",
+            "pdfSha256": "e29e520cdbc46aa3e9502506bfe8d085bbe98fc5a2aaa5ce22fe73a92f5455ae",
+            "page": 8,
+            "location": "财务摘要 — 归属于母公司所有者权益、每股收益及每股净资产",
+            "excerpt": "归属于母公司所有者权益合计 3,064,044 2,816,231 2,629,510 股本 322,212 294,388 294,388 每股计 基本每股收益（元） 0.74 0.75 0.74 每股股利（税前，元） 8 0.2263 0.2424 0.2364 每股净资产（元） 9 8.36 8.18 7.58"
+          },
+          "note": "Equity attributable to the parent is CNY 3,064,044m; total equity includes NCI of CNY 144,080m."
+        },
+        "totalEquity": {
+          "status": "reported",
+          "value": 3208124000000,
+          "unit": "CNY",
+          "scope": "consolidated",
+          "basis": "reported-shareholders-equity",
+          "source": {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "中国银行股份有限公司2025年年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-31",
+            "announcementId": "1225058470",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225058470.PDF",
+            "pdfSha256": "e29e520cdbc46aa3e9502506bfe8d085bbe98fc5a2aaa5ce22fe73a92f5455ae",
+            "page": 122,
+            "location": "合并及母公司资产负债表（续）— 所有者权益",
+            "excerpt": "所有者权益 股本 七、31.1 322,212 294,388 322,212 294,388 其他权益工具 七、31.2 369,953 409,513 369,953 409,513 —优先股 99,969 119,550 99,969 119,550 —永续债 269,984 289,963 269,984 289,963 资本公积 七、31.3 272,304 135,768 268,783 132,329 其他综合收益 七、45 59,834 95,268 53,479 82,858 盈余公积 七、32.1 302,179 279,006 292,341 270,736 一般风险准备 七、32.2 455,118 414,638 442,233 401,271 未分配利润 七、32 1,282,444 1,187,650 975,755 908,045 归属于母公司所有者权益合计 3,064,044 2,816,231 2,724,756 2,499,140 少数股东权益 七、33 144,080 136,733 - - 所有者权益合计 3,208,124 2,952,964 2,724,756 2,499,140"
+          },
+          "note": "Consolidated shareholders equity is CNY 3,208,124m."
+        },
+        "noncontrollingInterest": {
+          "status": "reported",
+          "value": 144080000000,
+          "unit": "CNY",
+          "scope": "consolidated",
+          "basis": "reported-aggregate-nci",
+          "source": {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "中国银行股份有限公司2025年年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-31",
+            "announcementId": "1225058470",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225058470.PDF",
+            "pdfSha256": "e29e520cdbc46aa3e9502506bfe8d085bbe98fc5a2aaa5ce22fe73a92f5455ae",
+            "page": 122,
+            "location": "合并及母公司资产负债表（续）— 所有者权益",
+            "excerpt": "所有者权益 股本 七、31.1 322,212 294,388 322,212 294,388 其他权益工具 七、31.2 369,953 409,513 369,953 409,513 —优先股 99,969 119,550 99,969 119,550 —永续债 269,984 289,963 269,984 289,963 资本公积 七、31.3 272,304 135,768 268,783 132,329 其他综合收益 七、45 59,834 95,268 53,479 82,858 盈余公积 七、32.1 302,179 279,006 292,341 270,736 一般风险准备 七、32.2 455,118 414,638 442,233 401,271 未分配利润 七、32 1,282,444 1,187,650 975,755 908,045 归属于母公司所有者权益合计 3,064,044 2,816,231 2,724,756 2,499,140 少数股东权益 七、33 144,080 136,733 - - 所有者权益合计 3,208,124 2,952,964 2,724,756 2,499,140"
+          },
+          "detailSource": {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "中国银行股份有限公司2025年年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-31",
+            "announcementId": "1225058470",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225058470.PDF",
+            "pdfSha256": "e29e520cdbc46aa3e9502506bfe8d085bbe98fc5a2aaa5ce22fe73a92f5455ae",
+            "page": 242,
+            "location": "财务报表附注 — 33 少数股东权益",
+            "excerpt": "33 少数股东权益 本集团子公司少数股东权益列示如下： 2025年12月31日 2024年12月31日 中银香港 (集团) 有限公司 105,010 100,071 中银集团投资有限公司 16,294 12,997 澳门大丰银行有限公司 11,092 12,136 其他 11,684 11,529 合计 144,080 136,733"
+          },
+          "note": "NCI is CNY 144,080m at 2025-12-31, up from 136,733m, comprising BOC Hong Kong (Group) 105,010m, BOC Group Investment 16,294m, Tai Fung Bank 11,092m and other 11,684m. The annual report does not present an ordinary/other split or the NCI share of goodwill or intangibles."
+        },
+        "preferredStock": {
+          "status": "reported",
+          "value": 369953000000,
+          "unit": "CNY",
+          "scope": "parent",
+          "basis": "other-equity-instruments",
+          "composition": [
+            {
+              "name": "优先股",
+              "value": 99969000000
+            },
+            {
+              "name": "永续债",
+              "value": 269984000000
+            }
+          ],
+          "source": {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "中国银行股份有限公司2025年年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-31",
+            "announcementId": "1225058470",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225058470.PDF",
+            "pdfSha256": "e29e520cdbc46aa3e9502506bfe8d085bbe98fc5a2aaa5ce22fe73a92f5455ae",
+            "page": 122,
+            "location": "合并及母公司资产负债表（续）— 所有者权益",
+            "excerpt": "所有者权益 股本 七、31.1 322,212 294,388 322,212 294,388 其他权益工具 七、31.2 369,953 409,513 369,953 409,513 —优先股 99,969 119,550 99,969 119,550 —永续债 269,984 289,963 269,984 289,963 资本公积 七、31.3 272,304 135,768 268,783 132,329 其他综合收益 七、45 59,834 95,268 53,479 82,858 盈余公积 七、32.1 302,179 279,006 292,341 270,736 一般风险准备 七、32.2 455,118 414,638 442,233 401,271 未分配利润 七、32 1,282,444 1,187,650 975,755 908,045 归属于母公司所有者权益合计 3,064,044 2,816,231 2,724,756 2,499,140 少数股东权益 七、33 144,080 136,733 - - 所有者权益合计 3,208,124 2,952,964 2,724,756 2,499,140"
+          },
+          "detailSource": {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "中国银行股份有限公司2025年年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-31",
+            "announcementId": "1225058470",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225058470.PDF",
+            "pdfSha256": "e29e520cdbc46aa3e9502506bfe8d085bbe98fc5a2aaa5ce22fe73a92f5455ae",
+            "page": 235,
+            "location": "财务报表附注 — 31.2 其他权益工具",
+            "excerpt": "本行的其他权益工具变动情况列示如下： 2025年1月1日 本年增减变动 2025年12月31日 数量 (亿股) 发行 金额 数量 (亿股) 发行 /(赎回)金额 数量 (亿股) 发行 金额 优先股 境内优先股 (第三期)(1) 7.300 73,000 - - 7.300 73,000 境内优先股 (第四期)(2) 2.700 27,000 - - 2.700 27,000 境外优先股 (第二期)(3) 1.979 19,787 (1.979) (19,787 ) - - 小计 11.979 119,787 (1.979) (19,787 ) 10.000 100,000 永续债 2020年无固定期限资本 债券 (第一期)(4) 40,000 (40,000 ) - 2020年无固定期限资本 债券 (第二期)(5) 30,000 (30,000 ) - 2020年无固定期限资本 债券 (第三期)(6) 20,000 (20,000 ) - 2021年无固定期限资本 债券 (第一期)(7) 50,000 - 50,000 2021年无固定期限资本 债券 (第二期)(8) 20,000 - 20,000 2022年无固定期限资本 债券 (第一期)(9) 30,000 - 30,000 2022年无固定期限资本 债券 (第二期)(10) 20,000 - 20,000 2023年无固定期限资本 债券 (第一期)(11) 30,000 - 30,000 2024年无固定期限资本 债券 (第一期)(12) 30,000 - 30,000 2024年无固定期限资本 债券 (第二期)(13) 20,000 - 20,000 2025年无固定期限资本 债券 (第一期)(14) - 30,000 30,000 2025年无固定期限资本 债券 (第二期)(15) - 40,000 40,000 小计 290,000 (20,000 ) 270,000 合计 409,787 (39,787 ) 370,000 于2025年12月31日，本行发行在外的其他权益工具发行费用为人民币0.69亿元"
+          },
+          "note": "Other equity instruments total CNY 369,953m carrying value: preference shares 99,969 and perpetual capital bonds 269,984. Note 31.2 shows gross instruments of 370,000m less issuance fees of 69m. Both are equity-classified and deducted in the bank common-equity and EPS presentation."
+        },
+        "goodwill": {
+          "status": "reported",
+          "value": 2757000000,
+          "unit": "CNY",
+          "scope": "consolidated",
+          "basis": "reported-consolidated-nci-allocation-not-disclosed",
+          "source": {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "中国银行股份有限公司2025年年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-31",
+            "announcementId": "1225058470",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225058470.PDF",
+            "pdfSha256": "e29e520cdbc46aa3e9502506bfe8d085bbe98fc5a2aaa5ce22fe73a92f5455ae",
+            "page": 209,
+            "location": "财务报表附注 — 14 商誉",
+            "excerpt": "14 商誉 中国银行集团 2025年 2024年 年初余额 2,828 2,685 收购子公司增加 - 95 处置子公司减少 - - 外币折算差额及其他 (71 ) 48 年末余额(1) 2,757 2,828 (1) 本集团的商誉主要包括于2006年对中银航空租赁有限公司进行收购产生的 商誉2.41亿美元 (折合人民币16.92亿元"
+          },
+          "balanceSheetSource": {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "中国银行股份有限公司2025年年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-31",
+            "announcementId": "1225058470",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225058470.PDF",
+            "pdfSha256": "e29e520cdbc46aa3e9502506bfe8d085bbe98fc5a2aaa5ce22fe73a92f5455ae",
+            "page": 121,
+            "location": "合并及母公司资产负债表 — 无形资产与商誉",
+            "excerpt": "无形资产 七、13 32,352 29,181 28,364 25,145 商誉 七、14 2,757 2,828 - -"
+          },
+          "note": "Goodwill net is CNY 2,757m (2024: 2,828m); the parent bank reports nil goodwill. Note 14 states goodwill mainly arose from the 2006 acquisition of BOC Aviation for USD 241m (CNY 1.692bn). The annual report does not disclose the NCI share of goodwill."
+        },
+        "intangibles": {
+          "status": "reported",
+          "value": 32352000000,
+          "unit": "CNY",
+          "scope": "consolidated",
+          "basis": "reported-consolidated-nci-allocation-not-disclosed",
+          "source": {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "中国银行股份有限公司2025年年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-31",
+            "announcementId": "1225058470",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225058470.PDF",
+            "pdfSha256": "e29e520cdbc46aa3e9502506bfe8d085bbe98fc5a2aaa5ce22fe73a92f5455ae",
+            "page": 207,
+            "location": "财务报表附注 — 13 无形资产（集团）",
+            "excerpt": "13 无形资产 中国银行集团 2025年 2024年 土地 使用权 电脑软件 及其他(1) 合计 土地 使用权 电脑软件 及其他 合计 原价 年初余额 13,564 63,384 76,948 12,757 55,005 67,762 本年增加 341 9,519 9,860 863 8,533 9,396 本年减少 (272) (1,071) (1,343) (77) (323 ) (400) 外币折算差额 (30) (226) (256) 21 169 190 年末余额 13,603 71,606 85,209 13,564 63,384 76,948 累计摊销 年初余额 (7,376) (40,370) (47,746) (7,041) (34,292 ) (41,333) 本年增加 (431) (5,384) (5,815) (338) (6,121 ) (6,459) 本年减少 135 422 557 5 160 165 外币折算差额 6 155 161 (2) (117 ) (119) 年末余额 (7,666) (45,177) (52,843) (7,376) (40,370 ) (47,746) 减值准备 年初余额 (3) (18) (21) (3) (11 ) (14) 本年增加 - (5) (5) - (7 ) (7) 本年减少 1 11 12 - - - 外币折算差额 - - - - - - 年末余额 (2) (12) (14) (3) (18 ) (21) 净值 年初余额 6,185 22,996 29,181 5,713 20,702 26,415 年末余额 5,935 26,417 32,352 6,185 22,996 29,181"
+          },
+          "bankSource": {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "中国银行股份有限公司2025年年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-31",
+            "announcementId": "1225058470",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225058470.PDF",
+            "pdfSha256": "e29e520cdbc46aa3e9502506bfe8d085bbe98fc5a2aaa5ce22fe73a92f5455ae",
+            "page": 208,
+            "location": "财务报表附注 — 13 无形资产（母行）",
+            "excerpt": "13 无形资产 (续) 中国银行 2025年 2024年 土地 使用权 电脑软件 及其他(1) 合计 土地 使用权 电脑软件 及其他 合计 原价 年初余额 11,285 53,927 65,212 11,345 46,336 57,681 本年增加 12 8,649 8,661 17 7,731 7,748 本年减少 (117 ) (959) (1,076 ) (77) (143) (220 ) 外币折算差额 - (13) (13 ) - 3 3 年末余额 11,180 61,604 72,784 11,285 53,927 65,212 累计摊销 年初余额 (6,810 ) (33,254) (40,064 ) (6,549) (28,081) (34,630 ) 本年增加 (271 ) (4,510) (4,781 ) (315) (5,266) (5,581 ) 本年减少 65 353 418 54 96 150 外币折算差额 - 9 9 - (3) (3 ) 年末余额 (7,016 ) (37,402) (44,418 ) (6,810) (33,254) (40,064 ) 减值准备 年初余额 (3 ) - (3 ) (3) - (3 ) 本年增加 - - - - - - 本年减少 1 - 1 - - - 外币折算差额 - - - - - - 年末余额 (2 ) - (2 ) (3) - (3 ) 净值 年初余额 4,472 20,673 25,145 4,793 18,255 23,048 年末余额 4,162 24,202 28,364 4,472 20,673 25,145"
+          },
+          "balanceSheetSource": {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "中国银行股份有限公司2025年年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-31",
+            "announcementId": "1225058470",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225058470.PDF",
+            "pdfSha256": "e29e520cdbc46aa3e9502506bfe8d085bbe98fc5a2aaa5ce22fe73a92f5455ae",
+            "page": 121,
+            "location": "合并及母公司资产负债表 — 无形资产与商誉",
+            "excerpt": "无形资产 七、13 32,352 29,181 28,364 25,145 商誉 七、14 2,757 2,828 - -"
+          },
+          "note": "Intangible assets net are CNY 32,352m at group (land-use rights 5,935; computer software and other 26,417) and CNY 28,364m at the bank (land-use rights 4,162; computer software and other 24,202). The annual report does not disclose the NCI share."
+        },
+        "redeemableNoncontrollingInterest": {
+          "status": "reported-absent",
+          "value": 0,
+          "unit": "CNY",
+          "scope": "consolidated",
+          "basis": "absent-no-separate-redeemable-nci-line",
+          "source": {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "中国银行股份有限公司2025年年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-31",
+            "announcementId": "1225058470",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225058470.PDF",
+            "pdfSha256": "e29e520cdbc46aa3e9502506bfe8d085bbe98fc5a2aaa5ce22fe73a92f5455ae",
+            "page": 122,
+            "location": "合并及母公司资产负债表（续）— 所有者权益",
+            "excerpt": "所有者权益 股本 七、31.1 322,212 294,388 322,212 294,388 其他权益工具 七、31.2 369,953 409,513 369,953 409,513 —优先股 99,969 119,550 99,969 119,550 —永续债 269,984 289,963 269,984 289,963 资本公积 七、31.3 272,304 135,768 268,783 132,329 其他综合收益 七、45 59,834 95,268 53,479 82,858 盈余公积 七、32.1 302,179 279,006 292,341 270,736 一般风险准备 七、32.2 455,118 414,638 442,233 401,271 未分配利润 七、32 1,282,444 1,187,650 975,755 908,045 归属于母公司所有者权益合计 3,064,044 2,816,231 2,724,756 2,499,140 少数股东权益 七、33 144,080 136,733 - - 所有者权益合计 3,208,124 2,952,964 2,724,756 2,499,140"
+          },
+          "note": "No redeemable NCI or mezzanine equity is presented."
+        }
+      },
+      "shareEvidence": {
+        "basis": "period-end-outstanding",
+        "asOf": "2025-12-31",
+        "periodEnd": "2025-12-31",
+        "exact": true,
+        "classes": [
+          {
+            "name": "人民币普通股（A股）",
+            "shares": 238590135419,
+            "economicRights": "common"
+          },
+          {
+            "name": "境外上市外资股（H股）",
+            "shares": 83622276395,
+            "economicRights": "common"
+          }
+        ],
+        "source": {
+          "type": "cninfo-annual-report",
+          "form": "annual-report",
+          "documentTitle": "中国银行股份有限公司2025年年度报告",
+          "periodEnd": "2025-12-31",
+          "filedAt": "2026-03-31",
+          "announcementId": "1225058470",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225058470.PDF",
+          "pdfSha256": "e29e520cdbc46aa3e9502506bfe8d085bbe98fc5a2aaa5ce22fe73a92f5455ae",
+          "page": 73,
+          "location": "股份变动和股东情况 — 普通股股份变动情况",
+          "excerpt": "普通股情况 普通股变动情况 单位：股 2025 年1 月1 日 报告期内增减 2025 年12 月31 日 数量 比例 发行新股 送股 公积金 转股 其他 小计 数量 比例 一、有限售条件股份 - - 27,824,620,573 - - - 27,824,620,573 27,824,620,573 8.64% 1.国家持股 - - 27,824,620,573 - - - 27,824,620,573 27,824,620,573 8.64% 2.国有法人持股 - - - - - - - - - 3.其他内资持股 - - - - - - - - - 4.外资持股 - - - - - - - - - 二、无限售条件股份 294,387,791,241 100.00% - - - - - 294,387,791,241 91.36% 1.人民币普通股 210,765,514,846 71.59% - - - - - 210,765,514,846 65.41% 2.境外上市的外资股 83,622,276,395 28.41% - - - - - 83,622,276,395 25.95% 三、普通股股份总数 294,387,791,241 100.00% 27,824,620,573 - - - 27,824,620,573 322,212,411,814 100.00% 注： 1.2025年12月31日，本行普通股股份总额为322,212,411,814股，其中包括238,590,135,419股A股和83,622,276,395股H股。 2.2025年12月31日，本行27,824,620,573股A股为有限售条件股份，其余A股和全部H股均为无限售条件股份。 向特定对象发行A 股股票情况 为夯实资本基础，优化资本结构，经本行股东会审议通过、国家金融监督管理总局批准、上 交所审核通过及中国证监会同意注册，本行向特定对象财政部发行27,824,620,573 股A 股 股票（每股面值为人民币1.00 元），签署股份认购协议前的最后交易日（即2025 年3 月28 日）的A 股收市价为人民币5.50 元/股，发行价格为人民币5.93 元/股，募集资金总额为人 民币 165,000,000,000.00 元，扣除发行费用后的募集资金净额为人民币 164,952,658,061.90 元，每股可得净额约为人民币5.93 元。截至2025 年末，募集资金净额 已全部用于增加本行核心一级资本。 本次发行完成后，本行普通股股份总数为322,212,411,814股，包括A股238,590,135,419股， H股83,622,276,395股。财政部通过认购本次发行的股票对本行进行战略投资,成为前十名股 东之一。 本行聘请中银国际证券股份有限公司、中信证券股份有限公司作为本次发行的联席保荐人。 本次发行的具体情况请参见本行于2025年6月13日和2025年6月18日在上交所网站、香港交易 所网站及本行网站刊登的公告。 普通股股份变动对最近一年和最近一期基本每股收益等财务指标的影响 本行于2025年6月向特定对象发行A股股票导致总股本、净资产有所增加，对每股收益、每股 净资产产生摊薄影响。2025年本行基本每股收益为0.74元，2025年末归属于普通股股东的每 股净资产为8.36元。2024年本行基本每股收益为0.75元"
+        },
+        "crossCheckSource": {
+          "type": "cninfo-annual-report",
+          "form": "annual-report",
+          "documentTitle": "中国银行股份有限公司2025年年度报告",
+          "periodEnd": "2025-12-31",
+          "filedAt": "2026-03-31",
+          "announcementId": "1225058470",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225058470.PDF",
+          "pdfSha256": "e29e520cdbc46aa3e9502506bfe8d085bbe98fc5a2aaa5ce22fe73a92f5455ae",
+          "page": 234,
+          "location": "财务报表附注 — 31.1 股本",
+          "excerpt": "本行股本情况列示如下： 单位：股 2025年12月31日 2024年12月31日 境内上市 (A股)，每股面值人民币1元 238,590,135,419 210,765,514,846 境外上市 (H股)，每股面值人民币1元 83,622,276,395 83,622,276,395 合计 322,212,411,814 294,387,791,241 (1) 所有A股及H股股东均具有同等地位，享有相同权力及利益。 (2) 根据金融监管总局《国家金融监督管理总局关于中国银行向特定对象发行 A股股票方案及变更股权的批复》(金复〔2025〕271号) 及证监会《关于同 意中国银行股份有限公司向特定对象发行股票注册的批复》(证监许可 〔2025 〕1079 号) ，本行于2025 年6 月向特定对象财政部发行 27,824,620,573股人民币普通股 (A股)(每股面值为人民币1.00元)，发行价 格为人民币5.93元/股，募集资金总额为人民币165,000,000,000.00元，扣 除发行费用后的募集资金净额为人民币164,952,658,061.90元，其中计入 股本人民币27,824,620,573.00 元，计入资本公积人民币 137,128,037,488.90元。该等股份的限售期为五年"
+        },
+        "note": "Ordinary A and H shares total 322,212,411,814: 238,590,135,419 A shares plus 83,622,276,395 H shares. In June 2025 the bank issued 27,824,620,573 new A shares to the Ministry of Finance at CNY 5.93 per share (gross proceeds CNY 165,000m); the shares have a five-year lock-up."
+      },
+      "treasuryShares": {
+        "status": "reported-absent",
+        "value": 0,
+        "unit": "shares",
+        "basis": "reported-no-purchases-or-sales-of-shares-and-no-balance-sheet-treasury-line",
+        "sources": [
+          {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "中国银行股份有限公司2025年年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-31",
+            "announcementId": "1225058470",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225058470.PDF",
+            "pdfSha256": "e29e520cdbc46aa3e9502506bfe8d085bbe98fc5a2aaa5ce22fe73a92f5455ae",
+            "page": 106,
+            "location": "董事会报告 — 股份的买卖及赎回",
+            "excerpt": "股份的买卖及赎回 报告期内，本行及其子公司均未购买或出售本行的任何股份。本行赎回第二期境外优先股的 情况，详见“股份变动和股东情况”部分。"
+          },
+          {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "中国银行股份有限公司2025年年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-31",
+            "announcementId": "1225058470",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225058470.PDF",
+            "pdfSha256": "e29e520cdbc46aa3e9502506bfe8d085bbe98fc5a2aaa5ce22fe73a92f5455ae",
+            "page": 122,
+            "location": "合并及母公司资产负债表（续）— 所有者权益",
+            "excerpt": "所有者权益 股本 七、31.1 322,212 294,388 322,212 294,388 其他权益工具 七、31.2 369,953 409,513 369,953 409,513 —优先股 99,969 119,550 99,969 119,550 —永续债 269,984 289,963 269,984 289,963 资本公积 七、31.3 272,304 135,768 268,783 132,329 其他综合收益 七、45 59,834 95,268 53,479 82,858 盈余公积 七、32.1 302,179 279,006 292,341 270,736 一般风险准备 七、32.2 455,118 414,638 442,233 401,271 未分配利润 七、32 1,282,444 1,187,650 975,755 908,045 归属于母公司所有者权益合计 3,064,044 2,816,231 2,724,756 2,499,140 少数股东权益 七、33 144,080 136,733 - - 所有者权益合计 3,208,124 2,952,964 2,724,756 2,499,140"
+          }
+        ],
+        "note": "The bank states that during 2025 the bank and its subsidiaries did not purchase or sell any shares of the bank; the note also describes the redemption of the second offshore preference-share tranche. The consolidated and parent balance sheets present no treasury-share line at period-end."
+      },
+      "epsEvidence": {
+        "commonNetIncome": 229187000000,
+        "commonNetIncomeDiluted": 229187000000,
+        "weightedAverageBasicShares": 309482000000,
+        "weightedAverageDilutedShares": 309482000000,
+        "reportedBasicEps": 0.74,
+        "reportedDilutedEps": 0.74,
+        "grossNetIncomeAttributableToParent": 243021000000,
+        "otherEquityHolderNetIncome": 13834000000,
+        "basis": "basic-and-diluted-as-reported",
+        "source": {
+          "type": "cninfo-annual-report",
+          "form": "annual-report",
+          "documentTitle": "中国银行股份有限公司2025年年度报告",
+          "periodEnd": "2025-12-31",
+          "filedAt": "2026-03-31",
+          "announcementId": "1225058470",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225058470.PDF",
+          "pdfSha256": "e29e520cdbc46aa3e9502506bfe8d085bbe98fc5a2aaa5ce22fe73a92f5455ae",
+          "page": 253,
+          "location": "财务报表附注 — 46 每股收益",
+          "excerpt": "基本每股收益按照归属于母公司普通股股东的当期净利润除以当期发行在外普 通股的加权平均数计算。 稀释每股收益以全部稀释性潜在普通股均已转换为假设，以调整后归属于母公 司普通股股东的当期净利润除以调整后的当期发行在外普通股加权平均数计 算。2025及2024年度，本行不存在具有稀释性的潜在普通股，因此基本每股收 益与稀释每股收益不存在差异。 中国银行集团 2025年 2024年 归属于母公司股东的当期净利润 243,021 237,841 减：母公司优先股/永续债当期宣告股息/利息 (13,834) (16,300 ) 归属于母公司普通股股东的当期净利润 229,187 221,541 当期发行在外普通股的加权平均数 (百万股) 309,482 294,388 基本及稀释每股收益 (人民币元) 0.74 0.75"
+        },
+        "grossSource": {
+          "type": "cninfo-annual-report",
+          "form": "annual-report",
+          "documentTitle": "中国银行股份有限公司2025年年度报告",
+          "periodEnd": "2025-12-31",
+          "filedAt": "2026-03-31",
+          "announcementId": "1225058470",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225058470.PDF",
+          "pdfSha256": "e29e520cdbc46aa3e9502506bfe8d085bbe98fc5a2aaa5ce22fe73a92f5455ae",
+          "page": 8,
+          "location": "财务摘要 — 归属于母公司所有者权益、每股收益及每股净资产",
+          "excerpt": "归属于母公司所有者权益合计 3,064,044 2,816,231 2,629,510 股本 322,212 294,388 294,388 每股计 基本每股收益（元） 0.74 0.75 0.74 每股股利（税前，元） 8 0.2263 0.2424 0.2364 每股净资产（元） 9 8.36 8.18 7.58"
+        },
+        "note": "Net income attributable to the parent is CNY 243,021m; subtracting declared preference-share dividends and perpetual-bond interest of 13,834m gives CNY 229,187m to ordinary shareholders. Weighted average ordinary shares are 309,482m and basic/diluted EPS are both 0.74; the report states there were no dilutive potential ordinary shares."
+      },
+      "validation": {
+        "expectedParentEquity": 3064044000000,
+        "expectedTotalEquity": 3208124000000,
+        "expectedNoncontrollingInterest": 144080000000,
+        "expectedPreferredStock": 369953000000,
+        "expectedPreferredShares": 99969000000,
+        "expectedPerpetualBonds": 269984000000,
+        "expectedParentCommonEquity": 2694091000000,
+        "expectedGoodwill": 2757000000,
+        "expectedIntangibles": 32352000000,
+        "expectedGoodwillDeduction": null,
+        "expectedIntangibleDeduction": null,
+        "expectedParentTangibleCommonEquity": null,
+        "expectedPeriodEndShares": 322212411814,
+        "expectedWeightedAverageBasicShares": 309482000000,
+        "expectedWeightedAverageDilutedShares": 309482000000,
+        "expectedCommonNetIncome": 229187000000,
+        "expectedCommonNetIncomeDiluted": 229187000000,
+        "expectedBasicEps": 0.74,
+        "expectedDilutedEps": 0.74,
+        "reportedCommonBookPerShare": 8.36,
+        "expectedPointEstimateReady": false,
+        "expectedBridgeStatus": "book-complete-tangible-pending",
+        "expectedGapReasons": [
+          "GOODWILL_NCI_ALLOCATION_UNVERIFIED",
+          "INTANGIBLES_NCI_ALLOCATION_UNVERIFIED"
+        ]
+      },
+      "reviewNotes": [
+        "This is the ninth non-US B2 issuer-level source pilot and the fourth A/H issuer. One FY2025 A-share annual report covers HKSE:03988 and SHSE:601988.",
+        "Other equity instruments total CNY 369,953m and are all prior claims: preference shares 99,969 and perpetual capital bonds 269,984. Gross instruments of 370,000m less issuance fees of 69m equal 369,953m. The bank attributes CNY 2,694,091m of equity to ordinary shareholders; 3,064,044 - 369,953 = 2,694,091.",
+        "NCI is CNY 144,080m, including CNY 105,010m for BOC Hong Kong (Group). The annual report does not present an ordinary/other NCI split. Goodwill is CNY 2,757m at group and nil at the bank; intangibles are CNY 32,352m at group and CNY 28,364m at the bank. The annual report does not disclose the NCI share of either.",
+        "The 2025 ordinary shares are 322,212,411,814 (A shares 238,590,135,419; H shares 83,622,276,395) after the June 2025 issuance of 27,824,620,573 A shares to the Ministry of Finance. Weighted average shares for EPS are 309,482m because the issuance is time-weighted.",
+        "The bank reports that it and its subsidiaries did not purchase or sell any of its shares during 2025, and no treasury-share line appears in the balance sheet. Public A- and H-share per-share fields are read-only comparisons and are not used as B2 evidence."
+      ],
+      "openPolicyQuestions": [
+        "Mapping preference shares and perpetual bonds to the preferredStock prior-claim slot",
+        "Treatment of intangible assets (including land-use rights) in tangible equity"
+      ],
+      "openSourceGaps": [
+        "NCI share of goodwill is not disclosed.",
+        "NCI share of consolidated intangible assets is not disclosed."
+      ],
+      "sources": [
+        {
+          "type": "cninfo-annual-report",
+          "form": "annual-report",
+          "documentTitle": "中国银行股份有限公司2025年年度报告",
+          "periodEnd": "2025-12-31",
+          "filedAt": "2026-03-31",
+          "announcementId": "1225058470",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225058470.PDF",
+          "pdfSha256": "e29e520cdbc46aa3e9502506bfe8d085bbe98fc5a2aaa5ce22fe73a92f5455ae",
+          "page": 8,
+          "location": "财务摘要 — 归属于母公司所有者权益、每股收益及每股净资产",
+          "excerpt": "归属于母公司所有者权益合计 3,064,044 2,816,231 2,629,510 股本 322,212 294,388 294,388 每股计 基本每股收益（元） 0.74 0.75 0.74 每股股利（税前，元） 8 0.2263 0.2424 0.2364 每股净资产（元） 9 8.36 8.18 7.58"
+        },
+        {
+          "type": "cninfo-annual-report",
+          "form": "annual-report",
+          "documentTitle": "中国银行股份有限公司2025年年度报告",
+          "periodEnd": "2025-12-31",
+          "filedAt": "2026-03-31",
+          "announcementId": "1225058470",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225058470.PDF",
+          "pdfSha256": "e29e520cdbc46aa3e9502506bfe8d085bbe98fc5a2aaa5ce22fe73a92f5455ae",
+          "page": 9,
+          "location": "财务摘要注释 — 每股净资产",
+          "excerpt": "9 每股净资产＝（期末归属于母公司所有者权益合计－其他权益工具）÷期末普通股股本总数"
+        },
+        {
+          "type": "cninfo-annual-report",
+          "form": "annual-report",
+          "documentTitle": "中国银行股份有限公司2025年年度报告",
+          "periodEnd": "2025-12-31",
+          "filedAt": "2026-03-31",
+          "announcementId": "1225058470",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225058470.PDF",
+          "pdfSha256": "e29e520cdbc46aa3e9502506bfe8d085bbe98fc5a2aaa5ce22fe73a92f5455ae",
+          "page": 73,
+          "location": "股份变动和股东情况 — 普通股股份变动情况",
+          "excerpt": "普通股情况 普通股变动情况 单位：股 2025 年1 月1 日 报告期内增减 2025 年12 月31 日 数量 比例 发行新股 送股 公积金 转股 其他 小计 数量 比例 一、有限售条件股份 - - 27,824,620,573 - - - 27,824,620,573 27,824,620,573 8.64% 1.国家持股 - - 27,824,620,573 - - - 27,824,620,573 27,824,620,573 8.64% 2.国有法人持股 - - - - - - - - - 3.其他内资持股 - - - - - - - - - 4.外资持股 - - - - - - - - - 二、无限售条件股份 294,387,791,241 100.00% - - - - - 294,387,791,241 91.36% 1.人民币普通股 210,765,514,846 71.59% - - - - - 210,765,514,846 65.41% 2.境外上市的外资股 83,622,276,395 28.41% - - - - - 83,622,276,395 25.95% 三、普通股股份总数 294,387,791,241 100.00% 27,824,620,573 - - - 27,824,620,573 322,212,411,814 100.00% 注： 1.2025年12月31日，本行普通股股份总额为322,212,411,814股，其中包括238,590,135,419股A股和83,622,276,395股H股。 2.2025年12月31日，本行27,824,620,573股A股为有限售条件股份，其余A股和全部H股均为无限售条件股份。 向特定对象发行A 股股票情况 为夯实资本基础，优化资本结构，经本行股东会审议通过、国家金融监督管理总局批准、上 交所审核通过及中国证监会同意注册，本行向特定对象财政部发行27,824,620,573 股A 股 股票（每股面值为人民币1.00 元），签署股份认购协议前的最后交易日（即2025 年3 月28 日）的A 股收市价为人民币5.50 元/股，发行价格为人民币5.93 元/股，募集资金总额为人 民币 165,000,000,000.00 元，扣除发行费用后的募集资金净额为人民币 164,952,658,061.90 元，每股可得净额约为人民币5.93 元。截至2025 年末，募集资金净额 已全部用于增加本行核心一级资本。 本次发行完成后，本行普通股股份总数为322,212,411,814股，包括A股238,590,135,419股， H股83,622,276,395股。财政部通过认购本次发行的股票对本行进行战略投资,成为前十名股 东之一。 本行聘请中银国际证券股份有限公司、中信证券股份有限公司作为本次发行的联席保荐人。 本次发行的具体情况请参见本行于2025年6月13日和2025年6月18日在上交所网站、香港交易 所网站及本行网站刊登的公告。 普通股股份变动对最近一年和最近一期基本每股收益等财务指标的影响 本行于2025年6月向特定对象发行A股股票导致总股本、净资产有所增加，对每股收益、每股 净资产产生摊薄影响。2025年本行基本每股收益为0.74元，2025年末归属于普通股股东的每 股净资产为8.36元。2024年本行基本每股收益为0.75元"
+        },
+        {
+          "type": "cninfo-annual-report",
+          "form": "annual-report",
+          "documentTitle": "中国银行股份有限公司2025年年度报告",
+          "periodEnd": "2025-12-31",
+          "filedAt": "2026-03-31",
+          "announcementId": "1225058470",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225058470.PDF",
+          "pdfSha256": "e29e520cdbc46aa3e9502506bfe8d085bbe98fc5a2aaa5ce22fe73a92f5455ae",
+          "page": 106,
+          "location": "董事会报告 — 股份的买卖及赎回",
+          "excerpt": "股份的买卖及赎回 报告期内，本行及其子公司均未购买或出售本行的任何股份。本行赎回第二期境外优先股的 情况，详见“股份变动和股东情况”部分。"
+        },
+        {
+          "type": "cninfo-annual-report",
+          "form": "annual-report",
+          "documentTitle": "中国银行股份有限公司2025年年度报告",
+          "periodEnd": "2025-12-31",
+          "filedAt": "2026-03-31",
+          "announcementId": "1225058470",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225058470.PDF",
+          "pdfSha256": "e29e520cdbc46aa3e9502506bfe8d085bbe98fc5a2aaa5ce22fe73a92f5455ae",
+          "page": 121,
+          "location": "合并及母公司资产负债表 — 无形资产与商誉",
+          "excerpt": "无形资产 七、13 32,352 29,181 28,364 25,145 商誉 七、14 2,757 2,828 - -"
+        },
+        {
+          "type": "cninfo-annual-report",
+          "form": "annual-report",
+          "documentTitle": "中国银行股份有限公司2025年年度报告",
+          "periodEnd": "2025-12-31",
+          "filedAt": "2026-03-31",
+          "announcementId": "1225058470",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225058470.PDF",
+          "pdfSha256": "e29e520cdbc46aa3e9502506bfe8d085bbe98fc5a2aaa5ce22fe73a92f5455ae",
+          "page": 122,
+          "location": "合并及母公司资产负债表（续）— 所有者权益",
+          "excerpt": "所有者权益 股本 七、31.1 322,212 294,388 322,212 294,388 其他权益工具 七、31.2 369,953 409,513 369,953 409,513 —优先股 99,969 119,550 99,969 119,550 —永续债 269,984 289,963 269,984 289,963 资本公积 七、31.3 272,304 135,768 268,783 132,329 其他综合收益 七、45 59,834 95,268 53,479 82,858 盈余公积 七、32.1 302,179 279,006 292,341 270,736 一般风险准备 七、32.2 455,118 414,638 442,233 401,271 未分配利润 七、32 1,282,444 1,187,650 975,755 908,045 归属于母公司所有者权益合计 3,064,044 2,816,231 2,724,756 2,499,140 少数股东权益 七、33 144,080 136,733 - - 所有者权益合计 3,208,124 2,952,964 2,724,756 2,499,140"
+        },
+        {
+          "type": "cninfo-annual-report",
+          "form": "annual-report",
+          "documentTitle": "中国银行股份有限公司2025年年度报告",
+          "periodEnd": "2025-12-31",
+          "filedAt": "2026-03-31",
+          "announcementId": "1225058470",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225058470.PDF",
+          "pdfSha256": "e29e520cdbc46aa3e9502506bfe8d085bbe98fc5a2aaa5ce22fe73a92f5455ae",
+          "page": 207,
+          "location": "财务报表附注 — 13 无形资产（集团）",
+          "excerpt": "13 无形资产 中国银行集团 2025年 2024年 土地 使用权 电脑软件 及其他(1) 合计 土地 使用权 电脑软件 及其他 合计 原价 年初余额 13,564 63,384 76,948 12,757 55,005 67,762 本年增加 341 9,519 9,860 863 8,533 9,396 本年减少 (272) (1,071) (1,343) (77) (323 ) (400) 外币折算差额 (30) (226) (256) 21 169 190 年末余额 13,603 71,606 85,209 13,564 63,384 76,948 累计摊销 年初余额 (7,376) (40,370) (47,746) (7,041) (34,292 ) (41,333) 本年增加 (431) (5,384) (5,815) (338) (6,121 ) (6,459) 本年减少 135 422 557 5 160 165 外币折算差额 6 155 161 (2) (117 ) (119) 年末余额 (7,666) (45,177) (52,843) (7,376) (40,370 ) (47,746) 减值准备 年初余额 (3) (18) (21) (3) (11 ) (14) 本年增加 - (5) (5) - (7 ) (7) 本年减少 1 11 12 - - - 外币折算差额 - - - - - - 年末余额 (2) (12) (14) (3) (18 ) (21) 净值 年初余额 6,185 22,996 29,181 5,713 20,702 26,415 年末余额 5,935 26,417 32,352 6,185 22,996 29,181"
+        },
+        {
+          "type": "cninfo-annual-report",
+          "form": "annual-report",
+          "documentTitle": "中国银行股份有限公司2025年年度报告",
+          "periodEnd": "2025-12-31",
+          "filedAt": "2026-03-31",
+          "announcementId": "1225058470",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225058470.PDF",
+          "pdfSha256": "e29e520cdbc46aa3e9502506bfe8d085bbe98fc5a2aaa5ce22fe73a92f5455ae",
+          "page": 208,
+          "location": "财务报表附注 — 13 无形资产（母行）",
+          "excerpt": "13 无形资产 (续) 中国银行 2025年 2024年 土地 使用权 电脑软件 及其他(1) 合计 土地 使用权 电脑软件 及其他 合计 原价 年初余额 11,285 53,927 65,212 11,345 46,336 57,681 本年增加 12 8,649 8,661 17 7,731 7,748 本年减少 (117 ) (959) (1,076 ) (77) (143) (220 ) 外币折算差额 - (13) (13 ) - 3 3 年末余额 11,180 61,604 72,784 11,285 53,927 65,212 累计摊销 年初余额 (6,810 ) (33,254) (40,064 ) (6,549) (28,081) (34,630 ) 本年增加 (271 ) (4,510) (4,781 ) (315) (5,266) (5,581 ) 本年减少 65 353 418 54 96 150 外币折算差额 - 9 9 - (3) (3 ) 年末余额 (7,016 ) (37,402) (44,418 ) (6,810) (33,254) (40,064 ) 减值准备 年初余额 (3 ) - (3 ) (3) - (3 ) 本年增加 - - - - - - 本年减少 1 - 1 - - - 外币折算差额 - - - - - - 年末余额 (2 ) - (2 ) (3) - (3 ) 净值 年初余额 4,472 20,673 25,145 4,793 18,255 23,048 年末余额 4,162 24,202 28,364 4,472 20,673 25,145"
+        },
+        {
+          "type": "cninfo-annual-report",
+          "form": "annual-report",
+          "documentTitle": "中国银行股份有限公司2025年年度报告",
+          "periodEnd": "2025-12-31",
+          "filedAt": "2026-03-31",
+          "announcementId": "1225058470",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225058470.PDF",
+          "pdfSha256": "e29e520cdbc46aa3e9502506bfe8d085bbe98fc5a2aaa5ce22fe73a92f5455ae",
+          "page": 209,
+          "location": "财务报表附注 — 14 商誉",
+          "excerpt": "14 商誉 中国银行集团 2025年 2024年 年初余额 2,828 2,685 收购子公司增加 - 95 处置子公司减少 - - 外币折算差额及其他 (71 ) 48 年末余额(1) 2,757 2,828 (1) 本集团的商誉主要包括于2006年对中银航空租赁有限公司进行收购产生的 商誉2.41亿美元 (折合人民币16.92亿元"
+        },
+        {
+          "type": "cninfo-annual-report",
+          "form": "annual-report",
+          "documentTitle": "中国银行股份有限公司2025年年度报告",
+          "periodEnd": "2025-12-31",
+          "filedAt": "2026-03-31",
+          "announcementId": "1225058470",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225058470.PDF",
+          "pdfSha256": "e29e520cdbc46aa3e9502506bfe8d085bbe98fc5a2aaa5ce22fe73a92f5455ae",
+          "page": 234,
+          "location": "财务报表附注 — 31.1 股本",
+          "excerpt": "本行股本情况列示如下： 单位：股 2025年12月31日 2024年12月31日 境内上市 (A股)，每股面值人民币1元 238,590,135,419 210,765,514,846 境外上市 (H股)，每股面值人民币1元 83,622,276,395 83,622,276,395 合计 322,212,411,814 294,387,791,241 (1) 所有A股及H股股东均具有同等地位，享有相同权力及利益。 (2) 根据金融监管总局《国家金融监督管理总局关于中国银行向特定对象发行 A股股票方案及变更股权的批复》(金复〔2025〕271号) 及证监会《关于同 意中国银行股份有限公司向特定对象发行股票注册的批复》(证监许可 〔2025 〕1079 号) ，本行于2025 年6 月向特定对象财政部发行 27,824,620,573股人民币普通股 (A股)(每股面值为人民币1.00元)，发行价 格为人民币5.93元/股，募集资金总额为人民币165,000,000,000.00元，扣 除发行费用后的募集资金净额为人民币164,952,658,061.90元，其中计入 股本人民币27,824,620,573.00 元，计入资本公积人民币 137,128,037,488.90元。该等股份的限售期为五年"
+        },
+        {
+          "type": "cninfo-annual-report",
+          "form": "annual-report",
+          "documentTitle": "中国银行股份有限公司2025年年度报告",
+          "periodEnd": "2025-12-31",
+          "filedAt": "2026-03-31",
+          "announcementId": "1225058470",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225058470.PDF",
+          "pdfSha256": "e29e520cdbc46aa3e9502506bfe8d085bbe98fc5a2aaa5ce22fe73a92f5455ae",
+          "page": 235,
+          "location": "财务报表附注 — 31.2 其他权益工具",
+          "excerpt": "本行的其他权益工具变动情况列示如下： 2025年1月1日 本年增减变动 2025年12月31日 数量 (亿股) 发行 金额 数量 (亿股) 发行 /(赎回)金额 数量 (亿股) 发行 金额 优先股 境内优先股 (第三期)(1) 7.300 73,000 - - 7.300 73,000 境内优先股 (第四期)(2) 2.700 27,000 - - 2.700 27,000 境外优先股 (第二期)(3) 1.979 19,787 (1.979) (19,787 ) - - 小计 11.979 119,787 (1.979) (19,787 ) 10.000 100,000 永续债 2020年无固定期限资本 债券 (第一期)(4) 40,000 (40,000 ) - 2020年无固定期限资本 债券 (第二期)(5) 30,000 (30,000 ) - 2020年无固定期限资本 债券 (第三期)(6) 20,000 (20,000 ) - 2021年无固定期限资本 债券 (第一期)(7) 50,000 - 50,000 2021年无固定期限资本 债券 (第二期)(8) 20,000 - 20,000 2022年无固定期限资本 债券 (第一期)(9) 30,000 - 30,000 2022年无固定期限资本 债券 (第二期)(10) 20,000 - 20,000 2023年无固定期限资本 债券 (第一期)(11) 30,000 - 30,000 2024年无固定期限资本 债券 (第一期)(12) 30,000 - 30,000 2024年无固定期限资本 债券 (第二期)(13) 20,000 - 20,000 2025年无固定期限资本 债券 (第一期)(14) - 30,000 30,000 2025年无固定期限资本 债券 (第二期)(15) - 40,000 40,000 小计 290,000 (20,000 ) 270,000 合计 409,787 (39,787 ) 370,000 于2025年12月31日，本行发行在外的其他权益工具发行费用为人民币0.69亿元"
+        },
+        {
+          "type": "cninfo-annual-report",
+          "form": "annual-report",
+          "documentTitle": "中国银行股份有限公司2025年年度报告",
+          "periodEnd": "2025-12-31",
+          "filedAt": "2026-03-31",
+          "announcementId": "1225058470",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225058470.PDF",
+          "pdfSha256": "e29e520cdbc46aa3e9502506bfe8d085bbe98fc5a2aaa5ce22fe73a92f5455ae",
+          "page": 242,
+          "location": "财务报表附注 — 33 少数股东权益",
+          "excerpt": "33 少数股东权益 本集团子公司少数股东权益列示如下： 2025年12月31日 2024年12月31日 中银香港 (集团) 有限公司 105,010 100,071 中银集团投资有限公司 16,294 12,997 澳门大丰银行有限公司 11,092 12,136 其他 11,684 11,529 合计 144,080 136,733"
+        },
+        {
+          "type": "cninfo-annual-report",
+          "form": "annual-report",
+          "documentTitle": "中国银行股份有限公司2025年年度报告",
+          "periodEnd": "2025-12-31",
+          "filedAt": "2026-03-31",
+          "announcementId": "1225058470",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225058470.PDF",
+          "pdfSha256": "e29e520cdbc46aa3e9502506bfe8d085bbe98fc5a2aaa5ce22fe73a92f5455ae",
+          "page": 253,
+          "location": "财务报表附注 — 46 每股收益",
+          "excerpt": "基本每股收益按照归属于母公司普通股股东的当期净利润除以当期发行在外普 通股的加权平均数计算。 稀释每股收益以全部稀释性潜在普通股均已转换为假设，以调整后归属于母公 司普通股股东的当期净利润除以调整后的当期发行在外普通股加权平均数计 算。2025及2024年度，本行不存在具有稀释性的潜在普通股，因此基本每股收 益与稀释每股收益不存在差异。 中国银行集团 2025年 2024年 归属于母公司股东的当期净利润 243,021 237,841 减：母公司优先股/永续债当期宣告股息/利息 (13,834) (16,300 ) 归属于母公司普通股股东的当期净利润 229,187 221,541 当期发行在外普通股的加权平均数 (百万股) 309,482 294,388 基本及稀释每股收益 (人民币元) 0.74 0.75"
+        }
+      ]
+    }
+  ]
+}

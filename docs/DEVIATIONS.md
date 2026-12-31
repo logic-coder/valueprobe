@@ -1577,3 +1577,20 @@ SYF companyfacts FinitelivedIntangibleAssetsAcquired1有2016–25十年 values 1
 **验证。** `npm run verify` 退出 0（`verify:core → verify:research → smoke:pages`；182 个文件 / 1470 项测试，test:real 17/17，测试阶段 Duration 67.92 秒；lint、信号门、数据门、prospective/claim/bank 检查与 smoke 均通过）；`npm run research:check` 退出 0（432 证据文件、issues:0；源事实归档 104 个文件、解压字节 412,964,277、清单 SHA-256 `7808c0e063639e2da69694b110e88df1afd328f4462a65e12994bba9545a2f7c`）；阶段 8 影子与 24 条基线台账复算均通过，新增 7 项阶段 8 测试。公开批次、政策哈希、929 有值 / 190 拒估 / 8 条撤下、paused/当前 0 行信号未变；未改 `public/` 或 UI，未推送、未部署。
 
 证据：[priority-nonus-b2-pilot-icbc-2026-12-31.json](../scripts/research/v4-evidence/priority-nonus-b2-pilot-icbc-2026-12-31.json)；当前批次影子：[v4-priority-nonus-b2-pilots-stage8-shadow-2026-12-31.json](evidence/v4-priority-nonus-b2-pilots-stage8-shadow-2026-12-31.json)；说明：[V4_PRIORITY_NONUS_B2_PILOTS_STAGE8_2026-12-31.md](V4_PRIORITY_NONUS_B2_PILOTS_STAGE8_2026-12-31.md)。
+
+### D177 · 2026-12-31 非美国 B2 阶段 9：第四个 A/H 发行人中国银行加入当前批次
+
+持续目标中的非美国 B2 阶段。保留阶段 1–8 的八家发行人记录，并新增第四个 A/H 发行人中国银行（HKSE:03988 / SHSE:601988）；只读取 CNINFO 年报与既有只读工件，未改公开政策、公开数值、撤下名单或信号，未推送。
+
+- **当前批次**：9 个发行人级条目 / 13 条挂牌，来源复核 9/9；Ping An Bank 保持 `complete`、`pointEstimateReady=true`；Minsheng Bank、Industrial Bank、Pudong Bank、China Merchants Bank、Agricultural Bank、交通银行、工商银行与中国银行均为 `book-complete-tangible-pending`、`pointEstimateReady=false`。阶段 8 影子保持字节不变。
+- **A/H 共享证据**：中国银行一份 FY2025 A 股年报（公告 `1225058470`）提供发行人级 CNY 证据，同时覆盖 HKSE:03988 与 SHSE:601988；两条挂牌共享同一桥结果，并按挂牌分别计入覆盖统计。
+- **中国银行账面结果**：归属于母公司所有者权益合计 3,064,044 百万元；其他权益工具 369,953 百万元（优先股 99,969 + 永续债 269,984；附注总额 370,000 减发行费用 69）；普通股权益 2,694,091 百万元，普通账面 8.3612 元/股（披露 8.36）；少数股东权益 144,080 百万元（中银香港（集团）105,010、中银集团投资 16,294、澳门大丰银行 11,092、其他 11,684），权益对账 3,208,124 − 3,064,044 − 144,080 = 0；期末普通股 322,212,411,814 股（A 股 238,590,135,419 + H 股 83,622,276,395），2025 年 6 月向财政部发行 27,824,620,573 股 A 股。
+- **中国银行 EPS**：归属于母公司股东净利润 243,021 百万元，减母公司优先股/永续债当期宣告股息/利息 13,834，普通股净利润 229,187 百万元；加权平均普通股 309,482 百万股；基本/稀释 EPS 年报均披露 0.74，桥计算均 0.7406，已对账；年报称无稀释性潜在普通股。
+- **中国银行 NCI 缺口**：商誉集团净额 2,757 百万元（母行 0）、无形资产集团净额 32,352 百万元（母行 28,364；集团土地使用权 5,935 + 电脑软件及其他 26,417）；年报未披露商誉或无形资产对 NCI 持有人的分摊，桥保留两个缺口；未计算有形普通股权益，不将 NCI 份额设为零。
+- **覆盖计数**：24 条范围中 B2 适用 21 条挂牌 / 13 家发行人，基线 contract-ready 为 0；阶段 9 已有 9 家发行人 / 13 条挂牌进入候选批次，8 条挂牌 / 4 家发行人尚未试点；按 pointEstimateReady 口径仍有 20 条 / 12 家没有候选可出值（含八家待分摊发行人）。
+- **公开字段**：中国银行 A 股公开 2026-09 TTM 为账面 8.6615 元、EPS 0.74 元，2025 年度账面 8.36、EPS 0.74；H 股公开字段以 HKD 计（TTM 账面 10.1236、EPS 0.9172；2025 年度账面 9.7726、EPS 0.8649）。两条挂牌只读分列，不混用为 CNY 桥证据。
+- **美国 RNR**：未改美国 8 条 B1/B2 或影子；RNR 10-K 仍未披露可赎回 NCI 对商誉/无形资产的分摊，保持 `book-complete-tangible-pending`、`pointEstimateReady=false`。
+
+**验证。** `npm run verify` 退出 0（`verify:core → verify:research → smoke:pages`；183 个文件 / 1477 项测试，test:real 17/17，测试阶段 Duration 54.09 秒；lint、信号门、数据门、prospective/claim/bank 检查与 smoke 均通过）；`npm run research:check` 退出 0（432 证据文件、issues:0；源事实归档 104 个文件、解压字节 412,964,277、清单 SHA-256 `7808c0e063639e2da69694b110e88df1afd328f4462a65e12994bba9545a2f7c`）；阶段 9 影子与 24 条基线台账复算均通过，新增 7 项阶段 9 测试。公开批次、政策哈希、929 有值 / 190 拒估 / 8 条撤下、paused/当前 0 行信号未变；未改 `public/` 或 UI，未推送、未部署。
+
+证据：[priority-nonus-b2-pilot-boc-2026-12-31.json](../scripts/research/v4-evidence/priority-nonus-b2-pilot-boc-2026-12-31.json)；当前批次影子：[v4-priority-nonus-b2-pilots-stage9-shadow-2026-12-31.json](evidence/v4-priority-nonus-b2-pilots-stage9-shadow-2026-12-31.json)；说明：[V4_PRIORITY_NONUS_B2_PILOTS_STAGE9_2026-12-31.md](V4_PRIORITY_NONUS_B2_PILOTS_STAGE9_2026-12-31.md)。
