@@ -1,5 +1,7 @@
 # V4 优先队列非美国 21 条 B1/B2 数据契约缺口盘点（2026-12-30）
 
+> 范围更新（2026-12-31）：当前三地市场范围已扩为全部 24 条优先挂牌，新增 SHSE:601857、SZSE:000568、SZSE:000651（owner 模型，B1-only）。本文件保留为原 21 条 `equity-bridge-pending` 历史子集；当前台账见 [V4_PRIORITY_NONUS24_B1_B2_GAP_INVENTORY_2026-12-31.md](V4_PRIORITY_NONUS24_B1_B2_GAP_INVENTORY_2026-12-31.md)。
+
 状态：**盘点完成，未做新的来源复核，也未重算估值。** 本盘点只读取仓库现有证据，生成 21 条挂牌的 B1/B2 缺口台账；公开 v4 的 policyHash、公开数值、撤下名单和信号状态均未改变，未推送、未部署。
 
 机器可读台账：[v4-priority-nonus21-b1-b2-gap-inventory-2026-12-30.json](evidence/v4-priority-nonus21-b1-b2-gap-inventory-2026-12-30.json)；生成与复核脚本：[v4-priority-nonus21-b1-b2-gap-inventory.mjs](../scripts/research/v4-priority-nonus21-b1-b2-gap-inventory.mjs)；测试：[v4-priority-nonus21-b1-b2-gap-inventory.test.js](../tests/unit/v4-priority-nonus21-b1-b2-gap-inventory.test.js)。

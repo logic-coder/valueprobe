@@ -1402,3 +1402,15 @@ SYF companyfacts FinitelivedIntangibleAssetsAcquired1有2016–25十年 values 1
 - **阶段计数**：sourceReviewed=8、sourcePending=0、complete=4、completeWithDateDisclosure=3、bookCompleteTangiblePending=1、incomplete=0、pointEstimateReady=4（JXN、LNC、NLY、WAL）。非美国 24 条扩围与 RNR allocation 仍需后续工作，目标保持 active。
 
 **验证。** `npm run verify` 退出 0（172 个文件 / 1402 项测试；test:real 17/17；数据门、信号门、claim/bank 系列检查、smoke 均通过）；`npm run research:check` 退出 0（432 证据文件、issues:0）；B1 及 B2 第一至第四阶段影子复算均通过；新增 6 项第四阶段测试和 2 项权益桥 opt-in 单测。公开批次、政策哈希、929 有值 / 190 拒估 / 8 条撤下、信号 paused/当前 0 行未变；未改 UI，未重跑 Playwright/上传门禁。
+
+### D166 · 2026-12-31 优先队列非美国范围扩为港交所/上交所/深交所三地市场全部 24 条
+
+按用户确认，非美国优先范围从 21 条 `equity-bridge-pending` 子集扩为港交所、上交所、深交所三地市场的全部 24 条优先挂牌；旧 21 条台账保留为历史 residual-income 子集。未抓取新申报、未重算估值、未改公开政策或数值，未推送。
+
+- **新增 3 条**：SHSE:601857（中国石油）、SZSE:000568（泸州老窖）、SZSE:000651（格力电器）。它们当前 v4 均为 `valuationPath=owner-funding-consistent`，因此按当前 B1/B2 候选契约列入 **B1-only**：需要补 B1 业务/模型证据，B2 权益桥不适用，不计 B2 缺口。
+- **当前范围**：24 条挂牌、16 家发行主体；HKSE 8 / SHSE 13 / SZSE 3；8 组 A/H 双上市共 16 条，A 股独有 8 条。
+- **B1**：直接 V4 路由证据仍为 8 条港股（5 primary / 3 secondary）；8 条 A 股 peer 通过发行主体映射关联港股证据；无路由证据从 5 条增至 8 条（含 3 条 owner）。24 条均无已来源复核 B1 业务记录；新增 owner 3 条标出 `B1_OWNER_ROUTE_EVIDENCE_MISSING`。
+- **B2**：适用于 21 条 residual-income 挂牌，3 条 owner 不适用；适用 21 条中 contract-ready 仍为 0。B2 缺口计数与旧 21 条台账相同（23 个缺口码），原 21 条记录和来源保持不变。
+- **边界**：当前 v4 仍将 24 条全部列为 comparable，但只有 8 条港股带 `inputs.v4FinancialRouteEvidence`；本盘点不改公开路由、数值或信号。
+
+**验证。** `npm run verify` 退出 0（173 个文件 / 1408 项测试；test:real 17/17；数据门、信号门、claim/bank 系列检查、smoke 均通过）；`npm run research:check` 退出 0（432 证据文件、issues:0）；旧 21 条与当前 24 条台账复算均通过；新增 6 项 24 条范围测试。公开批次、政策哈希、929 有值 / 190 拒估 / 8 条撤下和 paused/0 信号未变；未改 UI，未重跑 Playwright/上传门禁。

@@ -26,7 +26,8 @@
 | [V4_PRIORITY_US8_B2_COMPONENTS_STAGE2_2026-12-30.md](V4_PRIORITY_US8_B2_COMPONENTS_STAGE2_2026-12-30.md) | B2 来源组件第二阶段：AGNC 补入优先股/商誉/无 NCI/无无形资产与封面股数；保留账面与清算优先权口径问题，8 条中 4 条已复核 | 继续核对剩余 LNC、NLY、RNR、WAL 的人 |
 | [V4_PRIORITY_US8_B2_COMPONENTS_STAGE3_2026-12-30.md](V4_PRIORITY_US8_B2_COMPONENTS_STAGE3_2026-12-30.md) | B2 来源组件第三阶段：LNC、NLY、RNR、WAL 原文证据，8 条全部来源复核；3 条候选可出值，WAL 舍入对账与 RNR NCI/EPS 契约缺口清单 | 复核美国 8 条 B2 全量覆盖及下一轮桥契约的人 |
 | [V4_PRIORITY_US8_B2_COMPONENTS_STAGE4_2026-12-31.md](V4_PRIORITY_US8_B2_COMPONENTS_STAGE4_2026-12-31.md) | B2 来源覆写第四阶段：WAL 以 0.1 百万美元股东权益表值消除 100 千美元对账差并成为候选可出值；RNR 消费可赎回 NCI placement 与 EPS 参与股分配，仍待商誉/无形资产 NCI 分摊 | 复核 B2 来源覆写、WAL/RNR 候选状态和后续缺口的人 |
-| [V4_PRIORITY_NONUS21_B1_B2_GAP_INVENTORY_2026-12-30.md](V4_PRIORITY_NONUS21_B1_B2_GAP_INVENTORY_2026-12-30.md) | 非美国 21 条优先标的 B1/B2 数据契约缺口盘点：21/21 尚无 B2 reviewed components；8 条港股有路由证据、5 条 A 股独有银行无路由证据；共享股本证据、已撤回银行协议原始快照的限制与逐条缺口 | 复核非美国优先队列并规划 B1/B2 来源与适配器的人 |
+| [V4_PRIORITY_NONUS21_B1_B2_GAP_INVENTORY_2026-12-30.md](V4_PRIORITY_NONUS21_B1_B2_GAP_INVENTORY_2026-12-30.md) | 历史 21 条 residual-income 子集的 B1/B2 缺口盘点：21/21 尚无 B2 reviewed components；保留股本证据、已撤回银行协议原始快照限制与逐条缺口 | 复核历史 21 条子集的人 |
+| [V4_PRIORITY_NONUS24_B1_B2_GAP_INVENTORY_2026-12-31.md](V4_PRIORITY_NONUS24_B1_B2_GAP_INVENTORY_2026-12-31.md) | **当前三地市场范围**：全部 24 条非美国优先挂牌；新增 3 条 owner 模型（B1-only、B2 不适用），原 21 条 residual-income 保留 B1+B2 缺口；当前路由与来源覆盖 | 复核当前非美国 24 条范围与规划 B1/B2 来源的人 |
 | [GIT_HISTORY_HYGIENE_2026-12-30.md](GIT_HISTORY_HYGIENE_2026-12-30.md) | Git 卫生复核：规划笔记取消跟踪、根目录脚本与文档归位、文档链接修正、CSV BOM、`.gz` 二进制标记；LFS/历史重写留在后续决策 | 复核仓库体积、归档规则与后续迁移方案的人 |
 | [V4_PROFESSIONAL_CONTENT_PROGRAM_CLOSEOUT_2026-12-25.md](V4_PROFESSIONAL_CONTENT_PROGRAM_CLOSEOUT_2026-12-25.md) | 2026-12-25 专业内容升级关闭审计：五层诊断、契约边界、最终工件/验证与未解决项 | 读整体交付与剩余风险的人 |
 | [V4_CURRENT_CANDIDATE_PROSPECTIVE_PREREGISTRATION_2026-12-25.md](V4_CURRENT_CANDIDATE_PROSPECTIVE_PREREGISTRATION_2026-12-25.md) | 当前候选的新前瞻预注册：1010 条未读结果样本，比较覆盖预读 −608（门限 −39），停止而非通过 | 复核发布边界的人 |
