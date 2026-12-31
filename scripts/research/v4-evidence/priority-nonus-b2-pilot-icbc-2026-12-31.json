@@ -1,0 +1,539 @@
+{
+  "schemaVersion": 1,
+  "role": "valueprobe-priority-nonus-b2-pilot-icbc-equity-components",
+  "reviewedAt": "2026-12-31",
+  "reviewStatus": "candidate-primary-source-reviewed",
+  "notes": [
+    "Eighth single-issuer non-US B2 source pilot for issuer XL:ICBC, covering HKSE:01398 and SHSE:601398, sourced from the original FY2025 Chinese annual report filed on CNINFO.",
+    "Amounts are in CNY base units for bridge inputs; the annual report presents statement amounts in RMB millions. Statement-derived values are multiplied by 1,000,000.",
+    "Candidate-only; no public policy, artifact, withholding or signal change."
+  ],
+  "entries": [
+    {
+      "symbol": "SHSE:601398",
+      "issuer": "中国工商银行股份有限公司",
+      "issuerKey": "XL:ICBC",
+      "aShareCode": "601398",
+      "hShareCode": "01398",
+      "listingSymbols": [
+        "HKSE:01398",
+        "SHSE:601398"
+      ],
+      "b1RecordId": "B1-601398-2026-12-31",
+      "periodEnd": "2025-12-31",
+      "form": "annual-report",
+      "announcementId": "1225047240",
+      "filedAt": "2026-03-28",
+      "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225047240.PDF",
+      "pdfSha256": "e2edab73032f143aad881f612382bc613c8b96b424bb197b125d64a0ef23c78b",
+      "pageCount": 408,
+      "currency": "CNY",
+      "reviewedAt": "2026-12-31",
+      "reviewStatus": "candidate-primary-source-reviewed",
+      "components": {
+        "parentEquity": {
+          "status": "reported",
+          "value": 4244259000000,
+          "unit": "CNY",
+          "scope": "parent",
+          "basis": "reported-attributable-to-parent",
+          "source": {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "工商银行2025年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-28",
+            "announcementId": "1225047240",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225047240.PDF",
+            "pdfSha256": "e2edab73032f143aad881f612382bc613c8b96b424bb197b125d64a0ef23c78b",
+            "page": 204,
+            "location": "合并及公司资产负债表（续）— 股东权益",
+            "excerpt": "股东权益 股本 24 356,407 356,407 356,407 356,407 其他权益工具 25 384,657 324,344 384,657 324,344 优先股 114,927 134,614 114,927 134,614 永续债 269,730 189,730 269,730 189,730 资本公积 26 143,871 148,128 146,371 152,879 其他综合收益 42 17,099 47,695 14,951 40,142 盈余公积 27 501,177 464,365 490,095 454,558 一般准备 28 660,896 614,816 641,403 596,800 未分配利润 29 2,180,152 2,014,086 2,001,209 1,848,087 归属于母公司股东的权益 4,244,259 3,969,841 4,035,093 3,773,217 少数股东权益 27,765 17,425 股东权益合计 4,272,024 3,987,266 4,035,093 3,773,217 负债及股东权益总计 53,477,773 48,821,746 51,452,618 46,712,722 "
+          },
+          "crossCheckSource": {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "工商银行2025年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-28",
+            "announcementId": "1225047240",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225047240.PDF",
+            "pdfSha256": "e2edab73032f143aad881f612382bc613c8b96b424bb197b125d64a0ef23c78b",
+            "page": 15,
+            "location": "财务摘要 — 归属于母公司股东的权益及每股净资产",
+            "excerpt": "归属于母公司股东的权益 4,244,259 3,969,841 3,756,887 股本 356,407 356,407 356,407 核心一级资本净额 （4） 3,837,149 3,624,342 3,381,941 一级资本净额 （4） 4,222,676 3,949,453 3,736,919 总资本净额 （4） 5,302,796 4,986,531 4,707,100 风险加权资产 （4） 28,269,948 25,710,855 24,641,631 每股计（人民币元） 每股净资产 （5） 10.83 10.23 9.55"
+          },
+          "note": "Equity attributable to the parent is CNY 4,244,259m; total equity includes NCI of CNY 27,765m."
+        },
+        "totalEquity": {
+          "status": "reported",
+          "value": 4272024000000,
+          "unit": "CNY",
+          "scope": "consolidated",
+          "basis": "reported-shareholders-equity",
+          "source": {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "工商银行2025年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-28",
+            "announcementId": "1225047240",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225047240.PDF",
+            "pdfSha256": "e2edab73032f143aad881f612382bc613c8b96b424bb197b125d64a0ef23c78b",
+            "page": 204,
+            "location": "合并及公司资产负债表（续）— 股东权益",
+            "excerpt": "股东权益 股本 24 356,407 356,407 356,407 356,407 其他权益工具 25 384,657 324,344 384,657 324,344 优先股 114,927 134,614 114,927 134,614 永续债 269,730 189,730 269,730 189,730 资本公积 26 143,871 148,128 146,371 152,879 其他综合收益 42 17,099 47,695 14,951 40,142 盈余公积 27 501,177 464,365 490,095 454,558 一般准备 28 660,896 614,816 641,403 596,800 未分配利润 29 2,180,152 2,014,086 2,001,209 1,848,087 归属于母公司股东的权益 4,244,259 3,969,841 4,035,093 3,773,217 少数股东权益 27,765 17,425 股东权益合计 4,272,024 3,987,266 4,035,093 3,773,217 负债及股东权益总计 53,477,773 48,821,746 51,452,618 46,712,722 "
+          },
+          "note": "Consolidated shareholders equity is CNY 4,272,024m."
+        },
+        "noncontrollingInterest": {
+          "status": "reported",
+          "value": 27765000000,
+          "unit": "CNY",
+          "scope": "consolidated",
+          "basis": "reported-aggregate-nci",
+          "source": {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "工商银行2025年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-28",
+            "announcementId": "1225047240",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225047240.PDF",
+            "pdfSha256": "e2edab73032f143aad881f612382bc613c8b96b424bb197b125d64a0ef23c78b",
+            "page": 204,
+            "location": "合并及公司资产负债表（续）— 股东权益",
+            "excerpt": "股东权益 股本 24 356,407 356,407 356,407 356,407 其他权益工具 25 384,657 324,344 384,657 324,344 优先股 114,927 134,614 114,927 134,614 永续债 269,730 189,730 269,730 189,730 资本公积 26 143,871 148,128 146,371 152,879 其他综合收益 42 17,099 47,695 14,951 40,142 盈余公积 27 501,177 464,365 490,095 454,558 一般准备 28 660,896 614,816 641,403 596,800 未分配利润 29 2,180,152 2,014,086 2,001,209 1,848,087 归属于母公司股东的权益 4,244,259 3,969,841 4,035,093 3,773,217 少数股东权益 27,765 17,425 股东权益合计 4,272,024 3,987,266 4,035,093 3,773,217 负债及股东权益总计 53,477,773 48,821,746 51,452,618 46,712,722 "
+          },
+          "detailSource": {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "工商银行2025年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-28",
+            "announcementId": "1225047240",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225047240.PDF",
+            "pdfSha256": "e2edab73032f143aad881f612382bc613c8b96b424bb197b125d64a0ef23c78b",
+            "page": 207,
+            "location": "合并股东权益变动表 — 2025年度",
+            "excerpt": "合并股东权益变动表 2025年度 （除特别注明外，金额单位均为人民币百万元） 归属于母公司股东的权益 附注四 股本 其他 权益工具 资本公积 其他 综合收益 盈余公积 一般准备 未分配利润 小计 少数 股东权益 股东权益合计 2025 年1 月1 日 356,407 324,344 148,128 47,695 464,365 614,816 2,014,086 3,969,841 17,425 3,987,266 （一）净利润 - - - - - - 368,562 368,562 2,204 370,766 （二）其他综合收益 - - - (29,376) - - - (29,376) (1,012) (30,388) 综合收益总额 - - - (29,376) - - 368,562 339,186 1,192 340,378 （三）股东投入或减少资本 其他权益工具持有者投入资本 - 80,000 (2) - - - - 79,998 7,000 86,998 其他权益工具持有者减少资本 - (19,687) (1,136) - - - - (20,823) - (20,823) （四）利润分配 提取盈余公积 （1） 27 - - - - 36,812 - (36,812) - - - 提取一般准备 （2） 28 - - - - - 46,080 (46,080) - - - 股利分配 （3） 29 - - - - - - (109,060) (109,060) - (109,060) 对其他权益工具持有者的分配 29 - - - - - - (11,764) (11,764) (54) (11,818) 分配给少数股东的股利 - - - - - - - - (1,017) (1,017) （五）所有者权益内部结转 其他综合收益结转留存收益 - - - (1,220) - - 1,220 - - - （六）其他 - - (3,119) - - - - (3,119) 3,219 100 2025 年12 月31 日 356,407 384,657 143,871 17,099 501,177 660,896 2,180,152 4,244,259 27,765 4,272,024 （1） 含境外分行提取盈余公积人民币1.44 亿元及子公司提取盈余公积人民币12.93 亿元。 （2） 含子公司提取一般准备人民币14.94 亿元。 （3） 为2025 年中期普通股股利人民币503.96 亿元及2024 年末期普通股股利人民币586.64 亿元。 "
+          },
+          "note": "NCI is CNY 27,765m at 2025-12-31, up from 17,425m; the 2025 equity statement shows CNY 7,000m of other equity instruments issued by subsidiaries within NCI. The annual report does not present a complete ordinary/other split or the NCI share of goodwill or intangibles."
+        },
+        "preferredStock": {
+          "status": "reported",
+          "value": 384657000000,
+          "unit": "CNY",
+          "scope": "parent",
+          "basis": "other-equity-instruments",
+          "composition": [
+            {
+              "name": "优先股",
+              "value": 114927000000
+            },
+            {
+              "name": "永续债",
+              "value": 269730000000
+            }
+          ],
+          "source": {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "工商银行2025年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-28",
+            "announcementId": "1225047240",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225047240.PDF",
+            "pdfSha256": "e2edab73032f143aad881f612382bc613c8b96b424bb197b125d64a0ef23c78b",
+            "page": 204,
+            "location": "合并及公司资产负债表（续）— 股东权益",
+            "excerpt": "股东权益 股本 24 356,407 356,407 356,407 356,407 其他权益工具 25 384,657 324,344 384,657 324,344 优先股 114,927 134,614 114,927 134,614 永续债 269,730 189,730 269,730 189,730 资本公积 26 143,871 148,128 146,371 152,879 其他综合收益 42 17,099 47,695 14,951 40,142 盈余公积 27 501,177 464,365 490,095 454,558 一般准备 28 660,896 614,816 641,403 596,800 未分配利润 29 2,180,152 2,014,086 2,001,209 1,848,087 归属于母公司股东的权益 4,244,259 3,969,841 4,035,093 3,773,217 少数股东权益 27,765 17,425 股东权益合计 4,272,024 3,987,266 4,035,093 3,773,217 负债及股东权益总计 53,477,773 48,821,746 51,452,618 46,712,722 "
+          },
+          "detailSource": {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "工商银行2025年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-28",
+            "announcementId": "1225047240",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225047240.PDF",
+            "pdfSha256": "e2edab73032f143aad881f612382bc613c8b96b424bb197b125d64a0ef23c78b",
+            "page": 293,
+            "location": "财务报表附注 — 25. 其他权益工具（优先股）",
+            "excerpt": "25. 其他权益工具 25.1 优先股 （1） 发行在外的优先股 发行在外的 金融工具 发行时间 会计 分类 股息率发行价格 数量 （百万股） 原币 （百万元） 折合人民币 （百万元） 到期日转股条件 转换 情况 境内 2015 年人民币 权益 人民币 优先股 18/11/2015 工具 3.14% 100 元/股 450 45,000 45,000 永久存续强制转股 无 2019 年人民币 权益 人民币 优先股 19/09/2019 工具 3.02% 100 元/股 700 70,000 70,000 永久存续强制转股 无 募集资金合计 115,000"
+          },
+          "note": "Other equity instruments total CNY 384,657m: preference shares 114,927 and perpetual capital bonds 269,730. Both are equity-classified and deducted in the bank common-equity and EPS presentation."
+        },
+        "goodwill": {
+          "status": "reported",
+          "value": 18862000000,
+          "unit": "CNY",
+          "scope": "consolidated",
+          "basis": "reported-consolidated-nci-allocation-not-disclosed",
+          "source": {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "工商银行2025年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-28",
+            "announcementId": "1225047240",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225047240.PDF",
+            "pdfSha256": "e2edab73032f143aad881f612382bc613c8b96b424bb197b125d64a0ef23c78b",
+            "page": 279,
+            "location": "财务报表附注 — 12.4 商誉",
+            "excerpt": "商誉净值 18,862 19,165 本集团的商誉来自于企业合并带来的协同效应"
+          },
+          "balanceSheetSource": {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "工商银行2025年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-28",
+            "announcementId": "1225047240",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225047240.PDF",
+            "pdfSha256": "e2edab73032f143aad881f612382bc613c8b96b424bb197b125d64a0ef23c78b",
+            "page": 276,
+            "location": "财务报表附注 — 12. 其他资产",
+            "excerpt": "12. 其他资产 结算与现金管理业务 附注四 2025 年12 月31 日 2024 年12 月31 日 其他应收款 12.1 321,064 255,642 使用权资产 12.2 22,948 23,988 无形资产 12.3 24,749 24,272 商誉 12.4 18,862 19,165 长期待摊费用 7,269 7,143 抵债资产 12.5 3,173 3,212 应收利息 2,579 2,737 其他 52,855 70,708 合计 453,499 406,867 "
+          },
+          "note": "Goodwill net is CNY 18,862m (2024: 19,165m) and is included in other assets. The annual report does not disclose the NCI share of goodwill."
+        },
+        "intangibles": {
+          "status": "reported",
+          "value": 24749000000,
+          "unit": "CNY",
+          "scope": "consolidated",
+          "basis": "reported-consolidated-nci-allocation-not-disclosed",
+          "source": {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "工商银行2025年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-28",
+            "announcementId": "1225047240",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225047240.PDF",
+            "pdfSha256": "e2edab73032f143aad881f612382bc613c8b96b424bb197b125d64a0ef23c78b",
+            "page": 278,
+            "location": "财务报表附注 — 12.3 无形资产",
+            "excerpt": "12.3 无形资产 本集团 土地使用权 软件 其他 原值 2024 年 月个人金融业务 2025 生态基础建设取得新成效。 提升智能化风控，促进风险防控与业务发展深度融合。严防操作风险， 客户洗钱风险管理体系建设，反洗钱履职能力持续提升。推进精准反诈 1,374 50,894 本年增加 30 3,601 1 3,632 本年处置及其他变动 111 1,318 2 1,431 2024 年12 月31 日及 2025 年1 月1 日 25,865 28,715 1,377 55,957 本年增加 367 3,731 10 4,108 本年处置及其他变动 (274) (369) 1 (642) 2025 年12 月31 日 25,958 32,077 1,388 59,423 累计摊销 2024 年1 月1 日 11,286 15,327 988 27,601 本年计提 662 2,514 87 3,263 本年处置及其他变动 (43) 577 62 596 2024 年12 月31 日及 2025 年1 月1 日 11,905 18,418 1,137 31,460 本年计提 685 2,591 90 3,366 本年处置及其他变动 (86) (186) (61) (333) 2025 年12 月31 日 12,504 20,823 1,166 34,493 减值准备 2024 年1 月1 日 74 39 11 124 本年处置及其他变动 53 48 - 101 2024 年12 月31 日及 2025 年1 月1 日 127 87 11 225 本年计提 - - 59 59 本年处置及其他变动 (54) (49) - (103) 2025 年12 月31 日 73 38 70 181 账面价值 2024 年12 月31 日 13,833 10,210 229 24,272 2025 年12 月31 日 13,381 11,216 152 24,749 于2025 年12 月31 日，本集团无使用寿命不确定的无形资产"
+          },
+          "balanceSheetSource": {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "工商银行2025年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-28",
+            "announcementId": "1225047240",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225047240.PDF",
+            "pdfSha256": "e2edab73032f143aad881f612382bc613c8b96b424bb197b125d64a0ef23c78b",
+            "page": 276,
+            "location": "财务报表附注 — 12. 其他资产",
+            "excerpt": "12. 其他资产 结算与现金管理业务 附注四 2025 年12 月31 日 2024 年12 月31 日 其他应收款 12.1 321,064 255,642 使用权资产 12.2 22,948 23,988 无形资产 12.3 24,749 24,272 商誉 12.4 18,862 19,165 长期待摊费用 7,269 7,143 抵债资产 12.5 3,173 3,212 应收利息 2,579 2,737 其他 52,855 70,708 合计 453,499 406,867 "
+          },
+          "note": "Intangible assets net are CNY 24,749m (land-use rights 13,381, software 11,216, other 152) and are included in other assets. The annual report does not disclose the NCI share."
+        },
+        "redeemableNoncontrollingInterest": {
+          "status": "reported-absent",
+          "value": 0,
+          "unit": "CNY",
+          "scope": "consolidated",
+          "basis": "absent-no-separate-redeemable-nci-line",
+          "source": {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "工商银行2025年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-28",
+            "announcementId": "1225047240",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225047240.PDF",
+            "pdfSha256": "e2edab73032f143aad881f612382bc613c8b96b424bb197b125d64a0ef23c78b",
+            "page": 204,
+            "location": "合并及公司资产负债表（续）— 股东权益",
+            "excerpt": "股东权益 股本 24 356,407 356,407 356,407 356,407 其他权益工具 25 384,657 324,344 384,657 324,344 优先股 114,927 134,614 114,927 134,614 永续债 269,730 189,730 269,730 189,730 资本公积 26 143,871 148,128 146,371 152,879 其他综合收益 42 17,099 47,695 14,951 40,142 盈余公积 27 501,177 464,365 490,095 454,558 一般准备 28 660,896 614,816 641,403 596,800 未分配利润 29 2,180,152 2,014,086 2,001,209 1,848,087 归属于母公司股东的权益 4,244,259 3,969,841 4,035,093 3,773,217 少数股东权益 27,765 17,425 股东权益合计 4,272,024 3,987,266 4,035,093 3,773,217 负债及股东权益总计 53,477,773 48,821,746 51,452,618 46,712,722 "
+          },
+          "note": "No redeemable NCI or mezzanine equity is presented."
+        }
+      },
+      "shareEvidence": {
+        "basis": "period-end-outstanding",
+        "asOf": "2025-12-31",
+        "periodEnd": "2025-12-31",
+        "exact": true,
+        "classes": [
+          {
+            "name": "人民币普通股（A股）",
+            "shares": 269612212539,
+            "economicRights": "common"
+          },
+          {
+            "name": "境外上市外资股（H股）",
+            "shares": 86794044550,
+            "economicRights": "common"
+          }
+        ],
+        "source": {
+          "type": "cninfo-annual-report",
+          "form": "annual-report",
+          "documentTitle": "工商银行2025年度报告",
+          "periodEnd": "2025-12-31",
+          "filedAt": "2026-03-28",
+          "announcementId": "1225047240",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225047240.PDF",
+          "pdfSha256": "e2edab73032f143aad881f612382bc613c8b96b424bb197b125d64a0ef23c78b",
+          "page": 116,
+          "location": "股本变动及主要股东持股情况 — 股份变动情况表",
+          "excerpt": "二、无限售条件股份 356,406,257,089 100.00 - 356,406,257,089 100.00 1.人民币普通股 269,612,212,539 75.65 - 269,612,212,539 75.65 2.境外上市的外资股 86,794,044,550 24.35 - 86,794,044,550 24.35 三、股份总数 356,406,257,089 100.00 - 356,406,257,089 100.00"
+        },
+        "note": "Ordinary A and H shares total 356,406,257,089: 269,612,212,539 A shares plus 86,794,044,550 H shares."
+      },
+      "treasuryShares": {
+        "status": "reported-absent",
+        "value": 0,
+        "unit": "shares",
+        "basis": "reported-no-inventory-shares",
+        "sources": [
+          {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "工商银行2025年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-28",
+            "announcementId": "1225047240",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225047240.PDF",
+            "pdfSha256": "e2edab73032f143aad881f612382bc613c8b96b424bb197b125d64a0ef23c78b",
+            "page": 166,
+            "location": "董事会报告 — 股份的买卖及赎回",
+            "excerpt": "股份的买卖及赎回 报告期内，本行赎回2020年9月在境外发行的全部29亿美元优先股。有关本 行赎回境外美元优先股情况，请参见“股本变动及主要股东持股情况—优先股相 关情况”。 报告期内，本行及本行子公司无购买、出售或赎回本行的其他上市股份（包 括出售库存股份）情况。截至2025年12月31日，本行及子公司并无持有库存股份。"
+          },
+          {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "工商银行2025年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-28",
+            "announcementId": "1225047240",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225047240.PDF",
+            "pdfSha256": "e2edab73032f143aad881f612382bc613c8b96b424bb197b125d64a0ef23c78b",
+            "page": 204,
+            "location": "合并及公司资产负债表（续）— 股东权益",
+            "excerpt": "股东权益 股本 24 356,407 356,407 356,407 356,407 其他权益工具 25 384,657 324,344 384,657 324,344 优先股 114,927 134,614 114,927 134,614 永续债 269,730 189,730 269,730 189,730 资本公积 26 143,871 148,128 146,371 152,879 其他综合收益 42 17,099 47,695 14,951 40,142 盈余公积 27 501,177 464,365 490,095 454,558 一般准备 28 660,896 614,816 641,403 596,800 未分配利润 29 2,180,152 2,014,086 2,001,209 1,848,087 归属于母公司股东的权益 4,244,259 3,969,841 4,035,093 3,773,217 少数股东权益 27,765 17,425 股东权益合计 4,272,024 3,987,266 4,035,093 3,773,217 负债及股东权益总计 53,477,773 48,821,746 51,452,618 46,712,722 "
+          }
+        ],
+        "note": "The bank states it neither bought, sold nor redeemed any listed shares (including inventory shares) during 2025 and held no inventory shares at period-end."
+      },
+      "epsEvidence": {
+        "commonNetIncome": 356798000000,
+        "commonNetIncomeDiluted": 356798000000,
+        "weightedAverageBasicShares": 356407000000,
+        "weightedAverageDilutedShares": 356407000000,
+        "reportedBasicEps": 1.0,
+        "reportedDilutedEps": 1.0,
+        "grossNetIncomeAttributableToParent": 368562000000,
+        "otherEquityHolderNetIncome": 11764000000,
+        "basis": "basic-and-diluted-as-reported",
+        "source": {
+          "type": "cninfo-annual-report",
+          "form": "annual-report",
+          "documentTitle": "工商银行2025年度报告",
+          "periodEnd": "2025-12-31",
+          "filedAt": "2026-03-28",
+          "announcementId": "1225047240",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225047240.PDF",
+          "pdfSha256": "e2edab73032f143aad881f612382bc613c8b96b424bb197b125d64a0ef23c78b",
+          "page": 310,
+          "location": "财务报表附注 — 41. 每股收益",
+          "excerpt": "归属于母公司普通股股东的本年净利润 356,798 350,900 股份： 已发行普通股的加权平均数（百万股） 356,407 356,407 基本每股收益（人民币元） 1.00 0.98 稀释每股收益（人民币元） 1.00 0.98"
+        },
+        "grossSource": {
+          "type": "cninfo-annual-report",
+          "form": "annual-report",
+          "documentTitle": "工商银行2025年度报告",
+          "periodEnd": "2025-12-31",
+          "filedAt": "2026-03-28",
+          "announcementId": "1225047240",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225047240.PDF",
+          "pdfSha256": "e2edab73032f143aad881f612382bc613c8b96b424bb197b125d64a0ef23c78b",
+          "page": 207,
+          "location": "合并股东权益变动表 — 2025年度",
+          "excerpt": "合并股东权益变动表 2025年度 （除特别注明外，金额单位均为人民币百万元） 归属于母公司股东的权益 附注四 股本 其他 权益工具 资本公积 其他 综合收益 盈余公积 一般准备 未分配利润 小计 少数 股东权益 股东权益合计 2025 年1 月1 日 356,407 324,344 148,128 47,695 464,365 614,816 2,014,086 3,969,841 17,425 3,987,266 （一）净利润 - - - - - - 368,562 368,562 2,204 370,766 （二）其他综合收益 - - - (29,376) - - - (29,376) (1,012) (30,388) 综合收益总额 - - - (29,376) - - 368,562 339,186 1,192 340,378 （三）股东投入或减少资本 其他权益工具持有者投入资本 - 80,000 (2) - - - - 79,998 7,000 86,998 其他权益工具持有者减少资本 - (19,687) (1,136) - - - - (20,823) - (20,823) （四）利润分配 提取盈余公积 （1） 27 - - - - 36,812 - (36,812) - - - 提取一般准备 （2） 28 - - - - - 46,080 (46,080) - - - 股利分配 （3） 29 - - - - - - (109,060) (109,060) - (109,060) 对其他权益工具持有者的分配 29 - - - - - - (11,764) (11,764) (54) (11,818) 分配给少数股东的股利 - - - - - - - - (1,017) (1,017) （五）所有者权益内部结转 其他综合收益结转留存收益 - - - (1,220) - - 1,220 - - - （六）其他 - - (3,119) - - - - (3,119) 3,219 100 2025 年12 月31 日 356,407 384,657 143,871 17,099 501,177 660,896 2,180,152 4,244,259 27,765 4,272,024 （1） 含境外分行提取盈余公积人民币1.44 亿元及子公司提取盈余公积人民币12.93 亿元。 （2） 含子公司提取一般准备人民币14.94 亿元。 （3） 为2025 年中期普通股股利人民币503.96 亿元及2024 年末期普通股股利人民币586.64 亿元。 "
+        },
+        "note": "Net income attributable to the parent is CNY 368,562m; subtracting net income attributable to other equity holders of 11,764 gives CNY 356,798m to ordinary shareholders. Weighted average ordinary shares are 356,407m and basic/diluted EPS are both 1.00."
+      },
+      "validation": {
+        "expectedParentEquity": 4244259000000,
+        "expectedTotalEquity": 4272024000000,
+        "expectedNoncontrollingInterest": 27765000000,
+        "expectedPreferredStock": 384657000000,
+        "expectedPreferredShares": 114927000000,
+        "expectedPerpetualBonds": 269730000000,
+        "expectedParentCommonEquity": 3859602000000,
+        "expectedGoodwill": 18862000000,
+        "expectedIntangibles": 24749000000,
+        "expectedGoodwillDeduction": null,
+        "expectedIntangibleDeduction": null,
+        "expectedParentTangibleCommonEquity": null,
+        "expectedPeriodEndShares": 356406257089,
+        "expectedWeightedAverageBasicShares": 356407000000,
+        "expectedWeightedAverageDilutedShares": 356407000000,
+        "expectedCommonNetIncome": 356798000000,
+        "expectedCommonNetIncomeDiluted": 356798000000,
+        "expectedBasicEps": 1.0,
+        "expectedDilutedEps": 1.0,
+        "reportedCommonBookPerShare": 10.83,
+        "expectedPointEstimateReady": false,
+        "expectedBridgeStatus": "book-complete-tangible-pending",
+        "expectedGapReasons": [
+          "GOODWILL_NCI_ALLOCATION_UNVERIFIED",
+          "INTANGIBLES_NCI_ALLOCATION_UNVERIFIED"
+        ]
+      },
+      "reviewNotes": [
+        "This is the eighth non-US B2 issuer-level source pilot and the third A/H issuer. One FY2025 A-share annual report covers HKSE:01398 and SHSE:601398.",
+        "Other equity instruments total CNY 384,657m and are all prior claims: preference shares 114,927 and perpetual capital bonds 269,730. The bank attributes CNY 3,859,602m of equity to ordinary shareholders and CNY 384,657m to other equity holders; 4,244,259 - 384,657 = 3,859,602.",
+        "NCI is CNY 27,765m, up from CNY 17,425m; the 2025 equity statement shows CNY 7,000m of other equity instruments issued by subsidiaries inside NCI. A complete ordinary/other NCI split is not presented. Goodwill is CNY 18,862m and intangibles CNY 24,749m at group; the annual report does not disclose the NCI share of either.",
+        "The 2025 ordinary shares are 356,406,257,089 (A shares 269,612,212,539; H shares 86,794,044,550) with no share issuance during 2025. Weighted average shares for EPS are 356,407m.",
+        "The bank reports no purchases, sales or redemptions of listed shares and no inventory shares. Public A- and H-share per-share fields are read-only comparisons and are not used as B2 evidence."
+      ],
+      "openPolicyQuestions": [
+        "Mapping preference shares and perpetual bonds to the preferredStock prior-claim slot",
+        "Treatment of intangible assets (including land-use rights) in tangible equity"
+      ],
+      "openSourceGaps": [
+        "NCI share of goodwill is not disclosed.",
+        "NCI share of consolidated intangible assets is not disclosed."
+      ],
+      "sources": [
+        {
+          "type": "cninfo-annual-report",
+          "form": "annual-report",
+          "documentTitle": "工商银行2025年度报告",
+          "periodEnd": "2025-12-31",
+          "filedAt": "2026-03-28",
+          "announcementId": "1225047240",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225047240.PDF",
+          "pdfSha256": "e2edab73032f143aad881f612382bc613c8b96b424bb197b125d64a0ef23c78b",
+          "page": 15,
+          "location": "财务摘要 — 归属于母公司股东的权益及每股净资产",
+          "excerpt": "归属于母公司股东的权益 4,244,259 3,969,841 3,756,887 股本 356,407 356,407 356,407 核心一级资本净额 （4） 3,837,149 3,624,342 3,381,941 一级资本净额 （4） 4,222,676 3,949,453 3,736,919 总资本净额 （4） 5,302,796 4,986,531 4,707,100 风险加权资产 （4） 28,269,948 25,710,855 24,641,631 每股计（人民币元） 每股净资产 （5） 10.83 10.23 9.55"
+        },
+        {
+          "type": "cninfo-annual-report",
+          "form": "annual-report",
+          "documentTitle": "工商银行2025年度报告",
+          "periodEnd": "2025-12-31",
+          "filedAt": "2026-03-28",
+          "announcementId": "1225047240",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225047240.PDF",
+          "pdfSha256": "e2edab73032f143aad881f612382bc613c8b96b424bb197b125d64a0ef23c78b",
+          "page": 116,
+          "location": "股本变动及主要股东持股情况 — 股份变动情况表",
+          "excerpt": "二、无限售条件股份 356,406,257,089 100.00 - 356,406,257,089 100.00 1.人民币普通股 269,612,212,539 75.65 - 269,612,212,539 75.65 2.境外上市的外资股 86,794,044,550 24.35 - 86,794,044,550 24.35 三、股份总数 356,406,257,089 100.00 - 356,406,257,089 100.00"
+        },
+        {
+          "type": "cninfo-annual-report",
+          "form": "annual-report",
+          "documentTitle": "工商银行2025年度报告",
+          "periodEnd": "2025-12-31",
+          "filedAt": "2026-03-28",
+          "announcementId": "1225047240",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225047240.PDF",
+          "pdfSha256": "e2edab73032f143aad881f612382bc613c8b96b424bb197b125d64a0ef23c78b",
+          "page": 166,
+          "location": "董事会报告 — 股份的买卖及赎回",
+          "excerpt": "股份的买卖及赎回 报告期内，本行赎回2020年9月在境外发行的全部29亿美元优先股。有关本 行赎回境外美元优先股情况，请参见“股本变动及主要股东持股情况—优先股相 关情况”。 报告期内，本行及本行子公司无购买、出售或赎回本行的其他上市股份（包 括出售库存股份）情况。截至2025年12月31日，本行及子公司并无持有库存股份。"
+        },
+        {
+          "type": "cninfo-annual-report",
+          "form": "annual-report",
+          "documentTitle": "工商银行2025年度报告",
+          "periodEnd": "2025-12-31",
+          "filedAt": "2026-03-28",
+          "announcementId": "1225047240",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225047240.PDF",
+          "pdfSha256": "e2edab73032f143aad881f612382bc613c8b96b424bb197b125d64a0ef23c78b",
+          "page": 204,
+          "location": "合并及公司资产负债表（续）— 股东权益",
+          "excerpt": "股东权益 股本 24 356,407 356,407 356,407 356,407 其他权益工具 25 384,657 324,344 384,657 324,344 优先股 114,927 134,614 114,927 134,614 永续债 269,730 189,730 269,730 189,730 资本公积 26 143,871 148,128 146,371 152,879 其他综合收益 42 17,099 47,695 14,951 40,142 盈余公积 27 501,177 464,365 490,095 454,558 一般准备 28 660,896 614,816 641,403 596,800 未分配利润 29 2,180,152 2,014,086 2,001,209 1,848,087 归属于母公司股东的权益 4,244,259 3,969,841 4,035,093 3,773,217 少数股东权益 27,765 17,425 股东权益合计 4,272,024 3,987,266 4,035,093 3,773,217 负债及股东权益总计 53,477,773 48,821,746 51,452,618 46,712,722 "
+        },
+        {
+          "type": "cninfo-annual-report",
+          "form": "annual-report",
+          "documentTitle": "工商银行2025年度报告",
+          "periodEnd": "2025-12-31",
+          "filedAt": "2026-03-28",
+          "announcementId": "1225047240",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225047240.PDF",
+          "pdfSha256": "e2edab73032f143aad881f612382bc613c8b96b424bb197b125d64a0ef23c78b",
+          "page": 207,
+          "location": "合并股东权益变动表 — 2025年度",
+          "excerpt": "合并股东权益变动表 2025年度 （除特别注明外，金额单位均为人民币百万元） 归属于母公司股东的权益 附注四 股本 其他 权益工具 资本公积 其他 综合收益 盈余公积 一般准备 未分配利润 小计 少数 股东权益 股东权益合计 2025 年1 月1 日 356,407 324,344 148,128 47,695 464,365 614,816 2,014,086 3,969,841 17,425 3,987,266 （一）净利润 - - - - - - 368,562 368,562 2,204 370,766 （二）其他综合收益 - - - (29,376) - - - (29,376) (1,012) (30,388) 综合收益总额 - - - (29,376) - - 368,562 339,186 1,192 340,378 （三）股东投入或减少资本 其他权益工具持有者投入资本 - 80,000 (2) - - - - 79,998 7,000 86,998 其他权益工具持有者减少资本 - (19,687) (1,136) - - - - (20,823) - (20,823) （四）利润分配 提取盈余公积 （1） 27 - - - - 36,812 - (36,812) - - - 提取一般准备 （2） 28 - - - - - 46,080 (46,080) - - - 股利分配 （3） 29 - - - - - - (109,060) (109,060) - (109,060) 对其他权益工具持有者的分配 29 - - - - - - (11,764) (11,764) (54) (11,818) 分配给少数股东的股利 - - - - - - - - (1,017) (1,017) （五）所有者权益内部结转 其他综合收益结转留存收益 - - - (1,220) - - 1,220 - - - （六）其他 - - (3,119) - - - - (3,119) 3,219 100 2025 年12 月31 日 356,407 384,657 143,871 17,099 501,177 660,896 2,180,152 4,244,259 27,765 4,272,024 （1） 含境外分行提取盈余公积人民币1.44 亿元及子公司提取盈余公积人民币12.93 亿元。 （2） 含子公司提取一般准备人民币14.94 亿元。 （3） 为2025 年中期普通股股利人民币503.96 亿元及2024 年末期普通股股利人民币586.64 亿元。 "
+        },
+        {
+          "type": "cninfo-annual-report",
+          "form": "annual-report",
+          "documentTitle": "工商银行2025年度报告",
+          "periodEnd": "2025-12-31",
+          "filedAt": "2026-03-28",
+          "announcementId": "1225047240",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225047240.PDF",
+          "pdfSha256": "e2edab73032f143aad881f612382bc613c8b96b424bb197b125d64a0ef23c78b",
+          "page": 276,
+          "location": "财务报表附注 — 12. 其他资产",
+          "excerpt": "12. 其他资产 结算与现金管理业务 附注四 2025 年12 月31 日 2024 年12 月31 日 其他应收款 12.1 321,064 255,642 使用权资产 12.2 22,948 23,988 无形资产 12.3 24,749 24,272 商誉 12.4 18,862 19,165 长期待摊费用 7,269 7,143 抵债资产 12.5 3,173 3,212 应收利息 2,579 2,737 其他 52,855 70,708 合计 453,499 406,867 "
+        },
+        {
+          "type": "cninfo-annual-report",
+          "form": "annual-report",
+          "documentTitle": "工商银行2025年度报告",
+          "periodEnd": "2025-12-31",
+          "filedAt": "2026-03-28",
+          "announcementId": "1225047240",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225047240.PDF",
+          "pdfSha256": "e2edab73032f143aad881f612382bc613c8b96b424bb197b125d64a0ef23c78b",
+          "page": 278,
+          "location": "财务报表附注 — 12.3 无形资产",
+          "excerpt": "12.3 无形资产 本集团 土地使用权 软件 其他 原值 2024 年 月个人金融业务 2025 生态基础建设取得新成效。 提升智能化风控，促进风险防控与业务发展深度融合。严防操作风险， 客户洗钱风险管理体系建设，反洗钱履职能力持续提升。推进精准反诈 1,374 50,894 本年增加 30 3,601 1 3,632 本年处置及其他变动 111 1,318 2 1,431 2024 年12 月31 日及 2025 年1 月1 日 25,865 28,715 1,377 55,957 本年增加 367 3,731 10 4,108 本年处置及其他变动 (274) (369) 1 (642) 2025 年12 月31 日 25,958 32,077 1,388 59,423 累计摊销 2024 年1 月1 日 11,286 15,327 988 27,601 本年计提 662 2,514 87 3,263 本年处置及其他变动 (43) 577 62 596 2024 年12 月31 日及 2025 年1 月1 日 11,905 18,418 1,137 31,460 本年计提 685 2,591 90 3,366 本年处置及其他变动 (86) (186) (61) (333) 2025 年12 月31 日 12,504 20,823 1,166 34,493 减值准备 2024 年1 月1 日 74 39 11 124 本年处置及其他变动 53 48 - 101 2024 年12 月31 日及 2025 年1 月1 日 127 87 11 225 本年计提 - - 59 59 本年处置及其他变动 (54) (49) - (103) 2025 年12 月31 日 73 38 70 181 账面价值 2024 年12 月31 日 13,833 10,210 229 24,272 2025 年12 月31 日 13,381 11,216 152 24,749 于2025 年12 月31 日，本集团无使用寿命不确定的无形资产"
+        },
+        {
+          "type": "cninfo-annual-report",
+          "form": "annual-report",
+          "documentTitle": "工商银行2025年度报告",
+          "periodEnd": "2025-12-31",
+          "filedAt": "2026-03-28",
+          "announcementId": "1225047240",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225047240.PDF",
+          "pdfSha256": "e2edab73032f143aad881f612382bc613c8b96b424bb197b125d64a0ef23c78b",
+          "page": 279,
+          "location": "财务报表附注 — 12.4 商誉",
+          "excerpt": "商誉净值 18,862 19,165 本集团的商誉来自于企业合并带来的协同效应"
+        },
+        {
+          "type": "cninfo-annual-report",
+          "form": "annual-report",
+          "documentTitle": "工商银行2025年度报告",
+          "periodEnd": "2025-12-31",
+          "filedAt": "2026-03-28",
+          "announcementId": "1225047240",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225047240.PDF",
+          "pdfSha256": "e2edab73032f143aad881f612382bc613c8b96b424bb197b125d64a0ef23c78b",
+          "page": 293,
+          "location": "财务报表附注 — 25. 其他权益工具（优先股）",
+          "excerpt": "25. 其他权益工具 25.1 优先股 （1） 发行在外的优先股 发行在外的 金融工具 发行时间 会计 分类 股息率发行价格 数量 （百万股） 原币 （百万元） 折合人民币 （百万元） 到期日转股条件 转换 情况 境内 2015 年人民币 权益 人民币 优先股 18/11/2015 工具 3.14% 100 元/股 450 45,000 45,000 永久存续强制转股 无 2019 年人民币 权益 人民币 优先股 19/09/2019 工具 3.02% 100 元/股 700 70,000 70,000 永久存续强制转股 无 募集资金合计 115,000"
+        },
+        {
+          "type": "cninfo-annual-report",
+          "form": "annual-report",
+          "documentTitle": "工商银行2025年度报告",
+          "periodEnd": "2025-12-31",
+          "filedAt": "2026-03-28",
+          "announcementId": "1225047240",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225047240.PDF",
+          "pdfSha256": "e2edab73032f143aad881f612382bc613c8b96b424bb197b125d64a0ef23c78b",
+          "page": 310,
+          "location": "财务报表附注 — 41. 每股收益",
+          "excerpt": "归属于母公司普通股股东的本年净利润 356,798 350,900 股份： 已发行普通股的加权平均数（百万股） 356,407 356,407 基本每股收益（人民币元） 1.00 0.98 稀释每股收益（人民币元） 1.00 0.98"
+        }
+      ]
+    }
+  ]
+}

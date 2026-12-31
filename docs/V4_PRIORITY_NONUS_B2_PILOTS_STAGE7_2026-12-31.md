@@ -4,6 +4,8 @@
 
 当前批次影子：[v4-priority-nonus-b2-pilots-stage7-shadow-2026-12-31.json](evidence/v4-priority-nonus-b2-pilots-stage7-shadow-2026-12-31.json)；脚本：[v4-priority-nonus-b2-pilots-stage7-shadow.mjs](../scripts/research/v4-priority-nonus-b2-pilots-stage7-shadow.mjs)；测试：[v4-priority-nonus-b2-pilots-stage7-shadow.test.js](../tests/unit/v4-priority-nonus-b2-pilots-stage7-shadow.test.js)；交通银行原始证据：[priority-nonus-b2-pilot-bocom-2026-12-31.json](../scripts/research/v4-evidence/priority-nonus-b2-pilot-bocom-2026-12-31.json)。
 
+后续阶段：当前 B2 批次已进入 [阶段 8](V4_PRIORITY_NONUS_B2_PILOTS_STAGE8_2026-12-31.md)，新增第三个 A/H 发行人工商银行；本文件保留为阶段 7 历史批次记录，七家发行人数值不变。
+
 ## 1. 阶段结果
 
 - **当前批次**：7 个发行人级条目 / 9 条挂牌，来源复核 7/7；Ping An Bank 保持 `complete`、`pointEstimateReady=true`；Minsheng Bank、Industrial Bank、Pudong Bank、China Merchants Bank、Agricultural Bank 与新增交通银行均为 `book-complete-tangible-pending`、`pointEstimateReady=false`。

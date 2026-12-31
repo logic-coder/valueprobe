@@ -1560,3 +1560,20 @@ SYF companyfacts FinitelivedIntangibleAssetsAcquired1有2016–25十年 values 1
 **验证。** `npm run verify` 退出 0（`verify:core → verify:research → smoke:pages`；181 个文件 / 1463 项测试，test:real 17/17，测试阶段 Duration 56.81 秒；lint、信号门、数据门、prospective/claim/bank 检查与 smoke 均通过）；`npm run research:check` 退出 0（432 证据文件、issues:0；源事实归档 104 个文件、解压字节 412,964,277、清单 SHA-256 `7808c0e063639e2da69694b110e88df1afd328f4462a65e12994bba9545a2f7c`）；阶段 7 影子与 24 条基线台账复算均通过，新增 7 项阶段 7 测试。公开批次、政策哈希、929 有值 / 190 拒估 / 8 条撤下、paused/当前 0 行信号未变；未改 `public/` 或 UI，未推送、未部署。
 
 证据：[priority-nonus-b2-pilot-bocom-2026-12-31.json](../scripts/research/v4-evidence/priority-nonus-b2-pilot-bocom-2026-12-31.json)；当前批次影子：[v4-priority-nonus-b2-pilots-stage7-shadow-2026-12-31.json](evidence/v4-priority-nonus-b2-pilots-stage7-shadow-2026-12-31.json)；说明：[V4_PRIORITY_NONUS_B2_PILOTS_STAGE7_2026-12-31.md](V4_PRIORITY_NONUS_B2_PILOTS_STAGE7_2026-12-31.md)。
+
+### D176 · 2026-12-31 非美国 B2 阶段 8：第三个 A/H 发行人工商银行加入当前批次
+
+持续目标中的非美国 B2 阶段。保留阶段 1–7 的七家发行人记录，并新增第三个 A/H 发行人工商银行（HKSE:01398 / SHSE:601398）；只读取 CNINFO 年报与既有只读工件，未改公开政策、公开数值、撤下名单或信号，未推送。
+
+- **当前批次**：8 个发行人级条目 / 11 条挂牌，来源复核 8/8；Ping An Bank 保持 `complete`、`pointEstimateReady=true`；Minsheng Bank、Industrial Bank、Pudong Bank、China Merchants Bank、Agricultural Bank、交通银行与工商银行均为 `book-complete-tangible-pending`、`pointEstimateReady=false`。阶段 7 影子保持字节不变。
+- **A/H 共享证据**：工商银行一份 FY2025 A 股年报（公告 `1225047240`）提供发行人级 CNY 证据，同时覆盖 HKSE:01398 与 SHSE:601398；两条挂牌共享同一桥结果，并按挂牌分别计入覆盖统计。
+- **工商银行账面结果**：归属于母公司股东的权益 4,244,259 百万元；其他权益工具 384,657 百万元（优先股 114,927 + 永续债 269,730）；普通股权益 3,859,602 百万元，普通账面 10.8292 元/股（披露 10.83）；少数股东权益 27,765 百万元（较上年 17,425 增加，2025 年权益变动表显示子公司发行其他权益工具 7,000 百万元计入 NCI），权益对账 4,272,024 − 4,244,259 − 27,765 = 0；期末普通股 356,406,257,089 股（A 股 269,612,212,539 + H 股 86,794,044,550）。
+- **工商银行 EPS**：归属于母公司股东净利润 368,562 百万元，减其他权益持有者净利润 11,764，普通股净利润 356,798 百万元；加权平均普通股 356,407 百万股；基本/稀释 EPS 年报均披露 1.00，桥计算均 1.0011，已对账。
+- **工商银行 NCI 缺口**：商誉集团净额 18,862 百万元、无形资产集团净额 24,749 百万元（土地使用权 13,381、软件 11,216、其他 152）；年报未披露商誉或无形资产对 NCI 持有人的分摊，桥保留两个缺口；未计算有形普通股权益，不将 NCI 份额设为零。
+- **覆盖计数**：24 条范围中 B2 适用 21 条挂牌 / 13 家发行人，基线 contract-ready 为 0；阶段 8 已有 8 家发行人 / 11 条挂牌进入候选批次，10 条挂牌 / 5 家发行人尚未试点；按 pointEstimateReady 口径仍有 20 条 / 12 家没有候选可出值（含七家待分摊发行人）。
+- **公开字段**：工商银行 A 股公开 2026-09 TTM 为账面 11.2394 元、EPS 1.05 元，2025 年度账面 10.83、EPS 1.00；H 股公开字段以 HKD 计（TTM 账面 13.1366、EPS 1.2602；2025 年度账面 12.6572、EPS 1.1688）。两条挂牌只读分列，不混用为 CNY 桥证据。
+- **美国 RNR**：未改美国 8 条 B1/B2 或影子；RNR 10-K 仍未披露可赎回 NCI 对商誉/无形资产的分摊，保持 `book-complete-tangible-pending`、`pointEstimateReady=false`。
+
+**验证。** `npm run verify` 退出 0（`verify:core → verify:research → smoke:pages`；182 个文件 / 1470 项测试，test:real 17/17，测试阶段 Duration 67.92 秒；lint、信号门、数据门、prospective/claim/bank 检查与 smoke 均通过）；`npm run research:check` 退出 0（432 证据文件、issues:0；源事实归档 104 个文件、解压字节 412,964,277、清单 SHA-256 `7808c0e063639e2da69694b110e88df1afd328f4462a65e12994bba9545a2f7c`）；阶段 8 影子与 24 条基线台账复算均通过，新增 7 项阶段 8 测试。公开批次、政策哈希、929 有值 / 190 拒估 / 8 条撤下、paused/当前 0 行信号未变；未改 `public/` 或 UI，未推送、未部署。
+
+证据：[priority-nonus-b2-pilot-icbc-2026-12-31.json](../scripts/research/v4-evidence/priority-nonus-b2-pilot-icbc-2026-12-31.json)；当前批次影子：[v4-priority-nonus-b2-pilots-stage8-shadow-2026-12-31.json](evidence/v4-priority-nonus-b2-pilots-stage8-shadow-2026-12-31.json)；说明：[V4_PRIORITY_NONUS_B2_PILOTS_STAGE8_2026-12-31.md](V4_PRIORITY_NONUS_B2_PILOTS_STAGE8_2026-12-31.md)。
