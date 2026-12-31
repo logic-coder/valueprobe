@@ -4,6 +4,8 @@
 
 当前批次影子：[v4-priority-nonus-b2-pilots-stage5-shadow-2026-12-31.json](evidence/v4-priority-nonus-b2-pilots-stage5-shadow-2026-12-31.json)；脚本：[v4-priority-nonus-b2-pilots-stage5-shadow.mjs](../scripts/research/v4-priority-nonus-b2-pilots-stage5-shadow.mjs)；测试：[v4-priority-nonus-b2-pilots-stage5-shadow.test.js](../tests/unit/v4-priority-nonus-b2-pilots-stage5-shadow.test.js)；招商银行原始证据：[priority-nonus-b2-pilot-cmb-2026-12-31.json](../scripts/research/v4-evidence/priority-nonus-b2-pilot-cmb-2026-12-31.json)。
 
+后续阶段：当前 B2 批次已进入 [阶段 6](V4_PRIORITY_NONUS_B2_PILOTS_STAGE6_2026-12-31.md)，新增首个 A/H 发行人农业银行；本文件保留为阶段 5 历史批次记录，五家 A 股独有银行数值不变。
+
 ## 1. 阶段结果
 
 - **当前批次**：5 家发行人 / 5 条挂牌，来源复核 5/5；Ping An Bank 保持 `complete`、`pointEstimateReady=true`；Minsheng Bank、Industrial Bank、Pudong Bank 与新增招商银行均为 `book-complete-tangible-pending`、`pointEstimateReady=false`。

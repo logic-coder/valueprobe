@@ -1524,3 +1524,21 @@ SYF companyfacts FinitelivedIntangibleAssetsAcquired1有2016–25十年 values 1
 **验证。** `npm run verify` 退出 0（`verify:core → verify:research → smoke:pages`；179 个文件 / 1449 项测试，test:real 17/17，测试阶段 Duration 55.23 秒；lint、信号门、数据门、prospective/claim/bank 检查与 smoke 均通过）；`npm run research:check` 退出 0（432 证据文件、issues:0；源事实归档 104 个文件、解压字节 412,964,277、清单 SHA-256 `7808c0e063639e2da69694b110e88df1afd328f4462a65e12994bba9545a2f7c`）；阶段 5 影子与 24 条基线台账复算均通过，新增 7 项阶段 5 测试。公开批次、政策哈希、929 有值 / 190 拒估 / 8 条撤下、paused/当前 0 行信号未变；未改 `public/` 或 UI，未推送、未部署。
 
 证据：[priority-nonus-b2-pilot-cmb-2026-12-31.json](../scripts/research/v4-evidence/priority-nonus-b2-pilot-cmb-2026-12-31.json)；当前批次影子：[v4-priority-nonus-b2-pilots-stage5-shadow-2026-12-31.json](evidence/v4-priority-nonus-b2-pilots-stage5-shadow-2026-12-31.json)；说明：[V4_PRIORITY_NONUS_B2_PILOTS_STAGE5_2026-12-31.md](V4_PRIORITY_NONUS_B2_PILOTS_STAGE5_2026-12-31.md)。
+
+### D174 · 2026-12-31 非美国 B2 阶段 6：首个 A/H 发行人农业银行加入当前批次
+
+持续目标中的非美国 B2 阶段。保留阶段 1–5 的五家 A 股独有银行记录，并新增首个 A/H 发行人农业银行（HKSE:01288 / SHSE:601288）；只读取 CNINFO 年报与既有只读工件，未改公开政策、公开数值、撤下名单或信号，未推送。
+
+- **当前批次**：6 个发行人级条目 / 7 条挂牌，来源复核 6/6；Ping An Bank 保持 `complete`、`pointEstimateReady=true`；Minsheng Bank、Industrial Bank、Pudong Bank、China Merchants Bank、Agricultural Bank 均为 `book-complete-tangible-pending`、`pointEstimateReady=false`。阶段 5 影子保持字节不变。
+- **A/H 共享证据**：农业银行一份 FY2025 A 股年报（公告 `1225056196`）提供发行人级 CNY 证据，同时覆盖 HKSE:01288 与 SHSE:601288；两条挂牌共享同一桥结果，但覆盖统计按挂牌分别计数。当前 `counts` 新增 `listings` 字段，阶段 6 覆盖 7 条挂牌。
+- **农业银行账面结果**：归属于母公司股东权益 3,237,182 百万元；其他权益工具 470,000 百万元（优先股 80,000 + 永续债 390,000）；普通股权益 2,767,182 百万元，普通账面 7.9066 元/股（披露 7.91）；少数股东权益 6,189 百万元（普通股 NCI 4,189 + NCI 其他权益工具 2,000），权益对账 3,243,371 − 3,237,182 − 6,189 = 0；期末普通股 349,983,033,873 股（A 股 319,244,210,777 + H 股 30,738,823,096）。
+- **农业银行 EPS**：归属于母公司股东当年净利润 291,041 百万元，减其他权益持有者净利润 17,085，普通股净利润 273,956 百万元；加权平均普通股 349,983 百万股；基本/稀释 EPS 年报均披露 0.78，桥计算均 0.7828，已对账。
+- **农业银行 NCI 缺口**：商誉合并 10,921 / 母行 9,540 百万元（2024 年合并 1,381 / 母行无）；无形资产合并 28,853 / 母行 27,992 百万元。年报未披露商誉或无形资产对 NCI 持有人的分摊，且 PDF 商誉附注文本层不可靠，未推断收购原因或 NCI 份额；桥保留两个缺口，未计算有形普通股权益，不将 NCI 份额设为零。
+- **覆盖计数**：24 条范围中 B2 适用 21 条挂牌 / 13 家发行人，基线 contract-ready 为 0；阶段 6 已有 6 家发行人 / 7 条挂牌进入候选批次，14 条挂牌 / 7 家发行人尚未试点；按 pointEstimateReady 口径仍有 20 条 / 12 家没有候选可出值（含五家待分摊发行人）。
+- **公开字段**：农业银行 A 股公开 2026-09 TTM 为账面 8.2765 元、EPS 0.84 元，2025 年度账面 7.91、EPS 0.78；H 股公开字段以 HKD 计（TTM 账面 9.6736、EPS 1.0243；2025 年度账面 9.2412、EPS 0.9117）。两条挂牌只读分列，不混用为 CNY 桥证据。
+- **其他权益工具**：农业银行全部其他权益工具作为普通股优先索取权；NCI 中含 2,000 百万元其他权益工具，桥仍以 NCI 总额 6,189 对账。无形资产扣除与非美国 CAS 适配器仍需政策复核。
+- **美国 RNR**：未改美国 8 条 B1/B2 或影子；RNR 10-K 仍未披露可赎回 NCI 对商誉/无形资产的分摊，保持 `book-complete-tangible-pending`、`pointEstimateReady=false`。
+
+**验证。** `npm run verify` 退出 0（`verify:core → verify:research → smoke:pages`；180 个文件 / 1456 项测试，test:real 17/17，测试阶段 Duration 54.50 秒；lint、信号门、数据门、prospective/claim/bank 检查与 smoke 均通过）；`npm run research:check` 退出 0（432 证据文件、issues:0；源事实归档 104 个文件、解压字节 412,964,277、清单 SHA-256 `7808c0e063639e2da69694b110e88df1afd328f4462a65e12994bba9545a2f7c`）；阶段 6 影子与 24 条基线台账复算均通过，新增 7 项阶段 6 测试。公开批次、政策哈希、929 有值 / 190 拒估 / 8 条撤下、paused/当前 0 行信号未变；未改 `public/` 或 UI，未推送、未部署。
+
+证据：[priority-nonus-b2-pilot-abc-2026-12-31.json](../scripts/research/v4-evidence/priority-nonus-b2-pilot-abc-2026-12-31.json)；当前批次影子：[v4-priority-nonus-b2-pilots-stage6-shadow-2026-12-31.json](evidence/v4-priority-nonus-b2-pilots-stage6-shadow-2026-12-31.json)；说明：[V4_PRIORITY_NONUS_B2_PILOTS_STAGE6_2026-12-31.md](V4_PRIORITY_NONUS_B2_PILOTS_STAGE6_2026-12-31.md)。

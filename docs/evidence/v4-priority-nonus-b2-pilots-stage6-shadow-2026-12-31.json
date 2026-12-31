@@ -1,0 +1,2643 @@
+{
+  "schemaVersion": 1,
+  "role": "valueprobe-v4-priority-nonus-b2-pilots-stage6-shadow",
+  "generatedAt": "2026-12-31",
+  "status": "candidate-shadow-only",
+  "candidateOnly": true,
+  "writesPublicArtifact": false,
+  "publicValuesChanged": false,
+  "policyHashAtReview": "04c9ce7719231358738ca61b12d69c196af325e1617569d114110a711d528be4",
+  "publicBatchAtReview": "571bc30409ea82b41c732bbc27dc598534b3248faf6bb2a4382236b3b0960538",
+  "publicFingerprintAtReview": {
+    "publishBatch": "571bc30409ea82b41c732bbc27dc598534b3248faf6bb2a4382236b3b0960538",
+    "coverage": {
+      "valued": 929,
+      "refused": 190,
+      "knownFactIssueWithheld": 8
+    }
+  },
+  "scope": {
+    "pilotIssuers": 6,
+    "pilotListings": 7,
+    "b2ApplicableListingsIn24": 21,
+    "b2ApplicableIssuersIn24": 13,
+    "baselineContractReadyListings": 0,
+    "candidatePointEstimateReadyListings": 1,
+    "candidatePointEstimateReadyIssuers": 1,
+    "bookCompleteTangiblePendingListings": 6,
+    "bookCompleteTangiblePendingIssuers": 5,
+    "unpilotedB2ApplicableListings": 14,
+    "unpilotedB2ApplicableIssuers": 7,
+    "b2ApplicableListingsWithoutPointEstimateReady": 20,
+    "b2ApplicableIssuersWithoutPointEstimateReady": 12
+  },
+  "counts": {
+    "names": 6,
+    "listings": 7,
+    "sourceReviewed": 6,
+    "complete": 1,
+    "completeWithDateDisclosure": 0,
+    "bookCompleteTangiblePending": 5,
+    "incomplete": 0,
+    "pointEstimateReady": 1
+  },
+  "relatedBaselineInventory": {
+    "file": "docs/evidence/v4-priority-nonus24-b1-b2-gap-inventory-2026-12-31.json",
+    "sha256": "f0611d306bfb1ee08a378cbc258a81ac5728abcf3595299f67835db2bd9284bb",
+    "baselineB2": {
+      "applicableListings": 21,
+      "applicableIssuers": 13,
+      "contractReadyListings": 0
+    }
+  },
+  "priorStage": {
+    "file": "docs/evidence/v4-priority-nonus-b2-pilots-stage5-shadow-2026-12-31.json",
+    "sha256": "df14ccb28ca4856c2f25868d6a8cb7bd1f5afff37a5e8631e690c894d07ed9fd",
+    "counts": {
+      "names": 5,
+      "sourceReviewed": 5,
+      "complete": 1,
+      "completeWithDateDisclosure": 0,
+      "bookCompleteTangiblePending": 4,
+      "incomplete": 0,
+      "pointEstimateReady": 1
+    },
+    "retainedAsHistoricalStage": true
+  },
+  "gapSummary": [
+    "SHSE:600016: INTANGIBLES_NCI_ALLOCATION_UNVERIFIED",
+    "SHSE:601166: GOODWILL_NCI_ALLOCATION_UNVERIFIED, INTANGIBLES_NCI_ALLOCATION_UNVERIFIED",
+    "SHSE:600000: GOODWILL_NCI_ALLOCATION_UNVERIFIED, INTANGIBLES_NCI_ALLOCATION_UNVERIFIED",
+    "SHSE:600036: GOODWILL_NCI_ALLOCATION_UNVERIFIED, INTANGIBLES_NCI_ALLOCATION_UNVERIFIED",
+    "SHSE:601288: GOODWILL_NCI_ALLOCATION_UNVERIFIED, INTANGIBLES_NCI_ALLOCATION_UNVERIFIED"
+  ],
+  "entries": [
+    {
+      "symbol": "SZSE:000001",
+      "name": "平安银行",
+      "market": "SZSE",
+      "issuerKey": "SZSE:000001",
+      "issuer": "平安银行股份有限公司",
+      "listingRole": "A-only-listing",
+      "listings": [
+        {
+          "symbol": "SZSE:000001",
+          "name": "平安银行",
+          "market": "SZSE",
+          "listingRole": "A-only-listing"
+        }
+      ],
+      "listingSymbols": [
+        "SZSE:000001"
+      ],
+      "usedForPublication": false,
+      "periodEnd": "2025-12-31",
+      "currency": "CNY",
+      "sourceReview": {
+        "status": "candidate-primary-source-reviewed",
+        "reviewedAt": "2026-12-31",
+        "filing": {
+          "form": "annual-report",
+          "announcementId": "1225022887",
+          "filedAt": "2026-03-21",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-03-21/1225022887.PDF",
+          "pdfSha256": "2273565ecbe1b32536631fd4a019a4f4a990f4c793cfd5b70eae90d44d3ff16c",
+          "periodEnd": "2025-12-31",
+          "pageCount": 288
+        },
+        "sourceCount": 9,
+        "listingCount": 1,
+        "listingSymbols": [
+          "SZSE:000001"
+        ],
+        "allSourcesValidated": true,
+        "b1RecordId": "B1-000001-2026-12-31",
+        "b1Decision": "verified-route",
+        "b1Route": "residual-income",
+        "b1ListingDecisions": {
+          "SZSE:000001": {
+            "decision": "verified-route",
+            "route": "residual-income"
+          }
+        }
+      },
+      "componentMapping": {
+        "preferredStockBasis": "other-equity-instruments",
+        "preferredStockComposition": [
+          {
+            "name": "优先股",
+            "value": 19953000000
+          },
+          {
+            "name": "永续债",
+            "value": 80000000000
+          }
+        ],
+        "goodwillScope": "parent",
+        "intangibleScope": "parent",
+        "nciStatus": "reported-absent"
+      },
+      "treasuryShares": {
+        "status": "reported-absent",
+        "value": 0,
+        "unit": "shares",
+        "basis": "no-treasury-share-line",
+        "sources": [
+          {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "2025年年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-21",
+            "announcementId": "1225022887",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-21/1225022887.PDF",
+            "pdfSha256": "2273565ecbe1b32536631fd4a019a4f4a990f4c793cfd5b70eae90d44d3ff16c",
+            "page": 117,
+            "location": "合并资产负债表（续）— 股东权益",
+            "excerpt": "股东权益 股本 31 19,406 19,406 其他权益工具 32 99,953 69,948 其中：优先股 19,953 19,953 永续债 80,000 49,995 资本公积 33 80,642 80,713 其他综合收益 47 136 2,127 盈余公积 34 10,781 10,781 一般风险准备 35 69,478 68,262 未分配利润 36 270,788 243,605 股东权益合计 551,184 494,842 "
+          },
+          {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "2025年年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-21",
+            "announcementId": "1225022887",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-21/1225022887.PDF",
+            "pdfSha256": "2273565ecbe1b32536631fd4a019a4f4a990f4c793cfd5b70eae90d44d3ff16c",
+            "page": 97,
+            "location": "第六章 股份变动及股东情况 — 股份变动情况",
+            "excerpt": "三、股份总数 19,405,918,198 100 - - - - - 19,405,918,198 100 "
+          }
+        ],
+        "note": "The consolidated balance sheet has no treasury-share line, the share table reports total shares equal to restricted plus unrestricted shares, and share repurchase progress is marked not applicable."
+      },
+      "epsEvidence": {
+        "commonNetIncome": 40114000000,
+        "commonNetIncomeDiluted": 40114000000,
+        "weightedAverageBasicShares": 19406000000,
+        "weightedAverageDilutedShares": 19406000000,
+        "reportedBasicEps": 2.07,
+        "reportedDilutedEps": 2.07,
+        "grossNetIncomeAttributableToParent": 42633000000,
+        "preferredDividends": 874000000,
+        "perpetualBondInterest": 1645000000,
+        "basis": "net-income-attributable-to-ordinary-shareholders",
+        "source": {
+          "type": "cninfo-annual-report",
+          "form": "annual-report",
+          "documentTitle": "2025年年度报告",
+          "periodEnd": "2025-12-31",
+          "filedAt": "2026-03-21",
+          "announcementId": "1225022887",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-03-21/1225022887.PDF",
+          "pdfSha256": "2273565ecbe1b32536631fd4a019a4f4a990f4c793cfd5b70eae90d44d3ff16c",
+          "page": 220,
+          "location": "财务报表附注 — 48. 每股收益",
+          "excerpt": "48. 每股收益 基本每股收益以归属于母公司普通股股东的净利润除以本行发行在外普通股的加权平均数计算。稀 释每股收益以根据稀释性潜在普通股调整后的归属于母公司普通股股东的净利润除以调整后的本 行发行在外普通股的加权平均数计算。优先股的转股特征使得本行存在或有可发行普通股。于2025 年12月31日，转股的触发事件并未发生，因此优先股的转股特征对2025年度的基本及稀释每股收 益的计算没有影响。 (a) 基本每股收益具体计算如下： 2025年度 2024年度 归属于母公司股东的本年净利润 42,633 44,508 减：母公司优先股宣告股息 (874) (874) 母公司永续债利息 (1,645) (1,975) 归属于母公司普通股股东的本年净利润 40,114 41,659 已发行在外普通股的加权平均数(百万股) 19,406 19,406 基本每股收益(人民币元) 2.07 2.15 (b) 稀释每股收益具体计算如下： 2025年度 2024年度 归属于母公司股东的本年净利润 42,633 44,508 减：母公司优先股宣告股息 (874) (874) 母公司永续债利息 (1,645) (1,975) 归属于母公司普通股股东的本年净利润 40,114 41,659 已发行在外普通股的加权平均数(百万股) 19,406 19,406 用以计算稀释每股收益的当年发行在外普通股的加权 平均数(百万股) 19,406 19,406 稀释每股收益(人民币元) 2.07 2.15"
+        },
+        "note": "Basic and diluted calculation subtracts preference dividends of CNY 874m and perpetual bond interest of CNY 1,645m from net income attributable to parent of CNY 42,633m, giving CNY 40,114m; weighted average shares are 19,406m for both and reported basic/diluted EPS are 2.07."
+      },
+      "publicComparison": {
+        "symbol": "SZSE:000001",
+        "file": "public/data/SZSE-000001.json",
+        "sha256": "15f97c6785cdc745fbb419a260c13bc6df995ae4f464d607cdacad8dd03e5f53",
+        "usedAsEvidence": false,
+        "publicAsOf": "2026-12-21",
+        "publicCurrency": "¥",
+        "publicPerShareCurrency": "CNY",
+        "publicTtmPeriod": "2026-09",
+        "publicTtmBookValuePerShare": 24.56,
+        "publicTtmEps": 2.14,
+        "publicLatestAnnualPeriod": "2025-12",
+        "publicLatestAnnualBookValuePerShare": 23.25,
+        "publicLatestAnnualEps": 2.07,
+        "note": "Public per-share fields are latest TTM coverage (24.56 book and 2.14 EPS at 2026-09) quoted in CNY for this listing; read-only comparison, not FY2025 B2 evidence. The candidate uses the FY2025 CNY annual report."
+      },
+      "publicComparisons": [
+        {
+          "symbol": "SZSE:000001",
+          "file": "public/data/SZSE-000001.json",
+          "sha256": "15f97c6785cdc745fbb419a260c13bc6df995ae4f464d607cdacad8dd03e5f53",
+          "usedAsEvidence": false,
+          "publicAsOf": "2026-12-21",
+          "publicCurrency": "¥",
+          "publicPerShareCurrency": "CNY",
+          "publicTtmPeriod": "2026-09",
+          "publicTtmBookValuePerShare": 24.56,
+          "publicTtmEps": 2.14,
+          "publicLatestAnnualPeriod": "2025-12",
+          "publicLatestAnnualBookValuePerShare": 23.25,
+          "publicLatestAnnualEps": 2.07,
+          "note": "Public per-share fields are latest TTM coverage (24.56 book and 2.14 EPS at 2026-09) quoted in CNY for this listing; read-only comparison, not FY2025 B2 evidence. The candidate uses the FY2025 CNY annual report."
+        }
+      ],
+      "b2Bridge": {
+        "schemaVersion": 1,
+        "scope": "parent-common-stockholders",
+        "reviewStatus": "candidate-shadow",
+        "periodEnd": "2025-12-31",
+        "decisionDate": "2026-12-31",
+        "currency": "CNY",
+        "issuer": "平安银行股份有限公司",
+        "symbol": "SZSE:000001",
+        "cik": null,
+        "status": "complete",
+        "bookStatus": "complete",
+        "tangibleStatus": "complete",
+        "pointEstimateReady": true,
+        "parentEquity": 551184000000,
+        "parentEquityBasis": "reported-parent-equity",
+        "totalEquity": 551184000000,
+        "noncontrollingInterest": 0,
+        "preferredStock": 99953000000,
+        "parentCommonEquity": 451231000000,
+        "parentCommonBookPerShare": 23.2522,
+        "parentCommonBookPerShareRaw": 23.252236528880374,
+        "parentTangibleCommonEquity": 437903000000,
+        "parentTangibleBookPerShare": 22.5654,
+        "parentTangibleBookPerShareRaw": 22.565435736255495,
+        "formulas": {
+          "parentCommonEquity": "parentEquity - preferredStock",
+          "reconciliation": "totalEquity - parentEquity - noncontrollingInterest",
+          "parentTangibleCommonEquity": "parentCommonEquity - goodwillDeduction - intangiblesDeduction",
+          "parentCommonBookPerShare": "parentCommonEquity / shares.count",
+          "parentTangibleBookPerShare": "parentTangibleCommonEquity / shares.count"
+        },
+        "intangibleDeduction": 5760000000,
+        "goodwillDeduction": 7568000000,
+        "otherClaimsStatus": "none",
+        "unitIssues": [],
+        "factIssues": [],
+        "reconciliation": {
+          "totalEquity": 551184000000,
+          "parentEquity": 551184000000,
+          "noncontrollingInterest": 0,
+          "difference": 0,
+          "status": "reconciled"
+        },
+        "shares": {
+          "asOf": "2025-12-31",
+          "periodEnd": "2025-12-31",
+          "classes": [
+            {
+              "name": "人民币普通股",
+              "shares": 19405918198,
+              "economicRights": "common",
+              "source": null
+            }
+          ],
+          "excludedPreferredClasses": [],
+          "basis": "period-end-outstanding",
+          "source": {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "2025年年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-21",
+            "announcementId": "1225022887",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-21/1225022887.PDF",
+            "pdfSha256": "2273565ecbe1b32536631fd4a019a4f4a990f4c793cfd5b70eae90d44d3ff16c",
+            "page": 97,
+            "location": "第六章 股份变动及股东情况 — 股份变动情况",
+            "excerpt": "三、股份总数 19,405,918,198 100 - - - - - 19,405,918,198 100 "
+          },
+          "status": "exact",
+          "count": 19405918198,
+          "sourceCount": 19405918198,
+          "split": null,
+          "periodMatched": true,
+          "dateAfterPeriodEnd": false,
+          "dateBeforePeriodEnd": false
+        },
+        "tangibleRange": null,
+        "eps": {
+          "commonNetIncome": 40114000000,
+          "commonNetIncomeDiluted": 40114000000,
+          "dilutedNumeratorSource": "reported-diluted",
+          "weightedAverageBasicShares": 19406000000,
+          "weightedAverageDilutedShares": 19406000000,
+          "reportedBasicEps": 2.07,
+          "reportedDilutedEps": 2.07,
+          "calculatedBasicEps": 2.0671,
+          "calculatedDilutedEps": 2.0671,
+          "checks": {
+            "basic": {
+              "status": "reconciled",
+              "numerator": 40114000000,
+              "denominator": 19406000000,
+              "reported": 2.07,
+              "calculated": 2.0671,
+              "calculatedRaw": 2.0670926517571884,
+              "difference": 0.0029,
+              "tolerance": 0.015
+            },
+            "diluted": {
+              "status": "reconciled",
+              "numerator": 40114000000,
+              "denominator": 19406000000,
+              "reported": 2.07,
+              "calculated": 2.0671,
+              "calculatedRaw": 2.0670926517571884,
+              "difference": 0.0029,
+              "tolerance": 0.015
+            }
+          },
+          "epsFactConflict": false,
+          "status": "reconciled"
+        },
+        "reasons": [],
+        "sources": {
+          "parentEquity": {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "2025年年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-21",
+            "announcementId": "1225022887",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-21/1225022887.PDF",
+            "pdfSha256": "2273565ecbe1b32536631fd4a019a4f4a990f4c793cfd5b70eae90d44d3ff16c",
+            "page": 117,
+            "location": "合并资产负债表（续）— 股东权益",
+            "excerpt": "股东权益 股本 31 19,406 19,406 其他权益工具 32 99,953 69,948 其中：优先股 19,953 19,953 永续债 80,000 49,995 资本公积 33 80,642 80,713 其他综合收益 47 136 2,127 盈余公积 34 10,781 10,781 一般风险准备 35 69,478 68,262 未分配利润 36 270,788 243,605 股东权益合计 551,184 494,842 "
+          },
+          "totalEquity": {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "2025年年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-21",
+            "announcementId": "1225022887",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-21/1225022887.PDF",
+            "pdfSha256": "2273565ecbe1b32536631fd4a019a4f4a990f4c793cfd5b70eae90d44d3ff16c",
+            "page": 117,
+            "location": "合并资产负债表（续）— 股东权益",
+            "excerpt": "股东权益 股本 31 19,406 19,406 其他权益工具 32 99,953 69,948 其中：优先股 19,953 19,953 永续债 80,000 49,995 资本公积 33 80,642 80,713 其他综合收益 47 136 2,127 盈余公积 34 10,781 10,781 一般风险准备 35 69,478 68,262 未分配利润 36 270,788 243,605 股东权益合计 551,184 494,842 "
+          },
+          "nci": {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "2025年年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-21",
+            "announcementId": "1225022887",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-21/1225022887.PDF",
+            "pdfSha256": "2273565ecbe1b32536631fd4a019a4f4a990f4c793cfd5b70eae90d44d3ff16c",
+            "page": 117,
+            "location": "合并资产负债表（续）— 股东权益",
+            "excerpt": "股东权益 股本 31 19,406 19,406 其他权益工具 32 99,953 69,948 其中：优先股 19,953 19,953 永续债 80,000 49,995 资本公积 33 80,642 80,713 其他综合收益 47 136 2,127 盈余公积 34 10,781 10,781 一般风险准备 35 69,478 68,262 未分配利润 36 270,788 243,605 股东权益合计 551,184 494,842 "
+          },
+          "preferredStock": {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "2025年年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-21",
+            "announcementId": "1225022887",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-21/1225022887.PDF",
+            "pdfSha256": "2273565ecbe1b32536631fd4a019a4f4a990f4c793cfd5b70eae90d44d3ff16c",
+            "page": 117,
+            "location": "合并资产负债表（续）— 股东权益",
+            "excerpt": "股东权益 股本 31 19,406 19,406 其他权益工具 32 99,953 69,948 其中：优先股 19,953 19,953 永续债 80,000 49,995 资本公积 33 80,642 80,713 其他综合收益 47 136 2,127 盈余公积 34 10,781 10,781 一般风险准备 35 69,478 68,262 未分配利润 36 270,788 243,605 股东权益合计 551,184 494,842 "
+          },
+          "goodwill": {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "2025年年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-21",
+            "announcementId": "1225022887",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-21/1225022887.PDF",
+            "pdfSha256": "2273565ecbe1b32536631fd4a019a4f4a990f4c793cfd5b70eae90d44d3ff16c",
+            "page": 180,
+            "location": "财务报表附注 — 16. 商誉",
+            "excerpt": "16. 商誉 本集团及本行 2025年度 2025年1 月1日 本年增加 本年减少 2025年12 月31日 减值准备 原平安银行 7,568 - - 7,568 - 本集团及本行 2024年度 2024年1 月1日 本年增加 本年减少 2024年12 月31日 减值准备 原平安银行 7,568 - - 7,568 - 本集团于2011 年7 月收购原平安银行，形成商誉人民币7,568 百万元。企业合并取得的商誉分摊 至东区、南区、西区、北区、信用卡资产组以进行减值测试，即比较各资产组的可收回金额和账面 价值。这些资产组与购买日及以前年度商誉减值测试时所确定的资产组一致。 资产组的可收回金额按照资产组的预计未来现金流量的现值确定，其预计未来现金流量根据管理层 批准的5 年期的财务预算为基础的现金流量预测来确定，5 年以后的现金流量根据不大于各资产组 经营地区所在行业的长期平均增长率的相似的增长率推断得出。现金流折现所采用的是反映相关资 产组特定风险的税前折现率，采用未来现金流量折现的折现率为10.08%(2024 年12 月31 日： 11.03%)。 "
+          },
+          "intangibles": {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "2025年年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-21",
+            "announcementId": "1225022887",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-21/1225022887.PDF",
+            "pdfSha256": "2273565ecbe1b32536631fd4a019a4f4a990f4c793cfd5b70eae90d44d3ff16c",
+            "page": 179,
+            "location": "财务报表附注 — 15. 无形资产",
+            "excerpt": "15. 无形资产 本集团及本行 核心存款(注) 土地使用权 软件及其他 合计 成本/评估值： 2025 年1 月1 日 5,757 4,011 7,180 16,948 本年购入 - - 68 68 开发支出转入 - - 307 307 本年减少 - - (64) (64) 2025 年12 月31 日 5,757 4,011 7,491 17,259 摊销： 2025 年1 月1 日 3,882 377 6,451 10,710 本年摊销(见附注四、44) 287 111 451 849 本年减少 - - (60) (60) 2025 年12 月31 日 4,169 488 6,842 11,499 账面价值： 2025 年12 月31 日 1,588 3,523 649 5,760 2025 年1 月1 日 1,875 3,634 729 6,238 本集团及本行 核心存款(注) 土地使用权 软件及其他 合计 成本/评估值： 2024 年1 月1 日 5,757 4,011 6,751 16,519 本年购入 - - 191 191 开发支出转入 - - 239 239 本年减少 - - (1) (1) 2024 年12 月31 日 5,757 4,011 7,180 16,948 摊销： 2024 年1 月1 日 3,595 265 6,037 9,897 本年摊销(见附注四、44) 287 112 415 814 本年减少 - - (1) (1) 2024 年12 月31 日 3,882 377 6,451 10,710 账面价值： 2024 年12 月31 日 1,875 3,634 729 6,238 2024 年1 月1 日 2,162 3,746 714 6,622 "
+          },
+          "shares": {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "2025年年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-21",
+            "announcementId": "1225022887",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-21/1225022887.PDF",
+            "pdfSha256": "2273565ecbe1b32536631fd4a019a4f4a990f4c793cfd5b70eae90d44d3ff16c",
+            "page": 97,
+            "location": "第六章 股份变动及股东情况 — 股份变动情况",
+            "excerpt": "三、股份总数 19,405,918,198 100 - - - - - 19,405,918,198 100 "
+          }
+        }
+      },
+      "validationChecks": {
+        "parentEquity": true,
+        "totalEquity": true,
+        "noncontrollingInterest": true,
+        "preferredStock": true,
+        "preferredShares": true,
+        "perpetualBonds": true,
+        "parentCommonEquity": true,
+        "goodwillComponent": true,
+        "goodwillDeduction": true,
+        "intangiblesComponent": true,
+        "intangibleDeduction": true,
+        "parentTangibleCommonEquity": true,
+        "periodEndShares": true,
+        "weightedAverageBasicShares": true,
+        "weightedAverageDilutedShares": true,
+        "basicNetIncome": true,
+        "dilutedNetIncome": true,
+        "reportedBasicEps": true,
+        "reportedDilutedEps": true,
+        "epsReconciled": true,
+        "reconciliationReconciled": true,
+        "commonBookPerShareRounded": true,
+        "pointEstimateReady": true,
+        "bridgeStatus": true,
+        "gapReasons": true
+      },
+      "decision": "candidate-point-estimate-ready",
+      "resolved": true,
+      "validationFailures": [],
+      "gapReasons": []
+    },
+    {
+      "symbol": "SHSE:600016",
+      "name": "民生银行",
+      "market": "SHSE",
+      "issuerKey": "SHSE:600016",
+      "issuer": "中国民生银行股份有限公司",
+      "listingRole": "A-only-listing",
+      "listings": [
+        {
+          "symbol": "SHSE:600016",
+          "name": "民生银行",
+          "market": "SHSE",
+          "listingRole": "A-only-listing"
+        }
+      ],
+      "listingSymbols": [
+        "SHSE:600016"
+      ],
+      "usedForPublication": false,
+      "periodEnd": "2025-12-31",
+      "currency": "CNY",
+      "sourceReview": {
+        "status": "candidate-primary-source-reviewed",
+        "reviewedAt": "2026-12-31",
+        "filing": {
+          "form": "annual-report",
+          "announcementId": "1225062867",
+          "filedAt": "2026-03-31",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225062867.PDF",
+          "pdfSha256": "86691c8a6c47b4b2bd918017cdf5227996a2bad71a972dd089630de192ae3e57",
+          "periodEnd": "2025-12-31",
+          "pageCount": 305
+        },
+        "sourceCount": 14,
+        "listingCount": 1,
+        "listingSymbols": [
+          "SHSE:600016"
+        ],
+        "allSourcesValidated": true,
+        "b1RecordId": "B1-600016-2026-12-31",
+        "b1Decision": "verified-route",
+        "b1Route": "residual-income",
+        "b1ListingDecisions": {
+          "SHSE:600016": {
+            "decision": "verified-route",
+            "route": "residual-income"
+          }
+        }
+      },
+      "componentMapping": {
+        "preferredStockBasis": "other-equity-instruments",
+        "preferredStockComposition": [
+          {
+            "name": "优先股",
+            "value": 20000000000
+          },
+          {
+            "name": "永续债",
+            "value": 105000000000
+          }
+        ],
+        "goodwillScope": "parent",
+        "intangibleScope": "consolidated",
+        "nciStatus": "reported"
+      },
+      "treasuryShares": {
+        "status": "reported-absent",
+        "value": 0,
+        "unit": "shares",
+        "basis": "no-treasury-share-line",
+        "sources": [
+          {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "中国民生银行2025年年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-31",
+            "announcementId": "1225062867",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225062867.PDF",
+            "pdfSha256": "86691c8a6c47b4b2bd918017cdf5227996a2bad71a972dd089630de192ae3e57",
+            "page": 107,
+            "location": "董事会报告 — 证券回购情况",
+            "excerpt": "除本报告披露外，本集团在截至2025年12月31日止的12个月内没有出售本行的任何证券，也没有购回或赎回 本行的任何证券（包括出售库存股份）。 "
+          },
+          {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "中国民生银行2025年年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-31",
+            "announcementId": "1225062867",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225062867.PDF",
+            "pdfSha256": "86691c8a6c47b4b2bd918017cdf5227996a2bad71a972dd089630de192ae3e57",
+            "page": 121,
+            "location": "合并及银行资产负债表 — 股东权益",
+            "excerpt": "股东权益 股本 28 43,782 43,782 43,782 43,782 其他权益工具 125,000 95,000 125,000 95,000 其中：优先股 29 20,000 20,000 20,000 20,000 永续债 30 105,000 75,000 105,000 75,000 资本公积 32 58,141 58,087 57,543 57,498 其他综合收益 47 5,245 7,192 4,531 6,665 盈余公积 33 64,829 61,888 64,829 61,888 一般风险准备 33 101,642 99,279 97,059 95,009 未分配利润 33 290,998 277,631 282,341 269,662 归属于本行股东权益合计 689,637 642,859 675,085 629,504 少数股东权益 34 13,560 13,709 – – 股东权益合计 703,197 656,568 675,085 629,504 负债和股东权益总计 7,832,567 7,814,969 7,593,974 7,571,013 后附财务报表附注为本财务报表的组成部分。 "
+          }
+        ],
+        "note": "The consolidated balance sheet has no treasury-share line and the annual report states the bank did not repurchase or redeem its securities during the 12 months ended 2025-12-31, including inventory shares."
+      },
+      "epsEvidence": {
+        "commonNetIncome": 27451000000,
+        "commonNetIncomeDiluted": 27451000000,
+        "weightedAverageBasicShares": 43782000000,
+        "weightedAverageDilutedShares": 43782000000,
+        "reportedBasicEps": 0.63,
+        "reportedDilutedEps": 0.63,
+        "grossNetIncomeAttributableToParent": 30563000000,
+        "otherEquityHolderNetIncome": 3112000000,
+        "basis": "net-income-attributable-to-ordinary-shareholders",
+        "source": {
+          "type": "cninfo-annual-report",
+          "form": "annual-report",
+          "documentTitle": "中国民生银行2025年年度报告",
+          "periodEnd": "2025-12-31",
+          "filedAt": "2026-03-31",
+          "announcementId": "1225062867",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225062867.PDF",
+          "pdfSha256": "86691c8a6c47b4b2bd918017cdf5227996a2bad71a972dd089630de192ae3e57",
+          "page": 225,
+          "location": "八 财务报表主要项目附注 — 48 每股收益",
+          "excerpt": "48 每股收益 基本每股收益以归属于本行普通股股东的净利润除以本行发行在外普通股的加权平均数计算。稀释每股 收益以调整后归属于本行普通股股东的净利润除以调整后的本行发行在外普通股加权平均数计算。 2019年度、2021年度、2022年度及2024年度和2025年度，本行发行了非累积优先股和非累积永续 债，其具体条款分别于附注六、29优先股和附注六、30永续债中予以披露。 优先股的转股特征使得本行存在或有可能发行普通股。于2025年12月31日及2024年12月31日，转股 的触发事件并未发生，优先股的转股特征对2025年度及2024年度基本及稀释每股收益的计算没有影响。 2025年 2024年 归属于本行股东的净利润 30,563 32,296 减：归属于本行其他权益持有者的净利润 (3,112) (4,316) 归属于本行普通股股东的净利润 27,451 27,980 发行在外普通股的加权平均数（百万股） 43,782 43,782 基本/ 稀释每股收益（人民币元） 0.63 0.64 "
+        },
+        "note": "Basic and diluted calculation starts from net income attributable to parent of CNY 30,563m, deducts net income attributable to other equity holders of CNY 3,112m, leaving CNY 27,451m for ordinary shareholders; weighted average shares are 43,782m and reported basic/diluted EPS are 0.63."
+      },
+      "publicComparison": {
+        "symbol": "SHSE:600016",
+        "file": "public/data/SHSE-600016.json",
+        "sha256": "6d8babe0ae06b925178740082c1edc5bfda172fe2e57eb466119b850ba237278",
+        "usedAsEvidence": false,
+        "publicAsOf": "2026-12-21",
+        "publicCurrency": "¥",
+        "publicPerShareCurrency": "CNY",
+        "publicTtmPeriod": "2026-09",
+        "publicTtmBookValuePerShare": 13.12,
+        "publicTtmEps": 0.53,
+        "publicLatestAnnualPeriod": "2025-12",
+        "publicLatestAnnualBookValuePerShare": 12.9,
+        "publicLatestAnnualEps": 0.64,
+        "note": "Public per-share fields are latest TTM coverage (13.12 book and 0.53 EPS at 2026-09) quoted in CNY for this listing; read-only comparison, not FY2025 B2 evidence. The candidate uses the FY2025 CNY annual report."
+      },
+      "publicComparisons": [
+        {
+          "symbol": "SHSE:600016",
+          "file": "public/data/SHSE-600016.json",
+          "sha256": "6d8babe0ae06b925178740082c1edc5bfda172fe2e57eb466119b850ba237278",
+          "usedAsEvidence": false,
+          "publicAsOf": "2026-12-21",
+          "publicCurrency": "¥",
+          "publicPerShareCurrency": "CNY",
+          "publicTtmPeriod": "2026-09",
+          "publicTtmBookValuePerShare": 13.12,
+          "publicTtmEps": 0.53,
+          "publicLatestAnnualPeriod": "2025-12",
+          "publicLatestAnnualBookValuePerShare": 12.9,
+          "publicLatestAnnualEps": 0.64,
+          "note": "Public per-share fields are latest TTM coverage (13.12 book and 0.53 EPS at 2026-09) quoted in CNY for this listing; read-only comparison, not FY2025 B2 evidence. The candidate uses the FY2025 CNY annual report."
+        }
+      ],
+      "b2Bridge": {
+        "schemaVersion": 1,
+        "scope": "parent-common-stockholders",
+        "reviewStatus": "candidate-shadow",
+        "periodEnd": "2025-12-31",
+        "decisionDate": "2026-12-31",
+        "currency": "CNY",
+        "issuer": "中国民生银行股份有限公司",
+        "symbol": "SHSE:600016",
+        "cik": null,
+        "status": "book-complete-tangible-pending",
+        "bookStatus": "complete",
+        "tangibleStatus": "pending-source-scope",
+        "pointEstimateReady": false,
+        "parentEquity": 689637000000,
+        "parentEquityBasis": "reported-parent-equity",
+        "totalEquity": 703197000000,
+        "noncontrollingInterest": 13560000000,
+        "preferredStock": 125000000000,
+        "parentCommonEquity": 564637000000,
+        "parentCommonBookPerShare": 12.8964,
+        "parentCommonBookPerShareRaw": 12.896432388133313,
+        "parentTangibleCommonEquity": null,
+        "parentTangibleBookPerShare": null,
+        "parentTangibleBookPerShareRaw": null,
+        "formulas": {
+          "parentCommonEquity": "parentEquity - preferredStock",
+          "reconciliation": "totalEquity - parentEquity - noncontrollingInterest",
+          "parentTangibleCommonEquity": null,
+          "parentCommonBookPerShare": "parentCommonEquity / shares.count",
+          "parentTangibleBookPerShare": null
+        },
+        "intangibleDeduction": null,
+        "goodwillDeduction": 208000000,
+        "otherClaimsStatus": "none",
+        "unitIssues": [],
+        "factIssues": [],
+        "reconciliation": {
+          "totalEquity": 703197000000,
+          "parentEquity": 689637000000,
+          "noncontrollingInterest": 13560000000,
+          "difference": 0,
+          "status": "reconciled"
+        },
+        "shares": {
+          "asOf": "2025-12-31",
+          "periodEnd": "2025-12-31",
+          "classes": [
+            {
+              "name": "人民币普通股（A股）",
+              "shares": 35462123213,
+              "economicRights": "common",
+              "source": null
+            },
+            {
+              "name": "境外上市外资股（H股）",
+              "shares": 8320295289,
+              "economicRights": "common",
+              "source": null
+            }
+          ],
+          "excludedPreferredClasses": [],
+          "basis": "period-end-outstanding",
+          "source": {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "中国民生银行2025年年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-31",
+            "announcementId": "1225062867",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225062867.PDF",
+            "pdfSha256": "86691c8a6c47b4b2bd918017cdf5227996a2bad71a972dd089630de192ae3e57",
+            "page": 54,
+            "location": "第四章 股份变动及股东情况 — 普通股股份变动情况",
+            "excerpt": "一、有限售条件股份 – – – – – 二、无限售条件股份 43,782,418,502 100.00 – 43,782,418,502 100.00 1、人民币普通股 35,462,123,213 81.00 – 35,462,123,213 81.00 2、境内上市外资股 – – – – – 3、境外上市外资股 8,320,295,289 19.00 – 8,320,295,289 19.00 4、其他 – – – – – 三、普通股股份总数 43,782,418,502 100.00 – 43,782,418,502 100.00 "
+          },
+          "status": "exact",
+          "count": 43782418502,
+          "sourceCount": 43782418502,
+          "split": null,
+          "periodMatched": true,
+          "dateAfterPeriodEnd": false,
+          "dateBeforePeriodEnd": false
+        },
+        "tangibleRange": null,
+        "eps": {
+          "commonNetIncome": 27451000000,
+          "commonNetIncomeDiluted": 27451000000,
+          "dilutedNumeratorSource": "reported-diluted",
+          "weightedAverageBasicShares": 43782000000,
+          "weightedAverageDilutedShares": 43782000000,
+          "reportedBasicEps": 0.63,
+          "reportedDilutedEps": 0.63,
+          "calculatedBasicEps": 0.627,
+          "calculatedDilutedEps": 0.627,
+          "checks": {
+            "basic": {
+              "status": "reconciled",
+              "numerator": 27451000000,
+              "denominator": 43782000000,
+              "reported": 0.63,
+              "calculated": 0.627,
+              "calculatedRaw": 0.6269928281028734,
+              "difference": 0.003,
+              "tolerance": 0.015
+            },
+            "diluted": {
+              "status": "reconciled",
+              "numerator": 27451000000,
+              "denominator": 43782000000,
+              "reported": 0.63,
+              "calculated": 0.627,
+              "calculatedRaw": 0.6269928281028734,
+              "difference": 0.003,
+              "tolerance": 0.015
+            }
+          },
+          "epsFactConflict": false,
+          "status": "reconciled"
+        },
+        "reasons": [
+          "INTANGIBLES_NCI_ALLOCATION_UNVERIFIED"
+        ],
+        "sources": {
+          "parentEquity": {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "中国民生银行2025年年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-31",
+            "announcementId": "1225062867",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225062867.PDF",
+            "pdfSha256": "86691c8a6c47b4b2bd918017cdf5227996a2bad71a972dd089630de192ae3e57",
+            "page": 121,
+            "location": "合并及银行资产负债表 — 股东权益",
+            "excerpt": "股东权益 股本 28 43,782 43,782 43,782 43,782 其他权益工具 125,000 95,000 125,000 95,000 其中：优先股 29 20,000 20,000 20,000 20,000 永续债 30 105,000 75,000 105,000 75,000 资本公积 32 58,141 58,087 57,543 57,498 其他综合收益 47 5,245 7,192 4,531 6,665 盈余公积 33 64,829 61,888 64,829 61,888 一般风险准备 33 101,642 99,279 97,059 95,009 未分配利润 33 290,998 277,631 282,341 269,662 归属于本行股东权益合计 689,637 642,859 675,085 629,504 少数股东权益 34 13,560 13,709 – – 股东权益合计 703,197 656,568 675,085 629,504 负债和股东权益总计 7,832,567 7,814,969 7,593,974 7,571,013 后附财务报表附注为本财务报表的组成部分。 "
+          },
+          "totalEquity": {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "中国民生银行2025年年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-31",
+            "announcementId": "1225062867",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225062867.PDF",
+            "pdfSha256": "86691c8a6c47b4b2bd918017cdf5227996a2bad71a972dd089630de192ae3e57",
+            "page": 121,
+            "location": "合并及银行资产负债表 — 股东权益",
+            "excerpt": "股东权益 股本 28 43,782 43,782 43,782 43,782 其他权益工具 125,000 95,000 125,000 95,000 其中：优先股 29 20,000 20,000 20,000 20,000 永续债 30 105,000 75,000 105,000 75,000 资本公积 32 58,141 58,087 57,543 57,498 其他综合收益 47 5,245 7,192 4,531 6,665 盈余公积 33 64,829 61,888 64,829 61,888 一般风险准备 33 101,642 99,279 97,059 95,009 未分配利润 33 290,998 277,631 282,341 269,662 归属于本行股东权益合计 689,637 642,859 675,085 629,504 少数股东权益 34 13,560 13,709 – – 股东权益合计 703,197 656,568 675,085 629,504 负债和股东权益总计 7,832,567 7,814,969 7,593,974 7,571,013 后附财务报表附注为本财务报表的组成部分。 "
+          },
+          "nci": {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "中国民生银行2025年年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-31",
+            "announcementId": "1225062867",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225062867.PDF",
+            "pdfSha256": "86691c8a6c47b4b2bd918017cdf5227996a2bad71a972dd089630de192ae3e57",
+            "page": 121,
+            "location": "合并及银行资产负债表 — 股东权益",
+            "excerpt": "股东权益 股本 28 43,782 43,782 43,782 43,782 其他权益工具 125,000 95,000 125,000 95,000 其中：优先股 29 20,000 20,000 20,000 20,000 永续债 30 105,000 75,000 105,000 75,000 资本公积 32 58,141 58,087 57,543 57,498 其他综合收益 47 5,245 7,192 4,531 6,665 盈余公积 33 64,829 61,888 64,829 61,888 一般风险准备 33 101,642 99,279 97,059 95,009 未分配利润 33 290,998 277,631 282,341 269,662 归属于本行股东权益合计 689,637 642,859 675,085 629,504 少数股东权益 34 13,560 13,709 – – 股东权益合计 703,197 656,568 675,085 629,504 负债和股东权益总计 7,832,567 7,814,969 7,593,974 7,571,013 后附财务报表附注为本财务报表的组成部分。 "
+          },
+          "preferredStock": {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "中国民生银行2025年年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-31",
+            "announcementId": "1225062867",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225062867.PDF",
+            "pdfSha256": "86691c8a6c47b4b2bd918017cdf5227996a2bad71a972dd089630de192ae3e57",
+            "page": 121,
+            "location": "合并及银行资产负债表 — 股东权益",
+            "excerpt": "股东权益 股本 28 43,782 43,782 43,782 43,782 其他权益工具 125,000 95,000 125,000 95,000 其中：优先股 29 20,000 20,000 20,000 20,000 永续债 30 105,000 75,000 105,000 75,000 资本公积 32 58,141 58,087 57,543 57,498 其他综合收益 47 5,245 7,192 4,531 6,665 盈余公积 33 64,829 61,888 64,829 61,888 一般风险准备 33 101,642 99,279 97,059 95,009 未分配利润 33 290,998 277,631 282,341 269,662 归属于本行股东权益合计 689,637 642,859 675,085 629,504 少数股东权益 34 13,560 13,709 – – 股东权益合计 703,197 656,568 675,085 629,504 负债和股东权益总计 7,832,567 7,814,969 7,593,974 7,571,013 后附财务报表附注为本财务报表的组成部分。 "
+          },
+          "goodwill": {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "中国民生银行2025年年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-31",
+            "announcementId": "1225062867",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225062867.PDF",
+            "pdfSha256": "86691c8a6c47b4b2bd918017cdf5227996a2bad71a972dd089630de192ae3e57",
+            "page": 197,
+            "location": "八 财务报表主要项目附注 — 15 其他资产（商誉）",
+            "excerpt": "(5) 本集团商誉主要来自子公司民银国际，分析如下： 2025年 2024年 年初余额 213 208 汇率变动 (5) 5 年末余额 208 213 于2025年12月31日及2024年12月31日，本集团未对商誉计提减值准备。 "
+          },
+          "intangibles": {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "中国民生银行2025年年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-31",
+            "announcementId": "1225062867",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225062867.PDF",
+            "pdfSha256": "86691c8a6c47b4b2bd918017cdf5227996a2bad71a972dd089630de192ae3e57",
+            "page": 187,
+            "location": "八 财务报表主要项目附注 — 12 无形资产",
+            "excerpt": "12 无形资产 本集团 土地使用权 软件及其他 合计 原值 2024年1月1日 4,646 9,114 13,760 本年增加 70 3,522 3,592 本年减少 (28) (2) (30) 2024年12月31日 4,688 12,634 17,322 本年增加 32 2,682 2,714 本年减少 (148) (133) (281) 2025年12月31日 4,572 15,183 19,755 累计摊销 2024年1月1日 (1,511) (6,384) (7,895) 本年增加 (110) (1,300) (1,410) 本年减少 – 12 12 2024年12月31日 (1,621) (7,672) (9,293) 本年增加 (124) (1,677) (1,801) 本年减少 39 111 150 2025年12月31日 (1,706) (9,238) (10,944) 账面价值 2025年12月31日 2,866 5,945 8,811 2024年12月31日 3,067 4,962 8,029 "
+          },
+          "shares": {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "中国民生银行2025年年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-31",
+            "announcementId": "1225062867",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225062867.PDF",
+            "pdfSha256": "86691c8a6c47b4b2bd918017cdf5227996a2bad71a972dd089630de192ae3e57",
+            "page": 54,
+            "location": "第四章 股份变动及股东情况 — 普通股股份变动情况",
+            "excerpt": "一、有限售条件股份 – – – – – 二、无限售条件股份 43,782,418,502 100.00 – 43,782,418,502 100.00 1、人民币普通股 35,462,123,213 81.00 – 35,462,123,213 81.00 2、境内上市外资股 – – – – – 3、境外上市外资股 8,320,295,289 19.00 – 8,320,295,289 19.00 4、其他 – – – – – 三、普通股股份总数 43,782,418,502 100.00 – 43,782,418,502 100.00 "
+          }
+        }
+      },
+      "validationChecks": {
+        "parentEquity": true,
+        "totalEquity": true,
+        "noncontrollingInterest": true,
+        "preferredStock": true,
+        "preferredShares": true,
+        "perpetualBonds": true,
+        "parentCommonEquity": true,
+        "goodwillComponent": true,
+        "goodwillDeduction": true,
+        "intangiblesComponent": true,
+        "intangibleDeduction": true,
+        "parentTangibleCommonEquity": true,
+        "periodEndShares": true,
+        "weightedAverageBasicShares": true,
+        "weightedAverageDilutedShares": true,
+        "basicNetIncome": true,
+        "dilutedNetIncome": true,
+        "reportedBasicEps": true,
+        "reportedDilutedEps": true,
+        "epsReconciled": true,
+        "reconciliationReconciled": true,
+        "commonBookPerShareRounded": true,
+        "pointEstimateReady": true,
+        "bridgeStatus": true,
+        "gapReasons": true
+      },
+      "decision": "candidate-book-complete-tangible-pending",
+      "resolved": false,
+      "validationFailures": [],
+      "gapReasons": [
+        "INTANGIBLES_NCI_ALLOCATION_UNVERIFIED"
+      ]
+    },
+    {
+      "symbol": "SHSE:601166",
+      "name": "兴业银行",
+      "market": "SHSE",
+      "issuerKey": "SHSE:601166",
+      "issuer": "兴业银行股份有限公司",
+      "listingRole": "A-only-listing",
+      "listings": [
+        {
+          "symbol": "SHSE:601166",
+          "name": "兴业银行",
+          "market": "SHSE",
+          "listingRole": "A-only-listing"
+        }
+      ],
+      "listingSymbols": [
+        "SHSE:601166"
+      ],
+      "usedForPublication": false,
+      "periodEnd": "2025-12-31",
+      "currency": "CNY",
+      "sourceReview": {
+        "status": "candidate-primary-source-reviewed",
+        "reviewedAt": "2026-12-31",
+        "filing": {
+          "form": "annual-report",
+          "announcementId": "1225039240",
+          "filedAt": "2026-03-27",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-03-27/1225039240.PDF",
+          "pdfSha256": "8ad7c2264a38441715cafd485a9214f0c180bc1eb037837bb0403013fadd586c",
+          "periodEnd": "2025-12-31",
+          "pageCount": 348
+        },
+        "sourceCount": 9,
+        "listingCount": 1,
+        "listingSymbols": [
+          "SHSE:601166"
+        ],
+        "allSourcesValidated": true,
+        "b1RecordId": "B1-601166-2026-12-31",
+        "b1Decision": "verified-route",
+        "b1Route": "residual-income",
+        "b1ListingDecisions": {
+          "SHSE:601166": {
+            "decision": "verified-route",
+            "route": "residual-income"
+          }
+        }
+      },
+      "componentMapping": {
+        "preferredStockBasis": "perpetual-only-prior-claim",
+        "preferredStockComposition": [
+          {
+            "name": "优先股",
+            "value": 0
+          },
+          {
+            "name": "永续债",
+            "value": 80000000000
+          }
+        ],
+        "goodwillScope": "consolidated",
+        "intangibleScope": "consolidated",
+        "nciStatus": "reported"
+      },
+      "treasuryShares": {
+        "status": "reported-absent",
+        "value": 0,
+        "unit": "shares",
+        "basis": "no-treasury-share-line",
+        "sources": [
+          {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "兴业银行2025年年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-27",
+            "announcementId": "1225039240",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-27/1225039240.PDF",
+            "pdfSha256": "8ad7c2264a38441715cafd485a9214f0c180bc1eb037837bb0403013fadd586c",
+            "page": 169,
+            "location": "第六章 股份变动及股东情况 — 股份变动情况表",
+            "excerpt": "二、无限售条件流通股份 20,774,308,106 100 – 388,547,090 21,162,855,196 100 三、股份总数 20,774,308,106 100 – 388,547,090 21,162,855,196 100 "
+          },
+          {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "兴业银行2025年年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-27",
+            "announcementId": "1225039240",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-27/1225039240.PDF",
+            "pdfSha256": "8ad7c2264a38441715cafd485a9214f0c180bc1eb037837bb0403013fadd586c",
+            "page": 190,
+            "location": "合并及银行资产负债表（续）— 股东权益",
+            "excerpt": "股东权益 股本 27 21,163 20,774 21,163 20,774 其他权益工具 28 82,612 118,960 82,612 118,960 其中：优先股 – 55,842 – 55,842 永续债 80,000 59,960 80,000 59,960 可转换债券权益成分 2,612 3,158 2,612 3,158 资本公积 29 82,440 74,733 82,798 75,085 其他综合收益 41 3,521 5,561 3,343 5,295 盈余公积 30 10,878 10,684 10,878 10,684 一般风险准备 31 134,490 125,365 123,514 115,054 未分配利润 32 566,612 525,831 522,703 487,115 归属于母公司股东权益合计 901,716 881,908 847,011 832,967 少数股东权益 11,930 11,703 – – 股东权益合计 913,646 893,611 847,011 832,967 负债和股东权益总计 11,094,256 10,507,898 10,779,940 10,211,035 "
+          }
+        ],
+        "note": "The consolidated balance sheet has no treasury-share line; the share table reports total shares equal to unrestricted shares."
+      },
+      "epsEvidence": {
+        "commonNetIncome": 72736000000,
+        "commonNetIncomeDiluted": 73924000000,
+        "weightedAverageBasicShares": 21001000000,
+        "weightedAverageDilutedShares": 23021000000,
+        "reportedBasicEps": 3.46,
+        "reportedDilutedEps": 3.21,
+        "grossNetIncomeAttributableToParent": 77469000000,
+        "preferredShareholderNetIncome": 2597000000,
+        "perpetualBondNetIncome": 2136000000,
+        "convertibleBondInterestAddBack": 1188000000,
+        "basis": "basic-and-diluted-as-reported",
+        "source": {
+          "type": "cninfo-annual-report",
+          "form": "annual-report",
+          "documentTitle": "兴业银行2025年年度报告",
+          "periodEnd": "2025-12-31",
+          "filedAt": "2026-03-27",
+          "announcementId": "1225039240",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-03-27/1225039240.PDF",
+          "pdfSha256": "8ad7c2264a38441715cafd485a9214f0c180bc1eb037837bb0403013fadd586c",
+          "page": 281,
+          "location": "七 财务报表附注 — 42. 每股收益",
+          "excerpt": "42. 每股收益 42.1 基本每股收益 本集团 2025年 2024年 归属于母公司股东当期净利润 77,469 77,205 减：归属于母公司优先股股东的当期净利润 (2,597) (2,793) 减：归属于母公司永续债的当期净利润 (2,136) (1,419) 归属于普通股股东的当期净利润 72,736 72,993 发行在外普通股的加权平均数（百万股） 21,001 20,774 基本每股收益（人民币元） 3.46 3.51 本集团在计算每股收益时，归属于普通股股东的当期净利润未包含本期已宣告发放的优先股股息和永续债利息。 42.2 稀释每股收益 本集团 2025年 2024年 归属于普通股股东的当期净利润 72,736 72,993 加：本年度可转换公司债券的利息费用（税后） 1,188 1,300 本年度用于计算稀释每股收益的净利润 73,924 74,293 发行在外普通股的加权平均数（百万股） 21,001 20,774 加：假定可转换公司债券全部转换为普通股的加权平均数（百万股） 2,020 2,247 用以计算稀释每股收益的当年发行在外普通股的加权平均数（百万股） 23,021 23,021 稀释每股收益（人民币元） 3.21 3.23 "
+        },
+        "note": "Basic common net income is CNY 72,736m (77,469 - preference net income 2,597 - perpetual bond net income 2,136) over 21,001m weighted shares. Diluted net income adds back after-tax convertible bond interest of CNY 1,188m to reach 73,924m over 23,021m weighted shares. Basic and diluted reported EPS are 3.46 and 3.21."
+      },
+      "publicComparison": {
+        "symbol": "SHSE:601166",
+        "file": "public/data/SHSE-601166.json",
+        "sha256": "13cc1e0d7c7cbf2ab19368ec1c0c4d8ae59277035791340a0a1eadd6fa69614c",
+        "usedAsEvidence": false,
+        "publicAsOf": "2026-12-21",
+        "publicCurrency": "¥",
+        "publicPerShareCurrency": "CNY",
+        "publicTtmPeriod": "2026-09",
+        "publicTtmBookValuePerShare": 40.33,
+        "publicTtmEps": 3.36,
+        "publicLatestAnnualPeriod": "2025-12",
+        "publicLatestAnnualBookValuePerShare": 38.83,
+        "publicLatestAnnualEps": 3.44,
+        "note": "Public per-share fields are latest TTM coverage (40.33 book and 3.36 EPS at 2026-09) quoted in CNY for this listing; read-only comparison, not FY2025 B2 evidence. The candidate uses the FY2025 CNY annual report."
+      },
+      "publicComparisons": [
+        {
+          "symbol": "SHSE:601166",
+          "file": "public/data/SHSE-601166.json",
+          "sha256": "13cc1e0d7c7cbf2ab19368ec1c0c4d8ae59277035791340a0a1eadd6fa69614c",
+          "usedAsEvidence": false,
+          "publicAsOf": "2026-12-21",
+          "publicCurrency": "¥",
+          "publicPerShareCurrency": "CNY",
+          "publicTtmPeriod": "2026-09",
+          "publicTtmBookValuePerShare": 40.33,
+          "publicTtmEps": 3.36,
+          "publicLatestAnnualPeriod": "2025-12",
+          "publicLatestAnnualBookValuePerShare": 38.83,
+          "publicLatestAnnualEps": 3.44,
+          "note": "Public per-share fields are latest TTM coverage (40.33 book and 3.36 EPS at 2026-09) quoted in CNY for this listing; read-only comparison, not FY2025 B2 evidence. The candidate uses the FY2025 CNY annual report."
+        }
+      ],
+      "b2Bridge": {
+        "schemaVersion": 1,
+        "scope": "parent-common-stockholders",
+        "reviewStatus": "candidate-shadow",
+        "periodEnd": "2025-12-31",
+        "decisionDate": "2026-12-31",
+        "currency": "CNY",
+        "issuer": "兴业银行股份有限公司",
+        "symbol": "SHSE:601166",
+        "cik": null,
+        "status": "book-complete-tangible-pending",
+        "bookStatus": "complete",
+        "tangibleStatus": "pending-source-scope",
+        "pointEstimateReady": false,
+        "parentEquity": 901716000000,
+        "parentEquityBasis": "reported-parent-equity",
+        "totalEquity": 913646000000,
+        "noncontrollingInterest": 11930000000,
+        "preferredStock": 80000000000,
+        "parentCommonEquity": 821716000000,
+        "parentCommonBookPerShare": 38.8282,
+        "parentCommonBookPerShareRaw": 38.82822012387595,
+        "parentTangibleCommonEquity": null,
+        "parentTangibleBookPerShare": null,
+        "parentTangibleBookPerShareRaw": null,
+        "formulas": {
+          "parentCommonEquity": "parentEquity - preferredStock",
+          "reconciliation": "totalEquity - parentEquity - noncontrollingInterest",
+          "parentTangibleCommonEquity": null,
+          "parentCommonBookPerShare": "parentCommonEquity / shares.count",
+          "parentTangibleBookPerShare": null
+        },
+        "intangibleDeduction": null,
+        "goodwillDeduction": null,
+        "otherClaimsStatus": "none",
+        "unitIssues": [],
+        "factIssues": [],
+        "reconciliation": {
+          "totalEquity": 913646000000,
+          "parentEquity": 901716000000,
+          "noncontrollingInterest": 11930000000,
+          "difference": 0,
+          "status": "reconciled"
+        },
+        "shares": {
+          "asOf": "2025-12-31",
+          "periodEnd": "2025-12-31",
+          "classes": [
+            {
+              "name": "人民币普通股（A股）",
+              "shares": 21162855196,
+              "economicRights": "common",
+              "source": null
+            }
+          ],
+          "excludedPreferredClasses": [],
+          "basis": "period-end-outstanding",
+          "source": {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "兴业银行2025年年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-27",
+            "announcementId": "1225039240",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-27/1225039240.PDF",
+            "pdfSha256": "8ad7c2264a38441715cafd485a9214f0c180bc1eb037837bb0403013fadd586c",
+            "page": 169,
+            "location": "第六章 股份变动及股东情况 — 股份变动情况表",
+            "excerpt": "二、无限售条件流通股份 20,774,308,106 100 – 388,547,090 21,162,855,196 100 三、股份总数 20,774,308,106 100 – 388,547,090 21,162,855,196 100 "
+          },
+          "status": "exact",
+          "count": 21162855196,
+          "sourceCount": 21162855196,
+          "split": null,
+          "periodMatched": true,
+          "dateAfterPeriodEnd": false,
+          "dateBeforePeriodEnd": false
+        },
+        "tangibleRange": null,
+        "eps": {
+          "commonNetIncome": 72736000000,
+          "commonNetIncomeDiluted": 73924000000,
+          "dilutedNumeratorSource": "reported-diluted",
+          "weightedAverageBasicShares": 21001000000,
+          "weightedAverageDilutedShares": 23021000000,
+          "reportedBasicEps": 3.46,
+          "reportedDilutedEps": 3.21,
+          "calculatedBasicEps": 3.4635,
+          "calculatedDilutedEps": 3.2112,
+          "checks": {
+            "basic": {
+              "status": "reconciled",
+              "numerator": 72736000000,
+              "denominator": 21001000000,
+              "reported": 3.46,
+              "calculated": 3.4635,
+              "calculatedRaw": 3.4634541212323224,
+              "difference": 0.0035,
+              "tolerance": 0.0173
+            },
+            "diluted": {
+              "status": "reconciled",
+              "numerator": 73924000000,
+              "denominator": 23021000000,
+              "reported": 3.21,
+              "calculated": 3.2112,
+              "calculatedRaw": 3.2111550323617566,
+              "difference": 0.0012,
+              "tolerance": 0.0161
+            }
+          },
+          "epsFactConflict": false,
+          "status": "reconciled"
+        },
+        "reasons": [
+          "GOODWILL_NCI_ALLOCATION_UNVERIFIED",
+          "INTANGIBLES_NCI_ALLOCATION_UNVERIFIED"
+        ],
+        "sources": {
+          "parentEquity": {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "兴业银行2025年年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-27",
+            "announcementId": "1225039240",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-27/1225039240.PDF",
+            "pdfSha256": "8ad7c2264a38441715cafd485a9214f0c180bc1eb037837bb0403013fadd586c",
+            "page": 190,
+            "location": "合并及银行资产负债表（续）— 股东权益",
+            "excerpt": "股东权益 股本 27 21,163 20,774 21,163 20,774 其他权益工具 28 82,612 118,960 82,612 118,960 其中：优先股 – 55,842 – 55,842 永续债 80,000 59,960 80,000 59,960 可转换债券权益成分 2,612 3,158 2,612 3,158 资本公积 29 82,440 74,733 82,798 75,085 其他综合收益 41 3,521 5,561 3,343 5,295 盈余公积 30 10,878 10,684 10,878 10,684 一般风险准备 31 134,490 125,365 123,514 115,054 未分配利润 32 566,612 525,831 522,703 487,115 归属于母公司股东权益合计 901,716 881,908 847,011 832,967 少数股东权益 11,930 11,703 – – 股东权益合计 913,646 893,611 847,011 832,967 负债和股东权益总计 11,094,256 10,507,898 10,779,940 10,211,035 "
+          },
+          "totalEquity": {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "兴业银行2025年年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-27",
+            "announcementId": "1225039240",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-27/1225039240.PDF",
+            "pdfSha256": "8ad7c2264a38441715cafd485a9214f0c180bc1eb037837bb0403013fadd586c",
+            "page": 190,
+            "location": "合并及银行资产负债表（续）— 股东权益",
+            "excerpt": "股东权益 股本 27 21,163 20,774 21,163 20,774 其他权益工具 28 82,612 118,960 82,612 118,960 其中：优先股 – 55,842 – 55,842 永续债 80,000 59,960 80,000 59,960 可转换债券权益成分 2,612 3,158 2,612 3,158 资本公积 29 82,440 74,733 82,798 75,085 其他综合收益 41 3,521 5,561 3,343 5,295 盈余公积 30 10,878 10,684 10,878 10,684 一般风险准备 31 134,490 125,365 123,514 115,054 未分配利润 32 566,612 525,831 522,703 487,115 归属于母公司股东权益合计 901,716 881,908 847,011 832,967 少数股东权益 11,930 11,703 – – 股东权益合计 913,646 893,611 847,011 832,967 负债和股东权益总计 11,094,256 10,507,898 10,779,940 10,211,035 "
+          },
+          "nci": {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "兴业银行2025年年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-27",
+            "announcementId": "1225039240",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-27/1225039240.PDF",
+            "pdfSha256": "8ad7c2264a38441715cafd485a9214f0c180bc1eb037837bb0403013fadd586c",
+            "page": 190,
+            "location": "合并及银行资产负债表（续）— 股东权益",
+            "excerpt": "股东权益 股本 27 21,163 20,774 21,163 20,774 其他权益工具 28 82,612 118,960 82,612 118,960 其中：优先股 – 55,842 – 55,842 永续债 80,000 59,960 80,000 59,960 可转换债券权益成分 2,612 3,158 2,612 3,158 资本公积 29 82,440 74,733 82,798 75,085 其他综合收益 41 3,521 5,561 3,343 5,295 盈余公积 30 10,878 10,684 10,878 10,684 一般风险准备 31 134,490 125,365 123,514 115,054 未分配利润 32 566,612 525,831 522,703 487,115 归属于母公司股东权益合计 901,716 881,908 847,011 832,967 少数股东权益 11,930 11,703 – – 股东权益合计 913,646 893,611 847,011 832,967 负债和股东权益总计 11,094,256 10,507,898 10,779,940 10,211,035 "
+          },
+          "preferredStock": {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "兴业银行2025年年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-27",
+            "announcementId": "1225039240",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-27/1225039240.PDF",
+            "pdfSha256": "8ad7c2264a38441715cafd485a9214f0c180bc1eb037837bb0403013fadd586c",
+            "page": 190,
+            "location": "合并及银行资产负债表（续）— 股东权益",
+            "excerpt": "股东权益 股本 27 21,163 20,774 21,163 20,774 其他权益工具 28 82,612 118,960 82,612 118,960 其中：优先股 – 55,842 – 55,842 永续债 80,000 59,960 80,000 59,960 可转换债券权益成分 2,612 3,158 2,612 3,158 资本公积 29 82,440 74,733 82,798 75,085 其他综合收益 41 3,521 5,561 3,343 5,295 盈余公积 30 10,878 10,684 10,878 10,684 一般风险准备 31 134,490 125,365 123,514 115,054 未分配利润 32 566,612 525,831 522,703 487,115 归属于母公司股东权益合计 901,716 881,908 847,011 832,967 少数股东权益 11,930 11,703 – – 股东权益合计 913,646 893,611 847,011 832,967 负债和股东权益总计 11,094,256 10,507,898 10,779,940 10,211,035 "
+          },
+          "goodwill": {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "兴业银行2025年年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-27",
+            "announcementId": "1225039240",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-27/1225039240.PDF",
+            "pdfSha256": "8ad7c2264a38441715cafd485a9214f0c180bc1eb037837bb0403013fadd586c",
+            "page": 253,
+            "location": "七 财务报表附注 — 13. 商誉",
+            "excerpt": "13. 商誉 兴业国际信托有限公司 本集团 2025年 1月1日 本年增加 本年减少 2025年 12月31日 账面原值 532 – – 532 减值准备 – – – – 账面价值 532 – – 532 商誉来自于本集团2011年2月收购兴业国际信托有限公司，以及兴业国际信托有限公司2015年3月增持兴业期货有限公司。 "
+          },
+          "intangibles": {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "兴业银行2025年年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-27",
+            "announcementId": "1225039240",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-27/1225039240.PDF",
+            "pdfSha256": "8ad7c2264a38441715cafd485a9214f0c180bc1eb037837bb0403013fadd586c",
+            "page": 188,
+            "location": "合并及银行资产负债表 — 无形资产与商誉",
+            "excerpt": "无形资产 1,059 1,122 927 1,006 商誉 13 532 532 – –"
+          },
+          "shares": {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "兴业银行2025年年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-27",
+            "announcementId": "1225039240",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-27/1225039240.PDF",
+            "pdfSha256": "8ad7c2264a38441715cafd485a9214f0c180bc1eb037837bb0403013fadd586c",
+            "page": 169,
+            "location": "第六章 股份变动及股东情况 — 股份变动情况表",
+            "excerpt": "二、无限售条件流通股份 20,774,308,106 100 – 388,547,090 21,162,855,196 100 三、股份总数 20,774,308,106 100 – 388,547,090 21,162,855,196 100 "
+          }
+        }
+      },
+      "validationChecks": {
+        "parentEquity": true,
+        "totalEquity": true,
+        "noncontrollingInterest": true,
+        "preferredStock": true,
+        "preferredShares": true,
+        "perpetualBonds": true,
+        "parentCommonEquity": true,
+        "goodwillComponent": true,
+        "goodwillDeduction": true,
+        "intangiblesComponent": true,
+        "intangibleDeduction": true,
+        "parentTangibleCommonEquity": true,
+        "periodEndShares": true,
+        "weightedAverageBasicShares": true,
+        "weightedAverageDilutedShares": true,
+        "basicNetIncome": true,
+        "dilutedNetIncome": true,
+        "reportedBasicEps": true,
+        "reportedDilutedEps": true,
+        "epsReconciled": true,
+        "reconciliationReconciled": true,
+        "commonBookPerShareRounded": true,
+        "pointEstimateReady": true,
+        "bridgeStatus": true,
+        "gapReasons": true
+      },
+      "decision": "candidate-book-complete-tangible-pending",
+      "resolved": false,
+      "validationFailures": [],
+      "gapReasons": [
+        "GOODWILL_NCI_ALLOCATION_UNVERIFIED",
+        "INTANGIBLES_NCI_ALLOCATION_UNVERIFIED"
+      ]
+    },
+    {
+      "symbol": "SHSE:600000",
+      "name": "浦发银行",
+      "market": "SHSE",
+      "issuerKey": "SHSE:600000",
+      "issuer": "上海浦东发展银行股份有限公司",
+      "listingRole": "A-only-listing",
+      "listings": [
+        {
+          "symbol": "SHSE:600000",
+          "name": "浦发银行",
+          "market": "SHSE",
+          "listingRole": "A-only-listing"
+        }
+      ],
+      "listingSymbols": [
+        "SHSE:600000"
+      ],
+      "usedForPublication": false,
+      "periodEnd": "2025-12-31",
+      "currency": "CNY",
+      "sourceReview": {
+        "status": "candidate-primary-source-reviewed",
+        "reviewedAt": "2026-12-31",
+        "filing": {
+          "form": "annual-report",
+          "announcementId": "1225062336",
+          "filedAt": "2026-03-31",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225062336.PDF",
+          "pdfSha256": "e4d1cff0461c0ef24d26551ca68e31ad323a1b3eadd8a3c03f00feada364de22",
+          "periodEnd": "2025-12-31",
+          "pageCount": 454
+        },
+        "sourceCount": 11,
+        "listingCount": 1,
+        "listingSymbols": [
+          "SHSE:600000"
+        ],
+        "allSourcesValidated": true,
+        "b1RecordId": "B1-600000-2026-12-31",
+        "b1Decision": "verified-route",
+        "b1Route": "residual-income",
+        "b1ListingDecisions": {
+          "SHSE:600000": {
+            "decision": "verified-route",
+            "route": "residual-income"
+          }
+        }
+      },
+      "componentMapping": {
+        "preferredStockBasis": "other-equity-instruments",
+        "preferredStockComposition": [
+          {
+            "name": "优先股",
+            "value": 29920000000
+          },
+          {
+            "name": "永续债",
+            "value": 49999000000
+          }
+        ],
+        "goodwillScope": "consolidated",
+        "intangibleScope": "consolidated",
+        "nciStatus": "reported"
+      },
+      "treasuryShares": {
+        "status": "reported-absent",
+        "value": 0,
+        "unit": "shares",
+        "basis": "no-treasury-share-line",
+        "sources": [
+          {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "上海浦东发展银行股份有限公司2025年年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-31",
+            "announcementId": "1225062336",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225062336.PDF",
+            "pdfSha256": "e4d1cff0461c0ef24d26551ca68e31ad323a1b3eadd8a3c03f00feada364de22",
+            "page": 133,
+            "location": "第六章 股份变动及股东情况 — 股份变动情况表",
+            "excerpt": "普通股股份总数 29,352,178,302 100.00 +3,953,659,998 - 33,305,838,300 100.00 注：公司可转债“浦发转债”于2020 年5 月6 日进入转股期，并于2025 年10 月27 日到期。报告期内转股3,953,659,998 股，报告 期末公司普通股总股本增至33,305,838,300 股，相关注册资本金的变更尚需报请国家金融监督管理总局核准。 "
+          },
+          {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "上海浦东发展银行股份有限公司2025年年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-31",
+            "announcementId": "1225062336",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225062336.PDF",
+            "pdfSha256": "e4d1cff0461c0ef24d26551ca68e31ad323a1b3eadd8a3c03f00feada364de22",
+            "page": 159,
+            "location": "合并资产负债表（续）— 股东权益",
+            "excerpt": "股东权益 股本 五、26 33,306 29,352 33,306 29,352 其他权益工具 五、27 79,919 82,701 79,919 82,701 资本公积 五、28 134,461 81,921 134,276 81,719 其他综合收益 五、29 6,039 13,036 5,551 12,345 盈余公积 五、30 196,551 192,222 196,551 192,222 一般风险准备 五、31 115,675 106,696 111,024 102,500 未分配利润 五、32 250,963 230,401 228,226 210,531 归属于母公司股东 权益合计 816,914 736,329 788,853 711,370 少数股东权益 7,516 8,452 - - 股东权益合计 824,430 744,781 788,853 711,370 ------------------ ------------------ ------------------ ------------------ 负债及股东权益合计 10,081,746 9,461,880 9,746,607 9,140,807 "
+          }
+        ],
+        "note": "The consolidated balance sheet has no treasury-share line and the share table reports total shares equal to unrestricted shares."
+      },
+      "epsEvidence": {
+        "commonNetIncome": 46280000000,
+        "commonNetIncomeDiluted": 47369000000,
+        "weightedAverageBasicShares": 30422000000,
+        "weightedAverageDilutedShares": 33316000000,
+        "reportedBasicEps": 1.52,
+        "reportedDilutedEps": 1.42,
+        "grossNetIncomeAttributableToParent": 50017000000,
+        "preferredShareholderNetIncome": 1362000000,
+        "perpetualBondInterest": 2375000000,
+        "convertibleBondInterestAddBack": 1089000000,
+        "basis": "basic-and-diluted-as-reported",
+        "source": {
+          "type": "cninfo-annual-report",
+          "form": "annual-report",
+          "documentTitle": "上海浦东发展银行股份有限公司2025年年度报告",
+          "periodEnd": "2025-12-31",
+          "filedAt": "2026-03-31",
+          "announcementId": "1225062336",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225062336.PDF",
+          "pdfSha256": "e4d1cff0461c0ef24d26551ca68e31ad323a1b3eadd8a3c03f00feada364de22",
+          "page": 256,
+          "location": "财务报表附注 — 41 每股收益",
+          "excerpt": "41 每股收益 (1) 基本每股收益 基本每股收益以归属于母公司普通股股东的净利润除以本行发行在外普通股的加权平均 数计算。优先股的转股特征使得本行存在或有可发行普通股。截至2025 年12 月31 日， 转股的触发事件并未发生，因此报告期间优先股的转股特征对本年的基本及稀释每股收 益的计算没有影响。 本集团 2025 年 2024 年 归属于母公司股东本年净利润 50,017 45,257 减：归属于母公司优先股股东的当年净利润 (1,362) (1,559) 支付无固定期限资本债利息 (2,375) (3,794) 归属于母公司普通股股东的当年净利润 46,280 39,904 本行发行在外普通股股本的加权平均数 (百万股) 30,422 29,352 基本每股收益 (人民币元) 1.52 1.36 (2) 稀释每股收益 本年度稀释每股收益基于本行2019 年公开发行的人民币500 亿元可转换公司债券在当期 期初转换为普通股的假设，以调整可转换公司债券当期计提的利息费用后归属于本行普 通股股东的净利润除以本行在假设条件下发行在外的普通股加权平均数计算。 本集团 2025 年 2024 年 归属于母公司普通股股东的当年净利润 46,280 39,904 加：本年可转换公司债券的利息费用 (税后) 1,089 1,530 本年用于计算稀释每股收益的净利润 47,369 41,434 本行发行在外普通股股本的加权平均数 (百万股) 30,422 29,352 加：假定可转换公司债券全部转换为普通股的 加权平均数 (百万股) 2,894 3,776 用以计算稀释每股收益的当年发行在外普通股的 加权平均数 (百万股) 33,316 33,128 稀释每股收益 (人民币元) 1.42 1.25"
+        },
+        "note": "Basic common net income is CNY 46,280m (50,017 - preference shareholder net income 1,362 - perpetual bond interest 2,375) over 30,422m weighted shares. Diluted net income adds back after-tax convertible bond interest of CNY 1,089m to reach 47,369m over 33,316m weighted shares. Basic and diluted reported EPS are 1.52 and 1.42."
+      },
+      "publicComparison": {
+        "symbol": "SHSE:600000",
+        "file": "public/data/SHSE-600000.json",
+        "sha256": "36ed7327eed8ca5b99a8ecccfd40f2bfccf789c6314fb06b29527b488487d3aa",
+        "usedAsEvidence": false,
+        "publicAsOf": "2026-12-21",
+        "publicCurrency": "¥",
+        "publicPerShareCurrency": "CNY",
+        "publicTtmPeriod": "2026-09",
+        "publicTtmBookValuePerShare": 22.8,
+        "publicTtmEps": 1.41,
+        "publicLatestAnnualPeriod": "2025-12",
+        "publicLatestAnnualBookValuePerShare": 22.13,
+        "publicLatestAnnualEps": 1.53,
+        "note": "Public per-share fields are latest TTM coverage (22.8 book and 1.41 EPS at 2026-09) quoted in CNY for this listing; read-only comparison, not FY2025 B2 evidence. The candidate uses the FY2025 CNY annual report."
+      },
+      "publicComparisons": [
+        {
+          "symbol": "SHSE:600000",
+          "file": "public/data/SHSE-600000.json",
+          "sha256": "36ed7327eed8ca5b99a8ecccfd40f2bfccf789c6314fb06b29527b488487d3aa",
+          "usedAsEvidence": false,
+          "publicAsOf": "2026-12-21",
+          "publicCurrency": "¥",
+          "publicPerShareCurrency": "CNY",
+          "publicTtmPeriod": "2026-09",
+          "publicTtmBookValuePerShare": 22.8,
+          "publicTtmEps": 1.41,
+          "publicLatestAnnualPeriod": "2025-12",
+          "publicLatestAnnualBookValuePerShare": 22.13,
+          "publicLatestAnnualEps": 1.53,
+          "note": "Public per-share fields are latest TTM coverage (22.8 book and 1.41 EPS at 2026-09) quoted in CNY for this listing; read-only comparison, not FY2025 B2 evidence. The candidate uses the FY2025 CNY annual report."
+        }
+      ],
+      "b2Bridge": {
+        "schemaVersion": 1,
+        "scope": "parent-common-stockholders",
+        "reviewStatus": "candidate-shadow",
+        "periodEnd": "2025-12-31",
+        "decisionDate": "2026-12-31",
+        "currency": "CNY",
+        "issuer": "上海浦东发展银行股份有限公司",
+        "symbol": "SHSE:600000",
+        "cik": null,
+        "status": "book-complete-tangible-pending",
+        "bookStatus": "complete",
+        "tangibleStatus": "pending-source-scope",
+        "pointEstimateReady": false,
+        "parentEquity": 816914000000,
+        "parentEquityBasis": "reported-parent-equity",
+        "totalEquity": 824430000000,
+        "noncontrollingInterest": 7516000000,
+        "preferredStock": 79919000000,
+        "parentCommonEquity": 736995000000,
+        "parentCommonBookPerShare": 22.1281,
+        "parentCommonBookPerShareRaw": 22.128102387382334,
+        "parentTangibleCommonEquity": null,
+        "parentTangibleBookPerShare": null,
+        "parentTangibleBookPerShareRaw": null,
+        "formulas": {
+          "parentCommonEquity": "parentEquity - preferredStock",
+          "reconciliation": "totalEquity - parentEquity - noncontrollingInterest",
+          "parentTangibleCommonEquity": null,
+          "parentCommonBookPerShare": "parentCommonEquity / shares.count",
+          "parentTangibleBookPerShare": null
+        },
+        "intangibleDeduction": null,
+        "goodwillDeduction": null,
+        "otherClaimsStatus": "none",
+        "unitIssues": [],
+        "factIssues": [],
+        "reconciliation": {
+          "totalEquity": 824430000000,
+          "parentEquity": 816914000000,
+          "noncontrollingInterest": 7516000000,
+          "difference": 0,
+          "status": "reconciled"
+        },
+        "shares": {
+          "asOf": "2025-12-31",
+          "periodEnd": "2025-12-31",
+          "classes": [
+            {
+              "name": "人民币普通股（A股）",
+              "shares": 33305838300,
+              "economicRights": "common",
+              "source": null
+            }
+          ],
+          "excludedPreferredClasses": [],
+          "basis": "period-end-outstanding",
+          "source": {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "上海浦东发展银行股份有限公司2025年年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-31",
+            "announcementId": "1225062336",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225062336.PDF",
+            "pdfSha256": "e4d1cff0461c0ef24d26551ca68e31ad323a1b3eadd8a3c03f00feada364de22",
+            "page": 133,
+            "location": "第六章 股份变动及股东情况 — 股份变动情况表",
+            "excerpt": "普通股股份总数 29,352,178,302 100.00 +3,953,659,998 - 33,305,838,300 100.00 注：公司可转债“浦发转债”于2020 年5 月6 日进入转股期，并于2025 年10 月27 日到期。报告期内转股3,953,659,998 股，报告 期末公司普通股总股本增至33,305,838,300 股，相关注册资本金的变更尚需报请国家金融监督管理总局核准。 "
+          },
+          "status": "exact",
+          "count": 33305838300,
+          "sourceCount": 33305838300,
+          "split": null,
+          "periodMatched": true,
+          "dateAfterPeriodEnd": false,
+          "dateBeforePeriodEnd": false
+        },
+        "tangibleRange": null,
+        "eps": {
+          "commonNetIncome": 46280000000,
+          "commonNetIncomeDiluted": 47369000000,
+          "dilutedNumeratorSource": "reported-diluted",
+          "weightedAverageBasicShares": 30422000000,
+          "weightedAverageDilutedShares": 33316000000,
+          "reportedBasicEps": 1.52,
+          "reportedDilutedEps": 1.42,
+          "calculatedBasicEps": 1.5213,
+          "calculatedDilutedEps": 1.4218,
+          "checks": {
+            "basic": {
+              "status": "reconciled",
+              "numerator": 46280000000,
+              "denominator": 30422000000,
+              "reported": 1.52,
+              "calculated": 1.5213,
+              "calculatedRaw": 1.521267503780159,
+              "difference": 0.0013,
+              "tolerance": 0.015
+            },
+            "diluted": {
+              "status": "reconciled",
+              "numerator": 47369000000,
+              "denominator": 33316000000,
+              "reported": 1.42,
+              "calculated": 1.4218,
+              "calculatedRaw": 1.4218093408572459,
+              "difference": 0.0018,
+              "tolerance": 0.015
+            }
+          },
+          "epsFactConflict": false,
+          "status": "reconciled"
+        },
+        "reasons": [
+          "GOODWILL_NCI_ALLOCATION_UNVERIFIED",
+          "INTANGIBLES_NCI_ALLOCATION_UNVERIFIED"
+        ],
+        "sources": {
+          "parentEquity": {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "上海浦东发展银行股份有限公司2025年年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-31",
+            "announcementId": "1225062336",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225062336.PDF",
+            "pdfSha256": "e4d1cff0461c0ef24d26551ca68e31ad323a1b3eadd8a3c03f00feada364de22",
+            "page": 159,
+            "location": "合并资产负债表（续）— 股东权益",
+            "excerpt": "股东权益 股本 五、26 33,306 29,352 33,306 29,352 其他权益工具 五、27 79,919 82,701 79,919 82,701 资本公积 五、28 134,461 81,921 134,276 81,719 其他综合收益 五、29 6,039 13,036 5,551 12,345 盈余公积 五、30 196,551 192,222 196,551 192,222 一般风险准备 五、31 115,675 106,696 111,024 102,500 未分配利润 五、32 250,963 230,401 228,226 210,531 归属于母公司股东 权益合计 816,914 736,329 788,853 711,370 少数股东权益 7,516 8,452 - - 股东权益合计 824,430 744,781 788,853 711,370 ------------------ ------------------ ------------------ ------------------ 负债及股东权益合计 10,081,746 9,461,880 9,746,607 9,140,807 "
+          },
+          "totalEquity": {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "上海浦东发展银行股份有限公司2025年年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-31",
+            "announcementId": "1225062336",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225062336.PDF",
+            "pdfSha256": "e4d1cff0461c0ef24d26551ca68e31ad323a1b3eadd8a3c03f00feada364de22",
+            "page": 159,
+            "location": "合并资产负债表（续）— 股东权益",
+            "excerpt": "股东权益 股本 五、26 33,306 29,352 33,306 29,352 其他权益工具 五、27 79,919 82,701 79,919 82,701 资本公积 五、28 134,461 81,921 134,276 81,719 其他综合收益 五、29 6,039 13,036 5,551 12,345 盈余公积 五、30 196,551 192,222 196,551 192,222 一般风险准备 五、31 115,675 106,696 111,024 102,500 未分配利润 五、32 250,963 230,401 228,226 210,531 归属于母公司股东 权益合计 816,914 736,329 788,853 711,370 少数股东权益 7,516 8,452 - - 股东权益合计 824,430 744,781 788,853 711,370 ------------------ ------------------ ------------------ ------------------ 负债及股东权益合计 10,081,746 9,461,880 9,746,607 9,140,807 "
+          },
+          "nci": {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "上海浦东发展银行股份有限公司2025年年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-31",
+            "announcementId": "1225062336",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225062336.PDF",
+            "pdfSha256": "e4d1cff0461c0ef24d26551ca68e31ad323a1b3eadd8a3c03f00feada364de22",
+            "page": 159,
+            "location": "合并资产负债表（续）— 股东权益",
+            "excerpt": "股东权益 股本 五、26 33,306 29,352 33,306 29,352 其他权益工具 五、27 79,919 82,701 79,919 82,701 资本公积 五、28 134,461 81,921 134,276 81,719 其他综合收益 五、29 6,039 13,036 5,551 12,345 盈余公积 五、30 196,551 192,222 196,551 192,222 一般风险准备 五、31 115,675 106,696 111,024 102,500 未分配利润 五、32 250,963 230,401 228,226 210,531 归属于母公司股东 权益合计 816,914 736,329 788,853 711,370 少数股东权益 7,516 8,452 - - 股东权益合计 824,430 744,781 788,853 711,370 ------------------ ------------------ ------------------ ------------------ 负债及股东权益合计 10,081,746 9,461,880 9,746,607 9,140,807 "
+          },
+          "preferredStock": {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "上海浦东发展银行股份有限公司2025年年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-31",
+            "announcementId": "1225062336",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225062336.PDF",
+            "pdfSha256": "e4d1cff0461c0ef24d26551ca68e31ad323a1b3eadd8a3c03f00feada364de22",
+            "page": 159,
+            "location": "合并资产负债表（续）— 股东权益",
+            "excerpt": "股东权益 股本 五、26 33,306 29,352 33,306 29,352 其他权益工具 五、27 79,919 82,701 79,919 82,701 资本公积 五、28 134,461 81,921 134,276 81,719 其他综合收益 五、29 6,039 13,036 5,551 12,345 盈余公积 五、30 196,551 192,222 196,551 192,222 一般风险准备 五、31 115,675 106,696 111,024 102,500 未分配利润 五、32 250,963 230,401 228,226 210,531 归属于母公司股东 权益合计 816,914 736,329 788,853 711,370 少数股东权益 7,516 8,452 - - 股东权益合计 824,430 744,781 788,853 711,370 ------------------ ------------------ ------------------ ------------------ 负债及股东权益合计 10,081,746 9,461,880 9,746,607 9,140,807 "
+          },
+          "goodwill": {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "上海浦东发展银行股份有限公司2025年年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-31",
+            "announcementId": "1225062336",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225062336.PDF",
+            "pdfSha256": "e4d1cff0461c0ef24d26551ca68e31ad323a1b3eadd8a3c03f00feada364de22",
+            "page": 226,
+            "location": "财务报表附注 — 11 无形资产（本行）及 12 商誉",
+            "excerpt": "本行 土地使用权 软件及其他 合计 原值 2024 年1 月1 日 6,797 10,241 17,038 本年增加 14 1,057 1,071 本年处置 - - - 2024 年12 月31 日 6,811 11,298 18,109 本年增加 - 895 895 本年处置 - (3) (3) 2025 年12 月31 日 6,811 12,190 19,001 ------------------- ------------------- ------------------- 累计摊销 2024 年1 月1 日 (1,146) (8,428) (9,574) 本年摊销 (176) (1,242) (1,418) 本年处置 - - - 2024 年12 月31 日 (1,322) (9,670) (10,992) 本年摊销 (176) (1,098) (1,274) 本年处置 - 2 2 2025 年12 月31 日 (1,498) (10,766) (12,264) ------------------- ------------------- ------------------- 账面价值 2025 年12 月31 日 5,313 1,424 6,737 2024 年12 月31 日 5,489 1,628 7,117 12 商誉 2025 年 12 月31 日 2024 年 12 月31 日 商誉 - 上海信托 5,351 5,351 减：减值准备 - - 合计 5,351 5,351 该商誉由本行于2016 年3 月发行普通股收购上海信托97.33%的股权产生。"
+          },
+          "intangibles": {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "上海浦东发展银行股份有限公司2025年年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-31",
+            "announcementId": "1225062336",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225062336.PDF",
+            "pdfSha256": "e4d1cff0461c0ef24d26551ca68e31ad323a1b3eadd8a3c03f00feada364de22",
+            "page": 225,
+            "location": "财务报表附注 — 11 无形资产（本集团）",
+            "excerpt": "11 无形资产 本集团 土地使用权 软件及其他 品牌及特许 经营权 合计 原值 2024 年1 月1 日 6,800 11,044 2,236 20,080 本年增加 14 1,255 - 1,269 本年处置 - (3) - (3) 2024 年12 月31 日 6,814 12,296 2,236 21,346 本年增加 - 1,112 - 1,112 本年处置 - (9) - (9) 2025 年12 月31 日 6,814 13,399 2,236 22,449 ---------------- ---------------- ---------------- ---------------- 累计摊销 2024 年1 月1 日 (1,148) (9,165) - (10,313) 本年摊销 (176) (1,274) - (1,450) 本年处置 - 1 - 1 2024 年12 月31 日 (1,324) (10,438) - (11,762) 本年摊销 (176) (1,301) - (1,477) 本年处置 - 7 - 7 2025 年12 月31 日 (1,500) (11,732) - (13,232) ---------------- ---------------- ---------------- ---------------- 账面价值 2025 年12 月31 日 5,314 1,667 2,236 9,217 2024 年12 月31 日 5,490 1,858 2,236 9,584 "
+          },
+          "shares": {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "上海浦东发展银行股份有限公司2025年年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-31",
+            "announcementId": "1225062336",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225062336.PDF",
+            "pdfSha256": "e4d1cff0461c0ef24d26551ca68e31ad323a1b3eadd8a3c03f00feada364de22",
+            "page": 133,
+            "location": "第六章 股份变动及股东情况 — 股份变动情况表",
+            "excerpt": "普通股股份总数 29,352,178,302 100.00 +3,953,659,998 - 33,305,838,300 100.00 注：公司可转债“浦发转债”于2020 年5 月6 日进入转股期，并于2025 年10 月27 日到期。报告期内转股3,953,659,998 股，报告 期末公司普通股总股本增至33,305,838,300 股，相关注册资本金的变更尚需报请国家金融监督管理总局核准。 "
+          }
+        }
+      },
+      "validationChecks": {
+        "parentEquity": true,
+        "totalEquity": true,
+        "noncontrollingInterest": true,
+        "preferredStock": true,
+        "preferredShares": true,
+        "perpetualBonds": true,
+        "parentCommonEquity": true,
+        "goodwillComponent": true,
+        "goodwillDeduction": true,
+        "intangiblesComponent": true,
+        "intangibleDeduction": true,
+        "parentTangibleCommonEquity": true,
+        "periodEndShares": true,
+        "weightedAverageBasicShares": true,
+        "weightedAverageDilutedShares": true,
+        "basicNetIncome": true,
+        "dilutedNetIncome": true,
+        "reportedBasicEps": true,
+        "reportedDilutedEps": true,
+        "epsReconciled": true,
+        "reconciliationReconciled": true,
+        "commonBookPerShareRounded": true,
+        "pointEstimateReady": true,
+        "bridgeStatus": true,
+        "gapReasons": true
+      },
+      "decision": "candidate-book-complete-tangible-pending",
+      "resolved": false,
+      "validationFailures": [],
+      "gapReasons": [
+        "GOODWILL_NCI_ALLOCATION_UNVERIFIED",
+        "INTANGIBLES_NCI_ALLOCATION_UNVERIFIED"
+      ]
+    },
+    {
+      "symbol": "SHSE:600036",
+      "name": "招商银行",
+      "market": "SHSE",
+      "issuerKey": "SHSE:600036",
+      "issuer": "招商银行股份有限公司",
+      "listingRole": "A-only-listing",
+      "listings": [
+        {
+          "symbol": "SHSE:600036",
+          "name": "招商银行",
+          "market": "SHSE",
+          "listingRole": "A-only-listing"
+        }
+      ],
+      "listingSymbols": [
+        "SHSE:600036"
+      ],
+      "usedForPublication": false,
+      "periodEnd": "2025-12-31",
+      "currency": "CNY",
+      "sourceReview": {
+        "status": "candidate-primary-source-reviewed",
+        "reviewedAt": "2026-12-31",
+        "filing": {
+          "form": "annual-report",
+          "announcementId": "1225047590",
+          "filedAt": "2026-03-28",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225047590.PDF",
+          "pdfSha256": "abe612a273468072b176dd51ea460c1e1596f8ca729cbc6db3fa28ba9a57ea79",
+          "periodEnd": "2025-12-31",
+          "pageCount": 350
+        },
+        "sourceCount": 11,
+        "listingCount": 1,
+        "listingSymbols": [
+          "SHSE:600036"
+        ],
+        "allSourcesValidated": true,
+        "b1RecordId": "B1-600036-2026-12-31",
+        "b1Decision": "verified-route",
+        "b1Route": "residual-income",
+        "b1ListingDecisions": {
+          "SHSE:600036": {
+            "decision": "verified-route",
+            "route": "residual-income"
+          }
+        }
+      },
+      "componentMapping": {
+        "preferredStockBasis": "other-equity-instruments",
+        "preferredStockComposition": [
+          {
+            "name": "优先股",
+            "value": 27468000000
+          },
+          {
+            "name": "永续债",
+            "value": 149989000000
+          }
+        ],
+        "goodwillScope": "consolidated",
+        "intangibleScope": "consolidated",
+        "nciStatus": "reported"
+      },
+      "treasuryShares": {
+        "status": "reported-absent",
+        "value": 0,
+        "unit": "shares",
+        "basis": "reported-no-inventory-shares",
+        "sources": [
+          {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "招商银行股份有限公司2025年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-28",
+            "announcementId": "1225047590",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225047590.PDF",
+            "pdfSha256": "abe612a273468072b176dd51ea460c1e1596f8ca729cbc6db3fa28ba9a57ea79",
+            "page": 108,
+            "location": "第六章 重要事项 — 买卖或回购本公司上市证券",
+            "excerpt": "6.5 买卖或回购本公司上市证券 报告期内，本公司及子公司均未购买、出售或回购本公司任何上市证券（包括库存股份）。 截至报告期末，本公司无库存股份。"
+          },
+          {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "招商银行股份有限公司2025年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-28",
+            "announcementId": "1225047590",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225047590.PDF",
+            "pdfSha256": "abe612a273468072b176dd51ea460c1e1596f8ca729cbc6db3fa28ba9a57ea79",
+            "page": 128,
+            "location": "合并资产负债表（续）— 股东权益",
+            "excerpt": "股东权益 股本 35 25,220 25,220 其他权益工具 177,457 180,446 其中：优先股 36(a) 27,468 27,468 永续债 36(b) 149,989 152,978 资本公积 37 65,409 65,429 其他综合收益 38 25,230 43,257 盈余公积 39 136,270 122,652 一般风险准备 40 163,481 154,932 未分配利润 41(c) 679,808 634,078 其中：建议分配利润 41(b) 25,296 50,440 归属于本行股东权益合计 1,272,875 1,226,014 少数股东权益 8,024 7,461 其中：普通股少数股东权益 8,024 7,461 股东权益合计 1,280,899 1,233,475 "
+          }
+        ],
+        "note": "The bank states it did not purchase, sell or repurchase any listed securities (including inventory shares) during 2025 and had no inventory shares at period-end."
+      },
+      "epsEvidence": {
+        "commonNetIncome": 143874000000,
+        "commonNetIncomeDiluted": 143874000000,
+        "weightedAverageBasicShares": 25220000000,
+        "weightedAverageDilutedShares": 25220000000,
+        "reportedBasicEps": 5.7,
+        "reportedDilutedEps": 5.7,
+        "grossNetIncomeAttributableToParent": 150181000000,
+        "preferredShareholderNetIncome": 996000000,
+        "perpetualBondInvestorNetIncome": 5311000000,
+        "basis": "basic-and-diluted-as-reported",
+        "source": {
+          "type": "cninfo-annual-report",
+          "form": "annual-report",
+          "documentTitle": "招商银行股份有限公司2025年度报告",
+          "periodEnd": "2025-12-31",
+          "filedAt": "2026-03-28",
+          "announcementId": "1225047590",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225047590.PDF",
+          "pdfSha256": "abe612a273468072b176dd51ea460c1e1596f8ca729cbc6db3fa28ba9a57ea79",
+          "page": 249,
+          "location": "财务报表附注 — 53. 每股收益及净资产收益率",
+          "excerpt": "53. 每股收益及净资产收益率 本集团按照证监会的《公开发行证券的公司信息披露编报规则第9号—— 净资产收益率和每股收益的计算及披 露》 （2010年修订）计算的每股收益及净资产收益率如下： 附注 2025年 2024年 归属于本行股东的净利润 150,181 148,391 减：归属于本行优先股股东的净利润 (996) (996) 归属于本行永续债投资者的净利润 (5,311) (4,585) 归属于本行普通股股东的净利润 143,874 142,810 减：影响本行普通股股东净利润的非经常性损益 64 (174) (380) 扣除非经常性损益后归属于本行普通股股东的净利润 143,700 142,430 每股收益： 加权平均普通股股本数（百万股） 25,220 25,220 归属于本行普通股股东的基本和稀释每股收益（人民币元） 5.70 5.66 扣除非经常性损益后归属于本行普通股股东的 基本和稀释每股收益（人民币元） 5.70 5.65 净资产收益率： 归属于本行普通股股东的加权平均净资产 1,070,493 985,746 归属于本行普通股股东的加权平均净资产收益率(%) 13.44 14.49 扣除非经常性损益后归属于本行普通股股东的 加权平均净资产收益率(%) 13.42 14.45 本行于2017年发行了非累积型优先股，于2020年、2021年、2023年、2024年及2025年分别发行了非累积型的 永续债。计算普通股每股收益、净资产收益率时，归属于本行股东的净利润中已扣除当期宣告发放的优先股股利 及永续债利息。 优先股的转股特征使得本行存在或有可能发行普通股。截至2025年12月31日及2024年12月31日止年度，转股 的触发事件并未发生，优先股的转股特征对2025年度及2024年度基本及稀释每股收益的计算没有影响。 本行发行的非累积型永续债不存在转股条款。"
+        },
+        "note": "Net income attributable to the bank is CNY 150,181m; subtracting preference shareholder net income of 996 and perpetual bond investor net income of 5,311 gives CNY 143,874m to ordinary shareholders. Weighted average ordinary shares are 25,220m and basic/diluted EPS are both 5.70."
+      },
+      "publicComparison": {
+        "symbol": "SHSE:600036",
+        "file": "public/data/SHSE-600036.json",
+        "sha256": "3b62dda9fc32102bd6b7647282ac39c2d6ced332df091fc32c4b72b74bb121a6",
+        "usedAsEvidence": false,
+        "publicAsOf": "2026-12-21",
+        "publicCurrency": "¥",
+        "publicPerShareCurrency": "CNY",
+        "publicTtmPeriod": "2026-09",
+        "publicTtmBookValuePerShare": 46.87,
+        "publicTtmEps": 5.84,
+        "publicLatestAnnualPeriod": "2025-12",
+        "publicLatestAnnualBookValuePerShare": 43.43,
+        "publicLatestAnnualEps": 5.7,
+        "note": "Public per-share fields are latest TTM coverage (46.87 book and 5.84 EPS at 2026-09) quoted in CNY for this listing; read-only comparison, not FY2025 B2 evidence. The candidate uses the FY2025 CNY annual report."
+      },
+      "publicComparisons": [
+        {
+          "symbol": "SHSE:600036",
+          "file": "public/data/SHSE-600036.json",
+          "sha256": "3b62dda9fc32102bd6b7647282ac39c2d6ced332df091fc32c4b72b74bb121a6",
+          "usedAsEvidence": false,
+          "publicAsOf": "2026-12-21",
+          "publicCurrency": "¥",
+          "publicPerShareCurrency": "CNY",
+          "publicTtmPeriod": "2026-09",
+          "publicTtmBookValuePerShare": 46.87,
+          "publicTtmEps": 5.84,
+          "publicLatestAnnualPeriod": "2025-12",
+          "publicLatestAnnualBookValuePerShare": 43.43,
+          "publicLatestAnnualEps": 5.7,
+          "note": "Public per-share fields are latest TTM coverage (46.87 book and 5.84 EPS at 2026-09) quoted in CNY for this listing; read-only comparison, not FY2025 B2 evidence. The candidate uses the FY2025 CNY annual report."
+        }
+      ],
+      "b2Bridge": {
+        "schemaVersion": 1,
+        "scope": "parent-common-stockholders",
+        "reviewStatus": "candidate-shadow",
+        "periodEnd": "2025-12-31",
+        "decisionDate": "2026-12-31",
+        "currency": "CNY",
+        "issuer": "招商银行股份有限公司",
+        "symbol": "SHSE:600036",
+        "cik": null,
+        "status": "book-complete-tangible-pending",
+        "bookStatus": "complete",
+        "tangibleStatus": "pending-source-scope",
+        "pointEstimateReady": false,
+        "parentEquity": 1272875000000,
+        "parentEquityBasis": "reported-parent-equity",
+        "totalEquity": 1280899000000,
+        "noncontrollingInterest": 8024000000,
+        "preferredStock": 177457000000,
+        "parentCommonEquity": 1095418000000,
+        "parentCommonBookPerShare": 43.4348,
+        "parentCommonBookPerShareRaw": 43.434762342738736,
+        "parentTangibleCommonEquity": null,
+        "parentTangibleBookPerShare": null,
+        "parentTangibleBookPerShareRaw": null,
+        "formulas": {
+          "parentCommonEquity": "parentEquity - preferredStock",
+          "reconciliation": "totalEquity - parentEquity - noncontrollingInterest",
+          "parentTangibleCommonEquity": null,
+          "parentCommonBookPerShare": "parentCommonEquity / shares.count",
+          "parentTangibleBookPerShare": null
+        },
+        "intangibleDeduction": null,
+        "goodwillDeduction": null,
+        "otherClaimsStatus": "none",
+        "unitIssues": [],
+        "factIssues": [],
+        "reconciliation": {
+          "totalEquity": 1280899000000,
+          "parentEquity": 1272875000000,
+          "noncontrollingInterest": 8024000000,
+          "difference": 0,
+          "status": "reconciled"
+        },
+        "shares": {
+          "asOf": "2025-12-31",
+          "periodEnd": "2025-12-31",
+          "classes": [
+            {
+              "name": "人民币普通股（A股）",
+              "shares": 20628944429,
+              "economicRights": "common",
+              "source": null
+            },
+            {
+              "name": "境外上市外资股（H股）",
+              "shares": 4590901172,
+              "economicRights": "common",
+              "source": null
+            }
+          ],
+          "excludedPreferredClasses": [],
+          "basis": "period-end-outstanding",
+          "source": {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "招商银行股份有限公司2025年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-28",
+            "announcementId": "1225047590",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225047590.PDF",
+            "pdfSha256": "abe612a273468072b176dd51ea460c1e1596f8ca729cbc6db3fa28ba9a57ea79",
+            "page": 114,
+            "location": "第七章 股份变动及股东情况 — 股份变动情况表",
+            "excerpt": "股份变动及股东情况 股份变动及股东情况 7.1 报告期内本公司普通股股份变动情况 2024年12月31日 报告期内 变动数量 2025年12月31日 数量（股） 比例(%) （股） 数量（股） 比例(%) 1. 有限售条件股份 – – – – – 2. 无限售条件股份 25,219,845,601 100.00 – 25,219,845,601 100.00 (1) 人民币普通股（A股） 20,628,944,429 81.80 – 20,628,944,429 81.80 (2) 境内上市外资股 – – – – – (3) 境外上市外资股（H股） 4,590,901,172 18.20 – 4,590,901,172 18.20 (4) 其他 – – – – – 3. 股份总数 25,219,845,601 100.00 – 25,219,845,601 100.00 "
+          },
+          "status": "exact",
+          "count": 25219845601,
+          "sourceCount": 25219845601,
+          "split": null,
+          "periodMatched": true,
+          "dateAfterPeriodEnd": false,
+          "dateBeforePeriodEnd": false
+        },
+        "tangibleRange": null,
+        "eps": {
+          "commonNetIncome": 143874000000,
+          "commonNetIncomeDiluted": 143874000000,
+          "dilutedNumeratorSource": "reported-diluted",
+          "weightedAverageBasicShares": 25220000000,
+          "weightedAverageDilutedShares": 25220000000,
+          "reportedBasicEps": 5.7,
+          "reportedDilutedEps": 5.7,
+          "calculatedBasicEps": 5.7048,
+          "calculatedDilutedEps": 5.7048,
+          "checks": {
+            "basic": {
+              "status": "reconciled",
+              "numerator": 143874000000,
+              "denominator": 25220000000,
+              "reported": 5.7,
+              "calculated": 5.7048,
+              "calculatedRaw": 5.704758128469469,
+              "difference": 0.0048,
+              "tolerance": 0.0285
+            },
+            "diluted": {
+              "status": "reconciled",
+              "numerator": 143874000000,
+              "denominator": 25220000000,
+              "reported": 5.7,
+              "calculated": 5.7048,
+              "calculatedRaw": 5.704758128469469,
+              "difference": 0.0048,
+              "tolerance": 0.0285
+            }
+          },
+          "epsFactConflict": false,
+          "status": "reconciled"
+        },
+        "reasons": [
+          "GOODWILL_NCI_ALLOCATION_UNVERIFIED",
+          "INTANGIBLES_NCI_ALLOCATION_UNVERIFIED"
+        ],
+        "sources": {
+          "parentEquity": {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "招商银行股份有限公司2025年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-28",
+            "announcementId": "1225047590",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225047590.PDF",
+            "pdfSha256": "abe612a273468072b176dd51ea460c1e1596f8ca729cbc6db3fa28ba9a57ea79",
+            "page": 128,
+            "location": "合并资产负债表（续）— 股东权益",
+            "excerpt": "股东权益 股本 35 25,220 25,220 其他权益工具 177,457 180,446 其中：优先股 36(a) 27,468 27,468 永续债 36(b) 149,989 152,978 资本公积 37 65,409 65,429 其他综合收益 38 25,230 43,257 盈余公积 39 136,270 122,652 一般风险准备 40 163,481 154,932 未分配利润 41(c) 679,808 634,078 其中：建议分配利润 41(b) 25,296 50,440 归属于本行股东权益合计 1,272,875 1,226,014 少数股东权益 8,024 7,461 其中：普通股少数股东权益 8,024 7,461 股东权益合计 1,280,899 1,233,475 "
+          },
+          "totalEquity": {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "招商银行股份有限公司2025年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-28",
+            "announcementId": "1225047590",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225047590.PDF",
+            "pdfSha256": "abe612a273468072b176dd51ea460c1e1596f8ca729cbc6db3fa28ba9a57ea79",
+            "page": 128,
+            "location": "合并资产负债表（续）— 股东权益",
+            "excerpt": "股东权益 股本 35 25,220 25,220 其他权益工具 177,457 180,446 其中：优先股 36(a) 27,468 27,468 永续债 36(b) 149,989 152,978 资本公积 37 65,409 65,429 其他综合收益 38 25,230 43,257 盈余公积 39 136,270 122,652 一般风险准备 40 163,481 154,932 未分配利润 41(c) 679,808 634,078 其中：建议分配利润 41(b) 25,296 50,440 归属于本行股东权益合计 1,272,875 1,226,014 少数股东权益 8,024 7,461 其中：普通股少数股东权益 8,024 7,461 股东权益合计 1,280,899 1,233,475 "
+          },
+          "nci": {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "招商银行股份有限公司2025年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-28",
+            "announcementId": "1225047590",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225047590.PDF",
+            "pdfSha256": "abe612a273468072b176dd51ea460c1e1596f8ca729cbc6db3fa28ba9a57ea79",
+            "page": 128,
+            "location": "合并资产负债表（续）— 股东权益",
+            "excerpt": "股东权益 股本 35 25,220 25,220 其他权益工具 177,457 180,446 其中：优先股 36(a) 27,468 27,468 永续债 36(b) 149,989 152,978 资本公积 37 65,409 65,429 其他综合收益 38 25,230 43,257 盈余公积 39 136,270 122,652 一般风险准备 40 163,481 154,932 未分配利润 41(c) 679,808 634,078 其中：建议分配利润 41(b) 25,296 50,440 归属于本行股东权益合计 1,272,875 1,226,014 少数股东权益 8,024 7,461 其中：普通股少数股东权益 8,024 7,461 股东权益合计 1,280,899 1,233,475 "
+          },
+          "preferredStock": {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "招商银行股份有限公司2025年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-28",
+            "announcementId": "1225047590",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225047590.PDF",
+            "pdfSha256": "abe612a273468072b176dd51ea460c1e1596f8ca729cbc6db3fa28ba9a57ea79",
+            "page": 128,
+            "location": "合并资产负债表（续）— 股东权益",
+            "excerpt": "股东权益 股本 35 25,220 25,220 其他权益工具 177,457 180,446 其中：优先股 36(a) 27,468 27,468 永续债 36(b) 149,989 152,978 资本公积 37 65,409 65,429 其他综合收益 38 25,230 43,257 盈余公积 39 136,270 122,652 一般风险准备 40 163,481 154,932 未分配利润 41(c) 679,808 634,078 其中：建议分配利润 41(b) 25,296 50,440 归属于本行股东权益合计 1,272,875 1,226,014 少数股东权益 8,024 7,461 其中：普通股少数股东权益 8,024 7,461 股东权益合计 1,280,899 1,233,475 "
+          },
+          "goodwill": {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "招商银行股份有限公司2025年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-28",
+            "announcementId": "1225047590",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225047590.PDF",
+            "pdfSha256": "abe612a273468072b176dd51ea460c1e1596f8ca729cbc6db3fa28ba9a57ea79",
+            "page": 211,
+            "location": "财务报表附注 — 20. 商誉",
+            "excerpt": "20. 商誉 2024年 12月31日 本年增加 本年减少 2025年 12月31日 招商永隆银行（注(i)） 10,177 – – 10,177 招商基金（注(ii)） 355 – – 355 招银网络科技（注(iii)） 1 – – 1 合计 10,533 – – 10,533 减：减值准备－招商永隆银行 (579) – – (579) 净额 9,954 – – 9,954 注： (i) 于2008年9月30日本行取得招商永隆银行53.12%的股权。于购买日，招商永隆银行可辨认净资产的公允价值为人民币12,898百万元， 其中本行占人民币6,851百万元，其低于合并成本的差额人民币10,177百万元确认为商誉。招商永隆银行详细信息参见附注14(a)。 (ii) 于2013年11月28日本行取得招商基金55.00%的股权。于购买日，招商基金可辩认净资产的公允价值为人民币752百万元，其中本行 占人民币414百万元，其低于合并成本人民币769百万元的差额人民币355百万元确认为商誉。招商基金详细信息参见附注14(a)。 (iii) 招银国际于2015年4月1日取得招银网络科技（深圳）有限公司(“招银网络科技”)100%的股权。于购买日，招银网络科技的可辨认净资 产为人民币3百万元，其低于合并成本的差额人民币1百万元确认为商誉。 "
+          },
+          "intangibles": {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "招商银行股份有限公司2025年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-28",
+            "announcementId": "1225047590",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225047590.PDF",
+            "pdfSha256": "abe612a273468072b176dd51ea460c1e1596f8ca729cbc6db3fa28ba9a57ea79",
+            "page": 209,
+            "location": "财务报表附注 — 19. 无形资产（本集团）",
+            "excerpt": "19. 无形资产 本集团 土地使用权 软件及其他 核心存款 合计 成本／评估值： 2025年1月1日 5,947 10,753 1,246 17,946 本年购入 56 191 – 247 出售／报废 – (44) – (44) 汇率变动 (11) (8) (56) (75) 2025年12月31日 5,992 10,892 1,190 18,074 累计摊销： 2025年1月1日 1,737 9,041 720 11,498 本年摊销（附注49） 183 399 42 624 出售／报废 – (44) – (44) 汇率变动 (6) (8) (32) (46) 2025年12月31日 1,914 9,388 730 12,032 减值准备： 2025年1月1日 – 42 – 42 2025年12月31日 – 42 – 42 账面净值： 2025年12月31日 4,078 1,462 460 6,000 2025年1月1日 4,210 1,670 526 6,406 本集团 土地使用权 软件及其他 核心存款 合计 成本／评估值： 2024年1月1日 6,002 10,577 1,203 17,782 本年购入 – 194 – 194 出售／报废 (61) (22) – (83) 汇率变动 6 4 43 53 2024年12月31日 5,947 10,753 1,246 17,946 累计摊销： 2024年1月1日 1,557 8,418 653 10,628 本年摊销（附注49） 182 636 44 862 出售／报废 (2) (20) – (22) 汇率变动 – 7 23 30 2024年12月31日 1,737 9,041 720 11,498 减值准备： 2024年1月1日 59 – – 59 本年计提 – 42 – 42 出售／报废 (59) – – (59) 2024年12月31日 – 42 – 42 账面净值： 2024年12月31日 4,210 1,670 526 6,406 2024年1月1日 4,386 2,159 550 7,095"
+          },
+          "shares": {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "招商银行股份有限公司2025年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-28",
+            "announcementId": "1225047590",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225047590.PDF",
+            "pdfSha256": "abe612a273468072b176dd51ea460c1e1596f8ca729cbc6db3fa28ba9a57ea79",
+            "page": 114,
+            "location": "第七章 股份变动及股东情况 — 股份变动情况表",
+            "excerpt": "股份变动及股东情况 股份变动及股东情况 7.1 报告期内本公司普通股股份变动情况 2024年12月31日 报告期内 变动数量 2025年12月31日 数量（股） 比例(%) （股） 数量（股） 比例(%) 1. 有限售条件股份 – – – – – 2. 无限售条件股份 25,219,845,601 100.00 – 25,219,845,601 100.00 (1) 人民币普通股（A股） 20,628,944,429 81.80 – 20,628,944,429 81.80 (2) 境内上市外资股 – – – – – (3) 境外上市外资股（H股） 4,590,901,172 18.20 – 4,590,901,172 18.20 (4) 其他 – – – – – 3. 股份总数 25,219,845,601 100.00 – 25,219,845,601 100.00 "
+          }
+        }
+      },
+      "validationChecks": {
+        "parentEquity": true,
+        "totalEquity": true,
+        "noncontrollingInterest": true,
+        "preferredStock": true,
+        "preferredShares": true,
+        "perpetualBonds": true,
+        "parentCommonEquity": true,
+        "goodwillComponent": true,
+        "goodwillDeduction": true,
+        "intangiblesComponent": true,
+        "intangibleDeduction": true,
+        "parentTangibleCommonEquity": true,
+        "periodEndShares": true,
+        "weightedAverageBasicShares": true,
+        "weightedAverageDilutedShares": true,
+        "basicNetIncome": true,
+        "dilutedNetIncome": true,
+        "reportedBasicEps": true,
+        "reportedDilutedEps": true,
+        "epsReconciled": true,
+        "reconciliationReconciled": true,
+        "commonBookPerShareRounded": true,
+        "pointEstimateReady": true,
+        "bridgeStatus": true,
+        "gapReasons": true
+      },
+      "decision": "candidate-book-complete-tangible-pending",
+      "resolved": false,
+      "validationFailures": [],
+      "gapReasons": [
+        "GOODWILL_NCI_ALLOCATION_UNVERIFIED",
+        "INTANGIBLES_NCI_ALLOCATION_UNVERIFIED"
+      ]
+    },
+    {
+      "symbol": "SHSE:601288",
+      "name": "农业银行",
+      "market": "SHSE",
+      "issuerKey": "XL:ABC",
+      "issuer": "中国农业银行股份有限公司",
+      "listingRole": "A-listing-of-A/H-issuer",
+      "listings": [
+        {
+          "symbol": "HKSE:01288",
+          "name": "农业银行",
+          "market": "HKSE",
+          "listingRole": "H-listing-of-A/H-issuer"
+        },
+        {
+          "symbol": "SHSE:601288",
+          "name": "农业银行",
+          "market": "SHSE",
+          "listingRole": "A-listing-of-A/H-issuer"
+        }
+      ],
+      "listingSymbols": [
+        "HKSE:01288",
+        "SHSE:601288"
+      ],
+      "usedForPublication": false,
+      "periodEnd": "2025-12-31",
+      "currency": "CNY",
+      "sourceReview": {
+        "status": "candidate-primary-source-reviewed",
+        "reviewedAt": "2026-12-31",
+        "filing": {
+          "form": "annual-report",
+          "announcementId": "1225056196",
+          "filedAt": "2026-03-31",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225056196.PDF",
+          "pdfSha256": "9353f9a05d9cdf19cabef785e4c633fbd29ab63e7933dcd3c472ca02bc691d83",
+          "periodEnd": "2025-12-31",
+          "pageCount": 418
+        },
+        "sourceCount": 7,
+        "listingCount": 2,
+        "listingSymbols": [
+          "HKSE:01288",
+          "SHSE:601288"
+        ],
+        "allSourcesValidated": true,
+        "b1RecordId": "B1-601288-2026-12-31",
+        "b1Decision": "verified-route",
+        "b1Route": "residual-income",
+        "b1ListingDecisions": {
+          "HKSE:01288": {
+            "decision": "verified-route",
+            "route": "residual-income"
+          },
+          "SHSE:601288": {
+            "decision": "verified-route",
+            "route": "residual-income"
+          }
+        }
+      },
+      "componentMapping": {
+        "preferredStockBasis": "other-equity-instruments",
+        "preferredStockComposition": [
+          {
+            "name": "优先股",
+            "value": 80000000000
+          },
+          {
+            "name": "永续债",
+            "value": 390000000000
+          }
+        ],
+        "goodwillScope": "consolidated",
+        "intangibleScope": "consolidated",
+        "nciStatus": "reported"
+      },
+      "treasuryShares": {
+        "status": "reported-absent",
+        "value": 0,
+        "unit": "shares",
+        "basis": "reported-no-inventory-shares",
+        "sources": [
+          {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "农业银行2025年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-31",
+            "announcementId": "1225056196",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225056196.PDF",
+            "pdfSha256": "9353f9a05d9cdf19cabef785e4c633fbd29ab63e7933dcd3c472ca02bc691d83",
+            "page": 127,
+            "location": "第八章 董事会报告 — 股本及公众持股量、股份的买卖或赎回",
+            "excerpt": "股本及公众持股量 截至2025 年12 月31 日，本行普通股总股本349,983,033,873 股（其中A 股 319,244,210,777 股，H 股30,738,823,096 股）。截至本年度报告公布之日，本行具有足够的 公众持股量，符合香港上市规则对公众持股量的最低要求及在本行上市时香港联合交易所所 授予的豁免。 股份的买卖或赎回 截至2025 年12 月31 日止年度，本行及子公司均未购买、出售或赎回本行的任何上市 股份（包括出售库存股份）。截至报告期末，本行及子公司并无持有库存股份。 "
+          },
+          {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "农业银行2025年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-31",
+            "announcementId": "1225056196",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225056196.PDF",
+            "pdfSha256": "9353f9a05d9cdf19cabef785e4c633fbd29ab63e7933dcd3c472ca02bc691d83",
+            "page": 160,
+            "location": "合并资产负债表和资产负债表 — 股东权益",
+            "excerpt": "普通股股本 26 349,983 349,983 349,983 349,983 其他权益工具 27 470,000 500,000 470,000 500,000 其中：优先股 80,000 80,000 80,000 80,000 永续债 390,000 420,000 390,000 420,000 资本公积 28 173,426 173,419 173,203 173,215 其他综合收益 29 69,956 81,816 73,286 84,447 盈余公积 30 330,932 301,841 327,093 298,981 一般风险准备 31 570,282 532,991 561,213 524,641 未分配利润 32 1,272,603 1,150,758 1,238,739 1,125,207 归属于母公司股东权益合计 3,237,182 3,090,808 3,193,517 3,056,474 少数股东权益 6,189 6,465 - - 股东权益合计 3,243,371 3,097,273 3,193,517 3,056,474 负债和股东权益总计 48,784,674 43,238,135 48,379,564 42,868,003 "
+          }
+        ],
+        "note": "The bank states it did not purchase, sell or redeem any listed shares (including inventory shares) during 2025 and held no inventory shares at period-end."
+      },
+      "epsEvidence": {
+        "commonNetIncome": 273956000000,
+        "commonNetIncomeDiluted": 273956000000,
+        "weightedAverageBasicShares": 349983000000,
+        "weightedAverageDilutedShares": 349983000000,
+        "reportedBasicEps": 0.78,
+        "reportedDilutedEps": 0.78,
+        "grossNetIncomeAttributableToParent": 291041000000,
+        "otherEquityHolderNetIncome": 17085000000,
+        "basis": "basic-and-diluted-as-reported",
+        "source": {
+          "type": "cninfo-annual-report",
+          "form": "annual-report",
+          "documentTitle": "农业银行2025年度报告",
+          "periodEnd": "2025-12-31",
+          "filedAt": "2026-03-31",
+          "announcementId": "1225056196",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225056196.PDF",
+          "pdfSha256": "9353f9a05d9cdf19cabef785e4c633fbd29ab63e7933dcd3c472ca02bc691d83",
+          "page": 294,
+          "location": "财务报表附注 — 44. 每股收益",
+          "excerpt": "44. 每股收益 2025 年 2024 年 归属于母公司股东的当年净利润 291,041 282,083 减：归属于母公司其他权益持有者的当年净利润 (17,085) (19,283) 归属于母公司普通股股东的当年净利润 273,956 262,800 当年发行在外普通股股数的加权平均数 (百万股) 349,983 349,983 基本及稀释每股收益 (人民币元) 0.78 0.75 于2015 年度和2014 年度，本行分别发行了两期非累积型优先股，其具体条款于附注七、27 其他权益工具中予以披露。 于2025 年3 月3 日和2025 年10 月27 日，本行宣告发放2024 年－2025 年优先股股息共计 人民币35.84 亿元。 截至2025 年12 月31 日和2024 年12 月31 日，本行发行的非累积型无固定期限资本债券具 体条款于附注七、27 其他权益工具中予以披露。 于2025 年度，本行宣告发放非累积型无固定期限资本债券利息共计人民币135.01 亿元，其利 息发放于附注七、32 未分配利润中披露。 计算2025 年度普通股基本每股收益时，已在归属于本行普通股股东的净利润中扣除了当年宣 告发放的优先股股利和无固定期限资本债券利息共计人民币170.85 亿元 (2024 年：宣告发放 的优先股股利和无固定期限资本债券利息共计人民币192.83 亿元) 。 "
+        },
+        "note": "Net income attributable to the parent is CNY 291,041m; subtracting net income attributable to other equity holders of 17,085 gives CNY 273,956m to ordinary shareholders. Weighted average ordinary shares are 349,983m and basic/diluted EPS are both 0.78."
+      },
+      "publicComparison": {
+        "symbol": "SHSE:601288",
+        "file": "public/data/SHSE-601288.json",
+        "sha256": "1207cb85cf99fbc9c2d983fa102bde3e18c347fcfd77cfa16ee262e2fe52b328",
+        "usedAsEvidence": false,
+        "publicAsOf": "2026-12-21",
+        "publicCurrency": "¥",
+        "publicPerShareCurrency": "CNY",
+        "publicTtmPeriod": "2026-09",
+        "publicTtmBookValuePerShare": 8.2765,
+        "publicTtmEps": 0.84,
+        "publicLatestAnnualPeriod": "2025-12",
+        "publicLatestAnnualBookValuePerShare": 7.91,
+        "publicLatestAnnualEps": 0.78,
+        "note": "Public per-share fields are latest TTM coverage (8.2765 book and 0.84 EPS at 2026-09) quoted in CNY for this listing; read-only comparison, not FY2025 B2 evidence. The candidate uses the FY2025 CNY annual report."
+      },
+      "publicComparisons": [
+        {
+          "symbol": "HKSE:01288",
+          "file": "public/data/HKSE-01288.json",
+          "sha256": "75eba51b56dabe30a44b37bddd6eee996803ff0690a7568e34a3f58ef7fdd3c3",
+          "usedAsEvidence": false,
+          "publicAsOf": "2026-12-21",
+          "publicCurrency": "HK$",
+          "publicPerShareCurrency": "HKD",
+          "publicTtmPeriod": "2026-09",
+          "publicTtmBookValuePerShare": 9.6736,
+          "publicTtmEps": 1.0243,
+          "publicLatestAnnualPeriod": "2025-12",
+          "publicLatestAnnualBookValuePerShare": 9.2412,
+          "publicLatestAnnualEps": 0.9117,
+          "note": "Public per-share fields are latest TTM coverage (9.6736 book and 1.0243 EPS at 2026-09) quoted in HKD for this listing; read-only comparison, not FY2025 B2 evidence. The candidate uses the FY2025 CNY annual report."
+        },
+        {
+          "symbol": "SHSE:601288",
+          "file": "public/data/SHSE-601288.json",
+          "sha256": "1207cb85cf99fbc9c2d983fa102bde3e18c347fcfd77cfa16ee262e2fe52b328",
+          "usedAsEvidence": false,
+          "publicAsOf": "2026-12-21",
+          "publicCurrency": "¥",
+          "publicPerShareCurrency": "CNY",
+          "publicTtmPeriod": "2026-09",
+          "publicTtmBookValuePerShare": 8.2765,
+          "publicTtmEps": 0.84,
+          "publicLatestAnnualPeriod": "2025-12",
+          "publicLatestAnnualBookValuePerShare": 7.91,
+          "publicLatestAnnualEps": 0.78,
+          "note": "Public per-share fields are latest TTM coverage (8.2765 book and 0.84 EPS at 2026-09) quoted in CNY for this listing; read-only comparison, not FY2025 B2 evidence. The candidate uses the FY2025 CNY annual report."
+        }
+      ],
+      "b2Bridge": {
+        "schemaVersion": 1,
+        "scope": "parent-common-stockholders",
+        "reviewStatus": "candidate-shadow",
+        "periodEnd": "2025-12-31",
+        "decisionDate": "2026-12-31",
+        "currency": "CNY",
+        "issuer": "中国农业银行股份有限公司",
+        "symbol": "SHSE:601288",
+        "cik": null,
+        "status": "book-complete-tangible-pending",
+        "bookStatus": "complete",
+        "tangibleStatus": "pending-source-scope",
+        "pointEstimateReady": false,
+        "parentEquity": 3237182000000,
+        "parentEquityBasis": "reported-parent-equity",
+        "totalEquity": 3243371000000,
+        "noncontrollingInterest": 6189000000,
+        "preferredStock": 470000000000,
+        "parentCommonEquity": 2767182000000,
+        "parentCommonBookPerShare": 7.9066,
+        "parentCommonBookPerShareRaw": 7.906617556221712,
+        "parentTangibleCommonEquity": null,
+        "parentTangibleBookPerShare": null,
+        "parentTangibleBookPerShareRaw": null,
+        "formulas": {
+          "parentCommonEquity": "parentEquity - preferredStock",
+          "reconciliation": "totalEquity - parentEquity - noncontrollingInterest",
+          "parentTangibleCommonEquity": null,
+          "parentCommonBookPerShare": "parentCommonEquity / shares.count",
+          "parentTangibleBookPerShare": null
+        },
+        "intangibleDeduction": null,
+        "goodwillDeduction": null,
+        "otherClaimsStatus": "none",
+        "unitIssues": [],
+        "factIssues": [],
+        "reconciliation": {
+          "totalEquity": 3243371000000,
+          "parentEquity": 3237182000000,
+          "noncontrollingInterest": 6189000000,
+          "difference": 0,
+          "status": "reconciled"
+        },
+        "shares": {
+          "asOf": "2025-12-31",
+          "periodEnd": "2025-12-31",
+          "classes": [
+            {
+              "name": "人民币普通股（A股）",
+              "shares": 319244210777,
+              "economicRights": "common",
+              "source": null
+            },
+            {
+              "name": "境外上市外资股（H股）",
+              "shares": 30738823096,
+              "economicRights": "common",
+              "source": null
+            }
+          ],
+          "excludedPreferredClasses": [],
+          "basis": "period-end-outstanding",
+          "source": {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "农业银行2025年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-31",
+            "announcementId": "1225056196",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225056196.PDF",
+            "pdfSha256": "9353f9a05d9cdf19cabef785e4c633fbd29ab63e7933dcd3c472ca02bc691d83",
+            "page": 91,
+            "location": "第七章 公司治理报告 — 普通股股份变动情况表",
+            "excerpt": "股份变动情况表 单位：股 2024 年12 月31 日 报告期内增减（＋，－） 2025 年12 月31 日 数量 比例4（%） 数量 比例4（%） 一、有限售条件股份2 - - - - - 二、无限售条件股份 349,983,033,873 100.00 - 349,983,033,873 100.00 1、人民币普通股 319,244,210,777 91.22 - 319,244,210,777 91.22 2、境外上市的外资股3 30,738,823,096 8.78 - 30,738,823,096 8.78 三、股份总数 349,983,033,873 100.00 - 349,983,033,873 100.00 注：1、上表根据中国证券登记结算有限责任公司上海分公司以及香港中央证券登记有限公司股份登记情况编制。 2、“有限售条件股份”是指股份持有人依照法律、法规规定或按承诺有转让限制的股份。 3、“境外上市的外资股”即H 股，根据中国证监会《公开发行证券的公司信息披露内容与格式准则第5 号——公司股份变动报 告的内容与格式》（2022 年修订）中的相关内容界定。 4、上表中“比例”一列，由于四舍五入的原因可能出现小数尾差。 "
+          },
+          "status": "exact",
+          "count": 349983033873,
+          "sourceCount": 349983033873,
+          "split": null,
+          "periodMatched": true,
+          "dateAfterPeriodEnd": false,
+          "dateBeforePeriodEnd": false
+        },
+        "tangibleRange": null,
+        "eps": {
+          "commonNetIncome": 273956000000,
+          "commonNetIncomeDiluted": 273956000000,
+          "dilutedNumeratorSource": "reported-diluted",
+          "weightedAverageBasicShares": 349983000000,
+          "weightedAverageDilutedShares": 349983000000,
+          "reportedBasicEps": 0.78,
+          "reportedDilutedEps": 0.78,
+          "calculatedBasicEps": 0.7828,
+          "calculatedDilutedEps": 0.7828,
+          "checks": {
+            "basic": {
+              "status": "reconciled",
+              "numerator": 273956000000,
+              "denominator": 349983000000,
+              "reported": 0.78,
+              "calculated": 0.7828,
+              "calculatedRaw": 0.782769448801799,
+              "difference": 0.0028,
+              "tolerance": 0.015
+            },
+            "diluted": {
+              "status": "reconciled",
+              "numerator": 273956000000,
+              "denominator": 349983000000,
+              "reported": 0.78,
+              "calculated": 0.7828,
+              "calculatedRaw": 0.782769448801799,
+              "difference": 0.0028,
+              "tolerance": 0.015
+            }
+          },
+          "epsFactConflict": false,
+          "status": "reconciled"
+        },
+        "reasons": [
+          "GOODWILL_NCI_ALLOCATION_UNVERIFIED",
+          "INTANGIBLES_NCI_ALLOCATION_UNVERIFIED"
+        ],
+        "sources": {
+          "parentEquity": {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "农业银行2025年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-31",
+            "announcementId": "1225056196",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225056196.PDF",
+            "pdfSha256": "9353f9a05d9cdf19cabef785e4c633fbd29ab63e7933dcd3c472ca02bc691d83",
+            "page": 160,
+            "location": "合并资产负债表和资产负债表 — 股东权益",
+            "excerpt": "普通股股本 26 349,983 349,983 349,983 349,983 其他权益工具 27 470,000 500,000 470,000 500,000 其中：优先股 80,000 80,000 80,000 80,000 永续债 390,000 420,000 390,000 420,000 资本公积 28 173,426 173,419 173,203 173,215 其他综合收益 29 69,956 81,816 73,286 84,447 盈余公积 30 330,932 301,841 327,093 298,981 一般风险准备 31 570,282 532,991 561,213 524,641 未分配利润 32 1,272,603 1,150,758 1,238,739 1,125,207 归属于母公司股东权益合计 3,237,182 3,090,808 3,193,517 3,056,474 少数股东权益 6,189 6,465 - - 股东权益合计 3,243,371 3,097,273 3,193,517 3,056,474 负债和股东权益总计 48,784,674 43,238,135 48,379,564 42,868,003 "
+          },
+          "totalEquity": {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "农业银行2025年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-31",
+            "announcementId": "1225056196",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225056196.PDF",
+            "pdfSha256": "9353f9a05d9cdf19cabef785e4c633fbd29ab63e7933dcd3c472ca02bc691d83",
+            "page": 160,
+            "location": "合并资产负债表和资产负债表 — 股东权益",
+            "excerpt": "普通股股本 26 349,983 349,983 349,983 349,983 其他权益工具 27 470,000 500,000 470,000 500,000 其中：优先股 80,000 80,000 80,000 80,000 永续债 390,000 420,000 390,000 420,000 资本公积 28 173,426 173,419 173,203 173,215 其他综合收益 29 69,956 81,816 73,286 84,447 盈余公积 30 330,932 301,841 327,093 298,981 一般风险准备 31 570,282 532,991 561,213 524,641 未分配利润 32 1,272,603 1,150,758 1,238,739 1,125,207 归属于母公司股东权益合计 3,237,182 3,090,808 3,193,517 3,056,474 少数股东权益 6,189 6,465 - - 股东权益合计 3,243,371 3,097,273 3,193,517 3,056,474 负债和股东权益总计 48,784,674 43,238,135 48,379,564 42,868,003 "
+          },
+          "nci": {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "农业银行2025年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-31",
+            "announcementId": "1225056196",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225056196.PDF",
+            "pdfSha256": "9353f9a05d9cdf19cabef785e4c633fbd29ab63e7933dcd3c472ca02bc691d83",
+            "page": 160,
+            "location": "合并资产负债表和资产负债表 — 股东权益",
+            "excerpt": "普通股股本 26 349,983 349,983 349,983 349,983 其他权益工具 27 470,000 500,000 470,000 500,000 其中：优先股 80,000 80,000 80,000 80,000 永续债 390,000 420,000 390,000 420,000 资本公积 28 173,426 173,419 173,203 173,215 其他综合收益 29 69,956 81,816 73,286 84,447 盈余公积 30 330,932 301,841 327,093 298,981 一般风险准备 31 570,282 532,991 561,213 524,641 未分配利润 32 1,272,603 1,150,758 1,238,739 1,125,207 归属于母公司股东权益合计 3,237,182 3,090,808 3,193,517 3,056,474 少数股东权益 6,189 6,465 - - 股东权益合计 3,243,371 3,097,273 3,193,517 3,056,474 负债和股东权益总计 48,784,674 43,238,135 48,379,564 42,868,003 "
+          },
+          "preferredStock": {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "农业银行2025年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-31",
+            "announcementId": "1225056196",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225056196.PDF",
+            "pdfSha256": "9353f9a05d9cdf19cabef785e4c633fbd29ab63e7933dcd3c472ca02bc691d83",
+            "page": 160,
+            "location": "合并资产负债表和资产负债表 — 股东权益",
+            "excerpt": "普通股股本 26 349,983 349,983 349,983 349,983 其他权益工具 27 470,000 500,000 470,000 500,000 其中：优先股 80,000 80,000 80,000 80,000 永续债 390,000 420,000 390,000 420,000 资本公积 28 173,426 173,419 173,203 173,215 其他综合收益 29 69,956 81,816 73,286 84,447 盈余公积 30 330,932 301,841 327,093 298,981 一般风险准备 31 570,282 532,991 561,213 524,641 未分配利润 32 1,272,603 1,150,758 1,238,739 1,125,207 归属于母公司股东权益合计 3,237,182 3,090,808 3,193,517 3,056,474 少数股东权益 6,189 6,465 - - 股东权益合计 3,243,371 3,097,273 3,193,517 3,056,474 负债和股东权益总计 48,784,674 43,238,135 48,379,564 42,868,003 "
+          },
+          "goodwill": {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "农业银行2025年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-31",
+            "announcementId": "1225056196",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225056196.PDF",
+            "pdfSha256": "9353f9a05d9cdf19cabef785e4c633fbd29ab63e7933dcd3c472ca02bc691d83",
+            "page": 158,
+            "location": "合并资产负债表和资产负债表 — 无形及商誉资产",
+            "excerpt": "无形资产 11 28,853 29,105 27,992 27,885 商誉 10,921 1,381 9,540 -"
+          },
+          "intangibles": {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "农业银行2025年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-31",
+            "announcementId": "1225056196",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225056196.PDF",
+            "pdfSha256": "9353f9a05d9cdf19cabef785e4c633fbd29ab63e7933dcd3c472ca02bc691d83",
+            "page": 158,
+            "location": "合并资产负债表和资产负债表 — 无形及商誉资产",
+            "excerpt": "无形资产 11 28,853 29,105 27,992 27,885 商誉 10,921 1,381 9,540 -"
+          },
+          "shares": {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "农业银行2025年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-31",
+            "announcementId": "1225056196",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225056196.PDF",
+            "pdfSha256": "9353f9a05d9cdf19cabef785e4c633fbd29ab63e7933dcd3c472ca02bc691d83",
+            "page": 91,
+            "location": "第七章 公司治理报告 — 普通股股份变动情况表",
+            "excerpt": "股份变动情况表 单位：股 2024 年12 月31 日 报告期内增减（＋，－） 2025 年12 月31 日 数量 比例4（%） 数量 比例4（%） 一、有限售条件股份2 - - - - - 二、无限售条件股份 349,983,033,873 100.00 - 349,983,033,873 100.00 1、人民币普通股 319,244,210,777 91.22 - 319,244,210,777 91.22 2、境外上市的外资股3 30,738,823,096 8.78 - 30,738,823,096 8.78 三、股份总数 349,983,033,873 100.00 - 349,983,033,873 100.00 注：1、上表根据中国证券登记结算有限责任公司上海分公司以及香港中央证券登记有限公司股份登记情况编制。 2、“有限售条件股份”是指股份持有人依照法律、法规规定或按承诺有转让限制的股份。 3、“境外上市的外资股”即H 股，根据中国证监会《公开发行证券的公司信息披露内容与格式准则第5 号——公司股份变动报 告的内容与格式》（2022 年修订）中的相关内容界定。 4、上表中“比例”一列，由于四舍五入的原因可能出现小数尾差。 "
+          }
+        }
+      },
+      "validationChecks": {
+        "parentEquity": true,
+        "totalEquity": true,
+        "noncontrollingInterest": true,
+        "preferredStock": true,
+        "preferredShares": true,
+        "perpetualBonds": true,
+        "parentCommonEquity": true,
+        "goodwillComponent": true,
+        "goodwillDeduction": true,
+        "intangiblesComponent": true,
+        "intangibleDeduction": true,
+        "parentTangibleCommonEquity": true,
+        "periodEndShares": true,
+        "weightedAverageBasicShares": true,
+        "weightedAverageDilutedShares": true,
+        "basicNetIncome": true,
+        "dilutedNetIncome": true,
+        "reportedBasicEps": true,
+        "reportedDilutedEps": true,
+        "epsReconciled": true,
+        "reconciliationReconciled": true,
+        "commonBookPerShareRounded": true,
+        "pointEstimateReady": true,
+        "bridgeStatus": true,
+        "gapReasons": true
+      },
+      "decision": "candidate-book-complete-tangible-pending",
+      "resolved": false,
+      "validationFailures": [],
+      "gapReasons": [
+        "GOODWILL_NCI_ALLOCATION_UNVERIFIED",
+        "INTANGIBLES_NCI_ALLOCATION_UNVERIFIED"
+      ]
+    }
+  ],
+  "notes": [
+    "Stage 6 current non-US B2 batch keeps the five A-share-only issuers and adds Agricultural Bank of China, the first A/H issuer. Its one issuer-level annual report covers HKSE:01288 and SHSE:601288; no public artifact, policy hash, withholding or signal state is changed.",
+    "Ping An Bank remains candidate point-estimate-ready. Minsheng Bank, Industrial Bank, Pudong Bank, China Merchants Bank and Agricultural Bank of China are book-complete-tangible-pending because the NCI share of goodwill and/or intangibles is not disclosed.",
+    "Agricultural Bank NCI of CNY 6,189m includes CNY 4,189m ordinary-share NCI and CNY 2,000m NCI other equity instruments. Other equity instruments of CNY 470,000m are all parent prior claims (preference shares 80,000m plus perpetual bonds 390,000m). Goodwill is CNY 10,921m at group and CNY 9,540m at the bank; intangibles are CNY 28,853m group and CNY 27,992m bank; NCI shares are not disclosed.",
+    "The A-share annual report is shared issuer-level evidence for both listings. Public A-share CNY and H-share HKD per-share fields are read-only comparisons and are not used as B2 evidence.",
+    "The bridge preferredStock slot carries prior claims only; the treatment of intangible assets and any non-US CAS mapping require policy review before any activation.",
+    "US RNR remains open after the 2025 10-K Notes 3, 4, 10 and 16 showed no goodwill/intangibles allocation to redeemable NCI holders; no zero or parent-scope inference was made.",
+    "The 24-listing inventory remains the pre-B2 baseline and is not rewritten by this batch."
+  ],
+  "sources": [
+    {
+      "file": "scripts/research/v4-evidence/priority-nonus-b2-pilot-ping-an-bank-2026-12-31.json",
+      "sha256": "c56423ee7207d842fbe0fc279c5261075a1d64724f0f6bae32949e3ab5c81063"
+    },
+    {
+      "file": "scripts/research/v4-evidence/priority-nonus-b2-pilot-minsheng-bank-2026-12-31.json",
+      "sha256": "8bfb6a67839407b9625a6f6f47e3d102bfd5e75fb6e1c0840768331625a2c4a9"
+    },
+    {
+      "file": "scripts/research/v4-evidence/priority-nonus-b2-pilot-xingye-bank-2026-12-31.json",
+      "sha256": "e5310053db0ee902120d203ee563cdd4948f9ba34f0a0de8eab7195de7ba8c4b"
+    },
+    {
+      "file": "scripts/research/v4-evidence/priority-nonus-b2-pilot-pudong-bank-2026-12-31.json",
+      "sha256": "1d4822b9dbec61cff50f8f4bbdf1945858f821c15c7512b06b9e77c8817f402a"
+    },
+    {
+      "file": "scripts/research/v4-evidence/priority-nonus-b2-pilot-cmb-2026-12-31.json",
+      "sha256": "843952e2ba8546cf8d3ec8b9aad68c8dcc4c22b3f1cd770fb9dbfc10788f878b"
+    },
+    {
+      "file": "scripts/research/v4-evidence/priority-nonus-b2-pilot-abc-2026-12-31.json",
+      "sha256": "60199b2fe50415af350da3534d1ff2854f2a1489580f80929a833a1c291670cd"
+    },
+    {
+      "file": "docs/evidence/v4-priority-nonus24-b1-b2-gap-inventory-2026-12-31.json",
+      "sha256": "f0611d306bfb1ee08a378cbc258a81ac5728abcf3595299f67835db2bd9284bb"
+    },
+    {
+      "file": "scripts/research/v4-evidence/priority-nonus-b1-issuer-route-evidence-2026-12-31.json",
+      "sha256": "ef81bca4464d5631d11a9ce299f7fe24a763632840aba79c08cb46b0f754f0de"
+    },
+    {
+      "file": "docs/evidence/v4-priority-nonus24-b1-shadow-2026-12-31.json",
+      "sha256": "0f8d1791709db6a864b245dd47abb5dfeef3c34600f7a5d5032ea525e5b6968e"
+    },
+    {
+      "file": "docs/evidence/v4-priority-nonus-b2-pilots-stage5-shadow-2026-12-31.json",
+      "sha256": "df14ccb28ca4856c2f25868d6a8cb7bd1f5afff37a5e8631e690c894d07ed9fd"
+    },
+    {
+      "file": "public/data/SZSE-000001.json",
+      "sha256": "15f97c6785cdc745fbb419a260c13bc6df995ae4f464d607cdacad8dd03e5f53"
+    },
+    {
+      "file": "public/data/SHSE-600016.json",
+      "sha256": "6d8babe0ae06b925178740082c1edc5bfda172fe2e57eb466119b850ba237278"
+    },
+    {
+      "file": "public/data/SHSE-601166.json",
+      "sha256": "13cc1e0d7c7cbf2ab19368ec1c0c4d8ae59277035791340a0a1eadd6fa69614c"
+    },
+    {
+      "file": "public/data/SHSE-600000.json",
+      "sha256": "36ed7327eed8ca5b99a8ecccfd40f2bfccf789c6314fb06b29527b488487d3aa"
+    },
+    {
+      "file": "public/data/SHSE-600036.json",
+      "sha256": "3b62dda9fc32102bd6b7647282ac39c2d6ced332df091fc32c4b72b74bb121a6"
+    },
+    {
+      "file": "public/data/HKSE-01288.json",
+      "sha256": "75eba51b56dabe30a44b37bddd6eee996803ff0690a7568e34a3f58ef7fdd3c3"
+    },
+    {
+      "file": "public/data/SHSE-601288.json",
+      "sha256": "1207cb85cf99fbc9c2d983fa102bde3e18c347fcfd77cfa16ee262e2fe52b328"
+    },
+    {
+      "file": "public/data/intrinsic/v4.json",
+      "sha256": "7e15e7675829961073f392b2ecd5cc5762eb3f1eeb426921dd05c9ac4fee1fa1"
+    },
+    {
+      "file": "public/data/publish.json",
+      "sha256": "611adf343fe275a2a32ce7393e2a177a96ad94ee19758728735306cf0bdadfcf"
+    }
+  ]
+}

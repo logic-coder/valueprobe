@@ -1,0 +1,461 @@
+{
+  "schemaVersion": 1,
+  "role": "valueprobe-priority-nonus-b2-pilot-abc-equity-components",
+  "reviewedAt": "2026-12-31",
+  "reviewStatus": "candidate-primary-source-reviewed",
+  "notes": [
+    "Sixth single-issuer non-US B2 source pilot for issuer XL:ABC, covering HKSE:01288 and SHSE:601288, sourced from the original FY2025 Chinese annual report filed on CNINFO.",
+    "Amounts are in CNY base units for bridge inputs; the annual report presents statement amounts in RMB millions. Statement-derived values are multiplied by 1,000,000.",
+    "Candidate-only; no public policy, artifact, withholding or signal change."
+  ],
+  "entries": [
+    {
+      "symbol": "SHSE:601288",
+      "issuer": "中国农业银行股份有限公司",
+      "issuerKey": "XL:ABC",
+      "aShareCode": "601288",
+      "hShareCode": "01288",
+      "listingSymbols": [
+        "HKSE:01288",
+        "SHSE:601288"
+      ],
+      "b1RecordId": "B1-601288-2026-12-31",
+      "periodEnd": "2025-12-31",
+      "form": "annual-report",
+      "announcementId": "1225056196",
+      "filedAt": "2026-03-31",
+      "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225056196.PDF",
+      "pdfSha256": "9353f9a05d9cdf19cabef785e4c633fbd29ab63e7933dcd3c472ca02bc691d83",
+      "pageCount": 418,
+      "currency": "CNY",
+      "reviewedAt": "2026-12-31",
+      "reviewStatus": "candidate-primary-source-reviewed",
+      "components": {
+        "parentEquity": {
+          "status": "reported",
+          "value": 3237182000000,
+          "unit": "CNY",
+          "scope": "parent",
+          "basis": "reported-attributable-to-parent",
+          "source": {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "农业银行2025年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-31",
+            "announcementId": "1225056196",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225056196.PDF",
+            "pdfSha256": "9353f9a05d9cdf19cabef785e4c633fbd29ab63e7933dcd3c472ca02bc691d83",
+            "page": 160,
+            "location": "合并资产负债表和资产负债表 — 股东权益",
+            "excerpt": "普通股股本 26 349,983 349,983 349,983 349,983 其他权益工具 27 470,000 500,000 470,000 500,000 其中：优先股 80,000 80,000 80,000 80,000 永续债 390,000 420,000 390,000 420,000 资本公积 28 173,426 173,419 173,203 173,215 其他综合收益 29 69,956 81,816 73,286 84,447 盈余公积 30 330,932 301,841 327,093 298,981 一般风险准备 31 570,282 532,991 561,213 524,641 未分配利润 32 1,272,603 1,150,758 1,238,739 1,125,207 归属于母公司股东权益合计 3,237,182 3,090,808 3,193,517 3,056,474 少数股东权益 6,189 6,465 - - 股东权益合计 3,243,371 3,097,273 3,193,517 3,056,474 负债和股东权益总计 48,784,674 43,238,135 48,379,564 42,868,003 "
+          },
+          "crossCheckSource": {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "农业银行2025年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-31",
+            "announcementId": "1225056196",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225056196.PDF",
+            "pdfSha256": "9353f9a05d9cdf19cabef785e4c633fbd29ab63e7933dcd3c472ca02bc691d83",
+            "page": 276,
+            "location": "财务报表附注 — 归属于权益工具持有者的权益",
+            "excerpt": "归属于权益工具持有者的权益 本集团 2025 年 12 月31 日 2024 年 12 月31 日 归属于母公司所有者的权益 3,237,182 3,090,808 归属于母公司普通股持有者的权益 2,767,182 2,590,808 归属于母公司其他权益工具持有者的权益 470,000 500,000 归属于少数股东的权益 6,189 6,465 归属于少数股东普通股持有者的权益 4,189 4,465 归属于少数股东其他权益工具持有者的权益 2,000 2,000 本行 2025 年 12 月31 日 2024 年 12 月31 日 归属于普通股持有者的权益 2,723,517 2,556,474 归属于其他权益工具持有者的权益 470,000 500,000 (3) 于2025 年度，本行优先股的股息发放和永续债的利息发放于附注七、32 未分配利润中披露。 "
+          },
+          "note": "Equity attributable to the parent is CNY 3,237,182m; total equity includes NCI of CNY 6,189m."
+        },
+        "totalEquity": {
+          "status": "reported",
+          "value": 3243371000000,
+          "unit": "CNY",
+          "scope": "consolidated",
+          "basis": "reported-shareholders-equity",
+          "source": {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "农业银行2025年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-31",
+            "announcementId": "1225056196",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225056196.PDF",
+            "pdfSha256": "9353f9a05d9cdf19cabef785e4c633fbd29ab63e7933dcd3c472ca02bc691d83",
+            "page": 160,
+            "location": "合并资产负债表和资产负债表 — 股东权益",
+            "excerpt": "普通股股本 26 349,983 349,983 349,983 349,983 其他权益工具 27 470,000 500,000 470,000 500,000 其中：优先股 80,000 80,000 80,000 80,000 永续债 390,000 420,000 390,000 420,000 资本公积 28 173,426 173,419 173,203 173,215 其他综合收益 29 69,956 81,816 73,286 84,447 盈余公积 30 330,932 301,841 327,093 298,981 一般风险准备 31 570,282 532,991 561,213 524,641 未分配利润 32 1,272,603 1,150,758 1,238,739 1,125,207 归属于母公司股东权益合计 3,237,182 3,090,808 3,193,517 3,056,474 少数股东权益 6,189 6,465 - - 股东权益合计 3,243,371 3,097,273 3,193,517 3,056,474 负债和股东权益总计 48,784,674 43,238,135 48,379,564 42,868,003 "
+          },
+          "note": "Consolidated shareholders equity is CNY 3,243,371m."
+        },
+        "noncontrollingInterest": {
+          "status": "reported",
+          "value": 6189000000,
+          "unit": "CNY",
+          "scope": "consolidated",
+          "basis": "reported-aggregate-nci",
+          "source": {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "农业银行2025年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-31",
+            "announcementId": "1225056196",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225056196.PDF",
+            "pdfSha256": "9353f9a05d9cdf19cabef785e4c633fbd29ab63e7933dcd3c472ca02bc691d83",
+            "page": 160,
+            "location": "合并资产负债表和资产负债表 — 股东权益",
+            "excerpt": "普通股股本 26 349,983 349,983 349,983 349,983 其他权益工具 27 470,000 500,000 470,000 500,000 其中：优先股 80,000 80,000 80,000 80,000 永续债 390,000 420,000 390,000 420,000 资本公积 28 173,426 173,419 173,203 173,215 其他综合收益 29 69,956 81,816 73,286 84,447 盈余公积 30 330,932 301,841 327,093 298,981 一般风险准备 31 570,282 532,991 561,213 524,641 未分配利润 32 1,272,603 1,150,758 1,238,739 1,125,207 归属于母公司股东权益合计 3,237,182 3,090,808 3,193,517 3,056,474 少数股东权益 6,189 6,465 - - 股东权益合计 3,243,371 3,097,273 3,193,517 3,056,474 负债和股东权益总计 48,784,674 43,238,135 48,379,564 42,868,003 "
+          },
+          "detailSource": {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "农业银行2025年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-31",
+            "announcementId": "1225056196",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225056196.PDF",
+            "pdfSha256": "9353f9a05d9cdf19cabef785e4c633fbd29ab63e7933dcd3c472ca02bc691d83",
+            "page": 276,
+            "location": "财务报表附注 — 归属于权益工具持有者的权益",
+            "excerpt": "归属于权益工具持有者的权益 本集团 2025 年 12 月31 日 2024 年 12 月31 日 归属于母公司所有者的权益 3,237,182 3,090,808 归属于母公司普通股持有者的权益 2,767,182 2,590,808 归属于母公司其他权益工具持有者的权益 470,000 500,000 归属于少数股东的权益 6,189 6,465 归属于少数股东普通股持有者的权益 4,189 4,465 归属于少数股东其他权益工具持有者的权益 2,000 2,000 本行 2025 年 12 月31 日 2024 年 12 月31 日 归属于普通股持有者的权益 2,723,517 2,556,474 归属于其他权益工具持有者的权益 470,000 500,000 (3) 于2025 年度，本行优先股的股息发放和永续债的利息发放于附注七、32 未分配利润中披露。 "
+          },
+          "note": "NCI is CNY 6,189m: ordinary-share NCI 4,189m plus NCI other equity instruments 2,000m. The annual report does not disclose the NCI share of goodwill or intangibles."
+        },
+        "preferredStock": {
+          "status": "reported",
+          "value": 470000000000,
+          "unit": "CNY",
+          "scope": "parent",
+          "basis": "other-equity-instruments",
+          "composition": [
+            {
+              "name": "优先股",
+              "value": 80000000000
+            },
+            {
+              "name": "永续债",
+              "value": 390000000000
+            }
+          ],
+          "source": {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "农业银行2025年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-31",
+            "announcementId": "1225056196",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225056196.PDF",
+            "pdfSha256": "9353f9a05d9cdf19cabef785e4c633fbd29ab63e7933dcd3c472ca02bc691d83",
+            "page": 160,
+            "location": "合并资产负债表和资产负债表 — 股东权益",
+            "excerpt": "普通股股本 26 349,983 349,983 349,983 349,983 其他权益工具 27 470,000 500,000 470,000 500,000 其中：优先股 80,000 80,000 80,000 80,000 永续债 390,000 420,000 390,000 420,000 资本公积 28 173,426 173,419 173,203 173,215 其他综合收益 29 69,956 81,816 73,286 84,447 盈余公积 30 330,932 301,841 327,093 298,981 一般风险准备 31 570,282 532,991 561,213 524,641 未分配利润 32 1,272,603 1,150,758 1,238,739 1,125,207 归属于母公司股东权益合计 3,237,182 3,090,808 3,193,517 3,056,474 少数股东权益 6,189 6,465 - - 股东权益合计 3,243,371 3,097,273 3,193,517 3,056,474 负债和股东权益总计 48,784,674 43,238,135 48,379,564 42,868,003 "
+          },
+          "detailSource": {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "农业银行2025年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-31",
+            "announcementId": "1225056196",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225056196.PDF",
+            "pdfSha256": "9353f9a05d9cdf19cabef785e4c633fbd29ab63e7933dcd3c472ca02bc691d83",
+            "page": 276,
+            "location": "财务报表附注 — 归属于权益工具持有者的权益",
+            "excerpt": "归属于权益工具持有者的权益 本集团 2025 年 12 月31 日 2024 年 12 月31 日 归属于母公司所有者的权益 3,237,182 3,090,808 归属于母公司普通股持有者的权益 2,767,182 2,590,808 归属于母公司其他权益工具持有者的权益 470,000 500,000 归属于少数股东的权益 6,189 6,465 归属于少数股东普通股持有者的权益 4,189 4,465 归属于少数股东其他权益工具持有者的权益 2,000 2,000 本行 2025 年 12 月31 日 2024 年 12 月31 日 归属于普通股持有者的权益 2,723,517 2,556,474 归属于其他权益工具持有者的权益 470,000 500,000 (3) 于2025 年度，本行优先股的股息发放和永续债的利息发放于附注七、32 未分配利润中披露。 "
+          },
+          "note": "Other equity instruments total CNY 470,000m: preference shares 80,000 and perpetual capital bonds 390,000. The bank attributes CNY 2,767,182m to ordinary shareholders and CNY 470,000m to other equity holders; all are prior claims in this candidate bridge."
+        },
+        "goodwill": {
+          "status": "reported",
+          "value": 10921000000,
+          "unit": "CNY",
+          "scope": "consolidated",
+          "basis": "reported-consolidated-nci-allocation-not-disclosed",
+          "source": {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "农业银行2025年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-31",
+            "announcementId": "1225056196",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225056196.PDF",
+            "pdfSha256": "9353f9a05d9cdf19cabef785e4c633fbd29ab63e7933dcd3c472ca02bc691d83",
+            "page": 158,
+            "location": "合并资产负债表和资产负债表 — 无形及商誉资产",
+            "excerpt": "无形资产 11 28,853 29,105 27,992 27,885 商誉 10,921 1,381 9,540 -"
+          },
+          "note": "The 2025 balance sheet reports goodwill of CNY 10,921m for the group and CNY 9,540m for the bank, versus CNY 1,381m at group and nil at the bank for 2024. The PDF text layer for the goodwill note could not be reliably extracted, and no NCI share of goodwill is disclosed on the face of the statements."
+        },
+        "intangibles": {
+          "status": "reported",
+          "value": 28853000000,
+          "unit": "CNY",
+          "scope": "consolidated",
+          "basis": "reported-consolidated-nci-allocation-not-disclosed",
+          "source": {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "农业银行2025年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-31",
+            "announcementId": "1225056196",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225056196.PDF",
+            "pdfSha256": "9353f9a05d9cdf19cabef785e4c633fbd29ab63e7933dcd3c472ca02bc691d83",
+            "page": 158,
+            "location": "合并资产负债表和资产负债表 — 无形及商誉资产",
+            "excerpt": "无形资产 11 28,853 29,105 27,992 27,885 商誉 10,921 1,381 9,540 -"
+          },
+          "note": "The 2025 balance sheet reports intangible assets of CNY 28,853m for the group and CNY 27,992m for the bank; the annual report does not disclose the NCI share."
+        },
+        "redeemableNoncontrollingInterest": {
+          "status": "reported-absent",
+          "value": 0,
+          "unit": "CNY",
+          "scope": "consolidated",
+          "basis": "absent-no-separate-redeemable-nci-line",
+          "source": {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "农业银行2025年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-31",
+            "announcementId": "1225056196",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225056196.PDF",
+            "pdfSha256": "9353f9a05d9cdf19cabef785e4c633fbd29ab63e7933dcd3c472ca02bc691d83",
+            "page": 160,
+            "location": "合并资产负债表和资产负债表 — 股东权益",
+            "excerpt": "普通股股本 26 349,983 349,983 349,983 349,983 其他权益工具 27 470,000 500,000 470,000 500,000 其中：优先股 80,000 80,000 80,000 80,000 永续债 390,000 420,000 390,000 420,000 资本公积 28 173,426 173,419 173,203 173,215 其他综合收益 29 69,956 81,816 73,286 84,447 盈余公积 30 330,932 301,841 327,093 298,981 一般风险准备 31 570,282 532,991 561,213 524,641 未分配利润 32 1,272,603 1,150,758 1,238,739 1,125,207 归属于母公司股东权益合计 3,237,182 3,090,808 3,193,517 3,056,474 少数股东权益 6,189 6,465 - - 股东权益合计 3,243,371 3,097,273 3,193,517 3,056,474 负债和股东权益总计 48,784,674 43,238,135 48,379,564 42,868,003 "
+          },
+          "note": "No redeemable NCI or mezzanine equity is presented."
+        }
+      },
+      "shareEvidence": {
+        "basis": "period-end-outstanding",
+        "asOf": "2025-12-31",
+        "periodEnd": "2025-12-31",
+        "exact": true,
+        "classes": [
+          {
+            "name": "人民币普通股（A股）",
+            "shares": 319244210777,
+            "economicRights": "common"
+          },
+          {
+            "name": "境外上市外资股（H股）",
+            "shares": 30738823096,
+            "economicRights": "common"
+          }
+        ],
+        "source": {
+          "type": "cninfo-annual-report",
+          "form": "annual-report",
+          "documentTitle": "农业银行2025年度报告",
+          "periodEnd": "2025-12-31",
+          "filedAt": "2026-03-31",
+          "announcementId": "1225056196",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225056196.PDF",
+          "pdfSha256": "9353f9a05d9cdf19cabef785e4c633fbd29ab63e7933dcd3c472ca02bc691d83",
+          "page": 91,
+          "location": "第七章 公司治理报告 — 普通股股份变动情况表",
+          "excerpt": "股份变动情况表 单位：股 2024 年12 月31 日 报告期内增减（＋，－） 2025 年12 月31 日 数量 比例4（%） 数量 比例4（%） 一、有限售条件股份2 - - - - - 二、无限售条件股份 349,983,033,873 100.00 - 349,983,033,873 100.00 1、人民币普通股 319,244,210,777 91.22 - 319,244,210,777 91.22 2、境外上市的外资股3 30,738,823,096 8.78 - 30,738,823,096 8.78 三、股份总数 349,983,033,873 100.00 - 349,983,033,873 100.00 注：1、上表根据中国证券登记结算有限责任公司上海分公司以及香港中央证券登记有限公司股份登记情况编制。 2、“有限售条件股份”是指股份持有人依照法律、法规规定或按承诺有转让限制的股份。 3、“境外上市的外资股”即H 股，根据中国证监会《公开发行证券的公司信息披露内容与格式准则第5 号——公司股份变动报 告的内容与格式》（2022 年修订）中的相关内容界定。 4、上表中“比例”一列，由于四舍五入的原因可能出现小数尾差。 "
+        },
+        "note": "Ordinary A and H shares total 349,983,033,873: 319,244,210,777 A shares plus 30,738,823,096 H shares."
+      },
+      "treasuryShares": {
+        "status": "reported-absent",
+        "value": 0,
+        "unit": "shares",
+        "basis": "reported-no-inventory-shares",
+        "sources": [
+          {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "农业银行2025年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-31",
+            "announcementId": "1225056196",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225056196.PDF",
+            "pdfSha256": "9353f9a05d9cdf19cabef785e4c633fbd29ab63e7933dcd3c472ca02bc691d83",
+            "page": 127,
+            "location": "第八章 董事会报告 — 股本及公众持股量、股份的买卖或赎回",
+            "excerpt": "股本及公众持股量 截至2025 年12 月31 日，本行普通股总股本349,983,033,873 股（其中A 股 319,244,210,777 股，H 股30,738,823,096 股）。截至本年度报告公布之日，本行具有足够的 公众持股量，符合香港上市规则对公众持股量的最低要求及在本行上市时香港联合交易所所 授予的豁免。 股份的买卖或赎回 截至2025 年12 月31 日止年度，本行及子公司均未购买、出售或赎回本行的任何上市 股份（包括出售库存股份）。截至报告期末，本行及子公司并无持有库存股份。 "
+          },
+          {
+            "type": "cninfo-annual-report",
+            "form": "annual-report",
+            "documentTitle": "农业银行2025年度报告",
+            "periodEnd": "2025-12-31",
+            "filedAt": "2026-03-31",
+            "announcementId": "1225056196",
+            "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225056196.PDF",
+            "pdfSha256": "9353f9a05d9cdf19cabef785e4c633fbd29ab63e7933dcd3c472ca02bc691d83",
+            "page": 160,
+            "location": "合并资产负债表和资产负债表 — 股东权益",
+            "excerpt": "普通股股本 26 349,983 349,983 349,983 349,983 其他权益工具 27 470,000 500,000 470,000 500,000 其中：优先股 80,000 80,000 80,000 80,000 永续债 390,000 420,000 390,000 420,000 资本公积 28 173,426 173,419 173,203 173,215 其他综合收益 29 69,956 81,816 73,286 84,447 盈余公积 30 330,932 301,841 327,093 298,981 一般风险准备 31 570,282 532,991 561,213 524,641 未分配利润 32 1,272,603 1,150,758 1,238,739 1,125,207 归属于母公司股东权益合计 3,237,182 3,090,808 3,193,517 3,056,474 少数股东权益 6,189 6,465 - - 股东权益合计 3,243,371 3,097,273 3,193,517 3,056,474 负债和股东权益总计 48,784,674 43,238,135 48,379,564 42,868,003 "
+          }
+        ],
+        "note": "The bank states it did not purchase, sell or redeem any listed shares (including inventory shares) during 2025 and held no inventory shares at period-end."
+      },
+      "epsEvidence": {
+        "commonNetIncome": 273956000000,
+        "commonNetIncomeDiluted": 273956000000,
+        "weightedAverageBasicShares": 349983000000,
+        "weightedAverageDilutedShares": 349983000000,
+        "reportedBasicEps": 0.78,
+        "reportedDilutedEps": 0.78,
+        "grossNetIncomeAttributableToParent": 291041000000,
+        "otherEquityHolderNetIncome": 17085000000,
+        "basis": "basic-and-diluted-as-reported",
+        "source": {
+          "type": "cninfo-annual-report",
+          "form": "annual-report",
+          "documentTitle": "农业银行2025年度报告",
+          "periodEnd": "2025-12-31",
+          "filedAt": "2026-03-31",
+          "announcementId": "1225056196",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225056196.PDF",
+          "pdfSha256": "9353f9a05d9cdf19cabef785e4c633fbd29ab63e7933dcd3c472ca02bc691d83",
+          "page": 294,
+          "location": "财务报表附注 — 44. 每股收益",
+          "excerpt": "44. 每股收益 2025 年 2024 年 归属于母公司股东的当年净利润 291,041 282,083 减：归属于母公司其他权益持有者的当年净利润 (17,085) (19,283) 归属于母公司普通股股东的当年净利润 273,956 262,800 当年发行在外普通股股数的加权平均数 (百万股) 349,983 349,983 基本及稀释每股收益 (人民币元) 0.78 0.75 于2015 年度和2014 年度，本行分别发行了两期非累积型优先股，其具体条款于附注七、27 其他权益工具中予以披露。 于2025 年3 月3 日和2025 年10 月27 日，本行宣告发放2024 年－2025 年优先股股息共计 人民币35.84 亿元。 截至2025 年12 月31 日和2024 年12 月31 日，本行发行的非累积型无固定期限资本债券具 体条款于附注七、27 其他权益工具中予以披露。 于2025 年度，本行宣告发放非累积型无固定期限资本债券利息共计人民币135.01 亿元，其利 息发放于附注七、32 未分配利润中披露。 计算2025 年度普通股基本每股收益时，已在归属于本行普通股股东的净利润中扣除了当年宣 告发放的优先股股利和无固定期限资本债券利息共计人民币170.85 亿元 (2024 年：宣告发放 的优先股股利和无固定期限资本债券利息共计人民币192.83 亿元) 。 "
+        },
+        "note": "Net income attributable to the parent is CNY 291,041m; subtracting net income attributable to other equity holders of 17,085 gives CNY 273,956m to ordinary shareholders. Weighted average ordinary shares are 349,983m and basic/diluted EPS are both 0.78."
+      },
+      "validation": {
+        "expectedParentEquity": 3237182000000,
+        "expectedTotalEquity": 3243371000000,
+        "expectedNoncontrollingInterest": 6189000000,
+        "expectedPreferredStock": 470000000000,
+        "expectedPreferredShares": 80000000000,
+        "expectedPerpetualBonds": 390000000000,
+        "expectedParentCommonEquity": 2767182000000,
+        "expectedGoodwill": 10921000000,
+        "expectedIntangibles": 28853000000,
+        "expectedGoodwillDeduction": null,
+        "expectedIntangibleDeduction": null,
+        "expectedParentTangibleCommonEquity": null,
+        "expectedPeriodEndShares": 349983033873,
+        "expectedWeightedAverageBasicShares": 349983000000,
+        "expectedWeightedAverageDilutedShares": 349983000000,
+        "expectedCommonNetIncome": 273956000000,
+        "expectedCommonNetIncomeDiluted": 273956000000,
+        "expectedBasicEps": 0.78,
+        "expectedDilutedEps": 0.78,
+        "reportedCommonBookPerShare": 7.91,
+        "expectedPointEstimateReady": false,
+        "expectedBridgeStatus": "book-complete-tangible-pending",
+        "expectedGapReasons": [
+          "GOODWILL_NCI_ALLOCATION_UNVERIFIED",
+          "INTANGIBLES_NCI_ALLOCATION_UNVERIFIED"
+        ]
+      },
+      "reviewNotes": [
+        "This is the sixth non-US B2 issuer-level source pilot and the first A/H issuer-level pilot. It covers Agricultural Bank of China (HKSE:01288 and SHSE:601288) through one A-share annual report shared by both listings.",
+        "Other equity instruments total CNY 470,000m and are all prior claims: preference shares 80,000 and perpetual capital bonds 390,000. The bank attributes CNY 2,767,182m of equity to ordinary shareholders and CNY 470,000m to other equity holders; 3,237,182 - 470,000 = 2,767,182.",
+        "NCI is CNY 6,189m and includes ordinary-share NCI of CNY 4,189m and NCI other equity instruments of CNY 2,000m. Goodwill is CNY 10,921m at group and CNY 9,540m at the bank; intangibles are CNY 28,853m group and CNY 27,992m bank. The annual report does not disclose the NCI share of goodwill or intangibles.",
+        "The 2025 goodwill balance increased from CNY 1,381m at group and nil at the bank in 2024. The PDF text layer for the goodwill note was garbled and not reliably extractable; the candidate records the face-of-balance-sheet amounts and does not infer the acquisition or NCI allocation.",
+        "The bank reports no purchases, sales or redemptions of listed shares and no inventory shares. Shares are A and H ordinary shares; the B2 bridge is calculated per ordinary share in CNY at the issuer level. Public A- and H-share price/per-share fields are read-only and are not used as B2 evidence."
+      ],
+      "openPolicyQuestions": [
+        "Mapping preference shares and perpetual bonds to the preferredStock prior-claim slot",
+        "Treatment of intangible assets (including land-use rights) in tangible equity"
+      ],
+      "openSourceGaps": [
+        "NCI share of goodwill is not disclosed; the 2025 goodwill increase also lacks a reliably extractable note in the PDF text layer.",
+        "NCI share of consolidated intangible assets is not disclosed."
+      ],
+      "sources": [
+        {
+          "type": "cninfo-annual-report",
+          "form": "annual-report",
+          "documentTitle": "农业银行2025年度报告",
+          "periodEnd": "2025-12-31",
+          "filedAt": "2026-03-31",
+          "announcementId": "1225056196",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225056196.PDF",
+          "pdfSha256": "9353f9a05d9cdf19cabef785e4c633fbd29ab63e7933dcd3c472ca02bc691d83",
+          "page": 11,
+          "location": "第二章 财务摘要 — 每股数据",
+          "excerpt": "基本每股收益3 0.78 0.75 0.72 稀释每股收益3 0.78 0.75 0.72 扣除非经常性损益后基本每股收益3 0.78 0.75 0.72 每股经营活动产生的现金流量净额 6.04 3.87 5.22 2025 年12 月31 日 2024 年12 月31 日 2023 年12 月31 日 资产质量(%) 不良贷款率8 1.27 1.30 1.33 拨备覆盖率9 292.55 299.61 303.87 贷款拨备率10 3.71 3.88 4.05 资本充足情况 (%) 核心一级资本充足率1 11.08 11.42 10.72 一级资本充足率1 12.97 13.63 12.87 资本充足率1 17.93 18.19 17.14 风险加权资产占总资产比率1 50.86 52.28 56.02 总权益对总资产比率 6.65 7.16 7.27 每股数据（人民币元） 每股净资产11 7.91 7.40 6.88"
+        },
+        {
+          "type": "cninfo-annual-report",
+          "form": "annual-report",
+          "documentTitle": "农业银行2025年度报告",
+          "periodEnd": "2025-12-31",
+          "filedAt": "2026-03-31",
+          "announcementId": "1225056196",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225056196.PDF",
+          "pdfSha256": "9353f9a05d9cdf19cabef785e4c633fbd29ab63e7933dcd3c472ca02bc691d83",
+          "page": 91,
+          "location": "第七章 公司治理报告 — 普通股股份变动情况表",
+          "excerpt": "股份变动情况表 单位：股 2024 年12 月31 日 报告期内增减（＋，－） 2025 年12 月31 日 数量 比例4（%） 数量 比例4（%） 一、有限售条件股份2 - - - - - 二、无限售条件股份 349,983,033,873 100.00 - 349,983,033,873 100.00 1、人民币普通股 319,244,210,777 91.22 - 319,244,210,777 91.22 2、境外上市的外资股3 30,738,823,096 8.78 - 30,738,823,096 8.78 三、股份总数 349,983,033,873 100.00 - 349,983,033,873 100.00 注：1、上表根据中国证券登记结算有限责任公司上海分公司以及香港中央证券登记有限公司股份登记情况编制。 2、“有限售条件股份”是指股份持有人依照法律、法规规定或按承诺有转让限制的股份。 3、“境外上市的外资股”即H 股，根据中国证监会《公开发行证券的公司信息披露内容与格式准则第5 号——公司股份变动报 告的内容与格式》（2022 年修订）中的相关内容界定。 4、上表中“比例”一列，由于四舍五入的原因可能出现小数尾差。 "
+        },
+        {
+          "type": "cninfo-annual-report",
+          "form": "annual-report",
+          "documentTitle": "农业银行2025年度报告",
+          "periodEnd": "2025-12-31",
+          "filedAt": "2026-03-31",
+          "announcementId": "1225056196",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225056196.PDF",
+          "pdfSha256": "9353f9a05d9cdf19cabef785e4c633fbd29ab63e7933dcd3c472ca02bc691d83",
+          "page": 127,
+          "location": "第八章 董事会报告 — 股本及公众持股量、股份的买卖或赎回",
+          "excerpt": "股本及公众持股量 截至2025 年12 月31 日，本行普通股总股本349,983,033,873 股（其中A 股 319,244,210,777 股，H 股30,738,823,096 股）。截至本年度报告公布之日，本行具有足够的 公众持股量，符合香港上市规则对公众持股量的最低要求及在本行上市时香港联合交易所所 授予的豁免。 股份的买卖或赎回 截至2025 年12 月31 日止年度，本行及子公司均未购买、出售或赎回本行的任何上市 股份（包括出售库存股份）。截至报告期末，本行及子公司并无持有库存股份。 "
+        },
+        {
+          "type": "cninfo-annual-report",
+          "form": "annual-report",
+          "documentTitle": "农业银行2025年度报告",
+          "periodEnd": "2025-12-31",
+          "filedAt": "2026-03-31",
+          "announcementId": "1225056196",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225056196.PDF",
+          "pdfSha256": "9353f9a05d9cdf19cabef785e4c633fbd29ab63e7933dcd3c472ca02bc691d83",
+          "page": 158,
+          "location": "合并资产负债表和资产负债表 — 无形及商誉资产",
+          "excerpt": "无形资产 11 28,853 29,105 27,992 27,885 商誉 10,921 1,381 9,540 -"
+        },
+        {
+          "type": "cninfo-annual-report",
+          "form": "annual-report",
+          "documentTitle": "农业银行2025年度报告",
+          "periodEnd": "2025-12-31",
+          "filedAt": "2026-03-31",
+          "announcementId": "1225056196",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225056196.PDF",
+          "pdfSha256": "9353f9a05d9cdf19cabef785e4c633fbd29ab63e7933dcd3c472ca02bc691d83",
+          "page": 160,
+          "location": "合并资产负债表和资产负债表 — 股东权益",
+          "excerpt": "普通股股本 26 349,983 349,983 349,983 349,983 其他权益工具 27 470,000 500,000 470,000 500,000 其中：优先股 80,000 80,000 80,000 80,000 永续债 390,000 420,000 390,000 420,000 资本公积 28 173,426 173,419 173,203 173,215 其他综合收益 29 69,956 81,816 73,286 84,447 盈余公积 30 330,932 301,841 327,093 298,981 一般风险准备 31 570,282 532,991 561,213 524,641 未分配利润 32 1,272,603 1,150,758 1,238,739 1,125,207 归属于母公司股东权益合计 3,237,182 3,090,808 3,193,517 3,056,474 少数股东权益 6,189 6,465 - - 股东权益合计 3,243,371 3,097,273 3,193,517 3,056,474 负债和股东权益总计 48,784,674 43,238,135 48,379,564 42,868,003 "
+        },
+        {
+          "type": "cninfo-annual-report",
+          "form": "annual-report",
+          "documentTitle": "农业银行2025年度报告",
+          "periodEnd": "2025-12-31",
+          "filedAt": "2026-03-31",
+          "announcementId": "1225056196",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225056196.PDF",
+          "pdfSha256": "9353f9a05d9cdf19cabef785e4c633fbd29ab63e7933dcd3c472ca02bc691d83",
+          "page": 276,
+          "location": "财务报表附注 — 归属于权益工具持有者的权益",
+          "excerpt": "归属于权益工具持有者的权益 本集团 2025 年 12 月31 日 2024 年 12 月31 日 归属于母公司所有者的权益 3,237,182 3,090,808 归属于母公司普通股持有者的权益 2,767,182 2,590,808 归属于母公司其他权益工具持有者的权益 470,000 500,000 归属于少数股东的权益 6,189 6,465 归属于少数股东普通股持有者的权益 4,189 4,465 归属于少数股东其他权益工具持有者的权益 2,000 2,000 本行 2025 年 12 月31 日 2024 年 12 月31 日 归属于普通股持有者的权益 2,723,517 2,556,474 归属于其他权益工具持有者的权益 470,000 500,000 (3) 于2025 年度，本行优先股的股息发放和永续债的利息发放于附注七、32 未分配利润中披露。 "
+        },
+        {
+          "type": "cninfo-annual-report",
+          "form": "annual-report",
+          "documentTitle": "农业银行2025年度报告",
+          "periodEnd": "2025-12-31",
+          "filedAt": "2026-03-31",
+          "announcementId": "1225056196",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225056196.PDF",
+          "pdfSha256": "9353f9a05d9cdf19cabef785e4c633fbd29ab63e7933dcd3c472ca02bc691d83",
+          "page": 294,
+          "location": "财务报表附注 — 44. 每股收益",
+          "excerpt": "44. 每股收益 2025 年 2024 年 归属于母公司股东的当年净利润 291,041 282,083 减：归属于母公司其他权益持有者的当年净利润 (17,085) (19,283) 归属于母公司普通股股东的当年净利润 273,956 262,800 当年发行在外普通股股数的加权平均数 (百万股) 349,983 349,983 基本及稀释每股收益 (人民币元) 0.78 0.75 于2015 年度和2014 年度，本行分别发行了两期非累积型优先股，其具体条款于附注七、27 其他权益工具中予以披露。 于2025 年3 月3 日和2025 年10 月27 日，本行宣告发放2024 年－2025 年优先股股息共计 人民币35.84 亿元。 截至2025 年12 月31 日和2024 年12 月31 日，本行发行的非累积型无固定期限资本债券具 体条款于附注七、27 其他权益工具中予以披露。 于2025 年度，本行宣告发放非累积型无固定期限资本债券利息共计人民币135.01 亿元，其利 息发放于附注七、32 未分配利润中披露。 计算2025 年度普通股基本每股收益时，已在归属于本行普通股股东的净利润中扣除了当年宣 告发放的优先股股利和无固定期限资本债券利息共计人民币170.85 亿元 (2024 年：宣告发放 的优先股股利和无固定期限资本债券利息共计人民币192.83 亿元) 。 "
+        }
+      ]
+    }
+  ]
+}
