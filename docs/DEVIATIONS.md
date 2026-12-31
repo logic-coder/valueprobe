@@ -1443,3 +1443,17 @@ SYF companyfacts FinitelivedIntangibleAssetsAcquired1有2016–25十年 values 1
 **验证。** `npm run verify` 退出 0（`verify:core → verify:research → smoke:pages`）：**174 个文件 / 1415 项测试**，测试阶段 Duration 84.79 秒，为改用 forks 并启用文件并行后的第 4 次全量通过；`test:real` 17/17；lint、信号门、数据门、7 项研究检查与 smoke 均通过。`npm run research:check` 退出 0（432 证据文件、issues:0；源事实归档 104 个文件、解压字节 412,964,277、清单 SHA-256 `7808c0e063639e2da69694b110e88df1afd328f4462a65e12994bba9545a2f7c`）。两项针对性单测 26/26 通过。公开目录、政策哈希与 B1/B2 工件未改；未推送。
 
 位置：`package.json`、`vite.config.js`、`README.md`、`docs/POLICY.md`、`tests/unit/copy-policy.test.js`、`tests/unit/release-claim-entry.test.js`；删除：`src/lib/tmp-marginStressOld.js`。
+
+### D169 · 2026-12-31 非美国 B2 首个发行人级试点（平安银行）与 RNR NCI 披露复核
+
+持续目标中的非美国 B2 首个发行人级来源与候选机器桥。只读取原始 CNINFO 年报、既有只读工件和 B1 证据；未改公开政策、公开数值、撤下名单或信号，未推送。
+
+- **美国 RNR 复核**：再次检索 RNR 2025 10-K 的 Note 3（Validus 收购）、Note 4（商誉与无形资产）、Note 10（非控制性权益）和 Note 16（分部），没有发现合并商誉/无形资产对可赎回 NCI 持有人的分摊披露；未把商誉范围改为 parent，也未把 NCI 份额设为 0，RNR 仍为 `book-complete-tangible-pending`、`pointEstimateReady=false`。美国 8 条其余 B1/B2 证据与影子未改。
+- **试点对象**：SZSE:000001 平安银行，A 股独有 residual-income 挂牌，B2 适用；原始 FY2025 中文年报 CNINFO 公告 `1225022887`、2026-03-21、288 页、SHA-256 `2273565ecbe1b32536631fd4a019a4f4a990f4c793cfd5b70eae90d44d3ff16c`；9 个来源页保存完整摘录。
+- **桥接结果**：总股东权益 551,184 百万元，无 NCI；其他权益工具合计 99,953 百万元映射至 `preferredStock` 槽位（优先股 19,953 + 永续债 80,000），普通股权益 451,231 百万元，普通账面 23.2522 元/股（披露 23.25）；商誉 7,568 百万元、无形资产 5,760 百万元，有形普通股权益 437,903 百万元、22.5654 元/股；期末普通股 19,405,918,198 股，无库存股行；普通股净利润 40,114 百万元（42,633 − 优先股股息 874 − 永续债利息 1,645），基本/稀释 EPS 披露 2.07、桥计算 2.0671；候选桥 `complete`、`pointEstimateReady=true`、reasons 为空。
+- **范围计数**：24 条范围中 B2 适用 21 条挂牌 / 13 家发行人，基线 contract-ready 为 0；本试点后仍有 20 条挂牌 / 12 家发行人待做，不能把 1 条试点的 `complete` 当作非美国 B2 整体完成。
+- **政策边界**：`preferredStock` 槽位映射全部 CAS 其他权益工具；`intangibles` 取合并无形资产总额 5,760 百万元，包含土地使用权 3,523 百万元。两者均为候选映射并需政策复核；公开 TTM 值（2026-09）与 FY2025 年报值分列，TTM 只读对照，不作为 B2 证据。
+
+**验证。** `npm run verify` 退出 0（`verify:core → verify:research → smoke:pages`；175 个文件 / 1421 项测试，test:real 17/17，测试阶段 Duration 68.28 秒；lint、信号门、数据门、prospective/claim/bank 检查与 smoke 均通过）；`npm run research:check` 退出 0（432 证据文件、issues:0；源事实归档 104 个文件、解压字节 412,964,277、清单 SHA-256 `7808c0e063639e2da69694b110e88df1afd328f4462a65e12994bba9545a2f7c`）；B2 试点影子与 24 条基线台账复算均通过，新增 6 项 B2 试点测试。公开批次、政策哈希、929 有值 / 190 拒估 / 8 条撤下、paused/当前 0 行信号未变；未改 `public/` 或 UI，未推送、未部署。
+
+证据：[priority-nonus-b2-pilot-ping-an-bank-2026-12-31.json](../scripts/research/v4-evidence/priority-nonus-b2-pilot-ping-an-bank-2026-12-31.json)；影子：[v4-priority-nonus-b2-pilot-ping-an-bank-shadow-2026-12-31.json](evidence/v4-priority-nonus-b2-pilot-ping-an-bank-shadow-2026-12-31.json)；说明：[V4_PRIORITY_NONUS_B2_PILOT_PING_AN_BANK_2026-12-31.md](V4_PRIORITY_NONUS_B2_PILOT_PING_AN_BANK_2026-12-31.md)。

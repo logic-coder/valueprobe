@@ -4,7 +4,7 @@
 
 机器可读当前台账：[v4-priority-nonus24-b1-b2-gap-inventory-2026-12-31.json](evidence/v4-priority-nonus24-b1-b2-gap-inventory-2026-12-31.json)；脚本：[v4-priority-nonus24-b1-b2-gap-inventory.mjs](../scripts/research/v4-priority-nonus24-b1-b2-gap-inventory.mjs)；测试：[v4-priority-nonus24-b1-b2-gap-inventory.test.js](../tests/unit/v4-priority-nonus24-b1-b2-gap-inventory.test.js)。
 
-后续阶段（2026-12-31）：已为全部 24 条挂牌补充发行人级 B1 原始证据与候选影子，24/24 候选 `verified-route`；见 [非美国 24 条 B1 原始证据与候选路由影子](V4_PRIORITY_NONUS24_B1_EVIDENCE_2026-12-31.md)。本文件保留为 B1 之前的范围与缺口基线；其中 B2 边界仍为当前口径。
+后续阶段（2026-12-31）：已为全部 24 条挂牌补充发行人级 B1 原始证据与候选影子，24/24 候选 `verified-route`；见 [非美国 24 条 B1 原始证据与候选路由影子](V4_PRIORITY_NONUS24_B1_EVIDENCE_2026-12-31.md)。非美国 B2 首个发行人级试点（SZSE:000001 平安银行）见 [非美国 B2 试点报告](V4_PRIORITY_NONUS_B2_PILOT_PING_AN_BANK_2026-12-31.md)。本文件保留为 B1 之前的范围与缺口基线；B2 结果以该试点报告与本文件基线分别说明。
 
 ## 1. 范围变化
 
