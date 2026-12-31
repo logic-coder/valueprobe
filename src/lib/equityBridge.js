@@ -160,13 +160,17 @@ export function buildEquityBridge (input = {}) {
       const difference = Math.abs(calculated - reportedValue)
       return { status: difference <= tolerance ? 'reconciled' : 'mismatch', numerator, denominator, reported: reportedValue, calculated: round4(calculated), calculatedRaw: calculated, difference: round4(difference), tolerance: round4(tolerance) }
     }
-    const basic = check(commonNetIncome, basicShares, reportedBasic)
+    const participatingShareAllocation = isNum(input.eps.participatingShareAllocation) && input.eps.participatingShareAllocation >= 0 ? input.eps.participatingShareAllocation : null
+    const basicNumerator = participatingShareAllocation !== null && commonNetIncome !== null ? commonNetIncome - participatingShareAllocation : commonNetIncome
     const dilutedNumerator = reportedDilutedNetIncome !== null ? reportedDilutedNetIncome : commonNetIncome
-    const diluted = check(dilutedNumerator, dilutedShares, reported)
+    const dilutedAllocatedNumerator = participatingShareAllocation !== null && dilutedNumerator !== null ? dilutedNumerator - participatingShareAllocation : dilutedNumerator
+    const basic = check(basicNumerator, basicShares, reportedBasic)
+    const diluted = check(dilutedAllocatedNumerator, dilutedShares, reported)
     const completed = [basic, diluted].filter((item) => item.status !== 'incomplete')
     const epsFactConflict = factIssues.some((issue) => issue.startsWith('FACT_CONFLICT:EarningsPerShare') || issue.startsWith('FACT_CONFLICT:WeightedAverage') || issue.startsWith('FACT_CONFLICT:NetIncomeLossAvailableToCommon'))
     const status = epsFactConflict ? 'conflict' : completed.length === 0 ? 'incomplete' : completed.some((item) => item.status === 'mismatch') ? 'mismatch' : 'reconciled'
-    return { commonNetIncome, commonNetIncomeDiluted: dilutedNumerator, dilutedNumeratorSource: reportedDilutedNetIncome !== null ? 'reported-diluted' : 'basic-fallback', weightedAverageBasicShares: basicShares, weightedAverageDilutedShares: dilutedShares, reportedBasicEps: reportedBasic, reportedDilutedEps: reported, calculatedBasicEps: basic.calculated, calculatedDilutedEps: diluted.calculated, checks: { basic, diluted }, epsFactConflict, status }
+    const allocationFields = participatingShareAllocation !== null ? { participatingShareAllocation, commonNetIncomeAllocated: basicNumerator, commonNetIncomeDilutedAllocated: dilutedAllocatedNumerator } : {}
+    return { commonNetIncome, commonNetIncomeDiluted: dilutedNumerator, ...allocationFields, dilutedNumeratorSource: reportedDilutedNetIncome !== null ? 'reported-diluted' : 'basic-fallback', weightedAverageBasicShares: basicShares, weightedAverageDilutedShares: dilutedShares, reportedBasicEps: reportedBasic, reportedDilutedEps: reported, calculatedBasicEps: basic.calculated, calculatedDilutedEps: diluted.calculated, checks: { basic, diluted }, epsFactConflict, status }
   })() : null
   if (!eps) reasons.push('EPS_EVIDENCE_MISSING')
   else if (eps.status === 'mismatch') reasons.push('EPS_DILUTED_RECONCILIATION_MISMATCH')
@@ -255,18 +259,27 @@ export function equityBridgeFromFacts (facts, options = {}) {
   const suppliedShares = options.shareEvidence || null
   const shareEvidence = suppliedShares || (periodShare ? { classes: [{ name: 'common', shares: periodShare.val, economicRights: 'common' }], basis: 'period-end-outstanding', asOf: periodShare.end, periodEnd, exact: true, source: { accession: periodShare.accn, filedAt: periodShare.filed, form: periodShare.form } } : cover ? { classes: [{ name: 'common', shares: cover.val, economicRights: 'common' }], basis: 'cover-date-outstanding', asOf: cover.end, periodEnd, exact: true, source: { accession: cover.accn, filedAt: cover.filed, form: cover.form } } : null)
   const override = (key) => options.components?.[key] ?? null
+  const sourceOverrides = options.sourceOverrides === true
   const preferredComponent = override('preferredStock') || (preferred ? evidenceOf(preferred) : { status: 'missing' })
   const goodwillComponent = override('goodwill') || (goodwill ? evidenceOf(goodwill) : { status: 'missing' })
   const intangiblesComponent = override('intangibles') || (intangibles ? evidenceOf(intangibles) : { status: 'missing' })
+  const parentComponent = (sourceOverrides && override('parentEquity')) || (parent ? evidenceOf(parent) : null)
+  const totalComponent = (sourceOverrides && override('totalEquity')) || (total ? evidenceOf(total) : null)
+  const nciComponent = (sourceOverrides && override('noncontrollingInterest')) || (nci ? evidenceOf(nci) : (override('noncontrollingInterest') || null))
+  const redeemableComponent = (sourceOverrides && override('redeemableNoncontrollingInterest')) || (redeemable ? evidenceOf(redeemable) : null)
+  const temporaryComponent = (sourceOverrides && override('temporaryEquity')) || (temporary ? evidenceOf(temporary) : null)
+  const epsFacts = (netIncome || netIncomeDiluted || basicShares || dilutedShares || basicEps || dilutedEps) ? { commonNetIncome: netIncome?.val ?? null, commonNetIncomeDiluted: netIncomeDiluted?.val ?? null, weightedAverageBasicShares: basicShares?.val ?? null, weightedAverageDilutedShares: dilutedShares?.val ?? null, reportedBasicEps: basicEps?.val ?? null, reportedDilutedEps: dilutedEps?.val ?? null, source: { netIncome: evidenceOf(netIncome), netIncomeDiluted: evidenceOf(netIncomeDiluted), basicShares: evidenceOf(basicShares), basicEps: evidenceOf(basicEps), dilutedShares: evidenceOf(dilutedShares), dilutedEps: evidenceOf(dilutedEps) } } : null
+  const epsEvidence = sourceOverrides && options.epsEvidence && typeof options.epsEvidence === 'object' ? options.epsEvidence : null
+  const eps = epsFacts ? (epsEvidence ? { ...epsFacts, ...epsEvidence } : epsFacts) : epsEvidence
   const input = {
     ...options, symbol: options.symbol || null, issuer: options.issuer || null, cik: options.cik || null, currency: unit, decisionDate, periodEnd,
-    parentEquity: parent ? evidenceOf(parent) : null, totalEquity: total ? evidenceOf(total) : null,
-    noncontrollingInterest: nci ? evidenceOf(nci) : (override('noncontrollingInterest') || null),
+    parentEquity: parentComponent, totalEquity: totalComponent,
+    noncontrollingInterest: nciComponent,
     preferredStock: preferredComponent, goodwill: goodwillComponent, intangibles: intangiblesComponent,
-    redeemableNoncontrollingInterest: redeemable ? evidenceOf(redeemable) : null,
-    temporaryEquity: temporary ? evidenceOf(temporary) : null,
+    redeemableNoncontrollingInterest: redeemableComponent,
+    temporaryEquity: temporaryComponent,
     shares: shareEvidence, factIssues,
-    eps: (netIncome || netIncomeDiluted || basicShares || dilutedShares || basicEps || dilutedEps) ? { commonNetIncome: netIncome?.val ?? null, commonNetIncomeDiluted: netIncomeDiluted?.val ?? null, weightedAverageBasicShares: basicShares?.val ?? null, weightedAverageDilutedShares: dilutedShares?.val ?? null, reportedBasicEps: basicEps?.val ?? null, reportedDilutedEps: dilutedEps?.val ?? null, source: { netIncome: evidenceOf(netIncome), netIncomeDiluted: evidenceOf(netIncomeDiluted), basicShares: evidenceOf(basicShares), basicEps: evidenceOf(basicEps), dilutedShares: evidenceOf(dilutedShares), dilutedEps: evidenceOf(dilutedEps) } } : null,
+    eps,
   }
   const bridge = buildEquityBridge(input)
   return { ...bridge, facts: { periodEnd, parentEquity: evidenceOf(parent), totalEquity: evidenceOf(total), nci: evidenceOf(nci), preferredStock: evidenceOf(preferred), goodwill: evidenceOf(goodwill), intangibles: evidenceOf(intangibles), shares: shareEvidence, netIncome: evidenceOf(netIncome), netIncomeDiluted: evidenceOf(netIncomeDiluted), basicShares: evidenceOf(basicShares), basicEps: evidenceOf(basicEps), dilutedShares: evidenceOf(dilutedShares), dilutedEps: evidenceOf(dilutedEps) }, factIssues }

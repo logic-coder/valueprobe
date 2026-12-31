@@ -1390,3 +1390,15 @@ SYF companyfacts FinitelivedIntangibleAssetsAcquired1有2016–25十年 values 1
 - **目标状态**：持续目标要求的美国 8 条 B1/B2 证据、机器影子桥与缺口清单，以及本次非美国 21 条 B1/B2 数据契约缺口盘点均已完成；B2 的实际来源补齐仍需后续协议和原始年报工作，不在本轮恢复为估值。
 
 **验证。** `npm run verify` 退出 0（171 个文件 / 1394 项测试；test:real 17/17；数据门、信号门、claim 与 bank 系列检查、smoke 均通过）；`npm run research:check` 退出 0（432 证据文件、issues:0）；非美国 21 条台账 `--check` 通过；新增 7 项盘点测试。公开批次、政策哈希、929 有值 / 190 拒估 / 8 条撤下及暂停信号未变；未改 UI，未重跑 Playwright/上传门禁。
+
+### D165 · 2026-12-31 优先队列美国 B2 来源覆写第四阶段（WAL / RNR）
+
+持续目标（美国 8 条 + 港交所/上交所/深交所 24 条非美国优先挂牌）中的美国 B2 阶段。历史 B1/B2 阶段台账、公开政策与公开数值未改，未推送。
+
+- `equityBridgeFromFacts` 新增 opt-in `sourceOverrides`；只在显式开启时消费 reviewed 的 parentEquity、totalEquity、noncontrollingInterest、redeemableNoncontrollingInterest、temporaryEquity 覆盖。既有调用不开启，历史阶段输出保持字节不变。
+- EPS 新增可选 `participatingShareAllocation`，从 basic/diluted numerator 中扣除并记录分配后 numerator；未提供该字段时不新增字段。Stage 4 通过 `sourceOverrides` + reviewed `epsEvidence` 注入。
+- **WAL**：采用 2025 10-K 股东权益变动表 0.1 百万美元值：优先股 294.5、NCI 293.3、total equity 7,945.9，parent equity 7,652.6（total less NCI，亦等于各权益行之和）。覆盖后 reconciliation 为 0，普通账面 67.1915 美元/股、有形账面 61.2651 美元/股；状态 complete、pointEstimateReady=true。
+- **RNR**：消费 reviewed redeemable NCI 的 outside-parent-equity placement，并扣除 Note 13 参与股分配 42,424 千美元；EPS numerator 变为 2,604,535 千美元，basic/diluted 56.23/56.03 对账通过。仍缺合并商誉 300,534 千美元与无形资产 332,553 千美元对可赎回 NCI 持有人的分摊披露，状态仍 book-complete-tangible-pending、pointEstimateReady=false；实质 gapReasons 只剩两个 NCI allocation 缺口。
+- **阶段计数**：sourceReviewed=8、sourcePending=0、complete=4、completeWithDateDisclosure=3、bookCompleteTangiblePending=1、incomplete=0、pointEstimateReady=4（JXN、LNC、NLY、WAL）。非美国 24 条扩围与 RNR allocation 仍需后续工作，目标保持 active。
+
+**验证。** `npm run verify` 退出 0（172 个文件 / 1402 项测试；test:real 17/17；数据门、信号门、claim/bank 系列检查、smoke 均通过）；`npm run research:check` 退出 0（432 证据文件、issues:0）；B1 及 B2 第一至第四阶段影子复算均通过；新增 6 项第四阶段测试和 2 项权益桥 opt-in 单测。公开批次、政策哈希、929 有值 / 190 拒估 / 8 条撤下、信号 paused/当前 0 行未变；未改 UI，未重跑 Playwright/上传门禁。

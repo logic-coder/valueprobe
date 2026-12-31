@@ -1,5 +1,7 @@
 # V4 优先队列美国 8 条 B2 组件（第三阶段：LNC / NLY / RNR / WAL）（2026-12-30）
 
+> 后续（2026-12-31，第四阶段）：WAL 已通过来源覆写消除 0.1 百万美元舍入对账差并成为候选可出值；RNR 已消费可赎回 NCI placement 与 EPS 参与股分配，商誉/无形资产 NCI 分摊仍待核。见 [V4_PRIORITY_US8_B2_COMPONENTS_STAGE4_2026-12-31.md](V4_PRIORITY_US8_B2_COMPONENTS_STAGE4_2026-12-31.md)。
+
 状态：**8 条美国优先标的的 B1/B2 来源复核全部完成。** 本轮补齐 LNC、NLY、RNR、WAL 的原始 10-K 组件与对账；阶段候选计数为 `sourceReviewed=8`、`pointEstimateReady=3`（JXN、LNC、NLY）。WAL 的账面与有形账面完整，但仍剩 100 千美元 XBRL 舍入对账；RNR 仍有三项来源明确的桥契约缺口。公开政策哈希、公开数值、撤下名单和信号状态均未改变；未推送、未部署。
 
 前序：[第一组件阶段](V4_PRIORITY_US8_B2_COMPONENTS_2026-12-30.md)、[第二阶段 AGNC](V4_PRIORITY_US8_B2_COMPONENTS_STAGE2_2026-12-30.md)、[B1 候选复核](V4_PRIORITY_US8_B1_REVIEW_2026-12-30.md)。前两阶段台账保留不改。

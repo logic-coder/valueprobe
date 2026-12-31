@@ -1,0 +1,532 @@
+{
+  "schemaVersion": 1,
+  "role": "valueprobe-priority-us8-stage4-equity-components",
+  "reviewedAt": "2026-12-31",
+  "reviewStatus": "candidate-primary-source-reviewed",
+  "notes": [
+    "Stage 4 source-reviewed balance overrides for WAL and RNR, using the same original 10-K filings as stage 3.",
+    "WAL uses the 0.1m statement-of-stockholders’-equity balances for parent equity, total equity, NCI and preferred stock; RNR uses the reviewed redeemable NCI placement and the Note 13 participating-share allocation for EPS.",
+    "These overrides are opt-in through sourceOverrides in equityBridgeFromFacts; prior stage ledgers remain unchanged without that flag."
+  ],
+  "entries": [
+    {
+      "symbol": "NYSE:WAL",
+      "issuer": "WESTERN ALLIANCE BANCORPORATION",
+      "cik": "0001212545",
+      "periodEnd": "2025-12-31",
+      "form": "10-K",
+      "accession": "0001628280-26-010336",
+      "filedAt": "2026-02-23",
+      "url": "https://www.sec.gov/Archives/edgar/data/1212545/000162828026010336/wal-20251231.htm",
+      "reviewStatus": "candidate-primary-source-reviewed",
+      "components": {
+        "preferredStock": {
+          "status": "reported",
+          "value": 294500000,
+          "unit": "USD",
+          "scope": "parent",
+          "carryingValue": 294500000,
+          "basis": "reported-statement-of-equity-0.1m",
+          "source": {
+            "type": "sec-filing",
+            "symbol": "NYSE:WAL",
+            "issuer": "WESTERN ALLIANCE BANCORPORATION",
+            "cik": "0001212545",
+            "periodEnd": "2025-12-31",
+            "form": "10-K",
+            "accession": "0001628280-26-010336",
+            "filedAt": "2026-02-23",
+            "url": "https://www.sec.gov/Archives/edgar/data/1212545/000162828026010336/wal-20251231.htm",
+            "location": "Consolidated Statements of Stockholders’ Equity — December 31, 2025 balances",
+            "excerpt": "WESTERN ALLIANCE BANCORPORATION AND SUBSIDIARIES CONSOLIDATED STATEMENTS OF STOCKHOLDERS’ EQUITY Preferred Stock Common Stock Additional Paid in Capital Treasury Stock Accumulated Other Comprehensive Income (Loss) Retained Earnings Noncontrolling Interest in Subsidiary Total Equity Shares Amount Shares Amount (in millions) Balance, December 31, 2022 12.0 $ 294.5 108.9 $ — $ 2,163.7 $ ( 105.3 ) $ ( 661.0 ) $ 3,664.1 $ — $ 5,356.0 Net income — — — — — — — 722.4 — 722.4 Restricted stock, performance stock units, and other grants, net — — 0.7 — 34.4 — — — — 34.4 Restricted stock surrendered (1) — — ( 0.2 ) — — ( 11.0 ) — — — ( 11.0 ) Dividends paid to preferred stockholders — — — — — — — ( 12.8 ) — ( 12.8 ) Dividends paid to common stockholders — — — — — — — ( 158.7 ) — ( 158.7 ) Other comprehensive income, net — — — — — — 148.1 — — 148.1 Balance, December 31, 2023 12.0 $ 294.5 109.4 $ — $ 2,198.1 $ ( 116.3 ) $ ( 512.9 ) $ 4,215.0 $ — $ 6,078.4 Net income — — — — — — — 787.7 — 787.7 Restricted stock, performance stock units, and other grants, net — — 0.7 — 47.7 — — — — 47.7 Restricted stock surrendered (1) — — ( 0.1 ) — — ( 8.7 ) — — — ( 8.7 ) Dividends paid to preferred stockholders — — — — — — — ( 12.8 ) — ( 12.8 ) Dividends paid to common stockholders — — — — — — — ( 164.0 ) — ( 164.0 ) Other comprehensive loss, net — — — — — — ( 20.8 ) — — ( 20.8 ) Balance, December 31, 2024 12.0 $ 294.5 110.0 $ — $ 2,245.8 $ ( 125.0 ) $ ( 533.7 ) $ 4,825.9 $ — $ 6,707.5 Net income — — — — — — — 969.0 21.6 990.6 Restricted stock, performance stock units, and other grants, net — — 0.4 — 51.4 — — — — 51.4 Restricted stock surrendered (1) — — ( 0.1 ) — — ( 11.9 ) — — — ( 11.9 ) Equity issued by subsidiary — — — — — — — — 293.3 293.3 Stock repurchase — — ( 0.8 ) — ( 65.4 ) — — ( 2.7 ) — ( 68.1 ) Dividends paid to preferred stockholders — — — — — — — ( 12.8 ) — ( 12.8 ) Dividends paid to noncontrolling interest — — — — — — — — ( 21.6 ) ( 21.6 ) Dividends paid to common stockholders — — — — 0.2 — — ( 172.2 ) — ( 172.0 ) Other comprehensive income, net — — — — — — 189.5 — — 189.5 Balance, December 31, 2025 12.0 $ 294.5 109.5 $ — $ 2,232.0 $ ( 136.9 ) $ ( 344.2 ) $ 5,607.2 $ 293.3 $ 7,945.9",
+            "note": "Reported preferred stock balance $294.5m at December 31, 2025; the balance sheet rounds this to $295m."
+          }
+        },
+        "noncontrollingInterest": {
+          "status": "reported",
+          "value": 293300000,
+          "unit": "USD",
+          "scope": "parent",
+          "source": {
+            "type": "sec-filing",
+            "symbol": "NYSE:WAL",
+            "issuer": "WESTERN ALLIANCE BANCORPORATION",
+            "cik": "0001212545",
+            "periodEnd": "2025-12-31",
+            "form": "10-K",
+            "accession": "0001628280-26-010336",
+            "filedAt": "2026-02-23",
+            "url": "https://www.sec.gov/Archives/edgar/data/1212545/000162828026010336/wal-20251231.htm",
+            "location": "Consolidated Statements of Stockholders’ Equity — December 31, 2025 balances",
+            "excerpt": "WESTERN ALLIANCE BANCORPORATION AND SUBSIDIARIES CONSOLIDATED STATEMENTS OF STOCKHOLDERS’ EQUITY Preferred Stock Common Stock Additional Paid in Capital Treasury Stock Accumulated Other Comprehensive Income (Loss) Retained Earnings Noncontrolling Interest in Subsidiary Total Equity Shares Amount Shares Amount (in millions) Balance, December 31, 2022 12.0 $ 294.5 108.9 $ — $ 2,163.7 $ ( 105.3 ) $ ( 661.0 ) $ 3,664.1 $ — $ 5,356.0 Net income — — — — — — — 722.4 — 722.4 Restricted stock, performance stock units, and other grants, net — — 0.7 — 34.4 — — — — 34.4 Restricted stock surrendered (1) — — ( 0.2 ) — — ( 11.0 ) — — — ( 11.0 ) Dividends paid to preferred stockholders — — — — — — — ( 12.8 ) — ( 12.8 ) Dividends paid to common stockholders — — — — — — — ( 158.7 ) — ( 158.7 ) Other comprehensive income, net — — — — — — 148.1 — — 148.1 Balance, December 31, 2023 12.0 $ 294.5 109.4 $ — $ 2,198.1 $ ( 116.3 ) $ ( 512.9 ) $ 4,215.0 $ — $ 6,078.4 Net income — — — — — — — 787.7 — 787.7 Restricted stock, performance stock units, and other grants, net — — 0.7 — 47.7 — — — — 47.7 Restricted stock surrendered (1) — — ( 0.1 ) — — ( 8.7 ) — — — ( 8.7 ) Dividends paid to preferred stockholders — — — — — — — ( 12.8 ) — ( 12.8 ) Dividends paid to common stockholders — — — — — — — ( 164.0 ) — ( 164.0 ) Other comprehensive loss, net — — — — — — ( 20.8 ) — — ( 20.8 ) Balance, December 31, 2024 12.0 $ 294.5 110.0 $ — $ 2,245.8 $ ( 125.0 ) $ ( 533.7 ) $ 4,825.9 $ — $ 6,707.5 Net income — — — — — — — 969.0 21.6 990.6 Restricted stock, performance stock units, and other grants, net — — 0.4 — 51.4 — — — — 51.4 Restricted stock surrendered (1) — — ( 0.1 ) — — ( 11.9 ) — — — ( 11.9 ) Equity issued by subsidiary — — — — — — — — 293.3 293.3 Stock repurchase — — ( 0.8 ) — ( 65.4 ) — — ( 2.7 ) — ( 68.1 ) Dividends paid to preferred stockholders — — — — — — — ( 12.8 ) — ( 12.8 ) Dividends paid to noncontrolling interest — — — — — — — — ( 21.6 ) ( 21.6 ) Dividends paid to common stockholders — — — — 0.2 — — ( 172.2 ) — ( 172.0 ) Other comprehensive income, net — — — — — — 189.5 — — 189.5 Balance, December 31, 2025 12.0 $ 294.5 109.5 $ — $ 2,232.0 $ ( 136.9 ) $ ( 344.2 ) $ 5,607.2 $ 293.3 $ 7,945.9",
+            "note": "Reported December 31, 2025 noncontrolling interest balance $293.3m; the balance sheet rounds this to $293m."
+          }
+        },
+        "goodwill": {
+          "status": "reported",
+          "value": 527000000,
+          "unit": "USD",
+          "scope": "consolidated",
+          "source": {
+            "type": "sec-filing",
+            "symbol": "NYSE:WAL",
+            "issuer": "WESTERN ALLIANCE BANCORPORATION",
+            "cik": "0001212545",
+            "periodEnd": "2025-12-31",
+            "form": "10-K",
+            "accession": "0001628280-26-010336",
+            "filedAt": "2026-02-23",
+            "url": "https://www.sec.gov/Archives/edgar/data/1212545/000162828026010336/wal-20251231.htm",
+            "location": "Note 9 — Goodwill and Other Intangible Assets",
+            "excerpt": "9. GOODWILL AND OTHER INTANGIBLE ASSETS Goodwill represents the excess consideration paid for net assets acquired in a business combination over their fair value. Goodwill and other intangible assets acquired in a business combination that are determined to have an indefinite useful life are not subject to amortization, but are subsequently evaluated for impairment at least annually. The Company performs its annual goodwill and intangibles impairment tests as of October 1 each year, or more often if events or circumstances indicate the carrying value may not be recoverable. During the years ended December 31, 2025 and 2024, there were no events or circumstances that indicated an interim impairment test of goodwill or other intangible assets was necessary. During the year ended December 31, 2023, due to the industry disruption from the bank failures in early 2023, the Company performed an interim Step 0 goodwill impairment assessment as of each interim quarter end date. The Step 0 assessment included assessing the financial performance of the Company and analyzing qualitative factors applicable to the Company. As of each interim assessment date, management concluded that the long-term financial performance of the Company was not significantly altered as a result of these events or circumstances. Accordingly, it was determined that it was more likely than not the fair value of the Company and its reporting units exceeded their respective carrying values as of each interim assessment date. For the Company's annual goodwill impairment assessment as of October 1, 2025, the Company performed a qualitative goodwill impairment assessment. As of October 1, 2024 and 2023, the Company elected to perform a Step 1 assessment. The Step 1 assessment employed income and market approaches in determining the fair value of the Company’s reporting units. The income approach utilized the reporting unit's forecasted cash flows (including a terminal value approach to estimate cash flows beyond the final year of the forecast) and the reporting unit's estimated cost of equity as the discount rate to estimate value. Forecasted cash flows included estimates of earnings projections, growth, and credit loss expectations. The market approach relied upon valuation multiples derived from stock prices and enterprise values of publicly traded companies and also incorporated a control premium to develop an estimate of value. Based on the analyses performed, the Company determined the fair value of the Company and its reporting units exceeded their respective carrying values and therefore, goodwill impairment charges were not recorded during the years ended December 31, 2025, 2024, and 2023. In addition, the Company's annual intangibles impairment assessment as of October 1, 2025, 2024, and 2023 indicated intangible assets were not impaired. Therefore, no impairment charges related to the Company's intangible assets were recorded during the years ended December 31, 2025, 2024 and 2023. Below is a summary of the Company's goodwill by reporting unit: December 31, 2025 2024 (in millions) Commercial banking (1) $ 290 $ 290 Mortgage banking (2) 200 200 Legal banking (3) 37 37 Total $ 527 $ 527 (1) This reporting unit offers a standard suite of commercial banking products and services through its traditional branch network, working together with the Company's national platform to provide specialized financial services, and is included within the Company's Commercial reportable segment. (2) This reporting unit offers mortgage lending products and services and is included within the Company's Consumer Related reportable segment. (3) This reporting unit provides specialized banking services to law firms and claims administrators, including settlement payment solutions, and is included within the Company's Consumer Related reportable segment. 125 Table of Contents The following is a summary of the Company's acquired intangible assets: December 31, 2025 December 31, 2024 Gross Carrying Amount Accumulated Amortization Net Carrying Amount Gross Carrying Amount Accumulated Amortization Net Carrying Amount (in millions) Subject to amortization Core deposits $ 14 $ 14 $ — $ 14 $ 13 $ 1 Correspondent customer relationships 76 18 58 76 14 62 Customer relationships 18 11 7 18 9 9 Developed technology 4 3 1 4 2 2 Operating licenses 56 7 49 56 6 50 Trade names 10 3 7 10 2 8 Total intangible assets subject to amortization $ 178 $ 56 $ 122",
+            "note": "Goodwill is $527m across the commercial banking, mortgage banking and legal banking reporting units."
+          }
+        },
+        "intangibles": {
+          "status": "reported",
+          "value": 122000000,
+          "unit": "USD",
+          "scope": "consolidated",
+          "basis": "net-carrying-amount",
+          "source": {
+            "type": "sec-filing",
+            "symbol": "NYSE:WAL",
+            "issuer": "WESTERN ALLIANCE BANCORPORATION",
+            "cik": "0001212545",
+            "periodEnd": "2025-12-31",
+            "form": "10-K",
+            "accession": "0001628280-26-010336",
+            "filedAt": "2026-02-23",
+            "url": "https://www.sec.gov/Archives/edgar/data/1212545/000162828026010336/wal-20251231.htm",
+            "location": "Note 9 — Goodwill and Other Intangible Assets",
+            "excerpt": "9. GOODWILL AND OTHER INTANGIBLE ASSETS Goodwill represents the excess consideration paid for net assets acquired in a business combination over their fair value. Goodwill and other intangible assets acquired in a business combination that are determined to have an indefinite useful life are not subject to amortization, but are subsequently evaluated for impairment at least annually. The Company performs its annual goodwill and intangibles impairment tests as of October 1 each year, or more often if events or circumstances indicate the carrying value may not be recoverable. During the years ended December 31, 2025 and 2024, there were no events or circumstances that indicated an interim impairment test of goodwill or other intangible assets was necessary. During the year ended December 31, 2023, due to the industry disruption from the bank failures in early 2023, the Company performed an interim Step 0 goodwill impairment assessment as of each interim quarter end date. The Step 0 assessment included assessing the financial performance of the Company and analyzing qualitative factors applicable to the Company. As of each interim assessment date, management concluded that the long-term financial performance of the Company was not significantly altered as a result of these events or circumstances. Accordingly, it was determined that it was more likely than not the fair value of the Company and its reporting units exceeded their respective carrying values as of each interim assessment date. For the Company's annual goodwill impairment assessment as of October 1, 2025, the Company performed a qualitative goodwill impairment assessment. As of October 1, 2024 and 2023, the Company elected to perform a Step 1 assessment. The Step 1 assessment employed income and market approaches in determining the fair value of the Company’s reporting units. The income approach utilized the reporting unit's forecasted cash flows (including a terminal value approach to estimate cash flows beyond the final year of the forecast) and the reporting unit's estimated cost of equity as the discount rate to estimate value. Forecasted cash flows included estimates of earnings projections, growth, and credit loss expectations. The market approach relied upon valuation multiples derived from stock prices and enterprise values of publicly traded companies and also incorporated a control premium to develop an estimate of value. Based on the analyses performed, the Company determined the fair value of the Company and its reporting units exceeded their respective carrying values and therefore, goodwill impairment charges were not recorded during the years ended December 31, 2025, 2024, and 2023. In addition, the Company's annual intangibles impairment assessment as of October 1, 2025, 2024, and 2023 indicated intangible assets were not impaired. Therefore, no impairment charges related to the Company's intangible assets were recorded during the years ended December 31, 2025, 2024 and 2023. Below is a summary of the Company's goodwill by reporting unit: December 31, 2025 2024 (in millions) Commercial banking (1) $ 290 $ 290 Mortgage banking (2) 200 200 Legal banking (3) 37 37 Total $ 527 $ 527 (1) This reporting unit offers a standard suite of commercial banking products and services through its traditional branch network, working together with the Company's national platform to provide specialized financial services, and is included within the Company's Commercial reportable segment. (2) This reporting unit offers mortgage lending products and services and is included within the Company's Consumer Related reportable segment. (3) This reporting unit provides specialized banking services to law firms and claims administrators, including settlement payment solutions, and is included within the Company's Consumer Related reportable segment. 125 Table of Contents The following is a summary of the Company's acquired intangible assets: December 31, 2025 December 31, 2024 Gross Carrying Amount Accumulated Amortization Net Carrying Amount Gross Carrying Amount Accumulated Amortization Net Carrying Amount (in millions) Subject to amortization Core deposits $ 14 $ 14 $ — $ 14 $ 13 $ 1 Correspondent customer relationships 76 18 58 76 14 62 Customer relationships 18 11 7 18 9 9 Developed technology 4 3 1 4 2 2 Operating licenses 56 7 49 56 6 50 Trade names 10 3 7 10 2 8 Total intangible assets subject to amortization $ 178 $ 56 $ 122",
+            "note": "Total intangible assets subject to amortization: gross $178m less accumulated amortization $56m equals net $122m."
+          }
+        },
+        "parentEquity": {
+          "status": "reported",
+          "value": 7652600000,
+          "unit": "USD",
+          "scope": "parent",
+          "basis": "derived-from-reviewed-statement-of-equity",
+          "source": {
+            "type": "sec-filing",
+            "symbol": "NYSE:WAL",
+            "issuer": "WESTERN ALLIANCE BANCORPORATION",
+            "cik": "0001212545",
+            "periodEnd": "2025-12-31",
+            "form": "10-K",
+            "accession": "0001628280-26-010336",
+            "filedAt": "2026-02-23",
+            "url": "https://www.sec.gov/Archives/edgar/data/1212545/000162828026010336/wal-20251231.htm",
+            "location": "Consolidated Statements of Stockholders’ Equity — December 31, 2025 balances",
+            "excerpt": "WESTERN ALLIANCE BANCORPORATION AND SUBSIDIARIES CONSOLIDATED STATEMENTS OF STOCKHOLDERS’ EQUITY Preferred Stock Common Stock Additional Paid in Capital Treasury Stock Accumulated Other Comprehensive Income (Loss) Retained Earnings Noncontrolling Interest in Subsidiary Total Equity Shares Amount Shares Amount (in millions) Balance, December 31, 2022 12.0 $ 294.5 108.9 $ — $ 2,163.7 $ ( 105.3 ) $ ( 661.0 ) $ 3,664.1 $ — $ 5,356.0 Net income — — — — — — — 722.4 — 722.4 Restricted stock, performance stock units, and other grants, net — — 0.7 — 34.4 — — — — 34.4 Restricted stock surrendered (1) — — ( 0.2 ) — — ( 11.0 ) — — — ( 11.0 ) Dividends paid to preferred stockholders — — — — — — — ( 12.8 ) — ( 12.8 ) Dividends paid to common stockholders — — — — — — — ( 158.7 ) — ( 158.7 ) Other comprehensive income, net — — — — — — 148.1 — — 148.1 Balance, December 31, 2023 12.0 $ 294.5 109.4 $ — $ 2,198.1 $ ( 116.3 ) $ ( 512.9 ) $ 4,215.0 $ — $ 6,078.4 Net income — — — — — — — 787.7 — 787.7 Restricted stock, performance stock units, and other grants, net — — 0.7 — 47.7 — — — — 47.7 Restricted stock surrendered (1) — — ( 0.1 ) — — ( 8.7 ) — — — ( 8.7 ) Dividends paid to preferred stockholders — — — — — — — ( 12.8 ) — ( 12.8 ) Dividends paid to common stockholders — — — — — — — ( 164.0 ) — ( 164.0 ) Other comprehensive loss, net — — — — — — ( 20.8 ) — — ( 20.8 ) Balance, December 31, 2024 12.0 $ 294.5 110.0 $ — $ 2,245.8 $ ( 125.0 ) $ ( 533.7 ) $ 4,825.9 $ — $ 6,707.5 Net income — — — — — — — 969.0 21.6 990.6 Restricted stock, performance stock units, and other grants, net — — 0.4 — 51.4 — — — — 51.4 Restricted stock surrendered (1) — — ( 0.1 ) — — ( 11.9 ) — — — ( 11.9 ) Equity issued by subsidiary — — — — — — — — 293.3 293.3 Stock repurchase — — ( 0.8 ) — ( 65.4 ) — — ( 2.7 ) — ( 68.1 ) Dividends paid to preferred stockholders — — — — — — — ( 12.8 ) — ( 12.8 ) Dividends paid to noncontrolling interest — — — — — — — — ( 21.6 ) ( 21.6 ) Dividends paid to common stockholders — — — — 0.2 — — ( 172.2 ) — ( 172.0 ) Other comprehensive income, net — — — — — — 189.5 — — 189.5 Balance, December 31, 2025 12.0 $ 294.5 109.5 $ — $ 2,232.0 $ ( 136.9 ) $ ( 344.2 ) $ 5,607.2 $ 293.3 $ 7,945.9",
+            "note": "Derived as total equity $7,945.9m less NCI $293.3m; also equals preferred $294.5m + common stock/APIC $2,232.0m + treasury $(136.9)m + AOCI $(344.2)m + retained earnings $5,607.2m = $7,652.6m."
+          }
+        },
+        "totalEquity": {
+          "status": "reported",
+          "value": 7945900000,
+          "unit": "USD",
+          "scope": "parent",
+          "source": {
+            "type": "sec-filing",
+            "symbol": "NYSE:WAL",
+            "issuer": "WESTERN ALLIANCE BANCORPORATION",
+            "cik": "0001212545",
+            "periodEnd": "2025-12-31",
+            "form": "10-K",
+            "accession": "0001628280-26-010336",
+            "filedAt": "2026-02-23",
+            "url": "https://www.sec.gov/Archives/edgar/data/1212545/000162828026010336/wal-20251231.htm",
+            "location": "Consolidated Statements of Stockholders’ Equity — December 31, 2025 balances",
+            "excerpt": "WESTERN ALLIANCE BANCORPORATION AND SUBSIDIARIES CONSOLIDATED STATEMENTS OF STOCKHOLDERS’ EQUITY Preferred Stock Common Stock Additional Paid in Capital Treasury Stock Accumulated Other Comprehensive Income (Loss) Retained Earnings Noncontrolling Interest in Subsidiary Total Equity Shares Amount Shares Amount (in millions) Balance, December 31, 2022 12.0 $ 294.5 108.9 $ — $ 2,163.7 $ ( 105.3 ) $ ( 661.0 ) $ 3,664.1 $ — $ 5,356.0 Net income — — — — — — — 722.4 — 722.4 Restricted stock, performance stock units, and other grants, net — — 0.7 — 34.4 — — — — 34.4 Restricted stock surrendered (1) — — ( 0.2 ) — — ( 11.0 ) — — — ( 11.0 ) Dividends paid to preferred stockholders — — — — — — — ( 12.8 ) — ( 12.8 ) Dividends paid to common stockholders — — — — — — — ( 158.7 ) — ( 158.7 ) Other comprehensive income, net — — — — — — 148.1 — — 148.1 Balance, December 31, 2023 12.0 $ 294.5 109.4 $ — $ 2,198.1 $ ( 116.3 ) $ ( 512.9 ) $ 4,215.0 $ — $ 6,078.4 Net income — — — — — — — 787.7 — 787.7 Restricted stock, performance stock units, and other grants, net — — 0.7 — 47.7 — — — — 47.7 Restricted stock surrendered (1) — — ( 0.1 ) — — ( 8.7 ) — — — ( 8.7 ) Dividends paid to preferred stockholders — — — — — — — ( 12.8 ) — ( 12.8 ) Dividends paid to common stockholders — — — — — — — ( 164.0 ) — ( 164.0 ) Other comprehensive loss, net — — — — — — ( 20.8 ) — — ( 20.8 ) Balance, December 31, 2024 12.0 $ 294.5 110.0 $ — $ 2,245.8 $ ( 125.0 ) $ ( 533.7 ) $ 4,825.9 $ — $ 6,707.5 Net income — — — — — — — 969.0 21.6 990.6 Restricted stock, performance stock units, and other grants, net — — 0.4 — 51.4 — — — — 51.4 Restricted stock surrendered (1) — — ( 0.1 ) — — ( 11.9 ) — — — ( 11.9 ) Equity issued by subsidiary — — — — — — — — 293.3 293.3 Stock repurchase — — ( 0.8 ) — ( 65.4 ) — — ( 2.7 ) — ( 68.1 ) Dividends paid to preferred stockholders — — — — — — — ( 12.8 ) — ( 12.8 ) Dividends paid to noncontrolling interest — — — — — — — — ( 21.6 ) ( 21.6 ) Dividends paid to common stockholders — — — — 0.2 — — ( 172.2 ) — ( 172.0 ) Other comprehensive income, net — — — — — — 189.5 — — 189.5 Balance, December 31, 2025 12.0 $ 294.5 109.5 $ — $ 2,232.0 $ ( 136.9 ) $ ( 344.2 ) $ 5,607.2 $ 293.3 $ 7,945.9",
+            "note": "Reported December 31, 2025 total equity balance $7,945.9m; the balance sheet rounds this to $7,946m."
+          }
+        }
+      },
+      "nciShares": {
+        "goodwill": 0,
+        "intangibles": 0,
+        "basis": "company-tangible-common-equity-reconciliation-deducts-full-consolidated-goodwill-and-intangibles-after-separately-deducting-nci-and-preferred",
+        "source": {
+          "type": "sec-filing",
+          "symbol": "NYSE:WAL",
+          "issuer": "WESTERN ALLIANCE BANCORPORATION",
+          "cik": "0001212545",
+          "periodEnd": "2025-12-31",
+          "form": "10-K",
+          "accession": "0001628280-26-010336",
+          "filedAt": "2026-02-23",
+          "url": "https://www.sec.gov/Archives/edgar/data/1212545/000162828026010336/wal-20251231.htm",
+          "location": "MD&A — Tangible Common Equity and Return on Average Tangible Common Equity",
+          "excerpt": "Tangible Common Equity and Return on Average Tangible Common Equity The following tables present financial measures related to tangible common equity. Tangible common equity represents total equity reduced by goodwill and intangible assets, preferred stock, and noncontrolling interest in subsidiary. Management believes tangible common equity financial measures are useful in evaluating the Company's capital strength, financial condition, and ability to manage potential losses. December 31, 2025 2024 (dollars and shares in millions) Total equity $ 7,946 $ 6,707 Less: Preferred stock 295 295 Noncontrolling interest in subsidiary 293 — Total common stockholders' equity 7,358 6,412 Less: goodwill and intangible assets, net 649 659 Total tangible common stockholders' equity 6,709 5,753 Plus: deferred tax - attributed to intangible assets 2 2 Total tangible common equity, net of tax $ 6,711 $ 5,755 Total assets $ 92,774 $ 80,934 Less: goodwill and intangible assets, net 649 659 Tangible assets 92,125 80,275 Plus: deferred tax - attributed to intangible assets 2 2 Total tangible assets, net of tax $ 92,127 $ 80,277 Tangible common equity ratio 7.3 % 7.2 % Common shares outstanding 109.5 110.1 Book value per common share $ 67.20 $ 58.24 Tangible book value per common share, net of tax 61.29 52.27",
+          "note": "The company deducts preferred stock $295m and NCI $293m from total equity $7,946m, then deducts the full $649m of goodwill and intangible assets to arrive at total tangible common stockholders’ equity $6,709m. This bridge follows that presentation with zero NCI share of goodwill and intangibles."
+        }
+      },
+      "shareEvidence": {
+        "basis": "period-end-outstanding",
+        "asOf": "2025-12-31",
+        "periodEnd": "2025-12-31",
+        "exact": true,
+        "classes": [
+          {
+            "name": "Common stock",
+            "shares": 109509381,
+            "economicRights": "common"
+          }
+        ],
+        "source": {
+          "type": "sec-filing",
+          "symbol": "NYSE:WAL",
+          "issuer": "WESTERN ALLIANCE BANCORPORATION",
+          "cik": "0001212545",
+          "periodEnd": "2025-12-31",
+          "form": "10-K",
+          "accession": "0001628280-26-010336",
+          "filedAt": "2026-02-23",
+          "url": "https://www.sec.gov/Archives/edgar/data/1212545/000162828026010336/wal-20251231.htm",
+          "location": "Consolidated Balance Sheets — equity",
+          "excerpt": "WESTERN ALLIANCE BANCORPORATION AND SUBSIDIARIES CONSOLIDATED BALANCE SHEETS December 31, 2025 2024 (in millions, except shares and per share amounts) Assets: Cash and due from banks $ 497 $ 320 Interest bearing deposits in other financial institutions 3,099 3,776 Cash and cash equivalents 3,596 4,096 Investment securities - AFS, at fair value; amortized cost of $ 19,303 and $ 14,178 at December 31, 2025 and 2024, respectively (ACL of $ — and $ 0.4 at December 31, 2025 and 2024, respectively) 18,788 13,468 Investment securities - HTM, at amortized cost and net of allowance for credit losses of $ 12.9 and $ 16.4 (fair value of $ 1,427 and $ 1,309 ) at December 31, 2025 and 2024, respectively 1,571 1,510 Investment securities - equity 79 117 Investments in restricted stock, at cost 248 232 Loans HFS 3,498 2,286 Loans HFI, net of deferred fees and costs 58,677 53,676 Less: allowance for credit losses ( 461 ) ( 374 ) Net loans held for investment 58,216 53,302 Mortgage servicing rights 1,494 1,127 Premises and equipment, net 442 361 Operating lease right of use asset 131 128 Bank owned life insurance 1,057 1,011 Goodwill and intangible assets, net 649 659 Deferred tax assets, net 349 281 Investments in LIHTC and renewable energy 593 606 Other assets 2,063 1,750 Total assets $ 92,774 $ 80,934 Liabilities: Deposits: Non-interest bearing $ 24,353 $ 18,846 Interest bearing 52,806 47,495 Total deposits 77,159 66,341 Other borrowings 5,240 5,573 Qualifying debt 1,076 899 Operating lease liability 160 159 Other liabilities 1,193 1,255 Total liabilities 84,828 74,227 Commitments and contingencies (Note 18) Equity: Preferred stock (par value $ 0.0001 ; 20,000,000 authorized; 30,000 shares ( 12,000,000 depositary shares) issued and outstanding and liquidation value per depositary share of $ 25 at December 31, 2025 and 2024) 295 295 Common stock (par value $ 0.0001 ; 200,000,000 authorized; 112,491,068 and 112,897,807 shares issued at December 31, 2025 and 2024, respectively) and additional paid in capital 2,232 2,245 Treasury stock, at cost ( 2,981,687 and 2,845,201 shares at December 31, 2025 and 2024, respectively) ( 137 ) ( 125 ) Accumulated other comprehensive loss ( 344 ) ( 534 ) Retained earnings 5,607 4,826 Total Western Alliance stockholders’ equity 7,653 6,707 Noncontrolling interest in subsidiary 293 — Total equity 7,946 6,707 Total liabilities and equity $ 92,774 $ 80,934",
+          "note": "At December 31, 2025, 112,491,068 common shares were issued and 2,981,687 treasury shares were held; outstanding is 109,509,381. The cover date count of 109,879,137 at February 18, 2026 is later and is not used."
+        }
+      },
+      "reviewNotes": [
+        "Balance sheet (in millions, rounded): preferred stock $295; total Western Alliance stockholders’ equity $7,653; NCI $293; total equity $7,946. The statement of stockholders’ equity shows $294.5 preferred, $293.3 NCI, and $7,945.9 total equity, which reconciles to $7,652.6 parent equity at 0.1m precision.",
+        "The source-reviewed balance sheet share counts are 112,491,068 issued less 2,981,687 treasury = 109,509,381 outstanding at December 31, 2025. That exact period-end count replaces the 2026-02-18 cover-date count used by the machine bridge.",
+        "Note 9: goodwill $527m and net intangibles $122m (gross $178m less accumulated amortization $56m); total $649m, matching the balance sheet caption. The MD&A tangible-common-equity reconciliation deducts the full $649m after separately deducting preferred stock and NCI.",
+        "The NCI arose from $293m of preferred stock issued by the Company’s REIT subsidiary. The company TCE table presents it separately and deducts full consolidated goodwill and intangibles; this candidate sets NCI shares of goodwill and intangibles to zero on that basis.",
+        "Stage 4 consumes the 0.1m statement-of-stockholders’-equity balances through sourceOverrides: preferred $294.5m, NCI $293.3m, total equity $7,945.9m, and parent equity $7,652.6m derived as total less NCI.",
+        "The source-reviewed parent/total/NCI values reconcile to zero. With NCI share of goodwill and intangibles fixed at zero per the company TCE presentation, parent common equity is $7,358.1m and tangible common equity is $6,709.1m; period shares remain 109,509,381."
+      ],
+      "validation": {
+        "method": "derived-from-reviewed-statement-of-stockholders-equity-0.1m",
+        "expectedParentEquity": 7652600000,
+        "expectedTotalEquity": 7945900000,
+        "expectedNci": 293300000,
+        "expectedPreferredStock": 294500000,
+        "expectedParentCommonEquity": 7358100000,
+        "expectedGoodwill": 527000000,
+        "expectedIntangibles": 122000000,
+        "expectedTangibleCommonEquity": 6709100000,
+        "expectedPeriodEndShares": 109509381,
+        "expectedBookPerShare": 67.1915,
+        "expectedTangibleBookPerShare": 61.2651,
+        "companyReportedBookValuePerCommonShare": 67.2,
+        "companyReportedTangibleBookValuePerShareNetOfTax": 61.29
+      },
+      "sources": [
+        {
+          "type": "sec-filing",
+          "symbol": "NYSE:WAL",
+          "issuer": "WESTERN ALLIANCE BANCORPORATION",
+          "cik": "0001212545",
+          "periodEnd": "2025-12-31",
+          "form": "10-K",
+          "accession": "0001628280-26-010336",
+          "filedAt": "2026-02-23",
+          "url": "https://www.sec.gov/Archives/edgar/data/1212545/000162828026010336/wal-20251231.htm",
+          "location": "Consolidated Balance Sheets — assets, liabilities and equity",
+          "excerpt": "WESTERN ALLIANCE BANCORPORATION AND SUBSIDIARIES CONSOLIDATED BALANCE SHEETS December 31, 2025 2024 (in millions, except shares and per share amounts) Assets: Cash and due from banks $ 497 $ 320 Interest bearing deposits in other financial institutions 3,099 3,776 Cash and cash equivalents 3,596 4,096 Investment securities - AFS, at fair value; amortized cost of $ 19,303 and $ 14,178 at December 31, 2025 and 2024, respectively (ACL of $ — and $ 0.4 at December 31, 2025 and 2024, respectively) 18,788 13,468 Investment securities - HTM, at amortized cost and net of allowance for credit losses of $ 12.9 and $ 16.4 (fair value of $ 1,427 and $ 1,309 ) at December 31, 2025 and 2024, respectively 1,571 1,510 Investment securities - equity 79 117 Investments in restricted stock, at cost 248 232 Loans HFS 3,498 2,286 Loans HFI, net of deferred fees and costs 58,677 53,676 Less: allowance for credit losses ( 461 ) ( 374 ) Net loans held for investment 58,216 53,302 Mortgage servicing rights 1,494 1,127 Premises and equipment, net 442 361 Operating lease right of use asset 131 128 Bank owned life insurance 1,057 1,011 Goodwill and intangible assets, net 649 659 Deferred tax assets, net 349 281 Investments in LIHTC and renewable energy 593 606 Other assets 2,063 1,750 Total assets $ 92,774 $ 80,934 Liabilities: Deposits: Non-interest bearing $ 24,353 $ 18,846 Interest bearing 52,806 47,495 Total deposits 77,159 66,341 Other borrowings 5,240 5,573 Qualifying debt 1,076 899 Operating lease liability 160 159 Other liabilities 1,193 1,255 Total liabilities 84,828 74,227 Commitments and contingencies (Note 18) Equity: Preferred stock (par value $ 0.0001 ; 20,000,000 authorized; 30,000 shares ( 12,000,000 depositary shares) issued and outstanding and liquidation value per depositary share of $ 25 at December 31, 2025 and 2024) 295 295 Common stock (par value $ 0.0001 ; 200,000,000 authorized; 112,491,068 and 112,897,807 shares issued at December 31, 2025 and 2024, respectively) and additional paid in capital 2,232 2,245 Treasury stock, at cost ( 2,981,687 and 2,845,201 shares at December 31, 2025 and 2024, respectively) ( 137 ) ( 125 ) Accumulated other comprehensive loss ( 344 ) ( 534 ) Retained earnings 5,607 4,826 Total Western Alliance stockholders’ equity 7,653 6,707 Noncontrolling interest in subsidiary 293 — Total equity 7,946 6,707 Total liabilities and equity $ 92,774 $ 80,934"
+        },
+        {
+          "type": "sec-filing",
+          "symbol": "NYSE:WAL",
+          "issuer": "WESTERN ALLIANCE BANCORPORATION",
+          "cik": "0001212545",
+          "periodEnd": "2025-12-31",
+          "form": "10-K",
+          "accession": "0001628280-26-010336",
+          "filedAt": "2026-02-23",
+          "url": "https://www.sec.gov/Archives/edgar/data/1212545/000162828026010336/wal-20251231.htm",
+          "location": "Consolidated Statements of Stockholders’ Equity",
+          "excerpt": "WESTERN ALLIANCE BANCORPORATION AND SUBSIDIARIES CONSOLIDATED STATEMENTS OF STOCKHOLDERS’ EQUITY Preferred Stock Common Stock Additional Paid in Capital Treasury Stock Accumulated Other Comprehensive Income (Loss) Retained Earnings Noncontrolling Interest in Subsidiary Total Equity Shares Amount Shares Amount (in millions) Balance, December 31, 2022 12.0 $ 294.5 108.9 $ — $ 2,163.7 $ ( 105.3 ) $ ( 661.0 ) $ 3,664.1 $ — $ 5,356.0 Net income — — — — — — — 722.4 — 722.4 Restricted stock, performance stock units, and other grants, net — — 0.7 — 34.4 — — — — 34.4 Restricted stock surrendered (1) — — ( 0.2 ) — — ( 11.0 ) — — — ( 11.0 ) Dividends paid to preferred stockholders — — — — — — — ( 12.8 ) — ( 12.8 ) Dividends paid to common stockholders — — — — — — — ( 158.7 ) — ( 158.7 ) Other comprehensive income, net — — — — — — 148.1 — — 148.1 Balance, December 31, 2023 12.0 $ 294.5 109.4 $ — $ 2,198.1 $ ( 116.3 ) $ ( 512.9 ) $ 4,215.0 $ — $ 6,078.4 Net income — — — — — — — 787.7 — 787.7 Restricted stock, performance stock units, and other grants, net — — 0.7 — 47.7 — — — — 47.7 Restricted stock surrendered (1) — — ( 0.1 ) — — ( 8.7 ) — — — ( 8.7 ) Dividends paid to preferred stockholders — — — — — — — ( 12.8 ) — ( 12.8 ) Dividends paid to common stockholders — — — — — — — ( 164.0 ) — ( 164.0 ) Other comprehensive loss, net — — — — — — ( 20.8 ) — — ( 20.8 ) Balance, December 31, 2024 12.0 $ 294.5 110.0 $ — $ 2,245.8 $ ( 125.0 ) $ ( 533.7 ) $ 4,825.9 $ — $ 6,707.5 Net income — — — — — — — 969.0 21.6 990.6 Restricted stock, performance stock units, and other grants, net — — 0.4 — 51.4 — — — — 51.4 Restricted stock surrendered (1) — — ( 0.1 ) — — ( 11.9 ) — — — ( 11.9 ) Equity issued by subsidiary — — — — — — — — 293.3 293.3 Stock repurchase — — ( 0.8 ) — ( 65.4 ) — — ( 2.7 ) — ( 68.1 ) Dividends paid to preferred stockholders — — — — — — — ( 12.8 ) — ( 12.8 ) Dividends paid to noncontrolling interest — — — — — — — — ( 21.6 ) ( 21.6 ) Dividends paid to common stockholders — — — — 0.2 — — ( 172.2 ) — ( 172.0 ) Other comprehensive income, net — — — — — — 189.5 — — 189.5 Balance, December 31, 2025 12.0 $ 294.5 109.5 $ — $ 2,232.0 $ ( 136.9 ) $ ( 344.2 ) $ 5,607.2 $ 293.3 $ 7,945.9"
+        },
+        {
+          "type": "sec-filing",
+          "symbol": "NYSE:WAL",
+          "issuer": "WESTERN ALLIANCE BANCORPORATION",
+          "cik": "0001212545",
+          "periodEnd": "2025-12-31",
+          "form": "10-K",
+          "accession": "0001628280-26-010336",
+          "filedAt": "2026-02-23",
+          "url": "https://www.sec.gov/Archives/edgar/data/1212545/000162828026010336/wal-20251231.htm",
+          "location": "Note 9 — Goodwill and Other Intangible Assets",
+          "excerpt": "9. GOODWILL AND OTHER INTANGIBLE ASSETS Goodwill represents the excess consideration paid for net assets acquired in a business combination over their fair value. Goodwill and other intangible assets acquired in a business combination that are determined to have an indefinite useful life are not subject to amortization, but are subsequently evaluated for impairment at least annually. The Company performs its annual goodwill and intangibles impairment tests as of October 1 each year, or more often if events or circumstances indicate the carrying value may not be recoverable. During the years ended December 31, 2025 and 2024, there were no events or circumstances that indicated an interim impairment test of goodwill or other intangible assets was necessary. During the year ended December 31, 2023, due to the industry disruption from the bank failures in early 2023, the Company performed an interim Step 0 goodwill impairment assessment as of each interim quarter end date. The Step 0 assessment included assessing the financial performance of the Company and analyzing qualitative factors applicable to the Company. As of each interim assessment date, management concluded that the long-term financial performance of the Company was not significantly altered as a result of these events or circumstances. Accordingly, it was determined that it was more likely than not the fair value of the Company and its reporting units exceeded their respective carrying values as of each interim assessment date. For the Company's annual goodwill impairment assessment as of October 1, 2025, the Company performed a qualitative goodwill impairment assessment. As of October 1, 2024 and 2023, the Company elected to perform a Step 1 assessment. The Step 1 assessment employed income and market approaches in determining the fair value of the Company’s reporting units. The income approach utilized the reporting unit's forecasted cash flows (including a terminal value approach to estimate cash flows beyond the final year of the forecast) and the reporting unit's estimated cost of equity as the discount rate to estimate value. Forecasted cash flows included estimates of earnings projections, growth, and credit loss expectations. The market approach relied upon valuation multiples derived from stock prices and enterprise values of publicly traded companies and also incorporated a control premium to develop an estimate of value. Based on the analyses performed, the Company determined the fair value of the Company and its reporting units exceeded their respective carrying values and therefore, goodwill impairment charges were not recorded during the years ended December 31, 2025, 2024, and 2023. In addition, the Company's annual intangibles impairment assessment as of October 1, 2025, 2024, and 2023 indicated intangible assets were not impaired. Therefore, no impairment charges related to the Company's intangible assets were recorded during the years ended December 31, 2025, 2024 and 2023. Below is a summary of the Company's goodwill by reporting unit: December 31, 2025 2024 (in millions) Commercial banking (1) $ 290 $ 290 Mortgage banking (2) 200 200 Legal banking (3) 37 37 Total $ 527 $ 527 (1) This reporting unit offers a standard suite of commercial banking products and services through its traditional branch network, working together with the Company's national platform to provide specialized financial services, and is included within the Company's Commercial reportable segment. (2) This reporting unit offers mortgage lending products and services and is included within the Company's Consumer Related reportable segment. (3) This reporting unit provides specialized banking services to law firms and claims administrators, including settlement payment solutions, and is included within the Company's Consumer Related reportable segment. 125 Table of Contents The following is a summary of the Company's acquired intangible assets: December 31, 2025 December 31, 2024 Gross Carrying Amount Accumulated Amortization Net Carrying Amount Gross Carrying Amount Accumulated Amortization Net Carrying Amount (in millions) Subject to amortization Core deposits $ 14 $ 14 $ — $ 14 $ 13 $ 1 Correspondent customer relationships 76 18 58 76 14 62 Customer relationships 18 11 7 18 9 9 Developed technology 4 3 1 4 2 2 Operating licenses 56 7 49 56 6 50 Trade names 10 3 7 10 2 8 Total intangible assets subject to amortization $ 178 $ 56 $ 122"
+        },
+        {
+          "type": "sec-filing",
+          "symbol": "NYSE:WAL",
+          "issuer": "WESTERN ALLIANCE BANCORPORATION",
+          "cik": "0001212545",
+          "periodEnd": "2025-12-31",
+          "form": "10-K",
+          "accession": "0001628280-26-010336",
+          "filedAt": "2026-02-23",
+          "url": "https://www.sec.gov/Archives/edgar/data/1212545/000162828026010336/wal-20251231.htm",
+          "location": "MD&A — Tangible Common Equity and Return on Average Tangible Common Equity",
+          "excerpt": "Tangible Common Equity and Return on Average Tangible Common Equity The following tables present financial measures related to tangible common equity. Tangible common equity represents total equity reduced by goodwill and intangible assets, preferred stock, and noncontrolling interest in subsidiary. Management believes tangible common equity financial measures are useful in evaluating the Company's capital strength, financial condition, and ability to manage potential losses. December 31, 2025 2024 (dollars and shares in millions) Total equity $ 7,946 $ 6,707 Less: Preferred stock 295 295 Noncontrolling interest in subsidiary 293 — Total common stockholders' equity 7,358 6,412 Less: goodwill and intangible assets, net 649 659 Total tangible common stockholders' equity 6,709 5,753 Plus: deferred tax - attributed to intangible assets 2 2 Total tangible common equity, net of tax $ 6,711 $ 5,755 Total assets $ 92,774 $ 80,934 Less: goodwill and intangible assets, net 649 659 Tangible assets 92,125 80,275 Plus: deferred tax - attributed to intangible assets 2 2 Total tangible assets, net of tax $ 92,127 $ 80,277 Tangible common equity ratio 7.3 % 7.2 % Common shares outstanding 109.5 110.1 Book value per common share $ 67.20 $ 58.24 Tangible book value per common share, net of tax 61.29 52.27"
+        },
+        {
+          "type": "sec-filing",
+          "symbol": "NYSE:WAL",
+          "issuer": "WESTERN ALLIANCE BANCORPORATION",
+          "cik": "0001212545",
+          "periodEnd": "2025-12-31",
+          "form": "10-K",
+          "accession": "0001628280-26-010336",
+          "filedAt": "2026-02-23",
+          "url": "https://www.sec.gov/Archives/edgar/data/1212545/000162828026010336/wal-20251231.htm",
+          "location": "MD&A — REIT preferred stock issuance",
+          "excerpt": "Proceeds from the REIT preferred stock issuance totaled $293 million, net of issuance costs, and was recognized as a noncontrolling interest in subsidiary."
+        }
+      ],
+      "openQuestions": []
+    },
+    {
+      "symbol": "NYSE:RNR",
+      "issuer": "RENAISSANCERE HOLDINGS LTD",
+      "cik": "0000913144",
+      "periodEnd": "2025-12-31",
+      "form": "10-K",
+      "accession": "0000913144-26-000012",
+      "filedAt": "2026-02-11",
+      "url": "https://www.sec.gov/Archives/edgar/data/913144/000091314426000012/rnr-20251231.htm",
+      "reviewStatus": "candidate-primary-source-reviewed",
+      "components": {
+        "preferredStock": {
+          "status": "reported",
+          "value": 750000000,
+          "unit": "USD",
+          "scope": "parent",
+          "carryingValue": 750000000,
+          "basis": "carrying-value",
+          "source": {
+            "type": "sec-filing",
+            "symbol": "NYSE:RNR",
+            "issuer": "RENAISSANCERE HOLDINGS LTD",
+            "cik": "0000913144",
+            "periodEnd": "2025-12-31",
+            "form": "10-K",
+            "accession": "0000913144-26-000012",
+            "filedAt": "2026-02-11",
+            "url": "https://www.sec.gov/Archives/edgar/data/913144/000091314426000012/rnr-20251231.htm",
+            "location": "Consolidated Balance Sheets — shareholders’ equity",
+            "excerpt": "Goodwill and other intangible assets (Note 4) 633,087 704,132 Total assets $ 53,800,390 $ 50,707,550 Liabilities, Noncontrolling Interests and Shareholders’ Equity Liabilities Reserve for claims and claim expenses (Note 8) $ 22,302,345 $ 21,303,491 Unearned premiums 6,028,174 5,950,415 Debt (Note 9) 2,329,201 1,886,689 Reinsurance balances payable 2,540,518 2,804,344 Payable for investments purchased 533,101 150,721 Other liabilities 856,302 1,060,129 Total liabilities 34,589,641 33,155,789 Commitments and contingencies (Note 20) Redeemable noncontrolling interests (Note 10) 7,602,092 6,977,749 Shareholders’ Equity Preference shares: $ 1.00 par value – 30,000 shares issued and outstanding at December 31, 2025 (2024 – 30,000 ) (Note 12) 750,000 750,000 Common shares: $ 1.00 par value – 43,961,539 shares issued and outstanding at December 31, 2025 (2024 – 50,180,987 ) (Note 12) 43,962 50,181 Additional paid-in capital (Note 12) — 1,512,435 Accumulated other comprehensive income (loss) ( 12,626 ) ( 14,756 ) Retained earnings (Note 12) 10,827,321 8,276,152 Total shareholders’ equity attributable to RenaissanceRe 11,608,657 10,574,012 Total liabilities, noncontrolling interests and shareholders’ equity $ 53,800,390 $ 50,707,550",
+            "note": "Preference shares $750,000 thousand."
+          }
+        },
+        "goodwill": {
+          "status": "reported",
+          "value": 300534000,
+          "unit": "USD",
+          "scope": "consolidated",
+          "source": {
+            "type": "sec-filing",
+            "symbol": "NYSE:RNR",
+            "issuer": "RENAISSANCERE HOLDINGS LTD",
+            "cik": "0000913144",
+            "periodEnd": "2025-12-31",
+            "form": "10-K",
+            "accession": "0000913144-26-000012",
+            "filedAt": "2026-02-11",
+            "url": "https://www.sec.gov/Archives/edgar/data/913144/000091314426000012/rnr-20251231.htm",
+            "location": "Note 4 — Goodwill and Other Intangible Assets",
+            "excerpt": "NOTE 4. GOODWILL AND OTHER INTANGIBLE ASSETS The following tables show an analysis of goodwill and other intangible assets, net of foreign currency translation adjustments, included in goodwill and other intangible assets on the Company’s consolidated balance sheets: Goodwill and Other Intangible Assets At December 31, 2025 2024 Goodwill, net $ 300,534 $ 300,507 Other intangible assets, net 332,553 403,625 Total goodwill and other intangible assets $ 633,087 $ 704,132 Included in goodwill and other intangible assets on the Company’s consolidated balance sheet at December 31, 2025 was gross goodwill of $ 302.8 million (2024 - $ 302.8 million, 2023 - $ 302.8 million). Included in goodwill, net at December 31, 2025 was accumulated impairment losses of $ 2.3 million (2024 - $ 2.3 million). F-21 In addition, the Company has also recorded goodwill and other intangible assets included in investments in other ventures, under equity method on the Company’s consolidated balance sheets: Goodwill and Other Intangible Assets Included in Investments in Other Ventures, Under Equity Method At December 31, 2025 2024 Goodwill, net $ 8,724 $ 8,724 Other intangible assets, net 183 207 Total goodwill and other intangible assets $ 8,907 $ 8,931",
+            "note": "Consolidated goodwill, net $300,534 thousand. The 10-K does not allocate this between parent and redeemable NCI holders."
+          }
+        },
+        "intangibles": {
+          "status": "reported",
+          "value": 332553000,
+          "unit": "USD",
+          "scope": "consolidated",
+          "source": {
+            "type": "sec-filing",
+            "symbol": "NYSE:RNR",
+            "issuer": "RENAISSANCERE HOLDINGS LTD",
+            "cik": "0000913144",
+            "periodEnd": "2025-12-31",
+            "form": "10-K",
+            "accession": "0000913144-26-000012",
+            "filedAt": "2026-02-11",
+            "url": "https://www.sec.gov/Archives/edgar/data/913144/000091314426000012/rnr-20251231.htm",
+            "location": "Note 4 — Goodwill and Other Intangible Assets",
+            "excerpt": "NOTE 4. GOODWILL AND OTHER INTANGIBLE ASSETS The following tables show an analysis of goodwill and other intangible assets, net of foreign currency translation adjustments, included in goodwill and other intangible assets on the Company’s consolidated balance sheets: Goodwill and Other Intangible Assets At December 31, 2025 2024 Goodwill, net $ 300,534 $ 300,507 Other intangible assets, net 332,553 403,625 Total goodwill and other intangible assets $ 633,087 $ 704,132 Included in goodwill and other intangible assets on the Company’s consolidated balance sheet at December 31, 2025 was gross goodwill of $ 302.8 million (2024 - $ 302.8 million, 2023 - $ 302.8 million). Included in goodwill, net at December 31, 2025 was accumulated impairment losses of $ 2.3 million (2024 - $ 2.3 million). F-21 In addition, the Company has also recorded goodwill and other intangible assets included in investments in other ventures, under equity method on the Company’s consolidated balance sheets: Goodwill and Other Intangible Assets Included in Investments in Other Ventures, Under Equity Method At December 31, 2025 2024 Goodwill, net $ 8,724 $ 8,724 Other intangible assets, net 183 207 Total goodwill and other intangible assets $ 8,907 $ 8,931",
+            "note": "Consolidated other intangible assets, net $332,553 thousand. The detailed class table totals $332,736 thousand including $183 thousand of equity-method intangibles."
+          }
+        },
+        "redeemableNoncontrollingInterest": {
+          "status": "reported",
+          "value": 7602092000,
+          "unit": "USD",
+          "placement": "outside-parent-equity",
+          "source": {
+            "type": "sec-filing",
+            "symbol": "NYSE:RNR",
+            "issuer": "RENAISSANCERE HOLDINGS LTD",
+            "cik": "0000913144",
+            "periodEnd": "2025-12-31",
+            "form": "10-K",
+            "accession": "0000913144-26-000012",
+            "filedAt": "2026-02-11",
+            "url": "https://www.sec.gov/Archives/edgar/data/913144/000091314426000012/rnr-20251231.htm",
+            "location": "Consolidated Balance Sheets and Note 10 — Noncontrolling Interests",
+            "excerpt": "NOTE 10. NONCONTROLLING INTERESTS A summary of the Company’s redeemable noncontrolling interests on its consolidated balance sheets is set forth below: At December 31, 2025 2024 Redeemable noncontrolling interest - DaVinci $ 3,701,637 $ 3,061,708 Redeemable noncontrolling interest - Medici 1,398,166 1,646,745 Redeemable noncontrolling interest - Vermeer 1,922,431 1,799,857 Redeemable noncontrolling interest - Fontana 579,858 469,439 Redeemable noncontrolling interests $ 7,602,092 $ 6,977,749 F-56 A summary of the Company’s redeemable noncontrolling interests on its consolidated statements of operations is set forth below: Year ended December 31, 2025 2024 2023 Redeemable noncontrolling interest - DaVinci $ 596,851 $ 627,055 $ 545,812 Redeemable noncontrolling interest - Medici 162,676 202,941 239,250 Redeemable noncontrolling interest - Vermeer 122,574 244,560 239,457 Redeemable noncontrolling interest - Fontana 53,308 15,616 34,476 Net income (loss) attributable to redeemable noncontrolling interests $ 935,409 $ 1,090,172 $ 1,058,995",
+            "note": "Redeemable noncontrolling interests are $7,602,092 thousand for DaVinci, Medici, Vermeer and Fontana and are presented between liabilities and shareholders’ equity, outside parent equity."
+          }
+        }
+      },
+      "shareEvidence": {
+        "basis": "period-end-outstanding",
+        "asOf": "2025-12-31",
+        "periodEnd": "2025-12-31",
+        "exact": true,
+        "classes": [
+          {
+            "name": "Common shares",
+            "shares": 43961539,
+            "economicRights": "common"
+          }
+        ],
+        "source": {
+          "type": "sec-filing",
+          "symbol": "NYSE:RNR",
+          "issuer": "RENAISSANCERE HOLDINGS LTD",
+          "cik": "0000913144",
+          "periodEnd": "2025-12-31",
+          "form": "10-K",
+          "accession": "0000913144-26-000012",
+          "filedAt": "2026-02-11",
+          "url": "https://www.sec.gov/Archives/edgar/data/913144/000091314426000012/rnr-20251231.htm",
+          "location": "Consolidated Balance Sheets — shareholders’ equity",
+          "excerpt": "Goodwill and other intangible assets (Note 4) 633,087 704,132 Total assets $ 53,800,390 $ 50,707,550 Liabilities, Noncontrolling Interests and Shareholders’ Equity Liabilities Reserve for claims and claim expenses (Note 8) $ 22,302,345 $ 21,303,491 Unearned premiums 6,028,174 5,950,415 Debt (Note 9) 2,329,201 1,886,689 Reinsurance balances payable 2,540,518 2,804,344 Payable for investments purchased 533,101 150,721 Other liabilities 856,302 1,060,129 Total liabilities 34,589,641 33,155,789 Commitments and contingencies (Note 20) Redeemable noncontrolling interests (Note 10) 7,602,092 6,977,749 Shareholders’ Equity Preference shares: $ 1.00 par value – 30,000 shares issued and outstanding at December 31, 2025 (2024 – 30,000 ) (Note 12) 750,000 750,000 Common shares: $ 1.00 par value – 43,961,539 shares issued and outstanding at December 31, 2025 (2024 – 50,180,987 ) (Note 12) 43,962 50,181 Additional paid-in capital (Note 12) — 1,512,435 Accumulated other comprehensive income (loss) ( 12,626 ) ( 14,756 ) Retained earnings (Note 12) 10,827,321 8,276,152 Total shareholders’ equity attributable to RenaissanceRe 11,608,657 10,574,012 Total liabilities, noncontrolling interests and shareholders’ equity $ 53,800,390 $ 50,707,550",
+          "note": "Common shares line reports 43,961,539 shares issued and outstanding at December 31, 2025."
+        }
+      },
+      "epsReview": {
+        "status": "source-reconciles-with-participating-share-allocation",
+        "commonNetIncome": 2646959000,
+        "participatingShareAllocation": 42424000,
+        "allocatedCommonNetIncome": 2604535000,
+        "basicWeightedAverageShares": 46316000,
+        "dilutedWeightedAverageShares": 46483000,
+        "reportedBasicEps": 56.23,
+        "reportedDilutedEps": 56.03,
+        "calculatedBasicEps": 56.234,
+        "calculatedDilutedEps": 56.032,
+        "source": {
+          "type": "sec-filing",
+          "symbol": "NYSE:RNR",
+          "issuer": "RENAISSANCERE HOLDINGS LTD",
+          "cik": "0000913144",
+          "periodEnd": "2025-12-31",
+          "form": "10-K",
+          "accession": "0000913144-26-000012",
+          "filedAt": "2026-02-11",
+          "url": "https://www.sec.gov/Archives/edgar/data/913144/000091314426000012/rnr-20251231.htm",
+          "location": "Note 13 — Earnings Per Share",
+          "excerpt": "NOTE 13. EARNINGS PER SHARE The following table sets forth the computation of basic and diluted earnings per common share: Year ended December 31, 2025 2024 2023 (common shares in thousands) Numerator: Net income (loss) available (attributable) to RenaissanceRe common shareholders $ 2,646,959 $ 1,834,985 $ 2,525,757 Amount allocated to participating common shareholders (1) ( 42,424 ) ( 27,472 ) ( 37,308 ) Net income (loss) allocated to RenaissanceRe common shareholders $ 2,604,535 $ 1,807,513 $ 2,488,449 Denominator: Denominator for basic income (loss) per RenaissanceRe common share - weighted average common shares (2) 46,316 51,186 47,493 Per common share equivalents of non-vested shares (2) 167 153 114 Denominator for diluted income (loss) per RenaissanceRe common share - adjusted weighted average common shares and assumed conversions (2) 46,483 51,339 47,607 Net income (loss) available (attributable) to RenaissanceRe common shareholders per common share – basic $ 56.23 $ 35.31 $ 52.40 Net income (loss) available (attributable) to RenaissanceRe common shareholders per common share – diluted $ 56.03 $ 35.21 $ 52.27",
+          "note": "Net income available to common shareholders less $42.424m allocated to participating common shareholders gives the numerator used for basic and diluted EPS."
+        },
+        "note": "The current B2 bridge uses the unallocated net income from companyfacts and does not consume this participation allocation; its EPS check remains mismatch."
+      },
+      "reviewNotes": [
+        "Balance sheet: preference shares $750,000 thousand, common shares 43,961,539; total shareholders’ equity attributable to RenaissanceRe $11,608,657 thousand; redeemable noncontrolling interests $7,602,092 thousand outside parent equity.",
+        "Note 4: consolidated goodwill, net $300,534 thousand; other intangible assets, net $332,553 thousand; total $633,087 thousand. The detailed class table totals $332,736 thousand, including $183 thousand equity-method intangibles, so the companyfacts $332,736 thousand tag is not the consolidated balance-sheet line.",
+        "The 10-K does not disclose how the $633,087 thousand consolidated goodwill and intangibles are allocated to holders of the $7,602,092 thousand redeemable NCI.",
+        "Stage 4 consumes the source-reviewed redeemable NCI component with placement outside-parent-equity through sourceOverrides.",
+        "Stage 4 supplies the Note 13 participating-share allocation of $42.424m; subtracting it from net income available to common gives the EPS numerator $2,604.535m, and basic $56.23 / diluted $56.03 reconcile.",
+        "The 10-K still does not disclose how the $633.087m consolidated goodwill and intangibles are allocated to holders of the $7.602bn redeemable NCI; both allocation deductions remain pending."
+      ],
+      "validation": {
+        "method": "derived-from-period-end-10-K-components",
+        "expectedParentEquity": 11608657000,
+        "expectedPreferredStock": 750000000,
+        "expectedParentCommonEquity": 10858657000,
+        "expectedGoodwill": 300534000,
+        "expectedIntangibles": 332553000,
+        "expectedConsolidatedGoodwillAndIntangibles": 633087000,
+        "expectedRedeemableNoncontrollingInterest": 7602092000,
+        "expectedPeriodEndShares": 43961539,
+        "expectedBookPerShare": 247.0036,
+        "expectedEpsBasic": 56.23,
+        "expectedEpsDiluted": 56.03
+      },
+      "sources": [
+        {
+          "type": "sec-filing",
+          "symbol": "NYSE:RNR",
+          "issuer": "RENAISSANCERE HOLDINGS LTD",
+          "cik": "0000913144",
+          "periodEnd": "2025-12-31",
+          "form": "10-K",
+          "accession": "0000913144-26-000012",
+          "filedAt": "2026-02-11",
+          "url": "https://www.sec.gov/Archives/edgar/data/913144/000091314426000012/rnr-20251231.htm",
+          "location": "Consolidated Balance Sheets — assets, liabilities, redeemable noncontrolling interests and shareholders’ equity",
+          "excerpt": "Goodwill and other intangible assets (Note 4) 633,087 704,132 Total assets $ 53,800,390 $ 50,707,550 Liabilities, Noncontrolling Interests and Shareholders’ Equity Liabilities Reserve for claims and claim expenses (Note 8) $ 22,302,345 $ 21,303,491 Unearned premiums 6,028,174 5,950,415 Debt (Note 9) 2,329,201 1,886,689 Reinsurance balances payable 2,540,518 2,804,344 Payable for investments purchased 533,101 150,721 Other liabilities 856,302 1,060,129 Total liabilities 34,589,641 33,155,789 Commitments and contingencies (Note 20) Redeemable noncontrolling interests (Note 10) 7,602,092 6,977,749 Shareholders’ Equity Preference shares: $ 1.00 par value – 30,000 shares issued and outstanding at December 31, 2025 (2024 – 30,000 ) (Note 12) 750,000 750,000 Common shares: $ 1.00 par value – 43,961,539 shares issued and outstanding at December 31, 2025 (2024 – 50,180,987 ) (Note 12) 43,962 50,181 Additional paid-in capital (Note 12) — 1,512,435 Accumulated other comprehensive income (loss) ( 12,626 ) ( 14,756 ) Retained earnings (Note 12) 10,827,321 8,276,152 Total shareholders’ equity attributable to RenaissanceRe 11,608,657 10,574,012 Total liabilities, noncontrolling interests and shareholders’ equity $ 53,800,390 $ 50,707,550"
+        },
+        {
+          "type": "sec-filing",
+          "symbol": "NYSE:RNR",
+          "issuer": "RENAISSANCERE HOLDINGS LTD",
+          "cik": "0000913144",
+          "periodEnd": "2025-12-31",
+          "form": "10-K",
+          "accession": "0000913144-26-000012",
+          "filedAt": "2026-02-11",
+          "url": "https://www.sec.gov/Archives/edgar/data/913144/000091314426000012/rnr-20251231.htm",
+          "location": "Note 4 — Goodwill and Other Intangible Assets",
+          "excerpt": "NOTE 4. GOODWILL AND OTHER INTANGIBLE ASSETS The following tables show an analysis of goodwill and other intangible assets, net of foreign currency translation adjustments, included in goodwill and other intangible assets on the Company’s consolidated balance sheets: Goodwill and Other Intangible Assets At December 31, 2025 2024 Goodwill, net $ 300,534 $ 300,507 Other intangible assets, net 332,553 403,625 Total goodwill and other intangible assets $ 633,087 $ 704,132 Included in goodwill and other intangible assets on the Company’s consolidated balance sheet at December 31, 2025 was gross goodwill of $ 302.8 million (2024 - $ 302.8 million, 2023 - $ 302.8 million). Included in goodwill, net at December 31, 2025 was accumulated impairment losses of $ 2.3 million (2024 - $ 2.3 million). F-21 In addition, the Company has also recorded goodwill and other intangible assets included in investments in other ventures, under equity method on the Company’s consolidated balance sheets: Goodwill and Other Intangible Assets Included in Investments in Other Ventures, Under Equity Method At December 31, 2025 2024 Goodwill, net $ 8,724 $ 8,724 Other intangible assets, net 183 207 Total goodwill and other intangible assets $ 8,907 $ 8,931"
+        },
+        {
+          "type": "sec-filing",
+          "symbol": "NYSE:RNR",
+          "issuer": "RENAISSANCERE HOLDINGS LTD",
+          "cik": "0000913144",
+          "periodEnd": "2025-12-31",
+          "form": "10-K",
+          "accession": "0000913144-26-000012",
+          "filedAt": "2026-02-11",
+          "url": "https://www.sec.gov/Archives/edgar/data/913144/000091314426000012/rnr-20251231.htm",
+          "location": "Note 4 — detailed other intangible asset class table",
+          "excerpt": "Other Intangible Assets At December 31, 2025 Gross Carrying Value Accumulated Amortization Accumulated Impairment Losses Net Customer relationships and customer lists $ 530,534 $ ( 216,129 ) $ ( 1,403 ) $ 313,002 Licenses (1) 30,951 — ( 20,567 ) 10,384 Value of business acquired 20,200 ( 20,200 ) — — Asset management contracts 20,000 ( 10,833 ) — 9,167 Software 12,230 ( 12,230 ) — — Patents and intellectual property 4,500 ( 1,875 ) ( 2,625 ) — Covenants not-to-compete 4,030 ( 4,030 ) — — Trademarks and trade names 6,710 ( 6,527 ) — 183 $ 629,155 $ ( 271,824 ) $ ( 24,595 ) $ 332,736"
+        },
+        {
+          "type": "sec-filing",
+          "symbol": "NYSE:RNR",
+          "issuer": "RENAISSANCERE HOLDINGS LTD",
+          "cik": "0000913144",
+          "periodEnd": "2025-12-31",
+          "form": "10-K",
+          "accession": "0000913144-26-000012",
+          "filedAt": "2026-02-11",
+          "url": "https://www.sec.gov/Archives/edgar/data/913144/000091314426000012/rnr-20251231.htm",
+          "location": "Note 10 — Noncontrolling Interests",
+          "excerpt": "NOTE 10. NONCONTROLLING INTERESTS A summary of the Company’s redeemable noncontrolling interests on its consolidated balance sheets is set forth below: At December 31, 2025 2024 Redeemable noncontrolling interest - DaVinci $ 3,701,637 $ 3,061,708 Redeemable noncontrolling interest - Medici 1,398,166 1,646,745 Redeemable noncontrolling interest - Vermeer 1,922,431 1,799,857 Redeemable noncontrolling interest - Fontana 579,858 469,439 Redeemable noncontrolling interests $ 7,602,092 $ 6,977,749 F-56 A summary of the Company’s redeemable noncontrolling interests on its consolidated statements of operations is set forth below: Year ended December 31, 2025 2024 2023 Redeemable noncontrolling interest - DaVinci $ 596,851 $ 627,055 $ 545,812 Redeemable noncontrolling interest - Medici 162,676 202,941 239,250 Redeemable noncontrolling interest - Vermeer 122,574 244,560 239,457 Redeemable noncontrolling interest - Fontana 53,308 15,616 34,476 Net income (loss) attributable to redeemable noncontrolling interests $ 935,409 $ 1,090,172 $ 1,058,995"
+        },
+        {
+          "type": "sec-filing",
+          "symbol": "NYSE:RNR",
+          "issuer": "RENAISSANCERE HOLDINGS LTD",
+          "cik": "0000913144",
+          "periodEnd": "2025-12-31",
+          "form": "10-K",
+          "accession": "0000913144-26-000012",
+          "filedAt": "2026-02-11",
+          "url": "https://www.sec.gov/Archives/edgar/data/913144/000091314426000012/rnr-20251231.htm",
+          "location": "Note 13 — Earnings Per Share",
+          "excerpt": "NOTE 13. EARNINGS PER SHARE The following table sets forth the computation of basic and diluted earnings per common share: Year ended December 31, 2025 2024 2023 (common shares in thousands) Numerator: Net income (loss) available (attributable) to RenaissanceRe common shareholders $ 2,646,959 $ 1,834,985 $ 2,525,757 Amount allocated to participating common shareholders (1) ( 42,424 ) ( 27,472 ) ( 37,308 ) Net income (loss) allocated to RenaissanceRe common shareholders $ 2,604,535 $ 1,807,513 $ 2,488,449 Denominator: Denominator for basic income (loss) per RenaissanceRe common share - weighted average common shares (2) 46,316 51,186 47,493 Per common share equivalents of non-vested shares (2) 167 153 114 Denominator for diluted income (loss) per RenaissanceRe common share - adjusted weighted average common shares and assumed conversions (2) 46,483 51,339 47,607 Net income (loss) available (attributable) to RenaissanceRe common shareholders per common share – basic $ 56.23 $ 35.31 $ 52.40 Net income (loss) available (attributable) to RenaissanceRe common shareholders per common share – diluted $ 56.03 $ 35.21 $ 52.27"
+        }
+      ],
+      "openQuestions": [
+        "Allocation of the consolidated $633,087 thousand goodwill and intangibles between RenaissanceRe common equity and the redeemable NCI holders is not disclosed; the bridge leaves both allocation deductions pending."
+      ],
+      "epsEvidence": {
+        "participatingShareAllocation": 42424000
+      }
+    }
+  ]
+}

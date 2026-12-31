@@ -338,4 +338,53 @@ describe('B2 source-aware equity bridge (candidate/shadow layer)', () => {
     const basicOnly = buildEquityBridge({ ...directInput, eps: { commonNetIncome: 100, weightedAverageBasicShares: 100, reportedBasicEps: 1 } })
     expect(basicOnly.eps.status).toBe('reconciled')
   })
+
+  it('keeps source-reviewed balance overrides opt-in and consumes redeemable NCI placement only when enabled', () => {
+    const overrideComponents = {
+      parentEquity: { status: 'reported', value: 5_300_000_000, unit: 'USD' },
+      totalEquity: { status: 'reported', value: 20_000_000_000, unit: 'USD' },
+      noncontrollingInterest: { status: 'reported', value: 14_700_000_000, unit: 'USD' },
+    }
+    const legacy = ibkrBridge({ components: overrideComponents })
+    expect(legacy.parentEquity).toBe(5_363_000_000)
+    expect(legacy.totalEquity).toBe(20_472_000_000)
+    expect(legacy.noncontrollingInterest).toBe(15_109_000_000)
+    const overridden = ibkrBridge({ sourceOverrides: true, components: overrideComponents })
+    expect(overridden).toMatchObject({ parentEquity: 5_300_000_000, totalEquity: 20_000_000_000, noncontrollingInterest: 14_700_000_000 })
+    expect(overridden.reconciliation).toMatchObject({ totalEquity: 20_000_000_000, parentEquity: 5_300_000_000, noncontrollingInterest: 14_700_000_000, difference: 0, status: 'reconciled' })
+    expect(overridden.facts.parentEquity.value).toBe(5_363_000_000)
+    expect(overridden.facts.totalEquity.value).toBe(20_472_000_000)
+    expect(overridden.facts.nci.value).toBe(15_109_000_000)
+    const withRedeemable = structuredClone(fixture.companyfacts)
+    const filing = withRedeemable.facts['us-gaap'].StockholdersEquity.units.USD.find((row) => row.end === '2025-12-31')
+    withRedeemable.facts['us-gaap'].RedeemableNoncontrollingInterestEquityCarryingAmount = { units: { USD: [{ val: 125_000_000, end: '2025-12-31', filed: filing.filed, accn: filing.accn, form: filing.form }] } }
+    const redeemableComponent = { status: 'reported', value: 125_000_000, unit: 'USD', placement: 'outside-parent-equity' }
+    const defaultClaim = bridgeFor(withRedeemable, { components: { redeemableNoncontrollingInterest: redeemableComponent } })
+    expect(defaultClaim.otherClaimsStatus).toBe('unplaced')
+    expect(defaultClaim.reasons).toContain('REDEEMABLENONCONTROLLINGINTEREST_CLAIM_PLACEMENT_UNVERIFIED')
+    const placedClaim = bridgeFor(withRedeemable, { sourceOverrides: true, components: { redeemableNoncontrollingInterest: redeemableComponent } })
+    expect(placedClaim.otherClaimsStatus).toBe('placed')
+    expect(placedClaim.reasons).not.toContain('REDEEMABLENONCONTROLLINGINTEREST_CLAIM_PLACEMENT_UNVERIFIED')
+    expect(placedClaim.reasons).toContain('REDEEMABLENONCONTROLLINGINTEREST_CLAIM_PLACEMENT_RECORDED')
+  })
+
+  it('adjusts EPS numerators for a supplied participating-share allocation without changing the default path', () => {
+    const eps = {
+      commonNetIncome: 2_646_959_000, commonNetIncomeDiluted: 2_646_959_000,
+      weightedAverageBasicShares: 46_316_000, weightedAverageDilutedShares: 46_483_000,
+      reportedBasicEps: 56.23, reportedDilutedEps: 56.03,
+    }
+    const before = buildEquityBridge({ ...directInput, eps })
+    expect(before.eps.status).toBe('mismatch')
+    expect(before.eps.participatingShareAllocation).toBeUndefined()
+    expect(before.eps.checks.basic.numerator).toBe(2_646_959_000)
+    const after = buildEquityBridge({ ...directInput, eps: { ...eps, participatingShareAllocation: 42_424_000 } })
+    expect(after.eps).toMatchObject({ status: 'reconciled', participatingShareAllocation: 42_424_000, commonNetIncome: 2_646_959_000, commonNetIncomeAllocated: 2_604_535_000, commonNetIncomeDilutedAllocated: 2_604_535_000 })
+    expect(after.eps.checks.basic.numerator).toBe(2_604_535_000)
+    expect(after.eps.checks.diluted.numerator).toBe(2_604_535_000)
+    expect(after.eps.checks.basic.status).toBe('reconciled')
+    expect(after.eps.checks.diluted.status).toBe('reconciled')
+    expect(before.pointEstimateReady).toBe(false)
+    expect(after.pointEstimateReady).toBe(true)
+  })
 })
