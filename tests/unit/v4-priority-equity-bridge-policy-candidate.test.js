@@ -29,7 +29,7 @@ describe('priority equity bridge candidate policy scenario', () => {
     for (const source of scenario.sources) expect(source.sha256, source.file).toBe(sha256(source.file))
     expect(new Set(scenario.sources.map((source) => source.file)).size).toBe(scenario.sources.length)
     expect(scenario.sources.map((source) => source.file)).toEqual(expect.arrayContaining([
-      'docs/evidence/v4-priority-us8-b2-components-stage4-shadow-2026-12-31.json',
+      'docs/evidence/v4-priority-us8-b2-components-stage5-shadow-2026-12-31.json',
       'docs/evidence/v4-priority-nonus-b2-pilots-stage13-shadow-2026-12-31.json',
       'docs/evidence/v4-priority-equity-gap-closure-register-2026-12-31.json',
       'src/lib/equityBridgePolicyCandidate.js',
@@ -38,6 +38,7 @@ describe('priority equity bridge candidate policy scenario', () => {
   })
 
   it('declares the candidate-only policy rules and preserves public state', () => {
+    expect(scenario.scenarioRevision).toBe(2)
     expect(scenario.policyVersion).toBe(CANDIDATE_POLICY_VERSION)
     expect(scenario.policyDecisions).toEqual([...CANDIDATE_POLICY_DECISIONS])
     expect(scenario.policyRules).toEqual(CANDIDATE_POLICY_RULES)
@@ -47,7 +48,8 @@ describe('priority equity bridge candidate policy scenario', () => {
     expect(CANDIDATE_POLICY_RULES.nciOtherEquityInstruments.rule).toContain('remain within total NCI')
     expect(CANDIDATE_POLICY_RULES.shareCounts.rule).toContain('period-end ordinary shares')
     expect(CANDIDATE_POLICY_RULES.separatelyPresentedLandUseRights.status).toBe('adopted')
-    expect(CANDIDATE_POLICY_RULES.usGaap.status).toBe('retained-gap')
+    expect(CANDIDATE_POLICY_RULES.usGaap.status).toBe('not-applicable')
+    expect(CANDIDATE_POLICY_RULES.usGaap.rule).toContain('RNR was closed by source evidence in US8 stage 5')
     expect(scenario.policyHashAtReview).toBe(SHADOW_POLICY_HASH)
     expect(SHADOW_POLICY_HASH).toBe(POLICY_V4_HASH)
     expect(POLICY_V4_HASH).toBe('04c9ce7719231358738ca61b12d69c196af325e1617569d114110a711d528be4')
@@ -69,18 +71,18 @@ describe('priority equity bridge candidate policy scenario', () => {
 
   it('closes ten CAS goodwill gaps but produces no new point estimates', () => {
     const { base, policy, transition } = scenario.scope
-    expect(policy.us8B2).toEqual({ issuers: 8, listings: 8, complete: 4, completeWithDateDisclosure: 3, bookCompleteTangiblePending: 1, incomplete: 0, pointEstimateReady: 4, withGapReasons: 1, singleGap: 0, doubleGap: 1 })
+    expect(policy.us8B2).toEqual({ issuers: 8, listings: 8, complete: 5, completeWithDateDisclosure: 3, bookCompleteTangiblePending: 0, incomplete: 0, pointEstimateReady: 5, withGapReasons: 0, singleGap: 0, doubleGap: 0 })
     expect(policy.nonUsB2).toEqual({ issuers: 13, listings: 21, complete: 1, completeWithDateDisclosure: 0, bookCompleteTangiblePending: 12, incomplete: 0, pointEstimateReady: 1, withGapReasons: 12, singleGap: 12, doubleGap: 0 })
-    expect(policy.combinedB2).toEqual({ issuers: 21, listings: 29, complete: 5, completeWithDateDisclosure: 3, bookCompleteTangiblePending: 13, incomplete: 0, pointEstimateReady: 5, withGapReasons: 13, singleGap: 12, doubleGap: 1 })
-    expect(base.gapReasonCounts).toEqual({ GOODWILL_NCI_ALLOCATION_UNVERIFIED: 11, INTANGIBLES_NCI_ALLOCATION_UNVERIFIED: 13 })
-    expect(policy.gapReasonCounts).toEqual({ GOODWILL_NCI_ALLOCATION_UNVERIFIED: 1, INTANGIBLES_NCI_ALLOCATION_UNVERIFIED: 13 })
-    expect(policy.openGapEntries).toBe(13)
+    expect(policy.combinedB2).toEqual({ issuers: 21, listings: 29, complete: 6, completeWithDateDisclosure: 3, bookCompleteTangiblePending: 12, incomplete: 0, pointEstimateReady: 6, withGapReasons: 12, singleGap: 12, doubleGap: 0 })
+    expect(base.gapReasonCounts).toEqual({ GOODWILL_NCI_ALLOCATION_UNVERIFIED: 10, INTANGIBLES_NCI_ALLOCATION_UNVERIFIED: 12 })
+    expect(policy.gapReasonCounts).toEqual({ INTANGIBLES_NCI_ALLOCATION_UNVERIFIED: 12 })
+    expect(policy.openGapEntries).toBe(12)
     expect(policy.singleGapSymbols).toEqual(['SHSE:600016', 'SHSE:601166', 'SHSE:600000', 'SHSE:600036', 'SHSE:601288', 'SHSE:601328', 'SHSE:601398', 'SHSE:601988', 'SHSE:601939', 'SHSE:601628', 'SHSE:601601', 'SHSE:601318'])
-    expect(policy.doubleGapSymbols).toEqual(['NYSE:RNR'])
+    expect(policy.doubleGapSymbols).toEqual([])
     expect(transition.goodwillGapsClosed).toBe(10)
     expect([...transition.goodwillGapsClosedSymbols].sort()).toEqual(['SHSE:600000', 'SHSE:600036', 'SHSE:601166', 'SHSE:601288', 'SHSE:601318', 'SHSE:601328', 'SHSE:601398', 'SHSE:601601', 'SHSE:601939', 'SHSE:601988'])
-    expect(transition.goodwillGapRemainingSymbols).toEqual(['NYSE:RNR'])
-    expect([...transition.intangibleGapRemainingSymbols].sort()).toEqual(['NYSE:RNR', 'SHSE:600000', 'SHSE:600016', 'SHSE:600036', 'SHSE:601166', 'SHSE:601288', 'SHSE:601318', 'SHSE:601328', 'SHSE:601398', 'SHSE:601601', 'SHSE:601628', 'SHSE:601939', 'SHSE:601988'])
+    expect(transition.goodwillGapRemainingSymbols).toEqual([])
+    expect([...transition.intangibleGapRemainingSymbols].sort()).toEqual(['SHSE:600000', 'SHSE:600016', 'SHSE:600036', 'SHSE:601166', 'SHSE:601288', 'SHSE:601318', 'SHSE:601328', 'SHSE:601398', 'SHSE:601601', 'SHSE:601628', 'SHSE:601939', 'SHSE:601988'])
     expect(transition.newlyPointEstimateReadySymbols).toEqual([])
     expect(transition.policyAdjustedIntangibles).toEqual([{ symbol: 'SHSE:601939', addition: 11_548_000_000, valueBefore: 5_611_000_000, valueAfter: 17_159_000_000 }])
   })
@@ -121,11 +123,11 @@ describe('priority equity bridge candidate policy scenario', () => {
     expect(pingAnBank.policyUnresolvedItems).toEqual([])
   })
 
-  it('leaves US RNR and the other US entries on the US GAAP path', () => {
+  it('records RNR closed by source evidence on the non-CAS path and keeps the other US entries unchanged', () => {
     const rnr = bySymbol.get('NYSE:RNR')
-    expect(rnr).toMatchObject({ policyApplied: false, baseBridgeStatus: 'book-complete-tangible-pending', policyBridgeStatus: 'book-complete-tangible-pending', policyPointEstimateReady: false, policyGapReasons: ['GOODWILL_NCI_ALLOCATION_UNVERIFIED', 'INTANGIBLES_NCI_ALLOCATION_UNVERIFIED'], policyNciShareOfGoodwill: null, policyNciShareOfIntangibles: null })
-    expect(rnr.policyUnresolvedItems).toEqual(['INTANGIBLES_NCI_ALLOCATION_POLICY_UNRESOLVED', 'US_GAAP_REDEEMABLE_NCI_GOODWILL_ALLOCATION_UNRESOLVED', 'US_GAAP_REDEEMABLE_NCI_INTANGIBLES_ALLOCATION_UNRESOLVED'])
-    expect(rnr.policyBridge).toMatchObject({ status: 'book-complete-tangible-pending', pointEstimateReady: false, goodwillDeduction: null, intangibleDeduction: null, parentTangibleCommonEquity: null })
+    expect(rnr).toMatchObject({ policyApplied: false, baseBridgeStatus: 'complete', policyBridgeStatus: 'complete', policyPointEstimateReady: true, policyGapReasons: [], policyNciShareOfGoodwill: null, policyNciShareOfIntangibles: null })
+    expect(rnr.policyUnresolvedItems).toEqual([])
+    expect(rnr.policyBridge).toMatchObject({ status: 'complete', pointEstimateReady: true, goodwillDeduction: 300_534_000, intangibleDeduction: 332_553_000, parentTangibleCommonEquity: 10_225_570_000 })
     for (const symbol of ['NASDAQ:AGNC', 'NASDAQ:ARCC', 'NYSE:SYF']) expect(bySymbol.get(symbol)).toMatchObject({ policyApplied: false, policyGapReasons: [], policyPointEstimateReady: false })
     for (const symbol of ['NYSE:JXN', 'NYSE:LNC', 'NYSE:NLY', 'NYSE:WAL']) expect(bySymbol.get(symbol)).toMatchObject({ policyApplied: false, policyGapReasons: [], policyPointEstimateReady: true })
   })

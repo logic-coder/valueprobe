@@ -37,7 +37,7 @@ Q4 2025 Financial Supplement（Form 8-K Exhibit 99.2，accession `0000913144-26-
 
 可点估候选：JXN、LNC、NLY、WAL、**RNR**。AGNC、ARCC、SYF 仍为 `complete-with-date-disclosure`（股数日期在期末之后，不可点估）。美国 B2 的商誉与无形资产 NCI 分摊缺口均为 0。
 
-非美国 B2 的 12 家待分摊发行人仍保持 `book-complete-tangible-pending`；其缺口与跨队列缺口登记册见 [统一缺口登记册报告](V4_PRIORITY_EQUITY_GAP_CLOSURE_REGISTER_2026-12-31.md)。该登记册是阶段 4 时点的快照，本阶段后 RNR 已由来源证据关闭；跨队列登记册将在后续阶段刷新。
+非美国 B2 的 12 家待分摊发行人仍保持 `book-complete-tangible-pending`；其缺口与跨队列缺口登记册见 [统一缺口登记册报告](V4_PRIORITY_EQUITY_GAP_CLOSURE_REGISTER_2026-12-31.md)。统一登记册已刷新为 registerVersion 2，RNR 已由本阶段来源证据关闭并从 open-gap 主体中移除；候选政策情景也已同步刷新到本阶段。
 
 ## 4. 验证
 

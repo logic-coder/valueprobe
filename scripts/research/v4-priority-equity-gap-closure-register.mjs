@@ -5,11 +5,11 @@ import fs from 'node:fs'
 import crypto from 'node:crypto'
 
 export const GAP_REGISTER_OUT = 'docs/evidence/v4-priority-equity-gap-closure-register-2026-12-31.json'
-const US8_FILE = 'docs/evidence/v4-priority-us8-b2-components-stage4-shadow-2026-12-31.json'
+const US8_FILE = 'docs/evidence/v4-priority-us8-b2-components-stage5-shadow-2026-12-31.json'
 const NONUS_FILE = 'docs/evidence/v4-priority-nonus-b2-pilots-stage13-shadow-2026-12-31.json'
 const AUDIT_FILE = 'docs/evidence/v4-priority-equity-gap-search-audit-2026-12-31.json'
 const INVENTORY_FILE = 'docs/evidence/v4-priority-nonus24-b1-b2-gap-inventory-2026-12-31.json'
-const US8_EVIDENCE_FILE = 'scripts/research/v4-evidence/priority-us8-stage4-equity-components-2026-12-31.json'
+const US8_EVIDENCE_FILE = 'scripts/research/v4-evidence/priority-us8-stage5-equity-components-2026-12-31.json'
 const PUBLIC_V4 = 'public/data/intrinsic/v4.json'
 const PUBLIC_PUBLISH = 'public/data/publish.json'
 const PUBLIC_SIGNALS = 'public/data/signals.json'
@@ -153,7 +153,7 @@ export function buildPriorityEquityGapClosureRegister () {
   }
   const sources = uniq([US8_FILE, NONUS_FILE, AUDIT_FILE, INVENTORY_FILE, US8_EVIDENCE_FILE, ...nonUsEvidenceFiles, PUBLIC_V4, PUBLIC_PUBLISH, PUBLIC_SIGNALS])
   return {
-    schemaVersion: 1, role: 'valueprobe-v4-priority-equity-gap-closure-register', generatedAt: AS_OF, status: 'candidate-register-only', candidateOnly: true, writesPublicArtifact: false, publicValuesChanged: false,
+    schemaVersion: 1, registerVersion: 2, role: 'valueprobe-v4-priority-equity-gap-closure-register', generatedAt: AS_OF, status: 'candidate-register-only', candidateOnly: true, writesPublicArtifact: false, publicValuesChanged: false,
     policyHashAtReview: nonus.policyHashAtReview, publicBatchAtReview: nonus.publicBatchAtReview, publicFingerprintAtReview: publicFingerprint,
     scope: {
       priorityQueue: { nonUsListings: inventory.listings.length, us8Listings: us8.entries.length, totalListings: inventory.listings.length + us8.entries.length, nonUsB2ApplicableListings: nonUsSummary.listings, nonUsOwnerB2NotApplicableListings: ownerListings.length },
@@ -171,7 +171,7 @@ export function buildPriorityEquityGapClosureRegister () {
     entries: allEntries,
     notes: [
       'Candidate-only consolidation; no record here activates the equity bridge or changes hashed policy.',
-      'No NCI allocation gap is closed by this register: all twelve non-US pending issuers and the US RNR remain book-complete-tangible-pending.',
+      'This register adds no source facts: all twelve pending non-US issuers remain book-complete-tangible-pending; RNR was closed by company-filed Q4 2025 Financial Supplement evidence in US8 stage 5 and has no open gap reason.',
       'The negative-search audit covers the twelve pending non-US annual reports; no explicit NCI share of goodwill or intangibles was located.',
       'US AGNC, ARCC and SYF are complete-with-date-disclosure and not point-ready because share information follows period end; they have no open allocation gap reasons.',
       'Owner listings are B1-only for the current owner-funding-consistent model; the B2 residual-income bridge is not applicable.',

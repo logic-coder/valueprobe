@@ -1,28 +1,20 @@
 # V4 优先队列权益桥剩余契约缺口统一登记册（美国 8 条 + 非美国 B2 适用 13 家，2026-12-31）
 
-状态：**候选登记册，不改变公开政策，不关闭任何缺口。** 本文件把美国 8 条 residual-income 标的与非美国 B2 适用 13 家发行人的剩余权益桥缺口统一到一份可复算机器登记册中；只读取既有候选影子、来源证据和原始年报，不写入公开 artifact、不恢复撤下估值，也不构成发布或 V4 统计验证。
+状态：**候选登记册，不改变公开政策。** 本文件把美国 8 条 residual-income 标的与非美国 B2 适用 13 家发行人的权益桥缺口统一到一份可复算机器登记册中；只读取候选影子、来源证据和原始年报，不写入公开 artifact、不恢复撤下估值，也不构成发布或 V4 统计验证。当前 `registerVersion=2`，已纳入 US8 阶段 5 的 RNR 来源关闭。
 
 机器登记册：[v4-priority-equity-gap-closure-register-2026-12-31.json](evidence/v4-priority-equity-gap-closure-register-2026-12-31.json)；负向检索审计：[v4-priority-equity-gap-search-audit-2026-12-31.json](evidence/v4-priority-equity-gap-search-audit-2026-12-31.json)；脚本：[v4-priority-equity-gap-closure-register.mjs](../scripts/research/v4-priority-equity-gap-closure-register.mjs)；测试：[v4-priority-equity-gap-closure-register.test.js](../tests/unit/v4-priority-equity-gap-closure-register.test.js)。
 
-前序：[美国 8 条 B2 组件第四阶段](V4_PRIORITY_US8_B2_COMPONENTS_STAGE4_2026-12-31.md)、[非美国 B2 第十三阶段](V4_PRIORITY_NONUS_B2_PILOTS_STAGE13_2026-12-31.md)。本登记册不改变任何历史阶段记录或字节。
+前序：[美国 8 条 B2 组件第五阶段](V4_PRIORITY_US8_B2_COMPONENTS_STAGE5_2026-12-31.md)、[非美国 B2 第十三阶段](V4_PRIORITY_NONUS_B2_PILOTS_STAGE13_2026-12-31.md)。本登记册不改变历史阶段记录或字节。
 
-后续来源关闭：RNR 的商誉/无形资产 NCI 缺口已由 [美国 B2 第五阶段](V4_PRIORITY_US8_B2_COMPONENTS_STAGE5_2026-12-31.md) 的公司 8-K 补充材料关闭。本登记册保留为阶段 4 时点快照；跨队列刷新版本将把 RNR 从 open-gap 主体中移除。
-
-候选政策情景（另立、不改公开 v4）：[候选政策 0.1](V4_PRIORITY_EQUITY_BRIDGE_CANDIDATE_POLICY_2026-12-31.md) 在 CAS 商誉 NCI 零份额规则下关闭了 10 项非美国商誉缺口原因，但无形资产 NCI 分摊仍未决定，故本登记册的 13 个 open-gap 主体与无形资产缺口仍然有效。
+RNR 来源关闭：RNR 的商誉与无形资产可赎回 NCI 缺口已由 [US8 阶段 5](V4_PRIORITY_US8_B2_COMPONENTS_STAGE5_2026-12-31.md) 的公司 8-K 补充材料关闭；美国 B2 当前无开放缺口。候选政策情景见 [候选政策 0.1](V4_PRIORITY_EQUITY_BRIDGE_CANDIDATE_POLICY_2026-12-31.md)（其基线已刷新到本登记册）。
 
 ## 1. 登记范围与当前状态
 
 - **优先队列范围**：非美国 24 条挂牌（21 条 B2 适用 + 3 条 owner 为 B1-only、B2 不适用）与美国 8 条 B2 适用挂牌，合计 32 条挂牌。美国 8 条与非美国 B2 适用 13 家发行人合计 **21 家发行人 / 29 条 B2 挂牌**。
-- **美国 8 条**：来源复核 8/8；`complete` 4（JXN、LNC、NLY、WAL）、`complete-with-date-disclosure` 3（AGNC、ARCC、SYF）、`book-complete-tangible-pending` 1（RNR）；候选 `pointEstimateReady` 4。AGNC、ARCC、SYF 无开放分摊缺口，但因股数日期在期末之后不可点估。
+- **美国 8 条**：来源复核 8/8；`complete` 5（JXN、LNC、NLY、WAL、RNR）、`complete-with-date-disclosure` 3（AGNC、ARCC、SYF）、`book-complete-tangible-pending` 0；候选 `pointEstimateReady` 5。RNR 已由来源证据关闭两项缺口；AGNC、ARCC、SYF 无开放分摊缺口，但因股数日期在期末之后不可点估。
 - **非美国 B2 适用 13 家 / 21 条挂牌**：来源复核 13/13；`complete` 1（平安银行）、`book-complete-tangible-pending` 12；候选 `pointEstimateReady` 1。单缺口发行人 2 家（民生银行、中国人寿，均为无形资产 NCI 分摊）；双缺口发行人 10 家。
-- **合计**：`complete` 5、`complete-with-date-disclosure` 3、`book-complete-tangible-pending` 13、`incomplete` 0；候选 `pointEstimateReady` 5/21 家。开放缺口的发行人共 **13 家**：美国 RNR 加 12 家非美国 B2 发行人。
-- **缺口原因计数**：`GOODWILL_NCI_ALLOCATION_UNVERIFIED` **11 家**（RNR + 10 家非美国）；`INTANGIBLES_NCI_ALLOCATION_UNVERIFIED` **13 家**（RNR + 全部 12 家非美国待分摊发行人）。3 家 owner 保持 B1-only、B2 不适用。
-
-### 美国 8 条中的开放缺口
-
-| 标的 | 商誉（千美元） | 无形资产（千美元） | 缺口 | 说明 |
-| --- | ---: | ---: | --- | --- |
-| RNR | 300,534 | 332,553 | 商誉 + 无形资产 NCI 分摊 | 可赎回 NCI 7,602,092 千美元已以 outside-parent-equity placement 放置；不存在可推断的 NCI 分摊披露 |
+- **合计**：`complete` 6、`complete-with-date-disclosure` 3、`book-complete-tangible-pending` 12、`incomplete` 0；候选 `pointEstimateReady` 6/21 家。开放缺口的发行人共 **12 家**，全部为非美国 B2 发行人。
+- **缺口原因计数**：`GOODWILL_NCI_ALLOCATION_UNVERIFIED` **10 家**（非美国）；`INTANGIBLES_NCI_ALLOCATION_UNVERIFIED` **12 家**（全部待分摊的非美国发行人）。3 家 owner 保持 B1-only、B2 不适用。
 
 ### 非美国 12 家开放缺口（人民币百万元）
 
@@ -43,19 +35,19 @@
 
 ## 2. 缺口关闭条件与缺失输入
 
-- **`GOODWILL_NCI_ALLOCATION_UNVERIFIED`**：缺失桥输入 `nciShareOfGoodwill`，影响 11 家。关闭条件为取得经审计 FY2025 附注或等效原始来源，明确商誉中归属于 NCI 持有人的金额，或明确建立母公司范围（零 NCI 份额）的范围证据；不得以缺省零或推断替代。
-- **`INTANGIBLES_NCI_ALLOCATION_UNVERIFIED`**：缺失桥输入 `nciShareOfIntangibles`，影响 13 家。关闭条件为取得经审计 FY2025 附注或等效原始来源，明确无形资产中归属于 NCI 持有人的金额，或明确建立母公司范围的范围证据；不得以缺省零或推断替代。
-- 单一缺口发行人（民生银行、中国人寿）当前只剩无形资产 NCI 分摊；美国 RNR 与十家非美国发行人同时缺商誉和无形资产两项。
-- `goodwillDeduction` / `intangibleDeduction` 在 13 个 open-gap 主体均为 null；Ping An Bank、JXN、LNC、NLY、WAL 等已关闭主体的扣减额保持不变。
+- **`GOODWILL_NCI_ALLOCATION_UNVERIFIED`**：缺失桥输入 `nciShareOfGoodwill`，影响 10 家非美国发行人。关闭条件为取得经审计 FY2025 附注或等效原始来源，明确商誉中归属于 NCI 持有人的金额，或明确建立母公司范围（零 NCI 份额）的范围证据；不得以缺省零或推断替代。
+- **`INTANGIBLES_NCI_ALLOCATION_UNVERIFIED`**：缺失桥输入 `nciShareOfIntangibles`，影响 12 家非美国发行人。关闭条件为取得经审计 FY2025 附注或等效原始来源，明确无形资产中归属于 NCI 持有人的金额，或明确建立母公司范围的范围证据；不得以缺省零或推断替代。
+- 民生银行与中国人寿只剩无形资产 NCI 分摊；其余十家非美国发行人同时缺商誉和无形资产两项。美国 RNR 已由 US8 阶段 5 的公司补充材料关闭两项缺口，不再属于 open-gap。
+- `goodwillDeduction` / `intangibleDeduction` 在 12 个 open-gap 主体均为 null；平安银行、JXN、LNC、NLY、WAL、RNR 等已关闭主体的扣减额保持不变。
 - 本登记册不在会计年度之间、不同发行人或母公司/集团口径之间搬用数据，不改变任何既有桥值。
 
-## 3. 非美国年报负向检索审计（本轮新增）
+## 3. 非美国年报负向检索审计
 
 对 12 家非美国待分摊发行人的 FY2025 CNINFO 年报进行全文邻近检索：空白归一化后，在同一页中检测“商誉”或“无形资产”出现前后（前 180 / 后 320 字符）的“少数股东”或“非控股”。共 12 份年报、11 个命中页、0 个明确的 NCI 分摊披露；覆盖 22 个开放缺口原因。
 
-命中页分类：会计政策 3 页、监管资本扣除 4 页、资本管理叙述 1 页、企业合并附注但无商誉 NCI 分摊 1 页、非经常性计量页面 1 页、现金流量表“子公司吸收少数股东投资”无关页面 1 页。所有命中均未提供可用的 `nciShareOfGoodwill` 或 `nciShareOfIntangibles`；没有一家因本轮检索关闭缺口。
+命中页分类：会计政策 3 页、监管资本扣除 4 页、资本管理叙述 1 页、企业合并附注但无商誉 NCI 分摊 1 页、非经常性计量页面 1 页、现金流量表“子公司吸收少数股东投资”无关页面 1 页。所有命中均未提供可用的 `nciShareOfGoodwill` 或 `nciShareOfIntangibles`；没有一家因该检索关闭缺口。
 
-检索范围固定为 12 家待分摊发行人的年报；平安银行（已完成）不在负向检索范围。每家的 PDF SHA-256、命中页、分类与结论保存在 [负向检索审计](evidence/v4-priority-equity-gap-search-audit-2026-12-31.json)。
+检索范围固定为 12 家待分摊发行人的年报；平安银行（已完成）与 RNR（已由 US8 阶段 5 关闭）不在负向检索范围。每家的 PDF SHA-256、命中页、分类与结论保存在 [负向检索审计](evidence/v4-priority-equity-gap-search-audit-2026-12-31.json)。
 
 ## 4. 与桥缺口分开的政策备忘项
 
@@ -70,15 +62,15 @@
 
 - 本登记册与负向检索审计均 `candidateOnly=true`、`writesPublicArtifact=false`、`publicValuesChanged=false`。
 - 公开政策哈希仍为 `04c9ce7719231358738ca61b12d69c196af325e1617569d114110a711d528be4`；公开批次 `571bc30409ea82b41c732bbc27dc598534b3248faf6bb2a4382236b3b0960538`；929 有值 / 190 拒估 / 8 条撤下；信号 paused、当前 0 行、参考清单 39 条。
-- `npm run verify` 退出 **0**：lint；**188 个测试文件 / 1511 项测试**；`test:real` 17/17；`signals:check`；`verify:data`；prospective / published-claim / bank 系列检查；`smoke:pages`。测试阶段 Duration 52.19 秒。
+- `npm run verify` 退出 **0**：lint；**190 个测试文件 / 1524 项测试**；`test:real` 17/17；`signals:check`；`verify:data`；prospective / published-claim / bank 系列检查；`smoke:pages`。测试阶段 Duration 83.52 秒。
 - `npm run research:check` 退出 **0**：432 个证据文件、`issues:0`；源事实归档有效，104 个文件，解压字节 412,964,277，清单 SHA-256 `7808c0e063639e2da69694b110e88df1afd328f4462a65e12994bba9545a2f7c`。
-- 新增 **6 项**登记册测试；统一登记册 `--check` 退出 0；阶段 1–13 历史影子测试保持通过。
+- 登记册 6 项测试与候选政策 7 项测试均通过；登记册 `registerVersion=2` 和候选政策 `scenarioRevision=2` 的 `--check` 均退出 0；阶段 1–13 历史影子保持可复算。
 - 公开指纹保持不变：批次 `571bc30409ea82b41c732bbc27dc598534b3248faf6bb2a4382236b3b0960538`；政策哈希仍为 `04c9ce7719231358738ca61b12d69c196af325e1617569d114110a711d528be4`；929 有值 / 190 拒估 / 8 条撤下；信号 paused、当前 0 行、参考清单 39 条。
 - 未改 `public/` 或 UI，未重跑 Playwright/上传门禁；未推送、未部署。
 - 未改 `public/` 或 UI，未推送、未部署。
 
 ## 6. 后续
 
-1. 优先来源请求：民生银行与中国人寿只需无形资产 NCI 分摊即可关闭唯一桥缺口；美国 RNR 需要商誉与无形资产两项可赎回 NCI 分摊。
-2. 为其余十家双缺口发行人寻找商誉与无形资产的 NCI 分摊原始披露；为中国平安量化 NCI 内永续债余额。
+1. 优先来源请求：民生银行与中国人寿只需无形资产 NCI 分摊即可关闭唯一桥缺口；其余十家双缺口发行人仍需商誉与无形资产 NCI 分摊披露。RNR 已由 US8 阶段 5 关闭，不再列入本登记册的后续请求。
+2. 为中国平安量化 NCI 内永续债余额；为其余待分摊发行人继续寻找可复核的 NCI 分摊来源。
 3. 取得来源后重新运行对应桥与阶段影子，保留历史阶段字节不变；在政策复核和公开之前不激活任何候选点估。

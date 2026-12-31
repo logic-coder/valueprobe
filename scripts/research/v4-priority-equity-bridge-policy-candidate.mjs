@@ -15,7 +15,7 @@ import {
 } from '../../src/lib/equityBridgePolicyCandidate.js'
 
 export const PRIORITY_POLICY_CANDIDATE_OUT = 'docs/evidence/v4-priority-equity-bridge-policy-candidate-2026-12-31.json'
-const US8_FILE = 'docs/evidence/v4-priority-us8-b2-components-stage4-shadow-2026-12-31.json'
+const US8_FILE = 'docs/evidence/v4-priority-us8-b2-components-stage5-shadow-2026-12-31.json'
 const NONUS_FILE = 'docs/evidence/v4-priority-nonus-b2-pilots-stage13-shadow-2026-12-31.json'
 const GAP_REGISTER_FILE = 'docs/evidence/v4-priority-equity-gap-closure-register-2026-12-31.json'
 const POLICY_MODULE_FILE = 'src/lib/equityBridgePolicyCandidate.js'
@@ -132,7 +132,7 @@ export function buildPriorityEquityBridgePolicyCandidate () {
   }
   const sources = uniq([US8_FILE, NONUS_FILE, GAP_REGISTER_FILE, ...nonUsEvidenceFiles, POLICY_MODULE_FILE, PUBLIC_V4, PUBLIC_PUBLISH, PUBLIC_SIGNALS])
   return {
-    schemaVersion: 1, role: 'valueprobe-v4-priority-equity-bridge-policy-candidate', generatedAt: AS_OF, status: 'candidate-policy-scenario-only', candidateOnly: true, writesPublicArtifact: false, publicValuesChanged: false,
+    schemaVersion: 1, scenarioRevision: 2, role: 'valueprobe-v4-priority-equity-bridge-policy-candidate', generatedAt: AS_OF, status: 'candidate-policy-scenario-only', candidateOnly: true, writesPublicArtifact: false, publicValuesChanged: false,
     policyVersion: CANDIDATE_POLICY_VERSION, policyDecisions: [...CANDIDATE_POLICY_DECISIONS], policyRules: CANDIDATE_POLICY_RULES,
     policyHashAtReview: nonus.policyHashAtReview, publicBatchAtReview: nonus.publicBatchAtReview, publicFingerprintAtReview: policyFingerprint,
     scope: {
@@ -144,8 +144,8 @@ export function buildPriorityEquityBridgePolicyCandidate () {
     notes: [
       'Candidate-only policy scenario; it does not activate the bridge, change hashed v4 policy, public values, withholding or signals.',
       'CAS goodwill NCI share is set to zero for CAS issuers with reported goodwill and NCI; this removes their goodwill gap reason but does not produce new point estimates because intangible NCI allocations remain unresolved.',
-      'No policy allocation method has been adopted for nciShareOfIntangibles; all twelve pending non-US issuers and RNR still have an intangibles gap.',
-      'RNR is a US GAAP issuer; its goodwill and intangibles NCI allocation gaps remain unchanged.',
+      'No policy allocation method has been adopted for nciShareOfIntangibles; all twelve pending non-US issuers still have an intangibles gap.',
+      'RNR is a US GAAP issuer; its goodwill and intangibles NCI gaps were closed by company-filed source evidence in US8 stage 5, not by this CAS policy.',
       'Separately presented land-use rights are added to CCB intangibles input for policy-scenario purposes; this is a deduction, not an NCI allocation.',
       'NCI other equity instruments remain within NCI and are not treated as parent preferred stock; book value uses period-end shares and EPS uses reported basic/diluted weighted averages.',
     ],

@@ -1720,3 +1720,18 @@ SYF companyfacts FinitelivedIntangibleAssetsAcquired1有2016–25十年 values 1
 **验证。** `npm run verify` 退出 0（`verify:core → verify:research → smoke:pages`；190 个文件 / 1524 项测试，test:real 17/17，测试阶段 Duration 73.17 秒；lint、信号门、数据门、prospective/claim/bank 检查与 smoke 均通过）；`npm run research:check` 退出 0（432 证据文件、issues:0；源事实归档 104 个文件、解压字节 412,964,277、清单 SHA-256 `7808c0e063639e2da69694b110e88df1afd328f4462a65e12994bba9545a2f7c`）；阶段 5 影子复算与阶段 1–4 历史影子测试均通过。公开批次、政策哈希、929 有值 / 190 拒估 / 8 条撤下、paused/当前 0 行信号未变；未改 `public/` 或 UI，未推送、未部署。
 
 证据：[priority-us8-stage5-equity-components-2026-12-31.json](../scripts/research/v4-evidence/priority-us8-stage5-equity-components-2026-12-31.json)；当前批次影子：[v4-priority-us8-b2-components-stage5-shadow-2026-12-31.json](evidence/v4-priority-us8-b2-components-stage5-shadow-2026-12-31.json)；说明：[V4_PRIORITY_US8_B2_COMPONENTS_STAGE5_2026-12-31.md](V4_PRIORITY_US8_B2_COMPONENTS_STAGE5_2026-12-31.md)。
+
+### D185 · 2026-12-31 跨队列缺口登记册与候选政策情景刷新到 US8 阶段 5
+
+持续目标中的缺口清单与机器影子刷新。按 US8 阶段 5 的 RNR 来源关闭更新统一缺口登记册（`registerVersion=2`）和候选政策情景（`scenarioRevision=2`）；未新增来源事实、未改公开政策、公开数值、撤下名单或信号，未推送。原登记册与政策情景版本保存在 Git 历史，D182/D183 为历史记录。
+
+- **US8**：RNR 已由公司 Q4 2025 财务补充材料关闭商誉与无形资产两项可赎回 NCI 缺口，`complete`、`pointEstimateReady=true`、`gapReasons=[]`；美国 8 条计数为 `complete` 5（JXN、LNC、NLY、WAL、RNR）、`complete-with-date-disclosure` 3（AGNC、ARCC、SYF）、待分摊 0、候选可点估 5。
+- **合并 B2**：21 家 / 29 条挂牌；`complete` 6、日期披露 3、待分摊 12、`incomplete` 0、候选可点估 6/21 家；开放缺口主体 12 家，全部为非美国 B2 发行人。
+- **缺口计数**：商誉 NCI 缺口 10 家（全部非美国）、无形资产 NCI 缺口 12 家（全部非美国）；单缺口 2 家（民生银行、中国人寿，仅无形资产）、双缺口 10 家（非美国）；`gapRequirements` 受影响数同步为 10 和 12。
+- **候选政策 0.1（修订 2）**：基线商誉缺口 10、无形资产缺口 12；政策后商誉缺口 0、无形资产缺口 12；仍无新增可点估发行人（可点估保持 6/21 家）。10 项非美国商誉缺口原因关闭；RNR 的关闭来自来源证据而非 CAS 政策；美国 GAAP 规则状态改为 `not-applicable`。
+- **负向检索审计不变**：12 家非美国待分摊发行人、11 个命中页、0 个明确 NCI 分摊披露、覆盖 22 个缺口原因。
+- **公开边界**：政策哈希、公开批次、929 有值 / 190 拒估 / 8 条撤下、paused 信号状态未变；未改 `public/` 或 UI，未推送。
+
+**验证。** `npm run verify` 退出 0（`verify:core → verify:research → smoke:pages`；190 个文件 / 1524 项测试，test:real 17/17，测试阶段 Duration 83.52 秒；lint、信号门、数据门、prospective/claim/bank 检查与 smoke 均通过）；`npm run research:check` 退出 0（432 证据文件、issues:0；源事实归档 104 个文件、解压字节 412,964,277、清单 SHA-256 `7808c0e063639e2da69694b110e88df1afd328f4462a65e12994bba9545a2f7c`）；登记册与候选政策情景复算和相应测试均通过。公开批次、政策哈希、929 有值 / 190 拒估 / 8 条撤下、paused/当前 0 行信号未变；未改 `public/` 或 UI，未推送、未部署。
+
+证据：[v4-priority-equity-gap-closure-register-2026-12-31.json](evidence/v4-priority-equity-gap-closure-register-2026-12-31.json)；候选政策情景：[v4-priority-equity-bridge-policy-candidate-2026-12-31.json](evidence/v4-priority-equity-bridge-policy-candidate-2026-12-31.json)；说明：[V4_PRIORITY_EQUITY_GAP_CLOSURE_REGISTER_2026-12-31.md](V4_PRIORITY_EQUITY_GAP_CLOSURE_REGISTER_2026-12-31.md)。

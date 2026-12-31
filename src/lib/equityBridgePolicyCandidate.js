@@ -35,8 +35,8 @@ export const CANDIDATE_POLICY_RULES = Object.freeze({
     status: 'adopted',
   }),
   usGaap: Object.freeze({
-    rule: 'No CAS goodwill override is applied to US issuers. RNR redeemable NCI allocation gaps remain open.',
-    status: 'retained-gap',
+    rule: 'No CAS goodwill override is applied to US issuers; US issuers retain their own source-reviewed treatment. RNR was closed by source evidence in US8 stage 5.',
+    status: 'not-applicable',
   }),
 })
 

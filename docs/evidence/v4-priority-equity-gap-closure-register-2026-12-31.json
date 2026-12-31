@@ -1,5 +1,6 @@
 {
   "schemaVersion": 1,
+  "registerVersion": 2,
   "role": "valueprobe-v4-priority-equity-gap-closure-register",
   "generatedAt": "2026-12-31",
   "status": "candidate-register-only",
@@ -35,14 +36,14 @@
       "issuers": 8,
       "listings": 8,
       "sourceReviewed": 8,
-      "complete": 4,
+      "complete": 5,
       "completeWithDateDisclosure": 3,
-      "bookCompleteTangiblePending": 1,
+      "bookCompleteTangiblePending": 0,
       "incomplete": 0,
-      "pointEstimateReady": 4,
-      "withGapReasons": 1,
+      "pointEstimateReady": 5,
+      "withGapReasons": 0,
       "singleGap": 0,
-      "doubleGap": 1,
+      "doubleGap": 0,
       "withoutGapReasonsButNotPointReady": 3
     },
     "nonUsB2": {
@@ -63,23 +64,22 @@
       "issuers": 21,
       "listings": 29,
       "sourceReviewed": 21,
-      "complete": 5,
+      "complete": 6,
       "completeWithDateDisclosure": 3,
-      "bookCompleteTangiblePending": 13,
+      "bookCompleteTangiblePending": 12,
       "incomplete": 0,
-      "pointEstimateReady": 5,
-      "withGapReasons": 13,
+      "pointEstimateReady": 6,
+      "withGapReasons": 12,
       "singleGap": 2,
-      "doubleGap": 11,
+      "doubleGap": 10,
       "withoutGapReasonsButNotPointReady": 3
     },
-    "openGapEntries": 13,
+    "openGapEntries": 12,
     "singleGapSymbols": [
       "SHSE:600016",
       "SHSE:601628"
     ],
     "doubleGapSymbols": [
-      "NYSE:RNR",
       "SHSE:601166",
       "SHSE:600000",
       "SHSE:600036",
@@ -97,8 +97,8 @@
       "NYSE:SYF"
     ],
     "gapReasonCounts": {
-      "GOODWILL_NCI_ALLOCATION_UNVERIFIED": 11,
-      "INTANGIBLES_NCI_ALLOCATION_UNVERIFIED": 13
+      "INTANGIBLES_NCI_ALLOCATION_UNVERIFIED": 12,
+      "GOODWILL_NCI_ALLOCATION_UNVERIFIED": 10
     },
     "ownerListingsB2NotApplicable": [
       {
@@ -139,7 +139,6 @@
       "missingInput": "nciShareOfGoodwill",
       "status": "open",
       "affectedSymbols": [
-        "NYSE:RNR",
         "SHSE:601166",
         "SHSE:600000",
         "SHSE:600036",
@@ -151,7 +150,7 @@
         "SHSE:601601",
         "SHSE:601318"
       ],
-      "affectedCount": 11,
+      "affectedCount": 10,
       "description": "The bridge cannot subtract goodwill from parent common equity until it has an explicit NCI share of goodwill or a source-supported parent-only/zero-NCI scope disclosure.",
       "closureEvidence": "An audited FY2025 note or equivalent primary-source disclosure quantifying goodwill attributable to NCI holders, or explicitly establishing parent-only scope; no inferred zero."
     },
@@ -160,7 +159,6 @@
       "missingInput": "nciShareOfIntangibles",
       "status": "open",
       "affectedSymbols": [
-        "NYSE:RNR",
         "SHSE:600016",
         "SHSE:601166",
         "SHSE:600000",
@@ -174,7 +172,7 @@
         "SHSE:601601",
         "SHSE:601318"
       ],
-      "affectedCount": 13,
+      "affectedCount": 12,
       "description": "The bridge cannot subtract intangibles from parent common equity until it has an explicit NCI share of intangibles or a source-supported parent-only/zero-NCI scope disclosure.",
       "closureEvidence": "An audited FY2025 note or equivalent primary-source disclosure quantifying intangibles attributable to NCI holders, or explicitly establishing parent-only scope; no inferred zero."
     }
@@ -649,21 +647,12 @@
       ],
       "listingCount": 1,
       "sourceReviewed": true,
-      "bridgeStatus": "book-complete-tangible-pending",
+      "bridgeStatus": "complete",
       "bookStatus": "complete",
-      "pointEstimateReady": false,
-      "gapReasons": [
-        "GOODWILL_NCI_ALLOCATION_UNVERIFIED",
-        "INTANGIBLES_NCI_ALLOCATION_UNVERIFIED"
-      ],
-      "pointReadinessBlockers": [
-        "GOODWILL_NCI_ALLOCATION_UNVERIFIED",
-        "INTANGIBLES_NCI_ALLOCATION_UNVERIFIED"
-      ],
-      "missingInputs": [
-        "nciShareOfGoodwill",
-        "nciShareOfIntangibles"
-      ],
+      "pointEstimateReady": true,
+      "gapReasons": [],
+      "pointReadinessBlockers": [],
+      "missingInputs": [],
       "bookPerShare": 247.0036,
       "amounts": {
         "parentEquity": 11608657000,
@@ -674,16 +663,19 @@
         "parentCommonEquity": 10858657000,
         "expectedGoodwill": 300534000,
         "expectedIntangibles": 332553000,
-        "goodwillDeduction": null,
-        "intangibleDeduction": null,
-        "parentTangibleCommonEquity": null
+        "goodwillDeduction": 300534000,
+        "intangibleDeduction": 332553000,
+        "parentTangibleCommonEquity": 10225570000
       },
-      "nciShares": null,
+      "nciShares": {
+        "goodwill": 0,
+        "intangibles": 0,
+        "basis": "The company-filed Q4 2025 Financial Supplement tangible book value per common share reconciliation starts from book value per common share of $247.00 (RenaissanceRe common shareholders’ equity after preference shares and after redeemable NCI outside shareholders’ equity) and deducts the full $633.1 million acquisition-related goodwill and other intangible assets to reach tangible book value per common share of $230.10. This allocates the full consolidated goodwill and intangible assets to RenaissanceRe common shareholders and supports zero NCI shares for both amounts.",
+        "sourceLocation": "Q4 2025 Financial Supplement — Comments on Non-GAAP Financial Measures: Tangible Book Value Per Common Share and Tangible Book Value Per Common Share Plus Accumulated Dividends"
+      },
       "otherClaimsStatus": "placed",
       "bridgeReasons": [
-        "REDEEMABLENONCONTROLLINGINTEREST_CLAIM_PLACEMENT_RECORDED",
-        "GOODWILL_NCI_ALLOCATION_UNVERIFIED",
-        "INTANGIBLES_NCI_ALLOCATION_UNVERIFIED"
+        "REDEEMABLENONCONTROLLINGINTEREST_CLAIM_PLACEMENT_RECORDED"
       ]
     },
     {
@@ -1643,15 +1635,15 @@
   ],
   "notes": [
     "Candidate-only consolidation; no record here activates the equity bridge or changes hashed policy.",
-    "No NCI allocation gap is closed by this register: all twelve non-US pending issuers and the US RNR remain book-complete-tangible-pending.",
+    "This register adds no source facts: all twelve pending non-US issuers remain book-complete-tangible-pending; RNR was closed by company-filed Q4 2025 Financial Supplement evidence in US8 stage 5 and has no open gap reason.",
     "The negative-search audit covers the twelve pending non-US annual reports; no explicit NCI share of goodwill or intangibles was located.",
     "US AGNC, ARCC and SYF are complete-with-date-disclosure and not point-ready because share information follows period end; they have no open allocation gap reasons.",
     "Owner listings are B1-only for the current owner-funding-consistent model; the B2 residual-income bridge is not applicable."
   ],
   "sources": [
     {
-      "file": "docs/evidence/v4-priority-us8-b2-components-stage4-shadow-2026-12-31.json",
-      "sha256": "a1f49a4581969d0a9408c263133847460c0d0c98ab220925e4aeb83167b6ca2a"
+      "file": "docs/evidence/v4-priority-us8-b2-components-stage5-shadow-2026-12-31.json",
+      "sha256": "fc49ac8c56a8628f9b84dc1b90e9109c693beba3c29878534dc9a66a5f2bf3e7"
     },
     {
       "file": "docs/evidence/v4-priority-nonus-b2-pilots-stage13-shadow-2026-12-31.json",
@@ -1666,8 +1658,8 @@
       "sha256": "f0611d306bfb1ee08a378cbc258a81ac5728abcf3595299f67835db2bd9284bb"
     },
     {
-      "file": "scripts/research/v4-evidence/priority-us8-stage4-equity-components-2026-12-31.json",
-      "sha256": "65974de09553b564b4ab679936c6c6ab355886dfca3012d442a2325560478aec"
+      "file": "scripts/research/v4-evidence/priority-us8-stage5-equity-components-2026-12-31.json",
+      "sha256": "5dfc45924eeaa3924f5fb05dcfe39c07c431053a54c55a06c1fd85ed53e11cdd"
     },
     {
       "file": "scripts/research/v4-evidence/priority-nonus-b2-pilot-ping-an-bank-2026-12-31.json",

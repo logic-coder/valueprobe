@@ -1,5 +1,6 @@
 {
   "schemaVersion": 1,
+  "scenarioRevision": 2,
   "role": "valueprobe-v4-priority-equity-bridge-policy-candidate",
   "generatedAt": "2026-12-31",
   "status": "candidate-policy-scenario-only",
@@ -46,8 +47,8 @@
       "status": "adopted"
     },
     "usGaap": {
-      "rule": "No CAS goodwill override is applied to US issuers. RNR redeemable NCI allocation gaps remain open.",
-      "status": "retained-gap"
+      "rule": "No CAS goodwill override is applied to US issuers; US issuers retain their own source-reviewed treatment. RNR was closed by source evidence in US8 stage 5.",
+      "status": "not-applicable"
     }
   },
   "policyHashAtReview": "04c9ce7719231358738ca61b12d69c196af325e1617569d114110a711d528be4",
@@ -73,14 +74,14 @@
         "issuers": 8,
         "listings": 8,
         "sourceReviewed": 8,
-        "complete": 4,
+        "complete": 5,
         "completeWithDateDisclosure": 3,
-        "bookCompleteTangiblePending": 1,
+        "bookCompleteTangiblePending": 0,
         "incomplete": 0,
-        "pointEstimateReady": 4,
-        "withGapReasons": 1,
+        "pointEstimateReady": 5,
+        "withGapReasons": 0,
         "singleGap": 0,
-        "doubleGap": 1,
+        "doubleGap": 0,
         "withoutGapReasonsButNotPointReady": 3
       },
       "nonUsB2": {
@@ -101,34 +102,34 @@
         "issuers": 21,
         "listings": 29,
         "sourceReviewed": 21,
-        "complete": 5,
+        "complete": 6,
         "completeWithDateDisclosure": 3,
-        "bookCompleteTangiblePending": 13,
+        "bookCompleteTangiblePending": 12,
         "incomplete": 0,
-        "pointEstimateReady": 5,
-        "withGapReasons": 13,
+        "pointEstimateReady": 6,
+        "withGapReasons": 12,
         "singleGap": 2,
-        "doubleGap": 11,
+        "doubleGap": 10,
         "withoutGapReasonsButNotPointReady": 3
       },
-      "openGapEntries": 13,
+      "openGapEntries": 12,
       "gapReasonCounts": {
-        "GOODWILL_NCI_ALLOCATION_UNVERIFIED": 11,
-        "INTANGIBLES_NCI_ALLOCATION_UNVERIFIED": 13
+        "INTANGIBLES_NCI_ALLOCATION_UNVERIFIED": 12,
+        "GOODWILL_NCI_ALLOCATION_UNVERIFIED": 10
       }
     },
     "policy": {
       "us8B2": {
         "issuers": 8,
         "listings": 8,
-        "complete": 4,
+        "complete": 5,
         "completeWithDateDisclosure": 3,
-        "bookCompleteTangiblePending": 1,
+        "bookCompleteTangiblePending": 0,
         "incomplete": 0,
-        "pointEstimateReady": 4,
-        "withGapReasons": 1,
+        "pointEstimateReady": 5,
+        "withGapReasons": 0,
         "singleGap": 0,
-        "doubleGap": 1
+        "doubleGap": 0
       },
       "nonUsB2": {
         "issuers": 13,
@@ -145,19 +146,18 @@
       "combinedB2": {
         "issuers": 21,
         "listings": 29,
-        "complete": 5,
+        "complete": 6,
         "completeWithDateDisclosure": 3,
-        "bookCompleteTangiblePending": 13,
+        "bookCompleteTangiblePending": 12,
         "incomplete": 0,
-        "pointEstimateReady": 5,
-        "withGapReasons": 13,
+        "pointEstimateReady": 6,
+        "withGapReasons": 12,
         "singleGap": 12,
-        "doubleGap": 1
+        "doubleGap": 0
       },
-      "openGapEntries": 13,
+      "openGapEntries": 12,
       "gapReasonCounts": {
-        "GOODWILL_NCI_ALLOCATION_UNVERIFIED": 1,
-        "INTANGIBLES_NCI_ALLOCATION_UNVERIFIED": 13
+        "INTANGIBLES_NCI_ALLOCATION_UNVERIFIED": 12
       },
       "singleGapSymbols": [
         "SHSE:600016",
@@ -173,9 +173,7 @@
         "SHSE:601601",
         "SHSE:601318"
       ],
-      "doubleGapSymbols": [
-        "NYSE:RNR"
-      ]
+      "doubleGapSymbols": []
     },
     "transition": {
       "goodwillGapsClosed": 10,
@@ -191,11 +189,8 @@
         "SHSE:601601",
         "SHSE:601318"
       ],
-      "goodwillGapRemainingSymbols": [
-        "NYSE:RNR"
-      ],
+      "goodwillGapRemainingSymbols": [],
       "intangibleGapRemainingSymbols": [
-        "NYSE:RNR",
         "SHSE:600016",
         "SHSE:601166",
         "SHSE:600000",
@@ -475,41 +470,31 @@
       "accountingBasis": "US GAAP",
       "policyApplied": false,
       "policyVersion": "equity-bridge-candidate-policy-0.1",
-      "baseBridgeStatus": "book-complete-tangible-pending",
-      "basePointEstimateReady": false,
-      "baseGapReasons": [
-        "GOODWILL_NCI_ALLOCATION_UNVERIFIED",
-        "INTANGIBLES_NCI_ALLOCATION_UNVERIFIED"
-      ],
-      "policyBridgeStatus": "book-complete-tangible-pending",
-      "policyPointEstimateReady": false,
-      "policyGapReasons": [
-        "GOODWILL_NCI_ALLOCATION_UNVERIFIED",
-        "INTANGIBLES_NCI_ALLOCATION_UNVERIFIED"
-      ],
+      "baseBridgeStatus": "complete",
+      "basePointEstimateReady": true,
+      "baseGapReasons": [],
+      "policyBridgeStatus": "complete",
+      "policyPointEstimateReady": true,
+      "policyGapReasons": [],
       "policyDecisionsApplied": [],
-      "policyUnresolvedItems": [
-        "INTANGIBLES_NCI_ALLOCATION_POLICY_UNRESOLVED",
-        "US_GAAP_REDEEMABLE_NCI_GOODWILL_ALLOCATION_UNRESOLVED",
-        "US_GAAP_REDEEMABLE_NCI_INTANGIBLES_ALLOCATION_UNRESOLVED"
-      ],
+      "policyUnresolvedItems": [],
       "policyNciShareOfGoodwill": null,
       "policyNciShareOfIntangibles": null,
       "policyNciOtherEquityInstruments": null,
       "policyBridge": {
-        "status": "book-complete-tangible-pending",
+        "status": "complete",
         "bookStatus": "complete",
-        "tangibleStatus": "pending-source-scope",
-        "pointEstimateReady": false,
+        "tangibleStatus": "complete",
+        "pointEstimateReady": true,
         "parentEquity": 11608657000,
         "totalEquity": null,
         "noncontrollingInterest": null,
         "preferredStock": 750000000,
         "parentCommonEquity": 10858657000,
         "parentCommonBookPerShare": 247.0036,
-        "goodwillDeduction": null,
-        "intangibleDeduction": null,
-        "parentTangibleCommonEquity": null,
+        "goodwillDeduction": 300534000,
+        "intangibleDeduction": 332553000,
+        "parentTangibleCommonEquity": 10225570000,
         "reconciliation": null,
         "sharesCount": 43961539,
         "sharesStatus": "exact",
@@ -517,9 +502,7 @@
         "epsBasic": 56.234,
         "epsDiluted": 56.032,
         "reasons": [
-          "REDEEMABLENONCONTROLLINGINTEREST_CLAIM_PLACEMENT_RECORDED",
-          "GOODWILL_NCI_ALLOCATION_UNVERIFIED",
-          "INTANGIBLES_NCI_ALLOCATION_UNVERIFIED"
+          "REDEEMABLENONCONTROLLINGINTEREST_CLAIM_PLACEMENT_RECORDED"
         ]
       }
     },
@@ -1622,15 +1605,15 @@
   "notes": [
     "Candidate-only policy scenario; it does not activate the bridge, change hashed v4 policy, public values, withholding or signals.",
     "CAS goodwill NCI share is set to zero for CAS issuers with reported goodwill and NCI; this removes their goodwill gap reason but does not produce new point estimates because intangible NCI allocations remain unresolved.",
-    "No policy allocation method has been adopted for nciShareOfIntangibles; all twelve pending non-US issuers and RNR still have an intangibles gap.",
-    "RNR is a US GAAP issuer; its goodwill and intangibles NCI allocation gaps remain unchanged.",
+    "No policy allocation method has been adopted for nciShareOfIntangibles; all twelve pending non-US issuers still have an intangibles gap.",
+    "RNR is a US GAAP issuer; its goodwill and intangibles NCI gaps were closed by company-filed source evidence in US8 stage 5, not by this CAS policy.",
     "Separately presented land-use rights are added to CCB intangibles input for policy-scenario purposes; this is a deduction, not an NCI allocation.",
     "NCI other equity instruments remain within NCI and are not treated as parent preferred stock; book value uses period-end shares and EPS uses reported basic/diluted weighted averages."
   ],
   "sources": [
     {
-      "file": "docs/evidence/v4-priority-us8-b2-components-stage4-shadow-2026-12-31.json",
-      "sha256": "a1f49a4581969d0a9408c263133847460c0d0c98ab220925e4aeb83167b6ca2a"
+      "file": "docs/evidence/v4-priority-us8-b2-components-stage5-shadow-2026-12-31.json",
+      "sha256": "fc49ac8c56a8628f9b84dc1b90e9109c693beba3c29878534dc9a66a5f2bf3e7"
     },
     {
       "file": "docs/evidence/v4-priority-nonus-b2-pilots-stage13-shadow-2026-12-31.json",
@@ -1638,7 +1621,7 @@
     },
     {
       "file": "docs/evidence/v4-priority-equity-gap-closure-register-2026-12-31.json",
-      "sha256": "a82f01286475d88c5fa193eb0b2bf237f9d6b0e95c33d61445b2217f1225fe4d"
+      "sha256": "a00f119a5a38072e30824b674b27c60e138724a3abce909b72958c2a6bd7bf44"
     },
     {
       "file": "scripts/research/v4-evidence/priority-nonus-b2-pilot-ping-an-bank-2026-12-31.json",
@@ -1694,7 +1677,7 @@
     },
     {
       "file": "src/lib/equityBridgePolicyCandidate.js",
-      "sha256": "f60d454398878f10261f2512e22bcb712b0fb2029d749a7d15f7214dabb694c1"
+      "sha256": "7dd7b277f1dbf4d12b1807c5e2e23e1a4b1031b1fe058026da28697920569dc5"
     },
     {
       "file": "public/data/intrinsic/v4.json",
