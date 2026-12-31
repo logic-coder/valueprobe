@@ -1669,3 +1669,20 @@ SYF companyfacts FinitelivedIntangibleAssetsAcquired1有2016–25十年 values 1
 **验证。** `npm run verify` 退出 0（`verify:core → verify:research → smoke:pages`；187 个文件 / 1505 项测试，test:real 17/17，测试阶段 Duration 56.67 秒；lint、信号门、数据门、prospective/claim/bank 检查与 smoke 均通过）；`npm run research:check` 退出 0（432 证据文件、issues:0；源事实归档 104 个文件、解压字节 412,964,277、清单 SHA-256 `7808c0e063639e2da69694b110e88df1afd328f4462a65e12994bba9545a2f7c`）；阶段 13 影子与 24 条基线台账复算均通过，新增 7 项阶段 13 测试。公开批次、政策哈希、929 有值 / 190 拒估 / 8 条撤下、paused/当前 0 行信号未变；未改 `public/` 或 UI，未推送、未部署。
 
 证据：[priority-nonus-b2-pilot-ping-an-2026-12-31.json](../scripts/research/v4-evidence/priority-nonus-b2-pilot-ping-an-2026-12-31.json)；当前批次影子：[v4-priority-nonus-b2-pilots-stage13-shadow-2026-12-31.json](evidence/v4-priority-nonus-b2-pilots-stage13-shadow-2026-12-31.json)；说明：[V4_PRIORITY_NONUS_B2_PILOTS_STAGE13_2026-12-31.md](V4_PRIORITY_NONUS_B2_PILOTS_STAGE13_2026-12-31.md)。
+
+### D182 · 2026-12-31 优先队列权益桥剩余契约缺口统一登记册
+
+持续目标中的缺口清单与机器影子工作。新增候选登记册与负向检索审计，汇总美国 8 条 residual-income 标的与非美国 B2 适用 13 家发行人；只读取既有候选影子、来源证据与原始年报，未新增或推断任何来源事实，未改公开政策、公开数值、撤下名单或信号，未推送。
+
+- **范围**：优先队列合计 32 条挂牌（非美国 24 条，其中 B2 适用 21 条、owner/B1-only 3 条；美国 8 条）。B2 适用合计 21 家发行人 / 29 条挂牌。
+- **当前状态**：美国 8 条 `complete` 4、`complete-with-date-disclosure` 3、`book-complete-tangible-pending` 1（RNR），候选可点估 4；非美国 B2 适用 13 家 / 21 条挂牌中 `complete` 1（平安银行）、`book-complete-tangible-pending` 12，候选可点估 1。合计 `complete` 5、日期披露 3、待分摊 13；候选可点估 5/21 家。
+- **开放缺口**：13 个主体（RNR + 12 家非美国）；商誉 NCI 分摊缺口 11 家、无形资产 NCI 分摊缺口 13 家；单缺口仅民生银行与中国人寿（均为无形资产），双缺口为 RNR 与十家非美国发行人。AGNC、ARCC、SYF 无分摊缺口，但因股数日期在期末之后不可点估。
+- **RNR**：商誉 300,534 千美元、无形资产 332,553 千美元仍待可赎回 NCI 分摊；可赎回 NCI 7,602,092 千美元已以 outside-parent-equity placement 放置；`gapReasons` 仍为两项，未关闭。
+- **负向检索审计**：对 12 家非美国待分摊发行人的 FY2025 年报做“商誉/无形资产—少数股东/非控股”邻近检索，共 11 个命中页、0 个明确 NCI 分摊披露，覆盖 22 个开放缺口原因；命中页仅为会计政策、监管资本扣除、资本管理叙述、企业合并附注或无关计量页面。该结果不构成零分摊依据。
+- **关闭条件**：取得经审计附注或等效原始来源，明确 `nciShareOfGoodwill` / `nciShareOfIntangibles`，或明确建立母公司范围；不得用缺省零或推断替代。
+- **政策备忘（不计入 gapReasons）**：建设银行单独列示土地使用权 11,548/11,036 百万元；中国人寿精确总股数可用但 A/H 只按百万元列示；中国太保 NCI 内永续债 20,134 百万元与可转债潜在 398,463,114 股；中国平安 NCI 内永续债未量化、两期可转债合计潜在 892,793,807 股 H 股。
+- **公开边界**：登记册与审计均为 candidate-only；政策哈希、公开批次、929 有值 / 190 拒估 / 8 条撤下、paused 信号状态未变；未改 `public/` 或 UI，未推送、未部署。
+
+**验证。** `npm run verify` 退出 0（`verify:core → verify:research → smoke:pages`；188 个文件 / 1511 项测试，test:real 17/17，测试阶段 Duration 52.19 秒；lint、信号门、数据门、prospective/claim/bank 检查与 smoke 均通过）；`npm run research:check` 退出 0（432 证据文件、issues:0；源事实归档 104 个文件、解压字节 412,964,277、清单 SHA-256 `7808c0e063639e2da69694b110e88df1afd328f4462a65e12994bba9545a2f7c`）；统一登记册复算与阶段 1–13 历史影子测试均通过。公开批次、政策哈希、929 有值 / 190 拒估 / 8 条撤下、paused/当前 0 行信号未变；未改 `public/` 或 UI，未推送、未部署。
+
+证据：[v4-priority-equity-gap-closure-register-2026-12-31.json](evidence/v4-priority-equity-gap-closure-register-2026-12-31.json)；负向检索审计：[v4-priority-equity-gap-search-audit-2026-12-31.json](evidence/v4-priority-equity-gap-search-audit-2026-12-31.json)；说明：[V4_PRIORITY_EQUITY_GAP_CLOSURE_REGISTER_2026-12-31.md](V4_PRIORITY_EQUITY_GAP_CLOSURE_REGISTER_2026-12-31.md)。

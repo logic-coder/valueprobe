@@ -1,0 +1,453 @@
+{
+  "schemaVersion": 1,
+  "role": "valueprobe-v4-priority-equity-gap-search-audit",
+  "reviewedAt": "2026-12-31",
+  "status": "candidate-derived-search-audit",
+  "candidateOnly": true,
+  "scope": "Twelve non-US B2 issuers with book-complete-tangible-pending status in the stage 13 shadow.",
+  "method": {
+    "library": "PyMuPDF",
+    "normalization": "whitespace-normalized page text",
+    "terms": [
+      "商誉",
+      "无形资产"
+    ],
+    "proximityTerms": [
+      "少数股东",
+      "非控股"
+    ],
+    "window": {
+      "beforeChars": 180,
+      "afterChars": 320
+    },
+    "classification": "manual review of every co-occurring page"
+  },
+  "summary": {
+    "issuersSearched": 12,
+    "cooccurrencePages": 11,
+    "explicitNciAllocationsFound": 0,
+    "gapReasonOccurrences": 22,
+    "classificationCounts": {
+      "accounting-policy-only": 3,
+      "prudential-capital-deduction-only": 4,
+      "capital-management-narrative-only": 1,
+      "business-combination-note-with-no-goodwill-allocation": 1,
+      "non-recurring-measurement-note-unrelated": 1,
+      "cash-flow-minority-investment-note-unrelated": 1
+    }
+  },
+  "issuers": [
+    {
+      "symbol": "SHSE:600016",
+      "issuer": "中国民生银行股份有限公司",
+      "issuerKey": "SHSE:600016",
+      "aShareCode": "600016",
+      "evidenceFile": "scripts/research/v4-evidence/priority-nonus-b2-pilot-minsheng-bank-2026-12-31.json",
+      "annualReport": "中国民生银行2025年年度报告",
+      "pdfSha256": "86691c8a6c47b4b2bd918017cdf5227996a2bad71a972dd089630de192ae3e57",
+      "gapReasons": [
+        "INTANGIBLES_NCI_ALLOCATION_UNVERIFIED"
+      ],
+      "cooccurrencePages": [],
+      "explicitNciAllocationFound": false,
+      "conclusion": "No page contains both intangible-asset terms within the proximity window; no explicit NCI allocation located."
+    },
+    {
+      "symbol": "SHSE:601166",
+      "issuer": "兴业银行股份有限公司",
+      "issuerKey": "SHSE:601166",
+      "aShareCode": "601166",
+      "evidenceFile": "scripts/research/v4-evidence/priority-nonus-b2-pilot-xingye-bank-2026-12-31.json",
+      "annualReport": "兴业银行2025年年度报告",
+      "pdfSha256": "8ad7c2264a38441715cafd485a9214f0c180bc1eb037837bb0403013fadd586c",
+      "gapReasons": [
+        "GOODWILL_NCI_ALLOCATION_UNVERIFIED",
+        "INTANGIBLES_NCI_ALLOCATION_UNVERIFIED"
+      ],
+      "cooccurrencePages": [
+        {
+          "page": 204,
+          "classification": "accounting-policy-only"
+        }
+      ],
+      "explicitNciAllocationFound": false,
+      "conclusion": "No explicit NCI share of goodwill or intangible assets located; co-occurring pages concern accounting policy, prudential capital or unrelated disclosures."
+    },
+    {
+      "symbol": "SHSE:600000",
+      "issuer": "上海浦东发展银行股份有限公司",
+      "issuerKey": "SHSE:600000",
+      "aShareCode": "600000",
+      "evidenceFile": "scripts/research/v4-evidence/priority-nonus-b2-pilot-pudong-bank-2026-12-31.json",
+      "annualReport": "上海浦东发展银行股份有限公司2025年年度报告",
+      "pdfSha256": "e4d1cff0461c0ef24d26551ca68e31ad323a1b3eadd8a3c03f00feada364de22",
+      "gapReasons": [
+        "GOODWILL_NCI_ALLOCATION_UNVERIFIED",
+        "INTANGIBLES_NCI_ALLOCATION_UNVERIFIED"
+      ],
+      "cooccurrencePages": [],
+      "explicitNciAllocationFound": false,
+      "conclusion": "No page contains both intangible-asset terms within the proximity window; no explicit NCI allocation located."
+    },
+    {
+      "symbol": "SHSE:600036",
+      "issuer": "招商银行股份有限公司",
+      "issuerKey": "SHSE:600036",
+      "aShareCode": "600036",
+      "evidenceFile": "scripts/research/v4-evidence/priority-nonus-b2-pilot-cmb-2026-12-31.json",
+      "annualReport": "招商银行股份有限公司2025年度报告",
+      "pdfSha256": "abe612a273468072b176dd51ea460c1e1596f8ca729cbc6db3fa28ba9a57ea79",
+      "gapReasons": [
+        "GOODWILL_NCI_ALLOCATION_UNVERIFIED",
+        "INTANGIBLES_NCI_ALLOCATION_UNVERIFIED"
+      ],
+      "cooccurrencePages": [
+        {
+          "page": 144,
+          "classification": "accounting-policy-only"
+        },
+        {
+          "page": 334,
+          "classification": "prudential-capital-deduction-only"
+        }
+      ],
+      "explicitNciAllocationFound": false,
+      "conclusion": "No explicit NCI share of goodwill or intangible assets located; co-occurring pages concern accounting policy, prudential capital or unrelated disclosures."
+    },
+    {
+      "symbol": "SHSE:601288",
+      "issuer": "中国农业银行股份有限公司",
+      "issuerKey": "XL:ABC",
+      "aShareCode": "601288",
+      "evidenceFile": "scripts/research/v4-evidence/priority-nonus-b2-pilot-abc-2026-12-31.json",
+      "annualReport": "农业银行2025年度报告",
+      "pdfSha256": "9353f9a05d9cdf19cabef785e4c633fbd29ab63e7933dcd3c472ca02bc691d83",
+      "gapReasons": [
+        "GOODWILL_NCI_ALLOCATION_UNVERIFIED",
+        "INTANGIBLES_NCI_ALLOCATION_UNVERIFIED"
+      ],
+      "cooccurrencePages": [],
+      "explicitNciAllocationFound": false,
+      "conclusion": "No page contains both intangible-asset terms within the proximity window; no explicit NCI allocation located."
+    },
+    {
+      "symbol": "SHSE:601328",
+      "issuer": "交通银行股份有限公司",
+      "issuerKey": "XL:BOCOM",
+      "aShareCode": "601328",
+      "evidenceFile": "scripts/research/v4-evidence/priority-nonus-b2-pilot-bocom-2026-12-31.json",
+      "annualReport": "交通银行2025年度报告",
+      "pdfSha256": "df52361e0a40791e9a37634437700b168eb2f76a2db41fe70b6d17099a549963",
+      "gapReasons": [
+        "GOODWILL_NCI_ALLOCATION_UNVERIFIED",
+        "INTANGIBLES_NCI_ALLOCATION_UNVERIFIED"
+      ],
+      "cooccurrencePages": [],
+      "explicitNciAllocationFound": false,
+      "conclusion": "No page contains both intangible-asset terms within the proximity window; no explicit NCI allocation located."
+    },
+    {
+      "symbol": "SHSE:601398",
+      "issuer": "中国工商银行股份有限公司",
+      "issuerKey": "XL:ICBC",
+      "aShareCode": "601398",
+      "evidenceFile": "scripts/research/v4-evidence/priority-nonus-b2-pilot-icbc-2026-12-31.json",
+      "annualReport": "工商银行2025年度报告",
+      "pdfSha256": "e2edab73032f143aad881f612382bc613c8b96b424bb197b125d64a0ef23c78b",
+      "gapReasons": [
+        "GOODWILL_NCI_ALLOCATION_UNVERIFIED",
+        "INTANGIBLES_NCI_ALLOCATION_UNVERIFIED"
+      ],
+      "cooccurrencePages": [
+        {
+          "page": 385,
+          "classification": "prudential-capital-deduction-only"
+        }
+      ],
+      "explicitNciAllocationFound": false,
+      "conclusion": "No explicit NCI share of goodwill or intangible assets located; co-occurring pages concern accounting policy, prudential capital or unrelated disclosures."
+    },
+    {
+      "symbol": "SHSE:601988",
+      "issuer": "中国银行股份有限公司",
+      "issuerKey": "XL:BOC",
+      "aShareCode": "601988",
+      "evidenceFile": "scripts/research/v4-evidence/priority-nonus-b2-pilot-boc-2026-12-31.json",
+      "annualReport": "中国银行股份有限公司2025年年度报告",
+      "pdfSha256": "e29e520cdbc46aa3e9502506bfe8d085bbe98fc5a2aaa5ce22fe73a92f5455ae",
+      "gapReasons": [
+        "GOODWILL_NCI_ALLOCATION_UNVERIFIED",
+        "INTANGIBLES_NCI_ALLOCATION_UNVERIFIED"
+      ],
+      "cooccurrencePages": [
+        {
+          "page": 344,
+          "classification": "capital-management-narrative-only"
+        },
+        {
+          "page": 345,
+          "classification": "prudential-capital-deduction-only"
+        }
+      ],
+      "explicitNciAllocationFound": false,
+      "conclusion": "No explicit NCI share of goodwill or intangible assets located; co-occurring pages concern accounting policy, prudential capital or unrelated disclosures."
+    },
+    {
+      "symbol": "SHSE:601939",
+      "issuer": "中国建设银行股份有限公司",
+      "issuerKey": "XL:CCB",
+      "aShareCode": "601939",
+      "evidenceFile": "scripts/research/v4-evidence/priority-nonus-b2-pilot-ccb-2026-12-31.json",
+      "annualReport": "建设银行2025年度报告",
+      "pdfSha256": "a3192d55b8bfe822458244f888fa89ef168750f7de3e60b8f04688178fbeac54",
+      "gapReasons": [
+        "GOODWILL_NCI_ALLOCATION_UNVERIFIED",
+        "INTANGIBLES_NCI_ALLOCATION_UNVERIFIED"
+      ],
+      "cooccurrencePages": [
+        {
+          "page": 196,
+          "classification": "accounting-policy-only"
+        },
+        {
+          "page": 364,
+          "classification": "prudential-capital-deduction-only"
+        }
+      ],
+      "explicitNciAllocationFound": false,
+      "conclusion": "No explicit NCI share of goodwill or intangible assets located; co-occurring pages concern accounting policy, prudential capital or unrelated disclosures."
+    },
+    {
+      "symbol": "SHSE:601628",
+      "issuer": "中国人寿保险股份有限公司",
+      "issuerKey": "XL:CHINA_LIFE",
+      "aShareCode": "601628",
+      "evidenceFile": "scripts/research/v4-evidence/priority-nonus-b2-pilot-china-life-2026-12-31.json",
+      "annualReport": "中国人寿2025年年度报告",
+      "pdfSha256": "575a833fd7b83ad3568483273645236eddb751a92ab89f7e1c09105d92cedb27",
+      "gapReasons": [
+        "INTANGIBLES_NCI_ALLOCATION_UNVERIFIED"
+      ],
+      "cooccurrencePages": [],
+      "explicitNciAllocationFound": false,
+      "conclusion": "No page contains both intangible-asset terms within the proximity window; no explicit NCI allocation located."
+    },
+    {
+      "symbol": "SHSE:601601",
+      "issuer": "中国太平洋保险（集团）股份有限公司",
+      "issuerKey": "XL:CPIC",
+      "aShareCode": "601601",
+      "evidenceFile": "scripts/research/v4-evidence/priority-nonus-b2-pilot-cpic-2026-12-31.json",
+      "annualReport": "中国太保2025年年度报告",
+      "pdfSha256": "3787b6a6ec1bf480be2092e7bae156bd0f1d1b7f9f28bd9226d038951c788dee",
+      "gapReasons": [
+        "GOODWILL_NCI_ALLOCATION_UNVERIFIED",
+        "INTANGIBLES_NCI_ALLOCATION_UNVERIFIED"
+      ],
+      "cooccurrencePages": [
+        {
+          "page": 207,
+          "classification": "business-combination-note-with-no-goodwill-allocation"
+        },
+        {
+          "page": 309,
+          "classification": "non-recurring-measurement-note-unrelated"
+        }
+      ],
+      "explicitNciAllocationFound": false,
+      "conclusion": "No explicit NCI share of goodwill or intangible assets located; co-occurring pages concern accounting policy, prudential capital or unrelated disclosures."
+    },
+    {
+      "symbol": "SHSE:601318",
+      "issuer": "中国平安保险（集团）股份有限公司",
+      "issuerKey": "XL:PING_AN",
+      "aShareCode": "601318",
+      "evidenceFile": "scripts/research/v4-evidence/priority-nonus-b2-pilot-ping-an-2026-12-31.json",
+      "annualReport": "中国平安2025年年度报告",
+      "pdfSha256": "860c455bbad9be59d3d1bf64bf683733feb79157212532df44b91d49a0b03c2a",
+      "gapReasons": [
+        "GOODWILL_NCI_ALLOCATION_UNVERIFIED",
+        "INTANGIBLES_NCI_ALLOCATION_UNVERIFIED"
+      ],
+      "cooccurrencePages": [
+        {
+          "page": 195,
+          "classification": "cash-flow-minority-investment-note-unrelated"
+        }
+      ],
+      "explicitNciAllocationFound": false,
+      "conclusion": "No explicit NCI share of goodwill or intangible assets located; co-occurring pages concern accounting policy, prudential capital or unrelated disclosures."
+    }
+  ],
+  "sourceFiles": [
+    {
+      "file": "docs/evidence/v4-priority-nonus-b2-pilots-stage13-shadow-2026-12-31.json",
+      "sha256": "cfccd6acf2a41e2bcc645fee40b7d0faf1999330137a455e81d5e636ce9a90c0"
+    },
+    {
+      "file": "scripts/research/v4-evidence/priority-nonus-b2-pilot-ping-an-bank-2026-12-31.json",
+      "sha256": "c56423ee7207d842fbe0fc279c5261075a1d64724f0f6bae32949e3ab5c81063"
+    },
+    {
+      "file": "scripts/research/v4-evidence/priority-nonus-b2-pilot-minsheng-bank-2026-12-31.json",
+      "sha256": "8bfb6a67839407b9625a6f6f47e3d102bfd5e75fb6e1c0840768331625a2c4a9"
+    },
+    {
+      "file": "scripts/research/v4-evidence/priority-nonus-b2-pilot-xingye-bank-2026-12-31.json",
+      "sha256": "e5310053db0ee902120d203ee563cdd4948f9ba34f0a0de8eab7195de7ba8c4b"
+    },
+    {
+      "file": "scripts/research/v4-evidence/priority-nonus-b2-pilot-pudong-bank-2026-12-31.json",
+      "sha256": "1d4822b9dbec61cff50f8f4bbdf1945858f821c15c7512b06b9e77c8817f402a"
+    },
+    {
+      "file": "scripts/research/v4-evidence/priority-nonus-b2-pilot-cmb-2026-12-31.json",
+      "sha256": "843952e2ba8546cf8d3ec8b9aad68c8dcc4c22b3f1cd770fb9dbfc10788f878b"
+    },
+    {
+      "file": "scripts/research/v4-evidence/priority-nonus-b2-pilot-abc-2026-12-31.json",
+      "sha256": "60199b2fe50415af350da3534d1ff2854f2a1489580f80929a833a1c291670cd"
+    },
+    {
+      "file": "scripts/research/v4-evidence/priority-nonus-b2-pilot-bocom-2026-12-31.json",
+      "sha256": "a7310abb63f3d1c971ac5bd728a4759aaa8805d2275d8ee11909b9da935ae7fb"
+    },
+    {
+      "file": "scripts/research/v4-evidence/priority-nonus-b2-pilot-icbc-2026-12-31.json",
+      "sha256": "d9dd7396ecf896d269b185b8908d38a060cfb0329ddce7821f3fd7bf3e968874"
+    },
+    {
+      "file": "scripts/research/v4-evidence/priority-nonus-b2-pilot-boc-2026-12-31.json",
+      "sha256": "f2a61add206136f9e8849f8cd509522441af7f3316d70c57c92c32e658f51d7a"
+    },
+    {
+      "file": "scripts/research/v4-evidence/priority-nonus-b2-pilot-ccb-2026-12-31.json",
+      "sha256": "e5cdd45357ffbad05cb6167e8a05859c9a0ccd61312c457d38415f30777f0715"
+    },
+    {
+      "file": "scripts/research/v4-evidence/priority-nonus-b2-pilot-china-life-2026-12-31.json",
+      "sha256": "ae12ba43abb72fc15974f31563866a52946372d39d3e9cba5d1bd5162ef22bdf"
+    },
+    {
+      "file": "scripts/research/v4-evidence/priority-nonus-b2-pilot-cpic-2026-12-31.json",
+      "sha256": "184bb46671b998a63c0ba55275891693693a0d5875b0af34f4cb2cbfd967c856"
+    },
+    {
+      "file": "scripts/research/v4-evidence/priority-nonus-b2-pilot-ping-an-2026-12-31.json",
+      "sha256": "e0300506baca64a60c690bf72242e8fdc9540b28f0769de6e1cec06dadf72ee2"
+    },
+    {
+      "file": "docs/evidence/v4-priority-nonus24-b1-b2-gap-inventory-2026-12-31.json",
+      "sha256": "f0611d306bfb1ee08a378cbc258a81ac5728abcf3595299f67835db2bd9284bb"
+    },
+    {
+      "file": "scripts/research/v4-evidence/priority-nonus-b1-issuer-route-evidence-2026-12-31.json",
+      "sha256": "ef81bca4464d5631d11a9ce299f7fe24a763632840aba79c08cb46b0f754f0de"
+    },
+    {
+      "file": "docs/evidence/v4-priority-nonus24-b1-shadow-2026-12-31.json",
+      "sha256": "0f8d1791709db6a864b245dd47abb5dfeef3c34600f7a5d5032ea525e5b6968e"
+    },
+    {
+      "file": "docs/evidence/v4-priority-nonus-b2-pilots-stage12-shadow-2026-12-31.json",
+      "sha256": "579e19c11b3613b35427278353fde618593ab6a17de154e9f0b7c2ac5cabc0f8"
+    },
+    {
+      "file": "public/data/SZSE-000001.json",
+      "sha256": "15f97c6785cdc745fbb419a260c13bc6df995ae4f464d607cdacad8dd03e5f53"
+    },
+    {
+      "file": "public/data/SHSE-600016.json",
+      "sha256": "6d8babe0ae06b925178740082c1edc5bfda172fe2e57eb466119b850ba237278"
+    },
+    {
+      "file": "public/data/SHSE-601166.json",
+      "sha256": "13cc1e0d7c7cbf2ab19368ec1c0c4d8ae59277035791340a0a1eadd6fa69614c"
+    },
+    {
+      "file": "public/data/SHSE-600000.json",
+      "sha256": "36ed7327eed8ca5b99a8ecccfd40f2bfccf789c6314fb06b29527b488487d3aa"
+    },
+    {
+      "file": "public/data/SHSE-600036.json",
+      "sha256": "3b62dda9fc32102bd6b7647282ac39c2d6ced332df091fc32c4b72b74bb121a6"
+    },
+    {
+      "file": "public/data/HKSE-01288.json",
+      "sha256": "75eba51b56dabe30a44b37bddd6eee996803ff0690a7568e34a3f58ef7fdd3c3"
+    },
+    {
+      "file": "public/data/SHSE-601288.json",
+      "sha256": "1207cb85cf99fbc9c2d983fa102bde3e18c347fcfd77cfa16ee262e2fe52b328"
+    },
+    {
+      "file": "public/data/HKSE-03328.json",
+      "sha256": "2cee5ca5d141b3446f28cb17987c00a28b5eb9d6fcb96f704f361190f315f466"
+    },
+    {
+      "file": "public/data/SHSE-601328.json",
+      "sha256": "a68e5ce869306f95cc71856f31bb20ffed65a8f95abc20245a3f271cbd4cd28e"
+    },
+    {
+      "file": "public/data/HKSE-01398.json",
+      "sha256": "cb729602937d0dc02950410c42380980f44d8ee936812bd13f6b7d4388f3cf60"
+    },
+    {
+      "file": "public/data/SHSE-601398.json",
+      "sha256": "9610599197d7c3573475213d6596f29cade0961f6e06e6c548278320742e225b"
+    },
+    {
+      "file": "public/data/HKSE-03988.json",
+      "sha256": "3d202a0dec02f7ddfd670c03bb8523379af1ef6aefc800c9432ec4374dc5cbb6"
+    },
+    {
+      "file": "public/data/SHSE-601988.json",
+      "sha256": "7b6027122191fccebd4004afabc0c20abd484138ed7fa9b6272617d36f090a40"
+    },
+    {
+      "file": "public/data/HKSE-00939.json",
+      "sha256": "8d0ede66e013d4bacde6f6cf5dd2fac4567a1c65df0f010caef18006ab544adc"
+    },
+    {
+      "file": "public/data/SHSE-601939.json",
+      "sha256": "3558300b09bf0ce9ab95c099751112531369cf10375eeebca782e49954cc716d"
+    },
+    {
+      "file": "public/data/HKSE-02628.json",
+      "sha256": "d53729692c8425be6ce3c3188e76b623fbaf6dc9f1218bbb33e444d1b7dee7b9"
+    },
+    {
+      "file": "public/data/SHSE-601628.json",
+      "sha256": "0079931fc1b4ee2624b949ece1f92d5f23ecbc15b9a5e6a13cbd15724a2940d6"
+    },
+    {
+      "file": "public/data/HKSE-02601.json",
+      "sha256": "e97e1635f80cfd79d66195eda7d1e5e88c27676792b7141d7154b8e11c948067"
+    },
+    {
+      "file": "public/data/SHSE-601601.json",
+      "sha256": "40301786e81dbdb0183e7fea5799575988cefb851716eae0bf41e64932cad617"
+    },
+    {
+      "file": "public/data/HKSE-02318.json",
+      "sha256": "bc47e460bb3f07c96a4128d1565a5b31bd6801c20c710d24c3df7878d6e08a6f"
+    },
+    {
+      "file": "public/data/SHSE-601318.json",
+      "sha256": "a366a889ad5c88d5b8f2c7c39563a9744dcee66e7868dc51dc09f66a0ed7269a"
+    },
+    {
+      "file": "public/data/intrinsic/v4.json",
+      "sha256": "7e15e7675829961073f392b2ecd5cc5762eb3f1eeb426921dd05c9ac4fee1fa1"
+    },
+    {
+      "file": "public/data/publish.json",
+      "sha256": "611adf343fe275a2a32ce7393e2a177a96ad94ee19758728735306cf0bdadfcf"
+    }
+  ],
+  "notes": [
+    "This is a negative-search audit across the twelve pending non-US B2 issuer annual reports; it does not add, infer or allocate any NCI share.",
+    "No gap was closed by this search: all twelve issuers remain book-complete-tangible-pending.",
+    "Co-occurring pages listed here are not NCI allocation disclosures; they are retained to show what was reviewed and why they do not close the gaps."
+  ]
+}

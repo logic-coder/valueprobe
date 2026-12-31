@@ -4,6 +4,8 @@
 
 当前批次影子：[v4-priority-nonus-b2-pilots-stage13-shadow-2026-12-31.json](evidence/v4-priority-nonus-b2-pilots-stage13-shadow-2026-12-31.json)；脚本：[v4-priority-nonus-b2-pilots-stage13-shadow.mjs](../scripts/research/v4-priority-nonus-b2-pilots-stage13-shadow.mjs)；测试：[v4-priority-nonus-b2-pilots-stage13-shadow.test.js](../tests/unit/v4-priority-nonus-b2-pilots-stage13-shadow.test.js)；中国平安原始证据：[priority-nonus-b2-pilot-ping-an-2026-12-31.json](../scripts/research/v4-evidence/priority-nonus-b2-pilot-ping-an-2026-12-31.json)。
 
+统一缺口登记册：美国 8 条与非美国 B2 的全部剩余缺口见 [优先队列权益桥剩余契约缺口统一登记册](V4_PRIORITY_EQUITY_GAP_CLOSURE_REGISTER_2026-12-31.md)；本阶段影子保持字节不变。
+
 ## 1. 阶段结果
 
 - **当前批次**：13 个发行人级条目 / 21 条挂牌，来源复核 13/13；Ping An Bank 保持 `complete`、`pointEstimateReady=true`；Minsheng Bank、Industrial Bank、Pudong Bank、China Merchants Bank、Agricultural Bank、交通银行、工商银行、中国银行、建设银行、中国人寿、中国太保与新增中国平安均为 `book-complete-tangible-pending`、`pointEstimateReady=false`。

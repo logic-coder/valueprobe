@@ -6,6 +6,8 @@
 
 来源证据：[priority-us8-stage4-equity-components-2026-12-31.json](../scripts/research/v4-evidence/priority-us8-stage4-equity-components-2026-12-31.json)；影子台账：[v4-priority-us8-b2-components-stage4-shadow-2026-12-31.json](evidence/v4-priority-us8-b2-components-stage4-shadow-2026-12-31.json)；适配器：[equityBridge.js](../src/lib/equityBridge.js)。
 
+统一缺口登记册：后续 [优先队列权益桥剩余契约缺口统一登记册](V4_PRIORITY_EQUITY_GAP_CLOSURE_REGISTER_2026-12-31.md) 汇总美国 8 条与非美国 B2 的 13 个 open-gap 主体；本阶段历史影子保持字节不变。
+
 ## 1. 本阶段代码边界
 
 - `src/lib/equityBridge.js` 的 `equityBridgeFromFacts` 新增 opt-in 的 `sourceOverrides`。只有开启时，来源复核的 `parentEquity`、`totalEquity`、`noncontrollingInterest`、`redeemableNoncontrollingInterest`、`temporaryEquity` 组件才会覆盖机器事实；历史阶段不开启，输出保持原样。
