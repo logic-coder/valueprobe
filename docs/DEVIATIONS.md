@@ -1630,3 +1630,22 @@ SYF companyfacts FinitelivedIntangibleAssetsAcquired1有2016–25十年 values 1
 **验证。** `npm run verify` 退出 0（`verify:core → verify:research → smoke:pages`；185 个文件 / 1491 项测试，test:real 17/17，测试阶段 Duration 55.31 秒；lint、信号门、数据门、prospective/claim/bank 检查与 smoke 均通过）；`npm run research:check` 退出 0（432 证据文件、issues:0；源事实归档 104 个文件、解压字节 412,964,277、清单 SHA-256 `7808c0e063639e2da69694b110e88df1afd328f4462a65e12994bba9545a2f7c`）；阶段 11 影子与 24 条基线台账复算均通过，新增 7 项阶段 11 测试。公开批次、政策哈希、929 有值 / 190 拒估 / 8 条撤下、paused/当前 0 行信号未变；未改 `public/` 或 UI，未推送、未部署。
 
 证据：[priority-nonus-b2-pilot-china-life-2026-12-31.json](../scripts/research/v4-evidence/priority-nonus-b2-pilot-china-life-2026-12-31.json)；当前批次影子：[v4-priority-nonus-b2-pilots-stage11-shadow-2026-12-31.json](evidence/v4-priority-nonus-b2-pilots-stage11-shadow-2026-12-31.json)；说明：[V4_PRIORITY_NONUS_B2_PILOTS_STAGE11_2026-12-31.md](V4_PRIORITY_NONUS_B2_PILOTS_STAGE11_2026-12-31.md)。
+
+### D180 · 2026-12-31 非美国 B2 阶段 12：第七个 A/H 发行人中国太保加入当前批次
+
+持续目标中的非美国 B2 阶段。保留阶段 1–11 的十一家发行人记录，并新增第七个 A/H 发行人中国太平洋保险（HKSE:02601 / SHSE:601601）；只读取 CNINFO 年报与既有只读工件，未改公开政策、公开数值、撤下名单或信号，未推送。
+
+- **当前批次**：12 个发行人级条目 / 19 条挂牌，来源复核 12/12；Ping An Bank 保持 `complete`、`pointEstimateReady=true`；Minsheng Bank、Industrial Bank、Pudong Bank、China Merchants Bank、Agricultural Bank、交通银行、工商银行、中国银行、建设银行、中国人寿与中国太保均为 `book-complete-tangible-pending`、`pointEstimateReady=false`。阶段 11 影子保持字节不变。
+- **A/H 共享证据**：中国太保一份 FY2025 A 股年报（公告 `1225035569`）提供发行人级 CNY 证据，同时覆盖 HKSE:02601 与 SHSE:601601；两条挂牌共享同一桥结果，并按挂牌分别计入覆盖统计。
+- **中国太保账面结果**：归属于母公司股东权益 302,143 百万元，合并股东权益 334,224 百万元，少数股东权益 32,081 百万元；母公司无其他权益工具，普通股权益 302,143 百万元，普通账面 31.4067 元/股（披露 31.41）；权益对账 334,224 − 302,143 − 32,081 = 0。NCI 含太保寿险永续债 20,134 百万元；扣除该已报告其他权益工具后的剩余 NCI 为 11,947 百万元。
+- **中国太保股份与 EPS**：期末普通股 9,620,341,455 股（A 股 6,845,041,455 + H 股 2,775,300,000），年内无变动；归母净利润 53,505 百万元；基本 EPS 5.56（9,620 百万股，桥计算 5.5619），稀释 EPS 5.54（调整后归母净利润 53,906 百万元 / 9,734 百万股，桥计算 5.5379），均已对账。
+- **可转债**：2025 年 9 月发行 15,556,000,000 港元零息 H 股可转债，2030 年到期，初始转换价 39.04 港元/股，可转换为 398,463,114 股 H 股；年内无转股或赎回。期末股数不含潜在转换股份；转债本金、转换价、潜在股数、稀释净利润与稀释股数在 `epsEvidence` 与影子中保留。
+- **中国太保 NCI 缺口**：商誉集团净额 1,357 百万元（母公司 0；长江养老 149、City Island 813、国联安基金 395、博瑞和铭 15，减减值 15），无形资产集团净额 7,257 百万元（母公司 274；土地使用权 3,369、软件使用权 3,241、特许经营权 646、其他 1）；年报未披露 NCI 分摊，桥保留 `GOODWILL_NCI_ALLOCATION_UNVERIFIED` 与 `INTANGIBLES_NCI_ALLOCATION_UNVERIFIED`；未计算有形普通股权益，不将 NCI 份额设为零。
+- **机器影子增强**：阶段 12 校验并输出 `nciOtherEquityInstruments`（20,134 百万元）与 `nciResidualAfterOtherEquityInstruments`（11,947 百万元），区分 NCI 中的永续债与剩余 NCI。
+- **覆盖计数**：24 条范围中 B2 适用 21 条挂牌 / 13 家发行人，基线 contract-ready 为 0；阶段 12 已有 12 家发行人 / 19 条挂牌进入候选批次，2 条挂牌 / 1 家发行人（中国平安）尚未试点；按 pointEstimateReady 口径仍有 20 条 / 12 家没有候选可出值（含十一家待分摊发行人）。
+- **公开字段**：中国太保 A 股公开字段（`eps_without_nri`）2026-09 TTM 为账面 34.3187 元、EPS 4.21 元，2025 年度账面 31.41、EPS 5.44；公开年度 EPS 5.44 与年报基本 EPS 5.56 属不同口径，候选桥使用原始年报基本 5.56 与稀释 5.54。H 股公开字段以 HKD 计（TTM 账面 40.1103、EPS 5.371；2025 年度账面 36.7082、EPS 6.4752）。两条挂牌只读分列，不混用为 CNY 桥证据。
+- **美国 RNR**：未改美国 8 条 B1/B2 或影子；RNR 10-K 仍未披露可赎回 NCI 对商誉/无形资产的分摊，保持 `book-complete-tangible-pending`、`pointEstimateReady=false`。
+
+**验证。** `npm run verify` 退出 0（`verify:core → verify:research → smoke:pages`；186 个文件 / 1498 项测试，test:real 17/17，测试阶段 Duration 56.57 秒；lint、信号门、数据门、prospective/claim/bank 检查与 smoke 均通过）；`npm run research:check` 退出 0（432 证据文件、issues:0；源事实归档 104 个文件、解压字节 412,964,277、清单 SHA-256 `7808c0e063639e2da69694b110e88df1afd328f4462a65e12994bba9545a2f7c`）；阶段 12 影子与 24 条基线台账复算均通过，新增 7 项阶段 12 测试。公开批次、政策哈希、929 有值 / 190 拒估 / 8 条撤下、paused/当前 0 行信号未变；未改 `public/` 或 UI，未推送、未部署。
+
+证据：[priority-nonus-b2-pilot-cpic-2026-12-31.json](../scripts/research/v4-evidence/priority-nonus-b2-pilot-cpic-2026-12-31.json)；当前批次影子：[v4-priority-nonus-b2-pilots-stage12-shadow-2026-12-31.json](evidence/v4-priority-nonus-b2-pilots-stage12-shadow-2026-12-31.json)；说明：[V4_PRIORITY_NONUS_B2_PILOTS_STAGE12_2026-12-31.md](V4_PRIORITY_NONUS_B2_PILOTS_STAGE12_2026-12-31.md)。
