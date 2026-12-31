@@ -4,6 +4,8 @@
 
 当前批次影子：[v4-priority-nonus-b2-pilots-stage3-shadow-2026-12-31.json](evidence/v4-priority-nonus-b2-pilots-stage3-shadow-2026-12-31.json)；脚本：[v4-priority-nonus-b2-pilots-stage3-shadow.mjs](../scripts/research/v4-priority-nonus-b2-pilots-stage3-shadow.mjs)；测试：[v4-priority-nonus-b2-pilots-stage3-shadow.test.js](../tests/unit/v4-priority-nonus-b2-pilots-stage3-shadow.test.js)；兴业银行原始证据：[priority-nonus-b2-pilot-xingye-bank-2026-12-31.json](../scripts/research/v4-evidence/priority-nonus-b2-pilot-xingye-bank-2026-12-31.json)。
 
+后续阶段：当前 B2 批次已进入 [阶段 4](V4_PRIORITY_NONUS_B2_PILOTS_STAGE4_2026-12-31.md)，新增浦发银行；本文件保留为阶段 3 历史批次记录，Ping An Bank、Minsheng Bank、Industrial Bank 数值不变。
+
 ## 1. 阶段结果
 
 - **当前批次**：3 家发行人 / 3 条挂牌，来源复核 3/3；Ping An Bank 保持 `complete`、`pointEstimateReady=true`；Minsheng Bank 保持 `book-complete-tangible-pending`、唯一缺口 `INTANGIBLES_NCI_ALLOCATION_UNVERIFIED`；新增兴业银行同样为 `book-complete-tangible-pending`、`pointEstimateReady=false`，桥缺口为 `GOODWILL_NCI_ALLOCATION_UNVERIFIED` 与 `INTANGIBLES_NCI_ALLOCATION_UNVERIFIED`。
